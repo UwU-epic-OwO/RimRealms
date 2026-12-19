@@ -319,11 +319,11 @@ Older saves retain levels, banked full levels and fractional progress to the nex
 
 ## Starting scores and world rules
 
-[Character selection](Screenshots/StartingScores.png) · [World rules](Screenshots/CreationRules.png) · [Reroll and swap](Screenshots/RollScores.png) · [Point buy](Screenshots/BuyScores.png) · [After recruitment](Screenshots/JoinScores.png)
+[Character selection](Screenshots/StartingScores.png) · [World rules](Screenshots/CreationRules.png) · [Reroll and swap](Screenshots/RollScores.png) · [Point buy](Screenshots/BuyScores.png) · [Point buy after landing](Screenshots/JoinScores.png) · [Reroll after landing](Screenshots/LandedRoll.png)
 
-On **Create characters**, select a pawn and open **Scores**. Choose two rows to swap their base values. **Roll new scores** generates another set, and **Roll again** repeats it when unlimited changes are allowed. The tabs keep separate drafts. **Apply scores** commits only the visible tab. Backstory bonuses, classes and earned improvements stay on their original abilities.
+On **Create characters**, select a pawn. The six icons show their scores with backstory bonuses. Click an icon or **Ability scores** to edit. Choose two rows to swap their base values. **Roll new scores** generates another set, and **Roll again** repeats it when unlimited changes are allowed. The tabs keep separate drafts. **Apply scores** commits only the visible tab. Backstory bonuses, classes and earned improvements stay on their original abilities.
 
-Open **RimRealms** on that page or **Options → Mod settings → RimRealms** to edit the same global rules. They apply across colonies. Changing generation updates unedited starting candidates and future rolls. Saved rolls and confirmed starting choices remain intact.
+Open **RimRealms rules** on that page or **Options → Mod settings → RimRealms** to edit the same global rules. They apply across colonies. Changing generation updates unedited starting candidates and future rolls. Saved rolls and confirmed starting choices remain intact.
 
 - **World rolls** default to 8–12 before backstories for all humanlike factions. The alternative rolls four six-sided dice separately for each ability and drops the lowest die. Animals normally vary by up to one point around their species template. You can also use world rolls for animal variation, centered on 10 or 12 respectively.
 - **Starting pawn selection** defaults to Unlimited. **After joining the colony** defaults to Once. Either can be Locked. Locked starting candidates can still be inspected.
@@ -365,4 +365,4 @@ Use PowerShell and a .NET SDK (8 or newer). Run `./Build.ps1` to compile the rel
 
 Deploy **About**, **Assemblies**, **Defs**, **Languages**, **Textures**, **LICENSE** and **NOTICE.md** under one RimRealms mod folder. Keep the project and test profiles outside the game's Mods directory. No Harmony or DLC dependency. Run `./Tests/Progression.ps1` in a separate PowerShell process for XP, training, saves and all 48 subclasses and mixed builds.
 
-`Build.ps1 -Smoke` writes a separate development DLL to Tests/Probe. The probe is for an isolated test profile only. With the explicit -rimdndprobe argument it opens the sheet, writes a test save and exits. Never ship that DLL. See DESIGN.md for balancing assumptions and planned features.
+`Build.ps1 -Smoke` writes a separate development DLL to Tests/Probe. The probe is for an isolated test profile only. With the explicit -rimdndprobe argument it opens the sheet, writes a test save and exits. Use `-rrlanding` separately with Core and RimRealms in a clean profile without an autostart save to generate a Crashlanded world, apply point buy and a rearranged roll on separate pawns, check their scores after the pods open, and spend both joining allowances. The test writes screenshots and `landing.txt` to the test profile and exits. Never ship that DLL. See DESIGN.md for balancing assumptions and planned features.

@@ -26,7 +26,7 @@ internal sealed class CreationStrip : Window
     static readonly FieldInfo Index=typeof(Page_ConfigureStartingPawns).GetField("curPawnIndex",
         BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic);
     protected override float Margin=>0;
-    public override Vector2 InitialSize=>new(340,35);
+    public override Vector2 InitialSize=>new(660,38);
     internal CreationStrip(Page_ConfigureStartingPawns owner){
         page=owner;
         layer=WindowLayer.SubSuper;
@@ -43,23 +43,40 @@ internal sealed class CreationStrip : Window
         base.WindowUpdate();
         if(!page.IsOpen || Current.Game?.InitData==null){Close(false);return;}
         var r=page.windowRect;
-        windowRect=new Rect(Mathf.Round(r.x+r.width*.5f-152),r.y+12,340,35);
+        float width=Mathf.Clamp(r.width-300,340,660);
+        windowRect=new Rect(Mathf.Round(r.xMax-width-Mathf.Clamp(r.width-width-240,22,77)),r.y+14,width,38);
     }
     public override void DoWindowContents(Rect rect){
         if(!page.IsOpen || Find.WindowStack.Windows.Any(w=>w!=this && w!=page && w.layer>=WindowLayer.Dialog &&
             w.absorbInputAroundWindow && w.IsOpen && Find.WindowStack.Windows.IndexOf(w)>Find.WindowStack.Windows.IndexOf(page)))return;
         var p=Candidate;
         var comp=p?.GetComp<OriginComp>();
-        var button=new Rect(0,0,208,34);
+        float x=rect.width-340;
+        var button=new Rect(x,0,172,36);
         bool allowed=comp?.CanViewScores(true)==true;
-        string label=p==null?"Choose scores":"Scores · "+p.LabelShortCap;
+        if(allowed && x>=252){
+            var block=comp.GeneratedScores();
+            float step=(x-8)/6;
+            var old=Text.Anchor;
+            Text.Anchor=TextAnchor.MiddleCenter;
+            for(int i=0;i<6;i++){
+                var item=new Rect(i*step,0,step,36);
+                if(Mouse.IsOver(item))Widgets.DrawHighlight(item);
+                AbilityMarks.Draw(i,item.x,6,24,Color.white);
+                Widgets.Label(new Rect(item.x+22,0,step-22,36),block.Scores[i].ToString());
+                TooltipHandler.TipRegion(item,$"{ScoreWindow.Names[i]}   {block.Scores[i]}\nBase   {block.Base[i]}     Backstory   +{block.Scores[i]-block.Base[i]}");
+                if(Widgets.ButtonInvisible(item))comp.OpenScores(true);
+            }
+            Text.Anchor=old;
+        }
+        string label="Ability scores";
         string tip=RimDndMod.Settings.mode==WorldMode.Neutral?"Neutral mode keeps all abilities at 10.":
             !allowed?"Scores are unavailable for this pawn.":
             !comp.MayEditScores(true)?"Inspect this pawn’s scores. Editing is locked.":
             "Roll, rearrange or buy the selected pawn’s ability scores.";
         TooltipHandler.TipRegion(button,tip);
-        if(Widgets.ButtonText(button,label.Truncate(188),true,true,allowed))comp.OpenScores(true);
-        if(Widgets.ButtonText(new Rect(215,0,125,34),"RimRealms"))Find.WindowStack.Add(new RulesWindow());
+        if(Widgets.ButtonText(button,label,true,true,allowed))comp.OpenScores(true);
+        if(Widgets.ButtonText(new Rect(x+179,0,161,36),"RimRealms rules"))Find.WindowStack.Add(new RulesWindow());
     }
 }
 
@@ -67,12 +84,17 @@ internal sealed class RulesWindow : Window
 {
     readonly Options draft=RimDndMod.Settings.Copy();
     readonly RulesPanel panel=new();
-    public override Vector2 InitialSize=>new(Math.Min(UI.screenWidth-32,790),Math.Min(UI.screenHeight-28,730));
+    protected override float Margin=>0;
+    public override Vector2 InitialSize=>new(Math.Min(UI.screenWidth-32,842),Math.Min(UI.screenHeight-28,720));
     public RulesWindow(){absorbInputAroundWindow=true;doCloseX=true;closeOnAccept=false;layer=WindowLayer.Super;}
     public override void DoWindowContents(Rect rect){
-        panel.Draw(new Rect(0,0,rect.width,rect.height-56),draft);
-        if(Widgets.ButtonText(new Rect(0,rect.height-40,124,38),"Cancel"))Close();
-        if(Widgets.ButtonText(new Rect(rect.width-208,rect.height-40,208,38),"Apply global rules")){
+        var style=SheetStyle.For(draft.theme);
+        style.Paint(rect.size);
+        ClassWindow.OverviewWash(new Rect(-70,-40,rect.width+140,250),new Color(.01f,.025f,.035f,.9f));
+        panel.Draw(new Rect(46,29,rect.width-92,rect.height-117),draft);
+        ClassWindow.OverviewRule(45,rect.height-86,rect.width-90);
+        if(RulesPanel.Choice(new Rect(54,rect.height-77,134,38),"Cancel",style,false))Close();
+        if(RulesPanel.Choice(new Rect(rect.width-255,rect.height-77,198,38),"Apply global rules",style,true)){
             bool changed=RimDndMod.Settings.heroicRolls!=draft.heroicRolls;
             RimDndMod.Settings.Use(draft);
             RimDndMod.Instance.WriteSettings();
@@ -86,22 +108,43 @@ internal sealed class RulesWindow : Window
 internal sealed class RulesPanel
 {
     Vector2 scroll;
-    float height=1180;
+    int tab;
+    float height;
+    static readonly string[] Tabs={"Ability scores","World & creatures","Display"};
     static readonly Color Gold=new(1f,.82f,.51f);
+    internal static bool Choice(Rect r,string title,SheetStyle style,bool chosen){
+        var anchor=Text.Anchor;
+        bool hover=Mouse.IsOver(r);
+        ClassWindow.OverviewWash(r,chosen||hover?style.Selected:style.Row);
+        if(chosen)ClassWindow.OverviewRule(r.x,r.yMax-2,r.width);
+        GUI.color=chosen||hover?Gold:Color.white;
+        Text.Anchor=TextAnchor.MiddleCenter;
+        Widgets.Label(r,title);
+        Text.Anchor=anchor;GUI.color=Color.white;
+        return Widgets.ButtonInvisible(r);
+    }
     public void Draw(Rect rect,Options o){
         var oldFont=Text.Font;var color=GUI.color;var anchor=Text.Anchor;bool wrap=Text.WordWrap;
-        float w=rect.width-21,y=2;
+        var style=SheetStyle.For(o.theme);
+        Text.Anchor=TextAnchor.MiddleCenter;Text.Font=GameFont.Medium;
+        GUI.color=Gold;
+        Widgets.Label(new Rect(rect.x,rect.y,rect.width,36),"RimRealms   ·   World rules");
+        GUI.color=style.Muted;Text.Font=GameFont.Small;
+        Widgets.Label(new Rect(rect.x,rect.y+36,rect.width,27),"Applies to all colonies. Existing scores and confirmed choices are preserved.");
+        GUI.color=Color.white;
+        ClassWindow.OverviewRule(rect.x,rect.y+70,rect.width);
+        float col=rect.width/3;
+        for(int i=0;i<3;i++)
+            if(Choice(new Rect(rect.x+i*col,rect.y+78,col-2,38),Tabs[i],style,tab==i)){
+                tab=i;scroll=Vector2.zero;height=0;
+            }
+        rect.yMin+=128;
+        float w=rect.width-20,y=2;
         Widgets.BeginScrollView(rect,ref scroll,new Rect(0,0,w,Math.Max(rect.height,height)));
         try{
             Text.WordWrap=true;Text.Anchor=TextAnchor.MiddleLeft;Text.Font=GameFont.Small;
-            void Section(string title){
-                GUI.color=Gold;Text.Font=GameFont.Medium;
-                Widgets.Label(new Rect(4,y,w-12,36),title);
-                GUI.color=Color.white;Text.Font=GameFont.Small;
-                ClassWindow.OverviewRule(0,y+36,w);y+=43;
-            }
             void Note(string text){
-                GUI.color=new Color(.76f,.82f,.85f);
+                GUI.color=style.Muted;
                 float lines=Text.CalcHeight(text,w-22);
                 Widgets.Label(new Rect(8,y,w-22,lines+3),text);
                 y+=lines+10;GUI.color=Color.white;
@@ -111,55 +154,49 @@ internal sealed class RulesPanel
                 y+=36;
             }
             int Select(string label,int active,params string[] labels){
+                GUI.color=Gold;
                 Widgets.Label(new Rect(8,y,w-16,26),label);y+=28;
+                GUI.color=Color.white;
                 float width=(w-16)/labels.Length;
-                for(int i=0;i<labels.Length;i++){
-                    Rect r=new(8+width*i,y,width-4,34);
-                    if(i==active){
-                        ClassWindow.OverviewWash(r,SheetStyle.For(o.theme).Selected);
-                        ClassWindow.OverviewRule(r.x,r.yMax-2,r.width);
-                    }
-                    GUI.color=i==active?Gold:Color.white;
-                    if(Widgets.ButtonText(r,labels[i],i!=active))active=i;
-                }
-                GUI.color=Color.white;y+=41;
+                for(int i=0;i<labels.Length;i++)
+                    if(Choice(new Rect(8+width*i,y,width-3,34),labels[i],style,i==active))active=i;
+                y+=42;
                 return active;
             }
-            Section("RimRealms   ·   World rules");
-            Note("These settings apply to every colony. New rolls affect unedited starting candidates and newly generated scores. Previously saved scores stay intact.");
-            o.mode=(WorldMode)Select("Attribute effects",(int)o.mode,"Living world","Neutral","Classes only");
-            Note(o.mode switch{
-                WorldMode.Neutral=>"Display six 10s and suspend score editing and attribute effects. Stored rolls are preserved.",
-                WorldMode.ClassesOnly=>"Only classed pawns use attribute effects. You can still prepare a recruit’s scores before choosing a class.",
-                _=>"All eligible pawns use six attributes. Humanlike pawns also gain backstory bonuses."});
-            o.heroicRolls=Select("Base scores before backstories",o.heroicRolls?1:0,"Average   ·   8–12","4d6   ·   keep best 3")==1;
-            Note(o.heroicRolls?"Roll four six-sided dice for each ability and drop the lowest. Scores range from 3 to 18.":"Each ability has an equal chance of being 8, 9, 10, 11 or 12.");
-            Section("Character creation");
-            o.setupAccess=(ScoreAccess)Select("Starting pawn selection",(int)o.setupAccess,"Once","Unlimited","Locked");
-            o.joinAccess=(ScoreAccess)Select("After joining the colony",(int)o.joinAccess,"Once","Unlimited","Locked");
-            Note("Once grants one new roll and one confirmation per pawn. Reopening shows the same offer. You can rearrange scores before confirming. Starting colonists also get the joining allowance after landing.");
-            Toggle("Allow point buy as an alternative to rolling",ref o.pointBuy);
-            if(o.pointBuy){
-                Widgets.Label(new Rect(8,y,w*.47f,34),"Point budget   ·   "+o.buyBudget);
-                if(Widgets.ButtonText(new Rect(w-222,y,43,32),"−"))o.buyBudget=Math.Max(15,o.buyBudget-1);
-                if(Widgets.ButtonText(new Rect(w-174,y,43,32),"+"))o.buyBudget=Math.Min(42,o.buyBudget+1);
-                if(Widgets.ButtonText(new Rect(w-126,y,112,32),"Reset to 27"))o.buyBudget=27;
-                y+=39;
-                Note("Start at 8 in each ability. Each increase costs one point through 13, then two points for 14 and 15.");
+            if(tab==0){
+                o.heroicRolls=Select("Base scores before backstories",o.heroicRolls?1:0,"Average   ·   8–12","4d6   ·   drop lowest")==1;
+                Note(o.heroicRolls?"Roll four six-sided dice for each ability and drop the lowest. Scores range from 3 to 18.":"Each ability has an equal chance of being 8, 9, 10, 11 or 12.");
+                o.setupAccess=(ScoreAccess)Select("Before landing",(int)o.setupAccess,"Once","Unlimited","Locked");
+                o.joinAccess=(ScoreAccess)Select("After joining the colony",(int)o.joinAccess,"Once","Unlimited","Locked");
+                Note("Once allows one roll and one change. Starting pawns get a fresh allowance when they land.");
+                Toggle("Allow point buy as an alternative to rolling",ref o.pointBuy);
+                if(o.pointBuy){
+                    Widgets.Label(new Rect(8,y,w*.47f,34),"Point budget   ·   "+o.buyBudget);
+                    if(Choice(new Rect(w-222,y,43,32),"−",style,false))o.buyBudget=Math.Max(15,o.buyBudget-1);
+                    if(Choice(new Rect(w-174,y,43,32),"+",style,false))o.buyBudget=Math.Min(42,o.buyBudget+1);
+                    if(Choice(new Rect(w-126,y,112,32),"Reset to 27",style,false))o.buyBudget=27;
+                    y+=39;
+                    Note("Start at 8 in each ability. Each increase costs one point through 13, then two points for 14 and 15.");
+                }
+            }else if(tab==1){
+                o.mode=(WorldMode)Select("Attribute effects",(int)o.mode,"Living world","Neutral","Classes only");
+                Note(o.mode switch{
+                    WorldMode.Neutral=>"Display six 10s and suspend score editing and attribute effects. Stored rolls are preserved.",
+                    WorldMode.ClassesOnly=>"Only classed pawns use attribute effects. You can still prepare a recruit’s scores before choosing a class.",
+                    _=>"All eligible pawns use six attributes. Humanlike pawns also gain backstory bonuses."});
+                Toggle("Apply the world roll method to animal variation",ref o.rollSpecies);
+                Note(o.rollSpecies?"Roll deviations around the species template. Average rolls use 10 as the midpoint and 4d6 uses 12.":"Animals keep their species template with up to one point of variation per score.");
+                Toggle("Normalize animal effects on the human curve",ref o.normalizeAnimals);
+                Note("Off compares variation with the species baseline. On uses the human curve relative to a typical member of that species. Both preserve typical vanilla stats.");
+                Toggle("Infer missing species templates and backstory bonuses",ref o.autoTemplates);
+                Note("Excluded race names, separated by commas. Use internal ThingDef names such as Human or Bear_Grizzly.");
+                o.excluded=Widgets.TextField(new Rect(8,y,w-22,32),o.excluded??"");y+=42;
+            }else{
+                o.theme=(SheetTheme)Select("Default theme",(int)o.theme,"Moonrise","Ember","Classic");
+                Toggle("Show saving throw results above pawns",ref o.showSaveText);
+                Toggle("Keep and display saving throw history",ref o.showSaveHistory);
+                Note("Stores the last 200 rolls per colony. Disabling history pauses recording and hides saved rolls without changing outcomes.");
             }
-            Section("Creatures and compatibility");
-            Toggle("Apply the world roll method to animal variation",ref o.rollSpecies);
-            Note(o.rollSpecies?"Roll deviations around the species template. Average rolls use 10 as the midpoint and 4d6 uses 12.":"Animals keep their species template with up to one point of variation per score.");
-            Toggle("Normalize animal effects on the human curve",ref o.normalizeAnimals);
-            Note("Off compares variation with the species baseline. On uses the human curve relative to a typical member of that species. Both preserve typical vanilla stats.");
-            Toggle("Infer missing species templates and backstory bonuses",ref o.autoTemplates);
-            Note("Excluded race names, separated by commas. Use internal ThingDef names such as Human or Bear_Grizzly.");
-            o.excluded=Widgets.TextField(new Rect(8,y,w-22,32),o.excluded??"");y+=42;
-            Section("Character sheets and combat feedback");
-            o.theme=(SheetTheme)Select("Default theme",(int)o.theme,"Moonrise","Ember","Classic");
-            Toggle("Show saving throw results above pawns",ref o.showSaveText);
-            Toggle("Keep and display saving throw history",ref o.showSaveHistory);
-            Note("Stores the last 200 rolls per colony. Disabling history pauses recording and hides saved rolls without changing outcomes.");
             height=y+12;
         }finally{
             Widgets.EndScrollView();

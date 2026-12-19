@@ -14,7 +14,7 @@ internal sealed class ScoreWindow : Window
     readonly Block origin;
     readonly int[] previous;
     readonly int[][] sets=new int[3][];
-    static readonly string[] Names={"Strength","Dexterity","Constitution","Intelligence","Wisdom","Charisma"};
+    internal static readonly string[] Names={"Strength","Dexterity","Constitution","Intelligence","Wisdom","Charisma"};
     static readonly Color Gold=new(1,.82f,.53f),Paper=new(.95f,.95f,.9f),Good=new(.6f,.95f,.78f),Bad=new(1,.54f,.49f);
     const TextAnchor Center=TextAnchor.MiddleCenter;
     SheetStyle Style=>owner.PawnStyle;
@@ -71,6 +71,13 @@ internal sealed class ScoreWindow : Window
         if(tip!=null)TooltipHandler.TipRegion(r,tip);
         return active && Widgets.ButtonInvisible(r);
     }
+    bool Step(Rect rect,string sign,bool enabled,string tip=null){
+        if(tip!=null)TooltipHandler.TipRegion(rect,tip);
+        bool over=enabled && Mouse.IsOver(rect);
+        ClassWindow.OverviewWash(rect,over?Style.Selected:Style.Row);
+        Label(rect,sign,enabled?over?Gold:Paper:new Color(.52f,.58f,.6f),true);
+        return enabled && Widgets.ButtonInvisible(rect);
+    }
     public override void DoWindowContents(Rect r){
         if(setup && Find.GameInitData?.startingAndOptionalPawns?.Contains(pawn)!=true || !setup && !owner.CanAdvance){
             Close();return;
@@ -84,9 +91,9 @@ internal sealed class ScoreWindow : Window
             ClassWindow.OverviewWash(new Rect(-70,-40,w+140,230),new Color(.01f,.025f,.035f,.86f));
             GUI.DrawTexture(new Rect(l,17,78,78),PortraitsCache.Get(pawn,new Vector2(128,128),Rot4.South,cameraZoom:1.45f));
             Label(new(l+88,20,span-302,36),pawn.LabelShortCap,Gold,true,TextAnchor.MiddleLeft);
-            Label(new(l+88,55,span-300,30),setup?"Starting abilities":"Colony abilities",Paper,false,TextAnchor.MiddleLeft);
-            Label(new(w-l-216,29,216,30),locked?"View only":Once?"One change available":"Unlimited changes",Gold);
-            Label(new(w-l-216,55,216,25),RimDndMod.Settings.heroicRolls?"4d6   ·   best three":"Average   ·   8–12",Style.Muted);
+            Label(new(l+88,55,span-300,30),setup?"Starting ability scores":"Ability scores",Paper,false,TextAnchor.MiddleLeft);
+            Label(new(w-l-216,29,216,30),locked?"View only":Once?"One change remaining":"Unlimited rerolls",Gold);
+            Label(new(w-l-216,55,216,25),Buy?$"Budget   ·   {RimDndMod.Settings.buyBudget} points":RimDndMod.Settings.heroicRolls?"4d6   ·   drop lowest":"Average   ·   8–12",Style.Muted);
             ClassWindow.OverviewRule(l,96,span);
             if(locked){
                 Label(new(l,109,span,34),"Current scores",Gold,true);
@@ -98,12 +105,12 @@ internal sealed class ScoreWindow : Window
                 if(Button(new(l+col,105,col-3,38),sets[1]==null?"Roll new scores":"Rolled scores",source==ScoreSource.Roll))
                     Select(ScoreSource.Roll);
                 if(canBuy && Button(new(l+2*col,105,col-3,38),"Point buy",Buy))Select(ScoreSource.Buy);
-                string hint=Buy?$"{Left} / {RimDndMod.Settings.buyBudget} points left    ·    8–13 cost 1 per step, then 2":
-                    selected>=0?"Select another ability to swap with "+Names[selected]+".":"Select two abilities to exchange their base scores.";
+                string hint=Buy?$"{Left} points left     ·     1 point per step to 13, then 2 per step":
+                    selected>=0?"Select another ability to swap with "+Names[selected]+".":"Choose two abilities to swap their base scores.";
                 Label(new(l,150,span-158,34),hint,Buy?Gold:Style.Muted,false,TextAnchor.MiddleLeft);
                 var reset=new Rect(w-l-152,150,152,34);
                 if(source==ScoreSource.Roll && !Once){
-                    if(Button(reset,"Roll again")){
+                    if(Button(reset,"Roll again",true)){
                         sets[1]=owner.RequestRoll(setup)??sets[1];selected=-1;
                     }
                 }else if(Button(reset,Buy?"Reset to 8":"Reset order")){
@@ -114,8 +121,8 @@ internal sealed class ScoreWindow : Window
             float baseX=l+span*.30f,bw=span*.23f,storyX=l+span*.54f,sw=span*.14f;
             Label(new(l+9,189,baseX-l-9,30),"Ability",Gold,false,TextAnchor.MiddleLeft);
             Label(new(baseX,189,bw,30),"Base",Gold);
-            Label(new(storyX,189,sw,30),"Story",Gold);
-            Label(new(storyX+sw,189,sw,30),"Final",Gold);
+            Label(new(storyX,189,sw,30),"Backstory",Gold);
+            Label(new(storyX+sw,189,sw,30),"Total",Gold);
             Label(new(storyX+2*sw,189,sw,30),"Modifier",Gold);
             ClassWindow.OverviewRule(l,221,span);
             float stride=(h-353)/6;
@@ -125,15 +132,15 @@ internal sealed class ScoreWindow : Window
                 Rect row=new(l,y,span,stride-2);
                 if(i==selected || (!locked && !Buy && Mouse.IsOver(row)))ClassWindow.OverviewWash(row,Style.Selected);
                 else if(i%2==0)ClassWindow.OverviewWash(row,Style.Row);
-                float icon=Math.Min(42,stride-7);
-                GUI.DrawTexture(new Rect(l+2,y+(stride-icon)/2,icon,icon),DivineArt.Emblem(34+i));
+                float icon=Math.Min(34,stride-9);
+                AbilityMarks.Draw(i,l+4,y+(stride-icon)/2,icon,Color.white);
                 Label(new(l+icon+9,y,baseX-l-icon-10,stride),Names[i],i==selected?Gold:Paper,false,TextAnchor.MiddleLeft);
                 int value=Values[i],bonus=Math.Min(3,origin.Child[i]+origin.Adult[i]);
                 if(Buy){
-                    float side=Math.Min(bw*.29f,42);
-                    if(Button(new(baseX,y+3,side,stride-6),"−",false,value>8))Adjust(i,-1);
+                    float side=Math.Min(stride-5,38);
+                    if(Step(new(baseX+6,row.center.y-side/2,side,side),"−",value>8))Adjust(i,-1);
                     int cost=Origins.BuyCost(value+1)-Origins.BuyCost(value);
-                    if(Button(new(baseX+bw-side,y+3,side,stride-6),"+",false,value<15 && cost<=Left,
+                    if(Step(new(baseX+bw-side-6,row.center.y-side/2,side,side),"+",value<15 && cost<=Left,
                         value<15?"Cost   ·   "+cost:"Maximum base score"))Adjust(i,1);
                 }else if(!locked && Widgets.ButtonInvisible(row))Swap(i);
                 value=Values[i];
@@ -141,7 +148,9 @@ internal sealed class ScoreWindow : Window
                 bool blocked=owner.BreaksAllocation(origin,Values,i);invalid|=blocked;
                 Label(new(baseX,y,bw,stride),value.ToString(),Gold,true);
                 Label(new(storyX,y,sw,stride),bonus==0?"—":"+"+bonus,Style.Muted);
-                Label(new(storyX+sw,y,sw,stride),total.ToString(),blocked?Bad:total>origin.Scores[i]?Good:total<origin.Scores[i]?Bad:Paper,true);
+                int old=origin.Scores[i];
+                Label(new(storyX+sw,y,sw,stride),total==old?total.ToString():$"{old} → {total}",
+                    blocked?Bad:total>old?Good:total<old?Bad:Paper,false);
                 Label(new(storyX+2*sw,y,sw,stride),Effects.Mod(total).ToString("+0;-0;0"),Paper);
                 TooltipHandler.TipRegion(row,$"Current total   {origin.Scores[i]}\nChildhood   +{origin.Child[i]}     Adulthood   +{origin.Adult[i]}\nClass and improvements   +{total-value-bonus}");
             }
@@ -153,13 +162,14 @@ internal sealed class ScoreWindow : Window
             }
             string note=invalid?"An invested score would exceed its cap. Rearrange scores or refund ASI first.":
                 Buy && Left>0?$"You have {Left} unspent points. Applying now forfeits them.":
-                Once?"One confirmation only. Cancel keeps your current abilities and any offered roll.":
-                "Backstories, training, classes and earned increases stay with their original abilities.";
-            Label(new(l,h-115,span,30),note,invalid?Bad:Style.Muted);
+                Once?"You can confirm once. Cancel keeps your scores and any roll you’ve seen.":
+                setup?"Backstory bonuses stay with each ability.":"Only base scores change. Backstory bonuses and earned increases stay in place.";
+            Label(new(l,h-115,span,30),note,invalid?Bad:Buy && Left>0?Gold:Style.Muted);
             if(Button(new(l+6,h-76,130,39),"Cancel"))Close();
             bool changed=!Values.SequenceEqual(previous);
             Label(new(l+140,h-76,span-353,39),$"Base total   {previous.Sum()}  →  {Values.Sum()}",Paper);
-            if(Button(new(w-l-207,h-76,202,39),"Apply scores",true,changed && !invalid && owner.ScoreAccessNow(setup)) && Apply())Close();
+            bool ready=changed && !invalid && owner.ScoreAccessNow(setup);
+            if(Button(new(w-l-207,h-76,202,39),"Apply scores",ready,ready) && Apply())Close();
         }finally{GUI.color=color;Text.Font=font;Text.Anchor=anchor;Text.WordWrap=wrap;}
     }
 }

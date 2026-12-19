@@ -11,6 +11,8 @@ internal static class ProbeStartup
 {
     static ProbeStartup()
     {
+        if(GenCommandLine.CommandLineArgPassed("rrlanding"))
+            LongEventHandler.QueueLongEvent(LandingChecks.Start,"GeneratingWorld",false,null);
         if (!GenCommandLine.CommandLineArgPassed("rimdndprobe")) return;
         File.AppendAllText(Path.Combine(GenFilePaths.SaveDataFolderPath,"probe.txt"),
             $"Defs loaded. {Registry.Stats.Count} stat parts, tab registered = {ThingDefOf.Human.inspectorTabsResolved.Any(t=>t is AttributeTab)}\n");
@@ -715,6 +717,7 @@ public sealed partial class GameProbe : GameComponent
     }
     public override void GameComponentUpdate()
     {
+        if(GenCommandLine.CommandLineArgPassed("rrlanding")){ LandingChecks.Step();return; }
         if (GenCommandLine.CommandLineArgPassed("rimdndclass")) { ClassTest(); return; }
         if (GenCommandLine.CommandLineArgPassed("rimdndscreens")) { Capture(); return; }
         if (!GenCommandLine.CommandLineArgPassed("rimdndprobe") || ++frames > 160 || frames%40!=0) return;
