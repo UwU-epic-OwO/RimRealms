@@ -105,7 +105,7 @@ A spell has a stable ID, source, rank, cast profile, target rule, cost, effects,
 | First spells | Purpose and test |
 |---|---|
 | Fire Bolt / Scorching Ray | Use real projectiles with friendly fire. Auto needs safe lanes and no unsafe ignition risk. One rank 2 slot buys the whole three-ray cast. Each higher rank adds a ray. |
-| Mage Armor | One rank 1 slot for the 72-point ranged barrier lasting six colony hours. Clothing and armor allowed. A shield belt suspends the barrier. No stacking or recharge by re-equipping. |
+| Mage Armor | One rank 1 slot for six colony hours of normal steel plate protection. Use the better rating for each part and damage category. Shields remain independent. |
 | Shield | Cast from **Reactions**. Manual use raises cover now. Automatic use includes the triggering impact. | One shared rank 1 slot. Block up to 48 damage over 6 s. Cooldown 12 s. See [impact reactions](#impact-reactions). |
 | Haste | Rank 3 concentration, 20 s. Double movement and global work speed. Halve aim delay and weapon recovery. Keep reloads and burst timing. Measure actual attack and production throughput. |
 | Bless | Rank 1 concentration. Select up to three allies for a short accuracy bonus. Define a shared accuracy-buff category with Guided Strike, strongest only. |

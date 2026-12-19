@@ -148,8 +148,7 @@ public sealed partial class OriginComp
         if (Cooldown(id) > PowerTick) return "Ready in " + Remaining(Cooldown(id));
         if (rank>0 && (rank>9 || GiftCast(id,rank,false)==null && !PactAvailable(id,rank) && Capacity(rank) <= SharedUnavailable(rank))) return $"Requires a rank {rank} slot";
         if (id is "bolt" or "ray" && Caster.WorkTagIsDisabled(WorkTags.Violent)) return "Incapable of violence";
-        if (id=="armor" && HasShield) return "Remove your personal energy shield first";
-        if (id=="armor" && Armored) return $"Ward {barrier:0.#} · {Remaining(armorUntil)}";
+        if (id=="armor" && Armored) return $"Mage Armor · {Remaining(armorUntil)}";
         if (id=="haste" && Hasted) return "Concentrating · " + Remaining(spells.hasteUntil);
         return null;
     }
@@ -241,10 +240,9 @@ public sealed partial class OriginComp
         {
             case "armor":
                 spells.armorReady = PowerTick+360;
-                barrier = WardCapacity;
                 armorUntil = PowerTick+15000;
                 Cue(BattleCue.Raise);
-                MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,$"Mage Armor +{WardCapacity}");
+                MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,"Mage Armor");
                 break;
             case "haste":
                 EndConcentration();

@@ -16,6 +16,8 @@ static class CombatHooks
     static CombatHooks(){
         var h=new Harmony("rimdnd.attributes.combat");
         HarmonyMethod Hook(string name)=>new HarmonyMethod(typeof(CombatHooks),name);
+        h.Patch(AccessTools.Method(typeof(ArmorUtility),nameof(ArmorUtility.GetPostArmorDamage)),
+            transpiler:new HarmonyMethod(typeof(MageArmor),nameof(MageArmor.ApparelPass)));
         h.Patch(AccessTools.Method(typeof(DamageWorker_AddInjury),"FinalizeAndAddInjury",
             new[]{typeof(Pawn),typeof(Hediff_Injury),typeof(DamageInfo),typeof(Result)}),transpiler:Hook(nameof(Injuries)));
         h.Patch(AccessTools.Method(typeof(Pawn_HealthTracker),"MakeDowned"),postfix:Hook(nameof(Fell)));

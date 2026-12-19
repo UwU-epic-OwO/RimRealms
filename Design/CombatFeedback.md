@@ -7,7 +7,7 @@ Run `pwsh -File Tests/WeaponBaseline.ps1` to read tool power, projectile damage 
 | Spend one superiority die against a single blow | Mace 15.7, longsword and spear 23 | Parry blocks 24 / 30 / 36 at Fighter 3 / 10 / 18 plus twice the positive DEX modifier. Excess gets through. |
 | Use the Monk's six-second reaction | Bolt-action rifle 18, sniper rifle 25 | Deflect blocks 15 + Monk rank + positive DEX modifier from one physical attack. |
 | Spend a slot to survive a burst | Charge rifle 3 × 16 | Shield has 48 capacity across six seconds. Balanced auto starts on a single qualifying 16-point hit after prior wards. |
-| Prepare before a raid | Heavy SMG 3 × 12 | Mage Armor covers 72 ranged damage across six colony hours. |
+| Prepare before a raid | Heavy SMG 3 × 12 | Mage Armor uses steel plate ratings and coverage for six colony hours. Penetration applies to every hit. |
 | Trade a short warmup for a free attack | Charge rifle 16 per bullet | Fire Bolt starts at 16 + casting modifier and gains 8 at levels 5, 11 and 17. |
 | Spend a rank two slot on damage | Assault rifle 3 × 11 | Scorching Ray launches 3 × 18 flame. Each higher slot adds one ray. Evokers add 2 per projectile to both fire spells. |
 

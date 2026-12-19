@@ -17,21 +17,21 @@ public sealed partial class OriginComp
             c.build=new Progression{XP=20000};
             c.build.Take(PathClass.Wizard,"Scholarship","");
             c.spells=new SpellState();
-            c.armorUntil=c.guidedUntil=0;c.barrier=0;
-            if(i==0){c.armorUntil=PowerTick+500;c.barrier=WardCapacity;}
+            c.armorUntil=c.guidedUntil=0;
+            if(i==0){c.armorUntil=PowerTick+500;}
             if(i==1){c.spells.shieldUntil=PowerTick+360;c.spells.shield=ShieldCapacity;}
             if(i==2)c.spells.hasteUntil=PowerTick+500;
             i++;
         }
     }
     internal void WardDemo(){
-        armorUntil=PowerTick+1000;barrier=WardCapacity;
+        armorUntil=PowerTick+1000;
         spells.shield=ShieldCapacity;spells.shieldUntil=PowerTick+360;
         spells.hasteUntil=PowerTick+500;
         guidedUntil=PowerTick+500;
     }
     internal void ClearDemo(){
-        armorUntil=guidedUntil=0;barrier=0;spells=new SpellState();
+        armorUntil=guidedUntil=0;spells=new SpellState();
     }
 
     internal void StartRanged(Action<bool,string> check)

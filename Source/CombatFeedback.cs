@@ -9,7 +9,7 @@ namespace RimDND;
 // Base damage before equipment, body part selection and vanilla injury resolution.
 public sealed partial class OriginComp
 {
-    internal const int WardCapacity=72, ShieldCapacity=48, RayDamage=18;
+    internal const int ShieldCapacity=48, RayDamage=18;
     int GuardDex => Math.Max(0,((Read()?.Scores[1]??10)-10)/2);
     int ParryPower => 3*DiePower+2*GuardDex;
     int DeflectPower => 15+Build.Rank(PathClass.Monk)+GuardDex;

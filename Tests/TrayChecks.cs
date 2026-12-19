@@ -20,7 +20,7 @@ public sealed partial class OriginComp
     internal void ProbeTray(Action<bool,string> check)
     {
         var state=(build,policies,reserves,usedCharges,pausedAutomation,spells,heroReady,heroUntil,
-            reactionUntil,barrier,armorUntil,rageLimit);
+            reactionUntil,armorUntil,rageLimit);
         bool draft=Caster.Drafted;
         var stance=Caster.stances.curStance;
         try{
@@ -28,8 +28,7 @@ public sealed partial class OriginComp
             spells=new SpellState();
             policies=null;reserves=null;usedCharges=null;
             heroReady=heroUntil=null;
-            reactionUntil=0;
-            barrier=0;
+            reactionUntil=armorUntil=0;
             SetMode("shield",AutoMode.Balanced);
             void Impact(float amount,float expected){
                 var hit=new DamageInfo(DamageDefOf.Bullet,amount);
@@ -78,7 +77,7 @@ public sealed partial class OriginComp
             check(Charges("inspire",1)==1,"Long charge returns after 24 hours");
         }finally{
             (build,policies,reserves,usedCharges,pausedAutomation,spells,heroReady,heroUntil,
-                reactionUntil,barrier,armorUntil,rageLimit)=state;
+                reactionUntil,armorUntil,rageLimit)=state;
             Caster.drafter.Drafted=draft;
             Caster.stances.curStance=stance;
             Invalidate();
@@ -98,7 +97,7 @@ public sealed partial class OriginComp
         }
         AutoPaused=false;
         heroReady=heroUntil=null;usedCharges=null;spells=new SpellState();
-        surgeUntil=surgeReady=armorUntil=0;barrier=0;
+        surgeUntil=surgeReady=armorUntil=0;
         SetReserve("shield",true);SetMode("lunge",AutoMode.Balanced);
         foreach(string id in new[]{"lunge","precision"})Actions().First(a=>a.Id=="learn."+id).Use();
         check(Actions().Any(a=>a.Id=="lunge") && ManeuversToLearn==0,"Learn maneuvers");

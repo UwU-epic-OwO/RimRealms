@@ -17,7 +17,7 @@ public sealed partial class OriginComp
     void StatusParticles()
     {
         bool stun=Caster.stances?.stunner?.Stunned==true;
-        bool ward=Armored && !HasShield;
+        bool ward=Armored;
         if(!ward && !Shielded && !Hasted && !Raging && !ProjectsAura && !ProjectsGuidance &&
            !stun && inspiredUntil<=PowerTick)return;
         if(!VisibleStatus || !Find.CameraDriver.CurrentViewRect.Contains(Caster.Position))return;
@@ -97,7 +97,7 @@ public sealed partial class OriginComp
             Stamp(feet, StatusInk.Halo, 1.94f + pulse*.04f, 1.03f);
         }
         p.y = AltitudeLayer.MoteOverheadLow.AltitudeFor();
-        if (Armored && !HasShield)
+        if (Armored)
             Stamp(p, StatusInk.Armor, 1.44f + pulse*.04f, 1.62f, pulse*4f);
         if (Shielded)
         {

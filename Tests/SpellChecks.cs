@@ -119,7 +119,7 @@ public sealed partial class OriginComp
 
     internal void ProbeSpells(Action<bool,string> check)
     {
-        var old = (build,spells,origin,barrier,armorUntil,spellReady,spent,reactionUntil);
+        var old = (build,spells,origin,armorUntil,spellReady,spent,reactionUntil);
         var automation = (policies,reserves,pausedAutomation);
         var stance = Caster.stances.curStance;
         bool drafted = Caster.Drafted;
@@ -132,7 +132,7 @@ public sealed partial class OriginComp
             Caster.drafter.Drafted = true;
             Caster.stances.SetStance(new Stance_Mobile());
             pausedAutomation = false;
-            barrier = armorUntil = reactionUntil = 0;
+            armorUntil = reactionUntil = 0;
             for (int i=1;i<=3;i++)
                 if (!build.Take(PathClass.Wizard,i==1?"Scholarship":"","",i==3?"Evocation":""))
                     throw new Exception("Spell probe wizard allocation");
@@ -160,22 +160,11 @@ public sealed partial class OriginComp
             check(ShieldMinimum(24)==1 && ShieldMinimum(16)==2 && ShieldMinimum(12)==3 &&
                 ShieldMinimum(11)==4 && Reserve("shield") && Mode("shield")==AutoMode.Off,"Shield sensitivity and defaults");
             SetMode("shield",AutoMode.Balanced);
-            var incoming = new DamageInfo(DamageDefOf.Bullet,22);
-            barrier=WardCapacity;
             armorUntil=PowerTick+100;
-            var melee=new DamageInfo(DamageDefOf.Blunt,23);
-            Absorb(ref melee,out bool meleeStopped);
-            check(!meleeStopped && barrier==72 && melee.Amount==23,"Ranged ward ignores melee");
-            for(int i=0;i<6;i++){
-                var round=new DamageInfo(DamageDefOf.Bullet,12);
-                Absorb(ref round,out bool covered);
-                check(covered && barrier==72-12*(i+1),"Mage Armor absorbs heavy SMG round "+(i+1));
-            }
-            barrier=7;
-            armorUntil=PowerTick+100;
+            var incoming=new DamageInfo(DamageDefOf.Bullet,15);
             Absorb(ref incoming,out bool stopped);
             ShieldHit(ref incoming,ref stopped,true);
-            check(!stopped && incoming.Amount==15 && SlotsLeft(1)==4,"Shield uses post-ward damage");
+            check(!stopped && incoming.Amount==15 && SlotsLeft(1)==4,"Mage Armor leaves incoming damage for the armor pass");
             incoming = new DamageInfo(DamageDefOf.Bullet,16);
             ShieldHit(ref incoming,ref stopped,true);
             check(stopped && spells.shield==32 && SlotsLeft(1)==3,"Auto Shield absorbs triggering hit");
@@ -197,7 +186,7 @@ public sealed partial class OriginComp
         }
         finally
         {
-            (build,spells,origin,barrier,armorUntil,spellReady,spent,reactionUntil)=old;
+            (build,spells,origin,armorUntil,spellReady,spent,reactionUntil)=old;
             (policies,reserves,pausedAutomation)=automation;
             Caster.drafter.Drafted=drafted;
             if(Caster.stances.curStance!=stance)Caster.stances.SetStance(stance);

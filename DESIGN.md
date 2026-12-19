@@ -213,7 +213,7 @@ Use 60 simulation ticks per normal-speed second. Pause freezes effects and faste
 | Spell | First experiment |
 |---|---|
 | Fire Bolt | Aimed projectile with vanilla burn damage and ignition risk. |
-| Mage Armor | Finite ranged damage barrier for an unarmored pawn. Allow firing out. Avoid stacking with shield belts. Test interception and overflow separately. |
+| Mage Armor | Use normal steel plate coverage and ratings for six colony hours. Compare each hit against worn armor and apply only the better protection. Shields remain independent. |
 | Magic Missile | Small guaranteed hits against a visible enemy, still resolved against armor. |
 | Healing Word | Heal natural injury damage at range. Spare the Dying handles emergency tending. Scars and missing parts remain. |
 | Bless | Brief concentration buff to melee and shooting accuracy. |

@@ -14,7 +14,7 @@ public sealed partial class OriginComp
     internal const int ArcanePages=5;
     internal static readonly (string id,string name,int rank,int icon,string school,string detail)[] Pages={
         ("bolt","Fire Bolt",0,FeatureArt.Bolt,"Evocation","You hurl a mote of flame at a creature. The bolt can ignite the ground or strike a creature in its path."),
-        ("armor","Mage Armor",1,FeatureArt.Armor,"Abjuration","A shimmering ward surrounds you, absorbing ranged damage. You can wear armor beneath it. A personal energy shield suppresses the ward."),
+        ("armor","Mage Armor",1,FeatureArt.Armor,"Abjuration","Shimmering plates of force guard your torso, neck, shoulders, arms and legs as well as a suit of steel plate. For each hit, the stronger of your worn armor and the spell protects the struck part. Shields work normally."),
         ("shield","Shield",1,FeatureArt.Slot,"Abjuration","A barrier springs up before you. If you raise it in response to a blow, it protects you from that blow as well."),
         ("ray","Scorching Ray",2,FeatureArt.Ray,"Evocation","You loose three rays of fire at a creature. The flames can spread to nearby allies and buildings."),
         ("haste","Haste",3,FeatureArt.Haste,"Transmutation","Your movements quicken. You move and work twice as fast, and take half as long to aim and recover between attacks."),

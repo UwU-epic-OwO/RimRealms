@@ -9,10 +9,9 @@ public sealed partial class OriginComp
 {
     int surgeUntil, surgeReady, spellReady, armorUntil, spent;
     bool recovered=>spells?.arcaneDue>0;
-    float barrier;
     Pawn Caster => (Pawn)parent;
     static int PowerTick => Find.TickManager?.TicksGame ?? 0;
-    bool Armored => barrier > 0 && armorUntil > PowerTick;
+    internal bool Armored => armorUntil > PowerTick && Active;
     bool HasMasterShield {
         get {
             if(HasShield)return true;
@@ -53,7 +52,7 @@ public sealed partial class OriginComp
                 if (CastingSpell) parts.Add("Casting " + CastName + " " + Remaining(spells.release));
                 if (Hasted) parts.Add("Haste " + Remaining(spells.hasteUntil));
                 if (Shielded) parts.Add($"Shield {spells.shield:0.#} " + Remaining(spells.shieldUntil));
-                if (Armored) parts.Add(HasShield ? "Armor suspended" : $"Armor {barrier:0.#}");
+                if (Armored) parts.Add("Mage Armor · "+Remaining(armorUntil));
                 if (Wizard >= 2) parts.Add(recovered ? "Recovery used" : "Recovery ready");
             }
             if(guidanceUntil>PowerTick)parts.Add("Guidance "+Remaining(guidanceUntil));
@@ -83,8 +82,13 @@ public sealed partial class OriginComp
         Scribe_Values.Look(ref surgeUntil, "rimDndSurgeUntil");
         Scribe_Values.Look(ref surgeReady, "rimDndSurgeReady");
         Scribe_Values.Look(ref spellReady, "rimDndSpellReady");
-        Scribe_Values.Look(ref armorUntil, "rimDndArmorUntil");
-        Scribe_Values.Look(ref barrier, "rimDndBarrier");
+        Scribe_Values.Look(ref armorUntil,"rrPlateUntil");
+        if(Scribe.mode==LoadSaveMode.LoadingVars && armorUntil==0){
+            // Exhausted legacy barriers retained their expiry timestamp and omitted the empty pool.
+            float legacy=0;
+            Scribe_Values.Look(ref legacy,"rimDndBarrier");
+            if(legacy>0)Scribe_Values.Look(ref armorUntil,"rimDndArmorUntil");
+        }
         Scribe_Values.Look(ref spent, "rimDndSpent");
         Scribe_Deep.Look(ref spells, "rimDndSpells");
         if (Scribe.mode == LoadSaveMode.LoadingVars)
@@ -163,9 +167,7 @@ public sealed partial class OriginComp
     {
         absorbed = false;
         if (!Active || dinfo.Amount <= 0) return;
-        if (Armored && dinfo.Def.isRanged && !HasShield)
-            BlockImpact(ref dinfo, ref absorbed, ref barrier);
-        if (!absorbed && Shielded && DirectImpact(dinfo))
+        if (Shielded && DirectImpact(dinfo))
             BlockImpact(ref dinfo, ref absorbed, ref spells.shield);
     }
 

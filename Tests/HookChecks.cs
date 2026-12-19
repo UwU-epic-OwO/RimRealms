@@ -9,6 +9,66 @@ using C=RimDND.PathClass;
 namespace RimDND;
 public sealed partial class OriginComp
 {
+    internal void CheckPlate(Action<bool,string> check,Action<string> report){
+        build=new Progression{XP=1000};
+        build.Take(C.Wizard,"Scholarship","");
+        Caster.apparel.DropAll(Caster.Position);
+        var torso=Caster.RaceProps.body.corePart;
+        var head=Caster.health.hediffSet.GetBrain().parent;
+        Apparel Plate(ThingDef stuff){
+            var suit=(Apparel)ThingMaker.MakeThing(ThingDef.Named("Apparel_PlateArmor"),stuff);
+            suit.GetComp<CompQuality>().SetQuality(QualityCategory.Normal,ArtGenerationContext.Colony);
+            return suit;
+        }
+        var steel=Plate(ThingDefOf.Steel);
+        report(MageArmor.Ratings);
+        foreach(var stat in new[]{StatDefOf.ArmorRating_Sharp,StatDefOf.ArmorRating_Blunt,StatDefOf.ArmorRating_Heat})
+            check(Math.Abs(steel.GetStatValue(stat)-MageArmor.Rating(stat))<.0001f,"Normal steel matches "+stat.defName);
+        var belt=(Apparel)ThingMaker.MakeThing(ThingDef.Named("Apparel_ShieldBelt"));
+        Caster.apparel.Wear(belt);
+        spells=new SpellState();
+        Caster.drafter.Drafted=true;
+        Caster.jobs.StopAll();
+        Caster.stances.SetStance(new Stance_Mobile());
+        int before=SlotsLeft(1);
+        check(HasShield && TryArmor() && ReleaseSpell() && Armored && armorUntil==PowerTick+15000 &&
+            SlotsLeft(1)==before-1,"Cast Mage Armor with a shield belt for six colony hours");
+        Caster.apparel.Remove(belt);
+        check(MageArmor.UsePlate(Caster,torso,StatDefOf.ArmorRating_Sharp,out _) &&
+            !MageArmor.UsePlate(Caster,head,StatDefOf.ArmorRating_Sharp,out _),"Steel plate coverage excludes head");
+        int[] Sample(DamageDef def,float pen){
+            Rand.PushState(54321);
+            try{
+                return Enumerable.Range(0,160).Select(i=>{
+                    var hit=def;
+                    float amount=ArmorUtility.GetPostArmorDamage(Caster,12,pen,torso,ref hit,out bool blocked,out bool reduced);
+                    if(blocked && amount!=0 || reduced && amount!=6)throw new Exception("Metal feedback mismatch");
+                    return (int)amount;
+                }).ToArray();
+            }finally{Rand.PopState();}
+        }
+        var bare=Sample(DamageDefOf.Bullet,0);
+        check(bare.Contains(0) && bare.Contains(6) && bare.Contains(12) && Armored,"Native deflection, reduction and penetration without depletion");
+        check(Sample(DamageDefOf.Blunt,0).Contains(0) && Sample(DamageDefOf.Bullet,5).All(v=>v==12),"Blunt armor and high penetration");
+        var wood=Plate(ThingDefOf.WoodLog);
+        Caster.apparel.Wear(wood);
+        int hp=wood.HitPoints;
+        check(bare.SequenceEqual(Sample(DamageDefOf.Bullet,0)) && wood.HitPoints==hp,"Weaker armor adds no roll and suffers no wear");
+        Caster.apparel.Remove(wood);
+        var strong=Plate(ThingDefOf.Plasteel);
+        Caster.apparel.Wear(strong);
+        check(!MageArmor.UsePlate(Caster,torso,StatDefOf.ArmorRating_Sharp,out _),"Stronger armor wins");
+        var bullet=DamageDefOf.Bullet;
+        ArmorUtility.GetPostArmorDamage(Caster,12,0,torso,ref bullet,out _,out _);
+        check(strong.HitPoints<strong.MaxHitPoints,"Winning equipment takes normal wear");
+        Caster.apparel.Remove(strong);
+        Caster.apparel.Wear(steel);
+        check(!MageArmor.UsePlate(Caster,torso,StatDefOf.ArmorRating_Sharp,out _),"Equal steel uses worn armor only");
+        Caster.apparel.Remove(steel);
+        armorUntil=PowerTick;
+        check(Sample(DamageDefOf.Bullet,0).All(v=>v==12),"Expired Mage Armor leaves no protection");
+    }
+
     internal void CheckHooks(Action<bool,string> check,Action<string> report){
         var map=Caster.Map;
         void Train(C path,string sub,int rank){
@@ -21,11 +81,11 @@ public sealed partial class OriginComp
         var gear=Caster.apparel.WornApparel.First();
         var bubble=new VEF.Apparels.CompShieldBubble{parent=gear};
         gear.AllComps.Add(bubble);
-        check(HasShield && HasMasterShield,"VEF energy shield suspends Mage Armor");
+        check(HasShield && HasMasterShield,"VEF energy shield qualifies for Shield Master");
         gear.AllComps.Remove(bubble);
         var offhand=new VEF.Apparels.CompShield{parent=gear,equippedOffHand=true};
         gear.AllComps.Add(offhand);
-        check(!HasShield && HasMasterShield,"VEF off-hand shield leaves Mage Armor active");
+        check(!HasShield && HasMasterShield,"VEF off-hand shield qualifies for Shield Master");
         offhand.equippedOffHand=false;
         check(!HasMasterShield,"Stowed shields give no bonus");
         gear.AllComps.Remove(offhand);

@@ -47,7 +47,7 @@ public sealed partial class OriginComp
             "ray"=>$" Each ray deals {SpellDamage(true)} fire damage.",
             "sacred"=>$" The target takes {SacredPower} radiant damage.",
             "shield"=>$" The barrier absorbs up to {ShieldCapacity} damage from direct hits.",
-            "armor"=>$" The ward fades after absorbing {WardCapacity} damage.",
+            "armor"=>$"\n\n{MageArmor.Ratings}",
             _=>""
         });
     }
