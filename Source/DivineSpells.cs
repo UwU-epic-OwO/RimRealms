@@ -52,9 +52,7 @@ public sealed partial class OriginComp
     void DivineGuard(ref DamageInfo hit,ref bool absorbed)
     {
         if(hit.Amount<=0 || (deathEnd|holyEnd)==0 || !hit.Def.ExternalViolenceFor(Caster))return;
-        if(deathEnd>PowerTick && hit.Amount>=20){
-            deathEnd=0;absorbed=true;hit.SetAmount(0);Cue(BattleCue.Block);
-        }else if(holyEnd>PowerTick)hit.SetAmount(hit.Amount*.5f);
+        if(holyEnd>PowerTick)hit.SetAmount(hit.Amount*.5f);
     }
     int SacredPower=>Math.Max(1,12*(Build.Level>=17?4:Build.Level>=11?3:Build.Level>=5?2:1)
         +SpellCastingMod("sacred"));

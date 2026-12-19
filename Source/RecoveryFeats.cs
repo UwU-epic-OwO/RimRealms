@@ -139,6 +139,7 @@ public sealed partial class OriginComp
         if(!Caster.Spawned || !Caster.Downed || Caster.Dead || !standEnabled || AutoPaused || LostTraining ||
             !Build.HasFeat("Boon of Recovery") || Charges("lastStand",1)==0)return;
         if(HealWounds(Caster,(Build.HitPoints+1)/2)){
+            rescuePending=false;
             SpendCharge("lastStand",1);
             Cue(BattleCue.Heal);
         }

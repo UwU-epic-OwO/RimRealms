@@ -198,7 +198,7 @@ public sealed partial class OriginComp
         }
         if(AvailablePage(1))
             yield return SpellCommand("armor","Mage Armor",FeatureArt.Armor,1,
-            $"Block {WardCapacity} ranged damage over 6 colony hours. A shield belt suspends this ward.");
+            $"Block {WardCapacity} ranged damage over 6 colony hours. A personal energy shield suspends this ward.");
         if (AvailablePage(4))
             yield return SpellCommand("haste","Haste",FeatureArt.Haste,3,
                 "Concentration, up to 20 seconds. You move and work twice as fast. Aiming and attack recovery take half as long.");

@@ -64,6 +64,9 @@ public sealed partial class OriginComp
     public override void PostPostApplyDamage(DamageInfo dinfo, float totalDamageDealt)
     {
         base.PostPostApplyDamage(dinfo,totalDamageDealt);
+        if(totalDamageDealt>0 && opportunitySource!=null && dinfo.Instigator==opportunitySource &&
+           !dinfo.Def.isRanged && !dinfo.Def.isExplosive)
+            ApplyControl(Condition.Halted,120,opportunitySource);
         if(totalDamageDealt>0 && dinfo.Instigator is Pawn attacker && attacker!=Caster &&
            dinfo.Def.armorCategory?.defName is "Sharp" or "Blunt" && dinfo.Weapon!=null && !dinfo.Def.isExplosive && !TypedResistance.IsSpellImpact(Caster,dinfo))
             attacker.GetComp<OriginComp>()?.WeaponMagic(Caster,!dinfo.Def.isRanged &&
@@ -145,7 +148,7 @@ public sealed partial class OriginComp
         if (Cooldown(id) > PowerTick) return "Ready in " + Remaining(Cooldown(id));
         if (rank>0 && (rank>9 || GiftCast(id,rank,false)==null && !PactAvailable(id,rank) && Capacity(rank) <= SharedUnavailable(rank))) return $"Requires a rank {rank} slot";
         if (id is "bolt" or "ray" && Caster.WorkTagIsDisabled(WorkTags.Violent)) return "Incapable of violence";
-        if (id=="armor" && HasShield) return "Remove the shield belt first";
+        if (id=="armor" && HasShield) return "Remove your personal energy shield first";
         if (id=="armor" && Armored) return $"Ward {barrier:0.#} · {Remaining(armorUntil)}";
         if (id=="haste" && Hasted) return "Concentrating · " + Remaining(spells.hasteUntil);
         return null;

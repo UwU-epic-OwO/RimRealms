@@ -160,9 +160,12 @@ public sealed partial class OriginComp
     IEnumerable<CombatAction> ReviewActions(){
         CombatAction Passive(string id,string name,int icon,string desc,bool enabled,Action flip,int timer=0)=>new(){
             Id=id,Name=name,Description=desc,Icon=icon,CanAuto=false,Toggle=true,
-            Kind=id=="uncannyDodge"?TrayKind.Reactions:TrayKind.Martial,
-            Count=!enabled?"Off":timer>PowerTick?Remaining(timer):"On",Use=()=>{flip();Invalidate();}
+            Kind=id is "uncannyDodge" or "opportunity" or "searing" or "undying"?TrayKind.Reactions:TrayKind.Martial,
+            Count=!enabled?"Off":id is "undying" or "searing"?Charges(id,1)+"/1":timer>PowerTick?Remaining(timer):"On",Use=()=>{flip();Invalidate();}
         };
+        yield return Passive("opportunity","Opportunity Attack",FeatureArt.Attack,"While drafted and free to strike, make a melee attack when a visible foe leaves your reach. Shares your 6s reaction.",opportunityOn,()=>opportunityOn=!opportunityOn,reactionUntil);
+        if(Patron("Celestial",14))yield return Passive("searing","Searing Vengeance",46,"Once per day, heal up to 40 fresh injury points when you or an ally within 12 cells falls in combat.",searingOn,()=>searingOn=!searingOn);
+        if(PathIs(C.Paladin,15,"Oath of the Ancients"))yield return Passive("undying","Undying Sentinel",FeatureArt.Armor,"Once per day, avert a fatal combat wound.",undyingOn,()=>undyingOn=!undyingOn);
         if(PathIs(C.Fighter,3,"Champion"))yield return Passive("critical","Critical hit",FeatureArt.Champion,
             $"Physical hits have a {CritChance}% chance to deal double damage and grant +50% movement for 3s."+
             (Fighter>=10?" Critical hits also grant +30% accuracy for 6s.":""),critOn,()=>critOn=!critOn);

@@ -70,17 +70,6 @@ public sealed partial class OriginComp
     void ReactToHit(ref DamageInfo hit,ref bool absorbed)
     {
         float amount = hit.Amount;
-        if (Active && Ready)
-        {
-            if (amount >= 20 && divineGuard && zealReady == 0 && !AutoPaused && Running(C.Barbarian) &&
-                build.Rank(C.Barbarian) >= 14 && build.Subclass(C.Barbarian) == "Zealot")
-            {
-                zealReady = PowerTick + 60000;
-                amount = 0;
-                Cue(BattleCue.Fury);
-                MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,"Rage of the Gods");
-            }
-        }
         if(amount>0)AbsorbTreeHit(ref amount);
         absorbed = amount <= 0;
         if (!absorbed) amount *= AllyProtection();

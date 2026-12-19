@@ -39,7 +39,7 @@ public sealed partial class OriginComp
             var strike=new DamageInfo(DamageDefOf.Blunt,35);
             bool blocked=false;
             ReactToHit(ref strike,ref blocked);
-            check(blocked && zealReady==PowerTick+SlotDay,"Rage of the Gods daily guard");
+            check(!blocked && zealReady==0,"Rage of the Gods waits for a fatal wound");
             var wound=(Hediff_Injury)HediffMaker.MakeHediff(HediffDef.Named("Cut"),Caster,Caster.RaceProps.body.corePart);
             wound.Severity=4;
             Caster.health.AddHediff(wound);

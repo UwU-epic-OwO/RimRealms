@@ -34,12 +34,6 @@ public sealed partial class OriginComp
         if(absorbed || !DirectImpact(hit))return;
         if(PactLevel>=6 && Linked(hit.Instigator as Pawn))hit.SetAmount(hit.Amount*.75f);
         if(Patron("Archfey",6))freeStepEnd=PowerTick+600;
-        if(Patron("Celestial",14) && hit.Amount>=20 && !AutoPaused && SpendCharge("searing",1)){
-            hit.SetAmount(0);
-            absorbed=true;
-            HealWounds(Caster,12);
-            if(Caster.Spawned)Cue(BattleCue.Heal);
-        }
     }
     string PatronFree(string id,int rank,bool spend)
     {

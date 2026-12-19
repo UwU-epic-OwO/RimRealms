@@ -11,7 +11,7 @@ Finish character building and magic before starting the creature roadmap. Keep C
 
 ## Later roadmap
 
-These are planned features. No external mod below is a required dependency. Keep ancestries, the bestiary and adventures independently configurable within RimRealms.
+Harmony and Vanilla Expanded Framework are required. Other integrations below are planned and optional. Keep ancestries, the bestiary and adventures independently configurable within RimRealms.
 
 ### 1. Creature framework
 
@@ -47,12 +47,12 @@ These are planned features. No external mod below is a required dependency. Keep
 
 - [ ] Build classed enemy encounters, factions, settlements, monster raids, quests, dungeons and dimensions on the shared systems. See [classed raiders](#classed-raiders) for hostile casting constraints.
 
-## Other optional integrations
+## Frameworks and optional integrations
 
 See the [Harmony and Vanilla Expanded Framework review](Frameworks.md) for test results, limitations and implementation candidates.
 
-- [ ] Prototype opportunity attacks from verified cell transitions. Check voluntary movement, disengagement, teleportation, forced movement and reaction loops with and without other pathing patches.
-- [ ] Separate physical shield eligibility from energy barrier conflicts. Validate Shield Master and Mage Armor with equipped VEF apparel and a projected field.
+- [ ] Stress-test opportunity attacks with other movement mods. Check voluntary movement, disengagement, teleportation, forced movement and reaction loops with and without other pathing patches.
+- [ ] Validate Shield Master and Mage Armor with equipped VEF apparel and a projected field.
 - [ ] Test a real VEF creature pack for granted abilities, warning graphics and duplicate attack riders before adding species profiles.
 
 ## Combat Extended

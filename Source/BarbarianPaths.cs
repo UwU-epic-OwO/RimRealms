@@ -175,6 +175,6 @@ public sealed partial class OriginComp
             Policy="When engaged with 3 / 2 / 1 eligible drafted colonists nearby, including yourself.",Use=()=>ZealPresence()
         };
         if(Zeal(14))yield return Toggle("divineGuard","Rage of the Gods",FeatureArt.Armor,divineGuard,()=>divineGuard=!divineGuard,
-            "While raging, automatically negate a hit of at least 20 damage every 24 colony hours.",zealReady==0?"Ready":"Spent");
+            "While raging, automatically prevent a fatal combat wound every 24 colony hours.",zealReady==0?"Ready":"Spent");
     }
 }

@@ -139,8 +139,9 @@ public sealed partial class OriginComp
         TickConditions();
         TickForm();
         TickDivine(delta);
+        if(build?.Level>0)TickCombat(delta);
+        if(rescuePending)ResolveRescue();
         if(build==null || build.Level==0) return;
-        TickCombat(delta);
         elapsed+=delta;
         if(elapsed<250) return;
         int sampled=elapsed-elapsed%250;

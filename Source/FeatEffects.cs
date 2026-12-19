@@ -77,7 +77,7 @@ public sealed partial class OriginComp
     void FeatDefense(ref DamageInfo hit){
         if(!Active || LostTraining || hit.Amount<=0 || !hit.Def.ExternalViolenceFor(Caster))return;
         if(speechEnd>PowerTick)hit.SetAmount(hit.Amount*.75f);
-        if(hit.Def.isExplosive && Build.HasFeat("Shield Master") && HasShield)hit.SetAmount(hit.Amount*.5f);
+        if(hit.Def.isExplosive && Build.HasFeat("Shield Master") && HasMasterShield)hit.SetAmount(hit.Amount*.5f);
         if(TypedResistance.IsSpellImpact(Caster,hit) || hit.Def.armorCategory?.defName is not ("Sharp" or "Blunt"))return;
         if(Build.HasFeat("Heavily Armored") && HeavyFeatArmor)hit.SetAmount(hit.Amount*.85f);
         if(Build.HasFeat("Moderately Armored") && FeatArmorTier==2)hit.SetAmount(hit.Amount*.88f);
@@ -149,12 +149,7 @@ public sealed partial class OriginComp
             hit.SetAmount(hit.Amount+12);
             victim.stances?.stagger.StaggerFor(120,.5f);
         }
-        if(weapon && TriggerFeat("Polearm Master")){
-            hit.SetAmount(hit.Amount+8);
-            victim.stances?.stagger.StaggerFor(120,.5f);
-        }
-        if(TriggerFeat("Sentinel"))victim.stances?.stagger.StaggerFor(120,.01f);
-        if(FeatOn("Shield Master") && HasShield && TriggerFeat("Shield Master"))victim.stances?.stagger.StaggerFor(120,.35f);
+        if(FeatOn("Shield Master") && HasMasterShield && TriggerFeat("Shield Master"))victim.stances?.stagger.StaggerFor(120,.35f);
         if(push && enemy!=null)ApplyBlow(enemy,"Push");
     }
 
@@ -176,8 +171,8 @@ public sealed partial class OriginComp
     IEnumerable<CombatAction> ExtraFeatCommands(){
         foreach(string name in combatFeats){
             if(!Build.HasFeat(name))continue;
-            bool reaction=name is "Boon of Fate" or "Defensive Duelist";
-            int due=name=="Defensive Duelist"?reactionUntil:FeatDue(name);
+            bool reaction=name is "Boon of Fate" or "Defensive Duelist" or "Polearm Master" or "Sentinel";
+            int due=name is "Defensive Duelist" or "Polearm Master" or "Sentinel"?reactionUntil:FeatDue(name);
             yield return new CombatAction{
                 Id="trigger"+name.Replace(" ",""),Name=name,Description=ClassCatalog.Choice(name).Description,
                 Kind=reaction?TrayKind.Reactions:TrayKind.Martial,Icon=FeatureArt.FeatIcon(name),

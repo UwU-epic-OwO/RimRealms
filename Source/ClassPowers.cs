@@ -13,13 +13,22 @@ public sealed partial class OriginComp
     Pawn Caster => (Pawn)parent;
     static int PowerTick => Find.TickManager?.TicksGame ?? 0;
     bool Armored => barrier > 0 && armorUntil > PowerTick;
+    bool HasMasterShield {
+        get {
+            if(HasShield)return true;
+            if(Caster.apparel!=null)
+                foreach(var item in Caster.apparel.WornApparel)
+                    if(item.GetComp<VEF.Apparels.CompShield>() is {equippedOffHand:true,UsableNow:true})return true;
+            return false;
+        }
+    }
     bool HasShield
     {
         get
         {
             if(Caster.apparel!=null)
                 foreach(var item in Caster.apparel.WornApparel)
-                    if(item.GetComp<CompShield>()!=null) return true;
+                    if(item.GetComp<CompShield>()!=null || item.GetComp<VEF.Apparels.CompShieldBubble>()!=null) return true;
             return false;
         }
     }

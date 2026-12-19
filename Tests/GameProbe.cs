@@ -116,6 +116,16 @@ public sealed partial class GameProbe : GameComponent
         {
             frames++;
             if(frames==1 && GenCommandLine.CommandLineArgPassed("rrframeworks"))FrameworkChecks.Verify(Check,Report);
+            if(GenCommandLine.CommandLineArgPassed("rrhooks")){
+                if(frames==12){
+                    Find.TickManager.Pause();
+                    Find.CurrentMap.mapPawns.FreeColonistsSpawned.First(p=>p.Awake() && !p.WorkTagIsDisabled(WorkTags.Violent))
+                        .GetComp<OriginComp>().CheckHooks(Check,Report);
+                    Report("Hooks complete");
+                    UnityEngine.Application.Quit();
+                }
+                return;
+            }
             if(GenCommandLine.CommandLineArgPassed("rrcontrol")){ConditionTest(reload,Check,Report);return;}
             if(GenCommandLine.CommandLineArgPassed("rrscores")){
                 ProbeScores(reload,Check,Shot,Report);return;

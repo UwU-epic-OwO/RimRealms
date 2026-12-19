@@ -65,7 +65,7 @@ public static partial class ClassCatalog
         TypedSub(Warlock, "Celestial", 3, "Celestial Spells", "Unlock the Celestial spell list.");
         Sub(Warlock, "Celestial", 6, "Radiant Soul", "Halve radiant damage, build immunity faster and hit harder in melee.", "ImmunityGainSpeed", 18, "MeleeDamageFactor", 12);
         Sub(Warlock, "Celestial", 10, "Celestial Resilience", "Ranked Warlock spells grant a 30-second ward equal to your Warlock level. Heal faster and withstand more pain.", "InjuryHealingFactor", 30, "PainShockThreshold", 12);
-        Sub(Warlock, "Celestial", 14, "Searing Vengeance", "Once per day, automatically block a direct hit of at least 20 damage and heal 12 injury points. Shorten melee cooldown.", "MeleeCooldownFactor", -15);
+        Sub(Warlock, "Celestial", 14, "Searing Vengeance", "Once per day, heal up to 40 injury points when you or an ally within 12 cells falls in battle. Shorten melee cooldown.", "MeleeCooldownFactor", -15);
 
         TypedSub(Warlock, "Fiend", 3, "Fiend Spells", "Unlock the Fiend spell list.");
         Sub(Warlock, "Fiend", 3, "Dark One's Blessing", "Gain a 30-second ward after defeating an enemy, equal to Warlock level plus Charisma modifier (minimum bonus 1). Improve pain tolerance and healing.", "PainShockThreshold", 10, "InjuryHealingFactor", 15);

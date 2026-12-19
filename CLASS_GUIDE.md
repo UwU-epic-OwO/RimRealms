@@ -85,11 +85,11 @@ Choose one free origin feat at your first character level. An improvement gives 
 - **Mounted Combatant** · Train mounts more easily. A nearby allied animal within 3 cells grants 25% extra weapon damage. · +1 to STR / DEX / WIS · Train Animal Chance +40%, Tame Animal Chance +15% · [Revisit](Design/FeatReview.md)
 - **Piercer** · Every 6 seconds, a piercing hit bypasses armor and deals 25% more damage. · +1 to STR / DEX
 - **Poisoner** · Every 6 seconds, a weapon hit inflicts 12% toxic buildup before resistance. · +1 to DEX / INT · Drug Synthesis Speed +40%
-- **Polearm Master** · Every 6 seconds, a melee weapon hit adds 8 damage and staggers the target for 2 seconds. · +1 to STR / DEX · [Revisit](Design/FeatReview.md)
+- **Polearm Master** · With a melee weapon, you can also make an opportunity attack when a foe enters your reach. · +1 to STR / DEX · [Revisit](Design/FeatReview.md)
 - **Ritual Caster** · Perform a brief rite to restore a spent first-rank slot once per colony day. Study ritual texts faster. · +1 to INT / WIS / CHA · Reading Speed +35% · [Revisit](Design/FeatReview.md)
-- **Sentinel** · A melee hit can halt an enemy for 2 seconds. Recharges in 6 seconds. · +1 to STR / DEX · [Revisit](Design/FeatReview.md)
+- **Sentinel** · Your opportunity attacks ignore Withdraw and Step of the Wind. A damaging hit stops movement for 2 seconds. · +1 to STR / DEX · [Revisit](Design/FeatReview.md)
 - **Shadow Touched** · In dim light, gain 35% melee dodge and 25% movement speed. Evade traps more easily. · +1 to INT / WIS / CHA · Pawn Trap Spring Chance -35% · [Revisit](Design/FeatReview.md)
-- **Shield Master** · While wearing a shield belt, halve direct explosive damage and stagger enemies on melee hits every 6 seconds. · +1 to STR · [Revisit](Design/FeatReview.md)
+- **Shield Master** · With a personal energy shield or usable off-hand shield, halve direct explosive damage and stagger enemies on melee hits every 6 seconds. · +1 to STR · [Revisit](Design/FeatReview.md)
 - **Skill Expert** · Learn one new proficiency and upgrade a trained proficiency to expertise. · +1 to STR / DEX / CON / INT / WIS / CHA
 - **Skulker** · Move quietly through the wilds and evade traps. · +1 to DEX · Hunting Stealth +60%, Pawn Trap Spring Chance -65% · [Revisit](Design/FeatReview.md)
 - **Slasher** · A slashing hit can halve movement for 4 seconds. Recharges in 6 seconds. · +1 to STR / DEX
@@ -281,7 +281,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 3 | **Divine Fury** · While raging, deal 8 + half your Barbarian level in extra radiant damage on a melee hit every 6 seconds.<br>**Warrior of the Gods** · Heal up to 12 points of fresh injuries. You have four uses, five at Barbarian 6, six at 12 and seven at 17. Each returns after 24 hours. |
 | 6 | **Fanatical Focus** · Once per Rage, automatically reroll a failed saving throw. |
 | 10 | **Zealous Presence** · Inspire yourself and classed colonists within 8 cells for 12 seconds, improving accuracy and global work speed by 30%. Recharges in 24 hours. |
-| 14 | **Rage of the Gods** · While raging, negate a hit of at least 20 damage. Recharges in 24 hours. |
+| 14 | **Rage of the Gods** · While raging, prevent a fatal combat wound. Recharges in 24 hours. |
 
 ## Bard
 
@@ -646,7 +646,7 @@ When loading an older save, duplicate training changes to an available proficien
 |---:|---|
 | 3 | **Oath Spells** · Your oath adds spells to the spellbook as your Paladin level rises.<br>**Nature's Wrath** · Spend Channel Divinity to restrain visible foes within 4 cells for 3 seconds. They cannot move, take −4 accuracy and have disadvantage on Dexterity saves. Strength negates. |
 | 7 | **Aura of Warding** · You and allies in your aura take half necrotic, psychic and radiant damage. |
-| 15 | **Undying Sentinel** · Mend injuries faster and withstand greater pain. Injury Healing Factor +50%, Pain Shock Threshold +15% |
+| 15 | **Undying Sentinel** · Once per day, prevent a fatal combat wound. Mend injuries faster and withstand greater pain. Injury Healing Factor +50%, Pain Shock Threshold +15% |
 | 20 | **Elder Champion** · Once per day for 60 seconds, heal 4 injury points each second and reduce melee recovery time by 40%. |
 
 ### Oath of Vengeance
@@ -892,7 +892,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 3 | **Healing Light** (active). You heal up to 7–24 points of injury damage on yourself or an ally you can see within 12 cells.<br>Recharges in 24 hours.<br>**Celestial Spells** · Unlock the Celestial spell list. |
 | 6 | **Radiant Soul** · Halve radiant damage, build immunity faster and hit harder in melee. Immunity Gain Speed +18%, Melee Damage Factor +12% |
 | 10 | **Celestial Resilience** · Ranked Warlock spells grant a 30-second ward equal to your Warlock level. Heal faster and withstand more pain. Injury Healing Factor +30%, Pain Shock Threshold +12% |
-| 14 | **Searing Vengeance** · Once per day, automatically block a direct hit of at least 20 damage and heal 12 injury points. Shorten melee cooldown. Melee Cooldown Factor -15% |
+| 14 | **Searing Vengeance** · Once per day, heal up to 40 injury points when you or an ally within 12 cells falls in battle. Shorten melee cooldown. Melee Cooldown Factor -15% |
 
 ### Fiend
 

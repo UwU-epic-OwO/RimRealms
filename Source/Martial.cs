@@ -81,7 +81,7 @@ public static partial class ClassCatalog
         MartialFeature(Barbarian, 3, "Warrior of the Gods", "Heal up to 12 points of fresh injuries. You have four uses, five at Barbarian 6, six at 12 and seven at 17. Each returns after 24 hours.", "Zealot");
         MartialFeature(Barbarian, 6, "Fanatical Focus", "Once per Rage, automatically reroll a failed saving throw.", "Zealot");
         MartialFeature(Barbarian, 10, "Zealous Presence", "Inspire yourself and classed colonists within 8 cells for 12 seconds, improving accuracy and global work speed by 30%. Recharges in 24 hours.", "Zealot");
-        MartialFeature(Barbarian, 14, "Rage of the Gods", "While raging, negate a hit of at least 20 damage. Recharges in 24 hours.", "Zealot");
+        MartialFeature(Barbarian, 14, "Rage of the Gods", "While raging, prevent a fatal combat wound. Recharges in 24 hours.", "Zealot");
 
 
         Subclasses(Monk, "Warrior of Mercy", "Warrior of Shadow", "Warrior of the Elements", "Warrior of the Open Hand");
@@ -232,7 +232,7 @@ public static partial class ClassCatalog
 
         TypedSub(Paladin, "Oath of the Ancients", 3, "Nature's Wrath", "Spend Channel Divinity to restrain visible foes within 4 cells for 3 seconds. They cannot move, take −4 accuracy and have disadvantage on Dexterity saves. Strength negates.");
         TypedSub(Paladin, "Oath of the Ancients", 7, "Aura of Warding", "You and allies in your aura take half necrotic, psychic and radiant damage.");
-        Sub(Paladin, "Oath of the Ancients", 15, "Undying Sentinel", "Mend injuries faster and withstand greater pain.", "InjuryHealingFactor", 50, "PainShockThreshold", 15);
+        Sub(Paladin, "Oath of the Ancients", 15, "Undying Sentinel", "Once per day, prevent a fatal combat wound. Mend injuries faster and withstand greater pain.", "InjuryHealingFactor", 50, "PainShockThreshold", 15);
         TypedSub(Paladin, "Oath of the Ancients", 20, "Elder Champion", "Once per day for 60 seconds, heal 4 injury points each second and reduce melee recovery time by 40%.");
 
         TypedSub(Paladin, "Oath of Vengeance", 3, "Vow of Enmity", "Spend Channel Divinity to single out one foe within 12 cells. For 30 seconds your weapon hits deal 12 extra radiant damage to that foe.");

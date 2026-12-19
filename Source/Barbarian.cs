@@ -105,7 +105,10 @@ public sealed partial class OriginComp
         bool success=RollSave(Caster.thingIDNumber,Caster.LabelShort,Ability.CON,relentlessDC,"Relentless Rage");
         relentlessDC=Math.Min(100,relentlessDC+5);
         relentlessReset=PowerTick+SlotDay/4;
-        if(success && HealWounds(Caster,2*BarbarianRank))Cue(BattleCue.Fury);
+        if(success && HealWounds(Caster,2*BarbarianRank)){
+            standPending=rescuePending=false;
+            Cue(BattleCue.Fury);
+        }
     }
 
     void StrikeEffects(Pawn target,ref DamageInfo hit,bool melee){

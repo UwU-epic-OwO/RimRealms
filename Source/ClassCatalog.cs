@@ -84,11 +84,11 @@ public static partial class ClassCatalog
         Grant("Mounted Combatant","Train mounts more easily. A nearby allied animal within 3 cells grants 25% extra weapon damage.","TrainAnimalChance",40,"TameAnimalChance",15);
         Grant("Piercer","Every 6 seconds, a piercing hit bypasses armor and deals 25% more damage.");
         Grant("Poisoner","Every 6 seconds, a weapon hit inflicts 12% toxic buildup before resistance.","DrugSynthesisSpeed",40);
-        Grant("Polearm Master","Every 6 seconds, a melee weapon hit adds 8 damage and staggers the target for 2 seconds.");
+        Grant("Polearm Master","With a melee weapon, you can also make an opportunity attack when a foe enters your reach.");
         Grant("Ritual Caster","Perform a brief rite to restore a spent first-rank slot once per colony day. Study ritual texts faster.","ReadingSpeed",35);
-        Grant("Sentinel","A melee hit can halt an enemy for 2 seconds. Recharges in 6 seconds.");
+        Grant("Sentinel","Your opportunity attacks ignore Withdraw and Step of the Wind. A damaging hit stops movement for 2 seconds.");
         Grant("Shadow Touched","In dim light, gain 35% melee dodge and 25% movement speed. Evade traps more easily.","PawnTrapSpringChance",-35);
-        Grant("Shield Master","While wearing a shield belt, halve direct explosive damage and stagger enemies on melee hits every 6 seconds.");
+        Grant("Shield Master","With a personal energy shield or usable off-hand shield, halve direct explosive damage and stagger enemies on melee hits every 6 seconds.");
         Grant("Skill Expert","Learn one new proficiency and upgrade a trained proficiency to expertise.");
         Grant("Skulker","Move quietly through the wilds and evade traps.","HuntingStealth",60,"PawnTrapSpringChance",-65);
         Grant("Slasher","A slashing hit can halve movement for 4 seconds. Recharges in 6 seconds.");

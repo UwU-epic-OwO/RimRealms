@@ -14,7 +14,7 @@ public sealed partial class OriginComp
     internal const int ArcanePages=5;
     internal static readonly (string id,string name,int rank,int icon,string school,string detail)[] Pages={
         ("bolt","Fire Bolt",0,FeatureArt.Bolt,"Evocation","You hurl a mote of flame at a creature. The bolt can ignite the ground or strike a creature in its path."),
-        ("armor","Mage Armor",1,FeatureArt.Armor,"Abjuration","A shimmering ward surrounds you, absorbing ranged damage. You can wear armor beneath it. A shield belt suppresses the ward."),
+        ("armor","Mage Armor",1,FeatureArt.Armor,"Abjuration","A shimmering ward surrounds you, absorbing ranged damage. You can wear armor beneath it. A personal energy shield suppresses the ward."),
         ("shield","Shield",1,FeatureArt.Slot,"Abjuration","A barrier springs up before you. If you raise it in response to a blow, it protects you from that blow as well."),
         ("ray","Scorching Ray",2,FeatureArt.Ray,"Evocation","You loose three rays of fire at a creature. The flames can spread to nearby allies and buildings."),
         ("haste","Haste",3,FeatureArt.Haste,"Transmutation","Your movements quicken. You move and work twice as fast, and take half as long to aim and recover between attacks."),
@@ -25,7 +25,7 @@ public sealed partial class OriginComp
         ("bless", "Bless", 1, 104, "Enchantment", "You bless up to three allies within 5 cells of your chosen ally. Each gains +3 to melee and shooting accuracy. Repeated blessings do not stack."),
         ("restore", "Lesser Restoration", 2, 105, "Abjuration", "Your touch ends one common disease, infection, poisoning or ailment affecting sight or hearing."),
         ("massWord", "Mass Healing Word", 3, 106, "Abjuration", "Your voice carries healing magic to one creature and up to five allies within 6 cells of it. The most grievously wounded receive aid first."),
-        ("deathWard", "Death Ward", 4, 107, "Abjuration", "Your touch wards a creature against a mighty blow. The ward negates the next external hit that would deal at least 20 damage, then fades."),
+        ("deathWard", "Death Ward", 4, 107, "Abjuration", "Your touch guards a creature against death. The ward fades when it prevents a fatal combat wound or the killing word."),
         ("massCure", "Mass Cure Wounds", 5, 108, "Abjuration", "Healing light pours over a creature and up to five allies within 6 cells of it. The most grievously wounded receive aid first."),
         ("heal", "Heal", 6, 109, "Abjuration", "A surge of life closes a creature’s wounds and cures blood loss, common diseases, poisons and ailments of sight or hearing."),
         ("regenerate", "Regenerate", 7, 110, "Transmutation", "Your touch can restore one missing natural limb or digit. Wounds continue to close at 1 point per second. Installed prosthetics remain in place."),

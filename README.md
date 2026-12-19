@@ -1,8 +1,17 @@
 # RimRealms – Dungeons & Drop Pods
 
-RimWorld 1.7.5041, Core only. Enable **RimRealms – Dungeons & Drop Pods** in Mods, restart, then select a pawn on a map and open **Attributes**. The former RimDND package ID, internal assembly and save keys are unchanged. Replace any previous installation in place. Make a backup before testing on a long-running save.
+RimWorld 1.7.5041. Load [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077), Core, [Vanilla Expanded Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013), then RimRealms. DLC remains optional. Enable **RimRealms – Dungeons & Drop Pods** in Mods, restart, then select a pawn on a map and open **Attributes**. The former RimDND package ID, internal assembly and save keys are unchanged. Replace any previous installation in place. Make a backup before testing on a long-running save.
 
 Free, unofficial development project. Original contributions are licensed under [CC BY-NC-SA 4.0](LICENSE). See [rights and attribution](NOTICE.md) for the RimWorld and SRD terms.
+
+## Combat reactions
+
+Draft a classed colonist and open **Reactions**. Opportunity Attack uses the pawn’s normal melee attack when a visible enemy walks out of adjacency. It shares the six-second reaction timer. The fighter must be free to attack. Pause automation or disable the toggle to save your reaction.
+
+* **Polearm Master** also reacts on entry with a melee weapon. **Sentinel** halts movement for two seconds on a damaging opportunity hit and catches enemies using Withdraw or Step of the Wind. Direct teleports do not provoke.
+* **Shield Master** recognizes vanilla shield belts, VEF personal energy bubbles and usable VEF off-hand shields. Physical shields work alongside Mage Armor. A projected field gives no personal shield benefits. A content mod must supply the VEF gear.
+* **Death Ward**, **Rage of the Gods** and **Undying Sentinel** check a combat wound after armor and storyteller protection, in that order. Earlier wounds remain. Death Ward also stops an instant Power Word Kill. Disease, bleeding out and direct kills from other mods bypass the injury check.
+* **Searing Vengeance** heals up to 40 fresh injury points after you or an ally falls in combat within 12 cells. Self-recovery takes priority. RimWorld determines whether the patient can stand again.
 
 ## Character controls
 
@@ -274,7 +283,7 @@ Select a classed colonist and open **Martial**, **Spells** or **Reactions** besi
 - Automation starts off per ability and requires a drafted pawn. The **Auto** command pauses or resumes all automatic actions without changing individual preferences. Manual orders stay available. Reactions never open a prompt.
 - Action Surge and War Priest make an extra adjacent melee strike during recovery. Battle Masters choose their first maneuver during leveling and learn two more from Martial. Choices include Parry, Precision Attack, Quick Toss and Lunging Attack.
 - Automatic fire considers engaged hostiles and wild animals under a direct player attack order. Casters stand still to cast and can begin a projectile during weapon recovery. Aiming and firing bursts take priority. Cautious, Balanced and Eager reach 8, 16 and 24 cells. Bystanders and structures can block automatic fire. Grass is allowed and can ignite.
-- The first arcane spells are Fire Bolt, Mage Armor, Shield, Scorching Ray and self-targeted Haste. The spell tray shows shared slots by rank. Fire can hit allies and start fires. Automated attacks check the lane and target area again at release. Moving targets and spreading fire remain dangerous. Ordinary armor works with Mage Armor. A shield belt suspends the ward.
+- The first arcane spells are Fire Bolt, Mage Armor, Shield, Scorching Ray and self-targeted Haste. The spell tray shows shared slots by rank. Fire can hit allies and start fires. Automated attacks check the lane and target area again at release. Moving targets and spreading fire remain dangerous. Ordinary armor works with Mage Armor. A shield belt or worn VEF personal bubble suspends the ward.
 
 [Quick spells](Screenshots/QuickSpells.png) · [Martial](Screenshots/MartialTray.png) · [Spell details](Screenshots/SpellTray.png) · [Shield settings](Screenshots/ReactionTray.png)
 
@@ -393,6 +402,6 @@ The development build supports `-rimdndscreens` with a dedicated test profile co
 
 Use PowerShell and a .NET SDK (8 or newer). Run `./Build.ps1` to compile the release DLL against the local game. Pass `-GameDir` for another install. Run `./Tests/Check.ps1` in a fresh PowerShell 7.6 process for the assembly and definition checks. Use a new process after rebuilding to avoid reusing the previously loaded DLL.
 
-Deploy **About**, **Assemblies**, **Defs**, **Patches**, **Languages**, **Textures**, **LICENSE** and **NOTICE.md** under one RimRealms mod folder. Keep the project and test profiles outside the game's Mods directory. Harmony, Vanilla Expanded Framework and DLC are optional. See the [framework compatibility tests](Design/Frameworks.md). Run `./Tests/Progression.ps1` in a separate PowerShell process for XP, training, saves and all 48 subclasses and mixed builds.
+Deploy **About**, **Assemblies**, **Defs**, **Patches**, **Languages**, **Textures**, **LICENSE** and **NOTICE.md** under one RimRealms mod folder. Keep the project and test profiles outside the game's Mods directory. Build.ps1 accepts -WorkshopDir pointing at the Steam Workshop 294100 folder containing both required frameworks. See the [framework compatibility tests](Design/Frameworks.md). Run `./Tests/Progression.ps1` in a separate PowerShell process for XP, training, saves and all 48 subclasses and mixed builds.
 
 `Build.ps1 -Smoke` writes a separate development DLL to Tests/Probe. The probe is for an isolated test profile only. With the explicit -rimdndprobe argument it opens the sheet, writes a test save and exits. Use `-rrlanding` separately with Core and RimRealms in a clean profile without an autostart save to generate a Crashlanded world, apply point buy and a rearranged roll on separate pawns, check their scores after the pods open, and spend both joining allowances. Adding `-rrpsi` exercises both psionic subclasses in the same disposable colony with or without Royalty. The test writes screenshots and `landing.txt` to the test profile and exits. For combat conditions, run the probe with `-rimdndclass -rrcontrol` on a disposable three-colonist test save, then load its ConditionCheck save with `-rimdndclass -rrcontrol -rimdndreload` to verify expiry and live firing. Include both Defs and Patches when installing. Never ship that DLL. See DESIGN.md for balancing assumptions and planned features.

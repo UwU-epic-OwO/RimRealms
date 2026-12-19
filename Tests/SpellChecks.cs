@@ -68,7 +68,8 @@ public sealed partial class OriginComp
         var hit=new DamageInfo(DamageDefOf.Bullet,25);
         bool stopped=false;
         DivineGuard(ref hit,ref stopped);
-        check(stopped && deathEnd==0,"Consume heavy hit ward");
+        check(!stopped && deathEnd>PowerTick,"Keep Death Ward until injury resolution");
+        deathEnd=0;
         check(BeginSpell("bless",1,Caster) && ReleaseSpell() && BlessBonus==3 && !Eligible("bless",Caster),"Bless does not stack");
         blessEnd=0;divineReady=null;
         float work=Caster.GetStatValue(StatDefOf.WorkSpeedGlobal);

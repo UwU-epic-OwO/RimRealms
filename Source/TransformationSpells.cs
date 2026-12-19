@@ -79,7 +79,7 @@ public sealed partial class OriginComp
             if(t.Thing is not Pawn p || !ManualTarget(id,p))return;
             var c=p.GetComp<OriginComp>();
             int vitality=c.KillWordHealth;
-            string outcome=id=="pws"?(vitality<=150?"Stun up to 24s":"Stun up to 6s"):c.deathEnd>PowerTick?"Death Ward":vitality<=100?"Instant death":"45 necrotic damage";
+            string outcome=id=="pws"?(vitality<=150?"Stun up to 24s":"Stun up to 6s"):vitality<=100 && c.deathEnd>PowerTick?"Death Ward":vitality<=100?"Instant death":"45 necrotic damage";
             GenUI.DrawMouseAttachment(null,$"{vitality} vitality  ·  {outcome}");
         });
     }
@@ -89,7 +89,7 @@ public sealed partial class OriginComp
         if(id=="pwk"){
             subject.Contact(Caster);
             CombatFeedback.Play(BattleCue.Cast,target.DrawPos,target.Map,true);
-            if(subject.deathEnd>PowerTick){
+            if(subject.KillWordHealth<=100 && subject.deathEnd>PowerTick){
                 subject.deathEnd=0;
                 subject.Cue(BattleCue.Block);
                 MoteMaker.ThrowText(target.DrawPos,target.Map,"Death Ward");

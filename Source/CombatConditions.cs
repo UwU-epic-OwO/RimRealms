@@ -10,7 +10,7 @@ namespace RimDND;
 [Flags]
 internal enum Condition {
     None=0, Frightened=1, Charmed=2, Restrained=4, Grappled=8, Prone=16,
-    Stunned=32, Incapacitated=64, Blinded=128, Invisible=256, Fleeing=512, Silenced=1024, Veiled=2048
+    Stunned=32, Incapacitated=64, Blinded=128, Invisible=256, Fleeing=512, Silenced=1024, Veiled=2048, Halted=4096
 }
 
 // The native state owns the mind effect. Never try to recover a replacement state.
@@ -46,10 +46,12 @@ public sealed class JobGiver_CombatMind : ThinkNode_JobGiver
 
 public sealed partial class OriginComp
 {
-    int rootEnd,gripEnd,proneEnd;
+    int haltEnd,rootEnd,gripEnd,proneEnd;
     Pawn grappler;
     bool ownsLock,twistEnabled=true;
     void ExposeConditions(){
+        Scribe_Values.Look(ref haltEnd,"rrHaltEnd");
+        ExposeHooks();
         Scribe_Values.Look(ref rootEnd,"rrRootEnd");
         Scribe_Values.Look(ref gripEnd,"rrGripEnd");
         Scribe_Values.Look(ref proneEnd,"rrProneEnd");
@@ -57,12 +59,12 @@ public sealed partial class OriginComp
         Scribe_References.Look(ref grappler,"rrGrappler");
         Scribe_Values.Look(ref twistEnabled,"rrBeguilingTwist",true);
     }
-    const Condition PhysicalLocks=Condition.Restrained|Condition.Grappled|Condition.Prone;
+    const Condition PhysicalLocks=Condition.Halted|Condition.Restrained|Condition.Grappled|Condition.Prone;
     const Condition Openings=PhysicalLocks|Condition.Stunned|Condition.Frightened|Condition.Charmed|
         Condition.Incapacitated|Condition.Blinded|Condition.Fleeing;
     internal bool Controlled(Condition mask){
         var p=Caster;
-        if((mask&Condition.Restrained)!=0 && rootEnd>PowerTick ||
+        if((mask&Condition.Halted)!=0 && haltEnd>PowerTick || (mask&Condition.Restrained)!=0 && rootEnd>PowerTick ||
            (mask&Condition.Grappled)!=0 && gripEnd>PowerTick && GripValid ||
            (mask&Condition.Prone)!=0 && proneEnd>PowerTick)return true;
         if((mask&Condition.Silenced)!=0 && Silenced || (mask&Condition.Veiled)!=0 && cloakEnd>PowerTick)return true;
@@ -118,6 +120,7 @@ public sealed partial class OriginComp
         if(!Caster.Spawned || Caster.Dead || Caster.Downed || ticks<=0)return;
         int end=PowerTick+ticks;
         switch(kind){
+            case Condition.Halted:haltEnd=Math.Max(haltEnd,end);break;
             case Condition.Restrained:rootEnd=Math.Max(rootEnd,end);break;
             case Condition.Grappled:
                 if(end<gripEnd && GripValid)return;
@@ -134,14 +137,15 @@ public sealed partial class OriginComp
     // stances survive restraint. Release only a suspension we acquired ourselves.
     void SyncLock(){
         if(Caster.pather is not { } path)return;
-        if(rootEnd>PowerTick || proneEnd>PowerTick || gripEnd>PowerTick && GripValid){
+        if(haltEnd>PowerTick || rootEnd>PowerTick || proneEnd>PowerTick || gripEnd>PowerTick && GripValid){
             if(!path.debugDisabled){path.debugDisabled=true;ownsLock=true;}
         }else if(ownsLock){path.debugDisabled=false;ownsLock=false;}
     }
     void TickConditions(){
         if(Caster.MentalState is CombatMind m)m.CheckEnd();
-        if((rootEnd|gripEnd|proneEnd)==0 && !ownsLock)return;
+        if((haltEnd|rootEnd|gripEnd|proneEnd)==0 && !ownsLock)return;
         bool changed=false;
+        if(haltEnd!=0 && haltEnd<=PowerTick){haltEnd=0;changed=true;}
         if(rootEnd!=0 && rootEnd<=PowerTick){rootEnd=0;changed=true;}
         if(proneEnd!=0 && proneEnd<=PowerTick){proneEnd=0;changed=true;}
         if(gripEnd!=0 && (gripEnd<=PowerTick || !GripValid)){gripEnd=0;grappler=null;changed=true;}
@@ -150,7 +154,7 @@ public sealed partial class OriginComp
     }
     void ClearConditions(){
         if((rootEnd|proneEnd)!=0)Invalidate();
-        rootEnd=gripEnd=proneEnd=0;grappler=null;
+        haltEnd=rootEnd=gripEnd=proneEnd=0;grappler=null;
         SyncLock();
         if(Caster.MentalState is CombatMind m && !Caster.Dead)m.RecoverFromState();
     }
@@ -160,7 +164,7 @@ public sealed partial class OriginComp
         void Info(string label,int end){
             if(end>PowerTick)title=(title==null?"":title+"   ·   ")+label+" "+Remaining(end);
         }
-        Info("Restrained",rootEnd);Info("Grappled",gripEnd);Info("Prone",proneEnd);
+        Info("Halted",haltEnd);Info("Restrained",rootEnd);Info("Grappled",gripEnd);Info("Prone",proneEnd);
         if(Caster.MentalState is CombatMind m)Info(m.Fear?"Frightened":"Charmed",m.until);
         return title;
     }
