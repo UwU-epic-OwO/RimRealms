@@ -13,7 +13,7 @@ public sealed partial class OriginComp
         "creation" or "landAid" or "cavalcade"=>"Nearby injured ally at or below 50% / 75% / 100% health.",
         "implosion"=>"At least 3 / 2 / 1 visible hostiles within 7 cells.",
         "flesh" or "mantle"=>"While moving. "+CombatPolicy,
-        "bastion"=>"Ward at or below 0 / 10 / 25. "+CombatPolicy,
+        "bastion"=>"Bastion at or below 0 / 10 / 25. "+CombatPolicy,
         "font" or "naturalRecovery"=>"Recover a spent slot in combat. "+CombatPolicy,
         "innate" or "over" or "wildCompanion"=>CombatPolicy,
         "commandFoe"=>"Charm a humanoid engaged within 4 / 8 / 12 cells. Skip stunned targets.",
@@ -58,7 +58,7 @@ public sealed partial class OriginComp
         if(Auto("magicalCunning",PactUsed>=PactCapacity?1:PactUsed>=CunningLimit?2:3,true) && CunningProblem==null){
             UseCunning();return true;
         }
-        if(Mode("bastion")!=AutoMode.Off && Auto("bastion",danger,Charges("sorcery",Sorcerer)<4) && arcaneWard<=(Mode("bastion") switch{
+        if(Mode("bastion")!=AutoMode.Off && Auto("bastion",danger,Charges("sorcery",Sorcerer)<4) && bastion<=(Mode("bastion") switch{
             AutoMode.Cautious=>0,AutoMode.Balanced=>10,_=>25}) && Talent("bastion"))return true;
         if(Auto("oathPower",danger,true) && OathProblem()==null &&
             (Oath!=DevotionOath || PrayerEnemies(Caster,6).Length>0)){

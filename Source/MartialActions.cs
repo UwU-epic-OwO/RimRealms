@@ -303,7 +303,7 @@ public sealed partial class OriginComp
     public void EnemyDefeated(Pawn victim)
     {
         FeatDefeat(victim);
-        if(Active && Patron("Fiend") && victim.HostileTo(Caster))PatronWard(PactLevel+Math.Max(1,SaveMod(Ability.CHA)));
+        if(Active && Patron("Fiend") && victim.HostileTo(Caster))GrantTemp(PactLevel+Math.Max(1,SaveMod(Ability.CHA)),"Dark One's Blessing",PowerTick+1800);
         if (lunging || !Knows(3) || !Auto("lunge",1,DiceLeft==1) || CastingSpell ||
             Caster.CurJob?.def!=JobDefOf.AttackMelee || Caster.CurJob.targetA.Thing!=victim ||
             Caster.jobs.jobQueue.Count!=0 || !Caster.Position.AdjacentTo8WayOrInside(victim.Position)) return;

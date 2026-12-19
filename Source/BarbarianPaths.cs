@@ -11,7 +11,6 @@ public sealed partial class OriginComp
 {
     bool rootsOn=true,furyOn=true,fanaticOn=true,divineGuard=true,focusSpent,treeOn=true;
     int branchesReady,travelReady,pathStrikeReady,godsReady;
-    float treePool;
     bool Tree(int rank)=>PathIs(C.Barbarian,rank,"World Tree");
     bool Zeal(int rank)=>PathIs(C.Barbarian,rank,"Zealot");
     int GodsCapacity=>HeroCapacity(C.Barbarian)+1;
@@ -26,35 +25,25 @@ public sealed partial class OriginComp
         Scribe_Values.Look(ref travelReady,"rrTreeReady");
         Scribe_Values.Look(ref pathStrikeReady,"rrPathStrikeReady");
         Scribe_Values.Look(ref godsReady,"rrGodsReady");
-        Scribe_Values.Look(ref treePool,"rrTreePool");
     }
     void StartPathRage(){
         focusSpent=false;
-        treePool=Tree(3)?12+2*Build.Rank(C.Barbarian):0;
+        if(!treeOn || !Tree(3))return;
+        int points=12+2*BarbarianRank;
+        GrantTemp(points,"Vitality of the Tree",rageLimit,true);
+        if(Caster.Faction==null || !Caster.Spawned)return;
+        foreach(var dir in GenAdj.AdjacentCells){
+            var pos=Caster.Position+dir;
+            if(pos.InBounds(Caster.Map) && pos.GetFirstPawn(Caster.Map) is Pawn ally &&
+                Friendly(ally) && !ally.Downed && InSight(Caster,ally,1.5f))
+                ally.GetComp<OriginComp>()?.GrantTemp(points/2,"Vitality of the Tree",PowerTick+360);
+        }
     }
     bool TryFanaticalFocus(){
         if(!Raging || !Zeal(6) || !fanaticOn || focusSpent || AutoPaused)return false;
         focusSpent=true;
         Cue(BattleCue.Fury);
         return true;
-    }
-    bool TreeGuard=>treePool>0 && treeOn && Raging && Ready && Tree(3);
-    void AbsorbTreeHit(ref float amount){
-        OriginComp guard=TreeGuard?this:null;
-        if(guard==null && Caster.Faction==Faction.OfPlayer)
-            foreach(var dir in GenAdj.AdjacentCells){
-                var pos=Caster.Position+dir;
-                if(!pos.InBounds(Caster.Map) || pos.GetFirstPawn(Caster.Map) is not Pawn p || p.Faction!=Caster.Faction ||
-                    p.GetComp<OriginComp>() is not OriginComp ally || !ally.TreeGuard || !InSight(Caster,p,1.5f))continue;
-                guard=ally;
-                break;
-            }
-        if(guard==null)return;
-        float blocked=Math.Min(amount,guard.treePool);
-        guard.treePool-=blocked;
-        amount-=blocked;
-        Cue(BattleCue.Block);
-        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,$"Vitality −{blocked:0.#}");
     }
     bool ResistRoots(Pawn p,string name)=>p.GetComp<OriginComp>()?.RollSave(Caster.thingIDNumber,Caster.LabelShort,
         Ability.STR,8+Proficiency+SaveMod(Ability.STR),name)!=false;
@@ -138,7 +127,7 @@ public sealed partial class OriginComp
             due>PowerTick?"Ready in "+Remaining(due):null;
         string Time(int due)=>due>PowerTick?Remaining(due):"Ready";
         if(Tree(3))yield return Toggle("treeWard","Vitality of the Tree",FeatureArt.Armor,treeOn,()=>treeOn=!treeOn,
-            $"Share a {12+2*Build.Rank(C.Barbarian)}-point ward with adjacent allies for the duration of each Rage.",Raging?$"{treePool:0.#} left":"On");
+            $"When Rage begins, gain {12+2*BarbarianRank} temporary HP until it ends. Adjacent allies gain {6+BarbarianRank} temporary HP for 6 seconds.","On");
         if(Tree(6))yield return new CombatAction{
             Id="branches",Name="Branches of the Tree",Icon=153,Kind=TrayKind.Martial,
             Description="Pull a visible foe within 10 cells to your side and restrain it for 1.5s. A Strength save negates both effects. Requires Rage. Recharges in 6s.",

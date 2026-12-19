@@ -51,6 +51,11 @@ public sealed partial class OriginComp
             check(!build.Take(C.Fighter,"","","","Interception") && build.Take(C.Fighter,"","","","Protection"),
                 "Champion selects a distinct second style");
             build=Progression.Unpack(build.Pack());
+            var gear=Caster.apparel.WornApparel.First();
+            var shield=new VEF.Apparels.CompShield{parent=gear,equippedOffHand=true};
+            check(!PhysicalShield && GuardBlock(50)==(CanIntercept?10+Proficiency:0),"Protection requires a physical shield");
+            gear.AllComps.Add(shield);
+            try{
             check(StyleActions().Count()==2 && GuardBlock(7)==0 && GuardBlock(18)==10+Proficiency && GuardBlock(50)==25,
                 "Both guards persist and only the stronger reduction applies");
             StyleActions().Single(a=>a.Id=="styleProtect").Use();
@@ -60,6 +65,7 @@ public sealed partial class OriginComp
             reactionUntil=0;
             pausedAutomation=true;
             check(GuardBlock(50)==0,"Global pause suppresses style guards");
+            }finally{gear.AllComps.Remove(shield);}
         }finally{
             (build,interceptStyle,protectStyle,reactionUntil,pausedAutomation)=state;
             Invalidate();

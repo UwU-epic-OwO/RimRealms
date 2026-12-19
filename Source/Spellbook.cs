@@ -52,7 +52,7 @@ public sealed partial class OriginComp
         ("greater", "Greater Restoration", 5, 131, "Abjuration", "Your touch removes one lasting affliction, such as a scar, cataracts or a bad back. You can also cure hypothermia or heatstroke. The creature’s age is unchanged."),
         ("antidote", "Protection from Poison", 2, 132, "Abjuration", "Your touch purges food poisoning and toxic buildup. The creature suffers half the usual exposure to toxins for the duration."),
         ("chill","Chill Touch",0,133,"Necromancy","Your touch deals 8 necrotic damage and prevents magical wound healing. The creature can still receive medical care and heal naturally."),
-        ("falseLife","False Life",1,134,"Necromancy","You draw on a semblance of life to absorb up to 16 damage. The spell leaves existing wounds unchanged."),
+        ("falseLife","False Life",1,134,"Necromancy","You draw on a semblance of life and gain 16 temporary HP. Only the higher pool remains. Existing wounds are unchanged."),
         ("enfeeble","Ray of Enfeeblement",2,135,"Necromancy","A sickly ray saps a foe’s strength. Its direct physical melee attacks deal half damage."),
         ("animate","Animate Dead",3,136,"Necromancy","You bind a spirit to a humanlike corpse or skeleton. The spirit performs simple chores and can be drafted and equipped. The body remains available for revival. The spirit drops its gear when the binding ends."),
         ("drain","Vampiric Touch",3,137,"Necromancy","You draw life from a creature of flesh, dealing 24 necrotic damage. Your wounds heal by half the damage dealt."),

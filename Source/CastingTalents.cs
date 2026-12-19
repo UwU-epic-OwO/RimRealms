@@ -9,7 +9,7 @@ namespace RimDND;
 public sealed partial class OriginComp
 {
     int innateEnd,overEnd,tranceEnd,fleshEnd;
-    float arcaneWard;
+    float arcaneWard,bastion,dragonWard;
     bool invoke,blessing;
     void ExposeTalents(){
         Scribe_Values.Look(ref tranceEnd,"rrTrance");
@@ -84,7 +84,9 @@ public sealed partial class OriginComp
             if(Caster.Spawned)Cue(BattleCue.Block);
             return;
         }
-        if(Active && arcaneWard>0)BlockImpact(ref hit,ref absorbed,ref arcaneWard);
+        if(Active && bastion>0)BlockImpact(ref hit,ref absorbed,ref bastion,"Bastion of Law");
+        if(!absorbed && Active && dragonWard>0)BlockImpact(ref hit,ref absorbed,ref dragonWard,"Draconic ward");
+        if(!absorbed && Active && arcaneWard>0)BlockImpact(ref hit,ref absorbed,ref arcaneWard,"Arcane Ward");
         if(absorbed || !Caster.Spawned || Caster.Faction!=Faction.OfPlayer || !RimDndMod.Included(Caster))return;
         foreach(var cell in GenRadial.RadialCellsAround(Caster.Position,4,true)){
             if(!cell.InBounds(Caster.Map))continue;
@@ -92,7 +94,7 @@ public sealed partial class OriginComp
             if(p==null || p==Caster || p.Faction!=Caster.Faction || p.Downed)continue;
             var ally=p.GetComp<OriginComp>();
             if(ally?.arcaneWard>0 && ally.PathIs(C.Wizard,6,"Abjuration") && ally.Ready && !ally.AutoPaused){
-                BlockImpact(ref hit,ref absorbed,ref ally.arcaneWard);
+                BlockImpact(ref hit,ref absorbed,ref ally.arcaneWard,"Projected Ward");
                 break;
             }
         }
@@ -109,7 +111,7 @@ public sealed partial class OriginComp
             images=Math.Max(images,2);
             imagesEnd=Math.Max(imagesEnd,PowerTick+1200);
         }
-        if(id=="earth" && PathIs(C.Sorcerer,18,"Draconic"))arcaneWard=Math.Max(arcaneWard,70);
+        if(id=="earth" && PathIs(C.Sorcerer,18,"Draconic"))dragonWard=Math.Max(dragonWard,70);
         if(PathIs(C.Sorcerer,3,"Wild Magic") && Rand.Chance(Sorcerer>=18?.5f:.2f)){
             bool restore=Charges("sorcery",Sorcerer)<Sorcerer && (Sorcerer>=14 || Rand.Bool);
             if(restore)RestoreCharge("sorcery",1);
@@ -142,8 +144,8 @@ public sealed partial class OriginComp
         }
         if(PathIs(C.Sorcerer,6,"Clockwork"))
             yield return Talent("bastion","Bastion of Law",FeatureArt.Armor,
-                "Spend 2 sorcery points to raise a barrier that absorbs 50 direct damage. Replaces a weaker ward.",
-                "sorcery",Sorcerer,()=>arcaneWard=50,arcaneWard>=50?"Ward already stronger":null,price:2);
+                "Spend 2 sorcery points to raise a barrier that absorbs 50 direct damage. Independent of Arcane Ward.",
+                "sorcery",Sorcerer,()=>bastion=50,bastion>=50?"Bastion at full strength":null,price:2);
         if(PathIs(C.Sorcerer,14,"Clockwork"))
             yield return Talent("trance","Trance of Order",56,
                 "For 30 seconds, treat saving throw rolls below 10 as 10.",

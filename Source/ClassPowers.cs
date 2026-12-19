@@ -12,9 +12,8 @@ public sealed partial class OriginComp
     Pawn Caster => (Pawn)parent;
     static int PowerTick => Find.TickManager?.TicksGame ?? 0;
     internal bool Armored => armorUntil > PowerTick && Active;
-    bool HasMasterShield {
+    bool PhysicalShield {
         get {
-            if(HasShield)return true;
             if(Caster.apparel!=null)
                 foreach(var item in Caster.apparel.WornApparel)
                     if(item.GetComp<VEF.Apparels.CompShield>() is {equippedOffHand:true,UsableNow:true})return true;
@@ -39,6 +38,9 @@ public sealed partial class OriginComp
         get
         {
             var parts = new List<string>();
+            if(TempHP>0)parts.Add(TempSummary);
+            if(bastion>0)parts.Add($"Bastion of Law {bastion:0.#}");
+            if(dragonWard>0)parts.Add($"Draconic ward {dragonWard:0.#}");
             if(arcaneWard>0)parts.Add($"Arcane Ward {arcaneWard:0.#}");
             if(build?.HasFeat("Lucky")==true)parts.Add($"Lucky {Charges("lucky",3)}/3");
             if(PathIs(PathClass.Wizard,3,"Divination"))parts.Add($"Portent {Charges("portent",Wizard>=14?3:2)}");
@@ -56,7 +58,6 @@ public sealed partial class OriginComp
                 if (Wizard >= 2) parts.Add(recovered ? "Recovery used" : "Recovery ready");
             }
             if(guidanceUntil>PowerTick)parts.Add("Guidance "+Remaining(guidanceUntil));
-            if(patronWard>0 && patronWardEnd>PowerTick)parts.Add($"Patron ward {patronWard:0.#} "+Remaining(patronWardEnd));
             if(freeStepEnd>PowerTick)parts.Add("Free Misty Step "+Remaining(freeStepEnd));
             if(hexEnd>PowerTick && mindLink!=null)parts.Add("Awakened Mind · "+mindLink.LabelShort+" "+Remaining(hexEnd));
             if(PoisonWard)parts.Add("Protection from Poison "+Remaining(poisonWardEnd));
@@ -168,10 +169,10 @@ public sealed partial class OriginComp
         absorbed = false;
         if (!Active || dinfo.Amount <= 0) return;
         if (Shielded && DirectImpact(dinfo))
-            BlockImpact(ref dinfo, ref absorbed, ref spells.shield);
+            BlockImpact(ref dinfo, ref absorbed, ref spells.shield,"Shield");
     }
 
-    void BlockImpact(ref DamageInfo hit,ref bool absorbed,ref float remaining)
+    void BlockImpact(ref DamageInfo hit,ref bool absorbed,ref float remaining,string label="Ward")
     {
         float block = Math.Min(remaining,hit.Amount);
         remaining -= block;
@@ -182,7 +183,7 @@ public sealed partial class OriginComp
         bool audible=broken || PowerTick-lastWardSound>=10;
         Cue(broken?BattleCue.Break:BattleCue.Block,audible);
         if(audible)lastWardSound=PowerTick;
-        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,broken?$"Ward broken · −{block:0.#}":$"Blocked {block:0.#}");
+        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,broken?$"{label} broken · −{block:0.#}":$"Blocked {block:0.#}");
     }
 
 }

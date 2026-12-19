@@ -57,18 +57,18 @@ public static partial class ClassCatalog
         TypedSub(Warlock, "", 20, "Eldritch Master", "Magical Cunning restores every spent Pact slot.");
 
         TypedSub(Warlock, "Archfey", 3, "Archfey Spells", "Unlock the Archfey spell list.");
-        TypedSub(Warlock, "Archfey", 3, "Steps of the Fey", "Cast Misty Step free once per positive Charisma modifier point each day, minimum one. Gain an 8-point ward for 30 seconds after each step.");
+        TypedSub(Warlock, "Archfey", 3, "Steps of the Fey", "Cast Misty Step free once per positive Charisma modifier point each day, minimum one. Gain 8 temporary HP for 30 seconds after each step.");
         TypedSub(Warlock, "Archfey", 6, "Misty Escape", "A direct hit opens a 10-second window for one free Misty Step.");
         Sub(Warlock, "Archfey", 10, "Beguiling Defenses", "Once per day, use your reaction to halve a direct hostile hit of at least 20 damage. Lower the break threshold and improve negotiation.", "MentalBreakThreshold", -15, "NegotiationAbility", 20);
         TypedSub(Warlock, "Archfey", 14, "Bewitching Magic", "Hold Person or Mirror Image grants one free Misty Step within 10 seconds.");
 
         TypedSub(Warlock, "Celestial", 3, "Celestial Spells", "Unlock the Celestial spell list.");
         Sub(Warlock, "Celestial", 6, "Radiant Soul", "Halve radiant damage, build immunity faster and hit harder in melee.", "ImmunityGainSpeed", 18, "MeleeDamageFactor", 12);
-        Sub(Warlock, "Celestial", 10, "Celestial Resilience", "Ranked Warlock spells grant a 30-second ward equal to your Warlock level. Heal faster and withstand more pain.", "InjuryHealingFactor", 30, "PainShockThreshold", 12);
+        Sub(Warlock, "Celestial", 10, "Celestial Resilience", "Ranked Warlock spells grant temporary HP equal to your Warlock level for 30 seconds. Heal faster and withstand more pain.", "InjuryHealingFactor", 30, "PainShockThreshold", 12);
         Sub(Warlock, "Celestial", 14, "Searing Vengeance", "Once per day, heal up to 40 injury points when you or an ally within 12 cells falls in battle. Shorten melee cooldown.", "MeleeCooldownFactor", -15);
 
         TypedSub(Warlock, "Fiend", 3, "Fiend Spells", "Unlock the Fiend spell list.");
-        Sub(Warlock, "Fiend", 3, "Dark One's Blessing", "Gain a 30-second ward after defeating an enemy, equal to Warlock level plus Charisma modifier (minimum bonus 1). Improve pain tolerance and healing.", "PainShockThreshold", 10, "InjuryHealingFactor", 15);
+        Sub(Warlock, "Fiend", 3, "Dark One's Blessing", "When you defeat an enemy, gain temporary HP for 30 seconds equal to your Warlock level plus your Charisma modifier (minimum bonus 1). Improve pain tolerance and healing.", "PainShockThreshold", 10, "InjuryHealingFactor", 15);
         Sub(Warlock, "Fiend", 6, "Dark One's Own Luck", "Automatically add 1d10 to a failed save once per Charisma modifier point per day, minimum one. Spring fewer traps and resist stagger.", "PawnTrapSpringChance", -30, "StaggerDurationFactor", -20);
         TypedSub(Warlock, "Fiend", 10, "Fiendish Resilience", "Halve piercing damage, including bullets.");
         Sub(Warlock, "Fiend", 14, "Hurl Through Hell", "Once daily, deal 30 psychic damage and stun a foe for 3 seconds. Increase melee damage and shorten aim time.", "MeleeDamageFactor", 30, "AimingDelayFactor", -18);
@@ -131,7 +131,7 @@ public static partial class ClassCatalog
         Sub(Bard, "Dance", 14, "Leading Evasion", "Move faster and take less damage.", "MoveSpeed", 12, "IncomingDamageFactor", -15);
 
         TypedSub(Bard, "Glamour", 3, "Beguiling Magic", "While enabled, Hold Person and Mirror Image let you charm one engaged humanlike for 2 seconds. Wisdom negates.");
-        TypedSub(Bard, "Glamour", 3, "Mantle of Inspiration", "Spend 1 Inspiration to speed nearby classed colonists by 40% for 6 seconds.");
+        TypedSub(Bard, "Glamour", 3, "Mantle of Inspiration", "Spend 1 Inspiration to grant nearby classed colonists temporary HP equal to twice your Inspiration die size and 40% more movement speed for 6 seconds.");
         TypedSub(Bard, "Glamour", 6, "Mantle of Majesty", "Charm a hostile humanlike into standing still for 2 seconds every 6 seconds for 20 seconds. Wisdom negates.");
         Sub(Bard, "Glamour", 14, "Unbreakable Majesty", "React to a direct hit of at least 12 damage from a visible foe within 12 cells. If it fails a Charisma save, the hit does no damage. Reduce incoming damage and lower the break threshold.", "IncomingDamageFactor", -15, "MentalBreakThreshold", -20);
 

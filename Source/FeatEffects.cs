@@ -12,13 +12,12 @@ public sealed partial class OriginComp
     // Cooldowns are keyed by feat name. Changing equipment or retraining cannot reset one.
     Dictionary<string,int> featTimes;
     List<string> featDisabled;
-    int speechEnd,concertEnd,runTick,nextTruesight;
+    int concertEnd,runTick,nextTruesight;
     HashSet<int> seenIllusions;
     IntVec3 runStart;
     void ExposeFeatEffects(){
         Scribe_Collections.Look(ref featTimes,"rrFeatTimes",LookMode.Value,LookMode.Value);
         Scribe_Collections.Look(ref featDisabled,"rrFeatDisabled",LookMode.Value);
-        Scribe_Values.Look(ref speechEnd,"rrSpeechEnd");
         Scribe_Values.Look(ref concertEnd,"rrConcertEnd");
     }
     int FeatDue(string name)=>featTimes?.GetValueOrDefault(name)??0;
@@ -33,7 +32,6 @@ public sealed partial class OriginComp
 
     void TickFeatEffects(){
         if(concertEnd>0 && concertEnd<=PowerTick){concertEnd=0;Invalidate();}
-        if(speechEnd>0 && speechEnd<=PowerTick)speechEnd=0;
         if(PowerTick>=nextTruesight && FeatOn("Boon of Truesight") && !AutoPaused && PathReady){
             nextTruesight=PowerTick+360;
             RevealHidden(false);
@@ -76,8 +74,7 @@ public sealed partial class OriginComp
     }
     void FeatDefense(ref DamageInfo hit){
         if(!Active || LostTraining || hit.Amount<=0 || !hit.Def.ExternalViolenceFor(Caster))return;
-        if(speechEnd>PowerTick)hit.SetAmount(hit.Amount*.75f);
-        if(hit.Def.isExplosive && Build.HasFeat("Shield Master") && HasMasterShield)hit.SetAmount(hit.Amount*.5f);
+        if(hit.Def.isExplosive && FeatOn("Shield Master") && PhysicalShield)hit.SetAmount(hit.Amount*.5f);
         if(TypedResistance.IsSpellImpact(Caster,hit) || hit.Def.armorCategory?.defName is not ("Sharp" or "Blunt"))return;
         if(Build.HasFeat("Heavily Armored") && HeavyFeatArmor)hit.SetAmount(hit.Amount*.85f);
         if(Build.HasFeat("Moderately Armored") && FeatArmorTier==2)hit.SetAmount(hit.Amount*.88f);
@@ -149,7 +146,7 @@ public sealed partial class OriginComp
             hit.SetAmount(hit.Amount+12);
             victim.stances?.stagger.StaggerFor(120,.5f);
         }
-        if(FeatOn("Shield Master") && HasMasterShield && TriggerFeat("Shield Master"))victim.stances?.stagger.StaggerFor(120,.35f);
+        if(FeatOn("Shield Master") && PhysicalShield && TriggerFeat("Shield Master"))victim.stances?.stagger.StaggerFor(120,.35f);
         if(push && enemy!=null)ApplyBlow(enemy,"Push");
     }
 
@@ -176,7 +173,7 @@ public sealed partial class OriginComp
             yield return new CombatAction{
                 Id="trigger"+name.Replace(" ",""),Name=name,Description=ClassCatalog.Choice(name).Description,
                 Kind=reaction?TrayKind.Reactions:TrayKind.Martial,Icon=FeatureArt.FeatIcon(name),
-                Toggle=true,CanAuto=false,Count=!FeatOn(name)?"Off":due>PowerTick?Remaining(due):"On",
+                Toggle=true,CanAuto=false,Count=!FeatOn(name)?"Off":name=="Shield Master" && !PhysicalShield?"No shield":due>PowerTick?Remaining(due):"On",
                 Use=()=>{featDisabled??=new();if(!featDisabled.Remove(name))featDisabled.Add(name);}
             };
         }
@@ -230,14 +227,16 @@ public sealed partial class OriginComp
             }
             case "Musician":case "Inspiring Leader":
                 if(Caster.Faction==null)return;
+                bool affected=false;
                 foreach(var p in Caster.Map.mapPawns.SpawnedPawnsInFaction(Caster.Faction))
                     if(InSight(Caster,p,10) && p.GetComp<OriginComp>() is OriginComp ally && ally.Ready){
                         if(name=="Musician")ally.concertEnd=PowerTick+3600;
-                        else ally.speechEnd=PowerTick+1800;
+                        else if(!ally.GrantTemp(SpeechPoints,"Inspiring Leader",PowerTick+1800))continue;
+                        affected=true;
                         ally.Invalidate();
                         ally.Cue(BattleCue.Grace,p==Caster);
                     }
-                StartFeat(name,SlotDay/4);
+                if(affected)StartFeat(name,SlotDay/4);
                 break;
             case "Ritual Caster":case "Boon of Spell Recall":{
                 int rank=RecallRank(name);

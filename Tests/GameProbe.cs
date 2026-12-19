@@ -116,6 +116,21 @@ public sealed partial class GameProbe : GameComponent
         {
             frames++;
             if(frames==1 && GenCommandLine.CommandLineArgPassed("rrframeworks"))FrameworkChecks.Verify(Check,Report);
+            if(GenCommandLine.CommandLineArgPassed("rrbubble")){
+                if(frames==12){
+                    Find.TickManager.Pause();
+                    var party=Find.CurrentMap.mapPawns.FreeColonistsSpawned;
+                    subject=reload?party.First(p=>p.GetComp<OriginComp>().PowerSummary.Contains("Temporary HP")):party.First();
+                    subject.GetComp<OriginComp>().ProbeBubble(reload,Check);
+                    Find.Selector.ClearSelection();
+                    Find.Selector.Select(subject);
+                    Find.CameraDriver.SetRootPosAndSize(subject.DrawPos,8f);
+                    if(!reload)GameDataSaveLoader.SaveGame("BubbleCheck");
+                }
+                if(frames==30)Shot(reload?"TempReload":"TempHP");
+                if(frames==36){Report("Bubble complete");UnityEngine.Application.Quit();}
+                return;
+            }
             if(GenCommandLine.CommandLineArgPassed("rrplate")){
                 if(frames==12){
                     Find.TickManager.Pause();

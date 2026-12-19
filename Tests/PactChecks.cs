@@ -9,7 +9,7 @@ public sealed partial class OriginComp
     internal void ProbePact(Action<bool,string> check)
     {
         var state=(build,spells,heroUntil);
-        var patronState=(usedCharges,patronWard,patronWardEnd,freeStepEnd);
+        var patronState=(usedCharges,temporary,freeStepEnd);
         void Advance(int level,string patron="Fiend")
         {
             while(build.Level<level){
@@ -23,7 +23,7 @@ public sealed partial class OriginComp
             spells=new SpellState();
             heroUntil=null;
             usedCharges=null;
-            patronWard=patronWardEnd=freeStepEnd=0;
+            temporary=null;freeStepEnd=0;
             Advance(1);
             check(MaxSlots==1 && PactTier==1 && Capacity(1)==0 && PactAvailable("falseLife",1),"Separate first Pact slot");
             Advance(9);
@@ -59,7 +59,7 @@ public sealed partial class OriginComp
             check(GiftCast("misty",2,false)!=null && GiftCast("misty",2,false)!=null &&
                 Charges("feySteps",before)==before,"Fey previews never spend charges");
             PayCast("misty",2);
-            check(PactUsed==0 && Charges("feySteps",before)==before-1 && patronWard==8,"Free Misty Step grants ward");
+            check(PactUsed==0 && Charges("feySteps",before)==before-1 && TempHP==8,"Free Misty Step grants temporary HP");
             build=new Progression();
             Advance(10,"Great Old One");
             check(MentalCast("hold") && !MentalCast("blight") &&
@@ -75,7 +75,7 @@ public sealed partial class OriginComp
             PayCast("falseLife",1);
             check(PactUsed==2 && SlotsLeft(1)==1,"Eligible spell falls back to shared slot");
         }finally{
-            (usedCharges,patronWard,patronWardEnd,freeStepEnd)=patronState;
+            (usedCharges,temporary,freeStepEnd)=patronState;
             (build,spells,heroUntil)=state;
         }
     }

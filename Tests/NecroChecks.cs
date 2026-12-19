@@ -18,8 +18,8 @@ public sealed partial class OriginComp
         }
         check(NewPages==21 && !AvailablePage(DivineIndex("cure")),"Wizard unlocks");
         for(int i=0;i<Pages.Length;i++)if(AvailablePage(i) && !Learned(i))check(ChangePage(i),"Learn "+Pages[i].name);
-        check(BeginSpell("falseLife",1,Caster) && ReleaseSpell() && FalseLifeActive && !BeginSpell("falseLife",1,Caster),"Manual False Life");
-        falseLifeEnd=PowerTick;
+        check(BeginSpell("falseLife",1,Caster) && ReleaseSpell() && TempHP==16 && !BeginSpell("falseLife",1,Caster),"Manual False Life");
+        temporary.end=PowerTick;
         ProbeGrave(check);
         var map=Caster.Map;
         var cell=GenAdj.CellsAdjacent8Way(Caster).First(c=>c.Standable(map) && c.GetFirstPawn(map)==null &&

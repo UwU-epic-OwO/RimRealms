@@ -8,27 +8,22 @@ namespace RimDND;
 public sealed partial class OriginComp
 {
     static DamageDef NecroticDamage => DefDatabase<DamageDef>.GetNamed("RimRealms_Necrotic");
-    int chillEnd, enfeebleEnd, falseLifeEnd;
-    float falseLifePool;
+    int chillEnd, enfeebleEnd;
     internal bool HealingBlocked => chillEnd>PowerTick;
-    bool FalseLifeActive => falseLifeEnd>PowerTick && falseLifePool>0;
 
     void ExposeGrave()
     {
         Scribe_Values.Look(ref chillEnd,"rdChillEnd");
         Scribe_Values.Look(ref enfeebleEnd,"rdEnfeebleEnd");
-        Scribe_Values.Look(ref falseLifeEnd,"rdFalseLifeEnd");
-        Scribe_Values.Look(ref falseLifePool,"rdFalseLifePool");
     }
 
     string GraveSummary
     {
         get {
-            if(!HealingBlocked && enfeebleEnd<=PowerTick && !FalseLifeActive)return "";
+            if(!HealingBlocked && enfeebleEnd<=PowerTick)return "";
             var parts=new List<string>();
             if(HealingBlocked)parts.Add("Chill Touch "+Remaining(chillEnd));
             if(enfeebleEnd>PowerTick)parts.Add("Enfeebled "+Remaining(enfeebleEnd));
-            if(FalseLifeActive)parts.Add($"False Life {falseLifePool:0.#} "+Remaining(falseLifeEnd));
             return string.Join(" · ",parts);
         }
     }
@@ -36,7 +31,7 @@ public sealed partial class OriginComp
     bool GraveTarget(string id,Pawn target)=>GraveCandidate(id,target) && InCastPosition(id,target);
     bool GraveCandidate(string id,Pawn target)
     {
-        if(id=="falseLife")return target==Caster && !FalseLifeActive;
+        if(id=="falseLife")return target==Caster && TempHP<16;
         if(!OffensiveCandidate(target))return false;
         return id switch {
             "chill" => target.GetComp<OriginComp>()!=null,
@@ -53,8 +48,7 @@ public sealed partial class OriginComp
         if(!GraveTarget(id,target))return false;
         switch(id){
             case "falseLife":
-                falseLifePool=16;
-                falseLifeEnd=PowerTick+1800;
+                GrantTemp(16,"False Life",PowerTick+1800);
                 break;
             case "enfeeble":
                 Weaken(target);
@@ -86,6 +80,5 @@ public sealed partial class OriginComp
             hit.Def.ExternalViolenceFor(Caster) && source.GetComp<OriginComp>() is OriginComp attacker &&
             attacker.enfeebleEnd>PowerTick)
             hit.SetAmount(hit.Amount*.5f);
-        if(FalseLifeActive)BlockImpact(ref hit,ref absorbed,ref falseLifePool);
     }
 }

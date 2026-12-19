@@ -258,6 +258,7 @@ public sealed partial class OriginComp
                 retreat=evasive;
                 break;
             case C.Barbarian:
+                if(temporary?.rage==true)temporary=null;
                 EndConcentration();rageLimit=PowerTick+3600;
                 break;
             case C.Fighter:

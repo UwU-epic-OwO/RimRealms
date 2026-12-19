@@ -69,6 +69,7 @@ public sealed partial class OriginComp
             ExposeCombat();
             if(Scribe.mode==LoadSaveMode.LoadingVars && origin!=null)ApplySpent(origin);
         }
+        ExposeProtection();
     }
     internal void Invalidate()
     {
@@ -126,8 +127,9 @@ public sealed partial class OriginComp
         HeroDamage(ref dinfo,ref absorbed);
         if(!absorbed)DivineGuard(ref dinfo,ref absorbed);
         if(absorbed)return;
+        if(Active && !LostTraining)Absorb(ref dinfo,out absorbed);
+        SpendTemp(ref dinfo,ref absorbed);
         if(!Active || LostTraining){FormHit(ref dinfo,ref absorbed);return;}
-        Absorb(ref dinfo,out absorbed);
         if(absorbed || dinfo.Amount<=0)return;
         bool parried=Deflect(ref dinfo) || TryParry(ref dinfo);
         if(dinfo.Amount<=0){absorbed=true;return;}

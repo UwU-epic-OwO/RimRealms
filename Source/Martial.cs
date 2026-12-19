@@ -72,7 +72,7 @@ public static partial class ClassCatalog
         MartialFeature(Barbarian, 10, "Nature Speaker", "When you enter Rage, each allied animal within 12 cells recovers up to 15 points of injury damage.", "Wild Heart");
         TypedSub(Barbarian, "Wild Heart", 14, "Power of the Wilds", "Choose a second spirit to empower your Rage.");
 
-        MartialFeature(Barbarian, 3, "Vitality of the Tree", "Entering Rage creates a ward shared with adjacent allies. It absorbs 12 + twice your Barbarian level in damage until Rage ends.", "World Tree");
+        MartialFeature(Barbarian, 3, "Vitality of the Tree", "When you enter Rage, gain 12 + twice your Barbarian level in temporary HP until Rage ends. Adjacent allies gain half that amount for 6 seconds.", "World Tree");
         MartialFeature(Barbarian, 6, "Branches of the Tree", "While raging, pull a visible foe within 10 cells to your side and restrain it for 1.5 seconds. Strength negates. Recharges in 6 seconds.", "World Tree");
         MartialFeature(Barbarian, 10, "Battering Roots", "While raging, your melee hit can knock a foe prone for 2 seconds. Strength negates. Recharges in 6 seconds.", "World Tree");
         MartialFeature(Barbarian, 14, "Travel Along the Tree", "While raging, teleport to an open space you can see within 12 cells. Recharges in 6 seconds.", "World Tree");

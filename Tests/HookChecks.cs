@@ -9,6 +9,19 @@ using C=RimDND.PathClass;
 namespace RimDND;
 public sealed partial class OriginComp
 {
+    internal void ProbeBubble(bool reload,Action<bool,string> check){
+        if(!reload){
+            build=new Progression{XP=355000};
+            build.Take(C.Wizard,"Scholarship","");
+            GrantTemp(16,"False Life",PowerTick+1800,visible:false);
+            arcaneWard=7;
+            var hit=new DamageInfo(DamageDefOf.Bullet,12);
+            PostPreApplyDamage(ref hit,out bool stopped);
+            check(stopped && arcaneWard==0 && TempHP==11,"Damage passes from an independent ward to temporary HP");
+        }
+        check(TempHP==11 && temporary.maximum==16 && temporary.source=="False Life" && temporary.end>PowerTick,
+            reload?"Temporary HP survives reload":"Temporary HP ready to save");
+    }
     internal void CheckPlate(Action<bool,string> check,Action<string> report){
         build=new Progression{XP=1000};
         build.Take(C.Wizard,"Scholarship","");
@@ -78,16 +91,40 @@ public sealed partial class OriginComp
                     path==C.Fighter && i==1?Progression.Styles[0]:"",i==3?sub:"",null,path==C.Fighter && i==4?"Polearm Master":path==C.Fighter && i==6?"Sentinel":""))throw new Exception("Train "+i);
         }
         Caster.equipment.DropAllEquipment(Caster.Position,false);
+        Train(C.Wizard,"Abjuration",3);
+        temporary=null;
+        check(GrantTemp(16,"False Life",PowerTick+1800) && !GrantTemp(8,"Steps of the Fey",PowerTick+3600) &&
+            !GrantTemp(16,"Inspiring Leader",PowerTick+3000) && temporary.end==PowerTick+1800,"Weaker and equal grants cannot extend temporary HP");
+        arcaneWard=10;
+        bastion=5;
+        var strike=new DamageInfo(DamageDefOf.Bullet,20);
+        bool caught=false;
+        WardImpact(ref strike,ref caught);
+        check(arcaneWard==0 && bastion==0 && strike.Amount==5 && TempHP==16,"Arcane Ward and Bastion absorb independently before temporary HP");
+        SpendTemp(ref strike,ref caught);
+        check(caught && TempHP==11 && GrantTemp(12,"Celestial Resilience",PowerTick+900) && TempHP==12,
+            "Replacement compares remaining points, without adding");
+        strike=new DamageInfo(DamageDefOf.Bullet,18);
+        caught=false;
+        SpendTemp(ref strike,ref caught);
+        check(!caught && strike.Amount==6 && temporary==null,"Broken pool never reveals the replaced grant");
+        Train(C.Wizard,"Abjuration",3);
+        check(build.Take(C.Wizard,"","","",null,"Shield Master"),"Shield Master trained");
+        float Explosion(){
+            var hit=new DamageInfo(DamageDefOf.Bomb,20);
+            FeatDefense(ref hit);
+            return hit.Amount;
+        }
         var gear=Caster.apparel.WornApparel.First();
         var bubble=new VEF.Apparels.CompShieldBubble{parent=gear};
         gear.AllComps.Add(bubble);
-        check(HasShield && HasMasterShield,"VEF energy shield qualifies for Shield Master");
+        check(HasShield && !PhysicalShield && Explosion()==20,"VEF energy shield cannot qualify for Shield Master");
         gear.AllComps.Remove(bubble);
         var offhand=new VEF.Apparels.CompShield{parent=gear,equippedOffHand=true};
         gear.AllComps.Add(offhand);
-        check(!HasShield && HasMasterShield,"VEF off-hand shield qualifies for Shield Master");
+        check(!HasShield && PhysicalShield && Explosion()==10,"VEF off-hand shield qualifies for Shield Master");
         offhand.equippedOffHand=false;
-        check(!HasMasterShield,"Stowed shields give no bonus");
+        check(!PhysicalShield && Explosion()==20,"Stowed shields give no bonus");
         gear.AllComps.Remove(offhand);
 
         var dir=GenAdj.CardinalDirections.First(d=>SafeCell(Caster.Position+d) && SafeCell(Caster.Position+d+d));

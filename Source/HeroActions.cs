@@ -12,6 +12,7 @@ public sealed partial class OriginComp
     internal bool Raging=>Running(C.Barbarian);
     void EndRage()
     {
+        if(temporary?.rage==true)temporary=null;
         rageLimit=0;
         if(heroUntil?.Remove(C.Barbarian)==true)Invalidate();
     }

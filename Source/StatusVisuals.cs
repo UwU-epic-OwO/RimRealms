@@ -71,6 +71,21 @@ public sealed partial class OriginComp
             spells?.body!=null)DrawPrayers();
         if(((rootEnd|gripEnd|proneEnd)!=0 || Caster.MentalState is CombatMind) && VisibleStatus)
             DrawControl();
+        if(TempHP>0 && VisibleStatus){
+            var center=Caster.DrawPos;
+            center.y=AltitudeLayer.MoteOverheadLow.AltitudeFor();
+            float phase=PowerTick+Caster.thingIDNumber*17;
+            float flash=Mathf.Clamp01((tempFlash-PowerTick)/15f);
+            float fraction=TempHP/Mathf.Max(.001f,temporary.maximum);
+            float size=2.02f+.028f*Mathf.Sin(.054f*phase)+.12f*flash;
+            Stamp(center,StatusInk.Life,size,size,4f*Mathf.Sin(phase*.03f));
+            // Each light represents an eighth of the original grant.
+            for(int i=0;i<8*fraction;i++){
+                float angle=45f*i;
+                var gem=center+Vector3Utility.FromAngleFlat(angle)*(.393f*size);
+                Stamp(gem,StatusInk.Gold,.19f+.06f*flash,.24f+.08f*flash,angle);
+            }
+        }
         if(build==null && inspiredUntil==0 && guidedBy==null)return;
         int now = PowerTick;
         bool aura = ProjectsAura || ProjectsGuidance;
@@ -201,6 +216,7 @@ public sealed partial class OriginComp
             Sigil = Bake(new Color(.54f,.23f,1f),Seal),
             Sickle = Bake(new Color(.29f,1f,.78f),Blade),
             Sword = Bake(new Color(1f,.82f,.38f), Blade),
+            Life = Bake(new Color(.24f,.98f,.65f),LifeBubble),
             Shield = Bake(new Color(.08f,.76f,1f), Bubble),
             Halo = Bake(new Color(1f,.61f,.12f), Seal),
             Gold = Bake(new Color(1f,.72f,.13f), Star,64),
@@ -257,6 +273,13 @@ public sealed partial class OriginComp
             return taper*(.52f*Glow(d,.102f)+.84f*Glow(d,.023f*taper+.001f)
                 +.38f*Glow(d+.095f*taper,.014f)) + 1.24f*Glow(jewel-.066f,.02f)
                 +.6f*Glow(jewel,.05f);
+        }
+
+        static float LifeBubble(float x,float y)
+        {
+            float r=Mathf.Sqrt(x*x+y*y);
+            float sheen=Glow(r-.72f,.045f)*Mathf.Clamp01((y-x)*1.4f);
+            return .64f*Bubble(x,y)+.45f*sheen+.35f*Glow(r-.795f,.015f);
         }
 
         static float Bubble(float x,float y)

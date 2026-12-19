@@ -117,7 +117,7 @@ public sealed partial class OriginComp
     {
         if (!allowAuto || absorbed || hit.Amount < 12 || !DirectImpact(hit) ||
             !Auto("shield",ShieldMinimum(hit.Amount),CastSlots("shield",1)<=1) || !RaiseShield()) return;
-        BlockImpact(ref hit,ref absorbed,ref spells.shield);
+        BlockImpact(ref hit,ref absorbed,ref spells.shield,"Shield");
     }
 
     static int BaseWarmup(string id) => id switch {

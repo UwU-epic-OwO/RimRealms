@@ -24,10 +24,10 @@ public sealed partial class OriginComp
         return mode>0 && foe!=null && foe.HostileTo(Caster) && !foe.Downed && foe.Position.InHorDistOf(Caster.Position,range);
     }
     bool AutoDefenseCandidate(string id,Pawn p)=>p==Caster && DefensiveThreat(id,EngagedTarget()) &&
-        (id=="falseLife"?GraveCandidate(id,p):PrayerCandidate(id,p));
+        (id=="falseLife"?TempHP<=0 && GraveCandidate(id,p):PrayerCandidate(id,p));
     bool TryAutoDefense(Pawn enemy){
         foreach(string id in DefensiveOrder){
-            if(!DefensiveThreat(id,enemy))continue;
+            if(!DefensiveThreat(id,enemy) || id=="falseLife" && TempHP>0)continue;
             int rank=Pages[DivineIndex(id)].rank;
             if(Auto(id,1,CastSlots(id,rank)<=1) && BeginSpell(id,rank,Caster,true))return true;
         }

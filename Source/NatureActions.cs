@@ -78,6 +78,8 @@ public sealed partial class OriginComp
     void InspireMovement(Pawn ally){
         if(ally.GetComp<OriginComp>() is not OriginComp c || !c.Active)return;
         c.inspiringMoveUntil=PowerTick+360;
+        if(BardFeature("Glamour",3))
+            c.GrantTemp(2*BardDie,"Mantle of Inspiration",PowerTick+360);
         c.Invalidate();
     }
     bool DazeTarget(Pawn p)=>MartialEnemy(p,12) && p.RaceProps.Humanlike && !p.stances.stunner.Stunned &&
@@ -171,7 +173,7 @@ public sealed partial class OriginComp
         if(Build.Rank(C.Bard)>=20)yield return NatureCommand("creation","Words of Creation","Heal each visible friendly colonist within 5 cells for up to 40 injury points.","creation",28);
         if(BardFeature("Lore",3))yield return NatureCommand("cutting","Cutting Words","Arm for 3s. Spend 1 Bardic Inspiration to reduce a direct hostile hit by up to 12. Uses your reaction for 6s.","inspire",FeatureArt.Armor);
         if(BardFeature("Glamour",3)){
-            yield return NatureCommand("mantle","Mantle of Inspiration","Spend 1 Bardic Inspiration. Classed friendly colonists in sight within 5 cells move 40% faster for 6s.","inspire",FeatureArt.Haste);
+            yield return NatureCommand("mantle","Mantle of Inspiration",$"Spend 1 Bardic Inspiration. Classed friendly colonists in sight within 5 cells gain {2*BardDie} temporary HP and move 40% faster for 6s.","inspire",FeatureArt.Haste);
             if(BardFeature("Glamour",6))yield return NatureCommand("commandFoe","Mantle of Majesty","For 20s, issue a command every 6s. Charm one visible hostile humanlike within 12 cells for 2s. Wisdom negates.","majesty",FeatureArt.Book);
         }
     }

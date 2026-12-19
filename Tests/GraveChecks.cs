@@ -40,23 +40,28 @@ public sealed partial class OriginComp
                 bool absorbed=false;
                 var hit=new DamageInfo(DamageDefOf.Blunt,10,0,-1,victim);
                 GraveDamage(ref hit,ref absorbed);
+                SpendTemp(ref hit,ref absorbed);
                 check(hit.Amount==5 && !GraveTarget(id,victim),"Enfeebled melee and recast prevention");
                 hit=new DamageInfo(DamageDefOf.Bullet,10,0,-1,victim);
                 GraveDamage(ref hit,ref absorbed);
+                SpendTemp(ref hit,ref absorbed);
                 check(hit.Amount==10,"Enfeeblement leaves ranged damage unchanged");
                 foe.enfeebleEnd=PowerTick;
                 check(ResolveGrave("falseLife",Caster) && !ResolveGrave("falseLife",Caster) &&
                     !GraveTarget("falseLife",victim),"False Life self only, no stacking");
                 hit=new DamageInfo(DamageDefOf.Blunt,10,0,-1,victim);
                 GraveDamage(ref hit,ref absorbed);
-                check(absorbed && hit.Amount==0 && falseLifePool==6,"False Life absorbs after enfeeblement expires");
+                SpendTemp(ref hit,ref absorbed);
+                check(absorbed && hit.Amount==0 && TempHP==6,"False Life absorbs after enfeeblement expires");
                 absorbed=false;
                 hit=new DamageInfo(DamageDefOf.Bullet,10);
                 GraveDamage(ref hit,ref absorbed);
+                SpendTemp(ref hit,ref absorbed);
                 check(!absorbed && hit.Amount==4 && ResolveGrave("falseLife",Caster),"False Life overflow and renewal");
-                falseLifeEnd=PowerTick;
+                temporary.end=PowerTick;
                 GraveDamage(ref hit,ref absorbed);
-                check(hit.Amount==4 && !FalseLifeActive,"Expired False Life");
+                SpendTemp(ref hit,ref absorbed);
+                check(hit.Amount==4 && TempHP==0,"Expired False Life");
             }finally{
                 if(victim.Spawned)victim.DeSpawn();
                 if(victim.Corpse?.Spawned==true)victim.Corpse.DeSpawn();

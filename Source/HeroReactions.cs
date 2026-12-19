@@ -70,7 +70,6 @@ public sealed partial class OriginComp
     void ReactToHit(ref DamageInfo hit,ref bool absorbed)
     {
         float amount = hit.Amount;
-        if(amount>0)AbsorbTreeHit(ref amount);
         absorbed = amount <= 0;
         if (!absorbed) amount *= AllyProtection();
         if (amount != hit.Amount) hit.SetAmount(amount);

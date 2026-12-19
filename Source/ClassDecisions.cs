@@ -35,8 +35,8 @@ public static partial class ClassCatalog
         Option("Thrown Weapon Fighting", "Pila and other thrown weapons deal 8 extra damage on a direct hit. Explosions are unaffected.");
         Option("Unarmed Fighting", "With empty hands, add 6 damage to each melee hit.");
         Option("Blind Fighting", "In darkness or below 50% Sight, deal 25% more melee damage and take 25% less from adjacent attacks.");
-        Option("Interception", "Use your reaction to block 10 + proficiency damage from an adjacent ally’s weapon hit of 8 or more.");
-        Option("Protection", "Use your reaction to halve a weapon hit of 8 or more against an adjacent ally.");
+        Option("Interception", "With a weapon or physical shield, use your reaction to block 10 + proficiency damage from an adjacent ally’s weapon hit of 8 or more.");
+        Option("Protection", "With a physical shield, use your reaction to halve a weapon hit of 8 or more against an adjacent ally.");
         Decision(Ranger, 2, "", "", "Fighting Style", Progression.Styles);
         Decision(Fighter, 7, "Champion", "", "Fighting Style", Progression.Styles);
 

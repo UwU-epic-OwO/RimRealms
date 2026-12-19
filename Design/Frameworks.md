@@ -7,7 +7,7 @@ Harmony and Vanilla Expanded Framework are required. Load Harmony before Core an
 * **Movement.** In `TryEnterNextPathCell` the departure check runs after doors and collisions, before the position write. A normal melee verb can still reach the pawn. A damaging Sentinel hit suspends the path follower for 120 ticks. Entry compares committed positions in the postfix. Direct position changes outside walking do not trigger attacks. Check movement replacements and mounts separately.
 * **Injuries.** At the health tracker call inside `FinalizeAndAddInjury`, check vanilla’s fatality forecast after armor and storyteller mitigation. Suppress the fatal injury and its accounting. A weak reference to the damage result groups propagation on the same pawn. This leaves other wounds and independent hits intact. Direct kills, death on downing rolls and progressive conditions bypass the wound hook.
 * **Rescues.** The `MakeDowned` postfix queues combat cases. Resolve Relentless Rage, Boon of Recovery and Searing Vengeance in order outside the health callback. Stop after the first successful heal. Native health determines whether the patient stands.
-* **Shields.** VEF personal bubbles and vanilla belts work alongside Mage Armor. Shield Master also accepts a usable physical shield equipped off hand. Projected fields are separate. The probe attaches VEF components to worn apparel. Test coverage, equipment rules and field behavior again with content packs.
+* **Shields.** VEF personal bubbles and vanilla belts work alongside Mage Armor. Shield Master and Protection require a usable physical shield equipped off hand. Interception also accepts a weapon. Projected fields are separate. The probe attaches VEF components to worn apparel. Test coverage, equipment rules and field behavior again with content packs.
 
 * **Mage Armor.** A hook in `ArmorUtility.GetPostArmorDamage` redirects only the apparel pass when steel plate covers the struck part and beats each garment for that damage category. It calls the native armor roll without an item and retains natural armor. A tie goes to worn apparel. Shield reactions still evaluate incoming damage before the armor roll.
 
@@ -39,6 +39,7 @@ RimWorld 1.7.5041 rev1065, Harmony mod 3.0.5.0 (library 3.0.0.0-rc.11), Core, VE
 
 Use `Build.ps1 -Smoke` only in an isolated test installation and profile. Enable the four mods above in order. The probe checks assembly versions and logs patch owners.
 
+- Temporary HP — run `-rimdndclass -rrframeworks -rrbubble`, then load BubbleCheck with the same flags and `-rimdndreload`.
 - Steel plate comparison — `-rimdndclass -rrframeworks -rrplate`.
 - Isolated combat fixture — `-rimdndclass -rrframeworks -rrhooks`.
 - Fresh world with no autostart save — `-rrlanding -rrframeworks -rrpsi`.

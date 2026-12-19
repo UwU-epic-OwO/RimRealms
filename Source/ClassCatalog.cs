@@ -75,7 +75,7 @@ public static partial class ClassCatalog
         Grant("Grappler","Unarmed hits stop a foe from moving for 3 seconds while you remain adjacent, conscious and empty-handed. Recharges in 6 seconds.");
         Grant("Heavily Armored","Reduce physical attack damage by 15% in heavy torso armor weighing at least 8 kg.");
         Grant("Heavy Armor Master","Gain resistance to bludgeoning, piercing and slashing in heavy torso armor weighing at least 8 kg.");
-        Grant("Inspiring Leader","Rally nearby classed allies within 10 cells, reducing attack damage by 25% for 30 seconds. Recharges in six colony hours.");
+        Grant("Inspiring Leader","Grant yourself and classed allies within 10 cells temporary HP equal to your level plus your higher Charisma or Wisdom modifier (minimum 1) for 30 seconds. Recharges in six colony hours.");
         Grant("Lightly Armored","Move 20% faster in light torso armor weighing less than 4 kg.");
         Grant("Mage Slayer","When you hit a concentrating caster in melee, deal an extra 12 damage and stagger them. Recharges in 6 seconds.");
         Grant("Martial Weapon Training","Handle manufactured weapons with greater accuracy.","MeleeHitChance",25,"ShootingAccuracyPawn",25);
@@ -88,7 +88,7 @@ public static partial class ClassCatalog
         Grant("Ritual Caster","Perform a brief rite to restore a spent first-rank slot once per colony day. Study ritual texts faster.","ReadingSpeed",35);
         Grant("Sentinel","Your opportunity attacks ignore Withdraw and Step of the Wind. A damaging hit stops movement for 2 seconds.");
         Grant("Shadow Touched","In dim light, gain 35% melee dodge and 25% movement speed. Evade traps more easily.","PawnTrapSpringChance",-35);
-        Grant("Shield Master","With a personal energy shield or usable off-hand shield, halve direct explosive damage and stagger enemies on melee hits every 6 seconds.");
+        Grant("Shield Master","With a usable physical shield in your off hand, halve direct explosive damage and stagger enemies on melee hits every 6 seconds.");
         Grant("Skill Expert","Learn one new proficiency and upgrade a trained proficiency to expertise.");
         Grant("Skulker","Move quietly through the wilds and evade traps.","HuntingStealth",60,"PawnTrapSpringChance",-65);
         Grant("Slasher","A slashing hit can halve movement for 4 seconds. Recharges in 6 seconds.");

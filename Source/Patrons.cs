@@ -7,30 +7,21 @@ namespace RimDND;
 
 public sealed partial class OriginComp
 {
-    int patronWardEnd,patronInsightEnd,freeStepEnd,hexEnd;
-    float patronWard;
+    int patronInsightEnd,freeStepEnd,hexEnd;
     Pawn mindLink;
 
     bool Patron(string name,int level=3)=>PactLevel>=level && build.Subclass(PathClass.Warlock)==name;
     void ExposePatron()
     {
-        Scribe_Values.Look(ref patronWardEnd,"rrPatronWardEnd");
-        Scribe_Values.Look(ref patronWard,"rrPatronWard");
         Scribe_Values.Look(ref patronInsightEnd,"rrPatronInsight");
         Scribe_Values.Look(ref freeStepEnd,"rrFreeStep");
         Scribe_Values.Look(ref hexEnd,"rrHexEnd");
         Scribe_References.Look(ref mindLink,"rrMindLink");
     }
 
-    void PatronWard(int amount)
-    {
-        patronWard=patronWardEnd>PowerTick?Math.Max(patronWard,amount):amount;
-        patronWardEnd=PowerTick+1800;
-    }
     void PatronHit(ref DamageInfo hit,ref bool absorbed)
     {
         if(!Active || absorbed || hit.Amount<=0 || !hit.Def.ExternalViolenceFor(Caster))return;
-        if(patronWardEnd>PowerTick && patronWard>0)BlockImpact(ref hit,ref absorbed,ref patronWard);
         if(absorbed || !DirectImpact(hit))return;
         if(PactLevel>=6 && Linked(hit.Instigator as Pawn))hit.SetAmount(hit.Amount*.75f);
         if(Patron("Archfey",6))freeStepEnd=PowerTick+600;
@@ -52,10 +43,10 @@ public sealed partial class OriginComp
     {
         if(rank==0 || PactLevel==0 || !WarlockSpell(id))return;
         if(Patron("Archfey")){
-            if(id=="misty")PatronWard(8);
+            if(id=="misty")GrantTemp(8,"Steps of the Fey",PowerTick+1800);
             if(PactLevel>=14 && id is "mirror" or "hold")freeStepEnd=PowerTick+600;
         }
-        if(Patron("Celestial",10))PatronWard(PactLevel);
+        if(Patron("Celestial",10))GrantTemp(PactLevel,"Celestial Resilience",PowerTick+1800);
     }
 
     bool Linked(Pawn p)=>p!=null && p==mindLink && hexEnd>PowerTick && Patron("Great Old One");

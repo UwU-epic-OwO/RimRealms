@@ -9,9 +9,27 @@ Free, unofficial development project. Original contributions are licensed under 
 Draft a classed colonist and open **Reactions**. Opportunity Attack uses the pawn’s normal melee attack when a visible enemy walks out of adjacency. It shares the six-second reaction timer. The fighter must be free to attack. Pause automation or disable the toggle to save your reaction.
 
 * **Polearm Master** also reacts on entry with a melee weapon. **Sentinel** halts movement for two seconds on a damaging opportunity hit and catches enemies using Withdraw or Step of the Wind. Direct teleports do not provoke.
-* **Shield Master** recognizes vanilla shield belts, VEF personal energy bubbles and usable VEF off-hand shields. Both physical and energy shields work alongside Mage Armor. A projected field gives no personal shield benefits. A content mod must supply the VEF gear.
+* **Shield Master** and **Protection** require a usable physical VEF shield equipped in the off hand. **Interception** also works with an equipped weapon. Shield belts, spell barriers and temporary HP never qualify. A content mod must supply the VEF gear.
 * **Death Ward**, **Rage of the Gods** and **Undying Sentinel** check a combat wound after armor and storyteller protection, in that order. Earlier wounds remain. Death Ward also stops an instant Power Word Kill. Disease, bleeding out and direct kills from other mods bypass the injury check.
 * **Searing Vengeance** heals up to 40 fresh injury points after you or an ally falls in combat within 12 cells. Self-recovery takes priority. RimWorld determines whether the patient can stand again.
+
+## Temporary HP and wards
+
+A [green bubble](Screenshots/TemporaryHP.png) shows temporary HP. The eight gold lights show how much remains. Select the pawn for the exact amount, source and duration. Depletion breaks the bubble with a sound and a short message.
+
+Each pawn has one pool. A larger grant replaces the **remaining** amount and its duration. A smaller or equal grant leaves both unchanged. For example, if 6 of 16 points remain, a new grant of 8 leaves 8. When it breaks, the old 6 never return.
+
+| Source | Temporary HP | Duration |
+| --- | --- | --- |
+| False Life | 16 | 30 seconds. Automatic casting waits for an empty pool. |
+| Steps of the Fey | 8 after Misty Step | 30 seconds |
+| Celestial Resilience | Warlock level after a ranked Warlock spell | 30 seconds |
+| Dark One’s Blessing | Warlock level plus Charisma modifier, minimum bonus 1 | 30 seconds |
+| Inspiring Leader | Character level plus the higher Wisdom or Charisma modifier, minimum total 1 | 30 seconds |
+| Mantle of Inspiration | Twice the Bard’s Inspiration die size | 6 seconds |
+| Vitality of the Tree | 12 plus twice Barbarian level for the user, half for adjacent allies | Until Rage ends for the user, 6 seconds for allies |
+
+Bastion of Law, the draconic ward, Arcane Ward and an active Shield spell absorb eligible hits before temporary HP. Projected Ward draws on the protecting wizard’s Arcane Ward. Death Ward, magical armor, resistances and transformation vitality retain their own rules.
 
 ## Character controls
 
@@ -101,7 +119,7 @@ Learn advanced spells in **Spellbook** and cast manually from **Spells**. Wizard
 
 | Wizard level | Spells |
 |---|---|
-| 1 | Chill Touch deals 8 necrotic damage at touch range and suppresses RimRealms wound healing for 6 seconds. False Life absorbs 16 damage for up to 30 seconds. |
+| 1 | Chill Touch deals 8 necrotic damage at touch range and suppresses RimRealms wound healing for 6 seconds. False Life grants 16 temporary HP for 30 seconds. |
 | 3 | Ray of Enfeeblement halves an enemy’s direct melee damage for up to 12 seconds on a failed Constitution save. Gentle Repose protects a body for ten colony days. |
 | 5 | Animate Dead binds a mobile servant for one colony day by default. Vampiric Touch deals 24 necrotic damage and heals recoverable wounds for half the damage dealt. |
 | 7 | Blight deals 44 necrotic damage to a flesh target within 18 cells. |
@@ -250,7 +268,7 @@ Barbarians can wear clothes, helmets and shield belts while using Unarmored Defe
 
 - Berserkers can switch Retaliation and Intimidating Presence on or off.
 - Wild Hearts can change both animal spirits between Rages. Their level choices set the initial spirits.
-- World Tree Barbarians share a ward with adjacent allies. Branches pulls foes and Travel Along the Tree moves the Barbarian.
+- World Tree Barbarians grant temporary HP to themselves and adjacent allies when Rage begins. Branches pulls foes and Travel Along the Tree moves the Barbarian.
 - Zealots have a personal healing pool, a party buff and divine attacks. Fanatical Focus and Rage of the Gods are in Reactions.
 
 Relentless Rage attempts to heal fresh wounds after a Barbarian is downed. A successful save cannot undo death, restore a limb or guarantee the pawn can stand. Auto pause suspends this reaction.

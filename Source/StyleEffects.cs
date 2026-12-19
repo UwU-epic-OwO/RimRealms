@@ -7,6 +7,7 @@ namespace RimDND;
 
 public sealed partial class OriginComp
 {
+    bool CanIntercept=>PhysicalShield || Caster.equipment?.Primary?.def.IsWeapon==true;
     bool interceptStyle=true,protectStyle=true;
     void ExposeStyles(){
         Scribe_Values.Look(ref interceptStyle,"rrInterceptStyle",true);
@@ -18,7 +19,7 @@ public sealed partial class OriginComp
             Id=id,Name=name,Description=ClassCatalog.Choice(name).Description+
                 "\nOnly the strongest eligible guard responds. Uses the shared 6-second reaction.",
             Kind=TrayKind.Reactions,Icon=icon,Toggle=true,CanAuto=false,Use=flip,
-            Count=!on?"Off":reactionUntil>PowerTick?Remaining(reactionUntil):"On"
+            Count=!on?"Off":id=="styleProtect" && !PhysicalShield?"No shield":id=="styleIntercept" && !CanIntercept?"Unarmed":reactionUntil>PowerTick?Remaining(reactionUntil):"On"
         };
         if(Build.HasStyle("Interception"))
             yield return Guard("styleIntercept","Interception",46,interceptStyle,()=>interceptStyle=!interceptStyle);
@@ -58,8 +59,8 @@ public sealed partial class OriginComp
 
     float GuardBlock(float damage){
         if(damage<8 || reactionUntil>PowerTick || AutoPaused || !Ready || Caster.stances?.stunner?.Stunned==true)return 0;
-        float intercept=interceptStyle && Build.HasStyle("Interception")?10+Proficiency:0;
-        float protect=protectStyle && Build.HasStyle("Protection")?damage*.5f:0;
+        float intercept=interceptStyle && Build.HasStyle("Interception") && CanIntercept?10+Proficiency:0;
+        float protect=protectStyle && Build.HasStyle("Protection") && PhysicalShield?damage*.5f:0;
         return Math.Min(damage,Math.Max(intercept,protect));
     }
 

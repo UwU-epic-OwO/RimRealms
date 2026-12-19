@@ -9,7 +9,7 @@ namespace RimDND;
 public sealed partial class OriginComp
 {
     internal void ProbePaths(Action<bool,string> check){
-        var old=(build,heroUntil,usedCharges,pausedAutomation,treePool,focusSpent,zealReady,godsReady,travelReady);
+        var old=(build,heroUntil,usedCharges,pausedAutomation,temporary,rageLimit,focusSpent,zealReady,godsReady,travelReady);
         var stats=(inspiration,inspiredUntil);
         var pos=Caster.Position;
         void Train(string sub){
@@ -17,6 +17,7 @@ public sealed partial class OriginComp
             for(int n=1;n<=14;n++)if(!build.Take(C.Barbarian,n==1?Progression.Trainings(C.Barbarian)[0]:"","",n==3?sub:""))
                 throw new Exception("Path training "+sub+n);
             heroUntil=new(){[C.Barbarian]=PowerTick+1800};
+            rageLimit=PowerTick+3600;
             StartPathRage();
             Invalidate();
         }
@@ -26,10 +27,11 @@ public sealed partial class OriginComp
             zealReady=godsReady=travelReady=0;
             Caster.stances.SetStance(new Stance_Mobile());
             Train("World Tree");
-            check(PathActions().Count()==4 && treePool==40,"World Tree kit and Rage ward");
-            float hit=48;
-            AbsorbTreeHit(ref hit);
-            check(hit==8 && treePool==0,"Vitality spends only remaining ward");
+            check(PathActions().Count()==4 && TempHP==40,"World Tree kit and Rage ward");
+            var hit=new DamageInfo(DamageDefOf.Bullet,48);
+            bool absorbed=false;
+            SpendTemp(ref hit,ref absorbed);
+            check(hit.Amount==8 && TempHP==0,"Vitality spends only remaining ward");
             var cell=Arrivals(pos,3,false).First(c=>GroundTarget("misty",c));
             check(TravelTree(cell) && Caster.Position==cell && !TravelTree(pos),"Travel Along the Tree and cooldown");
             Transport(Caster,pos);
@@ -53,7 +55,7 @@ public sealed partial class OriginComp
             }finally{foreach(var (ally,power,end) in allies){ally.inspiration=power;ally.inspiredUntil=end;ally.Invalidate();}}
         }finally{
             if(Caster.Position!=pos)Transport(Caster,pos);
-            (build,heroUntil,usedCharges,pausedAutomation,treePool,focusSpent,zealReady,godsReady,travelReady)=old;
+            (build,heroUntil,usedCharges,pausedAutomation,temporary,rageLimit,focusSpent,zealReady,godsReady,travelReady)=old;
             (inspiration,inspiredUntil)=stats;
             Invalidate();
         }
