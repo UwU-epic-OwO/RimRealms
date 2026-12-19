@@ -180,10 +180,10 @@ public static partial class ClassCatalog
         Add(Ranger, 18, "Feral Senses", "Spring fewer traps and move faster.", "PawnTrapSpringChance", -30, "MoveSpeed", 12);
         TypedSub(Ranger, "", 20, "Foe Slayer", "Hunter’s Mark adds 6 damage per eligible hit instead of 4.");
 
-        Sub(Ranger, "Beast Master", 3, "Primal Companion", "Improve the odds of taming and training animals.", "TameAnimalChance", 25, "TrainAnimalChance", 25);
-        Sub(Ranger, "Beast Master", 7, "Exceptional Training", "Train animals more reliably and move faster.", "TrainAnimalChance", 30, "MoveSpeed", 10);
-        Sub(Ranger, "Beast Master", 11, "Bestial Fury", "Hit harder and recover faster between bursts.", "MeleeDamageFactor", 20, "RangedCooldownFactor", -8);
-        TypedSub(Ranger, "Beast Master", 15, "Share Spells", "Casting Cure Wounds on yourself also heals one wounded bonded animal within 12 cells.");
+        Sub(Ranger, "Beast Master", 3, "Primal Companion", "Choose one colony animal or call a spirit wolf. Your companion gains 3% melee damage per Ranger level and takes 20% less attack damage within 12 cells. Improve taming and training.", "TameAnimalChance", 25, "TrainAnimalChance", 25);
+        Sub(Ranger, "Beast Master", 7, "Exceptional Training", "Your companion moves 25% faster. Improve animal training.", "TrainAnimalChance", 30);
+        TypedSub(Ranger, "Beast Master", 11, "Bestial Fury", "Your companion recovers from melee attacks in half the usual time.");
+        TypedSub(Ranger, "Beast Master", 15, "Share Spells", "Self-cast Cure Wounds, Healing Word, Heal and Death Ward also reach your companion in sight within 12 cells.");
 
         TypedSub(Ranger, "Fey Wanderer", 3, "Fey Wanderer Spells", "Learn Misty Step at level 5, Summon Fey at 9 and Dimension Door at 13.");
         TypedSub(Ranger, "Fey Wanderer", 3, "Dreadful Strikes", "Every 6 seconds, add 6 psychic damage to a weapon hit. This rises to 10 at Ranger 11.");

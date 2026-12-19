@@ -33,7 +33,7 @@ public sealed partial class OriginComp
     {
         (C.Monk,_,3) => "Deflect Attacks blocks 15 + Monk rank + positive DEX modifier in damage from a physical hit every 6 seconds.",
         (C.Rogue,"Assassin",3) => "Your first physical hit on a hostile pawn deals 40% more damage. Rearms after 15 seconds without landing another hostile physical hit.",
-        (C.Ranger,"Beast Master",3) => "Bonded colony animals within 12 cells take 20% less attack damage. Multiple bonds do not stack.",
+        (C.Ranger,"Beast Master",3) => "Your chosen companion takes 20% less attack damage within 12 cells while you are ready.",
         (C.Paladin,_,6) => "You and allied colony pawns within 6 cells take 10% less attack damage. Multiple copies do not stack.",
         (C.Paladin,_,18) => "Paladin auras reach allies within 12 cells.",
         _ => ""
@@ -52,17 +52,7 @@ public sealed partial class OriginComp
     {
         if (Caster.Faction != Faction.OfPlayer) return 1;
         float f = 1;
-        if (Caster.RaceProps.Animal && Caster.relations != null)
-            foreach (var relation in Caster.relations.DirectRelations)
-            {
-                Pawn master = relation.otherPawn;
-                if (relation.def != PawnRelationDefOf.Bond || master == null || !master.Spawned || master.Map != Caster.Map ||
-                    !master.Position.InHorDistOf(Caster.Position,12f)) continue;
-                var ranger = master.GetComp<OriginComp>();
-                if (ranger?.build?.Subclass(C.Ranger) != "Beast Master" || !ranger.Ready) continue;
-                f = .8f;
-                break;
-            }
+        if(GuardedCompanion)f=.8f;
         if(HasAura(6))return f*.9f;
         return f;
     }

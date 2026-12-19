@@ -17,14 +17,14 @@ All twelve base classes and their 48 paths have progression entries. A level can
 | [Fighter](AuditMartial.md#fighter) | 28–32 | Champion triggers, the second style and psionic dice |
 | [Monk](AuditMartial.md#monk) | 33–37 | Shared armor rule, Focus, healing and the two stat-only paths |
 | [Paladin](AuditDivine.md#paladin) | 38–42 | Oath powers, rescue priority and equipment |
-| [Ranger](AuditDivine.md#ranger) | 43–47 | Beast Master still needs a companion |
+| [Ranger](AuditDivine.md#ranger) | 43–47 | One active Beast Master bond with commands and revival |
 | [Rogue](AuditMartial.md#rogue) | 48–53 | Cunning Strike choices, item actions and psychic blades |
 | [Sorcerer](AuditArcane.md#sorcerer) | 54–58 | Failed-save reactions, ancestry and surge risk |
 | [Warlock](AuditArcane.md#warlock) | 59–63 | Invocation choices, Archfey mitigation and companion checks |
 | [Wizard](AuditArcane.md#wizard) | 64–68 | Stored dice, school interactions and tangible illusions |
 | [Feats and styles](#feats-and-styles) | 69–79 | Starting feats, medical care, expertise, styles and boons |
 
-**Suggested order.** Build common psionic dice for Psi Warrior and Soulknife first. Then add companion ownership for Beast Master. Shared fear, charm, concealment and movement rules will unblock several other paths. Keep the [original conversion plan](ClassActions.md) for the long-term concepts. Wizard received review only. Barbarian retains its earlier path implementation and now shares a non-stacking defense calculation with Monk.
+**Shared systems.** Psionic dice, shared conditions and Beast Master companions are implemented. Continue the class reviews using these systems. Keep the [original conversion plan](ClassActions.md) for the long-term concepts. Wizard received review only. Barbarian retains its earlier path implementation and now shares a non-stacking defense calculation with Monk.
 
 ## Barbarian
 

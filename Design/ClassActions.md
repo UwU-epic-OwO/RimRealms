@@ -20,7 +20,7 @@ See [feats, fighting styles and retraining](FeatReview.md) for the current imple
 
 The [class and feat audit](ClassAudit.md) tracks gameplay gaps for all 48 paths, the existing feat catalog and missing choices. The [decision list](Decisions.md) separates open proposals from working mechanics. The conversion tables below remain design targets.
 
-The current pass adds critical hits, injury recovery, Cunning Strike, defense and Focus rules, Channel Divinity actions, circle powers, Ranger effects, Bard and Sorcerer save interventions, and Archfey protection. The largest remaining systems include shared psionic mechanics, companion ownership, concealment and control conditions.
+The current pass adds critical hits, injury recovery, Cunning Strike, defense and Focus rules, Channel Divinity actions, circle powers, Ranger effects, Bard and Sorcerer save interventions, and Archfey protection. The shared psionic, companion ownership and control systems now support these class reviews.
 
 ## Command rules for every class
 

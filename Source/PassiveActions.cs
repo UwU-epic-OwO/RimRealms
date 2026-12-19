@@ -40,7 +40,7 @@ public sealed partial class OriginComp
         if(ArcaneFighter>=10)
             yield return Toggle("eldritchRider","Eldritch Strike","A weapon hit raises your next spell save DC against that foe by 3 for up to 10s.",eldritchRider,()=>{eldritchRider=!eldritchRider;markEnd=0;});
         if(PathIs(C.Ranger,15,"Beast Master"))
-            yield return Toggle("shareCure","Share Spells","Cure Wounds also heals one injured bonded animal within 12 cells.",shareCure,()=>shareCure=!shareCure);
+            yield return Toggle("shareCure","Share Spells","Self-cast Cure Wounds, Healing Word, Heal and Death Ward also reach your chosen companion in sight within 12 cells.",shareCure,()=>shareCure=!shareCure);
         if(Build.Rank(C.Barbarian)>=2)
             yield return Toggle("reckless","Reckless Attack","Deal 35% more melee damage and take 20% more attack damage while enabled.",reckless,()=>reckless=!reckless);
         if(Build.Subclass(C.Barbarian)=="Berserker")

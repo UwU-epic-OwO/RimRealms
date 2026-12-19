@@ -239,9 +239,9 @@ public sealed partial class OriginComp
                     break;
                 default:
                     Mend(id,p);
-                    if(id=="cure" && p==Caster)ShareCure();
                     break;
             }
+            if(p==Caster)ShareCompanionSpell(id);
             CombatFeedback.Play(id is "holyAura" or "bless" or "deathWard"?BattleCue.Grace:BattleCue.Heal,p.DrawPos,p.Map,p==target);
             if(id is "holyAura" or "bless" or "deathWard" or "spare" or "antidote")
                 MoteMaker.ThrowText(p.DrawPos,p.Map,Pages[DivineIndex(id)].name);

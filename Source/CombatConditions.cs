@@ -161,6 +161,7 @@ public sealed partial class OriginComp
     internal int ControlPenalty=>rootEnd>PowerTick || proneEnd>PowerTick?-4:0;
     string ConditionSummary(){
         var title=FormTitle;
+        if(CompanionOwner!=null)title="Companion of "+handler.LabelShortCap;
         if(TempHP>0)title=(title==null?"":title+"   ·   ")+TempSummary;
         void Info(string label,int end){
             if(end>PowerTick)title=(title==null?"":title+"   ·   ")+label+" "+Remaining(end);

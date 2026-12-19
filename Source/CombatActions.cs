@@ -53,6 +53,7 @@ public sealed partial class OriginComp
     internal IEnumerable<CombatAction> Actions()
     {
         if(!CanAdvance || !Active || LostTraining)yield break;
+        foreach(var a in CompanionActions())yield return a;
         foreach(var a in PsionicActions())yield return a;
         foreach(var a in PassiveActions())yield return a;
         foreach(var a in RecoveryFeatActions())yield return a;

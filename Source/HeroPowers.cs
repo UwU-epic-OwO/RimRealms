@@ -163,7 +163,7 @@ public sealed partial class OriginComp
 
     public void HeroDamage(ref DamageInfo dinfo, ref bool absorbed)
     {
-        if (absorbed || !Caster.Spawned || !RimDndMod.Included(Caster) ||
+        if (absorbed || !Caster.Spawned || (!RimDndMod.Included(Caster) && CompanionOwner==null) ||
             dinfo.Amount <= 0 || !dinfo.Def.ExternalViolenceFor(Caster)) return;
         ReactToHit(ref dinfo,ref absorbed);
         if (absorbed || !Active) return;

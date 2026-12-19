@@ -4,7 +4,7 @@ $ErrorActionPreference='Stop'
 $sdk = (dotnet --list-sdks | Select-Object -Last 1)
 if ($sdk -notmatch '^(\S+) \[(.+)\]') { throw 'Install a .NET SDK (8 or newer).' }
 $csc = Join-Path $Matches[2] "$($Matches[1])\Roslyn\bincore\csc.dll"
-$refs = foreach($name in 'System.Private.CoreLib','System.Runtime','System.Collections','System.Linq','System.Threading','System.Collections.Concurrent','System.ObjectModel','netstandard','UnityStubs','Assembly-CSharp','System.Runtime.Extensions','System.Memory','System.Private.Uri','System.Reflection.Primitives','System.Reflection.Emit.ILGeneration') {
+$refs = foreach($name in 'System.Private.CoreLib','System.Runtime','System.Collections','System.Linq','System.Threading','System.Collections.Concurrent','System.ObjectModel','netstandard','UnityStubs','Assembly-CSharp','System.Runtime.Extensions','System.Memory','System.Private.Uri','System.Text.RegularExpressions','System.Reflection.Primitives','System.Reflection.Emit.ILGeneration') {
     $dll = Join-Path $GameDir "$name.dll"
     if(Test-Path -LiteralPath $dll){ "/reference:$dll" }
 }
@@ -21,7 +21,7 @@ if ($Smoke) {
     $src += Join-Path $PSScriptRoot 'Tests\PowerChecks.cs'
     $src += Join-Path $PSScriptRoot 'Tests\AllPaths.cs'
     $src += Join-Path $PSScriptRoot 'Tests\CombatChecks.cs'
-    foreach($probe in 'SpellChecks','PrayerChecks','LimbChecks','ReturnChecks','RestorationChecks','GraveChecks','NecroChecks','ServantChecks','FamiliarChecks','FeyChecks','GroundChecks','ApproachChecks','MaterialChecks','CastingChecks','SaveChecks','HandChecks','EarthChecks','TravelChecks','GateChecks','ArrivalChecks','DestinationChecks','CircleChecks','ResistanceChecks','PactChecks','MartialMagicChecks','TalentChecks','AutomationChecks','AutoSpellChecks','PassiveChecks','MetaChecks','FormChecks','FormSpellChecks','FormCombatChecks','WordChecks','BondChecks','DeveloperChecks','SpiritChecks','BarbarianChecks','InstinctChecks','PathChecks','FeatTriggerChecks','StyleChecks','LandingChecks','HookChecks','FrameworkChecks','ConditionChecks','PsiChecks','ScoreChecks','RecoveryFeatChecks','MartialReviewChecks','DivineReviewChecks','ArcaneReviewChecks'){
+    foreach($probe in 'SpellChecks','PrayerChecks','LimbChecks','ReturnChecks','RestorationChecks','GraveChecks','NecroChecks','ServantChecks','FamiliarChecks','FeyChecks','GroundChecks','ApproachChecks','MaterialChecks','CastingChecks','SaveChecks','HandChecks','EarthChecks','TravelChecks','GateChecks','ArrivalChecks','DestinationChecks','CircleChecks','ResistanceChecks','PactChecks','MartialMagicChecks','TalentChecks','AutomationChecks','AutoSpellChecks','PassiveChecks','MetaChecks','FormChecks','FormSpellChecks','FormCombatChecks','WordChecks','BondChecks','DeveloperChecks','SpiritChecks','BarbarianChecks','InstinctChecks','PathChecks','FeatTriggerChecks','StyleChecks','LandingChecks','CompanionChecks','HookChecks','FrameworkChecks','ConditionChecks','PsiChecks','ScoreChecks','RecoveryFeatChecks','MartialReviewChecks','DivineReviewChecks','ArcaneReviewChecks'){
         $src += Join-Path $PSScriptRoot "Tests\$probe.cs"
     }
     $src += Join-Path $PSScriptRoot 'Tests\TrayChecks.cs'

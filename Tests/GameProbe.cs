@@ -116,6 +116,28 @@ public sealed partial class GameProbe : GameComponent
         {
             frames++;
             if(frames==1 && GenCommandLine.CommandLineArgPassed("rrframeworks"))FrameworkChecks.Verify(Check,Report);
+            if(GenCommandLine.CommandLineArgPassed("rrtrial")){
+                BeastTrial(Check,Report);return;
+            }
+            if(GenCommandLine.CommandLineArgPassed("rrbeast")){
+                var party=Find.CurrentMap.mapPawns.FreeColonistsSpawned;
+                if(frames==12){
+                    Find.TickManager.Pause();
+                    subject=reload?party.First(p=>p.GetComp<OriginComp>().BeastMaster):party.First(p=>p.Awake() && !p.WorkTagIsDisabled(WorkTags.Violent));
+                    var owner=subject.GetComp<OriginComp>();
+                    if(reload)owner.CheckReturn(Check,Report);
+                    else owner.CheckPrimal(Check,Report);
+                    CharacterSheet.Open(subject,SheetPage.Companion);
+                }
+                if(frames==22)Shot(reload?"Returned":"Beasts");
+                if(frames==27 && !reload)subject.GetComp<OriginComp>().CheckBond(Check,Report);
+                if(frames==36 && !reload)Shot("Primal");
+                if(frames==40){
+                    if(!reload)GameDataSaveLoader.SaveGame("PrimalCheck");
+                    Report("Primal complete");UnityEngine.Application.Quit();
+                }
+                return;
+            }
             if(GenCommandLine.CommandLineArgPassed("rrbubble")){
                 if(frames==12){
                     Find.TickManager.Pause();

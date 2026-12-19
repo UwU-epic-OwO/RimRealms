@@ -42,6 +42,7 @@ public sealed partial class OriginComp
         if(!paidDefeat && !Caster.Downed && other?.Active==true && other.CanAdvance){
             lastStriker=attacker.thingIDNumber;lastStrikeTick=PowerTick;
         }
+        if(other?.CompanionOwner is OriginComp ranger && ranger.Caster.Map==Caster.Map){Remember(ranger);ranger.MarkCombat();}
         Remember(other);
         other?.Remember(this);
         if(Active)MarkCombat();
@@ -55,7 +56,7 @@ public sealed partial class OriginComp
         if(build?.Level>0){CancelCast();EndConcentration();EndRage();}
         PayDefeat(Caster.MapHeld);
     }
-    public override void Notify_Killed(Map map,DamageInfo? dinfo){ClearForms();PayDefeat(map);}
+    public override void Notify_Killed(Map map,DamageInfo? dinfo){HandlerLost();ClearForms();PayDefeat(map);}
     void PayDefeat(Map map)
     {
         if(paidDefeat || (contacts==null && lastStriker==0) || map==null || Caster.IsPrisoner || Caster.Faction==Faction.OfPlayer)return;

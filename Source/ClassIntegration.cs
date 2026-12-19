@@ -82,6 +82,7 @@ public sealed partial class OriginComp
         if((BarbarianRank==20 || build.Rank(PathClass.Monk)==20) && origin!=null)ApplySpent(origin);
         EnsurePsylink();
         UnlockPages(prior);
+        Companion?.GetComp<OriginComp>()?.Invalidate();
         Invalidate();
         return true;
     }
@@ -141,6 +142,7 @@ public sealed partial class OriginComp
         TickConditions();
         TickForm();
         TickDivine(delta);
+        if(companion!=null)TickCompanion();
         if(build?.Level>0)TickCombat(delta);
         if(rescuePending)ResolveRescue();
         if(build==null || build.Level==0) return;
@@ -224,6 +226,7 @@ public sealed class ClassPart : StatPart
         double guidance=parentStat.defName=="WorkSpeedGlobal" && c.guidanceUntil>0 &&
             c.guidanceUntil>GenTicks.TicksGame && RimDndMod.Included(pawn)?1.25:1;
         guidance*=c.PaladinFactor(parentStat.defName);
+        guidance*=c.CompanionFactor(parentStat.defName);
         guidance*=c.FormFactor(parentStat.defName);
         if(!c.Active || c.LostTraining)return guidance;
         return guidance*c.Build.Factor(parentStat.defName)*c.PowerFactor(parentStat.defName)*c.HeroFactor(parentStat.defName);

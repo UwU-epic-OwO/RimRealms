@@ -13,6 +13,26 @@ Draft a classed colonist and open **Reactions**. Opportunity Attack uses the paw
 * **Death Ward**, **Rage of the Gods** and **Undying Sentinel** check a combat wound after armor and storyteller protection, in that order. Earlier wounds remain. Death Ward also stops an instant Power Word Kill. Disease, bleeding out and direct kills from other mods bypass the injury check.
 * **Searing Vengeance** heals up to 40 fresh injury points after you or an ally falls in combat within 12 cells. Self-recovery takes priority. RimWorld determines whether the patient can stand again.
 
+## Beast Master companions
+
+At Ranger level 3, choose **Beast Master** and open **Attributes → Companion** while undrafted. Search by species or name, then select **Bond**. Any eligible player animal on the map can be chosen, including animals supplied by other mods. The list puts the Ranger’s existing social bonds first. Releasing the Ranger bond preserves the animal, equipment, native training, job settings and social relationships.
+
+[Companion sheet](Screenshots/PrimalCompanion.png) · [Choosing an animal](Screenshots/ChooseCompanion.png)
+
+Alternatively, **Call spirit wolf** grants a permanent companion. The first call is free. The spirit uses the wolf body, hauls and can be drafted separately. It vanishes when downed or dismissed. Subsequent calls spend the lowest available shared spell slot once. No slot is held. A timed Summon Beast is separate. One Ranger can have one active companion, and two Rangers cannot claim the same companion.
+
+- **Attack** and **Heel** in Martial issue orders to the animal. A manual order takes priority over Assist. Attack targets reachable hostile pawns and stops on downing.
+- **Assist** follows a drafted Ranger and engages nearby threats or the Ranger’s hostile target. It works within 30 cells of the Ranger and respects global automation pause, separate drafting, queued orders and caravan duties. Outside combat the animal uses its own work and behavior rules.
+- **Revive** appears for a fallen colony companion. Stand beside the fresh body and use the displayed shared slot. The original animal returns. Missing natural parts stay missing. The same anatomy checks used by resurrection protect implants and reject a body that cannot sustain life. If no body remains, choose another companion.
+- **Travel** uses the normal caravan system. Take the companion with the Ranger or leave it at home. The bond persists across maps. Teleportation circles still exclude summoned passengers.
+
+| Ranger level | Companion benefit |
+| --- | --- |
+| 3 | Gain 3% melee damage per Ranger level. Take 20% less attack damage within 12 cells of a ready Ranger. |
+| 7 | Move 25% faster. The Ranger also gains animal training skill bonuses. |
+| 11 | Halve melee recovery time. |
+| 15 | Share self-cast Cure Wounds, Healing Word, Heal and Death Ward within 12 cells and line of sight. Toggle Share Spells in Martial. |
+
 ## Temporary HP and wards
 
 A [green bubble](Screenshots/TemporaryHP.png) shows temporary HP. The eight gold lights show how much remains. Select the pawn for the exact amount, source and duration. Depletion breaks the bubble with a sound and a short message.

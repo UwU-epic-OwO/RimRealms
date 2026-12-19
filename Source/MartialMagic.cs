@@ -92,19 +92,6 @@ public sealed partial class OriginComp
         }
     }
 
-    void ShareCure(){
-        if(!shareCure || build?.Rank(C.Ranger)<15 || build?.Subclass(C.Ranger)!="Beast Master" || Caster.relations==null)return;
-        foreach(var bond in Caster.relations.DirectRelations){
-            var animal=bond.otherPawn;
-            if(bond.def!=PawnRelationDefOf.Bond || animal?.Spawned!=true || !animal.RaceProps.Animal ||
-                animal.Map!=Caster.Map || animal.Faction!=Caster.Faction ||
-                !animal.Position.InHorDistOf(Caster.Position,12f) || !CanMend("cure",animal))continue;
-            Mend("cure",animal);
-            CombatFeedback.Play(BattleCue.Heal,animal.DrawPos,animal.Map);
-            break;
-        }
-    }
-
     string SmiteProblem()=>!SpellReady || CastingSpell?"Caster unavailable":
         Caster.WorkTagIsDisabled(WorkTags.Violent)?"Incapable of violence":
         SlotsLeft(1)<1?"Requires a rank 1 slot":null;

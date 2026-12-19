@@ -14,6 +14,7 @@ public sealed partial class SummonedPawn : Pawn
     Pawn summoner;
     const string Helper="RimRealms_UnseenServant";
     bool Peaceful=>def.defName==Helper;
+    bool primal;
     int expires;
     string heldSlot;
     internal bool Sustained=>heldSlot!=null;
@@ -22,7 +23,7 @@ public sealed partial class SummonedPawn : Pawn
         summoner=caster;
         heldSlot=slot;
     }
-    string Lifetime=>BondLabel??$"{Math.Max(0,expires-GenTicks.TicksGame)/2500f:0.#} h left";
+    string Lifetime=>primal?"Primal companion":BondLabel??$"{Math.Max(0,expires-GenTicks.TicksGame)/2500f:0.#} h left";
     bool Expired=>!Sustained && GenTicks.TicksGame>=expires;
     public override void Destroy(DestroyMode mode=DestroyMode.Vanish){
         if(!dissolving && (summoner!=null || anchor!=null))Detach();
@@ -107,6 +108,7 @@ public sealed partial class SummonedPawn : Pawn
         Scribe_Values.Look(ref powerOff,"rrGiftOff");
         Scribe_References.Look(ref summoner,"rrSummoner");
         Scribe_References.Look(ref anchor,"rrAnchor");
+        Scribe_Values.Look(ref primal,"rrPrimal");
         Scribe_Values.Look(ref expires,"rrExpires");
         Scribe_Values.Look(ref heldSlot,"rrHeldSlot");
     }
@@ -118,7 +120,7 @@ public sealed partial class SummonedPawn : Pawn
     protected override void TickInterval(int delta){
         bool lost=SpiritId!=null || Peaceful || IsFey || IsEarth
             ? summoner==null || summoner.Destroyed || summoner.Dead || summoner.Faction!=Faction.OfPlayer ||
-              (SpiritId!=null ? Expired || summoner.GetComp<OriginComp>()?.Spirit(SpiritId)!=this
+              (primal ? summoner.GetComp<OriginComp>()?.Companion!=this : SpiritId!=null ? Expired || summoner.GetComp<OriginComp>()?.Spirit(SpiritId)!=this
                : IsEarth ? Expired || summoner.GetComp<OriginComp>()?.OwnsEarth(this)!=true
                : IsFey ? Expired || summoner.GetComp<OriginComp>()?.OwnsFey(this)!=true
                      : summoner.GetComp<OriginComp>()?.OwnsServant(this)!=true)
@@ -135,7 +137,8 @@ public sealed partial class SummonedPawn : Pawn
 
     void Detach(){
         dissolving=true;
-        if(SpiritId!=null)summoner?.GetComp<OriginComp>()?.ForgetSpirit(this);
+        if(primal)summoner?.GetComp<OriginComp>()?.LoseSpirit(this);
+        else if(SpiritId!=null)summoner?.GetComp<OriginComp>()?.ForgetSpirit(this);
         else if(IsEarth)summoner?.GetComp<OriginComp>()?.ForgetEarth(this);
         else if(IsFey)summoner?.GetComp<OriginComp>()?.ForgetFey(this);
         else summoner?.GetComp<OriginComp>()?.ForgetServant(this);
@@ -190,7 +193,7 @@ public sealed partial class SummonedPawn : Pawn
                 canTargetPawns=false,canTargetBuildings=false,validator=t=>CanEquip(t.Thing)},t=>OrderGear(t.Thing))
         };
         yield return new Command_Action{
-            defaultLabel="Dismiss",defaultDesc="End the binding and drop all equipment here."+(Sustained?" Start "+heldSlot+" recovery.":""),
+            defaultLabel="Dismiss",defaultDesc=primal?"Dismiss your primal companion. Calling it again costs a spell slot.":"End the binding and drop all equipment here."+(Sustained?" Start "+heldSlot+" recovery.":""),
             icon=FeatureArt.Atlas,iconTexCoords=FeatureArt.UV(FeatureArt.Recovery),action=Dissolve
         };
     }

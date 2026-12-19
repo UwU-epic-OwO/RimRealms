@@ -689,10 +689,10 @@ When loading an older save, duplicate training changes to an available proficien
 
 | Rank | Features and effects |
 |---:|---|
-| 3 | **Automatic** · Bonded colony animals within 12 cells take 20% less attack damage. Multiple bonds do not stack.<br>**Primal Companion** · Improve the odds of taming and training animals. Tame Animal Chance +25%, Train Animal Chance +25% |
-| 7 | **Exceptional Training** · Train animals more reliably and move faster. Train Animal Chance +30%, Move Speed +10% |
-| 11 | **Bestial Fury** · Hit harder and recover faster between bursts. Melee Damage Factor +20%, Ranged Cooldown Factor -8% |
-| 15 | **Share Spells** · Casting Cure Wounds on yourself also heals one wounded bonded animal within 12 cells. |
+| 3 | **Automatic** · Your chosen companion takes 20% less attack damage within 12 cells while you are ready.<br>**Primal Companion** · Choose one colony animal or call a spirit wolf. Your companion gains 3% melee damage per Ranger level and takes 20% less attack damage within 12 cells. Improve taming and training. Tame Animal Chance +25%, Train Animal Chance +25% |
+| 7 | **Exceptional Training** · Your companion moves 25% faster. Improve animal training. Train Animal Chance +30% |
+| 11 | **Bestial Fury** · Your companion recovers from melee attacks in half the usual time. |
+| 15 | **Share Spells** · Self-cast Cure Wounds, Healing Word, Heal and Death Ward also reach your companion in sight within 12 cells. |
 
 ### Fey Wanderer
 

@@ -14,10 +14,11 @@ public sealed partial class SummonedPawn
         "RimRealms_Aberration"=>"aberration", _=>null
     };
 
-    internal static SummonedPawn BindSpirit(Pawn caster,string id,IntVec3 cell){
+    internal static SummonedPawn BindSpirit(Pawn caster,string id,IntVec3 cell,bool primal=false){
         var pawn=Create(caster,id=="beast"?SpiritWolf:"RimRealms_"+id.CapitalizeFirst());
         string title=id switch{"beast"=>"Wolf","construct"=>"Guardian","fiend"=>"Fiend","aberration"=>"Watcher",_=>"Seraph"};
         pawn.Name=new NameSingle(title+" "+(pawn.thingIDNumber%1000));
+        pawn.primal=primal;
         pawn.expires=GenTicks.TicksGame+60000;
         void Train(SkillDef skill,int value)=>pawn.skills.GetSkill(skill).Level=value;
         switch(id){
