@@ -41,7 +41,7 @@ public sealed partial class OriginComp
     static readonly Dictionary<string,string> Blows=new(){
         ["Off"]="Disable this effect.",
         ["Slow"]="Halve movement for 3 seconds.",
-        ["Topple"]="Stun for 1.5 seconds on a failed Constitution save.",
+        ["Topple"]="Knock prone for 1.5 seconds on a failed Constitution save. Interrupt aim, stop movement and reduce accuracy by 4.",
         ["Push"]="Drive the target back up to 2 clear cells.",
         ["Vex"]="Your next hit within 6 seconds deals 8 extra damage.",
         ["Hamstring"]="Halve movement for 6 seconds.",
@@ -139,7 +139,7 @@ public sealed partial class OriginComp
                 p.stances?.stagger.StaggerFor(name=="Slow"?180:360,.5f);break;
             case "Topple":
                 if(!other.RollSave(Caster.thingIDNumber,Caster.LabelShort,Ability.CON,8+Proficiency+Math.Max(SaveMod(Ability.STR),SaveMod(Ability.DEX)),name))
-                    p.stances?.stunner.StunFor(90,Caster);
+                    other.ApplyControl(Condition.Prone,90,Caster);
                 break;
             case "Push":case "Forceful":
                 var diff=p.Position-Caster.Position;

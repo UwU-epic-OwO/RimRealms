@@ -63,7 +63,7 @@ public sealed partial class OriginComp
         if(rootsOn && Tree(10)){
             pathStrikeReady=PowerTick+360;
             if(ResistRoots(target,"Battering Roots"))return;
-            target.stances?.stunner.StunFor(120,Caster);
+            target.GetComp<OriginComp>()?.ApplyControl(Condition.Prone,120,Caster);
             Cue(BattleCue.Impact);
         }else if(furyOn && Zeal(3)){
             pathStrikeReady=PowerTick+360;
@@ -83,7 +83,7 @@ public sealed partial class OriginComp
         branchesReady=PowerTick+360;
         if(!ResistRoots(p,"Branches of the Tree")){
             Transport(p,cells[0]);
-            p.stances?.stunner.StunFor(90,Caster);
+            p.GetComp<OriginComp>()?.ApplyControl(Condition.Restrained,90,Caster);
         }
         return true;
     }
@@ -141,13 +141,13 @@ public sealed partial class OriginComp
             $"Share a {12+2*Build.Rank(C.Barbarian)}-point ward with adjacent allies for the duration of each Rage.",Raging?$"{treePool:0.#} left":"On");
         if(Tree(6))yield return new CombatAction{
             Id="branches",Name="Branches of the Tree",Icon=153,Kind=TrayKind.Martial,
-            Description="Pull a visible foe within 10 cells to your side and stun it for 1.5s. A Strength save negates both effects. Requires Rage. Recharges in 6s.",
+            Description="Pull a visible foe within 10 cells to your side and restrain it for 1.5s. A Strength save negates both effects. Requires Rage. Recharges in 6s.",
             Disabled=Lock(branchesReady),Count=Time(branchesReady),Policy="Pull your current foe within 4 / 7 / 10 cells.",
             Use=()=>Find.Targeter.BeginTargeting(new TargetingParameters{canTargetPawns=true,canTargetBuildings=false,
                 validator=t=>PullTarget(t.Thing as Pawn)},t=>PullBranches(t.Thing as Pawn))
         };
         if(Tree(10))yield return Toggle("roots","Battering Roots",FeatureArt.Attack,rootsOn,()=>rootsOn=!rootsOn,
-            "While raging, stun a foe on a melee hit for 2s every 6s. Strength negates.",Time(pathStrikeReady));
+            "While raging, knock a foe prone on a melee hit for 2s every 6s. Strength negates.",Time(pathStrikeReady));
         if(Tree(14))yield return new CombatAction{
             Id="treeStep",Name="Travel Along the Tree",Icon=FeatureArt.Haste,Kind=TrayKind.Martial,CanAuto=false,
             Description="While raging, teleport to an open visible cell up to 12 cells away. Recharges in 6s.",

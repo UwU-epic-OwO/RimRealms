@@ -130,9 +130,9 @@ public static partial class ClassCatalog
         Sub(Bard, "Dance", 6, "Tandem Footwork", "Set the tempo by taking aim sooner.", "AimingDelayFactor", -12);
         Sub(Bard, "Dance", 14, "Leading Evasion", "Move faster and take less damage.", "MoveSpeed", 12, "IncomingDamageFactor", -15);
 
-        TypedSub(Bard, "Glamour", 3, "Beguiling Magic", "While enabled, Hold Person and Mirror Image let you daze one engaged humanlike for 2 seconds. Wisdom negates.");
+        TypedSub(Bard, "Glamour", 3, "Beguiling Magic", "While enabled, Hold Person and Mirror Image let you charm one engaged humanlike for 2 seconds. Wisdom negates.");
         TypedSub(Bard, "Glamour", 3, "Mantle of Inspiration", "Spend 1 Inspiration to speed nearby classed colonists by 40% for 6 seconds.");
-        TypedSub(Bard, "Glamour", 6, "Mantle of Majesty", "Command a hostile humanlike to halt for 2 seconds every 6 seconds for 20 seconds. Wisdom negates.");
+        TypedSub(Bard, "Glamour", 6, "Mantle of Majesty", "Charm a hostile humanlike into standing still for 2 seconds every 6 seconds for 20 seconds. Wisdom negates.");
         Sub(Bard, "Glamour", 14, "Unbreakable Majesty", "React to a direct hit of at least 12 damage from a visible foe within 12 cells. If it fails a Charisma save, the hit does no damage. Reduce incoming damage and lower the break threshold.", "IncomingDamageFactor", -15, "MentalBreakThreshold", -20);
 
         TypedSub(Bard, "Lore", 3, "Cutting Words", "Use a reaction and 1 Inspiration to reduce a direct hostile hit by up to 12 damage.");

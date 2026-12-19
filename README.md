@@ -313,6 +313,22 @@ Older saves retain levels, banked full levels and fractional progress to the nex
 
 [Proficiencies](Screenshots/Proficiencies.png) · [Expertise](Screenshots/Expertise.png) · [XP and Cassandra estimates](DESIGN.md#combat-xp-and-cassandra-classic)
 
+## Combat conditions
+
+[See the combat markers in game](Screenshots/Conditions.png). Select a pawn to see remaining time on the inspection panel. These effects work on ordinary raiders and wildlife as well as classed pawns.
+
+| Condition | What happens in combat |
+| --- | --- |
+| Frightened | The pawn flees its source or waits if it cannot escape. Intimidating Presence lasts 3 seconds and Abjure Foes lasts 5. |
+| Charmed | The pawn stops fighting and waits for 2 seconds. Beguiling Magic and Mantle of Majesty cannot change allegiance or overwrite an existing mental break. |
+| Restrained | The pawn cannot walk. Attacks still work at −4 melee and shooting accuracy rating. Dexterity saves have disadvantage. Nature’s Wrath and Branches of the Tree apply this effect. |
+| Prone | Trip, Topple and Battering Roots interrupt aim and briefly stop movement. The −4 accuracy penalty is shared with restraint. This represents lost footing without downing the pawn. |
+| Grappled | A Grappler’s unarmed hit holds a target for up to 3 seconds. Separation, losing consciousness or equipping a weapon breaks the grip. |
+
+A shorter overlapping control cannot end a longer one. Advantage and disadvantage cancel. Mindless Rage protects against fear and charm. Aura of Courage prevents fear and Aura of Devotion prevents charm. A drafted Fey Wanderer with Beguiling Twist enabled can use a reaction when a nearby creature saves against fear or charm. The closest eligible second foe must save against fear. This reaction respects the automation pause and cannot trigger another Twist.
+
+Sneak Attack checks for disabled, distracted or idle targets and adjacent combat-capable allies. Truesight dispels Nature’s Veil as well as revealing native invisibility. Other mods’ custom states need explicit support. Let active effects expire before removing the mod from a save.
+
 ## Psionic combat
 
 Psi Warrior and Soulknife share a resource. With Royalty, eligible colonists gain a level-one psylink if they lack one. Existing psylinks keep their level. Native neural heat, gain modifiers and cooling apply. Without a native tracker, each pawn has twice their proficiency bonus in shared psionic dice. Each spent die returns separately after six colony hours once recovery requirements are met. Psychically deaf pawns cannot use these attacks or reactions.
@@ -379,4 +395,4 @@ Use PowerShell and a .NET SDK (8 or newer). Run `./Build.ps1` to compile the rel
 
 Deploy **About**, **Assemblies**, **Defs**, **Languages**, **Textures**, **LICENSE** and **NOTICE.md** under one RimRealms mod folder. Keep the project and test profiles outside the game's Mods directory. No Harmony or DLC dependency. Run `./Tests/Progression.ps1` in a separate PowerShell process for XP, training, saves and all 48 subclasses and mixed builds.
 
-`Build.ps1 -Smoke` writes a separate development DLL to Tests/Probe. The probe is for an isolated test profile only. With the explicit -rimdndprobe argument it opens the sheet, writes a test save and exits. Use `-rrlanding` separately with Core and RimRealms in a clean profile without an autostart save to generate a Crashlanded world, apply point buy and a rearranged roll on separate pawns, check their scores after the pods open, and spend both joining allowances. Adding `-rrpsi` exercises both psionic subclasses in the same disposable colony with or without Royalty. The test writes screenshots and `landing.txt` to the test profile and exits. Never ship that DLL. See DESIGN.md for balancing assumptions and planned features.
+`Build.ps1 -Smoke` writes a separate development DLL to Tests/Probe. The probe is for an isolated test profile only. With the explicit -rimdndprobe argument it opens the sheet, writes a test save and exits. Use `-rrlanding` separately with Core and RimRealms in a clean profile without an autostart save to generate a Crashlanded world, apply point buy and a rearranged roll on separate pawns, check their scores after the pods open, and spend both joining allowances. Adding `-rrpsi` exercises both psionic subclasses in the same disposable colony with or without Royalty. The test writes screenshots and `landing.txt` to the test profile and exits. For combat conditions, run the probe with `-rimdndclass -rrcontrol` on a disposable three-colonist test save, then load its ConditionCheck save with `-rimdndclass -rrcontrol -rimdndreload` to verify expiry and live firing. Include both Defs and Patches when installing. Never ship that DLL. See DESIGN.md for balancing assumptions and planned features.

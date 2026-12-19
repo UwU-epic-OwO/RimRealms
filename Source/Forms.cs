@@ -258,5 +258,5 @@ public sealed partial class OriginComp
         absorbed=true;
         if(build?.Level>0){CheckMarkDamage(hit.Amount);CheckConcentration(hit.Amount);}
     }
-    public override string CompInspectStringExtra()=>FormTitle;
+    public override string CompInspectStringExtra()=>ConditionSummary();
 }

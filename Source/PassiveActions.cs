@@ -31,10 +31,12 @@ public sealed partial class OriginComp
             Toggle=true,CanAuto=false,Count=enabled?"On":"Off",Use=()=>{flip();Invalidate();}
         };
         foreach(var a in InstinctActions())yield return a;
+        if(PathIs(C.Ranger,7,"Fey Wanderer"))
+            yield return Toggle("beguilingTwist","Beguiling Twist","When a creature in sight within 12 cells saves against fear or charm, use your reaction to frighten another foe for 3s. Wisdom negates. Requires drafting and active automation.",twistEnabled,()=>twistEnabled=!twistEnabled);
         if(BardFeature("Valor",14))
             yield return Toggle("valorFollow","Battle Magic","After a ranked spell, strike your engaged melee foe once within 6s while drafted. Costs no resource.",valorFollow,()=>valorFollow=!valorFollow);
         if(BardFeature("Glamour",3))
-            yield return Toggle("glamourFollow","Beguiling Magic","After Hold Person or Mirror Image, attempt to daze an engaged humanoid for 2s. Wisdom negates.",glamourFollow,()=>glamourFollow=!glamourFollow);
+            yield return Toggle("glamourFollow","Beguiling Magic","After Hold Person or Mirror Image, attempt to charm an engaged humanoid for 2s. Wisdom negates.",glamourFollow,()=>glamourFollow=!glamourFollow);
         if(ArcaneFighter>=10)
             yield return Toggle("eldritchRider","Eldritch Strike","A weapon hit raises your next spell save DC against that foe by 3 for up to 10s.",eldritchRider,()=>{eldritchRider=!eldritchRider;markEnd=0;});
         if(PathIs(C.Ranger,15,"Beast Master"))
@@ -44,7 +46,7 @@ public sealed partial class OriginComp
         if(Build.Subclass(C.Barbarian)=="Berserker")
             yield return Toggle("frenzy","Frenzy",$"While raging, add {3+Build.Rank(C.Barbarian)/3} damage to a melee hit every 6s.",frenzy,()=>frenzy=!frenzy);
         if(Build.Rank(C.Rogue)>0)
-            yield return Toggle("sneakAttack","Sneak Attack",$"Every 6s, add {3+(Build.Rank(C.Rogue)+1)/2} damage to a melee or ranged hit against a foe who last attacked an ally or has not attacked in 5s.",sneakAttack,()=>sneakAttack=!sneakAttack);
+            yield return Toggle("sneakAttack","Sneak Attack",$"Every 6s, add {3+(Build.Rank(C.Rogue)+1)/2} damage to a melee or ranged hit against a foe who is disabled, distracted, adjacent to a fighting ally or has not attacked in 5s.",sneakAttack,()=>sneakAttack=!sneakAttack);
         if(Build.Subclass(C.Rogue)=="Assassin")
             yield return Toggle("assassinate","Assassinate","Deal 40% more damage on the first hostile weapon hit after 15s without a hit. Add 4 to Sneak Attack against foes who have not attacked in 5s.",assassinate,()=>assassinate=!assassinate);
         if(Build.Rank(C.Paladin)>=11)

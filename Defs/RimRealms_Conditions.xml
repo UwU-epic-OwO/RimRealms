@@ -1,0 +1,21 @@
+<Defs>
+  <MentalStateDef Name="RR_CombatMind" Abstract="True" ParentName="BaseMentalState">
+    <stateClass>RimDND.CombatMind</stateClass>
+    <category>Misc</category>
+    <stopsJobs>true</stopsJobs>
+    <recoverFromDowned>true</recoverFromDowned>
+    <recoverFromSleep>true</recoverFromSleep>
+    <minTicksBeforeRecovery>60000</minTicksBeforeRecovery>
+    <maxTicksBeforeRecovery>60001</maxTicksBeforeRecovery>
+  </MentalStateDef>
+  <MentalStateDef ParentName="RR_CombatMind">
+    <defName>RR_Frightened</defName>
+    <label>frightened</label>
+    <baseInspectLine>Fleeing in fear</baseInspectLine>
+  </MentalStateDef>
+  <MentalStateDef ParentName="RR_CombatMind">
+    <defName>RR_Charmed</defName>
+    <label>charmed</label>
+    <baseInspectLine>Lost in enchantment</baseInspectLine>
+  </MentalStateDef>
+</Defs>

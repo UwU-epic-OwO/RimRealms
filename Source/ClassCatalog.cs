@@ -72,7 +72,7 @@ public static partial class ClassCatalog
         Grant("Elemental Adept","Your fire, cold, acid, thunder and lightning hits overcome resistance. Immunity still applies.");
         Grant("Fey Touched","Step through the Feywild to an open cell in sight within 8 cells, once per colony day.");
         Grant("Fighting Initiate","Choose one fighting style you do not already know.");
-        Grant("Grappler","Unarmed hits can hold a foe nearly still for 3 seconds. Recharges in 6 seconds.");
+        Grant("Grappler","Unarmed hits stop a foe from moving for 3 seconds while you remain adjacent, conscious and empty-handed. Recharges in 6 seconds.");
         Grant("Heavily Armored","Reduce physical attack damage by 15% in heavy torso armor weighing at least 8 kg.");
         Grant("Heavy Armor Master","Gain resistance to bludgeoning, piercing and slashing in heavy torso armor weighing at least 8 kg.");
         Grant("Inspiring Leader","Rally nearby classed allies within 10 cells, reducing attack damage by 25% for 30 seconds. Recharges in six colony hours.");

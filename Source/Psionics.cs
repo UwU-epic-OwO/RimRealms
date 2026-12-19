@@ -116,7 +116,7 @@ public sealed partial class OriginComp
                (rendUntil>PowerTick || Auto("rendMind",Threshold(),LastPsi(12))) && SpendPsi(12)){
                 rendUntil=0;rendDue=PowerTick+720;
                 if(!victim.RollSave(Caster.thingIDNumber,Caster.LabelShort,Ability.INT,8+Proficiency+SaveMod(Ability.DEX),"Rend Mind"))
-                    target.stances.stunner.StunFor(180,Caster);
+                    victim.ApplyControl(Condition.Stunned,180,Caster);
             }
         }
         if(!PsiWarrior || strikeDue>PowerTick || !InSight(Caster,target,12) ||

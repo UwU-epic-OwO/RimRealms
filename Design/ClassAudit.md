@@ -33,9 +33,9 @@ See [martial progression](../Source/Martial.cs), [Rage and mastery](../Source/Ba
 | Path | What works | Gaps and tradeoffs |
 | --- | --- | --- |
 | Base | 1 Rage, unrestricted mastery selection and conditional Unarmored Defense. 2 Danger Sense and Reckless Attack. 5 Extra Attack and speed. 7 Pounce. 9/13/17 selectable Brutal Strike effects. 11 escalating Constitution save on downing. 15 Rage extension and recovery. 18 Strength save floor. 20 actual STR and CON gains. | 3 Primal Knowledge and parts of 18 give overlapping work bonuses. 7 Feral Instinct uses stagger recovery. Combat detection at 15 uses 15 quiet seconds while Bard and Monk use 60. |
-| Berserker | 3 Frenzy on a melee hit, 6 mental and stagger protection, 10 retaliation and 14 a Wisdom save on Rage entry. | The save bonus is broad. Intimidation uses a stun until fear is defined. Retaliation deals fixed blunt damage. |
+| Berserker | 3 Frenzy on a melee hit, 6 mental and stagger protection, 10 retaliation and 14 a Wisdom save on Rage entry. | The save bonus is broad. Intimidation now causes a short retreat. Mindless Rage protects against fear and charm. Retaliation deals fixed blunt damage. |
 | Wild Heart | 3 animal handling and spirit choice, 6 an aspect, 10 a Rage-triggered animal heal and 14 another spirit. | Handling and healing stand in for communication with animals. Decide when the player can change the selected spirits. |
-| World Tree | 3 shared ward, 6 enemy pull, 10 stun and 14 short teleport. | Battering Roots uses stun in place of increased reach. Travel currently takes no passengers. |
+| World Tree | 3 shared ward, 6 enemy pull with restraint, 10 prone and 14 short teleport. | Battering Roots uses prone in place of increased reach. Travel currently takes no passengers. |
 | Zealot | 3 radiant hit and self-heal charges, 6 failed-save rescue, 10 nearby classed ally support, 14 heavy-hit protection. | The capstone can trigger well before a lethal attack. Presence excludes ordinary allies. |
 
 Clothing, helmets and shield belts remain valid. Torso armor disables Unarmored Defense. A multiclass pawn takes the better of DEX with CON or DEX with WIS once. The capstone score adjustments and allocation limits are separate. Neither changes a pawn’s original backstory.

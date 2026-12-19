@@ -136,6 +136,7 @@ public sealed partial class OriginComp
     }
     public override void CompTickInterval(int delta)
     {
+        TickConditions();
         TickForm();
         TickDivine(delta);
         if(build==null || build.Level==0) return;
@@ -227,13 +228,16 @@ public sealed class ClassPart : StatPart
     int Offset(StatRequest req)=>parentStat.defName is "MeleeHitChance" or "ShootingAccuracyPawn" &&
         req.Thing is Pawn p && p.Spawned && p.Faction==Faction.OfPlayer && RimDndMod.Included(p)
             ? p.GetComp<OriginComp>() is OriginComp c && !c.LostTraining?c.MartialOffset(parentStat.defName):0 : 0;
-    public override void TransformValue(StatRequest req,ref float val) => val=val*(float)Factor(req)+Offset(req);
+    int Control(StatRequest req)=>parentStat.defName is "MeleeHitChance" or "ShootingAccuracyPawn" &&
+        req.Thing is Pawn p && p.Spawned?p.GetComp<OriginComp>()?.ControlPenalty??0:0;
+    public override void TransformValue(StatRequest req,ref float val) => val=val*(float)Factor(req)+Offset(req)+Control(req);
     public override string ExplanationPart(StatRequest req)
     {
         double change=Factor(req)-1;
         int bonus=Offset(req);
         string factor=Math.Abs(change)<1e-6?"":"RimRealms · Class   "+(change*100).ToString("+0.##;-0.##;0")+"%";
-        if(bonus!=0)return (factor==""?"":factor+"\n")+"RimRealms · Martial accuracy   +"+bonus;
+        if(bonus!=0)factor+=(factor==""?"":"\n")+"RimRealms · Martial accuracy   "+bonus.ToString("+0;-0");
+        if(Control(req)!=0)factor+=(factor==""?"":"\n")+"RimRealms · Combat condition   "+Control(req);
         return factor==""?null:factor;
     }
 }

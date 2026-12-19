@@ -52,6 +52,7 @@ public sealed partial class OriginComp
 
     public override void PostDeSpawn(Map map, DestroyMode mode)
     {
+        ClearConditions();
         ClearForms();
         greaseField=null;
         ClearMartialMap();

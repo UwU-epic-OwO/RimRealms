@@ -82,7 +82,7 @@ public sealed partial class OriginComp
     }
     static readonly Dictionary<string,string> CunningModes=new(){
         ["Off"]="Keep your Sneak Attack damage.",
-        ["Trip"]="2 damage · Stun for 1.5s. Dexterity negates.",
+        ["Trip"]="2 damage · Knock prone for 1.5s, interrupting aim and stopping movement. Dexterity negates.",
         ["Poison"]="2 damage · Halve movement for 6s. Constitution negates.",
         ["Withdraw"]="2 damage · Move 50% faster for 3s.",
         ["Knock Out"]="6 damage · Stun for 6s. Constitution negates."
@@ -100,7 +100,7 @@ public sealed partial class OriginComp
                 Invalidate();
                 return -2;
             case "Trip":
-                if(!RogueSave(victim,Ability.DEX,"Trip"))victim.stances?.stunner.StunFor(90,Caster);
+                if(!RogueSave(victim,Ability.DEX,"Trip"))victim.GetComp<OriginComp>()?.ApplyControl(Condition.Prone,90,Caster);
                 return -2;
             case "Poison":
                 if(!victim.RaceProps.IsFlesh || victim.GetComp<OriginComp>() is not OriginComp target)return 0;
@@ -110,7 +110,7 @@ public sealed partial class OriginComp
                 victim.stances?.stagger.StaggerFor((int)(360*scale),.5f);
                 return PathIs(C.Rogue,13,"Assassin")?(int)(8*scale)-2:-2;
             case "Knock Out" when Build.Rank(C.Rogue)>=14:
-                if(!RogueSave(victim,Ability.CON,"Knock Out"))victim.stances?.stunner.StunFor(360,Caster);
+                if(!RogueSave(victim,Ability.CON,"Knock Out"))victim.GetComp<OriginComp>()?.ApplyControl(Condition.Stunned,360,Caster);
                 return -6;
             default:return 0;
         }

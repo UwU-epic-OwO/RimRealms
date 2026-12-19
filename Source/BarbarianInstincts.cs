@@ -51,7 +51,7 @@ public sealed partial class OriginComp
             yield return Toggle("retaliation","Retaliation","Counter an adjacent attacker for 18 blunt damage every 6s."+
                 (retaliateReady>PowerTick?" Ready in "+Remaining(retaliateReady)+".":""),FeatureArt.Attack,retaliate,()=>retaliate=!retaliate);
         if(PathIs(C.Barbarian,14,"Berserker"))
-            yield return Toggle("intimidatingPresence","Intimidating Presence","On entering Rage, stun visible foes within 6 cells for 3s. Wisdom negates.",45,terrify,()=>terrify=!terrify);
+            yield return Toggle("intimidatingPresence","Intimidating Presence","On entering Rage, frighten visible foes within 6 cells for 3s. Wisdom negates.",45,terrify,()=>terrify=!terrify);
         if(PathIs(C.Barbarian,10,"Wild Heart"))
             yield return Toggle("natureSpeaker","Nature Speaker","On entering Rage, heal up to 15 injury damage on each allied animal within 12 cells.",46,natureCall,()=>natureCall=!natureCall);
         foreach(int rank in new[]{3,14}){
@@ -79,7 +79,7 @@ public sealed partial class OriginComp
 
     void InstinctStun(Pawn foe,Ability ability,int ticks,string name){
         if(foe.GetComp<OriginComp>()?.RollSave(Caster.thingIDNumber,Caster.LabelShort,ability,
-            8+Proficiency+SaveMod(Ability.STR),name)==false)foe.stances?.stunner.StunFor(ticks,Caster);
+            8+Proficiency+SaveMod(Ability.STR),name)==false)foe.GetComp<OriginComp>().ApplyControl(Condition.Stunned,ticks,Caster);
     }
 
     void StartInstincts(){
@@ -89,7 +89,7 @@ public sealed partial class OriginComp
             if(thing is not Pawn p || p.Dead || !p.Spawned)continue;
             if(fright){
                 if(!p.Downed && p.HostileTo(Caster) && GenSight.LineOfSight(Caster.Position,p.Position,Caster.Map,true))
-                    InstinctStun(p,Ability.WIS,180,"Intimidating Presence");
+                    p.GetComp<OriginComp>()?.AffectMind(Caster,true,180,8+Proficiency+SaveMod(Ability.STR),"Intimidating Presence");
             }else if(p.RaceProps.Animal && p.Faction==Caster.Faction && HealWounds(p,15))
                 CombatFeedback.Play(BattleCue.Heal,p.DrawPos,p.Map,false);
         }

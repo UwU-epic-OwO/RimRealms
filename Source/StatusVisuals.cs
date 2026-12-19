@@ -69,6 +69,8 @@ public sealed partial class OriginComp
         }
         if((imagesEnd|guideEnd|silenceEnd|spiritsLeft|bladesLeft|weaponLeft|deathEnd|holyEnd|blessEnd|regenerationTicks)!=0 ||
             spells?.body!=null)DrawPrayers();
+        if(((rootEnd|gripEnd|proneEnd)!=0 || Caster.MentalState is CombatMind) && VisibleStatus)
+            DrawControl();
         if(build==null && inspiredUntil==0 && guidedBy==null)return;
         int now = PowerTick;
         bool aura = ProjectsAura || ProjectsGuidance;
@@ -124,6 +126,17 @@ public sealed partial class OriginComp
             }
     }
 
+    void DrawControl(){
+        var p=Caster.DrawPos;
+        float wave=Mathf.Sin((PowerTick%360)*.09f);
+        p.y=AltitudeLayer.MoteOverheadLow.AltitudeFor();
+        if(rootEnd>PowerTick || gripEnd>PowerTick)
+            Stamp(p+new Vector3(0,0,-.26f),rootEnd>PowerTick?StatusInk.Vines:StatusInk.Grip,1.48f,.68f+.05f*wave);
+        if(proneEnd>PowerTick)Stamp(p+new Vector3(0,0,.69f),StatusInk.Down,.57f,.4f);
+        if(Caster.MentalState is CombatMind mind)
+            Stamp(p+new Vector3(0,0,.86f+.05f*wave),mind.Fear?StatusInk.Fear:StatusInk.Charm,.57f,.57f);
+    }
+
     void DrawPrayers()
     {
         if(!VisibleStatus)return;
@@ -174,6 +187,15 @@ public sealed partial class OriginComp
     [StaticConstructorOnStartup]
     static class StatusInk
     {
+        internal static readonly Material Vines=Bake(new Color(.33f,1f,.49f),Binding),
+            Grip=Bake(new Color(1f,.68f,.28f),Binding),
+            Down=Bake(new Color(1f,.85f,.39f),(x,y)=>Glow(y-Mathf.Abs(x)+.35f,.12f)*Mathf.Clamp01((.85f-Mathf.Abs(x))*9),64),
+            Fear=Bake(new Color(1f,.36f,.16f),(x,y)=>Glow(Mathf.Abs(x)-.17f*y-.35f,.11f)*Mathf.Clamp01((.8f-Mathf.Abs(y))*10),64),
+            Charm=Bake(new Color(1f,.29f,.68f),(x,y)=>Glow(x*x+Mathf.Pow(y+.25f-.72f*Mathf.Sqrt(Mathf.Abs(x)),2)-.44f,.12f),64);
+        static float Binding(float x,float y){
+            float curve=.32f*Mathf.Sin(8*x);
+            return Glow(Mathf.Abs(y)-Mathf.Abs(curve),.10f)*Mathf.Clamp01(5*(1-x*x));
+        }
         internal static readonly Material Armor = Bake(new Color(.56f,.27f,1f), Ward),
             Wisp = Bake(new Color(.47f,.85f,1f),(x,y)=>.56f*Mathf.Max(0f,1-x*x-y*y)*Glow(y-.16f*Mathf.Sin(4*x),.24f),64),
             Sigil = Bake(new Color(.54f,.23f,1f),Seal),

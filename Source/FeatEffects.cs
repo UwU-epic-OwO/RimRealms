@@ -139,7 +139,7 @@ public sealed partial class OriginComp
         bool push=type==D.Bludgeoning && TriggerFeat("Crusher");
         if(Caster.equipment?.Primary==null){
             if(TriggerFeat("Tavern Brawler")){hit.SetAmount(hit.Amount+8);push=true;}
-            if(TriggerFeat("Grappler"))victim.stances?.stagger.StaggerFor(180,.05f);
+            if(TriggerFeat("Grappler"))victim.GetComp<OriginComp>()?.ApplyControl(Condition.Grappled,180,Caster);
         }
         if(runTick>0 && PowerTick-runTick<=120 && (runStart-Caster.Position).LengthHorizontalSquared>=9 && TriggerFeat("Charger")){
             hit.SetAmount(hit.Amount+12);
@@ -265,15 +265,18 @@ public sealed partial class OriginComp
         HashSet<int> current=new();
         foreach(var p in Caster.Map.mapPawns.AllPawnsSpawned.ToArray()){
             if(!p.Spawned || p.Position.Fogged(Caster.Map) || !InSight(Caster,p,16))continue;
+            var subject=p.GetComp<OriginComp>();
             bool invisible=p.IsPsychologicallyInvisible();
-            bool shifted=p.GetComp<OriginComp>()?.HasForm==true;
+            bool veiled=subject?.Controlled(Condition.Veiled)==true;
+            bool shifted=subject?.HasForm==true;
             bool infected=ModsConfig.AnomalyActive && HediffDefOf.MetalhorrorImplant!=null &&
                 p.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.MetalhorrorImplant) is {Visible:false};
-            if(!invisible && !shifted && !infected)continue;
+            if(!invisible && !veiled && !shifted && !infected)continue;
             current.Add(p.thingIDNumber);
+            if(veiled){subject.cloakEnd=0;subject.Invalidate();}
             if(invisible)InvisibilityUtility.GetInvisibilityComp(p)?.DisruptInvisibility();
             if(infected)MetalhorrorUtility.Detect(p,"Truesight","A metalhorror is hiding inside "+p.LabelShort+".",1f);
-            if((manual || seenIllusions?.Contains(p.thingIDNumber)!=true) && (invisible || shifted))
+            if((manual || seenIllusions?.Contains(p.thingIDNumber)!=true) && (invisible || shifted || veiled))
                 MoteMaker.ThrowText(p.DrawPos,p.Map,shifted?"True form · "+p.def.LabelCap:"Revealed");
         }
         seenIllusions=current;

@@ -16,7 +16,7 @@ public sealed partial class OriginComp
         "bastion"=>"Ward at or below 0 / 10 / 25. "+CombatPolicy,
         "font" or "naturalRecovery"=>"Recover a spent slot in combat. "+CombatPolicy,
         "innate" or "over" or "wildCompanion"=>CombatPolicy,
-        "commandFoe"=>"Daze a humanoid engaged within 4 / 8 / 12 cells. Skip stunned targets.",
+        "commandFoe"=>"Charm a humanoid engaged within 4 / 8 / 12 cells. Skip stunned targets.",
         "cutting"=>"Reduce direct hostile hits of at least 20 / 12 / 8 damage.",
         _=>null
     };

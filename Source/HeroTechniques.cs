@@ -163,7 +163,7 @@ public sealed partial class OriginComp
         int rogue=Build.Rank(C.Rogue);
         if(sneakAttack && rogue>0 && sneakReady<=PowerTick){
             bool unaware=victim.LastAttackTargetTick<=0 || PowerTick-victim.LastAttackTargetTick>300;
-            if(unaware || victim.LastAttackedTarget.Thing is Pawn foe && foe!=Caster && foe.Faction==Caster.Faction){
+            if(SneakOpening(victim)){
                 extra+=3+(rogue+1)/2;
                 if(assassinate && unaware && Build.Subclass(C.Rogue)=="Assassin")extra+=4;
                 sneakReady=PowerTick+360;

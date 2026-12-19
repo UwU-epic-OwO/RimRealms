@@ -73,7 +73,7 @@ Choose one free origin feat at your first character level. An improvement gives 
 - **Elemental Adept** · Your fire, cold, acid, thunder and lightning hits overcome resistance. Immunity still applies. · +1 to INT / WIS / CHA · [Revisit](Design/FeatReview.md)
 - **Fey Touched** · Step through the Feywild to an open cell in sight within 8 cells, once per colony day. · +1 to INT / WIS / CHA · [Revisit](Design/FeatReview.md)
 - **Fighting Initiate** · Choose one fighting style you do not already know.
-- **Grappler** · Unarmed hits can hold a foe nearly still for 3 seconds. Recharges in 6 seconds. · +1 to STR / DEX · [Revisit](Design/FeatReview.md)
+- **Grappler** · Unarmed hits stop a foe from moving for 3 seconds while you remain adjacent, conscious and empty-handed. Recharges in 6 seconds. · +1 to STR / DEX · [Revisit](Design/FeatReview.md)
 - **Heavily Armored** · Reduce physical attack damage by 15% in heavy torso armor weighing at least 8 kg. · +1 to STR · [Revisit](Design/FeatReview.md)
 - **Heavy Armor Master** · Gain resistance to bludgeoning, piercing and slashing in heavy torso armor weighing at least 8 kg. · +1 to STR / CON · [Revisit](Design/FeatReview.md)
 - **Inspiring Leader** · Rally nearby classed allies within 10 cells, reducing attack damage by 25% for 30 seconds. Recharges in six colony hours. · +1 to WIS / CHA
@@ -252,9 +252,9 @@ When loading an older save, duplicate training changes to an available proficien
 | Rank | Features and effects |
 |---:|---|
 | 3 | Rage also cuts melee cooldown by 15%.<br>**Frenzy** · While raging, add 3 plus one per three Barbarian ranks to a melee hit every 6 seconds. |
-| 6 | **Mindless Rage** · While raging, gain +5 to Wisdom saves and reduce stagger duration by 80%. |
+| 6 | **Mindless Rage** · While raging, ignore fear and charm, gain +5 to Wisdom saves and reduce stagger duration by 80%. |
 | 10 | **Retaliation** · When an adjacent foe wounds you, counter for 18 blunt damage. Once every 6 seconds. |
-| 14 | **Intimidating Presence** · When you enter Rage, visible foes within 6 cells must make a Wisdom save or be stunned for 3 seconds. |
+| 14 | **Intimidating Presence** · When you enter Rage, visible foes within 6 cells must make a Wisdom save or flee from you for 3 seconds. |
 
 ### Wild Heart
 
@@ -270,8 +270,8 @@ When loading an older save, duplicate training changes to an available proficien
 | Rank | Features and effects |
 |---:|---|
 | 3 | **Vitality of the Tree** · Entering Rage creates a ward shared with adjacent allies. It absorbs 12 + twice your Barbarian level in damage until Rage ends. |
-| 6 | **Branches of the Tree** · While raging, pull a visible foe within 10 cells to your side and stun it for 1.5 seconds. Strength negates. Recharges in 6 seconds. |
-| 10 | **Battering Roots** · While raging, your melee hit can stun a foe for 2 seconds. Strength negates. Recharges in 6 seconds. |
+| 6 | **Branches of the Tree** · While raging, pull a visible foe within 10 cells to your side and restrain it for 1.5 seconds. Strength negates. Recharges in 6 seconds. |
+| 10 | **Battering Roots** · While raging, your melee hit can knock a foe prone for 2 seconds. Strength negates. Recharges in 6 seconds. |
 | 14 | **Travel Along the Tree** · While raging, teleport to an open space you can see within 12 cells. Recharges in 6 seconds. |
 
 ### Zealot
@@ -322,8 +322,8 @@ When loading an older save, duplicate training changes to an available proficien
 
 | Rank | Features and effects |
 |---:|---|
-| 3 | **Beguiling Magic** · While enabled, Hold Person and Mirror Image let you daze one engaged humanlike for 2 seconds. Wisdom negates.<br>**Mantle of Inspiration** · Spend 1 Inspiration to speed nearby classed colonists by 40% for 6 seconds. |
-| 6 | **Mantle of Majesty** · Command a hostile humanlike to halt for 2 seconds every 6 seconds for 20 seconds. Wisdom negates. |
+| 3 | **Beguiling Magic** · While enabled, Hold Person and Mirror Image let you charm one engaged humanlike for 2 seconds. Wisdom negates.<br>**Mantle of Inspiration** · Spend 1 Inspiration to speed nearby classed colonists by 40% for 6 seconds. |
+| 6 | **Mantle of Majesty** · Charm a hostile humanlike into standing still for 2 seconds every 6 seconds for 20 seconds. Wisdom negates. |
 | 14 | **Unbreakable Majesty** · React to a direct hit of at least 12 damage from a visible foe within 12 cells. If it fails a Charisma save, the hit does no damage. Reduce incoming damage and lower the break threshold. Incoming Damage Factor -15%, Mental Break Threshold -20% |
 
 ### Lore
@@ -609,8 +609,8 @@ When loading an older save, duplicate training changes to an available proficien
 | 6 | **Automatic** · You and allied colony pawns within 6 cells take 10% less attack damage. Multiple copies do not stack.<br>**Aura of Protection** · While awake and ready, you and allies within 6 cells gain your Charisma modifier on saves (at least +1) and take 10% less attack damage. Only the strongest copy applies. |
 | 7 | No new base feature. Check your subclass below. |
 | 8 | [Feat or two ability points](#feats-and-epic-boons) |
-| 9 | **Abjure Foes** · Spend Channel Divinity to stun visible foes within 8 cells for 5 seconds. Affect up to your Charisma modifier, minimum one. Wisdom negates. |
-| 10 | **Aura of Courage** · You and allies in your aura gain 15% pain shock tolerance. |
+| 9 | **Abjure Foes** · Spend Channel Divinity to frighten visible foes within 8 cells for 5 seconds. Affect up to your Charisma modifier, minimum one. Wisdom negates. |
+| 10 | **Aura of Courage** · You and allies in your aura resist fear automatically and gain 15% pain shock tolerance. |
 | 11 | **Radiant Strikes** · While enabled, deal 8 extra radiant damage on damaging melee weapon hits without spending a spell slot. |
 | 12 | [Feat or two ability points](#feats-and-epic-boons) |
 | 13 | No new base feature. Check your subclass below. |
@@ -627,7 +627,7 @@ When loading an older save, duplicate training changes to an available proficien
 | Rank | Features and effects |
 |---:|---|
 | 3 | Spend 5 points at once to heal 1 additional damage.<br>**Oath Spells** · Your oath adds spells to the spellbook as your Paladin level rises.<br>**Sacred Weapon** · Spend Channel Divinity to gain 30% melee hit chance and 6 extra radiant damage on weapon hits for 30 seconds. |
-| 7 | **Aura of Devotion** · You and allies in your aura recover from staggers 20% sooner and have a 20% lower mental break threshold. |
+| 7 | **Aura of Devotion** · You and allies in your aura ignore charm, recover from staggers 20% sooner and have a 20% lower mental break threshold. |
 | 15 | **Smite of Protection** · Smite grants you and allies within 4 cells half damage from external attacks for 6 seconds. |
 | 20 | **Holy Nimbus** · Once per day, deal 8 radiant damage each second to visible foes within 6 cells for 60 seconds. |
 
@@ -644,7 +644,7 @@ When loading an older save, duplicate training changes to an available proficien
 
 | Rank | Features and effects |
 |---:|---|
-| 3 | **Oath Spells** · Your oath adds spells to the spellbook as your Paladin level rises.<br>**Nature's Wrath** · Spend Channel Divinity to stun visible foes within 4 cells for 3 seconds. Strength negates. |
+| 3 | **Oath Spells** · Your oath adds spells to the spellbook as your Paladin level rises.<br>**Nature's Wrath** · Spend Channel Divinity to restrain visible foes within 4 cells for 3 seconds. They cannot move, take −4 accuracy and have disadvantage on Dexterity saves. Strength negates. |
 | 7 | **Aura of Warding** · You and allies in your aura take half necrotic, psychic and radiant damage. |
 | 15 | **Undying Sentinel** · Mend injuries faster and withstand greater pain. Injury Healing Factor +50%, Pain Shock Threshold +15% |
 | 20 | **Elder Champion** · Once per day for 60 seconds, heal 4 injury points each second and reduce melee recovery time by 40%. |
@@ -699,7 +699,7 @@ When loading an older save, duplicate training changes to an available proficien
 | Rank | Features and effects |
 |---:|---|
 | 3 | **Fey Wanderer Spells** · Learn Misty Step at level 5, Summon Fey at 9 and Dimension Door at 13.<br>**Dreadful Strikes** · Every 6 seconds, add 6 psychic damage to a weapon hit. This rises to 10 at Ranger 11.<br>**Otherworldly Glamour** · Make a stronger social impression. Social Impact +20% |
-| 7 | **Beguiling Twist** · Shorten staggers and soften incoming hits. Stagger Duration Factor -20%, Incoming Damage Factor -7% |
+| 7 | **Beguiling Twist** · When a visible creature within 12 cells saves against fear or charm, spend your reaction to frighten a different foe for 3 seconds. Wisdom negates. Toggle in Martial. |
 | 11 | **Fey Reinforcements** · Cast a prepared Summon Fey once every 24 colony hours without spending a slot. |
 | 15 | **Misty Wanderer** · Misty Step can bring one adjacent ally, including a downed ally. |
 
@@ -728,7 +728,7 @@ When loading an older save, duplicate training changes to an available proficien
 
 | Rank | Features and effects |
 |---:|---|
-| 1 | **Expertise** · Double one known proficiency that lacks expertise, if available.<br>**Thieves' Cant** · Make a stronger impression in conversation. Social Impact +12%<br>**Weapon Mastery** · Choose Slow, Topple, Push or Vex in the Martial tray. Any weapon can trigger your chosen effect once every 6 seconds. All classes share this mastery.<br>**Sneak Attack** · Every 6 seconds, add 3 plus half your Rogue rank rounded up to a melee or ranged weapon hit against a foe who has not attacked in 5 seconds or last attacked an ally. |
+| 1 | **Expertise** · Double one known proficiency that lacks expertise, if available.<br>**Thieves' Cant** · Make a stronger impression in conversation. Social Impact +12%<br>**Weapon Mastery** · Choose Slow, Topple, Push or Vex in the Martial tray. Any weapon can trigger your chosen effect once every 6 seconds. All classes share this mastery.<br>**Sneak Attack** · Every 6 seconds, add 3 plus half your Rogue rank rounded up to a melee or ranged weapon hit against a disabled foe, a foe engaged by an adjacent ally, or a foe aiming or attacking elsewhere or idle for 5 seconds. |
 | 2 | **Cunning Action** (active). Dash to move 50% faster and take 25% less ranged damage. Evasive Retreat instead grants 25% movement speed and 30% protection from all attacks.<br>Duration   ·   6–15 seconds   ·   Recharges in 6 hours. |
 | 3 | **Choose a subclass** · Thief, Assassin, Arcane Trickster, Soulknife<br>**Steady Aim** · Spend less time lining up shots. Aiming Delay Factor -12% |
 | 4 | [Feat or two ability points](#feats-and-epic-boons) |

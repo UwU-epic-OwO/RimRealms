@@ -58,6 +58,7 @@ public sealed partial class OriginComp : ThingComp
         Scribe_Values.Look(ref packed, "rimDndOrigin");
         if (Scribe.mode == LoadSaveMode.LoadingVars) origin = Block.Unpack(packed);
         Scribe_Values.Look(ref themeOverride,"rdSheetTheme",-1);
+        ExposeConditions();
         ExposeScoreChoices();
         ExposeClass();
         ExposeForm();

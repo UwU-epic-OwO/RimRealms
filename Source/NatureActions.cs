@@ -81,7 +81,7 @@ public sealed partial class OriginComp
         c.Invalidate();
     }
     bool DazeTarget(Pawn p)=>MartialEnemy(p,12) && p.RaceProps.Humanlike && !p.stances.stunner.Stunned &&
-        p.GetStatValue(StatDefOf.PsychicSensitivity)>0 && p.GetComp<OriginComp>()!=null;
+        p.GetComp<OriginComp>()?.CanInfluence(false)==true;
     bool DazeFoe(string id,Pawn p){
         if(NatureProblem(id)!=null || !DazeTarget(p))return false;
         if(id=="beguile")beguileUntil=0;
@@ -92,9 +92,8 @@ public sealed partial class OriginComp
             }
             commandReady=PowerTick+360;
         }
-        if(!p.GetComp<OriginComp>().RollSave(Caster.thingIDNumber,Caster.LabelShort,Ability.WIS,
-            8+Proficiency+SaveMod(Ability.CHA),id=="beguile"?"Beguiling Magic":"Mantle of Majesty"))
-            p.stances.stunner.StunFor(120,Caster);
+        p.GetComp<OriginComp>().AffectMind(Caster,false,120,8+Proficiency+SaveMod(Ability.CHA),
+            id=="beguile"?"Beguiling Magic":"Mantle of Majesty");
         Cue(BattleCue.Grace);
         return true;
     }
@@ -173,7 +172,7 @@ public sealed partial class OriginComp
         if(BardFeature("Lore",3))yield return NatureCommand("cutting","Cutting Words","Arm for 3s. Spend 1 Bardic Inspiration to reduce a direct hostile hit by up to 12. Uses your reaction for 6s.","inspire",FeatureArt.Armor);
         if(BardFeature("Glamour",3)){
             yield return NatureCommand("mantle","Mantle of Inspiration","Spend 1 Bardic Inspiration. Classed friendly colonists in sight within 5 cells move 40% faster for 6s.","inspire",FeatureArt.Haste);
-            if(BardFeature("Glamour",6))yield return NatureCommand("commandFoe","Mantle of Majesty","For 20s, issue a command every 6s. Daze one visible hostile humanlike within 12 cells for 2s. Wisdom negates.","majesty",FeatureArt.Book);
+            if(BardFeature("Glamour",6))yield return NatureCommand("commandFoe","Mantle of Majesty","For 20s, issue a command every 6s. Charm one visible hostile humanlike within 12 cells for 2s. Wisdom negates.","majesty",FeatureArt.Book);
         }
     }
 

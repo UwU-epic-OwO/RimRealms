@@ -62,9 +62,9 @@ public static partial class ClassCatalog
         MartialFeature(Barbarian, 20, "Primal Champion", "Increase Strength and Constitution by 4 each, to a maximum of 25.");
 
         MartialFeature(Barbarian, 3, "Frenzy", "While raging, add 3 plus one per three Barbarian ranks to a melee hit every 6 seconds.", "Berserker");
-        MartialFeature(Barbarian, 6, "Mindless Rage", "While raging, gain +5 to Wisdom saves and reduce stagger duration by 80%.", "Berserker");
+        MartialFeature(Barbarian, 6, "Mindless Rage", "While raging, ignore fear and charm, gain +5 to Wisdom saves and reduce stagger duration by 80%.", "Berserker");
         MartialFeature(Barbarian, 10, "Retaliation", "When an adjacent foe wounds you, counter for 18 blunt damage. Once every 6 seconds.", "Berserker");
-        MartialFeature(Barbarian, 14, "Intimidating Presence", "When you enter Rage, visible foes within 6 cells must make a Wisdom save or be stunned for 3 seconds.", "Berserker");
+        MartialFeature(Barbarian, 14, "Intimidating Presence", "When you enter Rage, visible foes within 6 cells must make a Wisdom save or flee from you for 3 seconds.", "Berserker");
 
         Sub(Barbarian, "Wild Heart", 3, "Animal Speaker", "Your bond with animals improves taming and training.", "TameAnimalChance", 20, "TrainAnimalChance", 20);
         TypedSub(Barbarian, "Wild Heart", 3, "Rage of the Wilds", "Choose a spirit before entering Rage.");
@@ -73,8 +73,8 @@ public static partial class ClassCatalog
         TypedSub(Barbarian, "Wild Heart", 14, "Power of the Wilds", "Choose a second spirit to empower your Rage.");
 
         MartialFeature(Barbarian, 3, "Vitality of the Tree", "Entering Rage creates a ward shared with adjacent allies. It absorbs 12 + twice your Barbarian level in damage until Rage ends.", "World Tree");
-        MartialFeature(Barbarian, 6, "Branches of the Tree", "While raging, pull a visible foe within 10 cells to your side and stun it for 1.5 seconds. Strength negates. Recharges in 6 seconds.", "World Tree");
-        MartialFeature(Barbarian, 10, "Battering Roots", "While raging, your melee hit can stun a foe for 2 seconds. Strength negates. Recharges in 6 seconds.", "World Tree");
+        MartialFeature(Barbarian, 6, "Branches of the Tree", "While raging, pull a visible foe within 10 cells to your side and restrain it for 1.5 seconds. Strength negates. Recharges in 6 seconds.", "World Tree");
+        MartialFeature(Barbarian, 10, "Battering Roots", "While raging, your melee hit can knock a foe prone for 2 seconds. Strength negates. Recharges in 6 seconds.", "World Tree");
         MartialFeature(Barbarian, 14, "Travel Along the Tree", "While raging, teleport to an open space you can see within 12 cells. Recharges in 6 seconds.", "World Tree");
 
         MartialFeature(Barbarian, 3, "Divine Fury", "While raging, deal 8 + half your Barbarian level in extra radiant damage on a melee hit every 6 seconds.", "Zealot");
@@ -130,7 +130,7 @@ public static partial class ClassCatalog
         Add(Rogue, 1, "Expertise", "Work faster at benches and hack systems sooner.", "GeneralLaborSpeed", 12, "HackingSpeed", 20);
         Add(Rogue, 1, "Thieves' Cant", "Make a stronger impression in conversation.", "SocialImpact", 12);
         MartialFeature(Rogue, 1, "Weapon Mastery", "Choose Slow, Topple, Push or Vex in the Martial tray. Any weapon can trigger your chosen effect once every 6 seconds. All classes share this mastery.");
-        MartialFeature(Rogue, 1, "Sneak Attack", "Every 6 seconds, add 3 plus half your Rogue rank rounded up to a melee or ranged weapon hit against a foe who has not attacked in 5 seconds or last attacked an ally.");
+        MartialFeature(Rogue, 1, "Sneak Attack", "Every 6 seconds, add 3 plus half your Rogue rank rounded up to a melee or ranged weapon hit against a disabled foe, a foe engaged by an adjacent ally, or a foe aiming or attacking elsewhere or idle for 5 seconds.");
         Add(Rogue, 3, "Steady Aim", "Spend less time lining up shots.", "AimingDelayFactor", -12);
         MartialFeature(Rogue, 5, "Cunning Strike", "In Martial, trade 2 Sneak Attack damage to trip a foe, slow it with poison or withdraw at speed. Off by default.");
         MartialFeature(Rogue, 5, "Uncanny Dodge", "Once every 6 seconds, use your reaction to halve a visible foe’s physical hit of 10 or more damage.");
@@ -188,7 +188,7 @@ public static partial class ClassCatalog
         TypedSub(Ranger, "Fey Wanderer", 3, "Fey Wanderer Spells", "Learn Misty Step at level 5, Summon Fey at 9 and Dimension Door at 13.");
         TypedSub(Ranger, "Fey Wanderer", 3, "Dreadful Strikes", "Every 6 seconds, add 6 psychic damage to a weapon hit. This rises to 10 at Ranger 11.");
         Sub(Ranger, "Fey Wanderer", 3, "Otherworldly Glamour", "Make a stronger social impression.", "SocialImpact", 20);
-        Sub(Ranger, "Fey Wanderer", 7, "Beguiling Twist", "Shorten staggers and soften incoming hits.", "StaggerDurationFactor", -20, "IncomingDamageFactor", -7);
+        TypedSub(Ranger, "Fey Wanderer", 7, "Beguiling Twist", "When a visible creature within 12 cells saves against fear or charm, spend your reaction to frighten a different foe for 3 seconds. Wisdom negates. Toggle in Martial.");
         TypedSub(Ranger, "Fey Wanderer", 11, "Fey Reinforcements", "Cast a prepared Summon Fey once every 24 colony hours without spending a slot.");
         TypedSub(Ranger, "Fey Wanderer", 15, "Misty Wanderer", "Misty Step can bring one adjacent ally, including a downed ally.");
 
@@ -214,14 +214,14 @@ public static partial class ClassCatalog
         MartialFeature(Paladin, 3, "Channel Divinity", "Spend a use to invoke your oath. Two uses, rising to three at level 11. Each returns after 6 colony hours.");
         TypedSub(Paladin, "", 5, "Faithful Steed", "Call a spirit mount for 24 colony hours. Gain 35% movement speed and 50% carrying capacity. The mount travels as an effect on its rider.");
         TypedSub(Paladin, "", 6, "Aura of Protection", "While awake and ready, you and allies within 6 cells gain your Charisma modifier on saves (at least +1) and take 10% less attack damage. Only the strongest copy applies.");
-        MartialFeature(Paladin, 9, "Abjure Foes", "Spend Channel Divinity to stun visible foes within 8 cells for 5 seconds. Affect up to your Charisma modifier, minimum one. Wisdom negates.");
-        TypedSub(Paladin, "", 10, "Aura of Courage", "You and allies in your aura gain 15% pain shock tolerance.");
+        MartialFeature(Paladin, 9, "Abjure Foes", "Spend Channel Divinity to frighten visible foes within 8 cells for 5 seconds. Affect up to your Charisma modifier, minimum one. Wisdom negates.");
+        TypedSub(Paladin, "", 10, "Aura of Courage", "You and allies in your aura resist fear automatically and gain 15% pain shock tolerance.");
         MartialFeature(Paladin, 11, "Radiant Strikes", "While enabled, deal 8 extra radiant damage on damaging melee weapon hits without spending a spell slot.");
         Add(Paladin, 14, "Restoring Touch", "Improve tend quality and perform operations faster.", "MedicalTendQuality", 18, "MedicalOperationSpeed", 25);
         TypedSub(Paladin, "", 18, "Aura Expansion", "Extend the reach of your passive auras from 6 to 12 cells.");
 
         TypedSub(Paladin, "Oath of Devotion", 3, "Sacred Weapon", "Spend Channel Divinity to gain 30% melee hit chance and 6 extra radiant damage on weapon hits for 30 seconds.");
-        TypedSub(Paladin, "Oath of Devotion", 7, "Aura of Devotion", "You and allies in your aura recover from staggers 20% sooner and have a 20% lower mental break threshold.");
+        TypedSub(Paladin, "Oath of Devotion", 7, "Aura of Devotion", "You and allies in your aura ignore charm, recover from staggers 20% sooner and have a 20% lower mental break threshold.");
         TypedSub(Paladin, "Oath of Devotion", 15, "Smite of Protection", "Smite grants you and allies within 4 cells half damage from external attacks for 6 seconds.");
         TypedSub(Paladin, "Oath of Devotion", 20, "Holy Nimbus", "Once per day, deal 8 radiant damage each second to visible foes within 6 cells for 60 seconds.");
 
@@ -230,7 +230,7 @@ public static partial class ClassCatalog
         Sub(Paladin, "Oath of Glory", 15, "Glorious Defense", "Take less damage and recover faster after swings.", "IncomingDamageFactor", -12, "MeleeCooldownFactor", -8);
         TypedSub(Paladin, "Oath of Glory", 20, "Living Legend", "Once per day for 60 seconds, gain +5 on saves, deal 60% more melee damage and reduce attack recovery time by 40%.");
 
-        TypedSub(Paladin, "Oath of the Ancients", 3, "Nature's Wrath", "Spend Channel Divinity to stun visible foes within 4 cells for 3 seconds. Strength negates.");
+        TypedSub(Paladin, "Oath of the Ancients", 3, "Nature's Wrath", "Spend Channel Divinity to restrain visible foes within 4 cells for 3 seconds. They cannot move, take −4 accuracy and have disadvantage on Dexterity saves. Strength negates.");
         TypedSub(Paladin, "Oath of the Ancients", 7, "Aura of Warding", "You and allies in your aura take half necrotic, psychic and radiant damage.");
         Sub(Paladin, "Oath of the Ancients", 15, "Undying Sentinel", "Mend injuries faster and withstand greater pain.", "InjuryHealingFactor", 50, "PainShockThreshold", 15);
         TypedSub(Paladin, "Oath of the Ancients", 20, "Elder Champion", "Once per day for 60 seconds, heal 4 injury points each second and reduce melee recovery time by 40%.");

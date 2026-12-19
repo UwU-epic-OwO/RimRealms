@@ -70,6 +70,7 @@ public sealed partial class OriginComp
         Caster.thingIDNumber,Caster.LabelShort,ability,8+Proficiency+SaveMod(oath?Ability.CHA:Ability.WIS),name)!=false;
     Pawn[] ReviewArea(string id){
         var targets=PrayerEnemies(Caster,id=="rootsOath"?4:8);
+        if(id=="abjureFoes")return targets.Where(p=>p.GetComp<OriginComp>()?.CanInfluence(true)==true).ToArray();
         return id=="turnDead"?targets.Where(Unliving).ToArray():targets;
     }
     string ReviewProblem(string id){
@@ -99,7 +100,7 @@ public sealed partial class OriginComp
                 break;
             case "turnDead":
                 foreach(var p in area)if(!ReviewPass(p,"Turn Undead",Ability.WIS)){
-                    p.stances?.stunner.StunFor(360,Caster);
+                    p.GetComp<OriginComp>()?.ApplyControl(Condition.Stunned,360,Caster);
                     if(Ordained>=5)PrayerHit(p,id,RadiantDamage,10+Ordained);
                 }
                 break;
@@ -110,8 +111,10 @@ public sealed partial class OriginComp
             case "rootsOath":
                 bool roots=id=="rootsOath";
                 foreach(var p in area.Take(roots?area.Length:Math.Max(1,SaveMod(Ability.CHA))))
-                    if(!ReviewPass(p,roots?"Nature's Wrath":"Abjure Foes",roots?Ability.STR:Ability.WIS,true))
-                        p.stances?.stunner.StunFor(roots?180:300,Caster);
+                    if(p.GetComp<OriginComp>() is OriginComp foe){
+                        if(!roots)foe.AffectMind(Caster,true,300,8+Proficiency+SaveMod(Ability.CHA),"Abjure Foes");
+                        else if(!ReviewPass(p,"Nature's Wrath",Ability.STR,true))foe.ApplyControl(Condition.Restrained,180,Caster);
+                    }
                 break;
             case "natureVeil":cloakEnd=PowerTick+360;break;
             case "seaWrath":case "starsArcher":circleEnd=PowerTick+1800;circlePulse=PowerTick;break;
@@ -189,10 +192,10 @@ public sealed partial class OriginComp
         ("seaWrath","Wrath of the Sea",31,"For 30s while drafted, strike a nearby foe every 3s for 12 cold damage. Constitution halves. Reach 3 cells, rising to 5 at level 6. Strike a second foe at level 14."),
         ("starsArcher","Starry Form · Archer",51,"For 30s while drafted, strike the nearest visible foe within 16 cells every 3s for 8 radiant damage, or 16 from level 10. From level 14 halve hostile sharp and blunt damage while active."),
         ("natureVeil","Nature's Veil",62,"For 6s gain 60% hunting stealth and take 75% less direct ranged damage from foes. Uses equal Wisdom modifier, minimum one."),
-        ("abjureFoes","Abjure Foes",FeatureArt.Boon,"Stun the closest visible foes within 8 cells for 5s. Affect up to your Charisma modifier, minimum one. Wisdom negates."),
+        ("abjureFoes","Abjure Foes",FeatureArt.Boon,"Frighten the closest visible foes within 8 cells for 5s. Affect up to your Charisma modifier, minimum one. Wisdom negates."),
         ("sacredBlade","Sacred Weapon",FeatureArt.Attack,"For 30s gain 30% melee hit chance and add 6 radiant damage to weapon hits."),
         ("peerless","Peerless Athlete",41,"For 30s move 40% faster and carry twice as much."),
-        ("rootsOath","Nature's Wrath",31,"Stun visible foes within 4 cells for 3s. Strength negates."),
+        ("rootsOath","Nature's Wrath",31,"Restrain visible foes within 4 cells for 3s. They can attack at −4 accuracy and have disadvantage on Dexterity saves. Strength negates."),
         ("vowFoe","Vow of Enmity",49,"Choose a foe within 12 cells. For 30s your weapon hits deal 12 extra radiant damage against it.")
     };
     IEnumerable<CombatAction> DivineReviewActions(){

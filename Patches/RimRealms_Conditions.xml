@@ -1,0 +1,9 @@
+<Patch>
+  <!-- Only the two short-lived RimRealms mental states accept this job giver. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThinkTreeDef[defName="MentalStateCritical"]/thinkRoot/subNodes</xpath>
+    <value>
+      <li Class="RimDND.JobGiver_CombatMind" />
+    </value>
+  </Operation>
+</Patch>

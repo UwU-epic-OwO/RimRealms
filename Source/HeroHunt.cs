@@ -96,7 +96,7 @@ public sealed partial class OriginComp
         stunningUntil=0;
         stunningReady=PowerTick+360;
         if(!target.RollSave(Caster.thingIDNumber,Caster.LabelShort,Ability.CON,8+Proficiency+SaveMod(Ability.WIS),"Stunning Strike"))
-            victim.stances.stunner.StunFor(120,Caster);
+            target.ApplyControl(Condition.Stunned,120,Caster);
         Cue(BattleCue.Strike);
     }
     IEnumerable<CombatAction> HuntActions(){

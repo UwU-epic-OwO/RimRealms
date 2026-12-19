@@ -97,10 +97,11 @@ public sealed partial class OriginComp
         bool advantage=Active && !LostTraining && (Build.HasFeat("War Caster") && effect.StartsWith("Concentration") ||
             BarbarianRank>=2 && ability==DEX && Caster.Awake() && !Caster.Downed && Caster.stances?.stunner.Stunned!=true ||
             Raging && ability==STR);
-        if(stagger!=advantage){
+        bool disadvantage=stagger || ability==DEX && Controlled(Condition.Restrained);
+        if(disadvantage!=advantage){
             int second=Rand.RangeInclusive(1,20);
             roll.effect+=$" ({roll.die}/{second})";
-            roll.die=stagger?Math.Min(roll.die,second):Math.Max(roll.die,second);
+            roll.die=disadvantage?Math.Min(roll.die,second):Math.Max(roll.die,second);
         }
         if(Active && !LostTraining && BarbarianRank>=18 && ability==STR){
             int floor=(Read()?.Scores[(int)STR]??10)-roll.modifier-roll.proficiency;
