@@ -13,6 +13,7 @@ public sealed partial class OriginComp
     int hewVictim,hewTick;
 
     void ExposeFeatTriggers(){
+        ExposeFeatEffects();
         Scribe_Values.Look(ref hewEnabled,"rrHewEnabled",true);
         Scribe_Values.Look(ref deadeyeEnabled,"rrDeadeyeEnabled",true);
         Scribe_Values.Look(ref skirmishEnabled,"rrSkirmishEnabled",true);
@@ -22,15 +23,17 @@ public sealed partial class OriginComp
         Scribe_Values.Look(ref skirmishUntil,"rrSkirmishUntil");
     }
     void TickFeatTriggers(){
+        TickFeatEffects();
         if(skirmishUntil==0 || PowerTick<skirmishUntil)return;
         skirmishUntil=0;
         Invalidate();
     }
-    double FeatFactor(string stat)=>stat=="MoveSpeed" && skirmishEnabled && skirmishUntil>PowerTick &&
-        !LostTraining && build?.HasFeat("Speedy")==true?1.5:1;
+    double FeatFactor(string stat)=>ExtraFeatFactor(stat)*(stat=="MoveSpeed" && skirmishEnabled && skirmishUntil>PowerTick &&
+        !LostTraining && build?.HasFeat("Speedy")==true?1.5:1);
     int HewDamage=>2*(1+Progression.Tier(Build.Level));
 
     IEnumerable<CombatAction> FeatActions(){
+        foreach(var entry in ExtraFeatCommands())yield return entry;
         CombatAction Trigger(string id,string feat,string text,bool enabled,int ready,Action flip)=>new(){
             Id=id,Name=feat,Description=text,Icon=FeatureArt.FeatIcon(feat),Kind=TrayKind.Martial,
             Toggle=true,CanAuto=false,Count=!enabled?"Off":ready>PowerTick?Remaining(ready):"On",
@@ -47,6 +50,7 @@ public sealed partial class OriginComp
     // ApplyOpeningStrike already excludes explosions, spells and friendly targets.
     void FeatStrike(Pawn victim,ref DamageInfo hit,bool melee){
         if(!Ready || victim.Downed || victim.Dead)return;
+        ExtraFeatHit(victim,ref hit,melee);
         ResolveFeatStrike(victim.thingIDNumber,ref hit,melee,(Caster.Position-victim.Position).LengthHorizontalSquared);
     }
     void ResolveFeatStrike(int target,ref DamageInfo hit,bool melee,int distanceSquared){

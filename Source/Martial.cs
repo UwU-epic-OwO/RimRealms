@@ -19,7 +19,6 @@ public static partial class ClassCatalog
 
         MartialFeature(Fighter, 3, "Improved Critical", "Your physical attacks have a 10% chance to deal double damage.", "Champion");
         Sub(Fighter, "Champion", 3, "Remarkable Athlete", "Move 6% faster and carry 15% more. After a critical hit, move another 50% faster for 3 seconds.", "MoveSpeed", 6, "CarryingCapacity", 15);
-        Sub(Fighter, "Champion", 7, "Additional Fighting Style", "Shorten the pause after a swing or burst.", "MeleeCooldownFactor", -8, "RangedCooldownFactor", -8);
         MartialFeature(Fighter, 10, "Heroic Warrior", "After a critical hit, gain 30% melee and ranged accuracy for 6 seconds.", "Champion");
         MartialFeature(Fighter, 15, "Superior Critical", "Your critical hit chance increases to 15%.", "Champion");
         MartialFeature(Fighter, 18, "Survivor", "While awake and at half health or below, heal up to 5 + your Constitution modifier in fresh injuries every 6 seconds. Minimum 1.", "Champion");

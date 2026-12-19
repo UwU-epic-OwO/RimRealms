@@ -10,7 +10,7 @@ namespace RimDND;
 public sealed partial class OriginComp
 {
     int BarbarianRank=>build?.Rank(C.Barbarian)??0;
-    bool MasteryKnown=>BarbarianRank>0 || Fighter>0 || build?.Rank(C.Rogue)>0 || build?.Rank(C.Ranger)>0 || build?.Rank(C.Paladin)>0;
+    bool MasteryKnown=>build?.HasFeat("Weapon Master")==true || BarbarianRank>0 || Fighter>0 || build?.Rank(C.Rogue)>0 || build?.Rank(C.Ranger)>0 || build?.Rank(C.Paladin)>0;
     int lastRageContact=-1000;
     int pounceUntil,masteryReady,brutalReady,relentlessDC=10,relentlessReset;
     bool relentlessPending,relentlessOn=true;

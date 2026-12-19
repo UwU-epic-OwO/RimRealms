@@ -15,6 +15,7 @@ public sealed partial class ClassWindow
 internal sealed class ClassOverview
 {
     readonly OriginComp comp;
+    internal readonly Progression source;
     readonly PathClass[] classes;
     readonly ClassWindow.PathRow[] rows;
     readonly ClassWindow.PathRow proficiencies;
@@ -27,24 +28,23 @@ internal sealed class ClassOverview
     SheetStyle Theme=>comp.PawnStyle;
     internal ClassOverview(OriginComp comp)
     {
-        this.comp=comp;
+        this.comp=comp;source=Build;
         classes=Build.Classes.ToArray();
         var planner=new ClassWindow(comp);
         baseResistance=planner.BaseResistance(Build.HitPoints);
         rows=classes.Select(planner.CreateRow).ToArray();
         proficiencies=new ClassWindow.PathRow("Proficiencies",1);
-        var known=classes.Where(c=>Build.Training(c)!="").ToArray();
+        var known=Build.KnownSkills.ToArray();
         int tier=Progression.Tier(Build.Level);
-        foreach(var c in known)
+        foreach(string name in known)
         {
-            string name=Build.Training(c);
             string state=$"Tier {tier}"+(Build.IsExpert(name)?"   ·   Expertise ×2":"   ·   Trained");
-            string detail=planner.Describe(name,Build.Multiplier(c));
+            string detail=planner.Describe(name,tier*(Build.IsExpert(name)?2:1));
             if(tier<5)detail+=$"\nAt character level {tier*4+1}   ·   "+planner.Describe(name,(tier+1)*(Build.IsExpert(name)?2:1));
             proficiencies.Add(1,FeatureArt.Training,name,detail,state,Gold);
         }
         var all=Enum.GetValues(typeof(PathClass)).Cast<PathClass>().ToArray();
-        foreach(string name in all.SelectMany(Progression.Trainings).Distinct().Except(known.Select(Build.Training)))
+        foreach(string name in all.SelectMany(Progression.Trainings).Distinct().Except(known))
         {
             string teachers=string.Join(", ",all.Where(c=>Progression.Trainings(c).Contains(name)));
             proficiencies.Add(1,FeatureArt.Training,name,planner.Describe(name,tier)+"\nOffered by "+teachers,$"Untrained   ·   Tier {tier} preview",Theme.Muted);
@@ -77,19 +77,14 @@ internal sealed class ClassOverview
         ClassWindow.OverviewRule(area.x,area.y+33,left);
         ClassList(new Rect(area.x,area.y+39,left,area.height-39));
         var details=new Rect(area.x+left+20,area.y,area.width-left-20,area.height);
-        if(comp.CanAdvance && Build.UnclaimedBoon>0){
-            var claim=new Rect(details.x,details.y,details.width,38);
-            ClassWindow.OverviewWash(claim,Theme.Selected);
-            Line(claim,"Rank 19   ·   Choose an epic boon   ›",Gold,true,TextAnchor.MiddleCenter);
-            if(Widgets.ButtonInvisible(claim))
-                Find.WindowStack.Add(new FloatMenu(ClassCatalog.Boons.Select(name=>new FloatMenuOption(
-                    name+"   ·   "+ClassWindow.Stats(ClassCatalog.Choice(name)).Replace("\n"," "),()=>{
-                        if(!comp.CanAdvance || !Build.ClaimBoon(name))return;
-                        comp.Invalidate();
-                        var planner=new ClassWindow(comp);
-                        baseResistance=planner.BaseResistance(Build.HitPoints);
-                        for(int i=0;i<classes.Length;i++)rows[i]=planner.CreateRow(classes[i]);
-                    })).ToList()));
+        if(comp.CanAdvance){
+            var button=new Rect(details.x,details.y,details.width,38);
+            bool pending=Build.HasPending || Build.UnclaimedBoon>0;
+            string title=pending?"Complete feat choices   ›":"Feats, styles & retraining   ›";
+            ClassWindow.OverviewWash(button,Theme.Selected);
+            Line(button,title,Gold,true,TextAnchor.MiddleCenter);
+            TooltipHandler.TipRegion(button,"Review your choices. Retrain for free while undrafted and out of combat for 60 seconds.");
+            if(Widgets.ButtonInvisible(button))ClassWindow.EditChoices(comp,null);
             details.yMin+=44;
         }
         Features(details);

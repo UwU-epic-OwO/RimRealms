@@ -1,0 +1,246 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+using Verse;
+
+namespace RimDND;
+
+public sealed partial class OriginComp
+{
+    internal bool CanRetrain=>CanAdvance && !Caster.Drafted && !HasForm &&
+        (lastRageContact<0 || PowerTick-lastRageContact>=3600) &&
+        (Caster.LastAttackTargetTick<=0 || PowerTick-Caster.LastAttackTargetTick>=3600);
+
+    internal int ChoiceScore(Progression draft,int i)=>(Read()?.Scores[i]??10)-Build.Spent(i)+draft.Spent(i);
+
+    internal bool ApplyChoices(Progression draft,string snapshot,bool retrain){
+        if(!CanAdvance || HasForm || (retrain && !CanRetrain) || snapshot!=Build.Pack() ||
+            draft.Level!=Build.Level+(retrain?0:1) || draft.HasPending)return false;
+        for(int i=0;i<6;i++)
+            if(draft.Spent(i)>Build.Spent(i) && ChoiceScore(draft,i)>draft.AllocationCap(i))return false;
+        string packed=draft.Pack();
+        var check=Progression.Unpack(packed);
+        if(check.Pack()!=packed)return false;
+        var prior=SpellSources;
+        for(int i=1;i<=Build.Level;i++){
+            if(check.Pick(i)==Build.Pick(i) || Build.ClassAt(i)!=PathClass.Barbarian)continue;
+            switch(Build.DecisionAt(i)?.Title){
+                case "Rage of the Wilds": rageSpirit=null; break;
+                case "Power of the Wilds": deepSpirit=null; break;
+            }
+        }
+        build=check;
+        if(origin!=null)ApplySpent(origin);
+        if(!retrain)UnlockPages(prior);
+        Invalidate();
+        return true;
+    }
+}
+
+public sealed partial class ClassWindow
+{
+    Progression choiceDraft;
+    bool revising;
+    Action choicesSaved;
+    string snapshot,selectedKey,grantFilter="",error="";
+    Vector2 grantScroll,optionScroll;
+    sealed class GrantRow{
+        public string id,label,current;
+        public string[] options;
+        public Action<string> apply;
+    }
+    internal static void EditChoices(OriginComp owner,Action saved){
+        var editor=new ClassWindow(owner){revising=true,choicesSaved=saved};
+        editor.BeginDraft();
+        Find.WindowStack.Add(editor);
+    }
+    void BeginDraft(){
+        snapshot=Build.Pack();
+        choiceDraft=Progression.Unpack(snapshot);
+        selectedKey=null;
+        optionScroll=grantScroll=Vector2.zero;
+        error="";
+    }
+    internal bool ReviewChoices(){
+        if(!Ready)return false;
+        BeginDraft();
+        if(!choiceDraft.Take(path,training,style,specialty,pick,feat)){
+            choiceDraft=null;return false;
+        }
+        if(feat!="" && ClassCatalog.PointsFor(feat)==1){
+            var fixedScores=Progression.Related(feat);
+            if(fixedScores.Length==1){
+                int a=Array.IndexOf(Progression.Abilities,fixedScores[0]);
+                if(comp.ChoiceScore(choiceDraft,a)<choiceDraft.AllocationCap(a))
+                    choiceDraft.SetGrant("Score "+feat,fixedScores[0]);
+            }
+        }
+        if(choiceDraft.HasPending)return false;
+        return comp.ApplyChoices(choiceDraft,snapshot,false);
+    }
+    internal Progression PendingBuild=>choiceDraft;
+
+    IEnumerable<GrantRow> GrantRows(){
+        var d=choiceDraft;
+        foreach(string key in d.GrantKeys()){
+            string value=d.Grant(key);
+            if(!revising && value!="") {
+                if(Build.Grant(key)==value)continue;
+            }
+            var opts=d.GrantOptions(key);
+            if(opts.Length==0 && value=="")continue;
+            string label=key switch{
+                "Origin"=>"Origin feat","Initiate"=>"Fighting Initiate","Skill Expert"=>"Skill Expert  ·  Training",
+                "Expertise"=>"Skill Expert  ·  Expertise",_ when key.StartsWith("Score ")=>key.Substring(6)+"  ·  +1",
+                _=>key
+            };
+            yield return new GrantRow{id=key,label=label,current=value,options=opts,apply=v=>d.SetGrant(key,v)};
+        }
+        if(!revising)yield break;
+        if(d.UnclaimedBoon>0)yield return new GrantRow{id="Boon",label="Unclaimed epic boon",current="",
+            options=ClassCatalog.Boons.ToArray(),apply=v=>d.ClaimBoon(v)};
+        foreach(var c in d.Classes){
+            if(d.Training(c)!="")yield return new GrantRow{id="Train "+c,label=c+"  ·  Training",current=d.Training(c),
+                options=d.TrainingOptions(c),apply=v=>d.RetrainSkill(c,v)};
+        }
+        for(int n=1;n<=d.Level;n++){
+            int i=n;
+            string lead=i+"   "+d.ClassAt(i)+"   ·   ";
+            if(d.ClassAt(i)==PathClass.Fighter && !Enumerable.Range(1,i-1).Any(j=>d.ClassAt(j)==PathClass.Fighter))
+                yield return new GrantRow{id="Fighter",label=lead+"Style",current=d.Style,
+                    options=Progression.Styles.Where(v=>v==d.Style||!d.HasStyle(v)).ToArray(),apply=v=>d.ChangeStyle(i,v)};
+            if(d.Pick(i)!="")yield return new GrantRow{id="Pick "+i,label=lead+d.DecisionAt(i).Title,
+                current=d.Pick(i),options=d.PickOptions(i),apply=v=>d.RetrainPick(i,v)};
+            if(d.IsImprovement(i) || d.FeatAt(i)!="")yield return new GrantRow{id="Feat "+i,
+                label=lead+(d.IsImprovement(i)?"Feat or improvement":"Epic boon"),
+                current=d.FeatAt(i)==""?ClassCatalog.Improvement:d.FeatAt(i),options=d.RetrainFeats(i),
+                apply=v=>{if(!d.RetrainFeat(i,v))error="Refund your allocated points before replacing this improvement."; }};
+        }
+    }
+    string ScorePreview(int index,int before,bool resilient){
+        var block=comp.Read();
+        string save=resilient?"Gain proficiency in "+Progression.Abilities[index]+" saving throws.\n":"";
+        if(block==null || block==Block.Neutral)return save+"Attribute effects are disabled.";
+        var prior=Enumerable.Range(0,6).Select(i=>comp.ChoiceScore(choiceDraft,i)).ToArray();
+        prior[index]=before;
+        var after=(int[])prior.Clone();
+        after[index]++;
+        var changes=new List<string>();
+        foreach(var pair in Effects.All.OrderByDescending(k=>k.Value.Major)){
+            var e=pair.Value;
+            if(!e.Uses((Ability)index) || !Registry.Stats.TryGetValue(pair.Key,out var stat))continue;
+            var old=e.Format(block.Value(e,prior));
+            var next=e.Format(block.Value(e,after));
+            if(old==next)continue;
+            changes.Add(stat.LabelCap+"   "+old+" → "+next);
+            if(changes.Count==3)break;
+        }
+        return save+"Modifier   "+Effects.Mod(before).ToString("+0;-0;0")+" → "+Effects.Mod(before+1).ToString("+0;-0;0")+"\n"+string.Join("\n",changes);
+    }
+    void DrawGrants(Rect rect){
+        var d=choiceDraft;
+        float w=rect.width-86,h=rect.height-205,split=Math.Min(342,w*.36f);
+        var rows=GrantRows().ToArray();
+        var pending=rows.FirstOrDefault(x=>x.current=="");
+        var row=rows.FirstOrDefault(x=>x.id==selectedKey)??pending??rows.FirstOrDefault();
+        if(row==null){choiceDraft=null;return;}
+        if(selectedKey!=row.id)grantFilter="";
+        selectedKey=row.id;
+        Widgets.BeginGroup(new Rect(43,115,w,h));
+        try{
+            Wash(new Rect(-100,-100,w+200,h+200),new Color(.01f,.023f,.03f,.78f));
+            Fill(split,6,1,h-12,new Color(.94f,.73f,.4f,.42f));
+            TextAt(12,0,split-20,36,revising?"Retrain character":"Complete your level",Gold,TextAnchor.MiddleLeft,true);
+            TextAt(12,38,split-16,24,$"{rows.Count(x=>x.current!="")} / {rows.Length}   ·   Choices made",Theme.Muted);
+            Widgets.BeginScrollView(new Rect(0,69,split-10,h-70),ref grantScroll,new Rect(0,0,split-29,rows.Length*63));
+            try{
+                float y=0;
+                foreach(var line in rows){
+                    var area=new Rect(0,y,split-30,60);
+                    bool active=line==row;
+                    if(active || Mouse.IsOver(area))Wash(area,active?Theme.Selected:Theme.Row);
+                    TextAt(9,y+1,area.width-12,25,line.label,active?Gold:Theme.Muted);
+                    TextAt(9,y+25,area.width-12,29,(active?"◆   ":"◇   ")+(line.current==""?"Choose…":line.current),line.current==""?Gold:Light);
+                    TooltipHandler.TipRegion(area,line.label+"\n"+line.current);
+                    if(Widgets.ButtonInvisible(area)){grantFilter="";selectedKey=line.id;optionScroll=Vector2.zero;error="";}
+                    y+=63;
+                }
+            }finally{Widgets.EndScrollView();}
+            float rw=w-split-28;
+            TextAt(split+20,0,rw,37,row.label,Gold,TextAnchor.MiddleLeft,true);
+            bool score=row.id.StartsWith("Score ");
+            string hint=score?"Choose where to apply this point. Capped abilities are unavailable.":
+                row.id=="Origin"?"One free feat for the character, shared by all classes.":
+                row.id=="Expertise"?"Double one existing proficiency.": "Select one option. Changes take effect when you confirm.";
+            TextAt(split+20,37,rw,28,hint,Theme.Muted);
+            Rule(split+10,66,rw);
+            float listTop=74;
+            if(row.id.StartsWith("Feat ") && row.options.Length>10){
+                row.options=SearchFeats(row.options,new Rect(split+20,listTop,rw-8,30),ref grantFilter,ref optionScroll);
+                listTop+=39;
+                if(row.options.Length==0)TextAt(split+20,listTop,rw-12,34,"No matching feats",Theme.Muted);
+            }
+            var entries=new Rect[row.options.Length];
+            void List(bool draw){
+                float y=0;
+                for(int j=0;j<entries.Length;j++){
+                    string v=row.options[j],title=v,description;
+                    bool enabled=true;
+                    int icon=FeatureArt.FeatIcon(v);
+                    if(score){
+                        int a=Array.IndexOf(Progression.Abilities,v);
+                        int before=comp.ChoiceScore(d,a)-(row.current==v?1:0);
+                        enabled=before<d.AllocationCap(a);
+                        title=v+"    "+before+(enabled?"   →   "+(before+1):"   ·   At limit");
+                        description=enabled?ScorePreview(a,before,row.id=="Score Resilient"):"Choose another score or return to the feat list.";
+                        icon=FeatureArt.ASI;
+                    }else if(Progression.Skills.Contains(v)){
+                        icon=FeatureArt.Training;
+                        description=Describe(v,Progression.Tier(d.Level)*(row.id=="Expertise"||row.label.Contains("Expertise")?2:1));
+                    }else{
+                        var f=ClassCatalog.Choice(v);
+                        if(Progression.Styles.Contains(v))icon=FeatureArt.Style;
+                        description=ClassCatalog.Feats.Contains(v)?FeatDescription(v):Stats(f);
+                    }
+                    if(!draw)entries[j]=new Rect(0,y,rw-20,0);
+                    if(Item(ref entries[j],icon,title,description,row.current==v,enabled)){
+                        error="";
+                        row.apply(v);
+                        if(error==""){
+                            var next=GrantRows().FirstOrDefault(x=>x.current=="");
+                            if(next!=null){grantFilter="";selectedKey=next.id;optionScroll=Vector2.zero;}
+                        }
+                        break;
+                    }
+                    y+=entries[j].height+3;
+                }
+            }
+            List(false);
+            Widgets.BeginScrollView(new Rect(split+20,listTop,rw,h-listTop-2),ref optionScroll,new Rect(0,0,rw-18,entries.LastOrDefault().yMax));
+            try{List(true);}finally{Widgets.EndScrollView();}
+        }finally{Widgets.EndGroup();}
+        float fy=rect.height-70;
+        Rule(43,fy-8,w);
+        if(Pick(new Rect(65,fy,94,40),revising?"Cancel":"‹  Back",false)){
+            if(revising)Close();else choiceDraft=null;
+            return;
+        }
+        if(revising && Pick(new Rect(163,fy,135,40),"Refund ASI",false,"Return all freely allocated points to the attribute sheet after confirming.")){
+            d.RefundScores();error="Allocated points returned to your draft.";
+        }
+        bool locked=revising&&!comp.CanRetrain;
+        bool cappedChoice=row.id.StartsWith("Score ") && row.current=="" && row.options.All(v=>{
+            int a=Array.IndexOf(Progression.Abilities,v);
+            return comp.ChoiceScore(d,a)>=d.AllocationCap(a);
+        });
+        string status=cappedChoice?"At limit. Choose another feat.":locked?"Undraft and leave combat for 60 seconds.":error!=""?error:pending!=null?"Choose "+pending.label:
+            d.Points+" unspent ability points";
+        TextAt(304,fy,rect.width-570,40,status,error!=""?Gold:Theme.Muted,Right);
+        TooltipHandler.TipRegion(new Rect(304,fy,rect.width-570,40),status);
+        if(Pick(new Rect(rect.width-253,fy,211,40),revising?"Apply changes":$"Take {path} {Rank}",true,"",!locked && pending==null)){
+            if(comp.ApplyChoices(d,snapshot,revising)){choicesSaved?.Invoke();Close();}
+            else error="Check ability caps and earlier training prerequisites.";
+        }
+    }
+}

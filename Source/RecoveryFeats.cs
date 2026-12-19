@@ -7,21 +7,41 @@ namespace RimDND;
 
 public sealed partial class OriginComp
 {
-    const string DicePool="fieldDice",RecoveryPool="recoveryDice";
+    const string RecoveryPool="recoveryDice";
     int fieldReady,boonReady;
     bool standEnabled=true,standPending;
     void ExposeRecoveryFeats(){
-        Scribe_Values.Look(ref nextFieldDie,"rrFieldDie");
         Scribe_Values.Look(ref fieldReady,"rrFieldReady");
         Scribe_Values.Look(ref boonReady,"rrBoonReady");
         Scribe_Values.Look(ref standEnabled,"rrLastStand",true);
         Scribe_Values.Look(ref standPending,"rrStandPending");
     }
 
-    // One die per class level, spent in level order. The rolling timer queue returns
-    // the oldest use first, so the next die rotates without changing earned levels.
-    int nextFieldDie;
-    int FieldSize=>Progression.Die(Build.ClassAt(1+nextFieldDie%Build.Level));
+    // Only inventory supplies are available. A carried hauling job owns its cargo.
+    Thing FieldMedicine(Pawn patient,out int count){
+        count=0;
+        if(Caster.inventory==null)return null;
+        Thing selected=null;
+        float lowest=float.MaxValue;
+        foreach(var item in Caster.inventory.innerContainer){
+            if(item.Destroyed || item.stackCount<=0 || !item.def.IsMedicine ||
+                patient?.playerSettings!=null && !MedicalCareUtility.AllowsMedicine(patient.playerSettings.medCare,item.def))continue;
+            count+=item.stackCount;
+            float potency=item.GetStatValue(StatDefOf.MedicalPotency);
+            if(potency<lowest){selected=item;lowest=potency;}
+        }
+        return selected;
+    }
+    Hediff_Injury FieldWound(Pawn p){
+        if(!CanTreat(p))return null;
+        Hediff_Injury best=null;
+        foreach(var h in p.health.hediffSet.hediffs){
+            if(h is not Hediff_Injury wound || !SafeInjury(wound) || !wound.TendableNow(false))continue;
+            if(best==null || wound.BleedRate>best.BleedRate ||
+               wound.BleedRate==best.BleedRate && wound.Severity>best.Severity)best=wound;
+        }
+        return best;
+    }
     bool CanTreat(Pawn p)=>p is {Spawned:true,Dead:false} && Caster.Spawned && p.Map==Caster.Map &&
         p.Faction==Caster.Faction && !p.HostileTo(Caster) && p.RaceProps.IsFlesh &&
         (p==Caster || InSight(Caster,p,1.5f)) && WorstWound(p)!=null;
@@ -32,28 +52,26 @@ public sealed partial class OriginComp
         bool boon=id=="recoverVitality";
         int due=boon?boonReady:fieldReady;
         if(due>PowerTick)return "Ready in "+Remaining(due);
-        if(Charges(boon?RecoveryPool:DicePool,boon?10:Build.Level)==0)return "No dice remaining";
-        if(id!="firstAid" && !CanTreat(Caster))return "No fresh injuries";
-        return null;
+        if(!boon)return FieldMedicine(null,out _)==null?"Carry medicine in inventory":null;
+        if(Charges(RecoveryPool,10)==0)return "No recovery dice remaining";
+        return CanTreat(Caster)?null:"No fresh injuries";
     }
     bool Treat(string id,Pawn patient){
-        string feat=id switch{"firstAid"=>"Healer","recoverVitality"=>"Boon of Recovery","durable"=>"Durable",_=>null};
-        if(feat==null || !Active || !Build.HasFeat(feat) || FieldLock(id)!=null ||
-            (id!="firstAid" && patient!=Caster) || !CanTreat(patient))return false;
-        bool boon=id=="recoverVitality";
-        int die=boon?10:FieldSize;
-        int amount=Rand.RangeInclusive(1,die);
-        if(id=="firstAid"){
-            if(amount==1)amount=Rand.RangeInclusive(1,die);
-            amount+=Proficiency;
-        }
-        if(!HealWounds(patient,amount))return false;
-        if(boon){
+        string feat=id switch{"firstAid"=>"Healer","recoverVitality"=>"Boon of Recovery",_=>null};
+        if(feat==null || !Active || !Build.HasFeat(feat) || FieldLock(id)!=null)return false;
+        if(id=="recoverVitality"){
+            if(patient!=Caster || !CanTreat(Caster) || !HealWounds(patient,Rand.RangeInclusive(1,10)))return false;
             SpendCharge(RecoveryPool,10);
             boonReady=PowerTick+360;
         }else{
-            SpendCharge(DicePool,Build.Level);
-            nextFieldDie=(nextFieldDie+1)%Build.Level;
+            var wound=FieldWound(patient);
+            var medicine=FieldMedicine(patient,out _);
+            if(wound==null || medicine==null)return false;
+            // DoTend would choose a fresh batch including diseases. Tend this injury only.
+            float max=medicine.def.GetStatValueAbstract(StatDefOf.MedicalQualityMax);
+            float quality=Math.Min(max,TendUtility.CalculateBaseTendQuality(Caster,patient,medicine.def)+.05f*Proficiency);
+            wound.Tended(quality,max,0);
+            medicine.SplitOff(1).Destroy();
             fieldReady=PowerTick+360;
         }
         CombatFeedback.Play(BattleCue.Heal,patient.DrawPos,patient.Map);
@@ -61,29 +79,26 @@ public sealed partial class OriginComp
     }
     CombatAction FieldAction(string id,string title,string detail){
         bool boon=id=="recoverVitality";
-        string pool=boon?RecoveryPool:DicePool;
-        int cap=boon?10:Build.Level;
+        int count=0;
+        if(!boon)FieldMedicine(null,out count);
         return new CombatAction{
-            Id=id,Name=title,Kind=TrayKind.Martial,Icon=boon?59:id=="firstAid"?46:44,
-            Count=$"{Charges(pool,cap)}/{cap} · d{(boon?10:FieldSize)}",
-            Description=detail+"\n"+(boon?"":"Healer and Durable share your Hit Dice and cooldown. ")+
-                "Only fresh injuries can heal. Recharges in 6 seconds.\n"+ChargeForecast(pool),
+            Id=id,Name=title,Kind=TrayKind.Martial,Icon=boon?59:46,
+            Count=boon?$"{Charges(RecoveryPool,10)}/10 · d10":$"{count} meds",
+            Description=detail+"\nRecharges in 6 seconds."+(boon?"\n"+ChargeForecast(RecoveryPool):""),
             Disabled=FieldLock(id),CanReserve=true,
             Policy="Treat a downed patient or a wound of at least 10 / 6 / 3 damage.",
             Use=()=>{
-                if(id!="firstAid"){Treat(id,Caster);return;}
+                if(boon){Treat(id,Caster);return;}
                 Find.Targeter.BeginTargeting(new TargetingParameters{
                     canTargetPawns=true,canTargetBuildings=false,canTargetSelf=true,
-                    validator=t=>CanTreat(t.Thing as Pawn)
+                    validator=t=>t.Thing is Pawn p && FieldWound(p)!=null && FieldMedicine(p,out _)!=null
                 },t=>Treat(id,t.Thing as Pawn));
             }
         };
     }
     IEnumerable<CombatAction> RecoveryFeatActions(){
         if(Build.HasFeat("Healer"))yield return FieldAction("firstAid","Battle Medic",
-            $"Mend yourself or an adjacent ally for 1d{FieldSize} + {Proficiency}. Reroll a 1 once.");
-        if(Build.HasFeat("Durable"))yield return FieldAction("durable","Speedy Recovery",
-            $"Spend one Hit Die to mend 1d{FieldSize} points of your own injuries.");
+            $"Tend your own or an adjacent ally’s most heavily bleeding fresh injury. Add {5*Proficiency} percentage points to tend quality, up to the medicine’s limit. Use one dose of the least potent medicine in your inventory allowed by the patient’s care policy.");
         if(!Build.HasFeat("Boon of Recovery"))yield break;
         yield return FieldAction("recoverVitality","Recover Vitality","Spend one recovery die to mend 1d10 points of your own injuries.");
         yield return new CombatAction{
@@ -97,13 +112,14 @@ public sealed partial class OriginComp
         if(!CanAutomate || CastingSpell)return false;
         bool Try(string id,string feat){
             if(!Auto(id) || !Build.HasFeat(feat) || FieldLock(id)!=null)return false;
-            int left=id=="recoverVitality"?Charges(RecoveryPool,10):Charges(DicePool,Build.Level);
-            if(left==1 && Reserve(id))return false;
+            if(id=="recoverVitality" && Charges(RecoveryPool,10)==1 && Reserve(id))return false;
             float limit=Mode(id) switch {AutoMode.Cautious=>10,AutoMode.Balanced=>6,_=>3};
             Pawn best=null;
             void Consider(Pawn p){
                 if(!CanTreat(p))return;
-                float weight=WorstWound(p).Severity+(p.Downed?1000:0);
+                var wound=id=="firstAid"?FieldWound(p):WorstWound(p);
+                if(wound==null || id=="firstAid" && (FieldMedicine(p,out int count)==null || count==1 && Reserve(id)))return;
+                float weight=wound.Severity+(p.Downed?1000:0);
                 if(weight>=limit){best=p;limit=weight;}
             }
             Consider(Caster);
@@ -114,7 +130,7 @@ public sealed partial class OriginComp
                 }
             return best!=null && Treat(id,best);
         }
-        return Try("firstAid","Healer") || Try("durable","Durable") || Try("recoverVitality","Boon of Recovery");
+        return Try("firstAid","Healer") || Try("recoverVitality","Boon of Recovery");
     }
     // Resolve after Barbarian recovery and outside the health tracker's downing callback.
     void TickRecoveryFeats(){

@@ -9,7 +9,7 @@ Choose a class for a colonist to start at level 1 for free. The character cap is
 A **rank** counts levels in one class. Fighter 5 / Wizard 3 is character level 8. Read both class tables to those ranks and add the chosen subclass rows. Choose a subclass at rank 3. For each **choose one** entry, only the selected option applies.
 
 - **Active** powers use colony commands. Ranges show values at unlock and at class rank 20. Reactions trigger automatically.
-- **Feats** are permanent choices. You can take each feat once. Choose an epic boon at class rank 19.
+- **Feats** can be retrained in Class features while undrafted after 60 seconds outside combat. You can take each feat once. Choose an epic boon at class rank 19.
 - The spellbook lists the spells your classes and subclasses can learn. An unlocked class feature may still need a prepared spell, an eligible target or a charge.
 - Class bonuses multiply the named RimWorld stats. A −10% cooldown shortens the delay. Two separate +10% bonuses give ×1.21. Normal stat limits still apply.
 - Extra Attack divides both melee and ranged cooldowns. Only the highest divisor applies. Outside Neutral mode the normal allocation limit is 20. At class level 20, Barbarians can allocate up to 24 in STR and CON, Monks in DEX and WIS. Their class bonus can bring a score to 25.
@@ -32,7 +32,7 @@ Each spent charge has its own return time. Short-rest uses return after six colo
 | Channel Divinity | 2, then 3 at Cleric 6 and 4 at 18. Shared with Guided Strike. | 6 hours |
 | Paladin Channel Divinity | 2, then 3 at Paladin 11. Separate from Cleric. | 6 hours |
 | Nature's Veil and Wholeness of Body | WIS modifier each, minimum 1 | 24 hours |
-| Hit Dice | One per level, shared by Battle Medic and Speedy Recovery | 24 hours |
+| Battle Medic | One carried medicine allowed by the patient | 6 seconds |
 | Boon of Recovery | Ten recovery dice and one Last Stand | 24 hours |
 | Restore Balance | Proficiency bonus | 24 hours |
 | Tides of Chaos and Beguiling Defenses | One each | 24 hours |
@@ -40,31 +40,75 @@ Each spent charge has its own return time. Short-rest uses return after six colo
 
 ## Feats and epic boons
 
-Each ability improvement lets you take two points or choose one feat. Spend points beside the six scores in Attributes. An epic boon replaces the usual improvement at class rank 19. Previously earned ranks keep their existing choices. Claim an unfilled rank 19 at the top of Class features.
+Choose one free origin feat at your first character level. An improvement gives two free points or one feat. Select any restricted increase within its feat. Spend points beside the six scores in Attributes. An epic boon replaces the usual improvement at class rank 19. Previously earned ranks keep their existing choices. Claim an unfilled rank 19 at the top of Class features.
 
 - **Ability improvement** · Spend two points on your attributes, up to 20 in each score.
-- **Alert** · Ready your weapon in a heartbeat. · +1 ability point · Aiming Delay Factor -35%
-- **Athlete** · Carry heavier loads and recover your footing. · +1 ability point · Carrying Capacity +45%, Stagger Duration Factor -40%
-- **Crafter** · Work faster at the bench and on the building site. · +1 ability point · General Labor Speed +25%, Construction Speed +30%
-- **Dungeon Delver** · Spot traps before you spring them. · +1 ability point · Pawn Trap Spring Chance -75%, Mining Speed +30%
-- **Durable** · Speedy Recovery lets you spend a Hit Die to heal yourself every 6 seconds. You share one die per level with Battle Medic. Each returns after 24 hours. · +1 ability point · Injury Healing Factor +60%, Immunity Gain Speed +25%
-- **Great Weapon Master** · Once every 6s an equipped melee weapon adds 4–12 damage with level. Down or kill a foe in melee to refresh the strike. · +1 ability point
-- **Healer** · Battle Medic heals you or an adjacent ally for one of your Hit Dice plus proficiency. Reroll a 1 once. Shares dice and a 6-second cooldown with Durable. · Medical Tend Quality +35%, Medical Operation Speed +60%, Medical Surgery Success Chance +20%
-- **Keen Mind** · Absorb new knowledge at an extraordinary pace. · +1 ability point · Research Speed +35%, Global Learning Factor +25%
-- **Lucky** · Reroll a failed save automatically. Three uses, each returning after 24 hours.
-- **Observant** · Anticipate incoming blows and avoid hidden traps. · +1 ability point · Melee Dodge Chance +30%, Pawn Trap Spring Chance -50%
-- **Resilient** · Gain +2 on all six saving throws. · +1 ability point
-- **Sharpshooter** · Every 6s, a ranged weapon hit from at least 12 cells away deals 35% more damage and bypasses armor. · +1 ability point
-- **Skilled** · Perform every kind of work more quickly. · Work Speed Global +20%
-- **Speedy** · Move 25% faster. After landing a melee hit, move another 50% faster for 3s. Recharges in 6s. · +1 ability point · Move Speed +25%
-- **Tough** · Gain damage resistance for each character level, including those already earned.
-- **War Caster** · Roll twice on saves to maintain concentration and keep the higher result. · +1 ability point
-- **Boon of Fortitude** · Gain the damage resistance of five extra Barbarian ranks and endure greater pain. · +1 ability point · Pain Shock Threshold +35%
-- **Boon of Speed** · Move twice as fast. · +1 ability point · Move Speed +100%
-- **Boon of Recovery** · Recover Vitality grants ten d10s for self-healing. Last Stand mends fresh wounds when downed, up to half your class hit points. Each die and Last Stand recover in 24 hours. · +1 ability point · Injury Healing Factor +300%, Immunity Gain Speed +75%
-- **Boon of Fate** · Gain +5 on every saving throw. · +1 ability point
-- **Boon of Combat Prowess** · Strike with preternatural precision. · +1 ability point · Melee Hit Chance +60%, Shooting Accuracy Pawn +60%
-- **Boon of the Night Spirit** · Evade melee blows and slip past traps. · +1 ability point · Melee Dodge Chance +80%, Pawn Trap Spring Chance -95%
+- **Alert** · Ready your weapon in a heartbeat. · Aiming Delay Factor -35% · Origin option
+- **Athlete** · Carry heavier loads and recover your footing. · +1 to STR / DEX · Carrying Capacity +45%, Stagger Duration Factor -40%
+- **Crafter** · Work faster at the bench and on the building site. · General Labor Speed +25%, Construction Speed +30% · Origin option
+- **Dungeon Delver** · Spot traps before you spring them. · +1 to DEX / WIS · Pawn Trap Spring Chance -75%, Mining Speed +30%
+- **Durable** · Recover from injury and illness more quickly through natural healing. · +1 to CON · Injury Healing Factor +60%, Immunity Gain Speed +25%
+- **Great Weapon Master** · Once every 6s an equipped melee weapon adds 4–12 damage with level. Down or kill a foe in melee to refresh the strike. · +1 to STR
+- **Healer** · Battle Medic tends a fresh injury on yourself or an adjacent ally every 6 seconds. Spend one carried medicine permitted by their care policy. Add 5 percentage points of tend quality per proficiency bonus, up to the medicine’s cap. · Origin option
+- **Keen Mind** · Absorb new knowledge at an extraordinary pace. · +1 to INT · Research Speed +35%, Global Learning Factor +25%
+- **Lucky** · Reroll a failed save automatically. Three uses, each returning after 24 hours. · Origin option
+- **Observant** · Anticipate incoming blows and avoid hidden traps. · +1 to INT / WIS · Melee Dodge Chance +30%, Pawn Trap Spring Chance -50%
+- **Resilient** · Choose an untrained saving throw and gain proficiency in it. · +1 to STR / DEX / CON / INT / WIS / CHA
+- **Sharpshooter** · Every 6s, a ranged weapon hit from at least 12 cells away deals 35% more damage and bypasses armor. · +1 to DEX
+- **Skilled** · Choose three distinct new proficiencies. Their benefits grow with your level. · Origin option
+- **Speedy** · Move 25% faster. After landing a melee hit, move another 50% faster for 3s. Recharges in 6s. · +1 to DEX / CON · Move Speed +25%
+- **Tough** · Gain damage resistance for each character level, including those already earned. · Origin option
+- **War Caster** · Roll twice on saves to maintain concentration and keep the higher result. · +1 to INT / WIS / CHA · [Revisit](Design/FeatReview.md)
+- **Magic Initiate** · Loose a spark of force at a visible foe within 16 cells. Deal 10 damage every 6 seconds. · Origin option · [Revisit](Design/FeatReview.md)
+- **Musician** · Play a refrain that strengthens nearby classed allies against mental breaks for 60 seconds. Recharges in six colony hours. · Social Impact +20% · Origin option
+- **Savage Attacker** · Every 6 seconds, a melee hit deals an extra 25–75% damage. · Origin option
+- **Tavern Brawler** · Unarmed melee hits deal 8 extra damage and can push a foe away every 6 seconds. · Origin option
+- **Actor** · Win others over through practiced impersonation. · +1 to CHA · Social Impact +40%, Negotiation Ability +25% · [Revisit](Design/FeatReview.md)
+- **Charger** · Move at least three cells in two seconds to add 12 damage and a shove to a melee hit. Recharges in 6 seconds. · +1 to STR / DEX
+- **Chef** · Stretch provisions on caravans and reduce the risk of food poisoning in the kitchen. · +1 to CON / WIS · Food Poison Chance -75%, Foraged Nutrition Per Day +50% · [Revisit](Design/FeatReview.md)
+- **Crossbow Expert** · Aim and reload ranged weapons faster. Use any ranged weapon at close range for 25% more damage within five cells. · +1 to DEX · Aiming Delay Factor -15%, Ranged Cooldown Factor -20% · [Revisit](Design/FeatReview.md)
+- **Crusher** · A blunt melee hit can push an enemy back every 6 seconds. · +1 to STR / CON
+- **Defensive Duelist** · With a melee weapon in hand, use your reaction to deflect up to 20 damage from a melee hit of at least 10. · +1 to DEX
+- **Dual Wielder** · Chain follow-up attacks faster while wielding a melee weapon. A second weapon is unnecessary. · +1 to STR / DEX · Melee Hit Chance +10% · [Revisit](Design/FeatReview.md)
+- **Elemental Adept** · Your fire, cold, acid, thunder and lightning hits overcome resistance. Immunity still applies. · +1 to INT / WIS / CHA · [Revisit](Design/FeatReview.md)
+- **Fey Touched** · Step through the Feywild to an open cell in sight within 8 cells, once per colony day. · +1 to INT / WIS / CHA · [Revisit](Design/FeatReview.md)
+- **Fighting Initiate** · Choose one fighting style you do not already know.
+- **Grappler** · Unarmed hits can hold a foe nearly still for 3 seconds. Recharges in 6 seconds. · +1 to STR / DEX · [Revisit](Design/FeatReview.md)
+- **Heavily Armored** · Reduce physical attack damage by 15% in heavy torso armor weighing at least 8 kg. · +1 to STR · [Revisit](Design/FeatReview.md)
+- **Heavy Armor Master** · Gain resistance to bludgeoning, piercing and slashing in heavy torso armor weighing at least 8 kg. · +1 to STR / CON · [Revisit](Design/FeatReview.md)
+- **Inspiring Leader** · Rally nearby classed allies within 10 cells, reducing attack damage by 25% for 30 seconds. Recharges in six colony hours. · +1 to WIS / CHA
+- **Lightly Armored** · Move 20% faster in light torso armor weighing less than 4 kg. · +1 to STR / DEX · [Revisit](Design/FeatReview.md)
+- **Mage Slayer** · When you hit a concentrating caster in melee, deal an extra 12 damage and stagger them. Recharges in 6 seconds. · +1 to STR / DEX
+- **Martial Weapon Training** · Handle manufactured weapons with greater accuracy. · +1 to STR / DEX · Melee Hit Chance +25%, Shooting Accuracy Pawn +25%
+- **Medium Armor Master** · Dodge and move with ease in torso armor weighing 4 to less than 8 kg. Gain 30% melee dodge and 15% movement speed. · +1 to DEX · [Revisit](Design/FeatReview.md)
+- **Moderately Armored** · Reduce physical attack damage by 12% in torso armor weighing 4 to less than 8 kg. · +1 to STR / DEX · [Revisit](Design/FeatReview.md)
+- **Mounted Combatant** · Train mounts more easily. A nearby allied animal within 3 cells grants 25% extra weapon damage. · +1 to STR / DEX / WIS · Train Animal Chance +40%, Tame Animal Chance +15% · [Revisit](Design/FeatReview.md)
+- **Piercer** · Every 6 seconds, a piercing hit bypasses armor and deals 25% more damage. · +1 to STR / DEX
+- **Poisoner** · Every 6 seconds, a weapon hit inflicts 12% toxic buildup before resistance. · +1 to DEX / INT · Drug Synthesis Speed +40%
+- **Polearm Master** · Every 6 seconds, a melee weapon hit adds 8 damage and staggers the target for 2 seconds. · +1 to STR / DEX · [Revisit](Design/FeatReview.md)
+- **Ritual Caster** · Perform a brief rite to restore a spent first-rank slot once per colony day. Study ritual texts faster. · +1 to INT / WIS / CHA · Reading Speed +35% · [Revisit](Design/FeatReview.md)
+- **Sentinel** · A melee hit can halt an enemy for 2 seconds. Recharges in 6 seconds. · +1 to STR / DEX · [Revisit](Design/FeatReview.md)
+- **Shadow Touched** · In dim light, gain 35% melee dodge and 25% movement speed. Evade traps more easily. · +1 to INT / WIS / CHA · Pawn Trap Spring Chance -35% · [Revisit](Design/FeatReview.md)
+- **Shield Master** · While wearing a shield belt, halve direct explosive damage and stagger enemies on melee hits every 6 seconds. · +1 to STR · [Revisit](Design/FeatReview.md)
+- **Skill Expert** · Learn one new proficiency and upgrade a trained proficiency to expertise. · +1 to STR / DEX / CON / INT / WIS / CHA
+- **Skulker** · Move quietly through the wilds and evade traps. · +1 to DEX · Hunting Stealth +60%, Pawn Trap Spring Chance -65% · [Revisit](Design/FeatReview.md)
+- **Slasher** · A slashing hit can halve movement for 4 seconds. Recharges in 6 seconds. · +1 to STR / DEX
+- **Spell Sniper** · Your direct spell damage bypasses armor and increases by 30%. · +1 to INT / WIS / CHA · Shooting Accuracy Pawn +15% · [Revisit](Design/FeatReview.md)
+- **Telekinetic** · Push a visible foe within 10 cells up to three cells away every 6 seconds. · +1 to INT / WIS / CHA
+- **Telepathic** · Sense intentions and remain composed during negotiations. · +1 to INT / WIS / CHA · Negotiation Ability +30%, Trade Price Improvement +15%, Mental Break Threshold -15% · [Revisit](Design/FeatReview.md)
+- **Weapon Master** · Choose a Weapon Mastery effect in Martial with any weapon. Your weapon hits deal 20% more damage. · +1 to STR / DEX · [Revisit](Design/FeatReview.md)
+- **Boon of Dimensional Travel** · Teleport to an open cell in sight up to 12 cells away every 6 seconds. · +1 to STR / DEX / CON / INT / WIS / CHA
+- **Boon of Energy Resistance** · Gain resistance to acid, cold, fire, lightning and thunder. · +1 to STR / DEX / CON / INT / WIS / CHA · [Revisit](Design/FeatReview.md)
+- **Boon of Irresistible Offense** · Your weapon hits ignore armor and overcome physical resistance. Immunity still applies. · +1 to STR / DEX / CON / INT / WIS / CHA
+- **Boon of Skill** · Gain the benefits of every proficiency, scaling with your character level. · +1 to STR / DEX / CON / INT / WIS / CHA
+- **Boon of Spell Recall** · Restore a spent spell slot of rank 1–4 every minute, highest rank first. · +1 to STR / DEX / CON / INT / WIS / CHA · Research Speed +25% · [Revisit](Design/FeatReview.md)
+- **Boon of Truesight** · Every 6 seconds, reveal invisible pawns, transformed creatures and hidden metalhorrors within 16 visible cells. · +1 to STR / DEX / CON / INT / WIS / CHA · [Revisit](Design/FeatReview.md)
+- **Boon of Fortitude** · Gain the damage resistance of five extra Barbarian ranks and endure greater pain. · +1 to STR / DEX / CON / INT / WIS / CHA · Pain Shock Threshold +35%
+- **Boon of Speed** · Move twice as fast. · +1 to STR / DEX / CON / INT / WIS / CHA · Move Speed +100%
+- **Boon of Recovery** · Recover Vitality grants ten d10s for self-healing. Last Stand mends fresh wounds when downed, up to half your class hit points. Each die and Last Stand recover in 24 hours. · +1 to STR / DEX / CON / INT / WIS / CHA · Injury Healing Factor +300%, Immunity Gain Speed +75%
+- **Boon of Fate** · Once a minute, turn a failed saving throw into a success when it falls short by 10 or less. · +1 to STR / DEX / CON / INT / WIS / CHA
+- **Boon of Combat Prowess** · Every 6 seconds, double a weapon hit and bypass armor. · +1 to STR / DEX / CON / INT / WIS / CHA · [Revisit](Design/FeatReview.md)
+- **Boon of the Night Spirit** · In darkness, halve incoming weapon damage. Evade melee blows and slip past traps. · +1 to STR / DEX / CON / INT / WIS / CHA · Melee Dodge Chance +80%, Pawn Trap Spring Chance -95% · [Revisit](Design/FeatReview.md)
 
 ## Spellcasting
 
@@ -426,7 +470,7 @@ When loading an older save, duplicate training changes to an available proficien
 
 | Rank | Features and effects |
 |---:|---|
-| 1 | **Fighting Style** · choose one<br>Archery · Aiming Delay Factor -10%<br>Dueling · Melee Damage Factor +10%<br>Defense · Incoming Damage Factor -5%<br>**Second Wind** (active). You draw on a reserve of stamina to heal up to 6–25 points of injury damage.<br><br>**Weapon Mastery** · Choose Slow, Topple, Push or Vex in the Martial tray. Any weapon can trigger your chosen effect once every 6 seconds. All classes share this mastery. |
+| 1 | **Fighting Style** · choose one<br>Archery · Aim ranged weapons faster, including firearms.<br>Dueling · Hit harder with any melee weapon.<br>Defense · Take less damage in any outfit.<br>Two-Weapon Fighting · Chain melee attacks faster, even with only one weapon equipped.<br>Great Weapon Fighting · A melee weapon weighing at least 2 kg deals 25% more damage on a direct hit.<br>Thrown Weapon Fighting · Pila and other thrown weapons deal 8 extra damage on a direct hit. Explosions are unaffected.<br>Unarmed Fighting · With empty hands, add 6 damage to each melee hit.<br>Blind Fighting · In darkness or below 50% Sight, deal 25% more melee damage and take 25% less from adjacent attacks.<br>Interception · Use your reaction to block 10 + proficiency damage from an adjacent ally’s weapon hit of 8 or more.<br>Protection · Use your reaction to halve a weapon hit of 8 or more against an adjacent ally.<br>**Second Wind** (active). You draw on a reserve of stamina to heal up to 6–25 points of injury damage.<br><br>**Weapon Mastery** · Choose Slow, Topple, Push or Vex in the Martial tray. Any weapon can trigger your chosen effect once every 6 seconds. All classes share this mastery. |
 | 2 | **Action Surge** (active). Spend one use on an extra melee swing in reach without resetting recovery. Cooldown 6 s.<br>**Tactical Mind** · Learn drills faster and put them to work on the production line. Global Learning Factor +10%, General Labor Speed +10% |
 | 3 | **Choose a subclass** · Champion, Battle Master, Eldritch Knight, Psi Warrior |
 | 4 | [Feat or two ability points](#feats-and-epic-boons) |
@@ -452,7 +496,7 @@ When loading an older save, duplicate training changes to an available proficien
 | Rank | Features and effects |
 |---:|---|
 | 3 | Second Wind heals 5 more damage.<br>**Improved Critical** · Your physical attacks have a 10% chance to deal double damage.<br>**Remarkable Athlete** · Move 6% faster and carry 15% more. After a critical hit, move another 50% faster for 3 seconds. Move Speed +6%, Carrying Capacity +15% |
-| 7 | **Additional Fighting Style** · Shorten the pause after a swing or burst. Melee Cooldown Factor -8%, Ranged Cooldown Factor -8% |
+| 7 | **Fighting Style** · choose one<br>• Archery · Aiming Delay Factor -10%<br>• Dueling · Melee Damage Factor +10%<br>• Defense · Incoming Damage Factor -5%<br>• Two-Weapon Fighting · Melee Cooldown Factor -15%<br>• Great Weapon Fighting · A melee weapon weighing at least 2 kg deals 25% more damage on a direct hit.<br>• Thrown Weapon Fighting · Pila and other thrown weapons deal 8 extra damage on a direct hit. Explosions are unaffected.<br>• Unarmed Fighting · With empty hands, add 6 damage to each melee hit.<br>• Blind Fighting · In darkness or below 50% Sight, deal 25% more melee damage and take 25% less from adjacent attacks.<br>• Interception · Use your reaction to block 10 + proficiency damage from an adjacent ally’s weapon hit of 8 or more.<br>• Protection · Use your reaction to halve a weapon hit of 8 or more against an adjacent ally. |
 | 10 | **Heroic Warrior** · After a critical hit, gain 30% melee and ranged accuracy for 6 seconds. |
 | 15 | **Superior Critical** · Your critical hit chance increases to 15%. |
 | 18 | **Survivor** · While awake and at half health or below, heal up to 5 + your Constitution modifier in fresh injuries every 6 seconds. Minimum 1. |
@@ -558,7 +602,7 @@ When loading an older save, duplicate training changes to an available proficien
 | Rank | Features and effects |
 |---:|---|
 | 1 | **Lay on Hands** (active). Heal yourself or an adjacent ally for up to 5 injury points. Spend 1 point per damage healed, rounded up. Your pool holds 5–100 points.<br><br>**Weapon Mastery** · Choose Slow, Topple, Push or Vex in the Martial tray. Any weapon can trigger your chosen effect once every 6 seconds. All classes share this mastery. |
-| 2 | **Fighting Style** · choose one<br>• Defense · Incoming Damage Factor -5%<br>• Dueling · Melee Damage Factor +10%<br>• Interception · Stagger Duration Factor -20%, Pain Shock Threshold +8%<br>**Paladin's Smite** · Arm Smite for 30 seconds. Your next damaging melee weapon hit on a foe spends one rank 1 slot to deal 18 extra radiant damage. |
+| 2 | **Fighting Style** · choose one<br>• Archery · Aiming Delay Factor -10%<br>• Dueling · Melee Damage Factor +10%<br>• Defense · Incoming Damage Factor -5%<br>• Two-Weapon Fighting · Melee Cooldown Factor -15%<br>• Great Weapon Fighting · A melee weapon weighing at least 2 kg deals 25% more damage on a direct hit.<br>• Thrown Weapon Fighting · Pila and other thrown weapons deal 8 extra damage on a direct hit. Explosions are unaffected.<br>• Unarmed Fighting · With empty hands, add 6 damage to each melee hit.<br>• Blind Fighting · In darkness or below 50% Sight, deal 25% more melee damage and take 25% less from adjacent attacks.<br>• Interception · Use your reaction to block 10 + proficiency damage from an adjacent ally’s weapon hit of 8 or more.<br>• Protection · Use your reaction to halve a weapon hit of 8 or more against an adjacent ally.<br>**Paladin's Smite** · Arm Smite for 30 seconds. Your next damaging melee weapon hit on a foe spends one rank 1 slot to deal 18 extra radiant damage. |
 | 3 | **Choose a subclass** · Oath of Devotion, Oath of Glory, Oath of the Ancients, Oath of Vengeance<br>**Channel Divinity** · Spend a use to invoke your oath. Two uses, rising to three at level 11. Each returns after 6 colony hours. |
 | 4 | [Feat or two ability points](#feats-and-epic-boons) |
 | 5 | **Extra Attack** · cooldowns ÷2<br>**Faithful Steed** · Call a spirit mount for 24 colony hours. Gain 35% movement speed and 50% carrying capacity. The mount travels as an effect on its rider. |
@@ -621,7 +665,7 @@ When loading an older save, duplicate training changes to an available proficien
 | Rank | Features and effects |
 |---:|---|
 | 1 | **Favored Enemy** · Hunter’s Mark deals 4 extra damage once per second for 60 seconds. Transfer it when prey falls. Gain 2 free uses every 24 hours, plus one at ranks 5, 9, 13 and 17. Further casts use a rank 1 slot.<br>**Weapon Mastery** · Choose Slow, Topple, Push or Vex in the Martial tray. Any weapon can trigger your chosen effect once every 6 seconds. All classes share this mastery. |
-| 2 | **Fighting Style** · choose one<br>• Archery · Aiming Delay Factor -10%<br>• Two-Weapon Fighting · Melee Cooldown Factor -10%<br>• Defense · Incoming Damage Factor -5%<br>**Deft Explorer** · Forage more on the road and spring fewer traps. Foraged Nutrition Per Day +25%, Pawn Trap Spring Chance -12% |
+| 2 | **Fighting Style** · choose one<br>• Archery · Aiming Delay Factor -10%<br>• Dueling · Melee Damage Factor +10%<br>• Defense · Incoming Damage Factor -5%<br>• Two-Weapon Fighting · Melee Cooldown Factor -15%<br>• Great Weapon Fighting · A melee weapon weighing at least 2 kg deals 25% more damage on a direct hit.<br>• Thrown Weapon Fighting · Pila and other thrown weapons deal 8 extra damage on a direct hit. Explosions are unaffected.<br>• Unarmed Fighting · With empty hands, add 6 damage to each melee hit.<br>• Blind Fighting · In darkness or below 50% Sight, deal 25% more melee damage and take 25% less from adjacent attacks.<br>• Interception · Use your reaction to block 10 + proficiency damage from an adjacent ally’s weapon hit of 8 or more.<br>• Protection · Use your reaction to halve a weapon hit of 8 or more against an adjacent ally.<br>**Deft Explorer** · Forage more on the road and spring fewer traps. Foraged Nutrition Per Day +25%, Pawn Trap Spring Chance -12% |
 | 3 | **Choose a subclass** · Beast Master, Fey Wanderer, Gloom Stalker, Hunter |
 | 4 | [Feat or two ability points](#feats-and-epic-boons) |
 | 5 | **Extra Attack** · cooldowns ÷2 |

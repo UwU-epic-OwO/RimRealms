@@ -54,6 +54,33 @@ public sealed partial class ClassWindow
         if(tip!="") TooltipHandler.TipRegion(r,tip);
         return enabled && Widgets.ButtonInvisible(r);
     }
+    string featFilter="";
+    string[] SearchFeats(string[] options,Rect r,ref string query,ref Vector2 scroll){
+        Text.Font=GameFont.Small;
+        TextAt(r.x,r.y,56,r.height,"Find",Theme.Muted);
+        var field=new Rect(r.x+46,r.y,r.width-87,r.height);
+        string next=Widgets.TextField(field,query);
+        if(Pick(new Rect(field.xMax+4,r.y,35,r.height),"×",false,"Clear search"))next="";
+        if(next!=query){query=next;scroll=Vector2.zero;}
+        string term=query.Trim();
+        if(term.Length==0)return options;
+        return options.Where(s=>s.Contains(term,StringComparison.OrdinalIgnoreCase) ||
+            FeatDescription(s).Contains(term,StringComparison.OrdinalIgnoreCase)).ToArray();
+    }
+    static string FeatDescription(string name){
+        string desc=Stats(ClassCatalog.Choice(name));
+        if(ClassCatalog.PointsFor(name)==1 && !name.StartsWith("Boon of "))
+            desc=desc.Replace("+1 to a related ability","+1   ·   "+string.Join(" / ",Progression.Related(name)));
+        return desc;
+    }
+    bool FeatFits(string name){
+        if(ClassCatalog.PointsFor(name)!=1)return true;
+        var scores=comp.Read()?.Scores;
+        return scores==null || Build.GrantOptions("Score "+name).Any(s=>{
+            int a=Array.IndexOf(Progression.Abilities,s);
+            return scores[a]<Build.AllocationCap(a);
+        });
+    }
     void Header(Rect rect)
     {
         float right=rect.width-403;
@@ -88,7 +115,7 @@ public sealed partial class ClassWindow
             Missing>0 ? $"{Missing} choice{(Missing==1?"":"s")} remaining" : !comp.Earned?"Earn XP from work and combat":"Only this level is permanent";
         TextAt(start,y,w-start-293,40,status,Theme.Muted,Right);
         if(hasClass && !comp.Capped && step!=Step.Class && step!=Step.Future &&
-            Pick(new Rect(w-285,y,208,40),comp.Earned?$"Take {path} {Rank}":$"{Build.Cost-Build.XP} XP needed",Ready,"",Ready) && Confirm()) Close();
+            Pick(new Rect(w-285,y,208,40),comp.Earned?(entered==0 || HasFeatStep && feat!=ClassCatalog.Improvement || Build.HasPending?"Continue   ›":$"Take {path} {Rank}"):$"{Build.Cost-Build.XP} XP needed",Ready,"",Ready) && ReviewChoices()) Close();
     }
     void DrawBuild(float w,float h)
     {
@@ -124,8 +151,8 @@ public sealed partial class ClassWindow
         TextAt(12,y+7,w-18,34,title,Gold,TextAnchor.MiddleLeft,true);
         string subtitle=selecting ? (step==Step.Future?"Forecast only. No XP is spent.":entered==0?"Pick your first rank.":"Choose the class to advance.") :
             step==Step.Review ? (comp.Capped?"No more ranks available.":"Granted automatically with this level.") :
-            step==Step.Training?"Choose a new proficiency.":step==Step.Feature && Decision.Expertise?"Double one trained proficiency." :
-            step==Step.Feature && Decision.Subclass=="Battle Master"?"First maneuver · learn two more in Martial.":"Choose one permanent bonus.";
+            step==Step.Feat?"Choose one. Filter by name, effect or score.":step==Step.Training?"Choose a new proficiency.":step==Step.Feature && Decision.Expertise?"Double one trained proficiency." :
+            step==Step.Feature && Decision.Subclass=="Battle Master"?"First maneuver · learn two more in Martial.":"Choose one benefit.";
         TextAt(13,y+41,w-18,25,subtitle,Theme.Muted);
         y+=73;
         if(step==Step.Training)
@@ -138,7 +165,12 @@ public sealed partial class ClassWindow
         }
         float foot=selecting ? (hasClass||step==Step.Future ? 49:0) : comp.Capped?0:NeedsSubclass&&Decision!=null&&Build.NeedsTraining(path)?136:103;
         float height=Math.Max(65,h-y-foot);
-        string[] options=step==Step.Feat?Build.FeatOptions(path):step==Step.Feature?Decision.Options:step==Step.Subclass?ClassCatalog.Options(path):step==Step.Style ? Progression.Styles : step==Step.Training ? Build.AvailableTrainings(path) : Array.Empty<string>();
+        string[] options=step==Step.Feat?Build.FeatOptions(path):step==Step.Feature?Decision.Options:step==Step.Subclass?ClassCatalog.Options(path):step==Step.Style ? Build.AvailableStyles : step==Step.Training ? Build.AvailableTrainings(path) : Array.Empty<string>();
+        if(step==Step.Feat){
+            options=SearchFeats(options,new Rect(12,y,w-24,30),ref featFilter,ref listScroll);
+            height-=38;y+=38;
+            if(options.Length==0)TextAt(13,y+8,w-26,36,"No matching feats",Theme.Muted);
+        }
         int count=selecting?RowNames.Length+(step==Step.Future?1:0) : step==Step.Review ? (comp.Capped?Build.Classes.Count():catalog[(int)path].cells[Rank].Count) : options.Length;
         var rows=new Rect[count];
         float Layout(bool draw)
@@ -154,7 +186,8 @@ public sealed partial class ClassWindow
                 else if(step==Step.Feat){
                     var opt=ClassCatalog.Choice(options[j]);
                     int icon=FeatureArt.FeatIcon(opt.Name);
-                    if(Item(ref r,icon,opt.Name,Stats(opt),feat==opt.Name,true)){PickFeat(opt.Name);break;}
+                    bool fits=FeatFits(opt.Name);
+                    if(Item(ref r,icon,opt.Name,FeatDescription(opt.Name)+(fits?"":"\nEligible scores are capped."),feat==opt.Name,fits)){PickFeat(opt.Name);break;}
                 }
                 else if(step==Step.Feature && Decision.Expertise){
                     string name=options[j];
@@ -178,7 +211,7 @@ public sealed partial class ClassWindow
                 {
                     var g=step==Step.Style?Gift.Style:Gift.Training;
                     string value=options[j];
-                    string description=Describe(value,step==Step.Training?Progression.Tier(Next):1);
+                    string description=step==Step.Style?Stats(ClassCatalog.Choice(value)):Describe(value,Progression.Tier(Next));
                     if(Item(ref r,-1,value,description,Selection(Next,g)==value,true))
                     {
                         Choose(g,value);Inspect(Next,g);
@@ -219,7 +252,7 @@ public sealed partial class ClassWindow
         if(HasFeatStep) Edit(Step.Feat,Rank==19?"Boon":"Feat",feat);
         if(!HasFeatStep && Decision==null && !NeedsSubclass && !StyleNeeded && !Build.NeedsTraining(path))
             Paragraph(new Rect(12,line,w-22,76),"No choices required. Confirm when you’re ready or change class above.",Theme.Muted);
-        else if(line<y+60) TextAt(12,line,w-20,42,"Selections are permanent after confirmation.",Theme.Muted);
+        else if(line<y+60) TextAt(12,line,w-20,42,"Retrain choices in Class features.",Theme.Muted);
     }
     Step LastDecision()=>NeedsSubclass&&specialty==""?Step.Subclass:Decision!=null&&pick==""?Step.Feature:StyleNeeded && style=="" ? Step.Style : Build.NeedsTraining(path)?Step.Training:HasFeatStep?Step.Feat:Decision!=null?Step.Feature:NeedsSubclass?Step.Subclass:StyleNeeded?Step.Style:Step.Review;
     internal static string Body(string title,string text)

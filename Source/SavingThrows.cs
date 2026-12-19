@@ -52,21 +52,11 @@ public sealed partial class OriginComp
     int Proficiency=>build?.Level>0?1+Progression.Tier(build.Level):0;
     internal bool SaveTrained(Ability a){
         if(!Active || LostTraining)return false;
-        if(Build.Rank(Monk)>=14 || Build.Rank(Rogue)>=15 && a is WIS or CHA)return true;
-        return Build.ClassAt(1) switch{
-            PathClass.Fighter or Barbarian=>a is STR or CON,
-            Monk or Ranger=>a is STR or DEX,
-            Rogue=>a is DEX or INT,
-            Bard=>a is DEX or CHA,
-            PathClass.Sorcerer=>a is CON or CHA,
-            Druid or PathClass.Wizard=>a is INT or WIS,
-            Cleric or Paladin or Warlock=>a is WIS or CHA,
-            _=>false
-        };
+        return Build.TrainedSave((int)a);
     }
     int SaveMod(Ability a)=>Effects.Mod(Read()?.Scores[(int)a]??10);
-    int FeatSaveBonus=>!Active || LostTraining?0:(Build.HasFeat("Resilient")?2:0)+(Build.HasFeat("Boon of Fate")?5:0);
-    internal int SaveBonus(Ability a)=>SaveMod(a)+FeatSaveBonus+PaladinSaveBonus+(SaveTrained(a)?Proficiency:0);
+
+    internal int SaveBonus(Ability a)=>SaveMod(a)+PaladinSaveBonus+(SaveTrained(a)?Proficiency:0);
     internal static int Interval(int con,int wis)=>Math.Max(180,360-15*(Math.Max(0,con)+Math.Max(0,wis)));
     internal int RetryTicks=>Interval(SaveMod(CON),SaveMod(WIS));
     static Ability? SaveAbility(string id)=>id switch{
@@ -99,7 +89,7 @@ public sealed partial class OriginComp
         if(Active && CanAutomate && !rerolled)AutoBeforeSave(dc,ability);
         var roll=new SaveRoll{
             tick=PowerTick,actorId=actorId,actor=actor,targetId=Caster.thingIDNumber,target=Caster.LabelShort,
-            ability=ability,die=Rand.RangeInclusive(1,20),modifier=SaveMod(ability)+FeatSaveBonus+PaladinSaveBonus+InstinctSave(ability),
+            ability=ability,die=Rand.RangeInclusive(1,20),modifier=SaveMod(ability)+PaladinSaveBonus+InstinctSave(ability),
             proficiency=SaveTrained(ability)?Proficiency:0,dc=dc,effect=effect,retry=retry
         };
         bool stagger=staggerSaveUntil>PowerTick;
@@ -125,6 +115,7 @@ public sealed partial class OriginComp
             roll.effect+=$" · Trance ({roll.die} → 10)";
             roll.die=10;
         }
+        if(!roll.Passed && !rerolled)FeatRescue(roll);
         if(!roll.Passed && !rerolled)ArcaneRescue(roll);
         if(RimDndMod.Settings.showSaveHistory)SaveHistory.Current?.Record(roll);
         if(!roll.Passed && !rerolled && Active && !LostTraining && !AutoPaused){

@@ -9,6 +9,7 @@ public sealed partial class OriginComp
 {
     internal void ProbeFeatTriggers(Action<bool,string> check){
         var state=(build,hewReady,deadeyeReady,skirmishReady,skirmishUntil,hewTick,hewVictim);
+        var extra=(featTimes,featDisabled,pausedAutomation,spells,seenIllusions,nextTruesight,form);
         var flags=(hewEnabled,deadeyeEnabled,skirmishEnabled);
         try{
             build=new Progression{XP=355000};
@@ -46,7 +47,52 @@ public sealed partial class OriginComp
             shot=Shot();
             ResolveFeatStrike(target,ref shot,false,400);
             check(shot.Amount==20 && !shot.IgnoreArmor,"One empowered round per burst");
+            featTimes=null;featDisabled=null;pausedAutomation=false;
+            void Train(string feat,string boon){
+                build=new Progression{XP=355000};
+                for(int n=1;n<=19;n++)
+                    if(!build.Take(path,n==1?"Scholarship":"","",n==3?"Evocation":"",null,
+                        n==4?feat:n==19?boon:""))throw new Exception("Feat validation "+feat+" / "+boon);
+            }
+            Train("Piercer","Boon of Combat Prowess");
+            shot=Shot();
+            ExtraFeatHit(Caster,ref shot,false);
+            check(shot.IgnoreArmor && shot.Amount==50,"Piercer and Combat Prowess on a qualifying hit");
+            shot=Shot();
+            ExtraFeatHit(Caster,ref shot,false);
+            check(!shot.IgnoreArmor && shot.Amount==20,"Piercer and Combat Prowess respect cooldowns");
+            Train("Elemental Adept","Boon of Fate");
+            float factor=.5f;
+            FeatTyped(ref shot,DamageFamily.Fire,ref factor);
+            check(factor==1,"Elemental Adept overcomes resistance");
+            factor=0;
+            FeatTyped(ref shot,DamageFamily.Fire,ref factor);
+            check(factor==0,"Elemental Adept preserves immunity");
+            var roll=new SaveRoll{die=7,dc=18};
+            FeatRescue(roll);
+            check(!roll.Passed && CanTriggerFeat("Boon of Fate"),"Fate ignores impossible saves");
+            roll.dc=17;
+            FeatRescue(roll);
+            check(roll.Passed && FeatDue("Boon of Fate")==PowerTick+3600,"Fate saves a close failure once per minute");
+            Train("Ritual Caster","Boon of Spell Recall");
+            spells=new SpellState();
+            spells.Spend(1,PowerTick+SlotDay);
+            spells.Spend(4,PowerTick+SlotDay);
+            spells.Spend(5,PowerTick+SlotDay);
+            UseFeat("Boon of Spell Recall");
+            check(spells.Used(4)==0 && spells.Used(5)==1 && spells.Used(1)==1,"Spell Recall respects its rank cap");
+            UseFeat("Ritual Caster");
+            check(spells.Used(1)==0 && FeatDue("Ritual Caster")==PowerTick+SlotDay,"Ritual Caster has its own daily cooldown");
+            Train("Skulker","Boon of Truesight");
+            var watch=ExtraFeatCommands().Single(a=>a.Id=="truesightWatch");
+            watch.Use();
+            check(!FeatOn("Boon of Truesight") && ExtraFeatCommands().Count()==2,"Truesight watch toggles independently of manual scans");
+            watch.Use();
+            form=new BodyForm{id="Hare",source="wild",race=ThingDef.Named("Hare")};
+            RevealHidden(false);
+            check(seenIllusions.Contains(Caster.thingIDNumber),"Truesight reveals a transformed pawn without ending the form");
         }finally{
+            (featTimes,featDisabled,pausedAutomation,spells,seenIllusions,nextTruesight,form)=extra;
             (build,hewReady,deadeyeReady,skirmishReady,skirmishUntil,hewTick,hewVictim)=state;
             (hewEnabled,deadeyeEnabled,skirmishEnabled)=flags;
             Invalidate();

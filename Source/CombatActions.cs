@@ -58,6 +58,7 @@ public sealed partial class OriginComp
         foreach(var a in ReviewActions())yield return a;
         foreach(var a in DivineReviewActions())yield return a;
         foreach(var a in ArcaneReviewActions())yield return a;
+        foreach(var a in StyleActions())yield return a;
         foreach(var a in FeatActions())yield return a;
         foreach(var a in PathActions())yield return a;
         foreach(var a in BarbarianActions())yield return a;
@@ -84,6 +85,7 @@ public sealed partial class OriginComp
         ExposeDivineReview();
         ExposeArcaneReview();
         ExposeRecoveryFeats();
+        ExposeStyles();
         ExposeFeatTriggers();
         ExposeBarbarian();
         Scribe_Values.Look(ref pausedAutomation,"rdAutoPaused");

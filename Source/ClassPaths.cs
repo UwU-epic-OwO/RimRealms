@@ -133,6 +133,10 @@ public sealed partial class ClassWindow
                 Add(BranchIcon(c,sub),sub==""?"Subclass":sub,sub==""?"Choose one of four subclasses at rank 3.":$"{c} specialization. "+variant);
             }
             if(c==PathClass.Fighter && n==1)Choice(Gift.Style);
+            if(i==1 && earned){
+                if(Build.Origin!="")Add(FeatureArt.FeatIcon(Build.Origin),"Origin  ·  "+Build.Origin,Stats(ClassCatalog.Choice(Build.Origin)));
+                else Add(FeatureArt.Feat,"Origin feat","Choose your free origin feat in Class features.");
+            }
             int grant=c==order[1]?1:3;
             if(n==grant)
             {

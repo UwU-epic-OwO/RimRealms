@@ -105,10 +105,56 @@ internal sealed partial class DivineArt
             44 or 46 or 48 or 53 or 5 or 8 or 21 or 24 or 29 or 31 or -13=>Teal,
             47 or 49 or 55 or 6 or 11 or 17 or 25 or 27 or -1 or -7 or -15 or -16=>Violet,
             -3 or -2 or 7 or 35=>0x3565a2,
+            >=238 and <=243=>Violet,
+            >=200 and <=237=> (id%4) switch {0=>Violet,1=>Teal,2=>Ruby,_=>0x3565a2},
             _=>Bronze
         });
         switch(id)
         {
+            case 200: Tome();Star(32,16,15);Star(13,9,6,Sky);Star(50,11,6,Sky);break;
+            case 201: Shape(Gold,16,46,16,15,51,6,51,39,46,39,46,19,21,25,21,46);Ring(13,47,9,9,Mint);Ring(43,40,9,9,Mint);Star(30,36,6);break;
+            case 202: Fire(33,30,25);Blade(1);Star(37,32,8);break;
+            case 203: Ring(47,30,12,5,Gold);Shape(Bronze,9,18,45,18,41,53,13,53);Shape(Gold,15,22,25,22,26,50,18,50);Ring(16,17,8,8,Light);Ring(28,14,9,9,Light);Ring(40,17,7,7,Light);break;
+            case 204: Shape(Gold,7,10,32,16,57,10,51,43,32,58,13,43);Shape(Ink,11,19,27,26,21,31,14,29);Shape(Ink,53,19,37,26,43,31,50,29);Shape(Ruby,17,36,32,41,47,36,32,49);break;
+            case 205: Wings();Shape(Gold,16,5,55,32,16,59,30,32);Shape(Light,5,22,31,32,5,42,14,32);break;
+            case 206: Fire(32,43,16);Ring(32,25,20,4,Gold);Shape(Teal,5,23,59,23,49,43,15,43);Shape(Light,4,21,60,21,60,26,4,26);Star(32,34,8);break;
+            case 207: Ring(32,29,20,3,Sky);Shape(Gold,4,34,10,20,32,13,54,20,60,34,32,21);Shape(Light,32,3,42,19,35,16,35,59,29,59,29,16,22,19);break;
+            case 208: Shape(Bronze,10,52,42,16,49,23,17,59);Shape(Sky,12,19,27,4,60,30,46,46);Shape(Light,12,19,27,4,36,11,20,26);Star(47,48,12);break;
+            case 209: Shield(Teal);Blade(-1);Star(12,28,9);break;
+            case 210: Blade(-1);Blade(1);Ring(32,32,7,4,Ruby);break;
+            case 211: Ring(32,32,22,3,Sky);Fire(32,30,19);Star(10,35,8,Mint);Star(54,35,8,Sky);Star(32,10,8);break;
+            case 212: Wings();Quill();Star(16,17,10);Star(47,42,7,Mint);break;
+            case 213: Shield(Ruby);Shape(Gold,32,12,42,30,35,27,35,50,29,50,29,27,22,30);Star(32,34,7);break;
+            case 214: Ring(22,26,15,7,Gold);Ring(42,39,15,7,Mint);Shape(Light,16,44,43,17,48,22,21,49);break;
+            case 215: Shield(Bronze);Shape(Gold,14,23,32,34,50,23,45,35,32,45,19,35);break;
+            case 216: Shield(Sky);Ring(32,29,13,12,Bronze);Star(32,29,14);break;
+            case 217: Crown();Star(11,11,8);Star(53,11,8);Star(32,52,10);break;
+            case 218: Shield(Teal);Quill();break;
+            case 219: Eye(Violet);Blade(1);Star(31,34,9);break;
+            case 220: Tome();Blade(1);break;
+            case 221: Shield(Teal);Ring(32,29,11,4,Gold);Ring(32,29,5,5,Mint);break;
+            case 222: Shield(Violet);Shape(Light,15,20,49,20,45,27,19,27);Shape(Gold,19,32,45,32,40,39,24,39);break;
+            case 223: Shape(Gold,9,52,12,28,27,16,28,4,36,12,47,7,45,20,57,37,49,45,33,35,29,56);Shape(Bronze,7,53,10,20,26,15,21,32);Ring(39,23,3,3,Ink);Shape(Teal,29,27,52,34,54,38,28,32);break;
+            case 224: Ring(32,31,23,4,Ruby);Ring(32,31,12,3,Gold);Shape(Light,4,56,39,21,36,12,60,4,52,28,44,25,9,61);break;
+            case 225: Shape(Mint,22,5,42,5,39,23,53,38,49,54,15,54,11,38,25,23);Shape(Teal,15,38,48,35,44,49,19,49);Ring(31,40,6,6,Light);Shape(Bronze,20,8,44,8,44,15,20,15);break;
+            case 226: Shape(Gold,5,54,43,16,49,22,11,60);Shape(Sky,20,11,41,16,55,3,60,8,48,22,55,45,37,34);Shape(Light,20,11,42,16,31,24);break;
+            case 227: Ring(32,32,24,3,Gold);Ring(32,32,17,2,Mint);Star(32,32,15,Violet);Star(32,8,7);Star(12,44,7);Star(52,44,7);break;
+            case 228: Shield(Ruby);Eye(Gold);break;
+            case 229: Ring(30,29,23,23,Sky);Ring(39,22,19,19,Ink);Star(43,17,10,Violet);Star(33,32,7);break;
+            case 230: Shield(Teal);Ring(32,29,16,4,Gold);Star(32,29,12);break;
+            case 231: Quill();Ring(41,43,13,12,Bronze);Star(41,43,12);break;
+            case 232: Shape(Violet,4,53,14,15,32,4,50,15,60,53,32,60);Shape(Ink,10,45,32,16,54,45,32,56);Shape(Mint,15,32,28,37,25,41);Shape(Mint,49,32,36,37,39,41);break;
+            case 233: Shape(Light,5,52,25,26,60,8,40,33);Shape(Ruby,16,60,38,37,60,24,42,49);Star(10,49,9);break;
+            case 234: Ring(32,32,20,4,Sky);Cross(32,32,26,Gold);Ring(32,32,11,11,Violet);Star(32,32,10);break;
+            case 235: PaintSpell(52);Ring(45,14,10,8,Violet);Star(45,14,9);break;
+            case 236: Ring(32,32,25,2,Mint);Eye(Sky);Star(32,10,7);Star(32,54,7);break;
+            case 237: Blade(1);Blade(-1);Shape(Gold,7,37,24,46,32,35,40,46,57,37,48,56,16,56);break;
+            case 238: Wings();Ring(32,31,20,6,Violet);Ring(32,31,12,3,Mint);Star(32,31,8);break;
+            case 239: Wings();Shield(Teal);Fire(32,29,12);break;
+            case 240: Wings();Blade(1);Star(44,20,12);break;
+            case 241: Wings();Tome();Star(32,16,12);break;
+            case 242: Wings();Ring(32,30,18,5,Sky);Shape(Light,33,5,55,13,38,28);Star(32,32,10);break;
+            case 243: Wings();Eye(Mint);Star(32,32,12);Star(32,7,6);Star(32,57,6);break;
             case 0: Shield(Teal); Blade(1); break;
             case 1:
                 Wings();

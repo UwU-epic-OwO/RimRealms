@@ -12,7 +12,7 @@ function Get-GuideHelper($file,$start,$end) {
     if ($first -lt 0 -or $last -le $first) { throw "Cannot locate $start in $file" }
     $code.Substring($first,$last-$first).Replace('internal static','public static')
 }
-$catalog = foreach ($file in 'Experience','ClassCatalog','MagicClasses','Martial','ClassDecisions') {
+$catalog = foreach ($file in 'Experience','ChoiceGrants','ClassCatalog','MagicClasses','Martial','ClassDecisions') {
     (Read-GuideSource $file).Split('namespace RimDND;',[StringSplitOptions]::None)[1]
 }
 $domain = @"
@@ -71,7 +71,7 @@ Write-GuideLine
 Write-GuideLine 'A **rank** counts levels in one class. Fighter 5 / Wizard 3 is character level 8. Read both class tables to those ranks and add the chosen subclass rows. Choose a subclass at rank 3. For each **choose one** entry, only the selected option applies.'
 Write-GuideLine
 Write-GuideLine '- **Active** powers use colony commands. Ranges show values at unlock and at class rank 20. Reactions trigger automatically.'
-Write-GuideLine '- **Feats** are permanent choices. You can take each feat once. Choose an epic boon at class rank 19.'
+Write-GuideLine '- **Feats** can be retrained in Class features while undrafted after 60 seconds outside combat. You can take each feat once. Choose an epic boon at class rank 19.'
 Write-GuideLine '- The spellbook lists the spells your classes and subclasses can learn. An unlocked class feature may still need a prepared spell, an eligible target or a charge.'
 Write-GuideLine '- Class bonuses multiply the named RimWorld stats. A −10% cooldown shortens the delay. Two separate +10% bonuses give ×1.21. Normal stat limits still apply.'
 Write-GuideLine '- Extra Attack divides both melee and ranged cooldowns. Only the highest divisor applies. Outside Neutral mode the normal allocation limit is 20. At class level 20, Barbarians can allocate up to 24 in STR and CON, Monks in DEX and WIS. Their class bonus can bring a score to 25.'
@@ -94,7 +94,7 @@ Write-GuideLine '| Wild Shape | 2, then 3 at Druid 6 and 4 at 17 | 6 hours |'
 Write-GuideLine '| Channel Divinity | 2, then 3 at Cleric 6 and 4 at 18. Shared with Guided Strike. | 6 hours |'
 Write-GuideLine '| Paladin Channel Divinity | 2, then 3 at Paladin 11. Separate from Cleric. | 6 hours |'
 Write-GuideLine '| Nature''s Veil and Wholeness of Body | WIS modifier each, minimum 1 | 24 hours |'
-Write-GuideLine '| Hit Dice | One per level, shared by Battle Medic and Speedy Recovery | 24 hours |'
+Write-GuideLine '| Battle Medic | One carried medicine allowed by the patient | 6 seconds |'
 Write-GuideLine '| Boon of Recovery | Ten recovery dice and one Last Stand | 24 hours |'
 Write-GuideLine '| Restore Balance | Proficiency bonus | 24 hours |'
 Write-GuideLine '| Tides of Chaos and Beguiling Defenses | One each | 24 hours |'
@@ -102,11 +102,16 @@ Write-GuideLine '| War Priest | WIS modifier, minimum 1 | 6 hours |'
 Write-GuideLine
 Write-GuideLine '## Feats and epic boons'
 Write-GuideLine
-Write-GuideLine 'Each ability improvement lets you take two points or choose one feat. Spend points beside the six scores in Attributes. An epic boon replaces the usual improvement at class rank 19. Previously earned ranks keep their existing choices. Claim an unfilled rank 19 at the top of Class features.'
+Write-GuideLine 'Choose one free origin feat at your first character level. An improvement gives two free points or one feat. Select any restricted increase within its feat. Spend points beside the six scores in Attributes. An epic boon replaces the usual improvement at class rank 19. Previously earned ranks keep their existing choices. Claim an unfilled rank 19 at the top of Class features.'
 Write-GuideLine
 foreach($name in @([RimDND.ClassCatalog]::Feats)+@([RimDND.ClassCatalog]::Boons)){
     $item=[RimDND.ClassCatalog]::Choice($name)
     $details = @($item.Description.Split([char]10)) + @(Format-GuideStats $item)
+    if([RimDND.ClassCatalog]::PointsFor($name) -eq 1){
+        $details[1] = "+1 to " + ([RimDND.Progression]::Related($name) -join " / ")
+    }
+    if([RimDND.ClassCatalog]::Origins -contains $name){$details += "Origin option"}
+    if([RimDND.ClassCatalog]::Revisit($name)){$details += "[Revisit](Design/FeatReview.md)"}
     Write-GuideLine ("- **$name** · " + (($details | Where-Object { $_ }) -join ' · '))
 }
 Write-GuideLine
@@ -223,7 +228,7 @@ foreach ($path in $paths) {
                 if ($path -eq 'Fighter') {
                     if ($rank -eq 1) {
                         $row.Add('**Fighting Style** · choose one')
-                        foreach ($style in [RimDND.Progression]::Styles) { $row.Add("$style · $(Format-GuideLabel ([RimDND.Progression]::Describe($style)))") }
+                        foreach ($style in [RimDND.Progression]::Styles) { $row.Add("$style · $([RimDND.ClassCatalog]::Choice($style).Description)") }
                     }
                     if ($rank -eq 2) { $row.Add('**Action Surge** (active). Spend one use on an extra melee swing in reach without resetting recovery. Cooldown 6 s.') }
                     if ($rank -eq 11) { $row.Add('**Extra Attack** · cooldowns ÷3') }

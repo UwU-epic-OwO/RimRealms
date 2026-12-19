@@ -28,10 +28,17 @@ public static partial class ClassCatalog
         Option("Ram", "While raging, your melee hits stun foes for 2 seconds on a failed Strength save. Once every 6 seconds.");
         Decision(Barbarian, 14, "Wild Heart", "Power of the Wilds", "Power of the Wilds", "Lion", "Falcon", "Ram");
 
-        Option("Archery", "Aim ranged weapons faster.", "AimingDelayFactor", -10);
-        Option("Two-Weapon Fighting", "Follow up melee strikes faster with any weapon.", "MeleeCooldownFactor", -10);
+        Option("Archery", "Aim ranged weapons faster, including firearms.", "AimingDelayFactor", -10);
+        Option("Two-Weapon Fighting", "Chain melee attacks faster, even with only one weapon equipped.", "MeleeCooldownFactor", -15);
         Option("Defense", "Take less damage in any outfit.", "IncomingDamageFactor", -5);
-        Decision(Ranger, 2, "", "", "Fighting Style", "Archery", "Two-Weapon Fighting", "Defense");
+        Option("Great Weapon Fighting", "A melee weapon weighing at least 2 kg deals 25% more damage on a direct hit.");
+        Option("Thrown Weapon Fighting", "Pila and other thrown weapons deal 8 extra damage on a direct hit. Explosions are unaffected.");
+        Option("Unarmed Fighting", "With empty hands, add 6 damage to each melee hit.");
+        Option("Blind Fighting", "In darkness or below 50% Sight, deal 25% more melee damage and take 25% less from adjacent attacks.");
+        Option("Interception", "Use your reaction to block 10 + proficiency damage from an adjacent ally’s weapon hit of 8 or more.");
+        Option("Protection", "Use your reaction to halve a weapon hit of 8 or more against an adjacent ally.");
+        Decision(Ranger, 2, "", "", "Fighting Style", Progression.Styles);
+        Decision(Fighter, 7, "Champion", "", "Fighting Style", Progression.Styles);
 
         Option("Colossus Slayer", "Hit harder and shorten the pause between bursts.", "MeleeDamageFactor", 10, "RangedCooldownFactor", -6);
         Option("Horde Breaker", "Recover faster between swings and aim sooner.", "MeleeCooldownFactor", -10, "AimingDelayFactor", -10);
@@ -44,8 +51,7 @@ public static partial class ClassCatalog
         Expertise(Ranger, 9);
 
         Option("Dueling", "Hit harder with any melee weapon.", "MeleeDamageFactor", 10);
-        Option("Interception", "Resist stagger and tolerate more pain.", "StaggerDurationFactor", -20, "PainShockThreshold", 8);
-        Decision(Paladin, 2, "", "", "Fighting Style", "Defense", "Dueling", "Interception");
+        Decision(Paladin, 2, "", "", "Fighting Style", Progression.Styles);
 
         Option("Thaumaturge", "Improve treatment quality and social influence.", "MedicalTendQuality", 12, "SocialImpact", 10);
         Option("Protector", "Resist damage and deliver heavier melee blows.", "IncomingDamageFactor", -6, "MeleeDamageFactor", 10);

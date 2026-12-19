@@ -69,7 +69,7 @@ public sealed partial class ClassWindow : Window
         featPicks[(int)path]=value;
         RefreshRows();
         inspection=Next;
-        selectedGift=Math.Max(0,catalog[(int)path].cells[Rank].FindIndex(t=>t.icon is >=40 and <=62 or FeatureArt.Feat or FeatureArt.Boon or FeatureArt.ASI));
+        selectedGift=Math.Max(0,catalog[(int)path].cells[Rank].FindIndex(t=>t.icon is >=200 and <=243 or >=40 and <=62 or FeatureArt.Feat or FeatureArt.Boon or FeatureArt.ASI));
     }
     internal void PickFeature(string value)
     {
@@ -108,7 +108,7 @@ public sealed partial class ClassWindow : Window
             Forecast();
         }
     }
-    void SetStep(Step value){ step=value; listScroll=Vector2.zero; }
+    void SetStep(Step value){ if(step!=value)featFilter="";step=value; listScroll=Vector2.zero; }
     internal void Select(PathClass proposed)
     {
         if(!Build.CanTake(proposed)) return;
@@ -178,7 +178,7 @@ public sealed partial class ClassWindow : Window
         inspection=level;selectedGift=index;
         if(level!=Next || !hasClass || comp.Capped) return;
         int icon=catalog[(int)order[level]].cells[rank[level]][index].icon;
-        if(HasFeatStep && icon is FeatureArt.ASI or >=40 and <=62 or FeatureArt.Feat or FeatureArt.Boon)SetStep(Step.Feat);
+        if(HasFeatStep && icon is FeatureArt.ASI or >=200 and <=243 or >=40 and <=62 or FeatureArt.Feat or FeatureArt.Boon)SetStep(Step.Feat);
         if(Decision!=null && icon==29)SetStep(Step.Feature);
         if(index==0 && NeedsSubclass)SetStep(Step.Subclass);
         if(icon==FeatureArt.Style && StyleNeeded) SetStep(Step.Style);
@@ -187,7 +187,7 @@ public sealed partial class ClassWindow : Window
     internal void Choose(Gift gift,string value)
     {
         if(!hasClass) return;
-        if(gift==Gift.Style && StyleNeeded && Progression.Styles.Contains(value)){
+        if(gift==Gift.Style && StyleNeeded && Build.AvailableStyles.Contains(value)){
             selections[0]=value;
             if(Build.NeedsTraining(path) && training=="") SetStep(Step.Training);
         }
@@ -217,7 +217,7 @@ public sealed partial class ClassWindow : Window
         string s=Selection(i,g);
         if(s=="")return g==Gift.Training && PickingTraining?"Choose one permanent proficiency.":cards[(int)g].text;
         if(g==Gift.Training)return s+"\n"+Describe(s,Progression.Tier(i)*(Build.IsExpert(s)?2:1))+(PickingTraining?"":"\n"+Scaling);
-        return s+"\n"+Describe(s);
+        return s+"\n"+Stats(ClassCatalog.Choice(s));
     }
     static void TextAt(float x,float y,float w,float h,string s,Color color,TextAnchor anchor=TextAnchor.MiddleLeft,bool big=false)
     {
@@ -237,6 +237,7 @@ public sealed partial class ClassWindow : Window
             Theme.Paint(rect.size);
             float w=rect.width-68;
             Header(rect);
+            if(choiceDraft!=null){DrawGrants(rect);return;}
             var box=new Rect(34,109,w,rect.height-189);
             Widgets.BeginGroup(box);
             try

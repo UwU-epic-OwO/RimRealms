@@ -107,6 +107,7 @@ internal sealed partial class CharacterSheet
                     case SheetPage.Saves: DrawSaves(area);break;
                     case SheetPage.Book: (spells??=new Spellbook(comp)).Draw(area);break;
                     case SheetPage.Features:case SheetPage.Training:
+                        if(overview!=null && overview.source!=comp.Build){overview=null;draft=null;}
                         (overview??=new ClassOverview(comp)).Draw(area,page==SheetPage.Training);break;
                     case SheetPage.Scores when CanSpend:
                         var body=new Rect(area.x,area.y,area.width,area.height-48);

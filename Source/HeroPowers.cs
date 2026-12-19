@@ -155,6 +155,7 @@ public sealed partial class OriginComp
         if(!melee && dinfo.Weapon?.IsRangedWeapon!=true)return;
         source.MarkHit(Caster,ref dinfo);
         source.OpeningStrike(Caster,ref dinfo,melee);
+        source.StyleStrike(Caster,ref dinfo,melee);
         source.FeatStrike(Caster,ref dinfo,melee);
         source.ValorStrike(ref dinfo);
         source.StrikeEffects(Caster,ref dinfo,melee);

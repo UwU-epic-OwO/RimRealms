@@ -145,6 +145,8 @@ public sealed partial class OriginComp
         if(LostTraining || build==null || build.Level==0)return result;
         bool Has(C c,int rank,string sub)=>build.Rank(c)>=rank && build.Subclass(c)==sub;
         const D physical=D.Bludgeoning|D.Piercing|D.Slashing;
+        if(build.HasFeat("Boon of Energy Resistance"))result.Grant(D.Fire|D.Cold|D.Lightning|D.Thunder|D.Acid,"Boon of Energy Resistance");
+        if(build.HasFeat("Heavy Armor Master") && HeavyFeatArmor)result.Grant(physical,"Heavy Armor Master");
         if(Running(C.Barbarian)){
             string duration=lines==null?null:Remaining(heroUntil[C.Barbarian]);
             result.Grant(physical,"Rage",false,duration);
@@ -188,6 +190,8 @@ public sealed partial class OriginComp
         if((type & (D.Bludgeoning|D.Piercing|D.Slashing))!=0 && (type & D.Spell)==0)
             PackImpact(ref hit);
         float factor=Protection().Factor(type);
+        if(factor>0 && hit.Instigator is Pawn attacker && attacker.GetComp<OriginComp>() is OriginComp source)
+            source.FeatTyped(ref hit,type,ref factor);
         if(factor<1f)hit.SetAmount(hit.Amount*factor);
         if(factor==0f)absorbed=true;
     }

@@ -22,7 +22,7 @@ All twelve base classes and their 48 paths have progression entries. A level can
 | [Sorcerer](AuditArcane.md#sorcerer) | 54–58 | Failed-save reactions, ancestry and surge risk |
 | [Warlock](AuditArcane.md#warlock) | 59–63 | Invocation choices, Archfey mitigation and companion checks |
 | [Wizard](AuditArcane.md#wizard) | 64–68 | Stored dice, school interactions and tangible illusions |
-| [Feats and styles](#feats-and-styles) | 69–79 | Starting feats, Hit Dice, expertise, styles and boons |
+| [Feats and styles](#feats-and-styles) | 69–79 | Starting feats, medical care, expertise, styles and boons |
 
 **Suggested order.** Build common psionic dice for Psi Warrior and Soulknife first. Then add companion ownership for Beast Master. Shared fear, charm, concealment and movement rules will unblock several other paths. Keep the [original conversion plan](ClassActions.md) for the long-term concepts. Wizard received review only. Barbarian retains its earlier path implementation and now shares a non-stacking defense calculation with Monk.
 
@@ -42,28 +42,8 @@ Clothing, helmets and shield belts remain valid. Torso armor disables Unarmored 
 
 ## Feats and styles
 
-The current [catalog](../Source/ClassCatalog.cs) has 16 named ordinary feats, the two-point improvement, six epic boons and three Fighter styles. The [2024 feat index](https://dnd2024.wikidot.com/feat%3Aall) also includes material outside the core book. The following gap list targets core options. Dungeon Delver is an existing extra. Spell-dependent entries are parked.
-
-| Current choices | Runtime status and work left |
-| --- | --- |
-| Great Weapon Master, Sharpshooter, Speedy | [Toggleable combat triggers](../Source/FeatTriggers.cs). Weapon category checks are broad. Sharpshooter uses distance and armor penetration. Speedy also grants constant movement. |
-| Durable, Healer | [Timed injury treatment](../Source/RecoveryFeats.cs) alongside healing and medical stats. The healer spends a die from their own level history. No supplies are consumed. A shared six-second lock and one individually recovering die per character level prevent infinite treatment. [Durable reference](https://roll20.net/compendium/dnd5e/Feats%3ADurable?expansion=32231). |
-| Lucky, Resilient, Tough, War Caster | Limited failed-save retries, universal +2 saves, level-based durability and concentration saves respectively. Resilient still needs a decision about single-save proficiency. |
-| Alert, Athlete, Crafter, Dungeon Delver, Keen Mind, Observant, Skilled | Work, combat readiness, mobility or trap modifiers. Skilled lacks actual proficiency choices. Keep useful colony bonuses where they already express the feat. |
-| Boon of Recovery | Ten independent d10 recovery uses and a separate daily Last Stand. Last Stand checks for a living downed pawn after Barbarian recovery. It cannot resurrect, restore a missing part or guarantee standing. The existing recovery stats remain. [Boon reference](https://roll20.net/compendium/dnd5e/Feats%3ABoon%20of%20Recovery?expansion=32231). |
-| Boons of Fortitude, Speed, Fate, Combat Prowess and the Night Spirit | Fortitude contributes to durability. Others give movement, saves, accuracy or evasion and trap stats. Missing deliberate outcome changes and concealment. |
-| Archery, Dueling, Defense | Fighter makes one style selection. Champion’s second style is fixed. Ranger and Paladin still need a choice. |
-
-### Missing selections
-
-- **Origin** — Musician, Savage Attacker, Tavern Brawler and Magic Initiate. The current class entry does not grant a separate origin feat.
-- **Combat** — Charger, Crossbow Expert, Crusher, Defensive Duelist, Dual Wielder, Grappler, Mage Slayer, Mounted Combatant, Piercer, Poisoner, Polearm Master, Sentinel, Shield Master, Slasher and Weapon Master.
-- **Armor and training** — Heavily Armored, Heavy Armor Master, Lightly Armored, Martial Weapon Training, Medium Armor Master and Moderately Armored.
-- **Colony and exploration** — Actor, Chef, Inspiring Leader, Skill Expert and Skulker.
-- **Magical and psychic** — Elemental Adept, Fey Touched, Ritual Caster, Shadow Touched, Spell Sniper, Telekinetic and Telepathic.
-- **Styles** — Blind Fighting, Great Weapon Fighting, Interception, Protection, Thrown Weapon Fighting, Two-Weapon Fighting and Unarmed Fighting.
-- **Epic boons** — Dimensional Travel, Energy Resistance, Irresistible Offense, Skill, Spell Recall and Truesight.
+The [feat review](FeatReview.md) supersedes the original gap inventory. The current [catalog](../CLASS_GUIDE.md#feats-and-epic-boons) includes 54 named feats, 12 epic boons, 10 fighting styles and the separate ability improvement. Origin choices, restricted increases, training grants and free retraining are implemented.
 
 ## Verification boundaries
 
-[Progression tests](../Tests/Progression.ps1) cover rank validity, multiclass orders, migration, choices and points. The live game probes sample [martial](../Tests/MartialReviewChecks.cs), [divine](../Tests/DivineReviewChecks.cs), [arcane](../Tests/ArcaneReviewChecks.cs) and [recovery](../Tests/RecoveryFeatChecks.cs) mechanics. A separate save and reload checks a level 20 Mercy Monk, cooldowns, toggles and actions. These checks do not simulate every combat interaction, third-party mod, body type or enemy AI policy.
+[Progression tests](../Tests/Progression.ps1) cover rank validity, multiclass orders, migration, choices and points. The live game probes sample [martial](../Tests/MartialReviewChecks.cs), [divine](../Tests/DivineReviewChecks.cs), [arcane](../Tests/ArcaneReviewChecks.cs) and [recovery](../Tests/RecoveryFeatChecks.cs) mechanics. The isolated choice save verifies training, a restricted increase and style grants after reload. [Choice tests](../Tests/Choices.ps1) cover each feat, boon and origin selection. These checks do not simulate every combat interaction, third-party mod, body type or enemy AI policy.

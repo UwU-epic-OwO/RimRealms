@@ -10,8 +10,8 @@ public sealed partial class ClassWindow
     Vector2 detailScroll;
     string lastDetail;
     static Color Accent(int icon,Color fallback)=>icon switch {
-        >=57 and <=62 or FeatureArt.Boon=>new Color(1f,.76f,.33f),
-        >=40 and <=55 or FeatureArt.Feat or FeatureArt.ASI=>new Color(.52f,1f,.69f),
+        >=238 and <=243 or >=57 and <=62 or FeatureArt.Boon=>new Color(1f,.76f,.33f),
+        >=200 and <=237 or >=40 and <=55 or FeatureArt.Feat or FeatureArt.ASI=>new Color(.52f,1f,.69f),
         FeatureArt.Attack=>new Color(1f,.72f,.45f),
         FeatureArt.Slot=>new Color(.54f,.84f,1f),
         _=>fallback

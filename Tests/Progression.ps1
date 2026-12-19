@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 $source = Join-Path $PSScriptRoot '../Source'
-$files = 'Experience.cs','Progression.cs','ClassCatalog.cs','MagicClasses.cs','Martial.cs','ClassDecisions.cs' | ForEach-Object { Join-Path $source $_ }
+$files = 'Experience.cs','Progression.cs','ChoiceGrants.cs','ClassCatalog.cs','MagicClasses.cs','Martial.cs','ClassDecisions.cs' | ForEach-Object { Join-Path $source $_ }
 Add-Type -Path $files
 
 function Assert-Progression($condition, [string]$reason) {
@@ -327,7 +327,7 @@ foreach ($n in 1..20) {
     $state=[RimDND.Progression]::Unpack($save)
     Assert-Progression ($state.Pack() -ceq $save) "Feat round trip $n"
 }
-Assert-Progression ($state.Points -eq 5 -and $state.Pick(12) -and $state.FeatAt(12) -ceq 'Speedy' -and $state.HitPoints -eq 178) 'Stacked decisions and durability'
+Assert-Progression ($state.Points -eq 2 -and $state.Pick(12) -and $state.FeatAt(12) -ceq 'Speedy' -and $state.HitPoints -eq 178) 'Stacked decisions and durability'
 Assert-Progression ($state.Pack().StartsWith('4|') -and $state.Factor('MoveSpeed') -ge 1.25) 'Feat multiplier'
 $oldBoon=[RimDND.Progression]::Unpack($state.Pack().Replace("Boon of Fortitude",""))
 Assert-Progression ($oldBoon.UnclaimedBoon -eq 19 -and $oldBoon.ClaimBoon("Boon of Fortitude") -and !$oldBoon.ClaimBoon("Boon of Speed") -and $oldBoon.Pack() -ceq $state.Pack()) 'Claim unfilled rank 19 once'

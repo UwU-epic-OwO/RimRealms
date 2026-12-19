@@ -113,6 +113,65 @@ public sealed partial class GameProbe : GameComponent
         try
         {
             frames++;
+            if(GenCommandLine.CommandLineArgPassed("rrchoices")){
+                if(frames==12){
+                    Find.TickManager.Pause();
+                    subject=Find.CurrentMap.mapPawns.FreeColonists.First(p=>reload?p.GetComp<OriginComp>().Active:p.Awake() && !p.Downed);
+                    var owner=subject.GetComp<OriginComp>();
+                    if(reload){
+                        Check(owner.Build.Origin=="Skilled" && owner.Build.HasStyle("Protection") && owner.Build.HasStyle("Dueling") &&
+                            owner.Build.KnownSkills.Count()==4 && owner.Build.FeatIncrease(2)==1 && owner.Build.TrainedSave(2)==true,"Reloaded origin, proficiencies, styles and restricted point");
+                        ClassWindow.EditChoices(owner,null);
+                    }else{
+                        planner=new ClassWindow(owner);
+                        Find.WindowStack.Add(planner);
+                        planner.Select(PathClass.Fighter);
+                        planner.Choose(ClassWindow.Gift.Style,"Dueling");
+                        planner.Choose(ClassWindow.Gift.Training,"Athletics");
+                        Check(Enumerable.Range(200,44).All(i=>DivineArt.Emblem(i)!=null),"All 44 new feat and boon emblems render");
+                        Check(planner.Ready && !planner.ReviewChoices() && owner.Build.Level==0,"Free origin is part of the draft");
+                    }
+                }
+                if(frames==20)Shot(reload?"Retraining":"OriginFeat");
+                if(frames==25 && !reload){
+                    var d=planner.PendingBuild;
+                    Check(d.SetGrant("Origin","Skilled") && d.SetGrant("Skilled 1","Medicine") &&
+                        !d.SetGrant("Skilled 2","Medicine") && !d.SetGrant("Skilled 2","Athletics"),"Skilled rejects duplicates");
+                }
+                if(frames==30 && !reload)Shot("SkilledDraft");
+                if(frames==36 && !reload){
+                    var owner=subject.GetComp<OriginComp>();
+                    var d=planner.PendingBuild;
+                    Check(d.SetGrant("Skilled 2","Performance") && d.SetGrant("Skilled 3","Arcana") &&
+                        owner.ApplyChoices(d,owner.Build.Pack(),false),"Commit Skilled on level 1");
+                    planner.Close();
+                    owner.Build.XP=355000;
+                    Check(owner.Advance(PathClass.Fighter,"","") && owner.Advance(PathClass.Fighter,"","","Champion"),"Champion prerequisites");
+                    planner=new ClassWindow(owner);
+                    Find.WindowStack.Add(planner);
+                    planner.PickFeat("Crusher");
+                    Check(!planner.ReviewChoices() && !planner.PendingBuild.SetGrant("Score Crusher","WIS"),"Restricted point requires CON");
+                }
+                if(frames==43 && !reload)Shot("RestrictedFeat");
+                if(frames==49 && !reload){
+                    var owner=subject.GetComp<OriginComp>();
+                    var d=planner.PendingBuild;
+                    int con=owner.Read().Scores[2];
+                    Check(d.SetGrant("Score Crusher","CON") && owner.ApplyChoices(d,owner.Build.Pack(),false) &&
+                        owner.Read().Scores[2]==con+1 && owner.Build.Points==0,"Restricted ability applied exactly once");
+                    planner.Close();
+                    Check(owner.Advance(PathClass.Fighter,"","") && owner.Advance(PathClass.Fighter,"","","","","Fighting Initiate"),"Fighting Initiate setup");
+                    var draft=Progression.Unpack(owner.Build.Pack());
+                    Check(!draft.SetGrant("Initiate","Dueling") && draft.SetGrant("Initiate","Protection") &&
+                        owner.ApplyChoices(draft,owner.Build.Pack(),true),"Retrain unique fighting style");
+                    subject.drafter.Drafted=true;
+                    Check(!owner.ApplyChoices(draft,owner.Build.Pack(),true),"Drafted retraining rejected");
+                    subject.drafter.Drafted=false;
+                    GameDataSaveLoader.SaveGame("ChoiceCheck");
+                }
+                if(frames==52){Report("Choice checks complete");UnityEngine.Application.Quit();}
+                return;
+            }
             bool review=GenCommandLine.CommandLineArgPassed("rrreview");
             if(review || GenCommandLine.CommandLineArgPassed("rrbarbarian")){
                 if(frames==12){
@@ -474,7 +533,7 @@ public sealed partial class GameProbe : GameComponent
                     Check(planner.Confirm(),"Epic boon accepted");
                     planner.Close();
                     var c=subject.GetComp<OriginComp>();
-                    Check(c.Build.HasFeat("Boon of Fortitude") && c.Build.Points==6,"Epic boon and half feat points");
+                    Check(c.Build.HasFeat("Boon of Fortitude") && c.Build.Points==4,"Boon and half feats reserve their own increases");
                     Check(c.Advance(PathClass.Sorcerer,"",""),"Sorcerer capstone");
                     c.ShowTray(TrayKind.Martial,true);
                 }
@@ -566,7 +625,7 @@ public sealed partial class GameProbe : GameComponent
                 }
                 if(frames==260){((MainTabWindow_Inspect)MainButtonDefOf.Inspect.TabWindow).CloseOpenTab();
                     c.ProbeRestoration(Check);c.ProbeLimbs(Check);c.ProbeReturns(Check);c.ProbeAutoSpells(Check);c.ProbePrayers(Check);subject.drafter.Drafted=false;c.ProbeNecro(Check);c.ProbeServant(Check);c.ProbeFamiliar(Check);c.ProbeFey(Check);c.ProbeGround(Check);c.ProbeSaves(Check);c.ProbeApproach(Check);
-                    c.ProbeResistance(Check);c.ProbePact(Check);c.ProbeTalents(Check);c.ProbeAutomation(Check);c.ProbePassives(Check);c.ProbeMeta(Check);c.ProbeWords(Check);c.ProbeBonds(Check);c.ProbeDeveloper(Check);c.ProbeBarbarian(Check);c.ProbeInstincts(Check);c.ProbePaths(Check);c.ProbeFeatTriggers(Check);(Find.CurrentMap.mapPawns.FreeColonistsSpawned.FirstOrDefault(x=>x.Awake() && !x.Downed &&
+                    c.ProbeResistance(Check);c.ProbePact(Check);c.ProbeTalents(Check);c.ProbeAutomation(Check);c.ProbePassives(Check);c.ProbeMeta(Check);c.ProbeWords(Check);c.ProbeBonds(Check);c.ProbeDeveloper(Check);c.ProbeBarbarian(Check);c.ProbeInstincts(Check);c.ProbePaths(Check);c.ProbeFeatTriggers(Check);c.ProbeStyles(Check);(Find.CurrentMap.mapPawns.FreeColonistsSpawned.FirstOrDefault(x=>x.Awake() && !x.Downed &&
                         !x.WorkTagIsDisabled(WorkTags.Caring) && x.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation))?.GetComp<OriginComp>()??c).ProbeRecoveryFeats(Check);c.ProbeMartialReview(Check);c.ProbeDivineReview(Check);c.ProbeArcaneReview(Check);c.ProbeSpirits(Check);c.ProbeFormCombat(Check);c.ProbeTransformationSpells(Check);c.ProbeForms(Check);c.ProbeMartialMagic(Check);c.ProbeTravel(Check);Messages.Clear();c.PreviewCircle();}
                 if(frames==260 || frames==261)c.PreviewSeal();
                 if(frames==261)Shot("CirclePlacement");
