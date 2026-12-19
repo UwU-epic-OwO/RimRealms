@@ -317,6 +317,20 @@ Older saves retain levels, banked full levels and fractional progress to the nex
 
 [Feat selection](Screenshots/FeatChoice.png) · [Epic boon](Screenshots/EpicBoon.png) · [Sorcerer powers](Screenshots/SorcererPowers.png)
 
+## Starting scores and world rules
+
+[Character selection](Screenshots/StartingScores.png) · [World rules](Screenshots/CreationRules.png) · [Reroll and swap](Screenshots/RollScores.png) · [Point buy](Screenshots/BuyScores.png) · [After recruitment](Screenshots/JoinScores.png)
+
+On **Create characters**, select a pawn and open **Scores**. Choose two rows to swap their base values. **Roll new scores** generates another set, and **Roll again** repeats it when unlimited changes are allowed. The tabs keep separate drafts. **Apply scores** commits only the visible tab. Backstory bonuses, classes and earned improvements stay on their original abilities.
+
+Open **RimRealms** on that page or **Options → Mod settings → RimRealms** to edit the same global rules. They apply across colonies. Changing generation updates unedited starting candidates and future rolls. Saved rolls and confirmed starting choices remain intact.
+
+- **World rolls** default to 8–12 before backstories for all humanlike factions. The alternative rolls four six-sided dice separately for each ability and drops the lowest die. Animals normally vary by up to one point around their species template. You can also use world rolls for animal variation, centered on 10 or 12 respectively.
+- **Starting pawn selection** defaults to Unlimited. **After joining the colony** defaults to Once. Either can be Locked. Locked starting candidates can still be inspected.
+- **Once** gives each pawn one random alternative and one confirmed change. You can instead rearrange existing scores or use point buy. Cancel keeps the original scores and the same offered roll. Reloading a colony preserves that offer. A pawn leaving and returning keeps the same allowance.
+- **Point buy** starts at 8 in each ability with 27 points by default. Each step through 13 costs one point, then 14 and 15 cost two each. The global budget ranges from 15 to 42. Unspent points do not carry over to level-ups.
+- After landing or recruitment, open **Attributes → Edit base scores** while undrafted and out of combat. In Classes only mode, an unclassed pawn gets a separate command. Starting colonists and eligible colonists in older saves also get the joining allowance. It has no time limit. Neutral mode suspends editing.
+
 ## Attributes
 
 - Select an ability to see the stat changes it contributes to. Shared effects show the combined adjustment from all relevant abilities. Hover a row for the source and formula. Accuracy ratings feed RimWorld's own probability curves. Percentage points (pp) modify a threshold directly.

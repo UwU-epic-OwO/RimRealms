@@ -187,6 +187,14 @@ public sealed partial class OriginComp
             yield return shift;
         }
         if(!CanAdvance || LostTraining) yield break;
+        if(!Active && RimDndMod.Settings.mode==WorldMode.ClassesOnly && MayEditScores(false)){
+            var ability=new Command_Action{
+                defaultLabel="Edit scores",defaultDesc="Prepare base scores before choosing a class.",
+                icon=FeatureArt.Atlas,iconTexCoords=FeatureArt.UV(FeatureArt.ASI),groupable=false,action=()=>OpenScores()
+            };
+            if(!ScoreAccessNow(false))ability.Disable("Undraft and leave combat for 60 seconds.");
+            yield return ability;
+        }
         if(!Active || Earned || Find.Selector.SingleSelectedThing==Caster)
             yield return new Command_Action {
                 defaultLabel=!Active ? "Choose class" : Earned ? "Level up" : "Classes",

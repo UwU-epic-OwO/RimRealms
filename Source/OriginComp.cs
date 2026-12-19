@@ -58,6 +58,7 @@ public sealed partial class OriginComp : ThingComp
         Scribe_Values.Look(ref packed, "rimDndOrigin");
         if (Scribe.mode == LoadSaveMode.LoadingVars) origin = Block.Unpack(packed);
         Scribe_Values.Look(ref themeOverride,"rdSheetTheme",-1);
+        ExposeScoreChoices();
         ExposeClass();
         ExposeForm();
     }
@@ -67,6 +68,11 @@ public sealed partial class OriginComp : ThingComp
     {
         var pawn = (Pawn)parent;
         if (!RimDndMod.Enabled(pawn) || pawn.thingIDNumber <= 0) return null;
+        return GeneratedScores();
+    }
+    internal Block GeneratedScores()
+    {
+        var pawn=(Pawn)parent;
         if (RimDndMod.Settings.mode == WorldMode.Neutral) return Block.Neutral;
         var story = pawn.story;
         var child = story?.Childhood;
@@ -74,12 +80,12 @@ public sealed partial class OriginComp : ThingComp
         if (origin == null || (origin.Kind == "Unmapped species" &&
             RimDndMod.Settings.autoTemplates && OriginTemplates.HasSpecies(pawn.def)))
         {
-            string seed = "v1|" + Current.Game?.World?.info?.seedString + "|" + pawn.thingIDNumber;
+            string seed=OriginSeed;
             int[] template = OriginTemplates.Species(pawn.def);
             if (pawn.RaceProps.Humanlike)
-                origin = new Block { Kind = "Natural", Base = Origins.Roll(seed) };
+                origin = new Block { Kind = "Natural", Base = Origins.Generate(seed,RimDndMod.Settings.heroicRolls) };
             else if (template != null)
-                origin = new Block { Kind = "Species", Base = Origins.Animal(seed, template), Baseline = template };
+                origin = new Block { Kind = "Species", Base = SpeciesScores(seed,template), Baseline = template };
             else origin = new Block { Kind = "Unmapped species" };
             ApplySpent(origin);
         }

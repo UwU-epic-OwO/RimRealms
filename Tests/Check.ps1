@@ -5,6 +5,28 @@ if([Environment]::Version.Major -lt 10){throw 'Run in PowerShell 7.6 or newer (n
 [void][Reflection.Assembly]::LoadFrom((Resolve-Path "$PSScriptRoot\..\Assemblies\RimDND.dll"))
 function Assert-RimDnd($condition,[string]$reason) {if(!$condition){throw $reason}}
 function Assert-Number([double]$value,[double]$target) {Assert-RimDnd ([Math]::Abs($value-$target) -lt 0.000001) "Expected $target, got $value"}
+$sum=0
+for ($n=0;$n -lt 5000;$n++) {
+    $seed="generation|$n"
+    $ordinary=[RimDND.Origins]::Generate($seed,$false)
+    $dice=[RimDND.Origins]::Generate($seed,$true)
+    Assert-RimDnd (($ordinary -join ',') -eq ([RimDND.Origins]::Roll($seed) -join ',')) 'Legacy generation changed'
+    Assert-RimDnd (($dice -join ',') -eq ([RimDND.Origins]::Generate($seed,$true) -join ',')) 'Roll is unstable'
+    Assert-RimDnd ($ordinary.Length -eq 6 -and $dice.Length -eq 6) 'Invalid ability count'
+    for ($i=0;$i -lt 6;$i++){
+        Assert-RimDnd ($ordinary[$i] -ge 8 -and $ordinary[$i] -le 12) 'Ordinary score outside 8–12'
+        Assert-RimDnd ($dice[$i] -ge 3 -and $dice[$i] -le 18) 'Dice outside 3–18'
+        $sum+=$dice[$i]
+    }
+}
+Assert-RimDnd ([Math]::Abs($sum/30000-12.2446) -lt 0.09) 'Unexpected 4d6 distribution'
+Assert-Number ([RimDND.Origins]::BuyTotal([int[]](15,14,13,12,10,8))) 27
+Assert-Number ([RimDND.Origins]::BuyTotal([int[]](16,8,8,8,8,8))) -1
+Assert-Number ([RimDND.Origins]::BuyTotal([int[]](7,8,8,8,8,8))) -1
+$original=[int[]](10,10,11,12,13,14)
+Assert-RimDnd ([RimDND.Origins]::Arrangement($original,[int[]](13,10,14,12,10,11))) 'Permutation rejected'
+Assert-RimDnd (![RimDND.Origins]::Arrangement($original,[int[]](13,10,14,12,11,11))) 'Changed duplicate accepted'
+"PASS: 5,000 seeds per generator, 4d6 mean $($sum/30000), point costs and rearrangement."
 $stats=[RimDND.Effects]::All
 $names=Get-ChildItem "$GameDir\Data\Core\Defs\Stats\Stats_Pawns*.xml" | ForEach-Object {([xml](Get-Content $_ -Raw)).Defs.StatDef.defName}
 Assert-Number $stats.Count 43

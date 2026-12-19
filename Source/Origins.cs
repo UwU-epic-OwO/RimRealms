@@ -32,6 +32,52 @@ namespace RimDND
         }
 
         public static int[] Roll(string seed) => Vary(seed, null, 2);
+        // Use an independent deterministic stream. Opening the editor cannot affect storyteller RNG.
+        public static int[] Generate(string seed,bool heroic)
+        {
+            if(!heroic)return Roll(seed);
+            var result=new int[6];
+            uint state=Hash("4d6|"+seed);
+            for(int i=0;i<6;i++){
+                int sum=0,low=7;
+                for(int die=0;die<4;die++){
+                    state^=state<<13;
+                    state^=state>>17;
+                    state^=state<<5;
+                    int n=1+(int)(state%6);
+                    sum+=n;
+                    low=System.Math.Min(low,n);
+                }
+                result[i]=sum-low;
+            }
+            return result;
+        }
+
+        public static int BuyCost(int value)=>value switch{
+            >=8 and <=13=>value-8,14=>7,15=>9,_=>-1
+        };
+        public static int BuyTotal(int[] scores)
+        {
+            if(scores==null || scores.Length!=6)return -1;
+            int total=0;
+            foreach(int value in scores){
+                int n=BuyCost(value);
+                if(n<0)return -1;
+                total+=n;
+            }
+            return total;
+        }
+        public static bool Arrangement(int[] source,int[] target)
+        {
+            if(source?.Length!=6 || target?.Length!=6)return false;
+            var a=(int[])source.Clone();
+            var b=(int[])target.Clone();
+            System.Array.Sort(a);
+            System.Array.Sort(b);
+            for(int i=0;i<6;i++)if(a[i]!=b[i])return false;
+            return true;
+        }
+
         public static int[] Animal(string seed, int[] template) => Vary(seed, template, 1);
 
         private static int[] Bonus(int first, int second)

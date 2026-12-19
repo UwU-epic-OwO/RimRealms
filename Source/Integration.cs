@@ -8,15 +8,37 @@ namespace RimDND;
 
 public enum WorldMode { Living, Neutral, ClassesOnly }
 
+public enum ScoreAccess { Once, Unlimited, Locked }
+
 public sealed class Options : ModSettings
 {
     public WorldMode mode;
+    public bool heroicRolls,rollSpecies;
+    public bool pointBuy=true;
+    public int buyBudget=27;
+    public ScoreAccess setupAccess=ScoreAccess.Unlimited,joinAccess=ScoreAccess.Once;
+    internal Options Copy()=>(Options)MemberwiseClone();
+    internal void Use(Options source){
+        heroicRolls=source.heroicRolls;rollSpecies=source.rollSpecies;
+        setupAccess=source.setupAccess;joinAccess=source.joinAccess;
+        pointBuy=source.pointBuy;buyBudget=source.buyBudget;
+        theme=source.theme;mode=source.mode;
+        autoTemplates=source.autoTemplates;normalizeAnimals=source.normalizeAnimals;
+        showSaveHistory=source.showSaveHistory;showSaveText=source.showSaveText;excluded=source.excluded;
+    }
     public SheetTheme theme;
     public bool autoTemplates=true,normalizeAnimals;
     public bool showSaveHistory=true,showSaveText=true;
     public string excluded = "";
     public override void ExposeData()
     {
+        Scribe_Values.Look(ref heroicRolls,"rrHeroicRolls");
+        Scribe_Values.Look(ref rollSpecies,"rrSpeciesRolls");
+        Scribe_Values.Look(ref pointBuy,"rrPointBuy",true);
+        Scribe_Values.Look(ref buyBudget,"rrBuyBudget",27);
+        buyBudget=Math.Clamp(buyBudget,15,42);
+        Scribe_Values.Look(ref setupAccess,"rrSetupScores",ScoreAccess.Unlimited);
+        Scribe_Values.Look(ref joinAccess,"rrJoinScores",ScoreAccess.Once);
         Scribe_Values.Look(ref showSaveHistory,"rrSaveHistory",true);
         Scribe_Values.Look(ref showSaveText,"rrSaveText",true);
         Scribe_Values.Look(ref mode, "mode", WorldMode.Living);
@@ -30,12 +52,14 @@ public sealed class Options : ModSettings
 public sealed class RimDndMod : Mod
 {
     internal static Options Settings;
+    internal static RimDndMod Instance;
     static readonly HashSet<string> Exclusions = new(StringComparer.OrdinalIgnoreCase);
     internal static bool Included(Pawn p) => p is not SummonedPawn && !Exclusions.Contains(p.def.defName);
     internal static bool Enabled(Pawn p) => Included(p) && (Settings?.mode != WorldMode.ClassesOnly ||
         p.GetComp<OriginComp>()?.Build.Level > 0);
     public RimDndMod(ModContentPack content) : base(content)
     {
+        Instance=this;
         Settings = GetSettings<Options>();
         Refresh();
     }
@@ -51,43 +75,8 @@ public sealed class RimDndMod : Mod
         Refresh();
         foreach (var stat in Registry.Affected) stat.Worker.TryClearCache();
     }
-    Vector2 settingsScroll;
-    public override void DoSettingsWindowContents(Rect rect)
-    {
-        var menu = new Listing_Standard();
-        var content=new Rect(0,0,rect.width-20,Math.Max(rect.height,685));
-        Widgets.BeginScrollView(rect,ref settingsScroll,content);
-        menu.Begin(content);
-        menu.Label("Character sheet theme");
-        foreach (SheetTheme theme in Enum.GetValues<SheetTheme>())
-            if (menu.RadioButton(theme.ToString(),Settings.theme==theme)) Settings.theme=theme;
-        menu.GapLine();
-        menu.Label("Saving throws");
-        menu.CheckboxLabeled("Show save results above pawns",ref Settings.showSaveText,
-            "Briefly show the ability and outcome. No combat prompts.");
-        menu.CheckboxLabeled("Keep and display saving throw history",ref Settings.showSaveHistory,
-            "Keep the last 200 rolls in this colony. Turning this off pauses recording and hides existing rolls. Roll outcomes are unaffected.");
-        menu.GapLine();
-        menu.Label("Attribute rules for all saves");
-        menu.Gap();
-        if (menu.RadioButton("Living world   •   Generated abilities and stat effects", Settings.mode == WorldMode.Living))
-            Settings.mode = WorldMode.Living;
-        if (menu.RadioButton("Neutral   •   Display six 10s and leave stats unchanged", Settings.mode == WorldMode.Neutral))
-            Settings.mode = WorldMode.Neutral;
-        if (menu.RadioButton("Classes only   •   Only classed pawns receive attributes. Use Choose class to enroll.", Settings.mode == WorldMode.ClassesOnly))
-            Settings.mode = WorldMode.ClassesOnly;
-        menu.GapLine();
-        menu.CheckboxLabeled("Infer missing animal templates and backstory bonuses",ref Settings.autoTemplates,
-            "Uses loaded race stats and backstory skills, including those from mods. Existing rolls are preserved.");
-        menu.CheckboxLabeled("Normalize animal effects against the human score curve",ref Settings.normalizeAnimals,
-            "Off compares individual scores with the species template. On applies the human curve and removes the typical species bonus. Both keep a typical animal at its original stats.");
-        menu.Label("Exclude races by ThingDef name, separated by commas (e.g. Human, Bear_Grizzly)");
-        Settings.excluded = menu.TextEntry(Settings.excluded);
-        menu.Gap();
-        menu.Label("Changes apply when settings close. Switching modes preserves previously generated attributes.");
-        menu.End();
-        Widgets.EndScrollView();
-    }
+    readonly RulesPanel rules=new();
+    public override void DoSettingsWindowContents(Rect rect)=>rules.Draw(rect,Settings);
 }
 
 [StaticConstructorOnStartup]

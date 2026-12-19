@@ -113,6 +113,9 @@ public sealed partial class GameProbe : GameComponent
         try
         {
             frames++;
+            if(GenCommandLine.CommandLineArgPassed("rrscores")){
+                ProbeScores(reload,Check,Shot,Report);return;
+            }
             if(GenCommandLine.CommandLineArgPassed("rrchoices")){
                 if(frames==12){
                     Find.TickManager.Pause();

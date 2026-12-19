@@ -137,7 +137,18 @@ public sealed class AttributeTab : ITab
             else {
                 int[] preview=draft?.Preview(b);
                 float offset=draft==null?260:336;
-                Abilities(area,b,draft,preview);
+                var list=area;
+                if(comp.MayEditScores(false)){
+                    bool can=comp.ScoreAccessNow(false);
+                    var edit=new Rect(area.x,area.yMax-34,offset-14,34);
+                    OverviewWash(edit,can && Mouse.IsOver(edit)?Selected:Panel);
+                    Label(edit.x,edit.y,edit.width,edit.height,can?"Edit base scores   ›":"Edit scores   ·   In combat",can?Gold:Muted,Center);
+                    TooltipHandler.TipRegion(edit,can?"Rearrange, reroll or buy the six base scores. Your backstory and earned increases stay intact.":
+                        "Undraft and leave combat for 60 seconds to change scores.");
+                    if(can && Widgets.ButtonInvisible(edit))comp.OpenScores();
+                    list.height-=36;
+                }
+                Abilities(list,b,draft,preview);
                 EffectsPanel(new Rect(area.x+offset,area.y,area.width-offset,area.height),pawn,b,false,preview);
             }
         }
