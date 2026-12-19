@@ -79,6 +79,7 @@ public sealed partial class OriginComp
         var prior=SpellSources;
         if(!CanAdvance || !Build.Take(path,training,style,subclass,choice,feat)) return false;
         if((BarbarianRank==20 || build.Rank(PathClass.Monk)==20) && origin!=null)ApplySpent(origin);
+        EnsurePsylink();
         UnlockPages(prior);
         Invalidate();
         return true;
@@ -108,6 +109,7 @@ public sealed partial class OriginComp
         TypedDamage(ref dinfo,ref absorbed);
         if(absorbed)return;
         StyleGuard(ref dinfo);
+        ProtectWithPsi(ref dinfo);
         if(dinfo.Amount<=0){absorbed=true;return;}
         SummonedPawn.Interpose(Caster,ref dinfo);
         if(dinfo.Amount<=0){absorbed=true;return;}
@@ -145,6 +147,7 @@ public sealed partial class OriginComp
         if(!Active) return;
 
         if(spells?.bonds?.Count>0)EndBond(null);
+        EnsurePsylink();
         CheckRest();
         TickHeroes();
         if(!CanAdvance || Capped || Caster.Downed || Caster.InMentalState || !Caster.Awake()) return;

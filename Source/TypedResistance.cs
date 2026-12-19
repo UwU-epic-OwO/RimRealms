@@ -61,7 +61,8 @@ internal sealed class TypedResistance : IDisposable
         var tag=current;
         if(TaggedImpact(target,hit)){
             tag.consumed=true;
-            if(tag.spell is "hurlHell" or "awakenMind" or "mindLash")return D.Psychic;
+            if(tag.spell=="psiStrike")return D.Force;
+            if(tag.spell is "psychicBlade" or "hurlHell" or "awakenMind" or "mindLash")return D.Psychic;
             if(tag.spell is "divineSpark" or "turnDead" or "dawnBurst" or "starsArcher" or "blessedStrike" or "pledgedStrike")return D.Radiant;
             if(tag.spell=="elementalFury")return D.Fire;
             if(tag.spell=="seaWrath")return D.Cold;
@@ -153,6 +154,7 @@ public sealed partial class OriginComp
             if(WildAspect(3)=="Bear")
                 result.Grant(D.Acid|D.Cold|D.Fire|D.Lightning|D.Poison|D.Thunder,"Bear",false,duration);
         }
+        if(PsiWarrior && Fighter>=10)result.Grant(D.Psychic,"Guarded Mind");
         if(Has(C.Cleric,17,"War"))result.Grant(physical,"Avatar of Battle");
         if(Has(C.Wizard,14,"Abjuration"))result.Grant(D.Spell,"Spell Resistance");
         if(Has(C.Sorcerer,6,"Draconic"))result.Grant(D.Fire,"Elemental Affinity");

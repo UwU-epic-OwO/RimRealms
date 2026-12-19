@@ -23,7 +23,7 @@ public sealed partial class OriginComp
     int ChargeDelay(string id)=>id switch {
         "surge" or "warpriest" or "dice" or "channel" or "rage" or "wind" or
         "shape" or "focus" or "paladinChannel" or "pact"=>SlotDay/4,
-        "signature" or "signature2" or "foreseen"=>SlotDay/4,
+        "psionic" or "signature" or "signature2" or "foreseen"=>SlotDay/4,
         "sorcery" when Sorcerer>=5=>SlotDay/4,
         "inspire" when Build.Rank(PathClass.Bard)>=5=>SlotDay/4,
         _=>SlotDay

@@ -13,6 +13,7 @@ public sealed partial class OriginComp
 
     void ExposePassives(){
         ExposeInstincts();
+        ExposePsionics();
         Scribe_Values.Look(ref valorFollow,"rrValorFollow",true);
         Scribe_Values.Look(ref glamourFollow,"rrGlamourFollow",true);
         Scribe_Values.Look(ref eldritchRider,"rrEldritchRider",true);

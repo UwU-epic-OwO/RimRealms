@@ -118,6 +118,8 @@ public sealed partial class OriginComp
             PathStrike(target);
             if(!target.Spawned || target.Dead || target.Downed)return;
         }
+        PsiHit(target,melee);
+        if(!target.Spawned || target.Dead || target.Downed)return;
         if(melee && RadiantStrikeEnabled && !target.Downed){
             SpellHit(target,"radiantStrike",new DamageInfo(RadiantDamage,8,.5f,-1,Caster));
             if(!target.Spawned || target.Dead || target.Downed)return;

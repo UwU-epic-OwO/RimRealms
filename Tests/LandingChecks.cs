@@ -60,6 +60,9 @@ internal static class LandingChecks
                 Find.GameInitData.ChooseRandomStartingTile();
                 Find.WorldInterface.SelectedTile=Find.GameInitData.startingTile;
                 Next(page);stage++;frame=0;
+            }else if(stage==3 && page is Page_SelectStartingSite && stack.WindowOfType<Dialog_MessageBox>() is { } siteWarning){
+                // Skip sites that require extra confirmation in the disposable scenario.
+                siteWarning.Close(false);stage=2;frame=0;
             }else if(stage==3 && page is Page_ConfigureStartingPawns roster){
                 var strip=stack.WindowOfType<CreationStrip>();
                 var pawns=Find.GameInitData.startingAndOptionalPawns;
@@ -137,6 +140,8 @@ internal static class LandingChecks
                             c.Read().Base.SequenceEqual(editor.Values) && c.RequestRoll(false)==null && !c.MayEditScores(false),"One free roll consumed for "+p.LabelShort);
                         editor.Close();
                     }
+                    if(GenCommandLine.CommandLineArgPassed("rrpsi"))
+                        Find.CurrentMap.mapPawns.FreeColonistsSpawned.First(p=>p.Awake() && !p.Downed && !p.WorkTagIsDisabled(WorkTags.Violent) && p.GetStatValue(StatDefOf.PsychicSensitivity)>0).GetComp<OriginComp>().CheckPsi(Check,Report);
                     done=true;Report("Landing complete");UnityEngine.Application.Quit();
                 }
             }

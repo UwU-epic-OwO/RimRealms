@@ -526,9 +526,9 @@ When loading an older save, duplicate training changes to an available proficien
 
 | Rank | Features and effects |
 |---:|---|
-| 3 | **Psionic Power** · Soften blows and haul heavier stacks. Incoming Damage Factor -7%, Carrying Capacity +15% |
+| 3 | **Psionic Power** · Protective Field guards you or a nearby ally. Psionic Strike adds force damage on a hit. Both draw on neural heat with Royalty or shared psionic dice without it. |
 | 7 | **Telekinetic Adept** · Move faster and add force to melee attacks. Move Speed +12%, Melee Damage Factor +10% |
-| 10 | **Guarded Mind** · Tolerate more pain and regain rest faster. Pain Shock Threshold +15%, Rest Rate Multiplier +20% |
+| 10 | **Guarded Mind** · You take half damage from psychic attacks. |
 | 15 | **Bulwark of Force** · Reduce damage reaching the body. Incoming Damage Factor -14% |
 | 18 | **Telekinetic Master** · Gain Mage Hand and lift up to 25 kg per cast. |
 
@@ -781,10 +781,10 @@ When loading an older save, duplicate training changes to an available proficien
 
 | Rank | Features and effects |
 |---:|---|
-| 3 | **Psionic Power** · Learn faster and make a stronger social impression. Global Learning Factor +15%, Social Impact +15%<br>**Psychic Blades** · Add force to melee strikes. Melee Damage Factor +12% |
+| 3 | **Psionic Power** · Learn faster and make a stronger social impression. You gain a psylink with Royalty if sensitive and unlinked. Global Learning Factor +15%, Social Impact +15%<br>**Psychic Blades** · While empty-handed, deal 8 plus half your Rogue level in extra psychic damage on a melee hit, once per second. Toggle in Martial. |
 | 9 | **Soul Blades** · Move faster and follow up swings sooner. Move Speed +12%, Melee Cooldown Factor -8% |
 | 13 | **Psychic Veil** · Hunt quietly and take less damage. Hunting Stealth +35%, Incoming Damage Factor -10% |
-| 17 | **Rend Mind** · Hit harder and recover sooner from stagger. Melee Damage Factor +35%, Stagger Duration Factor -25% |
+| 17 | **Rend Mind** · A psychic blade can stun a foe for 3 seconds. Intelligence save negates. Costs 12 neural heat or one psionic die on impact. Recovers in 12 seconds. |
 
 ## Sorcerer
 

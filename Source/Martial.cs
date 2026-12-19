@@ -37,9 +37,9 @@ public static partial class ClassCatalog
         Sub(Fighter, "Eldritch Knight", 15, "Arcane Charge", "Cross ground faster with less time lost to stagger.", "MoveSpeed", 17, "StaggerDurationFactor", -20);
         TypedSub(Fighter, "Eldritch Knight", 18, "Improved War Magic", "Extend War Magic to Scorching Ray, including higher ranks.");
 
-        Sub(Fighter, "Psi Warrior", 3, "Psionic Power", "Soften blows and haul heavier stacks.", "IncomingDamageFactor", -7, "CarryingCapacity", 15);
+        TypedSub(Fighter, "Psi Warrior", 3, "Psionic Power", "Protective Field guards you or a nearby ally. Psionic Strike adds force damage on a hit. Both draw on neural heat with Royalty or shared psionic dice without it.");
         Sub(Fighter, "Psi Warrior", 7, "Telekinetic Adept", "Move faster and add force to melee attacks.", "MoveSpeed", 12, "MeleeDamageFactor", 10);
-        Sub(Fighter, "Psi Warrior", 10, "Guarded Mind", "Tolerate more pain and regain rest faster.", "PainShockThreshold", 15, "RestRateMultiplier", 20);
+        TypedSub(Fighter, "Psi Warrior", 10, "Guarded Mind", "You take half damage from psychic attacks.");
         Sub(Fighter, "Psi Warrior", 15, "Bulwark of Force", "Reduce damage reaching the body.", "IncomingDamageFactor", -14);
         TypedSub(Fighter, "Psi Warrior", 18, "Telekinetic Master", "Gain Mage Hand and lift up to 25 kg per cast.");
 
@@ -160,11 +160,11 @@ public static partial class ClassCatalog
         TypedSub(Rogue, "Arcane Trickster", 13, "Versatile Trickster", "After retrieving an item with Mage Hand, gain +2 DC on your next initial spell save within 10 seconds.");
         TypedSub(Rogue, "Arcane Trickster", 17, "Spell Thief", "Once per day, automatically intercept a hostile rank 1–4 spell aimed at you. Spend your reaction and regain one spent slot of its rank if available.");
 
-        Sub(Rogue, "Soulknife", 3, "Psionic Power", "Learn faster and make a stronger social impression.", "GlobalLearningFactor", 15, "SocialImpact", 15);
-        Sub(Rogue, "Soulknife", 3, "Psychic Blades", "Add force to melee strikes.", "MeleeDamageFactor", 12);
+        Sub(Rogue, "Soulknife", 3, "Psionic Power", "Learn faster and make a stronger social impression. You gain a psylink with Royalty if sensitive and unlinked.", "GlobalLearningFactor", 15, "SocialImpact", 15);
+        TypedSub(Rogue, "Soulknife", 3, "Psychic Blades", "While empty-handed, deal 8 plus half your Rogue level in extra psychic damage on a melee hit, once per second. Toggle in Martial.");
         Sub(Rogue, "Soulknife", 9, "Soul Blades", "Move faster and follow up swings sooner.", "MoveSpeed", 12, "MeleeCooldownFactor", -8);
         Sub(Rogue, "Soulknife", 13, "Psychic Veil", "Hunt quietly and take less damage.", "HuntingStealth", 35, "IncomingDamageFactor", -10);
-        Sub(Rogue, "Soulknife", 17, "Rend Mind", "Hit harder and recover sooner from stagger.", "MeleeDamageFactor", 35, "StaggerDurationFactor", -25);
+        TypedSub(Rogue, "Soulknife", 17, "Rend Mind", "A psychic blade can stun a foe for 3 seconds. Intelligence save negates. Costs 12 neural heat or one psionic die on impact. Recovers in 12 seconds.");
 
 
         Subclasses(Ranger, "Beast Master", "Fey Wanderer", "Gloom Stalker", "Hunter");

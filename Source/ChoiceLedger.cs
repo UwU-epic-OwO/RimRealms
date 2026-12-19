@@ -31,6 +31,7 @@ public sealed partial class OriginComp
             }
         }
         build=check;
+        EnsurePsylink();
         if(origin!=null)ApplySpent(origin);
         if(!retrain)UnlockPages(prior);
         Invalidate();

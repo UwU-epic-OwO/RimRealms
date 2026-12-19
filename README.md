@@ -313,6 +313,20 @@ Older saves retain levels, banked full levels and fractional progress to the nex
 
 [Proficiencies](Screenshots/Proficiencies.png) · [Expertise](Screenshots/Expertise.png) · [XP and Cassandra estimates](DESIGN.md#combat-xp-and-cassandra-classic)
 
+## Psionic combat
+
+Psi Warrior and Soulknife share a resource. With Royalty, eligible colonists gain a level-one psylink if they lack one. Existing psylinks keep their level. Native neural heat, gain modifiers and cooling apply. Without a native tracker, each pawn has twice their proficiency bonus in shared psionic dice. Each spent die returns separately after six colony hours once recovery requirements are met. Psychically deaf pawns cannot use these attacks or reactions.
+
+| Ability | Trigger | Base cost |
+| --- | --- | --- |
+| Protective Field · Fighter 3 | Block a physical hit against yourself or one ally in sight within 10 cells. One field can protect each hit. | 8 heat or 1 die |
+| Psionic Strike · Fighter 3 | Add force damage to a damaging weapon hit within 12 cells. | 6 heat or 1 die |
+| Guarded Mind · Fighter 10 | Halve incoming psychic damage. | Passive |
+| Psychic Blades · Rogue 3 | Add psychic damage to empty-handed melee hits up to once per second. Toggle in Martial. | Free |
+| Rend Mind · Rogue 17 | A damaging psychic blade forces an Intelligence save against a three-second stun. | 12 heat or 1 die |
+
+Select the field in **Reactions** or an attack in **Martial** to watch for the next qualifying hit for six seconds. A missed opportunity costs nothing. Right-click to automate or reserve the last use. Field thresholds are 24, 14 and 8 incoming damage. Attack thresholds are 70%, 35% and any remaining health. Pausing automation retains the settings.
+
 ## Character progression
 
 [Feat selection](Screenshots/FeatChoice.png) · [Epic boon](Screenshots/EpicBoon.png) · [Sorcerer powers](Screenshots/SorcererPowers.png)
@@ -365,4 +379,4 @@ Use PowerShell and a .NET SDK (8 or newer). Run `./Build.ps1` to compile the rel
 
 Deploy **About**, **Assemblies**, **Defs**, **Languages**, **Textures**, **LICENSE** and **NOTICE.md** under one RimRealms mod folder. Keep the project and test profiles outside the game's Mods directory. No Harmony or DLC dependency. Run `./Tests/Progression.ps1` in a separate PowerShell process for XP, training, saves and all 48 subclasses and mixed builds.
 
-`Build.ps1 -Smoke` writes a separate development DLL to Tests/Probe. The probe is for an isolated test profile only. With the explicit -rimdndprobe argument it opens the sheet, writes a test save and exits. Use `-rrlanding` separately with Core and RimRealms in a clean profile without an autostart save to generate a Crashlanded world, apply point buy and a rearranged roll on separate pawns, check their scores after the pods open, and spend both joining allowances. The test writes screenshots and `landing.txt` to the test profile and exits. Never ship that DLL. See DESIGN.md for balancing assumptions and planned features.
+`Build.ps1 -Smoke` writes a separate development DLL to Tests/Probe. The probe is for an isolated test profile only. With the explicit -rimdndprobe argument it opens the sheet, writes a test save and exits. Use `-rrlanding` separately with Core and RimRealms in a clean profile without an autostart save to generate a Crashlanded world, apply point buy and a rearranged roll on separate pawns, check their scores after the pods open, and spend both joining allowances. Adding `-rrpsi` exercises both psionic subclasses in the same disposable colony with or without Royalty. The test writes screenshots and `landing.txt` to the test profile and exits. Never ship that DLL. See DESIGN.md for balancing assumptions and planned features.
