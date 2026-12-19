@@ -56,7 +56,14 @@ public sealed partial class OriginComp
         GenSpawn.Spawn(beast,pawn.Position,map);
         Arm("rendMind");
         beast.SetFactionDirect(Faction.OfPirates);
-        beast.TakeDamage(new DamageInfo(DamageDefOf.Blunt,2,5,-1,pawn,null,pawn.def));
+        // Control hit location and independent damage riders in the disposable colony.
+        sneakAttack=false;
+        Rand.PushState(80321);
+        try{
+            var result=beast.TakeDamage(new DamageInfo(DamageDefOf.Blunt,2,5,-1,pawn,beast.RaceProps.body.corePart,pawn.def));
+            log($"Blade probe: physical {result.totalDamageDealt}, hostile {beast.HostileTo(pawn)}, blade {bladeDue>PowerTick}, downed {beast.Downed}, dead {beast.Dead}, stunned {beast.stances?.stunner?.Stunned}, rend {rendDue>PowerTick}");
+        }finally{Rand.PopState();}
+
         check(bladeDue>PowerTick && rendDue>PowerTick,"Empty-hand blade and Rend Mind");
         if(Heat is { } h){
             log($"Entropy {h.EntropyValue} expected {HeatCost(26)}");

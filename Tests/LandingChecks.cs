@@ -7,7 +7,7 @@ using Verse;
 
 namespace RimDND;
 
-// Run -rrlanding with a clean save-data directory, Core and RimRealms only.
+// Run -rrlanding with a clean save-data directory. Add -rrframeworks to verify the Workshop pair.
 internal static class LandingChecks
 {
     static readonly string dir=GenFilePaths.SaveDataFolderPath;
@@ -28,6 +28,7 @@ internal static class LandingChecks
     internal static void Start(){
         try{
             Report("New Crashlanded scenario");
+            if(GenCommandLine.CommandLineArgPassed("rrframeworks"))FrameworkChecks.Verify(Check,Report);
             Check(Find.UIRoot!=null && Find.WindowStack!=null,"Entry UI ready");
             Check(ScenarioDefOf.Crashlanded?.scenario!=null,"Crashlanded available");
             var source=new Page_SelectScenario();

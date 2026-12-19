@@ -49,6 +49,12 @@ These are planned features. No external mod below is a required dependency. Keep
 
 ## Other optional integrations
 
+See the [Harmony and Vanilla Expanded Framework review](Frameworks.md) for test results, limitations and implementation candidates.
+
+- [ ] Prototype opportunity attacks from verified cell transitions. Check voluntary movement, disengagement, teleportation, forced movement and reaction loops with and without other pathing patches.
+- [ ] Separate physical shield eligibility from energy barrier conflicts. Validate Shield Master and Mage Armor with equipped VEF apparel and a projected field.
+- [ ] Test a real VEF creature pack for granted abilities, warning graphics and duplicate attack riders before adding species profiles.
+
 ## Combat Extended
 
 Check the installed version’s melee critical hit API. Let Champion’s Improved Critical and Superior Critical widen its critical window, with one outcome per strike. Keep the Core fallback when the hook is absent. Test parries, armor penetration, shotgun pellets, deflections, damage from spells and follow-up attacks. A single attack must not count twice because two mods report a hit.

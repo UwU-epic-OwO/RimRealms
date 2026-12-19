@@ -24,6 +24,7 @@ public sealed partial class GameProbe
             fleeing=FindOne(Condition.Frightened);
             charmed=FindOne(Condition.Charmed);
             walker=FindOne(Condition.Restrained);
+            if(GenCommandLine.CommandLineArgPassed("rrstep"))FrameworkChecks.ObserveSteps(walker);
             subject=fleeing.MentalState.causedByPawn;
             startWalk=walker.Position;startFear=fleeing.Position;startCharm=charmed.Position;
             check(subject!=null && walker.pather.debugDisabled && charmed.MentalState.causedByPawn==subject,"State owners and restraint survive reload");
@@ -54,6 +55,7 @@ public sealed partial class GameProbe
             check(!walker.pather.debugDisabled && !walker.GetComp<OriginComp>().Controlled(Condition.Restrained),"Movement released");
             check(fleeing.MentalState is not CombatMind && charmed.MentalState is not CombatMind &&
                 charmed.Faction==Faction.OfPirates,"Timed states expire without conversion");
+            FrameworkChecks.VerifySteps(check);
             fleeing.Destroy();charmed.Destroy();
             subject.GetComp<OriginComp>().RootShot(check);
             shooting=true;startTick=GenTicks.TicksGame;

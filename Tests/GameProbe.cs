@@ -115,6 +115,7 @@ public sealed partial class GameProbe : GameComponent
         try
         {
             frames++;
+            if(frames==1 && GenCommandLine.CommandLineArgPassed("rrframeworks"))FrameworkChecks.Verify(Check,Report);
             if(GenCommandLine.CommandLineArgPassed("rrcontrol")){ConditionTest(reload,Check,Report);return;}
             if(GenCommandLine.CommandLineArgPassed("rrscores")){
                 ProbeScores(reload,Check,Shot,Report);return;
