@@ -34,6 +34,7 @@ public sealed partial class OriginComp
             Spawn("DND_GolemStone",Faction.OfPlayer);
             Spawn("DND_FaerieDragon",Faction.OfPlayer);
             Spawn("AA_DecayDrake",Faction.OfPlayer);
+            Spawn(SkywyrmComp.Race,Faction.OfPlayer,null,6);
             Spawn("Colonist",Faction.OfPlayer,"RR_TestDragonborn",28);
             var joe=Spawn("Colonist",Faction.OfPlayer,"Joe_Dragonborn_Xeno",26);
             check(joe.GetComp<OriginComp>().AssumeInnateForm("Wolf_Timber",6000),"External Dragonborn assumes a wolf form");
@@ -48,6 +49,9 @@ public sealed partial class OriginComp
         var lionPawn=FindRace(SummonedPawn.Seraph);
         check(Spirit("celestial")==lionPawn && Creatures.Of(lionPawn).Is(CreatureType.Celestial) &&
             lionPawn is SummonedPawn {WingsSound:true},"Winged lion keeps its body and bond");
+        var native=FindRace(SkywyrmComp.Race);
+        check(native.GetComp<SkywyrmComp>() is {Wings:true,BreathOrgans:true} &&
+            !native.GetComp<OriginComp>().IsBeast && !Creatures.Of(native).CanReward,"Native skywyrm retains its own anatomy and rules");
         var golem=FindRace("DND_GolemStone");
         var dead=FindRace("RimRealms_BoundDead");
         check(!Unliving(golem) && Unliving(dead) && !Creatures.Of(golem).CanHeal &&
@@ -55,7 +59,7 @@ public sealed partial class OriginComp
         foreach(string name in new[]{"DND_FaerieDragon","AA_DecayDrake"}){
             var p=FindRace(name);
             check(Creatures.Of(p).Is(CreatureType.Dragon) && !CanBond(p) && p is not SummonedPawn &&
-                !p.GetComp<OriginComp>().IsBeast && p.def.race.body==p.RaceProps.body,"External dragon preserves anatomy · "+name);
+                p.GetComp<SkywyrmComp>()==null && !p.GetComp<OriginComp>().IsBeast && p.def.race.body==p.RaceProps.body,"External dragon preserves anatomy · "+name);
         }
         foreach(string id in new[]{"RR_TestDragonborn","Joe_Dragonborn_Xeno"}){
             var person=pawns.First(p=>p.genes?.Xenotype?.defName==id);

@@ -116,6 +116,14 @@ public sealed partial class GameProbe : GameComponent
         {
             frames++;
             if(frames==1 && GenCommandLine.CommandLineArgPassed("rrframeworks"))FrameworkChecks.Verify(Check,Report);
+            if(GenCommandLine.CommandLineArgPassed("rrsky")){
+                if(frames==12){Find.TickManager.Pause();SkyChecks(reload,Check,Report);}
+                if(frames>=12)Find.CameraDriver.SetRootPosAndSize(subject.DrawPos-UnityEngine.Vector3.right*2,7f);
+                if(frames==30)Shot(reload?"SkyReload":"SkyFamily");
+                if(frames==36 && !reload)GameDataSaveLoader.SaveGame("WildSky");
+                if(frames==44){Report("Sky complete");UnityEngine.Application.Quit();}
+                return;
+            }
             if(GenCommandLine.CommandLineArgPassed("rrmixed")){
                 if(frames==12){
                     Find.TickManager.Pause();

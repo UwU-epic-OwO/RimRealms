@@ -1,0 +1,15 @@
+<Defs>
+  <IncidentDef>
+    <defName>RimRealms_SkywyrmArrival</defName>
+    <label>skywyrm passing</label>
+    <category>Misc</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>RimDND.SkywyrmArrival</workerClass>
+    <baseChance>0.25</baseChance>
+    <earliestDay>15</earliestDay>
+    <minRefireDays>30</minRefireDays>
+    <letterDef>NeutralEvent</letterDef>
+    <letterLabel>Skywyrm passing</letterLabel>
+    <letterText>A lone skywyrm has settled nearby. It folds its blue wings and sniffs the air.\n\nThe dragon will likely move on in a day or two. Keep livestock out of its hunting grounds. A skilled handler could try to tame it, but a failed attempt may provoke an attack.</letterText>
+  </IncidentDef>
+</Defs>

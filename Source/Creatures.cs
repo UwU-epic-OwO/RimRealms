@@ -88,6 +88,8 @@ internal readonly struct CreatureView
     internal bool CanHeal=>pawn.RaceProps.IsFlesh && profile?.denyHealing!=true &&
         (transformed || ancestry?.denyHealing!=true);
     internal bool Temporary=>pawn is SummonedPawn;
+    internal float CombatPower=>pawn.kindDef.combatPower*(pawn.def.defName==SkywyrmComp.Race?
+        SkywyrmComp.PowerFactor(pawn):1f);
     internal bool CanReward=>!Temporary && !pawn.IsPrisoner && pawn.Faction!=Faction.OfPlayer;
     internal string Concept=>profile?.concept??(!transformed?ancestry?.concept:null)??body?.label??"Mist";
 }
@@ -112,6 +114,8 @@ public sealed partial class OriginComp
             yield return ("Xenotype",xeno.LabelCap+"   ·   "+xeno.modContentPack?.Name);
         yield return ("Profile",Creatures.Conflict(v.body)?"Conflicting mappings · using native rules":
             (v.profile??(v.transformed?null:v.ancestry))?.defName??"Inferred from anatomy");
+        if(p.def.defName==SkywyrmComp.Race && p.GetComp<SkywyrmComp>() is SkywyrmComp wyrm)
+            foreach(var line in wyrm.Details())yield return line;
         if(p is SummonedPawn {Repairable:true} construct)yield return ("Field repair",construct.RepairStatus);
         if(p is SummonedPawn {Winged:true} lion){
             yield return ("Innate abilities",lion.def.defName==SummonedPawn.Skywyrm?"Soar · Dragon breath":lion.champion?"Soar · Interpose":"Soar · Healing light");
@@ -132,7 +136,7 @@ public sealed partial class OriginComp
         Protection(lines);
         foreach(string line in lines)yield return ("Defense",line);
         if(lines.Count==0)yield return ("Defenses","Native armor and health rules");
-        float power=p.kindDef.combatPower;
+        float power=v.CombatPower;
         int levels=Active?build.Level:0;
         yield return ("Combat power",$"{power:0.#}   ·   CR {Experience.Rating(power,levels)}   ·   {levels} class levels");
         yield return ("Defeat reward",!v.CanReward?"Excluded":paidDefeat?"Already awarded":Experience.Defeat(power,levels)+" XP shared by eligible combatants");

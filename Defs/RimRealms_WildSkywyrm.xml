@@ -1,0 +1,107 @@
+<Defs>
+  <!-- Only the anatomy and natural weapons are shared with the summoned dragon. -->
+  <ThingDef ParentName="AnimalThingBase">
+    <defName>RimRealms_WildSkywyrm</defName>
+    <label>skywyrm</label>
+    <description>A sapphire-scaled dragon with swept golden horns. Its wings fold tightly against its back as it stalks prey. Behind its breastbone, a flame sac stores the fuel for its fiery breath.\n\nSkywyrms bear live young. A calf becomes a juvenile at one year and reaches maturity at three. An experienced handler can tame a skywyrm and train it to work alongside the colony.</description>
+    <statBases>
+      <MarketValue>2600</MarketValue>
+      <Wildness>0.94</Wildness>
+      <MoveSpeed>9</MoveSpeed>
+      <CarryingCapacity>90</CarryingCapacity>
+      <ArmorRating_Sharp>0.45</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.18</ArmorRating_Blunt>
+      <ComfyTemperatureMin>-15</ComfyTemperatureMin>
+      <ComfyTemperatureMax>55</ComfyTemperatureMax>
+      <FilthRate>3</FilthRate>
+    </statBases>
+    <comps>
+      <li Class="RimDND.SkywyrmProperties"/>
+    </comps>
+    <race>
+      <body>RR_SkywyrmBody</body>
+      <baseBodySize>2.3</baseBodySize>
+      <baseHealthScale>3.8</baseHealthScale>
+      <baseHungerRate>0.45</baseHungerRate>
+      <predator>true</predator>
+      <maxPreyBodySize>2.5</maxPreyBodySize>
+      <foodType>CarnivoreAnimal, OvivoreAnimal</foodType>
+      <leatherDef>Leather_Lizard</leatherDef>
+      <lifeExpectancy>120</lifeExpectancy>
+      <gestationPeriodDays>30</gestationPeriodDays>
+      <trainability>Advanced</trainability>
+      <manhunterOnTameFailChance>0.15</manhunterOnTameFailChance>
+      <manhunterOnDamageChance>0.5</manhunterOnDamageChance>
+      <soundEating>PredatorLarge_Eat</soundEating>
+      <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_BigBash_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
+      <lifeStageAges>
+        <li><def>AnimalBaby</def><minAge>0</minAge></li>
+        <li><def>AnimalJuvenile</def><minAge>1</minAge></li>
+        <li>
+          <def>AnimalAdult</def><minAge>3</minAge>
+          <soundWounded>Pawn_Thrumbo_Pain</soundWounded>
+          <soundDeath>Pawn_Thrumbo_Death</soundDeath>
+          <soundAngry>Pawn_Thrumbo_Angry</soundAngry>
+        </li>
+      </lifeStageAges>
+    </race>
+    <tools>
+      <li><label>fangs</label><capacities><li>Bite</li></capacities><power>23</power><cooldownTime>2</cooldownTime><linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup></li>
+      <li><label>left claw</label><capacities><li>Scratch</li></capacities><power>20</power><cooldownTime>1.7</cooldownTime><linkedBodyPartsGroup>FrontLeftPaw</linkedBodyPartsGroup></li>
+      <li><label>right claw</label><capacities><li>Scratch</li></capacities><power>20</power><cooldownTime>1.7</cooldownTime><linkedBodyPartsGroup>FrontRightPaw</linkedBodyPartsGroup></li>
+      <li><label>tail</label><capacities><li>Blunt</li></capacities><power>25</power><cooldownTime>2.2</cooldownTime><linkedBodyPartsGroup>RR_DrakeTail</linkedBodyPartsGroup></li>
+      <li><label>head</label><capacities><li>Blunt</li></capacities><power>12</power><cooldownTime>2</cooldownTime><linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup><ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable><chanceFactor>0.15</chanceFactor></li>
+    </tools>
+  </ThingDef>
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RimRealms_WildSkywyrm</defName>
+    <label>skywyrm</label>
+    <race>RimRealms_WildSkywyrm</race>
+    <combatPower>250</combatPower>
+    <canArriveManhunter>false</canArriveManhunter>
+    <ecoSystemWeight>1</ecoSystemWeight>
+    <lifeStages>
+      <li><label>skywyrm calf</label><labelPlural>skywyrm calves</labelPlural>
+        <bodyGraphicData>
+          <texPath>Things/RimRealms/Spirits/skywyrm</texPath>
+          <drawSize>1.3</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Iguana/Dessicated_Iguana</texPath>
+          <drawSize>1.3</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+      <li><label>young skywyrm</label><labelPlural>young skywyrms</labelPlural>
+        <bodyGraphicData>
+          <texPath>Things/RimRealms/Spirits/skywyrm</texPath>
+          <drawSize>1.95</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Iguana/Dessicated_Iguana</texPath>
+          <drawSize>1.95</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/RimRealms/Spirits/skywyrm</texPath>
+          <drawSize>2.6</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Iguana/Dessicated_Iguana</texPath>
+          <drawSize>2.6</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_RimRealms_WildSkywyrm</defName>
+    <packageId>rimdnd.attributes</packageId>
+    <race>RimRealms_WildSkywyrm</race>
+    <concept>Skywyrm</concept>
+    <types>Dragon</types>
+    <denyForms>true</denyForms>
+    <resistance>Fire</resistance>
+  </RimDND.CreatureProfileDef>
+</Defs>

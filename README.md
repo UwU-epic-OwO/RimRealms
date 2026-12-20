@@ -297,6 +297,24 @@ Select a spirit to toggle its automatic power. Its inspection panel shows the re
 | Fey | Briar sting | A hit deals 10 extra piercing damage. |
 | Skywyrm | Dragon breath | While drafted, breathe a 9-cell cone at the nearest visible foe every 6 seconds, dealing 24 fire damage to each enemy caught in it. |
 
+### Wild skywyrms
+
+![A calf, a juvenile and a trained adult in a test colony](Screenshots/SkyFamily.png)
+
+From day 15, a lone adult can visit a surface colony when the weather is mild and no active threats are present. Visits are at least 30 days apart. The skywyrm hunts for food and usually moves on after a day or two. Protect livestock and send a skilled handler. Each failed taming attempt carries a 15% chance of retaliation.
+
+Taming stops the migration. Skywyrms eat meat and eggs, bear live young and learn through RimWorld’s animal training system. They cost no spell slot. To stop future visits, turn off **Allow rare visits from wild skywyrms** under **World rules → World & creatures**. Existing animals stay.
+
+| Age | What the dragon can do |
+| --- | --- |
+| Under 1 | A calf fights in melee. |
+| 1 to 3 | A juvenile breathes fire for 12 damage in a 6-cell cone. Train **Attack** to unlock the command and **Auto breath**. |
+| 3 and up | An adult breathes fire for 24 damage in a 9-cell cone. Train **Guard** to unlock **Soar** for outdoor flights up to 15 cells. |
+
+Auto breath follows the dragon’s current enemy. The cone only damages visible hostiles. Flight and breath each recharge in six seconds. Both wings need at least half health for flight. Fire breath requires the same of the jaw and flame sac.
+
+### Summoned skywyrms
+
 **Summon Dragon** calls a sapphire skywyrm. Each wing needs at least half health to **Soar** outdoors. Its flame sac and jaw power its breath. A healthy jaw also lets it haul. The skywyrm resists fire. Older draconic spirits keep their original anatomy until dismissed.
 
 ### Field repairs

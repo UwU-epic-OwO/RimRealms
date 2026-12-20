@@ -63,17 +63,8 @@ public sealed partial class SummonedPawn
                 }
                 return;
             }
-            var axis=foes[0].Position-from;
             SpendGift(360,BattleCue.Kindle);
-            foreach(var foe in foes){
-                if(!foe.Spawned || foe.Map!=map || !Spawned || Dead)continue;
-                var to=foe.Position-from;
-                int dot=axis.x*to.x+axis.z*to.z;
-                if(dot<=0 || System.Math.Abs(axis.x*to.z-axis.z*to.x)>dot*.58f)continue;
-                CombatFeedback.Play(BattleCue.Kindle,foe.DrawPos,map,false);
-                using(TypedResistance.Spell(foe,this,DamageDefOf.Burn,"fireball"))
-                    foe.TakeDamage(new DamageInfo(DamageDefOf.Burn,24,.35f,-1,this));
-            }
+            DragonBody.Exhale(this,foes[0],foes,24);
             return;
         }
         if(champion || Aspect!="celestial" || !CanUseGift || (nextScan-=delta)>0)return;

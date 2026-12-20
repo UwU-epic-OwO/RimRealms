@@ -35,6 +35,9 @@ Harmony and Vanilla Expanded Framework are required. Other integrations below ar
 
 ### 2. Monster and dragon mod compatibility
 
+- [x] Add a native wild skywyrm with opt-out visits, age-scaled defeat XP, training, directed flight, automatic and manual breath, and wing-loss art. Verify taming, cooldowns and training across a reload with the Core test profile (`-rrsky`, then `-rrsky -rimdndreload` on WildSky).
+- [ ] Observe a full breeding cycle and natural departures in a long-running colony. Check predator pressure and raid balance before adding more large predators.
+
 - [ ] Pilot [Mooloh’s DnD Menagerie](https://steamcommunity.com/sharedfiles/filedetails/?id=2751849453). Test golems, rust monsters and creatures with unusual anatomy or attacks. Let the original mod handle existing behavior and avoid duplicate damage, abilities, loot and raid spawns.
 - [ ] Survey dragon mods, starting with Dragon’s Descent, and other fantasy wildlife and monster packs. Record package IDs, supported game versions, dependencies, creature definitions and permissions before implementing adapters.
 - [ ] Test dragon life stages, wings and flight, breath attacks, elemental immunity, melee fallback, taming, mounts and raid value. Check native melee and ranged attacks with each pack alone and together with Menagerie. Distinguish a true dragon from a humanoid Dragonborn.

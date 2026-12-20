@@ -87,7 +87,7 @@ public sealed partial class OriginComp
         if(party.Count==0)return;
         paidDefeat=true;
         int level=Active?build.Level:0;
-        float power=Caster.kindDef.combatPower;
+        float power=Creature.CombatPower;
         int pool=Experience.Defeat(power,level);
         string info=Caster.kindDef.label+"   ·   CR "+Experience.Rating(power,level)+"   ·   "+pool+" XP / "+party.Count;
         for(int i=0;i<party.Count;i++)

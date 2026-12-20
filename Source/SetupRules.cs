@@ -184,6 +184,8 @@ internal sealed class RulesPanel
                     WorldMode.Neutral=>"Display six 10s and suspend score editing and attribute effects. Stored rolls are preserved.",
                     WorldMode.ClassesOnly=>"Only classed pawns use attribute effects. You can still prepare a recruit’s scores before choosing a class.",
                     _=>"All eligible pawns use six attributes. Humanlike pawns also gain backstory bonuses."});
+                Toggle("Allow rare visits from wild skywyrms",ref o.wildDragons);
+                Note("Visitors can be tamed and trained. Turning this off only stops future visits.");
                 Toggle("Apply the world roll method to animal variation",ref o.rollSpecies);
                 Note(o.rollSpecies?"Roll deviations around the species template. Average rolls use 10 as the midpoint and 4d6 uses 12.":"Animals keep their species template with up to one point of variation per score.");
                 Toggle("Normalize animal effects on the human curve",ref o.normalizeAnimals);
