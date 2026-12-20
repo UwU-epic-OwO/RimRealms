@@ -135,7 +135,7 @@ Handlers include [ControlSpells](../Source/ControlSpells.cs), [BoonSpells](../So
 | Greater Invisibility | Complete | Concealment persists through attacks and casting. Truesight remains a counter. |
 | Hallucinatory Terrain | Redesign | Affects movement, aiming and recovery on selected foes. The terrain itself never changes for new arrivals. |
 | Phantasmal Killer | Complete | Combines flight with repeating psychic injury and retry saves. |
-| Creation | Redesign | Produces a permanent stack of 25 wood. Provide material and duration choices. |
+| Creation | Adapted | Choose permanent materials from a rank-based list. Higher slots increase yields or unlock rarer options. |
 | Dream | Adapted | A sleeping ally gets mood and rest benefits. Remote contact and nightmares remain open. |
 | Mislead | Redesign | Applies weaker weapon damage and worse saves to one foe. The caster gains neither a decoy nor concealment. |
 | Seeming | Redesign | Area concealment breaks individually on offense. Needs appearance or identity changes to distinguish it from mass invisibility. |

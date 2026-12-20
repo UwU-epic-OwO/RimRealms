@@ -13,8 +13,8 @@ public sealed partial class OriginComp
         ("script","Illusory Script",1,704,"Illusion","Trace a luminous seal on clear ground. Select the seal to write, revise or erase a message for your colony. Its words appear only on inspection."),
         ("waterBreathing","Water Breathing",3,705,"Transmutation","Choose a point. Up to ten allies within 6 visible cells breathe freely in water. They shed the movement penalties of shallow water and snow for one colony day. Impassable water remains impassable."),
         ("arcaneLock","Arcane Lock",2,680,"Abjuration","Seal a colony door against forced entry. It closes when clear and repairs 25 damage every 3 seconds. Ordinary passage remains possible. You may ward one door at a time."),
-        ("shadowCreation","Creation",5,681,"Illusion","Draw 25 units of wood from shadow and bind them into ordinary timber. Choose clear ground for the stack. The timber remains after the spell ends."),
-        ("fabricate","Fabricate",4,682,"Transmutation","Carve a loose, unreserved stone chunk into 20 blocks of the same stone. Leave space nearby for the blocks."),
+        ("shadowCreation","Creation",5,681,"Illusion","Choose a permanent stack of timber, cloth or stone blocks. Cast at higher ranks for larger stacks or rarer materials, from steel at rank 6 to uranium at rank 9."),
+        ("fabricate","Fabricate",4,682,"Transmutation","Choose a working bench with a production bill. You gather the ingredients as usual, then finish the work in an instant using your skill. You may resume your own unfinished work. If interrupted, return to the same bill within one day."),
         ("controlWater","Control Water",4,683,"Transmutation","Draw water from a nearby lake or river to extinguish visible fires within 9 cells of your chosen point. A water tile must lie within 9 visible cells of the point."),
         ("purifyFood","Purify Food and Drink",1,684,"Transmutation","Purify fresh food within 3 visible cells. Remove food poisoning and reset spoilage. Rotten food, corpses and forbidden or reserved stacks remain untouched."),
         ("moveEarth","Move Earth",6,685,"Transmutation","Turn exposed sand and gravel into soil within 3 visible cells. Occupied cells, floors, pollution and existing plants are left alone."),
@@ -43,6 +43,7 @@ public sealed partial class OriginComp
     int waterBreathingUntil;
     internal bool BreathingWater=>waterBreathingUntil>PowerTick;
     void ExposeCraft(){
+        ExposeIndustry();
         Scribe_Values.Look(ref waterBreathingUntil,"rrWaterBreathing");
         if(Scribe.mode==LoadSaveMode.Saving && lockedDoor==null && hostedBed==null)return;
         Scribe_References.Look(ref lockedDoor,"rrSpellLock");
@@ -81,19 +82,12 @@ public sealed partial class OriginComp
     bool CraftLoose(Thing t)=>t.Spawned && t.Map==Caster.Map && t.def.category==ThingCategory.Item &&
         t is not Corpse && t.def.EverHaulable && !t.IsForbidden(Caster) && !t.IsForbidden(Faction.OfPlayer) &&
         !t.IsBurning() && !t.Map.reservationManager.IsReserved(t);
-    static ThingDef StoneBlocks(Thing t)=>t.def.defName switch{
-        "ChunkGranite"=>ThingDef.Named("BlocksGranite"),
-        "ChunkSlate"=>ThingDef.Named("BlocksSlate"),
-        "ChunkMarble"=>ThingDef.Named("BlocksMarble"),
-        "ChunkSandstone"=>ThingDef.Named("BlocksSandstone"),
-        "ChunkLimestone"=>ThingDef.Named("BlocksLimestone"),
-        _=>null
-    };
+
     bool CraftClear(IntVec3 c)=>c.InBounds(Caster.Map) && !c.Fogged(Caster.Map) && c.Standable(Caster.Map) &&
         !c.GetThingList(Caster.Map).Any() && !Caster.Map.reservationManager.IsReserved(c);
     IEnumerable<IntVec3> CraftArea(IntVec3 center,float r)=>GenRadial.RadialCellsAround(center,r,true).Where(c=>
         c.InBounds(Caster.Map) && !c.Fogged(Caster.Map) && (c==center || GenSight.LineOfSight(center,c,Caster.Map,true)));
-    IntVec3 BlockLanding(IntVec3 cell)=>CraftArea(cell,2).Where(c=>c!=cell && CraftClear(c)).DefaultIfEmpty(IntVec3.Invalid).First();
+
     IntVec3 ShelfCell(Thing t){
         var map=Caster.Map;
         foreach(var shelf in map.listerBuildings.allBuildingsColonist.OfType<Building_Storage>()){
@@ -111,7 +105,7 @@ public sealed partial class OriginComp
         "mansion"=>t is Building_Bed bed && bed.Faction==Caster.Faction && !bed.ForPrisoners && !bed.IsBurning() &&
             cell.GetRoom(Caster.Map)?.PsychologicallyOutdoors==false,
         "secretChest"=>CraftLoose(t) && !StoreUtility.IsInAnyStorage(t) && t.GetStatValue(StatDefOf.Mass)*t.stackCount<=150 && ShelfCell(t).IsValid,
-        "fabricate"=>CraftLoose(t) && t.stackCount==1 && StoneBlocks(t)!=null && BlockLanding(cell).IsValid,
+
         _=>false
     });
     bool PlantableSoil(IntVec3 c)=>CraftClear(c) && c.GetTerrain(Caster.Map).defName is "Sand" or "Gravel" &&
@@ -129,6 +123,7 @@ public sealed partial class OriginComp
         if(!Caster.Spawned || !cell.IsValid || !cell.InBounds(Caster.Map) || cell.Fogged(Caster.Map) ||
             !Caster.Position.InHorDistOf(cell,18) || !GenSight.LineOfSight(Caster.Position,cell,Caster.Map,true))return false;
         return id switch{
+            "fabricate"=>FabricationSite(cell.GetEdifice(Caster.Map) as Building_WorkTable),
             "waterBreathing"=>WaterParty(cell).Any(),
             "script" or "shadowCreation"=>CraftClear(cell),
             "controlWater"=>CraftArea(cell,9).Any(c=>c.GetTerrain(Caster.Map).IsWater) &&
@@ -163,15 +158,9 @@ public sealed partial class OriginComp
                 TickCraft();
                 break;
             case "shadowCreation":
-                var wood=ThingMaker.MakeThing(ThingDefOf.WoodLog);
-                wood.stackCount=Math.Min(25,wood.def.stackLimit);
-                GenSpawn.Spawn(wood,cell,map);
-                break;
-            case "fabricate":
-                var rock=CraftObject(id,cell);
-                var blocks=ThingMaker.MakeThing(StoneBlocks(rock));
-                blocks.stackCount=Math.Min(20,blocks.def.stackLimit);
-                if(GenPlace.TryPlaceThing(blocks,BlockLanding(cell),map,ThingPlaceMode.Direct))rock.Destroy();
+                var material=ThingMaker.MakeThing(ThingDef.Named(creationMaterial??"WoodLog"));
+                material.stackCount=CreationYield(material.def.defName,rank);
+                GenSpawn.Spawn(material,cell,map);
                 break;
             case "secretChest":
                 var item=CraftObject(id,cell);

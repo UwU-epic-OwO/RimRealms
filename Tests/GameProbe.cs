@@ -116,6 +116,9 @@ public sealed partial class GameProbe : GameComponent
         {
             frames++;
             if(frames==1 && GenCommandLine.CommandLineArgPassed("rrframeworks"))FrameworkChecks.Verify(Check,Report);
+            if(GenCommandLine.CommandLineArgPassed("rrindustry")){
+                IndustryTrial(Check);return;
+            }
             if(GenCommandLine.CommandLineArgPassed("rrtrial")){
                 BeastTrial(Check,Report);return;
             }

@@ -9,6 +9,7 @@ public sealed partial class OriginComp
 {
     static bool Concentration(string id)=>ZoneConcentration(id) || StrikeSpell(id) && StrikeConcentration(id) || BoonSpell(id) && BoonConcentration(id) || ControlSpell(id) && ControlConcentration(id) || FormSpell(id) || id is "magicJar" or "gate" or "hold" or "haste" or "web" or "daggers" or "tentacles" or "cloudkill";
     string Duration(string id)=>Sustain(id)?"Until dismissed or lost":id switch{
+        "weather"=>"8 colony hours","fabricate"=>"One bill within a day",
         "createUndead"=>"3 colony days","stopTime"=>"6 seconds",
         "ropeTrick"=>"Up to 30 seconds","astralScout"=>"60 seconds","refugePlane"=>"12 seconds",
         _ when CallSpell(id)=>CallDuration(id),
@@ -92,6 +93,7 @@ public sealed partial class OriginComp
     internal IEnumerable<(string label,string value)> SpellNotes(int i){
         string id=Pages[i].id;
         if(Prophecy.Oracle(id))yield return ("Omens","A scheduled event may still be cancelled. Cycles show opportunities, and random events can arise without warning.");
+        if(id=="shadowCreation")yield return ("Higher ranks","Right-click in the tray to choose a higher slot before picking materials.");
         if(id=="wish")yield return ("Artifact","A new hostile ancient arrives 4–8 cells away wielding the requested legendary weapon. This leaves existing relics and quest characters untouched.");
         if(id=="pwk")yield return ("Control","Manual player casts only. Aim at a foe to preview the outcome. The word checks vitality again when you finish casting.");
         if(id is "pwk" or "pws")yield return ("Vitality","A transformed target uses the remaining vitality of its form. Add class hit points, Tough and Constitution to the body's base vitality, then scale the total by current health.");

@@ -8,7 +8,7 @@ The [shared creature design](CreatureDesign.md) defines how the following conten
 
 ## Core release checks
 
-- [ ] Use the [362-spell audit](SpellAudit.md) and player answers to prioritize redesigns. Verify modded item generation, age reversal, research, modded storyteller fallbacks and save reload during Wish warmup.
+- [ ] Use the [362-spell audit](SpellAudit.md) and [spell decisions](SpellDecisions.md) to resolve major redesigns and verify them in game before the mixed-colony milestone. Verify modded item generation, age reversal, research, modded storyteller fallbacks and save reload during Wish warmup.
 
 - [ ] When dimensions exist, extend Gate, Plane Shift, Astral Projection and Demiplane through the shared travel rules. Keep their local uses available.
 

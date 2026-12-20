@@ -64,7 +64,10 @@ public sealed partial class OriginComp
     string DivineProblem(string id,int rank,bool releasing,bool automatic)
     {
         int i=DivineIndex(id);
-        if(!AvailablePage(i) || (Pages[i].rank!=rank && !((id=="daggers" || Blast(id) || StrikeSpell(id) && StrikeUpcast(id)) && rank>Pages[i].rank && rank<=9) && !(rank==0 && OptionalRitual(id))) || !Prepared(id))return "Prepare this spell first";
+        if(!AvailablePage(i) || (Pages[i].rank!=rank && !((id is "daggers" or "shadowCreation" || Blast(id) || StrikeSpell(id) && StrikeUpcast(id)) && rank>Pages[i].rank && rank<=9) && !(rank==0 && OptionalRitual(id))) || !Prepared(id))return "Prepare this spell first";
+        if(id=="fabricate" && Caster.Drafted)return "Undraft to work at a bench";
+        if(id=="fabricate" && Fabricating)return "Finish the enchanted bill at "+fabricationTable.LabelShort+" · "+Remaining(fabricationUntil);
+        if(id=="weather" && !SkyWard.Options(Caster.Map).Any())return "No suitable weather for this map";
         if(id=="rebuke" && !RebukeReady)return "Requires a recent attacker within 18 cells and a free reaction";
         if(!releasing && CastingSpell)return "Already casting";
         if(!releasing && Caster.stances.FullBodyBusy && !(automatic && WeaponRecovery))return "Busy with another action";
@@ -129,7 +132,7 @@ public sealed partial class OriginComp
                 Description=SpellSummary(i),Disabled=CastProblem(id,rank)??(self && !DivineTarget(id,Caster,false)?"Already active":null),
                 CanAuto=AutomaticPrayer(id),CanReserve=rank>0 && AutomaticPrayer(id),
                 Policy=id=="rebuke"?"Return fire after 20 / 10 / any damage.":AutoDefense(id)?DefensePolicy(id):AutoOffense(id)?OffensePolicy(id):"Downed or critical / also bleeding or below 70% / any eligible injury. Drafted allies and civilians are eligible.",
-                ChooseRank=StrikeSpell(id) && StrikeUpcast(id) && (Capacity(rank+1)>0 || PactTier>rank)?()=>ChooseStrike(id):id=="daggers" && Capacity(3)>0?ChooseDaggers:Blast(id) && (Capacity(rank+1)>0 || PactTier>rank)?()=>ChooseBlast(id):null,
+                ChooseRank=id=="shadowCreation" && Capacity(6)>0?CreationRanks:StrikeSpell(id) && StrikeUpcast(id) && (Capacity(rank+1)>0 || PactTier>rank)?()=>ChooseStrike(id):id=="daggers" && Capacity(3)>0?ChooseDaggers:Blast(id) && (Capacity(rank+1)>0 || PactTier>rank)?()=>ChooseBlast(id):null,
                 RitualCast=OptionalRitual(id)?()=>{
                     var problem=CastProblem(id,0);
                     if(problem==null){if(self)BeginSpell(id,0,Caster);else AimPrayer(id,0);}

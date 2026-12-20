@@ -42,7 +42,7 @@ public sealed partial class OriginComp
         var map=Caster.Map;
         CombatFeedback.Play(BattleCue.Grace,cell.ToVector3Shifted(),map);
         if(id=="weather"){
-            map.weatherManager.TransitionTo(map.weatherManager.RainRate>.01f?WeatherDefOf.Clear:DefDatabase<WeatherDef>.GetNamed("Rain"));
+            map.GetComponent<SkyWard>().Apply(WeatherDef.Named(chosenWeather));
             return;
         }
         if(id=="goodberry"){

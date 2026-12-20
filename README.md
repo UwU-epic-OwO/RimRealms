@@ -55,6 +55,10 @@ Bastion of Law, the draconic ward, Arcane Ward and an active Shield spell absorb
 
 Open **Attributes** for a pawn's abilities and theme. Classed colonists get a larger sheet with in-place pages for class features, proficiencies, spells and all effects. When points are available, use + and − beside the scores on **Abilities**. Preview the effects, then apply one or more points. Unspent points carry over. Origins sits beneath the theme selector. The button beside the level crest opens the separate planner. The **Classes** command on the map opens the planner even between levels. **Level up** replaces it when enough XP is banked.
 
+**Fabricate** works on a production bench with an active bill. Undraft the caster and target the bench. The caster collects ingredients, then completes one work phase immediately. Vanilla recipe unlocks, skill, quality, restrictions and storage apply. Interrupted work can resume on the same bill within a colony day. A loose stone chunk alone is no longer a valid target.
+
+**Creation** produces permanent goods. Right-click to choose a higher slot for more materials, including steel at rank 6, chemfuel at 7, plasteel at 8 and uranium at 9. **Control Weather** offers choices appropriate to the biome and temperature, with dangerous weather listed separately. Target open sky to override that map’s weather for eight colony hours. The source of forced weather continues to run.
+
 **Wish** can now grant goods, youth, knowledge or a legendary weapon. A newly generated hostile ancient appears 4–8 cells from the caster wielding the legendary weapon. Ordinary item wishes support eligible tradeable vanilla and modded items up to Masterwork. Existing quest artifacts and their owners are untouched.
 
 **Augury** reads the coming day. **Divination**, **Commune** and **Contact Other Plane** look a week ahead. The reading distinguishes scheduled attempts from possible storyteller windows. Select a point for the local reading, then use the lower left button to inspect it. Foresight warns of queued threats within its duration. See the [audit and design decisions](Design/SpellAudit.md).

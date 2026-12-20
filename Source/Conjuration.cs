@@ -119,6 +119,8 @@ public sealed partial class OriginComp
         return IntVec3.Invalid;
     }
     void AimGround(string id,int rank){
+        if(id=="weather"){WeatherChoices();return;}
+        if(id=="shadowCreation"){ChooseMaterial(rank);return;}
         if(id=="circle"){PlanJourney(true);return;}
         if(id=="teleport"){
             Find.WindowStack.Add(new FloatMenu(new(){
@@ -182,11 +184,12 @@ public sealed partial class OriginComp
         bool valid=(party==null || id=="teleport" && arrivals!=null) && CastProblem(id,rank,true)==null && GroundTarget(id,cell) &&
             (id=="greatGate"?passenger!=null && passenger==cell.GetFirstPawn(Caster.Map):landing.IsValid?CanCarryPassenger(id) && DoorPassenger(passenger) && DoorLanding(cell,landing):passenger==null);
         CancelCast(valid);
-        if(!valid)return false;
+        if(!valid || !ValidIndustry(id,rank,cell))return false;
         PayMaterial(id);
         rank=PayCast(id,rank);
         (divineReady??=new())[id]=PowerTick+360;
         if(CallSpell(id)){CastCall(id,cell,rank);return true;}
+        if(id=="fabricate")return true;
         if(CraftSpell(id)){CastCraft(id,cell,rank);return true;}
         if(DivinationSpell(id)){CastDivination(id,cell,rank);return true;}
         if(WaySpell(id)){CastWay(id,cell,rank);return true;}

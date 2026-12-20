@@ -37,7 +37,7 @@ public sealed partial class OriginComp
             ["stoneShape"]=("Stone Shape",4,"Transmutation","Cleric Druid Wizard",3,"Knit together the stonework of colony structures in the area. Each damaged stone structure recovers up to 250 durability."),
             ["knock"]=("Knock",2,"Transmutation","Bard Sorcerer Wizard",1,"Swing one nearby colony door open, even from a distance. The door can close again normally."),
             ["findTraps"]=("Find Traps",2,"Divination","Cleric Druid Ranger",12,"Mark every visible trap in the area. You learn its location without disturbing it."),
-            ["weather"]=("Control Weather",8,"Transmutation","Cleric Druid Wizard",0,"Call down rain over the map, or part the clouds if rain is already falling. Normal weather resumes on its own."),
+            ["weather"]=("Control Weather",8,"Transmutation","Cleric Druid Wizard",0,"Select local weather suited to the biome and temperature, then choose open sky. Your choice prevails for eight colony hours. Dangerous weather has a separate list. Forced weather returns afterward if its source persists."),
             ["detectMagic"]=("Detect Magic",1,"Divination","Bard Cleric Druid Paladin Ranger Sorcerer Wizard",10,"Read the magical traces around creatures in sight. Reveal transformations, concentration and active enchantments."),
             ["detectPoison"]=("Detect Poison and Disease",1,"Divination","Cleric Druid Paladin Ranger",10,"Reveal nearby creatures suffering from toxic buildup, food poisoning or an immunizable illness."),
             ["detectEvil"]=("Detect Evil and Good",1,"Divination","Cleric Paladin",10,"Sense nearby undead and summoned creatures. The spell identifies their nature regardless of allegiance."),

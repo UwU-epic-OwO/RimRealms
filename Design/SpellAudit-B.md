@@ -110,7 +110,7 @@ Check colony effects in [UtilityGround](../Source/UtilityGround.cs), [CraftSpell
 | Water Breathing | Adapted | Removes movement costs from shallow water and snow for up to ten allies. Deep water remains impassable. |
 | Water Walk | Adapted | Triples movement on passable water terrain for up to ten travelers. Cannot bridge deep water. |
 | Control Water | Redesign | Extinguishes fires near visible water. Overlaps Create or Destroy Water and offers no flood or flow control. |
-| Fabricate | Redesign | Converts one loose stone chunk to matching blocks. Craft recipes, material selection and quality need a design. |
+| Fabricate | Adapted | A workbench bill supplies the unlocked recipe and actual ingredients. The caster performs the job with normal skill and instant production. On interruption, the same bill stays charged for one day. |
 | Polymorph | Complete | Beast form supplies six scores and limits casting. Unwilling targets can save. |
 | Stone Shape | Redesign | Repairs nearby damaged stone structures by up to 250 HP. Cannot reshape walls or carve openings. |
 | Stoneskin | Complete | Halves bludgeoning, piercing and slashing damage through the typed resistance system. |
@@ -126,7 +126,7 @@ Check colony effects in [UtilityGround](../Source/UtilityGround.cs), [CraftSpell
 | Reverse Gravity | Adapted | Repeated blunt impacts and prone simulate dropping creatures in a two-dimensional combat space. |
 | Sequester | Redesign | Hostile targeting, immobilization and direct damage immunity overlap Banishment. No voluntary ally or object storage. |
 | Animal Shapes | Redesign | Nearby drafted allies all assume grizzly form. No choice of species or per-recipient transformation. |
-| Control Weather | Redesign | Toggles rain and clear weather. No selectable forecast, temperature or modded weather options. |
+| Control Weather | Adapted | Select compatible biome weather for eight hours, with hazards listed separately. Forced weather resumes if its source persists. |
 | Earthquake | Complete | Recurring tremors damage structures and creatures, with a save against knockdown. Siege use risks collateral damage. |
 | Shapechange | Complete | Repeated form changes preserve mental scores, remaining vitality and duration with a six-second interval. |
 | Time Stop | Redesign | Stuns visible hostiles in eighteen cells for six seconds. Allies, projectiles and environmental processes continue. |
