@@ -28,6 +28,7 @@ public sealed partial class SummonedPawn
     }
     internal bool WingsSound=>Winged && DragonBody.SoundWings(this,WingDef);
     string Grounded(){
+        if(DragonRiding.Occupied(this))return "Dismount before taking flight";
         if(!WingsSound)return "Both wings need at least half health";
         if(!Spawned || !Drafted)return "Draft to fly";
         if(Downed || InMentalState || !this.Awake() || stances.stunner.Stunned || stances.FullBodyBusy ||

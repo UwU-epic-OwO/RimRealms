@@ -1,0 +1,140 @@
+using System;
+using System.Linq;
+using RimWorld;
+using Verse;
+using Verse.AI;
+
+namespace RimDND;
+
+public sealed partial class OriginComp
+{
+    internal void RideFight(Action<bool,string> check,Action<string> log){
+        var map=Caster.Map;
+        var origin=GenRadial.RadialCellsAround(Caster.Position,45,false).First(c=>c.DistanceToSquared(Caster.Position)>144 &&
+            Enumerable.Range(0,10).All(i=>{
+                var cell=c+IntVec3.East*i;
+                return cell.InBounds(map) && cell.Standable(map) && !cell.Roofed(map) && !cell.Fogged(map) &&
+                    cell.GetEdifice(map)==null && cell.GetFirstPawn(map)==null && cell.GetCover(map)==null && !cell.ContainsStaticFire(map);
+            }));
+        Pawn Spawn(PawnKindDef k,Faction faction,int offset,float age=6f){
+            var p=PawnGenerator.GeneratePawn(new PawnGenerationRequest(k,faction,tile:map.Tile,forceGenerateNewPawn:true,
+                canGeneratePawnRelations:false,allowPregnant:false,fixedBiologicalAge:age));
+            GenSpawn.Spawn(p,origin+IntVec3.East*offset,map);
+            return p;
+        }
+        Pawn Train(string kind,float age=6){
+            var p=Spawn(PawnKindDef.Named(kind),Faction.OfPlayer,0,age);
+            foreach(var skill in new[]{TrainableDefOf.Tameness,TrainableDefOf.Obedience,TrainableDefOf.Release})
+                p.training.Train(skill,Caster,true);
+            return p;
+        }
+        var rider=Spawn(PawnKindDefOf.Colonist,Faction.OfPlayer,0,28);
+        rider.drafter.Drafted=true;
+        var dragon=Train(SkywyrmComp.Race);
+        var d=dragon.GetComp<SkywyrmComp>();
+        d.manualOnly=true;
+        check(d.FlightBlock==null && d.BreathBlock==null,"Healthy skywyrm ready");
+        var gu=AppDomain.CurrentDomain.GetAssemblies().Single(a=>a.GetName().Name=="GiddyUpCore");
+        var eligibility=gu.GetType("GiddyUp.IsMountableUtility").GetMethod("IsMountable");
+        bool Eligible(Pawn p){
+            object[] args={p,null,rider,true,true,true,null};
+            bool result=(bool)eligibility.Invoke(null,args);
+            log(p.def.defName+" rider eligibility "+args[1]);
+            return result;
+        }
+        check(Eligible(dragon),"Giddy-Up accepts a trained adult skywyrm");
+        var mount=gu.GetType("GiddyUp.MountUtility");
+        var go=mount.GetMethod("GoMount");
+        go.Invoke(null,new object[]{rider,dragon,Enum.Parse(go.GetParameters()[2].ParameterType,"Instant"),null,null});
+        for(int i=0;i<10;i++)Find.TickManager.DoSingleTick();
+        log($"Ride {rider.CurJobDef} {dragon.CurJobDef} {dragon.CurJobDef?.modContentPack?.PackageIdPlayerFacing} {dragon.Position} {rider.Position}");
+        check(DragonRiding.Rider(dragon)==rider && DragonRiding.Mount(rider)==d,"Giddy-Up mounted pair");
+        check(d.FlightBlock?.StartsWith("Dismount")==true && !d.Fly(origin+IntVec3.East) && dragon.Spawned,"Mounted soar blocked safely");
+        check(rider.GetGizmos().OfType<Command_Action>().Count(g=>g.defaultLabel=="Fire breath")==1,"Rider has one breath control");
+        var goal=origin+IntVec3.East*2;
+        check(rider.jobs.TryTakeOrderedJob(JobMaker.MakeJob(JobDefOf.Goto,goal),requestQueueing:false),"Mounted travel order");
+        for(int i=0;i<100 && rider.Position!=goal;i++)Find.TickManager.DoSingleTick();
+        for(int i=0;i<3;i++)Find.TickManager.DoSingleTick();
+        check(rider.Position==goal && dragon.Position==goal && DragonRiding.Mount(rider)==d,"Rider and dragon move together");
+        var target=Spawn(PawnKindDefOf.Pirate,Faction.OfPirates,5,31);
+        target.apparel.DestroyAll();
+        var ally=Spawn(PawnKindDef.Named("Muffalo"),Faction.OfPlayer,3);
+        float Damage(Pawn p)=>p.health.hediffSet.hediffs.OfType<Hediff_Injury>().Sum(h=>h.Severity);
+        var before=(Damage(target),Damage(rider),Damage(ally));
+        check(d.Fire(target) && (target.Dead || Damage(target)>before.Item1) && Damage(rider)==before.Item2 &&
+            Damage(ally)==before.Item3 && !d.Fire(target),"Mounted fire breath damages enemy, spares rider and ally, respects cooldown");
+        if(target.Spawned)target.Destroy();
+        mount.GetMethod("Dismount").Invoke(null,new object[]{rider,dragon,null,true,default(IntVec3),false,false});
+        for(int i=0;i<12;i++)Find.TickManager.DoSingleTick();
+        check(!DragonRiding.Riding(rider) && DragonRiding.Mount(rider)==null && !DragonRiding.Occupied(dragon),"Dismount releases controls and mount");
+        check(!Eligible(Train(SkywyrmComp.Frost,1.5f)),"Juveniles cannot be ridden");
+        foreach(string kind in new[]{SkywyrmComp.Frost,SkywyrmComp.Storm,SkywyrmComp.Venom,"AA_Behemoth","AA_DecayDrake","DND_FaerieDragon"}){
+            var animal=Train(kind);
+            bool allowed=Eligible(animal);
+            if(SkywyrmComp.IsNative(animal))check(allowed,"Adult mount "+kind);
+            animal.Destroy();
+        }
+        var storm=Train(SkywyrmComp.Storm);
+        var comp=storm.GetComp<SkywyrmComp>();
+        comp.manualOnly=true;
+        Hediff Hit(string part,float fraction){
+            var b=storm.RaceProps.body.AllParts.First(x=>x.def.defName==part);
+            var h=HediffMaker.MakeHediff(HediffDef.Named("Bruise"),storm,b);
+            h.Severity=b.def.GetMaxHealth(storm)*fraction;
+            storm.health.AddHediff(h);
+            return h;
+        }
+        var wing=Hit("RR_DrakeWing",.35f);
+        check(comp.FlightBlock==null,"Light wing damage permits flight");
+        wing.Severity=wing.Part.def.GetMaxHealth(storm)*.65f;
+        check(!comp.Wings && !comp.Fly(origin+IntVec3.East) && comp.BreathBlock==null,"Severe wing damage grounds without disabling breath");
+        storm.health.RemoveHediff(wing);
+        check(comp.Wings && comp.FlightBlock==null,"Healing a wing restores flight");
+        foreach(var part in new[]{"AnimalJaw","RR_FlameSac"}){
+            var wound=Hit(part,.65f);
+            check(!comp.BreathOrgans && comp.BreathBlock!=null && comp.Wings,part+" blocks breath independently");
+            storm.health.RemoveHediff(wound);
+        }
+        storm.health.AddHediff(HediffDefOf.MissingBodyPart,wing.Part);
+        var enemy=Spawn(PawnKindDefOf.Pirate,Faction.OfPirates,5,30);
+        enemy.apparel.DestroyAll();
+        float damage=Damage(enemy);
+        check(!comp.Wings && comp.Fire(enemy) && (enemy.Dead || Damage(enemy)>damage),"Grounded storm dragon hits with lightning");
+        Eligible(storm);
+        if(enemy.Spawned)enemy.Destroy();
+        var frost=Train(SkywyrmComp.Frost);
+        var ice=frost.GetComp<SkywyrmComp>();
+        var knight=Spawn(PawnKindDefOf.Colonist,Faction.OfPlayer,0,25);
+        knight.drafter.Drafted=true;
+        check(Eligible(frost),"Frost dragon eligible for mounted orders");
+        go.Invoke(null,new object[]{knight,frost,Enum.Parse(go.GetParameters()[2].ParameterType,"Try"),null,null});
+        for(int i=0;i<1200 && !DragonRiding.Riding(knight);i++)Find.TickManager.DoSingleTick();
+        log($"Mount job {knight.CurJobDef} {frost.CurJobDef}");
+        check(DragonRiding.Rider(frost)==knight,"Giddy-Up completes the ordinary mount job");
+        var foe=Spawn(PawnKindDefOf.Pirate,Faction.OfPirates,7,30);
+        foe.apparel.DestroyAll();
+        foe.stances.stunner.StunFor(360,knight);
+        float first=Damage(foe);
+        check(knight.jobs.TryTakeOrderedJob(JobMaker.MakeJob(JobDefOf.AttackMelee,foe),requestQueueing:false),"Mounted attack order");
+        for(int i=0;i<32 && ice.BreathBlock==null;i++)Find.TickManager.DoSingleTick();
+        log($"Rider targeting {knight.CurJobDef} {ice.BreathBlock} range {foe.Position.DistanceTo(knight.Position)}");
+        check(ice.BreathBlock?.StartsWith("Ready")==true && (foe.Dead || Damage(foe)>first),"Mounted automatic frost breath follows rider");
+        if(foe.Spawned)foe.Destroy();
+        for(int i=0;i<4;i++)Find.TickManager.DoSingleTick();
+        check(DragonRiding.Mount(knight)==ice,"Riding continues after breath");
+        Find.Selector.ClearSelection();
+        Find.Selector.Select(knight);
+        Find.CameraDriver.SetRootPosAndSize(knight.DrawPos,7f);
+    }
+    internal void RideReload(Action<bool,string> check,Action<string> log){
+        var frost=Caster.Map.mapPawns.AllPawnsSpawned.Single(p=>p.def.defName==SkywyrmComp.Frost && p.ageTracker.Adult);
+        var rider=DragonRiding.Rider(frost);
+        var ice=frost.GetComp<SkywyrmComp>();
+        Find.Selector.ClearSelection();
+        Find.Selector.Select(rider);
+        Find.CameraDriver.SetRootPosAndSize(rider.DrawPos,7f);
+        log($"Reload {rider} {frost.CurJobDef} {ice.BreathBlock}");
+        check(rider!=null && DragonRiding.Mount(rider)==ice && ice.FlightBlock?.StartsWith("Dismount")==true &&
+            ice.BreathBlock?.StartsWith("Ready")==true,"Reload restores pairing, flight guard and breath cooldown");
+    }
+}

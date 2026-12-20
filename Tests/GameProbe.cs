@@ -116,6 +116,48 @@ public sealed partial class GameProbe : GameComponent
         {
             frames++;
             if(frames==1 && GenCommandLine.CommandLineArgPassed("rrframeworks"))FrameworkChecks.Verify(Check,Report);
+            if(GenCommandLine.CommandLineArgPassed("rrfight")){
+                if(frames>=10)
+                    foreach(var window in Find.WindowStack.Windows.Where(w=>w.layer==WindowLayer.Dialog && w.GetType().Name.Contains("Faction")).ToArray())window.Close(false);
+                if(frames==12){
+                    Find.TickManager.Pause();
+                    subject=Find.CurrentMap.mapPawns.FreeColonistsSpawned.First(p=>p.Awake() && !p.WorkTagIsDisabled(WorkTags.Violent));
+                    var test=subject.GetComp<OriginComp>();
+                    if(reload){
+                        test.RideReload(Check,Report);
+                        Report("Ride reload complete");
+                        endDemo=frames;
+                        fired=true;
+                        return;
+                    }
+                    test.WingFight(Check,Report);
+                    test.BehemothFight(Check,Report);
+                    startTick=GenTicks.TicksGame;
+                }
+                if(frames>=12 && !fired){
+                    Find.TickManager.Pause();
+                    for(int i=0;i<8;i++)Find.TickManager.DoSingleTick();
+                    if(GenTicks.TicksGame-startTick>=340){
+                        fired=true;
+                        Find.TickManager.Pause();
+                        var test=subject.GetComp<OriginComp>();
+                        test.VerifyBehemothFight(Check,Report);
+                        test.RideFight(Check,Report);
+                        Report("Dragon combat complete");
+                        endDemo=frames;
+                    }
+                }
+                if(fired && reload){
+                    if(frames==endDemo+12)Shot("SaddleReload");
+                    if(frames==endDemo+18)UnityEngine.Application.Quit();
+                }
+                if(fired && !reload){
+                    if(frames==endDemo+8)Shot("Saddle");
+                    if(frames==endDemo+12)GameDataSaveLoader.SaveGame("RideCheck");
+                    if(frames==endDemo+20)UnityEngine.Application.Quit();
+                }
+                return;
+            }
             if(GenCommandLine.CommandLineArgPassed("rrmonsters")){
                 if(frames==12){
                     Find.TickManager.Pause();

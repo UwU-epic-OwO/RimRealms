@@ -399,6 +399,16 @@ Taming stops the migration. Skywyrms eat meat and eggs, bear live young and lear
 
 Auto breath follows the dragon’s current enemy. Breath only affects visible hostiles. Flight and breath each recharge in six seconds. Both wings need at least half health for flight. Breath requires the same of the jaw and breath sac.
 
+### Riding dragons
+
+[Giddy-Up 2 Continued](https://steamcommunity.com/sharedfiles/filedetails/?id=3674332861) is optional. Tame an adult skywyrm, teach it Attack, then use Giddy-Up’s mount order. All four elemental variants qualify under the default settings. The rider’s equipment, the mount’s condition and Giddy-Up settings still matter.
+
+Select the rider to aim a breath or toggle **Auto breath**. The rider and dragon share one cooldown and one toggle. Automatic breath checks the rider’s target first. Breath ignores allies. Dismount before using **Soar** or the rider’s own winged flight.
+
+The Creature tab shows each skywyrm wing, the jaw and the breath sac. A wing below half health grounds the dragon. An injured jaw or breath sac below half health prevents breath. Healing above the threshold restores that ability. A grounded dragon can still carry a rider if Giddy-Up allows it.
+
+Alpha Animals’ Forsaken behemoth is eligible under default mount settings. Its breath remains under Alpha Animals’ control. The decay drake and faerie dragon are excluded by Giddy-Up’s default settings. Menagerie’s faerie dragon gives euphoric haze to its master, even after losing a wing.
+
 ### Summoned skywyrms
 
 **Summon Dragon** calls a sapphire skywyrm. Each wing needs at least half health to **Soar** outdoors. Its breath sac and jaw power its breath. A healthy jaw also lets it haul. The skywyrm resists fire. Older draconic spirits keep their original anatomy until dismissed.

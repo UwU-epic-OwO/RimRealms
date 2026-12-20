@@ -88,7 +88,7 @@ public sealed partial class OriginComp
             c.Standable(map) && !c.Fogged(map) && c.GetFirstPawn(map)==null && !c.ContainsStaticFire(map) &&
             GenSight.LineOfSight(Caster.Position,c,map,true) && !SealedArrival(map,c);
         return (SkyBound || HasHeritage("Dragonborn") && HeritageLevel>=5 && Charges(SkyFlight,HeritageBonus)>0) &&
-            flightReady<=PowerTick && !Caster.Position.Roofed(map) && DragonBody.Landing(Caster,c);
+            !DragonRiding.Riding(Caster) && flightReady<=PowerTick && !Caster.Position.Roofed(map) && DragonBody.Landing(Caster,c);
     }
     void SkyMove(bool cloud){
         Find.Targeter.BeginTargeting(new TargetingParameters{
@@ -235,7 +235,7 @@ public sealed partial class OriginComp
                 Icon=FeatureArt.Haste,Count=wings?Remaining(angelEnd):$"{Charges(SkyFlight,HeritageBonus)}/{HeritageBonus}",
                 Description="Fly up to 15 cells over open ground. Recharges in 6 seconds."+(wings?"":"\n"+ChargeForecast(SkyFlight)),
                 CanAuto=false,Disabled=!Caster.Spawned || Caster.Position.Roofed(Caster.Map)?"Move outdoors.":
-                    GiantProblem(SkyFlight,wings?int.MaxValue:HeritageBonus,flightReady),Use=()=>SkyMove(false)
+                    DragonRiding.Riding(Caster)?"Dismount before taking flight.":GiantProblem(SkyFlight,wings?int.MaxValue:HeritageBonus,flightReady),Use=()=>SkyMove(false)
             };
         }
         if(NativeBreath){

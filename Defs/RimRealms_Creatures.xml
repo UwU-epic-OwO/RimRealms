@@ -186,7 +186,7 @@
     <wingPart>DND_ButterflyWing</wingPart>
     <concept>Faerie dragon</concept>
     <types>Dragon</types>
-    <powers>Menagerie · euphoric breath</powers>
+    <powers>Menagerie · euphoric haze for its master</powers>
   </RimDND.CreatureProfileDef>
   <RimDND.CreatureProfileDef>
     <defName>RR_Profile_DND_RustMonster</defName>

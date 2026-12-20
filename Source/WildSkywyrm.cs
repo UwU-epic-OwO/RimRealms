@@ -126,19 +126,26 @@ public sealed class SkywyrmComp : ThingComp
         }
     }
     static string Wait(int due)=>due<=GenTicks.TicksGame?null:"Ready in "+((due-GenTicks.TicksGame+59)/60)+"s";
-    internal string FlightBlock=>Stage<2?"Requires adulthood":!Wings?"Each wing needs at least half health":
+    internal string FlightBlock=>DragonRiding.Occupied(Wyrm)?"Dismount before taking flight":Stage<2?"Requires adulthood":!Wings?"Each wing needs at least half health":
         !Tame || !Trained(TrainableDefOf.Obedience)?"Requires Guard training":
         Busy || Wyrm.InMentalState || Wyrm.stances.FullBodyBusy || !Wyrm.health.capacities.CapableOf(PawnCapacityDefOf.Moving)?
         "Cannot fly now":Wyrm.Position.Roofed(Wyrm.Map)?"Move outdoors":Wait(flightDue);
     internal string BreathBlock=>Stage==0?"Too young":!BreathOrgans?"Jaw and breath sac need at least half health":
         Tame && !Trained(TrainableDefOf.Release)?"Requires Attack training":
-        Busy || Tame && Wyrm.InMentalState?"Cannot breathe fire now":Wait(breathDue);
+        Busy || Tame && Wyrm.InMentalState?"Cannot use breath now":Wait(breathDue);
     public override void PostExposeData(){
         Scribe_Values.Look(ref flightDue,"rrWyrmFlight");
         Scribe_Values.Look(ref breathDue,"rrWyrmBreath");
         Scribe_Values.Look(ref manualOnly,"rrWyrmManual");
     }
     internal IEnumerable<(string key,string value)> Details(){
+        if(DragonRiding.Rider(Wyrm) is Pawn rider)yield return ("Rider",rider.LabelShortCap);
+        foreach(var part in Wyrm.RaceProps.body.AllParts.Where(b=>b.def.defName is "RR_DrakeWing" or "AnimalJaw" or "RR_FlameSac")){
+            var health=Wyrm.health.hediffSet;
+            var max=part.def.GetMaxHealth(Wyrm);
+            float hp=health.GetPartHealth(part);
+            yield return (part.LabelCap,health.PartIsMissing(part)?"Missing":$"{hp:0.#}/{max:0.#}   ·   "+(hp>=max*.5f?"Functional":"Impaired"));
+        }
         yield return ("Flight",FlightBlock??"Soar · 15 cells outdoors");
         yield return (BreathName,BreathBlock??(Effect+" · "+Range+"-cell "+Shape+" · "+(Tame && manualOnly?"Manual":"Combat")));
         yield return ("Maturity",Stage switch{0=>"Breath at age 1 · Flight at age 3",1=>"Full breath and flight at age 3",_=>"Adult"});
@@ -170,13 +177,19 @@ public sealed class SkywyrmComp : ThingComp
             lastWings=now;
             Wyrm.Drawer.renderer.SetAllGraphicsDirty();
         }
-        if(Tame && manualOnly || Wyrm.mindState?.enemyTarget is not Pawn foe)return;
-        Fire(foe);
+        if(Tame && manualOnly)return;
+        var rider=DragonRiding.Rider(Wyrm);
+        if(rider!=null){
+            var target=rider.TargetCurrentlyAimingAt.Thing as Pawn ??
+                ((rider.CurJobDef==JobDefOf.AttackMelee || rider.CurJobDef==JobDefOf.AttackStatic)?rider.CurJob.targetA.Thing as Pawn:null);
+            if(target!=null && Fire(target))return;
+        }
+        if(Wyrm.mindState?.enemyTarget is Pawn foe)Fire(foe);
     }
     public override IEnumerable<Gizmo> CompGetGizmosExtra(){
         if(!Tame || !Wyrm.Spawned || Wyrm.GetComp<OriginComp>()?.HasForm==true)yield break;
         var flight=new Command_Action{
-            defaultLabel="Soar",defaultDesc="Direct an adult skywyrm with Guard training to fly up to 15 cells outdoors. Both wings must be healthy. Recharges in 6 seconds.",
+            defaultLabel="Soar",defaultDesc="Direct an adult skywyrm with Guard training to fly up to 15 cells outdoors. Each wing needs at least half health. Dismount before takeoff. Recharges in 6 seconds.",
             icon=DivineArt.Icon(67),groupable=false,
             action=()=>Find.Targeter.BeginTargeting(new TargetingParameters{
                 canTargetLocations=true,canTargetPawns=false,canTargetBuildings=false,
@@ -185,18 +198,23 @@ public sealed class SkywyrmComp : ThingComp
         };
         if(FlightBlock is string f)flight.Disable(f);
         yield return flight;
+        foreach(var command in BreathCommands())yield return command;
+    }
+    internal IEnumerable<Gizmo> BreathCommands(Pawn rider=null){
+        bool Linked()=>rider==null || DragonRiding.Rider(Wyrm)==rider;
+        if(!Tame || !Wyrm.Spawned || Wyrm.GetComp<OriginComp>()?.HasForm==true || !Linked())yield break;
         var breath=new Command_Action{
             defaultLabel=BreathName,defaultDesc=$"Aim at a hostile pawn. Visible enemies in a {Range}-cell {Shape} take {Effect}. Requires Attack training, a working jaw and a breath sac. Recharges in 6 seconds.",
-            icon=DivineArt.Icon(68),groupable=false,
+            icon=DivineArt.BreathIcon(Element),groupable=false,
             action=()=>Find.Targeter.BeginTargeting(new TargetingParameters{
-                canTargetPawns=true,canTargetBuildings=false,validator=t=>Wyrm.Spawned && Valid(t.Thing as Pawn)
-            },t=>{if(Tame)Fire(t.Pawn);},t=>{if(Wyrm.Spawned)GenDraw.DrawRadiusRing(Wyrm.Position,Range);})
+                canTargetPawns=true,canTargetBuildings=false,validator=t=>Linked() && Wyrm.Spawned && Valid(t.Thing as Pawn)
+            },t=>{if(Tame && Linked())Fire(t.Pawn);},t=>{if(Wyrm.Spawned)GenDraw.DrawRadiusRing(Wyrm.Position,Range);})
         };
         if(BreathBlock is string b)breath.Disable(b);
         yield return breath;
         if(Stage>0 && Trained(TrainableDefOf.Release))yield return new Command_Toggle{
-            defaultLabel="Auto breath",defaultDesc="Use breath against the skywyrm’s current enemy. Turn off to aim every breath yourself.",
-            icon=DivineArt.Icon(68),isActive=()=>!manualOnly,toggleAction=()=>manualOnly=!manualOnly
+            defaultLabel="Auto breath",defaultDesc="Use breath against the rider’s target or the skywyrm’s current enemy. Turn off to aim every breath yourself.",
+            icon=DivineArt.BreathIcon(Element,true),isActive=()=>!manualOnly,toggleAction=()=>{if(Linked())manualOnly=!manualOnly;}
         };
     }
 }
