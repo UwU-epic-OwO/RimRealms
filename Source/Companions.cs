@@ -45,7 +45,7 @@ public sealed partial class OriginComp
 
     internal bool CanBond(Pawn animal)=>BeastMaster && Ready && !Caster.Drafted && Companion==null &&
         animal is {Spawned:true,Dead:false,Downed:false} && animal.Map==Caster.Map && animal.Faction==Caster.Faction &&
-        animal.RaceProps.Animal && animal is not SummonedPawn && !animal.InMentalState && !animal.HostileTo(Caster) &&
+        animal.RaceProps.Animal && animal is not SummonedPawn && Creatures.Of(animal).Is(CreatureType.Beast) && !animal.InMentalState && !animal.HostileTo(Caster) &&
         !animal.Position.Fogged(Caster.Map) && RimDndMod.Included(animal) &&
         animal.GetComp<OriginComp>() is {CompanionOwner:null,HasForm:false};
 

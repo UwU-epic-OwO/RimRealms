@@ -190,7 +190,7 @@ public sealed partial class OriginComp
     // Use the game's own healing eligibility, preserving scars, disease and missing parts.
     static Hediff_Injury WorstWound(Pawn p)
     {
-        if(p.GetComp<OriginComp>()?.HealingBlocked==true)return null;
+        if(!Creatures.Of(p).CanHeal || p.GetComp<OriginComp>()?.HealingBlocked==true)return null;
         Hediff_Injury worst = null;
         foreach (var h in p.health.hediffSet.hediffs)
             if (h is Hediff_Injury wound && wound.Severity > (worst?.Severity ?? 0) && SafeInjury(wound))

@@ -68,7 +68,7 @@ public sealed partial class OriginComp
 
     static bool Medical(string id)=>id is "word" or "cure" or "spare" or "massWord" or "massCure" or
         "heal" or "massHeal" or "lifePrayer" or "regenerate" or "antidote" or "restore" or "greater";
-    bool Patient(Pawn p)=>VisiblePawn(p) && p.RaceProps.IsFlesh && RimDndMod.Included(p);
+    bool Patient(Pawn p)=>VisiblePawn(p) && Creatures.Of(p).CanHeal && (RimDndMod.Included(p) || p.def.defName==SummonedPawn.Seraph);
     bool OffensiveCandidate(Pawn p)=>VisiblePawn(p) && p!=Caster && !p.Downed &&
         (p.HostileTo(Caster) || p==OrderedTarget() && p.Faction==null && p.RaceProps.Animal);
     bool DivineCandidate(string id,Pawn p,bool automatic){

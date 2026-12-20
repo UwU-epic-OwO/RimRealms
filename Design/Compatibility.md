@@ -4,7 +4,10 @@ The [shared creature design](CreatureDesign.md) defines how the following conten
 
 ## First milestone after spell implementation
 
-- [ ] Run the [mixed-colony test](CreatureDesign.md#prove-the-design-with-one-mixed-colony) with vanilla, native and external monsters and ancestries, a bonded animal, a summon and a transformed pawn. Build the shared resolver and an inspector against this group before expanding any roster. Verify death, XP, anatomy, ability ownership, duplicate prevention and save reload together.
+- [x] Replace new celestial summons with a winged animal. Verify injury, healing, flight, loss, regrowth and directional art in Core with Harmony and VEF. Review [remaining summon bodies and transformations](CreatureDesign.md#next-art-and-anatomy-passes) individually.
+- [ ] Test injuries and spell targeting during transformations, mortality of an external creature in combat, XP paid exactly once, and reversion with implants intact.
+
+- [x] Run the first [mixed-colony test](CreatureDesign.md#prove-the-design-with-one-mixed-colony) with vanilla, native and external monsters and ancestries, a bonded animal, a summon and a transformed pawn. RimWorld 1.7.5041 with all official expansions, Harmony, VEF, Joe’s, Better Prerequisites, Big and Small, Alpha Animals and Menagerie passed 13 setup checks and 11 reload checks. This covers the specified creatures, bonds, targeting, form reversion, XP eligibility and power ownership. The native Dragonborn is a test fixture. Broader provider coverage remains below.
 
 ## Core release checks
 
@@ -25,7 +28,7 @@ Harmony and Vanilla Expanded Framework are required. Other integrations below ar
 
 ### 1. Creature framework
 
-- [ ] Support profiles for Aberration, Beast, Celestial, Construct, Dragon, Elemental, Fey, Fiend, Giant, Humanoid, Monstrosity, Ooze, Plant and Undead. Preserve RimWorld biology and mechanical traits separately. Allow multiple tags where appropriate and safe defaults for unknown species.
+- [x] Support profiles for Aberration, Beast, Celestial, Construct, Dragon, Elemental, Fey, Fiend, Giant, Humanoid, Monstrosity, Ooze, Plant and Undead. Preserve RimWorld biology and mechanical traits separately. Allow multiple tags where appropriate and safe defaults for unknown species.
 - [ ] Share attributes, anatomy, innate powers, resistances, immunities and AI across wild creatures, summons and transformations. Keep ownership, duration, equipment, eligibility and XP rewards specific to each context.
 - [ ] Apply profiles to Hold Person, Turn Undead, favored enemies, smites, protection spells, healing, resurrection, Wild Shape and Polymorph. Review vanilla wildlife, insects, mechanoids and Anomaly entities individually.
 - [ ] Record challenge rating, combat power, XP, habitats, encounter eligibility, taming, training and loot. Calibrate raid costs against actual combat performance. Prevent XP farming through summons and repeated transformations.

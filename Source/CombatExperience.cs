@@ -61,6 +61,7 @@ public sealed partial class OriginComp
     public override void Notify_Killed(Map map,DamageInfo? dinfo){boons?.RemoveAll(b=>b?.id=="contingency");SoulDied(map);HandlerLost();ClearForms();PayDefeat(map);}
     void PayDefeat(Map map)
     {
+        if(Caster is SummonedPawn)return;
         if(!blessingPaid && map!=null && !Caster.IsPrisoner && Caster.Faction!=Faction.OfPlayer){
             blessingPaid=true;
             foreach(var pawn in map.mapPawns.FreeColonistsSpawned)
@@ -69,7 +70,7 @@ public sealed partial class OriginComp
                     pawn.thingIDNumber==lastStriker && GenTicks.TicksGame-lastStrikeTick<=60))
                     w.GrantTemp(w.PactLevel+Math.Max(1,w.SaveMod(Ability.CHA)),"Dark One's Blessing",PowerTick+1800);
         }
-        if(paidDefeat || (contacts==null && lastStriker==0) || map==null || Caster.IsPrisoner || Caster.Faction==Faction.OfPlayer)return;
+        if(paidDefeat || (contacts==null && lastStriker==0) || map==null || !Creature.CanReward)return;
         int tick=GenTicks.TicksGame;
         if(lastStriker!=0 && tick-lastStrikeTick<=60){
             foreach(var pawn in map.mapPawns.FreeColonistsSpawned)

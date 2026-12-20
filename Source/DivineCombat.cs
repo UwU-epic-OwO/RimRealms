@@ -37,7 +37,7 @@ public sealed partial class OriginComp
 
     bool CombatPrayerTarget(string id,Pawn p) => PrayerCandidate(id,p) && InCastPosition(id,p);
     bool PrayerCandidate(string id,Pawn p) => id switch {
-        "hold" => OffensiveCandidate(p) && p.GetComp<OriginComp>()?.FormHumanlike==true,
+        "hold" => OffensiveCandidate(p) && p.GetComp<OriginComp>()?.IsPerson==true,
         "guidance" => Friendly(p) && p.GetComp<OriginComp>() is OriginComp worker && worker.FormHumanlike && worker.guidanceUntil<=PowerTick,
         "food" => p==Caster,
         "spirits" => p==Caster && spiritsLeft==0,

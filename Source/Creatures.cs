@@ -1,0 +1,135 @@
+using System;
+using System.Linq;
+using System.Collections.Generic;
+using RimWorld;
+using Verse;
+using D=RimDND.DamageFamily;
+
+namespace RimDND;
+
+[Flags]
+public enum CreatureType {
+    Unknown=0, Aberration=1, Beast=2, Celestial=4, Construct=8, Dragon=16, Elemental=32,
+    Fey=64, Fiend=128, Giant=256, Humanoid=512, Monstrosity=1024, Ooze=2048, Plant=4096, Undead=8192
+}
+
+// Adapters use names rather than Def references so absent providers are harmless.
+// A race describes the body. A xenotype describes heritage. Powers can move via genes.
+public sealed class CreatureProfileDef : Def
+{
+    public string packageId,race,xenotype,concept;
+    public CreatureType types;
+    public D resistance,immunity;
+    public string powers;
+    public bool denyHealing,denyForms;
+}
+
+[StaticConstructorOnStartup]
+internal static class Creatures
+{
+    static readonly Dictionary<Def,CreatureProfileDef> mappings=new();
+    static readonly HashSet<Def> ambiguous=new();
+    static Creatures(){
+        foreach(var spec in DefDatabase<CreatureProfileDef>.AllDefsListForReading){
+            if(string.IsNullOrEmpty(spec.packageId) || !ModsConfig.IsActive(spec.packageId))continue;
+            Def target=spec.race!=null?DefDatabase<ThingDef>.GetNamedSilentFail(spec.race):
+                ModsConfig.BiotechActive && spec.xenotype!=null?DefDatabase<XenotypeDef>.GetNamedSilentFail(spec.xenotype):null;
+            if(target==null || target is ThingDef {race:null} ||
+                !string.Equals(target.modContentPack?.PackageIdPlayerFacing,spec.packageId,StringComparison.OrdinalIgnoreCase)){
+                Log.Warning("[RimRealms] Skipping unverified creature mapping "+spec.defName);
+                continue;
+            }
+            if(ambiguous.Contains(target))continue;
+            if(mappings.ContainsKey(target)){
+                mappings.Remove(target);
+                ambiguous.Add(target);
+                Log.Warning("[RimRealms] Multiple profiles for "+target.defName+". Using its native behavior.");
+            }else mappings.Add(target,spec);
+        }
+    }
+    internal static bool Conflict(Def d)=>d!=null && ambiguous.Contains(d);
+    internal static CreatureProfileDef Mapping(Def d)=>d!=null && mappings.TryGetValue(d,out var spec)?spec:null;
+    internal static CreatureType DefaultType(ThingDef body)=>body?.race switch{
+        {IsMechanoid:true}=>CreatureType.Construct,
+        {Humanlike:true}=>CreatureType.Humanoid,
+        {Animal:true}=>CreatureType.Beast,
+        _=>CreatureType.Unknown
+    };
+    internal static bool BeastForm(ThingDef race){
+        var mapped=Mapping(race);
+        return mapped?.denyForms!=true && (mapped==null || (mapped.types&CreatureType.Beast)!=0)
+            && race.GetModExtension<FormProfile>()?.beast!=false;
+    }
+    internal static CreatureView Of(Pawn p)=>new(p,p.GetComp<OriginComp>());
+}
+
+// Recompute the small dynamic part on demand. No pawn, age, gene or form state is
+// cached on a shared ThingDef. Equipment and health always use the original pawn.
+internal readonly struct CreatureView
+{
+    internal readonly Pawn pawn;
+    internal readonly ThingDef body;
+    internal readonly CreatureProfileDef profile,ancestry;
+    internal readonly CreatureType type;
+    internal readonly bool transformed;
+    internal CreatureView(Pawn p,OriginComp c){
+        pawn=p;
+        transformed=c?.HasForm==true;
+        body=transformed?c.FormRace:p.def;
+        profile=Creatures.Mapping(body);
+        ancestry=ModsConfig.BiotechActive?Creatures.Mapping(p.genes?.Xenotype):null;
+        type=profile?.types??(!transformed?ancestry?.types:null)??Creatures.DefaultType(body);
+        if(!transformed && ModsConfig.AnomalyActive && p.health?.hediffSet?.hediffs is { } conditions){
+            for(int i=0;i<conditions.Count;i++)
+                if(conditions[i].def.defName is "Shambler" or "Ghoul"){type=CreatureType.Undead;break;}
+        }
+    }
+    internal bool Is(CreatureType tags)=>(type&tags)!=0;
+    internal bool CanHeal=>pawn.RaceProps.IsFlesh && profile?.denyHealing!=true &&
+        (transformed || ancestry?.denyHealing!=true);
+    internal bool Temporary=>pawn is SummonedPawn;
+    internal bool CanReward=>!Temporary && !pawn.IsPrisoner && pawn.Faction!=Faction.OfPlayer;
+    internal string Concept=>profile?.concept??(!transformed?ancestry?.concept:null)??body?.label??"Mist";
+}
+
+public sealed partial class OriginComp
+{
+    internal CreatureView Creature=>new(Caster,this);
+    internal bool IsPerson=>Creature.Is(CreatureType.Humanoid);
+    internal bool IsBeast=>Creature.Is(CreatureType.Beast);
+    internal IEnumerable<(string key,string value)> CreatureDetails(){
+        var p=Caster;
+        var v=Creature;
+        var identity=Creatures.Mapping(p.def);
+        yield return ("Identity",v.ancestry?.concept??identity?.concept??p.def.LabelCap.ToString());
+        yield return ("Current form",v.transformed?Forms.Label(form.id):"Natural body");
+        yield return ("Creature type",v.type.ToString());
+        yield return ("Life stage",p.ageTracker?.CurLifeStage?.LabelCap.ToString()??"Unknown");
+        yield return ("Anatomy",p.RaceProps.body.LabelCap+"   ·   "+p.def.modContentPack?.Name);
+        yield return ("Role",p is SummonedPawn spirit?spirit.ContractSummary:
+            CompanionOwner is OriginComp ranger?"Companion of "+ranger.Caster.LabelShort:p.Faction?.Name??"Independent");
+        if(p.genes?.Xenotype is XenotypeDef xeno && ModsConfig.BiotechActive)
+            yield return ("Xenotype",xeno.LabelCap+"   ·   "+xeno.modContentPack?.Name);
+        yield return ("Profile",Creatures.Conflict(v.body)?"Conflicting mappings · using native rules":
+            (v.profile??(v.transformed?null:v.ancestry))?.defName??"Inferred from anatomy");
+        if(p is SummonedPawn {def.defName:SummonedPawn.Seraph} lion){
+            yield return ("Innate abilities",lion.champion?"Soar · Interpose":"Soar · Healing light");
+            yield return ("Flight",lion.WingsSound?"Both wings functional":"Grounded · each wing needs at least half health");
+        }else if(v.profile?.powers!=null)yield return ("Innate abilities",v.profile.powers);
+        if(ModsConfig.BiotechActive && p.genes!=null)
+            foreach(var g in p.genes.GenesListForReading)
+                if(g.def.abilities?.Count>0)
+                    yield return (g.Active?"Gene ability":"Inactive gene",g.def.LabelCap+"   ·   "+string.Join(", ",g.def.abilities.Select(a=>a.label)));
+        yield return ("Wound healing",v.CanHeal?"Flesh · subject to spell restrictions":"Ineligible for ordinary wound magic");
+        if(v.transformed)yield return ("Spellcasting",FormBlocksCasting?"Blocked by this form":"Form permits casting");
+        var lines=new List<string>();
+        Protection(lines);
+        foreach(string line in lines)yield return ("Defense",line);
+        if(lines.Count==0)yield return ("Defenses","Native armor and health rules");
+        float power=p.kindDef.combatPower;
+        int levels=Active?build.Level:0;
+        yield return ("Combat power",$"{power:0.#}   ·   CR {Experience.Rating(power,levels)}   ·   {levels} class levels");
+        yield return ("Defeat reward",!v.CanReward?"Excluded":paidDefeat?"Already awarded":Experience.Defeat(power,levels)+" XP shared by eligible combatants");
+        if(Prefs.DevMode)yield return ("Definition",p.def.defName+"   ·   "+p.def.modContentPack?.PackageIdPlayerFacing);
+    }
+}

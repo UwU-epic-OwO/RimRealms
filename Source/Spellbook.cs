@@ -85,7 +85,7 @@ public sealed partial class OriginComp
         ("pws","Power Word Stun",8,164,"Enchantment","A foe with 150 vitality or less is stunned for up to 24 seconds. A hardier foe is stunned for 6 seconds. A Constitution save ends the effect early."),
         ("beast","Summon Beast",2,165,"Conjuration","A wolf pads out of the wilds to join your pack. It carries supplies and tears into foes with its fangs and claws. It cannot wear gear."),
         ("construct","Summon Construct",4,166,"Conjuration","You bind a spirit to a brass guardian. Its armored hands turn as readily to the forge as to battle (Crafting 14, Melee 12)."),
-        ("celestial","Summon Celestial",5,167,"Conjuration","A radiant healer answers your call. It tends your wounded (Medical 16) and can wield a ranged weapon in their defense (Shooting 14)."),
+        ("celestial","Summon Celestial",5,167,"Conjuration","A winged celestial lion answers your call. It mends up to 10 points of injury on a nearby ally every 12 seconds. Draft it to fight with fang and claw or fly up to 15 cells. A badly wounded wing grounds it."),
         ("fiend","Summon Fiend",6,168,"Conjuration","An infernal champion steps through a veil of embers. It fights with brutal strength (Melee 18) and carves sculptures in times of peace (Artistic 14)."),
         ("aberration","Summon Aberration",4,169,"Conjuration","You draw a strange intelligence into a mortal vessel. It unravels mysteries at a research bench (Intellectual 16) and has a keen eye for distant targets (Shooting 12)."),
         ("thunderwave","Thunderwave",1,170,"Evocation","A wave of thunder sweeps out from you in a 4-cell cone. Each creature in its path takes 16 thunder damage and is pushed up to 2 cells away."),

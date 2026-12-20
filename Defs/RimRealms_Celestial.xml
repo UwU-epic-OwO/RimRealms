@@ -1,0 +1,123 @@
+<Defs>
+  <BodyPartDef>
+    <defName>RR_SeraphWing</defName>
+    <label>wing</label>
+    <hitPoints>24</hitPoints>
+    <skinCovered>true</skinCovered>
+  </BodyPartDef>
+  <!-- Flight checks the paired wings independently. Legs still support ordinary locomotion. -->
+  <BodyDef>
+    <defName>RR_SeraphBody</defName>
+    <label>winged lion</label>
+    <corePart>
+      <def>Body</def>
+      <height>Middle</height>
+      <depth>Outside</depth>
+      <parts>
+        <li><def>RR_SeraphWing</def><customLabel>left wing</customLabel><coverage>0.10</coverage><height>Top</height></li>
+        <li><def>RR_SeraphWing</def><customLabel>right wing</customLabel><coverage>0.10</coverage><height>Top</height></li>
+        <li><def>Tail</def><coverage>0.04</coverage></li>
+        <li><def>Spine</def><coverage>0.023</coverage><depth>Inside</depth></li>
+        <li><def>Heart</def><coverage>0.026</coverage><depth>Inside</depth></li>
+        <li><def>Lung</def><customLabel>left lung</customLabel><coverage>0.024</coverage><depth>Inside</depth></li>
+        <li><def>Lung</def><customLabel>right lung</customLabel><coverage>0.024</coverage><depth>Inside</depth></li>
+        <li><def>Stomach</def><coverage>0.025</coverage><depth>Inside</depth></li>
+        <li><def>Liver</def><coverage>0.025</coverage><depth>Inside</depth></li>
+        <li><def>Kidney</def><customLabel>left kidney</customLabel><coverage>0.018</coverage><depth>Inside</depth></li>
+        <li><def>Kidney</def><customLabel>right kidney</customLabel><coverage>0.018</coverage><depth>Inside</depth></li>
+        <li>
+          <def>Neck</def><height>Top</height><coverage>0.17</coverage>
+          <parts>
+            <li>
+              <def>Head</def><coverage>0.8</coverage><groups><li>HeadAttackTool</li></groups>
+              <parts>
+                <li>
+                  <def>Skull</def><coverage>0.22</coverage><depth>Inside</depth>
+                  <parts><li><def>Brain</def><coverage>0.65</coverage><depth>Inside</depth></li></parts>
+                </li>
+                <li><def>Eye</def><customLabel>left eye</customLabel><coverage>0.09</coverage></li>
+                <li><def>Eye</def><customLabel>right eye</customLabel><coverage>0.09</coverage></li>
+                <li><def>Ear</def><customLabel>left ear</customLabel><coverage>0.065</coverage></li>
+                <li><def>Ear</def><customLabel>right ear</customLabel><coverage>0.065</coverage></li>
+                <li><def>Nose</def><coverage>0.08</coverage></li>
+                <li><def>AnimalJaw</def><coverage>0.21</coverage><groups><li>Teeth</li></groups></li>
+              </parts>
+            </li>
+          </parts>
+        </li>
+        <li>
+          <def>Leg</def><customLabel>front left leg</customLabel><coverage>0.06</coverage><height>Bottom</height>
+          <parts><li><def>Paw</def><customLabel>front left paw</customLabel><coverage>0.25</coverage><groups><li>FrontLeftPaw</li></groups></li></parts>
+        </li>
+        <li>
+          <def>Leg</def><customLabel>front right leg</customLabel><coverage>0.06</coverage><height>Bottom</height>
+          <parts><li><def>Paw</def><customLabel>front right paw</customLabel><coverage>0.25</coverage><groups><li>FrontRightPaw</li></groups></li></parts>
+        </li>
+        <li>
+          <def>Leg</def><customLabel>rear left leg</customLabel><coverage>0.06</coverage><height>Bottom</height>
+          <parts><li><def>Paw</def><customLabel>rear left paw</customLabel><coverage>0.25</coverage></li></parts>
+        </li>
+        <li>
+          <def>Leg</def><customLabel>rear right leg</customLabel><coverage>0.06</coverage><height>Bottom</height>
+          <parts><li><def>Paw</def><customLabel>rear right paw</customLabel><coverage>0.25</coverage></li></parts>
+        </li>
+      </parts>
+    </corePart>
+  </BodyDef>
+  <ThingDef ParentName="RRCallAnimal">
+    <defName>RimRealms_Seraph</defName>
+    <label>celestial lion</label>
+    <description>A winged lion from the upper planes. It fights with its own teeth and claws and cannot wear apparel. Damage to either wing can ground it without preventing it from walking.</description>
+    <statBases>
+      <MoveSpeed>5.7</MoveSpeed>
+      <CarryingCapacity>110</CarryingCapacity>
+      <ArmorRating_Sharp>0.35</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.18</ArmorRating_Blunt>
+    </statBases>
+    <race>
+      <body>RR_SeraphBody</body>
+      <baseBodySize>1.6</baseBodySize>
+      <baseHealthScale>1.65</baseHealthScale>
+      <canBecomeShambler>false</canBecomeShambler>
+      <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_BigBash_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
+      <lifeStageAges Inherit="False">
+        <li>
+          <def>AnimalAdult</def><minAge>0</minAge>
+          <soundWounded>Pawn_Cougar_Injured</soundWounded>
+          <soundDeath>Pawn_Cougar_Death</soundDeath>
+          <soundAngry>Pawn_Cougar_Angry</soundAngry>
+        </li>
+      </lifeStageAges>
+    </race>
+    <tools>
+      <li><capacities><li>Bite</li></capacities><power>21</power><cooldownTime>2</cooldownTime><linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup></li>
+      <li><label>left claw</label><capacities><li>Scratch</li></capacities><power>18</power><cooldownTime>1.7</cooldownTime><linkedBodyPartsGroup>FrontLeftPaw</linkedBodyPartsGroup></li>
+      <li><label>right claw</label><capacities><li>Scratch</li></capacities><power>18</power><cooldownTime>1.7</cooldownTime><linkedBodyPartsGroup>FrontRightPaw</linkedBodyPartsGroup></li>
+      <li><label>head</label><capacities><li>Blunt</li></capacities><power>12</power><cooldownTime>2</cooldownTime><linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup><ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable><chanceFactor>0.15</chanceFactor></li>
+    </tools>
+  </ThingDef>
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RimRealms_Seraph</defName>
+    <label>celestial lion</label>
+    <race>RimRealms_Seraph</race>
+    <combatPower>190</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <lifeStages>
+      <li><bodyGraphicData><texPath>Things/RimRealms/Spirits/seraph</texPath><drawSize>2.1</drawSize></bodyGraphicData></li>
+    </lifeStages>
+  </PawnKindDef>
+  <MutantDef ParentName="RRBoundMutant">
+    <defName>RimRealms_Seraph</defName>
+    <label>celestial lion</label>
+    <description>A celestial lion bound to its summoner.</description>
+    <disableApparel>true</disableApparel>
+    <skinColorOverride>(1,1,1)</skinColorOverride>
+    <thinkTree>RimRealms_WolfOrders</thinkTree>
+    <whitelistedFloatMenuProviders Inherit="False">
+      <li>FloatMenuOptionProvider_DraftedMove</li>
+      <li>FloatMenuOptionProvider_DraftedAttack</li>
+    </whitelistedFloatMenuProviders>
+  </MutantDef>
+</Defs>

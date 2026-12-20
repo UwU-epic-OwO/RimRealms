@@ -24,6 +24,8 @@ public sealed partial class SummonedPawn : Pawn
         heldSlot=slot;
     }
     string Lifetime=>SpiritId=="steed"?"Bound steed":primal?"Primal companion":BondLabel??$"{Math.Max(0,expires-GenTicks.TicksGame)/2500f:0.#} h left";
+    internal string ContractSummary=>(anchor!=null?"Bound dead":primal?"Primal companion":"Summon")+
+        (summoner==null?"":" · "+summoner.LabelShort)+" · "+Lifetime;
     bool Expired=>!Sustained && GenTicks.TicksGame>=expires;
     public override void Destroy(DestroyMode mode=DestroyMode.Vanish){
         if(!dissolving && (summoner!=null || anchor!=null))Detach();
@@ -43,10 +45,13 @@ public sealed partial class SummonedPawn : Pawn
 
     static SummonedPawn Create(Pawn caster,string kind,Corpse body=null)
     {
-        var request=new PawnGenerationRequest(PawnKindDef.Named(kind),caster.Faction,
+        var species=PawnKindDef.Named(kind);
+        if(species.race.thingClass!=typeof(SummonedPawn))
+            throw new System.InvalidOperationException("RimRealms requires a dedicated summon body for "+kind);
+        var request=new PawnGenerationRequest(species,caster.Faction,
             tile:caster.Map.Tile,forceGenerateNewPawn:true,canGeneratePawnRelations:false,
             mustBeCapableOfViolence:kind!=Helper,allowPregnant:false,allowFood:false,allowAddictions:false,
-            fixedBiologicalAge:kind==SpiritWolf || kind is "RimRealms_Steed" or "RimRealms_Phantom" or "RimRealms_Insect" or "RimRealms_Dragon"?3:30,fixedGender:body?.InnerPawn.gender,forceNoBackstory:true,
+            fixedBiologicalAge:kind==Seraph || kind==SpiritWolf || kind is "RimRealms_Steed" or "RimRealms_Phantom" or "RimRealms_Insect" or "RimRealms_Dragon"?3:30,fixedGender:body?.InnerPawn.gender,forceNoBackstory:true,
             forbidAnyTitle:true,forceNoGear:true);
         var pawn=(SummonedPawn)PawnGenerator.GeneratePawn(request);
         pawn.anchor=body;
@@ -104,6 +109,7 @@ public sealed partial class SummonedPawn : Pawn
 
     public override void ExposeData(){
         base.ExposeData();
+        ExposeSeraph();
         Scribe_Values.Look(ref champion,"rrChampion");
         Scribe_Values.Look(ref powerReady,"rrGiftReady");
         Scribe_Values.Look(ref powerOff,"rrGiftOff");
@@ -187,6 +193,7 @@ public sealed partial class SummonedPawn : Pawn
         };
         foreach(var g in PawnAttackGizmoUtility.GetAttackGizmos(this))yield return g;
         if(Aspect!=null)yield return SpiritToggle();
+        if(def.defName==Seraph)yield return WingCommand();
         if(SpiritId=="simulacrum")foreach(var command in this.GetComp<OriginComp>().EchoCommands())yield return command;
         if(equipment!=null)foreach(var g in equipment.GetGizmos())yield return g;
         if(RaceProps.Humanlike && SpiritId!="beast")yield return new Command_Action{

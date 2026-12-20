@@ -275,7 +275,7 @@ Each caster can call one of each spirit. The focus must be in reachable storage 
 | Summon Beast | 2 | Druid, Ranger | 200 | A swift wolf hauls supplies and fights with its fangs. |
 | Summon Construct | 4 | Wizard | 400 | A brass guardian crafts, smiths and tailors with Crafting 14. |
 | Summon Aberration | 4 | Warlock, Wizard | 400 | A scholar researches with Intellectual 16. |
-| Summon Celestial | 5 | Cleric, Paladin | 500 | A healer tends patients with Medical 16. |
+| Summon Celestial | 5 | Cleric, Paladin | 500 | A winged lion mends nearby allies and fights with teeth and claws. |
 | Summon Fiend | 6 | Warlock, Wizard | 600 | A champion fights with Melee 18 and sculpts with Artistic 14. |
 
 ### Spirit powers

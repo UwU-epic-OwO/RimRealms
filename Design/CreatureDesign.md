@@ -4,6 +4,21 @@
 
 The release goal is a complete character and magic game with optional official content packs. A player who already has a favorite dragon or ancestry mod should be able to keep it. The [compatibility backlog](Compatibility.md) lists candidates. Inclusion there is not a claim of tested support.
 
+## First playable slice
+
+Core now resolves type, heritage, form, summon status and selected innate defenses in `Source/Creatures.cs`. See `Defs/RimRealms_Creatures.xml` for exact provider mappings. The Creature tab explains the result. Use the native medical body for health and surgery. Keep a transformed pawn’s original implants and health records intact. The broader encounter and capability plans below remain future work.
+
+New celestial summons are winged lions. Each wing has a hit location, damage, loss and regrowth. Either wing below half health grounds the lion. Missing wings change its outline. Existing celestial summons retain their old anatomy until dismissed. Never migrate a live health record by swapping its race definition.
+
+### Next art and anatomy passes
+
+Treat the existing art and humanoid work and equipment permissions as provisional. Review each summon and transformation against its intended silhouette and anatomy before carrying anything forward.
+
+- Give fey a woodland body with plant work where appropriate. Give fiends distinct vulnerable tails, horns or wings that power specific actions.
+- Give constructs mechanical parts and repair rules. Separate simulacra from aberration visuals. Review elemental cores, dragon wings and breath organs together with external providers.
+- Test a separate temporary anatomy for transformations. Decide how injuries carry over, including severed parts, death, reversion and implants, before allowing surgery on a form.
+- Keep humanoid apparel only where it fits. Evaluate HAR on a playable, clothed humanoid with genuinely unusual proportions. Native animal and mech bodies already support distinct damageable parts.
+
 ## What Core should own
 
 Put a shared **creature profile** in Core. Each system asks for the particular fact it needs. For example, Hold Person needs the current target type, a spell needs usable speech and hands, and a surgeon needs the pawn's actual body parts.
@@ -18,6 +33,13 @@ Put a shared **creature profile** in Core. Each system asks for the particular f
 | What does it cost? | Threat and reward policy using the actual creature and class levels | A high-level wild dragon costs more than a hatchling. Summoning or reverting never creates defeat XP. |
 
 Keep Humanoid, Dragon, Undead and other game types distinct from vanilla humanlike, animal, mechanical and flesh properties. A Dragonborn with a breath gene is normally Humanoid. An elf's culture and learned skills belong in backgrounds. A gene transplant can grant a power without changing the recipient's species. True sight can reveal original identity without rewriting the current body.
+
+### Repeating the mixed test
+
+1. Run `Tests/CreatureDownloads.ps1` to fetch five Workshop fixtures anonymously into the ignored lab. Use `-Offline` to read the cached paths. Keep Dragon’s Descent (`-Experimental`) outside the 1.7 test since the downloaded build declares 1.6.
+2. Use a disposable developer profile with Biotech and the other official expansions, Harmony, VEF, Better Prerequisites, Big and Small, Joe’s xenotypes, Alpha Animals, Menagerie and RimRealms. Use a test copy of the mod with the `Build.ps1 -Smoke` assembly and the extra `Tests/Fixtures/Defs/RimRealms_TestDragonborn.xml` under Defs. Never package the fixture or the Workshop content.
+3. Copy the early colony fixture to the test profile as `Saves/autostart.rws`. Launch with `-savedatafolder="<profile>" -rimdndclass -rrmixed`. Look for `Mixed colony complete` in `classes.txt`, inspect the player log and check `Colony.png`.
+4. Copy the generated `CreatureCheck.rws` to the same autostart path and repeat with `-rimdndreload` appended. Check the new log lines and `ColonyReload.png`. The test colony requires its original fixtures.
 
 ## How packs should connect
 

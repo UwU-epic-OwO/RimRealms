@@ -197,7 +197,7 @@ public sealed partial class OriginComp
         if(!Ready || PowerTick>=holdEnd){EndConcentration();return;}
         void Maintain(ref Pawn target,ref int next){
             if(target==null)return;
-            if(!target.Spawned || target.Map!=Caster.Map || target.Dead || target.Downed || target.GetComp<OriginComp>()?.FormHumanlike!=true){target=null;return;}
+            if(!target.Spawned || target.Map!=Caster.Map || target.Dead || target.Downed || target.GetComp<OriginComp>()?.IsPerson!=true){target=null;return;}
             if(PowerTick>=next){
                 if(SpellSaved("hold",target,true,holdDC)){target=null;return;}
                 next=PowerTick+target.GetComp<OriginComp>().RetryTicks;

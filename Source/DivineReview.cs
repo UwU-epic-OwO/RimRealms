@@ -68,8 +68,7 @@ public sealed partial class OriginComp
         "seaWrath" or "starsArcher" or "starsChalice" or "starsDragon"=>circleEnd,
         _=>0
     };
-    static bool Unliving(Pawn p)=>p.def.defName=="RimRealms_BoundDead" ||
-        p.health.hediffSet.hediffs.Any(h=>h.def.defName is "Shambler" or "Ghoul");
+    static bool Unliving(Pawn p)=>Creatures.Of(p).Is(CreatureType.Undead);
     bool ReviewTarget(string id,Pawn p)=>p!=null && p.Spawned && !p.Dead && p.Map==Caster.Map && !p.Position.Fogged(p.Map) &&
         (p==Caster || InSight(Caster,p,12)) && (p.HostileTo(Caster)?
             !p.Downed && !Caster.WorkTagIsDisabled(WorkTags.Violent):id=="divineSpark" && p.Faction==Caster.Faction && WorstWound(p)!=null);

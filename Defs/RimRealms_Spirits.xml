@@ -64,7 +64,8 @@
   </MutantDef>
   <ThinkTreeDef>
     <defName>RimRealms_WolfOrders</defName>
-    <thinkRoot Class="ThinkNode_Priority">
+    <!-- A native PawnFlyer ticks its passenger in transit. Map jobs need a spawned pawn. -->
+    <thinkRoot Class="ThinkNode_ConditionalSpawned">
       <subNodes>
         <li Class="ThinkNode_Subtree"><treeDef>Downed</treeDef></li>
         <li Class="ThinkNode_QueuedJob" />

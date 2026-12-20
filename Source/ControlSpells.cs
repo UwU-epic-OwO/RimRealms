@@ -134,8 +134,8 @@ public sealed partial class OriginComp
         if(!OffensiveCandidate(p) || p.GetComp<OriginComp>() is not OriginComp target || target.ControlPhased)return false;
         if(id is "forcecage" or "imprisonment" or "entangle" or "slow" or "banishment" or "maze" or "bestowCurse" or "hex" or "bane")return true;
         if(!p.RaceProps.IsFlesh || Unliving(p) || p.GetStatValue(StatDefOf.PsychicSensitivity)<=0)return false;
-        if(id=="dominateBeast" && (target.FormHumanlike || !(target.HasForm?target.FormRace?.race?.Animal==true:p.RaceProps.Animal)))return false;
-        if(id is "command" or "dominatePerson" or "charmPerson" && !target.FormHumanlike)return false;
+        if(id=="dominateBeast" && !target.IsBeast)return false;
+        if(id is "dominatePerson" or "charmPerson" && !target.IsPerson || id=="command" && !target.FormHumanlike)return false;
         if(id is "hypnoticPattern" or "colorSpray" && !p.health.capacities.CapableOf(PawnCapacityDefOf.Sight))return false;
         if(CharmSpell(id) || FearSpell(id))return !p.InMentalState && target.CanInfluence(FearSpell(id));
         return id!="sleep" || p.Awake();

@@ -29,6 +29,7 @@ public sealed partial class OriginComp
     void RefreshFormVisual()=>Caster.Drawer?.renderer?.SetAllGraphicsDirty();
 
     public override List<PawnRenderNode> CompRenderNodes(){
+        if(!HasForm && Caster.def.defName=="RimRealms_Seraph")return null;
         bool disguised=!HasForm && Caster.RaceProps.Humanlike && (HasBoon("disguiseSelf") || HasBoon("seeming"));
         bool wolf=!HasForm && parent is SummonedPawn {SpiritId:"beast",RaceProps.Humanlike:true};
         string spirit=!HasForm && parent is SummonedPawn pawn && pawn.Aspect!="beast"?pawn.Aspect:null;

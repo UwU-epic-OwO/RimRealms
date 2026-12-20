@@ -134,15 +134,16 @@ public sealed partial class OriginComp
     Protections Protection(List<string> lines=null)
     {
         var result=new Protections{lines=lines};
-        if(Caster is SummonedPawn spirit){
-            switch(spirit.Aspect){
-                case "fiend": result.Grant(D.Fire,"Infernal blood");break;
-                case "celestial": result.Grant(D.Radiant|D.Necrotic,"Celestial blood");break;
-                case "aberration": result.Grant(D.Psychic,"Far realm mind");break;
-            }
-            return result;
+        if(Caster is not SummonedPawn && !RimDndMod.Included(Caster))return result;
+        var creature=Creature;
+        void Apply(CreatureProfileDef profile,ref Protections effects){
+            if(profile==null)return;
+            if(profile.resistance!=0)effects.Grant(profile.resistance,profile.concept);
+            if(profile.immunity!=0)effects.Grant(profile.immunity,profile.concept,true);
         }
-        if(!RimDndMod.Included(Caster))return result;
+        Apply(creature.profile,ref result);
+        if(!creature.transformed)Apply(creature.ancestry,ref result);
+        if(creature.Temporary)return result;
         if(ModsConfig.BiotechActive && Caster.genes!=null && !LostTraining){
             foreach(var gene in Caster.genes.GenesListForReading)
                 if(gene.def.GetModExtension<AncestryResistance>() is { } resistance && gene.Active)

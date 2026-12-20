@@ -11,7 +11,7 @@ namespace RimDND;
 public sealed class AttributeTab : ITab
 {
     internal static readonly string[] Names = {"Strength","Dexterity","Constitution","Intelligence","Wisdom","Charisma"};
-    static readonly string[] Pages = {"Abilities","Origins","All effects"};
+    static readonly string[] Pages = {"Abilities","Origins","All effects","Creature"};
     static readonly string[] Signature = {"MeleeDamageFactor","ShootingAccuracyPawn","IncomingDamageFactor",
         "GlobalLearningFactor","MentalBreakThreshold","SocialImpact"};
     static readonly Color Gold = new(0.99f,0.82f,0.51f), Light = new(0.94f,0.93f,0.88f),
@@ -36,7 +36,7 @@ public sealed class AttributeTab : ITab
         labelKey="RimDND_Attributes";
         size=new Vector2(876,574);
     }
-    public override bool IsVisible => SelThing is Pawn p && RimDndMod.Enabled(p) && p.GetComp<OriginComp>() != null;
+    public override bool IsVisible => SelThing is Pawn p && (RimDndMod.Enabled(p) || p is SummonedPawn) && p.GetComp<OriginComp>() != null;
     protected override void UpdateSize()
     {
         bool hero=SelThing is Pawn p && p.IsFreeNonSlaveColonist && p.GetComp<OriginComp>()?.Active==true;
@@ -75,9 +75,10 @@ public sealed class AttributeTab : ITab
             if(Widgets.ButtonInvisible(action))comp.OpenPlanner();
         }
         comp.ThemeButton(new Rect(w-161,18,130,34));
-        float width=span/3;
-        for(int i=0;i<3;i++){
-            int section=i==0?0:3-i;
+        if(p is SummonedPawn)page=3;
+        float width=span/(p is SummonedPawn?1:4);
+        for(int i=0;i<(p is SummonedPawn?1:4);i++){
+            int section=p is SummonedPawn?3:i==0?0:i==3?1:i==2?3:2;
             Rect r=new(start+i*width,57,width,36);
             if(page==section || Mouse.IsOver(r))OverviewWash(r,page==section?Selected:Panel);
             Label(r.x,r.y,r.width,r.height,Pages[section],page==section?Gold:section==1?Muted:Light,Center);
@@ -109,7 +110,8 @@ public sealed class AttributeTab : ITab
     internal void DrawEmbedded(Pawn pawn,Rect area,int section,SpendPoints draft=null)
     {
         var comp=pawn.GetComp<OriginComp>();
-        if((section==1?comp?.ReadOriginal():comp?.Read()) is not Block b)return;
+        var b=section==1?comp?.ReadOriginal():comp?.Read();
+        if(section!=3 && b==null)return;
         Style=comp.PawnStyle;
         if(pawnId!=pawn.thingIDNumber){index=0;pawnId=pawn.thingIDNumber;lastSection=-1;}
         if(section!=lastSection){scroll=Vector2.zero;lastSection=section;}
@@ -120,6 +122,7 @@ public sealed class AttributeTab : ITab
         try {
             Text.WordWrap=false;
             GUI.color=Color.white;
+            if(section==3){CreaturePanel(area,comp);return;}
             if(comp.HasForm && section!=1){
                 Label(area.x,area.yMax-28,area.width,27,comp.FormTitle+(comp.FormBlocksCasting?"   ·   Cannot cast":"")+"   ·   Origins shows your true body.",Gold,Center);
                 area.height-=30;
@@ -153,6 +156,28 @@ public sealed class AttributeTab : ITab
             }
         }
         finally { GUI.color=color; Text.Font=font; Text.Anchor=anchor; Text.WordWrap=wrap; }
+    }
+    void CreaturePanel(Rect area,OriginComp comp)
+    {
+        var rows=comp.CreatureDetails().ToArray();
+        float width=area.width-18,split=Math.Min(194,width*.34f);
+        OverviewWash(new Rect(area.x,area.y,area.width,32),Panel);
+        Label(area.x+12,area.y,split-12,30,"Creature",Gold);
+        Label(area.x+split,area.y,area.width-split-12,30,comp.Creature.Concept.CapitalizeFirst()+"   ·   "+comp.Creature.type,Gold);
+        var view=new Rect(area.x,area.y+35,area.width,area.height-35);
+        Widgets.BeginScrollView(view,ref scroll,new Rect(0,0,width,rows.Length*32));
+        try{
+            for(int i=0;i<rows.Length;i++){
+                var row=new Rect(0,i*32,width,32);
+                var (key,value)=rows[i];
+                if(Mouse.IsOver(row))OverviewWash(row,Selected);
+                Label(12,row.y,split-16,32,key,Muted);
+                Label(split,row.y,width-split-6,32,value,Light);
+                TooltipHandler.TipRegion(row,key+" · "+value);
+                if(i+1<rows.Length && rows[i+1].key is "Anatomy" or "Wound healing" or "Combat power")
+                    OverviewRule(6,row.yMax,width-12);
+            }
+        }finally{Widgets.EndScrollView();}
     }
     void Abilities(Rect r,Block b,SpendPoints draft,int[] preview)
     {

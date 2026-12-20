@@ -88,6 +88,7 @@ public sealed partial class OriginComp
     bool Eligible(string id,Pawn p)
     {
         var c=p.GetComp<OriginComp>();
+        if(Medical(id) && !Creatures.Of(p).CanHeal)return false;
         return id switch{
             "restore" or "greater"=>p.health.hediffSet.hediffs.Any(h=>Remedy(id,h)),
             "antidote"=>c!=null && (!c.PoisonWard || p.health.hediffSet.hediffs.Any(h=>Remedy(id,h))),

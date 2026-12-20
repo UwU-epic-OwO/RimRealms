@@ -1,0 +1,194 @@
+<Defs>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_RimRealms_Seraph</defName>
+    <packageId>rimdnd.attributes</packageId>
+    <race>RimRealms_Seraph</race>
+    <concept>Winged lion</concept>
+    <types>Celestial</types>
+    <powers>Soar · Healing or Interpose</powers>
+    <resistance>Radiant, Necrotic</resistance>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_RimRealms_Celestial</defName>
+    <packageId>rimdnd.attributes</packageId>
+    <race>RimRealms_Celestial</race>
+    <concept>Celestial spirit</concept>
+    <types>Celestial</types>
+    <powers>Healing or Interpose</powers>
+    <resistance>Radiant, Necrotic</resistance>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_RimRealms_Beast</defName>
+    <packageId>rimdnd.attributes</packageId>
+    <race>RimRealms_Beast</race>
+    <concept>Spirit wolf</concept>
+    <types>Beast</types>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_RimRealms_SpiritWolf</defName>
+    <packageId>rimdnd.attributes</packageId>
+    <race>RimRealms_SpiritWolf</race>
+    <concept>Spirit wolf</concept>
+    <types>Beast</types>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_RimRealms_Steed</defName>
+    <packageId>rimdnd.attributes</packageId>
+    <race>RimRealms_Steed</race>
+    <concept>Steed</concept>
+    <types>Beast</types>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_RimRealms_Phantom</defName>
+    <packageId>rimdnd.attributes</packageId>
+    <race>RimRealms_Phantom</race>
+    <concept>Phantom steed</concept>
+    <types>Beast</types>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_RimRealms_Insect</defName>
+    <packageId>rimdnd.attributes</packageId>
+    <race>RimRealms_Insect</race>
+    <concept>Giant insect</concept>
+    <types>Beast</types>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_RimRealms_Simulacrum</defName>
+    <packageId>rimdnd.attributes</packageId>
+    <race>RimRealms_Simulacrum</race>
+    <concept>Simulacrum</concept>
+    <types>Construct</types>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_RimRealms_Earth</defName>
+    <packageId>rimdnd.attributes</packageId>
+    <race>RimRealms_Earth</race>
+    <concept>Earth spirit</concept>
+    <types>Elemental</types>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_RimRealms_Fey</defName>
+    <packageId>rimdnd.attributes</packageId>
+    <race>RimRealms_Fey</race>
+    <concept>Fey spirit</concept>
+    <types>Fey</types>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_RimRealms_Aberration</defName>
+    <packageId>rimdnd.attributes</packageId>
+    <race>RimRealms_Aberration</race>
+    <concept>Far realm spirit</concept>
+    <types>Aberration</types>
+    <powers>Mind lash</powers>
+    <resistance>Psychic</resistance>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_RimRealms_Fiend</defName>
+    <packageId>rimdnd.attributes</packageId>
+    <race>RimRealms_Fiend</race>
+    <concept>Fiend</concept>
+    <types>Fiend</types>
+    <powers>Hellfire claws</powers>
+    <resistance>Fire</resistance>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_RimRealms_Dragon</defName>
+    <packageId>rimdnd.attributes</packageId>
+    <race>RimRealms_Dragon</race>
+    <concept>Spirit drake</concept>
+    <types>Dragon</types>
+    <powers>Dragon breath</powers>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_RimRealms_Construct</defName>
+    <packageId>rimdnd.attributes</packageId>
+    <race>RimRealms_Construct</race>
+    <concept>Guardian</concept>
+    <types>Construct</types>
+    <powers>Interpose</powers>
+    <denyHealing>true</denyHealing>
+    <denyForms>true</denyForms>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_RimRealms_BoundDead</defName>
+    <packageId>rimdnd.attributes</packageId>
+    <race>RimRealms_BoundDead</race>
+    <concept>Animated dead</concept>
+    <types>Undead</types>
+    <denyHealing>true</denyHealing>
+    <denyForms>true</denyForms>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_RimRealms_UnseenServant</defName>
+    <packageId>rimdnd.attributes</packageId>
+    <race>RimRealms_UnseenServant</race>
+    <concept>Unseen servant</concept>
+    <types>Construct</types>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_AA_DecayDrake</defName>
+    <packageId>sarg.alphaanimals</packageId>
+    <race>AA_DecayDrake</race>
+    <concept>Decay drake</concept>
+    <types>Dragon</types>
+    <powers>Alpha Animals · vegetation decay, flightless</powers>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_Joe_Dragonborn_Xeno</defName>
+    <packageId>JoeOwnage.5eXenos</packageId>
+    <xenotype>Joe_Dragonborn_Xeno</xenotype>
+    <concept>Dragonborn</concept>
+    <types>Humanoid</types>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_Red_Dragon</defName>
+    <packageId>onyxae.dragonsdescent</packageId>
+    <race>Red_Dragon</race>
+    <concept>Red dragon</concept>
+    <types>Dragon</types>
+    <powers>Dragons Descent · natural attacks and fire breath</powers>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_DND_GolemStone</defName>
+    <packageId>mooloh.dndmenagerie</packageId>
+    <race>DND_GolemStone</race>
+    <concept>Stone golem</concept>
+    <types>Construct</types>
+    <powers>Menagerie · natural attacks</powers>
+    <denyHealing>true</denyHealing>
+    <denyForms>true</denyForms>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_DND_GolemSteel</defName>
+    <packageId>mooloh.dndmenagerie</packageId>
+    <race>DND_GolemSteel</race>
+    <concept>Steel golem</concept>
+    <types>Construct</types>
+    <powers>Menagerie · natural attacks</powers>
+    <denyHealing>true</denyHealing>
+    <denyForms>true</denyForms>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_DND_GolemFlesh</defName>
+    <packageId>mooloh.dndmenagerie</packageId>
+    <race>DND_GolemFlesh</race>
+    <concept>Flesh golem</concept>
+    <types>Construct</types>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_DND_FaerieDragon</defName>
+    <packageId>mooloh.dndmenagerie</packageId>
+    <race>DND_FaerieDragon</race>
+    <concept>Faerie dragon</concept>
+    <types>Dragon</types>
+    <powers>Menagerie · euphoric breath</powers>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_DND_RustMonster</defName>
+    <packageId>mooloh.dndmenagerie</packageId>
+    <race>DND_RustMonster</race>
+    <concept>Rust monster</concept>
+    <types>Monstrosity</types>
+    <powers>Menagerie · corrosion</powers>
+  </RimDND.CreatureProfileDef>
+</Defs>

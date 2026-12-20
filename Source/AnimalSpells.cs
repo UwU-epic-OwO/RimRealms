@@ -60,7 +60,7 @@ public sealed partial class OriginComp
         if(Caster.Faction!=Faction.OfPlayer || !VisiblePawn(p) || p.Downed || !p.Awake() || p.InMentalState)return false;
         if(id=="animalShapes")return ShapeAlly(p);
         if(!p.RaceProps.Animal || !p.RaceProps.IsFlesh || p is SummonedPawn || p.GetComp<OriginComp>() is not OriginComp beast || beast.HasForm)return false;
-        if(id=="friendship")return p.Faction==null && TameUtility.CanTame(p) && !p.HostileTo(Caster) &&
+        if(id=="friendship")return beast.IsBeast && p.Faction==null && TameUtility.CanTame(p) && !p.HostileTo(Caster) &&
             p.GetStatValue(StatDefOf.PsychicSensitivity)>0;
         if(p.Faction!=Caster.Faction || p.HostileTo(Caster))return false;
         if(id=="awaken")return !beast.awakened;

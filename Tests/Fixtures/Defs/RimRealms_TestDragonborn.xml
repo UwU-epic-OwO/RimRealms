@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Load only in the mixed-colony test profile. No faction or random gene pools. -->
+  <GeneDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>RR_TestDragonbornFire</defName>
+    <label>ember scales</label>
+    <description>Carriers take half damage from fire. Other sources of fire resistance do not reduce it further.</description>
+    <displayCategory>ResistanceAndWeakness</displayCategory>
+    <iconPath>Things/RimRealms/Spirits/dragon_south</iconPath>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <biostatCpx>2</biostatCpx>
+    <biostatMet>-1</biostatMet>
+    <modExtensions>
+      <li Class="RimDND.AncestryResistance"><types>Fire</types></li>
+    </modExtensions>
+  </GeneDef>
+  <XenotypeDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>RR_TestDragonborn</defName>
+    <label>dragonborn (RimRealms test)</label>
+    <description>These dragonborn inherit a fiery breath and scales that protect them from flame.</description>
+    <iconPath>Things/RimRealms/Spirits/dragon_south</iconPath>
+    <inheritable>true</inheritable>
+    <factionlessGenerationWeight>0</factionlessGenerationWeight>
+    <genes>
+      <li>RR_TestDragonbornFire</li>
+      <li>FireSpew</li>
+    </genes>
+  </XenotypeDef>
+  <RimDND.CreatureProfileDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>RR_TestDragonbornProfile</defName>
+    <packageId>rimdnd.attributes</packageId>
+    <xenotype>RR_TestDragonborn</xenotype>
+    <concept>Dragonborn</concept>
+    <types>Humanoid</types>
+  </RimDND.CreatureProfileDef>
+</Defs>

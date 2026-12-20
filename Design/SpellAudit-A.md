@@ -48,7 +48,7 @@ Travel and logistics use [Conjuration](../Source/Conjuration.cs), [WaySpells](..
 | Conjure Elemental | Adapted | A fixed frost field singles out the nearest foe for damage and restraint. No elemental selection. |
 | Insect Plague | Complete | Repeated piercing damage threatens occupants and a failed save slows them. |
 | Steel Wind Strike | Complete | Attacks up to five visible enemies and lands beside one of them. |
-| Summon Celestial | Complete | A summoned doctor periodically heals a nearby ally and prioritizes downed patients. |
+| Summon Celestial | Complete | A winged lion periodically heals nearby allies and prioritizes downed patients. Its flight requires two healthy wings. |
 | Summon Dragon | Adapted | A draftable spirit automatically breathes a cone of fire. No breath type selection. |
 | Teleportation Circle | Complete | A walkable circle uses a clear seal area and transports people and cargo to permanent settlements on this layer. |
 | Tree Stride | Adapted | One short journey between trees ignores walls. Each trip requires a cast. |

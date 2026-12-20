@@ -9,7 +9,7 @@ public sealed partial class SummonedPawn
     int powerReady;
     bool powerOff;
     internal bool champion;
-    internal string Aspect=>champion?"construct":IsFey?"fey":IsEarth?"earth":SpiritId is "steed" or "phantom" or "insect"?"beast":SpiritId;
+    internal string Aspect=>IsFey?"fey":IsEarth?"earth":SpiritId is "steed" or "phantom" or "insect"?"beast":SpiritId;
     internal static (string name,string detail,int icon) Gift(string id)=>id switch{
         "dragon"=>("Dragon breath","While drafted, breathe fire toward the nearest visible foe once every 6 seconds. Enemies in the 9-cell cone suffer 24 fire damage.",68),
         "simulacrum"=>("Mind lash","While drafted, deal 12 psychic damage to the nearest visible foe within 14 cells every 6 seconds. A failed DC 15 Wisdom save stuns it for 2 seconds.",69),
@@ -25,9 +25,9 @@ public sealed partial class SummonedPawn
         "fey"=>("Briar sting","On hitting a foe, deal 10 extra piercing damage. Recharges in 6 seconds.",49),
         _=>default
     };
-    string SpiritPowerText=>Gift(champion?Aspect:SpiritId??Aspect).name+(powerOff?" · off":powerReady>GenTicks.TicksGame?$" · {(powerReady-GenTicks.TicksGame)/60f:0.#}s":" · ready");
+    string SpiritPowerText=>Gift(champion?"construct":SpiritId??Aspect).name+(powerOff?" · off":powerReady>GenTicks.TicksGame?$" · {(powerReady-GenTicks.TicksGame)/60f:0.#}s":" · ready");
     Command_Toggle SpiritToggle(){
-        var gift=Gift(champion?Aspect:SpiritId??Aspect);
+        var gift=Gift(champion?"construct":SpiritId??Aspect);
         return new Command_Toggle{
             defaultLabel=gift.name,defaultDesc=gift.detail,icon=DivineArt.Icon(gift.icon),
             isActive=()=>!powerOff,toggleAction=()=>powerOff=!powerOff
@@ -40,6 +40,7 @@ public sealed partial class SummonedPawn
     }
     int nextScan;
     void TickSpiritPower(int delta){
+        if(def.defName==Seraph && (nextPlumage-=delta)<=0){nextPlumage=15;CheckPlumage();}
         if(Aspect=="simulacrum" && this.GetComp<OriginComp>().EchoBusy)return;
         if(Aspect is "dragon" or "simulacrum"){
             if(!Drafted || !CanUseGift || (nextScan-=delta)>0)return;
@@ -71,7 +72,7 @@ public sealed partial class SummonedPawn
             }
             return;
         }
-        if(Aspect!="celestial" || !CanUseGift || (nextScan-=delta)>0)return;
+        if(champion || Aspect!="celestial" || !CanUseGift || (nextScan-=delta)>0)return;
         nextScan=60;
         if(OriginComp.HealNearby(this))
             SpendGift(720,BattleCue.Heal);
@@ -82,7 +83,7 @@ public sealed partial class SummonedPawn
         foreach(var offset in GenAdj.AdjacentCells){
             var cell=ally.Position+offset;
             if(!cell.InBounds(ally.Map) || cell.GetFirstPawn(ally.Map) is not SummonedPawn guard ||
-                guard.Aspect!="construct" || guard.Faction!=ally.Faction || !guard.CanUseGift ||
+                !guard.champion && guard.Aspect!="construct" || guard.Faction!=ally.Faction || !guard.CanUseGift ||
                 !GenSight.LineOfSight(guard.Position,ally.Position,ally.Map,true))continue;
             guard.SpendGift(360,BattleCue.Block);
             hit.SetAmount(System.Math.Max(0,hit.Amount-24));

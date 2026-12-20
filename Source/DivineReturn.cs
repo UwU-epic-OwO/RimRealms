@@ -22,7 +22,7 @@ public sealed partial class OriginComp
     {
         if(body==null || body is UnnaturalCorpse || !body.Spawned || body.Map!=Caster.Map ||
             body.Position.Fogged(body.Map) || body.InnerPawn is not Pawn p || p.Discarded || !p.Dead ||
-            p.Corpse!=body || !p.RaceProps.IsFlesh || !RimDndMod.Included(p) ||
+            p.Corpse!=body || !Creatures.Of(p).CanHeal || !RimDndMod.Included(p) ||
             id is not ("animate" or "createUndead" or "repose") && (p.Faction!=Caster.Faction || p.HostileTo(Caster)))return false;
         var repose=body.GetComp<ReposeComp>();
         if(id is "animate" or "createUndead"){

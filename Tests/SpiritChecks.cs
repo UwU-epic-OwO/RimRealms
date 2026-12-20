@@ -13,7 +13,7 @@ public sealed partial class OriginComp
         spiritsBound=null;
         try{
             foreach(var (id,type,rank,work) in new[]{
-                ("beast",C.Druid,2,"Hauling"),("celestial",C.Cleric,5,"Doctor"),
+                ("beast",C.Druid,2,"Hauling"),("celestial",C.Cleric,5,"Healing light"),
                 ("construct",C.Wizard,4,"Smithing"),("aberration",C.Wizard,4,"Research"),
                 ("fiend",C.Warlock,6,"Art")}){
                 BondClass(type,17);
@@ -22,7 +22,8 @@ public sealed partial class OriginComp
                 check(BeginSpell(id,rank,Caster) && ReleaseSpell(),"Cast "+id);
                 var p=Spirit(id);
                 check(p!=null && p.Spawned && !p.IsColonist && p.needs.mood==null && p.drafter!=null &&
-                    (id=="beast"?p.RaceProps.Animal && p.RaceProps.body==ThingDef.Named("Wolf_Timber").race.body && p.IsPlayerControlled:
+                    (id=="celestial"?p.RaceProps.Animal && p.WingsSound && p.IsPlayerControlled:
+                     id=="beast"?p.RaceProps.Animal && p.RaceProps.body==ThingDef.Named("Wolf_Timber").race.body && p.IsPlayerControlled:
                         p.workSettings.WorkIsActive(DefDatabase<WorkTypeDef>.GetNamed(work))),"Draftable "+id+" with "+work);
                 if(id=="beast"){
                     check(p.thinker.MainThinkTree.defName=="RimRealms_WolfOrders" &&

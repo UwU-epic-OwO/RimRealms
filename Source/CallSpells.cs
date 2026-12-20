@@ -21,7 +21,7 @@ public sealed partial class OriginComp
         ("phantomSteed","Phantom Steed",3,671,"Illusion","A phantom horse gallops at 13 cells per second before modifiers. It carries up to 125 kg, but is less durable than a spirit steed. You may conjure one phantom."),
         ("giantInsect","Giant Insect",4,672,"Conjuration","Call an armored megaspider with a powerful cutting claw. Draft it to fight or let it haul. Only one giant insect can serve you."),
         ("animateObjects","Animate Objects",5,673,"Transmutation","Select a loose stack of at least 5 steel. Five units become a guardian that intercepts attacks and works at the forge. It shares your construct limit."),
-        ("planarAlly","Planar Ally",6,674,"Conjuration","Offer 500 silver for three days of a celestial healer’s service or one day with a champion. The healer tends wounds. The champion excels in melee and intercepts blows aimed at adjacent allies. Both use your celestial limit."),
+        ("planarAlly","Planar Ally",6,674,"Conjuration","Offer 500 silver to call a winged celestial lion. Choose three days of healing light or one day with a champion who intercepts blows aimed at adjacent allies. Both use your celestial limit."),
         ("summonDragon","Summon Dragon",5,709,"Conjuration","A winged draconic spirit answers your call. While drafted, it breathes fire in a 9-cell cone toward the nearest visible foe every 6 seconds. Each enemy caught in the flames takes 24 fire damage. You can command one dragon at a time."),
         ("simulacrum","Simulacrum",7,708,"Illusion","You shape ice into an apprentice with your current skill levels. It can cook, build, craft, research and tend wounds. While drafted, it lashes a foe within 14 cells every 6 seconds for 12 psychic damage. On a failed DC 15 Wisdom save, the foe is stunned for 2 seconds. It copies your prepared single-target attack spells through rank 3 that need no concentration or materials, along with enabled Sneak Attack and Radiant Strike. It has six spell points for its lifetime. Each cast costs its rank. Cantrips are free."),
         ("planarBinding","Planar Binding",5,675,"Abjuration","Extend your own summoned elemental, fey, celestial or fiend to five colony days of service. Choose its cell when it has one day or less remaining. Sustained summons cannot be bound.")
@@ -64,8 +64,7 @@ public sealed partial class OriginComp
         if(steel!=null)steel.SplitOff(5).Destroy();
         if(id=="planarAlly"){
             servant.champion=allyGuard;
-            if(allyGuard)servant.skills.GetSkill(SkillDefOf.Melee).Level=20;
-            else servant.ExtendCall(180000);
+            if(!allyGuard)servant.ExtendCall(180000);
         }
         if(id=="findSteed")servant.ExtendCall(int.MaxValue-PowerTick);
     }

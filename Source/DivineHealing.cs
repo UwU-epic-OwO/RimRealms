@@ -18,7 +18,7 @@ public sealed partial class OriginComp
         int remaining = Math.Max(0, regenerationTicks - delta);
         int pulses = (regenerationTicks + 59) / 60 - (remaining + 59) / 60;
         regenerationTicks = remaining;
-        if (pulses > 0 && Caster.Spawned && RimDndMod.Included(Caster)) HealWounds(Caster, pulses);
+        if (pulses > 0 && Caster.Spawned && (RimDndMod.Included(Caster) || Caster.def.defName==SummonedPawn.Seraph)) HealWounds(Caster, pulses);
     }
 
     static bool WithinPart(BodyPartRecord part, BodyPartRecord root)
@@ -73,7 +73,7 @@ public sealed partial class OriginComp
 
     internal bool CanMend(string id, Pawn target)
     {
-        if (target == null || target.Dead || !target.Spawned) return false;
+        if (target == null || target.Dead || !target.Spawned || !Creatures.Of(target).CanHeal) return false;
         if (id is "heal" or "massHeal" && target.health.hediffSet.hediffs.Any(h=>Remedy(id,h)))return true;
         if (id == "spare") return target.health.hediffSet.hediffs.Any(CanStabilize);
         if (id == "regenerate") return target.GetComp<OriginComp>()?.regenerationTicks == 0 &&
