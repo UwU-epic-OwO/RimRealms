@@ -153,7 +153,7 @@ static class TransmutationHooks
     static void Scale(PawnRenderNode __0,PawnDrawParms __1,ref Vector3 __result){
         if(__0.parent==null && __1.pawn?.GetComp<OriginComp>() is OriginComp c){
             __result*=c.MagicScale;
-            if(!c.HasForm)__result=Vector3.Scale(__result,Heritage.Stature(__1.pawn));
+            if(!c.HasForm)__result=Vector3.Scale(__result,Heritage.Stature(__1.pawn))*c.GiantScale;
         }
     }
     static void Hearing(HediffSet __0,PawnCapacityDef __1,ref float __result){

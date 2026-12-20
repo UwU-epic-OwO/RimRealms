@@ -79,6 +79,12 @@ public sealed partial class OriginComp
             ExposeCombat();
             if(Scribe.mode==LoadSaveMode.LoadingVars && origin!=null)ApplySpent(origin);
         }
+        else if(Heritage.Enabled && Caster.def==ThingDefOf.Human){
+            ExposeBook();
+            Scribe_Deep.Look(ref spells,"rimDndSpells");
+            ExposePolicies();
+        }
+        ExposeHeritage();
         ExposeProtection();
     }
     internal void Invalidate()
@@ -136,6 +142,8 @@ public sealed partial class OriginComp
         if(absorbed)return;
         ArcaneGuard(ref dinfo,ref absorbed);
         if(absorbed)return;
+        GiantIncoming(ref dinfo,ref absorbed);
+        if(absorbed)return;
         WardImpact(ref dinfo,ref absorbed);
         if(absorbed)return;
         GraveDamage(ref dinfo,ref absorbed);
@@ -167,6 +175,17 @@ public sealed partial class OriginComp
         TickDivine(delta);
         if(companion!=null)TickCompanion();
         if(build?.Level>0)TickCombat(delta);
+        else if(HeritageBody){
+            TickFolk();
+            if(Caster.Spawned){
+                if(LineageBook || CastingSpell)TickCombat(delta);
+                if(Caster.Drafted && PowerTick>=nextHeroCheck){
+                    nextHeroCheck=PowerTick+30;
+                    if(policies?.Count>0 && CanAutomate)AutoGiants();
+                }
+            }
+            if(usedCharges?.Count>0 && HasDueCharge(PowerTick))CheckRest();
+        }
         if(rescuePending)ResolveRescue();
         if(build==null || build.Level==0) return;
         elapsed+=delta;
@@ -237,7 +256,7 @@ public sealed partial class OriginComp
                     "First level is free. Keep existing attributes, skills and passions.",
                 icon=FeatureArt.Atlas,iconTexCoords=FeatureArt.UV(Earned?FeatureArt.ASI:FeatureArt.Champion),groupable=false,action=OpenPlanner
             };
-        if(Active){
+        if(Active || HeritageName!=null){
             foreach(var gizmo in TrayGizmos())yield return gizmo;
         }
     }
@@ -257,6 +276,8 @@ public sealed class ClassPart : StatPart
         guidance*=c.ControlFactor(parentStat.defName);
         guidance*=c.BoonFactor(parentStat.defName);
         guidance*=c.FormFactor(parentStat.defName);
+        if(Heritage.Enabled && pawn.def==ThingDefOf.Human)
+            guidance*=c.FolkFactor(parentStat.defName)*c.GiantFactor(parentStat.defName);
         if(!c.Active || c.LostTraining)return guidance;
         return guidance*c.Build.Factor(parentStat.defName)*c.PowerFactor(parentStat.defName)*c.HeroFactor(parentStat.defName);
     }

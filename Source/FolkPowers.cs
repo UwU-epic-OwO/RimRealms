@@ -1,0 +1,135 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using RimWorld;
+using Verse;
+
+namespace RimDND;
+
+public sealed partial class OriginComp
+{
+    bool folkLuck=true,orcEndurance=true,resourceful=true,orcPending;
+    int stoneUntil,rushUntil,nextFolkScan;
+    const string StoneId="stonecunning",RushId="adrenalineRush";
+    int FolkUses=>Math.Max(2,Proficiency);
+    void ExposeFolk(){
+        Scribe_Values.Look(ref folkLuck,"rrFolkLuck",true);
+        Scribe_Values.Look(ref orcEndurance,"rrOrcEndurance",true);
+        Scribe_Values.Look(ref resourceful,"rrResourceful",true);
+        Scribe_Values.Look(ref orcPending,"rrOrcPending");
+        Scribe_Values.Look(ref stoneUntil,"rrStoneUntil");
+        Scribe_Values.Look(ref rushUntil,"rrRushUntil");
+    }
+    internal static string FolkDescription(string name,string lineage)=>name switch{
+        "Human"=>(lineage switch{
+            "Scholar"=>"Research speed +20% and tend quality +10%.",
+            "Scout"=>"Move speed +8% and taming chance +20%.",
+            _=>"General labor speed +10% and construction speed +20%."
+        })+" Resourceful lets you reroll a failed save once per 24 hours.",
+        "Dwarf"=>"Dwarven Toughness reduces incoming damage by 10%. Stonecunning doubles mining speed and reveals nearby hidden enemies for 30 seconds.",
+        "Halfling"=>"Brave grants advantage on saving throws against fear. Halfling Luck lets you reroll a natural 1 once per saving throw. Nimbleness halves trap spring chance.",
+        "Orc"=>"Adrenaline Rush doubles movement speed and grants temporary hit points. Relentless Endurance mends fresh injuries when downed once per 24 hours.",
+        _=>null
+    };
+    internal double FolkFactor(string stat){
+        if(stat=="IncomingDamageFactor" && HasHeritage("Dwarf"))return .9;
+        if(stat=="MiningSpeed" && stoneUntil>PowerTick && HasHeritage("Dwarf"))return 2;
+        if(stat=="PawnTrapSpringChance" && HasHeritage("Halfling"))return .5;
+        if(stat=="MoveSpeed" && rushUntil>PowerTick && HasHeritage("Orc"))return 2;
+        if(stat is not ("ResearchSpeed" or "MedicalTendQuality" or "MoveSpeed" or "TameAnimalChance" or
+           "GeneralLaborSpeed" or "ConstructionSpeed") || !HasHeritage("Human"))return 1;
+        return (Lineage("Human"),stat) switch{
+            ("Scholar","ResearchSpeed") or ("Scout","TameAnimalChance") or ("Artisan","ConstructionSpeed")=>1.2,
+            ("Scholar","MedicalTendQuality") or ("Artisan","GeneralLaborSpeed")=>1.1,
+            ("Scout","MoveSpeed")=>1.08,
+            _=>1
+        };
+    }
+    IEnumerable<CombatAction> FolkActions(){
+        CombatAction Toggle(string id,string label,int art,string desc,bool enabled,Action flip,bool daily=true)=>new(){
+            Id=id,Name=label,Icon=art,Description=desc+(daily?"\n"+ChargeForecast(id):""),
+            Count=!enabled?"Off":daily?$"{Charges(id,1)}/1":"On",Use=flip,
+            Kind=daily?TrayKind.Reactions:TrayKind.Martial,Toggle=true,CanAuto=false
+        };
+        if(HasHeritage("Human"))yield return Toggle("resourceful","Resourceful",FeatureArt.Feat,
+            "On a failed save, spend one use to roll again before spending a feat or class reroll.",
+            resourceful,()=>resourceful=!resourceful);
+        if(HasHeritage("Halfling"))yield return Toggle("halflingLuck","Halfling Luck",48,
+            "Reroll a natural 1 on a saving throw. Keep the new result even if it is another 1.",
+            folkLuck,()=>folkLuck=!folkLuck,false);
+        if(HasHeritage("Orc")){
+            yield return Toggle("orcEndurance","Relentless Endurance",FeatureArt.Recovery,
+                $"When downed, mend up to {12+4*FolkUses} points of fresh injury. Cannot prevent instant death, replace lost parts or cure other causes of collapse.",
+                orcEndurance,()=>orcEndurance=!orcEndurance);
+            yield return FolkPower(false);
+        }
+        if(HasHeritage("Dwarf"))yield return FolkPower(true);
+    }
+    CombatAction FolkPower(bool stone){
+        string id=stone?StoneId:RushId;
+        int until=stone?stoneUntil:rushUntil;
+        return new CombatAction{
+            Id=id,Name=stone?"Stonecunning":"Adrenaline Rush",Kind=TrayKind.Martial,Icon=stone?43:FeatureArt.Haste,
+            Description=(stone?"For 30 seconds, mine twice as fast and sense hidden hostiles within 12 cells, even through walls. Disrupts invisibility and veils.":
+                $"For 6 seconds, double your movement speed and gain {4*FolkUses} temporary hit points. A stronger pool takes precedence.")+"\n"+ChargeForecast(id),
+            Count=until>PowerTick?Remaining(until):$"{Charges(id,FolkUses)}/{FolkUses}",CanReserve=true,
+            Policy=stone?"Trigger when a hidden hostile is within 6 / 9 / 12 cells.":"While moving, trigger near a hostile within 6 / 9 / 12 cells.",
+            Disabled=!HeritageReady?"Unavailable.":until>PowerTick?"Already active.":Charges(id,FolkUses)==0?"No uses left.":null,
+            Use=()=>UseFolkPower(stone)
+        };
+    }
+    void UseFolkPower(bool stone){
+        if(!HeritageReady || !HasHeritage(stone?"Dwarf":"Orc") || (stone?stoneUntil:rushUntil)>PowerTick ||
+            !SpendCharge(stone?StoneId:RushId,FolkUses))return;
+        if(stone){
+            stoneUntil=PowerTick+1800;
+            Cue(BattleCue.Focus);
+            SenseFoes(12,true,true);
+        }else{
+            rushUntil=PowerTick+360;
+            GrantTemp(4*FolkUses,"Adrenaline Rush",rushUntil);
+            Cue(BattleCue.Dash);
+        }
+        Invalidate();
+    }
+    bool SenseFoes(int radius,bool hidden,bool reveal=false){
+        foreach(var p in Caster.Map.mapPawns.AllPawnsSpawned.ToArray()){
+            if(!p.Spawned || p.Downed || p.Position.Fogged(Caster.Map) ||
+                !p.Position.InHorDistOf(Caster.Position,radius) || !p.HostileTo(Caster))continue;
+            if(!hidden)return true;
+            var target=p.GetComp<OriginComp>();
+            bool veil=target?.Controlled(Condition.Veiled)==true,invisible=p.IsPsychologicallyInvisible();
+            if(!veil && !invisible)continue;
+            if(!reveal)return true;
+            if(veil){target.cloakEnd=0;target.Invalidate();}
+            if(invisible)InvisibilityUtility.GetInvisibilityComp(p)?.DisruptInvisibility();
+            MoteMaker.ThrowText(p.DrawPos,p.Map,"Revealed");
+        }
+        return false;
+    }
+    void TickFolk(){
+        if(orcPending && !relentlessPending){
+            orcPending=false;
+            if(orcEndurance && !AutoPaused && Caster.Spawned && Caster.Downed && !Caster.Dead && HasHeritage("Orc") &&
+               Charges("orcEndurance",1)>0 && HealWounds(Caster,12+4*FolkUses)){
+                SpendCharge("orcEndurance",1);
+                Cue(BattleCue.Fury);
+                if(!Caster.Downed)standPending=rescuePending=false;
+            }
+        }
+        if(rushUntil>0 && PowerTick>=rushUntil){rushUntil=0;Invalidate();}
+        if(stoneUntil>0 && PowerTick>=stoneUntil){stoneUntil=0;Invalidate();}
+        if(nextFolkScan>PowerTick || !Caster.Spawned || stoneUntil==0 && policies?.Count is not >0)return;
+        nextFolkScan=PowerTick+30;
+        if(!HeritageReady)return;
+        if(stoneUntil>PowerTick && HasHeritage("Dwarf"))SenseFoes(12,true,true);
+        if(!CanAutomate)return;
+        foreach(bool stone in new[]{true,false}){
+            string id=stone?StoneId:RushId;
+            if(Mode(id)==AutoMode.Off || (stone?stoneUntil:rushUntil)>PowerTick || !HasHeritage(stone?"Dwarf":"Orc") ||
+               !stone && !Caster.pather.Moving)continue;
+            int charges=Charges(id,FolkUses);
+            if(charges>0 && Auto(id,last:charges==1) && SenseFoes(3+3*(int)Mode(id),stone))UseFolkPower(stone);
+        }
+    }
+}

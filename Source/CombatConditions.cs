@@ -90,7 +90,7 @@ public sealed partial class OriginComp
 
     bool AffectMind(Pawn source,bool fear,int ticks,int dc,string effect,bool allowTwist=true){
         if(!CanInfluence(fear) || !source.Spawned || source.Map!=Caster.Map)return false;
-        if(RollSave(source.thingIDNumber,source.LabelShort,Ability.WIS,dc,effect)){
+        if(RollSave(source.thingIDNumber,source.LabelShort,Ability.WIS,dc,effect,fear:fear)){
             if(allowTwist)TriggerTwist();
             return false;
         }

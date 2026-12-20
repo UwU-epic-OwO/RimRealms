@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -37,6 +38,7 @@ internal sealed partial class CharacterSheet
         if(((MainTabWindow_Inspect)MainButtonDefOf.Inspect.TabWindow).OpenTabType!=typeof(AttributeTab))
             InspectPaneUtility.OpenTab(typeof(AttributeTab));
     }
+    internal static void RefreshLineage(Pawn p){if(current?.pawn==p)current.spells=null;}
     internal static void ReturnToScores(Pawn p){if(current?.pawn==p)current.page=SheetPage.Scores;}
     internal static void DrawTab(Pawn p,Vector2 size)=>For(p).Draw(size);
     static Spellbook BookFor(Pawn p){var sheet=For(p);return sheet.spells??=new Spellbook(sheet.comp);}
@@ -87,7 +89,7 @@ internal sealed partial class CharacterSheet
         Page(SheetPage.Training,"Proficiencies");
         Page(SheetPage.Saves,"Saving throws");
         if(comp.HasBook)Page(SheetPage.Book,comp.BookLabel,comp.NewPages>0);
-        Page(SheetPage.Creature,"Creature");
+        Page(SheetPage.Creature,comp.Families.Any()?"Ancestry":"Creature");
         Page(SheetPage.Effects,"All effects");
     }
     bool CanSpend=>!comp.HasForm && comp.Build.Points>0 && comp.CanAdvance && RimDndMod.Settings.mode!=WorldMode.Neutral;

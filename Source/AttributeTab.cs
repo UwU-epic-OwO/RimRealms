@@ -8,7 +8,7 @@ using static RimDND.ClassWindow;
 
 namespace RimDND;
 
-public sealed class AttributeTab : ITab
+public sealed partial class AttributeTab : ITab
 {
     internal static readonly string[] Names = {"Strength","Dexterity","Constitution","Intelligence","Wisdom","Charisma"};
     static readonly string[] Pages = {"Abilities","Origins","All effects","Creature"};
@@ -81,7 +81,7 @@ public sealed class AttributeTab : ITab
             int section=p is SummonedPawn?3:i==0?0:i==3?1:i==2?3:2;
             Rect r=new(start+i*width,57,width,36);
             if(page==section || Mouse.IsOver(r))OverviewWash(r,page==section?Selected:Panel);
-            Label(r.x,r.y,r.width,r.height,Pages[section],page==section?Gold:section==1?Muted:Light,Center);
+            Label(r.x,r.y,r.width,r.height,section==3 && comp.Families.Any()?"Ancestry":Pages[section],page==section?Gold:section==1?Muted:Light,Center);
             if(Widgets.ButtonInvisible(r))page=section;
         }
         OverviewRule(26,101,w-52);
@@ -122,7 +122,7 @@ public sealed class AttributeTab : ITab
         try {
             Text.WordWrap=false;
             GUI.color=Color.white;
-            if(section==3){CreaturePanel(area,comp);return;}
+            if(section==3){AncestryPanel(area,comp,pawn);return;}
             if(comp.HasForm && section!=1){
                 Label(area.x,area.yMax-28,area.width,27,comp.FormTitle+(comp.FormBlocksCasting?"   ·   Cannot cast":"")+"   ·   Origins shows your true body.",Gold,Center);
                 area.height-=30;

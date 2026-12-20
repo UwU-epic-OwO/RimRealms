@@ -46,13 +46,21 @@ public sealed partial class OriginComp
     internal bool Reserve(string id)=>reserves!=null && reserves.TryGetValue(id,out bool r)?r:id is "shield" or "armor";
     internal void SetReserve(string id,bool value)=>(reserves??=new())[id]=value;
     // The player policy gate lives here. A future raider controller can supply its own orders.
-    internal bool CanAutomate=>!LostTraining && CanAdvance && !pausedAutomation && Caster.Drafted && Ready && Caster.stances?.stunner?.Stunned!=true;
+    internal bool CanAutomate=>!LostTraining && CanAdvance && !pausedAutomation && Caster.Drafted && (Ready || !Active && HeritageReady) && Caster.stances?.stunner?.Stunned!=true;
     internal bool Auto(string id,int minimum=1,bool last=false)=>
         CanAutomate && Mode(id)!=AutoMode.Off && (int)Mode(id)>=minimum && (!last || !Reserve(id));
 
     internal IEnumerable<CombatAction> Actions()
     {
-        if(!CanAdvance || !Active || LostTraining)yield break;
+        if(!CanAdvance || LostTraining)yield break;
+        if(HeritageName!=null && !HasForm){
+            foreach(var a in FolkActions())yield return a;
+            foreach(var a in GiantActions())yield return a;
+        }
+        if(!Active){
+            if(LineageBook)foreach(var a in SpellActions())if(Prepared(a.Id))yield return a;
+            yield break;
+        }
         foreach(var a in CompanionActions())yield return a;
         foreach(var a in PsionicActions())yield return a;
         foreach(var a in PassiveActions())yield return a;
@@ -75,11 +83,15 @@ public sealed partial class OriginComp
         if(Build.Rank(PathClass.Monk)>=3)yield return DeflectAction();
     }
     internal int ChannelMax=>Build.Rank(PathClass.Cleric) switch {>=18=>4,>=6=>3,>=2=>2,_=>0};
-    void ExposeCombat()
+    void ExposePolicies()
     {
         Scribe_Collections.Look(ref policies,"rdAutoModes",LookMode.Value,LookMode.Value);
         Scribe_Collections.Look(ref reserves,"rdReserves",LookMode.Value,LookMode.Value);
         ExposeCharges();
+        Scribe_Values.Look(ref pausedAutomation,"rdAutoPaused");
+    }
+    void ExposeCombat(){
+        ExposePolicies();
         ExposeTalents();
         ExposeMetamagic();
         ExposePassives();
@@ -90,7 +102,6 @@ public sealed partial class OriginComp
         ExposeStyles();
         ExposeFeatTriggers();
         ExposeBarbarian();
-        Scribe_Values.Look(ref pausedAutomation,"rdAutoPaused");
         Scribe_Values.Look(ref reactionUntil,"rdReactionUntil");
         Scribe_Values.Look(ref rageLimit,"rdRageLimit");
         Scribe_Values.Look(ref deflectUntil,"rdDeflectUntil");
@@ -104,7 +115,8 @@ public sealed partial class OriginComp
         TickWays();
         TickZoneSpells();
         TickStrikeSpells();
-        if(!Active || !Caster.Spawned)return;
+        if(!Caster.Spawned)return;
+        if(!Active){TickSpells(delta);return;}
         if((PowerTick+Caster.thingIDNumber)%24==0)StatusParticles();
         if(steedEnd>0 && PowerTick>=steedEnd){steedEnd=0;Invalidate();}
         TickOath();
@@ -113,6 +125,7 @@ public sealed partial class OriginComp
         TickTechniques();
         TickFeatTriggers();
         TickBarbarian();
+        TickFolk();
         TickRecoveryFeats();
         TickReview();
         TickDivineReview();
@@ -120,7 +133,7 @@ public sealed partial class OriginComp
         if(PowerTick>=nextHeroCheck && Caster.Drafted){
             nextHeroCheck=PowerTick+30;
             BardFollowUp();
-            if(policies?.Count>0 && CanAutomate && !AutoRecoveryFeats() && !AutoDivineReview() && !AutoTalents() && !AutoPath() && !AutoReview() && !AutoTechnique())AutoHero();
+            if(policies?.Count>0 && CanAutomate && !AutoGiants() && !AutoRecoveryFeats() && !AutoDivineReview() && !AutoTalents() && !AutoPath() && !AutoReview() && !AutoTechnique())AutoHero();
         }
     }
 }

@@ -117,17 +117,20 @@ public sealed partial class OriginComp
         int i=SpellLists.Index(id);
         int mask=i<0?0:SpellSources[i];
         // Locked spellbook entries preview the modifier of a future eligible source.
-        if(mask==0 && i>=0 && build!=null)
+        bool innate=LineageSpell(id);
+        if(!innate && mask==0 && i>=0 && build!=null)
             foreach(var c in build.Classes)
                 if(SpellLists.Required(c,build.Subclass(c),i)>0)mask|=1<<(int)c;
-        if(mask==0)return 0;
-        int best=int.MinValue;
+        if(mask==0 && !innate)return 0;
+        int best=innate?HeritageCastingMod:int.MinValue;
         for(int bit=0;mask!=0;bit++,mask>>=1)
             if((mask&1)!=0)best=Math.Max(best,SaveMod(SpellLists.Stat((C)bit)));
         return best;
     }
 
     internal IEnumerable<string> SpellClasses(int i,bool requirements=false){
+        if(LineageSource(Pages[i].id,out int level) is string source)
+            yield return source+(requirements?" ancestry · character level "+level:"");
         foreach(var c in Build.Classes){
             string sub=Build.Subclass(c);
             int n=SpellLists.Required(c,sub,i);

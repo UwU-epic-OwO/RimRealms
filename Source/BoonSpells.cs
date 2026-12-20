@@ -235,7 +235,7 @@ public sealed partial class OriginComp
             boonLight=boonFlame=0;
         }
         if(boonFocus!=null){
-            if(!BoonFocused || !Ready || boonRecipients==null || !boonRecipients.Any(p=>p?.ParentHolder is PawnFlyer && p.MapHeld==Caster.Map || p?.Spawned==true &&
+            if(!BoonFocused || !LineageReady || boonRecipients==null || !boonRecipients.Any(p=>p?.ParentHolder is PawnFlyer && p.MapHeld==Caster.Map || p?.Spawned==true &&
                 !p.Dead && p.Map==Caster.Map && p.GetComp<OriginComp>()?.HasBoon(boonFocus)==true))EndBoonFocus();
         }
         if(boons==null)return;

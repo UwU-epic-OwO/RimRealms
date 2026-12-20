@@ -100,7 +100,7 @@ public sealed partial class OriginComp
         return defender!=null && SaveAbility(id) is Ability a &&
             defender.RollSave(Caster.thingIDNumber,Caster.LabelShort,a,(dc??SpellDC(id))+(retry?0:MartialSpellDC(victim)+PatronDC(victim)),Pages[DivineIndex(id)].name,retry);
     }
-    bool RollSave(int actorId,string actor,Ability ability,int dc,string effect,bool retry=false,bool rerolled=false){
+    bool RollSave(int actorId,string actor,Ability ability,int dc,string effect,bool retry=false,bool rerolled=false,bool fear=false){
         if(Active && CanAutomate && !rerolled)AutoBeforeSave(dc,ability);
         var roll=new SaveRoll{
             tick=PowerTick,actorId=actorId,actor=actor,targetId=Caster.thingIDNumber,target=Caster.LabelShort,
@@ -110,7 +110,8 @@ public sealed partial class OriginComp
         roll.modifier+=ConsumeSliver()+BoonSaveBonus;
         bool stagger=staggerSaveUntil>PowerTick;
         if(stagger)staggerSaveUntil=0;
-        bool advantage=EnhancedSave(ability) || Active && !LostTraining && (Build.HasFeat("War Caster") && effect.StartsWith("Concentration") ||
+        bool advantage=EnhancedSave(ability) || LineageAdvantage(ability,effect) || fear && HasHeritage("Halfling") ||
+            Active && !LostTraining && (Build.HasFeat("War Caster") && effect.StartsWith("Concentration") ||
             BarbarianRank>=2 && ability==DEX && Caster.Awake() && !Caster.Downed && Caster.stances?.stunner.Stunned!=true ||
             Raging && ability==STR);
         bool disadvantage=stagger || ability==DEX && Controlled(Condition.Restrained);
@@ -118,6 +119,10 @@ public sealed partial class OriginComp
             int second=Rand.RangeInclusive(1,20);
             roll.effect+=$" ({roll.die}/{second})";
             roll.die=disadvantage?Math.Min(roll.die,second):Math.Max(roll.die,second);
+        }
+        if(roll.die==1 && folkLuck && HasHeritage("Halfling")){
+            roll.die=Rand.RangeInclusive(1,20);
+            roll.effect+=" · Halfling Luck (1 → "+roll.die+")";
         }
         if(Active && !LostTraining && BarbarianRank>=18 && ability==STR){
             int floor=(Read()?.Scores[(int)STR]??10)-roll.modifier-roll.proficiency;
@@ -135,11 +140,13 @@ public sealed partial class OriginComp
         if(!roll.Passed && !rerolled)FeatRescue(roll);
         if(!roll.Passed && !rerolled)ArcaneRescue(roll);
         if(RimDndMod.Settings.showSaveHistory)SaveHistory.Current?.Record(roll);
+        if(!roll.Passed && !rerolled && !AutoPaused && resourceful && HasHeritage("Human") && SpendCharge("resourceful",1))
+            return RollSave(actorId,actor,ability,dc,effect+" · Resourceful",true,true,fear);
         if(!roll.Passed && !rerolled && Active && !LostTraining && !AutoPaused){
             string source=TryFanaticalFocus()?"Fanatical Focus":TryIndomitable(dc-roll.die-roll.modifier-roll.proficiency)?"Indomitable":
                 Wizard>=3 && Build.Subclass(PathClass.Wizard)=="Divination" && SpendCharge("portent",Wizard>=14?3:2)?"Portent":
                 Build.HasFeat("Lucky") && SpendCharge("lucky",3)?"Lucky":null;
-            if(source!=null)return RollSave(actorId,actor,ability,dc,effect+" · "+source,true,true);
+            if(source!=null)return RollSave(actorId,actor,ability,dc,effect+" · "+source,true,true,fear);
         }
         if(RimDndMod.Settings.showSaveText && Caster.Spawned && Caster.Map==Find.CurrentMap && !Caster.Position.Fogged(Caster.Map))
             MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,ability+(roll.Passed?" saved":" failed"),

@@ -137,6 +137,7 @@ public sealed partial class OriginComp
         if(id=="dominateBeast" && !target.IsBeast)return false;
         if(id is "dominatePerson" or "charmPerson" && !target.IsPerson || id=="command" && !target.FormHumanlike)return false;
         if(id is "hypnoticPattern" or "colorSpray" && !p.health.capacities.CapableOf(PawnCapacityDefOf.Sight))return false;
+        if((id=="sleep" || id=="eyebite" && sleepGaze) && target.HasHeritage("Elf"))return false;
         if(CharmSpell(id) || FearSpell(id))return !p.InMentalState && target.CanInfluence(FearSpell(id));
         return id!="sleep" || p.Awake();
     }
@@ -235,10 +236,10 @@ public sealed partial class OriginComp
         }
         if(!ControlFocused)return;
         if(focusedImage!=null){
-            if(!Ready || !focusedImage.Spawned || focusedImage.Map!=Caster.Map || PowerTick>=controlEnd)EndControlSpell();
+            if(!LineageReady || !focusedImage.Spawned || focusedImage.Map!=Caster.Map || PowerTick>=controlEnd)EndControlSpell();
             return;
         }
-        if(!Ready || entranced==null || PowerTick>=controlEnd){EndControlSpell();return;}
+        if(!LineageReady || entranced==null || PowerTick>=controlEnd){EndControlSpell();return;}
         string id=controlId;
         if(id=="eyebite")GazeAgain();
         if(entranced==null)return;

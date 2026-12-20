@@ -1,0 +1,116 @@
+using System;
+using System.Linq;
+using System.Collections.Generic;
+using RimWorld;
+using Verse;
+using HarmonyLib;
+
+namespace RimDND;
+
+public sealed partial class OriginComp
+{
+    // Family names are identity, not a list of ability packages to add together.
+    // A mixed child can claim one tradition. Biological effects stay on the genes.
+    static readonly Dictionary<string,string[]> paths=new(){
+        ["Human"]=new[]{"Artisan","Scholar","Scout"},
+        ["Dwarf"]=new[]{"Dwarf"},["Halfling"]=new[]{"Halfling"},["Orc"]=new[]{"Orc"},
+        ["Goliath"]=new[]{"Cloud","Fire","Frost","Hill","Stone","Storm"},
+        ["Aasimar"]=new[]{"Heavenly Wings","Inner Radiance","Necrotic Shroud"},
+        ["Dragonborn"]=new[]{"Red","Blue","White","Green","Black","Gold","Silver","Bronze","Copper","Brass"},
+        ["Elf"]=new[]{"High","Wood","Drow"},["Gnome"]=new[]{"Forest","Rock"},
+        ["Tiefling"]=new[]{"Infernal","Abyssal","Chthonic"}
+    };
+    string chosenFamily,chosenPath;
+    internal bool ExternalHeritage=>Caster.genes?.Xenotype?.modContentPack?.PackageIdPlayerFacing
+        ?.Equals("JoeOwnage.5eXenos",StringComparison.OrdinalIgnoreCase)==true;
+    bool HeritageBody=>ModsConfig.BiotechActive && Heritage.Enabled && Caster.def==ThingDefOf.Human &&
+        Caster.genes!=null && RimDndMod.Included(Caster);
+    string NativeFamily{
+        get{
+            if(!HeritageBody)return null;
+            var genes=Caster.genes;
+            if(genes.Xenotype==XenotypeDefOf.Baseliner)
+                return !genes.UniqueXenotype && !genes.hybrid?"Human":null;
+            if(!ExternalHeritage && !string.Equals(genes.Xenotype?.modContentPack?.PackageIdPlayerFacing,
+                "rimrealms.ancestors",StringComparison.OrdinalIgnoreCase))return null;
+            return Ancestry.Mapped(genes.Xenotype);
+        }
+    }
+    internal IEnumerable<string> Families{
+        get{
+            if(!HeritageBody)yield break;
+            if(familyOrigins?.Count>0){
+                foreach(var name in familyOrigins)if(paths.ContainsKey(name))yield return name;
+            }else if(NativeFamily is string name && paths.ContainsKey(name))yield return name;
+        }
+    }
+    internal string HeritageName{
+        get{
+            if(!HeritageBody)return null;
+            if(familyOrigins?.Count>0)return chosenFamily!=null && familyOrigins.Contains(chosenFamily)?chosenFamily:null;
+            var name=NativeFamily;
+            return name!=null && paths.ContainsKey(name)?name:null;
+        }
+    }
+    internal bool HasHeritage(string name)=>!HasForm && HeritageName==name;
+    internal bool HeritageReady=>CanAdvance && !HasForm && !Caster.Downed && !Caster.InMentalState &&
+        Caster.Awake() && Caster.stances?.stunner?.Stunned!=true;
+    static readonly string[] joeWood={"Wood"},joeDark={"Drow"},joeRed={"Red"};
+    internal string[] OptionsForFamily(string family){
+        if(ExternalHeritage){
+            if(family=="Elf")return Caster.genes.Xenotype.defName=="Joe_DarkElf_Xeno"?joeDark:joeWood;
+            if(family=="Dragonborn")return joeRed;
+        }
+        return paths[family];
+    }
+    internal string Lineage(string family){
+        var options=OptionsForFamily(family);
+        return chosenFamily==family && chosenPath!=null && options.Contains(chosenPath)?chosenPath:options[0];
+    }
+    internal bool HeritageLocked=>chosenFamily!=null && Families.Contains(chosenFamily) ||
+        Families.Count()==1 && OptionsForFamily(Families.First()).Length==1;
+    internal bool CanChoosePath=>CanRetrain && !HeritageLocked && !Caster.Downed && !CastingSpell && !Approaching;
+    internal bool ChoosePath(string family,string path){
+        if(!CanChoosePath || !Families.Contains(family) || !OptionsForFamily(family).Contains(path))return false;
+        chosenFamily=family;chosenPath=path;
+        trayKinds=null;
+        CharacterSheet.RefreshLineage(Caster);
+        Invalidate();
+        return true;
+    }
+    internal static string HeritageText(string family,string path)=>family switch{
+        "Goliath" or "Aasimar" or "Dragonborn"=>GiantDescription(family,path),
+        "Elf" or "Tiefling" or "Gnome"=>LineageMagicDescription(family,path),
+        _=>FolkDescription(family,path)
+    };
+    internal bool ReplacesFire=>!ExternalHeritage && HasHeritage("Dragonborn") && GiantResistance!=DamageFamily.Fire &&
+        GiantResistance!=DamageFamily.Unknown && Ancestry.Of(Caster).HasAbility("FireSpew");
+    void ExposeHeritage(){
+        Scribe_Values.Look(ref chosenFamily,"rrChosenFamily");
+        Scribe_Values.Look(ref chosenPath,"rrChosenPath");
+        ExposeFolk();
+        ExposeGiants();
+    }
+}
+
+// Retain the inheritable ability itself. Replace only the native elemental
+// Dragonborn command, leaving other providers' Fire Spew orders alone.
+[StaticConstructorOnStartup]
+internal static class BreathOverride
+{
+    static BreathOverride(){
+        if(!Heritage.Enabled)return;
+        var h=new Harmony("rimrealms.draconicbreath");
+        h.Patch(AccessTools.Method(typeof(RimWorld.Ability),nameof(RimWorld.Ability.GetGizmos)),prefix:new HarmonyMethod(typeof(BreathOverride),nameof(Show)));
+        h.Patch(AccessTools.PropertyGetter(typeof(RimWorld.Ability),nameof(RimWorld.Ability.CanCast)),postfix:new HarmonyMethod(typeof(BreathOverride),nameof(Allow)));
+    }
+    static bool Replaced(RimWorld.Ability a)=>a.def?.defName=="FireSpew" && a.pawn?.GetComp<OriginComp>()?.ReplacesFire==true;
+    static bool Show(RimWorld.Ability __instance,ref IEnumerable<Command> __result){
+        if(!Replaced(__instance))return true;
+        __result=Array.Empty<Command>();
+        return false;
+    }
+    static void Allow(RimWorld.Ability __instance,ref AcceptanceReport __result){
+        if(Replaced(__instance))__result="Use your draconic breath in the Martial tray.";
+    }
+}

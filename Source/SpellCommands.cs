@@ -192,11 +192,12 @@ public sealed partial class OriginComp
                 Count=Remaining(spells.hasteUntil), Description="End concentration now. The spent slot stays spent.", Use=EndConcentration
             };
         if(AvailablePage(0)){
+            bool inherited=LineageSpell("bolt");
             var bolt = SpellCommand("bolt","Fire Bolt",FeatureArt.Bolt,0,
-                $"Deal {SpellDamage(false)} flame damage ({(UseCharisma?"CHA":"INT")}).");
-            bolt.Source = UseCharisma ? (Sorcerer>0?"Sorcerer · CHA":"Bard · CHA") : Wizard>0 ? "Wizard · INT" :
+                $"Deal {SpellDamage(false)} flame damage ({(inherited?"highest mental ability":UseCharisma?"CHA":"INT")}).");
+            bolt.Source = inherited?"Infernal legacy":UseCharisma ? (Sorcerer>0?"Sorcerer · CHA":"Bard · CHA") : Wizard>0 ? "Wizard · INT" :
                 ArcaneFighter>0 ? "Eldritch Knight · INT" : "Arcane Trickster · INT";
-            if (HasIntCasting && HasChaBolt && !CastingSpell)
+            if (!inherited && HasIntCasting && HasChaBolt && !CastingSpell)
                 bolt.CycleSource = ()=>{ if(!CastingSpell) Ledger.charisma = !UseCharisma; };
             bolt.Description+=" "+bolt.Source+".";
             yield return bolt;

@@ -16,6 +16,7 @@ public sealed partial class OriginComp
 [StaticConstructorOnStartup]
 internal static class Heritage
 {
+    internal static bool Enabled=>enabled;
     static readonly bool enabled=ModsConfig.BiotechActive && ModsConfig.IsActive("rimrealms.ancestors");
     static readonly Dictionary<GeneDef,Vector3> builds=new();
     static Heritage(){

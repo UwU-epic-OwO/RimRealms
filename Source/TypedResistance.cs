@@ -147,7 +147,16 @@ public sealed partial class OriginComp
         if(ModsConfig.BiotechActive && Caster.genes!=null && !LostTraining){
             foreach(var gene in Caster.genes.GenesListForReading)
                 if(gene.def.GetModExtension<AncestryResistance>() is { } resistance && gene.Active)
-                    result.Grant(resistance.types,gene.def.label);
+                {
+                    var types=resistance.types;
+                    // Ember scales are one defense, even in a mixed family.
+                    if(gene.def.defName=="RR_EmberScales"){
+                        if(HasHeritage("Tiefling"))types=Lineage("Tiefling") switch{
+                            "Abyssal"=>D.Poison,"Chthonic"=>D.Necrotic,_=>D.Fire};
+                        else if(HasHeritage("Dragonborn") && GiantResistance!=D.Unknown)types=GiantResistance;
+                    }
+                    result.Grant(types,gene.def.label);
+                }
         }
         if(AncientsWard)result.Grant(D.Necrotic|D.Psychic|D.Radiant,"Aura of Warding");
         if(PoisonWard)result.Grant(D.Poison,"Protection from Poison",false,lines==null?null:Remaining(poisonWardEnd));

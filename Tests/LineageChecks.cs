@@ -1,0 +1,61 @@
+using System;
+using System.Linq;
+using Verse;
+using RimWorld;
+namespace RimDND;
+public sealed partial class OriginComp
+{
+    internal void CheckLineage(Action<bool,string> check,Action<string> log){
+        string family=HeritageName;
+        var menu=Actions().ToArray();
+        log("Heritage "+family+" "+string.Join(" ",menu.Select(a=>a.Id)));
+        check((menu.Length>0 || family=="Dragonborn" && Caster.abilities.AllAbilitiesForReading.Count(a=>a.def.defName=="FireSpew")==1) && menu.GroupBy(a=>a.Id).All(g=>g.Count()==1),"Unclassed actions "+family);
+        if(LineageBook)_=new Spellbook(this);
+        foreach(var option in OptionsForFamily(family)){
+            chosenFamily=family;chosenPath=option;
+            check(HeritageText(family,option).Length>0 && HasHeritage(family) && Lineage(family)==option,
+                "Lineage "+family+" "+option);
+            if(LineageBook){
+                var innate=Pages.Where(p=>LineageSpell(p.id)).ToArray();
+                var ids=Actions().Select(a=>a.Id).ToArray();
+                log("Innate "+option+" "+string.Join(" ",ids));
+                check(innate.Length>0 && innate.All(p=>AvailablePage(SpellLists.Index(p.id)) && Prepared(p.id) && ids.Contains(p.id)),
+                    "Unclassed spell tray "+option);
+            }
+        }
+        chosenPath=chosenFamily=null;
+        if(family=="Aasimar"){
+            var aim=GenRadial.RadialCellsAround(Caster.Position,StructureRange("light"),false).First(c=>StructureAim("light",c));
+            check(BeginGround("light",0,aim),"Begin unclassed Light");
+            spells.release=PowerTick;
+            TickSpells(1);
+            check(aim.GetThingList(Caster.Map).Any(t=>t.def==StructureDef("light")),"Unclassed Light places a lamp");
+        }
+        if(family=="Human")check(ChoosePath(family,"Scholar") && !ChoosePath(family,"Scout") && FolkFactor("ResearchSpeed")==1.2,"One human vocation");
+        if(family=="Orc"){
+            menu.First(a=>a.Id=="adrenalineRush").Use();
+            check(Charges("adrenalineRush",2)==1 && FolkFactor("MoveSpeed")==2,"Unclassed Adrenaline Rush");
+        }
+        if(family=="Dwarf"){
+            menu.First(a=>a.Id=="stonecunning").Use();
+            check(FolkFactor("MiningSpeed")==2,"Stonecunning");
+        }
+        if(family=="Dragonborn")check(ChoosePath(family,"Blue") && ReplacesFire &&
+            Caster.abilities.AllAbilitiesForReading.First(a=>a.def.defName=="FireSpew").GetGizmos().Count()==0 &&
+            Actions().Count(a=>a.Id=="rrBreathWeapon")==1 && Protection().Factor(DamageFamily.Lightning)==.5f &&
+            Protection().Factor(DamageFamily.Fire)==1f,"One blue breath, matching defense");
+        if(family=="Tiefling")check(ChoosePath(family,"Abyssal") && Protection().Factor(DamageFamily.Poison)==.5f,"Abyssal resistance");
+        if(family is "Elf" or "Goliath" or "Aasimar"){
+            TrainRanger(5);
+            if(family=="Elf")check(LineageSpell("misty") && GiftCast("misty",2,true)!=null && GiftCast("misty",2,true)==null,"One innate Misty Step");
+            if(family=="Goliath"){
+                Actions().First(a=>a.Id=="rrGiantSize").Use();
+                check(GiantScale>1 && GiantFactor("MeleeDamageFactor")>1,"Large Form at 5");
+            }
+            if(family=="Aasimar"){
+                Actions().First(a=>a.Id=="rrRevelation").Use();
+                check(Actions().Any(a=>a.Id=="rrSkyFlight"),"Celestial Revelation");
+            }
+        }
+    }
+}

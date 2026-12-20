@@ -38,9 +38,12 @@ public sealed partial class OriginComp
     string GiftCast(string id,int rank,bool spend)=>GiftCast(id,rank,spend,out _);
     string GiftCast(string id,int rank,bool spend,out int points){
         points=0;
-        if(rank<1 || !Active || string.IsNullOrEmpty(id) || Ritual(id,rank) || Sustain(id))return null;
+        if(rank<1 || string.IsNullOrEmpty(id) || Ritual(id,rank) || Sustain(id))return null;
         int i=SpellLists.Index(id);
         if(i<0)return null;
+        if(Wizard>=18 && (rank==1 && id=="armor" || rank==2 && id=="misty"))return "Mastery · free";
+        if(LineageGift(id,rank,spend) is string inherited)return inherited;
+        if(!Active)return null;
         if(id=="fey" && rank==3 && FeyGift(spend))return "Fey Reinforcements";
         if(PatronFree(id,rank,spend) is string patron)return patron;
         bool From(C c)=>(SpellSources[i]&(1<<(int)c))!=0;
@@ -48,7 +51,6 @@ public sealed partial class OriginComp
             if(spend)SpendCharge("foreseen",1);
             return "Expert Divination";
         }
-        if(Wizard>=18 && (rank==1 && id=="armor" || rank==2 && id=="misty"))return "Mastery · free";
         if(Wizard>=20 && rank==3 && id is "haste" or "animate"){
             string key=id=="haste"?"signature":"signature2";
             if(Charges(key,1)>0){

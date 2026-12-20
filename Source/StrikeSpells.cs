@@ -173,7 +173,7 @@ public sealed partial class OriginComp
     void EndStrikeFocus(){strikeAnchor=null;strikeId=null;}
     void TickStrikeSpells(){
         if(!StrikeFocused)return;
-        if(PowerTick>=strikeEnd || !Ready || !StrikeConcentration(strikeId) || strikeAnchor?.Spawned!=true ||
+        if(PowerTick>=strikeEnd || !LineageReady || !StrikeConcentration(strikeId) || strikeAnchor?.Spawned!=true ||
             strikeAnchor.Map!=Caster.Map || !StrikeTarget(strikeId,strikeAnchor) || !InCastPosition(strikeId,strikeAnchor)){
             EndStrikeFocus();return;
         }

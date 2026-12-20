@@ -106,7 +106,7 @@ public sealed partial class OriginComp
     }
     void MinorElementalHit(Pawn victim){
         const string id="conjureMinor";
-        if(zoneId!=id || zoneEnd<=PowerTick || zoneWeaponReady>PowerTick || !Ready || !Caster.Spawned ||
+        if(zoneId!=id || zoneEnd<=PowerTick || zoneWeaponReady>PowerTick || !LineageReady || !Caster.Spawned ||
             zoneMap!=Caster.Map.uniqueID || !Caster.Position.InHorDistOf(victim.Position,ZoneRadius(id)) ||
             !FieldReaches(Caster.Position,victim.Position,Caster.Map))return;
         zoneWeaponReady=PowerTick+60;
@@ -115,7 +115,7 @@ public sealed partial class OriginComp
     }
     void TickZoneSpells(){
         if(!ZoneFocused)return;
-        if(!Ready || !Caster.Spawned || Caster.Map.uniqueID!=zoneMap || !ZoneSpell(zoneId) || !zoneCenter.InBounds(Caster.Map)){
+        if(!LineageReady || !Caster.Spawned || Caster.Map.uniqueID!=zoneMap || !ZoneSpell(zoneId) || !zoneCenter.InBounds(Caster.Map)){
             EndZoneFocus();return;
         }
         string id=zoneId;

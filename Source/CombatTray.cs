@@ -14,7 +14,7 @@ public sealed partial class OriginComp
     internal Dictionary<TrayKind,Vector2> TrayScroll=>trayOffsets??=new();
 
     internal static OriginComp[] TraySelection()=>Find.Selector.SelectedPawns
-        .Select(p=>p.GetComp<OriginComp>()).Where(c=>c!=null && c.Active && c.CanAdvance).ToArray();
+        .Select(p=>p.GetComp<OriginComp>()).Where(c=>c!=null && (c.Active || c.HeritageName!=null) && c.CanAdvance).ToArray();
 
     sealed class TrayCommand : Command_Action
     {
@@ -23,12 +23,12 @@ public sealed partial class OriginComp
     }
 
     // Action readiness changes every tick. The set of tray buttons only changes on learning.
-    (Progression build,int level,int techniques) trayKey;
+    (Progression build,int level,int techniques,string heritage,bool shifted,bool breath) trayKey;
     TrayKind[] trayKinds;
     internal IEnumerable<Gizmo> TrayGizmos()
     {
-        if(!CanAdvance || !Active)yield break;
-        var current=(Build,Build.Level,extraTechniques?.Count??0);
+        if(!CanAdvance || !Active && HeritageName==null)yield break;
+        var current=(Build,Build.Level,extraTechniques?.Count??0,HeritageName,HasForm,ReplacesFire);
         if(trayKinds==null || trayKey!=current){
             trayKinds=Actions().Select(a=>a.Kind).Concat(HasBook?new[]{TrayKind.Spells}:Array.Empty<TrayKind>()).Distinct().OrderBy(k=>k).ToArray();
             trayKey=current;
@@ -129,7 +129,7 @@ internal sealed class CombatTray : Window
     public override void WindowUpdate()
     {
         base.WindowUpdate();
-        if(!owner.CanAdvance || !owner.Active || Actor.Map!=Find.CurrentMap || !Find.Selector.IsSelected(Actor))
+        if(!owner.CanAdvance || !owner.Active && owner.HeritageName==null || Actor.Map!=Find.CurrentMap || !Find.Selector.IsSelected(Actor))
         {
             Close();return;
         }

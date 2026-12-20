@@ -47,7 +47,7 @@ public sealed partial class OriginComp
         MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,"Wish granted");
     }
     void RecordRebuke(DamageInfo hit,float amount){
-        if(amount<=0 || !Active || !AvailablePage(DivineIndex("rebuke")) || hit.Instigator is not Pawn p ||
+        if(amount<=0 || !AvailablePage(DivineIndex("rebuke")) || hit.Instigator is not Pawn p ||
             p==Caster || !p.Spawned || !Caster.Spawned || p.Map!=Caster.Map || !p.HostileTo(Caster))return;
         rebukeTarget=p;
         rebukeEnd=PowerTick+180;

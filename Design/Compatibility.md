@@ -63,7 +63,8 @@ Use `-rimdndclass -rrmixed -rrheritage` with the ancestry module to exercise the
 
 ### 4. Playable ancestries
 
-- [ ] Extend the first three playable ancestries with lineage choices, innate spells and a dedicated trance mechanic. Keep attribute generation grounded in backgrounds.
+- [x] Add persistent lineage choices, innate magic and ancestry actions for all ten core species. Test both ancestry profiles with `-rrmixed -rrheritage -rrpaths` and reload HeritageCheck. Low Sleep models trance for now.
+- [ ] Revisit full trance, individual dragon visuals and the distinction between chromatic and metallic paths of the same element. Review external lineages individually before mapping more providers.
 - [x] Expand the roster with Human (Baseliner), Dwarf, Halfling, Orc, Aasimar, Gnome and Goliath. Give them distinct proportions and inheritable visual traits.
 
 ### 5. Original bestiary

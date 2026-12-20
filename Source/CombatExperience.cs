@@ -52,6 +52,8 @@ public sealed partial class OriginComp
     }
     public override void Notify_Downed()
     {
+        if(orcEndurance && !AutoPaused && !HasForm && HasHeritage("Orc") && Charges("orcEndurance",1)>0)
+            orcPending=true;
         if(Active && standEnabled && !AutoPaused && !LostTraining && Build.HasFeat("Boon of Recovery") && Charges("lastStand",1)>0)standPending=true;
         if(Raging && BarbarianRank>=11 && relentlessOn && !AutoPaused && !LostTraining)relentlessPending=true;
         ClearForms();

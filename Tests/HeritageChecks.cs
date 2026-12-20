@@ -82,6 +82,23 @@ public sealed partial class GameProbe
             return;
         }
         if(gallery!=null){
+            if(GenCommandLine.CommandLineArgPassed("rrpaths")){
+                foreach(var p in gallery.pawns)p.GetComp<OriginComp>().CheckLineage(check,log);
+                if(Ancestry.HasExternal("Elf")){
+                    foreach(var kind in new[]{"WoodElf","DarkElf","Dragonborn"}){
+                        var external=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist,Faction.OfPlayer,
+                            tile:map.Tile,forceGenerateNewPawn:true,fixedBiologicalAge:22,canGeneratePawnRelations:false,
+                            forcedXenotype:DefDatabase<XenotypeDef>.GetNamed("Joe_"+kind+"_Xeno")));
+                        GenSpawn.Spawn(external,Spot(),map);
+                        var c=external.GetComp<OriginComp>();
+                        check(c.ExternalHeritage && c.HeritageLocked && (kind=="Dragonborn"?
+                            c.HasHeritage(kind) && !c.ReplacesFire && !c.Actions().Any(a=>a.Id=="rrBreathWeapon") &&
+                            external.abilities.AllAbilitiesForReading.Count(a=>a.def.defName=="FireSpew")==1 :
+                            c.Lineage("Elf")== (kind=="DarkElf"?"Drow":"Wood") &&
+                            c.LineageSpell(kind=="DarkElf"?"dancingLights":"druidcraft")),"Provider "+kind);
+                    }
+                }
+            }
             var mother=gallery.pawns[8];var father=gallery.pawns[7];
             var extra=mother.genes.AddGene(DefDatabase<GeneDef>.GetNamed("RR_Halo"),true);
             // Biotech can keep a recessive gene in the list. Check what will be expressed.
@@ -99,7 +116,32 @@ public sealed partial class GameProbe
                 mother,mother,father,null,null,null,true) as Pawn;
             check(baby!=null && !baby.Dead,"Healthy live hybrid birth");
         }
-        var child=map.mapPawns.AllPawnsSpawned.First(p=>p.GetComp<OriginComp>()?.familyOrigins!=null);
+        var child=map.mapPawns.AllPawnsSpawned.First(p=>p.ageTracker.AgeBiologicalYears<1 && p.GetComp<OriginComp>()?.familyOrigins!=null);
+        if(GenCommandLine.CommandLineArgPassed("rrpaths")){
+            if(gallery!=null){
+                check(child.GetComp<OriginComp>().HeritageName==null,"Mixed family awaits a single choice");
+                // Exercise the choice at adult age without fast-forwarding 18 colony years.
+                var grown=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist,Faction.OfPlayer,
+                    tile:map.Tile,forceGenerateNewPawn:true,canGeneratePawnRelations:false,fixedBiologicalAge:22,
+                    forcedXenotype:XenotypeDefOf.Baseliner));
+                GenSpawn.Spawn(grown,Spot(),map);
+                var adult=grown.GetComp<OriginComp>();
+                adult.familyOrigins=child.GetComp<OriginComp>().familyOrigins.ToList();
+                check(adult.ChoosePath("Tiefling","Chthonic") && !adult.ChoosePath("Dragonborn","Green") &&
+                    adult.LineageSpell("chill") && !adult.HasHeritage("Dragonborn") &&
+                    adult.BreathDefense(DamageFamily.Necrotic)==1 && !adult.ReplacesFire,"Hybrid selects one path without missing genes being granted");
+                gallery.Close();
+                CharacterSheet.Open(gallery.pawns[5],SheetPage.Creature);
+            }else{
+                var hybrid=map.mapPawns.AllPawnsSpawned.First(p=>p.ageTracker.AgeBiologicalYears>18 && p.GetComp<OriginComp>()?.familyOrigins!=null).GetComp<OriginComp>();
+                check(hybrid.HeritageLocked && hybrid.LineageSpell("chill") && !hybrid.HasHeritage("Dragonborn"),"Single hybrid path persists");
+                var dragon=map.mapPawns.AllPawnsSpawned.First(p=>p.genes?.Xenotype?.defName=="RR_Dragonborn");
+                var c=dragon.GetComp<OriginComp>();
+                check(c.ReplacesFire && c.HeritageLocked && c.Lineage("Dragonborn")=="Blue","Blue lineage persists");
+                var orc=map.mapPawns.AllPawnsSpawned.First(p=>p.genes?.Xenotype?.defName=="RR_Orc");
+                check(orc.GetComp<OriginComp>().Charges("adrenalineRush",2)==1,"Unclassed charge persists");
+            }
+        }
         check(Ancestry.Of(child).Concept=="Dragonborn / Tiefling" && child.genes.Endogenes.Any(g=>g.def.defName=="RR_EmberScales") &&
             !child.genes.GenesListForReading.Any(g=>g.def.defName=="RR_Halo"),"Hybrid identity and inherited genes");
     }

@@ -26,7 +26,7 @@ public sealed partial class OriginComp
     bool Shielded => spells?.shield > 0 && spells.shieldUntil > PowerTick;
     internal bool SculptsFire=>Active && Wizard>=6 && Evoker;
     bool Evoker => Wizard >= 3 && Build.Subclass(PathClass.Wizard) == "Evocation";
-    bool SpellReady => Ready && !FormBlocksCasting && !Raging && Caster.stances?.stunner?.Stunned != true;
+    bool SpellReady => LineageReady && !FormBlocksCasting && !Raging && Caster.stances?.stunner?.Stunned != true;
     int nextSpellCheck;
     bool HasIntCasting => Wizard>0 || ArcaneFighter>0 || ArcaneRogue>0;
     bool HasChaBolt => Sorcerer>0 || build?.Rank(PathClass.Bard)>=10;
@@ -36,6 +36,7 @@ public sealed partial class OriginComp
         if(echoLevel>0)return ray?echoRay:echoBolt;
         if (ray) return RayDamage + EvocationBonus;
         int score = Read()?.Scores[UseCharisma ? 5 : 3] ?? 10;
+        if(LineageSpell("bolt"))score=10+2*SpellCastingMod("bolt");
         int dice = Build.Level switch { >=17=>4, >=11=>3, >=5=>2, _=>1 };
         return Math.Max(1,16 + (int)Math.Floor((score-10)/2d) + 8*(dice-1)) + EvocationBonus;
     }
@@ -77,8 +78,11 @@ public sealed partial class OriginComp
             ApplyControl(Condition.Halted,120,opportunitySource);
         if(totalDamageDealt>0 && dinfo.Instigator is Pawn attacker && attacker!=Caster &&
            dinfo.Def.armorCategory?.defName is "Sharp" or "Blunt" && dinfo.Weapon!=null && !dinfo.Def.isExplosive && !TypedResistance.IsSpellImpact(Caster,dinfo))
+        {
+            attacker.GetComp<OriginComp>()?.GiantStrike(Caster);
             attacker.GetComp<OriginComp>()?.WeaponMagic(Caster,!dinfo.Def.isRanged &&
                 !dinfo.Weapon.IsRangedWeapon && attacker.Position.AdjacentTo8WayOrInside(Caster.Position));
+        }
         if(totalDamageDealt>0 && dinfo.Instigator is SummonedPawn spirit)spirit.SpiritHit(Caster,dinfo);
         if(totalDamageDealt>0)InstinctImpact(dinfo);
         CheckMarkDamage(totalDamageDealt);
@@ -96,7 +100,7 @@ public sealed partial class OriginComp
         if ((!ZoneFocused && !StrikeFocused && !ControlFocused && !BoonFocused && !Hasted && focusField==null && held==null && formFocus==null) || totalDamageDealt <= 0) return;
         string name=ZoneFocused?ZoneFocusName:StrikeFocused?StrikeFocusName:ControlFocused?ControlFocusName:BoonFocused?BoonFocusName:formFocus!=null?FormSpellName:held!=null?"Hold Person":focusField!=null?Pages[DivineIndex(focusField.id)].name:"Haste";
         int dc=FocusDifficulty(totalDamageDealt);
-        if (!(formFocus!=null?CanFocusOnBody:Ready) || !RollSave(Caster.thingIDNumber,Caster.LabelShort,Ability.CON,dc,"Concentration · "+name))
+        if (!(formFocus!=null?CanFocusOnBody:LineageReady) || !RollSave(Caster.thingIDNumber,Caster.LabelShort,Ability.CON,dc,"Concentration · "+name))
             EndConcentration();
     }
 

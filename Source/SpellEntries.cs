@@ -85,6 +85,10 @@ public sealed partial class OriginComp
         string time=id=="rebuke"?"Reaction":id=="shield"?"Reaction (instant)":$"{Warmup(id,page.rank)/60f:0.##} s";
         if(ritual)time+="   ·   Ritual, no spell slot";
         if(OptionalRitual(id))time+=$"   ·   {Warmup(id,0)/60f:0.##} s as a ritual";
+        if(LineageSpell(id)){
+            yield return ("Ancestry",LineageSource(id,out _)+" · Use the highest of Intelligence, Wisdom and Charisma.");
+            if(page.rank>0)yield return ("Free casts",LineageStatus(id,page.rank)+"\n"+ChargeForecast("ancestry."+id));
+        }
         yield return ("Casting time",time);
         yield return ("Range",SpellRange(id));
         yield return ("Components",MentalCast(id)?"Mental · no voice or gesture":Components(id)+"   ·   "+(!NeedsVoice(id)?"25% Manipulation":NeedsHands(id)?"25% Talking and Manipulation":"25% Talking"));

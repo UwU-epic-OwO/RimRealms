@@ -4,7 +4,7 @@
   <GeneDef>
     <defName>RR_EmberScales</defName>
     <label>ember scales</label>
-    <description>A fine layer of heat-resistant scales protects the carrier from flame. They take half damage from fire. Multiple sources of fire resistance give the same protection.</description>
+    <description>These scales halve fire damage by default. A Dragonborn or Tiefling lineage can attune them to another damage type instead. Matching resistances only apply once.</description>
     <displayCategory>ResistanceAndWeakness</displayCategory>
     <iconPath>UI/Icons/Genes/Gene_FireResistant</iconPath>
     <selectionWeight>0</selectionWeight>
@@ -19,8 +19,8 @@
   <XenotypeDef>
     <defName>RR_Dragonborn</defName>
     <label>dragonborn (RimRealms)</label>
-    <description>Dragonborn trace their ancestry to great fire-breathing wyrms. Bands of scales frame their faces, and sparks sometimes escape their lips when they laugh.\n\nA dragonborn can spew fire and takes half damage from flame. Cold weather calls for an extra layer of clothing.</description>
-    <descriptionShort>Dragonborn breathe fire and resist its heat. They feel the cold keenly.</descriptionShort>
+    <description>Dragonborn trace their ancestry to great wyrms. Bands of scales frame their faces, and sparks sometimes escape their lips when they laugh.\n\nDragonborn start with fire breath and fire resistance. Their chosen lineage determines the element of both gifts. Cold weather calls for an extra layer of clothing.</description>
+    <descriptionShort>Dragonborn breathe and resist the element of their lineage. They feel the cold keenly.</descriptionShort>
     <iconPath>UI/Icons/Genes/Gene_Firespew</iconPath>
     <inheritable>true</inheritable>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -36,8 +36,8 @@
   <XenotypeDef>
     <defName>RR_Tiefling</defName>
     <label>tiefling (RimRealms)</label>
-    <description>A pair of horns, crimson skin and a restless tail mark a tiefling's infernal ancestry. Among families with no memory of such a heritage, these traits can come as quite a surprise.\n\nTieflings see in the dark and take half damage from fire. A deft tail helps with delicate work.</description>
-    <descriptionShort>Tieflings resist fire, see in darkness and use their tails to help with fine work.</descriptionShort>
+    <description>A pair of horns, crimson skin and a restless tail mark a tiefling's infernal ancestry. Among families with no memory of such a heritage, these traits can come as quite a surprise.\n\nTieflings see in the dark. Their lineage grants spells and attunes their scales to fire, poison or necrotic damage. A deft tail helps with delicate work.</description>
+    <descriptionShort>Tieflings inherit magic, see in darkness and use their tails to help with fine work.</descriptionShort>
     <iconPath>UI/Icons/Genes/Gene_HeadboneMinihorns</iconPath>
     <inheritable>true</inheritable>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>

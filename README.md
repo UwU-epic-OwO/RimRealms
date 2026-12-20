@@ -312,9 +312,34 @@ Select a spirit to toggle its automatic power. Its inspection panel shows the re
 - **Halflings** are small and cheerful, with stomachs that resist food poisoning.
 - **Orcs** have powerful builds, tusks and dark vision. Impacts cannot stagger them.
 
-- **Dragonborn** inherit Fire Spew and ember scales that halve fire damage. Protect them from the cold.
+- **Dragonborn** inherit Fire Spew and ember scales. Both adapt to their chosen element. Protect them from the cold.
 - **Tieflings** inherit ember scales, dark vision, horns and a dexterous tail.
 - **Elves** have pointed ears, dark vision and reduced sleep needs. Their delicate bodies take more damage.
+
+#### Lineages and abilities
+
+Open **Attributes → Ancestry** to compare powers and commit to a lineage. Use **Creature details** on the same page for anatomy, genes and damage defenses. A single-ancestry pawn starts with a working default. You can confirm it or choose a different path once, while undrafted and out of combat. Commitment is permanent. Gaining a class is optional for starting powers. Later unlocks use total character level across all classes.
+
+![Goliath lineage selection](Screenshots/LineageChoices.png)
+
+| Ancestry | Choices and powers |
+| --- | --- |
+| Human | Choose Artisan, Scholar or Scout for work bonuses. Resourceful retries one failed save per day. |
+| Dwarf | Dwarven Toughness reduces incoming damage. Stonecunning doubles mining speed and reveals nearby hidden threats. |
+| Halfling | Luck rerolls a natural 1 on saves. Brave helps with fear. Nimbleness halves trap spring chance. |
+| Orc | Adrenaline Rush grants speed and temporary protection. Relentless Endurance can mend fresh wounds on collapse. It cannot undo instant death. |
+| Aasimar | Light and Healing Hands. At level 3, reveal Heavenly Wings, Inner Radiance or Necrotic Shroud. |
+| Goliath | Choose Cloud, Fire, Frost, Hill, Stone or Storm. Large Form unlocks at level 5. |
+| Dragonborn | Choose among ten dragon lineages and five damage types. Non-fire breath replaces the Fire Spew command. Flight unlocks at level 5. |
+| Elf | High, Wood or Drow spell progression, charm save advantage and protection from magical sleep. The Low Sleep gene represents trance. |
+| Gnome | Forest or Rock magic and advantage on Intelligence, Wisdom and Charisma saves. |
+| Tiefling | Infernal, Abyssal or Chthonic magic, with fire, poison or necrotic resistance respectively when ember scales are active. |
+
+Use the regular **Martial**, **Reactions** and **Spells** trays. Right-click supported powers to configure automatic use. Innate spells stay prepared and draw on their free casts before class slots. Most charges recover individually after 24 colony hours. Adrenaline Rush uses six hours. Recovery waits for the usual rest and consciousness checks.
+
+A mixed family chooses **one** tradition from its recognized origins. Before that choice the child has inherited biology but no bonus tradition. A breath weapon still requires the active breath gene. A lineage can change the element of inherited ember scales but cannot grant absent scales. Recognition does not copy spells, defenses or abilities from either parent.
+
+With the add-on enabled, Joe’s Wood Elf and Dark Elf use Wood and Drow magic respectively. Joe’s Dragonborn keep their provider’s own breath and defenses. Recognized dwarves and orcs use the corresponding RimRealms powers. Other xenotypes do not acquire a tradition through a similar name or an implanted gene.
 
 **Faction generation** is on by default. Under **World rules → World & creatures**, turn off **Include ancestries in factions** to stop new RimRealms arrivals. For ordinary adult pirates, outlanders and tribal pawns, each eligible Baseliner roll has a 20% chance of drawing from the new roster. Forced xenotypes, player selections and existing pawns are preserved. Other factions keep their own rules. Where Joe’s supplies an ancestry, RimRealms leaves its faction odds to Joe’s. Players can still select either version.
 

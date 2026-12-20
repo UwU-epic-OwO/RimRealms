@@ -126,7 +126,8 @@ public sealed partial class GameProbe : GameComponent
                     if(frames==42)Shot("LineagesEast");
                     if(frames==46){HeritageChecks(true,Check,Report);GameDataSaveLoader.SaveGame("HeritageCheck");}
                 }
-                if(frames==50){Report("Heritage complete");UnityEngine.Application.Quit();}
+                if(frames==61 && !reload)Shot("LineageChoices");
+                if(frames==67){Report("Heritage complete");UnityEngine.Application.Quit();}
                 return;
             }
             if(GenCommandLine.CommandLineArgPassed("rrsky")){

@@ -21,7 +21,7 @@ public sealed partial class OriginComp
     // Sorted by deadline across pools so idle ticks only inspect the first entry.
     List<ChargeReturn> usedCharges;
     int ChargeDelay(string id)=>id switch {
-        "surge" or "warpriest" or "dice" or "channel" or "rage" or "wind" or
+        "adrenalineRush" or "surge" or "warpriest" or "dice" or "channel" or "rage" or "wind" or
         "shape" or "focus" or "paladinChannel" or "pact"=>SlotDay/4,
         "psionic" or "signature" or "signature2" or "foreseen"=>SlotDay/4,
         "sorcery" when Sorcerer>=5=>SlotDay/4,
