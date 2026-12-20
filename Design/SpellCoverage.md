@@ -1,5 +1,7 @@
 # Spell coverage
 
+See the [spell audit](SpellAudit.md) for individual design assessments and outstanding decisions.
+
 RimRealms has **362 spellbook entries** across eight schools. The [2024 API index](https://www.dnd5eapi.co/api/2024/spells) used for this review listed 339 names. 337 have a page in the book. Two are class actions.
 
 | Reference name | Where to find it |
@@ -18,11 +20,11 @@ Choose a school, rank, class or action in the spellbook. Combine filters to narr
 ## Important adaptations
 
 * **Planar travel** stays on the current map until dimensions exist. Gate recalls one drafted or downed ally. Plane Shift takes a nearby party to clear ground. Demiplane shelters the group in place for twelve seconds while wounds keep bleeding. Astral Projection watches a distant area and reveals hidden threats. Use Teleport or Teleportation Circle for world travel.
-* **Wish** offers colony healing, temporary HP or recovery of shared slots below ninth rank. **Time Stop** stuns nearby visible foes.
+* **Wish** offers colony healing, temporary HP, recovery of shared slots below ninth rank, goods, a legendary weapon with its hostile owner, age reversal or completion of current eligible research. **Time Stop** stuns nearby visible foes.
 * **Magic Jar** puts the caster and host in a trance. The host channels psychic attacks and can save again. Faction membership stays intact. **Clone** spends a single binding on the next death and needs the original viable body on the same map. **Reincarnate** preserves species and genes.
 * **Simulacrum** copies skills into a temporary worker with a psychic attack. The copy has its own equipment and powers. **Find Steed** and **Phantom Steed** give the colony a hauler and combat animal. Riding integration remains on the compatibility backlog.
 * **Water Breathing** removes movement penalties on passable shallow water and snow. Deep water stays impassable. **Mending** repairs items and player structures with durability.
-* **Divinations** use map reports, markers and camera jumps. **Counterspell** interrupts an ongoing cast on a failed save. Area effects can endanger allies. Check the individual page before casting.
+* **Divinations** combine local reports with read-only forecasts of queued incidents and supported storyteller cycles. **Counterspell** interrupts an ongoing cast on a failed save. Area effects can endanger allies. Check the individual page before casting.
 
 ## Catalog by school and rank
 

@@ -91,6 +91,8 @@ public sealed partial class OriginComp
     }
     internal IEnumerable<(string label,string value)> SpellNotes(int i){
         string id=Pages[i].id;
+        if(Prophecy.Oracle(id))yield return ("Omens","A scheduled event may still be cancelled. Cycles show opportunities, and random events can arise without warning.");
+        if(id=="wish")yield return ("Artifact","A new hostile ancient arrives 4–8 cells away wielding the requested legendary weapon. This leaves existing relics and quest characters untouched.");
         if(id=="pwk")yield return ("Control","Manual player casts only. Aim at a foe to preview the outcome. The word checks vitality again when you finish casting.");
         if(id is "pwk" or "pws")yield return ("Vitality","A transformed target uses the remaining vitality of its form. Add class hit points, Tough and Constitution to the body's base vitality, then scale the total by current health.");
         if(CanSustain(id))yield return ("Long-term",BondHint(id));

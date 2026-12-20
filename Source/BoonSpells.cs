@@ -12,7 +12,7 @@ public sealed partial class OriginComp
     // Timed benefits live on the beneficiary. The caster owns one concentration link.
     sealed class Benefit:IExposable{
         public string id;
-        public int end,pulse,attack;
+        public int end,pulse,attack,foreseen;
         public Pawn author;
         public IntVec3 anchor;
         public List<Pawn> friends;
@@ -21,6 +21,7 @@ public sealed partial class OriginComp
             Scribe_Values.Look(ref end,"end");
             Scribe_Values.Look(ref pulse,"pulse");
             Scribe_Values.Look(ref attack,"attack");
+            if(id=="foresight")Scribe_Values.Look(ref foreseen,"rrForeseen");
             if(id=="meldStone")Scribe_Values.Look(ref anchor,"anchor");
             if(id=="telepathicBond")Scribe_Collections.Look(ref friends,"friends",LookMode.Reference);
             Scribe_References.Look(ref author,"caster");
@@ -60,7 +61,7 @@ public sealed partial class OriginComp
         if(boons!=null)foreach(var b in boons)if(b?.id==id && BenefitActive(b))return true;
         return false;
     }
-    internal bool DivinationHidden=>sanctumCover>PowerTick || HasBoon("nondetection") || HasBoon("magicAura");
+    internal bool DivinationHidden=>HasBoon("mindBlank") || sanctumCover>PowerTick || HasBoon("nondetection") || HasBoon("magicAura");
     internal bool HopeBoon=>HasBoon("beacon");
     internal bool FearlessBoon=>HasBoon("sending") || HasBoon("magicCircle") || HasBoon("dispelEvil") || HasBoon("heroism") || HasBoon("feast") || HasBoon("protectEvil");
     internal bool FreeMoveBoon=>HasBoon("freedom");
@@ -166,6 +167,17 @@ public sealed partial class OriginComp
     }
     static void ShareJoy(Pawn p)=>p.needs?.mood?.thoughts?.memories?.TryGainMemory(DefDatabase<ThoughtDef>.GetNamed("RimRealms_SharedJoy"));
     void PulseBoon(Benefit b){
+        if(b.id=="foresight"){
+            b.pulse=PowerTick+250;
+            if(Caster.Spawned && Caster.Faction==Faction.OfPlayer){
+                var next=Prophecy.Scheduled(Caster.Map,PowerTick,b.end-PowerTick,Find.Storyteller.incidentQueue).FirstOrDefault(s=>s.Threat);
+                if(next!=null && b.foreseen!=PowerTick+next.wait){
+                    b.foreseen=PowerTick+next.wait;
+                    Messages.Message($"Foresight · {Caster.LabelShort} foresees {next.Title} · {Prophecy.When(next.wait)}",Caster,MessageTypeDefOf.CautionInput,false);
+                }
+            }
+            return;
+        }
         if(b.friends!=null){
             b.pulse=PowerTick+360;
             var group=b.friends.Where(p=>p?.Spawned==true && p.Map==Caster.Map && p.needs?.mood!=null && p.Faction==Caster.Faction)

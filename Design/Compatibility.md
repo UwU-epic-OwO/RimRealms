@@ -8,6 +8,8 @@ The [shared creature design](CreatureDesign.md) defines how the following conten
 
 ## Core release checks
 
+- [ ] Use the [362-spell audit](SpellAudit.md) and player answers to prioritize redesigns. Verify modded item generation, age reversal, research, modded storyteller fallbacks and save reload during Wish warmup.
+
 - [ ] When dimensions exist, extend Gate, Plane Shift, Astral Projection and Demiplane through the shared travel rules. Keep their local uses available.
 
 - [ ] Review all 12 classes and 48 subclasses through level 20. Check that feat choices, training, expertise, multiclass progression and ability point spending produce the effects shown in the planner and character sheet.

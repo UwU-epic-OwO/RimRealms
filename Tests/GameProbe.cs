@@ -688,7 +688,7 @@ public sealed partial class GameProbe : GameComponent
                     Check(sound!=null && !sound.sustain && !sound.isUndefined && sound.subSounds.Count>0,"Core sound "+cue);
                 }
                 if(frames==260){((MainTabWindow_Inspect)MainButtonDefOf.Inspect.TabWindow).CloseOpenTab();
-                    c.ProbeRestoration(Check);c.ProbeLimbs(Check);c.ProbeReturns(Check);c.ProbeAutoSpells(Check);c.ProbePrayers(Check);subject.drafter.Drafted=false;c.ProbeNecro(Check);c.ProbeServant(Check);c.ProbeFamiliar(Check);c.ProbeFey(Check);c.ProbeGround(Check);c.ProbeSouls(Check);c.ProbeAnimals(Check);c.ProbeCraft(Check);c.ProbeCalls(Check);c.ProbeUtility(Check);c.ProbeWays(Check);c.ProbeDivinations(Check);c.ProbeStructures(Check);c.ProbeZones(Check);c.ProbeStrikeSpells(Check);c.ProbeBoonSpells(Check);c.ProbeControlSpells(Check);c.ProbeSaves(Check);c.ProbeApproach(Check);
+                    c.ProbeRestoration(Check);c.ProbeLimbs(Check);c.ProbeReturns(Check);c.ProbeAutoSpells(Check);c.ProbePrayers(Check);subject.drafter.Drafted=false;c.ProbeNecro(Check);c.ProbeServant(Check);c.ProbeFamiliar(Check);c.ProbeFey(Check);c.ProbeGround(Check);c.ProbeSouls(Check);c.ProbeAnimals(Check);c.ProbeCraft(Check);c.ProbeCalls(Check);c.ProbeUtility(Check);c.ProbeWays(Check);c.ProbeWishes(Check);c.ProbeDivinations(Check);c.ProbeStructures(Check);c.ProbeZones(Check);c.ProbeStrikeSpells(Check);c.ProbeBoonSpells(Check);c.ProbeControlSpells(Check);c.ProbeSaves(Check);c.ProbeApproach(Check);
                     c.ProbeResistance(Check);c.ProbePact(Check);c.ProbeTalents(Check);c.ProbeAutomation(Check);c.ProbePassives(Check);c.ProbeMeta(Check);c.ProbeWords(Check);c.ProbeBonds(Check);c.ProbeDeveloper(Check);c.ProbeBarbarian(Check);c.ProbeInstincts(Check);c.ProbePaths(Check);c.ProbeFeatTriggers(Check);c.ProbeStyles(Check);(Find.CurrentMap.mapPawns.FreeColonistsSpawned.FirstOrDefault(x=>x.Awake() && !x.Downed &&
                         !x.WorkTagIsDisabled(WorkTags.Caring) && x.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation))?.GetComp<OriginComp>()??c).ProbeRecoveryFeats(Check);c.ProbeMartialReview(Check);c.ProbeDivineReview(Check);c.ProbeArcaneReview(Check);c.ProbeSpirits(Check);c.ProbeFormCombat(Check);c.ProbeTransformationSpells(Check);c.ProbeForms(Check);c.ProbeMartialMagic(Check);c.ProbeTravel(Check);Messages.Clear();c.PreviewCircle();}
                 if(frames==260 || frames==261)c.PreviewSeal();
@@ -706,6 +706,11 @@ public sealed partial class GameProbe : GameComponent
                 if(frames==274){Messages.Clear();c.ShowTray(TrayKind.Spells,true);}
                 if(frames==278)Shot("SpellTray");
                 if(frames==281){c.ShowTray(TrayKind.Reactions,true);Find.WindowStack.WindowOfType<CombatTray>().EditPolicy("shield");}
+                if(frames==282){var picker=new WishCatalogue(c,true);picker.SelectItem(ThingDef.Named("MeleeWeapon_LongSword"));Find.WindowStack.Add(picker);}
+                if(frames==284)Shot("ArtifactWish");
+                if(frames==285){Find.WindowStack.WindowOfType<WishCatalogue>()?.Close();Find.WindowStack.Add(new ProphecyWindow(c,"divination",subject.Map,()=>{}));}
+                if(frames==287)Shot("Prophecy");
+                if(frames==288)Find.WindowStack.WindowOfType<ProphecyWindow>()?.Close();
                 if(frames==289)Shot("ReactionTray");
                 if(frames==291)c.ShowTray(TrayKind.Spells);
                 if(frames==295)Shot("QuickSpells");

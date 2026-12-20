@@ -9,12 +9,12 @@ public sealed partial class OriginComp
 {
     internal static (string id,string name,int rank,int icon,string school,string detail)[] DivinationPages=>new (string,string,int,int,string,string)[]{
         ("arcaneEye","Arcane Eye",4,620,"Divination","Send an invisible eye to a known point. It reports creatures, traps and fires within 12 cells, even across walls. Choose a sighting to visit it."),
-        ("augury","Augury",2,621,"Divination","Read the omens for a venture into the chosen area. Fire, traps and enemies within 8 cells portend woe. The omen describes present dangers only."),
+        ("augury","Augury",2,621,"Divination","Read the coming day for scheduled dangers and trade, then inspect the chosen area for fires, traps and foes within 8 cells."),
         ("clairvoyance","Clairvoyance",3,622,"Divination","Listen through walls for nearby creatures. The sensor identifies creatures within 16 cells of the chosen point, their weapons and their current activities."),
-        ("commune","Commune",5,623,"Divination","Ask three questions about the colony. Who lies wounded? Where is the nearest danger? Whose morale is lowest? Choose an answer to seek its subject."),
+        ("commune","Commune",5,623,"Divination","Ask three questions about the coming week. Consult your deity about threats, commerce, illness and other scheduled events. You may also seek the most wounded colonist, nearest foe or lowest spirits."),
         ("communeNature","Commune with Nature",5,624,"Divination","Learn the land’s biome and temperature. Discover the nearest wild animal, the closest mature plant and the most numerous wild species."),
-        ("contactPlane","Contact Other Plane",5,625,"Divination","An otherworldly mind ranks the ten most powerful foes on the map by species combat power. Learn their arms and health before striking."),
-        ("divination","Divination",4,626,"Divination","Seek guidance on a point of danger. Compare the standing colonists and hostile creatures within 12 cells, then choose a threat to inspect."),
+        ("contactPlane","Contact Other Plane",5,625,"Divination","An otherworldly mind reveals seven days of scheduled events, including factions, points and arrival methods where known. You may also inspect the ten most powerful foes on this map."),
+        ("divination","Divination",4,626,"Divination","Survey seven days of scheduled events and possible threat and trade windows for this map. You can also compare the forces within 12 cells of the chosen point."),
         ("identify","Identify",1,627,"Divination","Read the workmanship of a nearby item or structure. Learn its material, quality, durability and current value in silver."),
         ("legendLore","Legend Lore",5,628,"Divination","Uncover a creature’s history or the identity of the dead. Learn its age, allegiance, vocation and class, where known."),
         ("locateLife","Locate Animals or Plants",2,629,"Divination","Name a species found on this map. Sense the nearest living example to the chosen point and learn how many remain."),
@@ -62,6 +62,13 @@ public sealed partial class OriginComp
     void CastDivination(string id,IntVec3 cell,int rank){
         var map=Caster.Map;
         Cue(BattleCue.Grace);
+        if(Prophecy.Oracle(id)){
+            Find.WindowStack.Add(new ProphecyWindow(this,id,map,()=>{
+                if(Caster.Spawned && Caster.Map==map)ReadLocal(id,cell,map);
+            }));
+        }else ReadLocal(id,cell,map);
+    }
+    void ReadLocal(string id,IntVec3 cell,Map map){
         var menu=new List<FloatMenuOption>();
         int distance(Thing t)=>cell.DistanceToSquared(t.Position);
         void visit(Thing t){

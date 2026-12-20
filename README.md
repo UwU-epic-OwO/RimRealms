@@ -55,6 +55,10 @@ Bastion of Law, the draconic ward, Arcane Ward and an active Shield spell absorb
 
 Open **Attributes** for a pawn's abilities and theme. Classed colonists get a larger sheet with in-place pages for class features, proficiencies, spells and all effects. When points are available, use + and − beside the scores on **Abilities**. Preview the effects, then apply one or more points. Unspent points carry over. Origins sits beneath the theme selector. The button beside the level crest opens the separate planner. The **Classes** command on the map opens the planner even between levels. **Level up** replaces it when enough XP is banked.
 
+**Wish** can now grant goods, youth, knowledge or a legendary weapon. A newly generated hostile ancient appears 4–8 cells from the caster wielding the legendary weapon. Ordinary item wishes support eligible tradeable vanilla and modded items up to Masterwork. Existing quest artifacts and their owners are untouched.
+
+**Augury** reads the coming day. **Divination**, **Commune** and **Contact Other Plane** look a week ahead. The reading distinguishes scheduled attempts from possible storyteller windows. Select a point for the local reading, then use the lower left button to inspect it. Foresight warns of queued threats within its duration. See the [audit and design decisions](Design/SpellAudit.md).
+
 The [spell catalog](Design/SpellCoverage.md) lists 362 spells by school and rank, including the colony-specific uses of Wish, Clone, Gate and other high-level magic. To narrow a large tray, filter the book and choose **Manage** to store or prepare the matching learned spells.
 
 All spellcasting classes have a **Spellbook** in Attributes and at the top of Spells. For arcane casters, Fire Bolt, Mage Armor and Shield arrive prepared. New Scorching Ray and Haste unlocks appear with a plus sign. Click **Learn & prepare** once. Learn, prepare or store as many spells as you like while undrafted and between casts. Drafted pawns can still read the spellbook. Storing a spell hides its ranks and disables automation while preserving the policies. Existing saves keep all previously available spells prepared.

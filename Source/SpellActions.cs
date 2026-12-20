@@ -218,6 +218,7 @@ public sealed partial class OriginComp
     internal void CancelCast(bool released=false)
     {
         if (!CastingSpell) return;
+        if(!released && spells.cast=="wish")wishPatient=null;
         if(!released && Caster.Spawned)Cue(BattleCue.Release);
         spells.meta=spells.metaPrice=0;
         spells.twin=null;

@@ -41,7 +41,7 @@ public sealed partial class OriginComp
         ("sphereWard","Resilient Sphere",4,455,"Abjuration","A shell of force surrounds a creature. It blocks incoming and outgoing combat damage. The bearer can still move and work."),
         ("globe","Globe of Invulnerability",6,456,"Abjuration","Protect the chosen creature and visible allies within 4 cells against spell damage. Other effects, including restraints and hostile transformations, can still reach them."),
         ("glibness","Glibness",8,457,"Enchantment","A creature speaks with preternatural confidence. Double its negotiation ability, social impact and arrest success."),
-        ("foresight","Foresight",9,458,"Divination","A creature glimpses the future. It gains +5 on saving throws, attacks with 35% more accuracy and takes half damage."),
+        ("foresight","Foresight",9,458,"Divination","A creature glimpses the future. It gains +5 on saving throws, attacks with 35% more accuracy and takes half damage. Allies warn you of the next scheduled threat on their map due before the spell ends."),
         ("windWalk","Wind Walk",6,459,"Transmutation","Grant a swift wind stride to up to eleven allies within 6 cells, including the chosen creature. They move three times as fast over passable ground and avoid traps. Attacking or casting ends the effect for that traveler."),
         ("levitate","Levitate",2,460,"Transmutation","Lift an ally just out of reach. Adjacent melee attacks from hostile pawns miss the target, but its movement speed is halved."),
         ("trueStrike","True Strike",0,461,"Divination","Guide a creature’s hand. Its next weapon hit deals 10 extra radiant damage and ends the spell."),

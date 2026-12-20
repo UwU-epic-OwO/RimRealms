@@ -188,11 +188,16 @@ public sealed partial class OriginComp
         if(id=="earth" && !SummonEarth())return false;
         if(id=="fey" && !SummonFey())return false;
         if(StolenBy(target,rank)){
+            if(id=="wish")wishPatient=null;
             releasingMeta&=~Meta.Twinned;
             PayMaterial(id);
             PayCast(id,rank);
             (divineReady??=new())[id]=PowerTick+360;
             return true;
+        }
+        if(id=="wish" && wishChoice>=3 && !TrySpecialWish()){
+            Messages.Message("The wish could not be fulfilled. You keep the spell slot.",Caster,MessageTypeDefOf.RejectInput,false);
+            return false;
         }
         if(SoulSpell(id) || AnimalSpell(id) || StrikeSpell(id) || ControlSpell(id) || BoonSpell(id) || UtilitySpell(id)){
             PayMaterial(id);

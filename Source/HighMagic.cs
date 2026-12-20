@@ -11,23 +11,26 @@ public sealed partial class OriginComp
     int wishChoice,rebukeEnd;
     Pawn rebukeTarget;
     void ExposeHighMagic(){
+        ExposeWish();
         Scribe_Values.Look(ref wishChoice,"rrWishChoice");
         Scribe_Values.Look(ref rebukeEnd,"rrRebukeEnd");
         Scribe_References.Look(ref rebukeTarget,"rrRebukeTarget");
     }
     void AimWish(){
-        void Request(int choice){
-            if(CastingSpell || !SpellReady)return;
-            wishChoice=choice;
-            BeginSpell("wish",9,Caster);
-        }
+        var project=Find.ResearchManager.GetProject(null);
+        bool available=project!=null && !project.IsFinished && project.CanStartNow;
         Find.WindowStack.Add(new FloatMenu(new List<FloatMenuOption>{
-            new("Restoration · heal fresh injuries and blood loss across the colony",()=>Request(0)),
-            new("Renewal · recover spent shared slots of ranks 1–8",()=>Request(1)),
-            new("Protection · grant allies 100 temporary HP for one day",()=>Request(2))
+            new("An object · choose an item, material and quantity",()=>Find.WindowStack.Add(new WishCatalogue(this,false))),
+            new("An artifact · a hostile owner brings a legendary weapon",()=>Find.WindowStack.Add(new WishCatalogue(this,true))),
+            new("Youth · reverse up to twenty years of biological age",ChooseYouth),
+            new(available?"Knowledge · complete "+project.LabelCap:"Knowledge · requires active research",available?()=>RequestWish(5,project:project):null),
+            new("Restoration · heal fresh injuries and blood loss across the colony",()=>RequestWish(0)),
+            new("Renewal · recover spent shared slots of ranks 1–8",()=>RequestWish(1)),
+            new("Protection · grant allies 100 temporary HP for one day",()=>RequestWish(2))
         }));
     }
     void GrantWish(){
+        if(wishChoice>=3){MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,"Wish granted");return;}
         if(wishChoice==1){
             for(int i=1;i<9;i++)Ledger.returns[i]?.Clear();
             Invalidate();

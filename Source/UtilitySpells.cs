@@ -23,7 +23,7 @@ public sealed partial class OriginComp
 
     static class UtilityData{
         internal static readonly Dictionary<string,(string name,int rank,string school,string classes,int radius,string detail)> Book=new(){
-            ["wish"]=("Wish",9,"Conjuration","Sorcerer Wizard",0,"Name a miracle before casting. Heal fresh wounds and blood loss on your map’s free colonists, give each of them 100 temporary HP for one day, or recover your own spent shared slots below rank 9. Held slots stay bound."),
+            ["wish"]=("Wish",9,"Conjuration","Sorcerer Wizard",0,"Wish for a stack of goods, the completion of current research or up to twenty years of youth for a colonist, down to age 25. Wish for a legendary weapon and its hostile owner appears wielding it. You may instead heal fresh wounds and blood loss across the colony, grant 100 temporary HP for one day or recover your spent shared slots below rank 9. Held slots stay bound."),
             ["stopTime"]=("Time Stop",9,"Transmutation","Sorcerer Wizard",0,"Seize a moment outside time. Hostile creatures in sight within 18 cells are stunned for 6 seconds. Your allies remain free to act."),
             ["rebuke"]=("Hellish Rebuke",1,"Evocation","Warlock",0,"Within 3 seconds of taking damage, wreathe the last attacker in flames for 22 fire damage. A higher Pact slot adds 8 damage per additional rank."),
             ["reincarnate"]=("Reincarnate",5,"Necromancy","Druid",0,"Return an ally who died within ten colony days to life. Rebuild missing natural parts around existing implants. A new body retains the pawn’s species, genes, memories and relationships."),

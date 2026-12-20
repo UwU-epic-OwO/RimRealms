@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RimRealms · Spell council</title>
+<style>
+:root{color-scheme:dark;--gold:#edce91;--mint:#9ee2cb;--fog:#b2c5ce;--ink:#0c151e;--line:#34434a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 85% 0,#203c42,transparent 65%) fixed,var(--ink);color:#f5f0e5;font:16px/1.5 system-ui,sans-serif}
+body>header,main{max-width:1180px;padding:0 32px;margin:auto}
+header,.row,footer{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+body>header{padding-block:32px 23px;border-bottom:1px solid #846d4b}
+h1,h2,h3{font:normal 44px/1.16 Georgia,serif;margin:5px 0}
+h2{font-size:34px;color:var(--gold)}
+h3{font-size:25px;margin:9px 0 14px}
+p{color:var(--fog);margin:8px 0 18px}
+small{color:var(--gold);font-size:12px;letter-spacing:2px;text-transform:uppercase}
+main{display:grid;grid-template-columns:254px minmax(0,1fr);gap:52px;padding-block:30px 60px}
+aside{position:sticky;top:14px;align-self:start;max-height:94vh;overflow:auto;padding-right:6px}
+progress{width:100%;accent-color:var(--mint);height:10px;margin:8px 0 14px}
+button,textarea,select{font:inherit;color:inherit;border:1px solid #475a64;border-radius:7px;background:#162831;padding:9px 15px;cursor:pointer}
+button:hover:not(:disabled),select:hover{border-color:var(--gold);color:#fff3cd}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.primary{background:var(--gold);color:#172431;font-weight:650}
+.primary:hover:not(:disabled){background:#ffdfaa;color:#172431}
+button:disabled{opacity:.42;cursor:default}
+label,#status,nav,summary,footer,.flag,.tip{font-size:14px}
+input{accent-color:var(--mint)}
+nav{margin-top:16px}
+nav button{border:1px solid transparent;background:none;display:flex;align-items:center;text-align:left;width:100%;padding:9px;justify-content:space-between;gap:7px;margin-bottom:3px}
+nav [aria-current=page]{background:#23383c;color:var(--gold);border-color:#6f7766}
+nav span{color:var(--fog);font-variant-numeric:tabular-nums;white-space:nowrap}
+#status{color:var(--fog);margin-top:15px;display:block}
+#jump{display:none}
+.tip{border-left:2px solid var(--gold);padding:4px 12px;color:#e4dcc7}
+article{padding:24px 0;border-top:1px solid var(--line)}
+article:first-child{margin-top:21px}
+.flag{color:var(--fog)}
+.answered .flag,.done{color:var(--mint)}
+.choice{width:100%;text-align:left;display:flex;align-items:baseline;gap:12px;margin:8px 0;padding:12px 14px;line-height:1.42}
+.choice b{color:var(--gold);min-width:20px}
+.choice em{color:var(--gold);font:600 12px system-ui;display:inline-block;margin-left:10px}
+.choice[aria-pressed=true]{background:#20413f;border-color:var(--mint)}
+.choice[aria-pressed=true] b{color:var(--mint)}
+.choice[aria-pressed=true] b:after{content:" ✓"}
+summary{cursor:pointer;color:var(--gold);margin-top:13px;padding:4px}
+textarea{display:block;width:100%;resize:vertical;cursor:text;margin:7px 0}
+footer{border-top:1px solid var(--line);padding-top:22px}
+[hidden]{display:none!important}
+@media(max-width:800px){
+ body>header,main{padding:18px}
+ h1{font-size:34px}h2{font-size:28px}h3{font-size:22px}
+ main{display:block}aside{position:static;max-height:none;padding-right:0;margin-bottom:22px}
+ nav{display:none}#jump{display:block;width:100%;margin-top:10px}
+ .row{gap:7px}#status{margin-top:7px}
+}
+</style>
+</head>
+<body>
+<header>
+<div><small>RimRealms &nbsp; ✦ &nbsp; Dungeons &amp; Drop Pods</small><h1>Spell council</h1></div>
+<div class="row"><button id="copy">Copy answers</button><button id="download" class="primary">Save answers as text</button></div>
+<textarea id="manual" hidden readonly rows="6" aria-label="Select and copy your answers"></textarea>
+</header>
+<main>
+<aside>
+<div class="row"><strong id="count"></strong><label><input id="open" type="checkbox"> Unanswered</label></div>
+<progress aria-label="Answers completed" id="bar"></progress>
+<button id="pending">Jump to next unanswered</button>
+<select id="jump" aria-label="Jump to a chapter"></select>
+<nav aria-label="Chapters"></nav>
+<span id="status" role="status"></span>
+</aside>
+<section>
+<small id="part"></small>
+<h2 id="topic" tabindex="-1"></h2>
+<p id="intro"></p>
+<p class="tip">A is the recommendation. Choose again to clear it, or write your own answer. Notes count as answers. You can export a partial set at any time.</p>
+<div id="questions"></div>
+<footer><button id="prev">Previous</button><button id="next" class="primary"></button></footer>
+</section>
+</main>
+<script>
+const groups = [{"title":"Wish and its price","intro":"The first pass adds items, an armed owner, youth and research to the three existing miracles. These choices determine how far the spell can go.","questions":[{"q":"What should an ordinary item wish buy?","a":["One full stack, quality up to Masterwork","Any amount up to a silver budget","One item of any quality","A stack with no quality choice"]},{"q":"Which items should appear in the picker?","a":["Tradeable, safely generatable items plus tested exceptions","All safely generatable items including nontradeable rewards","Only things supported by colony research"]},{"q":"What should wishing for wealth do?","a":["Give a dedicated choice of silver, gold or resources worth 25,000 silver","Use ordinary stack limits","Set the amount in mod settings"]},{"q":"What should Wish cost for extraordinary effects?","a":["Temporary magical exhaustion with no permanent loss","Only the ninth-rank slot","Risk losing Wish until a quest restores it","Risk permanently losing Wish"]},{"q":"Which wishes should count as extraordinary?","a":["Permanent changes, wealth and altering fate","All choices except lower-rank spell replication","Only changes to storyteller events"]},{"q":"How freely should Wish replicate spells?","a":["Any implemented spell up to rank 8, regardless of class, ignoring silver","Same selection but pay expensive materials","Only spells available to classes the caster has","Leave replication out"]},{"q":"How should Wish handle research?","a":["Complete the active ordinary project if eligible","Complete any unlocked project","Add a fixed number of points to the active project","Also unlock special research normally tied to quests"]},{"q":"What limits should age reversal have?","a":["Up to twenty years per cast, stopping at adult prime","Choose any adult age","Restore youth and cure age-related ailments","Let it rejuvenate animals too"]},{"q":"Should Wish grant permanent attributes?","a":["Once per pawn, grant two points up to 22","One point per cast up to 30","Repeated casts with escalating costs","Keep attributes tied to character progression"]}]},{"title":"The artifact and its owner","intro":"Today the spell creates a new legendary weapon and a hostile ancient holding it. It leaves existing world pawns and quest relics untouched.","questions":[{"q":"Who brings a wished-for artifact?","a":["A new named champion with matching powers","A hostile ancient soldier as in the first pass","A random owner who may negotiate","An existing non-quest world pawn where safe"]},{"q":"How close should the owner appear?","a":["Within 4–8 cells, with a warning","At the nearest map edge","At a visible point chosen by the caster"]},{"q":"What makes the item an artifact?","a":["Legendary quality plus a unique magical property and name","Legendary quality alone","A distinct handcrafted artifact catalog","An existing modded unique weapon, where supported"]},{"q":"What should determine the owner’s strength?","a":["The artifact’s powers and value","Caster level","Colony raid points","A fixed high-level rival"]},{"q":"Can we wish for an artifact that is already owned in this world?","a":["Find it through a quest or explicit retrieval option","Only ever create new artifacts","Bring the original and its owner when both are safe to move"]},{"q":"How should we handle nonweapon artifacts?","a":["Wearable artifacts arrive equipped, others in the owner’s inventory","Weapons only","An owner’s party transports them in a guarded crate"]},{"q":"What happens if the owner is captured alive?","a":["Treat them as an ordinary recruitable prisoner","Allow a ransom or recruitment quest","They vanish after surrendering the artifact"]}]},{"title":"Prophecy and the storyteller","intro":"A queued incident has a scheduled attempt. A cycle is only an opportunity. A random storyteller might decide at the last instant.","questions":[{"q":"How much should prophecy change the future?","a":["Read the queue and cycles, with optional committed predictions","Read-only forecasts exclusively","Commit the next eligible event on every high-level reading"]},{"q":"If we commit an event, how should it affect normal pacing?","a":["Consume a matching future storyteller opportunity and avoid duplicates","Add an extra event with a clear warning","Never commit events"]},{"q":"What happens when conditions invalidate a prophecy?","a":["Let the event fail and show that fate changed","Reschedule once if still valid","Refund the cast"]},{"q":"How much detail should high-level visions show?","a":["Only known details, including faction and strength bands","Exact raid points and strategy when available","Cryptic text and approximate timing alone"]},{"q":"What should happen with unsupported modded storytellers?","a":["Read their shared queue and identify gaps in coverage","Offer a rough estimate from recent incidents","Disable strategic prophecy while retaining local scans"]},{"q":"How should repeated prophecy rituals work?","a":["Give the same information until circumstances change","Limit strategic readings to one per colony day","Require a slot for strategic readings"]},{"q":"What should Contact Other Plane risk?","a":["Short psychic fatigue after a failed Intelligence save","A temporary mental break","No extra cost or risk"]},{"q":"How should Foresight communicate danger?","a":["One non-pausing warning per incident across the colony","A warning per affected pawn","Only show an icon and tooltip"]},{"q":"What power should Wish have over raids?","a":["Delay a queued raid once, respecting quests","Cancel one ordinary hostile event","Create a peaceful period for several days","Leave the storyteller alone"]}]},{"title":"Scouting and communication","intro":"These decisions affect information the player can obtain beyond the current map.","questions":[{"q":"What can Scrying target?","a":["Known pawns and settlements with a save against hostile spying","Any loaded map and its inhabitants","Only the current map","Allow worldwide name searches"]},{"q":"How much of a distant settlement should a vision reveal?","a":["A report using existing world data","Generate a temporary tactical preview map","Only faction, distance and approximate strength"]},{"q":"Can Arcane Eye enter unexplored areas?","a":["A controllable scout that respects closed doors","Reveal fog through walls within range","Only report explored areas"]},{"q":"What should Sending do over long distances?","a":["Contact caravans, settlements and allies like a limited comms console","Deliver a mood benefit and orders to distant colonists","Request immediate diplomatic aid"]},{"q":"How should Speak with Dead produce intelligence?","a":["Reveal known facts and occasionally a real lead to an existing site","Generate new quests and hidden caches","Stay strictly forensic"]},{"q":"What should Detect Thoughts reveal about prisoners?","a":["Recruitment, resistance and hidden motives","Private memories and opinions only","Also reveal hidden supernatural identities"]},{"q":"What should magical detection bypass?","a":["Truesight defeats visual illusions, Mind Blank blocks mental probes, sanctums block remote spying","Truesight defeats every form of concealment","Use opposed caster checks"]}]},{"title":"Colony magic and industry","intro":"These spells can change the colony economy as much as its defenses.","questions":[{"q":"How should Fabricate work?","a":["Use unlocked recipes, actual ingredients and caster skill","Use recipes regardless of research","Only process raw materials into intermediate goods"]},{"q":"Does Fabricate need a workbench?","a":["Skip the bench for ordinary recipes, require specialist facilities","Require the correct bench every time","Magic replaces every facility"]},{"q":"What should Creation produce?","a":["Permanent common materials, limited by rank and rarity","Any resource with a market-value budget","Temporary materials only, with no crafting or selling","Leave it as a wood source"]},{"q":"How powerful should Mending be?","a":["Repair ordinary wear, scaling with character level","Restore any object to full durability","Keep the current 20 durability","Allow restoring broken and destroyed gear from remnants"]},{"q":"What should Plant Growth do?","a":["Choose instant growth or a season of improved fertility","Apply both in a small radius","Permanent fertility improvement with a cap","Keep instant growth only"]},{"q":"What should Control Weather offer?","a":["Safe loaded weather with a separate dangerous weather option","Rain, clear skies, fog and snow only","Every available weather type, including modded extremes"]},{"q":"Can magic override forced weather?","a":["Respect quest and scenario locks","Temporarily suppress the weather locally","Allow ninth-rank Wish to remove it permanently"]},{"q":"How intelligent should an Awakened animal become?","a":["Gain speech, personality and expanded work within anatomical limits","Become a full colonist with classes","Keep animal identity and unlock all trainable tasks"]},{"q":"What should a Simulacrum copy?","a":["Skills and nonresource abilities plus a limited spell budget","Skills only and a distinct combat ability","Everything except equipment and the ability to create more copies"]}]},{"title":"Death, memory and possession","intro":"These answers shape how much magic can change pawn identity and the colony’s history.","questions":[{"q":"How should Clone survive destruction of the body?","a":["Grow a backup in a vessel and transfer identity on death","Keep requiring the original fresh body","Restore automatically at a designated anchor"]},{"q":"What should transfer to a new clone body?","a":["Memories, relationships and genes, with natural anatomy","Also recreate implants","Preserve injuries and implants exactly"]},{"q":"How should resurrection without a corpse work?","a":["True Resurrection or Wish can recall a tracked soul with a memorial","Wish alone, requiring a named deceased colonist","Always require physical remains"]},{"q":"Should necromancy bind a foe slain by a marked spell automatically?","a":["Opt in per caster with a summon limit","Always bind eligible victims","Require a separate manual cast"]},{"q":"What can a possessed or dominated pawn do?","a":["Move and attack under player orders","Use abilities and consume their own resources too","Allow all pawn controls, including dropping gear","Keep indirect control only"]},{"q":"How dangerous is Magic Jar for its caster?","a":["Vulnerable body and forced return when concentration ends","Risk death if the host dies far away","Treat the body as protected during possession"]},{"q":"Which memories may Modify Memory erase?","a":["One chosen temporary mood memory, preserving history and relationships","Only ordinary stress and insults","Any memory, including atrocities and relationship events","Allow replacing a memory with a fabricated one"]},{"q":"Should a magic-induced death prevent social consequences?","a":["Ignore only deaths of artificial summons","Suppress consequences for all magically controlled pawns","Treat temporary summons as people if sapient"]},{"q":"How should Sequester and Imprisonment affect biological time?","a":["Pause needs, aging, pregnancy and bleeding while world quests continue","Pause needs only","Keep biology running and block interaction","Use actual cryptosleep containers"]}]},{"title":"Combat, illusions and reactions","intro":"These choices should work with the same rules for player pawns and future enemy casters.","questions":[{"q":"How should Counterspell decide when to fire?","a":["Automatic reaction with rank, target and threat filters plus manual cast","Automatic against every hostile spell","Manual only"]},{"q":"Which spells can be stored by Contingency, Glyph and Symbol?","a":["Eligible targeted and area spells with a shared trigger editor","Curated presets per spell","Any spell, including summons and other glyphs"]},{"q":"When is a stored spell paid for?","a":["At inscription, including materials","Reserve a slot until triggered or dismissed","When triggered, if resources remain"]},{"q":"What happens to a glyph if the caster dies or leaves the map?","a":["Paid glyphs remain, personal contingencies end on death","Dispel everything","Leave effects active only while the caster lives anywhere"]},{"q":"How should friendly fire work?","a":["Area damage affects everyone unless a feature protects them","Use each current spell’s targeting rules","Colony-safe by default with a settings toggle"]},{"q":"How should Time Stop work?","a":["Freeze nearby attacks and projectiles until the caster takes a hostile action","Pause everyone except the caster, map-wide","Keep a short stun on nearby hostiles"]},{"q":"Can illusions draw enemy attacks?","a":["Yes, decoys are targetable until discovered or destroyed","A distraction that reduces accuracy only","Redirect the first incoming attack automatically"]},{"q":"How should illusory terrain work?","a":["Enemies path around it unless they see through the illusion","Slow and disorient enemies crossing it","Create solid temporary terrain for everyone"]},{"q":"How should mobile spell effects move?","a":["Choose an anchor pawn or place manually, with retargeting","Follow the caster","Automatically pursue enemies"]},{"q":"How should Fly and Jump cross obstacles?","a":["Use native flight where available and targeted leaps, respecting roofs","Permit roof crossings if landing is valid","Keep movement bonuses without actual traversal"]},{"q":"What should limit auto-casting for future enemy casters?","a":["Use player-equivalent resources and exclude unfair instant kills and reality changes","Allow all spells for bosses only","Use a small curated combat kit for every enemy"]}]},{"title":"Portals and the next milestone","intro":"Decisions for later implementation. The mixed-colony compatibility test remains first after the spell work.","questions":[{"q":"What should happen to a pocket map when its caster dies?","a":["Evacuate people and cargo to the entrance, then close it","Pass ownership to another caster","Keep permanent dimensions and collapse temporary ones"]},{"q":"How should Magnificent Mansion scale?","a":["Temporary furnished refuge with food and servants, no exportable furniture","A permanent upgradable base","Keep the enchanted bedroom until dimensions are ready"]},{"q":"What should Gate do when dimensions exist?","a":["Open a timed two-way passage or call a named creature","Link permanent anchors only","Pull a named creature from any eligible map"]},{"q":"What should Plane Shift require?","a":["A destination-specific focus and a willing party","Any known destination with no focus","Allow hostile banishment as well"]},{"q":"Which redesign should lead the next implementation batch?","a":["Colony production, crafting and weather","Advanced reactions and stored magic","Mind control, memory and resurrection","Complete Wish and strategic divination first"]},{"q":"How should the remaining spell work be judged ready?","a":["Resolve major redesigns and run targeted gameplay tests before the mixed colony","Accept documented adaptations and prioritize compatibility testing","Finish all spells, including dimension-dependent ones, before any new module"]}]}];
+const $ = s => document.querySelector(s);
+const storageKey = "RimRealms.spellCouncil.v1";
+let data = {}, page = 0, local = true;
+try{
+  data=JSON.parse(localStorage.getItem(storageKey)||"{}")||{};
+  if(typeof data!=="object" || Array.isArray(data))data={};
+}catch{local=false}
+const all=[];
+groups.forEach((g,index)=>g.questions.forEach(x=>{
+  x.group=index;
+  x.number=all.push(x);
+  x.key=JSON.stringify([g.title,x.q]);
+  const saved=data[x.key]||{};
+  data[x.key]={choice:x.a.includes(saved.choice)?saved.choice:null,note:typeof saved.note==="string"?saved.note:""};
+}));
+const answer=x=>data[x.key];
+const picked=x=>Boolean(answer(x).choice||answer(x).note.trim());
+const letter=n=>String.fromCharCode(65+n);
+function el(tag,text,parent){
+  const node=document.createElement(tag);
+  node.textContent=text;
+  parent.append(node);
+  return node;
+}
+const links=groups.map((g,i)=>{
+  const btn=el("button",g.title,$("nav"));
+  btn.onclick=()=>go(i);
+  return {btn,count:el("span","",btn),option:el("option",g.title,$("#jump"))};
+});
+function stats(){
+  const n=all.filter(picked).length;
+  $("#count").textContent=n+" / "+all.length+" answered";
+  $("#bar").max=all.length;
+  $("#bar").value=n;
+  $("#pending").disabled=n===all.length;
+  $("#copy").disabled=$("#download").disabled=!n;
+  links.forEach(({btn,count,option},i)=>{
+    const g=groups[i],k=g.questions.filter(picked).length;
+    count.textContent=k+"/"+g.questions.length;
+    count.classList.toggle("done",k===g.questions.length);
+    btn.setAttribute("aria-current",i===page?"page":"false");
+    option.textContent=g.title+" · "+count.textContent;
+  });
+  $("#jump").selectedIndex=page;
+}
+function noteStatus(){
+  $("#status").textContent=local?"Answers stay in this browser. Save a text file to share them.":"Local storage is unavailable. Save a text file before closing.";
+}
+function changed(){
+  $("#manual").hidden=true;
+  try{localStorage.setItem(storageKey,JSON.stringify(data));local=true}catch{local=false}
+  noteStatus();
+  stats();
+}
+function question(x,list){
+  const row=el("article","",list);
+  row.id="q"+x.number;
+  const heading=el("div","",row);
+  heading.className="row";
+  el("small","Decision "+String(x.number).padStart(2,"0"),heading);
+  const flag=el("span","",heading);
+  flag.className="flag";
+  const title=el("h3",x.q,row);
+  title.id="title"+x.number;
+  row.setAttribute("aria-labelledby",title.id);
+  if(x.d)el("p",x.d,row);
+  const selected=answer(x);
+  const buttons=x.a.map((option,k)=>{
+    const b=el("button","",row);
+    b.className="choice";
+    el("b",letter(k),b);
+    const label=el("span",option,b);
+    if(!k)el("em","Recommended",label);
+    b.onclick=()=>{
+      selected.choice=selected.choice===option?null:option;
+      sync();
+      changed();
+      if($("#open").checked && picked(x)&& !detail.open)render();
+    };
+    return b;
+  });
+  const detail=el("details","",row);
+  el("summary","Custom answer or notes",detail);
+  const field=el("textarea","",detail);
+  field.rows=3;
+  field.setAttribute("aria-label","Answer or notes for decision "+x.number);
+  field.value=selected.note;
+  detail.open=!!selected.note;
+  field.oninput=()=>{selected.note=field.value;sync();changed()};
+  detail.ontoggle=()=>{if(!detail.open && $("#open").checked && picked(x) && row.isConnected)render()};
+  function sync(){
+    row.classList.toggle("answered",picked(x));
+    flag.textContent=picked(x)?"✓ Answered":"Open";
+    buttons.forEach((b,k)=>b.setAttribute("aria-pressed",selected.choice===x.a[k]?"true":"false"));
+  }
+  sync();
+}
+function render(){
+  stats();
+  const g=groups[page];
+  $("#topic").textContent=g.title;
+  $("#intro").textContent=g.intro||"";
+  $("#intro").hidden=!g.intro;
+  $("#part").textContent="Chapter "+(page+1)+" of "+groups.length;
+  $("#prev").disabled=!page;
+  $("#next").textContent=page+1<groups.length?"Next · "+groups[page+1].title:"Back to start";
+  const list=$("#questions");
+  list.replaceChildren();
+  for(const x of g.questions)if(!$("#open").checked||!picked(x))question(x,list);
+  if(!list.childElementCount)el("p","All answered here. Clear Unanswered to review this chapter.",list);
+}
+function go(i){
+  page=i;
+  render();
+  window.scrollTo(0,0);
+  $("#topic").focus({preventScroll:true});
+  links[i].btn.scrollIntoView({block:"nearest"});
+}
+$("#jump").onchange=e=>go(e.target.selectedIndex);
+$("#prev").onclick=()=>go(page-1);
+$("#next").onclick=()=>go((page+1)%groups.length);
+$("#open").onchange=render;
+$("#pending").onclick=()=>{
+  const items=all.filter(x=>!picked(x));
+  const x=items.find(x=>x.group>=page)||items[0];
+  if(!x)return;
+  go(x.group);
+  const row=$("#q"+x.number);
+  row.scrollIntoView({block:"start"});
+  row.querySelector("button").focus({preventScroll:true});
+};
+function answers(){
+  const lines=["RimRealms · Spell council",all.filter(picked).length+" of "+all.length+" answered"];
+  for(const g of groups){
+    const rows=g.questions.filter(picked);
+    if(!rows.length)continue;
+    lines.push("","=== "+g.title+" ===");
+    for(const x of rows){
+      const {choice,note}=answer(x);
+      lines.push("",x.number+". "+x.q);
+      if(choice)lines.push(letter(x.a.indexOf(choice))+". "+choice);
+      if(note.trim())lines.push((choice?"Notes — ":"Custom answer — ")+note.trim());
+    }
+  }
+  return lines.join("\n")+"\n";
+}
+$("#copy").onclick=async()=>{
+  try{await navigator.clipboard.writeText(answers());$("#status").textContent="Answers copied."}
+  catch{
+    const field=$("#manual");
+    field.value=answers();
+    field.hidden=false;
+    field.select();
+    $("#status").textContent="Copy the selected text above.";
+  }
+};
+$("#download").onclick=()=>{
+  const link=document.createElement("a");
+  link.href=URL.createObjectURL(new Blob([answers()],{type:"text/plain;charset=utf-8"}));
+  link.download="RimRealms-spell-answers.txt";
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+};
+render();
+noteStatus();
+</script>
+</body>
+</html>
