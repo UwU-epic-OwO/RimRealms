@@ -210,7 +210,7 @@ public static partial class ClassCatalog
         foreach (string oath in new[] { "Oath of Devotion", "Oath of Glory", "Oath of the Ancients", "Oath of Vengeance" })
             TypedSub(Paladin, oath, 3, "Oath Spells", "Your oath adds spells to the spellbook as your Paladin level rises.");
         MartialFeature(Paladin, 1, "Weapon Mastery", "Choose Slow, Topple, Push or Vex in the Martial tray. Any weapon can trigger your chosen effect once every 6 seconds. All classes share this mastery.");
-        TypedSub(Paladin, "", 2, "Paladin's Smite", "Arm Smite for 30 seconds. Your next damaging melee weapon hit on a foe spends one rank 1 slot to deal 18 extra radiant damage.");
+        TypedSub(Paladin, "", 2, "Paladin's Smite", "Arm Smite for 30 seconds. Your next damaging melee weapon hit on a foe spends one rank 1 slot to deal 18 extra radiant damage, or 27 against Fiends and Undead.");
         MartialFeature(Paladin, 3, "Channel Divinity", "Spend a use to invoke your oath. Two uses, rising to three at level 11. Each returns after 6 colony hours.");
         TypedSub(Paladin, "", 5, "Faithful Steed", "Once per colony day, call a spirit mount for free. With Giddy-Up, summon your Find Steed companion until dismissed or lost. Otherwise gain 35% movement speed and 50% carrying capacity for 24 hours.");
         TypedSub(Paladin, "", 6, "Aura of Protection", "While awake and ready, you and allies within 6 cells gain your Charisma modifier on saves (at least +1) and take 10% less attack damage. Only the strongest copy applies.");

@@ -86,6 +86,16 @@ internal sealed class ClassOverview
             TooltipHandler.TipRegion(button,"Review your choices. Retrain for free while undrafted and out of combat for 60 seconds.");
             if(Widgets.ButtonInvisible(button))ClassWindow.EditChoices(comp,null);
             details.yMin+=44;
+            if(comp.HasRecruitRebuild){
+                bool enabled=comp.CanRebuildAdventurer;
+                var rebuild=new Rect(details.x,details.y,details.width,38);
+                ClassWindow.OverviewWash(rebuild,Theme.Selected);
+                Line(rebuild,enabled?"Rebuild recruit   ·   Once   ›":"Rebuild recruit   ·   Locked",enabled?Gold:Theme.Muted,true,TextAnchor.MiddleCenter);
+                TooltipHandler.TipRegion(rebuild,"Choose new classes and features from level 1. Keep this recruit’s level and earned XP. This option expires at the next level."+
+                    (enabled?"":"\n\nUndraft this recruit and allow 60 seconds out of combat. They must be in their normal form, able to stand and finished casting."));
+                if(enabled && Widgets.ButtonInvisible(rebuild))ClassWindow.Rebuild(comp);
+                details.yMin+=44;
+            }
         }
         Features(details);
     }

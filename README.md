@@ -4,6 +4,17 @@ RimWorld 1.7.5041. Load [Harmony](https://steamcommunity.com/sharedfiles/filedet
 
 Free, unofficial development project. Original contributions are licensed under [CC BY-NC-SA 4.0](LICENSE). See [rights and attribution](NOTICE.md) for the RimWorld and SRD terms.
 
+## Hostile adventurers
+
+Core gives some adult, combat-capable raiders a class. Under **World rules**, choose **Off**, **1 in 10**, **1 in 5** (default) or **Half**. This is a target across raids. Small attacks below 400 adjusted points, quest raids and age-restricted groups are exempt. Larger raids set aside some points for class levels before RimWorld picks the group.
+
+- Fighters use Second Wind and Action Surge. Barbarians rage at close range.
+- Wizards cast Fire Bolt when the line of fire is clear. Clerics cast Healing Word on wounded allies and avoid doubling up on a patient.
+- Specialists start at levels 1–6. They keep their equipment and faction. Select a raider to inspect their class on the attribute sheet.
+- Recruit a specialist to keep the build or open **Class features** to rebuild once before taking another level. Undraft them and let combat subside. Review each level in order and confirm at the end. Canceling leaves the original build intact. The rebuild preserves level, banked XP and base attributes.
+
+The **Bestiary** add-on controls RimRealms wild dragon encounters. Other mods still control their own creatures and events.
+
 ## Combat reactions
 
 Draft a classed colonist and open **Reactions**. Opportunity Attack uses the pawn’s normal melee attack when a visible enemy walks out of adjacency. It shares the six-second reaction timer. The fighter must be free to attack. Pause automation or disable the toggle to save your reaction.
@@ -375,6 +386,8 @@ RimRealms recognizes all 17 creatures in [Mooloh’s DnD Menagerie](https://stea
 [Dragons Descent](https://steamcommunity.com/sharedfiles/filedetails/?id=2026992161) has preliminary mappings for 11 dragons, the drake and the talbuk. The tested definitions are from its 1.6 release. Live compatibility on RimWorld 1.7 remains unverified.
 
 ### Wild skywyrms
+
+Install **RimRealms – Bestiary** as a separate mod after Core to enable wild visits. From a checkout, use the folder [Addons/RimRealmsBestiary](Addons/RimRealmsBestiary). When upgrading, replace the old Core folder so no obsolete incident XML remains. Core retains the bodies and graphics for existing saves, tamed dragons and magic.
 
 ![Adult skywyrms from left to right — sapphire, frost, storm and venom. The lower row shows storm skywyrms at three ages.](Screenshots/ElementalSkywyrms.png)
 

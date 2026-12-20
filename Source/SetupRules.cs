@@ -188,11 +188,15 @@ internal sealed class RulesPanel
                     Toggle("Include ancestries in factions",ref o.ancestryFactions);
                     Note("One in five eligible new Baseliners from supported factions can have a RimRealms ancestry. Existing pawns and other mods’ xenotypes stay as they are.");
                 }
-                Toggle("Allow rare visits from wild skywyrms",ref o.wildDragons);
-                Note("Visitors can be tamed and trained. Turning this off only stops future visits.");
-                if(o.wildDragons){
-                    Toggle("Allow visits alongside other wild dragons",ref o.overlapDragons);
-                    Note("When off, a wild dragon from a supported mod pauses new skywyrm visits on its map. Tamed dragons can always share the map.");
+                o.raiderFrequency=Select("Adventurers among eligible raiders",o.raiderFrequency,"Off","1 in 10","1 in 5","Half");
+                Note("Small raids are exempt. This affects only newly generated raiders.");
+                if(ModsConfig.IsActive("rimrealms.bestiary")){
+                    Toggle("Allow rare visits from wild skywyrms",ref o.wildDragons);
+                    Note("Visitors can be tamed and trained. Turning this off only stops future visits.");
+                    if(o.wildDragons){
+                        Toggle("Allow visits alongside other wild dragons",ref o.overlapDragons);
+                        Note("When off, a wild dragon from a supported mod pauses new skywyrm visits on its map. Tamed dragons can always share the map.");
+                    }
                 }
                 Toggle("Apply the world roll method to animal variation",ref o.rollSpecies);
                 Note(o.rollSpecies?"Roll deviations around the species template. Average rolls use 10 as the midpoint and 4d6 uses 12.":"Animals keep their species template with up to one point of variation per score.");

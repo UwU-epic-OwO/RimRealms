@@ -39,6 +39,7 @@ public sealed partial class OriginComp
     internal int Today => GenTicks.TicksGame/60000==xpDay ? xpToday : 0;
     void ExposeClass()
     {
+        Scribe_Values.Look(ref adventurerLevel,"rrAdventurerLevel");
         ExposeSoul();
         ExposeDefeat();
         ExposeBoons();
@@ -71,6 +72,7 @@ public sealed partial class OriginComp
             Scribe_Values.Look(ref combatToday,"rimDndCombatToday");
             if(Scribe.mode==LoadSaveMode.LoadingVars && saved!=null && (saved.StartsWith("1|") || saved.StartsWith("2|")))xpToday=Math.Min(Experience.WorkCap,xpToday*10);
             Scribe_Values.Look(ref recentCombat,"rimDndCombat",-1000);
+            Scribe_Values.Look(ref creditTick,"rrCreditTick",-1000);
             ExposeBook();
             ExposePatron();
             ExposeMartialMagic();
@@ -102,8 +104,9 @@ public sealed partial class OriginComp
         Invalidate();
         return true;
     }
-    internal void MarkCombat()
+    internal void MarkCombat(Pawn foe=null)
     {
+        if(foe==null || CreditTarget(foe))creditTick=PowerTick;
         if((lastRageContact<0 || PowerTick-lastRageContact>=3600) && !LostTraining && build?.Selected("Fiendish Vigor")==true)
             GrantTemp(12,"Fiendish Vigor",PowerTick+1800);
         ArcaneContact();
@@ -174,6 +177,7 @@ public sealed partial class OriginComp
         TickForm();
         TickDivine(delta);
         if(companion!=null)TickCompanion();
+        if(adventurerLevel>0)TickHostileAdventurer(delta);
         if(build?.Level>0)TickCombat(delta);
         else if(HeritageBody){
             TickFolk();
@@ -201,13 +205,14 @@ public sealed partial class OriginComp
         TickHeroes();
         if(!CanAdvance || Capped || Caster.Downed || Caster.InMentalState || !Caster.Awake()) return;
         int tick=GenTicks.TicksGame;
-        bool fighting=tick-recentCombat<=250 || (Caster.LastAttackTargetTick>0 &&
-            tick-Caster.LastAttackTargetTick<250 && Caster.LastAttackedTarget.Thing is Pawn enemy && enemy.HostileTo(Caster));
+        bool fighting=tick-creditTick<=250 || (Caster.LastAttackTargetTick>0 &&
+            tick-Caster.LastAttackTargetTick<250 && Caster.LastAttackedTarget.Thing is Pawn enemy &&
+            CreditTarget(enemy) && enemy.HostileTo(Caster));
         var job=Caster.CurJob;
         bool working=job?.workGiverDef?.workType!=null || job?.def==JobDefOf.Rescue ||
             job?.def==JobDefOf.TendPatient || job?.def==JobDefOf.HaulToCell || job?.def==JobDefOf.HaulToContainer;
         if(working || fighting) Award(tick,fighting?Experience.Combat:Experience.Work,fighting);
-        if(fighting) recentCombat=-1000;
+        if(fighting) creditTick=recentCombat=-1000;
     }
     internal void Award(int tick,int amount,bool combat=false)
     {

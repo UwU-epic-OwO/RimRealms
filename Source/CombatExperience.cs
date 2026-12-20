@@ -12,7 +12,12 @@ public sealed partial class OriginComp
     Dictionary<int,int> contacts;
     bool paidDefeat,blessingPaid;
     int lastStriker, lastStrikeTick;
-    int combatToday;
+    int combatToday,creditTick=-1000;
+    // Combat effects (rage, reactions) still trigger against summons. XP
+    // requires a live opponent that can still yield its first defeat reward.
+    static bool CreditTarget(Pawn foe)=>foe.Spawned && !foe.Dead && !foe.Downed &&
+        foe is not SummonedPawn && foe.Faction!=Faction.OfPlayer && !foe.IsPrisoner &&
+        foe.GetComp<OriginComp>()?.paidDefeat!=true;
     string lastReward;
     internal string XpSummary =>
         $"Work today   {Today} / {Experience.WorkCap} XP   ·   +{Experience.Work} per work check\n"+
@@ -32,7 +37,7 @@ public sealed partial class OriginComp
     }
     void Remember(OriginComp participant)
     {
-        if(paidDefeat || Caster.Downed || Caster.Dead || Caster.IsPrisoner || !Caster.Spawned ||
+        if(!CreditTarget(Caster) ||
             participant==null || !participant.Active || participant.Capped || !participant.CanAdvance) return;
         (contacts??=new())[participant.Caster.thingIDNumber]=GenTicks.TicksGame;
     }
@@ -41,14 +46,14 @@ public sealed partial class OriginComp
         if(attacker==null || !attacker.HostileTo(Caster))return;
         if(!Caster.Downed && !Caster.Dead)blessingPaid=false;
         var other=attacker.GetComp<OriginComp>();
-        if(!paidDefeat && !Caster.Downed && other?.Active==true && other.CanAdvance){
+        if(other?.Active==true && other.CanAdvance && CreditTarget(Caster)){
             lastStriker=attacker.thingIDNumber;lastStrikeTick=PowerTick;
         }
-        if(other?.CompanionOwner is OriginComp ranger && ranger.Caster.Map==Caster.Map){Remember(ranger);ranger.MarkCombat();}
+        if(other?.CompanionOwner is OriginComp ranger && ranger.Caster.Map==Caster.Map){Remember(ranger);ranger.MarkCombat(Caster);}
         Remember(other);
         other?.Remember(this);
-        if(Active)MarkCombat();
-        if(other?.Active==true)other.MarkCombat();
+        if(Active)MarkCombat(attacker);
+        if(other?.Active==true)other.MarkCombat(Caster);
     }
     public override void Notify_Downed()
     {

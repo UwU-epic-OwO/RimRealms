@@ -325,7 +325,7 @@ public sealed partial class OriginComp
             !TypedResistance.IsSpellImpact(Caster,hit) && hit.Def.armorCategory!=null;
         if(boons!=null){
             if(HasBoon("sanctuary"))hit.SetAmount(hit.Amount*.25f);
-            if(HasBoon("protectEvil") && Unliving(enemy) || HasBoon("magicCircle") && (enemy is SummonedPawn || Unliving(enemy)))
+            if(HasBoon("protectEvil") && WardedFoe(enemy) || HasBoon("magicCircle") && WardedFoe(enemy,true))
                 hit.SetAmount(hit.Amount*.5f);
             bool direct=!hit.Def.isExplosive && DirectImpact(hit);
             var blink=BenefitFor("blinkWard");

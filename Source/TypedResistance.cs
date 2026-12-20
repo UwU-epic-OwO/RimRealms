@@ -198,6 +198,7 @@ public sealed partial class OriginComp
     // ToxicResistance already includes Protection from Poison.
     internal float VenomFactor{
         get{
+            if(!Creature.LivingBody)return 0f;
             float factor=Protection().Factor(D.Poison);
             return PoisonWard && factor>0 ? 1f : factor;
         }
@@ -205,6 +206,7 @@ public sealed partial class OriginComp
     internal float CloudkillFactor
     {
         get{
+            if(!Creature.LivingBody)return 0f;
             float factor=Protection().Factor(D.Spell|D.Poison);
             return PoisonWard && factor>0 ? 1f : factor;
         }

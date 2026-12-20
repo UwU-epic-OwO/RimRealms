@@ -36,7 +36,7 @@ public sealed class SkywyrmArrival : IncidentWorker
         (p.GetComp<SkywyrmComp>()!=null || !allowOverlap && p is not SummonedPawn && Creatures.Of(p).ExternalDragon);
 
     static bool Suitable(Map map){
-        if(!RimDndMod.Settings.wildDragons || map==null || !map.IsPlayerHome ||
+        if(!ModsConfig.IsActive("rimrealms.bestiary") || !RimDndMod.Settings.wildDragons || map==null || !map.IsPlayerHome ||
             !map.Tile.Valid || map.Tile.LayerDef!=PlanetLayerDefOf.Surface ||
             GenHostility.AnyHostileActiveThreatToPlayer(map))return false;
         return !map.Biome.inVacuum && !map.IsPocketMap &&

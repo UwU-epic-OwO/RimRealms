@@ -28,7 +28,7 @@ public sealed partial class OriginComp
         ("expeditious","Expeditious Retreat",1,442,"Transmutation","A creature’s stride lengthens until it can run twice as fast."),
         ("featherFall","Feather Fall",1,443,"Transmutation","Lighten the steps of a creature and four nearby allies within 4 cells. They spring no traps and recover from stagger 75% sooner."),
         ("sanctuary","Sanctuary",1,444,"Abjuration","A ward turns aside 75% of damage dealt by hostile pawns. Attacking or beginning a spell ends the ward."),
-        ("protectEvil","Protection from Evil and Good",1,445,"Abjuration","Your touch wards a creature against fear, charm and the walking dead. Undead attackers deal half damage to it."),
+        ("protectEvil","Protection from Evil and Good",1,445,"Abjuration","Your touch wards a creature against fear and charm. It takes half damage from Aberrations, Celestials, Elementals, Fey, Fiends and Undead."),
         ("blur","Blur",2,446,"Illusion","A creature’s outline wavers. Each direct attack from a hostile pawn has a 25% chance to miss it."),
         ("enlarge","Enlarge/Reduce",2,447,"Transmutation","Enlarge a friend to double carrying capacity and gain 40% melee damage at the cost of 15% speed. Or shrink them to move 40% faster and dodge 50% better, halving carrying capacity and reducing melee damage by 25%."),
         ("invisibility","Invisibility",2,448,"Illusion","Conceal a creature from hostile target searches and interrupt enemy aim. Attacking or beginning a spell ends the concealment. Truesight pierces it."),
@@ -63,7 +63,7 @@ public sealed partial class OriginComp
         ("thaumaturgy","Thaumaturgy",0,593,"Transmutation","Your voice booms with supernatural authority. Double your social impact and improve your arrest success by 50%."),
         ("message","Message",0,594,"Transmutation","Whisper a warning to another ally. Break magical fear and grant +2 on saving throws for 6 seconds."),
         ("sending","Sending",3,595,"Divination","Call a neutral or allied faction for diplomacy, or reassure your caravan’s conscious colonists and learn who is most wounded. A local ally instead gains 6 mood, sheds magical fear and charm and cannot be frightened for 30 seconds."),
-        ("magicCircle","Magic Circle",3,596,"Abjuration","Ward a creature and visible allies within 4 cells against fear and charm. Undead and summoned attackers deal half damage to those protected."),
+        ("magicCircle","Magic Circle",3,596,"Abjuration","Ward a creature and visible allies within 4 cells against fear and charm. Those protected take half damage from summoned creatures, Aberrations, Celestials, Elementals, Fey, Fiends and Undead."),
         ("dispelEvil","Dispel Evil and Good",5,597,"Abjuration","Break fear and charm on a creature. For 30 seconds, it resists necrotic and psychic damage and cannot be frightened or charmed.")
     };
 

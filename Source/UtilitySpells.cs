@@ -40,7 +40,7 @@ public sealed partial class OriginComp
             ["weather"]=("Control Weather",8,"Transmutation","Cleric Druid Wizard",0,"Select local weather suited to the biome and temperature, then choose open sky. Your choice prevails for eight colony hours. Dangerous weather has a separate list. Forced weather returns afterward if its source persists."),
             ["detectMagic"]=("Detect Magic",1,"Divination","Bard Cleric Druid Paladin Ranger Sorcerer Wizard",10,"Read the magical traces around creatures in sight. Reveal transformations, concentration and active enchantments."),
             ["detectPoison"]=("Detect Poison and Disease",1,"Divination","Cleric Druid Paladin Ranger",10,"Reveal nearby creatures suffering from toxic buildup, food poisoning or an immunizable illness."),
-            ["detectEvil"]=("Detect Evil and Good",1,"Divination","Cleric Paladin",10,"Sense nearby undead and summoned creatures. The spell identifies their nature regardless of allegiance."),
+            ["detectEvil"]=("Detect Evil and Good",1,"Divination","Cleric Paladin",10,"Sense nearby summons, Aberrations, Celestials, Elementals, Fey, Fiends and Undead. The spell identifies their nature regardless of allegiance."),
             ["detectThoughts"]=("Detect Thoughts",2,"Divination","Bard Sorcerer Wizard",0,"Read a creature’s mood and strongest unwelcome memory. Probe prisoners for identity, useful skills, wounds and possible site leads. Expose any hidden metalhorror."),
             ["darkvision"]=("Darkvision",2,"Transmutation","Druid Ranger Sorcerer Wizard",0,"For 8 colony hours, darkness no longer imposes personal light penalties on the creature."),
             ["trueSeeing"]=("True Seeing",6,"Divination","Bard Cleric Sorcerer Warlock Wizard",0,"For 1 colony hour, the creature sees through disguises and scans for invisible or transformed creatures every 6 seconds."),
@@ -141,7 +141,7 @@ public sealed partial class OriginComp
                 other.UtilityBuff(id);
                 label="Calmed";
             }
-            if(id=="detectEvil")label=Unliving(q)?"Undead":q is SummonedPawn?"Summoned":null;
+            if(id=="detectEvil")label=DetectNature(q);
             if(id=="detectMagic")label=other.HasForm?"Transformed":!other.FocusFree?"Concentrating":
                 other.BoonSummary().Any() || other.utilityEffects?.Count>0?"Enchanted":null;
             if(id=="detectPoison")label=q.health.hediffSet.hediffs.FirstOrDefault(h=>

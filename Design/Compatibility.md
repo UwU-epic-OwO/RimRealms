@@ -5,7 +5,7 @@ The [shared creature design](CreatureDesign.md) defines how the following conten
 ## First milestone after spell implementation
 
 - [x] Replace new celestial summons with a winged animal. Verify injury, healing, flight, loss, regrowth and directional art in Core with Harmony and VEF. Review [remaining summon bodies and transformations](CreatureDesign.md#next-art-and-anatomy-passes) individually.
-- [ ] Test injuries and spell targeting during transformations, mortality of an external creature in combat, XP paid exactly once, and reversion with implants intact.
+- [x] Verify injuries and targeting during transformations, fatal overflow, reversion with a bionic arm, and one defeat payout even after resurrection. Tested native skywyrms, Alpha Animals Behemoths and Menagerie Faerie Dragons.
 
 - [x] Run the first [mixed-colony test](CreatureDesign.md#prove-the-design-with-one-mixed-colony) with vanilla, native and external monsters and ancestries, a bonded animal, a summon and a transformed pawn. RimWorld 1.7.5041 with all official expansions, Harmony, VEF, Joe’s, Better Prerequisites, Big and Small, Alpha Animals and Menagerie passed 13 setup checks and 11 reload checks. This covers the specified creatures, bonds, targeting, form reversion, XP eligibility and power ownership. The native Dragonborn is a test fixture. Broader provider coverage remains below.
 
@@ -116,6 +116,8 @@ Check existing race and backstory inference first. Exercise generated attribute 
 
 Power Word Kill is reserved for manual player casts. Exclude it from enemy loadouts and automatic choices. A future lich encounter could have an explicit exception after separate design and playtesting.
 
-Keep hostile control separate from player preferences. The current automatic actions require a drafted player pawn. A future combat controller should supply its own known spells, resource budget and target choices. Reuse target validation, time limits, concentration checks, payment and the actual effect code. Do not issue player targeting commands or use a colony’s materials on behalf of another faction.
+Core now assigns levels 1–6 to eligible enemy raid members. Fighter, Barbarian, Wizard and Cleric use an independent combat controller with real costs. The first pass restricts hostile spellcasting to Fire Bolt and Healing Word. New actions must preserve player settings, revalidate at release and avoid spending colony materials. Extend this roster after balancing the first four roles.
+
+RimRealms – Bestiary owns the skywyrm arrival incident. Keep future monster raids in the add-on. Retain shared creature behavior, anatomy and compatibility for existing saves in Core.
 
 Test a hostile caster against a player group with friendly fire, partial cover and changing sight lines. Include a melee defender with a shield, multiple enemy healers competing for one casualty, retreat and surrender, and a raid whose caster has exhausted all spell slots. Measure expensive target scans with many simultaneous casters.

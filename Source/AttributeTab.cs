@@ -74,6 +74,10 @@ public sealed partial class AttributeTab : ITab
             Label(start,18,action.width,34,"Choose first class   ·   Free",Gold,Center);
             if(Widgets.ButtonInvisible(action))comp.OpenPlanner();
         }
+        else if(comp.Active){
+            Label(start,18,action.width,34,comp.ClassLabel,Gold,Center);
+            TooltipHandler.TipRegion(action,string.Join("\n",comp.Build.Classes.Select(c=>$"{c} {comp.Build.Rank(c)}   {comp.Build.Subclass(c)}")));
+        }
         comp.ThemeButton(new Rect(w-161,18,130,34));
         if(p is SummonedPawn)page=3;
         float width=span/(p is SummonedPawn?1:4);

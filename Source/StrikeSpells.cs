@@ -117,7 +117,7 @@ public sealed partial class OriginComp
         StrikeSpell(id) && OffensiveCandidate(p) &&
         (id!="contagion" || p.GetComp<OriginComp>()?.CanInfect==true) &&
         (id!="heatMetal" || CarriedMetal(p)) && (id!="callLightning" || !p.Position.Roofed(p.Map)) &&
-        (id is not ("negativeFlood" or "harm" or "poisonSpray" or "sicknessRay" or "contagion") || p.RaceProps.IsFlesh && !Unliving(p));
+        (id is not ("negativeFlood" or "harm" or "poisonSpray" or "sicknessRay" or "contagion") || Creatures.Of(p).LivingBody);
 
     void PullThorn(Pawn p){
         var step=p.Position;

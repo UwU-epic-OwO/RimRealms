@@ -30,7 +30,7 @@ public sealed partial class OriginComp
             return false;
         }
     }
-    bool Ready => !LostTraining && (CanAdvance || FormSuppliesCasting) && Active && Caster.Spawned && !Caster.Dead && !Caster.Downed &&
+    bool Ready => !LostTraining && (CanAdvance || FormSuppliesCasting || HostileAdventurer) && Active && Caster.Spawned && !Caster.Dead && !Caster.Downed &&
         !Caster.InMentalState && Caster.Awake() && !Caster.IsPrisoner;
     static string Remaining(int tick) => ((tick - PowerTick + 59) / 60) + "s";
     public string PowerSummary

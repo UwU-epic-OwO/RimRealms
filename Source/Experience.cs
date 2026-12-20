@@ -41,6 +41,6 @@ public static class Experience
     public static string Rating(float combatPower,int level=0)=>Band(combatPower,level) switch {
         0=>"0",1=>"1/8",2=>"1/4",3=>"1/2",int n=>(n-3).ToString()
     };
-    // Future raid generation can charge this budget for a classed variant.
+    // Raid generation reserves the difference between this cost and the original pawn cost.
     public static float RaidCost(float combatPower,int level)=>Math.Max(combatPower,power[Band(combatPower,level)]);
 }

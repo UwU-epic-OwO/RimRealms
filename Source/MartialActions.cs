@@ -219,7 +219,7 @@ public sealed partial class OriginComp
         {
             if (mirror != null) tracker.curStance=mirror;
             if (!v.TryStartCastOn(victim,nonInterruptingSelfCast:true)) return false;
-            MarkCombat();
+            MarkCombat(victim);
             Cue(id=="warpriest"?BattleCue.Grace:lunging?BattleCue.Dash:BattleCue.Strike);
             if (id=="surge") { SpendCharge("surge",SurgeMax); surgeReady=PowerTick+360; }
             else if (id=="warpriest") { SpendCharge("warpriest",PriestMax); priestReady=PowerTick+360; }
@@ -346,7 +346,7 @@ public sealed partial class OriginComp
         SpendCharge("dice",DieMax);
         tossReady=PowerTick+360;
         Cue(BattleCue.Dash);
-        MarkCombat();
+        MarkCombat(target);
         return true;
     }
 
@@ -381,7 +381,7 @@ public sealed partial class OriginComp
         if (CastingSpell) return "Casting a spell.";
         if (id=="guidedStrike") return null;
         if (Caster.WorkTagIsDisabled(WorkTags.Violent)) return "Incapable of violence.";
-        if (!Caster.Drafted) return "Draft to attack.";
+        if (!Caster.Drafted && !(id=="surge" && HostileAdventurer)) return "Draft to attack.";
         if (approachJob!=0) return "Approaching for Lunging Attack.";
         if (BusyForStrike) return "Wait for movement, warmup or burst to finish.";
         if (id is "precision" or "quickToss" or "lunge" && Guarding && DiceLeft <= 1) return "Cancel Parry first.";

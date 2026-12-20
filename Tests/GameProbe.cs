@@ -149,6 +149,22 @@ public sealed partial class GameProbe : GameComponent
                 if(frames==42){Report("Flight probe complete");UnityEngine.Application.Quit();}
                 return;
             }
+            if(GenCommandLine.CommandLineArgPassed("rrraids")){
+                if(frames==14){
+                    Find.TickManager.Pause();
+                    var handler=Find.CurrentMap.mapPawns.FreeColonistsSpawned.First(p=>p.Awake() && !p.WorkTagIsDisabled(WorkTags.Violent));
+                    var test=handler.GetComp<OriginComp>();
+                    if(!reload){
+                        test.TypeFinishChecks(Check,Report);
+                        test.CreatureFinishChecks(Check,Report);
+                        test.HostileActionChecks(Check,Report);
+                    }
+                    test.AdventurerChecks(reload,Check,Report);
+                }
+                if(frames==32 && !reload)GameDataSaveLoader.SaveGame("RaidCheck");
+                if(frames==42){Report("Raids complete");UnityEngine.Application.Quit();}
+                return;
+            }
             if(GenCommandLine.CommandLineArgPassed("rrmounts")){
                 if(frames>=10)
                     foreach(var window in Find.WindowStack.Windows.Where(w=>w.layer==WindowLayer.Dialog && w.GetType().Name.Contains("Faction")).ToArray())window.Close(false);

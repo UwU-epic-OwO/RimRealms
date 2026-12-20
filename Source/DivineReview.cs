@@ -68,6 +68,14 @@ public sealed partial class OriginComp
         "seaWrath" or "starsArcher" or "starsChalice" or "starsDragon"=>circleEnd,
         _=>0
     };
+    const CreatureType Otherworldly=CreatureType.Aberration|CreatureType.Celestial|CreatureType.Elemental|
+        CreatureType.Fey|CreatureType.Fiend|CreatureType.Undead;
+    static bool WardedFoe(Pawn p,bool circle=false)=>circle && p is SummonedPawn || Creatures.Of(p).Is(Otherworldly);
+    static string DetectNature(Pawn p){
+        var tags=Creatures.Of(p).type&Otherworldly;
+        return tags!=0?tags.ToString():p is SummonedPawn?"Summoned":null;
+    }
+    static int SmitePower(Pawn p)=>Creatures.Of(p).Is(CreatureType.Fiend|CreatureType.Undead)?27:18;
     static bool Unliving(Pawn p)=>Creatures.Of(p).Is(CreatureType.Undead);
     bool ReviewTarget(string id,Pawn p)=>p!=null && p.Spawned && !p.Dead && p.Map==Caster.Map && !p.Position.Fogged(p.Map) &&
         (p==Caster || InSight(Caster,p,12)) && (p.HostileTo(Caster)?

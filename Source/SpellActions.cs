@@ -190,9 +190,9 @@ public sealed partial class OriginComp
     internal bool TryCast(bool ray,Pawn target) => BeginSpell(ray?"ray":"bolt",ray?2:0,target);
     internal bool TryArmor() => BeginSpell("armor",1);
 
-    bool BeginSpell(string id,int rank,Pawn target=null,bool automatic=false,int remedy=-1,string form=null)
+    bool BeginSpell(string id,int rank,Pawn target=null,bool automatic=false,int remedy=-1,string form=null,bool adventurer=false)
     {
-        if (CastProblem(id,rank,automatic:automatic)!=null || id is "ray" or "bolt" && !ValidSpellTarget(target)) return false;
+        if (CastProblem(id,rank,automatic:automatic || adventurer)!=null || id is "ray" or "bolt" && !ValidSpellTarget(target)) return false;
         if(DivineIndex(id)>=0 && !DivineTarget(id,target,automatic))return false;
         if(FormSpell(id) && !ValidForm(id,target,form))return false;
         if(id is "restore" or "greater"){
@@ -210,9 +210,10 @@ public sealed partial class OriginComp
         s.target = target;
         s.hostile = target != null && target.HostileTo(Caster);
         s.automatic = automatic;
+        s.adventurerCast = adventurer;
         s.origin = Caster.Position;
         Cue(id is "bolt" or "ray"?BattleCue.Kindle:BattleCue.Focus);
-        s.weaving = (automatic || CanWeave(id)) && target != null && WeaponRecovery;
+        s.weaving = (automatic || adventurer || CanWeave(id)) && target != null && WeaponRecovery;
         if(s.weaving && CanWeave(id))s.release=PowerTick+Math.Max(1,(s.release-PowerTick)/2);
         if (!s.weaving) Caster.stances.SetStance(new SpellWarmup(Warmup(id,rank),target??Caster));
         return true;
@@ -239,7 +240,7 @@ public sealed partial class OriginComp
         spells.chosenForm=null;
         spells.remedy=-1;
         spells.rank = spells.release = 0;
-        spells.automatic = spells.hostile = spells.weaving = false;
+        spells.adventurerCast = spells.automatic = spells.hostile = spells.weaving = false;
         if (Caster.stances?.curStance is SpellWarmup) Caster.stances.SetStance(new Stance_Mobile());
     }
 
@@ -248,6 +249,7 @@ public sealed partial class OriginComp
         string id = spells.cast;
         int rank = spells.rank;
         Pawn target = spells.target;
+        if(spells.adventurerCast && !AdventurerCastValid(id,target)){CancelCast();return false;}
         if(id=="hand")return ReleaseHand();
         if(GroundSpell(id))return ReleaseGround(id,rank);
         if(DivineIndex(id)>=0)return ReleaseDivine(id,rank,target);
@@ -302,7 +304,7 @@ public sealed partial class OriginComp
             bolt.Launch(Caster, origin+spread*(i%3-1)*(ray?1:0),target,target,ProjectileHitFlags.All,false,null,null);
         }
         Cue(BattleCue.Cast);
-        if (target.HostileTo(Caster)) MarkCombat();
+        if (target.HostileTo(Caster)) MarkCombat(target);
         MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,ray?"Scorching Ray":"Fire Bolt");
     }
 }

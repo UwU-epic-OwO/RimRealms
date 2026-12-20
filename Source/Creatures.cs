@@ -50,14 +50,17 @@ internal static class Creatures
     internal static bool Conflict(Def d)=>d!=null && ambiguous.Contains(d);
     internal static CreatureProfileDef Mapping(Def d)=>d!=null && mappings.TryGetValue(d,out var spec)?spec:null;
     internal static CreatureType DefaultType(ThingDef body)=>body?.race switch{
+        {FleshType.defName:"EntityMechanical"}=>CreatureType.Aberration|CreatureType.Construct,
         {IsMechanoid:true}=>CreatureType.Construct,
+        {FleshType.defName:"Fleshbeast" or "EntityFlesh"}=>CreatureType.Aberration,
+        {Insect:true}=>CreatureType.Monstrosity,
         {Humanlike:true}=>CreatureType.Humanoid,
         {Animal:true}=>CreatureType.Beast,
         _=>CreatureType.Unknown
     };
     internal static bool BeastForm(ThingDef race){
         var mapped=Mapping(race);
-        return mapped?.denyForms!=true && (mapped==null || (mapped.types&CreatureType.Beast)!=0)
+        return mapped?.denyForms!=true && ((mapped?.types??DefaultType(race))&CreatureType.Beast)!=0
             && race.GetModExtension<FormProfile>()?.beast!=false;
     }
     internal static CreatureView Of(Pawn p)=>new(p,p.GetComp<OriginComp>());
@@ -79,7 +82,9 @@ internal readonly struct CreatureView
         profile=Creatures.Mapping(body);
         ancestry=ModsConfig.BiotechActive?Creatures.Mapping(p.genes?.Xenotype):null;
         type=profile?.types??(!transformed?ancestry?.types:null)??Creatures.DefaultType(body);
-        if(!transformed && ModsConfig.AnomalyActive && p.health?.hediffSet?.hediffs is { } conditions){
+        if(!transformed && ModsConfig.AnomalyActive && p.mutant?.Def?.defName is "Shambler" or "Ghoul")
+            type=CreatureType.Undead;
+        else if(!transformed && ModsConfig.AnomalyActive && p.health?.hediffSet?.hediffs is { } conditions){
             for(int i=0;i<conditions.Count;i++)
                 if(conditions[i].def.defName is "Shambler" or "Ghoul"){type=CreatureType.Undead;break;}
         }
@@ -87,7 +92,10 @@ internal readonly struct CreatureView
     internal bool Is(CreatureType tags)=>(type&tags)!=0;
     internal bool Warforged=>!transformed && ancestry?.defName=="RR_Profile_Joe_Warforged_Xeno" && !Is(CreatureType.Undead);
     internal bool JoeUndead=>!transformed && ancestry?.defName=="RR_Profile_Joe_Undead_Xeno";
-    internal bool CanHeal=>(Warforged || pawn.RaceProps.IsFlesh) && profile?.denyHealing!=true &&
+    internal bool LivingBody=>!Is(CreatureType.Undead) && (Warforged ||
+        pawn.RaceProps.IsFlesh && !Is(CreatureType.Construct));
+    internal bool CanHeal=>!Is(CreatureType.Undead) && profile?.denyHealing!=true &&
+        (Warforged || pawn.RaceProps.IsFlesh && pawn.RaceProps.FleshType?.defName!="EntityMechanical") &&
         (transformed || ancestry?.denyHealing!=true);
     internal bool Temporary=>pawn is SummonedPawn;
     internal bool ExternalDragon=>!transformed && profile?.race!=null && Is(CreatureType.Dragon) &&

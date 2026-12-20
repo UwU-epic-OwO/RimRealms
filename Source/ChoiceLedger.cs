@@ -78,7 +78,32 @@ public sealed partial class ClassWindow
             }
         }
         if(choiceDraft.HasPending)return false;
-        return comp.ApplyChoices(choiceDraft,snapshot,false);
+        return FinishDraft(choiceDraft);
+    }
+    bool FinishDraft(Progression d){
+        if(!Rebuilding && !revising && comp.HasRecruitRebuild){
+            Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
+                $"Advancing {pawn.LabelShortCap} to level {d.Level} ends the free rebuild offered on recruitment. To change classes first, cancel and open Class features.\n\nKeep the current classes and level up?",
+                ()=>{
+                    if(comp.ApplyChoices(d,snapshot,false))Close();
+                    else Messages.Message("This level can no longer be applied.",RimWorld.MessageTypeDefOf.RejectInput,false);
+                }));
+            return false;
+        }
+        if(!Rebuilding)return comp.ApplyChoices(d,snapshot,revising);
+        if(original!=comp.Build || !comp.CanRebuildAdventurer || d.HasPending || d.Level!=Next)return false;
+        if(d.Level<original.Level){
+            following=d;
+            return true;
+        }
+        string summary=string.Join(" / ",d.Classes.Select(c=>$"{c} {d.Rank(c)}"));
+        Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
+            $"Replace {pawn.LabelShortCap}’s classes and choices?\n\n{comp.ClassLabel}  →  {summary}\n\nThis spends the one-time rebuild. Level and earned XP are preserved.",
+            ()=>{
+                if(comp.Build==original && comp.CommitRecruit(d))Close();
+                else Messages.Message("The recruit can no longer apply this draft.",RimWorld.MessageTypeDefOf.RejectInput,false);
+            }));
+        return false;
     }
     internal Progression PendingBuild=>choiceDraft;
 
@@ -239,9 +264,9 @@ public sealed partial class ClassWindow
             d.Points+" unspent ability points";
         TextAt(304,fy,rect.width-570,40,status,error!=""?Gold:Theme.Muted,Right);
         TooltipHandler.TipRegion(new Rect(304,fy,rect.width-570,40),status);
-        if(Pick(new Rect(rect.width-253,fy,211,40),revising?"Apply changes":$"Take {path} {Rank}",true,"",!locked && pending==null)){
-            if(comp.ApplyChoices(d,snapshot,revising)){choicesSaved?.Invoke();Close();}
-            else error="Check ability caps and earlier training prerequisites.";
+        if(Pick(new Rect(rect.width-253,fy,211,40),revising?"Apply changes":TakeLabel,true,"",!locked && pending==null)){
+            if(FinishDraft(d)){choicesSaved?.Invoke();Close();}
+            else if(!Rebuilding && (revising || !comp.HasRecruitRebuild))error="Check ability caps and earlier training prerequisites.";
         }
     }
 }

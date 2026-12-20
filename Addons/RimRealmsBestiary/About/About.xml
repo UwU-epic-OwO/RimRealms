@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>RimRealms – Bestiary</name>
+  <author>RimRealms</author>
+  <packageId>rimrealms.bestiary</packageId>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>rimdnd.attributes</packageId>
+      <displayName>RimRealms – Dungeons &amp; Drop Pods</displayName>
+      <downloadUrl>https://github.com/UwU-epic-OwO/RimRealms</downloadUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>rimdnd.attributes</li>
+  </loadAfter>
+  <description>Wild skywyrms occasionally pass through your colony. Watch for fire, frost, storm and venom dragons in different climates. A skilled handler can tame and train a visitor.
+
+Load after RimRealms. Under World rules, you can pause future visits or allow skywyrms to visit maps where dragons from other supported mods already roam.
+
+Original RimRealms contributions are licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). RimWorld belongs to Ludeon Studios. This unofficial mod is not endorsed by Ludeon Studios.</description>
+</ModMetaData>

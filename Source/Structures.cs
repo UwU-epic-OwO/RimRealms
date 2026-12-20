@@ -92,7 +92,7 @@ public sealed partial class OriginComp
                     else if(anchor.alert<=now && !target.RollSave(caster.thingIDNumber,caster.LabelShort,Ability.WIS,anchor.dc>0?anchor.dc:15,"Guards and Wards"))
                         target.ApplyControl(Condition.Halted,180,caster);
                 }
-                if(id=="forbiddance" && (Unliving(p) || p is SummonedPawn)){
+                if(id=="forbiddance" && WardedFoe(p,true)){
                     if(id=="forbiddance" && anchor.alert>now)continue;
                     int damage=18;
                     if(target.RollSave(caster.thingIDNumber,caster.LabelShort,Ability.DEX,15,Pages[DivineIndex(id)].name))damage/=2;
@@ -134,7 +134,7 @@ public sealed partial class OriginComp
         ("hallow","Hallow",5,642,"Abjuration","Consecrate an area. Allies within 8 visible cells shake off magical fear and charm and cannot be frightened or charmed."),
         ("tinyHut","Tiny Hut",3,643,"Evocation","An intangible shelter keeps allies at 21°C, halves incoming ranged damage and grants 15 temporary HP every 6 seconds to allies within 4 visible cells. Each grant lasts 12 seconds. It leaves the roof and walls unchanged."),
         ("glyph","Glyph of Warding",3,644,"Abjuration","Inscribe a trap within 2 cells of its intended victims. Choose a trigger and a burst of 36 radiant damage, halved on a Dexterity save, or store a prepared attack for one additional rank 1 slot. The first activation consumes the rune."),
-        ("forbiddance","Forbiddance",6,645,"Abjuration","Block local teleport arrivals and Arcane Gates within 8 cells. Every 3 seconds, hostile undead and summoned creatures within 8 visible cells take 18 radiant damage. A DC 15 Dexterity save halves the damage."),
+        ("forbiddance","Forbiddance",6,645,"Abjuration","Block local teleport arrivals and Arcane Gates within 8 cells. Every 3 seconds, hostile summons, Aberrations, Celestials, Elementals, Fey, Fiends and Undead within 8 visible cells take 18 radiant damage. A DC 15 Dexterity save halves the damage."),
         ("guardsWards","Guards and Wards",6,646,"Abjuration","Seal doors within 5 cells against outsiders. Select the rune to slow intruders or test their Wisdom every 6 seconds, halting them for 3 seconds on a failure."),
         ("magicMouth","Magic Mouth",2,647,"Illusion","Set a message on the rune. Choose whose arrival within 6 visible cells makes it speak, and whether to address the colony or a chosen listener. It speaks at most once every 30 seconds."),
         ("windWall","Wind Wall",3,648,"Evocation","A ring of wind shields allies within 4 visible cells, halving damage from hostile ranged attacks.")

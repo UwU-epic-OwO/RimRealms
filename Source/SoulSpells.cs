@@ -49,7 +49,7 @@ public sealed partial class OriginComp
 {
     internal static (string id,string name,int rank,int icon,string school,string detail)[] SoulPages=>new (string,string,int,int,string,string)[]{
         ("clone","Clone",8,706,"Necromancy","Anchor a willing colonist at your feet. One second after their next death, a fresh, unbound body on this map returns to life near the anchor with natural anatomy restored. Implants remain in place and dropped gear stays behind. If the anchor is obstructed, they rise at their body. Death consumes the bond."),
-        ("magicJar","Magic Jar",6,707,"Necromancy","Enter a trance and seize a humanlike foe’s body. Your own body remains helpless. Use Direct to move, equip gear or attack with the host’s weapons. The spell never changes the host’s faction. Release concentration to return to your body.")
+        ("magicJar","Magic Jar",6,707,"Necromancy","Enter a trance and seize a Humanoid foe’s body. Your own body remains helpless. Use Direct to move, equip gear or attack with the host’s weapons. The spell never changes the host’s faction. Release concentration to return to your body.")
     };
     internal static bool SoulSpell(string id)=>id is "clone" or "magicJar";
     internal static string SoulClasses(string id)=>SoulSpell(id)?"Wizard":"";
@@ -68,7 +68,7 @@ public sealed partial class OriginComp
             p.GetComp<OriginComp>() is not OriginComp target || target.HasForm || p.IsMutant ||
             !RimDndMod.Included(p))return false;
         if(id=="clone")return CorpseEligible(id,p) && Friendly(p) && p.IsFreeNonSlaveColonist && !p.Downed && p.Awake() && !p.InMentalState && !target.cloneBound;
-        return id=="magicJar" && p.RaceProps.IsFlesh && OffensiveCandidate(p) && !p.InMentalState && !target.ControlPhased && target.CanInfluence(false);
+        return id=="magicJar" && target.IsPerson && p.RaceProps.IsFlesh && OffensiveCandidate(p) && !p.InMentalState && !target.ControlPhased && target.CanInfluence(false);
     }
     void CastSoul(string id,Pawn p,int rank){
         if(!SoulTarget(id,p))return;

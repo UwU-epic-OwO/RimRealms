@@ -133,7 +133,7 @@ public sealed partial class OriginComp
         if(id=="modifyMemory")return CanRewrite(p) && SelectedMemoryValid(p);
         if(!OffensiveCandidate(p) || p.GetComp<OriginComp>() is not OriginComp target || target.ControlPhased)return false;
         if(id is "forcecage" or "imprisonment" or "entangle" or "slow" or "banishment" or "maze" or "bestowCurse" or "hex" or "bane")return true;
-        if(!p.RaceProps.IsFlesh || Unliving(p) || p.GetStatValue(StatDefOf.PsychicSensitivity)<=0)return false;
+        if(!Creatures.Of(p).LivingBody || p.GetStatValue(StatDefOf.PsychicSensitivity)<=0)return false;
         if(id=="dominateBeast" && !target.IsBeast)return false;
         if(id is "dominatePerson" or "charmPerson" && !target.IsPerson || id=="command" && !target.FormHumanlike)return false;
         if(id is "hypnoticPattern" or "colorSpray" && !p.health.capacities.CapableOf(PawnCapacityDefOf.Sight))return false;

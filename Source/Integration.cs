@@ -16,10 +16,12 @@ public sealed class Options : ModSettings
     public bool heroicRolls,rollSpecies;
     public bool overlapDragons=false,wildDragons=true,ancestryFactions=true;
     public bool pointBuy=true;
+    public int raiderFrequency=2;
     public int buyBudget=27;
     public ScoreAccess setupAccess=ScoreAccess.Unlimited,joinAccess=ScoreAccess.Once;
     internal Options Copy()=>(Options)MemberwiseClone();
     internal void Use(Options source){
+        raiderFrequency=source.raiderFrequency;
         wildDragons=source.wildDragons;
         overlapDragons=source.overlapDragons;
         ancestryFactions=source.ancestryFactions;
@@ -36,6 +38,8 @@ public sealed class Options : ModSettings
     public string excluded = "";
     public override void ExposeData()
     {
+        Scribe_Values.Look(ref raiderFrequency,"rrRaiderFrequency",2);
+        raiderFrequency=Math.Clamp(raiderFrequency,0,3);
         Scribe_Values.Look(ref ancestryFactions,"rrAncestryFactions",true);
         Scribe_Values.Look(ref overlapDragons,"rrOverlapDragons",false);
         Scribe_Values.Look(ref wildDragons,"rrWildDragons",true);

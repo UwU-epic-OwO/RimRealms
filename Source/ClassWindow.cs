@@ -12,7 +12,23 @@ public sealed partial class ClassWindow : Window
 {
     readonly OriginComp comp;
     readonly Pawn pawn;
-    Progression Build => comp.Build;
+    readonly Progression original,recruit;
+    Progression following;
+    bool Rebuilding=>recruit!=null;
+    Progression Build=>recruit??comp.Build;
+    bool AtCap=>Build.Level>=20;
+    bool Eligible=>Rebuilding?Build.Level<original.Level && Build.XP>=Build.Cost:comp.Earned;
+    string TakeLabel=>Rebuilding?(Next==original.Level?"Review rebuild   ›":"Next level   ›"):$"Take {path} {Rank}";
+    internal static void Rebuild(OriginComp owner){
+        if(!owner.CanRebuildAdventurer)return;
+        Find.WindowStack.Add(new ClassWindow(owner,new Progression{XP=Experience.Total(owner.Build.Level)}));
+    }
+    public override void PostClose(){
+        base.PostClose();
+        // Wait until this planner leaves the stack. Cancel never queues another level.
+        if(following!=null && comp.Build==original && comp.CanRebuildAdventurer)
+            Find.WindowStack.Add(new ClassWindow(comp,following));
+    }
     readonly int entered;
     // Display only. AttributePart and ClassPart already apply these factors in game.
     readonly double conFactor;
@@ -39,7 +55,7 @@ public sealed partial class ClassWindow : Window
     readonly PathClass[] order=new PathClass[21];
     readonly int[] rank=new int[21];
     readonly string[] subclasses=Enumerable.Repeat("",playable.Length).ToArray();
-    bool NeedsSubclass=>!comp.Capped && Rank==3;
+    bool NeedsSubclass=>!AtCap && Rank==3;
     string specialty=>NeedsSubclass?subclasses[(int)path]:"";
     string Branch(PathClass c)=>Build.Subclass(c)!=""?Build.Subclass(c):subclasses[(int)c];
     PathClass path;
@@ -61,7 +77,7 @@ public sealed partial class ClassWindow : Window
     ClassCatalog.DecisionDef Decision=>Build.NextDecision(path,Branch(path),training);
     string pick=>Decision!=null?featurePicks[(int)path]:"";
     readonly string[] featPicks=Enumerable.Repeat("",playable.Length).ToArray();
-    bool HasFeatStep=>!comp.Capped && (Progression.ASI(path,Rank)||Rank==19);
+    bool HasFeatStep=>!AtCap && (Progression.ASI(path,Rank)||Rank==19);
     string feat=>HasFeatStep?featPicks[(int)path]:"";
     internal void PickFeat(string value)
     {
@@ -91,20 +107,24 @@ public sealed partial class ClassWindow : Window
     internal bool PickingClass=>step==Step.Class;
     internal bool PickingTraining=>step==Step.Training;
     internal PathClass ForecastAt(int level)=>order[level];
-    public ClassWindow(OriginComp owner)
+    public ClassWindow(OriginComp owner):this(owner,null){}
+    ClassWindow(OriginComp owner,Progression draft)
     {
+        original=owner.Build;
+        recruit=draft;
         comp=owner; pawn=(Pawn)owner.parent; entered=Build.Level;
         var data=owner.Read();
         hasScores=data!=null;
-        conFactor=hasScores?data.Value(Effects.All["IncomingDamageFactor"]):1;
+        var scores=Rebuilding && hasScores?Enumerable.Range(0,6).Select(i=>owner.ChoiceScore(Build,i)).ToArray():data?.Scores;
+        conFactor=hasScores?data.Value(Effects.All["IncomingDamageFactor"],scores):1;
         forcePause=true; doCloseX=true; closeOnAccept=false; absorbInputAroundWindow=true;
         var last=entered==0 ? PathClass.Fighter : Build.ClassAt(entered);
         if(entered>0 && Build.CanTake(last)) Select(last);
         else
         {
             path=playable.FirstOrDefault(Build.CanTake);
-            if(comp.Capped) path=last;
-            step=comp.Capped ? Step.Review : Step.Class;
+            if(AtCap) path=last;
+            step=AtCap ? Step.Review : Step.Class;
             Forecast();
         }
     }
@@ -176,7 +196,7 @@ public sealed partial class ClassWindow : Window
     internal void OpenFeature(int level,int index)
     {
         inspection=level;selectedGift=index;
-        if(level!=Next || !hasClass || comp.Capped) return;
+        if(level!=Next || !hasClass || AtCap) return;
         int icon=catalog[(int)order[level]].cells[rank[level]][index].icon;
         if(HasFeatStep && icon is FeatureArt.ASI or >=200 and <=243 or >=40 and <=62 or FeatureArt.Feat or FeatureArt.Boon)SetStep(Step.Feat);
         if(Decision!=null && icon==29)SetStep(Step.Feature);
@@ -202,8 +222,8 @@ public sealed partial class ClassWindow : Window
         }
         RefreshRows();
     }
-    internal bool Ready=>hasClass && step!=Step.Class && step!=Step.Future && !Comparing && !comp.Capped && comp.Earned && Missing==0;
-    internal bool Confirm()=>Ready && comp.Advance(path,training,style,specialty,pick,feat);
+    internal bool Ready=>hasClass && step!=Step.Class && step!=Step.Future && !Comparing && !AtCap && Eligible && Missing==0;
+    internal bool Confirm()=>!Rebuilding && Ready && comp.Advance(path,training,style,specialty,pick,feat);
     string Selection(int i,Gift g)
     {
         if(i==Next) return g==Gift.Style ? style : g==Gift.Training ? training : "";
@@ -229,7 +249,7 @@ public sealed partial class ClassWindow : Window
     static void Fill(float x,float y,float w,float h,Color color)=>Widgets.DrawBoxSolid(new Rect(x,y,w,h),color);
     public override void DoWindowContents(Rect rect)
     {
-        if(!comp.CanAdvance || entered!=Build.Level){ Close();return; }
+        if(!comp.CanAdvance || entered!=Build.Level || Rebuilding && (original!=comp.Build || !comp.CanRebuildAdventurer)){ Close();return; }
         var font=Text.Font; var anchor=Text.Anchor; var color=GUI.color; bool wrap=Text.WordWrap;
         try
         {

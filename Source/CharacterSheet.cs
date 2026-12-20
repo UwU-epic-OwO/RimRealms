@@ -17,6 +17,7 @@ internal sealed partial class CharacterSheet
     readonly Pawn pawn;
     readonly OriginComp comp;
     readonly int level;
+    readonly Progression source;
     readonly AttributeTab attributes=new();
     ClassOverview overview;
     Spellbook spells;
@@ -25,9 +26,9 @@ internal sealed partial class CharacterSheet
     SheetStyle Style=>comp.PawnStyle;
     static readonly Color Gold=new(1f,.84f,.54f),Paper=new(.97f,.94f,.86f),Shade=new(.018f,.024f,.042f,.86f);
     const TextAnchor Mid=TextAnchor.MiddleCenter;
-    CharacterSheet(Pawn p){pawn=p;comp=p.GetComp<OriginComp>();level=comp.Build.Level;}
+    CharacterSheet(Pawn p){pawn=p;comp=p.GetComp<OriginComp>();source=comp.Build;level=source.Level;}
     static CharacterSheet For(Pawn p){
-        if(current?.pawn!=p || current.level!=p.GetComp<OriginComp>().Build.Level)current=new CharacterSheet(p);
+        if(current?.pawn!=p || current.source!=current.comp.Build || current.level!=current.source.Level)current=new CharacterSheet(p);
         return current;
     }
     internal static void Open(Pawn p,SheetPage page){
@@ -84,7 +85,7 @@ internal sealed partial class CharacterSheet
             left+=step;
         }
         Page(SheetPage.Scores,points?$"Abilities   +{b.Points}":"Abilities",points);
-        Page(SheetPage.Features,"Class features");
+        Page(SheetPage.Features,"Class features",comp.HasRecruitRebuild);
         if(comp.BeastMaster)Page(SheetPage.Companion,"Companion",comp.Companion==null);
         Page(SheetPage.Training,"Proficiencies");
         Page(SheetPage.Saves,"Saving throws");

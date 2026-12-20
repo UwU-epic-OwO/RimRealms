@@ -37,8 +37,8 @@ public sealed partial class OriginComp
             "chill" => target.GetComp<OriginComp>()!=null,
             "enfeeble" => target.GetComp<OriginComp>() is OriginComp foe &&
                 foe.enfeebleEnd<=PowerTick,
-            "drain" => target.RaceProps.IsFlesh,
-            "blight" => target.RaceProps.IsFlesh,
+            "drain" => Creatures.Of(target).LivingBody,
+            "blight" => Creatures.Of(target).LivingBody,
             _ => false
         };
     }
