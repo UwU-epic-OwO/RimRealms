@@ -36,6 +36,9 @@ public sealed partial class OriginComp
             Spawn("AA_DecayDrake",Faction.OfPlayer);
             Spawn(SkywyrmComp.Race,Faction.OfPlayer,null,6);
             Spawn("Colonist",Faction.OfPlayer,"RR_TestDragonborn",28);
+            Spawn("Colonist",Faction.OfPlayer,"Joe_WoodElf_Xeno",28);
+            if(ModsConfig.IsActive("rimrealms.ancestors"))
+                foreach(var id in new[]{"RR_Dragonborn","RR_Tiefling","RR_Elf"})Spawn("Colonist",Faction.OfPlayer,id,28);
             var joe=Spawn("Colonist",Faction.OfPlayer,"Joe_Dragonborn_Xeno",26);
             check(joe.GetComp<OriginComp>().AssumeInnateForm("Wolf_Timber",6000),"External Dragonborn assumes a wolf form");
         }
@@ -61,10 +64,34 @@ public sealed partial class OriginComp
             check(Creatures.Of(p).Is(CreatureType.Dragon) && !CanBond(p) && p is not SummonedPawn &&
                 p.GetComp<SkywyrmComp>()==null && !p.GetComp<OriginComp>().IsBeast && p.def.race.body==p.RaceProps.body,"External dragon preserves anatomy · "+name);
         }
+        var elf=pawns.First(p=>p.genes?.Xenotype?.defName=="Joe_WoodElf_Xeno");
+        check(Ancestry.Of(elf) is {Concept:"Elf",External:true} && Ancestry.HasExternal("Elf") &&
+            !Ancestry.Of(elf).HasAbility("FireSpew"),"Joe wood elf retains its own lineage");
+        if(ModsConfig.IsActive("rimrealms.ancestors")){
+            foreach(var concept in new[]{"Dragonborn","Tiefling","Elf"}){
+                var person=pawns.First(p=>p.genes?.Xenotype?.defName=="RR_"+concept);
+                var ancestry=Ancestry.Of(person);
+                var c=person.GetComp<OriginComp>();
+                check(ancestry.Concept==concept && !ancestry.External && c.IsPerson &&
+                    ancestry.HasAbility("FireSpew")==(concept=="Dragonborn") &&
+                    person.abilities.AllAbilitiesForReading.Count(a=>a.def.defName=="FireSpew")==(concept=="Dragonborn"?1:0) &&
+                    c.Protection().Factor(DamageFamily.Fire)==(concept=="Elf"?1f:.5f) &&
+                    person.genes.Endogenes.Any(g=>g.def.defName==(concept=="Elf"?"LowSleep":"RR_EmberScales") && g.Active),
+                    "Playable "+concept+" has inherited traits without duplicate abilities");
+                if(concept=="Tiefling" && !reload){
+                    var scales=person.genes.Endogenes.First(g=>g.def.defName=="RR_EmberScales");
+                    person.genes.RemoveGene(scales);
+                    check(c.Protection().Factor(DamageFamily.Fire)==1f,"Removing scales removes only the gene defense");
+                    person.genes.AddGene(scales.def,false);
+                }
+            }
+        }
         foreach(string id in new[]{"RR_TestDragonborn","Joe_Dragonborn_Xeno"}){
             var person=pawns.First(p=>p.genes?.Xenotype?.defName==id);
             var c=person.GetComp<OriginComp>();
             bool joe=id=="Joe_Dragonborn_Xeno";
+            check(Ancestry.Of(person).Concept=="Dragonborn" && Ancestry.Of(person).External==joe &&
+                Ancestry.Of(person).HasAbility("FireSpew"),"Heritage persists independently of form · "+id);
             if(joe){
                 check(c.Creature.ancestry?.concept=="Dragonborn" && c.IsBeast && !c.IsPerson && c.FormBlocksCasting &&
                     c.FormRace==ThingDef.Named("Wolf_Timber") && person.RaceProps.Humanlike,"Wolf form changes targeting and casting while preserving identity");

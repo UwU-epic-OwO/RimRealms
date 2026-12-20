@@ -297,25 +297,46 @@ Select a spirit to toggle its automatic power. Its inspection panel shows the re
 | Fey | Briar sting | A hit deals 10 extra piercing damage. |
 | Skywyrm | Dragon breath | While drafted, breathe a 9-cell cone at the nearest visible foe every 6 seconds, dealing 24 fire damage to each enemy caught in it. |
 
+### Playable ancestries
+
+**RimRealms – Ancestries** is an optional Biotech add-on. Install the [RimRealmsAncestors folder](Addons/RimRealmsAncestors) beside the main mod in the game's Mods directory and enable it after RimRealms. Select a xenotype marked **(RimRealms)** while choosing starting colonists. Keep the module enabled for saves using it. It does not change faction populations.
+
+- **Dragonborn** inherit Fire Spew and ember scales that halve fire damage. Protect them from the cold.
+- **Tieflings** inherit ember scales, dark vision, horns and a dexterous tail.
+- **Elves** have pointed ears, dark vision and reduced sleep needs. Their delicate bodies take more damage.
+
+The creature sheet distinguishes ancestry from current form. Powers and defenses belong to active genes. A hybrid can inherit the scales without the breath, and a new class never rewrites a colonist’s genes.
+
+Core recognizes Joe’s DnD Xenotypes without requiring this add-on. With both installed you can choose either provider’s xenotypes. Recognition adds no duplicate powers or resistances. Unrecognized humanlike races keep their own bodies and game labels.
+
 ### Wild skywyrms
 
-![A calf, a juvenile and a trained adult in a test colony](Screenshots/SkyFamily.png)
+![Adult skywyrms from left to right — sapphire, frost, storm and venom. The lower row shows storm skywyrms at three ages.](Screenshots/ElementalSkywyrms.png)
 
-From day 15, a lone adult can visit a surface colony when the weather is mild and no active threats are present. Visits are at least 30 days apart. The skywyrm hunts for food and usually moves on after a day or two. Protect livestock and send a skilled handler. Each failed taming attempt carries a 15% chance of retaliation.
+From day 15, a lone adult can visit a surface colony when local conditions suit it and no active threats are present. Visits are at least 30 days apart. The skywyrm hunts for food and usually moves on after a day or two. Protect livestock and send a skilled handler. Each failed taming attempt carries a 15% chance of retaliation.
+
+All four variants share one visit timer. Temperature and biome influence which can arrive. Modded biomes use temperature and any recognizable terrain names. Each dragon takes half damage from its own element.
+
+| Variant | Favored habitats | Adult breath |
+| --- | --- | --- |
+| Sapphire | Desert, arid shrubland | 24 fire damage in a 9-cell cone |
+| Frost | Tundra, ice, boreal forest | 24 cold damage in a 9-cell cone. Wounded targets slow for 2 seconds, adjusted by their stagger duration. |
+| Storm | Temperate woodland | 24 lightning damage in a 12-cell line |
+| Venom | Tropical forest and swamp | Up to 24% toxic buildup in a 9-cell cone, reduced by poison and toxic resistance |
 
 Taming stops the migration. Skywyrms eat meat and eggs, bear live young and learn through RimWorld’s animal training system. They cost no spell slot. To stop future visits, turn off **Allow rare visits from wild skywyrms** under **World rules → World & creatures**. Existing animals stay.
 
 | Age | What the dragon can do |
 | --- | --- |
 | Under 1 | A calf fights in melee. |
-| 1 to 3 | A juvenile breathes fire for 12 damage in a 6-cell cone. Train **Attack** to unlock the command and **Auto breath**. |
-| 3 and up | An adult breathes fire for 24 damage in a 9-cell cone. Train **Guard** to unlock **Soar** for outdoor flights up to 15 cells. |
+| 1 to 3 | A juvenile breathes at half strength over 6 cells (8 for storm). Train **Attack** to unlock the command and **Auto breath**. |
+| 3 and up | Adult breath reaches full strength. Train **Guard** to unlock **Soar** for outdoor flights up to 15 cells. |
 
-Auto breath follows the dragon’s current enemy. The cone only damages visible hostiles. Flight and breath each recharge in six seconds. Both wings need at least half health for flight. Fire breath requires the same of the jaw and flame sac.
+Auto breath follows the dragon’s current enemy. Breath only affects visible hostiles. Flight and breath each recharge in six seconds. Both wings need at least half health for flight. Breath requires the same of the jaw and breath sac.
 
 ### Summoned skywyrms
 
-**Summon Dragon** calls a sapphire skywyrm. Each wing needs at least half health to **Soar** outdoors. Its flame sac and jaw power its breath. A healthy jaw also lets it haul. The skywyrm resists fire. Older draconic spirits keep their original anatomy until dismissed.
+**Summon Dragon** calls a sapphire skywyrm. Each wing needs at least half health to **Soar** outdoors. Its breath sac and jaw power its breath. A healthy jaw also lets it haul. The skywyrm resists fire. Older draconic spirits keep their original anatomy until dismissed.
 
 ### Field repairs
 

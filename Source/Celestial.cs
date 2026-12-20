@@ -83,7 +83,7 @@ static class SeraphPlumage
         if(__instance is not PawnRenderNode_AnimalPart_Body || __result==null)return;
         string suffix;
         if(__0 is SummonedPawn {NativeSpiritBody:true} lion)suffix=lion.MissingSprite;
-        else if(__0.def.defName==SkywyrmComp.Race){
+        else if(SkywyrmComp.IsNative(__0)){
             var loss=DragonBody.Plumage(__0,"RR_DrakeWing");
             suffix=loss==""?"":"skywyrm"+loss;
         }else return;

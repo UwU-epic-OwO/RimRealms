@@ -10,6 +10,6 @@
     <minRefireDays>30</minRefireDays>
     <letterDef>NeutralEvent</letterDef>
     <letterLabel>Skywyrm passing</letterLabel>
-    <letterText>A lone skywyrm has settled nearby. It folds its blue wings and sniffs the air.\n\nThe dragon will likely move on in a day or two. Keep livestock out of its hunting grounds. A skilled handler could try to tame it, but a failed attempt may provoke an attack.</letterText>
+    <letterText>A lone {WYRM} has settled nearby. It folds its wings and sniffs the air.\n\nThe dragon will likely move on in a day or two. Keep livestock out of its hunting grounds. A skilled handler could try to tame it, but a failed attempt may provoke an attack.</letterText>
   </IncidentDef>
 </Defs>

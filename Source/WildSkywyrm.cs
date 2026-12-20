@@ -3,6 +3,7 @@ using System.Linq;
 using RimWorld;
 using Verse;
 using Verse.AI;
+using D=RimDND.DamageFamily;
 
 namespace RimDND;
 
@@ -38,18 +39,44 @@ internal static class DragonBody
         CombatFeedback.Play(BattleCue.Dash,p.DrawPos,map);
         GenSpawn.Spawn(PawnFlyer.MakeFlyer(ThingDefOf.PawnFlyer,p,c,null,null),c,map);
     }
-    internal static void Exhale(Pawn p,Pawn target,Pawn[] foes,int damage){
+    internal static BattleCue Cue(D element)=>element switch{
+        D.Cold=>BattleCue.Frost,D.Lightning=>BattleCue.Storm,D.Poison=>BattleCue.Venom,_=>BattleCue.Kindle
+    };
+    internal static bool InBreath(IntVec3 axis,IntVec3 to,D element){
+        int dot=axis.x*to.x+axis.z*to.z;
+        if(dot<=0)return false;
+        int cross=axis.x*to.z-axis.z*to.x;
+        // Storm travels straight through the target, within half a cell of its axis.
+        return element==D.Lightning ? 4*cross*cross<=axis.LengthHorizontalSquared : System.Math.Abs(cross)<=dot*.58f;
+    }
+    internal static void Exhale(Pawn p,Pawn target,Pawn[] foes,int damage,D element=D.Fire){
         var map=p.Map;
         var from=p.Position;
         var axis=target.Position-from;
         foreach(var foe in foes){
             if(!foe.Spawned || foe.Map!=map || !p.Spawned || p.Dead)continue;
             var to=foe.Position-from;
-            int dot=axis.x*to.x+axis.z*to.z;
-            if(dot<=0 || System.Math.Abs(axis.x*to.z-axis.z*to.x)>dot*.58f)continue;
-            CombatFeedback.Play(BattleCue.Kindle,foe.DrawPos,map,false);
-            using(TypedResistance.Spell(foe,p,DamageDefOf.Burn,"fireball"))
-                foe.TakeDamage(new DamageInfo(DamageDefOf.Burn,damage,.35f,-1,p));
+            if(!InBreath(axis,to,element))continue;
+            CombatFeedback.Play(Cue(element),foe.DrawPos,map,false);
+            if(element==D.Poison){
+                if(!foe.RaceProps.IsFlesh)continue;
+                float exposure=.01f*damage*UnityEngine.Mathf.Clamp01(1-foe.GetStatValue(StatDefOf.ToxicResistance))
+                    *(foe.GetComp<OriginComp>()?.VenomFactor??1f);
+                if(exposure>0)HealthUtility.AdjustSeverity(foe,HediffDefOf.ToxicBuildup,exposure);
+                continue;
+            }
+            var wound=element switch{
+                D.Cold=>DefDatabase<DamageDef>.GetNamed("RR_FreezingBreath"),
+                D.Lightning=>DefDatabase<DamageDef>.GetNamed("RR_StormBreath"),
+                _=>DamageDefOf.Burn
+            };
+            // Only a conjured dragon's flame counts as a spell.
+            string tag=p is SummonedPawn?"fireball":null;
+            using(var scope=tag==null?null:TypedResistance.Spell(foe,p,wound,tag)){
+                var hit=foe.TakeDamage(new DamageInfo(wound,damage,.35f,-1,p));
+                if(element==D.Cold && hit.totalDamageDealt>0 && foe.Spawned && !foe.Dead)
+                    foe.stances?.stagger.StaggerFor(120,.5f);
+            }
         }
     }
 }
@@ -62,10 +89,21 @@ public sealed class SkywyrmProperties : CompProperties
 public sealed class SkywyrmComp : ThingComp
 {
     internal const string Race="RimRealms_WildSkywyrm";
+    internal const string Frost="RimRealms_FrostSkywyrm",Storm="RimRealms_StormSkywyrm",Venom="RimRealms_VenomSkywyrm";
+    internal static bool IsNative(Pawn pawn)=>pawn.def.defName is Race or Frost or Storm or Venom;
+    internal D Element=>Wyrm.def.defName switch{Frost=>D.Cold,Storm=>D.Lightning,Venom=>D.Poison,_=>D.Fire};
+    string BreathName=>Element switch{D.Cold=>"Frost breath",D.Lightning=>"Storm breath",D.Poison=>"Venom breath",_=>"Fire breath"};
+    string Effect=>Element switch{
+        D.Cold=>$"{Damage} cold damage and a 2-second slow on injury",
+        D.Lightning=>$"{Damage} lightning damage",
+        D.Poison=>$"up to {Damage}% toxic buildup in living flesh",
+        _=>$"{Damage} fire damage"
+    };
+    string Shape=>Element==D.Lightning?"line":"cone";
     Pawn Wyrm=>(Pawn)parent;
     int Stage=>Wyrm.ageTracker.CurLifeStageIndex;
     internal static float PowerFactor(Pawn p)=>p.ageTracker.CurLifeStageIndex switch{0=>.25f,1=>.6f,_=>1f};
-    int Range=>Stage<2?6:9;
+    int Range=>Element==D.Lightning?(Stage<2?8:12):(Stage<2?6:9);
     int Damage=>Stage<2?12:24;
     int flightDue,breathDue,scan;
     string lastWings;
@@ -92,7 +130,7 @@ public sealed class SkywyrmComp : ThingComp
         !Tame || !Trained(TrainableDefOf.Obedience)?"Requires Guard training":
         Busy || Wyrm.InMentalState || Wyrm.stances.FullBodyBusy || !Wyrm.health.capacities.CapableOf(PawnCapacityDefOf.Moving)?
         "Cannot fly now":Wyrm.Position.Roofed(Wyrm.Map)?"Move outdoors":Wait(flightDue);
-    internal string BreathBlock=>Stage==0?"Too young":!BreathOrgans?"Jaw and flame sac need at least half health":
+    internal string BreathBlock=>Stage==0?"Too young":!BreathOrgans?"Jaw and breath sac need at least half health":
         Tame && !Trained(TrainableDefOf.Release)?"Requires Attack training":
         Busy || Tame && Wyrm.InMentalState?"Cannot breathe fire now":Wait(breathDue);
     public override void PostExposeData(){
@@ -102,7 +140,7 @@ public sealed class SkywyrmComp : ThingComp
     }
     internal IEnumerable<(string key,string value)> Details(){
         yield return ("Flight",FlightBlock??"Soar · 15 cells outdoors");
-        yield return ("Fire breath",BreathBlock??(Damage+" damage · "+Range+" cells · "+(Tame && manualOnly?"Manual":"Combat")));
+        yield return (BreathName,BreathBlock??(Effect+" · "+Range+"-cell "+Shape+" · "+(Tame && manualOnly?"Manual":"Combat")));
         yield return ("Maturity",Stage switch{0=>"Breath at age 1 · Flight at age 3",1=>"Full breath and flight at age 3",_=>"Adult"});
     }
     internal bool Fly(IntVec3 c){
@@ -113,13 +151,15 @@ public sealed class SkywyrmComp : ThingComp
     }
     bool Valid(Pawn t)=>t!=null && t!=Wyrm && t.Spawned && t.Map==Wyrm.Map && !t.Downed && !t.Dead &&
         t.HostileTo(Wyrm) && t.Position.InHorDistOf(Wyrm.Position,Range) && t.Position!=Wyrm.Position &&
-        GenSight.LineOfSight(Wyrm.Position,t.Position,Wyrm.Map,true);
+        GenSight.LineOfSight(Wyrm.Position,t.Position,Wyrm.Map,true) &&
+        (Element!=D.Poison || t.RaceProps.IsFlesh && t.GetStatValue(StatDefOf.ToxicResistance)<1f &&
+            t.GetComp<OriginComp>()?.VenomFactor!=0);
     internal bool Fire(Pawn t){
         if(BreathBlock!=null || !Valid(t))return false;
         breathDue=GenTicks.TicksGame+360;
         var targets=Wyrm.Map.mapPawns.AllPawnsSpawned.Where(Valid).ToArray();
-        CombatFeedback.Play(BattleCue.Kindle,Wyrm.DrawPos,Wyrm.Map,false);
-        DragonBody.Exhale(Wyrm,t,targets,Damage);
+        CombatFeedback.Play(DragonBody.Cue(Element),Wyrm.DrawPos,Wyrm.Map);
+        DragonBody.Exhale(Wyrm,t,targets,Damage,Element);
         return true;
     }
     public override void CompTickInterval(int delta){
@@ -146,7 +186,7 @@ public sealed class SkywyrmComp : ThingComp
         if(FlightBlock is string f)flight.Disable(f);
         yield return flight;
         var breath=new Command_Action{
-            defaultLabel="Dragon breath",defaultDesc=$"Choose a hostile pawn. Enemies in a {Range}-cell cone take {Damage} fire damage. Requires Attack training, a working jaw and a flame sac. Recharges in 6 seconds.",
+            defaultLabel=BreathName,defaultDesc=$"Aim at a hostile pawn. Visible enemies in a {Range}-cell {Shape} take {Effect}. Requires Attack training, a working jaw and a breath sac. Recharges in 6 seconds.",
             icon=DivineArt.Icon(68),groupable=false,
             action=()=>Find.Targeter.BeginTargeting(new TargetingParameters{
                 canTargetPawns=true,canTargetBuildings=false,validator=t=>Wyrm.Spawned && Valid(t.Thing as Pawn)
@@ -155,7 +195,7 @@ public sealed class SkywyrmComp : ThingComp
         if(BreathBlock is string b)breath.Disable(b);
         yield return breath;
         if(Stage>0 && Trained(TrainableDefOf.Release))yield return new Command_Toggle{
-            defaultLabel="Auto breath",defaultDesc="Use fire breath against the skywyrm’s current enemy. Turn off to aim every breath yourself.",
+            defaultLabel="Auto breath",defaultDesc="Use breath against the skywyrm’s current enemy. Turn off to aim every breath yourself.",
             icon=DivineArt.Icon(68),isActive=()=>!manualOnly,toggleAction=()=>manualOnly=!manualOnly
         };
     }

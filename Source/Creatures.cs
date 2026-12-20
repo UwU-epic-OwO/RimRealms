@@ -88,10 +88,10 @@ internal readonly struct CreatureView
     internal bool CanHeal=>pawn.RaceProps.IsFlesh && profile?.denyHealing!=true &&
         (transformed || ancestry?.denyHealing!=true);
     internal bool Temporary=>pawn is SummonedPawn;
-    internal float CombatPower=>pawn.kindDef.combatPower*(pawn.def.defName==SkywyrmComp.Race?
+    internal float CombatPower=>pawn.kindDef.combatPower*(SkywyrmComp.IsNative(pawn)?
         SkywyrmComp.PowerFactor(pawn):1f);
     internal bool CanReward=>!Temporary && !pawn.IsPrisoner && pawn.Faction!=Faction.OfPlayer;
-    internal string Concept=>profile?.concept??(!transformed?ancestry?.concept:null)??body?.label??"Mist";
+    internal string Concept=>profile?.concept??(!transformed?Ancestry.Of(pawn).Concept:null)??body?.label??"Mist";
 }
 
 public sealed partial class OriginComp
@@ -103,18 +103,20 @@ public sealed partial class OriginComp
         var p=Caster;
         var v=Creature;
         var identity=Creatures.Mapping(p.def);
-        yield return ("Identity",v.ancestry?.concept??identity?.concept??p.def.LabelCap.ToString());
+        var heritage=Ancestry.Of(p);
+        yield return heritage.Concept!=null?("Ancestry",heritage.Concept):
+            ("Identity",identity?.concept??p.def.LabelCap.ToString());
         yield return ("Current form",v.transformed?Forms.Label(form.id):"Natural body");
         yield return ("Creature type",v.type.ToString());
         yield return ("Life stage",p.ageTracker?.CurLifeStage?.LabelCap.ToString()??"Unknown");
         yield return ("Anatomy",p.RaceProps.body.LabelCap+"   ·   "+p.def.modContentPack?.Name);
         yield return ("Role",p is SummonedPawn spirit?spirit.ContractSummary:
             CompanionOwner is OriginComp ranger?"Companion of "+ranger.Caster.LabelShort:p.Faction?.Name??"Independent");
-        if(p.genes?.Xenotype is XenotypeDef xeno && ModsConfig.BiotechActive)
-            yield return ("Xenotype",xeno.LabelCap+"   ·   "+xeno.modContentPack?.Name);
-        yield return ("Profile",Creatures.Conflict(v.body)?"Conflicting mappings · using native rules":
+        if(ModsConfig.BiotechActive && p.genes?.Xenotype is XenotypeDef xeno)
+            yield return ("Xenotype",(heritage.Lineage??p.genes.XenotypeLabelCap)+"   ·   "+xeno.modContentPack?.Name);
+        yield return ("Profile",Creatures.Conflict(v.body) || (!v.transformed && Creatures.Conflict(p.genes?.Xenotype))?"Conflicting mappings · using native rules":
             (v.profile??(v.transformed?null:v.ancestry))?.defName??"Inferred from anatomy");
-        if(p.def.defName==SkywyrmComp.Race && p.GetComp<SkywyrmComp>() is SkywyrmComp wyrm)
+        if(SkywyrmComp.IsNative(p) && p.GetComp<SkywyrmComp>() is SkywyrmComp wyrm)
             foreach(var line in wyrm.Details())yield return line;
         if(p is SummonedPawn {Repairable:true} construct)yield return ("Field repair",construct.RepairStatus);
         if(p is SummonedPawn {Winged:true} lion){
@@ -129,7 +131,8 @@ public sealed partial class OriginComp
         if(ModsConfig.BiotechActive && p.genes!=null)
             foreach(var g in p.genes.GenesListForReading)
                 if(g.def.abilities?.Count>0)
-                    yield return (g.Active?"Gene ability":"Inactive gene",g.def.LabelCap+"   ·   "+string.Join(", ",g.def.abilities.Select(a=>a.label)));
+                    yield return (!g.Active?"Inactive gene":p.genes.Xenogenes.Contains(g)?"Xenogene":"Endogene",
+                        g.def.LabelCap+"   ·   "+string.Join(", ",g.def.abilities.Select(a=>a.label)));
         yield return ("Wound healing",v.CanHeal?"Flesh · subject to spell restrictions":"Ineligible for ordinary wound magic");
         if(v.transformed)yield return ("Spellcasting",FormBlocksCasting?"Blocked by this form":"Form permits casting");
         var lines=new List<string>();

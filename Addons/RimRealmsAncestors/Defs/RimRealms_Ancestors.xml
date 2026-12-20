@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Inherited fire resistance follows the gene, including in mixed families. -->
+  <GeneDef>
+    <defName>RR_EmberScales</defName>
+    <label>ember scales</label>
+    <description>A fine layer of heat-resistant scales protects the carrier from flame. They take half damage from fire. Multiple sources of fire resistance give the same protection.</description>
+    <displayCategory>ResistanceAndWeakness</displayCategory>
+    <iconPath>UI/Icons/Genes/Gene_FireResistant</iconPath>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <biostatCpx>2</biostatCpx>
+    <biostatMet>-1</biostatMet>
+    <modExtensions>
+      <li Class="RimDND.AncestryResistance"><types>Fire</types></li>
+    </modExtensions>
+  </GeneDef>
+
+  <XenotypeDef>
+    <defName>RR_Dragonborn</defName>
+    <label>dragonborn (RimRealms)</label>
+    <description>Dragonborn trace their ancestry to great fire-breathing wyrms. Bands of scales frame their faces, and sparks sometimes escape their lips when they laugh.\n\nA dragonborn can spew fire and takes half damage from flame. Cold weather calls for an extra layer of clothing.</description>
+    <descriptionShort>Dragonborn breathe fire and resist its heat. They feel the cold keenly.</descriptionShort>
+    <iconPath>UI/Icons/Genes/Gene_Firespew</iconPath>
+    <inheritable>true</inheritable>
+    <factionlessGenerationWeight>0</factionlessGenerationWeight>
+    <genes>
+      <li>Skin_Orange</li>
+      <li>FacialRidges</li>
+      <li>FireSpew</li>
+      <li>RR_EmberScales</li>
+      <li>MinTemp_SmallIncrease</li>
+    </genes>
+  </XenotypeDef>
+  <XenotypeDef>
+    <defName>RR_Tiefling</defName>
+    <label>tiefling (RimRealms)</label>
+    <description>A pair of horns, crimson skin and a restless tail mark a tiefling's infernal ancestry. Among families with no memory of such a heritage, these traits can come as quite a surprise.\n\nTieflings see in the dark and take half damage from fire. A deft tail helps with delicate work.</description>
+    <descriptionShort>Tieflings resist fire, see in darkness and use their tails to help with fine work.</descriptionShort>
+    <iconPath>UI/Icons/Genes/Gene_HeadboneMinihorns</iconPath>
+    <inheritable>true</inheritable>
+    <factionlessGenerationWeight>0</factionlessGenerationWeight>
+    <genes>
+      <li>Skin_DeepRed</li>
+      <li>Headbone_MiniHorns</li>
+      <li>Tail_Smooth</li>
+      <li>DarkVision</li>
+      <li>RR_EmberScales</li>
+    </genes>
+  </XenotypeDef>
+  <XenotypeDef>
+    <defName>RR_Elf</defName>
+    <label>elf (RimRealms)</label>
+    <description>Elves often keep watch long after the rest of the household has gone to bed. Their pointed ears and the enduring color of their hair hint at their fey ancestry.\n\nElves see in the dark and need little sleep. Their slight frames leave them more vulnerable to injury.</description>
+    <descriptionShort>Elves see in darkness and need less sleep, but suffer more severe injuries.</descriptionShort>
+    <iconPath>UI/Icons/Genes/Gene_EarPointed</iconPath>
+    <inheritable>true</inheritable>
+    <factionlessGenerationWeight>0</factionlessGenerationWeight>
+    <genes>
+      <li>Ears_Pointed</li>
+      <li>Hair_Grayless</li>
+      <li>DarkVision</li>
+      <li>LowSleep</li>
+      <li>Delicate</li>
+    </genes>
+  </XenotypeDef>
+
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_RR_Dragonborn</defName>
+    <packageId>rimrealms.ancestors</packageId>
+    <xenotype>RR_Dragonborn</xenotype>
+    <concept>Dragonborn</concept>
+    <types>Humanoid</types>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_RR_Tiefling</defName>
+    <packageId>rimrealms.ancestors</packageId>
+    <xenotype>RR_Tiefling</xenotype>
+    <concept>Tiefling</concept>
+    <types>Humanoid</types>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_RR_Elf</defName>
+    <packageId>rimrealms.ancestors</packageId>
+    <xenotype>RR_Elf</xenotype>
+    <concept>Elf</concept>
+    <types>Humanoid</types>
+  </RimDND.CreatureProfileDef>
+</Defs>

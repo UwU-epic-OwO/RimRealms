@@ -1,0 +1,209 @@
+<Defs>
+  <!-- Environmental frostbite selects exposed extremities. A breath attack
+       instead hits like a weapon and creates the same vanilla injury. -->
+  <DamageDef>
+    <defName>RR_FreezingBreath</defName>
+    <label>freezing breath</label>
+    <workerClass>DamageWorker_AddInjury</workerClass>
+    <deathMessage>{0} has frozen to death.</deathMessage>
+    <hediff>Frostbite</hediff>
+    <externalViolence>true</externalViolence>
+    <makesBlood>false</makesBlood>
+    <canUseDeflectMetalEffect>false</canUseDeflectMetalEffect>
+    <modExtensions><li Class="RimDND.DamageFamilyExtension"><family>Cold</family></li></modExtensions>
+  </DamageDef>
+  <DamageDef>
+    <defName>RR_StormBreath</defName>
+    <label>storm breath</label>
+    <workerClass>DamageWorker_AddInjury</workerClass>
+    <deathMessage>{0} has been struck down by lightning.</deathMessage>
+    <hediff>Burn</hediff>
+    <armorCategory>Heat</armorCategory>
+    <externalViolence>true</externalViolence>
+    <makesBlood>false</makesBlood>
+    <canUseDeflectMetalEffect>false</canUseDeflectMetalEffect>
+    <modExtensions><li Class="RimDND.DamageFamilyExtension"><family>Lightning</family></li></modExtensions>
+  </DamageDef>
+  <ThingDef ParentName="RRWildBase">
+    <defName>RimRealms_FrostSkywyrm</defName>
+    <label>frost skywyrm</label>
+    <description>A frost skywyrm can lie motionless on a snowfield for hours. The first sign of its presence is often a plume of ice crystals drifting against the wind. Its pale scales resist cold, but it struggles in the heat.\n\nA calf learns to breathe frost at one year and can fly at three. An experienced handler can tame and train it.</description>
+    <statBases>
+      <ComfyTemperatureMin>-65</ComfyTemperatureMin>
+      <ComfyTemperatureMax>25</ComfyTemperatureMax>
+    </statBases>
+  </ThingDef>
+  <PawnKindDef ParentName="RRWildKind">
+    <defName>RimRealms_FrostSkywyrm</defName>
+    <label>frost skywyrm</label>
+    <race>RimRealms_FrostSkywyrm</race>
+    <lifeStages Inherit="False">
+      <li>
+        <label>frost skywyrm calf</label><labelPlural>frost skywyrm calves</labelPlural>
+        <bodyGraphicData>
+          <texPath>Things/RimRealms/Spirits/skywyrm</texPath>
+          <color>(162,244,255)</color>
+          <drawSize>1.3</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Iguana/Dessicated_Iguana</texPath>
+          <drawSize>1.3</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+      <li>
+        <label>young frost skywyrm</label><labelPlural>young frost skywyrms</labelPlural>
+        <bodyGraphicData>
+          <texPath>Things/RimRealms/Spirits/skywyrm</texPath>
+          <color>(162,244,255)</color>
+          <drawSize>1.95</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Iguana/Dessicated_Iguana</texPath>
+          <drawSize>1.95</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/RimRealms/Spirits/skywyrm</texPath>
+          <color>(162,244,255)</color>
+          <drawSize>2.6</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Iguana/Dessicated_Iguana</texPath>
+          <drawSize>2.6</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_RimRealms_FrostSkywyrm</defName>
+    <packageId>rimdnd.attributes</packageId>
+    <race>RimRealms_FrostSkywyrm</race>
+    <concept>FrostSkywyrm</concept>
+    <types>Dragon</types>
+    <denyForms>true</denyForms>
+    <resistance>Cold</resistance>
+  </RimDND.CreatureProfileDef>
+
+  <ThingDef ParentName="RRWildBase">
+    <defName>RimRealms_StormSkywyrm</defName>
+    <label>storm skywyrm</label>
+    <description>Storm skywyrms ride the updrafts above open country. When one folds its wings to strike, sparks leap between its horns. Its violet scales resist lightning, and a single breath can send a crackling discharge through a pack of attackers.\n\nA calf learns to breathe lightning at one year and can fly at three. An experienced handler can tame and train it.</description>
+    <statBases>
+      <ComfyTemperatureMin>-25</ComfyTemperatureMin>
+      <ComfyTemperatureMax>45</ComfyTemperatureMax>
+    </statBases>
+  </ThingDef>
+  <PawnKindDef ParentName="RRWildKind">
+    <defName>RimRealms_StormSkywyrm</defName>
+    <label>storm skywyrm</label>
+    <race>RimRealms_StormSkywyrm</race>
+    <lifeStages Inherit="False">
+      <li>
+        <label>storm skywyrm calf</label><labelPlural>storm skywyrm calves</labelPlural>
+        <bodyGraphicData>
+          <texPath>Things/RimRealms/Spirits/skywyrm</texPath>
+          <color>(238,174,242)</color>
+          <drawSize>1.3</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Iguana/Dessicated_Iguana</texPath>
+          <drawSize>1.3</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+      <li>
+        <label>young storm skywyrm</label><labelPlural>young storm skywyrms</labelPlural>
+        <bodyGraphicData>
+          <texPath>Things/RimRealms/Spirits/skywyrm</texPath>
+          <color>(238,174,242)</color>
+          <drawSize>1.95</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Iguana/Dessicated_Iguana</texPath>
+          <drawSize>1.95</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/RimRealms/Spirits/skywyrm</texPath>
+          <color>(238,174,242)</color>
+          <drawSize>2.6</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Iguana/Dessicated_Iguana</texPath>
+          <drawSize>2.6</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_RimRealms_StormSkywyrm</defName>
+    <packageId>rimdnd.attributes</packageId>
+    <race>RimRealms_StormSkywyrm</race>
+    <concept>StormSkywyrm</concept>
+    <types>Dragon</types>
+    <denyForms>true</denyForms>
+    <resistance>Lightning</resistance>
+  </RimDND.CreatureProfileDef>
+
+  <ThingDef ParentName="RRWildBase">
+    <defName>RimRealms_VenomSkywyrm</defName>
+    <label>venom skywyrm</label>
+    <description>A venom skywyrm hunts among the reeds and undergrowth of warm, wet country. It opens its jaws and exhales a poisonous mist into the brush, then waits for its prey to stumble into the open. Its own scales resist poison.\n\nA calf learns to breathe poison at one year and can fly at three. An experienced handler can tame and train it.</description>
+    <statBases>
+      <ComfyTemperatureMin>5</ComfyTemperatureMin>
+      <ComfyTemperatureMax>55</ComfyTemperatureMax>
+    </statBases>
+  </ThingDef>
+  <PawnKindDef ParentName="RRWildKind">
+    <defName>RimRealms_VenomSkywyrm</defName>
+    <label>venom skywyrm</label>
+    <race>RimRealms_VenomSkywyrm</race>
+    <lifeStages Inherit="False">
+      <li>
+        <label>venom skywyrm calf</label><labelPlural>venom skywyrm calves</labelPlural>
+        <bodyGraphicData>
+          <texPath>Things/RimRealms/Spirits/skywyrm</texPath>
+          <color>(172,245,136)</color>
+          <drawSize>1.3</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Iguana/Dessicated_Iguana</texPath>
+          <drawSize>1.3</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+      <li>
+        <label>young venom skywyrm</label><labelPlural>young venom skywyrms</labelPlural>
+        <bodyGraphicData>
+          <texPath>Things/RimRealms/Spirits/skywyrm</texPath>
+          <color>(172,245,136)</color>
+          <drawSize>1.95</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Iguana/Dessicated_Iguana</texPath>
+          <drawSize>1.95</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/RimRealms/Spirits/skywyrm</texPath>
+          <color>(172,245,136)</color>
+          <drawSize>2.6</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Iguana/Dessicated_Iguana</texPath>
+          <drawSize>2.6</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_RimRealms_VenomSkywyrm</defName>
+    <packageId>rimdnd.attributes</packageId>
+    <race>RimRealms_VenomSkywyrm</race>
+    <concept>VenomSkywyrm</concept>
+    <types>Dragon</types>
+    <denyForms>true</denyForms>
+    <resistance>Poison</resistance>
+  </RimDND.CreatureProfileDef>
+</Defs>

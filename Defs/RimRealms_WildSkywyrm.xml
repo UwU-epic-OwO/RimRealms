@@ -1,9 +1,9 @@
 <Defs>
   <!-- Only the anatomy and natural weapons are shared with the summoned dragon. -->
-  <ThingDef ParentName="AnimalThingBase">
+  <ThingDef Name="RRWildBase" ParentName="AnimalThingBase">
     <defName>RimRealms_WildSkywyrm</defName>
     <label>skywyrm</label>
-    <description>A sapphire-scaled dragon with swept golden horns. Its wings fold tightly against its back as it stalks prey. Behind its breastbone, a flame sac stores the fuel for its fiery breath.\n\nSkywyrms bear live young. A calf becomes a juvenile at one year and reaches maturity at three. An experienced handler can tame a skywyrm and train it to work alongside the colony.</description>
+    <description>A sapphire-scaled dragon with swept golden horns. Its wings fold tightly against its back as it stalks prey. Behind its breastbone, a breath sac stores the fuel for its fiery breath.\n\nSkywyrms bear live young. A calf becomes a juvenile at one year and reaches maturity at three. An experienced handler can tame a skywyrm and train it to work alongside the colony.</description>
     <statBases>
       <MarketValue>2600</MarketValue>
       <Wildness>0.94</Wildness>
@@ -55,7 +55,7 @@
       <li><label>head</label><capacities><li>Blunt</li></capacities><power>12</power><cooldownTime>2</cooldownTime><linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup><ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable><chanceFactor>0.15</chanceFactor></li>
     </tools>
   </ThingDef>
-  <PawnKindDef ParentName="AnimalKindBase">
+  <PawnKindDef Name="RRWildKind" ParentName="AnimalKindBase">
     <defName>RimRealms_WildSkywyrm</defName>
     <label>skywyrm</label>
     <race>RimRealms_WildSkywyrm</race>

@@ -7,7 +7,7 @@
   </BodyPartDef>
   <BodyPartDef>
     <defName>RR_FlameSac</defName>
-    <label>flame sac</label>
+    <label>breath sac</label>
     <hitPoints>16</hitPoints>
     <skinCovered>false</skinCovered>
   </BodyPartDef>
