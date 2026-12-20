@@ -9,8 +9,8 @@ public sealed partial class SummonedPawn
 {
     internal const string Briar="RimRealms_Briar", Hound="RimRealms_Hellhound",
         BrassBody="RimRealms_Sentinel";
-    internal bool NativeSpiritBody=>def.defName is Seraph or Briar or Hound or BrassBody or Terra;
-    internal bool LivingSpirit=>def.defName is Seraph or Briar or Hound;
+    internal bool NativeSpiritBody=>def.defName is Seraph or Skywyrm or Briar or Hound or BrassBody or Terra;
+    internal bool LivingSpirit=>def.defName is Seraph or Skywyrm or Briar or Hound;
     internal bool HasWildBody=>def.defName is Briar or Hound;
     bool Sound(string name,bool presentOnly=false){
         foreach(var part in RaceProps.body.AllParts)
@@ -20,31 +20,33 @@ public sealed partial class SummonedPawn
     }
     string WildOrgan=>def.defName==Briar?"RR_BriarCrown":"RR_EmberTail";
     internal bool GiftOrganReady=>def.defName switch{
+        Skywyrm=>Sound("RR_FlameSac") && Sound("AnimalJaw"),
         Briar or Hound=>Sound(WildOrgan),
         BrassBody=>GuardFunctional,
         Terra=>EarthFunctional,
         _=>true
     };
     internal bool CanCarryCargo=>def.defName switch{
-        Briar or Hound=>Sound("AnimalJaw"),
+        Skywyrm or Briar or Hound=>Sound("AnimalJaw"),
         BrassBody=>ConstructCanHaul,
         Terra=>EarthCanHaul,
         _=>true
     };
     internal string OrganName=>def.defName switch{
-        Briar=>"Flowering antlers",Hound=>"Ember tail",BrassBody=>"Crystal and arm",_=>"Core and fist"
+        Skywyrm=>"Flame sac and jaw",Briar=>"Flowering antlers",Hound=>"Ember tail",BrassBody=>"Crystal and arm",_=>"Core and fist"
     };
     internal string Duties=>def.defName switch{
-        Briar=>"Sow, harvest and cut plants",Hound=>"Fight home-area fires",
+        Skywyrm=>"Breathe fire",Briar=>"Sow, harvest and cut plants",Hound=>"Fight home-area fires",
         BrassBody=>"Interpose for adjacent allies",_=>"Mine designated rock"
     };
     internal string HaulParts=>def.defName switch{
-        Briar or Hound=>"Jaw",BrassBody=>"Both arms",_=>"One fist"
+        Skywyrm or Briar or Hound=>"Jaw",BrassBody=>"Both arms",_=>"One fist"
     };
     internal string MissingSprite=>def.defName switch{
         Briar or Hound when !Sound(WildOrgan,true)=>(def.defName==Briar?"briar":"hellhound")+"_bare",
         Terra when TerraParts!=""=>"earthnew"+TerraParts,
         BrassBody when SentinelParts!=""=>"constructnew"+SentinelParts,
+        Skywyrm when Plumage!=""=>"skywyrm"+Plumage,
         Seraph when Plumage!=""=>"seraph"+Plumage,
         _=>""
     };

@@ -112,8 +112,9 @@ public sealed partial class OriginComp
             yield return ("Xenotype",xeno.LabelCap+"   ·   "+xeno.modContentPack?.Name);
         yield return ("Profile",Creatures.Conflict(v.body)?"Conflicting mappings · using native rules":
             (v.profile??(v.transformed?null:v.ancestry))?.defName??"Inferred from anatomy");
-        if(p is SummonedPawn {def.defName:SummonedPawn.Seraph} lion){
-            yield return ("Innate abilities",lion.champion?"Soar · Interpose":"Soar · Healing light");
+        if(p is SummonedPawn {Repairable:true} construct)yield return ("Field repair",construct.RepairStatus);
+        if(p is SummonedPawn {Winged:true} lion){
+            yield return ("Innate abilities",lion.def.defName==SummonedPawn.Skywyrm?"Soar · Dragon breath":lion.champion?"Soar · Interpose":"Soar · Healing light");
             yield return ("Flight",lion.WingsSound?"Both wings functional":"Grounded · each wing needs at least half health");
         }else if(v.profile?.powers!=null)yield return ("Innate abilities",v.profile.powers);
         if(p is SummonedPawn {NativeSpiritBody:true} worker && p.def.defName!=SummonedPawn.Seraph){

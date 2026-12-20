@@ -138,6 +138,7 @@ public sealed partial class GameProbe : GameComponent
                 if(frames==55){Report("Mixed colony complete");UnityEngine.Application.Quit();}
                 return;
             }
+            if(GenCommandLine.CommandLineArgPassed("rrrepair")){LiveRepair(Check,Report);return;}
             if(GenCommandLine.CommandLineArgPassed("rrindustry")){
                 IndustryTrial(Check);return;
             }
@@ -293,8 +294,8 @@ public sealed partial class GameProbe : GameComponent
                             var t=c+new IntVec3(x,0,z);
                             return t.InBounds(map) && t.Standable(map) && !t.Fogged(map) && t.GetFirstPawn(map)==null && t.GetEdifice(map)==null;
                         })));
-                    int n=-4;
-                    foreach(string id in new[]{"fey","fiend","celestial","construct","earth"}){
+                    int n=-5;
+                    foreach(string id in new[]{"fey","fiend","celestial","construct","earth","dragon"}){
                         var where=center+new IntVec3(n,0,0);
                         var spirit=id=="fey"?SummonedPawn.CallFey(p,where):id=="earth"?SummonedPawn.CallEarth(p,where):SummonedPawn.BindSpirit(p,id,where);
                         spirit.Rotation=Rot4.South;
@@ -303,11 +304,11 @@ public sealed partial class GameProbe : GameComponent
                     }
                     Find.Selector.ClearSelection();
                 }
-                if(frames>=12)Find.CameraDriver.SetRootPosAndSize(subject.DrawPos,6f);
+                if(frames>=12)Find.CameraDriver.SetRootPosAndSize(subject.DrawPos+UnityEngine.Vector3.right,7f);
                 if(frames==32)Shot("SpiritBodies");
                 if(frames==36){
                     foreach(var s in Find.CurrentMap.mapPawns.AllPawnsSpawned.OfType<SummonedPawn>()){
-                        var part=s.RaceProps.body.AllParts.First(t=>t.def.defName is "RR_BriarCrown" or "RR_EmberTail" or "RR_SeraphWing" or "MechanicalArm" or "RR_TerraFist");
+                        var part=s.RaceProps.body.AllParts.First(t=>t.def.defName is "RR_BriarCrown" or "RR_EmberTail" or "RR_SeraphWing" or "MechanicalArm" or "RR_TerraFist" or "RR_DrakeWing");
                         s.health.AddHediff(HediffDefOf.MissingBodyPart,part);
                         s.CheckPlumage();
                     }

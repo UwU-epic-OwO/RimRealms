@@ -7,6 +7,9 @@ namespace RimDND;
 public sealed partial class SummonedPawn
 {
     internal const string Seraph="RimRealms_Seraph";
+    internal const string Skywyrm="RimRealms_Skywyrm";
+    internal bool Winged=>def.defName is Seraph or Skywyrm;
+    string WingDef=>def.defName==Skywyrm?"RR_DrakeWing":"RR_SeraphWing";
     const int WingRange=15;
     int soarReady;
     int nextPlumage;
@@ -17,7 +20,7 @@ public sealed partial class SummonedPawn
         get{
             int gone=0,side=1;
             foreach(var part in RaceProps.body.AllParts){
-                if(part.def.defName!="RR_SeraphWing")continue;
+                if(part.def.defName!=WingDef)continue;
                 if(health.hediffSet.PartIsMissing(part))gone|=side;
                 side<<=1;
             }
@@ -31,15 +34,15 @@ public sealed partial class SummonedPawn
         Drawer?.renderer?.SetAllGraphicsDirty();
     }
     void ExposeSeraph(){
-        if(def.defName==Seraph)Scribe_Values.Look(ref soarReady,"rrSoarReady");
+        if(Winged)Scribe_Values.Look(ref soarReady,"rrSoarReady");
     }
     internal bool WingsSound{
         get{
-            if(def.defName!=Seraph || health?.hediffSet==null)return false;
+            if(!Winged || health?.hediffSet==null)return false;
             var set=health.hediffSet;
             int wings=0;
             foreach(var part in RaceProps.body.AllParts){
-                if(part.def.defName!="RR_SeraphWing")continue;
+                if(part.def.defName!=WingDef)continue;
                 if(set.PartIsMissing(part) || set.GetPartHealth(part)<part.def.GetMaxHealth(this)*.5f)return false;
                 wings++;
             }
@@ -68,7 +71,7 @@ public sealed partial class SummonedPawn
     }
     Command_Action WingCommand(){
         var cmd=new Command_Action{
-            defaultLabel="Soar",defaultDesc="Fly up to 15 cells across open ground every 6 seconds. A roof blocks the flight. The lion can still walk if a wing falls below half health.",
+            defaultLabel="Soar",defaultDesc="Fly up to 15 cells across open ground every 6 seconds. A roof blocks the flight. The spirit can still walk if a wing falls below half health.",
             icon=DivineArt.Icon(67),groupable=false,
             action=()=>Find.Targeter.BeginTargeting(new TargetingParameters{
                 canTargetLocations=true,canTargetPawns=false,canTargetBuildings=false,

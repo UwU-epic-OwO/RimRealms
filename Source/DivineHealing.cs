@@ -33,12 +33,12 @@ public sealed partial class OriginComp
 
     // Modded replacements may identify themselves as implants without addedPartProps.
     // Treat the entire non-core branch as protected during structural changes.
-    static bool ProtectedBranch(HediffSet set, BodyPartRecord part) =>
+    internal static bool ProtectedBranch(HediffSet set, BodyPartRecord part) =>
         set.PartOrAnyAncestorHasDirectlyAddedParts(part) ||
         set.hediffs.Any(h => h.Part!=null && Hardware(h) &&
             (WithinPart(h.Part,part) || !h.Part.IsCorePart && WithinPart(part,h.Part)));
 
-    static bool NaturalPath(HediffSet set, BodyPartRecord part)
+    internal static bool NaturalPath(HediffSet set, BodyPartRecord part)
     {
         for (var node = part; node != null; node = node.parent)
             if (set.PartIsMissing(node)) return false;

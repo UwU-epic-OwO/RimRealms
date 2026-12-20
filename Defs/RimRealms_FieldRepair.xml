@@ -1,0 +1,18 @@
+<Defs>
+  <JobDef>
+    <defName>RimRealms_FieldRepair</defName>
+    <driverClass>RimDND.FieldRepairDriver</driverClass>
+    <reportString>repairing TargetA.</reportString>
+  </JobDef>
+  <WorkGiverDef>
+    <defName>RimRealms_FieldRepair</defName>
+    <label>repair summoned constructs and elementals</label>
+    <giverClass>RimDND.SpiritMechanic</giverClass>
+    <workType>Crafting</workType>
+    <verb>repair</verb>
+    <gerund>repairing</gerund>
+    <priorityInType>180</priorityInType>
+    <requiredCapacities><li>Manipulation</li></requiredCapacities>
+    <canBeDoneByMechs>false</canBeDoneByMechs>
+  </WorkGiverDef>
+</Defs>

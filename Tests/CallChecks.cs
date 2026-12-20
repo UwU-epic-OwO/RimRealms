@@ -52,7 +52,26 @@ public sealed partial class OriginComp
                     check(p.RaceProps.Animal && !p.RaceProps.Humanlike && p.GetGizmos().Any(g=>g is Command_Toggle),"Animal drafting · "+id);
                     check(p.RaceProps.body.defName==(id=="giantInsect"?"BeetleLikeWithClaw":"QuadrupedAnimalWithHooves"),"Animal anatomy · "+id);
                 }
-                if(id=="summonDragon")check(p.RaceProps.body.defName=="Bird" && p.Aspect=="dragon" && p.CallLifetime==60000,"Winged draconic spirit");
+                if(id=="summonDragon"){
+                    check(p.def.defName==SummonedPawn.Skywyrm && p.Aspect=="dragon" && p.CallLifetime==60000 &&
+                        p.WingsSound && p.GiftOrganReady && p.CanCarryCargo && !p.Repairable &&
+                        p.GetComp<OriginComp>().Protection().Factor(DamageFamily.Fire)==.5f,"Summon a fire-resistant skywyrm");
+                    var parts=p.RaceProps.body.AllParts;
+                    var wing=parts.First(x=>x.def.defName=="RR_DrakeWing");
+                    var jaw=parts.Single(x=>x.def.defName=="AnimalJaw");
+                    var sac=parts.Single(x=>x.def.defName=="RR_FlameSac");
+                    p.health.AddHediff(HediffDefOf.MissingBodyPart,wing);
+                    check(!p.WingsSound && p.MissingSprite=="skywyrm_leftgone" && p.GiftOrganReady && p.CanCarryCargo,
+                        "A broken wing only grounds the dragon");
+                    p.health.RestorePart(wing);
+                    p.health.AddHediff(HediffDefOf.MissingBodyPart,sac);
+                    check(!p.GiftOrganReady && p.WingsSound && p.CanCarryCargo,"A lost flame sac only blocks fire");
+                    p.health.RestorePart(sac);
+                    p.health.AddHediff(HediffDefOf.MissingBodyPart,jaw);
+                    check(!p.GiftOrganReady && !p.CanCarryCargo && p.WingsSound,"Jaw loss stops dragon breath and hauling");
+                    p.health.RestorePart(jaw);
+                    check(p.GiftOrganReady && p.WingsSound && p.CanCarryCargo && p.MissingSprite=="","Skywyrm recovers");
+                }
                 if(id=="simulacrum")check(p.thingIDNumber!=Caster.thingIDNumber && p.equipment?.Primary==null &&
                     p.CallLifetime==60000 && Caster.skills.skills.All(skill=>p.skills.GetSkill(skill.def).Level==skill.Level),"Apprentice copies skills without gear or identity");
                 if(id=="simulacrum")p.GetComp<OriginComp>().ProbeEcho(this,check);

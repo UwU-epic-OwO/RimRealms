@@ -49,7 +49,7 @@ Travel and logistics use [Conjuration](../Source/Conjuration.cs), [WaySpells](..
 | Insect Plague | Complete | Repeated piercing damage threatens occupants and a failed save slows them. |
 | Steel Wind Strike | Complete | Attacks up to five visible enemies and lands beside one of them. |
 | Summon Celestial | Complete | A winged lion periodically heals nearby allies and prioritizes downed patients. Its flight requires two healthy wings. |
-| Summon Dragon | Adapted | A draftable spirit automatically breathes a cone of fire. No breath type selection. |
+| Summon Dragon | Adapted | A sapphire skywyrm uses its jaw and flame sac for a fire cone, its jaw for hauling and its wings for Soar. No breath type selection. |
 | Teleportation Circle | Complete | A walkable circle uses a clear seal area and transports people and cargo to permanent settlements on this layer. |
 | Tree Stride | Adapted | One short journey between trees ignores walls. Each trip requires a cast. |
 | Arcane Gate | Complete | Linked local portals support traversal with cargo and evacuation of downed allies. |

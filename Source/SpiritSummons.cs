@@ -9,7 +9,7 @@ public sealed partial class SummonedPawn
 {
     const string SpiritWolf="RimRealms_SpiritWolf";
     internal string SpiritId=>def.defName switch {
-        "RimRealms_Dragon"=>"dragon","RimRealms_Simulacrum"=>"simulacrum",
+        Skywyrm or "RimRealms_Dragon"=>"dragon","RimRealms_Simulacrum"=>"simulacrum",
         "RimRealms_Steed"=>"steed", "RimRealms_Phantom"=>"phantom", "RimRealms_Insect"=>"insect",
         SpiritWolf or "RimRealms_Beast"=>"beast", BrassBody or "RimRealms_Construct"=>"construct",
         Seraph or "RimRealms_Celestial"=>"celestial", Hound or "RimRealms_Fiend"=>"fiend",
@@ -17,7 +17,7 @@ public sealed partial class SummonedPawn
     };
 
     internal static SummonedPawn BindSpirit(Pawn caster,string id,IntVec3 cell,bool primal=false){
-        var pawn=Create(caster,id=="beast"?SpiritWolf:id=="celestial"?Seraph:id=="fiend"?Hound:id=="construct"?BrassBody:"RimRealms_"+id.CapitalizeFirst());
+        var pawn=Create(caster,id=="dragon"?Skywyrm:id=="beast"?SpiritWolf:id=="celestial"?Seraph:id=="fiend"?Hound:id=="construct"?BrassBody:"RimRealms_"+id.CapitalizeFirst());
         string title=id switch{"dragon"=>"Drake","simulacrum"=>"Echo","steed"=>"Steed","phantom"=>"Phantom","insect"=>"Scarab","beast"=>"Wolf","construct"=>"Guardian","fiend"=>"Fiend","aberration"=>"Watcher",_=>"Seraph"};
         pawn.Name=new NameSingle(title+" "+(pawn.thingIDNumber%1000));
         pawn.primal=primal;

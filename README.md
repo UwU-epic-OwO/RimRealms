@@ -280,7 +280,7 @@ Each caster can call one of each spirit. The focus must be in reachable storage 
 
 ### Spirit powers
 
-![Briar fox, hellhound, celestial lion, brass sentinel and earth elemental](Screenshots/SpiritBodies.png)
+![Briar fox, hellhound, celestial lion, brass sentinel, earth elemental and skywyrm](Screenshots/SpiritBodies.png)
 
 [See the same summons after part loss](Screenshots/SpiritLoss.png).
 
@@ -295,8 +295,22 @@ Select a spirit to toggle its automatic power. Its inspection panel shows the re
 | Fiend | Hellfire claws | A melee hit deals 14 extra fire damage without starting a fire. |
 | Earth elemental | Stone fist | Stun a foe for 2 seconds on a melee hit. |
 | Fey | Briar sting | A hit deals 10 extra piercing damage. |
+| Skywyrm | Dragon breath | While drafted, breathe a 9-cell cone at the nearest visible foe every 6 seconds, dealing 24 fire damage to each enemy caught in it. |
 
-New wolves use the vanilla wolf body and can haul without training. Dismiss and recast a wolf from an older save to get the new anatomy. New lions, briar foxes, hellhounds, brass sentinels and earth elementals fight without gear. Existing summons retain their former bodies until dismissed. Each specialist part needs at least half health. Inspect the Creature tab for current limits.
+**Summon Dragon** calls a sapphire skywyrm. Each wing needs at least half health to **Soar** outdoors. Its flame sac and jaw power its breath. A healthy jaw also lets it haul. The skywyrm resists fire. Older draconic spirits keep their original anatomy until dismissed.
+
+### Field repairs
+
+Select an undrafted brass sentinel or earth elemental and choose **Repair**. Choose a crafter for one job, or enable automatic repairs for that summon. Automatic repairs use the colony’s **Crafting** work priority. The crafter collects the material and works beside the spirit. Higher Crafting shortens the job. Drafting the spirit interrupts repairs. Materials are consumed on completion.
+
+| Body | Mend up to 25 injury points | Rebuild one missing part |
+| --- | --- | --- |
+| Brass sentinel | 5 steel | 1 industrial component |
+| Earth elemental | 1 stone chunk | 1 stone chunk |
+
+Missing parts take priority. Keep the required amount in one accessible stack. Automatic repairs are disabled by default. Once enabled, crafters can spend more materials until the body is whole. A destroyed or dismissed summon cannot be repaired.
+
+New wolves use the vanilla wolf body and can haul without training. Dismiss and recast a wolf from an older save to get the new anatomy. New lions, briar foxes, hellhounds, brass sentinels, skywyrms and earth elementals fight without gear. Existing summons retain their former bodies until dismissed. Each specialist part needs at least half health. Inspect the Creature tab for current limits.
 
 With Biotech, three optional genes share the spirits’ innate resistances. **Infernal blood** halves fire damage, **Celestial blood** halves radiant and necrotic damage, and **Far realm mind** halves psychic damage. Matching class defenses apply only once. Summoning works without Biotech. The genes are excluded from random gene sets.
 

@@ -107,6 +107,7 @@ public sealed partial class SummonedPawn : Pawn
     public override void ExposeData(){
         base.ExposeData();
         ExposeSeraph();
+        if(Repairable)Scribe_Values.Look(ref AutoRepair,"rrAutoRepair");
         Scribe_Values.Look(ref champion,"rrChampion");
         Scribe_Values.Look(ref powerReady,"rrGiftReady");
         Scribe_Values.Look(ref powerOff,"rrGiftOff");
@@ -190,7 +191,8 @@ public sealed partial class SummonedPawn : Pawn
         };
         foreach(var g in PawnAttackGizmoUtility.GetAttackGizmos(this))yield return g;
         if(Aspect!=null)yield return SpiritToggle();
-        if(def.defName==Seraph)yield return WingCommand();
+        if(Winged)yield return WingCommand();
+        if(Repairable)yield return RepairCommand();
         if(SpiritId=="simulacrum")foreach(var command in this.GetComp<OriginComp>().EchoCommands())yield return command;
         if(equipment!=null)foreach(var g in equipment.GetGizmos())yield return g;
         if(RaceProps.Humanlike && SpiritId!="beast")yield return new Command_Action{
