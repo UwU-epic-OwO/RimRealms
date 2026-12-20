@@ -116,6 +116,54 @@ public sealed partial class GameProbe : GameComponent
         {
             frames++;
             if(frames==1 && GenCommandLine.CommandLineArgPassed("rrframeworks"))FrameworkChecks.Verify(Check,Report);
+            if(GenCommandLine.CommandLineArgPassed("rrflight")){
+                if(frames>=10)
+                    foreach(var window in Find.WindowStack.Windows.Where(w=>w.layer==WindowLayer.Dialog && w.GetType().Name.Contains("Faction")).ToArray())window.Close(false);
+                if(frames==14){
+                    Find.TickManager.Pause();
+                    var dragon=Find.CurrentMap.mapPawns.AllPawnsSpawned.Single(p=>p.def.defName==SkywyrmComp.Frost && p.ageTracker.Adult);
+                    var ice=dragon.GetComp<SkywyrmComp>();
+                    var rider=DragonRiding.Rider(dragon);
+                    Check(rider!=null && DragonRiding.Mount(rider)==ice,"Frost knight paired");
+                    if(!reload){
+                        Check(rider.GetGizmos().OfType<Command_Action>().Count(g=>g.defaultLabel=="Soar")==1,"Rider has one soar command");
+                        var goal=GenRadial.RadialCellsAround(dragon.Position,15,false).Reverse().First(c=>
+                            DragonBody.Landing(dragon,c) && !c.IsForbidden(rider) && !c.IsForbidden(dragon));
+                        Check(ice.Fly(goal,rider),"Soar from saddle");
+                        for(int i=0;i<19;i++)Find.TickManager.DoSingleTick();
+                        Check(rider.jobs.curDriver is MountedFlight && dragon.Position==rider.Position,"Save during flight");
+                    }else{
+                        Check(rider.jobs.curDriver is MountedFlight,"Restored soaring job");
+                        var goal=rider.CurJob.targetA.Cell;
+                        for(int i=0;i<42;i++)Find.TickManager.DoSingleTick();
+                        Report($"Landing {goal} now {rider.Position}, {dragon.Position}");
+                        Check(DragonRiding.Mount(rider)==ice && dragon.Position==goal && rider.Position==goal &&
+                            ice.FlightBlock?.StartsWith("Ready")==true,"Mounted landing after reload");
+                    }
+                    Find.Selector.ClearSelection();
+                    Find.Selector.Select(rider);
+                    Find.CameraDriver.SetRootPosAndSize(dragon.DrawPos,7f);
+                }
+                if(frames==25)Shot(reload?"Landed":"Flying");
+                if(frames==30 && !reload)GameDataSaveLoader.SaveGame("SkyRide");
+                if(frames==42){Report("Flight probe complete");UnityEngine.Application.Quit();}
+                return;
+            }
+            if(GenCommandLine.CommandLineArgPassed("rrmounts")){
+                if(frames>=10)
+                    foreach(var window in Find.WindowStack.Windows.Where(w=>w.layer==WindowLayer.Dialog && w.GetType().Name.Contains("Faction")).ToArray())window.Close(false);
+                if(frames==14){
+                    Find.TickManager.Pause();
+                    var handler=Find.CurrentMap.mapPawns.FreeColonistsSpawned.First(p=>p.Awake() && !p.WorkTagIsDisabled(WorkTags.Violent));
+                    var test=handler.GetComp<OriginComp>();
+                    test.SteedChecks(Check,Report);
+                    test.FaithfulChecks(Check,Report);
+                    test.CaravanRideChecks(Check,Report);
+                    Report("Mounts complete");
+                    UnityEngine.Application.Quit();
+                }
+                return;
+            }
             if(GenCommandLine.CommandLineArgPassed("rrfight")){
                 if(frames>=10)
                     foreach(var window in Find.WindowStack.Windows.Where(w=>w.layer==WindowLayer.Dialog && w.GetType().Name.Contains("Faction")).ToArray())window.Close(false);

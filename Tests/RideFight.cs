@@ -49,11 +49,20 @@ public sealed partial class OriginComp
         for(int i=0;i<10;i++)Find.TickManager.DoSingleTick();
         log($"Ride {rider.CurJobDef} {dragon.CurJobDef} {dragon.CurJobDef?.modContentPack?.PackageIdPlayerFacing} {dragon.Position} {rider.Position}");
         check(DragonRiding.Rider(dragon)==rider && DragonRiding.Mount(rider)==d,"Giddy-Up mounted pair");
-        check(d.FlightBlock?.StartsWith("Dismount")==true && !d.Fly(origin+IntVec3.East) && dragon.Spawned,"Mounted soar blocked safely");
+        check(d.FlightBlock==null && !d.Fly(origin) && dragon.Spawned,"Mounted soar requires an empty destination "+d.FlightBlock);
+        var landing=origin+IntVec3.East*9;
+        check(d.Fly(landing,rider),"Rider orders flight");
+        for(int i=0;i<15;i++)Find.TickManager.DoSingleTick();
+        log($"Midflight {rider.CurJobDef} {rider.Position} {dragon.Position} {dragon.DrawPos}");
+        check(rider.jobs.curDriver is MountedFlight && dragon.Position==rider.Position && dragon.Position!=origin &&
+            dragon.DrawPos.z>dragon.Position.z+1 && !d.Fly(origin),"Airborne pair follows the same arc and cannot relaunch");
+        for(int i=0;i<36;i++)Find.TickManager.DoSingleTick();
+        check(dragon.Position==landing && rider.Position==landing && DragonRiding.Mount(rider)==d &&
+            d.FlightBlock?.StartsWith("Ready")==true,"Mounted landing preserves bond and cooldown");
         check(rider.GetGizmos().OfType<Command_Action>().Count(g=>g.defaultLabel=="Fire breath")==1,"Rider has one breath control");
         var goal=origin+IntVec3.East*2;
         check(rider.jobs.TryTakeOrderedJob(JobMaker.MakeJob(JobDefOf.Goto,goal),requestQueueing:false),"Mounted travel order");
-        for(int i=0;i<100 && rider.Position!=goal;i++)Find.TickManager.DoSingleTick();
+        for(int i=0;i<250 && rider.Position!=goal;i++)Find.TickManager.DoSingleTick();
         for(int i=0;i<3;i++)Find.TickManager.DoSingleTick();
         check(rider.Position==goal && dragon.Position==goal && DragonRiding.Mount(rider)==d,"Rider and dragon move together");
         var target=Spawn(PawnKindDefOf.Pirate,Faction.OfPirates,5,31);
@@ -134,7 +143,7 @@ public sealed partial class OriginComp
         Find.Selector.Select(rider);
         Find.CameraDriver.SetRootPosAndSize(rider.DrawPos,7f);
         log($"Reload {rider} {frost.CurJobDef} {ice.BreathBlock}");
-        check(rider!=null && DragonRiding.Mount(rider)==ice && ice.FlightBlock?.StartsWith("Dismount")==true &&
+        check(rider!=null && DragonRiding.Mount(rider)==ice && ice.FlightBlock==null &&
             ice.BreathBlock?.StartsWith("Ready")==true,"Reload restores pairing, flight guard and breath cooldown");
     }
 }

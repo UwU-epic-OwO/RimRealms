@@ -61,8 +61,8 @@ public sealed partial class OriginComp
                 MartialMagicActions().Any(a=>a.Id=="faithfulSteed"),"Paladin martial controls");
             float speed=PowerFactor("MoveSpeed"),carry=PowerFactor("CarryingCapacity");
             steedEnd=PowerTick+SlotDay;
-            check(Math.Abs(PowerFactor("MoveSpeed")-speed*1.35f)<.0001f &&
-                Math.Abs(PowerFactor("CarryingCapacity")-carry*1.5f)<.0001f,"Spirit mount bonuses");
+            check(Math.Abs(PowerFactor("MoveSpeed")-speed*(DragonRiding.Available?1f:1.35f))<.0001f &&
+                Math.Abs(PowerFactor("CarryingCapacity")-carry*(DragonRiding.Available?1f:1.5f))<.0001f,"Spirit mount bonuses");
             steedEnd=0;
             foreach(var sub in ClassCatalog.Options(C.Paladin)){
                 Select(C.Paladin,sub,20);

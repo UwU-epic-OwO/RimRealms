@@ -226,8 +226,10 @@ public sealed partial class OriginComp
         foreach(var trans in TransmutationCommands())yield return trans;
         foreach(var order in Orders())yield return order;
         foreach(var command in AnimalCommands())yield return command;
-        if(DragonRiding.Mount(Caster) is SkywyrmComp mount)
+        if(DragonRiding.Mount(Caster) is SkywyrmComp mount){
+            yield return mount.FlightCommand(Caster);
             foreach(var command in mount.BreathCommands(Caster))yield return command;
+        }
         if(WarforgedRepairCommand() is Gizmo repair)yield return repair;
         if(DeveloperXP() is Gizmo dev)yield return dev;
         if(HasForm && Caster.Faction==Faction.OfPlayer && !Caster.IsPrisoner && CanDismissForm)

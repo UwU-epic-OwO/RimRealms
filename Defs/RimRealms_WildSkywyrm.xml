@@ -1,4 +1,9 @@
 <Defs>
+  <JobDef>
+    <defName>RimRealms_MountedFlight</defName>
+    <driverClass>RimDND.MountedFlight</driverClass>
+    <reportString>soaring to TargetA.</reportString>
+  </JobDef>
   <!-- Only the anatomy and natural weapons are shared with the summoned dragon. -->
   <ThingDef Name="RRWildBase" ParentName="AnimalThingBase">
     <defName>RimRealms_WildSkywyrm</defName>
@@ -8,6 +13,7 @@
       <MarketValue>2600</MarketValue>
       <Wildness>0.94</Wildness>
       <MoveSpeed>9</MoveSpeed>
+      <CaravanRidingSpeedFactor>1.6</CaravanRidingSpeedFactor>
       <CarryingCapacity>90</CarryingCapacity>
       <ArmorRating_Sharp>0.45</ArmorRating_Sharp>
       <ArmorRating_Blunt>0.18</ArmorRating_Blunt>

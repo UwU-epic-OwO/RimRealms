@@ -9,11 +9,15 @@ namespace RimDND;
 public sealed partial class OriginComp
 {
     int steedEnd,markedFoe,markEnd,handDistractionEnd,feyGiftDue,smiteEnd,spellThiefDue;
+    // Keep the physical summon cooldown separate from the legacy movement
+    // effect so disabling Giddy-Up cannot turn a cooldown into a second mount.
+    int steedCallDue;
 
     void ExposeMartialMagic(){
         Scribe_Values.Look(ref oathEnd,"rrOathEnd");
         Scribe_Values.Look(ref oathPulse,"rrOathPulse");
         Scribe_Values.Look(ref steedEnd,"rrSteedEnd");
+        Scribe_Values.Look(ref steedCallDue,"rrSteedCallDue");
         Scribe_Values.Look(ref markedFoe,"rrEldritchFoe");
         Scribe_Values.Look(ref markEnd,"rrEldritchEnd");
         Scribe_Values.Look(ref handDistractionEnd,"rrTricksterEnd");
@@ -63,20 +67,44 @@ public sealed partial class OriginComp
         return true;
     }
 
+    string SteedProblem(out IntVec3 cell){
+        cell=IntVec3.Invalid;
+        if(build?.Rank(C.Paladin) is not >=5 || !SpellReady || CastingSpell)return "Caster unavailable";
+        if(DragonRiding.Available && Spirit("steed")!=null)return "You already have a spirit steed.";
+        int wait=Math.Max(steedCallDue,steedEnd)-PowerTick;
+        if(wait>0)return "Ready in "+SlotTime(wait);
+        if(!DragonRiding.Available)return null;
+        foreach(var c in GenRadial.RadialCellsAround(Caster.Position,3,false))
+            if(CallAim("findSteed",c) && !c.IsForbidden(Caster)){
+                cell=c;
+                return null;
+            }
+        return "You need a clear cell within 3 tiles.";
+    }
+    void CallFaithfulSteed(){
+        if(SteedProblem(out var cell)!=null)return;
+        if(DragonRiding.Available){
+            CastCall("findSteed",cell,2);
+            if(Spirit("steed")?.Spawned!=true)return;
+            steedCallDue=PowerTick+SlotDay;
+        }else{
+            steedEnd=PowerTick+SlotDay;
+            Invalidate();
+            Cue(BattleCue.Haste);
+        }
+    }
     IEnumerable<CombatAction> MartialMagicActions(){
         if(build?.Rank(C.Paladin)>=20)yield return OathAction();
         if(build?.Rank(C.Paladin)>=5){
+            int wait=Math.Max(steedCallDue,steedEnd)-PowerTick;
             yield return new CombatAction{
                 Id="faithfulSteed",Name="Faithful Steed",Kind=TrayKind.Martial,Icon=13,CanAuto=false,
-                Count=steedEnd>PowerTick?SlotTime(steedEnd-PowerTick):"Ready",
-                Disabled=steedEnd>PowerTick?"Already mounted":!SpellReady || CastingSpell?"Caster unavailable":null,
-                Description="Call a spirit mount for 24 colony hours. Gain 35% movement speed and 50% carrying capacity.",
-                Use=()=>{
-                    if(!SpellReady || CastingSpell || steedEnd>PowerTick)return;
-                    steedEnd=PowerTick+SlotDay;
-                    Invalidate();
-                    Cue(BattleCue.Haste);
-                }
+                Count=DragonRiding.Available && Spirit("steed")!=null?"Bound":wait>0?SlotTime(wait):"Ready",
+                Disabled=SteedProblem(out _),
+                Description=DragonRiding.Available?
+                    "Once per colony day, summon a spirit horse without spending a spell slot. Use Giddy-Up to mount it. The horse stays until dismissed or lost and counts as your Find Steed companion.":
+                    "Call a spirit mount for 24 colony hours. Gain 35% movement speed and 50% carrying capacity.",
+                Use=CallFaithfulSteed
             };
         }
         if(build?.Rank(C.Paladin)>=2){

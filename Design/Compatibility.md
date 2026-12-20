@@ -101,11 +101,12 @@ Check the installed version’s melee critical hit API. Let Champion’s Improve
 
 ## Giddy-Up
 
-- [x] Optional [Giddy-Up 2 Continued](https://steamcommunity.com/sharedfiles/filedetails/?id=3674332861) 2.2.5, package `MemeGoddess.GiddyUp`, on RimWorld 1.7.5041. Keep age, weight, tameness and mount settings with Giddy-Up. Expose the trained skywyrm’s commands to the current rider. Suppress solo wing flight while paired.
+- [x] Optional [Giddy-Up 2 Continued](https://steamcommunity.com/sharedfiles/filedetails/?id=3674332861) 2.2.5, package `MemeGoddess.GiddyUp`, on RimWorld 1.7.5041. Keep age, weight, tameness and mount settings with Giddy-Up. Expose the trained skywyrm’s commands to the current rider. Use the skywyrm’s paired Soar order while mounted. The rider’s own wings stay disabled.
 - [x] Run `-rimdndclass -rrfight` in a disposable smoke profile with Harmony, Core, VEF, Alpha Animals, Menagerie, Giddy-Up and RimRealms. Reload RideCheck with `-rimdndreload`. Verified mounted movement, dismounting, mounted fire breath, friendly protection, automatic frost breath, saved cooldown and pairing, grounded lightning breath, wing recovery, damaged jaws and breath sacs. The behemoth used its real warmup, flame stream and melee attack. The faerie dragon’s periodic haze affected its master. Both the faerie dragon and decay drake landed melee hits after wing loss.
-- [ ] Check mounted maps and caravans across travel, rider incapacitation, real-time spell teleports, and optional two-pawn aerial movement. Verify the external behemoth’s provider-owned cast while riding before offering any additional controls.
+- [ ] Check rider incapacitation during a raid and interactions with spell teleports. Verify the external behemoth’s provider-owned cast while riding before offering any additional controls.
 
-Let Faithful Steed summon a mount the rider can actually saddle and ride. Reuse the summon ownership and death rules. Check safe dismounts on expiry, caravan transitions, map departure, incapacity and save loading. Remove the current movement and carrying bonus while a real mount supplies it.
+- [x] Mounted flight uses the rider’s job while Giddy-Up keeps control of the mount. Run the same profile with `-rrflight` on RideCheck, then `-rrflight -rimdndreload` on SkyRide. Confirm the flight job survives a midair save, both pawns land at the destination and the six-second cooldown remains.
+- [x] Run `-rimdndclass -rrmounts` to check the paladin’s free call, shared Find Steed limit, phantom expiry, ridden mount loss, map exits, split parties and cargo transfer. The caravan test moves the caravan between neighboring tiles using the game’s caravan APIs and enters a generated second map. It skips elapsed world travel time. The normal Giddy-Up profile uses package `MemeGoddess.GiddyUp` after Harmony and before RimRealms.
 
 ## Humanoid Alien Races
 

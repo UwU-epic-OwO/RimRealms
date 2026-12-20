@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using RimWorld;
+using RimWorld.Planet;
 using Verse;
 using Verse.AI;
 
@@ -23,7 +24,7 @@ public sealed partial class SummonedPawn : Pawn
         summoner=caster;
         heldSlot=slot;
     }
-    string Lifetime=>SpiritId=="steed"?"Bound steed":primal?"Primal companion":BondLabel??$"{Math.Max(0,expires-GenTicks.TicksGame)/2500f:0.#} h left";
+    string Lifetime=>SpiritId=="steed" && expires==int.MaxValue?"Bound steed":primal?"Primal companion":BondLabel??$"{Math.Max(0,expires-GenTicks.TicksGame)/2500f:0.#} h left";
     internal string ContractSummary=>(anchor!=null?"Bound dead":primal?"Primal companion":"Summon")+
         (summoner==null?"":" · "+summoner.LabelShort)+" · "+Lifetime;
     bool Expired=>!Sustained && GenTicks.TicksGame>=expires;
@@ -96,6 +97,8 @@ public sealed partial class SummonedPawn : Pawn
     public override void SpawnSetup(Map map,bool respawningAfterLoad)
     {
         base.SpawnSetup(map,respawningAfterLoad);
+        if(IsSteed && training!=null && !training.HasLearned(TrainableDefOf.Tameness))
+            training.Train(TrainableDefOf.Tameness,summoner,true);
         if(!Peaceful)drafter??=new Pawn_DraftController(this);
         if(def.defName==Briar){
             skills??=new Pawn_SkillTracker(this);
@@ -132,6 +135,8 @@ public sealed partial class SummonedPawn : Pawn
             : anchor==null || anchor.Destroyed || anchor.GetComp<ReposeComp>() is not {Bound:true} binding ||
            binding.Servant!=this || Expired;
         if(lost || Downed || Faction!=Faction.OfPlayer){
+            // CaravanMagic removes expired mounts outside the pawn tick loop.
+            if(!Spawned && IsSteed && this.GetCaravan()!=null)return;
             Dissolve();
             return;
         }
@@ -143,6 +148,7 @@ public sealed partial class SummonedPawn : Pawn
 
     void Detach(){
         dissolving=true;
+        if(IsSteed)ReleaseSteed();
         if(primal)summoner?.GetComp<OriginComp>()?.LoseSpirit(this);
         else if(SpiritId!=null)summoner?.GetComp<OriginComp>()?.ForgetSpirit(this);
         else if(IsEarth)summoner?.GetComp<OriginComp>()?.ForgetEarth(this);
@@ -183,13 +189,15 @@ public sealed partial class SummonedPawn : Pawn
             yield break;
         }
         // Pawn.GetGizmos also requests a DLC-specific entity codex entry.
-        yield return new Command_Toggle{
-            defaultLabel=Drafted?"Undraft":"Draft",defaultDesc=NativeSpiritBody || SpiritId!=null?def.description:IsEarth?"Take direct control or resume mining, construction and basic colony work.":IsFey?"Take direct control or resume growing, cutting plants and basic colony work.":"Take direct control or resume firefighting, basic tasks, hauling and cleaning.",
-            icon=FeatureArt.Atlas,iconTexCoords=FeatureArt.UV(FeatureArt.Attack),
-            hotKey=KeyBindingDefOf.Command_ColonistDraft,isActive=()=>Drafted,
-            toggleAction=()=>drafter.Drafted=!Drafted
-        };
-        foreach(var g in PawnAttackGizmoUtility.GetAttackGizmos(this))yield return g;
+        if(!IsSteed || !DragonRiding.Occupied(this)){
+            yield return new Command_Toggle{
+                defaultLabel=Drafted?"Undraft":"Draft",defaultDesc=NativeSpiritBody || SpiritId!=null?def.description:IsEarth?"Take direct control or resume mining, construction and basic colony work.":IsFey?"Take direct control or resume growing, cutting plants and basic colony work.":"Take direct control or resume firefighting, basic tasks, hauling and cleaning.",
+                icon=FeatureArt.Atlas,iconTexCoords=FeatureArt.UV(FeatureArt.Attack),
+                hotKey=KeyBindingDefOf.Command_ColonistDraft,isActive=()=>Drafted,
+                toggleAction=()=>drafter.Drafted=!Drafted
+            };
+            foreach(var g in PawnAttackGizmoUtility.GetAttackGizmos(this))yield return g;
+        }
         if(Aspect!=null)yield return SpiritToggle();
         if(Winged)yield return WingCommand();
         if(Repairable)yield return RepairCommand();

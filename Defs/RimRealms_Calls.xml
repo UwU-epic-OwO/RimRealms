@@ -21,14 +21,17 @@
   <ThingDef ParentName="RRCallAnimal">
     <defName>RimRealms_Steed</defName>
     <label>spirit steed</label>
-    <description>A bound spirit steed. Draft it to fight or leave it to haul cargo.</description>
+    <description>A bound spirit steed. Ride it in a caravan or with Giddy-Up. Dismount before drafting it to fight.</description>
     <statBases>
       <MoveSpeed>8</MoveSpeed>
+      <CaravanRidingSpeedFactor>1.6</CaravanRidingSpeedFactor>
       <CarryingCapacity>210</CarryingCapacity>
       <ArmorRating_Sharp>0.1</ArmorRating_Sharp>
     </statBases>
     <race>
       <body>QuadrupedAnimalWithHooves</body>
+      <allowedOnCaravan>true</allowedOnCaravan>
+      <packAnimal>true</packAnimal>
       <baseBodySize>2.4</baseBodySize>
       <baseHealthScale>2.5</baseHealthScale>
 
@@ -50,8 +53,10 @@
     <race>RimRealms_Steed</race>
     <combatPower>110</combatPower>
     <ecoSystemWeight>0</ecoSystemWeight>
+    <alternateGraphicChance>1</alternateGraphicChance>
+    <alternateGraphics><li><texPath>Things/Pawn/Animal/Horse/Horse1</texPath></li></alternateGraphics>
     <lifeStages>
-      <li><bodyGraphicData><texPath>Things/Pawn/Animal/Horse/Horse1</texPath><drawSize>2.5</drawSize></bodyGraphicData></li>
+      <li><bodyGraphicData><texPath>Things/Pawn/Animal/Horse/Horse</texPath><drawSize>2.5</drawSize></bodyGraphicData></li>
     </lifeStages>
   </PawnKindDef>
   <MutantDef ParentName="RRBoundMutant">
@@ -69,14 +74,17 @@
   <ThingDef ParentName="RRCallAnimal">
     <defName>RimRealms_Phantom</defName>
     <label>phantom steed</label>
-    <description>A bound phantom steed. Draft it to fight or leave it to haul cargo.</description>
+    <description>A bound phantom steed. Ride it in a caravan or with Giddy-Up. Dismount before drafting it to fight.</description>
     <statBases>
       <MoveSpeed>13</MoveSpeed>
+      <CaravanRidingSpeedFactor>1.6</CaravanRidingSpeedFactor>
       <CarryingCapacity>125</CarryingCapacity>
       <ArmorRating_Sharp>0.1</ArmorRating_Sharp>
     </statBases>
     <race>
       <body>QuadrupedAnimalWithHooves</body>
+      <allowedOnCaravan>true</allowedOnCaravan>
+      <packAnimal>true</packAnimal>
       <baseBodySize>2.4</baseBodySize>
       <baseHealthScale>1</baseHealthScale>
 
@@ -98,8 +106,10 @@
     <race>RimRealms_Phantom</race>
     <combatPower>110</combatPower>
     <ecoSystemWeight>0</ecoSystemWeight>
+    <alternateGraphicChance>1</alternateGraphicChance>
+    <alternateGraphics><li><texPath>Things/Pawn/Animal/Horse/Horse6</texPath></li></alternateGraphics>
     <lifeStages>
-      <li><bodyGraphicData><texPath>Things/Pawn/Animal/Horse/Horse6</texPath><drawSize>2.5</drawSize></bodyGraphicData></li>
+      <li><bodyGraphicData><texPath>Things/Pawn/Animal/Horse/Horse</texPath><drawSize>2.5</drawSize></bodyGraphicData></li>
     </lifeStages>
   </PawnKindDef>
   <MutantDef ParentName="RRBoundMutant">

@@ -212,7 +212,7 @@ public static partial class ClassCatalog
         MartialFeature(Paladin, 1, "Weapon Mastery", "Choose Slow, Topple, Push or Vex in the Martial tray. Any weapon can trigger your chosen effect once every 6 seconds. All classes share this mastery.");
         TypedSub(Paladin, "", 2, "Paladin's Smite", "Arm Smite for 30 seconds. Your next damaging melee weapon hit on a foe spends one rank 1 slot to deal 18 extra radiant damage.");
         MartialFeature(Paladin, 3, "Channel Divinity", "Spend a use to invoke your oath. Two uses, rising to three at level 11. Each returns after 6 colony hours.");
-        TypedSub(Paladin, "", 5, "Faithful Steed", "Call a spirit mount for 24 colony hours. Gain 35% movement speed and 50% carrying capacity. The mount travels as an effect on its rider.");
+        TypedSub(Paladin, "", 5, "Faithful Steed", "Once per colony day, call a spirit mount for free. With Giddy-Up, summon your Find Steed companion until dismissed or lost. Otherwise gain 35% movement speed and 50% carrying capacity for 24 hours.");
         TypedSub(Paladin, "", 6, "Aura of Protection", "While awake and ready, you and allies within 6 cells gain your Charisma modifier on saves (at least +1) and take 10% less attack damage. Only the strongest copy applies.");
         MartialFeature(Paladin, 9, "Abjure Foes", "Spend Channel Divinity to frighten visible foes within 8 cells for 5 seconds. Affect up to your Charisma modifier, minimum one. Wisdom negates.");
         TypedSub(Paladin, "", 10, "Aura of Courage", "You and allies in your aura resist fear automatically and gain 15% pain shock tolerance.");

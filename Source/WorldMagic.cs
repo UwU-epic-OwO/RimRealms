@@ -98,8 +98,14 @@ public sealed class CaravanMagic : WorldObjectComp
         due=GenTicks.TicksGame+p.GetComp<OriginComp>().JourneyTime;
         return true;
     }
+    internal void RefreshSteeds(){
+        var members=Party.PawnsListForReading;
+        for(int i=members.Count-1;i>=0;i--)
+            if(members[i] is SummonedPawn steed && steed.SteedLost)steed.Dissolve();
+    }
     public override void CompTick(){
         base.CompTick();
+        if(GenTicks.TicksGame%250==0)RefreshSteeds();
         if(!Party.IsPlayerControlled)return;
         if(GenTicks.TicksGame%250==0)
             foreach(var p in Party.PawnsListForReading)p.GetComp<OriginComp>()?.CheckRest();

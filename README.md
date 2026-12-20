@@ -403,11 +403,17 @@ Auto breath follows the dragon’s current enemy. Breath only affects visible ho
 
 [Giddy-Up 2 Continued](https://steamcommunity.com/sharedfiles/filedetails/?id=3674332861) is optional. Tame an adult skywyrm, teach it Attack, then use Giddy-Up’s mount order. All four elemental variants qualify under the default settings. The rider’s equipment, the mount’s condition and Giddy-Up settings still matter.
 
-Select the rider to aim a breath or toggle **Auto breath**. The rider and dragon share one cooldown and one toggle. Automatic breath checks the rider’s target first. Breath ignores allies. Dismount before using **Soar** or the rider’s own winged flight.
+Select the rider to aim a breath or toggle **Auto breath**. The rider and dragon share one cooldown and one toggle. Automatic breath checks the rider’s target first. Breath ignores allies. Draft the rider and choose **Soar** to fly together up to 15 cells. The dragon needs Guard training, two functional wings and a clear outdoor route. Choose an empty landing spot outside Giddy-Up’s forbidden riding areas. If the destination becomes unsafe or the pair is interrupted, they stop on safe ground along the route. The rider’s own wing powers still require dismounting.
 
 The Creature tab shows each skywyrm wing, the jaw and the breath sac. A wing below half health grounds the dragon. An injured jaw or breath sac below half health prevents breath. Healing above the threshold restores that ability. A grounded dragon can still carry a rider if Giddy-Up allows it.
 
 Alpha Animals’ Forsaken behemoth is eligible under default mount settings. Its breath remains under Alpha Animals’ control. The decay drake and faerie dragon are excluded by Giddy-Up’s default settings. Menagerie’s faerie dragon gives euphoric haze to its master, even after losing a wing.
+
+### Spirit horses and caravans
+
+- **Faithful Steed** becomes a free summon at Paladin 5 with Giddy-Up enabled. It calls the same horse as Find Steed once per colony day, without spending a spell slot. You can keep one spirit horse until dismissed or lost. There is no extra rider speed or carrying bonus. Without Giddy-Up the paladin keeps the 24-hour movement and hauling effect.
+- **Find Steed** summons a spirit horse with 210 kg of carrying capacity. **Phantom Steed** summons a faster, more fragile horse with 125 kg of capacity for 24 colony hours. Both arrive tame. Select a rider and right-click the horse to mount with Giddy-Up. Dismount before drafting the horse separately.
+- Skywyrms and both horses contribute to vanilla caravan riding speed. Include the rider and mount in the same caravan to restore the pairing on arrival. Splitting them between caravans clears the old pairing when entering a map. If a phantom expires en route, its cargo transfers to the remaining caravan and can leave it overloaded.
 
 ### Summoned skywyrms
 

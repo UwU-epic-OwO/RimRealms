@@ -126,11 +126,21 @@ public sealed class SkywyrmComp : ThingComp
         }
     }
     static string Wait(int due)=>due<=GenTicks.TicksGame?null:"Ready in "+((due-GenTicks.TicksGame+59)/60)+"s";
-    internal string FlightBlock=>DragonRiding.Occupied(Wyrm)?"Dismount before taking flight":Stage<2?"Requires adulthood":!Wings?"Each wing needs at least half health":
+    internal bool Airworthy=>!Busy && !Wyrm.InMentalState && Wings && Wyrm.health.capacities.CapableOf(PawnCapacityDefOf.Moving);
+    string SaddleBlock(){
+        if(!DragonRiding.Occupied(Wyrm))return null;
+        var rider=DragonRiding.Rider(Wyrm);
+        if(rider==null || rider.Position!=Wyrm.Position)return "Wait until mounted";
+        if(!rider.Drafted)return "Draft your rider to fly";
+        if(!rider.IsColonistPlayerControlled || rider.Downed || !rider.Awake() || rider.stances.stunner.Stunned ||
+            rider.stances.FullBodyBusy || rider.carryTracker?.CarriedThing!=null)return "Rider is busy";
+        return rider.jobs.curDriver is MountedFlight?"Already soaring":null;
+    }
+    internal string FlightBlock=>SaddleBlock()??(Stage<2?"Requires adulthood":!Wings?"Each wing needs at least half health":
         !Tame || !Trained(TrainableDefOf.Obedience)?"Requires Guard training":
         Busy || Wyrm.InMentalState || Wyrm.stances.FullBodyBusy || !Wyrm.health.capacities.CapableOf(PawnCapacityDefOf.Moving)?
-        "Cannot fly now":Wyrm.Position.Roofed(Wyrm.Map)?"Move outdoors":Wait(flightDue);
-    internal string BreathBlock=>Stage==0?"Too young":!BreathOrgans?"Jaw and breath sac need at least half health":
+        "Cannot fly now":Wyrm.Position.Roofed(Wyrm.Map)?"Move outdoors":Wait(flightDue));
+    internal string BreathBlock=>DragonRiding.Rider(Wyrm)?.jobs.curDriver is MountedFlight?"Wait until landing":Stage==0?"Too young":!BreathOrgans?"Jaw and breath sac need at least half health":
         Tame && !Trained(TrainableDefOf.Release)?"Requires Attack training":
         Busy || Tame && Wyrm.InMentalState?"Cannot use breath now":Wait(breathDue);
     public override void PostExposeData(){
@@ -150,8 +160,19 @@ public sealed class SkywyrmComp : ThingComp
         yield return (BreathName,BreathBlock??(Effect+" · "+Range+"-cell "+Shape+" · "+(Tame && manualOnly?"Manual":"Combat")));
         yield return ("Maturity",Stage switch{0=>"Breath at age 1 · Flight at age 3",1=>"Full breath and flight at age 3",_=>"Adult"});
     }
-    internal bool Fly(IntVec3 c){
-        if(FlightBlock!=null || !DragonBody.Landing(Wyrm,c) || c.IsForbidden(Wyrm))return false;
+    bool CanLand(IntVec3 c,Pawn requested){
+        var rider=DragonRiding.Rider(Wyrm);
+        if(requested!=null && requested!=rider)return false;
+        return DragonBody.Landing(Wyrm,c) && !c.IsForbidden(Wyrm) &&
+            (rider==null || !c.IsForbidden(rider) && DragonRiding.AllowsLanding(Wyrm.Map,c));
+    }
+    internal bool Fly(IntVec3 c,Pawn requested=null){
+        if(FlightBlock!=null || !CanLand(c,requested))return false;
+        if(DragonRiding.Rider(Wyrm) is Pawn rider){
+            if(!MountedFlight.Order(rider,Wyrm,c))return false;
+            flightDue=GenTicks.TicksGame+360;
+            return true;
+        }
         flightDue=GenTicks.TicksGame+360;
         DragonBody.Launch(Wyrm,c);
         return true;
@@ -188,17 +209,20 @@ public sealed class SkywyrmComp : ThingComp
     }
     public override IEnumerable<Gizmo> CompGetGizmosExtra(){
         if(!Tame || !Wyrm.Spawned || Wyrm.GetComp<OriginComp>()?.HasForm==true)yield break;
+        yield return FlightCommand(null);
+        foreach(var command in BreathCommands())yield return command;
+    }
+    internal Command_Action FlightCommand(Pawn rider){
         var flight=new Command_Action{
-            defaultLabel="Soar",defaultDesc="Direct an adult skywyrm with Guard training to fly up to 15 cells outdoors. Each wing needs at least half health. Dismount before takeoff. Recharges in 6 seconds.",
+            defaultLabel="Soar",defaultDesc="Direct an adult skywyrm with Guard training to fly up to 15 cells outdoors. Each wing needs at least half health. Draft a mounted rider to fly together. Recharges in 6 seconds.",
             icon=DivineArt.Icon(67),groupable=false,
             action=()=>Find.Targeter.BeginTargeting(new TargetingParameters{
                 canTargetLocations=true,canTargetPawns=false,canTargetBuildings=false,
-                validator=t=>Wyrm.Spawned && t.Map==Wyrm.Map && DragonBody.Landing(Wyrm,t.Cell) && !t.Cell.IsForbidden(Wyrm)
-            },t=>Fly(t.Cell),t=>{if(Wyrm.Spawned)GenDraw.DrawRadiusRing(Wyrm.Position,15);})
+                validator=t=>Wyrm.Spawned && t.Map==Wyrm.Map && CanLand(t.Cell,rider)
+            },t=>Fly(t.Cell,rider),t=>{if(Wyrm.Spawned)GenDraw.DrawRadiusRing(Wyrm.Position,15);})
         };
         if(FlightBlock is string f)flight.Disable(f);
-        yield return flight;
-        foreach(var command in BreathCommands())yield return command;
+        return flight;
     }
     internal IEnumerable<Gizmo> BreathCommands(Pawn rider=null){
         bool Linked()=>rider==null || DragonRiding.Rider(Wyrm)==rider;

@@ -17,8 +17,8 @@ public sealed partial class SummonedPawn
 public sealed partial class OriginComp
 {
     internal static (string id,string name,int rank,int icon,string school,string detail)[] CallPages=>new (string,string,int,int,string,string)[]{
-        ("findSteed","Find Steed",2,670,"Conjuration","A spirit horse answers your call. It hauls up to 210 kg and fights beside you when drafted. It remains on this map. You may have one such steed."),
-        ("phantomSteed","Phantom Steed",3,671,"Illusion","A phantom horse gallops at 13 cells per second before modifiers. It carries up to 125 kg, but is less durable than a spirit steed. You may conjure one phantom."),
+        ("findSteed","Find Steed",2,670,"Conjuration","A spirit horse answers your call. It hauls up to 210 kg and fights beside you when drafted. It can carry a rider in caravans or with Giddy-Up. You may have one such steed."),
+        ("phantomSteed","Phantom Steed",3,671,"Illusion","A phantom horse gallops at 13 cells per second before modifiers. It carries up to 125 kg, but is less durable than a spirit steed. It can carry a rider in caravans or with Giddy-Up. You may conjure one phantom."),
         ("giantInsect","Giant Insect",4,672,"Conjuration","Call an armored megaspider with a powerful cutting claw. Draft it to fight or let it haul. Only one giant insect can serve you."),
         ("animateObjects","Animate Objects",5,673,"Transmutation","Select a loose stack of at least 5 steel. Five units become a guardian that intercepts attacks and hauls cargo. It shares your construct limit."),
         ("planarAlly","Planar Ally",6,674,"Conjuration","Offer 500 silver to call a winged celestial lion. Choose three days of healing light or one day with a champion who intercepts blows aimed at adjacent allies. Both use your celestial limit."),
