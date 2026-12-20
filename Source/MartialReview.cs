@@ -93,6 +93,11 @@ public sealed partial class OriginComp
     };
     void CunningHit(Pawn victim,ref int extra){
         int rank=Build.Rank(C.Rogue);
+        if(rank>=5 && HostileAdventurer){
+            if(victim.RaceProps.IsFlesh)extra+=CunningEffect(victim,"Poison");
+            if(rank>=11 && Caster.pather.Moving)extra+=CunningEffect(victim,"Withdraw");
+            return;
+        }
         if(rank<5 || cunningFirst=="Off")return;
         extra+=CunningEffect(victim,cunningFirst);
         if(rank>=11 && cunningSecond!=cunningFirst)extra+=CunningEffect(victim,cunningSecond);

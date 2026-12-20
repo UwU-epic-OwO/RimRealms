@@ -223,7 +223,7 @@ public sealed partial class OriginComp
         if (p != Caster && (!Caster.Position.InHorDistOf(p.Position,c is C.Bard or C.Warlock ? 12 : c == C.Cleric ? 5 : 1.5f)
             || !GenSight.LineOfSight(Caster.Position,p.Position,Caster.Map,true))) return false;
         if (c == C.Bard) return p.RaceProps.Humanlike && p != Caster && p.GetComp<OriginComp>() is OriginComp ally &&
-            ally.Active && ally.CanAdvance && ally.inspiredUntil <= PowerTick;
+            ally.Active && (ally.CanAdvance || HostileAdventurer && ally.HostileAdventurer) && ally.inspiredUntil <= PowerTick;
         return antidote ? Remedies("antidote",p).Length>0 : WorstWound(p) != null;
     }
 

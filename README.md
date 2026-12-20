@@ -6,12 +6,22 @@ Free, unofficial development project. Original contributions are licensed under 
 
 ## Hostile adventurers
 
-Core gives some adult, combat-capable raiders a class. Under **World rules**, choose **Off**, **1 in 10**, **1 in 5** (default) or **Half**. This is a target across raids. Small attacks below 400 adjusted points, quest raids and age-restricted groups are exempt. Larger raids set aside some points for class levels before RimWorld picks the group.
+Under **World rules → World & creatures**, choose the share of eligible raiders who gain classes. The default is **1 in 5**. You can also choose Off, 1 in 10 or Half. Small attacks below 400 adjusted points, quest raids and age-restricted groups are exempt. The standard raid letter identifies the strongest specialist and lists the other classes.
 
-- Fighters use Second Wind and Action Surge. Barbarians rage at close range.
-- Wizards cast Fire Bolt when the line of fire is clear. Clerics cast Healing Word on wounded allies and avoid doubling up on a patient.
-- Specialists start at levels 1–6. They keep their equipment and faction. Select a raider to inspect their class on the attribute sheet.
-- Recruit a specialist to keep the build or open **Class features** to rebuild once before taking another level. Undraft them and let combat subside. Review each level in order and confirm at the end. Canceling leaves the original build intact. The rebuild preserves level, banked XP and base attributes.
+The leader can match the highest level among classed adult colonists present on the map. The other adventurers can reach the rounded average of the top three, or all classed adults if fewer are present. For example, levels 16, 9 and 5 allow a level 16 leader and companions up to level 10. Unclassed colonies face level 1 specialists. RimWorld’s raid budget can reduce either levels or numbers. An elite group may bring fewer ordinary troops.
+
+The party draws from four roles, rotating through classes and matching equipment and skills. Raiders keep their original faction, weapons and orders.
+
+| Role | Classes | Examples |
+| --- | --- | --- |
+| Front line | Barbarian, Monk, Paladin | Rage, Stunning Strike, healing by touch, protective auras |
+| Support | Bard, Cleric, Druid | Inspiration, group healing, Holy Aura, battlefield control |
+| Spellcasters | Sorcerer, Warlock, Wizard | Draconic defenses, weakening rays, Ice Storm |
+| Skirmishers | Fighter, Ranger, Rogue | Action Surge, Hunter’s Mark, Cunning Action |
+
+Enemy casters draw from a limited set of combat spells. They spend real slots and wait six seconds between successful casts. Shatter and Ice Storm require at least two visible targets. If a friendly pawn, prisoner or bystander moves into the blast during casting, the caster cancels without spending a slot. Hostile priests supply their own reusable holy symbol for Bless and Holy Aura. They cannot spend colony silver, cast Power Word Kill or permanently take control of colonists.
+
+Recruit a specialist to keep the build or open **Class features** to rebuild once before taking another level. Undraft them and let combat subside. Review each level in order and confirm at the end. Canceling leaves the original build intact. The rebuild preserves level, banked XP and base attributes.
 
 The **Bestiary** add-on controls RimRealms wild dragon encounters. Other mods still control their own creatures and events.
 

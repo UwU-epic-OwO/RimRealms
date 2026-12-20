@@ -41,6 +41,10 @@ public sealed partial class OriginComp
     string MaterialProblem(string id)
     {
         int cost=SilverCost(id);
+        // A raiding priest carries a reusable holy symbol in their loadout.
+        // This never supplies consumables or survives as a free focus on recruitment.
+        if(HostileAdventurer && id is ("holyAura" or "bless") && ReusableFocus(id) &&
+            Array.IndexOf(RaidKit(Build.ClassAt(1)),id)>=0)return null;
         if(cost==0 || FindMaterials(cost,null))return null;
         string purpose=ReusableFocus(id) ? "a reusable focus worth" : "components worth";
         return $"Requires {purpose} {cost} silver in reachable colony storage. 1 gold counts as 10 silver. Forbidden and reserved stacks are excluded.";

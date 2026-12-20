@@ -30,6 +30,7 @@ public sealed class SpellState : IExposable
     internal IntVec3 passengerLanding=IntVec3.Invalid;
     internal Corpse body;
     internal int remedy=-1;
+    internal int nextRaidCast;
     internal bool automatic, hostile, charisma, weaving, adventurerCast;
 
     public void ExposeData()
@@ -75,6 +76,7 @@ public sealed class SpellState : IExposable
         Scribe_Values.Look(ref remedy,"rdRemedy",-1);
         Scribe_Values.Look(ref weaving,"weaving");
         Scribe_Values.Look(ref automatic,"automatic");
+        Scribe_Values.Look(ref nextRaidCast,"rrNextRaidCast");
         Scribe_Values.Look(ref adventurerCast,"rrAdventurerCast");
         Scribe_Values.Look(ref hostile,"hostile");
         Scribe_Values.Look(ref charisma,"charisma");

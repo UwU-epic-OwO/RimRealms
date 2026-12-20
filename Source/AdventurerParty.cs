@@ -1,0 +1,121 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using RimWorld;
+using Verse;
+using C=RimDND.PathClass;
+
+namespace RimDND;
+
+// The colony sets the ceiling. Threat points pay for the actual ranks.
+internal readonly struct RaidLevels
+{
+    internal readonly int leader, party;
+    internal RaidLevels(IEnumerable<int> levels){
+        var highest=levels.Where(n=>n>0).OrderByDescending(n=>n).Take(3).ToArray();
+        leader=highest.Length==0?1:highest[0];
+        party=highest.Length==0?1:(int)Math.Round(highest.Average(),MidpointRounding.AwayFromZero);
+    }
+
+    internal static RaidLevels For(Map map)=>new(map.mapPawns.FreeColonistsSpawned
+        .Where(p=>p.DevelopmentalStage==DevelopmentalStage.Adult && p is not SummonedPawn)
+        .Select(p=>p.GetComp<OriginComp>()).Where(c=>c?.Active==true).Select(c=>c.Build.Level));
+
+    internal static int Divisor(int frequency)=>frequency switch{1=>10,2=>5,_=>2};
+    internal static float Cost(float power,int rank)=>Math.Max(10*rank,Experience.RaidCost(power,rank)-power);
+    internal float Reserve(float points,int frequency){
+        if(frequency<=0 || points<400)return 0;
+        // Estimate the mix before pawn kinds are known. Leave at least 350 points
+        // and a majority of every raid for the vanilla group generator.
+        const float typical=85;
+        float extra=Cost(typical,party)/Divisor(frequency);
+        float budget=points*extra/(typical+extra)+Cost(typical,leader)-Cost(typical,party);
+        float limit=frequency switch{1=>.30f,2=>.40f,_=>.48f};
+        return Math.Min(points-350,Math.Min(limit*points,budget));
+    }
+}
+
+internal static class AdventurerParty
+{
+    // Each cycle offers one of each role before repeating. Use every suitable
+    // class in the role before drawing a duplicate. Equipment stays untouched.
+    static readonly C[][] roles={
+        new[]{C.Barbarian,C.Paladin,C.Monk},
+        new[]{C.Bard,C.Cleric,C.Druid},
+        new[]{C.Sorcerer,C.Warlock,C.Wizard},
+        new[]{C.Ranger,C.Rogue,C.Fighter}
+    };
+    internal static int Role(C path)=>Array.FindIndex(roles,r=>Array.IndexOf(r,path)>=0);
+
+    internal readonly struct Candidate
+    {
+        internal readonly Pawn pawn;
+        internal readonly float power;
+        readonly bool ranged,canCast;
+        internal Candidate(Pawn p){
+            pawn=p;
+            power=p.kindDef.combatPower;
+            ranged=p.equipment?.Primary?.def.IsRangedWeapon==true;
+            canCast=p.health.capacities.GetLevel(PawnCapacityDefOf.Talking)>=.25f &&
+                p.health.capacities.GetLevel(PawnCapacityDefOf.Manipulation)>=.25f;
+        }
+
+        internal int Fit(C path,int role){
+            if(role==0 && ranged || (role==1 || role==2) && !canCast)return -1;
+            var skill=path switch{
+                C.Bard=>SkillDefOf.Social,C.Druid=>SkillDefOf.Animals,C.Cleric=>SkillDefOf.Medicine,
+                C.Wizard or C.Sorcerer or C.Warlock=>SkillDefOf.Intellectual,
+                _=>ranged?SkillDefOf.Shooting:SkillDefOf.Melee
+            };
+            return (pawn.skills?.GetSkill(skill)?.Level??0)+(role!=0 && ranged?25:0);
+        }
+    }
+
+    internal static List<(Pawn pawn,C path,int rank)> Plan(List<Pawn> pool,int wanted,RaidLevels levels,float budget){
+        var result=new List<(Pawn,C,int)>();
+        var available=pool.Select(p=>new Candidate(p)).ToList();
+        var decks=roles.Select(r=>r.ToList()).ToArray();
+        foreach(var deck in decks)deck.Shuffle();
+        var order=new List<int>{0,1,2,3};
+        order.Shuffle();
+        // A group of three should bring support even when the draw put it last.
+        if(order[3]==1)(order[2],order[3])=(order[3],order[2]);
+        int turn=0;
+        while(wanted>0 && available.Count>0 && budget>=10){
+            bool captain=result.Count==0;
+            int cap=captain?levels.leader:levels.party;
+            float share=budget/Math.Min(available.Count,wanted);
+            float allowance=captain && wanted>1?Math.Max(share,budget*.40f):share;
+            int selected=-1,role=0;
+            C path=default;
+            for(int attempt=0;attempt<order.Count && selected<0;attempt++){
+                role=order[turn++%order.Count];
+                path=decks[role][0];
+                int best=-1;
+                for(int i=0;i<available.Count;i++){
+                    var c=available[i];
+                    if(RaidLevels.Cost(c.power,1)>allowance)continue;
+                    int score=c.Fit(path,role);
+                    if(score<=best)continue;
+                    best=score;
+                    selected=i;
+                }
+            }
+            if(selected<0){
+                // A costly faction may only be able to field a smaller party.
+                wanted--;
+                continue;
+            }
+            var pick=available[selected];
+            int rank=cap;
+            while(rank>1 && RaidLevels.Cost(pick.power,rank)>allowance)rank--;
+            budget-=RaidLevels.Cost(pick.power,rank);
+            result.Add((pick.pawn,path,rank));
+            available.RemoveAt(selected);
+            decks[role].RemoveAt(0);
+            decks[role].Add(path);
+            wanted--;
+        }
+        return result;
+    }
+}

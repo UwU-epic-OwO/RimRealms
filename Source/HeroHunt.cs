@@ -113,8 +113,13 @@ public sealed partial class OriginComp
         if(rank<5 || stunningReady>PowerTick || victim.stances?.stunner==null || victim.stances.stunner.Stunned ||
             Caster.stances.stunner.Stunned || Caster.WorkTagIsDisabled(WorkTags.Violent) ||
             victim.GetComp<OriginComp>() is not OriginComp target)return;
-        if(stunningUntil<=PowerTick && !Auto("stunningStrike",amount>=18?1:amount>=10?2:3,Charges("focus",rank)==1))return;
+        bool raider=HostileAdventurer;
+        if(raider){
+            // Allow a recovery window even against a group of monks.
+            if(!AdventurerFoe(victim) || amount<8 || target.raidStunSafeUntil>PowerTick)return;
+        }else if(stunningUntil<=PowerTick && !Auto("stunningStrike",amount>=18?1:amount>=10?2:3,Charges("focus",rank)==1))return;
         if(!SpendCharge("focus",rank))return;
+        if(raider)target.raidStunSafeUntil=PowerTick+360;
         stunningUntil=0;
         stunningReady=PowerTick+360;
         if(!target.RollSave(Caster.thingIDNumber,Caster.LabelShort,Ability.CON,8+Proficiency+SaveMod(Ability.WIS),"Stunning Strike"))

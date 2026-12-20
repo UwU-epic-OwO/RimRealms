@@ -12,7 +12,14 @@ public sealed partial class OriginComp
         (lastRageContact<0 || PowerTick-lastRageContact>=3600) &&
         (Caster.LastAttackTargetTick<=0 || PowerTick-Caster.LastAttackTargetTick>=3600);
 
-    internal int ChoiceScore(Progression draft,int i)=>(Read()?.Scores[i]??10)-Build.Spent(i)+draft.Spent(i);
+    internal int ChoiceScore(Progression draft,int i){
+        var data=Read();
+        // Rebuild from the underlying roll. An old capstone may be clipped at 25,
+        // so subtracting a fixed four from the displayed score is not reversible.
+        if(data==null || data==Block.Neutral)return 10+draft.Spent(i);
+        int score=data.Base[i]+Math.Min(3,data.Child[i]+data.Adult[i])+draft.Spent(i);
+        return draft.ChampionAbility(i)?score+Math.Clamp(25-score,0,4):score;
+    }
 
     internal bool ApplyChoices(Progression draft,string snapshot,bool retrain){
         if(!CanAdvance || HasForm || (retrain && !CanRetrain) || snapshot!=Build.Pack() ||

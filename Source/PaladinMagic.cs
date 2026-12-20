@@ -22,7 +22,7 @@ public sealed partial class OriginComp
     }
 
     bool HasAura(int rank,string oath=null){
-        if(!Caster.Spawned || Caster.Faction!=Faction.OfPlayer || !RimDndMod.Included(Caster))return false;
+        if(!Caster.Spawned || Caster.Faction==null || Caster.IsPrisoner || !RimDndMod.Included(Caster))return false;
         if(ProjectsTo(Caster,rank,oath))return true;
         var cache=Caster.Map.GetComponent<PaladinAuras>();
         if(cache!=null)foreach(var source in cache.Sources())
@@ -33,7 +33,7 @@ public sealed partial class OriginComp
     int PaladinSaveBonus{
         get{
             int best=0;
-            if(Caster.Spawned && Caster.Faction==Faction.OfPlayer && RimDndMod.Included(Caster)){
+            if(Caster.Spawned && Caster.Faction!=null && !Caster.IsPrisoner && RimDndMod.Included(Caster)){
                 if(ProjectsTo(Caster,6))best=Math.Max(1,SaveMod(Ability.CHA));
                 var cache=Caster.Map.GetComponent<PaladinAuras>();
                 if(cache!=null)foreach(var source in cache.Sources())

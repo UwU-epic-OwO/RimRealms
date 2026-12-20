@@ -157,8 +157,8 @@ public sealed partial class OriginComp
                 GenDraw.DrawRadiusRing(t.Cell,FieldRadius(id),Color.yellow,c=>FieldReaches(t.Cell,c,Caster.Map));
         });
     }
-    bool BeginGround(string id,int rank,IntVec3 cell,Pawn passenger=null,Pawn[] party=null){
-        if(!GroundSpell(id) || CastProblem(id,rank)!=null || !GroundTarget(id,cell))return false;
+    bool BeginGround(string id,int rank,IntVec3 cell,Pawn passenger=null,Pawn[] party=null,bool adventurer=false){
+        if(!GroundSpell(id) || CastProblem(id,rank,automatic:adventurer)!=null || !GroundTarget(id,cell))return false;
         var landing=IntVec3.Invalid;
         if(passenger!=null){
             if(!CanCarryPassenger(id) || !DoorPassenger(passenger))return false;
@@ -173,7 +173,9 @@ public sealed partial class OriginComp
         PlanMeta(id,rank);
         int ticks=Warmup(id,rank);
         s.release=PowerTick+ticks;
-        Caster.stances.SetStance(new SpellWarmup(ticks,Caster){focusTarg=cell});
+        s.adventurerCast=adventurer;
+        s.weaving=adventurer && WeaponRecovery;
+        if(!s.weaving)Caster.stances.SetStance(new SpellWarmup(ticks,Caster){focusTarg=cell});
         Cue(BattleCue.Focus);
         return true;
     }

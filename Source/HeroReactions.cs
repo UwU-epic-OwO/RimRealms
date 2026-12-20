@@ -17,7 +17,7 @@ public sealed class PaladinAuras : MapComponent
         {
             refreshAt = GenTicks.TicksGame + 250;
             sources.Clear();
-            foreach (var pawn in map.mapPawns.FreeColonistsSpawned)
+            foreach (var pawn in map.mapPawns.AllPawnsSpawned)
                 if (pawn.GetComp<OriginComp>() is OriginComp comp && comp.Active && comp.Build.Rank(C.Paladin) >= 6)
                     sources.Add(comp);
         }

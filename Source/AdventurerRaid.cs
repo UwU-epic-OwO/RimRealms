@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using HarmonyLib;
 using RimWorld;
 using Verse;
-using C=RimDND.PathClass;
+
 
 namespace RimDND;
 
@@ -17,6 +17,7 @@ static class AdventurerRaid
     {
         internal IncidentParms raid;
         internal float reserve;
+        internal RaidLevels levels;
         internal int frequency;
     }
     [ThreadStatic] static Scope current;
@@ -28,6 +29,7 @@ static class AdventurerRaid
             prefix:Hook(nameof(Begin)),postfix:Hook(nameof(Finish)),finalizer:Hook(nameof(Restore)));
         h.Patch(AccessTools.Method(typeof(IncidentParmsUtility),"GetDefaultPawnGroupMakerParms"),
             postfix:Hook(nameof(Reserve)));
+        h.Patch(AccessTools.Method(typeof(IncidentWorker_RaidEnemy),"GetLetterText"),postfix:Hook(nameof(Roster)));
     }
 
     static void Begin(IncidentWorker_Raid __instance,IncidentParms __0,bool __2,out Scope __state){
@@ -45,8 +47,9 @@ static class AdventurerRaid
             __result.groupKind!=PawnGroupKindDefOf.Combat || __result.forceOneDowned ||
             __result.points<400 || __1.raidAgeRestriction!=null ||
             __result.faction?.def.humanlikeFaction!=true || !__result.faction.HostileTo(Faction.OfPlayer))return;
-        float fraction=current.frequency switch{1=>.07f,2=>.12f,_=>.24f};
-        current.reserve=Math.Min(__result.points-350,__result.points*fraction);
+        if(__1.target is not Map map)return;
+        current.levels=RaidLevels.For(map);
+        current.reserve=current.levels.Reserve(__result.points,current.frequency);
         __result.points-=current.reserve;
     }
 
@@ -61,28 +64,22 @@ static class AdventurerRaid
         try{
             var pool=__1.Where(Eligible).ToList();
             pool.Shuffle();
-            int divisor=current.frequency switch{1=>10,2=>5,_=>2};
-            int wanted=GenMath.RoundRandom(pool.Count/(float)divisor);
-            int cap=Math.Clamp((int)(current.raid.points/400),1,6);
-            float left=current.reserve;
-            for(int i=0;i<pool.Count && wanted>0;i++){
-                var p=pool[i];
-                float power=p.kindDef.combatPower;
-                int rank=cap;
-                float cost=0;
-                while(rank>0){
-                    cost=Math.Max(10*rank,Experience.RaidCost(power,rank)-power);
-                    if(cost<=left/Math.Min(wanted,pool.Count-i))break;
-                    rank--;
-                }
-                if(rank==0)continue;
-                C path=Rand.Range(0,4) switch{
-                    0=>C.Wizard,1=>C.Cleric,2 when p.equipment?.Primary?.def.IsRangedWeapon!=true=>C.Barbarian,_=>C.Fighter
-                };
-                if(!p.GetComp<OriginComp>().MakeAdventurer(path,rank))continue;
-                left-=cost;
-                wanted--;
-            }
+            int wanted=GenMath.RoundRandom(pool.Count/(float)RaidLevels.Divisor(current.frequency));
+            foreach(var member in AdventurerParty.Plan(pool,wanted,current.levels,current.reserve))
+                member.pawn.GetComp<OriginComp>().MakeAdventurer(member.path,member.rank);
         }finally{Rand.PopState();}
+    }
+
+    // Append to the vanilla warning rather than interrupting play with another letter.
+    static void Roster(List<Pawn> __1,ref string __result){
+        if(__1==null)return;
+        var team=__1.Select(p=>p?.GetComp<OriginComp>()).Where(c=>c?.HostileAdventurer==true)
+            .OrderByDescending(c=>c.Build.Level).ToArray();
+        if(team.Length==0)return;
+        var lead=team[0];
+        var others=team.Skip(1).GroupBy(c=>c.Build.ClassAt(1))
+            .Select(g=>g.Count()==1?g.Key.ToString():$"{g.Key} ×{g.Count()}");
+        __result+=$"\n\nAdventurers ({team.Length})   ·   {((Pawn)lead.parent).LabelShortCap}, {lead.ClassLabel}";
+        if(team.Length>1)__result+="\n"+string.Join("   ·   ",others);
     }
 }

@@ -149,7 +149,8 @@ public sealed partial class OriginComp
         if(!melee || build.Rank(C.Paladin)<2 || SmiteProblem()!=null)return;
         if(smiteEnd<=PowerTick){
             int slots=SlotsLeft(1);
-            if(target.Downed || !Auto("paladinSmite",Math.Max(1,4-slots),slots==1))return;
+            if(target.Downed || !(HostileAdventurer && AdventurerFoe(target)) &&
+                !Auto("paladinSmite",Math.Max(1,4-slots),slots==1))return;
         }
         smiteEnd=0;
         PaySlot(1);

@@ -155,6 +155,9 @@ public sealed partial class GameProbe : GameComponent
                     var handler=Find.CurrentMap.mapPawns.FreeColonistsSpawned.First(p=>p.Awake() && !p.WorkTagIsDisabled(WorkTags.Violent));
                     var test=handler.GetComp<OriginComp>();
                     if(!reload){
+                        test.AdventurerBuildChecks(Check,Report);
+                        test.AdventurerSpellChecks(Check,Report);
+                        test.AdventurerTacticsChecks(Check,Report);
                         test.TypeFinishChecks(Check,Report);
                         test.CreatureFinishChecks(Check,Report);
                         test.HostileActionChecks(Check,Report);

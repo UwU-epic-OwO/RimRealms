@@ -100,7 +100,9 @@ public sealed partial class OriginComp
         // The weapon recovered first. Hold only the remaining spell warmup.
         spells.weaving = false;
         if (spells.release > PowerTick)
-            Caster.stances.SetStance(new SpellWarmup(spells.release-PowerTick,spells.target));
+            Caster.stances.SetStance(spells.adventurerCast && GroundSpell(spells.cast)
+                ?new SpellWarmup(spells.release-PowerTick,Caster){focusTarg=spells.destination}
+                :new SpellWarmup(spells.release-PowerTick,spells.target));
         return true;
     }
 

@@ -189,7 +189,7 @@ internal sealed class RulesPanel
                     Note("One in five eligible new Baseliners from supported factions can have a RimRealms ancestry. Existing pawns and other mods’ xenotypes stay as they are.");
                 }
                 o.raiderFrequency=Select("Adventurers among eligible raiders",o.raiderFrequency,"Off","1 in 10","1 in 5","Half");
-                Note("Small raids are exempt. This affects only newly generated raiders.");
+                Note("Small raids are exempt. Adventurers scale with the strongest classed adults on the map, within the raid budget.");
                 if(ModsConfig.IsActive("rimrealms.bestiary")){
                     Toggle("Allow rare visits from wild skywyrms",ref o.wildDragons);
                     Note("Visitors can be tamed and trained. Turning this off only stops future visits.");

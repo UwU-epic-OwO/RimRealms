@@ -106,7 +106,8 @@ public sealed partial class OriginComp
     bool TryIndomitable(int margin){
         if(!Ready || Fighter<9 || reactionUntil>PowerTick)return false;
         int left=Charges("indomitable",RetryCapacity);
-        if(indomitableUntil<=PowerTick && !Auto("indomitable",margin<=3?1:margin<=6?2:3,left==1))return false;
+        if(indomitableUntil<=PowerTick && !(HostileAdventurer && margin<=6) &&
+            !Auto("indomitable",margin<=3?1:margin<=6?2:3,left==1))return false;
         if(!SpendCharge("indomitable",RetryCapacity))return false;
         indomitableUntil=0;
         reactionUntil=PowerTick+360;

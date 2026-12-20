@@ -33,12 +33,19 @@ public sealed partial class OriginComp
                 rules.raiderFrequency=0;
                 check(OrdinaryRaid(1250),"Off leaves a large pirate raid ordinary");
             }finally{rules.raiderFrequency=saved;}
+            check(new RaidLevels(Array.Empty<int>()).leader==1 &&
+                new RaidLevels(new[]{20,10,6,2,0}).party==12,"Unclassed baseline and strongest three");
+            var oldBuild=build;
+            build=AdventurerDraft(C.Fighter,16,true,null);
+            var limits=RaidLevels.For(map);
+            check(limits.leader==16,"Colony veteran sets the leader ceiling");
             var previous=map.mapPawns.AllPawnsSpawned.Select(p=>p.thingIDNumber).ToArray();
             var parms=new IncidentParms{
-                target=map,faction=pirates,points=2400f,forced=true,
+                target=map,faction=pirates,points=8500f,forced=true,
                 raidStrategy=RaidStrategyDefOf.ImmediateAttack,raidArrivalMode=PawnsArrivalModeDefOf.EdgeWalkIn
             };
-            check(IncidentDefOf.RaidEnemy.Worker.TryExecute(parms),"2400-point pirate raid walks in");
+            check(IncidentDefOf.RaidEnemy.Worker.TryExecute(parms),"8500-point pirate raid walks in");
+            build=oldBuild;
             var arrivals=map.mapPawns.AllPawnsSpawned.Where(p=>!previous.Contains(p.thingIDNumber)).ToList();
             check(arrivals.Count>0 && arrivals.All(p=>p.Faction==pirates && p.RaceProps.Humanlike && p is not SummonedPawn),
                 "Ordinary pirate raid brings no monsters or summons");
@@ -48,14 +55,31 @@ public sealed partial class OriginComp
                 float power=p.kindDef.combatPower;
                 return Math.Max(10*rank,Experience.RaidCost(power,rank)-power);
             });
-            check(spent>0 && spent<=parms.points*.12f+.01f,"Class upgrades fit the standard raid reserve");
+            check(spent>0 && spent<=limits.Reserve(parms.points,saved)+.01f,"Class upgrades fit the standard raid reserve");
+            var crew=arrivals.Select(p=>p.GetComp<OriginComp>()).Where(p=>p?.HostileAdventurer==true).ToList();
+            log("Roster · "+string.Join(", ",crew.Select(c=>c.ClassLabel)));
+            check(Find.LetterStack.LettersListForReading.OfType<ChoiceLetter>().Any(l=>
+                l.Text.ToString().Contains($"Adventurers ({crew.Count})")),"Vanilla raid letter includes the party");
+            var novices=AdventurerParty.Plan(arrivals,5,new RaidLevels(new[]{0,0}),5000);
+            check(novices.Count==5 && novices.All(n=>n.rank==1),"Wealth cannot overlevel an unclassed colony");
+            var epic=AdventurerParty.Plan(arrivals,4,new RaidLevels(new[]{20,12,10,1}),5000);
+            check(epic.Count==4 && epic.First().rank==20 && epic.Skip(1).All(n=>n.rank==14) &&
+                epic.Select(n=>n.pawn).Distinct().Count()==4 && epic.Select(n=>n.path).Distinct().Count()==4,
+                "Same raiders scale with the colony and fill distinct roles");
+            check(AdventurerParty.Plan(arrivals,5,limits,9).Count==0,"Cannot overspend on a single elite");
+            check(crew.Max(c=>c.Build.Level)==16 && crew.Count(c=>c.Build.Level>limits.party)<=1,
+                "Veteran leader and allies respect local levels");
+            check(crew.Select(c=>AdventurerParty.Role(c.Build.ClassAt(1))).Distinct().Count()>=3 &&
+                crew.Any(c=>AdventurerParty.Role(c.Build.ClassAt(1))==1),"Large raid mixes roles and support");
+            check(crew.Where(c=>AdventurerParty.Role(c.Build.ClassAt(1))==0)
+                .All(c=>c.Caster.equipment?.Primary?.def.IsRangedWeapon!=true),"Frontline specialists suit their weapons");
             log($"Pirates · {specialists} specialists among {arrivals.Count} arrivals");
             check(specialists>0 && specialists<arrivals.Count,"Raid naturally mixes specialists with regular pirates");
         }
         var active=map.mapPawns.SpawnedPawnsInFaction(pirates).Select(p=>p.GetComp<OriginComp>())
             .Where(c=>c?.HostileAdventurer==true).OrderBy(c=>c.Caster.thingIDNumber).ToArray();
-        check(active.Length>0 && active.All(c=>c.Build.Level is >=1 and <=6 && !c.Build.HasPending &&
-            c.Build.Classes.Single() is C.Fighter or C.Barbarian or C.Wizard or C.Cleric),
+        check(active.Length>0 && active.All(c=>c.Build.Level is >=1 and <=20 && !c.Build.HasPending &&
+            c.Build.Classes.Count()==1 && c.Build.UnclaimedBoon==0),
             "Living specialists have complete, bounded class builds");
         var records=active.Select(c=>c.Caster.thingIDNumber+" "+c.Build.Pack()).ToArray();
         if(!reload){

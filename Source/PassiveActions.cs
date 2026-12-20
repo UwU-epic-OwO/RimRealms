@@ -9,7 +9,7 @@ public sealed partial class OriginComp
 {
     bool valorFollow=true,glamourFollow=true,eldritchRider=true,shareCure=true;
     bool reckless, sneakAttack=true, assassinate=true, frenzy=true, radiantStrikes=true;
-    bool RecklessActive=>reckless && Build.Rank(C.Barbarian)>=2;
+    bool RecklessActive=>(reckless || Raging && HostileAdventurer) && Build.Rank(C.Barbarian)>=2;
 
     void ExposePassives(){
         ExposeInstincts();

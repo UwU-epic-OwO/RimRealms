@@ -95,7 +95,8 @@ public sealed partial class OriginComp
         var s=spells;
         if(s?.cast==null)return false;
         string id=s.cast;
-        bool manual=!s.automatic;
+        bool raid=s.adventurerCast;
+        bool manual=!s.automatic && !raid;
         releasingMeta=(Meta)s.meta;
         if((releasingMeta&Meta.Twinned)!=0){
             if(TwinValid(id,s.target,s.twin))releasingTwin=s.twin;
@@ -107,6 +108,7 @@ public sealed partial class OriginComp
             if(Sorcerer>0 && releasingMeta!=0)GiftCast(id,s.rank,false,out reserved);
             if(price*CountMeta(releasingMeta)+reserved>SorceryLeft){CancelCast();return false;}
             if(!ResolveSpell())return false;
+            if(raid)s.nextRaidCast=PowerTick+360;
             if(releasingMeta!=0){
                 if(price>0)SpendCharge("sorcery",Sorcerer,price*CountMeta(releasingMeta));
                 if(manual && nextMeta!=null)nextMeta[id]=(int)(Requested(id,true)&~releasingMeta);
