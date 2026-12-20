@@ -25,7 +25,7 @@ public sealed partial class SummonedPawn
         }
     }
     internal void CheckPlumage(){
-        string current=Plumage;
+        string current=MissingSprite;
         if(lastPlumage==current)return;
         lastPlumage=current;
         Drawer?.renderer?.SetAllGraphicsDirty();
@@ -88,11 +88,11 @@ static class SeraphPlumage
         AccessTools.Method(typeof(PawnRenderNode_AnimalPart),nameof(PawnRenderNode_AnimalPart.GraphicFor)),
         postfix:new HarmonyMethod(typeof(SeraphPlumage),nameof(Resolve)));
     static void Resolve(PawnRenderNode_AnimalPart __instance,Pawn __0,ref Graphic __result){
-        if(__0 is not SummonedPawn lion || lion.def.defName!=SummonedPawn.Seraph ||
+        if(__0 is not SummonedPawn lion || !lion.NativeSpiritBody ||
             __instance is not PawnRenderNode_AnimalPart_Body || __result==null ||
             lion.GetComp<OriginComp>()?.HasForm==true)return;
-        string suffix=lion.Plumage;
-        if(suffix!="")__result=GraphicDatabase.Get<Graphic_Multi>("Things/RimRealms/Spirits/seraph"+suffix,
+        string suffix=lion.MissingSprite;
+        if(suffix!="")__result=GraphicDatabase.Get<Graphic_Multi>("Things/RimRealms/Spirits/"+suffix,
             __result.Shader,__result.drawSize,__result.color);
     }
 }

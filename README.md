@@ -147,8 +147,8 @@ Combine School, Rank, Class and Action to narrow the book. Each menu shows choic
 | --- | --- |
 | 1 | **Mage Hand** brings up to 5 kg from a visible stack within 12 cells. It leaves forbidden, reserved and burning items alone. **Find Familiar** consumes 10 silver in a slot-free ritual. One persistent spirit cat follows the Wizard and grants +10% Sight within five cells. It can coexist with **Unseen Servant**. **Grease** slows movement for 15 seconds. **Fog Cloud** creates a bank of ordinary blinding smoke that disperses naturally. |
 | 3 | **Misty Step** jumps up to 12 cells in sight. **Web** slows movement by 90%. **Cloud of Daggers** deals 14 cutting damage on arrival and every second. Right-click to spend a higher slot for 7 more damage per rank. Use **Move Daggers** every two seconds to shift the cloud up to 12 cells without extending the spell or adding extra hits. |
-| 5 | **Summon Fey** calls a draftable woodland spirit for 24 colony hours by default. It performs basic chores and tends crops and cuts plants with Plants 12. Each Wizard may maintain one. |
-| 7 | **Dimension Door** travels up to 36 cells through walls to explored ground. You can bring an adjacent ally, even if downed. Both landing cells must remain clear until the spell resolves. **Black Tentacles** slows and crushes targets. [**Summon Elemental**](Screenshots/EarthElemental.png) calls one draftable earth elemental for 24 colony hours by default. It mines, builds, handles chores and leaves its gear behind. Keep 400 silver or its equivalent in reachable storage as a reusable focus. |
+| 5 | **Summon Fey** calls a draftable briar fox for 24 colony hours by default. It hauls and uses its flowering antlers to tend crops and cut plants with Plants 12. Each Wizard may maintain one. |
+| 7 | **Dimension Door** travels up to 36 cells through walls to explored ground. You can bring an adjacent ally, even if downed. Both landing cells must remain clear until the spell resolves. **Black Tentacles** slows and crushes targets. **Summon Elemental** calls one draftable earth elemental for 24 colony hours by default. It mines designated rock and hauls cargo. Keep 400 silver or its equivalent in reachable storage as a reusable focus. |
 | 9 | [**Teleportation Circle**](Screenshots/CircleBook.png) links your colony to a permanent faction base. **Cloudkill** inflicts toxic buildup on flesh and drifts away from the caster until obstructed. Toxic resistance reduces exposure. **Steel Wind Strike** hits up to five visible enemies for 32 cutting damage each and moves you to the empty cell you chose beside a foe. |
 | 11 | [**Arcane Gate**](Screenshots/ArcaneGate.png) links your starting cell to a visible point up to 36 cells away for up to 60 seconds of concentration. Right-click an endpoint to walk through it with a carried item or rescued pawn. Use **Traverse Gate** in the spell tray to send yourself or an ally within 1.5 cells of either portal through for free. |
 | 13 | **Teleport** offers local and world travel. Locally, choose any explored landing on the map. Travel alone or bring up to eight visible, drafted or downed allies within four cells. The menu lists the passengers, prioritizing downed allies and then the nearest. If someone becomes ineligible or the party cannot land together, the spell fails without spending the slot. |
@@ -273,14 +273,16 @@ Each caster can call one of each spirit. The focus must be in reachable storage 
 | Spell | Rank | Main classes | Focus in silver | Colony role |
 | --- | --- | --- | ---: | --- |
 | Summon Beast | 2 | Druid, Ranger | 200 | A swift wolf hauls supplies and fights with its fangs. |
-| Summon Construct | 4 | Wizard | 400 | A brass guardian crafts, smiths and tailors with Crafting 14. |
+| Summon Construct | 4 | Wizard | 400 | A brass sentinel intercepts attacks and hauls with its hammer arms. |
 | Summon Aberration | 4 | Warlock, Wizard | 400 | A scholar researches with Intellectual 16. |
 | Summon Celestial | 5 | Cleric, Paladin | 500 | A winged lion mends nearby allies and fights with teeth and claws. |
-| Summon Fiend | 6 | Warlock, Wizard | 600 | A champion fights with Melee 18 and sculpts with Artistic 14. |
+| Summon Fiend | 6 | Warlock, Wizard | 600 | A hellhound fights home-area fires and carries supplies in its jaws. |
 
 ### Spirit powers
 
-![Seven spirits in the playground colony](Screenshots/SpiritCourt.png)
+![Briar fox, hellhound, celestial lion, brass sentinel and earth elemental](Screenshots/SpiritBodies.png)
+
+[See the same summons after part loss](Screenshots/SpiritLoss.png).
 
 Select a spirit to toggle its automatic power. Its inspection panel shows the remaining cooldown. Healing Light recovers in 12 seconds. The other powers recover in 6 seconds.
 
@@ -294,7 +296,7 @@ Select a spirit to toggle its automatic power. Its inspection panel shows the re
 | Earth elemental | Stone fist | Stun a foe for 2 seconds on a melee hit. |
 | Fey | Briar sting | A hit deals 10 extra piercing damage. |
 
-New wolves use the vanilla wolf body and can haul without training. Dismiss and recast a wolf from an older save to get the new anatomy. Other spirits have custom directional sprites. Apparel and weapons still work, though the sprite hides worn gear.
+New wolves use the vanilla wolf body and can haul without training. Dismiss and recast a wolf from an older save to get the new anatomy. New lions, briar foxes, hellhounds, brass sentinels and earth elementals fight without gear. Existing summons retain their former bodies until dismissed. Each specialist part needs at least half health. Inspect the Creature tab for current limits.
 
 With Biotech, three optional genes share the spirits’ innate resistances. **Infernal blood** halves fire damage, **Celestial blood** halves radiant and necrotic damage, and **Far realm mind** halves psychic damage. Matching class defenses apply only once. Summoning works without Biotech. The genes are excluded from random gene sets.
 

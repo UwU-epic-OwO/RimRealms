@@ -14,8 +14,8 @@ New celestial summons are winged lions. Each wing has a hit location, damage, lo
 
 Treat the existing art and humanoid work and equipment permissions as provisional. Review each summon and transformation against its intended silhouette and anatomy before carrying anything forward.
 
-- Give fey a woodland body with plant work where appropriate. Give fiends distinct vulnerable tails, horns or wings that power specific actions.
-- Give constructs mechanical parts and repair rules. Separate simulacra from aberration visuals. Review elemental cores, dragon wings and breath organs together with external providers.
+- The briar fox and hellhound now have vulnerable antlers and an ember tail. Their jaws handle hauling independently. Test more growing-zone layouts, including modded plants and hydroponics.
+- Brass sentinels and earth elementals now have distinct working limbs and cores. Design a repair action for injured inorganic summons. Separate simulacra from aberration visuals. Review elemental cores, dragon wings and breath organs together with external providers.
 - Test a separate temporary anatomy for transformations. Decide how injuries carry over, including severed parts, death, reversion and implants, before allowing surgery on a form.
 - Keep humanoid apparel only where it fits. Evaluate HAR on a playable, clothed humanoid with genuinely unusual proportions. Native animal and mech bodies already support distinct damageable parts.
 

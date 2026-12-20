@@ -125,8 +125,15 @@ public sealed partial class OriginComp
             yield return (gift.name,gift.detail);
         }
         if(IsSpirit(id))yield return ("Binding","You may have one such spirit at a time. Draft it to fight or dismiss it to release its bond.");
-        if(id=="earth")yield return ("Training","Mining 14, Construction 12 and Melee 12. When the elemental departs, it leaves its equipment behind.");
-        if(id=="fey")yield return ("Training","Plants 12, Melee 10 and Shooting 6. The spirit leaves its equipment behind when it departs.");
+        if(id is "earth" or "fey" or "fiend" or "construct" or "animateObjects"){
+            yield return ("Anatomy",id switch{
+                "earth"=>"Mining and Stone fist require a resonance core and one fist. A single fist suffices for hauling.",
+                "fey"=>"Flowering antlers sustain plant work (Plants 12) and Briar sting. Hauling requires a sound jaw.",
+                "fiend"=>"The ember tail powers Hellfire claws and firefighting. Hauling requires a sound jaw.",
+                _=>"Interpose requires a ward crystal and one arm. Hauling requires both arms."
+            });
+            yield return ("Injuries","Each required part must have at least half its health. This spirit fights without weapons or apparel.");
+        }
         if(OptionalRitual(id))yield return ("Ritual","Right-click the spell in the tray to cast it without spending a slot.");
         if(Medical(id))yield return ("Targets","You may aid a creature of any faction. Automatic care and additional healing are limited to your faction.");
         if(ReturnSpell(id))yield return ("Remains",id is "animate" or "createUndead" or "repose"?"Choose an exposed body.":"Choose an unburied ally. The time limit is checked when you finish casting.");

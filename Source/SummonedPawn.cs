@@ -40,8 +40,8 @@ public sealed partial class SummonedPawn : Pawn
 
     const string Fey="RimRealms_Fey";
     const string Earth="RimRealms_Earth";
-    bool IsEarth=>def.defName==Earth;
-    bool IsFey=>def.defName==Fey;
+    bool IsEarth=>def.defName is Earth or Terra;
+    bool IsFey=>def.defName is Fey or Briar;
 
     static SummonedPawn Create(Pawn caster,string kind,Corpse body=null)
     {
@@ -51,12 +51,12 @@ public sealed partial class SummonedPawn : Pawn
         var request=new PawnGenerationRequest(species,caster.Faction,
             tile:caster.Map.Tile,forceGenerateNewPawn:true,canGeneratePawnRelations:false,
             mustBeCapableOfViolence:kind!=Helper,allowPregnant:false,allowFood:false,allowAddictions:false,
-            fixedBiologicalAge:kind==Seraph || kind==SpiritWolf || kind is "RimRealms_Steed" or "RimRealms_Phantom" or "RimRealms_Insect" or "RimRealms_Dragon"?3:30,fixedGender:body?.InnerPawn.gender,forceNoBackstory:true,
+            fixedBiologicalAge:species.race.race.Humanlike?30:3,fixedGender:body?.InnerPawn.gender,forceNoBackstory:true,
             forbidAnyTitle:true,forceNoGear:true);
         var pawn=(SummonedPawn)PawnGenerator.GeneratePawn(request);
         pawn.anchor=body;
         if(body==null)pawn.summoner=caster;
-        pawn.Name=new NameSingle((kind==Helper?"Unseen servant ":kind==Earth?"Earth ":kind==Fey?"Fey ":"Thrall ")+(pawn.thingIDNumber%1000));
+        pawn.Name=new NameSingle((kind==Helper?"Unseen servant ":kind==Terra?"Terra ":kind==Briar?"Briar ":"Thrall ")+(pawn.thingIDNumber%1000));
         MutantUtility.SetPawnAsMutantInstantly(pawn,DefDatabase<MutantDef>.GetNamed(kind),RotStage.Fresh);
         // Core only filters subhumans out of its census with Anomaly active.
         // An ancient spirit is on loan, so use guest status on Core maps.
@@ -71,22 +71,15 @@ public sealed partial class SummonedPawn : Pawn
     }
 
     internal static SummonedPawn CallFey(Pawn caster,IntVec3 cell){
-        var pawn=Create(caster,Fey);
+        var pawn=Create(caster,Briar);
         pawn.expires=GenTicks.TicksGame+60000;
-        pawn.skills.GetSkill(SkillDefOf.Plants).Level=12;
-        pawn.skills.GetSkill(SkillDefOf.Melee).Level=10;
-        pawn.skills.GetSkill(SkillDefOf.Shooting).Level=6;
         GenSpawn.Spawn(pawn,cell,caster.Map);
         return pawn;
     }
 
     internal static SummonedPawn CallEarth(Pawn caster,IntVec3 cell){
-        var pawn=Create(caster,Earth);
+        var pawn=Create(caster,Terra);
         pawn.expires=GenTicks.TicksGame+60000;
-        pawn.skills.GetSkill(SkillDefOf.Mining).Level=14;
-        pawn.skills.GetSkill(SkillDefOf.Construction).Level=12;
-        pawn.skills.GetSkill(SkillDefOf.Melee).Level=12;
-        pawn.skills.GetSkill(SkillDefOf.Shooting).Level=4;
         GenSpawn.Spawn(pawn,cell,caster.Map);
         return pawn;
     }
@@ -104,6 +97,10 @@ public sealed partial class SummonedPawn : Pawn
     {
         base.SpawnSetup(map,respawningAfterLoad);
         if(!Peaceful)drafter??=new Pawn_DraftController(this);
+        if(def.defName==Briar){
+            skills??=new Pawn_SkillTracker(this);
+            skills.GetSkill(SkillDefOf.Plants).Level=12;
+        }
         if(RaceProps.Humanlike)SummonWork.Apply(this);
     }
 
@@ -139,7 +136,7 @@ public sealed partial class SummonedPawn : Pawn
         }
         base.TickInterval(delta);
         if(Spawned && SpiritId=="simulacrum")this.GetComp<OriginComp>().TickEcho();
-        if(Spawned && SpiritId!=null)TickSpiritPower(delta);
+        if(Spawned && (SpiritId!=null || NativeSpiritBody))TickSpiritPower(delta);
     }
     public override void Kill(DamageInfo? dinfo,Hediff exactCulprit=null)=>Dissolve();
 
@@ -186,7 +183,7 @@ public sealed partial class SummonedPawn : Pawn
         }
         // Pawn.GetGizmos also requests a DLC-specific entity codex entry.
         yield return new Command_Toggle{
-            defaultLabel=Drafted?"Undraft":"Draft",defaultDesc=SpiritId!=null?def.description:IsEarth?"Take direct control or resume mining, construction and basic colony work.":IsFey?"Take direct control or resume growing, cutting plants and basic colony work.":"Take direct control or resume firefighting, basic tasks, hauling and cleaning.",
+            defaultLabel=Drafted?"Undraft":"Draft",defaultDesc=NativeSpiritBody || SpiritId!=null?def.description:IsEarth?"Take direct control or resume mining, construction and basic colony work.":IsFey?"Take direct control or resume growing, cutting plants and basic colony work.":"Take direct control or resume firefighting, basic tasks, hauling and cleaning.",
             icon=FeatureArt.Atlas,iconTexCoords=FeatureArt.UV(FeatureArt.Attack),
             hotKey=KeyBindingDefOf.Command_ColonistDraft,isActive=()=>Drafted,
             toggleAction=()=>drafter.Drafted=!Drafted

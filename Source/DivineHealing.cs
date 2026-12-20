@@ -18,7 +18,7 @@ public sealed partial class OriginComp
         int remaining = Math.Max(0, regenerationTicks - delta);
         int pulses = (regenerationTicks + 59) / 60 - (remaining + 59) / 60;
         regenerationTicks = remaining;
-        if (pulses > 0 && Caster.Spawned && (RimDndMod.Included(Caster) || Caster.def.defName==SummonedPawn.Seraph)) HealWounds(Caster, pulses);
+        if (pulses > 0 && Caster.Spawned && (RimDndMod.Included(Caster) || Caster is SummonedPawn {LivingSpirit:true})) HealWounds(Caster, pulses);
     }
 
     static bool WithinPart(BodyPartRecord part, BodyPartRecord root)

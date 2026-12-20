@@ -25,22 +25,26 @@ public sealed partial class SummonedPawn
         "fey"=>("Briar sting","On hitting a foe, deal 10 extra piercing damage. Recharges in 6 seconds.",49),
         _=>default
     };
-    string SpiritPowerText=>Gift(champion?"construct":SpiritId??Aspect).name+(powerOff?" · off":powerReady>GenTicks.TicksGame?$" · {(powerReady-GenTicks.TicksGame)/60f:0.#}s":" · ready");
+    string SpiritPowerText=>Gift(champion?"construct":SpiritId??Aspect).name+(powerOff?" · off":!GiftOrganReady?" · "+OrganName+" injured":powerReady>GenTicks.TicksGame?$" · {(powerReady-GenTicks.TicksGame)/60f:0.#}s":" · ready");
     Command_Toggle SpiritToggle(){
         var gift=Gift(champion?"construct":SpiritId??Aspect);
         return new Command_Toggle{
-            defaultLabel=gift.name,defaultDesc=gift.detail,icon=DivineArt.Icon(gift.icon),
+            defaultLabel=gift.name,defaultDesc=gift.detail+(NativeSpiritBody && def.defName!=Seraph?"\n"+OrganName+" must have at least half health.":""),icon=DivineArt.Icon(gift.icon),
             isActive=()=>!powerOff,toggleAction=()=>powerOff=!powerOff
         };
     }
-    bool CanUseGift=>!powerOff && GenTicks.TicksGame>=powerReady && Spawned && !Downed && !Dead && this.Awake() && !InMentalState && stances?.stunner.Stunned!=true;
+    bool CanUseGift=>!powerOff && GiftOrganReady && GenTicks.TicksGame>=powerReady && Spawned && !Downed && !Dead && this.Awake() && !InMentalState && stances?.stunner.Stunned!=true;
     void SpendGift(int ticks,BattleCue cue){
         powerReady=GenTicks.TicksGame+ticks;
         CombatFeedback.Play(cue,DrawPos,Map,false);
     }
     int nextScan;
     void TickSpiritPower(int delta){
-        if(def.defName==Seraph && (nextPlumage-=delta)<=0){nextPlumage=15;CheckPlumage();}
+        if(NativeSpiritBody && (nextPlumage-=delta)<=0){
+            nextPlumage=15;
+            CheckPlumage();
+            if(def.defName!=Seraph)UpdateBodyWork();
+        }
         if(Aspect=="simulacrum" && this.GetComp<OriginComp>().EchoBusy)return;
         if(Aspect is "dragon" or "simulacrum"){
             if(!Drafted || !CanUseGift || (nextScan-=delta)>0)return;

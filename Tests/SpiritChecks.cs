@@ -14,8 +14,8 @@ public sealed partial class OriginComp
         try{
             foreach(var (id,type,rank,work) in new[]{
                 ("beast",C.Druid,2,"Hauling"),("celestial",C.Cleric,5,"Healing light"),
-                ("construct",C.Wizard,4,"Smithing"),("aberration",C.Wizard,4,"Research"),
-                ("fiend",C.Warlock,6,"Art")}){
+                ("construct",C.Wizard,4,"Hauling"),("aberration",C.Wizard,4,"Research"),
+                ("fiend",C.Warlock,6,"Firefighting")}){
                 BondClass(type,17);
                 Caster.stances.SetStance(new Stance_Mobile());
                 if(id!="beast")ToggleBond(id);
@@ -24,10 +24,10 @@ public sealed partial class OriginComp
                 check(p!=null && p.Spawned && !p.IsColonist && p.needs.mood==null && p.drafter!=null &&
                     (id=="celestial"?p.RaceProps.Animal && p.WingsSound && p.IsPlayerControlled:
                      id=="beast"?p.RaceProps.Animal && p.RaceProps.body==ThingDef.Named("Wolf_Timber").race.body && p.IsPlayerControlled:
-                        p.workSettings.WorkIsActive(DefDatabase<WorkTypeDef>.GetNamed(work))),"Draftable "+id+" with "+work);
+                        id is "construct" or "fiend"?!p.RaceProps.Humanlike && p.GiftOrganReady && p.CanCarryCargo:p.workSettings.WorkIsActive(DefDatabase<WorkTypeDef>.GetNamed(work))),"Draftable "+id+" with "+work);
                 if(id=="beast"){
                     check(p.thinker.MainThinkTree.defName=="RimRealms_WolfOrders" &&
-                        p.thinker.MainThinkTree.thinkRoot.subNodes.Any(n=>n is JobGiver_Haul),"Native wolf hauling AI");
+                        p.thinker.MainThinkTree.thinkRoot.subNodes.Any(n=>n is CanHaulSummon),"Native wolf hauling AI");
                     var draft=p.GetGizmos().OfType<Command_Toggle>().First();
                     draft.toggleAction();
                     check(p.Drafted && p.GetGizmos().Any(g=>g is Command_Action c && c.defaultLabel=="Dismiss"),"Native wolf draft and dismissal");

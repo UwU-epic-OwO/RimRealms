@@ -1,0 +1,96 @@
+<Defs>
+  <!-- Inorganic damage effects without the mechanoid faction or a mechanitor link. -->
+  <FleshTypeDef>
+    <defName>RR_EnchantedBrass</defName>
+    <corpseCategory>CorpsesMechanoid</corpseCategory>
+    <damageEffecter>Damage_HitMechanoid</damageEffecter>
+    <isOrganic>false</isOrganic>
+    <genericWounds>
+      <li><texture>Things/Pawn/Wounds/WoundMechA</texture></li>
+      <li><texture>Things/Pawn/Wounds/WoundMechB</texture></li>
+    </genericWounds>
+  </FleshTypeDef>
+  <BodyPartDef>
+    <defName>RR_WardCrystal</defName>
+    <label>ward crystal</label>
+    <hitPoints>26</hitPoints>
+    <permanentInjuryChanceFactor>0</permanentInjuryChanceFactor>
+    <skinCovered>false</skinCovered>
+    <solid>true</solid>
+    <alive>false</alive>
+    <bleedRate>0</bleedRate>
+  </BodyPartDef>
+  <BodyDef>
+    <defName>RR_SentinelBody</defName>
+    <label>brass sentinel</label>
+    <corePart>
+      <def>MechanicalThorax</def><height>Middle</height><depth>Outside</depth>
+      <parts>
+        <li><def>RR_WardCrystal</def><coverage>0.10</coverage></li>
+        <li><def>Reactor</def><customLabel>arcane furnace</customLabel><coverage>0.04</coverage><depth>Inside</depth></li>
+        <li><def>FluidReprocessor</def><coverage>0.04</coverage><depth>Inside</depth></li>
+        <li>
+          <def>MechanicalHead</def><coverage>0.14</coverage><height>Top</height><groups><li>HeadAttackTool</li></groups>
+          <parts>
+            <li><def>ArtificialBrain</def><customLabel>command seal</customLabel><coverage>0.12</coverage><depth>Inside</depth></li>
+            <li><def>SightSensor</def><customLabel>left eye</customLabel><coverage>0.13</coverage></li>
+            <li><def>SightSensor</def><customLabel>right eye</customLabel><coverage>0.13</coverage></li>
+            <li><def>HearingSensor</def><coverage>0.1</coverage></li>
+          </parts>
+        </li>
+        <li><def>MechanicalArm</def><customLabel>left hammer arm</customLabel><coverage>0.14</coverage><groups><li>LeftHand</li></groups></li>
+        <li><def>MechanicalArm</def><customLabel>right hammer arm</customLabel><coverage>0.14</coverage><groups><li>RightHand</li></groups></li>
+        <li><def>MechanicalLeg</def><customLabel>left leg</customLabel><coverage>0.10</coverage><height>Bottom</height></li>
+        <li><def>MechanicalLeg</def><customLabel>right leg</customLabel><coverage>0.10</coverage><height>Bottom</height></li>
+      </parts>
+    </corePart>
+  </BodyDef>
+  <ThingDef ParentName="RRCallAnimal">
+    <defName>RimRealms_Sentinel</defName>
+    <label>brass sentinel</label>
+    <description>This brass automaton protects nearby allies with its ward crystal and heavy hammer arms. Interpose needs the crystal and one arm at half health or better. Hauling requires both arms at half health or better.</description>
+    <statBases>
+      <MoveSpeed>4.4</MoveSpeed>
+      <CarryingCapacity>170</CarryingCapacity>
+      <ArmorRating_Sharp>0.75</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.55</ArmorRating_Blunt>
+    </statBases>
+    <race>
+      <body>RR_SentinelBody</body>
+      <baseBodySize>1.6</baseBodySize>
+      <baseHealthScale>1.65</baseHealthScale>
+      <canBecomeShambler>false</canBecomeShambler>
+      <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_BigBash_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
+      <fleshType>RR_EnchantedBrass</fleshType>
+    </race>
+    <tools>
+      <li><label>left hammer</label><capacities><li>Blunt</li></capacities><power>26</power><cooldownTime>2</cooldownTime><linkedBodyPartsGroup>LeftHand</linkedBodyPartsGroup></li>
+      <li><label>right hammer</label><capacities><li>Blunt</li></capacities><power>26</power><cooldownTime>2</cooldownTime><linkedBodyPartsGroup>RightHand</linkedBodyPartsGroup></li>
+      <li><label>head</label><capacities><li>Blunt</li></capacities><power>12</power><cooldownTime>2</cooldownTime><linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup><ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable><chanceFactor>0.15</chanceFactor></li>
+    </tools>
+  </ThingDef>
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RimRealms_Sentinel</defName>
+    <label>brass sentinel</label>
+    <race>RimRealms_Sentinel</race>
+    <combatPower>190</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <lifeStages>
+      <li><bodyGraphicData><texPath>Things/RimRealms/Spirits/constructnew</texPath><drawSize>2.1</drawSize></bodyGraphicData></li>
+    </lifeStages>
+  </PawnKindDef>
+  <MutantDef ParentName="RRBoundMutant">
+    <defName>RimRealms_Sentinel</defName>
+    <label>brass sentinel</label>
+    <description>A brass sentinel bound to its summoner.</description>
+    <disableApparel>true</disableApparel>
+    <skinColorOverride>(1,1,1)</skinColorOverride>
+    <thinkTree>RimRealms_WolfOrders</thinkTree>
+    <whitelistedFloatMenuProviders Inherit="False">
+      <li>FloatMenuOptionProvider_DraftedMove</li>
+      <li>FloatMenuOptionProvider_DraftedAttack</li>
+    </whitelistedFloatMenuProviders>
+  </MutantDef>
+</Defs>

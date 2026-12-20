@@ -283,13 +283,46 @@ public sealed partial class GameProbe : GameComponent
                 }
                 return;
             }
+            if(GenCommandLine.CommandLineArgPassed("rrbodies")){
+                if(frames==12){
+                    Find.TickManager.Pause();
+                    var map=Find.CurrentMap;
+                    var p=map.mapPawns.FreeColonists.First(x=>x.Awake());
+                    var center=GenRadial.RadialCellsAround(p.Position,65,true).First(c=>Enumerable.Range(-6,13).All(x=>
+                        Enumerable.Range(-2,5).All(z=>{
+                            var t=c+new IntVec3(x,0,z);
+                            return t.InBounds(map) && t.Standable(map) && !t.Fogged(map) && t.GetFirstPawn(map)==null && t.GetEdifice(map)==null;
+                        })));
+                    int n=-4;
+                    foreach(string id in new[]{"fey","fiend","celestial","construct","earth"}){
+                        var where=center+new IntVec3(n,0,0);
+                        var spirit=id=="fey"?SummonedPawn.CallFey(p,where):id=="earth"?SummonedPawn.CallEarth(p,where):SummonedPawn.BindSpirit(p,id,where);
+                        spirit.Rotation=Rot4.South;
+                        n+=2;
+                        if(id=="celestial")subject=spirit;
+                    }
+                    Find.Selector.ClearSelection();
+                }
+                if(frames>=12)Find.CameraDriver.SetRootPosAndSize(subject.DrawPos,6f);
+                if(frames==32)Shot("SpiritBodies");
+                if(frames==36){
+                    foreach(var s in Find.CurrentMap.mapPawns.AllPawnsSpawned.OfType<SummonedPawn>()){
+                        var part=s.RaceProps.body.AllParts.First(t=>t.def.defName is "RR_BriarCrown" or "RR_EmberTail" or "RR_SeraphWing" or "MechanicalArm" or "RR_TerraFist");
+                        s.health.AddHediff(HediffDefOf.MissingBodyPart,part);
+                        s.CheckPlumage();
+                    }
+                }
+                if(frames==50)Shot("SpiritLoss");
+                if(frames==56){Report("Portraits complete");UnityEngine.Application.Quit();}
+                return;
+            }
             if(GenCommandLine.CommandLineArgPassed("rrgifts")){
                 if(frames==12){
                     Find.TickManager.Pause();
                     var test=Find.CurrentMap.mapPawns.FreeColonists.First(p=>p.Awake() && !p.Downed && !p.WorkTagIsDisabled(WorkTags.Violent)).GetComp<OriginComp>();
                     test.FundTestMagic();
                     test.ProbeResistance(Check);
-                    test.ProbeSpirits(Check);
+                    test.ProbeWildBodies(Check);test.ProbeElementBody(Check);test.ProbeConstructBody(Check);test.ProbeSpirits(Check);
                     Report("Gifts complete");
                     UnityEngine.Application.Quit();
                 }
@@ -723,7 +756,7 @@ public sealed partial class GameProbe : GameComponent
                     Check(sound!=null && !sound.sustain && !sound.isUndefined && sound.subSounds.Count>0,"Core sound "+cue);
                 }
                 if(frames==260){((MainTabWindow_Inspect)MainButtonDefOf.Inspect.TabWindow).CloseOpenTab();
-                    c.ProbeRestoration(Check);c.ProbeLimbs(Check);c.ProbeReturns(Check);c.ProbeAutoSpells(Check);c.ProbePrayers(Check);subject.drafter.Drafted=false;c.ProbeNecro(Check);c.ProbeServant(Check);c.ProbeFamiliar(Check);c.ProbeFey(Check);c.ProbeGround(Check);c.ProbeSouls(Check);c.ProbeAnimals(Check);c.ProbeMindChanges(Check);c.ProbeCraft(Check);c.ProbeCalls(Check);c.ProbeCelestial(Check);c.ProbeUtility(Check);c.ProbeWays(Check);c.ProbeWishes(Check);c.ProbeDivinations(Check);c.ProbeStructures(Check);c.ProbeZones(Check);c.ProbeStrikeSpells(Check);c.ProbeBoonSpells(Check);c.ProbeControlSpells(Check);c.ProbeIllusions(Check);c.ProbeTransmute(Check);c.ProbeWards(Check);c.ProbeSaves(Check);c.ProbeApproach(Check);
+                    c.ProbeRestoration(Check);c.ProbeLimbs(Check);c.ProbeReturns(Check);c.ProbeAutoSpells(Check);c.ProbePrayers(Check);subject.drafter.Drafted=false;c.ProbeNecro(Check);c.ProbeServant(Check);c.ProbeFamiliar(Check);c.ProbeFey(Check);c.ProbeGround(Check);c.ProbeSouls(Check);c.ProbeAnimals(Check);c.ProbeMindChanges(Check);c.ProbeCraft(Check);c.ProbeCalls(Check);c.ProbeCelestial(Check);c.ProbeConstructBody(Check);c.ProbeElementBody(Check);c.ProbeWildBodies(Check);c.ProbeUtility(Check);c.ProbeWays(Check);c.ProbeWishes(Check);c.ProbeDivinations(Check);c.ProbeStructures(Check);c.ProbeZones(Check);c.ProbeStrikeSpells(Check);c.ProbeBoonSpells(Check);c.ProbeControlSpells(Check);c.ProbeIllusions(Check);c.ProbeTransmute(Check);c.ProbeWards(Check);c.ProbeSaves(Check);c.ProbeApproach(Check);
                     c.ProbeResistance(Check);c.ProbePact(Check);c.ProbeTalents(Check);c.ProbeAutomation(Check);c.ProbePassives(Check);c.ProbeMeta(Check);c.ProbeWords(Check);c.ProbeBonds(Check);c.ProbeDeveloper(Check);c.ProbeBarbarian(Check);c.ProbeInstincts(Check);c.ProbePaths(Check);c.ProbeFeatTriggers(Check);c.ProbeStyles(Check);(Find.CurrentMap.mapPawns.FreeColonistsSpawned.FirstOrDefault(x=>x.Awake() && !x.Downed &&
                         !x.WorkTagIsDisabled(WorkTags.Caring) && x.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation))?.GetComp<OriginComp>()??c).ProbeRecoveryFeats(Check);c.ProbeMartialReview(Check);c.ProbeDivineReview(Check);c.ProbeArcaneReview(Check);c.ProbeSpirits(Check);c.ProbeFormCombat(Check);c.ProbeTransformationSpells(Check);c.ProbeForms(Check);c.ProbeMartialMagic(Check);c.ProbeTravel(Check);Messages.Clear();c.PreviewCircle();}
                 if(frames==260 || frames==261)c.PreviewSeal();

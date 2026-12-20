@@ -31,7 +31,7 @@ Travel and logistics use [Conjuration](../Source/Conjuration.cs), [WaySpells](..
 | Sleet Storm | Complete | Smoke obscures sight while repeated footing checks can knock pawns prone. |
 | Spirit Guardians | Adapted | Radiant pulses follow the caster for ten seconds. No slowing aura. |
 | Stinking Cloud | Adapted | Living targets can lose a second to each pulse. Stun stands in for retching. |
-| Summon Fey | Complete | A draftable woodland worker tends crops and adds piercing damage on hit. |
+| Summon Fey | Complete | A briar fox tends crops and stings foes while its flowering antlers remain functional. |
 | Tidal Wave | Adapted | A brief impact can catch allies as well as foes. It does not extinguish fire. |
 | Black Tentacles | Complete | Tentacles slow and batter occupants. Repeat saves allow escape. |
 | Conjure Minor Elementals | Complete | Frost spirits follow the caster, slowing foes and adding 19 cold damage to a nearby weapon hit once per second. |
@@ -42,8 +42,8 @@ Travel and logistics use [Conjuration](../Source/Conjuration.cs), [WaySpells](..
 | Guardian of Faith | Complete | A stationary guardian prioritizes the nearest enemy and dissipates after three attacks. |
 | Secret Chest | Deferred | Sends one loose stack to eligible colony storage on this map. Secure extradimensional storage awaits pocket maps. |
 | Summon Aberration | Complete | A researcher and shooter adds psychic damage and a chance to stun on hit. |
-| Summon Construct | Complete | A skilled crafter can intercept heavy blows against adjacent allies. |
-| Summon Elemental | Adapted | The earth variant mines, builds and stuns enemies. Other elements are absent. |
+| Summon Construct | Complete | A brass sentinel needs one hammer arm and its ward crystal to protect adjacent allies. Hauling needs both arms. |
+| Summon Elemental | Adapted | The earth variant hauls, mines and stuns enemies with stone fists and a resonance core. Other elements are absent. |
 | Cloudkill | Complete | A drifting hazard adds toxic buildup to flesh targets through their resistances. |
 | Conjure Elemental | Adapted | A fixed frost field singles out the nearest foe for damage and restraint. No elemental selection. |
 | Insect Plague | Complete | Repeated piercing damage threatens occupants and a failed save slows them. |
@@ -57,7 +57,7 @@ Travel and logistics use [Conjuration](../Source/Conjuration.cs), [WaySpells](..
 | Heroes’ Feast | Complete | Feeds up to twelve allies and grants temporary HP, fear protection and poison immunity. |
 | Instant Summons | Adapted | Retrieves an eligible loose stack through walls across the map. No advance mark or holder tracking. |
 | Planar Ally | Adapted | Offer silver for a celestial healer for three days or a champion for one. The champion intercepts hits against adjacent allies. |
-| Summon Fiend | Complete | A sculptor and melee fighter adds fire damage without lighting the colony ablaze. |
+| Summon Fiend | Complete | A hellhound uses its ember tail to fight fires and empower melee attacks. |
 | Transport via Plants | Complete | Moves the caster and up to eight nearby allies between trees, prioritizing downed travelers. |
 | Wall of Thorns | Adapted | A thorn ring damages and briefly roots creatures at its edge. It allows passage between pulses. |
 | Word of Recall | Adapted | Returns a party to clear ground near a friendly bed on this map. No designated sanctuary across maps. |

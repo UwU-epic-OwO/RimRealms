@@ -191,4 +191,30 @@
     <types>Monstrosity</types>
     <powers>Menagerie · corrosion</powers>
   </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_RimRealms_Briar</defName>
+    <packageId>rimdnd.attributes</packageId>
+    <race>RimRealms_Briar</race>
+    <concept>Briar fox</concept>
+    <types>Fey</types>
+    <powers>Briar sting</powers>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_RimRealms_Hellhound</defName>
+    <packageId>rimdnd.attributes</packageId>
+    <race>RimRealms_Hellhound</race>
+    <concept>Hellhound</concept>
+    <types>Fiend</types>
+    <powers>Hellfire claws</powers>
+    <resistance>Fire</resistance>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_RimRealms_Sentinel</defName>
+    <packageId>rimdnd.attributes</packageId>
+    <race>RimRealms_Sentinel</race>
+    <concept>Brass guardian</concept>
+    <types>Construct</types>
+    <powers>Interpose</powers>
+    <denyHealing>true</denyHealing>
+  </RimDND.CreatureProfileDef>
 </Defs>

@@ -11,13 +11,13 @@ public sealed partial class SummonedPawn
     internal string SpiritId=>def.defName switch {
         "RimRealms_Dragon"=>"dragon","RimRealms_Simulacrum"=>"simulacrum",
         "RimRealms_Steed"=>"steed", "RimRealms_Phantom"=>"phantom", "RimRealms_Insect"=>"insect",
-        SpiritWolf or "RimRealms_Beast"=>"beast", "RimRealms_Construct"=>"construct",
-        Seraph or "RimRealms_Celestial"=>"celestial", "RimRealms_Fiend"=>"fiend",
+        SpiritWolf or "RimRealms_Beast"=>"beast", BrassBody or "RimRealms_Construct"=>"construct",
+        Seraph or "RimRealms_Celestial"=>"celestial", Hound or "RimRealms_Fiend"=>"fiend",
         "RimRealms_Aberration"=>"aberration", _=>null
     };
 
     internal static SummonedPawn BindSpirit(Pawn caster,string id,IntVec3 cell,bool primal=false){
-        var pawn=Create(caster,id=="beast"?SpiritWolf:id=="celestial"?Seraph:"RimRealms_"+id.CapitalizeFirst());
+        var pawn=Create(caster,id=="beast"?SpiritWolf:id=="celestial"?Seraph:id=="fiend"?Hound:id=="construct"?BrassBody:"RimRealms_"+id.CapitalizeFirst());
         string title=id switch{"dragon"=>"Drake","simulacrum"=>"Echo","steed"=>"Steed","phantom"=>"Phantom","insect"=>"Scarab","beast"=>"Wolf","construct"=>"Guardian","fiend"=>"Fiend","aberration"=>"Watcher",_=>"Seraph"};
         pawn.Name=new NameSingle(title+" "+(pawn.thingIDNumber%1000));
         pawn.primal=primal;
@@ -27,8 +27,6 @@ public sealed partial class SummonedPawn
             case "simulacrum":
                 if(caster.skills!=null)foreach(var skill in caster.skills.skills)Train(skill.def,skill.Level);
                 break;
-            case "construct": Train(SkillDefOf.Crafting,14);Train(SkillDefOf.Melee,12);break;
-            case "fiend": Train(SkillDefOf.Artistic,14);Train(SkillDefOf.Melee,18);break;
             case "aberration": Train(SkillDefOf.Intellectual,16);Train(SkillDefOf.Shooting,12);break;
         }
         GenSpawn.Spawn(pawn,cell,caster.Map);

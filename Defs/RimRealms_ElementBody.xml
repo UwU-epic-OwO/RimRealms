@@ -1,0 +1,103 @@
+<Defs>
+  <BodyPartDef Name="RRTerraPart" Abstract="True">
+    <skinCovered>false</skinCovered>
+    <solid>true</solid>
+    <alive>false</alive>
+    <bleedRate>0</bleedRate>
+    <permanentInjuryChanceFactor>0</permanentInjuryChanceFactor>
+  </BodyPartDef>
+  <BodyPartDef ParentName="RRTerraPart">
+    <defName>RR_TerraMantle</defName><label>basalt mantle</label><hitPoints>52</hitPoints>
+    <tags>
+      <li>BloodPumpingSource</li><li>BloodFiltrationSource</li><li>MetabolismSource</li>
+      <li>BreathingPathway</li><li>BreathingSource</li><li>EatingPathway</li><li>EatingSource</li>
+    </tags>
+  </BodyPartDef>
+  <BodyPartDef ParentName="RRTerraPart">
+    <defName>RR_TerraMind</defName><label>spirit shard</label><hitPoints>15</hitPoints>
+    <tags><li>ConsciousnessSource</li><li>SightSource</li><li>HearingSource</li></tags>
+  </BodyPartDef>
+  <BodyPartDef ParentName="RRTerraPart">
+    <defName>RR_TerraCore</defName><label>resonance core</label><hitPoints>26</hitPoints>
+  </BodyPartDef>
+  <BodyPartDef ParentName="RRTerraPart">
+    <defName>RR_TerraFist</defName><label>stone fist</label><frostbiteVulnerability>1</frostbiteVulnerability><hitPoints>32</hitPoints>
+    <tags><li>ManipulationLimbCore</li></tags>
+  </BodyPartDef>
+  <BodyPartDef ParentName="RRTerraPart">
+    <defName>RR_TerraRoot</defName><label>stone root</label><hitPoints>34</hitPoints>
+    <tags><li>MovingLimbCore</li></tags>
+  </BodyPartDef>
+  <BodyDef>
+    <defName>RR_TerraBody</defName>
+    <label>earth elemental</label>
+    <corePart>
+      <def>RR_TerraMantle</def><height>Middle</height><depth>Outside</depth>
+      <groups><li>HeadAttackTool</li></groups>
+      <parts>
+        <li><def>RR_TerraMind</def><coverage>0.06</coverage><depth>Inside</depth><height>Top</height></li>
+        <li><def>RR_TerraCore</def><coverage>0.14</coverage></li>
+        <li><def>RR_TerraFist</def><customLabel>left stone fist</customLabel><coverage>0.16</coverage><groups><li>FrontLeftPaw</li></groups></li>
+        <li><def>RR_TerraFist</def><customLabel>right stone fist</customLabel><coverage>0.16</coverage><groups><li>FrontRightPaw</li></groups></li>
+        <li><def>RR_TerraRoot</def><customLabel>left stone root</customLabel><coverage>0.1</coverage><height>Bottom</height></li>
+        <li><def>RR_TerraRoot</def><customLabel>right stone root</customLabel><coverage>0.1</coverage><height>Bottom</height></li>
+      </parts>
+    </corePart>
+  </BodyDef>
+  <ThinkTreeDef>
+    <defName>RR_TerraOrders</defName>
+    <thinkRoot Class="ThinkNode_ConditionalSpawned">
+      <subNodes>
+        <li Class="ThinkNode_Subtree"><treeDef>Downed</treeDef></li>
+        <li Class="ThinkNode_QueuedJob" />
+        <li Class="ThinkNode_Tagger"><tagToGive>DraftedOrder</tagToGive><subNodes><li Class="JobGiver_Orders"/></subNodes></li>
+        <li Class="RimDND.TerraMiner"/>
+        <li Class="RimDND.CanHaulSummon"><subNodes><li Class="JobGiver_Haul"/></subNodes></li>
+        <li Class="JobGiver_Idle"/>
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+  <ThingDef ParentName="RRCallAnimal">
+    <defName>RimRealms_Terra</defName>
+    <label>earth elemental</label>
+    <description>A spirit of the deep earth wearing a mantle of basalt. A stone fist lets it haul. A working resonance core also lets it mine designated rocks and stun enemies with its blows. Each part needs at least half health.</description>
+    <statBases>
+      <ArmorRating_Sharp>0.60</ArmorRating_Sharp><ArmorRating_Blunt>0.40</ArmorRating_Blunt>
+      <CarryingCapacity>185</CarryingCapacity><MoveSpeed>4.4</MoveSpeed>
+      <MiningSpeed>1.6</MiningSpeed><MiningYield>1</MiningYield>
+    </statBases>
+    <race>
+      <body>RR_TerraBody</body><baseBodySize>2.2</baseBodySize><baseHealthScale>1.8</baseHealthScale>
+      <canBecomeShambler>false</canBecomeShambler>
+      <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_BigBash_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
+    </race>
+    <tools>
+      <li><label>left stone fist</label><capacities><li>Blunt</li></capacities><power>29</power><cooldownTime>2.4</cooldownTime><linkedBodyPartsGroup>FrontLeftPaw</linkedBodyPartsGroup></li>
+      <li><label>right stone fist</label><capacities><li>Blunt</li></capacities><power>29</power><cooldownTime>2.4</cooldownTime><linkedBodyPartsGroup>FrontRightPaw</linkedBodyPartsGroup></li>
+      <li><label>basalt mantle</label><capacities><li>Blunt</li></capacities><power>12</power><cooldownTime>3</cooldownTime><linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup><ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable><chanceFactor>0.1</chanceFactor></li>
+    </tools>
+  </ThingDef>
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RimRealms_Terra</defName><label>earth elemental</label><race>RimRealms_Terra</race>
+    <combatPower>205</combatPower><ecoSystemWeight>0</ecoSystemWeight>
+    <lifeStages><li><bodyGraphicData><texPath>Things/RimRealms/Spirits/earthnew</texPath><drawSize>2.1</drawSize></bodyGraphicData></li></lifeStages>
+  </PawnKindDef>
+  <MutantDef ParentName="RRBoundMutant">
+    <defName>RimRealms_Terra</defName><label>earth elemental</label>
+    <description>A bound spirit of stone. It mines and hauls while undrafted.</description>
+    <disableApparel>true</disableApparel><skinColorOverride>(1,1,1)</skinColorOverride>
+    <thinkTree>RR_TerraOrders</thinkTree>
+    <whitelistedFloatMenuProviders Inherit="False">
+      <li>FloatMenuOptionProvider_DraftedMove</li>
+      <li>FloatMenuOptionProvider_DraftedAttack</li>
+    </whitelistedFloatMenuProviders>
+  </MutantDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_RimRealms_Terra</defName>
+    <packageId>rimdnd.attributes</packageId><race>RimRealms_Terra</race>
+    <concept>Earth elemental</concept><types>Elemental</types>
+    <denyHealing>true</denyHealing><powers>Stone fist</powers>
+  </RimDND.CreatureProfileDef>
+</Defs>

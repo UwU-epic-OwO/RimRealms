@@ -116,6 +116,11 @@ public sealed partial class OriginComp
             yield return ("Innate abilities",lion.champion?"Soar · Interpose":"Soar · Healing light");
             yield return ("Flight",lion.WingsSound?"Both wings functional":"Grounded · each wing needs at least half health");
         }else if(v.profile?.powers!=null)yield return ("Innate abilities",v.profile.powers);
+        if(p is SummonedPawn {NativeSpiritBody:true} worker && p.def.defName!=SummonedPawn.Seraph){
+            yield return (worker.OrganName,worker.GiftOrganReady?"Functional · "+worker.Duties:"Injured · "+worker.Duties+" unavailable");
+            yield return ("Hauling",worker.HaulParts+(worker.CanCarryCargo?" functional":" injured · cannot haul"));
+            yield return ("Recovery","Each required part needs at least half health.");
+        }
         if(ModsConfig.BiotechActive && p.genes!=null)
             foreach(var g in p.genes.GenesListForReading)
                 if(g.def.abilities?.Count>0)

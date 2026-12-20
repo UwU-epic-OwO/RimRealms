@@ -73,7 +73,7 @@
           <tagToGive>DraftedOrder</tagToGive>
           <subNodes><li Class="JobGiver_Orders"/></subNodes>
         </li>
-        <li Class="JobGiver_Haul"/>
+        <li Class="RimDND.CanHaulSummon"><subNodes><li Class="JobGiver_Haul"/></subNodes></li>
         <li Class="JobGiver_Idle"/>
       </subNodes>
     </thinkRoot>
