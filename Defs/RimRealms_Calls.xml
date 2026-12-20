@@ -1,0 +1,244 @@
+<Defs>
+  <ThingDef Name="RRCallAnimal" Abstract="True" ParentName="AnimalThingBase">
+    <thingClass>RimDND.SummonedPawn</thingClass>
+    <statBases><MarketValue>0</MarketValue><Wildness>0</Wildness></statBases>
+    <tradeTags Inherit="False" />
+    <race>
+      <hasGenders>false</hasGenders>
+      <allowedOnCaravan>false</allowedOnCaravan>
+      <canReleaseToWild>false</canReleaseToWild>
+      <hideTrainingTab>true</hideTrainingTab>
+      <manhunterOnDamageChance>0</manhunterOnDamageChance>
+      <baseHungerRate>0</baseHungerRate>
+      <needsRest>false</needsRest>
+      <hasMeat>false</hasMeat>
+      <lifeExpectancy>40</lifeExpectancy>
+      <trainability>Advanced</trainability>
+      <foodType>OmnivoreAnimal</foodType>
+      <lifeStageAges><li><def>AnimalAdult</def><minAge>0</minAge></li></lifeStageAges>
+    </race>
+  </ThingDef>
+  <ThingDef ParentName="RRCallAnimal">
+    <defName>RimRealms_Steed</defName>
+    <label>spirit steed</label>
+    <description>A bound spirit steed. Draft it to fight or leave it to haul cargo.</description>
+    <statBases>
+      <MoveSpeed>8</MoveSpeed>
+      <CarryingCapacity>210</CarryingCapacity>
+      <ArmorRating_Sharp>0.1</ArmorRating_Sharp>
+    </statBases>
+    <race>
+      <body>QuadrupedAnimalWithHooves</body>
+      <baseBodySize>2.4</baseBodySize>
+      <baseHealthScale>2.5</baseHealthScale>
+
+    </race>
+    <tools>
+      <li>
+        <label>head</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>14</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+      </li>
+    </tools>
+  </ThingDef>
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RimRealms_Steed</defName>
+    <label>spirit steed</label>
+    <race>RimRealms_Steed</race>
+    <combatPower>110</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <lifeStages>
+      <li><bodyGraphicData><texPath>Things/Pawn/Animal/Horse/Horse1</texPath><drawSize>2.5</drawSize></bodyGraphicData></li>
+    </lifeStages>
+  </PawnKindDef>
+  <MutantDef ParentName="RRBoundMutant">
+    <defName>RimRealms_Steed</defName>
+    <label>spirit steed</label>
+    <description>A spirit steed bound to its summoner.</description>
+    <disableApparel>true</disableApparel>
+    <skinColorOverride>(1,1,1)</skinColorOverride>
+    <thinkTree>RimRealms_WolfOrders</thinkTree>
+    <whitelistedFloatMenuProviders Inherit="False">
+      <li>FloatMenuOptionProvider_DraftedMove</li>
+      <li>FloatMenuOptionProvider_DraftedAttack</li>
+    </whitelistedFloatMenuProviders>
+  </MutantDef>
+  <ThingDef ParentName="RRCallAnimal">
+    <defName>RimRealms_Phantom</defName>
+    <label>phantom steed</label>
+    <description>A bound phantom steed. Draft it to fight or leave it to haul cargo.</description>
+    <statBases>
+      <MoveSpeed>13</MoveSpeed>
+      <CarryingCapacity>125</CarryingCapacity>
+      <ArmorRating_Sharp>0.1</ArmorRating_Sharp>
+    </statBases>
+    <race>
+      <body>QuadrupedAnimalWithHooves</body>
+      <baseBodySize>2.4</baseBodySize>
+      <baseHealthScale>1</baseHealthScale>
+
+    </race>
+    <tools>
+      <li>
+        <label>head</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+      </li>
+    </tools>
+  </ThingDef>
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RimRealms_Phantom</defName>
+    <label>phantom steed</label>
+    <race>RimRealms_Phantom</race>
+    <combatPower>110</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <lifeStages>
+      <li><bodyGraphicData><texPath>Things/Pawn/Animal/Horse/Horse6</texPath><drawSize>2.5</drawSize></bodyGraphicData></li>
+    </lifeStages>
+  </PawnKindDef>
+  <MutantDef ParentName="RRBoundMutant">
+    <defName>RimRealms_Phantom</defName>
+    <label>phantom steed</label>
+    <description>A phantom steed bound to its summoner.</description>
+    <disableApparel>true</disableApparel>
+    <skinColorOverride>(1,1,1)</skinColorOverride>
+    <thinkTree>RimRealms_WolfOrders</thinkTree>
+    <whitelistedFloatMenuProviders Inherit="False">
+      <li>FloatMenuOptionProvider_DraftedMove</li>
+      <li>FloatMenuOptionProvider_DraftedAttack</li>
+    </whitelistedFloatMenuProviders>
+  </MutantDef>
+  <ThingDef ParentName="RRCallAnimal">
+    <defName>RimRealms_Insect</defName>
+    <label>giant insect</label>
+    <description>A bound giant insect. Draft it to fight or leave it to haul cargo.</description>
+    <statBases>
+      <MoveSpeed>6</MoveSpeed>
+      <CarryingCapacity>90</CarryingCapacity>
+      <ArmorRating_Sharp>0.45</ArmorRating_Sharp>
+    </statBases>
+    <race>
+      <body>BeetleLikeWithClaw</body>
+      <baseBodySize>1.6</baseBodySize>
+      <baseHealthScale>2.5</baseHealthScale>
+      <fleshType>Insectoid</fleshType>
+    </race>
+    <tools>
+      <li>
+        <label>head claw</label>
+        <capacities><li>Cut</li></capacities>
+        <power>23</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>HeadClaw</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+      </li>
+    </tools>
+  </ThingDef>
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RimRealms_Insect</defName>
+    <label>giant insect</label>
+    <race>RimRealms_Insect</race>
+    <combatPower>160</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <lifeStages>
+      <li><bodyGraphicData><texPath>Things/Pawn/Animal/Megaspider/Megaspider</texPath><drawSize>2.5</drawSize></bodyGraphicData></li>
+    </lifeStages>
+  </PawnKindDef>
+  <MutantDef ParentName="RRBoundMutant">
+    <defName>RimRealms_Insect</defName>
+    <label>giant insect</label>
+    <description>A giant insect bound to its summoner.</description>
+    <disableApparel>true</disableApparel>
+    <skinColorOverride>(1,1,1)</skinColorOverride>
+    <thinkTree>RimRealms_WolfOrders</thinkTree>
+    <whitelistedFloatMenuProviders Inherit="False">
+      <li>FloatMenuOptionProvider_DraftedMove</li>
+      <li>FloatMenuOptionProvider_DraftedAttack</li>
+    </whitelistedFloatMenuProviders>
+  </MutantDef>
+  <ThingDef ParentName="RRCallAnimal">
+    <defName>RimRealms_Dragon</defName>
+    <label>draconic spirit</label>
+    <description>A bound draconic spirit. Draft it to fight or leave it to haul cargo.</description>
+    <statBases>
+      <MoveSpeed>9</MoveSpeed>
+      <MaxFlightTime>15</MaxFlightTime>
+      <FlightCooldown>6</FlightCooldown>
+      <CarryingCapacity>90</CarryingCapacity>
+      <ArmorRating_Sharp>0.45</ArmorRating_Sharp>
+    </statBases>
+    <race>
+      <body>Bird</body>
+      <baseBodySize>2.3</baseBodySize>
+      <baseHealthScale>3.8</baseHealthScale>
+      <flightStartChanceOnJobStart>1</flightStartChanceOnJobStart>
+    </race>
+    <tools>
+      <li>
+        <label>fangs</label>
+        <capacities><li>Bite</li></capacities>
+        <power>23</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>Beak</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+      </li>
+    </tools>
+  </ThingDef>
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RimRealms_Dragon</defName>
+    <label>draconic spirit</label>
+    <race>RimRealms_Dragon</race>
+    <combatPower>250</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <lifeStages>
+      <li><bodyGraphicData><texPath>Things/RimRealms/Spirits/dragon</texPath><drawSize>2.6</drawSize></bodyGraphicData></li>
+    </lifeStages>
+  </PawnKindDef>
+  <MutantDef ParentName="RRBoundMutant">
+    <defName>RimRealms_Dragon</defName>
+    <label>draconic spirit</label>
+    <description>A draconic spirit bound to its summoner.</description>
+    <disableApparel>true</disableApparel>
+    <skinColorOverride>(1,1,1)</skinColorOverride>
+    <thinkTree>RimRealms_WolfOrders</thinkTree>
+    <whitelistedFloatMenuProviders Inherit="False">
+      <li>FloatMenuOptionProvider_DraftedMove</li>
+      <li>FloatMenuOptionProvider_DraftedAttack</li>
+    </whitelistedFloatMenuProviders>
+  </MutantDef>
+  <ThingDef ParentName="RRBoundBody">
+    <defName>RimRealms_Simulacrum</defName>
+    <label>ice simulacrum</label>
+    <description>A magical apprentice fashioned from snow and ice. It borrows the skills of its maker.</description>
+    <statBases>
+      <ArmorRating_Blunt>0.35</ArmorRating_Blunt>
+      <MoveSpeed>4.9</MoveSpeed>
+    </statBases>
+  </ThingDef>
+  <PawnKindDef ParentName="BasePlayerPawnKind">
+    <defName>RimRealms_Simulacrum</defName>
+    <label>ice simulacrum</label>
+    <race>RimRealms_Simulacrum</race>
+    <isFighter>true</isFighter>
+    <initialResistanceRange>0~0</initialResistanceRange>
+    <humanPregnancyChance>0</humanPregnancyChance>
+    <modExtensions>
+      <li Class="RimDND.SummonWork">
+        <specialties><li>Research</li><li>Crafting</li><li>Construction</li><li>Cooking</li><li>Doctor</li></specialties>
+      </li>
+    </modExtensions>
+  </PawnKindDef>
+  <MutantDef ParentName="RRBoundMutant">
+    <defName>RimRealms_Simulacrum</defName>
+    <label>ice simulacrum</label>
+    <description>A magical apprentice fashioned from snow and ice. It borrows the skills of its maker.</description>
+    <skinColorOverride>(0.62,0.88,1)</skinColorOverride>
+    <hairColorOverride>(0.62,0.88,1)</hairColorOverride>
+  </MutantDef>
+</Defs>

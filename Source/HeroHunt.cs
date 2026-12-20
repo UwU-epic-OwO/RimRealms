@@ -62,7 +62,7 @@ public sealed partial class OriginComp
         if(MarkProblem()!=null || !MartialEnemy(prey,30))return false;
         if(automatic){
             if(!Auto("huntersMark",1,!MarkActive && (FavoredLeft>0?FavoredLeft:SlotsLeft(1))==1) ||
-                Hasted || formFocus!=null || held!=null || focusField!=null || RecentTarget(Caster)!=prey ||
+                !FocusFree || RecentTarget(Caster)!=prey ||
                 PowerTick-Caster.LastAttackTargetTick>100*(int)Mode("huntersMark"))return false;
         }
         if(!PayMark())return false;

@@ -1,3 +1,4 @@
+using System.Linq;
 using RimWorld;
 using Verse;
 
@@ -7,8 +8,13 @@ public sealed partial class SummonedPawn
 {
     int powerReady;
     bool powerOff;
-    internal string Aspect=>IsFey?"fey":IsEarth?"earth":SpiritId;
+    internal string Aspect=>IsFey?"fey":IsEarth?"earth":SpiritId is "steed" or "phantom" or "insect"?"beast":SpiritId;
     internal static (string name,string detail,int icon) Gift(string id)=>id switch{
+        "dragon"=>("Dragon breath","While drafted, breathe fire toward the nearest visible foe once every 6 seconds. Enemies in the 9-cell cone suffer 24 fire damage.",68),
+        "simulacrum"=>("Mind lash","While drafted, deal 12 psychic damage to the nearest visible foe within 14 cells every 6 seconds. A failed DC 15 Wisdom save stuns it for 2 seconds.",69),
+        "steed"=>("Trample","A melee hit staggers the target for 3 seconds. Recharges in 6 seconds.",65),
+        "phantom"=>("Spectral touch","A melee hit slows the target by 75% for 4 seconds. Recharges in 6 seconds.",65),
+        "insect"=>("Claw grip","A melee hit pins a foe for 2 seconds. Recharges in 6 seconds.",65),
         "beast"=>("Pack tactics","When you wound a foe in melee beside another ally, stun it for 1.5 seconds. Recharges in 6 seconds.",65),
         "construct"=>("Interpose","Block up to 24 damage from a hit of 10 or more against an adjacent ally. Recharges in 6 seconds.",66),
         "celestial"=>("Healing light","Every 12 seconds, mend up to 10 points of fresh wounds on a visible ally within 6 cells. Downed allies take priority.",67),
@@ -18,9 +24,9 @@ public sealed partial class SummonedPawn
         "fey"=>("Briar sting","On hitting a foe, deal 10 extra piercing damage. Recharges in 6 seconds.",49),
         _=>default
     };
-    string SpiritPowerText=>Gift(Aspect).name+(powerOff?" · off":powerReady>GenTicks.TicksGame?$" · {(powerReady-GenTicks.TicksGame)/60f:0.#}s":" · ready");
+    string SpiritPowerText=>Gift(SpiritId??Aspect).name+(powerOff?" · off":powerReady>GenTicks.TicksGame?$" · {(powerReady-GenTicks.TicksGame)/60f:0.#}s":" · ready");
     Command_Toggle SpiritToggle(){
-        var gift=Gift(Aspect);
+        var gift=Gift(SpiritId??Aspect);
         return new Command_Toggle{
             defaultLabel=gift.name,defaultDesc=gift.detail,icon=DivineArt.Icon(gift.icon),
             isActive=()=>!powerOff,toggleAction=()=>powerOff=!powerOff
@@ -33,6 +39,36 @@ public sealed partial class SummonedPawn
     }
     int nextScan;
     void TickSpiritPower(int delta){
+        if(Aspect is "dragon" or "simulacrum"){
+            if(!Drafted || !CanUseGift || (nextScan-=delta)>0)return;
+            nextScan=30;
+            bool dragon=Aspect=="dragon";
+            var from=Position;
+            var map=Map;
+            var foes=map.mapPawns.AllPawnsSpawned.Where(p=>!p.Dead && !p.Downed &&
+                p.Position.InHorDistOf(from,dragon?9:14) && p.HostileTo(this) &&
+                GenSight.LineOfSight(from,p.Position,map,true)).OrderBy(p=>p.Position.DistanceToSquared(from)).ToArray();
+            if(foes.Length==0)return;
+            if(!dragon){
+                if(foes[0].GetComp<OriginComp>() is OriginComp target){
+                    SpendGift(360,BattleCue.Focus);
+                    target.MindLash(this);
+                }
+                return;
+            }
+            var axis=foes[0].Position-from;
+            SpendGift(360,BattleCue.Kindle);
+            foreach(var foe in foes){
+                if(!foe.Spawned || foe.Map!=map || !Spawned || Dead)continue;
+                var to=foe.Position-from;
+                int dot=axis.x*to.x+axis.z*to.z;
+                if(dot<=0 || System.Math.Abs(axis.x*to.z-axis.z*to.x)>dot*.58f)continue;
+                CombatFeedback.Play(BattleCue.Kindle,foe.DrawPos,map,false);
+                using(TypedResistance.Spell(foe,this,DamageDefOf.Burn,"fireball"))
+                    foe.TakeDamage(new DamageInfo(DamageDefOf.Burn,24,.35f,-1,this));
+            }
+            return;
+        }
         if(Aspect!="celestial" || !CanUseGift || (nextScan-=delta)>0)return;
         nextScan=60;
         if(OriginComp.HealNearby(this))
@@ -57,7 +93,19 @@ public sealed partial class SummonedPawn
             !target.HostileTo(this) || hit.Def.isExplosive || hit.Def.armorCategory?.defName is not ("Sharp" or "Blunt") ||
             TypedResistance.IsSpellImpact(target,hit))return;
         if(Aspect is not ("aberration" or "fey") && (hit.Def.isRanged || !Position.AdjacentTo8WayOrInside(target.Position)))return;
-        switch(Aspect){
+        switch(SpiritId??Aspect){
+            case "steed":
+                SpendGift(360,BattleCue.Impact);
+                target.stances?.stagger.StaggerFor(180,.35f);
+                return;
+            case "phantom":
+                SpendGift(360,BattleCue.Haste);
+                target.stances?.stagger.StaggerFor(240,.25f);
+                return;
+            case "insect":
+                SpendGift(360,BattleCue.Strike);
+                target.GetComp<OriginComp>()?.PinWithClaw(this);
+                return;
             case "beast":
                 foreach(var offset in GenAdj.AdjacentCells){
                     var cell=target.Position+offset;
@@ -90,6 +138,7 @@ public sealed partial class SummonedPawn
 
 public sealed partial class OriginComp
 {
+    internal void PinWithClaw(Pawn insect)=>ApplyControl(Condition.Restrained,120,insect);
     internal static bool HealNearby(SummonedPawn source){
         Pawn chosen=null;
         float priority=0;

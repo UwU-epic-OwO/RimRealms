@@ -6,7 +6,7 @@ namespace RimDND;
 [Verse.StaticConstructorOnStartup]
 internal sealed partial class DivineArt
 {
-    internal const int Count=75;
+    internal const int Count=485;
     static readonly Texture2D[] cache=new Texture2D[Count];
     const int N=128;
     const int Ink=0x18151e,Gold=0xe8b96b,Light=0xfff5d6,Bronze=0xa46234,Mint=0xa2e1bf,
@@ -109,7 +109,7 @@ internal sealed partial class DivineArt
             16 or 20 or 27 or 67=>Gold,_=>Teal
         };
         Background(hue);
-        PaintSpell(i);
+        if(i>=75)PaintExpansion(i+225);else PaintSpell(i);
         return Texture(Bevel(),N);
     }
 

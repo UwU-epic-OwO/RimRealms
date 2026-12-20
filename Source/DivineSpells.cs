@@ -13,8 +13,8 @@ public sealed partial class OriginComp
     int BlessBonus=>blessEnd>PowerTick?3:0;
     static int DivineIndex(string id)
     {
-        for(int i=ArcanePages;i<Pages.Length;i++)if(Pages[i].id==id)return i;
-        return -1;
+        int i=id==null?-1:SpellLists.Index(id);
+        return i>=ArcanePages?i:-1;
     }
     void ExposeDivine()
     {
@@ -60,11 +60,12 @@ public sealed partial class OriginComp
     static int Limit(string id)=>id switch{"bless"=>3,"massWord" or "massCure"=>6,_=>int.MaxValue};
     static DamageDef RadiantDamage=>DefDatabase<DamageDef>.GetNamed("Beam");
     static float Reach(string id)=>id switch{"cure" or "regenerate" or "deathWard" or "antidote" or "restore" or "greater"=>1.5f,"spare"=>6,"sacred"=>24,_=>18};
-    static bool AutomaticPrayer(string id)=>id is "word" or "cure" or "spare" or "heal" || AutoOffense(id) || AutoDefense(id);
+    static bool AutomaticPrayer(string id)=>id is "rebuke" or "word" or "cure" or "spare" or "heal" || AutoOffense(id) || AutoDefense(id);
     string DivineProblem(string id,int rank,bool releasing,bool automatic)
     {
         int i=DivineIndex(id);
-        if(!AvailablePage(i) || (Pages[i].rank!=rank && !((id=="daggers" || Blast(id)) && rank>Pages[i].rank && rank<=9) && !(rank==0 && OptionalRitual(id))) || !Prepared(id))return "Prepare this spell first";
+        if(!AvailablePage(i) || (Pages[i].rank!=rank && !((id=="daggers" || Blast(id) || StrikeSpell(id) && StrikeUpcast(id)) && rank>Pages[i].rank && rank<=9) && !(rank==0 && OptionalRitual(id))) || !Prepared(id))return "Prepare this spell first";
+        if(id=="rebuke" && !RebukeReady)return "Requires a recent attacker within 18 cells and a free reaction";
         if(!releasing && CastingSpell)return "Already casting";
         if(!releasing && Caster.stances.FullBodyBusy && !(automatic && WeaponRecovery))return "Busy with another action";
         if(divineReady!=null && divineReady.TryGetValue(id,out int end) && end>PowerTick)return "Ready in "+Remaining(end);
@@ -75,7 +76,7 @@ public sealed partial class OriginComp
         if(id=="unseen" && HasServant)return "Already serving this caster";
         if(MaterialProblem(id) is string shortfall)return shortfall;
         if(rank>0 && !Ritual(id,rank) && GiftCast(id,rank,false)==null && !PactAvailable(id,rank) && Capacity(rank)<=SharedUnavailable(rank))return $"Requires a rank {rank} slot";
-        return (Blast(id) || id is "pwk" or "pws" or "hold" or "steel" or "daggers" or "tentacles" or "cloudkill" or "sacred" or "guiding" or "inflict" or "strike" or "sun" or "flare" or "blade" or "weapon" or "spirits" || GraveSpell(id) && id!="falseLife") && Caster.WorkTagIsDisabled(WorkTags.Violent)?"Incapable of violence":null;
+        return (id is "magicJar" or "rebuke" or "stopTime" or "createUndead" || ZoneSpell(id) || Blast(id) || StrikeSpell(id) || ControlSpell(id) || id is "pwk" or "pws" or "hold" or "steel" or "daggers" or "tentacles" or "cloudkill" or "sacred" or "guiding" or "inflict" or "strike" or "sun" or "flare" or "blade" or "weapon" or "spirits" || GraveSpell(id) && id!="falseLife") && Caster.WorkTagIsDisabled(WorkTags.Violent)?"Incapable of violence":null;
     }
     bool Friendly(Pawn p)=>p!=null && p.Spawned && !p.Dead && p.Map==Caster.Map && p.Faction==Caster.Faction &&
         !p.HostileTo(Caster) && p.RaceProps.IsFlesh && RimDndMod.Included(p) && !p.Position.Fogged(p.Map);
@@ -102,7 +103,7 @@ public sealed partial class OriginComp
         if(id is "restore" or "greater"){AimRemedy(id,rank);return;}
         Find.Targeter.BeginTargeting(new TargetingParameters{
             canTargetSelf=true,canTargetPawns=true,canTargetBuildings=false,validator=t=>ManualTarget(id,t.Thing)
-        },t=>OrderCast(id,rank,t.Thing));
+        },t=>OrderCast(id,rank,t.Thing),t=>{if(StrikeSpell(id))PreviewStrike(id,t.Thing as Pawn);});
     }
     IEnumerable<CombatAction> DivineActions()
     {
@@ -121,20 +122,20 @@ public sealed partial class OriginComp
                 };
                 continue;
             }
-            bool self=IsSpirit(id) || id is "shapechange" or "alterSelf" or "earth" or "fey" or "familiar" or "unseen" or "falseLife" or "food" or "mirror" or "spirits" or "blade" or "weapon";
+            bool self=UtilitySelf(id) || IsSpirit(id) || id is "shapechange" or "alterSelf" or "earth" or "fey" or "familiar" or "unseen" or "falseLife" or "food" or "mirror" or "spirits" or "blade" or "weapon";
             yield return new CombatAction{
-                Id=id,Name=page.name,Rank=rank,Kind=TrayKind.Spells,Icon=page.icon,
+                Id=id,Name=page.name,Rank=rank,Kind=id=="rebuke"?TrayKind.Reactions:TrayKind.Spells,Icon=page.icon,
                 Count=(Ritual(id,rank)?"Ritual":rank==0?"Free":CastCost(id,rank))+$" · {Warmup(id,rank)/60f:0.##}s · "+(MentalCast(id)?"Mental":Components(id)),
                 Description=SpellSummary(i),Disabled=CastProblem(id,rank)??(self && !DivineTarget(id,Caster,false)?"Already active":null),
                 CanAuto=AutomaticPrayer(id),CanReserve=rank>0 && AutomaticPrayer(id),
-                Policy=AutoDefense(id)?DefensePolicy(id):AutoOffense(id)?OffensePolicy(id):"Downed or critical / also bleeding or below 70% / any eligible injury. Drafted allies and civilians are eligible.",
-                ChooseRank=id=="daggers" && Capacity(3)>0?ChooseDaggers:Blast(id) && (Capacity(rank+1)>0 || PactTier>rank)?()=>ChooseBlast(id):null,
+                Policy=id=="rebuke"?"Return fire after 20 / 10 / any damage.":AutoDefense(id)?DefensePolicy(id):AutoOffense(id)?OffensePolicy(id):"Downed or critical / also bleeding or below 70% / any eligible injury. Drafted allies and civilians are eligible.",
+                ChooseRank=StrikeSpell(id) && StrikeUpcast(id) && (Capacity(rank+1)>0 || PactTier>rank)?()=>ChooseStrike(id):id=="daggers" && Capacity(3)>0?ChooseDaggers:Blast(id) && (Capacity(rank+1)>0 || PactTier>rank)?()=>ChooseBlast(id):null,
                 RitualCast=OptionalRitual(id)?()=>{
                     var problem=CastProblem(id,0);
-                    if(problem==null)AimPrayer(id,0);
+                    if(problem==null){if(self)BeginSpell(id,0,Caster);else AimPrayer(id,0);}
                     else Messages.Message(problem,Caster,MessageTypeDefOf.RejectInput,false);
                 }:null,
-                Use=()=>{if(FormSpell(id))AimForm(id,rank);else if(self)BeginSpell(id,rank,Caster);else AimPrayer(id,rank);}
+                Use=()=>{if(id=="wish")AimWish();else if(id=="rebuke")BeginSpell(id,rank,rebukeTarget);else if(FormSpell(id))AimForm(id,rank);else if(self)BeginSpell(id,rank,Caster);else AimPrayer(id,rank);}
             };
         }
     }
@@ -191,6 +192,21 @@ public sealed partial class OriginComp
             PayMaterial(id);
             PayCast(id,rank);
             (divineReady??=new())[id]=PowerTick+360;
+            return true;
+        }
+        if(SoulSpell(id) || AnimalSpell(id) || StrikeSpell(id) || ControlSpell(id) || BoonSpell(id) || UtilitySpell(id)){
+            PayMaterial(id);
+            int effective=PayCast(id,rank);
+            (divineReady??=new())[id]=PowerTick+360;
+            if(StrikeSpell(id)){
+                CastStrike(id,target,effective);
+                if(releasingTwin?.Spawned==true && releasingTwin.Map==Caster.Map && StrikeTarget(id,releasingTwin))
+                    CastStrike(id,releasingTwin,effective);
+            }else if(ControlSpell(id))CastControl(id,target,effective);
+            else if(BoonSpell(id))CastBoon(id,target,effective);
+            else if(SoulSpell(id))CastSoul(id,target,effective);
+            else if(AnimalSpell(id))CastAnimal(id,target,effective);
+            else CastUtility(id,target,effective);
             return true;
         }
         if(IsSpirit(id) && !CallSpirit(id))return false;

@@ -559,9 +559,9 @@ public sealed partial class GameProbe : GameComponent
                     planner.Select(PathClass.Wizard);
                     Check(planner.Confirm(),"secondary training");
                     Check(new ClassWindow(c).Selected==PathClass.Wizard,"continue to rank 4");
-                    Check(c.NewPages==10 && !c.Prepared("ray") && !c.Prepared("ray3"),"Ray awaits learning");
+                    Check(c.NewPages==OriginComp.Pages.Count(page=>page.rank>1 && c.AvailablePage(Array.IndexOf(OriginComp.Pages,page))) && !c.Prepared("ray") && !c.Prepared("ray3"),"Ray awaits learning");
                     subject.drafter.Drafted=true;
-                    Check(!c.ChangePage(3) && !c.ChangePage(2) && c.Prepared("shield") && c.NewPages==10,"Drafted spellbook is read only");
+                    Check(!c.ChangePage(3) && !c.ChangePage(2) && c.Prepared("shield") && c.NewPages==OriginComp.Pages.Count(page=>page.rank>1 && c.AvailablePage(Array.IndexOf(OriginComp.Pages,page))),"Drafted spellbook is read only");
                     subject.drafter.Drafted=false;
                     Check(c.ChangePage(3) && c.Learned(3) && c.Prepared("ray3"),"Learn all ray ranks");
                     Check(c.ChangePage(3) && !c.Actions().Any(a=>a.Id=="ray") && c.ChangePage(3),"Unprepare and restore Ray");
@@ -688,7 +688,7 @@ public sealed partial class GameProbe : GameComponent
                     Check(sound!=null && !sound.sustain && !sound.isUndefined && sound.subSounds.Count>0,"Core sound "+cue);
                 }
                 if(frames==260){((MainTabWindow_Inspect)MainButtonDefOf.Inspect.TabWindow).CloseOpenTab();
-                    c.ProbeRestoration(Check);c.ProbeLimbs(Check);c.ProbeReturns(Check);c.ProbeAutoSpells(Check);c.ProbePrayers(Check);subject.drafter.Drafted=false;c.ProbeNecro(Check);c.ProbeServant(Check);c.ProbeFamiliar(Check);c.ProbeFey(Check);c.ProbeGround(Check);c.ProbeSaves(Check);c.ProbeApproach(Check);
+                    c.ProbeRestoration(Check);c.ProbeLimbs(Check);c.ProbeReturns(Check);c.ProbeAutoSpells(Check);c.ProbePrayers(Check);subject.drafter.Drafted=false;c.ProbeNecro(Check);c.ProbeServant(Check);c.ProbeFamiliar(Check);c.ProbeFey(Check);c.ProbeGround(Check);c.ProbeSouls(Check);c.ProbeAnimals(Check);c.ProbeCraft(Check);c.ProbeCalls(Check);c.ProbeUtility(Check);c.ProbeWays(Check);c.ProbeDivinations(Check);c.ProbeStructures(Check);c.ProbeZones(Check);c.ProbeStrikeSpells(Check);c.ProbeBoonSpells(Check);c.ProbeControlSpells(Check);c.ProbeSaves(Check);c.ProbeApproach(Check);
                     c.ProbeResistance(Check);c.ProbePact(Check);c.ProbeTalents(Check);c.ProbeAutomation(Check);c.ProbePassives(Check);c.ProbeMeta(Check);c.ProbeWords(Check);c.ProbeBonds(Check);c.ProbeDeveloper(Check);c.ProbeBarbarian(Check);c.ProbeInstincts(Check);c.ProbePaths(Check);c.ProbeFeatTriggers(Check);c.ProbeStyles(Check);(Find.CurrentMap.mapPawns.FreeColonistsSpawned.FirstOrDefault(x=>x.Awake() && !x.Downed &&
                         !x.WorkTagIsDisabled(WorkTags.Caring) && x.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation))?.GetComp<OriginComp>()??c).ProbeRecoveryFeats(Check);c.ProbeMartialReview(Check);c.ProbeDivineReview(Check);c.ProbeArcaneReview(Check);c.ProbeSpirits(Check);c.ProbeFormCombat(Check);c.ProbeTransformationSpells(Check);c.ProbeForms(Check);c.ProbeMartialMagic(Check);c.ProbeTravel(Check);Messages.Clear();c.PreviewCircle();}
                 if(frames==260 || frames==261)c.PreviewSeal();

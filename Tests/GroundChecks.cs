@@ -116,7 +116,7 @@ public sealed partial class OriginComp
                 check(!ReleaseSpell() && SlotsLeft(rank)==slots,"No charge on invalid "+id);
                 check(BeginGround(id,rank,aim) && ReleaseSpell() && SlotsLeft(rank)==slots-1,"Release "+id);
                 if(wall!=null)check(wall.HitPoints<wall.MaxHitPoints,"Shatter damages steel walls");
-                check(dummy.Dead || dummy.health.hediffSet.hediffs.Any(h=>h is Hediff_Injury),"Damage "+id);
+                check(dummy.Dead || dummy.health.hediffSet.hediffs.Any(h=>h is Hediff_Injury or Hediff_MissingPart),"Damage "+id);
             }finally{
                 if(wall?.Spawned==true)wall.Destroy();
                 if(dummy.Spawned)dummy.Destroy();
@@ -138,7 +138,7 @@ internal sealed partial class Spellbook
         Filter(1,"Rank 2");
         Filter(2,"Wizard");
         Filter(3,"Regular");
-        check(indices.Length==3 && indices.Contains(selected),"Intersect all four filters");
+        check(indices.Length>=3 && indices.Contains(selected) && indices.All(i=>OriginComp.Pages[i].rank==2 && OriginComp.Pages[i].school=="Conjuration" && tags[i][2].Contains("Wizard") && tags[i][3].Contains("Regular")),"Intersect all four filters");
         ShowSchool("Necromancy","repose");
         Filter(3,"Ritual");
         foreach(string source in new[]{"Cleric","Wizard"}){

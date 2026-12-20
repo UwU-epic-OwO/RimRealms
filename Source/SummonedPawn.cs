@@ -23,7 +23,7 @@ public sealed partial class SummonedPawn : Pawn
         summoner=caster;
         heldSlot=slot;
     }
-    string Lifetime=>primal?"Primal companion":BondLabel??$"{Math.Max(0,expires-GenTicks.TicksGame)/2500f:0.#} h left";
+    string Lifetime=>SpiritId=="steed"?"Bound steed":primal?"Primal companion":BondLabel??$"{Math.Max(0,expires-GenTicks.TicksGame)/2500f:0.#} h left";
     bool Expired=>!Sustained && GenTicks.TicksGame>=expires;
     public override void Destroy(DestroyMode mode=DestroyMode.Vanish){
         if(!dissolving && (summoner!=null || anchor!=null))Detach();
@@ -46,7 +46,7 @@ public sealed partial class SummonedPawn : Pawn
         var request=new PawnGenerationRequest(PawnKindDef.Named(kind),caster.Faction,
             tile:caster.Map.Tile,forceGenerateNewPawn:true,canGeneratePawnRelations:false,
             mustBeCapableOfViolence:kind!=Helper,allowPregnant:false,allowFood:false,allowAddictions:false,
-            fixedBiologicalAge:kind==SpiritWolf?3:30,fixedGender:body?.InnerPawn.gender,forceNoBackstory:true,
+            fixedBiologicalAge:kind==SpiritWolf || kind is "RimRealms_Steed" or "RimRealms_Phantom" or "RimRealms_Insect" or "RimRealms_Dragon"?3:30,fixedGender:body?.InnerPawn.gender,forceNoBackstory:true,
             forbidAnyTitle:true,forceNoGear:true);
         var pawn=(SummonedPawn)PawnGenerator.GeneratePawn(request);
         pawn.anchor=body;
@@ -162,7 +162,7 @@ public sealed partial class SummonedPawn : Pawn
         Destroy(DestroyMode.Vanish);
     }
 
-    internal bool CanEquip(Thing item)=>!Peaceful && SpiritId!="beast" && item!=null && item.Spawned && item.Map==Map && !item.Position.Fogged(Map) &&
+    internal bool CanEquip(Thing item)=>!Peaceful && RaceProps.Humanlike && SpiritId!="beast" && item!=null && item.Spawned && item.Map==Map && !item.Position.Fogged(Map) &&
         (item is Apparel ? ApparelUtility.HasPartsToWear(this,item.def) : item.def.IsWeapon && item.def.equipmentType==EquipmentType.Primary) &&
         this.CanReserveAndReach(item,PathEndMode.Touch,Danger.Deadly);
     internal bool OrderGear(Thing item)=>CanEquip(item) && jobs.TryTakeOrderedJob(
@@ -186,7 +186,7 @@ public sealed partial class SummonedPawn : Pawn
         foreach(var g in PawnAttackGizmoUtility.GetAttackGizmos(this))yield return g;
         if(Aspect!=null)yield return SpiritToggle();
         if(equipment!=null)foreach(var g in equipment.GetGizmos())yield return g;
-        if(SpiritId!="beast")yield return new Command_Action{
+        if(RaceProps.Humanlike && SpiritId!="beast")yield return new Command_Action{
             defaultLabel="Equip gear",defaultDesc="Choose clothing, armor or a weapon on the ground.",
             icon=FeatureArt.Atlas,iconTexCoords=FeatureArt.UV(FeatureArt.Armor),
             action=()=>Find.Targeter.BeginTargeting(new TargetingParameters{canTargetItems=true,

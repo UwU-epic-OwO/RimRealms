@@ -40,13 +40,15 @@ public sealed partial class OriginComp
         Scribe_Deep.Look(ref greaseField,"rrGrease");
         Scribe_Deep.Look(ref focusField,"rrConcentration");
     }
-    static bool GroundSpell(string id)=>Blast(id) || id is "circle" or "teleport" or "gate" or "fog" or "steel" or "grease" or "web" or "daggers" or "misty" or "door" or "tentacles" or "cloudkill";
+    static bool GroundSpell(string id)=>CallSpell(id) || CraftSpell(id) || DivinationSpell(id) || WaySpell(id) || StructureSpell(id) || ZoneSpell(id) || UtilityGround(id) || Blast(id) || id is "circle" or "teleport" or "gate" or "fog" or "steel" or "grease" or "web" or "daggers" or "misty" or "door" or "tentacles" or "cloudkill";
     static bool Blink(string id)=>id is "teleport" or "steel" or "misty" or "door";
     static float FieldRadius(string id)=>id switch{
+        _ when ZoneSpell(id)=>ZoneRadius(id),
+        _ when UtilityGround(id)=>UtilityData.Book[id].radius,
         "thunderwave" or "fireball"=>4f,"iceStorm"=>5f,"shatter"=>2.5f,
         "fog"=>3.5f,"grease"=>2.5f,"web" or "tentacles"=>3.5f,"daggers"=>1.5f,"cloudkill"=>4.5f,_=>0
     };
-    static int GroundRange(string id)=>id switch{"thunderwave"=>4,"circle"=>6,"gate" or "door"=>36,"misty" or "steel"=>12,_=>24};
+    static int GroundRange(string id)=>CallSpell(id)?12:CraftSpell(id)?18:DivinationSpell(id)?DivinationRange(id):WaySpell(id)?WayRange(id):StructureSpell(id)?StructureRange(id):ZoneSpell(id)?ZoneRange(id):id switch{"thunderwave"=>4,"circle"=>6,"gate" or "door"=>36,"misty" or "steel"=>12,_=>24};
     static int DaggerDamage(int rank)=>14+7*(rank-2);
     void ChooseDaggers(){
         var options=new System.Collections.Generic.List<FloatMenuOption>();
@@ -82,6 +84,12 @@ public sealed partial class OriginComp
     bool GroundTarget(string id,IntVec3 cell){
         if(!Caster.Spawned)return false;
         var map=Caster.Map;
+        if(CallSpell(id))return CallAim(id,cell);
+        if(CraftSpell(id))return CraftAim(id,cell);
+        if(DivinationSpell(id))return DivinationAim(id,cell);
+        if(WaySpell(id))return WayAim(id,cell);
+        if(StructureSpell(id))return StructureAim(id,cell);
+        if(UtilityGround(id))return UtilityAim(id,cell);
         return cell.InBounds(map) && (cell!=Caster.Position || id is not ("thunderwave" or "lightningBolt")) && (id!="steel" || SteelTargets(cell).Any()) && !cell.Fogged(map) &&
             (id=="teleport" || Caster.Position.InHorDistOf(cell,GroundRange(id))) &&
             (id!="gate" || !Caster.Position.InHorDistOf(cell,3f)) &&
@@ -136,8 +144,10 @@ public sealed partial class OriginComp
             validator=t=>t.Map==Caster.Map && GroundTarget(id,t.Cell) && (party==null || PartyLandings(party,t.Cell)!=null) && (passenger==null || PassengerLanding(t.Cell).IsValid)
         },t=>BeginGround(id,rank,t.Cell,passenger,party),t=>{
             if(!Caster.Spawned || Find.CurrentMap!=Caster.Map)return;
-            if(id!="teleport")GenDraw.DrawRadiusRing(Caster.Position,GroundRange(id));
-            if(Blast(id) && t.IsValid && GroundTarget(id,t.Cell))PreviewBlast(id,t.Cell);
+            if(id!="teleport" && GroundRange(id)<55)GenDraw.DrawRadiusRing(Caster.Position,GroundRange(id));
+            if(StructureSpell(id) && t.IsValid)StructurePreview(id,t.Cell);
+            else if(ZoneSpell(id) && t.IsValid && GroundTarget(id,t.Cell))PreviewZone(id,t.Cell);
+            else if(Blast(id) && t.IsValid && GroundTarget(id,t.Cell))PreviewBlast(id,t.Cell);
             else if(FieldRadius(id)>0 && t.IsValid && GroundTarget(id,t.Cell))
                 GenDraw.DrawRadiusRing(t.Cell,FieldRadius(id),Color.yellow,c=>FieldReaches(t.Cell,c,Caster.Map));
         });
@@ -153,7 +163,7 @@ public sealed partial class OriginComp
         if(party!=null && (id!="teleport" || PartyLandings(party,cell)==null))return false;
         var s=Ledger;
         s.party=party?.ToList();
-        s.target=passenger;s.passengerLanding=landing;
+        s.target=id=="greatGate"?cell.GetFirstPawn(Caster.Map):passenger;s.passengerLanding=landing;
         s.cast=id;s.rank=rank;s.destination=cell;s.origin=Caster.Position;
         PlanMeta(id,rank);
         int ticks=Warmup(id,rank);
@@ -170,11 +180,19 @@ public sealed partial class OriginComp
         var party=spells.party;
         var arrivals=party==null?null:PartyLandings(party,cell);
         bool valid=(party==null || id=="teleport" && arrivals!=null) && CastProblem(id,rank,true)==null && GroundTarget(id,cell) &&
-            (landing.IsValid?CanCarryPassenger(id) && DoorPassenger(passenger) && DoorLanding(cell,landing):passenger==null);
+            (id=="greatGate"?passenger!=null && passenger==cell.GetFirstPawn(Caster.Map):landing.IsValid?CanCarryPassenger(id) && DoorPassenger(passenger) && DoorLanding(cell,landing):passenger==null);
         CancelCast(valid);
         if(!valid)return false;
+        PayMaterial(id);
         rank=PayCast(id,rank);
         (divineReady??=new())[id]=PowerTick+360;
+        if(CallSpell(id)){CastCall(id,cell,rank);return true;}
+        if(CraftSpell(id)){CastCraft(id,cell,rank);return true;}
+        if(DivinationSpell(id)){CastDivination(id,cell,rank);return true;}
+        if(WaySpell(id)){CastWay(id,cell,rank);return true;}
+        if(StructureSpell(id)){CastStructure(id,cell,rank);return true;}
+        if(ZoneSpell(id)){CastZone(id,cell,rank);return true;}
+        if(UtilityGround(id)){UtilityRelease(id,cell);return true;}
         if(Blast(id)){ReleaseBlast(id,rank,cell);return true;}
         if(id=="fog"){
             foreach(var c in GenRadial.RadialCellsAround(cell,FieldRadius(id),true))

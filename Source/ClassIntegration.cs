@@ -39,7 +39,16 @@ public sealed partial class OriginComp
     internal int Today => GenTicks.TicksGame/60000==xpDay ? xpToday : 0;
     void ExposeClass()
     {
+        ExposeSoul();
         ExposeDefeat();
+        ExposeBoons();
+        Scribe_Collections.Look(ref utilityEffects,"rrUtilityEffects",LookMode.Value,LookMode.Value);
+        ExposeAnimals();
+        ExposeCraft();
+        ExposeHighMagic();
+        ExposeWays();
+        ExposeZoneSpells();
+        ExposeStrikeSpells();
         ExposeBlows();
         if(Scribe.mode!=LoadSaveMode.Saving || sustainedSpells?.Count>0)
             Scribe_Collections.Look(ref sustainedSpells,"rrSustainedSpells",LookMode.Value);
@@ -104,6 +113,7 @@ public sealed partial class OriginComp
     public override void PostPreApplyDamage(ref DamageInfo dinfo, out bool absorbed)
     {
         absorbed=false;
+        if(ControlPhased){absorbed=true;return;}
         if(dinfo.Instigator is Pawn attacker && !dinfo.Def.isRanged && !dinfo.Def.isExplosive &&
             dinfo.Def.armorCategory!=null && attacker.GetComp<OriginComp>()?.IsMist==true){absorbed=true;return;}
         Contact(dinfo.Instigator as Pawn);
@@ -111,6 +121,8 @@ public sealed partial class OriginComp
         FeatDefense(ref dinfo);
         ReviewDefense(ref dinfo);
         TypedDamage(ref dinfo,ref absorbed);
+        if(absorbed)return;
+        BoonImpact(ref dinfo,ref absorbed);
         if(absorbed)return;
         DivineIntervene(ref dinfo,ref absorbed);
         if(absorbed)return;
@@ -144,6 +156,10 @@ public sealed partial class OriginComp
     public override void CompTickInterval(int delta)
     {
         TickConditions();
+        TickBoons();
+        TickAnimalMessenger();
+        TickCraft();
+        TickUtility();
         TickForm();
         TickDivine(delta);
         if(companion!=null)TickCompanion();
@@ -231,6 +247,9 @@ public sealed class ClassPart : StatPart
             c.guidanceUntil>GenTicks.TicksGame && RimDndMod.Included(pawn)?1.25:1;
         guidance*=c.PaladinFactor(parentStat.defName);
         guidance*=c.CompanionFactor(parentStat.defName);
+        guidance*=c.UtilityFactor(parentStat.defName);
+        guidance*=c.ControlFactor(parentStat.defName);
+        guidance*=c.BoonFactor(parentStat.defName);
         guidance*=c.FormFactor(parentStat.defName);
         if(!c.Active || c.LostTraining)return guidance;
         return guidance*c.Build.Factor(parentStat.defName)*c.PowerFactor(parentStat.defName)*c.HeroFactor(parentStat.defName);

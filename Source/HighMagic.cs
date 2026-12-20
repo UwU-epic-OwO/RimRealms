@@ -1,0 +1,71 @@
+using System;
+using System.Linq;
+using System.Collections.Generic;
+using RimWorld;
+using Verse;
+
+namespace RimDND;
+public sealed partial class OriginComp
+{
+    // Keep choices on the caster so a save made during the warmup resumes the same wish.
+    int wishChoice,rebukeEnd;
+    Pawn rebukeTarget;
+    void ExposeHighMagic(){
+        Scribe_Values.Look(ref wishChoice,"rrWishChoice");
+        Scribe_Values.Look(ref rebukeEnd,"rrRebukeEnd");
+        Scribe_References.Look(ref rebukeTarget,"rrRebukeTarget");
+    }
+    void AimWish(){
+        void Request(int choice){
+            if(CastingSpell || !SpellReady)return;
+            wishChoice=choice;
+            BeginSpell("wish",9,Caster);
+        }
+        Find.WindowStack.Add(new FloatMenu(new List<FloatMenuOption>{
+            new("Restoration · heal fresh injuries and blood loss across the colony",()=>Request(0)),
+            new("Renewal · recover spent shared slots of ranks 1–8",()=>Request(1)),
+            new("Protection · grant allies 100 temporary HP for one day",()=>Request(2))
+        }));
+    }
+    void GrantWish(){
+        if(wishChoice==1){
+            for(int i=1;i<9;i++)Ledger.returns[i]?.Clear();
+            Invalidate();
+        }else foreach(var p in Caster.Map.mapPawns.FreeColonistsSpawned.ToArray()){
+            var other=p.GetComp<OriginComp>();
+            if(other==null || !p.RaceProps.IsFlesh || p.Dead)continue;
+            if(wishChoice==0){
+                HealWounds(p,1000);
+                var loss=p.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.BloodLoss);
+                if(loss!=null)p.health.RemoveHediff(loss);
+            }else other.GrantTemp(100,"Wish",PowerTick+SlotDay);
+            CombatFeedback.Play(BattleCue.Grace,p.DrawPos,p.Map,false);
+        }
+        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,"Wish granted");
+    }
+    void RecordRebuke(DamageInfo hit,float amount){
+        if(amount<=0 || !Active || !AvailablePage(DivineIndex("rebuke")) || hit.Instigator is not Pawn p ||
+            p==Caster || !p.Spawned || !Caster.Spawned || p.Map!=Caster.Map || !p.HostileTo(Caster))return;
+        rebukeTarget=p;
+        rebukeEnd=PowerTick+180;
+        if(CanAutomate && !CastingSpell && Auto("rebuke",amount>=20?1:amount>=10?2:3,CastSlots("rebuke",1)<=1))
+            BeginSpell("rebuke",1,p,true);
+    }
+    bool RebukeReady=>rebukeTarget?.Spawned==true && rebukeTarget.Map==Caster.Map && rebukeEnd>PowerTick &&
+        reactionUntil<=PowerTick && !rebukeTarget.Downed && rebukeTarget.HostileTo(Caster) && InSight(Caster,rebukeTarget,18);
+    void HighMagic(string id,Pawn p,int rank){
+        switch(id){
+            case "wish":GrantWish();break;
+            case "stopTime":
+                foreach(var foe in PrayerEnemies(Caster,18))
+                    foe.GetComp<OriginComp>()?.ApplyControl(Condition.Stunned,360,Caster);
+                break;
+            case "rebuke":
+                reactionUntil=PowerTick+360;
+                rebukeTarget=null;
+                int harm=22+(rank-1)*8;
+                PrayerHit(p,id,DamageDefOf.Burn,SpellSaved(id,p)?harm/2:harm);
+                break;
+        }
+    }
+}

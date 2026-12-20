@@ -44,6 +44,14 @@ internal static class SpellLists
         [(C.Warlock,"Great Old One")]=List("grease tentacles")
     };
 
+    static SpellLists(){
+        foreach(var p in OriginComp.Pages){
+            string classes=OriginComp.ExtraClasses(p.id);
+            if(classes==null)continue;
+            foreach(string name in classes.Split(' ',StringSplitOptions.RemoveEmptyEntries))
+                common[Enum.Parse<C>(name)].Add(p.id);
+        }
+    }
     internal static int Required(C c,string sub,int i)
     {
         var page=OriginComp.Pages[i];

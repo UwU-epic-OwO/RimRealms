@@ -12,7 +12,7 @@ public sealed partial class OriginComp
     // Store exceptions by stable spell ID. Reordering the book cannot shift preparation.
     HashSet<string> toLearn,unprepared;
     internal const int ArcanePages=5;
-    internal static readonly (string id,string name,int rank,int icon,string school,string detail)[] Pages={
+    internal static readonly (string id,string name,int rank,int icon,string school,string detail)[] Pages=new (string,string,int,int,string,string)[]{
         ("bolt","Fire Bolt",0,FeatureArt.Bolt,"Evocation","You hurl a mote of flame at a creature. The bolt can ignite the ground or strike a creature in its path."),
         ("armor","Mage Armor",1,FeatureArt.Armor,"Abjuration","Shimmering plates of force guard your torso, neck, shoulders, arms and legs as well as a suit of steel plate. For each hit, the stronger of your worn armor and the spell protects the struck part. Shields work normally."),
         ("shield","Shield",1,FeatureArt.Slot,"Abjuration","A barrier springs up before you. If you raise it in response to a blow, it protects you from that blow as well."),
@@ -93,7 +93,7 @@ public sealed partial class OriginComp
         ("fireball","Fireball",3,172,"Evocation","A spark blossoms into a roaring ball of flame. Each creature in the area takes 34 fire damage. The ground can catch fire, and the flames can spread."),
         ("lightningBolt","Lightning Bolt",3,173,"Evocation","A stroke of lightning leaps from your hand to the chosen point. Each creature along the line takes 38 lightning damage."),
         ("iceStorm","Ice Storm",4,174,"Evocation","A sudden hailstorm pelts the area with shards of ice. Each creature there takes 32 cold damage and staggers for 3 seconds.")
-    };
+    }.Concat(ControlPages).Concat(BoonPages).Concat(StrikePages).Concat(SoulPages).Concat(AnimalPages).Concat(CallPages).Concat(CraftPages).Concat(DivinationPages).Concat(WayPages).Concat(StructurePages).Concat(ZonePages).Concat(UtilityPages).ToArray();
     internal int DivineRank=>Math.Min(9,((build?.Rank(PathClass.Cleric)??0)+1)/2);
     internal bool HasBook=>Active && build!=null && Array.Exists(SpellSources,mask=>mask!=0);
     internal static bool GraveSpell(string id)=>id is "animate" or "chill" or "falseLife" or "enfeeble" or "drain" or "blight";
@@ -153,7 +153,7 @@ internal sealed partial class Spellbook
     readonly string[] filters=new string[Labels.Length];
     readonly string[][][] tags=new string[OriginComp.Pages.Length][][];
     static IEnumerable<string> Actions(string id,int rank){
-        if(!OriginComp.Ritual(id,rank))yield return id=="shield"?"Reaction":"Regular";
+        if(!OriginComp.Ritual(id,rank))yield return id is "shield" or "rebuke"?"Reaction":"Regular";
         if(OriginComp.OptionalRitual(id) || OriginComp.Ritual(id,rank))yield return "Ritual";
     }
     bool Matches(int i,int skip=-1){
@@ -219,6 +219,27 @@ internal sealed partial class Spellbook
         TextLine(r,text,active||hot?Gold:Light,Mid);
         return Widgets.ButtonInvisible(r);
     }
+    void Manage(){
+        var shown=indices.Where(owner.Learned).ToArray();
+        var stored=shown.Where(i=>!owner.Prepared(OriginComp.Pages[i].id)).ToArray();
+        var ready=shown.Except(stored).ToArray();
+        var fresh=indices.Where(i=>owner.AvailablePage(i) && !owner.Learned(i)).ToArray();
+        var menu=new List<FloatMenuOption>();
+        void Add(string label,int[] group,bool prepare){
+            if(group.Length==0)return;
+            menu.Add(new FloatMenuOption($"{label} ({group.Length})",()=>{
+                foreach(int i in group)
+                    if(owner.Learned(i) && owner.Prepared(OriginComp.Pages[i].id)!=prepare)owner.ChangePage(i);
+            }));
+        }
+        Add("Prepare shown spells",stored,true);
+        Add("Store shown spells",ready,false);
+        if(owner.Wizard>=5 && fresh.Length>0)
+            menu.Add(new FloatMenuOption($"Learn and prepare shown spells ({fresh.Length})",()=>{
+                foreach(int i in fresh)if(!owner.Learned(i))owner.ChangePage(i);
+            }));
+        if(menu.Count>0)Find.WindowStack.Add(new FloatMenu(menu));
+    }
     internal void Draw(Rect area)
     {
         Widgets.BeginGroup(area);
@@ -229,16 +250,22 @@ internal sealed partial class Spellbook
             for(int i=0;i<OriginComp.Pages.Length;i++)if(owner.Learned(i)){
                 learned++;if(owner.Prepared(OriginComp.Pages[i].id))ready++;
             }
-            if(owner.Wizard>=5 && owner.NewPages>0 && owner.PreparationLock==null && filters.All(f=>f==null)){
-                TextLine(new(2,0,left-129,29),$"{ready} ready · {owner.NewPages} new",Style.Muted);
-                if(Link(new(left-129,0,125,27),"Memorize all"))
-                    for(int j=0;j<OriginComp.Pages.Length;j++)if(owner.AvailablePage(j) && !owner.Learned(j))owner.ChangePage(j);
+            bool filtered=filters.Any(f=>f!=null);
+            bool manage=owner.PreparationLock==null && indices.Any(i=>owner.Learned(i) || owner.Wizard>=5 && owner.AvailablePage(i));
+            float right=left;
+            if(manage){
+                var button=new Rect(right-82,0,78,27);
+                TooltipHandler.TipRegion(button,"Prepare or store the spells shown by these filters.");
+                if(Link(button,"Manage"))Manage();
+                right-=84;
             }
-            else if(indices.Length==all.Length && filters.All(f=>f==null))
-                TextLine(new(2,0,left,29),$"{learned} learned   ·   {ready} prepared   ·   {owner.NewPages} new",Style.Muted);
-            else{
-                TextLine(new(2,0,left-94,29),$"{indices.Length} of {all.Length} spells",Style.Muted);
-                if(Link(new(left-94,0,90,27),"Clear filters")){
+            if(!filtered){
+                var counts=new Rect(2,0,right-4,29);
+                TextLine(counts,$"{ready} ready · {owner.NewPages} new",Style.Muted);
+                TooltipHandler.TipRegion(counts,$"{learned} learned · {ready} prepared · {owner.NewPages} new");
+            }else{
+                TextLine(new(2,0,right-68,29),$"{indices.Length} of {all.Length}",Style.Muted);
+                if(Link(new(right-66,0,62,27),"Clear")){
                     Array.Clear(filters,0,filters.Length);
                     Filter(0,null);
                 }
@@ -249,7 +276,7 @@ internal sealed partial class Spellbook
                 Dropdown(new Rect((f%2)*left/2,30+(f/2)*30,left/2-4,28),f);
             Widgets.BeginScrollView(new Rect(0,top,left,foot-top-1),ref listScroll,new Rect(0,0,left-19,indices.Length*row));
             left-=19;
-            try{for(int n=0;n<indices.Length;n++){
+            try{for(int n=Math.Max(0,(int)(listScroll.y/row)-1);n<indices.Length && n*row<listScroll.y+foot;n++){
                 int i=indices[n];
                 var entry=OriginComp.Pages[i];
                 bool known=owner.Learned(i),open=owner.AvailablePage(i),on=owner.Prepared(entry.id);

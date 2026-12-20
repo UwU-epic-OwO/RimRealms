@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using RimWorld;
 using Verse;
 
@@ -7,9 +8,9 @@ namespace RimDND;
 public sealed partial class OriginComp
 {
     // Try control before damage and leave persistent fields and fire placement to the player.
-    static readonly string[] OffensiveOrder={
+    static readonly string[] OffensiveOrder=new string[]{
         "silence","hold","enfeeble","flare","sun","drain","inflict","guiding","blight","chill","sacred"
-    };
+    }.Concat(StrikePages.Where(p=>StrikeSingle(p.id)).OrderByDescending(p=>p.rank).Select(p=>p.id)).ToArray();
     static readonly string[] DefensiveOrder={"mirror","falseLife","spirits","blade","weapon"};
     static bool AutoDefense(string id)=>Array.IndexOf(DefensiveOrder,id)>=0;
     static string DefensePolicy(string id)=>id switch{
@@ -34,7 +35,7 @@ public sealed partial class OriginComp
         return false;
     }
     static bool AutoOffense(string id)=>Array.IndexOf(OffensiveOrder,id)>=0;
-    bool FocusFree=>formFocus==null && held==null && focusField==null && !Hasted && !MarkActive;
+    bool FocusFree=>!ZoneFocused && !StrikeFocused && !BoonFocused && !ControlFocused && formFocus==null && held==null && focusField==null && !Hasted && !MarkActive;
     static string OffensePolicy(string id)
     {
         if(id=="sacred")return SpellPolicy;
@@ -59,6 +60,7 @@ public sealed partial class OriginComp
     {
         if(!OffensiveCandidate(p) || Mode(id)==AutoMode.Off ||
             !p.Position.InHorDistOf(Caster.Position,8*(int)Mode(id)))return false;
+        if(StrikeSpell(id))return StrikeSingle(id) && StrikeTarget(id,p) && InCastPosition(id,p);
         if(id=="sacred")return true;
         if(!p.HostileTo(Caster) || !InCastPosition(id,p) ||
             !(GraveSpell(id)?GraveCandidate(id,p):PrayerCandidate(id,p)))return false;

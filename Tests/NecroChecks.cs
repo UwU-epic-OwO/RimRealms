@@ -16,7 +16,7 @@ public sealed partial class OriginComp
             var path=PathClass.Wizard;
             check(Advance(path,build.NeedsTraining(path)?build.AvailableTrainings(path)[0]:"","",n==3?"Evocation":"",null),"Wizard "+n);
         }
-        check(NewPages==25 && !AvailablePage(DivineIndex("cure")),"Wizard unlocks");
+        check(NewPages==Enumerable.Range(0,Pages.Length).Count(i=>Pages[i].rank>1 && AvailablePage(i)) && NewPages>=25 && !AvailablePage(DivineIndex("cure")),"Wizard unlocks");
         for(int i=0;i<Pages.Length;i++)if(AvailablePage(i) && !Learned(i))check(ChangePage(i),"Learn "+Pages[i].name);
         check(BeginSpell("falseLife",1,Caster) && ReleaseSpell() && TempHP==16 && !BeginSpell("falseLife",1,Caster),"Manual False Life");
         temporary.end=PowerTick;

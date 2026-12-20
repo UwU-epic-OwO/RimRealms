@@ -255,10 +255,10 @@ public sealed partial class OriginComp
     }
     // Manual scans repeat the true-form labels on demand. Watch only announces a new contact.
     // This transient set holds no pawn references and drops entries when they go out of sight.
-    int RevealHidden(bool manual){
+    int RevealHidden(bool manual,IntVec3? projection=null){
         HashSet<int> current=new();
         foreach(var p in Caster.Map.mapPawns.AllPawnsSpawned.ToArray()){
-            if(!p.Spawned || p.Position.Fogged(Caster.Map) || !InSight(Caster,p,16))continue;
+            if(!p.Spawned || p.Position.Fogged(Caster.Map) || (projection.HasValue?!p.Position.InHorDistOf(projection.Value,24):!InSight(Caster,p,16)))continue;
             var subject=p.GetComp<OriginComp>();
             bool invisible=p.IsPsychologicallyInvisible();
             bool veiled=subject?.Controlled(Condition.Veiled)==true;

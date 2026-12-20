@@ -2,13 +2,19 @@
 
 The [shared creature design](CreatureDesign.md) defines how the following content packs and adapters should fit together before any of them ship.
 
-## Current priority
+## First milestone after spell implementation
 
-Finish character building and magic before starting the creature roadmap. Keep Core playable without optional content packs.
+- [ ] Run the [mixed-colony test](CreatureDesign.md#prove-the-design-with-one-mixed-colony) with vanilla, native and external monsters and ancestries, a bonded animal, a summon and a transformed pawn. Build the shared resolver and an inspector against this group before expanding any roster. Verify death, XP, anatomy, ability ownership, duplicate prevention and save reload together.
+
+## Core release checks
+
+- [ ] When dimensions exist, extend Gate, Plane Shift, Astral Projection and Demiplane through the shared travel rules. Keep their local uses available.
 
 - [ ] Review all 12 classes and 48 subclasses through level 20. Check that feat choices, training, expertise, multiclass progression and ability point spending produce the effects shown in the planner and character sheet.
 - [ ] Finish class and subclass powers alongside the spells they depend on. Review remaining temporary effects against the [class action notes](ClassActions.md).
-- [ ] Complete spell lists by class and school. Verify preparation, targeting, components, saving throws, concentration, reactions, metamagic, autocasting and resource recovery against the [ability design](Abilities.md).
+- [x] Cover the 339-name reference index with 337 spellbook entries and two class actions. See [spell coverage and adaptations](SpellCoverage.md).
+- [ ] Playtest each school with single-class and multiclass casters. Verify preparation, targeting, components, saving throws, concentration, reactions, metamagic, autocasting and resource recovery against the [ability design](Abilities.md).
+- [ ] Repeat save and reload with a fresh colony and persistent pawns. The isolated class test logs missing think nodes on loading its old fixture and pawn or corpse references without deep saves during test saves. Verify whether either occurs outside the test harness.
 - [ ] Playtest the full path from a new character to a high-level multiclass caster. Include interrupted casts, save and reload, and clear feedback in both the spellbook and combat trays.
 
 ## Later roadmap

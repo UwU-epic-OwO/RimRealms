@@ -66,10 +66,11 @@ public sealed partial class OriginComp
                     !labels.Add(cmd.defaultLabel) || cmd.defaultLabel is "Choose class" or "Level up")
                     throw new InvalidOperationException($"Invalid or duplicate command for {context}: {gizmo}");
             }
+            if(labels.Contains("Spells +"))labels.Add("Spells");
             var commands=Actions().ToArray();
             if(commands.Any(a=>a.Use==null || string.IsNullOrWhiteSpace(a.Name) || string.IsNullOrWhiteSpace(a.Id) ||
                 !labels.Contains(a.Kind.ToString())) || commands.Select(a=>a.Id).Distinct().Count()!=commands.Length)
-                throw new InvalidOperationException($"Missing tray, duplicate or invalid ability in {context}");
+                throw new InvalidOperationException($"Invalid commands in {context}: "+string.Join(", ",commands.Where(a=>a.Use==null || string.IsNullOrWhiteSpace(a.Name) || string.IsNullOrWhiteSpace(a.Id) || !labels.Contains(a.Kind.ToString()) || commands.Count(b=>b.Id==a.Id)>1).Select(a=>a.Id+"/"+a.Kind).Take(10)));
             labels=commands.Select(a=>a.Name).ToHashSet();
             foreach (var path in HeroClasses)
             {

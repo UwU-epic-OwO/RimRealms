@@ -38,6 +38,7 @@ public sealed partial class OriginComp
         get
         {
             var parts = new List<string>();
+            parts.AddRange(BoonSummary());
             if(TempHP>0)parts.Add(TempSummary);
             if(bastion>0)parts.Add($"Bastion of Law {bastion:0.#}");
             if(dragonWard>0)parts.Add($"Draconic ward {dragonWard:0.#}");

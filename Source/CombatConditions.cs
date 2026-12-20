@@ -78,7 +78,7 @@ public sealed partial class OriginComp
     bool GripValid=>grappler is {Spawned:true,Downed:false,Dead:false} && Caster.Spawned && grappler.Map==Caster.Map &&
         grappler.Position.AdjacentTo8WayOrInside(Caster.Position) && grappler.Awake() &&
         grappler.stances?.stunner?.Stunned!=true && grappler.equipment?.Primary==null && grappler.HostileTo(Caster);
-    internal bool MindImmune(bool fear)=>!LostTraining && PathIs(C.Barbarian,6,"Berserker") && Raging ||
+    internal bool MindImmune(bool fear)=>MindBlankBoon || (fear?FearlessBoon:PureBoon) || !LostTraining && PathIs(C.Barbarian,6,"Berserker") && Raging ||
         (fear?HasAura(10):HasAura(7,DevotionOath));
     bool CanInfluence(bool fear)=>Caster.Spawned && !Caster.Dead && !Caster.Downed && Caster.Awake() &&
         Caster.RaceProps.IsFlesh && Caster.GetStatValue(StatDefOf.PsychicSensitivity)>0 &&
@@ -117,6 +117,8 @@ public sealed partial class OriginComp
         }
     }
     void ApplyControl(Condition kind,int ticks,Pawn source){
+        if(kind==Condition.Prone && SureFootedBoon)return;
+        if(FreeMoveBoon && kind is Condition.Restrained or Condition.Grappled)return;
         if(!Caster.Spawned || Caster.Dead || Caster.Downed || ticks<=0)return;
         int end=PowerTick+ticks;
         switch(kind){

@@ -65,7 +65,8 @@ internal static class FeatureArt
     internal static Rect UV(int i)=>new((i%4)*.25f,(3-i/4)*.25f,.25f,.25f);
     internal static void Draw(int id,float x,float y,float size,float brightness=1)
     {
-        if(id>=100 && id<100+DivineArt.Count) DivineArt.Draw(id-100,x,y,size,brightness);
+        if(id>=300 && id<710) DivineArt.Draw(id-225,x,y,size,brightness);
+        else if(id>=100 && id<175) DivineArt.Draw(id-100,x,y,size,brightness);
         else if(id>=0 && id<16) IconFinish.Draw(Atlas,UV(id),x,y,size,brightness);
         else IconFinish.Draw(DivineArt.Emblem(id),new Rect(0,0,1,1),x,y,size,brightness);
     }

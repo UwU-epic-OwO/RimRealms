@@ -60,6 +60,11 @@ public sealed partial class OriginComp
     internal static int Interval(int con,int wis)=>Math.Max(180,360-15*(Math.Max(0,con)+Math.Max(0,wis)));
     internal int RetryTicks=>Interval(SaveMod(CON),SaveMod(WIS));
     static Ability? SaveAbility(string id)=>id switch{
+        "magicJar"=>CHA, "rebuke"=>DEX, "magicalSilence"=>CON,
+        _ when AnimalSpell(id)=>AnimalSave(id),
+        _ when ZoneSpell(id)=>ZoneSave(id),
+        _ when StrikeSpell(id)=>StrikeSave(id),
+        _ when ControlSpell(id)=>ControlSave(id),
         "pws" or "enfeeble" or "blight" or "inflict" or "sun" or "cloudkill" or "thunderwave" or "shatter"=>CON,
         "poly" or "truePoly" or "hold" or "spirits"=>WIS,
         "grease" or "web" or "tentacles" or "sacred" or "strike" or "flare" or "blade" or "fireball" or "iceStorm" or "lightningBolt"=>DEX,
@@ -70,6 +75,12 @@ public sealed partial class OriginComp
         return 8+Proficiency+stat;
     }
     static string SaveRule(string id)=>id switch{
+        "magicalSilence"=>"The spell continues",
+        "magicJar"=>"Negates possession",
+        _ when AnimalSpell(id)=>AnimalRule(id),
+        _ when ZoneSpell(id)=>ZoneRule(id),
+        _ when StrikeSpell(id)=>StrikeRule(id),
+        _ when ControlSpell(id)=>ControlRule(id),
         "pws"=>"No initial save. Repeat every 6 seconds or sooner with high CON and WIS.",
         "poly" or "truePoly"=>"Hostile creatures negate the transformation on a success",
         "hold" or "enfeeble" or "web" or "grease"=>"Negates the effect",
@@ -81,7 +92,7 @@ public sealed partial class OriginComp
         "cloudkill"=>"Half toxic buildup",
         _=>"Half damage"
     };
-    static bool CanRetry(string id)=>id is "hold" or "enfeeble" or "web" or "grease" or "tentacles";
+    static bool CanRetry(string id)=>ControlSpell(id) && ControlRetry(id) || id is "magicJar" or "hold" or "enfeeble" or "web" or "grease" or "tentacles";
     bool SpellSaved(string id,Pawn victim,bool retry=false,int? dc=null){
         var defender=victim.GetComp<OriginComp>();
         return defender!=null && SaveAbility(id) is Ability a &&
@@ -94,6 +105,7 @@ public sealed partial class OriginComp
             ability=ability,die=Rand.RangeInclusive(1,20),modifier=SaveMod(ability)+PaladinSaveBonus+InstinctSave(ability),
             proficiency=SaveTrained(ability)?Proficiency:0,dc=dc,effect=effect,retry=retry
         };
+        roll.modifier+=ConsumeSliver()+BoonSaveBonus;
         bool stagger=staggerSaveUntil>PowerTick;
         if(stagger)staggerSaveUntil=0;
         bool advantage=Active && !LostTraining && (Build.HasFeat("War Caster") && effect.StartsWith("Concentration") ||
@@ -149,6 +161,7 @@ public sealed partial class OriginComp
     int weakenNext,weakenDC,weakenSource;
     string weakenName;
     void ExposeSaves(){
+        ExposeControlSpells();
         ExposeWord();
         if(Scribe.mode==LoadSaveMode.Saving && held==null && weakenNext==0)return;
         Scribe_References.Look(ref twinHeld,"rrTwinHeld");

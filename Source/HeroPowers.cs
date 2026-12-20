@@ -149,7 +149,10 @@ public sealed partial class OriginComp
             TypedResistance.TaggedImpact(Caster,dinfo))return;
         if(dinfo.Instigator is not Pawn attacker || attacker==Caster || !attacker.Spawned || attacker.Map!=Caster.Map ||
             dinfo.Def.isExplosive || dinfo.Def.armorCategory?.defName is not ("Sharp" or "Blunt") ||
-            !attacker.HostileTo(Caster) || attacker.GetComp<OriginComp>() is not OriginComp source || !source.Active || source.LostTraining)return;
+            !attacker.HostileTo(Caster) || attacker.GetComp<OriginComp>() is not OriginComp source)return;
+        source.ControlAttack(ref dinfo);
+        source.ControlRider(Caster,ref dinfo);
+        if(!source.Active || source.LostTraining)return;
         bool melee=!dinfo.Def.isRanged && dinfo.Weapon?.IsRangedWeapon!=true &&
             attacker.Position.AdjacentTo8WayOrInside(Caster.Position);
         if(!melee && dinfo.Weapon?.IsRangedWeapon!=true)return;
@@ -196,6 +199,7 @@ public sealed partial class OriginComp
     }
     static bool HealWounds(Pawn p,int amount)
     {
+        if(p?.GetComp<OriginComp>()?.HopeBoon==true)amount+=amount/2;
         float left = amount;
         while (left > .001f && WorstWound(p) is Hediff_Injury wound)
         {

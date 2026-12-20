@@ -9,6 +9,8 @@ public sealed partial class SummonedPawn
 {
     const string SpiritWolf="RimRealms_SpiritWolf";
     internal string SpiritId=>def.defName switch {
+        "RimRealms_Dragon"=>"dragon","RimRealms_Simulacrum"=>"simulacrum",
+        "RimRealms_Steed"=>"steed", "RimRealms_Phantom"=>"phantom", "RimRealms_Insect"=>"insect",
         SpiritWolf or "RimRealms_Beast"=>"beast", "RimRealms_Construct"=>"construct",
         "RimRealms_Celestial"=>"celestial", "RimRealms_Fiend"=>"fiend",
         "RimRealms_Aberration"=>"aberration", _=>null
@@ -16,12 +18,15 @@ public sealed partial class SummonedPawn
 
     internal static SummonedPawn BindSpirit(Pawn caster,string id,IntVec3 cell,bool primal=false){
         var pawn=Create(caster,id=="beast"?SpiritWolf:"RimRealms_"+id.CapitalizeFirst());
-        string title=id switch{"beast"=>"Wolf","construct"=>"Guardian","fiend"=>"Fiend","aberration"=>"Watcher",_=>"Seraph"};
+        string title=id switch{"dragon"=>"Drake","simulacrum"=>"Echo","steed"=>"Steed","phantom"=>"Phantom","insect"=>"Scarab","beast"=>"Wolf","construct"=>"Guardian","fiend"=>"Fiend","aberration"=>"Watcher",_=>"Seraph"};
         pawn.Name=new NameSingle(title+" "+(pawn.thingIDNumber%1000));
         pawn.primal=primal;
         pawn.expires=GenTicks.TicksGame+60000;
         void Train(SkillDef skill,int value)=>pawn.skills.GetSkill(skill).Level=value;
         switch(id){
+            case "simulacrum":
+                if(caster.skills!=null)foreach(var skill in caster.skills.skills)Train(skill.def,skill.Level);
+                break;
             case "construct": Train(SkillDefOf.Crafting,14);Train(SkillDefOf.Melee,12);break;
             case "celestial": Train(SkillDefOf.Medicine,16);Train(SkillDefOf.Shooting,14);break;
             case "fiend": Train(SkillDefOf.Artistic,14);Train(SkillDefOf.Melee,18);break;

@@ -1,0 +1,204 @@
+using System;
+using System.Linq;
+using RimWorld;
+using Verse;
+using UnityEngine;
+using D=RimDND.DamageFamily;
+
+namespace RimDND;
+public sealed partial class OriginComp
+{
+    string zoneId;
+    int zoneEnd,zoneNext,zoneDC,zoneMap,zoneBlows,zoneDraw;
+    IntVec3 zoneCenter,zoneDrift;
+    bool ZoneFocused=>zoneId!=null;
+    string ZoneFocusName=>ZoneFocused?Pages[DivineIndex(zoneId)].name:"";
+    CombatAction ZoneDismiss()=>new(){
+        Id="dismissZone",Name="End "+ZoneFocusName,Kind=TrayKind.Spells,
+        Icon=Pages[DivineIndex(zoneId)].icon,CanAuto=false,Count=Remaining(zoneEnd),
+        Description="Release your concentration and end this area spell.",Use=EndConcentration
+    };
+    void ExposeZoneSpells(){
+        Scribe_Values.Look(ref zoneId,"rrZoneId");
+        Scribe_Values.Look(ref zoneEnd,"rrZoneEnd");
+        Scribe_Values.Look(ref zoneNext,"rrZoneNext");
+        Scribe_Values.Look(ref zoneDC,"rrZoneDC");
+        Scribe_Values.Look(ref zoneMap,"rrZoneMap");
+        Scribe_Values.Look(ref zoneBlows,"rrZoneBlows");
+        Scribe_Values.Look(ref zoneCenter,"rrZoneCenter");
+        Scribe_Values.Look(ref zoneDrift,"rrZoneDrift");
+    }
+    static int fieldRevision;
+    int checkRevision,checkTick=-1,checkMap;
+    IntVec3 checkCell;
+    bool cachedField;
+    void EndZoneFocus(){
+        if(zoneId=="antimagicField")fieldRevision++;
+        zoneId=null;
+    }
+    void CastZone(string id,IntVec3 cell,int rank){
+        EndConcentration();
+        zoneId=id;
+        if(id=="antimagicField")fieldRevision++;
+        zoneCenter=cell;
+        zoneMap=Caster.Map.uniqueID;
+        zoneEnd=PowerTick+ZoneData.Rules[id].seconds*60;
+        zoneDC=SpellDC(id);
+        zoneNext=zoneDraw=PowerTick;
+        zoneBlows=0;
+        var delta=cell-Caster.Position;
+        zoneDrift=new IntVec3(Math.Sign(delta.x),0,Math.Sign(delta.z));
+        Cue(BattleCue.Cast);
+        TickZoneSpells();
+    }
+    static bool ZoneFriendly(string id)=>id is "conjureCelestial" or "conjureElemental" or "conjureFey" or "arcaneHand" or "arcaneSword" or "faerieFire" or "conjureWoodland" or "conjureMinor" or "conjureAnimals" or "guardianFaith" or "faithfulHound";
+    static bool ZoneRim(string id)=>id is "wallFire" or "wallThorns" or "prismWall";
+    bool InAntimagic{
+        get{
+            if(!Caster.Spawned)return false;
+            var map=Caster.Map;
+            if(checkTick==PowerTick && checkRevision==fieldRevision && checkMap==map.uniqueID && checkCell==Caster.Position)
+                return cachedField;
+            checkTick=PowerTick;
+            checkRevision=fieldRevision;
+            checkMap=map.uniqueID;
+            checkCell=Caster.Position;
+            foreach(var pawn in map.mapPawns.AllPawnsSpawned){
+                var source=pawn.GetComp<OriginComp>();
+                if(source?.zoneId=="antimagicField" && source.zoneMap==map.uniqueID && source.zoneEnd>PowerTick &&
+                    Caster.Position.InHorDistOf(source.zoneCenter,ZoneRadius("antimagicField")) &&
+                    FieldReaches(source.zoneCenter,Caster.Position,map))return cachedField=true;
+            }
+            return cachedField=false;
+        }
+    }
+    void PreviewZone(string id,IntVec3 center){
+        var map=Caster.Map;
+        var radius=ZoneRadius(id);
+        var cells=GenRadial.RadialCellsAround(center,radius,true).Where(c=>c.InBounds(map) &&
+            (!ZoneRim(id) || !center.InHorDistOf(c,radius-1)) && (FieldReaches(center,c,map) ||
+            id=="earthquake" && c.GetEdifice(map)!=null && GenSight.LineOfSight(center,c,map,true))).ToList();
+        bool hazard=!ZoneFriendly(id) && cells.Any(c=>c.GetFirstPawn(map) is Pawn q && !q.HostileTo(Caster));
+        GenDraw.DrawFieldEdges(cells,hazard?Color.red:Color.yellow);
+    }
+    void TickZoneSpells(){
+        if(!ZoneFocused)return;
+        if(!Ready || !Caster.Spawned || Caster.Map.uniqueID!=zoneMap || !ZoneSpell(zoneId) || !zoneCenter.InBounds(Caster.Map)){
+            EndZoneFocus();return;
+        }
+        string id=zoneId;
+        if(PowerTick>=zoneEnd){
+            EndZoneFocus();
+            if(id=="delayedFireball")ZonePulse(id);
+            return;
+        }
+        if(zoneDraw<=PowerTick){
+            DrawZone(id);
+            zoneDraw=PowerTick+15;
+        }
+        if(zoneNext>PowerTick || id=="delayedFireball")return;
+        if(zoneNext>zoneEnd-ZoneData.Rules[id].seconds*60 && id is "incCloud" or "flamingSphere"){
+            var dir=zoneDrift;
+            if(id=="flamingSphere"){
+                var foe=Caster.Map.mapPawns.AllPawnsSpawned.Where(p=>!p.Downed && p.HostileTo(Caster) &&
+                    p.Position.InHorDistOf(zoneCenter,6) && FieldReaches(zoneCenter,p.Position,Caster.Map))
+                    .OrderBy(p=>p.Position.DistanceToSquared(zoneCenter)).FirstOrDefault();
+                var delta=foe==null?IntVec3.Zero:foe.Position-zoneCenter;
+                dir=new IntVec3(Math.Sign(delta.x),0,Math.Sign(delta.z));
+            }
+            if(FieldReaches(zoneCenter,zoneCenter+dir,Caster.Map))zoneCenter+=dir;
+        }
+        zoneNext=PowerTick+120;
+        ZonePulse(id);
+    }
+    void DrawZone(string id){
+        var color=ZoneFamily(id) switch{
+            D.Fire=>new Color(1,.29f,.05f,.86f),D.Cold=>new Color(.43f,.85f,1,.85f),
+            D.Poison or D.Slashing or D.Piercing=>new Color(.4f,.9f,.22f,.82f),
+            D.Radiant=>new Color(1,.85f,.38f,.91f),_=>new Color(.75f,.59f,1,.81f)};
+        var map=Caster.Map;
+        var pos=zoneCenter.ToVector3Shifted();
+        int segments=ZoneRim(id)?32:16;
+        for(int i=0;i<segments;i++){
+            float angle=360f*i/segments+(ZoneRim(id)?0:PowerTick*.12f);
+            var site=i==0&&!ZoneRim(id)?pos:pos+Vector3Utility.FromAngleFlat(angle)*(ZoneRadius(id)-.3f);
+            if(!FieldReaches(zoneCenter,site.ToIntVec3(),map) || site.ToIntVec3().Fogged(map))continue;
+            var f=FleckMaker.GetDataStatic(site,map,FleckDefOf.LightningGlow,1f);
+            f.instanceColor=color;
+            f.exactScale=ZoneRim(id)?new Vector3(.94f,1,.4f):new Vector3(.55f,1,.29f);
+            f.rotation=angle;
+            map.flecks.CreateFleck(f);
+        }
+    }
+    void ZonePulse(string id){
+        var map=Caster.Map;
+        var center=zoneCenter;
+        var rule=ZoneData.Rules[id];
+        var cells=GenRadial.RadialCellsAround(center,rule.radius,true).Where(c=>c.InBounds(map) &&
+            (!ZoneRim(id) || !center.InHorDistOf(c,rule.radius-1)) && (FieldReaches(center,c,map) ||
+            id=="earthquake" && c.GetEdifice(map)!=null && GenSight.LineOfSight(center,c,map,true))).ToArray();
+        bool single=id is "guardianFaith" or "faithfulHound" or "arcaneHand" or "arcaneSword" or "conjureFey" or "conjureElemental";
+        bool sculpt=Pages[DivineIndex(id)].school=="Evocation";
+        var victims=cells.SelectMany(c=>c.GetThingList(map)).OfType<Pawn>().Distinct()
+            .Where(p=>!p.Dead && (!ZoneFriendly(id) || !p.Downed && p.HostileTo(Caster)) && !(sculpt && Sculpted(p)))
+            .OrderBy(p=>p==Caster).ThenBy(p=>center.DistanceToSquared(p.Position)).Take(single?1:int.MaxValue).ToArray();
+        if(id=="conjureCelestial"){
+            var patient=cells.SelectMany(c=>c.GetThingList(map)).OfType<Pawn>()
+                .Where(q=>Friendly(q) && WorstWound(q)!=null).OrderBy(q=>q.health.summaryHealth.SummaryHealthPercent).FirstOrDefault();
+            if(patient!=null && HealWounds(patient,10))CombatFeedback.Play(BattleCue.Heal,patient.DrawPos,map,false);
+        }
+        if(id=="earthquake"){
+            var structures=cells.Select(c=>c.GetEdifice(map)).Where(b=>b!=null && b.def.useHitPoints).Distinct().ToArray();
+            foreach(var b in structures)if(b.Spawned)b.TakeDamage(new DamageInfo(DamageDefOf.Blunt,80,.45f,-1,Caster));
+        }
+        if(id is "sleetStorm" or "darkness")foreach(var c in cells)GasUtility.AddGas(c,map,GasType.BlindSmoke,180);
+        if(id=="darkness")return;
+        if(rule.type==D.Fire && id!="flamingSphere")foreach(var tile in cells)
+            if(Rand.Chance(.07f))FireUtility.TryStartFireIn(tile,map,.33f,Caster);
+        if(id=="delayedFireball")CombatFeedback.Play(BattleCue.Kindle,center.ToVector3Shifted(),map);
+        string effect=id=="prismWall"?(zoneBlows++%5) switch{
+            1=>"frostRay",2=>"shockGrasp",3=>"acidArrow",4=>"shatter",_=>"produceFlame"}:id;
+        D kind=id=="prismWall"?(effect=="shatter"?D.Thunder:StrikeFamily(effect)):rule.type;
+        DamageDef wound=kind switch{
+            D.Acid=>DefDatabase<DamageDef>.GetNamed("AcidBurn"),D.Lightning=>DamageDefOf.Burn,
+            D.Slashing=>DamageDefOf.Cut,D.Piercing=>DamageDefOf.Stab,D.Fire=>DamageDefOf.Burn,
+            D.Cold=>DefDatabase<DamageDef>.GetNamed("Frostbite"),D.Radiant=>RadiantDamage,_=>DamageDefOf.Blunt};
+        foreach(var p in victims){
+            if(!p.Spawned || p.Map!=map || p.Dead || id=="spikeGrowth" && p.pather?.Moving!=true)continue;
+            var other=p.GetComp<OriginComp>();
+            if(id=="antimagicField"){
+                if(other!=null && other!=this){
+                    other.CancelCast();
+                    other.EndConcentration();
+                }
+                continue;
+            }
+            if(id=="stinkCloud" && (!p.RaceProps.IsFlesh || other?.CloudkillFactor==0 || p.GetStatValue(StatDefOf.ToxicResistance)>=1))continue;
+            bool saved=rule.save.HasValue && SpellSaved(id,p,false,zoneDC);
+            if(!saved && !p.Downed){
+                switch(id){
+                    case "faerieFire":
+                        if(other!=null){
+                            other.guideEnd=Math.Max(other.guideEnd,PowerTick+120);
+                            other.cloakEnd=other.disguiseUntil=other.psychicVeilEnd=0;
+                            other.Invalidate();
+                        }
+                        if(p.IsPsychologicallyInvisible())InvisibilityUtility.GetInvisibilityComp(p)?.DisruptInvisibility();
+                        break;
+                    case "arcaneHand":if(other!=null)ApplyBlow(other,"Push");break;
+                    case "conjureFey":other?.ApplyControl(Condition.Stunned,60,Caster);break;
+                    case "conjureElemental":other?.ApplyControl(Condition.Restrained,120,Caster);break;
+                    case "reverseGravity":other?.ApplyControl(Condition.Prone,90,Caster);break;
+                    case "sleetStorm":case "earthquake":other?.ApplyControl(Condition.Prone,60,Caster);break;
+                    case "stinkCloud":other?.ApplyControl(Condition.Stunned,60,Caster);break;
+                    case "conjureWoodland":case "wallThorns":other?.ApplyControl(Condition.Halted,60,Caster);break;
+                    case "spikeGrowth":case "insectPlague":case "conjureMinor":p.stances?.stagger.StaggerFor(120,.5f);break;
+                }
+            }
+            if(rule.damage<=0)continue;
+            StrikeTrace(center,p,kind,single);
+            SpellHit(p,effect,new DamageInfo(wound,saved?rule.damage/2:rule.damage,id=="arcaneSword"?.9f:.35f,-1,Caster));
+            if(id=="guardianFaith" && ++zoneBlows>=3)EndZoneFocus();
+        }
+    }
+}

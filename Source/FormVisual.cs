@@ -45,10 +45,10 @@ public sealed partial class OriginComp
             new DrawData.RotationalData{rotation=Rot4.West,offset=new Vector3(-x,0,z)});
         if(spirit!=null){
             var size=Vector2.one*(spirit switch{
-                "earth"=>1.88f,"construct" or "celestial" or "fiend"=>1.72f,"fey"=>1.35f,_=>1.48f
+                "dragon"=>2.6f,"earth"=>1.88f,"construct" or "celestial" or "fiend"=>1.72f,"fey"=>1.35f,_=>1.48f
             });
-            Add(GraphicDatabase.Get<Graphic_Multi>("Things/RimRealms/Spirits/"+spirit,
-                ShaderDatabase.Cutout,size,Color.white),size,0);
+            Add(GraphicDatabase.Get<Graphic_Multi>("Things/RimRealms/Spirits/"+(spirit=="simulacrum"?"aberration":spirit),
+                ShaderDatabase.Cutout,size,spirit=="simulacrum"?new Color(.55f,.9f,1f):Color.white),size,0);
         }
         else if(IsMist){
             var cloud=GraphicDatabase.Get<Graphic_Single>("Things/Gas/GasCloudThickA",ShaderDatabase.Transparent,

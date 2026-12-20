@@ -62,6 +62,9 @@ internal sealed class TypedResistance : IDisposable
         if(TaggedImpact(target,hit)){
             tag.consumed=true;
             if(tag.spell=="mercyHarm")return D.Necrotic;
+            if(OriginComp.ZoneSpell(tag.spell))return D.Spell|OriginComp.ZoneFamily(tag.spell);
+            if(OriginComp.StrikeSpell(tag.spell))return D.Spell|OriginComp.StrikeFamily(tag.spell);
+            if(tag.spell=="magicJar" || OriginComp.ControlSpell(tag.spell))return D.Spell|D.Psychic;
             if(tag.spell=="psiStrike")return D.Force;
             if(tag.spell is "psychicBlade" or "hurlHell" or "awakenMind" or "mindLash")return D.Psychic;
             if(tag.spell is "divineSpark" or "turnDead" or "dawnBurst" or "starsArcher" or "blessedStrike" or "pledgedStrike")return D.Radiant;
@@ -71,7 +74,7 @@ internal sealed class TypedResistance : IDisposable
             return D.Spell | (tag.spell switch {
                 "pactPsychic"=>D.Psychic,
                 "steel" or "weapon"=>D.Force,
-                "bolt" or "ray" or "fireball"=>D.Fire,
+                "rebuke" or "bolt" or "ray" or "fireball"=>D.Fire,
                 "lightningBolt"=>D.Lightning,
                 "shatter" or "thunderwave"=>D.Thunder,
                 "iceStorm"=>D.Cold,
@@ -148,6 +151,7 @@ public sealed partial class OriginComp
         if(AncientsWard)result.Grant(D.Necrotic|D.Psychic|D.Radiant,"Aura of Warding");
         if(PoisonWard)result.Grant(D.Poison,"Protection from Poison",false,lines==null?null:Remaining(poisonWardEnd));
         if(IsMist)result.Grant(D.Bludgeoning|D.Piercing|D.Slashing,"Gaseous Form",false,Remaining(form.until));
+        BoonResists(ref result);
         if(LostTraining || build==null || build.Level==0)return result;
         bool Has(C c,int rank,string sub)=>build.Rank(c)>=rank && build.Subclass(c)==sub;
         const D physical=D.Bludgeoning|D.Piercing|D.Slashing;

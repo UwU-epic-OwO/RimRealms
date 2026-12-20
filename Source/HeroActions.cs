@@ -104,7 +104,7 @@ public sealed partial class OriginComp
             }else if(c==C.Ranger){
                 if(Caster.needs.rest==null || Caster.needs.rest.CurLevel>=setting*.15f)continue;
             }else{
-                if(c==C.Barbarian && (Hasted || formFocus!=null || held!=null || focusField!=null || MarkActive))continue;
+                if(c==C.Barbarian && !FocusFree)continue;
                 var foe=RecentTarget(Caster);
                 if(foe==null || !Caster.Position.InHorDistOf(foe.Position,setting==1?1.5f:setting==2?3f:5f))continue;
             }

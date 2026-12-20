@@ -1,0 +1,74 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using RimWorld;
+using Verse;
+
+namespace RimDND;
+
+public sealed partial class OriginComp
+{
+    static bool MendObject(Thing t)=>t.def.useHitPoints && t.HitPoints<t.MaxHitPoints &&
+        (t.def.category==ThingCategory.Item || t is Building && t.Faction==Faction.OfPlayer);
+    IEnumerable<Thing> UtilityObjects(string id,IntVec3 cell){
+        var map=Caster.Map;
+        foreach(var pos in GenRadial.RadialCellsAround(cell,UtilityData.Book[id].radius,true)){
+            if(!pos.InBounds(map) || pos.Fogged(map) || pos!=cell && !GenSight.LineOfSight(cell,pos,map,true))continue;
+            foreach(var t in pos.GetThingList(map)){
+                if(id switch{
+                    "mending"=>MendObject(t),
+                    "stoneShape"=>t is Building && MendObject(t) && t.Stuff?.IsStuff==true &&
+                        t.Stuff.stuffProps.categories.Contains(StuffCategoryDefOf.Stony),
+                    "knock"=>t is Building_Door d && d.Faction==Faction.OfPlayer && !d.Open,
+                    "findTraps"=>t is Building_Trap,
+                    "water"=>t is Fire,
+                    "prestidigitation"=>t is Filth,
+                    _=>t is Plant plant && !plant.Blighted && plant.Growth<1f && !plant.def.plant.IsTree
+                })yield return t;
+            }
+        }
+    }
+    bool UtilityAim(string id,IntVec3 cell){
+        var map=Caster.Map;
+        if(!cell.InBounds(map) || cell.Fogged(map) || !Caster.Position.InHorDistOf(cell,GroundRange(id)) ||
+            !GenSight.LineOfSight(Caster.Position,cell,map,true))return false;
+        if(id=="weather")return !cell.Roofed(map);
+        if(id=="goodberry")return cell.Standable(map);
+        if(id=="findTraps")return true;
+        // Avoid revealing a trap or other hidden object through the cursor.
+        return UtilityObjects(id,cell).Any();
+    }
+    void UtilityRelease(string id,IntVec3 cell){
+        var map=Caster.Map;
+        CombatFeedback.Play(BattleCue.Grace,cell.ToVector3Shifted(),map);
+        if(id=="weather"){
+            map.weatherManager.TransitionTo(map.weatherManager.RainRate>.01f?WeatherDefOf.Clear:DefDatabase<WeatherDef>.GetNamed("Rain"));
+            return;
+        }
+        if(id=="goodberry"){
+            var berries=ThingMaker.MakeThing(ThingDef.Named("RawBerries"));
+            berries.stackCount=10;
+            if(!GenPlace.TryPlaceThing(berries,cell,map,ThingPlaceMode.Near))GenPlace.TryPlaceThing(berries,Caster.Position,map,ThingPlaceMode.Near);
+            return;
+        }
+        var things=UtilityObjects(id,cell).Distinct().OrderBy(t=>t.Position.DistanceToSquared(cell)).ToArray();
+        if(id=="mending")things=things.OrderBy(t=>(float)t.HitPoints/t.MaxHitPoints).Take(1).ToArray();
+        if(id=="druidcraft")things=things.OrderBy(t=>((Plant)t).Growth).Take(1).ToArray();
+        if(id=="knock")things=things.Take(1).ToArray();
+        foreach(var t in things){
+            if(!t.Spawned || t.Map!=map)continue;
+            switch(id){
+                case "stoneShape":case "mending":
+                    t.HitPoints=Math.Min(t.MaxHitPoints,t.HitPoints+(id=="mending"?20:250));break;
+                case "knock":((Building_Door)t).StartManualOpenBy(Caster);break;
+                case "findTraps":MoteMaker.ThrowText(t.DrawPos,map,t.LabelCap);break;
+                case "water":case "prestidigitation":t.Destroy();break;
+                default:
+                    var plant=(Plant)t;
+                    plant.Growth=Math.Min(1f,plant.Growth+(id=="growth"?.30f:.05f));
+                    break;
+            }
+        }
+        if(things.Length==0)MoteMaker.ThrowText(cell.ToVector3Shifted(),map,"Nothing detected");
+    }
+}

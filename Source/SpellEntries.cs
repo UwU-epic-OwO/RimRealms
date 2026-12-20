@@ -7,8 +7,20 @@ namespace RimDND;
 
 public sealed partial class OriginComp
 {
-    static bool Concentration(string id)=>FormSpell(id) || id is "gate" or "hold" or "haste" or "web" or "daggers" or "tentacles" or "cloudkill";
+    static bool Concentration(string id)=>ZoneConcentration(id) || StrikeSpell(id) && StrikeConcentration(id) || BoonSpell(id) && BoonConcentration(id) || ControlSpell(id) && ControlConcentration(id) || FormSpell(id) || id is "magicJar" or "gate" or "hold" or "haste" or "web" or "daggers" or "tentacles" or "cloudkill";
     string Duration(string id)=>Sustain(id)?"Until dismissed or lost":id switch{
+        "createUndead"=>"3 colony days","stopTime"=>"6 seconds",
+        "ropeTrick"=>"Up to 30 seconds","astralScout"=>"60 seconds","refugePlane"=>"12 seconds",
+        _ when CallSpell(id)=>CallDuration(id),
+        _ when CraftSpell(id)=>CraftDuration(id),
+        _ when SoulSpell(id)=>SoulDuration(id),
+        _ when AnimalSpell(id)=>AnimalDuration(id),
+        _ when StructureSpell(id)=>StructureDuration(id),
+        _ when ZoneSpell(id)=>ZoneDuration(id),
+        _ when StrikeSpell(id)=>StrikeDuration(id)??"Instantaneous",
+        _ when UtilitySpell(id)=>UtilityTime(id) switch{2500=>"1 colony hour",20000=>"8 colony hours",1800=>"30 seconds",_=>"Instantaneous"},
+        _ when BoonSpell(id)=>BoonDuration(id),
+        _ when ControlSpell(id)=>ControlDuration(id),
         "pws"=>"Up to 24 seconds",
         "truePoly"=>"24 colony hours", "shapechange" or "poly" or "alterSelf" or "mistForm"=>"1 colony hour",
         "circle"=>"Until used or dismissed", "gate"=>"60 seconds", "hold"=>"24 seconds",
@@ -26,6 +38,7 @@ public sealed partial class OriginComp
         "fog"=>"Until the smoke disperses", _=>"Instantaneous"
     };
     static string SpellRange(string id){
+        if(UtilitySelf(id))return UtilityData.Book[id].radius>0?$"Self · {UtilityData.Book[id].radius}-cell radius":"Self";
         if(IsSpirit(id) || id is "alterSelf" or "shapechange" or "shield" or "haste" or "armor" or "unseen" or "familiar" or "earth" or "fey" or "falseLife" or
             "mirror" or "food" or "spirits" or "blade" or "weapon")return "Self";
         if(id=="teleport")return "Local or world · same layer";
@@ -33,12 +46,13 @@ public sealed partial class OriginComp
         if(id=="thunderwave")return "Self   ·   4-cell cone";
         if(id=="lightningBolt")return "24-cell line";
         float reach=GroundSpell(id)?GroundRange(id):ManualRange(id);
-        string range=reach<2?"Touch":$"{reach} cells";
+        string range=reach>=600?"Local map":reach<2?"Touch":$"{reach} cells";
         return FieldRadius(id)>0?range+$"   ·   {FieldRadius(id)}-cell radius":range;
     }
     internal string SpellProse(int index){
         var page=Pages[index];
         string id=page.id;
+        if(StrikeSpell(id))return StrikeProse(id);
         if(id=="hand")return page.detail.Replace("5 kg",HandLimit+" kg");
         if(id=="misty" && CanCarryPassenger(id))return page.detail+" You may bring one adjacent ally.";
         if(id=="regenerate")return $"You immediately heal up to {MendAmount(id)} points of injury damage. "+page.detail;
@@ -65,7 +79,7 @@ public sealed partial class OriginComp
         var page=Pages[i];
         string id=page.id;
         bool ritual=Ritual(id,page.rank);
-        string time=id=="shield"?"Reaction (instant)":$"{Warmup(id,page.rank)/60f:0.##} s";
+        string time=id=="rebuke"?"Reaction":id=="shield"?"Reaction (instant)":$"{Warmup(id,page.rank)/60f:0.##} s";
         if(ritual)time+="   ·   Ritual, no spell slot";
         if(OptionalRitual(id))time+=$"   ·   {Warmup(id,0)/60f:0.##} s as a ritual";
         yield return ("Casting time",time);
@@ -88,6 +102,7 @@ public sealed partial class OriginComp
         if(id is "restore" or "greater")yield return ("Treatment","Press Tab while aiming to cycle through ailments you can cure.");
         if(id=="shield")yield return ("Reactions","Use the Reactions tray to raise the barrier or set an automatic trigger.");
         if(id=="door")yield return ("Passenger","Choose an adjacent ally before selecting your destination. If either landing is blocked, you keep the spell slot.");
+        if(StrikeSpell(id) && StrikeUpcast(id))yield return ("Higher ranks",StrikeHigher(id));
         if(Blast(id)){
             yield return ("Area",SculptsFire?"Sculpt Spells spares your faction from the direct blast. Other creatures, structures and spreading fires remain hazardous.":"Manual only. The blast can hit allies and neutral creatures. A red outline warns of friendly fire.");
             yield return ("Higher ranks","Each additional slot rank adds 4 damage."+(id=="shatter"?" Structures take twice the total.":"")+" Right-click to choose a slot.");
@@ -108,7 +123,7 @@ public sealed partial class OriginComp
         if(id=="fey")yield return ("Training","Plants 12, Melee 10 and Shooting 6. The spirit leaves its equipment behind when it departs.");
         if(OptionalRitual(id))yield return ("Ritual","Right-click the spell in the tray to cast it without spending a slot.");
         if(Medical(id))yield return ("Targets","You may aid a creature of any faction. Automatic care and additional healing are limited to your faction.");
-        if(ReturnSpell(id))yield return ("Remains",id is "animate" or "repose"?"Choose an exposed body.":"Choose an unburied ally. The time limit is checked when you finish casting.");
+        if(ReturnSpell(id))yield return ("Remains",id is "animate" or "createUndead" or "repose"?"Choose an exposed body.":"Choose an unburied ally. The time limit is checked when you finish casting.");
         if(SilverCost(id)>0)yield return ("Materials",(ReusableFocus(id)?"Keep ":"A successful cast consumes ")+SilverCost(id)+(ReusableFocus(id)?" silver in reachable storage. You keep the silver.":" silver from colony storage.")+" One gold counts as 10 silver.");
         if(id=="daggers"){
             yield return ("Move Daggers","Every 2 seconds, you can move the cloud up to 12 cells within range at no cost.");

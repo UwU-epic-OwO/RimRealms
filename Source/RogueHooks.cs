@@ -51,12 +51,12 @@ static class RogueHooks
 
 public sealed partial class OriginComp
 {
-    internal bool HiddenFromSearch =>ConcealedAssassin || PsychicHidden || cloakEnd>PowerTick && Active && !LostTraining;
+    internal bool HiddenFromSearch =>InRopeTrick || ControlPhased || ConcealedAssassin || PsychicHidden || BoonInvisible || cloakEnd>PowerTick && Active && !LostTraining;
     void CancelEnemyAim(){
         foreach(var p in Caster.Map.mapPawns.AllPawnsSpawned)
             if(p.HostileTo(Caster) && p.stances?.curStance is Stance_Warmup aim && aim.focusTarg.Thing==Caster)
                 p.stances.CancelBusyStanceSoft();
     }
-    internal bool DevilSight=>build?.Selected("Devil's Sight")==true && Active && !LostTraining;
-    internal bool SeesDisguise(Pawn p)=>(FeatOn("Boon of Truesight") || build?.Selected("Witch Sight")==true) && InSight(Caster,p,16);
+    internal bool DevilSight=>UtilityActive("darkvision") || build?.Selected("Devil's Sight")==true && Active && !LostTraining;
+    internal bool SeesDisguise(Pawn p)=>(UtilityActive("seeInvisible") || UtilityActive("trueSeeing") || FeatOn("Boon of Truesight") || build?.Selected("Witch Sight")==true) && InSight(Caster,p,16);
 }

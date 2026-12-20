@@ -8,9 +8,10 @@ namespace RimDND;
 
 public sealed partial class OriginComp
 {
-    static bool ReturnSpell(string id)=>id is "animate" or "repose" or "revivify" or "raise" or "resurrect" or "trueReturn";
+    static bool ReturnSpell(string id)=>id is "reincarnate" or "createUndead" or "animate" or "repose" or "revivify" or "raise" or "resurrect" or "trueReturn";
     static bool WithinReturnWindow(string id,int age,RotStage stage)=>age>=0 && id switch{
         "revivify"=>age<=3600 && stage==RotStage.Fresh,
+        "reincarnate"=>age<=600000,
         "raise"=>age<=600000 && stage==RotStage.Fresh,
         "resurrect"=>age<=3600000 && stage!=RotStage.Dessicated,
         "trueReturn"=>true,
@@ -22,9 +23,9 @@ public sealed partial class OriginComp
         if(body==null || body is UnnaturalCorpse || !body.Spawned || body.Map!=Caster.Map ||
             body.Position.Fogged(body.Map) || body.InnerPawn is not Pawn p || p.Discarded || !p.Dead ||
             p.Corpse!=body || !p.RaceProps.IsFlesh || !RimDndMod.Included(p) ||
-            id is not ("animate" or "repose") && (p.Faction!=Caster.Faction || p.HostileTo(Caster)))return false;
+            id is not ("animate" or "createUndead" or "repose") && (p.Faction!=Caster.Faction || p.HostileTo(Caster)))return false;
         var repose=body.GetComp<ReposeComp>();
-        if(id=="animate"){
+        if(id is "animate" or "createUndead"){
             if(!p.RaceProps.Humanlike || p.IsMutant || repose==null || repose.ActiveAt(PowerTick) || repose.Bound)return false;
         }else if(id=="repose"){
             if(repose==null || !repose.Bound && body.GetRotStage()==RotStage.Dessicated)return false;
@@ -75,7 +76,7 @@ public sealed partial class OriginComp
     bool BeginReturn(string id,int rank,Corpse body)
     {
         if(!ReturnSpell(id) || CastProblem(id,rank)!=null || !ReturnTarget(id,body))return false;
-        if(id is not ("repose" or "animate") && !ReturnPlan(body.InnerPawn,rank>=7,out _)){
+        if(id is not ("repose" or "animate" or "createUndead") && !ReturnPlan(body.InnerPawn,rank>=7 || id=="reincarnate",out _)){
             MoteMaker.ThrowText(body.DrawPos,body.Map,"Cannot safely revive this body");
             return false;
         }
@@ -94,19 +95,23 @@ public sealed partial class OriginComp
         if(CastProblem(id,rank,true)!=null || !ReturnTarget(id,body)){
             CancelCast();return false;
         }
-        if(id is "repose" or "animate"){
+        if(id is "repose" or "animate" or "createUndead"){
             CancelCast(true);
             var magic=body.GetComp<ReposeComp>();
-            if(id=="animate"){if(!magic.Bind(Caster))return false;}
+            if(id is "animate" or "createUndead"){if(!magic.Bind(Caster,id=="createUndead"?3:1))return false;
+                if(id=="createUndead"){
+                    PayMaterial(id);
+                    magic.Servant.GetComp<OriginComp>()?.GrantTemp(60,"Create Undead",PowerTick+3*SlotDay);
+                }}
             else magic.Preserve(PowerTick);
             if(id=="animate")PaySummon(id,rank,magic.Servant);
             else PayCast(id,rank);
             (divineReady??=new())[id]=PowerTick+360;
             CombatFeedback.Play(BattleCue.Grace,body.DrawPos,body.Map,true);
-            MoteMaker.ThrowText(body.DrawPos,body.Map,id=="animate"?Sustain(id)?"Animate Dead · Slot held":"Animate Dead · 1 day":"Gentle Repose · 10 days");
+            MoteMaker.ThrowText(body.DrawPos,body.Map,id=="createUndead"?"Create Undead · 3 days":id=="animate"?Sustain(id)?"Animate Dead · Slot held":"Animate Dead · 1 day":"Gentle Repose · 10 days");
             return true;
         }
-        if(!ReturnPlan(body.InnerPawn,rank>=7,out var restore)){
+        if(!ReturnPlan(body.InnerPawn,rank>=7 || id=="reincarnate",out var restore)){
             CancelCast();return false;
         }
         Pawn p=body.InnerPawn;

@@ -41,6 +41,10 @@ public sealed partial class OriginComp
 
     internal void EndConcentration()
     {
+        EndZoneFocus();
+        EndStrikeFocus();
+        EndControlSpell();
+        EndBoonFocus();
         EndFormFocus();
         EndMark();
         held=twinHeld=null;
@@ -64,6 +68,7 @@ public sealed partial class OriginComp
     public override void PostPostApplyDamage(DamageInfo dinfo, float totalDamageDealt)
     {
         base.PostPostApplyDamage(dinfo,totalDamageDealt);
+        if(totalDamageDealt>0)WakeFromControl();
         if(totalDamageDealt>0 && opportunitySource!=null && dinfo.Instigator==opportunitySource &&
            !dinfo.Def.isRanged && !dinfo.Def.isExplosive)
             ApplyControl(Condition.Halted,120,opportunitySource);
@@ -75,6 +80,7 @@ public sealed partial class OriginComp
         if(totalDamageDealt>0)InstinctImpact(dinfo);
         CheckMarkDamage(totalDamageDealt);
         CheckConcentration(totalDamageDealt);
+        RecordRebuke(dinfo,totalDamageDealt);
     }
     int FocusDifficulty(float damage){
         int difficulty=Math.Clamp((int)(damage/2),10,30);
@@ -84,8 +90,8 @@ public sealed partial class OriginComp
     }
     internal void CheckConcentration(float totalDamageDealt)
     {
-        if ((!Hasted && focusField==null && held==null && formFocus==null) || totalDamageDealt <= 0) return;
-        string name=formFocus!=null?FormSpellName:held!=null?"Hold Person":focusField!=null?Pages[DivineIndex(focusField.id)].name:"Haste";
+        if ((!ZoneFocused && !StrikeFocused && !ControlFocused && !BoonFocused && !Hasted && focusField==null && held==null && formFocus==null) || totalDamageDealt <= 0) return;
+        string name=ZoneFocused?ZoneFocusName:StrikeFocused?StrikeFocusName:ControlFocused?ControlFocusName:BoonFocused?BoonFocusName:formFocus!=null?FormSpellName:held!=null?"Hold Person":focusField!=null?Pages[DivineIndex(focusField.id)].name:"Haste";
         int dc=FocusDifficulty(totalDamageDealt);
         if (!(formFocus!=null?CanFocusOnBody:Ready) || !RollSave(Caster.thingIDNumber,Caster.LabelShort,Ability.CON,dc,"Concentration · "+name))
             EndConcentration();
@@ -96,6 +102,7 @@ public sealed partial class OriginComp
 
     string ShieldProblem()
     {
+        if(InAntimagic)return "Inside an antimagic field";
         if(ComponentProblem("shield") is string problem)return problem;
         if (!SpellReady || !AvailablePage(2)) return "Requires a caster with Shield outside Rage";
         if (!Prepared("shield")) return "Shield is not prepared";
@@ -127,7 +134,7 @@ public sealed partial class OriginComp
     }
 
     static int BaseWarmup(string id) => id switch {
-        "pwk" or "pws" or "pwh"=>30, "truePoly" or "shapechange"=>120, "circle"=>360, "hand"=>30, "earth" or "gate" or "teleport"=>120, "misty"=>15, "door" or "tentacles" or "cloudkill"=>90, "animate"=>180, "chill"=>30, "blight"=>90, "revivify"=>90, "raise"=>240, "resurrect"=>360, "trueReturn"=>480,
+        "clone"=>600,"magicJar"=>180,"rebuke"=>10,"reincarnate"=>300,"createUndead"=>180,"magicalSilence"=>5, "weather"=>360,"growth" or "stoneShape"=>180, "pwk" or "pws" or "pwh"=>30, "truePoly" or "shapechange"=>120, "circle"=>360, "hand"=>30, "earth" or "gate" or "teleport"=>120, "misty"=>15, "door" or "tentacles" or "cloudkill"=>90, "animate"=>180, "chill"=>30, "blight"=>90, "revivify"=>90, "raise"=>240, "resurrect"=>360, "trueReturn"=>480,
         "lifePrayer" or "food"=>180, "sun" or "strike"=>120, "fireball" or "iceStorm" or "lightningBolt"=>90, "thunderwave"=>30,
         "word" or "massWord"=>15, "cure" or "regenerate"=>90,
         "bolt" or "spare" or "sacred"=>30, "armor"=>45, _=>60
@@ -142,6 +149,7 @@ public sealed partial class OriginComp
 
     string CastProblem(string id,int rank,bool releasing=false,bool automatic=false)
     {
+        if(InAntimagic)return "Inside an antimagic field";
         if(id=="pwk" && (automatic || Caster.Faction!=Faction.OfPlayer))return "Manual player casting only";
         if (ComponentProblem(id) is string problem)return problem;
         if (!SpellReady) return Raging ? "Cannot cast while raging" : "Caster unavailable";

@@ -6,12 +6,12 @@ namespace RimDND;
 
 public sealed partial class OriginComp
 {
-    static bool NeedsVoice(string id)=>id!="steel";
+    static bool NeedsVoice(string id)=>id is not ("minorIllusion" or "mislead" or "sequester" or "steel" or "psychicScream" or "hypnoticPattern" or "iceKnife");
     const float ComponentMinimum=.25f;
-    static bool NeedsHands(string id)=>id is not ("pwk" or "pws" or "pwh" or "word" or "massWord" or "lifePrayer" or "misty" or "door" or "teleport" or "circle");
-    internal static bool OptionalRitual(string id)=>id is "repose" or "silence";
+    static bool NeedsHands(string id)=>id is not ("wish" or "stopTime" or "speakDead" or "contactPlane" or "communeNature" or "recallWord" or "divineWord" or "faerieFire" or "scorchingSmite" or "ensnaringStrike" or "shiningSmite" or "irresistibleDance" or "mindWhip" or "lightningArrow" or "mockery" or "mindSliver" or "command" or "whispers" or "pwk" or "pws" or "pwh" or "word" or "massWord" or "lifePrayer" or "misty" or "door" or "teleport" or "circle");
+    internal static bool OptionalRitual(string id)=>id is "script" or "waterBreathing" or "messenger" or "purifyFood" or "phantomSteed" || DivinationRitual(id) || id is "alarm" or "tinyHut" or "magicMouth" or "forbiddance" || UtilityRitual(id) || BoonRitual(id) || id is "repose" or "silence";
     internal static bool Ritual(string id,int rank)=>id is "unseen" or "familiar" || rank==0 && OptionalRitual(id);
-    static bool ReusableFocus(string id)=>IsSpirit(id) || id is "holyAura" or "bless" or "earth";
+    static bool ReusableFocus(string id)=>IsSpirit(id) || id is "summonDragon" or "planarShift" or "greatGate" or "forbiddance" or "contingency" or "holyAura" or "bless" or "earth";
     internal static string Components(string id){
         string result=!NeedsVoice(id)?"S":NeedsHands(id)?"V · S":"V";
         int cost=SilverCost(id);
@@ -25,6 +25,7 @@ public sealed partial class OriginComp
         Caster.health.capacities.GetLevel(PawnCapacityDefOf.Talking),
         Caster.health.capacities.GetLevel(PawnCapacityDefOf.Manipulation));
     string ComponentProblem(string id){
+        if(BlockedByConfusion)return "Befuddled";
         if(FormBlocksCasting)return "This form cannot cast spells.";
         if(MentalCast(id))return null;
         if(NeedsVoice(id) && Silenced && !(id=="shield" && PathIs(PathClass.Wizard,10,"Abjuration")))return "Silenced · "+Remaining(silenceEnd);
@@ -42,6 +43,12 @@ public sealed partial class OriginComp
     }
 
     static float ManualRange(string id)=>id switch{
+        _ when SoulSpell(id)=>SoulRange(id),
+        _ when AnimalSpell(id)=>12,
+        _ when StrikeSpell(id)=>StrikeRange(id)==1?1.5f:StrikeRange(id),
+        _ when BoonSpell(id)=>BoonRange(id),
+        _ when ControlSpell(id)=>ControlRange(id),
+        _ when UtilitySpell(id)=>UtilityRange(id),
         "bolt" or "ray" or "guiding" or "strike" or "sun"=>24,
         "revivify"=>6,
         "mistForm" or "inflict" or "chill" or "drain" or "guidance"=>1.5f,
@@ -75,6 +82,12 @@ public sealed partial class OriginComp
         if(id=="unseen")return !automatic && p==Caster && !HasServant;
         if(automatic && AutoDefense(id))return AutoDefenseCandidate(id,p);
         if(automatic && AutoOffense(id))return AutoOffenseCandidate(id,p);
+        if(SoulSpell(id))return !automatic && SoulTarget(id,p);
+        if(AnimalSpell(id))return !automatic && AnimalTarget(id,p);
+        if(StrikeSpell(id))return !automatic && StrikeTarget(id,p);
+        if(BoonSpell(id))return !automatic && BoonTarget(id,p);
+        if(ControlSpell(id))return !automatic && ControlTarget(id,p);
+        if(UtilitySpell(id))return (id=="rebuke" || !automatic) && UtilityTarget(id,p);
         if(GraveSpell(id))return !automatic && id!="animate" && GraveCandidate(id,p);
         if(CombatPrayer(id))return !automatic && PrayerCandidate(id,p);
         if(id=="sacred")return OffensiveCandidate(p) && (!automatic || p.Position.InHorDistOf(Caster.Position,8*(int)Mode(id)));

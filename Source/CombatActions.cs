@@ -98,7 +98,12 @@ public sealed partial class OriginComp
     }
     void TickCombat(int delta)
     {
+        TickSoul();
         TickArcaneFinish();
+        TickControlSpells();
+        TickWays();
+        TickZoneSpells();
+        TickStrikeSpells();
         if(!Active || !Caster.Spawned)return;
         if((PowerTick+Caster.thingIDNumber)%24==0)StatusParticles();
         if(steedEnd>0 && PowerTick>=steedEnd){steedEnd=0;Invalidate();}

@@ -27,7 +27,7 @@ public sealed partial class OriginComp
         if(i<0 || id is "shield" or "teleport" or "circle" || Ritual(id,Pages[i].rank))return Meta.None;
         Meta options=Meta.Quickened;
         if(SaveAbility(id)!=null)options|=Meta.Heightened;
-        if(id is "hold" or "enfeeble" or "blight" or "sacred" or "guiding" or "inflict")options|=Meta.Twinned;
+        if(StrikeSpell(id) && StrikeSingle(id) || id is "hold" or "enfeeble" or "blight" or "sacred" or "guiding" or "inflict")options|=Meta.Twinned;
         if(Sorcerer<10){
             if(Build.Selected("Quickened + Heightened"))options&=~Meta.Twinned;
             if(Build.Selected("Quickened + Twinned"))options&=~Meta.Heightened;
