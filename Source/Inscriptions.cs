@@ -1,0 +1,123 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using HarmonyLib;
+using RimWorld;
+using Verse;
+
+namespace RimDND;
+
+public sealed partial class OriginComp
+{
+    int runeTrigger,storedTrigger;
+    string runePayload,storedPayload;
+    void ExposeInscription(){
+        Scribe_Values.Look(ref runeTrigger,"rrRuneTrigger");
+        Scribe_Values.Look(ref storedTrigger,"rrStoredTrigger");
+        Scribe_Values.Look(ref runePayload,"rrRunePayload");
+        Scribe_Values.Look(ref storedPayload,"rrStoredPayload");
+    }
+    static bool Inscription(string id)=>id is "glyph" or "symbol" or "contingency";
+    bool CanStore(string spell)=>string.IsNullOrEmpty(spell) ||
+        AvailablePage(SpellLists.Index(spell)) && Prepared(spell) && SlotsLeft(1)>0;
+    void Inscribe(string id,int rank){
+        bool personal=id=="contingency";
+        string[] triggers=personal?new[]{"Heavy hit · 20+ damage","Any hostile hit","Hostile ranged hit"}:
+            new[]{"First hostile creature","Two or more foes","Hostile spellcaster casting"};
+        Find.WindowStack.Add(new FloatMenu(triggers.Select((trigger,index)=>new FloatMenuOption(trigger,()=>{
+            var choices=new List<FloatMenuOption>();
+            void Add(string label,string payload=null){
+                choices.Add(new FloatMenuOption(label+(CanStore(payload)?"":" · prepare spell and keep a rank 1 slot"),!CanStore(payload)?null:()=>{
+                    if(CastingSpell || !CanStore(payload))return;
+                    runeTrigger=index;runePayload=payload;
+                    if(personal)AimSpell(id,rank);else AimGround(id,rank);
+                }));
+            }
+            if(personal){
+                Add("Safeguard · 40 temporary HP");
+                Add("Shield · absorb 60 damage for 6 seconds · +1 slot","shield");
+            }else{
+                Add(id=="symbol"?"Pain · 48 psychic and stun":"Radiance · 36 radiant");
+                Add("Magic Missile · 21 force to each foe · +1 slot","magicMissile");
+                Add("Thunderwave · 24 thunder to each foe · +1 slot","thunderwave");
+            }
+            Find.WindowStack.Add(new FloatMenu(choices));
+        })).ToList()));
+    }
+    void SaveContingency(OriginComp t){
+        t.storedTrigger=runeTrigger;t.storedPayload=runePayload;
+        if(runePayload!=null)PaySlot(1);
+    }
+    bool MeetsSafeguard(DamageInfo hit)=>storedTrigger switch{1=>true,2=>hit.Def.isRanged,_=>hit.Amount>=20};
+    void FireSafeguard(){
+        if(storedPayload=="shield"){
+            Ledger.shield=Math.Max(60,Shielded?Ledger.shield:0);
+            Ledger.shieldUntil=Math.Max(PowerTick+360,Ledger.shieldUntil);
+        }else GrantTemp(40,"Contingency",PowerTick+1800);
+        storedPayload=null;storedTrigger=0;
+    }
+    static void FireRune(SpellStructure anchor,Pawn[] group){
+        var enemies=group.Where(p=>!p.Downed && p.HostileTo(Faction.OfPlayer)).ToArray();
+        if(enemies.Length==0 || anchor.trigger==1 && enemies.Length<2 ||
+           anchor.trigger==2 && !enemies.Any(p=>p.GetComp<OriginComp>()?.CastingSpell==true))return;
+        var source=anchor.author is {Destroyed:false,Dead:false} pawn?pawn:null;
+        var payload=anchor.payload??anchor.ward;
+        CombatFeedback.Play(BattleCue.Impact,anchor.DrawPos,anchor.Map);
+        foreach(var victim in enemies){
+            if(!victim.Spawned || victim.Dead)continue;
+            var c=victim.GetComp<OriginComp>();
+            if(payload=="magicMissile" && c?.Shielded==true)continue;
+            int damage=payload switch{"magicMissile"=>21,"thunderwave"=>24,"symbol"=>48,_=>36};
+            bool saved=payload!="magicMissile" && c?.RollSave(anchor.writer,anchor.writerName??"Ward",
+                payload=="glyph"?Ability.DEX:Ability.CON,anchor.dc>0?anchor.dc:15,WardLabel(anchor.ward))==true;
+            if(saved)damage/=2;
+            var def=payload is "magicMissile" or "thunderwave"?DamageDefOf.Blunt:RadiantDamage;
+            using(TypedResistance.Spell(victim,source,def,payload=="glyph"?"sacred":payload))
+                victim.TakeDamage(new DamageInfo(def,damage,.3f,-1,source));
+            if(!saved && payload=="symbol" && victim.Spawned && !victim.Downed)victim.stances?.stunner.StunFor(240,source);
+        }
+        if(anchor.Spawned)anchor.Destroy();
+    }
+    bool CounterThreat(OriginComp foe){
+        if(foe?.CastingSpell!=true || foe.spells.release<=PowerTick+Warmup("magicalSilence",3))return false;
+        var cast=foe.spells;
+        bool ally=cast.target?.Faction==Caster.Faction;
+        bool blast=Blast(cast.cast) || ZoneSpell(cast.cast) || StrikeSpell(cast.cast) && !StrikeSingle(cast.cast);
+        return Mode("magicalSilence") switch{
+            AutoMode.Cautious=>cast.rank>=3 && (ally || blast),
+            AutoMode.Balanced=>cast.rank>=1 && (ally || blast || cast.rank>=4),
+            AutoMode.Eager=>true,_=>false
+        };
+    }
+    bool CounterIncoming(){
+        const string id="magicalSilence";
+        if(Mode(id)==AutoMode.Off || !Auto(id,1,CastSlots(id,3)<=1) || CastProblem(id,3,automatic:true)!=null)return false;
+        var foe=Caster.Map.mapPawns.AllPawnsSpawned.Where(p=>p!=Caster && p.HostileTo(Caster) &&
+            CounterThreat(p.GetComp<OriginComp>()) && DivineTarget(id,p,true))
+            .OrderByDescending(p=>p.GetComp<OriginComp>().spells.rank).FirstOrDefault();
+        return foe!=null && BeginSpell(id,3,foe,true);
+    }
+    static bool SealedArrival(Map map,IntVec3 cell)=>map.listerThings.ThingsOfDef(StructureDef("forbiddance"))
+        .Any(t=>t is SpellStructure {ward:"forbiddance"} s && s.expires>PowerTick && s.Position.InHorDistOf(cell,8f));
+    static void BreakLock(Building_Door door){
+        foreach(var p in door.Map.mapPawns.FreeColonistsSpawned)
+            if(p.GetComp<OriginComp>() is OriginComp c && c.lockedDoor==door)c.lockedDoor=null;
+    }
+    internal static bool Locked(Building_Door door)=>door.Spawned && door.Faction==Faction.OfPlayer &&
+        (door.Map.mapPawns.FreeColonistsSpawned.Any(p=>p.GetComp<OriginComp>() is OriginComp c &&
+            c.lockedDoor==door && c.lockExpires>PowerTick) ||
+         door.Map.listerThings.ThingsOfDef(StructureDef("guardsWards")).Any(t=>t is SpellStructure {ward:"guardsWards"} s &&
+             s.expires>PowerTick && s.Position.InHorDistOf(door.Position,5f)));
+}
+
+[StaticConstructorOnStartup]
+static class RuneDoors
+{
+    static RuneDoors(){
+        new Harmony("rimrealms.lock").Patch(AccessTools.Method(typeof(Building_Door),"PawnCanOpen",new[]{typeof(Pawn)}),
+            postfix:new HarmonyMethod(typeof(RuneDoors),nameof(Filter)));
+    }
+    static void Filter(Building_Door __instance,Pawn __0,ref bool __result){
+        if(__result && __0!=null && __0.Faction!=Faction.OfPlayer && OriginComp.Locked(__instance))__result=false;
+    }
+}

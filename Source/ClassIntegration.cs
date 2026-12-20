@@ -146,6 +146,7 @@ public sealed partial class OriginComp
         if(!absorbed)DivineGuard(ref dinfo,ref absorbed);
         if(absorbed)return;
         if(Active && !LostTraining)Absorb(ref dinfo,out absorbed);
+        else if(Shielded && DirectImpact(dinfo))BlockImpact(ref dinfo,ref absorbed,ref spells.shield,"Shield");
         SpendTemp(ref dinfo,ref absorbed);
         if(!Active || LostTraining){FormHit(ref dinfo,ref absorbed);return;}
         if(absorbed || dinfo.Amount<=0)return;
@@ -202,6 +203,8 @@ public sealed partial class OriginComp
     internal void OpenPlanner() => Find.WindowStack.Add(new ClassWindow(this));
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {
+        foreach(var trans in TransmutationCommands())yield return trans;
+        foreach(var order in Orders())yield return order;
         foreach(var command in AnimalCommands())yield return command;
         if(DeveloperXP() is Gizmo dev)yield return dev;
         if(HasForm && Caster.Faction==Faction.OfPlayer && !Caster.IsPrisoner && CanDismissForm)

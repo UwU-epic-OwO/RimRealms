@@ -90,7 +90,7 @@ public sealed partial class OriginComp
             int before=remaining;
             remaining=Math.Max(0,remaining-delta);
             if((before+59)/60==(remaining+59)/60)return;
-            foreach(var p in PrayerEnemies(Caster,range)){
+            foreach(var p in type==DamageDefOf.Cut && BladesPlaced?BladeVictims():PrayerEnemies(Caster,range)){
                 bool saved=!single && (type==DamageDefOf.Cut?AreaSaved("blade",p,ref bladeSaves,bladeDC):AreaSaved("spirits",p,ref spiritSaves,spiritDC));
                 PrayerHit(p,single?"weapon":type==DamageDefOf.Cut?"blade":"spirits",type,saved?amount/2:amount);
                 if(single)break;
@@ -119,7 +119,7 @@ public sealed partial class OriginComp
             case "mirror": images=PathIs(PathClass.Wizard,14,"Illusion")?5:3; imagesEnd=PowerTick+(PathIs(PathClass.Wizard,3,"Illusion")?2400:1200); return true;
             case "hold": StartHold(p);return true;
             case "spirits": spiritDC=SpellDC(id);spiritSaves=null;spiritsLeft=600; return true;
-            case "blade": bladeDC=SpellDC(id);bladeSaves=null;bladesLeft=600; return true;
+            case "blade": bladeAnchor=IntVec3.Invalid;bladeMove=0;bladeDC=SpellDC(id);bladeSaves=null;bladesLeft=600; return true;
             case "weapon": weaponLeft=600; return true;
             case "lifePrayer":
                 foreach(var ally in Caster.Map.mapPawns.AllPawnsSpawned

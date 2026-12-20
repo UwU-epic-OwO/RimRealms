@@ -12,12 +12,13 @@ public sealed partial class OriginComp
     // Timed benefits live on the beneficiary. The caster owns one concentration link.
     sealed class Benefit:IExposable{
         public string id;
-        public int end,pulse,attack,foreseen;
+        public int end,pulse,attack,foreseen,option;
         public Pawn author;
         public IntVec3 anchor;
         public List<Pawn> friends;
         public void ExposeData(){
             Scribe_Values.Look(ref id,"spell");
+            Scribe_Values.Look(ref option,"rrTransmuteOption");
             Scribe_Values.Look(ref end,"end");
             Scribe_Values.Look(ref pulse,"pulse");
             Scribe_Values.Look(ref attack,"attack");
@@ -38,6 +39,7 @@ public sealed partial class OriginComp
     float sharedHarm;
     void ExposeBoons(){
         ExposeSending();
+        ExposeTransmutation();
         ExposeWardCover();
         if(Scribe.mode==LoadSaveMode.Saving && boons==null && boonFocus==null && boonFoe==null && sharedHarm<=0)return;
         Scribe_Values.Look(ref sharedHarm,"rrSharedHarm");
@@ -66,7 +68,7 @@ public sealed partial class OriginComp
     internal bool HopeBoon=>HasBoon("beacon");
     internal bool FearlessBoon=>HasBoon("sending") || HasBoon("magicCircle") || HasBoon("dispelEvil") || HasBoon("heroism") || HasBoon("feast") || HasBoon("protectEvil");
     internal bool FreeMoveBoon=>HasBoon("freedom");
-    internal bool BoonInvisible=>HasBoon("disguiseSelf") || HasBoon("seeming") || HasBoon("ethereal") || HasBoon("meldStone") || HasBoon("greaterInvis") || HasBoon("invisibility");
+    internal bool BoonInvisible=>Misleading || HasBoon("disguiseSelf") || HasBoon("seeming") || HasBoon("ethereal") || HasBoon("meldStone") || HasBoon("greaterInvis") || HasBoon("invisibility");
     internal bool MindBlankBoon=>hallowCover>PowerTick || HasBoon("mindBlank");
     internal bool PureBoon=>HasBoon("magicCircle") || HasBoon("dispelEvil") || HasBoon("purity") || HasBoon("protectEvil");
     bool SureFootedBoon=>HasBoon("flight") || HasBoon("spiderClimb");
@@ -90,7 +92,7 @@ public sealed partial class OriginComp
     IEnumerable<string> BoonSummary(){
         if(boons==null)yield break;
         foreach(var b in boons)if(BenefitActive(b))
-            yield return Pages[DivineIndex(b.id)].name+" "+Remaining(b.end);
+            yield return Pages[DivineIndex(b.id)].name+(b.id=="enhance"?" · "+(Ability)b.option:b.id=="enlarge"?b.option==1?" · smaller":" · larger":"")+" "+Remaining(b.end);
     }
     IEnumerable<CombatAction> BoonCommands(){
         if(!BoonFocused)yield break;
@@ -104,6 +106,7 @@ public sealed partial class OriginComp
     }
 
     bool BoonTarget(string id,Pawn p){
+        if(id=="truthZone" && p?.IsPrisonerOfColony==true)return VisiblePawn(p) && !p.Downed && p.Awake() && !OracleBlocked(p);
         if(id=="sending" && p==Caster)return CanSendRemote();
         if(!Friendly(p) || p.GetComp<OriginComp>() is not OriginComp target)return false;
         if(id is "disguiseSelf" or "thaumaturgy" or "ethereal" or "meldStone" && p!=Caster)return false;
@@ -127,12 +130,16 @@ public sealed partial class OriginComp
         "aid"=>5,"featherFall" or "globe"=>4,"beacon" or "purity" or "crusader" or "passTrace" or "lifeAura" or "windWalk"=>6,"feast"=>8,_=>0
     };
     void CastBoon(string id,Pawn p,int rank){
+        if(id=="truthZone" && p.IsPrisonerOfColony){
+            if(!SpellSaved(id,p))ReadThoughts(p);
+            return;
+        }
         if(id=="sending" && p==Caster){SendRemote();return;}
         bool focus=BoonConcentration(id);
         int end=PowerTick+BoonTicks(id);
         int radius=BoonRadius(id);
         var targets=radius==0?new[]{p}:Caster.Map.mapPawns.AllPawnsSpawned
-            .Where(q=>BoonTarget(id,q) && InSight(p,q,radius))
+            .Where(q=>(id!="truthZone" || !q.IsPrisonerOfColony) && BoonTarget(id,q) && InSight(p,q,radius))
             .OrderByDescending(q=>q==p).ThenBy(q=>q.health.summaryHealth.SummaryHealthPercent)
             .ThenBy(q=>q.thingIDNumber).Take(id switch{"telepathicBond"=>8,"waterWalk"=>10,"findPath"=>11,"aid"=>3,"featherFall"=>5,"windWalk"=>11,"feast"=>12,_=>int.MaxValue}).ToArray();
         if(focus){
@@ -146,11 +153,13 @@ public sealed partial class OriginComp
             if(id=="aid")t.GrantTemp(18,"Aid",end);
             else{
                 (t.boons??=new()).RemoveAll(b=>b?.id==id);
-                var benefit=new Benefit{id=id,author=focus || id=="wardBond"?Caster:null,end=end,attack=q.LastAttackTargetTick,anchor=q.Position};
+                var benefit=new Benefit{option=id=="enhance"?enhancePick:id=="enlarge"?sizePick:0,id=id,author=focus || id=="wardBond"?Caster:null,end=end,attack=q.LastAttackTargetTick,anchor=q.Position};
                 if(id=="telepathicBond" && q==p)benefit.friends=targets.ToList();
                 if(id is "sending" or "dream")ShareJoy(q);
                 if(q.MentalState is CombatMind frightened && (id=="sending" || id=="message" && frightened.Fear))frightened.RecoverFromState();
                 t.boons.Add(benefit);
+                if(id=="contingency")SaveContingency(t);
+                if(id is "disguiseSelf" or "seeming")t.RefreshFormVisual();
                 if(id=="feast"){
                     if(q.needs?.food is Need_Food food)food.CurLevelPercentage=1f;
                     t.GrantTemp(30,"Heroes’ Feast",end);
@@ -209,6 +218,7 @@ public sealed partial class OriginComp
         if(patient!=null)HealWounds(patient,6);
     }
     void TickBoons(){
+        if(Caster.ParentHolder is PawnFlyer)return;
         if(sharedHarm>0 && Caster.Spawned && !Caster.Dead){
             float amount=sharedHarm;
             sharedHarm=0;
@@ -225,7 +235,7 @@ public sealed partial class OriginComp
             boonLight=boonFlame=0;
         }
         if(boonFocus!=null){
-            if(!BoonFocused || !Ready || boonRecipients==null || !boonRecipients.Any(p=>p?.Spawned==true &&
+            if(!BoonFocused || !Ready || boonRecipients==null || !boonRecipients.Any(p=>p?.ParentHolder is PawnFlyer && p.MapHeld==Caster.Map || p?.Spawned==true &&
                 !p.Dead && p.Map==Caster.Map && p.GetComp<OriginComp>()?.HasBoon(boonFocus)==true))EndBoonFocus();
         }
         if(boons==null)return;
@@ -234,6 +244,7 @@ public sealed partial class OriginComp
             if(!BenefitActive(b)){
                 if(b?.id=="heroism" && temporary?.source=="Heroism")temporary=null;
                 boons.RemoveAt(i);
+                if(b?.id is "disguiseSelf" or "seeming")RefreshFormVisual();
                 Invalidate();
             }
             else if(b.pulse>0 && b.pulse<=PowerTick)PulseBoon(b);
@@ -263,9 +274,10 @@ public sealed partial class OriginComp
                 ("expeditious" or "flight","MoveSpeed")=>2,
                 ("featherFall","StaggerDurationFactor")=>.25,
                 ("featherFall" or "flight" or "windWalk","PawnTrapSpringChance")=>0,
-                ("enlarge","CarryingCapacity")=>2,
-                ("enlarge","MeleeDamageFactor")=>1.4,
-                ("enlarge","MoveSpeed")=>.85,
+                ("enlarge","CarryingCapacity")=>b.option==1?.5:2,
+                ("enlarge","MeleeDodgeChance") when b.option==1=>1.5,
+                ("enlarge","MeleeDamageFactor")=>b.option==1?.75:1.4,
+                ("enlarge","MoveSpeed")=>b.option==1?1.4:.85,
                 ("passTrace","HuntingStealth")=>2,
                 ("passTrace","PawnTrapSpringChance")=>.5,
                 ("passTrace","FilthRate")=>0,
@@ -282,8 +294,7 @@ public sealed partial class OriginComp
                 ("longstrider","MoveSpeed")=>1.3,
                 ("jump","MoveSpeed")=>1.75,
                 ("jump","PawnTrapSpringChance")=>.25,
-                ("enhance","CarryingCapacity" or "GlobalLearningFactor")=>1.5,
-                ("enhance","WorkSpeedGlobal")=>1.35,
+                ("enhance",_)=>Enhanced(b.option,stat),
                 ("magicWeapon","MeleeDamageFactor") when Caster.equipment?.Primary!=null=>1.3,
                 ("magicWeapon","AimingDelayFactor") when Caster.equipment?.Primary!=null=>.75,
                 ("beacon","InjuryHealingFactor")=>2,
@@ -331,9 +342,9 @@ public sealed partial class OriginComp
                 hit.SetAmount(hit.Amount*.5f);
                 other.sharedHarm+=hit.Amount;
             }
-            if(hit.Amount>=20 && BenefitFor("contingency") is Benefit safeguard){
+            if(MeetsSafeguard(hit) && BenefitFor("contingency") is Benefit safeguard){
                 safeguard.end=PowerTick;
-                GrantTemp(40,"Contingency",PowerTick+1800);
+                FireSafeguard();
                 Cue(BattleCue.Guard);
             }
             if(melee && BenefitFor("fireShield") is Benefit shield && shield.pulse<=PowerTick && boonFoe==null){

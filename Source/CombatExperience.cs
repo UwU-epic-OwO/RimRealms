@@ -58,7 +58,7 @@ public sealed partial class OriginComp
         if(build?.Level>0){CancelCast();EndConcentration();EndRage();}
         PayDefeat(Caster.MapHeld);
     }
-    public override void Notify_Killed(Map map,DamageInfo? dinfo){SoulDied(map);HandlerLost();ClearForms();PayDefeat(map);}
+    public override void Notify_Killed(Map map,DamageInfo? dinfo){boons?.RemoveAll(b=>b?.id=="contingency");SoulDied(map);HandlerLost();ClearForms();PayDefeat(map);}
     void PayDefeat(Map map)
     {
         if(!blessingPaid && map!=null && !Caster.IsPrisoner && Caster.Faction!=Faction.OfPlayer){

@@ -87,7 +87,7 @@ public sealed partial class OriginComp
         if(StrikeSpell(id))return !automatic && StrikeTarget(id,p);
         if(BoonSpell(id))return !automatic && BoonTarget(id,p);
         if(ControlSpell(id))return !automatic && ControlTarget(id,p);
-        if(UtilitySpell(id))return (id=="rebuke" || !automatic) && UtilityTarget(id,p);
+        if(UtilitySpell(id))return (id is "rebuke" or "magicalSilence" || !automatic) && UtilityTarget(id,p);
         if(GraveSpell(id))return !automatic && id!="animate" && GraveCandidate(id,p);
         if(CombatPrayer(id))return !automatic && PrayerCandidate(id,p);
         if(id=="sacred")return OffensiveCandidate(p) && (!automatic || p.Position.InHorDistOf(Caster.Position,8*(int)Mode(id)));

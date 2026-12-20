@@ -29,9 +29,10 @@ public sealed partial class OriginComp
     void RefreshFormVisual()=>Caster.Drawer?.renderer?.SetAllGraphicsDirty();
 
     public override List<PawnRenderNode> CompRenderNodes(){
+        bool disguised=!HasForm && Caster.RaceProps.Humanlike && (HasBoon("disguiseSelf") || HasBoon("seeming"));
         bool wolf=!HasForm && parent is SummonedPawn {SpiritId:"beast",RaceProps.Humanlike:true};
         string spirit=!HasForm && parent is SummonedPawn pawn && pawn.Aspect!="beast"?pawn.Aspect:null;
-        if(!HasForm && !wolf && spirit==null || Caster.Dead)return null;
+        if(!HasForm && !disguised && !wolf && spirit==null || Caster.Dead)return null;
         var tree=Caster.Drawer?.renderer?.renderTree;
         var root=tree?.rootNode;
         if(root?.children==null || root.children.Length==0 || root.children[0] is BorrowedBodyNode)return null;
@@ -58,14 +59,14 @@ public sealed partial class OriginComp
             Add(cloud,new Vector2(1.95f,1.42f),0);
             Add(core,new Vector2(1.22f,1.42f),2,Offset(0,.11f));
         }
-        else if(FormRace?.race?.Humanlike==true){
-            bool female=Caster.gender==Gender.Female;
+        else if(disguised || FormRace?.race?.Humanlike==true){
+            bool female=disguised?Caster.gender!=Gender.Female:Caster.gender==Gender.Female;
             string sex=female?"Female":"Male";
             var size=Vector2.one*1.5f;
             var head=Offset(female?.1f:.04f,.34f);
             Graphic Human(string path,Color color)=>GraphicDatabase.Get<Graphic_Multi>(
                 "Things/Pawn/Humanlike/"+path,ShaderDatabase.Cutout,size,color);
-            Add(Human("Apparel/Robe/Robe_"+sex,new Color(.34f,.54f,.62f)),size,0);
+            Add(Human("Apparel/Robe/Robe_"+sex,disguised?new Color(.57f,.29f,.66f):new Color(.34f,.54f,.62f)),size,0);
             Add(Human($"Heads/{sex}/{sex}_Average_Normal",new Color(.91f,.72f,.56f)),size,50,head);
             Add(Human(female?"Hairs/Princess":"Hairs/Gaston",new Color(.22f,.19f,.28f)),size,60,head);
         }

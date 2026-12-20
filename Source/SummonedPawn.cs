@@ -104,6 +104,7 @@ public sealed partial class SummonedPawn : Pawn
 
     public override void ExposeData(){
         base.ExposeData();
+        Scribe_Values.Look(ref champion,"rrChampion");
         Scribe_Values.Look(ref powerReady,"rrGiftReady");
         Scribe_Values.Look(ref powerOff,"rrGiftOff");
         Scribe_References.Look(ref summoner,"rrSummoner");

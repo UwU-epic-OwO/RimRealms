@@ -12,10 +12,10 @@ public sealed partial class OriginComp
     static (string id,string name,int rank,int icon,string school,string detail)[] CraftPages=>new (string,string,int,int,string,string)[]{
         ("script","Illusory Script",1,704,"Illusion","Trace a luminous seal on clear ground. Select the seal to write, revise or erase a message for your colony. Its words appear only on inspection."),
         ("waterBreathing","Water Breathing",3,705,"Transmutation","Choose a point. Up to ten allies within 6 visible cells breathe freely in water. They shed the movement penalties of shallow water and snow for one colony day. Impassable water remains impassable."),
-        ("arcaneLock","Arcane Lock",2,680,"Abjuration","Seal a colony door against forced entry. It closes when clear and repairs 25 damage every 3 seconds. Ordinary passage remains possible. You may ward one door at a time."),
+        ("arcaneLock","Arcane Lock",2,680,"Abjuration","Seal a colony door against forced entry. It closes when clear and repairs 25 damage every 3 seconds. Only members of the colony can open it while you remain on the map. Knock breaks the seal. You may ward one door at a time."),
         ("shadowCreation","Creation",5,681,"Illusion","Choose a permanent stack of timber, cloth or stone blocks. Cast at higher ranks for larger stacks or rarer materials, from steel at rank 6 to uranium at rank 9."),
         ("fabricate","Fabricate",4,682,"Transmutation","Choose a working bench with a production bill. You gather the ingredients as usual, then finish the work in an instant using your skill. You may resume your own unfinished work. If interrupted, return to the same bill within one day."),
-        ("controlWater","Control Water",4,683,"Transmutation","Draw water from a nearby lake or river to extinguish visible fires within 9 cells of your chosen point. A water tile must lie within 9 visible cells of the point."),
+        ("controlWater","Control Water",4,683,"Transmutation","Draw a wave from water within 9 visible cells. Extinguish fires in that area and drive visible enemies within 5 cells of the center away from you, slowing them for 6 seconds."),
         ("purifyFood","Purify Food and Drink",1,684,"Transmutation","Purify fresh food within 3 visible cells. Remove food poisoning and reset spoilage. Rotten food, corpses and forbidden or reserved stacks remain untouched."),
         ("moveEarth","Move Earth",6,685,"Transmutation","Turn exposed sand and gravel into soil within 3 visible cells. Occupied cells, floors, pollution and existing plants are left alone."),
         ("secretChest","Secret Chest",4,686,"Conjuration","Send a loose stack weighing up to 150 kg to an empty cell in an accepting colony storage building on this map. Burning, forbidden and reserved cargo cannot travel."),
@@ -119,6 +119,9 @@ public sealed partial class OriginComp
             (p.Position==center || GenSight.LineOfSight(center,p.Position,Caster.Map,true)))
         .OrderBy(p=>p.Position.DistanceToSquared(center)).ThenBy(p=>p.thingIDNumber)
         .Select(p=>p.GetComp<OriginComp>()).Where(c=>c!=null).Take(10);
+    IEnumerable<Pawn> PrayerEnemiesAtWater(IntVec3 cell)=>Caster.Map.mapPawns.AllPawnsSpawned.Where(q=>
+        q.HostileTo(Caster) && !q.Downed && q.Position.InHorDistOf(cell,5) && !q.Position.Fogged(Caster.Map) &&
+        GenSight.LineOfSight(cell,q.Position,Caster.Map,true));
     bool CraftAim(string id,IntVec3 cell){
         if(!Caster.Spawned || !cell.IsValid || !cell.InBounds(Caster.Map) || cell.Fogged(Caster.Map) ||
             !Caster.Position.InHorDistOf(cell,18) || !GenSight.LineOfSight(Caster.Position,cell,Caster.Map,true))return false;
@@ -127,7 +130,7 @@ public sealed partial class OriginComp
             "waterBreathing"=>WaterParty(cell).Any(),
             "script" or "shadowCreation"=>CraftClear(cell),
             "controlWater"=>CraftArea(cell,9).Any(c=>c.GetTerrain(Caster.Map).IsWater) &&
-                CraftArea(cell,9).Any(c=>c.GetThingList(Caster.Map).Any(t=>t is Fire)),
+                (CraftArea(cell,9).Any(c=>c.GetThingList(Caster.Map).Any(t=>t is Fire)) || PrayerEnemiesAtWater(cell).Any()),
             "moveEarth"=>CraftArea(cell,3).Any(PlantableSoil),
             "purifyFood"=>FoodToPurify(cell).Any(),
             _=>CraftObject(id,cell)!=null
@@ -174,6 +177,12 @@ public sealed partial class OriginComp
                 foreach(var c in CraftArea(cell,3).Where(PlantableSoil).ToArray())map.terrainGrid.SetTerrain(c,TerrainDefOf.Soil);
                 break;
             case "controlWater":
+                foreach(var enemy in PrayerEnemiesAtWater(cell).ToArray()){
+                    if(enemy.GetComp<OriginComp>() is not OriginComp target)continue;
+                    ApplyBlow(target,"Push");
+                    enemy.stances.stagger.StaggerFor(360,.5f);
+                    CombatFeedback.Play(BattleCue.Focus,enemy.DrawPos,map);
+                }
                 foreach(var f in CraftArea(cell,9).SelectMany(c=>c.GetThingList(map)).OfType<Fire>().Distinct().ToArray())
                     if(f.Spawned)f.Destroy();
                 break;

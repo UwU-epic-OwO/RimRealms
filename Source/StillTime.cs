@@ -1,0 +1,95 @@
+using System;
+using System.Collections.Generic;
+using HarmonyLib;
+using RimWorld;
+using Verse;
+using UnityEngine;
+
+namespace RimDND;
+
+// Suspend spawned things at their tick boundary. World time, quests, map services
+// and absolute deadlines still progress. Never edit the game's tick counter.
+public sealed class StillTime : MapComponent
+{
+    // Keep the common tick path free of per-thing map lookups outside a spell.
+    static int latest;
+    Pawn owner;
+    int until;
+    Dictionary<Pawn,int> sealedPawns=new();
+    public StillTime(Map map):base(map){}
+    public override void ExposeData(){
+        base.ExposeData();
+        Scribe_References.Look(ref owner,"rrClockOwner");
+        Scribe_Values.Look(ref until,"rrClockEnd");
+        Scribe_Collections.Look(ref sealedPawns,"rrSealedPawns",LookMode.Reference,LookMode.Value,ref keys,ref values);
+        if(Scribe.mode==LoadSaveMode.PostLoadInit){
+            sealedPawns??=new();
+            if(owner!=null)latest=Math.Max(latest,until);
+            foreach(int end in sealedPawns.Values)latest=Math.Max(latest,end);
+        }
+    }
+    List<Pawn> keys;
+    List<int> values;
+    internal void Seal(Pawn p,int deadline){
+        sealedPawns[p]=deadline;
+        latest=Math.Max(latest,deadline);
+    }
+    internal static bool TicksNormally(Thing thing){
+        if(latest==0)return true;
+        if(GenTicks.TicksGame>=latest){latest=0;return true;}
+        return thing.Map?.GetComponent<StillTime>()?.Frozen(thing)!=true;
+    }
+    internal void Free(Pawn p){if(p!=null)sealedPawns.Remove(p);}
+    internal void Start(Pawn p){
+        owner=p;
+        until=GenTicks.TicksGame+360;
+        latest=Math.Max(latest,until);
+        CombatFeedback.Play(BattleCue.Break,p.DrawPos,map,true);
+        MoteMaker.ThrowText(p.DrawPos,map,"Time stands still");
+    }
+    internal void Interrupt(Pawn actor){
+        if(owner==null || actor!=owner)return;
+        if(owner.Spawned && owner.Map==map)CombatFeedback.Play(BattleCue.Raise,owner.DrawPos,map,true);
+        owner=null;
+    }
+    internal bool Frozen(Thing t)=>owner!=null && t!=owner && GenTicks.TicksGame<until ||
+        t is Pawn p && sealedPawns.Count>0 && sealedPawns.TryGetValue(p,out int end) && end>GenTicks.TicksGame;
+    public override void MapComponentTick(){
+        int now=GenTicks.TicksGame;
+        if(owner!=null){
+            if(!owner.Spawned || owner.Map!=map || owner.Downed || owner.Dead || now>=until)Interrupt(owner);
+            else if(now%60==0)MoteMaker.ThrowText(owner.DrawPos,map,"◷  "+((until-now+59)/60)+"s",Color.cyan);
+        }
+        if(sealedPawns.Count!=0 && now%12==0)
+            foreach(var p in new List<Pawn>(sealedPawns.Keys))
+                if(!p.Spawned || p.Map!=map || sealedPawns[p]<=now)sealedPawns.Remove(p);
+    }
+    public override void MapComponentUpdate(){
+        if(owner?.Spawned!=true || Find.CurrentMap!=map || owner.Map!=map)return;
+        var pos=owner.DrawPos;
+        float fraction=(until-GenTicks.TicksGame)/360f;
+        Vector3 Hand(float angle,float length)=>pos+new Vector3(Mathf.Sin(angle)*length,0,Mathf.Cos(angle)*length);
+        for(int i=0;i<12;i++){
+            float a=i*Mathf.PI/6;
+            GenDraw.DrawLineBetween(Hand(a,1.25f),Hand(a,1.45f),SimpleColor.Cyan,.075f);
+        }
+        GenDraw.DrawLineBetween(pos,Hand(-fraction*2*Mathf.PI,1.2f),SimpleColor.White,.09f);
+    }
+}
+
+[StaticConstructorOnStartup]
+static class ClockHooks
+{
+    static ClockHooks(){
+        var h=new Harmony("rimrealms.clock");
+        h.Patch(AccessTools.Method(typeof(Thing),"DoTick"),prefix:new HarmonyMethod(typeof(ClockHooks),nameof(AllowTick)));
+        foreach(var m in AccessTools.GetDeclaredMethods(typeof(Verb)))
+            if(m.Name=="TryStartCastOn" && m.GetParameters().Length==6)
+                h.Patch(m,postfix:new HarmonyMethod(typeof(ClockHooks),nameof(Attack)));
+    }
+    static bool AllowTick(Thing __instance)=>StillTime.TicksNormally(__instance);
+    static void Attack(Verb __instance,bool __result){
+        if(__result && __instance.CasterIsPawn && __instance.verbProps.violent)
+            __instance.CasterPawn.Map?.GetComponent<StillTime>()?.Interrupt(__instance.CasterPawn);
+    }
+}

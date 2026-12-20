@@ -60,7 +60,7 @@ public sealed partial class OriginComp
     static int Limit(string id)=>id switch{"bless"=>3,"massWord" or "massCure"=>6,_=>int.MaxValue};
     static DamageDef RadiantDamage=>DefDatabase<DamageDef>.GetNamed("Beam");
     static float Reach(string id)=>id switch{"cure" or "regenerate" or "deathWard" or "antidote" or "restore" or "greater"=>1.5f,"spare"=>6,"sacred"=>24,_=>18};
-    static bool AutomaticPrayer(string id)=>id is "rebuke" or "word" or "cure" or "spare" or "heal" || AutoOffense(id) || AutoDefense(id);
+    static bool AutomaticPrayer(string id)=>id is "rebuke" or "magicalSilence" or "word" or "cure" or "spare" or "heal" || AutoOffense(id) || AutoDefense(id);
     string DivineProblem(string id,int rank,bool releasing,bool automatic)
     {
         int i=DivineIndex(id);
@@ -99,6 +99,8 @@ public sealed partial class OriginComp
     }
     bool DivineTarget(string id,Pawn p,bool automatic)=>DivineCandidate(id,p,automatic) && InCastPosition(id,p);
     void AimPrayer(string id,int rank){
+        if(Inscription(id)){Inscribe(id,rank);return;}
+        if(AimTransmutation(id,rank) || AimMindChoice(id,rank))return;
         if(AimSpecialStrike(id,rank))return;
         if(id is "modifyMemory" or "command" or "suggestion" or "massSuggestion"){AimDirective(id,rank);return;}
         if(id=="animalShapes"){
@@ -137,7 +139,7 @@ public sealed partial class OriginComp
                 Count=(Ritual(id,rank)?"Ritual":rank==0?"Free":CastCost(id,rank))+$" · {Warmup(id,rank)/60f:0.##}s · "+(MentalCast(id)?"Mental":Components(id)),
                 Description=SpellSummary(i),Disabled=CastProblem(id,rank)??(self && !DivineTarget(id,Caster,false)?"Already active":null),
                 CanAuto=AutomaticPrayer(id),CanReserve=rank>0 && AutomaticPrayer(id),
-                Policy=id=="rebuke"?"Return fire after 20 / 10 / any damage.":AutoDefense(id)?DefensePolicy(id):AutoOffense(id)?OffensePolicy(id):"Downed or critical / also bleeding or below 70% / any eligible injury. Drafted allies and civilians are eligible.",
+                Policy=id=="magicalSilence"?"Rank 3+ threats to allies or areas / rank 1+ threats or any rank 4+ / any hostile cast. Highest rank first.":id=="rebuke"?"Return fire after 20 / 10 / any damage.":AutoDefense(id)?DefensePolicy(id):AutoOffense(id)?OffensePolicy(id):"Downed or critical / also bleeding or below 70% / any eligible injury. Drafted allies and civilians are eligible.",
                 ChooseRank=id=="shadowCreation" && Capacity(6)>0?CreationRanks:StrikeSpell(id) && StrikeUpcast(id) && (Capacity(rank+1)>0 || PactTier>rank)?()=>ChooseStrike(id):id=="daggers" && Capacity(3)>0?ChooseDaggers:Blast(id) && (Capacity(rank+1)>0 || PactTier>rank)?()=>ChooseBlast(id):null,
                 RitualCast=OptionalRitual(id)?()=>{
                     var problem=CastProblem(id,0);
@@ -152,6 +154,7 @@ public sealed partial class OriginComp
     bool AutoDivine()
     {
         if(AutoPaused || !Caster.Drafted)return false;
+        if(CounterIncoming())return true;
         if(PowerTick>=nextTriage){
             nextTriage=PowerTick+30;
             Pawn patient=null;
@@ -177,7 +180,7 @@ public sealed partial class OriginComp
     {
         if(id is "disintegrate" or "elementalism" && spells.target==null)return ReleaseSpecialStrike(id,rank);
         if(ReturnSpell(id))return ReleaseReturn(id,rank);
-        bool valid=CastProblem(id,rank,true)==null && DivineTarget(id,target,spells.automatic) &&
+        bool valid=(id!="contingency" || CanStore(runePayload)) && CastProblem(id,rank,true)==null && DivineTarget(id,target,spells.automatic) &&
             (!spells.automatic || Auto(id,1,rank>0 && CastSlots(id,rank)==0));
         string form=spells.chosenForm;
         if(valid && (FormSpell(id) || id is "pwk" or "pws"))
@@ -189,6 +192,7 @@ public sealed partial class OriginComp
         }
         CancelCast(valid);
         if(!valid)return false;
+        if(target?.HostileTo(Caster)==true || StrikeSpell(id) || id=="rebuke")Caster.Map.GetComponent<StillTime>().Interrupt(Caster);
         if(id=="unseen")return SummonServant();
         if(id=="familiar"){
             if(!SummonFamiliar())return false;

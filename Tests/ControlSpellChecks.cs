@@ -27,7 +27,9 @@ public sealed partial class OriginComp
             var map=Caster.Map;
             var cell=GenRadial.RadialCellsAround(Caster.Position,5,false).First(c=>c.Standable(map) &&
                 c.GetFirstPawn(map)==null && !c.Fogged(map) && GenSight.LineOfSight(Caster.Position,c,map,true));
-            victim=PawnGenerator.GeneratePawn(PawnKindDefOf.Pirate,Faction.OfPirates,map.Tile);
+            victim=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Pirate,Faction.OfPirates,
+                tile:map.Tile,forceGenerateNewPawn:true,canGeneratePawnRelations:false,
+                validatorPostGear:p=>p.GetStatValue(StatDefOf.PsychicSensitivity)>0));
             GenSpawn.Spawn(victim,cell,map);
             var target=victim.GetComp<OriginComp>();
             check(target!=null && !ControlTarget("command",Caster),"Command refuses self");
@@ -47,6 +49,27 @@ public sealed partial class OriginComp
             entranced=new List<Entranced>{new(){pawn=victim,retry=PowerTick}};
             TickControlSpells();
             check(!ControlFocused,"Hold Monster successful saving throw ends concentration");
+            var clock=map.GetComponent<StillTime>();
+            clock.Start(Caster);
+            check(clock.Frozen(victim) && !clock.Frozen(Caster),"Time Stop exempts only the caster");
+            clock.Interrupt(victim);
+            check(clock.Frozen(victim),"Another actor cannot end Time Stop");
+            clock.Interrupt(Caster);
+            check(!clock.Frozen(victim),"Caster resumes time");
+            clock.Seal(victim,PowerTick+12);
+            check(clock.Frozen(victim) && !clock.Frozen(Caster),"Seals suspend only their subject");
+            clock.Free(victim);
+            check(!clock.Frozen(victim),"Releasing the seal restores ticking");
+            var faction=victim.Faction;
+            check(target.AffectMind(Caster,false,1200,5000,"Dominate Person"),"Domination starts a native mind state");
+            controlId="dominatePerson";controlEnd=PowerTick+1200;
+            entranced=new List<Entranced>{new(){pawn=victim,retry=PowerTick+360}};
+            var dest=GenAdj.CellsAdjacent8Way(victim).First(q=>q.Standable(map) && q.GetFirstPawn(map)==null);
+            GiveOrder(victim,MindOrder.Move,null,dest);
+            check(DirectedJob(victim,(CombatMind)victim.MentalState)?.targetA.Cell==dest &&
+                victim.Faction==faction,"Domination orders movement without recruitment");
+            EndControlSpell();
+            check(!victim.InMentalState && victim.Faction==faction,"Breaking the bond releases the host");
         }finally{
             if(victim?.Spawned==true)victim.Destroy();
             (entranced,controlId,controlEnd,controlDC,controlPulse,sliverEnd,mockeryEnd,staticEnd)=old;

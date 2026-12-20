@@ -43,6 +43,7 @@ public sealed partial class OriginComp
     bool ControlPhased=>phaseEnd>PowerTick;
     bool BlockedByConfusion=>befuddleEnd>PowerTick;
     internal double ControlFactor(string stat){
+        if(Deafened && stat=="MeleeDodgeChance")return .5;
         if(slowEnd>PowerTick){
             if(stat=="MoveSpeed")return .5;
             if(stat is "AimingDelayFactor" or "MeleeCooldownFactor" or "RangedCooldownFactor")return 1.5;
@@ -64,7 +65,9 @@ public sealed partial class OriginComp
         Description="Release your concentration and end this spell on all its targets.",Use=EndConcentration
     };
     void ExposeControlSpells(){
+        ExposeOrders();
         ExposeDirectives();
+        Scribe_References.Look(ref focusedImage,"rrFocusedImage");
         Scribe_Values.Look(ref curseEnd,"rrControlcurseEnd");
         Scribe_Values.Look(ref baneEnd,"rrControlbaneEnd");
         Scribe_Values.Look(ref blindEnd,"rrControlblindEnd");
@@ -126,6 +129,7 @@ public sealed partial class OriginComp
     static bool Domination(string id)=>id is "dominatePerson" or "dominateMonster" or "dominateBeast";
     static bool CharmSpell(string id)=>Domination(id) || id is "projectImage" or "enthrall" or "massSuggestion" or "suggestion" or "charmMonster" or "charmPerson" or "hypnoticPattern";
     bool ControlTarget(string id,Pawn p){
+        if(id=="sequester")return p!=Caster && VisiblePawn(p) && Friendly(p) && p.RaceProps.IsFlesh && !p.InMentalState && p.GetComp<OriginComp>() is {ControlPhased:false};
         if(id=="modifyMemory")return CanRewrite(p) && SelectedMemoryValid(p);
         if(!OffensiveCandidate(p) || p.GetComp<OriginComp>() is not OriginComp target || target.ControlPhased)return false;
         if(id is "forcecage" or "imprisonment" or "entangle" or "slow" or "banishment" or "maze" or "bestowCurse" or "hex" or "bane")return true;
@@ -147,6 +151,8 @@ public sealed partial class OriginComp
         if(id=="modifyMemory"){Forget(p);return;}
         bool focus=ControlConcentration(id);
         if(focus)EndConcentration();
+        if(id=="antipathy")attract=nextAttract;
+        if(id=="eyebite"){sleepGaze=nextSleepGaze;gazeNext=PowerTick+360;}
         int dc=SpellDC(id),end=PowerTick+(id=="imprisonment"?2500:60*ControlSeconds(id));
         int radius=ControlRadius(id);
         var targets=radius==0?new[]{p}:PrayerEnemies(p,radius).Where(x=>ControlTarget(id,x)).OrderByDescending(x=>x==p)
@@ -156,16 +162,17 @@ public sealed partial class OriginComp
             if(!ControlTarget(id,victim))continue;
             var target=victim.GetComp<OriginComp>();
             bool mind=CharmSpell(id) || FearSpell(id);
-            bool saved=mind?!target.AffectMind(Caster,FearSpell(id),end-PowerTick,dc+MartialSpellDC(victim)+PatronDC(victim),Pages[DivineIndex(id)].name):
-                id is not ("maze" or "irresistibleDance") && SpellSaved(id,victim,false,dc);
+            bool saved=mind?!target.AffectMind(Caster,OrdersFear(id),end-PowerTick,dc+MartialSpellDC(victim)+PatronDC(victim),Pages[DivineIndex(id)].name):
+                id is not ("maze" or "sequester" or "irresistibleDance") && SpellSaved(id,victim,false,dc);
             int dice=Build.Level>=17?4:Build.Level>=11?3:Build.Level>=5?2:1;
             int damage=id switch{
                 "mockery"=>saved?0:6*dice,"mindSliver"=>saved?0:5*dice,
                 "symbol"=>saved?24:48,"befuddlement"=>saved?15:30,"whispers"=>saved?7:14,"synapticStatic"=>saved?17:34,"psychicScream"=>saved?36:72,_=>0
             };
             if(damage>0)PrayerHit(victim,id,RadiantDamage,damage);
-            if(saved || victim.Dead || !victim.Spawned || victim.Downed)continue;
+            if(saved || victim.Dead || !victim.Spawned || victim.Downed && id!="sequester")continue;
             if(damage==0)CombatFeedback.Play(BattleCue.Focus,victim.DrawPos,victim.Map,false);
+            if((id=="enthrall" || id=="antipathy" && attract) && victim.MentalState is CombatMind drawn)drawn.drawNear=true;
             if(CharmSpell(id))target.charmWakeEnd=Domination(id)?0:end;
             switch(id){
                 case "programmedIllusion":target.illusionGuardEnd=end;break;
@@ -182,11 +189,12 @@ public sealed partial class OriginComp
                     break;
             }
             if(focus){
-                if(id is "forcecage" or "sequester" or "imprisonment" or "sleep" or "laughter" or "holdMonster" or "banishment" or "maze" or "irresistibleDance" || Domination(id))target.CancelCast();
+                if(id=="eyebite" && sleepGaze || id is "forcecage" or "sequester" or "imprisonment" or "sleep" or "laughter" or "holdMonster" or "banishment" or "maze" or "irresistibleDance" || Domination(id))target.CancelCast();
                 affected.Add(new Entranced{pawn=victim,retry=PowerTick+(id is "irresistibleDance" or "maze"?180:target.RetryTicks),damageAtStart=target.controlWounds});
             }
         }
         if(!focus || affected.Count==0)return;
+        if(id=="blindness")deafFocus=sensePick==1;
         controlId=id;
         controlDC=dc;
         controlEnd=end;
@@ -195,9 +203,13 @@ public sealed partial class OriginComp
         TickControlSpells();
     }
     bool OwnedMind(Pawn victim)=>victim?.MentalState is CombatMind mind &&
-        mind.causedByPawn==Caster && mind.until==controlEnd && mind.Fear==FearSpell(controlId);
+        mind.causedByPawn==Caster && mind.until==controlEnd && mind.Fear==OrdersFear(controlId);
     void ReleaseControlTarget(Pawn victim){
-        if((CharmSpell(controlId) || FearSpell(controlId)) && OwnedMind(victim) && !victim.Dead)
+        if(victim!=null && controlId is "sequester" or "imprisonment"){
+            victim.Map?.GetComponent<StillTime>()?.Free(victim);
+            if(victim.GetComp<OriginComp>() is OriginComp freed)freed.phaseEnd=0;
+        }
+        if((CharmSpell(controlId) || FearSpell(controlId) || controlId=="magicJar") && OwnedMind(victim) && !victim.Dead)
             victim.MentalState.RecoverFromState();
     }
     bool IsControlling(Pawn p)=>p!=null && entranced?.Any(e=>e?.pawn==p)==true;
@@ -208,27 +220,37 @@ public sealed partial class OriginComp
         if(entranced.Count==0)EndControlSpell();
     }
     void EndControlSpell(){
+        if(focusedImage?.Spawned==true)focusedImage.Destroy();
+        focusedImage=null;
         if(entranced!=null)foreach(var entry in entranced)ReleaseControlTarget(entry?.pawn);
+        order=MindOrder.Hunt;orderTarget=null;
         entranced=null;
         controlId=null;
         controlEnd=controlPulse=controlDC=0;
     }
     void TickControlSpells(){
+        CheckHearing();
         if(chosenMemory!=null && spells?.cast!="modifyMemory" && !Approaching){
             chosenMemory=null;memoryDef=null;
         }
         if(!ControlFocused)return;
+        if(focusedImage!=null){
+            if(!Ready || !focusedImage.Spawned || focusedImage.Map!=Caster.Map || PowerTick>=controlEnd)EndControlSpell();
+            return;
+        }
         if(!Ready || entranced==null || PowerTick>=controlEnd){EndControlSpell();return;}
         string id=controlId;
+        if(id=="eyebite")GazeAgain();
+        if(entranced==null)return;
         bool pulse=PowerTick>=controlPulse;
         if(pulse)controlPulse=PowerTick+180;
         for(int i=entranced.Count-1;i>=0 && entranced!=null;i--){
             var entry=entranced[i];
             var victim=entry?.pawn;
             var target=victim?.GetComp<OriginComp>();
-            if(target==null || victim.Dead || victim.Downed || !victim.Spawned || victim.Map!=Caster.Map ||
-                (CharmSpell(id) || FearSpell(id)) && !OwnedMind(victim) ||
-                id is "sleep" or "laughter" && target.controlWounds!=entry.damageAtStart ||
+            if(target==null || victim.Dead || victim.Downed && id!="sequester" || !victim.Spawned || victim.Map!=Caster.Map ||
+                (CharmSpell(id) || FearSpell(id) || id=="magicJar") && !OwnedMind(victim) ||
+                (id is "sleep" or "laughter" || id=="eyebite" && sleepGaze) && target.controlWounds!=entry.damageAtStart ||
                 (ControlRetry(id) || id=="magicJar") && PowerTick>=entry.retry && SpellSaved(id,victim,true,controlDC)){
                 ReleaseControlTarget(victim);
                 entranced.RemoveAt(i);
@@ -243,26 +265,27 @@ public sealed partial class OriginComp
                 case "hallucinatoryTerrain":case "slow":
                     if(target.slowEnd<=PowerTick)target.Invalidate();
                     target.slowEnd=Math.Max(target.slowEnd,renewed);break;
+                case "blindness" when deafFocus:target.RenewDeafness(renewed);break;
+                case "eyebite" when sleepGaze:break;
                 case "silentImage":case "blindness":case "eyebite":
                     if(target.blindEnd<=PowerTick)target.Invalidate();
                     target.blindEnd=Math.Max(target.blindEnd,renewed);break;
                 case "mislead":case "bestowCurse":target.curseEnd=Math.Max(target.curseEnd,renewed);break;
                 case "bane":target.baneEnd=Math.Max(target.baneEnd,renewed);break;
-                case "sequester":case "imprisonment":case "forcecage":case "banishment":case "maze":target.phaseEnd=Math.Max(target.phaseEnd,renewed);break;
+                case "sequester":case "imprisonment":
+                    victim.Map.GetComponent<StillTime>().Seal(victim,renewed);
+                    goto case "forcecage";
+                case "forcecage":case "banishment":case "maze":target.phaseEnd=Math.Max(target.phaseEnd,renewed);break;
                 case "fleshStone":case "entangle":
                     if(target.rootEnd<=PowerTick+4)target.ApplyControl(Condition.Restrained,renewed-PowerTick,Caster);
                     break;
             }
-            if(id is "forcecage" or "sequester" or "imprisonment" or "sleep" or "laughter" or "holdMonster" or "banishment" or "maze" or "irresistibleDance" || id=="fleshStone" && controlEnd-PowerTick<=1440){
+            if(id=="eyebite" && sleepGaze || id is "forcecage" or "sequester" or "imprisonment" or "sleep" or "laughter" or "holdMonster" or "banishment" or "maze" or "irresistibleDance" || id=="fleshStone" && controlEnd-PowerTick<=1440){
                 if(victim.stances.stunner.StunTicksLeft<=4)
                     victim.stances.stunner.StunFor(Math.Min(12,controlEnd-PowerTick),Caster,false,false);
                 continue;
             }
             if(!pulse)continue;
-            if(Domination(id) || id=="magicJar"){
-                var enemy=PrayerEnemies(victim,8).FirstOrDefault(p=>p!=victim);
-                if(enemy!=null)PrayerHit(enemy,id,RadiantDamage,id=="dominatePerson"?14:id is "dominateMonster" or "magicJar"?24:10);
-            }
             if(id=="confusion"){
                 var state=Rand.RangeInclusive(0,3);
                 if(state!=0)target.ApplyControl(state==1?Condition.Stunned:state==2?Condition.Halted:Condition.Prone,120,Caster);

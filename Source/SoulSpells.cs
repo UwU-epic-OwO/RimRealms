@@ -48,15 +48,21 @@ public sealed class CloneReturns : MapComponent
 public sealed partial class OriginComp
 {
     internal static (string id,string name,int rank,int icon,string school,string detail)[] SoulPages=>new (string,string,int,int,string,string)[]{
-        ("clone","Clone",8,706,"Necromancy","Bind a willing colonist’s soul to its own body. One second after their next death, the bond attempts to restore life. It requires a fresh, unbound corpse on the same map with viable vital anatomy. Death consumes the bond, even if the body cannot return. Lost limbs and dropped possessions do not return."),
-        ("magicJar","Magic Jar",6,707,"Necromancy","Enter a trance and seize a humanlike foe’s body. Neither of you can act. Every 3 seconds the possessed foe channels a strike for 24 psychic damage against another enemy within 8 cells. The spell never changes the host’s faction. Release concentration to return to your body.")
+        ("clone","Clone",8,706,"Necromancy","Anchor a willing colonist at your feet. One second after their next death, a fresh, unbound body on this map returns to life near the anchor with natural anatomy restored. Implants remain in place and dropped gear stays behind. If the anchor is obstructed, they rise at their body. Death consumes the bond."),
+        ("magicJar","Magic Jar",6,707,"Necromancy","Enter a trance and seize a humanlike foe’s body. Your own body remains helpless. Use Direct to move, equip gear or attack with the host’s weapons. The spell never changes the host’s faction. Release concentration to return to your body.")
     };
     internal static bool SoulSpell(string id)=>id is "clone" or "magicJar";
     internal static string SoulClasses(string id)=>SoulSpell(id)?"Wizard":"";
     static int SoulRange(string id)=>id=="clone"?2:12;
     static string SoulDuration(string id)=>id=="clone"?"Until the next death":"30 seconds";
     bool cloneBound;
-    void ExposeSoul()=>Scribe_Values.Look(ref cloneBound,"rrCloneBound");
+    int cloneMap=-1;
+    IntVec3 cloneAnchor=IntVec3.Invalid;
+    void ExposeSoul(){
+        Scribe_Values.Look(ref cloneBound,"rrCloneBound");
+        Scribe_Values.Look(ref cloneMap,"rrCloneMap",-1);
+        Scribe_Values.Look(ref cloneAnchor,"rrCloneAnchor",IntVec3.Invalid);
+    }
     bool SoulTarget(string id,Pawn p){
         if(!VisiblePawn(p) || !p.RaceProps.Humanlike || !p.RaceProps.IsFlesh || p is SummonedPawn ||
             p.GetComp<OriginComp>() is not OriginComp target || target.HasForm || p.IsMutant ||
@@ -69,12 +75,18 @@ public sealed partial class OriginComp
         var target=p.GetComp<OriginComp>();
         if(id=="clone"){
             target.cloneBound=true;
+            target.cloneAnchor=Caster.Position;
+            target.cloneMap=Caster.Map.uniqueID;
             CombatFeedback.Play(BattleCue.Grace,p.DrawPos,p.Map);
             MoteMaker.ThrowText(p.DrawPos,p.Map,"Clone bound");
             return;
         }
         EndConcentration();
-        if(SpellSaved(id,p))return;
+        if(SpellSaved(id,p) || !p.mindState.mentalStateHandler.TryStartMentalState(
+            DefDatabase<MentalStateDef>.GetNamed("RR_Charmed"),forced:true,otherPawn:Caster,transitionSilently:true,causedByPsycast:true) ||
+            p.MentalState is not CombatMind hostMind)return;
+        hostMind.causedByPawn=Caster;
+        hostMind.until=PowerTick+1800;
         target.CancelCast();
         target.EndConcentration();
         controlId=id;
@@ -89,7 +101,7 @@ public sealed partial class OriginComp
         if(controlId!="magicJar")return;
         var host=entranced?.FirstOrDefault()?.pawn;
         if(!Ready || PowerTick>=controlEnd || host==null || host.Dead || host.Downed || !host.Spawned || host.Map!=Caster.Map ||
-            !host.HostileTo(Caster) || host.InMentalState || host.GetComp<OriginComp>() is not OriginComp target ||
+            !host.HostileTo(Caster) || !OwnedMind(host) || host.GetComp<OriginComp>() is not OriginComp target ||
             target.HasForm || target.MindImmune(false) || target.ControlPhased){
             EndControlSpell();
             return;
@@ -97,7 +109,7 @@ public sealed partial class OriginComp
         // Keep the trance short so releasing the focus leaves unrelated stuns intact.
         int span=Math.Min(controlEnd-PowerTick,12);
         if(Caster.stances.stunner.StunTicksLeft<=4)Caster.stances.stunner.StunFor(span,Caster,false,false);
-        if(host.stances.stunner.StunTicksLeft<=4)host.stances.stunner.StunFor(span,Caster,false,false);
+
     }
     void SoulDied(Map map){
         if(!cloneBound)return;
@@ -110,8 +122,15 @@ public sealed partial class OriginComp
         if(map==null || !p.Dead || p.Discarded || p is SummonedPawn || p.IsMutant || p.Faction!=Faction.OfPlayer ||
             corpse==null || !corpse.Spawned || corpse.Map!=map || corpse is UnnaturalCorpse || corpse.InnerPawn!=p ||
             corpse.GetRotStage()!=RotStage.Fresh || corpse.GetComp<ReposeComp>()?.Bound==true ||
-            !ReturnPlan(p,false,out _))return false;
-        if(!ResurrectionUtility.TryResurrect(p,new ResurrectionParams{restoreMissingParts=false,gettingScarsChance=0f}))return false;
+            cloneMap>=0 && cloneMap!=map.uniqueID || !ReturnPlan(p,true,out var restore))return false;
+        if(!RebuildBody(p,restore))return false;
+        if(p.Spawned && cloneMap==map.uniqueID && cloneAnchor.IsValid && cloneAnchor.InBounds(map)){
+            var spot=GenRadial.RadialCellsAround(cloneAnchor,3,true).FirstOrDefault(c=>c.InBounds(map) && !c.Fogged(map) &&
+                c.Standable(map) && !c.ContainsStaticFire(map) && c.GetFirstPawn(map)==null,IntVec3.Invalid);
+            if(spot.IsValid)Transport(p,spot);
+        }
+        cloneMap=-1;
+        cloneAnchor=IntVec3.Invalid;
         ApparelCare.ClearTaint(p);
         if(p.Spawned){
             CombatFeedback.Play(BattleCue.Grace,p.DrawPos,p.Map);

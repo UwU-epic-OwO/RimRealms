@@ -84,6 +84,8 @@ public sealed partial class OriginComp
     bool GroundTarget(string id,IntVec3 cell){
         if(!Caster.Spawned)return false;
         var map=Caster.Map;
+        if((Blink(id) || id=="gate") && cell.InBounds(map) && (SealedArrival(map,cell) || id=="gate" && SealedArrival(map,Caster.Position)))return false;
+        if(id=="prismWall")return StructureAim("wallStone",cell);
         if(CallSpell(id))return CallAim(id,cell);
         if(CraftSpell(id))return CraftAim(id,cell);
         if(DivinationSpell(id))return DivinationAim(id,cell);
@@ -110,7 +112,7 @@ public sealed partial class OriginComp
     bool DoorPassenger(Pawn p)=>Caster.Spawned && p!=Caster && Friendly(p) && InSight(Caster,p,1.5f);
     bool DoorLanding(IntVec3 cell,IntVec3 landing){
         var map=Caster.Map;
-        return landing.InBounds(map) && (cell-landing).LengthHorizontalSquared==1 && landing.Standable(map) &&
+        return landing.InBounds(map) && !SealedArrival(map,landing) && (cell-landing).LengthHorizontalSquared==1 && landing.Standable(map) &&
             !landing.Fogged(map) && landing.GetFirstPawn(map)==null && !landing.ContainsStaticFire(map);
     }
     IntVec3 PassengerLanding(IntVec3 cell){
@@ -147,7 +149,8 @@ public sealed partial class OriginComp
         },t=>BeginGround(id,rank,t.Cell,passenger,party),t=>{
             if(!Caster.Spawned || Find.CurrentMap!=Caster.Map)return;
             if(id!="teleport" && GroundRange(id)<55)GenDraw.DrawRadiusRing(Caster.Position,GroundRange(id));
-            if(StructureSpell(id) && t.IsValid)StructurePreview(id,t.Cell);
+            if(id=="prismWall" && t.IsValid)StructurePreview("wallStone",t.Cell);
+            else if(StructureSpell(id) && t.IsValid)StructurePreview(id,t.Cell);
             else if(ZoneSpell(id) && t.IsValid && GroundTarget(id,t.Cell))PreviewZone(id,t.Cell);
             else if(Blast(id) && t.IsValid && GroundTarget(id,t.Cell))PreviewBlast(id,t.Cell);
             else if(FieldRadius(id)>0 && t.IsValid && GroundTarget(id,t.Cell))
@@ -184,7 +187,8 @@ public sealed partial class OriginComp
         bool valid=(party==null || id=="teleport" && arrivals!=null) && CastProblem(id,rank,true)==null && GroundTarget(id,cell) &&
             (id=="greatGate"?passenger!=null && passenger==cell.GetFirstPawn(Caster.Map):landing.IsValid?CanCarryPassenger(id) && DoorPassenger(passenger) && DoorLanding(cell,landing):passenger==null);
         CancelCast(valid);
-        if(!valid || !ValidIndustry(id,rank,cell))return false;
+        if(!valid || Inscription(id) && !CanStore(runePayload) || !ValidIndustry(id,rank,cell))return false;
+        if(Blast(id) || ZoneSpell(id) || id is "controlWater" or "steel" or "web" or "daggers" or "tentacles" or "cloudkill" or "grease")Caster.Map.GetComponent<StillTime>().Interrupt(Caster);
         PayMaterial(id);
         rank=PayCast(id,rank);
         (divineReady??=new())[id]=PowerTick+360;

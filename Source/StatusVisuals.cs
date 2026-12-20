@@ -38,16 +38,16 @@ public sealed partial class OriginComp
             DrawReach(build.Rank(C.Paladin) >= 18 ? 12f : 6f);
         if ((spiritsLeft|bladesLeft|weaponLeft)!=0 && VisibleStatus){
             if(spiritsLeft>0)DrawReach(4);
-            if(bladesLeft>0)DrawReach(3);
+            if(bladesLeft>0)DrawReach(3,BladesPlaced);
             if(weaponLeft>0)DrawReach(8);
         }
         if (ProjectsGuidance && VisibleStatus)
             DrawReach(9f);
     }
 
-    void DrawReach(float radius)
+    void DrawReach(float radius,bool placed=false)
     {
-        Vector3 center = Caster.Position.ToVector3Shifted();
+        Vector3 center = (placed?bladeAnchor:Caster.Position).ToVector3Shifted();
         center.y = AltitudeLayer.MoteLow.AltitudeFor();
         int count = Mathf.RoundToInt(radius * 6f);
         for (int i=0; i<count; i++)
@@ -173,7 +173,7 @@ public sealed partial class OriginComp
         if(bladesLeft>0 || spiritsLeft>0 || weaponLeft>0){
             for(int i=0;i<6;i++){
                 float a=angle*2+60*i;
-                if(bladesLeft>0)Stamp(p+Vector3Utility.FromAngleFlat(a)*1.22f,StatusInk.Sword,.46f,.98f,a+65);
+                if(bladesLeft>0)Stamp((BladesPlaced?bladeAnchor.ToVector3Shifted():p)+Vector3Utility.FromAngleFlat(a)*1.22f,StatusInk.Sword,.46f,.98f,a+65);
                 if(spiritsLeft>0 && i%2==0)Stamp(p+Vector3Utility.FromAngleFlat(-a)*.9f,StatusInk.Gold,.44f,.77f,-a);
             }
             if(weaponLeft>0)Stamp(p+new Vector3(.72f,0,.45f+.13f*Mathf.Sin(angle*Mathf.Deg2Rad)),StatusInk.Sword,.72f,1.24f,32);

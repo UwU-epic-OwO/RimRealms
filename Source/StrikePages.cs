@@ -36,7 +36,7 @@ public sealed partial class OriginComp
         ("shiningSmite","Shining Smite",2,406,"Transmutation","Your next damaging melee weapon hit against a foe deals 25 extra radiant damage and disrupts magical concealment. Only one strike can be armed at once."),
         ("moonbeam","Moonbeam",2,407,"Evocation","Pale light burns your foe and nearby creatures within 2 cells for 14 radiant damage. The beam follows your foe and pulses every 3 seconds. A failed save reveals a hidden form."),
         ("callLightning","Call Lightning",3,408,"Conjuration","Lightning strikes your foe and creatures within 2 cells for 18 lightning damage. A fresh bolt falls every 3 seconds. The primary target must be outdoors."),
-        ("dragonBreath","Dragon's Breath",2,409,"Transmutation","You exhale a 6-cell cone of acid, cold, fire, lightning or thunder toward your foe. Each creature in the cone takes 20 damage of the same randomly chosen type."),
+        ("dragonBreath","Dragon's Breath",2,409,"Transmutation","Choose acid, cold, fire, lightning or thunder. A drafted ally can exhale that element every 6 seconds in a 6-cell cone. Each creature in the cone takes 20 damage, including allies."),
         ("coneCold","Cone of Cold",5,410,"Evocation","Freezing air surges toward your foe in a 12-cell cone. Creatures in its path take 48 cold damage and stagger for 4 seconds."),
         ("circleDeath","Circle of Death",6,411,"Necromancy","Life drains from every creature within 7 cells of your foe, dealing 48 necrotic damage. Allies are vulnerable."),
         ("freezingSphere","Freezing Sphere",6,412,"Evocation","A globe of ice bursts around your foe. All creatures within 6 cells take 58 cold damage. Those that fail their saves are rooted for 3 seconds."),

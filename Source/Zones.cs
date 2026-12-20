@@ -9,6 +9,22 @@ namespace RimDND;
 public sealed partial class OriginComp
 {
     string zoneId;
+    int handMode,houndAlert;
+    Command_Action HandCommand()=>new(){
+        defaultLabel="Direct hand",defaultDesc="Move the hand and choose its next action. This does not extend its duration.",
+        groupable=false,icon=DivineArt.Icon(53),action=()=>{
+            void Aim(int mode)=>Find.Targeter.BeginTargeting(new TargetingParameters{
+                canTargetLocations=true,canTargetPawns=false,canTargetBuildings=false,
+                validator=t=>Caster.Spawned && t.Map==Caster.Map && zoneId=="arcaneHand" &&
+                    !t.Cell.Fogged(t.Map) && Caster.Position.InHorDistOf(t.Cell,24) && FieldReaches(Caster.Position,t.Cell,t.Map)
+            },t=>{if(zoneId=="arcaneHand"){handMode=mode;zoneCenter=t.Cell;}},t=>{if(t.IsValid)PreviewZone("arcaneHand",t.Cell);});
+            Find.WindowStack.Add(new FloatMenu(new(){
+                new FloatMenuOption("Shove · damage and push",()=>Aim(0)),
+                new FloatMenuOption("Grasp · damage and restrain",()=>Aim(1)),
+                new FloatMenuOption("Block · halt all foes in reach without damage",()=>Aim(2))
+            }));
+        }
+    };
     int zoneEnd,zoneNext,zoneDC,zoneMap,zoneBlows,zoneDraw,zoneWeaponReady;
     IntVec3 zoneCenter,zoneDrift;
     bool ZoneFocused=>zoneId!=null;
@@ -19,6 +35,8 @@ public sealed partial class OriginComp
         Description="Release your concentration and end this area spell.",Use=EndConcentration
     };
     void ExposeZoneSpells(){
+        Scribe_Values.Look(ref handMode,"rrHandMode");
+        Scribe_Values.Look(ref houndAlert,"rrHoundAlert");
         Scribe_Values.Look(ref zoneId,"rrZoneId");
         Scribe_Values.Look(ref zoneEnd,"rrZoneEnd");
         Scribe_Values.Look(ref zoneNext,"rrZoneNext");
@@ -34,6 +52,7 @@ public sealed partial class OriginComp
     IntVec3 checkCell;
     bool cachedField;
     void EndZoneFocus(){
+        FadePrism();
         if(zoneId=="antimagicField")fieldRevision++;
         zoneId=null;
     }
@@ -42,12 +61,14 @@ public sealed partial class OriginComp
         zoneId=id;
         if(id=="antimagicField")fieldRevision++;
         zoneCenter=cell;
+        handMode=houndAlert=0;
         zoneMap=Caster.Map.uniqueID;
         zoneEnd=PowerTick+ZoneData.Rules[id].seconds*60;
         zoneDC=SpellDC(id);
         zoneNext=zoneDraw=PowerTick;
         zoneBlows=0;
         zoneWeaponReady=0;
+        if(id=="prismWall")BuildPrism();
         var delta=cell-Caster.Position;
         zoneDrift=new IntVec3(Math.Sign(delta.x),0,Math.Sign(delta.z));
         Cue(BattleCue.Cast);
@@ -124,6 +145,7 @@ public sealed partial class OriginComp
         ZonePulse(id);
     }
     void DrawZone(string id){
+        if(id=="prismWall"){PaintPrism();return;}
         var color=ZoneFamily(id) switch{
             D.Fire=>new Color(1,.29f,.05f,.86f),D.Cold=>new Color(.43f,.85f,1,.85f),
             D.Poison or D.Slashing or D.Piercing=>new Color(.4f,.9f,.22f,.82f),
@@ -143,6 +165,7 @@ public sealed partial class OriginComp
         }
     }
     void ZonePulse(string id){
+        if(id=="prismWall"){PrismPulse();return;}
         var map=Caster.Map;
         var center=zoneCenter;
         var rule=ZoneData.Rules[id];
@@ -150,6 +173,16 @@ public sealed partial class OriginComp
             (!ZoneRim(id) || !center.InHorDistOf(c,rule.radius-1)) && (FieldReaches(center,c,map) ||
             id=="earthquake" && c.GetEdifice(map)!=null && GenSight.LineOfSight(center,c,map,true))).ToArray();
         bool single=id is "guardianFaith" or "faithfulHound" or "arcaneHand" or "arcaneSword" or "conjureFey" or "conjureElemental";
+        if(id=="arcaneHand" && handMode==2)single=false;
+        if(id=="faithfulHound"){
+            RevealHidden(false,center);
+            var intruder=map.mapPawns.AllPawnsSpawned.FirstOrDefault(q=>!q.Downed && q.HostileTo(Caster) &&
+                q.Position.InHorDistOf(center,10) && !q.Position.Fogged(map) && FieldReaches(center,q.Position,map));
+            if(intruder!=null && houndAlert<=PowerTick && Caster.Faction==Faction.OfPlayer){
+                Messages.Message("Faithful Hound warns of "+intruder.LabelShort+".",intruder,MessageTypeDefOf.ThreatSmall,false);
+                houndAlert=zoneEnd;
+            }
+        }
         bool sculpt=Pages[DivineIndex(id)].school=="Evocation";
         var victims=cells.SelectMany(c=>c.GetThingList(map)).OfType<Pawn>().Distinct()
             .Where(p=>!p.Dead && (!ZoneFriendly(id) || !p.Downed && p.HostileTo(Caster)) && !(sculpt && Sculpted(p)))
@@ -168,9 +201,8 @@ public sealed partial class OriginComp
         if(rule.type==D.Fire && id!="flamingSphere")foreach(var tile in cells)
             if(Rand.Chance(.07f))FireUtility.TryStartFireIn(tile,map,.33f,Caster);
         if(id=="delayedFireball")CombatFeedback.Play(BattleCue.Kindle,center.ToVector3Shifted(),map);
-        string effect=id=="prismWall"?(zoneBlows++%5) switch{
-            1=>"frostRay",2=>"shockGrasp",3=>"acidArrow",4=>"shatter",_=>"produceFlame"}:id;
-        D kind=id=="prismWall"?(effect=="shatter"?D.Thunder:StrikeFamily(effect)):rule.type;
+        string effect=id;
+        D kind=rule.type;
         DamageDef wound=kind switch{
             D.Acid=>DefDatabase<DamageDef>.GetNamed("AcidBurn"),D.Lightning=>DamageDefOf.Burn,
             D.Slashing=>DamageDefOf.Cut,D.Piercing=>DamageDefOf.Stab,D.Fire=>DamageDefOf.Burn,
@@ -197,7 +229,10 @@ public sealed partial class OriginComp
                         }
                         if(p.IsPsychologicallyInvisible())InvisibilityUtility.GetInvisibilityComp(p)?.DisruptInvisibility();
                         break;
-                    case "arcaneHand":if(other!=null)ApplyBlow(other,"Push");break;
+                    case "arcaneHand":
+                        if(other!=null && handMode==0)ApplyBlow(other,"Push");
+                        else other?.ApplyControl(handMode==1?Condition.Restrained:Condition.Halted,120,Caster);
+                        break;
                     case "conjureFey":other?.ApplyControl(Condition.Stunned,60,Caster);break;
                     case "conjureElemental":other?.ApplyControl(Condition.Restrained,120,Caster);break;
                     case "reverseGravity":other?.ApplyControl(Condition.Prone,90,Caster);break;
@@ -207,7 +242,7 @@ public sealed partial class OriginComp
                     case "spikeGrowth":case "insectPlague":case "conjureMinor":p.stances?.stagger.StaggerFor(120,.5f);break;
                 }
             }
-            if(rule.damage<=0 || id=="conjureMinor")continue;
+            if(rule.damage<=0 || id=="conjureMinor" || id=="arcaneHand" && handMode==2)continue;
             StrikeTrace(center,p,kind,single);
             SpellHit(p,effect,new DamageInfo(wound,saved?rule.damage/2:rule.damage,id=="arcaneSword"?.9f:.35f,-1,Caster));
             if(id=="guardianFaith" && ++zoneBlows>=3)EndZoneFocus();

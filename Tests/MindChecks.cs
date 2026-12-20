@@ -9,8 +9,10 @@ public sealed partial class OriginComp
     internal void ProbeMindChanges(Action<bool,string> check){
         var map=Caster.Map;
         var cell=Arrivals(Caster.Position,6,false).First();
-        var pawn=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist,Faction.OfPlayer,
-            tile:map.Tile,forceGenerateNewPawn:true,canGeneratePawnRelations:false,forceNoGear:true,mustBeCapableOfViolence:true));
+        Pawn pawn;
+        Rand.PushState(392019);
+        try{pawn=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist,Faction.OfPlayer,
+            tile:map.Tile,forceGenerateNewPawn:true,canGeneratePawnRelations:false,forceNoGear:true,mustBeCapableOfViolence:true));}finally{Rand.PopState();}
         GenSpawn.Spawn(pawn,cell,map);
         var saved=(chosenMemory,memoryDef,memoryIndex,memoryAge,memorySubject,memoryStage,memoryOther,directive,rewrite);
         var blade=(ThingWithComps)ThingMaker.MakeThing(ThingDef.Named("MeleeWeapon_LongSword"),ThingDefOf.Steel);
@@ -18,7 +20,7 @@ public sealed partial class OriginComp
             var thoughts=pawn.needs.mood.thoughts.memories;
             Thought_Memory Add(int age,bool permanent=false){
                 var m=(Thought_Memory)ThoughtMaker.MakeThought(ThoughtDefOf.AteWithoutTable);
-                m.pawn=pawn;m.age=age;m.permanent=permanent;
+                m.pawn=pawn;m.age=age;m.permanent=permanent;m.moodOffset=-10;
                 thoughts.Memories.Add(m);
                 return m;
             }
@@ -88,9 +90,18 @@ public sealed partial class OriginComp
                 prisoner.guest.resistance==3,"Modify Memory weakens resistance before recruitment");
             check(ConditionMind(prisoner,Rewrite.Resistance) && prisoner.guest.resistance==0 &&
                 CanCondition(prisoner,Rewrite.Recruit),"Breaking resistance enables a separate recruitment cast");
-            prisoner.guest.Recruitable=false;
-            check(prisoner.guest.Recruitable || !CanCondition(prisoner,Rewrite.Recruit),"Unwavering prisoners cannot be recruited");
-            prisoner.guest.Recruitable=true;
+            var difficulty=Find.Storyteller.difficulty;
+            bool oldLoyalty=difficulty.unwaveringPrisoners;
+            try{
+                difficulty.unwaveringPrisoners=true;
+                prisoner.guest.Recruitable=false;
+                prisoner.guest.resistance=7;
+                check(!prisoner.guest.Recruitable && !CanCondition(prisoner,Rewrite.Resistance) &&
+                    ConditionMind(prisoner,Rewrite.Loyalty) && prisoner.guest.Recruitable &&
+                    !CanCondition(prisoner,Rewrite.Loyalty) && prisoner.guest.resistance==7 &&
+                    !CanCondition(prisoner,Rewrite.Recruit),"Breaking unwavering loyalty preserves resistance and requires another cast");
+                prisoner.guest.resistance=0;
+            }finally{difficulty.unwaveringPrisoners=oldLoyalty;}
             if(ModsConfig.IdeologyActive){
                 prisoner.guest.will=3;
                 check(ConditionMind(prisoner,Rewrite.Will) && prisoner.guest.will==0 &&

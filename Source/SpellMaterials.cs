@@ -20,6 +20,7 @@ public sealed partial class OriginComp
         "planarBinding"=>250,
         "planarAlly"=>500,
         "glyph"=>200,
+        "symbol"=>1000,
         "hallow" or "forbiddance"=>1000,
         "guardsWards" or "magicMouth"=>10,
         "contingency" => 1500,

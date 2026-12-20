@@ -37,7 +37,7 @@ Travel and logistics use [Conjuration](../Source/Conjuration.cs), [WaySpells](..
 | Conjure Minor Elementals | Complete | Frost spirits follow the caster, slowing foes and adding 19 cold damage to a nearby weapon hit once per second. |
 | Conjure Woodland Beings | Adapted | A stationary field batters and roots foes. It cannot accompany a moving party. |
 | Dimension Door | Complete | Bypasses walls to explored ground with one adjacent passenger. Both landing spots must remain open. |
-| Faithful Hound | Redesign | A stationary watchdog damages one foe per pulse. Add a detection or warning function beyond another attack zone. |
+| Faithful Hound | Adapted | A stationary watchdog reveals hidden threats, warns once of an approaching foe within ten cells and bites nearby enemies. |
 | Giant Insect | Adapted | A single draftable megaspider hauls and pins enemies with its claws. No insect variants. |
 | Guardian of Faith | Complete | A stationary guardian prioritizes the nearest enemy and dissipates after three attacks. |
 | Secret Chest | Deferred | Sends one loose stack to eligible colony storage on this map. Secure extradimensional storage awaits pocket maps. |
@@ -56,7 +56,7 @@ Travel and logistics use [Conjuration](../Source/Conjuration.cs), [WaySpells](..
 | Conjure Fey | Adapted | A stationary spirit strikes one nearby foe with psychic damage and can stun it. No direction after casting. |
 | Heroes’ Feast | Complete | Feeds up to twelve allies and grants temporary HP, fear protection and poison immunity. |
 | Instant Summons | Adapted | Retrieves an eligible loose stack through walls across the map. No advance mark or holder tracking. |
-| Planar Ally | Redesign | A three-day celestial doctor shares the normal summon limit. A bargain and distinct services would justify the spell. |
+| Planar Ally | Adapted | Offer silver for a celestial healer for three days or a champion for one. The champion intercepts hits against adjacent allies. |
 | Summon Fiend | Complete | A sculptor and melee fighter adds fire damage without lighting the colony ablaze. |
 | Transport via Plants | Complete | Moves the caster and up to eight nearby allies between trees, prioritizing downed travelers. |
 | Wall of Thorns | Adapted | A thorn ring damages and briefly roots creatures at its edge. It allows passage between pulses. |
@@ -101,17 +101,17 @@ The revival and servant rules live in [DivineReturn](../Source/DivineReturn.cs),
 | Reincarnate | Deferred | Rebuilds natural anatomy within ten days but keeps genes and species. Revisit after ancestry conversion is safe. |
 | Circle of Death | Complete | A broad necrotic burst can catch allies as well as foes. |
 | Create Undead | Adapted | Extends the binding to three days and adds temporary HP. It uses the same servant template. |
-| Eyebite | Redesign | Frightens up to three foes and reduces accuracy. Consider a recurring gaze with selectable effects. |
+| Eyebite | Adapted | Choose slumber or panic. While a subject remains, the gaze seeks a new foe every six seconds. Damage wakes sleepers. |
 | Harm | Adapted | Decay inflicts potentially lethal wounds. There is no separate temporary maximum-health penalty. |
-| Magic Jar | Redesign | The caster and host are incapacitated while the host channels psychic attacks. Direct control remains absent. |
+| Magic Jar | Adapted | The caster lies helpless while directing movement, weapons and equipment through a possessed enemy. A successful save or broken concentration returns control. |
 | Finger of Death | Complete | A lethal necrotic hit can bind an eligible victim for one day. The caster opts in and shares a one-servant limit with Negative Energy Flood. |
 | Resurrection | Complete | Restores missing natural anatomy on viable remains up to sixty days old while protecting implants. |
-| Clone | Redesign | A one-use binding attempts revival of the original fresh corpse. It cannot provide a separate backup body. |
+| Clone | Adapted | The original pawn returns near the casting anchor with missing natural anatomy rebuilt and implants intact. Requires viable fresh remains on that map. |
 | Astral Projection | Deferred | A remote sensor reveals nearby threats and concealment. Traveling projections await other planes. |
 | True Resurrection | Adapted | Removes the age limit and accepts skeletons. A surviving corpse is still required. |
 
 ## Implementation notes
 
-The caster can opt into corpse binding. Clone still needs a backup body, and True Resurrection still needs a way to retrieve a soul without remains. Temporary maps need safe evacuation before they close.
+The caster can opt into corpse binding. Clone still requires remains. True Resurrection still needs a way to retrieve a soul without remains. Temporary maps need safe evacuation before they close.
 
 See [StrikeChoices](../Source/StrikeChoices.cs), [StrikeIllness](../Source/StrikeIllness.cs), [OracleLore](../Source/OracleLore.cs) and the [spell decisions](SpellDecisions.md).

@@ -116,6 +116,18 @@ public sealed partial class OriginComp
         }
         Pawn p=body.InnerPawn;
         CancelCast(true);
+        if(!RebuildBody(p,restore))return false;
+        PayMaterial(id);
+        ApparelCare.ClearTaint(p);
+        PayCast(id,rank);
+        (divineReady??=new())[id]=PowerTick+360;
+        if(p.Spawned){
+            CombatFeedback.Play(BattleCue.Grace,p.DrawPos,p.Map,true);
+            MoteMaker.ThrowText(p.DrawPos,p.Map,Pages[DivineIndex(id)].name);
+        }
+        return true;
+    }
+    static bool RebuildBody(Pawn p,List<Hediff> restore){
         var set=p.health.hediffSet;
         var prior=restore.Count>0?set.hediffs.ToArray():null;
         if(prior!=null){
@@ -132,15 +144,6 @@ public sealed partial class OriginComp
                 set.hediffs.Clear();set.hediffs.AddRange(prior);set.DirtyCache();
             }
         }
-        if(!revived)return false;
-        PayMaterial(id);
-        ApparelCare.ClearTaint(p);
-        PayCast(id,rank);
-        (divineReady??=new())[id]=PowerTick+360;
-        if(p.Spawned){
-            CombatFeedback.Play(BattleCue.Grace,p.DrawPos,p.Map,true);
-            MoteMaker.ThrowText(p.DrawPos,p.Map,Pages[DivineIndex(id)].name);
-        }
-        return true;
+        return revived;
     }
 }

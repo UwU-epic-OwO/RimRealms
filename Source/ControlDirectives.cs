@@ -10,7 +10,7 @@ namespace RimDND;
 public sealed partial class OriginComp
 {
     enum Directive { Halt, Disarm, Kneel, Retreat }
-    enum Rewrite { Memory, Resistance, Recruit, Will, Suppression }
+    enum Rewrite { Memory, Resistance, Recruit, Will, Suppression, Loyalty }
     Rewrite rewrite;
     Directive directive;
     int retreatUntil;
@@ -67,7 +67,7 @@ public sealed partial class OriginComp
     bool CanRewrite(Pawn p)=>VisiblePawn(p) && p.GetComp<OriginComp>() is OriginComp target &&
         target.FormHumanlike && !target.ControlPhased && !p.InMentalState && !Unliving(p) &&
         target.CanInfluence(false) && (Friendly(p) || p.IsPrisonerOfColony || p.IsSlaveOfColony || p.HostileTo(Caster)) &&
-        !target.DivinationHidden && (PainfulMemories(p).Any() || CanCondition(p,Rewrite.Resistance) ||
+        !target.DivinationHidden && (PainfulMemories(p).Any() || CanCondition(p,Rewrite.Loyalty) || CanCondition(p,Rewrite.Resistance) ||
             CanCondition(p,Rewrite.Recruit) || CanCondition(p,Rewrite.Will) || CanCondition(p,Rewrite.Suppression));
     bool CanCondition(Pawn p,Rewrite mode){
         if(!Caster.IsFreeNonSlaveColonist || p.guest==null || !p.RaceProps.Humanlike || p.IsMutant ||
@@ -77,6 +77,7 @@ public sealed partial class OriginComp
             p.guest.SlaveIsSecure && p.needs?.TryGetNeed<Need_Suppression>() is {CurLevelPercentage:<1f};
         if(!p.IsPrisonerOfColony || !p.guest.PrisonerIsSecure || p.Faction==Faction.OfPlayer)return false;
         return mode switch{
+            Rewrite.Loyalty=>!p.guest.Recruitable,
             Rewrite.Resistance=>p.guest.Recruitable && p.guest.resistance>0,
             Rewrite.Recruit=>p.guest.Recruitable && p.guest.resistance==0,
             Rewrite.Will=>ModsConfig.IdeologyActive && p.guest.will>0,
@@ -86,6 +87,7 @@ public sealed partial class OriginComp
     bool ConditionMind(Pawn p,Rewrite mode){
         if(!CanCondition(p,mode))return false;
         switch(mode){
+            case Rewrite.Loyalty:p.guest.Recruitable=true;break;
             case Rewrite.Resistance:p.guest.resistance=Math.Max(0,p.guest.resistance-8);break;
             case Rewrite.Will:p.guest.will=Math.Max(0,p.guest.will-5);break;
             case Rewrite.Suppression:
@@ -110,6 +112,7 @@ public sealed partial class OriginComp
             }));
         }
         if(p.IsPrisonerOfColony){
+            Add(Rewrite.Loyalty,"Break unwavering loyalty · allow recruitment");
             Add(Rewrite.Resistance,$"Weaken resistance · {p.guest.resistance:0.#} → {Math.Max(0,p.guest.resistance-8):0.#}");
             Add(Rewrite.Recruit,"Recruit now · resistance broken");
             Add(Rewrite.Will,$"Weaken will · {p.guest.will:0.#} → {Math.Max(0,p.guest.will-5):0.#}");
@@ -128,7 +131,7 @@ public sealed partial class OriginComp
             if(ConditionMind(p,mode)){
                 CombatFeedback.Play(BattleCue.Grace,p.DrawPos,p.Map);
                 MoteMaker.ThrowText(p.DrawPos,p.Map,mode switch{
-                    Rewrite.Recruit=>"Recruited",Rewrite.Will=>"Will weakened",
+                    Rewrite.Loyalty=>"Loyalty broken",Rewrite.Recruit=>"Recruited",Rewrite.Will=>"Will weakened",
                     Rewrite.Suppression=>"Suppression increased",_=>"Resistance weakened"
                 });
             }

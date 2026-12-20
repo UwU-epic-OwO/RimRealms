@@ -14,7 +14,8 @@ public sealed partial class OriginComp
                 "Travel spell · "+page.name);
         }
         var map=Caster.Map;
-        var start=Caster.Position;
+        var original=Caster.Position;
+        var start=original;
         var old=(ropeEnd,ropeMap,ropeCell,ropeAttack);
         Thing cargo=null;
         try{
@@ -32,19 +33,25 @@ public sealed partial class OriginComp
                 check(Caster.Position==to,"Plane Shift lands on the chosen ground");
                 Transport(Caster,start);
             }
+            // Other probes drop original equipment. Reserve a clear landing for this cargo test.
+            if(!GenRadial.RadialCellsAround(start,1.5f,true).Any(c=>c.InBounds(map) && c.Standable(map) &&
+                c.GetEdifice(map)==null && !c.GetThingList(map).Any(t=>t.def.category==ThingCategory.Item))){
+                start=Arrivals(start,9,false).First(c=>!c.GetThingList(map).Any());
+                Transport(Caster,start);
+            }
             var itemCell=Arrivals(start,9,false).First(c=>!c.InHorDistOf(start,3) && !c.GetThingList(map).Any());
             cargo=ThingMaker.MakeThing(ThingDefOf.Steel);
             cargo.stackCount=50;
             GenSpawn.Spawn(cargo,itemCell,map);
             cargo.SetForbidden(false,false);
-            check(!WayAim("instantSummons",itemCell) && WayAim("telekinesis",itemCell),"Telekinesis carries heavier cargo");
+            check(!WayAim("instantSummons",itemCell) && WayAim("telekinesis",itemCell),"Telekinesis carries heavier cargo · landing "+HandLanding(cargo)+" · mass "+cargo.GetStatValue(StatDefOf.Mass)*cargo.stackCount+" · forbidden "+cargo.IsForbidden(Caster));
             cargo.stackCount=1;
             check(WayAim("instantSummons",itemCell),"Instant Summons accepts a light stack");
             CastWay("instantSummons",itemCell,6);
             check(cargo.Spawned && cargo.Position.InHorDistOf(start,1.5f),"Instant Summons moves the same item");
         }finally{
             if(cargo?.Spawned==true)cargo.Destroy();
-            if(Caster.Spawned && Caster.Position!=start)Transport(Caster,start);
+            if(Caster.Spawned && Caster.Position!=original)Transport(Caster,original);
             (ropeEnd,ropeMap,ropeCell,ropeAttack)=old;
         }
     }

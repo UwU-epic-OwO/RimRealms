@@ -6,19 +6,27 @@ The [spell decisions](SpellDecisions.md) record the completed review. Remaining 
 
 | School | Complete | Adapted | Redesign | Deferred | Total |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Abjuration](SpellAudit-B.md#abjuration) | 19 | 23 | 9 | 1 | 52 |
-| [Conjuration](SpellAudit-A.md#conjuration) | 28 | 28 | 2 | 7 | 65 |
+| [Abjuration](SpellAudit-B.md#abjuration) | 19 | 32 | 0 | 1 | 52 |
+| [Conjuration](SpellAudit-A.md#conjuration) | 28 | 30 | 0 | 7 | 65 |
 | [Divination](SpellAudit-D.md#divination) | 10 | 18 | 0 | 2 | 30 |
-| [Enchantment](SpellAudit-C.md#enchantment) | 14 | 18 | 6 | 0 | 38 |
-| [Evocation](SpellAudit-C.md#evocation) | 22 | 30 | 3 | 0 | 55 |
-| [Illusion](SpellAudit-C.md#illusion) | 7 | 10 | 11 | 1 | 29 |
-| [Necromancy](SpellAudit-A.md#necromancy) | 13 | 11 | 3 | 2 | 29 |
-| [Transmutation](SpellAudit-B.md#transmutation) | 21 | 31 | 12 | 0 | 64 |
-| **Total** | 134 | 169 | 46 | 13 | 362 |
+| [Enchantment](SpellAudit-C.md#enchantment) | 14 | 24 | 0 | 0 | 38 |
+| [Evocation](SpellAudit-C.md#evocation) | 22 | 33 | 0 | 0 | 55 |
+| [Illusion](SpellAudit-C.md#illusion) | 9 | 19 | 0 | 1 | 29 |
+| [Necromancy](SpellAudit-A.md#necromancy) | 13 | 14 | 0 | 2 | 29 |
+| [Transmutation](SpellAudit-B.md#transmutation) | 24 | 40 | 0 | 0 | 64 |
+| **Total** | 139 | 210 | 0 | 13 | 362 |
 
 ## What changed
 
-* **Memory and commands** give the player a choice of memory, a prisoner or slave interaction, or an order such as disarming or retreating. Geas can punish repeated attacks and Remove Curse can lift it.
+The last 46 redesigns now have a first implementation. The 13 deferred spells still depend on other systems. The most important limits for playtesting are listed below.
+
+* **Time Stop** suspends spawned things. It leaves quest clocks, map services and absolute deadlines running. **Sequester** currently suspends living allies only.
+* **Illusions** influence attacks and future path requests. They yield when another mod already customizes a path. Disguises use a visual guise and concealment.
+* **Domination** and **Magic Jar** use the host’s native jobs. Gear changes persist, and access to special powers remains outside the order menu.
+* **Wards** use a limited selection of stored spells. Forbiddance covers local teleportation and Arcane Gates. Clone requires fresh remains on the original map.
+
+
+* **Memory and commands** give the player a choice of memory, a prisoner or slave interaction including breaking unwavering loyalty, or an order such as disarming or retreating. Geas can punish repeated attacks and Remove Curse can lift it.
 * **Awaken** keeps the original animal and gives it conversation, temperament and optional chores. **Animal Shapes** uses a selected form for the group. **Simulacrum** takes a snapshot of skills and selected combat abilities, with six spell points for its lifetime.
 * **Scouting** includes local leads, an Arcane Eye survey and Sending to caravans or eligible factions. Scrying still needs a safe way to preview unloaded settlements and is counted under Deferred.
 * **Combat** includes primed weapon hits, a mobile Conjure Minor Elementals aura, a staged Contagion illness with repeat saves, and a choice to bind victims of qualifying necromancy spells.

@@ -64,6 +64,7 @@ public sealed partial class OriginComp
         _ when AnimalSpell(id)=>AnimalSave(id),
         _ when ZoneSpell(id)=>ZoneSave(id),
         _ when StrikeSpell(id)=>StrikeSave(id),
+        "truthZone"=>Ability.CHA,
         _ when ControlSpell(id)=>ControlSave(id),
         "pws" or "enfeeble" or "blight" or "inflict" or "sun" or "cloudkill" or "thunderwave" or "shatter"=>CON,
         "poly" or "truePoly" or "hold" or "spirits"=>WIS,
@@ -109,7 +110,7 @@ public sealed partial class OriginComp
         roll.modifier+=ConsumeSliver()+BoonSaveBonus;
         bool stagger=staggerSaveUntil>PowerTick;
         if(stagger)staggerSaveUntil=0;
-        bool advantage=Active && !LostTraining && (Build.HasFeat("War Caster") && effect.StartsWith("Concentration") ||
+        bool advantage=EnhancedSave(ability) || Active && !LostTraining && (Build.HasFeat("War Caster") && effect.StartsWith("Concentration") ||
             BarbarianRank>=2 && ability==DEX && Caster.Awake() && !Caster.Downed && Caster.stances?.stunner.Stunned!=true ||
             Raging && ability==STR);
         bool disadvantage=stagger || ability==DEX && Controlled(Condition.Restrained);

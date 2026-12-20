@@ -40,7 +40,7 @@ public sealed partial class OriginComp
         ("silence", "Silence", 2, 119, "Illusion", "You steal the voices of enemies within 4 cells of your target. Spells that require speech are interrupted and cannot be cast while the silence lasts."),
         ("spirits", "Spirit Guardians", 3, 120, "Conjuration", "Guardian spirits circle you. Each second, they deal 5 radiant damage to every enemy within 4 cells of you."),
         ("strike", "Flame Strike", 5, 121, "Evocation", "A pillar of flame engulfs your foe, dealing 18 fire and 18 radiant damage to the target and other enemies within 4 cells."),
-        ("blade", "Blade Barrier", 6, 122, "Evocation", "A ring of blades follows you. Each second, the blades deal 12 cutting damage to every enemy within 3 cells of you."),
+        ("blade", "Blade Barrier", 6, 122, "Evocation", "Blades follow you, dealing 12 cutting damage each second to enemies within 3 cells. Use Place blades to anchor them within 18 cells, where they also cut allies. Recall them at will."),
         ("sun", "Sunburst", 8, 123, "Evocation", "Light erupts around your foe. The target and other enemies within 8 cells take 54 radiant damage and are stunned for 3 seconds."),
         ("lifePrayer", "Prayer of Healing", 2, 124, "Abjuration", "You offer a prayer for a wounded creature and up to five wounded allies within 6 cells of it."),
         ("flare", "Scorching Light", 2, 125, "Evocation", "A flash of sunlight deals 22 radiant damage to your foe and other enemies within 3 cells of it."),

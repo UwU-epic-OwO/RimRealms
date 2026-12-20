@@ -23,7 +23,7 @@ public sealed partial class OriginComp
     IEnumerable<IntVec3> Arrivals(IntVec3 center,float radius,bool includeCenter){
         var map=Caster.Map;
         return GenRadial.RadialCellsAround(center,radius,includeCenter).Where(c=>
-            FieldReaches(center,c,map) && c.Standable(map) && !c.Fogged(map) &&
+            FieldReaches(center,c,map) && c.Standable(map) && !SealedArrival(map,c) && !c.Fogged(map) &&
             !c.ContainsStaticFire(map) && c.GetFirstPawn(map)==null);
     }
     IntVec3[] PartyLandings(IList<Pawn> party,IntVec3 center){
@@ -46,7 +46,7 @@ public sealed partial class OriginComp
         var b=gate.center;
         if(!a.InBounds(map) || !b.InBounds(map) || !a.Standable(map) || !b.Standable(map))return IntVec3.Invalid;
         if(p.Position.InHorDistOf(b,1.5f))(a,b)=(b,a);
-        if(!p.Position.InHorDistOf(a,1.5f) || !FieldReaches(a,p.Position,map))return IntVec3.Invalid;
+        if(SealedArrival(map,a) || SealedArrival(map,b) || !p.Position.InHorDistOf(a,1.5f) || !FieldReaches(a,p.Position,map))return IntVec3.Invalid;
         return Arrivals(b,1.5f,true).DefaultIfEmpty(IntVec3.Invalid).First();
     }
     bool Traverse(SpellField gate,Pawn p){

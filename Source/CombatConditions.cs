@@ -17,9 +17,11 @@ internal enum Condition {
 public sealed class CombatMind : MentalState
 {
     internal int until;
+    internal bool drawNear;
     internal bool Fear=>def.defName=="RR_Frightened";
     public override void ExposeData(){
         base.ExposeData();
+        Scribe_Values.Look(ref drawNear,"rrDrawNear");
         Scribe_Values.Look(ref until,"rrControlUntil");
     }
     internal void CheckEnd(){
@@ -33,6 +35,7 @@ public sealed class JobGiver_CombatMind : ThinkNode_JobGiver
 {
     protected override Job TryGiveJob(Pawn pawn){
         if(pawn.MentalState is not CombatMind mind)return null;
+        if(mind.causedByPawn?.GetComp<OriginComp>()?.DirectedJob(pawn,mind) is Job order)return order;
         if(pawn.GetComp<OriginComp>()?.OrderedRetreat(mind) is Job withdrawal)return withdrawal;
         if(mind.Fear && mind.causedByPawn is { Spawned:true } source && source.Map==pawn.Map &&
            FleeUtility.FleeJob(pawn,source,12) is Job flee){

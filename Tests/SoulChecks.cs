@@ -21,7 +21,14 @@ public sealed partial class OriginComp
             var jacket=(Apparel)ThingMaker.MakeThing(ThingDefOf.Apparel_Parka,ThingDefOf.Cloth);
             sample.apparel.Wear(jacket);
             check(!SoulTarget("magicJar",sample),"Magic Jar refuses allies");
+            var arms=sample.RaceProps.body.AllParts.Where(x=>x.def==BodyPartDefOf.Arm).ToArray();
+            var implant=sample.health.AddHediff(DefDatabase<HediffDef>.GetNamed("BionicArm"),arms[0]);
+            sample.health.AddHediff(HediffDefOf.MissingBodyPart,arms[1]);
             subject.cloneBound=true;
+            var anchor=GenRadial.RadialCellsAround(Caster.Position,8,false).First(c=>c.InBounds(map) &&
+                c.Standable(map) && !c.Fogged(map) && c.GetFirstPawn(map)==null && !c.ContainsStaticFire(map) && !near.InHorDistOf(c,3));
+            subject.cloneMap=map.uniqueID;
+            subject.cloneAnchor=anchor;
             check(!SoulTarget("clone",sample),"No double Clone");
             sample.Kill(null);
             check(sample.Dead && sample.Corpse?.Spawned==true && !subject.cloneBound,"Clone defers resurrection until after death");
@@ -30,6 +37,8 @@ public sealed partial class OriginComp
             queue.ResolveDue(PowerTick+60);
             check(!sample.Dead && sample.Spawned && sample.Map==map && !jacket.WornByCorpse &&
                 sample.apparel.WornApparel.Count(a=>a==jacket)==1,"Clone restores the original pawn and coat once");
+            check(sample.Position==anchor && sample.health.hediffSet.hediffs.Contains(implant) &&
+                !sample.health.hediffSet.PartIsMissing(arms[1]),"Clone returns at anchor with implant and regenerated natural arm");
             sample.Kill(null);
             queue.ResolveDue(PowerTick+120);
             check(sample.Dead,"Clone spent after the first death");

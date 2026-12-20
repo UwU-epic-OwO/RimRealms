@@ -55,9 +55,17 @@ Bastion of Law, the draconic ward, Arcane Ward and an active Shield spell absorb
 
 Open **Attributes** for a pawn's abilities and theme. Classed colonists get a larger sheet with in-place pages for class features, proficiencies, spells and all effects. When points are available, use + and − beside the scores on **Abilities**. Preview the effects, then apply one or more points. Unspent points carry over. Origins sits beneath the theme selector. The button beside the level crest opens the separate planner. The **Classes** command on the map opens the planner even between levels. **Level up** replaces it when enough XP is banked.
 
-**Modify Memory** lets you select one temporary painful memory. A secure prisoner can instead lose up to 8 resistance, or join the colony on a separate cast at zero resistance if recruitable. With Ideology you can remove up to 5 will from a prisoner or increase a slave’s suppression by 50 percentage points. The menu previews the change. Prisoners and slaves get a Wisdom save.
+**Modify Memory** lets you select one temporary painful memory. On a secure prisoner, choose **Break unwavering loyalty** to make recruitment possible. Existing resistance stays intact. Separate casts can remove up to 8 resistance or recruit an eligible prisoner at zero. With Ideology you can remove up to 5 will from a prisoner or increase a slave’s suppression by 50 percentage points. The menu previews the change. Prisoners and slaves get a Wisdom save.
 
 **Awaken** gives a tame animal a permanent voice and temperament. Select the animal to ask what it sees or toggle idle hauling and rescue. **Simulacrum** copies skills, enabled Sneak Attack and Radiant Strike, and eligible prepared single-target attacks through rank 3. Draft the copy to open **Echo spells**. Each cast spends its rank from six lifetime points. Cantrips are free.
+
+**Domination and Magic Jar** add a **Direct** command to the caster. Choose movement, hold position, attack or hunt. Humanlike hosts can equip weapons and clothing. The host keeps its faction. Magic Jar leaves the caster helpless until the bond ends.
+
+**Time Stop** suspends other spawned objects and creatures on the map for six seconds. Attacks and hostile spells resume time. World clocks, quests and map services continue. **Sequester** can suspend a bleeding ally. **Imprisonment** seals a foe. Release concentration to end either seal.
+
+**Illusions** can distract enemies, impede pathfinding or reveal distant ground. Select a Magic Mouth rune to write a message and choose its trigger. **Jump**, **Fly** and **Spider Climb** give a drafted recipient a movement command. **Dragon’s Breath** adds a reusable cone attack that can hit allies.
+
+**Counterspell** has three automatic threat presets. **Glyph of Warding** and **Symbol** can trigger on one enemy, a group or an enemy casting. You can store Magic Missile or Thunderwave for an additional rank 1 slot. **Contingency** can grant temporary HP or store Shield.
 
 **Fabricate** works on a production bench with an active bill. Undraft the caster and target the bench. The caster collects ingredients, then completes one work phase immediately. Vanilla recipe unlocks, skill, quality, restrictions and storage apply. Interrupted work can resume on the same bill within a colony day. A loose stone chunk alone is no longer a valid target.
 

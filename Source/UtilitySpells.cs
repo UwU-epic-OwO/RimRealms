@@ -24,7 +24,7 @@ public sealed partial class OriginComp
     static class UtilityData{
         internal static readonly Dictionary<string,(string name,int rank,string school,string classes,int radius,string detail)> Book=new(){
             ["wish"]=("Wish",9,"Conjuration","Sorcerer Wizard",0,"Wish for a stack of goods, the completion of current research or up to twenty years of youth for a colonist, down to age 25. Wish for a legendary weapon and its hostile owner appears wielding it. You may instead heal fresh wounds and blood loss across the colony, grant 100 temporary HP for one day or recover your spent shared slots below rank 9. Held slots stay bound."),
-            ["stopTime"]=("Time Stop",9,"Transmutation","Sorcerer Wizard",0,"Seize a moment outside time. Hostile creatures in sight within 18 cells are stunned for 6 seconds. Your allies remain free to act."),
+            ["stopTime"]=("Time Stop",9,"Transmutation","Sorcerer Wizard",0,"Seize a moment outside time. For 6 seconds, other creatures, projectiles and objects on your map stand still. Attacking or releasing hostile magic ends the spell. World clocks continue."),
             ["rebuke"]=("Hellish Rebuke",1,"Evocation","Warlock",0,"Within 3 seconds of taking damage, wreathe the last attacker in flames for 22 fire damage. A higher Pact slot adds 8 damage per additional rank."),
             ["reincarnate"]=("Reincarnate",5,"Necromancy","Druid",0,"Return an ally who died within ten colony days to life. Rebuild missing natural parts around existing implants. A new body retains the pawn’s species, genes, memories and relationships."),
             ["createUndead"]=("Create Undead",6,"Necromancy","Cleric Warlock Wizard",0,"Bind a humanoid corpse to a stronger servant for three colony days. It begins with 60 temporary HP. Gentle Repose prevents the binding."),
@@ -34,8 +34,8 @@ public sealed partial class OriginComp
             ["water"]=("Create or Destroy Water",1,"Transmutation","Cleric Druid",4,"Rain drenches the area and puts out exposed fires."),
             ["goodberry"]=("Goodberry",1,"Conjuration","Druid Ranger",0,"Gather ten fresh berries in a single stack at the chosen point. They can be eaten, cooked or stored like other berries."),
             ["growth"]=("Plant Growth",3,"Transmutation","Bard Druid Ranger",6,"Living plants in the area advance 30 percentage points toward maturity. Blighted plants cannot benefit."),
-            ["stoneShape"]=("Stone Shape",4,"Transmutation","Cleric Druid Wizard",3,"Knit together the stonework of colony structures in the area. Each damaged stone structure recovers up to 250 durability."),
-            ["knock"]=("Knock",2,"Transmutation","Bard Sorcerer Wizard",1,"Swing one nearby colony door open, even from a distance. The door can close again normally."),
+            ["stoneShape"]=("Stone Shape",4,"Transmutation","Cleric Druid Wizard",3,"Repair up to 250 durability on nearby colony stonework, or carve an opening in a single stone wall or barren rock. Removing a roof support can cause a collapse."),
+            ["knock"]=("Knock",2,"Transmutation","Bard Sorcerer Wizard",1,"Break Arcane Lock and open a nearby door, even one belonging to another faction. The door can close again normally."),
             ["findTraps"]=("Find Traps",2,"Divination","Cleric Druid Ranger",12,"Mark every visible trap in the area. You learn its location without disturbing it."),
             ["weather"]=("Control Weather",8,"Transmutation","Cleric Druid Wizard",0,"Select local weather suited to the biome and temperature, then choose open sky. Your choice prevails for eight colony hours. Dangerous weather has a separate list. Forced weather returns afterward if its source persists."),
             ["detectMagic"]=("Detect Magic",1,"Divination","Bard Cleric Druid Paladin Ranger Sorcerer Wizard",10,"Read the magical traces around creatures in sight. Reveal transformations, concentration and active enchantments."),

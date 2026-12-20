@@ -60,8 +60,7 @@ public sealed partial class OriginComp
         switch(id){
             case "wish":GrantWish();break;
             case "stopTime":
-                foreach(var foe in PrayerEnemies(Caster,18))
-                    foe.GetComp<OriginComp>()?.ApplyControl(Condition.Stunned,360,Caster);
+                Caster.Map.GetComponent<StillTime>().Start(Caster);
                 break;
             case "rebuke":
                 reactionUntil=PowerTick+360;

@@ -112,7 +112,7 @@ public sealed partial class OriginComp
         return detail+" The effect scales at character levels 5, 11 and 17.";
     }
     bool AlliedUndead(Pawn p)=>VisiblePawn(p) && p.Faction==Caster.Faction && !p.HostileTo(Caster) && Unliving(p);
-    bool StrikeTarget(string id,Pawn p)=>WeaponStrike(id)?p==Caster && !Primed:
+    bool StrikeTarget(string id,Pawn p)=>id=="dragonBreath"?Friendly(p) && p.drafter!=null && p.GetComp<OriginComp>() is OriginComp recipient && recipient.breathUntil<=PowerTick && !p.WorkTagIsDisabled(WorkTags.Violent):WeaponStrike(id)?p==Caster && !Primed:
         id=="negativeFlood" && AlliedUndead(p)?p.GetComp<OriginComp>() is OriginComp t && t.TempHP<48:
         StrikeSpell(id) && OffensiveCandidate(p) &&
         (id!="contagion" || p.GetComp<OriginComp>()?.CanInfect==true) &&
@@ -149,7 +149,7 @@ public sealed partial class OriginComp
     }
     static bool StrikeCone(string id)=>id is "gustWind" or "burningHands" or "dragonBreath" or "coneCold" or "prismSpray";
     static bool StrikeConcentration(string id)=>id is "flameBlade" or "sunbeam" or "heatMetal" or "moonbeam" or "callLightning" or "tsunami" or "weird" or "stormVengeance";
-    static string StrikeDuration(string id)=>id=="contagion"?"Up to 1 minute":WeaponStrike(id)?"Up to 30 seconds":StrikeConcentration(id)?"12 seconds":null;
+    static string StrikeDuration(string id)=>id=="dragonBreath"?"30 seconds":id=="contagion"?"Up to 1 minute":WeaponStrike(id)?"Up to 30 seconds":StrikeConcentration(id)?"12 seconds":null;
     Pawn strikeAnchor;
     string strikeId;
     int strikeEnd,strikeNext,strikeRank,strikeDC;
@@ -183,6 +183,13 @@ public sealed partial class OriginComp
         StrikePulse(strikeId,strikeAnchor,strikeRank,strikeDC,pulse);
     }
     void CastStrike(string id,Pawn p,int rank){
+        if(id=="dragonBreath"){
+            var t=p.GetComp<OriginComp>();
+            t.breathType=breathPick;t.breathDC=SpellDC(id);t.breathRank=rank;
+            t.breathReady=0;t.breathUntil=PowerTick+1800;
+            CombatFeedback.Play(BattleCue.Grace,p.DrawPos,p.Map);
+            return;
+        }
         int dc=SpellDC(id);
         if(WeaponStrike(id)){
             primedStrike=id;primeDC=dc;primeRank=rank;primeUntil=PowerTick+1800;
@@ -252,7 +259,8 @@ public sealed partial class OriginComp
                 FieldReaches(center,q.Position,map)).OrderBy(q=>q.Position.DistanceToSquared(center)).ThenBy(q=>q.thingIDNumber).Take(cap));
         }
         string selected=id switch{
-            "chromaticOrb" or "sorcerousBurst" or "dragonBreath"=>OrbType(),
+            "chromaticOrb" or "sorcerousBurst"=>OrbType(),
+            "dragonBreath"=>BreathTypes[breathType],
             "stormVengeance"=>pulse switch{1=>"acidArrow",2=>"shockGrasp",3=>"frostRay",_=>"shatter"},
             _=>id};
         foreach(var q in targets.OrderBy(t=>t==Caster)){

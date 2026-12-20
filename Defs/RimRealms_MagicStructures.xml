@@ -185,4 +185,21 @@
       <drawSize>(0.62,0.62)</drawSize>
     </graphicData>
   </ThingDef>
+  <ThingDef ParentName="RR_TimedSpellBuilding">
+    <defName>RimRealms_Structure_prismWall</defName>
+    <label>prismatic wall</label>
+    <description>A temporary barrier with five layers of 60 durability each. Fire gives way to cold, lightning, acid and finally thunder. It cannot support a roof or yield building materials.</description>
+    <statBases><MaxHitPoints>300</MaxHitPoints></statBases>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <blockLight>true</blockLight>
+    <graphicData>
+      <texPath>Things/Building/Linked/Barricade_Atlas</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <linkType>Basic</linkType>
+      <linkFlags><li>Barricades</li></linkFlags>
+      <color>(192,132,255)</color>
+    </graphicData>
+    <uiIconPath>Things/Building/Linked/Barricade_MenuIcon</uiIconPath>
+  </ThingDef>
 </Defs>

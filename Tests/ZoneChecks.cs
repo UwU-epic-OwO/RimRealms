@@ -28,6 +28,11 @@ public sealed partial class OriginComp
             check(zoneId=="delayedFireball" && zoneEnd==PowerTick+360 && zoneBlows==0,"Delayed blast replaces guardian");
             EndConcentration();
             check(!ZoneFocused,"Dropping concentration safely disarms delayed blast");
+            // The guardian can kill the first pirate or knock them out of the field.
+            if(foe.Spawned)foe.Destroy();
+            if(foe.Corpse?.Spawned==true)foe.Corpse.Destroy();
+            foe=PawnGenerator.GeneratePawn(PawnKindDefOf.Pirate,Faction.OfPirates,map.Tile);
+            GenSpawn.Spawn(foe,cell,map);
             CastZone("antimagicField",cell,8);
             var other=foe.GetComp<OriginComp>();
             check(ZoneFocused && other.InAntimagic && !InAntimagic,"Antimagic respects the field boundary");

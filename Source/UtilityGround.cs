@@ -17,9 +17,10 @@ public sealed partial class OriginComp
             foreach(var t in pos.GetThingList(map)){
                 if(id switch{
                     "mending"=>MendObject(t),
+                    "stoneShape" when stonePick==1=>pos==cell && Carvable(t),
                     "stoneShape"=>t is Building && MendObject(t) && t.Stuff?.IsStuff==true &&
                         t.Stuff.stuffProps.categories.Contains(StuffCategoryDefOf.Stony),
-                    "knock"=>t is Building_Door d && d.Faction==Faction.OfPlayer && !d.Open,
+                    "knock"=>t is Building_Door d && !d.Open,
                     "findTraps"=>t is Building_Trap,
                     "water"=>t is Fire,
                     "prestidigitation"=>t is Filth,
@@ -58,9 +59,10 @@ public sealed partial class OriginComp
         foreach(var t in things){
             if(!t.Spawned || t.Map!=map)continue;
             switch(id){
+                case "stoneShape" when stonePick==1:t.Destroy(DestroyMode.Vanish);break;
                 case "stoneShape":case "mending":
                     t.HitPoints=Math.Min(t.MaxHitPoints,t.HitPoints+(id=="mending"?20:250));break;
-                case "knock":((Building_Door)t).StartManualOpenBy(Caster);break;
+                case "knock":KnockOpen((Building_Door)t);break;
                 case "findTraps":MoteMaker.ThrowText(t.DrawPos,map,t.LabelCap);break;
                 case "water":case "prestidigitation":t.Destroy();break;
                 default:

@@ -22,25 +22,25 @@ Handlers include [ControlSpells](../Source/ControlSpells.cs), [AnimalSpells](../
 | Tasha’s Hideous Laughter | Complete | Repeatedly incapacitates one foe. Damage or a successful retry can break the fit. |
 | Animal Messenger | Adapted | A tame animal physically runs to an ally to deliver a mood boost. Only local delivery is supported. |
 | Calm Emotions | Adapted | Clears magical fear and charm and reduces nearby allies’ mental break thresholds. Existing ordinary mental breaks persist. |
-| Enthrall | Redesign | Area pacification duplicates other charms. Redirect attention toward a speaker or away from a rescue. |
+| Enthrall | Adapted | Affected enemies approach the speaker and stop fighting until struck or released. |
 | Hold Person | Complete | Paralyzes a humanlike target under concentration with repeat Wisdom saves. |
 | Suggestion | Adapted | Order a foe to stand down, disarm or withdraw. Harm ends the effect. |
 | Tasha's Mind Whip | Adapted | Psychic damage plus a brief movement halt and reaction lock replace turn restrictions. |
-| Zone of Truth | Redesign | Gives allies social and trade bonuses. It never detects deception. Use it in interrogation or negotiations. |
+| Zone of Truth | Adapted | Question a prisoner for intelligence after a failed Charisma save or bolster nearby allies in negotiations. |
 | Charm Monster | Adapted | A broader pacification that reaches beasts and transformed opponents. No faction change. |
 | Compulsion | Adapted | Forces an area retreat with retry saves. Direction always leads away from the caster. |
 | Confusion | Complete | Repeatedly rolls among four action outcomes, including ordinary activity. The victim can save again. |
-| Dominate Beast | Redesign | A controlled animal periodically delivers a psychic hit. Let the animal use its actual attacks. |
-| Dominate Person | Redesign | A subdued humanlike target channels psychic attacks against its side. Allow restricted combat orders with its weapon. |
+| Dominate Beast | Adapted | Direct movement, attacks and hunting with the animal’s own body. No faction or ownership change. |
+| Dominate Person | Adapted | Direct a humanlike enemy to move, hold, hunt, attack or change equipment. Orders end with the bond. |
 | Geas | Adapted | For one minute, thwart a direct sharp or blunt hit every six seconds and inflict 24 psychic damage on the offender. Remove Curse ends the prohibition. |
 | Hold Monster | Complete | Sustains paralysis on a living opponent across forms until release or a successful save. |
-| Modify Memory | Complete | Erase a chosen temporary negative mood memory while preserving history and relationships. Alternatively weaken prisoner resistance or will, recruit an eligible prisoner at zero resistance or strengthen slave suppression. |
+| Modify Memory | Complete | Erase a chosen temporary negative mood memory while preserving history and relationships. Alternatively break unwavering loyalty, weaken prisoner resistance or will, recruit an eligible prisoner at zero resistance or strengthen slave suppression. |
 | Synaptic Static | Adapted | Area psychic damage reduces subsequent weapon damage for twelve seconds. A save halves damage and avoids the penalty. |
 | Irresistible Dance | Adapted | Action lock begins without a save. The first escape attempt comes three seconds later. No dancing animation. |
 | Mass Suggestion | Adapted | Give up to twelve foes the same order to stand down, disarm or withdraw. Harm breaks the effect on the victim. |
-| Antipathy/Sympathy | Redesign | Only the fear aspect exists. Add attraction toward a selected creature or location. |
+| Antipathy/Sympathy | Adapted | Choose to repel nearby enemies or lure them to the caster. Affected creatures can save again. |
 | Befuddlement | Adapted | A psychic blow interrupts casting and blocks new spells for thirty seconds. Mental attributes stay intact. |
-| Dominate Monster | Redesign | A living foe delivers stronger psychic attacks. Reuse the target’s combat capabilities and limit which powers can be ordered. |
+| Dominate Monster | Adapted | Order a susceptible living foe to move or attack with its own weapons. Humanlike hosts can change equipment. Special powers are outside the order menu. |
 | Glibness | Adapted | Doubles negotiation, arrest chance and social impact. Uses the colony’s social stats as the payoff. |
 | Power Word Stun | Complete | Stun duration depends on current vitality. Constitution saves can end it early. |
 | Power Word Heal | Complete | Restores naturally healing wounds and clears blood loss and the stunning word while preserving implants and scars. |
@@ -84,18 +84,18 @@ Handlers include [SpellActions](../Source/SpellActions.cs), [DivineCombat](../So
 | Daylight | Complete | A broad light source interacts with map walls and needs no electricity. |
 | Fireball | Complete | A blast damages creatures, ignites terrain and can threaten allies. Sculpting spares direct hits only. |
 | Lightning Bolt | Complete | A line strike checks creatures along the beam and allows Dexterity saves. |
-| Tiny Hut | Redesign | Grants temporary HP around a rune. A real shelter should protect sleepers from weather and hostile entry. |
+| Tiny Hut | Adapted | Protect allies with temporary HP and shelter them at 21°C. The hut does not create a roof or sealed room. |
 | Wind Wall | Adapted | A ward halves hostile ranged damage around allies. It never blocks individual projectiles in flight. |
 | Fire Shield | Adapted | Provides cold resistance and retaliates with fire against melee attackers. No alternate shield mode. |
 | Ice Storm | Adapted | Frostbite damage and brief stagger replace a lasting patch of difficult terrain. |
 | Vitriolic Sphere | Adapted | An acid burst deals its damage immediately to nearby foes. No lingering corrosion. |
 | Wall of Fire | Adapted | A burning ring damages creatures on its edge and starts fires. Straight lines and hot-side choice remain open. |
-| Arcane Hand | Redesign | An anchored force effect attacks and pushes nearby foes. Add grasp, block and manual positioning. |
+| Arcane Hand | Adapted | Reposition the hand between pulses and choose shove, restraining grasp or a non-damaging block. |
 | Cone of Cold | Complete | A broad cone deals cold damage and staggers creatures on failed saves. |
 | Flame Strike | Adapted | One burn injury carries both radiant and fire tags. The two components share a single damage event. |
 | Wall of Force | Adapted | Five physical panels have very high durability. Placement must preserve a way around the barrier. |
 | Wall of Stone | Complete | Five destructible panels temporarily block real movement and require clearance for a detour. |
-| Blade Barrier | Redesign | A moving blade aura damages adjacent enemies. Offer a stationary barrier that can deny a corridor. |
+| Blade Barrier | Adapted | Move with the blades or anchor them to guard a corridor. Stationary blades endanger friend and foe alike. |
 | Chain Lightning | Complete | Lightning branches from one opponent to nearby foes. Upcasting expands the target cap. |
 | Freezing Sphere | Adapted | A cold explosion briefly roots failed saves. No stored sphere or terrain freezing. |
 | Sunbeam | Adapted | A line of radiant damage and brief stuns repeats toward one foe until concentration ends. No manual redirection. |
@@ -116,37 +116,37 @@ Handlers include [ControlSpells](../Source/ControlSpells.cs), [BoonSpells](../So
 | Spell | Rating | Effect and assessment |
 | --- | --- | --- |
 | Dancing Lights | Adapted | Four fixed blue lights illuminate the cardinal points around a location. Movement would require recasting. |
-| Minor Illusion | Redesign | Halves the target’s next weapon hit. A decoy position that can attract attention would distinguish it from Vicious Mockery. |
+| Minor Illusion | Adapted | A brief, targetable phantom attracts one attack at a time from deceived foes within four cells. |
 | Color Spray | Adapted | A short accuracy penalty affects only sighted foes. Vision remains medically intact. |
-| Disguise Self | Redesign | Hides the caster from target acquisition until attacking or casting. It currently plays like Invisibility without assuming an identity. |
+| Disguise Self | Adapted | Assume a pilgrim’s appearance and evade ordinary hostile searches until attacking or casting. The disguise leaves faction and social identity unchanged. |
 | Illusory Script | Adapted | A temporary ground seal holds an editable inspection note. Access is by inspection rather than a recipient list. |
-| Silent Image | Redesign | Reduces one foe’s accuracy. Add a placeable image to draw fire or block perceived sight. |
+| Silent Image | Adapted | Place a targetable phantom that draws attacks from fooled foes within six cells. Enemies can save again. |
 | Arcanist’s Magic Aura | Adapted | Conceals a creature from magical scanning and thought reading. False identifications are absent. |
 | Blur | Complete | A 25% avoidance roll protects against direct hostile pawn attacks. Area threats can still matter. |
 | Invisibility | Complete | Breaks hostile aim and target searches until attacking or casting. Truesight can pierce it. |
-| Magic Mouth | Redesign | A visitor alarm only. Add configurable triggers, text and recipients. |
+| Magic Mouth | Complete | Configure a rune’s message, arrival trigger and recipient. Personal alerts appear above a listener on the same map. |
 | Mirror Image | Complete | Consumes one illusory double per intercepted hit. Specialization can grant extra doubles. |
 | Phantasmal Force | Adapted | Repeated psychic hits briefly stun the victim. The imagined threat has no independent map presence. |
 | Silence | Adapted | Interrupts verbal casting and locks speech components on nearby enemies. The debuff travels with victims. |
 | Fear | Complete | Drives nearby foes away using the fear state with repeated chances to resist. |
 | Hypnotic Pattern | Complete | A sight check gates area fascination. Damage releases affected creatures. |
-| Major Image | Redesign | An area fear effect. Make the illusion distract or redirect enemies toward a chosen cell. |
+| Major Image | Adapted | A visible phantom draws up to five attacks per pulse from deceived foes within ten cells. |
 | Phantom Steed | Deferred | A fast, draftable spirit horse can haul. Actual riding awaits a mount adapter. |
 | Greater Invisibility | Complete | Concealment persists through attacks and casting. Truesight remains a counter. |
-| Hallucinatory Terrain | Redesign | Affects movement, aiming and recovery on selected foes. The terrain itself never changes for new arrivals. |
+| Hallucinatory Terrain | Adapted | A five-cell mire slows deceived foes and discourages new paths through the area. Existing custom path grids take priority. |
 | Phantasmal Killer | Complete | Combines flight with repeating psychic injury and retry saves. |
 | Creation | Adapted | Choose permanent materials from a rank-based list. Higher slots increase yields or unlock rarer options. |
 | Dream | Adapted | A sleeping ally gets mood and rest benefits. Remote contact and nightmares remain open. |
-| Mislead | Redesign | Applies weaker weapon damage and worse saves to one foe. The caster gains neither a decoy nor concealment. |
-| Seeming | Redesign | Area concealment breaks individually on offense. Needs appearance or identity changes to distinguish it from mass invisibility. |
-| Programmed Illusion | Redesign | Cancels the next weapon hit of nearby foes. No stored trigger or configurable apparition exists. |
-| Mirage Arcane | Redesign | Applies movement and combat penalties to a group. A lasting false landscape should influence movement through a place. |
-| Project Image | Redesign | Pacifies nearby enemies at range. Add a remote projection with perception or interaction. |
+| Mislead | Adapted | A phantom draws attacks and conceals the caster until the caster attacks or the image disappears. The phantom uses a spirit sprite. |
+| Seeming | Adapted | Allies near the target wear pilgrim disguises. Each breaks independently on offense. Factions and relationships stay intact. |
+| Programmed Illusion | Complete | Set the rune’s appearance and arrival trigger. An activation within one colony day creates a 30-second decoy. |
+| Mirage Arcane | Adapted | A false landscape penalizes new paths through eight cells of terrain and impairs movement and aim. Existing custom path grids take priority. |
+| Project Image | Adapted | A projected spirit attracts attacks and reveals visible terrain within twelve cells. Select the rune to inspect nearby threats. |
 | Simulacrum | Adapted | A temporary worker copies skills, eligible Sneak Attack and Radiant Strike effects, and prepared direct attack spells through rank three. It has six spell ranks to spend over its lifetime. |
 | Weird | Adapted | Recurring psychic bursts can briefly stun any creature that fails its save, including allies. There is no individualized fear response. |
 
 ## Implementation notes
 
-Modify Memory preserves social relationships. Full possession controls and protection against social penalties for deaths under magical control remain pending. Decoys, false terrain and manually redirected persistent effects still need shared handling.
+Modify Memory preserves social relationships. Possession uses the host’s own jobs. The death-thought hook covers direct vanilla deaths involving an actively controlled pawn. Indirect kills and third-party mood systems need separate testing.
 
 See [ControlDirectives](../Source/ControlDirectives.cs), [Simulacrum](../Source/Simulacrum.cs) and the [spell decisions](SpellDecisions.md).
