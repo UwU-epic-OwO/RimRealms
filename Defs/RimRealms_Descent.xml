@@ -1,0 +1,109 @@
+<Defs>
+  <!-- Verified against Dragons Descent 6.0 (1.6). Red_Dragon already has a
+       profile in RimRealms_Creatures.xml. All five stages share a race.
+       The provider owns attacks and defense, irrespective of dragon color. -->
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_Descent_Black_Dragon</defName>
+    <packageId>onyxae.dragonsdescent</packageId>
+    <race>Black_Dragon</race>
+    <concept>Black dragon</concept>
+    <types>Dragon</types>
+    <wingPart>Wing</wingPart>
+    <powers>Dragons Descent · jump, flight, fire breath and spit</powers>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_Descent_Blue_Dragon</defName>
+    <packageId>onyxae.dragonsdescent</packageId>
+    <race>Blue_Dragon</race>
+    <concept>Blue dragon</concept>
+    <types>Dragon</types>
+    <wingPart>Wing</wingPart>
+    <powers>Dragons Descent · jump, flight, fire breath and spit</powers>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_Descent_Green_Dragon</defName>
+    <packageId>onyxae.dragonsdescent</packageId>
+    <race>Green_Dragon</race>
+    <concept>Green dragon</concept>
+    <types>Dragon</types>
+    <wingPart>Wing</wingPart>
+    <powers>Dragons Descent · jump, flight, fire breath and spit</powers>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_Descent_Purple_Dragon</defName>
+    <packageId>onyxae.dragonsdescent</packageId>
+    <race>Purple_Dragon</race>
+    <concept>Purple dragon</concept>
+    <types>Dragon</types>
+    <wingPart>Wing</wingPart>
+    <powers>Dragons Descent · jump, flight, fire breath and spit</powers>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_Descent_White_Dragon</defName>
+    <packageId>onyxae.dragonsdescent</packageId>
+    <race>White_Dragon</race>
+    <concept>White dragon</concept>
+    <types>Dragon</types>
+    <wingPart>Wing</wingPart>
+    <powers>Dragons Descent · jump, flight, fire breath and spit</powers>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_Descent_Yellow_Dragon</defName>
+    <packageId>onyxae.dragonsdescent</packageId>
+    <race>Yellow_Dragon</race>
+    <concept>Yellow dragon</concept>
+    <types>Dragon</types>
+    <wingPart>Wing</wingPart>
+    <powers>Dragons Descent · jump, flight, fire breath and spit</powers>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_Descent_Gold_Dragon</defName>
+    <packageId>onyxae.dragonsdescent</packageId>
+    <race>Gold_Dragon</race>
+    <concept>Gold dragon</concept>
+    <types>Dragon</types>
+    <wingPart>Wing</wingPart>
+    <powers>Dragons Descent · jump, flight, fire breath and spit</powers>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_Descent_Silver_Dragon</defName>
+    <packageId>onyxae.dragonsdescent</packageId>
+    <race>Silver_Dragon</race>
+    <concept>Silver dragon</concept>
+    <types>Dragon</types>
+    <wingPart>Wing</wingPart>
+    <powers>Dragons Descent · jump, flight, fire breath and spit</powers>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_Descent_Jade_Dragon</defName>
+    <packageId>onyxae.dragonsdescent</packageId>
+    <race>Jade_Dragon</race>
+    <concept>Jade dragon</concept>
+    <types>Dragon</types>
+    <wingPart>Wing</wingPart>
+    <powers>Dragons Descent · jump, flight, fire breath and spit</powers>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_Descent_True_Dragon</defName>
+    <packageId>onyxae.dragonsdescent</packageId>
+    <race>True_Dragon</race>
+    <concept>True dragon</concept>
+    <types>Dragon</types>
+    <wingPart>Wing</wingPart>
+    <powers>Dragons Descent · jump, flight, fire breath and spit</powers>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_Descent_DD_Drake</defName>
+    <packageId>onyxae.dragonsdescent</packageId>
+    <race>DD_Drake</race>
+    <concept>Drake</concept>
+    <types>Beast</types>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_Descent_Talbuk</defName>
+    <packageId>onyxae.dragonsdescent</packageId>
+    <race>Talbuk</race>
+    <concept>Talbuk</concept>
+    <types>Beast</types>
+  </RimDND.CreatureProfileDef>
+</Defs>

@@ -9,10 +9,10 @@ namespace RimDND;
 public sealed partial class OriginComp
 {
     internal static (string id,string name,int rank,int icon,string school,string detail)[] AnimalPages=>new (string,string,int,int,string,string)[]{
-        ("friendship","Animal Friendship",1,690,"Enchantment","Offer friendship to a calm, tamable wild animal. On a failed Wisdom save it joins the colony as an ordinary tame animal, with the usual feeding and training needs."),
-        ("messenger","Animal Messenger",2,691,"Enchantment","Choose a tame animal, then a reachable colonist. The animal runs to their location with an encouraging message. On arrival the recipient gains 6 mood for 30 seconds. The message expires after one colony hour."),
+        ("friendship","Animal Friendship",1,690,"Enchantment","Offer friendship to a calm, tamable wild Beast. On a failed Wisdom save it joins the colony as an ordinary tame Beast, with the usual feeding and training needs."),
+        ("messenger","Animal Messenger",2,691,"Enchantment","Choose a tame Beast, then a reachable colonist. The animal runs to their location with an encouraging message. On arrival the recipient gains 6 mood for 30 seconds. The message expires after one colony hour."),
         ("animalShapes","Animal Shapes",8,692,"Transmutation","Choose a drafted humanlike colonist. That colonist and other eligible drafted allies within 5 cells assume the beast form you choose for one colony hour. They retain their minds and can return to their own bodies early."),
-        ("awaken","Awaken",5,693,"Transmutation","Give a tame animal a lasting voice and personality. It learns eligible lessons and can volunteer to haul or rescue when its body permits. Select the animal to talk or change its duties.")
+        ("awaken","Awaken",5,693,"Transmutation","Give a tame Beast a lasting voice and personality. It learns eligible lessons and can volunteer to haul or rescue when its body permits. Select the animal to talk or change its duties.")
     };
     internal static string AnimalClasses(string id)=>id switch{
         "friendship" or "messenger"=>"Bard Druid Ranger",
@@ -59,8 +59,8 @@ public sealed partial class OriginComp
     bool AnimalTarget(string id,Pawn p){
         if(Caster.Faction!=Faction.OfPlayer || !VisiblePawn(p) || p.Downed || !p.Awake() || p.InMentalState)return false;
         if(id=="animalShapes")return ShapeAlly(p);
-        if(!p.RaceProps.Animal || !p.RaceProps.IsFlesh || p is SummonedPawn || p.GetComp<OriginComp>() is not OriginComp beast || beast.HasForm)return false;
-        if(id=="friendship")return beast.IsBeast && p.Faction==null && TameUtility.CanTame(p) && !p.HostileTo(Caster) &&
+        if(!p.RaceProps.Animal || !p.RaceProps.IsFlesh || p is SummonedPawn || p.GetComp<OriginComp>() is not OriginComp beast || beast.HasForm || !beast.IsBeast)return false;
+        if(id=="friendship")return p.Faction==null && TameUtility.CanTame(p) && !p.HostileTo(Caster) &&
             p.GetStatValue(StatDefOf.PsychicSensitivity)>0;
         if(p.Faction!=Caster.Faction || p.HostileTo(Caster))return false;
         if(id=="awaken")return !beast.awakened;

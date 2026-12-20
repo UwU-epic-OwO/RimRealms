@@ -35,11 +35,21 @@ Harmony and Vanilla Expanded Framework are required. Other integrations below ar
 
 ### 2. Monster and dragon mod compatibility
 
+All three optional providers declare Harmony and VEF. The profiles contain independently authored metadata only. No provider code, artwork or DLLs ship with RimRealms.
+
+| Provider | Package ID | Definition checks | Source policy |
+| --- | --- | --- | --- |
+| Alpha Animals | `sarg.alphaanimals` | 1.7, 10 selected species including decay drake and behemoth | No redistribution assumed |
+| Mooloh’s DnD Menagerie | `mooloh.dndmenagerie` | 1.7, all 17 species | MIT license in fixture |
+| Dragons Descent | `onyxae.dragonsdescent` | 1.6, all 13 species, 11 dragons | GPL in fixture, no 1.7 runtime claim |
+
+Run `Tests/CreatureDownloads.ps1 -Experimental` then `Tests/MonsterProfiles.ps1` to validate package ownership, duplicate keys, missing races, dragon counts and defense overrides. Keep the experimental provider out of the live 1.7 profile. Run the smoke build with `-rimdndclass -rrmonsters` for either 1.7 pack or both. Reload MonsterCheck with `-rimdndreload` to verify persistence. On RimWorld 1.7.5041 the mixed colony passed 79 checks plus 39 after reload. Separate Core, Harmony and VEF profiles passed 42 checks with Alpha Animals and 37 with Menagerie. The mixed run checks three age bands per dragon, measured wing health, native melee verbs, single flame breath, training data, XP and visit rules. Still test actual attack outcomes, mounts, prolonged taming, injury behavior, alternate load orders and live Dragons Descent after a supported release.
+
 - [x] Add a native wild skywyrm with opt-out visits, age-scaled defeat XP, training, directed flight, automatic and manual breath, and wing-loss art. Verify taming, cooldowns and training across a reload with the Core test profile (`-rrsky`, then `-rrsky -rimdndreload` on WildSky).
 - [ ] Observe a full breeding cycle and natural departures in a long-running colony. Check predator pressure and raid balance before adding more large predators.
 
-- [ ] Pilot [Mooloh’s DnD Menagerie](https://steamcommunity.com/sharedfiles/filedetails/?id=2751849453). Test golems, rust monsters and creatures with unusual anatomy or attacks. Let the original mod handle existing behavior and avoid duplicate damage, abilities, loot and raid spawns.
-- [ ] Survey dragon mods, starting with Dragon’s Descent, and other fantasy wildlife and monster packs. Record package IDs, supported game versions, dependencies, creature definitions and permissions before implementing adapters.
+- [x] Pilot [Mooloh’s DnD Menagerie](https://steamcommunity.com/sharedfiles/filedetails/?id=2751849453). Test golems, rust monsters and creatures with unusual anatomy or attacks. Let the original mod handle existing behavior and avoid duplicate damage, abilities, loot and raid spawns.
+- [x] Survey dragon mods, starting with Dragon’s Descent, and other fantasy wildlife and monster packs. Record package IDs, supported game versions, dependencies, creature definitions and permissions before implementing adapters.
 - [ ] Test dragon life stages, wings and flight, breath attacks, elemental immunity, melee fallback, taming, mounts and raid value. Check native melee and ranged attacks with each pack alone and together with Menagerie. Distinguish a true dragon from a humanoid Dragonborn.
 - [ ] Register integrations by stable definitions when present. Test Core alone, each supported pack, mixed load orders and existing saves. Document tested combinations and known conflicts. Keep adapters independently authored. Check asset provenance and license notices before any redistribution.
 

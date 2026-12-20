@@ -32,12 +32,15 @@ public sealed class SkywyrmArrival : IncidentWorker
         return weight>0 && map.mapTemperature.SeasonAndOutdoorTemperatureAcceptableFor(PawnKindDef.Named(name).race)?weight:0;
     }
 
+    internal static bool BlocksVisit(Pawn p,bool allowOverlap)=>p.Faction==null &&
+        (p.GetComp<SkywyrmComp>()!=null || !allowOverlap && p is not SummonedPawn && Creatures.Of(p).ExternalDragon);
+
     static bool Suitable(Map map){
         if(!RimDndMod.Settings.wildDragons || map==null || !map.IsPlayerHome ||
             !map.Tile.Valid || map.Tile.LayerDef!=PlanetLayerDefOf.Surface ||
             GenHostility.AnyHostileActiveThreatToPlayer(map))return false;
         return !map.Biome.inVacuum && !map.IsPocketMap &&
-            !map.mapPawns.AllPawnsSpawned.Any(p=>p.Faction==null && p.GetComp<SkywyrmComp>()!=null);
+            !map.mapPawns.AllPawnsSpawned.Any(p=>BlocksVisit(p,RimDndMod.Settings.overlapDragons));
     }
 
     protected override bool CanFireNowSub(IncidentParms parms)=>

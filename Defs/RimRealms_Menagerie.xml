@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The golems, faerie dragon and rust monster live in RimRealms_Creatures.
+       Only spell classification and the sheet are supplied here. -->
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_DND_AnimatedDiningChair</defName>
+    <packageId>mooloh.dndmenagerie</packageId>
+    <race>DND_AnimatedDiningChair</race>
+    <concept>Animated dining chair</concept>
+    <types>Construct</types>
+    <powers>Menagerie · comfort and slam</powers>
+    <denyHealing>true</denyHealing>
+    <denyForms>true</denyForms>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_DND_AnimatedStool</defName>
+    <packageId>mooloh.dndmenagerie</packageId>
+    <race>DND_AnimatedStool</race>
+    <concept>Animated stool</concept>
+    <types>Construct</types>
+    <powers>Menagerie · slam</powers>
+    <denyHealing>true</denyHealing>
+    <denyForms>true</denyForms>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_DND_AnimatedToolCabinet</defName>
+    <packageId>mooloh.dndmenagerie</packageId>
+    <race>DND_AnimatedToolCabinet</race>
+    <concept>Animated tool cabinet</concept>
+    <types>Construct</types>
+    <powers>Menagerie · thrown tools</powers>
+    <denyHealing>true</denyHealing>
+    <denyForms>true</denyForms>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_DND_Beholder</defName>
+    <packageId>mooloh.dndmenagerie</packageId>
+    <race>DND_Beholder</race>
+    <concept>Beholder</concept>
+    <types>Aberration</types>
+    <powers>Menagerie · eight eye rays</powers>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_DND_Flumph</defName>
+    <packageId>mooloh.dndmenagerie</packageId>
+    <race>DND_Flumph</race>
+    <concept>Flumph</concept>
+    <types>Aberration</types>
+    <powers>Menagerie · acid tentacles</powers>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_DND_GibberingMouther</defName>
+    <packageId>mooloh.dndmenagerie</packageId>
+    <race>DND_GibberingMouther</race>
+    <concept>Gibbering mouther</concept>
+    <types>Aberration</types>
+    <powers>Menagerie · gibbering babble</powers>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_DND_Spectator</defName>
+    <packageId>mooloh.dndmenagerie</packageId>
+    <race>DND_Spectator</race>
+    <concept>Spectator</concept>
+    <types>Aberration</types>
+    <powers>Menagerie · three eye rays</powers>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_DND_Annihilator</defName>
+    <packageId>mooloh.dndmenagerie</packageId>
+    <race>DND_Annihilator</race>
+    <concept>Annihilator</concept>
+    <types>Monstrosity</types>
+    <powers>Menagerie · disintegrating antennae</powers>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_DND_Basilisk</defName>
+    <packageId>mooloh.dndmenagerie</packageId>
+    <race>DND_Basilisk</race>
+    <concept>Basilisk</concept>
+    <types>Monstrosity</types>
+    <powers>Menagerie · petrifying gaze</powers>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_DND_DisplacerBeast</defName>
+    <packageId>mooloh.dndmenagerie</packageId>
+    <race>DND_DisplacerBeast</race>
+    <concept>Displacer beast</concept>
+    <types>Monstrosity</types>
+    <powers>Menagerie · optical displacement and lashers</powers>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_DND_Medusa</defName>
+    <packageId>mooloh.dndmenagerie</packageId>
+    <race>DND_Medusa</race>
+    <concept>Medusa</concept>
+    <types>Monstrosity</types>
+    <powers>Menagerie · petrifying gaze and snake hair</powers>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_DND_Owlbear</defName>
+    <packageId>mooloh.dndmenagerie</packageId>
+    <race>DND_Owlbear</race>
+    <concept>Owlbear</concept>
+    <types>Monstrosity</types>
+    <powers>Menagerie · beak and claws</powers>
+  </RimDND.CreatureProfileDef>
+</Defs>

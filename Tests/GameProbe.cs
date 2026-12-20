@@ -116,6 +116,16 @@ public sealed partial class GameProbe : GameComponent
         {
             frames++;
             if(frames==1 && GenCommandLine.CommandLineArgPassed("rrframeworks"))FrameworkChecks.Verify(Check,Report);
+            if(GenCommandLine.CommandLineArgPassed("rrmonsters")){
+                if(frames==12){
+                    Find.TickManager.Pause();
+                    var handler=Find.CurrentMap.mapPawns.FreeColonistsSpawned.First(p=>p.Awake());
+                    handler.GetComp<OriginComp>().MonsterChecks(reload,Check,Report);
+                }
+                if(frames==36 && !reload)GameDataSaveLoader.SaveGame("MonsterCheck");
+                if(frames==45){Report("Monsters complete");UnityEngine.Application.Quit();}
+                return;
+            }
             if(GenCommandLine.CommandLineArgPassed("rrjoe")){
                 if(frames==12){
                     Find.TickManager.Pause();

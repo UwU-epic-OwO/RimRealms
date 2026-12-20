@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Additional Alpha Animals mappings. The decay drake lives in the original
+       profile set. The frostbound behemoth is an unrelated arthropod. -->
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_AA_Behemoth</defName>
+    <packageId>sarg.alphaanimals</packageId>
+    <race>AA_Behemoth</race>
+    <concept>Forsaken behemoth</concept>
+    <types>Dragon</types>
+    <powers>Alpha Animals · Flame breath, regeneration and pack training</powers>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_AA_EngorgedTentacularAberration</defName>
+    <packageId>sarg.alphaanimals</packageId>
+    <race>AA_EngorgedTentacularAberration</race>
+    <concept>Engorged tentacular aberration</concept>
+    <types>Aberration</types>
+    <powers>Alpha Animals · Regeneration</powers>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_AA_UnblinkingEye</defName>
+    <packageId>sarg.alphaanimals</packageId>
+    <race>AA_UnblinkingEye</race>
+    <concept>Unblinking eye</concept>
+    <types>Aberration</types>
+    <powers>Alpha Animals · Floating, gaze attack and regeneration</powers>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_AA_GreenGoo</defName>
+    <packageId>sarg.alphaanimals</packageId>
+    <race>AA_GreenGoo</race>
+    <concept>Green goo</concept>
+    <types>Ooze</types>
+    <powers>Alpha Animals · Poison bolt and asexual reproduction</powers>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_AA_RedGoo</defName>
+    <packageId>sarg.alphaanimals</packageId>
+    <race>AA_RedGoo</race>
+    <concept>Red goo</concept>
+    <types>Ooze</types>
+    <powers>Alpha Animals · Red poison bolt and asexual reproduction</powers>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_AA_Mantrap</defName>
+    <packageId>sarg.alphaanimals</packageId>
+    <race>AA_Mantrap</race>
+    <concept>Mantrap</concept>
+    <types>Plant</types>
+    <powers>Alpha Animals · Carnivorous plant</powers>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_AA_FungalHusk</defName>
+    <packageId>sarg.alphaanimals</packageId>
+    <race>AA_FungalHusk</race>
+    <concept>Fungal husk</concept>
+    <types>Undead</types>
+    <powers>Alpha Animals · Fungal infection, untameable</powers>
+    <denyHealing>true</denyHealing>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_AA_Mime</defName>
+    <packageId>sarg.alphaanimals</packageId>
+    <race>AA_Mime</race>
+    <concept>Mime</concept>
+    <types>Monstrosity</types>
+    <powers>Alpha Animals · Mimicry, untameable</powers>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_AA_AuroraSylph</defName>
+    <packageId>sarg.alphaanimals</packageId>
+    <race>AA_AuroraSylph</race>
+    <concept>Aurora sylph</concept>
+    <types>Elemental</types>
+    <powers>Alpha Animals · Floating and aurora generation</powers>
+  </RimDND.CreatureProfileDef>
+</Defs>

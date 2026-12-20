@@ -20,7 +20,7 @@ public sealed class CreatureProfileDef : Def
     public string packageId,race,xenotype,concept;
     public CreatureType types;
     public D resistance,immunity;
-    public string powers;
+    public string powers,wingPart;
     public bool denyHealing,denyForms;
 }
 
@@ -90,8 +90,19 @@ internal readonly struct CreatureView
     internal bool CanHeal=>(Warforged || pawn.RaceProps.IsFlesh) && profile?.denyHealing!=true &&
         (transformed || ancestry?.denyHealing!=true);
     internal bool Temporary=>pawn is SummonedPawn;
-    internal float CombatPower=>pawn.kindDef.combatPower*(SkywyrmComp.IsNative(pawn)?
-        SkywyrmComp.PowerFactor(pawn):1f);
+    internal bool ExternalDragon=>!transformed && profile?.race!=null && Is(CreatureType.Dragon) &&
+        !string.Equals(profile.packageId,"rimdnd.attributes",StringComparison.OrdinalIgnoreCase);
+    // Use the original animal's stage, even during a change of shape. A
+    // borrowed dragon body must never inflate the reward for its owner.
+    internal float Growth{
+        get{
+            if(SkywyrmComp.IsNative(pawn))return SkywyrmComp.PowerFactor(pawn);
+            if(!pawn.RaceProps.Animal || Creatures.Mapping(pawn.def) is not {types:var tags} ||
+                (tags&CreatureType.Dragon)==0 || pawn.ageTracker?.CurLifeStage is not LifeStageDef stage)return 1f;
+            return Math.Max(.1f,Math.Min(2f,(stage.healthScaleFactor+stage.meleeDamageFactor)*.5f));
+        }
+    }
+    internal float CombatPower=>pawn.kindDef.combatPower*Growth;
     internal bool CanReward=>!Temporary && !pawn.IsPrisoner && pawn.Faction!=Faction.OfPlayer;
     internal string Concept=>profile?.concept??(!transformed?Ancestry.Of(pawn).Concept:null)??body?.label??"Mist";
 }
@@ -125,6 +136,19 @@ public sealed partial class OriginComp
             (v.profile??(v.transformed?null:v.ancestry))?.defName??"Inferred from anatomy");
         if(SkywyrmComp.IsNative(p) && p.GetComp<SkywyrmComp>() is SkywyrmComp wyrm)
             foreach(var line in wyrm.Details())yield return line;
+        if(v.ExternalDragon){
+            yield return ("Dragon abilities",p.def.modContentPack.Name+" owns attacks and movement");
+            if(v.profile.wingPart!=null){
+                var wings=p.RaceProps.body.AllParts.Where(b=>b.def.defName==v.profile.wingPart)
+                    .Select(b=>p.health.hediffSet.PartIsMissing(b)?"Missing":
+                        $"{p.health.hediffSet.GetPartHealth(b):0.#}/{b.def.GetMaxHealth(p):0.#}").ToArray();
+                if(wings.Length>0)yield return ("Wing health",string.Join("   ·   ",wings));
+            }
+            yield return ("Training",p.RaceProps.trainability?.LabelCap.ToString()??"None");
+            yield return ("Spell targeting","Dragon · ineligible for Beast spells and ranger bonds");
+            yield return ("Growth",$"{v.Growth:P0} of base combat power for XP");
+            yield return ("Fire defenses",$"Flammability {p.GetStatValue(StatDefOf.Flammability):P0} · heat armor {p.GetStatValue(StatDefOf.ArmorRating_Heat):P0}");
+        }
         if(p is SummonedPawn {Repairable:true} construct)yield return ("Field repair",construct.RepairStatus);
         if(p is SummonedPawn {Winged:true} lion){
             yield return ("Innate abilities",lion.def.defName==SummonedPawn.Skywyrm?"Soar · Dragon breath":lion.champion?"Soar · Interpose":"Soar · Healing light");

@@ -362,6 +362,18 @@ The creature sheet distinguishes ancestry from current form. Powers and defenses
 
 Core recognizes Joe’s DnD Xenotypes without requiring this add-on. With both installed you can choose either provider’s xenotypes. Recognition adds no duplicate powers or resistances. Unrecognized humanlike races keep their own bodies and game labels.
 
+### Dragons and monster packs
+
+RimRealms recognizes all 17 creatures in [Mooloh’s DnD Menagerie](https://steamcommunity.com/sharedfiles/filedetails/?id=2751849453) and 10 selected species in [Alpha Animals](https://steamcommunity.com/sharedfiles/filedetails/?id=1541721856). Both packs are optional. Select a creature and open **Creature** to see its type, source, innate abilities and defeat reward.
+
+- **Dragons** include the faerie dragon, decay drake and Forsaken behemoth. Their own mods control breath, movement, defenses, taming and reproduction. The sheet shows wing health where the body actually has wings. The decay drake remains flightless. The frostbound behemoth is a separate arthropod.
+- **Beast spells** follow creature type. A dragon can be trained normally but is ineligible for Animal Friendship, Awaken, Animal Messenger and ranger bonds. Previously awakened pets keep their voice. Unknown animals keep the usual Beast rules.
+- **Growth** scales the power used for defeat XP by the average of the dragon’s health and melee life-stage factors, bounded from 10% to 200%. The pack’s raid costs stay unchanged. Colony animals award no defeat XP.
+- **Visits** pause while a supported wild dragon is on the map. Enable **World & creatures → Allow visits alongside other wild dragons** for simultaneous visits. Tamed dragons never block visitors.
+- **Other monsters** keep their own attacks, including beholder rays and rust monster corrosion. Steel and stone golems reject ordinary healing. The flesh golem can receive wound healing. Fungal husks count as undead.
+
+[Dragons Descent](https://steamcommunity.com/sharedfiles/filedetails/?id=2026992161) has preliminary mappings for 11 dragons, the drake and the talbuk. The tested definitions are from its 1.6 release. Live compatibility on RimWorld 1.7 remains unverified.
+
 ### Wild skywyrms
 
 ![Adult skywyrms from left to right — sapphire, frost, storm and venom. The lower row shows storm skywyrms at three ages.](Screenshots/ElementalSkywyrms.png)
@@ -459,7 +471,7 @@ Each effect costs two sorcery points on release. Select one effect, or two from 
 - **Heightened** raises the save DC by 2, increasing to 4 at Sorcerer 17. It applies to spells with saving throws.
 - **Quickened** doubles casting speed, increasing to triple speed at Sorcerer 10. Reactions, ritual casts and world travel use their usual timing.
 
-The [development backlog](Design/Compatibility.md) prioritizes character building and magic. Later work covers monster and dragon mods, ancestries, the bestiary, adventures and optional integrations.
+The [development backlog](Design/Compatibility.md) tracks monster packs, ancestries, the bestiary, adventures and optional integrations.
 
 ### Combat trays
 

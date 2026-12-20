@@ -129,6 +129,7 @@
     <defName>RR_Profile_AA_DecayDrake</defName>
     <packageId>sarg.alphaanimals</packageId>
     <race>AA_DecayDrake</race>
+    <wingPart>AA_ReptileWing</wingPart>
     <concept>Decay drake</concept>
     <types>Dragon</types>
     <powers>Alpha Animals · vegetation decay, flightless</powers>
@@ -146,7 +147,8 @@
     <race>Red_Dragon</race>
     <concept>Red dragon</concept>
     <types>Dragon</types>
-    <powers>Dragons Descent · natural attacks and fire breath</powers>
+    <wingPart>Wing</wingPart>
+    <powers>Dragons Descent · jump, flight, fire breath and spit</powers>
   </RimDND.CreatureProfileDef>
   <RimDND.CreatureProfileDef>
     <defName>RR_Profile_DND_GolemStone</defName>
@@ -173,12 +175,15 @@
     <packageId>mooloh.dndmenagerie</packageId>
     <race>DND_GolemFlesh</race>
     <concept>Flesh golem</concept>
+    <powers>Menagerie · natural attacks</powers>
+    <denyForms>true</denyForms>
     <types>Construct</types>
   </RimDND.CreatureProfileDef>
   <RimDND.CreatureProfileDef>
     <defName>RR_Profile_DND_FaerieDragon</defName>
     <packageId>mooloh.dndmenagerie</packageId>
     <race>DND_FaerieDragon</race>
+    <wingPart>DND_ButterflyWing</wingPart>
     <concept>Faerie dragon</concept>
     <types>Dragon</types>
     <powers>Menagerie · euphoric breath</powers>

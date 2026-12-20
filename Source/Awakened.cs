@@ -50,7 +50,7 @@ public sealed partial class OriginComp
     }
     static bool CanAsk(Pawn listener,Pawn animal)=>animal?.Spawned==true && listener.Spawned && animal.Map==listener.Map &&
         !animal.Dead && !animal.Downed && !animal.InMentalState && animal.Awake() && animal.RaceProps.Animal &&
-        animal.RaceProps.IsFlesh && !animal.HostileTo(listener) && !animal.Position.Fogged(animal.Map) &&
+        animal.RaceProps.IsFlesh && (animal.GetComp<OriginComp>()?.awakened==true || Creatures.Of(animal).Is(CreatureType.Beast)) && !animal.HostileTo(listener) && !animal.Position.Fogged(animal.Map) &&
         InSight(listener,animal,12);
     static void AnimalReport(Pawn listener,Pawn animal){
         if(!CanAsk(listener,animal))return;
