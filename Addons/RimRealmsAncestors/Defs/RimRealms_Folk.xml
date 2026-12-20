@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <XenotypeDef>
+    <defName>RR_Dwarf</defName>
+    <label>dwarf (RimRealms)</label>
+    <description>A dwarf's broad frame and heavy brow are easy to recognize even beneath a miner's helmet. Many dwarf men grow beards long enough to tuck into a belt.\n\nDwarves see well in the dark. Their bodies filter out half the toxins they would otherwise absorb, even during toxic fallout.</description>
+    <descriptionShort>Dwarves see in darkness and accumulate toxic buildup at half the usual rate.</descriptionShort>
+    <iconPath>UI/Icons/Genes/Gene_BeardStyleBushyOnly</iconPath>
+    <inheritable>true</inheritable>
+    <factionlessGenerationWeight>0</factionlessGenerationWeight>
+    <genes>
+      <li>RR_Stocky</li>
+      <li>Body_Standard</li>
+      <li>Brow_Heavy</li>
+      <li>Beard_BushyOnly</li>
+      <li>DarkVision</li>
+      <li>ToxResist_Partial</li>
+    </genes>
+  </XenotypeDef>
+  <XenotypeDef>
+    <defName>RR_Halfling</defName>
+    <label>halfling (RimRealms)</label>
+    <description>Halflings stand well below human height and seldom grow so much as a whisker. A halfling's knack for finding a silver lining can carry them through a lean winter.\n\nHalflings enjoy a natural lift to their mood. Even a meal prepared by the most hapless cook cannot give them food poisoning.</description>
+    <descriptionShort>Halflings have a sunny disposition and are immune to food poisoning.</descriptionShort>
+    <iconPath>UI/Icons/Genes/Gene_Optimist</iconPath>
+    <inheritable>true</inheritable>
+    <factionlessGenerationWeight>0</factionlessGenerationWeight>
+    <genes>
+      <li>RR_Small</li>
+      <li>Beard_NoBeardOnly</li>
+      <li>Mood_Optimist</li>
+      <li>StrongStomach</li>
+    </genes>
+  </XenotypeDef>
+  <XenotypeDef>
+    <defName>RR_Gnome</defName>
+    <label>gnome (RimRealms)</label>
+    <description>A gnome's pointed ears and long fingers give away their ancestry. In a dark workshop, a gnome can often thread a needle by the last glimmer of a dying lamp.\n\nGnomes see well in darkness and excel at delicate work. Their minds are less sensitive to psychic influence, for good or ill.</description>
+    <descriptionShort>Gnomes have deft fingers, dark vision and reduced psychic sensitivity.</descriptionShort>
+    <iconPath>UI/Icons/Genes/Gene_ElongatedFingers</iconPath>
+    <inheritable>true</inheritable>
+    <factionlessGenerationWeight>0</factionlessGenerationWeight>
+    <genes>
+      <li>RR_Small</li>
+      <li>Ears_Pointed</li>
+      <li>ElongatedFingers</li>
+      <li>DarkVision</li>
+      <li>PsychicAbility_Dull</li>
+    </genes>
+  </XenotypeDef>
+  <XenotypeDef>
+    <defName>RR_Orc</defName>
+    <label>orc (RimRealms)</label>
+    <description>Orcs have green skin, powerful jaws and a broad, muscular build. An orc in full stride can weather a hail of gunfire without missing a step.\n\nOrcs see well in darkness. A hit cannot stagger them, though a wounded leg can still bring them down.</description>
+    <descriptionShort>Orcs see in darkness and keep their footing when struck.</descriptionShort>
+    <iconPath>UI/Icons/Genes/Gene_JawHeavy</iconPath>
+    <inheritable>true</inheritable>
+    <factionlessGenerationWeight>0</factionlessGenerationWeight>
+    <genes>
+      <li>RR_Burly</li>
+      <li>Skin_Green</li>
+      <li>Jaw_Heavy</li>
+      <li>RR_Tusks</li>
+      <li>Body_Hulk</li>
+      <li>DarkVision</li>
+      <li>Unstoppable</li>
+    </genes>
+  </XenotypeDef>
+
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_RR_Dwarf</defName>
+    <packageId>rimrealms.ancestors</packageId>
+    <xenotype>RR_Dwarf</xenotype>
+    <concept>Dwarf</concept>
+    <types>Humanoid</types>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_RR_Halfling</defName>
+    <packageId>rimrealms.ancestors</packageId>
+    <xenotype>RR_Halfling</xenotype>
+    <concept>Halfling</concept>
+    <types>Humanoid</types>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_RR_Gnome</defName>
+    <packageId>rimrealms.ancestors</packageId>
+    <xenotype>RR_Gnome</xenotype>
+    <concept>Gnome</concept>
+    <types>Humanoid</types>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_RR_Orc</defName>
+    <packageId>rimrealms.ancestors</packageId>
+    <xenotype>RR_Orc</xenotype>
+    <concept>Orc</concept>
+    <types>Humanoid</types>
+  </RimDND.CreatureProfileDef>
+</Defs>

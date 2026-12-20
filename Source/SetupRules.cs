@@ -184,6 +184,10 @@ internal sealed class RulesPanel
                     WorldMode.Neutral=>"Display six 10s and suspend score editing and attribute effects. Stored rolls are preserved.",
                     WorldMode.ClassesOnly=>"Only classed pawns use attribute effects. You can still prepare a recruit’s scores before choosing a class.",
                     _=>"All eligible pawns use six attributes. Humanlike pawns also gain backstory bonuses."});
+                if(ModsConfig.BiotechActive && ModsConfig.IsActive("rimrealms.ancestors")){
+                    Toggle("Include ancestries in factions",ref o.ancestryFactions);
+                    Note("One in five eligible new Baseliners from supported factions can have a RimRealms ancestry. Existing pawns and other mods’ xenotypes stay as they are.");
+                }
                 Toggle("Allow rare visits from wild skywyrms",ref o.wildDragons);
                 Note("Visitors can be tamed and trained. Turning this off only stops future visits.");
                 Toggle("Apply the world roll method to animal variation",ref o.rollSpecies);

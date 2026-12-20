@@ -151,7 +151,10 @@ static class TransmutationHooks
         harmony.Patch(AccessTools.Method(typeof(PawnCapacityUtility),"CalculateCapacityLevel"),postfix:new HarmonyMethod(typeof(TransmutationHooks),nameof(Hearing)));
     }
     static void Scale(PawnRenderNode __0,PawnDrawParms __1,ref Vector3 __result){
-        if(__0.parent==null && __1.pawn?.GetComp<OriginComp>() is OriginComp c)__result*=c.MagicScale;
+        if(__0.parent==null && __1.pawn?.GetComp<OriginComp>() is OriginComp c){
+            __result*=c.MagicScale;
+            if(!c.HasForm)__result=Vector3.Scale(__result,Heritage.Stature(__1.pawn));
+        }
     }
     static void Hearing(HediffSet __0,PawnCapacityDef __1,ref float __result){
         if(__1==PawnCapacityDefOf.Hearing && __0.pawn?.GetComp<OriginComp>()?.Deafened==true)__result=0;

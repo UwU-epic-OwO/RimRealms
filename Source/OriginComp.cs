@@ -57,6 +57,7 @@ public sealed partial class OriginComp : ThingComp
         string packed = Scribe.mode == LoadSaveMode.Saving ? origin?.Pack() : null;
         Scribe_Values.Look(ref packed, "rimDndOrigin");
         if (Scribe.mode == LoadSaveMode.LoadingVars) origin = Block.Unpack(packed);
+        Scribe_Collections.Look(ref familyOrigins,"rrFamilyOrigins",LookMode.Value);
         Scribe_Values.Look(ref themeOverride,"rdSheetTheme",-1);
         ExposeConditions();
         ExposeScoreChoices();

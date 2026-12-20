@@ -106,6 +106,11 @@ public sealed partial class OriginComp
         var heritage=Ancestry.Of(p);
         yield return heritage.Concept!=null?("Ancestry",heritage.Concept):
             ("Identity",identity?.concept??p.def.LabelCap.ToString());
+        if(familyOrigins?.Count>0 && p.genes!=null){
+            var traits=p.genes.Endogenes.Where(g=>g.Active && g.def.modContentPack?.PackageIdPlayerFacing=="rimrealms.ancestors")
+                .Select(g=>g.def.label).ToArray();
+            if(traits.Length>0)yield return ("Inherited traits",string.Join(", ",traits));
+        }
         yield return ("Current form",v.transformed?Forms.Label(form.id):"Natural body");
         yield return ("Creature type",v.type.ToString());
         yield return ("Life stage",p.ageTracker?.CurLifeStage?.LabelCap.ToString()??"Unknown");

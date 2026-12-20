@@ -20,9 +20,9 @@
     <li>ludeon.rimworld.biotech</li>
     <li>rimdnd.attributes</li>
   </loadAfter>
-  <description>Choose a dragonborn, tiefling or elf from the xenotype menu when preparing your starting colonists. Their traits pass to children through Biotech genes. This optional module leaves faction populations unchanged.
+  <description>Choose from nine inheritable xenotypes alongside vanilla human Baseliners. Meet aasimar, dragonborn, dwarves, elves, gnomes, goliaths, halflings, orcs and tieflings in the starting colonist menu and among pirates, outlanders and tribes. You can disable faction generation under World rules.
 
-Load after RimRealms. If you prefer ancestries from another mod, leave this module disabled when starting your colony.
+Load after RimRealms. When Joe’s DnD Xenotypes is present, it controls faction generation for the ancestries it already supplies. Keep this add-on active for saves that use its genes.
 
 Original RimRealms contributions are licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). RimWorld and Biotech belong to Ludeon Studios. This unofficial mod is not endorsed by Ludeon Studios.</description>
 </ModMetaData>

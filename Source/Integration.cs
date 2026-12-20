@@ -14,13 +14,14 @@ public sealed class Options : ModSettings
 {
     public WorldMode mode;
     public bool heroicRolls,rollSpecies;
-    public bool wildDragons=true;
+    public bool wildDragons=true,ancestryFactions=true;
     public bool pointBuy=true;
     public int buyBudget=27;
     public ScoreAccess setupAccess=ScoreAccess.Unlimited,joinAccess=ScoreAccess.Once;
     internal Options Copy()=>(Options)MemberwiseClone();
     internal void Use(Options source){
         wildDragons=source.wildDragons;
+        ancestryFactions=source.ancestryFactions;
         heroicRolls=source.heroicRolls;rollSpecies=source.rollSpecies;
         setupAccess=source.setupAccess;joinAccess=source.joinAccess;
         pointBuy=source.pointBuy;buyBudget=source.buyBudget;
@@ -34,6 +35,7 @@ public sealed class Options : ModSettings
     public string excluded = "";
     public override void ExposeData()
     {
+        Scribe_Values.Look(ref ancestryFactions,"rrAncestryFactions",true);
         Scribe_Values.Look(ref wildDragons,"rrWildDragons",true);
         Scribe_Values.Look(ref heroicRolls,"rrHeroicRolls");
         Scribe_Values.Look(ref rollSpecies,"rrSpeciesRolls");

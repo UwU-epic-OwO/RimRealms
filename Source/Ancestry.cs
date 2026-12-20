@@ -30,7 +30,7 @@ internal readonly struct Ancestry
         !id.Equals("rimrealms.ancestors",StringComparison.OrdinalIgnoreCase) &&
         !id.StartsWith("ludeon.rimworld",StringComparison.OrdinalIgnoreCase);
 
-    static string Mapped(Def d){
+    internal static string Mapped(Def d){
         if(d==null || Creatures.Conflict(d))return null;
         if(Creatures.Mapping(d) is { } profile)return profile.concept;
         return d is XenotypeDef && string.Equals(d.modContentPack?.PackageIdPlayerFacing,Joe,StringComparison.OrdinalIgnoreCase)
@@ -57,7 +57,8 @@ internal readonly struct Ancestry
         // defaults to Baseliner. Custom and hybrid names are display only.
         bool useXeno=heritage!=null || (p.def==ThingDefOf.Human && x!=null && x!=XenotypeDefOf.Baseliner);
         source=useXeno?x:p.def;
-        Concept=heritage??Mapped(p.def)??source.LabelCap.ToString();
+        var family=p.GetComp<OriginComp>()?.familyOrigins;
+        Concept=family?.Count>0?string.Join(" / ",family):heritage??Mapped(p.def)??source.LabelCap.ToString();
         Lineage=genes?.XenotypeLabelCap??Concept;
     }
     internal bool HasAbility(string name){

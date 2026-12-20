@@ -299,11 +299,26 @@ Select a spirit to toggle its automatic power. Its inspection panel shows the re
 
 ### Playable ancestries
 
-**RimRealms – Ancestries** is an optional Biotech add-on. Install the [RimRealmsAncestors folder](Addons/RimRealmsAncestors) beside the main mod in the game's Mods directory and enable it after RimRealms. Select a xenotype marked **(RimRealms)** while choosing starting colonists. Keep the module enabled for saves using it. It does not change faction populations.
+**RimRealms – Ancestries** is an optional Biotech add-on. Install the [RimRealmsAncestors folder](Addons/RimRealmsAncestors) beside the main mod in the game's Mods directory and enable it after RimRealms. Select a xenotype marked **(RimRealms)** while choosing starting colonists. Keep the module enabled for saves using it. Humans use the standard **Baseliner** option.
+
+![RimRealms ancestry portraits](Screenshots/Ancestries.png)
+
+[View the same ten pawns from the side](Screenshots/AncestriesEast.png)
+
+- **Aasimar** bear golden halos, see in darkness and resist radiant and necrotic attacks.
+- **Dwarves** have broad frames, heavy brows, dark vision and partial toxin resistance.
+- **Gnomes** are small, with pointed ears, delicate fingers, dark vision and reduced psychic sensitivity.
+- **Goliaths** have stone markings, a towering build and strong defenses against cold and injury. Watch for overheating.
+- **Halflings** are small and cheerful, with stomachs that resist food poisoning.
+- **Orcs** have powerful builds, tusks and dark vision. Impacts cannot stagger them.
 
 - **Dragonborn** inherit Fire Spew and ember scales that halve fire damage. Protect them from the cold.
 - **Tieflings** inherit ember scales, dark vision, horns and a dexterous tail.
 - **Elves** have pointed ears, dark vision and reduced sleep needs. Their delicate bodies take more damage.
+
+**Faction generation** is on by default. Under **World rules → World & creatures**, turn off **Include ancestries in factions** to stop new RimRealms arrivals. For ordinary adult pirates, outlanders and tribal pawns, each eligible Baseliner roll has a 20% chance of drawing from the new roster. Forced xenotypes, player selections and existing pawns are preserved. Other factions keep their own rules. Where Joe’s supplies an ancestry, RimRealms leaves its faction odds to Joe’s. Players can still select either version.
+
+**Families** use Biotech's own gene inheritance, including its metabolic limits. Only one frame size is expressed at a time, even if a child inherits two competing genes. Height changes the appearance of the pawn and clothing without changing body-part health or hit chance. The sheet records recognized genetic origins at birth, so a child can carry both family names even if it inherits few of one parent’s traits. Implanted xenogenes do not count as inherited powers. Birth records are prospective and do not reconstruct older family trees.
 
 The creature sheet distinguishes ancestry from current form. Powers and defenses belong to active genes. A hybrid can inherit the scales without the breath, and a new class never rewrites a colonist’s genes.
 

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Human is the vanilla human Baseliner. Mapping the Baseliner xenotype
+       itself would also relabel alien races with an empty gene set. -->
+  <XenotypeDef>
+    <defName>RR_Aasimar</defName>
+    <label>aasimar (RimRealms)</label>
+    <description>A faint halo crowns an aasimar's head. In the dark, even the smallest glimmer of light catches in their pale eyes. Many aasimar first learn of their celestial heritage when a stranger asks what lights their way.\n\nAasimar see in darkness and take half damage from radiant and necrotic attacks.</description>
+    <descriptionShort>Aasimar see in darkness and resist radiant and necrotic damage.</descriptionShort>
+    <iconPath>UI/Icons/Genes/Gene_GrayEyes</iconPath>
+    <inheritable>true</inheritable>
+    <factionlessGenerationWeight>0</factionlessGenerationWeight>
+    <genes>
+      <li>RR_Halo</li>
+      <li>Eyes_Gray</li>
+      <li>DarkVision</li>
+      <li>RimRealms_celestialBlood</li>
+    </genes>
+  </XenotypeDef>
+  <XenotypeDef>
+    <defName>RR_Goliath</defName>
+    <label>goliath (RimRealms)</label>
+    <description>Goliaths trace their ancestry to giants. Broad shoulders and slate-gray skin give these towering folk the look of figures carved from a mountainside.\n\nA goliath's sturdy frame softens the force of a blow. Goliaths thrive in the cold but find the summer heat difficult to bear.</description>
+    <descriptionShort>Goliaths withstand injury and cold, but struggle in hot weather.</descriptionShort>
+    <iconPath>UI/Icons/Genes/Gene_BodyHulk</iconPath>
+    <inheritable>true</inheritable>
+    <factionlessGenerationWeight>0</factionlessGenerationWeight>
+    <genes>
+      <li>RR_Tall</li>
+      <li>RR_Marks</li>
+      <li>Hair_BaldOnly</li>
+      <li>Body_Hulk</li>
+      <li>Skin_SlateGray</li>
+      <li>Robust</li>
+      <li>MinTemp_SmallDecrease</li>
+      <li>MaxTemp_SmallDecrease</li>
+    </genes>
+  </XenotypeDef>
+
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_RR_Aasimar</defName>
+    <packageId>rimrealms.ancestors</packageId>
+    <xenotype>RR_Aasimar</xenotype>
+    <concept>Aasimar</concept>
+    <types>Humanoid</types>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_RR_Goliath</defName>
+    <packageId>rimrealms.ancestors</packageId>
+    <xenotype>RR_Goliath</xenotype>
+    <concept>Goliath</concept>
+    <types>Humanoid</types>
+  </RimDND.CreatureProfileDef>
+</Defs>

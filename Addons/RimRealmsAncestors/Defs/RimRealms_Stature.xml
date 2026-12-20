@@ -1,0 +1,105 @@
+<Defs>
+  <GeneDef Name="RR_Outline" Abstract="True">
+    <displayCategory>Cosmetic</displayCategory>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+  </GeneDef>
+  <GeneDef ParentName="RR_Outline">
+    <defName>RR_Small</defName>
+    <label>small stature</label>
+    <description>Carriers have a light frame and stand well below human height.</description>
+    <iconPath>UI/Icons/Genes/Gene_BodyThin</iconPath>
+    <exclusionTags><li>RR_Frame</li></exclusionTags>
+  </GeneDef>
+  <GeneDef ParentName="RR_Outline">
+    <defName>RR_Stocky</defName>
+    <label>stocky stature</label>
+    <description>Carriers have a low center of gravity and a broad frame.</description>
+    <iconPath>UI/Icons/Genes/Gene_BodyFat</iconPath>
+    <exclusionTags><li>RR_Frame</li></exclusionTags>
+  </GeneDef>
+  <GeneDef ParentName="RR_Outline">
+    <defName>RR_Burly</defName>
+    <label>burly stature</label>
+    <description>Carriers stand a little taller and broader than most humans.</description>
+    <iconPath>UI/Icons/Genes/Gene_BodyHulk</iconPath>
+    <exclusionTags><li>RR_Frame</li></exclusionTags>
+  </GeneDef>
+  <GeneDef ParentName="RR_Outline">
+    <defName>RR_Tall</defName>
+    <label>giant stature</label>
+    <description>Carriers tower over other humans.</description>
+    <iconPath>UI/Icons/Genes/Gene_BodyHulk</iconPath>
+    <exclusionTags><li>RR_Frame</li></exclusionTags>
+  </GeneDef>
+  <GeneDef ParentName="RR_Outline">
+    <defName>RR_Halo</defName>
+    <label>celestial halo</label>
+    <description>A thin ring of gold hangs in the air above the head.</description>
+    <iconPath>UI/Icons/Genes/Gene_GrayEyes</iconPath>
+    <renderNodeProperties>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <texPath>RimRealms/Ancestries/Halo</texPath>
+        <parentTagDef>Head</parentTagDef>
+        <color>(255,255,255)</color>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+        <baseLayer>81</baseLayer>
+      </li>
+    </renderNodeProperties>
+  </GeneDef>
+  <GeneDef ParentName="RR_Outline">
+    <defName>RR_Tusks</defName>
+    <label>ivory tusks</label>
+    <description>Two lower canines curve up above the lip.</description>
+    <iconPath>UI/Icons/Genes/Gene_BodyHulk</iconPath>
+    <renderNodeProperties>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <texPath>RimRealms/Ancestries/Tusks</texPath>
+        <parentTagDef>Head</parentTagDef>
+        <color>(255,255,255)</color>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+        <baseLayer>81</baseLayer>
+        <visibleFacing><li>South</li><li>East</li><li>West</li></visibleFacing>
+      </li>
+    </renderNodeProperties>
+  </GeneDef>
+  <GeneDef ParentName="RR_Outline">
+    <defName>RR_Crest</defName>
+    <label>draconic crest</label>
+    <description>Swept horns of ridged amber grow from the temples.</description>
+    <iconPath>UI/Icons/Genes/Gene_Firespew</iconPath>
+    <renderNodeProperties>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <texPath>RimRealms/Ancestries/Crest</texPath>
+        <parentTagDef>Head</parentTagDef>
+        <color>(255,255,255)</color>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+        <baseLayer>81</baseLayer>
+      </li>
+    </renderNodeProperties>
+  </GeneDef>
+  <GeneDef ParentName="RR_Outline">
+    <defName>RR_Marks</defName>
+    <label>stone markings</label>
+    <description>Dark mineral bands trace the cheekbones.</description>
+    <iconPath>UI/Icons/Genes/Gene_SkinColorOverride</iconPath>
+    <renderNodeProperties>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <texPath>RimRealms/Ancestries/Marks</texPath>
+        <parentTagDef>Head</parentTagDef>
+        <color>(255,255,255)</color>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+        <baseLayer>52</baseLayer>
+        <visibleFacing><li>South</li><li>East</li><li>West</li></visibleFacing>
+      </li>
+    </renderNodeProperties>
+  </GeneDef>
+</Defs>

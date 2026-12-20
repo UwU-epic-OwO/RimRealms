@@ -116,6 +116,19 @@ public sealed partial class GameProbe : GameComponent
         {
             frames++;
             if(frames==1 && GenCommandLine.CommandLineArgPassed("rrframeworks"))FrameworkChecks.Verify(Check,Report);
+            if(GenCommandLine.CommandLineArgPassed("rrheritage")){
+                if(frames==12){Find.TickManager.Pause();HeritageChecks(reload,Check,Report);}
+                if(frames>=12 && frames<30)
+                    foreach(var window in Find.WindowStack.Windows.Where(w=>w.layer==WindowLayer.Dialog && w.GetType().Name.Contains("Faction")).ToArray())window.Close(false);
+                if(!reload){
+                    if(frames==32)Shot("Lineages");
+                    if(frames==36 && gallery!=null)gallery.facing=Rot4.East;
+                    if(frames==42)Shot("LineagesEast");
+                    if(frames==46){HeritageChecks(true,Check,Report);GameDataSaveLoader.SaveGame("HeritageCheck");}
+                }
+                if(frames==50){Report("Heritage complete");UnityEngine.Application.Quit();}
+                return;
+            }
             if(GenCommandLine.CommandLineArgPassed("rrsky")){
                 if(frames==12){Find.TickManager.Pause();SkyChecks(reload,Check,Report);}
                 if(frames>=12)Find.CameraDriver.SetRootPosAndSize(subject.DrawPos-UnityEngine.Vector3.right*2,7f);
