@@ -282,7 +282,7 @@ Each caster can call one of each spirit. The focus must be in reachable storage 
 
 ![Briar fox, hellhound, celestial lion, brass sentinel, earth elemental and skywyrm](Screenshots/SpiritBodies.png)
 
-[See the same summons after part loss](Screenshots/SpiritLoss.png).
+[All four directions](Screenshots/SpiritDirections.png) · [The same summons after part loss](Screenshots/SpiritLoss.png)
 
 Select a spirit to toggle its automatic power. Its inspection panel shows the remaining cooldown. Healing Light recovers in 12 seconds. The other powers recover in 6 seconds.
 

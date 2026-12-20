@@ -10,6 +10,12 @@ Core now resolves type, heritage, form, summon status and selected innate defens
 
 New celestial summons are winged lions. Each wing has a hit location, damage, loss and regrowth. Either wing below half health grounds the lion. Missing wings change its outline. Existing celestial summons retain their old anatomy until dismissed. Never migrate a live health record by swapping its race definition.
 
+### Creature art
+
+Run `pwsh -STA -File Tools/SpiritSprites.ps1 -Preview Tests/Probe/Spirits.png` on Windows to rebuild the six sets of directional sprites, their injury states and the matching legacy and illusion art. The preview directory must exist if the optional preview is requested.
+
+Keep the silhouette dark and continuous. Prefer broad flat fills, a few gentle gradients and sparse tinted seams for feathers, wing ribs and plates. The approximate 60/30/10 balance is a guide. Check small neutral eyes, folded wings and color contrast against terrain in the live `-rrbodies` capture. Check left and right against the creature’s own facing. Keep missing parts independent of body placement.
+
 ### Next art and anatomy passes
 
 Treat the existing art and humanoid work and equipment permissions as provisional. Review each summon and transformation against its intended silhouette and anatomy before carrying anything forward.

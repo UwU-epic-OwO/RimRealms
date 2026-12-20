@@ -87,9 +87,25 @@ public sealed partial class SummonedPawn
 [StaticConstructorOnStartup]
 static class SeraphPlumage
 {
-    static SeraphPlumage()=>new Harmony("rimrealms.seraph").Patch(
-        AccessTools.Method(typeof(PawnRenderNode_AnimalPart),nameof(PawnRenderNode_AnimalPart.GraphicFor)),
-        postfix:new HarmonyMethod(typeof(SeraphPlumage),nameof(Resolve)));
+    static SeraphPlumage(){
+        var harmony=new Harmony("rimrealms.seraph");
+        harmony.Patch(AccessTools.Method(typeof(PortraitsCache),nameof(PortraitsCache.Get)),
+            prefix:new HarmonyMethod(typeof(SeraphPlumage),nameof(FramePortrait)));
+        harmony.Patch(
+            AccessTools.Method(typeof(PawnRenderNode_AnimalPart),nameof(PawnRenderNode_AnimalPart.GraphicFor)),
+            postfix:new HarmonyMethod(typeof(SeraphPlumage),nameof(Resolve)));
+    }
+    // The colonist bar normally centers a human head well above the pawn origin.
+    // The folded-wing sprites carry the face at the lower edge of the body.
+    static void FramePortrait(Pawn __0,UnityEngine.Vector2 __1,ref UnityEngine.Vector3 __3,ref float __4){
+        if(__0 is not SummonedPawn {NativeSpiritBody:true} p || __1!=ColonistBarColonistDrawer.PawnTextureSize ||
+            __3!=ColonistBarColonistDrawer.PawnTextureCameraOffset || __4!=ColonistBarColonistDrawer.PawnTextureCameraZoom ||
+            p.GetComp<OriginComp>()?.HasForm==true)return;
+        __3=UnityEngine.Vector3.zero;
+        __4=p.def.defName switch{
+            SummonedPawn.Skywyrm=>.69f,SummonedPawn.Briar=>1.16f,SummonedPawn.Hound=>.92f,_=>.87f
+        };
+    }
     static void Resolve(PawnRenderNode_AnimalPart __instance,Pawn __0,ref Graphic __result){
         if(__0 is not SummonedPawn lion || !lion.NativeSpiritBody ||
             __instance is not PawnRenderNode_AnimalPart_Body || __result==null ||

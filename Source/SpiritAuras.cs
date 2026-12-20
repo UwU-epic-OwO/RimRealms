@@ -26,6 +26,7 @@ public sealed partial class OriginComp
                 }
                 break;
             case "construct":
+                if(Caster.def.defName==SummonedPawn.BrassBody)return;
                 p.y=AltitudeLayer.MoteLow.AltitudeFor();
                 p.z-=.23f;
                 Stamp(p,StatusInk.Halo,1.44f,1.44f,tick*.5f);
@@ -35,11 +36,13 @@ public sealed partial class OriginComp
                 }
                 break;
             case "celestial":
+                if(Caster.def.defName==SummonedPawn.Seraph)return;
                 p.z+=.68f+.05f*Mathf.Sin(3*t);
                 Stamp(p,StatusInk.Halo,.95f,.38f);
                 Stamp(p,StatusInk.Gold,.24f,.38f+.1f*Mathf.Cos(3*t));
                 break;
             case "fiend":
+                if(Caster.def.defName==SummonedPawn.Hound)return;
                 for(int i=0;i<4;i++){
                     int side=i%2==0 ? -1 : 1;
                     float rise=((tick+15*i)%60)/60f;
