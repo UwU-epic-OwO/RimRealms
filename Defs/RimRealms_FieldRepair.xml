@@ -6,7 +6,7 @@
   </JobDef>
   <WorkGiverDef>
     <defName>RimRealms_FieldRepair</defName>
-    <label>repair summoned constructs and elementals</label>
+    <label>repair constructs, elementals and warforged</label>
     <giverClass>RimDND.SpiritMechanic</giverClass>
     <workType>Crafting</workType>
     <verb>repair</verb>

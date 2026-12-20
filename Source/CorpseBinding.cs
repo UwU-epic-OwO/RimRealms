@@ -23,6 +23,7 @@ public sealed partial class ReposeComp
     internal bool Bound=>Servant!=null && !Servant.Destroyed && !Servant.Dead && master!=null && !master.Destroyed && !master.Dead && master.Faction==Faction.OfPlayer && (Servant.Sustained || until>GenTicks.TicksGame);
     internal bool Bind(Pawn caster,int days=1){
         var body=(Corpse)parent;
+        if(body.InnerPawn is not Pawn p || !p.Dead || !OriginComp.CorpseEligible("animate",p))return false;
         int expiry=GenTicks.TicksGame+60000*days;
         Servant=SummonedPawn.Raise(caster,body,expiry);
         if(Servant==null)return false;

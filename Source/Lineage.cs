@@ -12,6 +12,7 @@ public sealed partial class OriginComp
     // Family names are identity, not a list of ability packages to add together.
     // A mixed child can claim one tradition. Biological effects stay on the genes.
     static readonly Dictionary<string,string[]> paths=new(){
+        ["Loxodon"]=new[]{"Loxodon"},["Tabaxi"]=new[]{"Tabaxi"},["Shifter"]=new[]{"Shifter"},
         ["Human"]=new[]{"Artisan","Scholar","Scout"},
         ["Dwarf"]=new[]{"Dwarf"},["Halfling"]=new[]{"Halfling"},["Orc"]=new[]{"Orc"},
         ["Goliath"]=new[]{"Cloud","Fire","Frost","Hill","Stone","Storm"},
@@ -55,9 +56,11 @@ public sealed partial class OriginComp
     internal bool HasHeritage(string name)=>!HasForm && HeritageName==name;
     internal bool HeritageReady=>CanAdvance && !HasForm && !Caster.Downed && !Caster.InMentalState &&
         Caster.Awake() && Caster.stances?.stunner?.Stunned!=true;
+    static readonly string[] tordune={"Tordune"};
     static readonly string[] joeWood={"Wood"},joeDark={"Drow"},joeRed={"Red"};
     internal string[] OptionsForFamily(string family){
         if(ExternalHeritage){
+            if(family=="Loxodon" && Caster.genes.Xenotype.defName=="Joe_TorduneLoxo_Xeno")return tordune;
             if(family=="Elf")return Caster.genes.Xenotype.defName=="Joe_DarkElf_Xeno"?joeDark:joeWood;
             if(family=="Dragonborn")return joeRed;
         }
@@ -81,6 +84,7 @@ public sealed partial class OriginComp
     internal static string HeritageText(string family,string path)=>family switch{
         "Goliath" or "Aasimar" or "Dragonborn"=>GiantDescription(family,path),
         "Elf" or "Tiefling" or "Gnome"=>LineageMagicDescription(family,path),
+        "Loxodon" or "Tabaxi" or "Shifter"=>JoeDescription(family,path),
         _=>FolkDescription(family,path)
     };
     internal bool ReplacesFire=>!ExternalHeritage && HasHeritage("Dragonborn") && GiantResistance!=DamageFamily.Fire &&
@@ -89,6 +93,7 @@ public sealed partial class OriginComp
         Scribe_Values.Look(ref chosenFamily,"rrChosenFamily");
         Scribe_Values.Look(ref chosenPath,"rrChosenPath");
         ExposeFolk();
+        ExposeJoe();
         ExposeGiants();
     }
 }

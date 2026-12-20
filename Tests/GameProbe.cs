@@ -116,6 +116,16 @@ public sealed partial class GameProbe : GameComponent
         {
             frames++;
             if(frames==1 && GenCommandLine.CommandLineArgPassed("rrframeworks"))FrameworkChecks.Verify(Check,Report);
+            if(GenCommandLine.CommandLineArgPassed("rrjoe")){
+                if(frames==12){
+                    Find.TickManager.Pause();
+                    var priest=Find.CurrentMap.mapPawns.FreeColonistsSpawned.First(p=>p.Awake() && !p.WorkTagIsDisabled(WorkTags.Violent));
+                    priest.GetComp<OriginComp>().JoeChecks(reload,Check,Report);
+                }
+                if(frames==36 && !reload)GameDataSaveLoader.SaveGame("JoeCheck");
+                if(frames==45){Report("Joe complete");UnityEngine.Application.Quit();}
+                return;
+            }
             if(GenCommandLine.CommandLineArgPassed("rrheritage")){
                 if(frames==12){Find.TickManager.Pause();HeritageChecks(reload,Check,Report);}
                 if(frames>=12 && frames<30)

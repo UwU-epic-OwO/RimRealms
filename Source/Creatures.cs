@@ -85,7 +85,9 @@ internal readonly struct CreatureView
         }
     }
     internal bool Is(CreatureType tags)=>(type&tags)!=0;
-    internal bool CanHeal=>pawn.RaceProps.IsFlesh && profile?.denyHealing!=true &&
+    internal bool Warforged=>!transformed && ancestry?.defName=="RR_Profile_Joe_Warforged_Xeno" && !Is(CreatureType.Undead);
+    internal bool JoeUndead=>!transformed && ancestry?.defName=="RR_Profile_Joe_Undead_Xeno";
+    internal bool CanHeal=>(Warforged || pawn.RaceProps.IsFlesh) && profile?.denyHealing!=true &&
         (transformed || ancestry?.denyHealing!=true);
     internal bool Temporary=>pawn is SummonedPawn;
     internal float CombatPower=>pawn.kindDef.combatPower*(SkywyrmComp.IsNative(pawn)?
@@ -138,7 +140,15 @@ public sealed partial class OriginComp
                 if(g.def.abilities?.Count>0)
                     yield return (!g.Active?"Inactive gene":p.genes.Xenogenes.Contains(g)?"Xenogene":"Endogene",
                         g.def.LabelCap+"   ·   "+string.Join(", ",g.def.abilities.Select(a=>a.label)));
-        yield return ("Wound healing",v.CanHeal?"Flesh · subject to spell restrictions":"Ineligible for ordinary wound magic");
+        if(v.Warforged){
+            yield return ("Field repair",WarforgedRepairStatus);
+            yield return ("Wound healing","Healing magic and field repairs · fresh injuries");
+            yield return ("After death","Resurrection allowed · cannot be animated");
+        }else if(v.JoeUndead){
+            yield return ("Wound healing","Negative Energy Flood · no ordinary wound magic");
+            yield return ("Turning","Hostile clerics can turn this pawn.");
+            yield return ("After death","Provider resurrection rules · no binding or duplicate return");
+        }else yield return ("Wound healing",v.CanHeal?"Flesh · subject to spell restrictions":"Ineligible for ordinary wound magic");
         if(v.transformed)yield return ("Spellcasting",FormBlocksCasting?"Blocked by this form":"Form permits casting");
         var lines=new List<string>();
         Protection(lines);

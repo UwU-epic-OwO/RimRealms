@@ -217,4 +217,21 @@
     <powers>Interpose</powers>
     <denyHealing>true</denyHealing>
   </RimDND.CreatureProfileDef>
+  <!-- Both carry VU_Unliving. Neither that shared gene nor a mixed
+       family name is sufficient to determine which body is present. -->
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_Joe_Warforged_Xeno</defName>
+    <packageId>JoeOwnage.5eXenos</packageId>
+    <xenotype>Joe_Warforged_Xeno</xenotype>
+    <concept>Warforged</concept>
+    <types>Humanoid, Construct</types>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_Joe_Undead_Xeno</defName>
+    <packageId>JoeOwnage.5eXenos</packageId>
+    <xenotype>Joe_Undead_Xeno</xenotype>
+    <concept>Undead</concept>
+    <types>Undead</types>
+    <denyHealing>true</denyHealing>
+  </RimDND.CreatureProfileDef>
 </Defs>

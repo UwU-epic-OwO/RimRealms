@@ -222,7 +222,7 @@ public sealed partial class OriginComp
         ("preserveLife","Preserve Life",28,"Distribute 5 injury points per Cleric level among visible allies within 8 cells. Treat the downed and bleeding first. Stop healing each ally at half health."),
         ("duplicity","Invoke Duplicity",62,"Conjure a fighting illusion for 30s. Every 2s it strikes a visible foe for 8 radiant damage. Allies within 4 cells gain 20% melee and shooting accuracy. Both bonuses double at level 17."),
         ("divineSpark","Divine Spark",46,"Within 12 cells, heal an ally's injuries or deal radiant damage to a foe. Constitution halves. Power starts at 9 + positive Wisdom modifier and increases by 4 at Cleric levels 7, 13 and 18. Auto targets foes."),
-        ("turnDead","Turn Undead",FeatureArt.Boon,"Stun hostile shamblers, ghouls and bound dead within 8 cells for 6s. At Cleric 5, also deal 10 + Cleric level radiant damage. Wisdom negates."),
+        ("turnDead","Turn Undead",FeatureArt.Boon,"Stun hostile undead within 8 cells for 6s. This includes undead colonists fighting against you. Warforged are unaffected. At Cleric 5, also deal 10 + Cleric level radiant damage. Wisdom negates."),
         ("dawnBurst","Radiance of the Dawn",FeatureArt.Fireball,"Deal 12 + Cleric level radiant damage to visible foes within 8 cells. Constitution halves."),
         ("seaWrath","Wrath of the Sea",31,"For 30s while drafted, strike a nearby foe every 3s for 12 cold damage. A successful Constitution save halves damage and prevents a push. Reach 3 cells, rising to 5 at level 6. Strike a second foe at level 14."),
         ("starsChalice","Starry Form · Chalice",28,"For 30s while drafted, heal the most wounded visible ally within 5 cells every 3s for 4 injury points, or 8 from level 10."),

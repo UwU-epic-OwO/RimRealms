@@ -48,9 +48,28 @@ public sealed partial class OriginComp
                 WithinPart(part,h.Part));
     }
 
+    // Joe's fuel reactor inherits AddedBodyPartBase on the torso. It powers
+    // the frame without replacing the torso or any of its descendants.
+    static bool WoundPath(Hediff_Injury wound){
+        var set=wound.pawn.health.hediffSet;
+        if(NaturalPath(set,wound.Part))return true;
+        if(!Creatures.Of(wound.pawn).Warforged)return false;
+        for(var node=wound.Part;node!=null;node=node.parent)
+            if(set.PartIsMissing(node))return false;
+        bool reactor=false;
+        foreach(var h in set.hediffs){
+            if(h.Part==null || !WithinPart(wound.Part,h.Part) ||
+                !(h is Hediff_AddedPart || h.def.addedPartProps!=null))continue;
+            if(!h.Part.IsCorePart || h.def.defName!="Joe_InternalReactor_Hediff" ||
+                !string.Equals(h.def.modContentPack?.PackageIdPlayerFacing,"JoeOwnage.5eXenos",StringComparison.OrdinalIgnoreCase))return false;
+            reactor=true;
+        }
+        return reactor;
+    }
+
     static bool SafeInjury(Hediff_Injury wound) => wound?.Part != null &&
         wound.def.injuryProps != null && wound.def.everCurableByItem && !Hardware(wound) &&
-        wound.Severity > 0 && wound.CanHealNaturally() && NaturalPath(wound.pawn.health.hediffSet, wound.Part);
+        wound.Severity > 0 && wound.CanHealNaturally() && WoundPath(wound);
 
     static BodyPartRecord RegrowthPart(Pawn p)
     {

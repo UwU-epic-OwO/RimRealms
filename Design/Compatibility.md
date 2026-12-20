@@ -47,7 +47,7 @@ Harmony and Vanilla Expanded Framework are required. Other integrations below ar
 
 ### 3. Ancestries and Biotech
 
-- [x] Resolve the twelve known Joe’s xenotypes by package ID and defName. Show identity independently from current form, and identify gene-granted abilities on the sheet. Wood elf and Dragonborn are the live test cases. Warforged and undead remain under provider rules pending a targeting audit.
+- [x] Resolve the twelve known Joe’s xenotypes by package ID and defName. Show identity independently from current form, and identify gene-granted abilities on the sheet. The heritage test covers Wood Elf, Dark Elf and Dragonborn. The Joe test covers the other nine.
 - [x] Ship a separately selectable Biotech module for Dragonborn, Tiefling and Elf. The mixed test exercises both providers side by side, including removal of the resistance gene. The separate heritage probe below covers faction generation and birth.
 
 The ancestry lab uses the existing mixed-colony profile plus `rimrealms.ancestors` after `rimdnd.attributes`. Keep the test fixture in the main mod for this probe only. On RimWorld 1.7.5041, `-rimdndclass -rrmixed` passed 21 checks. Reopening CreatureCheck with `-rimdndclass -rrmixed -rimdndreload` passed 18. The test creates pawns with forced xenotypes. It does not exercise the starting pawn selector or gene extraction.
@@ -58,7 +58,8 @@ Use `-rimdndclass -rrmixed -rrheritage` with the ancestry module to exercise the
 - [x] Apply a 20% roll to eligible new baseline adults from the six standard pirate, outlander and tribe faction definitions. Skip forced requests and ancestries supplied by Joe’s. World rules can stop future generation.
 
 - [ ] Extend the existing ancestry genes. Use genes for heritable biology and extractable powers such as breath weapons. Keep learned skills and culture in backgrounds, and track blessings separately. Test gene extraction, surrogate and growth-vat births, and multigenerational crosses.
-- [ ] Extend live coverage to the remaining ten lineages in [Joe’s DnD Xenotypes](https://steamcommunity.com/sharedfiles/filedetails/?id=3568994651) and test [Forgotten Realms](https://github.com/Outpost-21/Forgotten-Realms) when version-compatible. Map existing genes and abilities without duplicating them. Do not bundle third-party content in the adapters.
+- [x] Exercise all twelve lineages in [Joe’s DnD Xenotypes](https://steamcommunity.com/sharedfiles/filedetails/?id=3568994651). Run `-rimdndclass -rrmixed -rrjoe` with Ancestries. Reload JoeCheck with `-rimdndreload`. This tests ally and enemy targeting, the repair transaction, real Warforged death and revival, active powers and persistence. For Undead, test the eligibility guards without triggering a Returning Soul transfer. The provider owns that transfer.
+- [ ] Test [Forgotten Realms](https://github.com/Outpost-21/Forgotten-Realms) when version-compatible. Map existing genes and abilities without duplicating them. Do not bundle third-party content in the adapters.
 - [ ] Resolve overlaps per ancestry. Default to supported external equivalents where present and fill gaps with RimRealms. Offer RimRealms preferred, external only, allow both and disabled modes. Preserve existing pawns when changing generation settings.
 
 ### 4. Playable ancestries

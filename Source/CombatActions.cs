@@ -55,6 +55,7 @@ public sealed partial class OriginComp
         if(!CanAdvance || LostTraining)yield break;
         if(HeritageName!=null && !HasForm){
             foreach(var a in FolkActions())yield return a;
+            foreach(var a in JoeActions())yield return a;
             foreach(var a in GiantActions())yield return a;
         }
         if(!Active){
@@ -126,6 +127,7 @@ public sealed partial class OriginComp
         TickFeatTriggers();
         TickBarbarian();
         TickFolk();
+        TickJoe();
         TickRecoveryFeats();
         TickReview();
         TickDivineReview();

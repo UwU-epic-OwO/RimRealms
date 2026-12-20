@@ -188,20 +188,22 @@ public sealed partial class OriginComp
     }
 
     // Use the game's own healing eligibility, preserving scars, disease and missing parts.
-    static Hediff_Injury WorstWound(Pawn p)
+    static Hediff_Injury WorstWound(Pawn p)=>RecoverableWound(p,false);
+    static Hediff_Injury RecoverableWound(Pawn p,bool negative)
     {
-        if(!Creatures.Of(p).CanHeal || p.GetComp<OriginComp>()?.HealingBlocked==true)return null;
+        if(!(negative?Creatures.Of(p).JoeUndead:Creatures.Of(p).CanHeal) || p.GetComp<OriginComp>()?.HealingBlocked==true)return null;
         Hediff_Injury worst = null;
         foreach (var h in p.health.hediffSet.hediffs)
             if (h is Hediff_Injury wound && wound.Severity > (worst?.Severity ?? 0) && SafeInjury(wound))
                 worst = wound;
         return worst;
     }
-    static bool HealWounds(Pawn p,int amount)
+    static bool HealWounds(Pawn p,int amount)=>RestoreInjuries(p,amount,false);
+    static bool RestoreInjuries(Pawn p,int amount,bool negative)
     {
-        if(p?.GetComp<OriginComp>()?.HopeBoon==true)amount+=amount/2;
+        if(!negative && p?.GetComp<OriginComp>()?.HopeBoon==true)amount+=amount/2;
         float left = amount;
-        while (left > .001f && WorstWound(p) is Hediff_Injury wound)
+        while (left > .001f && RecoverableWound(p,negative) is Hediff_Injury wound)
         {
             float points = Math.Min(left,wound.Severity);
             wound.Heal(points);

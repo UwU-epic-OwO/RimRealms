@@ -177,6 +177,7 @@ public sealed partial class OriginComp
         if(build?.Level>0)TickCombat(delta);
         else if(HeritageBody){
             TickFolk();
+            TickJoe();
             if(Caster.Spawned){
                 if(LineageBook || CastingSpell)TickCombat(delta);
                 if(Caster.Drafted && PowerTick>=nextHeroCheck){
@@ -225,6 +226,7 @@ public sealed partial class OriginComp
         foreach(var trans in TransmutationCommands())yield return trans;
         foreach(var order in Orders())yield return order;
         foreach(var command in AnimalCommands())yield return command;
+        if(WarforgedRepairCommand() is Gizmo repair)yield return repair;
         if(DeveloperXP() is Gizmo dev)yield return dev;
         if(HasForm && Caster.Faction==Faction.OfPlayer && !Caster.IsPrisoner && CanDismissForm)
             yield return new Command_Action{
@@ -277,7 +279,7 @@ public sealed class ClassPart : StatPart
         guidance*=c.BoonFactor(parentStat.defName);
         guidance*=c.FormFactor(parentStat.defName);
         if(Heritage.Enabled && pawn.def==ThingDefOf.Human)
-            guidance*=c.FolkFactor(parentStat.defName)*c.GiantFactor(parentStat.defName);
+            guidance*=c.FolkFactor(parentStat.defName)*c.GiantFactor(parentStat.defName)*c.JoeFactor(parentStat.defName);
         if(!c.Active || c.LostTraining)return guidance;
         return guidance*c.Build.Factor(parentStat.defName)*c.PowerFactor(parentStat.defName)*c.HeroFactor(parentStat.defName);
     }

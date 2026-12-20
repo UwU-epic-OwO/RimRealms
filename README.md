@@ -341,6 +341,19 @@ A mixed family chooses **one** tradition from its recognized origins. Before tha
 
 With the add-on enabled, Joe’s Wood Elf and Dark Elf use Wood and Drow magic respectively. Joe’s Dragonborn keep their provider’s own breath and defenses. Recognized dwarves and orcs use the corresponding RimRealms powers. Other xenotypes do not acquire a tradition through a similar name or an implanted gene.
 
+With **Ancestries**, Joe’s Loxodons gain 25% carrying capacity while their trunk gene is active. Keen Smell reveals hidden foes within 12 cells, or 16 for Tordune. Tabaxi can sprint at double speed for six seconds and recharge by standing still for six seconds. Shifters gain temporary HP and 25% shorter melee recovery for a minute. Joe’s original gene abilities remain available.
+
+**Warforged and Undead** use the following rules in Core even without Ancestries.
+
+| Interaction | Joe’s Warforged | Joe’s Undead |
+| --- | --- | --- |
+| Wounds | Ordinary healing magic or a crafter’s field repair | Negative Energy Flood mends up to 24 injury points on an ally and grants 48 temporary HP |
+| Turn Undead | Unaffected | Hostile undead make a Wisdom save |
+| Death | Standard resurrection rules, including Gentle Repose | Joe’s Returning Soul handles revival. RimRealms blocks resurrection, Clone and Gentle Repose |
+| Animate Dead and Create Undead | Ineligible | Ineligible |
+
+Select an undrafted Warforged and choose **Repair** to assign a crafter or allow automatic repairs under Crafting. Five steel mend up to 25 points of fresh injuries. Repairs leave missing limbs, prosthetics, scars, diseases and chronic conditions alone. These rules follow the pawn’s current body. A shared gene or hybrid family name alone never makes a pawn a construct or undead.
+
 **Faction generation** is on by default. Under **World rules → World & creatures**, turn off **Include ancestries in factions** to stop new RimRealms arrivals. For ordinary adult pirates, outlanders and tribal pawns, each eligible Baseliner roll has a 20% chance of drawing from the new roster. Forced xenotypes, player selections and existing pawns are preserved. Other factions keep their own rules. Where Joe’s supplies an ancestry, RimRealms leaves its faction odds to Joe’s. Players can still select either version.
 
 **Families** use Biotech's own gene inheritance, including its metabolic limits. Only one frame size is expressed at a time, even if a child inherits two competing genes. Height changes the appearance of the pawn and clothing without changing body-part health or hit chance. The sheet records recognized genetic origins at birth, so a child can carry both family names even if it inherits few of one parent’s traits. Implanted xenogenes do not count as inherited powers. Birth records are prospective and do not reconstruct older family trees.

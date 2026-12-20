@@ -18,11 +18,18 @@ public sealed partial class OriginComp
         _=>false
     };
     bool ReturnTarget(string id,Corpse body)=>ReturnCandidate(id,body) && InCastPosition(id,body);
+    // Joe's revenants already have a provider-owned returning soul. Even the
+    // strongest return must not create a second claimant for the original body.
+    internal static bool CorpseEligible(string id,Pawn p){
+        var view=Creatures.Of(p);
+        if(view.JoeUndead || !view.CanHeal)return false;
+        return !view.Warforged || id is not ("animate" or "createUndead");
+    }
     bool ReturnCandidate(string id,Corpse body)
     {
         if(body==null || body is UnnaturalCorpse || !body.Spawned || body.Map!=Caster.Map ||
             body.Position.Fogged(body.Map) || body.InnerPawn is not Pawn p || p.Discarded || !p.Dead ||
-            p.Corpse!=body || !Creatures.Of(p).CanHeal || !RimDndMod.Included(p) ||
+            p.Corpse!=body || !CorpseEligible(id,p) || !RimDndMod.Included(p) ||
             id is not ("animate" or "createUndead" or "repose") && (p.Faction!=Caster.Faction || p.HostileTo(Caster)))return false;
         var repose=body.GetComp<ReposeComp>();
         if(id is "animate" or "createUndead"){

@@ -64,11 +64,11 @@ public sealed partial class OriginComp
         Scribe_Values.Look(ref cloneAnchor,"rrCloneAnchor",IntVec3.Invalid);
     }
     bool SoulTarget(string id,Pawn p){
-        if(!VisiblePawn(p) || !p.RaceProps.Humanlike || !p.RaceProps.IsFlesh || p is SummonedPawn ||
+        if(!VisiblePawn(p) || !p.RaceProps.Humanlike || p is SummonedPawn ||
             p.GetComp<OriginComp>() is not OriginComp target || target.HasForm || p.IsMutant ||
             !RimDndMod.Included(p))return false;
-        if(id=="clone")return Friendly(p) && p.IsFreeNonSlaveColonist && !p.Downed && p.Awake() && !p.InMentalState && !target.cloneBound;
-        return id=="magicJar" && OffensiveCandidate(p) && !p.InMentalState && !target.ControlPhased && target.CanInfluence(false);
+        if(id=="clone")return CorpseEligible(id,p) && Friendly(p) && p.IsFreeNonSlaveColonist && !p.Downed && p.Awake() && !p.InMentalState && !target.cloneBound;
+        return id=="magicJar" && p.RaceProps.IsFlesh && OffensiveCandidate(p) && !p.InMentalState && !target.ControlPhased && target.CanInfluence(false);
     }
     void CastSoul(string id,Pawn p,int rank){
         if(!SoulTarget(id,p))return;
@@ -114,6 +114,8 @@ public sealed partial class OriginComp
     void SoulDied(Map map){
         if(!cloneBound)return;
         cloneBound=false;
+        // Forms are cleared later in this death callback. Check the actual
+        // corpse at resolution rather than treating the borrowed body as final.
         if(map!=null)map.GetComponent<CloneReturns>()?.Queue(Caster);
     }
     internal bool TryCloneReturn(Map map){
@@ -122,7 +124,7 @@ public sealed partial class OriginComp
         if(map==null || !p.Dead || p.Discarded || p is SummonedPawn || p.IsMutant || p.Faction!=Faction.OfPlayer ||
             corpse==null || !corpse.Spawned || corpse.Map!=map || corpse is UnnaturalCorpse || corpse.InnerPawn!=p ||
             corpse.GetRotStage()!=RotStage.Fresh || corpse.GetComp<ReposeComp>()?.Bound==true ||
-            cloneMap>=0 && cloneMap!=map.uniqueID || !ReturnPlan(p,true,out var restore))return false;
+            cloneMap>=0 && cloneMap!=map.uniqueID || !CorpseEligible("clone",p) || !ReturnPlan(p,true,out var restore))return false;
         if(!RebuildBody(p,restore))return false;
         if(p.Spawned && cloneMap==map.uniqueID && cloneAnchor.IsValid && cloneAnchor.InBounds(map)){
             var spot=GenRadial.RadialCellsAround(cloneAnchor,3,true).FirstOrDefault(c=>c.InBounds(map) && !c.Fogged(map) &&

@@ -113,7 +113,7 @@ public sealed partial class OriginComp
     }
     bool AlliedUndead(Pawn p)=>VisiblePawn(p) && p.Faction==Caster.Faction && !p.HostileTo(Caster) && Unliving(p);
     bool StrikeTarget(string id,Pawn p)=>id=="dragonBreath"?Friendly(p) && p.drafter!=null && p.GetComp<OriginComp>() is OriginComp recipient && recipient.breathUntil<=PowerTick && !p.WorkTagIsDisabled(WorkTags.Violent):WeaponStrike(id)?p==Caster && !Primed:
-        id=="negativeFlood" && AlliedUndead(p)?p.GetComp<OriginComp>() is OriginComp t && t.TempHP<48:
+        id=="negativeFlood" && AlliedUndead(p)?p.GetComp<OriginComp>() is OriginComp t && (t.TempHP<48 || RecoverableWound(p,true)!=null):
         StrikeSpell(id) && OffensiveCandidate(p) &&
         (id!="contagion" || p.GetComp<OriginComp>()?.CanInfect==true) &&
         (id!="heatMetal" || CarriedMetal(p)) && (id!="callLightning" || !p.Position.Roofed(p.Map)) &&
@@ -197,6 +197,7 @@ public sealed partial class OriginComp
             return;
         }
         if(id=="negativeFlood" && AlliedUndead(p)){
+            if(Creatures.Of(p).JoeUndead)RestoreInjuries(p,24,true);
             p.GetComp<OriginComp>()?.GrantTemp(48,"Negative Energy Flood",PowerTick+1800);
             CombatFeedback.Play(BattleCue.Grace,p.DrawPos,p.Map);
             return;

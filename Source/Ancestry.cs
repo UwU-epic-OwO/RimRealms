@@ -17,8 +17,7 @@ internal readonly struct Ancestry
         ["Joe_HillDwarf_Xeno"]="Dwarf", ["Joe_MountainDwarf_Xeno"]="Dwarf",
         ["Joe_Loxodon_Xeno"]="Loxodon", ["Joe_TorduneLoxo_Xeno"]="Loxodon",
         ["Joe_Orc_Xeno"]="Orc", ["Joe_Tabaxi_Xeno"]="Tabaxi",
-        ["Joe_Shifter_Xeno"]="Shifter", ["Joe_Warforged_Xeno"]="Warforged",
-        ["Joe_Undead_Xeno"]="Undead"
+        ["Joe_Shifter_Xeno"]="Shifter"
     };
     readonly Pawn pawn;
     readonly Def source;

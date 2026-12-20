@@ -62,6 +62,7 @@ public sealed partial class OriginComp : ThingComp
         ExposeConditions();
         ExposeScoreChoices();
         ExposeClass();
+        ExposeWarforgedRepair();
         ExposeCompanion();
         ExposeForm();
     }
