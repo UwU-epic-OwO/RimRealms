@@ -32,13 +32,22 @@ public sealed partial class OriginComp
         return IntVec3.Invalid;
     }
 
+    bool HandControl(Thing item){
+        if(!Trickster(3) || item is not Building building || !Caster.Spawned || !building.Spawned ||
+           building.Map!=Caster.Map || building.Faction!=Caster.Faction || building.IsForbidden(Caster) ||
+           building.Position.Fogged(building.Map) || building.IsBurning() || building.Map.reservationManager.IsReserved(building) ||
+           !Caster.Position.InHorDistOf(building.Position,12f) ||
+           !GenSight.LineOfSight(Caster.Position,building.Position,building.Map,true))return false;
+        return building is Building_Door door && !door.Open && door.PawnCanOpen(Caster) ||
+            building.def.defName=="PowerSwitch" && building.TryGetComp<CompFlickable>()?.WantsFlick()==true;
+    }
     void AimHand()=>Find.Targeter.BeginTargeting(new TargetingParameters{
-        canTargetPawns=false,canTargetBuildings=false,canTargetItems=true,
-        validator=t=>HandCount(t.Thing)>0 && HandLanding(t.Thing).IsValid
+        canTargetPawns=false,canTargetBuildings=Trickster(3),canTargetItems=true,
+        validator=t=>HandControl(t.Thing) || HandCount(t.Thing)>0 && HandLanding(t.Thing).IsValid
     },t=>BeginHand(t.Thing));
 
     bool BeginHand(Thing item){
-        if(CastProblem("hand",0)!=null || HandCount(item)==0 || !HandLanding(item).IsValid)return false;
+        if(CastProblem("hand",0)!=null || !HandControl(item) && (HandCount(item)==0 || !HandLanding(item).IsValid))return false;
         var s=Ledger;
         s.cast="hand";s.rank=0;s.handItem=item;s.destination=item.Position;s.origin=Caster.Position;
         PlanMeta("hand",0);
@@ -51,6 +60,14 @@ public sealed partial class OriginComp
 
     bool ReleaseHand(){
         var item=spells.handItem;
+        if(HandControl(item) && item.Position==spells.destination && CastProblem("hand",0,true)==null){
+            CancelCast(true);
+            if(item is Building_Door door)door.StartManualOpenBy(Caster);
+            else item.TryGetComp<CompFlickable>().DoFlick();
+            (divineReady??=new())["hand"]=PowerTick+120;
+            CombatFeedback.Play(BattleCue.Dash,item.DrawPos,Caster.Map);
+            return true;
+        }
         int count=HandCount(item);
         if(count==0 || item.Position!=spells.destination || CastProblem("hand",0,true)!=null){
             CancelCast();

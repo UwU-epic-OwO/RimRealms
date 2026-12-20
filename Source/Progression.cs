@@ -49,11 +49,21 @@ namespace RimDND
         public string[] ExpertiseOptions(string pendingTraining="")=>KnownSkills
             .Concat(new[]{pendingTraining}).Where(s=>!string.IsNullOrEmpty(s) && bonuses.ContainsKey(s) && !Styles.Contains(s))
             .Except(picks).Except(new[]{Grant("Expertise")}).ToArray();
+        internal bool Selected(string option)=>picks.Contains(option);
+        internal bool EligiblePick(string name)=>name switch{
+            "Devouring Blade" or "Lifedrinker"=>Selected("Pact of the Blade"),
+            "Ancient Secrets"=>Selected("Pact of the Tome"),
+            "Pact of the Blade"=>!Selected("Ancient Secrets"),
+            "Pact of the Tome"=>!Selected("Devouring Blade") && !Selected("Lifedrinker"),
+            "Pact of the Chain"=>!Selected("Ancient Secrets") && !Selected("Devouring Blade") && !Selected("Lifedrinker"),
+            _=>true
+        };
         public ClassCatalog.DecisionDef NextDecision(PathClass path,string subclass="",string pendingTraining="")
         {
             if(!CanTake(path))return null;
             var d=ClassCatalog.PickAt(path,Rank(path)+1,Rank(path)==2?subclass:Subclass(path));
             if(d?.Title=="Fighting Style")return new ClassCatalog.DecisionDef{Title=d.Title,Subclass=d.Subclass,Options=AvailableStyles};
+            if(d!=null && path==Warlock)return new ClassCatalog.DecisionDef{Title=d.Title,Subclass=d.Subclass,Options=d.Options.Where(EligiblePick).ToArray()};
             if(d==null || !d.Expertise)return d;
             var names=ExpertiseOptions(NeedsTraining(path) && AvailableTrainings(path).Contains(pendingTraining)?pendingTraining:"");
             return names.Length==0?null:new ClassCatalog.DecisionDef{Title=d.Title,Subclass="",Options=names,Expertise=true};
@@ -175,6 +185,9 @@ namespace RimDND
                     if(b.NextDecision(c,sub,training)?.Title=="Fighting Style" && (choice=="" || b.HasStyle(choice)))
                         choice=b.AvailableStyles.First();
                 }
+                var needed=b.NextDecision(c,sub,training);
+                if(needed!=null && (choice=="" && needed.Title is "Metamagic" or "Dragon Ancestor" or "Elemental Fury" ||
+                    c==Warlock && needed.Options.Length>0 && !b.EligiblePick(choice)))choice=needed.Options[0];
                 if(!b.Take(c,training,style,sub,choice,v4?chosen[b.Level]:"") || (v5 && !b.RestoreGrants(pending)))return new Progression();
             }
             if(pending.Count!=0)return new Progression();

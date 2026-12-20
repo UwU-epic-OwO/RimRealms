@@ -10,6 +10,7 @@ namespace RimDND;
 public sealed partial class OriginComp
 {
     int BarbarianRank=>build?.Rank(C.Barbarian)??0;
+    string tacticalMastery="Off";
     bool MasteryKnown=>build?.HasFeat("Weapon Master")==true || BarbarianRank>0 || Fighter>0 || build?.Rank(C.Rogue)>0 || build?.Rank(C.Ranger)>0 || build?.Rank(C.Paladin)>0;
     int lastRageContact=-1000;
     int pounceUntil,masteryReady,brutalReady,relentlessDC=10,relentlessReset;
@@ -28,6 +29,7 @@ public sealed partial class OriginComp
     void ExposeBarbarian(){
         Scribe_Values.Look(ref lastRageContact,"rrRageContact",-1000);
         Scribe_Values.Look(ref pounceUntil,"rrPounce");
+        Scribe_Values.Look(ref tacticalMastery,"rrTacticalMastery","Off");
         Scribe_Values.Look(ref masteryReady,"rrMasteryReady");
         Scribe_Values.Look(ref brutalReady,"rrBrutalReady");
         Scribe_Values.Look(ref mastery,"rrMastery","Slow");
@@ -60,8 +62,11 @@ public sealed partial class OriginComp
     }
     IEnumerable<CombatAction> BarbarianActions(){
         if(MasteryKnown)yield return BlowChoice("mastery","Weapon Mastery",mastery,
-            new[]{"Slow","Topple","Push","Vex","Off"},k=>mastery=k,
+            new[]{"Slow","Topple","Push","Vex","Off"},k=>{mastery=k;if(k==tacticalMastery)tacticalMastery="Off";},
             "Any melee or ranged weapon can trigger this effect once every 6 seconds.",masteryReady);
+        if(Fighter>=9)yield return BlowChoice("tactical","Tactical Master",tacticalMastery,
+            new[]{"Slow","Topple","Push","Vex","Off"}.Where(k=>k=="Off" || k!=mastery).ToArray(),k=>tacticalMastery=k,
+            "Apply a different second effect when Weapon Mastery triggers.",masteryReady);
         if(BarbarianRank>=9){
             string[] options=BarbarianRank>=13?new[]{"Hamstring","Forceful","Stagger","Sunder","Off"}:new[]{"Hamstring","Forceful","Off"};
             yield return BlowChoice("brutal","Brutal Strike",rider,options,k=>{
@@ -126,6 +131,7 @@ public sealed partial class OriginComp
         if(MasteryKnown && mastery!="Off" && masteryReady<=PowerTick && hit.Weapon is {IsWeapon:true}){
             masteryReady=PowerTick+360;
             ApplyBlow(other,mastery);
+            if(Fighter>=9 && tacticalMastery!="Off" && tacticalMastery!=mastery)ApplyBlow(other,tacticalMastery);
         }
         if(!melee || !BrutalArmed)return;
         brutalReady=PowerTick+360;

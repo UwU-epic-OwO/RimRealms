@@ -88,10 +88,12 @@ public sealed partial class OriginComp
     }
     internal void MarkCombat()
     {
+        if((lastRageContact<0 || PowerTick-lastRageContact>=3600) && !LostTraining && build?.Selected("Fiendish Vigor")==true)
+            GrantTemp(12,"Fiendish Vigor",PowerTick+1800);
         ArcaneContact();
-        if(BarbarianRank>=15 && PowerTick-lastRageContact>900 && Charges("rage",HeroCapacity(PathClass.Barbarian))==0 &&
+        if(BarbarianRank>=15 && (lastRageContact<0 || PowerTick-lastRageContact>=3600) && Charges("rage",HeroCapacity(PathClass.Barbarian))==0 &&
             SpendCharge("persistentRage",1))RestoreCharge("rage");
-        if(build?.Rank(PathClass.Monk)>=15 && !LostTraining && PowerTick-lastRageContact>=3600){
+        if(build?.Rank(PathClass.Monk)>=15 && !LostTraining && (lastRageContact<0 || PowerTick-lastRageContact>=3600)){
             int missing=4-Charges("focus",HeroCapacity(PathClass.Monk));
             if(missing>0)RestoreCharge("focus",missing);
         }
@@ -109,6 +111,8 @@ public sealed partial class OriginComp
         FeatDefense(ref dinfo);
         ReviewDefense(ref dinfo);
         TypedDamage(ref dinfo,ref absorbed);
+        if(absorbed)return;
+        DivineIntervene(ref dinfo,ref absorbed);
         if(absorbed)return;
         StyleGuard(ref dinfo);
         ProtectWithPsi(ref dinfo);

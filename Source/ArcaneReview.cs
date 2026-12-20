@@ -23,10 +23,17 @@ public sealed partial class OriginComp
         Scribe_Values.Look(ref valorDamage,"rrValorDamage",true);
     }
     void ArcaneContact(){
-        if(build?.Rank(C.Bard)<18 || !Active || LostTraining)return;
+        if(build==null || !Active || LostTraining)return;
+        bool dance=BardFeature("Dance",6);
+        if(!dance && build.Rank(C.Bard)<18)return;
         int idle=PowerTick-lastSongContact;
         lastSongContact=PowerTick;
         if(idle<3600 || !Ready)return;
+        if(dance && !AutoPaused)
+            foreach(var p in Caster.Map.mapPawns.AllPawnsSpawned)
+                if(p.Faction==Caster.Faction && !p.Downed && p.RaceProps.Humanlike && (p==Caster || InSight(Caster,p,10)))
+                    InspireMovement(p);
+        if(build.Rank(C.Bard)<18)return;
         int missing=Math.Min(2,HeroCapacity(C.Bard))-SongLeft;
         if(missing<=0)return;
         RestoreCharge("inspire",missing);
@@ -35,7 +42,6 @@ public sealed partial class OriginComp
     void ValorStrike(ref DamageInfo hit){
         if(valorDie<=0 || inspiredUntil<=PowerTick || !Ready || hit.Weapon?.IsWeapon!=true)return;
         int extra=Rand.RangeInclusive(1,valorDie);
-        valorDie=0;
         hit.SetAmount(hit.Amount+extra);
         MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,"Valor +"+extra);
     }
@@ -58,6 +64,8 @@ public sealed partial class OriginComp
         if(beguiling && Patron("Archfey",10) && hit.Amount>=20 && SpendCharge("beguilingDefense",1)){
             reactionUntil=PowerTick+360;
             hit.SetAmount(hit.Amount*.5f);
+            feyAttacker=foe;
+            feyRebuke=hit.Amount;
             Cue(BattleCue.Guard);
         }
     }
@@ -111,11 +119,11 @@ public sealed partial class OriginComp
         if(Build.Rank(C.Bard)>=7)
             yield return Toggle("counterSong","Countercharm",FeatureArt.Book,"Use your reaction to reroll a failed Wisdom save for yourself or a visible ally within 10 cells. Keep the higher die. Requires speech.",counterSong,()=>counterSong=!counterSong);
         if(BardFeature("Valor",3))
-            yield return Toggle("valorDamage","Combat Inspiration",FeatureArt.Attack,$"Your Inspiration also adds 1d{BardDie} damage to the recipient's next weapon hit before it expires.",valorDamage,()=>valorDamage=!valorDamage);
+            yield return Toggle("valorDamage","Combat Inspiration",FeatureArt.Attack,$"Your Inspiration also adds 1d{BardDie} damage to each weapon hit while the recipient remains inspired.",valorDamage,()=>valorDamage=!valorDamage);
         if(BardFeature("Glamour",14))
             yield return Toggle("majestic","Unbreakable Majesty",FeatureArt.Armor,"React to a direct hit of 12 or more from a visible foe within 12 cells. A failed Charisma save negates the hit.",majestic,()=>majestic=!majestic);
         if(Patron("Archfey",10))
-            yield return Toggle("beguilingDefense","Beguiling Defenses",FeatureArt.Armor,"React to a direct hostile hit of 20 or more and halve the damage.",beguiling,()=>beguiling=!beguiling,"beguilingDefense");
+            yield return Toggle("beguilingDefense","Beguiling Defenses",FeatureArt.Armor,"React to a direct hostile hit of 20 or more by halving the damage. Reflect the prevented damage as psychic damage and step up to 8 cells away.",beguiling,()=>beguiling=!beguiling,"beguilingDefense");
         if(PathIs(C.Sorcerer,3,"Clockwork"))
             yield return Toggle("restoreBalance","Restore Balance",FeatureArt.Recovery,"Use a reaction to turn a failed saving die into a 10 when that will rescue you or a visible ally within 10 cells.",balance,()=>balance=!balance,"restoreBalance",Proficiency);
         if(PathIs(C.Sorcerer,3,"Wild Magic"))

@@ -12,6 +12,7 @@ public sealed partial class OriginComp
         using(TypedResistance.Spell(Caster,Caster,RadiantDamage,"blessedStrike"))
             check(TypedResistance.Classify(Caster,new DamageInfo(RadiantDamage,8,instigator:Caster))==DamageFamily.Radiant,"Blessed Strikes use radiant class damage");
         var old=(build,usedCharges,devotionLock,cloakEnd,circleEnd,circlePulse,pledgeEnd,vowedFoe,blessedOn);
+        var backup=(doubleEnd,doublePulse,doubleCell,doubleMap,flareReadyEnd,flareAlly,sacredWeapon,constellation);
         void Train(C c,string sub,int rank){
             build=new Progression{XP=355000};
             for(int i=1;i<=rank;i++)
@@ -30,11 +31,44 @@ public sealed partial class OriginComp
             blessedOn=true;
             DivineReviewActions().Single(a=>a.Id=="blessedStrike").Use();
             check(!blessedOn,"Blessed Strikes switch");
+            flareAlly=Caster;
+            flareReadyEnd=PowerTick+360;
+            check(FlareFor(Caster,20) && Charges("wardingFlare",FlareMax)==FlareMax-1 &&
+                flareAlly==null && ChargeDelay("wardingFlare")==SlotDay,"Manual flare spends only on trigger");
+            Train(C.Cleric,"Life",3);
+            check(ReviewKnown("preserveLife") && ReviewPool("preserveLife")==("channel",ChannelMax) &&
+                LifeTriage().All(p=>p.health.summaryHealth.SummaryHealthPercent<.5f && WorstWound(p)!=null),"Life triage eligibility");
+            Train(C.Cleric,"Trickery",17);
+            check(ReviewUse("duplicity") && DoubleActive && Charges("channel",ChannelMax)==ChannelMax-1 &&
+                DivineReviewActions().Any(a=>a.Id=="swapDouble"),"Perfected Duplicity creates a temporary projection and unlocks transposition");
+            doubleEnd=PowerTick;
+            TickDivineReview();
+            check(!DoubleActive,"Duplicity expires");
+            Train(C.Paladin,DevotionOath,3);
+            sacredWeapon=null;
+            pledgeEnd=PowerTick+1800;
+            TickDivineReview();
+            check(pledgeEnd==0 && DivineReviewFactor("MeleeHitChance")==1,"Sacred Weapon requires the bound weapon");
+            Train(C.Paladin,GloryOath,15);
+            check(DivineReviewActions().Any(a=>a.Id=="gloryGuard") && DivineReviewActions().Any(a=>a.Id=="handsPoison"),
+                "Glory reaction and Lay on Hands poison command");
             Train(C.Druid,"Sea",14);
             check(ReviewUse("seaWrath") && circleEnd==PowerTick+1800 && ShapeLeft==2 && !ReviewUse("seaWrath"),"Sea spends one Wild Shape");
             Train(C.Druid,"Stars",14);
             check(ReviewUse("starsArcher") && !ReviewKnown("seaWrath") && ShapeLeft==2,"Stars spends one Wild Shape");
+            check(!ReviewUse("starsChalice") && !ReviewUse("starsDragon"),"Constellations are exclusive");
+            Train(C.Druid,"Stars",14);
+            check(ReviewUse("starsDragon") && FocusDifficulty(40)==10,"Dragon steadies concentration");
+            Train(C.Druid,"Stars",3);
+            check(ReviewUse("starsChalice") && !StarDragon,"Chalice uses a separate activation");
+            Train(C.Sorcerer,"Draconic",3);
+            check(OptionsFor("hold")== (Meta.Quickened|Meta.Heightened),"Early metamagic selection");
+            build.RetrainPick(2,"Heightened + Twinned");
+            check(OptionsFor("hold")== (Meta.Heightened|Meta.Twinned),"Metamagic retraining");
+            Train(C.Sorcerer,"Draconic",10);
+            check(OptionsFor("hold")== (Meta.Quickened|Meta.Heightened|Meta.Twinned),"Third metamagic at ten");
             Train(C.Ranger,"Hunter",14);
+            check(DivineReviewActions().Any(a=>a.Id=="hunterPrey") && build.Selected("Colossus Slayer"),"Hunter tactic control");
             check(ReviewUse("natureVeil") && DivineReviewFactor("HuntingStealth")==1.6 && !ReviewUse("natureVeil"),"Nature's Veil cooldown");
             Train(C.Paladin,GloryOath,11);
             check(ReviewUse("peerless") && DivineReviewFactor("CarryingCapacity")==2 &&
@@ -43,6 +77,7 @@ public sealed partial class OriginComp
             TickDivineReview();
             check(DivineReviewFactor("MoveSpeed")==1,"Oath power expires");
         }finally{
+            (doubleEnd,doublePulse,doubleCell,doubleMap,flareReadyEnd,flareAlly,sacredWeapon,constellation)=backup;
             (build,usedCharges,devotionLock,cloakEnd,circleEnd,circlePulse,pledgeEnd,vowedFoe,blessedOn)=old;
             Invalidate();
         }

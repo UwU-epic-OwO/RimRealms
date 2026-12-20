@@ -61,11 +61,13 @@ internal sealed class TypedResistance : IDisposable
         var tag=current;
         if(TaggedImpact(target,hit)){
             tag.consumed=true;
+            if(tag.spell=="mercyHarm")return D.Necrotic;
             if(tag.spell=="psiStrike")return D.Force;
             if(tag.spell is "psychicBlade" or "hurlHell" or "awakenMind" or "mindLash")return D.Psychic;
             if(tag.spell is "divineSpark" or "turnDead" or "dawnBurst" or "starsArcher" or "blessedStrike" or "pledgedStrike")return D.Radiant;
             if(tag.spell=="elementalFury")return D.Fire;
-            if(tag.spell=="seaWrath")return D.Cold;
+            if(tag.spell=="furyStorm")return D.Lightning;
+            if(tag.spell is "seaWrath" or "furyCold")return D.Cold;
             return D.Spell | (tag.spell switch {
                 "pactPsychic"=>D.Psychic,
                 "steel" or "weapon"=>D.Force,
@@ -157,12 +159,22 @@ public sealed partial class OriginComp
         if(PsiWarrior && Fighter>=10)result.Grant(D.Psychic,"Guarded Mind");
         if(Has(C.Cleric,17,"War"))result.Grant(physical,"Avatar of Battle");
         if(Has(C.Wizard,14,"Abjuration"))result.Grant(D.Spell,"Spell Resistance");
-        if(Has(C.Sorcerer,6,"Draconic"))result.Grant(D.Fire,"Elemental Affinity");
+        if(Has(C.Sorcerer,6,"Draconic"))result.Grant(build.Selected("Cold ancestry")?D.Cold:
+            build.Selected("Lightning ancestry")?D.Lightning:build.Selected("Acid ancestry")?D.Acid:
+            build.Selected("Poison ancestry")?D.Poison:D.Fire,"Elemental Affinity");
         if(Has(C.Sorcerer,6,"Aberrant"))result.Grant(D.Psychic,"Psychic Defenses");
         if(Has(C.Warlock,10,"Great Old One"))result.Grant(D.Psychic,"Thought Shield");
         if(Has(C.Warlock,6,"Celestial"))result.Grant(D.Radiant,"Radiant Soul");
         if(Has(C.Warlock,10,"Fiend"))result.Grant(D.Piercing,"Fiendish Resilience");
-        if(Has(C.Druid,10,"Land"))result.Grant(D.Poison,"Nature's Ward",true);
+        if(Has(C.Druid,10,"Land")){
+            result.Grant(D.Poison,"Nature's Ward",true);
+            if(Caster.Spawned){
+                string biome=Caster.Map.Biome.defName.ToLowerInvariant();
+                result.Grant(biome.Contains("ice") || biome.Contains("tundra") || biome.Contains("boreal")?D.Cold:
+                    biome.Contains("desert") || biome.Contains("arid")?D.Fire:
+                    biome.Contains("swamp") || biome.Contains("tropical")?D.Acid:D.Lightning,"Nature's Ward · "+Caster.Map.Biome.label);
+            }
+        }
         return result;
     }
 

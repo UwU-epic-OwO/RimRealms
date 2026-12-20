@@ -49,6 +49,7 @@ public sealed partial class OriginComp
     int TechniqueCapacity(string id)=>HeroCapacity(id==Shift?C.Fighter:C.Monk);
     string TechniqueProblem(string id){
         if(!Ready || !KnownTechnique(id) || Caster.stances?.stunner?.Stunned==true)return "Unavailable.";
+        if(id==Step && TorsoArmor)return "Remove torso armor.";
         if(CastingSpell)return "Casting a spell.";
         if(TechniqueReady(id)>PowerTick)return "Ready in "+Remaining(TechniqueReady(id));
         if(TechniquePool(id) is string pool && Charges(pool,TechniqueCapacity(id))==0)return "No uses left.";
@@ -71,8 +72,10 @@ public sealed partial class OriginComp
         if(stat=="MeleeDamageFactor")
             return RecklessActive?1.35:1;
         if(stat=="MoveSpeed"){
-            if(stepReady>PowerTick+180)return 1.75;
-            if(shiftReady>PowerTick+180)return 1.5;
+            double mobility=MobilityBonus();
+            if(stepReady>PowerTick+180 && MonkAgile)return 1.75*mobility;
+            if(shiftReady>PowerTick+180)return 1.5*mobility;
+            return mobility;
         }
         return 1;
     }
@@ -154,7 +157,8 @@ public sealed partial class OriginComp
 
     void OpeningStrike(Pawn victim,ref DamageInfo hit,bool melee){
         if(!Active || !Ready || victim.Downed || victim.Dead)return;
-        if(melee)StunningHit(victim,hit.Amount);
+        disguiseUntil=0;
+        if(melee){StunningHit(victim,hit.Amount);DisciplineHit(victim);}
         int extra=0;
         if(melee && frenzy && Raging && frenzyReady<=PowerTick && Build.Subclass(C.Barbarian)=="Berserker"){
             extra=3+Build.Rank(C.Barbarian)/3;

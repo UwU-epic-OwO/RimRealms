@@ -19,7 +19,7 @@ public sealed partial class Progression
     public string[] AvailableStyles=>Styles.Where(s=>!HasStyle(s)).ToArray();
     public IEnumerable<string> KnownSkills=>HasFeat("Boon of Skill")?Skills:LearnedSkills;
     IEnumerable<string> LearnedSkills=>trainingByClass.Concat(ExtraTraining.Select(Grant)).Where(s=>s!="").Distinct();
-    static readonly string[] ExtraTraining={"Skilled 1","Skilled 2","Skilled 3","Skill Expert"};
+    static readonly string[] ExtraTraining={"Skilled 1","Skilled 2","Skilled 3","Skill Expert","Lore proficiency"};
     public int FeatIncrease(int i)=>grants.Count(k=>k.Key.StartsWith("Score ") && k.Value==Abilities[i]);
     public bool TrainedSave(int i)=>BaseSave(i)||Grant("Score Resilient")==Abilities[i];
     bool BaseSave(int i){
@@ -53,6 +53,7 @@ public sealed partial class Progression
     public IEnumerable<string> GrantKeys(){
         if(Level==0)yield break;
         yield return "Origin";
+        if(Subclass(Bard)=="Lore")yield return "Lore proficiency";
         foreach(var f in GrantedFeats){
             if(ClassCatalog.PointsFor(f)==1)yield return "Score "+f;
             if(f=="Skilled")foreach(var k in ExtraTraining.Take(3))yield return k;
@@ -128,7 +129,7 @@ public sealed partial class Progression
         var d=DecisionAt(level);
         if(d.Expertise)return LearnedSkills.Where(s=>s==Pick(level)||!IsExpert(s)).ToArray();
         if(d.Title=="Fighting Style")return Styles.Where(s=>s==Pick(level)||!HasStyle(s)).ToArray();
-        return d.Options;
+        return d.Options.Where(EligiblePick).ToArray();
     }
     internal void RetrainPick(int level,string value){
         if(!PickOptions(level).Contains(value))return;

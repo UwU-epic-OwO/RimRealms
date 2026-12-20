@@ -40,8 +40,8 @@ public static partial class ClassCatalog
         Decision(Ranger, 2, "", "", "Fighting Style", Progression.Styles);
         Decision(Fighter, 7, "Champion", "", "Fighting Style", Progression.Styles);
 
-        Option("Colossus Slayer", "Hit harder and shorten the pause between bursts.", "MeleeDamageFactor", 10, "RangedCooldownFactor", -6);
-        Option("Horde Breaker", "Recover faster between swings and aim sooner.", "MeleeCooldownFactor", -10, "AimingDelayFactor", -10);
+        Option("Colossus Slayer", "Hunter’s Mark adds 3 extra damage to wounded prey, rising to 6 at Ranger 11.", "MeleeDamageFactor", 10, "RangedCooldownFactor", -6);
+        Option("Horde Breaker", "Hunter’s Mark deals 3 psychic damage to a second enemy within 3 cells, rising to 6 at Ranger 11.", "MeleeCooldownFactor", -10, "AimingDelayFactor", -10);
         Decision(Ranger, 3, "Hunter", "Hunter's Prey", "Hunter's Prey", "Colossus Slayer", "Horde Breaker");
 
         Option("Multiattack Defense", "Reduce incoming damage.", "IncomingDamageFactor", -10);
@@ -69,14 +69,26 @@ public static partial class ClassCatalog
 
         Expertise(Rogue, 6, "Expanded Expertise");
 
+        Option("Quickened + Heightened","Shorten casting time or make a spell harder to resist. Learn Twinned at Sorcerer 10.");
+        Option("Quickened + Twinned","Shorten casting time or affect a second target. Learn Heightened at Sorcerer 10.");
+        Option("Heightened + Twinned","Raise your save DC or affect a second target. Learn Quickened at Sorcerer 10.");
+        Decision(Sorcerer,2,"","Metamagic","Metamagic","Quickened + Heightened","Quickened + Twinned","Heightened + Twinned");
+        foreach(var element in new[]{"Fire","Cold","Lightning","Acid","Poison"})
+            Option(element+" ancestry","From Sorcerer 6, halve incoming "+element.ToLowerInvariant()+" damage.");
+        Decision(Sorcerer,3,"Draconic","","Dragon Ancestor","Fire ancestry","Cold ancestry","Lightning ancestry","Acid ancestry","Poison ancestry");
+        Option("Flame Strike","Your weapon strikes deal extra fire damage once every 6 seconds.");
+        Option("Winter Strike","Your weapon strikes deal extra cold damage once every 6 seconds.");
+        Option("Storm Strike","Your weapon strikes deal extra lightning damage once every 6 seconds.");
+        Decision(Druid,7,"","Elemental Fury","Elemental Fury","Flame Strike","Winter Strike","Storm Strike");
+
         Option("Pact of the Tome", "Read faster and exert more social influence.", "ReadingSpeed", 15, "SocialImpact", 10);
         Option("Pact of the Blade", "Deliver heavier melee hits and recover sooner.", "MeleeDamageFactor", 10, "MeleeCooldownFactor", -5);
         Option("Pact of the Chain", "Improve animal training and bonding.", "TrainAnimalChance", 15, "BondAnimalChanceFactor", 25);
         Decision(Warlock, 1, "", "Eldritch Invocations", "Pact Boon", "Pact of the Tome", "Pact of the Blade", "Pact of the Chain");
 
-        Option("Devil's Sight", "Avoid traps and approach prey quietly.", "HuntingStealth", 15, "PawnTrapSpringChance", -10);
-        Option("Eldritch Mind", "Lower the mental break threshold and learn faster.", "MentalBreakThreshold", -10, "GlobalLearningFactor", 8);
-        Option("Fiendish Vigor", "Tolerate more pain and heal wounds faster.", "PainShockThreshold", 8, "InjuryHealingFactor", 15);
+        Option("Devil's Sight", "Ignore personal stat penalties from low light, avoid traps and approach prey quietly.", "HuntingStealth", 15, "PawnTrapSpringChance", -10);
+        Option("Eldritch Mind", "Reduce concentration save DC by 3. Lower the mental break threshold and learn faster.", "MentalBreakThreshold", -10, "GlobalLearningFactor", 8);
+        Option("Fiendish Vigor", "Gain 12 temporary HP for 30 seconds on entering combat after a quiet minute. Tolerate more pain and heal wounds faster.", "PainShockThreshold", 8, "InjuryHealingFactor", 15);
         Decision(Warlock, 2, "", "Field Invocations", "Field Invocations", "Devil's Sight", "Eldritch Mind", "Fiendish Vigor");
 
         Option("Eldritch Might", "Carry heavier loads and strike harder.", "CarryingCapacity", 15, "MeleeDamageFactor", 12);
@@ -89,7 +101,7 @@ public static partial class ClassCatalog
         Decision(Warlock, 7, "", "Eldritch Insight", "Eldritch Insight", "Lessons of the First Ones", "Anatomical Insight");
 
         Option("Patron's Counsel", "Research faster and negotiate more effectively.", "ResearchSpeed", 18, "NegotiationAbility", 15);
-        Option("Witch Sight", "Avoid traps and acquire targets sooner.", "PawnTrapSpringChance", -30, "AimingDelayFactor", -15);
+        Option("Witch Sight", "Reveal hidden foes every 6 seconds. Avoid traps and acquire targets sooner.", "PawnTrapSpringChance", -30, "AimingDelayFactor", -15);
         Option("Ancient Secrets", "Hack machines and synthesize drugs faster.", "HackingSpeed", 30, "DrugSynthesisSpeed", 25);
         Decision(Warlock, 9, "", "Invocations of Insight", "Invocations of Insight", "Patron's Counsel", "Witch Sight", "Ancient Secrets");
 

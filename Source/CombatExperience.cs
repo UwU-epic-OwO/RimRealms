@@ -10,7 +10,7 @@ public sealed partial class OriginComp
     const int CreditWindow=2500;
     // Only allocate on an opponent who actually exchanges blows with a classed colonist.
     Dictionary<int,int> contacts;
-    bool paidDefeat;
+    bool paidDefeat,blessingPaid;
     int lastStriker, lastStrikeTick;
     int combatToday;
     string lastReward;
@@ -25,6 +25,7 @@ public sealed partial class OriginComp
     {
         Scribe_Values.Look(ref lastStriker,"rdStriker");
         Scribe_Values.Look(ref lastStrikeTick,"rdStrikeTime");
+        Scribe_Values.Look(ref blessingPaid,"rrBlessingPaid");
         Scribe_Values.Look(ref paidDefeat,"rimDndDefeated");
         if(Scribe.mode!=LoadSaveMode.Saving || contacts?.Count>0)
             Scribe_Collections.Look(ref contacts,"rimDndContacts",LookMode.Value,LookMode.Value);
@@ -38,6 +39,7 @@ public sealed partial class OriginComp
     void Contact(Pawn attacker)
     {
         if(attacker==null || !attacker.HostileTo(Caster))return;
+        if(!Caster.Downed && !Caster.Dead)blessingPaid=false;
         var other=attacker.GetComp<OriginComp>();
         if(!paidDefeat && !Caster.Downed && other?.Active==true && other.CanAdvance){
             lastStriker=attacker.thingIDNumber;lastStrikeTick=PowerTick;
@@ -59,6 +61,14 @@ public sealed partial class OriginComp
     public override void Notify_Killed(Map map,DamageInfo? dinfo){HandlerLost();ClearForms();PayDefeat(map);}
     void PayDefeat(Map map)
     {
+        if(!blessingPaid && map!=null && !Caster.IsPrisoner && Caster.Faction!=Faction.OfPlayer){
+            blessingPaid=true;
+            foreach(var pawn in map.mapPawns.FreeColonistsSpawned)
+                if(pawn.GetComp<OriginComp>() is OriginComp w && w.Active && w.Patron("Fiend") && !w.LostTraining &&
+                    Caster.HostileTo(pawn) && (pawn.Position.InHorDistOf(Caster.PositionHeld,12) ||
+                    pawn.thingIDNumber==lastStriker && GenTicks.TicksGame-lastStrikeTick<=60))
+                    w.GrantTemp(w.PactLevel+Math.Max(1,w.SaveMod(Ability.CHA)),"Dark One's Blessing",PowerTick+1800);
+        }
         if(paidDefeat || (contacts==null && lastStriker==0) || map==null || Caster.IsPrisoner || Caster.Faction==Faction.OfPlayer)return;
         int tick=GenTicks.TicksGame;
         if(lastStriker!=0 && tick-lastStrikeTick<=60){

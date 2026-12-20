@@ -1,0 +1,62 @@
+using System;
+using HarmonyLib;
+using RimWorld;
+using Verse;
+using Verse.AI;
+
+namespace RimDND;
+
+[StaticConstructorOnStartup]
+static class RogueHooks
+{
+    static RogueHooks(){
+        var h=new Harmony("rimdnd.attributes.rogue");
+        HarmonyMethod Hook(string name)=>new HarmonyMethod(typeof(RogueHooks),name);
+        h.Patch(AccessTools.Method(typeof(AttackTargetFinder),"BestAttackTarget"),prefix:Hook(nameof(Disguise)));
+        h.Patch(AccessTools.Method(typeof(AttackTargetFinder),"BestShootTargetFromCurrentPosition"),prefix:Hook(nameof(Disguise)));
+        h.Patch(AccessTools.Method(typeof(StatPart_Glow),"FactorFromGlow"),postfix:Hook(nameof(SeeInDarkness)));
+        h.Patch(AccessTools.Method(typeof(JobDriver),"DriverTickInterval"),prefix:Hook(nameof(HandleItems)));
+        h.Patch(AccessTools.PropertyGetter(typeof(Verb),"WarmupTime"),postfix:Hook(nameof(Consumable)));
+    }
+    // Keep map illumination and bonuses intact. Only negate the personal penalty.
+    static void SeeInDarkness(Thing __0,ref float __result){
+        if(__result<1f && __0 is Pawn pawn && pawn.GetComp<OriginComp>()?.DevilSight==true)__result=1f;
+    }
+    // Preserve existing predicates so an attacker can select another valid target.
+    static void Disguise(IAttackTargetSearcher searcher,ref Predicate<Thing> validator){
+        var observer=searcher?.Thing;
+        if(observer==null)return;
+        var prior=validator;
+        validator=t=>(prior==null || prior(t)) &&
+            (t is not Pawn p || p.GetComp<OriginComp>()?.HiddenFromSearch!=true || !p.HostileTo(observer) ||
+             observer is Pawn viewer && viewer.GetComp<OriginComp>()?.SeesDisguise(p)==true);
+    }
+    // Only reduce a timed delay. Movement, reservations, charges and finish
+    // actions still run in the game's original job driver.
+    internal static bool TimedHandling(string job)=>job is "Equip" or "Wear" or "RemoveApparel" or "DropEquipment" or
+        "TakeInventory" or "PickupToHold" or "Reload" or "UnloadInventory" or "UnloadYourInventory" or
+        "UseArtifact" or "UseItem" or "TakeCountToInventory" or "TakeFromOtherInventory" or "UseVerbOnThing"
+        or "UseVerbOnThingStatic" or "UseVerbOnThingStaticReserve";
+    static void HandleItems(JobDriver __instance,int delta){
+        if(__instance.ticksLeftThisToil<=1 || !TimedHandling(__instance.job?.def?.defName) ||
+           __instance.pawn?.GetComp<OriginComp>()?.FastHandsActive!=true)return;
+        __instance.ticksLeftThisToil=Math.Max(1,__instance.ticksLeftThisToil-delta);
+    }
+    static void Consumable(Verb __instance,ref float __result){
+        if(__result<=0 || !__instance.CasterIsPawn || __instance.CasterPawn?.GetComp<OriginComp>()?.FastHandsActive!=true)return;
+        if(__instance.EquipmentSource?.def.defName is "Gun_DoomsdayRocket" or "Gun_TripleRocket" or
+           "Apparel_PsychicShockLance" or "Apparel_PsychicInsanityLance")__result*=.5f;
+    }
+}
+
+public sealed partial class OriginComp
+{
+    internal bool HiddenFromSearch =>ConcealedAssassin || PsychicHidden || cloakEnd>PowerTick && Active && !LostTraining;
+    void CancelEnemyAim(){
+        foreach(var p in Caster.Map.mapPawns.AllPawnsSpawned)
+            if(p.HostileTo(Caster) && p.stances?.curStance is Stance_Warmup aim && aim.focusTarg.Thing==Caster)
+                p.stances.CancelBusyStanceSoft();
+    }
+    internal bool DevilSight=>build?.Selected("Devil's Sight")==true && Active && !LostTraining;
+    internal bool SeesDisguise(Pawn p)=>(FeatOn("Boon of Truesight") || build?.Selected("Witch Sight")==true) && InSight(Caster,p,16);
+}

@@ -53,12 +53,12 @@ public sealed partial class OriginComp
             C.Monk => "Reduce melee cooldown by 45% and increase melee hit chance by 15%.",
             C.Rogue => "Dash to move 50% faster and take 25% less ranged damage. Evasive Retreat instead grants 25% movement speed and 30% protection from all attacks.",
             C.Ranger => $"You catch your breath and recover {20+r}% Rest.",
-            C.Paladin => $"Heal yourself or an adjacent ally for up to 5 injury points. Spend 1 point per damage healed, rounded up. Your pool holds {5*r} points.",
-            C.Bard => $"Inspire another classed colonist in sight within 12 cells. Improve work speed and melee and shooting accuracy by {10+r}%.",
+            C.Paladin => $"Spend 1 or 5 points to mend that many fresh injury points on yourself or an adjacent ally, or spend 5 points to clear poison. Your pool holds {5*r} points.",
+            C.Bard => $"Inspire another humanlike colonist in sight within 12 cells. Improve work speed and melee and shooting accuracy by {10+r}%.",
             C.Cleric => $"You and each ally you can see within 5 cells heal up to {3+r/2} points of injury damage.",
             C.Druid => "Choose a beast. Gain its body, natural attacks and vitality for up to one colony hour. Keep your mental scores. Beast Spells allows casting from Druid 18. Auto uses your last choice.",
             C.Sorcerer => "Draconic scales reduce damage from attacks by 25%.",
-            C.Warlock => $"You heal up to {4+r} points of injury damage on yourself or an ally you can see within 12 cells.",
+            C.Warlock => $"Mend fresh injuries on yourself or a visible ally within 12 cells. Each charge heals 6 damage. Spend only as many as needed, up to your Charisma modifier (minimum 1, maximum 5). Your pool holds {r+1} charges.",
             _ => ""
         };
         if (detail.Length == 0 || c==C.Druid) return detail;
@@ -75,7 +75,7 @@ public sealed partial class OriginComp
         (C.Ranger,"Hunter") => "Tireless restores an additional 10% rest.",
         (C.Paladin,"Oath of Devotion") => "Spend 5 points at once to heal 1 additional damage.",
         (C.Bard,"Dance") => "From level 6, the recipient moves 40% faster for 6 seconds.",
-        (C.Bard,"Valor") => "Inspiration lasts 15 seconds longer.",
+        (C.Bard,"Valor") => "Inspiration lasts 15 seconds longer. Combat Inspiration adds a damage die to every weapon hit throughout.",
         (C.Cleric,"Life") => "Channel Divinity heals 3 more damage per pawn.",
         (C.Druid,"Moon") => "Learn larger forms 3 levels earlier. Gain 3 vitality per Druid level instead of 1.",
         _ => ""
@@ -166,9 +166,9 @@ public sealed partial class OriginComp
         if (absorbed || !Caster.Spawned || (!RimDndMod.Included(Caster) && CompanionOwner==null) ||
             dinfo.Amount <= 0 || !dinfo.Def.ExternalViolenceFor(Caster)) return;
         ReactToHit(ref dinfo,ref absorbed);
-        if (absorbed || !Active) return;
-        CuttingWords(ref dinfo,ref absorbed);
         if(absorbed)return;
+        ProtectWithWords(ref dinfo,ref absorbed);
+        if(absorbed || !Active)return;
         DodgeHit(ref dinfo);
         float f = TechniqueProtection();
         f*=UnarmoredFactor();
@@ -209,16 +209,16 @@ public sealed partial class OriginComp
         return true;
     }
 
-    bool HeroTarget(C c,Pawn p)
+    bool HeroTarget(C c,Pawn p,bool antidote=false)
     {
         if (p == null || p.Dead || !p.Spawned || !Caster.Spawned || p.Map != Caster.Map) return false;
 
         if (p.Faction != Caster.Faction || p.HostileTo(Caster)) return false;
         if (p != Caster && (!Caster.Position.InHorDistOf(p.Position,c is C.Bard or C.Warlock ? 12 : c == C.Cleric ? 5 : 1.5f)
             || !GenSight.LineOfSight(Caster.Position,p.Position,Caster.Map,true))) return false;
-        if (c == C.Bard) return p != Caster && p.GetComp<OriginComp>() is OriginComp ally &&
+        if (c == C.Bard) return p.RaceProps.Humanlike && p != Caster && p.GetComp<OriginComp>() is OriginComp ally &&
             ally.Active && ally.CanAdvance && ally.inspiredUntil <= PowerTick;
-        return WorstWound(p) != null;
+        return antidote ? Remedies("antidote",p).Length>0 : WorstWound(p) != null;
     }
 
     string HeroProblem(C c)
@@ -268,12 +268,11 @@ public sealed partial class OriginComp
                 if (sub == "Warrior of Mercy") HealWounds(Caster,3);
                 break;
             case C.Paladin:
-                if (!HeroTarget(c,target) || handLimit<=0)return false;
-                float injury=0;
-                foreach(var h in target.health.hediffSet.hediffs)
-                    if(h is Hediff_Injury wound && SafeInjury(wound))injury+=wound.Severity;
-                cost=Math.Min(Math.Min(5,handLimit),Math.Min(Charges("hands",HeroCapacity(c)),(int)Math.Ceiling(injury)));
-                if(cost<=0 || !HealWounds(target,cost+(cost==5 && sub=="Oath of Devotion"?1:0)))return false;
+                cost=handLimit==1?1:5;
+                if(handLimit is not (1 or 5 or -5) || Charges("hands",HeroCapacity(c))<cost ||
+                    !HeroTarget(c,target,handLimit==-5))return false;
+                if(handLimit==-5)ClearRemedies("antidote",target);
+                else if(!HealWounds(target,cost+(cost==5 && sub=="Oath of Devotion"?1:0)))return false;
                 break;
             case C.Cleric:
                 bool healed = false;
@@ -299,7 +298,13 @@ public sealed partial class OriginComp
                 Caster.needs.rest.CurLevel = Math.Min(1f,Caster.needs.rest.CurLevel + (20+r+(sub == "Hunter" ? 10 : 0))/100f);
                 break;
             case C.Warlock:
-                if (!HeroTarget(c,target) || !HealWounds(target,4+r)) return false;
+                if (!HeroTarget(c,target) || handLimit<=0)return false;
+                float wounds=0;
+                foreach(var h in target.health.hediffSet.hediffs)
+                    if(h is Hediff_Injury lightWound && SafeInjury(lightWound))wounds+=lightWound.Severity;
+                int limit=Math.Min(Math.Min(5,handLimit),Math.Max(1,SaveMod(Ability.CHA)));
+                cost=Math.Min(limit,Math.Min(Charges("light",HeroCapacity(c)),(int)Math.Ceiling(wounds/6)));
+                if(cost<=0 || !HealWounds(target,6*cost))return false;
                 break;
         }
         if (end > PowerTick) (heroUntil ??= new())[c] = end;
@@ -328,7 +333,7 @@ public sealed partial class OriginComp
         if (c is C.Paladin or C.Bard or C.Warlock)
             Find.Targeter.BeginTargeting(new TargetingParameters {
                 canTargetPawns = true, canTargetBuildings = false, canTargetSelf = c is C.Paladin or C.Warlock,
-                validator = t => HeroTarget(c,t.Thing as Pawn)
+                validator = t => HeroTarget(c,t.Thing as Pawn,handLimit==-5)
             },t => TryHero(c,t.Thing as Pawn,handLimit));
         else TryHero(c);
     }

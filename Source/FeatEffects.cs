@@ -32,7 +32,7 @@ public sealed partial class OriginComp
 
     void TickFeatEffects(){
         if(concertEnd>0 && concertEnd<=PowerTick){concertEnd=0;Invalidate();}
-        if(PowerTick>=nextTruesight && FeatOn("Boon of Truesight") && !AutoPaused && PathReady){
+        if(PowerTick>=nextTruesight && (FeatOn("Boon of Truesight") || build?.Selected("Witch Sight")==true) && !AutoPaused && PathReady){
             nextTruesight=PowerTick+360;
             RevealHidden(false);
         }

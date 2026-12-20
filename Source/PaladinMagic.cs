@@ -52,6 +52,7 @@ public sealed partial class OriginComp
             "MentalBreakThreshold" when HasAura(7,DevotionOath)=>.8,
             _=>1
         };
+        if(stat is "MeleeHitChance" or "ShootingAccuracyPawn")factor*=DoubleAura();
         if(oathEnd<=PowerTick || build?.Rank(C.Paladin)!=20)return factor;
         return factor*((Oath,stat) switch{
             (GloryOath,"MeleeDamageFactor")=>1.6,

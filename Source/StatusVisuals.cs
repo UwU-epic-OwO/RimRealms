@@ -56,6 +56,7 @@ public sealed partial class OriginComp
 
     public override void PostDraw()
     {
+        DrawDouble();
         if(parent is SummonedPawn { SpiritId:string id })DrawSpiritAura(id);
         if(IsMist && VisibleStatus){
             var mist=Caster.DrawPos;
@@ -224,7 +225,7 @@ public sealed partial class OriginComp
             Rage = Bake(new Color(1f,.21f,.025f), Ember,64),
             Speed = Bake(new Color(.14f,1f,.64f), Star,64);
 
-        static Material Bake(Color tint, System.Func<float,float,float> field, int n=128)
+        internal static Material Bake(Color tint, System.Func<float,float,float> field, int n=128)
         {
             var tex = new Texture2D(n,n,TextureFormat.RGBA32,false);
             var pixels = new Color[n*n];

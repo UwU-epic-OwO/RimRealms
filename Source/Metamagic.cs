@@ -28,6 +28,11 @@ public sealed partial class OriginComp
         Meta options=Meta.Quickened;
         if(SaveAbility(id)!=null)options|=Meta.Heightened;
         if(id is "hold" or "enfeeble" or "blight" or "sacred" or "guiding" or "inflict")options|=Meta.Twinned;
+        if(Sorcerer<10){
+            if(Build.Selected("Quickened + Heightened"))options&=~Meta.Twinned;
+            if(Build.Selected("Quickened + Twinned"))options&=~Meta.Heightened;
+            if(Build.Selected("Heightened + Twinned"))options&=~Meta.Quickened;
+        }
         return options;
     }
     internal Meta Requested(string id,bool once){

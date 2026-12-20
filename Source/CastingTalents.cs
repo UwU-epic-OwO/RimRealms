@@ -12,6 +12,7 @@ public sealed partial class OriginComp
     float arcaneWard,bastion,dragonWard;
     bool invoke,blessing;
     void ExposeTalents(){
+        ExposeArcaneFinish();
         Scribe_Values.Look(ref tranceEnd,"rrTrance");
         Scribe_Values.Look(ref fleshEnd,"rrFlesh");
         Scribe_Values.Look(ref innateEnd,"rrInnate");
@@ -114,9 +115,11 @@ public sealed partial class OriginComp
         if(id=="earth" && PathIs(C.Sorcerer,18,"Draconic"))dragonWard=Math.Max(dragonWard,70);
         if(PathIs(C.Sorcerer,3,"Wild Magic") && Rand.Chance(Sorcerer>=18?.5f:.2f)){
             bool restore=Charges("sorcery",Sorcerer)<Sorcerer && (Sorcerer>=14 || Rand.Bool);
-            if(restore)RestoreCharge("sorcery",1);
+            bool flame=!restore && Rand.Chance(Sorcerer>=14?.15f:.35f);
+            if(flame)wildFlame=true;
+            else if(restore)RestoreCharge("sorcery",1);
             else {images=Math.Max(images,2);imagesEnd=Math.Max(imagesEnd,PowerTick+720);}
-            MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,restore?"Wild Magic · +1 point":"Wild Magic · doubles");
+            MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,flame?"Wild Magic · firestorm":restore?"Wild Magic · +1 point":"Wild Magic · doubles");
             Cue(BattleCue.Kindle);
         }
         WarlockRelease(id,rank);
@@ -185,8 +188,6 @@ public sealed partial class OriginComp
         if(PathIs(C.Cleric,6,"War"))yield return Talent("blessing","War God's Blessing",FeatureArt.Attack,
             "Spend one Channel Divinity instead of a slot on your next Bless or Spiritual Weapon at base rank. Press again to cancel.",
             "channel",ChannelMax,()=>blessing=!blessing,!blessing && Charges("channel",ChannelMax)==0?"No Channel Divinity":null,armed:blessing,price:0);
-        if(PathIs(C.Wizard,14,"Evocation"))yield return Talent("over","Overchannel",FeatureArt.Ray,
-            "Add 12 damage to every Fire Bolt and Scorching Ray projectile for 12 seconds.",
-            "over",1,()=>overEnd=PowerTick+720,end:overEnd);
+        foreach(var action in ArcaneFinishActions())yield return action;
     }
 }

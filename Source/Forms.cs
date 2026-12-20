@@ -161,7 +161,15 @@ public sealed partial class OriginComp
     }
     internal double FormFactor(string stat){
         if(!HasForm)return 1;
-        if(stat=="MoveSpeed")return (IsMist?6.5:Forms.Speed(FormRace))/Math.Max(.1f,Forms.Speed(Caster.def));
+        if(MoonShape && form.source=="wild"){
+            if(stat=="IncomingDamageFactor")return .92;
+            if(stat=="PainShockThreshold")return 1.08;
+            if(GroveRank>=6 && stat=="InjuryHealingFactor")return 1.2;
+            if(GroveRank>=6 && stat=="MeleeDamageFactor")return GroveRank>=14?1.37:1.15;
+            if(GroveRank>=10 && stat=="PawnTrapSpringChance")return .8;
+            if(GroveRank>=14 && stat=="MeleeCooldownFactor")return .84;
+        }
+        if(stat=="MoveSpeed")return (MoonShape && form.source=="wild" && GroveRank>=10?1.14:1)*(IsMist?6.5:Forms.Speed(FormRace))/Math.Max(.1f,Forms.Speed(Caster.def));
         if(IsMist && stat=="PawnTrapSpringChance")return 0;
         return 1;
     }
@@ -174,6 +182,7 @@ public sealed partial class OriginComp
     public bool AssumeInnateForm(string id,int ticks)=>StartForm("innate",id,Caster,ticks);
     internal bool StartForm(string source,string id,Pawn author,int durationTicks){
         if(durationTicks<=0 || !CanTakeForm(source,id) || author==null || !author.Spawned || author.Map!=Caster.Map || author.Dead)return false;
+        if(PathIs(C.Druid,3,"Stars"))circleEnd=0;
         int life=FormLife(source,id);
         underForm=form;
         form=new BodyForm{id=id,source=source,author=author,race=Forms.Race(id),capacity=life,vitality=life,

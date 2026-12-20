@@ -18,7 +18,7 @@ public sealed partial class OriginComp
     }
     static string HeroPool(C c)=>c switch {
         C.Barbarian=>"rage",C.Fighter=>"wind",C.Monk=>"focus",C.Cleric=>"channel",
-        C.Bard=>"inspire",C.Druid=>"shape",C.Paladin=>"hands",_=>null
+        C.Warlock=>"light",C.Bard=>"inspire",C.Druid=>"shape",C.Paladin=>"hands",_=>null
     };
     static string HeroKey(C c)=>HeroPool(c)??c switch{
         C.Rogue=>"cunning",C.Warlock=>"light",C.Sorcerer=>"scales",_=>"tireless"
@@ -30,7 +30,7 @@ public sealed partial class OriginComp
             C.Barbarian=>r>=17?6:r>=12?5:r>=6?4:r>=3?3:2,
             C.Fighter=>r>=10?4:r>=4?3:2,
             C.Druid=>r>=17?4:r>=6?3:2,
-            C.Cleric=>ChannelMax,C.Monk=>r,C.Paladin=>5*r,
+            C.Warlock=>1+r,C.Cleric=>ChannelMax,C.Monk=>r,C.Paladin=>5*r,
             C.Bard=>Math.Max(1,Effects.Mod(Read()?.Scores[(int)Ability.CHA]??10)),
             _=>1
         };
@@ -40,7 +40,7 @@ public sealed partial class OriginComp
         C.Cleric=>" Shares Channel Divinity with Guided Strike.",
         C.Monk=>" Costs 1 Focus.",
         C.Bard=>" Each use returns after 24 hours, or 6 hours from Bard level 5.",
-        C.Fighter or C.Druid or C.Paladin=>"",
+        C.Fighter or C.Druid or C.Paladin or C.Warlock=>"",
         _=>$" Recharges in {HeroHours(c)} hours."
     };
     static string HeroPolicy(C c)=>c switch{
@@ -62,11 +62,11 @@ public sealed partial class OriginComp
             string count=pool==null?(heroReady?.ContainsKey(c)==true?"0/1":"1/1"):$"{Charges(pool,cap)}/{cap}";
             string variant=HeroVariant(c,Build.Subclass(c));
             yield return new CombatAction{
-                Id=HeroKey(c),Name=stop?"End Rage":HeroName(c),Kind=TrayKind.Martial,
+                Id=HeroKey(c),Name=stop?"End Rage":c==C.Paladin?"Lay on Hands · 5 points":HeroName(c),Kind=TrayKind.Martial,
                 Description=(stop?"End Rage immediately.":HeroDescription(c,rank))+(variant==""?"":"\n"+variant)
                     +(pool==null?"\n"+RecoveryText:"\n6s cooldown. "+ChargeForecast(pool)),
                 Icon=c switch {C.Paladin=>28,C.Fighter=>29,C.Monk=>30,C.Druid=>31,_=>16+(int)c},
-                Count=stop?Remaining(heroUntil[c]):count,Disabled=HeroProblem(c),Use=()=>ActivateHero(c),
+                Count=stop?Remaining(heroUntil[c]):count,Disabled=HeroProblem(c)??(c==C.Paladin && Charges("hands",cap)<5?"Requires 5 points.":null),Use=()=>ActivateHero(c),
                 CanReserve=pool!=null,Policy=HeroPolicy(c)
             };
         }
@@ -108,7 +108,8 @@ public sealed partial class OriginComp
                 var foe=RecentTarget(Caster);
                 if(foe==null || !Caster.Position.InHorDistOf(foe.Position,setting==1?1.5f:setting==2?3f:5f))continue;
             }
-            if(TryHero(c,target,c==C.Paladin && Reserve(id)?Charges(id,HeroCapacity(c))-1:5))return;
+            if(c==C.Paladin && Charges(id,HeroCapacity(c))<(Reserve(id)?6:5))continue;
+            if(TryHero(c,target,(c==C.Warlock) && Reserve(id)?Charges(id,HeroCapacity(c))-1:5))return;
         }
     }
     CombatAction DeflectAction()=>new(){

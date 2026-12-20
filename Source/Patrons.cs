@@ -79,7 +79,7 @@ public sealed partial class OriginComp
             Id=key,Name=hell?"Hurl Through Hell":"Awakened Mind",Kind=TrayKind.Spells,Icon=hell?FeatureArt.Bolt:FeatureArt.Book,
             CanReserve=true,Policy=CombatPolicy,Count=$"{Charges(key,1)}/1",
             Description=(hell?"Deal 30 psychic damage and stun a visible enemy for 3 seconds.":
-                "Link to a visible enemy for 30 seconds and deal 10 psychic damage. Additional patron benefits apply as you level.")+
+                "Link to a visible enemy for 30 seconds and deal 10 psychic damage. From level 14, your summoned aberration on this map heals up to 20 injury points and the link deals 24 damage instead.")+
                 " Range 18. "+ChargeForecast(key),
             Disabled=unavailable??(Caster.WorkTagIsDisabled(WorkTags.Violent)?"Incapable of violence":
                 Charges(key,1)==0?"No uses remaining":null),
@@ -91,13 +91,15 @@ public sealed partial class OriginComp
     bool StrikePatron(Pawn p,bool hell){
         string key=hell?"hurlHell":"awakenMind";
         if(!SpellReady || CastingSpell || Caster.WorkTagIsDisabled(WorkTags.Violent) || !PatronTarget(p) || !SpendCharge(key,1))return false;
+        var thrall=!hell && PactLevel>=14?Spirit("aberration"):null;
+        bool linkedThrall=thrall?.Spawned==true && thrall.Map==Caster.Map;
         if(hell)p.stances?.stunner.StunFor(180,Caster);
         else{
             mindLink=p;
             hexEnd=PowerTick+1800;
-            if(PactLevel>=14 && HasFey && fey.Spawned && fey.Map==Caster.Map)HealWounds(fey,20);
+            if(linkedThrall)HealWounds(thrall,20);
         }
-        SpellHit(p,key,new DamageInfo(RadiantDamage,hell?30:PactLevel>=14 && HasFey && fey.Spawned && fey.Map==Caster.Map?24:10,.3f,-1,Caster));
+        SpellHit(p,key,new DamageInfo(RadiantDamage,hell?30:linkedThrall?24:10,.3f,-1,Caster));
         return true;
     }
 }

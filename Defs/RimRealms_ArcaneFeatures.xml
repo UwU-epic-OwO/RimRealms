@@ -1,0 +1,46 @@
+<Defs>
+  <ThoughtDef>
+    <defName>RimRealms_SharedJoy</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>0.03</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>shared joy</label>
+        <description>For a moment, I felt someone else's happiness as clearly as my own.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThingDef>
+    <category>Building</category>
+    <selectable>true</selectable>
+    <drawerType>MapMeshOnly</drawerType>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <defName>RimRealms_IllusoryBarricade</defName>
+    <label>illusory barricade</label>
+    <description>A fleeting illusion made solid. It stops incoming fire until the magic fades.</description>
+    <thingClass>RimDND.IllusoryBarricade</thingClass>
+    <tickerType>Normal</tickerType>
+    <graphicData>
+      <texPath>Things/Building/Linked/Barricade_Atlas</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <linkType>Basic</linkType>
+      <linkFlags><li>Barricades</li></linkFlags>
+      <color>(126,163,233)</color>
+    </graphicData>
+    <uiIconPath>Things/Building/Linked/Barricade_MenuIcon</uiIconPath>
+    <altitudeLayer>Building</altitudeLayer>
+    <pathCost>42</pathCost>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.55</fillPercent>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <building>
+      <isEdifice>true</isEdifice>
+      <deconstructible>false</deconstructible>
+    </building>
+  </ThingDef>
+</Defs>

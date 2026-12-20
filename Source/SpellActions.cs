@@ -76,11 +76,17 @@ public sealed partial class OriginComp
         CheckMarkDamage(totalDamageDealt);
         CheckConcentration(totalDamageDealt);
     }
+    int FocusDifficulty(float damage){
+        int difficulty=Math.Clamp((int)(damage/2),10,30);
+        if(StarDragon)difficulty-=GroveRank>=10?10:5;
+        if(build?.Selected("Eldritch Mind")==true)difficulty-=3;
+        return Math.Max(1,difficulty);
+    }
     internal void CheckConcentration(float totalDamageDealt)
     {
         if ((!Hasted && focusField==null && held==null && formFocus==null) || totalDamageDealt <= 0) return;
         string name=formFocus!=null?FormSpellName:held!=null?"Hold Person":focusField!=null?Pages[DivineIndex(focusField.id)].name:"Haste";
-        int dc = Math.Clamp((int)(totalDamageDealt/2),10,30);
+        int dc=FocusDifficulty(totalDamageDealt);
         if (!(formFocus!=null?CanFocusOnBody:Ready) || !RollSave(Caster.thingIDNumber,Caster.LabelShort,Ability.CON,dc,"Concentration · "+name))
             EndConcentration();
     }

@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
@@ -22,6 +23,7 @@ public sealed partial class OriginComp
         Scribe_References.Look(ref markedPrey,"rrMarkedPrey");
         Scribe_Values.Look(ref markUntil,"rrMarkUntil");
         Scribe_Values.Look(ref markReady,"rrMarkReady");
+        Scribe_Values.Look(ref ambushNext,"rrDreadAmbush");
         Scribe_Values.Look(ref markHitReady,"rrMarkHitReady");
         Scribe_Values.Look(ref stunningUntil,"rrStunningUntil");
         Scribe_Values.Look(ref stunningReady,"rrStunningReady");
@@ -38,7 +40,7 @@ public sealed partial class OriginComp
     void CheckMarkDamage(float damage){
         if(!MarkActive || damage<=0 || RangerLevel>=13)return;
         if(!Ready || !RollSave(Caster.thingIDNumber,Caster.LabelShort,Ability.CON,
-            Math.Clamp((int)(damage/2),10,30),"Concentration · Hunter's Mark"))EndMark();
+            FocusDifficulty(damage),"Concentration · Hunter's Mark"))EndMark();
     }
     string MarkProblem(){
         if(!SpellReady || RangerLevel==0 || CastingSpell || Silenced || Caster.WorkTagIsDisabled(WorkTags.Violent))return "Unavailable.";
@@ -70,10 +72,30 @@ public sealed partial class OriginComp
         MoteMaker.ThrowText(prey.DrawPos,prey.Map,"Marked");
         return true;
     }
+    void SwitchPrey(){
+        if(!CanRetrain || !PathIs(C.Ranger,3,"Hunter"))return;
+        for(int i=1;i<=Build.Level;i++){
+            if(Build.Pick(i) is not ("Colossus Slayer" or "Horde Breaker"))continue;
+            Build.RetrainPick(i,Build.Pick(i)=="Horde Breaker"?"Colossus Slayer":"Horde Breaker");
+            Invalidate();
+            return;
+        }
+    }
+    int ambushNext;
     void MarkHit(Pawn victim,ref DamageInfo hit){
+        if(PathIs(C.Ranger,3,"Gloom Stalker")){
+            if(ambushNext<=PowerTick && DimCell)hit.SetAmount(hit.Amount+(RangerLevel>=11?20:10));
+            ambushNext=PowerTick+3600;
+        }
         if(!MarkActive || markedPrey!=victim || markHitReady>PowerTick || !Ready || !LivePrey)return;
         int extra=MarkBonus;
-        if(Build.Subclass(C.Ranger)=="Hunter" && victim.health.summaryHealth.SummaryHealthPercent<1f)
+        if(Build.Selected("Horde Breaker")){
+            markHitReady=PowerTick+MarkInterval;
+            var second=PrayerEnemies(victim,3).FirstOrDefault(p=>p!=victim && p.HostileTo(Caster) &&
+                GenSight.LineOfSight(Caster.Position,p.Position,Caster.Map,true));
+            if(second!=null)PrayerHit(second,"mindLash",DamageDefOf.Blunt,RangerLevel>=11?6:3);
+        }
+        if(Build.Selected("Colossus Slayer") && victim.health.summaryHealth.SummaryHealthPercent<1f)
             extra+=RangerLevel>=11?6:3;
         hit.SetAmount(hit.Amount+extra);
         markHitReady=PowerTick+MarkInterval;

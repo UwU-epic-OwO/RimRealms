@@ -171,13 +171,25 @@ public sealed partial class OriginComp
             if(druid>=6)yield return NatureCommand("naturalRecovery","Natural Recovery",$"Recover the highest spent slot up to rank {RecoveryLimit}.","naturalRecovery",FeatureArt.Recovery);
         }
         if(Build.Rank(C.Bard)>=20)yield return NatureCommand("creation","Words of Creation","Heal each visible friendly colonist within 5 cells for up to 40 injury points.","creation",28);
-        if(BardFeature("Lore",3))yield return NatureCommand("cutting","Cutting Words","Arm for 3s. Spend 1 Bardic Inspiration to reduce a direct hostile hit by up to 12. Uses your reaction for 6s.","inspire",FeatureArt.Armor);
+        if(BardFeature("Lore",3))yield return NatureCommand("cutting","Cutting Words","Arm for 3s. Spend 1 Bardic Inspiration to reduce a direct hostile hit against you or a visible ally within 12 cells by up to 12. Uses your reaction for 6s.","inspire",FeatureArt.Armor);
         if(BardFeature("Glamour",3)){
             yield return NatureCommand("mantle","Mantle of Inspiration",$"Spend 1 Bardic Inspiration. Classed friendly colonists in sight within 5 cells gain {2*BardDie} temporary HP and move 40% faster for 6s.","inspire",FeatureArt.Haste);
             if(BardFeature("Glamour",6))yield return NatureCommand("commandFoe","Mantle of Majesty","For 20s, issue a command every 6s. Charm one visible hostile humanlike within 12 cells for 2s. Wisdom negates.","majesty",FeatureArt.Book);
         }
     }
 
+    void ProtectWithWords(ref DamageInfo hit,ref bool absorbed){
+        if(!Caster.IsFreeNonSlaveColonist || !DirectImpact(hit) || hit.Instigator is not Pawn foe || !foe.HostileTo(Caster))return;
+        float before=hit.Amount;
+        if(Active && !LostTraining)CuttingWords(ref hit,ref absorbed);
+        if(absorbed || hit.Amount<before)return;
+        foreach(var ally in Caster.Map.mapPawns.FreeColonistsSpawned){
+            if(ally==Caster || ally.GetComp<OriginComp>() is not OriginComp bard ||
+                !bard.Active || bard.LostTraining || !bard.BardFeature("Lore",3) || !InSight(ally,Caster,12))continue;
+            bard.CuttingWords(ref hit,ref absorbed);
+            if(absorbed || hit.Amount<before)return;
+        }
+    }
     void CuttingWords(ref DamageInfo hit,ref bool absorbed){
         if(!Ready || Raging || Silenced || Caster.stances?.stunner?.Stunned==true || !BardFeature("Lore",3) || reactionUntil>PowerTick || !DirectImpact(hit) ||
             hit.Instigator is not Pawn p || !MartialEnemy(p,12))return;

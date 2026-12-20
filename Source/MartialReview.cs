@@ -13,6 +13,7 @@ public sealed partial class OriginComp
     int athleteUntil,heroicUntil,survivorReady,withdrawUntil,handHealReady;
     string cunningFirst="Off",cunningSecond="Off";
     void ExposeReview(){
+        ExposeDisciplines();
         Scribe_Values.Look(ref critOn,"rrCritOn",true);
         Scribe_Values.Look(ref survivorOn,"rrSurvivorOn",true);
         Scribe_Values.Look(ref dodgeOn,"rrDodgeOn",true);
@@ -38,16 +39,19 @@ public sealed partial class OriginComp
     }
     double ReviewFactor(string stat){
         if(LostTraining)return 1;
+        if(stat=="AimingDelayFactor" && SteadyActive)return .70;
         if(stat=="MoveSpeed"){
             double move=athleteUntil>PowerTick && critOn?1.5:1;
             if(withdrawUntil>PowerTick)move*=1.5;
-            if(fleetOn && Running(C.Monk) && PathIs(C.Monk,11,"Warrior of the Open Hand") && stepReady<=PowerTick+180)
+            if(fleetOn && MonkAgile && Running(C.Monk) && PathIs(C.Monk,11,"Warrior of the Open Hand") && stepReady<=PowerTick+180)
                 move*=1.75;
-            return move;
+            return move*(SteadyActive?.5:1);
         }
-        return heroicUntil>PowerTick && critOn && stat is "MeleeHitChance" or "ShootingAccuracyPawn"?1.30:1;
+        double precision=heroicUntil>PowerTick && critOn && stat is "MeleeHitChance" or "ShootingAccuracyPawn"?1.30:1;
+        return precision*(stat=="ShootingAccuracyPawn" && SteadyActive?1.35:1);
     }
     void TickReview(){
+        TickDisciplines();
         bool Expire(ref int until){
             if(until<=0 || PowerTick<until)return false;
             until=0;
@@ -137,7 +141,7 @@ public sealed partial class OriginComp
     bool MercyHand=>PathIs(C.Monk,3,"Warrior of Mercy");
     int HandCapacity=>MercyHand?HeroCapacity(C.Monk):Math.Max(1,SaveMod(Ability.WIS));
     string HandPool=>MercyHand?"focus":"wholeness";
-    int HandAmount=>Math.Max(1,8+SaveMod(Ability.WIS));
+    int HandAmount=>Math.Max(1,(MercyHand && Build.Rank(C.Monk)>=11?16:8)+SaveMod(Ability.WIS));
     bool HandPatient(Pawn p)=>p!=null && Friendly(p) && (p==Caster || MercyHand && InSight(Caster,p,1.5f)) && WorstWound(p)!=null;
     bool UseHealingHand(Pawn p){
         if(!ValidMartialUser || CastingSpell || handHealReady>PowerTick || !MercyHand && !PathIs(C.Monk,6,"Warrior of the Open Hand") ||
@@ -148,6 +152,7 @@ public sealed partial class OriginComp
         return true;
     }
     bool AutoReview(){
+        if(AutoBurst())return true;
         if(!MercyHand && !PathIs(C.Monk,6,"Warrior of the Open Hand"))return false;
         string id=MercyHand?"mercyHand":"wholeness";
         if(handHealReady>PowerTick || !Auto(id,1,Charges(HandPool,HandCapacity)<=1))return false;
@@ -158,6 +163,7 @@ public sealed partial class OriginComp
         return target!=null && UseHealingHand(target);
     }
     IEnumerable<CombatAction> ReviewActions(){
+        foreach(var ability in Disciplines())yield return ability;
         CombatAction Passive(string id,string name,int icon,string desc,bool enabled,Action flip,int timer=0)=>new(){
             Id=id,Name=name,Description=desc,Icon=icon,CanAuto=false,Toggle=true,
             Kind=id is "uncannyDodge" or "opportunity" or "searing" or "undying"?TrayKind.Reactions:TrayKind.Martial,

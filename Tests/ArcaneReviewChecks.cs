@@ -9,7 +9,7 @@ namespace RimDND;
 public sealed partial class OriginComp
 {
     internal void ProbeArcaneReview(Action<bool,string> check){
-        var state=(build,usedCharges,pausedAutomation,lastSongContact,valorDie,inspiredUntil,reactionUntil,bendLuck);
+        var state=(build,usedCharges,pausedAutomation,lastSongContact,valorDie,inspiredUntil,reactionUntil,bendLuck,overUses,safeOver,overEnd);
         void Train(C c,string sub,int levels){
             build=new Progression{XP=355000};
             usedCharges=null;
@@ -36,7 +36,7 @@ public sealed partial class OriginComp
             ValorStrike(ref hit);
             float amount=hit.Amount;
             ValorStrike(ref hit);
-            check(BardDie==12 && amount>10 && amount<=22 && hit.Amount==amount && valorDie==0,"One Combat Inspiration die");
+            check(BardDie==12 && amount>10 && amount<=22 && hit.Amount>amount && valorDie==12,"Combat Inspiration lasts for the whole song");
             var failed=new SaveRoll{die=3,dc=12,ability=Ability.WIS};
             check(TrySaveAid(failed,true,12) && failed.die>=3 && reactionUntil==PowerTick+360,"Countercharm reroll and reaction");
             Train(C.Sorcerer,"Clockwork",6);
@@ -55,10 +55,35 @@ public sealed partial class OriginComp
             check(TrySaveAid(new SaveRoll{die=1,dc=10},true,10) && Charges("tides",1)==0,"Tides has its own return");
             Train(C.Warlock,"Archfey",10);
             check(ArcaneReviewActions().Any(a=>a.Id=="beguilingDefense"),"Archfey reaction unlock");
+            Train(C.Warlock,"Celestial",6);
+            check(HeroPool(C.Warlock)=="light" && HeroCapacity(C.Warlock)==7 &&
+                SpendCharge("light",7,2) && Charges("light",7)==5 && ChargeDelay("light")==SlotDay,
+                "Healing Light uses a rolling daily pool");
+            Train(C.Sorcerer,"Clockwork",18);
+            check(TalentActions().Any(a=>a.Id=="cavalcadeRepair") && SpendCharge("cavalcade",1) &&
+                TalentActions().Where(a=>a.Id=="cavalcade" || a.Id=="cavalcadeRepair").All(a=>a.Disabled!=null),
+                "Repair and healing share Clockwork Cavalcade");
+            Train(C.Wizard,"Evocation",14);
+            safeOver=true;
+            overEnd=0;
+            Overchannel();
+            check(overEnd>PowerTick && OverCost==8 && Charges("over",1)==0,"First Overchannel free of burns");
+            overEnd=0;
+            check(ArcaneFinishActions().Single(a=>a.Id=="over").Disabled!=null,"Daily limit blocks burning the Evoker");
+            ArcaneFinishActions().Single(a=>a.Id=="overSafe").Use();
+            check(ArcaneFinishActions().Single(a=>a.Id=="over").Disabled==null,"Opt into risky Overchannel");
+            overUses=2;
+            check(OverCost==16,"Overchannel burn escalates");
+            RestoreCharge("over");
+            check(OverCost==0,"Restored Overchannel is safe again");
+            Train(C.Wizard,"Illusion",14);
+            check(!BarrierCell(Caster.Position) && !BarrierCell(IntVec3.Invalid) &&
+                ThingDef.Named("RimRealms_IllusoryBarricade").thingClass==typeof(IllusoryBarricade),
+                "Illusory cover rejects occupied and invalid cells");
             Train(C.Bard,"Glamour",14);
             check(ArcaneReviewActions().Any(a=>a.Id=="majestic"),"Glamour reaction unlock");
         }finally{
-            (build,usedCharges,pausedAutomation,lastSongContact,valorDie,inspiredUntil,reactionUntil,bendLuck)=state;
+            (build,usedCharges,pausedAutomation,lastSongContact,valorDie,inspiredUntil,reactionUntil,bendLuck,overUses,safeOver,overEnd)=state;
             Invalidate();
         }
     }

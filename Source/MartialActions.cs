@@ -12,6 +12,7 @@ public sealed partial class OriginComp
     static readonly string[] Techniques = { "quickToss", "parry", "precision", "lunge" };
     static readonly string[] TechniqueNames = { "Quick Toss", "Parry", "Precision Attack", "Lunging Attack" };
     List<string> extraTechniques;
+    int favoriteTechnique=-1;
     int priestReady, guidedUntil, tossReady, lungeReady, preciseReady, parryUntil, preciseUntil;
     Verb preciseVolley;
     int pursueUntil, pursuitJob, approachJob, approachUntil, nextMartialCheck;
@@ -53,6 +54,7 @@ public sealed partial class OriginComp
 
     public void ExposeMartial()
     {
+        Scribe_Values.Look(ref favoriteTechnique,"rrFavoriteTechnique",-1);
         Scribe_Collections.Look(ref extraTechniques,"rimDndTechniques",LookMode.Value);
         Scribe_Values.Look(ref priestReady,"rimDndPriestReady");
         Scribe_Values.Look(ref guidedUntil,"rimDndGuidedUntil");
@@ -198,9 +200,16 @@ public sealed partial class OriginComp
             v.BurstShotCount == 1 && v.castCompleteCallback == null && v.CanHitTarget(victim) ? v : null;
     }
 
+    Verb PriestAttack(Pawn victim)
+    {
+        var v=Caster.equipment?.PrimaryEq?.PrimaryVerb;
+        if(v!=null && !v.IsMeleeAttack && MartialEnemy(victim,(int)Math.Ceiling(v.verbProps.range)) &&
+            !v.Bursting && v.Available() && v.CanHitTarget(victim))return v;
+        return LegalSwing(victim);
+    }
     bool ExtraSwing(string id,Pawn victim)
     {
-        if (Blocked(id) != null || LegalSwing(victim) is not Verb v) return false;
+        if (Blocked(id) != null || (id=="warpriest"?PriestAttack(victim):LegalSwing(victim)) is not Verb v) return false;
         var tracker = Caster.stances;
         var held = tracker.curStance as Stance_Cooldown;
         var mirror = held == null ? null : new BonusRecovery(held);
@@ -216,7 +225,7 @@ public sealed partial class OriginComp
             else if (id=="warpriest") { SpendCharge("warpriest",PriestMax); priestReady=PowerTick+360; }
             else if(id=="battleMagic")battleMagicUntil=0;
             else { SpendCharge("dice",DieMax); lungeReady=PowerTick+360; }
-            if (ArmedPrecision && !lunging)
+            if (v.IsMeleeAttack && ArmedPrecision && !lunging)
             {
                 SpendCharge("dice",DieMax);
                 preciseReady=PowerTick+360;
@@ -303,7 +312,6 @@ public sealed partial class OriginComp
     public void EnemyDefeated(Pawn victim)
     {
         FeatDefeat(victim);
-        if(Active && Patron("Fiend") && victim.HostileTo(Caster))GrantTemp(PactLevel+Math.Max(1,SaveMod(Ability.CHA)),"Dark One's Blessing",PowerTick+1800);
         if (lunging || !Knows(3) || !Auto("lunge",1,DiceLeft==1) || CastingSpell ||
             Caster.CurJob?.def!=JobDefOf.AttackMelee || Caster.CurJob.targetA.Thing!=victim ||
             Caster.jobs.jobQueue.Count!=0 || !Caster.Position.AdjacentTo8WayOrInside(victim.Position)) return;
@@ -416,7 +424,7 @@ public sealed partial class OriginComp
             Caster.CurJob.targetA.Thing is Pawn engaged && ExtraSwing(id,engaged)) return;
         bool Valid(Pawn p) => id switch
         {
-            "lunge"=>Approach(p,3,out _),"quickToss"=>ClearToss(p),_=>LegalSwing(p)!=null
+            "lunge"=>Approach(p,3,out _),"quickToss"=>ClearToss(p),"warpriest"=>PriestAttack(p)!=null,_=>LegalSwing(p)!=null
         };
         Find.Targeter.BeginTargeting(new TargetingParameters {
             canTargetPawns=true,canTargetBuildings=false,validator=t=>Valid(t.Thing as Pawn)
@@ -427,7 +435,7 @@ public sealed partial class OriginComp
             else ExtraSwing(id,victim);
         }, t=>{
             if (!Caster.Spawned || Find.CurrentMap!=Caster.Map) return;
-            GenDraw.DrawRadiusRing(Caster.Position,id=="lunge"?3f:id=="quickToss"?8f:1.45f);
+            GenDraw.DrawRadiusRing(Caster.Position,id=="lunge"?3f:id=="quickToss"?8f:id=="warpriest"?Math.Max(1.45f,Caster.equipment?.PrimaryEq?.PrimaryVerb?.verbProps.range??0):1.45f);
             if (t.Thing is Pawn victim && victim.Spawned && victim.Map==Caster.Map) {
                 GenDraw.DrawLineBetween(Caster.DrawPos,victim.DrawPos);
                 if (id=="lunge" && Approach(victim,3,out var goal)) GenDraw.DrawTargetHighlight(goal);
@@ -456,13 +464,15 @@ public sealed partial class OriginComp
             "You make an extra melee attack against a foe within reach, even during recovery.\nCooldown   ·   6 seconds",attackPolicy,FeatureArt.Surge);
         if(WarCleric)
         {
-            yield return Maneuver("warpriest","War Priest","You make an extra melee attack without interrupting your recovery.\nCooldown   ·   6 seconds",attackPolicy,FeatureArt.Attack);
+            yield return Maneuver("warpriest","War Priest","Make a bonus attack with your equipped weapon or strike in melee. Ranged weapons use their normal aiming and burst rules.\nCooldown   ·   6 seconds",attackPolicy,FeatureArt.Attack);
             yield return Maneuver("guidedStrike","Guided Strike","10s moving aura. You and free colonists in sight within 9 cells gain +4 melee and shooting ratings. Does not stack.",
                 "In combat with at least 3 / 2 / 1 colonists in sight and range, including self.",FeatureArt.Slot);
         }
         if(!BattleMaster) yield break;
-        for(int i=0;i<Techniques.Length;i++)
+        for(int order=-1;order<Techniques.Length;order++)
         {
+            int i=order<0?favoriteTechnique:order;
+            if(i<0 || i>=Techniques.Length || order>=0 && i==favoriteTechnique)continue;
             int index=i;
             string id=Techniques[i],name=TechniqueNames[i];
             if (!Knows(i))
@@ -485,6 +495,20 @@ public sealed partial class OriginComp
                     "After a melee defeat pursue an engaged enemy within 2 / 3 / 4 cells.",FeatureArt.Haste)
             };
         }
+        yield return new CombatAction{
+            Id="pinManeuver",Name="Favorite Maneuver",Icon=FeatureArt.Training,Kind=TrayKind.Martial,CanAuto=false,
+            Count=favoriteTechnique>=0 && favoriteTechnique<Techniques.Length?TechniqueNames[favoriteTechnique]:"None",
+            Description="Place a learned maneuver first among your Battle Master techniques.",
+            Use=()=>{
+                var options=new List<FloatMenuOption>();
+                for(int i=0;i<Techniques.Length;i++){
+                    int index=i;
+                    if(Knows(index))options.Add(new FloatMenuOption(TechniqueNames[index],()=>favoriteTechnique=index));
+                }
+                options.Add(new FloatMenuOption("Clear favorite",()=>favoriteTechnique=-1));
+                Find.WindowStack.Add(new FloatMenu(options));
+            }
+        };
     }
 
     bool FightingUs(Pawn p) => p.LastAttackTargetTick>0 && PowerTick-p.LastAttackTargetTick<=600 &&
@@ -526,8 +550,9 @@ public sealed partial class OriginComp
             CastingSpell || !ValidMartialUser || BusyForStrike || Caster.jobs.jobQueue.Count>0) return;
         nextMartialCheck=PowerTick+15;
         Pawn foe=Caster.CurJob?.targetA.Thing as Pawn;
-        if (!MartialEnemy(foe,24)) foe=Caster.LastAttackedTarget.Thing as Pawn;
-        if (!MartialEnemy(foe,24) || !(FightingUs(foe) || Caster.LastAttackTargetTick>0 &&
+        int reach=WarCleric?Math.Max(24,(int)Math.Ceiling(Caster.equipment?.PrimaryEq?.PrimaryVerb?.verbProps.range??0)):24;
+        if (!MartialEnemy(foe,reach)) foe=Caster.LastAttackedTarget.Thing as Pawn;
+        if (!MartialEnemy(foe,reach) || !(FightingUs(foe) || Caster.LastAttackTargetTick>0 &&
             PowerTick-Caster.LastAttackTargetTick<600 && Caster.LastAttackedTarget.Thing==foe)) return;
         if (WarCleric && Auto("guidedStrike",1,Balance("guidedStrike")==1) && Blocked("guidedStrike")==null)
         {

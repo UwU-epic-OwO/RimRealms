@@ -75,4 +75,37 @@ Assert-Choice ($s.RetrainFeat(8,'Skill Expert')) 'Retrain style feat'
 Complete-Selection $s
 Assert-Choice ($s.AvailableStyles.Length -eq 6) 'Old style remained active'
 Check-Selection $s 'Skill Expert retraining'
+function New-ChoiceBuild($path,$branch,$rank,$first){
+    $hero=[RimDND.Progression]::new()
+    $hero.XP=355000
+    for($i=1;$i -le $rank;$i++){
+        $training=if($hero.NeedsTraining($path)){$hero.AvailableTrainings($path)[0]}else{''}
+        $sub=if($i -eq 3){$branch}else{''}
+        $pick=$hero.NextDecision($path,$sub,$training)
+        $choice=if($i -eq 1 -and $first){$first}elseif($pick){$pick.Options[0]}else{''}
+        Assert-Choice ($hero.Take($path,$training,'',$sub,$choice)) "$path $i"
+        Complete-Selection $hero
+    }
+    Check-Selection $hero "$path $branch"
+    return $hero
+}
+foreach($path in 'Sorcerer','Druid'){
+    $branch=if($path -eq 'Sorcerer'){'Draconic'}else{'Moon'}
+    $hero=New-ChoiceBuild $path $branch 20 ''
+    $legacy=$hero.Pack().Replace('Quickened + Heightened','').Replace('Fire ancestry','').Replace('Flame Strike','')
+    Assert-Choice ([RimDND.Progression]::Unpack($legacy).Pack() -ceq $hero.Pack()) "Missing pre-choice $path migration"
+}
+$lore=New-ChoiceBuild Bard Lore 10 ''
+Assert-Choice ($lore.Grant('Lore proficiency') -and @($lore.KnownSkills).Count -ge 2) 'Lore bonus proficiency'
+$blade=New-ChoiceBuild Warlock Fiend 11 'Pact of the Blade'
+$tome=New-ChoiceBuild Warlock Fiend 11 'Pact of the Tome'
+Assert-Choice ($blade.NextDecision('Warlock').Options.Contains('Lifedrinker')) 'Blade access'
+Assert-Choice (!$tome.NextDecision('Warlock').Options.Contains('Lifedrinker')) 'Tome must not access Blade'
+$legacy=($tome.Pack() -split '\|')
+$choices=$legacy[6].Split(',')
+$choices[8]='Ancient Secrets'
+$choices[0]='Pact of the Chain'
+$legacy[6]=$choices -join ','
+$migrated=[RimDND.Progression]::Unpack(($legacy -join '|'))
+Assert-Choice ($migrated.Level -eq 11 -and $migrated.Pick(9) -ne 'Ancient Secrets') 'Legacy invocation migration'
 "PASS · $($all.Count) choices, $([RimDND.ClassCatalog]::Origins.Count) origins, five concurrent fighting styles, retraining and version 5 round trips."

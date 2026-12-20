@@ -66,7 +66,7 @@ public sealed partial class OriginComp
             return true;
         }
         if(Auto("innate",danger,Charges("innate",2)<=1) && Talent("innate") ||
-            Auto("over",danger,true) && Talent("over"))return true;
+            Charges("over",1)>0 && Auto("over",danger,true) && Talent("over"))return true;
         if(Auto("contactPatron",danger,true) && PactLevel>=9 && patronInsightEnd<=PowerTick && SpellReady && Charges("contactPatron",1)>0){
             PatronActions().First().Use();
             return true;

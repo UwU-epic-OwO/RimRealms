@@ -74,6 +74,11 @@ public sealed partial class OriginComp
             foreach (var path in HeroClasses)
             {
                 bool unlocked = build.Rank(path) >= HeroUnlock(path) && HeroAvailable(path,build.Subclass(path));
+                if(path==PathClass.Paladin){
+                    if(labels.Contains("Lay on Hands · 5 points")!=unlocked || labels.Contains("Lay on Hands · 1 point")!=unlocked)
+                        throw new InvalidOperationException($"{context}: incorrect Lay on Hands commands");
+                    continue;
+                }
                 if (labels.Contains(HeroName(path)) != unlocked)
                     throw new InvalidOperationException($"{context}: incorrect availability of {HeroName(path)}");
             }

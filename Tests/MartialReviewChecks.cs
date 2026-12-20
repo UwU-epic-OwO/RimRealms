@@ -10,7 +10,7 @@ public sealed partial class OriginComp
 {
     internal void ProbeMartialReview(Action<bool,string> check){
         var state=(build,heroUntil,usedCharges,pausedAutomation,reactionUntil,athleteUntil,heroicUntil,withdrawUntil,
-            cunningFirst,cunningSecond,handHealReady,stepReady,critOn);
+            cunningFirst,cunningSecond,handHealReady,stepReady,critOn,steadyStance,palmArmed,palmEnds,palmReady,palmVictim);
         Pawn foe=null;
         void Train(C c,int rank,string sub){
             build=new Progression{XP=355000};
@@ -25,6 +25,23 @@ public sealed partial class OriginComp
             var cell=GenAdj.CellsAdjacent8Way(Caster).First(c=>c.Standable(Caster.Map) && c.GetFirstPawn(Caster.Map)==null && !c.Fogged(Caster.Map));
             foe=PawnGenerator.GeneratePawn(PawnKindDefOf.Pirate,Faction.OfPirates,Caster.Map.Tile);
             GenSpawn.Spawn(foe,cell,Caster.Map);
+            Train(C.Fighter,3,"Eldritch Knight");
+            check(Disciplines().Any(a=>a.Id=="warBond") && !ReturnBond(),"War Bond requires a dropped weapon");
+            Train(C.Rogue,3,"Thief");
+            check(FastHandsActive && RogueHooks.TimedHandling("Wear") && !RogueHooks.TimedHandling("Goto"),"Fast Hands filters timed item jobs");
+            steadyStance=false;
+            Disciplines().Single(a=>a.Id=="steadyAim").Use();
+            check(steadyStance && ReviewFactor("AimingDelayFactor")== (Caster.Drafted?.7:1),"Steady Aim requires drafting");
+            steadyStance=false;
+            Train(C.Monk,6,"Warrior of Shadow");
+            check(!ShadowCell(Caster.Position) && Disciplines().Any(a=>a.Id=="shadowStep"),"Shadow Step rejects the caster cell");
+            Train(C.Monk,6,"Warrior of the Elements");
+            check(Disciplines().Any(a=>a.Id=="elementBurst") && !BurstAt(Caster),"Elemental Burst rejects friendly targets");
+            Train(C.Monk,17,"Warrior of the Open Hand");
+            palmArmed=PowerTick+360;
+            DisciplineHit(foe);
+            check(palmVictim==foe && palmEnds==PowerTick+180 && Charges("focus",HeroCapacity(C.Monk))==HeroCapacity(C.Monk)-4,"Quivering Palm marks for three seconds and spends four Focus");
+            palmVictim=null;palmEnds=palmReady=0;usedCharges=null;
             Train(C.Fighter,3,"Champion");
             check(CritChance==10,"Champion critical threshold");
             Train(C.Fighter,18,"Champion");
@@ -48,6 +65,8 @@ public sealed partial class OriginComp
             check(extra==4 && ReviewFactor("MoveSpeed")==1.5 && ReviewActions().Any(a=>a.Id=="deathStrike"),"Two Cunning Strike costs and Withdraw");
             withdrawUntil=0;
             Train(C.Monk,20,"Warrior of Mercy");
+            check(Disciplines().Any(a=>a.Id=="ultimateMercy") && Disciplines().Any(a=>a.Id=="mercyHarm") &&
+                !UseUltimateMercy(null) && Charges("ultimateMercy",1)==1,"Mercy capstone validates patients before spending");
             int last=lastRageContact,combat=recentCombat;
             try{
                 usedCharges=null;
@@ -66,7 +85,7 @@ public sealed partial class OriginComp
             check(build.Take(C.Monk,"","") && UnarmoredFactor()==Math.Min(monk,barb),"Multiclass uses only the better Unarmored Defense");
             Train(C.Monk,11,"Warrior of the Open Hand");
             heroUntil=new(){[C.Monk]=PowerTick+600};
-            check(ReviewFactor("MoveSpeed")==1.75,"Fleet Step while flurrying");
+            check(ReviewFactor("MoveSpeed")== (TorsoArmor?1:1.75),"Fleet Step respects torso armor while flurrying");
             stepReady=PowerTick+360;
             check(ReviewFactor("MoveSpeed")==1,"Fleet Step does not stack with Step of the Wind");
             foreach(string path in new[]{"Warrior of the Open Hand","Warrior of Mercy"}){
@@ -83,7 +102,7 @@ public sealed partial class OriginComp
         }finally{
             if(foe?.Spawned==true)foe.Destroy();
             (build,heroUntil,usedCharges,pausedAutomation,reactionUntil,athleteUntil,heroicUntil,withdrawUntil,
-                cunningFirst,cunningSecond,handHealReady,stepReady,critOn)=state;
+                cunningFirst,cunningSecond,handHealReady,stepReady,critOn,steadyStance,palmArmed,palmEnds,palmReady,palmVictim)=state;
             Invalidate();
         }
     }

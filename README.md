@@ -59,7 +59,7 @@ All spellcasting classes have a **Spellbook** in Attributes and at the top of Sp
 
 Each use of a short-rest resource returns after **six colony hours**. Long-rest resources take **24 hours**. Each use has its own timer and waits for the same recovery conditions as spell slots. Older saves use the first recorded spend time for charges in the old shared pool. New charges track time individually. Brief combat cooldowns run separately.
 
-Warlocks have separate Pact slots and Mystic Arcana. Sorcerers can spend points on Font of Magic and Metamagic. Open **Martial** for class powers, **Spells** for prepared magic and **Reactions** for triggered defenses. See the [class guide](CLASS_GUIDE.md) for the full catalog and the [class and feat audit](Design/ClassAudit.md) for the remaining gaps. See the [design questions](Design/Decisions.md) or open [the questionnaire](Design/Questionnaire.html) locally.
+Warlocks have separate Pact slots and Mystic Arcana. Sorcerers can spend points on Font of Magic and Metamagic. Open **Martial** for class powers, **Spells** for prepared magic and **Reactions** for triggered defenses. See the [class guide](CLASS_GUIDE.md) for the full catalog and the [class implementation notes](Design/ClassCompletion.md) for current limitations and release checks. See the [design questions](Design/Decisions.md) or open [the questionnaire](Design/Questionnaire.html) locally.
 
 Ordinary shared slots return **24 colony hours after casting**. Pact slots take six hours. For [long-term summons](#long-term-summons), the timer starts when the creature leaves. A slot spent at 9 AM comes back the next morning at 9 AM, even if another slot was spent at noon. A due slot waits for the caster to be awake, not downed, at least 50% conscious and in RimWorld’s Rested category. Pawns without a Rest need skip the fatigue check. Eligibility is checked about every six game minutes, including in caravans. Hover over the slot counts in the spellbook or tray for individual timers. Arcane Recovery restores the most recently spent slot of the highest eligible rank and has its own 24-hour timer. Old saves retain their existing refill deadline for previously spent slots.
 
@@ -302,6 +302,8 @@ Radiant Strikes adds an 8-damage radiant hit after a damaging melee weapon attac
 For Trance of Order, an automatic caster checks the required roll **before** rolling. Trance raises rolls below 10 to 10. Cautious triggers if a natural roll of 8–10 is needed, Balanced covers 5–10 and Eager covers 2–10. An already certain success or a required roll of 11 or higher leaves the charge intact. Reserving the last use keeps this single-use ability manual.
 
 ### Metamagic
+
+Choose two techniques at Sorcerer 2. At level 7 you can combine both on a suitable spell. At level 10 you learn the remaining technique. Changing your selection outside combat preserves standing orders, but only known techniques can trigger.
 
 [Right-click a spell in the Spells tray](Screenshots/Metamagic.png) from Sorcerer level 2. Pick **Next cast** for a manual order or **Always** for both manual and automatic casts of that spell. You can cast from the panel. To change automatic targeting, use its **Auto** button. Unavailable effects are skipped. Canceling a cast keeps the points and the one-shot request.
 
