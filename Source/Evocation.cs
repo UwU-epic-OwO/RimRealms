@@ -1,0 +1,106 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace RimDND;
+
+public sealed partial class OriginComp
+{
+    static bool Blast(string id)=>id is "thunderwave" or "shatter" or "fireball" or "lightningBolt" or "iceStorm";
+    static int BlastDamage(string id,int rank)=>id switch{
+        "thunderwave"=>12+rank*4,
+        "shatter"=>14+rank*4,
+        "fireball"=>22+rank*4,
+        "lightningBolt"=>26+rank*4,
+        "iceStorm"=>16+rank*4,
+        _=>0
+    };
+    void ChooseBlast(string id){
+        var options=new List<FloatMenuOption>();
+        for(int n=Pages[DivineIndex(id)].rank;n<=9;n++){
+            int rank=n;
+            bool pact=PactAvailable(id,rank);
+            if(Capacity(rank)==0 && !pact)continue;
+            string problem=CastProblem(id,rank);
+            string label=$"Rank {rank}   ·   {BlastDamage(id,pact?PactTier:rank)} damage   ·   "+(problem??CastCost(id,rank));
+            options.Add(new FloatMenuOption(label,problem==null?()=>AimGround(id,rank):null));
+        }
+        Find.WindowStack.Add(new FloatMenu(options));
+    }
+    // Both targeting and impact use this footprint. Take the snapshot before damaging walls.
+    List<IntVec3> BlastCells(string id,IntVec3 aim){
+        var map=Caster.Map;
+        var start=Caster.Position;
+        if(id=="lightningBolt")
+            return GenSight.PointsOnLineOfSight(start,aim).Append(aim).Where(c=>c!=start).Distinct().ToList();
+        bool wave=id=="thunderwave";
+        var center=wave?start:aim;
+        var cells=new List<IntVec3>();
+        foreach(var c in GenRadial.RadialCellsAround(center,FieldRadius(id),!wave)){
+            if(!c.InBounds(map))continue;
+            if(wave){
+                var a=aim-start;
+                var b=c-start;
+                if(a.x*b.x+a.z*b.z<Math.Abs(a.x*b.z-a.z*b.x))continue;
+            }
+            if(FieldReaches(center,c,map) || id=="shatter" && c.GetEdifice(map)!=null &&
+                GenSight.LineOfSight(center,c,map,true))cells.Add(c);
+        }
+        return cells;
+    }
+    void PreviewBlast(string id,IntVec3 aim){
+        var cells=BlastCells(id,aim);
+        bool risk=cells.Any(c=>c.GetThingList(Caster.Map).Any(t=>
+            t is Pawn p && !p.HostileTo(Caster) && !Sculpted(p) ||
+            id=="shatter" && t is Building b && b==c.GetEdifice(Caster.Map) && b.Faction==Caster.Faction));
+        GenDraw.DrawFieldEdges(cells,risk?Color.red:Color.yellow);
+    }
+    bool Sculpted(Pawn p)=>SculptsFire && Caster.Faction!=null && p.Faction==Caster.Faction;
+    void BlastVisual(string id,IntVec3 aim,List<IntVec3> cells,Map map){
+        var center=id=="thunderwave"?Caster.Position:aim;
+        CombatFeedback.Play(id=="fireball"?BattleCue.Kindle:id=="iceStorm"?BattleCue.Break:BattleCue.Impact,center.ToVector3Shifted(),map);
+        Color tint=id switch{
+            "fireball"=>new(1,.32f,.04f,.94f),"iceStorm"=>new(.5f,.9f,1,.9f),
+            "lightningBolt"=>new(.64f,.7f,1,1),_=>new(.95f,.8f,1,.82f)};
+        foreach(var c in cells){
+            if(c.Fogged(map))continue;
+            var pos=c.ToVector3Shifted();
+            var dir=pos-center.ToVector3Shifted();
+            var f=FleckMaker.GetDataStatic(pos,map,FleckDefOf.LightningGlow,1f);
+            f.instanceColor=tint;
+            f.rotation=id=="lightningBolt"?(aim-Caster.Position).AngleFlat:dir.AngleFlat();
+            f.exactScale=id switch{
+                "fireball"=>new Vector3(1.4f,1,1.9f),"iceStorm"=>new Vector3(.26f,1,.85f),
+                "lightningBolt"=>new Vector3(.38f,1,1.7f),_=>new Vector3(1.1f,1,.23f)};
+            map.flecks.CreateFleck(f);
+        }
+    }
+    void ReleaseBlast(string id,int rank,IntVec3 aim){
+        var map=Caster.Map;
+        var cells=BlastCells(id,aim);
+        BlastVisual(id,aim,cells,map);
+        int power=BlastDamage(id,rank),dc=SpellDC(id);
+        var victims=cells.SelectMany(c=>c.GetThingList(map)).OfType<Pawn>()
+            .Where(p=>!p.Dead && !Sculpted(p)).Distinct().OrderBy(p=>p==Caster).ToArray();
+        var structures=id=="shatter"?cells.Select(c=>c.GetEdifice(map)).Where(b=>b!=null && b.def.useHitPoints).Distinct().ToArray():null;
+        foreach(var p in victims){
+            if(!p.Spawned || p.Map!=map || p.Dead)continue;
+            bool saved=SpellSaved(id,p,false,dc);
+            int damage=saved?power/2:power;
+            var wound=id switch{
+                "fireball" or "lightningBolt"=>DamageDefOf.Burn,
+                "iceStorm"=>DefDatabase<DamageDef>.GetNamed("Frostbite"),_=>DamageDefOf.Blunt};
+            SpellHit(p,id,new DamageInfo(wound,damage,.45f,-1,Caster));
+            if(saved || !p.Spawned || p.Dead || p.Downed || p.Map!=map)continue;
+            if(id=="iceStorm")p.stances?.stagger.StaggerFor(180,.5f);
+            if(id=="thunderwave" && p.GetComp<OriginComp>() is OriginComp target)ApplyBlow(target,"Push");
+        }
+        if(structures!=null)foreach(var b in structures)
+            if(b.Spawned)b.TakeDamage(new DamageInfo(DamageDefOf.Blunt,2*power,.45f,-1,Caster));
+        if(id=="fireball")foreach(var c in cells)
+            if((c==aim || Rand.Chance(.08f)) && !c.ContainsStaticFire(map))FireUtility.TryStartFireIn(c,map,.45f,Caster);
+    }
+}

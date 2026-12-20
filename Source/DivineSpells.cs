@@ -64,7 +64,7 @@ public sealed partial class OriginComp
     string DivineProblem(string id,int rank,bool releasing,bool automatic)
     {
         int i=DivineIndex(id);
-        if(!AvailablePage(i) || (Pages[i].rank!=rank && !(id=="daggers" && rank>2 && rank<=9) && !(rank==0 && OptionalRitual(id))) || !Prepared(id))return "Prepare this spell first";
+        if(!AvailablePage(i) || (Pages[i].rank!=rank && !((id=="daggers" || Blast(id)) && rank>Pages[i].rank && rank<=9) && !(rank==0 && OptionalRitual(id))) || !Prepared(id))return "Prepare this spell first";
         if(!releasing && CastingSpell)return "Already casting";
         if(!releasing && Caster.stances.FullBodyBusy && !(automatic && WeaponRecovery))return "Busy with another action";
         if(divineReady!=null && divineReady.TryGetValue(id,out int end) && end>PowerTick)return "Ready in "+Remaining(end);
@@ -75,7 +75,7 @@ public sealed partial class OriginComp
         if(id=="unseen" && HasServant)return "Already serving this caster";
         if(MaterialProblem(id) is string shortfall)return shortfall;
         if(rank>0 && !Ritual(id,rank) && GiftCast(id,rank,false)==null && !PactAvailable(id,rank) && Capacity(rank)<=SharedUnavailable(rank))return $"Requires a rank {rank} slot";
-        return (id is "pwk" or "pws" or "hold" or "steel" or "daggers" or "tentacles" or "cloudkill" or "sacred" or "guiding" or "inflict" or "strike" or "sun" or "flare" or "blade" or "weapon" or "spirits" || GraveSpell(id) && id!="falseLife") && Caster.WorkTagIsDisabled(WorkTags.Violent)?"Incapable of violence":null;
+        return (Blast(id) || id is "pwk" or "pws" or "hold" or "steel" or "daggers" or "tentacles" or "cloudkill" or "sacred" or "guiding" or "inflict" or "strike" or "sun" or "flare" or "blade" or "weapon" or "spirits" || GraveSpell(id) && id!="falseLife") && Caster.WorkTagIsDisabled(WorkTags.Violent)?"Incapable of violence":null;
     }
     bool Friendly(Pawn p)=>p!=null && p.Spawned && !p.Dead && p.Map==Caster.Map && p.Faction==Caster.Faction &&
         !p.HostileTo(Caster) && p.RaceProps.IsFlesh && RimDndMod.Included(p) && !p.Position.Fogged(p.Map);
@@ -128,7 +128,7 @@ public sealed partial class OriginComp
                 Description=SpellSummary(i),Disabled=CastProblem(id,rank)??(self && !DivineTarget(id,Caster,false)?"Already active":null),
                 CanAuto=AutomaticPrayer(id),CanReserve=rank>0 && AutomaticPrayer(id),
                 Policy=AutoDefense(id)?DefensePolicy(id):AutoOffense(id)?OffensePolicy(id):"Downed or critical / also bleeding or below 70% / any eligible injury. Drafted allies and civilians are eligible.",
-                ChooseRank=id=="daggers" && Capacity(3)>0?ChooseDaggers:null,
+                ChooseRank=id=="daggers" && Capacity(3)>0?ChooseDaggers:Blast(id) && (Capacity(rank+1)>0 || PactTier>rank)?()=>ChooseBlast(id):null,
                 RitualCast=OptionalRitual(id)?()=>{
                     var problem=CastProblem(id,0);
                     if(problem==null)AimPrayer(id,0);

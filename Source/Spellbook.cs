@@ -87,7 +87,12 @@ public sealed partial class OriginComp
         ("construct","Summon Construct",4,166,"Conjuration","You bind a spirit to a brass guardian. Its armored hands turn as readily to the forge as to battle (Crafting 14, Melee 12)."),
         ("celestial","Summon Celestial",5,167,"Conjuration","A radiant healer answers your call. It tends your wounded (Medical 16) and can wield a ranged weapon in their defense (Shooting 14)."),
         ("fiend","Summon Fiend",6,168,"Conjuration","An infernal champion steps through a veil of embers. It fights with brutal strength (Melee 18) and carves sculptures in times of peace (Artistic 14)."),
-        ("aberration","Summon Aberration",4,169,"Conjuration","You draw a strange intelligence into a mortal vessel. It unravels mysteries at a research bench (Intellectual 16) and has a keen eye for distant targets (Shooting 12).")
+        ("aberration","Summon Aberration",4,169,"Conjuration","You draw a strange intelligence into a mortal vessel. It unravels mysteries at a research bench (Intellectual 16) and has a keen eye for distant targets (Shooting 12)."),
+        ("thunderwave","Thunderwave",1,170,"Evocation","A wave of thunder sweeps out from you in a 4-cell cone. Each creature in its path takes 16 thunder damage and is pushed up to 2 cells away."),
+        ("shatter","Shatter",2,171,"Evocation","A piercing note erupts at a point you choose. Creatures in the area take 22 thunder damage. Structures take 44 blunt damage, even if they occupy several cells."),
+        ("fireball","Fireball",3,172,"Evocation","A spark blossoms into a roaring ball of flame. Each creature in the area takes 34 fire damage. The ground can catch fire, and the flames can spread."),
+        ("lightningBolt","Lightning Bolt",3,173,"Evocation","A stroke of lightning leaps from your hand to the chosen point. Each creature along the line takes 38 lightning damage."),
+        ("iceStorm","Ice Storm",4,174,"Evocation","A sudden hailstorm pelts the area with shards of ice. Each creature there takes 32 cold damage and staggers for 3 seconds.")
     };
     internal int DivineRank=>Math.Min(9,((build?.Rank(PathClass.Cleric)??0)+1)/2);
     internal bool HasBook=>Active && build!=null && Array.Exists(SpellSources,mask=>mask!=0);

@@ -559,13 +559,13 @@ public sealed partial class GameProbe : GameComponent
                     planner.Select(PathClass.Wizard);
                     Check(planner.Confirm(),"secondary training");
                     Check(new ClassWindow(c).Selected==PathClass.Wizard,"continue to rank 4");
-                    Check(c.NewPages==9 && !c.Prepared("ray") && !c.Prepared("ray3"),"Ray awaits learning");
+                    Check(c.NewPages==10 && !c.Prepared("ray") && !c.Prepared("ray3"),"Ray awaits learning");
                     subject.drafter.Drafted=true;
-                    Check(!c.ChangePage(3) && !c.ChangePage(2) && c.Prepared("shield") && c.NewPages==9,"Drafted spellbook is read only");
+                    Check(!c.ChangePage(3) && !c.ChangePage(2) && c.Prepared("shield") && c.NewPages==10,"Drafted spellbook is read only");
                     subject.drafter.Drafted=false;
                     Check(c.ChangePage(3) && c.Learned(3) && c.Prepared("ray3"),"Learn all ray ranks");
                     Check(c.ChangePage(3) && !c.Actions().Any(a=>a.Id=="ray") && c.ChangePage(3),"Unprepare and restore Ray");
-                    foreach(var id in new[]{"mirror","repose","enfeeble","hold","misty","web","daggers","alterSelf"})Check(c.ChangePage(Array.FindIndex(OriginComp.Pages,x=>x.id==id)),"Learn "+id);
+                    foreach(var id in new[]{"mirror","repose","enfeeble","hold","misty","web","daggers","alterSelf","shatter"})Check(c.ChangePage(Array.FindIndex(OriginComp.Pages,x=>x.id==id)),"Learn "+id);
                     c.themeOverride=1;
                     c.ProbeSpells(Check);
                     c.ProbeTray(Check);

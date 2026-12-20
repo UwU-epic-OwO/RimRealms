@@ -90,6 +90,39 @@ public sealed partial class OriginComp
             if(enemy.Spawned)enemy.Destroy();
             if(enemy.Corpse?.Spawned==true)enemy.Corpse.Destroy();
         }
+        foreach(var id in new[]{"thunderwave","shatter","lightningBolt","iceStorm","fireball"}){
+            int index=DivineIndex(id);
+            int rank=Pages[index].rank+(id=="shatter"?1:0);
+            check((Prepared(id) || ChangePage(index)) && !AutomaticPrayer(id) && DivineArt.Icon(Pages[index].icon-100)!=null,"Manual blast "+id);
+            spells.returns[rank]?.Clear();
+            var aim=id=="thunderwave"?GenRadial.RadialCellsAround(from,3,false).First(c=>GroundTarget(id,c) &&
+                BlastCells(id,c).All(q=>q.GetFirstPawn(map)==null)):far;
+            var cells=BlastCells(id,aim);
+            check(cells.Contains(aim) && !cells.Contains(from) && cells.Distinct().Count()==cells.Count,"Blast footprint "+id);
+            Thing wall=null;
+            if(id=="shatter"){
+                var slot=GenAdj.CardinalDirections.Select(d=>far+d).First(c=>c.Standable(map) && !c.GetThingList(map).Any());
+                wall=ThingMaker.MakeThing(ThingDef.Named("Wall"),ThingDefOf.Steel);
+                GenSpawn.Spawn(wall,slot,map);
+                check(BlastCells(id,aim).Contains(slot),"Shatter reaches an adjacent wall");
+            }
+            check(Sculpted(Caster),"Evocation spares the caster "+id);
+            var dummy=PawnGenerator.GeneratePawn(DefDatabase<PawnKindDef>.GetNamed("Muffalo"),null,map.Tile);
+            GenSpawn.Spawn(dummy,aim,map);
+            try{
+                int slots=SlotsLeft(rank);
+                check(BeginGround(id,rank,aim),"Aim "+id);
+                spells.destination=IntVec3.Invalid;
+                check(!ReleaseSpell() && SlotsLeft(rank)==slots,"No charge on invalid "+id);
+                check(BeginGround(id,rank,aim) && ReleaseSpell() && SlotsLeft(rank)==slots-1,"Release "+id);
+                if(wall!=null)check(wall.HitPoints<wall.MaxHitPoints,"Shatter damages steel walls");
+                check(dummy.Dead || dummy.health.hediffSet.hediffs.Any(h=>h is Hediff_Injury),"Damage "+id);
+            }finally{
+                if(wall?.Spawned==true)wall.Destroy();
+                if(dummy.Spawned)dummy.Destroy();
+                if(dummy.Corpse?.Spawned==true)dummy.Corpse.Destroy();
+            }
+        }
         for(int i=0;i<Pages.Length;i++){
             check(!string.IsNullOrEmpty(SpellProse(i)) && SpellFacts(i).Count()>=4 && SpellNotes(i).All(n=>!string.IsNullOrEmpty(n.value)),"Handbook "+Pages[i].name);
         }

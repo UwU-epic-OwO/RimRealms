@@ -71,7 +71,10 @@ internal sealed class TypedResistance : IDisposable
             return D.Spell | (tag.spell switch {
                 "pactPsychic"=>D.Psychic,
                 "steel" or "weapon"=>D.Force,
-                "bolt" or "ray"=>D.Fire,
+                "bolt" or "ray" or "fireball"=>D.Fire,
+                "lightningBolt"=>D.Lightning,
+                "shatter" or "thunderwave"=>D.Thunder,
+                "iceStorm"=>D.Cold,
                 "sacred" or "spirits" or "sun" or "guiding" or "smite" or "radiantStrike" or "flare"=>D.Radiant,
                 "strike"=>D.Fire|D.Radiant,
                 _=>Family(hit.Def)

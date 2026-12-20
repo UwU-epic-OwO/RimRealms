@@ -60,9 +60,9 @@ public sealed partial class OriginComp
     internal static int Interval(int con,int wis)=>Math.Max(180,360-15*(Math.Max(0,con)+Math.Max(0,wis)));
     internal int RetryTicks=>Interval(SaveMod(CON),SaveMod(WIS));
     static Ability? SaveAbility(string id)=>id switch{
-        "pws" or "enfeeble" or "blight" or "inflict" or "sun" or "cloudkill"=>CON,
+        "pws" or "enfeeble" or "blight" or "inflict" or "sun" or "cloudkill" or "thunderwave" or "shatter"=>CON,
         "poly" or "truePoly" or "hold" or "spirits"=>WIS,
-        "grease" or "web" or "tentacles" or "sacred" or "strike" or "flare" or "blade"=>DEX,
+        "grease" or "web" or "tentacles" or "sacred" or "strike" or "flare" or "blade" or "fireball" or "iceStorm" or "lightningBolt"=>DEX,
         _=>null
     };
     int SpellDC(string id){
@@ -75,6 +75,8 @@ public sealed partial class OriginComp
         "hold" or "enfeeble" or "web" or "grease"=>"Negates the effect",
         "tentacles"=>"Half damage and no slowing",
         "sun"=>"Half damage and no stun",
+        "iceStorm"=>"Half damage and no stagger",
+        "thunderwave"=>"Half damage and no push",
         "sacred"=>"No damage",
         "cloudkill"=>"Half toxic buildup",
         _=>"Half damage"

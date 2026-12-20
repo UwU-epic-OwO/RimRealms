@@ -40,12 +40,13 @@ public sealed partial class OriginComp
         Scribe_Deep.Look(ref greaseField,"rrGrease");
         Scribe_Deep.Look(ref focusField,"rrConcentration");
     }
-    static bool GroundSpell(string id)=>id is "circle" or "teleport" or "gate" or "fog" or "steel" or "grease" or "web" or "daggers" or "misty" or "door" or "tentacles" or "cloudkill";
+    static bool GroundSpell(string id)=>Blast(id) || id is "circle" or "teleport" or "gate" or "fog" or "steel" or "grease" or "web" or "daggers" or "misty" or "door" or "tentacles" or "cloudkill";
     static bool Blink(string id)=>id is "teleport" or "steel" or "misty" or "door";
     static float FieldRadius(string id)=>id switch{
+        "thunderwave" or "fireball"=>4f,"iceStorm"=>5f,"shatter"=>2.5f,
         "fog"=>3.5f,"grease"=>2.5f,"web" or "tentacles"=>3.5f,"daggers"=>1.5f,"cloudkill"=>4.5f,_=>0
     };
-    static int GroundRange(string id)=>id switch{"circle"=>6,"gate" or "door"=>36,"misty" or "steel"=>12,_=>24};
+    static int GroundRange(string id)=>id switch{"thunderwave"=>4,"circle"=>6,"gate" or "door"=>36,"misty" or "steel"=>12,_=>24};
     static int DaggerDamage(int rank)=>14+7*(rank-2);
     void ChooseDaggers(){
         var options=new System.Collections.Generic.List<FloatMenuOption>();
@@ -81,7 +82,7 @@ public sealed partial class OriginComp
     bool GroundTarget(string id,IntVec3 cell){
         if(!Caster.Spawned)return false;
         var map=Caster.Map;
-        return cell.InBounds(map) && (id!="steel" || SteelTargets(cell).Any()) && !cell.Fogged(map) &&
+        return cell.InBounds(map) && (cell!=Caster.Position || id is not ("thunderwave" or "lightningBolt")) && (id!="steel" || SteelTargets(cell).Any()) && !cell.Fogged(map) &&
             (id=="teleport" || Caster.Position.InHorDistOf(cell,GroundRange(id))) &&
             (id!="gate" || !Caster.Position.InHorDistOf(cell,3f)) &&
             (id is "door" or "teleport" || cell==Caster.Position || GenSight.LineOfSight(Caster.Position,cell,map,true)) &&
@@ -136,7 +137,8 @@ public sealed partial class OriginComp
         },t=>BeginGround(id,rank,t.Cell,passenger,party),t=>{
             if(!Caster.Spawned || Find.CurrentMap!=Caster.Map)return;
             if(id!="teleport")GenDraw.DrawRadiusRing(Caster.Position,GroundRange(id));
-            if(FieldRadius(id)>0 && t.IsValid && GroundTarget(id,t.Cell))
+            if(Blast(id) && t.IsValid && GroundTarget(id,t.Cell))PreviewBlast(id,t.Cell);
+            else if(FieldRadius(id)>0 && t.IsValid && GroundTarget(id,t.Cell))
                 GenDraw.DrawRadiusRing(t.Cell,FieldRadius(id),Color.yellow,c=>FieldReaches(t.Cell,c,Caster.Map));
         });
     }
@@ -173,6 +175,7 @@ public sealed partial class OriginComp
         if(!valid)return false;
         rank=PayCast(id,rank);
         (divineReady??=new())[id]=PowerTick+360;
+        if(Blast(id)){ReleaseBlast(id,rank,cell);return true;}
         if(id=="fog"){
             foreach(var c in GenRadial.RadialCellsAround(cell,FieldRadius(id),true))
                 if(FieldReaches(cell,c,Caster.Map))GasUtility.AddGas(c,Caster.Map,GasType.BlindSmoke,230);

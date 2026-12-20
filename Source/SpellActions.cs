@@ -128,7 +128,7 @@ public sealed partial class OriginComp
 
     static int BaseWarmup(string id) => id switch {
         "pwk" or "pws" or "pwh"=>30, "truePoly" or "shapechange"=>120, "circle"=>360, "hand"=>30, "earth" or "gate" or "teleport"=>120, "misty"=>15, "door" or "tentacles" or "cloudkill"=>90, "animate"=>180, "chill"=>30, "blight"=>90, "revivify"=>90, "raise"=>240, "resurrect"=>360, "trueReturn"=>480,
-        "lifePrayer" or "food"=>180, "sun" or "strike"=>120,
+        "lifePrayer" or "food"=>180, "sun" or "strike"=>120, "fireball" or "iceStorm" or "lightningBolt"=>90, "thunderwave"=>30,
         "word" or "massWord"=>15, "cure" or "regenerate"=>90,
         "bolt" or "spare" or "sacred"=>30, "armor"=>45, _=>60
     };

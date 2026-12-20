@@ -1,5 +1,7 @@
 # Development backlog
 
+The [shared creature design](CreatureDesign.md) defines how the following content packs and adapters should fit together before any of them ship.
+
 ## Current priority
 
 Finish character building and magic before starting the creature roadmap. Keep Core playable without optional content packs.

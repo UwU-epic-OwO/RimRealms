@@ -28,7 +28,7 @@ public static partial class ClassCatalog
 
         TypedSub(Wizard, "Evocation", 3, "Evocation Savant", "Evocation spells take 25% less time to cast.");
         TypedSub(Wizard, "Evocation", 3, "Potent Cantrip", "Each Fire Bolt and each beam of Scorching Ray deals 2 extra damage.");
-        TypedSub(Wizard, "Evocation", 6, "Sculpt Spells", "Fire Bolt and Scorching Ray spare pawns of your faction on direct impact. Fires can still spread.");
+        TypedSub(Wizard, "Evocation", 6, "Sculpt Spells", "Fire Bolt, Scorching Ray and area evocations spare pawns of your faction on direct impact. Fires can still spread.");
         TypedSub(Wizard, "Evocation", 10, "Empowered Evocation", "Replace the +2 damage bonus to fire projectiles with your Intelligence modifier, with a minimum of +5.");
         TypedSub(Wizard, "Evocation", 14, "Overchannel", "For 12 seconds, your fire projectiles deal 12 extra damage each. The first use each day is safe. Further uses inflict 8 more injury points each time. Enable risky uses to continue.");
 

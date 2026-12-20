@@ -99,6 +99,22 @@ Open **Spells** on a drafted or undrafted caster. For a manual pawn or corpse or
 
 [Typed resistances and immunities](Design/TypedResistance.md) apply to matching damage. Resistance halves the hit once, even with overlapping sources. Immunity takes precedence.
 
+## Area evocations
+
+Choose a point on the map from **Spells**. The preview shows the cells the spell can reach. A red outline warns of direct hits on allies or neutral creatures. Position your caster before aiming. These five spells are manual, require speech and manipulation, and have individual six-second cooldowns. Right-click to use a higher slot for 4 more damage per rank.
+
+| Spell | Rank | Area | Failed save | Successful save |
+| --- | --- | --- | --- | --- |
+| Thunderwave | 1 | 4-cell cone from caster | 16 thunder and push up to 2 cells | CON halves and prevents push |
+| Shatter | 2 | 2.5-cell radius | 22 thunder | CON halves |
+| Fireball | 3 | 4-cell radius | 34 fire | DEX halves |
+| Lightning Bolt | 3 | Line to the chosen cell | 38 lightning | DEX halves |
+| Ice Storm | 4 | 5-cell radius | 32 cold and 3 seconds of stagger | DEX halves and prevents stagger |
+
+**Shatter** also deals twice its listed damage as blunt damage to each affected edifice, once per structure. **Fireball** can ignite the area even when every creature saves. Sculpt Spells at Evocation Wizard 6 protects same-faction pawns from the direct blast. It cannot protect buildings, neutral visitors or anyone caught in a spreading fire.
+
+Wizards and Sorcerers learn all five. Bards learn Thunderwave and Shatter. Druids learn Thunderwave and Ice Storm. Light Clerics and Fiend Warlocks gain Fireball.
+
 ## Wizard conjuration
 
 [Conjuration in the spellbook](Screenshots/Conjuration.png)

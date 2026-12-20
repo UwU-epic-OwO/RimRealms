@@ -30,6 +30,8 @@ public sealed partial class OriginComp
             "mirror" or "food" or "spirits" or "blade" or "weapon")return "Self";
         if(id=="teleport")return "Local or world · same layer";
         if(id=="hand")return "12 cells";
+        if(id=="thunderwave")return "Self   ·   4-cell cone";
+        if(id=="lightningBolt")return "24-cell line";
         float reach=GroundSpell(id)?GroundRange(id):ManualRange(id);
         string range=reach<2?"Touch":$"{reach} cells";
         return FieldRadius(id)>0?range+$"   ·   {FieldRadius(id)}-cell radius":range;
@@ -56,6 +58,7 @@ public sealed partial class OriginComp
         string duration=Duration(id);
         string timing=duration=="Instantaneous"?"":"   ·   "+(Concentration(id)?"Concentration, up to ":"")+duration;
         string save=SaveAbility(id) is Ability a?$"\n{a} save   ·   DC {SpellDC(id)}   ·   {SaveRule(id)}":"";
+        if(Blast(id))save+="\n"+(SculptsFire?"Sculpt Spells protects your faction from direct damage.":"Friendly fire · Check the highlighted area before casting.");
         return SpellRange(id)+timing+(Ritual(id,Pages[i].rank)?"   ·   No slot":id=="hand"?"   ·   2s cooldown":"   ·   6s cooldown")+"\n"+SpellProse(i)+save;
     }
     internal IEnumerable<(string label,string value)> SpellFacts(int i){
@@ -85,6 +88,10 @@ public sealed partial class OriginComp
         if(id is "restore" or "greater")yield return ("Treatment","Press Tab while aiming to cycle through ailments you can cure.");
         if(id=="shield")yield return ("Reactions","Use the Reactions tray to raise the barrier or set an automatic trigger.");
         if(id=="door")yield return ("Passenger","Choose an adjacent ally before selecting your destination. If either landing is blocked, you keep the spell slot.");
+        if(Blast(id)){
+            yield return ("Area",SculptsFire?"Sculpt Spells spares your faction from the direct blast. Other creatures, structures and spreading fires remain hazardous.":"Manual only. The blast can hit allies and neutral creatures. A red outline warns of friendly fire.");
+            yield return ("Higher ranks","Each additional slot rank adds 4 damage."+(id=="shatter"?" Structures take twice the total.":"")+" Right-click to choose a slot.");
+        }
         if(id=="steel")yield return ("Destination","Choose an empty cell beside a foe. The spell favors enemies closest to that cell.");
         if(id=="gate")yield return ("Passage","Cross for free from within 1.5 cells. The exit must be clear.");
         if(id=="circle")yield return ("Passage","Circles always reach their mark. Bind a circle to reuse it. Each new passage requires another casting.");

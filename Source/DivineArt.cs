@@ -6,7 +6,7 @@ namespace RimDND;
 [Verse.StaticConstructorOnStartup]
 internal sealed partial class DivineArt
 {
-    internal const int Count=70;
+    internal const int Count=75;
     static readonly Texture2D[] cache=new Texture2D[Count];
     const int N=128;
     const int Ink=0x18151e,Gold=0xe8b96b,Light=0xfff5d6,Bronze=0xa46234,Mint=0xa2e1bf,
@@ -104,7 +104,7 @@ internal sealed partial class DivineArt
         int hue=i==1?Bronze:i==7?Violet:i==3||i==8?Ruby:i==4||i==11?Gold:Teal;
         if(i>=13) hue=i switch
         {
-            18 or 62 or 68=>Ruby,19 or 26 or 57 or 60 or 69=>Violet,17 or 21 or 23 or 25 or 66=>Bronze,
+            172=>Flame,170 or 173=>Violet,18 or 62 or 68=>Ruby,19 or 26 or 57 or 60 or 69=>Violet,17 or 21 or 23 or 25 or 66=>Bronze,
             34 or 35 or 36=>Violet,37=>Ruby,38=>0x676922,
             16 or 20 or 27 or 67=>Gold,_=>Teal
         };
@@ -689,6 +689,40 @@ internal sealed partial class DivineArt
                 Shape(Ink,22,41,32,45,42,41,32,53);
                 Shape(Light,25,43,29,44,28,49);
                 Shape(Light,39,43,35,44,36,49);
+                break;
+            case 70: // Thunderwave
+                for(int r=0;r<3;r++){
+                    int x=11+13*r;
+                    Shape(r==2?Light:Sky,x,24-8*r,x+7,21-8*r,x+16,32,x+7,43+8*r,x,40+8*r,x+8,32);
+                }
+                Star(10,32,7);
+                break;
+            case 71: // Shatter
+                Shape(Sky,9,24,25,6,28,23,19,33,25,55,11,43);
+                Shape(Light,32,5,49,15,40,30,30,25,35,18);
+                Shape(Mint,53,19,58,37,40,56,43,40);
+                Shape(Gold,26,42,35,37,36,59);
+                Star(31,32,13);
+                break;
+            case 72: // Fireball
+                Shape(Flame,6,32,14,35,11,15,25,25,33,3,40,21,54,10,50,30,59,26,49,50,34,59,15,52);
+                Ring(32,38,17,17,Gold);
+                Shape(Light,17,40,27,43,34,20,38,38,48,34,38,50,26,51);
+                Star(32,40,8);
+                break;
+            case 73: // Lightning Bolt
+                Shape(Sky,35,5,55,5,34,27,51,24,13,60,25,35,10,39);
+                Shape(Light,38,8,48,8,26,31,42,28,21,50,31,30,17,35);
+                Star(48,42,7);
+                Star(15,16,6);
+                break;
+            case 74: // Ice Storm
+                for(int n=0;n<3;n++){
+                    int x=16+n*16,y=n==1?5:14;
+                    Shape(Sky,x,y,x+11,y+10,x-8,y+33,x-6,y+9);
+                    Shape(Light,x,y,x+3,y+11,x-8,y+33);
+                }
+                Star(32,49,11);
                 break;
             case 69: // Summon Aberration
                 foreach(int side in new[]{-1,1}){

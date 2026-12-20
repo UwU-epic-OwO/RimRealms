@@ -1,0 +1,61 @@
+# One creature, several ways to meet it
+
+**Proposed design.** The same red dragon might hatch in a colony, appear in a raid, become a shape a druid takes, or arrive from another mod. All four cases need answers to the same questions about its body, senses, fire defense and breath. Only some of them should award XP, accept orders or disappear when a spell ends.
+
+The release goal is a complete character and magic game with optional official content packs. A player who already has a favorite dragon or ancestry mod should be able to keep it. The [compatibility backlog](Compatibility.md) lists candidates. Inclusion there is not a claim of tested support.
+
+## What Core should own
+
+Put a shared **creature profile** in Core. Each system asks for the particular fact it needs. For example, Hold Person needs the current target type, a spell needs usable speech and hands, and a surgeon needs the pawn's actual body parts.
+
+| Question | Authority | Example |
+| --- | --- | --- |
+| Who is this pawn? | Persistent pawn, class history, ancestry, active genes and background | A dragon in human guise remains the same individual. |
+| What is it right now? | Effective form, creature type, life stage and temporary conditions | Polymorph into a bear changes targeting and casting. A disguise alone does neither. |
+| What body can vanilla operate on? | Race, health, capacities, equipment and body records from the owning mod | An illusion never creates a surgical arm or removes a prosthetic. |
+| What can it do? | Powers and defenses with a source, conditions and an owner for each effect | A native breath weapon takes precedence over a matching RimRealms action. Fire resistance from two sources still halves damage once. |
+| Why is it here? | Spawn context, faction, bond and summon contracts | A tamed wolf keeps its relationships. A conjured wolf can expire without a colonist death penalty. |
+| What does it cost? | Threat and reward policy using the actual creature and class levels | A high-level wild dragon costs more than a hatchling. Summoning or reverting never creates defeat XP. |
+
+Keep Humanoid, Dragon, Undead and other game types distinct from vanilla humanlike, animal, mechanical and flesh properties. A Dragonborn with a breath gene is normally Humanoid. An elf's culture and learned skills belong in backgrounds. A gene transplant can grant a power without changing the recipient's species. True sight can reveal original identity without rewriting the current body.
+
+## How packs should connect
+
+- **Core** provides a data definition, runtime resolver, spell and combat queries, and an inspection panel showing the source of each answer. It ships fallbacks for vanilla creatures and consumes existing form, summon and resistance data.
+- **Ancestries** supplies playable populations, genes where Biotech is available and any unusual anatomy. Keep powers and inherited traits distinct. A supported external ancestry can supply the body and genes while Core supplies class rules.
+- **Bestiary** supplies creatures, art, ecology and innate powers. A creature can appear without a faction, quest or class. Ownership of an animal, its training and its AI remain independent of species.
+- **Adventures** can request a creature by role and capabilities from installed providers. Encounters must declare a fallback or stay out of the pool when required content is absent.
+- **Adapters** attach optional metadata to existing definitions. Prefer conditional XML keyed by package ID and exact definition names. Use code only for behavior XML cannot express. Do not clone external pawns, redistribute assets or require an external pack for Core startup.
+
+A profile references a stable concept ID and one or more explicit provider definitions. Let an adapter claim separate capabilities such as breath, wings, immunity, native reproduction, loot or generation. A provider that implements breath should not also receive our breath command, cooldown, AI cast or second damage event. A pack that only supplies a dragon body may opt into missing abilities. Absence of a declared capability means unknown, so leave unfamiliar mod behavior alone.
+
+Resolve static mappings after definitions load. Build a pawn-specific view for the current form, active genes and conditions. Invalidate it on changes to those inputs, load, growth or transformation. Never cache a pawn's form in a shared race definition. Save only durable choices, ownership, cooldowns and versioned profile IDs. Rebuild derived values on load. An adapter disappearing must not take down Core. Removing a content mod that owns a pawn's actual race still requires that mod's save migration procedure.
+
+## Conflicts players should be able to understand
+
+Default to a tested external equivalent for **future generation** where it covers a concept. Fill missing concepts with official content. Offer a per-concept setting to prefer RimRealms, prefer an external provider, allow both variants or disable RimRealms generation. The setting never deletes existing pawns or forces a xenotype change. If two providers claim the same feature with no clear owner, preserve native behavior, suppress the duplicate Core action and report the conflict once. Do not silently make the last mod in load order win.
+
+Expose a short inspector for debugging. For a selected dragon, show the original race, effective form, resolved type, provider for breath, source of each resistance, current ownership, and whether it can award XP. Include the reason a power was suppressed. Players and compatibility authors should be able to reproduce the decision without reading source.
+
+## Prove the design with one mixed colony
+
+Build the contract against all of these cases together before making a large roster. The first compatibility milestone includes an external monster and an external ancestry alongside the native cases.
+
+| Specimen | Required result |
+| --- | --- |
+| Vanilla wolf, bonded wolf, summoned wolf and wolf form | Shared physical rules, different ownership, needs, persistence, death and XP. A bonded animal retains implants. |
+| Native Dragonborn and an external xenotype | One breath per pawn, no duplicate fire reduction, no class or background reset. Test hybrid children, inactive genes and extraction. |
+| External dragon, juvenile and adult | Preserve native attacks, growth and flight. Apply only mapped game types and missing behavior. Confirm a humanoid disguise and an actual form change have distinct results. |
+| Foreign golem and bound undead | Healing and poison use appropriate eligibility. Turn Undead targets the undead. Mechanical anatomy stays intact. |
+| Unmapped alien and modded animal | Preserve vanilla and provider behavior. Confirm ordinary spell targeting, animal bonding and the attribute compatibility option still work. |
+
+Use an isolated profile with Core alone, official packs individually and together, each adapter with its target, then the mixed set in both supported orders. Record exact versions, DLC, generation conflicts, existing-save results and performance in a large raid. Test a save during transformation, a save with a held summon slot, a provider preference change, and a missing optional adapter. Announce support only for combinations that pass.
+
+## Existing code to connect first
+
+- Route the narrow checks in `Forms.cs` and `DivineReview.Unliving` through the shared questions. Keep the original results as fallbacks and test the differences explicitly.
+- Feed profile defenses into `TypedResistance.cs` alongside `AncestryResistance`. Verify the same Fireball against native, external and transformed targets, including immunity, a successful save and damage from a subsequent ordinary fire.
+- Preserve `SummonedPawn` and `Companions.cs` ownership behavior. Move reusable species facts out of spirit-specific branches as each case is covered. Do not silently replace a provider's pawn subclass.
+- Compare existing encounter power in `CombatExperience.cs` against observed results before applying class or creature adjustments. Count provider-supplied power only once.
+
+The first deliverable is this mixed-colony test and a readable inspector. It should determine the data contract for playable races, monsters, summons and adapters before their individual catalogs expand.

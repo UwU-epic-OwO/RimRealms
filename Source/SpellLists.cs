@@ -11,18 +11,18 @@ internal static class SpellLists
 {
     static HashSet<string> List(string ids)=>new(ids.Split(' '));
     static readonly Dictionary<C,HashSet<string>> common=new(){
-        [C.Wizard]=List("construct aberration fiend bolt armor shield ray haste hold repose mirror chill falseLife enfeeble animate drain blight unseen familiar grease misty web daggers door tentacles cloudkill fog fey steel hand earth gate teleport circle sun poly truePoly shapechange pwk mistForm alterSelf pws"),
+        [C.Wizard]=List("thunderwave shatter fireball lightningBolt iceStorm construct aberration fiend bolt armor shield ray haste hold repose mirror chill falseLife enfeeble animate drain blight unseen familiar grease misty web daggers door tentacles cloudkill fog fey steel hand earth gate teleport circle sun poly truePoly shapechange pwk mistForm alterSelf pws"),
         [C.Cleric]=List("celestial spare sacred word cure bless restore massWord deathWard massCure heal regenerate holyAura massHeal revivify raise resurrect trueReturn guiding inflict silence spirits strike blade sun guidance food repose greater antidote hold pwh"),
-        [C.Druid]=List("beast guidance spare word cure restore massCure heal regenerate revivify trueReturn sun greater antidote blight fog fey hold earth poly shapechange"),
-        [C.Bard]=List("hand word cure restore massWord massCure regenerate raise resurrect silence mirror greater unseen daggers door hold teleport circle poly truePoly pwk pws pwh"),
-        [C.Sorcerer]=List("bolt armor shield ray haste chill falseLife blight misty web daggers door cloudkill fog hold hand gate teleport circle mirror sun poly mistForm alterSelf pwk pws"),
+        [C.Druid]=List("thunderwave iceStorm beast guidance spare word cure restore massCure heal regenerate revivify trueReturn sun greater antidote blight fog fey hold earth poly shapechange"),
+        [C.Bard]=List("thunderwave shatter hand word cure restore massWord massCure regenerate raise resurrect silence mirror greater unseen daggers door hold teleport circle poly truePoly pwk pws pwh"),
+        [C.Sorcerer]=List("thunderwave shatter fireball lightningBolt iceStorm bolt armor shield ray haste chill falseLife blight misty web daggers door cloudkill fog hold hand gate teleport circle mirror sun poly mistForm alterSelf pwk pws"),
         [C.Paladin]=List("celestial cure bless restore deathWard revivify raise food repose antidote"),
         [C.Ranger]=List("beast cure restore revivify silence greater antidote fog fey steel earth"),
         [C.Warlock]=List("aberration fiend chill hand falseLife unseen enfeeble misty daggers hold mirror drain fey blight door circle gate teleport sun trueReturn truePoly mistForm pwk pws")
     };
     static readonly Dictionary<(C,string),HashSet<string>> bonus=new(){
         [(C.Cleric,"Life")]=List("lifePrayer"),
-        [(C.Cleric,"Light")]=List("flare"),
+        [(C.Cleric,"Light")]=List("flare fireball"),
         [(C.Cleric,"Trickery")]=List("mirror"),
         [(C.Cleric,"War")]=List("weapon"),
         [(C.Druid,"Land")]=List("ray web haste cloudkill"),
@@ -40,7 +40,7 @@ internal static class SpellLists
         [(C.Sorcerer,"Draconic")]=List("guiding earth"),
         [(C.Warlock,"Archfey")]=List("fog web haste"),
         [(C.Warlock,"Celestial")]=List("sacred guiding cure restore revivify strike greater"),
-        [(C.Warlock,"Fiend")]=List("ray inflict strike"),
+        [(C.Warlock,"Fiend")]=List("ray inflict strike fireball"),
         [(C.Warlock,"Great Old One")]=List("grease tentacles")
     };
 
