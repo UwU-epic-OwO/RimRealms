@@ -28,13 +28,13 @@ Healing values precede casting modifiers and Life bonuses. See [DivineHealing](.
 | Aura of Vitality | Complete | Every three seconds the bearer automatically heals the worst wounded visible ally in five cells for up to six. |
 | Beacon of Hope | Complete | Nearby recipients gain 50% stronger wound healing and double natural injury recovery. |
 | Counterspell | Redesign | Interrupts a casting enemy after a failed Constitution save. Manual targeting during a short warmup needs an automatic reaction. |
-| Dispel Magic | Adapted | Ends concentration and ongoing hostile control on the target. Independent wards and magical buildings survive. |
+| Dispel Magic | Adapted | Ends concentration, curses and ongoing hostile control on the target. Independent wards and magical buildings survive. |
 | Glyph of Warding | Redesign | Single-use trap with a fixed radiant burst and Dexterity save. No stored spell selection. |
 | Magic Circle | Adapted | Nearby recipients resist summoned and undead attackers and ignore fear and charm. They can leave the circle. |
 | Mass Healing Word | Complete | Heals a chosen pawn and up to five allies for base 7 each, prioritizing severe wounds. |
 | Nondetection | Complete | Hides a subject from supported magical scans and supplies a +3 saving bonus. |
 | Protection from Energy | Adapted | Halves acid, cold, fire, lightning and thunder together. No element selection. |
-| Remove Curse | Redesign | Breaks caster-maintained control and magical fear or charm. Needs explicit handling for persistent curses. |
+| Remove Curse | Complete | Breaks Geas, Bestow Curse, Bane and Hex as well as magical fear, charm and maintained control. |
 | Aura of Life | Adapted | A group gains necrotic resistance. Downed recipients heal four injury points per pulse. |
 | Aura of Purity | Adapted | Group poison resistance, double immunity gain and charm protection. The initial group carries the effect away. |
 | Banishment | Deferred | Phases out one enemy in place with repeat saves. Returning outsiders to their home dimension requires planar destinations. |
@@ -56,7 +56,7 @@ Healing values precede casting modifiers and Life bonuses. See [DivineHealing](.
 | Symbol | Redesign | An immediate psychic blast with a possible stun. No persistent inscription, stored effect or trigger condition. |
 | Antimagic Field | Adapted | Prevents casting, interrupts ongoing casts and breaks other casters’ concentration. Independent effects remain. |
 | Holy Aura | Adapted | Halves external attack damage on an initial group within nine cells. Recipients keep it when moving away. |
-| Mind Blank | Adapted | Psychic immunity and mental safeguards. Also blocks Detect Thoughts and magical scans through the shared concealment check. |
+| Mind Blank | Adapted | Grants psychic immunity and blocks magical scans, including Detect Thoughts. Truesight can pierce concealment. |
 | Imprisonment | Redesign | Phases one foe in place for up to a colony hour. Needs still tick and no release condition can be chosen. |
 | Mass Heal | Complete | Base 55 healing per eligible recipient in sixteen cells, including acute remedies and blood loss treatment. |
 | Prismatic Wall | Redesign | A damaging ring cycles five damage families. Crossing stays possible and there are no individual layers to break. |
@@ -68,7 +68,7 @@ Check colony effects in [UtilityGround](../Source/UtilityGround.cs), [CraftSpell
 | Spell | Assessment | Gameplay and remaining work |
 | --- | --- | --- |
 | Druidcraft | Complete | Advances the youngest healthy eligible plant by five percentage points. Trees are excluded. |
-| Elementalism | Redesign | Only pushes one foe two cells. Other elements could provide small colony utilities. |
+| Elementalism | Complete | Choose a gust, extinguish a fire, kindle a flame or clear filth. |
 | Mending | Complete | Repairs up to 20 durability on a damaged item or player structure, favoring the most damaged fraction. |
 | Message | Adapted | Breaks fear and grants another ally +2 on saves for six seconds. This serves as a tactical warning. |
 | Prestidigitation | Adapted | Cleans nearby filth, including blood, while leaving toxic pollution alone. |
@@ -94,15 +94,15 @@ Check colony effects in [UtilityGround](../Source/UtilityGround.cs), [CraftSpell
 | Levitate | Adapted | Avoids qualifying adjacent melee hits at half movement speed. No offensive lifting. |
 | Magic Weapon | Adapted | Affects the wielder’s melee power and aiming delay while armed. Swapping weapons keeps the bonus. |
 | Rope Trick | Adapted | Stationary concealment ends on movement, attacks or casting. Area effects can still hit the caster. |
-| Shining Smite | Adapted | Adjacent radiant strike clears concealment. This resolves as a direct attack command. |
+| Shining Smite | Complete | Arms a melee weapon hit to deal radiant damage and reveal a concealed foe. |
 | Spider Climb | Redesign | Faster movement and immunity to prone on passable tiles. Cannot traverse a wall. |
 | Spike Growth | Complete | A persistent hazard slows moving creatures and damages them on movement pulses. |
 | Blink | Adapted | Cancels a direct hostile hit of at least ten damage once per six seconds. Position stays fixed. |
-| Erupting Earth | Complete | Blunt blast with area knockdown, translating vertical upheaval into a combat condition. |
+| Erupting Earth | Complete | A blunt blast can knock down creatures in the area, including allies. |
 | Fly | Redesign | Doubles speed, prevents prone and avoids traps. Native flight or a targeted hop would distinguish it from running. |
 | Gaseous Form | Adapted | Mist form has its own vitality and physical defenses, avoids traps and cannot attack or cast. Walls still block it. |
 | Haste | Complete | Doubles movement and labor speed and halves aiming and attack recovery while sustained. |
-| Lightning Arrow | Adapted | Lightning strikes a target and splashes nearby foes at reduced strength. No projectile or ammunition requirement. |
+| Lightning Arrow | Complete | The next damaging ranged weapon hit adds 36 lightning damage. Other creatures within two cells take half, including allies. |
 | Meld into Stone | Adapted | Stone-adjacent concealment and damage protection end upon moving, attacking or casting. The caster stays on the map. |
 | Plant Growth | Adapted | Advances healthy non-tree plants by thirty percentage points. No lasting fertility change. |
 | Slow | Complete | Applies movement and attack delays to up to six enemies with repeat saves. |
@@ -115,28 +115,25 @@ Check colony effects in [UtilityGround](../Source/UtilityGround.cs), [CraftSpell
 | Stone Shape | Redesign | Repairs nearby damaged stone structures by up to 250 HP. Cannot reshape walls or carve openings. |
 | Stoneskin | Complete | Halves bludgeoning, piercing and slashing damage through the typed resistance system. |
 | Animate Objects | Adapted | Five steel become one forge-capable guardian under the construct limit. It shares no traits with other materials. |
-| Awaken | Redesign | Teaches all currently eligible training with ordinary decay. Intelligence, communication and new work remain unchanged. |
+| Awaken | Adapted | A tame animal gains a lasting voice, personality and eligible training. Its anatomy determines whether it can volunteer to haul or rescue. |
 | Passwall | Adapted | Crosses a short cardinal stretch of rock or ordinary wall and leaves it intact. Other pawns cannot follow. |
 | Telekinesis | Adapted | Pulls a drafted or downed ally or moves one eligible loose stack weighing up to 450 kg. No hostile targeting. |
-| Disintegrate | Redesign | Strong force damage against one creature. Corpses and equipment stay intact and structures cannot be targeted. |
+| Disintegrate | Adapted | Blast a creature with force or breach a door, wall or natural rock. Corpses and equipment stay intact. |
 | Flesh to Stone | Adapted | Restrains, then incapacitates a target with repeat saves. Petrification ends with the spell. |
 | Move Earth | Adapted | Converts eligible bare sand and gravel to soil. Existing floors, pollution and occupied cells are protected. |
 | Wind Walk | Adapted | Up to eleven travelers move at triple speed and avoid traps until attacking or casting. No world travel bonus. |
 | Regenerate | Complete | Can replace one natural missing limb or digit and continue healing injuries while preserving prosthetics. |
 | Reverse Gravity | Adapted | Repeated blunt impacts and prone simulate dropping creatures in a two-dimensional combat space. |
 | Sequester | Redesign | Hostile targeting, immobilization and direct damage immunity overlap Banishment. No voluntary ally or object storage. |
-| Animal Shapes | Redesign | Nearby drafted allies all assume grizzly form. No choice of species or per-recipient transformation. |
+| Animal Shapes | Adapted | Choose one beast form for drafted allies within five cells of a selected colonist. Each retains their mind and can revert before the hour ends. |
 | Control Weather | Adapted | Select compatible biome weather for eight hours, with hazards listed separately. Forced weather resumes if its source persists. |
 | Earthquake | Complete | Recurring tremors damage structures and creatures, with a save against knockdown. Siege use risks collateral damage. |
 | Shapechange | Complete | Repeated form changes preserve mental scores, remaining vitality and duration with a six-second interval. |
 | Time Stop | Redesign | Stuns visible hostiles in eighteen cells for six seconds. Allies, projectiles and environmental processes continue. |
 | True Polymorph | Adapted | Replaces six scores and appearance for one day. Permanent changes and creature-to-object conversions are absent. |
 
-## Decisions with broad impact
+## Implementation notes
 
-1. Should Counterspell offer a right-click reaction policy based on spell rank, target and friendly-fire risk? A manual cast can miss a faster spell's entire windup.
-2. Should Contingency, Glyph of Warding and Symbol share a spell storage system? Decide when to spend slots and materials, who counts as a target and what happens if the caster leaves.
-3. Should Fabricate run unlocked recipes at the caster's own crafting quality? Decide whether to require a bench, forbid unique products and respect reserved stock.
-4. Should Fly use native flight when available and Jump use a targeted landing? Specify treatment of roofs, walls, deep water and carried pawns.
-5. Should Sequester and Imprisonment support release conditions and pause biological processes? Consider bleeding, hunger, pregnancy, aging and quest timers separately.
-6. Should the colony be able to choose weather from supported loaded definitions, including dangerous and modded weather? Decide whether quests and forced weather override the cast.
+A shared trigger editor would support Contingency, Glyph of Warding and Symbol. Counterspell still needs automated threat filters. Jump and Fly need targeted landing rules, and suspended creatures need a shared biological pause.
+
+See [Awakened](../Source/Awakened.cs), [AnimalSpells](../Source/AnimalSpells.cs), [StrikeChoices](../Source/StrikeChoices.cs) and the [spell decisions](SpellDecisions.md).

@@ -72,7 +72,7 @@ internal static class Forms
         if(source=="mistForm")return id=="Mist";
         if(Race(id)?.race==null)return false;
         return source switch{
-            "wild"=>Bodies[id].rank>0 && Race(id).GetModExtension<FormProfile>()?.beast!=false,
+            "wild" or "animalShapes"=>Bodies[id].rank>0 && Race(id).GetModExtension<FormProfile>()?.beast!=false,
             "poly"=>id!="Human" && Race(id).GetModExtension<FormProfile>()?.beast!=false,
             "alterSelf"=>id=="Human",
             "truePoly" or "shapechange" or "innate"=>true,

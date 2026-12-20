@@ -13,13 +13,13 @@ public sealed partial class OriginComp
         ("entangle","Entangle",1,487,"Conjuration","Vines seize your target and nearby foes within 3 cells, rooting them in place. They can still attack."),
         ("enthrall","Enthrall",2,488,"Enchantment","Your words draw the attention of nearby foes within 5 cells of the target. They stand idle until struck or the spell ends."),
         ("eyebite","Eyebite",6,489,"Necromancy","Your baleful gaze sends three foes within 5 cells of the target fleeing. Each loses 60% of its melee and shooting accuracy while frightened."),
-        ("geas","Geas",5,490,"Enchantment","You forbid a foe to strike. Its next weapon hit within 60 seconds deals no damage and ends the command."),
+        ("geas","Geas",5,490,"Enchantment","Forbid a foe from striking its enemies for 60 seconds. Once every 6 seconds, the next direct sharp or blunt hit is thwarted and the offender takes 24 psychic damage. Remove Curse lifts the prohibition."),
         ("hex","Hex",1,491,"Enchantment","You curse a foe. Once each second, your weapon hits against it deal 6 additional damage of the weapon’s type."),
         ("irresistibleDance","Irresistible Dance",6,492,"Enchantment","Your foe dances helplessly, unable to act. The first 3 seconds of the dance allow no saving throw."),
-        ("massSuggestion","Mass Suggestion",6,493,"Enchantment","You ask up to twelve foes within 6 cells of the target to lay aside the fight. They stand idle until harmed or the suggestion ends."),
+        ("massSuggestion","Mass Suggestion",6,493,"Enchantment","Give one order to up to twelve foes within 6 cells of the target. They stand down, drop eligible weapons or withdraw from you. Each stops fighting until harmed or the spell ends."),
         ("maze","Maze",8,494,"Conjuration","A labyrinth traps one foe. It stays in its cell, unable to act or suffer direct damage. After 3 seconds it can begin finding its way out."),
         ("slow","Slow",3,495,"Transmutation","Time thickens around up to six foes within 4 cells of the target. They move at half speed and take 50% longer to aim and recover between attacks."),
-        ("suggestion","Suggestion",2,496,"Enchantment","You persuade a foe to pause the fight. It stands idle until it takes damage or the suggestion ends."),
+        ("suggestion","Suggestion",2,496,"Enchantment","Persuade a foe to stand down, drop an eligible weapon or withdraw from you. The foe stops fighting until harmed or released. A dropped weapon stays on the ground."),
         ("dominatePerson","Dominate Person",5,497,"Enchantment","You seize the mind of a humanlike foe. It stops fighting and channels a psychic strike against another enemy within 8 cells every 3 seconds, dealing 14 damage. Its faction does not change."),
         ("dominateBeast","Dominate Beast",4,498,"Enchantment","You seize the mind of an animal or a foe in beast form. It stops fighting and channels a psychic strike against another enemy within 8 cells every 3 seconds, dealing 10 damage. Its faction does not change."),
         ("dominateMonster","Dominate Monster",8,499,"Enchantment","You seize the mind of a living foe. It stops fighting and channels a psychic strike against another enemy within 8 cells every 3 seconds, dealing 24 damage. Its faction does not change."),
@@ -27,7 +27,7 @@ public sealed partial class OriginComp
         ("fleshStone","Flesh to Stone",6,501,"Transmutation","Stone spreads through a foe’s limbs. It is restrained for 6 seconds before hardening into a helpless statue. The stone crumbles when the spell ends."),
         ("forcecage","Forcecage",7,502,"Evocation","A cage of force closes around foes within 3 cells of the target. They are unable to move or attack, and the walls absorb incoming damage."),
         ("imprisonment","Imprisonment",9,503,"Abjuration","You imprison a foe in a timeless cell for up to one colony hour. It cannot act, and the seal protects it from direct damage. Its needs still progress."),
-        ("modifyMemory","Modify Memory",5,504,"Enchantment","You cloud a humanlike foe’s memory of the fight. It stands idle for 30 seconds or until harmed. Its relationships and lasting memories remain intact."),
+        ("modifyMemory","Modify Memory",5,504,"Enchantment","Erase one temporary painful mood memory without changing opinions or history. Alternatively, reduce a recruitable prisoner’s resistance by 8, or recruit one whose resistance is already zero. With Ideology, reduce prisoner will by 5 or raise slave suppression by 50 percentage points. Each casting grants one choice."),
         ("sequester","Sequester",7,505,"Transmutation","You veil a living foe in suspended animation. Ordinary target searches overlook it. The foe stays in its cell, unable to act or suffer direct damage."),
         ("symbol","Symbol",7,506,"Abjuration","You trace a symbol of pain over the target. The glyph bursts immediately, dealing 48 psychic damage to foes within 6 cells. A failed save also stuns for 4 seconds."),
         ("minorIllusion","Minor Illusion",0,507,"Illusion","A fleeting image distracts a foe. Its next weapon hit within 6 seconds deals half damage."),
@@ -40,7 +40,7 @@ public sealed partial class OriginComp
         ("mirageArcane","Mirage Arcane",7,514,"Illusion","A shifting landscape confounds foes within 8 cells. They move at half speed, take 50% longer to aim and recover between attacks, and lose 60% of their accuracy."),
         ("mockery","Vicious Mockery",0,300,"Enchantment","Your taunt cuts deeper than steel. The foe takes 6 psychic damage and its next weapon hit within 6 seconds deals half damage. The psychic damage rises by 6 at character levels 5, 11 and 17."),
         ("mindSliver","Mind Sliver",0,301,"Enchantment","You drive a splinter of doubt into a foe’s mind. It takes 5 psychic damage and subtracts 1d4 from its next saving throw within 6 seconds. The damage rises by 5 at character levels 5, 11 and 17."),
-        ("command","Command",1,302,"Enchantment","You speak a single word of authority. A humanlike foe halts and can take no action for 3 seconds."),
+        ("command","Command",1,302,"Enchantment","Speak a word of authority to a humanlike foe. Halt stuns for 3 seconds. Drop also makes the foe release an eligible weapon. Kneel forces the foe prone instead."),
         ("whispers","Dissonant Whispers",1,303,"Enchantment","A discordant melody fills one foe’s mind. It takes 14 psychic damage and flees from you for 4 seconds."),
         ("charmPerson","Charm Person",1,304,"Enchantment","You still a humanlike foe’s hostility. It stands idle until it takes damage or the charm ends. Its allegiance remains unchanged."),
         ("laughter","Tasha’s Hideous Laughter",1,305,"Enchantment","A fit of helpless laughter leaves one foe unable to move or act. Taking damage ends the fit."),
@@ -151,6 +151,7 @@ public sealed partial class OriginComp
     internal static string ControlRule(string id)=>id switch{
         "irresistibleDance" or "maze"=>"No initial save. The first attempt comes after 3 seconds.",
         "symbol"=>"Half damage and no stun",
+        "modifyMemory"=>"Prisoners, slaves and foes resist the spell",
         "befuddlement"=>"Half damage and no disruption",
         "whispers"=>"Half damage and no flight",
         "synapticStatic"=>"Half damage and no weakening",
@@ -182,7 +183,6 @@ public sealed partial class OriginComp
         "fleshStone"=>30,
         "forcecage"=>24,
         "imprisonment"=>41,
-        "modifyMemory"=>30,
         "sequester"=>60,
         "symbol"=>4,
         "minorIllusion"=>6,
@@ -197,5 +197,5 @@ public sealed partial class OriginComp
         "sleep" or "synapticStatic" or "hypnoticPattern"=>12,
         "charmPerson" or "charmMonster"=>30,"holdMonster"=>24,_=>18
     };
-    internal static string ControlDuration(string id)=>id=="imprisonment"?"1 colony hour":ControlSeconds(id)+" seconds";
+    internal static string ControlDuration(string id)=>id=="modifyMemory"?"Instantaneous":id=="imprisonment"?"1 colony hour":ControlSeconds(id)+" seconds";
 }

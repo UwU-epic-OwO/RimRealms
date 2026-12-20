@@ -98,8 +98,11 @@ public sealed partial class OriginComp
 
     bool RadiantStrikeEnabled=>radiantStrikes && build?.Rank(C.Paladin)>=11;
     void WeaponMagic(Pawn target,bool melee){
+        if(echoLevel>0){EchoHit(target,melee);return;}
         if(!Active || LostTraining || !Caster.Spawned || !target.Spawned || target.Dead || !target.HostileTo(Caster))return;
-        if(!target.Downed)ReviewStrike(target);
+        if(!target.Downed)WeaponSpellHit(target,melee);
+        if(!target.Spawned || target.Dead || target.Downed)return;
+        ReviewStrike(target);
         if(!target.Spawned || target.Dead || target.Downed)return;
         if(melee && !target.Downed){
             PathStrike(target);

@@ -41,17 +41,17 @@ public sealed partial class OriginComp
             ["detectMagic"]=("Detect Magic",1,"Divination","Bard Cleric Druid Paladin Ranger Sorcerer Wizard",10,"Read the magical traces around creatures in sight. Reveal transformations, concentration and active enchantments."),
             ["detectPoison"]=("Detect Poison and Disease",1,"Divination","Cleric Druid Paladin Ranger",10,"Reveal nearby creatures suffering from toxic buildup, food poisoning or an immunizable illness."),
             ["detectEvil"]=("Detect Evil and Good",1,"Divination","Cleric Paladin",10,"Sense nearby undead and summoned creatures. The spell identifies their nature regardless of allegiance."),
-            ["detectThoughts"]=("Detect Thoughts",2,"Divination","Bard Sorcerer Wizard",0,"Read a creature’s current mood and its strongest unwelcome thought."),
+            ["detectThoughts"]=("Detect Thoughts",2,"Divination","Bard Sorcerer Wizard",0,"Read a creature’s mood and strongest unwelcome memory. Probe prisoners for identity, useful skills, wounds and possible site leads. Expose any hidden metalhorror."),
             ["darkvision"]=("Darkvision",2,"Transmutation","Druid Ranger Sorcerer Wizard",0,"For 8 colony hours, darkness no longer imposes personal light penalties on the creature."),
             ["trueSeeing"]=("True Seeing",6,"Divination","Bard Cleric Sorcerer Warlock Wizard",0,"For 1 colony hour, the creature sees through disguises and scans for invisible or transformed creatures every 6 seconds."),
             ["seeInvisible"]=("See Invisibility",2,"Divination","Bard Sorcerer Wizard",0,"For 1 colony hour, you see through psychic veils and disguises when choosing a target."),
-            ["animals"]=("Speak with Animals",1,"Divination","Bard Druid Ranger Warlock",0,"For 1 colony hour, your taming and training chances increase by 50%."),
+            ["animals"]=("Speak with Animals",1,"Divination","Bard Druid Ranger Warlock",0,"For 1 colony hour, your taming and training chances increase by 50%. Use Ask an animal to hear about nearby threats or food from a visible animal within 12 cells."),
             ["plants"]=("Speak with Plants",3,"Transmutation","Bard Druid Ranger",0,"For 1 colony hour, the plants guide your hands. Plant work speed doubles."),
             ["tongues"]=("Tongues",3,"Divination","Bard Cleric Sorcerer Warlock Wizard",0,"For 1 colony hour, a creature understands unfamiliar customs and speech. Negotiation and social impact improve by 40%."),
             ["languages"]=("Comprehend Languages",1,"Divination","Bard Sorcerer Warlock Wizard",0,"For 1 colony hour, you read twice as fast and research 30% faster."),
             ["calm"]=("Calm Emotions",2,"Enchantment","Bard Cleric",6,"End magical fear and charm on nearby allies. For 30 seconds, their mental break thresholds fall by 30%."),
-            ["curseRemoval"]=("Remove Curse",3,"Abjuration","Cleric Paladin Warlock Wizard",0,"Break hostile control spells maintained on the chosen creature and end magical fear or charm."),
-            ["dispel"]=("Dispel Magic",3,"Abjuration","Bard Cleric Druid Paladin Ranger Sorcerer Warlock Wizard",0,"Break the target’s concentration and end control spells currently maintained on it. This does not remove implants or ordinary illnesses."),
+            ["curseRemoval"]=("Remove Curse",3,"Abjuration","Cleric Paladin Warlock Wizard",0,"Lift Geas, Hex, Bane and Bestow Curse. Break hostile control spells maintained on the chosen creature and end magical fear or charm."),
+            ["dispel"]=("Dispel Magic",3,"Abjuration","Bard Cleric Druid Paladin Ranger Sorcerer Warlock Wizard",0,"Lift Geas, Hex, Bane and Bestow Curse. Break the target’s concentration and end control spells currently maintained on it. This does not remove implants or ordinary illnesses."),
             ["magicalSilence"]=("Counterspell",3,"Abjuration","Sorcerer Warlock Wizard",0,"Interrupt a foe casting a spell. A successful Constitution save lets the foe continue. An interrupted spell keeps its slot.")
         };
     }
@@ -101,8 +101,8 @@ public sealed partial class OriginComp
         var c=p.GetComp<OriginComp>();
         if(c==null)return false;
         if(id=="magicalSilence")return OffensiveCandidate(p) && c.CastingSpell;
-        if(id=="detectThoughts")return !c.DivinationHidden && p.needs?.mood!=null;
-        if(id is "dispel" or "curseRemoval")return (id=="dispel" && !c.FocusFree) || p.MentalState is CombatMind ||
+        if(id=="detectThoughts")return !OracleBlocked(p) && (p.needs?.mood!=null || p.IsPrisoner);
+        if(id is "dispel" or "curseRemoval")return c.Cursable || (id=="dispel" && !c.FocusFree) || p.MentalState is CombatMind ||
             Caster.Map.mapPawns.AllPawnsSpawned.Any(q=>q.GetComp<OriginComp>()?.IsControlling(p)==true);
         return Friendly(p) && !c.UtilityActive(id);
     }
@@ -115,6 +115,7 @@ public sealed partial class OriginComp
             return;
         }
         if(id is "dispel" or "curseRemoval"){
+            c.BreakCurses();
             if(id=="dispel")c.EndConcentration();
             foreach(var q in Caster.Map.mapPawns.AllPawnsSpawned.ToArray()){
                 var origin=q.GetComp<OriginComp>();
@@ -124,9 +125,7 @@ public sealed partial class OriginComp
             return;
         }
         if(id=="detectThoughts"){
-            var mood=p.needs.mood;
-            var thought=mood.thoughts.memories.Memories.OrderBy(h=>h.MoodOffset()).FirstOrDefault();
-            MoteMaker.ThrowText(p.DrawPos,p.Map,$"Mood {mood.CurLevelPercentage:P0} · "+(thought?.LabelCap.ToString()??"No memory"));
+            ReadThoughts(p);
             return;
         }
         int radius=UtilityData.Book[id].radius;
@@ -135,7 +134,7 @@ public sealed partial class OriginComp
         foreach(var q in Caster.Map.mapPawns.AllPawnsSpawned.ToArray()){
             if(!VisiblePawn(q) || !InSight(p,q,radius))continue;
             var other=q.GetComp<OriginComp>();
-            if(other==null || id.StartsWith("detect") && other.DivinationHidden)continue;
+            if(other==null || id.StartsWith("detect") && OracleBlocked(q))continue;
             string label=null;
             if(id=="calm" && Friendly(q)){
                 if(q.MentalState is CombatMind mind)mind.RecoverFromState();

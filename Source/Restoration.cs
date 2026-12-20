@@ -22,6 +22,7 @@ public sealed partial class OriginComp
         "HeartArteryBlockage" or "Carcinoma" or "Hypothermia" or "Heatstroke";
     static bool Remedy(string id,Hediff h)
     {
+        if(h.def.defName=="RR_Contagion")return id is "antidote" or "restore" or "heal" or "massHeal";
         if(h is Hediff_MissingPart || Hardware(h) || h.def.modContentPack?.IsCoreMod!=true ||
             h.Part!=null && !NaturalPath(h.pawn.health.hediffSet,h.Part))return false;
         if(h is Hediff_Injury scar)

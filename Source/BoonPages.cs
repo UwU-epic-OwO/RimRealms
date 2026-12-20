@@ -62,7 +62,7 @@ public sealed partial class OriginComp
         ("meldStone","Meld into Stone",3,592,"Transmutation","Beside a wall of stone or natural rock, shelter within the stone. Stay in place to avoid hostile searches and combat damage. Moving, attacking or casting ends the spell."),
         ("thaumaturgy","Thaumaturgy",0,593,"Transmutation","Your voice booms with supernatural authority. Double your social impact and improve your arrest success by 50%."),
         ("message","Message",0,594,"Transmutation","Whisper a warning to another ally. Break magical fear and grant +2 on saving throws for 6 seconds."),
-        ("sending","Sending",3,595,"Divination","Send reassurance to a distant ally in sight. Dispel magical fear and charm. The ally gains 6 mood and cannot be frightened for 30 seconds."),
+        ("sending","Sending",3,595,"Divination","Call a neutral or allied faction for diplomacy, or reassure your caravan’s conscious colonists and learn who is most wounded. A local ally instead gains 6 mood, sheds magical fear and charm and cannot be frightened for 30 seconds."),
         ("magicCircle","Magic Circle",3,596,"Abjuration","Ward a creature and visible allies within 4 cells against fear and charm. Undead and summoned attackers deal half damage to those protected."),
         ("dispelEvil","Dispel Evil and Good",5,597,"Abjuration","Break fear and charm on a creature. For 30 seconds, it resists necrotic and psychic damage and cannot be frightened or charmed.")
     };

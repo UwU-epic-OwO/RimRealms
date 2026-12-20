@@ -69,7 +69,7 @@ public sealed partial class OriginComp
     }
     internal static bool StrikeSpell(string id)=>id!=null && StrikeData.Info.ContainsKey(id);
     internal static string StrikeClasses(string id)=>StrikeData.Info[id].classes;
-    static bool StrikeSingle(string id)=>StrikeSpell(id) && !StrikeConcentration(id) && !StrikeCone(id) && StrikeData.Info[id].radius==0 && id is not ("produceFlame" or "scorchingSmite");
+    static bool StrikeSingle(string id)=>StrikeSpell(id) && !WeaponStrike(id) && !StrikeConcentration(id) && !StrikeCone(id) && StrikeData.Info[id].radius==0 && id is not ("produceFlame" or "scorchingSmite");
     static bool StrikeUpcast(string id)=>StrikeSpell(id) && (id is "magicMissile" or "chainLightning" || StrikeData.Info[id].extra>0);
     static string StrikeHigher(string id)=>id switch{
         "magicMissile"=>"Each rank above 1 adds another dart.",
@@ -81,7 +81,8 @@ public sealed partial class OriginComp
     static Ability? StrikeSave(string id)=>StrikeData.Info[id].save;
     static string StrikeRule(string id)=>id switch{
         "tollDead" or "disintegrate" or "acidSplash"=>"No damage",
-        "poisonSpray" or "sicknessRay" or "contagion"=>"No toxic buildup or slow",
+        "contagion"=>"No illness",
+        "poisonSpray" or "sicknessRay"=>"No toxic buildup or slow",
         "gustWind"=>"No push or slow",
         "divineWord"=>"Half damage and no stun",
         "ensnaringStrike"=>"Half damage and no restraint",
@@ -96,7 +97,7 @@ public sealed partial class OriginComp
         _=>"Half damage"
     };
     internal static D StrikeFamily(string id)=>StrikeData.Info[id].type;
-    int StrikeTier=>Build.Level>=17?4:Build.Level>=11?3:Build.Level>=5?2:1;
+    int StrikeTier=>EchoLevel>=17?4:EchoLevel>=11?3:EchoLevel>=5?2:1;
     int StrikeAmount(string id,int rank){
         var rule=StrikeData.Info[id];
         int level=Pages[DivineIndex(id)].rank;
@@ -110,7 +111,11 @@ public sealed partial class OriginComp
         if(id=="tollDead")detail=detail.Replace("or 16 if",$"or {16*StrikeTier} if");
         return detail+" The effect scales at character levels 5, 11 and 17.";
     }
-    bool StrikeTarget(string id,Pawn p)=>StrikeSpell(id) && OffensiveCandidate(p) &&
+    bool AlliedUndead(Pawn p)=>VisiblePawn(p) && p.Faction==Caster.Faction && !p.HostileTo(Caster) && Unliving(p);
+    bool StrikeTarget(string id,Pawn p)=>WeaponStrike(id)?p==Caster && !Primed:
+        id=="negativeFlood" && AlliedUndead(p)?p.GetComp<OriginComp>() is OriginComp t && t.TempHP<48:
+        StrikeSpell(id) && OffensiveCandidate(p) &&
+        (id!="contagion" || p.GetComp<OriginComp>()?.CanInfect==true) &&
         (id!="heatMetal" || CarriedMetal(p)) && (id!="callLightning" || !p.Position.Roofed(p.Map)) &&
         (id is not ("negativeFlood" or "harm" or "poisonSpray" or "sicknessRay" or "contagion") || p.RaceProps.IsFlesh && !Unliving(p));
 
@@ -144,7 +149,7 @@ public sealed partial class OriginComp
     }
     static bool StrikeCone(string id)=>id is "gustWind" or "burningHands" or "dragonBreath" or "coneCold" or "prismSpray";
     static bool StrikeConcentration(string id)=>id is "flameBlade" or "sunbeam" or "heatMetal" or "moonbeam" or "callLightning" or "tsunami" or "weird" or "stormVengeance";
-    static string StrikeDuration(string id)=>StrikeConcentration(id)?"12 seconds":null;
+    static string StrikeDuration(string id)=>id=="contagion"?"Up to 1 minute":WeaponStrike(id)?"Up to 30 seconds":StrikeConcentration(id)?"12 seconds":null;
     Pawn strikeAnchor;
     string strikeId;
     int strikeEnd,strikeNext,strikeRank,strikeDC;
@@ -156,6 +161,8 @@ public sealed partial class OriginComp
         Description="Release your concentration and stop further strikes.",Use=EndConcentration
     };
     void ExposeStrikeSpells(){
+        ExposeStrikeChoices();
+        ExposeContagion();
         Scribe_References.Look(ref strikeAnchor,"rrStrikeAnchor");
         Scribe_Values.Look(ref strikeId,"rrStrikeId");
         Scribe_Values.Look(ref strikeEnd,"rrStrikeEnd");
@@ -177,6 +184,16 @@ public sealed partial class OriginComp
     }
     void CastStrike(string id,Pawn p,int rank){
         int dc=SpellDC(id);
+        if(WeaponStrike(id)){
+            primedStrike=id;primeDC=dc;primeRank=rank;primeUntil=PowerTick+1800;
+            MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,Pages[DivineIndex(id)].name+" · armed");
+            return;
+        }
+        if(id=="negativeFlood" && AlliedUndead(p)){
+            p.GetComp<OriginComp>()?.GrantTemp(48,"Negative Energy Flood",PowerTick+1800);
+            CombatFeedback.Play(BattleCue.Grace,p.DrawPos,p.Map);
+            return;
+        }
         if(StrikeConcentration(id)){
             EndConcentration();
             strikeId=id;
@@ -206,16 +223,18 @@ public sealed partial class OriginComp
         }else if(id=="sunbeam")cells=BlastCells("lightningBolt",aim);
         else if(rule.radius>0)cells=GenRadial.RadialCellsAround(aim,rule.radius,true).Where(c=>FieldReaches(aim,c,map)).ToList();
         if(cells.Count==0)return;
-        bool danger=(StrikeCone(id) || id is "sunbeam" or "circleDeath" or "freezingSphere" or "fireStorm" or "meteorSwarm") &&
+        bool danger=HazardousStrike(id) &&
             cells.Any(c=>c.GetFirstPawn(map) is Pawn q && !q.HostileTo(Caster) && !(Pages[DivineIndex(id)].school=="Evocation" && Sculpted(q)));
         GenDraw.DrawFieldEdges(cells,danger?Color.red:Color.yellow);
     }
+    static bool HazardousStrike(string id)=>StrikeCone(id) || id=="sunbeam" ||
+        StrikeData.Info[id].radius>0 && id is not ("chromaticOrb" or "chainLightning");
     void StrikePulse(string id,Pawn p,int rank,int dc,int pulse){
         var map=Caster.Map;
         var center=p.Position;
         var rule=StrikeData.Info[id];
         var targets=new List<Pawn>{p};
-        bool hazardous=id is "circleDeath" or "freezingSphere" or "fireStorm" or "meteorSwarm" or "sunbeam" || StrikeCone(id);
+        bool hazardous=HazardousStrike(id);
         bool Exposed(Pawn q)=>q!=p && !q.Dead && !(Sculpted(q) && Pages[DivineIndex(id)].school=="Evocation");
         if(StrikeCone(id)){
             foreach(var q in map.mapPawns.AllPawnsSpawned){
@@ -260,11 +279,12 @@ public sealed partial class OriginComp
                 }
                 continue;
             }
-            if(id is "poisonSpray" or "sicknessRay" or "contagion"){
+            if(id=="contagion"){c?.ContractFever(Caster,dc);continue;}
+            if(id is "poisonSpray" or "sicknessRay"){
                 float toxin=.01f*amount*Mathf.Clamp01(1-q.GetStatValue(StatDefOf.ToxicResistance))*(c?.CloudkillFactor??1f);
                 if(toxin>0){
                     HealthUtility.AdjustSeverity(q,HediffDefOf.ToxicBuildup,toxin);
-                    if(id is "sicknessRay" or "contagion" && q.Spawned && !q.Dead)q.stances?.stagger.StaggerFor(id=="contagion"?720:180,.5f);
+                    if(id=="sicknessRay" && q.Spawned && !q.Dead)q.stances?.stagger.StaggerFor(180,.5f);
                 }
                 continue;
             }
@@ -281,7 +301,10 @@ public sealed partial class OriginComp
             }
             if(id=="meteorSwarm" && q.Spawned && !q.Dead)
                 SpellHit(q,"eruptEarth",new DamageInfo(DamageDefOf.Blunt,amount,.65f,-1,Caster));
-            if(id=="scorchingSmite" || (id=="produceFlame" && Rand.Chance(.2f)))
+            if(q.Dead && id is "negativeFlood" or "fingerDeath")BindVictim(q.Corpse);
+            if(id=="scorchingSmite" && q.Spawned && !q.Dead && FireUtility.CanEverAttachFire(q))
+                FireUtility.TryAttachFire(q,.35f,Caster);
+            if(id=="produceFlame" && Rand.Chance(.2f))
                 FireUtility.TryStartFireIn(center,map,.32f,Caster);
             if(saved || !q.Spawned || q.Map!=map || q.Dead || q.Downed)continue;
             switch(id){

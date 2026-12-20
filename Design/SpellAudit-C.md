@@ -14,7 +14,7 @@ Handlers include [ControlSpells](../Source/ControlSpells.cs), [AnimalSpells](../
 | Bane | Adapted | Up to three foes suffer a save penalty and weaker weapon damage. Weapon power substitutes for an accuracy penalty. |
 | Bless | Adapted | Grants a fixed melee and shooting accuracy boost to three allies. No saving throw bonus. |
 | Charm Person | Adapted | Pacifies a humanlike foe until hurt without switching faction. Social interactions remain unchanged. |
-| Command | Redesign | Stuns one humanlike foe for three seconds. Add commands to flee, approach or drop a weapon. |
+| Command | Complete | Order a humanlike foe to halt, drop an eligible weapon or kneel. |
 | Dissonant Whispers | Complete | Psychic injury accompanies a forced retreat. A successful save halves damage and prevents flight. |
 | Heroism | Complete | Stops fear and refreshes temporary HP every six seconds. A stronger pool survives the refresh. |
 | Hex | Adapted | Repeated weapon hits on the cursed foe gain damage once per second. No transfer on death. |
@@ -24,7 +24,7 @@ Handlers include [ControlSpells](../Source/ControlSpells.cs), [AnimalSpells](../
 | Calm Emotions | Adapted | Clears magical fear and charm and reduces nearby allies’ mental break thresholds. Existing ordinary mental breaks persist. |
 | Enthrall | Redesign | Area pacification duplicates other charms. Redirect attention toward a speaker or away from a rescue. |
 | Hold Person | Complete | Paralyzes a humanlike target under concentration with repeat Wisdom saves. |
-| Suggestion | Redesign | Stops one foe fighting until harmed. Give the caster a choice of safe orders. |
+| Suggestion | Adapted | Order a foe to stand down, disarm or withdraw. Harm ends the effect. |
 | Tasha's Mind Whip | Adapted | Psychic damage plus a brief movement halt and reaction lock replace turn restrictions. |
 | Zone of Truth | Redesign | Gives allies social and trade bonuses. It never detects deception. Use it in interrogation or negotiations. |
 | Charm Monster | Adapted | A broader pacification that reaches beasts and transformed opponents. No faction change. |
@@ -32,12 +32,12 @@ Handlers include [ControlSpells](../Source/ControlSpells.cs), [AnimalSpells](../
 | Confusion | Complete | Repeatedly rolls among four action outcomes, including ordinary activity. The victim can save again. |
 | Dominate Beast | Redesign | A controlled animal periodically delivers a psychic hit. Let the animal use its actual attacks. |
 | Dominate Person | Redesign | A subdued humanlike target channels psychic attacks against its side. Allow restricted combat orders with its weapon. |
-| Geas | Redesign | Cancels one weapon hit in the next minute. Replace this with a persistent prohibition and a consequence for disobedience. |
+| Geas | Adapted | For one minute, thwart a direct sharp or blunt hit every six seconds and inflict 24 psychic damage on the offender. Remove Curse ends the prohibition. |
 | Hold Monster | Complete | Sustains paralysis on a living opponent across forms until release or a successful save. |
-| Modify Memory | Redesign | Temporarily pacifies a humanlike foe. No memory changes occur. Offer selection of a specific mood memory. |
+| Modify Memory | Complete | Erase a chosen temporary negative mood memory while preserving history and relationships. Alternatively weaken prisoner resistance or will, recruit an eligible prisoner at zero resistance or strengthen slave suppression. |
 | Synaptic Static | Adapted | Area psychic damage reduces subsequent weapon damage for twelve seconds. A save halves damage and avoids the penalty. |
 | Irresistible Dance | Adapted | Action lock begins without a save. The first escape attempt comes three seconds later. No dancing animation. |
-| Mass Suggestion | Redesign | Pacifies up to twelve foes until harmed. Needs the same order choices as Suggestion. |
+| Mass Suggestion | Adapted | Give up to twelve foes the same order to stand down, disarm or withdraw. Harm breaks the effect on the victim. |
 | Antipathy/Sympathy | Redesign | Only the fear aspect exists. Add attraction toward a selected creature or location. |
 | Befuddlement | Adapted | A psychic blow interrupts casting and blocks new spells for thirty seconds. Mental attributes stay intact. |
 | Dominate Monster | Redesign | A living foe delivers stronger psychic attacks. Reuse the target’s combat capabilities and limit which powers can be ordered. |
@@ -53,7 +53,7 @@ Handlers include [SpellActions](../Source/SpellActions.cs), [DivineCombat](../So
 
 | Spell | Rating | Effect and assessment |
 | --- | --- | --- |
-| Acid Splash | Complete | Scaling acid burst affects nearby enemies with individual Dexterity saves. |
+| Acid Splash | Complete | A scaling acid burst can catch allies. Each creature makes a Dexterity save. |
 | Eldritch Blast | Adapted | Gains extra force beams by character level. All beams focus on one foe. |
 | Fire Bolt | Complete | A physical projectile can miss, intercept another target and start a fire. |
 | Light | Complete | Creates a fuel-free lamp with an eight-cell light radius. Uses actual map illumination. |
@@ -68,14 +68,14 @@ Handlers include [SpellActions](../Source/SpellActions.cs), [DivineCombat](../So
 | Guiding Bolt | Complete | A radiant strike marks its victim for one stronger follow-up hit. |
 | Hellish Rebuke | Complete | Recent damage opens a short retaliation window against the attacker. Supports automatic casting and half damage on a save. |
 | Magic Missile | Complete | Guaranteed force darts scale in number and respect Shield. The salvo focuses on one target. |
-| Searing Smite | Redesign | A direct adjacent fire spell ignites the victim’s cell. Arm a weapon hit and sustain burning instead. |
+| Searing Smite | Complete | The next damaging melee weapon hit adds fire damage and ignites a flammable victim. |
 | Thunderwave | Complete | A short cone deals thunder damage and pushes creatures on failed saves. |
 | Continual Flame | Adapted | A golden lamp burns without fuel for one colony year. Long-lived colony lighting replaces permanence. |
 | Darkness | Adapted | Produces ordinary smoke that interferes with shooting and disperses naturally. No supernatural darkness or light cancellation. |
 | Flame Blade | Adapted | Repeated adjacent fire strikes end outside reach. The caster never equips a blade. |
 | Gust of Wind | Adapted | A short cone pushes and slows creatures. It leaves no sustained wind corridor. |
 | Melf's Acid Arrow | Adapted | Two successive acid hits resolve together. The second is never delayed. |
-| Moonbeam | Adapted | A moving beam tracks a foe and exposes its form on failure. It cannot be positioned independently. |
+| Moonbeam | Adapted | A moving beam tracks a foe and exposes its form on failure. Allies can be caught in the beam, which cannot be positioned independently. |
 | Scorching Light | Complete | A compact radiant burst hits nearby enemies and allows half damage on saves. |
 | Scorching Ray | Complete | Multiple fiery rays scale by rank and can endanger nearby pawns and buildings. |
 | Shatter | Complete | A thunder burst damages structures twice as hard and counts multi-cell buildings only once. |
@@ -102,7 +102,7 @@ Handlers include [SpellActions](../Source/SpellActions.cs), [DivineCombat](../So
 | Wall of Ice | Adapted | Seven solid ice panels block movement. There is no freezing burst on breakage. |
 | Arcane Sword | Adapted | An anchored sword hits the nearest enemy repeatedly with high armor penetration. No manual repositioning. |
 | Delayed Blast Fireball | Adapted | A six-second fuse ends in a fiery explosion. Breaking concentration quenches it without detonation. |
-| Divine Word | Adapted | A radiant area hit checks vitality for an extra stun. No banishment or multiple severity tiers. |
+| Divine Word | Adapted | A radiant burst can catch allies and checks vitality for an extra stun. No banishment or multiple severity tiers. |
 | Fire Storm | Adapted | A single circular area burns creatures and terrain. No custom footprint. |
 | Forcecage | Adapted | Nearby foes become individually incapacitated and protected from direct damage. An actual cage never blocks the passage. |
 | Prismatic Spray | Adapted | Each creature in a cone rolls an elemental damage type. Special ray conditions are absent. |
@@ -142,13 +142,11 @@ Handlers include [ControlSpells](../Source/ControlSpells.cs), [BoonSpells](../So
 | Programmed Illusion | Redesign | Cancels the next weapon hit of nearby foes. No stored trigger or configurable apparition exists. |
 | Mirage Arcane | Redesign | Applies movement and combat penalties to a group. A lasting false landscape should influence movement through a place. |
 | Project Image | Redesign | Pacifies nearby enemies at range. Add a remote projection with perception or interaction. |
-| Simulacrum | Adapted | A temporary worker copies skill levels and has its own psychic attack. It inherits neither equipment nor spell preparation. |
-| Weird | Adapted | Recurring psychic bursts briefly stun foes that fail saves. There is no individualized fear response. |
+| Simulacrum | Adapted | A temporary worker copies skills, eligible Sneak Attack and Radiant Strike effects, and prepared direct attack spells through rank three. It has six spell ranks to spend over its lifetime. |
+| Weird | Adapted | Recurring psychic bursts can briefly stun any creature that fails its save, including allies. There is no individualized fear response. |
 
-## Decisions worth making together
+## Implementation notes
 
-1. Should domination enable limited orders, and should a victim’s equipment, consumables or class charges be spendable? A restricted attack and movement mode would also serve Magic Jar.
-2. Should Modify Memory permit erasing witnessed atrocities and relationship memories, or only ordinary temporary mood memories?
-3. Should decoys attract attacks, and should false terrain affect enemy pathfinding? A single perception rule could cover several illusions, invisibility and truesight.
-4. Which battlefield spells need manual placement, retargeting or stored triggers? Start with Blade Barrier, Arcane Hand, Programmed Illusion and Magic Mouth.
-5. Should the higher-rank area spells share a friendly-fire policy? Creature-centered strikes sometimes filter allies while other cones and blasts can harm them.
+Modify Memory preserves social relationships. Full possession controls and protection against social penalties for deaths under magical control remain pending. Decoys, false terrain and manually redirected persistent effects still need shared handling.
+
+See [ControlDirectives](../Source/ControlDirectives.cs), [Simulacrum](../Source/Simulacrum.cs) and the [spell decisions](SpellDecisions.md).

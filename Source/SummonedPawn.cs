@@ -131,6 +131,7 @@ public sealed partial class SummonedPawn : Pawn
             return;
         }
         base.TickInterval(delta);
+        if(Spawned && SpiritId=="simulacrum")this.GetComp<OriginComp>().TickEcho();
         if(Spawned && SpiritId!=null)TickSpiritPower(delta);
     }
     public override void Kill(DamageInfo? dinfo,Hediff exactCulprit=null)=>Dissolve();
@@ -185,6 +186,7 @@ public sealed partial class SummonedPawn : Pawn
         };
         foreach(var g in PawnAttackGizmoUtility.GetAttackGizmos(this))yield return g;
         if(Aspect!=null)yield return SpiritToggle();
+        if(SpiritId=="simulacrum")foreach(var command in this.GetComp<OriginComp>().EchoCommands())yield return command;
         if(equipment!=null)foreach(var g in equipment.GetGizmos())yield return g;
         if(RaceProps.Humanlike && SpiritId!="beast")yield return new Command_Action{
             defaultLabel="Equip gear",defaultDesc="Choose clothing, armor or a weapon on the ground.",

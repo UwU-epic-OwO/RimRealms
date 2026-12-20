@@ -16,7 +16,7 @@ public sealed partial class OriginComp
         ("guardianFaith","Guardian of Faith",4,559,"Conjuration","A spectral guardian strikes the nearest enemy for 28 radiant damage every 2 seconds. It vanishes after three attacks."),
         ("conjureAnimals","Conjure Animals",3,560,"Conjuration","A spectral pack lashes out at enemies for 13 slashing damage every 2 seconds. These spirits leave no bodies."),
         ("conjureWoodland","Conjure Woodland Beings",4,561,"Conjuration","Forest spirits batter enemies for 16 force damage every 2 seconds. A failed save also briefly roots the victim."),
-        ("conjureMinor","Conjure Minor Elementals",4,562,"Conjuration","Frost spirits deal 19 cold damage to enemies every 2 seconds. A failed save halves their speed for 2 seconds."),
+        ("conjureMinor","Conjure Minor Elementals",4,562,"Conjuration","Frost spirits circle you, following as you move. Once per second, when you hit an enemy within the circle with a weapon, the spirits deal 19 extra cold damage. Every 2 seconds, enemies in the circle must save or move at half speed for 2 seconds."),
         ("faithfulHound","Faithful Hound",4,563,"Conjuration","An unseen watchdog bites the nearest enemy within reach for 22 piercing damage every 2 seconds."),
         ("wallThorns","Wall of Thorns",6,564,"Conjuration","You call up a ring of thorns. Every 2 seconds, creatures on its outer rim take 24 slashing damage. A failed save also briefly roots them."),
         ("earthquake","Earthquake",8,565,"Transmutation","The ground heaves every 2 seconds for 18 blunt damage. A failed save knocks the creature prone for 1 second. Each tremor also deals 80 damage to structures."),
@@ -44,7 +44,7 @@ public sealed partial class OriginComp
             ["guardianFaith"]=("Cleric",DamageFamily.Radiant,Ability.DEX,5,28,24),
             ["conjureAnimals"]=("Druid Ranger",DamageFamily.Slashing,Ability.DEX,4,13,16),
             ["conjureWoodland"]=("Druid Ranger",DamageFamily.Force,Ability.WIS,4,16,16),
-            ["conjureMinor"]=("Druid Wizard",DamageFamily.Cold,Ability.DEX,4,19,12),
+            ["conjureMinor"]=("Druid Wizard",DamageFamily.Cold,Ability.DEX,4,19,30),
             ["faithfulHound"]=("Wizard",DamageFamily.Piercing,Ability.DEX,3,22,30),
             ["wallThorns"]=("Druid",DamageFamily.Slashing,Ability.DEX,4,24,16),
             ["earthquake"]=("Cleric Druid Sorcerer",DamageFamily.Bludgeoning,Ability.DEX,7,18,10),
@@ -62,7 +62,7 @@ public sealed partial class OriginComp
     internal static bool ZoneSpell(string id)=>id!=null && ZoneData.Rules.ContainsKey(id);
     internal static string ZoneClasses(string id)=>ZoneData.Rules[id].classes;
     internal static DamageFamily ZoneFamily(string id)=>ZoneData.Rules[id].type;
-    static int ZoneRange(string id)=>id=="earthquake"?30:24;
+    static int ZoneRange(string id)=>id=="conjureMinor"?0:id=="earthquake"?30:24;
     static float ZoneRadius(string id)=>ZoneData.Rules[id].radius;
     static Ability? ZoneSave(string id)=>ZoneData.Rules[id].save;
     static bool ZoneConcentration(string id)=>ZoneSpell(id);
@@ -70,7 +70,8 @@ public sealed partial class OriginComp
     static string ZoneRule(string id)=>id switch{
         "sleetStorm" or "stinkCloud" or "faerieFire"=>"Negates this pulse",
         "conjureFey" or "conjureElemental" or "arcaneHand" or "reverseGravity"=>"Half damage and no control",
-        "conjureWoodland" or "wallThorns" or "earthquake" or "insectPlague" or "conjureMinor"=>"Half damage and no control",
+        "conjureMinor"=>"Avoid the slow",
+        "conjureWoodland" or "wallThorns" or "earthquake" or "insectPlague"=>"Half damage and no control",
         _=>"Half damage"
     };
 }

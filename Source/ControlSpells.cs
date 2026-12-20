@@ -24,7 +24,22 @@ public sealed partial class OriginComp
     string controlId;
     int controlEnd,controlPulse,controlDC;
     int sliverEnd,mockeryEnd,staticEnd,controlWounds,charmWakeEnd;
-    int curseEnd,baneEnd,blindEnd,befuddleEnd,geasEnd,slowEnd,phaseEnd,hexReady;
+    int curseEnd,baneEnd,blindEnd,befuddleEnd,illusionGuardEnd,slowEnd,phaseEnd,hexReady;
+    int geasEnd,geasReady;
+    bool geasBacklash;
+    bool Cursable=>geasEnd>PowerTick || curseEnd>PowerTick || baneEnd>PowerTick;
+    void BreakCurses(){
+        geasEnd=geasReady=curseEnd=baneEnd=0;
+        geasBacklash=false;
+    }
+    // Resolve retaliation outside the original damage stack, even on unclassed raiders.
+    void TickGeas(){
+        if(!geasBacklash)return;
+        geasBacklash=false;
+        if(!Caster.Spawned || Caster.Dead || Caster.Downed)return;
+        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,"Geas · backlash");
+        SpellHit(Caster,"geas",new DamageInfo(RadiantDamage,24,.3f,-1,Caster));
+    }
     bool ControlPhased=>phaseEnd>PowerTick;
     bool BlockedByConfusion=>befuddleEnd>PowerTick;
     internal double ControlFactor(string stat){
@@ -49,11 +64,16 @@ public sealed partial class OriginComp
         Description="Release your concentration and end this spell on all its targets.",Use=EndConcentration
     };
     void ExposeControlSpells(){
+        ExposeDirectives();
         Scribe_Values.Look(ref curseEnd,"rrControlcurseEnd");
         Scribe_Values.Look(ref baneEnd,"rrControlbaneEnd");
         Scribe_Values.Look(ref blindEnd,"rrControlblindEnd");
         Scribe_Values.Look(ref befuddleEnd,"rrControlbefuddleEnd");
-        Scribe_Values.Look(ref geasEnd,"rrControlgeasEnd");
+        // Older saves used the same one-hit ward for Geas and Programmed Illusion.
+        Scribe_Values.Look(ref illusionGuardEnd,"rrControlgeasEnd");
+        Scribe_Values.Look(ref geasEnd,"rrGeasUntil");
+        Scribe_Values.Look(ref geasReady,"rrGeasReady");
+        Scribe_Values.Look(ref geasBacklash,"rrGeasBacklash");
         Scribe_Values.Look(ref slowEnd,"rrControlslowEnd");
         Scribe_Values.Look(ref phaseEnd,"rrControlphaseEnd");
         Scribe_Values.Look(ref hexReady,"rrControlhexReady");
@@ -82,8 +102,14 @@ public sealed partial class OriginComp
     }
     void ControlAttack(ref DamageInfo hit){
         if(hit.Amount<=0)return;
-        if(geasEnd>PowerTick){
-            geasEnd=0;
+        if(geasEnd>PowerTick && geasReady<=PowerTick){
+            geasReady=PowerTick+360;
+            geasBacklash=true;
+            hit.SetAmount(0);
+            return;
+        }
+        if(illusionGuardEnd>PowerTick){
+            illusionGuardEnd=0;
             hit.SetAmount(0);
             return;
         }
@@ -98,13 +124,14 @@ public sealed partial class OriginComp
 
     static bool FearSpell(string id)=>id is "antipathy" or "majorImage" or "fear" or "compulsion" or "eyebite" or "whispers" or "phantasmalKiller";
     static bool Domination(string id)=>id is "dominatePerson" or "dominateMonster" or "dominateBeast";
-    static bool CharmSpell(string id)=>Domination(id) || id is "modifyMemory" or "projectImage" or "enthrall" or "massSuggestion" or "suggestion" or "charmMonster" or "charmPerson" or "hypnoticPattern";
+    static bool CharmSpell(string id)=>Domination(id) || id is "projectImage" or "enthrall" or "massSuggestion" or "suggestion" or "charmMonster" or "charmPerson" or "hypnoticPattern";
     bool ControlTarget(string id,Pawn p){
+        if(id=="modifyMemory")return CanRewrite(p) && SelectedMemoryValid(p);
         if(!OffensiveCandidate(p) || p.GetComp<OriginComp>() is not OriginComp target || target.ControlPhased)return false;
         if(id is "forcecage" or "imprisonment" or "entangle" or "slow" or "banishment" or "maze" or "bestowCurse" or "hex" or "bane")return true;
         if(!p.RaceProps.IsFlesh || Unliving(p) || p.GetStatValue(StatDefOf.PsychicSensitivity)<=0)return false;
         if(id=="dominateBeast" && (target.FormHumanlike || !(target.HasForm?target.FormRace?.race?.Animal==true:p.RaceProps.Animal)))return false;
-        if(id is "modifyMemory" or "command" or "dominatePerson" or "charmPerson" && !target.FormHumanlike)return false;
+        if(id is "command" or "dominatePerson" or "charmPerson" && !target.FormHumanlike)return false;
         if(id is "hypnoticPattern" or "colorSpray" && !p.health.capacities.CapableOf(PawnCapacityDefOf.Sight))return false;
         if(CharmSpell(id) || FearSpell(id))return !p.InMentalState && target.CanInfluence(FearSpell(id));
         return id!="sleep" || p.Awake();
@@ -117,6 +144,7 @@ public sealed partial class OriginComp
         "psychicScream"=>8,_=>0
     };
     void CastControl(string id,Pawn p,int rank){
+        if(id=="modifyMemory"){Forget(p);return;}
         bool focus=ControlConcentration(id);
         if(focus)EndConcentration();
         int dc=SpellDC(id),end=PowerTick+(id=="imprisonment"?2500:60*ControlSeconds(id));
@@ -140,13 +168,15 @@ public sealed partial class OriginComp
             if(damage==0)CombatFeedback.Play(BattleCue.Focus,victim.DrawPos,victim.Map,false);
             if(CharmSpell(id))target.charmWakeEnd=Domination(id)?0:end;
             switch(id){
-                case "programmedIllusion":case "geas":target.geasEnd=end;break;
+                case "programmedIllusion":target.illusionGuardEnd=end;break;
+                case "geas":target.geasEnd=end;target.geasReady=0;break;
                 case "colorSpray":target.blindEnd=Math.Max(target.blindEnd,end);target.Invalidate();break;
                 case "befuddlement":target.befuddleEnd=end;target.CancelCast();break;
                 case "minorIllusion":case "mockery":target.mockeryEnd=end;break;
                 case "mindSliver":target.sliverEnd=end;break;
                 case "synapticStatic":target.staticEnd=end;break;
-                case "symbol":case "command":case "psychicScream":
+                case "command":case "suggestion":case "massSuggestion":Obey(victim,target,id,end);break;
+                case "symbol":case "psychicScream":
                     target.CancelCast();
                     target.ApplyControl(Condition.Stunned,end-PowerTick,Caster);
                     break;
@@ -184,6 +214,9 @@ public sealed partial class OriginComp
         controlEnd=controlPulse=controlDC=0;
     }
     void TickControlSpells(){
+        if(chosenMemory!=null && spells?.cast!="modifyMemory" && !Approaching){
+            chosenMemory=null;memoryDef=null;
+        }
         if(!ControlFocused)return;
         if(!Ready || entranced==null || PowerTick>=controlEnd){EndControlSpell();return;}
         string id=controlId;

@@ -33,6 +33,7 @@ public sealed class JobGiver_CombatMind : ThinkNode_JobGiver
 {
     protected override Job TryGiveJob(Pawn pawn){
         if(pawn.MentalState is not CombatMind mind)return null;
+        if(pawn.GetComp<OriginComp>()?.OrderedRetreat(mind) is Job withdrawal)return withdrawal;
         if(mind.Fear && mind.causedByPawn is { Spawned:true } source && source.Map==pawn.Map &&
            FleeUtility.FleeJob(pawn,source,12) is Job flee){
             flee.exitMapOnArrival=false;
@@ -144,6 +145,7 @@ public sealed partial class OriginComp
         }else if(ownsLock){path.debugDisabled=false;ownsLock=false;}
     }
     void TickConditions(){
+        TickGeas();
         if(Caster.MentalState is CombatMind m)m.CheckEnd();
         if((haltEnd|rootEnd|gripEnd|proneEnd)==0 && !ownsLock)return;
         bool changed=false;
@@ -168,7 +170,7 @@ public sealed partial class OriginComp
         void Info(string label,int end){
             if(end>PowerTick)title=(title==null?"":title+"   ·   ")+label+" "+Remaining(end);
         }
-        Info("Halted",haltEnd);Info("Restrained",rootEnd);Info("Grappled",gripEnd);Info("Prone",proneEnd);
+        Info("Geas",geasEnd);Info("Halted",haltEnd);Info("Restrained",rootEnd);Info("Grappled",gripEnd);Info("Prone",proneEnd);
         if(Caster.MentalState is CombatMind m)Info(m.Fear?"Frightened":"Charmed",m.until);
         return title;
     }

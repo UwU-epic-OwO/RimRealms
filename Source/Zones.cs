@@ -9,7 +9,7 @@ namespace RimDND;
 public sealed partial class OriginComp
 {
     string zoneId;
-    int zoneEnd,zoneNext,zoneDC,zoneMap,zoneBlows,zoneDraw;
+    int zoneEnd,zoneNext,zoneDC,zoneMap,zoneBlows,zoneDraw,zoneWeaponReady;
     IntVec3 zoneCenter,zoneDrift;
     bool ZoneFocused=>zoneId!=null;
     string ZoneFocusName=>ZoneFocused?Pages[DivineIndex(zoneId)].name:"";
@@ -25,6 +25,7 @@ public sealed partial class OriginComp
         Scribe_Values.Look(ref zoneDC,"rrZoneDC");
         Scribe_Values.Look(ref zoneMap,"rrZoneMap");
         Scribe_Values.Look(ref zoneBlows,"rrZoneBlows");
+        Scribe_Values.Look(ref zoneWeaponReady,"rrZoneWeaponReady");
         Scribe_Values.Look(ref zoneCenter,"rrZoneCenter");
         Scribe_Values.Look(ref zoneDrift,"rrZoneDrift");
     }
@@ -46,6 +47,7 @@ public sealed partial class OriginComp
         zoneDC=SpellDC(id);
         zoneNext=zoneDraw=PowerTick;
         zoneBlows=0;
+        zoneWeaponReady=0;
         var delta=cell-Caster.Position;
         zoneDrift=new IntVec3(Math.Sign(delta.x),0,Math.Sign(delta.z));
         Cue(BattleCue.Cast);
@@ -81,12 +83,22 @@ public sealed partial class OriginComp
         bool hazard=!ZoneFriendly(id) && cells.Any(c=>c.GetFirstPawn(map) is Pawn q && !q.HostileTo(Caster));
         GenDraw.DrawFieldEdges(cells,hazard?Color.red:Color.yellow);
     }
+    void MinorElementalHit(Pawn victim){
+        const string id="conjureMinor";
+        if(zoneId!=id || zoneEnd<=PowerTick || zoneWeaponReady>PowerTick || !Ready || !Caster.Spawned ||
+            zoneMap!=Caster.Map.uniqueID || !Caster.Position.InHorDistOf(victim.Position,ZoneRadius(id)) ||
+            !FieldReaches(Caster.Position,victim.Position,Caster.Map))return;
+        zoneWeaponReady=PowerTick+60;
+        StrikeTrace(Caster.Position,victim,D.Cold,true);
+        SpellHit(victim,id,new DamageInfo(DefDatabase<DamageDef>.GetNamed("Frostbite"),ZoneData.Rules[id].damage,.35f,-1,Caster));
+    }
     void TickZoneSpells(){
         if(!ZoneFocused)return;
         if(!Ready || !Caster.Spawned || Caster.Map.uniqueID!=zoneMap || !ZoneSpell(zoneId) || !zoneCenter.InBounds(Caster.Map)){
             EndZoneFocus();return;
         }
         string id=zoneId;
+        if(id=="conjureMinor")zoneCenter=Caster.Position;
         if(PowerTick>=zoneEnd){
             EndZoneFocus();
             if(id=="delayedFireball")ZonePulse(id);
@@ -195,7 +207,7 @@ public sealed partial class OriginComp
                     case "spikeGrowth":case "insectPlague":case "conjureMinor":p.stances?.stagger.StaggerFor(120,.5f);break;
                 }
             }
-            if(rule.damage<=0)continue;
+            if(rule.damage<=0 || id=="conjureMinor")continue;
             StrikeTrace(center,p,kind,single);
             SpellHit(p,effect,new DamageInfo(wound,saved?rule.damage/2:rule.damage,id=="arcaneSword"?.9f:.35f,-1,Caster));
             if(id=="guardianFaith" && ++zoneBlows>=3)EndZoneFocus();

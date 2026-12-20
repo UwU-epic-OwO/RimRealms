@@ -35,7 +35,7 @@ internal sealed class FormChoice : Window
             Text.Anchor=TextAnchor.MiddleLeft;
             OverviewWash(new(-30,0,r.width+60,88),new Color(.01f,.02f,.04f,.55f));
             DivineArt.Draw(59,22,17,60,1);
-            Label(96,14,r.width-144,source switch{"wild"=>"Wild Shape","poly"=>"Polymorph","truePoly"=>"True Polymorph",_=>"Shapechange"},gold,true);
+            Label(96,14,r.width-144,source switch{"wild"=>"Wild Shape","animalShapes"=>"Animal Shapes","poly"=>"Polymorph","truePoly"=>"True Polymorph",_=>"Shapechange"},gold,true);
             Label(96,49,r.width-118,poly?"Replace all six scores. Hostile creatures can resist with Wisdom.":"Keep Intelligence, Wisdom and Charisma. Take the body's physical scores.",Color.white);
             OverviewRule(26,88,r.width-52);
             float width=r.width-60;

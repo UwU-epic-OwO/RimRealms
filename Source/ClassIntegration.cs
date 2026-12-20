@@ -44,6 +44,7 @@ public sealed partial class OriginComp
         ExposeBoons();
         Scribe_Collections.Look(ref utilityEffects,"rrUtilityEffects",LookMode.Value,LookMode.Value);
         ExposeAnimals();
+        ExposeEcho();
         ExposeCraft();
         ExposeHighMagic();
         ExposeWays();
@@ -156,6 +157,7 @@ public sealed partial class OriginComp
     public override void CompTickInterval(int delta)
     {
         TickConditions();
+        TickContagion();
         TickBoons();
         TickAnimalMessenger();
         TickCraft();
@@ -200,6 +202,7 @@ public sealed partial class OriginComp
     internal void OpenPlanner() => Find.WindowStack.Add(new ClassWindow(this));
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {
+        foreach(var command in AnimalCommands())yield return command;
         if(DeveloperXP() is Gizmo dev)yield return dev;
         if(HasForm && Caster.Faction==Faction.OfPlayer && !Caster.IsPrisoner && CanDismissForm)
             yield return new Command_Action{

@@ -33,6 +33,7 @@ public sealed partial class SummonedPawn
             case "aberration": Train(SkillDefOf.Intellectual,16);Train(SkillDefOf.Shooting,12);break;
         }
         GenSpawn.Spawn(pawn,cell,caster.Map);
+        if(id=="simulacrum")pawn.GetComp<OriginComp>().Imprint(caster.GetComp<OriginComp>());
         CombatFeedback.Play(BattleCue.Grace,pawn.DrawPos,pawn.Map,true);
         return pawn;
     }

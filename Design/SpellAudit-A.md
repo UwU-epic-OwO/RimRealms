@@ -1,6 +1,6 @@
 # Spell audit · Conjuration and Necromancy
 
-This design review uses commit `de342df` as the baseline, updated for the first Wish pass. Ratings describe the RimWorld experience. Complete means the central fantasy works through existing mechanics. Adapted indicates an intentional simplification. Redesign flags a weak or overlapping effect. Deferred identifies a missing dependency while recording what players can use now.
+This design review uses commit `de342df` as the baseline, updated for the Wish, strike and scouting passes. Ratings describe the RimWorld experience. Complete means the central fantasy works through existing mechanics. Adapted indicates an intentional simplification. Redesign flags a weak or overlapping effect. Deferred identifies a missing dependency while recording what players can use now.
 
 ## Conjuration
 
@@ -10,14 +10,14 @@ Travel and logistics use [Conjuration](../Source/Conjuration.cs), [WaySpells](..
 | --- | --- | --- |
 | Mage Hand | Adapted | Retrieve up to 5 kg from a visible stack. Respects reservations and leaves the remainder in place. Limited to fetching. |
 | Produce Flame | Adapted | Throw a scaling fire attack with ignition chance. No carried light mode. |
-| Ensnaring Strike | Redesign | A direct hit pierces and restrains. Move the trigger onto a weapon hit to distinguish it from Entangle. |
+| Ensnaring Strike | Complete | Arms the next damaging weapon hit to pierce and restrain a foe. |
 | Entangle | Complete | Roots foes in a cluster. They can still fight, so placement matters. |
 | Find Familiar | Adapted | A persistent cat grants sight nearby. No shared camera or alternative forms. |
 | Floating Disk | Adapted | Triples carrying capacity through the hauler's own stat. No independently moving disk. |
 | Fog Cloud | Complete | Uses ordinary smoke for shot obstruction, turret interference and dissipation. |
 | Goodberry | Adapted | Produces ten real edible berries. They have ordinary nutrition and no medicinal effect. |
 | Grease | Complete | Places slick ground with stagger and movement penalties. A new patch replaces the old one. |
-| Ice Knife | Adapted | The shard bursts for cold damage on nearby enemies. The initial piercing hit and friendly splash are absent. |
+| Ice Knife | Adapted | The shard bursts for cold damage and can catch allies. It lacks an initial piercing hit. |
 | Unseen Servant | Complete | A persistent noncombat worker takes simple chores including cleaning, hauling and firefighting. |
 | Cloud of Daggers | Complete | Cutting pulses keep their schedule when the caster moves the blades. Movement costs no new slot. |
 | Find Steed | Deferred | A draftable spirit horse hauls and staggers targets. Actual riding awaits a mount adapter. |
@@ -32,9 +32,9 @@ Travel and logistics use [Conjuration](../Source/Conjuration.cs), [WaySpells](..
 | Spirit Guardians | Adapted | Radiant pulses follow the caster for ten seconds. No slowing aura. |
 | Stinking Cloud | Adapted | Living targets can lose a second to each pulse. Stun stands in for retching. |
 | Summon Fey | Complete | A draftable woodland worker tends crops and adds piercing damage on hit. |
-| Tidal Wave | Adapted | A brief impact pushes nearby foes. It does not extinguish fire. |
+| Tidal Wave | Adapted | A brief impact can catch allies as well as foes. It does not extinguish fire. |
 | Black Tentacles | Complete | Tentacles slow and batter occupants. Repeat saves allow escape. |
-| Conjure Minor Elementals | Redesign | A stationary cold field damages and slows enemies. Consider imbuing the caster's attacks to distinguish this from other zones. |
+| Conjure Minor Elementals | Complete | Frost spirits follow the caster, slowing foes and adding 19 cold damage to a nearby weapon hit once per second. |
 | Conjure Woodland Beings | Adapted | A stationary field batters and roots foes. It cannot accompany a moving party. |
 | Dimension Door | Complete | Bypasses walls to explored ground with one adjacent passenger. Both landing spots must remain open. |
 | Faithful Hound | Redesign | A stationary watchdog damages one foe per pulse. Add a detection or warning function beyond another attack zone. |
@@ -92,11 +92,11 @@ The revival and servant rules live in [DivineReturn](../Source/DivineReturn.cs),
 | Animate Dead | Complete | Binds a draftable laborer while preserving the original body for revival. Gear drops on release. |
 | Bestow Curse | Adapted | A single curse weakens saves and weapon damage. No selectable curse. |
 | Revivify | Complete | A one-minute rescue window requires a fresh body and viable organs. |
-| Speak with Dead | Redesign | Reports identity, history and wounds from a humanlike corpse. Tactical intelligence would give the conversation stakes. |
+| Speak with Dead | Adapted | A humanlike corpse that has not dried out recalls its history, skills and wounds. Some remember an existing site belonging to their faction. |
 | Vampiric Touch | Adapted | A single drain heals half the damage actually dealt. Repetition requires another cast. |
 | Blight | Adapted | A strong hit withers flesh. Crops and other vegetation are outside its target rules. |
-| Contagion | Redesign | Toxic buildup and a slow substitute for disease. Consider a bespoke noncontagious affliction with recovery progress. |
-| Negative Energy Flood | Redesign | Damages the living and excludes undead. No alternate undead benefit or corpse binding. |
+| Contagion | Adapted | A nonspreading fever impairs movement and manipulation. Repeated saves determine recovery or lasting sickness. |
+| Negative Energy Flood | Adapted | Grants friendly undead 48 temporary HP for 30 seconds or strikes a living enemy for necrotic damage. Eligible kills can be bound. |
 | Raise Dead | Complete | Requires a fresh viable body within ten colony days. Missing limbs stay missing. |
 | Reincarnate | Deferred | Rebuilds natural anatomy within ten days but keeps genes and species. Revisit after ancestry conversion is safe. |
 | Circle of Death | Complete | A broad necrotic burst can catch allies as well as foes. |
@@ -104,16 +104,14 @@ The revival and servant rules live in [DivineReturn](../Source/DivineReturn.cs),
 | Eyebite | Redesign | Frightens up to three foes and reduces accuracy. Consider a recurring gaze with selectable effects. |
 | Harm | Adapted | Decay inflicts potentially lethal wounds. There is no separate temporary maximum-health penalty. |
 | Magic Jar | Redesign | The caster and host are incapacitated while the host channels psychic attacks. Direct control remains absent. |
-| Finger of Death | Redesign | A powerful necrotic hit leaves the body for a separate animation. Consider an opt-in binding on a qualifying kill. |
+| Finger of Death | Complete | A lethal necrotic hit can bind an eligible victim for one day. The caster opts in and shares a one-servant limit with Negative Energy Flood. |
 | Resurrection | Complete | Restores missing natural anatomy on viable remains up to sixty days old while protecting implants. |
 | Clone | Redesign | A one-use binding attempts revival of the original fresh corpse. It cannot provide a separate backup body. |
 | Astral Projection | Deferred | A remote sensor reveals nearby threats and concealment. Traveling projections await other planes. |
 | True Resurrection | Adapted | Removes the age limit and accepts skeletons. A surviving corpse is still required. |
 
-## Decisions with the widest impact
+## Implementation notes
 
-* Should Wish fetch an existing relic with its living owner, generate a new contested relic or let the player choose? How should it treat quest characters and faction leaders?
-* Should a marked corpse be bound automatically by lethal magic, or should the player opt in per caster? Preserve access to resurrection either way.
-* Should Clone and True Resurrection recover someone whose body has been destroyed? Decide which history, genes and implants survive before implementing backup bodies.
-* Should temporary dimensions persist after caster death? Mansion, Secret Chest and Demiplane need a common evacuation rule for occupants and goods.
-* Should players direct spectral zones after casting, or have them follow a pawn? This affects both combat controls and enemy automation.
+The caster can opt into corpse binding. Clone still needs a backup body, and True Resurrection still needs a way to retrieve a soul without remains. Temporary maps need safe evacuation before they close.
+
+See [StrikeChoices](../Source/StrikeChoices.cs), [StrikeIllness](../Source/StrikeIllness.cs), [OracleLore](../Source/OracleLore.cs) and the [spell decisions](SpellDecisions.md).

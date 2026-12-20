@@ -6,6 +6,28 @@ using Verse;
 namespace RimDND;
 public sealed partial class OriginComp
 {
+    void ProbeEcho(OriginComp maker,Action<bool,string> check){
+        var map=Caster.Map;
+        var cell=GenRadial.RadialCellsAround(Caster.Position,5,false).First(c=>c.InBounds(map) &&
+            c.Standable(map) && c.GetFirstPawn(map)==null && !c.Fogged(map) && GenSight.LineOfSight(Caster.Position,c,map,true));
+        check(echoPool==6 && echoPages.Contains("magicMissile") && !echoPages.Contains("simulacrum") &&
+            EchoCommands().Any(),"Echo learns prepared attacks · "+string.Join(",",echoPages));
+        Pawn foe=PawnGenerator.GeneratePawn(PawnKindDefOf.Pirate,Faction.OfPirates,map.Tile);
+        try{
+            GenSpawn.Spawn(foe,cell,map);
+            int slots=maker.SlotsLeft(1);
+            Caster.drafter.Drafted=true;
+            check(StartEcho("magicMissile",foe),"Echo starts a cast · "+ComponentProblem("magicMissile"));
+            Caster.stances.SetStance(new Stance_Mobile());
+            TickEcho();
+            check(echoPool==6 && !EchoBusy && StartEcho("magicMissile",foe),"Interrupted echoes cost nothing");
+            echoRelease=PowerTick;
+            TickEcho();
+            Imprint(maker);
+            check(echoPool==5 && EchoBusy && maker.SlotsLeft(1)==slots && !StartEcho("magicMissile",foe),
+                "Echo spends once without drawing on its maker or refreshing");
+        }finally{if(foe.Spawned)foe.Destroy();}
+    }
     internal void ProbeCalls(Action<bool,string> check){
         var map=Caster.Map;
         var old=spiritsBound;
@@ -33,6 +55,7 @@ public sealed partial class OriginComp
                 if(id=="summonDragon")check(p.RaceProps.body.defName=="Bird" && p.Aspect=="dragon" && p.CallLifetime==60000,"Winged draconic spirit");
                 if(id=="simulacrum")check(p.thingIDNumber!=Caster.thingIDNumber && p.equipment?.Primary==null &&
                     p.CallLifetime==60000 && Caster.skills.skills.All(skill=>p.skills.GetSkill(skill.def).Level==skill.Level),"Apprentice copies skills without gear or identity");
+                if(id=="simulacrum")p.GetComp<OriginComp>().ProbeEcho(this,check);
                 if(id=="planarAlly"){
                     check(!CallAim("planarBinding",cell),"Cannot refresh a long binding early");
                     p.ExtendCall(1000);

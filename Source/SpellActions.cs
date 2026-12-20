@@ -33,6 +33,7 @@ public sealed partial class OriginComp
     bool UseCharisma => HasChaBolt && (!HasIntCasting || spells?.charisma==true);
     int SpellDamage(bool ray)
     {
+        if(echoLevel>0)return ray?echoRay:echoBolt;
         if (ray) return RayDamage + EvocationBonus;
         int score = Read()?.Scores[UseCharisma ? 5 : 3] ?? 10;
         int dice = Build.Level switch { >=17=>4, >=11=>3, >=5=>2, _=>1 };

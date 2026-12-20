@@ -1,0 +1,36 @@
+<Defs>
+  <HediffDef>
+    <defName>RR_Contagion</defName>
+    <label>spell fever</label>
+    <description>A magical illness that cannot spread to others. Each failed Constitution save worsens the fever. Three successful saves clear it. After three failures the illness runs its course unless cured by magic.</description>
+    <hediffClass>RimDND.SpellFever</hediffClass>
+    <isBad>true</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <forceRemoveOnResurrection>true</forceRemoveOnResurrection>
+    <initialSeverity>0.25</initialSeverity>
+    <stages>
+      <li>
+        <label>chills</label>
+        <capMods>
+          <li><capacity>Moving</capacity><postFactor>0.75</postFactor></li>
+        </capMods>
+      </li>
+      <li>
+        <label>tremors</label>
+        <minSeverity>0.5</minSeverity>
+        <capMods>
+          <li><capacity>Moving</capacity><postFactor>0.6</postFactor></li>
+          <li><capacity>Manipulation</capacity><postFactor>0.8</postFactor></li>
+        </capMods>
+      </li>
+      <li>
+        <label>raging fever</label>
+        <minSeverity>0.75</minSeverity>
+        <capMods>
+          <li><capacity>Moving</capacity><postFactor>0.5</postFactor></li>
+          <li><capacity>Manipulation</capacity><postFactor>0.6</postFactor></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+</Defs>

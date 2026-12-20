@@ -24,6 +24,16 @@ public sealed partial class OriginComp
             check(eligible==changed && wolf.Faction==Faction.OfPlayer && !AnimalLesson(wolf,Caster),
                 "Awaken respects native training limits");
             var animal=wolf.GetComp<OriginComp>();
+            check(AnimalTarget("awaken",wolf),"Trained animals can still awaken");
+            CastAnimal("awaken",wolf,5);
+            check(animal.AnimalVoice && !AnimalTarget("awaken",wolf) && animal.AnimalCommands().Any() &&
+                wolf.Faction==Faction.OfPlayer,"Awaken gives one persistent voice and temperament");
+            check(animal.Converse(Caster) && animal.voiceReady>PowerTick,"Awakened animal reports and comforts");
+            Find.WindowStack.WindowOfType<FloatMenu>()?.Close();
+            animal.Volunteer();
+            animal.animalWork=false;
+            animal.nextChore=0;
+            check(animal.Volunteer()==null && animal.nextChore==0,"Volunteering can be disabled");
             animal.animalRecipient=Caster;
             animal.animalDeadline=PowerTick;
             animal.TickAnimalMessenger();

@@ -39,6 +39,8 @@ public sealed partial class OriginComp
         "fog"=>"Until the smoke disperses", _=>"Instantaneous"
     };
     static string SpellRange(string id){
+        if(id=="conjureMinor")return "Self · 4-cell radius";
+        if(WeaponStrike(id))return "Self · next weapon hit";
         if(UtilitySelf(id))return UtilityData.Book[id].radius>0?$"Self · {UtilityData.Book[id].radius}-cell radius":"Self";
         if(IsSpirit(id) || id is "alterSelf" or "shapechange" or "shield" or "haste" or "armor" or "unseen" or "familiar" or "earth" or "fey" or "falseLife" or
             "mirror" or "food" or "spirits" or "blade" or "weapon")return "Self";

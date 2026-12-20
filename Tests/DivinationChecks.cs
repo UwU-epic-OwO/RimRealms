@@ -16,6 +16,15 @@ public sealed partial class OriginComp
         check(DivinationAim("augury",Caster.Position) && !DivinationAim("locateObject",IntVec3.Invalid),
             "Divinations require valid explored origins");
         check(OracleLife(Caster).Contains(Caster.LabelShort) && OracleHistory(Caster).Contains(Caster.LabelShort),"Scrying and lore recognize the subject");
+        check(LifeStory(Caster).First()==OracleHistory(Caster) && LifeStory(Caster).Count()>1,"Testimony reports a real biography");
+        check(Enumerable.Range(1,128).Any(site=>KnowsLead(42,site)) &&
+            Enumerable.Range(1,128).Any(site=>!KnowsLead(42,site)),"Site leads are occasional and tied to each informant");
+        check(SaveAbility("scrying")==Ability.WIS && !CanRetry("scrying"),"Scrying uses one Wisdom save");
+        var address=sendingAddress;
+        sendingAddress="RR_MissingContact";
+        check(!CanCallFaction(Caster.Faction) && !CanSendRemote() && !BoonTarget("sending",Caster),
+            "Sending refuses stale addresses and self diplomacy");
+        sendingAddress=address;
         var queue=new IncidentQueue();
         var now=GenTicks.TicksGame;
         var map=Caster.Map;
@@ -42,8 +51,17 @@ public sealed partial class OriginComp
             Find.WindowStack.WindowOfType<ProphecyWindow>()?.Close();
             (spells,divineReady,toLearn,unprepared)=state;
         }
+        var eyeCell=GenRadial.RadialCellsAround(Caster.Position,6,false).First(c=>c.InBounds(map) &&
+            !c.Fogged(map) && c.Standable(map) && !c.GetThingList(map).Any());
+        map.fogGrid.Refog(CellRect.SingleCell(eyeCell));
+        try{
+            check(eyeCell.Fogged(map) && DivinationAim("arcaneEye",eyeCell) && !DivinationAim("clairvoyance",eyeCell),
+                "Arcane Eye alone can seek an unexplored origin");
+            check(EyeReveal(map,eyeCell)>0 && !eyeCell.Fogged(map) && EyeReveal(map,eyeCell)==0,"Arcane Eye reveals each cell once");
+        }finally{if(eyeCell.Fogged(map))map.fogGrid.Unfog(eyeCell);}
         var sample=ThingMaker.MakeThing(ThingDefOf.Steel);
         sample.stackCount=3;
+        check(ObjectLore(sample).First()==OracleItem(sample),"Identify reads ordinary items without optional DLC components");
         check(OracleItem(sample).Contains("silver") && !OracleSubject("identify",sample),"Identify values stacks and refuses unspawned targets");
     }
 }

@@ -39,6 +39,7 @@ public sealed partial class SummonedPawn
     }
     int nextScan;
     void TickSpiritPower(int delta){
+        if(Aspect=="simulacrum" && this.GetComp<OriginComp>().EchoBusy)return;
         if(Aspect is "dragon" or "simulacrum"){
             if(!Drafted || !CanUseGift || (nextScan-=delta)>0)return;
             nextScan=30;

@@ -165,6 +165,7 @@ public sealed partial class OriginComp
         foreach(var entry in DivineActions())yield return entry;
         foreach(var action in BoonCommands())yield return action;
         if(ZoneFocused)yield return ZoneDismiss();
+        foreach(var action in StrikeOptions())yield return action;
         if(StrikeFocused)yield return StrikeDismiss();
         if(ControlFocused)yield return ControlDismiss();
         if(formFocus!=null)yield return new CombatAction{

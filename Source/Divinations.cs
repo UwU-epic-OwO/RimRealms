@@ -8,20 +8,20 @@ namespace RimDND;
 public sealed partial class OriginComp
 {
     internal static (string id,string name,int rank,int icon,string school,string detail)[] DivinationPages=>new (string,string,int,int,string,string)[]{
-        ("arcaneEye","Arcane Eye",4,620,"Divination","Send an invisible eye to a known point. It reports creatures, traps and fires within 12 cells, even across walls. Choose a sighting to visit it."),
+        ("arcaneEye","Arcane Eye",4,620,"Divination","Send an invisible eye up to 36 cells away. It reveals unexplored ground, creatures, traps and fires within 12 cells, even across walls. Choose a sighting to visit it."),
         ("augury","Augury",2,621,"Divination","Read the coming day for scheduled dangers and trade, then inspect the chosen area for fires, traps and foes within 8 cells."),
         ("clairvoyance","Clairvoyance",3,622,"Divination","Listen through walls for nearby creatures. The sensor identifies creatures within 16 cells of the chosen point, their weapons and their current activities."),
         ("commune","Commune",5,623,"Divination","Ask three questions about the coming week. Consult your deity about threats, commerce, illness and other scheduled events. You may also seek the most wounded colonist, nearest foe or lowest spirits."),
-        ("communeNature","Commune with Nature",5,624,"Divination","Learn the land’s biome and temperature. Discover the nearest wild animal, the closest mature plant and the most numerous wild species."),
+        ("communeNature","Commune with Nature",5,624,"Divination","Learn the biome, temperature and weather. Seek exposed ore deposits and geothermal vents. Discover the nearest wild animal, the closest mature plant and the most numerous wild species."),
         ("contactPlane","Contact Other Plane",5,625,"Divination","An otherworldly mind reveals seven days of scheduled events, including factions, points and arrival methods where known. You may also inspect the ten most powerful foes on this map."),
         ("divination","Divination",4,626,"Divination","Survey seven days of scheduled events and possible threat and trade windows for this map. You can also compare the forces within 12 cells of the chosen point."),
-        ("identify","Identify",1,627,"Divination","Read the workmanship of a nearby item or structure. Learn its material, quality, durability and current value in silver."),
-        ("legendLore","Legend Lore",5,628,"Divination","Uncover a creature’s history or the identity of the dead. Learn its age, allegiance, vocation and class, where known."),
+        ("identify","Identify",1,627,"Divination","Read the workmanship of a nearby item or structure. Read its value and condition, remaining charges, fuel or food contamination. Uncover the creator, bonds and persona traits where present."),
+        ("legendLore","Legend Lore",5,628,"Divination","Uncover the childhood, calling, skills and deeds of a living or dead creature. You can also trace a work of art or relic to its maker and read the traits of a persona weapon."),
         ("locateLife","Locate Animals or Plants",2,629,"Divination","Name a species found on this map. Sense the nearest living example to the chosen point and learn how many remain."),
         ("locateCreature","Locate Creature",4,630,"Divination","Seek any known creature on this map. Choose a species, then an individual. Results are ordered by distance from the chosen point."),
         ("locateObject","Locate Object",2,631,"Divination","Seek an item lying on this map. Choose its kind to find the nearest stack and learn how many units are present. Held items are beyond your sight."),
-        ("scrying","Scrying",5,632,"Divination","Choose a creature on the map to see its surroundings. Its health, allegiance and equipment appear in the vision. Magical concealment blocks the sensor."),
-        ("speakDead","Speak with Dead",3,633,"Necromancy","Question a nearby humanlike corpse that has not dried out. It recalls its identity, age, allegiance and vocation. You can also learn its most severe remaining injuries.")
+        ("scrying","Scrying",5,632,"Divination","Seek a creature in explored territory on a loaded map. A hostile subject can resist with a Wisdom save. Success reveals its surroundings, health, allegiance and equipment."),
+        ("speakDead","Speak with Dead",3,633,"Necromancy","Question a nearby humanlike corpse that has not dried out. It recalls its identity, age, allegiance and vocation. Read its wounds, skills and deeds. It may remember an existing site belonging to its faction.")
     };
     internal static string DivinationClasses(string id)=>id switch{
         "arcaneEye"=>"Wizard","augury"=>"Cleric Druid Wizard","clairvoyance"=>"Bard Cleric Sorcerer Wizard",
@@ -33,17 +33,17 @@ public sealed partial class OriginComp
     internal static bool DivinationSpell(string id)=>DivinationClasses(id).Length>0;
     internal static bool DivinationRitual(string id)=>id is "augury" or "commune" or "communeNature" or "contactPlane" or "divination" or "identify" or "locateLife";
     internal static int DivinationRange(string id)=>id is "identify" or "speakDead"?2:id=="legendLore"?12:36;
-    static bool KnownToOracle(Thing t)=>t.Spawned && !t.Position.Fogged(t.Map) &&
-        (t is not Pawn p || !p.Dead && p.GetComp<OriginComp>()?.DivinationHidden!=true);
-    static bool OracleSubject(string id,Thing t)=>KnownToOracle(t) && (id switch{
+    bool KnownToOracle(Thing t)=>t.Spawned && !t.Position.Fogged(t.Map) &&
+        (t is not Pawn p || !p.Dead && !OracleBlocked(p));
+    bool OracleSubject(string id,Thing t)=>KnownToOracle(t) && (id switch{
         "identify"=>t is Building || t.def.category==ThingCategory.Item && t is not Corpse,
-        "legendLore"=>t is Pawn || t is Corpse {InnerPawn:not null},
+        "legendLore"=>t is Pawn || t is Corpse {InnerPawn:not null} || t.def.category==ThingCategory.Item && t is not Corpse || t is Building,
         "speakDead"=>t is Corpse c && c.InnerPawn?.RaceProps.Humanlike==true && c.GetRotStage()!=RotStage.Dessicated,
         _=>false
     });
     bool DivinationAim(string id,IntVec3 cell){
         var map=Caster.Map;
-        if(map==null || !cell.InBounds(map) || cell.Fogged(map) || !Caster.Position.InHorDistOf(cell,DivinationRange(id)))return false;
+        if(map==null || !cell.InBounds(map) || id!="arcaneEye" && cell.Fogged(map) || !Caster.Position.InHorDistOf(cell,DivinationRange(id)))return false;
         if(id is not ("identify" or "speakDead" or "legendLore"))return true;
         return (cell==Caster.Position || GenSight.LineOfSight(Caster.Position,cell,map,true)) &&
             cell.GetThingList(map).Any(t=>OracleSubject(id,t));
@@ -82,18 +82,30 @@ public sealed partial class OriginComp
         }
         IEnumerable<Pawn> people()=>map.mapPawns.AllPawnsSpawned.Where(p=>KnownToOracle(p)).OrderBy(distance);
         IEnumerable<Thing> objects()=>map.listerThings.AllThings.Where(KnownToOracle);
+        if(id=="arcaneEye")add($"New ground revealed · {EyeReveal(map,cell)} cells");
         if(id is "identify" or "legendLore" or "speakDead"){
             foreach(var t in cell.GetThingList(map).Where(t=>OracleSubject(id,t))){
-                if(id=="identify"){add(OracleItem(t),t);continue;}
-                var subject=t as Pawn??((Corpse)t).InnerPawn;
-                add(OracleHistory(subject),t);
-                if(id=="speakDead"){
-                    var wounds=subject.health.hediffSet.hediffs.OfType<Hediff_Injury>().OrderByDescending(h=>h.Severity).Take(3);
-                    foreach(var wound in wounds)add(wound.LabelCap.ToString()+$" · {wound.Severity:0.#}",t);
+                if(t is not (Pawn or Corpse)){
+                    foreach(var fact in ObjectLore(t))add(fact,t);
+                    continue;
                 }
+                var subject=t as Pawn??((Corpse)t).InnerPawn;
+                if(id=="speakDead")Testimony(subject,map,menu);
+                else foreach(var fact in LifeStory(subject))add(fact,t);
             }
-        }else if(id is "locateLife" or "locateObject" or "locateCreature" or "scrying"){
-            bool individuals=id is "locateCreature" or "scrying";
+        }else if(id=="scrying"){
+            ScryChoices(map,menu);
+            foreach(var remote in Find.Maps.Where(m=>m!=map && m.Tile.Valid && m.Tile.Layer==map.Tile.Layer)){
+                menu.Add(new FloatMenuOption("Distant vision · "+remote.Parent.LabelCap,()=>{
+                    if(!Find.Maps.Contains(remote))return;
+                    var options=new List<FloatMenuOption>();
+                    ScryChoices(remote,options);
+                    if(options.Count>0)Find.WindowStack.Add(new FloatMenu(options));
+                    else Messages.Message("No visible subject.",MessageTypeDefOf.RejectInput,false);
+                }));
+            }
+        }else if(id is "locateLife" or "locateObject" or "locateCreature"){
+            bool individuals=id=="locateCreature";
             IEnumerable<Thing> source=individuals?people():objects().Where(t=>id=="locateObject"?
                 t.def.category==ThingCategory.Item && t is not Corpse:t is Plant || t is Pawn p && p.RaceProps.Animal);
             foreach(var group in source.GroupBy(t=>t.def).OrderBy(g=>g.Key.label)){
@@ -110,6 +122,12 @@ public sealed partial class OriginComp
         }else if(id=="communeNature"){
             add($"{map.Biome.LabelCap} · {map.mapTemperature.OutdoorTemp:0.#} °C");
             var wild=people().Where(p=>p.RaceProps.Animal && p.Faction==null).ToArray();
+            add("Current weather · "+map.weatherManager.curWeather.LabelCap);
+            foreach(var deposit in objects().Where(t=>t is Mineable && t.def.building?.isResourceRock==true ||
+                    t.def==ThingDefOf.SteamGeyser).GroupBy(t=>t.def).OrderBy(g=>g.Key.label)){
+                var nearest=deposit.OrderBy(distance).First();
+                add($"{nearest.LabelCap} × {deposit.Count()} · {Math.Sqrt(distance(nearest)):0} cells",nearest);
+            }
             if(wild.Length>0){
                 add("Nearest wildlife · "+wild[0].LabelShort,wild[0]);
                 var herd=wild.GroupBy(p=>p.def).OrderByDescending(g=>g.Count()).First();

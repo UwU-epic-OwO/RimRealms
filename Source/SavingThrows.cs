@@ -60,7 +60,7 @@ public sealed partial class OriginComp
     internal static int Interval(int con,int wis)=>Math.Max(180,360-15*(Math.Max(0,con)+Math.Max(0,wis)));
     internal int RetryTicks=>Interval(SaveMod(CON),SaveMod(WIS));
     static Ability? SaveAbility(string id)=>id switch{
-        "magicJar"=>CHA, "rebuke"=>DEX, "magicalSilence"=>CON,
+        "scrying"=>WIS, "magicJar"=>CHA, "rebuke"=>DEX, "magicalSilence"=>CON,
         _ when AnimalSpell(id)=>AnimalSave(id),
         _ when ZoneSpell(id)=>ZoneSave(id),
         _ when StrikeSpell(id)=>StrikeSave(id),
@@ -76,6 +76,7 @@ public sealed partial class OriginComp
     }
     static string SaveRule(string id)=>id switch{
         "magicalSilence"=>"The spell continues",
+        "scrying"=>"Blocks the vision",
         "magicJar"=>"Negates possession",
         _ when AnimalSpell(id)=>AnimalRule(id),
         _ when ZoneSpell(id)=>ZoneRule(id),
@@ -92,7 +93,7 @@ public sealed partial class OriginComp
         "cloudkill"=>"Half toxic buildup",
         _=>"Half damage"
     };
-    static bool CanRetry(string id)=>ControlSpell(id) && ControlRetry(id) || id is "magicJar" or "hold" or "enfeeble" or "web" or "grease" or "tentacles";
+    static bool CanRetry(string id)=>ControlSpell(id) && ControlRetry(id) || id is "contagion" or "magicJar" or "hold" or "enfeeble" or "web" or "grease" or "tentacles";
     bool SpellSaved(string id,Pawn victim,bool retry=false,int? dc=null){
         var defender=victim.GetComp<OriginComp>();
         return defender!=null && SaveAbility(id) is Ability a &&

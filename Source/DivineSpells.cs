@@ -79,7 +79,7 @@ public sealed partial class OriginComp
         if(id=="unseen" && HasServant)return "Already serving this caster";
         if(MaterialProblem(id) is string shortfall)return shortfall;
         if(rank>0 && !Ritual(id,rank) && GiftCast(id,rank,false)==null && !PactAvailable(id,rank) && Capacity(rank)<=SharedUnavailable(rank))return $"Requires a rank {rank} slot";
-        return (id is "magicJar" or "rebuke" or "stopTime" or "createUndead" || ZoneSpell(id) || Blast(id) || StrikeSpell(id) || ControlSpell(id) || id is "pwk" or "pws" or "hold" or "steel" or "daggers" or "tentacles" or "cloudkill" or "sacred" or "guiding" or "inflict" or "strike" or "sun" or "flare" or "blade" or "weapon" or "spirits" || GraveSpell(id) && id!="falseLife") && Caster.WorkTagIsDisabled(WorkTags.Violent)?"Incapable of violence":null;
+        return (id is "magicJar" or "rebuke" or "stopTime" or "createUndead" || ZoneSpell(id) || Blast(id) || StrikeSpell(id) || (ControlSpell(id) && id!="modifyMemory") || id is "pwk" or "pws" or "hold" or "steel" or "daggers" or "tentacles" or "cloudkill" or "sacred" or "guiding" or "inflict" or "strike" or "sun" or "flare" or "blade" or "weapon" or "spirits" || GraveSpell(id) && id!="falseLife") && Caster.WorkTagIsDisabled(WorkTags.Violent)?"Incapable of violence":null;
     }
     bool Friendly(Pawn p)=>p!=null && p.Spawned && !p.Dead && p.Map==Caster.Map && p.Faction==Caster.Faction &&
         !p.HostileTo(Caster) && p.RaceProps.IsFlesh && RimDndMod.Included(p) && !p.Position.Fogged(p.Map);
@@ -99,6 +99,12 @@ public sealed partial class OriginComp
     }
     bool DivineTarget(string id,Pawn p,bool automatic)=>DivineCandidate(id,p,automatic) && InCastPosition(id,p);
     void AimPrayer(string id,int rank){
+        if(AimSpecialStrike(id,rank))return;
+        if(id is "modifyMemory" or "command" or "suggestion" or "massSuggestion"){AimDirective(id,rank);return;}
+        if(id=="animalShapes"){
+            ChooseForm("animalShapes",animal=>{if(!CastingSpell){animalForm=animal;AimSpell(id,rank);}});
+            return;
+        }
         if(id is "pwk" or "pws"){AimOffensiveWord(id,rank);return;}
         if(id=="hand"){AimHand();return;}
         if(GroundSpell(id)){AimGround(id,rank);return;}
@@ -138,7 +144,7 @@ public sealed partial class OriginComp
                     if(problem==null){if(self)BeginSpell(id,0,Caster);else AimPrayer(id,0);}
                     else Messages.Message(problem,Caster,MessageTypeDefOf.RejectInput,false);
                 }:null,
-                Use=()=>{if(id=="wish")AimWish();else if(id=="rebuke")BeginSpell(id,rank,rebukeTarget);else if(FormSpell(id))AimForm(id,rank);else if(self)BeginSpell(id,rank,Caster);else AimPrayer(id,rank);}
+                Use=()=>{if(id=="wish")AimWish();else if(id=="rebuke")BeginSpell(id,rank,rebukeTarget);else if(id=="sending")AimSending(rank);else if(FormSpell(id))AimForm(id,rank);else if(self)BeginSpell(id,rank,Caster);else AimPrayer(id,rank);}
             };
         }
     }
@@ -169,6 +175,7 @@ public sealed partial class OriginComp
     }
     bool ReleaseDivine(string id,int rank,Pawn target)
     {
+        if(id is "disintegrate" or "elementalism" && spells.target==null)return ReleaseSpecialStrike(id,rank);
         if(ReturnSpell(id))return ReleaseReturn(id,rank);
         bool valid=CastProblem(id,rank,true)==null && DivineTarget(id,target,spells.automatic) &&
             (!spells.automatic || Auto(id,1,rank>0 && CastSlots(id,rank)==0));

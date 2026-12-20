@@ -37,6 +37,7 @@ public sealed partial class OriginComp
     int boonLight,boonFlame;
     float sharedHarm;
     void ExposeBoons(){
+        ExposeSending();
         ExposeWardCover();
         if(Scribe.mode==LoadSaveMode.Saving && boons==null && boonFocus==null && boonFoe==null && sharedHarm<=0)return;
         Scribe_Values.Look(ref sharedHarm,"rrSharedHarm");
@@ -103,6 +104,7 @@ public sealed partial class OriginComp
     }
 
     bool BoonTarget(string id,Pawn p){
+        if(id=="sending" && p==Caster)return CanSendRemote();
         if(!Friendly(p) || p.GetComp<OriginComp>() is not OriginComp target)return false;
         if(id is "disguiseSelf" or "thaumaturgy" or "ethereal" or "meldStone" && p!=Caster)return false;
         if(id=="meldStone" && !GenAdj.CardinalDirections.Any(d=>{
@@ -125,6 +127,7 @@ public sealed partial class OriginComp
         "aid"=>5,"featherFall" or "globe"=>4,"beacon" or "purity" or "crusader" or "passTrace" or "lifeAura" or "windWalk"=>6,"feast"=>8,_=>0
     };
     void CastBoon(string id,Pawn p,int rank){
+        if(id=="sending" && p==Caster){SendRemote();return;}
         bool focus=BoonConcentration(id);
         int end=PowerTick+BoonTicks(id);
         int radius=BoonRadius(id);
@@ -146,7 +149,7 @@ public sealed partial class OriginComp
                 var benefit=new Benefit{id=id,author=focus || id=="wardBond"?Caster:null,end=end,attack=q.LastAttackTargetTick,anchor=q.Position};
                 if(id=="telepathicBond" && q==p)benefit.friends=targets.ToList();
                 if(id is "sending" or "dream")ShareJoy(q);
-                if(id=="message" && q.MentalState is CombatMind frightened && frightened.Fear)frightened.RecoverFromState();
+                if(q.MentalState is CombatMind frightened && (id=="sending" || id=="message" && frightened.Fear))frightened.RecoverFromState();
                 t.boons.Add(benefit);
                 if(id=="feast"){
                     if(q.needs?.food is Need_Food food)food.CurLevelPercentage=1f;
