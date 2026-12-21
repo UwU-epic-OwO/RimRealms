@@ -1,0 +1,176 @@
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RR_MimicChest</defName>
+    <label>old chest</label>
+    <description>An old chest with a heavy lid. The seams glisten in the dark.</description>
+    <graphicData>
+      <texPath>Things/RimRealms/Bestiary/Chest</texPath><graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <rotatable>false</rotatable><tickerType>Normal</tickerType>
+    <passability>PassThroughOnly</passability><fillPercent>0.3</fillPercent>
+    <building><deconstructible>false</deconstructible><claimable>false</claimable></building>
+    <statBases><MaxHitPoints>100</MaxHitPoints><Flammability>0.4</Flammability></statBases>
+    <comps><li Class="RimDND.BestiaryTrickProperties"/></comps>
+  </ThingDef>
+  <BodyPartDef Name="RRGelPart" Abstract="True">
+    <skinCovered>false</skinCovered><bleedRate>0</bleedRate><permanentInjuryChanceFactor>0</permanentInjuryChanceFactor>
+  </BodyPartDef>
+  <BodyPartDef ParentName="RRGelPart">
+    <defName>RR_GelMass</defName><label>digestive sac</label><hitPoints>55</hitPoints>
+    <tags>
+      <li>BloodPumpingSource</li><li>BloodFiltrationSource</li><li>MetabolismSource</li>
+      <li>BreathingPathway</li><li>BreathingSource</li><li>EatingPathway</li><li>EatingSource</li>
+    </tags>
+  </BodyPartDef>
+  <BodyPartDef ParentName="RRGelPart">
+    <defName>RR_GelCore</defName><label>sensory nucleus</label><hitPoints>16</hitPoints>
+    <tags><li>ConsciousnessSource</li><li>SightSource</li><li>HearingSource</li></tags>
+  </BodyPartDef>
+  <BodyPartDef ParentName="RRGelPart">
+    <defName>RR_GelTendril</defName><frostbiteVulnerability>1</frostbiteVulnerability><label>adhesive tendril</label><hitPoints>17</hitPoints>
+    <tags><li>ManipulationLimbCore</li></tags>
+  </BodyPartDef>
+  <BodyPartDef ParentName="RRGelPart">
+    <defName>RR_GelFoot</defName><label>pseudopod</label><hitPoints>25</hitPoints>
+    <tags><li>MovingLimbCore</li></tags>
+  </BodyPartDef>
+  <BodyDef>
+    <defName>RR_GelBody</defName><label>amorphous predator</label>
+    <corePart>
+      <def>RR_GelMass</def><height>Middle</height><depth>Outside</depth>
+      <groups><li>HeadAttackTool</li></groups>
+      <parts>
+        <li><def>RR_GelCore</def><coverage>0.08</coverage><depth>Inside</depth></li>
+        <li><def>RR_GelTendril</def><coverage>0.13</coverage><groups><li>FrontLeftPaw</li></groups></li>
+        <li><def>RR_GelTendril</def><coverage>0.13</coverage><groups><li>FrontRightPaw</li></groups></li>
+        <li><def>RR_GelFoot</def><coverage>0.12</coverage><height>Bottom</height></li>
+        <li><def>RR_GelFoot</def><coverage>0.12</coverage><height>Bottom</height></li>
+      </parts>
+    </corePart>
+  </BodyDef>
+  <ThingDef Name="RRTrickAnimal" ParentName="AnimalThingBase" Abstract="True">
+    <comps><li Class="RimDND.BestiaryTrickProperties"/></comps>
+    <statBases>
+      <Wildness>0.93</Wildness><FilthRate>2</FilthRate>
+      <ComfyTemperatureMin>-12</ComfyTemperatureMin><ComfyTemperatureMax>45</ComfyTemperatureMax>
+    </statBases>
+    <race>
+      <trainability>Advanced</trainability><petness>0</petness><neverIncludeInQuests>true</neverIncludeInQuests>
+      <herdMigrationAllowed>false</herdMigrationAllowed>
+      <predator>true</predator><maxPreyBodySize>2</maxPreyBodySize>
+      <lifeExpectancy>30</lifeExpectancy><gestationPeriodDays>16</gestationPeriodDays>
+      <manhunterOnTameFailChance>0.35</manhunterOnTameFailChance><manhunterOnDamageChance>1</manhunterOnDamageChance>
+      <foodType>CarnivoreAnimal</foodType>
+      <baseHungerRate>0.25</baseHungerRate>
+      <soundEating>PredatorLarge_Eat</soundEating>
+      <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_BigBash_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
+      <lifeStageAges>
+        <li><def>AnimalBaby</def><minAge>0</minAge></li>
+        <li><def>AnimalJuvenile</def><minAge>0.4</minAge></li>
+        <li><def>AnimalAdult</def><minAge>1</minAge></li>
+      </lifeStageAges>
+    </race>
+  </ThingDef>
+  <ThingDef ParentName="RRTrickAnimal">
+    <defName>RimRealms_Mimic</defName><label>mimic</label>
+    <description>In a forgotten vault a mimic takes the shape of an old chest. It springs to life when struck or approached within 2.5 cells. Truesight can expose it from 16 cells away.\n\n&lt;b&gt;Adhesive tongue.&lt;/b&gt; Once every 6 seconds the mimic can grapple an adjacent enemy for 4 seconds on a failed DC 14 Strength save.\n\nRequires an adult with an intact tendril. Breaking contact frees the victim. Tamed adults need Attack training.</description>
+    <statBases>
+      <MarketValue>800</MarketValue><MoveSpeed>4</MoveSpeed>
+      <ArmorRating_Sharp>0.2</ArmorRating_Sharp><ArmorRating_Blunt>0.1</ArmorRating_Blunt>
+    </statBases>
+    <race>
+      <body>RR_GelBody</body>
+      <baseBodySize>1.2</baseBodySize><baseHealthScale>2.2</baseHealthScale>
+      <hasGenders>false</hasGenders>
+    </race>
+    <tools>
+      <li><label>bite</label><capacities><li>Bite</li></capacities><power>18</power><cooldownTime>2</cooldownTime><linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup></li>
+      <li><label>left lash</label><capacities><li>Blunt</li></capacities><power>15</power><cooldownTime>1.6</cooldownTime><linkedBodyPartsGroup>FrontLeftPaw</linkedBodyPartsGroup></li>
+      <li><label>right lash</label><capacities><li>Blunt</li></capacities><power>15</power><cooldownTime>1.6</cooldownTime><linkedBodyPartsGroup>FrontRightPaw</linkedBodyPartsGroup></li>
+      <li><label>body</label><capacities><li>Blunt</li></capacities><power>9</power><cooldownTime>2</cooldownTime><linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup><ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable><chanceFactor>0.1</chanceFactor></li>
+    </tools>
+  </ThingDef>
+  <PawnKindDef ParentName="RimRealms_BestiaryKind">
+    <defName>RimRealms_Mimic</defName><race>RimRealms_Mimic</race>
+    <label>mimic</label><combatPower>160</combatPower>
+    <lifeStages>
+      <li><bodyGraphicData><texPath>Things/RimRealms/Bestiary/Mimic</texPath><drawSize>0.90</drawSize></bodyGraphicData></li>
+      <li><bodyGraphicData><texPath>Things/RimRealms/Bestiary/Mimic</texPath><drawSize>1.35</drawSize></bodyGraphicData></li>
+      <li><bodyGraphicData><texPath>Things/RimRealms/Bestiary/Mimic</texPath><drawSize>1.80</drawSize></bodyGraphicData></li>
+    </lifeStages>
+  </PawnKindDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_RimRealms_Mimic</defName><packageId>rimrealms.bestiary</packageId>
+    <race>RimRealms_Mimic</race><concept>Mimic</concept>
+    <types>Monstrosity</types><denyForms>true</denyForms><immunity>Acid</immunity>
+  </RimDND.CreatureProfileDef>
+  <ThingDef ParentName="RRTrickAnimal">
+    <defName>RimRealms_GelatinousCube</defName><label>gelatinous cube</label>
+    <description>A corridor swept clean of dust and bones may be the last warning a delver gets.\n\n&lt;b&gt;Engulf.&lt;/b&gt; Once every 8 seconds the cube can grapple an adjacent enemy for 3 seconds on a failed DC 14 Dexterity save. Each second of contact deals 7 acid damage and corrodes one piece of equipment by up to 4 durability, leaving at least 1.\n\nRequires an adult with an intact tendril. Breaking contact frees the victim. Tamed adults need Attack training.</description>
+    <statBases>
+      <MarketValue>1025</MarketValue><MoveSpeed>3</MoveSpeed>
+      <ArmorRating_Sharp>0.2</ArmorRating_Sharp><ArmorRating_Blunt>0.1</ArmorRating_Blunt>
+    </statBases>
+    <race>
+      <body>RR_GelBody</body>
+      <baseBodySize>2.4</baseBodySize><baseHealthScale>3.1</baseHealthScale>
+      <hasGenders>false</hasGenders>
+    </race>
+    <tools>
+      <li><label>body slam</label><capacities><li>Blunt</li></capacities><power>18</power><cooldownTime>2</cooldownTime><linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup></li>
+      <li><label>left lash</label><capacities><li>Blunt</li></capacities><power>15</power><cooldownTime>1.6</cooldownTime><linkedBodyPartsGroup>FrontLeftPaw</linkedBodyPartsGroup></li>
+      <li><label>right lash</label><capacities><li>Blunt</li></capacities><power>15</power><cooldownTime>1.6</cooldownTime><linkedBodyPartsGroup>FrontRightPaw</linkedBodyPartsGroup></li>
+      <li><label>body</label><capacities><li>Blunt</li></capacities><power>9</power><cooldownTime>2</cooldownTime><linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup><ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable><chanceFactor>0.1</chanceFactor></li>
+    </tools>
+  </ThingDef>
+  <PawnKindDef ParentName="RimRealms_BestiaryKind">
+    <defName>RimRealms_GelatinousCube</defName><race>RimRealms_GelatinousCube</race>
+    <label>gelatinous cube</label><combatPower>205</combatPower>
+    <lifeStages>
+      <li><bodyGraphicData><texPath>Things/RimRealms/Bestiary/GelatinousCube</texPath><drawSize>1.15</drawSize></bodyGraphicData></li>
+      <li><bodyGraphicData><texPath>Things/RimRealms/Bestiary/GelatinousCube</texPath><drawSize>1.72</drawSize></bodyGraphicData></li>
+      <li><bodyGraphicData><texPath>Things/RimRealms/Bestiary/GelatinousCube</texPath><drawSize>2.30</drawSize></bodyGraphicData></li>
+    </lifeStages>
+  </PawnKindDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_RimRealms_GelatinousCube</defName><packageId>rimrealms.bestiary</packageId>
+    <race>RimRealms_GelatinousCube</race><concept>Gelatinous cube</concept>
+    <types>Ooze</types><denyForms>true</denyForms><immunity>Acid</immunity>
+  </RimDND.CreatureProfileDef>
+  <ThingDef ParentName="RRTrickAnimal">
+    <defName>RimRealms_DisplacerBeast</defName><label>displacer beast</label>
+    <description>A midnight hunter whose shimmering image prowls a pace away from its true position.\n\n&lt;b&gt;Displacement.&lt;/b&gt; An alert adult evades one direct attack from an enemy pawn every 6 seconds. Explosions and attackers who can see through illusions bypass the effect.</description>
+    <statBases>
+      <MarketValue>1225</MarketValue><MoveSpeed>6.1</MoveSpeed>
+      <ArmorRating_Sharp>0.2</ArmorRating_Sharp><ArmorRating_Blunt>0.1</ArmorRating_Blunt>
+    </statBases>
+    <race>
+      <body>QuadrupedAnimalWithPawsAndTail</body>
+      <baseBodySize>1.5</baseBodySize><baseHealthScale>2.2</baseHealthScale>
+      <leatherDef>Leather_Wolf</leatherDef>
+    </race>
+    <tools>
+      <li><label>bite</label><capacities><li>Bite</li></capacities><power>18</power><cooldownTime>2</cooldownTime><linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup></li>
+      <li><label>left lash</label><capacities><li>Blunt</li></capacities><power>15</power><cooldownTime>1.6</cooldownTime><linkedBodyPartsGroup>FrontLeftPaw</linkedBodyPartsGroup></li>
+      <li><label>right lash</label><capacities><li>Blunt</li></capacities><power>15</power><cooldownTime>1.6</cooldownTime><linkedBodyPartsGroup>FrontRightPaw</linkedBodyPartsGroup></li>
+      <li><label>body</label><capacities><li>Blunt</li></capacities><power>9</power><cooldownTime>2</cooldownTime><linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup><ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable><chanceFactor>0.1</chanceFactor></li>
+    </tools>
+  </ThingDef>
+  <PawnKindDef ParentName="RimRealms_BestiaryKind">
+    <defName>RimRealms_DisplacerBeast</defName><race>RimRealms_DisplacerBeast</race>
+    <label>displacer beast</label><combatPower>245</combatPower>
+    <lifeStages>
+      <li><bodyGraphicData><texPath>Things/RimRealms/Bestiary/DisplacerBeast</texPath><drawSize>1.05</drawSize></bodyGraphicData></li>
+      <li><bodyGraphicData><texPath>Things/RimRealms/Bestiary/DisplacerBeast</texPath><drawSize>1.58</drawSize></bodyGraphicData></li>
+      <li><bodyGraphicData><texPath>Things/RimRealms/Bestiary/DisplacerBeast</texPath><drawSize>2.10</drawSize></bodyGraphicData></li>
+    </lifeStages>
+  </PawnKindDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_RimRealms_DisplacerBeast</defName><packageId>rimrealms.bestiary</packageId>
+    <race>RimRealms_DisplacerBeast</race><concept>Displacer beast</concept>
+    <types>Monstrosity</types><denyForms>true</denyForms>
+  </RimDND.CreatureProfileDef>
+</Defs>

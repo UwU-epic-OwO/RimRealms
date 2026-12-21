@@ -1,5 +1,5 @@
 # pwsh -STA -File Tools/BestiarySprites.ps1 -Preview Screenshots/Bestiary.png
-param([string]$Preview)
+param([string]$Preview,[switch]$Dungeon)
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName PresentationCore,PresentationFramework,WindowsBase
 $folder=Join-Path $PSScriptRoot '../Addons/RimRealmsBestiary/Textures/Things/RimRealms/Bestiary'
@@ -156,11 +156,23 @@ function Basilisk {
     }
 }
 
+$kinds='Owlbear','WinterWolf','Basilisk'
+if($Dungeon){
+    . (Join-Path $PSScriptRoot 'DungeonSprites.ps1')
+    $kinds='Troll','Mimic','GelatinousCube','DisplacerBeast','Hydra'
+    $north=$side=$false
+    $chest=[Windows.Media.DrawingVisual]::new()
+    $ctx=$chest.RenderOpen()
+    foreach($outline in $true,$false){Chest}
+    $ctx.Close()
+    SaveSprite $chest 256 256 (Join-Path $folder 'Chest.png')
+}
+$height=256*$kinds.Count
 $sheet=[Windows.Media.DrawingVisual]::new()
 $panel=$sheet.RenderOpen()
-$panel.DrawRectangle((Paint '827E68'),$null,[Windows.Rect]::new(0,0,768,768))
+$panel.DrawRectangle((Paint '827E68'),$null,[Windows.Rect]::new(0,0,768,$height))
 $row=0
-foreach($kind in 'Owlbear','WinterWolf','Basilisk'){
+foreach($kind in $kinds){
     $col=0
     foreach($direction in 'south','east','north'){
         $side=$direction -eq 'east'
@@ -180,4 +192,4 @@ foreach($kind in 'Owlbear','WinterWolf','Basilisk'){
     $row++
 }
 $panel.Close()
-if($Preview){SaveSprite $sheet 768 768 $Preview}
+if($Preview){SaveSprite $sheet 768 $height $Preview}

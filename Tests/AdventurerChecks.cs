@@ -18,7 +18,9 @@ public sealed partial class OriginComp
             check(Bestiary.Entries.Length==0 &&
                 DefDatabase<IncidentDef>.GetNamedSilentFail("RimRealms_MonsterPassage")==null &&
                 DefDatabase<IncidentDef>.GetNamedSilentFail("RimRealms_MonsterAmbush")==null &&
-                DefDatabase<QuestScriptDef>.GetNamedSilentFail("RR_TheGuardedHoard")==null,
+                DefDatabase<QuestScriptDef>.GetNamedSilentFail("RR_TheGuardedHoard")==null &&
+                DefDatabase<QuestScriptDef>.GetNamedSilentFail("RR_TheLostVault")==null &&
+                DefDatabase<PawnKindDef>.GetNamedSilentFail("RimRealms_Hydra")==null,
                 "Core alone has no Bestiary wildlife, encounters or guarded quests");
             bool OrdinaryRaid(float points){
                 var old=map.mapPawns.AllPawnsSpawned.Select(p=>p.thingIDNumber).ToHashSet();

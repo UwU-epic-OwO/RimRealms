@@ -39,4 +39,78 @@
     <letterLabel>Passing monsters · {SPECIES}</letterLabel>
     <letterText>You spot unfamiliar tracks at the edge of your settlement.\n\n{SPECIES}  × {COUNT}\n\nThese wild creatures will likely move on in a day or two. Keep livestock away from their hunting grounds. An experienced handler could attempt to tame them.</letterText>
   </IncidentDef>
+
+  <!-- Compatibility profiles identify the original bodies. Their own comps provide the powers. -->
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_DankPyon_AncientTroll</defName>
+    <packageId>DankPyon.Medieval.Overhaul</packageId>
+    <race>DankPyon_AncientTroll</race>
+    <concept>Troll</concept>
+    <types>Giant</types>
+    <powers>Medieval Overhaul · Troll regeneration</powers>
+    <denyForms>true</denyForms>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_DankPyon_RusticMimic</defName>
+    <packageId>DankPyon.Medieval.Overhaul</packageId>
+    <race>DankPyon_RusticMimic</race>
+    <concept>Mimic</concept>
+    <types>Monstrosity</types>
+    <powers>Medieval Overhaul · Swallow whole</powers>
+    <denyForms>true</denyForms>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_DankPyon_RoyalMimic</defName>
+    <packageId>DankPyon.Medieval.Overhaul</packageId>
+    <race>DankPyon_RoyalMimic</race>
+    <concept>Royal mimic</concept>
+    <types>Monstrosity</types>
+    <powers>Medieval Overhaul · Swallow whole</powers>
+    <denyForms>true</denyForms>
+  </RimDND.CreatureProfileDef>
+  <RimDND.BestiaryEntryDef>
+    <defName>RR_Encounter_Troll</defName>
+    <label>troll</label>
+    <concept>Troll</concept>
+    <native>RimRealms_Troll</native>
+    <habitats><li>Forest</li><li>Boreal</li><li>Woodland</li><li>Swamp</li><li>Marsh</li><li>Alpine</li><li>Hills</li></habitats>
+    <encounterWeight>0.62</encounterWeight>
+    <dungeonWeight>1.3</dungeonWeight>
+  </RimDND.BestiaryEntryDef>
+  <RimDND.BestiaryEntryDef>
+    <defName>RR_Encounter_Hydra</defName>
+    <label>hydra</label>
+    <concept>Hydra</concept>
+    <native>RimRealms_Hydra</native>
+    <habitats><li>Swamp</li><li>Marsh</li><li>Tropical</li><li>Jungle</li><li>Bog</li><li>Wetland</li></habitats>
+    <visitWeight>0.3</visitWeight>
+    <encounterWeight>0.4</encounterWeight>
+    <dungeonWeight>0.45</dungeonWeight>
+  </RimDND.BestiaryEntryDef>
+  <RimDND.BestiaryEntryDef>
+    <defName>RR_Encounter_DisplacerBeast</defName>
+    <label>displacer beast</label>
+    <concept>Displacer beast</concept>
+    <native>RimRealms_DisplacerBeast</native>
+    <habitats><li>Forest</li><li>Jungle</li><li>Woodland</li><li>Rainforest</li><li>Grove</li></habitats>
+    <wildlifeWeight>0.018</wildlifeWeight>
+    <encounterWeight>0.9</encounterWeight>
+    <dungeonWeight>0.8</dungeonWeight>
+  </RimDND.BestiaryEntryDef>
+  <RimDND.BestiaryEntryDef>
+    <defName>RR_Encounter_Mimic</defName>
+    <label>mimic</label>
+    <concept>Mimic</concept>
+    <native>RimRealms_Mimic</native>
+    <encounterWeight>0</encounterWeight>
+    <dungeonWeight>1</dungeonWeight>
+  </RimDND.BestiaryEntryDef>
+  <RimDND.BestiaryEntryDef>
+    <defName>RR_Encounter_GelatinousCube</defName>
+    <label>gelatinous cube</label>
+    <concept>Gelatinous cube</concept>
+    <native>RimRealms_GelatinousCube</native>
+    <encounterWeight>0</encounterWeight>
+    <dungeonWeight>1.4</dungeonWeight>
+  </RimDND.BestiaryEntryDef>
 </Defs>

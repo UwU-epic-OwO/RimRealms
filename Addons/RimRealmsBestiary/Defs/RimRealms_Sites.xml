@@ -76,4 +76,94 @@
       </nodes>
     </root>
   </QuestScriptDef>
+
+  <!-- The vanilla stash worker creates the rewards. The vault guard worker
+       lays out the building and places these same items in its inner room. -->
+  <SitePartDef>
+    <defName>RR_VaultStash</defName>
+    <label>lost vault</label>
+    <description>A forgotten storehouse, still under guard.</description>
+    <workerClass>SitePartWorker_ItemStash</workerClass>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/ItemStash</expandingIconTexture>
+    <handlesWorldObjectTimeoutInspectString>true</handlesWorldObjectTimeoutInspectString>
+    <gravShipsCanLandOn>true</gravShipsCanLandOn>
+    <tags><li>RR_VaultStash</li></tags>
+  </SitePartDef>
+  <SitePartDef>
+    <defName>RR_VaultGuard</defName>
+    <label>vault guardians</label>
+    <description>Someone has found the cache ahead of you. Expect a fight.</description>
+    <workerClass>RimDND.BestiaryGuards</workerClass>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/Manhunters</expandingIconTexture>
+    <arrivedLetter>Your caravan has reached the cache. Its guardians are nearby.</arrivedLetter>
+    <arrivedLetterDef>ThreatSmall</arrivedLetterDef>
+    <wantsThreatPoints>true</wantsThreatPoints>
+    <tags><li>RR_VaultGuard</li></tags>
+  </SitePartDef>
+
+  <QuestScriptDef>
+    <defName>RR_TheLostVault</defName>
+    <rootSelectionWeight>0.38</rootSelectionWeight>
+    <rootMinPoints>650</rootMinPoints>
+    <rootEarliestDay>16</rootEarliestDay>
+    <autoAccept>true</autoAccept>
+    <questNameRules>
+      <rulesStrings><li>questName->[rrDen]</li></rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->[rrApproach] A surviving ledger lists what lies inside.\n\nGuardians — [rrWatch]\n\nThe cache is worth [itemStashContentsValue].\n\n[itemStashContents]\n\nSend a caravan within 18 days. Bring enough carrying capacity to take the goods home.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_GetMap"><canBeSpace>false</canBeSpace></li>
+        <li Class="QuestNode_GetSiteTile">
+          <storeAs>siteTile</storeAs>
+          <preferCloserTiles>true</preferCloserTiles>
+          <canSelectSpace>false</canSelectSpace>
+        </li>
+        <li Class="RimDND.QuestNode_BestiarySite"><dungeon>true</dungeon></li>
+        <li Class="QuestNode_SubScript"><def>Util_GetDefaultRewardValueFromPoints</def></li>
+        <li Class="QuestNode_SubScript"><def>Util_AdjustPointsForDistantFight</def></li>
+        <li Class="QuestNode_GetSitePartDefsByTagsAndFaction">
+          <storeAs>sitePartDefs</storeAs>
+          <storeFactionAs>siteFaction</storeFactionAs>
+          <sitePartsTags>
+            <li><tag>RR_VaultStash</tag></li>
+            <li><tag>RR_VaultGuard</tag></li>
+          </sitePartsTags>
+        </li>
+        <li Class="QuestNode_GetDefaultSitePartsParams">
+          <tile>$siteTile</tile>
+          <faction>$siteFaction</faction>
+          <sitePartDefs>$sitePartDefs</sitePartDefs>
+          <storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs>
+        </li>
+        <li Class="QuestNode_SubScript">
+          <def>Util_GenerateSite</def>
+          <parms><hiddenSitePartsPossible>false</hiddenSitePartsPossible></parms>
+        </li>
+        <li Class="QuestNode_SpawnWorldObjects"><worldObjects>$site</worldObjects></li>
+        <li Class="QuestNode_WorldObjectTimeout">
+          <worldObject>$site</worldObject>
+          <delayTicks>1080000</delayTicks>
+          <isQuestTimeout>true</isQuestTimeout>
+          <inSignalDisable>site.MapGenerated</inSignalDisable>
+          <node Class="QuestNode_End"><outcome>Fail</outcome></node>
+        </li>
+        <li Class="QuestNode_AddItemsReward">
+          <items>$generatedItemStashThings</items>
+          <inSignalChoiceUsed>site.MapGenerated</inSignalChoiceUsed>
+          <generateQuestParts>false</generateQuestParts>
+        </li>
+        <li Class="QuestNode_NoWorldObject">
+          <worldObject>$site</worldObject>
+          <node Class="QuestNode_End"/>
+        </li>
+      </nodes>
+    </root>
+  </QuestScriptDef>
 </Defs>

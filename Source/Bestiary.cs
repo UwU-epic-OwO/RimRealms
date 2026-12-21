@@ -14,7 +14,7 @@ public sealed class BestiaryEntryDef : Def
     public PawnKindDef native;
     public string concept;
     public List<string> habitats=new();
-    public float wildlifeWeight,visitWeight,encounterWeight=1;
+    public float wildlifeWeight,visitWeight,encounterWeight=1,dungeonWeight;
     public int minVisitors=1,maxVisitors=1;
     internal PawnKindDef alternative;
     internal bool ambiguous;
@@ -25,9 +25,9 @@ public sealed class BestiaryEntryDef : Def
 
     internal void FindProvider(){
         var providers=DefDatabase<PawnKindDef>.AllDefsListForReading.Where(k=>
-            k.race!=native.race && k.RaceProps?.Animal==true && k.combatPower>0 &&
+            k.race!=native.race && (k.RaceProps?.Animal==true || concept=="Mimic" && k.RaceProps?.Humanlike==false) && k.combatPower>0 &&
             string.Equals(Creatures.Mapping(k.race)?.concept,concept,StringComparison.OrdinalIgnoreCase))
-            .GroupBy(k=>k.race).Select(g=>g.OrderByDescending(k=>k.defName==k.race.defName)
+            .GroupBy(k=>k.race).Select(g=>g.OrderByDescending(k=>k.defName==k.race.defName || k.defName=="DankPyon_RusticMimic_WoodLog")
             .ThenBy(k=>k.defName,StringComparer.Ordinal).First()).ToList();
         // Unknown exact name matches are a reason to suppress a duplicate,
         // never permission to put an unverified pawn in a hostile encounter.
@@ -41,8 +41,9 @@ public sealed class BestiaryEntryDef : Def
         var k=Resolve(o);
         if(k==null)return Mode(o)==2?"Excluded from Bestiary encounters.":"An overlapping animal has no unique provider. Bestiary will skip this species.";
         var source=k==native?"RimRealms":k.race.modContentPack.Name;
-        return source+"  ·  "+(k==native && wildlifeWeight>0?"Local wildlife":"")+
-            (k!=native?"Native wildlife rules":visitWeight>0?"Passing visitors":"")+
+        var role=encounterWeight<=0?"Dungeon only":k!=native?"Provider ecology":
+            wildlifeWeight>0?"Local wildlife":visitWeight>0?"Passing visitors":"Lairs and caravan encounters";
+        return source+"  ·  "+role+
             "  ·  "+k.combatPower.ToString("0")+" combat power";
     }
     internal bool Habitat(BiomeDef biome)=>biome!=null && !biome.inVacuum && !biome.impassable &&
@@ -94,6 +95,21 @@ internal static class Bestiary
             if(kind!=null && kind.combatPower<=points && entry.encounterWeight>0 && entry.Habitat(biome))yield return entry;
         }
     }
+    internal static bool IsMimic(PawnKindDef kind)=>kind!=null &&
+        Entries.Any(e=>e.concept=="Mimic" && (kind==e.native || kind==e.alternative));
+
+    // An underground population can inhabit any land biome. If no specialist
+    // fits the budget, a local predator can occupy the abandoned rooms.
+    static IEnumerable<BestiaryEntryDef> Underground(BiomeDef biome,float points){
+        if(biome==null || biome.inVacuum || biome.impassable)yield break;
+        foreach(var e in Entries)
+            if(e.dungeonWeight>0 && e.Resolve(RimDndMod.Settings) is PawnKindDef kind &&
+                kind.combatPower<=points && (e.habitats.Count==0 || e.Habitat(biome)))yield return e;
+    }
+    internal static bool DungeonAvailable(BiomeDef biome,float points)=>Underground(biome,points).Any() || Available(biome,points);
+    internal static PawnKindDef PickDungeon(BiomeDef biome,float points)=>Underground(biome,points)
+        .TryRandomElementByWeight(e=>e.dungeonWeight,out var found)?found.Resolve(RimDndMod.Settings):Pick(biome,points);
+
     internal static bool Available(BiomeDef biome,float points)=>Pool(biome,points).Any();
     internal static PawnKindDef Pick(BiomeDef biome,float points)=>Pool(biome,points)
         .TryRandomElementByWeight(e=>e.encounterWeight,out var found)?found.Resolve(RimDndMod.Settings):null;

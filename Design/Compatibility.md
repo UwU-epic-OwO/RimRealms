@@ -83,7 +83,9 @@ Use `-rimdndclass -rrmixed -rrheritage` with the ancestry module to exercise the
 - [x] Bestiary registers owlbears, winter wolves and basilisks with biome filters, per-species controls and automatic selection of supported Menagerie animals.
 - [x] Forest wildlife, timed visitors, caravan ambushes and guarded hoards use the same species selection. Outlaw camps can draw on Core’s classed adventurers.
 
-- [ ] Fill gaps left by supported mods. Candidates include regenerating trolls, disguised mimics, gelatinous cubes, and liches with phylacteries.
+- [x] Added trolls, chest mimics, gelatinous cubes, displacer beasts and hydras. Resolve supported Menagerie and Medieval Overhaul alternatives before spawning.
+- [x] Generated the Lantern Vault and Broken Keep as caravan destinations with physical loot and defenders.
+- [ ] Add liches with phylacteries and expand dungeon layouts.
 - [ ] Explore an in-game bestiary that reveals powers, resistances and weaknesses through encounters, research and corpse examination.
 
 ### 6. Adventures

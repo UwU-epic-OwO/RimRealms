@@ -26,6 +26,36 @@ public sealed partial class OriginComp
             check(owl.Resolve(rules)?.defName==(external?"DND_Owlbear":"RimRealms_Owlbear") &&
                 basilisk.Resolve(rules)?.defName==(external?"DND_Basilisk":"RimRealms_Basilisk") &&
                 wolf.Resolve(rules)==wolf.native,"Auto selects one compatible provider per species");
+            var cat=Bestiary.Entries.Single(e=>e.concept=="Displacer beast");
+            check(cat.Resolve(rules)?.defName==(external?"DND_DisplacerBeast":"RimRealms_DisplacerBeast"),
+                "Displacer beast uses one provider");
+            var mimic=Bestiary.Entries.Single(e=>e.concept=="Mimic");
+            if(ModsConfig.IsActive("DankPyon.Medieval.Overhaul")){
+                var troll=Bestiary.Entries.Single(e=>e.concept=="Troll").Resolve(rules);
+                var other=mimic.Resolve(rules);
+                foreach(var k in DefDatabase<PawnKindDef>.AllDefsListForReading.Where(p=>p.defName.Contains("Mimic")))
+                    log($"Mimic kind {k.defName} / {k.race.defName} / {k.combatPower} / {k.RaceProps.Animal} / {Creatures.Mapping(k.race)?.concept}");
+                log("Picked "+other?.defName);
+                check(troll?.defName=="DankPyon_AncientTroll" && other?.defName=="DankPyon_RusticMimic_WoodLog",
+                    "Medieval Overhaul provides trolls and chest mimics");
+                var place=GenRadial.RadialCellsAround(Caster.Position,12,false).First(c=>c.InBounds(map) &&
+                    c.Standable(map) && c.GetEdifice(map)==null && c.GetFirstPawn(map)==null && !c.Fogged(map));
+                check(BestiaryTrickComp.TryPlaceDisguise(other,place,map),"Provider mimic can hide in a vault");
+                var revealed=place.GetEdifice(map).GetComp<BestiaryTrickComp>().Reveal();
+                check(revealed.kindDef==other && revealed.HostileTo(Caster) && revealed.GetComp<BestiaryTrickComp>()==null,
+                    "Medieval Overhaul mimic keeps its original body and powers");
+                revealed.Destroy();
+            }
+            var cube=Bestiary.Entries.Single(e=>e.concept=="Gelatinous cube");
+            foreach(var e in Bestiary.Entries)rules.monsterChoices[e.defName]=2;
+            check(!Bestiary.DungeonAvailable(forest,9999),"Dungeon roster respects species exclusions");
+            foreach(var e in new[]{mimic,cube}){
+                rules.monsterChoices[e.defName]=1;
+                check(!Bestiary.Available(forest,9999) && Bestiary.PickDungeon(forest,9999)==e.native,
+                    e.label+" only appears in dungeons");
+                rules.monsterChoices[e.defName]=2;
+            }
+            rules.monsterChoices.Clear();
             bool Native()=>forest.AllWildAnimals.Contains(owl.native) && forest.CommonalityOfAnimal(owl.native)>0;
             check(Native()!=external && !desert.AllWildAnimals.Contains(owl.native),"Biome population respects the selected owlbear");
             check(Bestiary.Pick(tundra,150)==wolf.native && !Bestiary.Available(tundra,149) &&

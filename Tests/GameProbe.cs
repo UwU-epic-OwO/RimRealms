@@ -158,6 +158,8 @@ public sealed partial class GameProbe : GameComponent
                     if(travel)expedition.BestiaryCaravanChecks(Check,Report);
                     else if(GenCommandLine.CommandLineArgPassed("rrlair"))expedition.BestiarySiteChecks(Check,Report);
                     else{
+                        expedition.RegrowthChecks(Check,Report);
+                        expedition.TrickChecks(Check,Report);
                         expedition.BestiaryPowerChecks(Check,Report);
                         expedition.BestiaryChecks(Check,Report);
                     }

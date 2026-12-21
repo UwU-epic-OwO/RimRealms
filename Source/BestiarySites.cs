@@ -14,12 +14,14 @@ namespace RimDND;
 // Freeze the opposition in SitePartParams so travel and saving never reroll it.
 public sealed class QuestNode_BestiarySite : QuestNode
 {
+    public bool dungeon;
     protected override bool TestRunInt(Slate slate){
         if(!ModsConfig.IsActive("rimrealms.bestiary") || !RimDndMod.Settings.monsterSites ||
             !Find.Storyteller.difficulty.allowViolentQuests)return false;
         var tile=slate.Get<PlanetTile>("siteTile",PlanetTile.Invalid);
         return tile.Valid && tile.LayerDef==PlanetLayerDefOf.Surface &&
-            (Bestiary.Available(tile.Tile.PrimaryBiome,slate.Get<float>("points")) || BestiaryGuards.CanCamp) &&
+            (BestiaryGuards.CanCamp || (dungeon?Bestiary.DungeonAvailable(tile.Tile.PrimaryBiome,slate.Get<float>("points")):
+                Bestiary.Available(tile.Tile.PrimaryBiome,slate.Get<float>("points")))) &&
             !Find.WorldObjects.Sites.Any(site=>site.parts.Any(part=>part.def.workerClass==typeof(BestiaryGuards)));
     }
     protected override void RunInt(){}
@@ -41,10 +43,11 @@ public sealed class BestiaryGuards : SitePartWorker
         var p=part.parms;
         float points=Math.Max(100,p.threatPoints);
         var tile=slate.Get<PlanetTile>("siteTile");
-        var kind=Bestiary.Pick(tile.Tile.PrimaryBiome,points);
+        bool vault=part.def.defName=="RR_VaultGuard";
+        var kind=vault?Bestiary.PickDungeon(tile.Tile.PrimaryBiome,points):Bestiary.Pick(tile.Tile.PrimaryBiome,points);
         if(kind!=null && (!CanCamp || !Rand.Chance(.3f))){
             p.animalKind=kind;
-            part.expectedEnemyCount=Math.Clamp((int)(points/Math.Max(1,kind.combatPower)),1,6);
+            part.expectedEnemyCount=Math.Clamp((int)(points/Math.Max(1,kind.combatPower)),1,Bestiary.IsMimic(kind)?3:6);
         }else if(CanCamp){
             var home=slate.Get<Map>("map");
             int rank=home==null?1:RaidLevels.For(home).party;
@@ -54,7 +57,15 @@ public sealed class BestiaryGuards : SitePartWorker
             part.expectedEnemyCount=Math.Clamp((int)(points/(power+RaidLevels.Cost(power,rank))),1,5);
         }else part.expectedEnemyCount=0; // Never override a disabled roster if the generated tile changed.
         QuestGen.AddQuestDescriptionRules(new List<Rule>{new Rule_String("rrWatch",Opposition(part))});
-        QuestGen.AddQuestNameRules(new List<Rule>{new Rule_String("rrDen",p.animalKind==null?"The Outlaws’ Cache":"The Monster’s Hoard")});
+        var title=p.animalKind==null?"The Outlaws’ Cache":"The Monster’s Hoard";
+        if(vault){
+            title=p.animalKind==null?"The Broken Keep":"The Lantern Vault";
+            var hint=p.animalKind==null?
+                "Outlaws have taken over a crumbling keep. Look for a breach in the outer wall and search the hall beyond the courtyard.":
+                "A stone vault lies at the end of an old trade road. Follow the torches through its galleries to the strongroom. Beware of ambushes.";
+            QuestGen.AddQuestDescriptionRules(new List<Rule>{new Rule_String("rrApproach",hint)});
+        }
+        QuestGen.AddQuestNameRules(new List<Rule>{new Rule_String("rrDen",title)});
     }
     public override void PostMapGenerate(Map map){
         base.PostMapGenerate(map);
@@ -62,7 +73,6 @@ public sealed class BestiaryGuards : SitePartWorker
         var part=site.parts.First(p=>p.def==def);
         var kind=part.parms.animalKind;
         var faction=kind==null?Faction.OfPirates:null;
-        if(kind==null && faction==null)return;
         // Resolve cells after terrain and reachability initialization. The cache
         // itself may be in a locked or roofed room at the map center.
         var cells=GenRadial.RadialCellsAround(map.Center,42,false)
@@ -70,8 +80,14 @@ public sealed class BestiaryGuards : SitePartWorker
                 !c.Roofed(map) && map.reachability.CanReachMapEdge(c,TraverseParms.For(TraverseMode.PassDoors)))
             .Take(100).ToList();
         cells.Shuffle();
+        if(def.defName=="RR_VaultGuard"){
+            var stash=site.parts.First(s=>s.def.defName=="RR_VaultStash");
+            cells=BestiaryDungeon.Build(map,stash,kind==null,cells);
+        }
+        if(kind==null && faction==null)return;
         var guards=new List<Pawn>();
         foreach(var cell in cells.Take(part.expectedEnemyCount)){
+            if(kind!=null && Bestiary.IsMimic(kind) && BestiaryTrickComp.TryPlaceDisguise(kind,cell,map))continue;
             var guard=PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind??PawnKindDefOf.Pirate,faction,
                 tile:map.Tile,forceGenerateNewPawn:true,allowPregnant:false,mustBeCapableOfViolence:true,
                 canGeneratePawnRelations:false,developmentalStages:DevelopmentalStage.Adult));

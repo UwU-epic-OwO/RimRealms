@@ -413,6 +413,24 @@ Load [Bestiary](Addons/RimRealmsBestiary) after Core. Keep it enabled in saves w
 
 Passing monsters usually leave in a day or two. All three RimRealms species can be tamed. Train them to attack to use their powers in battle.
 
+### Beyond the forest
+
+![Troll, mimic, gelatinous cube, displacer beast and hydra](Screenshots/Dungeons.png)
+
+| Creature | Where to look | How to fight it |
+| --- | --- | --- |
+| Troll | Woods, marshes and highlands | Fire and acid interrupt healing and limb regrowth for 10 seconds. |
+| Mimic | Vaults | An old chest can spring to life. True Seeing reveals it at up to 16 cells. Shooting the chest wounds the mimic inside. |
+| Gelatinous cube | Vaults | Break contact to escape digestion. A failed Dexterity save lets it hold you and corrode equipment for up to three seconds. Corrosion leaves at least one durability. |
+| Displacer beast | Forest and jungle wildlife | It evades one direct hit every six seconds. Explosions and Truesight bypass displacement. |
+| Hydra | Wetlands and tropical regions | Sever heads to reduce its bite attacks. Fire delays regrowth. Losing all five heads kills it. |
+
+These abilities describe the RimRealms variants. Menagerie supplies its own displacer beast when available. Medieval Overhaul can supply its ancient troll and rustic chest mimic.
+
+### Caravan expeditions
+
+The **Lantern Vault** has torchlit galleries, a flanking route and a guarded strongroom. **The Broken Keep** has a breached curtain wall, an exposed courtyard and classed outlaws. These quests enter the pool from day 16 at 650 threat points. Both use single-level surface maps. Where rough terrain leaves no safe footprint, the guards and loot appear outdoors.
+
 Guarded treasure quests give you 18 days to reach the site. Expect local monsters or a band of classed outlaws. Bring enough carrying capacity to take the loot home. Caravans can also run into hostile monsters on the trail.
 
 Under **World rules**, toggle wildlife, visitors, quest sites and caravan encounters independently. **Auto** prefers supported alternatives such as D&D Menagerie’s owlbear and basilisk, with their original powers and ecology. Ambiguous matches are skipped. **RimRealms** forces our version for our encounters. **Off** excludes a species from future Bestiary encounters. These choices leave existing animals and other mods’ spawns alone.
