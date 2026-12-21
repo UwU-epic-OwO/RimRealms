@@ -82,6 +82,40 @@ These observations show reduced allocations. Tick time varied across runs. The r
 
 Run `-rimdndclass -rrtravelpersist`, load TravelCheck with `-rimdndreload` added, then load TravelCamp with both `-rimdndreload` and `-rrcamp`. Preserve the profile's travelWitness.txt between runs. All 15 assertions passed across three game processes with no logged errors. The wizard, sustained fey and stack of seven steel kept their identities through a caravan, separate camp and return home. The reserved slot began exactly one 24-hour recovery on dismissal.
 
+### Live Combat Extended firefight
+
+Run `-rimdndclass -rrcefight` on CEReady with ammunition enabled. Eight shielded Wizards with Mage Armor defended against eight pirates while four allied shooters returned fire. After 1,440 game ticks, the twelve shotguns had spent 17 buckshot shells and 23 slugs in total. CE reported shield interception on 56 of 57 ranged armor checks against the guards, across six distinct shield users. All seven checks passed without logged errors. These figures cover one controlled arrangement and do not estimate the general chance of blocking a shot.
+
+### Captured specialists
+
+Run `-rimdndclass -rrrecruitpersist`, then load RecruitCheck with `-rimdndreload` added. Load RecruitBuilt with both `-rimdndreload` and `-rrrebuilt`. All 18 checks passed across three processes with zero logged errors. The probe uses vanilla prisoner status and recruitment with resistance set to zero. A level 8 Battle Master and level 4 Berserker kept their original builds. Both gained 73 XP. An invalid replacement left the Fighter’s rebuild available. Rebuilding as a Wizard preserved level and XP, applied the previewed scores and cleared old maneuvers. Advancing the Berserker to level 5 expired the other rebuild. Both decisions survived a fresh load.
+
+### Colony endurance
+
+Use a disposable Core profile with three starting colonists. These commands require the smoke build. Copy each named save to the profile's autostart slot while the game is closed. Keep `soak-records.txt` in that profile between launches.
+
+| Input | Arguments | Purpose |
+| --- | --- | --- |
+| Fresh quick-test colony | `-rimdndclass -rrsoak` | Create a level 7 Wizard, level 7 Cleric and sustained Briar. Spend another slot and simulate 120,000 ticks. |
+| Soak120000 | `-rimdndclass -rrsoak -rimdndreload -rrextend` | Verify the first checkpoint and continue for 300,000 ticks. |
+| Continued300000 | `-rimdndclass -rrsoak -rimdndreload` | Verify the final checkpoint in a new game process. |
+
+The harness advances the normal tick manager in groups of 300, saves every 30,000 ticks and samples the whole managed heap after requesting garbage collection. Keep the initial loading and warmup samples separate from later measurements. These figures exclude native memory, GPU allocations and disk caches. The witness compares the exact game tick and all spawned pawn IDs and positions, plus class ranks, XP, ability scores, fey identity and slot counts for classed pawns.
+
+A first run exposed a recurring skill decay exception on a Briar. The creature has a Plants tracker and no human story traits. Core now excludes only that summon type from the regular skill XP and decay cycle. The harness checks its fixed Plants 12 at every save. An unfed trial later lost a colonist to starvation. The unattended fixture now tops up colonist hunger below 40%. This change is confined to the smoke build.
+
+The corrected test ran 420,000 ticks across two simulation processes and a final verification process, with zero logged errors. The day 2 and day 7 checks matched all 66 and 58 spawned records respectively. The fey retained Plants 12 and its held slot. The Cleric died with blood loss and injuries before day 6. A separate XML check found the deceased pawn’s level 7 class record and 1,584 XP in the final save. The spawned-pawn comparison excludes corpses.
+
+| Colony day | Managed bytes after collection | Save bytes | Approximate serialized Core bytes |
+| --- | ---: | ---: | ---: |
+| 0 | 545,413,896 | 7,157,000 | 62,721 |
+| 2 | 396,528,760 | 7,299,099 | 60,581 |
+| 2 after reload | 546,654,496 | 7,302,743 | 60,539 |
+| 5 | 394,759,128 | 7,042,387 | 60,156 |
+| 7 | 395,406,072 | 6,982,780 | 62,896 |
+
+Core bytes approximate the size of XML subtrees with `rimDnd` or `rr` followed by an uppercase letter, counted once after reserialization. This excludes content stored in standard game fields. The sample shows no large sustained growth. Native allocation warnings appeared at engine shutdown in both the soak and earlier Core-disabled profiles. Their source remains unverified. Longer tests with large colonies and simultaneous maps are still needed.
+
 ## Outstanding release checks
 
-Repeat under sustained combat with many classed attackers and spell effects, large animal populations and multiple maps. Track memory and save growth over several in-game years. Exercise caravan transfers, resurrection, possession, summoning and hostile recruitment across autosaves. Stress CE follow-up attacks, mixed ammunition and multiple shield users during sustained live firefights. Keep official modules optional during every compatibility run.
+Repeat under sustained combat with many classed attackers and spell effects, large animal populations and multiple maps. Track memory and save growth over several in-game years. Repeat the controlled save checks through scheduled autosaves. Stress CE follow-up attacks and ammunition changes during reloads. Keep official modules optional during every compatibility run.

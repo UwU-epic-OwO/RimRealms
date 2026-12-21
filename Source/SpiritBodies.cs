@@ -1,9 +1,24 @@
 using System.Linq;
+using HarmonyLib;
 using RimWorld;
 using Verse;
 using Verse.AI;
 
 namespace RimDND;
+
+// Briars have a fixed Plants rating but no human story or memory traits.
+// Vanilla gates both skill learning and periodic decay through CanGainXP.
+[StaticConstructorOnStartup]
+internal static class BriarSkills
+{
+    static BriarSkills(){
+        new Harmony("rimrealms.briar.skills").Patch(AccessTools.Method(typeof(Pawn_SkillTracker),"CanGainXP"),
+            postfix:new HarmonyMethod(typeof(BriarSkills),nameof(FixedSkills)));
+    }
+    static void FixedSkills(Pawn ___pawn,ref bool __result){
+        if(___pawn is SummonedPawn spirit && spirit.def.defName==SummonedPawn.Briar)__result=false;
+    }
+}
 
 public sealed partial class SummonedPawn
 {
