@@ -277,7 +277,6 @@ public sealed partial class OriginComp
                 MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("Haste"));
                 break;
             default:
-                Caster.Map.GetComponent<StillTime>().Interrupt(Caster);
                 if (id=="ray") spells.rayReady = PowerTick+360;
                 else spells.boltReady = PowerTick+360;
                 if(!StolenBy(target,rank))LaunchSpell(target,rank);

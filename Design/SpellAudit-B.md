@@ -129,7 +129,7 @@ Check colony effects in [UtilityGround](../Source/UtilityGround.cs), [CraftSpell
 | Control Weather | Adapted | Select compatible biome weather for eight hours, with hazards listed separately. Forced weather resumes if its source persists. |
 | Earthquake | Complete | Recurring tremors damage structures and creatures, with a save against knockdown. Siege use risks collateral damage. |
 | Shapechange | Complete | Repeated form changes preserve mental scores, remaining vitality and duration with a six-second interval. |
-| Time Stop | Adapted | Pause other spawned things on the map for six seconds. Attacking or releasing hostile combat magic breaks the effect. Map services and world time continue. |
+| Time Stop | Adapted | Pause other spawned things on the map for twelve seconds. Attacks and spells remain available. Projectiles fired during the freeze resume together. Map services and world time continue. |
 | True Polymorph | Adapted | Replaces six scores and appearance for one day. Permanent changes and creature-to-object conversions are absent. |
 
 ## Implementation notes

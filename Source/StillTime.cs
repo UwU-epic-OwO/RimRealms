@@ -12,6 +12,7 @@ namespace RimDND;
 public sealed class StillTime : MapComponent
 {
     // Keep the common tick path free of per-thing map lookups outside a spell.
+    internal const int Duration=12*60;
     static int latest;
     Pawn owner;
     int until;
@@ -42,12 +43,15 @@ public sealed class StillTime : MapComponent
         return thing.Map?.GetComponent<StillTime>()?.Frozen(thing)!=true;
     }
     internal void Free(Pawn p){if(p!=null)sealedPawns.Remove(p);}
+    internal static bool MovingInTime(Pawn pawn)=>latest>GenTicks.TicksGame &&
+        pawn.Map?.GetComponent<StillTime>()?.owner==pawn;
     internal void Start(Pawn p){
         ClockHooks.RequireTickFilter();
         owner=p;
-        until=GenTicks.TicksGame+360;
+        until=GenTicks.TicksGame+Duration;
         latest=Math.Max(latest,until);
         CombatFeedback.Play(BattleCue.Freeze,p.DrawPos,map,true);
+        CombatFeedback.Play(BattleCue.Drone,p.DrawPos,map);
         MoteMaker.ThrowText(p.DrawPos,map,DisplayText.Get("Time stands still"));
     }
     internal void Interrupt(Pawn actor){
@@ -61,7 +65,9 @@ public sealed class StillTime : MapComponent
         int now=GenTicks.TicksGame;
         if(owner!=null){
             if(!owner.Spawned || owner.Map!=map || owner.Downed || owner.Dead || now>=until)Interrupt(owner);
-            else if(now<until && until-now<360 && (until-now)%60==0){
+            else if(until-now<Duration && until-now>360 && (until-now)%120==0)
+                CombatFeedback.Play(BattleCue.Drone,owner.DrawPos,map);
+            else if(until-now<=360 && (until-now)%60==0){
                 CombatFeedback.Play((until-now)%120==0?BattleCue.ClockTock:BattleCue.ClockTick,owner.DrawPos,map);
                 MoteMaker.ThrowText(owner.DrawPos,map,DisplayText.Get("◷  "+((until-now)/60)+"s"),Color.cyan);
             }
@@ -73,21 +79,14 @@ public sealed class StillTime : MapComponent
     public override void MapComponentUpdate(){
         if(owner?.Spawned!=true || Find.CurrentMap!=map || owner.Map!=map)return;
         if(RimWorld.Planet.WorldRendererUtility.WorldRendered)return;
-        TimeLens.Draw(map,Mathf.Clamp(until-GenTicks.TicksGame,0,360));
+        TimeLens.Draw(map,Mathf.Clamp(until-GenTicks.TicksGame,0,Duration));
         if(!owner.Position.Fogged(map) && !owner.IsPsychologicallyInvisible())
-            SpellBursts.Clock(owner.DrawPos,Mathf.Clamp01((until-GenTicks.TicksGame)/360f));
+            SpellBursts.Clock(owner.DrawPos,Mathf.Clamp01((until-GenTicks.TicksGame)/(float)Duration));
     }
 }
 
-[StaticConstructorOnStartup]
 static class ClockHooks
 {
-    static ClockHooks(){
-        var h=new Harmony("rimrealms.clock");
-        foreach(var m in AccessTools.GetDeclaredMethods(typeof(Verb)))
-            if(m.Name=="TryStartCastOn" && m.GetParameters().Length==6)
-                h.Patch(m,postfix:new HarmonyMethod(typeof(ClockHooks),nameof(Attack)));
-    }
     // A Harmony wrapper on every ticking thing has a cost even on quiet maps.
     // Install once on first use (including a loaded spell), never per cast.
     internal static bool Installed { get; private set; }
@@ -98,8 +97,4 @@ static class ClockHooks
         Installed=true;
     }
     static bool AllowTick(Thing __instance)=>StillTime.TicksNormally(__instance);
-    static void Attack(Verb __instance,bool __result){
-        if(__result && __instance.CasterIsPawn && __instance.verbProps.violent)
-            __instance.CasterPawn.Map?.GetComponent<StillTime>()?.Interrupt(__instance.CasterPawn);
-    }
 }

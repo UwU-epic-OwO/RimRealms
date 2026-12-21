@@ -57,7 +57,7 @@ internal static class TimeLens
         var center=Find.Camera.transform.position;
         center.y=AltitudeLayer.MoteOverhead.AltitudeFor();
         float h=camera.RootSize*2.04f,w=h*UI.screenWidth/UI.screenHeight;
-        int age=360-left;
+        int age=StillTime.Duration-left;
         float motion=Mathf.Clamp01(Prefs.ScreenShakeIntensity);
         if(motion>0 && !Find.TickManager.Paused && (age<49 || left<16)){
             float t=age<49?age/49f:left/16f;
@@ -74,6 +74,11 @@ internal static class TimeLens
             point.y=center.y+.02f;
             var axis=shot.ExactRotation*Vector3.forward;
             axis.y=0;
+            if(shot is ArcaneBolt){
+                Stamp(point-axis*.31f,StatusInk.Fire,.46f,1.35f,axis.AngleFlat());
+                Stamp(point,StatusInk.Gold,.34f,.68f,axis.AngleFlat());
+                continue;
+            }
             Stamp(point-axis*.47f,StatusInk.Arc,.32f,1.15f,axis.AngleFlat());
             Stamp(point,StatusInk.Gold,.24f,.42f,axis.AngleFlat());
         }

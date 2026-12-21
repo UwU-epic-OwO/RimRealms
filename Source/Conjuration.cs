@@ -190,7 +190,6 @@ public sealed partial class OriginComp
             (id=="greatGate"?passenger!=null && passenger==cell.GetFirstPawn(Caster.Map):landing.IsValid?CanCarryPassenger(id) && DoorPassenger(passenger) && DoorLanding(cell,landing):passenger==null);
         CancelCast(valid);
         if(!valid || Inscription(id) && !CanStore(runePayload) || !ValidIndustry(id,rank,cell))return false;
-        if(Blast(id) || ZoneSpell(id) || id is "controlWater" or "steel" or "web" or "daggers" or "tentacles" or "cloudkill" or "grease")Caster.Map.GetComponent<StillTime>().Interrupt(Caster);
         PayMaterial(id);
         rank=PayCast(id,rank);
         (divineReady??=new())[id]=PowerTick+360;

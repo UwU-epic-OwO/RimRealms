@@ -10,7 +10,7 @@ public sealed partial class OriginComp
     static bool Concentration(string id)=>ZoneConcentration(id) || StrikeSpell(id) && StrikeConcentration(id) || BoonSpell(id) && BoonConcentration(id) || ControlSpell(id) && ControlConcentration(id) || FormSpell(id) || id is "magicJar" or "gate" or "hold" or "haste" or "web" or "daggers" or "tentacles" or "cloudkill";
     string Duration(string id)=>Sustain(id)?"Until dismissed or lost":id switch{
         "weather"=>"8 colony hours","fabricate"=>"One bill within a day",
-        "createUndead"=>"3 colony days","stopTime"=>"6 seconds",
+        "createUndead"=>"3 colony days","stopTime"=>"12 seconds",
         "ropeTrick"=>"Up to 30 seconds","astralScout"=>"60 seconds","refugePlane"=>"12 seconds",
         _ when CallSpell(id)=>CallDuration(id),
         _ when CraftSpell(id)=>CraftDuration(id),

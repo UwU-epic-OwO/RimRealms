@@ -41,7 +41,7 @@ These are design targets from the completed 67-question spell review. The [audit
 ## Combat
 
 * 51–54. Offer manual and automatic Counterspell with rank, target and threat filters. Share a trigger editor for Contingency, Glyph and Symbol. Pay slots and materials at inscription. Paid glyphs persist through departure or death. Personal contingencies expire on death.
-* 55–56. Area damage affects everyone except protected targets. Time Stop freezes the map except the caster, ends on hostile action and uses distinctive clock-stop audio and visuals.
+* 55–56. Area damage affects everyone except protected targets. Time Stop freezes the map except the caster for twelve seconds. The caster can attack and cast freely. All suspended projectiles resume together.
 * 57–59. Make decoys targetable and illusory terrain affect pathfinding until detected. Mobile effects can follow an anchor or be placed and retargeted manually.
 * 60–61. Use native flight where available and targeted leaps that respect roofs. Enemy casters should obey player-equivalent resources, excluding unfair instant kills and reality changes.
 

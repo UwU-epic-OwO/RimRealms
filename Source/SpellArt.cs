@@ -146,8 +146,8 @@ public sealed partial class SpellBursts
         var arm=new Vector3(Mathf.Sin(angle*Mathf.Deg2Rad),0,Mathf.Cos(angle*Mathf.Deg2Rad));
         Stamp(pos+arm*.9f,Ink.Arc,.24f,1.94f,angle);
         Stamp(pos+arm*1.78f,Ink.Flash,.29f,.56f,angle);
-        for(int i=0;i<6;i++)if(i<6*left)
-            Stamp(pos+new Vector3(-Mathf.Sin(i*Mathf.PI/3),0,Mathf.Cos(i*Mathf.PI/3))*2.05f,Ink.Gold,.24f,.37f,60*i);
+        for(int i=0;i<12;i++)if(i<12*left)
+            Stamp(pos+new Vector3(-Mathf.Sin(i*Mathf.PI/6),0,Mathf.Cos(i*Mathf.PI/6))*2.05f,Ink.Gold,.24f,.37f,30*i);
     }
 
     static void Weave(Vector3 pos,float t,bool forge){

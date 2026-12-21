@@ -193,7 +193,6 @@ public sealed partial class OriginComp
         }
         CancelCast(valid);
         if(!valid)return false;
-        if(target?.HostileTo(Caster)==true || StrikeSpell(id) || id=="rebuke")Caster.Map.GetComponent<StillTime>().Interrupt(Caster);
         if(id=="unseen")return SummonServant();
         if(id=="familiar"){
             if(!SummonFamiliar())return false;

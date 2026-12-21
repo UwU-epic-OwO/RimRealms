@@ -3089,7 +3089,7 @@
   <RRText_Seek_an_item_lying_c7124068b>Seek an item lying on this map. Choose its kind to find the nearest stack and learn how many units are present. Held items are beyond your sight.</RRText_Seek_an_item_lying_c7124068b>
   <RRText_Seek_any_known_creature_0a3bef375>Seek any known creature on this map. Choose a species, then an individual. Results are ordered by distance from the chosen point.</RRText_Seek_any_known_creature_0a3bef375>
   <RRText_Seeming_23437e613>Seeming</RRText_Seeming_23437e613>
-  <RRText_Seize_a_moment_outside_22ff70a59>Seize a moment outside time. For 6 seconds, other creatures, projectiles and objects on your map stand still. Attacking or releasing hostile magic ends the spell. World clocks continue.</RRText_Seize_a_moment_outside_22ff70a59>
+  <RRText_Seize_a_moment_outside_22ff70a59>For 12 seconds, time stands still for everything else on your map. You can move, attack and cast spells freely. Melee blows and instant spells take effect at once. Projectiles hang in the air until time resumes. World clocks continue.</RRText_Seize_a_moment_outside_22ff70a59>
   <RRText_Select_859822291>Select</RRText_Select_859822291>
   <RRText_Select_a_feature_for_0c308a140>Select a feature for details. Click a future class to change your plan.</RRText_Select_a_feature_for_0c308a140>
   <RRText_Select_a_feature_to_e6364fc01>Select a feature to inspect it.</RRText_Select_a_feature_to_e6364fc01>

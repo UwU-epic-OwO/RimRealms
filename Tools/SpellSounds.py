@@ -41,7 +41,7 @@ def glass(at,f,gain,tail):
         note(at,f*ratio,gain*volume,tail/ratio,6*ratio)
 
 def finish(name):
-    if '--clock' in sys.argv and name not in ('Still','Tick','Unwind'):
+    if '--clock' in sys.argv and name not in ('Still','Tick','Unwind','Pendulum'):
         return
     data = array('h',(int(29500*tanh(v)*min(1,(len(mix)-i)/2300)) for i,v in enumerate(mix)))
     subprocess.run(['ffmpeg','-v','error','-y','-f','s16le','-ar',str(RATE),'-ac','1','-i','pipe:0',
@@ -97,6 +97,15 @@ def clock(at):
         note(at+.03,f,.18,.72,0,.047)
     air(at+.04,1.4,.42,36,200,.06)
 
+# Overlapping low swells under the first half of Time Stop.
+begin(2.45)
+for f in (41,61.6,82,86,122,129,164):
+    note(0,f,.11,1.85,0,.52)
+air(0,1.2,1.6,35,175,.43)
+for i in range(len(mix)):
+    mix[i]*=min(1,(len(mix)-i)/(.65*RATE))
+finish('Pendulum')
+rng.seed(4718)
 begin(1.65)
 clock(0)
 hall()

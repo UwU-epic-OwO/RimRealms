@@ -3089,7 +3089,7 @@
   <RRText_Seek_an_item_lying_c7124068b>搜索本地图上的物品。选择物品类型，找到最近的一堆并得知数量。被持有的物品不在视野内。</RRText_Seek_an_item_lying_c7124068b>
   <RRText_Seek_any_known_creature_0a3bef375>搜索本地图上任何已知生物。先选择物种，再选择个体。结果按距选定点的距离排序。</RRText_Seek_any_known_creature_0a3bef375>
   <RRText_Seeming_23437e613>伪装术</RRText_Seeming_23437e613>
-  <RRText_Seize_a_moment_outside_22ff70a59>攫取时间之外的一刻。持续 6 秒，你地图上的其他生物、投射物和物体静止不动。攻击或释放敌对魔法会结束该法术。世界时钟仍继续流逝。</RRText_Seize_a_moment_outside_22ff70a59>
+  <RRText_Seize_a_moment_outside_22ff70a59>在接下来的 12 秒内，当前地图上的一切都将静止，唯有你能自由移动、攻击和施法。近战攻击和瞬发法术立即生效，投射物则悬停在空中，直到时间恢复流动。世界时间照常推进。</RRText_Seize_a_moment_outside_22ff70a59>
   <RRText_Select_859822291>选择</RRText_Select_859822291>
   <RRText_Select_a_feature_for_0c308a140>选择一项特性以查看详情。点击未来的职业可更改规划。</RRText_Select_a_feature_for_0c308a140>
   <RRText_Select_a_feature_to_e6364fc01>点击特性查看详情。</RRText_Select_a_feature_to_e6364fc01>

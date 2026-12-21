@@ -128,7 +128,6 @@ public sealed partial class OriginComp
                 validator=t=>CanExhale(t.Thing as Pawn)},t=>{
                     if(!CanExhale(t.Pawn))return;
                     breathReady=PowerTick+360;
-                    Caster.Map.GetComponent<StillTime>().Interrupt(Caster);
                     StrikePulse("dragonBreath",t.Pawn,breathRank,breathDC,0);
                 },t=>{if(t.Pawn!=null)PreviewStrike("dragonBreath",t.Pawn);})};
         if(!CanManeuver || breathReady>PowerTick)breath.Disable(breathReady>PowerTick?Remaining(breathReady):"Cannot breathe now");
