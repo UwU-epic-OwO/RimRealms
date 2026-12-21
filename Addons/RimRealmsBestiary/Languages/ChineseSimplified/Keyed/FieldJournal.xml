@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <RR_Journal_Title>怪物图鉴</RR_Journal_Title>
+  <RR_Journal_Found>已观察</RR_Journal_Found>
+  <RR_Journal_Missing>尚未发现</RR_Journal_Missing>
+  <RR_Journal_Empty>尚未启用任何物种。可前往世界规则开启遭遇。</RR_Journal_Empty>
+  <RR_Journal_Look>让清醒且能看见的殖民者靠近到24格内，保持视线畅通。走到遗体2格内也能记录。已驯服的动物会自动收录。重新打开图鉴可立即更新记录。</RR_Journal_Look>
+  <RR_Journal_Other>该物种的习性与能力由原模组决定。</RR_Journal_Other>
+  <RR_Journal_Resist>伤害减半</RR_Journal_Resist>
+  <RR_Journal_Immune>免疫</RR_Journal_Immune>
+  <RR_Journal_RR_Encounter_Owlbear>留意林荫下的爪印。</RR_Journal_RR_Encounter_Owlbear>
+  <RR_Journal_RR_Encounter_WinterWolf>小群出没于寒林、苔原和山口。</RR_Journal_RR_Encounter_WinterWolf>
+  <RR_Journal_RR_Encounter_Basilisk>偶尔会独自穿过炎热的沙漠或沼泽。</RR_Journal_RR_Encounter_Basilisk>
+  <RR_Journal_RR_Encounter_Hydra>留意热带沼泽的水边。</RR_Journal_RR_Encounter_Hydra>
+  <RR_Journal_RR_Encounter_Troll>旅人曾在树木茂密的丘陵和沼泽里见过它。</RR_Journal_RR_Encounter_Troll>
+  <RR_Journal_RR_Encounter_Mimic>前往灯火宝库探险时留心周围。</RR_Journal_RR_Encounter_Mimic>
+  <RR_Journal_RR_Encounter_GelatinousCube>搜索灯火宝库的长廊。</RR_Journal_RR_Encounter_GelatinousCube>
+  <RR_Journal_RR_Encounter_DisplacerBeast>留心森林与丛林中的灌木丛。</RR_Journal_RR_Encounter_DisplacerBeast>
+  <RR_Journal_RimRealms_WildSkywyrm>偶尔造访沙漠和干旱灌木林。</RR_Journal_RimRealms_WildSkywyrm>
+  <RR_Journal_RimRealms_FrostSkywyrm>留意冰原、苔原与寒带森林上空。</RR_Journal_RimRealms_FrostSkywyrm>
+  <RR_Journal_RimRealms_StormSkywyrm>偶尔造访温带林地。</RR_Journal_RimRealms_StormSkywyrm>
+  <RR_Journal_RimRealms_VenomSkywyrm>偶尔造访热带森林和沼泽。</RR_Journal_RimRealms_VenomSkywyrm>
+</LanguageData>

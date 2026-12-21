@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <RR_Module_AncestrySources>Choose a source for each ancestry</RR_Module_AncestrySources>
+  <RR_Module_AncestryHelp>One in five eligible new Baseliners gets a faction roll. Auto leaves covered families to their own mods. Other choices control only this extra roll. Existing pawns, starting choices and other mods’ rolls are unchanged.</RR_Module_AncestryHelp>
+  <RR_Module_External>External</RR_Module_External>
+  <RR_Module_Both>Both</RR_Module_Both>
+  <RR_Module_ProviderOwns>Handled by another mod. No extra roll.</RR_Module_ProviderOwns>
+  <RR_Module_Omitted>Excluded from this roll.</RR_Module_Omitted>
+  <RR_Module_NoProvider>No compatible external xenotype installed. Skipped.</RR_Module_NoProvider>
+</LanguageData>

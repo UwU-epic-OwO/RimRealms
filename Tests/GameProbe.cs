@@ -11,6 +11,9 @@ internal static class ProbeStartup
 {
     static ProbeStartup()
     {
+        if(GenCommandLine.CommandLineArgPassed("rrmoduleload") && GenCommandLine.CommandLineArgPassed("rimdndreload"))
+            LongEventHandler.QueueLongEvent(()=>GameDataSaveLoader.LoadGame(
+                GenCommandLine.CommandLineArgPassed("rrjournal")?"JournalCheck":"HeritageCheck"),"LoadingLongEvent",false,null);
         if(GenCommandLine.CommandLineArgPassed("rrlanding"))
             LongEventHandler.QueueLongEvent(LandingChecks.Start,"GeneratingWorld",false,null);
         if (!GenCommandLine.CommandLineArgPassed("rimdndprobe")) return;
@@ -242,7 +245,8 @@ public sealed partial class GameProbe : GameComponent
                 if(frames==14){
                     Find.TickManager.Pause();
                     expedition=Find.CurrentMap.mapPawns.FreeColonistsSpawned.First(p=>p.Awake()).GetComp<OriginComp>();
-                    if(travel)expedition.BestiaryCaravanChecks(Check,Report);
+                    if(GenCommandLine.CommandLineArgPassed("rrjournal"))expedition.JournalChecks(reload,Check,Report);
+                    else if(travel)expedition.BestiaryCaravanChecks(Check,Report);
                     else if(GenCommandLine.CommandLineArgPassed("rrlair"))expedition.BestiarySiteChecks(Check,Report);
                     else{
                         expedition.RegrowthChecks(Check,Report);
@@ -251,8 +255,13 @@ public sealed partial class GameProbe : GameComponent
                         expedition.BestiaryChecks(Check,Report);
                     }
                 }
+                if(frames==27 && GenCommandLine.CommandLineArgPassed("rrjournal")){
+                    Shot("FieldJournal");
+                    if(!reload)GameDataSaveLoader.SaveGame("JournalCheck");
+                }
                 if(frames==36){
                     if(travel)expedition.FinishBestiaryCaravanChecks(Check,Report);
+                    foreach(var msg in Log.Messages.Where(m=>m.type==LogMessageType.Error).Take(8))Report("Error "+msg.text.Substring(0,Math.Min(300,msg.text.Length)));
                     Report("Bestiary complete");
                     UnityEngine.Application.Quit();
                 }

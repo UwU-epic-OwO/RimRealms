@@ -126,6 +126,7 @@ internal sealed class RulesWindow : Window
 internal sealed class RulesPanel
 {
     Vector2 scroll;
+    bool showAncestries,showMonsters;
     int tab;
     float height;
     static readonly string[] Tabs={"Ability scores","World & creatures","Display"};
@@ -171,6 +172,12 @@ internal sealed class RulesPanel
                 Widgets.CheckboxLabeled(new Rect(8,y,w-22,32),DisplayText.Get(text),ref flag);
                 y+=36;
             }
+            bool Sources(string key,ref bool expanded){
+                if(Choice(new Rect(8,y,w-22,34),(expanded?"−   ":"+   ")+key.Translate(),style,expanded))
+                    expanded=!expanded;
+                y+=43;
+                return expanded;
+            }
             int Select(string label,int active,params string[] labels){
                 GUI.color=Gold;
                 Widgets.Label(new Rect(8,y,w-16,26),DisplayText.Get(label));y+=28;
@@ -204,7 +211,16 @@ internal sealed class RulesPanel
                     _=>"All eligible pawns use six attributes. Humanlike pawns also gain backstory bonuses."});
                 if(ModsConfig.BiotechActive && ModsConfig.IsActive("rimrealms.ancestors")){
                     Toggle("Include ancestries in factions",ref o.ancestryFactions);
-                    Note("One in five eligible new Baseliners from supported factions can have a RimRealms ancestry. Existing pawns and other mods’ xenotypes stay as they are.");
+                    Note("RR_Module_AncestryHelp".Translate());
+                    if(o.ancestryFactions && Sources("RR_Module_AncestrySources",ref showAncestries)){
+                        foreach(var family in AncestryGeneration.Families){
+                            int mode=Select(family.native.LabelCap,(int)family.Mode(o),"Auto","RimRealms",
+                                "RR_Module_External".Translate(),"RR_Module_Both".Translate(),"Off");
+                            if(mode==0)o.ancestryChoices.Remove(family.native.defName);
+                            else o.ancestryChoices[family.native.defName]=mode;
+                            Note(family.Summary(o));
+                        }
+                    }
                 }
                 o.raiderFrequency=Select("Adventurers among eligible raiders",o.raiderFrequency,"Off","1 in 10","1 in 5","Half");
                 Note("Small raids are exempt. Adventurers scale with the strongest classed adults on the map, within the raid budget.");
@@ -214,11 +230,13 @@ internal sealed class RulesPanel
                     Toggle("Monster encounters on caravan journeys",ref o.caravanMonsters);
                     Toggle("Quests at monster lairs and adventurer camps",ref o.monsterSites);
                     Note("Auto uses a compatible creature from another mod when available. Off stops new Bestiary encounters for that species. These options leave existing animals and other mods’ spawns alone.");
-                    foreach(var entry in Bestiary.Entries){
-                        int mode=Select(entry.LabelCap,entry.Mode(o),"Auto","RimRealms","Off");
-                        if(mode==0)o.monsterChoices.Remove(entry.defName);
-                        else o.monsterChoices[entry.defName]=mode;
-                        Note(entry.Description(o));
+                    if(Sources("RR_Module_BeastSources",ref showMonsters)){
+                        foreach(var entry in Bestiary.Entries){
+                            int mode=Select(entry.LabelCap,entry.Mode(o),"Auto","RimRealms","Off");
+                            if(mode==0)o.monsterChoices.Remove(entry.defName);
+                            else o.monsterChoices[entry.defName]=mode;
+                            Note(entry.Description(o));
+                        }
                     }
                     Toggle("Allow rare visits from wild skywyrms",ref o.wildDragons);
                     Note("Visitors can be tamed and trained. Turning this off only stops future visits.");

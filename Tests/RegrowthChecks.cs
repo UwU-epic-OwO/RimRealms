@@ -19,7 +19,7 @@ public sealed partial class OriginComp
             }));
         Pawn Spawn(string name,int i){
             var pawn=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDef.Named(name),
-                i==2?Faction.OfPirates:Faction.OfPlayer,tile:map.Tile,forceGenerateNewPawn:true,
+                i==2?BestiaryGuards.Outlaws:Faction.OfPlayer,tile:map.Tile,forceGenerateNewPawn:true,
                 canGeneratePawnRelations:false,allowPregnant:false,fixedBiologicalAge:4));
             animals.Add(pawn);
             GenSpawn.Spawn(pawn,pos+IntVec3.East*i,map);
@@ -51,6 +51,7 @@ public sealed partial class OriginComp
             many.CompTickInterval(600);
             check(many.Heads==5 && many.Jaws==5,"Hydra regrows the severed head and jaw");
             var enemy=Spawn("Muffalo",2);
+            check(hydra.HostileTo(enemy),"Hostile test faction · "+enemy.Faction?.def.defName);
             check(!many.Strike(enemy),"Tamed hydra needs Attack training");
             hydra.training.Train(TrainableDefOf.Obedience,Caster,true);
             hydra.training.Train(TrainableDefOf.Release,Caster,true);

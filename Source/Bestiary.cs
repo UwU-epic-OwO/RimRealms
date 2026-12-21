@@ -67,11 +67,16 @@ internal static class Bestiary
     static readonly Dictionary<BestiaryEntryDef,List<AnimalBiomeRecord>> added=new();
     internal static void SyncWildlife(){
         var changed=new HashSet<BiomeDef>();
+        var cache=AccessTools.Field(typeof(BiomeDef),"cachedAnimalCommonalities");
         foreach(var entry in Entries){
             if(entry.wildlifeWeight<=0)continue;
             var race=entry.native.RaceProps;
             if(!added.TryGetValue(entry,out var records))added[entry]=records=new();
-            foreach(var rec in records)if(race.wildBiomes?.Remove(rec)==true)changed.Add(rec.biome);
+            // AllWildAnimals reads CommonalityOfAnimal's cache. Clear it before
+            // checking for provider-owned wildlife or a second settings write
+            // can mistake our just-removed entry for another mod's animal.
+            foreach(var rec in records)
+                if(race.wildBiomes?.Remove(rec)==true)cache?.SetValue(rec.biome,null);
             records.Clear();
             if(!RimDndMod.Settings.monsterWildlife || entry.Resolve(RimDndMod.Settings)!=entry.native)continue;
             race.wildBiomes??=new();
@@ -85,7 +90,6 @@ internal static class Bestiary
             }
         }
         if(changed.Count==0)return;
-        var cache=AccessTools.Field(typeof(BiomeDef),"cachedAnimalCommonalities");
         foreach(var b in changed)cache?.SetValue(b,null);
     }
 
@@ -140,8 +144,10 @@ public sealed class BestiaryPassage : IncidentWorker
         int count=Rand.RangeInclusive(entry.minVisitors,entry.maxVisitors);
         var visitors=new List<Thing>();
         int leave=GenTicks.TicksGame+Rand.RangeInclusive(60000,120000);
-        foreach(var pos in GenRadial.RadialCellsAround(cell,5,true).Where(c=>c.InBounds(map) && c.Standable(map) &&
-            !c.Roofed(map) && !c.ContainsStaticFire(map) && c.GetFirstPawn(map)==null && map.reachability.CanReach(cell,c,Verse.AI.PathEndMode.OnCell,TraverseParms.For(TraverseMode.PassDoors))).Take(count)){
+        var positions=GenRadial.RadialCellsAround(cell,5,true).Where(c=>c.InBounds(map) && c.Standable(map) &&
+            !c.Roofed(map) && !c.ContainsStaticFire(map) && c.GetFirstPawn(map)==null && map.reachability.CanReach(cell,c,Verse.AI.PathEndMode.OnCell,TraverseParms.For(TraverseMode.PassDoors))).Take(count).ToList();
+        if(positions.Count<entry.minVisitors)return false;
+        foreach(var pos in positions){
             var p=PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind,null,tile:map.Tile,forceGenerateNewPawn:true,
                 canGeneratePawnRelations:false,allowPregnant:false,developmentalStages:DevelopmentalStage.Adult));
             GenSpawn.Spawn(p,pos,map);

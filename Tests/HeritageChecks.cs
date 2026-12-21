@@ -41,14 +41,17 @@ public sealed partial class GameProbe
             foreach(string id in ancestries){
                 var p=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist,Faction.OfPlayer,tile:map.Tile,
                     fixedGender:people.Count%2==0?Gender.Female:Gender.Male,forceGenerateNewPawn:true,canGeneratePawnRelations:false,
-                    fixedBiologicalAge:26,allowPregnant:false,forcedXenotype:Def(id)));
+                    fixedBiologicalAge:26,allowPregnant:false,mustBeCapableOfViolence:true,forcedXenotype:Def(id)));
                 GenSpawn.Spawn(p,Spot(),map);
                 people.Add(p);
                 check(p.genes.Xenotype==Def(id) && p.GetComp<OriginComp>().IsPerson && Ancestry.Of(p).Concept==id,"Roster "+id+" · "+Heritage.Stature(p));
             }
             gallery=new Gallery{pawns=people.ToArray()};
             Find.WindowStack.Add(gallery);
-            var request=new PawnGenerationRequest(PawnKindDefOf.Pirate,Faction.OfPirates,PawnGenerationContext.NonPlayer);
+            // A Biotech world may replace the ordinary pirate faction entirely.
+            var faction=Find.FactionManager.AllFactionsListForReading.FirstOrDefault(f=>f.def.defName=="Pirate")??
+                Find.FactionManager.AllFactionsListForReading.First(f=>f.def.defName is "OutlanderCivil" or "OutlanderRough");
+            var request=new PawnGenerationRequest(PawnKindDefOf.Pirate,faction,PawnGenerationContext.NonPlayer);
             var pool=AncestryGeneration.Pool(request);
             var baseline=XenotypeDefOf.Baseliner;
             log("Pool "+string.Join(" ",pool.Select(d=>d.defName))+" · "+request.Faction.def.defName+" "+request.AllowedDevelopmentalStages);
@@ -56,10 +59,35 @@ public sealed partial class GameProbe
             var o=RimDndMod.Settings;
             bool before=o.ancestryFactions;
             try{
+                var draft=o.Copy();
+                var elf=AncestryGeneration.Families.Single(f=>f.native==Def("Elf"));
+                var original=o.Copy();
+                try{
+                    foreach(var f in AncestryGeneration.Families)draft.ancestryChoices[f.native.defName]=4;
+                    check(AncestryGeneration.Pool(request).Length==pool.Length && o.ancestryChoices.Count==0,"Isolated faction settings draft");
+                    o.Use(draft);AncestryGeneration.Refresh();
+                    check(!AncestryGeneration.Pool(request).Any(),"All family rolls disabled");
+                    draft.ancestryChoices[elf.native.defName]=1;
+                    check(!elf.Choices(o).Any(),"Settings apply by value");
+                    o.Use(draft);AncestryGeneration.Refresh();
+                    check(AncestryGeneration.Choose(request,baseline,0)==elf.native &&
+                        AncestryGeneration.Choose(request,baseline,.20f)==baseline,"Native override and exact upper bound");
+                    o.ancestryChoices[elf.native.defName]=2;
+                    AncestryGeneration.Refresh();
+                    var external=AncestryGeneration.Pool(request);
+                    check(external.All(d=>Ancestry.IsExternal(d) && Ancestry.Mapped(d)=="Elf") &&
+                        external.Length==(Ancestry.HasExternal("Elf")?2:0),"Provider only, no implicit fallback");
+                    o.ancestryChoices[elf.native.defName]=3;
+                    o.ancestryChoices[Def("Gnome").defName]=1;
+                    AncestryGeneration.Refresh();
+                    check(AncestryGeneration.Pool(request).Length==external.Length+2 &&
+                        AncestryGeneration.Choose(request,baseline,.101f)==Def("Gnome"),"One share per family, regardless of provider count");
+                    check(people.Any(p=>p.genes.Xenotype==elf.native),"Roster unchanged");
+                }finally{o.Use(original);AncestryGeneration.Refresh();}
                 o.ancestryFactions=false;
                 check(AncestryGeneration.Choose(request,baseline,.01f)==baseline,"Faction opt out");
                 o.ancestryFactions=true;
-                var forced=new PawnGenerationRequest(PawnKindDefOf.Pirate,Faction.OfPirates,forcedXenotype:baseline);
+                var forced=new PawnGenerationRequest(PawnKindDefOf.Pirate,faction,forcedXenotype:baseline);
                 check(AncestryGeneration.Choose(forced,baseline,.01f)==baseline &&
                     AncestryGeneration.Choose(request,Def("Elf"),.01f)==Def("Elf"),"Preserve forced and existing xenotypes");
                 Rand.PushState(42);
@@ -69,7 +97,7 @@ public sealed partial class GameProbe
                     check(results.Any(x=>pool.Contains(x)) && results.Contains(baseline),"Live faction generation");
                     Pawn generated=null;
                     for(int i=0;i<96 && generated==null;i++){
-                        var p=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Pirate,Faction.OfPirates,
+                        var p=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Pirate,faction,
                             PawnGenerationContext.NonPlayer,map.Tile,forceGenerateNewPawn:true,canGeneratePawnRelations:false));
                         if(pool.Contains(p.genes.Xenotype))generated=p;
                         else p.Destroy();

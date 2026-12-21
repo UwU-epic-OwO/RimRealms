@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <RR_HydraHead.label>头部</RR_HydraHead.label>
+  <RR_GelMass.label>消化囊</RR_GelMass.label>
+  <RR_GelCore.label>感觉核心</RR_GelCore.label>
+  <RR_GelTendril.label>黏性触须</RR_GelTendril.label>
+  <RR_GelFoot.label>伪足</RR_GelFoot.label>
+</LanguageData>

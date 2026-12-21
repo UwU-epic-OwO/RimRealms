@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <RR_Journal_Title>Field journal</RR_Journal_Title>
+  <RR_Journal_Found>Observed</RR_Journal_Found>
+  <RR_Journal_Missing>Unconfirmed</RR_Journal_Missing>
+  <RR_Journal_Empty>No species enabled. Check World rules to include encounters.</RR_Journal_Empty>
+  <RR_Journal_Look>Have an awake, sighted colonist come within 24 cells with a clear line of sight, or within 2 cells of a corpse. Tamed animals are recorded automatically. Open the journal again to check for new observations.</RR_Journal_Look>
+  <RR_Journal_Other>This species follows the habits and abilities of its original mod.</RR_Journal_Other>
+  <RR_Journal_Resist>Half damage</RR_Journal_Resist>
+  <RR_Journal_Immune>Immune</RR_Journal_Immune>
+  <RR_Journal_RR_Encounter_Owlbear>Look for tracks under the forest canopy.</RR_Journal_RR_Encounter_Owlbear>
+  <RR_Journal_RR_Encounter_WinterWolf>Small packs cross cold forests, tundra and mountain passes.</RR_Journal_RR_Encounter_WinterWolf>
+  <RR_Journal_RR_Encounter_Basilisk>A lone visitor may cross a hot desert or swamp.</RR_Journal_RR_Encounter_Basilisk>
+  <RR_Journal_RR_Encounter_Hydra>Watch the water’s edge in tropical marshes.</RR_Journal_RR_Encounter_Hydra>
+  <RR_Journal_RR_Encounter_Troll>Travelers report sightings in wooded hills and marshes.</RR_Journal_RR_Encounter_Troll>
+  <RR_Journal_RR_Encounter_Mimic>Look for it on expeditions to the Lantern Vault.</RR_Journal_RR_Encounter_Mimic>
+  <RR_Journal_RR_Encounter_GelatinousCube>Search the corridors of the Lantern Vault.</RR_Journal_RR_Encounter_GelatinousCube>
+  <RR_Journal_RR_Encounter_DisplacerBeast>Search the undergrowth in forests and jungles.</RR_Journal_RR_Encounter_DisplacerBeast>
+  <RR_Journal_RimRealms_WildSkywyrm>A rare visitor to deserts and dry shrubland.</RR_Journal_RimRealms_WildSkywyrm>
+  <RR_Journal_RimRealms_FrostSkywyrm>Look to the skies above ice, tundra and boreal forest.</RR_Journal_RimRealms_FrostSkywyrm>
+  <RR_Journal_RimRealms_StormSkywyrm>A rare visitor to temperate woodland.</RR_Journal_RimRealms_StormSkywyrm>
+  <RR_Journal_RimRealms_VenomSkywyrm>A rare visitor to tropical forests and swamps.</RR_Journal_RimRealms_VenomSkywyrm>
+</LanguageData>

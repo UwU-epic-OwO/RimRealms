@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <RR_Module_AncestrySources>按族裔选择来源</RR_Module_AncestrySources>
+  <RR_Module_AncestryHelp>符合条件的新基准人有五分之一的概率额外抽取族裔。自动模式下，已有其他模组提供的族裔由原模组生成。以下选项只影响这次额外抽取，不影响现有小人、开局自选或其他模组的生成规则。</RR_Module_AncestryHelp>
+  <RR_Module_External>仅外部</RR_Module_External>
+  <RR_Module_Both>两者</RR_Module_Both>
+  <RR_Module_ProviderOwns>由其他模组生成，不再额外抽取。</RR_Module_ProviderOwns>
+  <RR_Module_Omitted>不参与额外抽取。</RR_Module_Omitted>
+  <RR_Module_NoProvider>未安装兼容的外部异种，跳过该族裔。</RR_Module_NoProvider>
+</LanguageData>

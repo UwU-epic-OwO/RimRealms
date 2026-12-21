@@ -42,21 +42,22 @@ internal static class DragonBody
     internal static BattleCue Cue(D element)=>element switch{
         D.Cold=>BattleCue.Frost,D.Lightning=>BattleCue.Storm,D.Poison=>BattleCue.Venom,_=>BattleCue.Kindle
     };
-    internal static bool InBreath(IntVec3 axis,IntVec3 to,D element){
+    internal static bool InBreath(IntVec3 axis,IntVec3 to,D element)=>InBreath(axis,to,element==D.Lightning);
+    internal static bool InBreath(IntVec3 axis,IntVec3 to,bool line){
         int dot=axis.x*to.x+axis.z*to.z;
         if(dot<=0)return false;
         int cross=axis.x*to.z-axis.z*to.x;
         // Storm travels straight through the target, within half a cell of its axis.
-        return element==D.Lightning ? 4*cross*cross<=axis.LengthHorizontalSquared : System.Math.Abs(cross)<=dot*.58f;
+        return line ? 4*cross*cross<=axis.LengthHorizontalSquared : System.Math.Abs(cross)<=dot*.58f;
     }
-    internal static void Exhale(Pawn p,Pawn target,Pawn[] foes,int damage,D element=D.Fire){
+    internal static void Exhale(Pawn p,Pawn target,Pawn[] foes,int damage,D element=D.Fire,bool? line=null){
         var map=p.Map;
         var from=p.Position;
         var axis=target.Position-from;
         foreach(var foe in foes){
             if(!foe.Spawned || foe.Map!=map || !p.Spawned || p.Dead)continue;
             var to=foe.Position-from;
-            if(!InBreath(axis,to,element))continue;
+            if(!InBreath(axis,to,line??(element==D.Lightning)))continue;
             CombatFeedback.Play(Cue(element),foe.DrawPos,map,false);
             if(element==D.Poison){
                 if(!foe.RaceProps.IsFlesh)continue;

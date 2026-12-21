@@ -13,6 +13,13 @@ public sealed partial class OriginComp
         if(LineageBook)_=new Spellbook(this);
         foreach(var option in OptionsForFamily(family)){
             chosenFamily=family;chosenPath=option;
+            if(family=="Dragonborn" && !ExternalHeritage){
+                bool line=option is "Blue" or "Black" or "Silver" or "Brass";
+                check(BreathReach==(line?12:9) && ReplacesFire==(option!="Red") &&
+                    Actions().Count(a=>a.Id==BreathWeapon)==(option=="Red"?0:1) &&
+                    DragonBody.InBreath(new IntVec3(5,0,0),new IntVec3(4,0,2),BreathReach==12)!=line,
+                    "Breath source and shape "+option);
+            }
             check(HeritageText(family,option).Length>0 && HasHeritage(family) && Lineage(family)==option,
                 "Lineage "+family+" "+option);
             if(LineageBook){
@@ -53,7 +60,9 @@ public sealed partial class OriginComp
                 check(GiantScale>1 && GiantFactor("MeleeDamageFactor")>1,"Large Form at 5");
             }
             if(family=="Aasimar"){
-                Actions().First(a=>a.Id=="rrRevelation").Use();
+                var revelation=Actions().First(a=>a.Id=="rrRevelation");
+                check(revelation.Disabled==null,"Celestial Revelation available · "+revelation.Disabled);
+                revelation.Use();
                 check(Actions().Any(a=>a.Id=="rrSkyFlight"),"Celestial Revelation");
             }
         }

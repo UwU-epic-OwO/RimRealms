@@ -12,6 +12,12 @@ Optional content pack for wild monsters, encounters and expeditions. For mounts,
 
 Load [Bestiary](../Addons/RimRealmsBestiary) after Core. Keep it enabled in saves with its animals or active quests.
 
+### Field journal
+
+Open **Bestiary** next to **Wildlife**. Unknown entries give habitat clues. Bring an awake colonist with sight within 24 cells of a visible creature, or within two cells of its corpse. They need a clear line of sight. Tamed creatures on a colony map are recorded automatically. Opening the journal checks immediately, even when paused.
+
+Discoveries reveal the creature’s own description, its information card and any mapped damage defenses. They stay in the colony save after the animal leaves or its encounters are switched off. A provider’s creature and its RimRealms counterpart have separate records because their powers can differ.
+
 | Creature | Where to look | What to watch for |
 | --- | --- | --- |
 | Owlbear | Forest wildlife | A powerful grapple can pin prey in place. |

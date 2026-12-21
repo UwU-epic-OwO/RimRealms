@@ -29,13 +29,24 @@ public sealed class QuestNode_BestiarySite : QuestNode
 
 public sealed class BestiaryGuards : SitePartWorker
 {
-    internal static bool CanCamp=>RimDndMod.Settings.raiderFrequency>0 && Faction.OfPirates?.HostileTo(Faction.OfPlayer)==true;
+    // In a Biotech world all pirate bands can be Yttakin or Wasters. Do not
+    // fabricate a faction or recruit an unrelated hostile faction as pirates.
+    internal static Faction Outlaws {
+        get{
+            static bool Active(Faction f)=>f!=null && !f.defeated && f.HostileTo(Faction.OfPlayer);
+            var ordinary=Faction.OfPirates;
+            if(Active(ordinary))return ordinary;
+            return Find.FactionManager.AllFactionsListForReading.FirstOrDefault(f=>
+                f.def.defName is "PirateYttakin" or "PirateWaster" && Active(f));
+        }
+    }
+    internal static bool CanCamp=>RimDndMod.Settings.raiderFrequency>0 && Outlaws!=null;
     internal static string Opposition(SitePart part){
         var p=part.parms;
-        if(part.expectedEnemyCount==0)return "No fresh tracks";
+        if(part.expectedEnemyCount==0)return "RR_Module_Tracks".Translate();
         if(p.animalKind!=null)return $"{part.expectedEnemyCount} × {p.animalKind.label}";
-        return part.expectedEnemyCount==1?$"One level {p.randomValue} pirate adventurer":
-            $"{part.expectedEnemyCount} pirate adventurers of level {p.randomValue}";
+        return part.expectedEnemyCount==1?"RR_Module_Pirate".Translate(p.randomValue):
+            "RR_Module_Pirates".Translate(part.expectedEnemyCount,p.randomValue);
     }
     public override string GetPostProcessedThreatLabel(Site site,SitePart part)=>Opposition(part);
     public override void Notify_GeneratedByQuestGen(SitePart part,Slate slate,List<Rule> rules,Dictionary<string,string> constants){
@@ -57,12 +68,10 @@ public sealed class BestiaryGuards : SitePartWorker
             part.expectedEnemyCount=Math.Clamp((int)(points/(power+RaidLevels.Cost(power,rank))),1,5);
         }else part.expectedEnemyCount=0; // Never override a disabled roster if the generated tile changed.
         QuestGen.AddQuestDescriptionRules(new List<Rule>{new Rule_String("rrWatch",Opposition(part))});
-        var title=p.animalKind==null?"The Outlaws’ Cache":"The Monster’s Hoard";
+        string title=(p.animalKind==null?"RR_Module_Cache":"RR_Module_Hoard").Translate();
         if(vault){
-            title=p.animalKind==null?"The Broken Keep":"The Lantern Vault";
-            var hint=p.animalKind==null?
-                "Outlaws have taken over a crumbling keep. Look for a breach in the outer wall and search the hall beyond the courtyard.":
-                "A stone vault lies at the end of an old trade road. Follow the torches through its galleries to the strongroom. Beware of ambushes.";
+            title=(p.animalKind==null?"RR_Module_Keep":"RR_Module_Vault").Translate();
+            string hint=(p.animalKind==null?"RR_Module_KeepHint":"RR_Module_VaultHint").Translate();
             QuestGen.AddQuestDescriptionRules(new List<Rule>{new Rule_String("rrApproach",hint)});
         }
         QuestGen.AddQuestNameRules(new List<Rule>{new Rule_String("rrDen",title)});
@@ -72,7 +81,7 @@ public sealed class BestiaryGuards : SitePartWorker
         if(map.Parent is not Site site)return;
         var part=site.parts.First(p=>p.def==def);
         var kind=part.parms.animalKind;
-        var faction=kind==null?Faction.OfPirates:null;
+        var faction=kind==null?Outlaws:null;
         // Resolve cells after terrain and reachability initialization. The cache
         // itself may be in a locked or roofed room at the map center.
         var cells=GenRadial.RadialCellsAround(map.Center,42,false)

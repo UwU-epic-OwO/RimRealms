@@ -26,9 +26,10 @@ internal sealed class SheetStyle
         SheetTheme.Moonrise=>Moon, SheetTheme.Ember=>Fire, _=>Plain
     };
 
-    internal void Paint(Vector2 size)
+    internal void Paint(Vector2 size,bool closeButton=true)
     {
         if(artwork==null) return;
+        if(!closeButton){GUI.DrawTexture(new Rect(Vector2.zero,size),artwork);return;}
         // Leave RimWorld's own close button accessible above the border.
         float cut=24/size.y, right=1-24/size.x;
         GUI.DrawTextureWithTexCoords(new Rect(0,0,size.x-24,24),artwork,new Rect(0,1-cut,right,cut));

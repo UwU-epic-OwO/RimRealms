@@ -56,7 +56,7 @@ public sealed partial class OriginComp
             exposed.Destroy();
             var cube=Spawn(PawnKindDef.Named("RimRealms_GelatinousCube"),3,Faction.OfPlayer);
             var acid=cube.GetComp<BestiaryTrickComp>();
-            var prey=Spawn(PawnKindDefOf.Pirate,4,Faction.OfPirates);
+            var prey=Spawn(PawnKindDefOf.Pirate,4,BestiaryGuards.Outlaws);
             check(!acid.Grasp(prey) && cube.GetComp<OriginComp>().Protection().Factor(DamageFamily.Acid)==0,
                 "Cube resists acid and waits for training");
             cube.training.Train(TrainableDefOf.Obedience,Caster,true);

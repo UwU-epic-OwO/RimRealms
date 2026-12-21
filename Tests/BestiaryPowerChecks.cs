@@ -19,7 +19,7 @@ public sealed partial class OriginComp
             }) && !map.mapPawns.AllPawnsSpawned.Any(p=>p.Position.InHorDistOf(c,9)));
         Pawn Spawn(string id,int offset,bool pirate=false){
             var p=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDef.Named(id),
-                pirate?Faction.OfPirates:Faction.OfPlayer,tile:map.Tile,forceGenerateNewPawn:true,
+                pirate?BestiaryGuards.Outlaws:Faction.OfPlayer,tile:map.Tile,forceGenerateNewPawn:true,
                 canGeneratePawnRelations:false,allowPregnant:false,fixedBiologicalAge:4));
             GenSpawn.Spawn(p,center+IntVec3.East*offset,map);
             spawned.Add(p);

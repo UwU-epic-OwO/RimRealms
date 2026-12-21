@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <RR_Module_BeastSources>Choose a source for each monster</RR_Module_BeastSources>
+  <RR_Module_Tracks>No fresh tracks</RR_Module_Tracks>
+  <RR_Module_Pirate>One level {0} pirate adventurer</RR_Module_Pirate>
+  <RR_Module_Pirates>{0} pirate adventurers of level {1}</RR_Module_Pirates>
+  <RR_Module_Cache>The Outlaws’ Cache</RR_Module_Cache>
+  <RR_Module_Hoard>The Monster’s Hoard</RR_Module_Hoard>
+  <RR_Module_Keep>The Broken Keep</RR_Module_Keep>
+  <RR_Module_Vault>The Lantern Vault</RR_Module_Vault>
+  <RR_Module_KeepHint>Outlaws have taken over a crumbling keep. Look for a breach in the outer wall and search the hall beyond the courtyard.</RR_Module_KeepHint>
+  <RR_Module_VaultHint>A stone vault lies at the end of an old trade road. Follow the torches through its galleries to the strongroom. Beware of ambushes.</RR_Module_VaultHint>
+</LanguageData>

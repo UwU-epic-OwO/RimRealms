@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <RR_Dragonborn.label>龙裔（RimRealms）</RR_Dragonborn.label>
+  <RR_Dragonborn.description>龙裔是巨龙的后代。鳞片沿着脸颊排列，大笑时偶尔会从嘴里蹦出几点火星。\n\n龙裔起初能喷火并抵抗火焰。选定血脉后，吐息与抗性的元素随之改变。天冷时记得多穿一件。</RR_Dragonborn.description>
+  <RR_Dragonborn.descriptionShort>吐息和抗性的元素取决于血脉，怕冷。</RR_Dragonborn.descriptionShort>
+  <RR_Tiefling.label>提夫林（RimRealms）</RR_Tiefling.label>
+  <RR_Tiefling.description>弯角、绯红的皮肤和一刻也闲不住的尾巴，都是炼狱血统的印记。哪怕家里几代人都没见过，这些特征也可能突然出现。\n\n提夫林能在黑暗中视物。血脉赋予他们法术，并使鳞片抵抗火焰、毒素或黯蚀伤害。灵活的尾巴还能帮他们完成精细工作。</RR_Tiefling.description>
+  <RR_Tiefling.descriptionShort>天生会施法，能在黑暗中视物，灵活的尾巴有助于精细操作。</RR_Tiefling.descriptionShort>
+  <RR_Elf.label>精灵（RimRealms）</RR_Elf.label>
+  <RR_Elf.description>一家人都睡下后，精灵还能长久地守夜。尖耳和经年不褪的发色透露出他们的妖精血统。\n\n精灵有夜视能力，只需少量睡眠，但纤细的体格使他们更容易受伤。</RR_Elf.description>
+  <RR_Elf.descriptionShort>能在黑暗中视物，需要的睡眠较少，但受伤更重。</RR_Elf.descriptionShort>
+  <RR_Dwarf.label>矮人（RimRealms）</RR_Dwarf.label>
+  <RR_Dwarf.description>即使戴着矿工帽，矮人宽厚的身板和浓眉也很显眼。许多矮人的胡子长到能塞进腰带。\n\n矮人善于夜视。即使身处毒尘之中，他们的身体也能滤掉一半原本会吸收的毒素。</RR_Dwarf.description>
+  <RR_Dwarf.descriptionShort>能在黑暗中视物，毒素累积速度减半。</RR_Dwarf.descriptionShort>
+  <RR_Halfling.label>半身人（RimRealms）</RR_Halfling.label>
+  <RR_Halfling.description>半身人比人类矮小得多，很少长胡子。哪怕遇上缺粮的严冬，他们也总能找到点乐子。\n\n半身人天生乐观。即便是最蹩脚的厨师做的饭，也不会让他们食物中毒。</RR_Halfling.description>
+  <RR_Halfling.descriptionShort>心情较好，免疫食物中毒。</RR_Halfling.descriptionShort>
+  <RR_Gnome.label>侏儒（RimRealms）</RR_Gnome.label>
+  <RR_Gnome.description>尖耳和修长的手指是侏儒的标志。工坊的灯快熄了，侏儒还能借着最后一点微光穿针引线。\n\n侏儒善于夜视和精细操作。他们对心灵影响较为迟钝，无论这种影响是好是坏。</RR_Gnome.description>
+  <RR_Gnome.descriptionShort>手指灵巧，能在黑暗中视物，心灵敏感度较低。</RR_Gnome.descriptionShort>
+  <RR_Orc.label>兽人（RimRealms）</RR_Orc.label>
+  <RR_Orc.description>兽人有绿色的皮肤、强壮的下颌和宽阔的肩膀。全力奔跑的兽人顶着枪林弹雨也能步履不停。\n\n兽人善于夜视。受到打击不会使其踉跄，但腿部受伤依然能使其倒下。</RR_Orc.description>
+  <RR_Orc.descriptionShort>能在黑暗中视物，遭到打击也能站稳脚跟。</RR_Orc.descriptionShort>
+  <RR_Aasimar.label>阿斯莫（RimRealms）</RR_Aasimar.label>
+  <RR_Aasimar.description>阿斯莫头顶悬着一圈微光，浅色的眼睛在夜里也会映出最微弱的光亮。有些人直到被路人问起靠什么照路，才意识到自己有天界血统。\n\n阿斯莫能在黑暗中视物，受到的光耀和黯蚀伤害减半。</RR_Aasimar.description>
+  <RR_Aasimar.descriptionShort>能在黑暗中视物，抵抗光耀和黯蚀伤害。</RR_Aasimar.descriptionShort>
+  <RR_Goliath.label>歌利亚（RimRealms）</RR_Goliath.label>
+  <RR_Goliath.description>歌利亚是巨人的后裔。宽阔的肩膀和岩灰色的皮肤让他们看上去像从山体中凿出来的石像。\n\n健壮的体格能缓冲冲击。他们适应严寒，却很难熬过酷暑。</RR_Goliath.description>
+  <RR_Goliath.descriptionShort>耐寒且不易受伤，但怕热。</RR_Goliath.descriptionShort>
+</LanguageData>

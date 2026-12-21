@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <RR_Encounter_Owlbear.label>枭熊</RR_Encounter_Owlbear.label>
+  <RR_Encounter_WinterWolf.label>冬狼</RR_Encounter_WinterWolf.label>
+  <RR_Encounter_Basilisk.label>蛇蜥</RR_Encounter_Basilisk.label>
+  <RR_Encounter_Troll.label>巨魔</RR_Encounter_Troll.label>
+  <RR_Encounter_Hydra.label>多头蛇</RR_Encounter_Hydra.label>
+  <RR_Encounter_Mimic.label>拟形怪</RR_Encounter_Mimic.label>
+  <RR_Encounter_GelatinousCube.label>凝胶怪</RR_Encounter_GelatinousCube.label>
+  <RR_Encounter_DisplacerBeast.label>移位兽</RR_Encounter_DisplacerBeast.label>
+</LanguageData>

@@ -1,0 +1,10 @@
+<Defs>
+  <MainButtonDef>
+    <defName>RR_FieldJournal</defName>
+    <label>bestiary</label>
+    <description>Read the colony’s field notes on monsters, their habits and their defenses.</description>
+    <tabWindowClass>RimDND.MainTabWindow_FieldJournal</tabWindowClass>
+    <order>51</order>
+    <closesWorldView>true</closesWorldView>
+  </MainButtonDef>
+</Defs>

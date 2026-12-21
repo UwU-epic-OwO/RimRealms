@@ -25,6 +25,20 @@ Optional content pack for Biotech. See the [Core compatibility guide](Compatibil
 - **Tieflings** inherit ember scales, dark vision, horns and a dexterous tail.
 - **Elves** have pointed ears, dark vision and reduced sleep needs. Their delicate bodies take more damage.
 
+## Faction generation
+
+Open **World rules → World & creatures → Include ancestries in factions**. Each eligible new adult Baseliner has a 20% chance of an extra ancestry roll. This applies to ordinary pirate, outlander and tribal factions. A family gets one share regardless of how many variants it has.
+
+| Source | What the extra roll can choose |
+| --- | --- |
+| Auto | RimRealms fills gaps and leaves families covered by supported mods to those mods. |
+| RimRealms | Only the RimRealms version. |
+| External | Only recognized external xenotypes. With no matching provider the family is omitted. |
+| Both | The RimRealms version and recognized external xenotypes share one family slot. |
+| Off | Skip this family. |
+
+Starting choices, existing pawns, children and other mods’ own generation stay intact. Faction and ideology weights already assigned to a xenotype take precedence. Turning off the master switch preserves your family choices.
+
 ## Lineages and abilities
 
 Open **Attributes → Ancestry** to compare powers and commit to a lineage. Use **Creature details** on the same page for anatomy, genes and damage defenses. A single-ancestry pawn starts with a working default. You can confirm it or choose a different path once, while undrafted and out of combat. Commitment is permanent. Gaining a class is optional for starting powers. Later unlocks use total character level across all classes.
@@ -39,10 +53,12 @@ Open **Attributes → Ancestry** to compare powers and commit to a lineage. Use 
 | Orc | Adrenaline Rush grants speed and temporary protection. Relentless Endurance can mend fresh wounds on collapse. It cannot undo instant death. |
 | Aasimar | Light and Healing Hands. At level 3, reveal Heavenly Wings, Inner Radiance or Necrotic Shroud. |
 | Goliath | Choose Cloud, Fire, Frost, Hill, Stone or Storm. Large Form unlocks at level 5. |
-| Dragonborn | Choose among ten dragon lineages and five damage types. Non-fire breath replaces the Fire Spew command. Flight unlocks at level 5. |
+| Dragonborn | Choose among ten dragon lineages and five damage types. Red retains Biotech’s Fire Spew. Other native lineages use one matching breath in the Martial tray. Flight unlocks at level 5. |
 | Elf | High, Wood or Drow spell progression, charm save advantage and protection from magical sleep. The Low Sleep gene represents trance. |
 | Gnome | Forest or Rock magic and advantage on Intelligence, Wisdom and Charisma saves. |
 | Tiefling | Infernal, Abyssal or Chthonic magic, with fire, poison or necrotic resistance respectively when ember scales are active. |
+
+**Dragonborn breath** requires the active breath gene. Blue, Black, Silver and Brass breathe in a 12-cell line. Bronze, Copper, White, Green and Gold breathe in a 9-cell cone. The line favors enemies in a corridor. The cone reaches groups spread across a room. Automatic targeting uses the same shape as a manual attack. Joe’s Dragonborn keep their own abilities.
 
 Use the regular **Martial**, **Reactions** and **Spells** trays. Right-click supported powers to configure automatic use. Innate spells stay prepared and draw on their free casts before class slots. Most charges recover individually after 24 colony hours. Adrenaline Rush uses six hours. Recovery waits for the usual rest and consciousness checks.
 

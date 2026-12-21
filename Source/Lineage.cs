@@ -88,7 +88,7 @@ public sealed partial class OriginComp
         "Loxodon" or "Tabaxi" or "Shifter"=>JoeDescription(family,path),
         _=>FolkDescription(family,path)
     };
-    internal bool ReplacesFire=>!ExternalHeritage && HasHeritage("Dragonborn") && GiantResistance!=DamageFamily.Fire &&
+    internal bool ReplacesFire=>!ExternalHeritage && HasHeritage("Dragonborn") && Lineage("Dragonborn")!="Red" &&
         GiantResistance!=DamageFamily.Unknown && Ancestry.Of(Caster).HasAbility("FireSpew");
     void ExposeHeritage(){
         Scribe_Values.Look(ref chosenFamily,"rrChosenFamily");
@@ -117,6 +117,6 @@ internal static class BreathOverride
         return false;
     }
     static void Allow(RimWorld.Ability __instance,ref AcceptanceReport __result){
-        if(Replaced(__instance))__result="Use your draconic breath in the Martial tray.";
+        if(Replaced(__instance))__result="RR_BreathTray".Translate().ToString();
     }
 }

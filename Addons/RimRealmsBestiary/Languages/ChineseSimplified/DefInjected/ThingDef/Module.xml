@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <RimRealms_Owlbear.label>枭熊</RimRealms_Owlbear.label>
+  <RimRealms_Owlbear.description>蓬松的颈羽间探出一张钩喙。枭熊用前爪紧紧抱住猎物，再用喙撕咬。\n\n&lt;b&gt;粉碎之拥&lt;/b&gt;　成年枭熊在近战中每6秒可尝试一次擒抱。目标若未通过难度14的力量豁免，将被困住最多3秒。脱离接触即可挣脱。两只前爪都必须完好。\n\n驯服的成年个体学会攻击后才能使用此能力。</RimRealms_Owlbear.description>
+  <RimRealms_WinterWolf.label>冬狼</RimRealms_WinterWolf.label>
+  <RimRealms_WinterWolf.description>白毛猎手呼出的气息即使在日光下也会结冰。冬狼免疫寒冷伤害。\n\n&lt;b&gt;冰霜吐息&lt;/b&gt;　下颌功能正常的成年冬狼在战斗中每8秒可向前方7格的锥形区域吐息，对敌人造成14点寒冷伤害。受伤者减速2秒。\n\n驯服的成年个体学会攻击后才能使用此能力。</RimRealms_WinterWolf.description>
+  <RimRealms_Basilisk.label>蛇蜥</RimRealms_Basilisk.label>
+  <RimRealms_Basilisk.description>这种身形低矮、体格厚重的爬行动物能用目光让血肉僵硬如石。\n\n&lt;b&gt;石化凝视&lt;/b&gt;　成年蛇蜥每10秒可凝视9格内一名活着的敌人。目标若未通过难度14的体质豁免，将被定身4秒。双方都必须具有视觉。\n\n驯服的成年个体学会攻击后才能使用此能力。</RimRealms_Basilisk.description>
+  <RimRealms_Troll.label>巨魔</RimRealms_Troll.label>
+  <RimRealms_Troll.description>刀锋刚刚划开皮肤，伤口就已开始愈合。猎人在野外遇上巨魔时，最好手里有根火把。\n\n&lt;b&gt;再生&lt;/b&gt;　活着的巨魔每秒恢复5点新伤，每12秒再生一处缺失的天然肢体或指趾。火焰和强酸会重置再生进度，并使其停止愈合10秒。</RimRealms_Troll.description>
+  <RimRealms_Hydra.label>多头蛇</RimRealms_Hydra.label>
+  <RimRealms_Hydra.description>五条长颈共用深藏在胸腔中的神经中枢，每个头都能独自捕猎。\n\n&lt;b&gt;多头撕咬&lt;/b&gt;　近战中，每多一个能正常咬合的下颌，每6秒就能额外撕咬一次，造成9点伤害。驯服的成年多头蛇需先学会攻击。\n\n&lt;b&gt;再生&lt;/b&gt;　每12秒再生一个失去的头或面部器官。火焰会重置再生进度并使其延迟10秒。五个头全部失去时，多头蛇死亡。</RimRealms_Hydra.description>
+  <RimRealms_Mimic.label>拟形怪</RimRealms_Mimic.label>
+  <RimRealms_Mimic.description>在被遗忘的宝库里，拟形怪会伪装成一口旧箱子。遭受攻击或有人靠近到2.5格内时，它就会现身。真视能在16格外识破伪装。\n\n&lt;b&gt;黏舌&lt;/b&gt;　成年拟形怪每6秒可尝试擒抱一个相邻的敌人。目标若未通过难度14的力量豁免，将被困住4秒。\n\n需要完好的触须。脱离接触即可挣脱。驯服的成年个体需先学会攻击。</RimRealms_Mimic.description>
+  <RimRealms_GelatinousCube.label>凝胶怪</RimRealms_GelatinousCube.label>
+  <RimRealms_GelatinousCube.description>如果前方走廊干净得连灰尘和骨头都不剩，这或许是探险者得到的最后一次警告。\n\n&lt;b&gt;吞没&lt;/b&gt;　成年凝胶怪每8秒可尝试擒抱一名相邻的敌人。目标若未通过难度14的敏捷豁免，将被困住3秒。接触期间每秒造成7点强酸伤害，并腐蚀一件装备，使其损失至多4点耐久，但至少保留1点。\n\n需要完好的触须。脱离接触即可挣脱。驯服的成年个体需先学会攻击。</RimRealms_GelatinousCube.description>
+  <RimRealms_DisplacerBeast.label>移位兽</RimRealms_DisplacerBeast.label>
+  <RimRealms_DisplacerBeast.description>月夜出猎的猛兽，闪烁的幻影总与真身相距一步。\n\n&lt;b&gt;移位&lt;/b&gt;　保持警觉的成年移位兽每6秒可避开一次来自敌人的直接攻击。爆炸和能看破幻象的攻击者可以绕过此效果。</RimRealms_DisplacerBeast.description>
+  <RR_MimicChest.label>旧箱子</RR_MimicChest.label>
+  <RR_MimicChest.description>一口盖子沉重的旧箱子。缝隙在黑暗中泛着微光。</RR_MimicChest.description>
+</LanguageData>

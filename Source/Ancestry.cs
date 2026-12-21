@@ -24,7 +24,7 @@ internal readonly struct Ancestry
     internal readonly string Concept,Lineage;
     internal string Provider=>source?.modContentPack?.PackageIdPlayerFacing;
     internal bool External=>IsExternal(source);
-    static bool IsExternal(Def d)=>d?.modContentPack?.PackageIdPlayerFacing is string id &&
+    internal static bool IsExternal(Def d)=>d?.modContentPack?.PackageIdPlayerFacing is string id &&
         !id.Equals(OurPackage,StringComparison.OrdinalIgnoreCase) &&
         !id.Equals("rimrealms.ancestors",StringComparison.OrdinalIgnoreCase) &&
         !id.StartsWith("ludeon.rimworld",StringComparison.OrdinalIgnoreCase);
@@ -57,7 +57,8 @@ internal readonly struct Ancestry
         bool useXeno=heritage!=null || (p.def==ThingDefOf.Human && x!=null && x!=XenotypeDefOf.Baseliner);
         source=useXeno?x:p.def;
         var family=p.GetComp<OriginComp>()?.familyOrigins;
-        Concept=family?.Count>0?string.Join(" / ",family):heritage??Mapped(p.def)??source.LabelCap.ToString();
+        Concept=family?.Count>0?string.Join(" / ",family):heritage??Mapped(p.def)??
+            (source==ThingDefOf.Human?"Human":source.LabelCap.ToString());
         Lineage=genes?.XenotypeLabelCap??Concept;
     }
     internal bool HasAbility(string name){

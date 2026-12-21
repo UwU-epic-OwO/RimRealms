@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf8'?>
+<LanguageData>
+  <RR_TheGuardedHoard.questDescriptionRules.rulesStrings>
+    <li>questDescription-&gt;一名商人标出了失踪商队的藏货点。上一批斥候一看见守卫就掉头回来了。\n\n守卫　[rrWatch]\n\n货物总价值为[itemStashContentsValue]。\n\n[itemStashContents]\n\n请在18天内派出远行队，并留足运力把货物带回来。</li>
+  </RR_TheGuardedHoard.questDescriptionRules.rulesStrings>
+  <RR_TheLostVault.questDescriptionRules.rulesStrings>
+    <li>questDescription-&gt;[rrApproach]一本残存的账簿记载了里面的货物。\n\n守卫　[rrWatch]\n\n货物总价值为[itemStashContentsValue]。\n\n[itemStashContents]\n\n请在18天内派出远行队，并留足运力把货物带回来。</li>
+  </RR_TheLostVault.questDescriptionRules.rulesStrings>
+</LanguageData>

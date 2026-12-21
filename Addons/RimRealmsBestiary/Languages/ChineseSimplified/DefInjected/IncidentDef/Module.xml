@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <RimRealms_SkywyrmArrival.label>天穹龙过境</RimRealms_SkywyrmArrival.label>
+  <RimRealms_SkywyrmArrival.letterLabel>天穹龙过境</RimRealms_SkywyrmArrival.letterLabel>
+  <RimRealms_SkywyrmArrival.letterText>一头落单的{WYRM}在附近停了下来。它收拢翅膀，嗅着空气。\n\n它很可能在一两天后离去。让牲畜远离它的猎场。经验丰富的驯兽师可以尝试驯服它，但一旦失败便可能激怒它。</RimRealms_SkywyrmArrival.letterText>
+  <RimRealms_MonsterPassage.label>过境的怪物</RimRealms_MonsterPassage.label>
+  <RimRealms_MonsterPassage.letterLabel>怪物过境 · {SPECIES}</RimRealms_MonsterPassage.letterLabel>
+  <RimRealms_MonsterPassage.letterText>殖民地边缘出现了陌生的足迹。\n\n{SPECIES} × {COUNT}\n\n这些野兽很可能在一两天后离去。让牲畜远离它们的猎场。经验丰富的驯兽师可以尝试驯服它们。</RimRealms_MonsterPassage.letterText>
+  <RimRealms_MonsterAmbush.label>怪物伏击</RimRealms_MonsterAmbush.label>
+  <RimRealms_MonsterAmbush.letterLabel>远行队遭遇怪物伏击</RimRealms_MonsterAmbush.letterLabel>
+  <RimRealms_MonsterAmbush.letterText>{0}踏入了{1}的领地。猎手已经嗅到了你们的气味。\n\n击退伏击者，或带领远行队撤到地图边缘。</RimRealms_MonsterAmbush.letterText>
+</LanguageData>

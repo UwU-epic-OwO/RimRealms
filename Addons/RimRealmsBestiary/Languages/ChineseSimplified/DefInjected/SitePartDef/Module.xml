@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <RR_HoardGuard.label>宝藏守卫</RR_HoardGuard.label>
+  <RR_HoardGuard.description>有人先一步发现了这批物资。准备战斗。</RR_HoardGuard.description>
+  <RR_HoardGuard.arrivedLetter>远行队已抵达藏宝地。守卫就在附近。</RR_HoardGuard.arrivedLetter>
+  <RR_VaultGuard.label>宝库守卫</RR_VaultGuard.label>
+  <RR_VaultGuard.description>有人先一步发现了这批物资。准备战斗。</RR_VaultGuard.description>
+  <RR_VaultGuard.arrivedLetter>远行队已抵达藏宝地。守卫就在附近。</RR_VaultGuard.arrivedLetter>
+  <RR_VaultStash.label>失落的宝库</RR_VaultStash.label>
+  <RR_VaultStash.description>一座早已被遗忘的仓库，依然有守卫看守。</RR_VaultStash.description>
+</LanguageData>

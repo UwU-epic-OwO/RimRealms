@@ -54,7 +54,8 @@ public sealed partial class OriginComp
         }),
         "Aasimar"=>"Light illuminates an area. Healing Hands mends wounds by touch. At level 3, Celestial Revelation grants a bonus strike every 6 seconds and "+
             (lineage switch{"Heavenly Wings"=>"short outdoor flights.","Inner Radiance"=>"a burst of radiant damage.","Necrotic Shroud"=>"a wave of fear.",_=>"a celestial transformation."}),
-        "Dragonborn"=>"Ember scales resist "+DragonElement(lineage).ToString().ToLowerInvariant()+". With the breath gene, exhale the same element.",
+        "Dragonborn"=>"Ember scales resist "+DragonElement(lineage).ToString().ToLowerInvariant()+". With the breath gene, exhale the same element.\n"+
+            (lineage=="Red"?"RR_BreathSpew":LineBreath(lineage)?"RR_BreathLine":"RR_BreathCone").Translate(),
         _=>""
     };
     string GiantProblem(string id,int max,int ready=0,bool violent=false){
@@ -130,7 +131,8 @@ public sealed partial class OriginComp
         }
         return true;
     }
-    int BreathReach=>GiantResistance is D.Acid or D.Lightning?12:9;
+    static bool LineBreath(string lineage)=>lineage is "Blue" or "Black" or "Silver" or "Brass";
+    int BreathReach=>LineBreath(Lineage("Dragonborn"))?12:9;
     int BreathPower=>12+6*(HeritageLevel>=17?3:HeritageLevel>=11?2:HeritageLevel>=5?1:0);
     bool NativeBreath=>ReplacesFire;
     bool BreathAim(Pawn p)=>GiantEnemy(p,BreathReach) && p.Position!=Caster.Position &&
@@ -143,10 +145,12 @@ public sealed partial class OriginComp
         var element=GiantResistance;
         var foes=PrayerEnemies(Caster,BreathReach).Where(BreathAim).ToArray();
         Cue(element==D.Acid?BattleCue.Venom:DragonBody.Cue(element));
-        if(element!=D.Acid)DragonBody.Exhale(Caster,p,foes,BreathPower,element);
+        bool line=BreathReach==12;
+        if(element!=D.Acid)DragonBody.Exhale(Caster,p,foes,BreathPower,element,line);
         else{
             var axis=p.Position-Caster.Position;
-            foreach(var foe in foes)if(DragonBody.InBreath(axis,foe.Position-Caster.Position,D.Lightning)){
+            foreach(var foe in foes)if(foe.Spawned && !foe.Dead && foe.Map==Caster.Map &&
+                DragonBody.InBreath(axis,foe.Position-Caster.Position,line)){
                 CombatFeedback.Play(BattleCue.Venom,foe.DrawPos,foe.Map,false);
                 foe.TakeDamage(new DamageInfo(DefDatabase<DamageDef>.GetNamed("AcidBurn"),BreathPower,.35f,-1,Caster));
             }
@@ -281,9 +285,9 @@ public sealed partial class OriginComp
         var candidates=PrayerEnemies(Caster,BreathReach).Where(BreathAim).ToArray();
         Pawn target=null;
         int best=3-(int)Mode(BreathWeapon);
-        D geometry=BreathReach==12?D.Lightning:D.Cold;
+        bool line=BreathReach==12;
         foreach(var aim in candidates){
-            int count=candidates.Count(p=>DragonBody.InBreath(aim.Position-Caster.Position,p.Position-Caster.Position,geometry));
+            int count=candidates.Count(p=>DragonBody.InBreath(aim.Position-Caster.Position,p.Position-Caster.Position,line));
             if(count>best){target=aim;best=count;}
         }
         return target!=null && UnleashBreath(target);

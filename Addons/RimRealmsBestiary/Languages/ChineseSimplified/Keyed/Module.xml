@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <RR_Module_BeastSources>按怪物种类选择来源</RR_Module_BeastSources>
+  <RR_Module_Tracks>没有新鲜足迹</RR_Module_Tracks>
+  <RR_Module_Pirate>1名{0}级海盗冒险者</RR_Module_Pirate>
+  <RR_Module_Pirates>{0}名{1}级海盗冒险者</RR_Module_Pirates>
+  <RR_Module_Cache>盗匪的藏货点</RR_Module_Cache>
+  <RR_Module_Hoard>怪物的宝藏</RR_Module_Hoard>
+  <RR_Module_Keep>残破要塞</RR_Module_Keep>
+  <RR_Module_Vault>灯火宝库</RR_Module_Vault>
+  <RR_Module_KeepHint>盗匪占据了一座年久失修的要塞。在外墙找找缺口，穿过庭院，搜查后面的大殿。</RR_Module_KeepHint>
+  <RR_Module_VaultHint>古商道尽头有座石砌宝库。沿着火把照亮的长廊前往库房，小心埋伏。</RR_Module_VaultHint>
+</LanguageData>

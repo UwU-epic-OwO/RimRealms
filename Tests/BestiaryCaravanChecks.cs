@@ -57,7 +57,8 @@ public sealed partial class OriginComp
         check(pack.Count is >=1 and <=8 && pack.All(p=>p.Faction==null && p.HostileTo(testTraveler)) &&
             pack.Sum(p=>p.kindDef.combatPower)<=BestiaryCaravan.Budget(EncounterPoints),
             "Factionless monsters attack within the discounted caravan budget");
-        check(Find.LetterStack.LettersListForReading.Any(l=>l.Label.ToString().Contains("Caravan ambushed by monsters")),
+        var expected=DefDatabase<IncidentDef>.GetNamed("RimRealms_MonsterAmbush").letterLabel;
+        check(Find.LetterStack.LettersListForReading.Any(l=>l.Label.ToString().Contains(expected)),
             "Monster ambush sends the standard danger letter");
         foreach(var animal in pack)animal.Destroy();
         var parent=camp.Parent;

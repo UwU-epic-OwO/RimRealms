@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <RR_HydraBody.label>多头蛇</RR_HydraBody.label>
+  <RR_GelBody.label>无定形捕食者</RR_GelBody.label>
+  <RR_HydraBody.corePart.parts.0.customLabel>神经中枢</RR_HydraBody.corePart.parts.0.customLabel>
+  <RR_HydraBody.corePart.parts.3.customLabel>左肺</RR_HydraBody.corePart.parts.3.customLabel>
+  <RR_HydraBody.corePart.parts.4.customLabel>右肺</RR_HydraBody.corePart.parts.4.customLabel>
+  <RR_HydraBody.corePart.parts.7.customLabel>左肾</RR_HydraBody.corePart.parts.7.customLabel>
+  <RR_HydraBody.corePart.parts.8.customLabel>右肾</RR_HydraBody.corePart.parts.8.customLabel>
+  <RR_HydraBody.corePart.parts.10.customLabel>最左头部</RR_HydraBody.corePart.parts.10.customLabel>
+  <RR_HydraBody.corePart.parts.10.parts.0.customLabel>最左下颌</RR_HydraBody.corePart.parts.10.parts.0.customLabel>
+  <RR_HydraBody.corePart.parts.10.parts.1.customLabel>最左眼</RR_HydraBody.corePart.parts.10.parts.1.customLabel>
+  <RR_HydraBody.corePart.parts.10.parts.2.customLabel>最左耳</RR_HydraBody.corePart.parts.10.parts.2.customLabel>
+  <RR_HydraBody.corePart.parts.10.parts.3.customLabel>最左鼻</RR_HydraBody.corePart.parts.10.parts.3.customLabel>
+  <RR_HydraBody.corePart.parts.11.customLabel>左头部</RR_HydraBody.corePart.parts.11.customLabel>
+  <RR_HydraBody.corePart.parts.11.parts.0.customLabel>左下颌</RR_HydraBody.corePart.parts.11.parts.0.customLabel>
+  <RR_HydraBody.corePart.parts.11.parts.1.customLabel>左眼</RR_HydraBody.corePart.parts.11.parts.1.customLabel>
+  <RR_HydraBody.corePart.parts.11.parts.2.customLabel>左耳</RR_HydraBody.corePart.parts.11.parts.2.customLabel>
+  <RR_HydraBody.corePart.parts.11.parts.3.customLabel>左鼻</RR_HydraBody.corePart.parts.11.parts.3.customLabel>
+  <RR_HydraBody.corePart.parts.12.customLabel>中央头部</RR_HydraBody.corePart.parts.12.customLabel>
+  <RR_HydraBody.corePart.parts.12.parts.0.customLabel>中央下颌</RR_HydraBody.corePart.parts.12.parts.0.customLabel>
+  <RR_HydraBody.corePart.parts.12.parts.1.customLabel>中央眼</RR_HydraBody.corePart.parts.12.parts.1.customLabel>
+  <RR_HydraBody.corePart.parts.12.parts.2.customLabel>中央耳</RR_HydraBody.corePart.parts.12.parts.2.customLabel>
+  <RR_HydraBody.corePart.parts.12.parts.3.customLabel>中央鼻</RR_HydraBody.corePart.parts.12.parts.3.customLabel>
+  <RR_HydraBody.corePart.parts.13.customLabel>右头部</RR_HydraBody.corePart.parts.13.customLabel>
+  <RR_HydraBody.corePart.parts.13.parts.0.customLabel>右下颌</RR_HydraBody.corePart.parts.13.parts.0.customLabel>
+  <RR_HydraBody.corePart.parts.13.parts.1.customLabel>右眼</RR_HydraBody.corePart.parts.13.parts.1.customLabel>
+  <RR_HydraBody.corePart.parts.13.parts.2.customLabel>右耳</RR_HydraBody.corePart.parts.13.parts.2.customLabel>
+  <RR_HydraBody.corePart.parts.13.parts.3.customLabel>右鼻</RR_HydraBody.corePart.parts.13.parts.3.customLabel>
+  <RR_HydraBody.corePart.parts.14.customLabel>最右头部</RR_HydraBody.corePart.parts.14.customLabel>
+  <RR_HydraBody.corePart.parts.14.parts.0.customLabel>最右下颌</RR_HydraBody.corePart.parts.14.parts.0.customLabel>
+  <RR_HydraBody.corePart.parts.14.parts.1.customLabel>最右眼</RR_HydraBody.corePart.parts.14.parts.1.customLabel>
+  <RR_HydraBody.corePart.parts.14.parts.2.customLabel>最右耳</RR_HydraBody.corePart.parts.14.parts.2.customLabel>
+  <RR_HydraBody.corePart.parts.14.parts.3.customLabel>最右鼻</RR_HydraBody.corePart.parts.14.parts.3.customLabel>
+  <RR_HydraBody.corePart.parts.15.customLabel>前左腿</RR_HydraBody.corePart.parts.15.customLabel>
+  <RR_HydraBody.corePart.parts.15.parts.0.customLabel>前左爪</RR_HydraBody.corePart.parts.15.parts.0.customLabel>
+  <RR_HydraBody.corePart.parts.16.customLabel>前右腿</RR_HydraBody.corePart.parts.16.customLabel>
+  <RR_HydraBody.corePart.parts.16.parts.0.customLabel>前右爪</RR_HydraBody.corePart.parts.16.parts.0.customLabel>
+  <RR_HydraBody.corePart.parts.17.customLabel>后左腿</RR_HydraBody.corePart.parts.17.customLabel>
+  <RR_HydraBody.corePart.parts.17.parts.0.customLabel>后左爪</RR_HydraBody.corePart.parts.17.parts.0.customLabel>
+  <RR_HydraBody.corePart.parts.18.customLabel>后右腿</RR_HydraBody.corePart.parts.18.customLabel>
+  <RR_HydraBody.corePart.parts.18.parts.0.customLabel>后右爪</RR_HydraBody.corePart.parts.18.parts.0.customLabel>
+</LanguageData>

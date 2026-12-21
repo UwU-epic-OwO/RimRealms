@@ -13,24 +13,60 @@ internal static class AncestryGeneration
 {
     const string Module="rimrealms.ancestors";
     const float Share=.20f;
-    static readonly XenotypeDef[] all=Array.Empty<XenotypeDef>(),fighters=Array.Empty<XenotypeDef>();
+    internal enum Policy { Auto, Native, External, Both, Off }
+    internal sealed class Family
+    {
+        internal readonly XenotypeDef native;
+        readonly XenotypeDef[] external;
+        readonly bool covered;
+        internal Family(XenotypeDef x){
+            native=x;
+            string name=Ancestry.Mapped(x);
+            covered=Ancestry.HasExternal(name);
+            external=DefDatabase<XenotypeDef>.AllDefsListForReading
+                .Where(d=>Ancestry.IsExternal(d) && Ancestry.Mapped(d)==name)
+                .OrderBy(d=>d.defName,StringComparer.Ordinal).ToArray();
+        }
+        internal Policy Mode(Options o)=>o.ancestryChoices.TryGetValue(native.defName,out int value) &&
+            value>=0 && value<=(int)Policy.Off?(Policy)value:Policy.Auto;
+        internal XenotypeDef[] Choices(Options o)=>Mode(o) switch {
+            Policy.External=>external,
+            Policy.Both=>new[]{native}.Concat(external).ToArray(),
+            Policy.Off=>Array.Empty<XenotypeDef>(),
+            Policy.Auto when covered=>Array.Empty<XenotypeDef>(),
+            _=>new[]{native}
+        };
+        internal string Summary(Options o){
+            if(Mode(o)==Policy.Auto && covered)return "RR_Module_ProviderOwns".Translate();
+            var choices=Choices(o);
+            return choices.Length==0?(Mode(o)==Policy.Off?"RR_Module_Omitted":"RR_Module_NoProvider").Translate().ToString():
+                string.Join("   ·   ",choices.Select(x=>x.LabelCap.ToString()));
+        }
+    }
+    internal static readonly Family[] Families=Array.Empty<Family>();
+    static XenotypeDef[][] all=Array.Empty<XenotypeDef[]>(),fighters=Array.Empty<XenotypeDef[]>();
 
     static AncestryGeneration(){
         if(!ModsConfig.BiotechActive || !ModsConfig.IsActive(Module))return;
         // Joe's supplies its own faction weights. Leave each covered concept
         // to its provider even when several external lineages share a name.
-        all=DefDatabase<XenotypeDef>.AllDefsListForReading
+        Families=DefDatabase<XenotypeDef>.AllDefsListForReading
             .Where(x=>string.Equals(x.modContentPack?.PackageIdPlayerFacing,Module,StringComparison.OrdinalIgnoreCase)
-                && Creatures.Mapping(x)?.concept is string name && name!="Human" && !Ancestry.HasExternal(name))
-            .OrderBy(x=>x.defName,StringComparer.Ordinal).ToArray();
-        fighters=all.Where(x=>x.canGenerateAsCombatant).ToArray();
-        if(all.Length!=0)new Harmony("rimrealms.ancestries").Patch(
+                && Ancestry.Mapped(x) is string name && name!="Human")
+            .OrderBy(x=>x.defName,StringComparer.Ordinal).Select(x=>new Family(x)).ToArray();
+        Refresh();
+        if(Families.Length!=0)new Harmony("rimrealms.ancestries").Patch(
             AccessTools.Method(typeof(PawnGenerator),nameof(PawnGenerator.GetXenotypeForGeneratedPawn)),
             postfix:new HarmonyMethod(typeof(AncestryGeneration),nameof(AfterChoice)){priority=Priority.Last});
     }
 
-    internal static XenotypeDef[] Pool(PawnGenerationRequest request)=>
+    internal static void Refresh(){
+        all=Families.Select(f=>f.Choices(RimDndMod.Settings)).Where(g=>g.Length>0).ToArray();
+        fighters=all.Select(g=>g.Where(x=>x.canGenerateAsCombatant).ToArray()).Where(g=>g.Length>0).ToArray();
+    }
+    static XenotypeDef[][] Groups(PawnGenerationRequest request)=>
         request.MustBeCapableOfViolence || request.KindDef?.isFighter==true ? fighters : all;
+    internal static XenotypeDef[] Pool(PawnGenerationRequest request)=>Groups(request).SelectMany(x=>x).ToArray();
 
     static bool Eligible(PawnGenerationRequest request,XenotypeDef original){
         if(all.Length==0 || original!=XenotypeDefOf.Baseliner || RimDndMod.Settings?.ancestryFactions!=true ||
@@ -45,9 +81,14 @@ internal static class AncestryGeneration
     }
 
     static XenotypeDef Pick(PawnGenerationRequest request,XenotypeDef original,float roll){
-        var pool=Pool(request);
-        if(roll<0 || roll>=Share || pool.Length==0)return original;
-        var choice=pool[Math.Min((int)(roll/Share*pool.Length),pool.Length-1)];
+        var pool=Groups(request);
+        if(!(roll>=0 && roll<Share) || pool.Length==0)return original;
+        // Split a single draw by family, then provider. Adding two elf variants
+        // must not triple the chance of meeting an elf or alter the RNG stream.
+        float position=roll/Share*pool.Length;
+        int index=Math.Min((int)position,pool.Length-1);
+        var family=pool[index];
+        var choice=family[Math.Min((int)((position-index)*family.Length),family.Length-1)];
         // An XML patch might already add this xenotype. Never boost its odds.
         if(request.Faction.def.xenotypeSet?.Contains(choice)==true ||
             request.Faction.ideos?.PrimaryIdeo?.memes?.Any(m=>m.xenotypeSet?.Contains(choice)==true)==true)return original;

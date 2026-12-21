@@ -17,6 +17,7 @@ public sealed class Options : ModSettings
     public bool overlapDragons=false,wildDragons=true,ancestryFactions=true;
     public bool monsterSites=true,caravanMonsters=true,monsterVisitors=true,monsterWildlife=true;
     public Dictionary<string,int> monsterChoices=new();
+    public Dictionary<string,int> ancestryChoices=new();
     public bool pointBuy=true;
     public int raiderFrequency=2;
     public int buyBudget=27;
@@ -24,6 +25,7 @@ public sealed class Options : ModSettings
     internal Options Copy(){
         var copy=(Options)MemberwiseClone();
         copy.monsterChoices=new(monsterChoices);
+        copy.ancestryChoices=new(ancestryChoices);
         return copy;
     }
     internal void Use(Options source){
@@ -33,6 +35,7 @@ public sealed class Options : ModSettings
         monsterVisitors=source.monsterVisitors;
         monsterWildlife=source.monsterWildlife;
         monsterChoices=new(source.monsterChoices);
+        ancestryChoices=new(source.ancestryChoices);
         wildDragons=source.wildDragons;
         overlapDragons=source.overlapDragons;
         ancestryFactions=source.ancestryFactions;
@@ -52,6 +55,8 @@ public sealed class Options : ModSettings
         Scribe_Values.Look(ref raiderFrequency,"rrRaiderFrequency",2);
         raiderFrequency=Math.Clamp(raiderFrequency,0,3);
         Scribe_Values.Look(ref ancestryFactions,"rrAncestryFactions",true);
+        Scribe_Collections.Look(ref ancestryChoices,"rrAncestryChoices",LookMode.Value,LookMode.Value);
+        ancestryChoices??=new();
         Scribe_Values.Look(ref overlapDragons,"rrOverlapDragons",false);
         Scribe_Values.Look(ref monsterSites,"rrMonsterSites",true);
         Scribe_Values.Look(ref caravanMonsters,"rrCaravanMonsters",true);
@@ -101,6 +106,7 @@ public sealed class RimDndMod : Mod
     {
         base.WriteSettings();
         if(ModsConfig.IsActive("rimrealms.bestiary"))Bestiary.SyncWildlife();
+        if(ModsConfig.BiotechActive && ModsConfig.IsActive("rimrealms.ancestors"))AncestryGeneration.Refresh();
         Refresh();
         foreach (var stat in Registry.Affected) stat.Worker.TryClearCache();
     }
