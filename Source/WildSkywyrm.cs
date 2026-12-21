@@ -226,7 +226,7 @@ public sealed class SkywyrmComp : ThingComp
         return flight;
     }
     internal IEnumerable<Gizmo> BreathCommands(Pawn rider=null){
-        bool Linked()=>rider==null || DragonRiding.Rider(Wyrm)==rider;
+        bool Linked()=>rider==null || !rider.Downed && DragonRiding.Rider(Wyrm)==rider;
         if(!Tame || !Wyrm.Spawned || Wyrm.GetComp<OriginComp>()?.HasForm==true || !Linked())yield break;
         var breath=new Command_Action{
             defaultLabel=DisplayText.Get(BreathName),defaultDesc=DisplayText.Get($"Aim at a hostile pawn. Visible enemies in a {Range}-cell {Shape} take {Effect}. Requires Attack training, a working jaw and a breath sac. Recharges in 6 seconds."),

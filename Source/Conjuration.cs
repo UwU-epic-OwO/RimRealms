@@ -109,7 +109,7 @@ public sealed partial class OriginComp
             yield return foe;
         }
     }
-    bool DoorPassenger(Pawn p)=>Caster.Spawned && p!=Caster && Friendly(p) && InSight(Caster,p,1.5f);
+    bool DoorPassenger(Pawn p)=>Caster.Spawned && p!=Caster && Friendly(p) && !DragonRiding.Occupied(p) && InSight(Caster,p,1.5f);
     bool DoorLanding(IntVec3 cell,IntVec3 landing){
         var map=Caster.Map;
         return landing.InBounds(map) && !SealedArrival(map,landing) && (cell-landing).LengthHorizontalSquared==1 && landing.Standable(map) &&
@@ -219,12 +219,10 @@ public sealed partial class OriginComp
                 if(!Caster.Spawned || Caster.Downed || !cell.Standable(Caster.Map) || cell.GetFirstPawn(Caster.Map)!=null)return true;
             }
             Cue(BattleCue.Haste);
-            Caster.Position=cell;
-            Caster.Notify_Teleported();
+            DragonRiding.Teleport(Caster,cell);
             if(party!=null)for(int i=0;i<party.Count;i++)Transport(party[i],arrivals[i]);
             if(passenger!=null){
-                passenger.Position=landing;
-                passenger.Notify_Teleported();
+                DragonRiding.Teleport(passenger,landing);
             }
             Cue(BattleCue.Dash);
             return true;

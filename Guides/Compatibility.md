@@ -42,6 +42,8 @@ RimRealms recognizes all 17 creatures in [Mooloh’s DnD Menagerie](https://stea
 
 ## Riding dragons
 
+When a mounted rider uses Misty Step or crosses an Arcane Gate, the mount travels with them if the destination allows riding. Otherwise the rider dismounts before teleporting. A downed rider loses control of the mount immediately.
+
 [Giddy-Up 2 Continued](https://steamcommunity.com/sharedfiles/filedetails/?id=3674332861) is optional. Tame an adult skywyrm, teach it Attack, then use Giddy-Up’s mount order. All four elemental variants qualify under the default settings. The rider’s equipment, the mount’s condition and Giddy-Up settings still matter.
 
 Select the rider to aim a breath or toggle **Auto breath**. The rider and dragon share one cooldown and one toggle. Automatic breath checks the rider’s target first. Breath ignores allies. Draft the rider and choose **Soar** to fly together up to 15 cells. The dragon needs Guard training, two functional wings and a clear outdoor route. Choose an empty landing spot outside Giddy-Up’s forbidden riding areas. If the destination becomes unsafe or the pair is interrupted, they stop on safe ground along the route. The rider’s own wing powers still require dismounting.

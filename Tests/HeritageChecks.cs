@@ -31,6 +31,13 @@ public sealed partial class GameProbe
         }
     }
     Gallery gallery;
+    static bool HaloMatchesDraw(Pawn p,string key,bool? draw=null){
+        var file=System.IO.Path.Combine(GenFilePaths.SaveDataFolderPath,key+"-halo.txt");
+        if(draw.HasValue)System.IO.File.WriteAllText(file,draw.Value.ToString());
+        bool expected=bool.Parse(System.IO.File.ReadAllText(file));
+        return (!expected || ModsConfig.IsActive("redmattis.bettergeneinheritance")) &&
+            p.genes.GenesListForReading.Any(g=>g.def.defName=="RR_Halo")==expected;
+    }
     void HeritageChecks(bool reload,Action<bool,string> check,Action<string> log){
         var map=Find.CurrentMap;
         XenotypeDef Def(string id)=>id=="Human"?XenotypeDefOf.Baseliner:DefDatabase<XenotypeDef>.GetNamed("RR_"+id);
@@ -139,25 +146,28 @@ public sealed partial class GameProbe
             check(validCrosses==40,"Forty Goliath and Halfling draws respect stature exclusion");
             var genes=PregnancyUtility.GetInheritedGenes(father,mother,out bool valid);
             log("Inheritance "+valid+" "+string.Join(" ",genes.Select(g=>g.defName)));
-            check(valid && !genes.Contains(extra.def) && genes.Any(g=>g.defName=="RR_EmberScales"),"Shared scales and no implanted halo");
+            check(valid && genes.Any(g=>g.defName=="RR_EmberScales"),"Shared scales in embryo");
+            bool haloDraw=genes.Contains(extra.def);
             var baby=PregnancyUtility.ApplyBirthOutcome(RitualOutcomeEffectDefOf.ChildBirth.BestOutcome,1,null,genes,
                 mother,mother,father,null,null,null,true) as Pawn;
             check(baby!=null && !baby.Dead,"Healthy live hybrid birth");
+            check(HaloMatchesDraw(baby,"child",haloDraw),"First birth follows gene draw including implant policy");
         }
-        var child=map.mapPawns.AllPawnsSpawned.First(p=>p.ageTracker.AgeBiologicalYears<1 && p.GetComp<OriginComp>()?.familyOrigins!=null);
+        var child=map.mapPawns.AllPawnsSpawned.First(p=>p.ageTracker.AgeBiologicalYears<1 && Ancestry.Of(p).Concept=="Dragonborn / Tiefling");
         if(GenCommandLine.CommandLineArgPassed("rrpaths")){
             if(gallery!=null){
                 check(child.GetComp<OriginComp>().HeritageName==null,"Mixed family awaits a single choice");
                 // Exercise the choice at adult age without fast-forwarding 18 colony years.
                 var grown=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist,Faction.OfPlayer,
                     tile:map.Tile,forceGenerateNewPawn:true,canGeneratePawnRelations:false,fixedBiologicalAge:22,
-                    forcedXenotype:XenotypeDefOf.Baseliner));
+                    fixedGender:Gender.Male,forcedXenotype:XenotypeDefOf.Baseliner));
                 GenSpawn.Spawn(grown,Spot(),map);
                 var adult=grown.GetComp<OriginComp>();
                 adult.familyOrigins=child.GetComp<OriginComp>().familyOrigins.ToList();
                 check(adult.ChoosePath("Tiefling","Chthonic") && !adult.ChoosePath("Dragonborn","Green") &&
                     adult.LineageSpell("chill") && !adult.HasHeritage("Dragonborn") &&
                     adult.BreathDefense(DamageFamily.Necrotic)==1 && !adult.ReplacesFire,"Hybrid selects one path without missing genes being granted");
+                CheckBiotechFamily(map,grown,child,Spot,check);
                 gallery.Close();
                 CharacterSheet.Open(gallery.pawns[5],SheetPage.Creature);
             }else{
@@ -169,8 +179,88 @@ public sealed partial class GameProbe
                 var orc=map.mapPawns.AllPawnsSpawned.First(p=>p.genes?.Xenotype?.defName=="RR_Orc");
                 check(orc.GetComp<OriginComp>().Charges("adrenalineRush",2)==1,"Unclassed charge persists");
             }
+            var newborns=map.mapPawns.AllPawnsSpawned.Where(p=>p.def==ThingDefOf.Human &&
+                p.genes!=null && p.ageTracker.AgeBiologicalYears<1).ToArray();
+            check(newborns.Any(p=>Ancestry.Of(p).Concept=="Dwarf / Elf" &&
+                p.relations.DirectRelations.Any(r=>r.def==PawnRelationDefOf.ParentBirth && Ancestry.Of(r.otherPawn).Concept=="Human")),
+                "Surrogate relation retained without passing her ancestry");
+            check(newborns.Any(p=>Ancestry.Of(p).Concept=="Dragonborn / Elf / Tiefling" &&
+                p.GetComp<OriginComp>().HeritageName==null && HaloMatchesDraw(p,"vat")),
+                "Vat-born grandchild retains three origins and the gene draw without a chosen path");
+            check(map.listerThings.ThingsOfDef(ThingDefOf.Genepack).OfType<Genepack>().Any(pack=>
+                pack.GeneSet.GenesListForReading.Any(g=>g.defName=="RR_EmberScales")),"Extracted scales remain in a usable genepack");
+            if(Ancestry.HasExternal("Elf"))
+                check(newborns.Any(p=>p.genes.hybrid && p.GetComp<OriginComp>().HasHeritage("Elf") &&
+                    p.GetComp<OriginComp>().Families.SequenceEqual(new[]{"Elf"})),
+                    "Two Elf providers retain a single Elf tradition through a hybrid birth");
         }
         check(Ancestry.Of(child).Concept=="Dragonborn / Tiefling" && child.genes.Endogenes.Any(g=>g.def.defName=="RR_EmberScales") &&
-            !child.genes.GenesListForReading.Any(g=>g.def.defName=="RR_Halo"),"Hybrid identity and inherited genes");
+            HaloMatchesDraw(child,"child"),"Hybrid identity and inherited genes");
+    }
+    void CheckBiotechFamily(Map map,Pawn grown,Pawn child,Func<IntVec3> spot,Action<bool,string> check){
+        Building Place(string name){
+            var building=(Building)ThingMaker.MakeThing(DefDatabase<ThingDef>.GetNamed(name));
+            building.SetFaction(Faction.OfPlayer);
+            var center=GenRadial.RadialCellsAround(spot(),45,true).First(c=>GenRadial.RadialCellsAround(c,3,true)
+                .All(t=>t.InBounds(map) && t.Standable(map) && !t.Fogged(map) && t.GetEdifice(map)==null && t.GetFirstPawn(map)==null));
+            return (Building)GenSpawn.Spawn(building,center,map,Rot4.South);
+        }
+        var elf=gallery.pawns[4];
+        var dwarf=gallery.pawns[1];
+        var surrogate=gallery.pawns[0];
+        var draw=PregnancyUtility.GetInheritedGenes(dwarf,elf,out bool valid);
+        var carried=PregnancyUtility.ApplyBirthOutcome(RitualOutcomeEffectDefOf.ChildBirth.BestOutcome,1,null,draw,
+            elf,surrogate,dwarf,preventLetter:true) as Pawn;
+        bool Parent(Pawn baby,Pawn parent)=>baby.relations.DirectRelations.Any(r=>r.def==PawnRelationDefOf.Parent && r.otherPawn==parent);
+        check(valid && carried?.Spawned==true && Parent(carried,elf),"Surrogate birth uses genetic mother");
+
+        // Reproduce the baby's endogenes on its adult stand-in without ageing the colony.
+        foreach(var g in child.genes.Endogenes)
+            if(!grown.genes.Endogenes.Any(other=>other.def==g.def))grown.genes.AddGene(g.def,false);
+        if(!grown.genes.GenesListForReading.Any(g=>g.def.defName=="RR_Halo"))
+            grown.genes.AddGene(DefDatabase<GeneDef>.GetNamed("RR_Halo"),true);
+        var vat=Place("GrowthVat");
+        var mom=elf;
+        var dad=grown;
+        var genes=PregnancyUtility.GetInheritedGenes(dad,mom,out valid);
+        // Like a real embryo, only proceed with a viable gene set.
+        for(int i=1;!valid && i<10;i++)genes=PregnancyUtility.GetInheritedGenes(dad,mom,out valid);
+        check(valid,"Viable embryo for hybrid and Elf donors");
+        bool haloDraw=genes.Any(g=>g.defName=="RR_Halo");
+        var grandchild=PregnancyUtility.ApplyBirthOutcome(RitualOutcomeEffectDefOf.ChildBirth.BestOutcome,1,null,genes,
+            mom,vat,dad,preventLetter:true) as Pawn;
+        check(grandchild?.Spawned==true,"Growth vat delivered a living child");
+        check(Parent(grandchild,dad) && Parent(grandchild,mom),"Growth vat uses both donors");
+        check(HaloMatchesDraw(grandchild,"vat",haloDraw),"Growth vat follows gene draw including implant policy");
+        if(Ancestry.HasExternal("Elf")){
+            var externalDad=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist,Faction.OfPlayer,
+                tile:map.Tile,fixedGender:Gender.Male,forceGenerateNewPawn:true,canGeneratePawnRelations:false,
+                fixedBiologicalAge:25,forcedXenotype:DefDatabase<XenotypeDef>.GetNamed("Joe_WoodElf_Xeno")));
+            GenSpawn.Spawn(externalDad,spot(),map);
+            genes=PregnancyUtility.GetInheritedGenes(externalDad,elf,out valid);
+            var shared=PregnancyUtility.ApplyBirthOutcome(RitualOutcomeEffectDefOf.ChildBirth.BestOutcome,1,null,genes,
+                elf,vat,externalDad,preventLetter:true) as Pawn;
+            check(valid && shared?.Spawned==true && Ancestry.Of(shared).Concept=="Elf","Joe and native parents share an Elf ancestry");
+        }
+
+        // Force one extractable candidate, then run the stock extractor's completion and genepack logic.
+        var machine=(Building_GeneExtractor)Place("GeneExtractor");
+        var donor=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist,Faction.OfPlayer,
+            tile:map.Tile,forceGenerateNewPawn:true,canGeneratePawnRelations:false,fixedBiologicalAge:25,
+            forcedXenotype:XenotypeDefOf.Baseliner));
+        var scales=DefDatabase<GeneDef>.GetNamed("RR_EmberScales");
+        foreach(var gene in donor.genes.GenesListForReading.ToArray())
+            if(gene.def.endogeneCategory!=EndogeneCategory.Melanin)donor.genes.RemoveGene(gene);
+        donor.genes.AddGene(scales,false);
+        machine.GetDirectlyHeldThings().TryAddOrTransfer(donor);
+        HarmonyLib.AccessTools.Method(typeof(Building_GeneExtractor),"Finish").Invoke(machine,null);
+        check(donor.Spawned && !donor.Dead && donor.genes.HasActiveGene(scales),"Extractor returns live donor with intact endogenes");
+        var recipient=gallery.pawns[3];
+        var c=recipient.GetComp<OriginComp>();
+        var transplant=recipient.genes.AddGene(scales,true);
+        check(c.BreathDefense(DamageFamily.Fire)==.5f && c.HasHeritage("Gnome") && !c.ReplacesFire,
+            "Implanted scales grant fire resistance without Dragonborn heritage");
+        recipient.genes.RemoveGene(transplant);
+        check(c.BreathDefense(DamageFamily.Fire)==1 && c.HasHeritage("Gnome"),"Removing implanted scales clears resistance");
     }
 }

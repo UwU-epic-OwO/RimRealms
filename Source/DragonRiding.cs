@@ -1,7 +1,9 @@
 using System;
 using System.Linq;
 using System.Reflection;
+using RimWorld;
 using Verse;
+using Verse.AI;
 
 namespace RimDND;
 
@@ -74,12 +76,28 @@ internal static class DragonRiding
     internal static Pawn ReservedMount(Pawn rider)=>Related(rider,"ReservedMount");
     internal static Pawn ReservedBy(Pawn animal)=>Related(animal,"ReservedBy");
     internal static bool Riding(Pawn rider)=>mounted?.Invoke(rider)==true;
+    // A mounted animal normally follows on its next tick. Spell landing checks
+    // and combat commands must see the pair together on the current tick.
+    internal static void Teleport(Pawn pawn,IntVec3 cell,bool endJob=true){
+        Pawn animal=null;
+        if(Available){
+            if(Occupied(pawn))Dismount(Rider(pawn),pawn);
+            else if(Riding(pawn) && Related(pawn,"Mount") is Pawn p && Rider(p)==pawn){
+                if(AllowsLanding(pawn.Map,cell) && !cell.IsForbidden(p))animal=p;
+                else Dismount(pawn,p);
+            }
+        }
+        pawn.Position=cell;
+        if(animal!=null)animal.Position=cell;
+        pawn.Notify_Teleported(endJob);
+        animal?.Notify_Teleported(false,true);
+    }
     internal static bool Occupied(Pawn p)=>p.CurJobDef?.driverClass?.FullName=="GiddyUp.Jobs.JobDriver_Mounted" &&
         string.Equals(p.CurJobDef.modContentPack?.PackageIdPlayerFacing,Package,StringComparison.OrdinalIgnoreCase);
     internal static Pawn Rider(Pawn p)=>Occupied(p) && p.CurJob.targetA.Thing is Pawn rider &&
         rider.Spawned && rider.Map==p.Map && Riding(rider)?rider:null;
     internal static SkywyrmComp Mount(Pawn rider){
-        if(!rider.Spawned || !rider.IsColonistPlayerControlled || !Riding(rider))return null;
+        if(!rider.Spawned || rider.Downed || !rider.IsColonistPlayerControlled || !Riding(rider))return null;
         foreach(var thing in rider.Position.GetThingList(rider.Map))
             if(thing is Pawn p && SkywyrmComp.IsNative(p) && Rider(p)==rider)return p.GetComp<SkywyrmComp>();
         return null;

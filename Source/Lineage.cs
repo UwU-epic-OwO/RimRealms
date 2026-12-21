@@ -48,7 +48,8 @@ public sealed partial class OriginComp
     internal string HeritageName{
         get{
             if(!HeritageBody)return null;
-            if(familyOrigins?.Count>0)return chosenFamily!=null && familyOrigins.Contains(chosenFamily)?chosenFamily:null;
+            if(familyOrigins?.Count==1)return paths.ContainsKey(familyOrigins[0])?familyOrigins[0]:null;
+            if(familyOrigins?.Count>1)return chosenFamily!=null && familyOrigins.Contains(chosenFamily)?chosenFamily:null;
             var name=NativeFamily;
             return name!=null && paths.ContainsKey(name)?name:null;
         }

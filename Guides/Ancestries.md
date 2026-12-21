@@ -62,6 +62,10 @@ Open **Attributes → Ancestry** to compare powers and commit to a lineage. Use 
 
 Use the regular **Martial**, **Reactions** and **Spells** trays. Right-click supported powers to configure automatic use. Innate spells stay prepared and draw on their free casts before class slots. Most charges recover individually after 24 colony hours. Adrenaline Rush uses six hours. Recovery waits for the usual rest and consciousness checks.
 
+Ancestry follows the genetic parents, including for surrogate and growth-vat births. If one parent is a RimRealms Elf and the other is a Wood Elf from Joe’s, the child has one Elf ancestry. A grandchild can inherit family ties to three or more ancestries.
+
+Biotech normally excludes implanted genes from inheritance. If you use Better Gene Inheritance, its xenogene setting decides whether those genes can pass to children. Implanting a gene alone never changes a pawn’s family.
+
 A mixed family chooses **one** tradition from its recognized origins. Before that choice the child has inherited biology but no bonus tradition. A breath weapon still requires the active breath gene. A lineage can change the element of inherited ember scales but cannot grant absent scales. Recognition does not copy spells, defenses or abilities from either parent.
 
 Core recognizes Joe’s xenotypes without Ancestries. Joe’s Wood Elf and Dark Elf use Wood and Drow magic respectively. Joe’s Dragonborn keep their provider’s own breath and defenses. Recognized dwarves and orcs use the corresponding RimRealms powers. Other xenotypes do not acquire a tradition through a similar name or an implanted gene.

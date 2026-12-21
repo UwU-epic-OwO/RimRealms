@@ -101,8 +101,7 @@ public sealed partial class OriginComp
                 if(!SpendCharge(GiantGift,HeritageBonus))return;
                 giantReady=PowerTick+360;
                 Cue(BattleCue.Dash);
-                Caster.Position=t.Cell;
-                Caster.Notify_Teleported();
+                DragonRiding.Teleport(Caster,t.Cell);
                 Cue(BattleCue.Release,false);
             }else{
                 if(!SkyBound && !SpendCharge(SkyFlight,HeritageBonus))return;

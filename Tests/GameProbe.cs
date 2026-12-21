@@ -13,6 +13,7 @@ internal static class ProbeStartup
     {
         if(GenCommandLine.CommandLineArgPassed("rrmoduleload") && GenCommandLine.CommandLineArgPassed("rimdndreload"))
             LongEventHandler.QueueLongEvent(()=>GameDataSaveLoader.LoadGame(
+                GenCommandLine.CommandLineArgPassed("rrfight")?"RideCheck":
                 GenCommandLine.CommandLineArgPassed("rrjournal")?"JournalCheck":"HeritageCheck"),"LoadingLongEvent",false,null);
         if(GenCommandLine.CommandLineArgPassed("rrlanding"))
             LongEventHandler.QueueLongEvent(LandingChecks.Start,"GeneratingWorld",false,null);

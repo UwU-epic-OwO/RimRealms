@@ -8,7 +8,7 @@ namespace RimDND;
 
 public sealed partial class OriginComp
 {
-    bool Traveller(Pawn p)=>p!=Caster && Friendly(p) && (p.Drafted || p.Downed) && InSight(Caster,p,4);
+    bool Traveller(Pawn p)=>p!=Caster && Friendly(p) && (p.Drafted || p.Downed) && !DragonRiding.Occupied(p) && InSight(Caster,p,4);
     bool ChooseParty(int rank){
         var party=Caster.Map.mapPawns.AllPawnsSpawned.Where(Traveller)
             .OrderByDescending(p=>p.Downed).ThenBy(p=>p.Position.DistanceToSquared(Caster.Position)).Take(8).ToArray();
@@ -34,8 +34,7 @@ public sealed partial class OriginComp
     }
     static void Transport(Pawn p,IntVec3 landing,bool endJob=true){
         CombatFeedback.Play(BattleCue.Haste,p.DrawPos,p.Map,false);
-        p.Position=landing;
-        p.Notify_Teleported(endJob);
+        DragonRiding.Teleport(p,landing,endJob);
         CombatFeedback.Play(BattleCue.Dash,p.DrawPos,p.Map);
     }
     IntVec3 GateExit(SpellField gate,Pawn p){

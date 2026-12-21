@@ -44,7 +44,7 @@ internal static class Heritage
         if(p.GetComp<OriginComp>()?.familyOrigins is {Count:>0} family)return family;
         var heritage=Ancestry.Mapped(p.genes?.Xenotype)??Ancestry.Mapped(p.def);
         if(heritage==null && p.def==ThingDefOf.Human && p.genes?.Xenotype==XenotypeDefOf.Baseliner &&
-            p.genes.UniqueXenotype==false)heritage="Human";
+            !p.genes.UniqueXenotype && !p.genes.hybrid)heritage="Human";
         return heritage==null?null:new[]{heritage};
     }
     // Use the genetic mother, including for surrogate and vat births. Biotech
@@ -56,6 +56,9 @@ internal static class Heritage
         var right=Family(father);
         if(left==null || right==null)return;
         var names=left.Concat(right).Distinct().OrderBy(s=>s,System.StringComparer.Ordinal).ToList();
-        if(names.Count>1)comp.familyOrigins=names;
+        // Different providers can supply distinct xenotypes for the same family.
+        // Vanilla labels their child a hybrid Baseliner, losing both source defs.
+        if(names.Count>1 || names.Count==1 && names[0]!="Human" && child.genes.Xenotype==XenotypeDefOf.Baseliner)
+            comp.familyOrigins=names;
     }
 }

@@ -9,6 +9,7 @@ namespace RimDND;
 public sealed partial class OriginComp
 {
     internal void RideFight(Action<bool,string> check,Action<string> log){
+        RideEdges(check,log);
         var map=Caster.Map;
         var origin=GenRadial.RadialCellsAround(Caster.Position,45,false).First(c=>c.DistanceToSquared(Caster.Position)>144 &&
             Enumerable.Range(0,10).All(i=>{
@@ -68,7 +69,9 @@ public sealed partial class OriginComp
         var target=Spawn(PawnKindDefOf.Pirate,Faction.OfPirates,5,31);
         target.apparel.DestroyAll();
         var ally=Spawn(PawnKindDef.Named("Muffalo"),Faction.OfPlayer,3);
-        float Damage(Pawn p)=>p.health.hediffSet.hediffs.OfType<Hediff_Injury>().Sum(h=>h.Severity);
+        // A severed part can replace the injury outright.
+        float Damage(Pawn p)=>p.health.hediffSet.hediffs.Sum(h=>h is Hediff_Injury?h.Severity:
+            h is Hediff_MissingPart && h.Part!=null?h.Part.def.GetMaxHealth(p):0f);
         var before=(Damage(target),Damage(rider),Damage(ally));
         check(d.Fire(target) && (target.Dead || Damage(target)>before.Item1) && Damage(rider)==before.Item2 &&
             Damage(ally)==before.Item3 && !d.Fire(target),"Mounted fire breath damages enemy, spares rider and ally, respects cooldown");
@@ -126,7 +129,7 @@ public sealed partial class OriginComp
         float first=Damage(foe);
         check(knight.jobs.TryTakeOrderedJob(JobMaker.MakeJob(JobDefOf.AttackMelee,foe),requestQueueing:false),"Mounted attack order");
         for(int i=0;i<32 && ice.BreathBlock==null;i++)Find.TickManager.DoSingleTick();
-        log($"Rider targeting {knight.CurJobDef} {ice.BreathBlock} range {foe.Position.DistanceTo(knight.Position)}");
+        log($"Rider targeting {knight.CurJobDef} {ice.BreathBlock} range {foe.Position.DistanceTo(knight.Position)} damage {first} -> {Damage(foe)}");
         check(ice.BreathBlock?.StartsWith("Ready")==true && (foe.Dead || Damage(foe)>first),"Mounted automatic frost breath follows rider");
         if(foe.Spawned)foe.Destroy();
         for(int i=0;i<4;i++)Find.TickManager.DoSingleTick();
