@@ -1,0 +1,78 @@
+[h1]八个袭击者，十二秒，外加一个没闲着的法师。[/h1]
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Time-Stop.gif[/img]
+玛拉施放[b]时间停止[/b]，绕着敌人跑了一圈，法术和电荷步枪轮番上阵。十二发弹丸和射线悬在空中。时间恢复后，对面八个人挨完这一轮，只用了零点二秒。
+
+[b]RimRealms · 地下城与空投舱[/b] 把《龙与地下城》（D&D / DnD）的角色养成和即时战斗带进《环世界》。小人原有的背景、技能和热情都在。
+
+[b]12 个职业 · 48 个子职 · 20 个等级 · 362 个法术书条目[/b]
+环世界 1.7 · 简体中文 / English · 核心模组无需 DLC
+[url=https://youtu.be/KJo929rToOY]观看预告片[/url] · [url=https://github.com/UwU-epic-OwO/RimRealms]GitHub 与游玩指南[/url]
+
+[h2]两个可选扩展[/h2]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860654172][b]RimRealms · 族裔[/b][/url] 加入九种可遗传的异种，以及各自的血脉能力。[b]需要 Biotech。[/b]
+
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860654502][b]RimRealms · 怪物图鉴[/b][/url] 加入八种怪物、四种野生天穹龙、远行队遭遇和可探索的遗迹。进地牢前记得带上医生，开宝箱前记得看看它有没有牙。[b]无需 DLC。[/b]
+
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/build.png[/img]
+选中殖民者，打开[b]属性[/b]，免费选择第一个职业。六项属性可以掷骰，也可以用点数分配。力量影响搬运和近战伤害。至于冷库第三次断电时还能不能稳住心态，就看感知了。
+
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Character-Builder.gif[/img]
+干活和打仗都能赚经验。升级前可以一路看到 20 级，提前规划专长、熟练项和兼职路线。
+
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/battle.png[/img]
+[b]律令死亡[/b]看的是目标当前形态的活力。活力不超过 100 点，镰刀落下，直接处决。超过 100 点则受到 45 点黯蚀伤害。防死结界能救你一命。
+
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Power-Word-Kill.gif[/img]
+[b]预见术[/b]让攻击更准、豁免更稳，受到的伤害减半，还能预警地图上已经排定的威胁。[b]虹光法墙[/b]每被击破一层，就会失去相应的颜色。
+
+装上[b]怪物图鉴[/b]后，还能用[b]形体变化[/b]变成天穹龙，朝对面的射击阵地来上一口吐息。
+
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Shapechange.gif[/img]
+[b]这次来的袭击者里有个牧师。[/b]
+默认情况下，符合条件的袭击者中约有五分之一拥有职业，规模很小的袭击除外。敌人的等级会跟随你的队伍成长。可在世界规则中调整或关闭。招募后保留等级，下次升级前有一次重选职业的机会。
+
+[h2]总不能每次打架都暂停三十次吧？[/h2]
+解除征召后，趁小人没有施法时调整准备法术。各职业分别计算准备上限，戏法、天生法术和始终准备的法术不占名额。
+
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Spellbook-and-Commands.gif[/img]
+打开「武技」「法术」或「反应」，左键使用，右键设置自动施放。暂停自动施放会保留原设置。
+
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/colony.png[/img]
+[b]造物术[/b]能变出材料。[b]鬼斧神工[/b]则让工匠备齐原料后瞬间完成一份工作台订单。成品好不好，依然要看手艺。
+
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Fabricate.gif[/img]
+用[b]隐形术[/b]绕过敌人，用[b]镜影术[/b]扰乱瞄准，或者用[b]拟像术[/b]给自己找个帮手。远行前检查一下[b]克隆术[/b]的容器。只要安装到位，就算死在天边也能在家里醒来。
+
+土元素帮忙采矿搬运，传送法阵能连人带货送往其他聚落。至于拿[b]祈愿术[/b]许愿要一把传说武器……你猜它原来的主人同意了吗？
+
+法术位各自计时，普通法术位需要 24 个游戏小时，邪术师的契约法术位只要 6 小时。到点后还得休息充足、意识清醒。长期召唤占用的法术位会等到召唤物消失或被遣散才开始恢复。
+
+[h2]安装与兼容[/h2]
+加载顺序为 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] → 游戏本体与 DLC → [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013]Vanilla Expanded Framework[/url] → RimRealms 核心 → 可选扩展。
+
+核心自带对 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3568994651]Joe’s DnD Xenotypes[/url] 和 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3674332861]Giddy-Up 2 Continued[/url] 的兼容。Combat Extended 兼容仍处于试验阶段。
+
+[b]老存档能加吗？[/b]请先备份，加载后检查小人并重新读档。移除核心时建议恢复备份。
+[b]性能怎么样？[/b]测试殖民地有 30 位殖民者，两张地图，运行了两个游戏年。性能因模组而异。
+[url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/Compatibility.md]兼容说明[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/discussions/3860218979]问题反馈与讨论[/url]
+
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/future.png[/img]
+核心后续计划包括专属故事叙述者、更多法术音效和特效、不同派系的特色冒险者，以及一场能让 20 级队伍也捏把汗的终局危机。
+
+[h2]制作与致谢[/h2]
+开发、文案和汉化使用了 AI 辅助。封面、章节横幅和预告片标题画面使用 OpenAI 图像生成工具制作。截图和动图来自测试殖民地实机录制。
+
+预告片和演示使用了以下可选外观模组，游玩时无需安装。
+[list]
+[*]Nals 的 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=1635901197]Facial Animation[/url]
+[*]Pumpkinlass 的 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3783859385]Pumpkin Hairstyles[/url]
+[*]Mlie 的 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2475965842]Show Me Your Hands[/url]
+[/list]
+
+This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
+
+Class progression, combat and spells are adapted for RimWorld.
+
+Portions of the materials used to create this content/mod are trademarks and/or copyrighted works of Ludeon Studios Inc. All rights reserved by Ludeon. This content/mod is not official and is not endorsed by Ludeon.
+
+[url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/NOTICE.md]许可与署名[/url]

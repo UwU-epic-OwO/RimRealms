@@ -2,7 +2,13 @@
 
 Extract the kit and open [index.html](index.html). The preview, gallery, stills and 720p trailer work offline. The page has no upload function. A source checkout may omit the video. The portable ZIP includes it.
 
-## Workshop materials
+## Current Core update · v0.2.1
+
+[English Workshop text](Showcase/Workshop-English.txt) · [简体中文](Showcase/Workshop-ChineseSimplified.txt) · [Change notes](Showcase/Core-Change-Notes.txt) · [12 gallery GIFs](Showcase/)
+
+Use Time Stop as the first gallery image. The two UI tours cycle through captured screens. The Skywyrm form shown in Shapechange requires Bestiary. The descriptions use revision-pinned image URLs. The offline preview below covers the original launch kit.
+
+## Original Workshop materials
 
 - [Preview.png](Preview.png) is the 1024 × 576 cover used in About. Extras contains full-size art, the [banner prompt](Extras/Artwork-brief.md), stills, trailer and [credits](Extras/Trailer-credits.md).
 - Gallery contains 12 numbered stills in suggested order. The Martial tray is a separate testing capture showing manual and automatic controls. Other images come from the First Spark shoot.

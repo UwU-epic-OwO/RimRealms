@@ -1,0 +1,7 @@
+Time Stop now lasts 12 seconds. Move, cast and attack freely while projectiles hang in the air. Haste, Action Surge and Time Stop leave fading afterimages.
+
+Power Word Kill holds vulnerable targets for a brief scythe strike. Foresight opens a circle of violet eyes. Shapechange gains four Skywyrm forms and elemental breath attacks with RimRealms – Bestiary enabled.
+
+Updated spell visuals and sounds, including invisibility, illusions and Prismatic Wall. Clone now uses a movable vessel. Keep it installed to return there after death, even when travelling.
+
+Fixed the Fabricate sound error and updated English and Simplified Chinese text.

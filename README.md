@@ -8,6 +8,10 @@ What if your RimWorld colony was also your D&D party? Give your cook a spellbook
 
 **In development for RimWorld 1.7.** [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979) · English and Simplified Chinese. Core requires [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077) and [Vanilla Expanded Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013). No DLC required.
 
+[![Time Stop suspends spells and rifle fire until the caster finishes circling the raiders](Design/Workshop/Showcase/Time-Stop.gif)](https://github.com/UwU-epic-OwO/RimRealms/releases/latest)
+
+**Time Stop** gives your caster twelve seconds to move, shoot and cast. Every suspended projectile resumes together. [See more spells and the character builder](Design/Workshop/Showcase/).
+
 ## Your first colony
 
 1. **Install Core.** Back up your save and follow the [manual installation instructions](Guides/Development.md#manual-installation). Load Harmony, RimWorld Core, Vanilla Expanded Framework, then RimRealms. Restart the game.
