@@ -43,9 +43,11 @@ public sealed partial class OriginComp
         for (var node = part; node != null; node = node.parent)
             if (set.PartIsMissing(node)) return false;
         // An implant anchored to the torso does not turn the entire body artificial.
-        return !set.PartOrAnyAncestorHasDirectlyAddedParts(part) &&
-            !set.hediffs.Any(h => h.Part != null && (h is Hediff_AddedPart || h.def.addedPartProps!=null) &&
-                WithinPart(part,h.Part));
+        if(set.PartOrAnyAncestorHasDirectlyAddedParts(part))return false;
+        foreach(var h in set.hediffs)
+            if(h.Part!=null && (h is Hediff_AddedPart || h.def.addedPartProps!=null) &&
+                WithinPart(part,h.Part))return false;
+        return true;
     }
 
     // Joe's fuel reactor inherits AddedBodyPartBase on the torso. It powers

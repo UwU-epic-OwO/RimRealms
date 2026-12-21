@@ -105,9 +105,40 @@ public sealed partial class OriginComp
             check(tm.TicksGame-start==1440,"All 1440 simulation ticks completed");
             check(home.Concat(raid).Any(p=>!Standing(p) || p.health.hediffSet.hediffs.OfType<Hediff_Injury>().Any()),
                 "Live fighting caused injuries or casualties");
+            if(GenCommandLine.CommandLineArgPassed("rrverifycone"))
+                check(ShotCone.Comparisons>0 && ShotCone.Reused<ShotCone.Native,
+                    $"Matched {ShotCone.Comparisons} ordered friendly fire cones, allocated {ShotCone.Native} original vs {ShotCone.Reused} pooled bytes");
             times.Sort();
             allocations.Sort();
             log($"Raid measured 1260 ticks median={times[3]:F3} ms/tick mean={times.Average():F3} ms/tick medianBytes={allocations[3]:F0}");
         }finally{Rand.PopState();}
+    }
+}
+
+internal static partial class ShotCone
+{
+    internal static long Comparisons,Native,Reused;
+    static readonly bool verify=GenCommandLine.CommandLineArgPassed("rrverifycone");
+    static partial void Compare(IEnumerable<ShootLine> rays,Func<ShootLine,IEnumerable<IntVec3>> points,Map map){
+        if(!verify)return;
+        // Measure the same rays twice. Allocate comparison storage outside both counters.
+        var expected=new List<IntVec3>(256);
+        long before=GC.GetAllocatedBytesForCurrentThread();
+        foreach(var cell in rays.SelectMany(points).Distinct()){
+            if(expected.Count==expected.Capacity){
+                Native+=GC.GetAllocatedBytesForCurrentThread()-before;
+                expected.Capacity*=2;
+                before=GC.GetAllocatedBytesForCurrentThread();
+            }
+            expected.Add(cell);
+        }
+        Native+=GC.GetAllocatedBytesForCurrentThread()-before;
+        int index=0;
+        before=GC.GetAllocatedBytesForCurrentThread();
+        foreach(var cell in Cells(rays,map))
+            if(index>=expected.Count || cell!=expected[index++])throw new InvalidOperationException("Cone order changed");
+        Reused+=GC.GetAllocatedBytesForCurrentThread()-before;
+        if(index!=expected.Count)throw new InvalidOperationException("Cone truncated");
+        Comparisons++;
     }
 }

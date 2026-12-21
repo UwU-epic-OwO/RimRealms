@@ -112,6 +112,8 @@ Champion adds 5 percentage points to CE’s comparative melee critical chance at
 
 Mage Armor substitutes normal steel plate for weaker apparel on covered parts, preserving CE shields and natural armor. Matching or stronger gear keeps CE’s usual layers and wear. Core converts tagged weaponless physical spell penetration into CE units using normal steel plate as the reference for each damage category. A penetration value of 1 matches that rating. The same conversion supplies blunt penetration on deflection. CE weapons keep their own penetration.
 
+Shield Master, Protection and Interception also recognize CE apparel shields. The shield must allow the pawn's primary weapon. CE retains control of projectile interception. An energy barrier alone never qualifies.
+
 Retest after CE updates, especially parries, shield interception, shotgun pellets and follow-up attacks. A single attack must not count twice because two mods report a hit.
 
 ## Giddy-Up

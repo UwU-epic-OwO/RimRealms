@@ -16,7 +16,7 @@ public sealed partial class OriginComp
         get {
             if(Caster.apparel!=null)
                 foreach(var item in Caster.apparel.WornApparel)
-                    if(item.GetComp<VEF.Apparels.CompShield>() is {equippedOffHand:true,UsableNow:true})return true;
+                    if(item.GetComp<VEF.Apparels.CompShield>() is {equippedOffHand:true,UsableNow:true} || ExtendedArmor.UsableShield(item))return true;
             return false;
         }
     }

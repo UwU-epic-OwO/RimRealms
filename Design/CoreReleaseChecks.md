@@ -45,7 +45,7 @@ The starting records matched across runs. The original mod list logged an armor 
 
 Use a disposable profile with CE, Facial Animation and Show Me Your Hands. For an imported save, add `-rrcefixture` to `-rimdndclass -rrce -rrappearance` once to save the converted colony as CEReady before the tests. Reload that copy without the fixture flag. The original import required six flak material corrections.
 
-The converted save passed all 33 CE and appearance assertions with zero logged errors. CE logged one missing-verb warning during the weaponless damage probe, which includes an untagged control. The shirt test verified 34 heat damage, 17 immediately after a sharp deflection and 34 again on the next hit. A separate framework run without CE passed 2,318 assertions with zero logged errors.
+The converted save passed all 48 CE and appearance assertions with zero logged errors. With ammunition enabled, the CE pump shotgun spent one shell for nine pellets or one slug. Point-blank buckshot preserved Parry for the next melee attack, which consumed one die. CE melee shields qualified while equipped and stopped qualifying with a two-handed rifle. The ballistic shield absorbed the test pellet before Mage Armor. The probe advances warmups and projectiles on a paused map and tests Parry and shield interception with controlled impacts. CE logged one missing-verb warning during the weaponless damage probe, which includes an untagged control. The shirt test verified 34 heat damage, 17 immediately after a sharp deflection and 34 again on the next hit. A separate framework run without CE passed 2,318 assertions with zero logged errors.
 
 The melee probe checks the comparative roll at Fighter 3 and 15, suppresses the second critical roll and forces one successful critical to verify movement and accuracy. The armor probe sends 24 sharp damage through CE’s armor resolver. Unprotected torso and uncovered head took 24. Virtual steel plate stopped the weak impact and passed 12 at twice its sharp rating. The fixture reported 3 sharp, 4.5 blunt and zero heat protection for normal steel.
 
@@ -59,8 +59,29 @@ The melee probe checks the comparative roll at Fighter 3 and 15, suppresses the 
 | Ordinary | 7.624 | 8.896 | 27,637 |
 | 30 level 11 defenders with eager autocast and 20 level 11 specialists among attackers | 7.529 | 9.041 | 140,142 |
 
-The classed fight lasted longer. These are different workloads and a single pair of runs. Similar mean times cannot establish equivalent overhead. Profile allocations during sustained casting next.
+### Allocation investigation
+
+The original 5.07× figure compares medians across different fights. All ordinary defenders were down by batch 3. Classed defenders remained standing until batch 6. Over all seven measured batches the means were 50,710 and 110,357 bytes/tick (2.18×). This measures allocation churn. Retained memory requires a separate long-running test.
+
+A CoreCLR GC allocation trace of the classed fight showed 864 of 1,718 sampled tick stacks in friendly-fire cone evaluation. Vanilla repeatedly flattened overlapping rays and built a fresh distinct-cell set while selecting targets. Stance changes, including returning to weapon attacks after casting, triggered another search. Another 339 samples involved grammar generation, including combat logs. The trace samples are approximate.
+
+Core now reuses a bounded scratch buffer for these rays when either participant is classed. The game still selects rays and scores targets. The adapter avoids an existing cone transpiler or patched ray enumerator at startup. Unrelated searches retain their original enumeration. Healing also skips a temporary predicate allocation per injury check.
+
+| Seed 35148 | Median bytes/tick | Mean bytes/tick | Gen 0 collections | Mean ms/tick |
+| --- | ---: | ---: | ---: | ---: |
+| Original classed | 140,142 | 110,357 | 18 | 7.529 |
+| Optimized classed, longer fight | 84,357 | 76,745 | 12 | 8.603 |
+| Optimized classed, matching standing counts at all checkpoints | 72,256 | 59,909 | 10 | 7.656 |
+| Ordinary repeat | 23,619 | 55,132 | 9 | 6.827 |
+
+For an order and allocation check, add `-rrverifycone` to the classed raid. Do not include this instrumented run in timing comparisons. In 13,823 paired scans, all cell sequences matched. Flattening and deduplication allocated 91,641,760 bytes through the original iterator and 2,669,784 through the pooled path. The comparison excludes constructing the candidate rays and scoring the cells.
+
+These observations show reduced allocations. Tick time varied across runs. The repeated ordinary raid also diverged despite the same seed.
+
+### Caravan round trip
+
+Run `-rimdndclass -rrtravelpersist`, load TravelCheck with `-rimdndreload` added, then load TravelCamp with both `-rimdndreload` and `-rrcamp`. Preserve the profile's travelWitness.txt between runs. All 15 assertions passed across three game processes with no logged errors. The wizard, sustained fey and stack of seven steel kept their identities through a caravan, separate camp and return home. The reserved slot began exactly one 24-hour recovery on dismissal.
 
 ## Outstanding release checks
 
-Repeat under sustained combat with many classed attackers and spell effects, large animal populations and multiple maps. Track memory and save growth over several in-game years. Exercise caravan transfers, resurrection, possession, summoning and hostile recruitment across autosaves. Check CE shotgun pellets, parries, physical shields, follow-up attacks and ammunition types in live firefights. Keep official modules optional during every compatibility run.
+Repeat under sustained combat with many classed attackers and spell effects, large animal populations and multiple maps. Track memory and save growth over several in-game years. Exercise caravan transfers, resurrection, possession, summoning and hostile recruitment across autosaves. Stress CE follow-up attacks, mixed ammunition and multiple shield users during sustained live firefights. Keep official modules optional during every compatibility run.

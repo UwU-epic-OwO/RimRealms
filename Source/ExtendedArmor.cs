@@ -47,6 +47,10 @@ internal static class ExtendedArmor
         }
     }
 
+    // CE's shield vetoes incompatible primary weapons through its apparel verb check.
+    internal static bool UsableShield(Apparel item)=>Shield?.IsInstanceOfType(item)==true &&
+        item.Wearer!=null && item.AllowVerbCast(item.Wearer.equipment?.PrimaryEq?.PrimaryVerb);
+
     internal static Apparel Shell=>shell??=(Apparel)ThingMaker.MakeThing(ThingDef.Named("Apparel_PlateArmor"),ThingDefOf.Steel);
     static bool ProtectShell(Thing __4)=>shell==null || !ReferenceEquals(__4,shell);
     internal static List<Apparel> Kit(List<Apparel> worn,Pawn pawn,BodyPartRecord part,StatDef stat,bool ambient){

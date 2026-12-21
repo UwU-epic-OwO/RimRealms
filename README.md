@@ -44,7 +44,7 @@ The **Bestiary** add-on adds wildlife, passing monsters, guarded treasure sites 
 Draft a classed colonist and open **Reactions**. Opportunity Attack uses the pawn’s normal melee attack when a visible enemy walks out of adjacency. It shares the six-second reaction timer. The fighter must be free to attack. Pause automation or disable the toggle to save your reaction.
 
 * **Polearm Master** also reacts on entry with a melee weapon. **Sentinel** halts movement for two seconds on a damaging opportunity hit and catches enemies using Withdraw or Step of the Wind. Direct teleports do not provoke.
-* **Shield Master** and **Protection** require a usable physical VEF shield equipped in the off hand. **Interception** also works with an equipped weapon. Shield belts, spell barriers and temporary HP never qualify. A content mod must supply the VEF gear.
+* **Shield Master** and **Protection** require a usable VEF off-hand shield or an equipped Combat Extended shield compatible with the current weapon. **Interception** also works with an equipped weapon. Shield belts, spell barriers and temporary HP never qualify.
 * **Death Ward**, **Rage of the Gods** and **Undying Sentinel** check a combat wound after armor and storyteller protection, in that order. Earlier wounds remain. Death Ward also stops an instant Power Word Kill. Disease, bleeding out and direct kills from other mods bypass the injury check.
 * **Searing Vengeance** heals up to 40 fresh injury points after you or an ally falls in combat within 12 cells. Self-recovery takes priority. RimWorld determines whether the patient can stand again.
 

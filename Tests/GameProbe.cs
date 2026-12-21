@@ -116,6 +116,10 @@ public sealed partial class GameProbe : GameComponent
         try
         {
             frames++;
+            if(GenCommandLine.CommandLineArgPassed("rrtravelpersist")){
+                TravelPersistence(reload,Check,Report);
+                return;
+            }
             if(GenCommandLine.CommandLineArgPassed("rrsoulpersist") || GenCommandLine.CommandLineArgPassed("rrraidperf")){
                 if(frames==1)Find.TickManager.Pause();
                 if(frames==12){
