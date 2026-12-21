@@ -10,8 +10,8 @@ New-Item -ItemType Directory -Path $Destination -Force | Out-Null
 foreach($module in 'RimRealms','RimRealmsAncestors','RimRealmsBestiary'){
     $core=$module -eq 'RimRealms'
     $source=if($core){$root}else{Join-Path $root "Addons/$module"}
-    $paths=@('About/About.xml','Defs','Textures','Languages')
-    if($core){$paths+=@('About/Preview.png','Assemblies/RimDND.dll','Patches','LoadFolders.xml','Biotech')}
+    $paths=@('About/About.xml','About/Preview.png','Defs','Textures','Languages')
+    if($core){$paths+=@('Assemblies/RimDND.dll','Patches','LoadFolders.xml','Biotech')}
     $files=@{}
     foreach($path in $paths){
         foreach($item in Get-ChildItem -LiteralPath "$source/$path" -Recurse -File){
