@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SitePartDef>
+    <defName>RR_HoardGuard</defName>
+    <label>hoard guardians</label>
+    <description>Someone has found the cache ahead of you. Expect a fight.</description>
+    <workerClass>RimDND.BestiaryGuards</workerClass>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/Manhunters</expandingIconTexture>
+    <arrivedLetter>Your caravan has reached the cache. Its guardians are nearby.</arrivedLetter>
+    <arrivedLetterDef>ThreatSmall</arrivedLetterDef>
+    <wantsThreatPoints>true</wantsThreatPoints>
+    <tags><li>RR_HoardGuard</li></tags>
+  </SitePartDef>
+
+  <QuestScriptDef>
+    <defName>RR_TheGuardedHoard</defName>
+    <rootSelectionWeight>0.55</rootSelectionWeight>
+    <rootMinPoints>400</rootMinPoints>
+    <rootEarliestDay>10</rootEarliestDay>
+    <autoAccept>true</autoAccept>
+    <questNameRules>
+      <rulesStrings><li>questName->[rrDen]</li></rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->A merchant has marked the hiding place of a lost caravan’s cargo. The last scouts to approach it turned back at the sight of its guardians.\n\nGuardians — [rrWatch]\n\nThe manifest lists the following goods worth [itemStashContentsValue].\n\n[itemStashContents]\n\nSend a caravan within 18 days. Bring enough carrying capacity to take the goods home.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_GetMap"><canBeSpace>false</canBeSpace></li>
+        <li Class="QuestNode_GetSiteTile">
+          <storeAs>siteTile</storeAs>
+          <preferCloserTiles>true</preferCloserTiles>
+          <canSelectSpace>false</canSelectSpace>
+        </li>
+        <li Class="RimDND.QuestNode_BestiarySite"/>
+        <li Class="QuestNode_SubScript"><def>Util_GetDefaultRewardValueFromPoints</def></li>
+        <li Class="QuestNode_SubScript"><def>Util_AdjustPointsForDistantFight</def></li>
+        <li Class="QuestNode_GetSitePartDefsByTagsAndFaction">
+          <storeAs>sitePartDefs</storeAs>
+          <storeFactionAs>siteFaction</storeFactionAs>
+          <sitePartsTags>
+            <li><tag>ItemStash</tag></li>
+            <li><tag>RR_HoardGuard</tag></li>
+          </sitePartsTags>
+        </li>
+        <li Class="QuestNode_GetDefaultSitePartsParams">
+          <tile>$siteTile</tile>
+          <faction>$siteFaction</faction>
+          <sitePartDefs>$sitePartDefs</sitePartDefs>
+          <storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs>
+        </li>
+        <li Class="QuestNode_SubScript">
+          <def>Util_GenerateSite</def>
+          <parms><hiddenSitePartsPossible>false</hiddenSitePartsPossible></parms>
+        </li>
+        <li Class="QuestNode_SpawnWorldObjects"><worldObjects>$site</worldObjects></li>
+        <li Class="QuestNode_WorldObjectTimeout">
+          <worldObject>$site</worldObject>
+          <delayTicks>1080000</delayTicks>
+          <isQuestTimeout>true</isQuestTimeout>
+          <inSignalDisable>site.MapGenerated</inSignalDisable>
+          <node Class="QuestNode_End"><outcome>Fail</outcome></node>
+        </li>
+        <li Class="QuestNode_AddItemsReward">
+          <items>$generatedItemStashThings</items>
+          <inSignalChoiceUsed>site.MapGenerated</inSignalChoiceUsed>
+          <generateQuestParts>false</generateQuestParts>
+        </li>
+        <li Class="QuestNode_NoWorldObject">
+          <worldObject>$site</worldObject>
+          <node Class="QuestNode_End"/>
+        </li>
+      </nodes>
+    </root>
+  </QuestScriptDef>
+</Defs>

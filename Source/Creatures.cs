@@ -134,6 +134,7 @@ public sealed partial class OriginComp
         }
         yield return ("Current form",v.transformed?Forms.Label(form.id):"Natural body");
         yield return ("Creature type",v.type.ToString());
+        if(Caster.GetComp<BestiaryPowerComp>() is BestiaryPowerComp beast)yield return (beast.PowerName,beast.Status);
         yield return ("Life stage",p.ageTracker?.CurLifeStage?.LabelCap.ToString()??"Unknown");
         yield return ("Anatomy",p.RaceProps.body.LabelCap+"   ·   "+p.def.modContentPack?.Name);
         yield return ("Role",p is SummonedPawn spirit?spirit.ContractSummary:

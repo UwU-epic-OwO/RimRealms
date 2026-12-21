@@ -23,6 +23,7 @@ internal static class ProbeStartup
 public sealed partial class GameProbe : GameComponent
 {
     int frames;
+    OriginComp expedition;
     bool journey;
     IntVec3 journeyStart;
     AttributeTab sheet;
@@ -149,7 +150,26 @@ public sealed partial class GameProbe : GameComponent
                 if(frames==42){Report("Flight probe complete");UnityEngine.Application.Quit();}
                 return;
             }
-            if(GenCommandLine.CommandLineArgPassed("rrfight")){
+            if(GenCommandLine.CommandLineArgPassed("rrbeasts")){
+                bool travel=GenCommandLine.CommandLineArgPassed("rrtrail");
+                if(frames==14){
+                    Find.TickManager.Pause();
+                    expedition=Find.CurrentMap.mapPawns.FreeColonistsSpawned.First(p=>p.Awake()).GetComp<OriginComp>();
+                    if(travel)expedition.BestiaryCaravanChecks(Check,Report);
+                    else if(GenCommandLine.CommandLineArgPassed("rrlair"))expedition.BestiarySiteChecks(Check,Report);
+                    else{
+                        expedition.BestiaryPowerChecks(Check,Report);
+                        expedition.BestiaryChecks(Check,Report);
+                    }
+                }
+                if(frames==36){
+                    if(travel)expedition.FinishBestiaryCaravanChecks(Check,Report);
+                    Report("Bestiary complete");
+                    UnityEngine.Application.Quit();
+                }
+                return;
+            }
+            if(GenCommandLine.CommandLineArgPassed("rrpartyfight")){
                 if(frames==14){
                     Find.TickManager.Pause();
                     Find.CurrentMap.mapPawns.FreeColonistsSpawned.First(p=>p.Awake()).GetComp<OriginComp>().PartyFight(Check,Report);

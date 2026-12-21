@@ -36,4 +36,4 @@ Keep the one-in-five default for now. Bigger samples at equal storyteller points
 
 ## Repeating the test
 
-Build the smoke assembly with `Build.ps1 -Smoke` and use an isolated quicktest profile with a loaded map, free colonists and a clear outdoor field. The `-rimdndclass -rrfight` arguments run the 24 party fights. Add `-rroutnumbered` for the 12 larger fights. The [test harness](../Tests/PartyFight.cs) writes to `classes.txt` in the test profile. Use a disposable map because the probe clears vegetation, spawns combatants, and runs real game ticks.
+Build the smoke assembly with `Build.ps1 -Smoke` and use an isolated quicktest profile with a loaded map, free colonists and a clear outdoor field. The `-rimdndclass -rrpartyfight` arguments run the 24 party fights. Add `-rroutnumbered` for the 12 larger fights. The [test harness](../Tests/PartyFight.cs) writes to `classes.txt` in the test profile. Use a disposable map because the probe clears vegetation, spawns combatants, and runs real game ticks.

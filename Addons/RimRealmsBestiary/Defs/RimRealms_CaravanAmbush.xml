@@ -1,0 +1,23 @@
+<Defs>
+  <IncidentDef>
+    <defName>RimRealms_MonsterAmbush</defName>
+    <label>monster ambush</label>
+    <category>ThreatBig</category>
+    <targetTags><li>Caravan</li></targetTags>
+    <workerClass>RimDND.BestiaryCaravan</workerClass>
+    <pointsScaleable>true</pointsScaleable>
+    <minRefireDays>2</minRefireDays>
+    <mtbDaysByBiome>
+      <TemperateForest>40</TemperateForest>
+      <BorealForest>40</BorealForest>
+      <TropicalRainforest>40</TropicalRainforest>
+      <Desert>50</Desert>
+      <ExtremeDesert>60</ExtremeDesert>
+      <IceSheet>60</IceSheet>
+      <SeaIce>80</SeaIce>
+    </mtbDaysByBiome>
+    <letterLabel>Caravan ambushed by monsters</letterLabel>
+    <letterText>{0} has crossed into {1} territory. The hunters have caught your travelers' scent.\n\nFight off the ambush or lead the caravan to the edge of the map.</letterText>
+    <letterDef>ThreatBig</letterDef>
+  </IncidentDef>
+</Defs>

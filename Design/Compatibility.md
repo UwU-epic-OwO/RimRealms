@@ -80,7 +80,10 @@ Use `-rimdndclass -rrmixed -rrheritage` with the ancestry module to exercise the
 
 ### 5. Original bestiary
 
-- [ ] Fill gaps left by supported mods. Candidates include regenerating trolls, disguised mimics, gelatinous cubes, owlbears, basilisks and liches with phylacteries.
+- [x] Bestiary registers owlbears, winter wolves and basilisks with biome filters, per-species controls and automatic selection of supported Menagerie animals.
+- [x] Forest wildlife, timed visitors, caravan ambushes and guarded hoards use the same species selection. Outlaw camps can draw on Core’s classed adventurers.
+
+- [ ] Fill gaps left by supported mods. Candidates include regenerating trolls, disguised mimics, gelatinous cubes, and liches with phylacteries.
 - [ ] Explore an in-game bestiary that reveals powers, resistances and weaknesses through encounters, research and corpse examination.
 
 ### 6. Adventures
@@ -120,6 +123,6 @@ Core builds all twelve classes up to level 20, with 47 hostile subclasses. Reser
 
 Role rotation and spell selection use existing equipment, faction and resources. Shatter and Ice Storm require multiple unobstructed enemies and a safe footprint at release. Healers coordinate reservations and hostile monks share a stun recovery window per target. Test larger-scale performance, mixed raids and defensive positions before increasing the specialist budget.
 
-RimRealms – Bestiary owns the skywyrm arrival incident. Keep future monster raids in the add-on. Retain shared creature behavior, anatomy and compatibility for existing saves in Core.
+RimRealms – Bestiary owns skywyrm arrivals and the monster encounter definitions. Keep future monster raids in the add-on. Retain shared creature behavior, anatomy and compatibility for existing saves in Core.
 
 Test a hostile caster against a player group with friendly fire, partial cover and changing sight lines. Include a melee defender with a shield, multiple enemy healers competing for one casualty, retreat and surrender, and a raid whose caster has exhausted all spell slots. Measure expensive target scans with many simultaneous casters.

@@ -14,9 +14,9 @@
   <loadAfter>
     <li>rimdnd.attributes</li>
   </loadAfter>
-  <description>Wild skywyrms occasionally pass through your colony. Watch for fire, frost, storm and venom dragons in different climates. A skilled handler can tame and train a visitor.
+  <description>Track owlbears through the woods, watch a pack of winter wolves pass through your colony, or brave a basilisk’s gaze. Hunt for treasure guarded by monsters or outlaw adventurers, and keep watch on the caravan trail. Fire, frost, storm and venom skywyrms still visit suitable climates.
 
-Load after RimRealms. Under World rules, you can pause future visits or allow skywyrms to visit maps where dragons from other supported mods already roam.
+Load after RimRealms. World rules lets you choose which encounters can occur and which mod supplies each monster. Automatic selection prefers supported creatures from D&amp;D Menagerie. Keep Bestiary loaded in saves with its creatures or quests.
 
 Original RimRealms contributions are licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). RimWorld belongs to Ludeon Studios. This unofficial mod is not endorsed by Ludeon Studios.</description>
 </ModMetaData>

@@ -1,0 +1,140 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using HarmonyLib;
+using RimWorld;
+using Verse;
+
+namespace RimDND;
+
+// One entry per species. A provider owns the whole pawn, including its body,
+// attacks and AI. A selected alternative never inherits the other race's comps.
+public sealed class BestiaryEntryDef : Def
+{
+    public PawnKindDef native;
+    public string concept;
+    public List<string> habitats=new();
+    public float wildlifeWeight,visitWeight,encounterWeight=1;
+    public int minVisitors=1,maxVisitors=1;
+    internal PawnKindDef alternative;
+    internal bool ambiguous;
+    internal int Mode(Options options)=>options.monsterChoices.TryGetValue(defName,out var n)?Math.Clamp(n,0,2):0;
+    internal PawnKindDef Resolve(Options options)=>Mode(options) switch{
+        2=>null,1=>native,_=>ambiguous?null:alternative??native
+    };
+
+    internal void FindProvider(){
+        var providers=DefDatabase<PawnKindDef>.AllDefsListForReading.Where(k=>
+            k.race!=native.race && k.RaceProps?.Animal==true && k.combatPower>0 &&
+            string.Equals(Creatures.Mapping(k.race)?.concept,concept,StringComparison.OrdinalIgnoreCase))
+            .GroupBy(k=>k.race).Select(g=>g.OrderByDescending(k=>k.defName==k.race.defName)
+            .ThenBy(k=>k.defName,StringComparer.Ordinal).First()).ToList();
+        // Unknown exact name matches are a reason to suppress a duplicate,
+        // never permission to put an unverified pawn in a hostile encounter.
+        bool unknown=DefDatabase<PawnKindDef>.AllDefsListForReading.Any(k=>
+            k.race!=native.race && k.RaceProps?.Animal==true && Creatures.Mapping(k.race)==null &&
+            string.Equals(k.race.defName.Split('_').Last(),concept.Replace(" ",""),StringComparison.OrdinalIgnoreCase));
+        alternative=providers.Count==1?providers[0]:null;
+        ambiguous=providers.Count>1 || providers.Count==0 && unknown;
+    }
+    internal string Description(Options o){
+        var k=Resolve(o);
+        if(k==null)return Mode(o)==2?"Excluded from Bestiary encounters.":"An overlapping animal has no unique provider. Bestiary will skip this species.";
+        var source=k==native?"RimRealms":k.race.modContentPack.Name;
+        return source+"  ·  "+(k==native && wildlifeWeight>0?"Local wildlife":"")+
+            (k!=native?"Native wildlife rules":visitWeight>0?"Passing visitors":"")+
+            "  ·  "+k.combatPower.ToString("0")+" combat power";
+    }
+    internal bool Habitat(BiomeDef biome)=>biome!=null && !biome.inVacuum && !biome.impassable &&
+        habitats.Any(key=>biome.defName.IndexOf(key,StringComparison.OrdinalIgnoreCase)>=0);
+}
+
+[StaticConstructorOnStartup]
+internal static class Bestiary
+{
+    internal static readonly BestiaryEntryDef[] Entries;
+    static Bestiary(){
+        Entries=ModsConfig.IsActive("rimrealms.bestiary")?DefDatabase<BestiaryEntryDef>.AllDefsListForReading
+            .Where(e=>e.native?.RaceProps?.Animal==true && e.native.combatPower>0 && !e.concept.NullOrEmpty()).ToArray()
+            :Array.Empty<BestiaryEntryDef>();
+        foreach(var entry in Entries)entry.FindProvider();
+        SyncWildlife();
+    }
+
+    // Use the native biome list and population budget. Only our own records
+    // can be removed, including when settings change in a running colony.
+    static readonly Dictionary<BestiaryEntryDef,List<AnimalBiomeRecord>> added=new();
+    internal static void SyncWildlife(){
+        var changed=new HashSet<BiomeDef>();
+        foreach(var entry in Entries){
+            if(entry.wildlifeWeight<=0)continue;
+            var race=entry.native.RaceProps;
+            if(!added.TryGetValue(entry,out var records))added[entry]=records=new();
+            foreach(var rec in records)if(race.wildBiomes?.Remove(rec)==true)changed.Add(rec.biome);
+            records.Clear();
+            if(!RimDndMod.Settings.monsterWildlife || entry.Resolve(RimDndMod.Settings)!=entry.native)continue;
+            race.wildBiomes??=new();
+            foreach(var b in DefDatabase<BiomeDef>.AllDefsListForReading){
+                if(!entry.Habitat(b) || b.animalDensity<=0 || race.wildBiomes.Any(x=>x.biome==b) ||
+                    b.AllWildAnimals.Contains(entry.native))continue;
+                var rec=new AnimalBiomeRecord{biome=b,commonality=entry.wildlifeWeight};
+                records.Add(rec);
+                race.wildBiomes.Add(rec);
+                changed.Add(b);
+            }
+        }
+        if(changed.Count==0)return;
+        var cache=AccessTools.Field(typeof(BiomeDef),"cachedAnimalCommonalities");
+        foreach(var b in changed)cache?.SetValue(b,null);
+    }
+
+    static IEnumerable<BestiaryEntryDef> Pool(BiomeDef biome,float points){
+        foreach(var entry in Entries){
+            var kind=entry.Resolve(RimDndMod.Settings);
+            if(kind!=null && kind.combatPower<=points && entry.encounterWeight>0 && entry.Habitat(biome))yield return entry;
+        }
+    }
+    internal static bool Available(BiomeDef biome,float points)=>Pool(biome,points).Any();
+    internal static PawnKindDef Pick(BiomeDef biome,float points)=>Pool(biome,points)
+        .TryRandomElementByWeight(e=>e.encounterWeight,out var found)?found.Resolve(RimDndMod.Settings):null;
+}
+
+public sealed class BestiaryPassage : IncidentWorker
+{
+    static IEnumerable<BestiaryEntryDef> Visitors(Map map){
+        if(!RimDndMod.Settings.monsterVisitors || map==null || !map.IsPlayerHome || map.IsPocketMap ||
+            !map.Tile.Valid || map.Tile.LayerDef!=PlanetLayerDefOf.Surface ||
+            GenHostility.AnyHostileActiveThreatToPlayer(map))yield break;
+        foreach(var entry in Bestiary.Entries){
+            var kind=entry.Resolve(RimDndMod.Settings);
+            if(kind==null || entry.visitWeight<=0 || !entry.Habitat(map.Biome) ||
+                !map.mapTemperature.SeasonAndOutdoorTemperatureAcceptableFor(kind.race))continue;
+            if(!map.mapPawns.AllPawnsSpawned.Any(p=>p.Faction==null &&
+                (p.def==entry.native.race || p.def==kind.race)))yield return entry;
+        }
+    }
+    protected override bool CanFireNowSub(IncidentParms parms)=>base.CanFireNowSub(parms) &&
+        parms.target is Map map && Visitors(map).Any();
+
+    protected override bool TryExecuteWorker(IncidentParms parms){
+        if(parms.target is not Map map || !Visitors(map).TryRandomElementByWeight(e=>e.visitWeight,out var entry) ||
+            !RCellFinder.TryFindRandomPawnEntryCell(out var cell,map,0f,false,
+                c=>c.Standable(map) && !c.Roofed(map) && !c.ContainsStaticFire(map) && c.GetFirstPawn(map)==null))return false;
+        var kind=entry.Resolve(RimDndMod.Settings);
+        int count=Rand.RangeInclusive(entry.minVisitors,entry.maxVisitors);
+        var visitors=new List<Thing>();
+        int leave=GenTicks.TicksGame+Rand.RangeInclusive(60000,120000);
+        foreach(var pos in GenRadial.RadialCellsAround(cell,5,true).Where(c=>c.InBounds(map) && c.Standable(map) &&
+            !c.Roofed(map) && !c.ContainsStaticFire(map) && c.GetFirstPawn(map)==null && map.reachability.CanReach(cell,c,Verse.AI.PathEndMode.OnCell,TraverseParms.For(TraverseMode.PassDoors))).Take(count)){
+            var p=PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind,null,tile:map.Tile,forceGenerateNewPawn:true,
+                canGeneratePawnRelations:false,allowPregnant:false,developmentalStages:DevelopmentalStage.Adult));
+            GenSpawn.Spawn(p,pos,map);
+            p.mindState.exitMapAfterTick=leave;
+            visitors.Add(p);
+        }
+        if(visitors.Count==0)return false;
+        SendStandardLetter(parms,new LookTargets(visitors),new NamedArgument(kind.LabelCap.ToString(),"SPECIES"),
+            new NamedArgument(visitors.Count,"COUNT"));
+        return true;
+    }
+}

@@ -15,13 +15,24 @@ public sealed class Options : ModSettings
     public WorldMode mode;
     public bool heroicRolls,rollSpecies;
     public bool overlapDragons=false,wildDragons=true,ancestryFactions=true;
+    public bool monsterSites=true,caravanMonsters=true,monsterVisitors=true,monsterWildlife=true;
+    public Dictionary<string,int> monsterChoices=new();
     public bool pointBuy=true;
     public int raiderFrequency=2;
     public int buyBudget=27;
     public ScoreAccess setupAccess=ScoreAccess.Unlimited,joinAccess=ScoreAccess.Once;
-    internal Options Copy()=>(Options)MemberwiseClone();
+    internal Options Copy(){
+        var copy=(Options)MemberwiseClone();
+        copy.monsterChoices=new(monsterChoices);
+        return copy;
+    }
     internal void Use(Options source){
         raiderFrequency=source.raiderFrequency;
+        monsterSites=source.monsterSites;
+        caravanMonsters=source.caravanMonsters;
+        monsterVisitors=source.monsterVisitors;
+        monsterWildlife=source.monsterWildlife;
+        monsterChoices=new(source.monsterChoices);
         wildDragons=source.wildDragons;
         overlapDragons=source.overlapDragons;
         ancestryFactions=source.ancestryFactions;
@@ -42,6 +53,12 @@ public sealed class Options : ModSettings
         raiderFrequency=Math.Clamp(raiderFrequency,0,3);
         Scribe_Values.Look(ref ancestryFactions,"rrAncestryFactions",true);
         Scribe_Values.Look(ref overlapDragons,"rrOverlapDragons",false);
+        Scribe_Values.Look(ref monsterSites,"rrMonsterSites",true);
+        Scribe_Values.Look(ref caravanMonsters,"rrCaravanMonsters",true);
+        Scribe_Values.Look(ref monsterVisitors,"rrMonsterVisitors",true);
+        Scribe_Values.Look(ref monsterWildlife,"rrMonsterWildlife",true);
+        Scribe_Collections.Look(ref monsterChoices,"rrMonsterChoices",LookMode.Value,LookMode.Value);
+        monsterChoices??=new();
         Scribe_Values.Look(ref wildDragons,"rrWildDragons",true);
         Scribe_Values.Look(ref heroicRolls,"rrHeroicRolls");
         Scribe_Values.Look(ref rollSpecies,"rrSpeciesRolls");
@@ -83,6 +100,7 @@ public sealed class RimDndMod : Mod
     public override void WriteSettings()
     {
         base.WriteSettings();
+        if(ModsConfig.IsActive("rimrealms.bestiary"))Bestiary.SyncWildlife();
         Refresh();
         foreach (var stat in Registry.Affected) stat.Worker.TryClearCache();
     }

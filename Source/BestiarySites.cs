@@ -1,0 +1,92 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using RimWorld;
+using RimWorld.Planet;
+using RimWorld.QuestGen;
+using Verse;
+using Verse.AI.Group;
+using Verse.Grammar;
+
+namespace RimDND;
+
+// Reachability, rewards, letters and timeout use the base game's quest nodes.
+// Freeze the opposition in SitePartParams so travel and saving never reroll it.
+public sealed class QuestNode_BestiarySite : QuestNode
+{
+    protected override bool TestRunInt(Slate slate){
+        if(!ModsConfig.IsActive("rimrealms.bestiary") || !RimDndMod.Settings.monsterSites ||
+            !Find.Storyteller.difficulty.allowViolentQuests)return false;
+        var tile=slate.Get<PlanetTile>("siteTile",PlanetTile.Invalid);
+        return tile.Valid && tile.LayerDef==PlanetLayerDefOf.Surface &&
+            (Bestiary.Available(tile.Tile.PrimaryBiome,slate.Get<float>("points")) || BestiaryGuards.CanCamp) &&
+            !Find.WorldObjects.Sites.Any(site=>site.parts.Any(part=>part.def.workerClass==typeof(BestiaryGuards)));
+    }
+    protected override void RunInt(){}
+}
+
+public sealed class BestiaryGuards : SitePartWorker
+{
+    internal static bool CanCamp=>RimDndMod.Settings.raiderFrequency>0 && Faction.OfPirates?.HostileTo(Faction.OfPlayer)==true;
+    internal static string Opposition(SitePart part){
+        var p=part.parms;
+        if(part.expectedEnemyCount==0)return "No fresh tracks";
+        if(p.animalKind!=null)return $"{part.expectedEnemyCount} × {p.animalKind.label}";
+        return part.expectedEnemyCount==1?$"One level {p.randomValue} pirate adventurer":
+            $"{part.expectedEnemyCount} pirate adventurers of level {p.randomValue}";
+    }
+    public override string GetPostProcessedThreatLabel(Site site,SitePart part)=>Opposition(part);
+    public override void Notify_GeneratedByQuestGen(SitePart part,Slate slate,List<Rule> rules,Dictionary<string,string> constants){
+        base.Notify_GeneratedByQuestGen(part,slate,rules,constants);
+        var p=part.parms;
+        float points=Math.Max(100,p.threatPoints);
+        var tile=slate.Get<PlanetTile>("siteTile");
+        var kind=Bestiary.Pick(tile.Tile.PrimaryBiome,points);
+        if(kind!=null && (!CanCamp || !Rand.Chance(.3f))){
+            p.animalKind=kind;
+            part.expectedEnemyCount=Math.Clamp((int)(points/Math.Max(1,kind.combatPower)),1,6);
+        }else if(CanCamp){
+            var home=slate.Get<Map>("map");
+            int rank=home==null?1:RaidLevels.For(home).party;
+            float power=PawnKindDefOf.Pirate.combatPower;
+            while(rank>1 && power+RaidLevels.Cost(power,rank)>points)rank--;
+            p.randomValue=rank;
+            part.expectedEnemyCount=Math.Clamp((int)(points/(power+RaidLevels.Cost(power,rank))),1,5);
+        }else part.expectedEnemyCount=0; // Never override a disabled roster if the generated tile changed.
+        QuestGen.AddQuestDescriptionRules(new List<Rule>{new Rule_String("rrWatch",Opposition(part))});
+        QuestGen.AddQuestNameRules(new List<Rule>{new Rule_String("rrDen",p.animalKind==null?"The Outlaws’ Cache":"The Monster’s Hoard")});
+    }
+    public override void PostMapGenerate(Map map){
+        base.PostMapGenerate(map);
+        if(map.Parent is not Site site)return;
+        var part=site.parts.First(p=>p.def==def);
+        var kind=part.parms.animalKind;
+        var faction=kind==null?Faction.OfPirates:null;
+        if(kind==null && faction==null)return;
+        // Resolve cells after terrain and reachability initialization. The cache
+        // itself may be in a locked or roofed room at the map center.
+        var cells=GenRadial.RadialCellsAround(map.Center,42,false)
+            .Where(c=>c.InBounds(map) && c.Standable(map) && c.GetFirstPawn(map)==null &&
+                !c.Roofed(map) && map.reachability.CanReachMapEdge(c,TraverseParms.For(TraverseMode.PassDoors)))
+            .Take(100).ToList();
+        cells.Shuffle();
+        var guards=new List<Pawn>();
+        foreach(var cell in cells.Take(part.expectedEnemyCount)){
+            var guard=PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind??PawnKindDefOf.Pirate,faction,
+                tile:map.Tile,forceGenerateNewPawn:true,allowPregnant:false,mustBeCapableOfViolence:true,
+                canGeneratePawnRelations:false,developmentalStages:DevelopmentalStage.Adult));
+            GenSpawn.Spawn(guard,cell,map);
+            if(kind!=null){
+                guard.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent,
+                    forced:true,forceWake:true,transitionSilently:true);
+            }else guards.Add(guard);
+        }
+        if(guards.Count==0)return;
+        int rank=Math.Clamp(part.parms.randomValue,1,20);
+        var levels=new RaidLevels(new[]{rank});
+        foreach(var member in AdventurerParty.Plan(guards,guards.Count,levels,float.MaxValue))
+            member.pawn.GetComp<OriginComp>()?.MakeAdventurer(member.path,member.rank,
+                OriginComp.RaidSubclass(member.path,Rand.Range(0,12)));
+        LordMaker.MakeNewLord(faction,new LordJob_DefendPoint(guards[0].Position,8f,26f),map,guards);
+    }
+}

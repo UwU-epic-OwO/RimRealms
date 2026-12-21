@@ -191,6 +191,17 @@ internal sealed class RulesPanel
                 o.raiderFrequency=Select("Adventurers among eligible raiders",o.raiderFrequency,"Off","1 in 10","1 in 5","Half");
                 Note("Small raids are exempt. Adventurers scale with the strongest classed adults on the map, within the raid budget.");
                 if(ModsConfig.IsActive("rimrealms.bestiary")){
+                    Toggle("Bestiary wildlife in local biomes",ref o.monsterWildlife);
+                    Toggle("Passing monster groups",ref o.monsterVisitors);
+                    Toggle("Monster encounters on caravan journeys",ref o.caravanMonsters);
+                    Toggle("Quests at monster lairs and adventurer camps",ref o.monsterSites);
+                    Note("Auto uses a compatible creature from another mod when available. Off stops new Bestiary encounters for that species. These options leave existing animals and other mods’ spawns alone.");
+                    foreach(var entry in Bestiary.Entries){
+                        int mode=Select(entry.LabelCap,entry.Mode(o),"Auto","RimRealms","Off");
+                        if(mode==0)o.monsterChoices.Remove(entry.defName);
+                        else o.monsterChoices[entry.defName]=mode;
+                        Note(entry.Description(o));
+                    }
                     Toggle("Allow rare visits from wild skywyrms",ref o.wildDragons);
                     Note("Visitors can be tamed and trained. Turning this off only stops future visits.");
                     if(o.wildDragons){

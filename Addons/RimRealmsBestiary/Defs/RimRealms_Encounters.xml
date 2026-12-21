@@ -1,0 +1,42 @@
+<Defs>
+  <!-- Habitats match stable biome defName fragments, including compatible mod biomes. -->
+  <RimDND.BestiaryEntryDef>
+    <defName>RR_Encounter_Owlbear</defName>
+    <label>owlbear</label>
+    <concept>Owlbear</concept>
+    <native>RimRealms_Owlbear</native>
+    <habitats><li>Forest</li><li>Boreal</li><li>Temperate</li><li>Woodland</li><li>Jungle</li><li>Grove</li></habitats>
+    <wildlifeWeight>0.035</wildlifeWeight>
+  </RimDND.BestiaryEntryDef>
+  <RimDND.BestiaryEntryDef>
+    <defName>RR_Encounter_WinterWolf</defName>
+    <label>winter wolf</label>
+    <concept>WinterWolf</concept>
+    <native>RimRealms_WinterWolf</native>
+    <habitats><li>Boreal</li><li>Snow</li><li>Tundra</li><li>IceSheet</li><li>Glacier</li><li>Alpine</li><li>TemperateForest</li></habitats>
+    <visitWeight>1</visitWeight>
+    <minVisitors>2</minVisitors>
+    <maxVisitors>3</maxVisitors>
+  </RimDND.BestiaryEntryDef>
+  <RimDND.BestiaryEntryDef>
+    <defName>RR_Encounter_Basilisk</defName>
+    <label>basilisk</label>
+    <concept>Basilisk</concept>
+    <native>RimRealms_Basilisk</native>
+    <habitats><li>Desert</li><li>Arid</li><li>Swamp</li><li>Tropical</li><li>Jungle</li><li>Badlands</li><li>Marsh</li></habitats>
+    <visitWeight>1</visitWeight>
+  </RimDND.BestiaryEntryDef>
+  <IncidentDef>
+    <defName>RimRealms_MonsterPassage</defName>
+    <label>passing monsters</label>
+    <category>Misc</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>RimDND.BestiaryPassage</workerClass>
+    <baseChance>0.65</baseChance>
+    <earliestDay>8</earliestDay>
+    <minRefireDays>15</minRefireDays>
+    <letterDef>NeutralEvent</letterDef>
+    <letterLabel>Passing monsters · {SPECIES}</letterLabel>
+    <letterText>You spot unfamiliar tracks at the edge of your settlement.\n\n{SPECIES}  × {COUNT}\n\nThese wild creatures will likely move on in a day or two. Keep livestock away from their hunting grounds. An experienced handler could attempt to tame them.</letterText>
+  </IncidentDef>
+</Defs>

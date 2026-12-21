@@ -27,7 +27,7 @@ Recruit a specialist to keep the build or open **Class features** to rebuild onc
 
 See the [live combat tests](Design/AdventurerBalance.md) for four-on-four fights and ten-pirate raids.
 
-The **Bestiary** add-on controls RimRealms wild dragon encounters. Other mods still control their own creatures and events.
+The **Bestiary** add-on adds wildlife, passing monsters, guarded treasure sites and caravan ambushes. Other mods still control their own creatures and events.
 
 ## Combat reactions
 
@@ -398,6 +398,24 @@ RimRealms recognizes all 17 creatures in [Mooloh’s DnD Menagerie](https://stea
 - **Other monsters** keep their own attacks, including beholder rays and rust monster corrosion. Steel and stone golems reject ordinary healing. The flesh golem can receive wound healing. Fungal husks count as undead.
 
 [Dragons Descent](https://steamcommunity.com/sharedfiles/filedetails/?id=2026992161) has preliminary mappings for 11 dragons, the drake and the talbuk. The tested definitions are from its 1.6 release. Live compatibility on RimWorld 1.7 remains unverified.
+
+## RimRealms – Bestiary
+
+![Owlbear, winter wolf and basilisk](Screenshots/Bestiary.png)
+
+Load [Bestiary](Addons/RimRealmsBestiary) after Core. Keep it enabled in saves with its animals or active quests.
+
+| Creature | Where to look | What to watch for |
+| --- | --- | --- |
+| Owlbear | Forest wildlife | A powerful grapple can pin prey in place. |
+| Winter wolf | Packs of two or three passing through cool regions | Its icy breath strikes enemies in a short cone. |
+| Basilisk | Solitary visitors in deserts, swamps and tropical regions | Meeting its gaze can briefly immobilize a pawn. |
+
+Passing monsters usually leave in a day or two. All three RimRealms species can be tamed. Train them to attack to use their powers in battle.
+
+Guarded treasure quests give you 18 days to reach the site. Expect local monsters or a band of classed outlaws. Bring enough carrying capacity to take the loot home. Caravans can also run into hostile monsters on the trail.
+
+Under **World rules**, toggle wildlife, visitors, quest sites and caravan encounters independently. **Auto** prefers supported alternatives such as D&D Menagerie’s owlbear and basilisk, with their original powers and ecology. Ambiguous matches are skipped. **RimRealms** forces our version for our encounters. **Off** excludes a species from future Bestiary encounters. These choices leave existing animals and other mods’ spawns alone.
 
 ### Wild skywyrms
 

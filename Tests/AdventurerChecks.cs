@@ -15,6 +15,11 @@ public sealed partial class OriginComp
         var snapshot=Path.Combine(GenFilePaths.SaveDataFolderPath,"adventurers.txt");
         if(!reload){
             check(DefDatabase<IncidentDef>.GetNamedSilentFail("RimRealms_SkywyrmArrival")==null,"Core has no skywyrm incident");
+            check(Bestiary.Entries.Length==0 &&
+                DefDatabase<IncidentDef>.GetNamedSilentFail("RimRealms_MonsterPassage")==null &&
+                DefDatabase<IncidentDef>.GetNamedSilentFail("RimRealms_MonsterAmbush")==null &&
+                DefDatabase<QuestScriptDef>.GetNamedSilentFail("RR_TheGuardedHoard")==null,
+                "Core alone has no Bestiary wildlife, encounters or guarded quests");
             bool OrdinaryRaid(float points){
                 var old=map.mapPawns.AllPawnsSpawned.Select(p=>p.thingIDNumber).ToHashSet();
                 var incident=new IncidentParms{
