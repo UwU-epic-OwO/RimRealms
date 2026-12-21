@@ -120,12 +120,19 @@ public sealed partial class GameProbe : GameComponent
                 RecruitPersistence(reload,Check,Report);
                 return;
             }
+            if(GenCommandLine.CommandLineArgPassed("rrcefollow")){
+                if(frames==1)Find.TickManager.Pause();
+                if(frames==12)Find.CurrentMap.mapPawns.FreeColonistsSpawned.First().GetComp<OriginComp>().CEFollowChecks(Check,Report);
+                if(frames==28){Report("CE follow-up complete");UnityEngine.Application.Quit();}
+                return;
+            }
             if(GenCommandLine.CommandLineArgPassed("rrcefight")){
                 if(frames==1)Find.TickManager.Pause();
                 if(frames==12)Find.CurrentMap.mapPawns.FreeColonistsSpawned.First().GetComp<OriginComp>().CEFirefight(Check,Report);
                 if(frames==28){Report("CE firefight complete");UnityEngine.Application.Quit();}
                 return;
             }
+            if(GenCommandLine.CommandLineArgPassed("rryears")){Years(reload,Check,Report);return;}
             if(GenCommandLine.CommandLineArgPassed("rrsoak")){
                 Soak(reload,Check,Report);
                 return;

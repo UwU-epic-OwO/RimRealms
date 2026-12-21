@@ -20,6 +20,18 @@ public sealed class ColonyBenchmark : GameComponent
             string.Join(",",p.apparel?.WornApparel.Select(a=>a.thingIDNumber).OrderBy(i=>i).ToArray()??Array.Empty<int>()),
             p.equipment?.Primary?.thingIDNumber,p.inventory?.innerContainer.Count))
         .OrderBy(s=>s,StringComparer.Ordinal).ToArray();
+    // Sample the live engine separately from the shutdown log. Reflection
+    // keeps the benchmark usable on builds without Waylith diagnostics.
+    static void NativeSample(int tick){
+        var type=Type.GetType("Waylith.Runtime.NativeAllocationRuntime, Waylith");
+        var method=type?.GetMethod("GetDiagnosticsSnapshot",System.Reflection.BindingFlags.Static |
+            System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic);
+        var snapshot=method?.Invoke(null,null);
+        if(snapshot==null){Report("Native counters unavailable");return;}
+        var buckets=(Array)snapshot.GetType().GetProperty("Buckets").GetValue(snapshot);
+        foreach(var item in buckets)
+            if(item.ToString().Contains("Persistent"))Report($"native tick={tick} {item}");
+    }
     public override void GameComponentUpdate(){
         if(!GenCommandLine.CommandLineArgPassed("rrbench") || ++frame!=1)return;
         try{
@@ -33,7 +45,9 @@ public sealed class ColonyBenchmark : GameComponent
                 File.WriteAllLines(FileAt("after.txt"),before);
             }else{
                 File.WriteAllLines(FileAt("entry.txt"),before);
-                const int count=180;
+                bool native=GenCommandLine.CommandLineArgPassed("rrnative");
+                int count=native?1800:180;
+                if(native)NativeSample(tm.TicksGame);
                 for(int i=0;i<8;i++){
                     int tick=tm.TicksGame,collections=GC.CollectionCount(0);
                     long start=GC.GetAllocatedBytesForCurrentThread();
@@ -41,6 +55,7 @@ public sealed class ColonyBenchmark : GameComponent
                     for(int j=0;j<count;j++)tm.DoSingleTick();
                     sw.Stop();
                     long bytes=GC.GetAllocatedBytesForCurrentThread()-start;
+                    if(native)NativeSample(tm.TicksGame);
                     Report($"batch={i} ticks={tm.TicksGame-tick} ms={sw.Elapsed.TotalMilliseconds:F2} bytes={bytes} collections={GC.CollectionCount(0)-collections}");
                 }
                 if(GenCommandLine.CommandLineArgPassed("rrsave")){

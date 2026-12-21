@@ -116,6 +116,24 @@ The corrected test ran 420,000 ticks across two simulation processes and a final
 
 Core bytes approximate the size of XML subtrees with `rimDnd` or `rr` followed by an uppercase letter, counted once after reserialization. This excludes content stored in standard game fields. The sample shows no large sustained growth. Native allocation warnings appeared at engine shutdown in both the soak and earlier Core-disabled profiles. Their source remains unverified. Longer tests with large colonies and simultaneous maps are still needed.
 
+### Two-year endurance run
+
+Build with `-Smoke` and use a separate RimWorld installation with a dedicated save folder. Start a fresh three-pawn test colony with `-rimdndclass -rryears`, a one-day autosave interval and five rotating slots. The test adds a second settlement, builds a 15-person party on each map, and summons one sustained Briar per team. It runs the ordinary tick manager to 7,200,000 elapsed ticks. It supplies food and disables storyteller incidents, random mental breaks and player damage inside this process. This isolates aging and persistence under a stable population. Test active combat separately.
+
+The game schedules its own saves. A test-only observer writes an adjacent `.rws.witness` and appends to `checkpoints.tsv` after saving. Columns are tick, filename, file bytes, post-collection managed bytes, maps, free colonists and spawned pawns. Run `./Tests/EnduranceReport.ps1 -Profile <save-folder>` to check cadence and population. Copy a completed slot and its witness to a separate profile as `Saves/autostart.rws` and `Saves/autostart.rws.witness`. Verify with `-rimdndclass -rryears -rimdndreload`. The witness checks player pawn identities, maps, positions, ranks, scores, XP and selected spell state. The scheduled test writes YearEnd and quits on reaching its target. A file named `stop-after-batch` in the test profile requests an early checkpoint and exit. To resume, remove that marker, preserve `start.txt`, copy the checkpoint and witness to the autostart names and add `-rrresume` to the verification command.
+
+The first 15 daily autosaves arrived 60,000 ticks apart and rotated through all five slots. The day 14 copy of Autosave-4 loaded at tick 840,094 in a separate process with zero logged errors. Both maps and all 32 tracked player records matched, including the two sustained fey. This is an interim result.
+
+### CE follow-up attacks
+
+Run `-rimdndclass -rrcefollow` on CEReady with ammunition enabled. All 15 checks passed without logged errors. Selecting slugs while buckshot was loaded preserved the current round. War Priest fired nine pellets for one shell and one charge. An empty magazine rejected another attack without consuming resources. CE transferred a slug from inventory, conserving the four available rounds. After 361 ordinary ticks the follow-up fired one slug, expended one charge and dealt injury damage. Action Surge spent a single use and preserved the original melee recovery. The probe explicitly completes warmups and advances projectiles to isolate resource accounting.
+
+### Native allocation warnings
+
+Build ColonyLab with `./Build.ps1 -Benchmark`. Compare `-rrbench -rrnative` in separate profiles with Harmony, the base game, VEF and ColonyLab, adding RimRealms Core only to the second profile. Use identical copies of the unclassed quick-test save after removing its old smoke-only GameProbe node from both. The two initial snapshots matched for all 68 spawned pawns. Both clean runs finished without logged errors.
+
+The engine's persistent allocation bucket contained 660 entries totaling 114,066,388 bytes at each of nine samples, from tick 95 through 14,495, in each profile. Shutdown reported exactly that count and size, with identical allocation size distributions across profiles. The warning stack identifies the runtime shutdown reporter. It does not identify the original allocation site. This comparison found no extra persistent native allocations attributable to loading Core. It cannot exclude leaks in other workloads or memory outside that bucket. Keep the warnings visible and compare live counters if the distribution changes.
+
 ## Outstanding release checks
 
-Repeat under sustained combat with many classed attackers and spell effects, large animal populations and multiple maps. Track memory and save growth over several in-game years. Repeat the controlled save checks through scheduled autosaves. Stress CE follow-up attacks and ammunition changes during reloads. Keep official modules optional during every compatibility run.
+Repeat under sustained combat with many classed attackers and spell effects, large animal populations and multiple maps. Inspect the final two-year checkpoint and verify its reload. Repeat the controlled possession and recruitment checks through scheduled autosaves. Keep official modules optional during every compatibility run.
