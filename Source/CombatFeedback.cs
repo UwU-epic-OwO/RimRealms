@@ -81,6 +81,8 @@ internal static class CombatFeedback
                 sound.PlayOneShot(info);
             }
             if(!Find.CameraDriver.CurrentViewRect.ExpandedBy(2).Contains(pos.ToIntVec3()))return;
+            if(cue is BattleCue.Heal or BattleCue.Impact or BattleCue.Cast)
+                map.GetComponent<SpellBursts>().Pulse(cue,pos);
             var glow=FleckMaker.GetDataStatic(pos,map,FleckDefOf.LightningGlow,s.size);
             glow.instanceColor=s.tint;
             map.flecks.CreateFleck(glow);

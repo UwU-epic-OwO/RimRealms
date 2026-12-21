@@ -63,24 +63,4 @@ public sealed partial class OriginComp
             canTargetPawns=true,canTargetBuildings=false,validator=t=>GateExit(gate,t.Thing as Pawn).IsValid
         },t=>Traverse(gate,t.Thing as Pawn))
     };
-    void DrawGate(SpellField gate,Map map){
-        EnsurePortals(gate,map);
-        if(PowerTick<gate.nextVisual)return;
-        gate.nextVisual=PowerTick+12;
-        if(map!=Find.CurrentMap)return;
-        Ring(gate.gateOrigin,1);
-        Ring(gate.center,-1);
-        void Ring(IntVec3 cell,int sign){
-            if(!cell.InBounds(map) || cell.Fogged(map) || !Find.CameraDriver.CurrentViewRect.ExpandedBy(3).Contains(cell))return;
-            for(int i=0;i<16;i++){
-                float angle=i*22.5f+sign*PowerTick*.3f;
-                var pos=cell.ToVector3Shifted()+Vector3Utility.FromAngleFlat(angle)*1.22f;
-                var spark=FleckMaker.GetDataStatic(pos,map,FleckDefOf.LightningGlow,1f);
-                spark.instanceColor=i%4==0?new Color(1,.85f,.45f):new Color(.44f,.81f,1);
-                spark.exactScale=new Vector3(.15f,1f,i%4==0?1.3f:.78f);
-                spark.rotation=angle+(i%4==0?0:90);
-                map.flecks.CreateFleck(spark);
-            }
-        }
-    }
 }

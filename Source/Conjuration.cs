@@ -253,7 +253,7 @@ public sealed partial class OriginComp
     }
     void Pulse(SpellField f){
         var map=Caster.Map;
-        if(f.id=="gate"){DrawGate(f,map);return;}
+        if(f.id=="gate"){EnsurePortals(f,map);return;}
         if(f.id=="cloudkill" && PowerTick>=f.nextMove){
             f.nextMove=PowerTick+120;
             if(FieldReaches(f.center,f.center+f.drift,map))f.center+=f.drift;

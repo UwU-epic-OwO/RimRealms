@@ -61,20 +61,24 @@ public sealed partial class OriginComp
     bool Sculpted(Pawn p)=>SculptsFire && Caster.Faction!=null && p.Faction==Caster.Faction;
     void BlastVisual(string id,IntVec3 aim,List<IntVec3> cells,Map map){
         var center=id=="thunderwave"?Caster.Position:aim;
-        CombatFeedback.Play(id=="fireball"?BattleCue.Kindle:id=="iceStorm"?BattleCue.Break:BattleCue.Impact,center.ToVector3Shifted(),map);
+        CombatFeedback.Play(id switch {
+            "fireball"=>BattleCue.Impact, "iceStorm"=>BattleCue.Break,
+            "lightningBolt"=>BattleCue.Storm, _=>BattleCue.Strike
+        },center.ToVector3Shifted(),map);
+        if(id is "fireball" or "lightningBolt"){
+            map.GetComponent<SpellBursts>().Blast(id,Caster.Position,aim,cells);
+            return;
+        }
         Color tint=id switch{
-            "fireball"=>new(1,.32f,.04f,.94f),"iceStorm"=>new(.5f,.9f,1,.9f),
-            "lightningBolt"=>new(.64f,.7f,1,1),_=>new(.95f,.8f,1,.82f)};
+            "iceStorm"=>new(.5f,.9f,1,.9f),_=>new(.95f,.8f,1,.82f)};
         foreach(var c in cells){
             if(c.Fogged(map))continue;
             var pos=c.ToVector3Shifted();
             var dir=pos-center.ToVector3Shifted();
             var f=FleckMaker.GetDataStatic(pos,map,FleckDefOf.LightningGlow,1f);
             f.instanceColor=tint;
-            f.rotation=id=="lightningBolt"?(aim-Caster.Position).AngleFlat:dir.AngleFlat();
-            f.exactScale=id switch{
-                "fireball"=>new Vector3(1.4f,1,1.9f),"iceStorm"=>new Vector3(.26f,1,.85f),
-                "lightningBolt"=>new Vector3(.38f,1,1.7f),_=>new Vector3(1.1f,1,.23f)};
+            f.rotation=dir.AngleFlat();
+            f.exactScale=id=="iceStorm"?new Vector3(.26f,1,.85f):new Vector3(1.1f,1,.23f);
             map.flecks.CreateFleck(f);
         }
     }

@@ -193,7 +193,7 @@ public sealed partial class OriginComp
             Stamp(p+Vector3Utility.FromAngleFlat(angle)*.59f,StatusInk.Sickle,.36f,.82f,angle+35);
         }
     }
-    static void Stamp(Vector3 pos, Material ink, float width, float height, float angle=0f)
+    internal static void Stamp(Vector3 pos, Material ink, float width, float height, float angle=0f)
     {
         var transform = Matrix4x4.TRS(pos, Quaternion.AngleAxis(angle, Vector3.up), new Vector3(width,1f,height));
         GenDraw.DrawMeshNowOrLater(MeshPool.plane10, transform, ink, false, null);
@@ -201,7 +201,7 @@ public sealed partial class OriginComp
 
     // First used on the draw thread. Each spell shares one translucent sprite across all pawns.
     [StaticConstructorOnStartup]
-    static class StatusInk
+    internal static class StatusInk
     {
         internal static readonly Material Vines=Bake(new Color(.33f,1f,.49f),Binding),
             Grip=Bake(new Color(1f,.68f,.28f),Binding),
@@ -223,7 +223,12 @@ public sealed partial class OriginComp
             Gold = Bake(new Color(1f,.72f,.13f), Star,64),
             Daze = Bake(new Color(1f,.33f,.65f), Star,64),
             Rage = Bake(new Color(1f,.21f,.025f), Ember,64),
-            Speed = Bake(new Color(.14f,1f,.64f), Star,64);
+            Speed = Bake(new Color(.14f,1f,.64f), Star,64),
+            Fire = Bake(new Color(1f,.29f,.02f), (x,y) =>
+                1.38f*Mathf.Max(0,1-x*x*(1.55f+y)-y*y)+.19f*Glow(x*x+y*y,.4f),64),
+            Flash = Bake(new Color(1f,.83f,.28f), Star,64),
+            Arc = Bake(new Color(.31f,.67f,1f),(x,y)=>
+                (1.38f*Glow(x,.12f)+.42f*Glow(x,.48f))*Mathf.Clamp01((1-Mathf.Abs(y))*9),64);
 
         internal static Material Bake(Color tint, System.Func<float,float,float> field, int n=128)
         {
