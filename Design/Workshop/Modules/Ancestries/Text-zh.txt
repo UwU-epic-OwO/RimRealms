@@ -1,0 +1,50 @@
+[h1]孩子的角随了妈。等等，会喷火吗？[/h1]
+爸爸是龙裔，妈妈是提夫林。女儿继承了爸爸的鳞片、妈妈的尾巴。好消息是，她不会喷火。负责看管化合燃料仓库的小人终于能睡个好觉了。
+
+[b]RimRealms · 族裔[/b] 把《龙与地下城》（D&D）的九种可遗传异种带进《环世界》。算上原版的基准人，开局一共十种选择。
+
+[b]RimWorld 1.7   •   需要 Biotech（生物科技）   •   English / 简体中文[/b]
+加载顺序：[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] → RimWorld Core + Biotech → [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013]Vanilla Expanded Framework[/url] → [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979]RimRealms – Dungeons & Drop Pods[/url] → Ancestries
+
+[h2]谁坐空投舱？[/h2]
+
+选开局小人时，找名字后面带[b]（RimRealms）[/b]的异种。想玩人类，选基准人就行。点开[b]属性 → 血统[/b]，还没选职业就有不少本事能用。
+
+[list]
+[*][b]矮人[/b]开山，发动石工知识，采矿速度翻倍，还能发现附近的隐患。
+[*][b]半身人[/b]走陷阱阵，触发陷阱的概率减半。当然，另外一半还是在的。
+[*][b]兽人[/b]挨了围殴？肾上腺素爆发能加速，还能临时抵挡一些伤害。
+[*][b]精灵[/b]需要的睡眠更少，夜班有着落了。[b]侏儒[/b]手指灵巧，碰上心灵低语也没那么难受。
+[/list]
+
+[h2]血脉与传承[/h2]
+同样是[b]歌利亚[/b]，云巨人血脉能让你瞬移最多 12 格，石巨人血脉能帮你扛下一记重击。到了 5 级，两者都能化身巨人。
+
+有吐息基因的[b]龙裔[/b]可以选蓝龙血脉，一道闪电打穿走廊，也可以选金龙血脉，一口火喷向一片敌人。[b]阿斯莫[/b]天生就能疗伤，到了 3 级还能展翅飞行、爆发光耀，或让敌人吓得掉头就跑，三选一。
+
+[b]混血小人怎么算？[/b]
+基因由游戏遗传，家族传承自己选一条。比如开头那位小朋友，如果选了[b]提夫林[/b]的冥府传承，身上的余烬鳞片就能抵抗黯蚀伤害。要是没遗传到鳞片，选了也不会凭空长出来。
+
+代孕和培育舱出生的孩子同样按遗传父母计算。到了孙辈，家谱里可能已经有三种以上的族裔。血脉一旦选定就不能更改，记得先看清楚。
+
+[h2]边缘世界的邻居[/h2]
+海盗、外乡人和部落里也可能遇到这些族裔。默认情况下，新生成且符合条件的成年基准人有五分之一的概率额外抽一次族裔。在[b]世界规则 → 世界与生物[/b]里，可以逐个选择族裔来源，也可以把额外抽取整个关掉。
+
+[b]已经装了 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3568994651]Joe’s DnD Xenotypes[/url]？[/b]
+自动模式下，重叠族裔交给 Joe 的模组生成。也可以选择“两者”，让两个版本分享同一份额。我们家的精灵和 Joe 家的木精灵生下来的孩子，算一个精灵，不会叠两份传承。
+
+[b]装了 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3046776238]Better Gene Inheritance[/url] 呢？[/b]
+植入的基因能不能传给后代，听它的设置。给小人植入一枚基因，并不会顺带改掉他的家谱。
+
+[h2]装之前看一眼[/h2]
+请先更新 RimRealms 核心，备份旧存档。本扩展不依赖怪物图鉴。已有小人不会重新抽取族裔。存档用到这些基因后，请保持启用。
+
+[url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/Ancestries.md]英文指南[/url]  •  [url=https://github.com/UwU-epic-OwO/RimRealms/issues]反馈问题[/url]  •  [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/NOTICE.md]许可与署名[/url]
+
+本模组的代码和文字使用了 AI 辅助，封面插画由 OpenAI 生成。 角色图来自游戏内测试，吐息范围为示意图。
+
+This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
+
+Ancestries and lineage powers adapted for RimWorld. Original contributions licensed under CC BY-NC-SA 4.0.
+
+Portions of the materials used to create this content/mod are trademarks and/or copyrighted works of Ludeon Studios Inc. All rights reserved by Ludeon. This content/mod is not official and is not endorsed by Ludeon.

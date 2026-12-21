@@ -1,0 +1,51 @@
+[h1]The chest is following your caravan doctor.[/h1]
+You brought medicine, pack animals and a very good lockpicker. What you needed was someone with True Seeing.
+
+[b]RimRealms – Bestiary[/b] brings eight D&D monsters and four kinds of wild skywyrm to RimWorld. Some live in the forest outside your walls. Some visit once and move on. A few are waiting for you to open the wrong door.
+
+[b]RimWorld 1.7   •   No DLC required   •   English / 简体中文[/b]
+Load order  [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] → RimWorld Core → [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013]Vanilla Expanded Framework[/url] → [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979]RimRealms – Dungeons & Drop Pods[/url] → Bestiary
+
+[h2]In the wild[/h2]
+An [b]owlbear[/b] can pin a hunter. A pack of [b]winter wolves[/b] can catch half a firing line in a blast of cold. A passing [b]basilisk[/b] can stop a colonist with a look. Tame them, teach them to attack and see how the next raid likes it.
+
+Open [b]Bestiary[/b] beside Wildlife. Unknown entries give habitat clues. Get an awake, sighted colonist within 24 cells with a clear view, or within two cells of a corpse, to record a discovery. The journal remembers what you’ve seen, even after the animal leaves.
+
+[b]A few notes from the field[/b]
+[list]
+[*]Fire and acid interrupt a [b]troll[/b]’s regeneration. You have ten seconds.
+[*]Cut a head off a [b]hydra[/b] to take away a bite. Bring fire to delay regrowth.
+[*]A [b]displacer beast[/b] can evade a direct hit every six seconds. This is a perfectly good reason to pack grenades.
+[/list]
+
+[h2]Into the vault[/h2]
+
+The [b]Lantern Vault[/b] has a torchlit gallery, a flanking route and a strongroom. True Seeing can reveal a [b]mimic[/b] from 16 cells away. Shooting a suspicious chest also works. If a [b]gelatinous cube[/b] catches someone, get them out before the acid eats through their gear.
+
+Prefer a fight with people? Find a breach in [b]The Broken Keep[/b] and cross the courtyard under fire from classed outlaws. Both sites use single-level surface maps. On rough terrain, the guards and loot may be out in the open.
+
+Guarded treasure quests give you 18 days. Save some carrying capacity for the trip home. Caravans can meet monsters on the road, too.
+
+[h2]On dragonback[/h2]
+
+[i]Optional riding setup with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3674332861]Giddy-Up 2 Continued[/url] and a Dragonborn from [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3568994651]Joe’s DnD Xenotypes[/url].[/i]
+
+Look for sapphire skywyrms in dry country, frost in the far north, storm in temperate woodland and venom in the tropics. Wild visits are rare. Keep your livestock inside and send your best handler.
+
+A trained dragon can fly and use its breath in combat. Damage a wing badly enough and it has to walk. Injure its jaw or breath sac and it can still fly, but it can’t breathe fire. With Giddy-Up installed, a drafted rider can order both flight and breath from the saddle.
+
+[b]Already running a monster pack?[/b]
+In [b]World rules → World & creatures[/b], Auto prefers supported creatures from [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2751849453]D&D Menagerie[/url] or Medieval Overhaul. You can pick a source per species and switch wildlife, visitors, quest sites and caravan encounters on or off independently. Other mods keep their own spawn rules.
+
+[h2]Before you play[/h2]
+Update RimRealms Core first and back up existing saves. Ancestries is optional. You only need Giddy-Up for riding. Keep Bestiary enabled in saves containing its creatures or quests.
+
+[url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/Bestiary.md]Player guide[/url]  •  [url=https://github.com/UwU-epic-OwO/RimRealms/issues]Report a bug[/url]  •  [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/NOTICE.md]Credits and licensing[/url]
+
+AI tools assisted with code and writing. Cover illustration generated with OpenAI. The mimic loop illustrates the mod’s sprites. The staged riding clip also used Royalty, Biotech, Big and Small – Framework, Genes & More, Pumpkin Hairstyles by Pumpkinlass and Show Me Your Hands by Mlie.
+
+This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
+
+Creatures and encounters adapted for RimWorld. Original contributions licensed under CC BY-NC-SA 4.0.
+
+Portions of the materials used to create this content/mod are trademarks and/or copyrighted works of Ludeon Studios Inc. All rights reserved by Ludeon. This content/mod is not official and is not endorsed by Ludeon.

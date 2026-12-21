@@ -1,0 +1,49 @@
+CORE WORKSHOP ANNOUNCEMENT  /  AFTER BOTH ITEMS ARE LIVE
+
+[h1]Two new arrivals on the Rim[/h1]
+Your Dragonborn miner just married a Tiefling. The baby has ember scales. Outside the nursery, a winter wolf is eating the chickens.
+
+Two optional packs are now available for RimRealms. Install either one, both, or keep playing with Core alone.
+
+[b]RimRealms – Ancestries[/b] adds nine inheritable xenotypes alongside the human Baseliner. Choose a lineage, meet new recruits in familiar factions and see what the grandchildren inherit. Requires Biotech.
+
+[b]RimRealms – Bestiary[/b] adds eight monsters, four wild skywyrms, a field journal and expeditions. Take a caravan to the Lantern Vault. Bring someone with True Seeing. No DLC required.
+
+Update Core first. Both packs load after RimRealms. Back up existing saves and keep the packs enabled once your colony depends on them.
+
+
+核心模组公告  /  两个扩展都已公开后使用
+
+[h1]家里添了个小的，门外来了条大的。[/h1]
+龙裔矿工和提夫林结婚了。孩子随谁？目前能确定的是，鳞片有了。至于门外那群冬狼，能不能先别吃我家的鸡？
+
+RimRealms 迎来了两个可选扩展。可以只装一个、两个全装，或者继续只玩核心。
+
+[b]RimRealms · 族裔[/b] 在原版基准人之外，加入九种可遗传异种。选血脉、招新人，再看看第三代小人能遗传到什么。需要生物科技 DLC。
+
+[b]RimRealms · 怪物图鉴[/b] 加入八种怪物、四种野生天穹龙、怪物图鉴和远征任务。准备去灯火宝库？带上一个会真视的。无需 DLC。
+
+请先更新核心，两个扩展都放在核心之后。建议先备份旧存档，已经用到扩展内容的存档请保持启用。
+
+
+ANCESTRIES  /  FIRST WORKSHOP CHANGE NOTE
+
+First release for RimWorld 1.7. Nine new inheritable Biotech xenotypes, human traditions, lineage abilities, mixed family histories and configurable faction generation. Includes English and Simplified Chinese. Update RimRealms Core first.
+
+首发版本，适用《环世界》1.7。加入九种可遗传异种、人类传承、血脉能力、混血家族记录和可调节的派系生成规则。内置简体中文和英文。请先更新 RimRealms 核心。
+
+
+BESTIARY  /  FIRST WORKSHOP CHANGE NOTE
+
+First release for RimWorld 1.7. Eight monsters, four kinds of wild skywyrm, a persistent field journal, caravan encounters and two expedition sites. Includes English and Simplified Chinese. Update RimRealms Core first.
+
+首发版本，适用《环世界》1.7。加入八种怪物、四种野生天穹龙、随存档保留的怪物图鉴、远行队遭遇和两处远征地点。内置简体中文和英文。请先更新 RimRealms 核心。
+
+
+PINNED DISCUSSION  /  BOTH ITEMS
+
+Bug reports & compatibility · 问题反馈与兼容性
+
+Please include your RimWorld version, active DLC, mod order, what happened and the shortest steps that reproduce it. Tell us whether the save was created before or after you added this pack. For inheritance issues, include the parents’ xenotypes and gene mods. For encounters, include the biome, species and selected provider. A screenshot and a log with personal paths removed help a lot.
+
+请附上游戏版本、启用的 DLC、模组顺序、异常表现和尽可能简短的复现步骤。也请说明是新档还是中途加入扩展。遗传问题请注明父母的异种及基因相关模组。遭遇问题请注明生态区、物种和选择的来源。欢迎附上截图和去除个人路径的日志。
