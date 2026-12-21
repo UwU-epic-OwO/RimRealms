@@ -1,0 +1,41 @@
+What if your RimWorld colony was also your D&D party?
+
+Four colonists sit down for dinner. By the time the raiders reach the rice fields, the Druid is a bear and the Wizard has a clear shot.
+
+The First Spark is the gameplay trailer for RimRealms – Dungeons & Drop Pods, a free, unofficial RimWorld mod inspired by Dungeons & Dragons.
+
+Your colonists keep their skills, passions and backstories. They earn experience through everyday work and combat, and you choose how they grow across 20 levels, 12 classes and 48 subclasses. Give your best builder a few levels in Fighter, teach your cook Fireball, or see how far a little multiclassing can take you.
+
+Combat happens in real time. Set up automatic reactions, line up a Lightning Bolt or open an Arcane Gate to get the party across the colony. Just remember that the raiders can bring a Cleric, too.
+
+RimRealms Core is in development. The Steam Workshop release is still ahead.
+
+Project, gameplay guide and development updates
+https://github.com/UwU-epic-OwO/RimRealms
+
+ABOUT THE FOOTAGE
+Filmed in RimWorld 1.7 with RimRealms Core. Scenes were staged in a test colony and edited to show several levels of progression. No DLC or RimRealms add-ons were used.
+
+Required mods
+Harmony by Andreas Pardeike
+https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077
+Vanilla Expanded Framework by the Vanilla Expanded team
+https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013
+
+Optional appearance mods seen in the trailer
+[NL] Facial Animation – WIP by Nals
+https://steamcommunity.com/sharedfiles/filedetails/?id=1635901197
+Pumpkin Hairstyles by Pumpkinlass
+https://steamcommunity.com/sharedfiles/filedetails/?id=3783859385
+Show Me Your Hands by Mlie
+https://steamcommunity.com/sharedfiles/filedetails/?id=2475965842
+
+Original score and sound design created for The First Spark. Gameplay audio from RimWorld. Title illustration generated with OpenAI image generation.
+
+Portions of the materials used to create this content/mod are trademarks and/or copyrighted works of Ludeon Studios Inc. All rights reserved by Ludeon. This content/mod is not official and is not endorsed by Ludeon.
+
+This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
+
+Class progression, combat and spells are adapted for RimWorld.
+
+#RimWorld #RimWorldMods #DnD
