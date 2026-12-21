@@ -11,11 +11,11 @@ foreach($module in 'RimRealms','RimRealmsAncestors','RimRealmsBestiary'){
     $core=$module -eq 'RimRealms'
     $source=if($core){$root}else{Join-Path $root "Addons/$module"}
     $paths=@('About/About.xml','About/Preview.png','Defs','Textures','Languages')
-    if($core){$paths+=@('Assemblies/RimDND.dll','Patches','LoadFolders.xml','Biotech')}
+    if($core){$paths+=@('Assemblies/RimDND.dll','Patches','LoadFolders.xml','Biotech','Sounds')}
     $files=@{}
     foreach($path in $paths){
         foreach($item in Get-ChildItem -LiteralPath "$source/$path" -Recurse -File){
-            if($item.Extension -notin '.xml','.png','.dds','.dll','.txt'){throw "Unexpected file $item"}
+            if($item.Extension -notin '.xml','.png','.dds','.dll','.txt' -and !($core -and $path -eq 'Sounds' -and $item.Extension -eq '.ogg')){throw "Unexpected file $item"}
             $relative=[IO.Path]::GetRelativePath($source,$item.FullName).Replace('\','/')
             if($item.Extension -eq '.dll' -and $relative -ne 'Assemblies/RimDND.dll'){throw "Unexpected DLL $relative"}
             $files[$relative]=$item.FullName

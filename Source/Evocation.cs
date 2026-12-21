@@ -59,11 +59,17 @@ public sealed partial class OriginComp
         GenDraw.DrawFieldEdges(cells,risk?Color.red:Color.yellow);
     }
     bool Sculpted(Pawn p)=>SculptsFire && Caster.Faction!=null && p.Faction==Caster.Faction;
+    void DrawBlastWarmup(){
+        if(spells?.cast is not ("fireball" or "lightningBolt") || !VisibleStatus)return;
+        int left=spells.release-PowerTick;
+        if(left<0 || left>48 || !spells.destination.InBounds(Caster.Map) || spells.destination.Fogged(Caster.Map))return;
+        SpellBursts.Charge(spells.cast,Caster.DrawPos,spells.destination.ToVector3Shifted(),left,spells.rank);
+    }
     void BlastVisual(string id,IntVec3 aim,List<IntVec3> cells,Map map){
         var center=id=="thunderwave"?Caster.Position:aim;
         CombatFeedback.Play(id switch {
             "fireball"=>BattleCue.Impact, "iceStorm"=>BattleCue.Break,
-            "lightningBolt"=>BattleCue.Storm, _=>BattleCue.Strike
+            "lightningBolt"=>BattleCue.Thunder, _=>BattleCue.Strike
         },center.ToVector3Shifted(),map);
         if(id is "fireball" or "lightningBolt"){
             map.GetComponent<SpellBursts>().Blast(id,Caster.Position,aim,cells);

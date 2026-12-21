@@ -61,7 +61,10 @@ public sealed class StillTime : MapComponent
         int now=GenTicks.TicksGame;
         if(owner!=null){
             if(!owner.Spawned || owner.Map!=map || owner.Downed || owner.Dead || now>=until)Interrupt(owner);
-            else if(now%60==0)MoteMaker.ThrowText(owner.DrawPos,map,DisplayText.Get("◷  "+((until-now+59)/60)+"s"),Color.cyan);
+            else if(now<until && until-now<360 && (until-now)%60==0){
+                CombatFeedback.Play((until-now)%120==0?BattleCue.ClockTock:BattleCue.ClockTick,owner.DrawPos,map);
+                MoteMaker.ThrowText(owner.DrawPos,map,DisplayText.Get("◷  "+((until-now)/60)+"s"),Color.cyan);
+            }
         }
         if(sealedPawns.Count!=0 && now%12==0)
             foreach(var p in new List<Pawn>(sealedPawns.Keys))

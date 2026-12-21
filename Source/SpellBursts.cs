@@ -10,7 +10,7 @@ namespace RimDND;
 // Short-lived, map-local graphics only. Use simulation time so pause freezes the effect.
 public sealed partial class SpellBursts : MapComponent
 {
-    enum Kind { Heal, Flash, Flame, Arc, Forge, Creation, Curse, Shock, Bless, GreaterBless }
+    enum Kind { Heal, Flash, Flame, Arc, Forge, Creation, Curse, Shock, Bless, GreaterBless, Flare, Discharge, Shimmer, Ice }
     readonly record struct Part(Kind Type, Vector3 Point, Vector3 End, int Start, int Life);
     readonly List<Part> parts = new();
     public SpellBursts(Map map) : base(map) {}
@@ -30,11 +30,19 @@ public sealed partial class SpellBursts : MapComponent
         else if(cue==BattleCue.Curse)Add(Kind.Curse,point,36);
         else if(cue==BattleCue.Meteor){
             Add(Kind.Shock,point,46);
-            for(int i=0;i<29;i++){
-                float radius=1.35f*Mathf.Sqrt(i);
-                Add(Kind.Flame,point+Vector3Utility.FromAngleFlat(i*137.51f)*radius,46,(int)(radius*2),point);
+            // Each rock lands on its own cluster. Keep the outer edge of the blast readable.
+            for(int i=0;i<7;i++){
+                var crater=point+(i==0?Vector3.zero:Vector3Utility.FromAngleFlat(60*i)*(3.4f+i%3));
+                Add(Kind.Flare,crater,i==0?31:20);
+                for(int j=0;j<7;j++)
+                    Add(Kind.Flame,crater+Vector3Utility.FromAngleFlat(137.51f*j+i*33)*(.67f*Mathf.Sqrt(j)),
+                        37+(i*3+j*7)%26,j*2,crater);
             }
         }else Add(Kind.Flash,point,15);
+    }
+
+    internal void Refract(Vector3 point,bool ice){
+        Add(ice?Kind.Ice:Kind.Shimmer,point,ice?68:31);
     }
 
     internal void Blessing(Vector3 point,int rank){
@@ -42,11 +50,47 @@ public sealed partial class SpellBursts : MapComponent
             Add(rank>=6?Kind.GreaterBless:Kind.Bless,point,48);
     }
 
+    // The casting deadline drives the flight. Interrupted casts leave no projectile behind.
+    internal static void Charge(string id,Vector3 from,Vector3 to,int left,int rank)
+    {
+        from.y=to.y=AltitudeLayer.MoteOverhead.AltitudeFor();
+        var delta=to-from;
+        if(delta.sqrMagnitude<.01f)return;
+        var axis=delta.normalized;
+        float angle=delta.AngleFlat();
+        var hand=from+axis*Mathf.Min(.82f,delta.magnitude*.4f);
+        bool fire=id=="fireball";
+        float gathered=Mathf.Clamp01((48-left)/(fire?30f:48f));
+        float size=gathered*(1f+.06f*Mathf.Clamp(rank-3,0,6));
+        int count=Mathf.Clamp(rank+2,5,10);
+        for(int i=0;i<count;i++){
+            float spin=i*360f/count+gathered*170;
+            var rim=hand+Vector3Utility.FromAngleFlat(spin)*(1.35f-gathered);
+            if(fire)Stamp(rim,Ink.Gold,.21f*size,.42f*size,30-spin);
+            else Segment(rim,hand,size*(.28f+.16f*Mathf.Sin(i*4+left*.63f)));
+        }
+        var head=hand;
+        if(fire && left<18){
+            float travel=1-left/18f;
+            head=Vector3.Lerp(hand,to,travel);
+            float trail=Mathf.Min((head-hand).magnitude,3.8f);
+            Stamp(head-axis*(trail*.45f),Ink.Fire,.7f*size,trail*1.42f,angle);
+            for(int i=1;i<=7;i++){
+                var spark=head-axis*(trail*i/7f)+new Vector3(-axis.z,0,axis.x)*(.28f*Mathf.Sin(i*11+left));
+                Stamp(spark,Ink.Gold,.16f,.36f,angle);
+            }
+        }
+        Stamp(head,fire?Ink.Fire:Ink.Shield,1.53f*size,1.53f*size,angle);
+        Stamp(head,fire?Ink.Flash:Ink.Arc,.85f*size,1.35f*size,angle);
+    }
+
     internal void Blast(string id, IntVec3 origin, IntVec3 aim, List<IntVec3> cells)
     {
         if(map!=Find.CurrentMap || WorldRendererUtility.WorldRendered)return;
         var view=Find.CameraDriver.CurrentViewRect.ExpandedBy(2);
         var last=origin;
+        if(view.Contains(aim) && !aim.Fogged(map))
+            Add(id=="fireball"?Kind.Flare:Kind.Discharge,aim.ToVector3Shifted(),id=="fireball"?32:26);
         foreach(var c in cells)
         {
             // Reuse the actual footprint, including obstructions. Never bridge unseen cells.
@@ -59,7 +103,7 @@ public sealed partial class SpellBursts : MapComponent
                         Mathf.RoundToInt(4f*c.DistanceTo(aim)),aim.ToVector3Shifted());
                 }
                 else if(last!=c && !last.Fogged(map))
-                    Add(Kind.Arc,last.ToVector3Shifted(),23,0,c.ToVector3Shifted());
+                    Add(Kind.Arc,last.ToVector3Shifted(),29,0,c.ToVector3Shifted());
             }
             last=c;
         }
@@ -104,6 +148,25 @@ public sealed partial class SpellBursts : MapComponent
             float t=(float)age/p.Life, fade=1f-t;
             var pos=p.Point;
             switch(p.Type){
+                case Kind.Flare:
+                    float burst=1-fade*fade*fade;
+                    Stamp(pos,Ink.Fire,5.8f*fade,5.8f*fade);
+                    Stamp(pos,Ink.Flash,6.4f*fade,6.4f*fade,35*t);
+                    for(int j=0;j<13;j++){
+                        float a=j*137.51f;
+                        var spark=pos+Vector3Utility.FromAngleFlat(a)*((1.2f+.42f*(j%4))*burst);
+                        spark.z+=t*.83f;
+                        Stamp(spark,Ink.Gold,.28f*fade,1.32f*fade,90-a);
+                    }
+                    break;
+                case Kind.Discharge:
+                    Stamp(pos,Ink.Shield,2.6f*fade,2.6f*fade);
+                    for(int j=0;j<7;j++){
+                        float a=j*360f/7;
+                        var tip=pos+Vector3Utility.FromAngleFlat(a)*(.9f+.36f*Mathf.Sin(j*13f+age/4));
+                        Segment(pos,tip,.55f*fade);
+                    }
+                    break;
                 case Kind.Forge:case Kind.Creation:
                     Weave(pos,t,p.Type==Kind.Forge);
                     break;
@@ -126,26 +189,49 @@ public sealed partial class SpellBursts : MapComponent
                         }
                     }
                     break;
+                case Kind.Shimmer:case Kind.Ice:
+                    bool ice=p.Type==Kind.Ice;
+                    float shimmer=Mathf.Sin(Mathf.PI*t);
+                    for(int k=0;k<(ice?12:6);k++){
+                        float azimuth=360f*k/(ice?12:6)+110*t;
+                        var flake=pos+Vector3Utility.FromAngleFlat(azimuth)*(ice?fade:1.24f*t);
+                        flake.z+=ice?1.9f*t-.83f:.28f*t;
+                        Stamp(flake,Ink.Arc,.22f*shimmer,.62f*shimmer,ice?15:azimuth);
+                        if(k%2==0)Stamp(flake,Ink.Wisp,.66f*shimmer,.36f*shimmer,azimuth);
+                    }
+                    if(ice)Stamp(pos,Ink.Shield,1.42f*shimmer,1.96f*shimmer);
+                    break;
                 case Kind.Shock:
                     Stamp(pos,Art.Ring,16*t,16*t);
                     Stamp(pos,Ink.Flash,10*fade,10*fade);
                     break;
                 case Kind.Flame:
                     float lean=Mathf.Sin(pos.x*17f+pos.z*21f+t*5f);
-                    float width=(2.42f+.48f*lean)*fade*fade;
-                    pos+=(pos-p.End)*(.15f*t-.075f);
+                    float width=(1.83f+.55f*lean)*Mathf.Pow(fade,.76f);
+                    pos+=(pos-p.End)*(.55f*t-.16f);
                     pos.z+=t*.8f;
-                    Stamp(pos,Ink.Fire,width,1.16f*width,lean*29);
+                    Stamp(pos,Art.Flame,width,(1.04f+.65f*t)*width,lean*24);
+                    if(t<.35f)Stamp(pos,Ink.Fire,width*1.15f,width*(1.1f-t*2f),lean*28);
                     pos.x+=lean*.36f;
                     pos.z+=t*.73f;
                     Stamp(pos,Ink.Gold,.39f*fade,.92f*fade,lean*15);
                     break;
                 case Kind.Arc:
                     var d=p.End-pos;
-                    var mid=pos+d*.5f+new Vector3(-d.z,0,d.x)*(.27f*Mathf.Sin(pos.x+pos.z*23+age/4*7));
-                    float w=fade*(age%9<6?.73f:.32f);
+                    var side=new Vector3(-d.z,0,d.x);
+                    float phase=pos.x*17+pos.z*23+age/4*7;
+                    float jitter=Mathf.Sin(phase);
+                    var mid=pos+d*.5f+side*(.32f*jitter);
+                    // A brief second stroke retraces the channel while thinner forks die away.
+                    float w=fade*(age<7?1.05f:age is >=11 and <=16?1.22f:.43f);
                     Segment(pos,mid,w);
                     Segment(mid,p.End,w);
+                    if(Mathf.Abs(jitter)>.78f){
+                        var bend=mid+side*(.41f*jitter)+d*.23f;
+                        var tip=bend+side*(.37f*jitter)-d*.14f;
+                        Segment(mid,bend,w*.52f);
+                        Segment(bend,tip,w*.33f);
+                    }
                     break;
                 case Kind.Heal:
                     float scale=Mathf.Sin(Mathf.PI*t);

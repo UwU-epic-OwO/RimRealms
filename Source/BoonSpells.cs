@@ -175,7 +175,7 @@ public sealed partial class OriginComp
                 t.Invalidate();
             }
             var cue=id switch{
-                "invisibility" or "greaterInvis" or "blur" or "ethereal" or "meldStone"=>BattleCue.Focus,
+                "invisibility" or "greaterInvis" or "blur" or "ethereal" or "meldStone"=>BattleCue.Refraction,
                 "protectEvil" or "globe" or "sanctuary" or "wardBond"=>BattleCue.Raise,
                 "flight" or "windWalk" or "freedom" or "levitate"=>BattleCue.Dash,
                 _=>BattleCue.Grace};

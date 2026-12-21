@@ -21,7 +21,7 @@ public sealed partial class OriginComp
     }
 }
 
-internal enum BattleCue { Focus,Kindle,Cast,Impact,Raise,Block,Break,Guard,Parry,Strike,Dash,Grace,Heal,Fury,Haste,Release,Frost,Storm,Venom,Forge,Creation,Freeze,Resume,Meteor,Curse,Prism,Ray }
+internal enum BattleCue { Focus,Kindle,Cast,Impact,Raise,Block,Break,Guard,Parry,Strike,Dash,Grace,Heal,Fury,Haste,Release,Frost,Storm,Venom,Forge,Creation,Freeze,Resume,Meteor,Curse,Prism,Ray,Refraction,IceDouble,ClockTick,ClockTock,Thunder }
 
 // No gameplay timers or charges live here. Each cue uses Core assets, including on a DLC-free install.
 internal static class CombatFeedback
@@ -29,13 +29,18 @@ internal static class CombatFeedback
     static readonly Color Ice=new(.25f,.84f,1f),Gold=new(1f,.78f,.24f),Ember=new(1f,.29f,.05f),
         Mint=new(.22f,1f,.65f),Violet=new(.71f,.5f,1f);
     internal static (string sound,Color tint,float size,int sparks,float volume,float pitch) Style(BattleCue cue)=>cue switch {
+        BattleCue.ClockTick=>("RimRealms_Tick",Ice,.3f,0,1f,1.08f),
+        BattleCue.ClockTock=>("RimRealms_Tick",Ice,.3f,0,1f,.82f),
+        BattleCue.Thunder=>("RimRealms_Thunder",Ice,1.55f,14,.87f,1f),
+        BattleCue.Refraction=>("RimRealms_Refraction",Ice,1.18f,7,.67f,1f),
+        BattleCue.IceDouble=>("RimRealms_IceDouble",Ice,1.68f,14,.85f,1f),
         BattleCue.Forge=>("Interact_ConstructMetal",Gold,1.35f,9,.8f,.86f),
         BattleCue.Creation=>("EnergyShield_Reset",Violet,1.25f,9,.56f,.77f),
-        BattleCue.Freeze=>("EnergyShield_Broken",Ice,1.85f,16,.7f,.56f),
-        BattleCue.Resume=>("EnergyShield_Reset",Ice,1.35f,10,.55f,.82f),
+        BattleCue.Freeze=>("RimRealms_Still",Ice,1.85f,16,.86f,1f),
+        BattleCue.Resume=>("RimRealms_Refraction",Ice,1.35f,10,.55f,.76f),
         BattleCue.Meteor=>("Explosion_Bomb",Ember,3.6f,23,.88f,.72f),
         BattleCue.Curse=>("Power_OffSmall",new Color(.83f,.27f,.93f),1.25f,8,.56f,.74f),
-        BattleCue.Prism=>("EnergyShield_Reset",Violet,1.45f,12,.62f,1.35f),
+        BattleCue.Prism=>("RimRealms_Refraction",Violet,1.45f,12,.7f,1.15f),
         BattleCue.Ray=>("FireSpew_Resolve",Ember,1.73f,12,.68f,.93f),
         BattleCue.Frost=>("EnergyShield_Reset",Ice,1.15f,10,.57f,1.18f),
         BattleCue.Storm=>("EnergyShield_Broken",Violet,1.35f,13,.65f,1.2f),
@@ -90,6 +95,9 @@ internal static class CombatFeedback
                 sound.PlayOneShot(info);
             }
             if(!Find.CameraDriver.CurrentViewRect.ExpandedBy(2).Contains(pos.ToIntVec3()))return;
+            if(cue is BattleCue.ClockTick or BattleCue.ClockTock)return;
+            if(cue is BattleCue.Refraction or BattleCue.IceDouble)
+                map.GetComponent<SpellBursts>().Refract(pos,cue==BattleCue.IceDouble);
             if(cue is BattleCue.Heal or BattleCue.Impact or BattleCue.Cast or BattleCue.Ray or BattleCue.Forge or BattleCue.Creation or BattleCue.Meteor or BattleCue.Curse)
                 map.GetComponent<SpellBursts>().Pulse(cue,pos);
             var glow=FleckMaker.GetDataStatic(pos,map,FleckDefOf.LightningGlow,s.size);

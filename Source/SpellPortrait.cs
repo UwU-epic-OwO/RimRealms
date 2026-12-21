@@ -53,7 +53,7 @@ internal static class SpellPortrait
         if(!Draw(model,drawLoc,rot,hidden?Veil:blur?Soft:Ice,1,angle))return true;
         if(blur){
             float phase=(GenTicks.TicksGame%360)*Mathf.PI/18;
-            var drift=new Vector3(.12f+.06f*Mathf.Sin(phase),.001f,.05f*Mathf.Cos(phase));
+            var drift=new Vector3(.155f+.065f*Mathf.Sin(phase),.001f,.05f*Mathf.Cos(phase));
             Draw(model,drawLoc+drift,rot,Fringe,1,angle);
             Draw(model,drawLoc-drift,rot,Fringe,1,angle);
         }

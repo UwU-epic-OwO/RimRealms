@@ -101,10 +101,11 @@ public sealed partial class OriginComp
         Pulse(ref weaponLeft,8,DamageDefOf.Blunt,7,true);
     }
 
+    int mirrorStart=-100;
     bool ResolveCombatPrayer(string id,Pawn p)
     {
         if(!CombatPrayerTarget(id,p))return false;
-        CombatFeedback.Play(BattleCue.Grace,p.DrawPos,p.Map,true);
+        CombatFeedback.Play(id=="mirror"?BattleCue.Refraction:BattleCue.Grace,p.DrawPos,p.Map,true);
         switch(id){
             case "guidance":
                 var worker=p.GetComp<OriginComp>();
@@ -116,7 +117,7 @@ public sealed partial class OriginComp
                 var meals=ThingMaker.MakeThing(ThingDefOf.MealSimple);
                 meals.stackCount=3;
                 return GenPlace.TryPlaceThing(meals,Caster.Position,Caster.Map,ThingPlaceMode.Near);
-            case "mirror": images=PathIs(PathClass.Wizard,14,"Illusion")?5:3; imagesEnd=PowerTick+(PathIs(PathClass.Wizard,3,"Illusion")?2400:1200); return true;
+            case "mirror": mirrorStart=PowerTick; images=PathIs(PathClass.Wizard,14,"Illusion")?5:3; imagesEnd=PowerTick+(PathIs(PathClass.Wizard,3,"Illusion")?2400:1200); return true;
             case "hold": StartHold(p);return true;
             case "spirits": spiritDC=SpellDC(id);spiritSaves=null;spiritsLeft=600; return true;
             case "blade": bladeAnchor=IntVec3.Invalid;bladeMove=0;bladeDC=SpellDC(id);bladeSaves=null;bladesLeft=600; return true;

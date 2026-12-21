@@ -91,7 +91,7 @@ public sealed partial class OriginComp
             target.cloneBound=target.physicalClone=true;
             target.cloneAnchor=IntVec3.Invalid;
             target.cloneMap=-1;
-            CombatFeedback.Play(BattleCue.Grace,p.DrawPos,p.Map);
+            CombatFeedback.Play(BattleCue.IceDouble,shell.DrawPos,shell.Map);
             MoteMaker.ThrowText(p.DrawPos,p.Map,DisplayText.Get("Clone bound"));
             return;
         }

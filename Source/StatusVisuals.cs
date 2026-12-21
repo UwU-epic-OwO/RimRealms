@@ -59,6 +59,7 @@ public sealed partial class OriginComp
         if(spells?.cast=="meteorSwarm" && spells.target is {Spawned:true} aim &&
             aim.Map==Find.CurrentMap && !aim.Position.Fogged(aim.Map) && spells.release-PowerTick is >=0 and <60)
             SpellBursts.Fall(aim.Position.ToVector3Shifted(),spells.release-PowerTick);
+        DrawBlastWarmup();
         DrawDouble();
         if(parent is SummonedPawn { SpiritId:string id })DrawSpiritAura(id);
         if(IsMist && VisibleStatus){
@@ -170,10 +171,17 @@ public sealed partial class OriginComp
             for(int i=0;i<6;i++)
                 Stamp(center+Vector3Utility.FromAngleFlat(angle+60*i)*.85f,StatusInk.Gold,.16f,.34f,angle+60*i);
         }
-        if(imagesEnd>PowerTick)
-            for(int i=0;i<images;i++)
-                SpellPortrait.Draw(Caster,p+Vector3Utility.FromAngleFlat(angle*.5f+360f*i/images)*1.17f,
-                    Caster.Rotation,SpellPortrait.Echo);
+        if(imagesEnd>PowerTick && images>0){
+            float spread=Mathf.SmoothStep(0,1,Mathf.Clamp01((PowerTick-mirrorStart)/22f));
+            float orbit=(PowerTick%240)*1.5f+Caster.thingIDNumber%360;
+            for(int i=0;i<images;i++){
+                float a=orbit+360f*i/images;
+                var pos=p+Vector3Utility.FromAngleFlat(a)*(1.26f*spread);
+                pos.z+=.06f*Mathf.Sin(a*.05236f);
+                if(spread<1)Stamp(pos,StatusInk.Wisp,1.6f,1.1f,a);
+                SpellPortrait.Draw(Caster,pos,Caster.Rotation,SpellPortrait.Echo,.77f+.23f*spread);
+            }
+        }
         if(bladesLeft>0 || spiritsLeft>0 || weaponLeft>0){
             for(int i=0;i<6;i++){
                 float a=angle*2+60*i;

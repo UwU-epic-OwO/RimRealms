@@ -31,7 +31,7 @@ public sealed partial class SummonedPawn
         }
         GenSpawn.Spawn(pawn,cell,caster.Map);
         if(id=="simulacrum")pawn.GetComp<OriginComp>().Imprint(caster.GetComp<OriginComp>());
-        CombatFeedback.Play(BattleCue.Grace,pawn.DrawPos,pawn.Map,true);
+        CombatFeedback.Play(id=="simulacrum"?BattleCue.IceDouble:BattleCue.Grace,pawn.DrawPos,pawn.Map,true);
         return pawn;
     }
 }
