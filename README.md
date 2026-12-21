@@ -27,7 +27,7 @@ What if your RimWorld colony was also your D&D party? Give your cook a spellbook
 
 Core includes [support for selected third-party mods](Guides/Compatibility.md). Combat Extended support is experimental. The [appearance mods in the trailer](Design/Trailer/Credits.md) are optional.
 
-Two optional packs are in development. [Ancestries](Guides/Ancestries.md) adds playable lineages and mixed heritage with Biotech. [Bestiary](Guides/Bestiary.md) adds monsters, dragons and expeditions.
+The [latest GitHub release](https://github.com/UwU-epic-OwO/RimRealms/releases/latest) includes Core and two optional downloads. [Ancestries](Guides/Ancestries.md) adds playable lineages and mixed heritage with Biotech. [Bestiary](Guides/Bestiary.md) adds monsters, dragons and expeditions.
 
 [Core roadmap](Design/Compatibility.md#core-roadmap) · [Build and test](Guides/Development.md) · [Release checks](Design/CoreReleaseChecks.md)
 

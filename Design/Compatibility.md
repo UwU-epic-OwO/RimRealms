@@ -2,6 +2,11 @@
 
 ## Localization and video backlog
 
+- [ ] **Bilibili · 曼波法术篇补拍。** 补充隐形术（Invisibility）、造物术（Creation）和鬼斧神工（Fabricate）。用中文实机镜头展示隐身前后敌人的反应，再对比造物术和鬼斧神工各需要什么、能做出什么。
+- [ ] **Reddit · r/RimWorld picture post.** Draft an English first-person play report about a colony doctor trying to save a raid casualty. Lead with the rescue, then show four annotated screenshots covering the original wound, the cleric's loadout, the battlefield decision and the remaining injury. Pair each image with one sentence about what the player did. Close with the Core requirements and an invitation to share unusual colony builds.
+- [ ] **贴吧 · 环世界吧图文帖。** 用「我给殖民地招了个医生，结果全村开始兼职」串起一次开局。首楼放救人前后对比和简短介绍，后续楼层用中文界面大图讲背景、购点、选职业、准备法术和自动施放。每张图标一个操作位置，末楼附前置、备份提醒、常见问题和反馈方式。
+- [ ] **Before either forum post goes live.** Verify each community's current rules on self-promotion, links, AI and tags. Capture the current public Core build, check mobile readability, disclose authorship and staged scenes, and credit optional mods. Separate optional compatibility examples and unreleased previews from the Core walkthrough. Keep both drafts local for review.
+
 - [ ] **Simplified Chinese before Bilibili.** Translate Core, the Workshop listing and the quick start. Check class progression, spell descriptions, combat trays, settings and tooltips in game for clipping, legible fonts and consistent terminology before recording the Chinese showcase.
 
 - [ ] **Bilibili · 中文功能介绍。** 面向熟悉《环世界》、没接触过 D&D 的玩家。用曼波 AI 配音，语气随意、搞怪，带点抽象梗。先让观众看懂殖民地里发生了什么，再顺手讲清楚职业、升级、施法和自动反应。比如从“让你守门，你怎么变成熊了？”切到德鲁伊变形的实机画面。
@@ -85,15 +90,18 @@ Use `-rimdndclass -rrmixed -rrheritage` with the ancestry module to exercise the
 - [x] Record both known genetic origins at birth without giving out free powers. Biotech determines inherited endogenes and suppressed genes. Verify inheritance of a shared defense, exclusion of an implanted gene and competing stature genes.
 - [x] Apply a 20% roll to eligible new baseline adults from the six standard pirate, outlander and tribe faction definitions. Skip forced requests and ancestries supplied by Joe’s. World rules can stop future generation.
 
-- [ ] Extend the existing ancestry genes. Use genes for heritable biology and extractable powers such as breath weapons. Keep learned skills and culture in backgrounds, and track blessings separately. Test gene extraction, surrogate and growth-vat births, and multigenerational crosses.
+- [x] Exercise the vanilla extractor's completion, donor return, genepack persistence and direct xenogene insertion and removal. Test a surrogate birth and a growth-vat birth through the vanilla birth outcome with a live vat and an adult stand-in for the hybrid parent. Verify the three origins and absence of implanted halo after reload. This skips elapsed gestation, aging and the implant operation.
+- [x] Check the same family with Better Gene Inheritance enabled. Record its actual halo draw at each birth and compare on reload. Separately verify Joe’s Wood Elf and a native Elf retain one family in a hybrid child. Use `-quicktest -rimdndclass -rrheritage -rrpaths`, then replace `-quicktest` with `-rrmoduleload -rimdndreload` in the same test profile.
+- [ ] Extend the existing ancestry genes. Use genes for heritable biology and extractable powers such as breath weapons. Keep learned skills and culture in backgrounds, and track blessings separately.
 - [x] Exercise all twelve lineages in [Joe’s DnD Xenotypes](https://steamcommunity.com/sharedfiles/filedetails/?id=3568994651). Run `-rimdndclass -rrmixed -rrjoe` with Ancestries. Reload JoeCheck with `-rimdndreload`. This tests ally and enemy targeting, the repair transaction, real Warforged death and revival, active powers and persistence. For Undead, test the eligibility guards without triggering a Returning Soul transfer. The provider owns that transfer.
 - [ ] Test [Forgotten Realms](https://github.com/Outpost-21/Forgotten-Realms) when version-compatible. Map existing genes and abilities without duplicating them. Do not bundle third-party content in the adapters.
-- [ ] Resolve overlaps per ancestry. Default to supported external equivalents where present and fill gaps with RimRealms. Offer RimRealms preferred, external only, allow both and disabled modes. Preserve existing pawns when changing generation settings.
+- [x] Resolve faction rolls per ancestry with Auto, RimRealms, External, Both and Off. Leave each mod’s own rolls intact. Split the RimRealms roll by family before variant so extra elves do not crowd out other ancestries.
 
 ### 4. Playable ancestries
 
 - [x] Add persistent lineage choices, innate magic and ancestry actions for all ten core species. Test both ancestry profiles with `-rrmixed -rrheritage -rrpaths` and reload HeritageCheck. Low Sleep models trance for now.
-- [ ] Revisit full trance, individual dragon visuals and the distinction between chromatic and metallic paths of the same element. Review external lineages individually before mapping more providers.
+- [x] Distinguish shared Dragonborn elements by breath shape and reach. Red retains Fire Spew. Gold, Bronze and Copper use cones, Brass and Silver use lines. Provider abilities stay intact.
+- [ ] Revisit full trance and individual dragon visuals. Review external lineages individually before mapping more providers.
 - [x] Expand the roster with Human (Baseliner), Dwarf, Halfling, Orc, Aasimar, Gnome and Goliath. Give them distinct proportions and inheritable visual traits.
 
 ### 5. Original bestiary
@@ -104,7 +112,8 @@ Use `-rimdndclass -rrmixed -rrheritage` with the ancestry module to exercise the
 - [x] Added trolls, chest mimics, gelatinous cubes, displacer beasts and hydras. Resolve supported Menagerie and Medieval Overhaul alternatives before spawning.
 - [x] Generated the Lantern Vault and Broken Keep as caravan destinations with physical loot and defenders.
 - [ ] Add liches with phylacteries and expand dungeon layouts.
-- [ ] Explore an in-game bestiary that reveals powers, resistances and weaknesses through encounters, research and corpse examination.
+- [x] Add a colony field journal with habitat hints, sightings, corpse observations, species descriptions and mapped defenses. Keep native and provider discoveries separate through save and reload.
+- [ ] Consider research or a formal dissection job to unlock deeper notes on a species.
 
 ### 6. Adventures
 
@@ -138,7 +147,7 @@ Retest after CE updates, especially parries, shield interception, shotgun pellet
 
 - [x] Optional [Giddy-Up 2 Continued](https://steamcommunity.com/sharedfiles/filedetails/?id=3674332861) 2.2.5, package `MemeGoddess.GiddyUp`, on RimWorld 1.7.5041. Keep age, weight, tameness and mount settings with Giddy-Up. Expose the trained skywyrm’s commands to the current rider. Use the skywyrm’s paired Soar order while mounted. The rider’s own wings stay disabled.
 - [x] Run `-rimdndclass -rrfight` in a disposable smoke profile with Harmony, Core, VEF, Alpha Animals, Menagerie, Giddy-Up and RimRealms. Reload RideCheck with `-rimdndreload`. Verified mounted movement, dismounting, mounted fire breath, friendly protection, automatic frost breath, saved cooldown and pairing, grounded lightning breath, wing recovery, damaged jaws and breath sacs. The behemoth used its real warmup, flame stream and melee attack. The faerie dragon’s periodic haze affected its master. Both the faerie dragon and decay drake landed melee hits after wing loss.
-- [ ] Check rider incapacitation during a raid and interactions with spell teleports. Verify the external behemoth’s provider-owned cast while riding before offering any additional controls.
+- [x] Include Bestiary in the Giddy-Up profile. During a pirate attack, down a mounted rider mid-flight with anesthetic. Verify safe footing, immediate loss of controls and release of the pair. Verify mounted Misty Step and shared transport in the same tick. Start the behemoth's native verb while mounted, then check its warmup, burns, cooldown and continued Mounted job. Alpha Animals owns the command UI.
 
 - [x] Mounted flight uses the rider’s job while Giddy-Up keeps control of the mount. Run the same profile with `-rrflight` on RideCheck, then `-rrflight -rimdndreload` on SkyRide. Confirm the flight job survives a midair save, both pawns land at the destination and the six-second cooldown remains.
 - [x] Run `-rimdndclass -rrmounts` to check the paladin’s free call, shared Find Steed limit, phantom expiry, ridden mount loss, map exits, split parties and cargo transfer. The caravan test moves the caravan between neighboring tiles using the game’s caravan APIs and enters a generated second map. It skips elapsed world travel time. The normal Giddy-Up profile uses package `MemeGoddess.GiddyUp` after Harmony and before RimRealms.

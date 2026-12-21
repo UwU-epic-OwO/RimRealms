@@ -2406,6 +2406,28 @@
   <RRText_Oath_of_the_Ancients_b6174a1c6>古贤之誓</RRText_Oath_of_the_Ancients_b6174a1c6>
   <RRText_Observant_acd88d479>观察力</RRText_Observant_acd88d479>
   <RRText_Oceanic_Gift_4bdccd6d9>海洋恩赐</RRText_Oceanic_Gift_4bdccd6d9>
+  <RRText_TrainingNextLevel>角色等级 {0}</RRText_TrainingNextLevel>
+  <RRText_WorldExcludedRaces>不应用规则的种族，请用英文逗号分隔。填写游戏内部名称，例如 Human 或 Bear_Grizzly。</RRText_WorldExcludedRaces>
+  <RRText_ProphecyWindow0>商队</RRText_ProphecyWindow0>
+  <RRText_ProphecyWindow1>可能发生的时段从{0}开始</RRText_ProphecyWindow1>
+  <RRText_ProphecyWindow2>下一个时段在本次预言范围之外</RRText_ProphecyWindow2>
+  <RRText_ProphecyWindow3>当前可能发生，时段于{0}结束</RRText_ProphecyWindow3>
+  <RRText_ProphecyWindow4>基础频率每年 {0} 次</RRText_ProphecyWindow4>
+  <RRText_ProphecyWindow5>已满足来访间隔要求</RRText_ProphecyWindow5>
+  <RRText_ProphecyWindow6>{0}满足来访间隔要求</RRText_ProphecyWindow6>
+  <RRText_ProphecyWindow7>各类事件的基础间隔为 {0} 天。袭击时间不固定。</RRText_ProphecyWindow7>
+  <RRText_ProphecyWindow8>随机事件</RRText_ProphecyWindow8>
+  <RRText_ProphecyClock0>可能发生的时段从 {0} 天后开始</RRText_ProphecyClock0>
+  <RRText_ProphecyClock1>可能发生的时段从 {0} 小时后开始</RRText_ProphecyClock1>
+  <RRText_ProphecyClock2>当前可能发生，还剩 {0} 天</RRText_ProphecyClock2>
+  <RRText_ProphecyClock3>当前可能发生，还剩 {0} 小时</RRText_ProphecyClock3>
+  <RRText_ProphecyClock4>再过 {0} 天满足来访间隔要求</RRText_ProphecyClock4>
+  <RRText_ProphecyClock5>再过 {0} 小时满足来访间隔要求</RRText_ProphecyClock5>
+  <RRText_TrayOn>开启</RRText_TrayOn>
+  <RRText_TrayReserveOff>自动关闭 · 预留</RRText_TrayReserveOff>
+  <RRText_TrayReserveCautious>自动·谨慎 · 预留</RRText_TrayReserveCautious>
+  <RRText_TrayReserveBalanced>自动·均衡 · 预留</RRText_TrayReserveBalanced>
+  <RRText_TrayReserveEager>自动·积极 · 预留</RRText_TrayReserveEager>
   <RRText_Off_e3de5ab0c>关闭</RRText_Off_e3de5ab0c>
   <RRText_Off_compares_variation_with_46ef39692>关闭时，将差异与物种基准比较。开启时，使用相对于该物种典型成员的人类曲线。两者都保留典型的原版数值。</RRText_Off_compares_variation_with_46ef39692>
   <RRText_Offer_500_silver_to_937bd889b>献上500银以召唤一只带翼天界狮。选择持续三天的治疗之光，或持续一天、可拦截针对相邻盟友攻击的勇士。两者都占用你的天界生物上限。</RRText_Offer_500_silver_to_937bd889b>

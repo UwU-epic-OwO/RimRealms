@@ -5,7 +5,7 @@ Yesterday, Mara cooked rice for six. Today she learned Fire Bolt. Tomorrow, some
 
 [b]12 classes • 48 subclasses • 20 levels • 362 spellbook entries[/b]
 RimWorld 1.7 • Requires Harmony and Vanilla Expanded Framework • No DLC required
-[url=https://youtu.be/KJo929rToOY]Watch The First Spark on YouTube[/url]
+[url=https://youtu.be/KJo929rToOY]Watch The First Spark on YouTube[/url] • [url=https://github.com/UwU-epic-OwO/RimRealms]GitHub[/url]
 
 [h2]Build Your Party[/h2]
 Select a colonist, open [b]Attributes[/b] and choose a first class for free. Work and combat earn experience. Train a Fighter to hold the line, then take a few levels in Wizard and see what a frontline caster can do.
@@ -52,11 +52,28 @@ And if you ever [b]Wish[/b] for a legendary weapon, remember that somebody owns 
 [h2]Installing Core[/h2]
 Load [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url], RimWorld Core, [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013]Vanilla Expanded Framework[/url], then RimRealms. Back up existing saves first.
 
-Core includes compatibility for selected third-party mods. Ride a conjured steed with Giddy-Up or use lineage abilities with supported xenotypes from Joe’s mod. Neither RimRealms add-on is required. [b]Combat Extended support is experimental.[/b]
+Ride a conjured steed with Giddy-Up or use lineage abilities with supported xenotypes from [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3568994651]Joe’s DnD Xenotypes[/url].
+
+[h2]Frequently asked questions[/h2]
+[b]Can I add Core to an existing colony?[/b]
+We’ve tested existing saves. Make a separate backup first, then check your pawns and reload the new save before continuing.
+
+[b]Can I remove it later?[/b]
+Safe removal mid-save isn’t supported. Keep your pre-install backup and restore it if you want to play without RimRealms.
+
+[b]How does it affect performance?[/b]
+We tested 30 colonists across two maps for two in-game years. Performance varies with colony size and mod list. If you notice a slowdown, tell us when it starts and how many pawns are involved.
+
+[b]Do I need DLC or the other packs?[/b]
+Core needs only RimWorld, Harmony and Vanilla Expanded Framework. Ancestries and Bestiary are separate. Combat Extended support is experimental.
+
+This is the first release. If you find a bug, especially with a large mod list, please use the [url=https://steamcommunity.com/sharedfiles/filedetails/discussions/3860218979]Workshop discussions[/url].
 
 [url=https://github.com/UwU-epic-OwO/RimRealms]Guide and compatibility notes[/url] • [url=https://github.com/UwU-epic-OwO/RimRealms/issues]Report a problem[/url]
 
 [h2]Credits[/h2]
+AI tools assisted with code and writing. The cover, section banners and trailer title art were generated with OpenAI image generation. The screenshots and GIFs show recorded gameplay.
+
 Optional visuals in the trailer and gameplay clips include [url=https://steamcommunity.com/sharedfiles/filedetails/?id=1635901197]Facial Animation[/url] by Nals, [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3783859385]Pumpkin Hairstyles[/url] by Pumpkinlass and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2475965842]Show Me Your Hands[/url] by Mlie. The gameplay was staged in a test colony.
 
 This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.

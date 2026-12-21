@@ -2406,6 +2406,28 @@
   <RRText_Oath_of_the_Ancients_b6174a1c6>Oath of the Ancients</RRText_Oath_of_the_Ancients_b6174a1c6>
   <RRText_Observant_acd88d479>Observant</RRText_Observant_acd88d479>
   <RRText_Oceanic_Gift_4bdccd6d9>Oceanic Gift</RRText_Oceanic_Gift_4bdccd6d9>
+  <RRText_TrainingNextLevel>At character level {0}</RRText_TrainingNextLevel>
+  <RRText_WorldExcludedRaces>Excluded race names, separated by commas. Use internal ThingDef names such as Human or Bear_Grizzly.</RRText_WorldExcludedRaces>
+  <RRText_ProphecyWindow0>Caravan</RRText_ProphecyWindow0>
+  <RRText_ProphecyWindow1>cycle opens {0}</RRText_ProphecyWindow1>
+  <RRText_ProphecyWindow2>next cycle beyond this reading</RRText_ProphecyWindow2>
+  <RRText_ProphecyWindow3>cycle active now, closes {0}</RRText_ProphecyWindow3>
+  <RRText_ProphecyWindow4>base rate {0}/year</RRText_ProphecyWindow4>
+  <RRText_ProphecyWindow5>spacing permits a visit now</RRText_ProphecyWindow5>
+  <RRText_ProphecyWindow6>spacing permits a visit {0}</RRText_ProphecyWindow6>
+  <RRText_ProphecyWindow7>base interval {0} days across all categories. No fixed raid time.</RRText_ProphecyWindow7>
+  <RRText_ProphecyWindow8>Random events</RRText_ProphecyWindow8>
+  <RRText_ProphecyClock0>cycle opens in {0} days</RRText_ProphecyClock0>
+  <RRText_ProphecyClock1>cycle opens in {0} hours</RRText_ProphecyClock1>
+  <RRText_ProphecyClock2>cycle active now, closes in {0} days</RRText_ProphecyClock2>
+  <RRText_ProphecyClock3>cycle active now, closes in {0} hours</RRText_ProphecyClock3>
+  <RRText_ProphecyClock4>spacing permits a visit in {0} days</RRText_ProphecyClock4>
+  <RRText_ProphecyClock5>spacing permits a visit in {0} hours</RRText_ProphecyClock5>
+  <RRText_TrayOn>On</RRText_TrayOn>
+  <RRText_TrayReserveOff>Auto Off · Reserve</RRText_TrayReserveOff>
+  <RRText_TrayReserveCautious>Auto Cautious · Reserve</RRText_TrayReserveCautious>
+  <RRText_TrayReserveBalanced>Auto Balanced · Reserve</RRText_TrayReserveBalanced>
+  <RRText_TrayReserveEager>Auto Eager · Reserve</RRText_TrayReserveEager>
   <RRText_Off_e3de5ab0c>Off</RRText_Off_e3de5ab0c>
   <RRText_Off_compares_variation_with_46ef39692>Off compares variation with the species baseline. On uses the human curve relative to a typical member of that species. Both preserve typical vanilla stats.</RRText_Off_compares_variation_with_46ef39692>
   <RRText_Offer_500_silver_to_937bd889b>Offer 500 silver to call a winged celestial lion. Choose three days of healing light or one day with a champion who intercepts blows aimed at adjacent allies. Both use your celestial limit.</RRText_Offer_500_silver_to_937bd889b>

@@ -19,7 +19,7 @@ $('title').textContent='RimRealms – '+(l=='en'?m:m=='Ancestries'?'族裔':'怪
 $('cover').href=m+'/Cover.png';$('hero').src=m+'/Preview.png'
 $('files').innerHTML='<a href="'+m+'/Preview.png">About / Preview.png</a> &nbsp; · &nbsp; <a href="'+m+'/Cover.png">Full-size artwork</a>'
 $('gallery').innerHTML=o.pics.map((p,i)=>'<a target="_blank" href="'+p+'"><img src="'+p+'">0'+(i+1)+' &nbsp; '+p.split('/').pop().replace(/^\d+-?/,'').replace('.png','').replaceAll('-',' ')+'</a>').join('')
-$('warn').textContent=t=='Illustrated'?'Local preview. Push media commit e7f0c8b to the public repository and verify the image URLs before using this copy.':'No image hosting needed. Publish the matching Core update before releasing either add-on.'
+$('warn').textContent=t=='Illustrated'?'Illustrated BBCode links to revision e7f0c8b. This preview uses local copies.':'No image hosting needed. Publish the matching Core update before releasing either add-on.'
 $('txt').value=body
 $('notice').textContent=bytes.toLocaleString()+' / 8,000 bytes · '+(t=='Illustrated'?'Local media':'Ready to paste')
 $('media').innerHTML=''

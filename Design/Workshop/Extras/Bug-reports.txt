@@ -1,0 +1,12 @@
+If something breaks, please start a reply with a short summary. One issue per reply makes reports easier to follow. English and Chinese are both welcome.
+
+[b]What happened?[/b] What did you expect instead?
+[b]How can I reproduce it?[/b] List the steps, including the class, level, spell or ability involved. Does it happen every time, or only after loading a save?
+[b]What are you running?[/b] Include your RimWorld version, active DLC, RimRealms version or update date, and mod list in load order. Mention Combat Extended or any mod you suspect might be involved.
+[b]Is there a log?[/b] Share the first relevant error and a link to a cleaned Player.log if available. For slowdowns, include colony size, game speed and what was happening on the map.
+
+Please remove personal information such as Windows usernames and private file paths before posting. Keep your original save safe. If you test with fewer mods, use a fresh colony or a separate backup.
+
+For longer reports or attachments, you can also [url=https://github.com/UwU-epic-OwO/RimRealms/issues]open a GitHub issue[/url]. One report in either place is enough.
+
+Thanks for helping test the first release!

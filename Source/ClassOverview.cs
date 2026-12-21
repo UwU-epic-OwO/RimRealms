@@ -38,9 +38,9 @@ internal sealed class ClassOverview
         int tier=Progression.Tier(Build.Level);
         foreach(string name in known)
         {
-            string state=$"Tier {tier}"+(Build.IsExpert(name)?"   ·   Expertise ×2":"   ·   Trained");
+            string state=DisplayText.Get($"Tier {tier}")+(Build.IsExpert(name)?"   ·   Expertise ×2":"   ·   Trained");
             string detail=planner.Describe(name,tier*(Build.IsExpert(name)?2:1));
-            if(tier<5)detail+=$"\nAt character level {tier*4+1}   ·   "+planner.Describe(name,(tier+1)*(Build.IsExpert(name)?2:1));
+            if(tier<5)detail+="\n"+DisplayText.Get($"At character level {tier*4+1}")+"   ·   "+planner.Describe(name,(tier+1)*(Build.IsExpert(name)?2:1));
             proficiencies.Add(1,FeatureArt.Training,name,detail,state,Gold);
         }
         var all=Enum.GetValues(typeof(PathClass)).Cast<PathClass>().ToArray();
