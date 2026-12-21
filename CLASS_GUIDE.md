@@ -62,7 +62,7 @@ Choose one free origin feat at your first character level. An improvement gives 
 - **Speedy** · Move 25% faster. After landing a melee hit, move another 50% faster for 3s. Recharges in 6s. · +1 to DEX / CON · Move Speed +25%
 - **Tough** · Gain damage resistance for each character level, including those already earned. · Origin option
 - **War Caster** · Roll twice on saves to maintain concentration and keep the higher result. · +1 to INT / WIS / CHA · [Revisit](Design/FeatReview.md)
-- **Magic Initiate** · Loose a spark of force at a visible foe within 16 cells. Deal 10 damage every 6 seconds. · Origin option · [Revisit](Design/FeatReview.md)
+- **Magic Initiate** · Choose a Cleric, Druid or Wizard list, two cantrips and a rank 1 spell. Choose INT, WIS or CHA. Cast the spell once for free every 24 hours or use slots. Repeat with a different list. · Origin option
 - **Musician** · Play a refrain that strengthens nearby classed allies against mental breaks for 60 seconds. Recharges in six colony hours. · Social Impact +20% · Origin option
 - **Savage Attacker** · Every 6 seconds, a melee hit deals an extra 25–75% damage. · Origin option
 - **Tavern Brawler** · Unarmed melee hits deal 8 extra damage and can push a foe away every 6 seconds. · Origin option
@@ -868,13 +868,13 @@ When loading an older save, duplicate training changes to an available proficien
 | 8 | [Feat or two ability points](#feats-and-epic-boons) |
 | 9 | **Invocations of Insight** · choose one<br>• Patron's Counsel · Research Speed +18%, Negotiation Ability +15%<br>• Witch Sight · Pawn Trap Spring Chance -30%, Aiming Delay Factor -15%<br>• Ancient Secrets · Hacking Speed +30%, Drug Synthesis Speed +25%<br>**Contact Patron** · Raise your spell save DC by 2 for 30 seconds once per day. |
 | 10 | No new base feature. Check your subclass below. |
-| 11 | **Mystic Arcanum VI** · Cast Arcane Gate once per 24 colony hours using its own Arcanum. |
+| 11 | **Mystic Arcanum VI** · Choose one rank 6 Warlock spell. Cast it once every 24 colony hours using its own Arcanum. |
 | 12 | [Feat or two ability points](#feats-and-epic-boons)<br>**Deepened Invocations** · choose one<br>• Unceasing Assault · Melee Cooldown Factor -10%, Ranged Cooldown Factor -10%<br>• Lifedrinker · Melee Damage Factor +18%, Injury Healing Factor +25% |
-| 13 | **Mystic Arcanum VII** · Cast Teleport once per 24 colony hours using its own Arcanum. |
+| 13 | **Mystic Arcanum VII** · Choose one rank 7 Warlock spell. Cast it once every 24 colony hours using its own Arcanum. |
 | 14 | No new base feature. Check your subclass below. |
-| 15 | **Protective Invocations** · choose one<br>• Eldritch Armor · Incoming Damage Factor -10%, Rest Fall Rate Factor -12%<br>• Deathless Flesh · Immunity Gain Speed +30%, Injury Healing Factor +35%<br>**Mystic Arcanum VIII** · Cast Sunburst once per 24 colony hours using its own Arcanum. |
+| 15 | **Protective Invocations** · choose one<br>• Eldritch Armor · Incoming Damage Factor -10%, Rest Fall Rate Factor -12%<br>• Deathless Flesh · Immunity Gain Speed +30%, Injury Healing Factor +35%<br>**Mystic Arcanum VIII** · Choose one rank 8 Warlock spell. Cast it once every 24 colony hours using its own Arcanum. |
 | 16 | [Feat or two ability points](#feats-and-epic-boons) |
-| 17 | **Mystic Arcanum IX** · Cast True Resurrection once per 24 colony hours using its own Arcanum. |
+| 17 | **Mystic Arcanum IX** · Choose one rank 9 Warlock spell. Cast it once every 24 colony hours using its own Arcanum. |
 | 18 | **Final Invocation** · choose one<br>• Unyielding Will · Pain Shock Threshold +18%, Stagger Duration Factor -30%<br>• Devouring Blade · Melee Damage Factor +22%, Melee Cooldown Factor -14%<br>• Eternal Vigil · Rest Rate Multiplier +35%, Mental Break Threshold -18% |
 | 19 | [Choose an epic boon](#feats-and-epic-boons) |
 | 20 | **Eldritch Master** · Magical Cunning restores every spent Pact slot. |
@@ -925,7 +925,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 2 | **Arcane Recovery** (active). Once every 24 colony hours restore one spent slot, highest eligible first. Maximum slot rank is half Wizard rank rounded up, capped at 5.<br>**Scholar** · Extract more research from each session. Research Speed +15% |
 | 3 | **Choose a subclass** · Abjuration, Divination, Evocation, Illusion<br>[Hold Person](Guides/Casting.md#saving-throws)<br>[Ray of Enfeeblement and Gentle Repose](Guides/Healing.md#wizard-necromancy)<br>[Misty Step, Web and Cloud of Daggers](Guides/Travel.md#wizard-conjuration)<br>[Scorching Ray](#spellcasting) |
 | 4 | [Feat or two ability points](#feats-and-epic-boons) |
-| 5 | [Animate Dead and Vampiric Touch](Guides/Healing.md#wizard-necromancy)<br>[Summon Fey](Guides/Travel.md#wizard-conjuration)<br>[Haste](#spellcasting)<br>**Memorize Spell** · While undrafted, use Memorize all in your unfiltered spellbook to learn and prepare every new spell. |
+| 5 | [Animate Dead and Vampiric Touch](Guides/Healing.md#wizard-necromancy)<br>[Summon Fey](Guides/Travel.md#wizard-conjuration)<br>[Haste](#spellcasting)<br>**Memorize Spell** · While undrafted, learn every new spell shown by the current filters. Preparing them still uses your class allowance. |
 | 6 | No new base feature. Check your subclass below. |
 | 7 | [Blight](Guides/Healing.md#wizard-necromancy)<br>[Dimension Door, Black Tentacles, Summon Elemental, Summon Construct and Summon Aberration](Guides/Travel.md#wizard-conjuration) |
 | 8 | [Feat or two ability points](#feats-and-epic-boons) |
@@ -938,9 +938,9 @@ When loading an older save, duplicate training changes to an available proficien
 | 15 | No new base feature. Check your subclass below. |
 | 16 | [Feat or two ability points](#feats-and-epic-boons) |
 | 17 | No new base feature. Check your subclass below. |
-| 18 | **Spell Mastery** · Cast Mage Armor and Misty Step at their base ranks without spending slots. |
+| 18 | **Spell Mastery** · Choose a rank 1 and a rank 2 Wizard spell. Both are always prepared and cost no slots at their base ranks. |
 | 19 | [Choose an epic boon](#feats-and-epic-boons) |
-| 20 | **Signature Spells** · Cast Haste and Animate Dead once each without a slot. Each free casting returns after six hours. |
+| 20 | **Signature Spells** · Choose two rank 3 Wizard spells. Both are always prepared. Each has one free casting that returns after six hours. |
 
 ### Abjuration
 

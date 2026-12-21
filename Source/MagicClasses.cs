@@ -11,8 +11,8 @@ public static partial class ClassCatalog
         features[Wizard][^1].Reserved=false;
         Add(Wizard, 2, "Scholar", "Extract more research from each session.", "ResearchSpeed", 15);
         TypedSub(Wizard, "", 5, "Memorize Spell", "While undrafted, learn every new spell shown by the current filters. Preparing them still uses your class allowance.");
-        TypedSub(Wizard, "", 18, "Spell Mastery", "Cast Mage Armor and Misty Step at their base ranks without spending slots.");
-        TypedSub(Wizard, "", 20, "Signature Spells", "Cast Haste and Animate Dead once each without a slot. Each free casting returns after six hours.");
+        TypedSub(Wizard, "", 18, "Spell Mastery", "Choose a rank 1 and a rank 2 Wizard spell. Both are always prepared and cost no slots at their base ranks.");
+        TypedSub(Wizard, "", 20, "Signature Spells", "Choose two rank 3 Wizard spells. Both are always prepared. Each has one free casting that returns after six hours.");
 
         TypedSub(Wizard, "Abjuration", 3, "Abjuration Savant", "Abjuration spells take 25% less time to cast.");
         TypedSub(Wizard, "Abjuration", 3, "Arcane Ward", "Abjuration spells build a ward against direct hits. Each spell adds 12 protection per spell rank, up to 10 + four times your Wizard level.");
@@ -47,12 +47,12 @@ public static partial class ClassCatalog
         Add(Warlock, 7, "Eldritch Insight", "Learn faster from experience.", "GlobalLearningFactor", 12);
         Add(Warlock, 9, "Invocations of Insight", "Gain insight at the bench and bargaining table.", "ResearchSpeed", 18, "NegotiationAbility", 15);
         TypedSub(Warlock, "", 9, "Contact Patron", "Raise your spell save DC by 2 for 30 seconds once per day.");
-        TypedSub(Warlock, "", 11, "Mystic Arcanum VI", "Cast Arcane Gate once per 24 colony hours using its own Arcanum.");
+        TypedSub(Warlock, "", 11, "Mystic Arcanum VI", "Choose one rank 6 Warlock spell. Cast it once every 24 colony hours using its own Arcanum.");
         Add(Warlock, 12, "Deepened Invocations", "Recover faster between attacks.", "MeleeCooldownFactor", -10, "RangedCooldownFactor", -10);
-        TypedSub(Warlock, "", 13, "Mystic Arcanum VII", "Cast Teleport once per 24 colony hours using its own Arcanum.");
-        TypedSub(Warlock, "", 15, "Mystic Arcanum VIII", "Cast Sunburst once per 24 colony hours using its own Arcanum.");
+        TypedSub(Warlock, "", 13, "Mystic Arcanum VII", "Choose one rank 7 Warlock spell. Cast it once every 24 colony hours using its own Arcanum.");
+        TypedSub(Warlock, "", 15, "Mystic Arcanum VIII", "Choose one rank 8 Warlock spell. Cast it once every 24 colony hours using its own Arcanum.");
         Add(Warlock, 15, "Protective Invocations", "Resist physical harm and fatigue.", "IncomingDamageFactor", -10, "RestFallRateFactor", -12);
-        TypedSub(Warlock, "", 17, "Mystic Arcanum IX", "Cast True Resurrection once per 24 colony hours using its own Arcanum.");
+        TypedSub(Warlock, "", 17, "Mystic Arcanum IX", "Choose one rank 9 Warlock spell. Cast it once every 24 colony hours using its own Arcanum.");
         Add(Warlock, 18, "Final Invocation", "Shrug off pain and recover quickly from stagger.", "PainShockThreshold", 18, "StaggerDurationFactor", -30);
         TypedSub(Warlock, "", 20, "Eldritch Master", "Magical Cunning restores every spent Pact slot.");
 

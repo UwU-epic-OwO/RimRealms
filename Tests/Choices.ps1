@@ -44,7 +44,7 @@ foreach($feat in $all){
     if($feat -eq 'Boon of Skill'){Assert-Choice (@($s.KnownSkills).Count -eq 11) 'Boon of Skill'}
     if($rank -eq 4 -and $feat -ne 'Ability improvement'){
         Assert-Choice ($s.Points -eq 0) "Leaked free points for $feat"
-        Assert-Choice (!$s.SetGrant('Origin',$feat)) 'Duplicate origin accepted'
+        if($feat -ne 'Magic Initiate'){Assert-Choice (!$s.SetGrant('Origin',$feat)) 'Duplicate origin accepted'}
     }
     Check-Selection $s $feat
 }

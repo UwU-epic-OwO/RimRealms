@@ -27,7 +27,7 @@ public static partial class ClassCatalog
         Improvement=>2, "" or "Fighting Initiate"=>0, _=>Origins.Contains(name)?0:1
     };
     public static bool Revisit(string name)=>name is
-        "Actor" or "Chef" or "Skulker" or "Telepathic" or "Magic Initiate" or "Ritual Caster" or
+        "Actor" or "Chef" or "Skulker" or "Telepathic" or "Ritual Caster" or
         "Fey Touched" or "Shadow Touched" or "Spell Sniper" or "War Caster" or "Elemental Adept" or
         "Boon of Spell Recall" or "Mounted Combatant" or "Dual Wielder" or "Crossbow Expert" or
         "Grappler" or "Polearm Master" or "Sentinel" or "Boon of Combat Prowess" or
@@ -58,7 +58,7 @@ public static partial class ClassCatalog
         Grant("Speedy","Move 25% faster. After landing a melee hit, move another 50% faster for 3s. Recharges in 6s.","MoveSpeed",25);
         Grant("Tough","Gain damage resistance for each character level, including those already earned.");
         Grant("War Caster","Roll twice on saves to maintain concentration and keep the higher result.");
-        Grant("Magic Initiate","Loose a spark of force at a visible foe within 16 cells. Deal 10 damage every 6 seconds.");
+        Grant("Magic Initiate","Choose a Cleric, Druid or Wizard list, two cantrips and a rank 1 spell. Choose INT, WIS or CHA. Cast the spell once for free every 24 hours or use slots. Repeat with a different list.");
         Grant("Musician","Play a refrain that strengthens nearby classed allies against mental breaks for 60 seconds. Recharges in six colony hours.","SocialImpact",20);
         Grant("Savage Attacker","Every 6 seconds, a melee hit deals an extra 25–75% damage.");
         Grant("Tavern Brawler","Unarmed melee hits deal 8 extra damage and can push a foe away every 6 seconds.");

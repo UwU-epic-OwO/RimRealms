@@ -707,18 +707,18 @@
   <RRText_Carry_medicine_in_inventory_66293a6ca>Carry medicine in inventory</RRText_Carry_medicine_in_inventory_66293a6ca>
   <RRText_Carry_up_to_ten_a541aad0f>Carry up to ten companions within 6 cells over shallow water. Their movement speed triples on passable water tiles. Deep water still blocks movement.</RRText_Carry_up_to_ten_a541aad0f>
   <RRText_Carve_one_stone_wall_31a55d7fe>Carve one stone wall · roofs may collapse</RRText_Carve_one_stone_wall_31a55d7fe>
-  <RRText_Cast_Arcane_Gate_once_e9e2e5dd7>Cast Arcane Gate once per 24 colony hours using its own Arcanum.</RRText_Cast_Arcane_Gate_once_e9e2e5dd7>
+  <RRText_Cast_Arcane_Gate_once_e9e2e5dd7>Choose one rank 6 Warlock spell. Cast it once every 24 colony hours using its own Arcanum.</RRText_Cast_Arcane_Gate_once_e9e2e5dd7>
   <RRText_Cast_Fire_Bolt_manually_f077f2b74>Cast Fire Bolt manually during weapon recovery. Fire Bolt takes half the usual time when woven into recovery.</RRText_Cast_Fire_Bolt_manually_f077f2b74>
-  <RRText_Cast_Haste_and_Animate_8579e4fdb>Cast Haste and Animate Dead once each without a slot. Each free casting returns after six hours.</RRText_Cast_Haste_and_Animate_8579e4fdb>
+  <RRText_Cast_Haste_and_Animate_8579e4fdb>Choose two rank 3 Wizard spells. Both are always prepared. Each has one free casting that returns after six hours.</RRText_Cast_Haste_and_Animate_8579e4fdb>
   <RRText_Cast_Hold_Person_and_6f47371a5>Cast Hold Person and Mirror Image mentally. Chill Touch, Vampiric Touch and Blight deal psychic damage.</RRText_Cast_Hold_Person_and_6f47371a5>
   <RRText_Cast_Hold_Person_or_834d55ac2>Cast Hold Person or Mirror Image first.</RRText_Cast_Hold_Person_or_834d55ac2>
-  <RRText_Cast_Mage_Armor_and_9e0b1f722>Cast Mage Armor and Misty Step at their base ranks without spending slots.</RRText_Cast_Mage_Armor_and_9e0b1f722>
+  <RRText_Cast_Mage_Armor_and_9e0b1f722>Choose a rank 1 and a rank 2 Wizard spell. Both are always prepared and cost no slots at their base ranks.</RRText_Cast_Mage_Armor_and_9e0b1f722>
   <RRText_Cast_Misty_Step_free_a15cd12c0>Cast Misty Step free once per positive Charisma modifier point each day, minimum one. Gain 8 temporary HP for 30 seconds after each step.</RRText_Cast_Misty_Step_free_a15cd12c0>
-  <RRText_Cast_Sunburst_once_per_1a648c291>Cast Sunburst once per 24 colony hours using its own Arcanum.</RRText_Cast_Sunburst_once_per_1a648c291>
+  <RRText_Cast_Sunburst_once_per_1a648c291>Choose one rank 8 Warlock spell. Cast it once every 24 colony hours using its own Arcanum.</RRText_Cast_Sunburst_once_per_1a648c291>
   <RRText_Cast_Teleport_0bf6a5278>Cast Teleport</RRText_Cast_Teleport_0bf6a5278>
-  <RRText_Cast_Teleport_once_per_2f55b6fe2>Cast Teleport once per 24 colony hours using its own Arcanum.</RRText_Cast_Teleport_once_per_2f55b6fe2>
+  <RRText_Cast_Teleport_once_per_2f55b6fe2>Choose one rank 7 Warlock spell. Cast it once every 24 colony hours using its own Arcanum.</RRText_Cast_Teleport_once_per_2f55b6fe2>
   <RRText_Cast_Teleport_using_one_a4f4f9184>Cast Teleport using one rank 7 slot?</RRText_Cast_Teleport_using_one_a4f4f9184>
-  <RRText_Cast_True_Resurrection_once_a7467f7d2>Cast True Resurrection once per 24 colony hours using its own Arcanum.</RRText_Cast_True_Resurrection_once_a7467f7d2>
+  <RRText_Cast_True_Resurrection_once_a7467f7d2>Choose one rank 9 Warlock spell. Cast it once every 24 colony hours using its own Arcanum.</RRText_Cast_True_Resurrection_once_a7467f7d2>
   <RRText_Cast_Warlock_spells_with_eef2c986b>Cast Warlock spells with separate Pact slots. Each slot returns after six colony hours once rested.</RRText_Cast_Warlock_spells_with_eef2c986b>
   <RRText_Cast_a_prepared_Summon_0b9bcbfa7>Cast a prepared Summon Fey once every 24 colony hours without spending a slot.</RRText_Cast_a_prepared_Summon_0b9bcbfa7>
   <RRText_Cast_at_rank_2db311de3>Cast at rank</RRText_Cast_at_rank_2db311de3>
@@ -2094,7 +2094,7 @@
   <RRText_Long_term_Hold_slot_9303c3d5c>Long-term · Hold slot</RRText_Long_term_Hold_slot_9303c3d5c>
   <RRText_Long_term_hold_one_6e3af24d2>Long-term · hold one slot until lost or dismissed</RRText_Long_term_hold_one_6e3af24d2>
   <RRText_Longstrider_aad55dc2d>Longstrider</RRText_Longstrider_aad55dc2d>
-  <RRText_Loose_a_spark_of_5f4fb7386>Loose a spark of force at a visible foe within 16 cells. Deal 10 damage every 6 seconds.</RRText_Loose_a_spark_of_5f4fb7386>
+  <RRText_Loose_a_spark_of_5f4fb7386>Choose a Cleric, Druid or Wizard list, two cantrips and a rank 1 spell. Choose INT, WIS or CHA. Cast the spell once for free every 24 hours or use slots. Repeat with a different list.</RRText_Loose_a_spark_of_5f4fb7386>
   <RRText_Lore_730949e23>Lore</RRText_Lore_730949e23>
   <RRText_Lore_proficiency_3cd0ac3be>Lore proficiency</RRText_Lore_proficiency_3cd0ac3be>
   <RRText_Lowest_mood_0_1_f2f730642>Lowest mood · {0} · {1}</RRText_Lowest_mood_0_1_f2f730642>
@@ -4333,4 +4333,26 @@
   <RRText_50_speed_6s_a10ae6321>−50% speed · 6s</RRText_50_speed_6s_a10ae6321>
   <RR_ShapeBreath>Strike visible foes within {0} cells. Storm breath follows a line. Other elements spread in a cone. All forms share a 6-second recharge.</RR_ShapeBreath>
   <RR_Execution>Execution in 0.9 s</RR_Execution>
+  <RRText_GrantChoice0>Spell Mastery I</RRText_GrantChoice0>
+  <RRText_GrantChoice1>Spell Mastery II</RRText_GrantChoice1>
+  <RRText_GrantChoice2>Signature Spells I</RRText_GrantChoice2>
+  <RRText_GrantChoice3>Signature Spells II</RRText_GrantChoice3>
+  <RRText_GrantChoice4>No matching spells</RRText_GrantChoice4>
+  <RRText_GrantChoice5>Choose two cantrips and one rank 1 spell from this list.</RRText_GrantChoice5>
+  <RRText_GrantChoice6>Use this ability for your Magic Initiate spells.</RRText_GrantChoice6>
+  <RRText_GrantChoice7>Initiate I · List</RRText_GrantChoice7>
+  <RRText_GrantChoice8>Initiate I · Ability</RRText_GrantChoice8>
+  <RRText_GrantChoice9>Initiate I · Cantrip A</RRText_GrantChoice9>
+  <RRText_GrantChoice10>Initiate I · Cantrip B</RRText_GrantChoice10>
+  <RRText_GrantChoice11>Initiate I · Rank 1</RRText_GrantChoice11>
+  <RRText_GrantChoice12>Initiate II · List</RRText_GrantChoice12>
+  <RRText_GrantChoice13>Initiate II · Ability</RRText_GrantChoice13>
+  <RRText_GrantChoice14>Initiate II · Cantrip A</RRText_GrantChoice14>
+  <RRText_GrantChoice15>Initiate II · Cantrip B</RRText_GrantChoice15>
+  <RRText_GrantChoice16>Initiate II · Rank 1</RRText_GrantChoice16>
+  <RRText_GrantChoice17>Initiate III · List</RRText_GrantChoice17>
+  <RRText_GrantChoice18>Initiate III · Ability</RRText_GrantChoice18>
+  <RRText_GrantChoice19>Initiate III · Cantrip A</RRText_GrantChoice19>
+  <RRText_GrantChoice20>Initiate III · Cantrip B</RRText_GrantChoice20>
+  <RRText_GrantChoice21>Initiate III · Rank 1</RRText_GrantChoice21>
 </LanguageData>

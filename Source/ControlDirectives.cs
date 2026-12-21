@@ -147,7 +147,7 @@ public sealed partial class OriginComp
         p.equipment.TryDropEquipment(p.equipment.Primary,out _,p.Position,false);
     void AimDirective(string id,int rank){
         if(CastingSpell)return;
-        Find.Targeter.BeginTargeting(new TargetingParameters{
+        TargetSpell(id,new TargetingParameters{
             canTargetSelf=id=="modifyMemory",canTargetPawns=true,canTargetBuildings=false,
             validator=t=>t.Thing is Pawn p && (id=="modifyMemory"?CanRewrite(p):ControlTarget(id,p))
         },t=>{

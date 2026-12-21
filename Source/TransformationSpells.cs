@@ -62,7 +62,7 @@ public sealed partial class OriginComp
                     Messages.Message(DisplayText.Get("You cannot assume that form now."),Caster,MessageTypeDefOf.RejectInput,false);
                 return;
             }
-            Find.Targeter.BeginTargeting(new TargetingParameters{
+            TargetSpell(id,new TargetingParameters{
                 canTargetSelf=true,canTargetPawns=true,canTargetBuildings=false,
                 validator=t=>t.Thing is Pawn p && ManualTarget(id,p) && ValidForm(id,p,form)
             },t=>OrderCast(id,rank,t.Thing,form:form));
@@ -73,7 +73,7 @@ public sealed partial class OriginComp
     }
 
     void AimOffensiveWord(string id,int rank){
-        Find.Targeter.BeginTargeting(new TargetingParameters{
+        TargetSpell(id,new TargetingParameters{
             canTargetPawns=true,canTargetBuildings=false,validator=t=>ManualTarget(id,t.Thing)
         },t=>OrderCast(id,rank,t.Thing),t=>{
             if(t.Thing is not Pawn p || !ManualTarget(id,p))return;

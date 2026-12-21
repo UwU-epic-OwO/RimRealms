@@ -41,7 +41,7 @@ public sealed partial class OriginComp
         return building is Building_Door door && !door.Open && door.PawnCanOpen(Caster) ||
             building.def.defName=="PowerSwitch" && building.TryGetComp<CompFlickable>()?.WantsFlick()==true;
     }
-    void AimHand()=>Find.Targeter.BeginTargeting(new TargetingParameters{
+    void AimHand()=>TargetSpell("hand",new TargetingParameters{
         canTargetPawns=false,canTargetBuildings=Trickster(3),canTargetItems=true,
         validator=t=>HandControl(t.Thing) || HandCount(t.Thing)>0 && HandLanding(t.Thing).IsValid
     },t=>BeginHand(t.Thing));

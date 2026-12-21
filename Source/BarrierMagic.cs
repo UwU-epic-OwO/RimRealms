@@ -33,7 +33,7 @@ public sealed partial class OriginComp
                     validator=t=>Caster.Map==t.Map && BladeSite(t.Cell)},t=>{
                     if(!BladeSite(t.Cell) || bladeMove>PowerTick)return;
                     bladeMap=Caster.Map.uniqueID;bladeAnchor=t.Cell;bladeMove=PowerTick+120;
-                },t=>{if(t.IsValid && BladeSite(t.Cell))GenDraw.DrawRadiusRing(t.Cell,3,Color.red,c=>FieldReaches(t.Cell,c,Caster.Map));})};
+                },highlightAction:null,targetValidator:null,onUpdateAction:t=>{if(t.IsValid && BladeSite(t.Cell))GenDraw.DrawRadiusRing(t.Cell,3,Color.red,c=>FieldReaches(t.Cell,c,Caster.Map));})};
         if(bladeMove>PowerTick)move.Disable(Remaining(bladeMove));
         yield return move;
         if(BladesPlaced)yield return new Command_Action{defaultLabel=DisplayText.Get("Recall blades"),defaultDesc=DisplayText.Get("The barrier follows you and spares allies."),

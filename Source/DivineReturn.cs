@@ -74,7 +74,7 @@ public sealed partial class OriginComp
     }
     void AimReturn(string id,int rank)
     {
-        Find.Targeter.BeginTargeting(new TargetingParameters{
+        TargetSpell(id,new TargetingParameters{
             canTargetPawns=false,canTargetBuildings=false,canTargetItems=true,
             canTargetCorpses=true,onlyTargetCorpses=true,
             validator=t=>ManualTarget(id,t.Thing)

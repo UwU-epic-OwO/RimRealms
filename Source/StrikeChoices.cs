@@ -63,12 +63,12 @@ public sealed partial class OriginComp
         if(id=="conjureMinor"){BeginGround(id,rank,Caster.Position);return true;}
         if(id is not ("elementalism" or "disintegrate"))return false;
         void Ground(string mode){
-            Find.Targeter.BeginTargeting(new TargetingParameters{
+            TargetSpell(id,new TargetingParameters{
                 canTargetLocations=true,canTargetPawns=false,canTargetBuildings=false,
                 validator=t=>t.Map==Caster.Map && SpecialSite(id,mode,t.Cell)
             },t=>BeginSpecialStrike(id,rank,mode,t.Cell));
         }
-        void Creature()=>Find.Targeter.BeginTargeting(new TargetingParameters{
+        void Creature()=>TargetSpell(id,new TargetingParameters{
             canTargetPawns=true,canTargetBuildings=false,validator=t=>ManualTarget(id,t.Thing)
         },t=>OrderCast(id,rank,t.Thing));
         var choices=new List<FloatMenuOption>();

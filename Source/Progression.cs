@@ -77,7 +77,7 @@ namespace RimDND
             if(!CanTake(path))return Array.Empty<string>();
             int n=Rank(path)+1;
             if(n==19)return ClassCatalog.Boons.ToArray();
-            return ASI(path,n)?ClassCatalog.Feats.Where(x=>!HasFeat(x) && (x!="Resilient" || GrantOptions("Score Resilient").Length>0) && (x!="Skilled" || Skills.Except(KnownSkills).Count()>=3) && (x!="Skill Expert" || Skills.Except(KnownSkills).Any())).ToArray():Array.Empty<string>();
+            return ASI(path,n)?ClassCatalog.Feats.Where(x=>CanTakeFeat(x) && (x!="Resilient" || GrantOptions("Score Resilient").Length>0) && (x!="Skilled" || Skills.Except(KnownSkills).Count()>=3) && (x!="Skill Expert" || Skills.Except(KnownSkills).Any())).ToArray():Array.Empty<string>();
         }
         public bool Take(PathClass path,string training,string style,string subclass="",string choice=null,string feat="")
         {

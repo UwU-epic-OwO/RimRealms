@@ -117,7 +117,7 @@ public sealed partial class OriginComp
                 defaultDesc=DisplayText.Get(id=="spiderClimb"?"Cross one unroofed wall straight ahead. Choose the ground beyond it.":"Leap over open terrain up to "+range+" cells. Roofs and solid walls block the flight."),
                 action=()=>Find.Targeter.BeginTargeting(new TargetingParameters{canTargetLocations=true,canTargetPawns=false,
                     canTargetBuildings=false,validator=t=>t.Map==Caster.Map && LeapSite(id,range,t.Cell)},
-                    t=>Leap(id,range,t.Cell),t=>GenDraw.DrawRadiusRing(Caster.Position,range))};
+                    t=>Leap(id,range,t.Cell),highlightAction:null,targetValidator:null,onUpdateAction:t=>{if(Caster.Spawned && Find.CurrentMap==Caster.Map)GenDraw.DrawRadiusRing(Caster.Position,range);})};
             if(!CanManeuver || leapReady>PowerTick)command.Disable(leapReady>PowerTick?Remaining(leapReady):"Cannot move now");
             yield return command;
         }
@@ -129,7 +129,7 @@ public sealed partial class OriginComp
                     if(!CanExhale(t.Pawn))return;
                     breathReady=PowerTick+360;
                     StrikePulse("dragonBreath",t.Pawn,breathRank,breathDC,0);
-                },t=>{if(t.Pawn!=null)PreviewStrike("dragonBreath",t.Pawn);})};
+                },highlightAction:null,targetValidator:null,onUpdateAction:t=>{if(t.Pawn!=null)PreviewStrike("dragonBreath",t.Pawn);})};
         if(!CanManeuver || breathReady>PowerTick)breath.Disable(breathReady>PowerTick?Remaining(breathReady):"Cannot breathe now");
         yield return breath;
     }

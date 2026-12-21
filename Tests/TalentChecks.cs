@@ -44,6 +44,50 @@ public sealed partial class OriginComp
             PayCast("haste",3);
             PayCast("haste",3);
             check(spells.Used(3)==1 && GiftCast("animate",3,false)!=null,"Independent signature uses");
+            void Pick(string key,string id){
+                check(build.SetGrant(key,id),key+" chooses "+id+" among "+string.Join(",",build.GrantOptions(key)));
+            }
+            void RoundTrip(){
+                string data=build.Pack();
+                build=Progression.Unpack(data);
+                check(build.Pack()==data && !build.HasPending,"Spell choices survive round trip");
+            }
+            Setup(C.Wizard,"Abjuration",20);
+            Pick("Origin","Magic Initiate");
+            Pick("Initiate I · List","Cleric");
+            Pick("Initiate I · Ability","WIS");
+            Pick("Initiate I · Cantrip A","sacred");
+            check(!build.SetGrant("Initiate I · Cantrip B","sacred"),"No duplicate cantrip");
+            Pick("Initiate I · Cantrip B","spare");
+            Pick("Initiate I · Rank 1","cure");
+            Pick(Progression.Master1,"falseLife");
+            Pick(Progression.Master2,"ray");
+            Pick(Progression.Sig1,"fireball");
+            check(!build.SetGrant(Progression.Sig2,"fireball"),"Signature picks must differ");
+            Pick(Progression.Sig2,"haste");
+            RoundTrip();
+            check(AvailablePage(SpellLists.Index("cure")) && Prepared("cure") && GiftCast("cure",1,false)!=null,"Initiate grants a Cleric spell");
+            PayCast("cure",1);
+            check(GiftCast("cure",1,false)==null && spells.Used(1)==0,"Initiate pays once");
+            check(GiftCast("ray",2,false)!=null && GiftCast("ray",3,false)==null && GiftCast("armor",1,false)==null,"Mastery applies only to chosen base rank");
+            PayCast("fireball",3);
+            check(GiftCast("fireball",3,false)==null && GiftCast("haste",3,false)!=null,"Selected signatures recover separately");
+            Setup(C.Warlock,"Fiend",17);
+            Pick("Origin","Alert");
+            build.FillSpellChoices();
+            Pick(Progression.Arcana[0],"fiend");
+            RoundTrip();
+            check(PactEligible("fiend",6) && !PactEligible("gate",6),"Arcanum only funds the chosen spell");
+            Setup(C.Barbarian,"Berserker",4);
+            Pick("Origin","Magic Initiate");
+            check(build.RetrainFeat(4,"Magic Initiate"),"Repeat Magic Initiate");
+            build.FillSpellChoices();
+            check(!build.SetGrant("Initiate II · List",build.Grant("Initiate I · List")),"No duplicate list");
+            RoundTrip();
+            string first=build.Grant("Initiate I · Rank 1");
+            check(HasBook && Prepared(first) && CastSlots(first,1)>0,"Initiate works on a noncaster");
+            Pick("Initiate I · List","Wizard");
+            check(build.Grant("Initiate I · Rank 1")=="" && build.HasPending,"Changing lists clears dependent choices");
             Setup(C.Cleric,"War",10);
             Use("intervention");
             check(invoke && GiftCast("cure",1,false)!=null && Charges("intervention",1)==1,"Divine Intervention preview");

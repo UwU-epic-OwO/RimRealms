@@ -104,7 +104,7 @@ public sealed partial class OriginComp
             for(int i=0;i<Pages.Length;i++){
                 if(mask[i]==0)continue;
                 var p=Pages[i];
-                bool free=LineageSpell(p.id) || p.rank==0;
+                bool free=LineageSpell(p.id) || p.rank==0 || GrantedPage(i);
                 if(!free)foreach(C path in next.Paths){
                     if((mask[i]&(1<<(int)path))!=0 &&
                         SpellLists.Always(path,build.Subclass(path),build.Rank(path),p.id)){free=true;break;}
@@ -123,7 +123,7 @@ public sealed partial class OriginComp
             return preparation=next;
         }
     }
-    internal bool AlwaysReady(int i)=>LineageSpell(Pages[i].id) || Preparation.Free.Contains(i);
+    internal bool AlwaysReady(int i)=>Initiated(Pages[i].id) || LineageSpell(Pages[i].id) || Preparation.Free.Contains(i);
     internal bool CanPrepare(int i)=>AvailablePage(i) && (AlwaysReady(i) || Prepared(Pages[i].id) || Preparation.Fit(i));
     internal bool SwapPrepared(int add,int remove){
         if(!CanAdvance || PreparationLock!=null || !AvailablePage(add) || !AvailablePage(remove) ||

@@ -94,6 +94,7 @@ public sealed partial class OriginComp
                 if(!draft.SetGrant("Score "+boon,Progression.Abilities[score]))return null;
             }
         }
+        draft.FillSpellChoices();
         if(draft.HasPending || draft.UnclaimedBoon!=0)return null;
         if(draft.Points>0 && scores!=null){
             // Allocate before level 20's automatic Barbarian or Monk increase.

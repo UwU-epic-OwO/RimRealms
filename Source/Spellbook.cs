@@ -95,12 +95,12 @@ public sealed partial class OriginComp
         ("iceStorm","Ice Storm",4,174,"Evocation","A sudden hailstorm pelts the area with shards of ice. Each creature there takes 32 cold damage and staggers for 3 seconds.")
     }.Concat(ControlPages).Concat(BoonPages).Concat(StrikePages).Concat(SoulPages).Concat(AnimalPages).Concat(CallPages).Concat(CraftPages).Concat(DivinationPages).Concat(WayPages).Concat(StructurePages).Concat(ZonePages).Concat(UtilityPages).ToArray();
     internal int DivineRank=>Math.Min(9,((build?.Rank(PathClass.Cleric)??0)+1)/2);
-    internal bool HasBook=>LineageBook || Active && build!=null && Array.Exists(SpellSources,mask=>mask!=0);
+    internal bool HasBook=>LineageBook || Active && build!=null && (build.Grant("Initiate I · List")!="" || Array.Exists(SpellSources,mask=>mask!=0));
     internal static bool GraveSpell(string id)=>id is "animate" or "chill" or "falseLife" or "enfeeble" or "drain" or "blight";
-    internal bool InBook(int i)=>LineageSource(Pages[i].id,out _)!=null || build!=null && (Pages[i].id!="pwk" || Caster.Faction==Faction.OfPlayer) && build.Classes.Any(c=>SpellLists.Required(c,build.Subclass(c),i)>0);
+    internal bool InBook(int i)=>Initiated(Pages[i].id) || LineageSource(Pages[i].id,out _)!=null || build!=null && (Pages[i].id!="pwk" || Caster.Faction==Faction.OfPlayer) && build.Classes.Any(c=>(c!=PathClass.Warlock || build.ArcanumAllows(Pages[i].rank,Pages[i].id)) && SpellLists.Required(c,build.Subclass(c),i)>0);
     internal int NewPages { get{if(toLearn==null)return 0; _=Preparation;return toLearn.Count;} }
     internal string BookLabel=>NewPages==0?"Spellbook":$"Spellbook +{NewPages}";
-    internal bool AvailablePage(int i)=>(uint)i<Pages.Length && (LineageSpell(Pages[i].id) || Active && SpellSources[i]!=0) &&
+    internal bool AvailablePage(int i)=>(uint)i<Pages.Length && (Initiated(Pages[i].id) || LineageSpell(Pages[i].id) || Active && SpellSources[i]!=0) &&
         (Pages[i].id!="pwk" || Caster.Faction==Faction.OfPlayer);
     internal bool Learned(int i)=>AvailablePage(i) && (AlwaysReady(i) || toLearn?.Contains(Pages[i].id)!=true);
     internal bool Prepared(string id)
@@ -109,7 +109,7 @@ public sealed partial class OriginComp
         int index=SpellLists.Index(id);
         if(index<0)return true; // Dismissal, recovery and other non-spell commands.
         _=Preparation;
-        return LineageSpell(id) || toLearn?.Contains(id)!=true && unprepared?.Contains(id)!=true;
+        return Initiated(id) || LineageSpell(id) || toLearn?.Contains(id)!=true && unprepared?.Contains(id)!=true;
     }
     void ExposeBook(){
         Scribe_Collections.Look(ref toLearn,"rdNewSpells",LookMode.Value);

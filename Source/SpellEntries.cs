@@ -89,6 +89,15 @@ public sealed partial class OriginComp
             yield return ("Ancestry",LineageSource(id,out _)+" · Use the highest of Intelligence, Wisdom and Charisma.");
             if(page.rank>0)yield return ("Free casts",LineageStatus(id,page.rank)+"\n"+ChargeForecast("ancestry."+id));
         }
+        if(Initiated(id))for(int n=build.InitiateIndex(id);n>=0;n=build.InitiateIndex(id,n+1)){
+            string pool=Progression.InitiatePool(n);
+            yield return ("Magic Initiate",build.InitiateList(n)+" · "+build.InitiateStat(n)+
+                (page.rank==1?" · "+Charges(pool,1)+"/1\n"+ChargeForecast(pool):""));
+        }
+        if(build?.WizardGift(id,page.rank) is string gift){
+            if(gift=="mastery")yield return ("Spell Mastery","Mastery · free");
+            else yield return ("Signature Spells",Charges(gift,1)+"/1\n"+ChargeForecast(gift));
+        }
         yield return ("Casting time",time);
         yield return ("Range",SpellRange(id));
         yield return ("Components",MentalCast(id)?"Mental · no voice or gesture":Components(id)+"   ·   "+(!NeedsVoice(id)?"25% Manipulation":NeedsHands(id)?"25% Talking and Manipulation":"25% Talking"));

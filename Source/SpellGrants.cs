@@ -1,0 +1,115 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using C=RimDND.PathClass;
+namespace RimDND;
+
+public sealed partial class Progression
+{
+    // Keep keys and spell IDs stable across translation, catalogue sorting and save upgrades.
+    static readonly string[] lists={"Cleric","Druid","Wizard"};
+    static readonly string[] stats={"INT","WIS","CHA"};
+    internal static readonly string[] Arcana={"Mystic Arcanum VI","Mystic Arcanum VII","Mystic Arcanum VIII","Mystic Arcanum IX"};
+    static readonly string[] prior={"gate","teleport","sun","trueReturn"};
+    internal const string Master1="Spell Mastery I",Master2="Spell Mastery II",Sig1="Signature Spells I",Sig2="Signature Spells II";
+    static readonly string[] paths={"Initiate I","Initiate II","Initiate III"};
+    static readonly string[] firstKeys=paths.Select(p=>p+First).ToArray();
+    static readonly string[] secondKeys=paths.Select(p=>p+Second).ToArray();
+    static readonly string[] spellKeys=paths.Select(p=>p+LevelOne).ToArray();
+    static readonly string[] pools={"initiate1","initiate2","initiate3"};
+    const string ListKey=" · List",StatKey=" · Ability",First=" · Cantrip A",Second=" · Cantrip B",LevelOne=" · Rank 1";
+    partial void SpellKeys(List<string> keys){
+        int n=GrantedFeats.Count(x=>x=="Magic Initiate");
+        foreach(string p in paths.Take(n)){
+            keys.Add(p+ListKey);keys.Add(p+StatKey);
+            keys.Add(p+First);keys.Add(p+Second);keys.Add(p+LevelOne);
+        }
+        if(Rank(C.Wizard)>=18){keys.Add(Master1);keys.Add(Master2);}
+        if(Rank(C.Wizard)>=20){keys.Add(Sig1);keys.Add(Sig2);}
+        for(int i=0;i<4;i++)if(Rank(C.Warlock)>=11+2*i)keys.Add(Arcana[i]);
+    }
+    internal static bool IsSpellChoice(string key)=>key is Master1 or Master2 or Sig1 or Sig2 ||
+        Arcana.Contains(key) || key.EndsWith(First)||key.EndsWith(Second)||key.EndsWith(LevelOne);
+    internal static string SpellLabel(string key,string id)=>IsSpellChoice(key) && SpellLists.Index(id) is int i && i>=0?OriginComp.Pages[i].name:id;
+    partial void ChangingSpellGrant(string key,string value){
+        if(!key.EndsWith(ListKey)||Grant(key)==value)return;
+        string p=key.Substring(0,key.Length-ListKey.Length);
+        grants.Remove(p+First);grants.Remove(p+Second);grants.Remove(p+LevelOne);
+    }
+    // Options are read every UI frame. Cache the stable catalogue by source and rank.
+    static readonly Dictionary<(C,int,bool),string[]> catalog=new();
+    partial void SpellOptions(string key,ref string[] choices){
+        if(key.EndsWith(ListKey)){
+            choices=lists.Except(paths.Select(p=>p+ListKey).Where(k=>k!=key).Select(Grant)).ToArray();
+            return;
+        }
+        if(key.EndsWith(StatKey)){choices=stats;return;}
+        if(!IsSpellChoice(key))return;
+        C path=C.Wizard;
+        int rank=key switch{Master1=>1,Master2=>2,Sig1 or Sig2=>3,_=>0};
+        string other=key==Sig1?Grant(Sig2):key==Sig2?Grant(Sig1):"";
+        int a=Array.IndexOf(Arcana,key);
+        if(a>=0){path=C.Warlock;rank=6+a;}
+        else if(rank==0){
+            string p=paths.First(s=>key.StartsWith(s+" · ",StringComparison.Ordinal));
+            if(!Enum.TryParse(Grant(p+ListKey),out path))return;
+            if(key.EndsWith(LevelOne))rank=1;
+            else other=Grant(p+(key.EndsWith(First)?Second:First));
+        }
+        bool mastery=key is Master1 or Master2;
+        var source=(path,rank,mastery);
+        if(!catalog.TryGetValue(source,out var pages)){
+            pages=OriginComp.Pages.Where((s,i)=>s.rank==rank && SpellLists.Required(path,"",i)>0 &&
+                !OriginComp.Ritual(s.id,rank) && !(mastery && s.id is "shield" or "rebuke" or "counterspell"))
+                .OrderBy(s=>s.name,StringComparer.Ordinal).Select(s=>s.id).ToArray();
+            catalog[source]=pages;
+        }
+        choices=other==""?pages:pages.Where(id=>id!=other).ToArray();
+    }
+    // Preserve pre-choice Wizard loadouts until the player confirms replacements.
+    internal string WizardPick(string key)=>Grant(key) is {Length:>0} id?id:key switch{
+        Master1=>"armor",Master2=>"misty",Sig1=>"haste",Sig2=>"animate",_=>""};
+    internal string WizardGift(string id,int rank){
+        if(Rank(C.Wizard)<18)return null;
+        if(rank==1 && id==WizardPick(Master1)||rank==2 && id==WizardPick(Master2))return "mastery";
+        if(rank!=3 || Rank(C.Wizard)<20)return null;
+        if(id==WizardPick(Sig1))return "signature";
+        if(id==WizardPick(Sig2))return "signature2";
+        return null;
+    }
+    internal bool ArcanumAllows(int rank,string id)=>rank<6 || Grant(Arcana[rank-6]) is not {Length:>0} chosen || chosen==id;
+    internal bool ArcanumReady(int rank,string id)=>rank>=6 && Rank(C.Warlock)>=2*rank-1 &&
+        (Grant(Arcana[rank-6]) is {Length:>0} chosen?chosen:prior[rank-6])==id;
+    internal void FillSpellChoices(){
+        var keys=new List<string>();
+        SpellKeys(keys);
+        foreach(string key in keys){
+            if(Grant(key)!="")continue;
+            int i=Array.IndexOf(Arcana,key);
+            if(!SetGrant(key,i>=0?prior[i]:WizardPick(key))){
+                var options=GrantOptions(key);
+                if(options.Length>0)SetGrant(key,options[0]);
+            }
+        }
+    }
+    internal int InitiateIndex(string id,int start=0){
+        if(!grants.ContainsKey("Initiate I · List") || string.IsNullOrEmpty(id))return -1;
+        for(int i=start;i<paths.Length;i++){
+            if(!grants.ContainsKey(firstKeys[i]))break;
+            if(Grant(firstKeys[i])==id || Grant(secondKeys[i])==id || Grant(spellKeys[i])==id)return i;
+        }
+        return -1;
+    }
+    internal Ability InitiateStat(int i)=>Enum.Parse<Ability>(Grant(paths[i]+StatKey));
+    internal string InitiateList(int i)=>Grant(paths[i]+ListKey);
+    internal static string InitiatePool(int i)=>pools[i];
+}
+
+public sealed partial class OriginComp
+{
+    bool Initiated(string id)=>Active && build!=null && build.InitiateIndex(id)>=0;
+    bool GrantedPage(int i){
+        var p=Pages[i];
+        return Initiated(p.id) || build?.WizardGift(p.id,p.rank)!=null || build?.ArcanumReady(p.rank,p.id)==true;
+    }
+}

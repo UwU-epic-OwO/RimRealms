@@ -42,7 +42,24 @@ public sealed partial class OriginComp
         return (int)Math.Ceiling(ticks/Math.Max(ComponentMinimum,CapacityForSpell(id)));
     }
 
+    // The three-argument overload runs during OnGUI. Map meshes belong in the frame
+    // update, even while paused or when the pointer is over an invalid destination.
+    void TargetSpell(string id,TargetingParameters targets,Action<LocalTargetInfo> cast,
+        Action<LocalTargetInfo> gui=null,Action<LocalTargetInfo> preview=null){
+        Find.Targeter.BeginTargeting(targets,cast,highlightAction:null,targetValidator:null,
+            onGuiAction:gui,onUpdateAction:t=>{
+                if(!Caster.Spawned || Find.CurrentMap!=Caster.Map)return;
+                PreviewCastRange(id);
+                preview?.Invoke(t);
+            });
+    }
+    void PreviewCastRange(string id){
+        if(!Caster.Spawned || Find.CurrentMap!=Caster.Map)return;
+        float radius=ManualRange(id);
+        if(radius>0 && radius<55)GenDraw.DrawRadiusRing(Caster.Position,radius);
+    }
     static float ManualRange(string id)=>id switch{
+        "hand"=>12,
         _ when SoulSpell(id)=>SoulRange(id),
         _ when AnimalSpell(id)=>12,
         _ when StrikeSpell(id)=>StrikeRange(id)==1?1.5f:StrikeRange(id),

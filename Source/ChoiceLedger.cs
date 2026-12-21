@@ -8,7 +8,7 @@ namespace RimDND;
 
 public sealed partial class OriginComp
 {
-    internal bool CanRetrain=>CanAdvance && !Caster.Drafted && !HasForm &&
+    internal bool CanRetrain=>CanAdvance && !CastingSpell && !Caster.Drafted && !HasForm &&
         (lastRageContact<0 || PowerTick-lastRageContact>=3600) &&
         (Caster.LastAttackTargetTick<=0 || PowerTick-Caster.LastAttackTargetTick>=3600);
 
@@ -22,7 +22,7 @@ public sealed partial class OriginComp
     }
 
     internal bool ApplyChoices(Progression draft,string snapshot,bool retrain){
-        if(!CanAdvance || HasForm || (retrain && !CanRetrain) || snapshot!=Build.Pack() ||
+        if(!CanAdvance || CastingSpell || HasForm || (retrain && !CanRetrain) || snapshot!=Build.Pack() ||
             draft.Level!=Build.Level+(retrain?0:1) || draft.HasPending)return false;
         for(int i=0;i<6;i++)
             if(draft.Spent(i)>Build.Spent(i) && ChoiceScore(draft,i)>draft.AllocationCap(i))return false;
@@ -194,8 +194,8 @@ public sealed partial class ClassWindow
                     bool active=line==row;
                     if(active || Mouse.IsOver(area))Wash(area,active?Theme.Selected:Theme.Row);
                     TextAt(9,y+1,area.width-12,25,line.label,active?Gold:Theme.Muted);
-                    TextAt(9,y+25,area.width-12,29,(active?"◆   ":"◇   ")+(line.current==""?"Choose…":line.current),line.current==""?Gold:Light);
-                    TooltipHandler.TipRegion(area,DisplayText.Get(line.label+"\n"+line.current));
+                    TextAt(9,y+25,area.width-12,29,(active?"◆   ":"◇   ")+(line.current==""?"Choose…":DisplayText.Get(Progression.SpellLabel(line.id,line.current))),line.current==""?Gold:Light);
+                    TooltipHandler.TipRegion(area,DisplayText.Get(line.label+"\n"+Progression.SpellLabel(line.id,line.current)));
                     if(Widgets.ButtonInvisible(area)){grantFilter="";selectedKey=line.id;optionScroll=Vector2.zero;error="";}
                     y+=63;
                 }
@@ -209,10 +209,11 @@ public sealed partial class ClassWindow
             TextAt(split+20,37,rw,28,hint,Theme.Muted);
             Rule(split+10,66,rw);
             float listTop=74;
-            if(row.id.StartsWith("Feat ") && row.options.Length>10){
-                row.options=SearchFeats(row.options,new Rect(split+20,listTop,rw-8,30),ref grantFilter,ref optionScroll);
+            bool spell=Progression.IsSpellChoice(row.id);
+            if((spell || row.id.StartsWith("Feat ")) && row.options.Length>10){
+                row.options=SearchFeats(row.options,new Rect(split+20,listTop,rw-8,30),ref grantFilter,ref optionScroll,spell);
                 listTop+=39;
-                if(row.options.Length==0)TextAt(split+20,listTop,rw-12,34,"No matching feats",Theme.Muted);
+                if(row.options.Length==0)TextAt(split+20,listTop,rw-12,34,spell?"No matching spells":"No matching feats",Theme.Muted);
             }
             var entries=new Rect[row.options.Length];
             void List(bool draw){
@@ -221,7 +222,14 @@ public sealed partial class ClassWindow
                     string v=row.options[j],title=v,description;
                     bool enabled=true;
                     int icon=FeatureArt.FeatIcon(v);
-                    if(score){
+                    if(spell){
+                        var page=OriginComp.Pages[SpellLists.Index(v)];
+                        title=page.name;description=page.detail;icon=page.icon;
+                    }else if(row.id.EndsWith(" · List")){
+                        icon=FeatureArt.Book;description="Choose two cantrips and one rank 1 spell from this list.";
+                    }else if(row.id.EndsWith(" · Ability")){
+                        icon=FeatureArt.ASI;description="Use this ability for your Magic Initiate spells.";
+                    }else if(score){
                         int a=Array.IndexOf(Progression.Abilities,v);
                         int before=comp.ChoiceScore(d,a)-(row.current==v?1:0);
                         enabled=before<d.AllocationCap(a);

@@ -57,7 +57,7 @@ public sealed partial class OriginComp
             canTargetSelf=true,canTargetPawns=true,canTargetBuildings=false,
             validator=t=>ManualTarget(id,t.Thing)
         };
-        Find.Targeter.BeginTargeting(targets,t=>{
+        TargetSpell(id,targets,t=>{
             if(t.Thing is Pawn p)OrderCast(id,rank,p,remedy:p==last?selected:-1);
         },t=>{
             if(t.Thing is not Pawn p || !ManualTarget(id,p))return;

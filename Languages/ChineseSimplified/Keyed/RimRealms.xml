@@ -707,18 +707,18 @@
   <RRText_Carry_medicine_in_inventory_66293a6ca>物品栏中携带药品</RRText_Carry_medicine_in_inventory_66293a6ca>
   <RRText_Carry_up_to_ten_a541aad0f>承载6格内至多十名同伴越过浅水。他们在可通行的水域格上移动速度提升至三倍。深水仍会阻挡移动。</RRText_Carry_up_to_ten_a541aad0f>
   <RRText_Carve_one_stone_wall_31a55d7fe>凿开一面石墙 · 屋顶可能坍塌</RRText_Carve_one_stone_wall_31a55d7fe>
-  <RRText_Cast_Arcane_Gate_once_e9e2e5dd7>使用其自身的秘法，每24个游戏小时可施放一次奥术门。</RRText_Cast_Arcane_Gate_once_e9e2e5dd7>
+  <RRText_Cast_Arcane_Gate_once_e9e2e5dd7>选择一道六环邪术师法术。使用独立的秘法奥术，每24小时可施放一次。</RRText_Cast_Arcane_Gate_once_e9e2e5dd7>
   <RRText_Cast_Fire_Bolt_manually_f077f2b74>可在武器恢复期间手动施放火焰箭。将火焰箭融入恢复过程时，其所需时间减半。</RRText_Cast_Fire_Bolt_manually_f077f2b74>
-  <RRText_Cast_Haste_and_Animate_8579e4fdb>无需法术位即可各施放一次加速术和操纵死尸。每次免费施放6小时后恢复。</RRText_Cast_Haste_and_Animate_8579e4fdb>
+  <RRText_Cast_Haste_and_Animate_8579e4fdb>选择两道三环法师法术。它们始终准备就绪，各自每6小时可免费施放一次。</RRText_Cast_Haste_and_Animate_8579e4fdb>
   <RRText_Cast_Hold_Person_and_6f47371a5>可凭意念施放人类定身术和镜影术。寒冰触、吸血鬼之触和枯萎术造成心灵伤害。</RRText_Cast_Hold_Person_and_6f47371a5>
   <RRText_Cast_Hold_Person_or_834d55ac2>先施放人类定身术或镜影术。</RRText_Cast_Hold_Person_or_834d55ac2>
-  <RRText_Cast_Mage_Armor_and_9e0b1f722>不消耗法术位，以基础环施放法师护甲和迷踪步。</RRText_Cast_Mage_Armor_and_9e0b1f722>
+  <RRText_Cast_Mage_Armor_and_9e0b1f722>选择一道一环和一道二环法师法术。它们始终准备就绪，按原环阶施放时不消耗法术位。</RRText_Cast_Mage_Armor_and_9e0b1f722>
   <RRText_Cast_Misty_Step_free_a15cd12c0>每天可免费施放迷踪步，次数等于你的正魅力调整值（至少1次）。每次施放后获得8点临时生命值，持续30秒。</RRText_Cast_Misty_Step_free_a15cd12c0>
-  <RRText_Cast_Sunburst_once_per_1a648c291>使用其自身的秘法，每24个游戏小时可施放一次阳炎爆。</RRText_Cast_Sunburst_once_per_1a648c291>
+  <RRText_Cast_Sunburst_once_per_1a648c291>选择一道八环邪术师法术。使用独立的秘法奥术，每24小时可施放一次。</RRText_Cast_Sunburst_once_per_1a648c291>
   <RRText_Cast_Teleport_0bf6a5278>施放传送术</RRText_Cast_Teleport_0bf6a5278>
-  <RRText_Cast_Teleport_once_per_2f55b6fe2>使用其自身的秘法，每24个游戏小时可施放一次传送术。</RRText_Cast_Teleport_once_per_2f55b6fe2>
+  <RRText_Cast_Teleport_once_per_2f55b6fe2>选择一道七环邪术师法术。使用独立的秘法奥术，每24小时可施放一次。</RRText_Cast_Teleport_once_per_2f55b6fe2>
   <RRText_Cast_Teleport_using_one_a4f4f9184>使用一个 7 环法术位施放传送术？</RRText_Cast_Teleport_using_one_a4f4f9184>
-  <RRText_Cast_True_Resurrection_once_a7467f7d2>使用其自身的秘法，每24个游戏小时可施放一次完全复活术。</RRText_Cast_True_Resurrection_once_a7467f7d2>
+  <RRText_Cast_True_Resurrection_once_a7467f7d2>选择一道九环邪术师法术。使用独立的秘法奥术，每24小时可施放一次。</RRText_Cast_True_Resurrection_once_a7467f7d2>
   <RRText_Cast_Warlock_spells_with_eef2c986b>使用独立的契约法术位施放邪术师法术。休息后，每个法术位在六个游戏小时后恢复。</RRText_Cast_Warlock_spells_with_eef2c986b>
   <RRText_Cast_a_prepared_Summon_0b9bcbfa7>每24个游戏小时可无需消耗法术位施放一次已准备的召唤精类。</RRText_Cast_a_prepared_Summon_0b9bcbfa7>
   <RRText_Cast_at_rank_2db311de3>按环阶施法</RRText_Cast_at_rank_2db311de3>
@@ -2094,7 +2094,7 @@
   <RRText_Long_term_Hold_slot_9303c3d5c>长期 · 保留法术位</RRText_Long_term_Hold_slot_9303c3d5c>
   <RRText_Long_term_hold_one_6e3af24d2>长期 · 保留一个法术位直至失去或遣散</RRText_Long_term_hold_one_6e3af24d2>
   <RRText_Longstrider_aad55dc2d>大步奔行</RRText_Longstrider_aad55dc2d>
-  <RRText_Loose_a_spark_of_5f4fb7386>向16格内的一名可见敌人发射一枚力场火花。每6秒造成10点伤害。</RRText_Loose_a_spark_of_5f4fb7386>
+  <RRText_Loose_a_spark_of_5f4fb7386>选择牧师、德鲁伊或法师的两个戏法和一道一环法术。施法属性可选智力、感知或魅力。一环法术每24小时可免费施放一次，也可消耗法术位。可重复选择此专长，但须使用不同的职业法术表。</RRText_Loose_a_spark_of_5f4fb7386>
   <RRText_Lore_730949e23>逸闻学院</RRText_Lore_730949e23>
   <RRText_Lore_proficiency_3cd0ac3be>逸闻熟练项</RRText_Lore_proficiency_3cd0ac3be>
   <RRText_Lowest_mood_0_1_f2f730642>最低心情 · {0} · {1}</RRText_Lowest_mood_0_1_f2f730642>
@@ -4333,4 +4333,26 @@
   <RRText_50_speed_6s_a10ae6321>减速50% · 6秒</RRText_50_speed_6s_a10ae6321>
   <RR_ShapeBreath>攻击 {0} 格内可见的敌人。风暴吐息沿直线释放，其他吐息呈锥形。所有形态共用 6 秒冷却时间。</RR_ShapeBreath>
   <RR_Execution>0.9 秒后处决</RR_Execution>
+  <RRText_GrantChoice0>法术掌握 I</RRText_GrantChoice0>
+  <RRText_GrantChoice1>法术掌握 II</RRText_GrantChoice1>
+  <RRText_GrantChoice2>招牌法术 I</RRText_GrantChoice2>
+  <RRText_GrantChoice3>招牌法术 II</RRText_GrantChoice3>
+  <RRText_GrantChoice4>没有匹配的法术</RRText_GrantChoice4>
+  <RRText_GrantChoice5>从此法术表选择两个戏法和一道一环法术。</RRText_GrantChoice5>
+  <RRText_GrantChoice6>以此属性施放魔法入门的法术。</RRText_GrantChoice6>
+  <RRText_GrantChoice7>魔法入门 I · 法术表</RRText_GrantChoice7>
+  <RRText_GrantChoice8>魔法入门 I · 施法属性</RRText_GrantChoice8>
+  <RRText_GrantChoice9>魔法入门 I · 戏法 A</RRText_GrantChoice9>
+  <RRText_GrantChoice10>魔法入门 I · 戏法 B</RRText_GrantChoice10>
+  <RRText_GrantChoice11>魔法入门 I · 一环法术</RRText_GrantChoice11>
+  <RRText_GrantChoice12>魔法入门 II · 法术表</RRText_GrantChoice12>
+  <RRText_GrantChoice13>魔法入门 II · 施法属性</RRText_GrantChoice13>
+  <RRText_GrantChoice14>魔法入门 II · 戏法 A</RRText_GrantChoice14>
+  <RRText_GrantChoice15>魔法入门 II · 戏法 B</RRText_GrantChoice15>
+  <RRText_GrantChoice16>魔法入门 II · 一环法术</RRText_GrantChoice16>
+  <RRText_GrantChoice17>魔法入门 III · 法术表</RRText_GrantChoice17>
+  <RRText_GrantChoice18>魔法入门 III · 施法属性</RRText_GrantChoice18>
+  <RRText_GrantChoice19>魔法入门 III · 戏法 A</RRText_GrantChoice19>
+  <RRText_GrantChoice20>魔法入门 III · 戏法 B</RRText_GrantChoice20>
+  <RRText_GrantChoice21>魔法入门 III · 一环法术</RRText_GrantChoice21>
 </LanguageData>

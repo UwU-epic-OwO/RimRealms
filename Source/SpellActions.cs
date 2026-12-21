@@ -36,7 +36,7 @@ public sealed partial class OriginComp
         if(echoLevel>0)return ray?echoRay:echoBolt;
         if (ray) return RayDamage + EvocationBonus;
         int score = Read()?.Scores[UseCharisma ? 5 : 3] ?? 10;
-        if(LineageSpell("bolt"))score=10+2*SpellCastingMod("bolt");
+        if(LineageSpell("bolt") || Initiated("bolt"))score=10+2*SpellCastingMod("bolt");
         int dice = Build.Level switch { >=17=>4, >=11=>3, >=5=>2, _=>1 };
         return Math.Max(1,16 + (int)Math.Floor((score-10)/2d) + 8*(dice-1)) + EvocationBonus;
     }
@@ -122,7 +122,7 @@ public sealed partial class OriginComp
     {
         if (ShieldProblem() != null) return false;
         PayCast("shield",1);
-        spells.shield = ShieldCapacity;
+        Ledger.shield = ShieldCapacity;
         spells.shieldUntil = reactionUntil = PowerTick+360;
         spells.shieldReady = PowerTick+720;
         Cue(BattleCue.Raise);
@@ -185,7 +185,7 @@ public sealed partial class OriginComp
         var targets = new TargetingParameters {
             canTargetPawns=true, canTargetBuildings=false, validator=t=>ManualTarget(id,t.Thing)
         };
-        Find.Targeter.BeginTargeting(targets,t=>OrderCast(id,rank,t.Thing));
+        TargetSpell(id,targets,t=>OrderCast(id,rank,t.Thing));
     }
     internal bool TryCast(bool ray,Pawn target) => BeginSpell(ray?"ray":"bolt",ray?2:0,target);
     internal bool TryArmor() => BeginSpell("armor",1);

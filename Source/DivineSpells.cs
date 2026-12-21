@@ -113,9 +113,9 @@ public sealed partial class OriginComp
         if(GroundSpell(id)){AimGround(id,rank);return;}
         if(ReturnSpell(id)){AimReturn(id,rank);return;}
         if(id is "restore" or "greater"){AimRemedy(id,rank);return;}
-        Find.Targeter.BeginTargeting(new TargetingParameters{
+        TargetSpell(id,new TargetingParameters{
             canTargetSelf=true,canTargetPawns=true,canTargetBuildings=false,validator=t=>ManualTarget(id,t.Thing)
-        },t=>OrderCast(id,rank,t.Thing),t=>{if(StrikeSpell(id))PreviewStrike(id,t.Thing as Pawn);});
+        },t=>OrderCast(id,rank,t.Thing),preview:t=>{if(StrikeSpell(id))PreviewStrike(id,t.Thing as Pawn);});
     }
     IEnumerable<CombatAction> DivineActions()
     {

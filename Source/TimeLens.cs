@@ -56,10 +56,13 @@ internal static class TimeLens
         var camera=Find.CameraDriver;
         var center=Find.Camera.transform.position;
         center.y=AltitudeLayer.MoteOverhead.AltitudeFor();
-        float h=camera.RootSize*2.04f,w=h*UI.screenWidth/UI.screenHeight;
+        // RootSize is a zoom target. Use the actual view, including the camera's zoom interpolation.
+        var view=camera.CurrentViewRect;
+        float h=Mathf.Max(view.Height,Find.Camera.orthographicSize*2f)*1.06f;
+        float w=Mathf.Max(view.Width*1.06f,h*UI.screenWidth/UI.screenHeight);
         int age=StillTime.Duration-left;
         float motion=Mathf.Clamp01(Prefs.ScreenShakeIntensity);
-        if(motion>0 && !Find.TickManager.Paused && (age<49 || left<16)){
+        if(motion>0 && !Find.Targeter.IsTargeting && !Find.TickManager.Paused && (age<49 || left<16)){
             float t=age<49?age/49f:left/16f;
             float curl=Mathf.Sin(Mathf.PI*t)*(age<49?.97f:.52f)*motion;
             lens.SetFloat("_distortionIntensity",curl);

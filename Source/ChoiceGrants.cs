@@ -50,6 +50,11 @@ public sealed partial class Progression
         return indices.Select(c=>Abilities[c-'0']).ToArray();
     }
     internal IEnumerable<string> GrantedFeats=>feats.Append(Origin).Where(s=>s!="");
+    // The game assembly supplies the spell catalogue. The standalone progression tools omit it.
+    partial void SpellKeys(List<string> keys);
+    partial void SpellOptions(string key,ref string[] choices);
+    partial void ChangingSpellGrant(string key,string value);
+    bool CanTakeFeat(string name)=>name=="Magic Initiate"?GrantedFeats.Count(f=>f==name)<3:!HasFeat(name);
     public IEnumerable<string> GrantKeys(){
         if(Level==0)yield break;
         yield return "Origin";
@@ -60,20 +65,26 @@ public sealed partial class Progression
             if(f=="Skill Expert"){yield return "Skill Expert";yield return "Expertise";}
             if(f=="Fighting Initiate")yield return "Initiate";
         }
+        var spells=new List<string>();
+        SpellKeys(spells);
+        foreach(var key in spells)yield return key;
     }
     public string[] GrantOptions(string key){
         string current=Grant(key);
-        if(key=="Origin")return ClassCatalog.Origins.Where(x=>!feats.Contains(x) &&
+        if(key=="Origin")return ClassCatalog.Origins.Where(x=>(x=="Magic Initiate"?feats.Count(f=>f==x)<3:!feats.Contains(x)) &&
             (x!="Skilled" || x==current || Skills.Except(LearnedSkills).Count()>=3)).ToArray();
         if(key=="Initiate")return Styles.Where(x=>x==current || !HasStyle(x)).ToArray();
         if(key=="Expertise")return LearnedSkills.Except(picks).ToArray();
         if(ExtraTraining.Contains(key))return Skills.Where(x=>x==current||!LearnedSkills.Contains(x)).ToArray();
         if(key.StartsWith("Score "))return Related(key.Substring(6)).Where(s=>key!="Score Resilient" ||
             s==current || !BaseSave(Array.IndexOf(Abilities,s))).ToArray();
-        return Array.Empty<string>();
+        string[] options=Array.Empty<string>();
+        SpellOptions(key,ref options);
+        return options;
     }
     public bool SetGrant(string key,string value){
         if(!GrantKeys().Contains(key)||!GrantOptions(key).Contains(value))return false;
+        ChangingSpellGrant(key,value);
         grants[key]=value;
         foreach(var old in grants.Keys.Except(GrantKeys()).ToArray())grants.Remove(old);
         if(!LearnedSkills.Contains(Grant("Expertise")))grants.Remove("Expertise");
@@ -88,7 +99,7 @@ public sealed partial class Progression
     internal string[] RetrainFeats(int level){
         if(level==0)return GrantOptions("Origin");
         var pool=FeatAt(level).StartsWith("Boon of ")?ClassCatalog.Boons:ClassCatalog.Feats;
-        return pool.Where(f=>(f==FeatAt(level)||!HasFeat(f)) &&
+        return pool.Where(f=>(f==FeatAt(level)||CanTakeFeat(f)) &&
             (f!="Resilient"||f==FeatAt(level)||GrantOptions("Score Resilient").Length>0) &&
             (f!="Skilled"||f==FeatAt(level)||Skills.Except(LearnedSkills).Count()>=3) &&
             (f!="Skill Expert"||f==FeatAt(level)||Skills.Except(LearnedSkills).Any())).ToArray();

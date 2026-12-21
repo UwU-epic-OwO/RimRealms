@@ -146,7 +146,7 @@ public sealed partial class OriginComp
         Find.Targeter.BeginTargeting(new TargetingParameters{
             canTargetLocations=true,canTargetBuildings=false,canTargetPawns=false,
             validator=t=>t.Map==Caster.Map && GroundTarget(id,t.Cell) && (party==null || PartyLandings(party,t.Cell)!=null) && (passenger==null || PassengerLanding(t.Cell).IsValid)
-        },t=>BeginGround(id,rank,t.Cell,passenger,party),t=>{
+        },t=>BeginGround(id,rank,t.Cell,passenger,party),highlightAction:null,targetValidator:null,onUpdateAction:t=>{
             if(!Caster.Spawned || Find.CurrentMap!=Caster.Map)return;
             if(id!="teleport" && GroundRange(id)<55)GenDraw.DrawRadiusRing(Caster.Position,GroundRange(id));
             if(id=="prismWall" && t.IsValid)StructurePreview("wallStone",t.Cell);

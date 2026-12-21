@@ -150,7 +150,7 @@ public sealed partial class OriginComp
         if(push && enemy!=null)ApplyBlow(enemy,"Push");
     }
 
-    static readonly string[] commandFeats={"Fey Touched","Boon of Dimensional Travel","Telekinetic","Magic Initiate",
+    static readonly string[] commandFeats={"Fey Touched","Boon of Dimensional Travel","Telekinetic",
         "Musician","Inspiring Leader","Ritual Caster","Boon of Spell Recall","Boon of Truesight"};
     int RecallRank(string name){
         if(spells!=null)
@@ -162,7 +162,7 @@ public sealed partial class OriginComp
         if(FeatDue(name)>PowerTick)return "Ready in "+Remaining(FeatDue(name));
         if(name is "Ritual Caster" or "Boon of Spell Recall" && RecallRank(name)==0)return "No eligible spent slot";
         if(name is "Musician" or "Inspiring Leader" && Silenced)return "Silenced";
-        if(name is "Magic Initiate" or "Telekinetic" && Caster.WorkTagIsDisabled(WorkTags.Violent))return "Incapable of violence";
+        if(name=="Telekinetic" && Caster.WorkTagIsDisabled(WorkTags.Violent))return "Incapable of violence";
         return null;
     }
     IEnumerable<CombatAction> ExtraFeatCommands(){
@@ -209,8 +209,8 @@ public sealed partial class OriginComp
                 },t=>{if(Caster.Spawned)GenDraw.DrawRadiusRing(Caster.Position,range);});
                 break;
             }
-            case "Telekinetic":case "Magic Initiate":{
-                int range=name=="Magic Initiate"?16:10;
+            case "Telekinetic":{
+                int range=10;
                 bool Legal(Pawn p)=>Caster.Spawned && p is {Spawned:true,Downed:false,Dead:false} && p.Map==Caster.Map &&
                     !p.Position.Fogged(p.Map) && !p.IsPsychologicallyInvisible() && p.HostileTo(Caster) &&
                     InSight(Caster,p,range) && p.GetComp<OriginComp>()!=null;
@@ -220,8 +220,7 @@ public sealed partial class OriginComp
                     if(FeatUnavailable(name)!=null || t.Thing is not Pawn p || !Legal(p))return;
                     StartFeat(name);
                     Cue(BattleCue.Focus);
-                    if(name=="Telekinetic")ApplyBlow(p.GetComp<OriginComp>(),"Forceful");
-                    else SpellHit(p,"weapon",new DamageInfo(DamageDefOf.Blunt,10,.25f,-1,Caster));
+                    ApplyBlow(p.GetComp<OriginComp>(),"Forceful");
                 },t=>{if(Caster.Spawned)GenDraw.DrawRadiusRing(Caster.Position,range);});
                 break;
             }

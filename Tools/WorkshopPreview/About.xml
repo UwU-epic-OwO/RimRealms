@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>RimRealms Workshop Preview (author only)</name>
+  <author>RimRealms</author>
+  <packageId>local.rimrealms.workshoppreview</packageId>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <modDependencies><li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName></li></modDependencies>
+  <loadAfter><li>brrainz.harmony</li></loadAfter>
+  <description>Use Cover.gif as the Steam preview only when uploading the local RimRealms Core mod. The author still submits the upload manually. Disable this helper to use the normal PNG on the next upload.</description>
+</ModMetaData>

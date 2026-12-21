@@ -41,7 +41,16 @@ public sealed partial class OriginComp
         if(rank<1 || string.IsNullOrEmpty(id) || Ritual(id,rank) || Sustain(id))return null;
         int i=SpellLists.Index(id);
         if(i<0)return null;
-        if(Wizard>=18 && (rank==1 && id=="armor" || rank==2 && id=="misty"))return "Mastery · free";
+        string gift=Active && rank==Pages[i].rank?build?.WizardGift(id,rank):null;
+        if(gift=="mastery")return "Mastery · free";
+        if(rank==1 && Pages[i].rank==1 && Initiated(id)){
+            for(int n=build.InitiateIndex(id);n>=0;n=build.InitiateIndex(id,n+1)){
+                string pool=Progression.InitiatePool(n);
+                if(Charges(pool,1)<1)continue;
+                if(spend)SpendCharge(pool,1);
+                return "Magic Initiate";
+            }
+        }
         if(LineageGift(id,rank,spend) is string inherited)return inherited;
         if(!Active)return null;
         if(id=="fey" && rank==3 && FeyGift(spend))return "Fey Reinforcements";
@@ -51,8 +60,8 @@ public sealed partial class OriginComp
             if(spend)SpendCharge("foreseen",1);
             return "Expert Divination";
         }
-        if(Wizard>=20 && rank==3 && id is "haste" or "animate"){
-            string key=id=="haste"?"signature":"signature2";
+        if(gift is "signature" or "signature2"){
+            string key=gift;
             if(Charges(key,1)>0){
                 if(spend)SpendCharge(key,1);
                 return "Signature · free";

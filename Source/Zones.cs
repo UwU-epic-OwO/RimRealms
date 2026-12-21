@@ -17,7 +17,7 @@ public sealed partial class OriginComp
                 canTargetLocations=true,canTargetPawns=false,canTargetBuildings=false,
                 validator=t=>Caster.Spawned && t.Map==Caster.Map && zoneId=="arcaneHand" &&
                     !t.Cell.Fogged(t.Map) && Caster.Position.InHorDistOf(t.Cell,24) && FieldReaches(Caster.Position,t.Cell,t.Map)
-            },t=>{if(zoneId=="arcaneHand"){handMode=mode;zoneCenter=t.Cell;}},t=>{if(t.IsValid)PreviewZone("arcaneHand",t.Cell);});
+            },t=>{if(zoneId=="arcaneHand"){handMode=mode;zoneCenter=t.Cell;}},highlightAction:null,targetValidator:null,onUpdateAction:t=>{if(t.IsValid)PreviewZone("arcaneHand",t.Cell);});
             Find.WindowStack.Add(ChoiceMenu.Create(new(){
                 new FloatMenuOption(DisplayText.Get("Shove · damage and push"),()=>Aim(0)),
                 new FloatMenuOption(DisplayText.Get("Grasp · damage and restrain"),()=>Aim(1)),

@@ -78,8 +78,7 @@ internal static class SpellLists
     internal static bool Always(C c,string sub,int level,string id){
         if(level>=3 && bonus.TryGetValue((c,sub),out var gifts) && gifts.Contains(id))return true;
         if(c==C.Bard && sub=="Lore" && level>=6 && id is "shield" or "spirits")return true;
-        if(c==C.Wizard)return level>=18 && id is "armor" or "misty" || level>=20 && id is "haste" or "animate";
-        return c==C.Warlock && level>=11 && id is "gate" or "teleport" or "sun" or "trueReturn";
+        return false;
     }
     internal static string Label(C c,string sub)=>c is C.Fighter or C.Rogue?sub:c.ToString();
     internal static Ability Stat(C c)=>c switch{
@@ -108,7 +107,7 @@ public sealed partial class OriginComp
                 string sub=build.Subclass(c);
                 for(int i=0;i<Pages.Length;i++){
                     int need=SpellLists.Required(c,sub,i);
-                    if(need>0 && level>=need)sources[i]|=1<<(int)c;
+                    if(need>0 && level>=need && (c!=C.Warlock || build.ArcanumAllows(Pages[i].rank,Pages[i].id)))sources[i]|=1<<(int)c;
                 }
             }
             return sources;
@@ -124,17 +123,20 @@ public sealed partial class OriginComp
         int mask=i<0?0:SpellSources[i];
         // Locked spellbook entries preview the modifier of a future eligible source.
         bool innate=LineageSpell(id);
-        if(!innate && mask==0 && i>=0 && build!=null)
+        int initiated=build?.InitiateIndex(id)??-1;
+        if(initiated<0 && !innate && mask==0 && i>=0 && build!=null)
             foreach(var c in build.Classes)
                 if(SpellLists.Required(c,build.Subclass(c),i)>0)mask|=1<<(int)c;
-        if(mask==0 && !innate)return 0;
+        if(mask==0 && !innate && initiated<0)return 0;
         int best=innate?HeritageCastingMod:int.MinValue;
+        for(int n=initiated;n>=0;n=build.InitiateIndex(id,n+1))best=Math.Max(best,SaveMod(build.InitiateStat(n)));
         for(int bit=0;mask!=0;bit++,mask>>=1)
             if((mask&1)!=0)best=Math.Max(best,SaveMod(SpellLists.Stat((C)bit)));
         return best;
     }
 
     internal IEnumerable<string> SpellClasses(int i,bool requirements=false){
+        if(Initiated(Pages[i].id))yield return "Magic Initiate";
         if(LineageSource(Pages[i].id,out int level) is string source)
             yield return source+(requirements?" ancestry · character level "+level:"");
         foreach(var c in Build.Classes){

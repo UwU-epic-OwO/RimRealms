@@ -55,7 +55,7 @@ public sealed partial class ClassWindow
         return enabled && Widgets.ButtonInvisible(r);
     }
     string featFilter="";
-    string[] SearchFeats(string[] options,Rect r,ref string query,ref Vector2 scroll){
+    string[] SearchFeats(string[] options,Rect r,ref string query,ref Vector2 scroll,bool spells=false){
         Text.Font=GameFont.Small;
         TextAt(r.x,r.y,56,r.height,"Find",Theme.Muted);
         var field=new Rect(r.x+46,r.y,r.width-87,r.height);
@@ -64,6 +64,12 @@ public sealed partial class ClassWindow
         if(next!=query){query=next;scroll=Vector2.zero;}
         string term=query.Trim();
         if(term.Length==0)return options;
+        if(spells)return options.Where(s=>{
+            var p=OriginComp.Pages[SpellLists.Index(s)];
+            return p.name.Contains(term,StringComparison.OrdinalIgnoreCase) ||
+                DisplayText.Get(p.name).Contains(term,StringComparison.OrdinalIgnoreCase) ||
+                DisplayText.Get(p.detail).Contains(term,StringComparison.OrdinalIgnoreCase);
+        }).ToArray();
         return options.Where(s=>s.Contains(term,StringComparison.OrdinalIgnoreCase) ||
             FeatDescription(s).Contains(term,StringComparison.OrdinalIgnoreCase)).ToArray();
     }

@@ -1,5 +1,7 @@
 # Class implementation and Workshop readiness
 
+**Next Core priority** — [Expand subclasses, starting with the five missing Wizard options](SubclassBacklog.md).
+
 Use the [class guide](../CLASS_GUIDE.md) for the level tables and this page for implementation boundaries. Earlier audit documents describe previous builds. A filled level table means each entry has a rule or an effect. It does not establish complete tabletop coverage.
 
 ## What to try in a colony
@@ -20,6 +22,8 @@ Use the [class guide](../CLASS_GUIDE.md) for the level tables and this page for 
 | Wizard | Place a destructible Illusory Reality barricade. Test Overchannel’s safe default before enabling progressively more dangerous repeats. |
 
 ## Existing saves
+
+Use **Class features → Retrain character** to fill in pending spell choices on older characters. Existing Wizard defaults and legacy Warlock access remain available until choices are committed. Magic Initiate replaces the old force attack, so choose a spell list, ability, two cantrips and one rank 1 spell before using it. Spent charges follow the grant slot through retraining.
 
 - Missing choices default to Quickened and Heightened, Fire ancestry and Flame Strike. A Lore Bard can fill the extra proficiency in the ledger.
 - Lifedrinker and Devouring Blade require Blade. Ancient Secrets requires Tome. Older incompatible picks fall back to the first legal option at that rank. Change dependent invocations before changing pacts.
