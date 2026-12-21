@@ -17,7 +17,9 @@ internal static class MageArmor
     static readonly ThingDef Plate=ThingDef.Named("Apparel_PlateArmor");
 
     internal static float Rating(StatDef stat)=>Plate.GetStatValueAbstract(stat,ThingDefOf.Steel);
-    internal static string Ratings=>$"Sharp {Rating(StatDefOf.ArmorRating_Sharp):P0}   ·   Blunt {Rating(StatDefOf.ArmorRating_Blunt):P0}   ·   Heat {Rating(StatDefOf.ArmorRating_Heat):P0}";
+    internal static string Ratings=>ExtendedArmor.Enabled
+        ?$"CE · Sharp {Rating(StatDefOf.ArmorRating_Sharp):0.##}   ·   Blunt {Rating(StatDefOf.ArmorRating_Blunt):0.##}   ·   Heat {Rating(StatDefOf.ArmorRating_Heat):P0}"
+        :$"Sharp {Rating(StatDefOf.ArmorRating_Sharp):P0}   ·   Blunt {Rating(StatDefOf.ArmorRating_Blunt):P0}   ·   Heat {Rating(StatDefOf.ArmorRating_Heat):P0}";
 
     internal static bool UsePlate(Pawn pawn,BodyPartRecord part,StatDef stat,out float rating){
         rating=0;

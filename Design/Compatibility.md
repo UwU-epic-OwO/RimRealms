@@ -106,9 +106,13 @@ Core owns combat and rendering adapters, provider identification, classification
 
 ## Combat Extended
 
-The first adapter covers CE firearm recognition, magazine checks and pilum flight. See [Core release checks](CoreReleaseChecks.md) for the measured scope.
+Core detects CE at startup. The optional adapters cover firearm recognition, magazine checks, pilum flight, Champion melee criticals and armor. See [Core release checks](CoreReleaseChecks.md) for measured coverage.
 
-Check the installed version’s melee critical hit API. Let Champion’s Improved Critical and Superior Critical widen its critical window, with one outcome per strike. Keep the Core fallback when the hook is absent. Test parries, armor penetration, shotgun pellets, deflections, damage from spells and follow-up attacks. A single attack must not count twice because two mods report a hit.
+Champion adds 5 percentage points to CE’s comparative melee critical chance at Fighter 3 and 10 at Fighter 15. CE owns the damage roll. A damaging critical triggers Champion’s movement and accuracy benefits once. Other physical hits retain Core’s roll.
+
+Mage Armor substitutes normal steel plate for weaker apparel on covered parts, preserving CE shields and natural armor. Matching or stronger gear keeps CE’s usual layers and wear. Core converts tagged weaponless physical spell penetration into CE units using normal steel plate as the reference for each damage category. A penetration value of 1 matches that rating. The same conversion supplies blunt penetration on deflection. CE weapons keep their own penetration.
+
+Retest after CE updates, especially parries, shield interception, shotgun pellets and follow-up attacks. A single attack must not count twice because two mods report a hit.
 
 ## Giddy-Up
 

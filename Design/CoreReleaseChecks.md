@@ -41,6 +41,26 @@ A 75-mod save with 73 spawned pawns on one map included Combat Extended, Facial 
 
 The starting records matched across runs. The original mod list logged an armor cap patch failure and a graphics configuration error even without Core. The first baseline also logged CE texture processing exceptions. Startup, cache state, dynamic compilation, scheduling and simulation divergence can change these numbers. Treat these runs as a first sample. They do not isolate the cost of a particular method. Repeat at fixed conditions before estimating overhead.
 
+## Combat Extended follow-up
+
+Use a disposable profile with CE, Facial Animation and Show Me Your Hands. For an imported save, add `-rrcefixture` to `-rimdndclass -rrce -rrappearance` once to save the converted colony as CEReady before the tests. Reload that copy without the fixture flag. The original import required six flak material corrections.
+
+The converted save passed all 33 CE and appearance assertions with zero logged errors. CE logged one missing-verb warning during the weaponless damage probe, which includes an untagged control. The shirt test verified 34 heat damage, 17 immediately after a sharp deflection and 34 again on the next hit. A separate framework run without CE passed 2,318 assertions with zero logged errors.
+
+The melee probe checks the comparative roll at Fighter 3 and 15, suppresses the second critical roll and forces one successful critical to verify movement and accuracy. The armor probe sends 24 sharp damage through CE’s armor resolver. Unprotected torso and uncovered head took 24. Virtual steel plate stopped the weak impact and passed 12 at twice its sharp rating. The fixture reported 3 sharp, 4.5 blunt and zero heat protection for normal steel.
+
+## Save integrity and raid stress
+
+* Run `-rimdndclass -rrsoulpersist`, then reload SoulCheck with `-rimdndreload` added. All ten checks passed across two processes. Magic Jar retained its hostile host, order, concentration, trance and retry deadline. Releasing the host restored hostile control. The pending Clone restored one pawn with the original coat and prosthetic arm, regrew a missing natural arm and could not activate again.
+* Run `-rimdndclass -rrraidperf` with and without `-rrordinary` from the same fixture. Both fights completed 1,440 ticks without logged errors. Core was loaded in both. Seed 35148, 30 defenders and 100 attackers, eight batches of 180 ticks with the first discarded.
+
+| Scenario | Mean ms/tick | Median ms/tick | Median allocated bytes/tick on simulation thread |
+| --- | ---: | ---: | ---: |
+| Ordinary | 7.624 | 8.896 | 27,637 |
+| 30 level 11 defenders with eager autocast and 20 level 11 specialists among attackers | 7.529 | 9.041 | 140,142 |
+
+The classed fight lasted longer. These are different workloads and a single pair of runs. Similar mean times cannot establish equivalent overhead. Profile allocations during sustained casting next.
+
 ## Outstanding release checks
 
-Repeat under sustained combat with many classed attackers and spell effects, large animal populations and multiple maps. Track memory and save growth over several in-game years. Exercise caravan transfers, resurrection, possession, summoning and hostile recruitment across autosaves. Check CE penetration, Mage Armor precedence, critical hits and ammunition types separately. Keep official modules optional during every compatibility run.
+Repeat under sustained combat with many classed attackers and spell effects, large animal populations and multiple maps. Track memory and save growth over several in-game years. Exercise caravan transfers, resurrection, possession, summoning and hostile recruitment across autosaves. Check CE shotgun pellets, parries, physical shields, follow-up attacks and ammunition types in live firefights. Keep official modules optional during every compatibility run.

@@ -10,7 +10,7 @@ Keep the official add-ons optional. **Core** supplies shared rules and compatibi
 
 * Joe’s xenotypes can use their supported lineage abilities without Ancestries. Ordinary baseliners retain their normal rules. Medieval Overhaul’s ancient troll and both mimic bodies receive spell classifications even without Bestiary.
 * Facial Animation and Show Me Your Hands keep their normal human graphics. While a form or disguise replaces the pawn’s body, Core hides the original face and hands.
-* Combat Extended support is experimental. Quick Toss uses CE ballistics, Precision Attack recognizes CE firearm verbs, and War Priest checks the magazine. CE retains control of ammunition. Armor, critical hits and spell penetration still need dedicated testing.
+* Combat Extended support is experimental. Quick Toss uses CE ballistics, Precision Attack recognizes CE firearm verbs, and War Priest checks the magazine. CE retains control of ammunition. Champion uses CE’s melee critical roll. Mage Armor and physical spell penetration use CE’s steel plate ratings. [Test coverage and known gaps](Design/CoreReleaseChecks.md) are tracked separately.
 
 See the [Core release checks](Design/CoreReleaseChecks.md) for test scope and limitations.
 

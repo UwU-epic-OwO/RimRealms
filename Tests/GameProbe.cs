@@ -116,6 +116,19 @@ public sealed partial class GameProbe : GameComponent
         try
         {
             frames++;
+            if(GenCommandLine.CommandLineArgPassed("rrsoulpersist") || GenCommandLine.CommandLineArgPassed("rrraidperf")){
+                if(frames==1)Find.TickManager.Pause();
+                if(frames==12){
+                    var c=Find.CurrentMap.mapPawns.FreeColonistsSpawned.First(p=>p.Awake() && !p.WorkTagIsDisabled(WorkTags.Violent)).GetComp<OriginComp>();
+                    if(GenCommandLine.CommandLineArgPassed("rrraidperf"))c.RaidPerfChecks(Check,Report);
+                    else{
+                        c.SoulPersistence(reload,Check,Report);
+                        if(!reload)GameDataSaveLoader.SaveGame("SoulCheck");
+                    }
+                }
+                if(frames==28){Report("Phase 1 complete");UnityEngine.Application.Quit();}
+                return;
+            }
             if(GenCommandLine.CommandLineArgPassed("rrclock")){
                 if(frames==12){
                     Find.TickManager.Pause();
@@ -150,9 +163,14 @@ public sealed partial class GameProbe : GameComponent
             if(GenCommandLine.CommandLineArgPassed("rrappearance") || GenCommandLine.CommandLineArgPassed("rrce")){
                 if(frames==14){
                     Find.TickManager.Pause();
+                    if(GenCommandLine.CommandLineArgPassed("rrcefixture"))GameDataSaveLoader.SaveGame("CEReady");
                     var test=Find.CurrentMap.mapPawns.FreeColonistsSpawned.First(p=>p.Awake() && p.def==ThingDefOf.Human && !p.WorkTagIsDisabled(WorkTags.Violent)).GetComp<OriginComp>();
                     if(GenCommandLine.CommandLineArgPassed("rrappearance"))test.AppearanceChecks(Check,Report);
-                    if(GenCommandLine.CommandLineArgPassed("rrce"))test.CombatExtendedChecks(Check,Report);
+                    if(GenCommandLine.CommandLineArgPassed("rrce")){
+                        test.CombatExtendedChecks(Check,Report);
+                        test.CriticalChecks(Check,Report);
+                        test.ExtendedArmorChecks(Check,Report);
+                    }
                 }
                 if(frames==36){Report("Compatibility complete");UnityEngine.Application.Quit();}
                 return;

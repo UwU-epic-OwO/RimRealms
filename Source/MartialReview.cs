@@ -28,14 +28,19 @@ public sealed partial class OriginComp
         Scribe_Values.Look(ref cunningSecond,"rrCunningSecond","Off");
     }
     int CritChance=>Fighter>=15?15:10;
+    internal float CECriticalBonus=>critOn && Active && !LostTraining && PathIs(C.Fighter,3,"Champion")
+        ?(Fighter>=15?.10f:.05f):0f;
     void ChampionHit(Pawn victim,ref DamageInfo hit){
-        if(!critOn || !PathIs(C.Fighter,3,"Champion") || hit.Amount<=0 || !Rand.Chance(CritChance/100f))return;
+        if(!critOn || !PathIs(C.Fighter,3,"Champion") || hit.Amount<=0 || ExtendedCritical.Owns(Caster) || !Rand.Chance(CritChance/100f))return;
         hit.SetAmount(hit.Amount*2);
+        ChampionMomentum(victim,true);
+    }
+    internal void ChampionMomentum(Pawn victim,bool announce){
         athleteUntil=PowerTick+180;
         if(Fighter>=10)heroicUntil=PowerTick+360;
         Invalidate();
         Cue(BattleCue.Strike);
-        MoteMaker.ThrowText(victim.DrawPos,victim.Map,"Critical!");
+        if(announce && victim.Spawned)MoteMaker.ThrowText(victim.DrawPos,victim.Map,"Critical!");
     }
     double ReviewFactor(string stat){
         if(LostTraining)return 1;
@@ -178,7 +183,8 @@ public sealed partial class OriginComp
         if(Patron("Celestial",14))yield return Passive("searing","Searing Vengeance",46,"Once per day, heal up to 40 fresh injury points when you or an ally within 12 cells falls in combat.",searingOn,()=>searingOn=!searingOn);
         if(PathIs(C.Paladin,15,"Oath of the Ancients"))yield return Passive("undying","Undying Sentinel",FeatureArt.Armor,"Once per day, avert a fatal combat wound.",undyingOn,()=>undyingOn=!undyingOn);
         if(PathIs(C.Fighter,3,"Champion"))yield return Passive("critical","Critical hit",FeatureArt.Champion,
-            $"Physical hits have a {CritChance}% chance to deal double damage and grant +50% movement for 3s."+
+            (ExtendedCritical.Enabled?$"CE melee critical chance increases by {(Fighter>=15?10:5)} percentage points. Other physical hits have a {CritChance}% chance to deal double damage. Critical hits grant +50% movement for 3s.":
+            $"Physical hits have a {CritChance}% chance to deal double damage and grant +50% movement for 3s.")+
             (Fighter>=10?" Critical hits also grant +30% accuracy for 6s.":""),critOn,()=>critOn=!critOn);
         if(PathIs(C.Fighter,18,"Champion"))yield return Passive("survivor","Survivor",46,
             $"While awake at half health or less, heal up to {Math.Max(1,5+SaveMod(Ability.CON))} injury points every 6s.",survivorOn,()=>survivorOn=!survivorOn,survivorReady);

@@ -56,6 +56,10 @@ internal sealed class TypedResistance : IDisposable
     internal static bool IsSpellImpact(Thing target,DamageInfo hit)=>current!=null &&
         current.victim==target && current.source==hit.Instigator && current.wound==hit.Def;
 
+    internal static bool SpellDeflection(DamageInfo hit)=>current!=null &&
+        current.source==hit.Instigator && current.wound==hit.Def && current.victim is Pawn p &&
+        (hit.HitPart==null || p.RaceProps.body.AllParts.Contains(hit.HitPart));
+
     internal static D Classify(Thing target,DamageInfo hit)
     {
         var tag=current;
