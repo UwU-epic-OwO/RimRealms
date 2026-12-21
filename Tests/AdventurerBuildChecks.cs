@@ -11,17 +11,24 @@ public sealed partial class OriginComp
     internal void AdventurerBuildChecks(Action<bool,string> check,Action<string> log){
         var map=Caster.Map;
         int[] scores={12,14,11,13,10,12};
+        int tested=0;
         foreach(C path in Enum.GetValues(typeof(C))){
+            var branches=ClassCatalog.Options(path).Where(s=>s!="Beast Master").ToArray();
+            check(branches.SequenceEqual(Enumerable.Range(0,branches.Length).Select(i=>RaidSubclass(path,i))) &&
+                branches.Contains(RaidSubclass(path,int.MinValue)),path+" seeded subclass rotation");
+            foreach(var branch in branches)
             for(int rank=1;rank<=20;rank++){
                 foreach(bool ranged in new[]{false,true}){
-                    var draft=AdventurerDraft(path,rank,ranged,scores);
-                    string id=$"{path} {rank} · {(ranged?"ranged":"melee")}";
+                    var draft=AdventurerDraft(path,rank,ranged,scores,branch);
+                    string id=$"{path} {rank} · {branch} · {(ranged?"ranged":"melee")}";
                     if(draft==null || draft.Level!=rank || draft.Rank(path)!=rank || draft.XP!=0 ||
                         draft.HasPending || draft.UnclaimedBoon!=0 || draft.Points!=0 ||
-                        rank>=3 && string.IsNullOrEmpty(draft.Subclass(path)) ||
+                        rank>=3 && draft.Subclass(path)!=branch ||
+                        rank<3 && !string.IsNullOrEmpty(draft.Subclass(path)) ||
                         Enumerable.Range(0,6).Any(i=>scores[i]+draft.Spent(i)>20) ||
                         Progression.Unpack(draft.Pack()).Pack()!=draft.Pack())
                         throw new InvalidOperationException("Invalid adventurer draft · "+id);
+                    tested++;
                 }
             }
             check(true,path+" melee and ranged choices survive serialization from 1 to 20");
@@ -31,9 +38,12 @@ public sealed partial class OriginComp
                 mustBeCapableOfViolence:true,fixedBiologicalAge:25));
             try{
                 var c=p.GetComp<OriginComp>();
-                check(c.MakeAdventurer(path,20) && c.HostileAdventurer && c.Build.Rank(path)==20 &&
+                string sub=path==C.Fighter?"Battle Master":null;
+                check(c.MakeAdventurer(path,20,sub) && c.HostileAdventurer && c.Build.Rank(path)==20 &&
                     !c.MakeAdventurer(path,10) && Progression.Unpack(c.Build.Pack()).Pack()==c.Build.Pack(),
                     "Off-map "+path+" generated once with a valid epic boon");
+                if(path==C.Fighter)check(c.ManeuversToLearn==0 && Enumerable.Range(0,4).All(c.Knows),
+                    "Veteran Battle Master knows every maneuver");
                 if(path!=C.Barbarian)continue;
                 GenSpawn.Spawn(p,Arrivals(Caster.Position,15,false).First(cell=>cell.GetFirstPawn(map)==null),map);
                 p.SetFaction(Faction.OfPlayer);
@@ -51,6 +61,8 @@ public sealed partial class OriginComp
                 if(!p.Destroyed)p.Destroy();
             }
         }
-        log("Checked 480 hostile builds and all twelve capstones");
+        check(AdventurerDraft(C.Ranger,20,false,scores,"Beast Master")==null &&
+            AdventurerDraft(C.Fighter,20,false,scores,"Evocation")==null,"Unsupported raid branches rejected");
+        log($"Checked {tested} hostile builds and all twelve capstones");
     }
 }

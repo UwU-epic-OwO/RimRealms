@@ -10,7 +10,7 @@ Under **World rules → World & creatures**, choose the share of eligible raider
 
 The leader can match the highest level among classed adult colonists present on the map. The other adventurers can reach the rounded average of the top three, or all classed adults if fewer are present. For example, levels 16, 9 and 5 allow a level 16 leader and companions up to level 10. Unclassed colonies face level 1 specialists. RimWorld’s raid budget can reduce either levels or numbers. An elite group may bring fewer ordinary troops.
 
-The party draws from four roles, rotating through classes and matching equipment and skills. Raiders keep their original faction, weapons and orders.
+The party draws from four roles, rotating through classes and matching equipment and skills. Raiders keep their original faction, weapons and orders. From level 3, members of the same class cycle through different subclasses before repeating. All player subclasses except Beast Master are available to raiders. A companion needs its own raid cost and departure rules first.
 
 | Role | Classes | Examples |
 | --- | --- | --- |
@@ -19,9 +19,13 @@ The party draws from four roles, rotating through classes and matching equipment
 | Spellcasters | Sorcerer, Warlock, Wizard | Draconic defenses, weakening rays, Ice Storm |
 | Skirmishers | Fighter, Ranger, Rogue | Action Surge, Hunter’s Mark, Cunning Action |
 
-Enemy casters draw from a limited set of combat spells. They spend real slots and wait six seconds between successful casts. Shatter and Ice Storm require at least two visible targets. If a friendly pawn, prisoner or bystander moves into the blast during casting, the caster cancels without spending a slot. Hostile priests supply their own reusable holy symbol for Bless and Holy Aura. They cannot spend colony silver, cast Power Word Kill or permanently take control of colonists.
+A Battle Master can parry a heavy blow, a War Cleric can guide an ally’s attack, and a Shadow Monk can close the gap. A foe who sees a spellcaster maintaining Hold Person on an ally can attack that caster to force concentration saves.
+
+Enemy casters spend spell slots and observe each spell’s normal cooldown. After a successful cast they can switch spells after 1.5 seconds, with a six-second pause after Shatter or Ice Storm. Shatter and Ice Storm require at least two visible targets. If a friendly pawn, prisoner or bystander moves into the blast during casting, the caster cancels without spending a slot. Hostile priests supply their own reusable holy symbol for Bless and Holy Aura. They cannot spend colony silver, cast Power Word Kill or permanently take control of colonists.
 
 Recruit a specialist to keep the build or open **Class features** to rebuild once before taking another level. Undraft them and let combat subside. Review each level in order and confirm at the end. Canceling leaves the original build intact. The rebuild preserves level, banked XP and base attributes.
+
+See the [live combat tests](Design/AdventurerBalance.md) for four-on-four fights and ten-pirate raids.
 
 The **Bestiary** add-on controls RimRealms wild dragon encounters. Other mods still control their own creatures and events.
 

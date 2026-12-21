@@ -26,13 +26,34 @@ public sealed partial class OriginComp
             spawned.Add(p);
             return p;
         }
-        OriginComp Raider(C path,int cell,int rank=14){
+        OriginComp Raider(C path,int cell,int rank=14,string branch=null){
             var c=Spawn(cell).GetComp<OriginComp>();
-            check(c.MakeAdventurer(path,rank) && c.HostileAdventurer && c.Ready,"Raid tactics · "+path+" "+rank);
+            check(c.MakeAdventurer(path,rank,branch) && c.HostileAdventurer && c.Ready,"Raid tactics · "+path+" "+rank+" "+branch);
             return c;
         }
         try{
             var target=Spawn(0,false);
+            var duelist=Raider(C.Fighter,1,10,"Battle Master");
+            var hit=new DamageInfo(DamageDefOf.Blunt,16f,instigator:target);
+            int dice=duelist.DiceLeft;
+            check(duelist.TryParry(ref hit) && hit.Amount==0 && duelist.DiceLeft==dice-1,
+                "Battle Master parries a heavy blow with a superiority die");
+            check(duelist.AdventurerTactics(target,1) && duelist.ArmedPrecision && duelist.DiceLeft==dice-1,
+                "Precision reserves a die for release");
+            duelist.Caster.Destroy();
+            var zealot=Raider(C.Barbarian,1,12,"Zealot");
+            var priest=Raider(C.Cleric,2,10,"War");
+            check(priest.AdventurerTactics(target,4) && priest.guidedUntil>PowerTick &&
+                zealot.guidedBy?.Contains(priest)==true && target.GetComp<OriginComp>().guidedBy?.Contains(priest)!=true,
+                "Guided Strike applies only to faction allies");
+            check(zealot.AdventurerTactics(target,1) && zealot.AdventurerTactics(target,1) &&
+                priest.inspiredUntil>PowerTick && zealot.Charges("zealPresence",1)==0,
+                "Zealot inspires the raiding party");
+            zealot.Caster.Destroy();
+            priest.Caster.Destroy();
+            var knight=Raider(C.Paladin,1,10,GloryOath);
+            check(knight.AdventurerTactics(target,1) && knight.pledgeEnd>PowerTick,"Glory paladin activates Peerless Athlete");
+            knight.Caster.Destroy();
             var monk=Raider(C.Monk,1);
             check(monk.AdventurerTactics(target,1) && monk.Running(C.Monk) && monk.Charges("focus",14)==13,
                 "Open Hand raider commits one Focus to Flurry in melee");

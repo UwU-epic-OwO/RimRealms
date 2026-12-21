@@ -17,6 +17,21 @@ public sealed partial class OriginComp
     Pawn harmVictim;
     bool PsychicHidden=>psychicVeilEnd>PowerTick && Caster.LastAttackTargetTick<=veilAttack &&
         !CastingSpell && Ready && PathIs(C.Rogue,13,"Soulknife");
+    bool UsePsychicVeil(){
+        if(!ValidMartialUser || CastingSpell || !PathIs(C.Rogue,13,"Soulknife") || !SpendCharge("psychicVeil",1))return false;
+        veilAttack=Caster.LastAttackTargetTick;
+        psychicVeilEnd=PowerTick+1800;
+        CancelEnemyAim();
+        Cue(BattleCue.Dash);
+        return true;
+    }
+    bool ShadowStep(IntVec3 cell){
+        if(!PathIs(C.Monk,6,"Warrior of Shadow") || !ShadowCell(cell))return false;
+        shadowReady=PowerTick+(build.Rank(C.Monk)>=11?180:360);
+        Transport(Caster,cell,!HostileAdventurer);
+        Cue(BattleCue.Dash);
+        return true;
+    }
     bool UseUltimateMercy(Pawn target){
         if(!ValidMartialUser || CastingSpell || !PathIs(C.Monk,17,"Warrior of Mercy") || handHealReady>PowerTick ||
             Charges("ultimateMercy",1)<1 || Charges("focus",HandCapacity)<5 || !HandPatient(target) ||
@@ -182,13 +197,7 @@ public sealed partial class OriginComp
             yield return Button("psychicVeil","Psychic Veil",62,
                 "For 30 seconds, evade hostile target searches. Attacking or casting ends the veil. Once every 24 hours.",
                 PsychicHidden?Remaining(psychicVeilEnd):left+"/1",unavailable??(left==0?ChargeForecast("psychicVeil"):null),
-                ()=>{
-                    if(!ValidMartialUser || CastingSpell || !PathIs(C.Rogue,13,"Soulknife") || !SpendCharge("psychicVeil",1))return;
-                    veilAttack=Caster.LastAttackTargetTick;
-                    psychicVeilEnd=PowerTick+1800;
-                    CancelEnemyAim();
-                    Cue(BattleCue.Dash);
-                });
+                ()=>UsePsychicVeil());
         }
         if(PathIs(C.Fighter,3,"Eldritch Knight")){
             var equipped=Caster.equipment?.Primary;
@@ -216,11 +225,7 @@ public sealed partial class OriginComp
             yield return Button("shadowStep","Shadow Step",FeatureArt.Haste,
                 $"Step between two dark cells within sight, up to {(improved?18:12)} cells. Requires an unarmored torso. Recovers in {(improved?3:6)}s.",
                 shadowReady>PowerTick?Remaining(shadowReady):"Ready",unavailable??(!MonkAgile?"Remove torso armor":!DimCell?"Stand in darkness":shadowReady>PowerTick?"Recovering":null),
-                ()=>Find.Targeter.BeginTargeting(new TargetingParameters{canTargetLocations=true,canTargetPawns=false,canTargetBuildings=false,validator=t=>ShadowCell(t.Cell)},t=>{
-                    if(!ShadowCell(t.Cell))return;
-                    shadowReady=PowerTick+(improved?180:360);
-                    Transport(Caster,t.Cell);Cue(BattleCue.Dash);
-                }));
+                ()=>Find.Targeter.BeginTargeting(new TargetingParameters{canTargetLocations=true,canTargetPawns=false,canTargetBuildings=false,validator=t=>ShadowCell(t.Cell)},t=>ShadowStep(t.Cell)));
         }
         if(TrainedElement){
             yield return Button("attune","Elemental Attunement",FeatureArt.Style,

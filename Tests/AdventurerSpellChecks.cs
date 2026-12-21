@@ -11,6 +11,13 @@ public sealed partial class OriginComp
 {
     internal void AdventurerSpellChecks(Action<bool,string> check,Action<string> log){
         var map=Caster.Map;
+        var classes=(C[])Enum.GetValues(typeof(C));
+        var allowed=classes.SelectMany(RaidKit).Distinct().ToList();
+        var legal=allowed.Where(id=>SpellLists.Index(id)>=0 && classes.Any(c=>RaidKit(c).Contains(id) &&
+            ClassCatalog.Options(c).Any(branch=>SpellLists.Required(c,branch,SpellLists.Index(id))>0))).ToList();
+        log($"Hostile spells · {legal.Count}/{allowed.Count} accessible · unreachable {string.Join(", ",allowed.Except(legal))}");
+        check(legal.Count==allowed.Count && !legal.Contains("pwk") && legal.All(id=>SilverCost(id)==0 || ReusableFocus(id)),
+            "Raid spell choices have legal class sources and no consumable costs");
         var spawned=new List<Pawn>();
         var center=GenRadial.RadialCellsAround(Caster.Position,64,false).First(c=>
             c.DistanceToSquared(Caster.Position)>900 && Enumerable.Range(0,11).All(i=>{
@@ -42,6 +49,29 @@ public sealed partial class OriginComp
                 c.CancelCast();
                 c.Caster.Destroy();
             }
+            foreach(var (path,branch,id) in new[]{
+                (C.Rogue,"Arcane Trickster","mirror"), (C.Wizard,"Illusion","mirror"),
+                (C.Cleric,"Trickery","mirror"), (C.Wizard,"Abjuration","falseLife"),
+                (C.Fighter,"Eldritch Knight","magicMissile"), (C.Druid,"Stars","guiding")}){
+                var c=Spawn(10).GetComp<OriginComp>();
+                check(c.MakeAdventurer(path,9,branch),"Hostile spellcasting · "+branch);
+                c.TryRaidSpell(victim);
+                log($"{branch} chooses {c.spells?.cast}");
+                check(c.spells?.cast==id && c.spells.adventurerCast,"Signature choice · "+branch);
+                if(id=="mirror" || id=="falseLife")
+                    check(c.ReleaseSpell() && (id=="mirror"?c.images>=3:c.TempHP==16),"Self defense resolves · "+branch);
+                else c.CancelCast();
+                c.Caster.Destroy();
+            }
+            var restrained=Spawn(7);
+            var protector=Raider(C.Wizard,9);
+            var controller=victim.GetComp<OriginComp>();
+            controller.held=restrained;
+            try{
+                check(protector.ChallengeHold(mageKit) && protector.spells.target==victim && protector.spells.cast=="magicMissile",
+                    "Visible Hold Person caster draws Magic Missile");
+                protector.CancelCast();
+            }finally{controller.held=null;restrained.Destroy();protector.Caster.Destroy();}
             var other=Spawn(1,false);
             var mage=Raider(C.Wizard,9);
             int before=mage.SlotsLeft(4);
@@ -56,7 +86,7 @@ public sealed partial class OriginComp
             mage.TryRaidSpell(victim);
             check(mage.spells.weaving && mage.Caster.stances.curStance==recovery,"Area casting preserves weapon recovery");
             check(mage.spells?.cast=="iceStorm" && mage.ReleaseSpell() && mage.SlotsLeft(4)==before-1,"Safe Ice Storm spends exactly one slot");
-            check(mage.spells.nextRaidCast==PowerTick+360,"Successful enemy casts share a six-second recovery");
+            check(mage.spells.nextRaidCast==PowerTick+360,"Area spells leave a six-second opening");
             mage.Caster.Destroy();
             var healer=Raider(C.Cleric,15);
             var friend=Spawn(9);
@@ -65,6 +95,8 @@ public sealed partial class OriginComp
             log("Cleric selects "+healer.spells?.cast);
             check(healer.spells?.cast=="holyAura" && healer.ReleaseSpell() && friend.GetComp<OriginComp>().holyEnd>PowerTick,
                 "High-level Cleric wards nearby allies");
+            check(healer.spells.nextRaidCast==PowerTick+90 && healer.CastProblem("holyAura",8)!=null,
+                "Enemy can switch spells after 1.5 seconds while the first spell stays on cooldown");
         }finally{
             foreach(var p in spawned)if(!p.Destroyed)p.Destroy();
         }

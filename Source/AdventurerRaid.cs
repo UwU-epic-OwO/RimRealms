@@ -65,8 +65,14 @@ static class AdventurerRaid
             var pool=__1.Where(Eligible).ToList();
             pool.Shuffle();
             int wanted=GenMath.RoundRandom(pool.Count/(float)RaidLevels.Divisor(current.frequency));
-            foreach(var member in AdventurerParty.Plan(pool,wanted,current.levels,current.reserve))
-                member.pawn.GetComp<OriginComp>().MakeAdventurer(member.path,member.rank);
+            var draws=new Dictionary<PathClass,int>();
+            foreach(var member in AdventurerParty.Plan(pool,wanted,current.levels,current.reserve)){
+                // Cycle siblings before repeating a subclass in the same party.
+                if(!draws.TryGetValue(member.path,out int draw))draw=Rand.Range(0,12);
+                var branch=OriginComp.RaidSubclass(member.path,draw);
+                draws[member.path]=draw+1;
+                member.pawn.GetComp<OriginComp>().MakeAdventurer(member.path,member.rank,branch);
+            }
         }finally{Rand.PopState();}
     }
 
@@ -80,6 +86,8 @@ static class AdventurerRaid
         var others=team.Skip(1).GroupBy(c=>c.Build.ClassAt(1))
             .Select(g=>g.Count()==1?g.Key.ToString():$"{g.Key} ×{g.Count()}");
         __result+=$"\n\nAdventurers ({team.Length})   ·   {((Pawn)lead.parent).LabelShortCap}, {lead.ClassLabel}";
+        string subclass=lead.Build.Subclass(lead.Build.ClassAt(1));
+        if(!string.IsNullOrEmpty(subclass))__result+=" ("+subclass+")";
         if(team.Length>1)__result+="\n"+string.Join("   ·   ",others);
     }
 }

@@ -83,7 +83,7 @@ public sealed partial class OriginComp
         int rating = 0;
         if (guidedBy != null)
             foreach (var g in guidedBy)
-                if (g.guidedUntil > PowerTick && g.Caster.Spawned && g.Caster.Map == Caster.Map && !g.Caster.Downed && g.Active)
+                if (g.guidedUntil > PowerTick && g.Caster.Spawned && g.Caster.Map == Caster.Map && g.Caster.Faction==Caster.Faction && !Caster.IsPrisoner && g.Ready)
                 { rating = 4; break; }
         if (stat=="ShootingAccuracyPawn" && preciseVolley?.Bursting==true) return rating+BlessBonus+DiePower;
         if (!lunging && ArmedPrecision && DiceLeft > 0 && !CastingSpell &&
@@ -119,9 +119,9 @@ public sealed partial class OriginComp
         guidedAllies?.Clear();
         if (!live) return;
         guideRefresh = PowerTick+20;
-        foreach (var pawn in Caster.Map.mapPawns.FreeColonistsSpawned)
+        foreach (var pawn in MartialAllies())
         {
-            if (!pawn.Position.InHorDistOf(Caster.Position,9) || pawn.HostileTo(Caster) ||
+            if (pawn.IsPrisoner || !pawn.Position.InHorDistOf(Caster.Position,9) || pawn.HostileTo(Caster) ||
                 (pawn != Caster && !GenSight.LineOfSight(Caster.Position,pawn.Position,Caster.Map,true))) continue;
             if (pawn.GetComp<OriginComp>() is not OriginComp ally) continue;
             (guidedAllies ??= new()).Add(ally);
@@ -160,7 +160,8 @@ public sealed partial class OriginComp
             hit.Def.armorCategory?.defName is not ("Sharp" or "Blunt")) return false;
         int left = DiceLeft - (ArmedPrecision ? 1 : 0) - (approachJob != 0 ? 1 : 0);
         int threshold = ParryMinimum(hit.Amount);
-        if (left <= 0 || !Guarding && (threshold > 3 || !Auto("parry",threshold,left==1))) return false;
+        bool raider=HostileAdventurer && AdventurerFoe(source) && threshold<=2;
+        if (left <= 0 || !Guarding && !raider && (threshold > 3 || !Auto("parry",threshold,left==1))) return false;
         if (!SpendCharge("dice",DieMax)) return false;
         parryUntil=0;
         reactionUntil=PowerTick+360;
@@ -381,7 +382,7 @@ public sealed partial class OriginComp
         if (CastingSpell) return "Casting a spell.";
         if (id=="guidedStrike") return null;
         if (Caster.WorkTagIsDisabled(WorkTags.Violent)) return "Incapable of violence.";
-        if (!Caster.Drafted && !(id=="surge" && HostileAdventurer)) return "Draft to attack.";
+        if (!Caster.Drafted && !(HostileAdventurer && id is ("surge" or "quickToss" or "precision" or "warpriest"))) return "Draft to attack.";
         if (approachJob!=0) return "Approaching for Lunging Attack.";
         if (BusyForStrike) return "Wait for movement, warmup or burst to finish.";
         if (id is "precision" or "quickToss" or "lunge" && Guarding && DiceLeft <= 1) return "Cancel Parry first.";

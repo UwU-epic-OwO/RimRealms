@@ -31,7 +31,7 @@ public sealed partial class OriginComp
     // regenerate a link that was lost after the character took their subclass.
     void EnsurePsylink(){
         if(linkGranted || !ModsConfig.RoyaltyActive || !(PsiWarrior || Soulknife) ||
-           !CanAdvance || HasForm || Caster.psychicEntropy==null)return;
+           !(CanAdvance || HostileAdventurer && Caster.Spawned) || HasForm || Caster.psychicEntropy==null)return;
         if(Caster.GetPsylinkLevel()>0){linkGranted=true;return;}
         if(!Sensitive || Caster.health.hediffSet.GetBrain()==null)return;
         Caster.ChangePsylinkLevel(1,false);
@@ -85,16 +85,16 @@ public sealed partial class OriginComp
     }
     // Use one protection per impact. Check the victim first, then nearby allies.
     void ProtectWithPsi(ref DamageInfo hit){
-        if(!Caster.Spawned || Caster.Faction!=Faction.OfPlayer || hit.Amount<=0 || hit.Def.isExplosive ||
+        if(!Caster.Spawned || Caster.Faction!=Faction.OfPlayer && !HostileAdventurer || hit.Amount<=0 || hit.Def.isExplosive ||
            hit.Def.armorCategory?.defName is not ("Sharp" or "Blunt") || TypedResistance.IsSpellImpact(Caster,hit) ||
            hit.Instigator is not Pawn enemy || !enemy.HostileTo(Caster))return;
-        if(TryField(Caster,ref hit))return;
+        if(TryField(Caster,ref hit) || HostileAdventurer)return;
         foreach(var ally in Caster.Map.mapPawns.FreeColonistsSpawned)
             if(ally!=Caster && ally.GetComp<OriginComp>() is { } other && other.TryField(Caster,ref hit))return;
     }
     bool TryField(Pawn target,ref DamageInfo hit){
         if(!PsiWarrior || reactionUntil>PowerTick || !Ready || !InSight(Caster,target,10))return false;
-        if(fieldUntil<=PowerTick && (hit.Amount<8 || !Auto("psiField",hit.Amount>=24?1:hit.Amount>=14?2:3,LastPsi(8))))return false;
+        if(fieldUntil<=PowerTick && !(HostileAdventurer && hit.Amount>=14) && (hit.Amount<8 || !Auto("psiField",hit.Amount>=24?1:hit.Amount>=14?2:3,LastPsi(8))))return false;
         if(!SpendPsi(8))return false;
         fieldUntil=0;reactionUntil=PowerTick+360;
         float blocked=Math.Min(FieldPower,hit.Amount);
@@ -120,7 +120,7 @@ public sealed partial class OriginComp
             }
         }
         if(!PsiWarrior || strikeDue>PowerTick || !InSight(Caster,target,12) ||
-           strikeUntil<=PowerTick && !Auto("psiStrike",Threshold(),LastPsi(6)) || !SpendPsi(6))return;
+           strikeUntil<=PowerTick && !(HostileAdventurer && AdventurerFoe(target)) && !Auto("psiStrike",Threshold(),LastPsi(6)) || !SpendPsi(6))return;
         strikeUntil=0;strikeDue=PowerTick+360;
         SpellHit(target,"psiStrike",new DamageInfo(DamageDefOf.Blunt,StrikePower,.5f,-1,Caster));
         Cue(BattleCue.Impact);

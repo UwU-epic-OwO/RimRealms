@@ -91,8 +91,8 @@ public sealed partial class OriginComp
         return true;
     }
     IEnumerable<OriginComp> ZealAllies(){
-        foreach(var p in Caster.Map.mapPawns.FreeColonistsSpawned)
-            if(InSight(Caster,p,8) && p.GetComp<OriginComp>() is OriginComp ally && ally.Ready && ally.inspiredUntil<=PowerTick)
+        foreach(var p in MartialAllies())
+            if(!p.IsPrisoner && InSight(Caster,p,8) && p.GetComp<OriginComp>() is OriginComp ally && ally.Ready && ally.inspiredUntil<=PowerTick)
                 yield return ally;
     }
     bool ZealPresence(){

@@ -149,6 +149,15 @@ public sealed partial class GameProbe : GameComponent
                 if(frames==42){Report("Flight probe complete");UnityEngine.Application.Quit();}
                 return;
             }
+            if(GenCommandLine.CommandLineArgPassed("rrfight")){
+                if(frames==14){
+                    Find.TickManager.Pause();
+                    Find.CurrentMap.mapPawns.FreeColonistsSpawned.First(p=>p.Awake()).GetComp<OriginComp>().PartyFight(Check,Report);
+                    Report("Sparring complete");
+                    UnityEngine.Application.Quit();
+                }
+                return;
+            }
             if(GenCommandLine.CommandLineArgPassed("rrraids")){
                 if(frames==14){
                     Find.TickManager.Pause();

@@ -116,9 +116,9 @@ Check existing race and backstory inference first. Exercise generated attribute 
 
 Power Word Kill is reserved for manual player casts. Exclude it from enemy loadouts and automatic choices. A future lich encounter could have an explicit exception after separate design and playtesting.
 
-Core builds all twelve classes up to level 20, with one subclass per class. The strongest local adult sets the leader ceiling and the strongest three set the party ceiling. The combat group pays for ranks from its existing raid budget. Keep the first waves ordinary and the specialist share configurable.
+Core builds all twelve classes up to level 20, with 47 hostile subclasses. Reserve Beast Master until the companion has a raid cost, faction changes and departure rules. The strongest local adult sets the leader ceiling and the strongest three set the party ceiling. The combat group pays for ranks from its existing raid budget. Keep the first waves ordinary and the specialist share configurable.
 
-Role rotation and spell selection use existing equipment, faction and resources. Shatter and Ice Storm require multiple unobstructed enemies and a safe footprint at release. Healers coordinate reservations and hostile monks share a stun recovery window per target. Test additional subclass tactics and larger-scale performance before expanding the spell lists.
+Role rotation and spell selection use existing equipment, faction and resources. Shatter and Ice Storm require multiple unobstructed enemies and a safe footprint at release. Healers coordinate reservations and hostile monks share a stun recovery window per target. Test larger-scale performance, mixed raids and defensive positions before increasing the specialist budget.
 
 RimRealms – Bestiary owns the skywyrm arrival incident. Keep future monster raids in the add-on. Retain shared creature behavior, anatomy and compatibility for existing saves in Core.
 
