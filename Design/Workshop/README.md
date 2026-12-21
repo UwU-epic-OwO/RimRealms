@@ -2,7 +2,13 @@
 
 Extract the kit and open [index.html](index.html). The preview, gallery, stills and 720p trailer work offline. The page has no upload function. A source checkout may omit the video. The portable ZIP includes it.
 
-## Current Core update · v0.2.1
+## Current Core update · v0.2.2
+
+[Animated cover](RimRealms.gif) · [Author upload helper](../../Tools/WorkshopPreview/README.md)
+
+Wizard, Warlock and Magic Initiate spell choices are available under **Class features → Retrain character** for existing characters. This Core update also stabilizes targeting rings and corrects Time Stop at wide camera zooms. Ancestries and Bestiary are unchanged.
+
+## High magic showcase · v0.2.1
 
 [English Workshop text](Showcase/Workshop-English.txt) · [简体中文](Showcase/Workshop-ChineseSimplified.txt) · [Change notes](Showcase/Core-Change-Notes.txt) · [12 gallery GIFs](Showcase/)
 

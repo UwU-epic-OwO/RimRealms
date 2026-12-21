@@ -1,0 +1,23 @@
+[b]RimRealms Core v0.2.2 – Spell Choices & Targeting[/b]
+
+• Wizards can choose their Spell Mastery and Signature Spells. Each Signature Spell gets its own free cast every six colony hours.
+• Warlocks can choose one Mystic Arcanum spell at each rank from 6 to 9.
+• Magic Initiate now lets you choose a spell list, casting ability, two cantrips and one rank 1 spell. Take it again to learn from a different class.
+• Fixed flickering range indicators for Misty Step and other spells, including while paused.
+• Fixed the rectangular edge of Time Stop when zooming out with Camera+. The screen twist pauses while aiming so you can see exactly where your spell will land.
+
+[b]Existing characters[/b] — Open Class features → Retrain character to make your selections. If you have Magic Initiate, choose your new spells to replace the old force attack.
+
+Only Core needs updating. Ancestries and Bestiary are unchanged.
+
+[b]简体中文 · 核心模组 v0.2.2[/b]
+
+• 法师现在可以自选法术掌握和招牌法术。两道招牌法术各自每 6 个游戏小时可免费施放一次。
+• 邪术师现在可以为六至九环的秘法奥术各选一道法术。
+• 魔法入门现在可自选职业法术表、施法属性、两个戏法和一道一环法术。再次选取此专长时，可选择另一个职业的法术表。
+• 修复了迷踪步等法术的施法范围圈闪烁问题，暂停时也能稳定显示。
+• 修复了使用 Camera+ 拉远镜头后时间停止滤镜出现矩形边框的问题。瞄准时暂时关闭画面扭曲，方便精确选取目标。
+
+[b]旧存档提示[/b] — 在职业特性页面重训角色即可补选法术。已有魔法入门专长的角色需要重新选择法术，替代原有的力场攻击。
+
+本次只需更新核心模组，族裔与怪物图鉴无需更新。
