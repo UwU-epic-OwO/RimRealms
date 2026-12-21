@@ -1,0 +1,98 @@
+[h1]Your cook just took a level in Wizard.[/h1]
+Yesterday, Mara cooked rice for six. Today she learned Fire Bolt. Tomorrow, someone should probably move the chemfuel.
+
+[b]RimRealms – Dungeons & Drop Pods[/b] brings Dungeons & Dragons (D&D, DnD) to RimWorld with character building and real-time magic. Your colonists keep their backstories, skills and passions. What they become next is up to you.
+
+[b]12 classes • 48 subclasses • 20 levels • 362 spellbook entries[/b]
+RimWorld 1.7 • English / 简体中文 • Harmony + Vanilla Expanded Framework • No DLC required
+[url=https://youtu.be/KJo929rToOY]Watch The First Spark on YouTube[/url] • [url=https://github.com/UwU-epic-OwO/RimRealms]GitHub[/url]
+
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/3f9d51bb3a688af2eeb17b081404d81a3454e5b6/Design/Workshop/Media/build.png[/img]
+Open [b]Attributes[/b] and pick a first class for free. Earn XP through work and combat. Give your frontline Fighter a few levels of Wizard and see what happens.
+
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/3f9d51bb3a688af2eeb17b081404d81a3454e5b6/Design/Workshop/Media/character.gif[/img]
+
+Roll or buy six ability scores. Strength helps you hit harder and haul more. Wisdom helps when the freezer breaks down again.
+
+Plan all 20 levels, compare classes and choose feats and proficiencies.
+
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/3f9d51bb3a688af2eeb17b081404d81a3454e5b6/Design/Workshop/Media/battle.png[/img]
+The west door is down. Your Druid is a bear. That should buy you a few seconds.
+
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/3f9d51bb3a688af2eeb17b081404d81a3454e5b6/Design/Workshop/Media/bear.gif[/img]
+
+Use Action Surge to strike again. Have your Wizard line up a Lightning Bolt through the breach.
+
+Right-click abilities under [b]Martial[/b], [b]Spells[/b] or [b]Reactions[/b] to set automation where available. Pause it without losing your settings.
+
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/3f9d51bb3a688af2eeb17b081404d81a3454e5b6/Design/Workshop/Media/fireball.gif[/img]
+
+[i]An Evoker can spare allies from the blast. The fire spreading through the rice field is another matter.[/i]
+
+[h2]The raiders brought a Cleric[/h2]
+About one in five eligible raiders gets a class by default. Small raids are exempt. Enemy levels scale with your party. Adjust or disable this under [b]World rules → World & creatures[/b].
+
+Recruit a specialist to keep their level and rebuild them once before their next level.
+
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/3f9d51bb3a688af2eeb17b081404d81a3454e5b6/Design/Workshop/Media/colony.png[/img]
+Heal wounds without disturbing bionics. Summon an earth elemental to mine and haul. Open an Arcane Gate across the fields or load a Teleportation Circle for a trip to another settlement.
+
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/3f9d51bb3a688af2eeb17b081404d81a3454e5b6/Design/Workshop/Media/gate.gif[/img]
+
+A level 1 Cleric can prepare four leveled spells from the entire first-level list. Swap while undrafted and between casts. Each class has its own limit. Cantrips, innate magic and always-prepared spells are free to prepare.
+
+Slots recover individually once rested and conscious. Allow 24 colony hours, or six for Warlock pact slots. A sustained summon holds its slot until lost or dismissed.
+
+And if you ever [b]Wish[/b] for a legendary weapon, remember that somebody owns it.
+
+[url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Design/SpellCoverage.md]Browse all eight schools of magic[/url]
+
+[h2]Your mod list, now an adventuring party[/h2]
+Train a Dragonborn from [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3568994651]Joe’s DnD Xenotypes[/url] as a Paladin. At Paladin level 5, call a Faithful Steed and ride it with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3674332861]Giddy-Up 2 Continued[/url]. Both integrations work in Core. Joe’s xenotypes use Biotech.
+
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/c753357355f61b5698f62f9d32dd7808f3363ae5/Design/Workshop/Compatibility/Faithful-Steed.gif[/img]
+A Tabaxi can sprint to the rescue. After the fight, send a crafter to repair your Warforged.
+
+[i]We also filmed with Royalty, Biotech and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2925432336]Big and Small – Framework[/url] + [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2920751126]Genes & More[/url].[/i]
+
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/3f9d51bb3a688af2eeb17b081404d81a3454e5b6/Design/Workshop/Media/future.png[/img]
+[b]Planned for Core[/b]
+[list]
+[*]A storyteller that follows your party’s growth.
+[*]Clearer spell effects and richer sounds.
+[*]An endgame crisis for high-level parties.
+[*]Adventurers tailored to vanilla and modded factions.
+[/list]
+
+[b]Optional add-ons in development[/b]
+[b]Ancestries[/b] adds playable lineages and mixed heritage. [b]Bestiary[/b] brings wild monsters, caravan encounters and dungeons. No release dates yet.
+
+[b]Bestiary preview • mounted flight[/b]
+Train a sapphire skywyrm, soar across a river and aim its fiery breath from the saddle. Wild skywyrm visits require Bestiary. Riding requires Giddy-Up.
+
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/c753357355f61b5698f62f9d32dd7808f3363ae5/Design/Workshop/Compatibility/Skywyrm-Preview.gif[/img]
+
+[h2]Installing Core[/h2]
+Load [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url], RimWorld Core, [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013]Vanilla Expanded Framework[/url], then RimRealms. Back up existing saves first.
+
+[h2]Frequently asked questions[/h2]
+[b]Existing save?[/b] Back up first, check your pawns and reload. To remove Core, restore your backup.
+[b]Performance?[/b] Tested with 30 colonists on two maps for two in-game years. Results vary by mod list.
+[b]Combat Extended?[/b] Experimental.
+
+Please share reproduction steps, mod order and a redacted log in [url=https://steamcommunity.com/sharedfiles/filedetails/discussions/3860218979]Workshop discussions[/url].
+
+[url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/Compatibility.md]Compatibility guide[/url] • [url=https://github.com/UwU-epic-OwO/RimRealms/issues]Report a problem[/url]
+
+[h2]Credits[/h2]
+AI assisted coding and writing. Cover, banners and trailer title art used OpenAI image generation.
+
+Optional visuals include [url=https://steamcommunity.com/sharedfiles/filedetails/?id=1635901197]Facial Animation[/url] by Nals, [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3783859385]Pumpkin Hairstyles[/url] by Pumpkinlass and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2475965842]Show Me Your Hands[/url] by Mlie. Gameplay staged in a test colony.
+
+This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
+
+Class progression, combat and spells are adapted for RimWorld.
+
+Portions of the materials used to create this content/mod are trademarks and/or copyrighted works of Ludeon Studios Inc. All rights reserved by Ludeon. This content/mod is not official and is not endorsed by Ludeon.
+
+[url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/NOTICE.md]Rights and attribution[/url]
