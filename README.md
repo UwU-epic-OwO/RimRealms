@@ -1,5 +1,7 @@
 # RimRealms – Dungeons & Drop Pods
 
+[Watch The First Spark on YouTube](https://youtu.be/KJo929rToOY) · [Trailer credits](Design/Trailer/Credits.md)
+
 RimWorld 1.7.5041. Load [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077), Core, [Vanilla Expanded Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013), then RimRealms. DLC remains optional. Enable **RimRealms – Dungeons & Drop Pods** in Mods, restart, then select a pawn on a map and open **Attributes**. The former RimDND package ID, internal assembly and save keys are unchanged. Replace any previous installation in place. Make a backup before testing on a long-running save.
 
 Free, unofficial development project. Original contributions are licensed under [CC BY-NC-SA 4.0](LICENSE). See [rights and attribution](NOTICE.md) for the RimWorld and SRD terms.
