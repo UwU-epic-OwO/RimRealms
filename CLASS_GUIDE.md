@@ -115,13 +115,13 @@ Choose one free origin feat at your first character level. An improvement gives 
 
 ## Spellcasting
 
-[Wild Shape and transformations](Design/Transformations.md) · [Power words](README.md#power-words)
+[Wild Shape and transformations](Design/Transformations.md) · [Power words](Guides/Casting.md#power-words)
 
-[Passive switches and combat orders](README.md#passives-and-combat-orders) · [Per-spell Metamagic](README.md#metamagic)
+[Passive switches and combat orders](Guides/Combat.md#passives-and-combat-orders) · [Per-spell Metamagic](Guides/Casting.md#metamagic)
 
-Wizard 1 can call one persistent **Unseen Servant** to fight fires, handle basic tasks, haul and clean. Right-click Gentle Repose or Silence to cast as a ritual. See [casting and rituals](README.md#casting-and-rituals) for component costs, target restrictions and walking into range.
+Wizard 1 can call one persistent **Unseen Servant** to fight fires, handle basic tasks, haul and clean. Right-click Gentle Repose or Silence to cast as a ritual. See [casting and rituals](Guides/Casting.md#casting-and-rituals) for component costs, target restrictions and walking into range.
 
-Clerics start with three cantrips and five rank 1 spells. Learn higher prayers every odd Cleric level through 17, including a domain prayer, Gentle Repose and poison protection at 3, Greater Restoration at 9 and four tiers of resurrection starting at 5. See [Cleric magic](README.md#cleric-magic) for the full progression, ranges and healing rules.
+Clerics start with three cantrips and five rank 1 spells. Learn higher prayers every odd Cleric level through 17, including a domain prayer, Gentle Repose and poison protection at 3, Greater Restoration at 9 and four tiers of resurrection starting at 5. See [Cleric magic](Guides/Healing.md#cleric-magic) for the full progression, ranges and healing rules.
 
 Wizard and Sorcerer unlock the first group at rank 1, Scorching Ray at 3 and Haste at 5. Eldritch Knight and Arcane Trickster unlock them at 3, 7 and 13. Other classes can contribute slots without granting spells. Select a source for Fire Bolt when both INT and CHA are available. Open Spellbook from Attributes or Spells to learn newly unlocked Scorching Ray and Haste. Existing casters keep their previously unlocked spells.
 
@@ -135,9 +135,9 @@ Wizard and Sorcerer unlock the first group at rank 1, Scorching Ray at 3 and Has
 
 Ordinary spells have independent six-second cooldowns. Canceling a warmup releases the reserved slot. Fire Bolt and Scorching Ray require sight within 24 cells. Shots can hit allies or ignite terrain. Automated attacks need a visible engaged hostile or explicitly targeted wild animal within 8 / 16 / 24 cells and a clear lane for shots. Shield and Mage Armor reserve the final rank 1 slot by default.
 
-See [summoned allies](README.md#summoned-allies) for the class lists, ranks, focuses and work specialties of the five bound spirits.
+See [summoned allies](Guides/Companions.md#summoned-allies) for the class lists, ranks, focuses and work specialties of the five bound spirits.
 
-Shared slots recover in 24 colony hours. [Long-term summons](README.md#long-term-summons) hold the slot until the creature leaves, then recovery begins. Due slots wait until the caster is awake, standing, at least 50% conscious and rested. Pawns without a Rest need skip the rest check. Add all Wizard, Sorcerer, Bard, Cleric and Druid ranks. Add half of each Ranger and Paladin rank total rounded up. For Eldritch Knight and Arcane Trickster add one third of each rank total rounded down, or rounded up when it is the only casting class. Warlocks have a separate pool of Pact slots with six-hour returns. Eligible spells use free features first, then Pact slots, then shared slots. Mystic Arcana each return in 24 hours.
+Shared slots recover in 24 colony hours. [Long-term summons](Guides/Companions.md#long-term-summons) hold the slot until the creature leaves, then recovery begins. Due slots wait until the caster is awake, standing, at least 50% conscious and rested. Pawns without a Rest need skip the rest check. Add all Wizard, Sorcerer, Bard, Cleric and Druid ranks. Add half of each Ranger and Paladin rank total rounded up. For Eldritch Knight and Arcane Trickster add one third of each rank total rounded down, or rounded up when it is the only casting class. Warlocks have a separate pool of Pact slots with six-hour returns. Eligible spells use free features first, then Pact slots, then shared slots. Mystic Arcana each return in 24 hours.
 
 | Caster level | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -353,7 +353,7 @@ When loading an older save, duplicate training changes to an available proficien
 |---:|---|
 | 1 | **Divine Order** · choose one<br>• Thaumaturge · Medical Tend Quality +12%, Social Impact +10%<br>• Protector · Incoming Damage Factor -6%, Melee Damage Factor +10% |
 | 2 | **Channel Divinity** (active). You and each ally you can see within 5 cells heal up to 4–13 points of injury damage.<br>Shares Channel Divinity with Guided Strike.<br>**Divine Spark** · Spend Channel Divinity to mend an ally or sear a foe within 12 cells. The effect grows at levels 7, 13 and 18.<br>**Turn Undead** · Spend Channel Divinity to stun hostile shamblers, ghouls and bound dead within 8 cells for 6 seconds. Wisdom negates. |
-| 3 | **Choose a subclass** · Life, Light, Trickery, War<br>[Hold Person](README.md#saving-throws) |
+| 3 | **Choose a subclass** · Life, Light, Trickery, War<br>[Hold Person](Guides/Casting.md#saving-throws) |
 | 4 | [Feat or two ability points](#feats-and-epic-boons) |
 | 5 | **Sear Undead** · Turn Undead also deals 10 plus your Cleric level in radiant damage on a failed save. |
 | 6 | No new base feature. Check your subclass below. |
@@ -605,10 +605,10 @@ When loading an older save, duplicate training changes to an available proficien
 | Rank | Features and effects |
 |---:|---|
 | 1 | **Lay on Hands** (active). Spend 1 or 5 points to mend that many fresh injury points on yourself or an adjacent ally, or spend 5 points to clear poison. Your pool holds 5–100 points.<br><br>**Weapon Mastery** · Choose Slow, Topple, Push or Vex in the Martial tray. Any weapon can trigger your chosen effect once every 6 seconds. All classes share this mastery. |
-| 2 | **Fighting Style** · choose one<br>• Archery · Aiming Delay Factor -10%<br>• Dueling · Melee Damage Factor +10%<br>• Defense · Incoming Damage Factor -5%<br>• Two-Weapon Fighting · Melee Cooldown Factor -15%<br>• Great Weapon Fighting · A melee weapon weighing at least 2 kg deals 25% more damage on a direct hit.<br>• Thrown Weapon Fighting · Pila and other thrown weapons deal 8 extra damage on a direct hit. Explosions are unaffected.<br>• Unarmed Fighting · With empty hands, add 6 damage to each melee hit.<br>• Blind Fighting · In darkness or below 50% Sight, deal 25% more melee damage and take 25% less from adjacent attacks.<br>• Interception · With a weapon or physical shield, use your reaction to block 10 + proficiency damage from an adjacent ally’s weapon hit of 8 or more.<br>• Protection · With a physical shield, use your reaction to halve a weapon hit of 8 or more against an adjacent ally.<br>**Paladin's Smite** · Arm Smite for 30 seconds. Your next damaging melee weapon hit on a foe spends one rank 1 slot to deal 18 extra radiant damage. |
+| 2 | **Fighting Style** · choose one<br>• Archery · Aiming Delay Factor -10%<br>• Dueling · Melee Damage Factor +10%<br>• Defense · Incoming Damage Factor -5%<br>• Two-Weapon Fighting · Melee Cooldown Factor -15%<br>• Great Weapon Fighting · A melee weapon weighing at least 2 kg deals 25% more damage on a direct hit.<br>• Thrown Weapon Fighting · Pila and other thrown weapons deal 8 extra damage on a direct hit. Explosions are unaffected.<br>• Unarmed Fighting · With empty hands, add 6 damage to each melee hit.<br>• Blind Fighting · In darkness or below 50% Sight, deal 25% more melee damage and take 25% less from adjacent attacks.<br>• Interception · With a weapon or physical shield, use your reaction to block 10 + proficiency damage from an adjacent ally’s weapon hit of 8 or more.<br>• Protection · With a physical shield, use your reaction to halve a weapon hit of 8 or more against an adjacent ally.<br>**Paladin's Smite** · Arm Smite for 30 seconds. Your next damaging melee weapon hit on a foe spends one rank 1 slot to deal 18 extra radiant damage, or 27 against Fiends and Undead. |
 | 3 | **Choose a subclass** · Oath of Devotion, Oath of Glory, Oath of the Ancients, Oath of Vengeance<br>**Channel Divinity** · Spend a use to invoke your oath. Two uses, rising to three at level 11. Each returns after 6 colony hours. |
 | 4 | [Feat or two ability points](#feats-and-epic-boons) |
-| 5 | **Extra Attack** · cooldowns ÷2<br>**Faithful Steed** · Call a spirit mount for 24 colony hours. Gain 35% movement speed and 50% carrying capacity. The mount travels as an effect on its rider. |
+| 5 | **Extra Attack** · cooldowns ÷2<br>**Faithful Steed** · Once per colony day, call a spirit mount for free. With Giddy-Up, summon your Find Steed companion until dismissed or lost. Otherwise gain 35% movement speed and 50% carrying capacity for 24 hours. |
 | 6 | **Automatic** · You and allied colony pawns within 6 cells take 10% less attack damage. Multiple copies do not stack.<br>**Aura of Protection** · While awake and ready, you and allies within 6 cells gain your Charisma modifier on saves (at least +1) and take 10% less attack damage. Only the strongest copy applies. |
 | 7 | No new base feature. Check your subclass below. |
 | 8 | [Feat or two ability points](#feats-and-epic-boons) |
@@ -921,19 +921,19 @@ When loading an older save, duplicate training changes to an available proficien
 
 | Rank | Features and effects |
 |---:|---|
-| 1 | [Chill Touch and False Life](README.md#wizard-necromancy)<br>[Mage Hand, Find Familiar, Unseen Servant, Fog Cloud and Grease](README.md#wizard-conjuration)<br>[Fire Bolt, Mage Armor and Shield](#spellcasting)<br>**Ritual Adept** · Unseen Servant hauls and cleans indefinitely. Cast rituals without a spell slot. |
+| 1 | [Chill Touch and False Life](Guides/Healing.md#wizard-necromancy)<br>[Mage Hand, Find Familiar, Unseen Servant, Fog Cloud and Grease](Guides/Travel.md#wizard-conjuration)<br>[Fire Bolt, Mage Armor and Shield](#spellcasting)<br>**Ritual Adept** · Unseen Servant hauls and cleans indefinitely. Cast rituals without a spell slot. |
 | 2 | **Arcane Recovery** (active). Once every 24 colony hours restore one spent slot, highest eligible first. Maximum slot rank is half Wizard rank rounded up, capped at 5.<br>**Scholar** · Extract more research from each session. Research Speed +15% |
-| 3 | **Choose a subclass** · Abjuration, Divination, Evocation, Illusion<br>[Hold Person](README.md#saving-throws)<br>[Ray of Enfeeblement and Gentle Repose](README.md#wizard-necromancy)<br>[Misty Step, Web and Cloud of Daggers](README.md#wizard-conjuration)<br>[Scorching Ray](#spellcasting) |
+| 3 | **Choose a subclass** · Abjuration, Divination, Evocation, Illusion<br>[Hold Person](Guides/Casting.md#saving-throws)<br>[Ray of Enfeeblement and Gentle Repose](Guides/Healing.md#wizard-necromancy)<br>[Misty Step, Web and Cloud of Daggers](Guides/Travel.md#wizard-conjuration)<br>[Scorching Ray](#spellcasting) |
 | 4 | [Feat or two ability points](#feats-and-epic-boons) |
-| 5 | [Animate Dead and Vampiric Touch](README.md#wizard-necromancy)<br>[Summon Fey](README.md#wizard-conjuration)<br>[Haste](#spellcasting)<br>**Memorize Spell** · While undrafted, use Memorize all in your unfiltered spellbook to learn and prepare every new spell. |
+| 5 | [Animate Dead and Vampiric Touch](Guides/Healing.md#wizard-necromancy)<br>[Summon Fey](Guides/Travel.md#wizard-conjuration)<br>[Haste](#spellcasting)<br>**Memorize Spell** · While undrafted, use Memorize all in your unfiltered spellbook to learn and prepare every new spell. |
 | 6 | No new base feature. Check your subclass below. |
-| 7 | [Blight](README.md#wizard-necromancy)<br>[Dimension Door, Black Tentacles, Summon Elemental, Summon Construct and Summon Aberration](README.md#wizard-conjuration) |
+| 7 | [Blight](Guides/Healing.md#wizard-necromancy)<br>[Dimension Door, Black Tentacles, Summon Elemental, Summon Construct and Summon Aberration](Guides/Travel.md#wizard-conjuration) |
 | 8 | [Feat or two ability points](#feats-and-epic-boons) |
-| 9 | [Cloudkill, Steel Wind Strike and Teleportation Circle](README.md#wizard-conjuration) |
+| 9 | [Cloudkill, Steel Wind Strike and Teleportation Circle](Guides/Travel.md#wizard-conjuration) |
 | 10 | No new base feature. Check your subclass below. |
-| 11 | [Arcane Gate and Summon Fiend](README.md#wizard-conjuration) |
+| 11 | [Arcane Gate and Summon Fiend](Guides/Travel.md#wizard-conjuration) |
 | 12 | [Feat or two ability points](#feats-and-epic-boons) |
-| 13 | [Teleport](README.md#wizard-conjuration) |
+| 13 | [Teleport](Guides/Travel.md#wizard-conjuration) |
 | 14 | No new base feature. Check your subclass below. |
 | 15 | No new base feature. Check your subclass below. |
 | 16 | [Feat or two ability points](#feats-and-epic-boons) |
@@ -965,7 +965,7 @@ When loading an older save, duplicate training changes to an available proficien
 | Rank | Features and effects |
 |---:|---|
 | 3 | Starter attacks deal +2 damage per hit.<br>**Evocation Savant** · Evocation spells take 25% less time to cast.<br>**Potent Cantrip** · Each Fire Bolt and each beam of Scorching Ray deals 2 extra damage. |
-| 6 | **Sculpt Spells** · Fire Bolt and Scorching Ray spare pawns of your faction on direct impact. Fires can still spread. |
+| 6 | **Sculpt Spells** · Fire Bolt, Scorching Ray and area evocations spare pawns of your faction on direct impact. Fires can still spread. |
 | 10 | **Empowered Evocation** · Replace the +2 damage bonus to fire projectiles with your Intelligence modifier, with a minimum of +5. |
 | 14 | **Overchannel** · For 12 seconds, your fire projectiles deal 12 extra damage each. The first use each day is safe. Further uses inflict 8 more injury points each time. Enable risky uses to continue. |
 

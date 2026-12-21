@@ -1,0 +1,70 @@
+# Bestiary
+
+[RimRealms](../README.md) / [All guides](README.md)
+
+Optional content pack for wild monsters, encounters and expeditions. For mounts, see [riding dragons](Compatibility.md#riding-dragons).
+
+[RimRealms – Bestiary](#rimrealms--bestiary) · [Beyond the forest](#beyond-the-forest) · [Caravan expeditions](#caravan-expeditions) · [Wild skywyrms](#wild-skywyrms)
+
+## RimRealms – Bestiary
+
+![Owlbear, winter wolf and basilisk](../Screenshots/Bestiary.png)
+
+Load [Bestiary](../Addons/RimRealmsBestiary) after Core. Keep it enabled in saves with its animals or active quests.
+
+| Creature | Where to look | What to watch for |
+| --- | --- | --- |
+| Owlbear | Forest wildlife | A powerful grapple can pin prey in place. |
+| Winter wolf | Packs of two or three passing through cool regions | Its icy breath strikes enemies in a short cone. |
+| Basilisk | Solitary visitors in deserts, swamps and tropical regions | Meeting its gaze can briefly immobilize a pawn. |
+
+Passing monsters usually leave in a day or two. All three RimRealms species can be tamed. Train them to attack to use their powers in battle.
+
+## Beyond the forest
+
+![Troll, mimic, gelatinous cube, displacer beast and hydra](../Screenshots/Dungeons.png)
+
+| Creature | Where to look | How to fight it |
+| --- | --- | --- |
+| Troll | Woods, marshes and highlands | Fire and acid interrupt healing and limb regrowth for 10 seconds. |
+| Mimic | Vaults | An old chest can spring to life. True Seeing reveals it at up to 16 cells. Shooting the chest wounds the mimic inside. |
+| Gelatinous cube | Vaults | Break contact to escape digestion. A failed Dexterity save lets it hold you and corrode equipment for up to three seconds. Corrosion leaves at least one durability. |
+| Displacer beast | Forest and jungle wildlife | It evades one direct hit every six seconds. Explosions and Truesight bypass displacement. |
+| Hydra | Wetlands and tropical regions | Sever heads to reduce its bite attacks. Fire delays regrowth. Losing all five heads kills it. |
+
+These abilities describe the RimRealms variants. Menagerie supplies its own displacer beast when available. Medieval Overhaul can supply its ancient troll and rustic chest mimic.
+
+## Caravan expeditions
+
+The **Lantern Vault** has torchlit galleries, a flanking route and a guarded strongroom. **The Broken Keep** has a breached curtain wall, an exposed courtyard and classed outlaws. These quests enter the pool from day 16 at 650 threat points. Both use single-level surface maps. Where rough terrain leaves no safe footprint, the guards and loot appear outdoors.
+
+Guarded treasure quests give you 18 days to reach the site. Expect local monsters or a band of classed outlaws. Bring enough carrying capacity to take the loot home. Caravans can also run into hostile monsters on the trail.
+
+Under **World rules**, toggle wildlife, visitors, quest sites and caravan encounters independently. **Auto** prefers supported alternatives such as D&D Menagerie’s owlbear and basilisk, with their original powers and ecology. Ambiguous matches are skipped. **RimRealms** forces our version for our encounters. **Off** excludes a species from future Bestiary encounters. These choices leave existing animals and other mods’ spawns alone.
+
+## Wild skywyrms
+
+Install **RimRealms – Bestiary** as a separate mod after Core to enable wild visits. From a checkout, use the folder [Addons/RimRealmsBestiary](../Addons/RimRealmsBestiary). When upgrading, replace the old Core folder so no obsolete incident XML remains. Core retains the bodies and graphics for existing saves, tamed dragons and magic.
+
+![Adult skywyrms from left to right — sapphire, frost, storm and venom. The lower row shows storm skywyrms at three ages.](../Screenshots/ElementalSkywyrms.png)
+
+From day 15, a lone adult can visit a surface colony when local conditions suit it and no active threats are present. Visits are at least 30 days apart. The skywyrm hunts for food and usually moves on after a day or two. Protect livestock and send a skilled handler. Each failed taming attempt carries a 15% chance of retaliation.
+
+All four variants share one visit timer. Temperature and biome influence which can arrive. Modded biomes use temperature and any recognizable terrain names. Each dragon takes half damage from its own element.
+
+| Variant | Favored habitats | Adult breath |
+| --- | --- | --- |
+| Sapphire | Desert, arid shrubland | 24 fire damage in a 9-cell cone |
+| Frost | Tundra, ice, boreal forest | 24 cold damage in a 9-cell cone. Wounded targets slow for 2 seconds, adjusted by their stagger duration. |
+| Storm | Temperate woodland | 24 lightning damage in a 12-cell line |
+| Venom | Tropical forest and swamp | Up to 24% toxic buildup in a 9-cell cone, reduced by poison and toxic resistance |
+
+Taming stops the migration. Skywyrms eat meat and eggs, bear live young and learn through RimWorld’s animal training system. They cost no spell slot. To stop future visits, turn off **Allow rare visits from wild skywyrms** under **World rules → World & creatures**. Existing animals stay.
+
+| Age | What the dragon can do |
+| --- | --- |
+| Under 1 | A calf fights in melee. |
+| 1 to 3 | A juvenile breathes at half strength over 6 cells (8 for storm). Train **Attack** to unlock the command and **Auto breath**. |
+| 3 and up | Adult breath reaches full strength. Train **Guard** to unlock **Soar** for outdoor flights up to 15 cells. |
+
+Auto breath follows the dragon’s current enemy. Breath only affects visible hostiles. Flight and breath each recharge in six seconds. Both wings need at least half health for flight. Breath requires the same of the jaw and breath sac.

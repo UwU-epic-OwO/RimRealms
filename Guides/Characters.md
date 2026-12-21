@@ -1,0 +1,76 @@
+# Characters and progression
+
+[RimRealms](../README.md) / [All guides](README.md)
+
+[Class tables](../CLASS_GUIDE.md) · [Feats and epic boons](../CLASS_GUIDE.md#feats-and-epic-boons)
+
+Start with a colonist’s existing backstory, choose a first class and plan up to 20 levels across classes.
+
+[Character controls](#character-controls) · [Starting scores and world rules](#starting-scores-and-world-rules) · [Attributes](#attributes) · [Class progression](#class-progression) · [Proficiencies and expertise](#proficiencies-and-expertise) · [Base damage resistance](#base-damage-resistance) · [Character progression](#character-progression) · [In-game screenshots](#in-game-screenshots)
+
+## Character controls
+
+Open **Attributes** for a pawn's abilities and theme. Classed colonists get a larger sheet with in-place pages for class features, proficiencies, spells and all effects. When points are available, use + and − beside the scores on **Abilities**. Preview the effects, then apply one or more points. Unspent points carry over. Origins sits beneath the theme selector. The button beside the level crest opens the separate planner. The **Classes** command on the map opens the planner even between levels. **Level up** replaces it when enough XP is banked.
+
+## Starting scores and world rules
+
+[Character selection](../Screenshots/StartingScores.png) · [World rules](../Screenshots/CreationRules.png) · [Reroll and swap](../Screenshots/RollScores.png) · [Point buy](../Screenshots/BuyScores.png) · [Point buy after landing](../Screenshots/JoinScores.png) · [Reroll after landing](../Screenshots/LandedRoll.png)
+
+On **Create characters**, select a pawn. The six icons show their scores with backstory bonuses. Click an icon or **Ability scores** to edit. Choose two rows to swap their base values. **Roll new scores** generates another set, and **Roll again** repeats it when unlimited changes are allowed. The tabs keep separate drafts. **Apply scores** commits only the visible tab. Backstory bonuses, classes and earned improvements stay on their original abilities.
+
+Open **RimRealms rules** on that page or **Options → Mod settings → RimRealms** to edit the same global rules. They apply across colonies. Changing generation updates unedited starting candidates and future rolls. Saved rolls and confirmed starting choices remain intact.
+
+- **World rolls** default to 8–12 before backstories for all humanlike factions. The alternative rolls four six-sided dice separately for each ability and drops the lowest die. Animals normally vary by up to one point around their species template. You can also use world rolls for animal variation, centered on 10 or 12 respectively.
+- **Starting pawn selection** defaults to Unlimited. **After joining the colony** defaults to Once. Either can be Locked. Locked starting candidates can still be inspected.
+- **Once** gives each pawn one random alternative and one confirmed change. You can instead rearrange existing scores or use point buy. Cancel keeps the original scores and the same offered roll. Reloading a colony preserves that offer. A pawn leaving and returning keeps the same allowance.
+- **Point buy** starts at 8 in each ability with 27 points by default. Each step through 13 costs one point, then 14 and 15 cost two each. The global budget ranges from 15 to 42. Unspent points do not carry over to level-ups.
+- After landing or recruitment, open **Attributes → Edit base scores** while undrafted and out of combat. In Classes only mode, an unclassed pawn gets a separate command. Starting colonists and eligible colonists in older saves also get the joining allowance. It has no time limit. Neutral mode suspends editing.
+
+## Attributes
+
+- Select an ability to see the stat changes it contributes to. Shared effects show the combined adjustment from all relevant abilities. Hover a row for the source and formula. Accuracy ratings feed RimWorld's own probability curves. Percentage points (pp) modify a threshold directly.
+- **Origins** shows the natural roll, background contributions capped at +3 per score, and spent ability points in a separate column. The background cap does not consume earned points. Adult backgrounds can be added later. An existing pawn gets an origin on first use. Scores are saved with the pawn.
+- **All effects** lists the stats touched by the six abilities. Change shows the combined attribute adjustment before vanilla limits. Current shows the in-game value including other modifiers. Green means beneficial, red means detrimental. For example, less time between attacks is beneficial. Vanilla skills and passions remain on the Bio tab.
+- Click an origin row to jump to its ability.
+- **Options → Mod settings → RimRealms** offers Living world, Neutral (all 10s, retain class effects) and Classes only. The exclusion field accepts comma-separated race ThingDef names. Mode changes preserve origins.
+- Choose a sheet theme in the same settings. **Moonrise** is the default. **Ember** uses a sunset citadel and bronze trim. **Classic** keeps RimWorld's plain dark panels. Change individual pawns from their sheet, overview, planner or spellbook. Default follows the global choice.
+- Major effects improve at even scores. STR 14 and 15 both grant +28% melee damage, while STR 16 grants +48%. Minor effects such as carrying capacity improve at every point. Existing saves keep their rolled abilities and use the new effect schedules.
+
+## Class progression
+
+Select a free humanlike colonist on a map and use **Choose class**. The first level is free. Choose training and any class-specific options. Confirm to keep the level permanently. Later levels default to the last class. Use **Change class** to multiclass. A new class gains its own training at rank 3.
+
+- All twelve classes share a 20-level limit. Each class offers four subclasses at its own rank 3. See the [weapon comparisons and feedback guide](../Design/CombatFeedback.md) for damage values and how abilities signal a hit. See the [class guide](../CLASS_GUIDE.md) for individual benefits and decisions. Native skills, passions and origins stay intact.
+- Click a named feature to inspect its effects. **Compare classes** shows independent ranks. Click future classes on the timeline to test a different route. Predictions do not spend XP.
+- All learned proficiency bonuses grow together at character levels 5, 9, 13 and 17. Extra Attack divides melee and ranged cooldowns by the best unlocked multiplier. Multiple classes granting Extra Attack do not multiply it again.
+- Choose a [free origin feat](../Screenshots/OriginFeat.png) with your first class. Existing characters can claim it in **Class features**. A character receives only one across all classes.
+- At ranks 4, 8, 12 and 16, plus Fighter 6 and 14 and Rogue 10, choose a feat or take two free ability points. Find feats by name, effect or score. If a feat grants a [restricted point](../Screenshots/RestrictedFeat.png), choose an eligible score before committing. A fixed increase applies directly. At class rank 19 choose an epic boon.
+- Open **Class features → [Feats, styles & retraining](../Screenshots/Retraining.png)** to change training, styles, individual feature choices, feats and boons for free while undrafted and out of combat for 60 seconds. You can refund ordinary ASI points and reallocate them on the attribute sheet. Class ranks and subclasses stay fixed.
+- Battle Medic tends one fresh injury using one carried dose allowed by the patient's care policy. Durable improves natural healing. Neither uses Hit Dice. No furniture or special rest job is required.
+- See [all feat effects](../CLASS_GUIDE.md#feats-and-epic-boons) and the [revisit list](../Design/FeatReview.md) for adaptations awaiting further work.
+- Every 250 ticks, qualifying work grants 20 XP up to 2,000 per day. Recent hostile combat grants 50 XP instead, without a daily limit. Defeat XP is also uncapped. Hover the level crest for daily totals and the latest split. The [advancement table](../CLASS_GUIDE.md#experience) reaches level 20 at 355,000 XP. In developer mode use **DEV +level XP** for accelerated testing.
+- Active powers appear as pawn commands. Wild Shape replaces the visible body, portrait, physical scores and attacks. [Transformation rules and available bodies](../Design/Transformations.md). Most passive features translate directly into vanilla stat modifiers. [Hostile adventurers](Combat.md#hostile-adventurers) can use class powers in eligible raids.
+
+[First class](../Screenshots/ChooseClass.png) · [Subclass](../Screenshots/Subclass.png) · [Maneuver](../Screenshots/Maneuver.png) · [Spend points](../Screenshots/SpendPoints.png) · [Overview](../Screenshots/ClassOverview.png) · [Level 20](../Screenshots/Level20.png) · [Compare classes](../Screenshots/ClassPaths.png)
+
+## Proficiencies and expertise
+
+Open **Attributes → Proficiencies** to review all eleven proficiencies, live bonuses and next tier. Each can be learned once. Total character level sets every tier, including new proficiencies. Rogue 1 and 6, Bard 2 and 9, and Ranger 9 can double one existing proficiency, including future increases. If every known proficiency is already expert, the opportunity passes without another bonus. A first-level Rogue can upgrade the training selected on the same level.
+
+Older saves retain levels, banked full levels and fractional progress to the next level. Legacy duplicate training is replaced by the first unused option for that class where possible. Old expertise picks convert to the first eligible learned proficiency. Keep a backup before migrating.
+
+[Proficiencies](../Screenshots/Proficiencies.png) · [Expertise](../Screenshots/Expertise.png) · [XP and Cassandra estimates](../DESIGN.md#combat-xp-and-cassandra-classic)
+
+## Base damage resistance
+
+The overview combines Constitution and class levels into one resistance percentage. The planner previews how each class changes it. Armor, class features and temporary powers apply separately. RimWorld still handles injuries and body parts. See the [resistance guide](../CLASS_GUIDE.md#base-damage-resistance).
+
+## Character progression
+
+[Feat selection](../Screenshots/FeatChoice.png) · [Epic boon](../Screenshots/EpicBoon.png) · [Sorcerer powers](../Screenshots/SorcererPowers.png)
+
+## In-game screenshots
+
+![Strength and combined effects](../Screenshots/Strength.png)
+
+[Ember](../Screenshots/Dexterity.png) · [Classic](../Screenshots/Classic.png) · [Origins](../Screenshots/Origins.png) · [All effects](../Screenshots/AllEffects.png) · [Animal origins](../Screenshots/Animal.png) · [Animal curve](../Screenshots/AnimalCurve.png) · [Background and earned points](../Screenshots/HeroOrigins.png)

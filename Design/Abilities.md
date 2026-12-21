@@ -6,7 +6,7 @@ A War Cleric is recovering from a hammer swing when a raider reaches the doctor.
 
 That is the standard for a good conversion. Preserve the decision, the cost and the consequence. Use RimWorld to resolve the attack, the wound, the cover and the fallout.
 
-The [playable release](../README.md#combat-trays) implements the first set of these actions. This document also covers planned features. All numbers below are playtest settings.
+The [playable release](../Guides/Combat.md#combat-trays) implements the first set of these actions. This document also covers planned features. All numbers below are playtest settings.
 
 ## Three trays in the vanilla command strip
 

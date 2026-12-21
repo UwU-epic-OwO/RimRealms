@@ -92,13 +92,13 @@ Mara wears gold, the Druid wears green and the hostile specialist wears red. Pic
 | [Show Me Your Hands by Mlie](https://steamcommunity.com/sharedfiles/filedetails/?id=2475965842) | Readable weapon handling | Skip if hands compete with spell effects or linger on a replacement body. |
 | [Camera+ by Andreas Pardeike](https://steamcommunity.com/sharedfiles/filedetails/?id=867467808) | A closer crop without losing the subject | Lock the view during actions. Use normal zoom when explaining the UI. |
 
-The [project compatibility notes](../README.md#optional-mod-support-in-core) describe existing face and hand support. Hair and camera choices still need a visual check together. Keep CE, extra animation systems, texture overhauls, optional DLC and content packs out of the main demonstration. A separately labeled compatibility gallery can show them later.
+The [project compatibility notes](../Guides/Compatibility.md#optional-mod-support-in-core) describe existing face and hand support. Hair and camera choices still need a visual check together. Keep CE, extra animation systems, texture overhauls, optional DLC and content packs out of the main demonstration. A separately labeled compatibility gallery can show them later.
 
 **Credit template** — “Optional visuals in scenes [numbers] — [exact Workshop title] by [author] ([link]). Camera work — [tool and link]. These are optional. The other scenes show RimRealms with its required dependencies.” Replace the brackets from the saved active mod list. Put a short credit directly below an enhanced shot as well. If one mod appears in only one shot, say which one.
 
 ## Before making anything public
 
-- Keep the [hostile adventurer guide](../README.md#hostile-adventurers), Workshop copy and [mod metadata](../About/About.xml) aligned if the release scope changes.
+- Keep the [hostile adventurer guide](../Guides/Combat.md#hostile-adventurers), Workshop copy and [mod metadata](../About/About.xml) aligned if the release scope changes.
 - Explain the load order in text. Include backup guidance for existing colonies. Keep save removal and large mod-list support claims within the evidence. Label Combat Extended support experimental and list the tested interactions.
 - Explain that Core contains compatibility rules for selected third-party content. Ancestries and Bestiary supply additional content separately. Avoid promising a release date or linking to unpublished Workshop items.
 - Keep original artwork, captions, clean stills, compressed loops and a scene log together. Log game version, build revision, DLC, active mods, source save, any staged developer setup and visible effects per shot. Keep personal saves and raw logs private.

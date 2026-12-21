@@ -1,0 +1,72 @@
+# Ancestries
+
+[RimRealms](../README.md) / [All guides](README.md)
+
+Optional content pack for Biotech. See the [Core compatibility guide](Compatibility.md) if you use an existing race mod.
+
+[Playable ancestries](#playable-ancestries) · [Lineages and abilities](#lineages-and-abilities)
+
+## Playable ancestries
+
+**RimRealms – Ancestries** is an optional Biotech add-on. Install the [RimRealmsAncestors folder](../Addons/RimRealmsAncestors) beside the main mod in the game's Mods directory and enable it after RimRealms. Select a xenotype marked **(RimRealms)** while choosing starting colonists. Keep the module enabled for saves using it. Humans use the standard **Baseliner** option.
+
+![RimRealms ancestry portraits](../Screenshots/Ancestries.png)
+
+[View the same ten pawns from the side](../Screenshots/AncestriesEast.png)
+
+- **Aasimar** bear golden halos, see in darkness and resist radiant and necrotic attacks.
+- **Dwarves** have broad frames, heavy brows, dark vision and partial toxin resistance.
+- **Gnomes** are small, with pointed ears, delicate fingers, dark vision and reduced psychic sensitivity.
+- **Goliaths** have stone markings, a towering build and strong defenses against cold and injury. Watch for overheating.
+- **Halflings** are small and cheerful, with stomachs that resist food poisoning.
+- **Orcs** have powerful builds, tusks and dark vision. Impacts cannot stagger them.
+
+- **Dragonborn** inherit Fire Spew and ember scales. Both adapt to their chosen element. Protect them from the cold.
+- **Tieflings** inherit ember scales, dark vision, horns and a dexterous tail.
+- **Elves** have pointed ears, dark vision and reduced sleep needs. Their delicate bodies take more damage.
+
+## Lineages and abilities
+
+Open **Attributes → Ancestry** to compare powers and commit to a lineage. Use **Creature details** on the same page for anatomy, genes and damage defenses. A single-ancestry pawn starts with a working default. You can confirm it or choose a different path once, while undrafted and out of combat. Commitment is permanent. Gaining a class is optional for starting powers. Later unlocks use total character level across all classes.
+
+![Goliath lineage selection](../Screenshots/LineageChoices.png)
+
+| Ancestry | Choices and powers |
+| --- | --- |
+| Human | Choose Artisan, Scholar or Scout for work bonuses. Resourceful retries one failed save per day. |
+| Dwarf | Dwarven Toughness reduces incoming damage. Stonecunning doubles mining speed and reveals nearby hidden threats. |
+| Halfling | Luck rerolls a natural 1 on saves. Brave helps with fear. Nimbleness halves trap spring chance. |
+| Orc | Adrenaline Rush grants speed and temporary protection. Relentless Endurance can mend fresh wounds on collapse. It cannot undo instant death. |
+| Aasimar | Light and Healing Hands. At level 3, reveal Heavenly Wings, Inner Radiance or Necrotic Shroud. |
+| Goliath | Choose Cloud, Fire, Frost, Hill, Stone or Storm. Large Form unlocks at level 5. |
+| Dragonborn | Choose among ten dragon lineages and five damage types. Non-fire breath replaces the Fire Spew command. Flight unlocks at level 5. |
+| Elf | High, Wood or Drow spell progression, charm save advantage and protection from magical sleep. The Low Sleep gene represents trance. |
+| Gnome | Forest or Rock magic and advantage on Intelligence, Wisdom and Charisma saves. |
+| Tiefling | Infernal, Abyssal or Chthonic magic, with fire, poison or necrotic resistance respectively when ember scales are active. |
+
+Use the regular **Martial**, **Reactions** and **Spells** trays. Right-click supported powers to configure automatic use. Innate spells stay prepared and draw on their free casts before class slots. Most charges recover individually after 24 colony hours. Adrenaline Rush uses six hours. Recovery waits for the usual rest and consciousness checks.
+
+A mixed family chooses **one** tradition from its recognized origins. Before that choice the child has inherited biology but no bonus tradition. A breath weapon still requires the active breath gene. A lineage can change the element of inherited ember scales but cannot grant absent scales. Recognition does not copy spells, defenses or abilities from either parent.
+
+Core recognizes Joe’s xenotypes without Ancestries. Joe’s Wood Elf and Dark Elf use Wood and Drow magic respectively. Joe’s Dragonborn keep their provider’s own breath and defenses. Recognized dwarves and orcs use the corresponding RimRealms powers. Other xenotypes do not acquire a tradition through a similar name or an implanted gene.
+
+Joe’s Loxodons gain 25% carrying capacity while their trunk gene is active. Keen Smell reveals hidden foes within 12 cells, or 16 for Tordune. Tabaxi can sprint at double speed for six seconds and recharge by standing still for six seconds. Shifters gain temporary HP and 25% shorter melee recovery for a minute. Joe’s original gene abilities remain available.
+
+**Warforged and Undead** use the following rules in Core even without Ancestries.
+
+| Interaction | Joe’s Warforged | Joe’s Undead |
+| --- | --- | --- |
+| Wounds | Ordinary healing magic or a crafter’s field repair | Negative Energy Flood mends up to 24 injury points on an ally and grants 48 temporary HP |
+| Turn Undead | Unaffected | Hostile undead make a Wisdom save |
+| Death | Standard resurrection rules, including Gentle Repose | Joe’s Returning Soul handles revival. RimRealms blocks resurrection, Clone and Gentle Repose |
+| Animate Dead and Create Undead | Ineligible | Ineligible |
+
+Select an undrafted Warforged and choose **Repair** to assign a crafter or allow automatic repairs under Crafting. Five steel mend up to 25 points of fresh injuries. Repairs leave missing limbs, prosthetics, scars, diseases and chronic conditions alone. These rules follow the pawn’s current body. A shared gene or hybrid family name alone never makes a pawn a construct or undead.
+
+**Faction generation** is on by default. Under **World rules → World & creatures**, turn off **Include ancestries in factions** to stop new RimRealms arrivals. For ordinary adult pirates, outlanders and tribal pawns, each eligible Baseliner roll has a 20% chance of drawing from the new roster. Forced xenotypes, player selections and existing pawns are preserved. Other factions keep their own rules. Where Joe’s supplies an ancestry, RimRealms leaves its faction odds to Joe’s. Players can still select either version.
+
+**Families** use Biotech's own gene inheritance, including its metabolic limits. Only one frame size is expressed at a time, even if a child inherits two competing genes. Height changes the appearance of the pawn and clothing without changing body-part health or hit chance. The sheet records recognized genetic origins at birth, so a child can carry both family names even if it inherits few of one parent’s traits. Implanted xenogenes do not count as inherited powers. Birth records are prospective and do not reconstruct older family trees.
+
+The creature sheet distinguishes ancestry from current form. Powers and defenses belong to active genes. A hybrid can inherit the scales without the breath, and a new class never rewrites a colonist’s genes.
+
+Core recognizes Joe’s DnD Xenotypes without requiring this add-on. With both installed you can choose either provider’s xenotypes. Recognition adds no duplicate powers or resistances. Unrecognized humanlike races keep their own bodies and game labels.

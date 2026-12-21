@@ -1,0 +1,124 @@
+# Combat and automation
+
+[RimRealms](../README.md) / [All guides](README.md)
+
+Use the commands beside Draft to control powers in real time. This guide covers automatic reactions, defenses and conditions.
+
+[Combat trays](#combat-trays) · [Passives and combat orders](#passives-and-combat-orders) · [Combat reactions](#combat-reactions) · [Temporary HP and wards](#temporary-hp-and-wards) · [Combat conditions](#combat-conditions) · [Weapon Mastery and Barbarian paths](#weapon-mastery-and-barbarian-paths) · [Psionic combat](#psionic-combat) · [Hostile adventurers](#hostile-adventurers)
+
+## Combat trays
+
+Select a classed colonist and open **Martial**, **Spells** or **Reactions** beside the draft command. Only available categories appear. **Details** expands the compact controls into a decorated panel with descriptions. Neither view pauses combat. With multiple pawns selected, click the name to switch the acting pawn.
+
+- Left-click an ability to use it. Right-click to choose Off, Cautious, Balanced or Eager. Each menu explains the trigger. **Reserve last** protects the last charge or eligible slot from automatic use.
+- Automation starts off per ability and requires a drafted pawn. The **Auto** command pauses or resumes all automatic actions without changing individual preferences. Manual orders stay available. Reactions never open a prompt.
+- Action Surge and War Priest make an extra adjacent melee strike during recovery. Battle Masters choose their first maneuver during leveling and learn two more from Martial. Choices include Parry, Precision Attack, Quick Toss and Lunging Attack.
+- Automatic fire considers engaged hostiles and wild animals under a direct player attack order. Casters stand still to cast and can begin a projectile during weapon recovery. Aiming and firing bursts take priority. Cautious, Balanced and Eager reach 8, 16 and 24 cells. Bystanders and structures can block automatic fire. Grass is allowed and can ignite.
+- The first arcane spells are Fire Bolt, Mage Armor, Shield, Scorching Ray and self-targeted Haste. The spell tray shows shared slots by rank. Fire can hit allies and start fires. Automated attacks check the lane and target area again at release. Moving targets and spreading fire remain dangerous. Mage Armor protects the same body parts as normal steel plate for six colony hours. It has no damage limit or movement penalty. For each hit, compare the relevant armor rating with the best garment covering that part. If magic wins, only the spell rolls and apparel takes no wear. Otherwise the worn layers work normally. Helmets, shields and natural armor keep their usual roles.
+
+[Quick spells](../Screenshots/QuickSpells.png) · [Martial](../Screenshots/MartialTray.png) · [Spell details](../Screenshots/SpellTray.png) · [Shield settings](../Screenshots/ReactionTray.png)
+
+See the [weapon comparisons and feedback guide](../Design/CombatFeedback.md) for damage values and how abilities signal a hit. See the [class guide](../CLASS_GUIDE.md) for current mechanics. The [interactive prototype](../Design/AbilityTray.html), [magic design](../Design/Abilities.md) and [class conversions](../Design/ClassActions.md) also cover planned content.
+
+## Passives and combat orders
+
+In **Martial**, click a passive to switch it on or off. Free effects such as Sneak Attack, Frenzy, Assassinate, Battle Magic, Beguiling Magic, Eldritch Strike, Share Spells and Radiant Strikes start on. Reckless Attack starts off because the extra 35% melee damage comes with 20% more incoming attack damage. The passive switches are independent of the Auto pause.
+
+Radiant Strikes adds an 8-damage radiant hit after a damaging melee weapon attack. Paladin’s Smite spends a rank 1 slot for another 18 radiant damage. Its automation can wait for at least three, two or one available slot. Sneak Attack works with ranged and melee hits against a distracted or unsuspecting foe once every six seconds.
+
+For Trance of Order, an automatic caster checks the required roll **before** rolling. Trance raises rolls below 10 to 10. Cautious triggers if a natural roll of 8–10 is needed, Balanced covers 5–10 and Eager covers 2–10. An already certain success or a required roll of 11 or higher leaves the charge intact. Reserving the last use keeps this single-use ability manual.
+
+## Combat reactions
+
+Draft a classed colonist and open **Reactions**. Opportunity Attack uses the pawn’s normal melee attack when a visible enemy walks out of adjacency. It shares the six-second reaction timer. The fighter must be free to attack. Pause automation or disable the toggle to save your reaction.
+
+* **Polearm Master** also reacts on entry with a melee weapon. **Sentinel** halts movement for two seconds on a damaging opportunity hit and catches enemies using Withdraw or Step of the Wind. Direct teleports do not provoke.
+* **Shield Master** and **Protection** require a usable VEF off-hand shield or an equipped Combat Extended shield compatible with the current weapon. **Interception** also works with an equipped weapon. Shield belts, spell barriers and temporary HP never qualify.
+* **Death Ward**, **Rage of the Gods** and **Undying Sentinel** check a combat wound after armor and storyteller protection, in that order. Earlier wounds remain. Death Ward also stops an instant Power Word Kill. Disease, bleeding out and direct kills from other mods bypass the injury check.
+* **Searing Vengeance** heals up to 40 fresh injury points after you or an ally falls in combat within 12 cells. Self-recovery takes priority. RimWorld determines whether the patient can stand again.
+
+## Temporary HP and wards
+
+A [green bubble](../Screenshots/TemporaryHP.png) shows temporary HP. The eight gold lights show how much remains. Select the pawn for the exact amount, source and duration. Depletion breaks the bubble with a sound and a short message.
+
+Each pawn has one pool. A larger grant replaces the **remaining** amount and its duration. A smaller or equal grant leaves both unchanged. For example, if 6 of 16 points remain, a new grant of 8 leaves 8. When it breaks, the old 6 never return.
+
+| Source | Temporary HP | Duration |
+| --- | --- | --- |
+| False Life | 16 | 30 seconds. Automatic casting waits for an empty pool. |
+| Steps of the Fey | 8 after Misty Step | 30 seconds |
+| Celestial Resilience | Warlock level after a ranked Warlock spell | 30 seconds |
+| Dark One’s Blessing | Warlock level plus Charisma modifier, minimum bonus 1 | 30 seconds |
+| Inspiring Leader | Character level plus the higher Wisdom or Charisma modifier, minimum total 1 | 30 seconds |
+| Mantle of Inspiration | Twice the Bard’s Inspiration die size | 6 seconds |
+| Vitality of the Tree | 12 plus twice Barbarian level for the user, half for adjacent allies | Until Rage ends for the user, 6 seconds for allies |
+
+Bastion of Law, the draconic ward, Arcane Ward and an active Shield spell absorb eligible hits before temporary HP. Projected Ward draws on the protecting wizard’s Arcane Ward. Death Ward, magical armor, resistances and transformation vitality retain their own rules.
+
+## Combat conditions
+
+[See the combat markers in game](../Screenshots/Conditions.png). Select a pawn to see remaining time on the inspection panel. These effects work on ordinary raiders and wildlife as well as classed pawns.
+
+| Condition | What happens in combat |
+| --- | --- |
+| Frightened | The pawn flees its source or waits if it cannot escape. Intimidating Presence lasts 3 seconds and Abjure Foes lasts 5. |
+| Charmed | The pawn stops fighting and waits for 2 seconds. Beguiling Magic and Mantle of Majesty cannot change allegiance or overwrite an existing mental break. |
+| Restrained | The pawn cannot walk. Attacks still work at −4 melee and shooting accuracy rating. Dexterity saves have disadvantage. Nature’s Wrath and Branches of the Tree apply this effect. |
+| Prone | Trip, Topple and Battering Roots interrupt aim and briefly stop movement. The −4 accuracy penalty is shared with restraint. This represents lost footing without downing the pawn. |
+| Grappled | A Grappler’s unarmed hit holds a target for up to 3 seconds. Separation, losing consciousness or equipping a weapon breaks the grip. |
+
+A shorter overlapping control cannot end a longer one. Advantage and disadvantage cancel. Mindless Rage protects against fear and charm. Aura of Courage prevents fear and Aura of Devotion prevents charm. A drafted Fey Wanderer with Beguiling Twist enabled can use a reaction when a nearby creature saves against fear or charm. The closest eligible second foe must save against fear. This reaction respects the automation pause and cannot trigger another Twist.
+
+Sneak Attack checks for disabled, distracted or idle targets and adjacent combat-capable allies. Truesight dispels Nature’s Veil as well as revealing native invisibility. Other mods’ custom states need explicit support. Let active effects expire before removing the mod from a save.
+
+## Weapon Mastery and Barbarian paths
+
+Open **Martial → Weapon Mastery** on a Fighter, Barbarian, Paladin, Ranger or Rogue. Choose Slow, Topple, Push, Vex or Off. The choice applies to melee and ranged weapons and shares one six-second cooldown across classes. Slow is the default. You can change weapons without changing the effect.
+
+Barbarians can wear clothes, helmets and shield belts while using Unarmored Defense. Torso gear in RimWorld’s armor category disables it. At level 9 choose a Brutal Strike effect in Martial and enable Reckless Attack to use it. At level 13 the list expands. At level 17 a second choice lets you combine effects. Primal Champion adds four Strength and Constitution at level 20. Unspent points still use the normal pre-bonus limit.
+
+- Berserkers can switch Retaliation and Intimidating Presence on or off.
+- Wild Hearts can change both animal spirits between Rages. Their level choices set the initial spirits.
+- World Tree Barbarians grant temporary HP to themselves and adjacent allies when Rage begins. Branches pulls foes and Travel Along the Tree moves the Barbarian.
+- Zealots have a personal healing pool, a party buff and divine attacks. Fanatical Focus and Rage of the Gods are in Reactions.
+
+Relentless Rage attempts to heal fresh wounds after a Barbarian is downed. A successful save cannot undo death, restore a limb or guarantee the pawn can stand. Auto pause suspends this reaction.
+
+## Psionic combat
+
+Psi Warrior and Soulknife share a resource. With Royalty, eligible colonists gain a level-one psylink if they lack one. Existing psylinks keep their level. Native neural heat, gain modifiers and cooling apply. Without a native tracker, each pawn has twice their proficiency bonus in shared psionic dice. Each spent die returns separately after six colony hours once recovery requirements are met. Psychically deaf pawns cannot use these attacks or reactions.
+
+| Ability | Trigger | Base cost |
+| --- | --- | --- |
+| Protective Field · Fighter 3 | Block a physical hit against yourself or one ally in sight within 10 cells. One field can protect each hit. | 8 heat or 1 die |
+| Psionic Strike · Fighter 3 | Add force damage to a damaging weapon hit within 12 cells. | 6 heat or 1 die |
+| Guarded Mind · Fighter 10 | Halve incoming psychic damage. | Passive |
+| Psychic Blades · Rogue 3 | Add psychic damage to empty-handed melee hits up to once per second. Toggle in Martial. | Free |
+| Rend Mind · Rogue 17 | A damaging psychic blade forces an Intelligence save against a three-second stun. | 12 heat or 1 die |
+
+Select the field in **Reactions** or an attack in **Martial** to watch for the next qualifying hit for six seconds. A missed opportunity costs nothing. Right-click to automate or reserve the last use. Field thresholds are 24, 14 and 8 incoming damage. Attack thresholds are 70%, 35% and any remaining health. Pausing automation retains the settings.
+
+## Hostile adventurers
+
+Under **World rules → World & creatures**, choose the share of eligible raiders who gain classes. The default is **1 in 5**. You can also choose Off, 1 in 10 or Half. Small attacks below 400 adjusted points, quest raids and age-restricted groups are exempt. The standard raid letter identifies the strongest specialist and lists the other classes.
+
+The leader can match the highest level among classed adult colonists present on the map. The other adventurers can reach the rounded average of the top three, or all classed adults if fewer are present. For example, levels 16, 9 and 5 allow a level 16 leader and companions up to level 10. Unclassed colonies face level 1 specialists. RimWorld’s raid budget can reduce either levels or numbers. An elite group may bring fewer ordinary troops.
+
+The party draws from four roles, rotating through classes and matching equipment and skills. Raiders keep their original faction, weapons and orders. From level 3, members of the same class cycle through different subclasses before repeating. All player subclasses except Beast Master are available to raiders. A companion needs its own raid cost and departure rules first.
+
+| Role | Classes | Examples |
+| --- | --- | --- |
+| Front line | Barbarian, Monk, Paladin | Rage, Stunning Strike, healing by touch, protective auras |
+| Support | Bard, Cleric, Druid | Inspiration, group healing, Holy Aura, battlefield control |
+| Spellcasters | Sorcerer, Warlock, Wizard | Draconic defenses, weakening rays, Ice Storm |
+| Skirmishers | Fighter, Ranger, Rogue | Action Surge, Hunter’s Mark, Cunning Action |
+
+A Battle Master can parry a heavy blow, a War Cleric can guide an ally’s attack, and a Shadow Monk can close the gap. A foe who sees a spellcaster maintaining Hold Person on an ally can attack that caster to force concentration saves.
+
+Enemy casters spend spell slots and observe each spell’s normal cooldown. After a successful cast they can switch spells after 1.5 seconds, with a six-second pause after Shatter or Ice Storm. Shatter and Ice Storm require at least two visible targets. If a friendly pawn, prisoner or bystander moves into the blast during casting, the caster cancels without spending a slot. Hostile priests supply their own reusable holy symbol for Bless and Holy Aura. They cannot spend colony silver, cast Power Word Kill or permanently take control of colonists.
+
+Recruit a specialist to keep the build or open **Class features** to rebuild once before taking another level. Undraft them and let combat subside. Review each level in order and confirm at the end. Canceling leaves the original build intact. The rebuild preserves level, banked XP and base attributes.
+
+See the [live combat tests](../Design/AdventurerBalance.md) for four-on-four fights and ten-pirate raids.
+
+The **Bestiary** add-on adds wildlife, passing monsters, guarded treasure sites and caravan ambushes. Other mods still control their own creatures and events.

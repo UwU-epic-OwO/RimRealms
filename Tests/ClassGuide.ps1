@@ -120,13 +120,13 @@ foreach($name in @([RimDND.ClassCatalog]::Feats)+@([RimDND.ClassCatalog]::Boons)
 Write-GuideLine
 Write-GuideLine '## Spellcasting'
 Write-GuideLine
-Write-GuideLine '[Wild Shape and transformations](Design/Transformations.md) · [Power words](README.md#power-words)'
+Write-GuideLine '[Wild Shape and transformations](Design/Transformations.md) · [Power words](Guides/Casting.md#power-words)'
 Write-GuideLine
-Write-GuideLine '[Passive switches and combat orders](README.md#passives-and-combat-orders) · [Per-spell Metamagic](README.md#metamagic)'
+Write-GuideLine '[Passive switches and combat orders](Guides/Combat.md#passives-and-combat-orders) · [Per-spell Metamagic](Guides/Casting.md#metamagic)'
 Write-GuideLine ''
-Write-GuideLine 'Wizard 1 can call one persistent **Unseen Servant** to fight fires, handle basic tasks, haul and clean. Right-click Gentle Repose or Silence to cast as a ritual. See [casting and rituals](README.md#casting-and-rituals) for component costs, target restrictions and walking into range.'
+Write-GuideLine 'Wizard 1 can call one persistent **Unseen Servant** to fight fires, handle basic tasks, haul and clean. Right-click Gentle Repose or Silence to cast as a ritual. See [casting and rituals](Guides/Casting.md#casting-and-rituals) for component costs, target restrictions and walking into range.'
 Write-GuideLine
-Write-GuideLine 'Clerics start with three cantrips and five rank 1 spells. Learn higher prayers every odd Cleric level through 17, including a domain prayer, Gentle Repose and poison protection at 3, Greater Restoration at 9 and four tiers of resurrection starting at 5. See [Cleric magic](README.md#cleric-magic) for the full progression, ranges and healing rules.'
+Write-GuideLine 'Clerics start with three cantrips and five rank 1 spells. Learn higher prayers every odd Cleric level through 17, including a domain prayer, Gentle Repose and poison protection at 3, Greater Restoration at 9 and four tiers of resurrection starting at 5. See [Cleric magic](Guides/Healing.md#cleric-magic) for the full progression, ranges and healing rules.'
 Write-GuideLine ''
 Write-GuideLine 'Wizard and Sorcerer unlock the first group at rank 1, Scorching Ray at 3 and Haste at 5. Eldritch Knight and Arcane Trickster unlock them at 3, 7 and 13. Other classes can contribute slots without granting spells. Select a source for Fire Bolt when both INT and CHA are available. Open Spellbook from Attributes or Spells to learn newly unlocked Scorching Ray and Haste. Existing casters keep their previously unlocked spells.'
 Write-GuideLine
@@ -140,9 +140,9 @@ Write-GuideLine '| Haste | Rank 3 | 1 s | Concentrate for up to 20 s. Double you
 Write-GuideLine
 Write-GuideLine 'Ordinary spells have independent six-second cooldowns. Canceling a warmup releases the reserved slot. Fire Bolt and Scorching Ray require sight within 24 cells. Shots can hit allies or ignite terrain. Automated attacks need a visible engaged hostile or explicitly targeted wild animal within 8 / 16 / 24 cells and a clear lane for shots. Shield and Mage Armor reserve the final rank 1 slot by default.'
 Write-GuideLine
-Write-GuideLine 'See [summoned allies](README.md#summoned-allies) for the class lists, ranks, focuses and work specialties of the five bound spirits.'
+Write-GuideLine 'See [summoned allies](Guides/Companions.md#summoned-allies) for the class lists, ranks, focuses and work specialties of the five bound spirits.'
 Write-GuideLine ''
-Write-GuideLine 'Shared slots recover in 24 colony hours. [Long-term summons](README.md#long-term-summons) hold the slot until the creature leaves, then recovery begins. Due slots wait until the caster is awake, standing, at least 50% conscious and rested. Pawns without a Rest need skip the rest check. Add all Wizard, Sorcerer, Bard, Cleric and Druid ranks. Add half of each Ranger and Paladin rank total rounded up. For Eldritch Knight and Arcane Trickster add one third of each rank total rounded down, or rounded up when it is the only casting class. Warlocks have a separate pool of Pact slots with six-hour returns. Eligible spells use free features first, then Pact slots, then shared slots. Mystic Arcana each return in 24 hours.'
+Write-GuideLine 'Shared slots recover in 24 colony hours. [Long-term summons](Guides/Companions.md#long-term-summons) hold the slot until the creature leaves, then recovery begins. Due slots wait until the caster is awake, standing, at least 50% conscious and rested. Pawns without a Rest need skip the rest check. Add all Wizard, Sorcerer, Bard, Cleric and Druid ranks. Add half of each Ranger and Paladin rank total rounded up. For Eldritch Knight and Arcane Trickster add one third of each rank total rounded down, or rounded up when it is the only casting class. Warlocks have a separate pool of Pact slots with six-hour returns. Eligible spells use free features first, then Pact slots, then shared slots. Mystic Arcana each return in 24 hours.'
 Write-GuideLine
 Write-GuideLine '| Caster level | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |'
 Write-GuideLine '|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|'
@@ -255,16 +255,16 @@ foreach ($path in $paths) {
                 if ($variant -and $rank -eq [Math]::Max(3,$unlock)) { $row.Add($variant) }
             }
             if (!$sub -and $path -in 'Cleric','Wizard' -and $rank -eq 3) {
-                $row.Add('[Hold Person](README.md#saving-throws)')
+                $row.Add('[Hold Person](Guides/Casting.md#saving-throws)')
             }
             $arcane = !$sub -and $path -in 'Wizard','Sorcerer'
             if (!$sub -and $path -eq 'Wizard' -and $rank -in 1,3,5,7) {
                 $names = @{1='Chill Touch and False Life';3='Ray of Enfeeblement and Gentle Repose';5='Animate Dead and Vampiric Touch';7='Blight'}
-                $row.Add("[$($names[$rank])](README.md#wizard-necromancy)")
+                $row.Add("[$($names[$rank])](Guides/Healing.md#wizard-necromancy)")
             }
             if (!$sub -and $path -eq 'Wizard' -and $rank -in 1,3,5,7,9,11,13) {
                 $spatial = @{1='Mage Hand, Find Familiar, Unseen Servant, Fog Cloud and Grease';3='Misty Step, Web and Cloud of Daggers';5='Summon Fey';7='Dimension Door, Black Tentacles, Summon Elemental, Summon Construct and Summon Aberration';9='Cloudkill, Steel Wind Strike and Teleportation Circle';11='Arcane Gate and Summon Fiend';13='Teleport'}
-                $row.Add("[$($spatial[$rank])](README.md#wizard-conjuration)")
+                $row.Add("[$($spatial[$rank])](Guides/Travel.md#wizard-conjuration)")
             }
             $thirdCaster = $sub -in 'Eldritch Knight','Arcane Trickster'
             if (($arcane -and $rank -eq 1) -or ($thirdCaster -and $rank -eq 3)) {

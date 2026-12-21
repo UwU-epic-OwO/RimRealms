@@ -4,7 +4,7 @@ Proposed design for RimWorld 1.7.5041. All balance numbers are starting points f
 
 ## Current playtest
 
-The [live rules](README.md#class-progression) and [class guide](CLASS_GUIDE.md) cover the twelve classes and 48 subclasses. The first level is free. The shared cap is 20. Existing abilities, skills and passions stay intact. The following notes record earlier design proposals and future plans. Where they differ, the live guide takes precedence.
+The [live rules](Guides/Characters.md#class-progression) and [class guide](CLASS_GUIDE.md) cover the twelve classes and 48 subclasses. The first level is free. The shared cap is 20. Existing abilities, skills and passions stay intact. The following notes record earlier design proposals and future plans. Where they differ, the live guide takes precedence.
 
 ## Combat XP and Cassandra Classic
 
