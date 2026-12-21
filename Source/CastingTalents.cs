@@ -121,7 +121,7 @@ public sealed partial class OriginComp
             if(flame)wildFlame=true;
             else if(restore)RestoreCharge("sorcery",1);
             else {images=Math.Max(images,2);imagesEnd=Math.Max(imagesEnd,PowerTick+720);}
-            MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,flame?"Wild Magic · firestorm":restore?"Wild Magic · +1 point":"Wild Magic · doubles");
+            MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get(flame?"Wild Magic · firestorm":restore?"Wild Magic · +1 point":"Wild Magic · doubles"));
             Cue(BattleCue.Kindle);
         }
         WarlockRelease(id,rank);

@@ -53,8 +53,8 @@ public sealed partial class GameProbe
         var owner=subject.GetComp<OriginComp>();
         var stack=Find.WindowStack;
         if(frames==22){
-            var strip=stack.WindowOfType<CreationStrip>();
-            check(strip!=null && strip.Candidate==subject,"Vanilla page has controls for the selected candidate");
+            var candidate=CreationStrip.Candidate(roster);
+            check(candidate==subject,"Vanilla page has controls for the selected candidate");
             shot("StartingScores");
             opt.setupAccess=ScoreAccess.Locked;
             owner.OpenScores(true);
@@ -67,7 +67,7 @@ public sealed partial class GameProbe
         if(frames==26){
             var other=Find.GameInitData.startingAndOptionalPawns[1];
             roster.SelectPawn(other);
-            check(stack.WindowOfType<CreationStrip>().Candidate==other,"Follow vanilla selection changes");
+            check(CreationStrip.Candidate(roster)==other,"Follow vanilla selection changes");
             roster.SelectPawn(subject);
             stack.Add(new RulesWindow());
         }
@@ -92,7 +92,7 @@ public sealed partial class GameProbe
             Current.Game.InitData=priorInit;
         }
         if(frames==54){
-            check(stack.WindowOfType<CreationStrip>()==null,"Setup strip closes with page");
+            check(!roster.IsOpen,"Setup strip closes with page");
             check(owner.MayEditScores(false),"Separate recruitment allowance");
             firstOffer=owner.RequestRoll(false);
             check(firstOffer!=null && owner.RequestRoll(false).SequenceEqual(firstOffer),"Single recruitment roll cannot be fished");

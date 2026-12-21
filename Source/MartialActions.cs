@@ -168,7 +168,7 @@ public sealed partial class OriginComp
         float block=Math.Min(ParryPower,hit.Amount);
         hit.SetAmount(hit.Amount-block);
         Cue(BattleCue.Parry);
-        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,hit.Amount<=0?$"Parried {block:0.#}":$"Parry −{block:0.#} · {hit.Amount:0.#} left");
+        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get(hit.Amount<=0?$"Parried {block:0.#}":$"Parry −{block:0.#} · {hit.Amount:0.#} left"));
         return true;
     }
 
@@ -503,10 +503,10 @@ public sealed partial class OriginComp
                 var options=new List<FloatMenuOption>();
                 for(int i=0;i<Techniques.Length;i++){
                     int index=i;
-                    if(Knows(index))options.Add(new FloatMenuOption(TechniqueNames[index],()=>favoriteTechnique=index));
+                    if(Knows(index))options.Add(new FloatMenuOption(DisplayText.Get(TechniqueNames[index]),()=>favoriteTechnique=index));
                 }
-                options.Add(new FloatMenuOption("Clear favorite",()=>favoriteTechnique=-1));
-                Find.WindowStack.Add(new FloatMenu(options));
+                options.Add(new FloatMenuOption(DisplayText.Get("Clear favorite"),()=>favoriteTechnique=-1));
+                Find.WindowStack.Add(ChoiceMenu.Create(options));
             }
         };
     }

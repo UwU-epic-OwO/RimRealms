@@ -95,7 +95,7 @@ public sealed partial class OriginComp
             palmArmed=0;
             palmEnds=PowerTick+180;
             palmReady=PowerTick+360;
-            MoteMaker.ThrowText(victim.DrawPos,victim.Map,"Quivering Palm");
+            MoteMaker.ThrowText(victim.DrawPos,victim.Map,DisplayText.Get("Quivering Palm"));
             Cue(BattleCue.Strike);
         }
         if(attunedHits && elementReady<=PowerTick && TrainedElement){
@@ -234,10 +234,10 @@ public sealed partial class OriginComp
                     var choices=new List<FloatMenuOption>();
                     for(int i=0;i<ElementsList.Length;i++){
                         int k=i;
-                        choices.Add(new FloatMenuOption(ElementsList[k],MartialCalm || k==elementIndex?()=>{elementIndex=k;attunedHits=true;}:null));
+                        choices.Add(new FloatMenuOption(DisplayText.Get(ElementsList[k]),MartialCalm || k==elementIndex?()=>{elementIndex=k;attunedHits=true;}:null));
                     }
-                    choices.Add(new FloatMenuOption("Disable bonus hits",()=>attunedHits=false));
-                    Find.WindowStack.Add(new FloatMenu(choices));
+                    choices.Add(new FloatMenuOption(DisplayText.Get("Disable bonus hits"),()=>attunedHits=false));
+                    Find.WindowStack.Add(ChoiceMenu.Create(choices));
                 });
             if(build.Rank(C.Monk)>=6)yield return Button("elementBurst","Elemental Burst",FeatureArt.Ray,
                 $"Spend 2 Focus. Choose a foe within 12 cells. Enemies within 3 cells take {12+build.Rank(C.Monk)} {ElementsList[elementIndex]} damage. Dexterity halves. Recovers in 6s.",

@@ -243,7 +243,7 @@ public sealed partial class ClassWindow : Window
     {
         Text.Font=big ? GameFont.Medium : GameFont.Small;
         Text.Anchor=anchor; GUI.color=color;
-        Widgets.Label(new Rect(x,y,w,h),s.Truncate(w));
+        Widgets.Label(new Rect(x,y,w,h),DisplayText.Get(s).Truncate(w));
         GUI.color=Color.white;
     }
     static void Fill(float x,float y,float w,float h,Color color)=>Widgets.DrawBoxSolid(new Rect(x,y,w,h),color);

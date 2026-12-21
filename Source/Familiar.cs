@@ -80,7 +80,7 @@ public sealed class SpiritCat : ThingWithComps
     public override string GetInspectString()=>$"Find Familiar · {wizard?.LabelShort} · +10% Sight within 5 tiles";
     public override IEnumerable<Gizmo> GetGizmos(){
         yield return new Command_Action{
-            defaultLabel="Dismiss",defaultDesc="Release the familiar and end shared sight.",
+            defaultLabel=DisplayText.Get("Dismiss"),defaultDesc=DisplayText.Get("Release the familiar and end shared sight."),
             icon=FeatureArt.Atlas,iconTexCoords=FeatureArt.UV(FeatureArt.Recovery),action=()=>Destroy()
         };
     }

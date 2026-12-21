@@ -10,7 +10,7 @@ internal static class TravelArrival
 {
     internal static void Jump(Caravan caravan,PlanetTile target,bool circle){
         var actual=circle?target:WorldDestinations.Resolve(target);
-        if(actual!=target)Messages.Message("Teleport went astray. The party arrived at "+WorldDestinations.Label(actual)+".",caravan,MessageTypeDefOf.CautionInput,false);
+        if(actual!=target)Messages.Message(DisplayText.Get("Teleport went astray. The party arrived at "+WorldDestinations.Label(actual)+"."),caravan,MessageTypeDefOf.CautionInput,false);
         WorldDestinations.RecordVisit(actual);
         Move(caravan,actual);
     }
@@ -28,14 +28,14 @@ internal static class TravelArrival
         var options=new List<FloatMenuOption>();
         foreach(var obj in Find.WorldObjects.ObjectsAt(target)){
             if(obj is Caravan other && other!=caravan && other.IsPlayerControlled){
-                options.Add(new FloatMenuOption("CommandMergeCaravans".Translate()+" ("+other.LabelCap+")",
+                options.Add(new FloatMenuOption(DisplayText.Get("CommandMergeCaravans".Translate()+" ("+other.LabelCap+")"),
                     ()=>Merge(caravan,other)));
             }else if(obj is Settlement || obj is Site){
                 options.AddRange(obj.GetFloatMenuOptions(caravan));
             }
         }
-        if(options.Count>0)Find.WindowStack.Add(new FloatMenu(options));
-        Messages.Message(caravan.LabelCap+" arrived at "+WorldDestinations.Label(target)+".",caravan,MessageTypeDefOf.PositiveEvent,false);
+        if(options.Count>0)Find.WindowStack.Add(ChoiceMenu.Create(options));
+        Messages.Message(DisplayText.Get(caravan.LabelCap+" arrived at "+WorldDestinations.Label(target)+"."),caravan,MessageTypeDefOf.PositiveEvent,false);
     }
 
     static void Merge(Caravan caravan,Caravan other){

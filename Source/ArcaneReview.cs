@@ -37,13 +37,13 @@ public sealed partial class OriginComp
         int missing=Math.Min(2,HeroCapacity(C.Bard))-SongLeft;
         if(missing<=0)return;
         RestoreCharge("inspire",missing);
-        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,"Inspiration +"+missing);
+        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("Inspiration +"+missing));
     }
     void ValorStrike(ref DamageInfo hit){
         if(valorDie<=0 || inspiredUntil<=PowerTick || !Ready || hit.Weapon?.IsWeapon!=true)return;
         int extra=Rand.RangeInclusive(1,valorDie);
         hit.SetAmount(hit.Amount+extra);
-        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,"Valor +"+extra);
+        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("Valor +"+extra));
     }
     bool ArcaneReaction=>Ready && !AutoPaused && !Raging && reactionUntil<=PowerTick &&
         Caster.stances?.stunner?.Stunned!=true;

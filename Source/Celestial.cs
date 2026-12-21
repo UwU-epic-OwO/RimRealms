@@ -45,7 +45,7 @@ public sealed partial class SummonedPawn
     }
     Command_Action WingCommand(){
         var cmd=new Command_Action{
-            defaultLabel="Soar",defaultDesc="Fly up to 15 cells across open ground every 6 seconds. A roof blocks the flight. The spirit can still walk if a wing falls below half health.",
+            defaultLabel=DisplayText.Get("Soar"),defaultDesc=DisplayText.Get("Fly up to 15 cells across open ground every 6 seconds. A roof blocks the flight. The spirit can still walk if a wing falls below half health."),
             icon=DivineArt.Icon(67),groupable=false,
             action=()=>Find.Targeter.BeginTargeting(new TargetingParameters{
                 canTargetLocations=true,canTargetPawns=false,canTargetBuildings=false,

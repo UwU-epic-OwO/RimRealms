@@ -56,9 +56,9 @@ public sealed partial class OriginComp
             int rank=n;
             string reason=CastProblem("daggers",rank);
             string label=$"Rank {rank}   ·   {DaggerDamage(PactAvailable("daggers",rank)?PactTier:rank)} damage   ·   "+(reason??$"{CastSlots("daggers",rank)} slots left");
-            options.Add(new FloatMenuOption(label,reason==null?()=>AimGround("daggers",rank):null));
+            options.Add(new FloatMenuOption(DisplayText.Get(label),reason==null?()=>AimGround("daggers",rank):null));
         }
-        Find.WindowStack.Add(new FloatMenu(options));
+        Find.WindowStack.Add(ChoiceMenu.Create(options));
     }
     bool CanMoveDaggers(SpellField field,IntVec3 cell)=>field!=null && field==focusField && field.id=="daggers" &&
         Ready && !CastingSpell && PowerTick>=field.nextMove && PowerTick<field.end && field.center!=cell &&
@@ -125,18 +125,18 @@ public sealed partial class OriginComp
         if(id=="shadowCreation"){ChooseMaterial(rank);return;}
         if(id=="circle"){PlanJourney(true);return;}
         if(id=="teleport"){
-            Find.WindowStack.Add(new FloatMenu(new(){
-                new FloatMenuOption("Local teleport",()=>{if(!ChooseParty(rank))AimLanding(id,rank,null);}),
-                new FloatMenuOption("World teleport · assemble a party",()=>PlanJourney(false))
+            Find.WindowStack.Add(ChoiceMenu.Create(new(){
+                new FloatMenuOption(DisplayText.Get("Local teleport"),()=>{if(!ChooseParty(rank))AimLanding(id,rank,null);}),
+                new FloatMenuOption(DisplayText.Get("World teleport · assemble a party"),()=>PlanJourney(false))
             }));
             return;
         }
         if(CanCarryPassenger(id) && Caster.Spawned){
             var choices=Caster.Map.mapPawns.AllPawnsSpawned.Where(DoorPassenger)
-                .Select(p=>new FloatMenuOption("Take "+p.LabelShortCap+(p.Downed?" (downed)":""),()=>AimLanding(id,rank,p))).ToList();
+                .Select(p=>new FloatMenuOption(DisplayText.Get("Take "+p.LabelShortCap+(p.Downed?" (downed)":"")),()=>AimLanding(id,rank,p))).ToList();
             if(choices.Count>0){
-                choices.Insert(0,new FloatMenuOption("Travel alone",()=>AimLanding(id,rank,null)));
-                Find.WindowStack.Add(new FloatMenu(choices));
+                choices.Insert(0,new FloatMenuOption(DisplayText.Get("Travel alone"),()=>AimLanding(id,rank,null)));
+                Find.WindowStack.Add(ChoiceMenu.Create(choices));
                 return;
             }
         }

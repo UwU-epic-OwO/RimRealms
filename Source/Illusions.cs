@@ -38,7 +38,7 @@ public sealed partial class SpellStructure
     public override IEnumerable<Gizmo> GetGizmos(){
         foreach(var g in base.GetGizmos())yield return g;
         Command_Action Button(string label,string description,Action use)=>new Command_Action{
-            defaultLabel=label,defaultDesc=description,icon=DivineArt.Icon(69),groupable=false,action=use};
+            defaultLabel=DisplayText.Get(label),defaultDesc=DisplayText.Get(description),icon=DivineArt.Icon(69),groupable=false,action=use};
         if(ward=="guardsWards")yield return Button(trigger==0?"Ward · slow":"Ward · halt","Switch between a constant slowing field and a Wisdom save against immobilization every 6 seconds.",()=>trigger=1-trigger);
         if(ward=="magicMouth" || ward=="programmedIllusion" && !sprung)
             yield return Button("Trigger · "+Triggers[when],"Cycle through hostiles, visitors, colonists and anyone.",()=>when=(when+1)%4);
@@ -47,17 +47,17 @@ public sealed partial class SpellStructure
         if(ward=="magicMouth"){
             yield return Button("Set message",saying??"Write the words this mouth will speak.",()=>Find.WindowStack.Add(new MouthText(this)));
             yield return Button(listener?.LabelShort??"Whole colony","Choose a listener. A personal message appears over the listener on this map.",()=>{
-                var choices=new List<FloatMenuOption>{new("Whole colony",()=>listener=null)};
+                var choices=new List<FloatMenuOption>{new(DisplayText.Get("Whole colony"),()=>listener=null)};
                 foreach(var p in Map.mapPawns.FreeColonistsSpawned)choices.Add(new FloatMenuOption(p.LabelShort,()=>listener=p));
-                Find.WindowStack.Add(new FloatMenu(choices));
+                Find.WindowStack.Add(ChoiceMenu.Create(choices));
             });
         }
         if(ward=="projectImage")yield return Button("Scout","Inspect the image’s visible foes.",()=>{
             if(!Spawned)return;
             var targets=Nearby(12).Where(p=>p.HostileTo(Faction.OfPlayer) && !p.IsPsychologicallyInvisible() &&
                 p.GetComp<OriginComp>()?.HiddenFromSearch!=true).Select(p=>new FloatMenuOption(p.LabelShort,()=>CameraJumper.TryJumpAndSelect(p))).ToList();
-            if(targets.Count==0)targets.Add(new FloatMenuOption("All is quiet.",()=>{}));
-            Find.WindowStack.Add(new FloatMenu(targets));
+            if(targets.Count==0)targets.Add(new FloatMenuOption(DisplayText.Get("All is quiet."),()=>{}));
+            Find.WindowStack.Add(ChoiceMenu.Create(targets));
         });
     }
     internal Pawn[] Nearby(int radius)=>GenRadial.RadialDistinctThingsAround(Position,Map,radius,true).OfType<Pawn>()
@@ -68,9 +68,9 @@ public sealed partial class SpellStructure
         public MouthText(SpellStructure a){rune=a;words=a.saying??"";doCloseX=true;forcePause=true;}
         public override Vector2 InitialSize=>new(510,170);
         public override void DoWindowContents(Rect rect){
-            Widgets.Label(new Rect(0,0,400,28),"Magic Mouth · spoken message");
+            Widgets.Label(new Rect(0,0,400,28),DisplayText.Get("Magic Mouth · spoken message"));
             words=Widgets.TextField(new Rect(0,35,rect.width,34),words,100);
-            if(Widgets.ButtonText(new Rect(0,83,160,32),"Bind message")){
+            if(Widgets.ButtonText(new Rect(0,83,160,32),DisplayText.Get("Bind message"))){
                 rune.saying=words.Trim().Replace("<","").Replace(">","");
                 Close();
             }
@@ -111,8 +111,8 @@ public sealed partial class OriginComp
             var found=group.FirstOrDefault(a.Responds);
             if(found==null)return;
             string words=string.IsNullOrWhiteSpace(a.saying)?found.LabelShortCap+" approaches.":a.saying+" · "+found.LabelShort;
-            if(a.listener==null)Messages.Message("Magic Mouth · "+words,found,MessageTypeDefOf.NeutralEvent,false);
-            else if(a.listener.Spawned && a.listener.Map==map)MoteMaker.ThrowText(a.listener.DrawPos,map,words);
+            if(a.listener==null)Messages.Message(DisplayText.Get("Magic Mouth · "+words),found,MessageTypeDefOf.NeutralEvent,false);
+            else if(a.listener.Spawned && a.listener.Map==map)MoteMaker.ThrowText(a.listener.DrawPos,map,DisplayText.Get(words));
             else return;
             CombatFeedback.Play(BattleCue.Focus,a.DrawPos,map);
             a.alert=now+1800;

@@ -1,0 +1,84 @@
+[h1]你家厨师刚刚兼职了一级法师。[/h1]
+昨天，玛拉还在给六个人煮米饭。今天，她学会了火焰箭。明天……要不先把灶台旁边的化合燃料搬走吧？
+
+[b]RimRealms · 地下城与空投舱[/b] 把《龙与地下城》（D&D / DnD）的角色养成和法术带进《环世界》。小人还记得自己的童年，技能和热情也都在。至于以后当战士、学魔法，还是白天种地晚上变熊，全看你怎么培养。
+
+[b]12 个职业 · 48 个子职业 · 20 级成长 · 362 条法术记录[/b]
+适用 RimWorld 1.7，内置简体中文。需要 Harmony 和 Vanilla Expanded Framework，无需 DLC。
+[url=https://youtu.be/KJo929rToOY]观看实机预告《第一缕火花》[/url] · [url=https://github.com/UwU-epic-OwO/RimRealms]GitHub 项目主页[/url]
+
+[h2]从一张角色卡开始[/h2]
+选中殖民者，打开「属性」，免费选择第一个职业。平时干活、打仗都能攒经验。你可以让战士一路练到满级，也可以让他学几级法师，顶着火力闪现到对面。
+
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/3f9d51bb3a688af2eeb17b081404d81a3454e5b6/Design/Workshop/Media/character.gif[/img]
+
+六项属性可以掷骰、交换或购点。力量影响近战伤害和负重，感知则关系到精神崩溃临界值。冷库又断电了？感知高点，兴许还能撑一会儿。
+
+在职业路线里提前查看后续特性。每次升级只需决定眼下这一级，未来的规划可以随时调整。
+
+[h2]西门破了。好在门口站着一头熊。[/h2]
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/3f9d51bb3a688af2eeb17b081404d81a3454e5b6/Design/Workshop/Media/bear.gif[/img]
+
+战士用「动作如潮」追击，德鲁伊化身灰熊堵门，法师找好角度，让一道闪电穿过整排袭击者。
+
+战斗时，打开下方的「武技」「法术」或「反应」。左键手动使用，右键调整支持的自动施放选项。需要潜心布阵时可以一键暂停自动施放，原来的设置都会保留。
+
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/3f9d51bb3a688af2eeb17b081404d81a3454e5b6/Design/Workshop/Media/fireball.gif[/img]
+
+[i]塑形法术可以让队友避开火球的直接伤害。至于着火的稻田，它有自己的想法。[/i]
+
+[b]对面也带了牧师。[/b] 除小规模袭击外，默认约五分之一符合条件的袭击者会拥有职业。敌方冒险者的等级会随你的队伍成长。你可以在「世界与生物」中调整比例或关闭这个功能。招募后可以保留对方的等级，并在再次升级前重选一次职业路线。
+
+[h2]法术也能用来过日子[/h2]
+用治疗法术闭合伤口，保留辛苦装上的仿生肢体。召唤土元素挖矿搬砖，架一道奥术之门横穿农田，或者在传送法阵里装好人和物资，直接去另一座聚落做生意。
+
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/3f9d51bb3a688af2eeb17b081404d81a3454e5b6/Design/Workshop/Media/gate.gif[/img]
+
+没玩过跑团？记住两件事就够了。
+
+[list]
+[*][b]准备名额[/b]决定这次出门带什么。比如 1 级牧师已经知道自己能用的全部牧师法术，可以从中准备 4 个有环阶的法术。未征召且未施法时可以更换。戏法、天赋法术和始终准备的法术不占名额。
+[*][b]法术位[/b]决定还能放几次。普通法术位用掉后分别计时，24 个游戏小时后，施法者清醒且休息充足时恢复。邪术师的契约法术位只需 6 个游戏小时。长期召唤占用的法术位要等召唤物离开后才开始恢复。
+[/list]
+
+还有，许愿要一件传说级武器之前，最好先想想它的主人愿不愿意。
+
+[url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Design/SpellCoverage.md]查看八大学派的法术目录（英文）[/url]
+
+[h2]后续计划[/h2]
+核心模组将继续打磨法术特效与音效。我们还在规划专属故事叙述者、能让满级队伍头疼的终局危机，以及各派系风格不同的冒险者，包括其他模组添加的派系。
+
+另外两个独立扩展正在开发中。「血脉」将加入可选种族和混血遗传，「怪物图鉴」将加入野外怪物、巨龙、商队遭遇和地下城。新派系和其他位面也在探索中。以上内容暂未定档。
+
+[h2]安装与常见问题[/h2]
+请依次加载 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url]、游戏本体及已启用的官方扩展、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013]Vanilla Expanded Framework[/url]，最后加载 RimRealms。
+
+[b]老存档能加吗？中途能删吗？[/b]
+我们用已有存档做过测试。请先单独备份，加入模组后检查角色并另存、重载一次。暂不支持中途安全移除。想移除时请恢复安装前的备份。
+
+[b]影响性能吗？[/b]
+我们用 30 名殖民者、两张地图跑过两个游戏年的测试。实际表现取决于殖民地规模和模组组合。反馈卡顿时，请说明从什么时候开始、当时有多少角色以及他们在做什么。
+
+[b]其他模组呢？[/b]
+配合 Giddy-Up 可以骑乘召唤坐骑。[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3568994651]Joe’s DnD Xenotypes[/url] 中受支持的异种人也能使用相应血脉能力。Combat Extended 兼容性仍在测试中。
+
+[b]遇到问题？[/b]
+欢迎在 [url=https://steamcommunity.com/sharedfiles/filedetails/discussions/3860218979]创意工坊讨论区[/url] 或 [url=https://github.com/UwU-epic-OwO/RimRealms/issues]GitHub[/url] 用中文或英文反馈。请附复现步骤、版本和模组加载顺序。分享日志前请清除个人信息。
+
+[h2]制作与致谢[/h2]
+开发、文案和汉化使用了 AI 辅助。封面、章节横幅和预告片标题画面使用 OpenAI 图像生成工具制作。截图和动图来自测试殖民地实机录制。
+
+预告片和演示使用了以下可选外观模组，游玩时无需安装。
+[list]
+[*]Nals 的 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=1635901197]Facial Animation[/url]
+[*]Pumpkinlass 的 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3783859385]Pumpkin Hairstyles[/url]
+[*]Mlie 的 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2475965842]Show Me Your Hands[/url]
+[/list]
+
+This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
+
+Class progression, combat and spells are adapted for RimWorld.
+
+Portions of the materials used to create this content/mod are trademarks and/or copyrighted works of Ludeon Studios Inc. All rights reserved by Ludeon. This content/mod is not official and is not endorsed by Ludeon.
+
+[url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/NOTICE.md]许可与署名[/url]

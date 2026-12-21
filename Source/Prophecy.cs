@@ -143,37 +143,37 @@ internal sealed class ProphecyWindow : OracleWindow
     protected override void DrawOracle(Rect r){
         var gold=new Color(1f,.82f,.51f);
         Text.Font=GameFont.Medium;GUI.color=gold;
-        Widgets.Label(new Rect(6,0,r.width-60,40),id=="augury"?"Augury   ·   The coming day":id=="commune"?
-            $"Commune   ·   {3-asked.Count} questions left":id=="contactPlane"?"Contact Other Plane   ·   Seven days":"Divination   ·   Seven days");
+        Widgets.Label(new Rect(6,0,r.width-60,40),DisplayText.Get(id=="augury"?"Augury   ·   The coming day":id=="commune"?
+            $"Commune   ·   {3-asked.Count} questions left":id=="contactPlane"?"Contact Other Plane   ·   Seven days":"Divination   ·   Seven days"));
         GUI.color=Color.white;Text.Font=GameFont.Small;
-        Widgets.Label(new Rect(6,47,r.width-12,62),"Scheduled events can still be cancelled. Cycles show when an event is possible. The storyteller can choose new events at any time.");
+        Widgets.Label(new Rect(6,47,r.width-12,62),DisplayText.Get("Scheduled events can still be cancelled. Cycles show when an event is possible. The storyteller can choose new events at any time."));
         float top=111;
         if(id=="commune"){
-            Widgets.Label(new Rect(6,top,r.width-12,28),"Ask about the coming seven days.");
+            Widgets.Label(new Rect(6,top,r.width-12,28),DisplayText.Get("Ask about the coming seven days."));
             top+=30;
             for(int i=0;i<questions.Length;i++){
                 if(asked.Count>=3)break;
                 var rect=new Rect(5+i%2*r.width/2,top+i/2*35,r.width/2-10,32);
-                if(asked.Contains(i))Widgets.Label(rect,"✓ "+questions[i]);
-                else if(Widgets.ButtonText(rect,questions[i]))Ask(i);
+                if(asked.Contains(i))Widgets.Label(rect,DisplayText.Get("✓ "+questions[i]));
+                else if(Widgets.ButtonText(rect,DisplayText.Get(questions[i])))Ask(i);
             }
             if(asked.Count<3)top+=110;
         }
         float width=r.width-24;
-        float height=answers.Sum(a=>Text.CalcHeight(a,width)+12);
+        float height=answers.Sum(a=>Text.CalcHeight(DisplayText.Get(a),width)+12);
         Widgets.BeginScrollView(new Rect(4,top,r.width-8,r.height-top-58),ref scroll,new Rect(0,0,width,height));
         try{
             float y=0;
             foreach(string line in answers){
                 GUI.color=line.EndsWith("?") || line.StartsWith("Scheduled")?gold:Color.white;
-                float h=Text.CalcHeight(line,width);
-                Widgets.Label(new Rect(0,y,width,h),line);
+                float h=Text.CalcHeight(DisplayText.Get(line),width);
+                Widgets.Label(new Rect(0,y,width,h),DisplayText.Get(line));
                 y+=h+12;
             }
         }finally{GUI.color=Color.white;Widgets.EndScrollView();}
-        if(Widgets.ButtonText(new Rect(5,r.height-44,r.width*.58f,38),id=="commune"?"Check colony health and morale":id=="contactPlane"?"Rank nearby enemies":"Inspect the chosen area")){
+        if(Widgets.ButtonText(new Rect(5,r.height-44,r.width*.58f,38),DisplayText.Get(id=="commune"?"Check colony health and morale":id=="contactPlane"?"Rank nearby enemies":"Inspect the chosen area"))){
             Close();local();
         }
-        if(Widgets.ButtonText(new Rect(r.width*.65f,r.height-44,r.width*.34f,38),"Close"))Close();
+        if(Widgets.ButtonText(new Rect(r.width*.65f,r.height-44,r.width*.34f,38),DisplayText.Get("Close")))Close();
     }
 }

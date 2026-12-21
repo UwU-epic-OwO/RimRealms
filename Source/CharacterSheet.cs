@@ -47,11 +47,11 @@ internal sealed partial class CharacterSheet
     internal static void ShowConjuration(Pawn p)=>BookFor(p).ShowSchool("Conjuration","daggers");
     internal static SpendPoints Draft(Pawn p)=>For(p).Allocation;
     SpendPoints Allocation=>draft??=new SpendPoints(comp);
-    void Label(Rect r,string text,Color color,bool big=false,TextAnchor anchor=TextAnchor.MiddleLeft){
+    void Label(Rect r,string text,Color color,bool big=false,TextAnchor anchor=TextAnchor.MiddleLeft,bool raw=false){
         Text.Font=big?GameFont.Medium:GameFont.Small;Text.Anchor=anchor;GUI.color=color;
-        var shown=text.Truncate(r.width);
+        var shown=(raw?text:DisplayText.Get(text)).Truncate(r.width);
         Widgets.Label(r,shown);
-        if(text!=shown)TooltipHandler.TipRegion(r,text);
+        if((raw?text:DisplayText.Get(text))!=shown)TooltipHandler.TipRegion(r,raw?text:DisplayText.Get(text));
         GUI.color=Color.white;Text.Font=GameFont.Small;Text.Anchor=TextAnchor.UpperLeft;
     }
     bool Tab(Rect r,string name,bool active=false,bool accent=false){
@@ -66,7 +66,7 @@ internal sealed partial class CharacterSheet
         OverviewWash(new Rect(-100,44,w+200,110),Shade);
         var b=comp.Build;
         GUI.DrawTexture(new Rect(26,13,84,84),PortraitsCache.Get(pawn,new Vector2(128,128),Rot4.South,cameraZoom:1.45f));
-        Label(new(116,21,w-611,37),pawn.LabelShortCap,Gold,true);
+        Label(new(116,21,w-611,37),pawn.LabelShortCap,Gold,true,raw:true);
         Label(new(116,58,w-610,27),comp.FormTitle??comp.ClassLabel,Paper);
         float crest=w-480;
         FeatureArt.Draw(FeatureArt.Level,crest,19,70);
@@ -74,7 +74,7 @@ internal sealed partial class CharacterSheet
         var plan=new Rect(crest+76,20,209,39);
         if(Tab(plan,comp.Earned?"Level up   ›":"Class planner   ›",false,true))comp.OpenPlanner();
         Label(new(plan.x,61,plan.width,24),comp.Capped?"Maximum level":$"{b.XP:N0} / {b.Cost:N0} XP",Style.Muted,false,Mid);
-        TooltipHandler.TipRegion(new Rect(crest,16,291,76),comp.XpSummary);
+        TooltipHandler.TipRegion(new Rect(crest,16,291,76),DisplayText.Get(comp.XpSummary));
         comp.ThemeButton(new Rect(w-178,20,142,32));
         if(Tab(new(w-178,54,142,32),"Origins",page==SheetPage.Origins))page=SheetPage.Origins;
         OverviewRule(32,93,w-64);

@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <RimDND_Attributes>Attributes</RimDND_Attributes>
+  <RimRealms_DivinationSchool>Divination</RimRealms_DivinationSchool>
+  <RimRealms_LightDomain>Light</RimRealms_LightDomain>
+  <RimRealms_SlowMastery>Slow</RimRealms_SlowMastery>
+  <RimRealms_StoryBonus>Ability bonuses (combined backstory cap of +3 per ability)</RimRealms_StoryBonus>
+  <RimRealms_StoryClass>Applies after choosing a class.</RimRealms_StoryClass>
 </LanguageData>

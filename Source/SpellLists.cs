@@ -75,6 +75,12 @@ internal static class SpellLists
         return bonus.TryGetValue((c,sub),out var extra) && extra.Contains(id)?Math.Max(3,level):0;
     }
 
+    internal static bool Always(C c,string sub,int level,string id){
+        if(level>=3 && bonus.TryGetValue((c,sub),out var gifts) && gifts.Contains(id))return true;
+        if(c==C.Bard && sub=="Lore" && level>=6 && id is "shield" or "spirits")return true;
+        if(c==C.Wizard)return level>=18 && id is "armor" or "misty" || level>=20 && id is "haste" or "animate";
+        return c==C.Warlock && level>=11 && id is "gate" or "teleport" or "sun" or "trueReturn";
+    }
     internal static string Label(C c,string sub)=>c is C.Fighter or C.Rogue?sub:c.ToString();
     internal static Ability Stat(C c)=>c switch{
         C.Fighter or C.Rogue or C.Wizard=>Ability.INT,

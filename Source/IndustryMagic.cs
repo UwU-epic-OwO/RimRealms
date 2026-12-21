@@ -62,7 +62,7 @@ public sealed partial class OriginComp
         driver.workLeft=0;
         fabricationTable=null;fabricationBill=null;fabricationUntil=0;
         CombatFeedback.Play(BattleCue.Grace,Caster.DrawPos,Caster.Map);
-        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,"Fabricated");
+        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("Fabricated"));
     }
     static readonly (string id,int tier,int count)[] Materials={
         ("WoodLog",5,75),("Cloth",5,50),("BlocksGranite",5,60),("BlocksLimestone",5,60),
@@ -80,10 +80,10 @@ public sealed partial class OriginComp
             var d=DefDatabase<ThingDef>.GetNamedSilentFail(material.id);
             if(d==null)continue;
             int amount=CreationYield(material.id,rank);
-            choices.Add(new FloatMenuOption(amount>0?$"{d.LabelCap} × {amount}":$"{d.LabelCap} · requires rank {material.tier}",
+            choices.Add(new FloatMenuOption(DisplayText.Get(amount>0?$"{d.LabelCap} × {amount}":$"{d.LabelCap} · requires rank {material.tier}"),
                 amount>0?()=>{if(CastingSpell)return;creationMaterial=d.defName;AimLanding("shadowCreation",rank,null);}:null));
         }
-        Find.WindowStack.Add(new FloatMenu(choices));
+        Find.WindowStack.Add(ChoiceMenu.Create(choices));
     }
     void CreationRanks(){
         var choices=new List<FloatMenuOption>();
@@ -91,31 +91,31 @@ public sealed partial class OriginComp
             int rank=n;
             if(Capacity(rank)==0)continue;
             string problem=CastProblem("shadowCreation",rank);
-            choices.Add(new FloatMenuOption($"Rank {rank} · "+(problem??CastCost("shadowCreation",rank)),problem==null?()=>ChooseMaterial(rank):null));
+            choices.Add(new FloatMenuOption(DisplayText.Get($"Rank {rank} · "+(problem??CastCost("shadowCreation",rank))),problem==null?()=>ChooseMaterial(rank):null));
         }
-        if(choices.Count>0)Find.WindowStack.Add(new FloatMenu(choices));
+        if(choices.Count>0)Find.WindowStack.Add(ChoiceMenu.Create(choices));
     }
     void WeatherChoices(bool dangerous=false){
         var menu=new List<FloatMenuOption>();
         foreach(var d in SkyWard.Options(Caster.Map).Where(d=>SkyWard.Dangerous(d)==dangerous).OrderBy(d=>d.label)){
             var weather=d;
-            menu.Add(new FloatMenuOption(d.LabelCap+" · "+d.modContentPack?.Name,()=>{
+            menu.Add(new FloatMenuOption(DisplayText.Get(d.LabelCap+" · "+d.modContentPack?.Name),()=>{
                 if(CastingSpell)return;
                 chosenWeather=weather.defName;
                 AimLanding("weather",8,null);
             }));
         }
         if(!dangerous && SkyWard.Options(Caster.Map).Any(SkyWard.Dangerous))
-            menu.Add(new FloatMenuOption("Dangerous weather…",()=>WeatherChoices(true)));
-        if(menu.Count>0)Find.WindowStack.Add(new FloatMenu(menu));
-        else Messages.Message("No eligible weather on this map.",MessageTypeDefOf.RejectInput,false);
+            menu.Add(new FloatMenuOption(DisplayText.Get("Dangerous weather…"),()=>WeatherChoices(true)));
+        if(menu.Count>0)Find.WindowStack.Add(ChoiceMenu.Create(menu));
+        else Messages.Message(DisplayText.Get("No eligible weather on this map."),MessageTypeDefOf.RejectInput,false);
     }
     bool ValidIndustry(string id,int rank,IntVec3 cell){
         if(id=="shadowCreation")return CreationYield(creationMaterial??"WoodLog",rank)>0;
         if(id=="weather")return SkyWard.Options(Caster.Map).Any(d=>d.defName==chosenWeather);
         if(id!="fabricate")return true;
         if(StartFabrication(cell.GetEdifice(Caster.Map) as Building_WorkTable))return true;
-        Messages.Message("No eligible production job. Check ingredients, reservations, skill and bill restrictions. You keep the slot.",Caster,MessageTypeDefOf.RejectInput,false);
+        Messages.Message(DisplayText.Get("No eligible production job. Check ingredients, reservations, skill and bill restrictions. You keep the slot."),Caster,MessageTypeDefOf.RejectInput,false);
         return false;
     }
 }

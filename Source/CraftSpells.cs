@@ -237,7 +237,7 @@ public sealed class IllusorySign : Building
     public override string GetInspectString()=>(string.IsNullOrEmpty(message)?"An unwritten seal":message)+
         "\nFades in "+(Math.Max(0,expires-GenTicks.TicksGame)/60000f).ToString("0.00")+" colony days";
     public override IEnumerable<Gizmo> GetGizmos(){
-        yield return new Command_Action{defaultLabel="Write message",defaultDesc="Change the words hidden in this seal.",
+        yield return new Command_Action{defaultLabel=DisplayText.Get("Write message"),defaultDesc=DisplayText.Get("Change the words hidden in this seal."),
             groupable=false,icon=TexButton.Rename,action=()=>Find.WindowStack.Add(new Inscription(this))};
         yield return TransitCircle.Button("Dismiss","Erase the seal and its message.",()=>{if(Spawned)Destroy(DestroyMode.Vanish);});
     }
@@ -248,10 +248,10 @@ public sealed class IllusorySign : Building
         public override UnityEngine.Vector2 InitialSize=>new UnityEngine.Vector2(500,175);
         internal Inscription(IllusorySign sign){seal=sign;draft=sign.message;doCloseX=true;absorbInputAroundWindow=true;}
         public override void DoWindowContents(UnityEngine.Rect r){
-            Widgets.Label(new UnityEngine.Rect(0,0,r.width,30),"Illusory Script");
+            Widgets.Label(new UnityEngine.Rect(0,0,r.width,30),DisplayText.Get("Illusory Script"));
             draft=Widgets.TextField(new UnityEngine.Rect(0,34,r.width,32),draft,120,null);
-            if(Widgets.ButtonText(new UnityEngine.Rect(0,85,130,35),"Cancel"))Close();
-            if(Widgets.ButtonText(new UnityEngine.Rect(r.width-130,85,130,35),"Inscribe")){
+            if(Widgets.ButtonText(new UnityEngine.Rect(0,85,130,35),DisplayText.Get("Cancel")))Close();
+            if(Widgets.ButtonText(new UnityEngine.Rect(r.width-130,85,130,35),DisplayText.Get("Inscribe"))){
                 if(seal.Spawned)seal.message=draft.Trim().Replace('<','‹').Replace('>','›');
                 Close();
             }

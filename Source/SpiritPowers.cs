@@ -29,7 +29,7 @@ public sealed partial class SummonedPawn
     Command_Toggle SpiritToggle(){
         var gift=Gift(champion?"construct":SpiritId??Aspect);
         return new Command_Toggle{
-            defaultLabel=gift.name,defaultDesc=gift.detail+(NativeSpiritBody && def.defName!=Seraph?"\n"+OrganName+" must have at least half health.":""),icon=DivineArt.Icon(gift.icon),
+            defaultLabel=DisplayText.Get(gift.name),defaultDesc=DisplayText.Get(gift.detail+(NativeSpiritBody && def.defName!=Seraph?"\n"+OrganName+" must have at least half health.":"")),icon=DivineArt.Icon(gift.icon),
             isActive=()=>!powerOff,toggleAction=()=>powerOff=!powerOff
         };
     }
@@ -82,7 +82,7 @@ public sealed partial class SummonedPawn
                 !GenSight.LineOfSight(guard.Position,ally.Position,ally.Map,true))continue;
             guard.SpendGift(360,BattleCue.Block);
             hit.SetAmount(System.Math.Max(0,hit.Amount-24));
-            MoteMaker.ThrowText(ally.DrawPos,ally.Map,"Interpose");
+            MoteMaker.ThrowText(ally.DrawPos,ally.Map,DisplayText.Get("Interpose"));
             return;
         }
     }

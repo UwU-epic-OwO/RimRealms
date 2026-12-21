@@ -71,6 +71,6 @@ public sealed partial class OriginComp
                     break;
             }
         }
-        if(things.Length==0)MoteMaker.ThrowText(cell.ToVector3Shifted(),map,"Nothing detected");
+        if(things.Length==0)MoteMaker.ThrowText(cell.ToVector3Shifted(),map,DisplayText.Get("Nothing detected"));
     }
 }

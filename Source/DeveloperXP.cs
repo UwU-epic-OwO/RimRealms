@@ -30,8 +30,8 @@ public sealed partial class OriginComp
         if(targets.FirstOrDefault()!=this)return null;
         return new Command_Action
         {
-            defaultLabel="DEV: Add XP",
-            defaultDesc="Grant experience to selected classed colonists. Choose their levels in the class planner.",
+            defaultLabel=DisplayText.Get("DEV: Add XP"),
+            defaultDesc=DisplayText.Get("Grant experience to selected classed colonists. Choose their levels in the class planner."),
             icon=FeatureArt.Atlas,iconTexCoords=FeatureArt.UV(FeatureArt.ASI),
             action=()=>Find.WindowStack.Add(new DeveloperXPWindow(targets))
         };
@@ -55,18 +55,18 @@ public sealed partial class OriginComp
         {
             float w=r.width,half=(w-10)/2;
             string who=targets.Length==1?targets[0].Caster.LabelShortCap.ToString():$"{targets.Length} colonists";
-            Widgets.Label(new Rect(0,0,w-30,30),"DEV: Add XP  ·  "+who);
-            Widgets.Label(new Rect(0,32,w,52),"Each colonist receives up to the XP needed for level 20. Choose each new level in the class planner.");
-            if(Widgets.ButtonText(new Rect(0,88,half,36),"Enough for next level"))Apply(null);
-            if(Widgets.ButtonText(new Rect(half+10,88,half,36),"Enough for level 20"))Apply(int.MaxValue);
-            if(Widgets.ButtonText(new Rect(0,132,half,36),"+1,000 XP"))Apply(1000);
-            if(Widgets.ButtonText(new Rect(half+10,132,half,36),"+10,000 XP"))Apply(10000);
+            Widgets.Label(new Rect(0,0,w-30,30),DisplayText.Get("DEV: Add XP  ·  "+who));
+            Widgets.Label(new Rect(0,32,w,52),DisplayText.Get("Each colonist receives up to the XP needed for level 20. Choose each new level in the class planner."));
+            if(Widgets.ButtonText(new Rect(0,88,half,36),DisplayText.Get("Enough for next level")))Apply(null);
+            if(Widgets.ButtonText(new Rect(half+10,88,half,36),DisplayText.Get("Enough for level 20")))Apply(int.MaxValue);
+            if(Widgets.ButtonText(new Rect(0,132,half,36),DisplayText.Get("+1,000 XP")))Apply(1000);
+            if(Widgets.ButtonText(new Rect(half+10,132,half,36),DisplayText.Get("+10,000 XP")))Apply(10000);
             input=Widgets.TextField(new Rect(0,180,half,36),input);
             if(int.TryParse(input,out int amount) && amount>0)
             {
-                if(Widgets.ButtonText(new Rect(half+10,180,half,36),"Add custom XP"))Apply(amount);
+                if(Widgets.ButtonText(new Rect(half+10,180,half,36),DisplayText.Get("Add custom XP")))Apply(amount);
             }
-            else Widgets.Label(new Rect(half+10,186,half,30),"Enter a positive whole number.");
+            else Widgets.Label(new Rect(half+10,186,half,30),DisplayText.Get("Enter a positive whole number."));
         }
 
         void Apply(int? amount)
@@ -80,7 +80,7 @@ public sealed partial class OriginComp
                 count++;
                 total+=granted;
             }
-            Messages.Message(count==0?"No XP needed for that level.":$"Granted {total:N0} XP in total to {count} colonist{(count==1?"":"s")}.",MessageTypeDefOf.NeutralEvent,false);
+            Messages.Message(DisplayText.Get(count==0?"No XP needed for that level.":$"Granted {total:N0} XP in total to {count} colonist{(count==1?"":"s")}."),MessageTypeDefOf.NeutralEvent,false);
             Close();
         }
     }

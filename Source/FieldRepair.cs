@@ -59,32 +59,32 @@ public sealed class SpiritMechanic : WorkGiver_Scanner
         var spirit=p as SummonedPawn;
         var origin=p.GetComp<OriginComp>();
         return new Command_Action{
-            defaultLabel=Automatic(p)?"Repair · Auto":"Repair",
-            defaultDesc=(spirit==null?"Five steel mend up to 25 points of fresh injury. Missing parts, implants and scars are left alone.":
+            defaultLabel=DisplayText.Get(Automatic(p)?"Repair · Auto":"Repair"),
+            defaultDesc=DisplayText.Get((spirit==null?"Five steel mend up to 25 points of fresh injury. Missing parts, implants and scars are left alone.":
                 p.def.defName==SummonedPawn.Terra?"One stone chunk rebuilds a lost part or mends up to 25 damage.":
                 "One industrial component replaces a lost part. Five steel mend up to 25 damage.")+
                 "\nUndraft and choose a crafter. Automatic repairs use the Crafting work priority.\n"+
-                (spirit?.RepairStatus??origin.WarforgedRepairStatus),
+                (spirit?.RepairStatus??origin.WarforgedRepairStatus)),
             icon=ThingDefOf.Steel.uiIcon,groupable=false,
             action=()=>{
                 var list=new List<FloatMenuOption>{
-                    new(Automatic(p)?"Stop automatic repairs":"Allow automatic repairs",()=>{
+                    new(DisplayText.Get(Automatic(p)?"Stop automatic repairs":"Allow automatic repairs"),()=>{
                         if(spirit!=null)spirit.AutoRepair=!spirit.AutoRepair;
                         else origin.autoWarforgedRepair=!origin.autoWarforgedRepair;
                     })
                 };
-                if(!Available(p))list.Add(new FloatMenuOption("Undraft and wait for a safe opportunity",null));
+                if(!Available(p))list.Add(new FloatMenuOption(DisplayText.Get("Undraft and wait for a safe opportunity"),null));
                 else if(Target(p,true)!=null || Target(p,false)!=null){
                     foreach(var worker in p.Map.mapPawns.FreeColonistsSpawned.Where(w=>w!=p && Capable(w))
                         .OrderByDescending(w=>w.skills.GetSkill(SkillDefOf.Crafting).Level)){
                         var job=Plan(worker,p,true);
                         string label=worker.LabelShortCap+" · Crafting "+worker.skills.GetSkill(SkillDefOf.Crafting).Level+" · "+(spirit?.RepairCost??"5 steel");
-                        list.Add(new FloatMenuOption(label+(job==null?" unavailable":""),
+                        list.Add(new FloatMenuOption(DisplayText.Get(label+(job==null?" unavailable":"")),
                             job==null?null:()=>worker.jobs.TryTakeOrderedJob(job,JobTag.Misc)));
                     }
-                    if(list.Count==1)list.Add(new FloatMenuOption("No available crafter",null));
-                }else list.Add(new FloatMenuOption("No damage to repair",null));
-                Find.WindowStack.Add(new FloatMenu(list));
+                    if(list.Count==1)list.Add(new FloatMenuOption(DisplayText.Get("No available crafter"),null));
+                }else list.Add(new FloatMenuOption(DisplayText.Get("No damage to repair"),null));
+                Find.WindowStack.Add(ChoiceMenu.Create(list));
             }
         };
     }

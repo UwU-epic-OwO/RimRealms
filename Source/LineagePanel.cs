@@ -18,7 +18,7 @@ internal sealed class InnateBook : Window
     public override void DoWindowContents(Rect rect){
         if(!owner.CanAdvance || !owner.HasBook){Close();return;}
         owner.PawnStyle.Paint(rect.size);
-        Widgets.Label(new Rect(36,24,rect.width-75,32),owner.HeritageName+"   ·   Innate spells");
+        Widgets.Label(new Rect(36,24,rect.width-75,32),DisplayText.Get(owner.HeritageName+"   ·   Innate spells"));
         book.Draw(new Rect(36,64,rect.width-72,rect.height-102));
     }
 }
@@ -92,7 +92,7 @@ public sealed partial class AttributeTab
                 string title=families.Length>1 && path!=family?family+" · "+path:path;
                 FeatureArt.Draw(Mark(family,path),7,r.y+4,32);
                 Label(44,r.y,width-47,40,title,selected?Gold:locked&&!current?Muted:Light);
-                TooltipHandler.TipRegion(r,title+(current?" · Active":""));
+                TooltipHandler.TipRegion(r,DisplayText.Get(title+(current?" · Active":"")));
                 if(Widgets.ButtonInvisible(r)){previewFamily=family;previewPath=path;detailScroll=Vector2.zero;}
             }
         }finally{Widgets.EndScrollView();}
@@ -110,9 +110,9 @@ public sealed partial class AttributeTab
         if(families.Length>1)detail+="\n\nChoose one tradition. Inherited genes from both parents remain in effect.";
         var body=new Rect(x,y+70,w,Math.Max(46,area.height-121));
         Text.Font=GameFont.Small;Text.Anchor=TextAnchor.UpperLeft;Text.WordWrap=true;
-        float h=Text.CalcHeight(detail,w-19)+12;
+        float h=Text.CalcHeight(DisplayText.Get(detail),w-19)+12;
         Widgets.BeginScrollView(body,ref detailScroll,new Rect(0,0,w-19,h));
-        try{GUI.color=Light;Widgets.Label(new Rect(0,0,w-19,h),detail);}
+        try{GUI.color=Light;Widgets.Label(new Rect(0,0,w-19,h),DisplayText.Get(detail));}
         finally{Widgets.EndScrollView();Text.WordWrap=false;GUI.color=Color.white;}
         float bottom=area.yMax-40;
         OverviewRule(x,bottom-6,w);

@@ -40,7 +40,7 @@ public sealed partial class OriginComp
         if(Fighter>=10)heroicUntil=PowerTick+360;
         Invalidate();
         Cue(BattleCue.Strike);
-        if(announce && victim.Spawned)MoteMaker.ThrowText(victim.DrawPos,victim.Map,"Critical!");
+        if(announce && victim.Spawned)MoteMaker.ThrowText(victim.DrawPos,victim.Map,DisplayText.Get("Critical!"));
     }
     double ReviewFactor(string stat){
         if(LostTraining)return 1;
@@ -80,7 +80,7 @@ public sealed partial class OriginComp
         reactionUntil=PowerTick+360;
         hit.SetAmount(hit.Amount*.5f);
         Cue(BattleCue.Dash);
-        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,"Uncanny Dodge");
+        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("Uncanny Dodge"));
     }
     bool RogueSave(Pawn target,Ability ability,string name)=>target.GetComp<OriginComp>()?.RollSave(
         Caster.thingIDNumber,Caster.LabelShort,ability,8+Proficiency+SaveMod(Ability.DEX),name)!=false;
@@ -136,9 +136,9 @@ public sealed partial class OriginComp
             Kind=TrayKind.Martial,Icon=second?49:FeatureArt.Attack,CanAuto=false,Count=selected,
             Description="Trade Sneak Attack damage for an effect on each eligible hit. A successful save still costs damage.\n"+
                 (second?"Requires the first trick. ":"")+CunningModes[selected]+(PathIs(C.Rogue,13,"Assassin")?" Poison also adds 8 damage on a failed save.":""),
-            Use=()=>Find.WindowStack.Add(new FloatMenu(CunningModes.Where(pair=>
+            Use=()=>Find.WindowStack.Add(ChoiceMenu.Create(CunningModes.Where(pair=>
                 (pair.Key!="Knock Out" || Build.Rank(C.Rogue)>=14) && (pair.Key=="Off" || !second || pair.Key!=cunningFirst))
-                .Select(pair=>new FloatMenuOption((selected==pair.Key?"✓ ":"")+pair.Key+" · "+pair.Value,()=>{
+                .Select(pair=>new FloatMenuOption(DisplayText.Get((selected==pair.Key?"✓ ":"")+pair.Key+" · "+pair.Value),()=>{
                     if(second)cunningSecond=pair.Key;
                     else{
                         cunningFirst=pair.Key;

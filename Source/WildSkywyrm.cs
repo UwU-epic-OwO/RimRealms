@@ -214,7 +214,7 @@ public sealed class SkywyrmComp : ThingComp
     }
     internal Command_Action FlightCommand(Pawn rider){
         var flight=new Command_Action{
-            defaultLabel="Soar",defaultDesc="Direct an adult skywyrm with Guard training to fly up to 15 cells outdoors. Each wing needs at least half health. Draft a mounted rider to fly together. Recharges in 6 seconds.",
+            defaultLabel=DisplayText.Get("Soar"),defaultDesc=DisplayText.Get("Direct an adult skywyrm with Guard training to fly up to 15 cells outdoors. Each wing needs at least half health. Draft a mounted rider to fly together. Recharges in 6 seconds."),
             icon=DivineArt.Icon(67),groupable=false,
             action=()=>Find.Targeter.BeginTargeting(new TargetingParameters{
                 canTargetLocations=true,canTargetPawns=false,canTargetBuildings=false,
@@ -228,7 +228,7 @@ public sealed class SkywyrmComp : ThingComp
         bool Linked()=>rider==null || DragonRiding.Rider(Wyrm)==rider;
         if(!Tame || !Wyrm.Spawned || Wyrm.GetComp<OriginComp>()?.HasForm==true || !Linked())yield break;
         var breath=new Command_Action{
-            defaultLabel=BreathName,defaultDesc=$"Aim at a hostile pawn. Visible enemies in a {Range}-cell {Shape} take {Effect}. Requires Attack training, a working jaw and a breath sac. Recharges in 6 seconds.",
+            defaultLabel=DisplayText.Get(BreathName),defaultDesc=DisplayText.Get($"Aim at a hostile pawn. Visible enemies in a {Range}-cell {Shape} take {Effect}. Requires Attack training, a working jaw and a breath sac. Recharges in 6 seconds."),
             icon=DivineArt.BreathIcon(Element),groupable=false,
             action=()=>Find.Targeter.BeginTargeting(new TargetingParameters{
                 canTargetPawns=true,canTargetBuildings=false,validator=t=>Linked() && Wyrm.Spawned && Valid(t.Thing as Pawn)
@@ -237,7 +237,7 @@ public sealed class SkywyrmComp : ThingComp
         if(BreathBlock is string b)breath.Disable(b);
         yield return breath;
         if(Stage>0 && Trained(TrainableDefOf.Release))yield return new Command_Toggle{
-            defaultLabel="Auto breath",defaultDesc="Use breath against the rider’s target or the skywyrm’s current enemy. Turn off to aim every breath yourself.",
+            defaultLabel=DisplayText.Get("Auto breath"),defaultDesc=DisplayText.Get("Use breath against the rider’s target or the skywyrm’s current enemy. Turn off to aim every breath yourself."),
             icon=DivineArt.BreathIcon(Element,true),isActive=()=>!manualOnly,toggleAction=()=>{if(Linked())manualOnly=!manualOnly;}
         };
     }

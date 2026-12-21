@@ -16,14 +16,14 @@ public sealed partial class OriginComp
         ClassWindow.OverviewWash(r,Mouse.IsOver(r)?PawnStyle.Selected:new Color(.02f,.03f,.05f,.8f));
         GUI.color=PawnStyle.Muted;
         string name=themeOverride<0?"Default":((SheetTheme)themeOverride).ToString();
-        Widgets.Label(r,(r.width>=124?"Theme · "+name:"Theme  ›").Truncate(r.width));
+        Widgets.Label(r,DisplayText.Get((r.width>=124?"Theme · "+name:"Theme  ›")).Truncate(r.width));
         GUI.color=ink;Text.Font=font;Text.Anchor=anchor;
-        TooltipHandler.TipRegion(r,"Choose a theme for "+Caster.LabelShortCap+". Default follows mod settings.");
+        TooltipHandler.TipRegion(r,DisplayText.Get("Choose a theme for "+Caster.LabelShortCap+". Default follows mod settings."));
         if(!Widgets.ButtonInvisible(r))return;
-        var options=new List<FloatMenuOption>{new("Default · "+RimDndMod.Settings.theme,()=>themeOverride=-1)};
+        var options=new List<FloatMenuOption>{new(DisplayText.Get("Default · "+RimDndMod.Settings.theme),()=>themeOverride=-1)};
         foreach(SheetTheme theme in Enum.GetValues<SheetTheme>())
-            options.Add(new FloatMenuOption(theme.ToString(),()=>themeOverride=(int)theme));
-        Find.WindowStack.Add(new FloatMenu(options));
+            options.Add(new FloatMenuOption(DisplayText.Get(theme.ToString()),()=>themeOverride=(int)theme));
+        Find.WindowStack.Add(ChoiceMenu.Create(options));
     }
     internal void OpenProficiencies()=>CharacterSheet.Open(Caster,SheetPage.Training);
 }

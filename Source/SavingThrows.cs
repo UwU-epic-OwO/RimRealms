@@ -149,7 +149,7 @@ public sealed partial class OriginComp
             if(source!=null)return RollSave(actorId,actor,ability,dc,effect+" · "+source,true,true,fear);
         }
         if(RimDndMod.Settings.showSaveText && Caster.Spawned && Caster.Map==Find.CurrentMap && !Caster.Position.Fogged(Caster.Map))
-            MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,ability+(roll.Passed?" saved":" failed"),
+            MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get(ability+(roll.Passed?" saved":" failed")),
                 roll.Passed?new Color(.53f,1f,.76f):new Color(1f,.62f,.45f),.85f);
         return roll.Passed;
     }

@@ -112,7 +112,7 @@ public sealed class CaravanMagic : WorldObjectComp
         if(due==0)return;
         if(Party.pather.Moving || Problem(wizard)!=null || WorldDestinations.Problem(Party.Tile,destination,false)!=null){
             Cancel();
-            Messages.Message("Teleport interrupted. No slot spent.",MessageTypeDefOf.RejectInput,false);
+            Messages.Message(DisplayText.Get("Teleport interrupted. No slot spent."),MessageTypeDefOf.RejectInput,false);
         }else if(GenTicks.TicksGame>=due){
             wizard.GetComp<OriginComp>().SpendJourney();
             var tile=destination;

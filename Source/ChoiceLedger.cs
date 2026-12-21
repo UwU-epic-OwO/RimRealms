@@ -93,7 +93,7 @@ public sealed partial class ClassWindow
                 $"Advancing {pawn.LabelShortCap} to level {d.Level} ends the free rebuild offered on recruitment. To change classes first, cancel and open Class features.\n\nKeep the current classes and level up?",
                 ()=>{
                     if(comp.ApplyChoices(d,snapshot,false))Close();
-                    else Messages.Message("This level can no longer be applied.",RimWorld.MessageTypeDefOf.RejectInput,false);
+                    else Messages.Message(DisplayText.Get("This level can no longer be applied."),RimWorld.MessageTypeDefOf.RejectInput,false);
                 }));
             return false;
         }
@@ -108,7 +108,7 @@ public sealed partial class ClassWindow
             $"Replace {pawn.LabelShortCap}’s classes and choices?\n\n{comp.ClassLabel}  →  {summary}\n\nThis spends the one-time rebuild. Level and earned XP are preserved.",
             ()=>{
                 if(comp.Build==original && comp.CommitRecruit(d))Close();
-                else Messages.Message("The recruit can no longer apply this draft.",RimWorld.MessageTypeDefOf.RejectInput,false);
+                else Messages.Message(DisplayText.Get("The recruit can no longer apply this draft."),RimWorld.MessageTypeDefOf.RejectInput,false);
             }));
         return false;
     }
@@ -195,7 +195,7 @@ public sealed partial class ClassWindow
                     if(active || Mouse.IsOver(area))Wash(area,active?Theme.Selected:Theme.Row);
                     TextAt(9,y+1,area.width-12,25,line.label,active?Gold:Theme.Muted);
                     TextAt(9,y+25,area.width-12,29,(active?"◆   ":"◇   ")+(line.current==""?"Choose…":line.current),line.current==""?Gold:Light);
-                    TooltipHandler.TipRegion(area,line.label+"\n"+line.current);
+                    TooltipHandler.TipRegion(area,DisplayText.Get(line.label+"\n"+line.current));
                     if(Widgets.ButtonInvisible(area)){grantFilter="";selectedKey=line.id;optionScroll=Vector2.zero;error="";}
                     y+=63;
                 }
@@ -270,7 +270,7 @@ public sealed partial class ClassWindow
         string status=cappedChoice?"At limit. Choose another feat.":locked?"Undraft and leave combat for 60 seconds.":error!=""?error:pending!=null?"Choose "+pending.label:
             d.Points+" unspent ability points";
         TextAt(304,fy,rect.width-570,40,status,error!=""?Gold:Theme.Muted,Right);
-        TooltipHandler.TipRegion(new Rect(304,fy,rect.width-570,40),status);
+        TooltipHandler.TipRegion(new Rect(304,fy,rect.width-570,40),DisplayText.Get(status));
         if(Pick(new Rect(rect.width-253,fy,211,40),revising?"Apply changes":TakeLabel,true,"",!locked && pending==null)){
             if(FinishDraft(d)){choicesSaved?.Invoke();Close();}
             else if(!Rebuilding && (revising || !comp.HasRecruitRebuild))error="Check ability caps and earlier training prerequisites.";

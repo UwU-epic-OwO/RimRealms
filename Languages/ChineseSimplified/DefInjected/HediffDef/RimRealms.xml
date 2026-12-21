@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_Contagion.label>法术热病</RR_Contagion.label>
+  <RR_Contagion.description>一种不会传染他人的魔法疾病。每次体质豁免检定失败都会加重高热。三次豁免检定成功即可痊愈。三次失败后，除非以魔法治愈，否则疾病会自然走完病程。</RR_Contagion.description>
+  <RimRealms_Withering.label>黯蚀创伤</RimRealms_Withering.label>
+  <RimRealms_Withering.description>黯蚀魔法使该部位变得脆弱且变色。创伤可随时间与护理愈合。</RimRealms_Withering.description>
+  <RimRealms_Withering.labelNoun>一处黯蚀创伤</RimRealms_Withering.labelNoun>
+  <RimRealms_FamiliarSight.label>魔宠视觉</RimRealms_FamiliarSight.label>
+  <RimRealms_FamiliarSight.description>附近的灵猫与此法师共享感官。</RimRealms_FamiliarSight.description>
+  <RimRealms_ChangedBody.label>已变形</RimRealms_ChangedBody.label>
+  <RimRealms_ChangedBody.description>该生物已换用另一具躯体。变形结束时，其原有解剖结构与植入物将完好恢复。</RimRealms_ChangedBody.description>
+  <RimRealms_MistBody.label>已变形</RimRealms_MistBody.label>
+  <RimRealms_MistBody.description>该生物已换用另一具躯体。变形结束时，其原有解剖结构与植入物将完好恢复。</RimRealms_MistBody.description>
+  <RimRealms_ReposeWard.label>防复生结界</RimRealms_ReposeWard.label>
+  <RimRealms_ReposeWard.description>防止死灵之尘驱动此躯体复生。</RimRealms_ReposeWard.description>
+  <RimRealms_Binding.label>奥术束缚</RimRealms_Binding.label>
+  <RimRealms_Binding.description>这具临时躯体由法术维持。</RimRealms_Binding.description>
+  <RR_Contagion.stages.chills.label>寒战</RR_Contagion.stages.chills.label>
+  <RR_Contagion.stages.tremors.label>震颤</RR_Contagion.stages.tremors.label>
+  <RR_Contagion.stages.raging_fever.label>高热</RR_Contagion.stages.raging_fever.label>
+  <RimRealms_Withering.injuryProps.destroyedLabel>枯萎</RimRealms_Withering.injuryProps.destroyedLabel>
+  <RimRealms_Withering.injuryProps.destroyedOutLabel>枯萎</RimRealms_Withering.injuryProps.destroyedOutLabel>
+</LanguageData>

@@ -36,7 +36,7 @@ public sealed partial class OriginComp
             best=distance;
         }
         if(!goal.IsValid){
-            Messages.Message("No reachable casting position.",Caster,MessageTypeDefOf.RejectInput,false);
+            Messages.Message(DisplayText.Get("No reachable casting position."),Caster,MessageTypeDefOf.RejectInput,false);
             return false;
         }
         var job=JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("RimRealms_CastApproach"),goal,target);

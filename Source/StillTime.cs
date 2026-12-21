@@ -48,7 +48,7 @@ public sealed class StillTime : MapComponent
         until=GenTicks.TicksGame+360;
         latest=Math.Max(latest,until);
         CombatFeedback.Play(BattleCue.Break,p.DrawPos,map,true);
-        MoteMaker.ThrowText(p.DrawPos,map,"Time stands still");
+        MoteMaker.ThrowText(p.DrawPos,map,DisplayText.Get("Time stands still"));
     }
     internal void Interrupt(Pawn actor){
         if(owner==null || actor!=owner)return;
@@ -61,7 +61,7 @@ public sealed class StillTime : MapComponent
         int now=GenTicks.TicksGame;
         if(owner!=null){
             if(!owner.Spawned || owner.Map!=map || owner.Downed || owner.Dead || now>=until)Interrupt(owner);
-            else if(now%60==0)MoteMaker.ThrowText(owner.DrawPos,map,"◷  "+((until-now+59)/60)+"s",Color.cyan);
+            else if(now%60==0)MoteMaker.ThrowText(owner.DrawPos,map,DisplayText.Get("◷  "+((until-now+59)/60)+"s"),Color.cyan);
         }
         if(sealedPawns.Count!=0 && now%12==0)
             foreach(var p in new List<Pawn>(sealedPawns.Keys))

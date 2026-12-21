@@ -77,6 +77,7 @@ public sealed partial class OriginComp
         if(!CanChoosePath || !Families.Contains(family) || !OptionsForFamily(family).Contains(path))return false;
         chosenFamily=family;chosenPath=path;
         trayKinds=null;
+        ResetPreparation();
         CharacterSheet.RefreshLineage(Caster);
         Invalidate();
         return true;

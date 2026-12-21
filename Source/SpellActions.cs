@@ -127,7 +127,7 @@ public sealed partial class OriginComp
         spells.shieldReady = PowerTick+720;
         Cue(BattleCue.Raise);
         lastWardSound=PowerTick;
-        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,$"Shield +{ShieldCapacity}");
+        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get($"Shield +{ShieldCapacity}"));
         return true;
     }
     static int ShieldMinimum(float damage) => damage >= 24 ? 1 : damage >= 16 ? 2 : damage >= 12 ? 3 : 4;
@@ -266,7 +266,7 @@ public sealed partial class OriginComp
                 spells.armorReady = PowerTick+360;
                 armorUntil = PowerTick+15000;
                 Cue(BattleCue.Raise);
-                MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,"Mage Armor");
+                MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("Mage Armor"));
                 break;
             case "haste":
                 EndConcentration();
@@ -274,7 +274,7 @@ public sealed partial class OriginComp
                 spells.hasteUntil = PowerTick+1200;
                 Cue(BattleCue.Haste);
                 Invalidate();
-                MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,"Haste");
+                MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("Haste"));
                 break;
             default:
                 Caster.Map.GetComponent<StillTime>().Interrupt(Caster);
@@ -305,6 +305,6 @@ public sealed partial class OriginComp
         }
         Cue(BattleCue.Cast);
         if (target.HostileTo(Caster)) MarkCombat(target);
-        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,ray?"Scorching Ray":"Fire Bolt");
+        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get(ray?"Scorching Ray":"Fire Bolt"));
     }
 }

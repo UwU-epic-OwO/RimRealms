@@ -104,7 +104,7 @@ public sealed partial class OriginComp
     void ConditioningOptions(Pawn p,int rank,List<FloatMenuOption> menu){
         void Add(Rewrite mode,string label){
             if(!CanCondition(p,mode))return;
-            menu.Add(new FloatMenuOption(label,()=>{
+            menu.Add(new FloatMenuOption(DisplayText.Get(label),()=>{
                 if(CastingSpell || !CanRewrite(p) || !CanCondition(p,mode))return;
                 rewrite=mode;memorySubject=p.thingIDNumber;
                 chosenMemory=null;memoryDef=null;
@@ -130,16 +130,16 @@ public sealed partial class OriginComp
         if(mode!=Rewrite.Memory){
             if(ConditionMind(p,mode)){
                 CombatFeedback.Play(BattleCue.Grace,p.DrawPos,p.Map);
-                MoteMaker.ThrowText(p.DrawPos,p.Map,mode switch{
+                MoteMaker.ThrowText(p.DrawPos,p.Map,DisplayText.Get(mode switch{
                     Rewrite.Loyalty=>"Loyalty broken",Rewrite.Recruit=>"Recruited",Rewrite.Will=>"Will weakened",
                     Rewrite.Suppression=>"Suppression increased",_=>"Resistance weakened"
-                });
+                }));
             }
             return;
         }
         p.needs.mood.thoughts.memories.RemoveMemory(memory);
         CombatFeedback.Play(BattleCue.Grace,p.DrawPos,p.Map);
-        MoteMaker.ThrowText(p.DrawPos,p.Map,"Memory fades");
+        MoteMaker.ThrowText(p.DrawPos,p.Map,DisplayText.Get("Memory fades"));
     }
     static bool CanDropWeapon(Pawn p)=>p.equipment?.Primary is ThingWithComps weapon &&
         !weapon.def.destroyOnDrop && !EquipmentUtility.IsBondedTo(weapon,p) && EquipmentUtility.QuestLodgerCanUnequip(weapon,p);
@@ -158,7 +158,7 @@ public sealed partial class OriginComp
                 foreach(var memory in PainfulMemories(p).OrderBy(m=>m.MoodOffset())){
                     var selected=memory;
                     string who=memory.otherPawn==null?"":" · "+memory.otherPawn.LabelShort;
-                    menu.Add(new FloatMenuOption($"{memory.LabelCap}{who} · {memory.MoodOffset():0.#} mood · {(memory.DurationTicks-memory.age)/2500f:0.#}h left",()=>{
+                    menu.Add(new FloatMenuOption(DisplayText.Get($"{memory.LabelCap}{who} · {memory.MoodOffset():0.#} mood · {(memory.DurationTicks-memory.age)/2500f:0.#}h left"),()=>{
                         if(CastingSpell || !CanRewrite(p))return;
                         SelectMemory(p,selected);
                         if(!OrderCast(id,rank,p)){chosenMemory=null;memoryDef=null;}
@@ -166,7 +166,7 @@ public sealed partial class OriginComp
                 }
             }else{
                 void Add(string label,Directive order,bool enabled=true){
-                    menu.Add(new FloatMenuOption(label,enabled?()=>{
+                    menu.Add(new FloatMenuOption(DisplayText.Get(label),enabled?()=>{
                         if(CastingSpell || !ControlTarget(id,p))return;
                         directive=order;
                         OrderCast(id,rank,p);
@@ -179,7 +179,7 @@ public sealed partial class OriginComp
                 if(command)Add("Kneel · fall prone",Directive.Kneel);
                 else Add("Withdraw · flee from the caster",Directive.Retreat);
             }
-            if(menu.Count>0)Find.WindowStack.Add(new FloatMenu(menu));
+            if(menu.Count>0)Find.WindowStack.Add(ChoiceMenu.Create(menu));
         });
     }
     internal Job OrderedRetreat(CombatMind state){

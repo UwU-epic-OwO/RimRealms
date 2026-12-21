@@ -78,7 +78,7 @@ public sealed partial class OriginComp
             target.cloneAnchor=Caster.Position;
             target.cloneMap=Caster.Map.uniqueID;
             CombatFeedback.Play(BattleCue.Grace,p.DrawPos,p.Map);
-            MoteMaker.ThrowText(p.DrawPos,p.Map,"Clone bound");
+            MoteMaker.ThrowText(p.DrawPos,p.Map,DisplayText.Get("Clone bound"));
             return;
         }
         EndConcentration();
@@ -136,7 +136,7 @@ public sealed partial class OriginComp
         ApparelCare.ClearTaint(p);
         if(p.Spawned){
             CombatFeedback.Play(BattleCue.Grace,p.DrawPos,p.Map);
-            MoteMaker.ThrowText(p.DrawPos,p.Map,"Clone · life restored");
+            MoteMaker.ThrowText(p.DrawPos,p.Map,DisplayText.Get("Clone · life restored"));
         }
         return true;
     }

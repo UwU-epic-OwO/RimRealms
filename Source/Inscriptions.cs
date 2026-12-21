@@ -24,10 +24,10 @@ public sealed partial class OriginComp
         bool personal=id=="contingency";
         string[] triggers=personal?new[]{"Heavy hit · 20+ damage","Any hostile hit","Hostile ranged hit"}:
             new[]{"First hostile creature","Two or more foes","Hostile spellcaster casting"};
-        Find.WindowStack.Add(new FloatMenu(triggers.Select((trigger,index)=>new FloatMenuOption(trigger,()=>{
+        Find.WindowStack.Add(ChoiceMenu.Create(triggers.Select((trigger,index)=>new FloatMenuOption(DisplayText.Get(trigger),()=>{
             var choices=new List<FloatMenuOption>();
             void Add(string label,string payload=null){
-                choices.Add(new FloatMenuOption(label+(CanStore(payload)?"":" · prepare spell and keep a rank 1 slot"),!CanStore(payload)?null:()=>{
+                choices.Add(new FloatMenuOption(DisplayText.Get(label+(CanStore(payload)?"":" · prepare spell and keep a rank 1 slot")),!CanStore(payload)?null:()=>{
                     if(CastingSpell || !CanStore(payload))return;
                     runeTrigger=index;runePayload=payload;
                     if(personal)AimSpell(id,rank);else AimGround(id,rank);
@@ -41,7 +41,7 @@ public sealed partial class OriginComp
                 Add("Magic Missile · 21 force to each foe · +1 slot","magicMissile");
                 Add("Thunderwave · 24 thunder to each foe · +1 slot","thunderwave");
             }
-            Find.WindowStack.Add(new FloatMenu(choices));
+            Find.WindowStack.Add(ChoiceMenu.Create(choices));
         })).ToList()));
     }
     void SaveContingency(OriginComp t){

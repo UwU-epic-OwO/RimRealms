@@ -84,7 +84,7 @@ public sealed partial class OriginComp
     {
         if(!ReturnSpell(id) || CastProblem(id,rank)!=null || !ReturnTarget(id,body))return false;
         if(id is not ("repose" or "animate" or "createUndead") && !ReturnPlan(body.InnerPawn,rank>=7 || id=="reincarnate",out _)){
-            MoteMaker.ThrowText(body.DrawPos,body.Map,"Cannot safely revive this body");
+            MoteMaker.ThrowText(body.DrawPos,body.Map,DisplayText.Get("Cannot safely revive this body"));
             return false;
         }
         var s=Ledger;
@@ -115,7 +115,7 @@ public sealed partial class OriginComp
             else PayCast(id,rank);
             (divineReady??=new())[id]=PowerTick+360;
             CombatFeedback.Play(BattleCue.Grace,body.DrawPos,body.Map,true);
-            MoteMaker.ThrowText(body.DrawPos,body.Map,id=="createUndead"?"Create Undead · 3 days":id=="animate"?Sustain(id)?"Animate Dead · Slot held":"Animate Dead · 1 day":"Gentle Repose · 10 days");
+            MoteMaker.ThrowText(body.DrawPos,body.Map,DisplayText.Get(id=="createUndead"?"Create Undead · 3 days":id=="animate"?Sustain(id)?"Animate Dead · Slot held":"Animate Dead · 1 day":"Gentle Repose · 10 days"));
             return true;
         }
         if(!ReturnPlan(body.InnerPawn,rank>=7 || id=="reincarnate",out var restore)){
@@ -130,7 +130,7 @@ public sealed partial class OriginComp
         (divineReady??=new())[id]=PowerTick+360;
         if(p.Spawned){
             CombatFeedback.Play(BattleCue.Grace,p.DrawPos,p.Map,true);
-            MoteMaker.ThrowText(p.DrawPos,p.Map,Pages[DivineIndex(id)].name);
+            MoteMaker.ThrowText(p.DrawPos,p.Map,DisplayText.Get(Pages[DivineIndex(id)].name));
         }
         return true;
     }

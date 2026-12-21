@@ -72,7 +72,7 @@ public sealed partial class ClassWindow
                 TextAt(left,y+rh/2,middle-4,22,now?"CURRENT":i<Next?"Earned":next?hasClass?"Pending":"Preview":"Forecast",tint);
                 if(editable)
                 {
-                    TooltipHandler.TipRegion(cell,next?"Choose a class":"Change this prediction only. The new class continues until the next planned change.");
+                    TooltipHandler.TipRegion(cell,DisplayText.Get(next?"Choose a class":"Change this prediction only. The new class continues until the next planned change."));
                     if(Widgets.ButtonInvisible(cell)){
                         if(next) SetStep(Step.Class);
                         else {
@@ -91,7 +91,7 @@ public sealed partial class ClassWindow
                     if(selected) Rule(r.x,r.yMax-1,r.width);
                     FeatureArt.Draw(item.icon,r.x+2,r.y+5,33,item.reserved?.46f:i>Next && !selected ? .74f : 1f);
                     Paragraph(new Rect(r.x+40,r.y,r.width-40,r.height),item.title,item.reserved?Dim:Accent(item.icon,selected?Gold:i>Next?new Color(.77f,.8f,.82f):Light));
-                    TooltipHandler.TipRegion(r,item.title+"\n"+Body(item.title,item.description));
+                    TooltipHandler.TipRegion(r,DisplayText.Get(item.title+"\n"+Body(item.title,item.description)));
                     if(Widgets.ButtonInvisible(r)) OpenFeature(i,j);
                 }
                 y+=rh;

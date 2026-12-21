@@ -107,9 +107,9 @@ public sealed partial class OriginComp
         var page=Pages[DivineIndex(id)];
         if(page.rank!=0 || id is "eldritch" or "elementalism")return page.detail;
         int baseAmount=StrikeData.Info[id].power;
-        string detail=page.detail.Replace(baseAmount.ToString(),StrikeAmount(id,0).ToString());
-        if(id=="tollDead")detail=detail.Replace("or 16 if",$"or {16*StrikeTier} if");
-        return detail+" The effect scales at character levels 5, 11 and 17.";
+        string detail=DisplayText.Get(page.detail).Replace(baseAmount.ToString(),StrikeAmount(id,0).ToString());
+        if(id=="tollDead")detail=detail.Replace("16",(16*StrikeTier).ToString());
+        return detail+" "+DisplayText.Get("The effect scales at character levels 5, 11 and 17.");
     }
     bool AlliedUndead(Pawn p)=>VisiblePawn(p) && p.Faction==Caster.Faction && !p.HostileTo(Caster) && Unliving(p);
     bool StrikeTarget(string id,Pawn p)=>id=="dragonBreath"?Friendly(p) && p.drafter!=null && p.GetComp<OriginComp>() is OriginComp recipient && recipient.breathUntil<=PowerTick && !p.WorkTagIsDisabled(WorkTags.Violent):WeaponStrike(id)?p==Caster && !Primed:
@@ -193,7 +193,7 @@ public sealed partial class OriginComp
         int dc=SpellDC(id);
         if(WeaponStrike(id)){
             primedStrike=id;primeDC=dc;primeRank=rank;primeUntil=PowerTick+1800;
-            MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,Pages[DivineIndex(id)].name+" · armed");
+            MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get(Pages[DivineIndex(id)].name+" · armed"));
             return;
         }
         if(id=="negativeFlood" && AlliedUndead(p)){
@@ -275,7 +275,7 @@ public sealed partial class OriginComp
             var c=q.GetComp<OriginComp>();
             StrikeTrace(q==p?Caster.Position:center,q,type,q==p);
             if(id=="magicMissile" && c?.Shielded==true){
-                MoteMaker.ThrowText(q.DrawPos,map,"Shield");
+                MoteMaker.ThrowText(q.DrawPos,map,DisplayText.Get("Shield"));
                 continue;
             }
             bool saved=rule.save.HasValue && SpellSaved(id,q,false,dc);
@@ -327,7 +327,7 @@ public sealed partial class OriginComp
                 case "tidalWave":case "tsunami":if(c!=null)ApplyBlow(c,"Push");break;
                 case "eruptEarth":c?.ApplyControl(Condition.Prone,120,Caster);break;
                 case "moonbeam":case "mindSpike":case "shiningSmite":case "starryWisp":
-                    if(id=="moonbeam" && c?.HasForm==true)MoteMaker.ThrowText(q.DrawPos,map,"True form · "+q.def.LabelCap);
+                    if(id=="moonbeam" && c?.HasForm==true)MoteMaker.ThrowText(q.DrawPos,map,DisplayText.Get("True form · "+q.def.LabelCap));
                     if(c!=null){c.cloakEnd=c.psychicVeilEnd=c.disguiseUntil=0;c.Invalidate();}
                     if(q.IsPsychologicallyInvisible())InvisibilityUtility.GetInvisibilityComp(q)?.DisruptInvisibility();
                     break;

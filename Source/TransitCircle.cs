@@ -78,7 +78,7 @@ public sealed class TransitCircle : Building,IRenameable
         if(Scribe.mode==LoadSaveMode.PostLoadInit && gathering)Hold.massCapacityOverride=10000;
     }
     internal static Command_Action Button(string label,string description,Action use,string reason=null){
-        var button=new Command_Action{defaultLabel=label,defaultDesc=description,action=use,
+        var button=new Command_Action{defaultLabel=DisplayText.Get(label),defaultDesc=DisplayText.Get(description),action=use,
             groupable=false,icon=label switch{
                 "Load"=>ContentFinder<Texture2D>.Get("UI/Commands/LoadTransporter"),
                 "Unload"=>CompTransporter.CancelLoadCommandTex,
@@ -153,7 +153,7 @@ public sealed class TransitCircle : Building,IRenameable
         bool approved=giftConfirmed;
         giftConfirmed=false;
         if(Problem() is string reason){
-            Messages.Message(reason,MessageTypeDefOf.RejectInput,false);
+            Messages.Message(DisplayText.Get(reason),MessageTypeDefOf.RejectInput,false);
             return false;
         }
         var contents=Hold.innerContainer;
@@ -228,14 +228,14 @@ public sealed class TransitCircle : Building,IRenameable
         foreach(var p in Map.mapPawns.FreeColonistsSpawned){
             if(p.GetComp<OriginComp>() is not OriginComp c || !c.AvailablePage(SpellLists.Index("circle")) || !c.Prepared("circle"))continue;
             string issue=p.Drafted?"Undraft first":c.InscriptionProblem(bind);
-            list.Add(new FloatMenuOption(p.LabelShortCap+(issue==null?"":" · "+issue),issue!=null?null:()=>{
+            list.Add(new FloatMenuOption(DisplayText.Get(p.LabelShortCap+(issue==null?"":" · "+issue)),issue!=null?null:()=>{
                 var job=JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("RimRealms_Inscribe"),this);
                 job.count=bind?1:0;
                 p.jobs.TryTakeOrderedJob(job);
             }));
         }
-        if(list.Count>0)Find.WindowStack.Add(new FloatMenu(list));
-        else Messages.Message("Requires a caster with Teleportation Circle prepared.",MessageTypeDefOf.RejectInput,false);
+        if(list.Count>0)Find.WindowStack.Add(ChoiceMenu.Create(list));
+        else Messages.Message(DisplayText.Get("Requires a caster with Teleportation Circle prepared."),MessageTypeDefOf.RejectInput,false);
     }
 }
 
@@ -254,7 +254,7 @@ public sealed class InscribeDriver : JobDriver
         var finish=ToilMaker.MakeToil();
         finish.initAction=()=>{
             if(c.InscriptionProblem(bind) is string issue){
-                Messages.Message(issue,MessageTypeDefOf.RejectInput,false);
+                Messages.Message(DisplayText.Get(issue),MessageTypeDefOf.RejectInput,false);
                 EndJobWith(JobCondition.Incompletable);
                 return;
             }

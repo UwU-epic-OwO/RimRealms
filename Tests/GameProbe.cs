@@ -901,9 +901,10 @@ public sealed partial class GameProbe : GameComponent
                     subject.drafter.Drafted=true;
                     Check(!c.ChangePage(3) && !c.ChangePage(2) && c.Prepared("shield") && c.NewPages==OriginComp.Pages.Count(page=>page.rank>1 && c.AvailablePage(Array.IndexOf(OriginComp.Pages,page))),"Drafted spellbook is read only");
                     subject.drafter.Drafted=false;
-                    Check(c.ChangePage(3) && c.Learned(3) && c.Prepared("ray3"),"Learn all ray ranks");
+                    c.ProbeLoadout("ray","shield","armor");
+                    Check(c.Learned(3) && c.Prepared("ray3"),"Learn all ray ranks");
                     Check(c.ChangePage(3) && !c.Actions().Any(a=>a.Id=="ray") && c.ChangePage(3),"Unprepare and restore Ray");
-                    foreach(var id in new[]{"mirror","repose","enfeeble","hold","misty","web","daggers","alterSelf","shatter"})Check(c.ChangePage(Array.FindIndex(OriginComp.Pages,x=>x.id==id)),"Learn "+id);
+                    Check(c.Preparation.Used<=c.Preparation.Total,"Caster respects preparation cap");
                     c.themeOverride=1;
                     c.ProbeSpells(Check);
                     c.ProbeTray(Check);

@@ -78,7 +78,7 @@ public sealed partial class OriginComp
         void add(string text,Thing t=null){
             Action go=null;
             if(t!=null)go=()=>visit(t);
-            menu.Add(new FloatMenuOption(text,go));
+            menu.Add(new FloatMenuOption(DisplayText.Get(text),go));
         }
         IEnumerable<Pawn> people()=>map.mapPawns.AllPawnsSpawned.Where(p=>KnownToOracle(p)).OrderBy(distance);
         IEnumerable<Thing> objects()=>map.listerThings.AllThings.Where(KnownToOracle);
@@ -96,12 +96,12 @@ public sealed partial class OriginComp
         }else if(id=="scrying"){
             ScryChoices(map,menu);
             foreach(var remote in Find.Maps.Where(m=>m!=map && m.Tile.Valid && m.Tile.Layer==map.Tile.Layer)){
-                menu.Add(new FloatMenuOption("Distant vision · "+remote.Parent.LabelCap,()=>{
+                menu.Add(new FloatMenuOption(DisplayText.Get("Distant vision · "+remote.Parent.LabelCap),()=>{
                     if(!Find.Maps.Contains(remote))return;
                     var options=new List<FloatMenuOption>();
                     ScryChoices(remote,options);
-                    if(options.Count>0)Find.WindowStack.Add(new FloatMenu(options));
-                    else Messages.Message("No visible subject.",MessageTypeDefOf.RejectInput,false);
+                    if(options.Count>0)Find.WindowStack.Add(ChoiceMenu.Create(options));
+                    else Messages.Message(DisplayText.Get("No visible subject."),MessageTypeDefOf.RejectInput,false);
                 }));
             }
         }else if(id is "locateLife" or "locateObject" or "locateCreature"){
@@ -113,10 +113,10 @@ public sealed partial class OriginComp
                 var first=list[0];
                 var label=$"{group.Key.LabelCap} × {list.Sum(t=>t.stackCount)}";
                 if(!individuals){add(label+$" · {Math.Sqrt(distance(first)):0} cells",first);continue;}
-                menu.Add(new FloatMenuOption(label,()=>{
+                menu.Add(new FloatMenuOption(DisplayText.Get(label),()=>{
                     var entries=list.OfType<Pawn>().Where(p=>KnownToOracle(p) && p.Map==map)
-                        .Select(p=>new FloatMenuOption(OracleLife(p)+$" · {Math.Sqrt(distance(p)):0} cells",()=>visit(p))).ToList();
-                    if(entries.Count>0)Find.WindowStack.Add(new FloatMenu(entries));
+                        .Select(p=>new FloatMenuOption(DisplayText.Get(OracleLife(p)+$" · {Math.Sqrt(distance(p)):0} cells"),()=>visit(p))).ToList();
+                    if(entries.Count>0)Find.WindowStack.Add(ChoiceMenu.Create(entries));
                 }));
             }
         }else if(id=="communeNature"){
@@ -159,7 +159,7 @@ public sealed partial class OriginComp
             if(id is "arcaneEye" or "augury")foreach(var t in danger)add(t.LabelCap,t);
         }
         if(menu.Count==0)add("Nothing detected");
-        if(menu.All(m=>m.Disabled))menu.Add(new FloatMenuOption("Close",()=>{}));
-        Find.WindowStack.Add(new FloatMenu(menu));
+        if(menu.All(m=>m.Disabled))menu.Add(new FloatMenuOption(DisplayText.Get("Close"),()=>{}));
+        Find.WindowStack.Add(ChoiceMenu.Create(menu));
     }
 }

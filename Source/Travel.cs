@@ -14,9 +14,9 @@ public sealed partial class OriginComp
             .OrderByDescending(p=>p.Downed).ThenBy(p=>p.Position.DistanceToSquared(Caster.Position)).Take(8).ToArray();
         if(party.Length==0)return false;
         string names=string.Join(", ",party.Select(p=>p.LabelShortCap.ToString()));
-        Find.WindowStack.Add(new FloatMenu(new List<FloatMenuOption>{
-            new("Travel alone",()=>AimLanding("teleport",rank,null)),
-            new("Bring "+names,()=>AimLanding("teleport",rank,null,party))
+        Find.WindowStack.Add(ChoiceMenu.Create(new List<FloatMenuOption>{
+            new(DisplayText.Get("Travel alone"),()=>AimLanding("teleport",rank,null)),
+            new(DisplayText.Get("Bring "+names),()=>AimLanding("teleport",rank,null,party))
         }));
         return true;
     }

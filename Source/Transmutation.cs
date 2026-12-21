@@ -43,7 +43,7 @@ public sealed partial class OriginComp
             _=>null
         };
         if(labels==null)return false;
-        Find.WindowStack.Add(new FloatMenu(labels.Select((label,i)=>new FloatMenuOption(label,()=>{
+        Find.WindowStack.Add(ChoiceMenu.Create(labels.Select((label,i)=>new FloatMenuOption(DisplayText.Get(label),()=>{
             if(CastingSpell || !Caster.Spawned)return;
             switch(id){
                 case "enhance":enhancePick=i;break;
@@ -113,8 +113,8 @@ public sealed partial class OriginComp
         if(!Caster.Spawned || Caster.Faction!=Faction.OfPlayer || !Caster.Drafted)yield break;
         if(boons!=null)foreach(var (id,label,range) in new[]{("jump","Leap",8),("flight","Fly",18),("spiderClimb","Scale wall",2)}){
             if(!HasBoon(id))continue;
-            var command=new Command_Action{defaultLabel=label,groupable=false,icon=DivineArt.Icon(Pages[DivineIndex(id)].icon),
-                defaultDesc=id=="spiderClimb"?"Cross one unroofed wall straight ahead. Choose the ground beyond it.":"Leap over open terrain up to "+range+" cells. Roofs and solid walls block the flight.",
+            var command=new Command_Action{defaultLabel=DisplayText.Get(label),groupable=false,icon=DivineArt.Icon(Pages[DivineIndex(id)].icon),
+                defaultDesc=DisplayText.Get(id=="spiderClimb"?"Cross one unroofed wall straight ahead. Choose the ground beyond it.":"Leap over open terrain up to "+range+" cells. Roofs and solid walls block the flight."),
                 action=()=>Find.Targeter.BeginTargeting(new TargetingParameters{canTargetLocations=true,canTargetPawns=false,
                     canTargetBuildings=false,validator=t=>t.Map==Caster.Map && LeapSite(id,range,t.Cell)},
                     t=>Leap(id,range,t.Cell),t=>GenDraw.DrawRadiusRing(Caster.Position,range))};
@@ -122,8 +122,8 @@ public sealed partial class OriginComp
             yield return command;
         }
         if(breathUntil<=PowerTick)yield break;
-        var breath=new Command_Action{defaultLabel=Elements[breathType]+" breath",groupable=false,icon=DivineArt.Icon(409),
-            defaultDesc="Exhale toward a foe in a 6-cell cone. Allies can be hit. "+Remaining(breathUntil),
+        var breath=new Command_Action{defaultLabel=DisplayText.Get(Elements[breathType]+" breath"),groupable=false,icon=DivineArt.Icon(409),
+            defaultDesc=DisplayText.Get("Exhale toward a foe in a 6-cell cone. Allies can be hit. "+Remaining(breathUntil)),
             action=()=>Find.Targeter.BeginTargeting(new TargetingParameters{canTargetPawns=true,canTargetBuildings=false,
                 validator=t=>CanExhale(t.Thing as Pawn)},t=>{
                     if(!CanExhale(t.Pawn))return;

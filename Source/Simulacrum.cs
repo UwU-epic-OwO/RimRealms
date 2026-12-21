@@ -96,12 +96,12 @@ public sealed partial class OriginComp
     internal IEnumerable<Gizmo> EchoCommands(){
         if(!Caster.Spawned || Caster.Faction!=Faction.OfPlayer)yield break;
         if(echoSneak>0 || echoRadiant)yield return new Command_Toggle{
-            defaultLabel="Echoed strikes",defaultDesc=(echoSneak>0?"Sneak Attack  +"+echoSneak+" every 6s on an opening. ":"")+
-                (echoRadiant?"Radiant Strike  +8 radiant damage on melee hits.":""),
+            defaultLabel=DisplayText.Get("Echoed strikes"),defaultDesc=DisplayText.Get((echoSneak>0?"Sneak Attack  +"+echoSneak+" every 6s on an opening. ":"")+
+                (echoRadiant?"Radiant Strike  +8 radiant damage on melee hits.":"")),
             icon=DivineArt.Icon(49),isActive=()=>echoRiders,toggleAction=()=>echoRiders=!echoRiders,groupable=false};
         if(echoPages==null || echoPages.Count==0)yield break;
-        var command=new Command_Action{defaultLabel="Echo spells · "+echoPool+"/6",
-            defaultDesc="Each spell costs its rank in points. Cantrips are free. Spent points never return.",
+        var command=new Command_Action{defaultLabel=DisplayText.Get("Echo spells · "+echoPool+"/6"),
+            defaultDesc=DisplayText.Get("Each spell costs its rank in points. Cantrips are free. Spent points never return."),
             icon=DivineArt.Icon(69),groupable=false,action=()=>{
                 var options=new List<FloatMenuOption>();
                 foreach(string id in echoPages){
@@ -110,11 +110,11 @@ public sealed partial class OriginComp
                     var page=Pages[index];
                     string label=page.name+" · "+(page.rank==0?"Free":page.rank+" pt")+" · "+ManualRange(id)+" cells";
                     string issue=page.rank>echoPool?"Spent":ComponentProblem(id);
-                    options.Add(new FloatMenuOption(label+(issue==null?"":" · "+issue),issue!=null?null:()=>Find.Targeter.BeginTargeting(
+                    options.Add(new FloatMenuOption(DisplayText.Get(label+(issue==null?"":" · "+issue)),issue!=null?null:()=>Find.Targeter.BeginTargeting(
                         new TargetingParameters{canTargetPawns=true,canTargetBuildings=false,validator=t=>EchoAim(id,t.Thing as Pawn)},
                         t=>StartEcho(id,t.Pawn))));
                 }
-                if(options.Count>0)Find.WindowStack.Add(new FloatMenu(options));
+                if(options.Count>0)Find.WindowStack.Add(ChoiceMenu.Create(options));
             }};
         if(!Caster.Drafted)command.Disable("Draft to cast");
         else if(EchoBusy || Caster.stances.FullBodyBusy || InAntimagic)command.Disable(echoReady>PowerTick?Remaining(echoReady):"Cannot cast now");

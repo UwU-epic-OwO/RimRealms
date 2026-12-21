@@ -185,7 +185,7 @@ public sealed partial class OriginComp
                 var next=Prophecy.Scheduled(Caster.Map,PowerTick,b.end-PowerTick,Find.Storyteller.incidentQueue).FirstOrDefault(s=>s.Threat);
                 if(next!=null && b.foreseen!=PowerTick+next.wait){
                     b.foreseen=PowerTick+next.wait;
-                    Messages.Message($"Foresight · {Caster.LabelShort} foresees {next.Title} · {Prophecy.When(next.wait)}",Caster,MessageTypeDefOf.CautionInput,false);
+                    Messages.Message(DisplayText.Get($"Foresight · {Caster.LabelShort} foresees {next.Title} · {Prophecy.When(next.wait)}"),Caster,MessageTypeDefOf.CautionInput,false);
                 }
             }
             return;

@@ -110,7 +110,7 @@ public sealed partial class OriginComp
                 var worker=p.GetComp<OriginComp>();
                 worker.guidanceUntil=PowerTick+2500;
                 worker.Invalidate();
-                MoteMaker.ThrowText(p.DrawPos,p.Map,"Guidance +25%");
+                MoteMaker.ThrowText(p.DrawPos,p.Map,DisplayText.Get("Guidance +25%"));
                 return true;
             case "food":
                 var meals=ThingMaker.MakeThing(ThingDefOf.MealSimple);
@@ -139,7 +139,7 @@ public sealed partial class OriginComp
                 if(c==null)continue;
                 c.silenceEnd=PowerTick+720;
                 if(c.CastingSpell && !c.MentalCast(c.spells.cast) && NeedsVoice(c.spells.cast))c.CancelCast();
-                MoteMaker.ThrowText(enemy.DrawPos,enemy.Map,"Silenced");
+                MoteMaker.ThrowText(enemy.DrawPos,enemy.Map,DisplayText.Get("Silenced"));
             }else{
                 bool saved=SpellSaved(id,enemy);
                 if(id=="sun" && !saved)enemy.stances.stunner.StunFor(180,Caster);

@@ -10,7 +10,11 @@ Choose spells while undrafted, check how each resource recovers and see what hap
 
 The [spell catalog](../Design/SpellCoverage.md) lists 362 spells by school and rank, including the colony-specific uses of Wish, Clone, Gate and other high-level magic. To narrow a large tray, filter the book and choose **Manage** to store or prepare the matching learned spells.
 
-All spellcasting classes have a **Spellbook** in Attributes and at the top of Spells. For arcane casters, Fire Bolt, Mage Armor and Shield arrive prepared. New Scorching Ray and Haste unlocks appear with a plus sign. Click **Learn & prepare** once. Learn, prepare or store as many spells as you like while undrafted and between casts. Drafted pawns can still read the spellbook. Storing a spell hides its ranks and disables automation while preserving the policies. Existing saves keep all previously available spells prepared.
+Open the **Spellbook** from Attributes or the Spells tray. Clerics know every cleric spell available at their level. A level 1 Cleric can prepare four leveled spells. New higher-rank spells exclusive to a Wizard’s book must be learned first. At Wizard level 5 you can learn a whole filtered list without preparing it.
+
+**Prepared** shows your current loadout. Hover over the count for the breakdown by class. Each class uses its own level and preparation limit. A spell shared by two classes takes one space, and the game assigns it to whichever class has room. Cantrips, innate spells and always-prepared grants cost no space. Casting still uses spell slots as usual.
+
+Change your loadout while undrafted and between casts. When a class is full, choose **Replace a spell…** to swap in a new spell. Use **Manage** to store or fill a filtered list. Stored spells keep their automation settings but cannot be cast. Older saves keep their learned spells. If a loadout exceeds its new limits, the excess is stored in spellbook data order. Check your favorites before the next raid.
 
 Each use of a short-rest resource returns after **six colony hours**. Long-rest resources take **24 hours**. Each use has its own timer and waits for the same recovery conditions as spell slots. Older saves use the first recorded spend time for charges in the old shared pool. New charges track time individually. Brief combat cooldowns run separately.
 

@@ -240,7 +240,7 @@ public sealed partial class OriginComp
         if(combat)combatToday+=delta; else xpToday+=delta;
         Build.XP=(int)Math.Min(int.MaxValue,(long)Build.XP+delta);
         if(!wasReady && Earned)
-            Messages.Message(Caster.LabelShortCap+" can gain a class level.",Caster,MessageTypeDefOf.PositiveEvent,false);
+            Messages.Message(DisplayText.Get(Caster.LabelShortCap+" can gain a class level."),Caster,MessageTypeDefOf.PositiveEvent,false);
     }
     internal void OpenPlanner() => Find.WindowStack.Add(new ClassWindow(this));
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
@@ -256,12 +256,12 @@ public sealed partial class OriginComp
         if(DeveloperXP() is Gizmo dev)yield return dev;
         if(HasForm && Caster.Faction==Faction.OfPlayer && !Caster.IsPrisoner && CanDismissForm)
             yield return new Command_Action{
-                defaultLabel="Revert",defaultDesc=FormTitle+"\nReturn to your own body. Spent resources are not restored.",
+                defaultLabel=DisplayText.Get("Revert"),defaultDesc=DisplayText.Get(FormTitle+"\nReturn to your own body. Spent resources are not restored."),
                 icon=DivineArt.Icon(60),groupable=false,action=DismissForm
             };
         if(ChangingShape && Caster.IsFreeNonSlaveColonist){
             var shift=new Command_Action{
-                defaultLabel="Change shape",defaultDesc="Assume a different body. Keep the remaining duration and at most your current vitality.",
+                defaultLabel=DisplayText.Get("Change shape"),defaultDesc=DisplayText.Get("Assume a different body. Keep the remaining duration and at most your current vitality."),
                 icon=DivineArt.Icon(59),groupable=false,action=()=>ChooseForm("shapechange",id=>ChangeShape(id))
             };
             if(PowerTick<changeReady)shift.Disable("Ready in "+Remaining(changeReady));
@@ -271,7 +271,7 @@ public sealed partial class OriginComp
         if(!CanAdvance || LostTraining) yield break;
         if(!Active && RimDndMod.Settings.mode==WorldMode.ClassesOnly && MayEditScores(false)){
             var ability=new Command_Action{
-                defaultLabel="Edit scores",defaultDesc="Prepare base scores before choosing a class.",
+                defaultLabel=DisplayText.Get("Edit scores"),defaultDesc=DisplayText.Get("Prepare base scores before choosing a class."),
                 icon=FeatureArt.Atlas,iconTexCoords=FeatureArt.UV(FeatureArt.ASI),groupable=false,action=()=>OpenScores()
             };
             if(!ScoreAccessNow(false))ability.Disable("Undraft and leave combat for 60 seconds.");
@@ -279,9 +279,9 @@ public sealed partial class OriginComp
         }
         if(!Active || Earned || Find.Selector.SingleSelectedThing==Caster)
             yield return new Command_Action {
-                defaultLabel=!Active ? "Choose class" : Earned ? "Level up" : "Classes",
-                defaultDesc=Active ? "Open the class planner. Review features and plan your next level." :
-                    "First level is free. Keep existing attributes, skills and passions.",
+                defaultLabel=DisplayText.Get(!Active ? "Choose class" : Earned ? "Level up" : "Classes"),
+                defaultDesc=DisplayText.Get(Active ? "Open the class planner. Review features and plan your next level." :
+                    "First level is free. Keep existing attributes, skills and passions."),
                 icon=FeatureArt.Atlas,iconTexCoords=FeatureArt.UV(Earned?FeatureArt.ASI:FeatureArt.Champion),groupable=false,action=OpenPlanner
             };
         if(Active || HeritageName!=null){

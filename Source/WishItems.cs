@@ -40,10 +40,10 @@ public sealed partial class OriginComp
         p.RaceProps.Humanlike && p.GetComp<OriginComp>()?.HasForm!=true;
     void ChooseYouth(){
         var choices=Caster.Map.mapPawns.FreeColonistsSpawned.Where(YouthCandidate).Select(p=>
-            new FloatMenuOption($"{p.LabelShort} · {p.ageTracker.AgeBiologicalYears} → {Math.Max(YouthFloor(p)/3600000,p.ageTracker.AgeBiologicalYears-20)} years",
+            new FloatMenuOption(DisplayText.Get($"{p.LabelShort} · {p.ageTracker.AgeBiologicalYears} → {Math.Max(YouthFloor(p)/3600000,p.ageTracker.AgeBiologicalYears-20)} years"),
                 ()=>RequestWish(6,patient:p))).ToList();
-        if(choices.Count>0)Find.WindowStack.Add(new FloatMenu(choices));
-        else Messages.Message("No eligible adult over 25 on this map.",MessageTypeDefOf.RejectInput,false);
+        if(choices.Count>0)Find.WindowStack.Add(ChoiceMenu.Create(choices));
+        else Messages.Message(DisplayText.Get("No eligible adult over 25 on this map."),MessageTypeDefOf.RejectInput,false);
     }
     internal bool RequestWish(int choice,ThingDef item=null,ThingDef stuff=null,int count=1,
         QualityCategory quality=QualityCategory.Normal,Pawn patient=null,ResearchProjectDef project=null){
@@ -105,7 +105,7 @@ public sealed partial class OriginComp
                 bearer.equipment.AddEquipment((ThingWithComps)gift);
                 GenSpawn.Spawn(bearer,landing,map);
                 LordMaker.MakeNewLord(faction,new LordJob_AssaultColony(faction,canKidnap:false,canSteal:false),map,new[]{bearer});
-                Messages.Message($"{bearer.LabelShort} has come to defend {gift.Label}.",bearer,MessageTypeDefOf.ThreatBig,false);
+                Messages.Message(DisplayText.Get($"{bearer.LabelShort} has come to defend {gift.Label}."),bearer,MessageTypeDefOf.ThreatBig,false);
             }
             gift=null;
             bearer=null;
@@ -167,7 +167,7 @@ internal sealed class WishCatalogue : OracleWindow
         var gold=new Color(1f,.82f,.51f);
         Text.Font=GameFont.Medium;
         GUI.color=gold;
-        Widgets.Label(new Rect(6,0,r.width-40,38),relic?"Wish   ·   An artifact and its owner":"Wish   ·   An object of your choosing");
+        Widgets.Label(new Rect(6,0,r.width-40,38),DisplayText.Get(relic?"Wish   ·   An artifact and its owner":"Wish   ·   An object of your choosing"));
         Text.Font=GameFont.Small;GUI.color=Color.white;
         var search=Widgets.TextField(new Rect(4,49,right-24,32),query,72);
         if(query!=search){
@@ -175,7 +175,7 @@ internal sealed class WishCatalogue : OracleWindow
             shown=all.Where(d=>(d.label+" "+d.defName+" "+d.modContentPack?.Name).IndexOf(query.Trim(),StringComparison.OrdinalIgnoreCase)>=0).ToArray();
             if(!shown.Contains(chosen))chosen=null;
         }
-        Widgets.Label(new Rect(4,85,right,26),shown.Length+" matches   ·   Search by item or mod");
+        Widgets.Label(new Rect(4,85,right,26),DisplayText.Get(shown.Length+" matches   ·   Search by item or mod"));
         float h=r.height-116;
         Widgets.BeginScrollView(new Rect(4,114,right-24,h),ref scroll,new Rect(0,0,right-45,shown.Length*42));
         try{
@@ -185,7 +185,7 @@ internal sealed class WishCatalogue : OracleWindow
                 Widgets.DrawHighlightIfMouseover(row);
                 Widgets.ThingIcon(new Rect(3,row.y+3,34,34),d);
                 Widgets.Label(new Rect(46,row.y+8,row.width-49,26),d.LabelCap.ToString().Truncate(row.width-51));
-                TooltipHandler.TipRegion(row,d.LabelCap+" · "+d.modContentPack?.Name);
+                TooltipHandler.TipRegion(row,DisplayText.Get(d.LabelCap+" · "+d.modContentPack?.Name));
                 if(Widgets.ButtonInvisible(row)){
                     SelectItem(d);
                 }
@@ -193,31 +193,31 @@ internal sealed class WishCatalogue : OracleWindow
         }finally{Widgets.EndScrollView();}
         Widgets.DrawLineVertical(right-10,46,r.height-50);
         if(chosen==null){
-            Widgets.Label(new Rect(right+10,70,w-20,180),relic?
+            Widgets.Label(new Rect(right+10,70,w-20,180),DisplayText.Get(relic?
                 "Choose a legendary weapon. A hostile ancient soldier arrives wielding it, 4–8 cells from you. Defeat the owner to claim the weapon.":
-                "Choose a tradeable item to appear near you. You may ask for one stack. Special objects with quest or owner data are excluded.");
+                "Choose a tradeable item to appear near you. You may ask for one stack. Special objects with quest or owner data are excluded."));
             return;
         }
         Widgets.ThingIcon(new Rect(right+8,52,62,62),chosen,stuff);
         GUI.color=gold;
         Widgets.Label(new Rect(right+78,55,w-85,60),chosen.LabelCap);
         GUI.color=Color.white;
-        Widgets.Label(new Rect(right+8,125,w-12,48),chosen.modContentPack?.Name??"");
-        if(chosen.MadeFromStuff && Widgets.ButtonText(new Rect(right+8,180,w-16,36),"Material · "+(stuff?.LabelCap.ToString()??"Choose")))
-            Find.WindowStack.Add(new FloatMenu(GenStuff.AllowedStuffsFor(chosen).Select(s=>new FloatMenuOption(s.LabelCap,()=>stuff=s)).ToList()));
-        if(!relic && chosen.HasComp(typeof(CompQuality)) && Widgets.ButtonText(new Rect(right+8,225,w-16,36),"Quality · "+quality))
-            Find.WindowStack.Add(new FloatMenu(Enum.GetValues(typeof(QualityCategory)).Cast<QualityCategory>().Where(q=>q<=QualityCategory.Masterwork)
-                .Select(q=>new FloatMenuOption(q.ToString(),()=>quality=q)).ToList()));
+        Widgets.Label(new Rect(right+8,125,w-12,48),DisplayText.Get(chosen.modContentPack?.Name??""));
+        if(chosen.MadeFromStuff && Widgets.ButtonText(new Rect(right+8,180,w-16,36),DisplayText.Get("Material · "+(stuff?.LabelCap.ToString()??"Choose"))))
+            Find.WindowStack.Add(ChoiceMenu.Create(GenStuff.AllowedStuffsFor(chosen).Select(s=>new FloatMenuOption(s.LabelCap,()=>stuff=s)).ToList()));
+        if(!relic && chosen.HasComp(typeof(CompQuality)) && Widgets.ButtonText(new Rect(right+8,225,w-16,36),DisplayText.Get("Quality · "+quality)))
+            Find.WindowStack.Add(ChoiceMenu.Create(Enum.GetValues(typeof(QualityCategory)).Cast<QualityCategory>().Where(q=>q<=QualityCategory.Masterwork)
+                .Select(q=>new FloatMenuOption(DisplayText.Get(q.ToString()),()=>quality=q)).ToList()));
         if(!relic && chosen.stackLimit>1 && !chosen.tradeNeverGenerateStacked)
             quantity=(int)Widgets.HorizontalSlider(new Rect(right+8,286,w-16,32),quantity,1,chosen.stackLimit,false,"Quantity · "+quantity,null,null,1);
         GUI.color=relic?new Color(1f,.64f,.42f):gold;
-        Widgets.Label(new Rect(right+8,345,w-15,115),relic?
+        Widgets.Label(new Rect(right+8,345,w-15,115),DisplayText.Get(relic?
             "Legendary · A hostile owner arrives armed with this weapon, 4–8 cells away. The ancient will attack your colony.":
-            "The item appears near your caster. It contributes to colony wealth.");
+            "The item appears near your caster. It contributes to colony wealth."));
         GUI.color=Color.white;
-        if(Widgets.ButtonText(new Rect(right+8,r.height-54,w-16,44),relic?"Summon armed owner · Rank 9":"Grant wish · Rank 9")){
+        if(Widgets.ButtonText(new Rect(right+8,r.height-54,w-16,44),DisplayText.Get(relic?"Summon armed owner · Rank 9":"Grant wish · Rank 9"))){
             if(owner.RequestWish(relic?4:3,chosen,stuff,quantity,relic?QualityCategory.Legendary:quality))Close();
-            else Messages.Message("The caster is no longer ready.",MessageTypeDefOf.RejectInput,false);
+            else Messages.Message(DisplayText.Get("The caster is no longer ready."),MessageTypeDefOf.RejectInput,false);
         }
     }
 }

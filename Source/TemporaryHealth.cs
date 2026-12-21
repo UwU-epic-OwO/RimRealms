@@ -48,7 +48,7 @@ public sealed partial class OriginComp
         bool audible=broken || PowerTick-lastWardSound>=10;
         Cue(broken?BattleCue.Break:BattleCue.Block,audible);
         if(audible)lastWardSound=PowerTick;
-        if(broken)MoteMaker.ThrowText(Caster.DrawPos+UnityEngine.Vector3.forward*.95f,Caster.Map,"Temporary HP depleted");
+        if(broken)MoteMaker.ThrowText(Caster.DrawPos+UnityEngine.Vector3.forward*.95f,Caster.Map,DisplayText.Get("Temporary HP depleted"));
     }
 
     void ExposeProtection(){

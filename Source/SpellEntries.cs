@@ -56,9 +56,9 @@ public sealed partial class OriginComp
         var page=Pages[index];
         string id=page.id;
         if(StrikeSpell(id))return StrikeProse(id);
-        if(id=="hand")return page.detail.Replace("5 kg",HandLimit+" kg");
+        if(id=="hand")return DisplayText.Get(page.detail).Replace("5",HandLimit.ToString());
         if(id=="misty" && CanCarryPassenger(id))return page.detail+" You may bring one adjacent ally.";
-        if(id=="regenerate")return $"You immediately heal up to {MendAmount(id)} points of injury damage. "+page.detail;
+        if(id=="regenerate")return DisplayText.Get($"You immediately heal up to {MendAmount(id)} points of injury damage.")+" "+DisplayText.Get(page.detail);
         if(MendAmount(id)>0)return page.detail+" "+(id is "massCure" or "massWord" or "massHeal" or "lifePrayer"?"Each creature heals":"The creature heals")+
             $" up to {MendAmount(id)} points of injury damage.";
         return page.detail+(id switch{
@@ -154,10 +154,10 @@ internal sealed partial class Spellbook
     void DrawEntry(float x,float w,float foot,bool unlocked){
         var page=OriginComp.Pages[selected];
         TextLine(new(x,0,w,24),owner.SlotSummary,Style.Muted,Mid);
-        TooltipHandler.TipRegion(new Rect(x,0,w,24),owner.SlotForecast);
+        TooltipHandler.TipRegion(new Rect(x,0,w,24),DisplayText.Get(owner.SlotForecast));
         FeatureArt.Draw(page.icon,x+2,28,58);
         TextLine(new(x+70,24,w-72,35),page.name,Gold,TextAnchor.MiddleLeft,true);
-        string subtitle=(page.rank==0?"Cantrip":"Rank "+page.rank)+"   ·   "+page.school+"   ·   "+string.Join(", ",tags[selected][2]);
+        string subtitle=(page.rank==0?"Cantrip":"Rank "+page.rank)+"   ·   "+DisplayText.School(page.school)+"   ·   "+string.Join(", ",tags[selected][2]);
         TextLine(new(x+70,58,w-72,24),subtitle,Style.Muted);
         ClassWindow.OverviewRule(x,90,w);
         var view=new Rect(x,98,w,Math.Max(48,foot-150));
@@ -168,6 +168,8 @@ internal sealed partial class Spellbook
         var rows=new List<(Rect rect,string text,Color tint)>();
         float y=0;
         void Row(string label,string text,Color tint){
+            label=DisplayText.Get(label);
+            text=DisplayText.Get(text);
             float indent=label==null?0:116;
             float labelHeight=label==null?0:Text.CalcHeight(label,109)+2;
             float height=Math.Max(Math.Max(22,labelHeight),Text.CalcHeight(text,width-indent)+2);

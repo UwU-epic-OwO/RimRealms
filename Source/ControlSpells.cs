@@ -37,7 +37,7 @@ public sealed partial class OriginComp
         if(!geasBacklash)return;
         geasBacklash=false;
         if(!Caster.Spawned || Caster.Dead || Caster.Downed)return;
-        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,"Geas · backlash");
+        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("Geas · backlash"));
         SpellHit(Caster,"geas",new DamageInfo(RadiantDamage,24,.3f,-1,Caster));
     }
     bool ControlPhased=>phaseEnd>PowerTick;

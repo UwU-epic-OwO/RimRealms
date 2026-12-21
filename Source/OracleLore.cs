@@ -58,11 +58,11 @@ public sealed partial class OriginComp
             .OrderBy(s=>Find.WorldGrid.ApproxDistanceInTiles(map.Tile,s.Tile)).FirstOrDefault();
     }
     static void Testimony(Pawn p,Map map,List<FloatMenuOption> menu){
-        foreach(var fact in LifeStory(p))menu.Add(new FloatMenuOption(fact,null));
+        foreach(var fact in LifeStory(p))menu.Add(new FloatMenuOption(DisplayText.Get(fact),null));
         foreach(var wound in p.health.hediffSet.hediffs.OfType<Hediff_Injury>().OrderByDescending(h=>h.Severity).Take(3))
-            menu.Add(new FloatMenuOption(wound.LabelCap.ToString()+$" · {wound.Severity:0.#}",null));
+            menu.Add(new FloatMenuOption(DisplayText.Get(wound.LabelCap.ToString()+$" · {wound.Severity:0.#}"),null));
         var site=SiteLead(p,map);
-        if(site!=null)menu.Add(new FloatMenuOption($"Recalled site · {site.LabelCap} · {Find.WorldGrid.ApproxDistanceInTiles(map.Tile,site.Tile):0} tiles",
+        if(site!=null)menu.Add(new FloatMenuOption(DisplayText.Get($"Recalled site · {site.LabelCap} · {Find.WorldGrid.ApproxDistanceInTiles(map.Tile,site.Tile):0} tiles"),
             ()=>{if(site.Spawned)CameraJumper.TryJumpAndSelect(site);}));
     }
     void ReadThoughts(Pawn p){
@@ -71,15 +71,15 @@ public sealed partial class OriginComp
         else menu.Add(new FloatMenuOption(p.LabelShort,null));
         if(p.needs?.mood is Need_Mood mood){
             var worst=mood.thoughts.memories.Memories.OrderBy(h=>h.MoodOffset()).FirstOrDefault();
-            menu.Add(new FloatMenuOption($"Mood · {mood.CurLevelPercentage:P0} · "+(worst?.LabelCap.ToString()??"No memory"),null));
+            menu.Add(new FloatMenuOption(DisplayText.Get($"Mood · {mood.CurLevelPercentage:P0} · "+(worst?.LabelCap.ToString()??"No memory")),null));
         }
         if(ModsConfig.AnomalyActive && HediffDefOf.MetalhorrorImplant!=null &&
             p.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.MetalhorrorImplant) is Hediff parasite){
-            menu.Add(new FloatMenuOption("Alien presence · Metalhorror",null));
+            menu.Add(new FloatMenuOption(DisplayText.Get("Alien presence · Metalhorror"),null));
             if(!parasite.Visible)MetalhorrorUtility.Detect(p,"Detect Thoughts","A metalhorror is hiding inside "+p.LabelShort+".",1f);
         }
-        menu.Add(new FloatMenuOption("Close",()=>{}));
-        Find.WindowStack.Add(new FloatMenu(menu));
+        menu.Add(new FloatMenuOption(DisplayText.Get("Close"),()=>{}));
+        Find.WindowStack.Add(ChoiceMenu.Create(menu));
     }
     static int EyeReveal(Map map,IntVec3 center){
         if(!center.InBounds(map))return 0;
@@ -94,20 +94,20 @@ public sealed partial class OriginComp
     void ScryVision(Pawn target){
         if(!Caster.Spawned || !KnownToOracle(target))return;
         if(target.HostileTo(Caster) && SpellSaved("scrying",target)){
-            Messages.Message("Your subject resists the vision.",Caster,MessageTypeDefOf.RejectInput,false);
+            Messages.Message(DisplayText.Get("Your subject resists the vision."),Caster,MessageTypeDefOf.RejectInput,false);
             return;
         }
         CameraJumper.TryJumpAndSelect(target);
-        Messages.Message(OracleLife(target),target,MessageTypeDefOf.NeutralEvent,false);
+        Messages.Message(DisplayText.Get(OracleLife(target)),target,MessageTypeDefOf.NeutralEvent,false);
     }
     void ScryChoices(Map map,List<FloatMenuOption> menu){
         var visible=map.mapPawns.AllPawnsSpawned.Where(p=>KnownToOracle(p)).OrderBy(p=>p.LabelShort).ToList();
         foreach(var group in visible.GroupBy(p=>p.def).OrderBy(g=>g.Key.label)){
             var party=group.ToArray();
-            menu.Add(new FloatMenuOption($"{group.Key.LabelCap} × {party.Length}",()=>{
+            menu.Add(new FloatMenuOption(DisplayText.Get($"{group.Key.LabelCap} × {party.Length}"),()=>{
                 var entries=party.Where(p=>KnownToOracle(p) && p.Map==map)
                     .Select(p=>new FloatMenuOption(p.LabelShort,()=>ScryVision(p))).ToList();
-                if(entries.Count>0)Find.WindowStack.Add(new FloatMenu(entries));
+                if(entries.Count>0)Find.WindowStack.Add(ChoiceMenu.Create(entries));
             }));
         }
     }

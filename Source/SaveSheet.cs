@@ -13,7 +13,7 @@ internal sealed partial class CharacterSheet
         float x=area.x,y=area.y,w=area.width;
         Label(new(x,y,w/2,34),"Saving throws",Gold,true);
         Label(new(x+w/2,y,w/2,34),$"Retry interval   {comp.RetryTicks/60f:0.##} s",Style.Muted,false,TextAnchor.MiddleRight);
-        TooltipHandler.TipRegion(new Rect(x+w/2,y,w/2,34),"Only effects that allow repeat saves use this interval. Each positive Constitution or Wisdom modifier point reduces 6 seconds by 0.25 seconds, to a minimum of 3 seconds.");
+        TooltipHandler.TipRegion(new Rect(x+w/2,y,w/2,34),DisplayText.Get("Only effects that allow repeat saves use this interval. Each positive Constitution or Wisdom modifier point reduces 6 seconds by 0.25 seconds, to a minimum of 3 seconds."));
         float stride=(w+6)/6;
         for(int i=0;i<6;i++){
             var ability=(Ability)i;
@@ -25,8 +25,8 @@ internal sealed partial class CharacterSheet
             Label(new(cx-12,card.y+5,54,36),comp.SaveBonus(ability).ToString("+0;-0;+0"),Paper,true,Mid);
             Label(new(card.x,card.y+42,card.width,26),trained?$"{ability}  ·  Trained":ability.ToString(),trained?Gold:Style.Muted,false,Mid);
             if(trained)OverviewRule(card.x+6,card.yMax-1,card.width-12);
-            TooltipHandler.TipRegion(card,AttributeTab.Names[i]+" saving throw\n"+
-                (trained?"Includes the proficiency bonus.":"Includes ability and any feat bonuses."));
+            TooltipHandler.TipRegion(card,DisplayText.Get(AttributeTab.Names[i]+" saving throw\n"+
+                (trained?"Includes the proficiency bonus.":"Includes ability and any feat bonuses.")));
         }
 
         y+=124;

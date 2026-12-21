@@ -103,7 +103,7 @@ public sealed partial class OriginComp
             if(!reveal)return true;
             if(veil){target.cloakEnd=0;target.Invalidate();}
             if(invisible)InvisibilityUtility.GetInvisibilityComp(p)?.DisruptInvisibility();
-            MoteMaker.ThrowText(p.DrawPos,p.Map,"Revealed");
+            MoteMaker.ThrowText(p.DrawPos,p.Map,DisplayText.Get("Revealed"));
         }
         return false;
     }

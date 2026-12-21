@@ -26,9 +26,9 @@ public sealed partial class OriginComp
             if(Capacity(rank)==0 && !pact)continue;
             string problem=CastProblem(id,rank);
             string label=$"Rank {rank}   ·   {BlastDamage(id,pact?PactTier:rank)} damage   ·   "+(problem??CastCost(id,rank));
-            options.Add(new FloatMenuOption(label,problem==null?()=>AimGround(id,rank):null));
+            options.Add(new FloatMenuOption(DisplayText.Get(label),problem==null?()=>AimGround(id,rank):null));
         }
-        Find.WindowStack.Add(new FloatMenu(options));
+        Find.WindowStack.Add(ChoiceMenu.Create(options));
     }
     // Both targeting and impact use this footprint. Take the snapshot before damaging walls.
     List<IntVec3> BlastCells(string id,IntVec3 aim){

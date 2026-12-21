@@ -10,7 +10,7 @@ public static partial class ClassCatalog
         Add(Wizard, 1, "Ritual Adept", "Unseen Servant hauls and cleans indefinitely. Cast rituals without a spell slot.");
         features[Wizard][^1].Reserved=false;
         Add(Wizard, 2, "Scholar", "Extract more research from each session.", "ResearchSpeed", 15);
-        TypedSub(Wizard, "", 5, "Memorize Spell", "While undrafted, use Memorize all in your unfiltered spellbook to learn and prepare every new spell.");
+        TypedSub(Wizard, "", 5, "Memorize Spell", "While undrafted, learn every new spell shown by the current filters. Preparing them still uses your class allowance.");
         TypedSub(Wizard, "", 18, "Spell Mastery", "Cast Mage Armor and Misty Step at their base ranks without spending slots.");
         TypedSub(Wizard, "", 20, "Signature Spells", "Cast Haste and Animate Dead once each without a slot. Each free casting returns after six hours.");
 

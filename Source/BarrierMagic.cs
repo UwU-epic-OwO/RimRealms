@@ -27,7 +27,7 @@ public sealed partial class OriginComp
         site.InHorDistOf(Caster.Position,18) && !site.Fogged(Caster.Map) && FieldReaches(Caster.Position,site,Caster.Map);
     IEnumerable<Gizmo> BladeControl(){
         if(bladesLeft<=0 || !Caster.Spawned || Caster.Faction!=Faction.OfPlayer)yield break;
-        var move=new Command_Action{defaultLabel="Place blades",defaultDesc="Move the barrier to a visible point within 18 cells. The stationary blades cut allies too.",
+        var move=new Command_Action{defaultLabel=DisplayText.Get("Place blades"),defaultDesc=DisplayText.Get("Move the barrier to a visible point within 18 cells. The stationary blades cut allies too."),
             icon=DivineArt.Icon(122),groupable=false,action=()=>Find.Targeter.BeginTargeting(
                 new TargetingParameters{canTargetLocations=true,canTargetBuildings=false,canTargetPawns=false,
                     validator=t=>Caster.Map==t.Map && BladeSite(t.Cell)},t=>{
@@ -36,7 +36,7 @@ public sealed partial class OriginComp
                 },t=>{if(t.IsValid && BladeSite(t.Cell))GenDraw.DrawRadiusRing(t.Cell,3,Color.red,c=>FieldReaches(t.Cell,c,Caster.Map));})};
         if(bladeMove>PowerTick)move.Disable(Remaining(bladeMove));
         yield return move;
-        if(BladesPlaced)yield return new Command_Action{defaultLabel="Recall blades",defaultDesc="The barrier follows you and spares allies.",
+        if(BladesPlaced)yield return new Command_Action{defaultLabel=DisplayText.Get("Recall blades"),defaultDesc=DisplayText.Get("The barrier follows you and spares allies."),
             icon=DivineArt.Icon(122),groupable=false,action=()=>bladeAnchor=IntVec3.Invalid};
     }
     Pawn[] BladeVictims()=>Caster.Map.mapPawns.AllPawnsSpawned.Where(p=>!p.Dead && !p.Position.Fogged(Caster.Map) &&

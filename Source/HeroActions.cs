@@ -130,7 +130,7 @@ public sealed partial class OriginComp
         float blocked=Math.Min(hit.Amount,DeflectPower);
         hit.SetAmount(hit.Amount-blocked);
         Cue(BattleCue.Parry);
-        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,$"Deflected {blocked:0.#}");
+        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get($"Deflected {blocked:0.#}"));
         return true;
     }
 }

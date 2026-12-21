@@ -23,7 +23,7 @@ internal sealed partial class CharacterSheet
                 if(Tab(line,name,false,true))use();
             }else{
                 Label(line,name,Style.Muted,false,Mid);
-                TooltipHandler.TipRegion(line,reason);
+                TooltipHandler.TipRegion(line,DisplayText.Get(reason));
             }
         }
         string Cost()=>comp.CompanionCost switch{0=>"Free", -1=>"No slots",var n=>"Rank "+n+" slot"};
@@ -39,7 +39,7 @@ internal sealed partial class CharacterSheet
             ActionLine(new(x,y+46,l,36),"Call spirit wolf   ·   "+Cost(),problem,()=>comp.CallCompanion());
             Label(new(x,y+84,l,26),problem??"Lasts until dismissed or defeated. No upkeep.",problem==null?Paper:Style.Muted);
             Label(new(x,y+119,119,29),"Colony animals",Gold);
-            TooltipHandler.TipRegion(new Rect(x+125,y+119,l-125,29),"Search by animal name or species.");
+            TooltipHandler.TipRegion(new Rect(x+125,y+119,l-125,29),DisplayText.Get("Search by animal name or species."));
             beastFilter=Widgets.TextField(new Rect(x+125,y+119,l-125,29),beastFilter,48);
             var animals=pawn.Map.mapPawns.SpawnedPawnsInFaction(pawn.Faction)
                 .Where(p=>comp.CanBond(p) && (p.LabelShort+" "+p.def.label).IndexOf(beastFilter,StringComparison.OrdinalIgnoreCase)>=0)
@@ -107,7 +107,7 @@ internal sealed partial class CharacterSheet
             Label(new(right+45,top,r-45,28),title,ink);
             GUI.color=rank>=level?Paper:Style.Muted;
             Text.WordWrap=true;
-            Widgets.Label(new Rect(right+45,top+27,r-45,stride-25),text);
+            Widgets.Label(new Rect(right+45,top+27,r-45,stride-25),DisplayText.Get(text));
             Text.WordWrap=false;GUI.color=Color.white;
         }
         Benefit(3,"Primal Companion",$"+{3*rank}% melee damage. Take 20% less attack damage within 12 cells of a ready Ranger.");

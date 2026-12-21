@@ -104,7 +104,7 @@ public sealed partial class OriginComp
         else if(!SpendCharge("undying",1))return false;
         guardedHit=new System.WeakReference<Result>(result);
         Cue(zeal?BattleCue.Fury:BattleCue.Block);
-        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,ward?"Death Ward":zeal?"Rage of the Gods":"Undying Sentinel");
+        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get(ward?"Death Ward":zeal?"Rage of the Gods":"Undying Sentinel"));
         return true;
     }
 
@@ -125,7 +125,7 @@ public sealed partial class OriginComp
         if(best==null || !HealWounds(Caster,40))return;
         best.SpendCharge("searing",1);
         best.Cue(BattleCue.Heal);
-        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,"Searing Vengeance");
+        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("Searing Vengeance"));
     }
 
     internal static bool CrossReach(Pawn mover,IntVec3 other,bool entering){
@@ -153,7 +153,7 @@ public sealed partial class OriginComp
             try{
                 if(!fighter.meleeVerbs.TryMeleeAttack(mover,verb,false))continue;
                 c.reactionUntil=PowerTick+360;
-                MoteMaker.ThrowText(fighter.DrawPos,map,entering?"Polearm Master":"Opportunity");
+                MoteMaker.ThrowText(fighter.DrawPos,map,DisplayText.Get(entering?"Polearm Master":"Opportunity"));
             }finally{target.opportunitySource=null;}
             if(!mover.Spawned || mover.Dead || mover.Downed || mover.Map!=map || mover.Position!=here ||
                mover.pather.debugDisabled || !mover.pather.Moving || !entering && mover.pather.nextCell!=other)return true;

@@ -59,7 +59,7 @@ public sealed partial class OriginComp
         void Select(string form){
             if(id is "shapechange" or "alterSelf"){
                 if(!BeginSpell(id,rank,Caster,form:form))
-                    Messages.Message("You cannot assume that form now.",Caster,MessageTypeDefOf.RejectInput,false);
+                    Messages.Message(DisplayText.Get("You cannot assume that form now."),Caster,MessageTypeDefOf.RejectInput,false);
                 return;
             }
             Find.Targeter.BeginTargeting(new TargetingParameters{
@@ -92,7 +92,7 @@ public sealed partial class OriginComp
             if(subject.KillWordHealth<=100 && subject.deathEnd>PowerTick){
                 subject.deathEnd=0;
                 subject.Cue(BattleCue.Block);
-                MoteMaker.ThrowText(target.DrawPos,target.Map,"Death Ward");
+                MoteMaker.ThrowText(target.DrawPos,target.Map,DisplayText.Get("Death Ward"));
             }else if(subject.KillWordHealth<=100){
                 // Use the current form for the threshold, then kill the original pawn directly.
                 // A damage event would break the form and leave the subject alive.

@@ -68,7 +68,7 @@ public sealed partial class OriginComp
     bool PullBranches(Pawn p){
         if(!PullTarget(p))return false;
         var cells=Arrivals(Caster.Position,1.5f,false).Take(1).ToArray();
-        if(cells.Length==0){Messages.Message("No clear space beside you.",Caster,MessageTypeDefOf.RejectInput,false);return false;}
+        if(cells.Length==0){Messages.Message(DisplayText.Get("No clear space beside you."),Caster,MessageTypeDefOf.RejectInput,false);return false;}
         branchesReady=PowerTick+360;
         if(!ResistRoots(p,"Branches of the Tree")){
             Transport(p,cells[0]);

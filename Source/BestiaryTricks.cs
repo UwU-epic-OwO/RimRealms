@@ -52,7 +52,7 @@ public sealed class BestiaryTrickComp : ThingComp
         ambusher.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent,
             forced:true,forceWake:true,transitionSilently:true);
         CombatFeedback.Play(BattleCue.Fury,ambusher.DrawPos,map);
-        MoteMaker.ThrowText(ambusher.DrawPos,map,"Mimic!");
+        MoteMaker.ThrowText(ambusher.DrawPos,map,DisplayText.Get("Mimic!"));
         return ambusher;
     }
 
@@ -71,7 +71,7 @@ public sealed class BestiaryTrickComp : ThingComp
         absorbed=true;
         readyAt=GenTicks.TicksGame+360;
         CombatFeedback.Play(BattleCue.Focus,parent.DrawPos,parent.Map);
-        MoteMaker.ThrowText(parent.DrawPos,parent.Map,"Displaced");
+        MoteMaker.ThrowText(parent.DrawPos,parent.Map,DisplayText.Get("Displaced"));
     }
 
     bool Contact(Pawn target)=>target is {Spawned:true,Dead:false,Downed:false} && target.Map==parent.Map &&

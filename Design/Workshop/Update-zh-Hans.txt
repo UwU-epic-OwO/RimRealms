@@ -1,0 +1,17 @@
+Simplified Chinese, spell preparation and UI fixes
+
+• Added Simplified Chinese for Core, including the character sheet, leveling, spells and mod settings.
+• Each spellcasting class now has its own preparation limit. A level 1 Cleric knows the available Cleric list and can prepare four leveled spells. Cantrips, innate magic and always-prepared grants are free to prepare.
+• Hover over Prepared for the per-class breakdown. Shared spells count once. Swap spells while undrafted and between casts.
+• After updating an existing save, check your spellbook before the next raid. Excess spells are stored, with learned spells and automation settings retained.
+• Fixed overlapping Weapon Mastery options. Hover for the full rules.
+• Restored backstory tooltips in character selection and added ability bonuses below the vanilla effects. Editors using RimWorld’s backstory description get the same information.
+
+简体中文、法术准备与界面修复
+
+• 核心模组新增简体中文，涵盖角色面板、升级、法术和模组设置。
+• 各施法职业分别计算准备上限。例如，1 级牧师可以从当前已解锁的牧师法术中准备 4 个有环阶的法术。戏法、天赋法术和始终准备的法术不占名额。
+• 将鼠标悬停在「已准备」上可查看各职业的名额。多个职业共有的法术只占一个名额。解除征召且没有正在施放的法术时，可以直接替换。
+• 更新旧存档后，建议在下一次袭击前检查法术书。超出上限的法术会转为未准备，已学法术和自动施法设置都会保留。
+• 修复了武器精通菜单文字重叠的问题。将鼠标悬停在选项上即可查看详细规则。
+• 修复了创建角色时悬停在背景上不显示效果的问题。原版效果下方会列出属性加值，调用原版背景说明的编辑器也会显示这些信息。

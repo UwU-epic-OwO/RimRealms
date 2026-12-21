@@ -77,7 +77,7 @@ public sealed partial class OriginComp
             if(anchor.alert>now)return;
             var found=group.FirstOrDefault(p=>id=="alarm"?p.HostileTo(caster):p.Faction!=Faction.OfPlayer && !p.HostileTo(caster) && p.RaceProps.Humanlike);
             if(found==null)return;
-            Messages.Message((id=="alarm"?"Alarm · ":"Magic Mouth · ")+found.LabelShortCap+" approaches.",found,
+            Messages.Message(DisplayText.Get((id=="alarm"?"Alarm · ":"Magic Mouth · ")+found.LabelShortCap+" approaches."),found,
                 id=="alarm"?MessageTypeDefOf.ThreatSmall:MessageTypeDefOf.NeutralEvent,false);
             anchor.alert=now+1800;
             CombatFeedback.Play(BattleCue.Focus,anchor.DrawPos,map);

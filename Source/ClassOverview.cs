@@ -57,9 +57,9 @@ internal sealed class ClassOverview
         Text.Font=big?GameFont.Medium:GameFont.Small;
         Text.Anchor=anchor;
         Text.WordWrap=false;
-        string shown=value.Truncate(rect.width);
+        string shown=DisplayText.Get(value).Truncate(rect.width);
         Widgets.Label(rect,shown);
-        if(shown!=value) TooltipHandler.TipRegion(rect,value);
+        if(shown!=DisplayText.Get(value)) TooltipHandler.TipRegion(rect,DisplayText.Get(value));
         Text.WordWrap=true;
         Text.Anchor=TextAnchor.UpperLeft;
         Text.Font=GameFont.Small;
@@ -73,7 +73,7 @@ internal sealed class ClassOverview
         if(training){Features(area);return;}
         float left=Math.Min(320,area.width*.36f);
         Line(new(area.x+4,area.y,left,30),$"Base resistance   {baseResistance:0.##%}",Gold);
-        TooltipHandler.TipRegion(new Rect(area.x,area.y,left,30),"Constitution and class levels combined, before armor and other effects.");
+        TooltipHandler.TipRegion(new Rect(area.x,area.y,left,30),DisplayText.Get("Constitution and class levels combined, before armor and other effects."));
         ClassWindow.OverviewRule(area.x,area.y+33,left);
         ClassList(new Rect(area.x,area.y+39,left,area.height-39));
         var details=new Rect(area.x+left+20,area.y,area.width-left-20,area.height);
@@ -83,7 +83,7 @@ internal sealed class ClassOverview
             string title=pending?"Complete feat choices   ›":"Feats, styles & retraining   ›";
             ClassWindow.OverviewWash(button,Theme.Selected);
             Line(button,title,Gold,true,TextAnchor.MiddleCenter);
-            TooltipHandler.TipRegion(button,"Review your choices. Retrain for free while undrafted and out of combat for 60 seconds.");
+            TooltipHandler.TipRegion(button,DisplayText.Get("Review your choices. Retrain for free while undrafted and out of combat for 60 seconds."));
             if(Widgets.ButtonInvisible(button))ClassWindow.EditChoices(comp,null);
             details.yMin+=44;
             if(comp.HasRecruitRebuild){
@@ -91,8 +91,8 @@ internal sealed class ClassOverview
                 var rebuild=new Rect(details.x,details.y,details.width,38);
                 ClassWindow.OverviewWash(rebuild,Theme.Selected);
                 Line(rebuild,enabled?"Rebuild recruit   ·   Once   ›":"Rebuild recruit   ·   Locked",enabled?Gold:Theme.Muted,true,TextAnchor.MiddleCenter);
-                TooltipHandler.TipRegion(rebuild,"Choose new classes and features from level 1. Keep this recruit’s level and earned XP. This option expires at the next level."+
-                    (enabled?"":"\n\nUndraft this recruit and allow 60 seconds out of combat. They must be in their normal form, able to stand and finished casting."));
+                TooltipHandler.TipRegion(rebuild,DisplayText.Get("Choose new classes and features from level 1. Keep this recruit’s level and earned XP. This option expires at the next level."+
+                    (enabled?"":"\n\nUndraft this recruit and allow 60 seconds out of combat. They must be in their normal form, able to stand and finished casting.")));
                 if(enabled && Widgets.ButtonInvisible(rebuild))ClassWindow.Rebuild(comp);
                 details.yMin+=44;
             }
@@ -106,7 +106,7 @@ internal sealed class ClassOverview
         const float stride=80;
         string summary=comp.PowerSummary+"\n"+comp.ResistanceSummary;
         float y=classes.Length*stride;
-        float h=string.IsNullOrEmpty(summary)?0:Text.CalcHeight(summary,w-10)+8;
+        float h=string.IsNullOrEmpty(summary)?0:Text.CalcHeight(DisplayText.Get(summary),w-10)+8;
         Widgets.BeginScrollView(view,ref classScroll,new Rect(0,0,w,y+(h>0?h+40:0)));
         try
         {
@@ -120,14 +120,14 @@ internal sealed class ClassOverview
                 ClassArt.Draw((int)c,7,row.center.y-icon/2,icon,1f);
                 Line(new(start,row.y+4,w-start,32),c+"   "+Build.Rank(c),active?Gold:Light,true);
                 string subclass=Build.Subclass(c);
-                Line(new(start,row.y+38,w-start,24),string.IsNullOrEmpty(subclass)?"No subclass":subclass,Light);
+                Line(new(start,row.y+38,w-start,24),string.IsNullOrEmpty(subclass)?"No subclass":DisplayText.Specialization(c,subclass),Light);
                 if(Widgets.ButtonInvisible(row)){selected=i;featureScroll=Vector2.zero;showProficiencies=false;}
             }
             if(h>0)
             {
                 Line(new(5,y,w-10,32),"Powers",Gold);
                 GUI.color=Light;
-                Widgets.Label(new Rect(5,y+36,w-10,h),summary);
+                Widgets.Label(new Rect(5,y+36,w-10,h),DisplayText.Get(summary));
                 GUI.color=Color.white;
             }
         }

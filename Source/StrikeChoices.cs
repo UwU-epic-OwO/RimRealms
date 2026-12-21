@@ -39,7 +39,7 @@ public sealed partial class OriginComp
             body.InnerPawn is SummonedPawn || body.InnerPawn.Faction==Caster.Faction ||
             !body.GetComp<ReposeComp>().Bind(Caster))return false;
         strikeBody=body;
-        MoteMaker.ThrowText(body.DrawPos,body.Map,"Bound · one day");
+        MoteMaker.ThrowText(body.DrawPos,body.Map,DisplayText.Get("Bound · one day"));
         return true;
     }
     IEnumerable<CombatAction> StrikeOptions(){
@@ -74,14 +74,14 @@ public sealed partial class OriginComp
         var choices=new List<FloatMenuOption>();
         if(id=="elementalism"){
             choices.Add(new("Air · push a foe",Creature));
-            choices.Add(new("Water · quench one fire",()=>Ground("water")));
-            choices.Add(new("Fire · kindle a flame",()=>Ground("fire")));
-            choices.Add(new("Earth · clear loose filth",()=>Ground("earth")));
+            choices.Add(new(DisplayText.Get("Water · quench one fire"),()=>Ground("water")));
+            choices.Add(new(DisplayText.Get("Fire · kindle a flame"),()=>Ground("fire")));
+            choices.Add(new(DisplayText.Get("Earth · clear loose filth"),()=>Ground("earth")));
         }else{
             choices.Add(new("Creature · force damage",Creature));
-            choices.Add(new("Breach · damage a wall or door",()=>Ground("breach")));
+            choices.Add(new(DisplayText.Get("Breach · damage a wall or door"),()=>Ground("breach")));
         }
-        Find.WindowStack.Add(new FloatMenu(choices));
+        Find.WindowStack.Add(ChoiceMenu.Create(choices));
         return true;
     }
     bool SpecialSite(string id,string mode,IntVec3 cell){

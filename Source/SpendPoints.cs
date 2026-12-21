@@ -38,7 +38,7 @@ internal sealed class SpendPoints
         Text.Font=big?GameFont.Medium:GameFont.Small;
         Text.Anchor=anchor;
         GUI.color=color;
-        Widgets.Label(rect,value.Truncate(rect.width));
+        Widgets.Label(rect,DisplayText.Get(value).Truncate(rect.width));
         GUI.color=Color.white;
         Text.Font=GameFont.Small;
         Text.Anchor=TextAnchor.UpperLeft;
@@ -62,7 +62,7 @@ internal sealed class SpendPoints
         bool capped=score+pending[i]>=comp.Build.AllocationCap(i);
         if(pending[i]>0)ClassWindow.OverviewWash(minus,comp.PawnStyle.Row);
         if(!capped && Remaining>0)ClassWindow.OverviewWash(plus,comp.PawnStyle.Selected);
-        TooltipHandler.TipRegion(plus,capped?"Maximum score reached":$"Raise {AttributeTab.Names[i]} by 1");
+        TooltipHandler.TipRegion(plus,DisplayText.Get(capped?"Maximum score reached":$"Raise {AttributeTab.Names[i]} by 1"));
         if(Button(minus,"−",pending[i]>0))Adjust(i,-1);
         else if(Button(plus,"+",Remaining>0 && !capped))Adjust(i,1);
         else return false;

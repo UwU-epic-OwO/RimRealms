@@ -130,7 +130,7 @@ public sealed partial class ClassWindow
             if(n==3)
             {
                 var variant=OriginComp.HeroVariant(c,sub);
-                Add(BranchIcon(c,sub),sub==""?"Subclass":sub,sub==""?"Choose one of four subclasses at rank 3.":$"{c} specialization. "+variant);
+                Add(BranchIcon(c,sub),sub==""?"Subclass":DisplayText.Specialization(c,sub),sub==""?"Choose one of four subclasses at rank 3.":$"{c} specialization. "+variant);
             }
             if(c==PathClass.Fighter && n==1)Choice(Gift.Style);
             if(i==1 && earned){
@@ -181,9 +181,9 @@ public sealed partial class ClassWindow
             if(c==PathClass.Fighter && n==2)Choice(Gift.Surge);
             int tier=SpellTier(c,sub,n);
             var spells=OriginComp.Pages.Where((page,index)=>SpellLists.Required(c,sub,index)==n).ToArray();
-            foreach(var group in spells.GroupBy(p=>p.rank<=1))
-                Add(group.First().icon,group.Key?"Prepared spells":"Spellbook",string.Join(", ",group.Select(p=>p.name))+
-                    (group.Key?". Prepared immediately.":". Learn and prepare in Spellbook."));
+            foreach(var group in spells.GroupBy(p=>p.rank==0 || SpellLists.Always(c,sub,n,p.id)))
+                Add(group.First().icon,group.Key?"Always ready":"Spellbook",string.Join(", ",group.Select(p=>DisplayText.Get(p.name)))+
+                    "\n"+DisplayText.Get(group.Key?"No preparation cost.":"Choose your prepared spells in the spellbook."));
             if(c==PathClass.Wizard && n==2)Choice(Gift.Recovery);
             foreach(var f in groups[n].OrderBy(f=>f.Reserved))
                 Add(PassiveIcon(f,c),f.Name,Stats(f),f.Reserved);
@@ -236,7 +236,7 @@ public sealed partial class ClassWindow
         Rule(10,85,w-20);
         TextAt(19,86,left-22,33,"Class rank",Gold);
         for(int n=firstRank;n<firstRank+count;n++)
-            TextAt(left+(n-firstRank)*step,86,step-2,33,"Rank "+n,n==selectedRank?Gold:Light,Mid);
+            TextAt(left+(n-firstRank)*step,86,step-2,33,"Level "+n,n==selectedRank?Gold:Light,Mid);
         float viewport=Math.Max(46,h-top-143);
         float surplus=Math.Max(0,viewport-paths.Sum(p=>p.Height))/paths.Length;
         float total=paths.Sum(p=>p.Height)+surplus*paths.Length;
@@ -254,8 +254,8 @@ public sealed partial class ClassWindow
                     Rule(10,y+rh-4,w-29);
                     if(r==selectedRow) Wash(new Rect(5,y,left-7,rh-3),Theme.Selected);
                     TextAt(16,y+rh/2-24,left-20,24,row.name,r==selectedRow?Gold:Light,Mid);
-                    TextAt(16,y+rh/2,left-20,21,"Rank "+row.earned,Green,Mid);
-                    TooltipHandler.TipRegion(new Rect(10,y,left-13,rh-3),row.name+"   /   "+row.earned+" ranks earned");
+                    TextAt(16,y+rh/2,left-20,21,"Level "+row.earned,Green,Mid);
+                    TooltipHandler.TipRegion(new Rect(10,y,left-13,rh-3),DisplayText.Get(row.name+"   /   "+row.earned+" ranks earned"));
                     for(int n=firstRank;n<firstRank+count;n++)
                     {
                         float x=left+(n-firstRank)*step;
@@ -282,9 +282,9 @@ public sealed partial class ClassWindow
                             FeatureArt.Draw(item.icon,b.x+5,b.y+(b.height-size)/2,size,item.reserved?.5f:selected||major||!future ? 1f:.78f);
                             Text.WordWrap=true;Text.Font=GameFont.Small;Text.Anchor=TextAnchor.MiddleLeft;
                             GUI.color=item.reserved?Dim:major?accent:selected?Gold:future?new Color(.78f,.81f,.84f):item.color;
-                            Widgets.Label(new Rect(b.x+47,b.y,b.width-48,b.height),item.title);
+                            Widgets.Label(new Rect(b.x+47,b.y,b.width-48,b.height),DisplayText.Get(item.title));
                             Text.WordWrap=false;GUI.color=Color.white;
-                            TooltipHandler.TipRegion(b,row.name+" "+n+"   /   "+item.title+"\n"+item.state+"\n"+item.description);
+                            TooltipHandler.TipRegion(b,DisplayText.Get(row.name+" "+n+"   /   "+item.title+"\n"+item.state+"\n"+item.description));
                             if(Widgets.ButtonInvisible(b)) Highlight(r,n,k);
                         }
                     }
@@ -310,7 +310,7 @@ public sealed partial class ClassWindow
         TextAt(88,bottom+39,w-398,34,current.name+" "+selectedRank+"    /    "+info.title,Gold,TextAnchor.MiddleLeft,true);
         TextAt(w-304,bottom+40,278,32,info.state,Light,Right);
         Text.WordWrap=true;Text.Anchor=TextAnchor.UpperLeft;Text.Font=GameFont.Small;
-        Widgets.Label(new Rect(88,bottom+76,w-114,58),info.description);
+        Widgets.Label(new Rect(88,bottom+76,w-114,58),DisplayText.Get(info.description));
         Text.WordWrap=false;
     }
 }

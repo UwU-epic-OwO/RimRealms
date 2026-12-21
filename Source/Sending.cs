@@ -32,25 +32,25 @@ public sealed partial class OriginComp
             sendingAddress=address;
             if(!BeginSpell("sending",rank,Caster)){
                 sendingAddress=null;
-                Messages.Message("Could not establish contact.",MessageTypeDefOf.RejectInput,false);
+                Messages.Message(DisplayText.Get("Could not establish contact."),MessageTypeDefOf.RejectInput,false);
             }
         }
         var menu=new List<FloatMenuOption>{
-            new("Reassure a nearby ally",()=>AimPrayer("sending",rank))
+            new(DisplayText.Get("Reassure a nearby ally"),()=>AimPrayer("sending",rank))
         };
         if(Caster.Faction==Faction.OfPlayer){
             foreach(var caravan in SendingCaravans()){
                 int count=caravan.PawnsListForReading.Count(CaravanContact);
-                menu.Add(new FloatMenuOption($"Rally caravan · {caravan.LabelCap} · {count} travelers",()=>Call(caravan.GetUniqueLoadID())));
+                menu.Add(new FloatMenuOption(DisplayText.Get($"Rally caravan · {caravan.LabelCap} · {count} travelers"),()=>Call(caravan.GetUniqueLoadID())));
             }
             foreach(var faction in Find.FactionManager.AllFactionsVisible.Where(CanCallFaction).OrderBy(f=>f.Name)){
                 var settlement=Find.WorldObjects.Settlements.FirstOrDefault(s=>s.Spawned && s.Faction==faction);
                 string place=settlement!=null?" · "+settlement.LabelCap:"";
-                menu.Add(new FloatMenuOption("Call "+faction.Name+place,()=>Call(faction.GetUniqueLoadID())));
+                menu.Add(new FloatMenuOption(DisplayText.Get("Call "+faction.Name+place),()=>Call(faction.GetUniqueLoadID())));
             }
         }
-        if(menu.Count==1)menu.Add(new FloatMenuOption("No contacts or caravans in reach",null));
-        Find.WindowStack.Add(new FloatMenu(menu));
+        if(menu.Count==1)menu.Add(new FloatMenuOption(DisplayText.Get("No contacts or caravans in reach"),null));
+        Find.WindowStack.Add(ChoiceMenu.Create(menu));
     }
     void SendRemote(){
         var faction=AddressedFaction();
@@ -63,7 +63,7 @@ public sealed partial class OriginComp
             var travelers=caravan.PawnsListForReading.Where(CaravanContact).ToArray();
             foreach(var pawn in travelers)ShareJoy(pawn);
             var hurt=travelers.OrderBy(p=>p.health.summaryHealth.SummaryHealthPercent).First();
-            Messages.Message($"Sending · {caravan.LabelCap} · {travelers.Length} reassured · Lowest health {hurt.LabelShort} {hurt.health.summaryHealth.SummaryHealthPercent:P0}",
+            Messages.Message(DisplayText.Get($"Sending · {caravan.LabelCap} · {travelers.Length} reassured · Lowest health {hurt.LabelShort} {hurt.health.summaryHealth.SummaryHealthPercent:P0}"),
                 caravan,MessageTypeDefOf.PositiveEvent,false);
         }
     }

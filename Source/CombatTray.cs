@@ -38,16 +38,16 @@ public sealed partial class OriginComp
         {
             int icon=kind==TrayKind.Martial?FeatureArt.Attack:kind==TrayKind.Spells?FeatureArt.Book:FeatureArt.Armor;
             yield return new TrayCommand {
-                key=(int)kind,defaultLabel=kind==TrayKind.Spells && NewPages>0?"Spells +":kind.ToString(),icon=FeatureArt.Atlas,iconTexCoords=FeatureArt.UV(icon),
-                defaultDesc="Open "+kind+". Left-click to use an action. Right-click to set automation.",
+                key=(int)kind,defaultLabel=DisplayText.Get(kind==TrayKind.Spells && NewPages>0?"Spells +":kind.ToString()),icon=FeatureArt.Atlas,iconTexCoords=FeatureArt.UV(icon),
+                defaultDesc=DisplayText.Get("Open "+kind+". Left-click to use an action. Right-click to set automation."),
                 alsoClickIfOtherInGroupClicked=false,action=()=>CombatTray.Toggle(this,kind)
             };
         }
         var group=TraySelection();
         bool mixed=group.Any(c=>c.AutoPaused!=AutoPaused);
         yield return new TrayCommand {
-            key=-1,defaultLabel=mixed?"Auto: mixed":AutoPaused?"Auto: paused":"Auto: on",
-            defaultDesc="Pause or resume automatic actions for the selection. Manual orders and individual policies are preserved.",
+            key=-1,defaultLabel=DisplayText.Get(mixed?"Auto: mixed":AutoPaused?"Auto: paused":"Auto: on"),
+            defaultDesc=DisplayText.Get("Pause or resume automatic actions for the selection. Manual orders and individual policies are preserved."),
             icon=FeatureArt.Atlas,iconTexCoords=FeatureArt.UV(FeatureArt.Recovery),
             alsoClickIfOtherInGroupClicked=false,action=()=>{
                 var actors=TraySelection();
@@ -140,7 +140,7 @@ internal sealed class CombatTray : Window
     {
         Text.Anchor=align;Text.Font=tiny?GameFont.Tiny:GameFont.Small;
         GUI.color=color;
-        Widgets.Label(rect,(text??"").Truncate(rect.width));
+        Widgets.Label(rect,DisplayText.Get((text??"")).Truncate(rect.width));
         GUI.color=Color.white;Text.Anchor=TextAnchor.UpperLeft;Text.Font=GameFont.Small;
     }
 
@@ -191,7 +191,7 @@ internal sealed class CombatTray : Window
         Label(name,title,Gold);
         if(actors.Length>1)
         {
-            TooltipHandler.TipRegion(name,"Change the acting pawn. Counts and manual orders belong to this pawn only.");
+            TooltipHandler.TipRegion(name,DisplayText.Get("Change the acting pawn. Counts and manual orders belong to this pawn only."));
             if(Event.current.button==0 && Widgets.ButtonInvisible(name))
             {
                 int start=Array.IndexOf(actors,owner);
@@ -230,7 +230,7 @@ internal sealed class CombatTray : Window
         {
             var line=new Rect(0,y,w,24);
             Label(line,slots,Style.Muted,TextAnchor.MiddleLeft,slots.Length>55);
-            TooltipHandler.TipRegion(line,owner.SlotForecast);y+=25;
+            TooltipHandler.TipRegion(line,DisplayText.Get(owner.SlotForecast));y+=25;
         }
         var sustained=actions.Where(a=>a.Id is "endHaste" or "endFormFocus" or "cancelCast").ToArray();
         if(sustained.Length>0)
@@ -240,7 +240,7 @@ internal sealed class CombatTray : Window
             {
                 var action=sustained[i];
                 var control=new Rect(i*width,y,width,27);
-                TooltipHandler.TipRegion(control,action.Disabled??action.Description);
+                TooltipHandler.TipRegion(control,DisplayText.Get(action.Disabled??action.Description));
                 if(Button(control,action.Name+"   ·   "+action.Count,true) && action.Disabled==null)
                 {
                     action.Use?.Invoke();return;
@@ -313,7 +313,7 @@ internal sealed class CombatTray : Window
             Text.WordWrap=true;
             Text.Font=GameFont.Small;
             for(int i=0;i<list.Length;i++)
-                offsets[i+1]=offsets[i]+Math.Max(row,Text.CalcHeight(list[i].Disabled??list[i].Description??"",cell-71)+56);
+                offsets[i+1]=offsets[i]+Math.Max(row,Text.CalcHeight(DisplayText.Get(list[i].Disabled??list[i].Description??""),cell-71)+56);
             Text.WordWrap=false;
             total=offsets[list.Length];
         }
@@ -354,7 +354,7 @@ internal sealed class CombatTray : Window
                 {
                     Label(new(x+w*.58f,y+23,w*.42f,23),policy,Style.Muted,TextAnchor.MiddleRight);
                     Text.WordWrap=true;GUI.color=ready?Style.Muted:Warning;Text.Anchor=TextAnchor.UpperLeft;
-                    Widgets.Label(new Rect(x,y+47,w,height-51),action.Disabled??action.Description);
+                    Widgets.Label(new Rect(x,y+47,w,height-51),DisplayText.Get(action.Disabled??action.Description));
                     GUI.color=Color.white;Text.WordWrap=false;
                 }
                 else Label(new(x,y+38,w,21),action.Disabled??policy,ready?Style.Muted:Warning);
@@ -370,7 +370,7 @@ internal sealed class CombatTray : Window
                 if(action.Description?.Contains("h per use")==true)tip+="\n"+OriginComp.RecoveryText;
                 if(action.Toggle)tip=action.Name+"   ·   "+action.Count+"\n"+action.Description+"\nClick to toggle."+(action.Kind==TrayKind.Reactions?" Pauses with Auto.":" Independent of Auto pause.");
                 if(hover && owner.AutoHint(action) is string reason)tip+="\n"+reason;
-                TooltipHandler.TipRegion(r,tip);
+                TooltipHandler.TipRegion(r,DisplayText.Get(tip));
                 if(hover && Event.current.type==EventType.MouseDown && Event.current.button==1)
                 {
                     Event.current.Use();
@@ -444,7 +444,7 @@ internal sealed class CombatTray : Window
         {
             var reserve=new Rect(w-180,y+4,145,27);
             bool keep=owner.Reserve(a.Id);
-            TooltipHandler.TipRegion(reserve,"Keep the last use for manual orders.");
+            TooltipHandler.TipRegion(reserve,DisplayText.Get("Keep the last use for manual orders."));
             if(Button(reserve,keep?"Reserve last: on":"Reserve last: off",keep))owner.SetReserve(a.Id,!keep);
         }
         if(Button(new(w-33,y+4,33,27),"×"))editing=null;
@@ -454,9 +454,9 @@ internal sealed class CombatTray : Window
         var hint=new Rect(0,y+64,w,46);
         string policy=a.Policy??(owner.Mode(a.Id)==AutoMode.Off?"Manual only.":"Automatic orders use the selected sensitivity.");
         Text.Font=GameFont.Small;Text.WordWrap=true;GUI.color=Style.Muted;
-        Widgets.Label(hint,policy);
+        Widgets.Label(hint,DisplayText.Get(policy));
         if(owner.AutoHint(a) is string reason)
             Label(new(0,y+106,w,24),reason,Gold);
-        TooltipHandler.TipRegion(hint,policy);
+        TooltipHandler.TipRegion(hint,DisplayText.Get(policy));
     }
 }

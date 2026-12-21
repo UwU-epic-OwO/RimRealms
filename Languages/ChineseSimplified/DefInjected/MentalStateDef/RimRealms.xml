@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_Frightened.label>恐慌</RR_Frightened.label>
+  <RR_Charmed.label>魅惑</RR_Charmed.label>
+  <RR_Frightened.baseInspectLine>惊恐逃窜</RR_Frightened.baseInspectLine>
+  <RR_Charmed.baseInspectLine>心智受控</RR_Charmed.baseInspectLine>
+</LanguageData>

@@ -26,7 +26,7 @@ public sealed partial class OriginComp
         temperament=Rand.Range(0,Dispositions.Length);
         AnimalLesson(Caster,trainer);
         if(Caster.Name==null || Caster.Name.Numerical)Caster.Name=PawnBioAndNameGenerator.GeneratePawnName(Caster,NameStyle.Full);
-        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,"I understand you.");
+        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("I understand you."));
     }
     bool AnimalVoice=>awakened && Caster.Spawned && Caster.RaceProps.Animal && Caster.Faction==Faction.OfPlayer &&
         !Caster.Dead && !Caster.Downed && !Caster.InMentalState && !HasForm;
@@ -62,7 +62,7 @@ public sealed partial class OriginComp
             animal.Position.InHorDistOf(t.Position,range) && GenSight.LineOfSight(animal.Position,t.Position,map,true);
         void Add(string phrase,Thing t){
             if(t==null)return;
-            options.Add(new FloatMenuOption(phrase+" · "+t.LabelShort,()=>{
+            options.Add(new FloatMenuOption(DisplayText.Get(phrase+" · "+t.LabelShort),()=>{
                 if(CanAsk(listener,animal) && Visible(t))CameraJumper.TryJumpAndSelect(t);
             }));
         }
@@ -76,9 +76,9 @@ public sealed partial class OriginComp
         if(nature==3)Add("Something was left behind",map.listerThings.ThingsInGroup(ThingRequestGroup.HaulableEver)
             .Where(t=>Visible(t) && t is not Corpse && !StoreUtility.IsInAnyStorage(t) && !t.IsForbidden(listener))
             .OrderByDescending(t=>t.MarketValue*t.stackCount).FirstOrDefault());
-        if(options.Count==0)options.Add(new FloatMenuOption("All is quiet here.",()=>{}));
-        MoteMaker.ThrowText(animal.DrawPos,map,animal.LabelShort+" speaks");
-        Find.WindowStack.Add(new FloatMenu(options));
+        if(options.Count==0)options.Add(new FloatMenuOption(DisplayText.Get("All is quiet here."),()=>{}));
+        MoteMaker.ThrowText(animal.DrawPos,map,DisplayText.Get(animal.LabelShort+" speaks"));
+        Find.WindowStack.Add(ChoiceMenu.Create(options));
     }
     bool Converse(Pawn p){
         if(!AnimalVoice || !CanAsk(p,Caster) || !p.IsFreeNonSlaveColonist || !p.Awake() || p.Downed || p.InMentalState)return false;
@@ -99,25 +99,25 @@ public sealed partial class OriginComp
                 _=>"I point out valuable loose goods nearby."
             };
             var talk=new Command_Action{
-                defaultLabel="Talk · "+trait,defaultDesc=habit+"\nChoose a colonist within 12 cells. Ask about danger, food or a fallen ally. "+
-                    (voiceReady>PowerTick?"Comfort recovers in "+Remaining(voiceReady):"The next listener gains a happy memory."),
+                defaultLabel=DisplayText.Get("Talk · "+trait),defaultDesc=DisplayText.Get(habit+"\nChoose a colonist within 12 cells. Ask about danger, food or a fallen ally. "+
+                    (voiceReady>PowerTick?"Comfort recovers in "+Remaining(voiceReady):"The next listener gains a happy memory.")),
                 icon=DivineArt.Icon(69),groupable=false,action=()=>{
                     var options=Caster.Map.mapPawns.FreeColonistsSpawned.Where(p=>p.Awake() && !p.Downed && !p.InMentalState && CanAsk(p,Caster))
                         .Select(p=>new FloatMenuOption(p.LabelShortCap,()=>Converse(p))).ToList();
-                    if(options.Count>0)Find.WindowStack.Add(new FloatMenu(options));
-                    else Messages.Message("Bring a conscious colonist within 12 cells and line of sight.",Caster,MessageTypeDefOf.RejectInput,false);
+                    if(options.Count>0)Find.WindowStack.Add(ChoiceMenu.Create(options));
+                    else Messages.Message(DisplayText.Get("Bring a conscious colonist within 12 cells and line of sight."),Caster,MessageTypeDefOf.RejectInput,false);
                 }};
             if(!Caster.Awake())talk.Disable("Sleeping");
             yield return talk;
-            var work=new Command_Toggle{defaultLabel="Volunteer",defaultDesc="When idle, haul goods to storage."+
+            var work=new Command_Toggle{defaultLabel=DisplayText.Get("Volunteer"),defaultDesc=DisplayText.Get("When idle, haul goods to storage."+
                 (Caster.BodySize>=.5f?" Rescue downed allies when a bed is available.":" Too small to rescue a pawn.")+
-                " This toggle leaves ordinary trained animal behavior intact.",
+                " This toggle leaves ordinary trained animal behavior intact."),
                 icon=DivineArt.Icon(65),groupable=false,isActive=()=>animalWork,toggleAction=()=>animalWork=!animalWork};
             if(!CanCarryForColony)work.Disable("Unable to carry goods with this body.");
             yield return work;
         }
         if(Caster.Faction==Faction.OfPlayer && UtilityActive("animals") && !Caster.Downed)
-            yield return new Command_Action{defaultLabel="Ask an animal",defaultDesc="Ask a friendly or neutral animal what it has seen nearby.",
+            yield return new Command_Action{defaultLabel=DisplayText.Get("Ask an animal"),defaultDesc=DisplayText.Get("Ask a friendly or neutral animal what it has seen nearby."),
                 icon=DivineArt.Icon(65),groupable=false,action=()=>Find.Targeter.BeginTargeting(new TargetingParameters{
                     canTargetPawns=true,canTargetBuildings=false,validator=t=>UtilityActive("animals") && CanAsk(Caster,t.Thing as Pawn)
                 },t=>{if(UtilityActive("animals") && t.Pawn!=null)AnimalReport(Caster,t.Pawn);})};

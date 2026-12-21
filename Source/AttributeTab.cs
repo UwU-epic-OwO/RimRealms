@@ -43,12 +43,12 @@ public sealed partial class AttributeTab : ITab
         size=new Vector2(Math.Min(hero?1010:876,UI.screenWidth-28),Math.Min(hero?700:574,Math.Max(326,PaneTopY-48)));
     }
     static void Label(float x,float y,float w,float h,string text,Color color,
-        TextAnchor anchor=TextAnchor.MiddleLeft,GameFont font=GameFont.Small)
+        TextAnchor anchor=TextAnchor.MiddleLeft,GameFont font=GameFont.Small,bool raw=false)
     {
         Text.Anchor=anchor;
         Text.Font=font;
         GUI.color=color;
-        Widgets.Label(new Rect(x,y,w,h),text.Truncate(w));
+        Widgets.Label(new Rect(x,y,w,h),(raw?text:DisplayText.Get(text)).Truncate(w));
         GUI.color=Color.white;
     }
     static string Signed(int n) => n.ToString("+0;-0;0");
@@ -65,7 +65,7 @@ public sealed partial class AttributeTab : ITab
         int age=p.ageTracker.AgeBiologicalYears;
         string years=age==0 ? "Under a year" : age==1 ? "1 year" : age+" years";
         float start=w*.42f;
-        Label(111,22,start-120,34,p.LabelShortCap.ToString(),Gold,TextAnchor.MiddleLeft,Large);
+        Label(111,22,start-120,34,p.LabelShortCap.ToString(),Gold,TextAnchor.MiddleLeft,Large,raw:true);
         Label(112,57,start-120,25,role+"   ·   "+years,Muted);
         float span=w-start-31;
         var action=new Rect(start,18,span-136,34);
@@ -76,7 +76,7 @@ public sealed partial class AttributeTab : ITab
         }
         else if(comp.Active){
             Label(start,18,action.width,34,comp.ClassLabel,Gold,Center);
-            TooltipHandler.TipRegion(action,string.Join("\n",comp.Build.Classes.Select(c=>$"{c} {comp.Build.Rank(c)}   {comp.Build.Subclass(c)}")));
+            TooltipHandler.TipRegion(action,DisplayText.Get(string.Join("\n",comp.Build.Classes.Select(c=>$"{c} {comp.Build.Rank(c)}   {comp.Build.Subclass(c)}"))));
         }
         comp.ThemeButton(new Rect(w-161,18,130,34));
         if(p is SummonedPawn)page=3;
@@ -150,8 +150,8 @@ public sealed partial class AttributeTab : ITab
                     var edit=new Rect(area.x,area.yMax-34,offset-14,34);
                     OverviewWash(edit,can && Mouse.IsOver(edit)?Selected:Panel);
                     Label(edit.x,edit.y,edit.width,edit.height,can?"Edit base scores   ›":"Edit scores   ·   In combat",can?Gold:Muted,Center);
-                    TooltipHandler.TipRegion(edit,can?"Rearrange, reroll or buy the six base scores. Your backstory and earned increases stay intact.":
-                        "Undraft and leave combat for 60 seconds to change scores.");
+                    TooltipHandler.TipRegion(edit,DisplayText.Get(can?"Rearrange, reroll or buy the six base scores. Your backstory and earned increases stay intact.":
+                        "Undraft and leave combat for 60 seconds to change scores."));
                     if(can && Widgets.ButtonInvisible(edit))comp.OpenScores();
                     list.height-=36;
                 }
@@ -177,7 +177,7 @@ public sealed partial class AttributeTab : ITab
                 if(Mouse.IsOver(row))OverviewWash(row,Selected);
                 Label(12,row.y,split-16,32,key,Muted);
                 Label(split,row.y,width-split-6,32,value,Light);
-                TooltipHandler.TipRegion(row,key+" · "+value);
+                TooltipHandler.TipRegion(row,DisplayText.Get(key+" · "+value));
                 if(i+1<rows.Length && rows[i+1].key is "Anatomy" or "Wound healing" or "Combat power")
                     OverviewRule(6,row.yMax,width-12);
             }
@@ -204,7 +204,7 @@ public sealed partial class AttributeTab : ITab
             Label(r.x+137,row.y,62,row.height,changed?$"{b.Scores[i]} → {score}":score.ToString(),
                 changed?Good:Light,Center,changed?GameFont.Small:Large);
             Label(r.x+194,row.y,44,row.height,Signed(Effects.Mod(score)),Gold,Center);
-            TooltipHandler.TipRegion(row,Names[i]+" ("+(Ability)i+")\nModifier = floor((score − 10) / 2).");
+            TooltipHandler.TipRegion(row,DisplayText.Get(Names[i]+" ("+(Ability)i+")\nModifier = floor((score − 10) / 2)."));
             if(Widgets.ButtonInvisible(row) || draft?.Controls(new Rect(row.x+248,row.y,72,row.height),i,b.Scores[i])==true){
                 index=i;scroll=Vector2.zero;
             }
@@ -231,8 +231,8 @@ public sealed partial class AttributeTab : ITab
         Label(r.x+change,r.y+32,94,26,"Change",Muted,Right);
         Label(r.x+current,r.y+32,86,26,preview==null?"Current":"Preview",Muted,Right);
         TooltipHandler.TipRegion(new Rect(r.x+change,r.y+32,186,26),
-            preview!=null?"Preview shows the combined ability changes after applying points, before equipment and stat limits.":
-            "Change combines all contributing abilities. Current is the final RimWorld stat, including other modifiers and limits.");
+            DisplayText.Get(preview!=null?"Preview shows the combined ability changes after applying points, before equipment and stat limits.":
+            "Change combines all contributing abilities. Current is the final RimWorld stat, including other modifiers and limits."));
         var list=Registry.Stats.Where(k=>(all || Effects.All[k.Key].Uses(a)) &&
             (!pawn.RaceProps.Animal || k.Value.showOnAnimals)).ToList();
         if(!all)
@@ -256,8 +256,8 @@ public sealed partial class AttributeTab : ITab
                 Label(width-140,y,132,32,major ? "Every two points" : "Every point",Muted,Right);
                 if(!all && major)
                     TooltipHandler.TipRegion(new Rect(0,y,width,32),
-                        Names[index]+" "+score+"   /   Next major improvement at "+(score+2-score%2)+
-                        ".\nEach contributing ability uses its own even-score threshold.");
+                        DisplayText.Get(Names[index]+" "+score+"   /   Next major improvement at "+(score+2-score%2)+
+                        ".\nEach contributing ability uses its own even-score threshold."));
                 y+=32;
                 foreach(var item in list)
                 {
@@ -293,7 +293,7 @@ public sealed partial class AttributeTab : ITab
                         }
                         tip+="\n\n"+(major?"Changes at even ability scores.":"Changes with each ability point.")+
                             "\npp = percentage points. Ratings apply before the vanilla curve.";
-                        TooltipHandler.TipRegion(row,tip);
+                        TooltipHandler.TipRegion(row,DisplayText.Get(tip));
                     }
                 }
             }

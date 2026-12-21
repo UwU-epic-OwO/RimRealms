@@ -63,7 +63,7 @@ public sealed partial class OriginComp
         thief.spellThiefDue=PowerTick+SlotDay;
         if(thief.spells?.Used(rank)>0)thief.spells.returns[rank].RemoveAt(0);
         thief.Cue(BattleCue.Block);
-        MoteMaker.ThrowText(target.DrawPos,target.Map,"Spell Thief");
+        MoteMaker.ThrowText(target.DrawPos,target.Map,DisplayText.Get("Spell Thief"));
         return true;
     }
 

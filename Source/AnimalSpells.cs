@@ -94,7 +94,7 @@ public sealed partial class OriginComp
         if(!InSight(Caster,p,2f))return;
         animalRecipient=null;
         p.needs?.mood?.thoughts?.memories?.TryGainMemory(DefDatabase<ThoughtDef>.GetNamed("RimRealms_SharedJoy"));
-        MoteMaker.ThrowText(p.DrawPos,p.Map,"Message delivered");
+        MoteMaker.ThrowText(p.DrawPos,p.Map,DisplayText.Get("Message delivered"));
         CombatFeedback.Play(BattleCue.Grace,p.DrawPos,p.Map,false);
     }
     void CastAnimal(string id,Pawn p,int rank){
@@ -110,9 +110,9 @@ public sealed partial class OriginComp
             case "messenger":
                 var beast=p.GetComp<OriginComp>();
                 var menu=beast.MessengerDestinations().Select(q=>new FloatMenuOption(q.LabelShortCap,()=>{
-                    if(!beast.DispatchAnimal(q))Messages.Message("The animal cannot reach that colonist.",MessageTypeDefOf.RejectInput,false);
+                    if(!beast.DispatchAnimal(q))Messages.Message(DisplayText.Get("The animal cannot reach that colonist."),MessageTypeDefOf.RejectInput,false);
                 })).ToList();
-                if(menu.Count>0)Find.WindowStack.Add(new FloatMenu(menu));
+                if(menu.Count>0)Find.WindowStack.Add(ChoiceMenu.Create(menu));
                 return;
             case "animalShapes":
                 var party=Caster.Map.mapPawns.FreeColonistsSpawned.Where(q=>ShapeAlly(q) && InSight(p,q,5)).ToArray();

@@ -2,11 +2,11 @@
 
 [![Watch The First Spark, a 90-second gameplay trailer for RimRealms](About/Preview.png)](https://youtu.be/KJo929rToOY)
 
-**[Watch the trailer](https://youtu.be/KJo929rToOY)** · [Player guides](Guides/README.md) · [Classes](CLASS_GUIDE.md) · [Spells](Design/SpellCoverage.md) · [Report a bug](https://github.com/UwU-epic-OwO/RimRealms/issues)
+**[Watch the trailer](https://youtu.be/KJo929rToOY)** · [Player guides](Guides/README.md) · [简体中文入门](Guides/QuickStart.zh-Hans.md) · [Classes](CLASS_GUIDE.md) · [Spells](Design/SpellCoverage.md) · [Report a bug](https://github.com/UwU-epic-OwO/RimRealms/issues)
 
 What if your RimWorld colony was also your D&D party? Give your cook a spellbook, send a Druid to hold the door in bear form, and keep an eye out for raiders who brought their own Cleric.
 
-**In development for RimWorld 1.7.** The Steam Workshop release is still ahead. Core requires [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077) and [Vanilla Expanded Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013). No DLC required.
+**In development for RimWorld 1.7.** [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979) · English and Simplified Chinese. Core requires [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077) and [Vanilla Expanded Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013). No DLC required.
 
 ## Your first colony
 

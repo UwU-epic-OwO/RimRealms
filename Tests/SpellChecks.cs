@@ -7,6 +7,22 @@ namespace RimDND;
 
 public sealed partial class OriginComp
 {
+    // Effect scenarios equip their own spell list using the regular player controls.
+    internal void ProbeLoadout(params string[] ids){
+        bool drafted=Caster.Drafted;
+        try{
+            Caster.drafter.Drafted=false;
+            foreach(var id in ids){
+                int i=SpellLists.Index(id);
+                if(!AvailablePage(i))throw new Exception("Unavailable fixture spell "+id);
+                if(Prepared(id) || ChangePage(i))continue;
+                if(!Enumerable.Range(0,Pages.Length).Any(j=>!ids.Contains(Pages[j].id) && SwapPrepared(i,j)))
+                    throw new Exception("No preparation for "+id);
+            }
+        }
+        finally{Caster.drafter.Drafted=drafted;}
+    }
+
     internal void ProbeDivine(Action<bool,string> check)
     {
         build=new Progression{XP=355000};
@@ -19,15 +35,14 @@ public sealed partial class OriginComp
         }
         int unlocked=Enumerable.Range(0,Pages.Length).Count(i=>AvailablePage(i) && Pages[i].rank>1);
         int initial=Actions().Count(a=>a.Kind==TrayKind.Spells);
-        check(NewPages==unlocked && unlocked>=25 && DivineRank==9 && initial>=8 &&
-            !TryArmor() && !AvailablePage(0),"Cleric access and preparation");
+        check(NewPages==0 && unlocked>=25 && DivineRank==9 && initial>=8 &&
+            !TryArmor() && !AvailablePage(0) && Preparation.Total==19,"Cleric access and preparation");
         check(Caster.Drafted && !ChangePage(2) && !ChangePage(DivineIndex("massWord")) &&
-            NewPages==unlocked && !Learned(DivineIndex("massWord")),"Drafted Cleric cannot learn a spell");
-        Caster.drafter.Drafted=false;
-        for(int i=5;i<Pages.Length;i++)if(AvailablePage(i) && !Learned(i))check(ChangePage(i),"Learn "+Pages[i].name);
-        Caster.drafter.Drafted=true;
+            Learned(DivineIndex("massWord")),"Drafted Cleric knows their list but cannot prepare");
+        ProbeLoadout("word","cure","bless","restore","massWord","massCure","heal","regenerate","massHeal",
+            "holyAura","deathWard","food","repose","antidote","greater","revivify","raise","resurrect","trueReturn");
         check(!ChangePage(DivineIndex("cure")) && Prepared("cure"),"Drafted Cleric cannot store a spell");
-        check(Actions().Count(a=>a.Kind==TrayKind.Spells)==initial+unlocked,"All cleric spells prepared");
+        check(Preparation.Used==19 && Prepared("lifePrayer") && Prepared("guidance"),"Domain magic and cantrips are free");
         var wound=HediffMaker.MakeHediff(DefDatabase<HediffDef>.GetNamed("Cut"),Caster,Caster.RaceProps.body.corePart);
         wound.Severity=4;
         Caster.health.AddHediff(wound);

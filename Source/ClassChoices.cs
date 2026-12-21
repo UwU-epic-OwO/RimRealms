@@ -43,7 +43,7 @@ public sealed partial class ClassWindow
     static void Paragraph(Rect r,string text,Color color)
     {
         Text.Font=GameFont.Small;Text.Anchor=TextAnchor.MiddleLeft;Text.WordWrap=true;GUI.color=color;
-        Widgets.Label(r,text);
+        Widgets.Label(r,DisplayText.Get(text));
         GUI.color=Color.white;Text.WordWrap=false;
     }
     bool Pick(Rect r,string label,bool selected,string tip="",bool enabled=true)
@@ -51,7 +51,7 @@ public sealed partial class ClassWindow
         if(selected || enabled && Mouse.IsOver(r)) Wash(r,Theme.Selected);
         if(selected) Rule(r.x,r.yMax-2,r.width);
         TextAt(r.x+3,r.y,r.width-6,r.height,label,!enabled ? Dim : selected||Mouse.IsOver(r) ? Gold : Light,Mid);
-        if(tip!="") TooltipHandler.TipRegion(r,tip);
+        if(tip!="") TooltipHandler.TipRegion(r,DisplayText.Get(tip));
         return enabled && Widgets.ButtonInvisible(r);
     }
     string featFilter="";
@@ -92,7 +92,7 @@ public sealed partial class ClassWindow
         TextAt(right-24,44,76,38,Build.Level.ToString(),Light,Mid,true);
         TextAt(right+60,30,250,34,"Character level",Gold,TextAnchor.MiddleLeft,true);
         TextAt(right+60,63,248,25,Rebuilding?$"Choose level {Next} of {original.Level}":AtCap?"Available ranks complete":entered==0?"First level is free":$"{Build.XP:N0} / {Build.Cost:N0} XP",Light);
-        TooltipHandler.TipRegion(new Rect(right-24,25,320,76),Rebuilding?"Rebuild one level at a time. Closing the planner discards the entire draft and keeps your free rebuild.":comp.XpSummary+"\n"+comp.PowerSummary);
+        TooltipHandler.TipRegion(new Rect(right-24,25,320,76),DisplayText.Get(Rebuilding?"Rebuild one level at a time. Closing the planner discards the entire draft and keeps your free rebuild.":comp.XpSummary+"\n"+comp.PowerSummary));
         comp.ThemeButton(new Rect(rect.width/2-84,40,168,34));
         Rule(42,105,rect.width-84);
     }
@@ -127,7 +127,7 @@ public sealed partial class ClassWindow
         Widgets.BeginGroup(new Rect(split+17,0,w-split-22,h));
         try { DrawTimeline(w-split-22,h); } finally { Widgets.EndGroup(); }
     }
-    string Summary=>AtCap?"Class history":$"{path}   ·   Rank {Rank}";
+    string Summary=>AtCap?"Class history":$"{path}   ·   Level {Rank}";
     void DrawSteps(float w,float h)
     {
         bool selecting=step==Step.Class || step==Step.Future;
@@ -139,7 +139,7 @@ public sealed partial class ClassWindow
             TextAt(64,y+28,115,22,"Change class  ›",Theme.Muted);
             double next=BaseResistance(Build.HitPoints+PreviewGain(Next,path));
             TextAt(176,y+28,w-182,22,$"Resist  {BaseResistance(Build.HitPoints):0.#%} → {next:0.#%}",Gold,Right);
-            TooltipHandler.TipRegion(new Rect(0,y,w,54),ResistancePreview(Next,path));
+            TooltipHandler.TipRegion(new Rect(0,y,w,54),DisplayText.Get(ResistancePreview(Next,path)));
             if(Widgets.ButtonInvisible(new Rect(0,y,w,54))) SetStep(Step.Class);
             y+=58;
         }
@@ -159,7 +159,7 @@ public sealed partial class ClassWindow
         {
             Text.Font=GameFont.Small;
             Text.WordWrap=true;
-            float lines=Text.CalcHeight(Scaling,w-26);
+            float lines=Text.CalcHeight(DisplayText.Get(Scaling),w-26);
             Paragraph(new Rect(13,y,w-26,lines),Scaling,Gold);
             y+=lines+12;
         }
@@ -202,10 +202,10 @@ public sealed partial class ClassWindow
                     var unlocks=ClassCatalog.For(path,name).Where(f=>f.Subclass==name).ToArray();
                     var bonus=ClassCatalog.PickAt(path,3,name);
                     var entry=unlocks.FirstOrDefault(f=>!f.Reserved);
-                    string desc=entry==null?"Open the class path for details.":$"Rank {entry.Rank}   ·   {entry.Name}\n"+Stats(entry).Split('\n').Last();
+                    string desc=entry==null?"Open the class path for details.":$"Level {entry.Rank}   ·   {entry.Name}\n"+Stats(entry).Split('\n').Last();
                     if(bonus!=null)desc=bonus.Title+"   ·   "+string.Join(" / ",bonus.Options);
                     if(path==PathClass.Wizard && name=="Evocation")desc="Your Fire Bolt and each ray of Scorching Ray deal 2 extra damage.";
-                    if(Item(ref r,BranchIcon(path,name),name,desc,specialty==name,true)){ChooseSubclass(name);break;}
+                    if(Item(ref r,BranchIcon(path,name),DisplayText.Specialization(path,name),desc,specialty==name,true)){ChooseSubclass(name);break;}
                 }
                 else
                 {
@@ -275,12 +275,12 @@ public sealed partial class ClassWindow
             bool effect=height>0;
             float inset=effect?11:0;
             if(effect)height+=5;
-            float h=Text.CalcHeight(line,width-inset)+2;
+            float h=Text.CalcHeight(DisplayText.Get(line),width-inset)+2;
             if(draw)
             {
                 if(effect)Fill(x,y+height+3,2,h-6,dim?Dim:Gold);
                 GUI.color=dim?Dim:effect?Gold:Light;
-                Widgets.Label(new Rect(x+inset,y+height,width-inset,h),line);
+                Widgets.Label(new Rect(x+inset,y+height,width-inset,h),DisplayText.Get(line));
                 GUI.color=Color.white;
             }
             height+=h;
@@ -296,7 +296,7 @@ public sealed partial class ClassWindow
         float x=icon>=0?67:31,width=r.width-x-2;
         Text.WordWrap=true;
         Text.Font=icon>=0?GameFont.Medium:GameFont.Small;
-        float heading=Text.CalcHeight(name,width)+3;
+        float heading=Text.CalcHeight(DisplayText.Get(name),width)+3;
         Text.Font=GameFont.Small;
         Text.WordWrap=false;
         if(!draw)
@@ -313,11 +313,11 @@ public sealed partial class ClassWindow
         Text.Font=icon>=0?GameFont.Medium:GameFont.Small;
         Text.Anchor=TextAnchor.UpperLeft;
         GUI.color=selected||hover?Gold:enabled?Light:Dim;
-        Widgets.Label(new Rect(x,r.y+5,width,heading),name);
+        Widgets.Label(new Rect(x,r.y+5,width,heading),DisplayText.Get(name));
         GUI.color=Color.white;
         Text.WordWrap=false;
         FeatureParagraphs(text,width,true,x,r.y+heading+7,!enabled);
-        TooltipHandler.TipRegion(r,name+"\n"+text);
+        TooltipHandler.TipRegion(r,DisplayText.Get(name+"\n"+text));
         return enabled && Widgets.ButtonInvisible(r);
     }
     void ClassItem(ref Rect r,int j)
@@ -358,7 +358,7 @@ public sealed partial class ClassWindow
         if(AtCap)
         {
             var c=Build.Classes.ElementAt(j);
-            Item(ref r,ClassIcon(c),c.ToString(),"Rank "+Build.Rank(c)+"   "+Build.Subclass(c),false,false);
+            Item(ref r,ClassIcon(c),c.ToString(),"Level "+Build.Rank(c)+"   "+Build.Subclass(c),false,false);
             return;
         }
         var data=catalog[(int)path].cells[Rank][j];

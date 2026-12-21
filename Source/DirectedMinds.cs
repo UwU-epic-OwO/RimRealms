@@ -30,7 +30,7 @@ public sealed partial class OriginComp
     bool AimMindChoice(string id,int rank){
         void Choose(string a,string b,Action<bool> pick){
             void Begin(bool alt){if(CastingSpell)return;pick(alt);if(id=="planarAlly")AimGround(id,rank);else AimSpell(id,rank);}
-            Find.WindowStack.Add(new FloatMenu(new(){new FloatMenuOption(a,()=>Begin(false)),new FloatMenuOption(b,()=>Begin(true))}));
+            Find.WindowStack.Add(ChoiceMenu.Create(new(){new FloatMenuOption(DisplayText.Get(a),()=>Begin(false)),new FloatMenuOption(DisplayText.Get(b),()=>Begin(true))}));
         }
         switch(id){
             case "antipathy":Choose("Antipathy · flee from you","Sympathy · approach you",v=>nextAttract=v);return true;
@@ -89,19 +89,19 @@ public sealed partial class OriginComp
         if(!Caster.Spawned || Caster.Faction!=Faction.OfPlayer)yield break;
         if(zoneId=="arcaneHand")yield return HandCommand();
         if(!DrivesBody || entranced?.FirstOrDefault()?.pawn is not Pawn p || !Directed(p))yield break;
-        yield return new Command_Action{defaultLabel="Direct "+p.LabelShort,defaultDesc="Give orders through the bond. Current order · "+order,
+        yield return new Command_Action{defaultLabel=DisplayText.Get("Direct "+p.LabelShort),defaultDesc=DisplayText.Get("Give orders through the bond. Current order · "+order),
             icon=DivineArt.Icon(69),groupable=false,action=()=>{
                 var list=new List<FloatMenuOption>{
-                    new("Hunt nearby enemies",()=>GiveOrder(p,MindOrder.Hunt)),
-                    new("Hold position",()=>GiveOrder(p,MindOrder.Hold)),
-                    new("Move",()=>Find.Targeter.BeginTargeting(new TargetingParameters{canTargetLocations=true,canTargetBuildings=false,canTargetPawns=false,
+                    new(DisplayText.Get("Hunt nearby enemies"),()=>GiveOrder(p,MindOrder.Hunt)),
+                    new(DisplayText.Get("Hold position"),()=>GiveOrder(p,MindOrder.Hold)),
+                    new(DisplayText.Get("Move"),()=>Find.Targeter.BeginTargeting(new TargetingParameters{canTargetLocations=true,canTargetBuildings=false,canTargetPawns=false,
                         validator=t=>p.Spawned && t.Map==p.Map && t.Cell.Standable(p.Map) && !t.Cell.Fogged(p.Map) && p.CanReach(t.Cell,PathEndMode.OnCell,Danger.Deadly)},
                         t=>GiveOrder(p,MindOrder.Move,null,t.Cell))),
-                    new("Attack",()=>Find.Targeter.BeginTargeting(new TargetingParameters{canTargetPawns=true,canTargetBuildings=false,
+                    new(DisplayText.Get("Attack"),()=>Find.Targeter.BeginTargeting(new TargetingParameters{canTargetPawns=true,canTargetBuildings=false,
                         validator=t=>Quarry(p,t.Thing as Pawn)},t=>GiveOrder(p,MindOrder.Attack,t.Thing)))};
-                if(p.RaceProps.Humanlike)list.Add(new("Equip or wear",()=>Find.Targeter.BeginTargeting(new TargetingParameters{
+                if(p.RaceProps.Humanlike)list.Add(new(DisplayText.Get("Equip or wear"),()=>Find.Targeter.BeginTargeting(new TargetingParameters{
                     canTargetItems=true,canTargetPawns=false,canTargetBuildings=false,validator=t=>Wearable(p,t.Thing)},t=>GiveOrder(p,MindOrder.Equip,t.Thing))));
-                Find.WindowStack.Add(new FloatMenu(list));
+                Find.WindowStack.Add(ChoiceMenu.Create(list));
             }};
     }
     void GazeAgain(){

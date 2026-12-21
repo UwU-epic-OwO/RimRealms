@@ -62,8 +62,8 @@ public sealed partial class OriginComp
                 Id="wildAspect"+rank,Name=pick.Title,Kind=TrayKind.Martial,Icon=rank==3?41:53,
                 CanAuto=false,Count=spirit,Disabled=Raging?"Choose between rages.":null,
                 Description=spirit+" · "+ClassCatalog.Choice(spirit).Description+" Choose a different spirit between rages.",
-                Use=()=>Find.WindowStack.Add(new FloatMenu(pick.Options.Select(option=>new FloatMenuOption(
-                    option+" · "+ClassCatalog.Choice(option).Description,()=>SetSpirit(rank,option))).ToList()))
+                Use=()=>Find.WindowStack.Add(ChoiceMenu.Create(pick.Options.Select(option=>new FloatMenuOption(
+                    DisplayText.Get(option+" · "+ClassCatalog.Choice(option).Description),()=>SetSpirit(rank,option))).ToList()))
             };
         }
     }
@@ -131,7 +131,7 @@ public sealed partial class OriginComp
         countering=true;
         try{
             Cue(BattleCue.Strike);
-            MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,"Retaliation");
+            MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("Retaliation"));
             foe.TakeDamage(new DamageInfo(DamageDefOf.Blunt,18,.35f,-1,Caster));
         }finally{countering=false;}
     }

@@ -85,7 +85,7 @@ public sealed partial class OriginComp
         var thought=DefDatabase<ThoughtDef>.GetNamed("RimRealms_SharedJoy");
         Pawn receiver=Caster.needs.mood.CurLevel>=ally.needs.mood.CurLevel?ally:Caster;
         receiver.needs.mood.thoughts.memories.TryGainMemory(thought);
-        MoteMaker.ThrowText(receiver.DrawPos,receiver.Map,"Shared joy");
+        MoteMaker.ThrowText(receiver.DrawPos,receiver.Map,DisplayText.Get("Shared joy"));
         thoughtReady=PowerTick+1800;
         Cue(BattleCue.Grace);
     }
@@ -136,10 +136,10 @@ public sealed partial class OriginComp
                 Use=()=>{
                     if(!Ready || CastingSpell || !PathIs(C.Sorcerer,18,"Clockwork"))return;
                     var things=RepairableObjects().Distinct().ToArray();
-                    if(things.Length==0){MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,"Nothing to repair");return;}
+                    if(things.Length==0){MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("Nothing to repair"));return;}
                     if(!SpendCharge("cavalcade",1))return;
                     foreach(var t in things)t.HitPoints=Math.Min(t.MaxHitPoints,t.HitPoints+100);
-                    MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,$"Repaired ×{things.Length}");
+                    MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get($"Repaired ×{things.Length}"));
                     Cue(BattleCue.Grace);
                 }
             };

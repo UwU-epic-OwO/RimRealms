@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RimRealms_CastApproach.reportString>正在移动以对 TargetB 施法。</RimRealms_CastApproach.reportString>
+  <RimRealms_Inscribe.reportString>正在铭刻 TargetA。</RimRealms_Inscribe.reportString>
+  <RimRealms_FieldRepair.reportString>正在修理 TargetA。</RimRealms_FieldRepair.reportString>
+  <RimRealms_UseGate.reportString>正在穿过奥术之门。</RimRealms_UseGate.reportString>
+  <RimRealms_MountedFlight.reportString>正飞向TargetA。</RimRealms_MountedFlight.reportString>
+</LanguageData>

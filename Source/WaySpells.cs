@@ -55,7 +55,7 @@ public sealed partial class OriginComp
         var enemy=Caster.Map.mapPawns.AllPawnsSpawned.Where(p=>p.HostileTo(Caster) && !p.Downed &&
             !p.Position.Fogged(Caster.Map) && p.Position.InHorDistOf(astralCell,24))
             .OrderBy(p=>p.Position.DistanceToSquared(astralCell)).FirstOrDefault();
-        if(enemy!=null)MoteMaker.ThrowText(enemy.DrawPos,Caster.Map,"Astral sight");
+        if(enemy!=null)MoteMaker.ThrowText(enemy.DrawPos,Caster.Map,DisplayText.Get("Astral sight"));
     }
 
     bool TreeBeside(IntVec3 cell){

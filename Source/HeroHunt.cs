@@ -69,7 +69,7 @@ public sealed partial class OriginComp
         markedPrey=prey;
         markReady=PowerTick+360;
         Cue(BattleCue.Grace);
-        MoteMaker.ThrowText(prey.DrawPos,prey.Map,"Marked");
+        MoteMaker.ThrowText(prey.DrawPos,prey.Map,DisplayText.Get("Marked"));
         return true;
     }
     void SwitchPrey(){
@@ -99,7 +99,7 @@ public sealed partial class OriginComp
             extra+=RangerLevel>=11?6:3;
         hit.SetAmount(hit.Amount+extra);
         markHitReady=PowerTick+MarkInterval;
-        MoteMaker.ThrowText(victim.DrawPos,victim.Map,$"Mark +{extra}");
+        MoteMaker.ThrowText(victim.DrawPos,victim.Map,DisplayText.Get($"Mark +{extra}"));
     }
 
     string StunProblem(){

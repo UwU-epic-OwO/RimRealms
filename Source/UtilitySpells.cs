@@ -16,9 +16,9 @@ public sealed partial class OriginComp
             int rank=i;
             if(Capacity(rank)==0 && !PactAvailable(id,rank))continue;
             string reason=CastProblem(id,rank);
-            choices.Add(new FloatMenuOption($"Rank {rank}   ·   "+(reason??CastCost(id,rank)),reason==null?()=>AimPrayer(id,rank):null));
+            choices.Add(new FloatMenuOption(DisplayText.Get($"Rank {rank}   ·   "+(reason??CastCost(id,rank))),reason==null?()=>AimPrayer(id,rank):null));
         }
-        if(choices.Count>0)Find.WindowStack.Add(new FloatMenu(choices));
+        if(choices.Count>0)Find.WindowStack.Add(ChoiceMenu.Create(choices));
     }
 
     static class UtilityData{
@@ -146,8 +146,8 @@ public sealed partial class OriginComp
                 other.BoonSummary().Any() || other.utilityEffects?.Count>0?"Enchanted":null;
             if(id=="detectPoison")label=q.health.hediffSet.hediffs.FirstOrDefault(h=>
                 h.def.defName is "ToxicBuildup" or "FoodPoisoning" || h.TryGetComp<HediffComp_Immunizable>()!=null)?.LabelCap;
-            if(!string.IsNullOrEmpty(label)){MoteMaker.ThrowText(q.DrawPos,q.Map,label);found++;}
+            if(!string.IsNullOrEmpty(label)){MoteMaker.ThrowText(q.DrawPos,q.Map,DisplayText.Get(label));found++;}
         }
-        if(found==0)MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,"Nothing detected");
+        if(found==0)MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("Nothing detected"));
     }
 }

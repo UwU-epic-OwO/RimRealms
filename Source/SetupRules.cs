@@ -1,55 +1,73 @@
 using System;
 using System.Linq;
 using System.Reflection;
+using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
 
 namespace RimDND;
 
-// Entry runs GameComponentUpdate even before the first map exists. Keep the controls
-// alongside the vanilla page and leave the game's generation and selection code intact.
+// Kept for saves created when the setup controls were a separate window.
 public sealed class SetupControls : GameComponent
 {
     public SetupControls(Game game){}
-    public override void GameComponentUpdate(){
-        if(Current.Game?.InitData==null || LongEventHandler.AnyEventNowOrWaiting)return;
-        var stack=Find.WindowStack;
-        var page=stack?.WindowOfType<Page_ConfigureStartingPawns>();
-        if(page!=null && stack.WindowOfType<CreationStrip>()==null)stack.Add(new CreationStrip(page));
-    }
 }
 
-internal sealed class CreationStrip : Window
+[StaticConstructorOnStartup]
+internal static class CreationStrip
 {
-    readonly Page_ConfigureStartingPawns page;
-    static readonly FieldInfo Index=typeof(Page_ConfigureStartingPawns).GetField("curPawnIndex",
-        BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic);
-    protected override float Margin=>0;
-    public override Vector2 InitialSize=>new(660,38);
-    internal CreationStrip(Page_ConfigureStartingPawns owner){
-        page=owner;
-        layer=WindowLayer.SubSuper;
-        drawShadow=doWindowBackground=focusWhenOpened=closeOnCancel=closeOnAccept=false;
-        soundAppear=soundClose=null;
+    static readonly FieldInfo Index=AccessTools.Field(typeof(Page_ConfigureStartingPawns),"curPawnIndex");
+    static CreationStrip(){
+        var patch=new Harmony("rimrealms.character");
+        patch.Patch(AccessTools.Method(typeof(Page_ConfigureStartingPawns),"DoWindowContents"),
+            postfix:new HarmonyMethod(typeof(CreationStrip),nameof(AfterPage)));
+        patch.Patch(AccessTools.Method(typeof(BackstoryDef),nameof(BackstoryDef.FullDescriptionFor)),
+            postfix:new HarmonyMethod(typeof(CreationStrip),nameof(AfterStory)));
     }
-    internal Pawn Candidate{
-        get{
-            var pawns=Find.GameInitData?.startingAndOptionalPawns;
-            return Index?.GetValue(page) is int i && i>=0 && i<(pawns?.Count??0)?pawns[i]:null;
+
+    internal static Pawn Candidate(Page_ConfigureStartingPawns page){
+        var pawns=Find.GameInitData?.startingAndOptionalPawns;
+        return page!=null && Index?.GetValue(page) is int i && i>=0 && i<(pawns?.Count??0)?pawns[i]:null;
+    }
+
+    // Use the same description in the starting roster, bio card and editors
+    // that consult BackstoryDef. Never replace vanilla skills or work restrictions.
+    static void AfterStory(BackstoryDef __instance,Pawn __0,ref TaggedString __result){
+        if(RimDndMod.Settings==null || RimDndMod.Settings.mode==WorldMode.Neutral ||
+           (__0!=null && (!RimDndMod.Included(__0) || __0.RaceProps?.Humanlike!=true)))return;
+        var bonus=OriginTemplates.Bonus(__instance);
+        var lines=new System.Collections.Generic.List<string>();
+        for(int i=0;i<6;i++)if(bonus[i]>0)lines.Add(DisplayText.Get(ScoreWindow.Names[i])+" +"+bonus[i]);
+        if(lines.Count==0)return;
+        string heading="RimRealms_StoryBonus".Translate();
+        string note=heading.Colorize(ColoredText.TipSectionTitleColor)+"\n"+string.Join("   ·   ",lines);
+        if(RimDndMod.Settings.mode==WorldMode.ClassesOnly)note+="\n"+"RimRealms_StoryClass".Translate();
+        __result=__result.ToString().TrimEnd()+"\n\n"+note;
+    }
+
+    // Draw inside the vanilla page. No extra input layer competes for hover,
+    // keyboard focus or tooltip ownership while the player inspects the roster.
+    static void AfterPage(Page_ConfigureStartingPawns __instance,Rect __0){
+        if(Current.Game?.InitData==null || !__instance.IsOpen)return;
+        float width=Mathf.Clamp(__0.width-264,340,660);
+        var bounds=new Rect(Mathf.Max(0,__0.width-width-55),0,width,38);
+        var anchor=Text.Anchor;var font=Text.Font;var wrap=Text.WordWrap;var ink=GUI.color;
+        Widgets.BeginGroup(bounds);
+        try{
+            Text.Font=GameFont.Small;
+            Text.Anchor=TextAnchor.UpperLeft;
+            GUI.color=Color.white;
+            Draw(bounds.AtZero(),Candidate(__instance));
+        }
+        finally{
+            Widgets.EndGroup();
+            Text.Anchor=anchor;Text.Font=font;Text.WordWrap=wrap;GUI.color=ink;
         }
     }
-    public override void WindowUpdate(){
-        base.WindowUpdate();
-        if(!page.IsOpen || Current.Game?.InitData==null){Close(false);return;}
-        var r=page.windowRect;
-        float width=Mathf.Clamp(r.width-300,340,660);
-        windowRect=new Rect(Mathf.Round(r.xMax-width-Mathf.Clamp(r.width-width-240,22,77)),r.y+14,width,38);
-    }
-    public override void DoWindowContents(Rect rect){
-        if(!page.IsOpen || Find.WindowStack.Windows.Any(w=>w!=this && w!=page && w.layer>=WindowLayer.Dialog &&
-            w.absorbInputAroundWindow && w.IsOpen && Find.WindowStack.Windows.IndexOf(w)>Find.WindowStack.Windows.IndexOf(page)))return;
-        var p=Candidate;
+
+    static void Draw(Rect rect,Pawn p){
+
         var comp=p?.GetComp<OriginComp>();
         float x=rect.width-340;
         var button=new Rect(x,0,172,36);
@@ -63,8 +81,8 @@ internal sealed class CreationStrip : Window
                 var item=new Rect(i*step,0,step,36);
                 if(Mouse.IsOver(item))Widgets.DrawHighlight(item);
                 AbilityMarks.Draw(i,item.x,6,24,Color.white);
-                Widgets.Label(new Rect(item.x+22,0,step-22,36),block.Scores[i].ToString());
-                TooltipHandler.TipRegion(item,$"{ScoreWindow.Names[i]}   {block.Scores[i]}\nBase   {block.Base[i]}     Backstory   +{block.Scores[i]-block.Base[i]}");
+                Widgets.Label(new Rect(item.x+22,0,step-22,36),DisplayText.Get(block.Scores[i].ToString()));
+                TooltipHandler.TipRegion(item,DisplayText.Get($"{ScoreWindow.Names[i]}   {block.Scores[i]}\nBase   {block.Base[i]}     Backstory   +{block.Scores[i]-block.Base[i]}"));
                 if(Widgets.ButtonInvisible(item))comp.OpenScores(true);
             }
             Text.Anchor=old;
@@ -74,9 +92,9 @@ internal sealed class CreationStrip : Window
             !allowed?"Scores are unavailable for this pawn.":
             !comp.MayEditScores(true)?"Inspect this pawn’s scores. Editing is locked.":
             "Roll, rearrange or buy the selected pawn’s ability scores.";
-        TooltipHandler.TipRegion(button,tip);
-        if(Widgets.ButtonText(button,label,true,true,allowed))comp.OpenScores(true);
-        if(Widgets.ButtonText(new Rect(x+179,0,161,36),"RimRealms rules"))Find.WindowStack.Add(new RulesWindow());
+        TooltipHandler.TipRegion(button,DisplayText.Get(tip));
+        if(Widgets.ButtonText(button,DisplayText.Get(label),true,true,allowed))comp.OpenScores(true);
+        if(Widgets.ButtonText(new Rect(x+179,0,161,36),DisplayText.Get("RimRealms rules")))Find.WindowStack.Add(new RulesWindow());
     }
 }
 
@@ -119,7 +137,7 @@ internal sealed class RulesPanel
         if(chosen)ClassWindow.OverviewRule(r.x,r.yMax-2,r.width);
         GUI.color=chosen||hover?Gold:Color.white;
         Text.Anchor=TextAnchor.MiddleCenter;
-        Widgets.Label(r,title);
+        Widgets.Label(r,DisplayText.Get(title));
         Text.Anchor=anchor;GUI.color=Color.white;
         return Widgets.ButtonInvisible(r);
     }
@@ -128,9 +146,9 @@ internal sealed class RulesPanel
         var style=SheetStyle.For(o.theme);
         Text.Anchor=TextAnchor.MiddleCenter;Text.Font=GameFont.Medium;
         GUI.color=Gold;
-        Widgets.Label(new Rect(rect.x,rect.y,rect.width,36),"RimRealms   ·   World rules");
+        Widgets.Label(new Rect(rect.x,rect.y,rect.width,36),DisplayText.Get("RimRealms   ·   World rules"));
         GUI.color=style.Muted;Text.Font=GameFont.Small;
-        Widgets.Label(new Rect(rect.x,rect.y+36,rect.width,27),"Applies to all colonies. Existing scores and confirmed choices are preserved.");
+        Widgets.Label(new Rect(rect.x,rect.y+36,rect.width,27),DisplayText.Get("Applies to all colonies. Existing scores and confirmed choices are preserved."));
         GUI.color=Color.white;
         ClassWindow.OverviewRule(rect.x,rect.y+70,rect.width);
         float col=rect.width/3;
@@ -145,17 +163,17 @@ internal sealed class RulesPanel
             Text.WordWrap=true;Text.Anchor=TextAnchor.MiddleLeft;Text.Font=GameFont.Small;
             void Note(string text){
                 GUI.color=style.Muted;
-                float lines=Text.CalcHeight(text,w-22);
-                Widgets.Label(new Rect(8,y,w-22,lines+3),text);
+                float lines=Text.CalcHeight(DisplayText.Get(text),w-22);
+                Widgets.Label(new Rect(8,y,w-22,lines+3),DisplayText.Get(text));
                 y+=lines+10;GUI.color=Color.white;
             }
             void Toggle(string text,ref bool flag){
-                Widgets.CheckboxLabeled(new Rect(8,y,w-22,32),text,ref flag);
+                Widgets.CheckboxLabeled(new Rect(8,y,w-22,32),DisplayText.Get(text),ref flag);
                 y+=36;
             }
             int Select(string label,int active,params string[] labels){
                 GUI.color=Gold;
-                Widgets.Label(new Rect(8,y,w-16,26),label);y+=28;
+                Widgets.Label(new Rect(8,y,w-16,26),DisplayText.Get(label));y+=28;
                 GUI.color=Color.white;
                 float width=(w-16)/labels.Length;
                 for(int i=0;i<labels.Length;i++)
@@ -171,7 +189,7 @@ internal sealed class RulesPanel
                 Note("Once allows one roll and one change. Starting pawns get a fresh allowance when they land.");
                 Toggle("Allow point buy as an alternative to rolling",ref o.pointBuy);
                 if(o.pointBuy){
-                    Widgets.Label(new Rect(8,y,w*.47f,34),"Point budget   ·   "+o.buyBudget);
+                    Widgets.Label(new Rect(8,y,w*.47f,34),DisplayText.Get("Point budget   ·   "+o.buyBudget));
                     if(Choice(new Rect(w-222,y,43,32),"−",style,false))o.buyBudget=Math.Max(15,o.buyBudget-1);
                     if(Choice(new Rect(w-174,y,43,32),"+",style,false))o.buyBudget=Math.Min(42,o.buyBudget+1);
                     if(Choice(new Rect(w-126,y,112,32),"Reset to 27",style,false))o.buyBudget=27;

@@ -30,9 +30,14 @@ public sealed partial class OriginComp
         var kit=RaidKit(path);
         if(kit.Length==0 || kit==thirdKit && ArcaneFighter+ArcaneRogue==0)return;
         UnlockPages(new int[Pages.Length]);
+        // Set the loadout once at generation, in tactical priority order.
+        for(int i=0;i<Pages.Length;i++)
+            if(Pages[i].rank>0 && AvailablePage(i))(unprepared??=new()).Add(Pages[i].id);
         foreach(string id in kit){
+            int i=SpellLists.Index(id);
+            if(!AvailablePage(i))continue;
             toLearn?.Remove(id);
-            unprepared?.Remove(id);
+            if(!AlwaysReady(i) && Preparation.Fit(i,true))unprepared.Remove(id);
         }
     }
 

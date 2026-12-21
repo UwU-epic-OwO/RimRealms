@@ -152,7 +152,7 @@ public sealed partial class OriginComp
         TickDivineFinish();
         if(pledgeEnd>PowerTick && Oath==VengeanceOath && (vowedFoe==null || vowedFoe.Dead || vowedFoe.Downed || vowedFoe.Destroyed)){
             vowedFoe=PrayerEnemies(Caster,12).FirstOrDefault();
-            if(vowedFoe!=null)MoteMaker.ThrowText(vowedFoe.DrawPos,Caster.Map,"Vow of Enmity");
+            if(vowedFoe!=null)MoteMaker.ThrowText(vowedFoe.DrawPos,Caster.Map,DisplayText.Get("Vow of Enmity"));
             else pledgeEnd=PowerTick;
         }
         if(pledgeEnd>0 && (pledgeEnd<=PowerTick || Oath==DevotionOath && !BladeHeld)){

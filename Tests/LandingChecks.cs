@@ -65,11 +65,11 @@ internal static class LandingChecks
                 // Skip sites that require extra confirmation in the disposable scenario.
                 siteWarning.Close(false);stage=2;frame=0;
             }else if(stage==3 && page is Page_ConfigureStartingPawns roster){
-                var strip=stack.WindowOfType<CreationStrip>();
+                var candidate=CreationStrip.Candidate(roster);
                 var pawns=Find.GameInitData.startingAndOptionalPawns;
                 var editor=stack.WindowOfType<ScoreWindow>();
                 if(frame==12){
-                    Check(strip!=null && pawns.Count>=3 && pawns.All(p=>!p.Spawned),"Vanilla pre-map candidates and RimRealms controls");
+                    Check(candidate!=null && pawns.Count>=3 && pawns.All(p=>!p.Spawned),"Vanilla pre-map candidates and RimRealms controls");
                     roster.SelectPawn(pawns[0]);
                 }
                 if(frame==18)stack.Add(new RulesWindow());
@@ -80,7 +80,7 @@ internal static class LandingChecks
                     var p=pawns[i];var c=p.GetComp<OriginComp>();
                     if(n==38){
                         roster.SelectPawn(p);
-                        Check(strip.Candidate==p,"Selected "+p.LabelShort);
+                        Check(CreationStrip.Candidate(roster)==p,"Selected "+p.LabelShort);
                         c.OpenScores(true);
                     }
                     if(n==41){

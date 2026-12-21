@@ -55,12 +55,12 @@ internal sealed class ScoreWindow : Window
         if(cost>=0 && cost-Origins.BuyCost(Values[i])<=Left)Values[i]+=delta;
     }
     internal bool Apply()=>!Values.SequenceEqual(previous) && owner.CommitScores(setup,previous,Values,source);
-    static void Label(Rect r,string text,Color ink,bool big=false,TextAnchor anchor=Center){
+    static void Label(Rect r,string text,Color ink,bool big=false,TextAnchor anchor=Center,bool raw=false){
         Text.Font=big?GameFont.Medium:GameFont.Small;
         Text.Anchor=anchor;GUI.color=ink;
-        string shown=text.Truncate(r.width);
+        string shown=(raw?text:DisplayText.Get(text)).Truncate(r.width);
         Widgets.Label(r,shown);
-        if(shown!=text)TooltipHandler.TipRegion(r,text);
+        if(shown!=(raw?text:DisplayText.Get(text)))TooltipHandler.TipRegion(r,raw?text:DisplayText.Get(text));
         Text.Anchor=TextAnchor.UpperLeft;Text.Font=GameFont.Small;GUI.color=Color.white;
     }
     bool Button(Rect r,string label,bool chosen=false,bool active=true,string tip=null){
@@ -68,11 +68,11 @@ internal sealed class ScoreWindow : Window
         ClassWindow.OverviewWash(r,chosen||over?Style.Selected:Style.Row);
         if(chosen)ClassWindow.OverviewRule(r.x,r.yMax-2,r.width);
         Label(r,label,!active?Style.Muted:chosen||over?Gold:Paper);
-        if(tip!=null)TooltipHandler.TipRegion(r,tip);
+        if(tip!=null)TooltipHandler.TipRegion(r,DisplayText.Get(tip));
         return active && Widgets.ButtonInvisible(r);
     }
     bool Step(Rect rect,string sign,bool enabled,string tip=null){
-        if(tip!=null)TooltipHandler.TipRegion(rect,tip);
+        if(tip!=null)TooltipHandler.TipRegion(rect,DisplayText.Get(tip));
         bool over=enabled && Mouse.IsOver(rect);
         ClassWindow.OverviewWash(rect,over?Style.Selected:Style.Row);
         Label(rect,sign,enabled?over?Gold:Paper:new Color(.52f,.58f,.6f),true);
@@ -90,7 +90,7 @@ internal sealed class ScoreWindow : Window
             float l=42,span=w-2*l;
             ClassWindow.OverviewWash(new Rect(-70,-40,w+140,230),new Color(.01f,.025f,.035f,.86f));
             GUI.DrawTexture(new Rect(l,17,78,78),PortraitsCache.Get(pawn,new Vector2(128,128),Rot4.South,cameraZoom:1.45f));
-            Label(new(l+88,20,span-302,36),pawn.LabelShortCap,Gold,true,TextAnchor.MiddleLeft);
+            Label(new(l+88,20,span-302,36),pawn.LabelShortCap,Gold,true,TextAnchor.MiddleLeft,raw:true);
             Label(new(l+88,55,span-300,30),setup?"Starting ability scores":"Ability scores",Paper,false,TextAnchor.MiddleLeft);
             Label(new(w-l-216,29,216,30),locked?"View only":Once?"One change remaining":"Unlimited rerolls",Gold);
             Label(new(w-l-216,55,216,25),Buy?$"Budget   ·   {RimDndMod.Settings.buyBudget} points":RimDndMod.Settings.heroicRolls?"4d6   ·   drop lowest":"Average   ·   8–12",Style.Muted);
@@ -152,7 +152,7 @@ internal sealed class ScoreWindow : Window
                 Label(new(storyX+sw,y,sw,stride),total==old?total.ToString():$"{old} → {total}",
                     blocked?Bad:total>old?Good:total<old?Bad:Paper,false);
                 Label(new(storyX+2*sw,y,sw,stride),Effects.Mod(total).ToString("+0;-0;0"),Paper);
-                TooltipHandler.TipRegion(row,$"Current total   {origin.Scores[i]}\nChildhood   +{origin.Child[i]}     Adulthood   +{origin.Adult[i]}\nClass and improvements   +{total-value-bonus}");
+                TooltipHandler.TipRegion(row,DisplayText.Get($"Current total   {origin.Scores[i]}\nChildhood   +{origin.Child[i]}     Adulthood   +{origin.Adult[i]}\nClass and improvements   +{total-value-bonus}"));
             }
             ClassWindow.OverviewRule(l,h-122,span);
             if(locked){

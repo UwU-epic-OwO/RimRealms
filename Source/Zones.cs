@@ -11,17 +11,17 @@ public sealed partial class OriginComp
     string zoneId;
     int handMode,houndAlert;
     Command_Action HandCommand()=>new(){
-        defaultLabel="Direct hand",defaultDesc="Move the hand and choose its next action. This does not extend its duration.",
+        defaultLabel=DisplayText.Get("Direct hand"),defaultDesc=DisplayText.Get("Move the hand and choose its next action. This does not extend its duration."),
         groupable=false,icon=DivineArt.Icon(53),action=()=>{
             void Aim(int mode)=>Find.Targeter.BeginTargeting(new TargetingParameters{
                 canTargetLocations=true,canTargetPawns=false,canTargetBuildings=false,
                 validator=t=>Caster.Spawned && t.Map==Caster.Map && zoneId=="arcaneHand" &&
                     !t.Cell.Fogged(t.Map) && Caster.Position.InHorDistOf(t.Cell,24) && FieldReaches(Caster.Position,t.Cell,t.Map)
             },t=>{if(zoneId=="arcaneHand"){handMode=mode;zoneCenter=t.Cell;}},t=>{if(t.IsValid)PreviewZone("arcaneHand",t.Cell);});
-            Find.WindowStack.Add(new FloatMenu(new(){
-                new FloatMenuOption("Shove · damage and push",()=>Aim(0)),
-                new FloatMenuOption("Grasp · damage and restrain",()=>Aim(1)),
-                new FloatMenuOption("Block · halt all foes in reach without damage",()=>Aim(2))
+            Find.WindowStack.Add(ChoiceMenu.Create(new(){
+                new FloatMenuOption(DisplayText.Get("Shove · damage and push"),()=>Aim(0)),
+                new FloatMenuOption(DisplayText.Get("Grasp · damage and restrain"),()=>Aim(1)),
+                new FloatMenuOption(DisplayText.Get("Block · halt all foes in reach without damage"),()=>Aim(2))
             }));
         }
     };
@@ -179,7 +179,7 @@ public sealed partial class OriginComp
             var intruder=map.mapPawns.AllPawnsSpawned.FirstOrDefault(q=>!q.Downed && q.HostileTo(Caster) &&
                 q.Position.InHorDistOf(center,10) && !q.Position.Fogged(map) && FieldReaches(center,q.Position,map));
             if(intruder!=null && houndAlert<=PowerTick && Caster.Faction==Faction.OfPlayer){
-                Messages.Message("Faithful Hound warns of "+intruder.LabelShort+".",intruder,MessageTypeDefOf.ThreatSmall,false);
+                Messages.Message(DisplayText.Get("Faithful Hound warns of "+intruder.LabelShort+"."),intruder,MessageTypeDefOf.ThreatSmall,false);
                 houndAlert=zoneEnd;
             }
         }

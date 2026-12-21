@@ -114,7 +114,7 @@ public sealed partial class OriginComp
             if(releasingMeta!=0){
                 if(price>0)SpendCharge("sorcery",Sorcerer,price*CountMeta(releasingMeta));
                 if(manual && nextMeta!=null)nextMeta[id]=(int)(Requested(id,true)&~releasingMeta);
-                if(Caster.Spawned)MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,releasingMeta.ToString());
+                if(Caster.Spawned)MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get(releasingMeta.ToString()));
             }
             return true;
         }finally{releasingMeta=0;releasingTwin=null;}

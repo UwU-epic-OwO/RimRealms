@@ -60,10 +60,10 @@ public sealed class ArcanePortal : Thing
     public override IEnumerable<FloatMenuOption> GetFloatMenuOptions(Pawn pawn){
         if(Source?.MayEnter(this,pawn)!=true)yield break;
         if(!pawn.CanReach(Position,PathEndMode.OnCell,Danger.Deadly)){
-            yield return new FloatMenuOption("Use arcane gate (no path)",null);
+            yield return new FloatMenuOption(DisplayText.Get("Use arcane gate (no path)"),null);
             yield break;
         }
-        yield return new FloatMenuOption("Use arcane gate",()=>Order(pawn));
+        yield return new FloatMenuOption(DisplayText.Get("Use arcane gate"),()=>Order(pawn));
     }
     internal void Order(Pawn pawn){
         if(Source?.MayEnter(this,pawn)!=true)return;

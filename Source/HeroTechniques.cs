@@ -177,14 +177,14 @@ public sealed partial class OriginComp
         }
         if(extra>0){
             hit.SetAmount(hit.Amount+extra);
-            MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,"+"+extra+(melee?" melee":" ranged"));
+            MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("+"+extra+(melee?" melee":" ranged")));
         }
         if(assassinate && Build.Subclass(C.Rogue)=="Assassin"){
             if(openerReady<=PowerTick){
                 hit.SetAmount(hit.Amount*1.4f);
                 DeathStrike(victim,ref hit);
                 Cue(BattleCue.Strike);
-                MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,"Assassinate");
+                MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("Assassinate"));
             }
             openerReady=PowerTick+900;
         }

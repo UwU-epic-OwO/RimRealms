@@ -37,10 +37,10 @@ public sealed partial class OriginComp
         return "Hold a slot until dismissal or loss. Recovery then takes "+recovery+". Free casts are timed. Changes apply to future casts.";
     }
     internal void BondMenu(string id){
-        if(!CanChangeBond){Messages.Message("Finish the current cast first.",Caster,MessageTypeDefOf.RejectInput,false);return;}
-        Find.WindowStack.Add(new FloatMenu(new List<FloatMenuOption>{
-            new("24 hours · normal recovery",()=>{if(Sustain(id))ToggleBond(id);}),
-            new("Long-term · hold one slot until lost or dismissed",()=>{if(!Sustain(id))ToggleBond(id);})
+        if(!CanChangeBond){Messages.Message(DisplayText.Get("Finish the current cast first."),Caster,MessageTypeDefOf.RejectInput,false);return;}
+        Find.WindowStack.Add(ChoiceMenu.Create(new List<FloatMenuOption>{
+            new(DisplayText.Get("24 hours · normal recovery"),()=>{if(Sustain(id))ToggleBond(id);}),
+            new(DisplayText.Get("Long-term · hold one slot until lost or dismissed"),()=>{if(!Sustain(id))ToggleBond(id);})
         }));
     }
     int HeldSlots(int rank,bool pact=false){

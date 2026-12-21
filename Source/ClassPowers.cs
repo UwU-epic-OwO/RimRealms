@@ -184,7 +184,7 @@ public sealed partial class OriginComp
         bool audible=broken || PowerTick-lastWardSound>=10;
         Cue(broken?BattleCue.Break:BattleCue.Block,audible);
         if(audible)lastWardSound=PowerTick;
-        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,broken?$"{label} broken · −{block:0.#}":$"Blocked {block:0.#}");
+        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get(broken?$"{label} broken · −{block:0.#}":$"Blocked {block:0.#}"));
     }
 
 }

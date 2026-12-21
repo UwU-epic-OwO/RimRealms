@@ -168,6 +168,6 @@ public sealed partial class OriginComp
         timers.RemoveAt(timers.Count-1);
         spells.arcaneDue=PowerTick+SlotDay;
         Cue(BattleCue.Grace);
-        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,$"+1 rank {rank} slot");
+        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get($"+1 rank {rank} slot"));
     }
 }

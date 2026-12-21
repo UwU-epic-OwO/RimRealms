@@ -145,7 +145,7 @@ public sealed partial class OriginComp
                 RitualCast=OptionalRitual(id)?()=>{
                     var problem=CastProblem(id,0);
                     if(problem==null){if(self)BeginSpell(id,0,Caster);else AimPrayer(id,0);}
-                    else Messages.Message(problem,Caster,MessageTypeDefOf.RejectInput,false);
+                    else Messages.Message(DisplayText.Get(problem),Caster,MessageTypeDefOf.RejectInput,false);
                 }:null,
                 Use=()=>{if(id=="wish")AimWish();else if(id=="rebuke")BeginSpell(id,rank,rebukeTarget);else if(id=="sending")AimSending(rank);else if(FormSpell(id))AimForm(id,rank);else if(self)BeginSpell(id,rank,Caster);else AimPrayer(id,rank);}
             };
@@ -211,7 +211,7 @@ public sealed partial class OriginComp
             return true;
         }
         if(id=="wish" && wishChoice>=3 && !TrySpecialWish()){
-            Messages.Message("The wish could not be fulfilled. You keep the spell slot.",Caster,MessageTypeDefOf.RejectInput,false);
+            Messages.Message(DisplayText.Get("The wish could not be fulfilled. You keep the spell slot."),Caster,MessageTypeDefOf.RejectInput,false);
             return false;
         }
         if(SoulSpell(id) || AnimalSpell(id) || StrikeSpell(id) || ControlSpell(id) || BoonSpell(id) || UtilitySpell(id)){
@@ -271,7 +271,7 @@ public sealed partial class OriginComp
                 case "restore":
                     string label=treatment.Label;
                     p.health.RemoveHediff(treatment);
-                    MoteMaker.ThrowText(p.DrawPos,p.Map,"Treated "+label);
+                    MoteMaker.ThrowText(p.DrawPos,p.Map,DisplayText.Get("Treated "+label));
                     break;
                 default:
                     Mend(id,p);
@@ -280,7 +280,7 @@ public sealed partial class OriginComp
             if(p==Caster)ShareCompanionSpell(id);
             CombatFeedback.Play(id is "holyAura" or "bless" or "deathWard"?BattleCue.Grace:BattleCue.Heal,p.DrawPos,p.Map,p==target);
             if(id is "holyAura" or "bless" or "deathWard" or "spare" or "antidote")
-                MoteMaker.ThrowText(p.DrawPos,p.Map,Pages[DivineIndex(id)].name);
+                MoteMaker.ThrowText(p.DrawPos,p.Map,DisplayText.Get(Pages[DivineIndex(id)].name));
         }
         return true;
     }

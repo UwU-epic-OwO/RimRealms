@@ -100,7 +100,7 @@ public sealed partial class OriginComp
         float blocked=Math.Min(FieldPower,hit.Amount);
         hit.SetAmount(hit.Amount-blocked);
         CombatFeedback.Play(BattleCue.Block,target.DrawPos,target.Map,true);
-        MoteMaker.ThrowText(target.DrawPos,target.Map,$"Field  −{blocked:0.#}");
+        MoteMaker.ThrowText(target.DrawPos,target.Map,DisplayText.Get($"Field  −{blocked:0.#}"));
         return true;
     }
     void PsiHit(Pawn target,bool melee){

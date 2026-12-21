@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RimRealms_Steed.label>灵体坐骑</RimRealms_Steed.label>
+  <RimRealms_Phantom.label>魅影坐骑</RimRealms_Phantom.label>
+  <RimRealms_Insect.label>巨型昆虫</RimRealms_Insect.label>
+  <RimRealms_Dragon.label>龙族精魂</RimRealms_Dragon.label>
+  <RimRealms_Simulacrum.label>寒冰拟像</RimRealms_Simulacrum.label>
+  <RimRealms_Seraph.label>天界狮</RimRealms_Seraph.label>
+  <RimRealms_Sentinel.label>黄铜哨兵</RimRealms_Sentinel.label>
+  <RimRealms_Earth.label>土元素</RimRealms_Earth.label>
+  <RimRealms_FrostSkywyrm.label>寒霜天穹龙</RimRealms_FrostSkywyrm.label>
+  <RimRealms_StormSkywyrm.label>风暴天穹龙</RimRealms_StormSkywyrm.label>
+  <RimRealms_VenomSkywyrm.label>剧毒天穹龙</RimRealms_VenomSkywyrm.label>
+  <RimRealms_Terra.label>土元素</RimRealms_Terra.label>
+  <RimRealms_Fey.label>林地妖精</RimRealms_Fey.label>
+  <RimRealms_Skywyrm.label>天穹龙</RimRealms_Skywyrm.label>
+  <RimRealms_SpiritWolf.label>灵狼</RimRealms_SpiritWolf.label>
+  <RimRealms_Beast.label>灵狼</RimRealms_Beast.label>
+  <RimRealms_Construct.label>黄铜守卫</RimRealms_Construct.label>
+  <RimRealms_Celestial.label>天界医者</RimRealms_Celestial.label>
+  <RimRealms_Fiend.label>炼狱勇士</RimRealms_Fiend.label>
+  <RimRealms_Aberration.label>远界学者</RimRealms_Aberration.label>
+  <RimRealms_BoundDead.label>受缚亡者</RimRealms_BoundDead.label>
+  <RimRealms_UnseenServant.label>隐形仆役</RimRealms_UnseenServant.label>
+  <RimRealms_WildSkywyrm.label>天穹龙</RimRealms_WildSkywyrm.label>
+  <RimRealms_Briar.label>荆棘狐</RimRealms_Briar.label>
+  <RimRealms_Hellhound.label>地狱犬</RimRealms_Hellhound.label>
+  <RimRealms_FrostSkywyrm.lifeStages.0.label>寒霜天穹龙幼崽</RimRealms_FrostSkywyrm.lifeStages.0.label>
+  <RimRealms_FrostSkywyrm.lifeStages.0.labelPlural>寒霜天穹龙幼崽</RimRealms_FrostSkywyrm.lifeStages.0.labelPlural>
+  <RimRealms_FrostSkywyrm.lifeStages.1.label>幼年寒霜天穹龙</RimRealms_FrostSkywyrm.lifeStages.1.label>
+  <RimRealms_FrostSkywyrm.lifeStages.1.labelPlural>幼年寒霜天穹龙</RimRealms_FrostSkywyrm.lifeStages.1.labelPlural>
+  <RimRealms_StormSkywyrm.lifeStages.0.label>风暴天穹龙幼崽</RimRealms_StormSkywyrm.lifeStages.0.label>
+  <RimRealms_StormSkywyrm.lifeStages.0.labelPlural>风暴天穹龙幼崽</RimRealms_StormSkywyrm.lifeStages.0.labelPlural>
+  <RimRealms_StormSkywyrm.lifeStages.1.label>幼年风暴天穹龙</RimRealms_StormSkywyrm.lifeStages.1.label>
+  <RimRealms_StormSkywyrm.lifeStages.1.labelPlural>幼年风暴天穹龙</RimRealms_StormSkywyrm.lifeStages.1.labelPlural>
+  <RimRealms_VenomSkywyrm.lifeStages.0.label>剧毒天穹龙幼崽</RimRealms_VenomSkywyrm.lifeStages.0.label>
+  <RimRealms_VenomSkywyrm.lifeStages.0.labelPlural>剧毒天穹龙幼崽</RimRealms_VenomSkywyrm.lifeStages.0.labelPlural>
+  <RimRealms_VenomSkywyrm.lifeStages.1.label>幼年剧毒天穹龙</RimRealms_VenomSkywyrm.lifeStages.1.label>
+  <RimRealms_VenomSkywyrm.lifeStages.1.labelPlural>幼年剧毒天穹龙</RimRealms_VenomSkywyrm.lifeStages.1.labelPlural>
+  <RimRealms_SpiritWolf.labelPlural>灵狼</RimRealms_SpiritWolf.labelPlural>
+  <RimRealms_WildSkywyrm.lifeStages.0.label>天穹龙幼崽</RimRealms_WildSkywyrm.lifeStages.0.label>
+  <RimRealms_WildSkywyrm.lifeStages.0.labelPlural>天穹龙幼崽</RimRealms_WildSkywyrm.lifeStages.0.labelPlural>
+  <RimRealms_WildSkywyrm.lifeStages.1.label>幼年天穹龙</RimRealms_WildSkywyrm.lifeStages.1.label>
+  <RimRealms_WildSkywyrm.lifeStages.1.labelPlural>幼年天穹龙</RimRealms_WildSkywyrm.lifeStages.1.labelPlural>
+</LanguageData>

@@ -50,7 +50,7 @@ public sealed partial class OriginComp
                 wound.Heal(amount);
                 spent+=amount;budget-=amount;
             }
-            if(spent>0)MoteMaker.ThrowText(p.DrawPos,p.Map,$"+{spent:0.#} healed");
+            if(spent>0)MoteMaker.ThrowText(p.DrawPos,p.Map,DisplayText.Get($"+{spent:0.#} healed"));
             if(budget<=.001f)break;
         }
     }
@@ -158,7 +158,7 @@ public sealed partial class OriginComp
             source.reactionUntil=PowerTick+360;
             hit.SetAmount(hit.Amount*.5f);
             source.Cue(BattleCue.Guard);
-            MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,glory?"Glorious Defense":"Warding Flare");
+            MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get(glory?"Glorious Defense":"Warding Flare"));
             if(glory){
                 if(pawn.Position.AdjacentTo8WayOrInside(foe.Position) && !pawn.WorkTagIsDisabled(WorkTags.Violent))
                     source.PrayerHit(foe,"pledgedStrike",RadiantDamage,12);

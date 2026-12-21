@@ -98,14 +98,17 @@ public sealed partial class OriginComp
     internal bool HasBook=>LineageBook || Active && build!=null && Array.Exists(SpellSources,mask=>mask!=0);
     internal static bool GraveSpell(string id)=>id is "animate" or "chill" or "falseLife" or "enfeeble" or "drain" or "blight";
     internal bool InBook(int i)=>LineageSource(Pages[i].id,out _)!=null || build!=null && (Pages[i].id!="pwk" || Caster.Faction==Faction.OfPlayer) && build.Classes.Any(c=>SpellLists.Required(c,build.Subclass(c),i)>0);
-    internal int NewPages=>toLearn?.Count??0;
+    internal int NewPages { get{if(toLearn==null)return 0; _=Preparation;return toLearn.Count;} }
     internal string BookLabel=>NewPages==0?"Spellbook":$"Spellbook +{NewPages}";
     internal bool AvailablePage(int i)=>(uint)i<Pages.Length && (LineageSpell(Pages[i].id) || Active && SpellSources[i]!=0) &&
         (Pages[i].id!="pwk" || Caster.Faction==Faction.OfPlayer);
-    internal bool Learned(int i)=>AvailablePage(i) && (LineageSpell(Pages[i].id) || toLearn?.Contains(Pages[i].id)!=true);
+    internal bool Learned(int i)=>AvailablePage(i) && (AlwaysReady(i) || toLearn?.Contains(Pages[i].id)!=true);
     internal bool Prepared(string id)
     {
-        if(id.StartsWith("ray",StringComparison.Ordinal))id="ray";
+        if(id.Length==4 && id.StartsWith("ray",StringComparison.Ordinal) && char.IsDigit(id[3]))id="ray";
+        int index=SpellLists.Index(id);
+        if(index<0)return true; // Dismissal, recovery and other non-spell commands.
+        _=Preparation;
         return LineageSpell(id) || toLearn?.Contains(id)!=true && unprepared?.Contains(id)!=true;
     }
     void ExposeBook(){
@@ -124,17 +127,25 @@ public sealed partial class OriginComp
     void UnlockPages(int[] previous){
         var current=SpellSources;
         for(int i=0;i<Pages.Length;i++)
-            if(Pages[i].rank>1 && previous[i]==0 && current[i]!=0 && !LineageSpell(Pages[i].id))(toLearn??=new()).Add(Pages[i].id);
+            if(Pages[i].rank>1 && previous[i]==0 && current[i]!=0 && !LineageSpell(Pages[i].id)){
+                if(current[i]==1<<(int)PathClass.Wizard)(toLearn??=new()).Add(Pages[i].id);
+                else (unprepared??=new()).Add(Pages[i].id);
+            }
+        ResetPreparation();
     }
     internal string PreparationLock=>Caster.Drafted?"Undraft to change prepared spells":CastingSpell?"Finish casting first":null;
     internal bool ChangePage(int i)
     {
         if(!CanAdvance || (uint)i>=Pages.Length || !AvailablePage(i) || PreparationLock!=null)return false;
         string id=Pages[i].id;
-        if(LineageSpell(id))return false;
-        if(!Learned(i))toLearn.Remove(id);
-        else if(!(unprepared??=new()).Add(id))unprepared.Remove(id);
-        trayKinds=null;
+        if(AlwaysReady(i))return false;
+        if(Prepared(id))(unprepared??=new()).Add(id);
+        else{
+            if(!Preparation.Fit(i))return false;
+            toLearn?.Remove(id);
+            unprepared?.Remove(id);
+        }
+        ResetPreparation();
         return true;
     }
     internal void OpenBook(){
@@ -186,15 +197,15 @@ internal sealed partial class Spellbook
         bool active=filters[f]!=null;
         if(active || Mouse.IsOver(r))ClassWindow.OverviewWash(r,Style.Selected);
         ClassWindow.OverviewRule(r.x,r.yMax-2,r.width);
-        TextLine(new(r.x+5,r.y,r.width-25,r.height),filters[f]??Labels[f],active?Gold:Light);
+        TextLine(new(r.x+5,r.y,r.width-25,r.height),f==0 && active?DisplayText.School(filters[f]):filters[f]??Labels[f],active?Gold:Light);
         TextLine(new(r.xMax-21,r.y,20,r.height),"▼",Style.Muted,Mid);
-        TooltipHandler.TipRegion(r,Labels[f]+" · "+(filters[f]??"All"));
+        TooltipHandler.TipRegion(r,DisplayText.Get(Labels[f]+" · "+(active && f==0?DisplayText.School(filters[f]):filters[f]??"All")));
         if(!Widgets.ButtonInvisible(r))return;
-        var menu=new List<FloatMenuOption>{new("All",()=>Filter(f,null))};
+        var menu=new List<FloatMenuOption>{new(DisplayText.Get("All"),()=>Filter(f,null))};
         var choices=all.Where(i=>Matches(i,f)).SelectMany(i=>tags[i][f]).Distinct();
         if(f!=1)choices=choices.OrderBy(s=>s);
-        foreach(var value in choices)menu.Add(new FloatMenuOption(value,()=>Filter(f,value)));
-        Find.WindowStack.Add(new FloatMenu(menu));
+        foreach(var value in choices)menu.Add(new FloatMenuOption(f==0?DisplayText.School(value):DisplayText.Get(value),()=>Filter(f,value)));
+        Find.WindowStack.Add(ChoiceMenu.Create(menu));
     }
     internal Spellbook(OriginComp c){
         owner=c;
@@ -212,9 +223,9 @@ internal sealed partial class Spellbook
     }
     static void TextLine(Rect r,string s,Color color,TextAnchor align=TextAnchor.MiddleLeft,bool large=false){
         Text.Font=large?GameFont.Medium:GameFont.Small;Text.Anchor=align;GUI.color=color;
-        var shown=s.Truncate(r.width);
+        var shown=DisplayText.Get(s).Truncate(r.width);
         Widgets.Label(r,shown);
-        if(shown!=s)TooltipHandler.TipRegion(r,s);
+        if(shown!=DisplayText.Get(s))TooltipHandler.TipRegion(r,DisplayText.Get(s));
         Text.Font=GameFont.Small;Text.Anchor=TextAnchor.UpperLeft;GUI.color=Color.white;
     }
     bool Link(Rect r,string text,bool active=false){
@@ -225,25 +236,37 @@ internal sealed partial class Spellbook
         return Widgets.ButtonInvisible(r);
     }
     void Manage(){
-        var shown=indices.Where(i=>owner.Learned(i) && !owner.LineageSpell(OriginComp.Pages[i].id)).ToArray();
+        var shown=indices.Where(i=>owner.Learned(i) && !owner.AlwaysReady(i)).ToArray();
         var stored=shown.Where(i=>!owner.Prepared(OriginComp.Pages[i].id)).ToArray();
         var ready=shown.Except(stored).ToArray();
         var fresh=indices.Where(i=>owner.AvailablePage(i) && !owner.Learned(i)).ToArray();
         var menu=new List<FloatMenuOption>();
         void Add(string label,int[] group,bool prepare){
             if(group.Length==0)return;
-            menu.Add(new FloatMenuOption($"{label} ({group.Length})",()=>{
+            menu.Add(new FloatMenuOption(DisplayText.Get($"{label} ({group.Length})"),()=>{
                 foreach(int i in group)
                     if(owner.Learned(i) && owner.Prepared(OriginComp.Pages[i].id)!=prepare)owner.ChangePage(i);
             }));
         }
-        Add("Prepare shown spells",stored,true);
+        Add("Fill remaining preparations",owner.Preparation.Fillable(stored),true);
         Add("Store shown spells",ready,false);
         if(owner.Wizard>=5 && fresh.Length>0)
-            menu.Add(new FloatMenuOption($"Learn and prepare shown spells ({fresh.Length})",()=>{
-                foreach(int i in fresh)if(!owner.Learned(i))owner.ChangePage(i);
+            menu.Add(new FloatMenuOption(DisplayText.Get($"Learn shown spells ({fresh.Length})"),()=>{
+                foreach(int i in fresh)owner.LearnOnly(i);
             }));
-        if(menu.Count>0)Find.WindowStack.Add(new FloatMenu(menu));
+        if(menu.Count>0)Find.WindowStack.Add(ChoiceMenu.Create(menu));
+    }
+    void ReplacePage(int add){
+        var menu=new List<FloatMenuOption>();
+        var plan=owner.Preparation;
+        foreach(int i in all){
+            var p=OriginComp.Pages[i];
+            if(!owner.AvailablePage(i) || owner.AlwaysReady(i) || !owner.Prepared(p.id) || !plan.Fit(add,remove:i))continue;
+            menu.Add(new FloatMenuOption(DisplayText.Get(p.name),()=>owner.SwapPrepared(add,i)){
+                tooltip=new TipSignal(DisplayText.Get(p.detail))
+            });
+        }
+        if(menu.Count>0)Find.WindowStack.Add(ChoiceMenu.Create(menu));
     }
     internal void Draw(Rect area)
     {
@@ -251,25 +274,20 @@ internal sealed partial class Spellbook
         try{
             float w=area.width,foot=area.height,left=Math.Min(304,w*.36f);
             float x=left+26,rw=w-x;
-            int learned=0,ready=0;
-            for(int i=0;i<OriginComp.Pages.Length;i++)if(owner.Learned(i)){
-                learned++;if(owner.Prepared(OriginComp.Pages[i].id))ready++;
-            }
+            var plan=owner.Preparation;
             bool filtered=filters.Any(f=>f!=null);
-            bool manage=owner.PreparationLock==null && indices.Any(i=>owner.Learned(i) && !owner.LineageSpell(OriginComp.Pages[i].id) || owner.Wizard>=5 && owner.AvailablePage(i));
+            bool manage=owner.PreparationLock==null && indices.Any(i=>owner.Learned(i) && !owner.AlwaysReady(i) || owner.Wizard>=5 && owner.AvailablePage(i));
             float right=left;
             if(manage){
                 var button=new Rect(right-82,0,78,27);
-                TooltipHandler.TipRegion(button,"Prepare or store the spells shown by these filters.");
+                TooltipHandler.TipRegion(button,DisplayText.Get("Prepare or store the spells shown by these filters."));
                 if(Link(button,"Manage"))Manage();
                 right-=84;
             }
-            if(!filtered){
-                var counts=new Rect(2,0,right-4,29);
-                TextLine(counts,$"{ready} ready · {owner.NewPages} new",Style.Muted);
-                TooltipHandler.TipRegion(counts,$"{learned} learned · {ready} prepared · {owner.NewPages} new");
-            }else{
-                TextLine(new(2,0,right-68,29),$"{indices.Length} of {all.Length}",Style.Muted);
+            var counts=new Rect(2,0,right-(filtered?68:4),29);
+            TextLine(counts,DisplayText.Get("Prepared")+"  "+plan.Counter,Style.Muted);
+            TooltipHandler.TipRegion(counts,plan.Breakdown()+"\n\n"+DisplayText.Get("Shared spells count once. Cantrips, innate magic and always-prepared spells are free."));
+            if(filtered){
                 if(Link(new(right-66,0,62,27),"Clear")){
                     Array.Clear(filters,0,filters.Length);
                     Filter(0,null);
@@ -290,7 +308,7 @@ internal sealed partial class Spellbook
                 float size=Math.Min(49,r.height-7);
                 FeatureArt.Draw(entry.icon,r.x+6,r.center.y-size/2,size,open?1f:.48f);
                 TextLine(new(r.x+63,r.center.y-24,left-70,24),entry.name,i==selected?Gold:Light);
-                string status=!open?"Locked":!known?"New":owner.LineageSpell(entry.id)?"Innate":on?"Prepared":"Stored";
+                string status=!open?"Locked":!known?"New":owner.LineageSpell(entry.id)?"Innate":owner.AlwaysReady(i)?"Always ready":on?"Prepared":"Stored";
                 TextLine(new(r.x+63,r.center.y,left-70,24),(entry.rank==0?"Cantrip":"Rank "+entry.rank)+"   ·   "+status,!open?Style.Muted:!known?Gold:on?Green:Style.Muted);
                 if(Widgets.ButtonInvisible(r)){selected=i;scroll=Vector2.zero;}
             }
@@ -298,18 +316,23 @@ internal sealed partial class Spellbook
             var page=OriginComp.Pages[selected];
             bool unlocked=owner.AvailablePage(selected);
             DrawEntry(x,rw,foot,unlocked);
-            string label=!owner.Learned(selected)?"Learn & prepare":owner.Prepared(page.id)?"Unprepare":"Prepare";
+            bool swap=unlocked && !owner.CanPrepare(selected);
+            string label=swap?"Replace a spell…":!owner.Learned(selected)?"Learn & prepare":owner.Prepared(page.id)?"Unprepare":"Prepare";
             var control=new Rect(x+rw*.15f,foot-48,rw*.7f,37);
             if(unlocked && OriginComp.CanSustain(page.id)){
                 control=new Rect(x,foot-48,rw*.46f,37);
                 var toggle=new Rect(x+rw*.48f,foot-48,rw*.52f,37);
-                TooltipHandler.TipRegion(toggle,owner.BondHint(page.id));
+                TooltipHandler.TipRegion(toggle,DisplayText.Get(owner.BondHint(page.id)));
                 if(Link(toggle,owner.Sustain(page.id)?"Long-term · Hold slot":"Timed · 24 hours",owner.Sustain(page.id)))
                     owner.BondMenu(page.id);
             }
             if(owner.LineageSpell(page.id))TextLine(control,owner.LineageStatus(page.id,page.rank),Gold,Mid);
+            else if(unlocked && owner.AlwaysReady(selected))TextLine(control,"Always ready · no preparation cost",Gold,Mid);
             else if(unlocked && owner.PreparationLock==null){
-                if(Link(control,label,true))owner.ChangePage(selected);
+                if(Link(control,label,true)){
+                    if(swap)ReplacePage(selected);
+                    else owner.ChangePage(selected);
+                }
             }else TextLine(control,unlocked?owner.PreparationLock:"Requires a higher level",Style.Muted,Mid);
         }finally{Widgets.EndGroup();}
     }

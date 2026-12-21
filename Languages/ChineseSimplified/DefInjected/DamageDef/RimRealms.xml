@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RimRealms_Necrotic.label>黯蚀</RimRealms_Necrotic.label>
+  <RR_FreezingBreath.label>冰冻吐息</RR_FreezingBreath.label>
+  <RR_StormBreath.label>风暴吐息</RR_StormBreath.label>
+  <RimRealms_Necrotic.deathMessage>{0}死于死灵魔法。</RimRealms_Necrotic.deathMessage>
+  <RR_FreezingBreath.deathMessage>{0}被冻死了。</RR_FreezingBreath.deathMessage>
+  <RR_StormBreath.deathMessage>{0}被闪电击杀。</RR_StormBreath.deathMessage>
+</LanguageData>

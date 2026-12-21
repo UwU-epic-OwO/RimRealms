@@ -44,7 +44,7 @@ public sealed partial class OriginComp
         ProbeHand(check);
         ProbeEarth(check);
         for(int n=10;n<=13;n++)check(Advance(PathClass.Wizard,"","","",null),"Travel Wizard "+n);
-        foreach(string id in new[]{"circle","gate","teleport"})check(ChangePage(DivineIndex(id)),"Learn "+id);
+        ProbeLoadout("circle","gate","teleport");
         ProbeCircle(check);
         var map=Caster.Map;
         var origin=Caster.Position;

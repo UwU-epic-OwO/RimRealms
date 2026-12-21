@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RimDND_Attributes>属性</RimDND_Attributes>
+  <RimRealms_DivinationSchool>预言系</RimRealms_DivinationSchool>
+  <RimRealms_LightDomain>光明领域</RimRealms_LightDomain>
+  <RimRealms_SlowMastery>减速</RimRealms_SlowMastery>
+  <RimRealms_StoryBonus>背景属性加值（两段背景合计每项至多 +3）</RimRealms_StoryBonus>
+  <RimRealms_StoryClass>获得职业后生效。</RimRealms_StoryClass>
+</LanguageData>

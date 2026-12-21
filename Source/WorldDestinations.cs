@@ -88,7 +88,7 @@ internal static class WorldDestinations
             var tile=info.Tile;
             string problem=Problem(origin,tile,circle);
             if(problem!=null){
-                Messages.Message(problem,MessageTypeDefOf.RejectInput,false);
+                Messages.Message(DisplayText.Get(problem),MessageTypeDefOf.RejectInput,false);
                 return false;
             }
             string risk=Accuracy(tile,circle)<100?"A miss places the party on open ground up to three tiles away.":"Your party will arrive at the selected destination.";

@@ -183,7 +183,7 @@ public sealed partial class SummonedPawn : Pawn
         if(!Spawned || Faction!=Faction.OfPlayer || Downed)yield break;
         if(Peaceful){
             yield return new Command_Action{
-                defaultLabel="Dismiss",defaultDesc="Release this servant and drop its cargo here.",
+                defaultLabel=DisplayText.Get("Dismiss"),defaultDesc=DisplayText.Get("Release this servant and drop its cargo here."),
                 icon=FeatureArt.Atlas,iconTexCoords=FeatureArt.UV(FeatureArt.Recovery),action=Dissolve
             };
             yield break;
@@ -191,7 +191,7 @@ public sealed partial class SummonedPawn : Pawn
         // Pawn.GetGizmos also requests a DLC-specific entity codex entry.
         if(!IsSteed || !DragonRiding.Occupied(this)){
             yield return new Command_Toggle{
-                defaultLabel=Drafted?"Undraft":"Draft",defaultDesc=NativeSpiritBody || SpiritId!=null?def.description:IsEarth?"Take direct control or resume mining, construction and basic colony work.":IsFey?"Take direct control or resume growing, cutting plants and basic colony work.":"Take direct control or resume firefighting, basic tasks, hauling and cleaning.",
+                defaultLabel=DisplayText.Get(Drafted?"Undraft":"Draft"),defaultDesc=DisplayText.Get(NativeSpiritBody || SpiritId!=null?def.description:IsEarth?"Take direct control or resume mining, construction and basic colony work.":IsFey?"Take direct control or resume growing, cutting plants and basic colony work.":"Take direct control or resume firefighting, basic tasks, hauling and cleaning."),
                 icon=FeatureArt.Atlas,iconTexCoords=FeatureArt.UV(FeatureArt.Attack),
                 hotKey=KeyBindingDefOf.Command_ColonistDraft,isActive=()=>Drafted,
                 toggleAction=()=>drafter.Drafted=!Drafted
@@ -204,13 +204,13 @@ public sealed partial class SummonedPawn : Pawn
         if(SpiritId=="simulacrum")foreach(var command in this.GetComp<OriginComp>().EchoCommands())yield return command;
         if(equipment!=null)foreach(var g in equipment.GetGizmos())yield return g;
         if(RaceProps.Humanlike && SpiritId!="beast")yield return new Command_Action{
-            defaultLabel="Equip gear",defaultDesc="Choose clothing, armor or a weapon on the ground.",
+            defaultLabel=DisplayText.Get("Equip gear"),defaultDesc=DisplayText.Get("Choose clothing, armor or a weapon on the ground."),
             icon=FeatureArt.Atlas,iconTexCoords=FeatureArt.UV(FeatureArt.Armor),
             action=()=>Find.Targeter.BeginTargeting(new TargetingParameters{canTargetItems=true,
                 canTargetPawns=false,canTargetBuildings=false,validator=t=>CanEquip(t.Thing)},t=>OrderGear(t.Thing))
         };
         yield return new Command_Action{
-            defaultLabel="Dismiss",defaultDesc=primal?"Dismiss your primal companion. Calling it again costs a spell slot.":"End the binding and drop all equipment here."+(Sustained?" Start "+heldSlot+" recovery.":""),
+            defaultLabel=DisplayText.Get("Dismiss"),defaultDesc=DisplayText.Get(primal?"Dismiss your primal companion. Calling it again costs a spell slot.":"End the binding and drop all equipment here."+(Sustained?" Start "+heldSlot+" recovery.":"")),
             icon=FeatureArt.Atlas,iconTexCoords=FeatureArt.UV(FeatureArt.Recovery),action=Dissolve
         };
     }

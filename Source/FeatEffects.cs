@@ -243,7 +243,7 @@ public sealed partial class OriginComp
                 var timers=spells.returns[rank];
                 timers.RemoveAt(timers.Count-1);
                 StartFeat(name,name=="Ritual Caster"?SlotDay:3600);
-                MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,$"+1 rank {rank} slot");
+                MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get($"+1 rank {rank} slot"));
                 Cue(BattleCue.Grace);
                 break;
             }
@@ -271,12 +271,12 @@ public sealed partial class OriginComp
             if(invisible)InvisibilityUtility.GetInvisibilityComp(p)?.DisruptInvisibility();
             if(infected)MetalhorrorUtility.Detect(p,"Truesight","A metalhorror is hiding inside "+p.LabelShort+".",1f);
             if((manual || seenIllusions?.Contains(p.thingIDNumber)!=true) && (invisible || shifted || veiled))
-                MoteMaker.ThrowText(p.DrawPos,p.Map,shifted?"True form · "+p.def.LabelCap:"Revealed");
+                MoteMaker.ThrowText(p.DrawPos,p.Map,DisplayText.Get(shifted?"True form · "+p.def.LabelCap:"Revealed"));
         }
         seenIllusions=current;
         if(manual){
             Cue(BattleCue.Focus);
-            if(current.Count==0)MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,"Nothing hidden");
+            if(current.Count==0)MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("Nothing hidden"));
         }
         return current.Count;
     }

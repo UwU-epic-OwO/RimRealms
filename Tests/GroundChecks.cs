@@ -8,6 +8,7 @@ namespace RimDND;
 public sealed partial class OriginComp
 {
     internal void ProbeGround(Action<bool,string> check){
+        ProbeLoadout("misty","door","grease","web","daggers","tentacles","fog");
         var old=spells;
         spells=new SpellState();
         var from=Caster.Position;
@@ -49,7 +50,7 @@ public sealed partial class OriginComp
             GroundTarget("daggers",c) && !map.mapPawns.AllPawnsSpawned.Any(p=>p.Position.InHorDistOf(c,5)));
         for(int n=8;n<=9;n++)
             check(Advance(PathClass.Wizard,"","", "",null),"Conjuration Wizard "+n);
-        check(ChangePage(DivineIndex("cloudkill")),"Learn Cloudkill");
+        ProbeLoadout("cloudkill","daggers","tentacles","fog");
         foreach(var id in new[]{"cloudkill","daggers","tentacles"}){
             var pawn=PawnGenerator.GeneratePawn(DefDatabase<PawnKindDef>.GetNamed("Muffalo"),null,map.Tile);
             GenSpawn.Spawn(pawn,far,map);
@@ -72,7 +73,7 @@ public sealed partial class OriginComp
         TickFields();
         check(focusField==null,"Field expiry");
         check(BeginGround("fog",1,far) && ReleaseSpell() && GasUtility.GasDensity(far,map,GasType.BlindSmoke)>0,"Fog creates Core smoke");
-        check(ChangePage(DivineIndex("steel")),"Learn Steel Wind Strike");
+        ProbeLoadout("steel");
         spells.returns[5]?.Clear();
         var enemy=PawnGenerator.GeneratePawn(PawnKindDefOf.Pirate,Faction.OfPirates,map.Tile);
         var spot=GenRadial.RadialCellsAround(from,10,false).First(c=>GroundTarget("misty",c) && !from.InHorDistOf(c,5) &&
@@ -93,7 +94,8 @@ public sealed partial class OriginComp
         foreach(var id in new[]{"thunderwave","shatter","lightningBolt","iceStorm","fireball"}){
             int index=DivineIndex(id);
             int rank=Pages[index].rank+(id=="shatter"?1:0);
-            check((Prepared(id) || ChangePage(index)) && !AutomaticPrayer(id) && DivineArt.Icon(Pages[index].icon-100)!=null,"Manual blast "+id);
+            ProbeLoadout(id);
+            check(Prepared(id) && !AutomaticPrayer(id) && DivineArt.Icon(Pages[index].icon-100)!=null,"Manual blast "+id);
             spells.returns[rank]?.Clear();
             var aim=id=="thunderwave"?GenRadial.RadialCellsAround(from,3,false).First(c=>GroundTarget(id,c) &&
                 BlastCells(id,c).All(q=>q.GetFirstPawn(map)==null)):far;

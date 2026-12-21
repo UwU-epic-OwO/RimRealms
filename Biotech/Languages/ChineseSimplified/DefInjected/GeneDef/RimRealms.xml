@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RimRealms_fiendBlood.label>炼狱血脉</RimRealms_fiendBlood.label>
+  <RimRealms_fiendBlood.description>携带者受到火焰攻击时伤害减半。对同种伤害类型的其他抗性不会进一步降低伤害。</RimRealms_fiendBlood.description>
+  <RimRealms_celestialBlood.label>天界血脉</RimRealms_celestialBlood.label>
+  <RimRealms_celestialBlood.description>携带者受到光耀与黯蚀攻击时伤害减半。对同种伤害类型的其他抗性不会进一步降低伤害。</RimRealms_celestialBlood.description>
+  <RimRealms_aberrationBlood.label>远界心灵</RimRealms_aberrationBlood.label>
+  <RimRealms_aberrationBlood.description>携带者受到心灵攻击时伤害减半。对同种伤害类型的其他抗性不会进一步降低伤害。</RimRealms_aberrationBlood.description>
+</LanguageData>

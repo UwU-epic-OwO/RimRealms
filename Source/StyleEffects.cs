@@ -89,6 +89,6 @@ public sealed partial class OriginComp
         guard.reactionUntil=PowerTick+360;
         hit.SetAmount(Math.Max(0,hit.Amount-best));
         guard.Cue(BattleCue.Guard);
-        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,$"Guard −{best:0.#}");
+        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get($"Guard −{best:0.#}"));
     }
 }

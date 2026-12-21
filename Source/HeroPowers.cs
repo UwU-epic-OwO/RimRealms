@@ -211,7 +211,7 @@ public sealed partial class OriginComp
         }
         if (left >= amount) return false;
         FleckMaker.Static(p.DrawPos,p.Map,FleckDefOf.HealingCross,.85f);
-        MoteMaker.ThrowText(p.DrawPos,p.Map,$"+{amount-left:0.#} healed");
+        MoteMaker.ThrowText(p.DrawPos,p.Map,DisplayText.Get($"+{amount-left:0.#} healed"));
         return true;
     }
 
@@ -286,7 +286,7 @@ public sealed partial class OriginComp
                     if (HeroTarget(c,pawn)) healed |= HealWounds(pawn,3+r/2+(sub == "Life" ? 3 : 0));
                 if (!healed)
                 {
-                    MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,"No injuries nearby");
+                    MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("No injuries nearby"));
                     return false;
                 }
                 break;
@@ -298,7 +298,7 @@ public sealed partial class OriginComp
                 ally.inspiration = 10+r;
                 ally.valorDie=valorDamage && BardFeature("Valor",3)?BardDie:0;
                 ally.Invalidate();
-                MoteMaker.ThrowText(target.DrawPos,target.Map,"Inspired");
+                MoteMaker.ThrowText(target.DrawPos,target.Map,DisplayText.Get("Inspired"));
                 break;
             case C.Ranger:
                 Caster.needs.rest.CurLevel = Math.Min(1f,Caster.needs.rest.CurLevel + (20+r+(sub == "Hunter" ? 10 : 0))/100f);
@@ -328,7 +328,7 @@ public sealed partial class OriginComp
             C.Cleric or C.Paladin or C.Fighter or C.Warlock=>BattleCue.Heal,
             C.Bard=>BattleCue.Grace,C.Rogue or C.Monk=>BattleCue.Dash,_=>BattleCue.Haste
         });
-        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,HeroName(c));
+        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get(HeroName(c)));
         return true;
     }
 

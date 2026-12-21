@@ -51,13 +51,27 @@ public sealed partial class OriginComp
         ["Stagger"]="The next saving throw within 6 seconds uses the lower of two rolls.",
         ["Sunder"]="The next hit by another attacker within 6 seconds deals 15 extra damage."
     };
+    static string BlowName(string key)=>key=="Slow"?"RimRealms_SlowMastery".Translate().ToString():DisplayText.Get(key);
+    static FloatMenuOption BlowOption(string key,string selected,Action<string> apply){
+        var hint=key switch{
+            "Slow"=>"−50% speed · 3s", "Hamstring"=>"−50% speed · 6s",
+            "Topple"=>"Prone · 1.5s · CON save", "Push"=>"Push 2 cells", "Forceful"=>"Push 3 cells",
+            "Vex"=>"+8 next hit · 6s", "Stagger"=>"Worse save · 6s",
+            "Sunder"=>"+15 ally hit · 6s", _=>""
+        };
+        var name=BlowName(key);
+        var label=(key==selected?"✓ ":"")+name+(hint==""?"":"  ·  "+DisplayText.Get(hint));
+        return new FloatMenuOption(label,()=>apply(key)){
+            tooltip=new TipSignal(name+"\n"+DisplayText.Get(Blows[key]))
+        };
+    }
     CombatAction BlowChoice(string id,string title,string selected,IEnumerable<string> options,Action<string> set,string rule,int due){
         return new CombatAction{
             Id=id,Name=title,Kind=TrayKind.Martial,Icon=id=="mastery"?FeatureArt.Style:FeatureArt.Attack,
-            CanAuto=false,Count=selected+(selected!="Off" && due>PowerTick?" · "+Remaining(due):""),
-            Description=rule+"\n"+selected+" · "+Blows[selected]+"\nClick to choose an effect.",
-            Use=()=>Find.WindowStack.Add(new FloatMenu(options.Select(k=>new FloatMenuOption(
-                (k==selected?"✓ ":"")+k+" · "+Blows[k],()=>{set(k);Invalidate();})).ToList()))
+            CanAuto=false,Count=BlowName(selected)+(selected!="Off" && due>PowerTick?" · "+Remaining(due):""),
+            Description=rule+"\n"+BlowName(selected)+" · "+Blows[selected]+"\nClick to choose an effect.",
+            Use=()=>Find.WindowStack.Add(ChoiceMenu.Create(options.Select(k=>
+                BlowOption(k,selected,chosen=>{set(chosen);Invalidate();})).ToList()))
         };
     }
     IEnumerable<CombatAction> BarbarianActions(){
