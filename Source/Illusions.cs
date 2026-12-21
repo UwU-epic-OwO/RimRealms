@@ -43,7 +43,7 @@ public sealed partial class SpellStructure
         if(ward=="magicMouth" || ward=="programmedIllusion" && !sprung)
             yield return Button("Trigger · "+Triggers[when],"Cycle through hostiles, visitors, colonists and anyone.",()=>when=(when+1)%4);
         if(ward=="programmedIllusion" && !sprung)
-            yield return Button("Image · "+guise,"Change the apparition’s appearance.",()=>guise=guise switch{"fey"=>"dragon","dragon"=>"fiend",_=>"fey"});
+            yield return Button("Image · "+(guise=="simulacrum"?author?.LabelShort:guise),"Change the apparition’s appearance.",()=>guise=guise switch{"fey"=>"dragon","dragon"=>"fiend","fiend"=>"simulacrum",_=>"fey"});
         if(ward=="magicMouth"){
             yield return Button("Set message",saying??"Write the words this mouth will speak.",()=>Find.WindowStack.Add(new MouthText(this)));
             yield return Button(listener?.LabelShort??"Whole colony","Choose a listener. A personal message appears over the listener on this map.",()=>{
@@ -79,7 +79,7 @@ public sealed partial class SpellStructure
     public override void DrawGUIOverlay(){
         base.DrawGUIOverlay();
         if(!OriginComp.ImageSpell(ward) || Landscape || ward=="programmedIllusion" && !sprung)return;
-        GenMapUI.DrawThingLabel(this,ward=="mislead" || ward=="projectImage"?author?.LabelShort??"Phantom":guise.CapitalizeFirst(),Color.cyan);
+        GenMapUI.DrawThingLabel(this,guise=="simulacrum"?author?.LabelShort??"Phantom":guise.CapitalizeFirst(),Color.cyan);
     }
 }
 
@@ -90,7 +90,7 @@ public sealed partial class OriginComp
     internal static bool ImageSpell(string id)=>id is "minorIllusion" or "silentImage" or "majorImage" or "mislead" or "programmedIllusion" or "projectImage" or "hallucinatoryTerrain" or "mirageArcane";
     void CreateImage(SpellStructure a){
         a.imageDC=SpellDC(a.ward);
-        a.guise=a.ward switch{"majorImage"=>"dragon","mislead" or "projectImage"=>"simulacrum",_=>"fey"};
+        a.guise="simulacrum";
         if(ControlConcentration(a.ward)){
             EndConcentration();
             focusedImage=a;

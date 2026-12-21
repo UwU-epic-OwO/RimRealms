@@ -172,7 +172,7 @@ public sealed partial class OriginComp
             };
             if(damage>0)PrayerHit(victim,id,RadiantDamage,damage);
             if(saved || victim.Dead || !victim.Spawned || victim.Downed && id!="sequester")continue;
-            if(damage==0)CombatFeedback.Play(BattleCue.Focus,victim.DrawPos,victim.Map,false);
+            if(damage==0)CombatFeedback.Play(BattleCue.Curse,victim.DrawPos,victim.Map,false);
             if((id=="enthrall" || id=="antipathy" && attract) && victim.MentalState is CombatMind drawn)drawn.drawNear=true;
             if(CharmSpell(id))target.charmWakeEnd=Domination(id)?0:end;
             switch(id){

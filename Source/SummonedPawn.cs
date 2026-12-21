@@ -13,6 +13,7 @@ public sealed partial class SummonedPawn : Pawn
 {
     Corpse anchor;
     Pawn summoner;
+    internal Pawn Likeness=>SpiritId=="simulacrum"?summoner:null;
     const string Helper="RimRealms_UnseenServant";
     bool Peaceful=>def.defName==Helper;
     bool primal;

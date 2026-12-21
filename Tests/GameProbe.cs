@@ -13,6 +13,7 @@ internal static class ProbeStartup
     {
         if(GenCommandLine.CommandLineArgPassed("rrmoduleload") && GenCommandLine.CommandLineArgPassed("rimdndreload"))
             LongEventHandler.QueueLongEvent(()=>GameDataSaveLoader.LoadGame(
+                GenCommandLine.CommandLineArgPassed("rrart")?"SpellArtCheck":
                 GenCommandLine.CommandLineArgPassed("rrfight")?"RideCheck":
                 GenCommandLine.CommandLineArgPassed("rrjournal")?"JournalCheck":"HeritageCheck"),"LoadingLongEvent",false,null);
         if(GenCommandLine.CommandLineArgPassed("rrlanding"))
@@ -120,6 +121,7 @@ public sealed partial class GameProbe : GameComponent
         try
         {
             frames++;
+            if(GenCommandLine.CommandLineArgPassed("rrart")){SpellArtChecks(Check,Report,Shot);return;}
             if(GenCommandLine.CommandLineArgPassed("rrsoulauto")){SoulAutosave(reload,Check,Report);return;}
             if(GenCommandLine.CommandLineArgPassed("rrrecruitauto")){RecruitAutosave(reload,Check,Report);return;}
             if(GenCommandLine.CommandLineArgPassed("rrrecruitpersist")){

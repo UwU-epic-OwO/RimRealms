@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RimRealms_CloneVessel</defName>
+    <label>clone vessel</label>
+    <description>A sleeping duplicate, bound to a single soul. If its subject dies anywhere in the world while this vessel is installed, the clone awakens here and consumes the vessel. A packed vessel lies dormant.</description>
+    <thingClass>RimDND.CloneVessel</thingClass>
+    <drawerType>RealtimeOnly</drawerType>
+    <graphicData>
+      <texPath>Things/Building/Ship/ShipCryptosleepCasket</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1,2)</drawSize>
+      <color>(145,195,220)</color>
+    </graphicData>
+    <size>(1,2)</size>
+    <rotatable>false</rotatable>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsMisc</li></thingCategories>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>42</pathCost>
+    <statBases>
+      <MaxHitPoints>220</MaxHitPoints>
+      <Mass>35</Mass>
+      <WorkToBuild>600</WorkToBuild>
+      <Flammability>0.4</Flammability>
+      <MarketValue>0</MarketValue>
+    </statBases>
+  </ThingDef>
+</Defs>

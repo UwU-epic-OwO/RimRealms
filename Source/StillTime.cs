@@ -47,12 +47,12 @@ public sealed class StillTime : MapComponent
         owner=p;
         until=GenTicks.TicksGame+360;
         latest=Math.Max(latest,until);
-        CombatFeedback.Play(BattleCue.Break,p.DrawPos,map,true);
+        CombatFeedback.Play(BattleCue.Freeze,p.DrawPos,map,true);
         MoteMaker.ThrowText(p.DrawPos,map,DisplayText.Get("Time stands still"));
     }
     internal void Interrupt(Pawn actor){
         if(owner==null || actor!=owner)return;
-        if(owner.Spawned && owner.Map==map)CombatFeedback.Play(BattleCue.Raise,owner.DrawPos,map,true);
+        if(owner.Spawned && owner.Map==map)CombatFeedback.Play(BattleCue.Resume,owner.DrawPos,map,true);
         owner=null;
     }
     internal bool Frozen(Thing t)=>owner!=null && t!=owner && GenTicks.TicksGame<until ||
@@ -69,14 +69,8 @@ public sealed class StillTime : MapComponent
     }
     public override void MapComponentUpdate(){
         if(owner?.Spawned!=true || Find.CurrentMap!=map || owner.Map!=map)return;
-        var pos=owner.DrawPos;
-        float fraction=(until-GenTicks.TicksGame)/360f;
-        Vector3 Hand(float angle,float length)=>pos+new Vector3(Mathf.Sin(angle)*length,0,Mathf.Cos(angle)*length);
-        for(int i=0;i<12;i++){
-            float a=i*Mathf.PI/6;
-            GenDraw.DrawLineBetween(Hand(a,1.25f),Hand(a,1.45f),SimpleColor.Cyan,.075f);
-        }
-        GenDraw.DrawLineBetween(pos,Hand(-fraction*2*Mathf.PI,1.2f),SimpleColor.White,.09f);
+        if(!owner.Position.Fogged(map) && !owner.IsPsychologicallyInvisible() && !RimWorld.Planet.WorldRendererUtility.WorldRendered)
+            SpellBursts.Clock(owner.DrawPos,Mathf.Clamp01((until-GenTicks.TicksGame)/360f));
     }
 }
 

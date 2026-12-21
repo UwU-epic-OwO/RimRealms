@@ -23,7 +23,7 @@ The last 46 redesigns now have a first implementation. The 13 deferred spells st
 * **Time Stop** suspends spawned things. It leaves quest clocks, map services and absolute deadlines running. **Sequester** currently suspends living allies only.
 * **Illusions** influence attacks and future path requests. They yield when another mod already customizes a path. Disguises use a visual guise and concealment.
 * **Domination** and **Magic Jar** use the host’s native jobs. Gear changes persist, and access to special powers remains outside the order menu.
-* **Wards** use a limited selection of stored spells. Forbiddance covers local teleportation and Arcane Gates. Clone requires fresh remains on the original map.
+* **Wards** use a limited selection of stored spells. Forbiddance covers local teleportation and Arcane Gates. Clone recalls the original pawn to an installed vessel from other maps and caravans. Older coordinate bonds retain their original map restriction.
 
 
 * **Memory and commands** give the player a choice of memory, a prisoner or slave interaction including breaking unwavering loyalty, or an order such as disarming or retreating. Geas can punish repeated attacks and Remove Curse can lift it.

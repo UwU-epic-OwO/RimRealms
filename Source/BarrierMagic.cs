@@ -44,8 +44,7 @@ public sealed partial class OriginComp
         .OrderBy(p=>p==Caster).ToArray();
 
     static readonly string[] LayerSpells={"produceFlame","frostRay","shockGrasp","acidArrow","shatter"};
-    static readonly Color[] LayerColors={Color.red,Color.cyan,Color.yellow,Color.green,Color.magenta};
-    static int Layer(SpellStructure p)=>Math.Clamp(5-(p.HitPoints+59)/60,0,4);
+    internal static int Layer(SpellStructure p)=>Math.Clamp(5-(p.HitPoints+59)/60,0,4);
     void BuildPrism(){
         prismPanels=new();
         foreach(var cell in SpellFootprint("wallStone",zoneCenter)){
@@ -60,14 +59,6 @@ public sealed partial class OriginComp
         var old=prismPanels;
         prismPanels=null;
         foreach(var p in old)if(p?.Spawned==true)p.Destroy(DestroyMode.Vanish);
-    }
-    void PaintPrism(){
-        if(prismPanels==null)return;
-        foreach(var p in prismPanels)if(p?.Spawned==true){
-            var f=FleckMaker.GetDataStatic(p.DrawPos,p.Map,FleckDefOf.LightningGlow,1.35f);
-            f.instanceColor=LayerColors[Layer(p)];
-            p.Map.flecks.CreateFleck(f);
-        }
     }
     void PrismPulse(){
         if(prismPanels==null || !prismPanels.Any(p=>p?.Spawned==true)){EndZoneFocus();return;}

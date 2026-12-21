@@ -71,7 +71,8 @@ static class SeraphPlumage
     }
     // The colonist bar normally centers a human head well above the pawn origin.
     // The folded-wing sprites carry the face at the lower edge of the body.
-    static void FramePortrait(Pawn __0,UnityEngine.Vector2 __1,ref UnityEngine.Vector3 __3,ref float __4){
+    static void FramePortrait(ref Pawn __0,UnityEngine.Vector2 __1,ref UnityEngine.Vector3 __3,ref float __4){
+        if(__0 is SummonedPawn {Likeness:{Discarded:false} source})__0=source;
         if(__0 is not SummonedPawn {NativeSpiritBody:true} p || __1!=ColonistBarColonistDrawer.PawnTextureSize ||
             __3!=ColonistBarColonistDrawer.PawnTextureCameraOffset || __4!=ColonistBarColonistDrawer.PawnTextureCameraZoom ||
             p.GetComp<OriginComp>()?.HasForm==true)return;

@@ -201,7 +201,7 @@ public sealed class ArcaneBolt : Bullet
         var from=ExactPosition;
         base.TickInterval(delta);
         if(Spawned && !HideTrail && (GenTicks.TicksGame%2==0 || delta>1))
-            CombatFeedback.Trail(from,ExactPosition,Map);
+            CombatFeedback.Trail(from,ExactPosition,Map,SpellId=="ray");
     }
     protected override void Impact(Thing hitThing,bool blockedByShield=false)
     {

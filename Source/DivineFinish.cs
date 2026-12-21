@@ -107,18 +107,7 @@ public sealed partial class OriginComp
         center.y=AltitudeLayer.MoteOverheadLow.AltitudeFor();
         Stamp(center,StatusInk.Sigil,1.45f,1.45f,PowerTick%360);
         center.z+=.15f+.045f*Mathf.Sin(PowerTick*.06f);
-        Stamp(center,DoubleInk.Body,1f,1.36f);
-        Stamp(center+new Vector3(.39f,0,.06f),StatusInk.Sword,.66f,.96f,20);
-    }
-    [StaticConstructorOnStartup]
-    static class DoubleInk{
-        internal static readonly Material Body=StatusInk.Bake(new Color(.53f,.78f,1f),(x,y)=>{
-            float head=x*x+(y-.49f)*(y-.49f)*1.85f;
-            float mantle=x*x+(y+.26f)*(y+.26f)*.89f;
-            if(head<.23f)return .89f;
-            if(mantle>.42f)return 0;
-            return .48f+.24f*Mathf.Sin(17*y)+.25f*Mathf.Abs(x);
-        });
+        SpellPortrait.Draw(Caster,center,Caster.Rotation,SpellPortrait.Echo);
     }
 
     bool CanProtect(Pawn p,int radius)=>Friendly(p) && InSight(Caster,p,radius);

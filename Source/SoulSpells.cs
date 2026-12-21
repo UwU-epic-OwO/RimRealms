@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
+using RimWorld.Planet;
 using Verse;
 
 namespace RimDND;
@@ -39,7 +40,7 @@ public sealed class CloneReturns : MapComponent
             if(e!=null && now-e.death<60)continue;
             pending.RemoveAt(i);
             var p=e?.subject;
-            if(p==null || p.Discarded || !p.Dead || p.Corpse==null || p.Corpse.timeOfDeath!=e.death)continue;
+            if(p==null || p.Discarded || !p.Dead || p.Corpse!=null && p.Corpse.timeOfDeath!=e.death)continue;
             p.GetComp<OriginComp>()?.TryCloneReturn(map);
         }
     }
@@ -48,17 +49,25 @@ public sealed class CloneReturns : MapComponent
 public sealed partial class OriginComp
 {
     internal static (string id,string name,int rank,int icon,string school,string detail)[] SoulPages=>new (string,string,int,int,string,string)[]{
-        ("clone","Clone",8,706,"Necromancy","Anchor a willing colonist at your feet. One second after their next death, a fresh, unbound body on this map returns to life near the anchor with natural anatomy restored. Implants remain in place and dropped gear stays behind. If the anchor is obstructed, they rise at their body. Death consumes the bond."),
+        ("clone","Clone",8,706,"Necromancy","You grow a clone of a willing colonist in a vessel near you. One second after they die, they return beside the installed vessel, even from another map or a caravan. The vessel is consumed. Implants remain intact and dropped gear stays behind. Reinstall the vessel to move it. A packed vessel cannot recall its subject."),
         ("magicJar","Magic Jar",6,707,"Necromancy","Enter a trance and seize a Humanoid foe’s body. Your own body remains helpless. Use Direct to move, equip gear or attack with the host’s weapons. The spell never changes the host’s faction. Release concentration to return to your body.")
     };
     internal static bool SoulSpell(string id)=>id is "clone" or "magicJar";
     internal static string SoulClasses(string id)=>SoulSpell(id)?"Wizard":"";
     static int SoulRange(string id)=>id=="clone"?2:12;
     static string SoulDuration(string id)=>id=="clone"?"Until the next death":"30 seconds";
-    bool cloneBound;
+    // Keep coordinate anchors for existing saves only. A lost vessel must never
+    // fall back to a previously recorded position.
+    bool cloneBound,physicalClone;
+    CloneVessel vessel;
+    bool HasClone=>cloneBound && (!physicalClone || vessel is {Destroyed:false});
+    internal bool LinkedTo(CloneVessel building)=>HasClone && physicalClone && vessel==building;
     int cloneMap=-1;
     IntVec3 cloneAnchor=IntVec3.Invalid;
     void ExposeSoul(){
+        Scribe_Values.Look(ref physicalClone,"rrPhysicalClone");
+        if(Scribe.mode==LoadSaveMode.Saving && vessel?.Destroyed==true)vessel=null;
+        Scribe_References.Look(ref vessel,"rrVessel");
         Scribe_Values.Look(ref cloneBound,"rrCloneBound");
         Scribe_Values.Look(ref cloneMap,"rrCloneMap",-1);
         Scribe_Values.Look(ref cloneAnchor,"rrCloneAnchor",IntVec3.Invalid);
@@ -67,16 +76,21 @@ public sealed partial class OriginComp
         if(!VisiblePawn(p) || !p.RaceProps.Humanlike || p is SummonedPawn ||
             p.GetComp<OriginComp>() is not OriginComp target || target.HasForm || p.IsMutant ||
             !RimDndMod.Included(p))return false;
-        if(id=="clone")return CorpseEligible(id,p) && Friendly(p) && p.IsFreeNonSlaveColonist && !p.Downed && p.Awake() && !p.InMentalState && !target.cloneBound;
+        if(id=="clone")return CorpseEligible(id,p) && Friendly(p) && p.IsFreeNonSlaveColonist && !p.Downed && p.Awake() && !p.InMentalState && !target.HasClone && CloneVessel.Site(Caster).IsValid;
         return id=="magicJar" && target.IsPerson && p.RaceProps.IsFlesh && OffensiveCandidate(p) && !p.InMentalState && !target.ControlPhased && target.CanInfluence(false);
     }
     void CastSoul(string id,Pawn p,int rank){
         if(!SoulTarget(id,p))return;
         var target=p.GetComp<OriginComp>();
         if(id=="clone"){
-            target.cloneBound=true;
-            target.cloneAnchor=Caster.Position;
-            target.cloneMap=Caster.Map.uniqueID;
+            var shell=(CloneVessel)ThingMaker.MakeThing(ThingDef.Named("RimRealms_CloneVessel"));
+            shell.subject=p;
+            shell.SetFaction(Faction.OfPlayer);
+            GenSpawn.Spawn(shell,CloneVessel.Site(Caster),Caster.Map,Rot4.North);
+            target.vessel=shell;
+            target.cloneBound=target.physicalClone=true;
+            target.cloneAnchor=IntVec3.Invalid;
+            target.cloneMap=-1;
             CombatFeedback.Play(BattleCue.Grace,p.DrawPos,p.Map);
             MoteMaker.ThrowText(p.DrawPos,p.Map,DisplayText.Get("Clone bound"));
             return;
@@ -113,6 +127,10 @@ public sealed partial class OriginComp
     }
     void SoulDied(Map map){
         if(!cloneBound)return;
+        if(physicalClone){
+            if(vessel?.Spawned!=true)return;
+            map=vessel.Map;
+        }
         cloneBound=false;
         // Forms are cleared later in this death callback. Check the actual
         // corpse at resolution rather than treating the borrowed body as final.
@@ -122,10 +140,22 @@ public sealed partial class OriginComp
         var p=Caster;
         var corpse=p.Corpse;
         if(map==null || !p.Dead || p.Discarded || p is SummonedPawn || p.IsMutant || p.Faction!=Faction.OfPlayer ||
-            corpse==null || !corpse.Spawned || corpse.Map!=map || corpse is UnnaturalCorpse || corpse.InnerPawn!=p ||
-            corpse.GetRotStage()!=RotStage.Fresh || corpse.GetComp<ReposeComp>()?.Bound==true ||
-            cloneMap>=0 && cloneMap!=map.uniqueID || !CorpseEligible("clone",p) || !ReturnPlan(p,true,out var restore))return false;
-        if(!RebuildBody(p,restore))return false;
+            corpse is UnnaturalCorpse || corpse!=null && (corpse.InnerPawn!=p || corpse.GetRotStage()!=RotStage.Fresh ||
+            corpse.GetComp<ReposeComp>()?.Bound==true) || !CorpseEligible("clone",p))return false;
+        if(physicalClone){
+            if(vessel?.Spawned!=true || vessel.Map!=map || vessel.subject!=p || cloneBound)return false;
+            var arrival=GenRadial.RadialCellsAround(vessel.Position,12,false).FirstOrDefault(c=>c.InBounds(map) &&
+                !c.Fogged(map) && c.Standable(map) && !c.ContainsStaticFire(map) && c.GetFirstPawn(map)==null &&
+                c.GetEdifice(map)==null && GenSight.LineOfSight(vessel.Position,c,map),IntVec3.Invalid);
+            if(!arrival.IsValid)arrival=vessel.Position;
+            if(!ReturnPlan(p,true,out var plan) || !RebuildBody(p,plan,true))return false;
+            if(p.IsWorldPawn())Find.WorldPawns.RemovePawn(p);
+            vessel.Destroy();
+            vessel=null;
+            physicalClone=false;
+            GenSpawn.Spawn(p,arrival,map);
+        }else if(corpse?.Spawned!=true || corpse.Map!=map || cloneMap>=0 && cloneMap!=map.uniqueID ||
+            !ReturnPlan(p,true,out var restore) || !RebuildBody(p,restore))return false;
         if(p.Spawned && cloneMap==map.uniqueID && cloneAnchor.IsValid && cloneAnchor.InBounds(map)){
             var spot=GenRadial.RadialCellsAround(cloneAnchor,3,true).FirstOrDefault(c=>c.InBounds(map) && !c.Fogged(map) &&
                 c.Standable(map) && !c.ContainsStaticFire(map) && c.GetFirstPawn(map)==null,IntVec3.Invalid);

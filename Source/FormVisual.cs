@@ -38,7 +38,7 @@ public sealed partial class OriginComp
         if(Caster is SummonedPawn {NativeSpiritBody:true})return false;
         disguised=Caster.RaceProps.Humanlike && (HasBoon("disguiseSelf") || HasBoon("seeming"));
         wolf=parent is SummonedPawn {SpiritId:"beast",RaceProps.Humanlike:true};
-        spirit=parent is SummonedPawn pawn && pawn.Aspect!="beast"?pawn.Aspect:null;
+        spirit=parent is SummonedPawn pawn && pawn.Aspect is not ("beast" or "simulacrum")?pawn.Aspect:null;
         return disguised || wolf || spirit!=null;
     }
 
@@ -59,8 +59,8 @@ public sealed partial class OriginComp
             var size=Vector2.one*(spirit switch{
                 "dragon"=>2.6f,"earth"=>1.88f,"construct" or "celestial" or "fiend"=>1.72f,"fey"=>1.35f,_=>1.48f
             });
-            Add(GraphicDatabase.Get<Graphic_Multi>("Things/RimRealms/Spirits/"+(spirit=="simulacrum"?"aberration":spirit),
-                ShaderDatabase.Cutout,size,spirit=="simulacrum"?new Color(.55f,.9f,1f):Color.white),size,0);
+            Add(GraphicDatabase.Get<Graphic_Multi>("Things/RimRealms/Spirits/"+spirit,
+                ShaderDatabase.Cutout,size,Color.white),size,0);
         }
         else if(IsMist){
             var cloud=GraphicDatabase.Get<Graphic_Single>("Things/Gas/GasCloudThickA",ShaderDatabase.Transparent,

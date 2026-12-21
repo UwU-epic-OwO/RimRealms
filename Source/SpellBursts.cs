@@ -8,9 +8,9 @@ using static RimDND.OriginComp;
 namespace RimDND;
 
 // Short-lived, map-local graphics only. Use simulation time so pause freezes the effect.
-public sealed class SpellBursts : MapComponent
+public sealed partial class SpellBursts : MapComponent
 {
-    enum Kind { Heal, Flash, Flame, Arc }
+    enum Kind { Heal, Flash, Flame, Arc, Forge, Creation, Curse, Shock, Bless, GreaterBless }
     readonly record struct Part(Kind Type, Vector3 Point, Vector3 End, int Start, int Life);
     readonly List<Part> parts = new();
     public SpellBursts(Map map) : base(map) {}
@@ -25,7 +25,21 @@ public sealed class SpellBursts : MapComponent
     internal void Pulse(BattleCue cue, Vector3 point)
     {
         if(cue==BattleCue.Heal)Add(Kind.Heal,point,58);
-        else Add(Kind.Flash,point,15);
+        else if(cue==BattleCue.Forge)Add(Kind.Forge,point,80);
+        else if(cue==BattleCue.Creation)Add(Kind.Creation,point,90);
+        else if(cue==BattleCue.Curse)Add(Kind.Curse,point,36);
+        else if(cue==BattleCue.Meteor){
+            Add(Kind.Shock,point,46);
+            for(int i=0;i<29;i++){
+                float radius=1.35f*Mathf.Sqrt(i);
+                Add(Kind.Flame,point+Vector3Utility.FromAngleFlat(i*137.51f)*radius,46,(int)(radius*2),point);
+            }
+        }else Add(Kind.Flash,point,15);
+    }
+
+    internal void Blessing(Vector3 point,int rank){
+        if(map==Find.CurrentMap && !WorldRendererUtility.WorldRendered && !point.ToIntVec3().Fogged(map))
+            Add(rank>=6?Kind.GreaterBless:Kind.Bless,point,48);
     }
 
     internal void Blast(string id, IntVec3 origin, IntVec3 aim, List<IntVec3> cells)
@@ -75,7 +89,7 @@ public sealed class SpellBursts : MapComponent
     public override void MapComponentUpdate()
     {
         bool visible=Find.CurrentMap==map && !WorldRendererUtility.WorldRendered;
-        if(visible)DrawGates();
+        if(visible){DrawGates();DrawPrisms();}
         if(parts.Count==0)return;
         int now=GenTicks.TicksGame;
         for(int i=parts.Count-1;i>=0;i--){
@@ -90,6 +104,32 @@ public sealed class SpellBursts : MapComponent
             float t=(float)age/p.Life, fade=1f-t;
             var pos=p.Point;
             switch(p.Type){
+                case Kind.Forge:case Kind.Creation:
+                    Weave(pos,t,p.Type==Kind.Forge);
+                    break;
+                case Kind.Curse:
+                    Stamp(pos,Ink.Sigil,1.6f*fade,1.6f*fade,-120*t);
+                    for(int n=0;n<3;n++){
+                        var shard=pos+Vector3Utility.FromAngleFlat(n*120+65*t)*fade;
+                        Stamp(shard,Ink.Daze,.38f*fade,.94f*fade,n*120+65*t);
+                    }
+                    break;
+                case Kind.Bless:case Kind.GreaterBless:
+                    float rise=Mathf.Sin(t*Mathf.PI);
+                    Stamp(pos,Ink.Halo,1.9f*rise,.87f*rise);
+                    if(p.Type==Kind.GreaterBless){
+                        pos.z+=1.4f*t;
+                        Stamp(pos,Ink.Halo,2.2f*rise,.94f*rise);
+                        for(int k=0;k<6;k++){
+                            var star=pos+Vector3Utility.FromAngleFlat(k*60+90*t)*.94f;
+                            Stamp(star,Ink.Gold,.27f*rise,.54f*rise);
+                        }
+                    }
+                    break;
+                case Kind.Shock:
+                    Stamp(pos,Art.Ring,16*t,16*t);
+                    Stamp(pos,Ink.Flash,10*fade,10*fade);
+                    break;
                 case Kind.Flame:
                     float lean=Mathf.Sin(pos.x*17f+pos.z*21f+t*5f);
                     float width=(2.42f+.48f*lean)*fade*fade;

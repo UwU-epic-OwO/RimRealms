@@ -54,8 +54,14 @@ public sealed class Apparitions : MapComponent
         foreach(var t in map.listerThings.ThingsOfDef(rune)){
             if(t is not SpellStructure a || !OriginComp.ImageSpell(a.ward) || a.Landscape ||
                 a.Position.Fogged(map) || a.ward=="programmedIllusion" && !a.sprung)continue;
+            if(a.guise=="simulacrum"){
+                var point=a.DrawPos;
+                point.y=AltitudeLayer.MoteOverhead.AltitudeFor();
+                SpellPortrait.Draw(a.author,point,a.author?.Rotation??Rot4.South,SpellPortrait.Echo);
+                continue;
+            }
             var size=Vector2.one*(a.guise=="dragon"?2.3f:1.55f);
-            var image=GraphicDatabase.Get<Graphic_Multi>("Things/RimRealms/Spirits/"+(a.guise=="simulacrum"?"aberration":a.guise),
+            var image=GraphicDatabase.Get<Graphic_Multi>("Things/RimRealms/Spirits/"+a.guise,
                 ShaderDatabase.Transparent,size,new Color(.65f,.86f,1f,.75f));
             var pos=a.DrawPos;
             pos.y=AltitudeLayer.MoteOverhead.AltitudeFor();

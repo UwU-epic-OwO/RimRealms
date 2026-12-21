@@ -71,7 +71,7 @@ public sealed partial class OriginComp
         if(id=="prismWall")BuildPrism();
         var delta=cell-Caster.Position;
         zoneDrift=new IntVec3(Math.Sign(delta.x),0,Math.Sign(delta.z));
-        Cue(BattleCue.Cast);
+        Cue(id=="prismWall"?BattleCue.Prism:BattleCue.Cast);
         TickZoneSpells();
     }
     static bool ZoneFriendly(string id)=>id is "conjureCelestial" or "conjureElemental" or "conjureFey" or "arcaneHand" or "arcaneSword" or "faerieFire" or "conjureWoodland" or "conjureMinor" or "conjureAnimals" or "guardianFaith" or "faithfulHound";
@@ -145,7 +145,7 @@ public sealed partial class OriginComp
         ZonePulse(id);
     }
     void DrawZone(string id){
-        if(id=="prismWall"){PaintPrism();return;}
+        if(id=="prismWall")return;
         var color=ZoneFamily(id) switch{
             D.Fire=>new Color(1,.29f,.05f,.86f),D.Cold=>new Color(.43f,.85f,1,.85f),
             D.Poison or D.Slashing or D.Piercing=>new Color(.4f,.9f,.22f,.82f),

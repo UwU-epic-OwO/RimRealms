@@ -11,6 +11,14 @@ Run `pwsh -File Tests/WeaponBaseline.ps1` to read tool power, projectile damage 
 | Trade a short warmup for a free attack | Charge rifle 16 per bullet | Fire Bolt starts at 16 + casting modifier and gains 8 at levels 5, 11 and 17. |
 | Spend a rank two slot on damage | Assault rifle 3 × 11 | Scorching Ray launches 3 × 18 flame. Each higher slot adds one ray. Evokers add 2 per projectile to both fire spells. |
 
+## Spell presentation
+
+* Give a family a consistent silhouette and sound. Gold rises for blessings, violet contracts for curses, blue rings mark wards and green bubbles track temporary HP. Use a brighter core and longer streaks to distinguish a volley of rays from a single bolt.
+* Add information with higher ranks. A greater blessing gets a second rising ring. A damaged wall loses one colored band for each depleted layer. The Time Stop dial shows six seconds of remaining time. Keep the pawn and target cells readable at normal zoom.
+* Anchor work effects to the bench or product. Tie a falling meteor to the remaining cast time so cancellation removes it. Keep damage in the spell resolver and decals in the map renderer. Only the central blast plays the impact sound.
+* Use the game's live pawn atlas for an illusion of a particular person. A copy can show the caster's current clothes without owning them. Keep the material palette finite, derive motion from game ticks, and keep transient effects out of saves.
+* Run the smoke build with `-quicktest -rimdndclass -rrart` in an isolated profile. The second pass uses `-rimdndclass -rrart -rrmoduleload -rimdndreload` in that same profile. The test stages different wall durability levels, records reference frames, packs a vessel, reloads it, then exercises resurrection.
+
 ## Adding the next action
 
 1. Choose a single-hit, burst or sustained comparison. Include the resource, number of targets, timing and interruption risk. Keep the effect value and live tooltip tied to one calculation.

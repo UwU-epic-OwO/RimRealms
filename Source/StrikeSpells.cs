@@ -141,7 +141,10 @@ public sealed partial class OriginComp
         beam.rotation=(end-start).AngleFlat();
         beam.exactScale=new Vector3(.16f,1f,(end-start).magnitude);
         p.Map.flecks.CreateFleck(beam);
-        CombatFeedback.Play(type==D.Fire?BattleCue.Kindle:BattleCue.Impact,end,p.Map,sound);
+        CombatFeedback.Play(type switch{
+            D.Fire=>BattleCue.Impact,D.Cold=>BattleCue.Frost,D.Lightning or D.Thunder=>BattleCue.Storm,
+            D.Acid or D.Poison=>BattleCue.Venom,D.Radiant=>BattleCue.Grace,
+            D.Necrotic or D.Psychic=>BattleCue.Curse,_=>BattleCue.Strike},end,p.Map,sound);
     }
     static bool CarriedMetal(Pawn p){
         bool Metal(Thing t)=>t?.Stuff?.stuffProps?.categories?.Contains(StuffCategoryDefOf.Metallic)==true;
@@ -273,7 +276,7 @@ public sealed partial class OriginComp
                 D.Fire or D.Lightning=>DamageDefOf.Burn,D.Radiant=>RadiantDamage,D.Necrotic=>NecroticDamage,
                 D.Piercing=>DamageDefOf.Stab,_=>DamageDefOf.Blunt};
             var c=q.GetComp<OriginComp>();
-            StrikeTrace(q==p?Caster.Position:center,q,type,q==p);
+            if(id!="meteorSwarm")StrikeTrace(q==p?Caster.Position:center,q,type,q==p);
             if(id=="magicMissile" && c?.Shielded==true){
                 MoteMaker.ThrowText(q.DrawPos,map,DisplayText.Get("Shield"));
                 continue;
@@ -337,6 +340,7 @@ public sealed partial class OriginComp
                     break;
             }
         }
+        if(id=="meteorSwarm")CombatFeedback.Play(BattleCue.Meteor,center.ToVector3Shifted(),map);
         if(id is "meteorSwarm" or "fireStorm" or "burningHands"){
             float radius=id=="burningHands"?0:rule.radius;
             foreach(var tile in GenRadial.RadialCellsAround(center,radius,true))

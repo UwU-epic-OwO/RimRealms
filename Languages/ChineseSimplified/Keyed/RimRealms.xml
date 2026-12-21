@@ -325,7 +325,7 @@
   <RRText_Anatomical_Insight_abb936e21>解剖洞察</RRText_Anatomical_Insight_abb936e21>
   <RRText_Anatomy_41570b18c>身体结构</RRText_Anatomy_41570b18c>
   <RRText_Ancestry_4447427cf>血统</RRText_Ancestry_4447427cf>
-  <RRText_Anchor_a_willing_colonist_0be8dadd0>将一个自愿的殖民者锚定在你脚下。其下一次死亡1秒后，本地图上一具完好、未束缚的躯体会在锚点附近复活，并恢复自然解剖结构。植入物留在原位，掉落的装备留在原地。若锚点被阻挡，则在尸体处复活。死亡会消耗该羁绊。</RRText_Anchor_a_willing_colonist_0be8dadd0>
+  <RRText_Anchor_a_willing_colonist_0be8dadd0>在你身旁的容器中培育一名自愿殖民者的克隆体。只要容器已安装，即使本体在其他地图或远行队中死亡，也会在一秒后于容器旁重生，消耗该容器。植入物保留，掉落的装备留在原地。可通过重新安装来移动容器。打包时无法召回。</RRText_Anchor_a_willing_colonist_0be8dadd0>
   <RRText_Ancient_Secrets_d355c8368>远古秘密</RRText_Ancient_Secrets_d355c8368>
   <RRText_Animal_Friendship_e804c88ee>化兽为友</RRText_Animal_Friendship_e804c88ee>
   <RRText_Animal_Handling_89c6c3a4b>驯兽</RRText_Animal_Handling_89c6c3a4b>

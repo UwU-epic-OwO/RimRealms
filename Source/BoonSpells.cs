@@ -174,7 +174,13 @@ public sealed partial class OriginComp
                 t.PulseBoon(benefit);
                 t.Invalidate();
             }
-            CombatFeedback.Play(BattleCue.Grace,q.DrawPos,q.Map,q==p);
+            var cue=id switch{
+                "invisibility" or "greaterInvis" or "blur" or "ethereal" or "meldStone"=>BattleCue.Focus,
+                "protectEvil" or "globe" or "sanctuary" or "wardBond"=>BattleCue.Raise,
+                "flight" or "windWalk" or "freedom" or "levitate"=>BattleCue.Dash,
+                _=>BattleCue.Grace};
+            CombatFeedback.Play(cue,q.DrawPos,q.Map,q==p);
+            if(rank>=3)q.Map.GetComponent<SpellBursts>().Blessing(q.DrawPos,rank);
         }
     }
     static void ShareJoy(Pawn p)=>p.needs?.mood?.thoughts?.memories?.TryGainMemory(DefDatabase<ThoughtDef>.GetNamed("RimRealms_SharedJoy"));

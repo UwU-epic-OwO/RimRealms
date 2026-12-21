@@ -303,7 +303,7 @@ public sealed partial class OriginComp
             bolt.HideTrail = i>=3;
             bolt.Launch(Caster, origin+spread*(i%3-1)*(ray?1:0),target,target,ProjectileHitFlags.All,false,null,null);
         }
-        Cue(BattleCue.Cast);
+        Cue(ray?BattleCue.Ray:BattleCue.Cast);
         if (target.HostileTo(Caster)) MarkCombat(target);
         MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get(ray?"Scorching Ray":"Fire Bolt"));
     }

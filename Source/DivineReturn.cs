@@ -134,7 +134,7 @@ public sealed partial class OriginComp
         }
         return true;
     }
-    static bool RebuildBody(Pawn p,List<Hediff> restore){
+    static bool RebuildBody(Pawn p,List<Hediff> restore,bool relocate=false){
         var set=p.health.hediffSet;
         var prior=restore.Count>0?set.hediffs.ToArray():null;
         if(prior!=null){
@@ -144,7 +144,7 @@ public sealed partial class OriginComp
         bool revived=false;
         try{
             revived=ResurrectionUtility.TryResurrect(p,new ResurrectionParams{
-                restoreMissingParts=false,gettingScarsChance=0f
+                restoreMissingParts=false,gettingScarsChance=0f,dontSpawn=relocate
             });
         }finally{
             if(!revived && p.Dead && prior!=null){

@@ -194,7 +194,7 @@ public sealed partial class OriginComp
                 }
                 break;
         }
-        CombatFeedback.Play(BattleCue.Grace,cell.ToVector3Shifted(),map);
+        CombatFeedback.Play(id=="shadowCreation"?BattleCue.Creation:BattleCue.Grace,cell.ToVector3Shifted(),map);
     }
 }
 

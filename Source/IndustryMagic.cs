@@ -59,9 +59,9 @@ public sealed partial class OriginComp
             driver.job.targetA.Thing!=fabricationTable || driver.pawn!=Caster || !Caster.Spawned ||
             fabricationTable.Map!=Caster.Map || !fabricationTable.CurrentlyUsableForBills() ||
             !ProductionBill(fabricationTable,fabricationBill))return;
+        CombatFeedback.Play(BattleCue.Forge,fabricationTable.DrawPos,Caster.Map);
         driver.workLeft=0;
         fabricationTable=null;fabricationBill=null;fabricationUntil=0;
-        CombatFeedback.Play(BattleCue.Grace,Caster.DrawPos,Caster.Map);
         MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("Fabricated"));
     }
     static readonly (string id,int tier,int count)[] Materials={

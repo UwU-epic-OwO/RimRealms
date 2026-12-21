@@ -21,7 +21,7 @@ public sealed partial class OriginComp
     }
 }
 
-internal enum BattleCue { Focus,Kindle,Cast,Impact,Raise,Block,Break,Guard,Parry,Strike,Dash,Grace,Heal,Fury,Haste,Release,Frost,Storm,Venom }
+internal enum BattleCue { Focus,Kindle,Cast,Impact,Raise,Block,Break,Guard,Parry,Strike,Dash,Grace,Heal,Fury,Haste,Release,Frost,Storm,Venom,Forge,Creation,Freeze,Resume,Meteor,Curse,Prism,Ray }
 
 // No gameplay timers or charges live here. Each cue uses Core assets, including on a DLC-free install.
 internal static class CombatFeedback
@@ -29,6 +29,14 @@ internal static class CombatFeedback
     static readonly Color Ice=new(.25f,.84f,1f),Gold=new(1f,.78f,.24f),Ember=new(1f,.29f,.05f),
         Mint=new(.22f,1f,.65f),Violet=new(.71f,.5f,1f);
     internal static (string sound,Color tint,float size,int sparks,float volume,float pitch) Style(BattleCue cue)=>cue switch {
+        BattleCue.Forge=>("Interact_ConstructMetal",Gold,1.35f,9,.8f,.86f),
+        BattleCue.Creation=>("EnergyShield_Reset",Violet,1.25f,9,.56f,.77f),
+        BattleCue.Freeze=>("EnergyShield_Broken",Ice,1.85f,16,.7f,.56f),
+        BattleCue.Resume=>("EnergyShield_Reset",Ice,1.35f,10,.55f,.82f),
+        BattleCue.Meteor=>("Explosion_Bomb",Ember,3.6f,23,.88f,.72f),
+        BattleCue.Curse=>("Power_OffSmall",new Color(.83f,.27f,.93f),1.25f,8,.56f,.74f),
+        BattleCue.Prism=>("EnergyShield_Reset",Violet,1.45f,12,.62f,1.35f),
+        BattleCue.Ray=>("FireSpew_Resolve",Ember,1.73f,12,.68f,.93f),
         BattleCue.Frost=>("EnergyShield_Reset",Ice,1.15f,10,.57f,1.18f),
         BattleCue.Storm=>("EnergyShield_Broken",Violet,1.35f,13,.65f,1.2f),
         BattleCue.Venom=>("FireSpew_Resolve",new Color(.57f,.95f,.23f),1.12f,9,.54f,.75f),
@@ -51,13 +59,14 @@ internal static class CombatFeedback
     };
 
     // Keep streaks short so an intercepted bolt never appears to burn through cover.
-    internal static void Trail(Vector3 from,Vector3 to,Map map)
+    internal static void Trail(Vector3 from,Vector3 to,Map map,bool ray)
     {
         if(map==null || map!=Find.CurrentMap || !Find.CameraDriver.CurrentViewRect.Contains(from.ToIntVec3()) ||
             !from.ToIntVec3().InBounds(map) || from.ToIntVec3().Fogged(map))return;
         var delta=to-from;
         if(delta.sqrMagnitude<.001f)return;
-        Stripe(map,from+delta*.5f,delta.AngleFlat(),.46f,delta.magnitude*2.2f,new Color(1f,.33f,.06f,.85f));
+        if(ray)Stripe(map,from,delta.AngleFlat(),.14f,delta.magnitude*3.1f,Gold);
+        Stripe(map,from+delta*.5f,delta.AngleFlat(),ray?.33f:.48f,delta.magnitude*(ray?3.8f:2.2f),new Color(1f,.33f,.06f,.85f));
     }
     static void Stripe(Map map,Vector3 pos,float angle,float width,float length,Color color)
     {
@@ -81,7 +90,7 @@ internal static class CombatFeedback
                 sound.PlayOneShot(info);
             }
             if(!Find.CameraDriver.CurrentViewRect.ExpandedBy(2).Contains(pos.ToIntVec3()))return;
-            if(cue is BattleCue.Heal or BattleCue.Impact or BattleCue.Cast)
+            if(cue is BattleCue.Heal or BattleCue.Impact or BattleCue.Cast or BattleCue.Ray or BattleCue.Forge or BattleCue.Creation or BattleCue.Meteor or BattleCue.Curse)
                 map.GetComponent<SpellBursts>().Pulse(cue,pos);
             var glow=FleckMaker.GetDataStatic(pos,map,FleckDefOf.LightningGlow,s.size);
             glow.instanceColor=s.tint;

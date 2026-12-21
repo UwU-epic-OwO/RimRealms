@@ -106,12 +106,12 @@ The revival and servant rules live in [DivineReturn](../Source/DivineReturn.cs),
 | Magic Jar | Adapted | The caster lies helpless while directing movement, weapons and equipment through a possessed enemy. A successful save or broken concentration returns control. |
 | Finger of Death | Complete | A lethal necrotic hit can bind an eligible victim for one day. The caster opts in and shares a one-servant limit with Negative Energy Flood. |
 | Resurrection | Complete | Restores missing natural anatomy on viable remains up to sixty days old while protecting implants. |
-| Clone | Adapted | The original pawn returns near the casting anchor with missing natural anatomy rebuilt and implants intact. Requires viable fresh remains on that map. |
+| Clone | Adapted | The original pawn returns beside the installed vessel with missing natural anatomy rebuilt and implants intact. Packed vessels are dormant. Earlier coordinate bonds retain their original same-map rule. |
 | Astral Projection | Deferred | A remote sensor reveals nearby threats and concealment. Traveling projections await other planes. |
 | True Resurrection | Adapted | Removes the age limit and accepts skeletons. A surviving corpse is still required. |
 
 ## Implementation notes
 
-The caster can opt into corpse binding. Clone still requires remains. True Resurrection still needs a way to retrieve a soul without remains. Temporary maps need safe evacuation before they close.
+The caster can opt into corpse binding. Clone still requires an undiscarded pawn and safe anatomy. True Resurrection still needs a way to retrieve a soul without remains. Temporary maps need safe evacuation before they close.
 
 See [StrikeChoices](../Source/StrikeChoices.cs), [StrikeIllness](../Source/StrikeIllness.cs), [OracleLore](../Source/OracleLore.cs) and the [spell decisions](SpellDecisions.md).
