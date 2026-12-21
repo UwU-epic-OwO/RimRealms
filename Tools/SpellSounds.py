@@ -4,6 +4,7 @@ from math import sin, exp, pi, tanh
 from array import array
 import random
 import subprocess
+import sys
 
 RATE = 44100
 TAU = 2*pi
@@ -40,6 +41,8 @@ def glass(at,f,gain,tail):
         note(at,f*ratio,gain*volume,tail/ratio,6*ratio)
 
 def finish(name):
+    if '--clock' in sys.argv and name not in ('Still','Tick','Unwind'):
+        return
     data = array('h',(int(29500*tanh(v)*min(1,(len(mix)-i)/2300)) for i,v in enumerate(mix)))
     subprocess.run(['ffmpeg','-v','error','-y','-f','s16le','-ar',str(RATE),'-ac','1','-i','pipe:0',
                     '-c:a','libvorbis','-q:a','6',str(dest/(name+'.ogg'))], input=data.tobytes(),check=True)
@@ -60,20 +63,6 @@ glass(.32,293.66,.36,.61)
 finish('IceDouble')
 
 begin(2.25)
-air(0,1,.24,80,5500)
-note(0,49,.98,.4,140)
-for f in [220,329.63,440.8,660.3]:
-    glass(.028,f,.23,.83)
-    note(.08,f*.99,.2,.48,110,.12)
-finish('Still')
-
-begin(.35)
-air(0,1.1,.017,900,8600)
-note(0,1330,.33,.024,320)
-note(.008,620,.4,.057,-60)
-finish('Tick')
-
-begin(2.25)
 for i in range(5):
     at = [0,.042,.088,.155,.315][i]
     air(at,2.3/(i+1),.085+i*.044,310,11000)
@@ -82,3 +71,64 @@ for i in range(5):
 for i in range(11):
     air(.11+i*.095,rng.uniform(.9,2.9),.21,32,170,.055)
 finish('Thunder')
+
+# Time Stop. An iron escapement hitting the wooden case in a long stone hall.
+rng.seed(4718)
+def hall():
+    for ms,gain in [(71,.35),(103,-.26),(154,.24),(229,.19),(293,-.16)]:
+        d=int(RATE*ms/1000)
+        tail=0
+        for i in range(d,len(mix)):
+            tail+=.24*(mix[i-d]-tail)
+            mix[i]+=gain*tail
+
+def clock(at):
+    air(at,1.6,.007,900,8200)
+    air(at,2.2,.016,280,2200)
+    air(at+.062,2.2,.009,640,6100)
+    air(at+.065,3.8,.055,40,420)
+    air(at+.076,1.2,.015,450,3200)
+    for f,amp,tail in [(81,1.1,.12),(172,.94,.085),(258,.8,.047),(514,.46,.024),(1240,.34,.013)]:
+        note(at+.064,f,amp,tail,12)
+    for f in (316,644,918,2210):
+        note(at,f,.42,.021)
+    # The low sympathetic vibration hangs across the next beat.
+    for f in (48,72,74,109,115):
+        note(at+.03,f,.18,.72,0,.047)
+    air(at+.04,1.4,.42,36,200,.06)
+
+begin(1.65)
+clock(0)
+hall()
+finish('Tick')
+
+begin(2.75)
+# A tape motor winding backwards. The ratchet accelerates into the first lock.
+length=int(.49*RATE)
+air(0,2.5,.23,220,4600)
+air(0,9,.38,40,390)
+for i in range(14):
+    air(.47*(i/14)**1.7,2.5,.009,400,5300)
+mix[:length]=mix[:length][::-1]
+for i in range(length):
+    t=i/RATE
+    u=i/length
+    mix[i]*=min(1,t*24)
+    phase=TAU*(265*t-200*t*t+1.4*sin(19*t))
+    mix[i]+=(.45*sin(phase)+.26*sin(phase*1.037)+.18*sin(phase*2))*sin(pi*u)
+clock(.48)
+note(.48,39,1.48,.59,136)
+air(.48,7,.33,25,280)
+hall()
+finish('Still')
+
+begin(2.8)
+air(0,4,.05,80,4200)
+air(.03,9,.41,30,420)
+note(0,41,1.4,.58,160)
+for f in (55,82,109,116,163):
+    note(.04,f,.32,.77,24,.12)
+for i in range(8):
+    air(.055+.008*i*i,1.7/(1+i*.4),.033,170,3500)
+hall()
+finish('Unwind')

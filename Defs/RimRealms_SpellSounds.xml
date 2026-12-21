@@ -37,7 +37,21 @@
         <grains>
           <li Class="AudioGrain_Clip"><clipPath>RimRealms/Still</clipPath></li>
         </grains>
-        <volumeRange>21~21</volumeRange>
+        <volumeRange>27~27</volumeRange>
+        <distRange>0~60</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>RimRealms_Unwind</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>RimRealms/Unwind</clipPath></li>
+        </grains>
+        <volumeRange>27~27</volumeRange>
         <distRange>0~60</distRange>
       </li>
     </subSounds>
@@ -51,8 +65,8 @@
         <grains>
           <li Class="AudioGrain_Clip"><clipPath>RimRealms/Tick</clipPath></li>
         </grains>
-        <volumeRange>15~15</volumeRange>
-        <distRange>0~26</distRange>
+        <volumeRange>38~38</volumeRange>
+        <distRange>0~60</distRange>
       </li>
     </subSounds>
   </SoundDef>

@@ -72,7 +72,9 @@ public sealed class StillTime : MapComponent
     }
     public override void MapComponentUpdate(){
         if(owner?.Spawned!=true || Find.CurrentMap!=map || owner.Map!=map)return;
-        if(!owner.Position.Fogged(map) && !owner.IsPsychologicallyInvisible() && !RimWorld.Planet.WorldRendererUtility.WorldRendered)
+        if(RimWorld.Planet.WorldRendererUtility.WorldRendered)return;
+        TimeLens.Draw(map,Mathf.Clamp(until-GenTicks.TicksGame,0,360));
+        if(!owner.Position.Fogged(map) && !owner.IsPsychologicallyInvisible())
             SpellBursts.Clock(owner.DrawPos,Mathf.Clamp01((until-GenTicks.TicksGame)/360f));
     }
 }

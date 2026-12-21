@@ -174,7 +174,16 @@ public sealed partial class GameProbe : GameComponent
                         Check(!ClockHooks.Installed,"No ticking filter installed before first use");
                         clock.Start(p);
                         Check(ClockHooks.Installed && clock.Frozen(other) && !clock.Frozen(p),"Time Stop installs the filter");
+                        var shot=(Projectile)GenSpawn.Spawn(ThingDef.Named("Bullet_ChargeRifle"),p.Position,map);
+                        var aim=GenRadial.RadialCellsAround(p.Position,12,false).First(c=>c.InBounds(map) && !c.InHorDistOf(p.Position,9));
+                        shot.Launch(p,p.DrawPos,aim,aim,ProjectileHitFlags.None,false,null,null);
+                        var pausedAt=shot.ExactPosition;
+                        for(int n=0;n<12;n++)shot.DoTick();
+                        Check(shot.Spawned && shot.ExactPosition==pausedAt,"Time Stop holds live charge rounds");
                         clock.Interrupt(p);
+                        shot.DoTick();
+                        Check(shot.Spawned && shot.ExactPosition!=pausedAt,"Interrupt releases the same round");
+                        if(shot.Spawned)shot.Destroy();
                         clock.Seal(other,GenTicks.TicksGame+600);
                         File.WriteAllText(marker,other.ThingID);
                     }else{
