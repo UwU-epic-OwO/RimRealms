@@ -1,5 +1,16 @@
 # Development backlog
 
+## Core roadmap
+
+These are planned directions for Core, with no release dates yet.
+
+- [ ] Design a custom storyteller that accounts for party progression when choosing threats.
+- [ ] Improve spell visuals and audio so players can distinguish casts, hits, ongoing effects and breaks in a crowded fight.
+- [ ] Design an endgame crisis for high-level parties.
+- [ ] Give adventuring parties distinct faction identities and support factions supplied by other mods.
+
+Core owns shared rules and compatibility. Ancestries and Bestiary are separate optional content projects. New factions and visits to other planes are longer-term ideas.
+
 The [shared creature design](CreatureDesign.md) defines how the following content packs and adapters should fit together before any of them ship.
 
 ## First milestone after spell implementation

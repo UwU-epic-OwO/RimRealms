@@ -1,6 +1,8 @@
 # RimRealms – Dungeons & Drop Pods
 ## Core Workshop presentation brief
 
+The [offline preview](Workshop/index.html) and [asset notes](Workshop/README.md) supersede the early shot proposals below. The approved cover is First Spark. Core footage uses the three cosmetic mods credited in the [trailer notes](Trailer/Credits.md). The Workshop listing remains unpublished.
+
 Research and proposed copy only. No footage, cover or Workshop submission yet. The cast and scene outcomes below are storyboards. Use the names and outcomes that actually appear in the eventual footage.
 
 **The pitch** — The people running your colony are also your adventuring party. Give players three reasons to keep scrolling. They can build a character they care about, see that build change an ordinary RimWorld day, and meet someone just as interesting on the other side of a raid.
@@ -96,11 +98,11 @@ The [project compatibility notes](../README.md#optional-mod-support-in-core) des
 
 ## Before making anything public
 
-- Resolve the [README](../README.md) conflict between the hostile adventurer section and the older sentence saying enemy classes are outside the release. Confirm the build, feature counts and dependency list against [About.xml](../About/About.xml).
+- Keep the [hostile adventurer guide](../README.md#hostile-adventurers), Workshop copy and [mod metadata](../About/About.xml) aligned if the release scope changes.
 - Explain the load order in text. Include backup guidance for existing colonies. Keep save removal and large mod-list support claims within the evidence. Label Combat Extended support experimental and list the tested interactions.
 - Explain that Core contains compatibility rules for selected third-party content. Ancestries and Bestiary supply additional content separately. Avoid promising a release date or linking to unpublished Workshop items.
 - Keep original artwork, captions, clean stills, compressed loops and a scene log together. Log game version, build revision, DLC, active mods, source save, any staged developer setup and visible effects per shot. Keep personal saves and raw logs private.
 - Check readability at small sizes, with motion disabled, with external media unavailable and in the live Workshop draft. Verify the first screen still communicates the promise and dependencies. Keep essential text outside artwork.
 - Ask three readers what they would install, where they would click first and whether the hair or monsters are included. Fix anything they infer incorrectly before publication.
 
-**Next creative decision** — Compare a clean kitchen scene with the same scene using optional cosmetics. The recommendation is one understated enhanced close-up with explicit credits, leaving the rest of the gallery clean. Cover A can be sketched independently once the lead pawn’s silhouette is chosen.
+**Remaining release check** — Verify image loading and formatting in a private Workshop draft after the media has a public host.

@@ -1,0 +1,29 @@
+# RimRealms – Dungeons & Drop Pods
+
+Extract the kit and open [index.html](index.html). The preview, gallery, stills and 720p trailer work offline. The page has no upload function. A source checkout may omit the video. The portable ZIP includes it.
+
+## Workshop materials
+
+- [Preview.png](Preview.png) is the 1024 × 576 cover used in About. Extras contains full-size art, the [banner prompt](Extras/Artwork-brief.md), stills, trailer and [credits](Extras/Trailer-credits.md).
+- Gallery contains 12 numbered stills in suggested order. The Martial tray is a separate testing capture showing manual and automatic controls. Other images come from the First Spark shoot.
+- Media contains four section banners and nine looping GIFs. The recommended page uses character, bear, fireball and gate. Healing, ward, rays, lightning and wish are alternatives for later updates. The Wish loop reveals the trailer’s last joke.
+- [Text-only.txt](Text-only.txt) includes complete BBCode and credits without needing an image host. [Illustrated-template.txt](Illustrated-template.txt) uses eight image links. Host the Media files together with their names unchanged, then enter the public HTTPS folder address in the preview to generate the illustrated BBCode. Never paste the unresolved template into Steam.
+- Check each direct link while signed out and verify the layout on a private Workshop item before publishing. The preview estimates [Valve’s description size limit](https://partner.steamgames.com/doc/api/isteamremotestorage) of 8,000 bytes using UTF-8 and Windows newlines. [Steam’s community formatting guide](https://steamcommunity.com/sharedfiles/filedetails/?id=286731518) covers image links.
+
+## Capture notes
+
+First Spark shows staged RimWorld 1.7.5041 gameplay with Harmony, Vanilla Expanded Framework, RimRealms Core and the three appearance mods named in the credits. No DLC or RimRealms content packs were active. The corresponding effects changes are in revision 94dff8d. The art direction uses the approved First Spark cover. Cover and header illustrations were made with OpenAI image generation. Gameplay loops are edited excerpts, with short holds at the ends and slower playback for Lightning Bolt and Fireball.
+
+| Clip | Scene |
+| --- | --- |
+| character | Three cropped in-game views of Mara’s attributes, class comparison and spellbook |
+| bear | The Druid takes bear form on the approach to the crops |
+| fireball | The blast reaches a group of raiders |
+| gate | Party members cross the fields through the linked portals |
+| healing | A downed colonist rises after a healing spell |
+| ward | A protective bubble forms around the caster |
+| rays | Scorching Ray crosses the clearing |
+| lightning | A bolt passes through a line of enemies |
+| wish | The weapon arrives with its owner |
+
+The Workshop text credits the appearance mods, Ludeon Studios and the SRD. Preserve those credits and the [project notices](https://github.com/UwU-epic-OwO/RimRealms/blob/main/NOTICE.md) when adapting the copy or sharing the footage.

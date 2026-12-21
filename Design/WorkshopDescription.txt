@@ -1,39 +1,62 @@
 [h1]Your cook just took a level in Wizard.[/h1]
 Yesterday, Mara cooked rice for six. Today she learned Fire Bolt. Tomorrow, someone should probably move the chemfuel.
 
-RimRealms brings D&D-inspired character building and magic to RimWorld. Build an adventuring party out of the colonists you already know.
+[b]RimRealms – Dungeons & Drop Pods[/b] brings D&D-inspired character building and magic to RimWorld. Your colonists keep their backstories, skills and passions. What they become next is up to you.
 
-[b]RimWorld 1.7 | Harmony and Vanilla Expanded Framework required | DLC optional[/b]
+[b]12 classes • 48 subclasses • 20 levels • 362 spellbook entries[/b]
+RimWorld 1.7 • Requires Harmony and Vanilla Expanded Framework • No DLC required
 
-[h2]Build your party[/h2]
-Select a colonist and open [b]Attributes[/b]. Choose a first class for free, then earn experience through work and combat. Look ahead through 20 levels, mix classes, choose feats and spend ability points. Your pawns keep their skills, passions and backstories.
+[h2]Build Your Party[/h2]
+Select a colonist, open [b]Attributes[/b] and choose a first class for free. Work and combat earn experience. Train a Fighter to hold the line, then take a few levels in Wizard and see what a frontline caster can do.
 
-[b]12 classes • 48 subclasses • 8 schools of magic[/b]
+Roll your six ability scores or spend points to build the character you want. Strength affects how hard you hit and how much you haul. Wisdom can help you keep it together when the freezer breaks down again.
 
-[h2]Hold the line[/h2]
-Use Action Surge to land a second strike during melee recovery. Turn your Druid into a bear to hold the hospital door. Prepare spells before drafting, then use the Martial, Spells and Reactions commands. Right-click an ability to see its automation options.
+Preview all 20 levels, compare class paths and choose feats, proficiencies and spells as you grow.
 
-Aim carefully. A fire spell can catch your friends in the blast and burn down the kitchen.
+[h2]Hold the Line[/h2]
+The west door is down. Your Druid is a bear. That should buy you a few seconds.
 
-[h2]After the shooting stops[/h2]
-Heal the wounded without disturbing their bionics. Keep a summon around to help with chores by committing a spell slot. Load a Teleportation Circle with colonists and supplies for a trip to another settlement.
+Use Action Surge to strike again while your Fighter would normally be recovering. Have your Wizard prepare spells before drafting, then line up a Lightning Bolt through the breach.
 
-And if you ever wish for a legendary weapon, remember that somebody owns it.
+Open [b]Martial[/b], [b]Spells[/b] or [b]Reactions[/b] on the command bar. Right-click a supported ability to set when your pawn should use it automatically. You can pause automatic casting without losing those settings.
 
-[url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Design/SpellCoverage.md]Browse the spellbook[/url]
+[i]An Evoker can spare allies from the blast. The fire spreading through the rice field is another matter.[/i]
 
 [h2]The raiders brought a Cleric[/h2]
-By default, about one in five eligible raiders gets a class. Small raids are exempt. Change the frequency or switch it off under [b]World rules → World & creatures[/b].
+Enemy adventurers scale with your party. By default, about one in five eligible raiders gets a class. Small raids are exempt. Change the frequency or turn it off under [b]World rules → World & creatures[/b].
 
-Recruit a specialist and keep their level. You can rebuild their character once before taking another level.
+Recruit a specialist and keep their level. You can rebuild their character once before they level up again.
 
-[h2]Getting started[/h2]
-Load Harmony, RimWorld Core, Vanilla Expanded Framework, then RimRealms. Back up existing colonies before adding the mod. Ancestries and Bestiary are separate optional projects. Combat Extended support is experimental.
+[h2]Life Between Raids[/h2]
+Close wounds without disturbing bionics. Bind an earth elemental to help mine and haul in exchange for a spell slot. Open an Arcane Gate across the colony, or load a Teleportation Circle with people and supplies for a trip to another settlement.
 
-[url=https://github.com/UwU-epic-OwO/RimRealms]Guide, compatibility and source[/url] • [url=https://github.com/UwU-epic-OwO/RimRealms/issues]Report a problem[/url]
+Spell slots recover individually when the caster is awake, rested and conscious. Ordinary slots take 24 colony hours, Warlock pact slots just six. A slot committed to a long-term summon starts that clock when the summon is dismissed or destroyed.
+
+And if you ever [b]Wish[/b] for a legendary weapon, remember that somebody owns it.
+
+[url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Design/SpellCoverage.md]Browse all eight schools of magic[/url]
+
+[h2]On the Horizon[/h2]
+[b]Planned for Core[/b]
+[list]
+[*]A custom storyteller that takes your party’s growth into account when choosing the next threat.
+[*]Clearer spell effects and richer sounds, so you can tell what landed in a crowded fight.
+[*]An endgame crisis to give a level 20 party a reason to worry.
+[*]Faction-specific adventurers, including support for factions added by other mods.
+[/list]
+
+[b]Optional add-ons in development[/b]
+[b]Ancestries[/b] adds playable lineages and mixed heritage. [b]Bestiary[/b] adds wandering monsters, dragons, caravan encounters and dungeons. We’re also exploring new factions and other planes to visit. These are plans, with no release dates yet.
+
+[h2]Installing Core[/h2]
+Load [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url], RimWorld Core, [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013]Vanilla Expanded Framework[/url], then RimRealms. Back up existing saves first.
+
+Core includes compatibility for selected third-party mods. Ride a conjured steed with Giddy-Up or use lineage abilities with supported xenotypes from Joe’s mod. Neither RimRealms add-on is required. [b]Combat Extended support is experimental.[/b]
+
+[url=https://github.com/UwU-epic-OwO/RimRealms]Guide and compatibility notes[/url] • [url=https://github.com/UwU-epic-OwO/RimRealms/issues]Report a problem[/url]
 
 [h2]Credits[/h2]
-Optional visuals in the trailer include [url=https://steamcommunity.com/sharedfiles/filedetails/?id=1635901197]Facial Animation[/url] by Nals, [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3783859385]Pumpkin Hairstyles[/url] by Pumpkinlass and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2475965842]Show Me Your Hands[/url] by Mlie. The gameplay was staged in a test colony.
+Optional visuals in the trailer and gameplay clips include [url=https://steamcommunity.com/sharedfiles/filedetails/?id=1635901197]Facial Animation[/url] by Nals, [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3783859385]Pumpkin Hairstyles[/url] by Pumpkinlass and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2475965842]Show Me Your Hands[/url] by Mlie. The gameplay was staged in a test colony.
 
 This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
 

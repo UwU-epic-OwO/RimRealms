@@ -593,7 +593,7 @@ Select a free humanlike colonist on a map and use **Choose class**. The first le
 - Battle Medic tends one fresh injury using one carried dose allowed by the patient's care policy. Durable improves natural healing. Neither uses Hit Dice. No furniture or special rest job is required.
 - See [all feat effects](CLASS_GUIDE.md#feats-and-epic-boons) and the [revisit list](Design/FeatReview.md) for adaptations awaiting further work.
 - Every 250 ticks, qualifying work grants 20 XP up to 2,000 per day. Recent hostile combat grants 50 XP instead, without a daily limit. Defeat XP is also uncapped. Hover the level crest for daily totals and the latest split. The [advancement table](CLASS_GUIDE.md#experience) reaches level 20 at 355,000 XP. In developer mode use **DEV +level XP** for accelerated testing.
-- Active powers appear as pawn commands. Wild Shape replaces the visible body, portrait, physical scores and attacks. [Transformation rules and available bodies](Design/Transformations.md). Most passive features translate directly into vanilla stat modifiers. Enemy classes are outside this release.
+- Active powers appear as pawn commands. Wild Shape replaces the visible body, portrait, physical scores and attacks. [Transformation rules and available bodies](Design/Transformations.md). Most passive features translate directly into vanilla stat modifiers. [Hostile adventurers](#hostile-adventurers) can use class powers in eligible raids.
 
 [First class](Screenshots/ChooseClass.png) · [Subclass](Screenshots/Subclass.png) · [Maneuver](Screenshots/Maneuver.png) · [Spend points](Screenshots/SpendPoints.png) · [Overview](Screenshots/ClassOverview.png) · [Level 20](Screenshots/Level20.png) · [Compare classes](Screenshots/ClassPaths.png)
 
