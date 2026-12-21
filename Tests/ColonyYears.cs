@@ -32,6 +32,8 @@ public sealed partial class GameProbe
         if(frames==12){
             tm.Pause();
             DebugSettings.enablePlayerDamage=false;
+            // Leave environmental damage enabled. Otherwise fires cannot
+            // consume fuel and unrelated wildlife fights never resolve.
             DebugSettings.enableRandomMentalStates=false;
             DebugSettings.enableStoryteller=false;
             if(reload){
@@ -77,7 +79,7 @@ public sealed partial class GameProbe
             new Harmony("rimrealms.tests.yearsave").Patch(AccessTools.Method(typeof(GameDataSaveLoader),"SaveGame",new[]{typeof(string)}),
                 postfix:new HarmonyMethod(typeof(GameProbe),nameof(OnYearSave)));
             log($"Endurance start {yearLast} goal {yearEnd} autosave days {Prefs.AutosaveIntervalDays}");
-            GameDataSaveLoader.SaveGame("YearInitial");
+            GameDataSaveLoader.SaveGame(reload?"YearResume":"YearInitial");
             return;
         }
         if(LongEventHandler.AnyEventNowOrWaiting)return;
@@ -89,8 +91,18 @@ public sealed partial class GameProbe
             return;
         }
         foreach(var map in Find.Maps)
-            foreach(var p in map.mapPawns.FreeColonistsSpawned)
+            foreach(var p in map.mapPawns.FreeColonistsSpawned){
                 if(p.needs?.food is {} food && food.CurLevelPercentage<.4f)food.CurLevelPercentage=.9f;
+                // A quick-test colony has no hospital, shelter or heat. Keep the
+                // load cohort alive while preserving real class and summon timers.
+                var list=p.health.hediffSet.hediffs;
+                for(int j=list.Count-1;j>=0;j--){
+                    var condition=list[j];
+                    if(condition.Severity>.2f && (condition.def.defName is "Hypothermia" or "Heatstroke" or "ToxicBuildup" or "BloodLoss" ||
+                        condition.TryGetComp<HediffComp_Immunizable>()!=null))
+                        condition.Severity=.05f;
+                }
+            }
         for(int i=0;i<300 && tm.TicksGame<yearEnd;i++){
             tm.DoSingleTick();
             if(LongEventHandler.AnyEventNowOrWaiting)break;

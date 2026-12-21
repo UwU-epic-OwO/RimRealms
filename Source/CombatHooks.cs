@@ -16,6 +16,7 @@ static class CombatHooks
     static CombatHooks(){
         var h=new Harmony("rimdnd.attributes.combat");
         HarmonyMethod Hook(string name)=>new HarmonyMethod(typeof(CombatHooks),name);
+        h.Patch(AccessTools.Method(typeof(JobDriver_Wait),"CheckForAutoAttack"),prefix:Hook(nameof(AllowIdleAttack)));
         h.Patch(AccessTools.Method(typeof(ArmorUtility),nameof(ArmorUtility.GetPostArmorDamage)),
             transpiler:new HarmonyMethod(typeof(MageArmor),nameof(MageArmor.ApparelPass)));
         h.Patch(AccessTools.Method(typeof(DamageWorker_AddInjury),"FinalizeAndAddInjury",
@@ -24,6 +25,10 @@ static class CombatHooks
         h.Patch(AccessTools.Method(typeof(Pawn_PathFollower),"TryEnterNextPathCell"),
             prefix:Hook(nameof(From)),postfix:Hook(nameof(Arrived)),transpiler:Hook(nameof(Steps)));
     }
+
+    // Waiting normally attacks adjacent enemies, including a possessed pawn's
+    // own controller. Explicit Hunt and Attack orders use dedicated combat jobs.
+    static bool AllowIdleAttack(Pawn ___pawn)=>___pawn.MentalState is not CombatMind;
 
     // Vanilla has applied armor and storyteller protection here. Skip the damage
     // bookkeeping as well as the injury when the final wound was prevented.

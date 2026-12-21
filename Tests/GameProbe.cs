@@ -116,6 +116,8 @@ public sealed partial class GameProbe : GameComponent
         try
         {
             frames++;
+            if(GenCommandLine.CommandLineArgPassed("rrsoulauto")){SoulAutosave(reload,Check,Report);return;}
+            if(GenCommandLine.CommandLineArgPassed("rrrecruitauto")){RecruitAutosave(reload,Check,Report);return;}
             if(GenCommandLine.CommandLineArgPassed("rrrecruitpersist")){
                 RecruitPersistence(reload,Check,Report);
                 return;

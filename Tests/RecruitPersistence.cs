@@ -21,7 +21,7 @@ public sealed partial class GameProbe
 
 public sealed partial class OriginComp
 {
-    internal static void CheckRecruitSave(bool reload,bool rebuilt,Action<bool,string> check){
+    internal static void CheckRecruitSave(bool reload,bool rebuilt,Action<bool,string> check,bool scheduled=false){
         var map=Find.CurrentMap;
         var file=Path.Combine(GenFilePaths.SaveDataFolderPath,rebuilt?"recruitBuilt.txt":"recruitCheck.txt");
         string Scores(OriginComp c)=>string.Join(",",c.Read().Scores);
@@ -54,7 +54,7 @@ public sealed partial class OriginComp
             var first=Capture(C.Fighter,8,"Battle Master");
             var second=Capture(C.Barbarian,4,"Berserker");
             File.WriteAllLines(file,Record(first).Concat(Record(second)));
-            GameDataSaveLoader.SaveGame("RecruitCheck");
+            if(!scheduled)GameDataSaveLoader.SaveGame("RecruitCheck");
             return;
         }
         var records=File.ReadAllLines(file);
@@ -82,7 +82,7 @@ public sealed partial class OriginComp
                 !barbarian.HasRecruitRebuild,"Taking the next level expires an unused rebuild");
             File.WriteAllLines(Path.Combine(GenFilePaths.SaveDataFolderPath,"recruitBuilt.txt"),
                 Record(fighter).Concat(Record(barbarian)));
-            GameDataSaveLoader.SaveGame("RecruitBuilt");
+            if(!scheduled)GameDataSaveLoader.SaveGame("RecruitBuilt");
             return;
         }
         check(!fighter.HasRecruitRebuild && !fighter.CommitRecruit(replacement) && fighter.Build.Rank(C.Wizard)==8 &&

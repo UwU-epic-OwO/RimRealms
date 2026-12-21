@@ -122,7 +122,35 @@ Build with `-Smoke` and use a separate RimWorld installation with a dedicated sa
 
 The game schedules its own saves. A test-only observer writes an adjacent `.rws.witness` and appends to `checkpoints.tsv` after saving. Columns are tick, filename, file bytes, post-collection managed bytes, maps, free colonists and spawned pawns. Run `./Tests/EnduranceReport.ps1 -Profile <save-folder>` to check cadence and population. Copy a completed slot and its witness to a separate profile as `Saves/autostart.rws` and `Saves/autostart.rws.witness`. Verify with `-rimdndclass -rryears -rimdndreload`. The witness checks player pawn identities, maps, positions, ranks, scores, XP and selected spell state. The scheduled test writes YearEnd and quits on reaching its target. A file named `stop-after-batch` in the test profile requests an early checkpoint and exit. To resume, remove that marker, preserve `start.txt`, copy the checkpoint and witness to the autostart names and add `-rrresume` to the verification command.
 
-The first 15 daily autosaves arrived 60,000 ticks apart and rotated through all five slots. The day 14 copy of Autosave-4 loaded at tick 840,094 in a separate process with zero logged errors. Both maps and all 32 tracked player records matched, including the two sustained fey. This is an interim result.
+#### Test conditions
+
+The first run completed 120 days but lost one colonist to flu and 26 to hypothermia. Unattended test settlements have no dedicated heat or medicine. Treat these outcomes separately from missing records on load. All 120 saves arrived on schedule, but 92 of them had fewer than 30 colonists. Three colonists survived. The final save and Autosave-5 were byte-identical, and both reloaded independently at tick 7,200,094 with all surviving player records intact.
+
+For the fixed-population run, the first 14 checkpoints came from the same timeline. The day 14 copy of Autosave-4 loaded at tick 840,094 in a new process. The test resumed with 15 classed colonists per settlement and one sustained fey per settlement. In the smoke build, the harness reduces severe heatstroke, hypothermia, blood loss, toxic buildup and immunizable conditions on free colonists. The vanilla hunger and disease rules in the distributed mod are unchanged. An earlier attempt that disabled all damage was discarded at day 24. It left 5,475 fires on the map and a 6.7 MB battle log.
+
+The report checks intervals, map count, file sizes and matching final sidecars separately from population. `Completed` identifies a full 120-save sequence with matching end files, and `FullCohort` requires 30 colonists at every daily checkpoint. Actual load verification is a separate step.
+
+#### Two-year results
+
+Both timelines reached tick 7,200,094. Each had 120 daily autosaves across five slots, with 60,000 ticks between saves. The second timeline shares the initial 14 days with the first. Its new process ran for 106 more days. The protected run kept all 30 original colonists across two maps. The final rank arrays and six scores matched the day 14 records for each colonist. Both fey were gone before the final saves and neither Wizard retained a reserved slot or a dangling summon reference. The timing and cause of those departures were not recorded.
+
+| Timeline | Final colonists | Last autosave | Save size | Managed memory after collection |
+| --- | ---: | --- | ---: | ---: |
+| Original | 3 | Autosave-5 | 6.94 MiB | 420.77 MiB |
+| Protected | 30 | Autosave-1 | 8.14 MiB | 412.32 MiB |
+
+Each final autosave was byte-identical to its corresponding YearEnd file. All four files loaded in separate processes with zero logged errors, matching the checkpoint tick and player pawn records. These are reload results. Other test processes shared the engine log during the simulation, so there is no uninterrupted two-year warning count.
+
+The protected run's median post-collection heap increased from 391.38 MiB over days 16–30 to 410.56 MiB over days 106–120. Corresponding median save sizes were 7.75 and 8.13 MiB. This is a whole-game trend. Attribution needs a matched long-running comparison without Core. Native allocation warnings at process shutdown remain a separate measurement.
+
+### Possession and recruitment during scheduled saves
+
+Use separate disposable quick-test profiles with a one-day autosave interval and five slots. Keep the text files beside the profile between launches. For each reload, copy the indicated save to the profile's autostart slot while that profile is closed.
+
+* `-rimdndclass -rrsoulauto` lets the vanilla scheduler run a full day and sets up Magic Jar and a pending Clone 12 ticks before the deadline. Reload the slot named in `soul-slot.txt` with `-rimdndreload` added. All 13 checks passed on the corrected build. The caster retained the original host, Hold order, trance, concentration and save deadline. Releasing the spell returned control to the hostile faction. The original pawn returned through Clone with a bionic arm, original coat and restored natural arm. A subsequent death left it dead.
+* `-rimdndclass -rrrecruitauto` uses two vanilla autosaves. The probe advances the autosaver counter to 24 ticks before each deadline to isolate recruitment from unrelated XP. Reload RecruitAutoA with `-rimdndreload` added and RecruitAutoB with both `-rimdndreload` and `-rrrebuilt`. Both files are copies of scheduler output. All 24 checks passed, including the exact ticks, unused rebuilds, preserved XP, invalid draft rejection, new class, removed maneuvers and consumed or expired rebuilds.
+
+The initial possession test exposed an idle attack before the save. The adjacent host attacked the caster during Hold and broke concentration. Core now blocks the vanilla wait job’s automatic attack during RimRealms charm and fear states. Explicit attack and hunt jobs remain separate. The probe checks the link and attack target every tick until the save.
 
 ### CE follow-up attacks
 
@@ -136,4 +164,4 @@ The engine's persistent allocation bucket contained 660 entries totaling 114,066
 
 ## Outstanding release checks
 
-Repeat under sustained combat with many classed attackers and spell effects, large animal populations and multiple maps. Inspect the final two-year checkpoint and verify its reload. Repeat the controlled possession and recruitment checks through scheduled autosaves. Keep official modules optional during every compatibility run.
+Compare long-term post-collection heap growth with a matched Core-disabled workload. Repeat under sustained combat with many classed attackers, large animal populations and multiple maps. Keep official modules optional during every compatibility run.
