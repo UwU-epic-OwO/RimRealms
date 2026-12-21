@@ -4045,7 +4045,7 @@
   <RRText_You_touch_an_ally_3ca3cb77f>You touch an ally and guide their hands. Their global work speed increases by 25% for the duration.</RRText_You_touch_an_ally_3ca3cb77f>
   <RRText_You_turn_yourself_or_b9f361c57>You turn yourself or an ally you touch into drifting mist. The mist has 20 vitality, resists physical damage and avoids traps. It cannot attack or cast spells. Walls still block its path.</RRText_You_turn_yourself_or_b9f361c57>
   <RRText_You_unleash_a_silent_4cddf6520>You unleash a silent cry at up to ten foes within 8 cells of the target. Each takes 72 psychic damage and is stunned for 6 seconds.</RRText_You_unleash_a_silent_4cddf6520>
-  <RRText_You_utter_a_word_dd796c92a>You utter a word of death. If your foe has 100 vitality or less in its current form, it dies outright, even if transformed. Otherwise it takes 45 necrotic damage. Death Ward can foil the killing word.</RRText_You_utter_a_word_dd796c92a>
+  <RRText_You_utter_a_word_dd796c92a>You utter a word of death. If your foe has 100 vitality or less in its current form, a spectral scythe holds it still for 0.9 seconds, then kills it even if transformed. Otherwise it takes 45 necrotic damage. Death Ward can foil the killing word.</RRText_You_utter_a_word_dd796c92a>
   <RRText_You_vanish_in_a_7e20825f0>You vanish in a flurry of steel. You strike up to five visible enemies within 12 cells of you for 32 force damage each, then reappear in an empty space beside one of them.</RRText_You_vanish_in_a_7e20825f0>
   <RRText_You_ward_a_body_794279d41>You ward a body against decay and reanimation, ending any existing binding. Time spent under the ward does not count toward a resurrection deadline. An expired deadline cannot be renewed.</RRText_You_ward_a_body_794279d41>
   <RRText_You_weave_a_mass_28c8c49f0>You weave a mass of sticky strands. Creatures caught in the webs move at one tenth of their usual speed, including you and your allies.</RRText_You_weave_a_mass_28c8c49f0>
@@ -4331,4 +4331,6 @@
   <RRText_Spells_8b0bad414>‹  Spells</RRText_Spells_8b0bad414>
   <RRText_50_speed_3s_7c78f24c6>−50% speed · 3s</RRText_50_speed_3s_7c78f24c6>
   <RRText_50_speed_6s_a10ae6321>−50% speed · 6s</RRText_50_speed_6s_a10ae6321>
+  <RR_ShapeBreath>Strike visible foes within {0} cells. Storm breath follows a line. Other elements spread in a cone. All forms share a 6-second recharge.</RR_ShapeBreath>
+  <RR_Execution>Execution in 0.9 s</RR_Execution>
 </LanguageData>

@@ -61,6 +61,7 @@ public sealed partial class OriginComp
             SpellBursts.Fall(aim.Position.ToVector3Shifted(),spells.release-PowerTick);
         DrawBlastWarmup();
         DrawDouble();
+        if(boons!=null && HasBoon("foresight") && VisibleStatus && !Veiled)DrawEyes();
         if(motionTrail!=null || Hasted || Surging || StillTime.MovingInTime(Caster))
             DrawMotionTrail();
         if(parent is SummonedPawn { SpiritId:string id })DrawSpiritAura(id);

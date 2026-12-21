@@ -50,7 +50,10 @@ public sealed partial class OriginComp
             check(BeginSpell("pwk",9,foe) && ReleaseSpell() && !foe.Dead && subject.HasForm && subject.deathEnd==0,"Death Ward negates instant death once");
             spells=new SpellState();
             divineReady=null;
-            check(BeginSpell("pwk",9,foe) && ReleaseSpell() && foe.Dead && !subject.HasForm && formFocus==null &&
+            var court=foe.Map.GetComponent<StillTime>();
+            check(BeginSpell("pwk",9,foe) && ReleaseSpell() && !foe.Dead && court.Frozen(foe),"The killing word holds the transformed target");
+            court.FinishSentences(PowerTick+StillTime.ExecutionTicks);
+            check(foe.Dead && !subject.HasForm && formFocus==null &&
                 foe.Corpse?.InnerPawn==foe,"Power Word Kill kills the original pawn through Polymorph");
         }finally{
             CancelCast();

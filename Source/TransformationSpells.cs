@@ -79,7 +79,7 @@ public sealed partial class OriginComp
             if(t.Thing is not Pawn p || !ManualTarget(id,p))return;
             var c=p.GetComp<OriginComp>();
             int vitality=c.KillWordHealth;
-            string outcome=id=="pws"?(vitality<=150?"Stun up to 24s":"Stun up to 6s"):vitality<=100 && c.deathEnd>PowerTick?"Death Ward":vitality<=100?"Instant death":"45 necrotic damage";
+            string outcome=id=="pws"?(vitality<=150?"Stun up to 24s":"Stun up to 6s"):vitality<=100 && c.deathEnd>PowerTick?"Death Ward":vitality<=100?"RR_Execution".Translate().ToString():"45 necrotic damage";
             GenUI.DrawMouseAttachment(null,$"{vitality} vitality  ·  {outcome}");
         });
     }
@@ -88,17 +88,16 @@ public sealed partial class OriginComp
         var subject=target.GetComp<OriginComp>();
         if(id=="pwk"){
             subject.Contact(Caster);
-            CombatFeedback.Play(BattleCue.Cast,target.DrawPos,target.Map,true);
             if(subject.KillWordHealth<=100 && subject.deathEnd>PowerTick){
                 subject.deathEnd=0;
                 subject.Cue(BattleCue.Block);
                 MoteMaker.ThrowText(target.DrawPos,target.Map,DisplayText.Get("Death Ward"));
             }else if(subject.KillWordHealth<=100){
-                // Use the current form for the threshold, then kill the original pawn directly.
-                // A damage event would break the form and leave the subject alive.
-                subject.ClearForms();
-                target.Kill(new DamageInfo(NecroticDamage,100,0,-1,Caster));
-            }else SpellHit(target,id,new DamageInfo(NecroticDamage,45,0,-1,Caster));
+                target.Map.GetComponent<StillTime>().Condemn(target,Caster);
+            }else{
+                subject.Cue(BattleCue.Curse);
+                SpellHit(target,id,new DamageInfo(NecroticDamage,45,0,-1,Caster));
+            }
             return true;
         }
         EndConcentration();

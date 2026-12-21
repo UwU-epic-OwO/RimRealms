@@ -9,7 +9,7 @@ namespace RimDND;
 
 // Suspend spawned things at their tick boundary. World time, quests, map services
 // and absolute deadlines still progress. Never edit the game's tick counter.
-public sealed class StillTime : MapComponent
+public sealed partial class StillTime : MapComponent
 {
     // Keep the common tick path free of per-thing map lookups outside a spell.
     internal const int Duration=12*60;
@@ -20,6 +20,7 @@ public sealed class StillTime : MapComponent
     public StillTime(Map map):base(map){}
     public override void ExposeData(){
         base.ExposeData();
+        ExposeSentences();
         Scribe_References.Look(ref owner,"rrClockOwner");
         Scribe_Values.Look(ref until,"rrClockEnd");
         Scribe_Collections.Look(ref sealedPawns,"rrSealedPawns",LookMode.Reference,LookMode.Value,ref keys,ref values);
@@ -59,10 +60,12 @@ public sealed class StillTime : MapComponent
         if(owner.Spawned && owner.Map==map)CombatFeedback.Play(BattleCue.Resume,owner.DrawPos,map,true);
         owner=null;
     }
-    internal bool Frozen(Thing t)=>owner!=null && t!=owner && GenTicks.TicksGame<until ||
+    internal bool Frozen(Thing t)=>sentences!=null && t is Pawn victim && Condemned(victim) ||
+        owner!=null && t!=owner && GenTicks.TicksGame<until ||
         t is Pawn p && sealedPawns.Count>0 && sealedPawns.TryGetValue(p,out int end) && end>GenTicks.TicksGame;
     public override void MapComponentTick(){
         int now=GenTicks.TicksGame;
+        if(sentences!=null)FinishSentences(now);
         if(owner!=null){
             if(!owner.Spawned || owner.Map!=map || owner.Downed || owner.Dead || now>=until)Interrupt(owner);
             else if(until-now<Duration && until-now>360 && (until-now)%120==0)
@@ -77,6 +80,7 @@ public sealed class StillTime : MapComponent
                 if(!p.Spawned || p.Map!=map || sealedPawns[p]<=now)sealedPawns.Remove(p);
     }
     public override void MapComponentUpdate(){
+        if(sentences!=null && Find.CurrentMap==map && !RimWorld.Planet.WorldRendererUtility.WorldRendered)DrawSentences();
         if(owner?.Spawned!=true || Find.CurrentMap!=map || owner.Map!=map)return;
         if(RimWorld.Planet.WorldRendererUtility.WorldRendered)return;
         TimeLens.Draw(map,Mathf.Clamp(until-GenTicks.TicksGame,0,Duration));

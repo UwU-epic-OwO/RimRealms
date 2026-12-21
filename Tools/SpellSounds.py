@@ -41,6 +41,8 @@ def glass(at,f,gain,tail):
         note(at,f*ratio,gain*volume,tail/ratio,6*ratio)
 
 def finish(name):
+    if '--ultimate' in sys.argv and name not in ('Reap','Vision','Exhale','Forge'):
+        return
     if '--clock' in sys.argv and name not in ('Still','Tick','Unwind','Pendulum'):
         return
     data = array('h',(int(29500*tanh(v)*min(1,(len(mix)-i)/2300)) for i,v in enumerate(mix)))
@@ -141,3 +143,46 @@ for i in range(8):
     air(.055+.008*i*i,1.7/(1+i*.4),.033,170,3500)
 hall()
 finish('Unwind')
+
+# The blade hits at the end of the 54-tick sentence.
+rng.seed(719)
+begin(2.8)
+for hz in (49,52,98,146,317,630):
+    note(0,hz,.23,.65,12,.06)
+air(0,3,.5,35,340,.09)
+for i in range(7):
+    air(.6+i*.042,.18+i*.39,.07,250,8400,.038)
+note(.89,46,1.25,.45,180)
+air(.9,6,.24,37,580)
+for hz in (149,415,967,2262):
+    note(.9,hz,.31,.34,-30)
+hall()
+finish('Reap')
+
+begin(4.2)
+for hz in (110,165,220,330,415):
+    note(0,hz,.19,1.9,8,.36)
+for i,hz in enumerate((880,1244,1318,1760,1244,880,660)):
+    note(.14+i*.14,hz,.15,.74,-47,.033)
+air(0,1,.8,350,3900,.44)
+hall()
+finish('Vision')
+
+begin(2.3)
+air(0,7,.43,45,410,.08)
+air(.06,2.8,.31,170,3600,.105)
+for i in range(9):
+    note(i*.044,46+i*6,.37,.31,112,.023)
+    air(.06*i,1.5,.06,150,7000)
+hall()
+finish('Exhale')
+
+begin(2.1)
+for i,at in enumerate((0,.24,.46,.67)):
+    air(at,2.7,.032,380,7500)
+    air(at,3,.071,65,820)
+    note(at,97,1,.092,95)
+    for f in (414,998,1506,2163):
+        note(at,f*(1+.04*i),.21,.14 if i<3 else .47,8)
+hall()
+finish('Forge')

@@ -51,6 +51,9 @@ internal static class Forms
         ["Human"]=(0,36),["Mist"]=(0,20)
     };
     static Forms(){
+        if(ModsConfig.IsActive("rimrealms.bestiary"))
+            foreach(var id in new[]{SkywyrmComp.Race,SkywyrmComp.Frost,SkywyrmComp.Storm,SkywyrmComp.Venom})
+                if(Race(id)?.race?.AnyPawnKind!=null)Bodies[id]=(0,165);
         foreach(var def in DefDatabase<ThingDef>.AllDefsListForReading){
             if(def.GetModExtension<FormProfile>() is not FormProfile spec || Bodies.ContainsKey(def.defName))continue;
             if(def.race?.Animal!=true || def.race.AnyPawnKind?.lifeStages?.LastOrDefault()?.bodyGraphicData==null ||
@@ -67,8 +70,10 @@ internal static class Forms
     internal static ThingDef Race(string id)=>id==null || id=="Mist"?null:DefDatabase<ThingDef>.GetNamedSilentFail(id);
     internal static string Label(string id)=>id=="Mist"?"Mist":Race(id)?.LabelCap.ToString()??id;
     internal static float Speed(ThingDef race)=>race?.statBases?.Find(v=>v.stat==StatDefOf.MoveSpeed)?.value??4.6f;
+    internal static bool IsWyrm(string id)=>id is SkywyrmComp.Race or SkywyrmComp.Frost or SkywyrmComp.Storm or SkywyrmComp.Venom;
     internal static bool Legal(string source,string id){
         if(id==null || !Bodies.ContainsKey(id))return false;
+        if(IsWyrm(id))return source=="shapechange";
         if(source=="mistForm")return id=="Mist";
         if(Race(id)?.race==null)return false;
         return source switch{
@@ -103,6 +108,7 @@ public sealed partial class OriginComp
         form.vitality=Math.Min(form.capacity,form.vitality);
         changeReady=PowerTick+360;
         RefreshBody();
+        Caster.Map.GetComponent<SpellBursts>().Molt(Caster.DrawPos);
         Cue(BattleCue.Fury);
         return true;
     }
@@ -141,10 +147,11 @@ public sealed partial class OriginComp
     internal void ChooseForm(string source,Action<string> chosen)=>Find.WindowStack.Add(new FormChoice(this,source,chosen));
 
     void ExposeForm(){
-        if(Scribe.mode==LoadSaveMode.Saving && !HasForm && preferredWild==null && foldedWeapon==null)return;
+        if(Scribe.mode==LoadSaveMode.Saving && !HasForm && preferredWild==null && foldedWeapon==null && wyrmReady<=PowerTick)return;
         Scribe_Deep.Look(ref form,"rrActiveBody");
         Scribe_Deep.Look(ref underForm,"rrUnderlyingBody");
         Scribe_Values.Look(ref preferredWild,"rrWildDefault");
+        Scribe_Values.Look(ref wyrmReady,"rrShapeBreath");
         Scribe_Values.Look(ref changeReady,"rrChangeReady");
         ExposeFormCombat();
     }
@@ -195,6 +202,7 @@ public sealed partial class OriginComp
         if(author!=Caster && (form.Poly || IsMist))EndConcentration();
         RefreshBody();
         if(source!="wild")Cue(BattleCue.Fury);
+        if(source=="shapechange")Caster.Map.GetComponent<SpellBursts>().Molt(Caster.DrawPos);
         return true;
     }
     internal bool CanDismissForm=>HasForm && (form.author==Caster || !form.Poly && form.author?.Faction==Caster.Faction);

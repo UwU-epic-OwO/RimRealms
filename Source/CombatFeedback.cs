@@ -21,7 +21,7 @@ public sealed partial class OriginComp
     }
 }
 
-internal enum BattleCue { Focus,Kindle,Cast,Impact,Raise,Block,Break,Guard,Parry,Strike,Dash,Grace,Heal,Fury,Haste,Release,Frost,Storm,Venom,Forge,Creation,Freeze,Resume,Meteor,Curse,Prism,Ray,Refraction,IceDouble,ClockTick,ClockTock,Thunder,Drone }
+internal enum BattleCue { Focus,Kindle,Cast,Impact,Raise,Block,Break,Guard,Parry,Strike,Dash,Grace,Heal,Fury,Haste,Release,Frost,Storm,Venom,Forge,Creation,Freeze,Resume,Meteor,Curse,Prism,Ray,Refraction,IceDouble,ClockTick,ClockTock,Thunder,Drone,Reap,Vision,Exhale }
 
 // No gameplay timers or charges live here. Each cue uses Core assets, including on a DLC-free install.
 internal static class CombatFeedback
@@ -29,13 +29,16 @@ internal static class CombatFeedback
     static readonly Color Ice=new(.25f,.84f,1f),Gold=new(1f,.78f,.24f),Ember=new(1f,.29f,.05f),
         Mint=new(.22f,1f,.65f),Violet=new(.71f,.5f,1f);
     internal static (string sound,Color tint,float size,int sparks,float volume,float pitch) Style(BattleCue cue)=>cue switch {
+        BattleCue.Reap=>("RimRealms_Reap",Violet,0,0,1f,1f),
+        BattleCue.Vision=>("RimRealms_Vision",Violet,0,0,1f,1f),
+        BattleCue.Exhale=>("RimRealms_Exhale",Ember,0,0,1f,1f),
         BattleCue.Drone=>("RimRealms_Pendulum",Ice,0,0,.8f,1f),
         BattleCue.ClockTick=>("RimRealms_Tick",Ice,.3f,0,1f,1f),
         BattleCue.ClockTock=>("RimRealms_Tick",Ice,.3f,0,1f,.87f),
         BattleCue.Thunder=>("RimRealms_Thunder",Ice,1.55f,14,.87f,1f),
         BattleCue.Refraction=>("RimRealms_Refraction",Ice,1.18f,7,.67f,1f),
         BattleCue.IceDouble=>("RimRealms_IceDouble",Ice,1.68f,14,.85f,1f),
-        BattleCue.Forge=>("Interact_ConstructMetal",Gold,1.35f,9,.8f,.86f),
+        BattleCue.Forge=>("RimRealms_Forge",Gold,1.35f,9,.8f,.86f),
         BattleCue.Creation=>("EnergyShield_Reset",Violet,1.25f,9,.56f,.77f),
         BattleCue.Freeze=>("RimRealms_Still",Ice,1.85f,16,1f,1f),
         BattleCue.Resume=>("RimRealms_Unwind",Ice,1.35f,10,1f,1f),
@@ -96,7 +99,7 @@ internal static class CombatFeedback
                 sound.PlayOneShot(info);
             }
             if(!Find.CameraDriver.CurrentViewRect.ExpandedBy(2).Contains(pos.ToIntVec3()))return;
-            if(cue is BattleCue.ClockTick or BattleCue.ClockTock or BattleCue.Drone)return;
+            if(cue is BattleCue.ClockTick or BattleCue.ClockTock or BattleCue.Drone or BattleCue.Reap or BattleCue.Vision or BattleCue.Exhale)return;
             if(cue is BattleCue.Refraction or BattleCue.IceDouble)
                 map.GetComponent<SpellBursts>().Refract(pos,cue==BattleCue.IceDouble);
             if(cue is BattleCue.Heal or BattleCue.Impact or BattleCue.Cast or BattleCue.Ray or BattleCue.Forge or BattleCue.Creation or BattleCue.Meteor or BattleCue.Curse)

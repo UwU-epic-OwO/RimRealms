@@ -4045,7 +4045,7 @@
   <RRText_You_touch_an_ally_3ca3cb77f>你触碰一名盟友并引导其双手。持续时间内其全局工作速度提高25%。</RRText_You_touch_an_ally_3ca3cb77f>
   <RRText_You_turn_yourself_or_b9f361c57>你将自身或触及的一名盟友化为飘浮薄雾。薄雾拥有 20 点活力，抵抗物理伤害并避开陷阱。它无法攻击或施放法术。墙壁仍会阻挡其路径。</RRText_You_turn_yourself_or_b9f361c57>
   <RRText_You_unleash_a_silent_4cddf6520>你向目标8格内至多10名敌人释放无声呐喊。每个敌人受到72点心灵伤害，并被震慑6秒。</RRText_You_unleash_a_silent_4cddf6520>
-  <RRText_You_utter_a_word_dd796c92a>你说出一个死亡真言。若你的敌人在其当前形态下活力不超过 100 点，它会当场死亡，即使已变形。否则它受到 45 点黯蚀伤害。防死结界可挫败这句致死真言。</RRText_You_utter_a_word_dd796c92a>
+  <RRText_You_utter_a_word_dd796c92a>你说出一个死亡真言。若你的敌人在其当前形态下活力不超过 100 点，幽冥镰刀会将其定身 0.9 秒，随后夺走其性命，即使变形也无法幸免。否则它受到 45 点黯蚀伤害。防死结界可挫败这句致死真言。</RRText_You_utter_a_word_dd796c92a>
   <RRText_You_vanish_in_a_7e20825f0>你在一阵钢铁疾风中消失。你对 12 格内至多五名可见敌人各造成 32 点力场伤害，然后重新出现在其中一名敌人旁边的空格。</RRText_You_vanish_in_a_7e20825f0>
   <RRText_You_ward_a_body_794279d41>你守护一具遗体，防止其腐烂或亡灵化，并终止任何现存的束缚。处于守护下的时间不计入复活期限。已过期的期限无法续期。</RRText_You_ward_a_body_794279d41>
   <RRText_You_weave_a_mass_28c8c49f0>你织出一片黏稠丝网。被困网中的生物移动速度降为通常速度的十分之一，包括你和盟友。</RRText_You_weave_a_mass_28c8c49f0>
@@ -4331,4 +4331,6 @@
   <RRText_Spells_8b0bad414>‹  法术</RRText_Spells_8b0bad414>
   <RRText_50_speed_3s_7c78f24c6>减速50% · 3秒</RRText_50_speed_3s_7c78f24c6>
   <RRText_50_speed_6s_a10ae6321>减速50% · 6秒</RRText_50_speed_6s_a10ae6321>
+  <RR_ShapeBreath>攻击 {0} 格内可见的敌人。风暴吐息沿直线释放，其他吐息呈锥形。所有形态共用 6 秒冷却时间。</RR_ShapeBreath>
+  <RR_Execution>0.9 秒后处决</RR_Execution>
 </LanguageData>

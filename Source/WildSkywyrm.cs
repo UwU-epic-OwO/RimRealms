@@ -54,6 +54,7 @@ internal static class DragonBody
         var map=p.Map;
         var from=p.Position;
         var axis=target.Position-from;
+        if(element==D.Fire && !line.HasValue)map.GetComponent<SpellBursts>().Breathe(p.DrawPos,target.DrawPos);
         foreach(var foe in foes){
             if(!foe.Spawned || foe.Map!=map || !p.Spawned || p.Dead)continue;
             var to=foe.Position-from;
@@ -92,7 +93,8 @@ public sealed class SkywyrmComp : ThingComp
     internal const string Race="RimRealms_WildSkywyrm";
     internal const string Frost="RimRealms_FrostSkywyrm",Storm="RimRealms_StormSkywyrm",Venom="RimRealms_VenomSkywyrm";
     internal static bool IsNative(Pawn pawn)=>pawn.def.defName is Race or Frost or Storm or Venom;
-    internal D Element=>Wyrm.def.defName switch{Frost=>D.Cold,Storm=>D.Lightning,Venom=>D.Poison,_=>D.Fire};
+    internal D Element=>ElementOf(Wyrm.def.defName);
+    internal static D ElementOf(string id)=>id switch{Frost=>D.Cold,Storm=>D.Lightning,Venom=>D.Poison,_=>D.Fire};
     string BreathName=>Element switch{D.Cold=>"Frost breath",D.Lightning=>"Storm breath",D.Poison=>"Venom breath",_=>"Fire breath"};
     string Effect=>Element switch{
         D.Cold=>$"{Damage} cold damage and a 2-second slow on injury",

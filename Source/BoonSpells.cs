@@ -158,6 +158,7 @@ public sealed partial class OriginComp
                 if(id is "sending" or "dream")ShareJoy(q);
                 if(q.MentalState is CombatMind frightened && (id=="sending" || id=="message" && frightened.Fear))frightened.RecoverFromState();
                 t.boons.Add(benefit);
+                if(id=="foresight")t.OpenEyes();
                 if(id=="contingency")SaveContingency(t);
                 if(id is "disguiseSelf" or "seeming")t.RefreshFormVisual();
                 if(id=="feast"){
