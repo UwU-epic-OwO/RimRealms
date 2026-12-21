@@ -1,6 +1,8 @@
 # Development backlog
 
-## Video backlog
+## Localization and video backlog
+
+- [ ] **Simplified Chinese before Bilibili.** Translate Core, the Workshop listing and the quick start. Check class progression, spell descriptions, combat trays, settings and tooltips in game for clipping, legible fonts and consistent terminology before recording the Chinese showcase.
 
 - [ ] **Bilibili · 中文功能介绍。** 面向熟悉《环世界》、没接触过 D&D 的玩家。用曼波 AI 配音，语气随意、搞怪，带点抽象梗。先让观众看懂殖民地里发生了什么，再顺手讲清楚职业、升级、施法和自动反应。比如从“让你守门，你怎么变成熊了？”切到德鲁伊变形的实机画面。
 - [ ] **YouTube · Optional gameplay explainer.** Lead with *The First Spark* alone. If viewers want a deeper look, follow one colonist from character creation through a raid. Keep the trailer’s cinematic pacing and explain how familiar D&D choices play out in real-time RimWorld combat. Reassess after the trailer has an audience.

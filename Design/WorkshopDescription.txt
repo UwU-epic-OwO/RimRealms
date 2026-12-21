@@ -1,7 +1,7 @@
 [h1]Your cook just took a level in Wizard.[/h1]
 Yesterday, Mara cooked rice for six. Today she learned Fire Bolt. Tomorrow, someone should probably move the chemfuel.
 
-[b]RimRealms – Dungeons & Drop Pods[/b] brings D&D-inspired character building and magic to RimWorld. Your colonists keep their backstories, skills and passions. What they become next is up to you.
+[b]RimRealms – Dungeons & Drop Pods[/b] brings Dungeons & Dragons (D&D, DnD) to RimWorld with character building and real-time magic. Your colonists keep their backstories, skills and passions. What they become next is up to you.
 
 [b]12 classes • 48 subclasses • 20 levels • 362 spellbook entries[/b]
 RimWorld 1.7 • Requires Harmony and Vanilla Expanded Framework • No DLC required
