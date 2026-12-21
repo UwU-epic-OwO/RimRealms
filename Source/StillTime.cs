@@ -24,6 +24,7 @@ public sealed class StillTime : MapComponent
         Scribe_Collections.Look(ref sealedPawns,"rrSealedPawns",LookMode.Reference,LookMode.Value,ref keys,ref values);
         if(Scribe.mode==LoadSaveMode.PostLoadInit){
             sealedPawns??=new();
+            if(owner!=null || sealedPawns.Count>0)ClockHooks.RequireTickFilter();
             if(owner!=null)latest=Math.Max(latest,until);
             foreach(int end in sealedPawns.Values)latest=Math.Max(latest,end);
         }
@@ -31,6 +32,7 @@ public sealed class StillTime : MapComponent
     List<Pawn> keys;
     List<int> values;
     internal void Seal(Pawn p,int deadline){
+        ClockHooks.RequireTickFilter();
         sealedPawns[p]=deadline;
         latest=Math.Max(latest,deadline);
     }
@@ -41,6 +43,7 @@ public sealed class StillTime : MapComponent
     }
     internal void Free(Pawn p){if(p!=null)sealedPawns.Remove(p);}
     internal void Start(Pawn p){
+        ClockHooks.RequireTickFilter();
         owner=p;
         until=GenTicks.TicksGame+360;
         latest=Math.Max(latest,until);
@@ -82,10 +85,18 @@ static class ClockHooks
 {
     static ClockHooks(){
         var h=new Harmony("rimrealms.clock");
-        h.Patch(AccessTools.Method(typeof(Thing),"DoTick"),prefix:new HarmonyMethod(typeof(ClockHooks),nameof(AllowTick)));
         foreach(var m in AccessTools.GetDeclaredMethods(typeof(Verb)))
             if(m.Name=="TryStartCastOn" && m.GetParameters().Length==6)
                 h.Patch(m,postfix:new HarmonyMethod(typeof(ClockHooks),nameof(Attack)));
+    }
+    // A Harmony wrapper on every ticking thing has a cost even on quiet maps.
+    // Install once on first use (including a loaded spell), never per cast.
+    internal static bool Installed { get; private set; }
+    internal static void RequireTickFilter(){
+        if(Installed)return;
+        new Harmony("rimrealms.clock").Patch(AccessTools.Method(typeof(Thing),"DoTick"),
+            prefix:new HarmonyMethod(typeof(ClockHooks),nameof(AllowTick)));
+        Installed=true;
     }
     static bool AllowTick(Thing __instance)=>StillTime.TicksNormally(__instance);
     static void Attack(Verb __instance,bool __result){

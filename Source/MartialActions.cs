@@ -142,7 +142,7 @@ public sealed partial class OriginComp
     {
         base.Notify_UsedVerb(pawn,verb);
         if (pawn!=Caster || !ArmedPrecision || lunging || !Active || !Knows(2) ||
-            !(verb.IsMeleeAttack || verb is Verb_LaunchProjectile && verb.EquipmentSource!=null) ||
+            !(verb.IsMeleeAttack || ExtendedCombat.FiresProjectile(verb) && verb.EquipmentSource!=null) ||
             autoPrecision && !Auto("precision",1,DiceLeft==1)) return;
         if (SpendCharge("dice",DieMax))
         {
@@ -205,7 +205,7 @@ public sealed partial class OriginComp
     {
         var v=Caster.equipment?.PrimaryEq?.PrimaryVerb;
         if(v!=null && !v.IsMeleeAttack && MartialEnemy(victim,(int)Math.Ceiling(v.verbProps.range)) &&
-            !v.Bursting && v.Available() && v.CanHitTarget(victim))return v;
+            !v.Bursting && ExtendedCombat.Loaded(v) && v.Available() && v.CanHitTarget(victim))return v;
         return LegalSwing(victim);
     }
     bool ExtraSwing(string id,Pawn victim)
@@ -341,9 +341,8 @@ public sealed partial class OriginComp
     bool Toss(Pawn target)
     {
         if (Blocked("quickToss")!=null || !ClearToss(target)) return false;
-        var def=DefDatabase<ThingDef>.GetNamed("Pilum_Thrown");
-        var projectile=(Projectile)GenSpawn.Spawn(def,Caster.Position,Caster.Map);
-        projectile.Launch(Caster,target,target,ProjectileHitFlags.All,false,null);
+        var def=DefDatabase<ThingDef>.GetNamedSilentFail("Pilum_Thrown");
+        if(ExtendedCombat.ThrowPilum(def,Caster,target)==null)return false;
         SpendCharge("dice",DieMax);
         tossReady=PowerTick+360;
         Cue(BattleCue.Dash);

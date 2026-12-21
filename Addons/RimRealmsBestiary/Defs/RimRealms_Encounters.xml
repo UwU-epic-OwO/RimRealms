@@ -40,34 +40,6 @@
     <letterText>You spot unfamiliar tracks at the edge of your settlement.\n\n{SPECIES}  × {COUNT}\n\nThese wild creatures will likely move on in a day or two. Keep livestock away from their hunting grounds. An experienced handler could attempt to tame them.</letterText>
   </IncidentDef>
 
-  <!-- Compatibility profiles identify the original bodies. Their own comps provide the powers. -->
-  <RimDND.CreatureProfileDef>
-    <defName>RR_Profile_DankPyon_AncientTroll</defName>
-    <packageId>DankPyon.Medieval.Overhaul</packageId>
-    <race>DankPyon_AncientTroll</race>
-    <concept>Troll</concept>
-    <types>Giant</types>
-    <powers>Medieval Overhaul · Troll regeneration</powers>
-    <denyForms>true</denyForms>
-  </RimDND.CreatureProfileDef>
-  <RimDND.CreatureProfileDef>
-    <defName>RR_Profile_DankPyon_RusticMimic</defName>
-    <packageId>DankPyon.Medieval.Overhaul</packageId>
-    <race>DankPyon_RusticMimic</race>
-    <concept>Mimic</concept>
-    <types>Monstrosity</types>
-    <powers>Medieval Overhaul · Swallow whole</powers>
-    <denyForms>true</denyForms>
-  </RimDND.CreatureProfileDef>
-  <RimDND.CreatureProfileDef>
-    <defName>RR_Profile_DankPyon_RoyalMimic</defName>
-    <packageId>DankPyon.Medieval.Overhaul</packageId>
-    <race>DankPyon_RoyalMimic</race>
-    <concept>Royal mimic</concept>
-    <types>Monstrosity</types>
-    <powers>Medieval Overhaul · Swallow whole</powers>
-    <denyForms>true</denyForms>
-  </RimDND.CreatureProfileDef>
   <RimDND.BestiaryEntryDef>
     <defName>RR_Encounter_Troll</defName>
     <label>troll</label>

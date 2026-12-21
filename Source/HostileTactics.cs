@@ -17,8 +17,8 @@ public sealed partial class OriginComp
             Immediate("guidedStrike"))return true;
         // Restrict bonus ranged attacks to ordinary single-projectile weapons.
         var verb=Caster.equipment?.PrimaryEq?.PrimaryVerb;
-        if(verb!=null && !verb.IsMeleeAttack && (verb is not Verb_LaunchProjectile ||
-            verb.BurstShotCount!=1 || verb.verbProps.defaultProjectile?.projectile?.explosionRadius!=0 ||
+        if(verb!=null && !verb.IsMeleeAttack && (!ExtendedCombat.FiresProjectile(verb) ||
+            !ExtendedCombat.Loaded(verb) || verb.BurstShotCount!=1 || ExtendedCombat.Ammunition(verb)?.projectile?.explosionRadius!=0 ||
             !SafeShot(foe,false)))return false;
         return ExtraSwing("warpriest",foe);
     }

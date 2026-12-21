@@ -4,6 +4,16 @@ RimWorld 1.7.5041. Load [Harmony](https://steamcommunity.com/sharedfiles/filedet
 
 Free, unofficial development project. Original contributions are licensed under [CC BY-NC-SA 4.0](LICENSE). See [rights and attribution](NOTICE.md) for the RimWorld and SRD terms.
 
+## Optional mod support in Core
+
+Keep the official add-ons optional. **Core** supplies shared rules and compatibility for supported content from other mods. **Ancestries** and **Bestiary** supply new creatures, genes, artwork and encounters. Upgrade an older Bestiary alongside Core because the Medieval Overhaul profiles have moved to Core.
+
+* Joe’s xenotypes can use their supported lineage abilities without Ancestries. Ordinary baseliners retain their normal rules. Medieval Overhaul’s ancient troll and both mimic bodies receive spell classifications even without Bestiary.
+* Facial Animation and Show Me Your Hands keep their normal human graphics. While a form or disguise replaces the pawn’s body, Core hides the original face and hands.
+* Combat Extended support is experimental. Quick Toss uses CE ballistics, Precision Attack recognizes CE firearm verbs, and War Priest checks the magazine. CE retains control of ammunition. Armor, critical hits and spell penetration still need dedicated testing.
+
+See the [Core release checks](Design/CoreReleaseChecks.md) for test scope and limitations.
+
 ## Hostile adventurers
 
 Under **World rules → World & creatures**, choose the share of eligible raiders who gain classes. The default is **1 in 5**. You can also choose Off, 1 in 10 or Half. Small attacks below 400 adjusted points, quest raids and age-restricted groups are exempt. The standard raid letter identifies the strongest specialist and lists the other classes.
@@ -364,9 +374,9 @@ Use the regular **Martial**, **Reactions** and **Spells** trays. Right-click sup
 
 A mixed family chooses **one** tradition from its recognized origins. Before that choice the child has inherited biology but no bonus tradition. A breath weapon still requires the active breath gene. A lineage can change the element of inherited ember scales but cannot grant absent scales. Recognition does not copy spells, defenses or abilities from either parent.
 
-With the add-on enabled, Joe’s Wood Elf and Dark Elf use Wood and Drow magic respectively. Joe’s Dragonborn keep their provider’s own breath and defenses. Recognized dwarves and orcs use the corresponding RimRealms powers. Other xenotypes do not acquire a tradition through a similar name or an implanted gene.
+Core recognizes Joe’s xenotypes without Ancestries. Joe’s Wood Elf and Dark Elf use Wood and Drow magic respectively. Joe’s Dragonborn keep their provider’s own breath and defenses. Recognized dwarves and orcs use the corresponding RimRealms powers. Other xenotypes do not acquire a tradition through a similar name or an implanted gene.
 
-With **Ancestries**, Joe’s Loxodons gain 25% carrying capacity while their trunk gene is active. Keen Smell reveals hidden foes within 12 cells, or 16 for Tordune. Tabaxi can sprint at double speed for six seconds and recharge by standing still for six seconds. Shifters gain temporary HP and 25% shorter melee recovery for a minute. Joe’s original gene abilities remain available.
+Joe’s Loxodons gain 25% carrying capacity while their trunk gene is active. Keen Smell reveals hidden foes within 12 cells, or 16 for Tordune. Tabaxi can sprint at double speed for six seconds and recharge by standing still for six seconds. Shifters gain temporary HP and 25% shorter melee recovery for a minute. Joe’s original gene abilities remain available.
 
 **Warforged and Undead** use the following rules in Core even without Ancestries.
 

@@ -1,0 +1,7 @@
+<ModMetaData>
+  <name>RimRealms colony benchmark (test only)</name>
+  <packageId>test.colonylab</packageId>
+  <author>RimRealms</author>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <description>Measures simulation cost on disposable save copies with or without RimRealms. Only runs with the rrbench launch flag.</description>
+</ModMetaData>

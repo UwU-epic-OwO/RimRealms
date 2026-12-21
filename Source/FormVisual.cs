@@ -28,12 +28,22 @@ public sealed partial class OriginComp
 {
     void RefreshFormVisual()=>Caster.Drawer?.renderer?.SetAllGraphicsDirty();
 
+    // Drawers that run after the render tree cannot see HiddenBodyWorker.
+    internal bool ReplacesPawnArt=>Replacement(out _,out _,out _);
+    bool Replacement(out bool disguised,out bool wolf,out string spirit){
+        disguised=wolf=false;
+        spirit=null;
+        if(Caster.Dead)return false;
+        if(HasForm)return true;
+        if(Caster is SummonedPawn {NativeSpiritBody:true})return false;
+        disguised=Caster.RaceProps.Humanlike && (HasBoon("disguiseSelf") || HasBoon("seeming"));
+        wolf=parent is SummonedPawn {SpiritId:"beast",RaceProps.Humanlike:true};
+        spirit=parent is SummonedPawn pawn && pawn.Aspect!="beast"?pawn.Aspect:null;
+        return disguised || wolf || spirit!=null;
+    }
+
     public override List<PawnRenderNode> CompRenderNodes(){
-        if(!HasForm && Caster is SummonedPawn {NativeSpiritBody:true})return null;
-        bool disguised=!HasForm && Caster.RaceProps.Humanlike && (HasBoon("disguiseSelf") || HasBoon("seeming"));
-        bool wolf=!HasForm && parent is SummonedPawn {SpiritId:"beast",RaceProps.Humanlike:true};
-        string spirit=!HasForm && parent is SummonedPawn pawn && pawn.Aspect!="beast"?pawn.Aspect:null;
-        if(!HasForm && !disguised && !wolf && spirit==null || Caster.Dead)return null;
+        if(!Replacement(out var disguised,out var wolf,out var spirit))return null;
         var tree=Caster.Drawer?.renderer?.renderTree;
         var root=tree?.rootNode;
         if(root?.children==null || root.children.Length==0 || root.children[0] is BorrowedBodyNode)return null;

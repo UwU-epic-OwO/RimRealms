@@ -1,0 +1,46 @@
+# Core release checks
+
+Test target is RimWorld 1.7.5041 on Windows. The shipping build excludes the test components. Keep saves, game logs, mod settings, XML snapshots and test profiles out of version control. Run destructive gameplay probes only in disposable profiles.
+
+## How to reproduce
+
+Build with `./Build.ps1 -Benchmark` to create a standalone local mod in `Tests/Profile/ColonyLab`. Enable the lab last in a separate test profile. It works with or without Core. Copy a save to that profile as `Saves/autostart.rws`, enable development mode there and start RimWorld with `-savedatafolder=<profile> -rrbench`. Leave the original save untouched.
+
+* Run the same save with the original mod list, then with Core and its dependencies. Compare the two `entry.txt` files before comparing timings. The snapshot covers spawned pawn IDs, races, map and position, faction, dead/downed state, health condition count, worn item IDs, primary weapon ID and inventory stack count. It cannot detect all changes to individual injuries, genes, relationships, world pawns or item contents.
+* Each run advances eight batches of 180 simulation ticks without rendering between ticks. Discard the first batch. `./Tests/BenchmarkReport.ps1 -Log <profile>/bench.txt` reports timing and current-thread managed allocations. Compare like-for-like game versions, power settings and mod settings. Timing includes synchronous work by other mods and excludes frame rendering. A single comparison cannot establish causality or sustained performance.
+* Add `-rrsave` on the Core run to save `ColonyRoundTrip` and a pre-save snapshot. Copy the new save over the test profile’s autostart file, keep the same mods and run with `-rrbench -rrverify`. Inspect the lost/changed and new/changed counts and compare `after.txt` against `snapshot.txt`.
+* For the focused probes, use `./Build.ps1 -Smoke` and the assembly in `Tests/Probe` with a disposable colony. Each stage uses a fresh process with `-rimdndclass` and the flags below. See `classes.txt` and check the game log separately.
+
+| Probe | Flags and checks |
+| --- | --- |
+| Time Stop | Run `-rrclock`, then reload ClockCheck with `-rrclock -rimdndreload`. Check the first cast, a sealed pawn before and after reload and resumed aging after release. |
+| Persistent magic | Start with `-rrpersist`, then load RRIntegrityA with `-rrpersist -rimdndreload`, then RRIntegrityB with `-rrpersist -rrfinal`. Keep rrIntegrity.txt between launches. Verify the same pawns, XP, transformations, stored weapon, concentration, sustained fey and exact rolling deadlines. |
+| Appearance | `-rrappearance` with Facial Animation and Show Me Your Hands. Check the normal render tree, grizzly, mist and both reversions. Inspect actual gameplay separately for clipping and weapon alignment. |
+| Combat Extended | `-rrce` with CE. Use a CE-native test save where possible. Importing old flak equipment from a vanilla fixture can cause CE to assign missing materials. Verify the actual verb, loaded and empty magazines, and CE pilum flight. |
+| Content providers | `-rrjoe` with Biotech, Joe’s xenotypes, Medieval Overhaul and dependencies, with both official content modules disabled. Verify the ordinary baseliner, lineage powers, Warforged and undead interactions, and external creature profiles. |
+
+## First pass
+
+* All 20 checks passed across the three persistence stages without game-log errors.
+* All 38 checks passed with Joe’s xenotypes and Medieval Overhaul and neither content module. No native encounters were enabled.
+* All 18 renderer and CE assertions passed together. The pilum reached its target. Six material corrections were logged while importing existing flak gear from the non-CE test save. Repeat on a new CE colony before declaring general support.
+* The original large mod list already produced errors from unrelated armor and graphics patches. Record those separately from new errors. A real campaign benchmark is a stress sample and cannot replace clean-profile testing.
+
+The first cast of Time Stop or a seal, or loading an active effect, installs the tick filter once for that process. It remains installed until exit. Six checks passed across first use and reload.
+
+### Existing colony sample
+
+A 75-mod save with 73 spawned pawns on one map included Combat Extended, Facial Animation and Show Me Your Hands. The initial Core run saved after 1,440 ticks. All 73 tracked records matched after reload. The independent spell-state probes above cover different data and use a smaller test colony.
+
+| Run in order | Median ms/tick | Mean ms/tick | Median main-thread bytes/tick |
+| --- | ---: | ---: | ---: |
+| Original mod list | 4.246 | 4.074 | 5,998 |
+| Core with startup tick filter | 7.328 | 7.383 | 6,315 |
+| Core with on-demand tick filter | 3.839 | 4.191 | 7,098 |
+| Original mod list repeated | 3.842 | 4.029 | 6,028 |
+
+The starting records matched across runs. The original mod list logged an armor cap patch failure and a graphics configuration error even without Core. The first baseline also logged CE texture processing exceptions. Startup, cache state, dynamic compilation, scheduling and simulation divergence can change these numbers. Treat these runs as a first sample. They do not isolate the cost of a particular method. Repeat at fixed conditions before estimating overhead.
+
+## Outstanding release checks
+
+Repeat under sustained combat with many classed attackers and spell effects, large animal populations and multiple maps. Track memory and save growth over several in-game years. Exercise caravan transfers, resurrection, possession, summoning and hostile recruitment across autosaves. Check CE penetration, Mage Armor precedence, critical hits and ammunition types separately. Keep official modules optional during every compatibility run.

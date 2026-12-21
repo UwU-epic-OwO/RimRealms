@@ -32,16 +32,16 @@ public sealed partial class OriginComp
     }
     void TickDivine(int delta)
     {
-        TickFormFocus();
-        TickMending(delta);
-        TickFields();
-        TickHold();
-        TickWeakness();
+        if(formFocus!=null)TickFormFocus();
+        if(regenerationTicks>0)TickMending(delta);
+        if(focusField!=null || greaseField!=null)TickFields();
+        if(held!=null || twinHeld!=null)TickHold();
+        if((wordEnd|weakenNext)!=0)TickWeakness();
         if(poisonWardEnd!=0 && poisonWardEnd<=PowerTick){
             poisonWardEnd=0;
             StatDefOf.ToxicResistance.Worker.ClearCacheForThing(Caster);
         }
-        TickPrayers(delta);
+        if((guidanceUntil|spiritsLeft|bladesLeft|weaponLeft)!=0)TickPrayers(delta);
         if((blessEnd|holyEnd|deathEnd)==0)return;
         if(blessEnd!=0 && blessEnd<=PowerTick){blessEnd=0;Invalidate();}
         if(holyEnd<=PowerTick)holyEnd=0;

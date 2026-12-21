@@ -12,7 +12,8 @@ public sealed partial class OriginComp
     public Progression Build => build ??= new Progression();
     public int Fighter => build?.Fighter ?? 0;
     public int Wizard => build?.Wizard ?? 0;
-    public bool Active => build?.Level > 0 && RimDndMod.Included(Caster);
+    internal bool HasClassLevels => build?.Level > 0;
+    public bool Active => HasClassLevels && RimDndMod.Included(Caster);
     public bool CanAdvance => Caster.Spawned && Caster.IsFreeNonSlaveColonist &&
         Caster.RaceProps.Humanlike && !Caster.Dead && RimDndMod.Included(Caster);
     internal bool Capped => build?.Level>=20;
@@ -170,12 +171,15 @@ public sealed partial class OriginComp
     public override void CompTickInterval(int delta)
     {
         TickConditions();
-        TickContagion();
-        TickBoons();
-        TickAnimalMessenger();
-        TickCraft();
-        TickUtility();
-        TickForm();
+        // Even wild animals can carry magic. Test each effect's own state in
+        // dispatch order so an earlier callback can still activate a later one.
+        if(feverEnd!=0)TickContagion();
+        if(boons!=null || boonFocus!=null || sharedHarm>0 || boonFoe!=null || boonLight!=0 || boonFlame!=0)
+            TickBoons();
+        if(animalRecipient!=null)TickAnimalMessenger();
+        if(lockedDoor!=null || hostedBed!=null)TickCraft();
+        if(utilityEffects!=null)TickUtility();
+        if(HasForm)TickForm();
         TickDivine(delta);
         if(companion!=null)TickCompanion();
         if(adventurerLevel>0)TickHostileAdventurer(delta);
@@ -214,6 +218,18 @@ public sealed partial class OriginComp
             job?.def==JobDefOf.TendPatient || job?.def==JobDefOf.HaulToCell || job?.def==JobDefOf.HaulToContainer;
         if(working || fighting) Award(tick,fighting?Experience.Combat:Experience.Work,fighting);
         if(fighting) creditTick=recentCombat=-1000;
+    }
+    // Aura sources may be other pawns. Always consult them, even for an
+    // unclassed recipient with no personal effects or equipment.
+    internal double PersonalStatFactor(string stat,double factor)
+    {
+        factor*=PaladinFactor(stat);
+        if(handler!=null)factor*=CompanionFactor(stat);
+        if(utilityEffects!=null)factor*=UtilityFactor(stat);
+        if((deafUntil|slowEnd|blindEnd)!=0)factor*=ControlFactor(stat);
+        if(boons!=null)factor*=BoonFactor(stat);
+        if(HasForm)factor*=FormFactor(stat);
+        return factor;
     }
     internal void Award(int tick,int amount,bool combat=false)
     {
@@ -277,35 +293,37 @@ public sealed partial class OriginComp
 // Separate stat part also works in Neutral mode and respects disabled races.
 public sealed class ClassPart : StatPart
 {
-    double Factor(StatRequest req)
+    double Factor(Pawn pawn,OriginComp c)
     {
-        if(req.Thing is not Pawn pawn || pawn.GetComp<OriginComp>() is not OriginComp c) return 1;
         double guidance=parentStat.defName=="WorkSpeedGlobal" && c.guidanceUntil>0 &&
             c.guidanceUntil>GenTicks.TicksGame && RimDndMod.Included(pawn)?1.25:1;
-        guidance*=c.PaladinFactor(parentStat.defName);
-        guidance*=c.CompanionFactor(parentStat.defName);
-        guidance*=c.UtilityFactor(parentStat.defName);
-        guidance*=c.ControlFactor(parentStat.defName);
-        guidance*=c.BoonFactor(parentStat.defName);
-        guidance*=c.FormFactor(parentStat.defName);
+        guidance=c.PersonalStatFactor(parentStat.defName,guidance);
         if(Heritage.Enabled && pawn.def==ThingDefOf.Human)
             guidance*=c.FolkFactor(parentStat.defName)*c.GiantFactor(parentStat.defName)*c.JoeFactor(parentStat.defName);
         if(!c.Active || c.LostTraining)return guidance;
         return guidance*c.Build.Factor(parentStat.defName)*c.PowerFactor(parentStat.defName)*c.HeroFactor(parentStat.defName);
     }
-    int Offset(StatRequest req)=>parentStat.defName is "MeleeHitChance" or "ShootingAccuracyPawn" &&
-        req.Thing is Pawn p && p.Spawned && p.Faction==Faction.OfPlayer && RimDndMod.Included(p)
-            ? p.GetComp<OriginComp>() is OriginComp c && !c.LostTraining?c.MartialOffset(parentStat.defName):0 : 0;
-    int Control(StatRequest req)=>parentStat.defName is "MeleeHitChance" or "ShootingAccuracyPawn" &&
-        req.Thing is Pawn p && p.Spawned?p.GetComp<OriginComp>()?.ControlPenalty??0:0;
-    public override void TransformValue(StatRequest req,ref float val) => val=val*(float)Factor(req)+Offset(req)+Control(req);
+    (int bonus,int penalty) Accuracy(Pawn p,OriginComp c)
+    {
+        if(parentStat.defName is not ("MeleeHitChance" or "ShootingAccuracyPawn") || !p.Spawned)return default;
+        int bonus=p.Faction==Faction.OfPlayer && RimDndMod.Included(p) && !c.LostTraining?c.MartialOffset(parentStat.defName):0;
+        return (bonus,c.ControlPenalty);
+    }
+    public override void TransformValue(StatRequest req,ref float val)
+    {
+        if(req.Thing is not Pawn pawn || pawn.GetComp<OriginComp>() is not OriginComp c)return;
+        val*=(float)Factor(pawn,c);
+        var (bonus,penalty)=Accuracy(pawn,c);
+        val=val+bonus+penalty;
+    }
     public override string ExplanationPart(StatRequest req)
     {
-        double change=Factor(req)-1;
-        int bonus=Offset(req);
+        if(req.Thing is not Pawn pawn || pawn.GetComp<OriginComp>() is not OriginComp c)return null;
+        double change=Factor(pawn,c)-1;
+        var (bonus,penalty)=Accuracy(pawn,c);
         string factor=Math.Abs(change)<1e-6?"":"RimRealms · Class   "+(change*100).ToString("+0.##;-0.##;0")+"%";
         if(bonus!=0)factor+=(factor==""?"":"\n")+"RimRealms · Martial accuracy   "+bonus.ToString("+0;-0");
-        if(Control(req)!=0)factor+=(factor==""?"":"\n")+"RimRealms · Combat condition   "+Control(req);
+        if(penalty!=0)factor+=(factor==""?"":"\n")+"RimRealms · Combat condition   "+penalty;
         return factor==""?null:factor;
     }
 }

@@ -100,7 +100,13 @@ See the [Harmony and Vanilla Expanded Framework review](Frameworks.md) for test 
 - [ ] Validate Shield Master and Mage Armor with equipped VEF apparel and a projected field.
 - [ ] Test a real VEF creature pack for granted abilities, warning graphics and duplicate attack riders before adding species profiles.
 
+## Core integration ownership
+
+Core owns combat and rendering adapters, provider identification, classification, inheritance and ability rules. Content modules supply data and art through the same interfaces available to external providers. Test each provider with the matching official add-on disabled first. Only register native content when the player installs its module. Preserve the external mod’s anatomy, genes, AI and abilities.
+
 ## Combat Extended
+
+The first adapter covers CE firearm recognition, magazine checks and pilum flight. See [Core release checks](CoreReleaseChecks.md) for the measured scope.
 
 Check the installed version’s melee critical hit API. Let Champion’s Improved Critical and Superior Critical widen its critical window, with one outcome per strike. Keep the Core fallback when the hook is absent. Test parries, armor penetration, shotgun pellets, deflections, damage from spells and follow-up attacks. A single attack must not count twice because two mods report a hit.
 

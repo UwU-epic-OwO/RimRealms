@@ -116,6 +116,48 @@ public sealed partial class GameProbe : GameComponent
         try
         {
             frames++;
+            if(GenCommandLine.CommandLineArgPassed("rrclock")){
+                if(frames==12){
+                    Find.TickManager.Pause();
+                    var map=Find.CurrentMap;
+                    var p=map.mapPawns.FreeColonistsSpawned.First();
+                    var other=map.mapPawns.FreeColonistsSpawned.First(x=>x!=p);
+                    var clock=map.GetComponent<StillTime>();
+                    var marker=Path.Combine(dir,"clock.txt");
+                    if(!reload){
+                        Check(!ClockHooks.Installed,"No ticking filter installed before first use");
+                        clock.Start(p);
+                        Check(ClockHooks.Installed && clock.Frozen(other) && !clock.Frozen(p),"Time Stop installs the filter");
+                        clock.Interrupt(p);
+                        clock.Seal(other,GenTicks.TicksGame+600);
+                        File.WriteAllText(marker,other.ThingID);
+                    }else{
+                        other=map.mapPawns.AllPawnsSpawned.Single(x=>x.ThingID==File.ReadAllText(marker));
+                        Check(ClockHooks.Installed,"Reload restores ticking filter");
+                    }
+                    var age=other.ageTracker.AgeBiologicalTicks;
+                    for(int n=0;n<16;n++)other.DoTick();
+                    Check(age==other.ageTracker.AgeBiologicalTicks,"Sealed pawn does not age on actual ticks");
+                    if(reload){
+                        clock.Free(other);
+                        for(int n=0;n<16;n++)other.DoTick();
+                        Check(age<other.ageTracker.AgeBiologicalTicks,"Released pawn resumes ticking");
+                    }else GameDataSaveLoader.SaveGame("ClockCheck");
+                }
+                if(frames==24){Report("Clock complete");UnityEngine.Application.Quit();}
+                return;
+            }
+            if(GenCommandLine.CommandLineArgPassed("rrappearance") || GenCommandLine.CommandLineArgPassed("rrce")){
+                if(frames==14){
+                    Find.TickManager.Pause();
+                    var test=Find.CurrentMap.mapPawns.FreeColonistsSpawned.First(p=>p.Awake() && p.def==ThingDefOf.Human && !p.WorkTagIsDisabled(WorkTags.Violent)).GetComp<OriginComp>();
+                    if(GenCommandLine.CommandLineArgPassed("rrappearance"))test.AppearanceChecks(Check,Report);
+                    if(GenCommandLine.CommandLineArgPassed("rrce"))test.CombatExtendedChecks(Check,Report);
+                }
+                if(frames==36){Report("Compatibility complete");UnityEngine.Application.Quit();}
+                return;
+            }
+            if(GenCommandLine.CommandLineArgPassed("rrpersist")){OriginComp.PersistenceChecks(frames,Check,Report);return;}
             if(frames==1 && GenCommandLine.CommandLineArgPassed("rrframeworks"))FrameworkChecks.Verify(Check,Report);
             if(GenCommandLine.CommandLineArgPassed("rrflight")){
                 if(frames>=10)

@@ -16,12 +16,13 @@ public sealed partial class OriginComp
 [StaticConstructorOnStartup]
 internal static class Heritage
 {
-    internal static bool Enabled=>enabled;
-    static readonly bool enabled=ModsConfig.BiotechActive && ModsConfig.IsActive("rimrealms.ancestors");
+    // A provider can supply a playable lineage without installing our xenotypes.
+    internal static readonly bool NativeEnabled=ModsConfig.BiotechActive && ModsConfig.IsActive("rimrealms.ancestors");
+    internal static readonly bool Enabled=NativeEnabled || ModsConfig.BiotechActive && ModsConfig.IsActive("JoeOwnage.5eXenos");
     static readonly Dictionary<GeneDef,Vector3> builds=new();
     static Heritage(){
         if(!ModsConfig.BiotechActive)return;
-        if(enabled){
+        if(NativeEnabled){
             void Build(string name,float width,float height){
                 if(DefDatabase<GeneDef>.GetNamedSilentFail(name) is GeneDef g)builds[g]=new Vector3(width,1,height);
             }
@@ -34,7 +35,7 @@ internal static class Heritage
             postfix:new HarmonyMethod(typeof(Heritage),nameof(Born)));
     }
     internal static Vector3 Stature(Pawn p){
-        if(enabled && p.def==ThingDefOf.Human && p.genes!=null)
+        if(NativeEnabled && p.def==ThingDefOf.Human && p.genes!=null)
             foreach(var gene in p.genes.GenesListForReading)
                 if(builds.TryGetValue(gene.def,out var size) && gene.Active)return size;
         return Vector3.one;

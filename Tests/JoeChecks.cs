@@ -8,6 +8,20 @@ public sealed partial class OriginComp
 {
     internal void JoeChecks(bool reload,Action<bool,string> check,Action<string> log){
         var map=Caster.Map;
+        if(!ModsConfig.IsActive("rimrealms.ancestors")){
+            check(Heritage.Enabled && !Heritage.NativeEnabled && DefDatabase<GeneDef>.GetNamedSilentFail("RR_Stocky")==null,
+                "Core enables Joe's powers without installing native ancestry genes");
+            if(Caster.genes?.Xenotype==XenotypeDefOf.Baseliner && familyOrigins?.Count is not >0)
+                check(!HasHeritage("Human"),"Provider compatibility leaves vanilla baseliners unchanged");
+        }
+        if(!ModsConfig.IsActive("rimrealms.bestiary") && ModsConfig.IsActive("DankPyon.Medieval.Overhaul")){
+            foreach(var (id,tag) in new[]{("AncientTroll",CreatureType.Giant),("RusticMimic",CreatureType.Monstrosity),("RoyalMimic",CreatureType.Monstrosity)}){
+                var def=ThingDef.Named("DankPyon_"+id);
+                check(Creatures.Mapping(def)?.types==tag && !Creatures.BeastForm(def),id+" classified without Bestiary");
+            }
+            check(Bestiary.Entries.Length==0 && DefDatabase<QuestScriptDef>.GetNamedSilentFail("RR_TheLostVault")==null,
+                "External monster profiles do not enable native encounters");
+        }
         Pawn Make(string kind,bool hostile=false){
             var x=DefDatabase<XenotypeDef>.GetNamed("Joe_"+kind+"_Xeno");
             if(reload)return map.mapPawns.FreeColonistsSpawned.First(p=>p.genes?.Xenotype==x);

@@ -25,7 +25,7 @@ public sealed partial class OriginComp
     internal bool ExternalHeritage=>Caster.genes?.Xenotype?.modContentPack?.PackageIdPlayerFacing
         ?.Equals("JoeOwnage.5eXenos",StringComparison.OrdinalIgnoreCase)==true;
     bool HeritageBody=>ModsConfig.BiotechActive && Heritage.Enabled && Caster.def==ThingDefOf.Human &&
-        Caster.genes!=null && RimDndMod.Included(Caster);
+        Caster.genes!=null && (Heritage.NativeEnabled || familyOrigins?.Count>0 || ExternalHeritage) && RimDndMod.Included(Caster);
     string NativeFamily{
         get{
             if(!HeritageBody)return null;
@@ -104,7 +104,7 @@ public sealed partial class OriginComp
 internal static class BreathOverride
 {
     static BreathOverride(){
-        if(!Heritage.Enabled)return;
+        if(!Heritage.NativeEnabled)return;
         var h=new Harmony("rimrealms.draconicbreath");
         h.Patch(AccessTools.Method(typeof(RimWorld.Ability),nameof(RimWorld.Ability.GetGizmos)),prefix:new HarmonyMethod(typeof(BreathOverride),nameof(Show)));
         h.Patch(AccessTools.PropertyGetter(typeof(RimWorld.Ability),nameof(RimWorld.Ability.CanCast)),postfix:new HarmonyMethod(typeof(BreathOverride),nameof(Allow)));

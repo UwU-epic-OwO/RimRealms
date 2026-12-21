@@ -239,4 +239,32 @@
     <types>Undead</types>
     <denyHealing>true</denyHealing>
   </RimDND.CreatureProfileDef>
+  <!-- Compatibility profiles identify the original bodies. Their own comps provide the powers. -->
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_DankPyon_AncientTroll</defName>
+    <packageId>DankPyon.Medieval.Overhaul</packageId>
+    <race>DankPyon_AncientTroll</race>
+    <concept>Troll</concept>
+    <types>Giant</types>
+    <powers>Medieval Overhaul · Troll regeneration</powers>
+    <denyForms>true</denyForms>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_DankPyon_RusticMimic</defName>
+    <packageId>DankPyon.Medieval.Overhaul</packageId>
+    <race>DankPyon_RusticMimic</race>
+    <concept>Mimic</concept>
+    <types>Monstrosity</types>
+    <powers>Medieval Overhaul · Swallow whole</powers>
+    <denyForms>true</denyForms>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_DankPyon_RoyalMimic</defName>
+    <packageId>DankPyon.Medieval.Overhaul</packageId>
+    <race>DankPyon_RoyalMimic</race>
+    <concept>Royal mimic</concept>
+    <types>Monstrosity</types>
+    <powers>Medieval Overhaul · Swallow whole</powers>
+    <denyForms>true</denyForms>
+  </RimDND.CreatureProfileDef>
 </Defs>
