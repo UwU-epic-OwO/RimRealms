@@ -1,6 +1,6 @@
 # Run in a fresh PowerShell process to load the current progression rules.
 $ErrorActionPreference='Stop'
-$files='Experience','Progression','ChoiceGrants','ClassCatalog','MagicClasses','Martial','ClassDecisions' | ForEach-Object {Join-Path $PSScriptRoot "../Source/$_.cs"}
+$files='Experience','Progression','ChoiceGrants','ClassCatalog','MagicClasses','ExpansionCatalog','Martial','ClassDecisions' | ForEach-Object {Join-Path $PSScriptRoot "../Source/$_.cs"}
 Add-Type -Path $files
 function Assert-Choice($ok,$description){ if(!$ok){throw $description} }
 function Complete-Selection($state){

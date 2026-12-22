@@ -15,7 +15,7 @@ What if your RimWorld colony was also your D&D party? Give your cook a spellbook
 ## Your first colony
 
 1. **Install Core.** Back up your save and follow the [manual installation instructions](Guides/Development.md#manual-installation). Load Harmony, RimWorld Core, Vanilla Expanded Framework, then RimRealms. Restart the game.
-2. **Choose a class.** Select a colonist and open **Attributes → Choose class**. Your first level is free. Work and combat earn XP. Mix 12 classes and 48 subclasses across 20 levels.
+2. **Choose a class.** Select a colonist and open **Attributes → Choose class**. Your first level is free. Work and combat earn XP. Mix 12 classes across 20 levels. The development build includes 70 subclasses. The v0.2.2 release includes 48.
 3. **Prepare for a raid.** Choose spells while undrafted. In battle, open **Martial**, **Spells** or **Reactions** beside Draft. Right-click a supported ability to set when it fires automatically.
 
 | Explore Core | What you'll find |

@@ -71,8 +71,18 @@ public sealed partial class ClassWindow
     static int BranchIcon(PathClass c,string sub)
     {
         int index=Array.IndexOf(ClassCatalog.Options(c),sub);
-        return index<0?ClassIcon(c):branchArt[(int)c,index];
+        return index<0?ClassIcon(c):index<branchArt.GetLength(1)?branchArt[(int)c,index]:ExpansionIcon(sub);
     }
+    static int ExpansionIcon(string sub)=>sub switch{
+        "Conjurer" or "College of the Moon" or "Vestige"=>FeatureArt.Slot,
+        "Enchanter" or "Knowledge" or "Warrior of the Mystic Arts"=>FeatureArt.Book,
+        "Necromancer" or "Undead" or "Grave" or "Phantom"=>30,
+        "Transmuter" or "Hollow Warden" or "Banneret"=>FeatureArt.Armor,
+        "Bladesinger" or "Scion of the Three" or "Winter Walker"=>FeatureArt.Haste,
+        "Spellfire" or "Arcane Archer"=>FeatureArt.Ray,
+        "College of Spirits" or "Shadow"=>49,
+        _=>FeatureArt.Boon
+    };
     static int PassiveIcon(ClassCatalog.Feature f,PathClass c)
     {
         int emblem=f.Name switch {

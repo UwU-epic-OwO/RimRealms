@@ -10,6 +10,7 @@ public sealed partial class Progression
     static readonly string[] lists={"Cleric","Druid","Wizard"};
     static readonly string[] stats={"INT","WIS","CHA"};
     internal static readonly string[] Arcana={"Mystic Arcanum VI","Mystic Arcanum VII","Mystic Arcanum VIII","Mystic Arcanum IX"};
+    internal static readonly string[] DomainMastery={"Arcane Mastery VI","Arcane Mastery VII","Arcane Mastery VIII","Arcane Mastery IX"};
     static readonly string[] prior={"gate","teleport","sun","trueReturn"};
     internal const string Master1="Spell Mastery I",Master2="Spell Mastery II",Sig1="Signature Spells I",Sig2="Signature Spells II";
     static readonly string[] paths={"Initiate I","Initiate II","Initiate III"};
@@ -26,10 +27,11 @@ public sealed partial class Progression
         }
         if(Rank(C.Wizard)>=18){keys.Add(Master1);keys.Add(Master2);}
         if(Rank(C.Wizard)>=20){keys.Add(Sig1);keys.Add(Sig2);}
+        if(Rank(C.Cleric)>=17 && Subclass(C.Cleric)=="Arcana")keys.AddRange(DomainMastery);
         for(int i=0;i<4;i++)if(Rank(C.Warlock)>=11+2*i)keys.Add(Arcana[i]);
     }
     internal static bool IsSpellChoice(string key)=>key is Master1 or Master2 or Sig1 or Sig2 ||
-        Arcana.Contains(key) || key.EndsWith(First)||key.EndsWith(Second)||key.EndsWith(LevelOne);
+        Arcana.Contains(key) || DomainMastery.Contains(key) || key.EndsWith(First)||key.EndsWith(Second)||key.EndsWith(LevelOne);
     internal static string SpellLabel(string key,string id)=>IsSpellChoice(key) && SpellLists.Index(id) is int i && i>=0?OriginComp.Pages[i].name:id;
     partial void ChangingSpellGrant(string key,string value){
         if(!key.EndsWith(ListKey)||Grant(key)==value)return;
@@ -49,7 +51,9 @@ public sealed partial class Progression
         int rank=key switch{Master1=>1,Master2=>2,Sig1 or Sig2=>3,_=>0};
         string other=key==Sig1?Grant(Sig2):key==Sig2?Grant(Sig1):"";
         int a=Array.IndexOf(Arcana,key);
+        int domain=Array.IndexOf(DomainMastery,key);
         if(a>=0){path=C.Warlock;rank=6+a;}
+        else if(domain>=0)rank=6+domain;
         else if(rank==0){
             string p=paths.First(s=>key.StartsWith(s+" · ",StringComparison.Ordinal));
             if(!Enum.TryParse(Grant(p+ListKey),out path))return;
@@ -77,6 +81,8 @@ public sealed partial class Progression
         if(id==WizardPick(Sig2))return "signature2";
         return null;
     }
+    internal bool DomainGift(int rank,string id)=>rank is >=6 and <=9 && Rank(C.Cleric)>=17 &&
+        Subclass(C.Cleric)=="Arcana" && Grant(DomainMastery[rank-6])==id;
     internal bool ArcanumAllows(int rank,string id)=>rank<6 || Grant(Arcana[rank-6]) is not {Length:>0} chosen || chosen==id;
     internal bool ArcanumReady(int rank,string id)=>rank>=6 && Rank(C.Warlock)>=2*rank-1 &&
         (Grant(Arcana[rank-6]) is {Length:>0} chosen?chosen:prior[rank-6])==id;
@@ -110,6 +116,7 @@ public sealed partial class OriginComp
     bool Initiated(string id)=>Active && build!=null && build.InitiateIndex(id)>=0;
     bool GrantedPage(int i){
         var p=Pages[i];
-        return Initiated(p.id) || build?.WizardGift(p.id,p.rank)!=null || build?.ArcanumReady(p.rank,p.id)==true;
+        return Initiated(p.id) || build?.WizardGift(p.id,p.rank)!=null || build?.ArcanumReady(p.rank,p.id)==true ||
+            build?.DomainGift(p.rank,p.id)==true;
     }
 }

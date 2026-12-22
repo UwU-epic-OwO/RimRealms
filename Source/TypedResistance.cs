@@ -71,7 +71,7 @@ internal sealed class TypedResistance : IDisposable
             if(tag.spell=="magicJar" || OriginComp.ControlSpell(tag.spell))return D.Spell|D.Psychic;
             if(tag.spell=="psiStrike")return D.Force;
             if(tag.spell is "psychicBlade" or "hurlHell" or "awakenMind" or "mindLash")return D.Psychic;
-            if(tag.spell is "divineSpark" or "turnDead" or "dawnBurst" or "starsArcher" or "blessedStrike" or "pledgedStrike")return D.Radiant;
+            if(tag.spell is "divineSpark" or "turnDead" or "dawnBurst" or "starsArcher" or "blessedStrike" or "pledgedStrike" or "xdAvenger" or "xdArcana")return D.Radiant;
             if(tag.spell=="elementalFury")return D.Fire;
             if(tag.spell=="furyStorm")return D.Lightning;
             if(tag.spell is "seaWrath" or "furyCold")return D.Cold;
@@ -163,11 +163,16 @@ public sealed partial class OriginComp
                 }
         }
         if(AncientsWard)result.Grant(D.Necrotic|D.Psychic|D.Radiant,"Aura of Warding");
+        if(HasAura(7,GenieOath))result.Grant(D.Lightning|D.Thunder,"Aura of the Djinni");
         if(PoisonWard)result.Grant(D.Poison,"Protection from Poison",false,lines==null?null:Remaining(poisonWardEnd));
         if(IsMist)result.Grant(D.Bludgeoning|D.Piercing|D.Slashing,"Gaseous Form",false,Remaining(form.until));
         BoonResists(ref result);
         if(LostTraining || build==null || build.Level==0)return result;
         bool Has(C c,int rank,string sub)=>build.Rank(c)>=rank && build.Subclass(c)==sub;
+        if(Has(C.Wizard,3,"Necromancer"))result.Grant(D.Necrotic,"Necromantic Tether");
+        if(Has(C.Wizard,3,"Transmuter") && stone!=D.Unknown)result.Grant(stone,"Transmuter’s Stone");
+        if(Has(C.Ranger,7,"Winter Walker"))result.Grant(D.Cold,"Winter Mantle");
+        if(Has(C.Ranger,7,"Hollow Warden"))result.Grant(D.Necrotic,"Deathless Bark");
         const D physical=D.Bludgeoning|D.Piercing|D.Slashing;
         if(build.HasFeat("Boon of Energy Resistance"))result.Grant(D.Fire|D.Cold|D.Lightning|D.Thunder|D.Acid,"Boon of Energy Resistance");
         if(build.HasFeat("Heavy Armor Master") && HeavyFeatArmor)result.Grant(physical,"Heavy Armor Master");

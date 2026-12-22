@@ -111,7 +111,7 @@ public sealed class BestiaryGuards : SitePartWorker
         var levels=new RaidLevels(new[]{rank});
         foreach(var member in AdventurerParty.Plan(guards,guards.Count,levels,float.MaxValue))
             member.pawn.GetComp<OriginComp>()?.MakeAdventurer(member.path,member.rank,
-                OriginComp.RaidSubclass(member.path,Rand.Range(0,12)));
+                OriginComp.RaidSubclass(member.path,Rand.Range(0,OriginComp.RaidBranchCount(member.path))));
         LordMaker.MakeNewLord(faction,new LordJob_DefendPoint(guards[0].Position,8f,26f),map,guards);
     }
 }

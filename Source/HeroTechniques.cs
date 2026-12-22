@@ -159,7 +159,7 @@ public sealed partial class OriginComp
     void OpeningStrike(Pawn victim,ref DamageInfo hit,bool melee){
         if(!Active || !Ready || victim.Downed || victim.Dead)return;
         disguiseUntil=0;
-        if(melee){StunningHit(victim,hit.Amount);DisciplineHit(victim);}
+        if(melee){SongStrike(ref hit);StunningHit(victim,hit.Amount);DisciplineHit(victim);}
         int extra=0;
         if(melee && frenzy && Raging && frenzyReady<=PowerTick && Build.Subclass(C.Barbarian)=="Berserker"){
             extra=3+Build.Rank(C.Barbarian)/3;
@@ -173,6 +173,7 @@ public sealed partial class OriginComp
                 if(assassinate && unaware && Build.Subclass(C.Rogue)=="Assassin")extra+=4;
                 sneakReady=PowerTick+360;
                 CunningHit(victim,ref extra);
+                OccultSneak(victim,ref extra);
             }
         }
         if(extra>0){

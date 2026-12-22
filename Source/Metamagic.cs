@@ -63,6 +63,8 @@ public sealed partial class OriginComp
     bool TwinValid(string id,Pawn first,Pawn p)=>p!=null && p!=first && p!=Caster && p.Spawned &&
         !p.Dead && !p.Downed && p.Map==Caster.Map && p.HostileTo(Caster) && !p.IsPrisoner &&
         p.GetComp<OriginComp>()!=null && (id!="hold" || !p.stances.stunner.Stunned) && DivineTarget(id,p,false);
+    Pawn SplitHold(Pawn primary)=>primary!=null && School("Enchanter",6) && primary.HostileTo(Caster)
+        ?PrayerEnemies(primary,4).FirstOrDefault(p=>TwinValid("hold",primary,p)):null;
     void PlanMeta(string id,int rank,Pawn primary=null,bool automatic=false){
         var s=Ledger;
         s.meta=0;s.metaPrice=0;s.twin=null;
@@ -78,7 +80,8 @@ public sealed partial class OriginComp
         foreach(var option in MetaPriority){
             if((plan&option)==0 || points<s.metaPrice || CountMeta((Meta)s.meta)>=MetaLimit)continue;
             if(option==Meta.Twinned){
-                if(primary==null)continue;
+                // A nearby second target is already covered by Split Enchantment.
+                if(primary==null || id=="hold" && SplitHold(primary)!=null)continue;
                 s.twin=Caster.Map.mapPawns.AllPawnsSpawned.Where(p=>TwinValid(id,primary,p))
                     .OrderBy(p=>p.Position.DistanceToSquared(primary.Position)).ThenBy(p=>p.thingIDNumber).FirstOrDefault();
                 if(s.twin==null)continue;

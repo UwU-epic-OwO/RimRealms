@@ -51,6 +51,7 @@ public sealed partial class OriginComp
         "abjureFoes"=>KnightRank>=9,
         "sacredBlade"=>KnightRank>=3 && Oath==DevotionOath,
         "peerless"=>KnightRank>=3 && Oath==GloryOath,
+        "xmEfreet"=>KnightRank>=3 && Oath==GenieOath,
         "rootsOath"=>KnightRank>=3 && Oath==AncientsOath,
         "vowFoe"=>KnightRank>=3 && Oath==VengeanceOath,
         _=>false
@@ -62,7 +63,7 @@ public sealed partial class OriginComp
         _=>("paladinChannel",PledgeMax)
     };
     int ReviewEnd(string id)=>id switch{
-        "sacredBlade" or "peerless" or "vowFoe"=>pledgeEnd,
+        "sacredBlade" or "peerless" or "vowFoe" or "xmEfreet"=>pledgeEnd,
         "duplicity"=>doubleEnd,
         "natureVeil"=>cloakEnd,
         "seaWrath" or "starsArcher" or "starsChalice" or "starsDragon"=>circleEnd,
@@ -111,6 +112,10 @@ public sealed partial class OriginComp
         devotionLock=PowerTick+360;
         switch(id){
             case "preserveLife":PreserveLife();break;
+            case "xmEfreet":
+                pledgeEnd=PowerTick+1800;
+                if(KnightRank>=15)GrantTemp(20,"Dao's Shelter",pledgeEnd);
+                break;
             case "duplicity":StartDouble();break;
             case "sacredBlade":sacredWeapon=Caster.equipment.Primary;pledgeEnd=PowerTick+1800;break;
             case "divineSpark":
@@ -193,6 +198,7 @@ public sealed partial class OriginComp
     }
     void ReviewDefense(ref DamageInfo hit){
         if(hit.Amount<=0 || hit.Instigator is not Pawn foe || !foe.HostileTo(Caster) || !Active || LostTraining)return;
+        GraveSentinel(ref hit);
         if(cloakEnd>PowerTick && RangerLevel>=14 && hit.Def.isRanged && !hit.Def.isExplosive)hit.SetAmount(hit.Amount*.25f);
         if(circleEnd>PowerTick && PathIs(C.Druid,14,"Stars") && hit.Def.armorCategory?.defName is "Sharp" or "Blunt")
             hit.SetAmount(hit.Amount*.5f);
@@ -240,6 +246,7 @@ public sealed partial class OriginComp
         ("abjureFoes","Abjure Foes",FeatureArt.Boon,"Frighten the closest visible foes within 8 cells for 5s. Affect up to your Charisma modifier, minimum one. Wisdom negates."),
         ("sacredBlade","Sacred Weapon",FeatureArt.Attack,"For 30s gain 30% melee hit chance and add 6 radiant damage to weapon hits. Ends if you put the weapon away."),
         ("peerless","Peerless Athlete",41,"For 30s move 40% faster and carry twice as much."),
+        ("xmEfreet","Efreeti's Gift",FeatureArt.Fireball,"Spend Channel Divinity to add 8 fire damage to weapon hits for 30 seconds, at most once every 3 seconds."),
         ("rootsOath","Nature's Wrath",31,"Restrain visible foes within 4 cells for 3s. They can attack at −4 accuracy and have disadvantage on Dexterity saves. Strength negates."),
         ("vowFoe","Vow of Enmity",49,"Choose a foe within 12 cells. For 30s your weapon hits deal 12 extra radiant damage against it. When it falls, the vow passes to the nearest visible foe in range for the remaining duration.")
     };

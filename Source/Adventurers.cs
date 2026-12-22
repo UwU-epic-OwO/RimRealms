@@ -14,6 +14,7 @@ public sealed partial class OriginComp
 
     // A bond and its companion require their own raid budget and lifecycle.
     static readonly string[] raidRangers=ClassCatalog.Options(C.Ranger).Where(s=>s!="Beast Master").ToArray();
+    internal static int RaidBranchCount(C path)=>path==C.Ranger?raidRangers.Length:ClassCatalog.Options(path).Length;
     internal static string RaidSubclass(C path,int seed){
         var choices=path==C.Ranger?raidRangers:ClassCatalog.Options(path);
         return choices[unchecked((uint)seed)%(uint)choices.Length];

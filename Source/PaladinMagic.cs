@@ -58,6 +58,7 @@ public sealed partial class OriginComp
             (GloryOath,"MeleeDamageFactor")=>1.6,
             (GloryOath,"MeleeCooldownFactor" or "RangedCooldownFactor")=>.6,
             (AncientsOath,"MeleeCooldownFactor")=>.6,
+            (GenieOath,"MoveSpeed")=>1.5,
             (VengeanceOath,"MoveSpeed")=>1.8,
             (VengeanceOath,"MeleeDamageFactor")=>1.5,
             (VengeanceOath,"IncomingDamageFactor")=>.65,
@@ -69,6 +70,7 @@ public sealed partial class OriginComp
         DevotionOath=>("Holy Nimbus","Deal 8 radiant damage each second to visible enemies within 6 cells.",123),
         GloryOath=>("Living Legend","Gain +5 to saves, deal 60% more melee damage and recover 40% faster between attacks.",FeatureArt.Champion),
         AncientsOath=>("Elder Champion","Heal 4 injury points every second and reduce melee recovery time by 40%.",110),
+        GenieOath=>("Marid Ascendant","Move 50% faster and heal 3 injury points each second.",110),
         _=>("Avenging Angel","Move 80% faster, hit 50% harder in melee and take 35% less damage.",111)
     };
 
@@ -105,6 +107,7 @@ public sealed partial class OriginComp
         if(PowerTick>=oathPulse && oathPulse<=oathEnd){
             oathPulse=PowerTick+60;
             if(Oath==AncientsOath)HealWounds(Caster,4);
+            else if(Oath==GenieOath)HealWounds(Caster,3);
             else if(Oath==DevotionOath && !Caster.WorkTagIsDisabled(WorkTags.Violent))
                 foreach(var enemy in PrayerEnemies(Caster,6))
                     PrayerHit(enemy,"smite",RadiantDamage,8);

@@ -13,6 +13,10 @@ public sealed partial class OriginComp
     bool invoke,blessing;
     void ExposeTalents(){
         ExposeArcaneFinish();
+        ExposeExpansionWizard();
+        ExposeExpansionMartial();
+        ExposeExpansionDivine();
+        ExposeExpansionOccult();
         Scribe_Values.Look(ref tranceEnd,"rrTrance");
         Scribe_Values.Look(ref fleshEnd,"rrFlesh");
         Scribe_Values.Look(ref innateEnd,"rrInnate");
@@ -29,7 +33,7 @@ public sealed partial class OriginComp
         if(ticks<=0 || !Active)return ticks;
         int i=SpellLists.Index(id);
         if(spells?.cast==id && (spells.meta&(int)Meta.Quickened)!=0)ticks=Math.Max(1,ticks/(Sorcerer>=10?3:2));
-        if(i>=0 && Wizard>=3 && (Build.Subclass(C.Wizard)==Pages[i].school ||
+        if(i>=0 && Wizard>=3 && (SavantSchool==Pages[i].school ||
             Build.Subclass(C.Wizard)=="Divination" && SaveAbility(id)!=null))
             ticks=Math.Max(1,ticks*3/4);
         return ticks;
@@ -53,6 +57,7 @@ public sealed partial class OriginComp
         }
         if(LineageGift(id,rank,spend) is string inherited)return inherited;
         if(!Active)return null;
+        if(WizardSchoolGift(id,rank,spend) is string schoolGift)return schoolGift;
         if(id=="fey" && rank==3 && FeyGift(spend))return "Fey Reinforcements";
         if(PatronFree(id,rank,spend) is string patron)return patron;
         bool From(C c)=>(SpellSources[i]&(1<<(int)c))!=0;
@@ -90,6 +95,8 @@ public sealed partial class OriginComp
     }
     void WardImpact(ref DamageInfo hit,ref bool absorbed){
         if(!DirectImpact(hit))return;
+        WizardReaction(ref hit,ref absorbed);
+        if(absorbed)return;
         if(Active && PathIs(C.Wizard,10,"Illusion") && (images==0 || imagesEnd<=PowerTick) && hit.Amount>=15 && !AutoPaused && SpendCharge("double",1)){
             hit.SetAmount(0);
             absorbed=true;
@@ -113,6 +120,7 @@ public sealed partial class OriginComp
     }
     void TalentRelease(string id,int rank){
         if(!Active || rank<=0 || Ritual(id,rank))return;
+        WizardRelease(id,rank);
         int i=SpellLists.Index(id);
         if(i<0)return;
         if(PathIs(C.Wizard,3,"Abjuration") && Pages[i].school=="Abjuration"){
@@ -134,6 +142,7 @@ public sealed partial class OriginComp
             Cue(BattleCue.Kindle);
         }
         WarlockRelease(id,rank);
+        OccultRelease(i,id,rank);
         NatureRelease(id,rank);
     }
     int FontRank{
@@ -200,5 +209,9 @@ public sealed partial class OriginComp
             "Spend one Channel Divinity instead of a slot on your next Bless or Spiritual Weapon at base rank. Press again to cancel.",
             "channel",ChannelMax,()=>blessing=!blessing,!blessing && Charges("channel",ChannelMax)==0?"No Channel Divinity":null,armed:blessing,price:0);
         foreach(var action in ArcaneFinishActions())yield return action;
+        foreach(var action in ExpansionWizardActions())yield return action;
+        foreach(var action in ExpansionMartialActions())yield return action;
+        foreach(var action in ExpansionDivineActions())yield return action;
+        foreach(var action in ExpansionOccultActions())yield return action;
     }
 }

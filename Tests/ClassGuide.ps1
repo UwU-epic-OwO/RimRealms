@@ -12,7 +12,7 @@ function Get-GuideHelper($file,$start,$end) {
     if ($first -lt 0 -or $last -le $first) { throw "Cannot locate $start in $file" }
     $code.Substring($first,$last-$first).Replace('internal static','public static')
 }
-$catalog = foreach ($file in 'Experience','ChoiceGrants','ClassCatalog','MagicClasses','Martial','ClassDecisions') {
+$catalog = foreach ($file in 'Experience','ChoiceGrants','ClassCatalog','MagicClasses','ExpansionCatalog','Martial','ClassDecisions') {
     (Read-GuideSource $file).Split('namespace RimDND;',[StringSplitOptions]::None)[1]
 }
 $domain = @"
@@ -316,7 +316,7 @@ foreach ($path in $paths) {
 }
 Write-GuideLine
 Write-GuideLine '_Generated from the mod catalog with Tests/ClassGuide.ps1._'
-if ($paths.Count -ne 12 -or $subCount -ne 48 -or !$decisionCount -or $reservedCount) { throw 'Incomplete class guide' }
+if ($paths.Count -ne 12 -or $subCount -ne 70 -or !$decisionCount -or $reservedCount) { throw 'Incomplete class guide' }
 foreach ($path in $paths) {
     $start = $lines.IndexOf("## $path")
     $end = $lines.IndexOf("### $([RimDND.ClassCatalog]::Options($path)[0])",$start)

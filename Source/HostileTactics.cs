@@ -30,6 +30,9 @@ public sealed partial class OriginComp
         bool hurt=recentCombat>=0 && PowerTick-recentCombat<=300;
         bool inReach=best<=2;
         bool threatened=inReach || hurt || FightingUs(closest);
+        if(best<=64 && School("Bladesinger") && StartSong())return true;
+        if(best<=25 && School("Enchanter") && WizardGaze(closest))return true;
+        if(best<=324 && OccultRaid(closest,threatened))return true;
         bool Wounded(Pawn p)=>WorstWound(p) is Hediff_Injury h && (h.Severity>=4 || BleedingPatient(p));
         if(BarbarianRank>0){
             if(!Raging && best<=81 && TryHero(C.Barbarian))return true;
@@ -64,6 +67,8 @@ public sealed partial class OriginComp
                     if(landing.InBounds(Caster.Map) && ShadowStep(landing))return true;
                 }
             if(inReach && TryHero(C.Monk))return true;
+            if(!inReach && best<=100 && PathIs(C.Monk,3,"Warrior of the Mystic Arts") &&
+                Charges("focus",HeroCapacity(C.Monk))>2 && DistantPalm(closest))return true;
             if(!inReach && moving && best<=144 && Charges("focus",HeroCapacity(C.Monk))>1 &&
                 !Running(C.Monk) && StartTechnique(Step))return true;
             return threatened && (hurt || Caster.health.summaryHealth.SummaryHealthPercent<.8f) && StartTechnique(Defense);
@@ -96,11 +101,13 @@ public sealed partial class OriginComp
             return Oath switch{
                 DevotionOath=>ReviewUse("sacredBlade"),
                 GloryOath=>ReviewUse("peerless"),
+                GenieOath=>ReviewUse("xmEfreet"),
                 AncientsOath=>best<=16 && ReviewArea("rootsOath").All(AdventurerFoe) && ReviewUse("rootsOath"),
                 VengeanceOath=>ReviewUse("vowFoe",closest),
                 _=>false
             };
         }
+        if(best<=144 && RaidDivinePower(closest))return true;
         if(WarCleric && RaidWarPriest(closest,best))return true;
         if(build.Rank(C.Bard)>0 && HeroProblem(C.Bard)==null){
             var ally=Caster.Map.mapPawns.SpawnedPawnsInFaction(Caster.Faction)

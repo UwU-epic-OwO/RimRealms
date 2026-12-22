@@ -4362,4 +4362,251 @@
   <RRText_PartyGone>A passenger is no longer in reach. Select your travellers again.</RRText_PartyGone>
   <RRText_LandingGone>The destination is no longer available.</RRText_LandingGone>
   <RRText_NoPreparationRoom>No room to prepare another spell. Select a spell to swap.</RRText_NoPreparationRoom>
+  <RRText_College_of_the_Moon_bf9cb1871>College of the Moon</RRText_College_of_the_Moon_bf9cb1871>
+  <RRText_College_of_Spirits_cb72f30e1>College of Spirits</RRText_College_of_Spirits_cb72f30e1>
+  <RRText_Knowledge_dcb3e1c00>Knowledge</RRText_Knowledge_dcb3e1c00>
+  <RRText_Grave_72fddc2b9>Grave</RRText_Grave_72fddc2b9>
+  <RRText_Moonlit_March_414fd7473>Moonlit March</RRText_Moonlit_March_414fd7473>
+  <RRText_Spend_1_Inspiration_Visi_96e807587>Spend 1 Inspiration. Visible classed allies within 6 cells gain temporary HP equal to your Inspiration die size for 12s and move 40% faster for 6s.</RRText_Spend_1_Inspiration_Visi_96e807587>
+  <RRText_Waxing_Moon_69134b608>Waxing Moon</RRText_Waxing_Moon_69134b608>
+  <RRText_Moonlit_March_heals_up_t_e62883adf>Moonlit March heals up to 6 injury points per ally.</RRText_Moonlit_March_heals_up_t_e62883adf>
+  <RRText_Moonlit_Doubles_a5329afe4>Moonlit Doubles</RRText_Moonlit_Doubles_a5329afe4>
+  <RRText_Moonlit_March_gives_alli_dc2939cee>Moonlit March gives allies without Mirror Image one double for 12s to intercept the next direct hit.</RRText_Moonlit_March_gives_alli_dc2939cee>
+  <RRText_Tale_of_the_Healer_6c3c95acf>Tale of the Healer</RRText_Tale_of_the_Healer_6c3c95acf>
+  <RRText_Spend_1_Inspiration_to_h_0e3615ea1>Spend 1 Inspiration to heal a visible wounded ally within 12 cells for twice your Inspiration die size.</RRText_Spend_1_Inspiration_to_h_0e3615ea1>
+  <RRText_Tale_of_the_Avenger_b86096854>Tale of the Avenger</RRText_Tale_of_the_Avenger_b86096854>
+  <RRText_Spend_1_Inspiration_to_d_3bb6c7258>Spend 1 Inspiration to deal twice your Inspiration die size in radiant damage to a visible enemy within 12 cells. Wisdom halves damage.</RRText_Spend_1_Inspiration_to_d_3bb6c7258>
+  <RRText_Spiritual_Focus_118eb5f5f>Spiritual Focus</RRText_Spiritual_Focus_118eb5f5f>
+  <RRText_Both_tales_add_6_points__7c4e4ff23>Both tales add 6 points to healing or damage before saves.</RRText_Both_tales_add_6_points__7c4e4ff23>
+  <RRText_Mystical_Connection_238bcf6c2>Mystical Connection</RRText_Mystical_Connection_238bcf6c2>
+  <RRText_The_Healer_also_grants_1_afa5ac115>The Healer also grants 12 temporary HP for 30s. The Avenger marks the foe for 10s, increasing the next direct hit by 50%.</RRText_The_Healer_also_grants_1_afa5ac115>
+  <RRText_Knowledge_of_the_Ages_44b97d128>Knowledge of the Ages</RRText_Knowledge_of_the_Ages_44b97d128>
+  <RRText_Spend_1_Channel_Divinity_717def81c>Spend 1 Channel Divinity to grant Guidance to visible classed allies within 8 cells. Work speed increases by 25% for 1 game hour.</RRText_Spend_1_Channel_Divinity_717def81c>
+  <RRText_Shared_Insight_d5d37a9ba>Shared Insight</RRText_Shared_Insight_d5d37a9ba>
+  <RRText_Knowledge_of_the_Ages_al_654cc8c71>Knowledge of the Ages also grants Bless for 30s.</RRText_Knowledge_of_the_Ages_al_654cc8c71>
+  <RRText_Visions_of_the_Past_3da4c49c5>Visions of the Past</RRText_Visions_of_the_Past_3da4c49c5>
+  <RRText_Knowledge_of_the_Ages_re_631615a7e>Knowledge of the Ages reaches 16 cells and its Guidance lasts 4 game hours.</RRText_Knowledge_of_the_Ages_re_631615a7e>
+  <RRText_Path_to_the_Grave_0dca7552d>Path to the Grave</RRText_Path_to_the_Grave_0dca7552d>
+  <RRText_Spend_1_Channel_Divinity_b8ae2779e>Spend 1 Channel Divinity to mark a visible enemy within 12 cells for 10s. The next direct hit deals 50% more damage. Does not stack with Guiding Bolt.</RRText_Spend_1_Channel_Divinity_b8ae2779e>
+  <RRText_Sentinel_at_Death_s_Door_5588d76ea>Sentinel at Death’s Door</RRText_Sentinel_at_Death_s_Door_5588d76ea>
+  <RRText_Once_every_12s_halve_a_d_5cdc386a9>Once every 12s, halve a direct hostile hit of at least 16 damage against you.</RRText_Once_every_12s_halve_a_d_5cdc386a9>
+  <RRText_Keeper_of_Souls_3707a3019>Keeper of Souls</RRText_Keeper_of_Souls_3707a3019>
+  <RRText_Path_to_the_Grave_also_h_990b81add>Path to the Grave also heals up to 17 injury points on the most severely wounded visible ally within 12 cells.</RRText_Path_to_the_Grave_also_h_990b81add>
+  <RRText_Arcane_Abjuration_6d0ebc4d2>Arcane Abjuration</RRText_Arcane_Abjuration_6d0ebc4d2>
+  <RRText_Spend_1_Channel_Divinity_401347428>Spend 1 Channel Divinity to silence a visible enemy within 12 cells for 6s. Summons and otherworldly creatures are also stunned for 3s. Wisdom negates both effects.</RRText_Spend_1_Channel_Divinity_401347428>
+  <RRText_Unbinding_Word_40eea8c9a>Unbinding Word</RRText_Unbinding_Word_40eea8c9a>
+  <RRText_Arcane_Abjuration_works__1c591ce1a>Arcane Abjuration works while silenced and clears silence from you and visible classed allies within 6 cells, even on a successful save.</RRText_Arcane_Abjuration_works__1c591ce1a>
+  <RRText_Arcane_Mastery_b9cc3fc8e>Arcane Mastery</RRText_Arcane_Mastery_b9cc3fc8e>
+  <RRText_Choose_one_Wizard_spell__eb67f63ae>Choose one Wizard spell of each rank from 6 through 9. They are always prepared as Cleric spells. Arcane Abjuration also deals 24 radiant damage, halved on a successful save.</RRText_Choose_one_Wizard_spell__eb67f63ae>
+  <RRText_Lunar_Repertoire_5b5fd0184>Lunar Repertoire</RRText_Lunar_Repertoire_5b5fd0184>
+  <RRText_Guiding_Bolt_Fog_Cloud_a_b233cac98>Guiding Bolt, Fog Cloud and Misty Step are available in your Bard spellbook.</RRText_Guiding_Bolt_Fog_Cloud_a_b233cac98>
+  <RRText_Guiding_Whispers_47330a072>Guiding Whispers</RRText_Guiding_Whispers_47330a072>
+  <RRText_Guidance_Spare_the_Dying_a06c5ad52>Guidance, Spare the Dying and Spirit Guardians are available in your Bard spellbook as their ranks unlock.</RRText_Guidance_Spare_the_Dying_a06c5ad52>
+  <RRText_Knowledge_Domain_Spells_3c3a49d6f>Knowledge Domain Spells</RRText_Knowledge_Domain_Spells_3c3a49d6f>
+  <RRText_Your_Cleric_spellbook_ad_d73586225>Your Cleric spellbook adds Identify, Arcane Eye and Contact Other Plane as their ranks unlock.</RRText_Your_Cleric_spellbook_ad_d73586225>
+  <RRText_Grave_Domain_Spells_b96ef54d8>Grave Domain Spells</RRText_Grave_Domain_Spells_b96ef54d8>
+  <RRText_Your_Cleric_spellbook_ad_59005b1a2>Your Cleric spellbook adds False Life, Ray of Enfeeblement, Vampiric Touch and Blight as their ranks unlock.</RRText_Your_Cleric_spellbook_ad_59005b1a2>
+  <RRText_Arcana_Domain_Spells_e0470c9dc>Arcana Domain Spells</RRText_Arcana_Domain_Spells_e0470c9dc>
+  <RRText_Your_Cleric_spellbook_ad_b0f6ce0e1>Your Cleric spellbook adds Mage Hand, Shield, Mirror Image, Haste, Dimension Door and Steel Wind Strike as their ranks unlock.</RRText_Your_Cleric_spellbook_ad_b0f6ce0e1>
+  <RRText_Arcane_Mastery_VI_1990ecabb>Arcane Mastery VI</RRText_Arcane_Mastery_VI_1990ecabb>
+  <RRText_Arcane_Mastery_VII_6dec31f6f>Arcane Mastery VII</RRText_Arcane_Mastery_VII_6dec31f6f>
+  <RRText_Arcane_Mastery_VIII_671c86c1b>Arcane Mastery VIII</RRText_Arcane_Mastery_VIII_671c86c1b>
+  <RRText_Arcane_Mastery_IX_fce53c130>Arcane Mastery IX</RRText_Arcane_Mastery_IX_fce53c130>
+  <RRText_Banneret_4673881db>Banneret</RRText_Banneret_4673881db>
+  <RRText_Rallying_Cry_bb83f798e>Rallying Cry</RRText_Rallying_Cry_bb83f798e>
+  <RRText_Second_Wind_also_heals_u_72b1ef292>Second Wind also heals up to three wounded allies in sight within 8 cells for your Fighter level each.</RRText_Second_Wind_also_heals_u_72b1ef292>
+  <RRText_Royal_Envoy_0f9982feb>Royal Envoy</RRText_Royal_Envoy_0f9982feb>
+  <RRText_Gain_20_social_impact_an_2dbcdcbd9>Gain 20% social impact and 10% negotiation ability.</RRText_Gain_20_social_impact_an_2dbcdcbd9>
+  <RRText_Inspiring_Surge_8397af132>Inspiring Surge</RRText_Inspiring_Surge_8397af132>
+  <RRText_Action_Surge_also_grants_8102dd7ab>Action Surge also grants up to three visible allies within 8 cells 12 temporary HP for 30 seconds.</RRText_Action_Surge_also_grants_8102dd7ab>
+  <RRText_United_Front_0f8033c9f>United Front</RRText_United_Front_0f8033c9f>
+  <RRText_Rallying_Cry_and_Inspiri_4899afcce>Rallying Cry and Inspiring Surge reach six allies within 12 cells.</RRText_Rallying_Cry_and_Inspiri_4899afcce>
+  <RRText_Lasting_Inspiration_d14a2d909>Lasting Inspiration</RRText_Lasting_Inspiration_d14a2d909>
+  <RRText_Inspiring_Surge_grants_2_59351951e>Inspiring Surge grants 24 temporary HP and also protects you.</RRText_Inspiring_Surge_grants_2_59351951e>
+  <RRText_Arcane_Archer_508550ae2>Arcane Archer</RRText_Arcane_Archer_508550ae2>
+  <RRText_Arcane_Shot_9b6797e54>Arcane Shot</RRText_Arcane_Shot_9b6797e54>
+  <RRText_Magic_Arrow_3e1b84a78>Magic Arrow</RRText_Magic_Arrow_3e1b84a78>
+  <RRText_Gain_12_shooting_accurac_cb21ea548>Gain 12% shooting accuracy.</RRText_Gain_12_shooting_accurac_cb21ea548>
+  <RRText_Seeking_Burst_418802ae2>Seeking Burst</RRText_Seeking_Burst_418802ae2>
+  <RRText_Bursting_Shot_can_hit_fo_8a4b3eac6>Bursting Shot can hit four additional foes instead of two.</RRText_Bursting_Shot_can_hit_fo_8a4b3eac6>
+  <RRText_Ever_Ready_Shot_faeaaa3f4>Ever-Ready Shot</RRText_Ever_Ready_Shot_faeaaa3f4>
+  <RRText_Arcane_Shot_recharges_in_ac8d00f8b>Arcane Shot recharges in 6 seconds.</RRText_Arcane_Shot_recharges_in_ac8d00f8b>
+  <RRText_Perfect_Arcane_Shot_bcb8e3aa2>Perfect Arcane Shot</RRText_Perfect_Arcane_Shot_bcb8e3aa2>
+  <RRText_Warrior_of_the_Mystic_Ar_023c84f8a>Warrior of the Mystic Arts</RRText_Warrior_of_the_Mystic_Ar_023c84f8a>
+  <RRText_Mystic_Flurry_8cafb34e2>Mystic Flurry</RRText_Mystic_Flurry_8cafb34e2>
+  <RRText_Distant_Palm_e1e50caca>Distant Palm</RRText_Distant_Palm_e1e50caca>
+  <RRText_Spend_2_Focus_to_strike__c293a78ed>Spend 2 Focus to strike a visible foe within 10 cells for 12 force damage. Knock it prone for 2 seconds on a failed Dexterity save. Recharges in 8 seconds.</RRText_Spend_2_Focus_to_strike__c293a78ed>
+  <RRText_During_Flurry_of_Blows_a_b453c3a87>During Flurry of Blows, a melee hit adds 8 force damage every 4 seconds.</RRText_During_Flurry_of_Blows_a_b453c3a87>
+  <RRText_Weave_Guard_7aa738e8f>Weave Guard</RRText_Weave_Guard_7aa738e8f>
+  <RRText_Starting_Flurry_of_Blows_4da5fc22d>Starting Flurry of Blows grants 10 temporary HP for 12 seconds.</RRText_Starting_Flurry_of_Blows_4da5fc22d>
+  <RRText_Echoing_Palm_c40641941>Echoing Palm</RRText_Echoing_Palm_c40641941>
+  <RRText_Mystic_Flurry_also_strik_969e02977>Mystic Flurry also strikes the nearest other visible enemy within 4 cells of the target.</RRText_Mystic_Flurry_also_strik_969e02977>
+  <RRText_Perfect_Resonance_ec42973d2>Perfect Resonance</RRText_Perfect_Resonance_ec42973d2>
+  <RRText_Mystic_Flurry_deals_16_f_fc46f48f6>Mystic Flurry deals 16 force damage per target and Weave Guard grants 20 temporary HP.</RRText_Mystic_Flurry_deals_16_f_fc46f48f6>
+  <RRText_Oath_of_the_Noble_Genies_ace4d4745>Oath of the Noble Genies</RRText_Oath_of_the_Noble_Genies_ace4d4745>
+  <RRText_Genie_Spells_b58ff685a>Genie Spells</RRText_Genie_Spells_b58ff685a>
+  <RRText_Prepare_Thunderwave_Mist_857bb76a6>Prepare Thunderwave, Misty Step, Fireball and Ice Storm at Paladin levels 3, 5, 9 and 13.</RRText_Prepare_Thunderwave_Mist_857bb76a6>
+  <RRText_Efreeti_s_Gift_c337beadc>Efreeti's Gift</RRText_Efreeti_s_Gift_c337beadc>
+  <RRText_Spend_Channel_Divinity_t_be54b0d2f>Spend Channel Divinity to add 8 fire damage to weapon hits for 30 seconds, at most once every 3 seconds.</RRText_Spend_Channel_Divinity_t_be54b0d2f>
+  <RRText_Aura_of_the_Djinni_14b996889>Aura of the Djinni</RRText_Aura_of_the_Djinni_14b996889>
+  <RRText_You_and_allies_in_your_a_6fc6ab10a>You and allies in your aura take half lightning and thunder damage.</RRText_You_and_allies_in_your_a_6fc6ab10a>
+  <RRText_Dao_s_Shelter_0a3acf634>Dao's Shelter</RRText_Dao_s_Shelter_0a3acf634>
+  <RRText_Efreeti_s_Gift_also_gran_273da9f96>Efreeti's Gift also grants you 20 temporary HP for 30 seconds.</RRText_Efreeti_s_Gift_also_gran_273da9f96>
+  <RRText_Marid_Ascendant_198df82a3>Marid Ascendant</RRText_Marid_Ascendant_198df82a3>
+  <RRText_Once_per_day_for_60_seco_a7f67d026>Once per day for 60 seconds, move 50% faster and heal 3 injury points each second.</RRText_Once_per_day_for_60_seco_a7f67d026>
+  <RRText_Winter_Walker_822d8ca46>Winter Walker</RRText_Winter_Walker_822d8ca46>
+  <RRText_Winter_Spells_5b137753f>Winter Spells</RRText_Winter_Spells_5b137753f>
+  <RRText_Prepare_Mage_Armor_Hold__1bb26902e>Prepare Mage Armor, Hold Person and Ice Storm at Ranger levels 3, 5 and 13.</RRText_Prepare_Mage_Armor_Hold__1bb26902e>
+  <RRText_Rime_Strike_60bedc7b9>Rime Strike</RRText_Rime_Strike_60bedc7b9>
+  <RRText_Every_6_seconds_a_weapon_fecd25fb3>Every 6 seconds, a weapon hit adds 6 cold damage and stops movement for 2 seconds. A Constitution save prevents the stop.</RRText_Every_6_seconds_a_weapon_fecd25fb3>
+  <RRText_Winter_Mantle_e60a79732>Winter Mantle</RRText_Winter_Mantle_e60a79732>
+  <RRText_Take_half_cold_damage_8087ab381>Take half cold damage.</RRText_Take_half_cold_damage_8087ab381>
+  <RRText_Spreading_Frost_9b9d8639a>Spreading Frost</RRText_Spreading_Frost_9b9d8639a>
+  <RRText_Rime_Strike_deals_10_col_5cc8b216c>Rime Strike deals 10 cold damage and also affects up to two other visible foes within 3 cells of the target.</RRText_Rime_Strike_deals_10_col_5cc8b216c>
+  <RRText_Glacial_Shell_de2479639>Glacial Shell</RRText_Glacial_Shell_de2479639>
+  <RRText_Rime_Strike_grants_you_1_e3a3dc8ba>Rime Strike grants you 10 temporary HP for 6 seconds.</RRText_Rime_Strike_grants_you_1_e3a3dc8ba>
+  <RRText_Hollow_Warden_6af635867>Hollow Warden</RRText_Hollow_Warden_6af635867>
+  <RRText_Hollow_Spells_8fcd72cbc>Hollow Spells</RRText_Hollow_Spells_8fcd72cbc>
+  <RRText_Prepare_False_Life_Web_a_88a49ce9a>Prepare False Life, Web and Blight at Ranger levels 3, 5 and 13.</RRText_Prepare_False_Life_Web_a_88a49ce9a>
+  <RRText_Hollow_Hunger_56b956062>Hollow Hunger</RRText_Hollow_Hunger_56b956062>
+  <RRText_Every_6_seconds_a_weapon_cde36b99d>Every 6 seconds, a weapon hit adds 6 necrotic damage and grants you 5 temporary HP for 12 seconds.</RRText_Every_6_seconds_a_weapon_cde36b99d>
+  <RRText_Deathless_Bark_f17bd01b3>Deathless Bark</RRText_Deathless_Bark_f17bd01b3>
+  <RRText_Take_half_necrotic_damag_bcdc876d7>Take half necrotic damage.</RRText_Take_half_necrotic_damag_bcdc876d7>
+  <RRText_Clutching_Roots_087a30b13>Clutching Roots</RRText_Clutching_Roots_087a30b13>
+  <RRText_Hollow_Hunger_deals_12_n_d61ef31eb>Hollow Hunger deals 12 necrotic damage and restrains the target for 2 seconds on a failed Strength save.</RRText_Hollow_Hunger_deals_12_n_d61ef31eb>
+  <RRText_Renewing_Husk_cb3870687>Renewing Husk</RRText_Renewing_Husk_cb3870687>
+  <RRText_Hollow_Hunger_grants_12__990f19b80>Hollow Hunger grants 12 temporary HP and heals 4 injury points.</RRText_Hollow_Hunger_grants_12__990f19b80>
+  <RRText_Move_50_faster_and_heal__0707224a7>Move 50% faster and heal 3 injury points each second.</RRText_Move_50_faster_and_heal__0707224a7>
+  <RRText_Every_12_seconds_a_range_508c6fad6>Every 12 seconds, a ranged weapon hit adds 8 force damage and triggers one of six shots. Choose in Martial.</RRText_Every_12_seconds_a_range_508c6fad6>
+  <RRText_All_shots_deal_16_force__5438143c4>All shots deal 16 force damage per target instead of 8.</RRText_All_shots_deal_16_force__5438143c4>
+  <RRText_Binding_Shot_3e43e4681>Binding Shot</RRText_Binding_Shot_3e43e4681>
+  <RRText_Restrain_for_3_seconds_u_fdc506516>Restrain for 3 seconds unless the target passes a Strength save.</RRText_Restrain_for_3_seconds_u_fdc506516>
+  <RRText_Bursting_Shot_04b72d42f>Bursting Shot</RRText_Bursting_Shot_04b72d42f>
+  <RRText_Hit_two_other_visible_fo_8b1b0a8af>Hit two other visible foes within 3 cells, or four from Fighter level 10.</RRText_Hit_two_other_visible_fo_8b1b0a8af>
+  <RRText_Dread_Shot_d351b4fd6>Dread Shot</RRText_Dread_Shot_d351b4fd6>
+  <RRText_Frighten_for_3_seconds_u_d14a285fe>Frighten for 3 seconds unless the target passes a Wisdom save.</RRText_Frighten_for_3_seconds_u_d14a285fe>
+  <RRText_Toppling_Shot_3fc1d921e>Toppling Shot</RRText_Toppling_Shot_3fc1d921e>
+  <RRText_Knock_prone_for_2_second_7c4ea4caf>Knock prone for 2 seconds unless the target passes a Dexterity save.</RRText_Knock_prone_for_2_second_7c4ea4caf>
+  <RRText_Warding_Shot_e17753b50>Warding Shot</RRText_Warding_Shot_e17753b50>
+  <RRText_Gain_temporary_HP_equal__1e114e358>Gain temporary HP equal to the shot's base force damage for 12 seconds.</RRText_Gain_temporary_HP_equal__1e114e358>
+  <RRText_Piercing_Shot_6bdf1ae84>Piercing Shot</RRText_Piercing_Shot_6bdf1ae84>
+  <RRText_Use_100_armor_penetratio_cf6997b61>Use 100% armor penetration for the extra force damage.</RRText_Use_100_armor_penetratio_cf6997b61>
+  <RRText_Scion_of_the_Three_723c83339>Scion of the Three</RRText_Scion_of_the_Three_723c83339>
+  <RRText_Threefold_Vow_3461e4ac0>Threefold Vow</RRText_Threefold_Vow_3461e4ac0>
+  <RRText_Cycle_your_Sneak_Attack__5a8b5cab5>Cycle your Sneak Attack blessing in Martial. Bhaal adds 4 damage, Bane stuns for 1 second on a failed Wisdom save, and Myrkul grants 6 temporary HP for 12 seconds.</RRText_Cycle_your_Sneak_Attack__5a8b5cab5>
+  <RRText_Blood_Tithe_26426e32d>Blood Tithe</RRText_Blood_Tithe_26426e32d>
+  <RRText_Sneak_Attack_against_a_f_aba775aee>Sneak Attack against a foe below half health heals up to 4 injury points on you.</RRText_Sneak_Attack_against_a_f_aba775aee>
+  <RRText_Tyrant_s_Decree_2e005fc89>Tyrant’s Decree</RRText_Tyrant_s_Decree_2e005fc89>
+  <RRText_Double_the_effect_of_you_82de42970>Double the effect of your chosen blessing.</RRText_Double_the_effect_of_you_82de42970>
+  <RRText_Unholy_Trinity_6dbba3c43>Unholy Trinity</RRText_Unholy_Trinity_6dbba3c43>
+  <RRText_All_three_blessings_appl_406150c09>All three blessings apply at double strength on every Sneak Attack.</RRText_All_three_blessings_appl_406150c09>
+  <RRText_Wails_from_the_Grave_82f02f108>Wails from the Grave</RRText_Wails_from_the_Grave_82f02f108>
+  <RRText_Sneak_Attack_also_deals__eb5d4b130>Sneak Attack also deals necrotic damage equal to 3 plus half your Rogue level rounded down to the nearest other visible foe within 5 cells of the victim.</RRText_Sneak_Attack_also_deals__eb5d4b130>
+  <RRText_Tokens_of_the_Departed_a444eda96>Tokens of the Departed</RRText_Tokens_of_the_Departed_a444eda96>
+  <RRText_Each_wail_grants_you_8_t_4ea20d9ca>Each wail grants you 8 temporary HP for 12 seconds.</RRText_Each_wail_grants_you_8_t_4ea20d9ca>
+  <RRText_Ghost_Walk_7f5ab8b69>Ghost Walk</RRText_Ghost_Walk_7f5ab8b69>
+  <RRText_Once_a_day_shake_off_hos_59375b4d2>Once a day, shake off hostile aim and halve direct attack damage for 20 seconds.</RRText_Once_a_day_shake_off_hos_59375b4d2>
+  <RRText_Death_s_Friend_6cd016c54>Death’s Friend</RRText_Death_s_Friend_6cd016c54>
+  <RRText_Sneak_Attack_adds_10_dam_fc6195d15>Sneak Attack adds 10 damage to the primary target even without another foe nearby.</RRText_Sneak_Attack_adds_10_dam_fc6195d15>
+  <RRText_Spellfire_be968996c>Spellfire</RRText_Spellfire_be968996c>
+  <RRText_Spellfire_Spells_c9724852d>Spellfire Spells</RRText_Spellfire_Spells_c9724852d>
+  <RRText_Always_prepare_Guiding_B_6df152602>Always prepare Guiding Bolt, Cure Wounds and Flame Strike as their ranks unlock.</RRText_Always_prepare_Guiding_B_6df152602>
+  <RRText_Spellfire_Flare_59497a381>Spellfire Flare</RRText_Spellfire_Flare_59497a381>
+  <RRText_Store_one_spark_per_rank_2f6b723ad>Store one spark per rank of a nonritual Sorcerer spell, up to 5. Spend all sparks to deal 6 radiant damage each to a visible foe within 18 cells.</RRText_Store_one_spark_per_rank_2f6b723ad>
+  <RRText_Restoring_Flame_ce02a35c5>Restoring Flame</RRText_Restoring_Flame_ce02a35c5>
+  <RRText_Each_spark_spent_also_he_ab84793d4>Each spark spent also heals up to 2 of your injury points.</RRText_Each_spark_spent_also_he_ab84793d4>
+  <RRText_Overflowing_Fire_c6fda5cb0>Overflowing Fire</RRText_Overflowing_Fire_c6fda5cb0>
+  <RRText_You_can_hold_up_to_8_spa_70f59de44>You can hold up to 8 sparks.</RRText_You_can_hold_up_to_8_spa_70f59de44>
+  <RRText_Crown_of_Spellfire_dbbb5d8c5>Crown of Spellfire</RRText_Crown_of_Spellfire_dbbb5d8c5>
+  <RRText_A_flare_also_grants_you__8e6031ae8>A flare also grants you 4 temporary HP per spark for 30 seconds.</RRText_A_flare_also_grants_you__8e6031ae8>
+  <RRText_Shadow_4c764cb62>Shadow</RRText_Shadow_4c764cb62>
+  <RRText_Eyes_of_the_Dark_c1b86fe2d>Eyes of the Dark</RRText_Eyes_of_the_Dark_c1b86fe2d>
+  <RRText_Ignore_personal_darkness_1de4a0259>Ignore personal darkness penalties. Always prepare Summon Beast, Vampiric Touch and Black Tentacles as their ranks unlock.</RRText_Ignore_personal_darkness_1de4a0259>
+  <RRText_Hound_of_Ill_Omen_2250ddf35>Hound of Ill Omen</RRText_Hound_of_Ill_Omen_2250ddf35>
+  <RRText_Twice_a_day_mark_a_visib_e583bafcd>Twice a day, mark a visible foe within 18 cells for 12 seconds. Every 3 seconds it takes 5 necrotic damage, doubled while your summoned wolf is within 6 cells.</RRText_Twice_a_day_mark_a_visib_e583bafcd>
+  <RRText_Cloak_of_Dusk_432f0c3ed>Cloak of Dusk</RRText_Cloak_of_Dusk_432f0c3ed>
+  <RRText_In_darkness_direct_attac_b0e2dac10>In darkness, direct attacks deal 25% less damage to you.</RRText_In_darkness_direct_attac_b0e2dac10>
+  <RRText_Umbral_Hunger_4eefa8a78>Umbral Hunger</RRText_Umbral_Hunger_4eefa8a78>
+  <RRText_Each_pulse_of_the_mark_h_93e1c96e8>Each pulse of the mark heals up to 4 of your injury points.</RRText_Each_pulse_of_the_mark_h_93e1c96e8>
+  <RRText_Undead_a5bb60663>Undead</RRText_Undead_a5bb60663>
+  <RRText_Undead_Spells_d7dd6c836>Undead Spells</RRText_Undead_Spells_d7dd6c836>
+  <RRText_Always_prepare_Inflict_W_1d8504a18>Always prepare Inflict Wounds, Animate Dead and Death Ward as their ranks unlock.</RRText_Always_prepare_Inflict_W_1d8504a18>
+  <RRText_Form_of_Dread_04b5d5ece>Form of Dread</RRText_Form_of_Dread_04b5d5ece>
+  <RRText_Twice_a_day_gain_10_temp_b13e078ba>Twice a day, gain 10 temporary HP for 30 seconds. During that time an attacker within 18 cells must pass a Wisdom save or be stunned for 2 seconds on a direct hit. Triggers every 6 seconds at most.</RRText_Twice_a_day_gain_10_temp_b13e078ba>
+  <RRText_Grave_Touched_e0a8f6bf8>Grave Touched</RRText_Grave_Touched_e0a8f6bf8>
+  <RRText_Form_of_Dread_grants_add_26262e06f>Form of Dread grants additional temporary HP equal to your Warlock level.</RRText_Form_of_Dread_grants_add_26262e06f>
+  <RRText_Necrotic_Husk_08f95674a>Necrotic Husk</RRText_Necrotic_Husk_08f95674a>
+  <RRText_Form_of_Dread_reduces_di_1c267a80b>Form of Dread reduces direct attack damage by 30%.</RRText_Form_of_Dread_reduces_di_1c267a80b>
+  <RRText_Spirit_Projection_6201522d1>Spirit Projection</RRText_Spirit_Projection_6201522d1>
+  <RRText_While_in_Form_of_Dread_e_dcd65c480>While in Form of Dread, each nonritual Warlock spell of rank 1 or higher heals up to 10 of your injury points.</RRText_While_in_Form_of_Dread_e_dcd65c480>
+  <RRText_Vestige_12938ce59>Vestige</RRText_Vestige_12938ce59>
+  <RRText_Vestige_Spells_0c8ec2d1e>Vestige Spells</RRText_Vestige_Spells_0c8ec2d1e>
+  <RRText_Always_prepare_Guiding_B_f1210fc93>Always prepare Guiding Bolt, Bless, Lesser Restoration and Spirit Guardians as their ranks unlock.</RRText_Always_prepare_Guiding_B_f1210fc93>
+  <RRText_Relic_Bearer_100c68e63>Relic Bearer</RRText_Relic_Bearer_100c68e63>
+  <RRText_Twice_a_day_grant_a_visi_e5410e97c>Twice a day, grant a visible ally within 18 cells 8 temporary HP plus your Warlock level for 30 seconds. You may choose yourself.</RRText_Twice_a_day_grant_a_visi_e5410e97c>
+  <RRText_Echo_of_Divinity_629cb63a4>Echo of Divinity</RRText_Echo_of_Divinity_629cb63a4>
+  <RRText_Relic_Bearer_also_heals__285fd5827>Relic Bearer also heals up to 8 injury points on its target.</RRText_Relic_Bearer_also_heals__285fd5827>
+  <RRText_Shared_Sanctuary_505f4252d>Shared Sanctuary</RRText_Shared_Sanctuary_505f4252d>
+  <RRText_Protecting_another_pawn__f76ac7618>Protecting another pawn with Relic Bearer also grants you 15 temporary HP for 30 seconds.</RRText_Protecting_another_pawn__f76ac7618>
+  <RRText_Rekindled_Faith_dc986035c>Rekindled Faith</RRText_Rekindled_Faith_dc986035c>
+  <RRText_Relic_Bearer_gains_a_thi_28efdba10>Relic Bearer gains a third daily use and heals up to 20 injury points.</RRText_Relic_Bearer_gains_a_thi_28efdba10>
+  <RRText_Bhaal_c76aeac7c>Bhaal</RRText_Bhaal_c76aeac7c>
+  <RRText_Myrkul_47f522dce>Myrkul</RRText_Myrkul_47f522dce>
+  <RRText_Store_sparks_by_casting__f42559e9d>Store sparks by casting ranked Sorcerer spells.</RRText_Store_sparks_by_casting__f42559e9d>
+  <RRText_Power_already_active_6d37ea01a>Power already active</RRText_Power_already_active_6d37ea01a>
+  <RRText_Conjurer_e32fa0435>Conjurer</RRText_Conjurer_e32fa0435>
+  <RRText_Conjuration_Savant_9a06efcce>Conjuration Savant</RRText_Conjuration_Savant_9a06efcce>
+  <RRText_Conjuration_spells_take__1eb74b525>Conjuration spells take 25% less time to cast.</RRText_Conjuration_spells_take__1eb74b525>
+  <RRText_Benign_Transposition_78fc30574>Benign Transposition</RRText_Benign_Transposition_78fc30574>
+  <RRText_Teleport_to_a_clear_cell_839861602>Teleport to a clear cell or trade places with a willing ally in sight within 12 cells. Two uses per day.</RRText_Teleport_to_a_clear_cell_839861602>
+  <RRText_Distant_Transposition_c4b3a7d3f>Distant Transposition</RRText_Distant_Transposition_c4b3a7d3f>
+  <RRText_Transposition_reaches_24_d444806f2>Transposition reaches 24 cells. Summoned beasts, constructs, celestials, fiends and aberrations gain 30 temporary HP.</RRText_Transposition_reaches_24_d444806f2>
+  <RRText_Focused_Conjuration_404eb89c0>Focused Conjuration</RRText_Focused_Conjuration_404eb89c0>
+  <RRText_Damage_cannot_break_conc_df4796013>Damage cannot break concentration on Conjuration spells.</RRText_Damage_cannot_break_conc_df4796013>
+  <RRText_Splintered_Summons_9b90858b3>Splintered Summons</RRText_Splintered_Summons_9b90858b3>
+  <RRText_Once_per_day_call_a_seco_2809ce5f2>Once per day, call a second spirit alongside a new beast, construct, celestial, fiend or aberration. The echo lasts one hour and holds no slot.</RRText_Once_per_day_call_a_seco_2809ce5f2>
+  <RRText_Enchanter_f1f660216>Enchanter</RRText_Enchanter_f1f660216>
+  <RRText_Enchantment_Savant_3a1367a95>Enchantment Savant</RRText_Enchantment_Savant_3a1367a95>
+  <RRText_Enchantment_spells_take__e216ec3aa>Enchantment spells take 25% less time to cast.</RRText_Enchantment_spells_take__e216ec3aa>
+  <RRText_Hypnotic_Gaze_0be6d1823>Hypnotic Gaze</RRText_Hypnotic_Gaze_0be6d1823>
+  <RRText_Charm_a_hostile_creature_b07023337>Charm a hostile creature within 5 cells for 6 seconds on a failed Wisdom save. Two uses per day.</RRText_Charm_a_hostile_creature_b07023337>
+  <RRText_Split_Enchantment_d80004fbd>Split Enchantment</RRText_Split_Enchantment_d80004fbd>
+  <RRText_Single_target_Enchantmen_6b1078437>Single-target Enchantment control spells also affect a second eligible enemy within 4 cells of the first. Each saves separately.</RRText_Single_target_Enchantmen_6b1078437>
+  <RRText_Instinctive_Charm_28733a2a2>Instinctive Charm</RRText_Instinctive_Charm_28733a2a2>
+  <RRText_Once_per_day_try_to_char_cc5c52817>Once per day, try to charm an attacker within 12 cells to foil a hit of 12 or more damage. Casting a ranked Enchantment restores this reaction.</RRText_Once_per_day_try_to_char_cc5c52817>
+  <RRText_Lingering_Trance_3705f2035>Lingering Trance</RRText_Lingering_Trance_3705f2035>
+  <RRText_Hypnotic_Gaze_lasts_12_s_a7a192b8b>Hypnotic Gaze lasts 12 seconds. Enchantment control spells last 50% longer. Neither changes faction or recruitment status.</RRText_Hypnotic_Gaze_lasts_12_s_a7a192b8b>
+  <RRText_Necromancer_896ae426e>Necromancer</RRText_Necromancer_896ae426e>
+  <RRText_Necromancy_Savant_a706baa3e>Necromancy Savant</RRText_Necromancy_Savant_a706baa3e>
+  <RRText_Necromancy_spells_take_2_0ef13b87f>Necromancy spells take 25% less time to cast.</RRText_Necromancy_spells_take_2_0ef13b87f>
+  <RRText_Necromantic_Tether_b5d62c944>Necromantic Tether</RRText_Necromantic_Tether_b5d62c944>
+  <RRText_Resist_necrotic_damage_C_cec409ffa>Resist necrotic damage. Casting a ranked Necromancy spell mends 5 injury points per rank on allied undead within 12 cells.</RRText_Resist_necrotic_damage_C_cec409ffa>
+  <RRText_Undead_Thralls_6d2f496c7>Undead Thralls</RRText_Undead_Thralls_6d2f496c7>
+  <RRText_Always_prepare_Animate_D_731a83d84>Always prepare Animate Dead. Cast it without a slot once per day unless sustaining it. Your newly raised dead gain 20 temporary HP.</RRText_Always_prepare_Animate_D_731a83d84>
+  <RRText_Harvest_Undead_ee519aa1c>Harvest Undead</RRText_Harvest_Undead_ee519aa1c>
+  <RRText_Dismiss_one_of_your_own__f8cce4eb9>Dismiss one of your own bound dead within 12 cells to heal up to 40 points of fresh injuries. Its gear drops and the corpse remains.</RRText_Dismiss_one_of_your_own__f8cce4eb9>
+  <RRText_Death_s_Master_0ab2a8225>Death’s Master</RRText_Death_s_Master_0ab2a8225>
+  <RRText_Your_newly_raised_dead_g_da8117a44>Your newly raised dead gain 45 temporary HP instead. When slain, they deal 24 necrotic damage to enemies within 4 cells. Dismissal never triggers this burst.</RRText_Your_newly_raised_dead_g_da8117a44>
+  <RRText_Transmuter_a9f66a413>Transmuter</RRText_Transmuter_a9f66a413>
+  <RRText_Transmutation_Savant_476572dcc>Transmutation Savant</RRText_Transmutation_Savant_476572dcc>
+  <RRText_Transmutation_spells_tak_aaa9caa44>Transmutation spells take 25% less time to cast.</RRText_Transmutation_spells_tak_aaa9caa44>
+  <RRText_Transmuter_s_Stone_bcd2078c8>Transmuter’s Stone</RRText_Transmuter_s_Stone_bcd2078c8>
+  <RRText_Gain_Constitution_save_p_5eedae2e3>Gain Constitution save proficiency. Choose 30% faster movement or one damage resistance. Retune the stone after 6 seconds.</RRText_Gain_Constitution_save_p_5eedae2e3>
+  <RRText_Mutable_Form_4f7cd59b4>Mutable Form</RRText_Mutable_Form_4f7cd59b4>
+  <RRText_Always_prepare_Alter_Sel_ea54b9e98>Always prepare Alter Self and Polymorph. Cast Alter Self without a slot once per day. Ranked Transmutation spells grant you 12 temporary HP for 30 seconds.</RRText_Always_prepare_Alter_Sel_ea54b9e98>
+  <RRText_Shapechanger_297da0d4c>Shapechanger</RRText_Shapechanger_297da0d4c>
+  <RRText_Cast_Polymorph_without_a_d59395215>Cast Polymorph without a spell slot once per day. Retuning your stone is now instant.</RRText_Cast_Polymorph_without_a_d59395215>
+  <RRText_Master_Transmuter_85de4ba08>Master Transmuter</RRText_Master_Transmuter_85de4ba08>
+  <RRText_Once_per_day_restore_up__b7e11f88d>Once per day, restore up to 80 points of fresh injuries to a living ally within 6 cells. Implants and missing parts are untouched.</RRText_Once_per_day_restore_up__b7e11f88d>
+  <RRText_Bladesinger_c1a4d6911>Bladesinger</RRText_Bladesinger_c1a4d6911>
+  <RRText_Bladesong_42f16ba76>Bladesong</RRText_Bladesong_42f16ba76>
+  <RRText_With_a_melee_weapon_no_t_06227d195>With a melee weapon, no torso armor and no physical shield, sing for 30 seconds. Move 35% faster, strike 25% more accurately and gain your Intelligence modifier on concentration saves.</RRText_With_a_melee_weapon_no_t_06227d195>
+  <RRText_Gain_Extra_Attack_During_65cca5e74>Gain Extra Attack. During Bladesong, casting a spell empowers your next melee hit within 6 seconds with 10 extra damage.</RRText_Gain_Extra_Attack_During_65cca5e74>
+  <RRText_Song_of_Defense_bfef3a4dd>Song of Defense</RRText_Song_of_Defense_bfef3a4dd>
+  <RRText_During_Bladesong_spend_y_4796aa542>During Bladesong, spend your lowest available shared spell slot to prevent 10 damage per rank from a hit of 18 or more. Toggle in Reactions. Six-second cooldown.</RRText_During_Bladesong_spend_y_4796aa542>
+  <RRText_Song_of_Victory_f911a6e2c>Song of Victory</RRText_Song_of_Victory_f911a6e2c>
+  <RRText_During_Bladesong_melee_h_4317ef9a3>During Bladesong, melee hits deal twice your Intelligence modifier in extra damage, with a minimum of 2.</RRText_During_Bladesong_melee_h_4317ef9a3>
+  <RRText_Movement_49ba63e89>Movement</RRText_Movement_49ba63e89>
+  <RRText_Requires_a_melee_weapon__48c83680c>Requires a melee weapon, no torso armor and no physical shield.</RRText_Requires_a_melee_weapon__48c83680c>
+  <RRText_No_eligible_thrall_431751cb8>No eligible thrall</RRText_No_eligible_thrall_431751cb8>
 </LanguageData>

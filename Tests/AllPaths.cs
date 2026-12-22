@@ -58,19 +58,20 @@ public sealed partial class OriginComp
             }
 
             // Inspect the actual commands without triggering targeting, cooldowns or other gameplay.
+            var trays = new HashSet<TrayKind>();
             var labels = new HashSet<string>();
             foreach (var gizmo in CompGetGizmosExtra())
             {
+                if(gizmo is TrayCommand tray)trays.Add((TrayKind)tray.key);
                 if (gizmo is not Command_Action cmd || cmd.action == null ||
                     string.IsNullOrWhiteSpace(cmd.defaultLabel) || string.IsNullOrWhiteSpace(cmd.defaultDesc) ||
                     !labels.Add(cmd.defaultLabel) || cmd.defaultLabel is "Choose class" or "Level up")
                     throw new InvalidOperationException($"Invalid or duplicate command for {context}: {gizmo}");
             }
-            if(labels.Contains("Spells +"))labels.Add("Spells");
             var commands=Actions().ToArray();
             if(commands.Any(a=>a.Use==null || string.IsNullOrWhiteSpace(a.Name) || string.IsNullOrWhiteSpace(a.Id) ||
-                !labels.Contains(a.Kind.ToString())) || commands.Select(a=>a.Id).Distinct().Count()!=commands.Length)
-                throw new InvalidOperationException($"Invalid commands in {context}: "+string.Join(", ",commands.Where(a=>a.Use==null || string.IsNullOrWhiteSpace(a.Name) || string.IsNullOrWhiteSpace(a.Id) || !labels.Contains(a.Kind.ToString()) || commands.Count(b=>b.Id==a.Id)>1).Select(a=>a.Id+"/"+a.Kind).Take(10)));
+                !trays.Contains(a.Kind)) || commands.Select(a=>a.Id).Distinct().Count()!=commands.Length)
+                throw new InvalidOperationException($"Invalid commands in {context}: "+string.Join(", ",commands.Where(a=>a.Use==null || string.IsNullOrWhiteSpace(a.Name) || string.IsNullOrWhiteSpace(a.Id) || !trays.Contains(a.Kind) || commands.Count(b=>b.Id==a.Id)>1).Select(a=>a.Id+"/"+a.Kind).Take(10)));
             labels=commands.Select(a=>a.Name).ToHashSet();
             foreach (var path in HeroClasses)
             {
@@ -122,7 +123,7 @@ public sealed partial class OriginComp
                     count++;
                 }
             }
-            check(count == 48,"48 subclasses at level 20 with live stats and commands");
+            check(count == 70,"70 subclasses at level 20 with live stats and commands");
 
             build = new Progression { XP = 355000 };
             foreach (var path in paths) TakeRank(path,"",0);

@@ -112,6 +112,9 @@ public sealed partial class OriginComp
     {
         TickSoul();
         TickArcaneFinish();
+        TickExpansionWizard();
+        TickExpansionDivine();
+        TickExpansionOccult();
         TickControlSpells();
         TickWays();
         TickZoneSpells();

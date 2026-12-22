@@ -156,7 +156,8 @@ public sealed partial class OriginComp
         if(id=="eyebite"){sleepGaze=nextSleepGaze;gazeNext=PowerTick+360;}
         int dc=SpellDC(id),end=PowerTick+(id=="imprisonment"?2500:60*ControlSeconds(id));
         int radius=ControlRadius(id);
-        var targets=radius==0?new[]{p}:PrayerEnemies(p,radius).Where(x=>ControlTarget(id,x)).OrderByDescending(x=>x==p)
+        if(Wizard>=14 && Enchants(id))end+=(end-PowerTick)/2;
+        var targets=radius==0?SplitControl(id,p):PrayerEnemies(p,radius).Where(x=>ControlTarget(id,x)).OrderByDescending(x=>x==p)
             .Take(id switch{"psychicScream"=>10,"massSuggestion"=>12,"eyebite" or "bane"=>3,"slow"=>6,_=>int.MaxValue}).ToArray();
         var affected=focus?new List<Entranced>():null;
         foreach(var victim in targets){

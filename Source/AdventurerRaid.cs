@@ -68,7 +68,7 @@ static class AdventurerRaid
             var draws=new Dictionary<PathClass,int>();
             foreach(var member in AdventurerParty.Plan(pool,wanted,current.levels,current.reserve)){
                 // Cycle siblings before repeating a subclass in the same party.
-                if(!draws.TryGetValue(member.path,out int draw))draw=Rand.Range(0,12);
+                if(!draws.TryGetValue(member.path,out int draw))draw=Rand.Range(0,OriginComp.RaidBranchCount(member.path));
                 var branch=OriginComp.RaidSubclass(member.path,draw);
                 draws[member.path]=draw+1;
                 member.pawn.GetComp<OriginComp>().MakeAdventurer(member.path,member.rank,branch);

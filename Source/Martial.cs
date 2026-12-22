@@ -8,7 +8,7 @@ public static partial class ClassCatalog
         features[c].Add(new Feature{Rank=rank,Name=name,Description=description,Subclass=sub});
     static void Martial()
     {
-        Subclasses(Fighter, "Champion", "Battle Master", "Eldritch Knight", "Psi Warrior");
+        Subclasses(Fighter, "Champion", "Battle Master", "Eldritch Knight", "Psi Warrior", "Banneret", "Arcane Archer");
         MartialFeature(Fighter, 1, "Weapon Mastery", "Choose Slow, Topple, Push or Vex in the Martial tray. Any weapon can trigger your chosen effect once every 6 seconds. All classes share this mastery.");
         Add(Fighter, 2, "Tactical Mind", "Learn drills faster and put them to work on the production line.", "GlobalLearningFactor", 10, "GeneralLaborSpeed", 10);
         MartialFeature(Fighter, 5, "Tactical Shift", "Spend 1 Second Wind to move 50% faster and take 15% less attack damage for 3 seconds.");
@@ -84,7 +84,7 @@ public static partial class ClassCatalog
         MartialFeature(Barbarian, 14, "Rage of the Gods", "While raging, prevent a fatal combat wound. Recharges in 24 hours.", "Zealot");
 
 
-        Subclasses(Monk, "Warrior of Mercy", "Warrior of Shadow", "Warrior of the Elements", "Warrior of the Open Hand");
+        Subclasses(Monk, "Warrior of Mercy", "Warrior of Shadow", "Warrior of the Elements", "Warrior of the Open Hand", "Warrior of the Mystic Arts");
         Add(Monk, 1, "Martial Arts", "Strike faster and harder with any melee weapon.", "MeleeCooldownFactor", -8, "MeleeDamageFactor", 6);
         MartialFeature(Monk, 1, "Unarmored Defense", "Without torso armor, resist 10% of attack damage plus 2.5 percentage points per combined Dexterity and Wisdom modifier, up to 45%. Use the better defense if you also have Barbarian training.");
         MartialFeature(Monk, 2, "Patient Defense", "Spend 1 Focus to take 35% less attack damage for 3 seconds.");
@@ -126,7 +126,7 @@ public static partial class ClassCatalog
         MartialFeature(Monk, 17, "Quivering Palm", "Spend 4 Focus on your next melee hit. Three seconds later the mark deals 56 force damage. Constitution halves.", "Warrior of the Open Hand");
 
 
-        Subclasses(Rogue, "Thief", "Assassin", "Arcane Trickster", "Soulknife");
+        Subclasses(Rogue, "Thief", "Assassin", "Arcane Trickster", "Soulknife", "Scion of the Three", "Phantom");
         Add(Rogue, 1, "Expertise", "Work faster at benches and hack systems sooner.", "GeneralLaborSpeed", 12, "HackingSpeed", 20);
         Add(Rogue, 1, "Thieves' Cant", "Make a stronger impression in conversation.", "SocialImpact", 12);
         MartialFeature(Rogue, 1, "Weapon Mastery", "Choose Slow, Topple, Push or Vex in the Martial tray. Any weapon can trigger your chosen effect once every 6 seconds. All classes share this mastery.");
@@ -167,7 +167,7 @@ public static partial class ClassCatalog
         TypedSub(Rogue, "Soulknife", 17, "Rend Mind", "A psychic blade can stun a foe for 3 seconds. Intelligence save negates. Costs 12 neural heat or one psionic die on impact. Recovers in 12 seconds.");
 
 
-        Subclasses(Ranger, "Beast Master", "Fey Wanderer", "Gloom Stalker", "Hunter");
+        Subclasses(Ranger, "Beast Master", "Fey Wanderer", "Gloom Stalker", "Hunter", "Winter Walker", "Hollow Warden");
         TypedSub(Ranger, "", 1, "Favored Enemy", "Hunter’s Mark deals 4 extra damage once per second for 60 seconds. Transfer it when prey falls. Gain 2 free uses every 24 hours, plus one at ranks 5, 9, 13 and 17. Further casts use a rank 1 slot.");
         MartialFeature(Ranger, 1, "Weapon Mastery", "Choose Slow, Topple, Push or Vex in the Martial tray. Any weapon can trigger your chosen effect once every 6 seconds. All classes share this mastery.");
         Add(Ranger, 2, "Deft Explorer", "Forage more on the road and spring fewer traps.", "ForagedNutritionPerDay", 25, "PawnTrapSpringChance", -12);
@@ -206,7 +206,7 @@ public static partial class ClassCatalog
         Sub(Ranger, "Hunter", 15, "Superior Hunter's Defense", "Take less damage and shorten staggers.", "IncomingDamageFactor", -14, "StaggerDurationFactor", -25);
 
 
-        Subclasses(Paladin, "Oath of Devotion", "Oath of Glory", "Oath of the Ancients", "Oath of Vengeance");
+        Subclasses(Paladin, "Oath of Devotion", "Oath of Glory", "Oath of the Ancients", "Oath of Vengeance", "Oath of the Noble Genies");
         foreach (string oath in new[] { "Oath of Devotion", "Oath of Glory", "Oath of the Ancients", "Oath of Vengeance" })
             TypedSub(Paladin, oath, 3, "Oath Spells", "Your oath adds spells to the spellbook as your Paladin level rises.");
         MartialFeature(Paladin, 1, "Weapon Mastery", "Choose Slow, Topple, Push or Vex in the Martial tray. Any weapon can trigger your chosen effect once every 6 seconds. All classes share this mastery.");

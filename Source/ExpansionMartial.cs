@@ -1,0 +1,172 @@
+using System.Collections.Generic;
+using System.Linq;
+using RimWorld;
+using Verse;
+using C=RimDND.PathClass;
+
+namespace RimDND;
+
+public sealed partial class OriginComp
+{
+    const string GenieOath="Oath of the Noble Genies";
+    int shotMode,arcaneShotNext,mysticNext,wardenNext,efreetNext,distantPalmNext;
+    bool mysticOn=true,wardenOn=true,bannerOn=true;
+
+    void ExposeExpansionMartial(){
+        Scribe_Values.Look(ref shotMode,"xmShotMode");
+        if(shotMode<0 || shotMode>=ArcaneShots.Length)shotMode=0;
+        Scribe_Values.Look(ref arcaneShotNext,"xmShotNext");
+        Scribe_Values.Look(ref mysticNext,"xmMysticNext");
+        Scribe_Values.Look(ref distantPalmNext,"xmPalmNext");
+        Scribe_Values.Look(ref wardenNext,"xmWardenNext");
+        Scribe_Values.Look(ref efreetNext,"xmEfreetNext");
+        Scribe_Values.Look(ref mysticOn,"xmMysticOn",true);
+        Scribe_Values.Look(ref wardenOn,"xmWardenOn",true);
+        Scribe_Values.Look(ref bannerOn,"xmBannerOn",true);
+    }
+
+    void BannerRally(bool surge){
+        if(!bannerOn || !PathIs(C.Fighter,surge?10:3,"Banneret") || !Caster.Spawned || Caster.Faction==null)return;
+        if(surge && Fighter>=18)GrantTemp(24,"Inspiring Surge",PowerTick+1800);
+        var allies=MartialAllies().Where(p=>p!=Caster && !p.IsPrisoner && !p.Dead && p.Faction==Caster.Faction &&
+            !p.HostileTo(Caster) && InSight(Caster,p,Fighter>=15?12:8) &&
+            (surge?p.GetComp<OriginComp>() is OriginComp ally && ally.TempHP<(Fighter>=18?24:12):WorstWound(p)!=null))
+            .OrderByDescending(p=>p.Downed).ThenBy(p=>p.health.summaryHealth.SummaryHealthPercent)
+            .Take(Fighter>=15?6:3).ToArray();
+        foreach(var p in allies)
+            if(surge)p.GetComp<OriginComp>().GrantTemp(Fighter>=18?24:12,"Inspiring Surge",PowerTick+1800);
+            else HealWounds(p,Fighter);
+    }
+
+    // Snapshot secondary targets before the first impact can drop the primary.
+    IEnumerable<Pawn> AdjacentFoes(Pawn target,int radius,int limit)=>PrayerEnemies(target,radius)
+        .Where(p=>p!=target && !p.IsPrisoner && (!HostileAdventurer || AdventurerFoe(p)) &&
+            GenSight.LineOfSight(Caster.Position,p.Position,Caster.Map,true)).Take(limit);
+
+    static readonly (string name,string text)[] ArcaneShots={
+        ("Binding Shot","Restrain for 3 seconds unless the target passes a Strength save."),
+        ("Bursting Shot","Hit two other visible foes within 3 cells, or four from Fighter level 10."),
+        ("Dread Shot","Frighten for 3 seconds unless the target passes a Wisdom save."),
+        ("Toppling Shot","Knock prone for 2 seconds unless the target passes a Dexterity save."),
+        ("Warding Shot","Gain temporary HP equal to the shot's base force damage for 12 seconds."),
+        ("Piercing Shot","Use 100% armor penetration for the extra force damage."),
+        ("Off","")
+    };
+
+    void ChooseArcaneShot(){
+        var choices=ArcaneShots.Select((shot,i)=>new FloatMenuOption(DisplayText.Get(shot.name)+
+            (shot.text==""?"":"\n"+DisplayText.Get(shot.text)),()=>shotMode=i)).ToList();
+        Find.WindowStack.Add(ChoiceMenu.Create(choices,"Arcane Shot"));
+    }
+
+    void FireArcaneShot(Pawn target){
+        arcaneShotNext=PowerTick+(Fighter>=15?360:720);
+        int damage=Fighter>=18?16:8;
+        int dc=8+Proficiency+SaveMod(Ability.INT);
+        string shot=ArcaneShots[shotMode].name;
+        var foe=target.GetComp<OriginComp>();
+        switch(shot){
+            case "Binding Shot":
+                if(foe!=null && !foe.RollSave(Caster.thingIDNumber,Caster.LabelShort,Ability.STR,dc,shot))
+                    foe.ApplyControl(Condition.Restrained,180,Caster);
+                break;
+            case "Bursting Shot":
+                foreach(var p in AdjacentFoes(target,3,Fighter>=10?4:2))
+                    PrayerHit(p,"psiStrike",DamageDefOf.Blunt,damage);
+                break;
+            case "Dread Shot":
+                foe?.AffectMind(Caster,true,180,dc,shot);
+                break;
+            case "Toppling Shot":
+                if(foe!=null && !foe.RollSave(Caster.thingIDNumber,Caster.LabelShort,Ability.DEX,dc,shot))
+                    foe.ApplyControl(Condition.Prone,120,Caster);
+                break;
+            case "Warding Shot":
+                GrantTemp(damage,shot,PowerTick+720);
+                break;
+        }
+        PrayerHit(target,"psiStrike",DamageDefOf.Blunt,damage,shot=="Piercing Shot"?1f:.3f);
+    }
+
+    void ExpansionWeaponHit(Pawn target,bool melee){
+        if(!Ready || target.IsPrisoner || HostileAdventurer && !AdventurerFoe(target))return;
+        if(!melee && shotMode<ArcaneShots.Length-1 && arcaneShotNext<=PowerTick && PathIs(C.Fighter,3,"Arcane Archer"))
+            FireArcaneShot(target);
+        if(melee && mysticOn && mysticNext<=PowerTick && Running(C.Monk) && PathIs(C.Monk,3,"Warrior of the Mystic Arts")){
+            mysticNext=PowerTick+240;
+            int rank=build.Rank(C.Monk),damage=rank>=17?16:8;
+            if(rank>=11)foreach(var p in AdjacentFoes(target,4,1))PrayerHit(p,"psiStrike",DamageDefOf.Blunt,damage);
+            PrayerHit(target,"psiStrike",DamageDefOf.Blunt,damage);
+        }
+        if(!target.Spawned || target.Dead || target.Downed)return;
+        if(efreetNext<=PowerTick && pledgeEnd>PowerTick && Oath==GenieOath){
+            efreetNext=PowerTick+180;
+            PrayerHit(target,"elementalFury",DamageDefOf.Burn,8);
+        }
+        if(!wardenOn || wardenNext>PowerTick || !target.Spawned || target.Dead || target.Downed)return;
+        if(PathIs(C.Ranger,3,"Winter Walker")){
+            wardenNext=PowerTick+360;
+            if(RangerLevel>=15)GrantTemp(10,"Glacial Shell",PowerTick+360);
+            if(RangerLevel>=11)foreach(var p in AdjacentFoes(target,3,2))RimeHit(p);
+            RimeHit(target);
+        }else if(PathIs(C.Ranger,3,"Hollow Warden")){
+            wardenNext=PowerTick+360;
+            GrantTemp(RangerLevel>=15?12:5,"Hollow Hunger",PowerTick+720);
+            if(RangerLevel>=15)HealWounds(Caster,4);
+            if(RangerLevel>=11 && !ReviewPass(target,"Clutching Roots",Ability.STR))
+                target.GetComp<OriginComp>()?.ApplyControl(Condition.Restrained,120,Caster);
+            PrayerHit(target,"mercyHarm",NecroticDamage,RangerLevel>=11?12:6);
+        }
+    }
+
+    void RimeHit(Pawn p){
+        if(!ReviewPass(p,"Rime Strike",Ability.CON))p.GetComp<OriginComp>()?.ApplyControl(Condition.Halted,120,Caster);
+        PrayerHit(p,"furyCold",DefDatabase<DamageDef>.GetNamed("Frostbite"),RangerLevel>=11?10:6);
+    }
+
+    string DistantPalmProblem(){
+        if(!ValidMartialUser || CastingSpell || !PathIs(C.Monk,3,"Warrior of the Mystic Arts"))return "Unavailable.";
+        if(Caster.WorkTagIsDisabled(WorkTags.Violent))return "Incapable of violence.";
+        if(distantPalmNext>PowerTick)return "Ready in "+Remaining(distantPalmNext);
+        return Charges("focus",HeroCapacity(C.Monk))<2?"No uses remaining.":null;
+    }
+
+    bool PalmTargetValid(Pawn p)=>p!=null && Caster.Spawned && p.Spawned && Caster.Map==p.Map && !p.IsPrisoner &&
+        !p.Dead && !p.Downed && p.HostileTo(Caster) && !p.Position.Fogged(p.Map) && InSight(Caster,p,10) &&
+        (!HostileAdventurer || AdventurerFoe(p));
+
+    bool DistantPalm(Pawn p){
+        if(DistantPalmProblem()!=null || !PalmTargetValid(p) || !SpendCharge("focus",HeroCapacity(C.Monk),2))return false;
+        distantPalmNext=PowerTick+480;
+        if(!ReviewPass(p,"Distant Palm",Ability.DEX))p.GetComp<OriginComp>()?.ApplyControl(Condition.Prone,120,Caster);
+        PrayerHit(p,"psiStrike",DamageDefOf.Blunt,12);
+        return true;
+    }
+
+    IEnumerable<CombatAction> ExpansionMartialActions(){
+        CombatAction Switch(string id,string name,string description,int icon,bool on,System.Action change)=>new(){
+            Id=id,Name=name,Description=description,Icon=icon,Kind=TrayKind.Martial,Count=on?"On":"Off",
+            Toggle=true,CanAuto=false,Use=change
+        };
+        if(PathIs(C.Fighter,3,"Arcane Archer"))yield return new CombatAction{
+            Id="xmShot",Name="Arcane Shot",Icon=51,Kind=TrayKind.Martial,CanAuto=false,
+            Description="Every 12 seconds, a ranged weapon hit adds 8 force damage and triggers one of six shots. Choose in Martial."+(shotMode<ArcaneShots.Length-1?"\n"+ArcaneShots[shotMode].text:""),
+            Count=ArcaneShots[shotMode].name,Use=ChooseArcaneShot
+        };
+        if(PathIs(C.Fighter,3,"Banneret"))yield return Switch("xmbanner","Rallying Cry",
+            "Second Wind also heals up to three wounded allies in sight within 8 cells for your Fighter level each.",28,bannerOn,()=>bannerOn=!bannerOn);
+        if(PathIs(C.Monk,3,"Warrior of the Mystic Arts"))yield return Switch("xmmystic","Mystic Flurry",
+            "During Flurry of Blows, a melee hit adds 8 force damage every 4 seconds.",49,mysticOn,()=>mysticOn=!mysticOn);
+        if(PathIs(C.Monk,3,"Warrior of the Mystic Arts"))yield return new CombatAction{
+            Id="xmPalm",Name="Distant Palm",Kind=TrayKind.Martial,Icon=FeatureArt.Attack,CanAuto=false,
+            Description="Spend 2 Focus to strike a visible foe within 10 cells for 12 force damage. Knock it prone for 2 seconds on a failed Dexterity save. Recharges in 8 seconds.",
+            Count=$"{Charges("focus",HeroCapacity(C.Monk))}/{HeroCapacity(C.Monk)}",Disabled=DistantPalmProblem(),
+            Use=()=>Find.Targeter.BeginTargeting(new TargetingParameters{canTargetPawns=true,canTargetBuildings=false,
+                validator=t=>PalmTargetValid(t.Thing as Pawn)},t=>DistantPalm(t.Thing as Pawn))
+        };
+        if(PathIs(C.Ranger,3,"Winter Walker"))yield return Switch("xmwarden","Rime Strike",
+            "Every 6 seconds, a weapon hit adds 6 cold damage and stops movement for 2 seconds. A Constitution save prevents the stop.",31,wardenOn,()=>wardenOn=!wardenOn);
+        if(PathIs(C.Ranger,3,"Hollow Warden"))yield return Switch("xmwarden","Hollow Hunger",
+            "Every 6 seconds, a weapon hit adds 6 necrotic damage and grants you 5 temporary HP for 12 seconds.",49,wardenOn,()=>wardenOn=!wardenOn);
+    }
+}

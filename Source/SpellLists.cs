@@ -21,6 +21,20 @@ internal static class SpellLists
         [C.Warlock]=List("aberration fiend chill hand falseLife unseen enfeeble misty daggers hold mirror drain fey blight door circle gate teleport sun trueReturn truePoly mistForm pwk pws")
     };
     static readonly Dictionary<(C,string),HashSet<string>> bonus=new(){
+        [(C.Wizard,"Necromancer")]=List("animate"),
+        [(C.Wizard,"Transmuter")]=List("alterSelf poly"),
+        [(C.Bard,"College of the Moon")]=List("guiding misty fog"),
+        [(C.Bard,"College of Spirits")]=List("guidance spare spirits"),
+        [(C.Cleric,"Knowledge")]=List("identify arcaneEye contactPlane"),
+        [(C.Cleric,"Grave")]=List("falseLife enfeeble drain blight"),
+        [(C.Cleric,"Arcana")]=List("hand shield mirror haste door steel"),
+        [(C.Paladin,"Oath of the Noble Genies")]=List("thunderwave misty fireball iceStorm"),
+        [(C.Ranger,"Winter Walker")]=List("armor hold iceStorm"),
+        [(C.Ranger,"Hollow Warden")]=List("falseLife web blight"),
+        [(C.Sorcerer,"Spellfire")]=List("guiding cure strike"),
+        [(C.Sorcerer,"Shadow")]=List("beast drain tentacles"),
+        [(C.Warlock,"Undead")]=List("inflict deathWard animate"),
+        [(C.Warlock,"Vestige")]=List("guiding bless restore spirits"),
         [(C.Cleric,"Life")]=List("lifePrayer"),
         [(C.Cleric,"Light")]=List("flare fireball"),
         [(C.Cleric,"Trickery")]=List("mirror"),
@@ -68,6 +82,7 @@ internal static class SpellLists
         int level=1+(rank-1)*(half?4:2);
         if(spells.Contains(id))return level;
         if(c==C.Bard){
+            if(bonus.TryGetValue((c,sub),out var college) && college.Contains(id))return Math.Max(3,level);
             if(sub=="Lore" && id is "shield" or "spirits")return 6;
             if(common[C.Wizard].Contains(id)||common[C.Cleric].Contains(id)||common[C.Druid].Contains(id))
                 return Math.Max(10,level);
@@ -76,6 +91,7 @@ internal static class SpellLists
     }
 
     internal static bool Always(C c,string sub,int level,string id){
+        if(c==C.Wizard && level<6)return false;
         if(level>=3 && bonus.TryGetValue((c,sub),out var gifts) && gifts.Contains(id))return true;
         if(c==C.Bard && sub=="Lore" && level>=6 && id is "shield" or "spirits")return true;
         return false;
@@ -96,6 +112,10 @@ public sealed partial class OriginComp
     Progression spellBuild;
     int spellLevel=-1;
     int[] sources;
+    int BookRequirement(C c,string sub,int i){
+        int level=SpellLists.Required(c,sub,i);
+        return level==0 && c==C.Cleric && sub=="Arcana" && build.DomainGift(Pages[i].rank,Pages[i].id)?17:level;
+    }
     int[] SpellSources{
         get{
             if(spellBuild==build && spellLevel==(build?.Level??0))return sources;
@@ -106,7 +126,7 @@ public sealed partial class OriginComp
                 int level=build.Rank(c);
                 string sub=build.Subclass(c);
                 for(int i=0;i<Pages.Length;i++){
-                    int need=SpellLists.Required(c,sub,i);
+                    int need=BookRequirement(c,sub,i);
                     if(need>0 && level>=need && (c!=C.Warlock || build.ArcanumAllows(Pages[i].rank,Pages[i].id)))sources[i]|=1<<(int)c;
                 }
             }
@@ -141,7 +161,7 @@ public sealed partial class OriginComp
             yield return source+(requirements?" ancestry · character level "+level:"");
         foreach(var c in Build.Classes){
             string sub=Build.Subclass(c);
-            int n=SpellLists.Required(c,sub,i);
+            int n=BookRequirement(c,sub,i);
             if(n>0)yield return SpellLists.Label(c,sub)+(requirements?" level "+n:"");
         }
     }

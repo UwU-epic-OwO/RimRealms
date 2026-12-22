@@ -129,13 +129,14 @@ public sealed partial class SummonedPawn : Pawn
     protected override void TickInterval(int delta){
         bool lost=SpiritId!=null || Peaceful || IsFey || IsEarth
             ? summoner==null || summoner.Destroyed || summoner.Dead || summoner.Faction!=Faction.OfPlayer ||
-              (primal ? summoner.GetComp<OriginComp>()?.Companion!=this : SpiritId!=null ? Expired || summoner.GetComp<OriginComp>()?.Spirit(SpiritId)!=this
+              (primal ? summoner.GetComp<OriginComp>()?.Companion!=this : SpiritId!=null ? Expired || summoner.GetComp<OriginComp>()?.OwnsBoundSpirit(this)!=true
                : IsEarth ? Expired || summoner.GetComp<OriginComp>()?.OwnsEarth(this)!=true
                : IsFey ? Expired || summoner.GetComp<OriginComp>()?.OwnsFey(this)!=true
                      : summoner.GetComp<OriginComp>()?.OwnsServant(this)!=true)
             : anchor==null || anchor.Destroyed || anchor.GetComp<ReposeComp>() is not {Bound:true} binding ||
            binding.Servant!=this || Expired;
         if(lost || Downed || Faction!=Faction.OfPlayer){
+            if(!lost && Downed)OnBoundDeath();
             // CaravanMagic removes expired mounts outside the pawn tick loop.
             if(!Spawned && IsSteed && this.GetCaravan()!=null)return;
             Dissolve();
@@ -145,7 +146,7 @@ public sealed partial class SummonedPawn : Pawn
         if(Spawned && SpiritId=="simulacrum")this.GetComp<OriginComp>().TickEcho();
         if(Spawned && (SpiritId!=null || NativeSpiritBody))TickSpiritPower(delta);
     }
-    public override void Kill(DamageInfo? dinfo,Hediff exactCulprit=null)=>Dissolve();
+    public override void Kill(DamageInfo? dinfo,Hediff exactCulprit=null){OnBoundDeath();Dissolve();}
 
     void Detach(){
         dissolving=true;

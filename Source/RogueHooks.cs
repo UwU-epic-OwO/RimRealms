@@ -57,6 +57,7 @@ public sealed partial class OriginComp
             if(p.HostileTo(Caster) && p.stances?.curStance is Stance_Warmup aim && aim.focusTarg.Thing==Caster)
                 p.stances.CancelBusyStanceSoft();
     }
-    internal bool DevilSight=>UtilityActive("darkvision") || build?.Selected("Devil's Sight")==true && Active && !LostTraining;
+    internal bool DevilSight=>UtilityActive("darkvision") || Active && !LostTraining &&
+        (build?.Selected("Devil's Sight")==true || PathIs(PathClass.Sorcerer,3,"Shadow"));
     internal bool SeesDisguise(Pawn p)=>(UtilityActive("seeInvisible") || UtilityActive("trueSeeing") || FeatOn("Boon of Truesight") || build?.Selected("Witch Sight")==true) && InSight(Caster,p,16);
 }

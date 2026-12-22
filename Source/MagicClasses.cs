@@ -6,7 +6,7 @@ public static partial class ClassCatalog
 {
     static void MagicClasses()
     {
-        Subclasses(Wizard, "Abjuration", "Divination", "Evocation", "Illusion");
+        Subclasses(Wizard, "Abjuration", "Divination", "Evocation", "Illusion", "Conjurer", "Enchanter", "Necromancer", "Transmuter", "Bladesinger");
         Add(Wizard, 1, "Ritual Adept", "Unseen Servant hauls and cleans indefinitely. Cast rituals without a spell slot.");
         features[Wizard][^1].Reserved=false;
         Add(Wizard, 2, "Scholar", "Extract more research from each session.", "ResearchSpeed", 15);
@@ -38,7 +38,7 @@ public static partial class ClassCatalog
         TypedSub(Wizard, "Illusion", 10, "Illusory Double", "When no images remain, automatically negate a direct hit of at least 15 damage once per day.");
         TypedSub(Wizard, "Illusion", 14, "Illusory Reality", "Once a day, conjure a destructible barricade within 12 cells for 30 seconds.");
 
-        Subclasses(Warlock, "Archfey", "Celestial", "Fiend", "Great Old One");
+        Subclasses(Warlock, "Archfey", "Celestial", "Fiend", "Great Old One", "Undead", "Vestige");
         TypedSub(Warlock, "", 1, "Pact Magic", "Cast Warlock spells with separate Pact slots. Each slot returns after six colony hours once rested.");
         Add(Warlock, 1, "Eldritch Invocations", "Read faster and exert more social influence.", "ReadingSpeed", 15, "SocialImpact", 10);
         Add(Warlock, 2, "Field Invocations", "Stalk prey more quietly and spring fewer traps.", "HuntingStealth", 15, "PawnTrapSpringChance", -10);
@@ -81,7 +81,7 @@ public static partial class ClassCatalog
         TypedSub(Warlock, "Great Old One", 10, "Eldritch Hex", "Increase the initial save DC against your spells by 2 for the linked foe.");
         TypedSub(Warlock, "Great Old One", 14, "Create Thrall", "When your summoned Aberration is on the map, Awakened Mind heals it for 20 injury points and deals 24 psychic damage instead of 10.");
 
-        Subclasses(Sorcerer, "Aberrant", "Clockwork", "Draconic", "Wild Magic");
+        Subclasses(Sorcerer, "Aberrant", "Clockwork", "Draconic", "Wild Magic", "Spellfire", "Shadow");
         TypedSub(Sorcerer, "", 1, "Innate Sorcery", "For 30 seconds, raise spell save DCs by 2 and fire projectile damage by 4. Two uses per day.");
         TypedSub(Sorcerer, "", 2, "Font of Magic", "Gain one sorcery point per Sorcerer level. Spend rank + 1 points to recover the highest affordable spent slot up to rank 5.");
         TypedSub(Sorcerer, "", 2, "Metamagic", "Right-click a spell to quicken it, raise its save DC or target a second foe. Each modifier costs 2 sorcery points on release.");
@@ -116,7 +116,7 @@ public static partial class ClassCatalog
         TypedSub(Sorcerer, "Wild Magic", 14, "Controlled Chaos", "When you have spent sorcery points, a surge always restores one.");
         TypedSub(Sorcerer, "Wild Magic", 18, "Tamed Surge", "Wild Magic now surges on half your ranked nonritual casts.");
 
-        Subclasses(Bard, "Dance", "Glamour", "Lore", "Valor");
+        Subclasses(Bard, "Dance", "Glamour", "Lore", "Valor", "College of the Moon", "College of Spirits");
         Add(Bard, 2, "Expertise", "Increase negotiation and social impact.", "NegotiationAbility", 12, "SocialImpact", 12);
         Add(Bard, 2, "Jack of All Trades", "Work faster across tasks.", "WorkSpeedGlobal", 5);
         TypedSub(Bard, "", 5, "Font of Inspiration", "Each use of Bardic Inspiration returns after 6 hours instead of 24.");
@@ -145,7 +145,7 @@ public static partial class ClassCatalog
         Sub(Bard, "Valor", 3, "Martial Training", "Increase melee damage and shorten aim time.", "MeleeDamageFactor", 12, "AimingDelayFactor", -10);
         TypedSub(Bard, "Valor", 14, "Battle Magic", "While enabled, make one extra melee attack against an engaged foe within 6 seconds of casting a ranked spell.");
 
-        Subclasses(Cleric, "Life", "Light", "Trickery", "War");
+        Subclasses(Cleric, "Life", "Light", "Trickery", "War", "Knowledge", "Grave", "Arcana");
         Add(Cleric, 1, "Divine Order", "Improve tend quality and social impact.", "MedicalTendQuality", 12, "SocialImpact", 10);
         MartialFeature(Cleric, 2, "Divine Spark", "Spend Channel Divinity to mend an ally or sear a foe within 12 cells. The effect grows at levels 7, 13 and 18.");
         MartialFeature(Cleric, 2, "Turn Undead", "Spend Channel Divinity to stun hostile shamblers, ghouls and bound dead within 8 cells for 6 seconds. Wisdom negates.");

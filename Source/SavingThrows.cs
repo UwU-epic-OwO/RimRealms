@@ -52,7 +52,7 @@ public sealed partial class OriginComp
     int Proficiency=>build?.Level>0?1+Progression.Tier(build.Level):0;
     internal bool SaveTrained(Ability a){
         if(!Active || LostTraining)return false;
-        return Build.TrainedSave((int)a);
+        return Build.TrainedSave((int)a) || a==Ability.CON && School("Transmuter");
     }
     int SaveMod(Ability a)=>Effects.Mod(Read()?.Scores[(int)a]??10);
 
@@ -107,6 +107,7 @@ public sealed partial class OriginComp
             ability=ability,die=Rand.RangeInclusive(1,20),modifier=SaveMod(ability)+PaladinSaveBonus+InstinctSave(ability),
             proficiency=SaveTrained(ability)?Proficiency:0,dc=dc,effect=effect,retry=retry
         };
+        if(ability==Ability.CON && Singing && effect.StartsWith("Concentration · ",StringComparison.Ordinal))roll.modifier+=Math.Max(0,SaveMod(Ability.INT));
         roll.modifier+=ConsumeSliver()+BoonSaveBonus;
         bool stagger=staggerSaveUntil>PowerTick;
         if(stagger)staggerSaveUntil=0;
@@ -186,7 +187,7 @@ public sealed partial class OriginComp
     }
     void StartHold(Pawn p){
         EndConcentration();
-        holdEnd=PowerTick+1440;
+        holdEnd=PowerTick+(School("Enchanter",14)?2160:1440);
         holdDC=SpellDC("hold");
         void Attempt(Pawn target,ref Pawn bound,ref int next){
             if(target==null || SpellSaved("hold",target))return;
@@ -196,7 +197,7 @@ public sealed partial class OriginComp
             c.CancelCast();
         }
         Attempt(p,ref held,ref holdNext);
-        Attempt(releasingTwin,ref twinHeld,ref twinNext);
+        Attempt(releasingTwin??SplitHold(p),ref twinHeld,ref twinNext);
         TickHold();
     }
     void TickHold(){

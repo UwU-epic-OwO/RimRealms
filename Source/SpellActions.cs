@@ -99,6 +99,10 @@ public sealed partial class OriginComp
     {
         if ((!ZoneFocused && !StrikeFocused && !ControlFocused && !BoonFocused && !Hasted && focusField==null && held==null && formFocus==null) || totalDamageDealt <= 0) return;
         string name=ZoneFocused?ZoneFocusName:StrikeFocused?StrikeFocusName:ControlFocused?ControlFocusName:BoonFocused?BoonFocusName:formFocus!=null?FormSpellName:held!=null?"Hold Person":focusField!=null?Pages[DivineIndex(focusField.id)].name:"Haste";
+        if(School("Conjurer",10) && LineageReady){
+            string id=ZoneFocused?zoneId:StrikeFocused?strikeId:ControlFocused?controlId:BoonFocused?boonFocus:focusField?.id;
+            if(id!=null && SpellLists.Index(id) is int i && i>=0 && Pages[i].school=="Conjuration")return;
+        }
         int dc=FocusDifficulty(totalDamageDealt);
         if (!(formFocus!=null?CanFocusOnBody:LineageReady) || !RollSave(Caster.thingIDNumber,Caster.LabelShort,Ability.CON,dc,"Concentration · "+name))
             EndConcentration();

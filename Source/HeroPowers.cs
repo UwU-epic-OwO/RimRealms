@@ -191,7 +191,7 @@ public sealed partial class OriginComp
     static Hediff_Injury WorstWound(Pawn p)=>RecoverableWound(p,false);
     static Hediff_Injury RecoverableWound(Pawn p,bool negative)
     {
-        if(!(negative?Creatures.Of(p).JoeUndead:Creatures.Of(p).CanHeal) || p.GetComp<OriginComp>()?.HealingBlocked==true)return null;
+        if(!(negative?Creatures.Of(p).JoeUndead || p is SummonedPawn {BoundMaster:not null}:Creatures.Of(p).CanHeal) || p.GetComp<OriginComp>()?.HealingBlocked==true)return null;
         Hediff_Injury worst = null;
         foreach (var h in p.health.hediffSet.hediffs)
             if (h is Hediff_Injury wound && wound.Severity > (worst?.Severity ?? 0) && SafeInjury(wound))
@@ -269,8 +269,10 @@ public sealed partial class OriginComp
                 break;
             case C.Fighter:
                 if (!HealWounds(Caster,5+r+(sub == "Champion" ? 5 : 0))) return false;
+                BannerRally(false);
                 break;
             case C.Monk:
+                if(r>=6 && sub=="Warrior of the Mystic Arts")GrantTemp(r>=17?20:10,"Weave Guard",PowerTick+720);
                 if (sub == "Warrior of Mercy") HealWounds(Caster,3);
                 break;
             case C.Paladin:

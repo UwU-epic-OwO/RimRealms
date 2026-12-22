@@ -106,6 +106,7 @@ public sealed partial class OriginComp
             CancelCast(true);
             var magic=body.GetComp<ReposeComp>();
             if(id is "animate" or "createUndead"){if(!magic.Bind(Caster,id=="createUndead"?3:1))return false;
+                if(School("Necromancer",6))magic.Servant.GetComp<OriginComp>()?.GrantTemp(Wizard>=14?45:20,"Undead Thralls",PowerTick+SlotDay);
                 if(id=="createUndead"){
                     PayMaterial(id);
                     magic.Servant.GetComp<OriginComp>()?.GrantTemp(60,"Create Undead",PowerTick+3*SlotDay);

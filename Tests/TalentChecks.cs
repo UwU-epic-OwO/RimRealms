@@ -78,6 +78,22 @@ public sealed partial class OriginComp
             Pick(Progression.Arcana[0],"fiend");
             RoundTrip();
             check(PactEligible("fiend",6) && !PactEligible("gate",6),"Arcanum only funds the chosen spell");
+            Setup(C.Cleric,"Arcana",16);
+            check(!build.GrantKeys().Intersect(Progression.DomainMastery).Any() && !AvailablePage(SpellLists.Index("gate")),"Arcane Mastery waits for Cleric 17");
+            Setup(C.Cleric,"Arcana",17);
+            Pick("Origin","Alert");
+            check(!build.SetGrant(Progression.DomainMastery[0],"teleport"),"Arcane Mastery rejects wrong rank");
+            var gifts=new[]{"gate","teleport","pws","truePoly"};
+            for(int j=0;j<gifts.Length;j++)Pick(Progression.DomainMastery[j],gifts[j]);
+            RoundTrip();
+            foreach(string id in gifts){
+                int page=SpellLists.Index(id);
+                check(InBook(page) && AvailablePage(page) && AlwaysReady(page) && Prepared(id) &&
+                    SpellSources[page]==(1<<(int)C.Cleric),"Arcane Mastery prepares "+id+" as a Cleric spell");
+            }
+            Pick(Progression.DomainMastery[0],"fiend");
+            RoundTrip();
+            check(!InBook(SpellLists.Index("gate")) && AlwaysReady(SpellLists.Index("fiend")),"Arcane Mastery retraining replaces the previous spell");
             Setup(C.Barbarian,"Berserker",4);
             Pick("Origin","Magic Initiate");
             check(build.RetrainFeat(4,"Magic Initiate"),"Repeat Magic Initiate");

@@ -18,7 +18,7 @@ public static partial class ClassCatalog
     static readonly Dictionary<PathClass,List<Feature>> features=new();
     static ClassCatalog()
     {
-        Martial(); MagicClasses(); Decisions(); RegisterFeats();
+        Martial(); MagicClasses(); ExpansionWizard(); ExpansionDivine(); ExpansionMartial(); ExpansionOccult(); Decisions(); RegisterFeats();
     }
     public const string Improvement="Ability improvement";
     public static readonly List<string> Feats=new(), Boons=new();
@@ -161,6 +161,7 @@ public static partial class ClassCatalog
     public static int ExtraAt(PathClass c,string sub)=>c switch{
         Fighter or Monk or Barbarian or Paladin or Ranger=>5,
         Bard when sub=="Valor"=>6,
+        Wizard when sub=="Bladesinger"=>6,
         _=>99
     };
 }

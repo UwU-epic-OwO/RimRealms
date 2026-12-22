@@ -154,6 +154,7 @@ public sealed partial class OriginComp
             "WorkSpeedGlobal" => 1.5f,
             _ => 1f
         };
+        if(Wizard>=3)factor*=WizardFactor(stat);
         if(fleshEnd>PowerTick)factor*=stat switch{"MoveSpeed"=>2f,"StaggerDurationFactor"=>.5f,_=>1f};
         if(steedEnd>PowerTick && !DragonRiding.Available)factor*=stat switch{"MoveSpeed"=>1.35f,"CarryingCapacity"=>1.5f,_=>1f};
         if (Hasted) factor *= stat switch

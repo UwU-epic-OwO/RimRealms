@@ -97,7 +97,7 @@ public sealed partial class OriginComp
     internal int DivineRank=>Math.Min(9,((build?.Rank(PathClass.Cleric)??0)+1)/2);
     internal bool HasBook=>LineageBook || Active && build!=null && (build.Grant("Initiate I · List")!="" || Array.Exists(SpellSources,mask=>mask!=0));
     internal static bool GraveSpell(string id)=>id is "animate" or "chill" or "falseLife" or "enfeeble" or "drain" or "blight";
-    internal bool InBook(int i)=>Initiated(Pages[i].id) || LineageSource(Pages[i].id,out _)!=null || build!=null && (Pages[i].id!="pwk" || Caster.Faction==Faction.OfPlayer) && build.Classes.Any(c=>(c!=PathClass.Warlock || build.ArcanumAllows(Pages[i].rank,Pages[i].id)) && SpellLists.Required(c,build.Subclass(c),i)>0);
+    internal bool InBook(int i)=>Initiated(Pages[i].id) || LineageSource(Pages[i].id,out _)!=null || build!=null && (Pages[i].id!="pwk" || Caster.Faction==Faction.OfPlayer) && build.Classes.Any(c=>(c!=PathClass.Warlock || build.ArcanumAllows(Pages[i].rank,Pages[i].id)) && BookRequirement(c,build.Subclass(c),i)>0);
     internal int NewPages { get{if(toLearn==null)return 0; _=Preparation;return toLearn.Count;} }
     internal string BookLabel=>NewPages==0?"Spellbook":$"Spellbook +{NewPages}";
     internal bool AvailablePage(int i)=>(uint)i<Pages.Length && (Initiated(Pages[i].id) || LineageSpell(Pages[i].id) || Active && SpellSources[i]!=0) &&

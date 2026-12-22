@@ -48,7 +48,9 @@ public sealed partial class OriginComp
         var cell=GenAdj.CellsAdjacent8Way(Caster).Where(c=>c.InBounds(map) && c.Standable(map) &&
             c.GetFirstPawn(map)==null && !c.Fogged(map) && GenSight.LineOfSight(Caster.Position,c,map,true))
             .DefaultIfEmpty(Caster.Position).First();
-        (spiritsBound??=new()).Add(SummonedPawn.BindSpirit(Caster,id,cell));
+        var first=SummonedPawn.BindSpirit(Caster,id,cell);
+        (spiritsBound??=new()).Add(first);
+        ReinforceSpirit(first);
         return true;
     }
 }

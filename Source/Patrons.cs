@@ -23,6 +23,7 @@ public sealed partial class OriginComp
     {
         if(!Active || absorbed || hit.Amount<=0 || !hit.Def.ExternalViolenceFor(Caster))return;
         if(absorbed || !DirectImpact(hit))return;
+        OccultDefense(ref hit);
         if(PactLevel>=6 && Linked(hit.Instigator as Pawn))hit.SetAmount(hit.Amount*.75f);
         if(Patron("Archfey",6))freeStepEnd=PowerTick+600;
     }

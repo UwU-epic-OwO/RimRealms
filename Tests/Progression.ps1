@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 $source = Join-Path $PSScriptRoot '../Source'
-$files = 'Experience.cs','Progression.cs','ChoiceGrants.cs','ClassCatalog.cs','MagicClasses.cs','Martial.cs','ClassDecisions.cs' | ForEach-Object { Join-Path $source $_ }
+$files = 'Experience.cs','Progression.cs','ChoiceGrants.cs','ClassCatalog.cs','MagicClasses.cs','ExpansionCatalog.cs','Martial.cs','ClassDecisions.cs' | ForEach-Object { Join-Path $source $_ }
 Add-Type -Path $files
 
 function Assert-Progression($condition, [string]$reason) {
@@ -81,7 +81,16 @@ foreach ($path in $paths) {
     $die = $dice[$path.ToString()]
     Assert-Progression ([RimDND.Progression]::Die($path) -eq $die) "Hit die for $path"
     $options = [RimDND.ClassCatalog]::Options($path)
-    Assert-Progression ($options.Count -eq 4 -and ($options | Sort-Object -Unique).Count -eq 4) "Subclass options for $path"
+    $expectedBranches = switch ($path.ToString()) {
+        'Barbarian' { 4 }
+        'Druid' { 4 }
+        'Monk' { 5 }
+        'Paladin' { 5 }
+        'Cleric' { 7 }
+        'Wizard' { 9 }
+        default { 6 }
+    }
+    Assert-Progression ($options.Count -eq $expectedBranches -and ($options | Sort-Object -Unique).Count -eq $expectedBranches) "Subclass options for $path"
     $trainings = [RimDND.Progression]::Trainings($path)
     $asiRanks = @(4,8,12,16)
     if ($path -eq $fighter) { $asiRanks += 6,14 }

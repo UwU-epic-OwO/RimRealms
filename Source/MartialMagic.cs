@@ -132,6 +132,8 @@ public sealed partial class OriginComp
         if(!target.Spawned || target.Dead || target.Downed)return;
         ReviewStrike(target);
         if(!target.Spawned || target.Dead || target.Downed)return;
+        ExpansionWeaponHit(target,melee);
+        if(!target.Spawned || target.Dead || target.Downed)return;
         if(melee && !target.Downed){
             PathStrike(target);
             if(!target.Spawned || target.Dead || target.Downed)return;

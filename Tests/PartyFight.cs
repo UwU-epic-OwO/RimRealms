@@ -84,7 +84,7 @@ public sealed partial class OriginComp
             }
             if(mixed && round>=6){
                 foreach(var member in AdventurerParty.Plan(teams[1],2,new RaidLevels(new[]{level}),5000)){
-                    var branch=RaidSubclass(member.path,Rand.Range(0,12));
+                    var branch=RaidSubclass(member.path,Rand.Range(0,RaidBranchCount(member.path)));
                     if(!member.pawn.GetComp<OriginComp>().MakeAdventurer(member.path,level,branch))
                         throw new Exception("Mixed party build "+branch);
                 }

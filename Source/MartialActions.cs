@@ -222,7 +222,7 @@ public sealed partial class OriginComp
             if (!v.TryStartCastOn(victim,nonInterruptingSelfCast:true)) return false;
             MarkCombat(victim);
             Cue(id=="warpriest"?BattleCue.Grace:lunging?BattleCue.Dash:BattleCue.Strike);
-            if (id=="surge") { SpendCharge("surge",SurgeMax); surgeReady=PowerTick+360; }
+            if (id=="surge") { SpendCharge("surge",SurgeMax); surgeReady=PowerTick+360; BannerRally(true); }
             else if (id=="warpriest") { SpendCharge("warpriest",PriestMax); priestReady=PowerTick+360; }
             else if(id=="battleMagic")battleMagicUntil=0;
             else { SpendCharge("dice",DieMax); lungeReady=PowerTick+360; }

@@ -1,21 +1,25 @@
-# Next Core update — expand subclass choices
+# Core subclass expansion
 
-The [generated roster](../CLASS_GUIDE.md) covers the 48 subclasses in the [2024 Player’s Handbook](https://www.dndbeyond.com/sources/dnd/phb-2024). Wizard currently has Abjuration, Divination, Evocation and Illusion. Roster coverage alone does not guarantee feature parity.
-
-Include the [spell and ability menu audit](AbilityMenuAudit.md) in this update and repeat its click checks for each new subclass before publishing.
+The [development roster](../CLASS_GUIDE.md) now covers 70 subclasses. The 48 from the [2024 Player’s Handbook](https://www.dndbeyond.com/sources/dnd/phb-2024) retain their existing save identifiers. The 22 additions below are RimWorld adaptations. Their exact mechanics and cooldowns are in the guide.
 
 ## First milestone — Wizard
 
-- [ ] Conjurer. Reuse summon ownership, sustained slots and displacement validation. Test caravans and dismissal.
-- [ ] Enchanter. Use the existing control and save framework. Respect faction and prisoner rules.
-- [ ] Necromancer. Reuse thralls, corpse protection, equipment and resurrection checks. Test loss of control and save reload.
-- [ ] Transmuter. Make the stone benefit selectable and test reversion, implants and body restoration.
-- [ ] Bladesinger. Give Bladesong a visible active state and validate equipment restrictions, melee weaving and expiry.
-- [ ] For each, implement the full level track, school and spell choices, English and Chinese descriptions, recruitment rebuild, hostile use rules, save round trips and UI overflow checks. Keep published subclass identifiers stable.
+- [x] Conjurer. Transpose the caster or swap with an ally. A second, short-lived construct or other eligible spirit shares no persistent bond. Only the primary summon can reserve a spell slot.
+- [x] Enchanter. Use Wisdom saves and the existing charm framework. Split eligible control spells and interrupt an attacker. The capstone extends control without rewriting recruitment or memories.
+- [x] Necromancer. Restore allied undead with ranked spells, raise stronger bound dead, harvest your own servant or trigger a burst when one falls. The corpse remains separate from the servant.
+- [x] Transmuter. Tune a personal stone to movement or one of six resistances. Master Transmuter heals fresh wounds only. It cannot replace body parts or remove implants.
+- [x] Bladesinger. Activate Bladesong with a melee weapon, no torso armor and no physical shield. Weave spells into melee hits. Song of Defense is off until enabled because it spends slots.
+- [x] The four new school specialists cast their own school 25% faster. The normal Wizard preparation table still applies.
 
-## Expansion checklist for the twelve Core classes
+## Before the combined release
 
-These 22 options are absent across three official supplements. The five above are included in this count. Track revised versions once even when a legacy book also lists them.
+- [x] Check 22 level tracks, progression serialization, recruitment rebuilds, unique commands, English and Simplified Chinese keys, and the 70-subclass spell menu scan.
+- [x] Exercise Wizard transposition, echo dismissal, held-slot recovery, selectable stone factors, free casting, reaction recovery and Bladesong equipment gates in a temporary colony.
+- [ ] Repeat [player-facing menu checks](AbilityMenuAudit.md) with new subclass actions and the planner at multiple UI scales. Check modded melee weapons and shields.
+- [ ] Reload a full colony save during active powers. Travel with a split summon, test interrupted travel, and verify bound dead release gear when control is lost. Check the death burst against enemies and allies.
+- [ ] Exercise the new actions during mixed combat, including hostile adventurers. Review automatic targeting, action feedback and resource use before packaging.
+
+## Implemented additions by supplement
 
 | Class | [Heroes of Faerûn](https://www.dndbeyond.com/posts/2082-weave-your-tale-in-the-forgotten-realms-with-8) | [The Horrors Within](https://www.dndbeyond.com/posts/2191-become-the-monster-in-the-shadows-with-7) | [Arcana Unleashed](https://www.dndbeyond.com/posts/2209-harness-magical-might-with-these-8-arcana) |
 |---|---|---|---|

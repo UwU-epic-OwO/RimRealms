@@ -294,7 +294,7 @@ When loading an older save, duplicate training changes to an available proficien
 |---:|---|
 | 1 | **Bardic Inspiration** (active). Inspire another humanlike colonist in sight within 12 cells. Improve work speed and melee and shooting accuracy by 11–30%.<br>Duration   ·   32–70 seconds   ·   Each use returns after 24 hours, or 6 hours from Bard level 5. |
 | 2 | **Expertise** · Double one known proficiency that lacks expertise, if available.<br>**Jack of All Trades** · Work faster across tasks. Work Speed Global +5% |
-| 3 | **Choose a subclass** · Dance, Glamour, Lore, Valor |
+| 3 | **Choose a subclass** · Dance, Glamour, Lore, Valor, College of the Moon, College of Spirits |
 | 4 | [Feat or two ability points](#feats-and-epic-boons) |
 | 5 | **Font of Inspiration** · Each use of Bardic Inspiration returns after 6 hours instead of 24. |
 | 6 | No new base feature. Check your subclass below. |
@@ -345,6 +345,22 @@ When loading an older save, duplicate training changes to an available proficien
 | 6 | **Extra Attack** · cooldowns ÷2 |
 | 14 | **Battle Magic** · While enabled, make one extra melee attack against an engaged foe within 6 seconds of casting a ranked spell. |
 
+### College of the Moon
+
+| Rank | Features and effects |
+|---:|---|
+| 3 | **Lunar Repertoire** · Guiding Bolt, Fog Cloud and Misty Step are available in your Bard spellbook.<br>**Moonlit March** · Spend 1 Inspiration. Visible classed allies within 6 cells gain temporary HP equal to your Inspiration die size for 12s and move 40% faster for 6s. |
+| 6 | **Waxing Moon** · Moonlit March heals up to 6 injury points per ally. |
+| 14 | **Moonlit Doubles** · Moonlit March gives allies without Mirror Image one double for 12s to intercept the next direct hit. |
+
+### College of Spirits
+
+| Rank | Features and effects |
+|---:|---|
+| 3 | **Guiding Whispers** · Guidance, Spare the Dying and Spirit Guardians are available in your Bard spellbook as their ranks unlock.<br>**Tale of the Healer** · Spend 1 Inspiration to heal a visible wounded ally within 12 cells for twice your Inspiration die size.<br>**Tale of the Avenger** · Spend 1 Inspiration to deal twice your Inspiration die size in radiant damage to a visible enemy within 12 cells. Wisdom halves damage. |
+| 6 | **Spiritual Focus** · Both tales add 6 points to healing or damage before saves. |
+| 14 | **Mystical Connection** · The Healer also grants 12 temporary HP for 30s. The Avenger marks the foe for 10s, increasing the next direct hit by 50%. |
+
 ## Cleric
 
 **Proficiencies** · Diplomacy · Performance · Medicine · Investigation
@@ -353,7 +369,7 @@ When loading an older save, duplicate training changes to an available proficien
 |---:|---|
 | 1 | **Divine Order** · choose one<br>• Thaumaturge · Medical Tend Quality +12%, Social Impact +10%<br>• Protector · Incoming Damage Factor -6%, Melee Damage Factor +10% |
 | 2 | **Channel Divinity** (active). You and each ally you can see within 5 cells heal up to 4–13 points of injury damage.<br>Shares Channel Divinity with Guided Strike.<br>**Divine Spark** · Spend Channel Divinity to mend an ally or sear a foe within 12 cells. The effect grows at levels 7, 13 and 18.<br>**Turn Undead** · Spend Channel Divinity to stun hostile shamblers, ghouls and bound dead within 8 cells for 6 seconds. Wisdom negates. |
-| 3 | **Choose a subclass** · Life, Light, Trickery, War<br>[Hold Person](Guides/Casting.md#saving-throws) |
+| 3 | **Choose a subclass** · Life, Light, Trickery, War, Knowledge, Grave, Arcana<br>[Hold Person](Guides/Casting.md#saving-throws) |
 | 4 | [Feat or two ability points](#feats-and-epic-boons) |
 | 5 | **Sear Undead** · Turn Undead also deals 10 plus your Cleric level in radiant damage on a failed save. |
 | 6 | No new base feature. Check your subclass below. |
@@ -403,6 +419,30 @@ When loading an older save, duplicate training changes to an available proficien
 | 3 | **Spiritual Weapon** · A spectral weapon fights alongside you. Learn in Spellbook.<br>**War Priest** · Make a bonus melee or ranged attack. Recover one use per Wisdom modifier point, minimum one, every 6 hours.<br>**Guided Strike** · Spend Channel Divinity for a 10-second aura. Allies in sight within 9 cells gain +4 melee and shooting ratings. |
 | 6 | **War God's Blessing** · Use Channel Divinity in place of a spell slot for Bless or Spiritual Weapon at its base rank. |
 | 17 | **Avatar of Battle** · Halve physical damage and raise pain tolerance. Pain Shock Threshold +15% |
+
+### Knowledge
+
+| Rank | Features and effects |
+|---:|---|
+| 3 | **Knowledge Domain Spells** · Your Cleric spellbook adds Identify, Arcane Eye and Contact Other Plane as their ranks unlock.<br>**Knowledge of the Ages** · Spend 1 Channel Divinity to grant Guidance to visible classed allies within 8 cells. Work speed increases by 25% for 1 game hour. |
+| 6 | **Shared Insight** · Knowledge of the Ages also grants Bless for 30s. |
+| 17 | **Visions of the Past** · Knowledge of the Ages reaches 16 cells and its Guidance lasts 4 game hours. |
+
+### Grave
+
+| Rank | Features and effects |
+|---:|---|
+| 3 | **Grave Domain Spells** · Your Cleric spellbook adds False Life, Ray of Enfeeblement, Vampiric Touch and Blight as their ranks unlock.<br>**Path to the Grave** · Spend 1 Channel Divinity to mark a visible enemy within 12 cells for 10s. The next direct hit deals 50% more damage. Does not stack with Guiding Bolt. |
+| 6 | **Sentinel at Death’s Door** · Once every 12s, halve a direct hostile hit of at least 16 damage against you. |
+| 17 | **Keeper of Souls** · Path to the Grave also heals up to 17 injury points on the most severely wounded visible ally within 12 cells. |
+
+### Arcana
+
+| Rank | Features and effects |
+|---:|---|
+| 3 | **Arcana Domain Spells** · Your Cleric spellbook adds Mage Hand, Shield, Mirror Image, Haste, Dimension Door and Steel Wind Strike as their ranks unlock.<br>**Arcane Abjuration** · Spend 1 Channel Divinity to silence a visible enemy within 12 cells for 6s. Summons and otherworldly creatures are also stunned for 3s. Wisdom negates both effects. |
+| 6 | **Unbinding Word** · Arcane Abjuration works while silenced and clears silence from you and visible classed allies within 6 cells, even on a successful save. |
+| 17 | **Arcane Mastery** · Choose one Wizard spell of each rank from 6 through 9. They are always prepared as Cleric spells. Arcane Abjuration also deals 24 radiant damage, halved on a successful save. |
 
 ## Druid
 
@@ -475,7 +515,7 @@ When loading an older save, duplicate training changes to an available proficien
 |---:|---|
 | 1 | **Fighting Style** · choose one<br>Archery · Aim ranged weapons faster, including firearms.<br>Dueling · Hit harder with any melee weapon.<br>Defense · Take less damage in any outfit.<br>Two-Weapon Fighting · Chain melee attacks faster, even with only one weapon equipped.<br>Great Weapon Fighting · A melee weapon weighing at least 2 kg deals 25% more damage on a direct hit.<br>Thrown Weapon Fighting · Pila and other thrown weapons deal 8 extra damage on a direct hit. Explosions are unaffected.<br>Unarmed Fighting · With empty hands, add 6 damage to each melee hit.<br>Blind Fighting · In darkness or below 50% Sight, deal 25% more melee damage and take 25% less from adjacent attacks.<br>Interception · With a weapon or physical shield, use your reaction to block 10 + proficiency damage from an adjacent ally’s weapon hit of 8 or more.<br>Protection · With a physical shield, use your reaction to halve a weapon hit of 8 or more against an adjacent ally.<br>**Second Wind** (active). You draw on a reserve of stamina to heal up to 6–25 points of injury damage.<br><br>**Weapon Mastery** · Choose Slow, Topple, Push or Vex in the Martial tray. Any weapon can trigger your chosen effect once every 6 seconds. All classes share this mastery. |
 | 2 | **Action Surge** (active). Spend one use on an extra melee swing in reach without resetting recovery. Cooldown 6 s.<br>**Tactical Mind** · Learn drills faster and put them to work on the production line. Global Learning Factor +10%, General Labor Speed +10% |
-| 3 | **Choose a subclass** · Champion, Battle Master, Eldritch Knight, Psi Warrior |
+| 3 | **Choose a subclass** · Champion, Battle Master, Eldritch Knight, Psi Warrior, Banneret, Arcane Archer |
 | 4 | [Feat or two ability points](#feats-and-epic-boons) |
 | 5 | **Extra Attack** · cooldowns ÷2<br>**Tactical Shift** · Spend 1 Second Wind to move 50% faster and take 15% less attack damage for 3 seconds. |
 | 6 | [Feat or two ability points](#feats-and-epic-boons) |
@@ -535,6 +575,26 @@ When loading an older save, duplicate training changes to an available proficien
 | 15 | **Bulwark of Force** · Reduce damage reaching the body. Incoming Damage Factor -14% |
 | 18 | **Telekinetic Master** · Gain Mage Hand and lift up to 25 kg per cast. |
 
+### Banneret
+
+| Rank | Features and effects |
+|---:|---|
+| 3 | **Rallying Cry** · Second Wind also heals up to three wounded allies in sight within 8 cells for your Fighter level each. |
+| 7 | **Royal Envoy** · Gain 20% social impact and 10% negotiation ability. Social Impact +20%, Negotiation Ability +10% |
+| 10 | **Inspiring Surge** · Action Surge also grants up to three visible allies within 8 cells 12 temporary HP for 30 seconds. |
+| 15 | **United Front** · Rallying Cry and Inspiring Surge reach six allies within 12 cells. |
+| 18 | **Lasting Inspiration** · Inspiring Surge grants 24 temporary HP and also protects you. |
+
+### Arcane Archer
+
+| Rank | Features and effects |
+|---:|---|
+| 3 | **Arcane Shot** · Every 12 seconds, a ranged weapon hit adds 8 force damage and triggers one of six shots. Choose in Martial. |
+| 7 | **Magic Arrow** · Gain 12% shooting accuracy. Shooting Accuracy Pawn +12% |
+| 10 | **Seeking Burst** · Bursting Shot can hit four additional foes instead of two. |
+| 15 | **Ever-Ready Shot** · Arcane Shot recharges in 6 seconds. |
+| 18 | **Perfect Arcane Shot** · All shots deal 16 force damage per target instead of 8. |
+
 ## Monk
 
 **Proficiencies** · Scouting · Investigation · Athletics · Field Engineering
@@ -543,7 +603,7 @@ When loading an older save, duplicate training changes to an available proficien
 |---:|---|
 | 1 | **Martial Arts** · Strike faster and harder with any melee weapon. Melee Cooldown Factor -8%, Melee Damage Factor +6%<br>**Unarmored Defense** · Without torso armor, resist 10% of attack damage plus 2.5 percentage points per combined Dexterity and Wisdom modifier, up to 45%. Use the better defense if you also have Barbarian training. |
 | 2 | **Flurry of Blows** (active). Reduce melee cooldown by 45% and increase melee hit chance by 15%.<br>Duration   ·   5–11 seconds   ·   Costs 1 Focus.<br>**Patient Defense** · Spend 1 Focus to take 35% less attack damage for 3 seconds.<br>**Step of the Wind** · With no torso armor, spend 1 Focus to move 75% faster for 3 seconds.<br>**Unarmored Movement** · Move 10% faster without torso armor.<br>**Uncanny Metabolism** · Recover rest and heal wounds faster. Rest Rate Multiplier +15%, Injury Healing Factor +15% |
-| 3 | **Choose a subclass** · Warrior of Mercy, Warrior of Shadow, Warrior of the Elements, Warrior of the Open Hand<br>**Deflect Attacks** · Arm for 3 s or enable automation. Block up to 15 + Monk rank + positive DEX modifier in physical damage. Uses the shared 6 s reaction lock. |
+| 3 | **Choose a subclass** · Warrior of Mercy, Warrior of Shadow, Warrior of the Elements, Warrior of the Open Hand, Warrior of the Mystic Arts<br>**Deflect Attacks** · Arm for 3 s or enable automation. Block up to 15 + Monk rank + positive DEX modifier in physical damage. Uses the shared 6 s reaction lock. |
 | 4 | [Feat or two ability points](#feats-and-epic-boons)<br>**Slow Fall** · Find footing sooner after a staggering hit. Stagger Duration Factor -25% |
 | 5 | **Extra Attack** · cooldowns ÷2<br>**Stunning Strike** · Arm a 6-second window. Spend 1 Focus on the next eligible melee hit to attempt a 2-second stun. A Constitution save negates it. |
 | 6 | **Empowered Strikes** · Add force to each melee strike. Melee Damage Factor +12% |
@@ -598,6 +658,15 @@ When loading an older save, duplicate training changes to an available proficien
 | 11 | **Fleet Step** · During Flurry of Blows, move 75% faster. Step of the Wind grants the same benefit and does not stack. |
 | 17 | **Quivering Palm** · Spend 4 Focus on your next melee hit. Three seconds later the mark deals 56 force damage. Constitution halves. |
 
+### Warrior of the Mystic Arts
+
+| Rank | Features and effects |
+|---:|---|
+| 3 | **Mystic Flurry** · During Flurry of Blows, a melee hit adds 8 force damage every 4 seconds.<br>**Distant Palm** · Spend 2 Focus to strike a visible foe within 10 cells for 12 force damage. Knock it prone for 2 seconds on a failed Dexterity save. Recharges in 8 seconds. |
+| 6 | **Weave Guard** · Starting Flurry of Blows grants 10 temporary HP for 12 seconds. |
+| 11 | **Echoing Palm** · Mystic Flurry also strikes the nearest other visible enemy within 4 cells of the target. |
+| 17 | **Perfect Resonance** · Mystic Flurry deals 16 force damage per target and Weave Guard grants 20 temporary HP. |
+
 ## Paladin
 
 **Proficiencies** · Diplomacy · Performance · Medicine · Investigation
@@ -606,7 +675,7 @@ When loading an older save, duplicate training changes to an available proficien
 |---:|---|
 | 1 | **Lay on Hands** (active). Spend 1 or 5 points to mend that many fresh injury points on yourself or an adjacent ally, or spend 5 points to clear poison. Your pool holds 5–100 points.<br><br>**Weapon Mastery** · Choose Slow, Topple, Push or Vex in the Martial tray. Any weapon can trigger your chosen effect once every 6 seconds. All classes share this mastery. |
 | 2 | **Fighting Style** · choose one<br>• Archery · Aiming Delay Factor -10%<br>• Dueling · Melee Damage Factor +10%<br>• Defense · Incoming Damage Factor -5%<br>• Two-Weapon Fighting · Melee Cooldown Factor -15%<br>• Great Weapon Fighting · A melee weapon weighing at least 2 kg deals 25% more damage on a direct hit.<br>• Thrown Weapon Fighting · Pila and other thrown weapons deal 8 extra damage on a direct hit. Explosions are unaffected.<br>• Unarmed Fighting · With empty hands, add 6 damage to each melee hit.<br>• Blind Fighting · In darkness or below 50% Sight, deal 25% more melee damage and take 25% less from adjacent attacks.<br>• Interception · With a weapon or physical shield, use your reaction to block 10 + proficiency damage from an adjacent ally’s weapon hit of 8 or more.<br>• Protection · With a physical shield, use your reaction to halve a weapon hit of 8 or more against an adjacent ally.<br>**Paladin's Smite** · Arm Smite for 30 seconds. Your next damaging melee weapon hit on a foe spends one rank 1 slot to deal 18 extra radiant damage, or 27 against Fiends and Undead. |
-| 3 | **Choose a subclass** · Oath of Devotion, Oath of Glory, Oath of the Ancients, Oath of Vengeance<br>**Channel Divinity** · Spend a use to invoke your oath. Two uses, rising to three at level 11. Each returns after 6 colony hours. |
+| 3 | **Choose a subclass** · Oath of Devotion, Oath of Glory, Oath of the Ancients, Oath of Vengeance, Oath of the Noble Genies<br>**Channel Divinity** · Spend a use to invoke your oath. Two uses, rising to three at level 11. Each returns after 6 colony hours. |
 | 4 | [Feat or two ability points](#feats-and-epic-boons) |
 | 5 | **Extra Attack** · cooldowns ÷2<br>**Faithful Steed** · Once per colony day, call a spirit mount for free. With Giddy-Up, summon your Find Steed companion until dismissed or lost. Otherwise gain 35% movement speed and 50% carrying capacity for 24 hours. |
 | 6 | **Automatic** · You and allied colony pawns within 6 cells take 10% less attack damage. Multiple copies do not stack.<br>**Aura of Protection** · While awake and ready, you and allies within 6 cells gain your Charisma modifier on saves (at least +1) and take 10% less attack damage. Only the strongest copy applies. |
@@ -661,6 +730,15 @@ When loading an older save, duplicate training changes to an available proficien
 | 15 | **Soul of Vengeance** · Increase the force of melee attacks. Melee Damage Factor +25% |
 | 20 | **Avenging Angel** · Once per day for 60 seconds, move 80% faster, deal 50% more melee damage and take 35% less damage. |
 
+### Oath of the Noble Genies
+
+| Rank | Features and effects |
+|---:|---|
+| 3 | **Genie Spells** · Prepare Thunderwave, Misty Step, Fireball and Ice Storm at Paladin levels 3, 5, 9 and 13.<br>**Efreeti's Gift** · Spend Channel Divinity to add 8 fire damage to weapon hits for 30 seconds, at most once every 3 seconds. |
+| 7 | **Aura of the Djinni** · You and allies in your aura take half lightning and thunder damage. |
+| 15 | **Dao's Shelter** · Efreeti's Gift also grants you 20 temporary HP for 30 seconds. |
+| 20 | **Marid Ascendant** · Once per day for 60 seconds, move 50% faster and heal 3 injury points each second. |
+
 ## Ranger
 
 **Proficiencies** · Animal Handling · Survival · Medicine · Scouting
@@ -669,7 +747,7 @@ When loading an older save, duplicate training changes to an available proficien
 |---:|---|
 | 1 | **Favored Enemy** · Hunter’s Mark deals 4 extra damage once per second for 60 seconds. Transfer it when prey falls. Gain 2 free uses every 24 hours, plus one at ranks 5, 9, 13 and 17. Further casts use a rank 1 slot.<br>**Weapon Mastery** · Choose Slow, Topple, Push or Vex in the Martial tray. Any weapon can trigger your chosen effect once every 6 seconds. All classes share this mastery. |
 | 2 | **Fighting Style** · choose one<br>• Archery · Aiming Delay Factor -10%<br>• Dueling · Melee Damage Factor +10%<br>• Defense · Incoming Damage Factor -5%<br>• Two-Weapon Fighting · Melee Cooldown Factor -15%<br>• Great Weapon Fighting · A melee weapon weighing at least 2 kg deals 25% more damage on a direct hit.<br>• Thrown Weapon Fighting · Pila and other thrown weapons deal 8 extra damage on a direct hit. Explosions are unaffected.<br>• Unarmed Fighting · With empty hands, add 6 damage to each melee hit.<br>• Blind Fighting · In darkness or below 50% Sight, deal 25% more melee damage and take 25% less from adjacent attacks.<br>• Interception · With a weapon or physical shield, use your reaction to block 10 + proficiency damage from an adjacent ally’s weapon hit of 8 or more.<br>• Protection · With a physical shield, use your reaction to halve a weapon hit of 8 or more against an adjacent ally.<br>**Deft Explorer** · Forage more on the road and spring fewer traps. Foraged Nutrition Per Day +25%, Pawn Trap Spring Chance -12% |
-| 3 | **Choose a subclass** · Beast Master, Fey Wanderer, Gloom Stalker, Hunter |
+| 3 | **Choose a subclass** · Beast Master, Fey Wanderer, Gloom Stalker, Hunter, Winter Walker, Hollow Warden |
 | 4 | [Feat or two ability points](#feats-and-epic-boons) |
 | 5 | **Extra Attack** · cooldowns ÷2 |
 | 6 | **Roving** · Cover more ground on foot. Move Speed +15% |
@@ -725,6 +803,24 @@ When loading an older save, duplicate training changes to an available proficien
 | 11 | **Superior Hunter's Prey** · Increase the bonus damage of either Hunter’s Prey choice from 3 to 6. |
 | 15 | **Superior Hunter's Defense** · Take less damage and shorten staggers. Incoming Damage Factor -14%, Stagger Duration Factor -25% |
 
+### Winter Walker
+
+| Rank | Features and effects |
+|---:|---|
+| 3 | **Winter Spells** · Prepare Mage Armor, Hold Person and Ice Storm at Ranger levels 3, 5 and 13.<br>**Rime Strike** · Every 6 seconds, a weapon hit adds 6 cold damage and stops movement for 2 seconds. A Constitution save prevents the stop. |
+| 7 | **Winter Mantle** · Take half cold damage. |
+| 11 | **Spreading Frost** · Rime Strike deals 10 cold damage and also affects up to two other visible foes within 3 cells of the target. |
+| 15 | **Glacial Shell** · Rime Strike grants you 10 temporary HP for 6 seconds. |
+
+### Hollow Warden
+
+| Rank | Features and effects |
+|---:|---|
+| 3 | **Hollow Spells** · Prepare False Life, Web and Blight at Ranger levels 3, 5 and 13.<br>**Hollow Hunger** · Every 6 seconds, a weapon hit adds 6 necrotic damage and grants you 5 temporary HP for 12 seconds. |
+| 7 | **Deathless Bark** · Take half necrotic damage. |
+| 11 | **Clutching Roots** · Hollow Hunger deals 12 necrotic damage and restrains the target for 2 seconds on a failed Strength save. |
+| 15 | **Renewing Husk** · Hollow Hunger grants 12 temporary HP and heals 4 injury points. |
+
 ## Rogue
 
 **Proficiencies** · Scouting · Investigation · Athletics · Field Engineering
@@ -733,7 +829,7 @@ When loading an older save, duplicate training changes to an available proficien
 |---:|---|
 | 1 | **Expertise** · Double one known proficiency that lacks expertise, if available.<br>**Thieves' Cant** · Make a stronger impression in conversation. Social Impact +12%<br>**Weapon Mastery** · Choose Slow, Topple, Push or Vex in the Martial tray. Any weapon can trigger your chosen effect once every 6 seconds. All classes share this mastery.<br>**Sneak Attack** · Every 6 seconds, add 3 plus half your Rogue rank rounded up to a melee or ranged weapon hit against a disabled foe, a foe engaged by an adjacent ally, or a foe aiming or attacking elsewhere or idle for 5 seconds. |
 | 2 | **Cunning Action** (active). Dash to move 50% faster and take 25% less ranged damage. Evasive Retreat instead grants 25% movement speed and 30% protection from all attacks.<br>Duration   ·   6–15 seconds   ·   Recharges in 6 hours. |
-| 3 | **Choose a subclass** · Thief, Assassin, Arcane Trickster, Soulknife<br>**Steady Aim** · Toggle a drafted stance. Halve movement speed for 35% greater shooting accuracy and 30% less aiming time. |
+| 3 | **Choose a subclass** · Thief, Assassin, Arcane Trickster, Soulknife, Scion of the Three, Phantom<br>**Steady Aim** · Toggle a drafted stance. Halve movement speed for 35% greater shooting accuracy and 30% less aiming time. |
 | 4 | [Feat or two ability points](#feats-and-epic-boons) |
 | 5 | **Cunning Strike** · In Martial, trade 2 Sneak Attack damage to trip a foe, slow it with poison or withdraw at speed. Off by default.<br>**Uncanny Dodge** · Once every 6 seconds, use your reaction to halve a visible foe’s physical hit of 10 or more damage. |
 | 6 | **Expanded Expertise** · Double one known proficiency that lacks expertise, if available. |
@@ -789,6 +885,24 @@ When loading an older save, duplicate training changes to an available proficien
 | 13 | **Psychic Veil** · Once per day, interrupt hostile aim and evade new target searches for 30 seconds or until you attack or cast. |
 | 17 | **Rend Mind** · A psychic blade can stun a foe for 3 seconds. Intelligence save negates. Costs 12 neural heat or one psionic die on impact. Recovers in 12 seconds. |
 
+### Scion of the Three
+
+| Rank | Features and effects |
+|---:|---|
+| 3 | **Threefold Vow** · Cycle your Sneak Attack blessing in Martial. Bhaal adds 4 damage, Bane stuns for 1 second on a failed Wisdom save, and Myrkul grants 6 temporary HP for 12 seconds. |
+| 9 | **Blood Tithe** · Sneak Attack against a foe below half health heals up to 4 injury points on you. |
+| 13 | **Tyrant’s Decree** · Double the effect of your chosen blessing. |
+| 17 | **Unholy Trinity** · All three blessings apply at double strength on every Sneak Attack. |
+
+### Phantom
+
+| Rank | Features and effects |
+|---:|---|
+| 3 | **Wails from the Grave** · Sneak Attack also deals necrotic damage equal to 3 plus half your Rogue level rounded down to the nearest other visible foe within 5 cells of the victim. |
+| 9 | **Tokens of the Departed** · Each wail grants you 8 temporary HP for 12 seconds. |
+| 13 | **Ghost Walk** · Once a day, shake off hostile aim and halve direct attack damage for 20 seconds. |
+| 17 | **Death’s Friend** · Sneak Attack adds 10 damage to the primary target even without another foe nearby. |
+
 ## Sorcerer
 
 **Proficiencies** · Scholarship · Arcana · Medicine · Investigation
@@ -797,7 +911,7 @@ When loading an older save, duplicate training changes to an available proficien
 |---:|---|
 | 1 | [Fire Bolt, Mage Armor and Shield](#spellcasting)<br>**Innate Sorcery** · For 30 seconds, raise spell save DCs by 2 and fire projectile damage by 4. Two uses per day. |
 | 2 | **Metamagic** · choose one<br>• Quickened + Heightened · Shorten casting time or make a spell harder to resist. Learn Twinned at Sorcerer 10.<br>• Quickened + Twinned · Shorten casting time or affect a second target. Learn Heightened at Sorcerer 10.<br>• Heightened + Twinned · Raise your save DC or affect a second target. Learn Quickened at Sorcerer 10.<br>**Font of Magic** · Gain one sorcery point per Sorcerer level. Spend rank + 1 points to recover the highest affordable spent slot up to rank 5. |
-| 3 | **Choose a subclass** · Aberrant, Clockwork, Draconic, Wild Magic<br>[Scorching Ray](#spellcasting) |
+| 3 | **Choose a subclass** · Aberrant, Clockwork, Draconic, Wild Magic, Spellfire, Shadow<br>[Scorching Ray](#spellcasting) |
 | 4 | [Feat or two ability points](#feats-and-epic-boons) |
 | 5 | [Haste](#spellcasting)<br>**Sorcerous Restoration** · Each used sorcery point now returns after six hours. |
 | 6 | No new base feature. Check your subclass below. |
@@ -852,6 +966,24 @@ When loading an older save, duplicate training changes to an available proficien
 | 14 | **Controlled Chaos** · When you have spent sorcery points, a surge always restores one. |
 | 18 | **Tamed Surge** · Wild Magic now surges on half your ranked nonritual casts. |
 
+### Spellfire
+
+| Rank | Features and effects |
+|---:|---|
+| 3 | **Spellfire Spells** · Always prepare Guiding Bolt, Cure Wounds and Flame Strike as their ranks unlock.<br>**Spellfire Flare** · Store one spark per rank of a nonritual Sorcerer spell, up to 5. Spend all sparks to deal 6 radiant damage each to a visible foe within 18 cells. |
+| 6 | **Restoring Flame** · Each spark spent also heals up to 2 of your injury points. |
+| 14 | **Overflowing Fire** · You can hold up to 8 sparks. |
+| 18 | **Crown of Spellfire** · A flare also grants you 4 temporary HP per spark for 30 seconds. |
+
+### Shadow
+
+| Rank | Features and effects |
+|---:|---|
+| 3 | **Eyes of the Dark** · Ignore personal darkness penalties. Always prepare Summon Beast, Vampiric Touch and Black Tentacles as their ranks unlock. |
+| 6 | **Hound of Ill Omen** · Twice a day, mark a visible foe within 18 cells for 12 seconds. Every 3 seconds it takes 5 necrotic damage, doubled while your summoned wolf is within 6 cells. |
+| 14 | **Cloak of Dusk** · In darkness, direct attacks deal 25% less damage to you. |
+| 18 | **Umbral Hunger** · Each pulse of the mark heals up to 4 of your injury points. |
+
 ## Warlock
 
 **Proficiencies** · Scholarship · Arcana · Medicine · Investigation
@@ -860,7 +992,7 @@ When loading an older save, duplicate training changes to an available proficien
 |---:|---|
 | 1 | **Pact Boon** · choose one<br>• Pact of the Tome · Reading Speed +15%, Social Impact +10%<br>• Pact of the Blade · Melee Damage Factor +10%, Melee Cooldown Factor -5%<br>• Pact of the Chain · Train Animal Chance +15%, Bond Animal Chance Factor +25%<br>**Pact Magic** · Cast Warlock spells with separate Pact slots. Each slot returns after six colony hours once rested. |
 | 2 | **Field Invocations** · choose one<br>• Devil's Sight · Hunting Stealth +15%, Pawn Trap Spring Chance -10%<br>• Eldritch Mind · Mental Break Threshold -10%, Global Learning Factor +8%<br>• Fiendish Vigor · Pain Shock Threshold +8%, Injury Healing Factor +15%<br>**Magical Cunning** · Restore half your Pact capacity, rounded up, once per 24 colony hours. |
-| 3 | **Choose a subclass** · Archfey, Celestial, Fiend, Great Old One |
+| 3 | **Choose a subclass** · Archfey, Celestial, Fiend, Great Old One, Undead, Vestige |
 | 4 | [Feat or two ability points](#feats-and-epic-boons) |
 | 5 | **Further Invocations** · choose one<br>• Eldritch Might · Carrying Capacity +15%, Melee Damage Factor +12%<br>• Otherworldly Leap · Move Speed +10%, Stagger Duration Factor -20%<br>• Gaze of Two Minds · Aiming Delay Factor -10%, Ranged Cooldown Factor -8% |
 | 6 | No new base feature. Check your subclass below. |
@@ -915,6 +1047,24 @@ When loading an older save, duplicate training changes to an available proficien
 | 10 | **Thought Shield** · Halve psychic damage, lower the break threshold and tolerate more pain. Mental Break Threshold -22%, Pain Shock Threshold +10%<br>**Eldritch Hex** · Increase the initial save DC against your spells by 2 for the linked foe. |
 | 14 | **Create Thrall** · When your summoned Aberration is on the map, Awakened Mind heals it for 20 injury points and deals 24 psychic damage instead of 10. |
 
+### Undead
+
+| Rank | Features and effects |
+|---:|---|
+| 3 | **Undead Spells** · Always prepare Inflict Wounds, Animate Dead and Death Ward as their ranks unlock.<br>**Form of Dread** · Twice a day, gain 10 temporary HP for 30 seconds. During that time an attacker within 18 cells must pass a Wisdom save or be stunned for 2 seconds on a direct hit. Triggers every 6 seconds at most. |
+| 6 | **Grave Touched** · Form of Dread grants additional temporary HP equal to your Warlock level. |
+| 10 | **Necrotic Husk** · Form of Dread reduces direct attack damage by 30%. |
+| 14 | **Spirit Projection** · While in Form of Dread, each nonritual Warlock spell of rank 1 or higher heals up to 10 of your injury points. |
+
+### Vestige
+
+| Rank | Features and effects |
+|---:|---|
+| 3 | **Vestige Spells** · Always prepare Guiding Bolt, Bless, Lesser Restoration and Spirit Guardians as their ranks unlock.<br>**Relic Bearer** · Twice a day, grant a visible ally within 18 cells 8 temporary HP plus your Warlock level for 30 seconds. You may choose yourself. |
+| 6 | **Echo of Divinity** · Relic Bearer also heals up to 8 injury points on its target. |
+| 10 | **Shared Sanctuary** · Protecting another pawn with Relic Bearer also grants you 15 temporary HP for 30 seconds. |
+| 14 | **Rekindled Faith** · Relic Bearer gains a third daily use and heals up to 20 injury points. |
+
 ## Wizard
 
 **Proficiencies** · Scholarship · Arcana · Medicine · Investigation
@@ -923,7 +1073,7 @@ When loading an older save, duplicate training changes to an available proficien
 |---:|---|
 | 1 | [Chill Touch and False Life](Guides/Healing.md#wizard-necromancy)<br>[Mage Hand, Find Familiar, Unseen Servant, Fog Cloud and Grease](Guides/Travel.md#wizard-conjuration)<br>[Fire Bolt, Mage Armor and Shield](#spellcasting)<br>**Ritual Adept** · Unseen Servant hauls and cleans indefinitely. Cast rituals without a spell slot. |
 | 2 | **Arcane Recovery** (active). Once every 24 colony hours restore one spent slot, highest eligible first. Maximum slot rank is half Wizard rank rounded up, capped at 5.<br>**Scholar** · Extract more research from each session. Research Speed +15% |
-| 3 | **Choose a subclass** · Abjuration, Divination, Evocation, Illusion<br>[Hold Person](Guides/Casting.md#saving-throws)<br>[Ray of Enfeeblement and Gentle Repose](Guides/Healing.md#wizard-necromancy)<br>[Misty Step, Web and Cloud of Daggers](Guides/Travel.md#wizard-conjuration)<br>[Scorching Ray](#spellcasting) |
+| 3 | **Choose a subclass** · Abjuration, Divination, Evocation, Illusion, Conjurer, Enchanter, Necromancer, Transmuter, Bladesinger<br>[Hold Person](Guides/Casting.md#saving-throws)<br>[Ray of Enfeeblement and Gentle Repose](Guides/Healing.md#wizard-necromancy)<br>[Misty Step, Web and Cloud of Daggers](Guides/Travel.md#wizard-conjuration)<br>[Scorching Ray](#spellcasting) |
 | 4 | [Feat or two ability points](#feats-and-epic-boons) |
 | 5 | [Animate Dead and Vampiric Touch](Guides/Healing.md#wizard-necromancy)<br>[Summon Fey](Guides/Travel.md#wizard-conjuration)<br>[Haste](#spellcasting)<br>**Memorize Spell** · While undrafted, learn every new spell shown by the current filters. Preparing them still uses your class allowance. |
 | 6 | No new base feature. Check your subclass below. |
@@ -977,5 +1127,50 @@ When loading an older save, duplicate training changes to an available proficien
 | 6 | **Phantasmal Creatures** · Summoning a fey also creates two illusory doubles for 20 seconds. |
 | 10 | **Illusory Double** · When no images remain, automatically negate a direct hit of at least 15 damage once per day. |
 | 14 | **Illusory Reality** · Once a day, conjure a destructible barricade within 12 cells for 30 seconds. |
+
+### Conjurer
+
+| Rank | Features and effects |
+|---:|---|
+| 3 | **Conjuration Savant** · Conjuration spells take 25% less time to cast.<br>**Benign Transposition** · Teleport to a clear cell or trade places with a willing ally in sight within 12 cells. Two uses per day. |
+| 6 | **Distant Transposition** · Transposition reaches 24 cells. Summoned beasts, constructs, celestials, fiends and aberrations gain 30 temporary HP. |
+| 10 | **Focused Conjuration** · Damage cannot break concentration on Conjuration spells. |
+| 14 | **Splintered Summons** · Once per day, call a second spirit alongside a new beast, construct, celestial, fiend or aberration. The echo lasts one hour and holds no slot. |
+
+### Enchanter
+
+| Rank | Features and effects |
+|---:|---|
+| 3 | **Enchantment Savant** · Enchantment spells take 25% less time to cast.<br>**Hypnotic Gaze** · Charm a hostile creature within 5 cells for 6 seconds on a failed Wisdom save. Two uses per day. |
+| 6 | **Split Enchantment** · Single-target Enchantment control spells also affect a second eligible enemy within 4 cells of the first. Each saves separately. |
+| 10 | **Instinctive Charm** · Once per day, try to charm an attacker within 12 cells to foil a hit of 12 or more damage. Casting a ranked Enchantment restores this reaction. |
+| 14 | **Lingering Trance** · Hypnotic Gaze lasts 12 seconds. Enchantment control spells last 50% longer. Neither changes faction or recruitment status. |
+
+### Necromancer
+
+| Rank | Features and effects |
+|---:|---|
+| 3 | **Necromancy Savant** · Necromancy spells take 25% less time to cast.<br>**Necromantic Tether** · Resist necrotic damage. Casting a ranked Necromancy spell mends 5 injury points per rank on allied undead within 12 cells. |
+| 6 | **Undead Thralls** · Always prepare Animate Dead. Cast it without a slot once per day unless sustaining it. Your newly raised dead gain 20 temporary HP. |
+| 10 | **Harvest Undead** · Dismiss one of your own bound dead within 12 cells to heal up to 40 points of fresh injuries. Its gear drops and the corpse remains. |
+| 14 | **Death’s Master** · Your newly raised dead gain 45 temporary HP instead. When slain, they deal 24 necrotic damage to enemies within 4 cells. Dismissal never triggers this burst. |
+
+### Transmuter
+
+| Rank | Features and effects |
+|---:|---|
+| 3 | **Transmutation Savant** · Transmutation spells take 25% less time to cast.<br>**Transmuter’s Stone** · Gain Constitution save proficiency. Choose 30% faster movement or one damage resistance. Retune the stone after 6 seconds. |
+| 6 | **Mutable Form** · Always prepare Alter Self and Polymorph. Cast Alter Self without a slot once per day. Ranked Transmutation spells grant you 12 temporary HP for 30 seconds. |
+| 10 | **Shapechanger** · Cast Polymorph without a spell slot once per day. Retuning your stone is now instant. |
+| 14 | **Master Transmuter** · Once per day, restore up to 80 points of fresh injuries to a living ally within 6 cells. Implants and missing parts are untouched. |
+
+### Bladesinger
+
+| Rank | Features and effects |
+|---:|---|
+| 3 | **Bladesong** · With a melee weapon, no torso armor and no physical shield, sing for 30 seconds. Move 35% faster, strike 25% more accurately and gain your Intelligence modifier on concentration saves. |
+| 6 | **Extra Attack** · cooldowns ÷2<br>**Extra Attack** · Gain Extra Attack. During Bladesong, casting a spell empowers your next melee hit within 6 seconds with 10 extra damage. |
+| 10 | **Song of Defense** · During Bladesong, spend your lowest available shared spell slot to prevent 10 damage per rank from a hit of 18 or more. Toggle in Reactions. Six-second cooldown. |
+| 14 | **Song of Victory** · During Bladesong, melee hits deal twice your Intelligence modifier in extra damage, with a minimum of 2. |
 
 _Generated from the mod catalog with Tests/ClassGuide.ps1._
