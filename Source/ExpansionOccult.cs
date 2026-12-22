@@ -165,7 +165,8 @@ public sealed partial class OriginComp
             int cap=OccultCap(id),end=OccultEnd(id);
             int left=id=="xoFlare"?Math.Min(cap,xoSparks):Charges(id,cap);
             return new CombatAction{
-                Id=id,Name=name,Kind=c==C.Rogue?TrayKind.Martial:TrayKind.Spells,CanAuto=false,Icon=icon,
+                Id=id,Name=name,Kind=c==C.Rogue?TrayKind.Martial:TrayKind.Spells,CanAuto=id=="xoDread",CanReserve=id=="xoDread",
+                Policy=TalentPolicy(id),Icon=icon,
                 Description=Detail(c,name)+(id=="xoFlare"?"":"\n"+ChargeForecast(id)),
                 Count=end>PowerTick?Remaining(end):$"{left}/{cap}",Disabled=OccultProblem(id),
                 Use=()=>{

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -498,5 +499,26 @@ internal sealed class CombatTray : Window
             TooltipHandler.TipRegion(area,DisplayText.Get(reason));
         }
         TooltipHandler.TipRegion(hint,policy);
+    }
+}
+
+// The learning helper is drawn above dialogs, even with Window.preventDrawTutor.
+// Leave its concepts and settings intact and skip only the conflicting draw.
+[StaticConstructorOnStartup]
+internal static class LearningHelperLayout
+{
+    static LearningHelperLayout()=>new Harmony("rimrealms.learninglayout").Patch(
+        AccessTools.Method(typeof(LearningReadout),nameof(LearningReadout.LearningReadoutOnGUI)),
+        prefix:new HarmonyMethod(typeof(LearningHelperLayout),nameof(AllowDraw)));
+
+    static bool AllowDraw()
+    {
+        var stack=Find.WindowStack;
+        var planner=stack.WindowOfType<ClassWindow>();
+        var tray=stack.WindowOfType<CombatTray>();
+        if(planner==null && tray==null)return true;
+        var bounds=new Rect(UI.screenWidth-208,8,200,UI.screenHeight*.5f);
+        return (planner==null || !bounds.Overlaps(planner.windowRect)) &&
+               (tray==null || !bounds.Overlaps(tray.windowRect));
     }
 }

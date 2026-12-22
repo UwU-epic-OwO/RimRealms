@@ -15,7 +15,7 @@ public sealed partial class OriginComp
         "flesh" or "mantle"=>"While moving. "+CombatPolicy,
         "bastion"=>"Bastion at or below 0 / 10 / 25. "+CombatPolicy,
         "font" or "naturalRecovery"=>"Recover a spent slot in combat. "+CombatPolicy,
-        "xwSong" or "innate" or "over" or "wildCompanion"=>CombatPolicy,
+        "xoDread" or "xwSong" or "innate" or "over" or "wildCompanion"=>CombatPolicy,
         "commandFoe"=>"Charm a humanoid engaged within 4 / 8 / 12 cells. Skip stunned targets.",
         "cutting"=>"Reduce direct hostile hits of at least 20 / 12 / 8 damage.",
         _=>null
@@ -65,7 +65,10 @@ public sealed partial class OriginComp
             OathAction().Use();
             return true;
         }
-        if(Auto("xwSong",danger,Charges("xwSong",Proficiency)<=1) && StartSong())return true;
+        if(foe.Position.InHorDistOf(Caster.Position,24)){
+            if(Auto("xoDread",danger,Charges("xoDread",OccultCap("xoDread"))<=1) && OccultUse("xoDread"))return true;
+            if(Auto("xwSong",danger,Charges("xwSong",Proficiency)<=1) && StartSong())return true;
+        }
         if(Auto("innate",danger,Charges("innate",2)<=1) && Talent("innate") ||
             Charges("over",1)>0 && Auto("over",danger,true) && Talent("over"))return true;
         if(Auto("contactPatron",danger,true) && PactLevel>=9 && patronInsightEnd<=PowerTick && SpellReady && Charges("contactPatron",1)>0){

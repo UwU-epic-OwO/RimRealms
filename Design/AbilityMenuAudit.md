@@ -25,6 +25,8 @@ The Arcane Archer accepted a click at the far right of Warding Shot’s wrapped 
 
 The first pass exposed stale values in expanded trays and a misleading “No choices required” prompt. A second pass at 1152 × 720 in Simplified Chinese verified the four-spell prompt, translated proficiency paragraphs, selected shot marker and level-20 Arcane Shot numbers. These checks cover representative menus only.
 
+At 125% UI scale on a 1536 × 816 display (1229 × 653 logical pixels), the learning helper covered the close controls on both the planner and expanded combat tray. The layout now skips that overlay while either window occupies the helper area. Simplified Chinese captures confirmed that the planner, expanded tray and all seven Arcane Shot rows fit, and the helper returned after both windows closed. This was a rendering check. The mouse tests above used the earlier scale.
+
 ## Repeat before publishing
 
 - Run the smoke build and the menu coverage probe on a free, idle colonist. The probe builds every subclass, enumerates command and spell IDs and opens each distinct rank menu. It does not cast every spell or test the validity of every possible target.

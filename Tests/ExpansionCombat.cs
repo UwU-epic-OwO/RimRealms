@@ -155,6 +155,20 @@ public sealed partial class OriginComp
             dread.PatronHit(ref hit,ref absorbed);
             check(transformed && dread.TempHP==28 && hit.Amount==14 && dread.xoFrightReady==PowerTick+360,
                 "Form of Dread reduces direct damage and attempts retaliation");
+            var defender=Spawn(3,C.Warlock,"Undead",16,true);
+            defender.Caster.drafter.Drafted=true;
+            defender.Caster.mindState.enemyTarget=dread.Caster;
+            var form=defender.Actions().Single(a=>a.Id=="xoDread");
+            check(form.CanAuto && form.CanReserve && !defender.AutoTalents(),"Form of Dread defaults to manual");
+            defender.SetMode("xoDread",AutoMode.Eager);
+            defender.SetReserve("xoDread",true);
+            defender.AutoPaused=true;
+            check(!defender.AutoTalents(),"Pause blocks automatic Form of Dread");
+            defender.AutoPaused=false;
+            check(defender.AutoTalents() && defender.Charges("xoDread",2)==1,"Engaged warlock activates Form of Dread once");
+            defender.xoDreadEnd=0;
+            check(!defender.AutoTalents() && defender.Charges("xoDread",2)==1,"Reserve preserves the last Form of Dread");
+            defender.Caster.Destroy();
             var necro=Spawn(5,C.Wizard,"Necromancer",16,true);
             var victim=Raider(C.Fighter,"Champion",3).Caster;
             victim.Kill(null);

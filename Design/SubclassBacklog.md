@@ -19,7 +19,10 @@ The [development roster](../CLASS_GUIDE.md) now covers 70 subclasses. The 48 fro
 - [x] Reload a full colony save with an active sustained construct and echo, stored stone selection, song timer and reaction settings. Travel out and back with both spirits, dismiss the echo and verify one recovery timer on dismissing the original. The test assigned the stone and song state directly before saving.
 - [x] Verify a slain servant releases its gear and corpse, the death burst spares allies, and voluntary dismissal causes no explosion.
 - [x] Run controlled mixed-faction combat checks with hostile adventurers. Verify concealment, friendly targets, resource use and cooldowns in the expansion combat probe.
-- [ ] Before publication, check interrupted caravan travel, non-default UI scaling, modded melee weapons and physical shields, and observe automatic reactions in a full unscripted raid.
+- [x] Save a walking caravan with both constructs, reload its route, stop it for 90 ticks and resume. Finish the trip via the travel helper, return home and verify bond ownership and one recovery timer. This time the Bladesinger started the song with a knife equipped.
+- [x] Inspect the planner and expanded combat tray at 125% scale. Verify that the learning helper no longer covers either close control.
+- [x] Test Bladesong with a Tasty Armory High Medieval arming sword. Combat Extended’s melee shield and composite vest each ended the song. The plate helmet, backpack and vanilla shield belt allowed it. Load Combat Extended before Tasty Armory in this test profile. High Medieval logged a separate TA_Headscarf apparel patch failure.
+- [x] Run two native Immediate Attack raids with seven drafted level-16 defenders, eager policies and no forced targets. Twelve pirates (three specialists) overwhelmed the defenders after repeated Arcane Shots. After adding opt-in Form of Dread automation, sixteen tribal raiders (three specialists) faced five Undead Warlocks and two Enchanters. The log recorded three retaliation windows and zero standing hostiles after 5,370 ticks. Instinctive Charm did not trigger in either encounter. These are functional checks, not a difficulty benchmark.
 
 ## Implemented additions by supplement
 
