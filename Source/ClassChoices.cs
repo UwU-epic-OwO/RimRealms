@@ -121,7 +121,7 @@ public sealed partial class ClassWindow
             Missing>0 ? $"{Missing} choice{(Missing==1?"":"s")} remaining" : !Eligible?"Earn XP from work and combat":Rebuilding?"Cancel discards the whole draft":"Only this level is permanent";
         TextAt(start,y,w-start-293,40,status,Theme.Muted,Right);
         if(hasClass && !AtCap && step!=Step.Class && step!=Step.Future &&
-            Pick(new Rect(w-285,y,208,40),Eligible?(entered==0 || HasFeatStep && feat!=ClassCatalog.Improvement || Build.HasPending?"Continue   ›":TakeLabel):$"{Build.Cost-Build.XP} XP needed",Ready,"",Ready) && ReviewChoices()) Close();
+            Pick(new Rect(w-285,y,208,40),Eligible?(SpellGrant?"Choose spells   ›":entered==0 || HasFeatStep && feat!=ClassCatalog.Improvement || Build.HasPending?"Continue   ›":TakeLabel):$"{Build.Cost-Build.XP} XP needed",Ready,"",Ready) && ReviewChoices()) Close();
     }
     void DrawBuild(float w,float h)
     {
@@ -134,6 +134,9 @@ public sealed partial class ClassWindow
         try { DrawTimeline(w-split-22,h); } finally { Widgets.EndGroup(); }
     }
     string Summary=>AtCap?"Class history":$"{path}   ·   Level {Rank}";
+    bool ArcanaGrant=>path==PathClass.Cleric && Rank==17 && Branch(path)=="Arcana";
+    bool SpellGrant=>ArcanaGrant || path==PathClass.Wizard && Rank is 18 or 20 ||
+        path==PathClass.Warlock && Rank is 11 or 13 or 15 or 17;
     void DrawSteps(float w,float h)
     {
         bool selecting=step==Step.Class || step==Step.Future;
@@ -156,8 +159,8 @@ public sealed partial class ClassWindow
             _=>AtCap?"Class history":"Level rewards"};
         TextAt(12,y+7,w-18,34,title,Gold,TextAnchor.MiddleLeft,true);
         string subtitle=selecting ? (step==Step.Future?"Forecast only. No XP is spent.":entered==0?"Pick your first rank.":"Choose the class to advance.") :
-            step==Step.Review ? (AtCap?"No more ranks available.":"Granted automatically with this level.") :
-            step==Step.Feat?"Choose one. Filter by name, effect or score.":step==Step.Training?"Choose a new proficiency.":step==Step.Feature && Decision.Expertise?"Double one trained proficiency." :
+            step==Step.Review ? (AtCap?"No more ranks available.":"Review your level rewards.") :
+            step==Step.Subclass?"Select a path to preview its features.":step==Step.Feat?"Choose one. Filter by name, effect or score.":step==Step.Training?"Choose a new proficiency.":step==Step.Feature && Decision.Expertise?"Double one trained proficiency." :
             step==Step.Feature && Decision.Subclass=="Battle Master"?"First maneuver · learn two more in Martial.":"Choose one benefit.";
         TextAt(13,y+41,w-18,25,subtitle,Theme.Muted);
         y+=73;
@@ -207,8 +210,11 @@ public sealed partial class ClassWindow
                     string name=options[j];
                     var unlocks=ClassCatalog.For(path,name).Where(f=>f.Subclass==name).ToArray();
                     var bonus=ClassCatalog.PickAt(path,3,name);
-                    var entry=unlocks.FirstOrDefault(f=>!f.Reserved);
-                    string desc=entry==null?"Open the class path for details.":$"Level {entry.Rank}   ·   {entry.Name}\n"+Stats(entry).Split('\n').Last();
+                    // Lead with the ability the player will use rather than the shared school or spell-list entry.
+                    var entry=unlocks.FirstOrDefault(f=>f.Rank==3 && !f.Reserved && !f.Name.EndsWith(" Savant",StringComparison.Ordinal) &&
+                        !f.Name.EndsWith(" Spells",StringComparison.Ordinal) && f.Name is not ("Lunar Repertoire" or "Guiding Whispers"))
+                        ??unlocks.FirstOrDefault(f=>!f.Reserved);
+                    string desc=entry==null?"Open the class path for details.":DisplayText.Get(entry.Name)+"\n"+DisplayText.Get(Stats(entry).Split('\n').Last());
                     if(bonus!=null)desc=bonus.Title+"   ·   "+string.Join(" / ",bonus.Options);
                     if(path==PathClass.Wizard && name=="Evocation")desc="Your Fire Bolt and each ray of Scorching Ray deal 2 extra damage.";
                     if(Item(ref r,BranchIcon(path,name),DisplayText.Specialization(path,name),desc,specialty==name,true)){ChooseSubclass(name);break;}
@@ -257,7 +263,7 @@ public sealed partial class ClassWindow
         if(Build.NeedsTraining(path)) Edit(Step.Training,"Training",training);
         if(HasFeatStep) Edit(Step.Feat,Rank==19?"Boon":"Feat",feat);
         if(!HasFeatStep && Decision==null && !NeedsSubclass && !StyleNeeded && !Build.NeedsTraining(path))
-            Paragraph(new Rect(12,line,w-22,76),"No choices required. Confirm when you’re ready or change class above.",Theme.Muted);
+            Paragraph(new Rect(12,line,w-22,76),ArcanaGrant?"Choose four Wizard spells on the next screen, one each from ranks 6 to 9.":"Continue to review any remaining choices or change your class above.",Theme.Muted);
         else if(line<y+60) TextAt(12,line,w-20,42,"Retrain choices in Class features.",Theme.Muted);
     }
     Step LastDecision()=>NeedsSubclass&&specialty==""?Step.Subclass:Decision!=null&&pick==""?Step.Feature:StyleNeeded && style=="" ? Step.Style : Build.NeedsTraining(path)?Step.Training:HasFeatStep?Step.Feat:Decision!=null?Step.Feature:NeedsSubclass?Step.Subclass:StyleNeeded?Step.Style:Step.Review;

@@ -344,7 +344,7 @@ internal sealed class CombatTray : Window
                 float x=r.x+icon+8,w=r.xMax-x;
                 Label(new(x,y,w,expanded?24:20),action.Name,ready?Light:Style.Muted);
                 bool meta=CanModify(action);
-                string policy=action.Toggle?"Toggle":action.ChooseRank!=null?"Right-click · Rank":action.RitualCast!=null?"Right-click · Ritual":action.CanAuto?"Auto "+owner.Mode(action.Id):"Manual";
+                string policy=action.Id is "xmShot" or "xwStone"?"Choose an effect":action.Toggle?"Toggle":action.ChooseRank!=null?"Right-click · Rank":action.RitualCast!=null?"Right-click · Ritual":action.CanAuto?"Auto "+owner.Mode(action.Id):"Manual";
                 bool summon=OriginComp.CanSustain(action.Id) && action.Count!="Active · Locate";
                 if(!meta && action.CanAuto && (action.ChooseRank!=null || action.RitualCast!=null))policy="Right-click for options";
                 if(summon)policy=owner.Sustain(action.Id)?"Long-term · Hold slot":"Right-click · Duration";
@@ -372,7 +372,7 @@ internal sealed class CombatTray : Window
                 }
                 if(summon)tip+="\n"+owner.BondHint(action.Id);
                 if(action.Description?.Contains("h per use")==true)tip+="\n"+OriginComp.RecoveryText;
-                if(action.Toggle)tip=action.Name+"   ·   "+action.Count+"\n"+action.Description+"\nClick to toggle."+(action.Kind==TrayKind.Reactions?" Pauses with Auto.":" Independent of Auto pause.");
+                if(action.Toggle)tip=action.Name+"   ·   "+action.Count+"\n"+action.Description+"\nClick to toggle."+(action.Kind==TrayKind.Reactions || action.Id=="xwSplit"?" Pauses with Auto.":" Independent of Auto pause.");
                 if(hover && owner.AutoHint(action) is string reason)tip+="\n"+reason;
                 TooltipHandler.TipRegion(r,DisplayText.Get(tip));
                 if(hover && Event.current.type==EventType.MouseDown && Event.current.button==1)

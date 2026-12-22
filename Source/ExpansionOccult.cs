@@ -40,8 +40,7 @@ public sealed partial class OriginComp
         if(!PathIs(C.Rogue,3,"Phantom"))return;
         if(rank>=17)extra+=10;
         var second=GenRadial.RadialDistinctThingsAround(victim.Position,Caster.Map,5f,true).OfType<Pawn>()
-            .Where(p=>p!=victim && OccultEnemy(p) && !p.Position.Fogged(p.Map) && !p.IsPsychologicallyInvisible() &&
-                GenSight.LineOfSight(Caster.Position,p.Position,Caster.Map,true))
+            .Where(p=>p!=victim && OccultEnemy(p) && !p.Position.Fogged(p.Map) && VisibleSecondary(p))
             .OrderBy(p=>p.Position.DistanceToSquared(victim.Position)).FirstOrDefault();
         if(second==null)return;
         SpellHit(second,"xoWail",new DamageInfo(NecroticDamage,3+rank/2,0,-1,Caster));

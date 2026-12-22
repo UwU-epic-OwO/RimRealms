@@ -942,6 +942,7 @@ public sealed partial class GameProbe : GameComponent
                     c.ProbeAllPaths(Check);
                     c.ProbeMenuCoverage(Check);
                     c.ProbeExpansion(Check);
+                    c.ProbeExpansionCombat(Check);
                 }
                 if(frames==116)subject.GetComp<OriginComp>().ShowTray(TrayKind.Spells);
                 if(frames==126) Shot("Powers");

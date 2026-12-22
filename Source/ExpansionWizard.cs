@@ -89,7 +89,7 @@ public sealed partial class OriginComp
     bool Enchants(string id)=>School("Enchanter",6) && Pages[DivineIndex(id)].school=="Enchantment";
     Pawn[] SplitControl(string id,Pawn target){
         if(id=="modifyMemory" || !Enchants(id) || !target.HostileTo(Caster))return new[]{target};
-        var next=PrayerEnemies(target,4).Where(p=>p!=target && !p.IsPrisoner && ControlTarget(id,p) &&
+        var next=PrayerEnemies(target,4).Where(p=>p!=target && !p.IsPrisoner && VisibleSecondary(p) && ControlTarget(id,p) &&
             InSight(Caster,p,36)).OrderBy(p=>p.Position.DistanceToSquared(target.Position)).FirstOrDefault();
         return next==null?new[]{target}:new[]{target,next};
     }
@@ -177,7 +177,12 @@ public sealed partial class OriginComp
         CombatAction Power(string id,string name,int icon,Action use,int max=0,string problem=null){
             var f=ClassCatalog.For(C.Wizard,sub).First(x=>x.Name==name && x.Subclass==sub);
             return new CombatAction{Id=id,Name=name,Kind=TrayKind.Martial,Icon=icon,CanAuto=false,Use=use,
-                Description=DisplayText.Get(f.Description)+(max>0?" "+ChargeForecast(id):""),
+                Description=DisplayText.Get(id switch{
+                    "xwStep" when Wizard>=6=>"Teleport up to 24 cells in sight or swap with a willing ally. Two uses per day.",
+                    "xwGaze" when Wizard>=14=>"Charm a hostile creature within 5 cells for 12 seconds on a failed Wisdom save. Two uses per day.",
+                    "xwStone" when Wizard>=10=>"Gain Constitution save proficiency. Choose 30% faster movement or one damage resistance. Switch instantly.",
+                    _=>f.Description
+                })+(max>0?" "+ChargeForecast(id):""),
                 Count=max>0?$"{Charges(id,max)}/{max}":"Ready",Disabled=busy??problem??(max>0 && Charges(id,max)==0?"Already used":null)};
         }
         CombatAction Switch(string id,string name,bool on,Action use,bool reaction){

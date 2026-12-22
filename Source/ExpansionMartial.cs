@@ -38,10 +38,14 @@ public sealed partial class OriginComp
             else HealWounds(p,Fighter);
     }
 
+    // Automatic follow-up attacks respect the same concealment as ordinary target searches.
+    bool VisibleSecondary(Pawn p)=>!p.IsPsychologicallyInvisible() &&
+        (p.GetComp<OriginComp>()?.HiddenFromSearch!=true || SeesDisguise(p)) &&
+        GenSight.LineOfSight(Caster.Position,p.Position,Caster.Map,true);
+
     // Snapshot secondary targets before the first impact can drop the primary.
     IEnumerable<Pawn> AdjacentFoes(Pawn target,int radius,int limit)=>PrayerEnemies(target,radius)
-        .Where(p=>p!=target && !p.IsPrisoner && (!HostileAdventurer || AdventurerFoe(p)) &&
-            GenSight.LineOfSight(Caster.Position,p.Position,Caster.Map,true)).Take(limit);
+        .Where(p=>p!=target && !p.IsPrisoner && (!HostileAdventurer || AdventurerFoe(p)) && VisibleSecondary(p)).Take(limit);
 
     static readonly (string name,string text)[] ArcaneShots={
         ("Binding Shot","Restrain for 3 seconds unless the target passes a Strength save."),
@@ -54,7 +58,7 @@ public sealed partial class OriginComp
     };
 
     void ChooseArcaneShot(){
-        var choices=ArcaneShots.Select((shot,i)=>new FloatMenuOption(DisplayText.Get(shot.name)+
+        var choices=ArcaneShots.Select((shot,i)=>new FloatMenuOption((shotMode==i?"✓ ":"")+DisplayText.Get(shot.name)+
             (shot.text==""?"":"\n"+DisplayText.Get(shot.text)),()=>shotMode=i)).ToList();
         Find.WindowStack.Add(ChoiceMenu.Create(choices,"Arcane Shot"));
     }
@@ -150,13 +154,17 @@ public sealed partial class OriginComp
         };
         if(PathIs(C.Fighter,3,"Arcane Archer"))yield return new CombatAction{
             Id="xmShot",Name="Arcane Shot",Icon=51,Kind=TrayKind.Martial,CanAuto=false,
-            Description="Every 12 seconds, a ranged weapon hit adds 8 force damage and triggers one of six shots. Choose in Martial."+(shotMode<ArcaneShots.Length-1?"\n"+ArcaneShots[shotMode].text:""),
-            Count=ArcaneShots[shotMode].name,Use=ChooseArcaneShot
+            Description=shotMode==ArcaneShots.Length-1?DisplayText.Get("Arcane Shot is off. Click to choose a shot."):
+                string.Format(DisplayText.Get("A ranged hit deals {0} extra force damage every {1} seconds. Click to choose a shot."),Fighter>=18?16:8,Fighter>=15?6:12)+
+                "\n"+DisplayText.Get(ArcaneShots[shotMode].text),
+            Count=DisplayText.Get(ArcaneShots[shotMode].name)+(arcaneShotNext>PowerTick?" · "+Remaining(arcaneShotNext):""),Use=ChooseArcaneShot
         };
         if(PathIs(C.Fighter,3,"Banneret"))yield return Switch("xmbanner","Rallying Cry",
-            "Second Wind also heals up to three wounded allies in sight within 8 cells for your Fighter level each.",28,bannerOn,()=>bannerOn=!bannerOn);
+            string.Format(DisplayText.Get("Second Wind heals up to {0} wounded allies within {1} cells for your Fighter level each."),Fighter>=15?6:3,Fighter>=15?12:8)+
+            (Fighter>=10?"\n"+DisplayText.Get(Fighter>=18?"Action Surge grants you and nearby allies 24 temporary HP for 30 seconds.":"Action Surge grants those nearby allies 12 temporary HP for 30 seconds."):""),28,bannerOn,()=>bannerOn=!bannerOn);
         if(PathIs(C.Monk,3,"Warrior of the Mystic Arts"))yield return Switch("xmmystic","Mystic Flurry",
-            "During Flurry of Blows, a melee hit adds 8 force damage every 4 seconds.",49,mysticOn,()=>mysticOn=!mysticOn);
+            string.Format(DisplayText.Get("During Flurry of Blows, a melee hit deals {0} extra force damage every 4 seconds."),Build.Rank(C.Monk)>=17?16:8)+
+            (Build.Rank(C.Monk)>=11?"\n"+DisplayText.Get("Mystic Flurry also strikes the nearest other visible enemy within 4 cells of the target."):""),49,mysticOn,()=>mysticOn=!mysticOn);
         if(PathIs(C.Monk,3,"Warrior of the Mystic Arts"))yield return new CombatAction{
             Id="xmPalm",Name="Distant Palm",Kind=TrayKind.Martial,Icon=FeatureArt.Attack,CanAuto=false,
             Description="Spend 2 Focus to strike a visible foe within 10 cells for 12 force damage. Knock it prone for 2 seconds on a failed Dexterity save. Recharges in 8 seconds.",
@@ -165,8 +173,11 @@ public sealed partial class OriginComp
                 validator=t=>PalmTargetValid(t.Thing as Pawn)},t=>DistantPalm(t.Thing as Pawn))
         };
         if(PathIs(C.Ranger,3,"Winter Walker"))yield return Switch("xmwarden","Rime Strike",
+            RangerLevel>=11?DisplayText.Get("Every 6 seconds, deal 10 cold damage to the target and up to two other foes. A Constitution save prevents a 2-second halt.")+
+            (RangerLevel>=15?"\n"+DisplayText.Get("Rime Strike grants you 10 temporary HP for 6 seconds."):""):
             "Every 6 seconds, a weapon hit adds 6 cold damage and stops movement for 2 seconds. A Constitution save prevents the stop.",31,wardenOn,()=>wardenOn=!wardenOn);
         if(PathIs(C.Ranger,3,"Hollow Warden"))yield return Switch("xmwarden","Hollow Hunger",
+            RangerLevel>=15?"Every 6 seconds, deal 12 necrotic damage, gain 12 temporary HP for 12 seconds and heal 4 injury points. A failed Strength save restrains the target for 2 seconds.":RangerLevel>=11?"Every 6 seconds, deal 12 necrotic damage and gain 5 temporary HP for 12 seconds. A failed Strength save restrains the target for 2 seconds.":
             "Every 6 seconds, a weapon hit adds 6 necrotic damage and grants you 5 temporary HP for 12 seconds.",49,wardenOn,()=>wardenOn=!wardenOn);
     }
 }

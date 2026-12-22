@@ -64,7 +64,7 @@ public sealed partial class OriginComp
         !p.Dead && !p.Downed && p.Map==Caster.Map && p.HostileTo(Caster) && !p.IsPrisoner &&
         p.GetComp<OriginComp>()!=null && (id!="hold" || !p.stances.stunner.Stunned) && DivineTarget(id,p,false);
     Pawn SplitHold(Pawn primary)=>primary!=null && School("Enchanter",6) && primary.HostileTo(Caster)
-        ?PrayerEnemies(primary,4).FirstOrDefault(p=>TwinValid("hold",primary,p)):null;
+        ?PrayerEnemies(primary,4).FirstOrDefault(p=>VisibleSecondary(p) && TwinValid("hold",primary,p)):null;
     void PlanMeta(string id,int rank,Pawn primary=null,bool automatic=false){
         var s=Ledger;
         s.meta=0;s.metaPrice=0;s.twin=null;

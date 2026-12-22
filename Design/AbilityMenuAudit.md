@@ -17,6 +17,14 @@ These checks exercise actual mouse input in an isolated RimWorld 1.7 colony with
 
 The Chinese session exposed untranslated material, quality, count and free-cast labels. A second run at 1152 × 720 confirmed the corrected labels in Wish and the spell tray. A scrollable test menu with 38 deliberately long Chinese options wrapped each label inside its own row.
 
+## Subclass gameplay pass
+
+In an isolated English colony at 1280 × 720, the Wizard list scrolled to Bladesinger. Clicking near the right edge of its wrapped description selected it. The level-six forecast showed Extra Attack and Spellweaving separately. Confirming level three returned to the colony.
+
+The Arcane Archer accepted a click at the far right of Warding Shot’s wrapped second line. The tray immediately showed the new shot. Switching pawns closed the prior tray. Selecting Fire on a Transmuter changed the stone’s displayed benefit. A level-16 Arcana Cleric advanced with Chain Lightning, Delayed Blast Fireball, Clone and Foresight, with confirmation enabled after the fourth choice.
+
+The first pass exposed stale values in expanded trays and a misleading “No choices required” prompt. A second pass at 1152 × 720 in Simplified Chinese verified the four-spell prompt, translated proficiency paragraphs, selected shot marker and level-20 Arcane Shot numbers. These checks cover representative menus only.
+
 ## Repeat before publishing
 
 - Run the smoke build and the menu coverage probe on a free, idle colonist. The probe builds every subclass, enumerates command and spell IDs and opens each distinct rank menu. It does not cast every spell or test the validity of every possible target.

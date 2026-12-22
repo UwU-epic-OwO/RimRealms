@@ -62,7 +62,7 @@ public sealed partial class ClassWindow
             (Registry.Affected.FirstOrDefault(s=>s.defName==p.Key)?.LabelCap.ToString()??p.Key)+" "+p.Value.ToString("+0;-0;0")+"%"));
     }
     static int ClassIcon(PathClass c)=>16+(int)c;
-    // Each row follows the catalog's four branches, in persisted class order.
+    // The original four emblems follow the catalog, in persisted class order.
     static readonly int[,] branchArt={
         {2,0,14,1},{4,14,6,11},{10,20,8,30},{13,9,14,10},
         {28,6,25,0},{8,5,11,9},{28,25,12,22},{4,2,21,10},
@@ -140,7 +140,9 @@ public sealed partial class ClassWindow
             if(n==3)
             {
                 var variant=OriginComp.HeroVariant(c,sub);
-                Add(BranchIcon(c,sub),sub==""?"Subclass":DisplayText.Specialization(c,sub),sub==""?"Choose one of four subclasses at rank 3.":$"{c} specialization. "+variant);
+                if(sub!="" && string.IsNullOrEmpty(variant))
+                    variant=string.Join(" · ",groups[n].Where(f=>f.Subclass==sub).Select(f=>DisplayText.Get(f.Name)));
+                Add(BranchIcon(c,sub),sub==""?"Subclass":DisplayText.Specialization(c,sub),sub==""?"Choose a subclass at rank 3.":$"{c} specialization. "+variant);
             }
             if(c==PathClass.Fighter && n==1)Choice(Gift.Style);
             if(i==1 && earned){
@@ -156,7 +158,7 @@ public sealed partial class ClassWindow
             }
             if(i is 5 or 9 or 13 or 17)
                 Add(FeatureArt.Training,"Proficiency ×"+Progression.Tier(i),
-                    $"At character level {i}, your proficiency bonus increases for every skill you have trained or learn later.\nExpertise doubles this bonus.");
+                    DisplayText.Get($"At character level {i}, your proficiency bonus increases for every skill you have trained or learn later.\nExpertise doubles this bonus."));
             var decision=ClassCatalog.PickAt(c,n,sub);
             if(decision!=null){
                 string selection=earned?Build.Pick(i):i==Next && path==c?pick:"";

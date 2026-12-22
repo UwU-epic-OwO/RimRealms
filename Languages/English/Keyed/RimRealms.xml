@@ -851,7 +851,7 @@
   <RRText_Choose_one_colony_animal_a46b216ea>Choose one colony animal or call a spirit wolf. Your companion gains 3% melee damage per Ranger level and takes 20% less attack damage within 12 cells. Improve taming and training.</RRText_Choose_one_colony_animal_a46b216ea>
   <RRText_Choose_one_fighting_style_a775f8343>Choose one fighting style you do not already know.</RRText_Choose_one_fighting_style_a775f8343>
   <RRText_Choose_one_of_ce68bab02>Choose one of</RRText_Choose_one_of_ce68bab02>
-  <RRText_Choose_one_of_four_2c0df275c>Choose one of four subclasses at rank 3.</RRText_Choose_one_of_four_2c0df275c>
+  <RRText_Choose_one_of_four_2c0df275c>Choose a subclass at rank 3.</RRText_Choose_one_of_four_2c0df275c>
   <RRText_Choose_one_permanent_proficiency_5b39fd728>Choose one permanent proficiency.</RRText_Choose_one_permanent_proficiency_5b39fd728>
   <RRText_Choose_one_tradition_Inherited_ae298433e>Choose one tradition. Inherited genes from both parents remain in effect.</RRText_Choose_one_tradition_Inherited_ae298433e>
   <RRText_Choose_one_Filter_by_bd03c6ee6>Choose one. Filter by name, effect or score.</RRText_Choose_one_Filter_by_bd03c6ee6>
@@ -4601,7 +4601,7 @@
   <RRText_Bladesinger_c1a4d6911>Bladesinger</RRText_Bladesinger_c1a4d6911>
   <RRText_Bladesong_42f16ba76>Bladesong</RRText_Bladesong_42f16ba76>
   <RRText_With_a_melee_weapon_no_t_06227d195>With a melee weapon, no torso armor and no physical shield, sing for 30 seconds. Move 35% faster, strike 25% more accurately and gain your Intelligence modifier on concentration saves.</RRText_With_a_melee_weapon_no_t_06227d195>
-  <RRText_Gain_Extra_Attack_During_65cca5e74>Gain Extra Attack. During Bladesong, casting a spell empowers your next melee hit within 6 seconds with 10 extra damage.</RRText_Gain_Extra_Attack_During_65cca5e74>
+  <RRText_Gain_Extra_Attack_During_65cca5e74>During Bladesong, casting a spell empowers your next melee hit within 6 seconds with 10 extra damage.</RRText_Gain_Extra_Attack_During_65cca5e74>
   <RRText_Song_of_Defense_bfef3a4dd>Song of Defense</RRText_Song_of_Defense_bfef3a4dd>
   <RRText_During_Bladesong_spend_y_4796aa542>During Bladesong, spend your lowest available shared spell slot to prevent 10 damage per rank from a hit of 18 or more. Toggle in Reactions. Six-second cooldown.</RRText_During_Bladesong_spend_y_4796aa542>
   <RRText_Song_of_Victory_f911a6e2c>Song of Victory</RRText_Song_of_Victory_f911a6e2c>
@@ -4609,4 +4609,23 @@
   <RRText_Movement_49ba63e89>Movement</RRText_Movement_49ba63e89>
   <RRText_Requires_a_melee_weapon__48c83680c>Requires a melee weapon, no torso armor and no physical shield.</RRText_Requires_a_melee_weapon__48c83680c>
   <RRText_No_eligible_thrall_431751cb8>No eligible thrall</RRText_No_eligible_thrall_431751cb8>
+  <RRText_BladeSpellweaving>Spellweaving</RRText_BladeSpellweaving>
+  <RRText_PlayStep>Teleport up to 24 cells in sight or swap with a willing ally. Two uses per day.</RRText_PlayStep>
+  <RRText_PlayStone>Gain Constitution save proficiency. Choose 30% faster movement or one damage resistance. Switch instantly.</RRText_PlayStone>
+  <RRText_PlayGaze>Charm a hostile creature within 5 cells for 12 seconds on a failed Wisdom save. Two uses per day.</RRText_PlayGaze>
+  <RRText_PlayShot>A ranged hit deals {0} extra force damage every {1} seconds. Click to choose a shot.</RRText_PlayShot>
+  <RRText_PlayShotOff>Arcane Shot is off. Click to choose a shot.</RRText_PlayShotOff>
+  <RRText_PlayReview>Review your level rewards.</RRText_PlayReview>
+  <RRText_PlayChoose>Choose four Wizard spells on the next screen, one each from ranks 6 to 9.</RRText_PlayChoose>
+  <RRText_PlayReviewNext>Continue to review any remaining choices or change your class above.</RRText_PlayReviewNext>
+  <RRText_PlaySub>Select a path to preview its features.</RRText_PlaySub>
+  <RRText_PlayCurrent>Choose an effect</RRText_PlayCurrent>
+  <RRText_PlaySpellNext>Choose spells   ›</RRText_PlaySpellNext>
+  <RRText_PlayRime>Every 6 seconds, deal 10 cold damage to the target and up to two other foes. A Constitution save prevents a 2-second halt.</RRText_PlayRime>
+  <RRText_PlayHollow>Every 6 seconds, deal 12 necrotic damage and gain 5 temporary HP for 12 seconds. A failed Strength save restrains the target for 2 seconds.</RRText_PlayHollow>
+  <RRText_PlayHollow2>Every 6 seconds, deal 12 necrotic damage, gain 12 temporary HP for 12 seconds and heal 4 injury points. A failed Strength save restrains the target for 2 seconds.</RRText_PlayHollow2>
+  <RRText_PlayMonk>During Flurry of Blows, a melee hit deals {0} extra force damage every 4 seconds.</RRText_PlayMonk>
+  <RRText_PlayBanner>Second Wind heals up to {0} wounded allies within {1} cells for your Fighter level each.</RRText_PlayBanner>
+  <RRText_PlaySurge>Action Surge grants those nearby allies 12 temporary HP for 30 seconds.</RRText_PlaySurge>
+  <RRText_PlaySurge2>Action Surge grants you and nearby allies 24 temporary HP for 30 seconds.</RRText_PlaySurge2>
 </LanguageData>

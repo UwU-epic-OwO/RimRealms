@@ -15,9 +15,11 @@ The [development roster](../CLASS_GUIDE.md) now covers 70 subclasses. The 48 fro
 
 - [x] Check 22 level tracks, progression serialization, recruitment rebuilds, unique commands, English and Simplified Chinese keys, and the 70-subclass spell menu scan.
 - [x] Exercise Wizard transposition, echo dismissal, held-slot recovery, selectable stone factors, free casting, reaction recovery and Bladesong equipment gates in a temporary colony.
-- [ ] Repeat [player-facing menu checks](AbilityMenuAudit.md) with new subclass actions and the planner at multiple UI scales. Check modded melee weapons and shields.
-- [ ] Reload a full colony save during active powers. Travel with a split summon, test interrupted travel, and verify bound dead release gear when control is lost. Check the death burst against enemies and allies.
-- [ ] Exercise the new actions during mixed combat, including hostile adventurers. Review automatic targeting, action feedback and resource use before packaging.
+- [x] Run [player-facing menu checks](AbilityMenuAudit.md) in English and Simplified Chinese at two resolutions.
+- [x] Reload a full colony save with an active sustained construct and echo, stored stone selection, song timer and reaction settings. Travel out and back with both spirits, dismiss the echo and verify one recovery timer on dismissing the original. The test assigned the stone and song state directly before saving.
+- [x] Verify a slain servant releases its gear and corpse, the death burst spares allies, and voluntary dismissal causes no explosion.
+- [x] Run controlled mixed-faction combat checks with hostile adventurers. Verify concealment, friendly targets, resource use and cooldowns in the expansion combat probe.
+- [ ] Before publication, check interrupted caravan travel, non-default UI scaling, modded melee weapons and physical shields, and observe automatic reactions in a full unscripted raid.
 
 ## Implemented additions by supplement
 
