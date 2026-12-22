@@ -125,10 +125,15 @@ public sealed partial class OriginComp
             case "blade": bladeAnchor=IntVec3.Invalid;bladeMove=0;bladeDC=SpellDC(id);bladeSaves=null;bladesLeft=600; return true;
             case "weapon": weaponLeft=600; return true;
             case "lifePrayer":
+                bool helpedOther=false;
                 foreach(var ally in Caster.Map.mapPawns.AllPawnsSpawned
                     .Where(a=>(a==p || Friendly(a)) && InSight(p,a,6) && WorstWound(a)!=null)
                     .OrderByDescending(a=>a==p).ThenByDescending(MendPriority).Take(6).ToArray())
-                    if(HealWounds(ally,MendAmount("lifePrayer")))CombatFeedback.Play(BattleCue.Heal,ally.DrawPos,ally.Map,false);
+                    if(HealWounds(ally,MendAmount("lifePrayer"))){
+                        if(ally!=Caster)helpedOther=true;
+                        CombatFeedback.Play(BattleCue.Heal,ally.DrawPos,ally.Map,false);
+                    }
+                BlessedHealer(id,helpedOther);
                 return true;
             case "inflict": PrayerHit(p,id,NecroticDamage,SpellSaved(id,p)?14:28,0f); return true;
             case "guiding":

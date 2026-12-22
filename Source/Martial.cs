@@ -106,7 +106,7 @@ public static partial class ClassCatalog
 
         MartialFeature(Monk, 3, "Hand of Healing", "Spend 1 Focus to heal yourself or an adjacent ally for 8 + your Wisdom modifier in fresh injuries. Recharges in 6 seconds.", "Warrior of Mercy");
         TypedSub(Monk, "Warrior of Mercy", 3, "Hand of Harm", "During Flurry of Blows, deal 8 plus Wisdom modifier in extra necrotic damage on a melee hit every 6 seconds.");
-        Sub(Monk, "Warrior of Mercy", 6, "Physician's Touch", "Improve surgical success and gain immunity faster.", "MedicalSurgerySuccessChance", 12, "ImmunityGainSpeed", 20);
+        TypedSub(Monk, "Warrior of Mercy", 6, "Physician's Touch", "Hand of Healing also clears magical blindness, deafness or poison, in that order. Hand of Harm halves the next attack within 6s unless the enemy is immune to poison.");
         TypedSub(Monk, "Warrior of Mercy", 11, "Flurry of Healing and Harm", "Hand of Healing and Hand of Harm now use 16 plus your Wisdom modifier.");
         TypedSub(Monk, "Warrior of Mercy", 17, "Hand of Ultimate Mercy", "Once per day, spend 5 Focus to heal up to 60 fresh injury points on yourself or an adjacent ally.");
 
@@ -177,7 +177,7 @@ public static partial class ClassCatalog
         TypedSub(Ranger, "", 13, "Relentless Hunter", "Damage can no longer break concentration on Hunter’s Mark.");
         MartialFeature(Ranger, 14, "Nature's Veil", "Interrupt foes aiming at you. For 6 seconds, gain 60% hunting stealth and reduce direct ranged damage from foes by 75%. Wisdom modifier uses per day, minimum one.");
         TypedSub(Ranger, "", 17, "Precise Hunter", "Hunter’s Mark now adds damage every half-second instead of every second.");
-        Add(Ranger, 18, "Feral Senses", "Spring fewer traps and move faster.", "PawnTrapSpringChance", -30, "MoveSpeed", 12);
+        MartialFeature(Ranger, 18, "Feral Senses", "Detect concealed foes within 6 cells through a clear line of sight. Their concealment cannot interrupt your aim.");
         TypedSub(Ranger, "", 20, "Foe Slayer", "Hunter’s Mark adds 6 damage per eligible hit instead of 4.");
 
         Sub(Ranger, "Beast Master", 3, "Primal Companion", "Choose one colony animal or call a spirit wolf. Your companion gains 3% melee damage per Ranger level and takes 20% less attack damage within 12 cells. Improve taming and training.", "TameAnimalChance", 25, "TrainAnimalChance", 25);
@@ -194,8 +194,8 @@ public static partial class ClassCatalog
 
         TypedSub(Ranger, "Gloom Stalker", 3, "Gloom Stalker Spells", "Learn Mirror Image at level 5 and Haste at 9.");
         TypedSub(Ranger, "Gloom Stalker", 3, "Dread Ambusher", "On your first weapon hit after a minute without striking, deal 10 extra damage if you are in darkness. The bonus rises to 20 at Ranger 11.");
-        Sub(Ranger, "Gloom Stalker", 3, "Umbral Sight", "Approach prey more quietly.", "HuntingStealth", 20);
-        Sub(Ranger, "Gloom Stalker", 7, "Iron Mind", "Tolerate more pain and recover balance sooner.", "PainShockThreshold", 15, "StaggerDurationFactor", -20);
+        TypedSub(Ranger, "Gloom Stalker", 3, "Umbral Sight", "Ignore penalties from poor lighting.");
+        TypedSub(Ranger, "Gloom Stalker", 7, "Iron Mind", "Gain proficiency in Wisdom saving throws. An existing proficiency applies only once.");
         Sub(Ranger, "Gloom Stalker", 11, "Stalker's Flurry", "Recover sooner between bursts and swings.", "RangedCooldownFactor", -15, "MeleeCooldownFactor", -10);
         TypedSub(Ranger, "Gloom Stalker", 15, "Shadowy Dodge", "Every 6 seconds, halve a hostile attacker’s hit of at least 12 damage.");
 
@@ -217,7 +217,7 @@ public static partial class ClassCatalog
         MartialFeature(Paladin, 9, "Abjure Foes", "Spend Channel Divinity to frighten visible foes within 8 cells for 5 seconds. Affect up to your Charisma modifier, minimum one. Wisdom negates.");
         TypedSub(Paladin, "", 10, "Aura of Courage", "You and allies in your aura resist fear automatically and gain 15% pain shock tolerance.");
         MartialFeature(Paladin, 11, "Radiant Strikes", "While enabled, deal 8 extra radiant damage on damaging melee weapon hits without spending a spell slot.");
-        Add(Paladin, 14, "Restoring Touch", "Improve tend quality and perform operations faster.", "MedicalTendQuality", 18, "MedicalOperationSpeed", 25);
+        MartialFeature(Paladin, 14, "Restoring Touch", "Spend 5 Lay on Hands points to end one magical condition on yourself or an adjacent ally. Fear or charm takes priority, then blindness, then deafness. Shares the 6s cooldown.");
         TypedSub(Paladin, "", 18, "Aura Expansion", "Extend the reach of your passive auras from 6 to 12 cells.");
 
         TypedSub(Paladin, "Oath of Devotion", 3, "Sacred Weapon", "Spend Channel Divinity to bless your weapon for 30 seconds. Each point of your Charisma modifier (minimum 1) grants 10% melee and shooting accuracy and adds 2 radiant damage on a hit. Changing weapons ends the effect.");

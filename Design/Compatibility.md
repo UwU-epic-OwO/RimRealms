@@ -1,5 +1,16 @@
 # Development backlog
 
+## Core compatibility priorities
+
+- [ ] **Transform into creatures from other mods.** Review Wild Shape, Polymorph and Shapechange against installed creature providers. Reuse real race graphics, anatomy, movement and attacks. Test unusual bodies, equipment, casting limits and damaged limbs. Keep form IDs stable and fall back to the original pawn safely when a provider disappears.
+- [ ] **Cross-mod review.** Repeat mixed-colony tests with creature and xenotype providers, HAR, CE, Giddy-Up, appearance and equipment mods. Cover load order, duplicates, downing, caravan travel, resurrection, save and reload. Track provider versions and verified combinations separately.
+- [ ] **Old-save regression gate.** Load copies of the last public Core release and older colonies with unchanged dependencies, including classed pawns, pending resources, injuries and active effects. Verify choices and health mode before and after a second save. Keep original saves untouched.
+- [ ] Continue the [martial](MartialBonusAudit.md) and [caster](CasterBonusAudit.md) feature audits.
+
+### Old-save check for healing and senses
+
+A copy of the earlier two-Wizard test colony loaded with experimental health enabled globally. It kept its saved resistance model and the injured torso stayed at 34 of 40 HP. Both characters’ serialized class and origin data matched the original after saving, and their scores, levels, subclasses and choices matched on a second load. The fixture covered a Transmuter and a Bladesinger. New healing and Ranger mechanics were tested in separate gameplay fixtures. Active spell casts and removed third-party definitions still need dedicated migration tests.
+
 ## Localization and video backlog
 
 - [ ] **Bilibili · 曼波法术篇补拍。** 补充隐形术（Invisibility）、造物术（Creation）和鬼斧神工（Fabricate）。用中文实机镜头展示隐身前后敌人的反应，再对比造物术和鬼斧神工各需要什么、能做出什么。

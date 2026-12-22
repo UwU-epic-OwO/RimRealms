@@ -54,10 +54,13 @@ public sealed partial class OriginComp
     internal bool HiddenFromSearch =>InRopeTrick || ControlPhased || ConcealedAssassin || PsychicHidden || ShadowHidden || BoonInvisible || cloakEnd>PowerTick && Active && !LostTraining;
     void CancelEnemyAim(){
         foreach(var p in Caster.Map.mapPawns.AllPawnsSpawned)
-            if(p.HostileTo(Caster) && p.stances?.curStance is Stance_Warmup aim && aim.focusTarg.Thing==Caster)
+            if(p.HostileTo(Caster) && p.stances?.curStance is Stance_Warmup aim && aim.focusTarg.Thing==Caster && p.GetComp<OriginComp>()?.FeralSense(Caster)!=true)
                 p.stances.CancelBusyStanceSoft();
     }
     internal bool DevilSight=>UtilityActive("darkvision") || Active && !LostTraining &&
-        (build?.Selected("Devil's Sight")==true || PathIs(PathClass.Sorcerer,3,"Shadow"));
-    internal bool SeesDisguise(Pawn p)=>(UtilityActive("seeInvisible") || UtilityActive("trueSeeing") || FeatOn("Boon of Truesight") || build?.Selected("Witch Sight")==true) && InSight(Caster,p,16);
+        (build?.Selected("Devil's Sight")==true || PathIs(PathClass.Sorcerer,3,"Shadow") || PathIs(PathClass.Ranger,3,"Gloom Stalker"));
+    bool FeralSense(Pawn p)=>Active && !LostTraining && RangerLevel>=18 && Caster.Spawned && p?.Spawned==true &&
+        Caster.Map==p.Map && p.GetComp<OriginComp>() is {InRopeTrick:false,ControlPhased:false} &&
+        !Controlled(Condition.Incapacitated) && InSight(Caster,p,6);
+    internal bool SeesDisguise(Pawn p)=>FeralSense(p) || (UtilityActive("seeInvisible") || UtilityActive("trueSeeing") || FeatOn("Boon of Truesight") || build?.Selected("Witch Sight")==true) && InSight(Caster,p,16);
 }

@@ -120,8 +120,12 @@ public sealed partial class OriginComp
         if(harmVictim!=null){
             Pawn foe=harmVictim;
             harmVictim=null;
-            if(foe.Spawned && Caster.Spawned && foe.Map==Caster.Map && foe.HostileTo(Caster) && MercyHand)
+            if(foe.Spawned && Caster.Spawned && foe.Map==Caster.Map && foe.HostileTo(Caster) && MercyHand){
                 PrayerHit(foe,"mercyHarm",NecroticDamage,HandAmount);
+                if(Physician && foe.Spawned && !foe.Dead && foe.GetComp<OriginComp>() is OriginComp weakened &&
+                    weakened.Protection().Factor(DamageFamily.Poison)>0)
+                    weakened.mockeryEnd=Math.Max(weakened.mockeryEnd,PowerTick+360);
+            }
         }
         if(elementVictim!=null){
             Pawn foe=elementVictim;
@@ -196,7 +200,7 @@ public sealed partial class OriginComp
         string unavailable=!ValidMartialUser || CastingSpell?"Unavailable":null;
         if(MercyHand){
             yield return Button("mercyHarm","Hand of Harm",FeatureArt.Attack,
-                $"During Flurry of Blows, a melee hit deals {HandAmount} additional necrotic damage every 6 seconds.",
+                $"During Flurry of Blows, a melee hit deals {HandAmount} additional necrotic damage every 6 seconds."+(Physician?"\n"+PhysicianText:""),
                 harmEnabled?"On":"Off",null,()=>harmEnabled=!harmEnabled);
             if(Build.Rank(C.Monk)>=17)yield return Button("ultimateMercy","Hand of Ultimate Mercy",28,
                 "Spend 5 Focus to close up to 60 points of fresh injuries on yourself or an adjacent ally. Once every 24 hours.",

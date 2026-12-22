@@ -170,6 +170,16 @@ public sealed partial class OriginComp
             });
     }
     IEnumerable<CombatAction> DivineFinishActions(){
+        if(KnightRank>=14)yield return new CombatAction{
+            Id="restoringTouch",Name="Restoring Touch",Kind=TrayKind.Martial,Icon=132,CanAuto=false,
+            Description=RestoreTouchText,
+            Disabled=HeroProblem(C.Paladin)??(Charges("hands",5*KnightRank)<5?"Requires 5 points.":null),
+            Count=$"{Charges("hands",5*KnightRank)}/{5*KnightRank}",
+            Use=()=>Find.Targeter.BeginTargeting(new TargetingParameters{
+                canTargetPawns=true,canTargetSelf=true,canTargetBuildings=false,
+                validator=t=>HeroTarget(C.Paladin,t.Thing as Pawn,restoring:true)
+            },t=>UseHeroPower(C.Paladin,t.Pawn,restoring:true))
+        };
         if(KnightRank>0)yield return new CombatAction{
             Id="handsPoison",Name="Lay on Hands · Purify",Kind=TrayKind.Martial,Icon=132,CanAuto=false,
             Description="Spend 5 points to remove food poisoning and toxic buildup from yourself or an adjacent ally. Shares a 6s cooldown with healing.",

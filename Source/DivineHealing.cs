@@ -122,21 +122,31 @@ public sealed partial class OriginComp
         if (amount == 0) return 0;
         int modifier = SpellCastingMod(id);
         bool life = Build.Rank(PathClass.Cleric) >= 3 && Build.Subclass(PathClass.Cleric) == "Life";
-        return Math.Max(1, amount + modifier + (life ? 3 : 0));
+        int supreme=life && Build.Rank(PathClass.Cleric)>=17?2*Pages[DivineIndex(id)].rank:0;
+        return Math.Max(1, amount + modifier + (life ? 3 : 0) + supreme);
     }
 
-    internal void Mend(string id, Pawn target)
+    void BlessedHealer(string id,bool helpedOther){
+        if(!helpedOther || !PathIs(PathClass.Cleric,6,"Life") || LostTraining)return;
+        int rank=Pages[DivineIndex(id)].rank;
+        if(rank>0 && HealWounds(Caster,2+rank))Cue(BattleCue.Heal);
+    }
+
+    internal void Mend(string id, Pawn target)=>MendInjury(id,target);
+
+    bool MendInjury(string id, Pawn target)
     {
-        if (!CanMend(id, target)) return;
+        if (!CanMend(id, target)) return false;
         if (id == "spare")
         {
             foreach (var wound in target.health.hediffSet.hediffs.Where(CanStabilize).ToArray())
                 wound.Tended(1f, 1f);
-            return;
+            return false;
         }
         if(id is "heal" or "massHeal")ClearRemedies(id,target);
         bool healed = HealWounds(target, MendAmount(id));
-        if (id != "regenerate") return;
+        if (id != "regenerate") return healed;
+        bool closedWound=healed;
         if (RegrowthPart(target) is BodyPartRecord part &&
             target.health.hediffSet.GetMissingPartFor(part) is Hediff_MissingPart missing && missing.Part == part)
         {
@@ -148,5 +158,6 @@ public sealed partial class OriginComp
             healed = true;
         }
         if (healed) target.GetComp<OriginComp>().regenerationTicks = 30 * 60;
+        return closedWound;
     }
 }

@@ -8,7 +8,60 @@ namespace RimDND;
 
 public sealed partial class OriginComp
 {
+    void ProbeHealingFeatures(Action<bool,string> check){
+        var pawn=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist,Faction.OfPlayer,
+            tile:Caster.Map.Tile,forceGenerateNewPawn:true,canGeneratePawnRelations:false,fixedBiologicalAge:25));
+        var cell=GenAdj.CellsAdjacent8Way(Caster).First(x=>x.InBounds(Caster.Map) && x.Standable(Caster.Map) &&
+            x.GetFirstPawn(Caster.Map)==null && GenSight.LineOfSight(Caster.Position,x,Caster.Map,true));
+        GenSpawn.Spawn(pawn,cell,Caster.Map);
+        var c=pawn.GetComp<OriginComp>();
+        void Train(C path,string sub,int level){
+            c.build=new Progression{XP=355000};
+            for(int i=1;i<=level;i++)
+                if(!c.build.Take(path,c.build.NeedsTraining(path)?c.build.AvailableTrainings(path).First():"","",i==3?sub:""))
+                    throw new Exception("Healing setup "+i);
+            c.Invalidate();
+        }
+        try{
+            pawn.health.Reset();
+            Train(C.Ranger,"Hunter",17);
+            check(!c.SeesDisguise(Caster),"Concealment works before Ranger 18");
+            Train(C.Ranger,"Hunter",18);
+            check(c.SeesDisguise(Caster),"Feral Senses detects adjacent concealed pawns");
+            Train(C.Cleric,"Life",5);
+            int first=c.MendAmount("cure"),sixth=c.MendAmount("heal");
+            var wound=(Hediff_Injury)pawn.health.AddHediff(HediffDefOf.Cut,pawn.RaceProps.body.corePart);
+            wound.Severity=10;
+            c.BlessedHealer("cure",true);
+            check(wound.Severity==10,"Blessed Healer locked below rank 6");
+            Train(C.Cleric,"Life",6);
+            c.BlessedHealer("cure",false);
+            check(wound.Severity==10,"Self heals cannot trigger Blessed Healer");
+            c.BlessedHealer("cure",true);
+            check(Math.Abs(wound.Severity-(10-3*c.BodyMultiplier))<.01,"Blessed Healer respects health mode");
+            Train(C.Cleric,"Life",17);
+            check(c.MendAmount("cure")==first+2 && c.MendAmount("heal")==sixth+12,"Supreme Healing scales by base rank");
+            pawn.health.Reset();
+            Train(C.Paladin,DevotionOath,14);
+            c.blindEnd=PowerTick+180;
+            c.RenewDeafness(PowerTick+360);
+            check(c.UseHeroPower(C.Paladin,pawn,restoring:true) && c.blindEnd==0 && c.Deafened &&
+                c.Charges("hands",70)==65 && !c.UseHeroPower(C.Paladin,pawn,restoring:true),
+                "Restoring Touch removes one effect and shares Lay on Hands recovery");
+            Train(C.Monk,"Warrior of Mercy",5);
+            check(!c.HandPatient(pawn),"No condition-only Hand of Healing below Mercy 6");
+            Train(C.Monk,"Warrior of Mercy",6);
+            int before=c.Charges(c.HandPool,c.HandCapacity);
+            check(c.UseHealingHand(pawn) && !c.Deafened && c.Charges(c.HandPool,c.HandCapacity)==before-1,
+                "Physician's Touch clears temporary deafness without an injury");
+            c.handHealReady=0;
+            var cold=pawn.health.AddHediff(HediffDefOf.Hypothermia);
+            check(!c.UseHealingHand(pawn) && pawn.health.hediffSet.hediffs.Contains(cold) &&
+                c.Charges(c.HandPool,c.HandCapacity)==before-1,"Unrelated illness is preserved without spending Focus");
+        }finally{if(!pawn.Destroyed)pawn.Destroy();}
+    }
     internal void ProbeDivineReview(Action<bool,string> check){
+        ProbeHealingFeatures(check);
         using(TypedResistance.Spell(Caster,Caster,RadiantDamage,"blessedStrike"))
             check(TypedResistance.Classify(Caster,new DamageInfo(RadiantDamage,8,instigator:Caster))==DamageFamily.Radiant,"Blessed Strikes use radiant class damage");
         var savedOrigin=origin;

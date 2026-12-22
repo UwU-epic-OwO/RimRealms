@@ -4670,4 +4670,11 @@
   <RRText_DefenseReview_24>格挡伤害至少为20 / 12 / 8点的物理或能量攻击。</RRText_DefenseReview_24>
   <RRText_DefenseReview_25>除力场外，所有可识别类型的伤害减半。其他攻击减伤35%。消耗1点专注。</RRText_DefenseReview_25>
   <RRText_BulwarkRecovery>冷却时间30秒。</RRText_BulwarkRecovery>
+  <RRText_HealingFeatures_0>有环阶的治疗法术为其他生物治愈伤口时，你也会恢复等同于2加法术基础环阶的伤势。每次施法只触发一次。</RRText_HealingFeatures_0>
+  <RRText_HealingFeatures_1>直接治疗法术每个基础环阶为每名目标额外治疗2点伤势。</RRText_HealingFeatures_1>
+  <RRText_HealingFeatures_2>治愈之手还能依次优先解除魔法致盲、耳聋或中毒中的一项。伤害之手会使敌人6秒内的下一次攻击伤害减半，免疫毒素的敌人除外。</RRText_HealingFeatures_2>
+  <RRText_HealingFeatures_3>消耗5点圣疗，解除自己或相邻盟友的一项魔法状态。优先解除恐惧或魅惑，其次是致盲，最后是耳聋。与圣疗共享6秒冷却。</RRText_HealingFeatures_3>
+  <RRText_RangerSenses_0>感知6格内视线畅通处的隐匿敌人。其隐匿效果无法打断你的瞄准。</RRText_RangerSenses_0>
+  <RRText_RangerSenses_1>无视光照不足带来的属性惩罚。</RRText_RangerSenses_1>
+  <RRText_RangerSenses_2>获得感知豁免熟练。已有熟练不会重复计算。</RRText_RangerSenses_2>
 </LanguageData>

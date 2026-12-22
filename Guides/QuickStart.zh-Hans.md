@@ -2,6 +2,8 @@
 
 把《龙与地下城》的职业和法术带进《环世界》。你不用懂跑团规则，按平时的方式开局就行。先让厨师学会火球术，再想想仓库里的化合燃料该往哪儿搬。
 
+**中文玩家交流 QQ 群：177795546**
+
 ## 开局前
 
 适用于《环世界》1.7。依次加载 [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077)、游戏本体、你已启用的官方扩展、[Vanilla Expanded Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013) 和 RimRealms。核心模组无需任何 DLC。

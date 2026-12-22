@@ -2,11 +2,14 @@
 
 Source review only. Priorities are design recommendations. A stat-only feature can work exactly as advertised. Names and current bonuses come from `Source/MagicClasses.cs` and the selectable options in `Source/ClassDecisions.cs`.
 
+## Implemented in the healing pass
+
+Life Cleric 6 Blessed Healer restores 2 plus the base spell rank to the caster once when a ranked healing spell heals another pawn’s fresh injuries. Life 17 Supreme Healing adds twice the base rank to each direct heal. Stabilization, ongoing regeneration and regrowing a missing limb alone do not trigger Blessed Healer.
+
 ## Highest priority
 
 | Feature | Current evidence | Suggested change |
 |---|---|---|
-| Life Cleric 6 Blessed Healer, 17 Supreme Healing | Passive injury recovery and rest at 6, medical work bonuses at 17. The Life check in `DivineHealing.MendAmount` already adds 3 at level 3. | Heal the caster once per ranked cast that actually heals another pawn. At 17 increase direct healing by spell rank. Exclude self-heal recursion and regeneration ticks. |
 | Stars Druid 6 Cosmic Omen | Surgery and trap modifiers. `DivineReview.cs` handles constellations without a level 6 omen. | Spend a limited reaction to shift a nearby failed ally save by 1d6. Share the reaction lock with other save aids. |
 | Lore Bard 14 Peerless Skill | Work and learning bonuses. `NatureActions.cs` spends Inspiration on Cutting Words at 3. | Allow self-Inspiration on a failed ability check where the die can change the outcome. Keep a work bonus for jobs with no roll. |
 | Warlock 1 Pact Boon, 12 Lifedrinker | Tome, Blade and Chain grant reading/social, melee and animal stats. `Progression.cs` gates later choices by pact. Lifedrinker grants damage and passive recovery. | Give Chain a familiar, Tome a ritual and Blade a bound weapon. Let Lifedrinker heal on a damaging melee hit with a cooldown. Preserve choice prerequisites. |

@@ -233,7 +233,7 @@ public sealed partial class OriginComp
         return true;
     }
 
-    bool HeroTarget(C c,Pawn p,bool antidote=false)
+    bool HeroTarget(C c,Pawn p,bool antidote=false,bool restoring=false)
     {
         if (p == null || p.Dead || !p.Spawned || !Caster.Spawned || p.Map != Caster.Map) return false;
 
@@ -242,6 +242,7 @@ public sealed partial class OriginComp
             || !GenSight.LineOfSight(Caster.Position,p.Position,Caster.Map,true))) return false;
         if (c == C.Bard) return p.RaceProps.Humanlike && p != Caster && p.GetComp<OriginComp>() is OriginComp ally &&
             ally.Active && (ally.CanAdvance || HostileAdventurer && ally.HostileAdventurer) && ally.inspiredUntil <= PowerTick;
+        if(restoring)return c==C.Paladin && KnightRank>=14 && p.GetComp<OriginComp>()?.TouchCondition(true)==true;
         return antidote ? Remedies("antidote",p).Length>0 : WorstWound(p) != null;
     }
 
@@ -265,6 +266,8 @@ public sealed partial class OriginComp
     }
 
     internal bool TryHero(C c,Pawn target = null,int handLimit=5,bool evasive=false,string wild=null)
+        =>UseHeroPower(c,target,handLimit,evasive,wild);
+    bool UseHeroPower(C c,Pawn target,int handLimit=5,bool evasive=false,string wild=null,bool restoring=false)
     {
         if (HeroName(c) == "" || HeroProblem(c) != null) return false;
         if(c==C.Barbarian && Raging){EndRage();return true;}
@@ -296,8 +299,10 @@ public sealed partial class OriginComp
             case C.Paladin:
                 cost=handLimit==1?1:5;
                 if(handLimit is not (1 or 5 or -5) || Charges("hands",HeroCapacity(c))<cost ||
-                    !HeroTarget(c,target,handLimit==-5))return false;
-                if(handLimit==-5)ClearRemedies("antidote",target);
+                    !HeroTarget(c,target,handLimit==-5,restoring))return false;
+                if(restoring){
+                    if(handLimit!=5 || !target.GetComp<OriginComp>().CleanTouch(true))return false;
+                }else if(handLimit==-5)ClearRemedies("antidote",target);
                 else if(!HealWounds(target,cost+(cost==5 && sub=="Oath of Devotion"?1:0)))return false;
                 break;
             case C.Cleric:

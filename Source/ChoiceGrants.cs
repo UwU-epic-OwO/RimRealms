@@ -25,6 +25,7 @@ public sealed partial class Progression
     bool BaseSave(int i){
         if(Level==0)return false;
         if(Rank(Monk)>=14 || Rank(Rogue)>=15 && i>=4)return true;
+        if(i==4 && Rank(Ranger)>=7 && Subclass(Ranger)=="Gloom Stalker")return true;
         return ClassAt(1) switch {
             PathClass.Fighter or Barbarian=>i is 0 or 2, Monk or Ranger=>i is 0 or 1,
             Rogue=>i is 1 or 3, Bard=>i is 1 or 5, Sorcerer=>i is 2 or 5,

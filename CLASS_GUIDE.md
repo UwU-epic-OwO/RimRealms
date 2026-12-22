@@ -395,8 +395,8 @@ When loading an older save, duplicate training changes to an available proficien
 | Rank | Features and effects |
 |---:|---|
 | 3 | Channel Divinity heals 3 more damage per pawn.<br>**Prayer of Healing** · A group prayer for wounded allies. Learn in Spellbook.<br>**Preserve Life** · Distribute 5 points of wound healing per Cleric level among allies within 8 cells, up to half health. Downed and bleeding allies come first.<br>**Disciple of Life** · Improve tend quality and surgery success. Medical Tend Quality +15%, Medical Surgery Success Chance +8% |
-| 6 | **Blessed Healer** · Heal injuries and regain rest faster. Injury Healing Factor +25%, Rest Rate Multiplier +15% |
-| 17 | **Supreme Healing** · Operate faster and further improve tending and surgery success. Medical Operation Speed +40%, Medical Tend Quality +25%, Medical Surgery Success Chance +15% |
+| 6 | **Blessed Healer** · When a ranked healing spell closes another creature’s wounds, heal your own injuries by 2 plus the spell’s base rank, once per cast. |
+| 17 | **Supreme Healing** · Direct healing spells restore 2 additional injury points per base spell rank to each target. |
 
 ### Light
 
@@ -629,7 +629,7 @@ When loading an older save, duplicate training changes to an available proficien
 | Rank | Features and effects |
 |---:|---|
 | 3 | Flurry also heals up to 3 damage on yourself.<br>**Hand of Healing** · Spend 1 Focus to heal yourself or an adjacent ally for 8 + your Wisdom modifier in fresh injuries. Recharges in 6 seconds.<br>**Hand of Harm** · During Flurry of Blows, deal 8 plus Wisdom modifier in extra necrotic damage on a melee hit every 6 seconds. |
-| 6 | **Physician's Touch** · Improve surgical success and gain immunity faster. Medical Surgery Success Chance +12%, Immunity Gain Speed +20% |
+| 6 | **Physician's Touch** · Hand of Healing also clears magical blindness, deafness or poison, in that order. Hand of Harm halves the next attack within 6s unless the enemy is immune to poison. |
 | 11 | **Flurry of Healing and Harm** · Hand of Healing and Hand of Harm now use 16 plus your Wisdom modifier. |
 | 17 | **Hand of Ultimate Mercy** · Once per day, spend 5 Focus to heal up to 60 fresh injury points on yourself or an adjacent ally. |
 
@@ -688,7 +688,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 11 | **Radiant Strikes** · While enabled, deal 8 extra radiant damage on damaging melee weapon hits without spending a spell slot. |
 | 12 | [Feat or two ability points](#feats-and-epic-boons) |
 | 13 | No new base feature. Check your subclass below. |
-| 14 | **Restoring Touch** · Improve tend quality and perform operations faster. Medical Tend Quality +18%, Medical Operation Speed +25% |
+| 14 | **Restoring Touch** · Spend 5 Lay on Hands points to end one magical condition on yourself or an adjacent ally. Fear or charm takes priority, then blindness, then deafness. Shares the 6s cooldown. |
 | 15 | No new base feature. Check your subclass below. |
 | 16 | [Feat or two ability points](#feats-and-epic-boons) |
 | 17 | No new base feature. Check your subclass below. |
@@ -764,7 +764,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 15 | No new base feature. Check your subclass below. |
 | 16 | [Feat or two ability points](#feats-and-epic-boons) |
 | 17 | **Precise Hunter** · Hunter’s Mark now adds damage every half-second instead of every second. |
-| 18 | **Feral Senses** · Spring fewer traps and move faster. Pawn Trap Spring Chance -30%, Move Speed +12% |
+| 18 | **Feral Senses** · Detect concealed foes within 6 cells through a clear line of sight. Their concealment cannot interrupt your aim. |
 | 19 | [Choose an epic boon](#feats-and-epic-boons) |
 | 20 | **Foe Slayer** · Hunter’s Mark adds 6 damage per eligible hit instead of 4. |
 
@@ -790,8 +790,8 @@ When loading an older save, duplicate training changes to an available proficien
 
 | Rank | Features and effects |
 |---:|---|
-| 3 | **Gloom Stalker Spells** · Learn Mirror Image at level 5 and Haste at 9.<br>**Dread Ambusher** · On your first weapon hit after a minute without striking, deal 10 extra damage if you are in darkness. The bonus rises to 20 at Ranger 11.<br>**Umbral Sight** · Approach prey more quietly. Hunting Stealth +20% |
-| 7 | **Iron Mind** · Tolerate more pain and recover balance sooner. Pain Shock Threshold +15%, Stagger Duration Factor -20% |
+| 3 | **Gloom Stalker Spells** · Learn Mirror Image at level 5 and Haste at 9.<br>**Dread Ambusher** · On your first weapon hit after a minute without striking, deal 10 extra damage if you are in darkness. The bonus rises to 20 at Ranger 11.<br>**Umbral Sight** · Ignore penalties from poor lighting. |
+| 7 | **Iron Mind** · Gain proficiency in Wisdom saving throws. An existing proficiency applies only once. |
 | 11 | **Stalker's Flurry** · Recover sooner between bursts and swings. Ranged Cooldown Factor -15%, Melee Cooldown Factor -10% |
 | 15 | **Shadowy Dodge** · Every 6 seconds, halve a hostile attacker’s hit of at least 12 damage. |
 

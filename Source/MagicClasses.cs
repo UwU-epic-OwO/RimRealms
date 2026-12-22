@@ -159,8 +159,8 @@ public static partial class ClassCatalog
         features[Cleric][^1].Reserved=false;
         TypedSub(Cleric, "Life", 3, "Preserve Life", "Distribute 5 points of wound healing per Cleric level among allies within 8 cells, up to half health. Downed and bleeding allies come first.");
         Sub(Cleric, "Life", 3, "Disciple of Life", "Improve tend quality and surgery success.", "MedicalTendQuality", 15, "MedicalSurgerySuccessChance", 8);
-        Sub(Cleric, "Life", 6, "Blessed Healer", "Heal injuries and regain rest faster.", "InjuryHealingFactor", 25, "RestRateMultiplier", 15);
-        Sub(Cleric, "Life", 17, "Supreme Healing", "Operate faster and further improve tending and surgery success.", "MedicalOperationSpeed", 40, "MedicalTendQuality", 25, "MedicalSurgerySuccessChance", 15);
+        TypedSub(Cleric, "Life", 6, "Blessed Healer", "When a ranked healing spell closes another creature’s wounds, heal your own injuries by 2 plus the spell’s base rank, once per cast.");
+        TypedSub(Cleric, "Life", 17, "Supreme Healing", "Direct healing spells restore 2 additional injury points per base spell rank to each target.");
 
         Sub(Cleric, "Light", 3, "Scorching Light", "Sear a tightly packed group of attackers. Learn in Spellbook.");
         features[Cleric][^1].Reserved=false;

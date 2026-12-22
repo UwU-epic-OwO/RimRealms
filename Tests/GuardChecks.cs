@@ -80,6 +80,12 @@ public sealed partial class OriginComp
             check(TechniqueProtection()==.65f,"Unbroken Guard during Tactical Shift");
             shiftReady=PowerTick+180;
             check(TechniqueProtection()==1,"Unbroken Guard ends during recovery");
+            Train(C.Ranger,6,"Gloom Stalker");
+            check(DevilSight && !SaveTrained(Ability.WIS),"Umbral Sight precedes Iron Mind");
+            Train(C.Ranger,7,"Gloom Stalker");
+            check(SaveTrained(Ability.WIS),"Iron Mind grants Wisdom saves");
+            Train(C.Ranger,18,"Hunter");
+            check(!SaveTrained(Ability.WIS) && FeralSense(Caster),"Feral Senses independent of subclass");
             Train(C.Ranger,7,"Hunter");
             hunterWindows=null;
             markedPrey=Caster;

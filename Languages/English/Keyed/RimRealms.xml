@@ -4670,4 +4670,11 @@
   <RRText_DefenseReview_24>Deflect physical or energy attacks of at least 20 / 12 / 8 damage.</RRText_DefenseReview_24>
   <RRText_DefenseReview_25>Halve recognized damage except force. Other attacks deal 35% less damage. Costs 1 Focus.</RRText_DefenseReview_25>
   <RRText_BulwarkRecovery>30s cooldown.</RRText_BulwarkRecovery>
+  <RRText_HealingFeatures_0>When a ranked healing spell closes another creature’s wounds, heal your own injuries by 2 plus the spell’s base rank, once per cast.</RRText_HealingFeatures_0>
+  <RRText_HealingFeatures_1>Direct healing spells restore 2 additional injury points per base spell rank to each target.</RRText_HealingFeatures_1>
+  <RRText_HealingFeatures_2>Hand of Healing also clears magical blindness, deafness or poison, in that order. Hand of Harm halves the next attack within 6s unless the enemy is immune to poison.</RRText_HealingFeatures_2>
+  <RRText_HealingFeatures_3>Spend 5 Lay on Hands points to end one magical condition on yourself or an adjacent ally. Fear or charm takes priority, then blindness, then deafness. Shares the 6s cooldown.</RRText_HealingFeatures_3>
+  <RRText_RangerSenses_0>Detect concealed foes within 6 cells through a clear line of sight. Their concealment cannot interrupt your aim.</RRText_RangerSenses_0>
+  <RRText_RangerSenses_1>Ignore penalties from poor lighting.</RRText_RangerSenses_1>
+  <RRText_RangerSenses_2>Gain proficiency in Wisdom saving throws. An existing proficiency applies only once.</RRText_RangerSenses_2>
 </LanguageData>

@@ -127,6 +127,14 @@ Psi Warrior and Soulknife share a resource. With Royalty, eligible colonists gai
 
 Select the field in **Reactions** or an attack in **Martial** to watch for the next qualifying hit for six seconds. A missed opportunity costs nothing. Right-click to automate or reserve the last use. Field thresholds are 24, 14 and 8 incoming damage. Attack thresholds are 70%, 35% and any remaining health. Pausing automation retains the settings.
 
+## Healing and condition removal
+
+- **Life Cleric** gains Blessed Healer at 6. Healing another creature’s wounds with a ranked spell heals your own injuries by 2 plus the base spell rank, once per cast. At 17, Supreme Healing adds twice the base rank to direct healing for each recipient.
+- **Paladin** gains Restoring Touch at 14. Use the Martial tray to spend five Lay on Hands points on yourself or an adjacent ally. It ends one magical effect, checking fear or charm first, then blindness, then deafness. Purify remains available separately.
+- **Mercy Monk** gains Physician’s Touch at 6. Hand of Healing can treat an ally even without wounds. It clears magical blindness first, then deafness, then the usual antidote effects. Hand of Harm halves the next attack within six seconds unless the target is immune to poison.
+
+These changes follow existing class levels. Previously spent resources keep their recovery timers. An ongoing area effect can reapply a condition after treatment.
+
 ## Area protection
 
 **Bulwark of Force** appears under Martial. Place the blue shield over a firing position. Like a low-shield pack, it intercepts incoming direct projectiles from either side. Keep allied shooters inside its roughly five-cell radius. Anyone inside can fire out, including an enemy who rushes through. Mortar shells, melee attacks and effects that bypass projectile travel still work. Automatic use centers the shield on the Fighter when three, two or one visible ranged enemies are outside the shield within 30 cells, depending on sensitivity.

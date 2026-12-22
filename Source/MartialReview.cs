@@ -152,10 +152,14 @@ public sealed partial class OriginComp
     int HandCapacity=>MercyHand?HeroCapacity(C.Monk):Math.Max(1,SaveMod(Ability.WIS));
     string HandPool=>MercyHand?"focus":"wholeness";
     int HandAmount=>Math.Max(1,(MercyHand && Build.Rank(C.Monk)>=11?16:8)+SaveMod(Ability.WIS));
-    bool HandPatient(Pawn p)=>p!=null && Friendly(p) && (p==Caster || MercyHand && InSight(Caster,p,1.5f)) && WorstWound(p)!=null;
+    bool Physician=>PathIs(C.Monk,6,"Warrior of Mercy");
+    bool HandPatient(Pawn p)=>p!=null && Friendly(p) && (p==Caster || MercyHand && InSight(Caster,p,1.5f)) &&
+        (WorstWound(p)!=null || Physician && p.GetComp<OriginComp>()?.TouchCondition(false)==true);
     bool UseHealingHand(Pawn p){
         if(!ValidMartialUser || CastingSpell || handHealReady>PowerTick || !MercyHand && !PathIs(C.Monk,6,"Warrior of the Open Hand") ||
-           Charges(HandPool,HandCapacity)==0 || !HandPatient(p) || !HealWounds(p,HandAmount))return false;
+           Charges(HandPool,HandCapacity)==0 || !HandPatient(p))return false;
+        bool healed=HealWounds(p,HandAmount);
+        if(!(Physician && p.GetComp<OriginComp>()?.CleanTouch(false)==true) && !healed)return false;
         SpendCharge(HandPool,HandCapacity);
         handHealReady=PowerTick+360;
         Cue(BattleCue.Heal);
@@ -202,7 +206,7 @@ public sealed partial class OriginComp
         yield return new CombatAction{
             Id=MercyHand?"mercyHand":"wholeness",Name=MercyHand?"Hand of Healing":"Wholeness of Body",
             Kind=TrayKind.Martial,Icon=46,CanReserve=true,Count=$"{left}/{HandCapacity}",
-            Description=$"Heal up to {HandAmount} injury points on yourself"+(MercyHand?" or an adjacent ally for 1 Focus.":".")+" Recharges in 6s.\n"+ChargeForecast(HandPool),
+            Description=$"Heal up to {HandAmount} injury points on yourself"+(MercyHand?" or an adjacent ally for 1 Focus.":".")+" Recharges in 6s.\n"+(Physician?PhysicianText+"\n":"")+ChargeForecast(HandPool),
             Disabled=!ValidMartialUser || CastingSpell?"Unavailable":left==0?"No uses left":handHealReady>PowerTick?"Ready in "+Remaining(handHealReady):
                 !MercyHand && !HandPatient(Caster)?"No fresh injuries":null,
             Policy="Heal at or below 45 / 65 / 85% health."+(MercyHand?" Prioritize downed allies.":""),
