@@ -27,7 +27,7 @@ public sealed partial class OriginComp
             new(DisplayText.Get("Restoration · heal fresh injuries and blood loss across the colony"),()=>RequestWish(0)),
             new(DisplayText.Get("Renewal · recover spent shared slots of ranks 1–8"),()=>RequestWish(1)),
             new(DisplayText.Get("Protection · grant allies 100 temporary HP for one day"),()=>RequestWish(2))
-        }));
+        },"Wish"));
     }
     void GrantWish(){
         if(wishChoice>=3){MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("Wish granted"));return;}

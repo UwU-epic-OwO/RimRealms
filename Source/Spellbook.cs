@@ -205,7 +205,7 @@ internal sealed partial class Spellbook
         var choices=all.Where(i=>Matches(i,f)).SelectMany(i=>tags[i][f]).Distinct();
         if(f!=1)choices=choices.OrderBy(s=>s);
         foreach(var value in choices)menu.Add(new FloatMenuOption(f==0?DisplayText.School(value):DisplayText.Get(value),()=>Filter(f,value)));
-        Find.WindowStack.Add(ChoiceMenu.Create(menu));
+        Find.WindowStack.Add(ChoiceMenu.Create(menu,Labels[f]));
     }
     internal Spellbook(OriginComp c){
         owner=c;
@@ -254,7 +254,8 @@ internal sealed partial class Spellbook
             menu.Add(new FloatMenuOption(DisplayText.Get($"Learn shown spells ({fresh.Length})"),()=>{
                 foreach(int i in fresh)owner.LearnOnly(i);
             }));
-        if(menu.Count>0)Find.WindowStack.Add(ChoiceMenu.Create(menu));
+        if(menu.Count==0)menu.Add(new FloatMenuOption(DisplayText.Get("No room to prepare another spell. Select a spell to swap."),null));
+        Find.WindowStack.Add(ChoiceMenu.Create(menu,"Manage"));
     }
     void ReplacePage(int add){
         var menu=new List<FloatMenuOption>();
@@ -276,7 +277,7 @@ internal sealed partial class Spellbook
             float x=left+26,rw=w-x;
             var plan=owner.Preparation;
             bool filtered=filters.Any(f=>f!=null);
-            bool manage=owner.PreparationLock==null && indices.Any(i=>owner.Learned(i) && !owner.AlwaysReady(i) || owner.Wizard>=5 && owner.AvailablePage(i));
+            bool manage=owner.PreparationLock==null && indices.Any(i=>owner.Learned(i) && !owner.AlwaysReady(i) || owner.Wizard>=5 && owner.AvailablePage(i) && !owner.Learned(i));
             float right=left;
             if(manage){
                 var button=new Rect(right-82,0,78,27);

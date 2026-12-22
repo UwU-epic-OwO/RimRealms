@@ -230,7 +230,7 @@ internal sealed class CombatTray : Window
         {
             var line=new Rect(0,y,w,24);
             Label(line,slots,Style.Muted,TextAnchor.MiddleLeft,slots.Length>55);
-            TooltipHandler.TipRegion(line,DisplayText.Get(owner.SlotForecast));y+=25;
+            TooltipHandler.TipRegion(line,DisplayText.Get(slots+"\n"+owner.SlotForecast));y+=25;
         }
         var sustained=actions.Where(a=>a.Id is "endHaste" or "endFormFocus" or "cancelCast").ToArray();
         if(sustained.Length>0)
@@ -248,6 +248,7 @@ internal sealed class CombatTray : Window
             }
             y+=28;
         }
+        int trayRows=Math.Clamp((list.Length+1)/2,1,3);
         if(kind==TrayKind.Spells)
         {
             int[] ranks=list.Select(SpellRank).Where(r=>r>=0).Distinct().OrderBy(r=>r).ToArray();
@@ -270,7 +271,9 @@ internal sealed class CombatTray : Window
                     spellRank=rank;owner.TrayScroll[kind]=Vector2.zero;editing=null;
                 }
             }
-            if(spellRank>=0)list=list.Where(a=>SpellRank(a)==spellRank).ToArray();
+            if(spellRank>=0)list=list.Where(a=>SpellRank(a)==spellRank ||
+                a.Id is "moveDaggers" or "traverseGate" or "dismissZone" or "endHold" or "endField" or "endBoon"
+                    or "endStrikeMagic" or "endControlMagic" or "endWeaponSpell").ToArray();
             y+=28;
         }
         var settings=list.FirstOrDefault(a=>a.Id==editing);
@@ -282,9 +285,9 @@ internal sealed class CombatTray : Window
         }
         ClassWindow.OverviewRule(0,y+2,w);
         y+=8;
-        float footer=settings==null?23:owner.AutoHint(settings)==null?110:132;
-        // Measure the filtered rows here so window positioning never has to evaluate the action catalog again.
-        if(!expanded)compactHeight=2*Pad+y+Math.Clamp((list.Length+1)/2,1,3)*CompactRow+footer+1;
+        float footer=settings==null?23:SettingsHeight(settings,w);
+        // Keep rank buttons stationary when the filtered list gets shorter.
+        if(!expanded)compactHeight=2*Pad+y+trayRows*CompactRow+footer+1;
         float end=h-footer;
         if(end-y<50)end=y+50;
         if(list.Length==0)Label(new(0,y,w,30),book?"Prepare spells in the Spellbook.":"No actions available.",Style.Muted);
@@ -343,6 +346,7 @@ internal sealed class CombatTray : Window
                 bool meta=CanModify(action);
                 string policy=action.Toggle?"Toggle":action.ChooseRank!=null?"Right-click · Rank":action.RitualCast!=null?"Right-click · Ritual":action.CanAuto?"Auto "+owner.Mode(action.Id):"Manual";
                 bool summon=OriginComp.CanSustain(action.Id) && action.Count!="Active · Locate";
+                if(!meta && action.CanAuto && (action.ChooseRank!=null || action.RitualCast!=null))policy="Right-click for options";
                 if(summon)policy=owner.Sustain(action.Id)?"Long-term · Hold slot":"Right-click · Duration";
                 if(action.CanReserve && owner.Reserve(action.Id))policy+=" · Reserve";
                 if(meta){
@@ -359,7 +363,7 @@ internal sealed class CombatTray : Window
                 }
                 else Label(new(x,y+38,w,21),action.Disabled??policy,ready?Style.Muted:Warning);
                 string tip=action.Name+"   ·   "+action.Count+"\n"+action.Description+
-                    (ready?"":"\n\n"+action.Disabled)+"\n\nAutomation   ·   "+policy+
+                    (ready?"":"\n\n"+action.Disabled)+"\n\n"+DisplayText.Get("Automation   ·")+" "+policy+
                     (action.CanAuto?"\nRight-click to configure.":"");
                 if(meta){
                     tip+="\nRight-click for Metamagic, casting and automation.";
@@ -375,16 +379,32 @@ internal sealed class CombatTray : Window
                 {
                     Event.current.Use();
                     if(meta){metamagic=action.Id;metaScroll=Vector2.zero;editing=null;}
-                    else if(summon)owner.BondMenu(action.Id);
-                    else if(action.ChooseRank!=null)action.ChooseRank();
-                    else if(action.RitualCast!=null)action.RitualCast();
-                    else if(action.CanAuto)EditPolicy(action.Id);
+                    else OpenOptions(action);
                     break;
                 }
                 if(Event.current.button==0 && Widgets.ButtonInvisible(r) && ready){action.Use?.Invoke();break;}
             }
         }
         finally {Widgets.EndScrollView();owner.TrayScroll[kind]=scroll;}
+    }
+
+    // An upcast or ritual must never displace automation or its reserve control.
+    List<FloatMenuOption> Options(CombatAction a){
+        var options=new List<FloatMenuOption>();
+        void Add(string label,Action use){
+            if(use!=null)options.Add(new FloatMenuOption(DisplayText.Get(label),use));
+        }
+        Add("Cast at rank",a.ChooseRank);
+        Add("Cast ritual",a.RitualCast);
+        if(OriginComp.CanSustain(a.Id) && a.Count!="Active · Locate")
+            Add(owner.Sustain(a.Id)?"Long-term · Hold slot":"Timed · 24 hours",()=>owner.BondMenu(a.Id));
+        if(a.CanAuto)Add("Auto "+owner.Mode(a.Id),()=>{metamagic=null;EditPolicy(a.Id);});
+        return options;
+    }
+    void OpenOptions(CombatAction a){
+        var options=Options(a);
+        if(options.Count==1)options[0].action();
+        else if(options.Count>1)Find.WindowStack.Add(ChoiceMenu.Create(options,a.Name));
     }
 
     bool CanModify(CombatAction action)=>action.Kind==TrayKind.Spells && SpellRank(action)>=0 &&
@@ -405,7 +425,7 @@ internal sealed class CombatTray : Window
         float bottom=h-76;
         var view=new Rect(0,y,w,Math.Max(40,bottom-y));
         float width=w-18;
-        float row=65;
+        float row=82;
         float height=modifiers.Count(m=>(options&m)!=0)*row;
         Widgets.BeginScrollView(view,ref metaScroll,new Rect(0,0,width,height));
         try{
@@ -419,23 +439,39 @@ internal sealed class CombatTray : Window
                     if(Button(new(width-228+i*76,top,75,30),i==0?"Off":i==1?"Next cast":"Always",i==mode))owner.SetMeta(id,m,i);
                 string detail=m==Meta.Quickened?(owner.SorceryCapacity>=10?"Cast three times as fast.":"Cast twice as fast."):
                     m==Meta.Heightened?$"Raise the save DC by {owner.HeightBonus}, including retries.":"Also target the nearest eligible foe to your target.";
-                Label(new(37,top+30,width-37,26),detail,Style.Muted);
+                Text.WordWrap=true;GUI.color=Style.Muted;
+                Widgets.Label(new Rect(37,top+31,width-37,45),DisplayText.Get(detail));
+                Text.WordWrap=false;GUI.color=Color.white;
                 top+=row;
                 ClassWindow.OverviewRule(0,top-6,width);
             }
         }finally{Widgets.EndScrollView();}
+        if(a.Disabled!=null)TooltipHandler.TipRegion(new Rect(0,bottom,w,23),DisplayText.Get(a.Disabled));
         Label(new(0,bottom,w,23),a.Disabled??"Next cast is manual. Unaffordable effects are skipped.",a.Disabled==null?Style.Muted:Warning);
-        float x=0;
-        if(OriginComp.CanSustain(id) && Button(new(x,bottom+27,181,32),owner.Sustain(id)?"Long-term · Hold slot":"Timed · 24 hours")){owner.BondMenu(id);return;}
-        if(a.CanAuto && Button(new(x,bottom+27,110,32),"Auto · "+owner.Mode(id))){metamagic=null;editing=id;return;}
-        if(a.CanAuto)x+=112;
-        if(a.ChooseRank!=null && Button(new(x,bottom+27,106,32),"Cast at rank")){metamagic=null;a.ChooseRank();return;}
-        if(a.RitualCast!=null && Button(new(x,bottom+27,106,32),"Cast ritual")){metamagic=null;a.RitualCast();return;}
+        var choices=Options(a);
+        if(choices.Count>0){
+            float room=w-158,cell=room/choices.Count;
+            if(choices.Any(c=>Text.CalcSize(c.Label).x>cell-9)){
+                if(Button(new(0,bottom+27,room,32),"More options…"))OpenOptions(a);
+            }else for(int i=0;i<choices.Count;i++){
+                if(Button(new(i*cell,bottom+27,cell-3,32),choices[i].Label)){
+                    choices[i].action();
+                    return;
+                }
+            }
+        }
         if(Button(new(w-153,bottom+27,153,32),"Cast spell   ›",a.Disabled==null) && a.Disabled==null){
             metamagic=null;a.Use();
         }
     }
     Vector2 metaScroll;
+    string Policy(CombatAction a)=>DisplayText.Get(a.Policy??(owner.Mode(a.Id)==AutoMode.Off?"Manual only.":"Automatic orders use the selected sensitivity."));
+    float SettingsHeight(CombatAction a,float w){
+        Text.WordWrap=true;
+        float policy=Math.Max(42,Text.CalcHeight(Policy(a),w));
+        Text.WordWrap=false;
+        return 68+policy+(owner.AutoHint(a)==null?0:25);
+    }
     void Settings(CombatAction a,float w,float y)
     {
         ClassWindow.OverviewRule(0,y+1,w);
@@ -451,12 +487,16 @@ internal sealed class CombatTray : Window
         float step=w/Modes.Length;
         for(int i=0;i<Modes.Length;i++)
             if(Button(new(i*step,y+33,step,28),Modes[i].ToString(),owner.Mode(a.Id)==Modes[i]))owner.SetMode(a.Id,Modes[i]);
-        var hint=new Rect(0,y+64,w,46);
-        string policy=a.Policy??(owner.Mode(a.Id)==AutoMode.Off?"Manual only.":"Automatic orders use the selected sensitivity.");
+        string policy=Policy(a);
         Text.Font=GameFont.Small;Text.WordWrap=true;GUI.color=Style.Muted;
-        Widgets.Label(hint,DisplayText.Get(policy));
-        if(owner.AutoHint(a) is string reason)
-            Label(new(0,y+106,w,24),reason,Gold);
-        TooltipHandler.TipRegion(hint,DisplayText.Get(policy));
+        var hint=new Rect(0,y+64,w,Math.Max(42,Text.CalcHeight(policy,w)));
+        Widgets.Label(hint,policy);
+        Text.WordWrap=false;GUI.color=Color.white;
+        if(owner.AutoHint(a) is string reason){
+            var area=new Rect(0,hint.yMax,w,24);
+            Label(area,reason,Gold);
+            TooltipHandler.TipRegion(area,DisplayText.Get(reason));
+        }
+        TooltipHandler.TipRegion(hint,policy);
     }
 }

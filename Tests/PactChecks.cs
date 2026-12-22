@@ -27,6 +27,12 @@ public sealed partial class OriginComp
             Advance(1);
             check(MaxSlots==1 && PactTier==1 && Capacity(1)==0 && PactAvailable("falseLife",1),"Separate first Pact slot");
             Advance(9);
+            check(Enumerable.Range(3,7).Where(r=>OfferRank("fireball",r)).SequenceEqual(new[]{5}),
+                "Fiend upcasting lists the one effective pact tier");
+            PayCast("fireball",3);PayCast("fireball",3);
+            check(!PactAvailable("fireball",5) && OfferRank("fireball",5) && !OfferRank("fireball",3),
+                "Spent pact tier remains visible without duplicate rows");
+            spells=new SpellState();
             spells.cast="daggers";spells.rank=2;
             check(Slots==1 && CastSlots("blight",4)==1 && PactTier==5,"Pact cast reserves one slot across ranks");
             spells.cast=null;spells.rank=0;

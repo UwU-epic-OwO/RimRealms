@@ -4355,4 +4355,11 @@
   <RRText_GrantChoice19>魔法入门 III · 戏法 A</RRText_GrantChoice19>
   <RRText_GrantChoice20>魔法入门 III · 戏法 B</RRText_GrantChoice20>
   <RRText_GrantChoice21>魔法入门 III · 一环法术</RRText_GrantChoice21>
+  <RRText_ChoiceTitle>请选择</RRText_ChoiceTitle>
+  <RRText_ChoiceEmpty>没有匹配的选项</RRText_ChoiceEmpty>
+  <RRText_ChoiceMore>更多选项…</RRText_ChoiceMore>
+  <RRText_ChoiceClick>右键查看更多选项</RRText_ChoiceClick>
+  <RRText_PartyGone>有同行者已不在范围内，请重新选择同行者。</RRText_PartyGone>
+  <RRText_LandingGone>该地点已无法抵达。</RRText_LandingGone>
+  <RRText_NoPreparationRoom>法术准备数量已满。请选择一道法术进行替换。</RRText_NoPreparationRoom>
 </LanguageData>

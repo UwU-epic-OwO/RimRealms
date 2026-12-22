@@ -39,10 +39,21 @@ public sealed partial class OriginComp
         return Math.Max(0,left);
     }
 
+    // A pact slot always releases at its tier. Show that tier once, even when spent,
+    // and preserve independent lower-rank gifts or usable shared slots.
+    bool OfferRank(string id,int rank){
+        if(GiftCast(id,rank,false)!=null)return true;
+        if(PactEligible(id,rank)){
+            if(rank>=6 || rank==PactTier)return true;
+            if(PactAvailable(id,rank))return false;
+        }
+        return Capacity(rank)>0;
+    }
+
     int CastSlots(string id,int rank)=>SlotsLeft(rank)+(rank>0 && GiftCast(id,rank,false)!=null?1:0)+(PactEligible(id,rank)?PactLeft(rank):0);
     string CastCost(string id,int rank)
     {
-        if(rank>0 && GiftCast(id,rank,false) is string gift)return gift;
+        if(rank>0 && GiftCast(id,rank,false) is string gift)return DisplayText.Get(gift);
         if(PactEligible(id,rank) && (PactLeft(rank)>0 || Capacity(rank)==0))
             return rank<=5?$"Pact R{PactTier}  {PactLeft(rank)}/{PactCapacity}":$"Arcanum R{rank}  {PactLeft(rank)}/1";
         return $"R{rank}  {SlotsLeft(rank)}/{Capacity(rank)}";

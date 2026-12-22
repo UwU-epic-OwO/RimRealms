@@ -4355,4 +4355,11 @@
   <RRText_GrantChoice19>Initiate III · Cantrip A</RRText_GrantChoice19>
   <RRText_GrantChoice20>Initiate III · Cantrip B</RRText_GrantChoice20>
   <RRText_GrantChoice21>Initiate III · Rank 1</RRText_GrantChoice21>
+  <RRText_ChoiceTitle>Choose an option</RRText_ChoiceTitle>
+  <RRText_ChoiceEmpty>No matching options</RRText_ChoiceEmpty>
+  <RRText_ChoiceMore>More options…</RRText_ChoiceMore>
+  <RRText_ChoiceClick>Right-click for options</RRText_ChoiceClick>
+  <RRText_PartyGone>A passenger is no longer in reach. Select your travellers again.</RRText_PartyGone>
+  <RRText_LandingGone>The destination is no longer available.</RRText_LandingGone>
+  <RRText_NoPreparationRoom>No room to prepare another spell. Select a spell to swap.</RRText_NoPreparationRoom>
 </LanguageData>

@@ -14,11 +14,11 @@ public sealed partial class OriginComp
         var choices=new List<FloatMenuOption>();
         for(int i=Pages[DivineIndex(id)].rank;i<=9;i++){
             int rank=i;
-            if(Capacity(rank)==0 && !PactAvailable(id,rank))continue;
+            if(!OfferRank(id,rank))continue;
             string reason=CastProblem(id,rank);
             choices.Add(new FloatMenuOption(DisplayText.Get($"Rank {rank}   ·   "+(reason??CastCost(id,rank))),reason==null?()=>AimPrayer(id,rank):null));
         }
-        if(choices.Count>0)Find.WindowStack.Add(ChoiceMenu.Create(choices));
+        if(choices.Count>0)Find.WindowStack.Add(ChoiceMenu.Create(choices,Pages[DivineIndex(id)].name));
     }
 
     static class UtilityData{

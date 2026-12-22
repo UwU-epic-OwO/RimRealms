@@ -30,7 +30,12 @@ internal sealed class FormChoice : Window
             OverviewWash(new(-30,0,r.width+60,r.height),new Color(.01f,.02f,.04f,.85f));
             void Label(float x,float y,float w,string text,Color ink,bool large=false){
                 GUI.color=ink;Text.Font=large?GameFont.Medium:GameFont.Small;
-                Widgets.Label(new Rect(x,y,w,large?34:24),text.Truncate(w));GUI.color=Color.white;
+                var area=new Rect(x,y,w,large?34:24);
+                var translated=DisplayText.Get(text);
+                var shown=translated.Truncate(w);
+                Widgets.Label(area,shown);
+                if(shown!=translated)TooltipHandler.TipRegion(area,translated);
+                GUI.color=Color.white;
             }
             Text.Anchor=TextAnchor.MiddleLeft;
             OverviewWash(new(-30,0,r.width+60,88),new Color(.01f,.02f,.04f,.55f));

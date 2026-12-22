@@ -71,7 +71,7 @@ public sealed partial class OriginComp
             CanAuto=false,Count=BlowName(selected)+(selected!="Off" && due>PowerTick?" · "+Remaining(due):""),
             Description=rule+"\n"+BlowName(selected)+" · "+Blows[selected]+"\nClick to choose an effect.",
             Use=()=>Find.WindowStack.Add(ChoiceMenu.Create(options.Select(k=>
-                BlowOption(k,selected,chosen=>{set(chosen);Invalidate();})).ToList()))
+                BlowOption(k,selected,chosen=>{set(chosen);Invalidate();})).ToList(),title))
         };
     }
     IEnumerable<CombatAction> BarbarianActions(){

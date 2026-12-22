@@ -41,8 +41,8 @@ public sealed partial class OriginComp
                 Add("Magic Missile · 21 force to each foe · +1 slot","magicMissile");
                 Add("Thunderwave · 24 thunder to each foe · +1 slot","thunderwave");
             }
-            Find.WindowStack.Add(ChoiceMenu.Create(choices));
-        })).ToList()));
+            Find.WindowStack.Add(ChoiceMenu.Create(choices,Pages[DivineIndex(id)].name));
+        })).ToList(),Pages[DivineIndex(id)].name));
     }
     void SaveContingency(OriginComp t){
         t.storedTrigger=runeTrigger;t.storedPayload=runePayload;

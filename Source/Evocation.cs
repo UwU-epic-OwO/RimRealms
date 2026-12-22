@@ -23,12 +23,12 @@ public sealed partial class OriginComp
         for(int n=Pages[DivineIndex(id)].rank;n<=9;n++){
             int rank=n;
             bool pact=PactAvailable(id,rank);
-            if(Capacity(rank)==0 && !pact)continue;
+            if(!OfferRank(id,rank))continue;
             string problem=CastProblem(id,rank);
             string label=$"Rank {rank}   ·   {BlastDamage(id,pact?PactTier:rank)} damage   ·   "+(problem??CastCost(id,rank));
             options.Add(new FloatMenuOption(DisplayText.Get(label),problem==null?()=>AimGround(id,rank):null));
         }
-        Find.WindowStack.Add(ChoiceMenu.Create(options));
+        Find.WindowStack.Add(ChoiceMenu.Create(options,Pages[DivineIndex(id)].name));
     }
     // Both targeting and impact use this footprint. Take the snapshot before damaging walls.
     List<IntVec3> BlastCells(string id,IntVec3 aim){

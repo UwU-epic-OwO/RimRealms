@@ -2,6 +2,8 @@
 
 The [generated roster](../CLASS_GUIDE.md) covers the 48 subclasses in the [2024 Player’s Handbook](https://www.dndbeyond.com/sources/dnd/phb-2024). Wizard currently has Abjuration, Divination, Evocation and Illusion. Roster coverage alone does not guarantee feature parity.
 
+Include the [spell and ability menu audit](AbilityMenuAudit.md) in this update and repeat its click checks for each new subclass before publishing.
+
 ## First milestone — Wizard
 
 - [ ] Conjurer. Reuse summon ownership, sustained slots and displacement validation. Test caravans and dismissal.

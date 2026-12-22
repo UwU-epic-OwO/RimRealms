@@ -175,7 +175,7 @@ internal sealed class WishCatalogue : OracleWindow
             shown=all.Where(d=>(d.label+" "+d.defName+" "+d.modContentPack?.Name).IndexOf(query.Trim(),StringComparison.OrdinalIgnoreCase)>=0).ToArray();
             if(!shown.Contains(chosen))chosen=null;
         }
-        Widgets.Label(new Rect(4,85,right,26),DisplayText.Get(shown.Length+" matches   ·   Search by item or mod"));
+        Widgets.Label(new Rect(4,85,right,26),shown.Length+" "+DisplayText.Get("matches   ·   Search by item or mod"));
         float h=r.height-116;
         Widgets.BeginScrollView(new Rect(4,114,right-24,h),ref scroll,new Rect(0,0,right-45,shown.Length*42));
         try{
@@ -203,13 +203,13 @@ internal sealed class WishCatalogue : OracleWindow
         Widgets.Label(new Rect(right+78,55,w-85,60),chosen.LabelCap);
         GUI.color=Color.white;
         Widgets.Label(new Rect(right+8,125,w-12,48),DisplayText.Get(chosen.modContentPack?.Name??""));
-        if(chosen.MadeFromStuff && Widgets.ButtonText(new Rect(right+8,180,w-16,36),DisplayText.Get("Material · "+(stuff?.LabelCap.ToString()??"Choose"))))
+        if(chosen.MadeFromStuff && Widgets.ButtonText(new Rect(right+8,180,w-16,36),DisplayText.Get("Material ·")+" "+(stuff?.LabelCap.ToString()??DisplayText.Get("Choose"))))
             Find.WindowStack.Add(ChoiceMenu.Create(GenStuff.AllowedStuffsFor(chosen).Select(s=>new FloatMenuOption(s.LabelCap,()=>stuff=s)).ToList()));
-        if(!relic && chosen.HasComp(typeof(CompQuality)) && Widgets.ButtonText(new Rect(right+8,225,w-16,36),DisplayText.Get("Quality · "+quality)))
+        if(!relic && chosen.HasComp(typeof(CompQuality)) && Widgets.ButtonText(new Rect(right+8,225,w-16,36),DisplayText.Get("Quality ·")+" "+quality.GetLabel()))
             Find.WindowStack.Add(ChoiceMenu.Create(Enum.GetValues(typeof(QualityCategory)).Cast<QualityCategory>().Where(q=>q<=QualityCategory.Masterwork)
-                .Select(q=>new FloatMenuOption(DisplayText.Get(q.ToString()),()=>quality=q)).ToList()));
+                .Select(q=>new FloatMenuOption(q.GetLabel(),()=>quality=q)).ToList()));
         if(!relic && chosen.stackLimit>1 && !chosen.tradeNeverGenerateStacked)
-            quantity=(int)Widgets.HorizontalSlider(new Rect(right+8,286,w-16,32),quantity,1,chosen.stackLimit,false,"Quantity · "+quantity,null,null,1);
+            quantity=(int)Widgets.HorizontalSlider(new Rect(right+8,286,w-16,32),quantity,1,chosen.stackLimit,false,DisplayText.Get("Quantity ·")+" "+quantity,null,null,1);
         GUI.color=relic?new Color(1f,.64f,.42f):gold;
         Widgets.Label(new Rect(right+8,345,w-15,115),DisplayText.Get(relic?
             "Legendary · A hostile owner arrives armed with this weapon, 4–8 cells away. The ancient will attack your colony.":

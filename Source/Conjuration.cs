@@ -52,13 +52,14 @@ public sealed partial class OriginComp
     static int DaggerDamage(int rank)=>14+7*(rank-2);
     void ChooseDaggers(){
         var options=new System.Collections.Generic.List<FloatMenuOption>();
-        for(int n=2;n<=9 && Capacity(n)>0;n++){
+        for(int n=2;n<=9;n++){
             int rank=n;
+            if(!OfferRank("daggers",rank))continue;
             string reason=CastProblem("daggers",rank);
             string label=$"Rank {rank}   ·   {DaggerDamage(PactAvailable("daggers",rank)?PactTier:rank)} damage   ·   "+(reason??$"{CastSlots("daggers",rank)} slots left");
             options.Add(new FloatMenuOption(DisplayText.Get(label),reason==null?()=>AimGround("daggers",rank):null));
         }
-        Find.WindowStack.Add(ChoiceMenu.Create(options));
+        Find.WindowStack.Add(ChoiceMenu.Create(options,"Cloud of Daggers"));
     }
     bool CanMoveDaggers(SpellField field,IntVec3 cell)=>field!=null && field==focusField && field.id=="daggers" &&
         Ready && !CastingSpell && PowerTick>=field.nextMove && PowerTick<field.end && field.center!=cell &&
@@ -136,18 +137,28 @@ public sealed partial class OriginComp
                 .Select(p=>new FloatMenuOption(DisplayText.Get("Take "+p.LabelShortCap+(p.Downed?" (downed)":"")),()=>AimLanding(id,rank,p))).ToList();
             if(choices.Count>0){
                 choices.Insert(0,new FloatMenuOption(DisplayText.Get("Travel alone"),()=>AimLanding(id,rank,null)));
-                Find.WindowStack.Add(ChoiceMenu.Create(choices));
+                Find.WindowStack.Add(ChoiceMenu.Create(choices,Pages[DivineIndex(id)].name));
                 return;
             }
         }
         AimLanding(id,rank,null);
     }
     void AimLanding(string id,int rank,Pawn passenger,Pawn[] party=null){
+        bool PartyReady()=>Caster.Spawned && (passenger==null || DoorPassenger(passenger)) &&
+            (party==null || party.All(Traveller));
         Find.Targeter.BeginTargeting(new TargetingParameters{
             canTargetLocations=true,canTargetBuildings=false,canTargetPawns=false,
-            validator=t=>t.Map==Caster.Map && GroundTarget(id,t.Cell) && (party==null || PartyLandings(party,t.Cell)!=null) && (passenger==null || PassengerLanding(t.Cell).IsValid)
-        },t=>BeginGround(id,rank,t.Cell,passenger,party),highlightAction:null,targetValidator:null,onUpdateAction:t=>{
-            if(!Caster.Spawned || Find.CurrentMap!=Caster.Map)return;
+            validator=t=>t.Map==Caster.Map && PartyReady() && GroundTarget(id,t.Cell) && (party==null || PartyLandings(party,t.Cell)!=null) && (passenger==null || PassengerLanding(t.Cell).IsValid)
+        },t=>{
+            if(!BeginGround(id,rank,t.Cell,passenger,party))
+                Messages.Message(DisplayText.Get(CastProblem(id,rank)??"The destination is no longer available."),MessageTypeDefOf.RejectInput,false);
+        },highlightAction:null,targetValidator:null,onUpdateAction:t=>{
+            if(!PartyReady() || Find.CurrentMap!=Caster.Map){
+                Find.Targeter.StopTargeting();
+                if(passenger!=null || party!=null)
+                    Messages.Message(DisplayText.Get("A passenger is no longer in reach. Select your travellers again."),MessageTypeDefOf.RejectInput,false);
+                return;
+            }
             if(id!="teleport" && GroundRange(id)<55)GenDraw.DrawRadiusRing(Caster.Position,GroundRange(id));
             if(id=="prismWall" && t.IsValid)StructurePreview("wallStone",t.Cell);
             else if(StructureSpell(id) && t.IsValid)StructurePreview(id,t.Cell);

@@ -29,7 +29,7 @@ public sealed partial class OriginComp
             check(animal.AnimalVoice && !AnimalTarget("awaken",wolf) && animal.AnimalCommands().Any() &&
                 wolf.Faction==Faction.OfPlayer,"Awaken gives one persistent voice and temperament");
             check(animal.Converse(Caster) && animal.voiceReady>PowerTick,"Awakened animal reports and comforts");
-            Find.WindowStack.WindowOfType<FloatMenu>()?.Close();
+            Find.WindowStack.WindowOfType<ChoiceMenu>()?.Close();
             animal.Volunteer();
             animal.animalWork=false;
             animal.nextChore=0;

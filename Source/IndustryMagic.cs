@@ -83,7 +83,7 @@ public sealed partial class OriginComp
             choices.Add(new FloatMenuOption(DisplayText.Get(amount>0?$"{d.LabelCap} × {amount}":$"{d.LabelCap} · requires rank {material.tier}"),
                 amount>0?()=>{if(CastingSpell)return;creationMaterial=d.defName;AimLanding("shadowCreation",rank,null);}:null));
         }
-        Find.WindowStack.Add(ChoiceMenu.Create(choices));
+        Find.WindowStack.Add(ChoiceMenu.Create(choices,"Creation"));
     }
     void CreationRanks(){
         var choices=new List<FloatMenuOption>();
@@ -93,7 +93,7 @@ public sealed partial class OriginComp
             string problem=CastProblem("shadowCreation",rank);
             choices.Add(new FloatMenuOption(DisplayText.Get($"Rank {rank} · "+(problem??CastCost("shadowCreation",rank))),problem==null?()=>ChooseMaterial(rank):null));
         }
-        if(choices.Count>0)Find.WindowStack.Add(ChoiceMenu.Create(choices));
+        if(choices.Count>0)Find.WindowStack.Add(ChoiceMenu.Create(choices,"Creation"));
     }
     void WeatherChoices(bool dangerous=false){
         var menu=new List<FloatMenuOption>();
@@ -107,7 +107,7 @@ public sealed partial class OriginComp
         }
         if(!dangerous && SkyWard.Options(Caster.Map).Any(SkyWard.Dangerous))
             menu.Add(new FloatMenuOption(DisplayText.Get("Dangerous weather…"),()=>WeatherChoices(true)));
-        if(menu.Count>0)Find.WindowStack.Add(ChoiceMenu.Create(menu));
+        if(menu.Count>0)Find.WindowStack.Add(ChoiceMenu.Create(menu,"Control Weather"));
         else Messages.Message(DisplayText.Get("No eligible weather on this map."),MessageTypeDefOf.RejectInput,false);
     }
     bool ValidIndustry(string id,int rank,IntVec3 cell){

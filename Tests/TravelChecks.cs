@@ -26,6 +26,7 @@ public sealed partial class OriginComp
         check(circle.Depart() && circle.Spawned && !circle.charged && ally.GetCaravan()?.Tile==circle.target &&
             ally.inventory.innerContainer.Any(t=>t.def==ThingDefOf.Steel && t.stackCount==5),"Bound passage to foreign base with supplies");
         Find.WindowStack.WindowOfType<FloatMenu>()?.Close();
+        Find.WindowStack.WindowOfType<ChoiceMenu>()?.Close();
         var goal=focusField.center;
         var group=spells.party;
         check(spells.cast=="teleport" && group?.Count==2 && ReleaseSpell() && Caster.Position==goal &&

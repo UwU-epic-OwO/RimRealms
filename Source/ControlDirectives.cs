@@ -179,7 +179,7 @@ public sealed partial class OriginComp
                 if(command)Add("Kneel · fall prone",Directive.Kneel);
                 else Add("Withdraw · flee from the caster",Directive.Retreat);
             }
-            if(menu.Count>0)Find.WindowStack.Add(ChoiceMenu.Create(menu));
+            if(menu.Count>0)Find.WindowStack.Add(ChoiceMenu.Create(menu,Pages[DivineIndex(id)].name));
         });
     }
     internal Job OrderedRetreat(CombatMind state){
