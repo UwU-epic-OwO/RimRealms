@@ -30,6 +30,8 @@ public sealed partial class OriginComp
         bool hurt=recentCombat>=0 && PowerTick-recentCombat<=300;
         bool inReach=best<=2;
         bool threatened=inReach || hurt || FightingUs(closest);
+        if(threatened && !moving && PathIs(C.Druid,14,"Land") && SanctuaryUntil()<=PowerTick &&
+            PlaceSanctuary(Caster.Position))return true;
         if(best<=64 && School("Bladesinger") && StartSong())return true;
         if(best<=25 && School("Enchanter") && WizardGaze(closest))return true;
         if(best<=324 && OccultRaid(closest,threatened))return true;

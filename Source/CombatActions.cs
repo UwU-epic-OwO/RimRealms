@@ -118,6 +118,7 @@ public sealed partial class OriginComp
         TickControlSpells();
         TickWays();
         TickZoneSpells();
+        TickSanctuary();
         TickStrikeSpells();
         if(!Caster.Spawned)return;
         if(!Active){TickSpells(delta);return;}
@@ -138,7 +139,7 @@ public sealed partial class OriginComp
         if(PowerTick>=nextHeroCheck && Caster.Drafted){
             nextHeroCheck=PowerTick+30;
             BardFollowUp();
-            if(policies?.Count>0 && CanAutomate && !AutoGiants() && !AutoRecoveryFeats() && !AutoDivineReview() && !AutoTalents() && !AutoPath() && !AutoReview() && !AutoTechnique())AutoHero();
+            if(policies?.Count>0 && CanAutomate && !AutoBulwark() && !AutoGiants() && !AutoRecoveryFeats() && !AutoDivineReview() && !AutoTalents() && !AutoPath() && !AutoReview() && !AutoTechnique())AutoHero();
         }
     }
 }

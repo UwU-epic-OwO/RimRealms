@@ -13,6 +13,8 @@ public sealed partial class OriginComp
     Dictionary<string,int> natureReady;
     int inspiringMoveUntil;
     void ExposeNature(){
+        Scribe_Values.Look(ref sanctuaryCenter,"rrSanctuaryCenter");
+        Scribe_Values.Look(ref sanctuaryMap,"rrSanctuaryMap",-1);
         Scribe_Values.Look(ref beguileUntil,"rrBeguile");
         Scribe_Values.Look(ref majestyUntil,"rrMajesty");
         Scribe_Values.Look(ref commandReady,"rrCommandReady");
@@ -43,6 +45,7 @@ public sealed partial class OriginComp
         "creation"=>Build.Rank(C.Bard)>=20,
         "wildCompanion"=>Build.Rank(C.Druid)>=2,
         "restoreShape" or "restoreNature"=>Build.Rank(C.Druid)>=5,
+        "natureSanctuary"=>PathIs(C.Druid,14,"Land"),
         "landAid"=>PathIs(C.Druid,3,"Land"),
         "naturalRecovery"=>PathIs(C.Druid,6,"Land"),
         _=>false
@@ -74,9 +77,6 @@ public sealed partial class OriginComp
         return null;
     }
     int RecoveryLimit=>Math.Min(5,(Build.Rank(C.Druid)+1)/2);
-    void GrantSanctuary(Pawn ally){
-        if(PathIs(C.Druid,14,"Land"))ally.GetComp<OriginComp>()?.GrantTemp(14,"Nature's Sanctuary",PowerTick+1800);
-    }
     IEnumerable<Pawn> NearbyInjured()=>Caster.Map.mapPawns.FreeColonistsSpawned.Where(p=>HeroTarget(C.Cleric,p));
     void InspireMovement(Pawn ally){
         if(ally.GetComp<OriginComp>() is not OriginComp c || !c.Active)return;
@@ -113,6 +113,7 @@ public sealed partial class OriginComp
     void NatureUse(string id){
         if(NatureProblem(id)!=null)return;
         switch(id){
+            case "natureSanctuary":AimSanctuary();return;
             case "cutting":cuttingUntil=PowerTick+180;return;
             case "beguile":case "commandFoe":
                 Find.Targeter.BeginTargeting(new TargetingParameters{
@@ -143,7 +144,6 @@ public sealed partial class OriginComp
                 if(id=="creation"?!SpendCharge(id,1):!SpendShape())return;
                 foreach(var ally in NearbyInjured().ToArray()){
                     HealWounds(ally,id=="creation"?40:4+Build.Rank(C.Druid)/2);
-                    if(id=="landAid")GrantSanctuary(ally);
                 }
                 break;
             default:return;
@@ -174,6 +174,7 @@ public sealed partial class OriginComp
         }
         if(Build.Subclass(C.Druid)=="Land"){
             yield return NatureCommand("landAid","Land’s Aid",$"Spend 1 Wild Shape to heal each visible friendly colonist within 5 cells for up to {4+druid/2} injury points.","shape",28);
+            if(druid>=14)yield return NatureCommand("natureSanctuary","Nature's Sanctuary","Spend 1 Wild Shape to shelter a visible area within 12 cells for 30s. Allies within 4 cells of its center take half piercing damage and share Nature's Ward biome resistance. Autocast centers on you.","shape",FeatureArt.Armor);
             if(druid>=6)yield return NatureCommand("naturalRecovery","Natural Recovery",$"Recover the highest spent slot up to rank {RecoveryLimit}.","naturalRecovery",FeatureArt.Recovery);
         }
         if(Build.Rank(C.Bard)>=20)yield return NatureCommand("creation","Words of Creation","Heal each visible friendly colonist within 5 cells for up to 40 injury points.","creation",28);

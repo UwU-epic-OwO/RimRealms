@@ -162,6 +162,8 @@ public sealed partial class OriginComp
                     result.Grant(types,gene.def.label);
                 }
         }
+        int shelter=SanctuaryUntil();
+        if(shelter>PowerTick)result.Grant(D.Piercing|BiomeWard(),"Nature's Sanctuary",false,lines==null?null:Remaining(shelter));
         if(AncientsWard)result.Grant(D.Necrotic|D.Psychic|D.Radiant,"Aura of Warding");
         if(HasAura(7,GenieOath))result.Grant(D.Lightning|D.Thunder,"Aura of the Djinni");
         if(PoisonWard)result.Grant(D.Poison,"Protection from Poison",false,lines==null?null:Remaining(poisonWardEnd));
@@ -200,10 +202,7 @@ public sealed partial class OriginComp
         if(Has(C.Druid,10,"Land")){
             result.Grant(D.Poison,"Nature's Ward",true);
             if(Caster.Spawned){
-                string biome=Caster.Map.Biome.defName.ToLowerInvariant();
-                result.Grant(biome.Contains("ice") || biome.Contains("tundra") || biome.Contains("boreal")?D.Cold:
-                    biome.Contains("desert") || biome.Contains("arid")?D.Fire:
-                    biome.Contains("swamp") || biome.Contains("tropical")?D.Acid:D.Lightning,"Nature's Ward · "+Caster.Map.Biome.label);
+                result.Grant(BiomeWard(),"Nature's Ward · "+Caster.Map.Biome.label);
             }
         }
         return result;

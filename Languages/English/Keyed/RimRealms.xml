@@ -4651,11 +4651,12 @@
   <RRText_DefenseReview_06>React to a direct hit of at least 12 damage from a visible foe within 12 cells. If it fails a Charisma save, the hit does no damage.</RRText_DefenseReview_06>
   <RRText_DefenseReview_07>Foes within 8 cells have disadvantage on saves against your fire and radiant spells.</RRText_DefenseReview_07>
   <RRText_DefenseReview_08>When combat starts after 60 seconds out of combat, regain 1 Wild Shape if empty.</RRText_DefenseReview_08>
-  <RRText_DefenseReview_09>Land's Aid also grants each recipient 14 temporary HP for 30 seconds.</RRText_DefenseReview_09>
+  <RRText_DefenseReview_09>Spend 1 Wild Shape to shelter a visible area within 12 cells for 30s. Allies within 4 cells of its center take half piercing damage and share Nature's Ward biome resistance. Autocast centers on you.</RRText_DefenseReview_09>
   <RRText_DefenseReview_10>During Wrath of the Sea, take half cold, lightning and thunder damage.</RRText_DefenseReview_10>
   <RRText_DefenseReview_11>Tactical Shift reduces attack damage by 35% instead of 15%. Staggers are 20% shorter.</RRText_DefenseReview_11>
   <RRText_DefenseReview_12>Your superiority die grows from d8 to d10 for Parry and Precision Attack. Melee recovery is 8% faster.</RRText_DefenseReview_12>
-  <RRText_DefenseReview_13>Protective Field can shield allies within 20 cells instead of 10.</RRText_DefenseReview_13>
+  <RRText_DefenseReview_13>Raise a 5-cell shield within 20 cells for 12 seconds. Incoming shots from either side stop at the edge. Shots from inside, overhead fire and melee pass through. Protective Field also reaches 20 cells.</RRText_DefenseReview_13>
+  <RRText_BulwarkPolicy>Raise the shield around yourself when 3 / 2 / 1 visible enemies threaten you with ranged weapons outside the shield.</RRText_BulwarkPolicy>
   <RRText_DefenseReview_14>Deflect Attacks can also block energy damage from an attacker, including spells.</RRText_DefenseReview_14>
   <RRText_DefenseReview_15>Patient Defense halves all recognized damage types except force. Other attacks still deal 35% less damage.</RRText_DefenseReview_15>
   <RRText_DefenseReview_16>Hunt more quietly. Shadow Step hides you from enemy searches for up to 3 seconds, ending when you attack, cast or leave darkness.</RRText_DefenseReview_16>
@@ -4668,4 +4669,5 @@
   <RRText_DefenseReview_23>For 3s, deflect up to {0} damage from the next physical or energy attack. A successful block uses the 6s reaction recovery.</RRText_DefenseReview_23>
   <RRText_DefenseReview_24>Deflect physical or energy attacks of at least 20 / 12 / 8 damage.</RRText_DefenseReview_24>
   <RRText_DefenseReview_25>Halve recognized damage except force. Other attacks deal 35% less damage. Costs 1 Focus.</RRText_DefenseReview_25>
+  <RRText_BulwarkRecovery>30s cooldown.</RRText_BulwarkRecovery>
 </LanguageData>

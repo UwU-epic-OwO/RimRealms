@@ -15,7 +15,7 @@ public sealed partial class OriginComp
         "flesh" or "mantle"=>"While moving. "+CombatPolicy,
         "bastion"=>"Bastion at or below 0 / 10 / 25. "+CombatPolicy,
         "font" or "naturalRecovery"=>"Recover a spent slot in combat. "+CombatPolicy,
-        "xoDread" or "xwSong" or "innate" or "over" or "wildCompanion"=>CombatPolicy,
+        "natureSanctuary" or "xoDread" or "xwSong" or "innate" or "over" or "wildCompanion"=>CombatPolicy,
         "commandFoe"=>"Charm a humanoid engaged within 4 / 8 / 12 cells. Skip stunned targets.",
         "cutting"=>"Reduce direct hostile hits of at least 20 / 12 / 8 damage.",
         _=>null
@@ -82,6 +82,7 @@ public sealed partial class OriginComp
         }
         if(Caster.pather.Moving && (Auto("flesh",danger,Charges("sorcery",Sorcerer)<=1) && Talent("flesh") ||
             Auto("mantle",danger,SongLeft<=1) && Nature("mantle")))return true;
+        if(Auto("natureSanctuary",danger,ShapeLeft<=1) && PlaceSanctuary(Caster.Position))return true;
         if(Mode("wildCompanion")!=AutoMode.Off && Auto("wildCompanion",danger,ShapeLeft<=1) && Nature("wildCompanion") ||
             Auto("naturalRecovery",danger,true) && Nature("naturalRecovery"))return true;
         return Mode("font")!=AutoMode.Off && Auto("font",danger,Charges("sorcery",Sorcerer)<=FontRank+1) && Talent("font");

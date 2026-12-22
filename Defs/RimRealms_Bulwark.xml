@@ -1,0 +1,33 @@
+<Defs>
+  <ThingDef ParentName="EtherealThingBase">
+    <defName>RR_ForceBulwark</defName>
+    <label>bulwark of force</label>
+    <thingClass>ThingWithComps</thingClass>
+    <tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType>
+    <drawOffscreen>true</drawOffscreen>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>Things/RimRealms/Circle</texPath>
+      <shaderType>Transparent</shaderType>
+      <drawSize>1.45</drawSize>
+      <color>(145,205,255,185)</color>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_ProjectileInterceptor">
+        <radius>4.9</radius>
+        <interceptGroundProjectiles>true</interceptGroundProjectiles>
+        <interceptAirProjectiles>false</interceptAirProjectiles>
+        <interceptNonHostileProjectiles>true</interceptNonHostileProjectiles>
+        <interceptOutgoingProjectiles>false</interceptOutgoingProjectiles>
+        <color>(0.36, 0.67, 1)</color>
+        <idlePulseSpeed>3</idlePulseSpeed>
+        <minIdleAlpha>0.08</minIdleAlpha>
+      </li>
+      <li Class="CompProperties_DestroyAfterDelay">
+        <delayTicks>720</delayTicks>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

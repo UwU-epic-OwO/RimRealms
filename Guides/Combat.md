@@ -118,13 +118,27 @@ Psi Warrior and Soulknife share a resource. With Royalty, eligible colonists gai
 
 | Ability | Trigger | Base cost |
 | --- | --- | --- |
-| Protective Field · Fighter 3 | Block a physical hit against yourself or one ally in sight within 10 cells. One field can protect each hit. | 8 heat or 1 die |
+| Protective Field · Fighter 3 | Block a physical hit against yourself or one ally in sight within 10 cells, increasing to 20 at Fighter 15. One field can protect each hit. | 8 heat or 1 die |
 | Psionic Strike · Fighter 3 | Add force damage to a damaging weapon hit within 12 cells. | 6 heat or 1 die |
 | Guarded Mind · Fighter 10 | Halve incoming psychic damage. | Passive |
+| Bulwark of Force · Fighter 15 | Place a one-way shield on visible ground within 20 cells. It lasts 12 seconds and recharges in 30 seconds. | 24 heat or 1 die |
 | Psychic Blades · Rogue 3 | Add psychic damage to empty-handed melee hits up to once per second. Toggle in Martial. | Free |
 | Rend Mind · Rogue 17 | A damaging psychic blade forces an Intelligence save against a three-second stun. | 12 heat or 1 die |
 
 Select the field in **Reactions** or an attack in **Martial** to watch for the next qualifying hit for six seconds. A missed opportunity costs nothing. Right-click to automate or reserve the last use. Field thresholds are 24, 14 and 8 incoming damage. Attack thresholds are 70%, 35% and any remaining health. Pausing automation retains the settings.
+
+## Area protection
+
+**Bulwark of Force** appears under Martial. Place the blue shield over a firing position. Like a low-shield pack, it intercepts incoming direct projectiles from either side. Keep allied shooters inside its roughly five-cell radius. Anyone inside can fire out, including an enemy who rushes through. Mortar shells, melee attacks and effects that bypass projectile travel still work. Automatic use centers the shield on the Fighter when three, two or one visible ranged enemies are outside the shield within 30 cells, depending on sensitivity.
+
+**Nature’s Sanctuary** appears under Martial at Land Druid 14. Spend one Wild Shape to shelter an area within 12 cells. For 30 seconds, allies within four cells of the center take half piercing damage and share Nature’s Ward. Walls block the effect. Leaving the area ends protection immediately. Multiple groves grant the same resistance once. Automatic use centers the grove on the Druid. Land’s Aid remains a separate heal.
+
+| Biome | Additional resistance |
+| --- | --- |
+| Ice, tundra or boreal | Cold |
+| Desert or arid | Fire |
+| Swamp or tropical | Acid |
+| Other | Lightning |
 
 ## Hostile adventurers
 

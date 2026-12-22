@@ -40,7 +40,7 @@ public static partial class ClassCatalog
         TypedSub(Fighter, "Psi Warrior", 3, "Psionic Power", "Protective Field guards you or a nearby ally. Psionic Strike adds force damage on a hit. Both draw on neural heat with Royalty or shared psionic dice without it.");
         Sub(Fighter, "Psi Warrior", 7, "Telekinetic Adept", "Move faster and add force to melee attacks.", "MoveSpeed", 12, "MeleeDamageFactor", 10);
         TypedSub(Fighter, "Psi Warrior", 10, "Guarded Mind", "You take half damage from psychic attacks.");
-        TypedSub(Fighter, "Psi Warrior", 15, "Bulwark of Force", "Protective Field can shield allies within 20 cells instead of 10.");
+        TypedSub(Fighter, "Psi Warrior", 15, "Bulwark of Force", "Raise a 5-cell shield within 20 cells for 12 seconds. Incoming shots from either side stop at the edge. Shots from inside, overhead fire and melee pass through. Protective Field also reaches 20 cells.");
         TypedSub(Fighter, "Psi Warrior", 18, "Telekinetic Master", "Gain Mage Hand and lift up to 25 kg per cast.");
 
 

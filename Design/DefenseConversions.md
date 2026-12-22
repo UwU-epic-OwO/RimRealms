@@ -51,11 +51,11 @@ No entry in the three class tables now grants a blanket IncomingDamageFactor cha
 | Defensive Tactics, Multiattack Defense, Superior Hunter's Defense | The heading gives no stats. Track a three-second window per attacker. Repeat weapon hits from marked prey receive both protections multiplicatively, leaving 30% damage. |
 | Deflect Energy, Superior Defense, Cloak of Shadows, Elemental Epitome | Deflect typed attacks with a source. Upgrade Patient Defense through typed resistances. Shadow Step briefly hides the Monk in darkness. Attunement resists the selected element. |
 | Elusive, Leading Evasion, Unbreakable Majesty | Elusive suppresses the weapon critical roll while able to act, including CE melee. Dance shares Dexterity Evasion within two cells. Glamour retains its Charisma-save reaction. |
-| Unbroken Guard, Improved Superiority, Bulwark of Force | Upgrade Tactical Shift, keep the existing d10 maneuver progression and double Protective Field range. |
+| Unbroken Guard, Improved Superiority, Bulwark of Force | Upgrade Tactical Shift, keep the existing d10 maneuver progression and add a targeted one-way projectile shield alongside extended Protective Field range. |
 | Protector, Warden, Eldritch Armor | Torso armor blocks proficiency once per physical attack even if both orders are trained. Eldritch Armor uses the Mage Armor plate comparison continuously. |
-| Protective Invocations, Corona of Light, Archdruid, Nature's Sanctuary, Stormborn | The heading gives no stats. Apply nearby fire and radiant spell save disadvantage, recover an empty Wild Shape on combat entry, grant temporary HP with Land’s Aid and resist storm damage during Wrath of the Sea. |
+| Protective Invocations, Corona of Light, Archdruid, Nature's Sanctuary, Stormborn | The heading gives no stats. Apply nearby fire and radiant spell save disadvantage, recover an empty Wild Shape on combat entry, place a protective grove with a separate Wild Shape use and resist storm damage during Wrath of the Sea. |
 
-These are adaptations. Bulwark extends Protective Field rather than creating independent walls. Nature’s Sanctuary protects healing recipients instead of placing terrain. The scope is the three class tables, not every source of damage reduction in Core.
+See [area protection](../Guides/Combat.md#area-protection) for both targeted abilities and [martial](MartialBonusAudit.md) and [caster](CasterBonusAudit.md) reviews for remaining stat-based class features outside this pass.
 
 ## Verification scope
 

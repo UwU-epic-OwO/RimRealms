@@ -156,7 +156,7 @@ public sealed partial class OriginComp
             if(d>=best || !AdventurerFoe(p) || !ValidSpellTarget(p))continue;
             closest=p;best=d;
         }
-        if(closest==null || AdventurerTactics(closest,best))return;
+        if(closest==null || AutoBulwark() || AdventurerTactics(closest,best))return;
         TryRaidSpell(closest);
     }
 

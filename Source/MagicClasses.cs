@@ -199,7 +199,7 @@ public static partial class ClassCatalog
         TypedSub(Druid, "Land", 3, "Land's Aid", "Spend 1 Wild Shape to heal visible friendly colonists within 5 cells for 4 plus half your Druid rank.");
         TypedSub(Druid, "Land", 6, "Natural Recovery", "Recover a spent slot up to half your Druid level rounded up, maximum rank 5. Also cast one Land spell at base rank for free. Each benefit recharges in 24 hours.");
         Sub(Druid, "Land", 10, "Nature's Ward", "Ignore poison and Cloudkill. Resist cold on ice, tundra and boreal maps, fire in deserts and arid regions, acid in swamps and tropical regions, or lightning elsewhere. Improve immunity gain.", "ImmunityGainSpeed", 25);
-        TypedSub(Druid, "Land", 14, "Nature's Sanctuary", "Land's Aid also grants each recipient 14 temporary HP for 30 seconds.");
+        TypedSub(Druid, "Land", 14, "Nature's Sanctuary", "Spend 1 Wild Shape to shelter a visible area within 12 cells for 30s. Allies within 4 cells of its center take half piercing damage and share Nature's Ward biome resistance. Autocast centers on you.");
 
         TypedSub(Druid, "Moon", 3, "Moon Spells", "Add Sacred Flame and Misty Step to your Druid spell list.");
         TypedSub(Druid, "Moon", 3, "Lunar Hide", "In Wild Shape, take 8% less damage and tolerate 8% more pain.");

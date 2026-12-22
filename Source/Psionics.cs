@@ -21,6 +21,7 @@ public sealed partial class OriginComp
     void ExposePsionics(){
         Scribe_Values.Look(ref linkGranted,"rrPsylinkGranted");
         Scribe_Values.Look(ref bladesEnabled,"rrBlades",true);
+        Scribe_Values.Look(ref bulwarkDue,"rrBulwarkDue");
         Scribe_Values.Look(ref fieldUntil,"rrPsiField");
         Scribe_Values.Look(ref strikeUntil,"rrPsiStrike");
         Scribe_Values.Look(ref strikeDue,"rrPsiStrikeDue");
@@ -68,6 +69,7 @@ public sealed partial class OriginComp
     }
     IEnumerable<CombatAction> PsionicActions(){
         if(PsiWarrior){
+            if(Fighter>=15)yield return BulwarkAction();
             yield return PsiAction("psiField","Protective Field",30,8,fieldUntil,reactionUntil,
                 $"Block up to {FieldPower} damage from a hostile physical hit on you or an ally in sight within {FieldRange} cells. Reaction recovery 6s.",
                 "Block hits of at least 24 / 14 / 8 damage.",()=>fieldUntil=PowerTick+360);

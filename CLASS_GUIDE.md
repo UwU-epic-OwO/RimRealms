@@ -480,7 +480,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 3 | **Land Spells** · Add Scorching Ray, Web, Haste and Cloudkill to your Druid list as their ranks unlock.<br>**Land's Aid** · Spend 1 Wild Shape to heal visible friendly colonists within 5 cells for 4 plus half your Druid rank. |
 | 6 | **Natural Recovery** · Recover a spent slot up to half your Druid level rounded up, maximum rank 5. Also cast one Land spell at base rank for free. Each benefit recharges in 24 hours. |
 | 10 | **Nature's Ward** · Ignore poison and Cloudkill. Resist cold on ice, tundra and boreal maps, fire in deserts and arid regions, acid in swamps and tropical regions, or lightning elsewhere. Improve immunity gain. Immunity Gain Speed +25% |
-| 14 | **Nature's Sanctuary** · Land's Aid also grants each recipient 14 temporary HP for 30 seconds. |
+| 14 | **Nature's Sanctuary** · Spend 1 Wild Shape to shelter a visible area within 12 cells for 30s. Allies within 4 cells of its center take half piercing damage and share Nature's Ward biome resistance. Autocast centers on you. |
 
 ### Moon
 
@@ -574,7 +574,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 3 | **Psionic Power** · Protective Field guards you or a nearby ally. Psionic Strike adds force damage on a hit. Both draw on neural heat with Royalty or shared psionic dice without it. |
 | 7 | **Telekinetic Adept** · Move faster and add force to melee attacks. Move Speed +12%, Melee Damage Factor +10% |
 | 10 | **Guarded Mind** · You take half damage from psychic attacks. |
-| 15 | **Bulwark of Force** · Protective Field can shield allies within 20 cells instead of 10. |
+| 15 | **Bulwark of Force** · Raise a 5-cell shield within 20 cells for 12 seconds. Incoming shots from either side stop at the edge. Shots from inside, overhead fire and melee pass through. Protective Field also reaches 20 cells. |
 | 18 | **Telekinetic Master** · Gain Mage Hand and lift up to 25 kg per cast. |
 
 ### Banneret

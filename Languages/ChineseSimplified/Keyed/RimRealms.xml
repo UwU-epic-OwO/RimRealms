@@ -4651,11 +4651,12 @@
   <RRText_DefenseReview_06>当12格内可见的敌人直接命中你且伤害至少为12时，使用反应迫使其进行魅力豁免。失败则此次伤害归零。</RRText_DefenseReview_06>
   <RRText_DefenseReview_07>8格内的敌人对你的火焰和光耀法术进行豁免时具有劣势。</RRText_DefenseReview_07>
   <RRText_DefenseReview_08>脱战60秒后再次进入战斗时，若荒野形态次数已耗尽，恢复1次。</RRText_DefenseReview_08>
-  <RRText_DefenseReview_09>大地援助还会给予每名受助者14点临时生命值，持续30秒。</RRText_DefenseReview_09>
+  <RRText_DefenseReview_09>消耗1次荒野形态，在12格内的可见地点建立持续30秒的庇护区。中心4格内的友军受到的穿刺伤害减半，并共享自然守护提供的生物群系抗性。自动施放时以自身为中心。</RRText_DefenseReview_09>
   <RRText_DefenseReview_10>海洋之怒期间，受到的寒冷、闪电和雷鸣伤害减半。</RRText_DefenseReview_10>
   <RRText_DefenseReview_11>战术转移的攻击减伤从15%提升至35%。踉跄时间缩短20%。</RRText_DefenseReview_11>
   <RRText_DefenseReview_12>招架与精准攻击的卓越骰从d8提升至d10。近战恢复加快8%。</RRText_DefenseReview_12>
-  <RRText_DefenseReview_13>防护力场保护盟友的范围从10格扩大至20格。</RRText_DefenseReview_13>
+  <RRText_DefenseReview_13>在20格内升起半径约5格的护盾，持续12秒。护盾阻挡从外部射入的双方弹药。内部射击、越顶炮火与近战不受影响。防护力场的范围也扩大至20格。</RRText_DefenseReview_13>
+  <RRText_BulwarkPolicy>当护盾范围外有3 / 2 / 1名持远程武器的可见敌人威胁你时，以自身为中心升起护盾。</RRText_BulwarkPolicy>
   <RRText_DefenseReview_14>拨挡攻击现在也能格挡来自攻击者的能量伤害，包括法术伤害。</RRText_DefenseReview_14>
   <RRText_DefenseReview_15>耐心防御使除力场外所有可识别类型的伤害减半。其他攻击仍减伤35%。</RRText_DefenseReview_15>
   <RRText_DefenseReview_16>狩猎时更隐蔽。暗影步使敌人最多3秒无法搜寻到你。攻击、施法或离开暗处会提前解除隐匿。</RRText_DefenseReview_16>
@@ -4668,4 +4669,5 @@
   <RRText_DefenseReview_23>在3秒内格挡下一次物理或能量攻击，至多抵消{0}点伤害。格挡成功后反应进入6秒冷却。</RRText_DefenseReview_23>
   <RRText_DefenseReview_24>格挡伤害至少为20 / 12 / 8点的物理或能量攻击。</RRText_DefenseReview_24>
   <RRText_DefenseReview_25>除力场外，所有可识别类型的伤害减半。其他攻击减伤35%。消耗1点专注。</RRText_DefenseReview_25>
+  <RRText_BulwarkRecovery>冷却时间30秒。</RRText_BulwarkRecovery>
 </LanguageData>

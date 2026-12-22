@@ -1,11 +1,58 @@
 using System;
 using Verse;
+using System.Linq;
+using RimWorld;
+using UnityEngine;
 using C=RimDND.PathClass;
 
 namespace RimDND;
 
 public sealed partial class OriginComp
 {
+    void ProbeBulwark(Action<bool,string> check){
+        if(ModsConfig.RoyaltyActive || !Sensitive)return;
+        var state=(bulwarkDue,usedCharges);
+        bulwarkDue=0;
+        usedCharges=null;
+        var map=Caster.Map;
+        var cell=Caster.Position;
+        Thing shield=null;
+        try{
+            int dice=Charges("psionic",DiceLimit);
+            check(!DeployBulwark(IntVec3.Invalid) && Charges("psionic",DiceLimit)==dice,"Invalid bulwark costs nothing");
+            check(DeployBulwark(cell) && Charges("psionic",DiceLimit)==dice-1 && !DeployBulwark(cell),"Bulwark spends one die and starts recovery");
+            shield=map.listerThings.ThingsInGroup(ThingRequestGroup.ProjectileInterceptor).First(t=>t.def==BulwarkDef);
+            var comp=shield.TryGetComp<CompProjectileInterceptor>();
+            check(comp.Active && !comp.Props.interceptAirProjectiles && !BulwarkCell(cell),"Bulwark registered with native interceptor and excludes overlap");
+            if(!CombatConversions.CEFlight){
+                var round=(Projectile)GenSpawn.Spawn(ThingDef.Named("Bullet_AssaultRifle"),cell,map);
+                try{
+                    round.Launch(Caster,Caster,Caster,ProjectileHitFlags.All);
+                    var center=cell.ToVector3Shifted();
+                    var inside=center+Vector3.right*4.7f;
+                    var outside=center+Vector3.right*5.1f;
+                    check(!comp.CheckIntercept(round,inside,outside) && comp.CheckIntercept(round,outside,inside),
+                        "Bulwark lets shots out and intercepts incoming fire");
+                }finally{if(!round.Destroyed)round.Destroy();}
+            }else{
+                var round=ThingMaker.MakeThing(ThingDef.Named("Bullet_556x45mmNATO_FMJ"));
+                var type=round.GetType();
+                var center=cell.ToVector3ShiftedWithAltitude(.5f);
+                var inside=center+Vector3.right*4.7f;
+                var outside=center+Vector3.right*5.1f;
+                HarmonyLib.AccessTools.Field(type,"launcher").SetValue(round,Caster);
+                bool Cross(Vector3 start,Vector3 end){
+                    HarmonyLib.AccessTools.Field(type,"LastPos").SetValue(round,start);
+                    HarmonyLib.AccessTools.Field(type,"exactPosition").SetValue(round,end);
+                    return (bool)HarmonyLib.AccessTools.Method(type,"CheckIntercept").Invoke(round,new object[]{shield,comp,false});
+                }
+                check(!Cross(inside,outside) && Cross(outside,inside),"CE bullet crosses outward and is intercepted inward");
+            }
+        }finally{
+            if(shield?.Spawned==true)shield.Destroy();
+            (bulwarkDue,usedCharges)=state;
+        }
+    }
     internal void ProbeGuard(Action<bool,string> check){
         var state=(build,defenseReady,shiftReady,markedPrey,markUntil,hunterWindows);
         void Train(C path,int rank,string sub){
@@ -24,6 +71,7 @@ public sealed partial class OriginComp
             check(FieldRange==10,"Protective Field base range");
             Train(C.Fighter,15,"Psi Warrior");
             check(FieldRange==20,"Bulwark of Force doubles field range");
+            ProbeBulwark(check);
             defenseReady=0;
             shiftReady=PowerTick+360;
             Train(C.Fighter,16,"Psi Warrior");

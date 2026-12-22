@@ -248,6 +248,7 @@ public sealed partial class OriginComp
     }
     public override void PostSpawnSetup(bool respawningAfterLoad){
         base.PostSpawnSetup(respawningAfterLoad);
+        RegisterShelter();
         if(!HasForm)return;
         if(underForm!=null && (underForm.source!="wild" || !Forms.Legal(underForm.source,underForm.id)))underForm=null;
         if(!Forms.Legal(form.source,form.id) || Caster.Dead || Caster.Downed)ClearForms();

@@ -150,16 +150,19 @@ public sealed partial class OriginComp
             D.Fire=>new Color(1,.29f,.05f,.86f),D.Cold=>new Color(.43f,.85f,1,.85f),
             D.Poison or D.Slashing or D.Piercing=>new Color(.4f,.9f,.22f,.82f),
             D.Radiant=>new Color(1,.85f,.38f,.91f),_=>new Color(.75f,.59f,1,.81f)};
+        DrawFieldRing(zoneCenter,ZoneRadius(id),ZoneRim(id),color);
+    }
+    void DrawFieldRing(IntVec3 zoneCenter,float radius,bool rim,Color color){
         var map=Caster.Map;
         var pos=zoneCenter.ToVector3Shifted();
-        int segments=ZoneRim(id)?32:16;
+        int segments=rim?32:16;
         for(int i=0;i<segments;i++){
-            float angle=360f*i/segments+(ZoneRim(id)?0:PowerTick*.12f);
-            var site=i==0&&!ZoneRim(id)?pos:pos+Vector3Utility.FromAngleFlat(angle)*(ZoneRadius(id)-.3f);
+            float angle=360f*i/segments+(rim?0:PowerTick*.12f);
+            var site=i==0&&!rim?pos:pos+Vector3Utility.FromAngleFlat(angle)*(radius-.3f);
             if(!FieldReaches(zoneCenter,site.ToIntVec3(),map) || site.ToIntVec3().Fogged(map))continue;
             var f=FleckMaker.GetDataStatic(site,map,FleckDefOf.LightningGlow,1f);
             f.instanceColor=color;
-            f.exactScale=ZoneRim(id)?new Vector3(.94f,1,.4f):new Vector3(.55f,1,.29f);
+            f.exactScale=rim?new Vector3(.94f,1,.4f):new Vector3(.55f,1,.29f);
             f.rotation=angle;
             map.flecks.CreateFleck(f);
         }
