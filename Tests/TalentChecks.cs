@@ -20,7 +20,48 @@ public sealed partial class OriginComp
         Invalidate();
         return ()=>{(build,spells,usedCharges,toLearn,unprepared,nextMeta,alwaysMeta)=state;Invalidate();};
     }
+    internal void ProbeCasterScaling(Action<bool,string> check){
+        var saved=(build,origin,temporary,tempFlash,spells,arcaneWard,innateEnd,overEnd);
+        void Train(C path,string school,int level){
+            build=new Progression{XP=355000};
+            spells=new SpellState();
+            for(int i=1;i<=level;i++)
+                if(!build.Take(path,build.NeedsTraining(path)?build.AvailableTrainings(path).First():"","",i==3?school:""))
+                    throw new Exception("Caster scaling setup "+path+" "+i);
+        }
+        try{
+            innateEnd=overEnd=0;
+            origin=new Block {Kind="Test",Base=new[]{10,10,10,14,10,16}};
+            origin.Combine();
+            Train(C.Wizard,"Abjuration",3);
+            arcaneWard=0;
+            TalentRelease("armor",1);
+            TalentRelease("armor",1);
+            check(arcaneWard==16,"Arcane Ward uses INT +2 at Wizard 3");
+            origin.Scores[(int)Ability.INT]=20;
+            TalentRelease("armor",1);
+            check(arcaneWard==22,"Arcane Ward scales to INT +5");
+            Train(C.Wizard,"Evocation",10);
+            origin.Scores[(int)Ability.INT]=16;
+            check(EvocationBonus==3 && SpellDamage(true)==RayDamage+3,"Empowered Evocation uses INT +3 on each ray");
+            origin.Scores[(int)Ability.INT]=8;
+            check(EvocationBonus==2,"Low Intelligence preserves Potent Cantrip");
+            Train(C.Warlock,"Celestial",10);
+            temporary=null;
+            WarlockRelease("sacred",0);
+            check(TempHP==0,"Celestial Resilience excludes cantrips");
+            WarlockRelease("cure",1);
+            check(TempHP==13,"Celestial Resilience adds CHA +3 to Warlock 10");
+            origin.Scores[(int)Ability.CHA]=8;
+            WarlockRelease("cure",1);
+            check(TempHP==13,"A weaker grant preserves higher temporary HP");
+        }finally{
+            (build,origin,temporary,tempFlash,spells,arcaneWard,innateEnd,overEnd)=saved;
+            Invalidate();
+        }
+    }
     internal void ProbeTalents(Action<bool,string> check){
+        ProbeCasterScaling(check);
         var state=(build,spells,usedCharges,invoke,arcaneWard,innateEnd,tranceEnd,nextMeta,alwaysMeta);
         void Setup(C c,string sub,int max){
             build=new Progression{XP=355000};

@@ -18,6 +18,8 @@ public sealed partial class OriginComp
     IntVec3 doubleCell;
     bool BladeHeld=>sacredWeapon!=null && sacredWeapon==Caster.equipment?.Primary;
     int FlareMax=>Math.Max(1,SaveMod(Ability.WIS));
+    int FlareProtection=>Math.Max(1,9+SaveMod(Ability.WIS));
+    int GloryProtection=>Math.Min(75,35+5*Math.Max(1,SaveMod(Ability.CHA)));
 
     void ExposeDivineFinish(){
         Scribe_References.Look(ref sacredWeapon,"rrConsecratedWeapon");
@@ -136,7 +138,7 @@ public sealed partial class OriginComp
         if(!Caster.Spawned || Caster.Faction!=Faction.OfPlayer || hit.Amount<=0 || !hit.Def.ExternalViolenceFor(Caster))return;
         if(flareWardEnd>PowerTick && flareWard>0)BlockImpact(ref hit,ref absorbed,ref flareWard,"Warding Flare");
         if(absorbed || hit.Instigator is not Pawn foe || !foe.Spawned || foe.Map!=Caster.Map || !foe.HostileTo(Caster) ||
-            hit.Def.isExplosive || TypedResistance.TaggedImpact(Caster,hit))return;
+            hit.Def.isExplosive || TypedResistance.IsSpellImpact(Caster,hit))return;
         foreach(var pawn in Caster.Map.mapPawns.FreeColonistsSpawned){
             var source=pawn.GetComp<OriginComp>();
             if(source==null || source.reactionUntil>PowerTick || source.KnightRank<15 && source.Ordained<3 || !source.Ready || pawn.stances.stunner.Stunned ||
@@ -145,14 +147,14 @@ public sealed partial class OriginComp
                 source.CanProtect(Caster,6) && source.GloryTarget()==Caster;
             if(!glory && (foe.Position.Fogged(foe.Map) || !GenSight.LineOfSight(pawn.Position,foe.Position,pawn.Map,true) || !source.FlareFor(Caster,hit.Amount)))continue;
             source.reactionUntil=PowerTick+360;
-            hit.SetAmount(hit.Amount*.5f);
+            hit.SetAmount(hit.Amount*(glory?(100-source.GloryProtection)/100f:.5f));
             source.Cue(BattleCue.Guard);
             MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get(glory?"Glorious Defense":"Warding Flare"));
             if(glory){
                 if(pawn.Position.AdjacentTo8WayOrInside(foe.Position) && !pawn.WorkTagIsDisabled(WorkTags.Violent))
                     source.PrayerHit(foe,"pledgedStrike",RadiantDamage,12);
             }else if(source.Ordained>=6){
-                flareWardEnd=PowerTick+360;flareWard=12;
+                flareWardEnd=PowerTick+360;flareWard=source.FlareProtection;
                 BlockImpact(ref hit,ref absorbed,ref flareWard,"Warding Flare");
             }
             return;
@@ -177,7 +179,7 @@ public sealed partial class OriginComp
         if(PathIs(C.Cleric,3,"Light"))yield return new CombatAction{
             Id="wardingFlare",Name="Warding Flare",Kind=TrayKind.Reactions,Icon=46,CanReserve=true,
             Description="Choose yourself or an ally within 9 cells. Halve the next direct enemy hit within 6s. Only a trigger spends a use."+
-                (Ordained>=6?" A 12-point barrier absorbs the remaining blow and lasts 6s.":"")+"\n"+ChargeForecast("wardingFlare"),
+                (Ordained>=6?$"\nA {FlareProtection}-point ward absorbs the remaining blow and lasts 6s.":"")+"\n"+ChargeForecast("wardingFlare"),
             Policy="Intercept hits of 20 / 12 / 6 damage or threats to injured allies. Reserve the last use for critical danger.",
             Count=$"{Charges("wardingFlare",FlareMax)}/{FlareMax}",
             Disabled=!Ready || Charges("wardingFlare",FlareMax)==0?"Unavailable":reactionUntil>PowerTick?Remaining(reactionUntil):null,
@@ -187,7 +189,7 @@ public sealed partial class OriginComp
             yield return new CombatAction{
                 Id="gloryGuard",Name="Glorious Defense",Kind=TrayKind.Reactions,Icon=FeatureArt.Champion,
                 CanAuto=false,Toggle=true,Count=gloriousDefense?"On":"Off",
-                Description="Halve a direct hit against your protected ally within 6 cells. If the attacker is next to you, strike back for 12 radiant damage. Uses your reaction every 6s.",
+                Description=$"Reduce a direct hit against your protected ally within 6 cells by {GloryProtection}%. If the attacker is adjacent to you, strike back for 12 radiant damage. Uses your reaction every 6s.",
                 Use=()=>gloriousDefense=!gloriousDefense
             };
             yield return new CombatAction{

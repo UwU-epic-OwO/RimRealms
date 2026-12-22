@@ -17,6 +17,7 @@ internal static class ExtendedArmor
 {
     static readonly Type Shield;
     static readonly Func<Apparel,StatDef,BodyPartRecord,float> Partial;
+    static readonly Func<Pawn,StatDef,BodyPartRecord,float> Natural;
     static Apparel shell;
     internal static readonly bool Enabled;
     const string Owner="rimrealms.ce.armor";
@@ -28,6 +29,9 @@ internal static class ExtendedArmor
             if(type==null || Shield==null)throw new InvalidOperationException("missing armor API");
             var partial=AccessTools.DeclaredMethod(type,"PartialStat",new[]{typeof(Apparel),typeof(StatDef),typeof(BodyPartRecord)});
             Partial=AccessTools.MethodDelegate<Func<Apparel,StatDef,BodyPartRecord,float>>(partial);
+            var skin=AccessTools.DeclaredMethod(type,"PartialStat",new[]{typeof(Pawn),typeof(StatDef),typeof(BodyPartRecord)});
+            if(skin?.ReturnType==typeof(float) && skin.IsStatic)
+                Natural=skin.CreateDelegate<Func<Pawn,StatDef,BodyPartRecord,float>>();
             var direct=AccessTools.DeclaredMethod(type,"GetAfterArmorDamage");
             var ambient=AccessTools.DeclaredMethod(type,"GetAmbientPostArmorDamage");
             var wear=AccessTools.DeclaredMethod(type,"TryDamageArmor");
@@ -53,6 +57,9 @@ internal static class ExtendedArmor
 
     internal static Apparel Shell=>shell??=(Apparel)ThingMaker.MakeThing(ThingDef.Named("Apparel_PlateArmor"),ThingDefOf.Steel);
     static bool ProtectShell(Thing __4)=>shell==null || !ReferenceEquals(__4,shell);
+    internal static float Skin(Pawn pawn,StatDef stat,BodyPartRecord part)=>
+        Barkskin.Floor(pawn,part,stat,Natural(pawn,stat,part),true);
+    internal static float Coverage(Apparel item,StatDef stat,BodyPartRecord part)=>Partial(item,stat,part);
     internal static List<Apparel> Kit(List<Apparel> worn,Pawn pawn,BodyPartRecord part,StatDef stat,bool ambient){
         if(!Enabled || part==null || stat==null || pawn?.GetComp<OriginComp>()?.Armored!=true ||
             !Shell.def.apparel.CoversBodyPart(part))return worn;
@@ -97,7 +104,7 @@ internal static class ExtendedArmor
         var penetration=AccessTools.PropertyGetter(typeof(DamageInfo),nameof(DamageInfo.ArmorPenetrationInt));
         int lists=0;
         bool scaled=false;
-        foreach(var op in instructions){
+        foreach(var op in Barkskin.ArmorPass(instructions,direct?2:4,direct?Natural?.Method:null)){
             yield return op;
             if(op.Calls(worn)){
                 lists++;

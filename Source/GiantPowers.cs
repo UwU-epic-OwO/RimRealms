@@ -133,6 +133,7 @@ public sealed partial class OriginComp
     static bool LineBreath(string lineage)=>lineage is "Blue" or "Black" or "Silver" or "Brass";
     int BreathReach=>LineBreath(Lineage("Dragonborn"))?12:9;
     int BreathPower=>12+6*(HeritageLevel>=17?3:HeritageLevel>=11?2:HeritageLevel>=5?1:0);
+    int BreathDC=>8+HeritageBonus+SaveMod(Ability.CON);
     bool NativeBreath=>ReplacesFire;
     bool BreathAim(Pawn p)=>GiantEnemy(p,BreathReach) && p.Position!=Caster.Position &&
         (GiantResistance!=D.Poison || p.RaceProps.IsFlesh && p.GetStatValue(StatDefOf.ToxicResistance)<1 &&
@@ -145,13 +146,20 @@ public sealed partial class OriginComp
         var foes=PrayerEnemies(Caster,BreathReach).Where(BreathAim).ToArray();
         Cue(element==D.Acid?BattleCue.Venom:DragonBody.Cue(element));
         bool line=BreathReach==12;
-        if(element!=D.Acid)DragonBody.Exhale(Caster,p,foes,BreathPower,element,line);
+        int dc=BreathDC;
+        string name=BreathName(element);
+        int Resolve(Pawn foe,int power){
+            bool saved=foe.GetComp<OriginComp>()?.RollSave(Caster.thingIDNumber,Caster.LabelShort,Ability.DEX,dc,name)==true;
+            return SaveDamage(foe,Ability.DEX,power,saved);
+        }
+        if(element!=D.Acid)DragonBody.Exhale(Caster,p,foes,BreathPower,element,line,Resolve);
         else{
             var axis=p.Position-Caster.Position;
             foreach(var foe in foes)if(foe.Spawned && !foe.Dead && foe.Map==Caster.Map &&
                 DragonBody.InBreath(axis,foe.Position-Caster.Position,line)){
                 CombatFeedback.Play(BattleCue.Venom,foe.DrawPos,foe.Map,false);
-                foe.TakeDamage(new DamageInfo(DefDatabase<DamageDef>.GetNamed("AcidBurn"),BreathPower,.35f,-1,Caster));
+                int amount=Resolve(foe,BreathPower);
+                if(amount>0)foe.TakeDamage(new DamageInfo(DefDatabase<DamageDef>.GetNamed("AcidBurn"),amount,.35f,-1,Caster));
             }
         }
         return true;
@@ -213,6 +221,7 @@ public sealed partial class OriginComp
             canTargetPawns=true,canTargetBuildings=false,validator=t=>valid(t.Thing as Pawn)
         },t=>{if(valid(t.Pawn))use(t.Pawn);},t=>{if(Caster.Spawned)GenDraw.DrawRadiusRing(Caster.Position,range);});
     }
+    static string BreathName(D element)=>"RR_BreathName".Translate(DisplayText.Get(element.ToString()));
     IEnumerable<CombatAction> GiantActions(){
         if(HasHeritage("Aasimar")){
             yield return RacialAction(AngelicTouch,"Healing Hands",$"Touch yourself or an adjacent ally to heal up to {6*HeritageBonus} wound severity.",
@@ -243,9 +252,10 @@ public sealed partial class OriginComp
         }
         if(NativeBreath){
             var element=GiantResistance;
-            string effect=element==D.Poison?$"up to {BreathPower}% toxic buildup":$"{BreathPower} {element.ToString().ToLowerInvariant()} damage";
-            yield return RacialAction(BreathWeapon,element+" Breath",
-                $"Deal {effect} in a {BreathReach}-cell {(BreathReach==12?"line":"cone")} against visible enemies. Recharges in 6 seconds.",
+            string shape=(BreathReach==12?"RR_BreathLine":"RR_BreathCone").Translate();
+            string effect=element==D.Poison?"RR_BreathPoison".Translate(BreathPower,BreathDC):
+                "RR_BreathDamage".Translate(BreathPower,DisplayText.Get(element.ToString()),BreathDC);
+            yield return RacialAction(BreathWeapon,BreathName(element),shape+" "+effect,
                 FeatureArt.Fireball,HeritageBonus,GiantProblem(BreathWeapon,HeritageBonus,breathReadyAt,true),
                 ()=>HeritageTarget(BreathAim,p=>UnleashBreath(p),BreathReach),"Aim at the group with the most enemies. Requires 3 / 2 / 1 targets.");
         }

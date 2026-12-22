@@ -79,7 +79,7 @@
   <RRText_8_colony_hours_3fc6be6ca>8游戏小时</RRText_8_colony_hours_3fc6be6ca>
   <RRText_8_seconds_04ccd7191>8 秒</RRText_8_seconds_04ccd7191>
   <RRText_9_cells_DC_14_74f9ee3dc>9格 · DC 14 体质豁免 · 束缚4秒</RRText_9_cells_DC_14_74f9ee3dc>
-  <RRText_A_12_point_barrier_63e6639d8>12点屏障吸收剩余伤害，持续6秒。</RRText_A_12_point_barrier_63e6639d8>
+  <RRText_A_12_point_barrier_63e6639d8>一道可吸收 {0} 点伤害的护盾会抵挡剩余伤害，持续 6 秒。</RRText_A_12_point_barrier_63e6639d8>
   <RRText_A_barrier_of_force_1fc16c53f>一道力场屏障横亘于你的视线方向升起。其五块坚固面板每块耐久度2,400。需留出绕行空间。</RRText_A_barrier_of_force_1fc16c53f>
   <RRText_A_barrier_springs_up_49a2ea59d>一道屏障在你面前升起。若你在受到一次打击时升起它，它也能保护你免受那次打击。</RRText_A_barrier_springs_up_49a2ea59d>
   <RRText_A_bead_of_flame_c268fbe0c>火焰珠在6秒后引爆，造成100点火焰伤害并点燃区域。引爆前中断专注会熄灭这颗火花。</RRText_A_bead_of_flame_c268fbe0c>
@@ -97,11 +97,11 @@
   <RRText_A_cone_of_fire_e5c95dd88>一道火焰锥从你手中向附近敌人喷出。5格锥形范围内的生物受到18点火焰伤害。火焰可点燃地面。</RRText_A_cone_of_fire_e5c95dd88>
   <RRText_A_conscious_caster_must_c1cc9de47>一名意识清醒的施法者必须已准备传送术。</RRText_A_conscious_caster_must_c1cc9de47>
   <RRText_A_creature_briefly_slips_e768c933a>一个生物短暂闪出触及范围。每6秒一次，首个至少造成10点伤害的敌方直接命中会落空。</RRText_A_creature_briefly_slips_e768c933a>
-  <RRText_A_creature_glimpses_the_aa745adba>一个生物窥见未来。其豁免检定获得+5，攻击命中率提高35%，受到的伤害减半。盟友会就他们地图上在法术结束前即将发生的下一个预定威胁向你预警。</RRText_A_creature_glimpses_the_aa745adba>
+  <RRText_A_creature_glimpses_the_aa745adba>窥见未来。豁免检定 +5，命中提高 35%，对直接物理攻击的闪避率提高 35 个百分点。法术会预警持续期间本地图已排定的下一次威胁。</RRText_A_creature_glimpses_the_aa745adba>
   <RRText_A_creature_speaks_with_57364330f>一个生物言谈间带有超自然的自信。其谈判能力、社交影响力和逮捕成功率均加倍。</RRText_A_creature_speaks_with_57364330f>
   <RRText_A_creature_vanishes_from_eec8eab76>一个生物从敌方目标搜寻中消失，打断敌方的瞄准。其可攻击和施法而不终止该法术。真实视觉可看穿这层遮蔽。</RRText_A_creature_vanishes_from_eec8eab76>
-  <RRText_A_creature_s_outline_b1855927b>一个生物的轮廓摇曳不定。来自敌方角色的每次直接攻击都有25%的几率未命中它。</RRText_A_creature_s_outline_b1855927b>
-  <RRText_A_creature_s_skin_fda61595b>一个生物的皮肤呈现坚韧的树皮纹理。其受到的伤害降低20%，踉跄持续时间缩短一半。</RRText_A_creature_s_skin_fda61595b>
+  <RRText_A_creature_s_outline_b1855927b>目标的轮廓变得模糊。对直接物理攻击的闪避率提高 25 个百分点。暴击可穿透幻象。</RRText_A_creature_s_outline_b1855927b>
+  <RRText_A_creature_s_skin_fda61595b>树皮覆盖目标皮肤，提供相当于装甲皮肤腺体的防护。若天然护甲或穿戴的护甲更强，则优先使用较强的防护。踉跄时间减半。</RRText_A_creature_s_skin_fda61595b>
   <RRText_A_creature_s_stride_6e5994efd>一个生物的步幅加大，奔跑速度提升至两倍。</RRText_A_creature_s_stride_6e5994efd>
   <RRText_A_deluge_batters_your_e58212955>洪流冲击你的敌人及6格内的邻近生物，造成42点钝击伤害。每道波涛将它们推开至多2格。每3秒会有另一道波涛袭来。</RRText_A_deluge_batters_your_e58212955>
   <RRText_A_direct_hit_opens_5dfa76ba8>一次直接命中会开启10秒的窗口，可免费施放一次迷踪步。</RRText_A_direct_hit_opens_5dfa76ba8>
@@ -130,7 +130,7 @@
   <RRText_A_hellhound_steps_through_636786c2b>一只地狱犬穿过余烬帷幕而来。它的尾巴从家园区域引火，并在战斗中点燃双爪。它用嘴衔运补给。</RRText_A_hellhound_steps_through_636786c2b>
   <RRText_A_labyrinth_traps_one_d45e9429d>迷宫困住一名敌人。它留在自己的格内，无法行动，也不会承受直接伤害。3秒后，它可以开始寻找出路。</RRText_A_labyrinth_traps_one_d45e9429d>
   <RRText_A_mantle_of_basalt_6075b83b8>玄武岩外壳围绕活性核心升起。该元素生物会开采指定的岩石并搬运补给。你一次只能召唤一个元素生物。</RRText_A_mantle_of_basalt_6075b83b8>
-  <RRText_A_mantle_of_light_e0f4ffb0b>光之披风笼罩一个生物。它受到的伤害降低30%。</RRText_A_mantle_of_light_e0f4ffb0b>
+  <RRText_A_mantle_of_light_e0f4ffb0b>光盾格挡一次伤害至少为 8 点的直接物理攻击。格挡量为 10 点，再加上施法属性调整值正数部分的两倍。维持专注时，光盾会在 6 秒后重聚。</RRText_A_mantle_of_light_e0f4ffb0b>
   <RRText_A_melee_hit_deals_a428654b2>近战命中额外造成 14 点火焰伤害，且不会点燃地面。6 秒后充能。</RRText_A_melee_hit_deals_a428654b2>
   <RRText_A_melee_hit_increases_2e009ad9c>近战命中使你的移动速度再提高50%，持续3秒，每6秒一次。通常的25%移动加成始终生效。</RRText_A_melee_hit_increases_2e009ad9c>
   <RRText_A_melee_hit_pins_2c15e582b>近战命中将敌人压制 2 秒。6 秒后充能。</RRText_A_melee_hit_pins_2c15e582b>
@@ -205,7 +205,7 @@
   <RRText_Ability_scores_0bb0bfcc3>属性值</RRText_Ability_scores_0bb0bfcc3>
   <RRText_Abjuration_5437e640e>防护系</RRText_Abjuration_5437e640e>
   <RRText_Abjuration_Savant_d390ca47d>防护学者</RRText_Abjuration_Savant_d390ca47d>
-  <RRText_Abjuration_spells_build_a_f7a8f2932>防护系法术构筑抵御直接命中的结界。每道法术每环增加12点防护，最高10 + 你的法师等级×4。</RRText_Abjuration_spells_build_a_f7a8f2932>
+  <RRText_Abjuration_spells_build_a_f7a8f2932>施放防护系法术时，每环为奥术护盾补充 12 点防护，抵御直接命中。护盾上限为法师等级的 4 倍加上智力调整值的 2 倍（调整值最低按 +1 计算）。</RRText_Abjuration_spells_build_a_f7a8f2932>
   <RRText_Abjuration_spells_take_25_5986d45e4>防护系法术的施法时间缩短25%。</RRText_Abjuration_spells_take_25_5986d45e4>
   <RRText_Abjure_Foes_b7eba68c1>斥退敌人</RRText_Abjure_Foes_b7eba68c1>
   <RRText_Absorb_new_knowledge_at_608fd0320>以非凡速度吸收新知识。</RRText_Absorb_new_knowledge_at_608fd0320>
@@ -1196,7 +1196,7 @@
   <RRText_Draconic_Flight_bfa8a10a3>龙族飞行</RRText_Draconic_Flight_bfa8a10a3>
   <RRText_Draconic_Resilience_afe344c52>龙族韧性</RRText_Draconic_Resilience_afe344c52>
   <RRText_Draconic_Spells_82d362fc2>龙族法术</RRText_Draconic_Spells_82d362fc2>
-  <RRText_Draconic_scales_reduce_damage_288269949>龙鳞使受到的攻击伤害降低25%。</RRText_Draconic_scales_reduce_damage_288269949>
+  <RRText_Draconic_scales_reduce_damage_288269949>龙鳞提供相当于护甲皮肤腺体70%的防护。魅力调整值每高于0一点，额外提高10个百分点，最高140%。与其他护甲取较高值。</RRText_Draconic_scales_reduce_damage_288269949>
   <RRText_Draconic_ward_496f4cefe>龙族守护</RRText_Draconic_ward_496f4cefe>
   <RRText_Draconic_ward_0_177c618f3>龙族护盾 {0}</RRText_Draconic_ward_0_177c618f3>
   <RRText_Draft_23d33e22a>征召</RRText_Draft_23d33e22a>
@@ -1534,11 +1534,11 @@
   <RRText_For_30_seconds_mine_f582f351f>持续30秒，采矿速度翻倍，并能感知12格内的隐藏敌人，即使隔着墙。会干扰隐形与帷幕。</RRText_For_30_seconds_mine_f582f351f>
   <RRText_For_30_seconds_raise_0604e676e>持续30秒，使法术豁免难度提高2，火焰投射物伤害提高4。每日两次。</RRText_For_30_seconds_raise_0604e676e>
   <RRText_For_30_seconds_treat_6aef77eca>在30秒内，将低于10的豁免检定掷骰视为10。</RRText_For_30_seconds_treat_6aef77eca>
-  <RRText_For_30s_gain_30_196aea9b5>在30秒内获得30%近战命中率，并使武器命中额外造成6点光耀伤害。收起武器则结束。</RRText_For_30s_gain_30_196aea9b5>
+  <RRText_For_30s_gain_30_196aea9b5>近战和射击命中提高 {0}%，武器命中时额外造成 {1} 点光耀伤害，持续 30 秒。收起武器会结束效果。</RRText_For_30s_gain_30_196aea9b5>
   <RRText_For_30s_move_40_8a88bdfb5>在30秒内移动速度提高40%，负重翻倍。</RRText_For_30s_move_40_8a88bdfb5>
-  <RRText_For_30s_while_drafted_e9738ecb6>征召时，在30秒内每3秒治疗5格内伤势最重的可见盟友，恢复4点伤势点数；10级起为8点。</RRText_For_30s_while_drafted_e9738ecb6>
-  <RRText_For_30s_while_drafted_51b5957aa>征召时，在30秒内每3秒打击一名附近敌人，造成12点寒冷伤害。体质豁免成功则伤害减半并阻止推离。触及3格，6级时升至5格。14级时可打击第二名敌人。</RRText_For_30s_while_drafted_51b5957aa>
-  <RRText_For_30s_while_drafted_e5a3e7cb8>征召时，在30秒内每3秒打击16格内最近的可见敌人，造成8点光耀伤害；10级起为16点。14级起激活期间将敌方锐器与钝器伤害减半。</RRText_For_30s_while_drafted_e5a3e7cb8>
+  <RRText_For_30s_while_drafted_e9738ecb6>持续 30 秒。征召时，每 3 秒为 5 格内伤势最重的可见盟友治疗 {0} 点伤势。</RRText_For_30s_while_drafted_e9738ecb6>
+  <RRText_For_30s_while_drafted_51b5957aa>持续 30 秒。征召时，每 3 秒对附近一名敌人造成 {0} 点寒冷伤害。体质豁免成功则伤害减半，且不会被推开。范围为 3 格，6 级起为 5 格，14 级起可同时攻击两名敌人。</RRText_For_30s_while_drafted_51b5957aa>
+  <RRText_For_30s_while_drafted_e5a3e7cb8>持续 30 秒。征召时，每 3 秒对 16 格内最近的可见敌人造成 {0} 点光耀伤害。14 级起，生效期间受到的敌方锐器和钝器伤害减半。</RRText_For_30s_while_drafted_e5a3e7cb8>
   <RRText_For_30s_reduce_the_ec1428f97>在30秒内，使专注豁免检定的难度降低5，10级起降低10。</RRText_For_30s_reduce_the_ec1428f97>
   <RRText_For_3s_deflect_up_d0768e17c>3 秒内，偏转下一次物理命中最多 {0} 点伤害。成功格挡将进入 6 秒反应恢复。</RRText_For_3s_deflect_up_d0768e17c>
   <RRText_For_6_seconds_double_12e0c4af3>持续 6 秒，移动速度翻倍并获得 {0} 点临时生命值。更强的临时生命值池优先。</RRText_For_6_seconds_double_12e0c4af3>
@@ -1705,7 +1705,7 @@
   <RRText_Hallucinatory_Terrain_e3d2924bc>幻景</RRText_Hallucinatory_Terrain_e3d2924bc>
   <RRText_Halt_lose_all_actions_2c3d508b1>停下 · 失去所有动作</RRText_Halt_lose_all_actions_2c3d508b1>
   <RRText_Halted_b640d1316>已停止</RRText_Halted_b640d1316>
-  <RRText_Halve_a_direct_hit_3c0ab0f4e>将6格内你保护的盟友受到的直接命中减半。若攻击者与你相邻，反击造成12点光耀伤害。每6秒消耗你的反应。</RRText_Halve_a_direct_hit_3c0ab0f4e>
+  <RRText_Halve_a_direct_hit_3c0ab0f4e>使 6 格内受你保护的盟友受到的一次直接攻击伤害降低 {0}%。若攻击者与你相邻，则反击造成 12 点光耀伤害。每 6 秒消耗一次反应。</RRText_Halve_a_direct_hit_3c0ab0f4e>
   <RRText_Halve_a_visible_hostile_a12514f58>将可见敌人对你或9格内一名盟友的一次命中伤害减半。每日使用次数等于你的感知调整值，至少1次。</RRText_Halve_a_visible_hostile_a12514f58>
   <RRText_Halve_damage_of_your_9fdd1cf35>所受祖先类型伤害减半，并提高近战伤害和采矿速度。</RRText_Halve_damage_of_your_9fdd1cf35>
   <RRText_Halve_movement_for_3_d6f01f686>移动速度减半，持续3秒。</RRText_Halve_movement_for_3_d6f01f686>
@@ -2666,7 +2666,7 @@
   <RRText_Projectile_6685f5267>投射物</RRText_Projectile_6685f5267>
   <RRText_Prone_8ea3d1209>倒地</RRText_Prone_8ea3d1209>
   <RRText_Prone_1_5s_CON_e960eee8c>倒地1.5秒 · 体质豁免</RRText_Prone_1_5s_CON_e960eee8c>
-  <RRText_Protect_an_ally_within_7b3566180>保护6格内的一名盟友。每6秒将一次敌方攻击的伤害减半，并在近战触及范围内反击。</RRText_Protect_an_ally_within_7b3566180>
+  <RRText_Protect_an_ally_within_7b3566180>每 6 秒可保护 6 格内的一名盟友，使其受到的一次直接攻击伤害降低 35%，每点魅力调整值再降低 5 个百分点（总计至少 40%，至多 75%）。若攻击者与你相邻，则反击造成 12 点光耀伤害。</RRText_Protect_an_ally_within_7b3566180>
   <RRText_Protect_the_chosen_creature_64da8a46d>保护所选生物及其4格内可见盟友免受法术伤害。其他效果（包括束缚和敌对变形）仍可影响他们。</RRText_Protect_the_chosen_creature_64da8a46d>
   <RRText_Protecting_0ea79ff48>正在保护   ·</RRText_Protecting_0ea79ff48>
   <RRText_Protection_0f8cc4f34>保护</RRText_Protection_0f8cc4f34>
@@ -2761,7 +2761,7 @@
   <RRText_Rank_0_1_n_337031be4>{0} 环   ·   {1}\n</RRText_Rank_0_1_n_337031be4>
   <RRText_Rank_0_slots_0be9abf2f>{0}环法术位</RRText_Rank_0_slots_0be9abf2f>
   <RRText_Rank_0_91db25589>{0} 环 ·</RRText_Rank_0_91db25589>
-  <RRText_Ranked_Warlock_spells_grant_42ae1b5e7>环阶邪术师法术会给予持续 30 秒、数值等于你邪术师等级的临时生命值。治疗更快，并能承受更多疼痛。</RRText_Ranked_Warlock_spells_grant_42ae1b5e7>
+  <RRText_Ranked_Warlock_spells_grant_42ae1b5e7>施放有环阶的邪术师法术时，获得等同于邪术师等级加魅力调整值的临时生命值（至少 1 点），持续 30 秒。治疗更快，且能承受更多疼痛。</RRText_Ranked_Warlock_spells_grant_42ae1b5e7>
   <RRText_Rapid_strikes_mobility_and_f7d14b72f>快速打击、机动性与投射物防御。</RRText_Rapid_strikes_mobility_and_f7d14b72f>
   <RRText_Rat_Boomrat_31edf3d83>老鼠 爆炸鼠</RRText_Rat_Boomrat_31edf3d83>
   <RRText_Ray_of_Enfeeblement_f8d229eae>衰弱射线</RRText_Ray_of_Enfeeblement_f8d229eae>
@@ -2889,7 +2889,7 @@
   <RRText_Repeat_saves_933bcf746>重复豁免</RRText_Repeat_saves_933bcf746>
   <RRText_Replace_a_spell_dc967820b>替换已准备的法术…</RRText_Replace_a_spell_dc967820b>
   <RRText_Replace_all_six_scores_663336a10>替换全部六项属性值。敌对生物可用感知进行抵抗。</RRText_Replace_all_six_scores_663336a10>
-  <RRText_Replace_the_2_damage_2f9c99dd1>将火焰投射物的+2伤害加值替换为你的智力调整值，最低为+5。</RRText_Replace_the_2_damage_2f9c99dd1>
+  <RRText_Replace_the_2_damage_2f9c99dd1>火焰箭和灼热射线的每道射线额外造成等同于智力调整值的伤害（最低 +2），取代强力戏法的 +2 加值。火焰箭仍保留原有的施法属性调整值。</RRText_Replace_the_2_damage_2f9c99dd1>
   <RRText_Replace_0_s_classes_e5738202f>替换 {0} 的职业与选择？\n\n{1}  →  {2}\n\n这会用掉一次性重构机会。等级与已获得的经验值将保留。</RRText_Replace_0_s_classes_e5738202f>
   <RRText_Requires_63c2178c3>需要</RRText_Requires_63c2178c3>
   <RRText_Requires_1_Focus_777cc649c>需要 1 点专注力。</RRText_Requires_1_Focus_777cc649c>
@@ -3291,14 +3291,14 @@
   <RRText_Spend_Channel_Divinity_for_f404a39bb>消耗引导神力，获得持续10秒的光环。9格内视线所及的盟友获得+4近战和射击评级。</RRText_Spend_Channel_Divinity_for_f404a39bb>
   <RRText_Spend_Channel_Divinity_to_246dceb68>消耗引导神力，对8格内可见敌人造成12加牧师等级的光耀伤害，体质豁免减半。</RRText_Spend_Channel_Divinity_to_246dceb68>
   <RRText_Spend_Channel_Divinity_to_cd54b0077>消耗引导神力，使8格内可见敌人陷入恐慌5秒。最多影响等同于你魅力调整值的数量，至少1个。感知豁免可抵消。</RRText_Spend_Channel_Divinity_to_cd54b0077>
-  <RRText_Spend_Channel_Divinity_to_2483396bb>消耗引导神力，使近战命中率提高30%，武器命中额外造成6点光耀伤害，持续30秒。更换武器会终止效果。</RRText_Spend_Channel_Divinity_to_2483396bb>
+  <RRText_Spend_Channel_Divinity_to_2483396bb>消耗一次引导神力，为武器注入神圣力量，持续 30 秒。每点魅力调整值（至少按 1 点算）提高 10% 近战和射击命中，并在命中时额外造成 2 点光耀伤害。更换武器会结束效果。</RRText_Spend_Channel_Divinity_to_2483396bb>
   <RRText_Spend_Channel_Divinity_to_94861530d>消耗引导神力，治疗一名盟友或灼烧一名敌人，目标须在 12 格内。效果在 7、13、18 级时增强。</RRText_Spend_Channel_Divinity_to_94861530d>
   <RRText_Spend_Channel_Divinity_to_d21dada58>消耗引导神力，在30秒内移动速度提高40%，负重能力翻倍。</RRText_Spend_Channel_Divinity_to_d21dada58>
   <RRText_Spend_Channel_Divinity_to_106b18514>消耗引导神力，使4格内的可见敌人被束缚3秒。它们无法移动，精准度−4，且敏捷豁免检定具有劣势。力量可抵消。</RRText_Spend_Channel_Divinity_to_106b18514>
   <RRText_Spend_Channel_Divinity_to_a79545848>消耗引导神力，指定12格内的一名敌人。在30秒内，你的武器命中对该敌人额外造成12点光耀伤害。当其倒下时，誓约转移至12格内最近的可见敌人，持续剩余时间。</RRText_Spend_Channel_Divinity_to_a79545848>
   <RRText_Spend_Channel_Divinity_to_3aaca61da>消耗引导神力，震慑8格内敌对的蹒跚者、食尸鬼和受缚亡者，持续6秒。感知豁免检定成功则无效。</RRText_Spend_Channel_Divinity_to_3aaca61da>
-  <RRText_Spend_Wild_Shape_to_dc35ff4cd>消耗荒野形态，引导一个星座，持续30秒。射手打击敌人，圣杯治疗盟友，巨龙稳定专注。变为其他形态会结束该效果。</RRText_Spend_Wild_Shape_to_dc35ff4cd>
-  <RRText_Spend_Wild_Shape_to_f04f2232f>征召状态下，消耗荒野形态，每3秒鞭笞3格内的一名敌人，持续30秒。造成12点寒冷伤害。体质豁免检定成功则伤害减半。</RRText_Spend_Wild_Shape_to_f04f2232f>
+  <RRText_Spend_Wild_Shape_to_dc35ff4cd>消耗一次荒野形态，引导一种星座之力，持续 30 秒。弓手造成 5 + 感知调整值点光耀伤害，圣杯治疗 1 + 感知调整值点伤势，两者至少为 1 点。巨龙有助于维持专注。切换至其他形态会结束该效果。</RRText_Spend_Wild_Shape_to_dc35ff4cd>
+  <RRText_Spend_Wild_Shape_to_f04f2232f>消耗一次荒野形态，持续 30 秒。征召期间，每 3 秒对 3 格内一名敌人造成感知调整值 4 倍的寒冷伤害，至少 4 点。体质豁免成功则伤害减半，且不会被推开。</RRText_Spend_Wild_Shape_to_f04f2232f>
   <RRText_Spend_a_reaction_and_451b1637e>当10格内一名可见盟友的豁免检定失败差值不超过4时，消耗一个反应和1点术法点，使其豁免检定加1d4。</RRText_Spend_a_reaction_and_451b1637e>
   <RRText_Spend_a_use_to_2f584147a>消耗一次使用次数来唤起你的誓约。可使用两次，11 级时升至三次。每次使用后需 6 个游戏小时恢复。</RRText_Spend_a_use_to_2f584147a>
   <RRText_Spend_one_Channel_Divinity_a73780e01>在下一次以基础环施放祝福术或灵体武器时，消耗一次引导神力代替法术位。再次按下取消。</RRText_Spend_one_Channel_Divinity_a73780e01>
@@ -3484,7 +3484,7 @@
   <RRText_Terra_16d3aee85>大地</RRText_Terra_16d3aee85>
   <RRText_Thaumaturge_e9864bc22>奇术师</RRText_Thaumaturge_e9864bc22>
   <RRText_Thaumaturgy_fc8873d34>奇术</RRText_Thaumaturgy_fc8873d34>
-  <RRText_The_Archer_now_deals_82b3c8982>弓手现在造成16点光耀伤害。</RRText_The_Archer_now_deals_82b3c8982>
+  <RRText_The_Archer_now_deals_82b3c8982>弓手的光耀伤害提高至 13 + 感知调整值点，圣杯的治疗量提高至 5 + 感知调整值点。</RRText_The_Archer_now_deals_82b3c8982>
   <RRText_The_Broken_Keep_a75aa9297>残破要塞</RRText_The_Broken_Keep_a75aa9297>
   <RRText_The_Lantern_Vault_1e81cd09d>提灯密室</RRText_The_Lantern_Vault_1e81cd09d>
   <RRText_The_Monster_s_Hoard_913b773fc>怪物的宝藏</RRText_The_Monster_s_Hoard_913b773fc>
@@ -3774,7 +3774,7 @@
   <RRText_Warden_d0b96381e>守护者</RRText_Warden_d0b96381e>
   <RRText_Warding_Bond_270994332>守护之链</RRText_Warding_Bond_270994332>
   <RRText_Warding_Flare_a6eb20db9>守护闪光</RRText_Warding_Flare_a6eb20db9>
-  <RRText_Warding_Flare_also_grants_f654107cd>守御闪光还会提供12点防护，持续6秒。</RRText_Warding_Flare_also_grants_f654107cd>
+  <RRText_Warding_Flare_also_grants_f654107cd>守护闪光还会为目标施加一道持续 6 秒的护盾，吸收 9 + 你的感知调整值点伤害，至少 1 点。</RRText_Warding_Flare_also_grants_f654107cd>
   <RRText_Warg_67ddc7ae8>座狼</RRText_Warg_67ddc7ae8>
   <RRText_Warlock_063f34239>邪术师</RRText_Warlock_063f34239>
   <RRText_Warlock_Wizard_b8446d6b4>邪术师 法师</RRText_Warlock_Wizard_b8446d6b4>
@@ -3919,8 +3919,8 @@
   <RRText_Within_3_seconds_of_822f191c6>受到伤害后 3 秒内，以火焰缠绕最后攻击者，造成 22 点火焰伤害。使用更高环的契约法术位时，每额外一环增加 8 点伤害。</RRText_Within_3_seconds_of_822f191c6>
   <RRText_Within_5s_of_combat_c77173460>最近5秒内处于战斗状态且生命值不高于50 / 70 / 90%。</RRText_Within_5s_of_combat_c77173460>
   <RRText_Within_guarding_range_d519a611e>在守护范围内</RRText_Within_guarding_range_d519a611e>
-  <RRText_Without_torso_armor_resist_01dd1188d>未穿躯干护甲时，减免10%的攻击伤害，敏捷与体质调整值之和每有1点再增加2.5个百分点，最高45%。允许使用衣物、头盔和护盾腰带。</RRText_Without_torso_armor_resist_01dd1188d>
-  <RRText_Without_torso_armor_resist_c252df3cb>未穿躯干护甲时，减免10%的攻击伤害，敏捷与感知调整值之和每有1点再增加2.5个百分点，最高45%。若你同时拥有野蛮人训练，则采用更优的防御。</RRText_Without_torso_armor_resist_c252df3cb>
+  <RRText_Without_torso_armor_resist_01dd1188d>躯干无甲时，锐器与钝器的物理伤害降低 10%。体质调整值每高于零 1 点，额外降低 5 个百分点，上限 45%。敏捷单独影响闪避。</RRText_Without_torso_armor_resist_01dd1188d>
+  <RRText_Without_torso_armor_resist_c252df3cb>躯干无甲时，近战闪避提高 2 点，再加上正的感知调整值。远程闪避提高上述数值两倍的百分点。兼修野蛮人时，只有感知调整值高于体质调整值才使用此效果。</RRText_Without_torso_armor_resist_c252df3cb>
   <RRText_Wizard_127a661b8>法师</RRText_Wizard_127a661b8>
   <RRText_Wizard_INT_55d15a283>法师 · 智力</RRText_Wizard_INT_55d15a283>
   <RRText_Woe_danger_approaches_6173801f7>凶 · 危险正在接近。</RRText_Woe_danger_approaches_6173801f7>
@@ -4631,7 +4631,7 @@
   <RRText_Conversion0>基础暴击</RRText_Conversion0>
   <RRText_Conversion1>对敌方发动的物理攻击有 5% 概率造成双倍伤害。勇士使用自己的暴击率。安装 CE 后，近战暴击由 CE 判定。</RRText_Conversion1>
   <RRText_Conversion2>远程闪避</RRText_Conversion2>
-  <RRText_Conversion3>敏捷调整值每高出物种基准 1 点，直接射击的闪避率就提高 2 个百分点。加速术和剑歌也能提高闪避率，总计上限为 35%。</RRText_Conversion3>
+  <RRText_Conversion3>敏捷调整值每高出物种基准 1 点，远程闪避提高 5 个百分点，上限 60%。射击技能超过 10 级后，每级抵消 1 个百分点，最多抵消 10 个百分点。暴击无视闪避。</RRText_Conversion3>
   <RRText_Conversion4>新殖民地使用实验性部位生命值</RRText_Conversion4>
   <RRText_Conversion5>仅在新建殖民地时生效。职业等级改为提高身体部位生命值和治疗量，取代等级减伤。此选择随存档保存。</RRText_Conversion5>
   <RRText_Conversion6>警告！其他健康模组可能重复放大效果。重选职业或移除模组后，受伤部位可能因生命值上限降低而被毁。请先备份存档。</RRText_Conversion6>
@@ -4640,6 +4640,6 @@
   <RRText_Conversion9>所有适用角色</RRText_Conversion9>
   <RRText_Conversion10>部位生命值</RRText_Conversion10>
   <RRText_Conversion11>职业等级提高部位生命值和治疗量。体质仍提供减伤。</RRText_Conversion11>
-  <RRText_ConversionShot>仅可闪避敌方直接射击。失去行动能力、受束缚或倒地时无法闪避。</RRText_ConversionShot>
+  <RRText_ConversionShot>显示尚未扣除敌方射击修正的闪避率。敌方射击技能超过 10 级后，每级抵消 1 个百分点，最多 10 个百分点。暴击无视闪避。无法行动时只保留魔法闪避。</RRText_ConversionShot>
   <RRText_CombatScope>战斗选项全局生效。生命值模式在新建殖民地时确定，随存档保留。</RRText_CombatScope>
 </LanguageData>

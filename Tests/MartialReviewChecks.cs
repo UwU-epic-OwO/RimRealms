@@ -82,7 +82,7 @@ public sealed partial class OriginComp
             float monk=UnarmoredFactor();
             Train(C.Barbarian,1,"");
             float barb=UnarmoredFactor();
-            check(build.Take(C.Monk,"","") && UnarmoredFactor()==Math.Min(monk,barb),"Multiclass uses only the better Unarmored Defense");
+            check(build.Take(C.Monk,"","") && UnarmoredFactor()==(UnarmoredPath==C.Barbarian?barb:monk),"Multiclass uses only the better Unarmored Defense");
             Train(C.Monk,11,"Warrior of the Open Hand");
             heroUntil=new(){[C.Monk]=PowerTick+600};
             check(ReviewFactor("MoveSpeed")== (TorsoArmor?1:1.75),"Fleet Step respects torso armor while flurrying");

@@ -14,6 +14,8 @@ internal static class ExtendedCritical
     internal static readonly bool Enabled;
     static readonly Func<Verb> Current;
     static readonly StatDef Stat;
+    [ThreadStatic] static bool nativeCrit;
+    internal static bool IsCritical(Pawn p)=>nativeCrit && Owns(p);
 
     static ExtendedCritical(){
         if(!ModsConfig.IsActive("CETeam.CombatExtended"))return;
@@ -32,7 +34,7 @@ internal static class ExtendedCritical
             Current=last.CreateDelegate<Func<Verb>>();
             var h=new Harmony(Owner);
             h.Patch(strike,prefix:new HarmonyMethod(typeof(ExtendedCritical),nameof(Begin)),
-                postfix:new HarmonyMethod(typeof(ExtendedCritical),nameof(End)));
+                postfix:new HarmonyMethod(typeof(ExtendedCritical),nameof(End)),finalizer:new HarmonyMethod(typeof(ExtendedCritical),nameof(Restore)));
             h.Patch(chance,postfix:new HarmonyMethod(typeof(ExtendedCritical),nameof(Chance)));
             Enabled=true;
         }catch(Exception ex){
@@ -45,9 +47,13 @@ internal static class ExtendedCritical
             __result=Math.Min(1f,__result+c.CECriticalBonus);
     }
     // CE clears isCrit before returning, so capture it at entry.
-    static void Begin(bool ___isCrit,out bool __state)=>__state=Enabled && ___isCrit;
+    static void Begin(bool ___isCrit,out bool __state){
+        __state=nativeCrit;
+        nativeCrit=Enabled && ___isCrit;
+    }
+    static void Restore(bool __state)=>nativeCrit=__state;
     static void End(Verb __instance,LocalTargetInfo __0,bool __state,DamageWorker.DamageResult __result){
-        if(__state && __result?.totalDamageDealt>0 && __0.Thing is Pawn victim &&
+        if(nativeCrit && __result?.totalDamageDealt>0 && __0.Thing is Pawn victim &&
             __instance.CasterPawn?.GetComp<OriginComp>() is OriginComp c && c.CECriticalBonus>0)
             c.ChampionMomentum(victim,false);
     }

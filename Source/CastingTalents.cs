@@ -27,7 +27,7 @@ public sealed partial class OriginComp
     }
     bool PathIs(C c,int level,string sub)=>build?.Rank(c)>=level && build.Subclass(c)==sub;
     int CastingDCBonus=>(innateEnd>PowerTick?2:0)+((releasingMeta&Meta.Heightened)!=0?HeightBonus:0);
-    int EvocationBonus=>(Evoker?(Wizard>=10?Math.Max(5,SaveMod(Ability.INT)):2):0)
+    int EvocationBonus=>(Evoker?(Wizard>=10?Math.Max(2,SaveMod(Ability.INT)):2):0)
         +(innateEnd>PowerTick?4:0)+(overEnd>PowerTick?12:0);
     int TalentWarmup(string id,int ticks){
         if(ticks<=0 || !Active)return ticks;
@@ -124,7 +124,8 @@ public sealed partial class OriginComp
         int i=SpellLists.Index(id);
         if(i<0)return;
         if(PathIs(C.Wizard,3,"Abjuration") && Pages[i].school=="Abjuration"){
-            arcaneWard=Math.Min(10+Wizard*4,arcaneWard+rank*12);
+            int ceiling=4*Wizard+2*Math.Max(1,SaveMod(Ability.INT));
+            arcaneWard=Math.Min(ceiling,arcaneWard+rank*12);
             if(Wizard>=10 && id=="shield")silenceEnd=0;
         }
         if(id=="fey" && PathIs(C.Wizard,6,"Illusion")){

@@ -68,7 +68,7 @@ public sealed partial class OriginComp
                 check(Physical()==20,"Defense does not protect an unarmored torso");
                 basic.Caster.apparel.Wear((Apparel)ThingMaker.MakeThing(ThingDef.Named("Apparel_PlateArmor"),ThingDefOf.Steel));
                 check(Physical()==19,"Defense rewards torso armor on physical hits");
-                check(basic.BasicCriticalChance==5 && DexDodge(20,10)==10 && DexDodge(19,19)==0,"Baseline critical chance and species Dexterity");
+                check(basic.BasicCriticalChance==5 && DexDodge(20,10)==25 && DexDodge(19,19)==0,"Baseline critical chance and species Dexterity");
                 settings.criticals=settings.evasion=CombatScope.Off;
                 check(basic.BasicCriticalChance==0 && !basic.UsesEvasion,"Combat toggles disable baseline rolls");
             }finally{settings.Use(previous);}

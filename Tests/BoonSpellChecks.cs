@@ -8,6 +8,12 @@ namespace RimDND;
 public sealed partial class OriginComp
 {
     internal void ProbeBoonSpells(Action<bool,string> check){
+        ProbeBarkskin(check);
+        var shooter=PawnGenerator.GeneratePawn(PawnKindDefOf.Pirate,Faction.OfPirates,Caster.Map.Tile);
+        try{
+            GenSpawn.Spawn(shooter,CellFinder.RandomClosewalkCellNear(Caster.Position,Caster.Map,6),Caster.Map);
+            ProbeDefense(shooter,check);
+        }finally{if(!shooter.Destroyed)shooter.Destroy();}
         foreach(var page in BoonPages){
             int i=DivineIndex(page.id);
             check(i>=0 && Pages[i].rank==page.rank && BoonRange(page.id)>0 &&
@@ -52,7 +58,7 @@ public sealed partial class OriginComp
             check(absorbed && blow.Amount==0 && !SureFootedBoon,"Resilient Sphere blocks damage and releases flight");
             EndBoonFocus();
             CastBoon("foresight",Caster,9);
-            check(BoonSaveBonus==5 && BoonFactor("IncomingDamageFactor")==.5,
+            check(BoonSaveBonus==5 && MagicAvoidance==35 && BoonFactor("IncomingDamageFactor")==1,
                 "Foresight improves both saves and survival");
             foreach(var b in boons)b.end=PowerTick;
             TickBoons();

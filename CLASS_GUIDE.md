@@ -231,7 +231,7 @@ When loading an older save, duplicate training changes to an available proficien
 
 | Rank | Features and effects |
 |---:|---|
-| 1 | **Rage** (active). While raging, you deal 30% more melee damage, roll twice on Strength saves and keep the higher roll, and halve bludgeoning, piercing and slashing damage.<br>Duration   ·   30–60 seconds   ·   Ends concentration and blocks spells. Activate again to end early. Fighting can extend Rage up to 60s. From rank 15 it lasts 60s immediately.<br>**Unarmored Defense** · Without torso armor, resist 10% of attack damage plus 2.5 percentage points per combined Dexterity and Constitution modifier, up to 45%. Clothing, helmets and shield belts are allowed.<br>**Weapon Mastery** · Choose Slow, Topple, Push or Vex in the Martial tray. Any weapon can trigger your chosen effect once every 6 seconds. All classes share this mastery. |
+| 1 | **Rage** (active). While raging, you deal 30% more melee damage, roll twice on Strength saves and keep the higher roll, and halve bludgeoning, piercing and slashing damage.<br>Duration   ·   30–60 seconds   ·   Ends concentration and blocks spells. Activate again to end early. Fighting can extend Rage up to 60s. From rank 15 it lasts 60s immediately.<br>**Unarmored Defense** · Without torso armor, reduce sharp and blunt physical damage by 10% plus 5 percentage points per positive Constitution modifier, up to 45%. Dexterity improves dodge separately.<br>**Weapon Mastery** · Choose Slow, Topple, Push or Vex in the Martial tray. Any weapon can trigger your chosen effect once every 6 seconds. All classes share this mastery. |
 | 2 | **Danger Sense** · While conscious and able to act, roll twice on Dexterity saves and keep the higher roll. Pawn Trap Spring Chance -20%, Stagger Duration Factor -10%<br>**Reckless Attack** · While enabled, deal 35% more melee damage and take 20% more attack damage. |
 | 3 | **Choose a subclass** · Berserker, Wild Heart, World Tree, Zealot<br>**Primal Knowledge** · Mine faster and forage more food on the road. Mining Speed +20%, Foraged Nutrition Per Day +25% |
 | 4 | [Feat or two ability points](#feats-and-epic-boons) |
@@ -403,7 +403,7 @@ When loading an older save, duplicate training changes to an available proficien
 | Rank | Features and effects |
 |---:|---|
 | 3 | **Scorching Light** · Sear a tightly packed group of attackers. Learn in Spellbook.<br>**Warding Flare** · Halve a visible hostile hit against you or an ally within 9 cells. Uses per day equal your Wisdom modifier, minimum one.<br>**Radiance of the Dawn** · Spend Channel Divinity to deal 12 plus your Cleric level in radiant damage to visible foes within 8 cells. Constitution halves. |
-| 6 | **Improved Warding Flare** · Warding Flare also grants a 12-point ward for 6 seconds. |
+| 6 | **Improved Warding Flare** · Warding Flare also shields the target for 6 seconds. The ward absorbs 9 + your Wisdom modifier damage, minimum 1. |
 | 17 | **Corona of Light** · Further reduce damage and shorten ranged cooldown. Incoming Damage Factor -14%, Ranged Cooldown Factor -20% |
 
 ### Trickery
@@ -495,7 +495,7 @@ When loading an older save, duplicate training changes to an available proficien
 
 | Rank | Features and effects |
 |---:|---|
-| 3 | **Sea Spells** · Add Scorching Ray and Misty Step to your Druid spell list.<br>**Wrath of the Sea** · Spend Wild Shape to lash one foe within 3 cells every 3 seconds for 30 seconds while drafted. Deal 12 cold damage. Constitution halves. |
+| 3 | **Sea Spells** · Add Scorching Ray and Misty Step to your Druid spell list.<br>**Wrath of the Sea** · Spend Wild Shape to lash one foe within 3 cells every 3 seconds for 30 seconds while drafted. Deal cold damage equal to four times your Wisdom modifier, minimum 4. A Constitution save halves the damage and prevents the push. |
 | 6 | **Aquatic Affinity** · Wrath of the Sea now reaches 5 cells. |
 | 10 | **Stormborn** · Aim faster and take less damage. Aiming Delay Factor -15%, Incoming Damage Factor -10% |
 | 14 | **Oceanic Gift** · Wrath of the Sea now lashes two foes at once. |
@@ -504,9 +504,9 @@ When loading an older save, duplicate training changes to an available proficien
 
 | Rank | Features and effects |
 |---:|---|
-| 3 | **Star Map** · Add Guiding Bolt to your Druid spell list.<br>**Starry Form** · Spend Wild Shape to channel one constellation for 30 seconds. Archer strikes foes, Chalice heals allies and Dragon steadies concentration. Taking another form ends the effect. |
+| 3 | **Star Map** · Add Guiding Bolt to your Druid spell list.<br>**Starry Form** · Spend Wild Shape to channel one constellation for 30 seconds. Archer deals 5 + your Wisdom modifier radiant damage. Chalice heals 1 + your Wisdom modifier injury points. Both have a minimum of 1. Dragon steadies concentration. Taking another form ends the effect. |
 | 6 | **Cosmic Omen** · Improve surgery success and avoid more traps. Medical Surgery Success Chance +10%, Pawn Trap Spring Chance -20% |
-| 10 | **Twinkling Constellations** · The Archer now deals 16 radiant damage. |
+| 10 | **Twinkling Constellations** · Archer now deals 13 + your Wisdom modifier radiant damage. Chalice heals 5 + your Wisdom modifier injury points. |
 | 14 | **Full of Stars** · During Starry Form, halve sharp and blunt damage from foes. |
 
 ## Fighter
@@ -603,7 +603,7 @@ When loading an older save, duplicate training changes to an available proficien
 
 | Rank | Features and effects |
 |---:|---|
-| 1 | **Martial Arts** · Strike faster and harder with any melee weapon. Melee Cooldown Factor -8%, Melee Damage Factor +6%<br>**Unarmored Defense** · Without torso armor, resist 10% of attack damage plus 2.5 percentage points per combined Dexterity and Wisdom modifier, up to 45%. Use the better defense if you also have Barbarian training. |
+| 1 | **Martial Arts** · Strike faster and harder with any melee weapon. Melee Cooldown Factor -8%, Melee Damage Factor +6%<br>**Unarmored Defense** · Without torso armor, add 2 plus your positive Wisdom modifier to melee dodge and twice that many points to ranged evasion. With Barbarian training, use this defense only when Wisdom exceeds Constitution. |
 | 2 | **Flurry of Blows** (active). Reduce melee cooldown by 45% and increase melee hit chance by 15%.<br>Duration   ·   5–11 seconds   ·   Costs 1 Focus.<br>**Patient Defense** · Spend 1 Focus to take 35% less attack damage for 3 seconds.<br>**Step of the Wind** · With no torso armor, spend 1 Focus to move 75% faster for 3 seconds.<br>**Unarmored Movement** · Move 10% faster without torso armor.<br>**Uncanny Metabolism** · Recover rest and heal wounds faster. Rest Rate Multiplier +15%, Injury Healing Factor +15% |
 | 3 | **Choose a subclass** · Warrior of Mercy, Warrior of Shadow, Warrior of the Elements, Warrior of the Open Hand, Warrior of the Mystic Arts<br>**Deflect Attacks** · Arm for 3 s or enable automation. Block up to 15 + Monk rank + positive DEX modifier in physical damage. Uses the shared 6 s reaction lock. |
 | 4 | [Feat or two ability points](#feats-and-epic-boons)<br>**Slow Fall** · Find footing sooner after a staggering hit. Stagger Duration Factor -25% |
@@ -700,7 +700,7 @@ When loading an older save, duplicate training changes to an available proficien
 
 | Rank | Features and effects |
 |---:|---|
-| 3 | Spend 5 points at once to heal 1 additional damage.<br>**Oath Spells** · Your oath adds spells to the spellbook as your Paladin level rises.<br>**Sacred Weapon** · Spend Channel Divinity to gain 30% melee hit chance and 6 extra radiant damage on weapon hits for 30 seconds. Changing weapons ends the effect. |
+| 3 | Spend 5 points at once to heal 1 additional damage.<br>**Oath Spells** · Your oath adds spells to the spellbook as your Paladin level rises.<br>**Sacred Weapon** · Spend Channel Divinity to bless your weapon for 30 seconds. Each point of your Charisma modifier (minimum 1) grants 10% melee and shooting accuracy and adds 2 radiant damage on a hit. Changing weapons ends the effect. |
 | 7 | **Aura of Devotion** · You and allies in your aura ignore charm, recover from staggers 20% sooner and have a 20% lower mental break threshold. |
 | 15 | **Smite of Protection** · Smite grants you and allies within 4 cells half damage from external attacks for 6 seconds. |
 | 20 | **Holy Nimbus** · Once per day, deal 8 radiant damage each second to visible foes within 6 cells for 60 seconds. |
@@ -711,7 +711,7 @@ When loading an older save, duplicate training changes to an available proficien
 |---:|---|
 | 3 | **Oath Spells** · Your oath adds spells to the spellbook as your Paladin level rises.<br>**Peerless Athlete** · Spend Channel Divinity to move 40% faster and carry twice as much for 30 seconds. |
 | 7 | **Aura of Alacrity** · You and allies in your aura move 12% faster. |
-| 15 | **Glorious Defense** · Protect an ally within 6 cells. Every 6 seconds halve a hostile hit and counterattack in melee reach. |
+| 15 | **Glorious Defense** · Every 6 seconds, reduce one direct hit against an ally within 6 cells by 35% plus 5 percentage points per Charisma modifier (minimum 40%, maximum 75%). Strike back for 12 radiant damage if adjacent to the attacker. |
 | 20 | **Living Legend** · Once per day for 60 seconds, gain +5 on saves, deal 60% more melee damage and reduce attack recovery time by 40%. |
 
 ### Oath of the Ancients
@@ -954,7 +954,7 @@ When loading an older save, duplicate training changes to an available proficien
 
 | Rank | Features and effects |
 |---:|---|
-| 3 | **Draconic Resilience** (active). Draconic scales reduce damage from attacks by 25%.<br>Duration   ·   15–32 seconds   ·   Recharges in 6 hours.<br>**Dragon Ancestor** · choose one<br>• Fire ancestry · From Sorcerer 6, halve incoming fire damage.<br>• Cold ancestry · From Sorcerer 6, halve incoming cold damage.<br>• Lightning ancestry · From Sorcerer 6, halve incoming lightning damage.<br>• Acid ancestry · From Sorcerer 6, halve incoming acid damage.<br>• Poison ancestry · From Sorcerer 6, halve incoming poison damage.<br>**Draconic Spells** · Add Guiding Bolt and Summon Elemental to your spell list. |
+| 3 | **Draconic Resilience** (active). Draconic scales grant 70% of an armorskin gland’s protection, plus 10 percentage points per positive Charisma modifier (up to 140%). Stronger armor takes precedence.<br>Duration   ·   15–32 seconds   ·   Recharges in 6 hours.<br>**Dragon Ancestor** · choose one<br>• Fire ancestry · From Sorcerer 6, halve incoming fire damage.<br>• Cold ancestry · From Sorcerer 6, halve incoming cold damage.<br>• Lightning ancestry · From Sorcerer 6, halve incoming lightning damage.<br>• Acid ancestry · From Sorcerer 6, halve incoming acid damage.<br>• Poison ancestry · From Sorcerer 6, halve incoming poison damage.<br>**Draconic Spells** · Add Guiding Bolt and Summon Elemental to your spell list. |
 | 6 | **Elemental Affinity** · Halve damage of your ancestral type and increase melee damage and mining speed. Melee Damage Factor +18%, Mining Speed +20% |
 | 14 | **Dragon Wings** · Move faster and avoid traps more often. Move Speed +18%, Pawn Trap Spring Chance -25% |
 | 18 | **Dragon Companion** · Summon Elemental also grants a draconic ward that absorbs 70 damage from direct hits. |
@@ -1028,7 +1028,7 @@ When loading an older save, duplicate training changes to an available proficien
 |---:|---|
 | 3 | **Healing Light** (active). Mend fresh injuries on yourself or a visible ally within 12 cells. Each charge heals 6 damage. Spend only as many as needed, up to your Charisma modifier (minimum 1, maximum 5). Your pool holds 4–21 charges.<br><br>**Celestial Spells** · Unlock the Celestial spell list. |
 | 6 | **Radiant Soul** · Halve radiant damage, build immunity faster and hit harder in melee. Immunity Gain Speed +18%, Melee Damage Factor +12% |
-| 10 | **Celestial Resilience** · Ranked Warlock spells grant temporary HP equal to your Warlock level for 30 seconds. Heal faster and withstand more pain. Injury Healing Factor +30%, Pain Shock Threshold +12% |
+| 10 | **Celestial Resilience** · When you cast a ranked Warlock spell, gain temporary HP equal to your Warlock level plus your Charisma modifier (minimum 1) for 30 seconds. Heal faster and withstand more pain. Injury Healing Factor +30%, Pain Shock Threshold +12% |
 | 14 | **Searing Vengeance** · Once per day, heal up to 40 injury points when you or an ally within 12 cells falls in battle. Shorten melee cooldown. Melee Cooldown Factor -15% |
 
 ### Fiend
@@ -1098,7 +1098,7 @@ When loading an older save, duplicate training changes to an available proficien
 
 | Rank | Features and effects |
 |---:|---|
-| 3 | **Abjuration Savant** · Abjuration spells take 25% less time to cast.<br>**Arcane Ward** · Abjuration spells build a ward against direct hits. Each spell adds 12 protection per spell rank, up to 10 + four times your Wizard level. |
+| 3 | **Abjuration Savant** · Abjuration spells take 25% less time to cast.<br>**Arcane Ward** · Each rank of an Abjuration spell adds 12 points to your ward against direct hits. The ward holds up to four times your Wizard level plus twice your Intelligence modifier (minimum modifier +1). |
 | 6 | **Projected Ward** · Your ward also shields members of your faction within four cells. Pause automation to keep it for yourself. |
 | 10 | **Spell Breaker** · You can cast Shield in magical silence. Doing so ends the silence on you. |
 | 14 | **Spell Resistance** · Halve spell damage and improve immunity gain. Immunity Gain Speed +25% |
@@ -1118,7 +1118,7 @@ When loading an older save, duplicate training changes to an available proficien
 |---:|---|
 | 3 | Starter attacks deal +2 damage per hit.<br>**Evocation Savant** · Evocation spells take 25% less time to cast.<br>**Potent Cantrip** · Each Fire Bolt and each beam of Scorching Ray deals 2 extra damage. |
 | 6 | **Sculpt Spells** · Fire Bolt, Scorching Ray and area evocations spare pawns of your faction on direct impact. Fires can still spread. |
-| 10 | **Empowered Evocation** · Replace the +2 damage bonus to fire projectiles with your Intelligence modifier, with a minimum of +5. |
+| 10 | **Empowered Evocation** · Fire Bolt and each beam of Scorching Ray gain your Intelligence modifier as bonus damage (minimum +2). This replaces Potent Cantrip’s +2. Fire Bolt keeps its usual casting modifier. |
 | 14 | **Overchannel** · For 12 seconds, your fire projectiles deal 12 extra damage each. The first use each day is safe. Further uses inflict 8 more injury points each time. Enable risky uses to continue. |
 
 ### Illusion

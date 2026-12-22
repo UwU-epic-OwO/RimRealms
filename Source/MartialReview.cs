@@ -30,8 +30,8 @@ public sealed partial class OriginComp
     int CritChance=>Fighter>=15?15:10;
     internal float CECriticalBonus=>critOn && Active && !LostTraining && PathIs(C.Fighter,3,"Champion")
         ?(Fighter>=15?.10f:.05f):0f;
-    void ChampionHit(Pawn victim,ref DamageInfo hit){
-        if(!critOn || !PathIs(C.Fighter,3,"Champion") || hit.Amount<=0 || ExtendedCritical.Owns(Caster) || !Rand.Chance(CritChance/100f))return;
+    void ChampionHit(Pawn victim,ref DamageInfo hit,bool? critical=null){
+        if(!critOn || !PathIs(C.Fighter,3,"Champion") || hit.Amount<=0 || ExtendedCritical.Owns(Caster) || !(critical??Rand.Chance(CritChance/100f)))return;
         hit.SetAmount(hit.Amount*2);
         ChampionMomentum(victim,true);
     }

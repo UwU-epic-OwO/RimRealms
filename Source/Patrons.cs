@@ -47,7 +47,7 @@ public sealed partial class OriginComp
             if(id=="misty")GrantTemp(8,"Steps of the Fey",PowerTick+1800);
             if(PactLevel>=14 && id is "mirror" or "hold")freeStepEnd=PowerTick+600;
         }
-        if(Patron("Celestial",10))GrantTemp(PactLevel,"Celestial Resilience",PowerTick+1800);
+        if(Patron("Celestial",10))GrantTemp(Math.Max(1,PactLevel+SaveMod(Ability.CHA)),"Celestial Resilience",PowerTick+1800);
     }
 
     bool Linked(Pawn p)=>p!=null && p==mindLink && hexEnd>PowerTick && Patron("Great Old One");

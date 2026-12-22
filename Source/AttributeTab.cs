@@ -264,12 +264,12 @@ public sealed partial class AttributeTab : ITab
                 if(major && showDodge){
                     int dex=(int)Ability.DEX;
                     int bonus=OriginComp.DexDodge(b.Scores[dex],b.Baseline[dex]);
-                    int shown=preview==null?defender.ShotEvasion:Math.Min(35,OriginComp.DexDodge(preview[dex],b.Baseline[dex])+2*defender.AgileDefense);
+                    int shown=preview==null?defender.ShotEvasion:defender.RangedDodge(preview[dex],b.Baseline[dex]);
                     Label(8,y,source-10,step,"Ranged evasion",Light);
                     Label(source,y,106,step,"DEX",Muted,Center);
                     Label(change,y,94,step,"+"+bonus+"%",bonus>0?Good:Muted,Right);
                     Label(current,y,86,step,shown+"%",Light,Right);
-                    TooltipHandler.TipRegion(new Rect(0,y,width,step),DisplayText.Get("Only direct hostile shots can be evaded. Incapacitated, restrained and prone pawns cannot dodge."));
+                    TooltipHandler.TipRegion(new Rect(0,y,width,step),DisplayText.Get("Before enemy accuracy. Each Shooting level above 10 counters one point, up to 10. Critical hits bypass evasion. A pawn unable to move retains only magical avoidance."));
                     y+=step;
                 }
                 foreach(var item in list)

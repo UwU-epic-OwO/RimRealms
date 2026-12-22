@@ -57,7 +57,7 @@ public sealed partial class OriginComp
             C.Bard => $"Inspire another humanlike colonist in sight within 12 cells. Improve work speed and melee and shooting accuracy by {10+r}%.",
             C.Cleric => $"You and each ally you can see within 5 cells heal up to {3+r/2} points of injury damage.",
             C.Druid => "Choose a beast. Gain its body, natural attacks and vitality for up to one colony hour. Keep your mental scores. Beast Spells allows casting from Druid 18. Auto uses your last choice.",
-            C.Sorcerer => "Draconic scales reduce damage from attacks by 25%.",
+            C.Sorcerer => "Draconic scales grant 70% of an armorskin gland’s protection, plus 10 percentage points per positive Charisma modifier (up to 140%). Stronger armor takes precedence.",
             C.Warlock => $"Mend fresh injuries on yourself or a visible ally within 12 cells. Each charge heals 6 damage. Spend only as many as needed, up to your Charisma modifier (minimum 1, maximum 5). Your pool holds {r+1} charges.",
             _ => ""
         };
@@ -150,15 +150,25 @@ public sealed partial class OriginComp
         if(dinfo.Instigator is not Pawn attacker || attacker==Caster || !attacker.Spawned || attacker.Map!=Caster.Map ||
             dinfo.Def.isExplosive || dinfo.Def.armorCategory?.defName is not ("Sharp" or "Blunt") ||
             !attacker.HostileTo(Caster) || attacker.GetComp<OriginComp>() is not OriginComp source)return;
+        int? projectile=CombatConversions.ProjectileId(Caster,attacker,dinfo,out bool secondary);
+        if(secondary)return;
+        bool melee=!projectile.HasValue && !dinfo.Def.isRanged && dinfo.Weapon?.IsRangedWeapon!=true &&
+            attacker.Position.AdjacentTo8WayOrInside(Caster.Position);
+        if(!projectile.HasValue && !melee && dinfo.Weapon?.IsRangedWeapon!=true)return;
+        bool native=melee && ExtendedCritical.Owns(attacker);
+        bool critical=native?ExtendedCritical.IsCritical(attacker):!Caster.Downed && source.RollWeaponCritical(projectile);
+        // The projectile hooks already decided ranged avoidance. Never reroll at impact.
+        if(!projectile.HasValue && !critical && MagicAvoidance>0 && Rand.Chance(MagicAvoidance*.01f)){
+            dinfo.SetAmount(0);
+            Cue(BattleCue.Dash);
+            return;
+        }
         source.ControlAttack(ref dinfo);
         source.ControlRider(Caster,ref dinfo);
-        bool melee=!dinfo.Def.isRanged && dinfo.Weapon?.IsRangedWeapon!=true &&
-            attacker.Position.AdjacentTo8WayOrInside(Caster.Position);
-        if(!melee && dinfo.Weapon?.IsRangedWeapon!=true)return;
-        source.BasicCritical(Caster,ref dinfo);
+        if(!native)source.BasicCritical(Caster,ref dinfo,critical);
         if(!source.Active || source.LostTraining)return;
         source.MarkHit(Caster,ref dinfo);
-        source.OpeningStrike(Caster,ref dinfo,melee);
+        source.OpeningStrike(Caster,ref dinfo,melee,critical && !native);
         source.StyleStrike(Caster,ref dinfo,melee);
         source.FeatStrike(Caster,ref dinfo,melee);
         source.ValorStrike(ref dinfo);
@@ -175,18 +185,22 @@ public sealed partial class OriginComp
         if(absorbed || !Active)return;
         DodgeHit(ref dinfo);
         float f = TechniqueProtection();
-        f*=UnarmoredFactor();
-        if (Running(C.Sorcerer)) f *= .75f;
+        if(!dinfo.Def.isExplosive && dinfo.Def.armorCategory?.defName is "Sharp" or "Blunt" &&
+            !TypedResistance.IsSpellImpact(Caster,dinfo))f*=UnarmoredFactor();
         if (Running(C.Rogue)) f *= retreat?.70f:dinfo.Def.isRanged?.75f:1f;
         if (f != 1) dinfo.SetAmount(dinfo.Amount * f);
     }
 
-    internal float UnarmoredFactor(){
-        bool monk=build?.Rank(C.Monk)>0, barbarian=BarbarianRank>0;
-        if((!monk && !barbarian) || LostTraining || TorsoArmor)return 1f;
-        int best=Math.Max(monk?SaveMod(Ability.WIS):int.MinValue,barbarian?SaveMod(Ability.CON):int.MinValue);
-        return 1f-Math.Clamp(.10f+.025f*(SaveMod(Ability.DEX)+best),.10f,.45f);
+    internal float SkinStrength {
+        get {
+            float bark=BarkskinActive?1f:0f;
+            return Running(C.Sorcerer) && Active && !LostTraining?
+                Math.Max(bark,(7+Math.Clamp(SaveMod(Ability.CHA),0,7))*.1f):bark;
+        }
     }
+
+    internal float UnarmoredFactor()=>UnarmoredPath==C.Barbarian?
+        1f-Math.Clamp(.10f+.05f*SaveMod(Ability.CON),.10f,.45f):1f;
 
     // Use the game's own healing eligibility, preserving scars, disease and missing parts.
     static Hediff_Injury WorstWound(Pawn p)=>RecoverableWound(p,false);

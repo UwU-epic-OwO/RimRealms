@@ -15,7 +15,7 @@ public static partial class ClassCatalog
         TypedSub(Wizard, "", 20, "Signature Spells", "Choose two rank 3 Wizard spells. Both are always prepared. Each has one free casting that returns after six hours.");
 
         TypedSub(Wizard, "Abjuration", 3, "Abjuration Savant", "Abjuration spells take 25% less time to cast.");
-        TypedSub(Wizard, "Abjuration", 3, "Arcane Ward", "Abjuration spells build a ward against direct hits. Each spell adds 12 protection per spell rank, up to 10 + four times your Wizard level.");
+        TypedSub(Wizard, "Abjuration", 3, "Arcane Ward", "Each rank of an Abjuration spell adds 12 points to your ward against direct hits. The ward holds up to four times your Wizard level plus twice your Intelligence modifier (minimum modifier +1).");
         TypedSub(Wizard, "Abjuration", 6, "Projected Ward", "Your ward also shields members of your faction within four cells. Pause automation to keep it for yourself.");
         TypedSub(Wizard, "Abjuration", 10, "Spell Breaker", "You can cast Shield in magical silence. Doing so ends the silence on you.");
         Sub(Wizard, "Abjuration", 14, "Spell Resistance", "Halve spell damage and improve immunity gain.", "ImmunityGainSpeed", 25);
@@ -29,7 +29,7 @@ public static partial class ClassCatalog
         TypedSub(Wizard, "Evocation", 3, "Evocation Savant", "Evocation spells take 25% less time to cast.");
         TypedSub(Wizard, "Evocation", 3, "Potent Cantrip", "Each Fire Bolt and each beam of Scorching Ray deals 2 extra damage.");
         TypedSub(Wizard, "Evocation", 6, "Sculpt Spells", "Fire Bolt, Scorching Ray and area evocations spare pawns of your faction on direct impact. Fires can still spread.");
-        TypedSub(Wizard, "Evocation", 10, "Empowered Evocation", "Replace the +2 damage bonus to fire projectiles with your Intelligence modifier, with a minimum of +5.");
+        TypedSub(Wizard, "Evocation", 10, "Empowered Evocation", "Fire Bolt and each beam of Scorching Ray gain your Intelligence modifier as bonus damage (minimum +2). This replaces Potent Cantrip’s +2. Fire Bolt keeps its usual casting modifier.");
         TypedSub(Wizard, "Evocation", 14, "Overchannel", "For 12 seconds, your fire projectiles deal 12 extra damage each. The first use each day is safe. Further uses inflict 8 more injury points each time. Enable risky uses to continue.");
 
         TypedSub(Wizard, "Illusion", 3, "Illusion Savant", "Illusion spells take 25% less time to cast.");
@@ -64,7 +64,7 @@ public static partial class ClassCatalog
 
         TypedSub(Warlock, "Celestial", 3, "Celestial Spells", "Unlock the Celestial spell list.");
         Sub(Warlock, "Celestial", 6, "Radiant Soul", "Halve radiant damage, build immunity faster and hit harder in melee.", "ImmunityGainSpeed", 18, "MeleeDamageFactor", 12);
-        Sub(Warlock, "Celestial", 10, "Celestial Resilience", "Ranked Warlock spells grant temporary HP equal to your Warlock level for 30 seconds. Heal faster and withstand more pain.", "InjuryHealingFactor", 30, "PainShockThreshold", 12);
+        Sub(Warlock, "Celestial", 10, "Celestial Resilience", "When you cast a ranked Warlock spell, gain temporary HP equal to your Warlock level plus your Charisma modifier (minimum 1) for 30 seconds. Heal faster and withstand more pain.", "InjuryHealingFactor", 30, "PainShockThreshold", 12);
         Sub(Warlock, "Celestial", 14, "Searing Vengeance", "Once per day, heal up to 40 injury points when you or an ally within 12 cells falls in battle. Shorten melee cooldown.", "MeleeCooldownFactor", -15);
 
         TypedSub(Warlock, "Fiend", 3, "Fiend Spells", "Unlock the Fiend spell list.");
@@ -166,7 +166,7 @@ public static partial class ClassCatalog
         features[Cleric][^1].Reserved=false;
         TypedSub(Cleric, "Light", 3, "Warding Flare", "Halve a visible hostile hit against you or an ally within 9 cells. Uses per day equal your Wisdom modifier, minimum one.");
         TypedSub(Cleric, "Light", 3, "Radiance of the Dawn", "Spend Channel Divinity to deal 12 plus your Cleric level in radiant damage to visible foes within 8 cells. Constitution halves.");
-        TypedSub(Cleric, "Light", 6, "Improved Warding Flare", "Warding Flare also grants a 12-point ward for 6 seconds.");
+        TypedSub(Cleric, "Light", 6, "Improved Warding Flare", "Warding Flare also shields the target for 6 seconds. The ward absorbs 9 + your Wisdom modifier damage, minimum 1.");
         Sub(Cleric, "Light", 17, "Corona of Light", "Further reduce damage and shorten ranged cooldown.", "IncomingDamageFactor", -14, "RangedCooldownFactor", -20);
 
         Sub(Cleric, "Trickery", 3, "Mirror Image", "Three illusory doubles intercept incoming attacks. Learn in Spellbook.");
@@ -208,15 +208,15 @@ public static partial class ClassCatalog
         TypedSub(Druid, "Moon", 14, "Lunar Form", "In Wild Shape, your melee damage bonus rises to 37% and your melee cooldown falls by 16%.");
 
         TypedSub(Druid, "Sea", 3, "Sea Spells", "Add Scorching Ray and Misty Step to your Druid spell list.");
-        TypedSub(Druid, "Sea", 3, "Wrath of the Sea", "Spend Wild Shape to lash one foe within 3 cells every 3 seconds for 30 seconds while drafted. Deal 12 cold damage. Constitution halves.");
+        TypedSub(Druid, "Sea", 3, "Wrath of the Sea", "Spend Wild Shape to lash one foe within 3 cells every 3 seconds for 30 seconds while drafted. Deal cold damage equal to four times your Wisdom modifier, minimum 4. A Constitution save halves the damage and prevents the push.");
         TypedSub(Druid, "Sea", 6, "Aquatic Affinity", "Wrath of the Sea now reaches 5 cells.");
         Sub(Druid, "Sea", 10, "Stormborn", "Aim faster and take less damage.", "AimingDelayFactor", -15, "IncomingDamageFactor", -10);
         TypedSub(Druid, "Sea", 14, "Oceanic Gift", "Wrath of the Sea now lashes two foes at once.");
 
         TypedSub(Druid, "Stars", 3, "Star Map", "Add Guiding Bolt to your Druid spell list.");
-        TypedSub(Druid, "Stars", 3, "Starry Form", "Spend Wild Shape to channel one constellation for 30 seconds. Archer strikes foes, Chalice heals allies and Dragon steadies concentration. Taking another form ends the effect.");
+        TypedSub(Druid, "Stars", 3, "Starry Form", "Spend Wild Shape to channel one constellation for 30 seconds. Archer deals 5 + your Wisdom modifier radiant damage. Chalice heals 1 + your Wisdom modifier injury points. Both have a minimum of 1. Dragon steadies concentration. Taking another form ends the effect.");
         Sub(Druid, "Stars", 6, "Cosmic Omen", "Improve surgery success and avoid more traps.", "MedicalSurgerySuccessChance", 10, "PawnTrapSpringChance", -20);
-        TypedSub(Druid, "Stars", 10, "Twinkling Constellations", "The Archer now deals 16 radiant damage.");
+        TypedSub(Druid, "Stars", 10, "Twinkling Constellations", "Archer now deals 13 + your Wisdom modifier radiant damage. Chalice heals 5 + your Wisdom modifier injury points.");
         TypedSub(Druid, "Stars", 14, "Full of Stars", "During Starry Form, halve sharp and blunt damage from foes.");
     }
 }

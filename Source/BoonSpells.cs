@@ -66,6 +66,7 @@ public sealed partial class OriginComp
     }
     internal bool DivinationHidden=>HasBoon("mindBlank") || sanctumCover>PowerTick || HasBoon("nondetection") || HasBoon("magicAura");
     internal bool HopeBoon=>HasBoon("beacon");
+    internal bool BarkskinActive=>HasBoon("barkskin");
     internal bool FearlessBoon=>HasBoon("sending") || HasBoon("magicCircle") || HasBoon("dispelEvil") || HasBoon("heroism") || HasBoon("feast") || HasBoon("protectEvil");
     internal bool FreeMoveBoon=>HasBoon("freedom");
     internal bool BoonInvisible=>Misleading || HasBoon("disguiseSelf") || HasBoon("seeming") || HasBoon("ethereal") || HasBoon("meldStone") || HasBoon("greaterInvis") || HasBoon("invisibility");
@@ -186,6 +187,7 @@ public sealed partial class OriginComp
     }
     static void ShareJoy(Pawn p)=>p.needs?.mood?.thoughts?.memories?.TryGainMemory(DefDatabase<ThoughtDef>.GetNamed("RimRealms_SharedJoy"));
     void PulseBoon(Benefit b){
+        if(b.id=="faithShield"){b.pulse=0;return;}
         if(b.id=="foresight"){
             b.pulse=PowerTick+250;
             if(Caster.Spawned && Caster.Faction==Faction.OfPlayer){
@@ -290,14 +292,11 @@ public sealed partial class OriginComp
                 ("passTrace","FilthRate")=>0,
                 ("spiderClimb","MoveSpeed")=>1.3,
                 ("glibness","NegotiationAbility" or "SocialImpact" or "ArrestSuccessChance")=>2,
-                ("foresight","IncomingDamageFactor")=>.5,
                 ("foresight","ShootingAccuracyPawn" or "MeleeHitChance")=>1.35,
                 ("windWalk","MoveSpeed")=>3,
                 ("levitate","MoveSpeed")=>.5,
                 ("bladeWard","IncomingDamageFactor")=>.85,
                 ("bladeWard" or "barkskin","StaggerDurationFactor")=>.5,
-                ("faithShield","IncomingDamageFactor")=>.7,
-                ("barkskin","IncomingDamageFactor")=>.8,
                 ("longstrider","MoveSpeed")=>1.3,
                 ("jump","MoveSpeed")=>1.75,
                 ("jump","PawnTrapSpringChance")=>.25,
@@ -337,11 +336,19 @@ public sealed partial class OriginComp
             bool direct=!hit.Def.isExplosive && DirectImpact(hit);
             var blink=BenefitFor("blinkWard");
             bool phase=direct && blink!=null && blink.pulse<=PowerTick && hit.Amount>=10;
-            if(melee && HasBoon("levitate") || direct && HasBoon("blur") && Rand.Chance(.25f) || phase){
+            if(melee && HasBoon("levitate") || phase){
                 if(phase)blink.pulse=PowerTick+360;
                 hit.SetAmount(0);absorbed=true;
                 Cue(BattleCue.Dash);
                 return;
+            }
+            if(direct && hit.Amount>=8 && hit.Def.armorCategory?.defName is "Sharp" or "Blunt" &&
+               !TypedResistance.IsSpellImpact(Caster,hit) && BenefitFor("faithShield") is Benefit faith && faith.pulse<=PowerTick){
+                int mod=faith.author.GetComp<OriginComp>()?.SpellCastingMod("faithShield")??0;
+                faith.pulse=PowerTick+360;
+                hit.SetAmount(Math.Max(0,hit.Amount-10-2*Math.Max(0,mod)));
+                Cue(BattleCue.Block);
+                if(hit.Amount<=0){absorbed=true;return;}
             }
             if(BenefitFor("wardBond")?.author is Pawn partner && partner.Spawned && partner.Map==Caster.Map &&
                 partner.Position.InHorDistOf(Caster.Position,12) && partner.Faction==Caster.Faction &&

@@ -20,6 +20,11 @@ public sealed partial class OriginComp
     int KnightRank=>build?.Rank(C.Paladin)??0;
     int PledgeMax=>KnightRank>=11?3:2;
     int VeilMax=>Math.Max(1,SaveMod(Ability.WIS));
+    int SacredAccuracy=>10*Math.Max(1,SaveMod(Ability.CHA));
+    int SacredDamage=>2*Math.Max(1,SaveMod(Ability.CHA));
+    int SeaDamage=>4*Math.Max(1,SaveMod(Ability.WIS));
+    int ArcherDamage=>Math.Max(1,(GroveRank>=10?13:5)+SaveMod(Ability.WIS));
+    int ChaliceHealing=>Math.Max(1,(GroveRank>=10?5:1)+SaveMod(Ability.WIS));
 
     void ExposeDivineReview(){
         ExposeDivineFinish();
@@ -172,7 +177,7 @@ public sealed partial class OriginComp
         if(!sea && constellation=="starsDragon")return;
         if(!sea && constellation=="starsChalice"){
             var ally=NearbyInjured().OrderBy(p=>p.health.summaryHealth.SummaryHealthPercent).FirstOrDefault();
-            if(ally!=null)HealWounds(ally,GroveRank>=10?8:4);
+            if(ally!=null)HealWounds(ally,ChaliceHealing);
             return;
         }
         int count=sea && GroveRank>=14?2:1;
@@ -180,9 +185,9 @@ public sealed partial class OriginComp
             if(sea){
                 var cold=DefDatabase<DamageDef>.GetNamed("Frostbite");
                 bool saved=ReviewPass(p,"Wrath of the Sea",Ability.CON);
-                PrayerHit(p,"seaWrath",cold,saved?6:12);
+                PrayerHit(p,"seaWrath",cold,saved?SeaDamage/2:SeaDamage);
                 if(!saved && p.Spawned && !p.Downed && p.GetComp<OriginComp>() is OriginComp victim)ApplyBlow(victim,"Push");
-            }else PrayerHit(p,"starsArcher",RadiantDamage,GroveRank>=10?16:8);
+            }else PrayerHit(p,"starsArcher",RadiantDamage,ArcherDamage);
         }
     }
 
@@ -192,7 +197,7 @@ public sealed partial class OriginComp
         return Oath switch{
             GloryOath when stat=="MoveSpeed"=>1.4,
             GloryOath when stat=="CarryingCapacity"=>2,
-            DevotionOath when BladeHeld && stat=="MeleeHitChance"=>1.3,
+            DevotionOath when BladeHeld && stat is "MeleeHitChance" or "ShootingAccuracyPawn"=>1+SacredAccuracy/100d,
             _=>1
         };
     }
@@ -228,7 +233,7 @@ public sealed partial class OriginComp
                 PrayerHit(target,"mindLash",DamageDefOf.Blunt,RangerLevel>=11?10:6);
             }
             if(pledgeEnd>PowerTick && target.Spawned && !target.Dead && !target.Downed && (Oath==DevotionOath && BladeHeld || target==vowedFoe))
-                PrayerHit(target,"pledgedStrike",RadiantDamage,target==vowedFoe?12:6);
+                PrayerHit(target,"pledgedStrike",RadiantDamage,target==vowedFoe?12:SacredDamage);
         }finally{divineRider=false;}
     }
 
@@ -238,17 +243,24 @@ public sealed partial class OriginComp
         ("divineSpark","Divine Spark",46,"Within 12 cells, heal an ally's injuries or deal radiant damage to a foe. Constitution halves. Power starts at 9 + positive Wisdom modifier and increases by 4 at Cleric levels 7, 13 and 18. Auto targets foes."),
         ("turnDead","Turn Undead",FeatureArt.Boon,"Stun hostile undead within 8 cells for 6s. This includes undead colonists fighting against you. Warforged are unaffected. At Cleric 5, also deal 10 + Cleric level radiant damage. Wisdom negates."),
         ("dawnBurst","Radiance of the Dawn",FeatureArt.Fireball,"Deal 12 + Cleric level radiant damage to visible foes within 8 cells. Constitution halves."),
-        ("seaWrath","Wrath of the Sea",31,"For 30s while drafted, strike a nearby foe every 3s for 12 cold damage. A successful Constitution save halves damage and prevents a push. Reach 3 cells, rising to 5 at level 6. Strike a second foe at level 14."),
-        ("starsChalice","Starry Form · Chalice",28,"For 30s while drafted, heal the most wounded visible ally within 5 cells every 3s for 4 injury points, or 8 from level 10."),
+        ("seaWrath","Wrath of the Sea",31,"For 30s while drafted, strike a nearby foe every 3s for {0} cold damage. A Constitution save halves damage and prevents the push. Reach 3 cells, rising to 5 at level 6. Strike a second foe at level 14."),
+        ("starsChalice","Starry Form · Chalice",28,"For 30s while drafted, heal {0} injury points every 3s on the most wounded visible ally within 5 cells."),
         ("starsDragon","Starry Form · Dragon",49,"For 30s, reduce the difficulty of concentration saves by 5, or 10 from level 10."),
-        ("starsArcher","Starry Form · Archer",51,"For 30s while drafted, strike the nearest visible foe within 16 cells every 3s for 8 radiant damage, or 16 from level 10. From level 14 halve hostile sharp and blunt damage while active."),
+        ("starsArcher","Starry Form · Archer",51,"For 30s while drafted, strike the nearest visible foe within 16 cells every 3s for {0} radiant damage. From level 14, halve hostile sharp and blunt damage while active."),
         ("natureVeil","Nature's Veil",62,"Interrupt foes aiming at you. For 6s gain 60% hunting stealth and take 75% less direct ranged damage from foes. Uses equal Wisdom modifier, minimum one."),
         ("abjureFoes","Abjure Foes",FeatureArt.Boon,"Frighten the closest visible foes within 8 cells for 5s. Affect up to your Charisma modifier, minimum one. Wisdom negates."),
-        ("sacredBlade","Sacred Weapon",FeatureArt.Attack,"For 30s gain 30% melee hit chance and add 6 radiant damage to weapon hits. Ends if you put the weapon away."),
+        ("sacredBlade","Sacred Weapon",FeatureArt.Attack,"For 30s, gain {0}% melee and shooting accuracy. Weapon hits deal {1} extra radiant damage. Putting the weapon away ends the effect."),
         ("peerless","Peerless Athlete",41,"For 30s move 40% faster and carry twice as much."),
         ("xmEfreet","Efreeti's Gift",FeatureArt.Fireball,"Spend Channel Divinity to add 8 fire damage to weapon hits for 30 seconds, at most once every 3 seconds."),
         ("rootsOath","Nature's Wrath",31,"Restrain visible foes within 4 cells for 3s. They can attack at −4 accuracy and have disadvantage on Dexterity saves. Strength negates."),
         ("vowFoe","Vow of Enmity",49,"Choose a foe within 12 cells. For 30s your weapon hits deal 12 extra radiant damage against it. When it falls, the vow passes to the nearest visible foe in range for the remaining duration.")
+    };
+    string ReviewDescription(string id,string text)=>id switch{
+        "seaWrath"=>string.Format(text,SeaDamage),
+        "starsArcher"=>string.Format(text,ArcherDamage),
+        "starsChalice"=>string.Format(text,ChaliceHealing),
+        "sacredBlade"=>string.Format(text,SacredAccuracy,SacredDamage),
+        _=>text
     };
     IEnumerable<CombatAction> DivineReviewActions(){
         foreach(var action in DivineFinishActions())yield return action;
@@ -272,7 +284,7 @@ public sealed partial class OriginComp
             string cost=pool switch{"shape"=>"Wild Shape","channel"=>"Cleric Channel Divinity","paladinChannel"=>"Paladin Channel Divinity",_=>"Nature's Veil"};
             yield return new CombatAction{
                 Id=id,Name=name,Kind=TrayKind.Martial,Icon=icon,CanReserve=true,
-                Description=text+"\nCost   ·   1 "+cost+"   ·   "+(ChargeDelay(pool)==SlotDay?"24":"6")+"h recovery\nShared 6s cooldown with other invocations.",
+                Description=ReviewDescription(id,text)+"\nCost   ·   1 "+cost+"   ·   "+(ChargeDelay(pool)==SlotDay?"24":"6")+"h recovery\nShared 6s cooldown with other invocations.",
                 Count=ReviewEnd(id)>PowerTick?Remaining(ReviewEnd(id)):$"{Charges(pool,max)}/{max}",
                 Disabled=ReviewProblem(id)??(id is "turnDead" or "abjureFoes" or "dawnBurst" or "rootsOath" && ReviewArea(id).Length==0?"No eligible foes in reach.":null),
                 Policy=id=="preserveLife"?"Treat downed / bleeding or downed / any eligible allies.":"Engaged enemy within 4 / 8 / 16 cells. Area powers require 3 / 2 / 1 eligible foes.",

@@ -11,6 +11,12 @@ public sealed partial class OriginComp
     internal void ProbeDivineReview(Action<bool,string> check){
         using(TypedResistance.Spell(Caster,Caster,RadiantDamage,"blessedStrike"))
             check(TypedResistance.Classify(Caster,new DamageInfo(RadiantDamage,8,instigator:Caster))==DamageFamily.Radiant,"Blessed Strikes use radiant class damage");
+        var savedOrigin=origin;
+        void Scores(int wis,int cha){
+            origin=new Block {Kind="Test",Base=new[]{10,10,10,10,wis,cha}};
+            origin.Combine();
+            Invalidate();
+        }
         var old=(build,usedCharges,devotionLock,cloakEnd,circleEnd,circlePulse,pledgeEnd,vowedFoe,blessedOn);
         var backup=(doubleEnd,doublePulse,doubleCell,doubleMap,flareReadyEnd,flareAlly,sacredWeapon,constellation);
         void Train(C c,string sub,int rank){
@@ -76,7 +82,23 @@ public sealed partial class OriginComp
             pledgeEnd=PowerTick;
             TickDivineReview();
             check(DivineReviewFactor("MoveSpeed")==1,"Oath power expires");
+            if(RimDndMod.Settings.mode!=WorldMode.Neutral && !HasForm){
+                Train(C.Druid,"Stars",3);
+                Scores(16,16);
+                check(ArcherDamage==8 && ChaliceHealing==4 && SeaDamage==12 && FlareProtection==12 &&
+                    SacredAccuracy==30 && SacredDamage==6 && GloryProtection==50,"Divine powers retain their +3 baseline");
+                Scores(20,12);
+                check(ArcherDamage==10 && ChaliceHealing==6 && SeaDamage==20 && FlareProtection==14 &&
+                    SacredAccuracy==10 && SacredDamage==2 && GloryProtection==40,"Wisdom and Charisma scale independently");
+                Train(C.Druid,"Stars",10);
+                check(ArcherDamage==18 && ChaliceHealing==10,"Twinkling Constellations retain Wisdom");
+                Train(C.Druid,"Stars",3);
+                Scores(4,4);
+                check(ArcherDamage==2 && ChaliceHealing==1 && SeaDamage==4 && GloryProtection==40 &&
+                    SacredAccuracy==10 && SacredDamage==2,"Divine powers retain positive minimums");
+            }
         }finally{
+            origin=savedOrigin;
             (doubleEnd,doublePulse,doubleCell,doubleMap,flareReadyEnd,flareAlly,sacredWeapon,constellation)=backup;
             (build,usedCharges,devotionLock,cloakEnd,circleEnd,circlePulse,pledgeEnd,vowedFoe,blessedOn)=old;
             Invalidate();

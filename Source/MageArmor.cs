@@ -65,6 +65,6 @@ internal static class MageArmor
             new CodeInstruction(OpCodes.Ldarg_1),new CodeInstruction(OpCodes.Ldc_R4,.001f),
             new CodeInstruction(OpCodes.Bge_Un,natural),new CodeInstruction(OpCodes.Ldc_R4,0f),new CodeInstruction(OpCodes.Ret)
         });
-        return code;
+        return Barkskin.ArmorPass(code,3);
     }
 }

@@ -4,4 +4,7 @@
   <RR_BreathLine>吐息沿直线延伸12格。</RR_BreathLine>
   <RR_BreathCone>吐息覆盖前方9格的锥形区域。</RR_BreathCone>
   <RR_BreathTray>请在武技栏中使用龙息。</RR_BreathTray>
+  <RR_BreathName>{0}吐息</RR_BreathName>
+  <RR_BreathDamage>范围内可见的敌人受到{0}点{1}伤害。通过敏捷豁免（难度{2}）则伤害减半。冷却6秒。</RR_BreathDamage>
+  <RR_BreathPoison>范围内可见的敌人最多积累{0}%毒素。通过敏捷豁免（难度{1}）则毒素积累减半。冷却6秒。</RR_BreathPoison>
 </LanguageData>

@@ -50,7 +50,8 @@ internal static class DragonBody
         // Storm travels straight through the target, within half a cell of its axis.
         return line ? 4*cross*cross<=axis.LengthHorizontalSquared : System.Math.Abs(cross)<=dot*.58f;
     }
-    internal static void Exhale(Pawn p,Pawn target,Pawn[] foes,int damage,D element=D.Fire,bool? line=null){
+    internal static void Exhale(Pawn p,Pawn target,Pawn[] foes,int damage,D element=D.Fire,bool? line=null,
+        System.Func<Pawn,int,int> resolveDamage=null){
         var map=p.Map;
         var from=p.Position;
         var axis=target.Position-from;
@@ -60,9 +61,12 @@ internal static class DragonBody
             var to=foe.Position-from;
             if(!InBreath(axis,to,line??(element==D.Lightning)))continue;
             CombatFeedback.Play(Cue(element),foe.DrawPos,map,false);
+            // A racial breath resolves a separate save for each foe inside its actual footprint.
+            int amount=resolveDamage?.Invoke(foe,damage)??damage;
+            if(amount<=0)continue;
             if(element==D.Poison){
                 if(!foe.RaceProps.IsFlesh)continue;
-                float exposure=.01f*damage*UnityEngine.Mathf.Clamp01(1-foe.GetStatValue(StatDefOf.ToxicResistance))
+                float exposure=.01f*amount*UnityEngine.Mathf.Clamp01(1-foe.GetStatValue(StatDefOf.ToxicResistance))
                     *(foe.GetComp<OriginComp>()?.VenomFactor??1f);
                 if(exposure>0)HealthUtility.AdjustSeverity(foe,HediffDefOf.ToxicBuildup,exposure);
                 continue;
@@ -75,7 +79,7 @@ internal static class DragonBody
             // Only a conjured dragon's flame counts as a spell.
             string tag=p is SummonedPawn?"fireball":null;
             using(var scope=tag==null?null:TypedResistance.Spell(foe,p,wound,tag)){
-                var hit=foe.TakeDamage(new DamageInfo(wound,damage,.35f,-1,p));
+                var hit=foe.TakeDamage(new DamageInfo(wound,amount,.35f,-1,p));
                 if(element==D.Cold && hit.totalDamageDealt>0 && foe.Spawned && !foe.Dead)
                     foe.stances?.stagger.StaggerFor(120,.5f);
             }

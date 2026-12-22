@@ -79,7 +79,7 @@
   <RRText_8_colony_hours_3fc6be6ca>8 colony hours</RRText_8_colony_hours_3fc6be6ca>
   <RRText_8_seconds_04ccd7191>8 seconds</RRText_8_seconds_04ccd7191>
   <RRText_9_cells_DC_14_74f9ee3dc>9 cells · DC 14 CON · restrain for 4s</RRText_9_cells_DC_14_74f9ee3dc>
-  <RRText_A_12_point_barrier_63e6639d8>A 12-point barrier absorbs the remaining blow and lasts 6s.</RRText_A_12_point_barrier_63e6639d8>
+  <RRText_A_12_point_barrier_63e6639d8>A {0}-point ward absorbs the remaining blow and lasts 6s.</RRText_A_12_point_barrier_63e6639d8>
   <RRText_A_barrier_of_force_1fc16c53f>A barrier of force rises across your line of sight. Each of its five solid panels has 2,400 durability. Leave room to walk around it.</RRText_A_barrier_of_force_1fc16c53f>
   <RRText_A_barrier_springs_up_49a2ea59d>A barrier springs up before you. If you raise it in response to a blow, it protects you from that blow as well.</RRText_A_barrier_springs_up_49a2ea59d>
   <RRText_A_bead_of_flame_c268fbe0c>A bead of flame detonates after 6 seconds for 100 fire damage and ignites the area. Breaking concentration before detonation quenches the spark.</RRText_A_bead_of_flame_c268fbe0c>
@@ -97,11 +97,11 @@
   <RRText_A_cone_of_fire_e5c95dd88>A cone of fire erupts from your hands toward a nearby foe. Creatures within the 5-cell cone take 18 fire damage. The flames can ignite the ground.</RRText_A_cone_of_fire_e5c95dd88>
   <RRText_A_conscious_caster_must_c1cc9de47>A conscious caster must have Teleport prepared.</RRText_A_conscious_caster_must_c1cc9de47>
   <RRText_A_creature_briefly_slips_e768c933a>A creature briefly slips out of reach. Once every 6 seconds, the first direct hostile hit of at least 10 damage misses it.</RRText_A_creature_briefly_slips_e768c933a>
-  <RRText_A_creature_glimpses_the_aa745adba>A creature glimpses the future. It gains +5 on saving throws, attacks with 35% more accuracy and takes half damage. Allies warn you of the next scheduled threat on their map due before the spell ends.</RRText_A_creature_glimpses_the_aa745adba>
+  <RRText_A_creature_glimpses_the_aa745adba>Glimpse the future. Gain +5 on saves, 35% more accuracy and 35 percentage points of evasion against direct physical attacks. The spell warns of the next scheduled threat on your map before it ends.</RRText_A_creature_glimpses_the_aa745adba>
   <RRText_A_creature_speaks_with_57364330f>A creature speaks with preternatural confidence. Double its negotiation ability, social impact and arrest success.</RRText_A_creature_speaks_with_57364330f>
   <RRText_A_creature_vanishes_from_eec8eab76>A creature vanishes from enemy target searches, breaking hostile aim. It can attack and cast without ending the spell. Truesight can pierce the veil.</RRText_A_creature_vanishes_from_eec8eab76>
-  <RRText_A_creature_s_outline_b1855927b>A creature’s outline wavers. Each direct attack from a hostile pawn has a 25% chance to miss it.</RRText_A_creature_s_outline_b1855927b>
-  <RRText_A_creature_s_skin_fda61595b>A creature’s skin takes on the grain of tough bark. It takes 20% less damage and resists stagger for half its usual duration.</RRText_A_creature_s_skin_fda61595b>
+  <RRText_A_creature_s_outline_b1855927b>The creature’s outline wavers. Gain 25 percentage points of evasion against direct physical attacks. Critical hits pierce the illusion.</RRText_A_creature_s_outline_b1855927b>
+  <RRText_A_creature_s_skin_fda61595b>Bark hardens the creature’s skin to the strength of an armorskin gland. Stronger natural or worn armor takes precedence. Stagger duration is halved.</RRText_A_creature_s_skin_fda61595b>
   <RRText_A_creature_s_stride_6e5994efd>A creature’s stride lengthens until it can run twice as fast.</RRText_A_creature_s_stride_6e5994efd>
   <RRText_A_deluge_batters_your_e58212955>A deluge batters your foe and nearby creatures within 6 cells for 42 bludgeoning damage. Each wave pushes them up to 2 cells away. Another wave follows every 3 seconds.</RRText_A_deluge_batters_your_e58212955>
   <RRText_A_direct_hit_opens_5dfa76ba8>A direct hit opens a 10-second window for one free Misty Step.</RRText_A_direct_hit_opens_5dfa76ba8>
@@ -130,7 +130,7 @@
   <RRText_A_hellhound_steps_through_636786c2b>A hellhound steps through a veil of embers. Its tail draws fire from the home area and kindles its claws in battle. It carries supplies in its jaws.</RRText_A_hellhound_steps_through_636786c2b>
   <RRText_A_labyrinth_traps_one_d45e9429d>A labyrinth traps one foe. It stays in its cell, unable to act or suffer direct damage. After 3 seconds it can begin finding its way out.</RRText_A_labyrinth_traps_one_d45e9429d>
   <RRText_A_mantle_of_basalt_6075b83b8>A mantle of basalt rises around a living core. The elemental mines designated rock and hauls supplies. You can call one elemental at a time.</RRText_A_mantle_of_basalt_6075b83b8>
-  <RRText_A_mantle_of_light_e0f4ffb0b>A mantle of light settles on one creature. It takes 30% less damage.</RRText_A_mantle_of_light_e0f4ffb0b>
+  <RRText_A_mantle_of_light_e0f4ffb0b>A shield of light turns aside a direct physical hit of 8 or more damage. It blocks 10 damage plus twice your positive spellcasting modifier, then reforms after 6 seconds while you concentrate.</RRText_A_mantle_of_light_e0f4ffb0b>
   <RRText_A_melee_hit_deals_a428654b2>A melee hit deals 14 extra fire damage without setting the ground ablaze. Recharges in 6 seconds.</RRText_A_melee_hit_deals_a428654b2>
   <RRText_A_melee_hit_increases_2e009ad9c>A melee hit increases your movement speed by another 50% for 3s, once every 6s. The usual 25% movement bonus always applies.</RRText_A_melee_hit_increases_2e009ad9c>
   <RRText_A_melee_hit_pins_2c15e582b>A melee hit pins a foe for 2 seconds. Recharges in 6 seconds.</RRText_A_melee_hit_pins_2c15e582b>
@@ -205,7 +205,7 @@
   <RRText_Ability_scores_0bb0bfcc3>Ability scores</RRText_Ability_scores_0bb0bfcc3>
   <RRText_Abjuration_5437e640e>Abjuration</RRText_Abjuration_5437e640e>
   <RRText_Abjuration_Savant_d390ca47d>Abjuration Savant</RRText_Abjuration_Savant_d390ca47d>
-  <RRText_Abjuration_spells_build_a_f7a8f2932>Abjuration spells build a ward against direct hits. Each spell adds 12 protection per spell rank, up to 10 + four times your Wizard level.</RRText_Abjuration_spells_build_a_f7a8f2932>
+  <RRText_Abjuration_spells_build_a_f7a8f2932>Each rank of an Abjuration spell adds 12 points to your ward against direct hits. The ward holds up to four times your Wizard level plus twice your Intelligence modifier (minimum modifier +1).</RRText_Abjuration_spells_build_a_f7a8f2932>
   <RRText_Abjuration_spells_take_25_5986d45e4>Abjuration spells take 25% less time to cast.</RRText_Abjuration_spells_take_25_5986d45e4>
   <RRText_Abjure_Foes_b7eba68c1>Abjure Foes</RRText_Abjure_Foes_b7eba68c1>
   <RRText_Absorb_new_knowledge_at_608fd0320>Absorb new knowledge at an extraordinary pace.</RRText_Absorb_new_knowledge_at_608fd0320>
@@ -1196,7 +1196,7 @@
   <RRText_Draconic_Flight_bfa8a10a3>Draconic Flight</RRText_Draconic_Flight_bfa8a10a3>
   <RRText_Draconic_Resilience_afe344c52>Draconic Resilience</RRText_Draconic_Resilience_afe344c52>
   <RRText_Draconic_Spells_82d362fc2>Draconic Spells</RRText_Draconic_Spells_82d362fc2>
-  <RRText_Draconic_scales_reduce_damage_288269949>Draconic scales reduce damage from attacks by 25%.</RRText_Draconic_scales_reduce_damage_288269949>
+  <RRText_Draconic_scales_reduce_damage_288269949>Draconic scales grant 70% of an armorskin gland’s protection, plus 10 percentage points per positive Charisma modifier (up to 140%). Stronger armor takes precedence.</RRText_Draconic_scales_reduce_damage_288269949>
   <RRText_Draconic_ward_496f4cefe>Draconic ward</RRText_Draconic_ward_496f4cefe>
   <RRText_Draconic_ward_0_177c618f3>Draconic ward {0}</RRText_Draconic_ward_0_177c618f3>
   <RRText_Draft_23d33e22a>Draft</RRText_Draft_23d33e22a>
@@ -1534,11 +1534,11 @@
   <RRText_For_30_seconds_mine_f582f351f>For 30 seconds, mine twice as fast and sense hidden hostiles within 12 cells, even through walls. Disrupts invisibility and veils.</RRText_For_30_seconds_mine_f582f351f>
   <RRText_For_30_seconds_raise_0604e676e>For 30 seconds, raise spell save DCs by 2 and fire projectile damage by 4. Two uses per day.</RRText_For_30_seconds_raise_0604e676e>
   <RRText_For_30_seconds_treat_6aef77eca>For 30 seconds, treat saving throw rolls below 10 as 10.</RRText_For_30_seconds_treat_6aef77eca>
-  <RRText_For_30s_gain_30_196aea9b5>For 30s gain 30% melee hit chance and add 6 radiant damage to weapon hits. Ends if you put the weapon away.</RRText_For_30s_gain_30_196aea9b5>
+  <RRText_For_30s_gain_30_196aea9b5>For 30s, gain {0}% melee and shooting accuracy. Weapon hits deal {1} extra radiant damage. Putting the weapon away ends the effect.</RRText_For_30s_gain_30_196aea9b5>
   <RRText_For_30s_move_40_8a88bdfb5>For 30s move 40% faster and carry twice as much.</RRText_For_30s_move_40_8a88bdfb5>
-  <RRText_For_30s_while_drafted_e9738ecb6>For 30s while drafted, heal the most wounded visible ally within 5 cells every 3s for 4 injury points, or 8 from level 10.</RRText_For_30s_while_drafted_e9738ecb6>
-  <RRText_For_30s_while_drafted_51b5957aa>For 30s while drafted, strike a nearby foe every 3s for 12 cold damage. A successful Constitution save halves damage and prevents a push. Reach 3 cells, rising to 5 at level 6. Strike a second foe at level 14.</RRText_For_30s_while_drafted_51b5957aa>
-  <RRText_For_30s_while_drafted_e5a3e7cb8>For 30s while drafted, strike the nearest visible foe within 16 cells every 3s for 8 radiant damage, or 16 from level 10. From level 14 halve hostile sharp and blunt damage while active.</RRText_For_30s_while_drafted_e5a3e7cb8>
+  <RRText_For_30s_while_drafted_e9738ecb6>For 30s while drafted, heal {0} injury points every 3s on the most wounded visible ally within 5 cells.</RRText_For_30s_while_drafted_e9738ecb6>
+  <RRText_For_30s_while_drafted_51b5957aa>For 30s while drafted, strike a nearby foe every 3s for {0} cold damage. A Constitution save halves damage and prevents the push. Reach 3 cells, rising to 5 at level 6. Strike a second foe at level 14.</RRText_For_30s_while_drafted_51b5957aa>
+  <RRText_For_30s_while_drafted_e5a3e7cb8>For 30s while drafted, strike the nearest visible foe within 16 cells every 3s for {0} radiant damage. From level 14, halve hostile sharp and blunt damage while active.</RRText_For_30s_while_drafted_e5a3e7cb8>
   <RRText_For_30s_reduce_the_ec1428f97>For 30s, reduce the difficulty of concentration saves by 5, or 10 from level 10.</RRText_For_30s_reduce_the_ec1428f97>
   <RRText_For_3s_deflect_up_d0768e17c>For 3s, deflect up to {0} damage from the next physical hit. A successful block uses the 6s reaction recovery.</RRText_For_3s_deflect_up_d0768e17c>
   <RRText_For_6_seconds_double_12e0c4af3>For 6 seconds, double your movement speed and gain {0} temporary hit points. A stronger pool takes precedence.</RRText_For_6_seconds_double_12e0c4af3>
@@ -1705,7 +1705,7 @@
   <RRText_Hallucinatory_Terrain_e3d2924bc>Hallucinatory Terrain</RRText_Hallucinatory_Terrain_e3d2924bc>
   <RRText_Halt_lose_all_actions_2c3d508b1>Halt · lose all actions</RRText_Halt_lose_all_actions_2c3d508b1>
   <RRText_Halted_b640d1316>Halted</RRText_Halted_b640d1316>
-  <RRText_Halve_a_direct_hit_3c0ab0f4e>Halve a direct hit against your protected ally within 6 cells. If the attacker is next to you, strike back for 12 radiant damage. Uses your reaction every 6s.</RRText_Halve_a_direct_hit_3c0ab0f4e>
+  <RRText_Halve_a_direct_hit_3c0ab0f4e>Reduce a direct hit against your protected ally within 6 cells by {0}%. If the attacker is adjacent to you, strike back for 12 radiant damage. Uses your reaction every 6s.</RRText_Halve_a_direct_hit_3c0ab0f4e>
   <RRText_Halve_a_visible_hostile_a12514f58>Halve a visible hostile hit against you or an ally within 9 cells. Uses per day equal your Wisdom modifier, minimum one.</RRText_Halve_a_visible_hostile_a12514f58>
   <RRText_Halve_damage_of_your_9fdd1cf35>Halve damage of your ancestral type and increase melee damage and mining speed.</RRText_Halve_damage_of_your_9fdd1cf35>
   <RRText_Halve_movement_for_3_d6f01f686>Halve movement for 3 seconds.</RRText_Halve_movement_for_3_d6f01f686>
@@ -2666,7 +2666,7 @@
   <RRText_Projectile_6685f5267>Projectile</RRText_Projectile_6685f5267>
   <RRText_Prone_8ea3d1209>Prone</RRText_Prone_8ea3d1209>
   <RRText_Prone_1_5s_CON_e960eee8c>Prone · 1.5s · CON save</RRText_Prone_1_5s_CON_e960eee8c>
-  <RRText_Protect_an_ally_within_7b3566180>Protect an ally within 6 cells. Every 6 seconds halve a hostile hit and counterattack in melee reach.</RRText_Protect_an_ally_within_7b3566180>
+  <RRText_Protect_an_ally_within_7b3566180>Every 6 seconds, reduce one direct hit against an ally within 6 cells by 35% plus 5 percentage points per Charisma modifier (minimum 40%, maximum 75%). Strike back for 12 radiant damage if adjacent to the attacker.</RRText_Protect_an_ally_within_7b3566180>
   <RRText_Protect_the_chosen_creature_64da8a46d>Protect the chosen creature and visible allies within 4 cells against spell damage. Other effects, including restraints and hostile transformations, can still reach them.</RRText_Protect_the_chosen_creature_64da8a46d>
   <RRText_Protecting_0ea79ff48>Protecting   ·</RRText_Protecting_0ea79ff48>
   <RRText_Protection_0f8cc4f34>Protection</RRText_Protection_0f8cc4f34>
@@ -2761,7 +2761,7 @@
   <RRText_Rank_0_1_n_337031be4>Rank {0}   ·   {1}\n</RRText_Rank_0_1_n_337031be4>
   <RRText_Rank_0_slots_0be9abf2f>Rank {0} slots</RRText_Rank_0_slots_0be9abf2f>
   <RRText_Rank_0_91db25589>Rank {0} ·</RRText_Rank_0_91db25589>
-  <RRText_Ranked_Warlock_spells_grant_42ae1b5e7>Ranked Warlock spells grant temporary HP equal to your Warlock level for 30 seconds. Heal faster and withstand more pain.</RRText_Ranked_Warlock_spells_grant_42ae1b5e7>
+  <RRText_Ranked_Warlock_spells_grant_42ae1b5e7>When you cast a ranked Warlock spell, gain temporary HP equal to your Warlock level plus your Charisma modifier (minimum 1) for 30 seconds. Heal faster and withstand more pain.</RRText_Ranked_Warlock_spells_grant_42ae1b5e7>
   <RRText_Rapid_strikes_mobility_and_f7d14b72f>Rapid strikes, mobility and projectile defense.</RRText_Rapid_strikes_mobility_and_f7d14b72f>
   <RRText_Rat_Boomrat_31edf3d83>Rat Boomrat</RRText_Rat_Boomrat_31edf3d83>
   <RRText_Ray_of_Enfeeblement_f8d229eae>Ray of Enfeeblement</RRText_Ray_of_Enfeeblement_f8d229eae>
@@ -2889,7 +2889,7 @@
   <RRText_Repeat_saves_933bcf746>Repeat saves</RRText_Repeat_saves_933bcf746>
   <RRText_Replace_a_spell_dc967820b>Replace a spell…</RRText_Replace_a_spell_dc967820b>
   <RRText_Replace_all_six_scores_663336a10>Replace all six scores. Hostile creatures can resist with Wisdom.</RRText_Replace_all_six_scores_663336a10>
-  <RRText_Replace_the_2_damage_2f9c99dd1>Replace the +2 damage bonus to fire projectiles with your Intelligence modifier, with a minimum of +5.</RRText_Replace_the_2_damage_2f9c99dd1>
+  <RRText_Replace_the_2_damage_2f9c99dd1>Fire Bolt and each beam of Scorching Ray gain your Intelligence modifier as bonus damage (minimum +2). This replaces Potent Cantrip’s +2. Fire Bolt keeps its usual casting modifier.</RRText_Replace_the_2_damage_2f9c99dd1>
   <RRText_Replace_0_s_classes_e5738202f>Replace {0}’s classes and choices?\n\n{1}  →  {2}\n\nThis spends the one-time rebuild. Level and earned XP are preserved.</RRText_Replace_0_s_classes_e5738202f>
   <RRText_Requires_63c2178c3>Requires</RRText_Requires_63c2178c3>
   <RRText_Requires_1_Focus_777cc649c>Requires 1 Focus.</RRText_Requires_1_Focus_777cc649c>
@@ -3291,14 +3291,14 @@
   <RRText_Spend_Channel_Divinity_for_f404a39bb>Spend Channel Divinity for a 10-second aura. Allies in sight within 9 cells gain +4 melee and shooting ratings.</RRText_Spend_Channel_Divinity_for_f404a39bb>
   <RRText_Spend_Channel_Divinity_to_246dceb68>Spend Channel Divinity to deal 12 plus your Cleric level in radiant damage to visible foes within 8 cells. Constitution halves.</RRText_Spend_Channel_Divinity_to_246dceb68>
   <RRText_Spend_Channel_Divinity_to_cd54b0077>Spend Channel Divinity to frighten visible foes within 8 cells for 5 seconds. Affect up to your Charisma modifier, minimum one. Wisdom negates.</RRText_Spend_Channel_Divinity_to_cd54b0077>
-  <RRText_Spend_Channel_Divinity_to_2483396bb>Spend Channel Divinity to gain 30% melee hit chance and 6 extra radiant damage on weapon hits for 30 seconds. Changing weapons ends the effect.</RRText_Spend_Channel_Divinity_to_2483396bb>
+  <RRText_Spend_Channel_Divinity_to_2483396bb>Spend Channel Divinity to bless your weapon for 30 seconds. Each point of your Charisma modifier (minimum 1) grants 10% melee and shooting accuracy and adds 2 radiant damage on a hit. Changing weapons ends the effect.</RRText_Spend_Channel_Divinity_to_2483396bb>
   <RRText_Spend_Channel_Divinity_to_94861530d>Spend Channel Divinity to mend an ally or sear a foe within 12 cells. The effect grows at levels 7, 13 and 18.</RRText_Spend_Channel_Divinity_to_94861530d>
   <RRText_Spend_Channel_Divinity_to_d21dada58>Spend Channel Divinity to move 40% faster and carry twice as much for 30 seconds.</RRText_Spend_Channel_Divinity_to_d21dada58>
   <RRText_Spend_Channel_Divinity_to_106b18514>Spend Channel Divinity to restrain visible foes within 4 cells for 3 seconds. They cannot move, take −4 accuracy and have disadvantage on Dexterity saves. Strength negates.</RRText_Spend_Channel_Divinity_to_106b18514>
   <RRText_Spend_Channel_Divinity_to_a79545848>Spend Channel Divinity to single out one foe within 12 cells. For 30 seconds your weapon hits deal 12 extra radiant damage to that foe. When it falls, the vow passes to the closest visible foe within 12 cells for the remaining duration.</RRText_Spend_Channel_Divinity_to_a79545848>
   <RRText_Spend_Channel_Divinity_to_3aaca61da>Spend Channel Divinity to stun hostile shamblers, ghouls and bound dead within 8 cells for 6 seconds. Wisdom negates.</RRText_Spend_Channel_Divinity_to_3aaca61da>
-  <RRText_Spend_Wild_Shape_to_dc35ff4cd>Spend Wild Shape to channel one constellation for 30 seconds. Archer strikes foes, Chalice heals allies and Dragon steadies concentration. Taking another form ends the effect.</RRText_Spend_Wild_Shape_to_dc35ff4cd>
-  <RRText_Spend_Wild_Shape_to_f04f2232f>Spend Wild Shape to lash one foe within 3 cells every 3 seconds for 30 seconds while drafted. Deal 12 cold damage. Constitution halves.</RRText_Spend_Wild_Shape_to_f04f2232f>
+  <RRText_Spend_Wild_Shape_to_dc35ff4cd>Spend Wild Shape to channel one constellation for 30 seconds. Archer deals 5 + your Wisdom modifier radiant damage. Chalice heals 1 + your Wisdom modifier injury points. Both have a minimum of 1. Dragon steadies concentration. Taking another form ends the effect.</RRText_Spend_Wild_Shape_to_dc35ff4cd>
+  <RRText_Spend_Wild_Shape_to_f04f2232f>Spend Wild Shape to lash one foe within 3 cells every 3 seconds for 30 seconds while drafted. Deal cold damage equal to four times your Wisdom modifier, minimum 4. A Constitution save halves the damage and prevents the push.</RRText_Spend_Wild_Shape_to_f04f2232f>
   <RRText_Spend_a_reaction_and_451b1637e>Spend a reaction and 1 Sorcery Point to add 1d4 to a visible ally's saving throw within 10 cells when they fail by 4 or less.</RRText_Spend_a_reaction_and_451b1637e>
   <RRText_Spend_a_use_to_2f584147a>Spend a use to invoke your oath. Two uses, rising to three at level 11. Each returns after 6 colony hours.</RRText_Spend_a_use_to_2f584147a>
   <RRText_Spend_one_Channel_Divinity_a73780e01>Spend one Channel Divinity instead of a slot on your next Bless or Spiritual Weapon at base rank. Press again to cancel.</RRText_Spend_one_Channel_Divinity_a73780e01>
@@ -3484,7 +3484,7 @@
   <RRText_Terra_16d3aee85>Terra</RRText_Terra_16d3aee85>
   <RRText_Thaumaturge_e9864bc22>Thaumaturge</RRText_Thaumaturge_e9864bc22>
   <RRText_Thaumaturgy_fc8873d34>Thaumaturgy</RRText_Thaumaturgy_fc8873d34>
-  <RRText_The_Archer_now_deals_82b3c8982>The Archer now deals 16 radiant damage.</RRText_The_Archer_now_deals_82b3c8982>
+  <RRText_The_Archer_now_deals_82b3c8982>Archer now deals 13 + your Wisdom modifier radiant damage. Chalice heals 5 + your Wisdom modifier injury points.</RRText_The_Archer_now_deals_82b3c8982>
   <RRText_The_Broken_Keep_a75aa9297>The Broken Keep</RRText_The_Broken_Keep_a75aa9297>
   <RRText_The_Lantern_Vault_1e81cd09d>The Lantern Vault</RRText_The_Lantern_Vault_1e81cd09d>
   <RRText_The_Monster_s_Hoard_913b773fc>The Monster’s Hoard</RRText_The_Monster_s_Hoard_913b773fc>
@@ -3774,7 +3774,7 @@
   <RRText_Warden_d0b96381e>Warden</RRText_Warden_d0b96381e>
   <RRText_Warding_Bond_270994332>Warding Bond</RRText_Warding_Bond_270994332>
   <RRText_Warding_Flare_a6eb20db9>Warding Flare</RRText_Warding_Flare_a6eb20db9>
-  <RRText_Warding_Flare_also_grants_f654107cd>Warding Flare also grants a 12-point ward for 6 seconds.</RRText_Warding_Flare_also_grants_f654107cd>
+  <RRText_Warding_Flare_also_grants_f654107cd>Warding Flare also shields the target for 6 seconds. The ward absorbs 9 + your Wisdom modifier damage, minimum 1.</RRText_Warding_Flare_also_grants_f654107cd>
   <RRText_Warg_67ddc7ae8>Warg</RRText_Warg_67ddc7ae8>
   <RRText_Warlock_063f34239>Warlock</RRText_Warlock_063f34239>
   <RRText_Warlock_Wizard_b8446d6b4>Warlock Wizard</RRText_Warlock_Wizard_b8446d6b4>
@@ -3919,8 +3919,8 @@
   <RRText_Within_3_seconds_of_822f191c6>Within 3 seconds of taking damage, wreathe the last attacker in flames for 22 fire damage. A higher Pact slot adds 8 damage per additional rank.</RRText_Within_3_seconds_of_822f191c6>
   <RRText_Within_5s_of_combat_c77173460>Within 5s of combat at or below 50 / 70 / 90% health.</RRText_Within_5s_of_combat_c77173460>
   <RRText_Within_guarding_range_d519a611e>Within guarding range</RRText_Within_guarding_range_d519a611e>
-  <RRText_Without_torso_armor_resist_01dd1188d>Without torso armor, resist 10% of attack damage plus 2.5 percentage points per combined Dexterity and Constitution modifier, up to 45%. Clothing, helmets and shield belts are allowed.</RRText_Without_torso_armor_resist_01dd1188d>
-  <RRText_Without_torso_armor_resist_c252df3cb>Without torso armor, resist 10% of attack damage plus 2.5 percentage points per combined Dexterity and Wisdom modifier, up to 45%. Use the better defense if you also have Barbarian training.</RRText_Without_torso_armor_resist_c252df3cb>
+  <RRText_Without_torso_armor_resist_01dd1188d>Without torso armor, reduce sharp and blunt physical damage by 10% plus 5 percentage points per positive Constitution modifier, up to 45%. Dexterity improves dodge separately.</RRText_Without_torso_armor_resist_01dd1188d>
+  <RRText_Without_torso_armor_resist_c252df3cb>Without torso armor, add 2 plus your positive Wisdom modifier to melee dodge and twice that many points to ranged evasion. With Barbarian training, use this defense only when Wisdom exceeds Constitution.</RRText_Without_torso_armor_resist_c252df3cb>
   <RRText_Wizard_127a661b8>Wizard</RRText_Wizard_127a661b8>
   <RRText_Wizard_INT_55d15a283>Wizard · INT</RRText_Wizard_INT_55d15a283>
   <RRText_Woe_danger_approaches_6173801f7>Woe · danger approaches.</RRText_Woe_danger_approaches_6173801f7>
@@ -4631,7 +4631,7 @@
   <RRText_Conversion0>Basic critical hits</RRText_Conversion0>
   <RRText_Conversion1>Hostile physical attacks have a 5% chance to deal double damage. Champions use their own chance. Combat Extended handles its own melee criticals.</RRText_Conversion1>
   <RRText_Conversion2>Ranged evasion</RRText_Conversion2>
-  <RRText_Conversion3>Each point of Dexterity modifier above the species baseline adds 2 percentage points of ranged evasion. Haste and Bladesong also help. Maximum 35%.</RRText_Conversion3>
+  <RRText_Conversion3>Each Dexterity modifier above the species baseline adds 5 percentage points. Evasion caps at 60%. Shooting above 10 counters up to 10 points. Critical hits bypass evasion.</RRText_Conversion3>
   <RRText_Conversion4>Experimental body HP for new colonies</RRText_Conversion4>
   <RRText_Conversion5>New colonies only. Class levels increase body part health and healing instead of reducing damage. This choice stays with the save.</RRText_Conversion5>
   <RRText_Conversion6>Warning! Health mods can multiply these effects. Rebuilding a class or removing the mod can leave damaged limbs above their new injury limit. Back up your save.</RRText_Conversion6>
@@ -4640,6 +4640,6 @@
   <RRText_Conversion9>All eligible</RRText_Conversion9>
   <RRText_Conversion10>Body HP</RRText_Conversion10>
   <RRText_Conversion11>Class levels scale body health and healing. Constitution still reduces incoming damage.</RRText_Conversion11>
-  <RRText_ConversionShot>Only direct hostile shots can be evaded. Incapacitated, restrained and prone pawns cannot dodge.</RRText_ConversionShot>
+  <RRText_ConversionShot>Before enemy accuracy. Each Shooting level above 10 counters one point, up to 10. Critical hits bypass evasion. A pawn unable to move retains only magical avoidance.</RRText_ConversionShot>
   <RRText_CombatScope>Combat options are global. The health model is fixed when a colony starts.</RRText_CombatScope>
 </LanguageData>

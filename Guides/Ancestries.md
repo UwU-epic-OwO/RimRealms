@@ -58,7 +58,7 @@ Open **Attributes → Ancestry** to compare powers and commit to a lineage. Use 
 | Gnome | Forest or Rock magic and advantage on Intelligence, Wisdom and Charisma saves. |
 | Tiefling | Infernal, Abyssal or Chthonic magic, with fire, poison or necrotic resistance respectively when ember scales are active. |
 
-**Dragonborn breath** requires the active breath gene. Blue, Black, Silver and Brass breathe in a 12-cell line. Bronze, Copper, White, Green and Gold breathe in a 9-cell cone. The line favors enemies in a corridor. The cone reaches groups spread across a room. Automatic targeting uses the same shape as a manual attack. Joe’s Dragonborn keep their own abilities.
+**Dragonborn breath** requires the active breath gene. Blue, Black, Silver and Brass breathe in a 12-cell line. Bronze, Copper, White, Green and Gold breathe in a 9-cell cone. Each foe caught in these lines and cones makes a Dexterity save against 8 + your proficiency bonus + your Constitution modifier. Success halves damage or poison buildup. Evasion applies. Red uses Biotech’s own Fire Spew rules. The line favors enemies in a corridor. The cone reaches groups spread across a room. Automatic targeting uses the same shape as a manual attack. Joe’s Dragonborn keep their own abilities.
 
 Use the regular **Martial**, **Reactions** and **Spells** trays. Right-click supported powers to configure automatic use. Innate spells stay prepared and draw on their free casts before class slots. Most charges recover individually after 24 colony hours. Adrenaline Rush uses six hours. Recovery waits for the usual rest and consciousness checks.
 

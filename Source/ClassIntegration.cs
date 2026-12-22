@@ -130,6 +130,7 @@ public sealed partial class OriginComp
             dinfo.Def.armorCategory!=null && attacker.GetComp<OriginComp>()?.IsMist==true){absorbed=true;return;}
         Contact(dinfo.Instigator as Pawn);
         ApplyOpeningStrike(ref dinfo);
+        if(dinfo.Amount<=0){absorbed=true;return;}
         FeatDefense(ref dinfo);
         ReviewDefense(ref dinfo);
         TypedDamage(ref dinfo,ref absorbed);

@@ -45,7 +45,7 @@ public static partial class ClassCatalog
 
 
         Subclasses(Barbarian, "Berserker", "Wild Heart", "World Tree", "Zealot");
-        MartialFeature(Barbarian, 1, "Unarmored Defense", "Without torso armor, resist 10% of attack damage plus 2.5 percentage points per combined Dexterity and Constitution modifier, up to 45%. Clothing, helmets and shield belts are allowed.");
+        MartialFeature(Barbarian, 1, "Unarmored Defense", "Without torso armor, reduce sharp and blunt physical damage by 10% plus 5 percentage points per positive Constitution modifier, up to 45%. Dexterity improves dodge separately.");
         MartialFeature(Barbarian, 1, "Weapon Mastery", "Choose Slow, Topple, Push or Vex in the Martial tray. Any weapon can trigger your chosen effect once every 6 seconds. All classes share this mastery.");
         Add(Barbarian, 2, "Danger Sense", "While conscious and able to act, roll twice on Dexterity saves and keep the higher roll.", "PawnTrapSpringChance", -20, "StaggerDurationFactor", -10);
         MartialFeature(Barbarian, 2, "Reckless Attack", "While enabled, deal 35% more melee damage and take 20% more attack damage.");
@@ -86,7 +86,7 @@ public static partial class ClassCatalog
 
         Subclasses(Monk, "Warrior of Mercy", "Warrior of Shadow", "Warrior of the Elements", "Warrior of the Open Hand", "Warrior of the Mystic Arts");
         Add(Monk, 1, "Martial Arts", "Strike faster and harder with any melee weapon.", "MeleeCooldownFactor", -8, "MeleeDamageFactor", 6);
-        MartialFeature(Monk, 1, "Unarmored Defense", "Without torso armor, resist 10% of attack damage plus 2.5 percentage points per combined Dexterity and Wisdom modifier, up to 45%. Use the better defense if you also have Barbarian training.");
+        MartialFeature(Monk, 1, "Unarmored Defense", "Without torso armor, add 2 plus your positive Wisdom modifier to melee dodge and twice that many points to ranged evasion. With Barbarian training, use this defense only when Wisdom exceeds Constitution.");
         MartialFeature(Monk, 2, "Patient Defense", "Spend 1 Focus to take 35% less attack damage for 3 seconds.");
         MartialFeature(Monk, 2, "Step of the Wind", "With no torso armor, spend 1 Focus to move 75% faster for 3 seconds.");
         MartialFeature(Monk, 2, "Unarmored Movement", "Move 10% faster without torso armor.");
@@ -220,14 +220,14 @@ public static partial class ClassCatalog
         Add(Paladin, 14, "Restoring Touch", "Improve tend quality and perform operations faster.", "MedicalTendQuality", 18, "MedicalOperationSpeed", 25);
         TypedSub(Paladin, "", 18, "Aura Expansion", "Extend the reach of your passive auras from 6 to 12 cells.");
 
-        TypedSub(Paladin, "Oath of Devotion", 3, "Sacred Weapon", "Spend Channel Divinity to gain 30% melee hit chance and 6 extra radiant damage on weapon hits for 30 seconds. Changing weapons ends the effect.");
+        TypedSub(Paladin, "Oath of Devotion", 3, "Sacred Weapon", "Spend Channel Divinity to bless your weapon for 30 seconds. Each point of your Charisma modifier (minimum 1) grants 10% melee and shooting accuracy and adds 2 radiant damage on a hit. Changing weapons ends the effect.");
         TypedSub(Paladin, "Oath of Devotion", 7, "Aura of Devotion", "You and allies in your aura ignore charm, recover from staggers 20% sooner and have a 20% lower mental break threshold.");
         TypedSub(Paladin, "Oath of Devotion", 15, "Smite of Protection", "Smite grants you and allies within 4 cells half damage from external attacks for 6 seconds.");
         TypedSub(Paladin, "Oath of Devotion", 20, "Holy Nimbus", "Once per day, deal 8 radiant damage each second to visible foes within 6 cells for 60 seconds.");
 
         TypedSub(Paladin, "Oath of Glory", 3, "Peerless Athlete", "Spend Channel Divinity to move 40% faster and carry twice as much for 30 seconds.");
         TypedSub(Paladin, "Oath of Glory", 7, "Aura of Alacrity", "You and allies in your aura move 12% faster.");
-        TypedSub(Paladin, "Oath of Glory", 15, "Glorious Defense", "Protect an ally within 6 cells. Every 6 seconds halve a hostile hit and counterattack in melee reach.");
+        TypedSub(Paladin, "Oath of Glory", 15, "Glorious Defense", "Every 6 seconds, reduce one direct hit against an ally within 6 cells by 35% plus 5 percentage points per Charisma modifier (minimum 40%, maximum 75%). Strike back for 12 radiant damage if adjacent to the attacker.");
         TypedSub(Paladin, "Oath of Glory", 20, "Living Legend", "Once per day for 60 seconds, gain +5 on saves, deal 60% more melee damage and reduce attack recovery time by 40%.");
 
         TypedSub(Paladin, "Oath of the Ancients", 3, "Nature's Wrath", "Spend Channel Divinity to restrain visible foes within 4 cells for 3 seconds. They cannot move, take −4 accuracy and have disadvantage on Dexterity saves. Strength negates.");

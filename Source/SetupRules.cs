@@ -260,7 +260,7 @@ internal sealed class RulesPanel
                 o.criticals=(CombatScope)Select("Basic critical hits",(int)o.criticals,"Off","Classes only","All eligible");
                 Note("Hostile physical attacks have a 5% chance to deal double damage. Champions use their own chance. Combat Extended handles its own melee criticals.");
                 o.evasion=(CombatScope)Select("Ranged evasion",(int)o.evasion,"Off","Classes only","All eligible");
-                Note("Each point of Dexterity modifier above the species baseline adds 2 percentage points of ranged evasion. Haste and Bladesong also help. Maximum 35%.");
+                Note("Each Dexterity modifier above the species baseline adds 5 percentage points. Evasion caps at 60%. Shooting above 10 counters up to 10 points. Critical hits bypass evasion.");
                 y+=8;
                 Toggle("Experimental body HP for new colonies",ref o.newColonyHealth);
                 Note("New colonies only. Class levels increase body part health and healing instead of reducing damage. This choice stays with the save.");

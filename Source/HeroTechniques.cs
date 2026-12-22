@@ -156,7 +156,7 @@ public sealed partial class OriginComp
         };
     }
 
-    void OpeningStrike(Pawn victim,ref DamageInfo hit,bool melee){
+    void OpeningStrike(Pawn victim,ref DamageInfo hit,bool melee,bool critical){
         if(!Active || !Ready || victim.Downed || victim.Dead)return;
         disguiseUntil=0;
         if(melee){SongStrike(ref hit);StunningHit(victim,hit.Amount);DisciplineHit(victim);}
@@ -189,6 +189,6 @@ public sealed partial class OriginComp
             }
             openerReady=PowerTick+900;
         }
-        ChampionHit(victim,ref hit);
+        ChampionHit(victim,ref hit,critical);
     }
 }
