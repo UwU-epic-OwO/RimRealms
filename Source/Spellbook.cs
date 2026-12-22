@@ -17,7 +17,7 @@ public sealed partial class OriginComp
         ("armor","Mage Armor",1,FeatureArt.Armor,"Abjuration","Shimmering plates of force guard your torso, neck, shoulders, arms and legs as well as a suit of steel plate. For each hit, the stronger of your worn armor and the spell protects the struck part. Shields work normally."),
         ("shield","Shield",1,FeatureArt.Slot,"Abjuration","A barrier springs up before you. If you raise it in response to a blow, it protects you from that blow as well."),
         ("ray","Scorching Ray",2,FeatureArt.Ray,"Evocation","You loose three rays of fire at a creature. The flames can spread to nearby allies and buildings."),
-        ("haste","Haste",3,FeatureArt.Haste,"Transmutation","Your movements quicken. You move and work twice as fast, and take half as long to aim and recover between attacks."),
+        ("haste","Haste",3,FeatureArt.Haste,"Transmutation","Move and work twice as fast. Aiming and recovery between attacks take half as long. Gain 5 melee dodge rating and 10 percentage points of ranged evasion."),
         ("spare", "Spare the Dying", 0, 100, "Necromancy", "You staunch the bleeding of a creature you can see. Each bleeding wound receives care, but the wounds still need time to heal."),
         ("sacred", "Sacred Flame", 0, 101, "Evocation", "A shaft of searing light descends upon one foe. The light leaves no flame behind."),
         ("word", "Healing Word", 1, 102, "Abjuration", "A word of comfort closes the wounds of a creature you can see."),

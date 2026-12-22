@@ -92,7 +92,9 @@ public sealed partial class OriginComp
             if((before+59)/60==(remaining+59)/60)return;
             foreach(var p in type==DamageDefOf.Cut && BladesPlaced?BladeVictims():PrayerEnemies(Caster,range)){
                 bool saved=!single && (type==DamageDefOf.Cut?AreaSaved("blade",p,ref bladeSaves,bladeDC):AreaSaved("spirits",p,ref spiritSaves,spiritDC));
-                PrayerHit(p,single?"weapon":type==DamageDefOf.Cut?"blade":"spirits",type,saved?amount/2:amount);
+                string id=single?"weapon":type==DamageDefOf.Cut?"blade":"spirits";
+                int dealt=SaveDamage(p,SaveAbility(id),amount,saved);
+                if(dealt>0)PrayerHit(p,id,type,dealt);
                 if(single)break;
             }
         }
@@ -145,7 +147,8 @@ public sealed partial class OriginComp
                 bool saved=SpellSaved(id,enemy);
                 if(id=="sun" && !saved)enemy.stances.stunner.StunFor(180,Caster);
                 int amount=id=="sun"?54:id=="strike"?36:22;
-                PrayerHit(enemy,id,id=="strike"?DamageDefOf.Burn:RadiantDamage,saved?amount/2:amount);
+                int dealt=SaveDamage(enemy,SaveAbility(id),amount,saved);
+                if(dealt>0)PrayerHit(enemy,id,id=="strike"?DamageDefOf.Burn:RadiantDamage,dealt);
             }
         }
         return true;

@@ -8,6 +8,32 @@ The former RimDND package ID, assembly and save keys are unchanged. Replace any 
 
 [Optional mod support in Core](#optional-mod-support-in-core) · [Creatures and mod compatibility](#creatures-and-mod-compatibility) · [Dragons and monster packs](#dragons-and-monster-packs) · [Riding dragons](#riding-dragons)
 
+## Compatibility FAQ
+
+**Where do I download it?** [RimRealms Core on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979) · [GitHub releases](https://github.com/UwU-epic-OwO/RimRealms/releases). Core needs Harmony and Vanilla Expanded Framework (VEF). The official content packs are optional.
+
+| Status | What to expect |
+| --- | --- |
+| Tested features | Joe’s DnD Xenotypes, Giddy-Up 2 Continued, Facial Animation and Show Me Your Hands. See the specific features below. |
+| Experimental | Combat Extended handles its own projectiles, ammunition and melee criticals. Core contains the integration. Start with the default health model. |
+| Partial | Medieval Overhaul has creature mappings. These do not cover every medieval mod or weapon. Load CE before Tasty Armory when using both. The High Medieval arming sword passed our equipment check, but that pack logged a separate headscarf patch error. |
+| Unverified | RPG成长系统, 边缘仙路, 华夏, 联合轻工, 长征文化, 边缘星际 and individual Vanilla Expanded modules unless explicitly listed. Other leveling systems may multiply work speed, damage or health bonuses. |
+
+**Can I turn into a monster from another mod?** Recognition, riding, transformation and special attacks are separate integrations. Check the form picker. A creature appearing on the Creature tab does not automatically unlock a form or its breath weapon. 天慧龙 is unverified.
+
+**Does this mod add AC or a second hit roll?** RimWorld handles weapon accuracy, cover and armor. RimRealms spells can call for a d20 save. A roll of 11 with +4 meets DC 15. Open the character sheet’s **Saving throws** page to see the roll. [Combat conversion details](Combat.md)
+
+## 常见问题
+
+**下载地址**　[核心模组创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979) · [GitHub 离线包](https://github.com/UwU-epic-OwO/RimRealms/releases)。核心需要 Harmony 和 VEF。两个官方扩展均为选装。
+
+- **实测联动**　Joe’s DnD Xenotypes、Giddy-Up 2 Continued、Facial Animation、Show Me Your Hands。只装核心也能使用这些联动。
+- **实验性兼容**　核心内置 CE 支持。弹药、弹道和近战暴击由 CE 处理。建议保留默认的等级减伤。
+- **部分支持**　Medieval Overhaul 已适配部分生物。其他中世纪模组需要逐个确认。VEF 是前置，原版拓展系列各模组仍须单独验证。
+- **尚未验证**　RPG成长系统、边缘仙路、华夏、联合轻工、长征文化、边缘星际。多个成长系统可能叠加伤害、工作速度和生命值。请附具体工坊链接或包 ID，方便复现。
+- **能变天慧龙吗？**　暂未验证。识别物种、骑乘、变形和使用招牌技能是四件事。可变形态请以游戏内列表为准。
+- **护甲、难度等级和豁免怎么算？**　武器命中、掩体和护甲沿用环世界机制。法术豁免掷一枚 20 面骰，加上修正值，达到难度等级就算成功。例如掷出 11，加 4，刚好通过 DC 15。打开人物卡的「豁免检定」可查看记录。
+
 ## Optional mod support in Core
 
 Keep the official add-ons optional. **Core** supplies shared rules and compatibility for supported content from other mods. **Ancestries** and **Bestiary** supply new creatures, genes, artwork and encounters. Upgrade an older Bestiary alongside Core because the Medieval Overhaul profiles have moved to Core.

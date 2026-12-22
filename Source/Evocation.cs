@@ -99,7 +99,8 @@ public sealed partial class OriginComp
         foreach(var p in victims){
             if(!p.Spawned || p.Map!=map || p.Dead)continue;
             bool saved=SpellSaved(id,p,false,dc);
-            int damage=saved?power/2:power;
+            int damage=SaveDamage(p,SaveAbility(id),power,saved);
+            if(damage==0)continue;
             var wound=id switch{
                 "fireball" or "lightningBolt"=>DamageDefOf.Burn,
                 "iceStorm"=>DefDatabase<DamageDef>.GetNamed("Frostbite"),_=>DamageDefOf.Blunt};

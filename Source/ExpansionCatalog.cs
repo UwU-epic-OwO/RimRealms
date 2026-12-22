@@ -24,7 +24,7 @@ public static partial class ClassCatalog
         TypedSub(C.Wizard,"Transmuter",6,"Mutable Form","Always prepare Alter Self and Polymorph. Cast Alter Self without a slot once per day. Ranked Transmutation spells grant you 12 temporary HP for 30 seconds.");
         TypedSub(C.Wizard,"Transmuter",10,"Shapechanger","Cast Polymorph without a spell slot once per day. Retuning your stone is now instant.");
         TypedSub(C.Wizard,"Transmuter",14,"Master Transmuter","Once per day, restore up to 80 points of fresh injuries to a living ally within 6 cells. Implants and missing parts are untouched.");
-        TypedSub(C.Wizard,"Bladesinger",3,"Bladesong","With a melee weapon, no torso armor and no physical shield, sing for 30 seconds. Move 35% faster, strike 25% more accurately and gain your Intelligence modifier on concentration saves.");
+        TypedSub(C.Wizard,"Bladesinger",3,"Bladesong","With a melee weapon, no torso armor and no physical shield, sing for 30 seconds. Gain 35% speed, 25% melee accuracy and your Intelligence modifier on concentration saves. Each point of that modifier (minimum 1) adds 1 melee dodge rating and 2 percentage points of ranged evasion.");
         TypedSub(C.Wizard,"Bladesinger",6,"Spellweaving","During Bladesong, casting a spell empowers your next melee hit within 6 seconds with 10 extra damage.");
         TypedSub(C.Wizard,"Bladesinger",10,"Song of Defense","During Bladesong, spend your lowest available shared spell slot to prevent 10 damage per rank from a hit of 18 or more. Toggle in Reactions. Six-second cooldown.");
         TypedSub(C.Wizard,"Bladesinger",14,"Song of Victory","During Bladesong, melee hits deal twice your Intelligence modifier in extra damage, with a minimum of 2.");

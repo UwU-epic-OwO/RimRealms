@@ -302,10 +302,13 @@ public sealed class ClassPart : StatPart
         if(Heritage.Enabled && pawn.def==ThingDefOf.Human)
             guidance*=c.FolkFactor(parentStat.defName)*c.GiantFactor(parentStat.defName)*c.JoeFactor(parentStat.defName);
         if(!c.Active || c.LostTraining)return guidance;
+        // HealthScale already makes each injury proportionally smaller in experimental colonies.
+        if(parentStat.defName=="IncomingDamageFactor" && SetupControls.BodyHealth)guidance*=c.BodyMultiplier;
         return guidance*c.Build.Factor(parentStat.defName)*c.PowerFactor(parentStat.defName)*c.HeroFactor(parentStat.defName);
     }
     (int bonus,int penalty) Accuracy(Pawn p,OriginComp c)
     {
+        if(parentStat.defName=="MeleeDodgeChance" && p.Spawned)return (c.AgileDefense,0);
         if(parentStat.defName is not ("MeleeHitChance" or "ShootingAccuracyPawn") || !p.Spawned)return default;
         int bonus=p.Faction==Faction.OfPlayer && RimDndMod.Included(p) && !c.LostTraining?c.MartialOffset(parentStat.defName):0;
         return (bonus,c.ControlPenalty);
@@ -323,7 +326,7 @@ public sealed class ClassPart : StatPart
         double change=Factor(pawn,c)-1;
         var (bonus,penalty)=Accuracy(pawn,c);
         string factor=Math.Abs(change)<1e-6?"":"RimRealms · Class   "+(change*100).ToString("+0.##;-0.##;0")+"%";
-        if(bonus!=0)factor+=(factor==""?"":"\n")+"RimRealms · Martial accuracy   "+bonus.ToString("+0;-0");
+        if(bonus!=0)factor+=(factor==""?"":"\n")+(parentStat.defName=="MeleeDodgeChance"?"RimRealms · "+parentStat.LabelCap+"   ":"RimRealms · Martial accuracy   ")+bonus.ToString("+0;-0");
         if(penalty!=0)factor+=(factor==""?"":"\n")+"RimRealms · Combat condition   "+penalty;
         return factor==""?null:factor;
     }

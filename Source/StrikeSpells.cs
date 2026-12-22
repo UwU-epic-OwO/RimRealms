@@ -282,7 +282,8 @@ public sealed partial class OriginComp
                 continue;
             }
             bool saved=rule.save.HasValue && SpellSaved(id,q,false,dc);
-            if(saved && id is "tollDead" or "disintegrate" or "acidSplash" or "poisonSpray" or "sicknessRay" or "contagion")continue;
+            bool negates=id is "tollDead" or "disintegrate" or "acidSplash" or "poisonSpray" or "sicknessRay" or "contagion";
+            if(saved && negates)continue;
             int amount=StrikeAmount(id,rank);
             if(id is "gustWind" or "elementalism"){
                 if(!saved){
@@ -304,7 +305,8 @@ public sealed partial class OriginComp
             if(id=="tollDead" && q.health.summaryHealth.SummaryHealthPercent<1f)amount=16*StrikeTier;
             if(q!=p && id is "chromaticOrb" or "lightningArrow")amount/=2;
             if(id=="sorcerousBurst" && Rand.Chance(.125f))amount*=2;
-            if(saved)amount/=2;
+            if(!negates)amount=SaveDamage(q,rule.save,amount,saved);
+            if(amount==0 && saved)continue;
             if(id=="meteorSwarm")amount/=2;
             int hits=id switch{"acidArrow"=>2,"magicMissile"=>rank+2,"eldritch"=>StrikeTier,_=>1};
             for(int i=0;i<hits && q.Spawned && !q.Dead && (hazardous || !q.Downed);i++){

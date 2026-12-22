@@ -8,10 +8,14 @@ using Verse;
 
 namespace RimDND;
 
-// Kept for saves created when the setup controls were a separate window.
+// Missing keys in existing colonies always keep the original resistance model.
 public sealed class SetupControls : GameComponent
 {
     public SetupControls(Game game){}
+    bool bodyHealth;
+    internal static bool BodyHealth=>Current.Game?.GetComponent<SetupControls>()?.bodyHealth==true;
+    public override void StartedNewGame()=>bodyHealth=RimDndMod.Settings?.newColonyHealth==true;
+    public override void ExposeData()=>Scribe_Values.Look(ref bodyHealth,"rrBodyHealth",false);
 }
 
 [StaticConstructorOnStartup]
@@ -129,7 +133,7 @@ internal sealed class RulesPanel
     bool showAncestries,showMonsters;
     int tab;
     float height;
-    static readonly string[] Tabs={"Ability scores","World & creatures","Display"};
+    static readonly string[] Tabs={"Ability scores","World & creatures","Combat","Display"};
     static readonly Color Gold=new(1f,.82f,.51f);
     internal static bool Choice(Rect r,string title,SheetStyle style,bool chosen){
         var anchor=Text.Anchor;
@@ -149,11 +153,11 @@ internal sealed class RulesPanel
         GUI.color=Gold;
         Widgets.Label(new Rect(rect.x,rect.y,rect.width,36),DisplayText.Get("RimRealms   ·   World rules"));
         GUI.color=style.Muted;Text.Font=GameFont.Small;
-        Widgets.Label(new Rect(rect.x,rect.y+36,rect.width,27),DisplayText.Get("Applies to all colonies. Existing scores and confirmed choices are preserved."));
+        Widgets.Label(new Rect(rect.x,rect.y+36,rect.width,27),DisplayText.Get(tab==2?"Combat options are global. The health model is fixed when a colony starts.":"Applies to all colonies. Existing scores and confirmed choices are preserved."));
         GUI.color=Color.white;
         ClassWindow.OverviewRule(rect.x,rect.y+70,rect.width);
-        float col=rect.width/3;
-        for(int i=0;i<3;i++)
+        float col=rect.width/Tabs.Length;
+        for(int i=0;i<Tabs.Length;i++)
             if(Choice(new Rect(rect.x+i*col,rect.y+78,col-2,38),Tabs[i],style,tab==i)){
                 tab=i;scroll=Vector2.zero;height=0;
             }
@@ -252,6 +256,17 @@ internal sealed class RulesPanel
                 Toggle("Infer missing species templates and backstory bonuses",ref o.autoTemplates);
                 Note("Excluded race names, separated by commas. Use internal ThingDef names such as Human or Bear_Grizzly.");
                 o.excluded=Widgets.TextField(new Rect(8,y,w-22,32),o.excluded??"");y+=42;
+            }else if(tab==2){
+                o.criticals=(CombatScope)Select("Basic critical hits",(int)o.criticals,"Off","Classes only","All eligible");
+                Note("Hostile physical attacks have a 5% chance to deal double damage. Champions use their own chance. Combat Extended handles its own melee criticals.");
+                o.evasion=(CombatScope)Select("Ranged evasion",(int)o.evasion,"Off","Classes only","All eligible");
+                Note("Each point of Dexterity modifier above the species baseline adds 2 percentage points of ranged evasion. Haste and Bladesong also help. Maximum 35%.");
+                y+=8;
+                Toggle("Experimental body HP for new colonies",ref o.newColonyHealth);
+                Note("New colonies only. Class levels increase body part health and healing instead of reducing damage. This choice stays with the save.");
+                Note("Warning! Health mods can multiply these effects. Rebuilding a class or removing the mod can leave damaged limbs above their new injury limit. Back up your save.");
+                if(Current.ProgramState==ProgramState.Playing)Note(SetupControls.BodyHealth?
+                    "This colony uses experimental body HP.":"This colony uses level damage resistance.");
             }else{
                 o.theme=(SheetTheme)Select("Default theme",(int)o.theme,"Moonrise","Ember","Classic");
                 Toggle("Show saving throw results above pawns",ref o.showSaveText);

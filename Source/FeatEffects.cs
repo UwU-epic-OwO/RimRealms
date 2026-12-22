@@ -76,6 +76,7 @@ public sealed partial class OriginComp
         if(!Active || LostTraining || hit.Amount<=0 || !hit.Def.ExternalViolenceFor(Caster))return;
         if(hit.Def.isExplosive && FeatOn("Shield Master") && PhysicalShield)hit.SetAmount(hit.Amount*.5f);
         if(TypedResistance.IsSpellImpact(Caster,hit) || hit.Def.armorCategory?.defName is not ("Sharp" or "Blunt"))return;
+        if(Build.HasStyle("Defense") && TorsoArmor && !hit.Def.isExplosive)hit.SetAmount(hit.Amount*.95f);
         if(Build.HasFeat("Heavily Armored") && HeavyFeatArmor)hit.SetAmount(hit.Amount*.85f);
         if(Build.HasFeat("Moderately Armored") && FeatArmorTier==2)hit.SetAmount(hit.Amount*.88f);
         if(Build.HasFeat("Boon of the Night Spirit") && DimCell)hit.SetAmount(hit.Amount*.5f);

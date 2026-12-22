@@ -14,6 +14,8 @@ public sealed class Options : ModSettings
 {
     public WorldMode mode;
     public bool heroicRolls,rollSpecies;
+    public CombatScope criticals=CombatScope.All,evasion=CombatScope.All;
+    public bool newColonyHealth;
     public bool overlapDragons=false,wildDragons=true,ancestryFactions=true;
     public bool monsterSites=true,caravanMonsters=true,monsterVisitors=true,monsterWildlife=true;
     public Dictionary<string,int> monsterChoices=new();
@@ -29,6 +31,7 @@ public sealed class Options : ModSettings
         return copy;
     }
     internal void Use(Options source){
+        criticals=source.criticals;evasion=source.evasion;newColonyHealth=source.newColonyHealth;
         raiderFrequency=source.raiderFrequency;
         monsterSites=source.monsterSites;
         caravanMonsters=source.caravanMonsters;
@@ -52,6 +55,9 @@ public sealed class Options : ModSettings
     public string excluded = "";
     public override void ExposeData()
     {
+        Scribe_Values.Look(ref criticals,"rrCriticals",CombatScope.All);
+        Scribe_Values.Look(ref evasion,"rrEvasion",CombatScope.All);
+        Scribe_Values.Look(ref newColonyHealth,"rrNewColonyHealth");
         Scribe_Values.Look(ref raiderFrequency,"rrRaiderFrequency",2);
         raiderFrequency=Math.Clamp(raiderFrequency,0,3);
         Scribe_Values.Look(ref ancestryFactions,"rrAncestryFactions",true);

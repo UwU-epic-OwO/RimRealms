@@ -284,7 +284,9 @@ public sealed partial class OriginComp
                 case "web":if(!saved)p.stances?.stagger.StaggerFor(22,.1f);break;
                 case "tentacles":
                     if(!saved)p.stances?.stagger.StaggerFor(62,.2f);
-                    SpellHit(p,f.id,new DamageInfo(DamageDefOf.Blunt,saved?6:12,.3f,-1,Caster));break;
+                    int dealt=SaveDamage(p,Ability.DEX,12,saved);
+                    if(dealt>0)SpellHit(p,f.id,new DamageInfo(DamageDefOf.Blunt,dealt,.3f,-1,Caster));
+                    break;
                 case "daggers":SpellHit(p,f.id,new DamageInfo(DamageDefOf.Cut,DaggerDamage(f.rank),.4f,-1,Caster));break;
                 case "cloudkill":
                     if(p.RaceProps.IsFlesh){

@@ -152,10 +152,11 @@ public sealed partial class OriginComp
             !attacker.HostileTo(Caster) || attacker.GetComp<OriginComp>() is not OriginComp source)return;
         source.ControlAttack(ref dinfo);
         source.ControlRider(Caster,ref dinfo);
-        if(!source.Active || source.LostTraining)return;
         bool melee=!dinfo.Def.isRanged && dinfo.Weapon?.IsRangedWeapon!=true &&
             attacker.Position.AdjacentTo8WayOrInside(Caster.Position);
         if(!melee && dinfo.Weapon?.IsRangedWeapon!=true)return;
+        source.BasicCritical(Caster,ref dinfo);
+        if(!source.Active || source.LostTraining)return;
         source.MarkHit(Caster,ref dinfo);
         source.OpeningStrike(Caster,ref dinfo,melee);
         source.StyleStrike(Caster,ref dinfo,melee);
@@ -202,16 +203,17 @@ public sealed partial class OriginComp
     static bool RestoreInjuries(Pawn p,int amount,bool negative)
     {
         if(!negative && p?.GetComp<OriginComp>()?.HopeBoon==true)amount+=amount/2;
-        float left = amount;
+        float budget=amount*BodyMultiplierFor(p);
+        float left=budget;
         while (left > .001f && RecoverableWound(p,negative) is Hediff_Injury wound)
         {
             float points = Math.Min(left,wound.Severity);
             wound.Heal(points);
             left -= points;
         }
-        if (left >= amount) return false;
+        if (left >= budget) return false;
         FleckMaker.Static(p.DrawPos,p.Map,FleckDefOf.HealingCross,.85f);
-        MoteMaker.ThrowText(p.DrawPos,p.Map,DisplayText.Get($"+{amount-left:0.#} healed"));
+        MoteMaker.ThrowText(p.DrawPos,p.Map,DisplayText.Get($"+{budget-left:0.#} healed"));
         return true;
     }
 

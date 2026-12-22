@@ -76,7 +76,8 @@ public sealed partial class OriginComp
                 1=>DefDatabase<DamageDef>.GetNamed("Frostbite"),3=>DefDatabase<DamageDef>.GetNamed("AcidBurn"),
                 4=>DamageDefOf.Blunt,_=>DamageDefOf.Burn};
             StrikeTrace(p.Position,q,layer==4?DamageFamily.Thunder:StrikeFamily(effect),true);
-            SpellHit(q,effect,new DamageInfo(type,SpellSaved("prismWall",q,false,zoneDC)?29:58,.35f,-1,Caster));
+            int dealt=SaveDamage(q,Ability.DEX,58,SpellSaved("prismWall",q,false,zoneDC));
+            if(dealt>0)SpellHit(q,effect,new DamageInfo(type,dealt,.35f,-1,Caster));
         }
     }
 }

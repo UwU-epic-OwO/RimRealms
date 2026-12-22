@@ -151,8 +151,10 @@ public sealed partial class OriginComp
         var center=p.Position;
         int power=12+build.Rank(C.Monk);
         Cue(BattleCue.Strike);
-        foreach(var foe in BurstVictims(center).ToArray())
-            PrayerHit(foe,"elementBurst",ElementWound,DisciplineSave(foe,Ability.DEX,"Elemental Burst")?power/2:power);
+        foreach(var foe in BurstVictims(center).ToArray()){
+            int dealt=SaveDamage(foe,Ability.DEX,power,DisciplineSave(foe,Ability.DEX,"Elemental Burst"));
+            if(dealt>0)PrayerHit(foe,"elementBurst",ElementWound,dealt);
+        }
         return true;
     }
     bool Recallable=>bondedBlade?.Spawned==true && bondedBlade.Map==Caster.Map && bondedBlade.stackCount==1 &&

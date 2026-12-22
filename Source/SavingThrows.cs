@@ -71,6 +71,13 @@ public sealed partial class OriginComp
         "grease" or "web" or "tentacles" or "sacred" or "strike" or "flare" or "blade" or "fireball" or "iceStorm" or "lightningBolt"=>DEX,
         _=>null
     };
+    // Only for effects whose normal successful save halves damage.
+    internal static int SaveDamage(Pawn target,Ability? save,int amount,bool passed){
+        if(save==DEX && target.GetComp<OriginComp>() is OriginComp c && c.Active && !c.LostTraining &&
+            (c.Build.Rank(PathClass.Monk)>=7 || c.Build.Rank(PathClass.Rogue)>=7) &&
+            !c.Controlled(Condition.Incapacitated))return passed?0:amount/2;
+        return passed?amount/2:amount;
+    }
     int SpellDC(string id){
         int stat=SpellCastingMod(id)+CastingDCBonus+(patronInsightEnd>PowerTick?2:0);
         return 8+Proficiency+stat;

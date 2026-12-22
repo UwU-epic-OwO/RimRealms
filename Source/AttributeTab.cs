@@ -242,7 +242,9 @@ public sealed partial class AttributeTab : ITab
         }
         var view=new Rect(r.x,r.y+60,r.width,r.height-60);
         const int step=30;
-        Widgets.BeginScrollView(view,ref scroll,new Rect(0,0,width,64+list.Count*step));
+        var defender=pawn.GetComp<OriginComp>();
+        bool showDodge=(all || a==Ability.DEX) && defender?.UsesEvasion==true;
+        Widgets.BeginScrollView(view,ref scroll,new Rect(0,0,width,64+(list.Count+(showDodge?1:0))*step));
         try
         {
             float y=0;
@@ -259,6 +261,17 @@ public sealed partial class AttributeTab : ITab
                         DisplayText.Get(Names[index]+" "+score+"   /   Next major improvement at "+(score+2-score%2)+
                         ".\nEach contributing ability uses its own even-score threshold."));
                 y+=32;
+                if(major && showDodge){
+                    int dex=(int)Ability.DEX;
+                    int bonus=OriginComp.DexDodge(b.Scores[dex],b.Baseline[dex]);
+                    int shown=preview==null?defender.ShotEvasion:Math.Min(35,OriginComp.DexDodge(preview[dex],b.Baseline[dex])+2*defender.AgileDefense);
+                    Label(8,y,source-10,step,"Ranged evasion",Light);
+                    Label(source,y,106,step,"DEX",Muted,Center);
+                    Label(change,y,94,step,"+"+bonus+"%",bonus>0?Good:Muted,Right);
+                    Label(current,y,86,step,shown+"%",Light,Right);
+                    TooltipHandler.TipRegion(new Rect(0,y,width,step),DisplayText.Get("Only direct hostile shots can be evaded. Incapacitated, restrained and prone pawns cannot dodge."));
+                    y+=step;
+                }
                 foreach(var item in list)
                 {
                     var e=Effects.All[item.Key];

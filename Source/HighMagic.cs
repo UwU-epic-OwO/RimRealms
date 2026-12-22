@@ -66,7 +66,8 @@ public sealed partial class OriginComp
                 reactionUntil=PowerTick+360;
                 rebukeTarget=null;
                 int harm=22+(rank-1)*8;
-                PrayerHit(p,id,DamageDefOf.Burn,SpellSaved(id,p)?harm/2:harm);
+                int dealt=SaveDamage(p,Ability.DEX,harm,SpellSaved(id,p));
+                if(dealt>0)PrayerHit(p,id,DamageDefOf.Burn,dealt);
                 break;
         }
     }

@@ -138,7 +138,7 @@ public sealed partial class OriginComp
     }
     internal int KillWordHealth=>HasForm?(int)Math.Ceiling(form.vitality):
         WordVitality(build,build?.Level>0?Read()?.Scores[(int)Ability.CON]??10:10,
-            Caster.HealthScale,Caster.health.summaryHealth.SummaryHealthPercent);
+            Caster.HealthScale/BodyMultiplier,Caster.health.summaryHealth.SummaryHealthPercent);
     internal bool MoonShape=>build?.Subclass(C.Druid)=="Moon";
     internal int WildRank(string id)=>MoonShape?Math.Max(2,Forms.Bodies[id].rank-3):Forms.Bodies[id].rank;
     internal int FormLife(string source,string id)=>Forms.Bodies[id].life+(source=="wild"?Build.Rank(C.Druid)*(MoonShape?3:1):0);

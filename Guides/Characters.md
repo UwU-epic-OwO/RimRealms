@@ -63,7 +63,9 @@ Older saves retain levels, banked full levels and fractional progress to the nex
 
 ## Base damage resistance
 
-The overview combines Constitution and class levels into one resistance percentage. The planner previews how each class changes it. Armor, class features and temporary powers apply separately. RimWorld still handles injuries and body parts. See the [resistance guide](../CLASS_GUIDE.md#base-damage-resistance).
+By default the overview combines Constitution and class levels into one resistance percentage. The planner previews how each class changes it. Armor, class features and temporary powers apply separately. RimWorld still handles injuries and body parts. See the [resistance guide](../CLASS_GUIDE.md#base-damage-resistance).
+
+In experimental colonies the planner shows the [body health multiplier](Combat.md#experimental-health) instead.
 
 ## Character progression
 

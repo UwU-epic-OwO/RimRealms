@@ -50,7 +50,9 @@
 [h2]安装与兼容[/h2]
 加载顺序为 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] → 游戏本体与 DLC → [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013]Vanilla Expanded Framework[/url] → RimRealms 核心 → 可选扩展。
 
-核心自带对 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3568994651]Joe’s DnD Xenotypes[/url] 和 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3674332861]Giddy-Up 2 Continued[/url] 的兼容。Combat Extended 兼容仍处于试验阶段。
+[b]实测联动[/b] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3568994651]Joe’s DnD Xenotypes[/url] 和 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3674332861]Giddy-Up 2 Continued[/url]、面部动画、Show Me Your Hands。
+[b]CE 呢？[/b] 核心内置实验性兼容。弹药和近战暴击由 CE 处理。
+[b]RPG成长系统和中世纪模组？[/b] 属性可能叠加。VEF 是前置，各扩展需单独验证。询问兼容性请附工坊链接。
 
 [b]老存档能加吗？[/b]请先备份，加载后检查小人并重新读档。移除核心时建议恢复备份。
 [b]性能怎么样？[/b]测试殖民地有 30 位殖民者，两张地图，运行了两个游戏年。性能因模组而异。

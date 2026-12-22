@@ -30,7 +30,7 @@ public static partial class ClassCatalog
 
         Option("Archery", "Aim ranged weapons faster, including firearms.", "AimingDelayFactor", -10);
         Option("Two-Weapon Fighting", "Chain melee attacks faster, even with only one weapon equipped.", "MeleeCooldownFactor", -15);
-        Option("Defense", "Take less damage in any outfit.", "IncomingDamageFactor", -5);
+        Option("Defense", "While wearing torso armor, take 5% less damage from physical hits.");
         Option("Great Weapon Fighting", "A melee weapon weighing at least 2 kg deals 25% more damage on a direct hit.");
         Option("Thrown Weapon Fighting", "Pila and other thrown weapons deal 8 extra damage on a direct hit. Explosions are unaffected.");
         Option("Unarmed Fighting", "With empty hands, add 6 damage to each melee hit.");

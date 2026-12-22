@@ -6,6 +6,31 @@ Use the commands beside Draft to control powers in real time. This guide covers 
 
 [Combat trays](#combat-trays) · [Passives and combat orders](#passives-and-combat-orders) · [Combat reactions](#combat-reactions) · [Temporary HP and wards](#temporary-hp-and-wards) · [Combat conditions](#combat-conditions) · [Weapon Mastery and Barbarian paths](#weapon-mastery-and-barbarian-paths) · [Psionic combat](#psionic-combat) · [Hostile adventurers](#hostile-adventurers)
 
+## Where is Armor Class?
+
+RimWorld resolves weapon accuracy, cover, melee dodge, hit locations and armor. There is no extra d20 attack roll. A shot can miss the target, then a hit can still be stopped by armor. A ward absorbs damage from its own pool. The Shield spell is a temporary barrier. Shield Master and Protection require a usable physical shield.
+
+- **Ranged evasion** applies to hostile, direct sharp or blunt weapon projectiles. A human at Dexterity 20 has a +5 modifier, worth 10% evasion. Animals count only the modifier above their species baseline. Check Dexterity on the attribute sheet. A pawn that cannot move, is incapacitated, prone, held or restrained cannot evade. The bullet may continue past the pawn. Explosions and spell saves use separate rules.
+- **Haste** adds 5 melee dodge rating and 10 percentage points of ranged evasion. **Bladesong** adds one melee dodge rating and two percentage points per Intelligence modifier, counting at least one. Ranged evasion caps at 35%. The ranged switch leaves melee dodge intact.
+- **Defense fighting style** reduces direct physical damage by 5% while wearing torso armor. A shirt or shield belt alone does not count. **Mage Armor** compares the applicable steel plate rating against gear covering the affected part. The better protection applies.
+- **Basic critical hits** double the physical hit on a 5% roll before class riders. Champions keep their own 10% or 15% roll and momentum. Turning baseline crits off leaves Champion features intact. With Combat Extended, CE decides melee criticals, and Champions add 5 or 10 percentage points to its roll. CE projectiles use CE collision checks.
+
+## What does DC mean?
+
+A spell's usual difficulty class is 8 + proficiency + casting ability modifier, before feature bonuses. A level 5 Wizard with Intelligence 18 sets DC 15. A target rolling 11 with +4 succeeds because ties pass. Check **Character sheet → Saving throws** for actual rolls. Result text and the last 200 rolls can be switched independently under **Display**.
+
+For a 34-damage Fireball, the normal Dexterity save gives 17 damage on a success or 34 on a failure, before other defenses. An able level 7 Monk or Rogue with Evasion takes 0 or 17 instead. Evasion does not improve a spell that already deals no damage on a successful save. It cannot prevent a fire on the ground.
+
+## Experimental health
+
+The **Experimental body HP for new colonies** checkbox sets a default for future games. The colony records its choice at creation. Older saves keep the original model even when the checkbox is on.
+
+For 66 points of class health, the default model multiplies incoming damage by 50/116. The experiment instead multiplies the pawn’s native health scale by 116/50, or 2.32. A 40-point torso becomes 93 after rounding up. Constitution still modifies incoming damage in both models. Tough and Fortitude enter the class total once.
+
+RimWorld uses the new scale for part health, natural and tended recovery, bleeding, pain and the lethal damage threshold. RimRealms scales wound-healing budgets separately. Other mods may apply fixed healing or add a second multiplier. This does not restore missing limbs or cure diseases.
+
+**Back up first.** Changing class build, excluding a race or removing the mod can reduce maximum health while injuries remain. That can destroy a damaged part. Keep the default with unfamiliar health overhauls.
+
 ## Combat trays
 
 Select a classed colonist and open **Martial**, **Spells** or **Reactions** beside the draft command. Only available categories appear. **Details** expands the compact controls into a decorated panel with descriptions. Neither view pauses combat. With multiple pawns selected, click the name to switch the acting pawn.

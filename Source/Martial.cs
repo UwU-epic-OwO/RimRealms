@@ -94,7 +94,7 @@ public static partial class ClassCatalog
         Add(Monk, 4, "Slow Fall", "Find footing sooner after a staggering hit.", "StaggerDurationFactor", -25);
         TypedSub(Monk, "", 5, "Stunning Strike", "Arm a 6-second window. Spend 1 Focus on the next eligible melee hit to attempt a 2-second stun. A Constitution save negates it.");
         Add(Monk, 6, "Empowered Strikes", "Add force to each melee strike.", "MeleeDamageFactor", 12);
-        Add(Monk, 7, "Evasion", "Spring fewer traps and take less damage.", "PawnTrapSpringChance", -25, "IncomingDamageFactor", -5);
+        Add(Monk, 7, "Evasion", "Spring fewer traps. While able to act, take no damage on a successful Dexterity save for half damage, or half on a failure.", "PawnTrapSpringChance", -25);
         MartialFeature(Monk, 9, "Acrobatic Movement", "Unarmored Movement rises to 22%.");
         Add(Monk, 10, "Heightened Focus", "Shorten the pause between melee attacks.", "MeleeCooldownFactor", -10);
         Add(Monk, 10, "Self-Restoration", "Heal wounds and gain immunity faster.", "InjuryHealingFactor", 30, "ImmunityGainSpeed", 25);
@@ -135,7 +135,7 @@ public static partial class ClassCatalog
         MartialFeature(Rogue, 5, "Cunning Strike", "In Martial, trade 2 Sneak Attack damage to trip a foe, slow it with poison or withdraw at speed. Off by default.");
         MartialFeature(Rogue, 5, "Uncanny Dodge", "Once every 6 seconds, use your reaction to halve a visible foe’s physical hit of 10 or more damage.");
         Add(Rogue, 6, "Expanded Expertise", "Stalk prey quietly and spring fewer traps.", "HuntingStealth", 25, "PawnTrapSpringChance", -15);
-        Add(Rogue, 7, "Evasion", "Reduce incoming damage and spring fewer traps.", "IncomingDamageFactor", -7, "PawnTrapSpringChance", -20);
+        Add(Rogue, 7, "Evasion", "Spring fewer traps. While able to act, a Dexterity save that normally halves damage prevents it entirely. A failure halves the damage.", "PawnTrapSpringChance", -20);
         Add(Rogue, 7, "Reliable Talent", "Learn faster and finish general labor sooner.", "GeneralLaborSpeed", 20, "GlobalLearningFactor", 20);
         MartialFeature(Rogue, 11, "Improved Cunning Strike", "Choose a second, different effect for Cunning Strike. Each costs its own share of Sneak Attack damage.");
         MartialFeature(Rogue, 14, "Devious Strikes", "Add Knock Out to your Cunning Strike options. Trade 6 damage for a 6-second stun. Constitution negates.");

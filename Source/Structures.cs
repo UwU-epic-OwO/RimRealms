@@ -94,8 +94,9 @@ public sealed partial class OriginComp
                 }
                 if(id=="forbiddance" && WardedFoe(p,true)){
                     if(id=="forbiddance" && anchor.alert>now)continue;
-                    int damage=18;
-                    if(target.RollSave(caster.thingIDNumber,caster.LabelShort,Ability.DEX,15,Pages[DivineIndex(id)].name))damage/=2;
+                    bool saved=target.RollSave(caster.thingIDNumber,caster.LabelShort,Ability.DEX,15,Pages[DivineIndex(id)].name);
+                    int damage=SaveDamage(p,Ability.DEX,18,saved);
+                    if(damage==0)continue;
                     using(TypedResistance.Spell(p,caster,RadiantDamage,"sacred"))
                         p.TakeDamage(new DamageInfo(RadiantDamage,damage,.3f,-1,caster));
                 }

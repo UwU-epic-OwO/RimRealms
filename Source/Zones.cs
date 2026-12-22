@@ -244,7 +244,8 @@ public sealed partial class OriginComp
             }
             if(rule.damage<=0 || id=="conjureMinor" || id=="arcaneHand" && handMode==2)continue;
             StrikeTrace(center,p,kind,single);
-            SpellHit(p,effect,new DamageInfo(wound,saved?rule.damage/2:rule.damage,id=="arcaneSword"?.9f:.35f,-1,Caster));
+            int dealt=SaveDamage(p,rule.save,rule.damage,saved);
+            if(dealt>0)SpellHit(p,effect,new DamageInfo(wound,dealt,id=="arcaneSword"?.9f:.35f,-1,Caster));
             if(id=="guardianFaith" && ++zoneBlows>=3)EndZoneFocus();
         }
     }

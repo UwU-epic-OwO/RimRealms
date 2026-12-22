@@ -4,6 +4,8 @@
 
 ## Playing Core
 
+[Combat, critical hits and experimental health](Combat.md) · [Compatibility FAQ / 兼容性常见问题](Compatibility.md#compatibility-faq)
+
 [All class and subclass tables](../CLASS_GUIDE.md) · [Spell catalog](../Design/SpellCoverage.md)
 
 ### [Characters and progression](Characters.md)

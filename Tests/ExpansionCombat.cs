@@ -39,6 +39,39 @@ public sealed partial class OriginComp
                 actor?.Caster.Destroy();
                 return actor=Spawn(4,path,branch,level);
             }
+            var settings=RimDndMod.Settings;
+            var previous=settings.Copy();
+            try{
+                foreach(var (path,sub) in new[]{(C.Monk,"Warrior of the Open Hand"),(C.Rogue,"Thief")}){
+                    var agile=Raider(path,sub,7);
+                    var pawn=agile.Caster;
+                    check(SaveDamage(pawn,Ability.DEX,34,true)==0 && SaveDamage(pawn,Ability.DEX,34,false)==17 &&
+                        SaveDamage(pawn,Ability.CON,34,true)==17 && SaveDamage(pawn,Ability.CON,34,false)==34,
+                        path+" Evasion only improves Dexterity saves for half damage");
+                    pawn.stances.stunner.StunFor(60,foe);
+                    check(SaveDamage(pawn,Ability.DEX,34,true)==17 && !agile.AvoidProjectile(1),
+                        path+" cannot evade while stunned");
+                }
+                var champion=Raider(C.Fighter,"Champion",3);
+                settings.criticals=CombatScope.All;
+                check(champion.BasicCriticalChance==0 && target.BasicCriticalChance==0,"Champion never rolls a second basic critical");
+                var basic=Raider(C.Fighter,"Battle Master",3);
+                basic.build=new Progression();
+                check(basic.build.Take(C.Fighter,Progression.Trainings(C.Fighter)[0],"Defense") &&
+                    basic.build.HasStyle("Defense"),"Defense style learned");
+                basic.Caster.apparel.DestroyAll();
+                float Physical(){
+                    var hit=new DamageInfo(DamageDefOf.Bullet,20,.1f,-1,foe);
+                    basic.FeatDefense(ref hit);
+                    return hit.Amount;
+                }
+                check(Physical()==20,"Defense does not protect an unarmored torso");
+                basic.Caster.apparel.Wear((Apparel)ThingMaker.MakeThing(ThingDef.Named("Apparel_PlateArmor"),ThingDefOf.Steel));
+                check(Physical()==19,"Defense rewards torso armor on physical hits");
+                check(basic.BasicCriticalChance==5 && DexDodge(20,10)==10 && DexDodge(19,19)==0,"Baseline critical chance and species Dexterity");
+                settings.criticals=settings.evasion=CombatScope.Off;
+                check(basic.BasicCriticalChance==0 && !basic.UsesEvasion,"Combat toggles disable baseline rolls");
+            }finally{settings.Use(previous);}
             var moon=Raider(C.Bard,MoonCollege);
             int songs=moon.SongLeft;
             check(moon.AdventurerTactics(foe,16) && ally.images==1 && ally.TempHP==moon.BardDie &&

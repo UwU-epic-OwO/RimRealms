@@ -218,7 +218,6 @@ namespace RimDND
             { "Investigation", new Dictionary<string, int> { { "HuntingStealth", 4 }, { "PawnTrapSpringChance", -4 } } },
             { "Archery", new Dictionary<string, int> { { "AimingDelayFactor", -10 } } },
             { "Dueling", new Dictionary<string, int> { { "MeleeDamageFactor", 10 } } },
-            { "Defense", new Dictionary<string, int> { { "IncomingDamageFactor", -5 } } },
             { "Survival", new() { {"ForagedNutritionPerDay", 5}, {"PlantWorkSpeed", 4} } },
             { "Diplomacy", new() { {"NegotiationAbility", 6}, {"TradePriceImprovement", 3} } },
             { "Performance", new() { {"SocialImpact", 6}, {"GlobalLearningFactor", 3} } }

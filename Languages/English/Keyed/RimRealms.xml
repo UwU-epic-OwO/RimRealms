@@ -2838,7 +2838,7 @@
   <RRText_Reduce_damage_from_incoming_808475895>Reduce damage from incoming hits.</RRText_Reduce_damage_from_incoming_808475895>
   <RRText_Reduce_damage_reaching_the_9ef8cd693>Reduce damage reaching the body.</RRText_Reduce_damage_reaching_the_9ef8cd693>
   <RRText_Reduce_direct_hostile_hits_2062f2fcc>Reduce direct hostile hits of at least 20 / 12 / 8 damage.</RRText_Reduce_direct_hostile_hits_2062f2fcc>
-  <RRText_Reduce_incoming_damage_and_7bfe6645d>Reduce incoming damage and spring fewer traps.</RRText_Reduce_incoming_damage_and_7bfe6645d>
+  <RRText_Reduce_incoming_damage_and_7bfe6645d>Spring fewer traps. While able to act, a Dexterity save that normally halves damage prevents it entirely. A failure halves the damage.</RRText_Reduce_incoming_damage_and_7bfe6645d>
   <RRText_Reduce_incoming_damage_3f2f96de8>Reduce incoming damage.</RRText_Reduce_incoming_damage_3f2f96de8>
   <RRText_Reduce_melee_cooldown_by_cfff115f9>Reduce melee cooldown by 45% and increase melee hit chance by 15%.</RRText_Reduce_melee_cooldown_by_cfff115f9>
   <RRText_Reduce_physical_attack_damage_dab55aaa0>Reduce physical attack damage by 12% in torso armor weighing 4 to less than 8 kg.</RRText_Reduce_physical_attack_damage_dab55aaa0>
@@ -3318,7 +3318,7 @@
   <RRText_Spot_traps_and_line_cb4b8fb82>Spot traps and line up shots sooner.</RRText_Spot_traps_and_line_cb4b8fb82>
   <RRText_Spot_traps_before_you_45dbc802c>Spot traps before you spring them.</RRText_Spot_traps_before_you_45dbc802c>
   <RRText_Spring_fewer_traps_and_56985ddb5>Spring fewer traps and move faster.</RRText_Spring_fewer_traps_and_56985ddb5>
-  <RRText_Spring_fewer_traps_and_85e73f06d>Spring fewer traps and take less damage.</RRText_Spring_fewer_traps_and_85e73f06d>
+  <RRText_Spring_fewer_traps_and_85e73f06d>Spring fewer traps. While able to act, take no damage on a successful Dexterity save for half damage, or half on a failure.</RRText_Spring_fewer_traps_and_85e73f06d>
   <RRText_Stab_8fd2268cb>Stab</RRText_Stab_8fd2268cb>
   <RRText_Stagger_dc29b6aca>Stagger</RRText_Stagger_dc29b6aca>
   <RRText_Stalk_prey_more_quietly_c86285269>Stalk prey more quietly and spring fewer traps.</RRText_Stalk_prey_more_quietly_c86285269>
@@ -3449,7 +3449,7 @@
   <RRText_Take_less_damage_and_f09fb947f>Take less damage and hunt more quietly.</RRText_Take_less_damage_and_f09fb947f>
   <RRText_Take_less_damage_and_3dc19ba1b>Take less damage and shorten staggers.</RRText_Take_less_damage_and_3dc19ba1b>
   <RRText_Take_less_damage_and_705da8760>Take less damage and tire more slowly.</RRText_Take_less_damage_and_705da8760>
-  <RRText_Take_less_damage_in_f30dc3f79>Take less damage in any outfit.</RRText_Take_less_damage_in_f30dc3f79>
+  <RRText_Take_less_damage_in_f30dc3f79>While wearing torso armor, take 5% less damage from physical hits.</RRText_Take_less_damage_in_f30dc3f79>
   <RRText_Take_0_1_08f3dd88d>Take {0} {1}</RRText_Take_0_1_08f3dd88d>
   <RRText_Talent_0_1_a1be219db>Talent · {0} {1}</RRText_Talent_0_1_a1be219db>
   <RRText_Talk_094c76941>Talk ·</RRText_Talk_094c76941>
@@ -4070,7 +4070,7 @@
   <RRText_Your_foe_s_metal_7dcc620ce>Your foe’s metal weapon or apparel glows red-hot. It takes 12 fire damage now and again every 3 seconds while it carries metal.</RRText_Your_foe_s_metal_7dcc620ce>
   <RRText_Your_gesture_drives_a_c2c3541f3>Your gesture drives a torrent of negative energy through a foe, dealing 84 necrotic damage. Enable Bind the fallen to animate one eligible slain foe for a day. This limit is shared with Negative Energy Flood.</RRText_Your_gesture_drives_a_c2c3541f3>
   <RRText_Your_initial_spell_save_1f4ac31ef>Your initial spell save DC increases by 2 against foes that have not attacked in the last 5 seconds.</RRText_Your_initial_spell_save_1f4ac31ef>
-  <RRText_Your_movements_quicken_You_49d4e4f0b>Your movements quicken. You move and work twice as fast, and take half as long to aim and recover between attacks.</RRText_Your_movements_quicken_You_49d4e4f0b>
+  <RRText_Your_movements_quicken_You_49d4e4f0b>Move and work twice as fast. Aiming and recovery between attacks take half as long. Gain 5 melee dodge rating and 10 percentage points of ranged evasion.</RRText_Your_movements_quicken_You_49d4e4f0b>
   <RRText_Your_next_Cleric_spell_228c7c57e>Your next Cleric spell up to rank {0} costs no slot. Materials still apply. Press again to cancel.</RRText_Your_next_Cleric_spell_228c7c57e>
   <RRText_Your_next_damaging_melee_fb0a71ad1>Your next damaging melee weapon hit against a foe deals 18 extra fire damage and sets flammable targets alight. Only one strike can be armed at once.</RRText_Your_next_damaging_melee_fb0a71ad1>
   <RRText_Your_next_damaging_melee_6294efe22>Your next damaging melee weapon hit against a foe deals 25 extra radiant damage and disrupts magical concealment. Only one strike can be armed at once.</RRText_Your_next_damaging_melee_6294efe22>
@@ -4600,7 +4600,7 @@
   <RRText_Once_per_day_restore_up__b7e11f88d>Once per day, restore up to 80 points of fresh injuries to a living ally within 6 cells. Implants and missing parts are untouched.</RRText_Once_per_day_restore_up__b7e11f88d>
   <RRText_Bladesinger_c1a4d6911>Bladesinger</RRText_Bladesinger_c1a4d6911>
   <RRText_Bladesong_42f16ba76>Bladesong</RRText_Bladesong_42f16ba76>
-  <RRText_With_a_melee_weapon_no_t_06227d195>With a melee weapon, no torso armor and no physical shield, sing for 30 seconds. Move 35% faster, strike 25% more accurately and gain your Intelligence modifier on concentration saves.</RRText_With_a_melee_weapon_no_t_06227d195>
+  <RRText_With_a_melee_weapon_no_t_06227d195>With a melee weapon, no torso armor and no physical shield, sing for 30 seconds. Gain 35% speed, 25% melee accuracy and your Intelligence modifier on concentration saves. Each point of that modifier (minimum 1) adds 1 melee dodge rating and 2 percentage points of ranged evasion.</RRText_With_a_melee_weapon_no_t_06227d195>
   <RRText_Gain_Extra_Attack_During_65cca5e74>During Bladesong, casting a spell empowers your next melee hit within 6 seconds with 10 extra damage.</RRText_Gain_Extra_Attack_During_65cca5e74>
   <RRText_Song_of_Defense_bfef3a4dd>Song of Defense</RRText_Song_of_Defense_bfef3a4dd>
   <RRText_During_Bladesong_spend_y_4796aa542>During Bladesong, spend your lowest available shared spell slot to prevent 10 damage per rank from a hit of 18 or more. Toggle in Reactions. Six-second cooldown.</RRText_During_Bladesong_spend_y_4796aa542>
@@ -4628,4 +4628,18 @@
   <RRText_PlayBanner>Second Wind heals up to {0} wounded allies within {1} cells for your Fighter level each.</RRText_PlayBanner>
   <RRText_PlaySurge>Action Surge grants those nearby allies 12 temporary HP for 30 seconds.</RRText_PlaySurge>
   <RRText_PlaySurge2>Action Surge grants you and nearby allies 24 temporary HP for 30 seconds.</RRText_PlaySurge2>
+  <RRText_Conversion0>Basic critical hits</RRText_Conversion0>
+  <RRText_Conversion1>Hostile physical attacks have a 5% chance to deal double damage. Champions use their own chance. Combat Extended handles its own melee criticals.</RRText_Conversion1>
+  <RRText_Conversion2>Ranged evasion</RRText_Conversion2>
+  <RRText_Conversion3>Each point of Dexterity modifier above the species baseline adds 2 percentage points of ranged evasion. Haste and Bladesong also help. Maximum 35%.</RRText_Conversion3>
+  <RRText_Conversion4>Experimental body HP for new colonies</RRText_Conversion4>
+  <RRText_Conversion5>New colonies only. Class levels increase body part health and healing instead of reducing damage. This choice stays with the save.</RRText_Conversion5>
+  <RRText_Conversion6>Warning! Health mods can multiply these effects. Rebuilding a class or removing the mod can leave damaged limbs above their new injury limit. Back up your save.</RRText_Conversion6>
+  <RRText_Conversion7>This colony uses experimental body HP.</RRText_Conversion7>
+  <RRText_Conversion8>This colony uses level damage resistance.</RRText_Conversion8>
+  <RRText_Conversion9>All eligible</RRText_Conversion9>
+  <RRText_Conversion10>Body HP</RRText_Conversion10>
+  <RRText_Conversion11>Class levels scale body health and healing. Constitution still reduces incoming damage.</RRText_Conversion11>
+  <RRText_ConversionShot>Only direct hostile shots can be evaded. Incapacitated, restrained and prone pawns cannot dodge.</RRText_ConversionShot>
+  <RRText_CombatScope>Combat options are global. The health model is fixed when a colony starts.</RRText_CombatScope>
 </LanguageData>

@@ -70,7 +70,8 @@ public sealed partial class OriginComp
             int damage=payload switch{"magicMissile"=>21,"thunderwave"=>24,"symbol"=>48,_=>36};
             bool saved=payload!="magicMissile" && c?.RollSave(anchor.writer,anchor.writerName??"Ward",
                 payload=="glyph"?Ability.DEX:Ability.CON,anchor.dc>0?anchor.dc:15,WardLabel(anchor.ward))==true;
-            if(saved)damage/=2;
+            damage=SaveDamage(victim,payload=="glyph"?Ability.DEX:Ability.CON,damage,saved);
+            if(damage==0)continue;
             var def=payload is "magicMissile" or "thunderwave"?DamageDefOf.Blunt:RadiantDamage;
             using(TypedResistance.Spell(victim,source,def,payload=="glyph"?"sacred":payload))
                 victim.TakeDamage(new DamageInfo(def,damage,.3f,-1,source));

@@ -2838,7 +2838,7 @@
   <RRText_Reduce_damage_from_incoming_808475895>减少所受攻击造成的伤害。</RRText_Reduce_damage_from_incoming_808475895>
   <RRText_Reduce_damage_reaching_the_9ef8cd693>减少传递到身体的伤害。</RRText_Reduce_damage_reaching_the_9ef8cd693>
   <RRText_Reduce_direct_hostile_hits_2062f2fcc>降低至少20 / 12 / 8点伤害的敌方直接命中。</RRText_Reduce_direct_hostile_hits_2062f2fcc>
-  <RRText_Reduce_incoming_damage_and_7bfe6645d>所受伤害降低，并更少触发陷阱。</RRText_Reduce_incoming_damage_and_7bfe6645d>
+  <RRText_Reduce_incoming_damage_and_7bfe6645d>降低触发陷阱的概率。能行动时，原本可通过敏捷豁免减半的伤害，豁免成功时降为零，失败时减半。</RRText_Reduce_incoming_damage_and_7bfe6645d>
   <RRText_Reduce_incoming_damage_3f2f96de8>降低受到的伤害。</RRText_Reduce_incoming_damage_3f2f96de8>
   <RRText_Reduce_melee_cooldown_by_cfff115f9>近战冷却缩短45%，近战命中几率提高15%。</RRText_Reduce_melee_cooldown_by_cfff115f9>
   <RRText_Reduce_physical_attack_damage_dab55aaa0>穿着重量4至不足8千克的躯干护甲时，受到的物理攻击伤害降低12%。</RRText_Reduce_physical_attack_damage_dab55aaa0>
@@ -3318,7 +3318,7 @@
   <RRText_Spot_traps_and_line_cb4b8fb82>更早发现陷阱并更快瞄准射击。</RRText_Spot_traps_and_line_cb4b8fb82>
   <RRText_Spot_traps_before_you_45dbc802c>在触发前发现陷阱。</RRText_Spot_traps_before_you_45dbc802c>
   <RRText_Spring_fewer_traps_and_56985ddb5>更少触发陷阱，移动更快。</RRText_Spring_fewer_traps_and_56985ddb5>
-  <RRText_Spring_fewer_traps_and_85e73f06d>更少触发陷阱，所受伤害降低。</RRText_Spring_fewer_traps_and_85e73f06d>
+  <RRText_Spring_fewer_traps_and_85e73f06d>降低触发陷阱的概率。能行动时，若法术或能力通常允许通过敏捷豁免减半伤害，则豁免成功免受伤害，失败也只受一半伤害。</RRText_Spring_fewer_traps_and_85e73f06d>
   <RRText_Stab_8fd2268cb>刺击</RRText_Stab_8fd2268cb>
   <RRText_Stagger_dc29b6aca>踉跄</RRText_Stagger_dc29b6aca>
   <RRText_Stalk_prey_more_quietly_c86285269>更安静地潜近猎物，更少触发陷阱。</RRText_Stalk_prey_more_quietly_c86285269>
@@ -3449,7 +3449,7 @@
   <RRText_Take_less_damage_and_f09fb947f>减少所受伤害，狩猎时更安静。</RRText_Take_less_damage_and_f09fb947f>
   <RRText_Take_less_damage_and_3dc19ba1b>受到的伤害更少，踉跄时间更短。</RRText_Take_less_damage_and_3dc19ba1b>
   <RRText_Take_less_damage_and_705da8760>减少所受伤害，体力消耗更慢。</RRText_Take_less_damage_and_705da8760>
-  <RRText_Take_less_damage_in_f30dc3f79>穿着任何装束时受到的伤害都更少。</RRText_Take_less_damage_in_f30dc3f79>
+  <RRText_Take_less_damage_in_f30dc3f79>穿戴躯干护甲时，受到的直接物理伤害降低 5%。</RRText_Take_less_damage_in_f30dc3f79>
   <RRText_Take_0_1_08f3dd88d>选择 {0} {1}</RRText_Take_0_1_08f3dd88d>
   <RRText_Talent_0_1_a1be219db>天赋 · {0} {1}</RRText_Talent_0_1_a1be219db>
   <RRText_Talk_094c76941>交谈 ·</RRText_Talk_094c76941>
@@ -4070,7 +4070,7 @@
   <RRText_Your_foe_s_metal_7dcc620ce>敌人的金属武器或衣物烧得通红。其现在受到12点火焰伤害，且只要携带金属，每3秒再次受到伤害。</RRText_Your_foe_s_metal_7dcc620ce>
   <RRText_Your_gesture_drives_a_c2c3541f3>你的手势驱动负能量洪流穿过敌人，造成84点暗蚀伤害。启用束缚亡者可唤起一个符合条件的阵亡敌人，持续一天。此上限与负能量洪流共享。</RRText_Your_gesture_drives_a_c2c3541f3>
   <RRText_Your_initial_spell_save_1f4ac31ef>对最近5秒内未发动攻击的敌人，你的初始法术豁免难度提高2。</RRText_Your_initial_spell_save_1f4ac31ef>
-  <RRText_Your_movements_quicken_You_49d4e4f0b>你的动作加快。你移动和工作的速度加倍，瞄准和攻击间恢复所需的时间减半。</RRText_Your_movements_quicken_You_49d4e4f0b>
+  <RRText_Your_movements_quicken_You_49d4e4f0b>移动和工作速度翻倍，瞄准和攻击间隔减半。近战闪避提高 5 点，远程闪避提高 10 个百分点。</RRText_Your_movements_quicken_You_49d4e4f0b>
   <RRText_Your_next_Cleric_spell_228c7c57e>你的下一个不超过 {0} 环的牧师法术不消耗法术位。仍需材料。再次按下取消。</RRText_Your_next_Cleric_spell_228c7c57e>
   <RRText_Your_next_damaging_melee_fb0a71ad1>你下一次对敌人造成伤害的近战武器命中会额外造成18点火焰伤害，并点燃易燃目标。同时只能蓄势一次打击。</RRText_Your_next_damaging_melee_fb0a71ad1>
   <RRText_Your_next_damaging_melee_6294efe22>你下一次对敌人造成伤害的近战武器命中会额外造成25点光耀伤害，并破除魔法隐蔽。同时只能蓄势一次打击。</RRText_Your_next_damaging_melee_6294efe22>
@@ -4600,7 +4600,7 @@
   <RRText_Once_per_day_restore_up__b7e11f88d>每天一次，为6格内有生命的友方单位治疗最多80点新伤。不影响植入物和缺失的部位。</RRText_Once_per_day_restore_up__b7e11f88d>
   <RRText_Bladesinger_c1a4d6911>剑咏者</RRText_Bladesinger_c1a4d6911>
   <RRText_Bladesong_42f16ba76>剑歌</RRText_Bladesong_42f16ba76>
-  <RRText_With_a_melee_weapon_no_t_06227d195>手持近战武器、不穿躯干护甲且不持实体盾牌时，可奏响30秒剑歌。移动速度提高35%，近战命中提高25%，专注豁免加上智力调整值。</RRText_With_a_melee_weapon_no_t_06227d195>
+  <RRText_With_a_melee_weapon_no_t_06227d195>持近战武器、躯干无甲且未持实体盾牌时，可开启持续 30 秒的剑歌。移动速度提高 35%，近战命中提高 25%，专注豁免加上智力调整值。每点智力调整值（至少按 1 点算）提供 1 点近战闪避和 2 个百分点的远程闪避。</RRText_With_a_melee_weapon_no_t_06227d195>
   <RRText_Gain_Extra_Attack_During_65cca5e74>剑歌期间施法会强化6秒内的下一次近战命中，额外造成10点伤害。</RRText_Gain_Extra_Attack_During_65cca5e74>
   <RRText_Song_of_Defense_bfef3a4dd>防御之歌</RRText_Song_of_Defense_bfef3a4dd>
   <RRText_During_Bladesong_spend_y_4796aa542>剑歌期间，消耗最低可用共享法术位，抵消一次至少18点的伤害，每环抵消10点。在反应栏开关。冷却6秒。</RRText_During_Bladesong_spend_y_4796aa542>
@@ -4628,4 +4628,18 @@
   <RRText_PlayBanner>回气可治疗{1}格内最多{0}名受伤的盟友，每人恢复等同于战士等级的伤势。</RRText_PlayBanner>
   <RRText_PlaySurge>动作如潮使范围内的盟友获得12点临时生命值，持续30秒。</RRText_PlaySurge>
   <RRText_PlaySurge2>动作如潮使你和附近的盟友获得24点临时生命值，持续30秒。</RRText_PlaySurge2>
+  <RRText_Conversion0>基础暴击</RRText_Conversion0>
+  <RRText_Conversion1>对敌方发动的物理攻击有 5% 概率造成双倍伤害。勇士使用自己的暴击率。安装 CE 后，近战暴击由 CE 判定。</RRText_Conversion1>
+  <RRText_Conversion2>远程闪避</RRText_Conversion2>
+  <RRText_Conversion3>敏捷调整值每高出物种基准 1 点，直接射击的闪避率就提高 2 个百分点。加速术和剑歌也能提高闪避率，总计上限为 35%。</RRText_Conversion3>
+  <RRText_Conversion4>新殖民地使用实验性部位生命值</RRText_Conversion4>
+  <RRText_Conversion5>仅在新建殖民地时生效。职业等级改为提高身体部位生命值和治疗量，取代等级减伤。此选择随存档保存。</RRText_Conversion5>
+  <RRText_Conversion6>警告！其他健康模组可能重复放大效果。重选职业或移除模组后，受伤部位可能因生命值上限降低而被毁。请先备份存档。</RRText_Conversion6>
+  <RRText_Conversion7>本殖民地使用实验性部位生命值。</RRText_Conversion7>
+  <RRText_Conversion8>本殖民地使用等级减伤。</RRText_Conversion8>
+  <RRText_Conversion9>所有适用角色</RRText_Conversion9>
+  <RRText_Conversion10>部位生命值</RRText_Conversion10>
+  <RRText_Conversion11>职业等级提高部位生命值和治疗量。体质仍提供减伤。</RRText_Conversion11>
+  <RRText_ConversionShot>仅可闪避敌方直接射击。失去行动能力、受束缚或倒地时无法闪避。</RRText_ConversionShot>
+  <RRText_CombatScope>战斗选项全局生效。生命值模式在新建殖民地时确定，随存档保留。</RRText_CombatScope>
 </LanguageData>
