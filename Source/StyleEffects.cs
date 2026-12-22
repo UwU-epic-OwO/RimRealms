@@ -68,6 +68,7 @@ public sealed partial class OriginComp
         if(!Caster.Spawned || Caster.Dead || Caster.Faction==null || hit.Amount<=0 || hit.Def.isExplosive ||
             hit.Def.armorCategory?.defName is not ("Sharp" or "Blunt") || TypedResistance.IsSpellImpact(Caster,hit) ||
             hit.Instigator is not Pawn attacker || !attacker.Spawned || attacker.Map!=Caster.Map || !attacker.HostileTo(Caster))return;
+        if(RangerLevel>=7 && Active && Ready)hit.SetAmount(hit.Amount*HunterGuard(attacker));
         if(Active && Ready && attacker.Position.AdjacentTo8WayOrInside(Caster.Position) && BlindStyleActive())
             hit.SetAmount(hit.Amount*.75f);
         if(hit.Amount<8)return;

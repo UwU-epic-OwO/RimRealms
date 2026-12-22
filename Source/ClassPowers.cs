@@ -11,6 +11,7 @@ public sealed partial class OriginComp
     bool recovered=>spells?.arcaneDue>0;
     Pawn Caster => (Pawn)parent;
     static int PowerTick => Find.TickManager?.TicksGame ?? 0;
+    internal bool PlateProtection => Armored || Active && !LostTraining && build.Selected("Eldritch Armor");
     internal bool Armored => armorUntil > PowerTick && Active;
     bool PhysicalShield {
         get {

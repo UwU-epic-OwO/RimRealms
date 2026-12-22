@@ -114,15 +114,18 @@ public sealed partial class OriginComp
     }
     CombatAction DeflectAction()=>new(){
         Id="deflect",Name="Deflect Attacks",Kind=TrayKind.Reactions,Icon=30,
-        Description=$"For 3s, deflect up to {DeflectPower} damage from the next physical hit. A successful block uses the 6s reaction recovery.",
-        Policy="Deflect physical blows of at least 20 / 12 / 8 damage.",Count=deflectUntil>PowerTick?Remaining(deflectUntil):"∞",
+        Description=Build.Rank(C.Monk)>=13?$"For 3s, deflect up to {DeflectPower} damage from the next physical or energy attack. A successful block uses the 6s reaction recovery.":$"For 3s, deflect up to {DeflectPower} damage from the next physical hit. A successful block uses the 6s reaction recovery.",
+        Policy=Build.Rank(C.Monk)>=13?"Deflect physical or energy attacks of at least 20 / 12 / 8 damage.":"Deflect physical blows of at least 20 / 12 / 8 damage.",Count=deflectUntil>PowerTick?Remaining(deflectUntil):"∞",
         Disabled=!Ready?"Unavailable":Math.Max(reactionUntil,deflectReady)>PowerTick?"Recovering "+Remaining(Math.Max(reactionUntil,deflectReady)):
             deflectUntil>PowerTick?"Guarding":null,
         Use=()=>{if(Ready && reactionUntil<=PowerTick && deflectReady<=PowerTick){deflectUntil=PowerTick+180;Cue(BattleCue.Guard);}}
     };
-    bool Deflect(ref DamageInfo hit)
+    bool Deflect(ref DamageInfo hit,DamageFamily family=DamageFamily.Unknown)
     {
         if(!Ready || Build.Rank(C.Monk)<3 || reactionUntil>PowerTick || deflectReady>PowerTick ||
+            hit.Amount<=0)return false;
+        bool energy=(family&(MonkEnergy|DamageFamily.Force))!=0;
+        if(energy ? Build.Rank(C.Monk)<13 || hit.Instigator==null :
             hit.Def.armorCategory!=DamageArmorCategoryDefOf.Sharp && hit.Def.armorCategory?.defName!="Blunt")return false;
         if(deflectUntil<=PowerTick && (hit.Instigator is not Pawn attacker || !attacker.HostileTo(Caster) ||
             hit.Amount<8 || !Auto("deflect",hit.Amount>=20?1:hit.Amount>=12?2:3)))return false;

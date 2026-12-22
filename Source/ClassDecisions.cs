@@ -44,7 +44,7 @@ public static partial class ClassCatalog
         Option("Horde Breaker", "Hunter’s Mark deals 3 psychic damage to a second enemy within 3 cells, rising to 6 at Ranger 11.", "MeleeCooldownFactor", -10, "AimingDelayFactor", -10);
         Decision(Ranger, 3, "Hunter", "Hunter's Prey", "Hunter's Prey", "Colossus Slayer", "Horde Breaker");
 
-        Option("Multiattack Defense", "Reduce incoming damage.", "IncomingDamageFactor", -10);
+        Option("Multiattack Defense", "Take 40% less weapon damage from the same attacker until 3 seconds pass between hits.");
         Option("Escape the Horde", "Move faster and cut stagger time.", "MoveSpeed", 12, "StaggerDurationFactor", -25);
         Decision(Ranger, 7, "Hunter", "Defensive Tactics", "Defensive Tactics", "Multiattack Defense", "Escape the Horde");
 
@@ -54,11 +54,11 @@ public static partial class ClassCatalog
         Decision(Paladin, 2, "", "", "Fighting Style", Progression.Styles);
 
         Option("Thaumaturge", "Improve treatment quality and social influence.", "MedicalTendQuality", 12, "SocialImpact", 10);
-        Option("Protector", "Resist damage and deliver heavier melee blows.", "IncomingDamageFactor", -6, "MeleeDamageFactor", 10);
+        Option("Protector", "While wearing torso armor, block physical attack damage equal to your proficiency bonus. Does not stack with Warden.", "MeleeDamageFactor", 10);
         Decision(Cleric, 1, "", "Divine Order", "Divine Order", "Thaumaturge", "Protector");
 
         Option("Magician", "Work plants faster and train animals more effectively.", "PlantWorkSpeed", 15, "TrainAnimalChance", 15);
-        Option("Warden", "Carry heavier loads and resist incoming damage.", "CarryingCapacity", 15, "IncomingDamageFactor", -6);
+        Option("Warden", "While wearing torso armor, block physical attack damage equal to your proficiency bonus. Does not stack with Protector.", "CarryingCapacity", 15);
         Decision(Druid, 1, "", "Primal Order", "Primal Order", "Magician", "Warden");
 
         Expertise(Bard, 2);
@@ -109,7 +109,7 @@ public static partial class ClassCatalog
         Option("Lifedrinker", "Strike harder and recover from injuries sooner.", "MeleeDamageFactor", 18, "InjuryHealingFactor", 25);
         Decision(Warlock, 12, "", "Deepened Invocations", "Deepened Invocations", "Unceasing Assault", "Lifedrinker");
 
-        Option("Eldritch Armor", "Take less damage and tire more slowly.", "IncomingDamageFactor", -10, "RestFallRateFactor", -12);
+        Option("Eldritch Armor", "Gain permanent Mage Armor. Only the stronger of steel plate and worn armor applies at each hit location.", "RestFallRateFactor", -12);
         Option("Deathless Flesh", "Gain immunity and heal wounds faster.", "ImmunityGainSpeed", 30, "InjuryHealingFactor", 35);
         Decision(Warlock, 15, "", "Protective Invocations", "Protective Invocations", "Eldritch Armor", "Deathless Flesh");
 

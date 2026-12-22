@@ -74,6 +74,9 @@ public sealed partial class OriginComp
         return null;
     }
     int RecoveryLimit=>Math.Min(5,(Build.Rank(C.Druid)+1)/2);
+    void GrantSanctuary(Pawn ally){
+        if(PathIs(C.Druid,14,"Land"))ally.GetComp<OriginComp>()?.GrantTemp(14,"Nature's Sanctuary",PowerTick+1800);
+    }
     IEnumerable<Pawn> NearbyInjured()=>Caster.Map.mapPawns.FreeColonistsSpawned.Where(p=>HeroTarget(C.Cleric,p));
     void InspireMovement(Pawn ally){
         if(ally.GetComp<OriginComp>() is not OriginComp c || !c.Active)return;
@@ -138,7 +141,10 @@ public sealed partial class OriginComp
                 break;
             case "landAid":case "creation":
                 if(id=="creation"?!SpendCharge(id,1):!SpendShape())return;
-                foreach(var ally in NearbyInjured().ToArray())HealWounds(ally,id=="creation"?40:4+Build.Rank(C.Druid)/2);
+                foreach(var ally in NearbyInjured().ToArray()){
+                    HealWounds(ally,id=="creation"?40:4+Build.Rank(C.Druid)/2);
+                    if(id=="landAid")GrantSanctuary(ally);
+                }
                 break;
             default:return;
         }

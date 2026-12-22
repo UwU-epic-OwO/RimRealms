@@ -37,7 +37,7 @@ internal static class Barkskin
             foreach(var item in pawn.apparel.WornApparel)
                 if(item.def.apparel.CoversBodyPart(part))
                     outer=Math.Max(outer,Coverage(item));
-            if(recipient.Armored && ThingDef.Named("Apparel_PlateArmor").apparel.CoversBodyPart(part))
+            if(recipient.PlateProtection && ThingDef.Named("Apparel_PlateArmor").apparel.CoversBodyPart(part))
                 outer=Math.Max(outer,partial?Coverage(ExtendedArmor.Shell):MageArmor.Rating(stat));
         }
         // Only fill the gap. A weak shirt should never turn into a second

@@ -47,6 +47,8 @@ public sealed partial class OriginComp
         return percent>0 && Rand.ChanceSeeded(percent*.01f,Gen.HashCombineInt(id,Caster.thingIDNumber));
     }
 
+    internal bool Elusive=>Active && !LostTraining && build.Rank(PathClass.Rogue)>=18 &&
+        !Controlled(Condition.Incapacitated);
     internal int BasicCriticalChance=>Applies(RimDndMod.Settings.criticals) &&
         !(Active && !LostTraining && PathIs(PathClass.Fighter,3,"Champion"))?5:0;
     internal int WeaponCriticalChance=>Active && !LostTraining && PathIs(PathClass.Fighter,3,"Champion")
@@ -140,7 +142,8 @@ internal static class CombatConversions
         if(weapon?.IsRangedWeapon!=true || launcher is not Pawn attacker || attacker==target ||
            !target.Spawned || !attacker.HostileTo(target) || !Physical(shot))return false;
         int id=shot.thingIDNumber;
-        return target.GetComp<OriginComp>()?.AvoidProjectile(id,attacker)==true &&
-            attacker.GetComp<OriginComp>()?.RollWeaponCritical(id)!=true;
+        var defender=target.GetComp<OriginComp>();
+        return defender?.AvoidProjectile(id,attacker)==true &&
+            (defender.Elusive || attacker.GetComp<OriginComp>()?.RollWeaponCritical(id)!=true);
     }
 }

@@ -51,7 +51,7 @@ public static partial class ClassCatalog
         Add(Warlock, 12, "Deepened Invocations", "Recover faster between attacks.", "MeleeCooldownFactor", -10, "RangedCooldownFactor", -10);
         TypedSub(Warlock, "", 13, "Mystic Arcanum VII", "Choose one rank 7 Warlock spell. Cast it once every 24 colony hours using its own Arcanum.");
         TypedSub(Warlock, "", 15, "Mystic Arcanum VIII", "Choose one rank 8 Warlock spell. Cast it once every 24 colony hours using its own Arcanum.");
-        Add(Warlock, 15, "Protective Invocations", "Resist physical harm and fatigue.", "IncomingDamageFactor", -10, "RestFallRateFactor", -12);
+        Add(Warlock, 15, "Protective Invocations", "Choose Eldritch Armor or Deathless Flesh.");
         TypedSub(Warlock, "", 17, "Mystic Arcanum IX", "Choose one rank 9 Warlock spell. Cast it once every 24 colony hours using its own Arcanum.");
         Add(Warlock, 18, "Final Invocation", "Shrug off pain and recover quickly from stagger.", "PainShockThreshold", 18, "StaggerDurationFactor", -30);
         TypedSub(Warlock, "", 20, "Eldritch Master", "Magical Cunning restores every spent Pact slot.");
@@ -129,12 +129,12 @@ public static partial class ClassCatalog
         Sub(Bard, "Dance", 3, "Dazzling Footwork", "Move faster and shorten melee cooldown.", "MoveSpeed", 10, "MeleeCooldownFactor", -8);
         TypedSub(Bard, "Dance", 6, "Inspiring Movement", "On entering combat after a quiet minute, grant allies within 10 cells 40% extra movement speed for 6 seconds.");
         Sub(Bard, "Dance", 6, "Tandem Footwork", "Set the tempo by taking aim sooner.", "AimingDelayFactor", -12);
-        Sub(Bard, "Dance", 14, "Leading Evasion", "Move faster and take less damage.", "MoveSpeed", 12, "IncomingDamageFactor", -15);
+        Sub(Bard, "Dance", 14, "Leading Evasion", "You and allies in sight within 2 cells gain Evasion while able to act. On a Dexterity save for half damage, take none on success or half on failure.", "MoveSpeed", 12);
 
         TypedSub(Bard, "Glamour", 3, "Beguiling Magic", "While enabled, Hold Person and Mirror Image let you charm one engaged humanlike for 2 seconds. Wisdom negates.");
         TypedSub(Bard, "Glamour", 3, "Mantle of Inspiration", "Spend 1 Inspiration to grant nearby classed colonists temporary HP equal to twice your Inspiration die size and 40% more movement speed for 6 seconds.");
         TypedSub(Bard, "Glamour", 6, "Mantle of Majesty", "Charm a hostile humanlike into standing still for 2 seconds every 6 seconds for 20 seconds. Wisdom negates.");
-        Sub(Bard, "Glamour", 14, "Unbreakable Majesty", "React to a direct hit of at least 12 damage from a visible foe within 12 cells. If it fails a Charisma save, the hit does no damage. Reduce incoming damage and lower the break threshold.", "IncomingDamageFactor", -15, "MentalBreakThreshold", -20);
+        Sub(Bard, "Glamour", 14, "Unbreakable Majesty", "React to a direct hit of at least 12 damage from a visible foe within 12 cells. If it fails a Charisma save, the hit does no damage.", "MentalBreakThreshold", -20);
 
         TypedSub(Bard, "Lore", 3, "Cutting Words", "Use a reaction and 1 Inspiration to reduce a direct hostile hit against you or a visible ally within 12 cells by up to 12 damage.");
         TypedSub(Bard, "Lore", 3, "Bonus Proficiencies", "Choose an extra proficiency in the training ledger. Its benefits grow with your character level.");
@@ -167,7 +167,7 @@ public static partial class ClassCatalog
         TypedSub(Cleric, "Light", 3, "Warding Flare", "Halve a visible hostile hit against you or an ally within 9 cells. Uses per day equal your Wisdom modifier, minimum one.");
         TypedSub(Cleric, "Light", 3, "Radiance of the Dawn", "Spend Channel Divinity to deal 12 plus your Cleric level in radiant damage to visible foes within 8 cells. Constitution halves.");
         TypedSub(Cleric, "Light", 6, "Improved Warding Flare", "Warding Flare also shields the target for 6 seconds. The ward absorbs 9 + your Wisdom modifier damage, minimum 1.");
-        Sub(Cleric, "Light", 17, "Corona of Light", "Further reduce damage and shorten ranged cooldown.", "IncomingDamageFactor", -14, "RangedCooldownFactor", -20);
+        TypedSub(Cleric, "Light", 17, "Corona of Light", "Foes within 8 cells have disadvantage on saves against your fire and radiant spells.");
 
         Sub(Cleric, "Trickery", 3, "Mirror Image", "Three illusory doubles intercept incoming attacks. Learn in Spellbook.");
         features[Cleric][^1].Reserved=false;
@@ -193,13 +193,13 @@ public static partial class ClassCatalog
         MartialFeature(Druid, 7, "Elemental Fury", "Every 6 seconds, a weapon hit deals 8 extra fire damage.");
         MartialFeature(Druid, 15, "Improved Elemental Fury", "Elemental Fury now deals 16 extra damage of the chosen type.");
         TypedSub(Druid, "", 18, "Beast Spells", "Cast spells during Wild Shape.");
-        Add(Druid, 20, "Archdruid", "Reduce damage and fatigue while accelerating work.", "IncomingDamageFactor", -15, "RestFallRateFactor", -20, "WorkSpeedGlobal", 15);
+        TypedSub(Druid, "", 20, "Archdruid", "When combat starts after 60 seconds out of combat, regain 1 Wild Shape if empty.");
 
         TypedSub(Druid, "Land", 3, "Land Spells", "Add Scorching Ray, Web, Haste and Cloudkill to your Druid list as their ranks unlock.");
         TypedSub(Druid, "Land", 3, "Land's Aid", "Spend 1 Wild Shape to heal visible friendly colonists within 5 cells for 4 plus half your Druid rank.");
         TypedSub(Druid, "Land", 6, "Natural Recovery", "Recover a spent slot up to half your Druid level rounded up, maximum rank 5. Also cast one Land spell at base rank for free. Each benefit recharges in 24 hours.");
         Sub(Druid, "Land", 10, "Nature's Ward", "Ignore poison and Cloudkill. Resist cold on ice, tundra and boreal maps, fire in deserts and arid regions, acid in swamps and tropical regions, or lightning elsewhere. Improve immunity gain.", "ImmunityGainSpeed", 25);
-        Sub(Druid, "Land", 14, "Nature's Sanctuary", "Accelerate construction and further reduce damage.", "ConstructionSpeed", 30, "IncomingDamageFactor", -12);
+        TypedSub(Druid, "Land", 14, "Nature's Sanctuary", "Land's Aid also grants each recipient 14 temporary HP for 30 seconds.");
 
         TypedSub(Druid, "Moon", 3, "Moon Spells", "Add Sacred Flame and Misty Step to your Druid spell list.");
         TypedSub(Druid, "Moon", 3, "Lunar Hide", "In Wild Shape, take 8% less damage and tolerate 8% more pain.");
@@ -210,7 +210,7 @@ public static partial class ClassCatalog
         TypedSub(Druid, "Sea", 3, "Sea Spells", "Add Scorching Ray and Misty Step to your Druid spell list.");
         TypedSub(Druid, "Sea", 3, "Wrath of the Sea", "Spend Wild Shape to lash one foe within 3 cells every 3 seconds for 30 seconds while drafted. Deal cold damage equal to four times your Wisdom modifier, minimum 4. A Constitution save halves the damage and prevents the push.");
         TypedSub(Druid, "Sea", 6, "Aquatic Affinity", "Wrath of the Sea now reaches 5 cells.");
-        Sub(Druid, "Sea", 10, "Stormborn", "Aim faster and take less damage.", "AimingDelayFactor", -15, "IncomingDamageFactor", -10);
+        TypedSub(Druid, "Sea", 10, "Stormborn", "During Wrath of the Sea, take half cold, lightning and thunder damage.");
         TypedSub(Druid, "Sea", 14, "Oceanic Gift", "Wrath of the Sea now lashes two foes at once.");
 
         TypedSub(Druid, "Stars", 3, "Star Map", "Add Guiding Bolt to your Druid spell list.");

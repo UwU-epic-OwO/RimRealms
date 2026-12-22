@@ -10,6 +10,17 @@ namespace RimDND;
 public sealed partial class OriginComp
 {
     Pawn markedPrey;
+    Dictionary<int,int> hunterWindows;
+    float HunterGuard(Pawn attacker){
+        if(!PathIs(C.Ranger,7,"Hunter"))return 1;
+        float factor=RangerLevel>=15 && MarkActive && attacker==markedPrey ? .5f : 1f;
+        if(!Build.Selected("Multiattack Defense"))return factor;
+        int now=PowerTick,id=attacker.thingIDNumber;
+        hunterWindows??=new Dictionary<int,int>();
+        if(hunterWindows.TryGetValue(id,out int until) && until>now)factor*=.6f;
+        hunterWindows[id]=now+180;
+        return factor;
+    }
     int markUntil,markReady,markHitReady,stunningUntil,stunningReady;
     int RangerLevel=>build?.Rank(C.Ranger)??0;
     int FavoredMax=>RangerLevel switch {>=17=>6,>=13=>5,>=9=>4,>=5=>3,>0=>2,_=>0};
@@ -20,6 +31,7 @@ public sealed partial class OriginComp
     int MarkBonus=>RangerLevel>=20?6:4;
     int MarkInterval=>RangerLevel>=17?30:60;
     void ExposeHunt(){
+        Scribe_Collections.Look(ref hunterWindows,"rrHunterWindows",LookMode.Value,LookMode.Value);
         Scribe_References.Look(ref markedPrey,"rrMarkedPrey");
         Scribe_Values.Look(ref markUntil,"rrMarkUntil");
         Scribe_Values.Look(ref markReady,"rrMarkReady");
@@ -33,6 +45,12 @@ public sealed partial class OriginComp
         markUntil=markHitReady=0;
     }
     void TickHunt(){
+        if(hunterWindows!=null && PowerTick%60==0){
+            int now=PowerTick;
+            foreach(int key in hunterWindows.Where(pair=>pair.Value<=now).Select(pair=>pair.Key).ToArray())
+                hunterWindows.Remove(key);
+            if(hunterWindows.Count==0)hunterWindows=null;
+        }
         if(markUntil==0)return;
         if(!MarkActive || !Ready || RangerLevel==0)EndMark();
         else if(markedPrey!=null && !LivePrey)markedPrey=null;

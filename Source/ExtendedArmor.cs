@@ -61,7 +61,7 @@ internal static class ExtendedArmor
         Barkskin.Floor(pawn,part,stat,Natural(pawn,stat,part),true);
     internal static float Coverage(Apparel item,StatDef stat,BodyPartRecord part)=>Partial(item,stat,part);
     internal static List<Apparel> Kit(List<Apparel> worn,Pawn pawn,BodyPartRecord part,StatDef stat,bool ambient){
-        if(!Enabled || part==null || stat==null || pawn?.GetComp<OriginComp>()?.Armored!=true ||
+        if(!Enabled || part==null || stat==null || pawn?.GetComp<OriginComp>()?.PlateProtection!=true ||
             !Shell.def.apparel.CoversBodyPart(part))return worn;
         float Rating(Apparel item)=>ambient?item.GetStatValue(stat):Partial(item,stat,part);
         float plate=Rating(Shell);

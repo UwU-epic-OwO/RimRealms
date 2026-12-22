@@ -79,11 +79,11 @@ public sealed partial class OriginComp
         }
         return 1;
     }
-    float TechniqueProtection(){
+    float TechniqueProtection(DamageFamily family=DamageFamily.Unknown){
         float factor=1;
         if(RecklessActive)factor*=1.20f;
-        if(defenseReady>PowerTick+180)factor*=.65f;
-        if(shiftReady>PowerTick+180)factor*=.85f;
+        if(defenseReady>PowerTick+180 && (!SuperiorDefense || (family&MonkResists)==0))factor*=.65f;
+        if(shiftReady>PowerTick+180)factor*=Fighter>=17?.65f:.85f;
         return factor;
     }
     bool AutoTechnique(){
@@ -121,9 +121,9 @@ public sealed partial class OriginComp
         foreach(var id in TechniqueIds){
             if(!KnownTechnique(id))continue;
             var (name,detail,icon)=id switch {
-                Defense=>("Patient Defense","Take 35% less attack damage. Costs 1 Focus.",30),
+                Defense=>("Patient Defense",Build.Rank(C.Monk)>=18?"Halve recognized damage except force. Other attacks deal 35% less damage. Costs 1 Focus.":"Take 35% less attack damage. Costs 1 Focus.",30),
                 Step=>("Step of the Wind","Move 75% faster along your chosen route. Costs 1 Focus.",FeatureArt.Haste),
-                _=>("Tactical Shift","Move 50% faster and take 15% less attack damage. Costs 1 Second Wind.",29),
+                _=>("Tactical Shift",Fighter>=17?"Move 50% faster and take 35% less attack damage. Costs 1 Second Wind.":"Move 50% faster and take 15% less attack damage. Costs 1 Second Wind.",29),
             };
             string pool=TechniquePool(id);
             int cap=TechniqueCapacity(id),end=TechniqueReady(id)-180;

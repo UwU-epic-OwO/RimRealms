@@ -25,10 +25,19 @@ public sealed partial class OriginComp
         Cue(BattleCue.Dash);
         return true;
     }
+    int shadowAttack=int.MinValue;
+    bool ShadowHidden=>shadowReady>PowerTick && PathIs(C.Monk,17,"Warrior of Shadow") &&
+        Caster.LastAttackTargetTick<=shadowAttack && !CastingSpell && Ready && DimCell;
+    void CloakAfterStep(){
+        if(!PathIs(C.Monk,17,"Warrior of Shadow"))return;
+        shadowAttack=Caster.LastAttackTargetTick;
+        CancelEnemyAim();
+    }
     bool ShadowStep(IntVec3 cell){
         if(!PathIs(C.Monk,6,"Warrior of Shadow") || !ShadowCell(cell))return false;
         shadowReady=PowerTick+(build.Rank(C.Monk)>=11?180:360);
         Transport(Caster,cell,!HostileAdventurer);
+        CloakAfterStep();
         Cue(BattleCue.Dash);
         return true;
     }
@@ -46,6 +55,7 @@ public sealed partial class OriginComp
     Pawn palmVictim,elementVictim;
     static readonly string[] ElementsList={"Fire","Cold","Acid"};
     void ExposeDisciplines(){
+        Scribe_Values.Look(ref shadowAttack,"rrShadowAttack",int.MinValue);
         Scribe_Values.Look(ref harmReady,"rrHarmReady");
         Scribe_Values.Look(ref harmEnabled,"rrHarmEnabled",true);
         Scribe_References.Look(ref harmVictim,"rrHarmVictim");
@@ -105,6 +115,7 @@ public sealed partial class OriginComp
         }
     }
     void TickDisciplines(){
+        if(shadowReady>PowerTick && shadowAttack!=int.MinValue && !ShadowHidden)shadowAttack=int.MinValue;
         if(psychicVeilEnd>0 && !PsychicHidden)psychicVeilEnd=0;
         if(harmVictim!=null){
             Pawn foe=harmVictim;

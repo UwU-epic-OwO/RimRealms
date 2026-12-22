@@ -133,7 +133,7 @@ Write-GuideLine
 Write-GuideLine '| Action | Cost | Cast time | Effect |'
 Write-GuideLine '|---|---|---|---|'
 Write-GuideLine '| Fire Bolt | Free | 0.5 s | 16 + INT modifier (Sorcerer uses CHA), minimum 1 flame damage. Add 8 at each character level milestone of 5, 11 and 17. |'
-Write-GuideLine '| Mage Armor | Rank 1 | 0.75 s | Absorb 72 ranged damage over six colony hours. Shield belts suspend the ward. |'
+Write-GuideLine '| Mage Armor | Rank 1 | 0.75 s | Use steel plate protection where it exceeds the armor covering the hit location. |'
 Write-GuideLine '| Shield | Rank 1 | Instant reaction | Block 48 direct damage over six seconds. Cooldown 12 s. Auto protects the triggering hit after wards at 24 / 16 / 12 damage. |'
 Write-GuideLine '| Scorching Ray | Rank 2 or higher | 1 s | Three shots at 18 flame damage each. Each higher slot rank adds one shot. All ranks share one cooldown. |'
 Write-GuideLine '| Haste | Rank 3 | 1 s | Concentrate for up to 20 s. Double your movement and work speed. Halve aim time and attack cooldowns. Injury risks a CON check against 10 or half damage rounded up, whichever is higher. |'
@@ -176,6 +176,8 @@ foreach ($level in 1..10) {
 }
 Write-GuideLine
 Write-GuideLine '## Base damage resistance'
+Write-GuideLine
+Write-GuideLine 'In the [experimental health mode](Guides/Combat.md#experimental-health), class health increases body part health and healing instead. The following describes the default.'
 Write-GuideLine
 Write-GuideLine 'The overview combines Constitution and the protection from all class levels into a single base resistance. Both reduce the damage that passes through the other. For example, 20% resistance from Constitution and 25% from levels leave 80% × 75% = 60% incoming damage, or 40% base resistance.'
 Write-GuideLine
@@ -293,7 +295,7 @@ foreach ($path in $paths) {
                 }
                 foreach ($name in $decision.Options) {
                     $choice = [RimDND.ClassCatalog]::Choice($name)
-                    $effect = if ($choice.Changes.Count) { Format-GuideStats $choice } else { $choice.Description.Replace("`n","<br>") }
+                    $effect = if ($name -in 'Protector','Warden','Eldritch Armor') { "$($choice.Description) $(Format-GuideStats $choice)" } elseif ($choice.Changes.Count) { Format-GuideStats $choice } else { $choice.Description.Replace("`n","<br>") }
                     $row.Add("• $name · $effect")
                 }
             }

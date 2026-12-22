@@ -173,7 +173,7 @@ public sealed partial class OriginComp
         if (Cooldown(id) > PowerTick) return "Ready in " + Remaining(Cooldown(id));
         if (rank>0 && (rank>9 || GiftCast(id,rank,false)==null && !PactAvailable(id,rank) && Capacity(rank) <= SharedUnavailable(rank))) return $"Requires a rank {rank} slot";
         if (id is "bolt" or "ray" && Caster.WorkTagIsDisabled(WorkTags.Violent)) return "Incapable of violence";
-        if (id=="armor" && Armored) return $"Mage Armor · {Remaining(armorUntil)}";
+        if (id=="armor" && PlateProtection) return Armored?$"Mage Armor · {Remaining(armorUntil)}":"Eldritch Armor";
         if (id=="haste" && Hasted) return "Concentrating · " + Remaining(spells.hasteUntil);
         return null;
     }

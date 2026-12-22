@@ -73,10 +73,26 @@ public sealed partial class OriginComp
     };
     // Only for effects whose normal successful save halves damage.
     internal static int SaveDamage(Pawn target,Ability? save,int amount,bool passed){
-        if(save==DEX && target.GetComp<OriginComp>() is OriginComp c && c.Active && !c.LostTraining &&
-            (c.Build.Rank(PathClass.Monk)>=7 || c.Build.Rank(PathClass.Rogue)>=7) &&
-            !c.Controlled(Condition.Incapacitated))return passed?0:amount/2;
+        if(save==DEX && target.GetComp<OriginComp>() is OriginComp c && c.CanEvadeSave())return passed?0:amount/2;
         return passed?amount/2:amount;
+    }
+    bool CanEvadeSave(){
+        if(Controlled(Condition.Incapacitated))return false;
+        if(Active && !LostTraining && (build.Rank(PathClass.Monk)>=7 || build.Rank(PathClass.Rogue)>=7 ||
+            BardFeature("Dance",14)))return true;
+        if(!Caster.Spawned || Caster.Faction==null)return false;
+        var map=Caster.Map;
+        int count=GenRadial.NumCellsInRadius(2f);
+        for(int i=0;i<count;i++){
+            var cell=Caster.Position+GenRadial.RadialPattern[i];
+            if(!cell.InBounds(map))continue;
+            foreach(var thing in cell.GetThingList(map))
+                if(thing is Pawn p && p!=Caster && p.Faction==Caster.Faction &&
+                    p.GetComp<OriginComp>() is {Active:true} bard && !bard.LostTraining &&
+                    bard.BardFeature("Dance",14) && !bard.Controlled(Condition.Incapacitated) &&
+                    bard.Friendly(Caster) && InSight(p,Caster,2))return true;
+        }
+        return false;
     }
     int SpellDC(string id){
         int stat=SpellCastingMod(id)+CastingDCBonus+(patronInsightEnd>PowerTick?2:0);
@@ -102,12 +118,20 @@ public sealed partial class OriginComp
         _=>"Half damage"
     };
     static bool CanRetry(string id)=>ControlSpell(id) && ControlRetry(id) || id is "contagion" or "magicJar" or "hold" or "enfeeble" or "web" or "grease" or "tentacles";
+    bool CoronaSpell(string id){
+        if(!PathIs(Cleric,17,"Light") || !Ready)return false;
+        if(id is "rebuke" or "fireball" or "sacred" or "sun" or "flare" or "strike" or "spirits")return true;
+        var family=ZoneSpell(id)?ZoneFamily(id):StrikeSpell(id)?StrikeFamily(id):DamageFamily.Unknown;
+        return (family&(DamageFamily.Fire|DamageFamily.Radiant))!=0;
+    }
     bool SpellSaved(string id,Pawn victim,bool retry=false,int? dc=null){
         var defender=victim.GetComp<OriginComp>();
         return defender!=null && SaveAbility(id) is Ability a &&
-            defender.RollSave(Caster.thingIDNumber,Caster.LabelShort,a,(dc??SpellDC(id))+(retry?0:MartialSpellDC(victim)+PatronDC(victim)),Pages[DivineIndex(id)].name,retry);
+            defender.RollSave(Caster.thingIDNumber,Caster.LabelShort,a,(dc??SpellDC(id))+(retry?0:MartialSpellDC(victim)+PatronDC(victim)),Pages[DivineIndex(id)].name,retry,
+                corona:CoronaSpell(id) && victim.Spawned && victim.Map==Caster.Map &&
+                    victim.Position.InHorDistOf(Caster.Position,8f) && victim.HostileTo(Caster));
     }
-    bool RollSave(int actorId,string actor,Ability ability,int dc,string effect,bool retry=false,bool rerolled=false,bool fear=false){
+    bool RollSave(int actorId,string actor,Ability ability,int dc,string effect,bool retry=false,bool rerolled=false,bool fear=false,bool corona=false){
         if(Active && CanAutomate && !rerolled)AutoBeforeSave(dc,ability);
         var roll=new SaveRoll{
             tick=PowerTick,actorId=actorId,actor=actor,targetId=Caster.thingIDNumber,target=Caster.LabelShort,
@@ -122,7 +146,7 @@ public sealed partial class OriginComp
             Active && !LostTraining && (Build.HasFeat("War Caster") && effect.StartsWith("Concentration") ||
             BarbarianRank>=2 && ability==DEX && Caster.Awake() && !Caster.Downed && Caster.stances?.stunner.Stunned!=true ||
             Raging && ability==STR);
-        bool disadvantage=stagger || ability==DEX && Controlled(Condition.Restrained);
+        bool disadvantage=corona || stagger || ability==DEX && Controlled(Condition.Restrained);
         if(disadvantage!=advantage){
             int second=Rand.RangeInclusive(1,20);
             roll.effect+=$" ({roll.die}/{second})";
@@ -149,12 +173,12 @@ public sealed partial class OriginComp
         if(!roll.Passed && !rerolled)ArcaneRescue(roll);
         if(RimDndMod.Settings.showSaveHistory)SaveHistory.Current?.Record(roll);
         if(!roll.Passed && !rerolled && !AutoPaused && resourceful && HasHeritage("Human") && SpendCharge("resourceful",1))
-            return RollSave(actorId,actor,ability,dc,effect+" · Resourceful",true,true,fear);
+            return RollSave(actorId,actor,ability,dc,effect+" · Resourceful",true,true,fear,corona);
         if(!roll.Passed && !rerolled && Active && !LostTraining && !AutoPaused){
             string source=TryFanaticalFocus()?"Fanatical Focus":TryIndomitable(dc-roll.die-roll.modifier-roll.proficiency)?"Indomitable":
                 Wizard>=3 && Build.Subclass(PathClass.Wizard)=="Divination" && SpendCharge("portent",Wizard>=14?3:2)?"Portent":
                 Build.HasFeat("Lucky") && SpendCharge("lucky",3)?"Lucky":null;
-            if(source!=null)return RollSave(actorId,actor,ability,dc,effect+" · "+source,true,true,fear);
+            if(source!=null)return RollSave(actorId,actor,ability,dc,effect+" · "+source,true,true,fear,corona);
         }
         if(RimDndMod.Settings.showSaveText && Caster.Spawned && Caster.Map==Find.CurrentMap && !Caster.Position.Fogged(Caster.Map))
             MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get(ability+(roll.Passed?" saved":" failed")),

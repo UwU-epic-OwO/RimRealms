@@ -9,6 +9,9 @@ public sealed partial class OriginComp
 {
     internal void ProbeBoonSpells(Action<bool,string> check){
         ProbeBarkskin(check);
+        ProbeGuard(check);
+        ProbeMonkDefense(check);
+        ProbeNatureDefense(check);
         var shooter=PawnGenerator.GeneratePawn(PawnKindDefOf.Pirate,Faction.OfPirates,Caster.Map.Tile);
         try{
             GenSpawn.Spawn(shooter,CellFinder.RandomClosewalkCellNear(Caster.Position,Caster.Map,6),Caster.Map);

@@ -51,7 +51,7 @@ static class RogueHooks
 
 public sealed partial class OriginComp
 {
-    internal bool HiddenFromSearch =>InRopeTrick || ControlPhased || ConcealedAssassin || PsychicHidden || BoonInvisible || cloakEnd>PowerTick && Active && !LostTraining;
+    internal bool HiddenFromSearch =>InRopeTrick || ControlPhased || ConcealedAssassin || PsychicHidden || ShadowHidden || BoonInvisible || cloakEnd>PowerTick && Active && !LostTraining;
     void CancelEnemyAim(){
         foreach(var p in Caster.Map.mapPawns.AllPawnsSpawned)
             if(p.HostileTo(Caster) && p.stances?.curStance is Stance_Warmup aim && aim.focusTarg.Thing==Caster)

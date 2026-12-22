@@ -4642,4 +4642,30 @@
   <RRText_Conversion11>职业等级提高部位生命值和治疗量。体质仍提供减伤。</RRText_Conversion11>
   <RRText_ConversionShot>显示尚未扣除敌方射击修正的闪避率。敌方射击技能超过 10 级后，每级抵消 1 个百分点，最多 10 个百分点。暴击无视闪避。无法行动时只保留魔法闪避。</RRText_ConversionShot>
   <RRText_CombatScope>战斗选项全局生效。生命值模式在新建殖民地时确定，随存档保留。</RRText_CombatScope>
+  <RRText_DefenseReview_00>同一敌人连续命中你时，从第二次起，其武器伤害降低40%。连续3秒未被该敌人命中后重置。</RRText_DefenseReview_00>
+  <RRText_DefenseReview_01>穿着躯干护甲时，每次受到物理攻击可格挡等同于熟练加值的伤害。与守护者不叠加。</RRText_DefenseReview_01>
+  <RRText_DefenseReview_02>穿着躯干护甲时，每次受到物理攻击可格挡等同于熟练加值的伤害。与保护者不叠加。</RRText_DefenseReview_02>
+  <RRText_DefenseReview_03>永久获得法师护甲。每次命中时，钢制板甲与该部位穿戴的护甲取较强者生效。</RRText_DefenseReview_03>
+  <RRText_DefenseReview_04>选择魔能护甲或不死血肉。</RRText_DefenseReview_04>
+  <RRText_DefenseReview_05>你和2格内可见的盟友在能够行动时获得反射闪避。原本成功减半伤害的敏捷豁免，成功时免伤，失败时伤害减半。</RRText_DefenseReview_05>
+  <RRText_DefenseReview_06>当12格内可见的敌人直接命中你且伤害至少为12时，使用反应迫使其进行魅力豁免。失败则此次伤害归零。</RRText_DefenseReview_06>
+  <RRText_DefenseReview_07>8格内的敌人对你的火焰和光耀法术进行豁免时具有劣势。</RRText_DefenseReview_07>
+  <RRText_DefenseReview_08>脱战60秒后再次进入战斗时，若荒野形态次数已耗尽，恢复1次。</RRText_DefenseReview_08>
+  <RRText_DefenseReview_09>大地援助还会给予每名受助者14点临时生命值，持续30秒。</RRText_DefenseReview_09>
+  <RRText_DefenseReview_10>海洋之怒期间，受到的寒冷、闪电和雷鸣伤害减半。</RRText_DefenseReview_10>
+  <RRText_DefenseReview_11>战术转移的攻击减伤从15%提升至35%。踉跄时间缩短20%。</RRText_DefenseReview_11>
+  <RRText_DefenseReview_12>招架与精准攻击的卓越骰从d8提升至d10。近战恢复加快8%。</RRText_DefenseReview_12>
+  <RRText_DefenseReview_13>防护力场保护盟友的范围从10格扩大至20格。</RRText_DefenseReview_13>
+  <RRText_DefenseReview_14>拨挡攻击现在也能格挡来自攻击者的能量伤害，包括法术伤害。</RRText_DefenseReview_14>
+  <RRText_DefenseReview_15>耐心防御使除力场外所有可识别类型的伤害减半。其他攻击仍减伤35%。</RRText_DefenseReview_15>
+  <RRText_DefenseReview_16>狩猎时更隐蔽。暗影步使敌人最多3秒无法搜寻到你。攻击、施法或离开暗处会提前解除隐匿。</RRText_DefenseReview_16>
+  <RRText_DefenseReview_17>攻击更有力。开启元素调和时，受到所选元素的伤害减半。</RRText_DefenseReview_17>
+  <RRText_DefenseReview_18>只要能够行动，你就不会受到武器暴击。</RRText_DefenseReview_18>
+  <RRText_DefenseReview_19>选择多重攻击防御或脱离兽群。</RRText_DefenseReview_19>
+  <RRText_DefenseReview_20>被你标记的猎物对你造成的武器伤害减半。踉跄时间缩短25%。</RRText_DefenseReview_20>
+  <RRText_DefenseReview_21>为自己或{1}格内可见的盟友格挡至多{0}点来自敌人的物理攻击伤害。反应恢复时间为6秒。</RRText_DefenseReview_21>
+  <RRText_DefenseReview_22>移动速度提高50%，受到的攻击伤害降低35%。消耗1次回气。</RRText_DefenseReview_22>
+  <RRText_DefenseReview_23>在3秒内格挡下一次物理或能量攻击，至多抵消{0}点伤害。格挡成功后反应进入6秒冷却。</RRText_DefenseReview_23>
+  <RRText_DefenseReview_24>格挡伤害至少为20 / 12 / 8点的物理或能量攻击。</RRText_DefenseReview_24>
+  <RRText_DefenseReview_25>除力场外，所有可识别类型的伤害减半。其他攻击减伤35%。消耗1点专注。</RRText_DefenseReview_25>
 </LanguageData>

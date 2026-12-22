@@ -42,18 +42,20 @@ Barkskin and Draconic Resilience share one natural armor floor per damage channe
 
 Hybrid characters select one tradition. Breath and elemental defenses still depend on active genes. Native Red Fire Spew and external breath abilities keep their provider rules. Leave Joe’s armor and melee stats to the provider, including Tordune’s unusually large melee offsets. Do not copy these into ranged evasion. Dwarven Toughness retains 10% mitigation until ancestry HP can remain stable during transformations. Test any future change on injured dwarves in both health modes.
 
-## Remaining broad damage modifiers
+## Review of the remaining 21 entries
 
-The three feature tables in Martial.cs, MagicClasses.cs and ClassDecisions.cs had 24 entries specifying IncomingDamageFactor at the start of the review. After converting the two Evasion entries and Defense, 21 remain. This counts definitions, including choice parents and alternatives. The entries vary in how they stack. Some already have additional active mechanics.
+No entry in the three class tables now grants a blanket IncomingDamageFactor change. Of the 21 definitions, two were headings replaced by the selected choice. Existing active mechanics and intentional non-defense bonuses remain where appropriate. The [class guide](../CLASS_GUIDE.md) lists exact values.
 
-| Entries | First follow-up |
+| Entries | Resolution |
 | --- | --- |
-| Hunter Defensive Tactics, Multiattack Defense, Superior Hunter's Defense (3) | The chosen feature replaces its parent in ClassCatalog.Decision. Track successive attacks by the same attacker. |
-| Monk Deflect Energy, Superior Defense, Cloak of Shadows, Elemental Epitome (4) | Redirect a qualifying hit, spend Focus for a timed defense, check darkness, or use elemental typing. |
-| Rogue Elusive, Bard Leading Evasion and Unbreakable Majesty (3) | Test critical protection, nearby ally saves and whether Majesty's existing reaction still needs flat mitigation. |
-| Fighter Unbroken Guard, Improved Superiority and Bulwark of Force (3) | Separate endurance from maneuver dice and temporary party cover. |
-| Protector, Warden and Eldritch Armor (3) | Tie armor benefits to actual equipment or a spell-backed armor floor. |
-| Warlock Protective Invocations, Cleric Corona of Light, Druid Archdruid, Nature's Sanctuary and Stormborn (5) | Invocation choice replaces its parent. Check aura range, shapeshift state, terrain and elemental exposure. |
+| Defensive Tactics, Multiattack Defense, Superior Hunter's Defense | The heading gives no stats. Track a three-second window per attacker. Repeat weapon hits from marked prey receive both protections multiplicatively, leaving 30% damage. |
+| Deflect Energy, Superior Defense, Cloak of Shadows, Elemental Epitome | Deflect typed attacks with a source. Upgrade Patient Defense through typed resistances. Shadow Step briefly hides the Monk in darkness. Attunement resists the selected element. |
+| Elusive, Leading Evasion, Unbreakable Majesty | Elusive suppresses the weapon critical roll while able to act, including CE melee. Dance shares Dexterity Evasion within two cells. Glamour retains its Charisma-save reaction. |
+| Unbroken Guard, Improved Superiority, Bulwark of Force | Upgrade Tactical Shift, keep the existing d10 maneuver progression and double Protective Field range. |
+| Protector, Warden, Eldritch Armor | Torso armor blocks proficiency once per physical attack even if both orders are trained. Eldritch Armor uses the Mage Armor plate comparison continuously. |
+| Protective Invocations, Corona of Light, Archdruid, Nature's Sanctuary, Stormborn | The heading gives no stats. Apply nearby fire and radiant spell save disadvantage, recover an empty Wild Shape on combat entry, grant temporary HP with Land’s Aid and resist storm damage during Wrath of the Sea. |
+
+These are adaptations. Bulwark extends Protective Field rather than creating independent walls. Nature’s Sanctuary protects healing recipients instead of placing terrain. The scope is the three class tables, not every source of damage reduction in Core.
 
 ## Verification scope
 

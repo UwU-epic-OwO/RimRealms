@@ -61,6 +61,46 @@ public sealed partial class OriginComp
             check(Blow()==12 && Blow()==30,"Shield of Faith scales with Wisdom and recharges");
             c.EndBoonFocus();
             check(!c.HasBoon("faithShield") && Blow()==30,"Concentration ends protection");
+            void Train(C path,int levels,string sub,string final=null){
+                c.build=new Progression{XP=355000};
+                for(int i=1;i<=levels;i++)
+                    if(!c.build.Take(path,c.build.NeedsTraining(path)?c.build.AvailableTrainings(path).First():"",
+                        "",i==3?sub:"",i==levels?final:null))throw new Exception("Defense training "+path+i);
+                c.Invalidate();
+            }
+            Train(C.Rogue,18,"Thief");
+            check(c.Elusive,"Elusive prevents weapon criticals");
+            if(ExtendedCritical.Enabled){
+                var chance=AccessTools.DeclaredMethod(AccessTools.TypeByName("CombatExtended.Verb_MeleeAttackCE"),"GetComparativeChanceAgainst");
+                check((float)chance.Invoke(null,new object[]{shooter,p,DefDatabase<StatDef>.GetNamed("MeleeCritChance"),.1f,1f})==0,"CE respects Elusive");
+            }
+            Train(C.Warlock,15,"Fiend","Eldritch Armor");
+            check(c.PlateProtection && !c.Armored,"Eldritch Armor uses the plate pass without starting a timer");
+            Train(C.Cleric,1,"","Protector");
+            if(!c.build.Take(C.Druid,c.build.NeedsTraining(C.Druid)?c.build.AvailableTrainings(C.Druid).First():"","","","Warden"))
+                throw new Exception("Warden setup");
+            c.Invalidate();
+            float OrderHit(){
+                var d=new DamageInfo(DamageDefOf.Bullet,10,0,-1,shooter,null,rifle);
+                c.FeatDefense(ref d);
+                return d.Amount;
+            }
+            check(!c.PlateProtection && OrderHit()==10,"Divine and Primal Orders require armor");
+            p.apparel.Wear((Apparel)ThingMaker.MakeThing(ThingDef.Named("Apparel_PlateArmor"),ThingDefOf.Steel));
+            check(OrderHit()==8,"Two orders block proficiency only once");
+            Train(C.Bard,14,"Dance");
+            check(SaveDamage(p,Ability.DEX,20,true)==0 && SaveDamage(p,Ability.DEX,20,false)==10,"Dancer evades");
+            var previous=build;
+            try{
+                build=null;
+                var spot=GenAdj.CellsAdjacent8Way(Caster).First(cell=>cell.InBounds(Caster.Map) && cell.Standable(Caster.Map) && cell.GetFirstPawn(Caster.Map)==null);
+                p.Position=spot;
+                check(SaveDamage(Caster,Ability.DEX,20,true)==0 && SaveDamage(Caster,Ability.DEX,20,false)==10 &&
+                    SaveDamage(Caster,Ability.CON,20,true)==10,"Dancer shares Dexterity Evasion with nearby unclassed allies");
+                p.Position=GenRadial.RadialCellsAround(Caster.Position,7,true).First(cell=>cell.InBounds(Caster.Map) &&
+                    !cell.InHorDistOf(Caster.Position,3) && cell.Standable(Caster.Map) && cell.GetFirstPawn(Caster.Map)==null);
+                check(SaveDamage(Caster,Ability.DEX,20,true)==10,"Leaving the dancer ends Evasion");
+            }finally{build=previous;Invalidate();}
         }finally{RimDndMod.Settings.Use(old);if(!p.Destroyed)p.Destroy();}
     }
 }

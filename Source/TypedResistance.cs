@@ -169,6 +169,9 @@ public sealed partial class OriginComp
         BoonResists(ref result);
         if(LostTraining || build==null || build.Level==0)return result;
         bool Has(C c,int rank,string sub)=>build.Rank(c)>=rank && build.Subclass(c)==sub;
+        if(Has(C.Monk,17,"Warrior of the Elements") && attunedHits)
+            result.Grant(TypedResistance.Family(ElementWound),"Elemental Epitome");
+        if(SuperiorDefense)result.Grant(MonkResists,"Superior Defense",false,lines==null?null:Remaining(defenseReady-180));
         if(Has(C.Wizard,3,"Necromancer"))result.Grant(D.Necrotic,"Necromantic Tether");
         if(Has(C.Wizard,3,"Transmuter") && stone!=D.Unknown)result.Grant(stone,"Transmuter’s Stone");
         if(Has(C.Ranger,7,"Winter Walker"))result.Grant(D.Cold,"Winter Mantle");
@@ -192,6 +195,8 @@ public sealed partial class OriginComp
         if(Has(C.Warlock,10,"Great Old One"))result.Grant(D.Psychic,"Thought Shield");
         if(Has(C.Warlock,6,"Celestial"))result.Grant(D.Radiant,"Radiant Soul");
         if(Has(C.Warlock,10,"Fiend"))result.Grant(D.Piercing,"Fiendish Resilience");
+        if(Has(C.Druid,10,"Sea") && constellation=="seaWrath" && circleEnd>PowerTick)
+            result.Grant(D.Cold|D.Lightning|D.Thunder,"Stormborn",false,lines==null?null:Remaining(circleEnd));
         if(Has(C.Druid,10,"Land")){
             result.Grant(D.Poison,"Nature's Ward",true);
             if(Caster.Spawned){
@@ -231,10 +236,14 @@ public sealed partial class OriginComp
         }
     }
 
-    void TypedDamage(ref DamageInfo hit,ref bool absorbed)
+    const D MonkEnergy=D.Acid|D.Cold|D.Fire|D.Lightning|D.Necrotic|D.Poison|D.Psychic|D.Radiant|D.Thunder;
+    const D MonkResists=MonkEnergy|D.Bludgeoning|D.Piercing|D.Slashing;
+    bool SuperiorDefense=>defenseReady>PowerTick+180 && build?.Rank(C.Monk)>=18 && !LostTraining;
+
+    D TypedDamage(ref DamageInfo hit,ref bool absorbed)
     {
         var type=TypedResistance.Classify(Caster,hit);
-        if(type==D.Unknown || hit.Amount<=0)return;
+        if(type==D.Unknown || hit.Amount<=0)return type;
         if((type & (D.Bludgeoning|D.Piercing|D.Slashing))!=0 && (type & D.Spell)==0)
             PackImpact(ref hit);
         float factor=Protection().Factor(type);
@@ -242,5 +251,6 @@ public sealed partial class OriginComp
             source.FeatTyped(ref hit,type,ref factor);
         if(factor<1f)hit.SetAmount(hit.Amount*factor);
         if(factor==0f)absorbed=true;
+        return type;
     }
 }

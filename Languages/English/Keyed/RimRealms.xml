@@ -4642,4 +4642,30 @@
   <RRText_Conversion11>Class levels scale body health and healing. Constitution still reduces incoming damage.</RRText_Conversion11>
   <RRText_ConversionShot>Before enemy accuracy. Each Shooting level above 10 counters one point, up to 10. Critical hits bypass evasion. A pawn unable to move retains only magical avoidance.</RRText_ConversionShot>
   <RRText_CombatScope>Combat options are global. The health model is fixed when a colony starts.</RRText_CombatScope>
+  <RRText_DefenseReview_00>Take 40% less weapon damage from the same attacker until 3 seconds pass between hits.</RRText_DefenseReview_00>
+  <RRText_DefenseReview_01>While wearing torso armor, block physical attack damage equal to your proficiency bonus. Does not stack with Warden.</RRText_DefenseReview_01>
+  <RRText_DefenseReview_02>While wearing torso armor, block physical attack damage equal to your proficiency bonus. Does not stack with Protector.</RRText_DefenseReview_02>
+  <RRText_DefenseReview_03>Gain permanent Mage Armor. Only the stronger of steel plate and worn armor applies at each hit location.</RRText_DefenseReview_03>
+  <RRText_DefenseReview_04>Choose Eldritch Armor or Deathless Flesh.</RRText_DefenseReview_04>
+  <RRText_DefenseReview_05>You and allies in sight within 2 cells gain Evasion while able to act. On a Dexterity save for half damage, take none on success or half on failure.</RRText_DefenseReview_05>
+  <RRText_DefenseReview_06>React to a direct hit of at least 12 damage from a visible foe within 12 cells. If it fails a Charisma save, the hit does no damage.</RRText_DefenseReview_06>
+  <RRText_DefenseReview_07>Foes within 8 cells have disadvantage on saves against your fire and radiant spells.</RRText_DefenseReview_07>
+  <RRText_DefenseReview_08>When combat starts after 60 seconds out of combat, regain 1 Wild Shape if empty.</RRText_DefenseReview_08>
+  <RRText_DefenseReview_09>Land's Aid also grants each recipient 14 temporary HP for 30 seconds.</RRText_DefenseReview_09>
+  <RRText_DefenseReview_10>During Wrath of the Sea, take half cold, lightning and thunder damage.</RRText_DefenseReview_10>
+  <RRText_DefenseReview_11>Tactical Shift reduces attack damage by 35% instead of 15%. Staggers are 20% shorter.</RRText_DefenseReview_11>
+  <RRText_DefenseReview_12>Your superiority die grows from d8 to d10 for Parry and Precision Attack. Melee recovery is 8% faster.</RRText_DefenseReview_12>
+  <RRText_DefenseReview_13>Protective Field can shield allies within 20 cells instead of 10.</RRText_DefenseReview_13>
+  <RRText_DefenseReview_14>Deflect Attacks can also block energy damage from an attacker, including spells.</RRText_DefenseReview_14>
+  <RRText_DefenseReview_15>Patient Defense halves all recognized damage types except force. Other attacks still deal 35% less damage.</RRText_DefenseReview_15>
+  <RRText_DefenseReview_16>Hunt more quietly. Shadow Step hides you from enemy searches for up to 3 seconds, ending when you attack, cast or leave darkness.</RRText_DefenseReview_16>
+  <RRText_DefenseReview_17>Hit harder and take half damage from your chosen element while Elemental Attunement is on.</RRText_DefenseReview_17>
+  <RRText_DefenseReview_18>While able to act, you cannot be critically hit by weapons.</RRText_DefenseReview_18>
+  <RRText_DefenseReview_19>Choose Multiattack Defense or Escape the Horde.</RRText_DefenseReview_19>
+  <RRText_DefenseReview_20>Take half weapon damage from your marked prey. Staggers are 25% shorter.</RRText_DefenseReview_20>
+  <RRText_DefenseReview_21>Block up to {0} damage from a hostile physical hit on you or an ally in sight within {1} cells. Reaction recovery 6s.</RRText_DefenseReview_21>
+  <RRText_DefenseReview_22>Move 50% faster and take 35% less attack damage. Costs 1 Second Wind.</RRText_DefenseReview_22>
+  <RRText_DefenseReview_23>For 3s, deflect up to {0} damage from the next physical or energy attack. A successful block uses the 6s reaction recovery.</RRText_DefenseReview_23>
+  <RRText_DefenseReview_24>Deflect physical or energy attacks of at least 20 / 12 / 8 damage.</RRText_DefenseReview_24>
+  <RRText_DefenseReview_25>Halve recognized damage except force. Other attacks deal 35% less damage. Costs 1 Focus.</RRText_DefenseReview_25>
 </LanguageData>

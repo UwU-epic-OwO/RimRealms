@@ -106,12 +106,17 @@ public sealed partial class OriginComp
         Invalidate();
         return true;
     }
+    void RecoverArchdruid(){
+        if(GroveRank>=20 && !LostTraining && (lastRageContact<0 || PowerTick-lastRageContact>=3600) && ShapeLeft==0)
+            RestoreCharge("shape",1);
+    }
     internal void MarkCombat(Pawn foe=null)
     {
         if(foe==null || CreditTarget(foe))creditTick=PowerTick;
         if((lastRageContact<0 || PowerTick-lastRageContact>=3600) && !LostTraining && build?.Selected("Fiendish Vigor")==true)
             GrantTemp(12,"Fiendish Vigor",PowerTick+1800);
         ArcaneContact();
+        RecoverArchdruid();
         if(BarbarianRank>=15 && (lastRageContact<0 || PowerTick-lastRageContact>=3600) && Charges("rage",HeroCapacity(PathClass.Barbarian))==0 &&
             SpendCharge("persistentRage",1))RestoreCharge("rage");
         if(build?.Rank(PathClass.Monk)>=15 && !LostTraining && (lastRageContact<0 || PowerTick-lastRageContact>=3600)){
@@ -132,8 +137,9 @@ public sealed partial class OriginComp
         ApplyOpeningStrike(ref dinfo);
         if(dinfo.Amount<=0){absorbed=true;return;}
         FeatDefense(ref dinfo);
+        if(dinfo.Amount<=0){absorbed=true;return;}
         ReviewDefense(ref dinfo);
-        TypedDamage(ref dinfo,ref absorbed);
+        var family=TypedDamage(ref dinfo,ref absorbed);
         if(absorbed)return;
         BoonImpact(ref dinfo,ref absorbed);
         if(absorbed)return;
@@ -156,7 +162,7 @@ public sealed partial class OriginComp
         if(absorbed)return;
         PrayerDamage(ref dinfo,ref absorbed);
         if(absorbed)return;
-        HeroDamage(ref dinfo,ref absorbed);
+        HeroDamage(ref dinfo,ref absorbed,family);
         if(!absorbed)DivineGuard(ref dinfo,ref absorbed);
         if(absorbed)return;
         if(Active && !LostTraining)Absorb(ref dinfo,out absorbed);
@@ -164,7 +170,7 @@ public sealed partial class OriginComp
         SpendTemp(ref dinfo,ref absorbed);
         if(!Active || LostTraining){FormHit(ref dinfo,ref absorbed);return;}
         if(absorbed || dinfo.Amount<=0)return;
-        bool parried=Deflect(ref dinfo) || TryParry(ref dinfo);
+        bool parried=Deflect(ref dinfo,family) || TryParry(ref dinfo);
         if(dinfo.Amount<=0){absorbed=true;return;}
         ShieldHit(ref dinfo,ref absorbed,!parried);
         FormHit(ref dinfo,ref absorbed);

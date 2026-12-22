@@ -43,7 +43,9 @@ internal static class ExtendedCritical
     }
     internal static bool Owns(Pawn attacker)=>Enabled && Current()?.CasterPawn==attacker;
     static void Chance(Pawn __0,Pawn __1,StatDef __2,ref float __result){
-        if(Enabled && __2==Stat && __1!=null && __0?.GetComp<OriginComp>() is OriginComp c && c.CECriticalBonus>0)
+        if(!Enabled || __2!=Stat || __1==null)return;
+        if(__1.GetComp<OriginComp>()?.Elusive==true){__result=0;return;}
+        if(__0?.GetComp<OriginComp>() is OriginComp c && c.CECriticalBonus>0)
             __result=Math.Min(1f,__result+c.CECriticalBonus);
     }
     // CE clears isCrit before returning, so capture it at entry.

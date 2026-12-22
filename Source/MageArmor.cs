@@ -23,7 +23,7 @@ internal static class MageArmor
 
     internal static bool UsePlate(Pawn pawn,BodyPartRecord part,StatDef stat,out float rating){
         rating=0;
-        if(pawn.GetComp<OriginComp>()?.Armored!=true || part==null || !Plate.apparel.CoversBodyPart(part))return false;
+        if(pawn.GetComp<OriginComp>()?.PlateProtection!=true || part==null || !Plate.apparel.CoversBodyPart(part))return false;
         rating=Rating(stat);
         if(rating<=0)return false;
         // Ties favor the actual kit, including the normal wear and layering rules.

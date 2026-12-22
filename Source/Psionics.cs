@@ -11,6 +11,7 @@ public sealed partial class OriginComp
     bool linkGranted,bladesEnabled=true;
     int fieldUntil,strikeUntil,strikeDue,bladeDue,rendUntil,rendDue;
     bool PsiWarrior=>PathIs(C.Fighter,3,"Psi Warrior");
+    int FieldRange=>Fighter>=15?20:10;
     bool Soulknife=>PathIs(C.Rogue,3,"Soulknife");
     int DiceLimit=>2*Proficiency;
     int FieldPower=>16+Fighter+Math.Max(0,SaveMod(Ability.INT));
@@ -68,7 +69,7 @@ public sealed partial class OriginComp
     IEnumerable<CombatAction> PsionicActions(){
         if(PsiWarrior){
             yield return PsiAction("psiField","Protective Field",30,8,fieldUntil,reactionUntil,
-                $"Block up to {FieldPower} damage from a hostile physical hit on you or an ally in sight within 10 cells. Reaction recovery 6s.",
+                $"Block up to {FieldPower} damage from a hostile physical hit on you or an ally in sight within {FieldRange} cells. Reaction recovery 6s.",
                 "Block hits of at least 24 / 14 / 8 damage.",()=>fieldUntil=PowerTick+360);
             yield return PsiAction("psiStrike","Psionic Strike",49,6,strikeUntil,strikeDue,
                 $"Deal {StrikePower} extra force damage on a weapon hit within 12 cells. Recovery 6s.",
@@ -93,7 +94,7 @@ public sealed partial class OriginComp
             if(ally!=Caster && ally.GetComp<OriginComp>() is { } other && other.TryField(Caster,ref hit))return;
     }
     bool TryField(Pawn target,ref DamageInfo hit){
-        if(!PsiWarrior || reactionUntil>PowerTick || !Ready || !InSight(Caster,target,10))return false;
+        if(!PsiWarrior || reactionUntil>PowerTick || !Ready || !InSight(Caster,target,FieldRange))return false;
         if(fieldUntil<=PowerTick && !(HostileAdventurer && hit.Amount>=14) && (hit.Amount<8 || !Auto("psiField",hit.Amount>=24?1:hit.Amount>=14?2:3,LastPsi(8))))return false;
         if(!SpendPsi(8))return false;
         fieldUntil=0;reactionUntil=PowerTick+360;

@@ -156,7 +156,7 @@ public sealed partial class OriginComp
             attacker.Position.AdjacentTo8WayOrInside(Caster.Position);
         if(!projectile.HasValue && !melee && dinfo.Weapon?.IsRangedWeapon!=true)return;
         bool native=melee && ExtendedCritical.Owns(attacker);
-        bool critical=native?ExtendedCritical.IsCritical(attacker):!Caster.Downed && source.RollWeaponCritical(projectile);
+        bool critical=native?ExtendedCritical.IsCritical(attacker):!Caster.Downed && !Elusive && source.RollWeaponCritical(projectile);
         // The projectile hooks already decided ranged avoidance. Never reroll at impact.
         if(!projectile.HasValue && !critical && MagicAvoidance>0 && Rand.Chance(MagicAvoidance*.01f)){
             dinfo.SetAmount(0);
@@ -175,7 +175,9 @@ public sealed partial class OriginComp
         source.StrikeEffects(Caster,ref dinfo,melee);
     }
 
-    public void HeroDamage(ref DamageInfo dinfo, ref bool absorbed)
+    public void HeroDamage(ref DamageInfo dinfo, ref bool absorbed)=>HeroDamage(ref dinfo,ref absorbed,TypedResistance.Family(dinfo.Def));
+
+    void HeroDamage(ref DamageInfo dinfo, ref bool absorbed,DamageFamily family)
     {
         if (absorbed || !Caster.Spawned || (!RimDndMod.Included(Caster) && CompanionOwner==null) ||
             dinfo.Amount <= 0 || !dinfo.Def.ExternalViolenceFor(Caster)) return;
@@ -184,7 +186,7 @@ public sealed partial class OriginComp
         ProtectWithWords(ref dinfo,ref absorbed);
         if(absorbed || !Active)return;
         DodgeHit(ref dinfo);
-        float f = TechniqueProtection();
+        float f = TechniqueProtection(family);
         if(!dinfo.Def.isExplosive && dinfo.Def.armorCategory?.defName is "Sharp" or "Blunt" &&
             !TypedResistance.IsSpellImpact(Caster,dinfo))f*=UnarmoredFactor();
         if (Running(C.Rogue)) f *= retreat?.70f:dinfo.Def.isRanged?.75f:1f;
