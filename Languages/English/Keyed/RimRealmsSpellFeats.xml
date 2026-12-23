@@ -1,0 +1,19 @@
+<LanguageData>
+  <RRText_SpellFeat_0>Choose acid, cold, fire, lightning or thunder. Your hits ignore resistance to that element. Immunity still applies.</RRText_SpellFeat_0>
+  <RRText_SpellFeat_1>Learn Misty Step and one rank 1 Divination or Enchantment spell. Each is always prepared and can be cast once for free every 24 hours. Use the ability you increase for both spells.</RRText_SpellFeat_1>
+  <RRText_SpellFeat_2>Learn Invisibility and one rank 1 Illusion or Necromancy spell. Each is always prepared and can be cast once for free every 24 hours. Use the ability you increase for both spells.</RRText_SpellFeat_2>
+  <RRText_SpellFeat_3>Learn rank 1 rituals equal to your proficiency bonus. Use the ability you increase. Rituals cost no slot. Once every 24 hours, cast one at normal speed for free.</RRText_SpellFeat_3>
+  <RRText_SpellFeat_4>Choose two elements from acid, cold, fire, lightning and thunder. Take half damage from both.</RRText_SpellFeat_4>
+  <RRText_SpellFeat_5>Restore a spent shared spell slot of rank 1–4 every minute, highest rank first. Pact slots recharge separately.</RRText_SpellFeat_5>
+  <RRText_SpellFeat_6>All five elements (legacy)</RRText_SpellFeat_6>
+  <RRText_SpellFeat_7>Choosing an element replaces your legacy protection or penetration against all five elements.</RRText_SpellFeat_7>
+  <RRText_SpellFeat_8>Ignore resistance to this damage type. Immunity still applies.</RRText_SpellFeat_8>
+  <RRText_SpellFeat_9>Take half damage from this element. Choose two different elements.</RRText_SpellFeat_9>
+  <RRText_SpellFeat_10>Retrain this boon to replace it. You have no shared spell slots.</RRText_SpellFeat_10>
+  <RRText_SpellFeat_11>Quick Ritual</RRText_SpellFeat_11>
+  <RRText_SpellFeat_12>Energy Resistance I</RRText_SpellFeat_12>
+  <RRText_SpellFeat_13>Energy Resistance II</RRText_SpellFeat_13>
+  <RRText_SpellFeat_14>Elemental Adept · Element</RRText_SpellFeat_14>
+  <RRText_SpellFeat_15>Fey Touched · Rank 1</RRText_SpellFeat_15>
+  <RRText_SpellFeat_16>Shadow Touched · Rank 1</RRText_SpellFeat_16>
+</LanguageData>

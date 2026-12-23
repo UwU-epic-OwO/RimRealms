@@ -62,8 +62,9 @@ public sealed partial class OriginComp
     // Called only after a successful release, once the warmup reservation is clear.
     int PayCast(string id,int rank)
     {
+        // Rituals retain base potency. They neither spend charges nor trigger cantrip benefits.
+        if(Ritual(id,rank))return Pages[SpellLists.Index(id)].rank;
         if(rank==0){WizardRelease(id,rank);return rank;}
-        if(Ritual(id,rank))return rank;
         bool gift=GiftCast(id,rank,true)!=null;
         TalentRelease(id,rank);
         if(gift)return rank;

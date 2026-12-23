@@ -78,13 +78,14 @@ For planning purposes, Core is mostly complete when the existing classes, feats 
 
 ### Phase 1 exit checklist
 
-These findings come from source review against v0.3.0. Reproduce them in game before claiming a player has lost progress or publishing a fix.
+Post-v0.3.0 Core on RimWorld 1.7.5041 passed 343 checks in three sessions with Harmony, VEF, Royalty, Ideology, Biotech and Ancestries. Use a disposable colony, the [smoke build](../Tests/FinishChecks.cs) and `-rimdndclass -rrfinish`. Start with `-quicktest`, replace it with `-rimdndreload` on the second run and add `-rrlast` on the third.
 
-- [ ] **Protect existing characters first.** Inject an unknown choice into a disposable copy of a class record. [Unpack](../Source/Progression.cs) can return an empty build, which [saving](../Source/ClassIntegration.cs) then omits. Preserve the original record and associated state across two save cycles, warn once and verify recovery when the choice is available again.
-- [ ] **Respect concealment.** Check direct spell targeting, cached targets, automatic retaliation and hostile casters against Greater Invisibility, with and without Truesight. Compare [spell targeting](../Source/SpellCommands.cs) with [vanilla target filtering](../Source/RogueHooks.cs). Keep blind area targeting distinct.
-- [ ] **Resolve competing reactions.** Decide whether Counterspell shares the reaction used by Shield and Hellish Rebuke. Test simultaneous triggers, manual casts and suspended automation. Check both the reaction timer and slots charged.
-- [ ] **Finish feat interactions.** Give Ritual Caster useful rituals on a noncaster. Screen Spell Recall for eligible slots at selection and retraining without invalidating old picks. Review Fey Touched, Shadow Touched and elemental choices. Require actual riding for Mounted Combatant when supported. See the [feat review](FeatReview.md).
-- [ ] **Play through and reload.** Take a mixed party through recruitment, multiclassing, retraining and high-level combat. Reload during Wish and concentration, interrupt a cast, and check resources and grants after recovery. Record the build, expected result and actual outcome. Refresh the [spell audit](SpellAudit.md) for the two steeds and Detect Evil and Good.
+- [x] An unreadable class string, slot debt and preparation survived two saves. A readable replacement restored progression. This covers the class record and known fields only.
+- [x] Direct spell targeting and automatic enemy selection rejected Greater Invisibility. Truesight permitted targeting.
+- [x] Shield interrupted automatic Counterspell without spending its slot. Manual Counterspell during weapon recovery spent one reaction and one slot. War Caster respected reaction and automation limits.
+- [x] A noncaster used Quick Ritual and retained slow rituals. All 31 ritual classifications, timings and slotless payments passed. The [feat review](FeatReview.md) covers elemental choices and legacy behavior.
+- [x] A Wizard 18 / Fighter 2 retained a retrained fighting style. Wish resolved once after two reloads, concentration survived, and a level 20 recruited specialist rebuilt once.
+- [x] Seven additional checks with Giddy-Up 2 Continued (`-quicktest -rimdndclass -rrfinishmount`) verified a 20 damage weapon hit stayed at 20 beside a horse and became 25 while mounted. The horse received 15 from a 20 damage hit. A dead Baseliner returned with a different native ancestry and retained both the original bionic arm and heart. These direct gameplay probes exercise the damage callbacks and restoration methods independently of the menus.
 
 ### Campaign and presentation
 

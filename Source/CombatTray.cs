@@ -408,7 +408,7 @@ internal sealed class CombatTray : Window
         else if(options.Count>1)Find.WindowStack.Add(ChoiceMenu.Create(options,a.Name));
     }
 
-    bool CanModify(CombatAction action)=>action.Kind==TrayKind.Spells && SpellRank(action)>=0 &&
+    bool CanModify(CombatAction action)=>(action.Kind==TrayKind.Spells || action.Id is "magicalSilence" or "rebuke") && SpellRank(action)>=0 &&
         action.Count!="Active · Locate" && owner.OptionsFor(action.Id)!=Meta.None;
 
     static readonly Meta[] modifiers={Meta.Quickened,Meta.Heightened,Meta.Twinned};
@@ -420,7 +420,7 @@ internal sealed class CombatTray : Window
         FeatureArt.Draw(a.Icon,1,y+8,46);
         Label(new(54,y+4,w-156,26),a.Name+"   /   Metamagic",Gold);
         Label(new(54,y+29,w-55,24),$"{owner.SorceryLeft}/{owner.SorceryCapacity} sorcery points   ·   {owner.MetaPrice} per effect   ·   Pick {owner.MetaLimit}",Style.Muted);
-        if(Button(new(w-89,y+3,89,27),"‹  Spells")){metamagic=null;return;}
+        if(Button(new(w-89,y+3,89,27),a.Kind==TrayKind.Reactions?"‹  "+DisplayText.Get("Reactions"):"‹  Spells")){metamagic=null;return;}
         y+=60;
         Meta options=owner.OptionsFor(id);
         float bottom=h-76;

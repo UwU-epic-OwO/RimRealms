@@ -8,7 +8,7 @@ Choose spells while undrafted, check how each resource recovers and see what hap
 
 ## Spellbook and resource recovery
 
-The [spell catalog](../Design/SpellCoverage.md) lists 362 spells by school and rank, including the colony-specific uses of Wish, Clone, Gate and other high-level magic. To narrow a large tray, filter the book and choose **Manage** to store or prepare the matching learned spells.
+The [spell catalog](../Design/SpellCoverage.md) lists 364 spells by school and rank, including the colony-specific uses of Wish, Clone, Gate and other high-level magic. To narrow a large tray, filter the book and choose **Manage** to store or prepare the matching learned spells.
 
 Open the **Spellbook** from Attributes or the Spells tray. Clerics know every cleric spell available at their level. A level 1 Cleric can prepare four leveled spells. New higher-rank spells exclusive to a Wizard’s book must be learned first. At Wizard level 5 you can learn a whole filtered list without preparing it.
 
@@ -30,7 +30,7 @@ Open **Spells** on a drafted or undrafted caster. For a manual pawn or corpse or
 
 * **V** requires at least 25% Talking. **S** requires at least 25% Manipulation. The lower required capacity sets casting speed, up to 150%. Healing Word, Mass Healing Word, Prayer of Healing, Misty Step and Dimension Door only require speech. Steel Wind Strike uses Manipulation alone and can be cast while silenced. At 50% Talking, a verbal spell takes twice as long. Losing a required capacity interrupts the cast.
 * **M** uses reachable, permitted, unreserved colony stockpiles and shelves on the same map. One gold covers ten silver. Greater Restoration costs 100 silver, Revivify 300, Raise Dead 500, Resurrection 1,000 and True Resurrection 25,000. Successful casts consume those amounts. Bless and Holy Aura require reusable foci represented by 5 and 1,000 silver of stored value respectively. No currency is spent on them. Unpriced materials and copper are ignored.
-* **Rituals** take ten seconds at normal capacity and spend no slot. Right-click Gentle Repose or Silence for their ritual versions. Left-click for a fast cast using a slot. Wizard 1 gets Unseen Servant as a ritual. One servant per caster fights fires, handles basic tasks, hauls and cleans indefinitely. It cannot fight or equip gear. Select it and choose Dismiss to release it.
+* **Rituals** take ten seconds at normal capacity and spend no slot. Choose **Action → Ritual** in the spellbook to see eligible spells. Right-click a prepared spell in the tray for a ritual, including Find Familiar, Unseen Servant and Instant Summons. Material costs still apply. Left-click uses a fast cast when a slot or free use is available and otherwise starts the ritual. Beast Sense links you to a tame animal scout. Feign Death hides an ally from most foes and prevents them from acting for 20 seconds. One servant per caster fights fires, handles basic tasks, hauls and cleans indefinitely. It cannot fight or equip gear. Select it and choose Dismiss to release it.
 * **Targets** for manual medical spells include eligible living creatures of any faction. Secondary healing targets and automatic triage remain in your faction. Healing can get an enemy back on their feet. Spare the Dying tends bleeding without closing wounds. Buffs and resurrection stay faction-restricted. Fire Bolt and Scorching Ray allow deliberate friendly fire. Targeted offensive prayers and necromancy require a hostile or explicitly attacked wild animal.
 
 [Typed resistances and immunities](../Design/TypedResistance.md) apply to matching damage. Resistance halves the hit once, even with overlapping sources. Immunity takes precedence.
@@ -68,7 +68,7 @@ Each effect costs two sorcery points on release. Select one effect, or two from 
 
 - **Twinned** adds the nearest eligible hostile to the first target, within the caster’s range and line of sight. Hold Person, Ray of Enfeeblement, Blight, Sacred Flame, Guiding Bolt and Inflict Wounds qualify. Both Hold Person targets share concentration and roll separate saves and retries. If the second target becomes invalid, only the first is affected and Twinned costs nothing.
 - **Heightened** raises the save DC by 2, increasing to 4 at Sorcerer 17. It applies to spells with saving throws.
-- **Quickened** doubles casting speed, increasing to triple speed at Sorcerer 10. Reactions, ritual casts and world travel use their usual timing.
+- **Quickened** doubles casting speed, increasing to triple speed at Sorcerer 10. Shield, ritual casts and world travel use their usual timing.
 
 ## Area evocations
 
@@ -106,11 +106,21 @@ The spellbook includes Alter Self, Gaseous Form, Polymorph, Shapechange, True Po
 
 **Domination and Magic Jar** add a **Direct** command to the caster. Choose movement, hold position, attack or hunt. Humanlike hosts can equip weapons and clothing. The host keeps its faction. Magic Jar leaves the caster helpless until the bond ends.
 
-**Time Stop** suspends other spawned objects and creatures on the map for six seconds. Attacks and hostile spells resume time. World clocks, quests and map services continue. **Sequester** can suspend a bleeding ally. **Imprisonment** seals a foe. Release concentration to end either seal.
+**Time Stop** suspends other spawned objects and creatures on the map for twelve seconds. The caster can attack and cast freely. Suspended projectiles resume flight together. World clocks, quests and map services continue. **Sequester** can suspend a bleeding ally. **Imprisonment** seals a foe. Release concentration to end either seal.
 
 **Illusions** can distract enemies, impede pathfinding or reveal distant ground. Select a Magic Mouth rune to write a message and choose its trigger. **Jump**, **Fly** and **Spider Climb** give a drafted recipient a movement command. **Dragon’s Breath** adds a reusable cone attack that can hit allies.
 
-**Counterspell** has three automatic threat presets. **Glyph of Warding** and **Symbol** can trigger on one enemy, a group or an enemy casting. You can store Magic Missile or Thunderwave for an additional rank 1 slot. **Contingency** can grant temporary HP or store Shield.
+**Etherealness** adds Ethereal Step to the spell tray. Pick a safe, explored cell within eight cells to move through walls. Dismount and put down carried cargo first.
+
+**Reincarnate** preserves the original ancestry by default. With Biotech and Ancestries, eligible baseliners and unmodified native lineages can opt into a permanent random change after selecting the corpse. The new lineage comes from enabled native options or Baseliner. Hybrids and modified gene sets retain their genes. Resurrection keeps implants in place.
+
+**Counterspell** appears in Reactions. Manual and automatic reactions work during weapon recovery. Target a visible enemy while they are casting or choose one of three automatic threat presets. Counterspell shares a six-second reaction with Shield, Hellish Rebuke and opportunity attacks. If Shield goes off before Counterspell finishes, you keep the Counterspell slot. Once you release Counterspell, you spend the reaction and the slot even if the enemy succeeds on their Constitution save.
+
+**War Caster** gives advantage on concentration saves. To use its optional cantrip reaction, enable Opportunity Attack and War Caster in Reactions, then turn on autocasting for a prepared single-target cantrip such as Ray of Frost. A foe leaving reach provokes the highest-priority eligible cantrip, starting with Eager. It fires immediately without Metamagic. If none is available, the pawn can still attempt a normal melee attack. Turning off this reaction leaves the concentration benefit intact.
+
+**Spell Sniper** extends ranged single-target attack spells by 50%. For example, Fire Bolt reaches 36 cells instead of 24. The targeting ring, casting approach and Eager automation use the longer range. Touch, healing and area spells retain their usual reach.
+
+**Glyph of Warding** and **Symbol** can trigger on one enemy, a group or an enemy casting. You can store Magic Missile or Thunderwave for an additional rank 1 slot. **Contingency** can grant temporary HP or store Shield.
 
 **Fabricate** works on a production bench with an active bill. Undraft the caster and target the bench. The caster collects ingredients, then completes one work phase immediately. Vanilla recipe unlocks, skill, quality, restrictions and storage apply. Interrupted work can resume on the same bill within a colony day. A loose stone chunk alone is no longer a valid target.
 

@@ -7,12 +7,73 @@ namespace RimDND;
 
 public sealed partial class OriginComp
 {
+    void ProbeSharedReaction(Action<bool,string> check,Pawn enemy,OriginComp foe){
+        var saved=(build,spells,divineReady,unprepared,toLearn,policies,reactionUntil,pausedAutomation,featDisabled);
+        var stance=Caster.stances.curStance;
+        bool fire=Caster.drafter.FireAtWill;
+        try{
+            Caster.drafter.FireAtWill=false;
+            build=new Progression{XP=355000};
+            const PathClass path=PathClass.Wizard;
+            for(int n=1;n<=8;n++)
+                if(!build.Take(path,build.NeedsTraining(path)?build.AvailableTrainings(path).First():"","",
+                    n==3?"Evocation":"",null,n==4?"War Caster":n==8?"Spell Sniper":""))
+                    throw new Exception("Reaction probe wizard "+n);
+            const string counter="magicalSilence";
+            spells=new SpellState();
+            policies=new();
+            divineReady=null;
+            toLearn=null;
+            featDisabled=null;
+            pausedAutomation=false;
+            unprepared=new(Pages.Where(p=>p.rank>0 && p.id!=counter && p.id!="shield").Select(p=>p.id));
+            ResetPreparation();
+            reactionUntil=0;
+            Caster.stances.SetStance(new Stance_Mobile());
+            check(ManualRange("bolt")==36 && ManualRange("frostRay")==24 && ManualRange("shockGrasp")==1.5f &&
+                ManualRange("cure")==1.5f && ManualRange("hold")==BaseSpellRange("hold"),"Spell Sniper changes only single ranged attacks");
+            SetMode("bolt",AutoMode.Eager);
+            check(AutoReach("bolt")==36 && !NeedsVoice(counter) && NeedsHands(counter),"Sniper eager range and somatic counter");
+            SetMode("bolt",AutoMode.Off);
+            SetMode(counter,AutoMode.Balanced);
+            foe.spells=new SpellState{cast="ray",target=Caster,rank=2,release=PowerTick+180};
+            check(CounterIncoming(),"Counterspell starts automatically against an incoming spell");
+            check(RaiseShield() && !ReleaseSpell() && spells.Used(3)==0 && foe.CastingSpell,
+                "Shield during Counterspell consumes the reaction without losing the counter slot");
+            check(!CounterIncoming() && !BeginSpell(counter,3,enemy),"Both Counterspell controls respect the spent reaction");
+            reactionUntil=0;
+            spells=new SpellState();
+            check(!CastingSpell,"Counterspell lost to Shield leaves no spell in progress");
+            // Advance to the next idle reaction window without ticking the entire map.
+            Caster.stances.SetStance(new Stance_Mobile());
+            var problem=CastProblem(counter,3)+" / "+Caster.stances.curStance.GetType().Name;
+            bool started=BeginSpell(counter,3,enemy);
+            bool released=started && ReleaseSpell();
+            check(released && reactionUntil==PowerTick+360 && spells.Used(3)==1 &&
+                !RaiseShield(),$"Manual Counterspell (start {started}, release {released}, reason {problem}, reaction {reactionUntil-PowerTick}, slots {spells.Used(3)}, foe casting {foe.CastingSpell})");
+            SetMode("shockGrasp",AutoMode.Eager);
+            check(!TryWarCantrip(enemy),"War Caster cannot reuse a spent reaction");
+            reactionUntil=0;
+            pausedAutomation=true;
+            check(!TryWarCantrip(enemy),"Pausing automation stops War Caster");
+            pausedAutomation=false;
+            Caster.stances.SetStance(new Stance_Mobile());
+            check(TryWarCantrip(enemy) && !CastingSpell && reactionUntil==PowerTick+360 &&
+                divineReady["shockGrasp"]==PowerTick+360 && spells.Used(3)==1,"War Caster releases an enabled cantrip immediately and respects its cooldown");
+        }finally{
+            (build,spells,divineReady,unprepared,toLearn,policies,reactionUntil,pausedAutomation,featDisabled)=saved;
+            Caster.drafter.FireAtWill=fire;
+            Caster.stances.SetStance(stance);
+            ResetPreparation();
+        }
+    }
+
     internal void ProbeAutoSpells(Action<bool,string> check)
     {
         var map=Caster.Map;
         var cell=GenAdj.CellsAdjacent8Way(Caster).First(c=>c.Standable(map) && c.GetFirstPawn(map)==null &&
             !c.Fogged(map) && GenSight.LineOfSight(Caster.Position,c,map,true));
-        var enemy=PawnGenerator.GeneratePawn(PawnKindDefOf.Pirate,Faction.OfPirates,map.Tile);
+        var enemy=PawnGenerator.GeneratePawn(PawnKindDefOf.Pirate,Faction.OfAncientsHostile,map.Tile);
         var saved=policies;
         int previousMark=markUntil;
         try{
@@ -26,15 +87,22 @@ public sealed partial class OriginComp
             }
             check(!AutomaticPrayer("food") && !AutomaticPrayer("cloudkill") && !AutomaticPrayer("strike"),
                 "Utility and hazardous areas stay manual");
-            check(DivineTarget("hold",enemy,true),"Hold Person targets hostile humanoid");
+            check(DivineTarget("hold",enemy,true),$"Hold Person targets hostile humanoid (offense {OffensiveCandidate(enemy)}, person {enemy.GetComp<OriginComp>()?.IsPerson}, focus {FocusFree}, stunned {enemy.stances.stunner.Stunned}, range {InCastPosition("hold",enemy)}, mode {Mode("hold")}, hostile {enemy.HostileTo(Caster)}, factions {enemy.Faction?.Name}/{Caster.Faction?.Name}, down {enemy.Downed}, hidden {enemy.IsPsychologicallyInvisible()}/{Caster.IsPsychologicallyInvisible()})");
             markUntil=PowerTick+600;
             check(!DivineTarget("hold",enemy,true) && DivineTarget("hold",enemy,false),"Auto preserves concentration");
             check(!DivineTarget("silence",enemy,true),"Skip idle enemy");
             var foe=enemy.GetComp<OriginComp>();
+            foe.CastBoon("greaterInvis",enemy,4);
+            check(!AutoTarget(enemy) && !ManualTarget("bolt",enemy) && !OffensiveCandidate(enemy),"Concealment blocks direct spells");
+            (utilityEffects??=new())["trueSeeing"]=PowerTick+600;
+            check(AutoTarget(enemy) && ManualTarget("bolt",enemy),"Truesight overrides concealment");
+            utilityEffects.Remove("trueSeeing");
+            foe.EndBoonFocus();
             foe.spells=new SpellState{cast="ray",target=Caster};
             check(DivineTarget("silence",enemy,true),"Silence verbal casting");
             foe.guideEnd=PowerTick+600;
             check(!DivineTarget("guiding",enemy,true),"Preserve unconsumed guiding mark");
+            ProbeSharedReaction(check,enemy,foe);
         }finally{
             policies=saved;
             markUntil=previousMark;

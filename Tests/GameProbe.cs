@@ -11,6 +11,8 @@ internal static class ProbeStartup
 {
     static ProbeStartup()
     {
+        if(GenCommandLine.CommandLineArgPassed("rrfinish") && GenCommandLine.CommandLineArgPassed("rimdndreload"))
+            LongEventHandler.QueueLongEvent(()=>GameDataSaveLoader.LoadGame("FinishCheck"),"LoadingLongEvent",false,null);
         if(GenCommandLine.CommandLineArgPassed("rrmoduleload") && GenCommandLine.CommandLineArgPassed("rimdndreload"))
             LongEventHandler.QueueLongEvent(()=>GameDataSaveLoader.LoadGame(
                 GenCommandLine.CommandLineArgPassed("rrart")?"SpellArtCheck":
@@ -121,6 +123,23 @@ public sealed partial class GameProbe : GameComponent
         try
         {
             frames++;
+            if(GenCommandLine.CommandLineArgPassed("rrfinishmount")){
+                Find.TickManager.Pause();
+                if(frames==12)Find.CurrentMap.mapPawns.FreeColonistsSpawned.First().GetComp<OriginComp>().FinishMount(Check);
+                if(frames==30){Report("Finish complete");UnityEngine.Application.Quit();}
+                return;
+            }
+            if(GenCommandLine.CommandLineArgPassed("rrfinish")){
+                Find.TickManager.Pause();
+                if(frames==12){
+                    var group=Find.CurrentMap.mapPawns.FreeColonistsSpawned.OrderBy(p=>p.thingIDNumber).ToArray();
+                    bool last=GenCommandLine.CommandLineArgPassed("rrlast");
+                    group[0].GetComp<OriginComp>().FinishProbe(group[1].GetComp<OriginComp>(),group[2].GetComp<OriginComp>(),reload,last,Check);
+                    if(!last)GameDataSaveLoader.SaveGame("FinishCheck");
+                }
+                if(frames==35){Report("Finish complete");UnityEngine.Application.Quit();}
+                return;
+            }
             if(GenCommandLine.CommandLineArgPassed("rrart")){SpellArtChecks(Check,Report,Shot);return;}
             if(GenCommandLine.CommandLineArgPassed("rrsoulauto")){SoulAutosave(reload,Check,Report);return;}
             if(GenCommandLine.CommandLineArgPassed("rrrecruitauto")){RecruitAutosave(reload,Check,Report);return;}

@@ -179,7 +179,7 @@ public sealed partial class OriginComp
         if(Has(C.Ranger,7,"Winter Walker"))result.Grant(D.Cold,"Winter Mantle");
         if(Has(C.Ranger,7,"Hollow Warden"))result.Grant(D.Necrotic,"Deathless Bark");
         const D physical=D.Bludgeoning|D.Piercing|D.Slashing;
-        if(build.HasFeat("Boon of Energy Resistance"))result.Grant(D.Fire|D.Cold|D.Lightning|D.Thunder|D.Acid,"Boon of Energy Resistance");
+        if(build.HasFeat("Boon of Energy Resistance"))result.Grant(FeatElement(Progression.EnergyA)|FeatElement(Progression.EnergyB),"Boon of Energy Resistance");
         if(build.HasFeat("Heavy Armor Master") && HeavyFeatArmor)result.Grant(physical,"Heavy Armor Master");
         if(Running(C.Barbarian)){
             string duration=lines==null?null:Remaining(heroUntil[C.Barbarian]);

@@ -8,6 +8,16 @@ public sealed partial class OriginComp
 {
     internal void ProbeUtility(Action<bool,string> check){
         check(Pages.Select(p=>p.id).Distinct().Count()==Pages.Length,"All spell keys unique");
+        var rites=("alarm messenger augury beastSense commune communeNature languages contactPlane detectMagic detectPoison "+
+            "divination instantSummons feignDeath familiar forbiddance repose identify script tinyHut locateLife magicMouth "+
+            "meldStone phantomSteed purifyFood telepathicBond silence animals disk unseen waterBreathing waterWalk").Split(' ');
+        check(rites.Length==31 && rites.Distinct().Count()==31 && OptionalRitual("detectEvil"),"PHB rituals and legacy Tome entry");
+        foreach(string id in rites){
+            int i=SpellLists.Index(id);
+            check(i>=ArcanePages && Ritual(id,0) && !Ritual(id,Pages[i].rank) &&
+                Warmup(id,0)>Warmup(id,Pages[i].rank) && PayCast(id,0)==Pages[i].rank,
+                "Ritual and fast casting paths · "+id);
+        }
         foreach(var page in UtilityPages){
             int i=DivineIndex(page.id);
             check(i>=0 && UtilityData.Book[page.id].classes.Split(' ').All(name=>

@@ -6,11 +6,15 @@ namespace RimDND;
 
 public sealed partial class OriginComp
 {
-    static bool NeedsVoice(string id)=>id is not ("minorIllusion" or "mislead" or "sequester" or "steel" or "psychicScream" or "hypnoticPattern" or "iceKnife");
+    static bool NeedsVoice(string id)=>id is not ("magicalSilence" or "minorIllusion" or "mislead" or "sequester" or "steel" or "psychicScream" or "hypnoticPattern" or "iceKnife");
     const float ComponentMinimum=.25f;
     static bool NeedsHands(string id)=>id is not ("wish" or "stopTime" or "speakDead" or "contactPlane" or "communeNature" or "recallWord" or "divineWord" or "faerieFire" or "scorchingSmite" or "ensnaringStrike" or "shiningSmite" or "irresistibleDance" or "mindWhip" or "lightningArrow" or "mockery" or "mindSliver" or "command" or "whispers" or "pwk" or "pws" or "pwh" or "word" or "massWord" or "lifePrayer" or "misty" or "door" or "teleport" or "circle");
-    internal static bool OptionalRitual(string id)=>id is "script" or "waterBreathing" or "messenger" or "purifyFood" or "phantomSteed" || DivinationRitual(id) || id is "alarm" or "tinyHut" or "magicMouth" or "forbiddance" || UtilityRitual(id) || BoonRitual(id) || id is "repose" or "silence";
-    internal static bool Ritual(string id,int rank)=>id is "unseen" or "familiar" || rank==0 && OptionalRitual(id);
+    // Rank zero identifies the slow, slotless path. A regular cast keeps the spell's
+    // printed rank, including both companions formerly available only as rituals.
+    internal static bool OptionalRitual(string id)=>DivinationRitual(id) || UtilityRitual(id) || BoonRitual(id) ||
+        id is "alarm" or "familiar" or "script" or "purifyFood" or "unseen" or "messenger" or "repose" or
+        "magicMouth" or "silence" or "tinyHut" or "phantomSteed" or "waterBreathing" or "forbiddance" or "instantSummons";
+    internal static bool Ritual(string id,int rank)=>rank==0 && OptionalRitual(id);
     static bool ReusableFocus(string id)=>IsSpirit(id) || id is "summonDragon" or "planarShift" or "greatGate" or "forbiddance" or "contingency" or "holyAura" or "bless" or "earth";
     internal static string Components(string id){
         string result=!NeedsVoice(id)?"S":NeedsHands(id)?"V · S":"V";
@@ -58,7 +62,18 @@ public sealed partial class OriginComp
         float radius=ManualRange(id);
         if(radius>0 && radius<55)GenDraw.DrawRadiusRing(Caster.Position,radius);
     }
-    static float ManualRange(string id)=>id switch{
+    // Scale only ranged attacks aimed at one pawn. Leave blasts, touch,
+    // healing, movement and the radius of persistent effects alone.
+    static bool SniperAttack(string id)=>id is "bolt" or "ray" or "guiding" or "sacred" ||
+        StrikeSingle(id) && StrikeRange(id)>1 && id is not ("elementalism" or "gustWind");
+    float ManualRange(string id){
+        float baseRange=BaseSpellRange(id);
+        return SniperAttack(id) && FeatOn("Spell Sniper")?baseRange*1.5f:baseRange;
+    }
+    float AutoReach(string id)=>Mode(id)==AutoMode.Eager
+        ? Math.Max(24f,ManualRange(id.StartsWith("ray",StringComparison.Ordinal)?"ray":id))
+        : 8*(int)Mode(id);
+    static float BaseSpellRange(string id)=>id switch{
         "hand"=>12,
         _ when SoulSpell(id)=>SoulRange(id),
         _ when AnimalSpell(id)=>12,
@@ -75,10 +90,11 @@ public sealed partial class OriginComp
         (target.Position==Caster.Position || Caster.Position.InHorDistOf(target.Position,ManualRange(id)) &&
         GenSight.LineOfSight(Caster.Position,target.Position,Caster.Map,true));
     bool VisiblePawn(Pawn p)=>p!=null && p.Spawned && !p.Dead && Caster.Spawned &&
-        p.Map==Caster.Map && !p.Position.Fogged(p.Map);
+        p.Map==Caster.Map && !p.Position.Fogged(p.Map) && CanPerceive(p);
     bool ManualTarget(string id,Thing target){
         if(ReturnSpell(id))return ReturnCandidate(id,target as Corpse);
         if(target is not Pawn p || !VisiblePawn(p))return false;
+        if(id=="magicalSilence")return DivineTarget(id,p,false);
         if(id is "bolt" or "ray")return p!=Caster && p.Position!=Caster.Position;
         return DivineCandidate(id,p,false);
     }

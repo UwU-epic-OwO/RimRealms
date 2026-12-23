@@ -173,7 +173,21 @@ public sealed partial class ClassWindow
             }
             if(Progression.ASI(c,n)||n==19){
                 string selected=earned?Build.FeatAt(i):i==Next&&c==path?feat:"";
-                if(selected!="")Add(FeatureArt.FeatIcon(selected),selected,Stats(ClassCatalog.Choice(selected)));
+                if(selected!=""){
+                    string detail=Stats(ClassCatalog.Choice(selected));
+                    if(earned){
+                        string picks=selected switch{
+                            "Elemental Adept"=>Build.Grant(Progression.AdeptKey),
+                            "Boon of Energy Resistance"=>string.Join(" · ",new[]{Build.Grant(Progression.EnergyA),Build.Grant(Progression.EnergyB)}.Distinct()),
+                            "Ritual Caster"=>string.Join(" · ",Progression.RitualKeys.Where(k=>Build.Grant(k)!="").Select(k=>Progression.SpellLabel(k,Build.Grant(k)))),
+                            "Fey Touched"=>Progression.SpellLabel(Progression.FeySpell,Build.Grant(Progression.FeySpell)),
+                            "Shadow Touched"=>Progression.SpellLabel(Progression.ShadowSpell,Build.Grant(Progression.ShadowSpell)),
+                            _=>""
+                        };
+                        if(picks!="")detail=picks+"\n"+detail;
+                    }
+                    Add(FeatureArt.FeatIcon(selected),selected,detail);
+                }
                 else if(n==19)Add(FeatureArt.Boon,earned?"Unclaimed boon":"Epic boon",earned?"Choose your boon at the top of Class features.":"Choose an epic boon and gain one ability point.");
                 else Add(FeatureArt.ASI,earned?"ASI +2":"ASI or feat",earned?"You gained two ability points.":"Choose two ability points or a unique feat. Spend points on the Abilities page.");
             }

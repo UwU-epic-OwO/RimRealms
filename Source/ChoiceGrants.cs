@@ -13,7 +13,18 @@ public sealed partial class Progression
     static class SkillList{
         internal static readonly string[] All=Enum.GetValues(typeof(PathClass)).Cast<PathClass>().SelectMany(Trainings).Distinct().ToArray();
     }
-    public string Grant(string key)=>grants.TryGetValue(key,out string value)?value:"";
+    internal const string AdeptKey="Elemental Adept · Element",EnergyA="Energy Resistance I",EnergyB="Energy Resistance II";
+    internal const string LegacyElements="All five elements (legacy)";
+    static readonly string[] energyChoices={"Acid","Cold","Fire","Lightning","Thunder"};
+    bool legacyAdept,legacyEnergy;
+    void RestoreLegacyElements(){
+        // Preserve pre-choice characters across reload and unrelated advancement.
+        // The display sentinel is never offered or serialized as an option.
+        legacyAdept=HasFeat("Elemental Adept") && !grants.ContainsKey(AdeptKey);
+        legacyEnergy=HasFeat("Boon of Energy Resistance") && !grants.ContainsKey(EnergyA) && !grants.ContainsKey(EnergyB);
+    }
+    public string Grant(string key)=>grants.TryGetValue(key,out string value)?value:
+        (legacyAdept && key==AdeptKey || legacyEnergy && key is EnergyA or EnergyB)?LegacyElements:"";
     public string Origin=>Grant("Origin");
     public bool HasStyle(string name)=>name!="" && (Style==name || picks.Contains(name) || Grant("Initiate")==name);
     public string[] AvailableStyles=>Styles.Where(s=>!HasStyle(s)).ToArray();
@@ -56,6 +67,10 @@ public sealed partial class Progression
     partial void SpellOptions(string key,ref string[] choices);
     partial void ChangingSpellGrant(string key,string value);
     bool CanTakeFeat(string name)=>name=="Magic Initiate"?GrantedFeats.Count(f=>f==name)<3:!HasFeat(name);
+    // Recall restores shared slots. Pact slots, innate spells and feat charges have separate ledgers.
+    internal bool HasSharedSlots=>Wizard>0 || Rank(Bard)+Rank(Cleric)+Rank(Druid)+Rank(Paladin)+Rank(Ranger)+Rank(Sorcerer)>0 ||
+        Subclass(PathClass.Fighter)=="Eldritch Knight" || Subclass(Rogue)=="Arcane Trickster";
+    internal string[] AvailableBoons()=>ClassCatalog.Boons.Where(f=>f!="Boon of Spell Recall" || HasSharedSlots).ToArray();
     public IEnumerable<string> GrantKeys(){
         if(Level==0)yield break;
         yield return "Origin";
@@ -65,6 +80,8 @@ public sealed partial class Progression
             if(f=="Skilled")foreach(var k in ExtraTraining.Take(3))yield return k;
             if(f=="Skill Expert"){yield return "Skill Expert";yield return "Expertise";}
             if(f=="Fighting Initiate")yield return "Initiate";
+            if(f=="Elemental Adept")yield return AdeptKey;
+            if(f=="Boon of Energy Resistance"){yield return EnergyA;yield return EnergyB;}
         }
         var spells=new List<string>();
         SpellKeys(spells);
@@ -75,6 +92,8 @@ public sealed partial class Progression
         if(key=="Origin")return ClassCatalog.Origins.Where(x=>(x=="Magic Initiate"?feats.Count(f=>f==x)<3:!feats.Contains(x)) &&
             (x!="Skilled" || x==current || Skills.Except(LearnedSkills).Count()>=3)).ToArray();
         if(key=="Initiate")return Styles.Where(x=>x==current || !HasStyle(x)).ToArray();
+        if(key==AdeptKey)return energyChoices.ToArray();
+        if(key is EnergyA or EnergyB)return energyChoices.Where(x=>x!=Grant(key==EnergyA?EnergyB:EnergyA)).ToArray();
         if(key=="Expertise")return LearnedSkills.Except(picks).ToArray();
         if(ExtraTraining.Contains(key))return Skills.Where(x=>x==current||!LearnedSkills.Contains(x)).ToArray();
         if(key.StartsWith("Score "))return Related(key.Substring(6)).Where(s=>key!="Score Resilient" ||
@@ -86,6 +105,8 @@ public sealed partial class Progression
     public bool SetGrant(string key,string value){
         if(!GrantKeys().Contains(key)||!GrantOptions(key).Contains(value))return false;
         ChangingSpellGrant(key,value);
+        if(key==AdeptKey)legacyAdept=false;
+        if(key is EnergyA or EnergyB)legacyEnergy=false;
         grants[key]=value;
         foreach(var old in grants.Keys.Except(GrantKeys()).ToArray())grants.Remove(old);
         if(!LearnedSkills.Contains(Grant("Expertise")))grants.Remove("Expertise");
@@ -101,6 +122,7 @@ public sealed partial class Progression
         if(level==0)return GrantOptions("Origin");
         var pool=FeatAt(level).StartsWith("Boon of ")?ClassCatalog.Boons:ClassCatalog.Feats;
         return pool.Where(f=>(f==FeatAt(level)||CanTakeFeat(f)) &&
+            (f!="Boon of Spell Recall" || HasSharedSlots || f==FeatAt(level)) &&
             (f!="Resilient"||f==FeatAt(level)||GrantOptions("Score Resilient").Length>0) &&
             (f!="Skilled"||f==FeatAt(level)||Skills.Except(LearnedSkills).Count()>=3) &&
             (f!="Skill Expert"||f==FeatAt(level)||Skills.Except(LearnedSkills).Any())).ToArray();
@@ -115,6 +137,8 @@ public sealed partial class Progression
         }
         if(FeatAt(level)!="" && value=="")Points+=2;
         feats[level-1]=value;
+        if(!HasFeat("Elemental Adept"))legacyAdept=false;
+        if(!HasFeat("Boon of Energy Resistance"))legacyEnergy=false;
         foreach(var old in grants.Keys.Except(GrantKeys()).ToArray())grants.Remove(old);
         if(!LearnedSkills.Contains(Grant("Expertise")))grants.Remove("Expertise");
         Refresh();

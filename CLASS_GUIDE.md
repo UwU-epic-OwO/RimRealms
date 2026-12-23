@@ -61,7 +61,7 @@ Choose one free origin feat at your first character level. An improvement gives 
 - **Skilled** · Choose three distinct new proficiencies. Their benefits grow with your level. · Origin option
 - **Speedy** · Move 25% faster. After landing a melee hit, move another 50% faster for 3s. Recharges in 6s. · +1 to DEX / CON · Move Speed +25%
 - **Tough** · Gain damage resistance for each character level, including those already earned. · Origin option
-- **War Caster** · Roll twice on saves to maintain concentration and keep the higher result. · +1 to INT / WIS / CHA · [Revisit](Design/FeatReview.md)
+- **War Caster** · Roll twice to maintain concentration and keep the higher result. With this reaction enabled, a departing foe provokes an instant single-target cantrip instead of a melee attack. Enable autocasting on the cantrips you want to use. Melee is the fallback. · +1 to INT / WIS / CHA
 - **Magic Initiate** · Choose a Cleric, Druid or Wizard list, two cantrips and a rank 1 spell. Choose INT, WIS or CHA. Cast the spell once for free every 24 hours or use slots. Repeat with a different list. · Origin option
 - **Musician** · Play a refrain that strengthens nearby classed allies against mental breaks for 60 seconds. Recharges in six colony hours. · Social Impact +20% · Origin option
 - **Savage Attacker** · Every 6 seconds, a melee hit deals an extra 25–75% damage. · Origin option
@@ -73,8 +73,8 @@ Choose one free origin feat at your first character level. An improvement gives 
 - **Crusher** · A blunt melee hit can push an enemy back every 6 seconds. · +1 to STR / CON
 - **Defensive Duelist** · With a melee weapon in hand, use your reaction to deflect up to 20 damage from a melee hit of at least 10. · +1 to DEX
 - **Dual Wielder** · Chain follow-up attacks faster while wielding a melee weapon. A second weapon is unnecessary. · +1 to STR / DEX · Melee Hit Chance +10% · [Revisit](Design/FeatReview.md)
-- **Elemental Adept** · Your fire, cold, acid, thunder and lightning hits overcome resistance. Immunity still applies. · +1 to INT / WIS / CHA · [Revisit](Design/FeatReview.md)
-- **Fey Touched** · Step through the Feywild to an open cell in sight within 8 cells, once per colony day. · +1 to INT / WIS / CHA · [Revisit](Design/FeatReview.md)
+- **Elemental Adept** · Choose acid, cold, fire, lightning or thunder. Your hits ignore resistance to that element. Immunity still applies. · +1 to INT / WIS / CHA
+- **Fey Touched** · Learn Misty Step and one rank 1 Divination or Enchantment spell. Each is always prepared and can be cast once for free every 24 hours. Use the ability you increase for both spells. · +1 to INT / WIS / CHA
 - **Fighting Initiate** · Choose one fighting style you do not already know.
 - **Grappler** · Unarmed hits stop a foe from moving for 3 seconds while you remain adjacent, conscious and empty-handed. Recharges in 6 seconds. · +1 to STR / DEX · [Revisit](Design/FeatReview.md)
 - **Heavily Armored** · Reduce physical attack damage by 15% in heavy torso armor weighing at least 8 kg. · +1 to STR · [Revisit](Design/FeatReview.md)
@@ -85,26 +85,26 @@ Choose one free origin feat at your first character level. An improvement gives 
 - **Martial Weapon Training** · Handle manufactured weapons with greater accuracy. · +1 to STR / DEX · Melee Hit Chance +25%, Shooting Accuracy Pawn +25%
 - **Medium Armor Master** · Dodge and move with ease in torso armor weighing 4 to less than 8 kg. Gain 30% melee dodge and 15% movement speed. · +1 to DEX · [Revisit](Design/FeatReview.md)
 - **Moderately Armored** · Reduce physical attack damage by 12% in torso armor weighing 4 to less than 8 kg. · +1 to STR / DEX · [Revisit](Design/FeatReview.md)
-- **Mounted Combatant** · Train mounts more easily. A nearby allied animal within 3 cells grants 25% extra weapon damage. · +1 to STR / DEX / WIS · Train Animal Chance +40%, Tame Animal Chance +15% · [Revisit](Design/FeatReview.md)
+- **Mounted Combatant** · Train mounts more easily. While riding, deal 25% more weapon damage and reduce combat damage to your mount by 25%. Without riding support, an allied animal within 3 cells grants the weapon bonus. · +1 to STR / DEX / WIS · Train Animal Chance +40%, Tame Animal Chance +15%
 - **Piercer** · Every 6 seconds, a piercing hit bypasses armor and deals 25% more damage. · +1 to STR / DEX
 - **Poisoner** · Every 6 seconds, a weapon hit inflicts 12% toxic buildup before resistance. · +1 to DEX / INT · Drug Synthesis Speed +40%
 - **Polearm Master** · With a melee weapon, you can also make an opportunity attack when a foe enters your reach. · +1 to STR / DEX · [Revisit](Design/FeatReview.md)
-- **Ritual Caster** · Perform a brief rite to restore a spent first-rank slot once per colony day. Study ritual texts faster. · +1 to INT / WIS / CHA · Reading Speed +35% · [Revisit](Design/FeatReview.md)
+- **Ritual Caster** · Learn rank 1 rituals equal to your proficiency bonus. Use the ability you increase. Rituals cost no slot. Once every 24 hours, cast one at normal speed for free. · +1 to INT / WIS / CHA
 - **Sentinel** · Your opportunity attacks ignore Withdraw and Step of the Wind. A damaging hit stops movement for 2 seconds. · +1 to STR / DEX · [Revisit](Design/FeatReview.md)
-- **Shadow Touched** · In dim light, gain 35% melee dodge and 25% movement speed. Evade traps more easily. · +1 to INT / WIS / CHA · Pawn Trap Spring Chance -35% · [Revisit](Design/FeatReview.md)
+- **Shadow Touched** · Learn Invisibility and one rank 1 Illusion or Necromancy spell. Each is always prepared and can be cast once for free every 24 hours. Use the ability you increase for both spells. · +1 to INT / WIS / CHA
 - **Shield Master** · With a usable physical shield in your off hand, halve direct explosive damage and stagger enemies on melee hits every 6 seconds. · +1 to STR · [Revisit](Design/FeatReview.md)
 - **Skill Expert** · Learn one new proficiency and upgrade a trained proficiency to expertise. · +1 to STR / DEX / CON / INT / WIS / CHA
 - **Skulker** · Move quietly through the wilds and evade traps. · +1 to DEX · Hunting Stealth +60%, Pawn Trap Spring Chance -65% · [Revisit](Design/FeatReview.md)
 - **Slasher** · A slashing hit can halve movement for 4 seconds. Recharges in 6 seconds. · +1 to STR / DEX
-- **Spell Sniper** · Your direct spell damage bypasses armor and increases by 30%. · +1 to INT / WIS / CHA · Shooting Accuracy Pawn +15% · [Revisit](Design/FeatReview.md)
+- **Spell Sniper** · Your ranged single-target spell attacks reach 50% farther. Your direct spell damage bypasses armor and increases by 30%. · +1 to INT / WIS / CHA
 - **Telekinetic** · Push a visible foe within 10 cells up to three cells away every 6 seconds. · +1 to INT / WIS / CHA
 - **Telepathic** · Sense intentions and remain composed during negotiations. · +1 to INT / WIS / CHA · Negotiation Ability +30%, Trade Price Improvement +15%, Mental Break Threshold -15% · [Revisit](Design/FeatReview.md)
 - **Weapon Master** · Choose a Weapon Mastery effect in Martial with any weapon. Your weapon hits deal 20% more damage. · +1 to STR / DEX · [Revisit](Design/FeatReview.md)
 - **Boon of Dimensional Travel** · Teleport to an open cell in sight up to 12 cells away every 6 seconds. · +1 to STR / DEX / CON / INT / WIS / CHA
-- **Boon of Energy Resistance** · Gain resistance to acid, cold, fire, lightning and thunder. · +1 to STR / DEX / CON / INT / WIS / CHA · [Revisit](Design/FeatReview.md)
+- **Boon of Energy Resistance** · Choose two elements from acid, cold, fire, lightning and thunder. Take half damage from both. · +1 to STR / DEX / CON / INT / WIS / CHA
 - **Boon of Irresistible Offense** · Your weapon hits ignore armor and overcome physical resistance. Immunity still applies. · +1 to STR / DEX / CON / INT / WIS / CHA
 - **Boon of Skill** · Gain the benefits of every proficiency, scaling with your character level. · +1 to STR / DEX / CON / INT / WIS / CHA
-- **Boon of Spell Recall** · Restore a spent spell slot of rank 1–4 every minute, highest rank first. · +1 to STR / DEX / CON / INT / WIS / CHA · Research Speed +25% · [Revisit](Design/FeatReview.md)
+- **Boon of Spell Recall** · Restore a spent shared spell slot of rank 1–4 every minute, highest rank first. Pact slots recharge separately. · +1 to STR / DEX / CON / INT / WIS / CHA
 - **Boon of Truesight** · Every 6 seconds, reveal invisible pawns, transformed creatures and hidden metalhorrors within 16 visible cells. · +1 to STR / DEX / CON / INT / WIS / CHA · [Revisit](Design/FeatReview.md)
 - **Boon of Fortitude** · Gain the damage resistance of five extra Barbarian ranks and endure greater pain. · +1 to STR / DEX / CON / INT / WIS / CHA · Pain Shock Threshold +35%
 - **Boon of Speed** · Move twice as fast. · +1 to STR / DEX / CON / INT / WIS / CHA · Move Speed +100%

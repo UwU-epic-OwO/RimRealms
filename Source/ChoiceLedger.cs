@@ -132,7 +132,7 @@ public sealed partial class ClassWindow
         }
         if(!revising)yield break;
         if(d.UnclaimedBoon>0)yield return new GrantRow{id="Boon",label="Unclaimed epic boon",current="",
-            options=ClassCatalog.Boons.ToArray(),apply=v=>d.ClaimBoon(v)};
+            options=d.AvailableBoons(),apply=v=>d.ClaimBoon(v)};
         foreach(var c in d.Classes){
             if(d.Training(c)!="")yield return new GrantRow{id="Train "+c,label=c+"  ·  Training",current=d.Training(c),
                 options=d.TrainingOptions(c),apply=v=>d.RetrainSkill(c,v)};
@@ -225,6 +225,12 @@ public sealed partial class ClassWindow
                     if(spell){
                         var page=OriginComp.Pages[SpellLists.Index(v)];
                         title=page.name;description=page.detail;icon=page.icon;
+                    }else if(row.id is Progression.AdeptKey or Progression.EnergyA or Progression.EnergyB){
+                        bool adept=row.id==Progression.AdeptKey;
+                        icon=FeatureArt.FeatIcon(adept?"Elemental Adept":"Boon of Energy Resistance");
+                        description=row.current==Progression.LegacyElements?
+                            "Choosing an element replaces your legacy protection or penetration against all five elements.":
+                            adept?"Ignore resistance to this damage type. Immunity still applies.":"Take half damage from this element. Choose two different elements.";
                     }else if(row.id.EndsWith(" · List")){
                         icon=FeatureArt.Book;description="Choose two cantrips and one rank 1 spell from this list.";
                     }else if(row.id.EndsWith(" · Ability")){

@@ -76,10 +76,12 @@ namespace RimDND
         public string[] FeatOptions(PathClass path){
             if(!CanTake(path))return Array.Empty<string>();
             int n=Rank(path)+1;
-            if(n==19)return ClassCatalog.Boons.ToArray();
+            if(n==19)return AvailableBoons();
             return ASI(path,n)?ClassCatalog.Feats.Where(x=>CanTakeFeat(x) && (x!="Resilient" || GrantOptions("Score Resilient").Length>0) && (x!="Skilled" || Skills.Except(KnownSkills).Count()>=3) && (x!="Skill Expert" || Skills.Except(KnownSkills).Any())).ToArray():Array.Empty<string>();
         }
         public bool Take(PathClass path,string training,string style,string subclass="",string choice=null,string feat="")
+            =>TakeCore(path,training,style,subclass,choice,feat,false);
+        bool TakeCore(PathClass path,string training,string style,string subclass,string choice,string feat,bool restoring)
         {
             if(!CanTake(path) || XP<Cost) return false;
             int n=Rank(path)+1;
@@ -89,7 +91,9 @@ namespace RimDND
             var decision=NextDecision(path,subclass,training);
             choice??=decision?.Options[0]??"";
             if(decision==null?choice!="":!decision.Options.Contains(choice))return false;
-            if(feat!="" && !FeatOptions(path).Contains(feat))return false;
+            // Old builds could take Recall without spell slots. A retrained character
+            // can also have acquired their first caster level after the boon.
+            if(feat!="" && !(restoring && n==19 && feat=="Boon of Spell Recall") && !FeatOptions(path).Contains(feat))return false;
             feats[Level]=feat==ClassCatalog.Improvement?"":feat;
             picks.Add(choice);
             XP-=Cost;
@@ -113,7 +117,7 @@ namespace RimDND
         }
         public bool ClaimBoon(string name){
             int i=UnclaimedBoon;
-            if(i==0 || !ClassCatalog.Boons.Contains(name))return false;
+            if(i==0 || !AvailableBoons().Contains(name))return false;
             feats[i-1]=name;
 
             Refresh();
@@ -188,7 +192,7 @@ namespace RimDND
                 var needed=b.NextDecision(c,sub,training);
                 if(needed!=null && (choice=="" && needed.Title is "Metamagic" or "Dragon Ancestor" or "Elemental Fury" ||
                     c==Warlock && needed.Options.Length>0 && !b.EligiblePick(choice)))choice=needed.Options[0];
-                if(!b.Take(c,training,style,sub,choice,v4?chosen[b.Level]:"") || (v5 && !b.RestoreGrants(pending)))return new Progression();
+                if(!b.TakeCore(c,training,style,sub,choice,v4?chosen[b.Level]:"",true) || (v5 && !b.RestoreGrants(pending)))return new Progression();
             }
             if(pending.Count!=0)return new Progression();
             if(!legacy){
@@ -202,6 +206,7 @@ namespace RimDND
                     b.spent[i]=v;b.Points-=v;
                 }
             }
+            b.RestoreLegacyElements();
             b.XP=migrate?Experience.Migrate(b.Level,bank):bank;
             return b;
         }

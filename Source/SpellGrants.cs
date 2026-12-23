@@ -19,18 +19,31 @@ public sealed partial class Progression
     static readonly string[] spellKeys=paths.Select(p=>p+LevelOne).ToArray();
     static readonly string[] pools={"initiate1","initiate2","initiate3"};
     const string ListKey=" · List",StatKey=" · Ability",First=" · Cantrip A",Second=" · Cantrip B",LevelOne=" · Rank 1";
+    internal const string FeySpell="Fey Touched · Rank 1",ShadowSpell="Shadow Touched · Rank 1";
+    internal static readonly string[] RitualKeys={"Ritual I","Ritual II","Ritual III","Ritual IV","Ritual V","Ritual VI"};
+    // Build the lists lazily. The spell catalogue itself depends on class definitions.
+    static class FeatPages{
+        static string[] Filter(Func<string,string,bool> eligible)=>OriginComp.Pages
+            .Where(p=>p.rank==1 && eligible(p.id,p.school)).OrderBy(p=>p.name,StringComparer.Ordinal).Select(p=>p.id).ToArray();
+        internal static readonly string[] Rituals=Filter((id,_)=>OriginComp.OptionalRitual(id) || OriginComp.Ritual(id,1));
+        internal static readonly string[] Fey=Filter((_,school)=>school is "Divination" or "Enchantment");
+        internal static readonly string[] Shadow=Filter((_,school)=>school is "Illusion" or "Necromancy");
+    }
     partial void SpellKeys(List<string> keys){
         int n=GrantedFeats.Count(x=>x=="Magic Initiate");
         foreach(string p in paths.Take(n)){
             keys.Add(p+ListKey);keys.Add(p+StatKey);
             keys.Add(p+First);keys.Add(p+Second);keys.Add(p+LevelOne);
         }
+        if(HasFeat("Ritual Caster"))keys.AddRange(RitualKeys.Take(Math.Min(Tier(Level)+1,FeatPages.Rituals.Length)));
+        if(HasFeat("Fey Touched"))keys.Add(FeySpell);
+        if(HasFeat("Shadow Touched"))keys.Add(ShadowSpell);
         if(Rank(C.Wizard)>=18){keys.Add(Master1);keys.Add(Master2);}
         if(Rank(C.Wizard)>=20){keys.Add(Sig1);keys.Add(Sig2);}
         if(Rank(C.Cleric)>=17 && Subclass(C.Cleric)=="Arcana")keys.AddRange(DomainMastery);
         for(int i=0;i<4;i++)if(Rank(C.Warlock)>=11+2*i)keys.Add(Arcana[i]);
     }
-    internal static bool IsSpellChoice(string key)=>key is Master1 or Master2 or Sig1 or Sig2 ||
+    internal static bool IsSpellChoice(string key)=>key is Master1 or Master2 or Sig1 or Sig2 || RitualKeys.Contains(key) ||
         Arcana.Contains(key) || DomainMastery.Contains(key) || key.EndsWith(First)||key.EndsWith(Second)||key.EndsWith(LevelOne);
     internal static string SpellLabel(string key,string id)=>IsSpellChoice(key) && SpellLists.Index(id) is int i && i>=0?OriginComp.Pages[i].name:id;
     partial void ChangingSpellGrant(string key,string value){
@@ -41,6 +54,12 @@ public sealed partial class Progression
     // Options are read every UI frame. Cache the stable catalogue by source and rank.
     static readonly Dictionary<(C,int,bool),string[]> catalog=new();
     partial void SpellOptions(string key,ref string[] choices){
+        if(key==FeySpell){choices=FeatPages.Fey;return;}
+        if(key==ShadowSpell){choices=FeatPages.Shadow;return;}
+        if(RitualKeys.Contains(key)){
+            choices=FeatPages.Rituals.Except(RitualKeys.Where(k=>k!=key).Select(Grant)).ToArray();
+            return;
+        }
         if(key.EndsWith(ListKey)){
             choices=lists.Except(paths.Select(p=>p+ListKey).Where(k=>k!=key).Select(Grant)).ToArray();
             return;
@@ -64,7 +83,7 @@ public sealed partial class Progression
         var source=(path,rank,mastery);
         if(!catalog.TryGetValue(source,out var pages)){
             pages=OriginComp.Pages.Where((s,i)=>s.rank==rank && SpellLists.Required(path,"",i)>0 &&
-                !OriginComp.Ritual(s.id,rank) && !(mastery && s.id is "shield" or "rebuke" or "counterspell"))
+                !OriginComp.Ritual(s.id,rank) && !(mastery && s.id is "shield" or "rebuke" or "magicalSilence"))
                 .OrderBy(s=>s.name,StringComparer.Ordinal).Select(s=>s.id).ToArray();
             catalog[source]=pages;
         }
@@ -87,6 +106,10 @@ public sealed partial class Progression
     internal bool ArcanumReady(int rank,string id)=>rank>=6 && Rank(C.Warlock)>=2*rank-1 &&
         (Grant(Arcana[rank-6]) is {Length:>0} chosen?chosen:prior[rank-6])==id;
     internal void FillSpellChoices(){
+        if(HasFeat("Boon of Energy Resistance") && Grant(EnergyA)=="" && Grant(EnergyB)==""){
+            SetGrant(EnergyA,"Fire");
+            SetGrant(EnergyB,"Cold");
+        }
         var keys=new List<string>();
         SpellKeys(keys);
         foreach(string key in keys){
@@ -109,11 +132,28 @@ public sealed partial class Progression
     internal Ability InitiateStat(int i)=>Enum.Parse<Ability>(Grant(paths[i]+StatKey));
     internal string InitiateList(int i)=>Grant(paths[i]+ListKey);
     internal static string InitiatePool(int i)=>pools[i];
+    internal bool HasFeatBook=>grants.ContainsKey("Initiate I · List") || grants.ContainsKey(FeySpell) ||
+        grants.ContainsKey(ShadowSpell) || grants.ContainsKey(RitualKeys[0]);
+    internal bool RitualGrant(string id){
+        if(!grants.ContainsKey(RitualKeys[0]) || string.IsNullOrEmpty(id))return false;
+        foreach(string key in RitualKeys)if(Grant(key)==id)return true;
+        return false;
+    }
+    internal string TouchSource(string id){
+        if(string.IsNullOrEmpty(id))return null;
+        if(grants.TryGetValue(FeySpell,out string fey) && (id=="misty" || id==fey))return "Fey Touched";
+        if(grants.TryGetValue(ShadowSpell,out string shadow) && (id=="invisibility" || id==shadow))return "Shadow Touched";
+        return null;
+    }
+    internal Ability FeatAbility(string feat)=>Grant("Score "+feat) switch{"WIS"=>Ability.WIS,"CHA"=>Ability.CHA,_=>Ability.INT};
+    // Bind cooldowns to the source, so changing the chosen spell never restores a charge.
+    internal static string TouchPool(string id,string feat)=>id is "misty" or "invisibility" ? "touch."+id : "touch."+feat;
 }
 
 public sealed partial class OriginComp
 {
-    bool Initiated(string id)=>Active && build!=null && build.InitiateIndex(id)>=0;
+    bool RitualFeat(string id)=>Active && build?.RitualGrant(id)==true;
+    bool Initiated(string id)=>Active && build!=null && (build.InitiateIndex(id)>=0 || build.TouchSource(id)!=null || build.RitualGrant(id));
     bool GrantedPage(int i){
         var p=Pages[i];
         return Initiated(p.id) || build?.WizardGift(p.id,p.rank)!=null || build?.ArcanumReady(p.rank,p.id)==true ||

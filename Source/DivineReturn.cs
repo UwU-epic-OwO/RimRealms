@@ -78,9 +78,54 @@ public sealed partial class OriginComp
             canTargetPawns=false,canTargetBuildings=false,canTargetItems=true,
             canTargetCorpses=true,onlyTargetCorpses=true,
             validator=t=>ManualTarget(id,t.Thing)
-        },t=>OrderCast(id,rank,t.Thing));
+        },t=>{
+            var target=t.Thing;
+            if(id!="reincarnate" || target is not Corpse corpse || !RebirthOptions(corpse.InnerPawn).Any()){
+                OrderCast(id,rank,target);
+                return;
+            }
+            Find.WindowStack.Add(ChoiceMenu.Create(new List<FloatMenuOption>{
+                new(DisplayText.Get("Keep current ancestry"),()=>OrderCast(id,rank,target)),
+                new(DisplayText.Get("Random new ancestry (permanent)"),()=>OrderCast(id,rank,target,remedy:NewAncestry))
+            },"Reincarnate"));
+        });
     }
-    bool BeginReturn(string id,int rank,Corpse body)
+    // Negative values are never hediff IDs. The existing approach job and warmup both save remedy.
+    const int NewAncestry=-2;
+    internal static IEnumerable<XenotypeDef> RebirthOptions(Pawn p){
+        if(!Heritage.NativeEnabled || p?.def!=ThingDefOf.Human || p.genes is not { } g ||
+            g.hybrid || g.UniqueXenotype || g.Xenogenes.Count!=0 || p.GetComp<OriginComp>() is not OriginComp c ||
+            c.familyOrigins?.Count>0 || c.HasForm)yield break;
+        var old=g.Xenotype;
+        if(old==null || old!=XenotypeDefOf.Baseliner && !AncestryGeneration.Families.Any(f=>f.native==old))yield break;
+        if(old.genes!=null && old.genes.Any(d=>!g.HasEndogene(d)))yield break;
+        foreach(var gene in g.Endogenes){
+            if(old.genes?.Contains(gene.def)==true)continue;
+            if(gene.def.endogeneCategory is not (EndogeneCategory.Melanin or EndogeneCategory.HairColor) ||
+               gene.def.modContentPack?.IsOfficialMod!=true)yield break;
+        }
+        if(old!=XenotypeDefOf.Baseliner)yield return XenotypeDefOf.Baseliner;
+        foreach(var f in AncestryGeneration.Families)
+            if(f.native!=old && f.native.inheritable && f.Choices(RimDndMod.Settings).Contains(f.native))yield return f.native;
+    }
+    internal void Rebirth(XenotypeDef next){
+        if(next==null || !RebirthOptions(Caster).Contains(next))return;
+        var genes=Caster.genes;
+        var previous=genes.Xenotype.genes;
+        // Preserve personal pigmentation and hair. Change only genes supplied by the ancestry.
+        foreach(var g in genes.Endogenes.ToArray())
+            if(previous?.Contains(g.def)==true && next.genes?.Contains(g.def)!=true)genes.RemoveGene(g);
+        if(next.genes!=null)foreach(var def in next.genes)
+            if(!genes.HasEndogene(def))genes.AddGene(def,false);
+        genes.SetXenotypeDirect(next);
+        chosenFamily=chosenPath=null;
+        trayKinds=null;
+        ResetPreparation();
+        CharacterSheet.RefreshLineage(Caster);
+        Invalidate();
+        Caster.Drawer?.renderer?.SetAllGraphicsDirty();
+    }
+    bool BeginReturn(string id,int rank,Corpse body,bool changeAncestry=false)
     {
         if(!ReturnSpell(id) || CastProblem(id,rank)!=null || !ReturnTarget(id,body))return false;
         if(id is not ("repose" or "animate" or "createUndead") && !ReturnPlan(body.InnerPawn,rank>=7 || id=="reincarnate",out _)){
@@ -89,6 +134,7 @@ public sealed partial class OriginComp
         }
         var s=Ledger;
         s.cast=id;s.rank=rank;s.body=body;s.target=null;
+        s.remedy=id=="reincarnate" && changeAncestry?NewAncestry:-1;
         PlanMeta(id,rank);
         s.release=PowerTick+Warmup(id,rank);s.origin=Caster.Position;
         s.automatic=s.hostile=s.weaving=false;
@@ -123,8 +169,10 @@ public sealed partial class OriginComp
             CancelCast();return false;
         }
         Pawn p=body.InnerPawn;
+        bool change=id=="reincarnate" && spells.remedy==NewAncestry;
         CancelCast(true);
         if(!RebuildBody(p,restore))return false;
+        if(change && RebirthOptions(p).TryRandomElement(out var next))p.GetComp<OriginComp>().Rebirth(next);
         PayMaterial(id);
         ApparelCare.ClearTaint(p);
         PayCast(id,rank);

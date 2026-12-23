@@ -53,6 +53,8 @@ public sealed partial class OriginComp
     }
     bool BenefitActive(Benefit b){
         if(b==null || b.end<=PowerTick || !BoonSpell(b.id))return false;
+        if(b.id=="beastSense" && (b.author==null || Caster.Faction!=b.author.Faction || !ScoutReady(Caster)))return false;
+        if(b.id=="feignDeath" && !Caster.Downed && Caster.stances?.stunner?.Stunned!=true)return false;
         if(b.id=="meldStone" && (!Caster.Spawned || b.anchor!=Caster.Position))return false;
         if(b.id=="wardBond" && (b.author==null || b.author.Dead || b.author.Destroyed))return false;
         if(b.id is "invisibility" or "sanctuary" or "windWalk" or "disguiseSelf" or "seeming" or "ethereal" or "meldStone" && (Caster.LastAttackTargetTick>b.attack || CastingSpell))return false;
@@ -65,6 +67,7 @@ public sealed partial class OriginComp
         return false;
     }
     internal bool DivinationHidden=>HasBoon("mindBlank") || sanctumCover>PowerTick || HasBoon("nondetection") || HasBoon("magicAura");
+    internal bool FeigningDeath=>HasBoon("feignDeath");
     internal bool HopeBoon=>HasBoon("beacon");
     internal bool BarkskinActive=>HasBoon("barkskin");
     internal bool FearlessBoon=>HasBoon("sending") || HasBoon("magicCircle") || HasBoon("dispelEvil") || HasBoon("heroism") || HasBoon("feast") || HasBoon("protectEvil");
@@ -95,9 +98,36 @@ public sealed partial class OriginComp
         foreach(var b in boons)if(BenefitActive(b))
             yield return Pages[DivineIndex(b.id)].name+(b.id=="enhance"?" · "+(Ability)b.option:b.id=="enlarge"?b.option==1?" · smaller":" · larger":"")+" "+Remaining(b.end);
     }
+    bool CanPhaseTo(IntVec3 cell)=>Ready && Caster.Spawned && !CastingSpell && !InAntimagic && HasBoon("ethereal") &&
+        !DragonRiding.Riding(Caster) && Caster.carryTracker?.CarriedThing==null && cell!=Caster.Position &&
+        cell.InBounds(Caster.Map) && Caster.Position.InHorDistOf(cell,8f) && SafeCell(cell);
+    void PhaseTo(IntVec3 cell){
+        if(!CanPhaseTo(cell))return;
+        Cue(BattleCue.Refraction);
+        DragonRiding.Teleport(Caster,cell);
+        Cue(BattleCue.Refraction);
+    }
     IEnumerable<CombatAction> BoonCommands(){
+        if(HasBoon("ethereal"))yield return new CombatAction{
+            Id="phaseStep",Name="Ethereal Step",Kind=TrayKind.Spells,Icon=Pages[DivineIndex("ethereal")].icon,
+            Description="Pass through walls to a clear, explored cell within 8 cells. Dismount and put down carried cargo first.",
+            CanAuto=false,Use=()=>Find.Targeter.BeginTargeting(new TargetingParameters{
+                canTargetLocations=true,canTargetBuildings=false,canTargetPawns=false,
+                validator=t=>t.Map==Caster.Map && CanPhaseTo(t.Cell)
+            },t=>PhaseTo(t.Cell),highlightAction:null,targetValidator:null,onUpdateAction:t=>{
+                if(!Caster.Spawned || Find.CurrentMap!=Caster.Map || !HasBoon("ethereal"))Find.Targeter.StopTargeting();
+                else GenDraw.DrawRadiusRing(Caster.Position,8);
+            })
+        };
         if(!BoonFocused)yield break;
         string id=boonFocus;
+        if(id=="beastSense" && boonRecipients?.FirstOrDefault() is Pawn scout && scout.Spawned){
+            yield return new CombatAction{
+                Id="viewScout",Name="View scout",Kind=TrayKind.Spells,Icon=620,CanAuto=false,
+                Count=scout.LabelShort,Description="Jump to the animal sharing its senses.",
+                Use=()=>{if(boonFocus=="beastSense" && scout.Spawned)CameraJumper.TryJump(scout);}
+            };
+        }
         yield return new CombatAction{
             Id="endBoon",Name="End "+BoonFocusName,Kind=TrayKind.Spells,Icon=Pages[DivineIndex(id)].icon,
             Count=Remaining(boonDeadline),CanAuto=false,
@@ -105,6 +135,9 @@ public sealed partial class OriginComp
             Use=()=>{if(boonFocus==id)EndBoonFocus();}
         };
     }
+
+    static bool ScoutReady(Pawn p)=>p.Spawned && !p.Downed && !p.Dead && p.Awake() && !p.InMentalState &&
+        p.health.capacities.CapableOf(PawnCapacityDefOf.Sight);
 
     bool BoonTarget(string id,Pawn p){
         if(id=="truthZone" && p?.IsPrisonerOfColony==true)return VisiblePawn(p) && !p.Downed && p.Awake() && !OracleBlocked(p);
@@ -117,6 +150,8 @@ public sealed partial class OriginComp
             return wall!=null && (wall.def.building?.isNaturalRock==true || wall.def.defName=="Wall" &&
                 wall.Stuff?.stuffProps?.categories?.Contains(StuffCategoryDefOf.Stony)==true);
         }))return false;
+        if(id=="beastSense" && (p==Caster || !p.RaceProps.Animal || !target.IsBeast || !ScoutReady(p)))return false;
+        if(id=="feignDeath" && (Unliving(p) || p.InMentalState || p.IsPrisoner || p.stances?.stunner==null))return false;
         if(id=="wardBond" && (p==Caster || HasBoon("wardBond")))return false;
         if(id is "message" or "sending" && p==Caster)return false;
         if(id is "sending" or "dream" or "telepathicBond" && p.needs?.mood==null)return false;
@@ -159,6 +194,12 @@ public sealed partial class OriginComp
                 if(id is "sending" or "dream")ShareJoy(q);
                 if(q.MentalState is CombatMind frightened && (id=="sending" || id=="message" && frightened.Fear))frightened.RecoverFromState();
                 t.boons.Add(benefit);
+                if(id=="feignDeath"){
+                    t.CancelCast();
+                    t.EndConcentration();
+                    if(!q.Downed)q.stances.stunner.StunFor(BoonTicks(id),Caster);
+                    t.CancelEnemyAim();
+                }
                 if(id=="foresight")t.OpenEyes();
                 if(id=="contingency")SaveContingency(t);
                 if(id is "disguiseSelf" or "seeming")t.RefreshFormVisual();
@@ -187,6 +228,22 @@ public sealed partial class OriginComp
     }
     static void ShareJoy(Pawn p)=>p.needs?.mood?.thoughts?.memories?.TryGainMemory(DefDatabase<ThoughtDef>.GetNamed("RimRealms_SharedJoy"));
     void PulseBoon(Benefit b){
+        if(b.id=="beastSense"){
+            b.pulse=PowerTick+360;
+            Pawn nearest=null;
+            int distance=int.MaxValue;
+            foreach(var foe in Caster.Map.mapPawns.AllPawnsSpawned){
+                if(foe.Downed || foe.Dead || !foe.HostileTo(Caster) || foe.Position.Fogged(Caster.Map))continue;
+                int d=foe.Position.DistanceToSquared(Caster.Position);
+                if(d>=distance || d>256 || foe.IsPsychologicallyInvisible() ||
+                    foe.GetComp<OriginComp>()?.HiddenFromSearch==true || !InSight(Caster,foe,16))continue;
+                nearest=foe;
+                distance=d;
+            }
+            if(nearest!=null && Caster.Faction==Faction.OfPlayer)
+                MoteMaker.ThrowText(nearest.DrawPos,Caster.Map,DisplayText.Get("Beast Sense")+" · "+nearest.LabelShort);
+            return;
+        }
         if(b.id=="faithShield"){b.pulse=0;return;}
         if(b.id=="foresight"){
             b.pulse=PowerTick+250;
@@ -387,6 +444,7 @@ public sealed partial class OriginComp
             D types=b.id switch{
                 "resistance" or "globe"=>D.Spell,
                 "lifeAura"=>D.Necrotic,
+                "feignDeath"=>D.Bludgeoning|D.Piercing|D.Slashing|D.Acid|D.Cold|D.Fire|D.Force|D.Lightning|D.Necrotic|D.Poison|D.Radiant|D.Thunder,
                 "dispelEvil"=>D.Necrotic|D.Psychic,
                 "fireShield"=>D.Cold,
                 "energyWard"=>D.Acid|D.Cold|D.Fire|D.Lightning|D.Thunder,

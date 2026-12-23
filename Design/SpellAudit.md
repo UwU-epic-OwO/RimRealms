@@ -1,24 +1,24 @@
 # Spell audit and redesign progress
 
-Each spell in the [catalog](SpellCoverage.md) has one assessment based on its source. Complete means the core gameplay loop is present, Adapted means a useful RimWorld interpretation, Redesign flags a missing or weak interaction and Deferred identifies a dependency on future systems. These are design ratings. The gameplay probes cover selected paths and do not exhaustively exercise all 362 spells.
+Each spell in the [catalog](SpellCoverage.md) has one assessment based on its source. Complete means the core gameplay loop is present, Adapted means a useful RimWorld interpretation, Redesign flags a missing or weak interaction and Deferred identifies a dependency on future systems. These are design ratings. The gameplay probes cover selected paths and do not exhaustively exercise all 364 spells.
 
 The [spell decisions](SpellDecisions.md) record the completed review. Remaining work follows those decisions. Each school links its design assessments to the implementation.
 
 | School | Complete | Adapted | Redesign | Deferred | Total |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Abjuration](SpellAudit-B.md#abjuration) | 19 | 32 | 0 | 1 | 52 |
-| [Conjuration](SpellAudit-A.md#conjuration) | 28 | 30 | 0 | 7 | 65 |
-| [Divination](SpellAudit-D.md#divination) | 10 | 18 | 0 | 2 | 30 |
+| [Conjuration](SpellAudit-A.md#conjuration) | 28 | 32 | 0 | 5 | 65 |
+| [Divination](SpellAudit-D.md#divination) | 10 | 20 | 0 | 1 | 31 |
 | [Enchantment](SpellAudit-C.md#enchantment) | 14 | 24 | 0 | 0 | 38 |
 | [Evocation](SpellAudit-C.md#evocation) | 22 | 33 | 0 | 0 | 55 |
-| [Illusion](SpellAudit-C.md#illusion) | 9 | 19 | 0 | 1 | 29 |
-| [Necromancy](SpellAudit-A.md#necromancy) | 13 | 14 | 0 | 2 | 29 |
+| [Illusion](SpellAudit-C.md#illusion) | 9 | 20 | 0 | 0 | 29 |
+| [Necromancy](SpellAudit-A.md#necromancy) | 13 | 16 | 0 | 1 | 30 |
 | [Transmutation](SpellAudit-B.md#transmutation) | 24 | 40 | 0 | 0 | 64 |
-| **Total** | 139 | 210 | 0 | 13 | 362 |
+| **Total** | 139 | 217 | 0 | 8 | 364 |
 
 ## What changed
 
-The last 46 redesigns now have a first implementation. The 13 deferred spells still depend on other systems. The most important limits for playtesting are listed below.
+All 31 rituals in the 2024 Player’s Handbook have both casting modes. Beast Sense and Feign Death are new. Detect Evil and Good retains ritual access for existing builds. The remaining eight deferred entries need destination maps or access to unloaded sites. The most important limits for playtesting are listed below.
 
 * **Time Stop** suspends spawned things. It leaves quest clocks, map services and absolute deadlines running. **Sequester** currently suspends living allies only.
 * **Illusions** influence attacks and future path requests. They yield when another mod already customizes a path. Disguises use a visual guise and concealment.

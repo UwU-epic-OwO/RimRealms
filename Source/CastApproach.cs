@@ -52,7 +52,7 @@ public sealed partial class OriginComp
     }
 
     internal bool StartOnArrival(string id,int rank,Thing target,int remedy,string form=null) =>
-        target is Corpse body ? BeginReturn(id,rank,body)
+        target is Corpse body ? BeginReturn(id,rank,body,remedy==NewAncestry)
             : BeginSpell(id,rank,target as Pawn,remedy:remedy,form:form);
 }
 

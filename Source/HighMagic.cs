@@ -63,7 +63,6 @@ public sealed partial class OriginComp
                 Caster.Map.GetComponent<StillTime>().Start(Caster);
                 break;
             case "rebuke":
-                reactionUntil=PowerTick+360;
                 rebukeTarget=null;
                 int harm=22+(rank-1)*8;
                 int dealt=SaveDamage(p,Ability.DEX,harm,SpellSaved(id,p));

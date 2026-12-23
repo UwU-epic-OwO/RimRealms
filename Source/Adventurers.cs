@@ -23,7 +23,7 @@ public sealed partial class OriginComp
     internal bool MakeAdventurer(C path,int level)=>MakeAdventurer(path,level,null);
 
     internal bool MakeAdventurer(C path,int level,string subclass){
-        if(level<1 || level>20 || Build.Level!=0 || HasForm || !RimDndMod.Included(Caster) ||
+        if(level<1 || level>20 || suspendedClass!=null || Build.Level!=0 || HasForm || !RimDndMod.Included(Caster) ||
             !Caster.RaceProps.Humanlike || Caster.Faction?.HostileTo(Faction.OfPlayer)!=true)return false;
         bool ranged=Caster.equipment?.Primary?.def.IsRangedWeapon==true;
         var scores=RimDndMod.Settings.mode==WorldMode.Neutral?null:GeneratedScores();

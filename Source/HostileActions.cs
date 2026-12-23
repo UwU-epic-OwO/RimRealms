@@ -42,7 +42,7 @@ public sealed partial class OriginComp
     }
 
     bool AdventurerFoe(Pawn p)=>p?.Faction==Faction.OfPlayer && !p.IsPrisoner &&
-        p.HostileTo(Caster) && !p.Downed && !p.Dead && !p.IsPsychologicallyInvisible() &&
+        p.HostileTo(Caster) && !p.Downed && !p.Dead && CanPerceive(p) &&
         p.GetComp<OriginComp>()?.Controlled(Condition.Veiled)!=true &&
         (p.RaceProps.Humanlike || p.RaceProps.IsMechanoid || p.mindState?.enemyTarget!=null || p.Drafted || p is SummonedPawn);
 

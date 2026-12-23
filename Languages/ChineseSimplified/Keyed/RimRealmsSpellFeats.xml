@@ -1,0 +1,19 @@
+<LanguageData>
+  <RRText_SpellFeat_0>从强酸、寒冷、火焰、闪电和雷鸣中选择一种元素。你的攻击无视目标对该元素的抗性，但无法穿透免疫。</RRText_SpellFeat_0>
+  <RRText_SpellFeat_1>习得迷踪步和一道一环预言系或惑控系法术。两道法术始终处于准备状态，每24小时各可免费施放一次，施法属性为本专长提升的属性。</RRText_SpellFeat_1>
+  <RRText_SpellFeat_2>习得隐形术和一道一环幻术系或死灵系法术。两道法术始终处于准备状态，每24小时各可免费施放一次，施法属性为本专长提升的属性。</RRText_SpellFeat_2>
+  <RRText_SpellFeat_3>习得等同于熟练加值数量的一环仪式法术，施法属性为本专长提升的属性。仪式无需消耗法术位。每24小时可免费以正常速度施放其中一道法术。</RRText_SpellFeat_3>
+  <RRText_SpellFeat_4>从强酸、寒冷、火焰、闪电和雷鸣中选择两种元素。受到这两种元素的伤害减半。</RRText_SpellFeat_4>
+  <RRText_SpellFeat_5>每分钟恢复一个已消耗的一至四环共享法术位，优先恢复最高环阶。契约法术位独立恢复。</RRText_SpellFeat_5>
+  <RRText_SpellFeat_6>全部五种元素（旧存档）</RRText_SpellFeat_6>
+  <RRText_SpellFeat_7>选择元素后，旧存档中对全部五种元素生效的抗性或穿透将由新选择取代。</RRText_SpellFeat_7>
+  <RRText_SpellFeat_8>无视目标对此伤害类型的抗性，但无法穿透免疫。</RRText_SpellFeat_8>
+  <RRText_SpellFeat_9>受到此元素的伤害减半。请选择两种不同的元素。</RRText_SpellFeat_9>
+  <RRText_SpellFeat_10>你没有共享法术位。可通过重训更换此恩惠。</RRText_SpellFeat_10>
+  <RRText_SpellFeat_11>快速仪式</RRText_SpellFeat_11>
+  <RRText_SpellFeat_12>能量抗性 I</RRText_SpellFeat_12>
+  <RRText_SpellFeat_13>能量抗性 II</RRText_SpellFeat_13>
+  <RRText_SpellFeat_14>元素大师 · 元素</RRText_SpellFeat_14>
+  <RRText_SpellFeat_15>精类触碰 · 一环</RRText_SpellFeat_15>
+  <RRText_SpellFeat_16>暗影触碰 · 一环</RRText_SpellFeat_16>
+</LanguageData>

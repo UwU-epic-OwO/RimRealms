@@ -128,33 +128,59 @@ public sealed partial class OriginComp
         MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("Searing Vengeance"));
     }
 
+    // Only use cantrips the player has enabled. No slot, sorcery points,
+    // area effects or forced movement inside the pawn movement callback.
+    static readonly string[] WarCantrips={"shockGrasp","eldritch","frostRay","starryWisp","sacred","tollDead","poisonSpray","sorcerousBurst","bolt"};
+    bool TryWarCantrip(Pawn foe){
+        if(!FeatOn("War Caster") || !CanAutomate || CastingSpell || reactionUntil>PowerTick || !SpellReady)return false;
+        for(int priority=(int)AutoMode.Eager;priority>0;priority--){
+            foreach(string id in WarCantrips){
+                if((int)Mode(id)!=priority || (id=="bolt" && !SafeShot(foe,false)) ||
+                    !BeginSpell(id,0,foe,true))continue;
+                spells.meta=spells.metaPrice=0;
+                spells.twin=null;
+                int previous=reactionUntil;
+                reactionUntil=PowerTick+360;
+                if(!ReleaseSpell()){
+                    reactionUntil=previous;
+                    return false;
+                }
+                if(Caster.Spawned)MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("War Caster"));
+                return true;
+            }
+        }
+        return false;
+    }
+
     internal static bool CrossReach(Pawn mover,IntVec3 other,bool entering){
         if(!mover.Spawned || mover.Dead || mover.Downed || mover.Position==other || !mover.HostileTo(Faction.OfPlayer) && !mover.InMentalState ||
            !mover.Position.AdjacentTo8WayOrInside(other))return false;
         var here=mover.Position;
         var map=mover.Map;
         var target=mover.GetComp<OriginComp>();
-        if(target==null || mover.IsPsychologicallyInvisible())return false;
+        if(target==null)return false;
         foreach(var offset in GenAdj.AdjacentCells){
             var cell=here+offset;
             if(!cell.InBounds(map) || cell.AdjacentTo8WayOrInside(other))continue;
             var fighter=cell.GetFirstPawn(map);
             if(fighter==null || !fighter.Drafted || !fighter.HostileTo(mover))continue;
             var c=fighter.GetComp<OriginComp>();
-            if(c==null || !c.Active || !c.opportunityOn || c.reactionUntil>PowerTick || !c.CanAutomate ||
+            if(c==null || !c.Active || !c.opportunityOn || c.reactionUntil>PowerTick || !c.CanAutomate || !c.CanPerceive(mover) ||
                fighter.stances.FullBodyBusy || fighter.WorkTagIsDisabled(WorkTags.Violent) ||
                !fighter.health.capacities.CapableOf(PawnCapacityDefOf.Sight) || !GenSight.LineOfSight(cell,here,map,true))continue;
             bool sentinel=c.FeatOn("Sentinel");
             if(entering && (!c.FeatOn("Polearm Master") || fighter.equipment?.Primary?.def.IsMeleeWeapon!=true))continue;
             if(!entering && !sentinel && (target.withdrawUntil>PowerTick || target.stepReady>PowerTick+180))continue;
-            var verb=fighter.meleeVerbs.TryGetMeleeVerb(mover);
-            if(verb==null || !verb.CanHitTarget(mover))continue;
-            target.opportunitySource=sentinel?fighter:null;
-            try{
-                if(!fighter.meleeVerbs.TryMeleeAttack(mover,verb,false))continue;
-                c.reactionUntil=PowerTick+360;
-                MoteMaker.ThrowText(fighter.DrawPos,map,DisplayText.Get(entering?"Polearm Master":"Opportunity"));
-            }finally{target.opportunitySource=null;}
+            if(entering || !c.TryWarCantrip(mover)){
+                var verb=fighter.meleeVerbs.TryGetMeleeVerb(mover);
+                if(verb==null || !verb.CanHitTarget(mover))continue;
+                target.opportunitySource=sentinel?fighter:null;
+                try{
+                    if(!fighter.meleeVerbs.TryMeleeAttack(mover,verb,false))continue;
+                    c.reactionUntil=PowerTick+360;
+                    MoteMaker.ThrowText(fighter.DrawPos,map,DisplayText.Get(entering?"Polearm Master":"Opportunity"));
+                }finally{target.opportunitySource=null;}
+            }
             if(!mover.Spawned || mover.Dead || mover.Downed || mover.Map!=map || mover.Position!=here ||
                mover.pather.debugDisabled || !mover.pather.Moving || !entering && mover.pather.nextCell!=other)return true;
         }

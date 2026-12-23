@@ -339,6 +339,15 @@ foreach ($n in 1..20) {
 Assert-Progression ($state.Points -eq 2 -and $state.Pick(12) -and $state.FeatAt(12) -ceq 'Speedy' -and $state.HitPoints -eq 178) 'Stacked decisions and durability'
 Assert-Progression ($state.Pack().StartsWith('4|') -and $state.Factor('MoveSpeed') -ge 1.25) 'Feat multiplier'
 $oldBoon=[RimDND.Progression]::Unpack($state.Pack().Replace("Boon of Fortitude",""))
+Assert-Progression (!$oldBoon.ClaimBoon("Boon of Spell Recall") -and !$state.RetrainFeat(19,"Boon of Spell Recall")) 'Pact slots are not shared spell slots'
+$legacyRecall=$state.Pack().Replace("Boon of Fortitude","Boon of Spell Recall")
+Assert-Progression ([RimDND.Progression]::Unpack($legacyRecall).Pack() -ceq $legacyRecall) 'Preserve ineligible legacy Recall'
+$oldElements=$state.Pack().Replace("Boon of Fortitude","Boon of Energy Resistance").Replace("Speedy","Elemental Adept")
+$elements=[RimDND.Progression]::Unpack($oldElements)
+Assert-Progression ($elements.Pack() -ceq $oldElements -and $elements.Grant('Energy Resistance I') -ceq 'All five elements (legacy)' -and $elements.Grant('Elemental Adept · Element') -ceq 'All five elements (legacy)') 'Preserve old broad elements'
+Assert-Progression ($elements.SetGrant('Energy Resistance I','Acid') -and !$elements.SetGrant('Energy Resistance II','Acid') -and $elements.SetGrant('Energy Resistance II','Thunder') -and $elements.SetGrant('Elemental Adept · Element','Fire')) 'Two different resistances and one penetration'
+$elementCopy=[RimDND.Progression]::Unpack($elements.Pack())
+Assert-Progression ($elementCopy.Pack() -ceq $elements.Pack() -and $elementCopy.Grant('Energy Resistance I') -ceq 'Acid' -and $elementCopy.Grant('Elemental Adept · Element') -ceq 'Fire') 'Chosen elements survive reload'
 Assert-Progression ($oldBoon.UnclaimedBoon -eq 19 -and $oldBoon.ClaimBoon("Boon of Fortitude") -and !$oldBoon.ClaimBoon("Boon of Speed") -and $oldBoon.Pack() -ceq $state.Pack()) 'Claim unfilled rank 19 once'
 foreach($name in @([RimDND.ClassCatalog]::Feats)+@([RimDND.ClassCatalog]::Boons)){
     foreach($key in [RimDND.ClassCatalog]::Choice($name).Changes.Keys){Assert-Progression ($key -cin $stats) "Unknown feat stat $key"}

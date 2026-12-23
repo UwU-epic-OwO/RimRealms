@@ -55,6 +55,19 @@ public sealed partial class OriginComp
                 return "Magic Initiate";
             }
         }
+        if(Active && rank==Pages[i].rank){
+            if(build?.TouchSource(id) is string feat){
+                string pool=Progression.TouchPool(id,feat);
+                if(Charges(pool,1)>0){
+                    if(spend)SpendCharge(pool,1);
+                    return feat;
+                }
+            }
+            if(RitualFeat(id) && Charges("quickRitual",1)>0){
+                if(spend)SpendCharge("quickRitual",1);
+                return "Quick Ritual";
+            }
+        }
         if(LineageGift(id,rank,spend) is string inherited)return inherited;
         if(!Active)return null;
         if(WizardSchoolGift(id,rank,spend) is string schoolGift)return schoolGift;

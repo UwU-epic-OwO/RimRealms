@@ -131,7 +131,7 @@ Handlers include [ControlSpells](../Source/ControlSpells.cs), [BoonSpells](../So
 | Fear | Complete | Drives nearby foes away using the fear state with repeated chances to resist. |
 | Hypnotic Pattern | Complete | A sight check gates area fascination. Damage releases affected creatures. |
 | Major Image | Adapted | A visible phantom draws up to five attacks per pulse from deceived foes within ten cells. |
-| Phantom Steed | Deferred | A fast, draftable spirit horse can haul. Actual riding awaits a mount adapter. |
+| Phantom Steed | Adapted | A swift spectral horse carries cargo and riders in caravans. With Giddy-Up it can carry a rider on a local map. |
 | Greater Invisibility | Complete | Concealment persists through attacks and casting. Truesight remains a counter. |
 | Hallucinatory Terrain | Adapted | A five-cell mire slows deceived foes and discourages new paths through the area. Existing custom path grids take priority. |
 | Phantasmal Killer | Complete | Combines flight with repeating psychic injury and retry saves. |

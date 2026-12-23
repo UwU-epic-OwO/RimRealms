@@ -9,7 +9,7 @@ public sealed partial class OriginComp
 {
     internal void ProbeServant(Action<bool,string> check){
         int left=SlotsLeft(1);
-        check(!HasServant && BeginSpell("unseen",1,Caster) && ReleaseSpell() && HasServant,"Conjure unseen servant");
+        check(!HasServant && BeginSpell("unseen",0,Caster) && ReleaseSpell() && HasServant,"Conjure unseen servant");
         var helper=unseenServant;
         check(helper.Spawned && helper.Map==Caster.Map && !helper.IsColonist && helper.needs.mood==null,"Servant outside colony census");
         foreach(var name in new[]{"Firefighter","BasicWorker","Hauling","Cleaning"}){

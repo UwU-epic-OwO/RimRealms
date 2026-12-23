@@ -58,7 +58,7 @@ public sealed partial class OriginComp
         ("waterWalk","Water Walk",3,588,"Transmutation","Carry up to ten companions within 6 cells over shallow water. Their movement speed triples on passable water tiles. Deep water still blocks movement."),
         ("magicAura","Arcanist’s Magic Aura",2,589,"Illusion","Veil one creature against magical scans and thought reading. The creature can still be seen and attacked normally."),
         ("dream","Dream",5,590,"Illusion","Send a pleasant dream to a sleeping ally. The sleeper gains 6 mood and recovers rest twice as quickly while asleep."),
-        ("ethereal","Etherealness",7,591,"Conjuration","Pass unseen across ordinary terrain at twice the usual speed, avoiding traps. You cannot deal or receive combat damage. Attacking or casting ends the effect."),
+        ("ethereal","Etherealness",7,591,"Conjuration","Move unseen at twice your speed and avoid traps. Use Ethereal Step to pass through walls. You cannot deal or receive combat damage. Attacking or casting ends the effect."),
         ("meldStone","Meld into Stone",3,592,"Transmutation","Beside a wall of stone or natural rock, shelter within the stone. Stay in place to avoid hostile searches and combat damage. Moving, attacking or casting ends the spell."),
         ("thaumaturgy","Thaumaturgy",0,593,"Transmutation","Your voice booms with supernatural authority. Double your social impact and improve your arrest success by 50%."),
         ("message","Message",0,594,"Transmutation","Whisper a warning to another ally. Break magical fear and grant +2 on saving throws for 6 seconds."),
@@ -129,10 +129,17 @@ public sealed partial class OriginComp
         "sending"=>"Bard Cleric Wizard",
         "magicCircle"=>"Cleric Paladin Warlock Wizard",
         "dispelEvil"=>"Cleric Paladin",
+        "beastSense"=>"Druid Ranger",
+        "feignDeath"=>"Bard Cleric Druid Wizard",
         _=>""
     };
+    // Append to the end of Pages so old spell indices remain stable.
+    static (string id,string name,int rank,int icon,string school,string detail)[] AdditionalRites=>new (string,string,int,int,string,string)[]{
+        ("beastSense","Beast Sense",2,620,"Divination","Touch a tame Beast to borrow its senses. Every 6 seconds it marks the nearest visible enemy within 16 cells. Use View scout in the spell tray to follow its position. The link breaks if the Beast can no longer see or leaves your faction."),
+        ("feignDeath","Feign Death",3,107,"Necromancy","Touch a living ally to place them in a deathlike trance. They cannot act and most foes overlook them. They resist all physical and elemental damage, including poison and necrotic damage. Psychic attacks still harm them normally. Bleeding continues.")
+    };
     static bool BoonSpell(string id)=>BoonClasses(id).Length>0;
-    static bool BoonRitual(string id)=>id is "disk" or "telepathicBond" or "waterWalk" or "meldStone";
+    static bool BoonRitual(string id)=>id is "beastSense" or "feignDeath" or "disk" or "telepathicBond" or "waterWalk" or "meldStone";
     static float BoonRange(string id)=>id switch{
         "faithShield"=>18,
         "aid" or "beacon" or "crusader" or "purity" or "vitalityAura" or "feast"=>12,
@@ -142,14 +149,15 @@ public sealed partial class OriginComp
         "sending"=>60,
         _=>1.5f
     };
-    static bool BoonConcentration(string id)=>id is "resistance" or "bladeWard" or "faithShield" or "heroism" or
+    static bool BoonConcentration(string id)=>id is "beastSense" or "resistance" or "bladeWard" or "faithShield" or "heroism" or
         "enhance" or "energyWard" or "beacon" or "vitalityAura" or "crusader" or "stoneskin" or "purity" or "greaterInvis" or
         "expeditious" or "protectEvil" or "blur" or "enlarge" or "invisibility" or "passTrace" or "spiderClimb" or "flight" or "lifeAura" or "sphereWard" or "globe" or "levitate" or "antilife";
     static int BoonTicks(string id)=>id switch{
         "feast" or "mindBlank"=>60000,
         "aid"=>20000,
         "longstrider" or "barkskin" or "magicWeapon" or "enhance" or "energyWard" or "freedom" or "stoneskin"=>2500,
-        "greaterInvis" or "bladeWard" or "resistance"=>1200,
+        "greaterInvis" or "bladeWard" or "resistance" or "feignDeath"=>1200,
+        "beastSense"=>2500,
         "featherFall" or "globe"=>1200,
         "protectEvil" or "invisibility" or "passTrace" or "spiderClimb" or "glibness"=>2500,
         "sphereWard" or "trueStrike"=>600,

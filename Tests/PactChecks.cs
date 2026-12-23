@@ -42,7 +42,7 @@ public sealed partial class OriginComp
             ReturnSlots(now+15000,false);
             check(PactUsed==1 && HasDueSlot(now+15000),"Pact slot waits for rest after six hours");
             ReturnSlots(now+15000,true);
-            check(PactUsed==0 && !PactEligible("unseen",1) && RayRanks.SequenceEqual(new[]{5}),"Pact slot recovery, rituals and Fiend ray");
+            check(PactUsed==0 && PactEligible("unseen",1) && !PactEligible("unseen",0) && RayRanks.SequenceEqual(new[]{5}),"Pact slot recovery, rituals and Fiend ray");
             Advance(11);
             check(PactCapacity==3 && CunningLimit==2 && PactAvailable("gate",6) &&
                 !PactAvailable("teleport",7) && !PactAvailable("daggers",6),"Native Arcana only");

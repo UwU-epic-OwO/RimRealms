@@ -51,10 +51,17 @@ static class RogueHooks
 
 public sealed partial class OriginComp
 {
-    internal bool HiddenFromSearch =>InRopeTrick || ControlPhased || ThiefHidden || ConcealedAssassin || PsychicHidden || ShadowHidden || BoonInvisible || cloakEnd>PowerTick && Active && !LostTraining;
+    internal bool HiddenFromSearch =>FeigningDeath || InRopeTrick || ControlPhased || ThiefHidden || ConcealedAssassin || PsychicHidden || ShadowHidden || BoonInvisible || cloakEnd>PowerTick && Active && !LostTraining;
+    internal bool CanPerceive(Pawn p){
+        if(p==null)return false;
+        if(p==Caster)return true;
+        var target=p.GetComp<OriginComp>();
+        if(target!=null && (target.ControlPhased || target.InRopeTrick))return false;
+        return (target?.HiddenFromSearch!=true && !p.IsPsychologicallyInvisible()) || !p.HostileTo(Caster) || SeesDisguise(p);
+    }
     void CancelEnemyAim(){
         foreach(var p in Caster.Map.mapPawns.AllPawnsSpawned)
-            if(p.HostileTo(Caster) && p.stances?.curStance is Stance_Warmup aim && aim.focusTarg.Thing==Caster && p.GetComp<OriginComp>()?.FeralSense(Caster)!=true)
+            if(p.HostileTo(Caster) && p.stances?.curStance is Stance_Warmup aim && aim.focusTarg.Thing==Caster && p.GetComp<OriginComp>()?.CanPerceive(Caster)!=true)
                 p.stances.CancelBusyStanceSoft();
     }
     internal bool DevilSight=>UtilityActive("darkvision") || Active && !LostTraining &&

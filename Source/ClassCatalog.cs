@@ -27,13 +27,12 @@ public static partial class ClassCatalog
         Improvement=>2, "" or "Fighting Initiate"=>0, _=>Origins.Contains(name)?0:1
     };
     public static bool Revisit(string name)=>name is
-        "Actor" or "Chef" or "Skulker" or "Telepathic" or "Ritual Caster" or
-        "Fey Touched" or "Shadow Touched" or "Spell Sniper" or "War Caster" or "Elemental Adept" or
-        "Boon of Spell Recall" or "Mounted Combatant" or "Dual Wielder" or "Crossbow Expert" or
+        "Actor" or "Chef" or "Skulker" or "Telepathic" or
+        "Dual Wielder" or "Crossbow Expert" or
         "Grappler" or "Polearm Master" or "Sentinel" or "Boon of Combat Prowess" or
         "Boon of Truesight" or "Boon of the Night Spirit" or "Blind Fighting" or "Two-Weapon Fighting" or
         "Thrown Weapon Fighting" or "Lightly Armored" or "Moderately Armored" or "Heavily Armored" or
-        "Medium Armor Master" or "Heavy Armor Master" or "Shield Master" or "Weapon Master" or "Boon of Energy Resistance";
+        "Medium Armor Master" or "Heavy Armor Master" or "Shield Master" or "Weapon Master";
     static void RegisterFeats()
     {
         void Grant(string name,string text,params object[] changes)
@@ -57,7 +56,7 @@ public static partial class ClassCatalog
         Grant("Skilled","Choose three distinct new proficiencies. Their benefits grow with your level.");
         Grant("Speedy","Move 25% faster. After landing a melee hit, move another 50% faster for 3s. Recharges in 6s.","MoveSpeed",25);
         Grant("Tough","Gain damage resistance for each character level, including those already earned.");
-        Grant("War Caster","Roll twice on saves to maintain concentration and keep the higher result.");
+        Grant("War Caster","Roll twice to maintain concentration and keep the higher result. With this reaction enabled, a departing foe provokes an instant single-target cantrip instead of a melee attack. Enable autocasting on the cantrips you want to use. Melee is the fallback.");
         Grant("Magic Initiate","Choose a Cleric, Druid or Wizard list, two cantrips and a rank 1 spell. Choose INT, WIS or CHA. Cast the spell once for free every 24 hours or use slots. Repeat with a different list.");
         Grant("Musician","Play a refrain that strengthens nearby classed allies against mental breaks for 60 seconds. Recharges in six colony hours.","SocialImpact",20);
         Grant("Savage Attacker","Every 6 seconds, a melee hit deals an extra 25–75% damage.");
@@ -69,8 +68,8 @@ public static partial class ClassCatalog
         Grant("Crusher","A blunt melee hit can push an enemy back every 6 seconds.");
         Grant("Defensive Duelist","With a melee weapon in hand, use your reaction to deflect up to 20 damage from a melee hit of at least 10.");
         Grant("Dual Wielder","Chain follow-up attacks faster while wielding a melee weapon. A second weapon is unnecessary.","MeleeHitChance",10);
-        Grant("Elemental Adept","Your fire, cold, acid, thunder and lightning hits overcome resistance. Immunity still applies.");
-        Grant("Fey Touched","Step through the Feywild to an open cell in sight within 8 cells, once per colony day.");
+        Grant("Elemental Adept","Choose acid, cold, fire, lightning or thunder. Your hits ignore resistance to that element. Immunity still applies.");
+        Grant("Fey Touched","Learn Misty Step and one rank 1 Divination or Enchantment spell. Each is always prepared and can be cast once for free every 24 hours. Use the ability you increase for both spells.");
         Grant("Fighting Initiate","Choose one fighting style you do not already know.");
         Grant("Grappler","Unarmed hits stop a foe from moving for 3 seconds while you remain adjacent, conscious and empty-handed. Recharges in 6 seconds.");
         Grant("Heavily Armored","Reduce physical attack damage by 15% in heavy torso armor weighing at least 8 kg.");
@@ -81,26 +80,26 @@ public static partial class ClassCatalog
         Grant("Martial Weapon Training","Handle manufactured weapons with greater accuracy.","MeleeHitChance",25,"ShootingAccuracyPawn",25);
         Grant("Medium Armor Master","Dodge and move with ease in torso armor weighing 4 to less than 8 kg. Gain 30% melee dodge and 15% movement speed.");
         Grant("Moderately Armored","Reduce physical attack damage by 12% in torso armor weighing 4 to less than 8 kg.");
-        Grant("Mounted Combatant","Train mounts more easily. A nearby allied animal within 3 cells grants 25% extra weapon damage.","TrainAnimalChance",40,"TameAnimalChance",15);
+        Grant("Mounted Combatant","Train mounts more easily. While riding, deal 25% more weapon damage and reduce combat damage to your mount by 25%. Without riding support, an allied animal within 3 cells grants the weapon bonus.","TrainAnimalChance",40,"TameAnimalChance",15);
         Grant("Piercer","Every 6 seconds, a piercing hit bypasses armor and deals 25% more damage.");
         Grant("Poisoner","Every 6 seconds, a weapon hit inflicts 12% toxic buildup before resistance.","DrugSynthesisSpeed",40);
         Grant("Polearm Master","With a melee weapon, you can also make an opportunity attack when a foe enters your reach.");
-        Grant("Ritual Caster","Perform a brief rite to restore a spent first-rank slot once per colony day. Study ritual texts faster.","ReadingSpeed",35);
+        Grant("Ritual Caster","Learn rank 1 rituals equal to your proficiency bonus. Use the ability you increase. Rituals cost no slot. Once every 24 hours, cast one at normal speed for free.");
         Grant("Sentinel","Your opportunity attacks ignore Withdraw and Step of the Wind. A damaging hit stops movement for 2 seconds.");
-        Grant("Shadow Touched","In dim light, gain 35% melee dodge and 25% movement speed. Evade traps more easily.","PawnTrapSpringChance",-35);
+        Grant("Shadow Touched","Learn Invisibility and one rank 1 Illusion or Necromancy spell. Each is always prepared and can be cast once for free every 24 hours. Use the ability you increase for both spells.");
         Grant("Shield Master","With a usable physical shield in your off hand, halve direct explosive damage and stagger enemies on melee hits every 6 seconds.");
         Grant("Skill Expert","Learn one new proficiency and upgrade a trained proficiency to expertise.");
         Grant("Skulker","Move quietly through the wilds and evade traps.","HuntingStealth",60,"PawnTrapSpringChance",-65);
         Grant("Slasher","A slashing hit can halve movement for 4 seconds. Recharges in 6 seconds.");
-        Grant("Spell Sniper","Your direct spell damage bypasses armor and increases by 30%.","ShootingAccuracyPawn",15);
+        Grant("Spell Sniper","Your ranged single-target spell attacks reach 50% farther. Your direct spell damage bypasses armor and increases by 30%.");
         Grant("Telekinetic","Push a visible foe within 10 cells up to three cells away every 6 seconds.");
         Grant("Telepathic","Sense intentions and remain composed during negotiations.","NegotiationAbility",30,"TradePriceImprovement",15,"MentalBreakThreshold",-15);
         Grant("Weapon Master","Choose a Weapon Mastery effect in Martial with any weapon. Your weapon hits deal 20% more damage.");
         Grant("Boon of Dimensional Travel","Teleport to an open cell in sight up to 12 cells away every 6 seconds.");
-        Grant("Boon of Energy Resistance","Gain resistance to acid, cold, fire, lightning and thunder.");
+        Grant("Boon of Energy Resistance","Choose two elements from acid, cold, fire, lightning and thunder. Take half damage from both.");
         Grant("Boon of Irresistible Offense","Your weapon hits ignore armor and overcome physical resistance. Immunity still applies.");
         Grant("Boon of Skill","Gain the benefits of every proficiency, scaling with your character level.");
-        Grant("Boon of Spell Recall","Restore a spent spell slot of rank 1–4 every minute, highest rank first.","ResearchSpeed",25);
+        Grant("Boon of Spell Recall","Restore a spent shared spell slot of rank 1–4 every minute, highest rank first. Pact slots recharge separately.");
         Grant("Boon of Truesight","Every 6 seconds, reveal invisible pawns, transformed creatures and hidden metalhorrors within 16 visible cells.");
         Grant("Boon of Fortitude","Gain the damage resistance of five extra Barbarian ranks and endure greater pain.","PainShockThreshold",35);
         Grant("Boon of Speed","Move twice as fast.","MoveSpeed",100);

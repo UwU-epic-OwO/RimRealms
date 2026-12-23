@@ -60,7 +60,7 @@ public sealed partial class OriginComp
         if(stat=="MeleeCooldownFactor" && Build.HasFeat("Dual Wielder") && Caster.equipment?.Primary?.def.IsMeleeWeapon==true)return .75;
         if(stat is not ("MoveSpeed" or "MeleeDodgeChance"))return 1;
         bool moving=stat=="MoveSpeed";
-        double factor=Build.HasFeat("Shadow Touched") && DimCell?(moving?1.25:1.35):1;
+        double factor=1;
         if(moving && Build.HasFeat("Lightly Armored") && FeatArmorTier==1)factor*=1.2;
         if(Build.HasFeat("Medium Armor Master") && FeatArmorTier==2)factor*=moving?1.15:1.3;
         return factor;
@@ -91,9 +91,13 @@ public sealed partial class OriginComp
         reactionUntil=PowerTick+360;
         Cue(BattleCue.Block);
     }
+    D FeatElement(string key)=>Build.Grant(key) switch{
+        "Fire"=>D.Fire,"Acid"=>D.Acid,"Cold"=>D.Cold,"Thunder"=>D.Thunder,"Lightning"=>D.Lightning,
+        Progression.LegacyElements=>D.Fire|D.Acid|D.Cold|D.Thunder|D.Lightning,_=>D.Unknown
+    };
     void FeatTyped(ref DamageInfo hit,D type,ref float factor){
         if(!Active || LostTraining || factor<=0)return;
-        if((type&(D.Fire|D.Cold|D.Thunder|D.Lightning|D.Acid))!=0 && Build.HasFeat("Elemental Adept"))factor=1;
+        if(factor<1 && Build.HasFeat("Elemental Adept") && (type&FeatElement(Progression.AdeptKey))!=0)factor=1;
         if((type&D.Spell)!=0){
             int affinity=AffinityDamage(type);
             if(affinity>0)hit.SetAmount(hit.Amount+affinity);
@@ -107,7 +111,7 @@ public sealed partial class OriginComp
 
     static readonly string[] combatFeats={"Savage Attacker","Tavern Brawler","Charger","Crusher","Grappler","Mage Slayer",
         "Piercer","Poisoner","Polearm Master","Sentinel","Shield Master","Slasher","Boon of Combat Prowess",
-        "Boon of Fate","Defensive Duelist"};
+        "Boon of Fate","Defensive Duelist","War Caster"};
     void ExtraFeatHit(Pawn victim,ref DamageInfo hit,bool melee){
         bool weapon=hit.Weapon?.IsWeapon==true;
         var type=TypedResistance.Family(hit.Def);
@@ -119,9 +123,9 @@ public sealed partial class OriginComp
                 hit.SetAmount(hit.Amount*2);
                 Cue(BattleCue.Impact);
             }
-            if(Build.HasFeat("Mounted Combatant") && Caster.Faction!=null &&
-               Caster.Map.mapPawns.SpawnedPawnsInFaction(Caster.Faction).Any(p=>p!=Caster && p.RaceProps.Animal && !p.Downed &&
-                   p.Position.InHorDistOf(Caster.Position,3f)))hit.SetAmount(hit.Amount*1.25f);
+            if(Build.HasFeat("Mounted Combatant") && (DragonRiding.Available ? DragonRiding.Riding(Caster) :
+               Caster.Faction!=null && Caster.Map.mapPawns.SpawnedPawnsInFaction(Caster.Faction).Any(p=>p!=Caster && p.RaceProps.Animal && !p.Downed &&
+                   p.Position.InHorDistOf(Caster.Position,3f))))hit.SetAmount(hit.Amount*1.25f);
             if(!melee && Build.HasFeat("Crossbow Expert") && Caster.Position.InHorDistOf(victim.Position,5f))hit.SetAmount(hit.Amount*1.25f);
             if(victim.RaceProps.IsFlesh && CanTriggerFeat("Poisoner")){
                 float exposure=.12f*Math.Clamp(1-victim.GetStatValue(StatDefOf.ToxicResistance),0f,1f)*(enemy?.CloudkillFactor??1f);
@@ -156,17 +160,18 @@ public sealed partial class OriginComp
         if(push && enemy!=null)ApplyBlow(enemy,"Push");
     }
 
-    static readonly string[] commandFeats={"Fey Touched","Boon of Dimensional Travel","Telekinetic",
-        "Musician","Inspiring Leader","Ritual Caster","Boon of Spell Recall","Boon of Truesight"};
-    int RecallRank(string name){
+    static readonly string[] commandFeats={"Boon of Dimensional Travel","Telekinetic",
+        "Musician","Inspiring Leader","Boon of Spell Recall","Boon of Truesight"};
+    int RecallRank(){
         if(spells!=null)
-            for(int i=name=="Ritual Caster"?1:4;i>=1;i--)if(spells.Used(i)>0)return i;
+            for(int i=4;i>=1;i--)if(spells.Used(i)>0)return i;
         return 0;
     }
     string FeatUnavailable(string name){
         if(!PathReady || !Build.HasFeat(name))return "Unavailable";
         if(FeatDue(name)>PowerTick)return "Ready in "+Remaining(FeatDue(name));
-        if(name is "Ritual Caster" or "Boon of Spell Recall" && RecallRank(name)==0)return "No eligible spent slot";
+        if(name=="Boon of Spell Recall" && !Build.HasSharedSlots)return "Retrain this boon to replace it. You have no shared spell slots.";
+        if(name=="Boon of Spell Recall" && RecallRank()==0)return "No eligible spent slot";
         if(name is "Musician" or "Inspiring Leader" && Silenced)return "Silenced";
         if(name=="Telekinetic" && Caster.WorkTagIsDisabled(WorkTags.Violent))return "Incapable of violence";
         return null;
@@ -174,8 +179,8 @@ public sealed partial class OriginComp
     IEnumerable<CombatAction> ExtraFeatCommands(){
         foreach(string name in combatFeats){
             if(!Build.HasFeat(name))continue;
-            bool reaction=name is "Boon of Fate" or "Defensive Duelist" or "Polearm Master" or "Sentinel";
-            int due=name is "Defensive Duelist" or "Polearm Master" or "Sentinel"?reactionUntil:FeatDue(name);
+            bool reaction=name is "Boon of Fate" or "War Caster" or "Defensive Duelist" or "Polearm Master" or "Sentinel";
+            int due=name is "War Caster" or "Defensive Duelist" or "Polearm Master" or "Sentinel"?reactionUntil:FeatDue(name);
             yield return new CombatAction{
                 Id="trigger"+name.Replace(" ",""),Name=name,Description=ClassCatalog.Choice(name).Description,
                 Kind=reaction?TrayKind.Reactions:TrayKind.Martial,Icon=FeatureArt.FeatIcon(name),
@@ -203,14 +208,14 @@ public sealed partial class OriginComp
     void UseFeat(string name){
         if(FeatUnavailable(name)!=null)return;
         switch(name){
-            case "Fey Touched":case "Boon of Dimensional Travel":{
-                int range=name=="Fey Touched"?8:12;
+            case "Boon of Dimensional Travel":{
+                const int range=12;
                 bool Open(IntVec3 c)=>Caster.Spawned && Caster.Position.InHorDistOf(c,range) && GroundTarget("misty",c);
                 Find.Targeter.BeginTargeting(new TargetingParameters{
                     canTargetLocations=true,canTargetPawns=false,canTargetBuildings=false,validator=t=>Open(t.Cell)
                 },t=>{
                     if(FeatUnavailable(name)!=null || !Open(t.Cell))return;
-                    StartFeat(name,name=="Fey Touched"?SlotDay:360);
+                    StartFeat(name,360);
                     Transport(Caster,t.Cell);
                 },t=>{if(Caster.Spawned)GenDraw.DrawRadiusRing(Caster.Position,range);});
                 break;
@@ -243,11 +248,11 @@ public sealed partial class OriginComp
                     }
                 if(affected)StartFeat(name,SlotDay/4);
                 break;
-            case "Ritual Caster":case "Boon of Spell Recall":{
-                int rank=RecallRank(name);
+            case "Boon of Spell Recall":{
+                int rank=RecallRank();
                 var timers=spells.returns[rank];
                 timers.RemoveAt(timers.Count-1);
-                StartFeat(name,name=="Ritual Caster"?SlotDay:3600);
+                StartFeat(name,3600);
                 MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get($"+1 rank {rank} slot"));
                 Cue(BattleCue.Grace);
                 break;

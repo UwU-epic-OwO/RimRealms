@@ -72,9 +72,15 @@ internal sealed partial class CharacterSheet
         FeatureArt.Draw(FeatureArt.Level,crest,19,70);
         Label(new(crest,35,70,39),level.ToString(),Paper,true,Mid);
         var plan=new Rect(crest+76,20,209,39);
+        if(comp.ClassSuspended){
+            Label(plan,"Progression paused",Gold,false,Mid);
+            Label(new(plan.x,61,plan.width,24),"Check mod versions",Style.Muted,false,Mid);
+            TooltipHandler.TipRegion(new Rect(crest,16,291,76),DisplayText.Get("This version cannot read a saved choice. The original class record is preserved. Restore the missing mod or matching version, then reload."));
+        }else{
         if(Tab(plan,comp.Earned?"Level up   ›":"Class planner   ›",false,true))comp.OpenPlanner();
         Label(new(plan.x,61,plan.width,24),comp.Capped?"Maximum level":$"{b.XP:N0} / {b.Cost:N0} XP",Style.Muted,false,Mid);
         TooltipHandler.TipRegion(new Rect(crest,16,291,76),DisplayText.Get(comp.XpSummary));
+        }
         comp.ThemeButton(new Rect(w-178,20,142,32));
         if(Tab(new(w-178,54,142,32),"Origins",page==SheetPage.Origins))page=SheetPage.Origins;
         OverviewRule(32,93,w-64);

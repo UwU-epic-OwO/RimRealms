@@ -9,11 +9,12 @@ This source review covers prophecy, scouting and communication. See [Divinations
 | Guidance | Adapted | Adds 25% global work speed for one hour. Most useful for long jobs. |
 | True Strike | Adapted | Adds radiant damage to the next weapon hit. It can guide another pawn. |
 | Comprehend Languages | Adapted | Doubles reading speed and boosts research. A workable translation for a game with little language simulation. |
-| Detect Evil and Good | Deferred | Identifies summoned and undead creatures. Species tags will allow detection of other supernatural creatures regardless of faction. |
+| Detect Evil and Good | Adapted | Identifies summoned creatures, Aberrations, Celestials, Elementals, Fey, Fiends and Undead of any faction through shared creature tags. |
 | Detect Magic | Adapted | Marks transformed, concentrating and enchanted pawns. Expand to magical objects, structures and traps. |
 | Detect Poison and Disease | Adapted | Finds toxic buildup, food poisoning and immunizable conditions on nearby pawns. Review modded pathogen tags. |
 | Identify | Adapted | Read object condition, value, provenance, bonds, persona traits, charges, fuel and food contamination where applicable. |
 | Speak with Animals | Adapted | Improves taming and training. Ask a nearby animal about visible threats or food. |
+| Beast Sense | Adapted | A concentration link lets a tame Beast report the closest visible enemy every six seconds. A tray command takes the camera to the scout. |
 | Augury | Adapted | A one-day omen weighs scheduled dangers and trade. Retains the local trap, fire and enemy reading. Empty queues yield uncertainty. |
 | Detect Thoughts | Complete | Read mood and a painful memory, uncover metalhorror infection and question prisoners for personal facts and possible site leads. |
 | Find Traps | Complete | Marks actual traps near the target without giving away their positions while aiming. |

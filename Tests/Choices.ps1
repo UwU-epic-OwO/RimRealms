@@ -27,9 +27,9 @@ foreach($feat in $all){
     for($n=1;$n -le $rank;$n++){
         $training=if($n -eq 1){'Athletics'}else{''}
         $style=if($n -eq 1){'Archery'}else{''}
-        $sub=if($n -eq 3){'Champion'}else{''}
+        $sub=if($n -eq 3){if($feat -eq 'Boon of Spell Recall'){'Eldritch Knight'}else{'Champion'}}else{''}
         $chosen=if($n -eq $rank){$feat}else{''}
-        $pick=if($n -eq 7){'Dueling'}else{''}
+        $pick=if($n -eq 7 -and $feat -ne 'Boon of Spell Recall'){'Dueling'}else{''}
         Assert-Choice ($s.Take('Fighter',$training,$style,$sub,$pick,$chosen)) "Fail $feat at $n"
         if($n -eq 1){
             $origin=if($feat -eq 'Healer'){'Skilled'}else{'Healer'}

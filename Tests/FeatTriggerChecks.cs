@@ -62,7 +62,10 @@ public sealed partial class OriginComp
             ExtraFeatHit(Caster,ref shot,false);
             check(!shot.IgnoreArmor && shot.Amount==20,"Piercer and Combat Prowess respect cooldowns");
             Train("Elemental Adept","Boon of Fate");
+            check(build.SetGrant(Progression.AdeptKey,"Fire"),"Choose one penetrated element");
             float factor=.5f;
+            FeatTyped(ref shot,DamageFamily.Cold,ref factor);
+            check(factor==.5f,"Elemental Adept leaves other resistance intact");
             FeatTyped(ref shot,DamageFamily.Fire,ref factor);
             check(factor==1,"Elemental Adept overcomes resistance");
             factor=0;
@@ -81,8 +84,7 @@ public sealed partial class OriginComp
             spells.Spend(5,PowerTick+SlotDay);
             UseFeat("Boon of Spell Recall");
             check(spells.Used(4)==0 && spells.Used(5)==1 && spells.Used(1)==1,"Spell Recall respects its rank cap");
-            UseFeat("Ritual Caster");
-            check(spells.Used(1)==0 && FeatDue("Ritual Caster")==PowerTick+SlotDay,"Ritual Caster has its own daily cooldown");
+            check(!ExtraFeatCommands().Any(a=>a.Name=="Ritual Caster"),"Ritual Caster now uses the spell tray");
             Train("Skulker","Boon of Truesight");
             var watch=ExtraFeatCommands().Single(a=>a.Id=="truesightWatch");
             watch.Use();

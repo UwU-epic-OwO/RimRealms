@@ -2,7 +2,7 @@
 
 See the [spell audit](SpellAudit.md) for individual design assessments and outstanding decisions.
 
-RimRealms has **362 spellbook entries** across eight schools. The [2024 API index](https://www.dnd5eapi.co/api/2024/spells) used for this review listed 339 names. 337 have a page in the book. Two are class actions.
+RimRealms has **364 spellbook entries** across eight schools. The [2024 API index](https://www.dnd5eapi.co/api/2024/spells) used for this review listed 339 names. 337 have a page in the book. Two are class actions.
 
 | Reference name | Where to find it |
 | --- | --- |
@@ -11,7 +11,7 @@ RimRealms has **362 spellbook entries** across eight schools. The [2024 API inde
 | Acid Arrow | Melf’s Acid Arrow |
 | Hideous Laughter | Tasha’s Hideous Laughter |
 
-The index is a named baseline for coverage. It excludes some published spells. The book also contains 25 entries outside that list, including Cloud of Daggers, Arcane Gate and several summon spells. Each entry below names a RimWorld implementation. Range, duration, components, class access and effects can differ from tabletop rules.
+The index is a named baseline for coverage. It excludes some published spells. The book also contains 27 entries outside that list, including Cloud of Daggers, Arcane Gate and several summon spells. Each entry below names a RimWorld implementation. Range, duration, components, class access and effects can differ from tabletop rules.
 
 ## Using a large book
 
@@ -21,8 +21,8 @@ Choose a school, rank, class or action in the spellbook. Combine filters to narr
 
 * **Planar travel** stays on the current map until dimensions exist. Gate recalls one drafted or downed ally. Plane Shift takes a nearby party to clear ground. Demiplane shelters the group in place for twelve seconds while wounds keep bleeding. Astral Projection watches a distant area and reveals hidden threats. Use Teleport or Teleportation Circle for world travel.
 * **Wish** offers colony healing, temporary HP, recovery of shared slots below ninth rank, goods, a legendary weapon with its hostile owner, age reversal or completion of current eligible research. **Time Stop** freezes other spawned things for twelve seconds. The caster can attack freely. Map services, absolute deadlines and world time continue.
-* **Magic Jar** leaves the caster helpless while they direct the host’s movement, equipment and attacks. The host can save again. Faction membership stays intact. **Clone** spends a single binding on the next death and restores the original pawn near the casting anchor. It requires fresh viable remains on the same map, preserves implants and restores missing natural parts. **Reincarnate** preserves species and genes.
-* **Simulacrum** copies skills into a temporary worker with a psychic attack. Draft the copy to spend up to six points on prepared single-target attacks through rank 3. Cantrips are free. Equipment stays with the maker. **Find Steed** and **Phantom Steed** give the colony a hauler and combat animal. Riding integration remains on the compatibility backlog.
+* **Magic Jar** leaves the caster helpless while they direct the host’s movement, equipment and attacks. The host can save again. Faction membership stays intact. **Clone** spends a single binding on the next death and restores the original pawn near the casting anchor. It requires fresh viable remains on the same map, preserves implants and restores missing natural parts. **Reincarnate** preserves existing genes by default. With Biotech and Ancestries, eligible baseliners and native lineages can choose a different native ancestry.
+* **Simulacrum** copies skills into a temporary worker with a psychic attack. Draft the copy to spend up to six points on prepared single-target attacks through rank 3. Cantrips are free. Equipment stays with the maker. **Find Steed** and **Phantom Steed** give the colony a hauler and combat animal. Both support caravan riding and Giddy-Up on local maps.
 * **Modify Memory** can erase one painful temporary mood memory or influence the treatment of a prisoner or slave. Breaking unwavering loyalty, reducing resistance and recruitment are separate choices. Will and suppression require Ideology.
 * **Awaken** gives a tame animal a voice and temperament. Select it to ask about its surroundings or toggle voluntary work.
 * **Water Breathing** removes movement penalties on passable shallow water and snow. Deep water stays impassable. **Mending** repairs items and player structures with durability.
@@ -60,13 +60,13 @@ Choose a school, rank, class or action in the spellbook. Combine filters to narr
 | 8 | Demiplane, Incendiary Cloud, Maze, Tsunami |
 | 9 | Gate, Storm of Vengeance, Wish |
 
-### Divination (30)
+### Divination (31)
 
 | Rank | Spells |
 | --- | --- |
 | Cantrip | Guidance, True Strike |
 | 1 | Comprehend Languages, Detect Evil and Good, Detect Magic, Detect Poison and Disease, Identify, Speak with Animals |
-| 2 | Augury, Detect Thoughts, Find Traps, Locate Animals or Plants, Locate Object, Mind Spike, See Invisibility |
+| 2 | Augury, Beast Sense, Detect Thoughts, Find Traps, Locate Animals or Plants, Locate Object, Mind Spike, See Invisibility |
 | 3 | Clairvoyance, Sending, Tongues |
 | 4 | Arcane Eye, Divination, Locate Creature |
 | 5 | Commune, Commune with Nature, Contact Other Plane, Legend Lore, Scrying, Telepathic Bond |
@@ -115,14 +115,14 @@ Choose a school, rank, class or action in the spellbook. Combine filters to narr
 | 7 | Mirage Arcane, Project Image, Simulacrum |
 | 9 | Weird |
 
-### Necromancy (29)
+### Necromancy (30)
 
 | Rank | Spells |
 | --- | --- |
 | Cantrip | Chill Touch, Poison Spray, Spare the Dying, Toll the Dead |
 | 1 | False Life, Inflict Wounds, Ray of Sickness |
 | 2 | Gentle Repose, Ray of Enfeeblement |
-| 3 | Animate Dead, Bestow Curse, Revivify, Speak with Dead, Vampiric Touch |
+| 3 | Animate Dead, Bestow Curse, Feign Death, Revivify, Speak with Dead, Vampiric Touch |
 | 4 | Blight |
 | 5 | Contagion, Negative Energy Flood, Raise Dead, Reincarnate |
 | 6 | Circle of Death, Create Undead, Eyebite, Harm, Magic Jar |

@@ -145,11 +145,15 @@ public sealed partial class OriginComp
         // Locked spellbook entries preview the modifier of a future eligible source.
         bool innate=LineageSpell(id);
         int initiated=build?.InitiateIndex(id)??-1;
-        if(initiated<0 && !innate && mask==0 && i>=0 && build!=null)
+        string touched=build?.TouchSource(id);
+        bool ritual=RitualFeat(id);
+        if(initiated<0 && touched==null && !ritual && !innate && mask==0 && i>=0 && build!=null)
             foreach(var c in build.Classes)
                 if(SpellLists.Required(c,build.Subclass(c),i)>0)mask|=1<<(int)c;
-        if(mask==0 && !innate && initiated<0)return 0;
+        if(mask==0 && !innate && initiated<0 && touched==null && !ritual)return 0;
         int best=innate?HeritageCastingMod:int.MinValue;
+        if(touched!=null)best=Math.Max(best,SaveMod(build.FeatAbility(touched)));
+        if(ritual)best=Math.Max(best,SaveMod(build.FeatAbility("Ritual Caster")));
         for(int n=initiated;n>=0;n=build.InitiateIndex(id,n+1))best=Math.Max(best,SaveMod(build.InitiateStat(n)));
         for(int bit=0;mask!=0;bit++,mask>>=1)
             if((mask&1)!=0)best=Math.Max(best,SaveMod(SpellLists.Stat((C)bit)));
@@ -157,7 +161,11 @@ public sealed partial class OriginComp
     }
 
     internal IEnumerable<string> SpellClasses(int i,bool requirements=false){
-        if(Initiated(Pages[i].id))yield return "Magic Initiate";
+        if(Initiated(Pages[i].id)){
+            if(build.InitiateIndex(Pages[i].id)>=0)yield return "Magic Initiate";
+            if(build.TouchSource(Pages[i].id) is string feat)yield return feat;
+            if(RitualFeat(Pages[i].id))yield return "Ritual Caster";
+        }
         if(LineageSource(Pages[i].id,out int level) is string source)
             yield return source+(requirements?" ancestry · character level "+level:"");
         foreach(var c in Build.Classes){

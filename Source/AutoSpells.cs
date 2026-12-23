@@ -36,12 +36,13 @@ public sealed partial class OriginComp
     }
     static bool AutoOffense(string id)=>Array.IndexOf(OffensiveOrder,id)>=0;
     bool FocusFree=>!ZoneFocused && !StrikeFocused && !BoonFocused && !ControlFocused && formFocus==null && held==null && focusField==null && !Hasted && !MarkActive;
-    static string OffensePolicy(string id)
+    string OffensePolicy(string id)
     {
         if(id=="sacred")return SpellPolicy;
         string range=ManualRange(id) switch {
             1.5f=>"Adjacent hostile only.",
             18f=>"Hostile within 8 / 16 / 18 cells.",
+            36f=>"Hostile within 8 / 16 / 36 cells.",
             _=>"Hostile within 8 / 16 / 24 cells."
         };
         return range+" "+(id switch {
@@ -59,7 +60,7 @@ public sealed partial class OriginComp
     bool AutoOffenseCandidate(string id,Pawn p)
     {
         if(!OffensiveCandidate(p) || Mode(id)==AutoMode.Off ||
-            !p.Position.InHorDistOf(Caster.Position,8*(int)Mode(id)))return false;
+            !p.Position.InHorDistOf(Caster.Position,AutoReach(id)))return false;
         if(StrikeSpell(id))return StrikeSingle(id) && StrikeTarget(id,p) && InCastPosition(id,p);
         if(id=="sacred")return true;
         if(!p.HostileTo(Caster) || !InCastPosition(id,p) ||

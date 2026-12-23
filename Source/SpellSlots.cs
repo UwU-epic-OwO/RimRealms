@@ -64,6 +64,12 @@ public sealed class SpellState : IExposable
         Scribe_Values.Look(ref cast,"cast");
         Scribe_Values.Look(ref chosenForm,"rrChosenForm");
         Scribe_Values.Look(ref rank,"rank");
+        // Before companions gained a fast cast their pending rank-1 cast was always free.
+        if(cast is "unseen" or "familiar" && rank==1){
+            bool fast=Scribe.mode==LoadSaveMode.Saving;
+            Scribe_Values.Look(ref fast,"rrFastCompanion");
+            if(Scribe.mode==LoadSaveMode.LoadingVars && !fast)rank=0;
+        }
         Scribe_Values.Look(ref release,"release");
         Scribe_Values.Look(ref origin,"origin");
         Scribe_Values.Look(ref worldTile,"rrWorldTile",RimWorld.Planet.PlanetTile.Invalid);

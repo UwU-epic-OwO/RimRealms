@@ -27,7 +27,7 @@ Healing values precede casting modifiers and Life bonuses. See [DivineHealing](.
 | Warding Bond | Complete | A second pawn within twelve cells shares hostile damage with the caster. Protection depends on proximity. |
 | Aura of Vitality | Complete | Every three seconds the bearer automatically heals the worst wounded visible ally in five cells for up to six. |
 | Beacon of Hope | Complete | Nearby recipients gain 50% stronger wound healing and double natural injury recovery. |
-| Counterspell | Adapted | Manual interruption or automatic selection by threat. Cautious guards allies and areas against rank 3+ magic. Balanced includes lower-rank threats and high-rank enemy spells. Eager attempts any opposing cast. The highest eligible rank wins. |
+| Counterspell | Adapted | Manual interruption or automatic selection by threat. Shares a six-second reaction cooldown with Shield and Hellish Rebuke. Cautious guards allies and areas against rank 3+ magic. Balanced includes lower-rank threats and high-rank enemy spells. Eager attempts any opposing cast. The highest eligible rank wins. |
 | Dispel Magic | Adapted | Ends concentration, curses and ongoing hostile control on the target. Independent wards and magical buildings survive. |
 | Glyph of Warding | Adapted | Choose the first foe, a group, or an actively casting foe. Store radiance, Magic Missile or Thunderwave. The latter two require preparation and an extra rank 1 slot. The paid rune acts independently of its author for a day. |
 | Magic Circle | Adapted | Nearby recipients resist summoned and undead attackers and ignore fear and charm. They can leave the circle. |

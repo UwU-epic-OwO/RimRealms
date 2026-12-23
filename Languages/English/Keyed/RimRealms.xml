@@ -1963,7 +1963,7 @@
   <RRText_Interpose_c0894e411>Interpose</RRText_Interpose_c0894e411>
   <RRText_Interpose_for_adjacent_allies_a327c0c10>Interpose for adjacent allies</RRText_Interpose_for_adjacent_allies_a327c0c10>
   <RRText_Interpose_requires_a_ward_a398b4fa9>Interpose requires a ward crystal and one arm. Hauling requires both arms.</RRText_Interpose_requires_a_ward_a398b4fa9>
-  <RRText_Interrupt_a_foe_casting_dbc8ac860>Interrupt a foe casting a spell. A successful Constitution save lets the foe continue. An interrupted spell keeps its slot.</RRText_Interrupt_a_foe_casting_dbc8ac860>
+  <RRText_Interrupt_a_foe_casting_dbc8ac860>Spend your reaction to interrupt a visible foe casting a spell. A successful Constitution save lets the foe continue. An interrupted spell keeps its slot.</RRText_Interrupt_a_foe_casting_dbc8ac860>
   <RRText_Interrupt_foes_aiming_at_4fa58d4fb>Interrupt foes aiming at you. For 6 seconds, gain 60% hunting stealth and reduce direct ranged damage from foes by 75%. Wisdom modifier uses per day, minimum one.</RRText_Interrupt_foes_aiming_at_4fa58d4fb>
   <RRText_Interrupt_foes_aiming_at_078fe072f>Interrupt foes aiming at you. For 6s gain 60% hunting stealth and take 75% less direct ranged damage from foes. Uses equal Wisdom modifier, minimum one.</RRText_Interrupt_foes_aiming_at_078fe072f>
   <RRText_Intimidating_Presence_5a380fd63>Intimidating Presence</RRText_Intimidating_Presence_5a380fd63>
@@ -2541,7 +2541,7 @@
   <RRText_Parried_0_5f288b7ec>Parried {0}</RRText_Parried_0_5f288b7ec>
   <RRText_Parry_96a04bd81>Parry</RRText_Parry_96a04bd81>
   <RRText_Parry_0_1_left_1288b64ca>Parry −{0} · {1} left</RRText_Parry_0_1_left_1288b64ca>
-  <RRText_Pass_unseen_across_ordinary_5823cac2b>Pass unseen across ordinary terrain at twice the usual speed, avoiding traps. You cannot deal or receive combat damage. Attacking or casting ends the effect.</RRText_Pass_unseen_across_ordinary_5823cac2b>
+  <RRText_Pass_unseen_across_ordinary_5823cac2b>Move unseen at twice your speed and avoid traps. Use Ethereal Step to pass through walls. You cannot deal or receive combat damage. Attacking or casting ends the effect.</RRText_Pass_unseen_across_ordinary_5823cac2b>
   <RRText_Pass_without_Trace_a847ebcc7>Pass without Trace</RRText_Pass_without_Trace_a847ebcc7>
   <RRText_Passage_9e4ccf3ab>Passage</RRText_Passage_9e4ccf3ab>
   <RRText_Passed_271d60f48>Passed</RRText_Passed_271d60f48>
@@ -2974,7 +2974,7 @@
   <RRText_Retry_a_save_missed_4231132a2>Retry a save missed by up to 3 / 6 / any number of points.</RRText_Retry_a_save_missed_4231132a2>
   <RRText_Retry_interval_0_s_bc02a28c0>Retry interval   {0} s</RRText_Retry_interval_0_s_bc02a28c0>
   <RRText_Return_all_freely_allocated_326265b01>Return all freely allocated points to the attribute sheet after confirming.</RRText_Return_all_freely_allocated_326265b01>
-  <RRText_Return_an_ally_who_ee9b72bcc>Return an ally who died within ten colony days to life. Rebuild missing natural parts around existing implants. A new body retains the pawn’s species, genes, memories and relationships.</RRText_Return_an_ally_who_ee9b72bcc>
+  <RRText_Return_an_ally_who_ee9b72bcc>Return an ally who died within ten colony days to life. Rebuild missing natural parts around existing implants. Memories and relationships remain. With Ancestries, an unmodified Baseliner or native lineage may take a random new ancestry. Other bodies retain their genes.</RRText_Return_an_ally_who_ee9b72bcc>
   <RRText_Return_fire_after_20_0b232432a>Return fire after 20 / 10 / any damage.</RRText_Return_fire_after_20_0b232432a>
   <RRText_Return_to_the_same_23d26de3b>Return to the same map first</RRText_Return_to_the_same_23d26de3b>
   <RRText_Return_to_your_own_d3a896432>Return to your own body. Spent resources are not restored.</RRText_Return_to_your_own_d3a896432>
@@ -3027,7 +3027,7 @@
   <RRText_Roll_deviations_around_the_61e1b8d55>Roll deviations around the species template. Average rolls use 10 as the midpoint and 4d6 uses 12.</RRText_Roll_deviations_around_the_61e1b8d55>
   <RRText_Roll_four_six_sided_778c32756>Roll four six-sided dice for each ability and drop the lowest. Scores range from 3 to 18.</RRText_Roll_four_six_sided_778c32756>
   <RRText_Roll_new_scores_c77102945>Roll new scores</RRText_Roll_new_scores_c77102945>
-  <RRText_Roll_twice_on_saves_956696ff6>Roll twice on saves to maintain concentration and keep the higher result.</RRText_Roll_twice_on_saves_956696ff6>
+  <RRText_Roll_twice_on_saves_956696ff6>Roll twice to maintain concentration and keep the higher result. With this reaction enabled, a departing foe provokes an instant single-target cantrip instead of a melee attack. Enable autocasting on the cantrips you want to use. Melee is the fallback.</RRText_Roll_twice_on_saves_956696ff6>
   <RRText_Roll_rearrange_or_buy_239f68393>Roll, rearrange or buy the selected pawn’s ability scores.</RRText_Roll_rearrange_or_buy_239f68393>
   <RRText_Rolled_scores_d95196ad6>Rolled scores</RRText_Rolled_scores_d95196ad6>
   <RRText_Rope_Trick_404d1747a>Rope Trick</RRText_Rope_Trick_404d1747a>
@@ -3588,7 +3588,7 @@
   <RRText_Trade_caravan_a9b1fc0a1>Trade caravan</RRText_Trade_caravan_a9b1fc0a1>
   <RRText_Trade_places_with_your_45da3ffa3>Trade places with your illusory double.</RRText_Trade_places_with_your_45da3ffa3>
   <RRText_Train_3b278ea9e>Train</RRText_Train_3b278ea9e>
-  <RRText_Train_mounts_more_easily_496e84f77>Train mounts more easily. A nearby allied animal within 3 cells grants 25% extra weapon damage.</RRText_Train_mounts_more_easily_496e84f77>
+  <RRText_Train_mounts_more_easily_496e84f77>Train mounts more easily. While riding, deal 25% more weapon damage and reduce combat damage to your mount by 25%. Without riding support, an allied animal within 3 cells grants the weapon bonus.</RRText_Train_mounts_more_easily_496e84f77>
   <RRText_Training_b6fe7f5e7>Training</RRText_Training_b6fe7f5e7>
   <RRText_Training_complete_293f49d45>Training complete</RRText_Training_complete_293f49d45>
   <RRText_Trample_665c6db82>Trample</RRText_Trample_665c6db82>
@@ -4062,7 +4062,7 @@
   <RRText_Your_companion_recovers_from_3c9b84c7b>Your companion recovers from melee attacks in half the usual time.</RRText_Your_companion_recovers_from_3c9b84c7b>
   <RRText_Your_critical_hit_chance_3c0d8b893>Your critical hit chance increases to 15%.</RRText_Your_critical_hit_chance_3c0d8b893>
   <RRText_Your_damage_increases_at_e8f2baf64>Your damage increases at character levels 5, 11 and 17.</RRText_Your_damage_increases_at_e8f2baf64>
-  <RRText_Your_direct_spell_damage_ea8d89495>Your direct spell damage bypasses armor and increases by 30%.</RRText_Your_direct_spell_damage_ea8d89495>
+  <RRText_Your_direct_spell_damage_ea8d89495>Your ranged single-target spell attacks reach 50% farther. Your direct spell damage bypasses armor and increases by 30%.</RRText_Your_direct_spell_damage_ea8d89495>
   <RRText_Your_double_deals_twice_6e57337d5>Your double deals twice as much damage and grants 40% accuracy.</RRText_Your_double_deals_twice_6e57337d5>
   <RRText_Your_fire_cold_acid_e218444a5>Your fire, cold, acid, thunder and lightning hits overcome resistance. Immunity still applies.</RRText_Your_fire_cold_acid_e218444a5>
   <RRText_Your_first_physical_hit_8a96ca1a3>Your first physical hit on a hostile pawn deals 40% more damage. Rearms after 15 seconds without landing another hostile physical hit.</RRText_Your_first_physical_hit_8a96ca1a3>
@@ -4699,4 +4699,15 @@
   <RRText_Hazard_17>Strength negates.</RRText_Hazard_17>
   <RRText_Relentless_Avenger_Pursuit>After a weapon hit on your vowed foe, move 30% faster for 4 seconds while the same vow holds.</RRText_Relentless_Avenger_Pursuit>
   <RRText_Soul_of_Vengeance_Counter>While drafted and ready, use a reaction to make a melee attack when your vowed foe attacks within reach. Shares the 6-second reaction cooldown.</RRText_Soul_of_Vengeance_Counter>
+  <RRText_Aim_Sniper_Range>Aim within 36 cells. Allies and terrain can burn.</RRText_Aim_Sniper_Range>
+  <RRText_Ordered_Wildlife_Sniper>Hostile or ordered wildlife within 8 / 16 / 36 cells. Stand still.</RRText_Ordered_Wildlife_Sniper>
+  <RRText_Hostile_Sniper>Hostile within 8 / 16 / 36 cells.</RRText_Hostile_Sniper>
+  <RRText_PhaseOne_KeepAncestry>Keep current ancestry</RRText_PhaseOne_KeepAncestry>
+  <RRText_PhaseOne_NewAncestry>Random new ancestry (permanent)</RRText_PhaseOne_NewAncestry>
+  <RRText_PhaseOne_EtherealStep>Ethereal Step</RRText_PhaseOne_EtherealStep>
+  <RRText_PhaseOne_EtherealStepHelp>Pass through walls to a clear, explored cell within 8 cells. Dismount and put down carried cargo first.</RRText_PhaseOne_EtherealStepHelp>
+  <RRText_PhaseOne_Saved>Class data preserved</RRText_PhaseOne_Saved>
+  <RRText_PhaseOne_Paused>Progression paused</RRText_PhaseOne_Paused>
+  <RRText_PhaseOne_Version>Check mod versions</RRText_PhaseOne_Version>
+  <RRText_PhaseOne_Restore>This version cannot read a saved choice. The original class record is preserved. Restore the missing mod or matching version, then reload.</RRText_PhaseOne_Restore>
 </LanguageData>

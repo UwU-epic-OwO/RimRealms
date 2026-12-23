@@ -9,16 +9,34 @@ namespace RimDND;
 public sealed partial class OriginComp
 {
     Progression build;
+    // An unreadable record must survive another save. Never treat it as a free level-one pick.
+    string suspendedClass;
+    internal bool ClassSuspended=>suspendedClass!=null;
+    internal string ClassRecord => suspendedClass ?? (build?.Level>0 ? build.Pack() : null);
+    internal void RestoreClassRecord(string saved){
+        suspendedClass=null;
+        build=null;
+        if(string.IsNullOrEmpty(saved))return;
+        try{
+            var restored=Progression.Unpack(saved);
+            if(restored.Level>0){build=restored;return;}
+        }catch(Exception e) when(e is ArgumentException or InvalidOperationException or IndexOutOfRangeException or OverflowException){
+            // A missing definition may also make an older decision table incomplete.
+        }
+        suspendedClass=saved;
+        Log.WarningOnce("[RimRealms] Unrecognized class choices for "+parent.ThingID+
+            ". Class progression is suspended. The record will be saved unchanged. Check mod versions and restore missing content.",parent.thingIDNumber ^ 0x518A21);
+    }
     public Progression Build => build ??= new Progression();
     public int Fighter => build?.Fighter ?? 0;
     public int Wizard => build?.Wizard ?? 0;
     internal bool HasClassLevels => build?.Level > 0;
     public bool Active => HasClassLevels && RimDndMod.Included(Caster);
-    public bool CanAdvance => Caster.Spawned && Caster.IsFreeNonSlaveColonist &&
+    public bool CanAdvance => suspendedClass==null && Caster.Spawned && Caster.IsFreeNonSlaveColonist &&
         Caster.RaceProps.Humanlike && !Caster.Dead && RimDndMod.Included(Caster);
     internal bool Capped => build?.Level>=20;
     internal bool Earned => !Capped && Build.XP>=Build.Cost;
-    internal string ClassLabel => !Active?"Unclassed":string.Join(" / ",Build.Classes.Select(c=>$"{c} {Build.Rank(c)}"));
+    internal string ClassLabel => ClassSuspended?"Class data preserved":!Active?"Unclassed":string.Join(" / ",Build.Classes.Select(c=>$"{c} {Build.Rank(c)}"));
     internal void OpenOverview()=>CharacterSheet.Open(Caster,SheetPage.Features);
     internal bool TrySpend(int[] increments)
     {
@@ -69,15 +87,15 @@ public sealed partial class OriginComp
         ExposeEarth();
         if(Scribe.mode!=LoadSaveMode.Saving || spiritsBound?.Count>0)
             Scribe_Collections.Look(ref spiritsBound,"rrSpirits",LookMode.Reference);
-        string saved = Scribe.mode==LoadSaveMode.Saving && build?.Level>0 ? build.Pack() : null;
+        string saved = Scribe.mode==LoadSaveMode.Saving ? ClassRecord : null;
         Scribe_Values.Look(ref saved,"rimDndClass");
-        if(Scribe.mode==LoadSaveMode.LoadingVars) build=saved==null ? null : Progression.Unpack(saved);
-        if(build?.Level>0)
+        if(Scribe.mode==LoadSaveMode.LoadingVars) RestoreClassRecord(saved);
+        if(build?.Level>0 || suspendedClass!=null)
         {
             Scribe_Values.Look(ref xpDay,"rimDndDay",-1);
             Scribe_Values.Look(ref xpToday,"rimDndToday");
             Scribe_Values.Look(ref combatToday,"rimDndCombatToday");
-            if(Scribe.mode==LoadSaveMode.LoadingVars && saved!=null && (saved.StartsWith("1|") || saved.StartsWith("2|")))xpToday=Math.Min(Experience.WorkCap,xpToday*10);
+            if(Scribe.mode==LoadSaveMode.LoadingVars && suspendedClass==null && saved!=null && (saved.StartsWith("1|") || saved.StartsWith("2|")))xpToday=Math.Min(Experience.WorkCap,xpToday*10);
             Scribe_Values.Look(ref recentCombat,"rimDndCombat",-1000);
             Scribe_Values.Look(ref creditTick,"rrCreditTick",-1000);
             ExposeBook();
@@ -86,7 +104,7 @@ public sealed partial class OriginComp
             ExposePowers();
             ExposeHeroes();
             ExposeCombat();
-            if(Scribe.mode==LoadSaveMode.LoadingVars && origin!=null)ApplySpent(origin);
+            if(Scribe.mode==LoadSaveMode.LoadingVars && suspendedClass==null && origin!=null)ApplySpent(origin);
         }
         else if(Heritage.Enabled && Caster.def==ThingDefOf.Human){
             ExposeBook();
@@ -142,6 +160,9 @@ public sealed partial class OriginComp
         Contact(dinfo.Instigator as Pawn);
         bool forceHit=!HazardSaves.Apply(this,Caster,ref dinfo) && ApplyOpeningStrike(ref dinfo);
         if(dinfo.Amount<=0){absorbed=true;return;}
+        if(DragonRiding.Available && Caster.RaceProps.Animal && dinfo.Def.ExternalViolenceFor(Caster) &&
+           DragonRiding.Rider(Caster)?.GetComp<OriginComp>() is {Active:true,LostTraining:false} rider &&
+           rider.Build.HasFeat("Mounted Combatant"))dinfo.SetAmount(dinfo.Amount*.75f);
         FeatDefense(ref dinfo);
         if(dinfo.Amount<=0){absorbed=true;return;}
         ReviewDefense(ref dinfo);

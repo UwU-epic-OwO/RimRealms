@@ -38,7 +38,7 @@ public sealed partial class OriginComp
         "grease" or "web"=>"15 seconds", "daggers"=>"8 seconds",
         "fog"=>"Until the smoke disperses", _=>"Instantaneous"
     };
-    static string SpellRange(string id){
+    string SpellRange(string id){
         if(id=="conjureMinor")return "Self · 4-cell radius";
         if(WeaponStrike(id))return "Self · next weapon hit";
         if(UtilitySelf(id))return UtilityData.Book[id].radius>0?$"Self · {UtilityData.Book[id].radius}-cell radius":"Self";
@@ -82,7 +82,7 @@ public sealed partial class OriginComp
         var page=Pages[i];
         string id=page.id;
         bool ritual=Ritual(id,page.rank);
-        string time=id=="rebuke"?"Reaction":id=="shield"?"Reaction (instant)":$"{Warmup(id,page.rank)/60f:0.##} s";
+        string time=id is "rebuke" or "magicalSilence"?"Reaction":id=="shield"?"Reaction (instant)":$"{Warmup(id,page.rank)/60f:0.##} s";
         if(ritual)time+="   ·   Ritual, no spell slot";
         if(OptionalRitual(id))time+=$"   ·   {Warmup(id,0)/60f:0.##} s as a ritual";
         if(LineageSpell(id)){
@@ -93,6 +93,14 @@ public sealed partial class OriginComp
             string pool=Progression.InitiatePool(n);
             yield return ("Magic Initiate",build.InitiateList(n)+" · "+build.InitiateStat(n)+
                 (page.rank==1?" · "+Charges(pool,1)+"/1\n"+ChargeForecast(pool):""));
+        }
+        if(build?.TouchSource(id) is string feat){
+            string pool=Progression.TouchPool(id,feat);
+            yield return (feat,build.FeatAbility(feat)+" · "+Charges(pool,1)+"/1\n"+ChargeForecast(pool));
+        }
+        if(RitualFeat(id)){
+            yield return ("Ritual Caster",build.FeatAbility("Ritual Caster")+" · Ritual");
+            if(!ritual)yield return ("Quick Ritual",Charges("quickRitual",1)+"/1\n"+ChargeForecast("quickRitual"));
         }
         if(build?.WizardGift(id,page.rank) is string gift){
             if(gift=="mastery")yield return ("Spell Mastery","Mastery · free");
@@ -147,7 +155,7 @@ public sealed partial class OriginComp
             });
             yield return ("Injuries","Each required part must have at least half its health. This spirit fights without weapons or apparel.");
         }
-        if(OptionalRitual(id))yield return ("Ritual","Right-click the spell in the tray to cast it without spending a slot.");
+        if(OptionalRitual(id))yield return ("Ritual","Right-click to cast without a slot. When no fast cast is available, left-click also performs the ritual. Material costs still apply.");
         if(Medical(id))yield return ("Targets","You may aid a creature of any faction. Automatic care and additional healing are limited to your faction.");
         if(ReturnSpell(id))yield return ("Remains",id is "animate" or "createUndead" or "repose"?"Choose an exposed body.":"Choose an unburied ally. The time limit is checked when you finish casting.");
         if(SilverCost(id)>0)yield return ("Materials",(ReusableFocus(id)?"Keep ":"A successful cast consumes ")+SilverCost(id)+(ReusableFocus(id)?" silver in reachable storage. You keep the silver.":" silver from colony storage.")+" One gold counts as 10 silver.");

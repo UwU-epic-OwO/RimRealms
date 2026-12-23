@@ -75,7 +75,7 @@ public sealed partial class OriginComp
         if(Caster.pather.Moving)return "Waiting for movement to stop";
         var target=EngagedTarget();
         if(target==null)return "Waiting for a visible target or attack order";
-        if(!Caster.Position.InHorDistOf(target.Position,8f*(int)Mode(action.Id)))return "Target beyond Auto range";
+        if(!Caster.Position.InHorDistOf(target.Position,AutoReach(action.Id)))return "Target beyond Auto range";
         if(offense){
             if(action.CanReserve && Reserve(action.Id) && CastSlots(action.Id,action.Rank)<=1)return "Holding the last slot";
             if(action.Id=="hold" && !FocusFree)return "Keeping current concentration";
@@ -141,7 +141,7 @@ public sealed partial class OriginComp
             BeginSpell("bolt",0,enemy,true);
     }
 
-    const string SpellPolicy = "Hostile or ordered wildlife within 8 / 16 / 24 cells. Stand still.";
+    string SpellPolicy=>FeatOn("Spell Sniper")?"Hostile or ordered wildlife within 8 / 16 / 36 cells. Stand still.":"Hostile or ordered wildlife within 8 / 16 / 24 cells. Stand still.";
     CombatAction SpellCommand(string id,string name,int icon,int rank,string detail)
     {
         bool targeted = id is "bolt" or "ray";
@@ -150,7 +150,7 @@ public sealed partial class OriginComp
             Id=CastId(id,rank), Name=name, Kind=TrayKind.Spells, Icon=icon, CanReserve=rank>0,
             Count=cost+" · "+(Warmup(id)/60f).ToString("0.##")+"s · "+Components(id),
             Disabled=CastProblem(id,rank),
-            Description=detail+" 6s cooldown."+ (targeted?" Aim within 24 cells. Allies and terrain can burn.":""),
+            Description=detail+" 6s cooldown."+ (targeted?FeatOn("Spell Sniper")?" Aim within 36 cells. Allies and terrain can burn.":" Aim within 24 cells. Allies and terrain can burn.":""),
             Policy=SpellPolicy+(targeted?" Can cast during weapon recovery. Avoids nearby allies.":""),
             Use=()=>{ if (targeted) AimSpell(id,rank); else BeginSpell(id,rank); }
         };

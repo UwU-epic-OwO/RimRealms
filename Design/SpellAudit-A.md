@@ -20,7 +20,7 @@ Travel and logistics use [Conjuration](../Source/Conjuration.cs), [WaySpells](..
 | Ice Knife | Adapted | The shard bursts for cold damage and can catch allies. It lacks an initial piercing hit. |
 | Unseen Servant | Complete | A persistent noncombat worker takes simple chores including cleaning, hauling and firefighting. |
 | Cloud of Daggers | Complete | Cutting pulses keep their schedule when the caster moves the blades. Movement costs no new slot. |
-| Find Steed | Deferred | A draftable spirit horse hauls and staggers targets. Actual riding awaits a mount adapter. |
+| Find Steed | Adapted | A spirit horse carries cargo and staggers foes. It supports caravan riding and can be ridden on a local map with Giddy-Up. |
 | Flaming Sphere | Adapted | A damaging globe rolls toward visible enemies automatically. The caster cannot steer it. |
 | Misty Step | Complete | A short blink checks sight and a free landing cell. |
 | Summon Beast | Adapted | A wolf hauls and can stun prey with an ally nearby. Other animal forms remain open. |
@@ -62,7 +62,7 @@ Travel and logistics use [Conjuration](../Source/Conjuration.cs), [WaySpells](..
 | Wall of Thorns | Adapted | A thorn ring damages and briefly roots creatures at its edge. It allows passage between pulses. |
 | Word of Recall | Adapted | Returns a party to clear ground near a friendly bed on this map. No designated sanctuary across maps. |
 | Conjure Celestial | Complete | The same zone damages enemies and heals a wounded friendly pawn each pulse. |
-| Etherealness | Deferred | Stealth, faster movement, trap avoidance and protection simulate phasing. Ordinary terrain still blocks the traveler. |
+| Etherealness | Adapted | Ethereal Step carries the traveler through walls to an open cell up to eight cells away. The spell also conceals the traveler and protects them in combat. |
 | Magnificent Mansion | Deferred | An enchanted bedroom feeds and rests sleepers. The mansion itself awaits pocket maps. |
 | Plane Shift | Deferred | Moves a party through obstacles on the current map. No destination plane exists yet. |
 | Teleport | Complete | Local and world travel include group landing, cargo and a world destination risk preview. |
@@ -91,6 +91,7 @@ The revival and servant rules live in [DivineReturn](../Source/DivineReturn.cs),
 | Ray of Enfeeblement | Complete | Weakens physical melee attacks and allows repeat saves. Ranged attacks retain full strength. |
 | Animate Dead | Complete | Binds a draftable laborer while preserving the original body for revival. Gear drops on release. |
 | Bestow Curse | Adapted | A single curse weakens saves and weapon damage. No selectable curse. |
+| Feign Death | Adapted | A living ally spends 20 seconds in a protective trance. Ordinary enemies overlook them and physical and elemental hits deal half damage. Psychic damage and bleeding still matter. |
 | Revivify | Complete | A one-minute rescue window requires a fresh body and viable organs. |
 | Speak with Dead | Adapted | A humanlike corpse that has not dried out recalls its history, skills and wounds. Some remember an existing site belonging to their faction. |
 | Vampiric Touch | Adapted | A single drain heals half the damage actually dealt. Repetition requires another cast. |
@@ -98,7 +99,7 @@ The revival and servant rules live in [DivineReturn](../Source/DivineReturn.cs),
 | Contagion | Adapted | A nonspreading fever impairs movement and manipulation. Repeated saves determine recovery or lasting sickness. |
 | Negative Energy Flood | Adapted | Grants friendly undead 48 temporary HP for 30 seconds or strikes a living enemy for necrotic damage. Eligible kills can be bound. |
 | Raise Dead | Complete | Requires a fresh viable body within ten colony days. Missing limbs stay missing. |
-| Reincarnate | Deferred | Rebuilds natural anatomy within ten days but keeps genes and species. Revisit after ancestry conversion is safe. |
+| Reincarnate | Adapted | Return a fallen ally within ten days. With Biotech and Ancestries, eligible baseliners and native lineages can return with a different native ancestry. Other gene sets stay intact. |
 | Circle of Death | Complete | A broad necrotic burst can catch allies as well as foes. |
 | Create Undead | Adapted | Extends the binding to three days and adds temporary HP. It uses the same servant template. |
 | Eyebite | Adapted | Choose slumber or panic. While a subject remains, the gaze seeks a new foe every six seconds. Damage wakes sleepers. |

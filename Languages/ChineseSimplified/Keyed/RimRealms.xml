@@ -1963,7 +1963,7 @@
   <RRText_Interpose_c0894e411>格挡</RRText_Interpose_c0894e411>
   <RRText_Interpose_for_adjacent_allies_a327c0c10>为相邻盟友格挡</RRText_Interpose_for_adjacent_allies_a327c0c10>
   <RRText_Interpose_requires_a_ward_a398b4fa9>掩护需要一枚结界水晶和一条手臂。搬运需要双臂。</RRText_Interpose_requires_a_ward_a398b4fa9>
-  <RRText_Interrupt_a_foe_casting_dbc8ac860>打断一名正在施法的敌人。体质豁免检定成功则敌人可继续施法。被打断的法术仍保留其法术位。</RRText_Interrupt_a_foe_casting_dbc8ac860>
+  <RRText_Interrupt_a_foe_casting_dbc8ac860>消耗反应，打断一名视野内正在施法的敌人。若目标体质豁免成功，便能继续施法。被打断的法术保留其法术位。</RRText_Interrupt_a_foe_casting_dbc8ac860>
   <RRText_Interrupt_foes_aiming_at_4fa58d4fb>打断正在瞄准你的敌人。在6秒内获得60%狩猎潜行，并使敌人对你造成的直接远程伤害降低75%。每日可使用次数等于感知调整值，至少一次。</RRText_Interrupt_foes_aiming_at_4fa58d4fb>
   <RRText_Interrupt_foes_aiming_at_078fe072f>打断正在瞄准你的敌人。在6秒内狩猎潜行提高60%，受到的敌方直接远程伤害降低75%。使用次数等于感知调整值，最少一次。</RRText_Interrupt_foes_aiming_at_078fe072f>
   <RRText_Intimidating_Presence_5a380fd63>威吓气场</RRText_Intimidating_Presence_5a380fd63>
@@ -2541,7 +2541,7 @@
   <RRText_Parried_0_5f288b7ec>已招架 {0}</RRText_Parried_0_5f288b7ec>
   <RRText_Parry_96a04bd81>招架</RRText_Parry_96a04bd81>
   <RRText_Parry_0_1_left_1288b64ca>招架 −{0} · 剩余 {1}</RRText_Parry_0_1_left_1288b64ca>
-  <RRText_Pass_unseen_across_ordinary_5823cac2b>以双倍速度在普通地形上隐蔽穿行，避开陷阱。你无法造成或受到战斗伤害。攻击或施法会结束该效果。</RRText_Pass_unseen_across_ordinary_5823cac2b>
+  <RRText_Pass_unseen_across_ordinary_5823cac2b>隐身并以双倍速度移动，避开陷阱。使用以太步穿过墙壁。无法造成或受到战斗伤害。攻击或施法时效果结束。</RRText_Pass_unseen_across_ordinary_5823cac2b>
   <RRText_Pass_without_Trace_a847ebcc7>行动无踪</RRText_Pass_without_Trace_a847ebcc7>
   <RRText_Passage_9e4ccf3ab>通道</RRText_Passage_9e4ccf3ab>
   <RRText_Passed_271d60f48>通过</RRText_Passed_271d60f48>
@@ -2974,7 +2974,7 @@
   <RRText_Retry_a_save_missed_4231132a2>重试一次差至多3 / 6 / 任意点数而未通过的豁免检定。</RRText_Retry_a_save_missed_4231132a2>
   <RRText_Retry_interval_0_s_bc02a28c0>重试间隔   {0} 秒</RRText_Retry_interval_0_s_bc02a28c0>
   <RRText_Return_all_freely_allocated_326265b01>确认后，将所有自由分配的点数返还至属性面板。</RRText_Return_all_freely_allocated_326265b01>
-  <RRText_Return_an_ally_who_ee9b72bcc>使一名在十个游戏日内死亡的盟友复活。围绕现有植入物重建缺失的天然部位。新身体保留该角色的物种、基因、记忆和人际关系。</RRText_Return_an_ally_who_ee9b72bcc>
+  <RRText_Return_an_ally_who_ee9b72bcc>令十天内死亡的友方角色复生，保留植入物并重建缺失的天然部位。记忆和人际关系不变。启用血统模块后，未经改造的基准人和本模组原生族裔可以选择随机转生为其他族裔。其他角色保留基因。</RRText_Return_an_ally_who_ee9b72bcc>
   <RRText_Return_fire_after_20_0b232432a>受到20 / 10 / 任意伤害后还击。</RRText_Return_fire_after_20_0b232432a>
   <RRText_Return_to_the_same_23d26de3b>请先返回同一地图</RRText_Return_to_the_same_23d26de3b>
   <RRText_Return_to_your_own_d3a896432>返回自己的身体。已消耗的资源不会恢复。</RRText_Return_to_your_own_d3a896432>
@@ -3027,7 +3027,7 @@
   <RRText_Roll_deviations_around_the_61e1b8d55>围绕物种模板掷出偏差。平均掷骰以 10 为中点，4d6 以 12 为中点。</RRText_Roll_deviations_around_the_61e1b8d55>
   <RRText_Roll_four_six_sided_778c32756>每项属性掷4枚六面骰，去掉最低的一枚，其余相加。结果为3至18点。</RRText_Roll_four_six_sided_778c32756>
   <RRText_Roll_new_scores_c77102945>掷骰</RRText_Roll_new_scores_c77102945>
-  <RRText_Roll_twice_on_saves_956696ff6>进行维持专注的豁免检定时掷两次，取较高结果。</RRText_Roll_twice_on_saves_956696ff6>
+  <RRText_Roll_twice_on_saves_956696ff6>维持专注的豁免检定掷两次，取较高结果。开启此反应后，敌人脱离近战范围时，你会立即施放一道单体戏法，代替近战借机攻击。请为想用的戏法开启自动施法。没有合适的戏法时仍会进行近战攻击。</RRText_Roll_twice_on_saves_956696ff6>
   <RRText_Roll_rearrange_or_buy_239f68393>为选中角色掷骰、调换基础属性或使用购点法。</RRText_Roll_rearrange_or_buy_239f68393>
   <RRText_Rolled_scores_d95196ad6>已掷属性值</RRText_Rolled_scores_d95196ad6>
   <RRText_Rope_Trick_404d1747a>魔绳术</RRText_Rope_Trick_404d1747a>
@@ -3588,7 +3588,7 @@
   <RRText_Trade_caravan_a9b1fc0a1>贸易商队</RRText_Trade_caravan_a9b1fc0a1>
   <RRText_Trade_places_with_your_45da3ffa3>与你的幻影分身交换位置。</RRText_Trade_places_with_your_45da3ffa3>
   <RRText_Train_3b278ea9e>训练</RRText_Train_3b278ea9e>
-  <RRText_Train_mounts_more_easily_496e84f77>训练坐骑更容易。3格内只要有一只友方动物，就能提供25%额外武器伤害。</RRText_Train_mounts_more_easily_496e84f77>
+  <RRText_Train_mounts_more_easily_496e84f77>更容易训练坐骑。骑乘时武器伤害提高25%，坐骑受到的战斗伤害降低25%。没有骑乘支持时，3格内有友方动物即可获得武器伤害加成。</RRText_Train_mounts_more_easily_496e84f77>
   <RRText_Training_b6fe7f5e7>训练</RRText_Training_b6fe7f5e7>
   <RRText_Training_complete_293f49d45>训练完成</RRText_Training_complete_293f49d45>
   <RRText_Trample_665c6db82>践踏</RRText_Trample_665c6db82>
@@ -4062,7 +4062,7 @@
   <RRText_Your_companion_recovers_from_3c9b84c7b>你的同伴从近战攻击中恢复所需时间减半。</RRText_Your_companion_recovers_from_3c9b84c7b>
   <RRText_Your_critical_hit_chance_3c0d8b893>你的重击几率提高至15%。</RRText_Your_critical_hit_chance_3c0d8b893>
   <RRText_Your_damage_increases_at_e8f2baf64>角色达到 5、11 和 17 级时，你的伤害提高。</RRText_Your_damage_increases_at_e8f2baf64>
-  <RRText_Your_direct_spell_damage_ea8d89495>你的直接法术伤害无视护甲并提高30%。</RRText_Your_direct_spell_damage_ea8d89495>
+  <RRText_Your_direct_spell_damage_ea8d89495>你的远程单体攻击法术射程提高50%。直接法术伤害无视护甲并提高30%。</RRText_Your_direct_spell_damage_ea8d89495>
   <RRText_Your_double_deals_twice_6e57337d5>你的分身造成双倍伤害，并提供40%精准度。</RRText_Your_double_deals_twice_6e57337d5>
   <RRText_Your_fire_cold_acid_e218444a5>你的火焰、寒冷、强酸、雷鸣和闪电伤害可无视抗性。免疫仍然生效。</RRText_Your_fire_cold_acid_e218444a5>
   <RRText_Your_first_physical_hit_8a96ca1a3>你对敌对角色的首次物理命中造成40%额外伤害。若15秒内未再次物理命中敌人，则重新激活。</RRText_Your_first_physical_hit_8a96ca1a3>
@@ -4699,4 +4699,15 @@
   <RRText_Hazard_17>力量豁免成功则免疫。</RRText_Hazard_17>
   <RRText_Relentless_Avenger_Pursuit>用武器命中仇敌之誓的目标后，移动速度提高 30%，持续 4 秒。誓言结束或更换目标时失效。</RRText_Relentless_Avenger_Pursuit>
   <RRText_Soul_of_Vengeance_Counter>征召且可行动时，若仇敌之誓的目标在近战范围内发动攻击，消耗一次反应进行近战反击。与其他反应共享 6 秒冷却时间。</RRText_Soul_of_Vengeance_Counter>
+  <RRText_Aim_Sniper_Range>瞄准36格内的目标。可能引燃友军和地形。</RRText_Aim_Sniper_Range>
+  <RRText_Ordered_Wildlife_Sniper>8 / 16 / 36格内的敌人或指定攻击的野生动物。需站定。</RRText_Ordered_Wildlife_Sniper>
+  <RRText_Hostile_Sniper>8 / 16 / 36格内的敌人。</RRText_Hostile_Sniper>
+  <RRText_PhaseOne_KeepAncestry>保留当前族裔</RRText_PhaseOne_KeepAncestry>
+  <RRText_PhaseOne_NewAncestry>随机转生为其他族裔（永久）</RRText_PhaseOne_NewAncestry>
+  <RRText_PhaseOne_EtherealStep>以太步</RRText_PhaseOne_EtherealStep>
+  <RRText_PhaseOne_EtherealStepHelp>穿过墙壁，到达8格内已探索的安全空地。请先下坐骑并放下搬运中的物品。</RRText_PhaseOne_EtherealStepHelp>
+  <RRText_PhaseOne_Saved>职业数据已保留</RRText_PhaseOne_Saved>
+  <RRText_PhaseOne_Paused>升级已暂停</RRText_PhaseOne_Paused>
+  <RRText_PhaseOne_Version>请检查模组版本</RRText_PhaseOne_Version>
+  <RRText_PhaseOne_Restore>当前版本无法读取存档中的一项选择。原职业记录已保留，请恢复缺少的模组或匹配的版本后重新读档。</RRText_PhaseOne_Restore>
 </LanguageData>

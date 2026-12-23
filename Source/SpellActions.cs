@@ -179,8 +179,8 @@ public sealed partial class OriginComp
     }
 
     bool ValidSpellTarget(Pawn target) => target != null && target != Caster && target.Spawned &&
-        Caster.Spawned && target.Map == Caster.Map && !target.Dead && target.Position != Caster.Position &&
-        !target.Position.Fogged(Caster.Map) && Caster.Position.InHorDistOf(target.Position,24f) &&
+        Caster.Spawned && target.Map == Caster.Map && !target.Dead && CanPerceive(target) && target.Position != Caster.Position &&
+        !target.Position.Fogged(Caster.Map) && Caster.Position.InHorDistOf(target.Position,ManualRange("bolt")) &&
         GenSight.LineOfSight(Caster.Position,target.Position,Caster.Map,true);
 
     void AimSpell(string id,int rank)
@@ -217,7 +217,7 @@ public sealed partial class OriginComp
         s.adventurerCast = adventurer;
         s.origin = Caster.Position;
         Cue(id is "bolt" or "ray"?BattleCue.Kindle:BattleCue.Focus);
-        s.weaving = (automatic || adventurer || CanWeave(id)) && target != null && WeaponRecovery;
+        s.weaving = (automatic || adventurer || id is "magicalSilence" or "rebuke" || CanWeave(id)) && target != null && WeaponRecovery;
         if(s.weaving && CanWeave(id))s.release=PowerTick+Math.Max(1,(s.release-PowerTick)/2);
         if (!s.weaving) Caster.stances.SetStance(new SpellWarmup(Warmup(id,rank),target??Caster));
         return true;

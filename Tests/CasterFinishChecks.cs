@@ -31,7 +31,7 @@ public sealed partial class OriginComp
             trickTarget=trickAuthor=gazeTarget=null;thirdEnd=tandemEnd=trickEnd=gazeEnd=0;
             Train(C.Warlock,1,"Fiend","Pact of the Chain");
             int cat=SpellLists.Index("familiar");
-            check(AvailablePage(cat) && AlwaysReady(cat) && Prepared("familiar") && !PactEligible("familiar",1),"Chain familiar is a free ritual");
+            check(AvailablePage(cat) && AlwaysReady(cat) && Prepared("familiar") && PactEligible("familiar",1) && !PactEligible("familiar",0),"Chain familiar is a free ritual");
             Train(C.Warlock,9,"Fiend","Pact of the Tome","Otherworldly Leap","Ancient Secrets");
             int identify=SpellLists.Index("identify"),hut=SpellLists.Index("tinyHut");
             check(!AvailablePage(cat) && !WriteTome(hut,false) && WriteTome(identify,false) && !WriteTome(identify,true) &&

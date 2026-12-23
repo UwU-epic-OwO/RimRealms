@@ -74,9 +74,10 @@ public sealed partial class OriginComp
         if(id=="fabricate" && Caster.Drafted)return "Undraft to work at a bench";
         if(id=="fabricate" && Fabricating)return "Finish the enchanted bill at "+fabricationTable.LabelShort+" · "+Remaining(fabricationUntil);
         if(id=="weather" && !SkyWard.Options(Caster.Map).Any())return "No suitable weather for this map";
+        if(id=="magicalSilence" && reactionUntil>PowerTick)return "Reactions in "+Remaining(reactionUntil);
         if(id=="rebuke" && !RebukeReady)return "Requires a recent attacker within 18 cells and a free reaction";
         if(!releasing && CastingSpell)return "Already casting";
-        if(!releasing && Caster.stances.FullBodyBusy && !(automatic && WeaponRecovery))return "Busy with another action";
+        if(!releasing && Caster.stances.FullBodyBusy && !((automatic || id is "magicalSilence" or "rebuke") && WeaponRecovery))return "Busy with another action";
         if(divineReady!=null && divineReady.TryGetValue(id,out int end) && end>PowerTick)return "Ready in "+Remaining(end);
         if(IsSpirit(id) && Spirit(id)!=null)return "This spirit already serves you";
         if(id=="earth" && HasEarth)return "An earth elemental already serves you";
@@ -140,11 +141,14 @@ public sealed partial class OriginComp
                 };
                 continue;
             }
+            // A ritual remains usable when the last slot (including Pact or a free use)
+            // is spent. Keep the book rank for grouping and the actual cost on the button.
+            int primary=OptionalRitual(id) && CastSlots(id,rank)==0?0:rank;
             bool self=UtilitySelf(id) || IsSpirit(id) || id is "shapechange" or "alterSelf" or "earth" or "fey" or "familiar" or "unseen" or "falseLife" or "food" or "mirror" or "spirits" or "blade" or "weapon";
             yield return new CombatAction{
-                Id=id,Name=page.name,Rank=rank,Kind=id=="rebuke"?TrayKind.Reactions:TrayKind.Spells,Icon=page.icon,
-                Count=(Ritual(id,rank)?"Ritual":rank==0?"Free":CastCost(id,rank))+$" · {Warmup(id,rank)/60f:0.##}s · "+(MentalCast(id)?"Mental":Components(id)),
-                Description=SpellSummary(i),Disabled=CastProblem(id,rank)??(self && !DivineTarget(id,Caster,false)?"Already active":null),
+                Id=id,Name=page.name,Rank=rank,Kind=id is "rebuke" or "magicalSilence"?TrayKind.Reactions:TrayKind.Spells,Icon=page.icon,
+                Count=(Ritual(id,primary)?"Ritual":rank==0?"Free":CastCost(id,rank))+$" · {Warmup(id,primary)/60f:0.##}s · "+(MentalCast(id)?"Mental":Components(id)),
+                Description=SpellSummary(i),Disabled=CastProblem(id,primary)??(self && !DivineTarget(id,Caster,false)?"Already active":null),
                 CanAuto=AutomaticPrayer(id),CanReserve=rank>0 && AutomaticPrayer(id),
                 Policy=id=="magicalSilence"?"Rank 3+ threats to allies or areas / rank 1+ threats or any rank 4+ / any hostile cast. Highest rank first.":id=="rebuke"?"Return fire after 20 / 10 / any damage.":AutoDefense(id)?DefensePolicy(id):AutoOffense(id)?OffensePolicy(id):"Downed or critical / also bleeding or below 70% / any eligible injury. Drafted allies and civilians are eligible.",
                 ChooseRank=id=="shadowCreation" && Capacity(6)>0?CreationRanks:StrikeSpell(id) && StrikeUpcast(id) && (Capacity(rank+1)>0 || PactTier>rank)?()=>ChooseStrike(id):id=="daggers" && (Capacity(3)>0 || PactTier>2 && WarlockSpell(id))?ChooseDaggers:Blast(id) && (Capacity(rank+1)>0 || PactTier>rank)?()=>ChooseBlast(id):null,
@@ -153,7 +157,7 @@ public sealed partial class OriginComp
                     if(problem==null){if(self)BeginSpell(id,0,Caster);else AimPrayer(id,0);}
                     else Messages.Message(DisplayText.Get(problem),Caster,MessageTypeDefOf.RejectInput,false);
                 }:null,
-                Use=()=>{if(id=="wish")AimWish();else if(id=="rebuke")BeginSpell(id,rank,rebukeTarget);else if(id=="sending")AimSending(rank);else if(FormSpell(id))AimForm(id,rank);else if(self)BeginSpell(id,rank,Caster);else AimPrayer(id,rank);}
+                Use=()=>{if(id=="wish")AimWish();else if(id=="rebuke")BeginSpell(id,rank,rebukeTarget);else if(id=="sending")AimSending(rank);else if(FormSpell(id))AimForm(id,rank);else if(self)BeginSpell(id,primary,Caster);else AimPrayer(id,primary);}
             };
         }
     }
@@ -199,14 +203,18 @@ public sealed partial class OriginComp
         }
         CancelCast(valid);
         if(!valid)return false;
-        if(id=="unseen")return SummonServant();
-        if(id=="familiar"){
-            if(!SummonFamiliar())return false;
+        if(id is "unseen" or "familiar"){
+            if(!(id=="unseen"?SummonServant():SummonFamiliar()))return false;
             PayMaterial(id);
+            PayCast(id,rank);
+            (divineReady??=new())[id]=PowerTick+360;
             return true;
         }
         if(id=="earth" && !SummonEarth())return false;
         if(id=="fey" && !SummonFey())return false;
+        // Recheck on release before spending. Shield can claim the reaction
+        // during warmup. A successful enemy save still costs the reaction.
+        if(id is "magicalSilence" or "rebuke")reactionUntil=PowerTick+360;
         if(StolenBy(target,rank)){
             if(id=="wish")wishPatient=null;
             releasingMeta&=~Meta.Twinned;

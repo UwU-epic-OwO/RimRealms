@@ -69,7 +69,7 @@ public sealed partial class OriginComp
         return victim.Dead || victim.Downed || !victim.Spawned;
     }
 
-    bool PactPage(string id)=>id=="familiar"?Invocation("Pact of the Chain"):
+    bool PactPage(string id)=>id=="familiar" && Invocation("Pact of the Chain") ||
         (id==tomeFirst || id==tomeSecond && Invocation("Ancient Secrets")) &&
         Invocation("Pact of the Tome") && OptionalRitual(id);
     bool TomeCandidate(int i,bool second){

@@ -93,9 +93,9 @@ public sealed partial class OriginComp
         ("fireball","Fireball",3,172,"Evocation","A spark blossoms into a roaring ball of flame. Each creature in the area takes 34 fire damage. The ground can catch fire, and the flames can spread."),
         ("lightningBolt","Lightning Bolt",3,173,"Evocation","A stroke of lightning leaps from your hand to the chosen point. Each creature along the line takes 38 lightning damage."),
         ("iceStorm","Ice Storm",4,174,"Evocation","A sudden hailstorm pelts the area with shards of ice. Each creature there takes 32 cold damage and staggers for 3 seconds.")
-    }.Concat(ControlPages).Concat(BoonPages).Concat(StrikePages).Concat(SoulPages).Concat(AnimalPages).Concat(CallPages).Concat(CraftPages).Concat(DivinationPages).Concat(WayPages).Concat(StructurePages).Concat(ZonePages).Concat(UtilityPages).ToArray();
+    }.Concat(ControlPages).Concat(BoonPages).Concat(StrikePages).Concat(SoulPages).Concat(AnimalPages).Concat(CallPages).Concat(CraftPages).Concat(DivinationPages).Concat(WayPages).Concat(StructurePages).Concat(ZonePages).Concat(UtilityPages).Concat(AdditionalRites).ToArray();
     internal int DivineRank=>Math.Min(9,((build?.Rank(PathClass.Cleric)??0)+1)/2);
-    internal bool HasBook=>LineageBook || Active && build!=null && (build.Grant("Initiate I · List")!="" || Array.Exists(SpellSources,mask=>mask!=0));
+    internal bool HasBook=>LineageBook || Active && build!=null && (build.HasFeatBook || Array.Exists(SpellSources,mask=>mask!=0));
     internal static bool GraveSpell(string id)=>id is "animate" or "chill" or "falseLife" or "enfeeble" or "drain" or "blight";
     internal bool InBook(int i)=>Initiated(Pages[i].id) || LineageSource(Pages[i].id,out _)!=null || build!=null && (Pages[i].id!="pwk" || Caster.Faction==Faction.OfPlayer) && build.Classes.Any(c=>(c!=PathClass.Warlock || build.ArcanumAllows(Pages[i].rank,Pages[i].id)) && BookRequirement(c,build.Subclass(c),i)>0);
     internal int NewPages { get{if(toLearn==null)return 0; _=Preparation;return toLearn.Count(id=>!PactPage(id));} }
@@ -169,7 +169,7 @@ internal sealed partial class Spellbook
     readonly string[] filters=new string[Labels.Length];
     readonly string[][][] tags=new string[OriginComp.Pages.Length][][];
     static IEnumerable<string> Actions(string id,int rank){
-        if(!OriginComp.Ritual(id,rank))yield return id is "shield" or "rebuke"?"Reaction":"Regular";
+        if(!OriginComp.Ritual(id,rank))yield return id is "shield" or "rebuke" or "magicalSilence"?"Reaction":"Regular";
         if(OriginComp.OptionalRitual(id) || OriginComp.Ritual(id,rank))yield return "Ritual";
     }
     bool Matches(int i,int skip=-1){

@@ -26,6 +26,11 @@ public sealed partial class OriginComp
             var animal=wolf.GetComp<OriginComp>();
             check(AnimalTarget("awaken",wolf),"Trained animals can still awaken");
             CastAnimal("awaken",wolf,5);
+            check(BoonTarget("beastSense",wolf) && !BoonTarget("beastSense",Caster),"Only tame animal scouts");
+            CastBoon("beastSense",wolf,2);
+            check(animal.HasBoon("beastSense") && BoonCommands().Any(a=>a.Id=="viewScout"),"Scout link and camera command");
+            EndConcentration();
+            check(!animal.HasBoon("beastSense"),"Concentration ends scout link");
             check(animal.AnimalVoice && !AnimalTarget("awaken",wolf) && animal.AnimalCommands().Any() &&
                 wolf.Faction==Faction.OfPlayer,"Awaken gives one persistent voice and temperament");
             check(animal.Converse(Caster) && animal.voiceReady>PowerTick,"Awakened animal reports and comforts");
@@ -38,6 +43,13 @@ public sealed partial class OriginComp
             animal.animalDeadline=PowerTick;
             animal.TickAnimalMessenger();
             check(animal.animalRecipient==null,"Expired animal message does not persist");
+            check(BoonTarget("feignDeath",wolf),"Living ally can feign death");
+            CastBoon("feignDeath",wolf,3);
+            var protection=new Protections();
+            animal.BoonResists(ref protection);
+            check(animal.FeigningDeath && animal.HiddenFromSearch && !wolf.Dead && wolf.stances.stunner.Stunned &&
+                protection.Factor(DamageFamily.Piercing)==.5f && protection.Factor(DamageFamily.Psychic)==1,
+                "Feign Death conceals, stuns and resists physical but not psychic damage");
         }finally{if(wolf.Spawned)wolf.Destroy();}
     }
 }

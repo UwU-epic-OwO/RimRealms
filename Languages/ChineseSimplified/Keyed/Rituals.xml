@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RRText_Rites_Scout>查看侦察兽</RRText_Rites_Scout>
+  <RRText_Rites_ScoutHint>将镜头移至与你共享感官的动物。</RRText_Rites_ScoutHint>
+  <RRText_Rites_CastHint>右键以仪式施法，无需法术位。无法快速施法时，左键也会施展仪式。材料费用照常收取。</RRText_Rites_CastHint>
+  <RRText_Rites_beastSense>兽知术</RRText_Rites_beastSense>
+  <RRText_Rites_beastSenseHint>触碰一只驯服的野兽，与它共享感官。每6秒标出它在16格内看到的最近敌人。点击法术栏中的「查看侦察兽」可跳转至它的位置。野兽失明或离开你的阵营时，联结中断。</RRText_Rites_beastSenseHint>
+  <RRText_Rites_feignDeath>假死术</RRText_Rites_feignDeath>
+  <RRText_Rites_feignDeathHint>触碰一名活着的友方生物，使其陷入假死。目标无法行动，大多数敌人会忽略它。目标获得物理及元素伤害抗性，也能抵抗毒素和黯蚀伤害。心灵伤害仍然生效，流血也不会停止。</RRText_Rites_feignDeathHint>
+</LanguageData>

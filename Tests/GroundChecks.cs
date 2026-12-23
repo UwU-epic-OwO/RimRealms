@@ -151,6 +151,7 @@ internal sealed partial class Spellbook
         check(OriginComp.Pages[selected].id=="repose","Optional ritual stays selected");
         ShowSchool("Abjuration","shield");
         Filter(3,"Reaction");
-        check(indices.Length==1 && OriginComp.Pages[selected].id=="shield","Reaction filter");
+        check(OriginComp.Pages[selected].id=="shield" && indices.Any(i=>OriginComp.Pages[i].id=="magicalSilence") &&
+            indices.All(i=>tags[i][3].Contains("Reaction")),"Reaction filter includes Shield and Counterspell");
     }
 }
