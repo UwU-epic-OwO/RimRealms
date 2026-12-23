@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RRHelp_mode>“全体生物”让所有符合条件的角色和动物都受到属性影响。“中立”将六项属性都显示为10，暂停编辑和属性效果，并保留已掷出的数值。“仅限有职业者”让属性在角色获得职业等级后才生效，你仍可提前为新成员分配属性。</RRHelp_mode>
+  <RRHelp_ancestryFactions>海盗、外来者或部落派系生成符合条件的成年基准人时，RimRealms 有20%的概率尝试从已启用的族裔中抽取一种。已有角色和指定异种类型的角色不受影响。关闭后，其他模组的派系生成规则仍然生效。</RRHelp_ancestryFactions>
+  <RRHelp_ancestrySources>展开列表，可为派系成员的每种族裔选择来源模组。RimRealms 先抽取族裔，再从中抽取具体变种，因此增加变种不会提高该族裔的出现率。</RRHelp_ancestrySources>
+  <RRHelp_ancestryChoice>“自动”将已有兼容模组提供的族裔交给该模组的派系规则处理，其余族裔使用 RimRealms 版本。“RimRealms”只用本模组版本，“仅外部”只用其他模组的兼容变种，找不到时跳过该族裔。“两者”会从所有可用版本中抽取。“关闭”仅将该族裔移出 RimRealms 的派系抽取范围。</RRHelp_ancestryChoice>
+  <RRHelp_raiderFrequency>“关闭”会停用普通敌袭中的冒险者，并停止生成新的冒险者营地任务。其余选项分别以符合条件的袭击者中有十分之一、五分之一或一半拥有职业为目标。袭击点数不足时人数可能更少，任务引发的袭击不受影响。</RRHelp_raiderFrequency>
+  <RRHelp_monsterWildlife>允许图鉴中由 RimRealms 提供的动物作为普通野生动物出现在适宜的生物群系中。其他模组仍自行决定其动物的分布。关闭后，地图上已有的动物会保留。</RRHelp_monsterWildlife>
+  <RRHelp_monsterVisitors>允许成群的怪物在栖息环境和温度适宜时路过地表殖民地。地图上有活跃的敌对威胁或已有同种野生怪物时，该种怪物不会来访。</RRHelp_monsterVisitors>
+  <RRHelp_caravanMonsters>允许怪物在星球地表伏击你的远行队。只有已启用的怪物中有适合当地生物群系且所需点数不超过遭遇威胁预算的种类时，才可能发生伏击。其他远行队事件不受影响。</RRHelp_caravanMonsters>
+  <RRHelp_monsterSites>允许生成前往怪物巢穴或冒险者营地的新任务。营地任务还要求袭击者中允许出现冒险者。若只想保留巢穴任务，可将袭击者中的冒险者比例设为“关闭”。</RRHelp_monsterSites>
+  <RRHelp_beastSources>展开列表，可为每种怪物选择来源模组。怪物的身体结构、攻击方式和行为都由所选模组提供。更换来源不会改变已有的生物。</RRHelp_beastSources>
+  <RRHelp_monsterChoice>“自动”优先使用其他模组中唯一匹配的兼容生物，没有重叠时使用 RimRealms 版本，无法确定来源时则跳过该物种。“RimRealms”始终使用本模组版本。“关闭”会从新的图鉴遭遇中排除该物种，其他模组仍可生成它。</RRHelp_monsterChoice>
+  <RRHelp_wildDragons>允许野生天穹龙偶尔造访环境适宜的地表殖民地。地图上有活跃的敌对威胁或已有野生天穹龙时，新的来访会暂停。关闭后，已有的龙会保留。</RRHelp_wildDragons>
+  <RRHelp_overlapDragons>开启后，即使地图上已有受支持模组的野生龙，天穹龙也能来访。关闭后，来访会暂停，直到那条龙离开或被驯服。已驯服的龙不会阻止来访，但已有野生天穹龙时仍不会再来一条。</RRHelp_overlapDragons>
+  <RRHelp_rollSpecies>关闭时，动物的每项属性与物种模板最多相差1点。开启后，每项属性都会按世界设定掷骰，再将结果与中间值之差加到模板对应的属性上。普通掷骰的中间值为10，4d6为12。</RRHelp_rollSpecies>
+  <RRHelp_normalizeAnimals>关闭时，先计算动物属性与物种基准的偏差，再据此计算效果。开启后，分别按人类曲线计算这只动物和同种典型个体的效果，再比较两者。两种方式都会保留典型个体原有的能力。</RRHelp_normalizeAnimals>
+  <RRHelp_autoTemplates>开启后，会根据体型、速度和可训练度等特征，为没有预设模板的动物估算属性。没有预设加成的背景故事也可根据技能增益推算加成。关闭后仅使用预设模板和加成。</RRHelp_autoTemplates>
+  <RRHelp_excluded>输入要排除在属性效果之外的种族内部名称（ThingDef），用英文逗号分隔。例如，输入 Human, Bear_Grizzly 可排除人类和灰熊。名称不区分大小写，逗号两侧的空格会被忽略。</RRHelp_excluded>
+</LanguageData>

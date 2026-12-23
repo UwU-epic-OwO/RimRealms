@@ -22,6 +22,18 @@ foreach($id in $english.Keys){
     $cn=[regex]::Matches($chinese[$id],$pattern).Value | Sort-Object
     if(($en -join ' ') -cne ($cn -join ' ')){throw "Substitution mismatch for $id"}
 }
+$rules=Get-Content "$root/Source/SetupRules.cs" -Raw -Encoding utf8
+$helpKeys=[regex]::Matches($rules,'RRHelp_\w+').Value | Sort-Object -Unique
+foreach($key in $helpKeys){
+    if(!$english.ContainsKey("Keyed.$key")){throw "Missing settings help for $key"}
+}
+foreach($control in [regex]::Matches($rules,'(?:Select|Toggle|Sources)\("([^"]+)"')){
+    if(!$control.Groups[1].Value.StartsWith('RRHelp_')){throw "Missing tooltip on $($control.Value)"}
+}
+foreach($key in $english.Keys){
+    if($key.StartsWith('Keyed.RRHelp_') -and $key.Substring(6) -cnotin $helpKeys){throw "Unused tooltip $key"}
+}
+"PASS $($helpKeys.Count) bilingual settings tips"
 $defs=Read-LanguageMap "$root/Languages/ChineseSimplified/DefInjected"
 $genes=Read-LanguageMap "$root/Biotech/Languages/ChineseSimplified/DefInjected"
 if(!$defs.Count -or !$genes.Count){throw 'Missing DefInjected strings'}

@@ -107,7 +107,9 @@ internal static class CreationStrip
             "Roll, rearrange or buy the selected pawn’s ability scores.";
         TooltipHandler.TipRegion(button,DisplayText.Get(tip));
         if(Widgets.ButtonText(button,DisplayText.Get(label),true,true,allowed))comp.OpenScores(true);
-        if(Widgets.ButtonText(new Rect(x+179,0,161,36),DisplayText.Get("RimRealms rules")))Find.WindowStack.Add(new RulesWindow());
+        var rulesButton=new Rect(x+179,0,161,36);
+        TooltipHandler.TipRegion(rulesButton,"RRHelp_open".Translate());
+        if(Widgets.ButtonText(rulesButton,DisplayText.Get("RimRealms rules")))Find.WindowStack.Add(new RulesWindow());
     }
 }
 
@@ -124,6 +126,8 @@ internal sealed class RulesWindow : Window
         ClassWindow.OverviewWash(new Rect(-70,-40,rect.width+140,250),new Color(.01f,.025f,.035f,.9f));
         panel.Draw(new Rect(46,29,rect.width-92,rect.height-117),draft);
         ClassWindow.OverviewRule(45,rect.height-86,rect.width-90);
+        TooltipHandler.TipRegion(new Rect(54,rect.height-77,134,38),"RRHelp_cancel".Translate());
+        TooltipHandler.TipRegion(new Rect(rect.width-255,rect.height-77,198,38),"RRHelp_apply".Translate());
         if(RulesPanel.Choice(new Rect(54,rect.height-77,134,38),"Cancel",style,false))Close();
         if(RulesPanel.Choice(new Rect(rect.width-255,rect.height-77,198,38),"Apply global rules",style,true)){
             bool changed=RimDndMod.Settings.heroicRolls!=draft.heroicRolls;
@@ -172,26 +176,38 @@ internal sealed class RulesPanel
             }
         rect.yMin+=128;
         float w=rect.width-20,y=2;
+        // Guard the viewport before entering scroll coordinates so hidden rows cannot cover the tabs.
+        bool inView=Mouse.IsOver(rect);
         Widgets.BeginScrollView(rect,ref scroll,new Rect(0,0,w,Math.Max(rect.height,height)));
         try{
             Text.WordWrap=true;Text.Anchor=TextAnchor.MiddleLeft;Text.Font=GameFont.Small;
-            void Note(string text){
+            void Help(string key,float size){
+                var row=new Rect(8,y,w-16,size);
+                if(inView && Mouse.IsOver(row))TooltipHandler.TipRegion(row,key.Translate());
+            }
+            void Note(string text,string help=null){
                 GUI.color=style.Muted;
                 float lines=Text.CalcHeight(DisplayText.Get(text),w-22);
+                if(help!=null)Help(help,lines+3);
                 Widgets.Label(new Rect(8,y,w-22,lines+3),DisplayText.Get(text));
                 y+=lines+10;GUI.color=Color.white;
             }
-            void Toggle(string text,ref bool flag){
-                Widgets.CheckboxLabeled(new Rect(8,y,w-22,32),DisplayText.Get(text),ref flag);
-                y+=36;
+            void Toggle(string key,string text,ref bool flag){
+                var label=DisplayText.Get(text);
+                float size=Math.Max(32,Text.CalcHeight(label,w-56)+4);
+                Help(key,size);
+                Widgets.CheckboxLabeled(new Rect(8,y,w-22,size),label,ref flag);
+                y+=size+4;
             }
-            bool Sources(string key,ref bool expanded){
+            bool Sources(string help,string key,ref bool expanded){
+                Help(help,34);
                 if(Choice(new Rect(8,y,w-22,34),(expanded?"−   ":"+   ")+key.Translate(),style,expanded))
                     expanded=!expanded;
                 y+=43;
                 return expanded;
             }
-            int Select(string label,int active,params string[] labels){
+            int Select(string key,string label,int active,params string[] labels){
+                Help(key,62);
                 GUI.color=Gold;
                 Widgets.Label(new Rect(8,y,w-16,26),DisplayText.Get(label));y+=28;
                 GUI.color=Color.white;
@@ -202,13 +218,14 @@ internal sealed class RulesPanel
                 return active;
             }
             if(tab==0){
-                o.heroicRolls=Select("Base scores before backstories",o.heroicRolls?1:0,"Average   ·   8–12","4d6   ·   drop lowest")==1;
+                o.heroicRolls=Select("RRHelp_heroicRolls","Base scores before backstories",o.heroicRolls?1:0,"Average   ·   8–12","4d6   ·   drop lowest")==1;
                 Note(o.heroicRolls?"Roll four six-sided dice for each ability and drop the lowest. Scores range from 3 to 18.":"Each ability has an equal chance of being 8, 9, 10, 11 or 12.");
-                o.setupAccess=(ScoreAccess)Select("Before landing",(int)o.setupAccess,"Once","Unlimited","Locked");
-                o.joinAccess=(ScoreAccess)Select("After joining the colony",(int)o.joinAccess,"Once","Unlimited","Locked");
+                o.setupAccess=(ScoreAccess)Select("RRHelp_setupAccess","Before landing",(int)o.setupAccess,"Once","Unlimited","Locked");
+                o.joinAccess=(ScoreAccess)Select("RRHelp_joinAccess","After joining the colony",(int)o.joinAccess,"Once","Unlimited","Locked");
                 Note("Once allows one roll and one change. Starting pawns get a fresh allowance when they land.");
-                Toggle("Allow point buy as an alternative to rolling",ref o.pointBuy);
+                Toggle("RRHelp_pointBuy","Allow point buy as an alternative to rolling",ref o.pointBuy);
                 if(o.pointBuy){
+                    Help("RRHelp_buyBudget",34);
                     Widgets.Label(new Rect(8,y,w*.47f,34),DisplayText.Get("Point budget   ·   "+o.buyBudget));
                     if(Choice(new Rect(w-222,y,43,32),"−",style,false))o.buyBudget=Math.Max(15,o.buyBudget-1);
                     if(Choice(new Rect(w-174,y,43,32),"+",style,false))o.buyBudget=Math.Min(42,o.buyBudget+1);
@@ -217,17 +234,17 @@ internal sealed class RulesPanel
                     Note("Start at 8 in each ability. Each increase costs one point through 13, then two points for 14 and 15.");
                 }
             }else if(tab==1){
-                o.mode=(WorldMode)Select("Attribute effects",(int)o.mode,"Living world","Neutral","Classes only");
+                o.mode=(WorldMode)Select("RRHelp_mode","Attribute effects",(int)o.mode,"Living world","Neutral","Classes only");
                 Note(o.mode switch{
                     WorldMode.Neutral=>"Display six 10s and suspend score editing and attribute effects. Stored rolls are preserved.",
                     WorldMode.ClassesOnly=>"Only classed pawns use attribute effects. You can still prepare a recruit’s scores before choosing a class.",
                     _=>"All eligible pawns use six attributes. Humanlike pawns also gain backstory bonuses."});
                 if(ModsConfig.BiotechActive && ModsConfig.IsActive("rimrealms.ancestors")){
-                    Toggle("Include ancestries in factions",ref o.ancestryFactions);
+                    Toggle("RRHelp_ancestryFactions","Include ancestries in factions",ref o.ancestryFactions);
                     Note("RR_Module_AncestryHelp".Translate());
-                    if(o.ancestryFactions && Sources("RR_Module_AncestrySources",ref showAncestries)){
+                    if(o.ancestryFactions && Sources("RRHelp_ancestrySources","RR_Module_AncestrySources",ref showAncestries)){
                         foreach(var family in AncestryGeneration.Families){
-                            int mode=Select(family.native.LabelCap,(int)family.Mode(o),"Auto","RimRealms",
+                            int mode=Select("RRHelp_ancestryChoice",family.native.LabelCap,(int)family.Mode(o),"Auto","RimRealms",
                                 "RR_Module_External".Translate(),"RR_Module_Both".Translate(),"Off");
                             if(mode==0)o.ancestryChoices.Remove(family.native.defName);
                             else o.ancestryChoices[family.native.defName]=mode;
@@ -235,59 +252,60 @@ internal sealed class RulesPanel
                         }
                     }
                 }
-                o.raiderFrequency=Select("Adventurers among eligible raiders",o.raiderFrequency,"Off","1 in 10","1 in 5","Half");
+                o.raiderFrequency=Select("RRHelp_raiderFrequency","Adventurers among eligible raiders",o.raiderFrequency,"Off","1 in 10","1 in 5","Half");
                 Note("Small raids are exempt. Adventurers scale with the strongest classed adults on the map, within the raid budget.");
                 if(ModsConfig.IsActive("rimrealms.bestiary")){
-                    Toggle("Bestiary wildlife in local biomes",ref o.monsterWildlife);
-                    Toggle("Passing monster groups",ref o.monsterVisitors);
-                    Toggle("Monster encounters on caravan journeys",ref o.caravanMonsters);
-                    Toggle("Quests at monster lairs and adventurer camps",ref o.monsterSites);
+                    Toggle("RRHelp_monsterWildlife","Bestiary wildlife in local biomes",ref o.monsterWildlife);
+                    Toggle("RRHelp_monsterVisitors","Passing monster groups",ref o.monsterVisitors);
+                    Toggle("RRHelp_caravanMonsters","Monster encounters on caravan journeys",ref o.caravanMonsters);
+                    Toggle("RRHelp_monsterSites","Quests at monster lairs and adventurer camps",ref o.monsterSites);
                     Note("Auto uses a compatible creature from another mod when available. Off stops new Bestiary encounters for that species. These options leave existing animals and other mods’ spawns alone.");
-                    if(Sources("RR_Module_BeastSources",ref showMonsters)){
+                    if(Sources("RRHelp_beastSources","RR_Module_BeastSources",ref showMonsters)){
                         foreach(var entry in Bestiary.Entries){
-                            int mode=Select(entry.LabelCap,entry.Mode(o),"Auto","RimRealms","Off");
+                            int mode=Select("RRHelp_monsterChoice",entry.LabelCap,entry.Mode(o),"Auto","RimRealms","Off");
                             if(mode==0)o.monsterChoices.Remove(entry.defName);
                             else o.monsterChoices[entry.defName]=mode;
                             Note(entry.Description(o));
                         }
                     }
-                    Toggle("Allow rare visits from wild skywyrms",ref o.wildDragons);
+                    Toggle("RRHelp_wildDragons","Allow rare visits from wild skywyrms",ref o.wildDragons);
                     Note("Visitors can be tamed and trained. Turning this off only stops future visits.");
                     if(o.wildDragons){
-                        Toggle("Allow visits alongside other wild dragons",ref o.overlapDragons);
+                        Toggle("RRHelp_overlapDragons","Allow visits alongside other wild dragons",ref o.overlapDragons);
                         Note("When off, a wild dragon from a supported mod pauses new skywyrm visits on its map. Tamed dragons can always share the map.");
                     }
                 }
-                Toggle("Apply the world roll method to animal variation",ref o.rollSpecies);
+                Toggle("RRHelp_rollSpecies","Apply the world roll method to animal variation",ref o.rollSpecies);
                 Note(o.rollSpecies?"Roll deviations around the species template. Average rolls use 10 as the midpoint and 4d6 uses 12.":"Animals keep their species template with up to one point of variation per score.");
-                Toggle("Normalize animal effects on the human curve",ref o.normalizeAnimals);
+                Toggle("RRHelp_normalizeAnimals","Normalize animal effects on the human curve",ref o.normalizeAnimals);
                 Note("Off compares variation with the species baseline. On uses the human curve relative to a typical member of that species. Both preserve typical vanilla stats.");
-                Toggle("Infer missing species templates and backstory bonuses",ref o.autoTemplates);
-                Note("Excluded race names, separated by commas. Use internal ThingDef names such as Human or Bear_Grizzly.");
+                Toggle("RRHelp_autoTemplates","Infer missing species templates and backstory bonuses",ref o.autoTemplates);
+                Note("Excluded race names, separated by commas. Use internal ThingDef names such as Human or Bear_Grizzly.","RRHelp_excluded");
+                Help("RRHelp_excluded",32);
                 o.excluded=Widgets.TextField(new Rect(8,y,w-22,32),o.excluded??"");y+=42;
             }else if(tab==2){
-                o.criticals=(CombatScope)Select("Basic critical hits",(int)o.criticals,"Off","Classes only","All eligible");
+                o.criticals=(CombatScope)Select("RRHelp_criticals","Basic critical hits",(int)o.criticals,"Off","Classes only","All eligible");
                 Note("Hostile physical attacks have a 5% chance to deal double damage. Champions use their own chance. Combat Extended handles its own melee criticals.");
-                o.evasion=(CombatScope)Select("Ranged evasion",(int)o.evasion,"Off","Classes only","All eligible");
+                o.evasion=(CombatScope)Select("RRHelp_evasion","Ranged evasion",(int)o.evasion,"Off","Classes only","All eligible");
                 Note("Each Dexterity modifier above the species baseline adds 5 percentage points. Evasion caps at 60%. Shooting above 10 counters up to 10 points. Critical hits bypass evasion.");
                 y+=8;
-                Toggle("Dexterity saves against explosions",ref o.blastSaves);
-                Toggle("Dexterity saves against spike traps",ref o.trapSaves);
+                Toggle("RRHelp_blastSaves","Dexterity saves against explosions",ref o.blastSaves);
+                Toggle("RRHelp_trapSaves","Dexterity saves against spike traps",ref o.trapSaves);
                 Note("Success halves the blast or all hits from one trap. Evasion prevents damage on success and halves it on failure. Fragments remain separate.");
-                Toggle("Saving throws against psychic lances",ref o.lanceSaves);
+                Toggle("RRHelp_lanceSaves","Saving throws against psychic lances",ref o.lanceSaves);
                 Note("Wisdom resists psychic shock. Charisma resists insanity. A resisted shot still uses a charge.");
-                Toggle("Strength saves against Push, Forceful and Hill’s Tumble",ref o.forceSaves);
-                Toggle("Also apply these saves to older colonies",ref o.legacySaves);
+                Toggle("RRHelp_forceSaves","Strength saves against Push, Forceful and Hill’s Tumble",ref o.forceSaves);
+                Toggle("RRHelp_legacySaves","Also apply these saves to older colonies",ref o.legacySaves);
                 Note("Colonies started before this update keep their original rules unless this option is enabled.");
-                Toggle("Experimental body HP for new colonies",ref o.newColonyHealth);
+                Toggle("RRHelp_newColonyHealth","Experimental body HP for new colonies",ref o.newColonyHealth);
                 Note("New colonies only. Class levels increase body part health and healing instead of reducing damage. This choice stays with the save.");
                 Note("Warning! Health mods can multiply these effects. Rebuilding a class or removing the mod can leave damaged limbs above their new injury limit. Back up your save.");
                 if(Current.ProgramState==ProgramState.Playing)Note(SetupControls.BodyHealth?
                     "This colony uses experimental body HP.":"This colony uses level damage resistance.");
             }else{
-                o.theme=(SheetTheme)Select("Default theme",(int)o.theme,"Moonrise","Ember","Classic");
-                Toggle("Show saving throw results above pawns",ref o.showSaveText);
-                Toggle("Keep and display saving throw history",ref o.showSaveHistory);
+                o.theme=(SheetTheme)Select("RRHelp_theme","Default theme",(int)o.theme,"Moonrise","Ember","Classic");
+                Toggle("RRHelp_showSaveText","Show saving throw results above pawns",ref o.showSaveText);
+                Toggle("RRHelp_showSaveHistory","Keep and display saving throw history",ref o.showSaveHistory);
                 Note("Stores the last 200 rolls per colony. Disabling history pauses recording and hides saved rolls without changing outcomes.");
             }
             height=y+12;
