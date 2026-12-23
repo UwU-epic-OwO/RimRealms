@@ -13,7 +13,6 @@ public sealed partial class OriginComp
     // A mixed child can claim one tradition. Biological effects stay on the genes.
     static readonly Dictionary<string,string[]> paths=new(){
         ["Loxodon"]=new[]{"Loxodon"},["Tabaxi"]=new[]{"Tabaxi"},["Shifter"]=new[]{"Shifter"},
-        ["Ratkin"]=new[]{"Ratkin"},["Milira"]=new[]{"Milira"},["Wolfein"]=new[]{"Wolfein"},
         ["Human"]=new[]{"Artisan","Scholar","Scout"},
         ["Dwarf"]=new[]{"Dwarf"},["Halfling"]=new[]{"Halfling"},["Orc"]=new[]{"Orc"},
         ["Goliath"]=new[]{"Cloud","Fire","Frost","Hill","Stone","Storm"},
@@ -22,6 +21,7 @@ public sealed partial class OriginComp
         ["Elf"]=new[]{"High","Wood","Drow"},["Gnome"]=new[]{"Forest","Rock"},
         ["Tiefling"]=new[]{"Infernal","Abyssal","Chthonic"}
     };
+    static readonly Dictionary<string,string[]> alliedPaths=AlliedFolk.Profiles.Keys.ToDictionary(x=>x,x=>new[]{x});
     string chosenFamily,chosenPath;
     internal bool ExternalHeritage=>Caster.genes?.Xenotype?.modContentPack?.PackageIdPlayerFacing
         ?.Equals("JoeOwnage.5eXenos",StringComparison.OrdinalIgnoreCase)==true;
@@ -69,7 +69,7 @@ public sealed partial class OriginComp
             if(family=="Elf")return Caster.genes.Xenotype.defName=="Joe_DarkElf_Xeno"?joeDark:joeWood;
             if(family=="Dragonborn")return joeRed;
         }
-        return paths[family];
+        return alliedPaths.TryGetValue(family,out var allied)?allied:paths[family];
     }
     internal string Lineage(string family){
         var options=OptionsForFamily(family);
@@ -95,7 +95,7 @@ public sealed partial class OriginComp
         "Goliath" or "Aasimar" or "Dragonborn"=>GiantDescription(family,path),
         "Elf" or "Tiefling" or "Gnome"=>LineageMagicDescription(family,path),
         "Loxodon" or "Tabaxi" or "Shifter"=>JoeDescription(family,path),
-        "Ratkin" or "Milira" or "Wolfein"=>AlliedFolk.Text(family,"Traits"),
+        _ when AlliedFolk.Known(family)=>AlliedFolk.Text(family,"Traits"),
         _=>FolkDescription(family,path)
     };
     internal bool ReplacesFire=>!ExternalHeritage && HasHeritage("Dragonborn") && Lineage("Dragonborn")!="Red" &&
@@ -108,6 +108,8 @@ public sealed partial class OriginComp
         Scribe_Values.Look(ref naturalColors,"rrNaturalColors");
         Scribe_Values.Look(ref haloEnabled,"rrHaloEnabled");
         Scribe_Values.Look(ref warrenEnd,"rrWarrenEnd");
+        Scribe_Values.Look(ref folkEnd,"rrFolkPowerEnd");
+        Scribe_Values.Look(ref folkForm,"rrFolkPowerFamily");
         Scribe_Values.Look(ref howlEnd,"rrHowlEnd");
         ExposeFolk();
         ExposeJoe();

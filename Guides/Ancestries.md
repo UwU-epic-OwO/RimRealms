@@ -8,17 +8,21 @@ Optional content pack for Biotech. See the [Core compatibility guide](Compatibil
 
 ## Workshop ancestries in Core (development branch)
 
-Install a race mod with its own dependencies. Core recognizes the actual race definition on existing and newly generated pawns. You can play these three homebrew traditions without RimRealms Ancestries or Bestiary. The original mods handle their bodies, visuals, factions, reproduction and existing abilities.
+Install a race mod with its own dependencies. Core recognizes the actual race definition on existing and newly generated pawns. You can play these seven homebrew traditions without RimRealms Ancestries or Bestiary. The original mods handle their bodies, visuals, factions, reproduction and existing abilities.
 
 | Provider | Colony trait | Martial power |
 |---|---|---|
 | [NewRatkinPlus](https://steamcommunity.com/sharedfiles/filedetails/?id=1578693166) | Warren Keeper speeds mining and plant work by 20%. | **Warren Run** gives 75% faster movement and 35% less incoming damage for 6 seconds. |
 | [Milira Race](https://steamcommunity.com/sharedfiles/filedetails/?id=3256974620) | Celestial Scholar speeds research by 20%. | **Dawn Mantle** grants 8 temporary HP per proficiency point for 30 seconds. Only the higher temporary HP pool applies. Milian machines are excluded. |
 | [Wolfein Race](https://steamcommunity.com/sharedfiles/filedetails/?id=3473140562) | Long Stride increases movement speed by 8%. | **Pack Howl** gives the caller and standing, visible allies of their faction within 8 cells 35% more melee damage for 12 seconds. Multiple howls refresh the effect. |
+| [Kiiro Race](https://steamcommunity.com/sharedfiles/filedetails/?id=2988200143) | Green Paw speeds plant work by 20%. | **Cat’s Flurry** cuts melee cooldowns by 40% and stagger duration by 75% for 8 seconds. |
+| [Rabbie the Moonrabbit](https://steamcommunity.com/sharedfiles/filedetails/?id=1837246563) | Arcology Builder speeds construction by 20%. | **Moonlit Volley** halves aim time and shortens ranged cooldowns by 30% for 10 seconds. Automatic use requires a ranged weapon and a visible enemy. |
+| [Kurin HAR Edition](https://steamcommunity.com/sharedfiles/filedetails/?id=2326430787) | Silver Tongue raises negotiation ability by 20%. | **Foxfire Veil** reveals hidden enemies within 9 cells through walls and reduces incoming damage by 35% for 8 seconds. Automatic use waits for a hidden enemy. |
+| [Bun Race](https://steamcommunity.com/sharedfiles/filedetails/?id=2108324996) | Trail Forager increases caravan foraging by 25%. | **Spring Step** doubles speed and reduces trap spring chance by 90% for 6 seconds. The automatic trigger requires movement. |
 
 Open **Attributes → Ancestry** to inspect your tradition. Use the **Martial** tray to activate a power or right-click to configure automatic use. Each power has uses equal to proficiency (minimum two). Each use recovers separately after 24 colony hours.
 
-**中文说明**　安装相应种族及其前置后，核心模组会识别现有和新生成的角色，无需安装血脉或图鉴扩展。鼠族擅长采矿和种植，可用「鼠巢疾奔」脱险。米莉拉研究速度更快，可用「破晓护幕」保护自己。沃芬族跑得更快，可用「群狼长啸」强化附近友军的近战伤害。打开属性页查看血脉，在武技栏右键设置自动使用。
+**中文说明**　安装相应种族及其前置后，核心模组会识别现有和新生成的角色，无需安装血脉或图鉴扩展。鼠族擅长采矿和种植，可用「鼠巢疾奔」脱险。米莉拉研究速度更快，可用「破晓护幕」保护自己。沃芬族跑得更快，可用「群狼长啸」强化附近友军的近战伤害。绮罗族擅长种植，用「猫之连击」缩短近战冷却。月兔擅长建造，用「月光齐射」加快瞄准和射击。魅狐擅长谈判，用「狐火护幕」识破隐形并减伤。兔族擅长远行觅食，用「轻盈跃步」快速通过陷阱区。打开属性页查看血脉，在武技栏右键设置自动使用。
 
 ## Playable ancestries
 

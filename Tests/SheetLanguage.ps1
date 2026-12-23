@@ -8,7 +8,7 @@ function Read-GameLanguage($folder){
  $lang.keyedReplacements=[Verse.LoadedLanguage].GetField('keyedReplacements').FieldType::new()
  foreach($file in Get-ChildItem "$root/Languages/$folder/Keyed/*.xml"){
   foreach($node in ([xml](Get-Content $file -Raw -Encoding utf8)).LanguageData.ChildNodes){
-   if($node.Name -notlike 'RRText_*' -and $node.Name -notmatch '^RR_(Ratkin|Milira|Wolfein)'){continue}
+   if($node.Name -notlike 'RRText_*' -and $node.Name -notmatch '^RR_(Ratkin|Milira|Wolfein|Rabbie|Bun|Kiiro|Kurin)'){continue}
    $v=[Runtime.CompilerServices.RuntimeHelpers]::GetUninitializedObject([Verse.LoadedLanguage+KeyedReplacement])
    $v.value=$node.InnerText.Replace('\n',"`n")
    $lang.keyedReplacements.Add($node.Name,$v)
@@ -35,8 +35,9 @@ $origin=$a.GetType('RimDND.OriginComp')
 $flags=[Reflection.BindingFlags]'NonPublic,Static'
 $paths=$origin.GetField('paths',$flags).GetValue($null)
 $describe=$origin.GetMethod('HeritageText',$flags)
-foreach($family in $paths.Keys){
- if($family -in 'Ratkin','Milira','Wolfein'){
+$allies=$origin.GetField('alliedPaths',$flags).GetValue($null)
+foreach($family in @($paths.Keys)+@($allies.Keys)){
+ if($allies.ContainsKey($family)){
   Assert-Translated $family | Out-Null
   # Provider powers use live Verse keyed strings instead of milestone templates.
   foreach($suffix in 'Traits','Power','Auto','Effect'){

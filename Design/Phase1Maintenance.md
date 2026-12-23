@@ -27,7 +27,9 @@ The native RimWorld 1.7 Biotech roster now has the following endogene totals. Hy
 
 ### Optional alien races
 
-Run `Tests/CreatureDownloads.ps1 -Items 839005762,2988801276,1578693166,3256974620,3473140562` with the IDs passed as strings in PowerShell. Use Harmony, Royalty, Biotech, HAR, Ancot Library, NewRatkinPlus, Milira, Wolfein and Core. Test with and without both RimRealms add-ons. Run the smoke build with `-quicktest -rimdndclass -rrframeworks -rrheritage -rrpaths -rrallied`, then replace `-quicktest` with `-rrmoduleload -rimdndreload` in the same isolated profile. The native checks include color restoration, Halo Light and Silver Dragonborn temperature tolerance.
+Run `Tests/CreatureDownloads.ps1 -Items 839005762,2988801276,1578693166,3256974620,3473140562,2988200143,1837246563,2326430787,2108324996` with the IDs passed as strings in PowerShell. Use Harmony, Royalty, Biotech, HAR, Ancot Library, NewRatkinPlus, Milira, Wolfein, Kiiro, Rabbie, Kurin HAR Edition, Bun and Core. Test with and without both RimRealms add-ons. Run the smoke build with `-quicktest -rimdndclass -rrframeworks -rrheritage -rrpaths -rrallied -rrextrafolk`, then replace `-quicktest` with `-rrmoduleload -rimdndreload` in the same isolated profile. The native checks include color restoration, Halo Light and Silver Dragonborn temperature tolerance.
+
+Follow up on MoeLotl (3292351432), Miho (2816826107) and Revia HAR (2020041005) when 1.7 builds or verified ports are available. The upstream downloads checked here advertised through 1.6. Confirm the actual owning package and race definitions before enabling powers, particularly for Miho machines and Revia xenotypes.
 
 ## Pack boundaries
 

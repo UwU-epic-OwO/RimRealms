@@ -37,7 +37,7 @@ public sealed partial class AttributeTab
             "Cloud"=>FeatureArt.Haste,"Fire"=>FeatureArt.Fireball,"Frost"=>FeatureArt.Ray,
             "Stone"=>FeatureArt.Armor,"Storm"=>FeatureArt.Bolt,_=>FeatureArt.Surge},
         "Aasimar"=>path=="Heavenly Wings"?FeatureArt.Haste:path=="Inner Radiance"?FeatureArt.Boon:FeatureArt.Evocation,
-        "Ratkin"=>FeatureArt.Haste,"Milira"=>FeatureArt.Recovery,"Wolfein"=>FeatureArt.Style,
+        _ when AlliedFolk.Profiles.TryGetValue(family,out var entry)=>entry.Art,
         "Tabaxi"=>FeatureArt.Haste,"Loxodon"=>48,"Shifter"=>FeatureArt.Surge,
         "Dwarf"=>FeatureArt.Armor,"Orc"=>FeatureArt.Surge,"Halfling"=>48,
         "Human"=>path=="Scholar"?FeatureArt.Book:path=="Scout"?FeatureArt.Haste:FeatureArt.Training,

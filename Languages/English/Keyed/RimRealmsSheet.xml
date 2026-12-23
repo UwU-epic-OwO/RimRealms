@@ -70,4 +70,24 @@
   <RR_ColdScales>Your scales lower your minimum comfortable temperature by 20 °C.</RR_ColdScales>
   <RR_WarmScales>Your scales raise your maximum comfortable temperature by {0} °C.</RR_WarmScales>
   <RR_PawnYears>{0} years</RR_PawnYears>
+  <RRText_Kiiro>Kiiro</RRText_Kiiro>
+  <RR_KiiroTraits>Green Paw · Work with plants 20% faster.</RR_KiiroTraits>
+  <RR_KiiroPower>Cat’s Flurry</RR_KiiroPower>
+  <RR_KiiroEffect>For 8 seconds, melee cooldowns are 40% shorter and staggers last 75% less time.</RR_KiiroEffect>
+  <RR_KiiroAuto>When a hostile approaches within 2 / 3 / 4 cells.</RR_KiiroAuto>
+  <RRText_Rabbie>Rabbie</RRText_Rabbie>
+  <RR_RabbieTraits>Arcology Builder · Build 20% faster.</RR_RabbieTraits>
+  <RR_RabbiePower>Moonlit Volley</RR_RabbiePower>
+  <RR_RabbieEffect>For 10 seconds, aim in half the time and reduce ranged attack cooldowns by 30%.</RR_RabbieEffect>
+  <RR_RabbieAuto>With a ranged weapon equipped, trigger on a visible enemy within 12 / 20 / 30 cells.</RR_RabbieAuto>
+  <RRText_Kurin>Kurin</RRText_Kurin>
+  <RR_KurinTraits>Silver Tongue · Negotiation ability increases by 20%.</RR_KurinTraits>
+  <RR_KurinPower>Foxfire Veil</RR_KurinPower>
+  <RR_KurinEffect>Reveal hidden enemies within 9 cells, even through walls. Take 35% less damage for 8 seconds.</RR_KurinEffect>
+  <RR_KurinAuto>Only when a hidden enemy is within 4 / 6 / 9 cells.</RR_KurinAuto>
+  <RRText_Bun>Bun</RRText_Bun>
+  <RR_BunTraits>Trail Forager · Gather 25% more food while foraging on a caravan.</RR_BunTraits>
+  <RR_BunPower>Spring Step</RR_BunPower>
+  <RR_BunEffect>For 6 seconds, move twice as fast and reduce trap spring chance by 90%.</RR_BunEffect>
+  <RR_BunAuto>While moving, trigger when a hostile is within 6 / 9 / 12 cells.</RR_BunAuto>
 </LanguageData>

@@ -68,9 +68,15 @@ public sealed partial class GameProbe
         {
             ("Ratkin", "Ratkin", "warrenRun"),
             ("Milira_Race", "Milira", "dawnMantle"),
-            ("Wolfein_Race", "Wolfein", "packHowl")
+            ("Wolfein_Race", "Wolfein", "packHowl"),
+            ("Kiiro_Race","Kiiro","kiiroFlurry"),
+            ("Rabbie","Rabbie","moonVolley"),
+            ("Kurin_Race","Kurin","foxFireVeil"),
+            ("Alien_BunTribe","Bun","springStep")
         };
         foreach(var (race,family,id) in cases){
+            bool extra=family is "Kiiro" or "Kurin" or "Rabbie" or "Bun";
+            if(extra && !GenCommandLine.CommandLineArgPassed("rrextrafolk"))continue;
             var kind=DefDatabase<PawnKindDef>.AllDefs.FirstOrDefault(k=>k.race?.defName==race && k.RaceProps.Humanlike &&
                 !k.defName.ToLowerInvariant().Contains("leader"));
             check(kind!=null,"Provider kind "+race);
@@ -88,10 +94,20 @@ public sealed partial class GameProbe
                 action.Use();
             }
             check(c.Charges(id,2)==1,"Single use "+id);
+            if(extra){
+                check(c.PowerLines(true).Any(line=>line.Contains(action.Name)),"Effect timer "+id);
+                if(!reload)c.SetMode(id,AutoMode.Cautious);
+                check(c.Mode(id)==AutoMode.Cautious,"Autocast policy "+id);
+            }
             check(family switch{
                 "Ratkin"=>c.AlliedFactor("MoveSpeed")==1.75 && c.AlliedFactor("MiningSpeed")==1.2,
                 "Milira"=>c.AlliedFactor("ResearchSpeed")==1.2 && c.Actions().Single(a=>a.Id==id).Disabled!=null,
-                _=>c.AlliedFactor("MeleeDamageFactor")==1.35
+                "Kiiro"=>c.AlliedFactor("PlantWorkSpeed")==1.2 && c.AlliedFactor("MeleeCooldownFactor")==.6,
+                "Rabbie"=>c.AlliedFactor("ConstructionSpeed")==1.2 && c.AlliedFactor("AimingDelayFactor")==.5,
+                "Kurin"=>c.AlliedFactor("NegotiationAbility")==1.2 && c.AlliedFactor("IncomingDamageFactor")==.65,
+                "Bun"=>c.AlliedFactor("ForagedNutritionPerDay")==1.25 && c.AlliedFactor("PawnTrapSpringChance")==.1,
+                "Wolfein"=>c.AlliedFactor("MeleeDamageFactor")==1.35,
+                _=>false
             },"Active "+id);
         }
         if(!Heritage.NativeEnabled)return;

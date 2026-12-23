@@ -70,4 +70,24 @@
   <RR_ColdScales>鳞甲使舒适温度下限降低 20°C。</RR_ColdScales>
   <RR_WarmScales>鳞甲使舒适温度上限提高 {0}°C。</RR_WarmScales>
   <RR_PawnYears>{0} 岁</RR_PawnYears>
+  <RRText_Kiiro>绮罗族</RRText_Kiiro>
+  <RR_KiiroTraits>绿爪巧手 · 植物工作速度提高 20%。</RR_KiiroTraits>
+  <RR_KiiroPower>猫之连击</RR_KiiroPower>
+  <RR_KiiroEffect>8 秒内，近战攻击冷却缩短 40%，硬直持续时间缩短 75%。</RR_KiiroEffect>
+  <RR_KiiroAuto>敌人接近至 2 / 3 / 4 格内时自动触发。</RR_KiiroAuto>
+  <RRText_Rabbie>月兔</RRText_Rabbie>
+  <RR_RabbieTraits>月城工匠 · 建造速度提高 20%。</RR_RabbieTraits>
+  <RR_RabbiePower>月光齐射</RR_RabbiePower>
+  <RR_RabbieEffect>10 秒内，瞄准时间减半，远程攻击冷却缩短 30%。</RR_RabbieEffect>
+  <RR_RabbieAuto>装备远程武器且 12 / 20 / 30 格内有可见敌人时自动触发。</RR_RabbieAuto>
+  <RRText_Kurin>魅狐</RRText_Kurin>
+  <RR_KurinTraits>巧舌如簧 · 谈判能力提高 20%。</RR_KurinTraits>
+  <RR_KurinPower>狐火护幕</RR_KurinPower>
+  <RR_KurinEffect>揭示 9 格内的隐形敌人，效果可穿墙。8 秒内受到的伤害降低 35%。</RR_KurinEffect>
+  <RR_KurinAuto>仅当 4 / 6 / 9 格内有隐形敌人时自动触发。</RR_KurinAuto>
+  <RRText_Bun>兔族</RRText_Bun>
+  <RR_BunTraits>沿途采集 · 远行队觅食量提高 25%。</RR_BunTraits>
+  <RR_BunPower>轻盈跃步</RR_BunPower>
+  <RR_BunEffect>6 秒内，移动速度翻倍，触发陷阱的概率降低 90%。</RR_BunEffect>
+  <RR_BunAuto>移动时，若 6 / 9 / 12 格内有敌人，则自动触发。</RR_BunAuto>
 </LanguageData>
