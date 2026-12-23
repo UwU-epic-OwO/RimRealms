@@ -31,7 +31,9 @@ internal static class Heritage
             Build("RR_Burly",1.06f,1.06f);
             Build("RR_Tall",1.16f,1.22f);
         }
-        new Harmony("rimrealms.heritage").Patch(AccessTools.Method(typeof(PregnancyUtility),"ApplyBirthOutcome"),
+        var h=new Harmony("rimrealms.heritage");
+        if(NativeEnabled)Longevity.Install(h);
+        h.Patch(AccessTools.Method(typeof(PregnancyUtility),"ApplyBirthOutcome"),
             postfix:new HarmonyMethod(typeof(Heritage),nameof(Born)));
     }
     internal static Vector3 Stature(Pawn p){
@@ -52,6 +54,7 @@ internal static class Heritage
     static void Born(Thing __result,Pawn geneticMother,Pawn father){
         if(__result is not Pawn child || child.genes==null || child.Dead ||
             geneticMother==null || father==null || child.GetComp<OriginComp>() is not OriginComp comp)return;
+        Longevity.Inherit(child,geneticMother,father);
         var left=Family(geneticMother);
         var right=Family(father);
         if(left==null || right==null)return;

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The archite cost keeps these adjustments out of ordinary gene extractors.
+       Only a single adjustment should apply to a child of mixed ancestry. -->
+  <GeneDef Name="RR_MetabolicBase" Abstract="True">
+    <iconPath>UI/Icons/Genes/Gene_ArchiteMetabolism</iconPath>
+    <displayCategory>Archite</displayCategory>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <biostatArc>1</biostatArc>
+    <exclusionTags><li>RR_MetabolicAdaptation</li></exclusionTags>
+  </GeneDef>
+  <GeneDef ParentName="RR_MetabolicBase">
+    <defName>RR_MetabolicAdaptation1</defName>
+    <label>ancestral metabolism I</label>
+    <description>Archites help the body draw more energy from food, offsetting the demands of inherited traits. Only one form of ancestral metabolism can be active at a time.</description>
+    <biostatMet>1</biostatMet>
+  </GeneDef>
+  <GeneDef ParentName="RR_MetabolicBase">
+    <defName>RR_MetabolicAdaptation2</defName>
+    <label>ancestral metabolism II</label>
+    <description>Archites help the body draw more energy from food, offsetting the demands of inherited traits. Only one form of ancestral metabolism can be active at a time.</description>
+    <biostatMet>2</biostatMet>
+  </GeneDef>
+  <GeneDef ParentName="RR_MetabolicBase">
+    <defName>RR_MetabolicAdaptation3</defName>
+    <label>ancestral metabolism III</label>
+    <description>Archites help the body draw more energy from food, offsetting the demands of inherited traits. Only one form of ancestral metabolism can be active at a time.</description>
+    <biostatMet>3</biostatMet>
+  </GeneDef>
+</Defs>

@@ -6,29 +6,37 @@
   </GeneDef>
   <GeneDef ParentName="RR_Outline">
     <defName>RR_Small</defName>
+    <displayCategory>Miscellaneous</displayCategory>
     <label>small stature</label>
-    <description>Carriers have a light frame and stand well below human height.</description>
+    <description>A light frame and short stature make it easier to duck under a blow.</description>
+    <statOffsets><MeleeDodgeChance>2</MeleeDodgeChance></statOffsets>
     <iconPath>UI/Icons/Genes/Gene_BodyThin</iconPath>
     <exclusionTags><li>RR_Frame</li></exclusionTags>
   </GeneDef>
   <GeneDef ParentName="RR_Outline">
     <defName>RR_Stocky</defName>
+    <displayCategory>Miscellaneous</displayCategory>
     <label>stocky stature</label>
-    <description>Carriers have a low center of gravity and a broad frame.</description>
+    <description>A broad frame and low center of gravity help carriers regain their footing after a hit.</description>
+    <statFactors><StaggerDurationFactor>0.75</StaggerDurationFactor></statFactors>
     <iconPath>UI/Icons/Genes/Gene_BodyFat</iconPath>
     <exclusionTags><li>RR_Frame</li></exclusionTags>
   </GeneDef>
   <GeneDef ParentName="RR_Outline">
     <defName>RR_Burly</defName>
+    <displayCategory>Miscellaneous</displayCategory>
     <label>burly stature</label>
-    <description>Carriers stand a little taller and broader than most humans.</description>
+    <description>Broad shoulders and powerful arms let carriers haul more in a single trip.</description>
+    <statFactors><CarryingCapacity>1.15</CarryingCapacity></statFactors>
     <iconPath>UI/Icons/Genes/Gene_BodyHulk</iconPath>
     <exclusionTags><li>RR_Frame</li></exclusionTags>
   </GeneDef>
   <GeneDef ParentName="RR_Outline">
     <defName>RR_Tall</defName>
+    <displayCategory>Miscellaneous</displayCategory>
     <label>giant stature</label>
-    <description>Carriers tower over other humans.</description>
+    <description>Carriers tower over other humans. Their great reach and strength help them haul heavy loads.</description>
+    <statFactors><CarryingCapacity>1.25</CarryingCapacity></statFactors>
     <iconPath>UI/Icons/Genes/Gene_BodyHulk</iconPath>
     <exclusionTags><li>RR_Frame</li></exclusionTags>
   </GeneDef>
@@ -51,8 +59,10 @@
   </GeneDef>
   <GeneDef ParentName="RR_Outline">
     <defName>RR_Tusks</defName>
+    <displayCategory>Miscellaneous</displayCategory>
     <label>ivory tusks</label>
-    <description>Two lower canines curve up above the lip.</description>
+    <description>Two lower canines curve up above the lip, making quick work of tough food.</description>
+    <statFactors><EatingSpeed>1.1</EatingSpeed></statFactors>
     <iconPath>UI/Icons/Genes/Gene_BodyHulk</iconPath>
     <renderNodeProperties>
       <li>

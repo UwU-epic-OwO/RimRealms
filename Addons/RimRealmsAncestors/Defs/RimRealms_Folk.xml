@@ -15,6 +15,7 @@
       <li>Beard_BushyOnly</li>
       <li>DarkVision</li>
       <li>ToxResist_Partial</li>
+      <li>RR_MetabolicAdaptation3</li>
     </genes>
   </XenotypeDef>
   <XenotypeDef>
@@ -30,6 +31,7 @@
       <li>Beard_NoBeardOnly</li>
       <li>Mood_Optimist</li>
       <li>StrongStomach</li>
+      <li>RR_MetabolicAdaptation2</li>
     </genes>
   </XenotypeDef>
   <XenotypeDef>
@@ -46,6 +48,7 @@
       <li>ElongatedFingers</li>
       <li>DarkVision</li>
       <li>PsychicAbility_Dull</li>
+      <li>RR_MetabolicAdaptation1</li>
     </genes>
   </XenotypeDef>
   <XenotypeDef>
@@ -64,6 +67,7 @@
       <li>Body_Hulk</li>
       <li>DarkVision</li>
       <li>Unstoppable</li>
+      <li>RR_MetabolicAdaptation2</li>
     </genes>
   </XenotypeDef>
 

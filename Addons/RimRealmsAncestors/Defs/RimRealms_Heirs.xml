@@ -15,6 +15,7 @@
       <li>Eyes_Gray</li>
       <li>DarkVision</li>
       <li>RimRealms_celestialBlood</li>
+      <li>RR_MetabolicAdaptation3</li>
     </genes>
   </XenotypeDef>
   <XenotypeDef>
@@ -34,6 +35,7 @@
       <li>Robust</li>
       <li>MinTemp_SmallDecrease</li>
       <li>MaxTemp_SmallDecrease</li>
+      <li>RR_MetabolicAdaptation1</li>
     </genes>
   </XenotypeDef>
 

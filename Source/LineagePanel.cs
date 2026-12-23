@@ -106,6 +106,8 @@ public sealed partial class AttributeTab
         if(previewFamily=="Tiefling")detail+="\n\nEmber scales resist "+(previewPath=="Abyssal"?"poison":previewPath=="Chthonic"?"necrotic damage":"fire")+".";
         if(c.ExternalHeritage && previewFamily=="Dragonborn")detail="Your xenotype supplies its own breath and defenses.";
         else if(c.ExternalHeritage)detail+="\n\nYour xenotype supplies its own genes and biological defenses.";
+        float longevity=Longevity.Factor(p);
+        if(longevity>1)detail+="\n\n"+"RR_AdultLongevity".Translate(longevity.ToString("0.###"));
         detail+="\n\n"+Milestones(previewFamily,previewPath);
         if(families.Length>1)detail+="\n\nChoose one tradition. Inherited genes from both parents remain in effect.";
         var body=new Rect(x,y+70,w,Math.Max(46,area.height-121));

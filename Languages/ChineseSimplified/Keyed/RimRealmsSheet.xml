@@ -42,4 +42,5 @@
   <RRText_SheetPatch_Exhale>拥有吐息基因时，吐息也会使用相同的元素。</RRText_SheetPatch_Exhale>
   <RRText_SheetPatch_Teleport>传送术</RRText_SheetPatch_Teleport>
   <RRText_SheetPatch_Circle>传送法阵</RRText_SheetPatch_Circle>
+  <RR_AdultLongevity>从生理年龄 18 岁起，衰老速度放缓，平时的 {0} 年相当于生理年龄增长 1 岁。儿童成长速度不变。</RR_AdultLongevity>
 </LanguageData>

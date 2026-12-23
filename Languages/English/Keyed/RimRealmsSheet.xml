@@ -42,4 +42,5 @@
   <RRText_SheetPatch_Exhale>With the breath gene, exhale the same element.</RRText_SheetPatch_Exhale>
   <RRText_SheetPatch_Teleport>TELEPORT</RRText_SheetPatch_Teleport>
   <RRText_SheetPatch_Circle>TELEPORTATION CIRCLE</RRText_SheetPatch_Circle>
+  <RR_AdultLongevity>From age 18, each biological year takes {0} normal years. Childhood is unchanged.</RR_AdultLongevity>
 </LanguageData>

@@ -4,26 +4,26 @@ Keep fixes and improvements to released systems on main. Phase 2 starts on phase
 
 ## Ancestries first
 
-Proposal for playtesting, not current gene effects. Starting metabolic efficiency sums use the RimWorld 1.7 Biotech definitions and the default native gene lists. Other mods, implanted genes and hybrids can change these totals. These are inherited endogenes, so an unrelated xenogerm should not erase ancestry.
+The native RimWorld 1.7 Biotech roster now has the following endogene totals. Hybrids inherit a roll of actual genes, so their metabolism varies. Xenogerms and other mods can also change it.
 
-| Ancestry | Current sum | Proposed adult lifespan relative to a Baseliner | Colony identity to test |
+| Ancestry | Metabolism | Adult years per normal year of aging | Selected traits in play |
 |---|---:|---:|---|
-| Dragonborn | −2 | 1× | Element-sensitive heat or cold tolerance. Keep breath and resistance from stacking with provider powers. |
-| Tiefling | −3 | 1.25× | Low-light work, tail dexterity and lineage-specific resistance. Avoid a second charge for the same resistance. |
-| Elf | −2 | 6× | Short, efficient sleep and sustained precision work. Reconsider Delicate for martial elves. |
-| Dwarf | −3 | 3.5× | Dust and toxin tolerance, underground comfort and resistance to stagger. |
-| Halfling | −2 | 1.75× | Efficient meals and food safety, lower carrying capacity from small stature. |
-| Gnome | −1 | 4× | Fine manipulation and precision assembly. Review Psychic Dull in light of innate magic. |
-| Orc | −3 | 1× | Carrying and recovery after exertion, distinct from the Adrenaline Rush ability. |
-| Aasimar | −3 | 1.75× | Controllable light and protection against radiant and necrotic damage. Avoid permanently revealing a hidden pawn. |
-| Goliath | −2 | 1× | Cold-adapted heavy labor with heat sensitivity. Allow a small food premium only if it buys real physical power. |
+| Dragonborn | 0 | 1× | Breath, scales and a horned crest |
+| Tiefling | 0 | 1.25× | Dark vision, tail and lineage defenses |
+| Elf | 0 | 6× | Dark vision and low sleep needs |
+| Dwarf | 0 | 3.5× | Toxin resistance and 25% shorter stagger |
+| Halfling | 0 | 1.75× | Strong stomach and +2 melee dodge rating |
+| Gnome | 0 | 4× | Elongated fingers, dark vision and +2 melee dodge rating |
+| Orc | −1 | 1× | 15% more carrying capacity and 10% faster eating |
+| Aasimar | 0 | 1.75× | Celestial blood, halo and dark vision |
+| Goliath | −1 | 1× | 25% more carrying capacity, cold tolerance and heat sensitivity |
 
-### Balancing rules
+### Inheritance and existing colonies
 
-- Aim for zero metabolic efficiency on the default roster, with −1 as a possible exception for unusually powerful bodies. Prefer rebalancing the individual traits to a generic positive metabolism gene that could be extracted and stacked. Never change the vanilla genes globally.
-- Test the vanilla LifespanFactor first. Check birthday conditions, frailty, fertility, age-related disease and compatibility with age mods separately. Keep childhood, growth moments and adult milestones on the RimWorld clock. Avoid multiplying lifespan and slowing the same biological clock a second time.
-- Keep genetics and learned lineage choices separate. Use one expressed lifespan profile per pawn, including hybrids. Do not apply the native profile on top of external lifespan genes. Preserve existing pawns, implants and gene records. Test with gene extraction, xenogerms, birth, vats, resurrection, transformation and loading older saves.
-- Measure actual daily nutrition at rest and doing work. Compare against a Baseliner and vanilla Biotech xenotypes with the same body size, age, activity and difficulty. Check mixed children for extreme metabolism and keep the stat explanation visible.
+- At biological age 18, aging slows by the listed factor. An Elf takes six normal adult years to age one biological year. Birthdays, age-related illness and fertility still use biological age. Chronological age and existing birthdays stay intact. The vanilla lifespan stat gets no second multiplier. An active aging curve or longevity gene takes precedence.
+- Each genetic parent contributes half their adult multiplier. A Dwarf and Elf have a child with a 4.75× multiplier regardless of the surrogate, growth vat or tradition chosen later. Other providers contribute 1× to this calculation and retain their own genes. Old hybrid records use genetic parents when possible, then equal shares for the distinct recorded origins. Ambiguous origins with external providers count as 1× in that fallback.
+- The three levels of ancestral metabolism share an exclusion tag. They have an archite cost and cannot enter ordinary gene extraction or random genepacks. A one-time upgrade supplies the matching gene to intact native genomes, including pawns carrying xenogerms. It leaves hybrids and edited endogenes alone.
+- Follow-up checks include third-party aging systems, resurrection and transformation. Future trait candidates include elemental temperature tolerance, distinct crafting bonuses and a controllable halo.
 
 ## Pack boundaries
 

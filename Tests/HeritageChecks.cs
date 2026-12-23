@@ -38,6 +38,29 @@ public sealed partial class GameProbe
         return (!expected || ModsConfig.IsActive("redmattis.bettergeneinheritance")) &&
             p.genes.GenesListForReading.Any(g=>g.def.defName=="RR_Halo")==expected;
     }
+    static void CheckLongevity(Pawn pawn,string label,float expected,Action<bool,string> check){
+        var age=pawn.ageTracker;
+        long before=age.AgeBiologicalTicks;
+        float rate=age.AgeBiologicalYears<18?1f:1f/expected;
+        float actual=Longevity.Factor(pawn);
+        check(Mathf.Approximately(actual,expected) && Mathf.Approximately(Longevity.AgeRate(pawn),rate),
+            $"{label} longevity {actual}×, age rate {Longevity.AgeRate(pawn)}");
+        // Run the stock age accumulator in isolation so growth and birthday events cannot alter the fixture.
+        const int interval=2520;
+        float ticks=(age.AgeBiologicalYears<1?age.ChildAgingMultiplier:age.AdultAgingMultiplier)*rate*interval;
+        HarmonyLib.AccessTools.Method(typeof(Pawn_AgeTracker),"TickBiologicalAge").Invoke(age,new object[]{interval});
+        long elapsed=age.AgeBiologicalTicks-before;
+        check(Math.Abs(elapsed-ticks)<=1.01f,$"{label} biological ticks {elapsed} of expected {ticks}");
+    }
+    static void CheckNativeBiology(Pawn p,string id,Action<bool,string> check){
+        int metabolism=p.genes.Endogenes.Where(g=>!g.Overridden).Sum(g=>g.def.biostatMet);
+        check(metabolism==(id is "Orc" or "Goliath"?-1:0),$"{id} endogene metabolism {metabolism}");
+        float factor=id switch{
+            "Elf"=>6f,"Gnome"=>4f,"Dwarf"=>3.5f,"Halfling" or "Aasimar"=>1.75f,"Tiefling"=>1.25f,_=>1f
+        };
+        CheckLongevity(p,id,factor,check);
+        check(Mathf.Approximately(p.GetStatValue(StatDefOf.LifespanFactor),1f),id+" avoids double lifespan scaling");
+    }
     void HeritageChecks(bool reload,Action<bool,string> check,Action<string> log){
         var map=Find.CurrentMap;
         XenotypeDef Def(string id)=>id=="Human"?XenotypeDefOf.Baseliner:DefDatabase<XenotypeDef>.GetNamed("RR_"+id);
@@ -51,8 +74,26 @@ public sealed partial class GameProbe
                     fixedBiologicalAge:26,allowPregnant:false,mustBeCapableOfViolence:true,forcedXenotype:Def(id)));
                 GenSpawn.Spawn(p,Spot(),map);
                 people.Add(p);
+                CheckNativeBiology(p,id,check);
                 check(p.genes.Xenotype==Def(id) && p.GetComp<OriginComp>().IsPerson && Ancestry.Of(p).Concept==id,"Roster "+id+" · "+Heritage.Stature(p));
             }
+            var elfGenes=people.First(p=>p.genes.Xenotype==Def("Elf")).genes;
+            var ageless=elfGenes.AddGene(DefDatabase<GeneDef>.GetNamed("Ageless"),true);
+            check(elfGenes.BiologicalAgeTickFactor==0,"Ageless takes precedence over Elven longevity");
+            elfGenes.RemoveGene(ageless);
+            check(Mathf.Approximately(elfGenes.BiologicalAgeTickFactor,1f/6),"Elven aging resumes after xenogene removal");
+            var dwarf=people.First(p=>p.genes.Xenotype==Def("Dwarf"));
+            var genesBefore=dwarf.genes.Endogenes.ToArray();
+            var adapter=genesBefore.Single(g=>g.def.defName.StartsWith("RR_MetabolicAdaptation"));
+            check(adapter.def.biostatArc>0 && !adapter.def.canGenerateInGeneSet,"Archite metabolism excluded from normal extraction and genepacks");
+            dwarf.genes.RemoveGene(adapter);
+            var edit=dwarf.genes.AddGene(DefDatabase<GeneDef>.GetNamed("RR_Halo"),false);
+            Longevity.Migrate(dwarf,dwarf.GetComp<OriginComp>());
+            check(!dwarf.genes.HasEndogene(adapter.def) && dwarf.genes.Endogenes.Contains(edit),"Migration preserves edited genomes");
+            dwarf.genes.RemoveGene(edit);
+            Longevity.Migrate(dwarf,dwarf.GetComp<OriginComp>());
+            Longevity.Migrate(dwarf,dwarf.GetComp<OriginComp>());
+            check(dwarf.genes.Endogenes.Count==genesBefore.Length && dwarf.genes.HasEndogene(adapter.def),"Pure ancestry migration is idempotent");
             gallery=new Gallery{pawns=people.ToArray()};
             Find.WindowStack.Add(gallery);
             // A Biotech world may replace the ordinary pirate faction entirely.
@@ -116,6 +157,14 @@ public sealed partial class GameProbe
             }finally{o.ancestryFactions=before;}
             return;
         }
+        if(gallery==null){
+            // Also run against pre-overhaul HeritageCheck saves. The old adults have no new serialized fields.
+            foreach(string id in ancestries.Skip(1)){
+                var member=map.mapPawns.AllPawnsSpawned.First(p=>p.genes?.Xenotype==Def(id) &&
+                    p.ageTracker.AgeBiologicalYears==26 && p.GetComp<OriginComp>()?.familyOrigins==null);
+                CheckNativeBiology(member,id,check);
+            }
+        }
         if(gallery!=null){
             if(GenCommandLine.CommandLineArgPassed("rrpaths")){
                 foreach(var p in gallery.pawns)p.GetComp<OriginComp>().CheckLineage(check,log);
@@ -160,6 +209,7 @@ public sealed partial class GameProbe
             log($"Infant {infant.ThingID} {Ancestry.Of(infant).Concept} spawned={infant.Spawned} relations="+
                 string.Join(",",infant.relations.DirectRelations.Select(r=>r.def.defName+" "+Ancestry.Of(r.otherPawn).Concept)));
         var child=infants.First(p=>Ancestry.Of(p).Concept=="Dragonborn / Tiefling");
+        CheckLongevity(child,"Dragonborn / Tiefling newborn",1.125f,check);
         if(GenCommandLine.CommandLineArgPassed("rrpaths")){
             if(gallery!=null){
                 check(child.GetComp<OriginComp>().HeritageName==null,"Mixed family awaits a single choice");
@@ -170,14 +220,19 @@ public sealed partial class GameProbe
                 GenSpawn.Spawn(grown,Spot(),map);
                 var adult=grown.GetComp<OriginComp>();
                 adult.familyOrigins=child.GetComp<OriginComp>().familyOrigins.ToList();
+                Longevity.Inherit(grown,gallery.pawns[8],gallery.pawns[7]);
                 check(adult.ChoosePath("Tiefling","Chthonic") && !adult.ChoosePath("Dragonborn","Green") &&
                     adult.LineageSpell("chill") && !adult.HasHeritage("Dragonborn") &&
                     adult.BreathDefense(DamageFamily.Necrotic)==1 && !adult.ReplacesFire,"Hybrid selects one path without missing genes being granted");
                 CheckBiotechFamily(map,grown,child,Spot,check);
+                CheckLongevity(grown,"Hybrid after path choice and gene implantation",1.125f,check);
                 gallery.Close();
                 CharacterSheet.Open(gallery.pawns[5],SheetPage.Creature);
             }else{
-                var hybrid=map.mapPawns.AllPawnsSpawned.First(p=>p.ageTracker.AgeBiologicalYears>18 && p.GetComp<OriginComp>()?.familyOrigins!=null).GetComp<OriginComp>();
+                var grown=map.mapPawns.AllPawnsSpawned.First(p=>p.ageTracker.AgeBiologicalYears>18 &&
+                    p.GetComp<OriginComp>()?.familyOrigins?.SequenceEqual(new[]{"Dragonborn","Tiefling"})==true);
+                CheckLongevity(grown,"Reloaded adult hybrid",1.125f,check);
+                var hybrid=grown.GetComp<OriginComp>();
                 check(hybrid.HeritageLocked && hybrid.LineageSpell("chill") && !hybrid.HasHeritage("Dragonborn"),"Single hybrid path persists");
                 var dragon=map.mapPawns.AllPawnsSpawned.First(p=>p.genes?.Xenotype?.defName=="RR_Dragonborn");
                 var c=dragon.GetComp<OriginComp>();
@@ -186,6 +241,12 @@ public sealed partial class GameProbe
                 check(orc.GetComp<OriginComp>().Charges("adrenalineRush",2)==1,"Unclassed charge persists");
             }
             var newborns=infants.ToArray();
+            CheckLongevity(newborns.First(p=>Ancestry.Of(p).Concept=="Dwarf / Elf"),"Surrogate birth",4.75f,check);
+            CheckLongevity(newborns.First(p=>Ancestry.Of(p).Concept=="Dragonborn / Elf / Tiefling"),
+                "Vat grandchild, equal shares per parent",3.5625f,check);
+            if(Ancestry.HasExternal("Elf"))
+                CheckLongevity(newborns.First(p=>p.genes.hybrid && Ancestry.Of(p).Concept=="Elf"),
+                    "Native and external Elf",3.5f,check);
             check(newborns.Any(p=>Ancestry.Of(p).Concept=="Dwarf / Elf" &&
                 p.relations.DirectRelations.Any(r=>r.def==PawnRelationDefOf.ParentBirth && Ancestry.Of(r.otherPawn).Concept=="Human")),
                 "Surrogate relation retained without passing her ancestry");

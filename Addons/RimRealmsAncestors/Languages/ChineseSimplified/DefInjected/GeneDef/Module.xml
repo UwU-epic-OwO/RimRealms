@@ -1,19 +1,25 @@
 <?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
+  <RR_MetabolicAdaptation1.label>血脉代谢 I</RR_MetabolicAdaptation1.label>
+  <RR_MetabolicAdaptation1.description>超凡微粒能帮助身体从食物中获取更多能量，抵消部分遗传特征带来的额外消耗。同时只能有一种血脉代谢基因生效。</RR_MetabolicAdaptation1.description>
+  <RR_MetabolicAdaptation2.label>血脉代谢 II</RR_MetabolicAdaptation2.label>
+  <RR_MetabolicAdaptation2.description>超凡微粒能帮助身体从食物中获取更多能量，抵消部分遗传特征带来的额外消耗。同时只能有一种血脉代谢基因生效。</RR_MetabolicAdaptation2.description>
+  <RR_MetabolicAdaptation3.label>血脉代谢 III</RR_MetabolicAdaptation3.label>
+  <RR_MetabolicAdaptation3.description>超凡微粒能帮助身体从食物中获取更多能量，抵消部分遗传特征带来的额外消耗。同时只能有一种血脉代谢基因生效。</RR_MetabolicAdaptation3.description>
   <RR_EmberScales.label>余烬鳞片</RR_EmberScales.label>
   <RR_EmberScales.description>这些鳞片通常使火焰伤害减半。龙裔和提夫林的血脉可以改变对应的伤害类型。同类抗性只生效一次。</RR_EmberScales.description>
   <RR_Small.label>小巧身材</RR_Small.label>
-  <RR_Small.description>身材轻巧，远比一般人矮小。</RR_Small.description>
+  <RR_Small.description>身材矮小轻巧，更容易俯身躲过迎面而来的攻击。</RR_Small.description>
   <RR_Stocky.label>敦实体格</RR_Stocky.label>
-  <RR_Stocky.description>体格宽厚，重心较低。</RR_Stocky.description>
+  <RR_Stocky.description>体格宽厚，重心较低，受到打击后能更快站稳脚跟。</RR_Stocky.description>
   <RR_Burly.label>魁梧体格</RR_Burly.label>
-  <RR_Burly.description>比大多数人更高大壮实。</RR_Burly.description>
+  <RR_Burly.description>肩背宽阔，双臂有力，一趟就能搬运更多物资。</RR_Burly.description>
   <RR_Tall.label>巨人体格</RR_Tall.label>
-  <RR_Tall.description>身高远超常人。</RR_Tall.description>
+  <RR_Tall.description>身高远超常人，臂长力大，能搬运更重的货物。</RR_Tall.description>
   <RR_Halo.label>天界光环</RR_Halo.label>
   <RR_Halo.description>头顶悬着一圈淡淡的金光。</RR_Halo.description>
   <RR_Tusks.label>象牙色獠牙</RR_Tusks.label>
-  <RR_Tusks.description>两颗下犬齿向上弯曲，探出嘴唇。</RR_Tusks.description>
+  <RR_Tusks.description>两颗下犬齿向上弯曲，探出嘴唇，啃起坚韧的食物也毫不费劲。</RR_Tusks.description>
   <RR_Crest.label>龙角</RR_Crest.label>
   <RR_Crest.description>两鬓长出向后弯曲、带有棱纹的琥珀色角。</RR_Crest.description>
   <RR_Marks.label>岩石斑纹</RR_Marks.label>

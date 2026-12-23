@@ -31,6 +31,7 @@
       <li>FireSpew</li>
       <li>RR_EmberScales</li>
       <li>MinTemp_SmallIncrease</li>
+      <li>RR_MetabolicAdaptation2</li>
     </genes>
   </XenotypeDef>
   <XenotypeDef>
@@ -47,6 +48,7 @@
       <li>Tail_Smooth</li>
       <li>DarkVision</li>
       <li>RR_EmberScales</li>
+      <li>RR_MetabolicAdaptation3</li>
     </genes>
   </XenotypeDef>
   <XenotypeDef>
@@ -63,6 +65,7 @@
       <li>DarkVision</li>
       <li>LowSleep</li>
       <li>Delicate</li>
+      <li>RR_MetabolicAdaptation2</li>
     </genes>
   </XenotypeDef>
 

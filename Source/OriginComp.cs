@@ -59,6 +59,7 @@ public sealed partial class OriginComp : ThingComp
         if (Scribe.mode == LoadSaveMode.LoadingVars) origin = Block.Unpack(packed);
         Scribe_Collections.Look(ref familyOrigins,"rrFamilyOrigins",LookMode.Value);
         Scribe_Values.Look(ref themeOverride,"rdSheetTheme",-1);
+        ExposeAncestry();
         ExposeConditions();
         ExposeScoreChoices();
         ExposeClass();
