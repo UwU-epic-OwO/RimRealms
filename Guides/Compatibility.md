@@ -12,12 +12,17 @@ The former RimDND package ID, assembly and save keys are unchanged. Replace any 
 
 **Where do I download it?** [RimRealms Core on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979) · [GitHub releases](https://github.com/UwU-epic-OwO/RimRealms/releases). Core needs Harmony and Vanilla Expanded Framework (VEF). The official content packs are optional.
 
+**Can I add RimRealms mid-save?** Yes. Back up the colony, enable [Core and its dependencies](../README.md#your-first-colony), then restart. Existing eligible pawns gain ability scores, which can change their stats even before you choose a class. Their skills, passions and backstories stay intact. Open **Attributes** on a colonist, save under a new name and reload to check your mod list. Keep the original backup for removal.
+
+- Existing colonies use level-based damage resistance. Experimental body-part HP is a new-game choice. If your colony predates the extra combat and illness saving throws, enable **Also apply these saves to older colonies** in World rules along with the groups you want. Spell saves work independently.
+- [Ancestries](Ancestries.md) needs Biotech. It leaves existing pawns alone and can introduce ancestries through new arrivals and children. [Bestiary](Bestiary.md) adds future wildlife and encounters without replacing existing animals. Keep each pack enabled once its content enters the save.
+
 | Status | What to expect |
 | --- | --- |
-| Tested features | Joe’s DnD Xenotypes, Giddy-Up 2 Continued, Facial Animation and Show Me Your Hands. See the specific features below. |
+| Tested features | Mooloh’s DnD Menagerie (17 species), Alpha Animals (10 species), Joe’s DnD Xenotypes, Giddy-Up 2 Continued, Facial Animation and Show Me Your Hands. See the specific features below. |
 | Experimental | Combat Extended handles its own projectiles, ammunition and melee criticals. Core contains the integration. Start with the default health model. |
 | Partial | Medieval Overhaul has creature mappings. These do not cover every medieval mod or weapon. Load CE before Tasty Armory when using both. The High Medieval arming sword passed our equipment check, but that pack logged a separate headscarf patch error. |
-| Unverified | RPG成长系统, 边缘仙路, 华夏, 联合轻工, 长征文化, 边缘星际 and individual Vanilla Expanded modules unless explicitly listed. Other leveling systems may multiply work speed, damage or health bonuses. |
+| Unverified | Dragons Descent on 1.7, RPG成长系统, 边缘仙路, 华夏, 联合轻工, 长征文化, 边缘星际 and individual Vanilla Expanded modules unless explicitly listed. Other leveling systems may multiply work speed, damage or health bonuses. |
 
 **Can I turn into a monster from another mod?** Yes. Search the form picker by creature or mod name. Wild Shape and Polymorph use beasts. Shapechange and True Polymorph also accept mapped monsters. Core can discover ordinary modded animals automatically. Enable **Limit modded forms to mapped creatures** to narrow the list. Search by power as well as species. Examples include the Forsaken Behemoth’s fire breath, the Displacer Beast’s Blur effect and the Faerie Dragon’s flight and euphoric haze. These powers come with Shapechange and True Polymorph. Individual forms receive selected abilities. 天慧龙 remains unverified. [How forms work](../Design/Transformations.md#modded-forms)
 
@@ -27,10 +32,15 @@ The former RimDND package ID, assembly and save keys are unchanged. Replace any 
 
 **下载地址**　[核心模组创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979) · [GitHub 离线包](https://github.com/UwU-epic-OwO/RimRealms/releases)。核心需要 Harmony 和 VEF。两个官方扩展均为选装。
 
-- **实测联动**　Joe’s DnD Xenotypes、Giddy-Up 2 Continued、Facial Animation、Show Me Your Hands。只装核心也能使用这些联动。
+**可以中途加入吗？** 可以。先备份存档，启用核心和前置模组，重启游戏。符合条件的小人会获得属性，即使没选职业也可能影响数值。技能、热情和背景保留。检查殖民者的「属性」，另存新档再读档确认。卸载时请恢复原备份。
+
+- 旧档沿用等级减伤，实验性部位生命值只能在开局选择。早于战斗和疾病豁免功能的存档，可在世界规则中勾选「对旧存档也启用以上豁免」及所需分组。法术豁免独立生效。
+- 族裔需要 Biotech，新来者和后代可能拥有新族裔。怪物图鉴会在后续加入野生生物和遭遇。两个扩展都不会替换已有小人或动物。存档用到扩展内容后请保持启用。
+
+- **实测联动**　Mooloh’s DnD Menagerie（17 种）、Alpha Animals（10 种）、Joe’s DnD Xenotypes、Giddy-Up 2 Continued、Facial Animation、Show Me Your Hands。只装核心也能使用这些联动。
 - **实验性兼容**　核心内置 CE 支持。弹药、弹道和近战暴击由 CE 处理。建议保留默认的等级减伤。
-- **部分支持**　Medieval Overhaul 已适配部分生物。其他中世纪模组需要逐个确认。VEF 是前置，原版拓展系列各模组仍须单独验证。
-- **尚未验证**　RPG成长系统、边缘仙路、华夏、联合轻工、长征文化、边缘星际。多个成长系统可能叠加伤害、工作速度和生命值。请附具体工坊链接或包 ID，方便复现。
+- **部分支持**　Medieval Overhaul 已适配远古巨魔和两种拟形怪的法术分类。其他中世纪模组需要逐个确认。VEF 是前置，原版拓展系列各模组仍须单独验证。
+- **尚未验证**　Dragons Descent（1.7）、RPG成长系统、边缘仙路、华夏、联合轻工、长征文化、边缘星际。多个成长系统可能叠加伤害、工作速度和生命值。请附具体工坊链接或包 ID，方便复现。
 - **能变天慧龙吗？**　暂未验证。识别物种、骑乘、变形和使用招牌技能是四件事。可变形态请以游戏内列表为准。
 - **护甲、难度等级和豁免怎么算？**　武器命中、掩体和护甲沿用环世界机制。法术豁免掷一枚 20 面骰，加上修正值，达到难度等级就算成功。例如掷出 11，加 4，刚好通过 DC 15。打开人物卡的「豁免检定」可查看记录。
 
@@ -38,7 +48,7 @@ The former RimDND package ID, assembly and save keys are unchanged. Replace any 
 
 Keep the official add-ons optional. **Core** supplies shared rules and compatibility for supported content from other mods. **Ancestries** and **Bestiary** supply new creatures, genes, artwork and encounters. Upgrade an older Bestiary alongside Core because the Medieval Overhaul profiles have moved to Core.
 
-* Joe’s xenotypes can use their supported lineage abilities without Ancestries. Ordinary baseliners retain their normal rules. Medieval Overhaul’s ancient troll and both mimic bodies receive spell classifications even without Bestiary.
+* [Joe’s DnD Xenotypes](https://steamcommunity.com/sharedfiles/filedetails/?id=3568994651) supports lineage abilities, [Warforged repairs and Undead rules](Ancestries.md) without Ancestries. Ordinary baseliners retain their normal rules. Medieval Overhaul’s ancient troll and both mimic bodies receive spell classifications even without Bestiary.
 * Facial Animation and Show Me Your Hands keep their normal human graphics. While a form or disguise replaces the pawn’s body, Core hides the original face and hands. Blur and invisibility also hide separately drawn hands so they cannot give away the pawn. Reverting restores the original appearance settings. The visual test also included Facial Animation Experimentals, UNAGI Facial Animation and its Biotech pack, Pumpkin hair and Nice Hands Retexture.
 * **Melee Animation** has a separate hand renderer. Core filters that renderer when the original pawn is hidden. Changing form during an active duel still needs testing.
 * Combat Extended support is experimental. Quick Toss uses CE ballistics, Precision Attack recognizes CE firearm verbs, and War Priest checks the magazine. CE retains control of ammunition. Champion uses CE’s melee critical roll. Mage Armor and physical spell penetration use CE’s steel plate ratings. [Test coverage and known gaps](../Design/CoreReleaseChecks.md) are tracked separately.

@@ -12,6 +12,10 @@ What if your RimWorld colony was also your D&D party? Give your cook a spellbook
 
 **Time Stop** gives your caster twelve seconds to move, shoot and cast. Every suspended projectile resumes together. [See more spells and the character builder](Design/Workshop/Showcase/).
 
+**Already playing a colony?** You can add Core mid-save. Back up first, check your colonists’ Attributes, then save under a new name and reload. [Existing saves and optional rules](Guides/Compatibility.md#compatibility-faq)
+
+**Built into Core** · [Mooloh’s DnD Menagerie](https://steamcommunity.com/sharedfiles/filedetails/?id=2751849453) (17 species), [Alpha Animals](https://steamcommunity.com/sharedfiles/filedetails/?id=1541721856) (10 species), [Joe’s DnD Xenotypes](https://steamcommunity.com/sharedfiles/filedetails/?id=3568994651) (lineage powers, Warforged and Undead) and [Medieval Overhaul](https://steamcommunity.com/sharedfiles/filedetails/?id=3219596926) (Ancient Troll and Mimics). Install the matching mod to use its integration. Neither RimRealms expansion is required. [What works with each mod](Guides/Compatibility.md#optional-mod-support-in-core)
+
 ## Your first colony
 
 1. **Install Core.** Back up your save and follow the [manual installation instructions](Guides/Development.md#manual-installation). Load Harmony, RimWorld Core, Vanilla Expanded Framework, then RimRealms. Restart the game.
