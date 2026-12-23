@@ -1,14 +1,24 @@
 # RimRealms – Dungeons & Drop Pods
 
-Extract the kit and open [index.html](index.html). The preview, gallery, stills and 720p trailer work offline. The page has no upload function. A source checkout may omit the video. The portable ZIP includes it.
+## Current Core description
 
-## Current Core update · v0.2.2
+Use [English](Showcase/Workshop-English.txt) or [简体中文](Showcase/Workshop-ChineseSimplified.txt) for the full Steam description. The [v0.3.1 change notes](Core-v0.3.1-Steam.txt) go in the update log. [Credits](Showcase/Credits.md) are linked from both descriptions.
+
+From a source checkout, run `python Design/Workshop/Showcase/preview.py` at the repository root. Open the printed HTML path to preview both languages with local artwork, switch to a narrow layout or copy the BBCode. The preview approximates Steam. The script checks UTF-8 size with Windows newlines, BBCode nesting, local assets and matching image order.
+
+Keep Time Stop first and the mounted Paladin beside character progression. Keep the expansion requirements with their examples. The FAQ covers installation and existing saves, creatures and races, then combat and appearance mods. Separate species recognition from playable forms, and identify experimental or unverified support. Review both languages together.
+
+## Previous kits
+
+The original [index.html](index.html) and Compatibility/Open-me.html contain historical copy. Use the current descriptions above for updates. The launch kit includes an offline gallery, stills and a 720p trailer. A source checkout may omit the video.
+
+### Core update · v0.2.2
 
 [Animated cover](RimRealms.gif) · [Author upload helper](../../Tools/WorkshopPreview/README.md)
 
 Wizard, Warlock and Magic Initiate spell choices are available under **Class features → Retrain character** for existing characters. This Core update also stabilizes targeting rings and corrects Time Stop at wide camera zooms. Ancestries and Bestiary are unchanged.
 
-## High magic showcase · v0.2.1
+### High magic showcase · v0.2.1
 
 [English Workshop text](Showcase/Workshop-English.txt) · [简体中文](Showcase/Workshop-ChineseSimplified.txt) · [Change notes](Showcase/Core-Change-Notes.txt) · [12 gallery GIFs](Showcase/)
 

@@ -1,72 +1,97 @@
-[h1]Twelve seconds. Eight raiders. One very busy Wizard.[/h1]
+[h1]One Wizard. Twelve seconds.[/h1]
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Time-Stop.gif[/img]
-Mara casts [b]Time Stop[/b]. She circles the raiders, alternating spells and charge rifle fire. Twelve projectiles hang in midair. When time resumes, all eight raiders get hit within a fifth of a second.
+[b]Time Stop[/b] lets Mara circle eight raiders with spells and a charge rifle. Every shot hangs in midair until time resumes.
 
-[b]RimRealms – Dungeons & Drop Pods[/b] brings Dungeons & Dragons (D&D / DnD) character building and real-time magic to RimWorld. Your colonists keep their skills, passions and backstories.
+[b]RimRealms – Dungeons & Drop Pods[/b] brings Dungeons & Dragons (D&D / DnD) to RimWorld in real time. Your doctor can heal across a firing line. Your miner can hold a doorway as a bear.
 
 [b]12 classes • 70 subclasses • 20 levels • 364 spellbook entries[/b]
-RimWorld 1.7 • English / 简体中文 • No DLC required for Core
-[url=https://youtu.be/KJo929rToOY]Watch The First Spark[/url] • [url=https://github.com/UwU-epic-OwO/RimRealms]Player guides[/url]
-
-[h2]Two optional expansions[/h2]
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860654172][b]RimRealms – Ancestries[/b][/url] adds nine inheritable xenotypes, lineage powers and mixed families. [b]Requires Biotech.[/b]
-
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860654502][b]RimRealms – Bestiary[/b][/url] adds eight monsters, four kinds of wild Skywyrm, caravan encounters and places to explore. [b]No DLC required.[/b]
-
-[h2]Creature and race support in Core[/h2]
-Install the matching mod. Neither expansion is required.
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2751849453]Mooloh’s DnD Menagerie[/url] (17 species) — Take flight as a Faerie Dragon or use a Displacer Beast’s Blur.
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=1541721856]Alpha Animals[/url] (10 species) — Breathe fire as a Forsaken Behemoth.
-Find these forms by mod name in [b]Shapechange[/b] or [b]True Polymorph[/b]. Wild Shape and ordinary Polymorph stay beast-only.
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3568994651]Joe’s DnD Xenotypes[/url] (Biotech) — Use lineage powers, repair Warforged with steel and turn hostile Undead. Joe’s Returning Soul handles their revival.
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3219596926]Medieval Overhaul[/url] has spell types for the Ancient Troll and both Mimics. Dragons Descent is unverified on 1.7.
+RimWorld 1.7 • English / 简体中文 • Harmony + VEF • No DLC required
+[b]Works mid-save.[/b] Back up first. See the FAQ for Joe’s, Menagerie, Alpha Animals, Medieval Overhaul and CE.
+[url=https://youtu.be/KJo929rToOY]Watch the trailer[/url] · [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/README.md]Player guides[/url]
 
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/build.png[/img]
-Open [b]Attributes[/b] on a colonist and choose a first class for free. Roll or buy six scores. Strength helps you haul and hit harder. Wisdom helps you stay calm.
+Select a colonist and open [b]Attributes → Choose class[/b]. Level one is free. Strength helps you haul and hit harder. Wisdom lowers your mental break threshold.
 
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Character-Builder.gif[/img]
-Earn XP through work and combat. Look ahead through all 20 levels, choose proficiencies and feats, or multiclass.
+Work and combat earn XP. Plan feats, proficiencies and multiclass builds all the way to level 20.
+
+[b]A mounted Paladin[/b]
+The rider is a Dragonborn from [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3568994651]Joe’s DnD Xenotypes[/url] (Biotech). At Paladin level 5, call a [b]Faithful Steed[/b] and ride it with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3674332861]Giddy-Up 2 - Continued[/url].
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/c753357355f61b5698f62f9d32dd7808f3363ae5/Design/Workshop/Compatibility/Faithful-Steed.gif[/img]
 
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/battle.png[/img]
-[b]Power Word Kill[/b] executes forms at 100 vitality or less. Above that, it deals 45 necrotic damage. Death Ward can save you.
-
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Power-Word-Kill.gif[/img]
-[b]Foresight[/b] improves attacks and saves, halves damage and warns of scheduled threats. [b]Prismatic Wall[/b] loses colors as layers break.
-
-With Bestiary, use [b]Shapechange[/b] to unleash a Skywyrm’s breath attack.
-
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Shapechange.gif[/img]
-[b]The raiders brought a Cleric[/b]
-About one in five eligible raiders gets a class. Small raids are exempt. Levels scale with your party. Adjust this in World rules. Recruits keep their level and can rebuild once before leveling.
-
-[h2]Prepare for the next raid[/h2]
-Prepare spells per class while undrafted between casts. Cantrips, innate and always-prepared spells cost no space.
+[b]The raiders brought a Cleric.[/b] About one in five eligible raiders gains a class. Levels scale with your party. Small raids are exempt. Recruits keep their level and get one rebuild before leveling up.
 
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Spellbook-and-Commands.gif[/img]
-Open [b]Martial[/b], [b]Spells[/b] or [b]Reactions[/b]. Right-click to set automatic use. Pause it without losing settings.
+Prepare spells while undrafted between casts. Right-click an ability to set auto-cast. For 31 spells, a slower ritual saves a slot. Material costs still apply.
+
+[b]Power Word Kill[/b] can execute a target at 100 vitality or less in its current form. Above 100 it deals 45 necrotic damage.
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Power-Word-Kill.gif[/img]
 
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/colony.png[/img]
-[b]Creation[/b] supplies materials. [b]Fabricate[/b] completes a bill using your crafter’s ingredients and skill.
-
+[b]Creation[/b] supplies materials. [b]Fabricate[/b] finishes a bill once your crafter gathers the ingredients. Quality still depends on their skill.
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Fabricate.gif[/img]
-Sneak past enemies with [b]Invisibility[/b], distract them with [b]Mirror Image[/b] or send a [b]Simulacrum[/b]. Install a [b]Clone[/b] vessel to revive at home.
+Teleport people and cargo between settlements. Install a [b]Clone[/b] vessel before you leave and wake up at home if you die on the road.
 
-Heal wounds without disturbing bionics, summon a miner or teleport cargo. [b]Wish[/b] for a legendary weapon and its owner might come looking.
+[h2]Two optional expansions[/h2]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860654172]RimRealms – Ancestries[/url] adds nine inheritable xenotypes, lineage powers and mixed families. [b]Requires Biotech.[/b]
 
-Slots return individually after 24 colony hours (six for pact slots) when rested and conscious. Long-term summons delay recovery until gone.
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860654502]RimRealms – Bestiary[/url] adds eight monsters, four kinds of wild Skywyrm, caravan encounters and dungeons. [b]No DLC required.[/b] Use [b]Shapechange[/b] to unleash a Skywyrm’s breath attack.
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Shapechange.gif[/img]
 
-[h2]Installation and compatibility[/h2]
-Load [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] → RimWorld Core and DLC → [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013]Vanilla Expanded Framework[/url] → RimRealms → optional expansions.
+[b]Can I ride a dragon too?[/b]
+With Bestiary and Giddy-Up, tame an adult Skywyrm, train Attack and use the mount order.
 
-[b]Also tested[/b] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3674332861]Giddy-Up 2 Continued[/url], Facial Animation and Show Me Your Hands.
-[b]Combat Extended?[/b] Experimental. Core includes the patch. CE controls ammunition and melee criticals.
-[b]Other RPG or medieval mods?[/b] Stat bonuses may stack. VEF is required, but support varies by expansion. Please include Workshop links when asking about a combination.
+[h2]FAQ • Getting started[/h2]
+[b]What do I need?[/b]
+Load [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] → RimWorld + active DLC → [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013]Vanilla Expanded Framework[/url] → RimRealms Core → optional packs.
 
-[b]Mid-save?[/b] Yes. Back up first. Existing pawns gain ability scores and keep their skills, passions and backstories. Check Attributes, save under a new name and reload. Older colonies can opt into combat and illness saves in World rules. Restore the backup to uninstall.
-[b]Performance?[/b] Tested with 30 colonists across two maps for two in-game years. Results depend on your mod list.
-[url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/Compatibility.md]Compatibility guide[/url] • [url=https://steamcommunity.com/sharedfiles/filedetails/discussions/3860218979]Bug reports and discussions[/url]
+[b]Can I add Core mid-save?[/b]
+Yes. Back up first. Pawns gain ability scores and keep their skills, passions and backstories. Check Attributes, save under a new name and reload. Restore the backup to uninstall.
+
+[b]Older colonies[/b] can opt into combat and illness saves in World rules. Experimental body-part HP requires a new game.
+
+[b]Can I disable classed raids?[/b]
+Yes. Open [b]World rules → World & creatures[/b].
+
+[b]Does D&D replace RimWorld combat?[/b]
+RimWorld still handles accuracy, cover and armor. Spells can call for a d20 save. Open [b]Saving throws[/b] to see the rolls.
+
+[b]How do spell slots come back?[/b]
+Slots return individually after 24 colony hours (six for pact slots) when rested and conscious. Long-term summons hold their slot until gone.
+
+[h2]FAQ • Creatures and races[/h2]
+[b]Built into Core.[/b] Add the matching mod and its dependencies. Neither expansion is required.
+
+[b]Joe’s DnD Xenotypes?[/b]
+Tabaxi can sprint. Crafters repair Warforged with steel. Clerics can turn hostile Undead. Joe’s Returning Soul handles revival.
+
+[b]Can I become a modded monster?[/b]
+Core recognizes 17 species from [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2751849453]Mooloh’s DnD Menagerie[/url] and 10 from [url=https://steamcommunity.com/sharedfiles/filedetails/?id=1541721856]Alpha Animals[/url]. Search by mod in [b]Shapechange[/b] or [b]True Polymorph[/b]. Try the Displacer Beast’s Blur or the Forsaken Behemoth’s fire breath. Some species are excluded.
+
+[b]Other creatures and races?[/b]
+Wild Shape and Polymorph include eligible beasts. Core reads modded backstories and animal stats. Racial powers need individual support. Dragons Descent is unverified on 1.7.
+
+[b]Does [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3219596926]Medieval Overhaul[/url] work?[/b]
+Partial support. Spells treat the Ancient Troll as a Giant and both Mimics as Monstrosities. None are playable forms.
+
+[b]Duplicate races or monsters?[/b]
+On Auto, Joe’s handles shared families. Bestiary prefers supported alternatives for its encounters. Other mods control their own spawns.
+
+[h2]FAQ • Combat and graphics[/h2]
+[b]Combat Extended (CE)?[/b]
+Experimental patch built into Core. CE handles ammo, ballistics and melee criticals. We recommend default level-based resistance.
+
+[b]Facial Animation or Show Me Your Hands?[/b]
+Both tested. Changing form hides your original face and hands until you revert.
+
+[b]Other RPG mods?[/b]
+Stat bonuses may stack. Check each pairing.
+
+[b]Performance?[/b]
+We tested 30 colonists on two maps for two game years. Results vary by mod list.
 
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/future.png[/img]
-We’re planning a custom storyteller, faction-specific adventurers, more spell effects and sounds, and an endgame crisis for parties that think they’ve seen everything.
+We’re planning a custom storyteller, faction-specific adventurers, richer spell effects and an endgame crisis.
 
-[url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Design/Workshop/Showcase/Credits.md]Credits, visual mods and attribution[/url]
+[url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/Compatibility.md]Compatibility details[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/discussions/3860218979]Report a bug[/url] · [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Design/Workshop/Showcase/Credits.md]Credits[/url]

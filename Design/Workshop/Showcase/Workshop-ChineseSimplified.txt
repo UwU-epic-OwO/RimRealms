@@ -1,73 +1,96 @@
-[h1]八个袭击者，十二秒，外加一个没闲着的法师。[/h1]
+[h1]一个法师，十二秒。[/h1]
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Time-Stop.gif[/img]
-玛拉施放[b]时间停止[/b]，绕着敌人跑了一圈，法术和电荷步枪轮番上阵。十二发弹丸和射线悬在空中。时间恢复后，对面八个人挨完这一轮，只用了零点二秒。
+玛拉施放[b]时间停止[/b]，绕到敌人侧翼，步枪和法术轮番上阵。时间恢复，半空中的弹丸和射线一齐飞出。
 
-[b]RimRealms · 地下城与空投舱[/b] 把《龙与地下城》（D&D / DnD）的角色养成和即时战斗带进《环世界》。小人原有的背景、技能和热情都在。
+[b]RimRealms · 地下城与空投舱[/b]让你在《环世界》里玩《龙与地下城》（D&D / DnD）。医生能隔着火线救人，矿工能变成熊堵门。没跑过团也能玩。
 
-[b]12 个职业 · 70 个子职 · 20 个等级 · 364 个法术书条目[/b]
-环世界 1.7 · 简体中文 / English · 核心模组无需 DLC
-[b]中文玩家交流 QQ 群：177795546[/b]
-[url=https://youtu.be/KJo929rToOY]观看预告片[/url] · [url=https://github.com/UwU-epic-OwO/RimRealms]GitHub 与游玩指南[/url]
-
-[h2]两个可选扩展[/h2]
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860654172][b]RimRealms · 族裔[/b][/url] 加入九种可遗传的异种，以及各自的血脉能力。[b]需要 Biotech。[/b]
-
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860654502][b]RimRealms · 怪物图鉴[/b][/url] 加入八种怪物、四种野生天穹龙、远行队遭遇和可探索的遗迹。[b]无需 DLC。[/b]
-
-[h2]核心内置的生物与种族联动[/h2]
-只需安装对应模组，无需族裔或怪物图鉴。
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2751849453]Mooloh’s DnD Menagerie[/url]（17 种）变成妖精龙飞上天空，或化身移位兽使用模糊术。
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=1541721856]Alpha Animals[/url]（10 种）变成 Forsaken Behemoth 喷吐烈焰。
-在[b]形体变化[/b]或[b]完全变形术[/b]中搜索模组名即可找到对应形态。荒野变形和普通变形术仍限野兽。
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3568994651]Joe’s DnD Xenotypes[/url]（需 Biotech）可使用血脉能力，用钢材修理战铸体，或驱散敌对亡灵。亡灵复活沿用 Joe 的 Returning Soul 机制。
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3219596926]Medieval Overhaul[/url] 已适配远古巨魔和两种拟形怪的法术分类。Dragons Descent 尚未在 1.7 验证。
+[b]12 个职业 · 70 个子职 · 20 级 · 法术书 364 项[/b]
+环世界 1.7 · 简体中文 / English · 需要 Harmony 和 VEF · 核心无需 DLC
+[b]老档先备份再加。[/b]CE、中世纪大修、种族和生物联动见下方问答。
+[url=https://youtu.be/KJo929rToOY]预告片[/url] · [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/QuickStart.zh-Hans.md]中文入门[/url] · 交流 QQ 群 177795546
 
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/build.png[/img]
-选中殖民者，在[b]属性[/b]里免费选首个职业。六项属性可掷骰或购点。
+选中殖民者，打开[b]属性 → 选择职业[/b]，第一级免费。力量影响搬运和近战伤害，感知能降低精神崩溃阈值。
 
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Character-Builder.gif[/img]
-干活和打仗都能赚经验。升级前可以一路看到 20 级，提前规划专长、熟练项和兼职路线。
+干活、打仗都赚经验。升级时可以一路看到 20 级，提前规划专长、熟练项和兼职路线。
+
+[b]想骑马上阵？[/b]这位龙裔来自 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3568994651]Joe’s DnD Xenotypes[/url]（需要 Biotech）。圣武士升到 5 级就能召唤[b]忠诚坐骑[/b]，配合 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3674332861]Giddy-Up 2 - Continued[/url] 即可骑乘。
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/c753357355f61b5698f62f9d32dd7808f3363ae5/Design/Workshop/Compatibility/Faithful-Steed.gif[/img]
 
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/battle.png[/img]
-[b]律令死亡[/b]按当前形态判定。活力不超过 100 点则处决，否则造成 45 点黯蚀伤害。防死结界能救命。
-
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Power-Word-Kill.gif[/img]
-[b]预见术[/b]让攻击更准、豁免更稳，受到的伤害减半，还能预警地图上已经排定的威胁。[b]虹光法墙[/b]每被击破一层，就会失去相应的颜色。
-
-装上[b]怪物图鉴[/b]后，还能用[b]形体变化[/b]变成天穹龙，朝对面的射击阵地来上一口吐息。
-
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Shapechange.gif[/img]
-[b]这次来的袭击者里有个牧师。[/b]
-约五分之一的合格袭击者有职业，小型袭击除外。等级随队伍成长。招募后保留等级，升级前可重选一次职业。
-
-[h2]总不能每次打架都暂停三十次吧？[/h2]
-解除征召后在施法间隙备法。各职业单算上限，戏法、天生和始终准备的法术不占名额。
+[b]这次来的袭击者里有个牧师。[/b]默认约五分之一符合条件的袭击者有职业，等级随队伍成长。小型袭击除外。招募后保留等级，下次升级前可重选一次职业。
 
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Spellbook-and-Commands.gif[/img]
-打开「武技」「法术」或「反应」，左键使用，右键设置自动施放。暂停自动施放会保留原设置。
+未征召且没在施法时可备法。右键技能可设置自动施放。31 个法术可选仪式施法，多花时间，省下法术位，材料照常消耗。
+
+[b]律令死亡[/b]看的是目标当前形态的活力。不超过 100 点，镰刀落下就能取命。超过 100 点则造成 45 点黯蚀伤害。
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Power-Word-Kill.gif[/img]
 
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/colony.png[/img]
-[b]造物术[/b]变出材料。[b]鬼斧神工[/b]瞬间完成订单，品质仍看工匠手艺。
-
+[b]造物术[/b]变出材料。[b]鬼斧神工[/b]让工匠备齐原料后瞬间完成订单，品质仍看手艺。
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Fabricate.gif[/img]
-用[b]隐形术[/b]潜入，用[b]镜影术[/b]干扰瞄准，让[b]拟像术[/b]帮忙。装好[b]克隆术[/b]容器，死在远方也能在家复活。
+传送法阵能连人带货送往其他聚落。出远门前装好[b]克隆术[/b]容器，就算死在半路也能在家醒来。
 
-土元素能挖矿，传送法阵能运货。用[b]祈愿术[/b]要一把传说武器，原主人答应了吗？
+[h2]两个可选扩展[/h2]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860654172]RimRealms · 族裔[/url] 加入九种可遗传的异种、血脉能力和混血后代。[b]需要生物科技（Biotech）。[/b]
 
-法术位独立恢复，普通法术位需 24 小时，契约法术位需 6 小时。到时须休息充足、意识清醒。长期召唤结束后才开始计时。
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860654502]RimRealms · 怪物图鉴[/url] 加入八种怪物、四种野生天穹龙、远行队遭遇和地牢。[b]无需 DLC。[/b]用[b]形体变化[/b]变成天穹龙，一口吐息扫过敌阵。
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Shapechange.gif[/img]
 
-[h2]安装与兼容[/h2]
-加载顺序为 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] → 游戏本体与 DLC → [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013]Vanilla Expanded Framework[/url] → RimRealms 核心 → 可选扩展。
+[b]也能骑龙吗？[/b]
+默认设置下，装好怪物图鉴和 Giddy-Up，驯服成年天穹龙并训练攻击即可。
 
-[b]其他实测联动[/b] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3674332861]Giddy-Up 2 Continued[/url]、面部动画、Show Me Your Hands。
-[b]CE 呢？[/b] 核心内置实验性兼容。弹药和近战暴击由 CE 处理。
-[b]其他成长模组[/b] 属性可能叠加，兼容性需逐个确认。
+[h2]常见问题 · 入门与存档[/h2]
+[b]要装什么？怎么排序？[/b]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] → 本体及已启用的 DLC → [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013]Vanilla Expanded Framework[/url] → RimRealms 核心 → 可选扩展。
 
-[b]能中途加入吗？[/b]可以。先备份。已有小人会获得属性，保留技能、热情和背景。检查属性后另存新档，再读档确认。旧档可在世界规则开启「对旧存档也启用以上豁免」。卸载请恢复备份。
-[b]性能[/b] 实测 30 人、双地图运行两年。表现因模组而异。
-[url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/Compatibility.md]兼容说明[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/discussions/3860218979]问题反馈与讨论[/url]
+[b]能中途加装或移除吗？[/b]
+可以中途加入，先备份。小人获得属性，保留技能、热情和背景。另存后读档确认。卸载请恢复备份。
+
+[b]老档[/b]可在世界规则启用战斗和疾病豁免。实验性部位生命值仅限新档。
+
+[b]能关闭袭击者职业吗？[/b]
+在「世界规则 → 世界与生物」里关闭即可。
+
+[b]命中和护甲也要掷骰吗？[/b]
+命中、掩体和护甲沿用环世界机制。法术豁免掷二十面骰，在人物卡「豁免检定」可查结果。
+
+[b]法术位怎么恢复？[/b]
+独立计时，普通 24 小时，契约 6 小时。到时须休息充足、意识清醒。长期召唤结束后才开始计时。
+
+[h2]常见问题 · 生物与种族[/h2]
+[b]核心内置适配。[/b]只需对应模组和前置，无需官方扩展。
+
+[b]Joe’s DnD Xenotypes 呢？[/b]
+猫族能冲刺，工匠可用钢材修理 Warforged。牧师能驱散敌对亡灵。亡灵复活沿用 Joe 的 Returning Soul。
+
+[b]能变成其他模组的怪物吗？[/b]
+核心能识别 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2751849453]Mooloh’s DnD Menagerie[/url] 的 17 种生物和 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=1541721856]Alpha Animals[/url] 的 10 种生物。部分可变形。在形体变化或完全变形术中搜模组名，试试移位兽的模糊术或 Forsaken Behemoth 的火焰吐息。
+
+[b]其他动物和种族呢？[/b]
+荒野变形和普通变形术可选符合条件的野兽。自动读取模组背景和动物数值，种族能力需单独适配。Dragons Descent 未在 1.7 验证。
+
+[b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3219596926]Medieval Overhaul[/url]（中世纪大修）呢？[/b]
+部分支持。法术判定时，远古巨魔算巨人，两种拟形怪算怪兽。不能变成这三种生物。
+
+[b]扩展会重复生成种族和怪物吗？[/b]
+自动模式下，重叠族裔由 Joe 生成。图鉴遭遇优先用已适配的生物。其他模组的生成规则不变。
+
+[h2]常见问题 · 战斗与外观[/h2]
+[b]兼容 Combat Extended（CE）吗？[/b]
+核心内置实验性补丁。弹药、弹道和近战暴击交给 CE 处理。建议保留默认的等级减伤。
+
+[b]面部和手部动画呢？[/b]
+Facial Animation 和 Show Me Your Hands 已实测。变形时隐藏原来的脸和手，复原后再显示。
+
+[b]能和其他成长模组一起玩吗？[/b]
+尚未验证，属性加成可能叠加。
+
+[b]性能怎么样？[/b]
+实测 30 人、双地图运行两年。表现因模组而异。
 
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/future.png[/img]
-后续计划有专属故事叙述者、更多法术音效与特效、派系冒险者和终局危机。
+后续计划有专属故事叙述者、派系冒险者、更多法术音效与特效和终局危机。
 
-[url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Design/Workshop/Showcase/Credits.md]制作、外观模组与版权声明[/url]
+[url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/Compatibility.md]兼容详情与已知限制[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/discussions/3860218979]问题反馈[/url] · [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Design/Workshop/Showcase/Credits.md]制作与版权声明[/url]
