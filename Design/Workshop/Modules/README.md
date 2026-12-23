@@ -5,7 +5,7 @@ Extract the entire kit and open [index.html](index.html). Select the pack and la
 ## Before launch
 
 1. Update [RimRealms Core](https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979) first. The two content packs rely on the matching Core. Test both pages while hidden.
-2. Create separate items titled **RimRealms – Ancestries** and **RimRealms – Bestiary**. Both require RimRealms Core. Mark Biotech as required DLC only for Ancestries. Core in development depends on Harmony. VEF is still required by v0.3.1. Neither pack requires the other.
+2. Create separate items titled **RimRealms – Ancestries** and **RimRealms – Bestiary**. Both require RimRealms Core. Mark Biotech as required DLC only for Ancestries. Core v0.3.2 requires Harmony. VEF is optional. Neither pack requires the other.
 3. Each module ZIP already includes the matching 1024 × 576 About/Preview.png. Install the refreshed module ZIP for upload. Do not place this promotional kit inside the game’s Mods directory. Cover.png is the full-resolution illustration.
 4. Upload the six numbered images from Gallery in order. Gallery-ZH has equivalent Chinese slides for a Chinese-language showcase. Pick one set to avoid duplicates. The last Bestiary image shows optional Giddy-Up and Joe’s content.
 5. Paste Text-en.txt or Text-zh.txt for an immediate page without hosted images. Illustrated-en.txt and Illustrated-zh.txt include banners and GIFs. Their URLs require public GitHub commit e7f0c8bed30770e6840be580d2818f197ed410d2. Keep this revision reachable when updating the repository. Do not add Media files to the gallery.

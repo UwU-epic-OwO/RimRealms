@@ -153,7 +153,13 @@ public sealed partial class GameProbe
             check(baby!=null && !baby.Dead,"Healthy live hybrid birth");
             check(HaloMatchesDraw(baby,"child",haloDraw),"First birth follows gene draw including implant policy");
         }
-        var child=map.mapPawns.AllPawnsSpawned.First(p=>p.ageTracker.AgeBiologicalYears<1 && Ancestry.Of(p).Concept=="Dragonborn / Tiefling");
+        // Keep this lazy. CheckBiotechFamily creates two additional infants below.
+        var infants=map.mapPawns.AllPawnsSpawned.SelectMany(p=>new[]{p,p.carryTracker?.CarriedThing as Pawn})
+            .Where(p=>p?.def==ThingDefOf.Human && p.genes!=null && p.ageTracker.AgeBiologicalYears<1);
+        foreach(var infant in infants)
+            log($"Infant {infant.ThingID} {Ancestry.Of(infant).Concept} spawned={infant.Spawned} relations="+
+                string.Join(",",infant.relations.DirectRelations.Select(r=>r.def.defName+" "+Ancestry.Of(r.otherPawn).Concept)));
+        var child=infants.First(p=>Ancestry.Of(p).Concept=="Dragonborn / Tiefling");
         if(GenCommandLine.CommandLineArgPassed("rrpaths")){
             if(gallery!=null){
                 check(child.GetComp<OriginComp>().HeritageName==null,"Mixed family awaits a single choice");
@@ -179,8 +185,7 @@ public sealed partial class GameProbe
                 var orc=map.mapPawns.AllPawnsSpawned.First(p=>p.genes?.Xenotype?.defName=="RR_Orc");
                 check(orc.GetComp<OriginComp>().Charges("adrenalineRush",2)==1,"Unclassed charge persists");
             }
-            var newborns=map.mapPawns.AllPawnsSpawned.Where(p=>p.def==ThingDefOf.Human &&
-                p.genes!=null && p.ageTracker.AgeBiologicalYears<1).ToArray();
+            var newborns=infants.ToArray();
             check(newborns.Any(p=>Ancestry.Of(p).Concept=="Dwarf / Elf" &&
                 p.relations.DirectRelations.Any(r=>r.def==PawnRelationDefOf.ParentBirth && Ancestry.Of(r.otherPawn).Concept=="Human")),
                 "Surrogate relation retained without passing her ancestry");

@@ -6,7 +6,7 @@
 
 What if your RimWorld colony was also your D&D party? Give your cook a spellbook, send a Druid to hold the door in bear form, and keep an eye out for raiders who brought their own Cleric.
 
-**In development for RimWorld 1.7.** [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979) · English and Simplified Chinese. Core requires [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077). [Vanilla Expanded Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013) is optional in the development build. VEF is required on v0.3.1. No DLC required.
+**In development for RimWorld 1.7.** [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979) · English and Simplified Chinese. Core requires [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077). [Vanilla Expanded Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013) is optional starting with v0.3.2. No DLC required.
 
 [![Time Stop suspends spells and rifle fire until the caster finishes circling the raiders](Design/Workshop/Showcase/Time-Stop.gif)](https://github.com/UwU-epic-OwO/RimRealms/releases/latest)
 

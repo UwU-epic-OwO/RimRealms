@@ -10,7 +10,7 @@ The former RimDND package ID, assembly and save keys are unchanged. Replace any 
 
 ## Compatibility FAQ
 
-**Where do I download it?** [RimRealms Core on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979) · [GitHub releases](https://github.com/UwU-epic-OwO/RimRealms/releases). Core needs Harmony. Vanilla Expanded Framework (VEF) is optional in development and required in v0.3.1. Keep VEF if another mod requires it or your save uses its content. Load it before RimRealms when present. The official content packs are optional.
+**Where do I download it?** [RimRealms Core on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979) · [GitHub releases](https://github.com/UwU-epic-OwO/RimRealms/releases). Core needs Harmony. Vanilla Expanded Framework (VEF) is optional starting with v0.3.2. Keep VEF if another mod requires it or your save uses its content. Load it before RimRealms when present. The official content packs are optional.
 
 **Can I add RimRealms mid-save?** Yes. Back up the colony, enable [Core and its dependencies](../README.md#your-first-colony), then restart. Existing eligible pawns gain ability scores, which can change their stats even before you choose a class. Their skills, passions and backstories stay intact. Open **Attributes** on a colonist, save under a new name and reload to check your mod list. Keep the original backup for removal.
 
@@ -30,7 +30,7 @@ The former RimDND package ID, assembly and save keys are unchanged. Replace any 
 
 ## 常见问题
 
-**下载地址**　[核心模组创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979) · [GitHub 离线包](https://github.com/UwU-epic-OwO/RimRealms/releases)。核心需要 Harmony。开发版可选装 VEF，v0.3.1 仍需要 VEF。其他模组或存档用到 VEF 时请保留，并排在 RimRealms 前。两个官方扩展均为选装。
+**下载地址**　[核心模组创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979) · [GitHub 离线包](https://github.com/UwU-epic-OwO/RimRealms/releases)。核心需要 Harmony。从 v0.3.2 起，VEF 为选装。其他模组或存档用到 VEF 时请保留，并排在 RimRealms 前。两个官方扩展均为选装。
 
 **可以中途加入吗？** 可以。先备份存档，启用核心和前置模组，重启游戏。符合条件的小人会获得属性，即使没选职业也可能影响数值。技能、热情和背景保留。检查殖民者的「属性」，另存新档再读档确认。卸载时请恢复原备份。
 

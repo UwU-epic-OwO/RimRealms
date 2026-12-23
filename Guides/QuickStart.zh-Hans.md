@@ -6,7 +6,7 @@
 
 ## 开局前
 
-适用于《环世界》1.7。依次加载 [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077)、游戏本体、你已启用的官方扩展和 RimRealms。开发版可选装 VEF，已发布的 v0.3.1 仍需要 VEF。核心模组无需任何 DLC。
+适用于《环世界》1.7。依次加载 [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077)、游戏本体、你已启用的官方扩展和 RimRealms。从 v0.3.2 起，VEF 为选装。核心模组无需任何 DLC。
 
 使用已有存档前，请先另存一份备份。游玩中途移除模组可能损坏存档。想恢复原来的玩法，请读回安装前的备份。
 

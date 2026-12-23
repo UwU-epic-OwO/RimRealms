@@ -1,0 +1,11 @@
+[b]RimRealms Core v0.3.2 — Vanilla Expanded Framework is now optional[/b]
+
+Harmony is now the only required mod for Core. If you use VEF, load it before RimRealms. Physical shields and energy bubbles from VEF are still recognized automatically.
+
+Only Core needs updating. Ancestries and Bestiary are unchanged. No new colony required.
+
+[b]RimRealms 核心 v0.3.2 — VEF 改为可选前置[/b]
+
+核心现在只需要 Harmony。使用 Vanilla Expanded Framework（VEF）的玩家请将它排在 RimRealms 之前。核心仍会自动识别 VEF 的实体盾牌和能量护盾。
+
+本次只需更新核心，族裔和怪物图鉴均无改动。无需重新开档。

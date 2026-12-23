@@ -1,10 +1,10 @@
 # RimRealms – Dungeons & Drop Pods
 
-## Next Core description
+## Core v0.3.2
 
-These drafts assume the optional VEF build. Keep VEF listed for v0.3.1. After uploading the new Core, remove VEF from the Steam required items and refresh the load orders on all three pages.
+After uploading Core v0.3.2, remove VEF from the Steam required items and refresh the load orders on all three pages.
 
-Use [English](Showcase/Workshop-English.txt) or [简体中文](Showcase/Workshop-ChineseSimplified.txt) for the full Steam description. The [v0.3.1 change notes](Core-v0.3.1-Steam.txt) go in the update log. [Credits](Showcase/Credits.md) are linked from both descriptions.
+Use [English](Showcase/Workshop-English.txt) or [简体中文](Showcase/Workshop-ChineseSimplified.txt) for the full Steam description. The [v0.3.2 change notes](Core-v0.3.2-Steam.txt) go in the update log. [Credits](Showcase/Credits.md) are linked from both descriptions.
 
 From a source checkout, run `python Design/Workshop/Showcase/preview.py` at the repository root. Open the printed HTML path to preview both languages with local artwork, switch to a narrow layout or copy the BBCode. The preview approximates Steam. The script checks UTF-8 size with Windows newlines, BBCode nesting, local assets and matching image order.
 

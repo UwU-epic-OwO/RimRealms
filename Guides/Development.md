@@ -10,7 +10,7 @@ Use a separate test profile and disposable saves for the developer tools and smo
 
 The repository includes the compiled Core mod for RimWorld 1.7. You can try it without a development environment.
 
-1. Back up your colony. Install [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077). [Vanilla Expanded Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013) is optional in the development build. VEF is required on v0.3.1.
+1. Back up your colony. Install [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077). [Vanilla Expanded Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013) is optional starting with v0.3.2.
 2. [Download the current source archive](https://github.com/UwU-epic-OwO/RimRealms/archive/refs/heads/main.zip) and extract it outside RimWorld. Create a folder named `RimRealms` inside the game's `Mods` folder.
 3. Copy the **About**, **Assemblies**, **Defs**, **Patches**, **Biotech**, **LoadFolders.xml**, **Languages** and **Textures** items along with **LICENSE** and **NOTICE.md** into that folder. Check that `Mods/RimRealms/About/About.xml` exists. Keep the optional packs and development files outside this folder.
 4. Enable Harmony, RimWorld Core and RimRealms in that order. Restart the game. Select a colonist and open **Attributes**.
