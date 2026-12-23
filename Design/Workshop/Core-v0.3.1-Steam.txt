@@ -1,0 +1,25 @@
+[b]RimRealms Core v0.3.1 — Rituals, reactions and safer saves[/b]
+
+Only Core needs updating. Ancestries and Bestiary are unchanged from v0.3.0.
+
+• All 31 rituals from the 2024 Player’s Handbook now support both fast casting and slot-free ritual casting. Right-click a prepared spell in the tray to choose the ritual. Material costs still apply.
+• Two new spells bring the spellbook to 364 entries. Scout through a tame animal with Beast Sense, or use Feign Death to protect an ally. Bleeding continues during Feign Death.
+• Counterspell now shares a reaction with Shield and Hellish Rebuke. Cast it manually or automatically, even during weapon recovery. Invisibility now blocks direct spell targeting unless the caster can see through it.
+• Ritual Caster now works for noncasters. Fey Touched and Shadow Touched grant spell choices. War Caster can use cantrips for opportunity attacks, and Spell Sniper extends ranged single-target spell attacks by 50%.
+• Elemental Adept now lets you choose one element, and Boon of Energy Resistance lets you choose two. Existing characters keep all five until you change those choices.
+• With Giddy-Up, Mounted Combatant grants 25% more weapon damage while riding and reduces combat damage to your mount by 25%.
+• Etherealness now lets you step through walls. With Biotech and Ancestries, eligible characters can choose a random new ancestry when reincarnated. Implants stay in place.
+• If a saved class choice can’t be read, progression pauses and the original class record is preserved. Check your mod versions before reloading.
+
+[b]简体中文 · RimRealms 核心模组 v0.3.1 — 仪式施法、战斗反应与存档保护[/b]
+
+本次只需更新核心模组。族裔和怪物图鉴与 v0.3.0 相同，无需重复下载。
+
+• 2024 版《玩家手册》中的 31 个仪式法术现已全部支持普通施法和仪式施法。右键点击技能栏中已准备的法术，即可用更长的施法时间换取零法术位消耗。施法材料仍需照常支付。
+• 法术书增至 364 项。新增「兽知术」和「假死术」，可以借助驯兽侦察，也可以让队友假死避敌。注意，假死期间仍会流血！
+• 「法术反制」与「护盾术」「炼狱叱喝」共用一次反应。武器攻击后的恢复期间也能手动或自动反制。隐身现在能躲过直接锁定，真视可以识破隐身。
+• 不会施法的角色也能通过「仪式施法者」学习仪式。「精类触碰」和「暗影触碰」可自选法术。「战地施法者」可用戏法发动借机攻击。「法术狙击手」使远程单体攻击法术的射程提高 50%。
+• 「元素大师」可选一种元素，「能量抗性恩惠」可选两种。旧存档中的角色保留原有五种元素的效果，直到玩家重新选择。
+• 启用 Giddy-Up 后，「骑乘战斗者」的武器伤害加成仅在骑乘时生效。骑手的武器伤害提高 25%，坐骑受到的战斗伤害降低 25%。
+• 「以太化」现在可以穿墙。同时启用 Biotech 和族裔模组后，符合条件的角色可在使用「转生术」时选择随机更换族裔，原有植入物会保留。
+• 如果当前版本无法读取存档中的职业选择，系统会暂停该角色的升级并保留原始职业记录。请检查模组版本后重新读档。
