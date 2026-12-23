@@ -31,6 +31,7 @@ internal readonly struct Ancestry
 
     internal static string Mapped(Def d){
         if(d==null || Creatures.Conflict(d))return null;
+        if(d is XenotypeDef x && AlliedFolk.Revian(x))return "Revia";
         if(d is ThingDef t && AlliedFolk.Family(t) is string ally)return ally;
         if(Creatures.Mapping(d) is { } profile)return profile.concept;
         return d is XenotypeDef && string.Equals(d.modContentPack?.PackageIdPlayerFacing,Joe,StringComparison.OrdinalIgnoreCase)

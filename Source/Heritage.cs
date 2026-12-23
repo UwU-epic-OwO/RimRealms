@@ -18,7 +18,10 @@ internal static class Heritage
 {
     // A provider can supply a playable lineage without installing our xenotypes.
     internal static readonly bool NativeEnabled=ModsConfig.BiotechActive && ModsConfig.IsActive("rimrealms.ancestors");
-    internal static readonly bool Enabled=NativeEnabled || ModsConfig.BiotechActive && ModsConfig.IsActive("JoeOwnage.5eXenos");
+    // During LoadingVars the gene tracker may not yet exist. Read the saved
+    // policy and charge fields before deciding which powers the pawn owns.
+    internal static readonly bool Enabled=NativeEnabled || ModsConfig.BiotechActive &&
+        (ModsConfig.IsActive("JoeOwnage.5eXenos") || ModsConfig.IsActive("FS.ReviaRaceBiotech"));
     static readonly Dictionary<GeneDef,Vector3> builds=new();
     static Heritage(){
         if(!ModsConfig.BiotechActive)return;

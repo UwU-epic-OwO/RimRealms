@@ -101,4 +101,14 @@
   <RR_MoeLotlEffect>Regenerate 6 points of your own fresh injuries per proficiency bonus. Leaves scars, disease and prosthetics alone. No charge is spent without healing. Cooldown 6 s.</RR_MoeLotlEffect>
   <RR_MoeLotlAuto>While drafted, wait until one of your own fresh wounds reaches 16 / 10 / 5 severity.</RR_MoeLotlAuto>
   <RR_BalmCooldown>Recovering · {0}</RR_BalmCooldown>
+  <RRText_Revia>Revia</RRText_Revia>
+  <RR_ReviaTraits>Foxshade · Hunting stealth increases by 20%.</RR_ReviaTraits>
+  <RR_ReviaPower>Blood Hunt</RR_ReviaPower>
+  <RR_ReviaEffect>For 12 seconds, move 25% faster and reduce melee attack cooldowns by 30%.</RR_ReviaEffect>
+  <RR_ReviaAuto>Trigger when a visible enemy with a fresh wound is within 6 / 9 / 12 cells.</RR_ReviaAuto>
+  <RRText_Monolyn>Monolyn</RRText_Monolyn>
+  <RR_MonolynTraits>Kindred Spirit · Social impact increases by 20%.</RR_MonolynTraits>
+  <RR_MonolynPower>Guardian Lantern</RR_MonolynPower>
+  <RR_MonolynEffect>Carry a light for 12 seconds. At activation, you and visible allies of your faction within 6 cells gain temporary HP equal to 5 times your proficiency bonus for the same duration. Only the stronger ward applies.</RR_MonolynEffect>
+  <RR_MonolynAuto>When you have no temporary HP, trigger on a visible enemy within 6 / 9 / 12 cells.</RR_MonolynAuto>
 </LanguageData>

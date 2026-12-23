@@ -205,7 +205,7 @@ public sealed partial class OriginComp
     public override void CompTickInterval(int delta)
     {
         if(warrenEnd!=0 || howlEnd!=0 || folkEnd!=0)ExpireAllied();
-        if(haloEnabled || HaloLit)UpdateHalo();
+        if(haloEnabled || HaloLit || LanternActive)UpdateHalo();
         TickConditions();
         // Even wild animals can carry magic. Test each effect's own state in
         // dispatch order so an earlier callback can still activate a later one.

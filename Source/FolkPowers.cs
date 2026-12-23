@@ -54,7 +54,7 @@ public sealed partial class OriginComp
             Count=!enabled?"Off":daily?$"{Charges(id,1)}/1":"On",Use=flip,
             Kind=daily?TrayKind.Reactions:TrayKind.Martial,Toggle=true,CanAuto=false
         };
-        if(AlliedFolk.Family(Caster.def) is string ally){yield return AlliedAction(ally);yield break;}
+        if(AlliedFolk.ForPawn(Caster) is string ally){yield return AlliedAction(ally);yield break;}
         if(HasHalo)yield return Toggle("haloLight","RR_HaloLight".Translate(),FeatureArt.Boon,
             "RR_HaloEffect".Translate(),haloEnabled,()=>{haloEnabled=!haloEnabled;UpdateHalo();},false);
         if(HasHeritage("Human"))yield return Toggle("resourceful","Resourceful",FeatureArt.Feat,
@@ -130,7 +130,7 @@ public sealed partial class OriginComp
         if(!HeritageReady)return;
         if(stoneUntil>PowerTick && HasHeritage("Dwarf"))SenseFoes(12,true,true);
         if(!CanAutomate)return;
-        if(AlliedFolk.Family(Caster.def) is string ally){AutoAllied(ally);return;}
+        if(AlliedFolk.ForPawn(Caster) is string ally){AutoAllied(ally);return;}
         foreach(bool stone in new[]{true,false}){
             string id=stone?StoneId:RushId;
             if(Mode(id)==AutoMode.Off || (stone?stoneUntil:rushUntil)>PowerTick || !HasHeritage(stone?"Dwarf":"Orc") ||

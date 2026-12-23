@@ -25,7 +25,7 @@ public sealed partial class OriginComp
     string chosenFamily,chosenPath;
     internal bool ExternalHeritage=>Caster.genes?.Xenotype?.modContentPack?.PackageIdPlayerFacing
         ?.Equals("JoeOwnage.5eXenos",StringComparison.OrdinalIgnoreCase)==true;
-    bool HeritageBody=>RimDndMod.Included(Caster) && (AlliedFolk.Family(Caster.def)!=null ||
+    bool HeritageBody=>RimDndMod.Included(Caster) && (AlliedFolk.ForPawn(Caster)!=null ||
         ModsConfig.BiotechActive && Heritage.Enabled && Caster.def==ThingDefOf.Human &&
         Caster.genes!=null && (Heritage.NativeEnabled || familyOrigins?.Count>0 || ExternalHeritage));
     string NativeFamily{
@@ -42,7 +42,7 @@ public sealed partial class OriginComp
     internal IEnumerable<string> Families{
         get{
             if(!HeritageBody)yield break;
-            if(AlliedFolk.Family(Caster.def) is string ally){yield return ally;yield break;}
+            if(AlliedFolk.ForPawn(Caster) is string ally){yield return ally;yield break;}
             if(familyOrigins?.Count>0){
                 foreach(var name in familyOrigins)if(paths.ContainsKey(name) && !AlliedFolk.Known(name))yield return name;
             }else if(NativeFamily is string name && paths.ContainsKey(name))yield return name;
@@ -51,7 +51,7 @@ public sealed partial class OriginComp
     internal string HeritageName{
         get{
             if(!HeritageBody)return null;
-            if(AlliedFolk.Family(Caster.def) is string ally)return ally;
+            if(AlliedFolk.ForPawn(Caster) is string ally)return ally;
             if(familyOrigins?.Count==1)return paths.ContainsKey(familyOrigins[0]) && !AlliedFolk.Known(familyOrigins[0])?familyOrigins[0]:null;
             if(familyOrigins?.Count>1)return chosenFamily!=null && familyOrigins.Contains(chosenFamily)?chosenFamily:null;
             var name=NativeFamily;

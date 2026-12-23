@@ -9,6 +9,9 @@ namespace RimDND;
 
 public sealed partial class GameProbe
 {
+    static int voiceCalls,voiceSounds;
+    static void CountVoice()=>voiceCalls++;
+    static void CountSound()=>voiceSounds++;
     static readonly string[] ancestries={"Human","Dwarf","Halfling","Gnome","Elf","Goliath","Orc","Dragonborn","Tiefling","Aasimar"};
     sealed class Gallery : Window{
         internal Pawn[] pawns;
@@ -64,6 +67,59 @@ public sealed partial class GameProbe
     void AlliedChecks(bool reload,Map map,Func<IntVec3> spot,Action<bool,string> check){
         var errors=LanguageDatabase.activeLanguage.loadErrors;
         if(errors?.Count>0)System.IO.File.WriteAllLines(System.IO.Path.Combine(GenFilePaths.SaveDataFolderPath,"provider-translations.txt"),errors);
+        if(GenCommandLine.CommandLineArgPassed("rrrevia")){
+            bool bio=GenCommandLine.CommandLineArgPassed("rrbio");
+            Pawn Make(string kind,XenotypeDef x=null,IntVec3? center=null){
+                var def=DefDatabase<PawnKindDef>.GetNamed(kind);
+                var p=PawnGenerator.GeneratePawn(new PawnGenerationRequest(def,Faction.OfPlayer,tile:map.Tile,
+                    forceGenerateNewPawn:true,canGeneratePawnRelations:false,fixedBiologicalAge:26,allowPregnant:false,forcedXenotype:x));
+                var cell=center==null?spot():GenRadial.RadialCellsAround(center.Value,3,false).First(t=>t.InBounds(map) &&
+                    t.Standable(map) && t.GetFirstPawn(map)==null && GenSight.LineOfSight(center.Value,t,map));
+                GenSpawn.Spawn(p,cell,map);
+                return p;
+            }
+            if(GenCommandLine.CommandLineArgPassed("rrvoice") && !reload){
+                var rat=Make("RatkinColonist");
+                var comp=rat.AllComps.Single(x=>x.GetType().FullName=="SqueakyRatkin.CompSqueaker");
+                var patch=new HarmonyLib.Harmony("rimrealms.test.voice");
+                patch.Patch(HarmonyLib.AccessTools.Method(comp.GetType(),"Notify_Attack"),prefix:new HarmonyLib.HarmonyMethod(typeof(GameProbe),nameof(CountVoice)));
+                patch.Patch(HarmonyLib.AccessTools.Method(comp.GetType(),"PlayOneShot"),prefix:new HarmonyLib.HarmonyMethod(typeof(GameProbe),nameof(CountSound)));
+                var run=rat.GetComp<OriginComp>().Actions().Single(a=>a.Id=="warrenRun");
+                voiceCalls=voiceSounds=0;
+                run.Use();
+                run.Use();
+                check(voiceCalls==1 && voiceSounds<=1,$"Warren voice calls={voiceCalls} playback={voiceSounds}");
+            }
+            var rev=reload?map.mapPawns.FreeColonistsSpawned.First(p=>AlliedFolk.ForPawn(p)=="Revia"):
+                bio?Make(PawnKindDefOf.Colonist.defName,DefDatabase<XenotypeDef>.GetNamed("RevianXenotype")):Make("ReviaRaceColonist");
+            var mono=reload?map.mapPawns.FreeColonistsSpawned.First(p=>p.def.defName=="MNRace"):
+                Make("Monolyn_WandererPlayer",center:rev.Position);
+            foreach(var (p,family,id) in new[]{(rev,"Revia","bloodHunt"),(mono,"Monolyn","guardianLantern")}){
+                var c=p.GetComp<OriginComp>();
+                check(c.HeritageName==family && c.Families.Single()==family && Ancestry.Of(p).Concept==family,
+                    $"Recognized {family} via {p.def.defName} {p.genes?.Xenotype?.defName}");
+                var action=c.Actions().Single(a=>a.Id==id);
+                check(!action.Name.StartsWith("RR_"),"Power "+action.Name);
+                if(!reload){
+                    check(action.Disabled==null,"Ready "+id+" "+action.Disabled);
+                    action.Use();
+                    action.Use();
+                    c.SetMode(id,AutoMode.Balanced);
+                }
+                check(c.Mode(id)==AutoMode.Balanced && c.Charges(id,2)==1,$"Once only {id} mode={c.Mode(id)} charges={c.Charges(id,2)}");
+                check(c.PowerLines(true).Any(line=>line.Contains(action.Name)),"Timer "+id);
+            }
+            var r=rev.GetComp<OriginComp>();
+            var m=mono.GetComp<OriginComp>();
+            m.UpdateHalo();
+            check(r.AlliedFactor("MoveSpeed")==1.25 && r.AlliedFactor("MeleeCooldownFactor")==.7,"Blood Hunt");
+            check(m.HaloLit && m.AlliedFactor("SocialImpact")==1.2,"Guardian Lantern");
+            var temp=HarmonyLib.AccessTools.Property(typeof(OriginComp),"TempHP");
+            check((float)temp.GetValue(r)==10 && (float)temp.GetValue(m)==10,"Lantern ward protects both");
+            check(!AlliedFolk.Revian(new XenotypeDef{defName="RevianXenotype"}) &&
+                AlliedFolk.Family(new ThingDef{defName="ReviaRaceAlien"})==null,"Lookalike defs excluded");
+            return;
+        }
         if(GenCommandLine.CommandLineArgPassed("rrcelestialtest")){
             Pawn lotl=null;
             foreach(var (race,kindName,family,id) in new[]{

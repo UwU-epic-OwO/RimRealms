@@ -8,7 +8,7 @@ Optional content pack for Biotech. See the [Core compatibility guide](Compatibil
 
 ## Workshop ancestries in Core (development branch)
 
-Install a race mod with its own dependencies. Core recognizes the actual race definition on existing and newly generated pawns. You can play these nine homebrew traditions without RimRealms Ancestries or Bestiary. The original mods handle their bodies, visuals, factions, reproduction and existing abilities.
+Install a race mod with its own dependencies. Core recognizes the actual race definition on existing and newly generated pawns. You can play these eleven homebrew traditions without RimRealms Ancestries or Bestiary. The original mods handle their bodies, visuals, factions, reproduction and existing abilities.
 
 | Provider | Colony trait | Martial power |
 |---|---|---|
@@ -21,6 +21,14 @@ Install a race mod with its own dependencies. Core recognizes the actual race de
 | [Bun Race](https://steamcommunity.com/sharedfiles/filedetails/?id=2108324996) | Trail Forager increases caravan foraging by 25%. | **Spring Step** doubles speed and reduces trap spring chance by 90% for 6 seconds. The automatic trigger requires movement. |
 | [MoeLotl](https://steamcommunity.com/sharedfiles/filedetails/?id=3292351432) | Hardy Constitution speeds immunity gain by 15%. | **Second Spring** heals your own fresh injuries for up to 6 points per proficiency point. |
 | [Miho](https://steamcommunity.com/sharedfiles/filedetails/?id=2816826107) | Gentle Hands raises medical tend quality by 15%. | **Spirit Balm** heals up to 4 points per proficiency point. It picks the ally with the worst single eligible wound within 6 cells and in sight. The caster and downed allies qualify. |
+| [Revia HAR](https://steamcommunity.com/sharedfiles/filedetails/?id=2020041005) or [Revia Biotech](https://steamcommunity.com/sharedfiles/filedetails/?id=2893157989) | Hunting stealth increases by 20%. | **Blood Hunt** increases movement speed by 25% and reduces melee cooldown by 30% for 12 seconds. Automatic use looks for wounded enemies. |
+| [Monolyn](https://steamcommunity.com/sharedfiles/filedetails/?id=3742031864) | Social impact increases by 20%. | **Guardian Lantern** lights the way for 12 seconds. On activation, you and visible members of your faction within 6 cells gain 5 temporary HP per proficiency point for 12 seconds. Only the strongest temporary HP pool applies. |
+
+**Ratkin voices** · With [Squeaky Ratkin](https://steamcommunity.com/sharedfiles/filedetails/?id=3758115669), Warren Run requests a combat squeak when the dash starts. The voice mod controls playback. The dash works without it.
+
+**Revia** · Choose one edition. Both list support through 1.6. Each passed a separate 1.7.5041 colony and reload check. Loading both together caused errors during world generation. Biotech recognition requires the original Revian xenotype.
+
+鼠族安装 Squeaky Ratkin 后，发动「鼠巢疾奔」时可发出战斗叫声，播放规则由语音模组控制。血狐的 HAR 版和生物科技版请二选一，同时加载会导致世界生成出错。血狐可用「血猎」追击受伤的敌人，墨诺灵可点亮「守护灯笼」，为自己和附近友军提供临时生命值。
 
 **MoeLotl and Miho on 1.7** · Both Workshop downloads still list 1.6. Core recognizes the original playable races when loaded. We tested with [Miho Fix](https://steamcommunity.com/sharedfiles/filedetails/?id=3763119008) after reproducing the RemoteRepairer implant error during pawn generation. Core skips stale MoeLotl vacsuit art references when the corresponding items are missing. Neither integration upgrades the underlying mod. Test your mod list on a copy of your colony.
 

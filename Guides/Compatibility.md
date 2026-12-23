@@ -46,7 +46,7 @@ The former RimDND package ID, assembly and save keys are unchanged. Replace any 
 
 ## Optional mod support in Core
 
-**Development build** · [NewRatkinPlus, Milira, Wolfein, Kiiro, Rabbie, Kurin HAR, Bun, MoeLotl and Miho](Ancestries.md#workshop-ancestries-in-core-development-branch) get their own homebrew traits, martial powers and automatic-use settings. Requires the relevant race and its dependencies. MoeLotl and Miho still list 1.6. See the guide for the tested Miho fix. 核心开发版已支持鼠族、米莉拉、沃芬族、绮罗族、月兔、魅狐、兔族、萌螈和美狐，详见[血脉指南](Ancestries.md)。
+**Development build** · [NewRatkinPlus, Milira, Wolfein, Kiiro, Rabbie, Kurin HAR, Bun, MoeLotl, Miho, Revia and Monolyn](Ancestries.md#workshop-ancestries-in-core-development-branch) get their own homebrew traits, martial powers and automatic-use settings. Requires the relevant race and its dependencies. MoeLotl and Miho still list 1.6. Choose only one Revia edition. See the guide for the tested Miho fix and optional Squeaky Ratkin voices. 核心开发版已支持鼠族、米莉拉、沃芬族、绮罗族、月兔、魅狐、兔族、萌螈、美狐、血狐和墨诺灵，详见[血脉指南](Ancestries.md)。
 
 Keep the official add-ons optional. **Core** supplies shared rules and compatibility for supported content from other mods. **Ancestries** and **Bestiary** supply new creatures, genes, artwork and encounters. Upgrade an older Bestiary alongside Core because the Medieval Overhaul profiles have moved to Core.
 

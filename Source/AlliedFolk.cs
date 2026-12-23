@@ -21,6 +21,8 @@ internal static class AlliedFolk
             Profiles.Add(family,entry);
             foreach(var def in defs)races.Add(def,entry);
         }
+        Add("FS.ReviaRace","Revia","bloodHunt",FeatureArt.Surge,"ReviaRaceAlien");
+        Add("ASEL.MonolynRace","Monolyn","guardianLantern",FeatureArt.Boon,"MNRace");
         Add("Solaris.RatkinRaceMod","Ratkin","warrenRun",FeatureArt.Haste,"Ratkin");
         Add("Ancot.MiliraRace","Milira","dawnMantle",FeatureArt.Recovery,"Milira_Race");
         Add("MelonDove.WolfeinRace","Wolfein","packHowl",FeatureArt.Style,"Wolfein_Race");
@@ -33,6 +35,12 @@ internal static class AlliedFolk
     }
     internal static string Family(ThingDef race)=>race?.defName is string name && name!="Human" && races.TryGetValue(name,out var e) &&
         e.Owner.Equals(race.modContentPack?.PackageIdPlayerFacing,StringComparison.OrdinalIgnoreCase)?e.Family:null;
+    // The Biotech edition reuses the Human race. Individual genes and display names
+    // are deliberately insufficient to identify the full provider xenotype.
+    internal static bool Revian(XenotypeDef x)=>x?.defName=="RevianXenotype" &&
+        "FS.ReviaRaceBiotech".Equals(x.modContentPack?.PackageIdPlayerFacing,StringComparison.OrdinalIgnoreCase);
+    internal static string ForPawn(Pawn p)=>p.def==ThingDefOf.Human?
+        (ModsConfig.BiotechActive && Revian(p.genes?.Xenotype)?"Revia":null):Family(p.def);
     internal static bool Known(string family)=>family!=null && Profiles.ContainsKey(family);
     internal static string Text(string family,string key)=>("RR_"+family+key).Translate().ToString();
 }
@@ -60,14 +68,18 @@ public sealed partial class OriginComp
             return true;
         }
     }
-    internal bool HasAlliedEffects=>howlEnd>PowerTick || AlliedFolk.Family(Caster.def)!=null;
+    internal bool HasAlliedEffects=>howlEnd>PowerTick || AlliedFolk.ForPawn(Caster)!=null;
     internal double AlliedFactor(string stat){
         if(HasForm || !RimDndMod.Included(Caster))return 1;
         double factor=stat=="MeleeDamageFactor" && howlEnd>PowerTick?1.35:1;
-        if(AlliedFolk.Family(Caster.def) is not string family)return factor;
+        if(AlliedFolk.ForPawn(Caster) is not string family)return factor;
         return factor*((family,stat) switch{
             ("MoeLotl","ImmunityGainSpeed")=>1.15,
             ("Miho","MedicalTendQuality")=>1.15,
+            ("Revia","HuntingStealth")=>1.2,
+            ("Revia","MoveSpeed") when PersonalFolk(family)=>1.25,
+            ("Revia","MeleeCooldownFactor") when PersonalFolk(family)=>.7,
+            ("Monolyn","SocialImpact")=>1.2,
             ("Kiiro","PlantWorkSpeed")=>1.2,
             ("Kiiro","MeleeCooldownFactor") when PersonalFolk(family)=>.6,
             ("Kiiro","StaggerDurationFactor") when PersonalFolk(family)=>.25,
@@ -131,16 +143,43 @@ public sealed partial class OriginComp
             Use=()=>UseAllied(family)
         };
     }
+    // Reuse the provider's combat voice, including its mute, chance and cooldown rules.
+    static void WarrenCry(Pawn pawn){
+        if(!ModsConfig.IsActive("coahuilite.squeakyratkin"))return;
+        try{
+            foreach(var comp in pawn.AllComps){
+                var type=comp.GetType();
+                if(type.FullName!="SqueakyRatkin.CompSqueaker")continue;
+                type.GetMethod("Notify_Attack",Type.EmptyTypes)?.Invoke(comp,null);
+                break;
+            }
+        }catch(Exception e){
+            Log.WarningOnce("[RimRealms] Squeaky Ratkin voice unavailable. "+e.GetBaseException().Message,81733212);
+        }
+    }
     void UseAllied(string family,int minimum=0){
-        if(!HeritageReady || AlliedFolk.Family(Caster.def)!=family || FolkBusy(family))return;
+        if(!HeritageReady || AlliedFolk.ForPawn(Caster)!=family || FolkBusy(family))return;
         if(family is "Miho" or "MoeLotl"){ApplyBalm(family,minimum);return;}
         if(!SpendCharge(AlliedFolk.Profiles[family].Id,FolkUses))return;
         if(family=="Ratkin"){
             warrenEnd=PowerTick+360;
             Cue(BattleCue.Dash);
+            WarrenCry(Caster);
         }else if(family=="Milira"){
             GrantTemp(8*FolkUses,AlliedFolk.Text(family,"Power"),PowerTick+1800);
             Cue(BattleCue.Focus);
+        }else if(family=="Monolyn"){
+            folkForm=family;
+            folkEnd=PowerTick+720;
+            string name=AlliedFolk.Text(family,"Power");
+            foreach(var ally in Caster.Map.mapPawns.AllPawnsSpawned){
+                if(ally.Faction!=Caster.Faction || ally.InMentalState || ally.Dead ||
+                    !ally.Position.InHorDistOf(Caster.Position,6) ||
+                    ally!=Caster && !GenSight.LineOfSight(Caster.Position,ally.Position,Caster.Map))continue;
+                ally.GetComp<OriginComp>()?.GrantTemp(5*FolkUses,name,folkEnd);
+            }
+            UpdateHalo();
+            Cue(BattleCue.Grace);
         }else if(family=="Wolfein"){
             foreach(var p in Caster.Map.mapPawns.AllPawnsSpawned){
                 if(p.Faction!=Caster.Faction || p.Downed || p.InMentalState || !p.Position.InHorDistOf(Caster.Position,8) ||
@@ -152,9 +191,9 @@ public sealed partial class OriginComp
             Cue(BattleCue.Fury);
         }else{
             folkForm=family;
-            folkEnd=PowerTick+(family switch{"Rabbie"=>600,"Bun"=>360,_=>480});
+            folkEnd=PowerTick+(family switch{"Revia"=>720,"Rabbie"=>600,"Bun"=>360,_=>480});
             if(family=="Kurin")SenseFoes(9,true,true);
-            Cue(family switch{"Kiiro"=>BattleCue.Strike,"Kurin"=>BattleCue.Vision,
+            Cue(family switch{"Revia"=>BattleCue.Fury,"Kiiro"=>BattleCue.Strike,"Kurin"=>BattleCue.Vision,
                 "Rabbie"=>BattleCue.Focus,_=>BattleCue.Dash});
         }
         Invalidate();
@@ -173,17 +212,19 @@ public sealed partial class OriginComp
         bool trigger=family switch{
             "Kiiro"=>SenseFoes(mode+1,false),
             "Kurin"=>SenseFoes(mode==1?4:mode==2?6:9,true),
-            "Rabbie"=>VolleyTarget(mode==1?12:mode==2?20:30),
+            "Rabbie"=>Caster.equipment?.Primary?.def.IsRangedWeapon==true && VisibleFoe(mode==1?12:mode==2?20:30),
+            "Revia"=>VisibleFoe(3+3*mode,true),
+            "Monolyn"=>TempHP==0 && VisibleFoe(3+3*mode),
             _=>SenseFoes(3+3*mode,false)
         };
         if(trigger)UseAllied(family);
     }
-    bool VolleyTarget(int range){
-        if(Caster.equipment?.Primary?.def.IsRangedWeapon!=true)return false;
+    bool VisibleFoe(int range,bool wounded=false){
         foreach(var p in Caster.Map.mapPawns.AllPawnsSpawned){
             if(p.Downed || !p.Position.InHorDistOf(Caster.Position,range) || !p.HostileTo(Caster) ||
                 p.Position.Fogged(Caster.Map) || p.IsPsychologicallyInvisible() ||
                 p.GetComp<OriginComp>()?.Controlled(Condition.Veiled)==true)continue;
+            if(wounded && !p.health.hediffSet.hediffs.Exists(h=>h is Hediff_Injury wound && SafeInjury(wound)))continue;
             if(GenSight.LineOfSight(Caster.Position,p.Position,Caster.Map))return true;
         }
         return false;
