@@ -8,6 +8,16 @@ The trailer and showcase feature gameplay staged in a RimWorld test colony. Thes
 - [Pumpkin Hairstyles](https://steamcommunity.com/sharedfiles/filedetails/?id=3783859385) by Pumpkinlass
 - [Show Me Your Hands](https://steamcommunity.com/sharedfiles/filedetails/?id=2475965842) by Mlie
 
+## Compatibility clips · 模组联动实拍
+
+The mounted Paladin uses [Joe’s DnD Xenotypes](https://steamcommunity.com/sharedfiles/filedetails/?id=3568994651) and [Giddy-Up 2 Continued](https://steamcommunity.com/sharedfiles/filedetails/?id=3674332861). RimRealms supplies the summoned steed.
+
+龙裔来自 Joe’s DnD Xenotypes，圣武士用 RimRealms 召唤坐骑，通过 Giddy-Up 2 Continued 骑乘。
+
+The Wizard wears the royal robe and summer dress from [NewRatkinPlus](https://steamcommunity.com/sharedfiles/filedetails/?id=1578693166). The Beholder comes from [Mooloh’s DnD Menagerie](https://steamcommunity.com/sharedfiles/filedetails/?id=2751849453). The hall uses [Medieval Overhaul](https://steamcommunity.com/sharedfiles/filedetails/?id=3219596926) furniture. The encounter was staged for filming with scripted spell timing and movement.
+
+鼠族法师身穿 NewRatkinPlus 的皇家长袍和夏装。眼魔来自 Mooloh’s DnD Menagerie，大厅家具来自 Medieval Overhaul。战斗场景为实机摆拍，走位和施法时机由脚本控制。
+
 AI assisted development, writing and translation. Cover art, banners and trailer titles used OpenAI image generation.
 
 开发、文案和汉化使用了 AI 辅助。封面、横幅和预告片标题画面使用 OpenAI 图像生成工具制作。
