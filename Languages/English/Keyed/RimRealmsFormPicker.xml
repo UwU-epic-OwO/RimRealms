@@ -1,0 +1,8 @@
+<LanguageData>
+  <RR_FormFind>Search by creature or mod</RR_FormFind>
+  <RR_FormSearchTip>Search for a creature name, a mod or an internal ID. Hover over a portrait to see the creature’s ID.</RR_FormSearchTip>
+  <RR_FormNoMatches>No matching forms. Clear the search to see all forms.</RR_FormNoMatches>
+  <RR_FormEmpty>No compatible forms are available for this ability.</RR_FormEmpty>
+  <RR_FormVitality>{0} vitality</RR_FormVitality>
+  <RR_FormDruidRank>Druid level {0}</RR_FormDruidRank>
+</LanguageData>

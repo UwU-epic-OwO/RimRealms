@@ -19,7 +19,7 @@ public sealed class CreatureProfileDef : Def
 {
     public string packageId,race,xenotype,concept;
     public CreatureType types;
-    public D resistance,immunity;
+    public D resistance,immunity,formBreath;
     public string powers,wingPart;
     public bool denyHealing,denyForms;
 }
@@ -138,7 +138,8 @@ public sealed partial class OriginComp
         if(Caster.GetComp<BestiaryTrickComp>() is BestiaryTrickComp trick)yield return (trick.PowerName,trick.Status);
         if(Caster.GetComp<BestiaryPowerComp>() is BestiaryPowerComp beast)yield return (beast.PowerName,beast.Status);
         yield return ("Life stage",p.ageTracker?.CurLifeStage?.LabelCap.ToString()??"Unknown");
-        yield return ("Anatomy",p.RaceProps.body.LabelCap+"   ·   "+p.def.modContentPack?.Name);
+        var anatomy=v.body??p.def;
+        yield return ("Anatomy",anatomy.race.body.LabelCap+"   ·   "+anatomy.modContentPack?.Name);
         yield return ("Role",p is SummonedPawn spirit?spirit.ContractSummary:
             CompanionOwner is OriginComp ranger?"Companion of "+ranger.Caster.LabelShort:p.Faction?.Name??"Independent");
         if(ModsConfig.BiotechActive && p.genes?.Xenotype is XenotypeDef xeno)
@@ -164,6 +165,8 @@ public sealed partial class OriginComp
         if(p is SummonedPawn {Winged:true} lion){
             yield return ("Innate abilities",lion.def.defName==SummonedPawn.Skywyrm?"Soar · Dragon breath":lion.champion?"Soar · Interpose":"Soar · Healing light");
             yield return ("Flight",lion.WingsSound?"Both wings functional":"Grounded · each wing needs at least half health");
+        }else if(v.transformed){
+            if(HasShapeBreath)yield return ("Innate abilities",ShapeBreathName);
         }else if(v.profile?.powers!=null)yield return ("Innate abilities",v.profile.powers);
         if(p is SummonedPawn {NativeSpiritBody:true} worker && p.def.defName!=SummonedPawn.Seraph){
             yield return (worker.OrganName,worker.GiftOrganReady?"Functional · "+worker.Duties:"Injured · "+worker.Duties+" unavailable");

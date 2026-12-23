@@ -42,4 +42,12 @@ CE replaces the component on many injuries. Its check takes elapsed time without
 
 ## Verification
 
-Controlled colonies exercised successful and failed saves in both profiles, an outbreak with all victims protected, repeat flu exposure, disabling outbreak saves, terminal infection timers, contaminated simple meals, repeated poisoning and direct food poisoning calls. The CE profile exercised HediffComp_InfecterCE itself. Additional pre-release coverage should include mixed outbreak letters, caravan targets, already-tended wounds through reload, Scaria, and meals with both dangerous ingredients and kitchen contamination.
+Controlled colonies exercised successful and failed saves in both profiles, an outbreak with all victims protected, repeat flu exposure, disabling outbreak saves, terminal infection timers, contaminated simple meals, repeated poisoning and direct food poisoning calls. The CE profile exercised HediffComp_InfecterCE itself.
+
+The additional probes in `ProbeIllness` check the affected list and translated report used to build a mixed outbreak letter. An unspawned caravan member with partial immunity who saves should appear only in the resisted section. At full immunity the same pawn should receive vanilla immunity credit without rolling. This tests the letter inputs, not the rendered letter or storyteller selection. The vanilla wound probe checks Scaria separately because CE's replacement component lacks the Scaria flag. The dual exposure probe forces both poisoning callbacks inside one meal scope and checks that both outcomes use one roll. It does not depend on a food definition rolling both causes naturally.
+
+For each profile, run `ProbeWoundReload(false, check)` on a healthy colonist with no torso cuts, save immediately, reload that save and call `ProbeWoundReload(true, check)` on the same colonist. The caller owns saving and loading. The first pass tends a cut and exercises the delayed infection check until a save succeeds. The second checks treatment, the terminal timer and CE's applied flag where applicable, advances the infection component by a day, verifies no second roll or infection, and removes the test cut. Use a disposable colony.
+
+### Compatibility pass
+
+The vanilla and CE disposable colonies passed the DC 12 meal, DC 14 wound and DC 16 outbreak probes, including mixed outbreak reporting and the unspawned caravan pawn. Both the old-save vanilla fixture and a fresh CE colony retained a tended wound’s terminal state through resave and a simulated day. The CE grenade probe confirmed a single save on the pressure wave and no extra explosion save on a fragment or shotgun slug.

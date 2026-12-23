@@ -108,8 +108,8 @@ internal static class IllnessSaves
         return true;
     }
 
-    // Reuse the victim local and the existing skip path. This also skips the
-    // illness tale and the affected list, leaving the original immunity report intact.
+    // Jump past immunity reporting too. Partial immunity can leave a source
+    // even on a successful exposure roll, which would otherwise credit both.
     static IEnumerable<CodeInstruction> OutbreakBranch(IEnumerable<CodeInstruction> instructions){
         var code=instructions.ToList();
         int at=-1;
@@ -122,9 +122,14 @@ internal static class IllnessSaves
             if(at>=0){at=-1;break;}
             at=i;
         }
-        if(at<0){Log.Warning("[RimRealms] Unrecognized outbreak check. Keeping vanilla disease rules.");return code;}
+        int blocked=at>=0 && code[at].operand is Label label ? code.FindIndex(c=>c.labels.Contains(label)) : -1;
+        if(blocked<=at+12 || (code[blocked-1].opcode!=OpCodes.Br && code[blocked-1].opcode!=OpCodes.Br_S) ||
+            code[blocked-2].operand is not System.Reflection.MethodInfo {Name:"Add",DeclaringType:var list} ||
+            list!=typeof(List<Pawn>)){
+            Log.Warning("[RimRealms] Unrecognized outbreak check. Keeping vanilla disease rules.");return code;
+        }
         code.InsertRange(at+1,new[]{code[at+1].Clone(),new CodeInstruction(OpCodes.Ldarg_0),
-            CodeInstruction.Call(typeof(IllnessSaves),nameof(PreventDisease)),new CodeInstruction(OpCodes.Brtrue,code[at].operand)});
+            CodeInstruction.Call(typeof(IllnessSaves),nameof(PreventDisease)),new CodeInstruction(OpCodes.Brtrue,code[blocked-1].operand)});
         return code;
     }
 }

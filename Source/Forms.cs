@@ -11,7 +11,9 @@ namespace RimDND;
 // Never replace Pawn.def. Health records, references, ideology, apparel and implants belong to the original body.
 internal sealed class BodyForm : IExposable
 {
-    internal string id,source;
+    internal string id,source,provider;
+    internal bool Valid=>Forms.Legal(source,id) && (provider==null ||
+        string.Equals(provider,Forms.Provider(id),StringComparison.OrdinalIgnoreCase));
     internal Pawn author;
     internal int until,capacity;
     internal float vitality;
@@ -22,6 +24,7 @@ internal sealed class BodyForm : IExposable
     public BodyForm(){}
     public void ExposeData(){
         Scribe_Values.Look(ref id,"form");
+        Scribe_Values.Look(ref provider,"provider");
         Scribe_Values.Look(ref source,"source");
         Scribe_References.Look(ref author,"author");
         Scribe_Values.Look(ref until,"until");
@@ -41,7 +44,7 @@ public sealed class FormProfile : DefModExtension
     public List<int> scores;
 }
 
-internal static class Forms
+internal static partial class Forms
 {
     // Minimum druid rank, base vitality. Moon druids learn the larger forms earlier.
     internal static readonly Dictionary<string,(int rank,int life)> Bodies=new(){
@@ -54,17 +57,7 @@ internal static class Forms
         if(ModsConfig.IsActive("rimrealms.bestiary"))
             foreach(var id in new[]{SkywyrmComp.Race,SkywyrmComp.Frost,SkywyrmComp.Storm,SkywyrmComp.Venom})
                 if(Race(id)?.race?.AnyPawnKind!=null)Bodies[id]=(0,165);
-        foreach(var def in DefDatabase<ThingDef>.AllDefsListForReading){
-            if(def.GetModExtension<FormProfile>() is not FormProfile spec || Bodies.ContainsKey(def.defName))continue;
-            if(def.race?.Animal!=true || def.race.AnyPawnKind?.lifeStages?.LastOrDefault()?.bodyGraphicData==null ||
-               def.tools?.Any(t=>t.Maneuvers.Any(m=>m.verb.verbClass==typeof(Verb_MeleeAttackDamage)))!=true ||
-               spec.vitality<1 || spec.wildRank<0 || spec.wildRank>20 ||
-               spec.scores!=null && (spec.scores.Count!=6 || spec.scores.Any(v=>v<1 || v>100))){
-                Log.Warning("[RimRealms] Invalid transformation profile on "+def.defName);
-                continue;
-            }
-            Bodies.Add(def.defName,(spec.wildRank,spec.vitality));
-        }
+        DiscoverBodies();
     }
     internal static int[] Scores(ThingDef def)=>def.GetModExtension<FormProfile>()?.scores?.ToArray()??OriginTemplates.Species(def)??Block.Tens;
     internal static ThingDef Race(string id)=>id==null || id=="Mist"?null:DefDatabase<ThingDef>.GetNamedSilentFail(id);
@@ -73,7 +66,9 @@ internal static class Forms
     internal static bool IsWyrm(string id)=>id is SkywyrmComp.Race or SkywyrmComp.Frost or SkywyrmComp.Storm or SkywyrmComp.Venom;
     internal static bool Legal(string source,string id){
         if(id==null || !Bodies.ContainsKey(id))return false;
-        if(IsWyrm(id))return source=="shapechange";
+        if(IsWyrm(id))return source is "shapechange" or "truePoly";
+        if(inferred.Contains(id) && RimDndMod.Settings.mappedFormsOnly)return false;
+        if(kinds.ContainsKey(id) && RimDndMod.ExcludedRace(id))return false;
         if(source=="mistForm")return id=="Mist";
         if(Race(id)?.race==null)return false;
         return source switch{
@@ -102,6 +97,7 @@ public sealed partial class OriginComp
         if(!ChangingShape || PowerTick<changeReady || Caster.stances?.stunner?.Stunned==true ||
            CastingSpell || id==form.id || !Forms.Legal("shapechange",id))return false;
         form.id=id;
+        form.provider=Forms.Provider(id);
         form.race=Forms.Race(id);
         form.scores=null;
         form.capacity=Forms.Bodies[id].life;
@@ -192,7 +188,7 @@ public sealed partial class OriginComp
         if(PathIs(C.Druid,3,"Stars"))circleEnd=0;
         int life=FormLife(source,id);
         underForm=form;
-        form=new BodyForm{id=id,source=source,author=author,race=Forms.Race(id),capacity=life,vitality=life,
+        form=new BodyForm{id=id,provider=Forms.Provider(id),source=source,author=author,race=Forms.Race(id),capacity=life,vitality=life,
             until=PowerTick+Math.Min(int.MaxValue-PowerTick,durationTicks)};
         if(source=="wild")preferredWild=id;
         if(source=="shapechange")changeReady=PowerTick+360;
@@ -219,7 +215,7 @@ public sealed partial class OriginComp
     void LeaveBody(bool silent){
         if(!HasForm)return;
         var old=form;
-        form=underForm?.until>PowerTick?underForm:null;
+        form=underForm?.until>PowerTick && underForm.Valid?underForm:null;
         underForm=null;
         if(old.Focused)old.author?.GetComp<OriginComp>()?.ForgetForm(Caster);
         if(old.source=="wild"){
@@ -250,8 +246,12 @@ public sealed partial class OriginComp
         base.PostSpawnSetup(respawningAfterLoad);
         RegisterShelter();
         if(!HasForm)return;
-        if(underForm!=null && (underForm.source!="wild" || !Forms.Legal(underForm.source,underForm.id)))underForm=null;
-        if(!Forms.Legal(form.source,form.id) || Caster.Dead || Caster.Downed)ClearForms();
+        if(underForm!=null && (underForm.source!="wild" || !underForm.Valid)){
+            underForm=null;
+            heroUntil?.Remove(C.Druid);
+        }
+        if(Caster.Dead || Caster.Downed)ClearForms();
+        else if(!form.Valid)LeaveBody(true);
         else RefreshBody();
     }
     void TickForm(){

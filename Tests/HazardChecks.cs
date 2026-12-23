@@ -68,6 +68,8 @@ public sealed partial class OriginComp
                 impacts.All(v=>v==impacts[0]),"Five spike impacts share one roll");
             p.TakeDamage(new DamageInfo(DamageDefOf.Stab,1,0,-1,trap));
             check(history.Rows.Count==1 && impacts.Count==6,"Trap scope ended");
+            o.blastSaves=true;
+            c.ProbeCEHazardEdges(check);
         }finally{
             hazardSubject=null;
             h.Unpatch(method,HarmonyPatchType.Postfix,h.Id);

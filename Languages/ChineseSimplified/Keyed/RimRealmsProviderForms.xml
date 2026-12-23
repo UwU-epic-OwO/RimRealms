@@ -1,0 +1,4 @@
+<LanguageData>
+  <RRText_MappedForms>仅允许已适配的模组生物形态</RRText_MappedForms>
+  <RRHelp_mappedFormsOnly>关闭时，自动识别具备成年贴图和天然攻击的动物。开启后仅允许内置形态、已适配的生物和显式声明的形态。荒野变形与普通变形术仅限野兽。形体变化与完全变形术还可选择已适配的怪物。更改设置后，读档时可能会解除不再支持的形态。</RRHelp_mappedFormsOnly>
+</LanguageData>

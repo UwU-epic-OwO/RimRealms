@@ -46,6 +46,7 @@ public sealed partial class OriginComp
     }
     internal void CloseDemo(){restoreShapeDemo();restoreShapeDemo=null;}
     internal void ProbeForms(Action<bool,string> check){
+        if(ModsConfig.IsActive("sarg.alphaanimals") && ModsConfig.IsActive("mooloh.dndmenagerie"))ProbeProviders(check);
         ShapeDemo();
         var original=Read();
         var records=Caster.health.hediffSet.hediffs.ToArray();

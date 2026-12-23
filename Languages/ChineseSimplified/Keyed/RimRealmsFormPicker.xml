@@ -1,0 +1,8 @@
+<LanguageData>
+  <RR_FormFind>搜索生物或模组</RR_FormFind>
+  <RR_FormSearchTip>可按生物名称、模组或内部 ID 搜索。将鼠标悬停在头像上可查看生物 ID。</RR_FormSearchTip>
+  <RR_FormNoMatches>没有匹配的形态。清空搜索框即可查看全部形态。</RR_FormNoMatches>
+  <RR_FormEmpty>此能力目前没有可用的兼容形态。</RR_FormEmpty>
+  <RR_FormVitality>活力 {0}</RR_FormVitality>
+  <RR_FormDruidRank>德鲁伊 {0} 级</RR_FormDruidRank>
+</LanguageData>

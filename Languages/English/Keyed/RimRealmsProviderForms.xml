@@ -1,0 +1,4 @@
+<LanguageData>
+  <RRText_MappedForms>Limit modded forms to mapped creatures</RRText_MappedForms>
+  <RRHelp_mappedFormsOnly>Off discovers animals with usable adult graphics and natural attacks. On limits new choices to built-in forms, verified creature mappings and explicit form profiles. Wild Shape and ordinary Polymorph require beasts. Shapechange and True Polymorph can also use mapped monsters. Changing this option can end an unsupported form on reload.</RRHelp_mappedFormsOnly>
+</LanguageData>

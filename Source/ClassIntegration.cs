@@ -272,8 +272,8 @@ public sealed partial class OriginComp
                 defaultLabel=DisplayText.Get("Revert"),defaultDesc=DisplayText.Get(FormTitle+"\nReturn to your own body. Spent resources are not restored."),
                 icon=DivineArt.Icon(60),groupable=false,action=DismissForm
             };
+        if(HasShapeBreath && Caster.IsFreeNonSlaveColonist)yield return ShapeBreathCommand();
         if(ChangingShape && Caster.IsFreeNonSlaveColonist){
-            if(Forms.IsWyrm(form.id))yield return ShapeBreathCommand();
             var shift=new Command_Action{
                 defaultLabel=DisplayText.Get("Change shape"),defaultDesc=DisplayText.Get("Assume a different body. Keep the remaining duration and at most your current vitality."),
                 icon=DivineArt.Icon(59),groupable=false,action=()=>ChooseForm("shapechange",id=>ChangeShape(id))

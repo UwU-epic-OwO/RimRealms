@@ -6,6 +6,7 @@
     <defName>RR_Profile_AA_Behemoth</defName>
     <packageId>sarg.alphaanimals</packageId>
     <race>AA_Behemoth</race>
+    <formBreath>Fire</formBreath>
     <concept>Forsaken behemoth</concept>
     <types>Dragon</types>
     <powers>Alpha Animals · Flame breath, regeneration and pack training</powers>

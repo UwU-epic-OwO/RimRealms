@@ -275,6 +275,7 @@ internal sealed class RulesPanel
                         Note("When off, a wild dragon from a supported mod pauses new skywyrm visits on its map. Tamed dragons can always share the map.");
                     }
                 }
+                Toggle("RRHelp_mappedFormsOnly","Limit modded forms to mapped creatures",ref o.mappedFormsOnly);
                 Toggle("RRHelp_rollSpecies","Apply the world roll method to animal variation",ref o.rollSpecies);
                 Note(o.rollSpecies?"Roll deviations around the species template. Average rolls use 10 as the midpoint and 4d6 uses 12.":"Animals keep their species template with up to one point of variation per score.");
                 Toggle("RRHelp_normalizeAnimals","Normalize animal effects on the human curve",ref o.normalizeAnimals);

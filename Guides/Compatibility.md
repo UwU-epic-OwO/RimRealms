@@ -19,7 +19,7 @@ The former RimDND package ID, assembly and save keys are unchanged. Replace any 
 | Partial | Medieval Overhaul has creature mappings. These do not cover every medieval mod or weapon. Load CE before Tasty Armory when using both. The High Medieval arming sword passed our equipment check, but that pack logged a separate headscarf patch error. |
 | Unverified | RPG成长系统, 边缘仙路, 华夏, 联合轻工, 长征文化, 边缘星际 and individual Vanilla Expanded modules unless explicitly listed. Other leveling systems may multiply work speed, damage or health bonuses. |
 
-**Can I turn into a monster from another mod?** Recognition, riding, transformation and special attacks are separate integrations. Check the form picker. A creature appearing on the Creature tab does not automatically unlock a form or its breath weapon. 天慧龙 is unverified.
+**Can I turn into a monster from another mod?** Yes. Search the form picker by creature or mod name. Wild Shape and Polymorph use beasts. Shapechange and True Polymorph also accept mapped monsters. Core can discover ordinary modded animals automatically. Enable **Limit modded forms to mapped creatures** to narrow the list. Special attacks need their own support. The Alpha Animals Forsaken Behemoth gets fire breath. 天慧龙 remains unverified. [How forms work](../Design/Transformations.md#modded-forms)
 
 **Does this mod add AC or a second hit roll?** RimWorld handles weapon accuracy, cover and armor. RimRealms spells can call for a d20 save. A roll of 11 with +4 meets DC 15. Open the character sheet’s **Saving throws** page to see the roll. [Combat conversion details](Combat.md)
 

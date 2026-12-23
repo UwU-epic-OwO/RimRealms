@@ -82,7 +82,7 @@ public sealed partial class OriginComp
             Add(Human(female?"Hairs/Princess":"Hairs/Gaston",new Color(.22f,.19f,.28f)),size,60,head);
         }
         else{
-            var stages=(wolf?DefDatabase<ThingDef>.GetNamed("Wolf_Timber"):FormRace)?.race?.AnyPawnKind?.lifeStages;
+            var stages=Forms.Kind(wolf?DefDatabase<ThingDef>.GetNamed("Wolf_Timber"):FormRace)?.lifeStages;
             if(stages==null || stages.Count==0)return null;
             var adult=stages[stages.Count-1];
             var data=Caster.gender==Gender.Female?adult.femaleGraphicData??adult.bodyGraphicData:adult.bodyGraphicData;

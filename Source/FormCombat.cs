@@ -41,13 +41,21 @@ public sealed partial class OriginComp
 
     // Copy only the combat profile. Body part groups (e.g. front paws) do not exist
     // on the original anatomy. Never change a race's shared Tool or ManeuverDef.
-    static Tool FormTool(Tool tool,bool mist)=>new(){
-        id=tool.id,label=mist?"mist":tool.label,labelNoLocation=mist?"mist":tool.labelNoLocation,
-        capacities=tool.capacities,power=mist?0:tool.power,armorPenetration=tool.armorPenetration,
-        cooldownTime=tool.cooldownTime,chanceFactor=tool.chanceFactor,
-        soundMeleeHit=tool.soundMeleeHit,soundMeleeMiss=tool.soundMeleeMiss,
-        surpriseAttack=mist?null:tool.surpriseAttack,extraMeleeDamages=mist?null:tool.extraMeleeDamages
-    };
+    // Preserve provider subclasses such as ToolCE and its armor penetration
+    // fields. Only unlink the borrowed limb. Shared nested definitions are read-only.
+    static readonly System.Reflection.MethodInfo copyTool=typeof(object).GetMethod("MemberwiseClone",
+        System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
+    static Tool FormTool(Tool original,bool mist){
+        var tool=(Tool)copyTool.Invoke(original,null);
+        tool.linkedBodyPartsGroup=null;
+        if(mist){
+            tool.label=tool.labelNoLocation="mist";
+            tool.power=0;
+            tool.surpriseAttack=null;
+            tool.extraMeleeDamages=null;
+        }
+        return tool;
+    }
 
     void RefreshFormCombat(){
         var p=Caster;
@@ -73,12 +81,12 @@ public sealed partial class OriginComp
         // their original definitions on load, then we reapply the current profile.
         var tools=IsMist?p.def.tools:FormRace?.tools;
         if(tools==null)return;
-        var maneuvers=tools.SelectMany(t=>t.Maneuvers.Where(m=>m.verb.verbClass==typeof(Verb_MeleeAttackDamage))
+        var maneuvers=tools.Where(Forms.Usable).SelectMany(t=>t.Maneuvers.Where(m=>Forms.NaturalVerb(m.verb.verbClass))
             .Select(m=>(tool:FormTool(t,IsMist),maneuver:m))).OrderByDescending(pair=>pair.tool.power).ToArray();
         if(maneuvers.Length==0)return;
         birthAttacks=new();
         foreach(var v in p.verbTracker.AllVerbs){
-            if(v is not Verb_MeleeAttackDamage || v.tool==null)continue;
+            if(v.tool==null || !Forms.NaturalVerb(v.GetType()))continue;
             var profile=maneuvers[birthAttacks.Count % maneuvers.Length];
             birthAttacks.Add((v,v.tool,v.maneuver,v.verbProps));
             v.tool=profile.tool;

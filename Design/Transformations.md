@@ -47,6 +47,14 @@ A level 20 Wizard with Constitution 12 has 152 vitality at full health. Tough ra
 
 Wounds, diseases and other health effects on the original pawn continue to exist. Changing form never performs a medical cure or replaces a missing body part. The work and combat restrictions cover vanilla systems and RimRealms abilities. Third-party verbs, implants and custom jobs may require individual compatibility checks.
 
+## Modded forms
+
+Search the picker by translated name, race ID, mod title or package ID. The list shows the source mod, ability scores, speed, vitality and any required Druid level. Core reads installed animal definitions once. Compatible ordinary modded animals can appear without Bestiary or a patch. Turn on **Limit modded forms to mapped creatures** under world creature settings for built-in choices, creature mappings and explicit form profiles only.
+
+Wild Shape, Animal Shapes and Polymorph require beasts. Shapechange and True Polymorph can also use compatible mapped monsters, including dragons. For example, the Alpha Animals Forsaken Behemoth gains fire breath with a six-second shared cooldown. The Menagerie Faerie Dragon grants no fire attack. Borrowing a form never runs the original animal’s AI, reproduction, loot or training components. The sheet identifies the borrowed anatomy, while wounds and implants remain on the original body. Borrowed limbs have no independent injury records.
+
+Core checks for an adult graphic, body, movement and usable natural attacks. It skips conflicting mappings, opt-outs and RimRealms summons. Unmapped species use RimWorld’s animal classification, so a fantastical animal may count as a beast until mapped. Exclude specific race IDs in settings if necessary. The form stores both the source package and race ID. A missing or changed provider ends the invalid form on spawn and restores any valid underlying Wild Shape. This protects the transformation record only. Removing a mod that also owns actual pawns or items can still break a save.
+
 ## Adding creatures
 
 A future monster can call `pawn.GetComp<OriginComp>().AssumeInnateForm("Human", durationTicks)` and `DismissForm()`. The caller controls costs and AI. An innate human guise supplies the speech and gestures needed by an otherwise nonhuman caster. It does not teach spells or assign a class.
@@ -64,3 +72,5 @@ An animal ThingDef with adult graphics and natural melee tools can opt into the 
 ```
 
 Scores are STR, DEX, CON, INT, WIS and CHA. Omit them to use the species template. Set beast to false to restrict the form to Shapechange, True Polymorph and innate use. A wildRank of zero excludes the form from Wild Shape. The canCast flag supplies spell components for innate forms and Shapechange. Polymorph into an animal always blocks casting.
+
+Without an explicit form profile, Core estimates the Druid level from the higher of combat power divided by 30 and twice the adult health scale, rounded up and bounded to levels 2–20. Base vitality is 26 times health scale plus 12% of combat power, rounded and bounded to 6–240. These estimates cap health scale at 8 and combat power at 1,000. A CreatureProfileDef can specify `formBreath` as Fire, Cold, Lightning or Poison for ninth-rank transformations. Use `denyForms` to exclude a mapped creature.

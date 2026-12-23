@@ -23,7 +23,9 @@ RimWorld 1.7.5041 passed 224 checks without CE and 233 with CE. The probes passe
 
 ## Core compatibility priorities
 
-- [ ] **Transform into creatures from other mods.** Review Wild Shape, Polymorph and Shapechange against installed creature providers. Reuse real race graphics, anatomy, movement and attacks. Test unusual bodies, equipment, casting limits and damaged limbs. Keep form IDs stable and fall back to the original pawn safely when a provider disappears.
+- [x] **Transform into creatures from other mods.** [Discovery, restrictions and provider mappings](Transformations.md#modded-forms) live in Core. With Alpha Animals and Menagerie together, checked all 111 discovered forms (90 inferred) for sprites, scores, melee tool transfer and restoration. Repeated with CE, Ancestries and Bestiary. Reloaded a Behemoth, restored a stowed weapon and simulated a mismatched provider on another pawn.
+- [x] In a disposable three-person colony with CE, call `ProbeProviderRoundTrip` before saving and again on reload with the same two pawns. Verified a missing arm and a bionic arm through all 111 forms and reload, the Behemoth’s physical breath command eligibility under both spells and a real CE melee attack with the borrowed ToolCE. The fixture changes both pawns.
+- [ ] Review individual powers and limb-specific damage independently. Borrowed anatomy currently uses pooled vitality. Test unloading a provider from a disposable world.
 - [ ] **Cross-mod review.** Repeat mixed-colony tests with creature and xenotype providers, HAR, CE, Giddy-Up, appearance and equipment mods. Cover load order, duplicates, downing, caravan travel, resurrection, save and reload. Track provider versions and verified combinations separately.
 - [ ] **Old-save regression gate.** Load copies of the last public Core release and older colonies with unchanged dependencies, including classed pawns, pending resources, injuries and active effects. Verify choices and health mode before and after a second save. Keep original saves untouched.
 - [ ] Repeat the [illness compatibility checks](DiseaseSaves.md#verification) on a larger mixed colony before release.

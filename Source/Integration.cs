@@ -15,7 +15,7 @@ public sealed class Options : ModSettings
     public WorldMode mode;
     public bool heroicRolls,rollSpecies;
     public CombatScope criticals=CombatScope.All,evasion=CombatScope.All;
-    public bool newColonyHealth;
+    public bool newColonyHealth,mappedFormsOnly;
     public bool foodSaves=true,woundSaves=true,outbreakSaves=true;
     public bool blastSaves=true,trapSaves=true,lanceSaves=true,forceSaves=true,legacySaves;
     public bool overlapDragons=false,wildDragons=true,ancestryFactions=true;
@@ -33,6 +33,7 @@ public sealed class Options : ModSettings
         return copy;
     }
     internal void Use(Options source){
+        mappedFormsOnly=source.mappedFormsOnly;
         criticals=source.criticals;evasion=source.evasion;newColonyHealth=source.newColonyHealth;
         foodSaves=source.foodSaves;woundSaves=source.woundSaves;outbreakSaves=source.outbreakSaves;
         blastSaves=source.blastSaves;trapSaves=source.trapSaves;
@@ -70,6 +71,7 @@ public sealed class Options : ModSettings
         Scribe_Values.Look(ref forceSaves,"rrForceSaves",true);
         Scribe_Values.Look(ref lanceSaves,"rrLanceSaves",true);
         Scribe_Values.Look(ref legacySaves,"rrLegacySaves");
+        Scribe_Values.Look(ref mappedFormsOnly,"rrMappedFormsOnly",false);
         Scribe_Values.Look(ref newColonyHealth,"rrNewColonyHealth");
         Scribe_Values.Look(ref raiderFrequency,"rrRaiderFrequency",2);
         raiderFrequency=Math.Clamp(raiderFrequency,0,3);
@@ -106,6 +108,7 @@ public sealed class RimDndMod : Mod
     internal static Options Settings;
     internal static RimDndMod Instance;
     static readonly HashSet<string> Exclusions = new(StringComparer.OrdinalIgnoreCase);
+    internal static bool ExcludedRace(string name)=>Exclusions.Contains(name);
     internal static bool Included(Pawn p) => p is not SummonedPawn && !Exclusions.Contains(p.def.defName);
     internal static bool Enabled(Pawn p) => Included(p) && (Settings?.mode != WorldMode.ClassesOnly ||
         p.GetComp<OriginComp>()?.HasClassLevels == true);

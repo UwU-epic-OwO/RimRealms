@@ -11,13 +11,14 @@ namespace RimDND;
 public sealed partial class OriginComp
 {
     int wyrmReady;
-    D ShapeElement=>SkywyrmComp.ElementOf(form?.id);
+    D ShapeElement=>Forms.IsWyrm(form?.id)?SkywyrmComp.ElementOf(form.id):Creatures.Mapping(FormRace)?.formBreath??D.Unknown;
+    bool HasShapeBreath=>(form?.source=="truePoly" || ChangingShape) && ShapeElement is D.Fire or D.Cold or D.Lightning or D.Poison;
     int ShapeRange=>ShapeElement==D.Lightning?12:9;
     bool ShapeBreathTarget(Pawn p)=>p!=null && p.Spawned && !p.Dead && !p.Downed && p.Map==Caster.Map &&
         p.HostileTo(Caster) && p.Position!=Caster.Position && p.Position.InHorDistOf(Caster.Position,ShapeRange) &&
         GenSight.LineOfSight(Caster.Position,p.Position,Caster.Map,true) &&
         (ShapeElement!=D.Poison || p.RaceProps.IsFlesh && p.GetStatValue(StatDefOf.ToxicResistance)<1f && p.GetComp<OriginComp>()?.VenomFactor!=0);
-    bool CanExhaleShape=>ChangingShape && Forms.IsWyrm(form.id) && wyrmReady<=PowerTick &&
+    bool CanExhaleShape=>HasShapeBreath && wyrmReady<=PowerTick &&
         !Caster.WorkTagIsDisabled(WorkTags.Violent) && !Caster.stances.stunner.Stunned && !Caster.stances.FullBodyBusy;
     internal bool ShapeBreath(Pawn target){
         if(!CanExhaleShape || !ShapeBreathTarget(target))return false;
@@ -29,9 +30,9 @@ public sealed partial class OriginComp
         DragonBody.Exhale(Caster,target,targets,24,ShapeElement);
         return true;
     }
+    string ShapeBreathName=>ShapeElement switch{D.Cold=>"Frost breath",D.Lightning=>"Storm breath",D.Poison=>"Venom breath",_=>"Fire breath"};
     Command_Action ShapeBreathCommand(){
-        string name=ShapeElement switch{D.Cold=>"Frost breath",D.Lightning=>"Storm breath",D.Poison=>"Venom breath",_=>"Fire breath"};
-        var command=new Command_Action{defaultLabel=DisplayText.Get(name),groupable=false,
+        var command=new Command_Action{defaultLabel=DisplayText.Get(ShapeBreathName),groupable=false,
             defaultDesc="RR_ShapeBreath".Translate(ShapeRange),icon=DivineArt.BreathIcon(ShapeElement),
             action=()=>Find.Targeter.BeginTargeting(new TargetingParameters{canTargetPawns=true,canTargetBuildings=false,
                 validator=t=>CanExhaleShape && ShapeBreathTarget(t.Thing as Pawn)},t=>ShapeBreath(t.Pawn),
