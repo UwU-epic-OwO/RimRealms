@@ -34,16 +34,16 @@ public sealed partial class OriginComp
     bool Ready => !LostTraining && (CanAdvance || FormSuppliesCasting || HostileAdventurer) && Active && Caster.Spawned && !Caster.Dead && !Caster.Downed &&
         !Caster.InMentalState && Caster.Awake() && !Caster.IsPrisoner;
     static string Remaining(int tick) => ((tick - PowerTick + 59) / 60) + "s";
-    public string PowerSummary
+    public string PowerSummary=>string.Join(" · ",PowerLines(false));
+    internal List<string> PowerLines(bool activeOnly)
     {
-        get
-        {
-            var parts = new List<string>();
-            parts.AddRange(BoonSummary());
-            if(TempHP>0)parts.Add(TempSummary);
-            if(bastion>0)parts.Add($"Bastion of Law {bastion:0.#}");
-            if(dragonWard>0)parts.Add($"Draconic ward {dragonWard:0.#}");
-            if(arcaneWard>0)parts.Add($"Arcane Ward {arcaneWard:0.#}");
+        var parts = new List<string>();
+        parts.AddRange(BoonSummary());
+        if(TempHP>0)parts.Add(TempSummary);
+        if(bastion>0)parts.Add($"Bastion of Law {bastion:0.#}");
+        if(dragonWard>0)parts.Add($"Draconic ward {dragonWard:0.#}");
+        if(arcaneWard>0)parts.Add($"Arcane Ward {arcaneWard:0.#}");
+        if(!activeOnly){
             if(build?.HasFeat("Lucky")==true)parts.Add($"Lucky {Charges("lucky",3)}/3");
             if(PathIs(PathClass.Wizard,3,"Divination"))parts.Add($"Portent {Charges("portent",Wizard>=14?3:2)}");
             if(GraveSummary is string status && status.Length>0)parts.Add(status);
@@ -54,30 +54,41 @@ public sealed partial class OriginComp
             {
                 parts.Add(SlotSummary);
                 if (CastingSpell) parts.Add("Casting " + CastName + " " + Remaining(spells.release));
-                if (Hasted) parts.Add("Haste " + Remaining(spells.hasteUntil));
-                if (Shielded) parts.Add($"Shield {spells.shield:0.#} " + Remaining(spells.shieldUntil));
-                if (Armored) parts.Add("Mage Armor · "+Remaining(armorUntil));
                 if (Wizard >= 2) parts.Add(recovered ? "Recovery used" : "Recovery ready");
             }
-            if(guidanceUntil>PowerTick)parts.Add("Guidance "+Remaining(guidanceUntil));
-            if(freeStepEnd>PowerTick)parts.Add("Free Misty Step "+Remaining(freeStepEnd));
-            if(hexEnd>PowerTick && mindLink!=null)parts.Add("Awakened Mind · "+mindLink.LabelShort+" "+Remaining(hexEnd));
-            if(PoisonWard)parts.Add("Protection from Poison "+Remaining(poisonWardEnd));
-            if(Silenced)parts.Add("Silence "+Remaining(silenceEnd));
-            if(imagesEnd>PowerTick)parts.Add($"Mirror Image ×{images} "+Remaining(imagesEnd));
-            if(spiritsLeft>0)parts.Add("Spirit Guardians "+Remaining(PowerTick+spiritsLeft));
-            if(bladesLeft>0)parts.Add("Blade Barrier "+Remaining(PowerTick+bladesLeft));
-            if(weaponLeft>0)parts.Add("Spiritual Weapon "+Remaining(PowerTick+weaponLeft));
-            if (blessEnd>PowerTick) parts.Add("Bless +3 "+Remaining(blessEnd));
-            if (deathEnd>PowerTick) parts.Add("Death Ward "+Remaining(deathEnd));
-            if (holyEnd>PowerTick) parts.Add("Holy Aura "+Remaining(holyEnd));
-            if (regenerationTicks>0) parts.Add("Regenerate "+Remaining(PowerTick+regenerationTicks));
-            if (inspiredUntil > PowerTick) parts.Add($"Inspired +{inspiration}% for {Remaining(inspiredUntil)}");
-            if (heroUntil?.Count > 0)
-                foreach (var c in HeroClasses)
-                    if (Running(c)) parts.Add($"{HeroName(c)} {Remaining(heroUntil[c])}");
-            return string.Join(" · ", parts);
+        }else{
+            if(surgeUntil>PowerTick)parts.Add("Action Surge "+Remaining(surgeUntil));
+            if(utilityEffects!=null)foreach(var pair in utilityEffects){
+                int i=DivineIndex(pair.Key);
+                if(i>=0 && pair.Value>PowerTick)parts.Add(Pages[i].name+" "+Remaining(pair.Value));
+            }
         }
+        if (Hasted) parts.Add("Haste " + Remaining(spells.hasteUntil));
+        if (Shielded) parts.Add($"Shield {spells.shield:0.#} " + Remaining(spells.shieldUntil));
+        if (Armored) parts.Add("Mage Armor · "+Remaining(armorUntil));
+        if(activeOnly && PlateProtection){
+            if(!Armored)parts.Add("Eldritch Armor");
+            parts.Add(MageArmor.Ratings);
+            parts.Add("On covered body parts, stronger apparel takes precedence.");
+        }
+        if(guidanceUntil>PowerTick)parts.Add("Guidance "+Remaining(guidanceUntil));
+        if(freeStepEnd>PowerTick)parts.Add("Free Misty Step "+Remaining(freeStepEnd));
+        if(hexEnd>PowerTick && mindLink!=null)parts.Add("Awakened Mind · "+mindLink.LabelShort+" "+Remaining(hexEnd));
+        if(PoisonWard)parts.Add("Protection from Poison "+Remaining(poisonWardEnd));
+        if(Silenced)parts.Add("Silence "+Remaining(silenceEnd));
+        if(imagesEnd>PowerTick)parts.Add($"Mirror Image ×{images} "+Remaining(imagesEnd));
+        if(spiritsLeft>0)parts.Add("Spirit Guardians "+Remaining(PowerTick+spiritsLeft));
+        if(bladesLeft>0)parts.Add("Blade Barrier "+Remaining(PowerTick+bladesLeft));
+        if(weaponLeft>0)parts.Add("Spiritual Weapon "+Remaining(PowerTick+weaponLeft));
+        if (blessEnd>PowerTick) parts.Add("Bless +3 "+Remaining(blessEnd));
+        if (deathEnd>PowerTick) parts.Add("Death Ward "+Remaining(deathEnd));
+        if (holyEnd>PowerTick) parts.Add("Holy Aura "+Remaining(holyEnd));
+        if (regenerationTicks>0) parts.Add("Regenerate "+Remaining(PowerTick+regenerationTicks));
+        if (inspiredUntil > PowerTick) parts.Add($"Inspired +{inspiration}% for {Remaining(inspiredUntil)}");
+        if (heroUntil?.Count > 0)
+            foreach (var c in HeroClasses)
+                if (Running(c)) parts.Add($"{HeroName(c)} {Remaining(heroUntil[c])}");
+        return parts;
     }
 
     public void ExposePowers()

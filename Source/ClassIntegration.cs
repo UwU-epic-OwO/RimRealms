@@ -319,6 +319,18 @@ public sealed partial class OriginComp
             if(!ScoreAccessNow(false))ability.Disable("Undraft and leave combat for 60 seconds.");
             yield return ability;
         }
+        if(Find.Selector.SingleSelectedThing==Caster && RimDndMod.Enabled(Caster) &&
+            (!Caster.Drafted || Active && Build.Points>0)){
+            bool pending=Active && Build.Points>0;
+            string reason=HasForm?"Return to your original form to spend points.":
+                RimDndMod.Settings.mode==WorldMode.Neutral?"Neutral mode keeps all abilities at 10.":null;
+            yield return new Command_Action{
+                defaultLabel=pending && reason==null?DisplayText.Get($"Allocate points (+{Build.Points})"):"RimDND_Attributes".Translate().ToString(),
+                defaultDesc=DisplayText.Get(pending && reason!=null?reason:"Open attributes and active effects in a separate window."),
+                icon=FeatureArt.Atlas,iconTexCoords=FeatureArt.UV(FeatureArt.ASI),groupable=false,
+                action=()=>Find.WindowStack.Add(new SheetWindow(Caster))
+            };
+        }
         if(!Active || Earned || Find.Selector.SingleSelectedThing==Caster)
             yield return new Command_Action {
                 defaultLabel=DisplayText.Get(!Active ? "Choose class" : Earned ? "Level up" : "Classes"),

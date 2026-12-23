@@ -46,6 +46,23 @@ public sealed partial class OriginComp
         int before=SlotsLeft(1);
         check(HasShield && TryArmor() && ReleaseSpell() && Armored && armorUntil==PowerTick+15000 &&
             SlotsLeft(1)==before-1,"Cast Mage Armor with a shield belt for six colony hours");
+        if(GenCommandLine.CommandLineArgPassed("rrsheetcheck")){
+            var ui=AccessTools.TypeByName("Sandy_Detailed_RPG_Inventory.Sandy_Detailed_RPG_GearTab");
+            check(ui!=null && Harmony.GetAllPatchedMethods().Count(m=>m.DeclaringType==ui &&
+                Harmony.GetPatchInfo(m).Owners.Contains("rimrealms.inventory.plate"))==3,"Inventory armor display hooks");
+            check(PowerLines(true).Contains(MageArmor.Ratings),"Active effects show plate ratings");
+            void Chinese(string s){
+                var shown=DisplayText.Get(s);
+                report(shown);
+                check(!System.Text.RegularExpressions.Regex.IsMatch(shown,"[a-zA-Z]{2,}"),"Translated sheet text");
+            }
+            foreach(string family in new[]{"Tiefling","Goliath","Dragonborn","Aasimar","Tabaxi","Orc","Human","Dwarf"})
+                Chinese((string)AccessTools.Method(typeof(AttributeTab),"Milestones").Invoke(null,new object[]{family,"Cloud"}));
+            Chinese("Ember scales resist fire.");
+            Chinese("Allocate points (+2)");
+            foreach(var item in new[]{"a reusable focus worth 400","components worth 50"})
+                Chinese($"Requires {item} silver in reachable colony storage. 1 gold counts as 10 silver. Forbidden and reserved stacks are excluded.");
+        }
         Caster.apparel.Remove(belt);
         check(MageArmor.UsePlate(Caster,torso,StatDefOf.ArmorRating_Sharp,out _) &&
             !MageArmor.UsePlate(Caster,head,StatDefOf.ArmorRating_Sharp,out _),"Steel plate coverage excludes head");
@@ -60,8 +77,33 @@ public sealed partial class OriginComp
                 }).ToArray();
             }finally{Rand.PopState();}
         }
-        var bare=Sample(DamageDefOf.Bullet,0);
-        check(bare.Contains(0) && bare.Contains(6) && bare.Contains(12) && Armored,"Native deflection, reduction and penetration without depletion");
+        var bare=Sample(DamageDefOf.Bullet,0); report("Armor outcomes "+string.Join(", ",bare.GroupBy(v=>v).Select(g=>g.Key+" x "+g.Count())));
+        if(ModsConfig.IsActive("mildev.armorcapbreaker")){
+            // Real armor loses durability and can consume RNG. Compare each
+            // first hit on pristine steel and the spell with the same seed.
+            int Roll(int seed){
+                Rand.PushState(seed);
+                try{
+                    var hit=DamageDefOf.Bullet;
+                    return (int)ArmorUtility.GetPostArmorDamage(Caster,12,0,torso,ref hit,out _,out _);
+                }finally{Rand.PopState();}
+            }
+            var magical=Enumerable.Range(1,160).Select(Roll).ToArray();
+            var until=armorUntil;
+            armorUntil=PowerTick;
+            Caster.apparel.Wear(steel);
+            var real=Enumerable.Range(1,160).Select(seed=>{steel.HitPoints=steel.MaxHitPoints;return Roll(seed);}).ToArray();
+            report("Physical steel "+string.Join(", ",real.GroupBy(v=>v).Select(g=>g.Key+" x "+g.Count())));
+            report("Magical steel "+string.Join(", ",magical.GroupBy(v=>v).Select(g=>g.Key+" x "+g.Count())));
+            Caster.apparel.Remove(steel);
+            armorUntil=until;
+            // Durability draws shift the RNG stream. Check the outcome set and
+            // a ten percentage point tolerance on each observed frequency.
+            check(Armored && magical.Distinct().Count()>1 &&
+                magical.Distinct().OrderBy(x=>x).SequenceEqual(real.Distinct().OrderBy(x=>x)) &&
+                real.Distinct().All(v=>Math.Abs(magical.Count(x=>x==v)-real.Count(x=>x==v))<=16),
+                "ArmorCapBreaker steel and Mage Armor outcomes agree within sampling tolerance");
+        }else check(bare.Contains(0) && bare.Contains(6) && bare.Contains(12) && Armored,"Native deflection, reduction and penetration without depletion");
         check(Sample(DamageDefOf.Blunt,0).Contains(0) && Sample(DamageDefOf.Bullet,5).All(v=>v==12),"Blunt armor and high penetration");
         var wood=Plate(ThingDefOf.WoodLog);
         Caster.apparel.Wear(wood);
@@ -80,6 +122,26 @@ public sealed partial class OriginComp
         Caster.apparel.Remove(steel);
         armorUntil=PowerTick;
         check(Sample(DamageDefOf.Bullet,0).All(v=>v==12),"Expired Mage Armor leaves no protection");
+        if(GenCommandLine.CommandLineArgPassed("rrsheetcheck")){
+            check(!PowerLines(true).Contains(MageArmor.Ratings),"Expired plate disappears from active effects");
+            build.XP=355000;
+            for(int level=2;level<=4;level++)
+                check(build.Take(C.Wizard,build.NeedsTraining(C.Wizard)?build.AvailableTrainings(C.Wizard)[0]:"",
+                    "",level==3?"Abjuration":""),"Wizard level "+level);
+            Find.Selector.ClearSelection();
+            Find.Selector.Select(Caster);
+            check(build.Points==2 && Caster.def.inspectorTabsResolved.Count(t=>t is AttributeTab)==1,"Two points and one attribute tab");
+            var shortcut=CompGetGizmosExtra().OfType<Command_Action>().Single(g=>g.defaultLabel==DisplayText.Get("Allocate points (+2)"));
+            shortcut.action();
+            check(Find.WindowStack.Windows.Any(w=>w is SheetWindow),"Allocation shortcut opens standalone sheet");
+            int ability=Enumerable.Range(0,6).First(i=>Read().Scores[i]<=18);
+            int beforeScore=Read().Scores[ability];
+            var spending=CharacterSheet.Draft(Caster);
+            spending.Adjust(ability,1);
+            check(spending.Apply() && build.Points==1 && Read().Scores[ability]==beforeScore+1,"Partial ASI keeps one point");
+            spending.Adjust(ability,1);
+            check(spending.Apply() && build.Points==0 && Read().Scores[ability]==beforeScore+2,"Spend remaining ASI");
+        }
     }
 
     internal void CheckHooks(Action<bool,string> check,Action<string> report){

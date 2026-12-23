@@ -92,7 +92,11 @@ public sealed partial class AttributeTab : ITab
     }
     protected override void FillTab()
     {
-        if(SelThing is not Pawn pawn || pawn.GetComp<OriginComp>() is not OriginComp comp)return;
+        if(SelThing is Pawn pawn)DrawPawn(pawn,size);
+    }
+    internal void DrawPawn(Pawn pawn,Vector2 size)
+    {
+        if(pawn.GetComp<OriginComp>() is not OriginComp comp)return;
         if(comp.Active && pawn.IsFreeNonSlaveColonist){
             CharacterSheet.DrawTab(pawn,size);
             return;
@@ -244,10 +248,21 @@ public sealed partial class AttributeTab : ITab
         const int step=30;
         var defender=pawn.GetComp<OriginComp>();
         bool showDodge=(all || a==Ability.DEX) && defender?.UsesEvasion==true;
-        Widgets.BeginScrollView(view,ref scroll,new Rect(0,0,width,64+(list.Count+(showDodge?1:0))*step));
+        var active=all?defender.PowerLines(true):null;
+        int rows=active?.Count>0?active.Count+1:0;
+        Widgets.BeginScrollView(view,ref scroll,new Rect(0,0,width,64+(list.Count+rows+(showDodge?1:0))*step));
         try
         {
             float y=0;
+            if(rows>0){
+                Label(8,y,width-16,step,"Active effects",Gold);
+                y+=step;
+                foreach(var effect in active){
+                    OverviewWash(new Rect(0,y,width,step-1),Panel);
+                    Label(12,y,width-24,step,effect,Light);
+                    y+=step;
+                }
+            }
             for(int track=0;track<2;track++)
             {
                 bool major=track==0;

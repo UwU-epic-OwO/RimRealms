@@ -9,6 +9,23 @@ namespace RimDND;
 
 internal enum SheetPage { Scores, Features, Training, Book, Effects, Origins, Saves, Companion, Creature }
 
+// A separate entry point for crowded or replaced inspect panes. Reuse the same
+// sheet and point draft so switching views never spends or duplicates points.
+internal sealed class SheetWindow : Window
+{
+    readonly Pawn pawn;
+    readonly AttributeTab tab=new();
+    internal SheetWindow(Pawn p){
+        pawn=p;forcePause=true;doCloseX=true;closeOnClickedOutside=true;
+        CharacterSheet.ReturnToScores(p);
+    }
+    public override Vector2 InitialSize=>new(Math.Min(1050,UI.screenWidth-20),Math.Min(740,UI.screenHeight-20));
+    public override void DoWindowContents(Rect rect){
+        if(!pawn.Spawned || !RimDndMod.Enabled(pawn)){Close();return;}
+        tab.DrawPawn(pawn,rect.size);
+    }
+}
+
 // One inspect tab owns the page state, including an uncommitted point allocation.
 // A different pawn or a new level gets a fresh view of its build.
 internal sealed partial class CharacterSheet

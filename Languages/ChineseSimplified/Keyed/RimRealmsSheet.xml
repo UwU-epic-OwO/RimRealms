@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <RRText_SheetPatch_Innate>&lt;b&gt;天生魔法&lt;/b&gt; · 法术</RRText_SheetPatch_Innate>
+  <RRText_SheetPatch_Mental>智力、感知和魅力中最高的一项决定施法强度。优先使用免费施法次数，用完后再消耗职业法术位。</RRText_SheetPatch_Mental>
+  <RRText_SheetPatch_Fire>余烬鳞片赋予火焰抗性。</RRText_SheetPatch_Fire>
+  <RRText_SheetPatch_Poison>余烬鳞片赋予毒素抗性。</RRText_SheetPatch_Poison>
+  <RRText_SheetPatch_Necrotic>余烬鳞片赋予黯蚀抗性。</RRText_SheetPatch_Necrotic>
+  <RRText_SheetPatch_Giant>巨人血统</RRText_SheetPatch_Giant>
+  <RRText_SheetPatch_Grow>&lt;b&gt;5 级 · 巨型化&lt;/b&gt;</RRText_SheetPatch_Grow>
+  <RRText_SheetPatch_GrowEffect>每天可变大一次，持续 60 秒。近战伤害提高 40%，移动速度提高 25%，负重提高 50%。</RRText_SheetPatch_GrowEffect>
+  <RRText_SheetPatch_Flight>&lt;b&gt;5 级 · 龙翼飞行&lt;/b&gt;</RRText_SheetPatch_Flight>
+  <RRText_SheetPatch_Outdoor>在室外飞行最多 15 格。起飞和降落地点上方均不能有屋顶。</RRText_SheetPatch_Outdoor>
+  <RRText_SheetPatch_Hands>&lt;b&gt;治愈之手&lt;/b&gt; · 武技</RRText_SheetPatch_Hands>
+  <RRText_SheetPatch_HandsEffect>触碰相邻友军或自己，治疗新伤。每次使用后，经过 24 个游戏小时恢复该次数。</RRText_SheetPatch_HandsEffect>
+  <RRText_SheetPatch_Tray>&lt;b&gt;武技栏&lt;/b&gt;</RRText_SheetPatch_Tray>
+  <RRText_SheetPatch_TrayUse>左键使用能力，右键设置自动施放。</RRText_SheetPatch_TrayUse>
+  <RRText_SheetPatch_Stone>&lt;b&gt;石中精妙&lt;/b&gt; · 武技</RRText_SheetPatch_Stone>
+  <RRText_SheetPatch_StoneEffect>感知 12 格内隐藏的敌人。每次使用后，经过 24 个游戏小时恢复该次数。</RRText_SheetPatch_StoneEffect>
+  <RRText_SheetPatch_Rush>&lt;b&gt;肾上腺素爆发&lt;/b&gt; · 武技</RRText_SheetPatch_Rush>
+  <RRText_SheetPatch_RushEffect>获得相当于熟练加值 4 倍的临时生命值，持续 6 秒。每次使用后，经过 6 个游戏小时恢复该次数。</RRText_SheetPatch_RushEffect>
+  <RRText_SheetPatch_Auto>&lt;b&gt;自动重掷&lt;/b&gt;</RRText_SheetPatch_Auto>
+  <RRText_SheetPatch_AutoEffect>可在能力栏开关自动重掷。豁免检定结果记录在人物卡中。</RRText_SheetPatch_AutoEffect>
+  <RRText_SheetPatch_Focus>可达的殖民地库存中需有价值 {0} 白银的施法法器，不消耗。1 黄金折合 10 白银。禁用或已预留的物资不计入。</RRText_SheetPatch_Focus>
+  <RRText_SheetPatch_Cost>需从可达的殖民地库存中消耗价值 {0} 白银的施法材料。1 黄金折合 10 白银。禁用或已预留的物资不计入。</RRText_SheetPatch_Cost>
+  <RRText_SheetPatch_Effects>当前生效</RRText_SheetPatch_Effects>
+  <RRText_SheetPatch_Plate>在法术覆盖的部位，若衣物护甲更强，则按衣物护甲结算。</RRText_SheetPatch_Plate>
+  <RRText_SheetPatch_Points>分配属性点（+{0}）</RRText_SheetPatch_Points>
+  <RRText_SheetPatch_Body>恢复原形后才能分配属性点。</RRText_SheetPatch_Body>
+  <RRText_SheetPatch_Sheet>在独立窗口中查看属性和当前生效的效果。</RRText_SheetPatch_Sheet>
+  <RRText_SheetPatch_CastArmor>获得相当于钢制板甲的防护，持续 6 个游戏小时。穿戴的护甲更强时优先使用其防护值。</RRText_SheetPatch_CastArmor>
+  <RRText_SheetPatch_Bubble>瞬发。6 秒内最多吸收 {0} 点直接伤害。冷却 12 秒，占用反应 6 秒。手动施放可消耗最后一个法术位。</RRText_SheetPatch_Bubble>
+  <RRText_SheetPatch_Fewer>缩小</RRText_SheetPatch_Fewer>
+  <RRText_SheetPatch_Larger>变大</RRText_SheetPatch_Larger>
+  <RRText_SheetPatch_Tier>未受训 · 预览第 {0} 阶</RRText_SheetPatch_Tier>
+  <RRText_SheetPatch_Spirit>龙族守护</RRText_SheetPatch_Spirit>
+  <RRText_SheetPatch_ArmorSharp>利器 {0}</RRText_SheetPatch_ArmorSharp>
+  <RRText_SheetPatch_ArmorBlunt>钝器 {0}</RRText_SheetPatch_ArmorBlunt>
+  <RRText_SheetPatch_ArmorHeat>热量 {0}</RRText_SheetPatch_ArmorHeat>
+  <RRText_SheetPatch_Cold>余烬鳞片赋予寒冷抗性。</RRText_SheetPatch_Cold>
+  <RRText_SheetPatch_Acid>余烬鳞片赋予强酸抗性。</RRText_SheetPatch_Acid>
+  <RRText_SheetPatch_Lightning>余烬鳞片赋予闪电抗性。</RRText_SheetPatch_Lightning>
+  <RRText_SheetPatch_Exhale>拥有吐息基因时，吐息也会使用相同的元素。</RRText_SheetPatch_Exhale>
+  <RRText_SheetPatch_Teleport>传送术</RRText_SheetPatch_Teleport>
+  <RRText_SheetPatch_Circle>传送法阵</RRText_SheetPatch_Circle>
+</LanguageData>

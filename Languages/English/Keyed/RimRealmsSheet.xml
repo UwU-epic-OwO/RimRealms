@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <RRText_SheetPatch_Innate>&lt;b&gt;Innate magic&lt;/b&gt; · Spells</RRText_SheetPatch_Innate>
+  <RRText_SheetPatch_Mental>Your highest mental ability sets spell strength. Free casts are spent before class slots.</RRText_SheetPatch_Mental>
+  <RRText_SheetPatch_Fire>Ember scales resist fire.</RRText_SheetPatch_Fire>
+  <RRText_SheetPatch_Poison>Ember scales resist poison.</RRText_SheetPatch_Poison>
+  <RRText_SheetPatch_Necrotic>Ember scales resist necrotic damage.</RRText_SheetPatch_Necrotic>
+  <RRText_SheetPatch_Giant>Giant ancestry</RRText_SheetPatch_Giant>
+  <RRText_SheetPatch_Grow>&lt;b&gt;Level 5 · Large Form&lt;/b&gt;</RRText_SheetPatch_Grow>
+  <RRText_SheetPatch_GrowEffect>Once a day, grow for 60 seconds. Gain 40% melee damage, 25% movement speed and 50% carrying capacity.</RRText_SheetPatch_GrowEffect>
+  <RRText_SheetPatch_Flight>&lt;b&gt;Level 5 · Draconic Flight&lt;/b&gt;</RRText_SheetPatch_Flight>
+  <RRText_SheetPatch_Outdoor>Fly up to 15 cells outdoors. Both launch and landing must be clear of roofs.</RRText_SheetPatch_Outdoor>
+  <RRText_SheetPatch_Hands>&lt;b&gt;Healing Hands&lt;/b&gt; · Martial</RRText_SheetPatch_Hands>
+  <RRText_SheetPatch_HandsEffect>Touch an adjacent ally or yourself to heal fresh injuries. Each use returns after 24 colony hours.</RRText_SheetPatch_HandsEffect>
+  <RRText_SheetPatch_Tray>&lt;b&gt;Martial tray&lt;/b&gt;</RRText_SheetPatch_Tray>
+  <RRText_SheetPatch_TrayUse>Select the ability to use it. Right-click to configure automatic use.</RRText_SheetPatch_TrayUse>
+  <RRText_SheetPatch_Stone>&lt;b&gt;Stonecunning&lt;/b&gt; · Martial</RRText_SheetPatch_Stone>
+  <RRText_SheetPatch_StoneEffect>Sense hidden enemies within 12 cells. Each use returns after 24 colony hours.</RRText_SheetPatch_StoneEffect>
+  <RRText_SheetPatch_Rush>&lt;b&gt;Adrenaline Rush&lt;/b&gt; · Martial</RRText_SheetPatch_Rush>
+  <RRText_SheetPatch_RushEffect>Gain temporary hit points equal to four times your proficiency bonus for 6 seconds. Uses return after 6 colony hours.</RRText_SheetPatch_RushEffect>
+  <RRText_SheetPatch_Auto>&lt;b&gt;Automatic rerolls&lt;/b&gt;</RRText_SheetPatch_Auto>
+  <RRText_SheetPatch_AutoEffect>Use the ability tray to toggle the reroll. Saving throw results are recorded on the character sheet.</RRText_SheetPatch_AutoEffect>
+  <RRText_SheetPatch_Focus>Requires a reusable focus worth {0} silver in reachable colony storage. 1 gold counts as 10 silver. Forbidden and reserved stacks are excluded.</RRText_SheetPatch_Focus>
+  <RRText_SheetPatch_Cost>Requires components worth {0} silver in reachable colony storage. 1 gold counts as 10 silver. Forbidden and reserved stacks are excluded.</RRText_SheetPatch_Cost>
+  <RRText_SheetPatch_Effects>Active effects</RRText_SheetPatch_Effects>
+  <RRText_SheetPatch_Plate>On covered body parts, stronger apparel takes precedence.</RRText_SheetPatch_Plate>
+  <RRText_SheetPatch_Points>Allocate points (+{0})</RRText_SheetPatch_Points>
+  <RRText_SheetPatch_Body>Return to your original form to spend points.</RRText_SheetPatch_Body>
+  <RRText_SheetPatch_Sheet>Open attributes and active effects in a separate window.</RRText_SheetPatch_Sheet>
+  <RRText_SheetPatch_CastArmor>Gain the protection of steel plate for 6 colony hours. Stronger worn armor takes precedence.</RRText_SheetPatch_CastArmor>
+  <RRText_SheetPatch_Bubble>Instant. Absorb up to {0} direct damage over 6s. 12s cooldown and 6s reaction lock. Manual use can spend the last slot.</RRText_SheetPatch_Bubble>
+  <RRText_SheetPatch_Fewer>smaller</RRText_SheetPatch_Fewer>
+  <RRText_SheetPatch_Larger>larger</RRText_SheetPatch_Larger>
+  <RRText_SheetPatch_Tier>Untrained · Tier {0} preview</RRText_SheetPatch_Tier>
+  <RRText_SheetPatch_Spirit>Draconic ward</RRText_SheetPatch_Spirit>
+  <RRText_SheetPatch_ArmorSharp>Sharp {0}</RRText_SheetPatch_ArmorSharp>
+  <RRText_SheetPatch_ArmorBlunt>Blunt {0}</RRText_SheetPatch_ArmorBlunt>
+  <RRText_SheetPatch_ArmorHeat>Heat {0}</RRText_SheetPatch_ArmorHeat>
+  <RRText_SheetPatch_Cold>Ember scales resist cold.</RRText_SheetPatch_Cold>
+  <RRText_SheetPatch_Acid>Ember scales resist acid.</RRText_SheetPatch_Acid>
+  <RRText_SheetPatch_Lightning>Ember scales resist lightning.</RRText_SheetPatch_Lightning>
+  <RRText_SheetPatch_Exhale>With the breath gene, exhale the same element.</RRText_SheetPatch_Exhale>
+  <RRText_SheetPatch_Teleport>TELEPORT</RRText_SheetPatch_Teleport>
+  <RRText_SheetPatch_Circle>TELEPORTATION CIRCLE</RRText_SheetPatch_Circle>
+</LanguageData>

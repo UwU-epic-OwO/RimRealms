@@ -161,8 +161,11 @@ internal static class Registry
             // Copy lists so inherited or shared race definitions cannot mutate each other.
             race.comps = race.comps == null ? new() : new(race.comps);
             race.comps.Add(new CompProperties(typeof(OriginComp)));
+            // Some UI mods rebuild the resolved tabs from the definition after startup.
+            race.inspectorTabs = race.inspectorTabs == null ? new() : new(race.inspectorTabs);
+            if(!race.inspectorTabs.Contains(typeof(AttributeTab)))race.inspectorTabs.Add(typeof(AttributeTab));
             race.inspectorTabsResolved = race.inspectorTabsResolved == null ? new() : new(race.inspectorTabsResolved);
-            race.inspectorTabsResolved.Add(tab);
+            if(!race.inspectorTabsResolved.Contains(tab))race.inspectorTabsResolved.Add(tab);
         }
         var toxic=StatDefOf.ToxicResistance;
         toxic.parts=toxic.parts==null?new():new(toxic.parts);
