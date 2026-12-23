@@ -76,6 +76,16 @@ These are development priorities, with no release dates. Keep real-time play ful
 
 For planning purposes, Core is mostly complete when the existing classes, feats and available spells have dependable player-facing choices and combat behavior, hostile parties can use those rules, progression survives reloads and the colony production systems and main campaign encounters have stable designs. This milestone can be reached while optional content and individual mod integrations are still growing.
 
+### Phase 1 exit checklist
+
+These findings come from source review against v0.3.0. Reproduce them in game before claiming a player has lost progress or publishing a fix.
+
+- [ ] **Protect existing characters first.** Inject an unknown choice into a disposable copy of a class record. [Unpack](../Source/Progression.cs) can return an empty build, which [saving](../Source/ClassIntegration.cs) then omits. Preserve the original record and associated state across two save cycles, warn once and verify recovery when the choice is available again.
+- [ ] **Respect concealment.** Check direct spell targeting, cached targets, automatic retaliation and hostile casters against Greater Invisibility, with and without Truesight. Compare [spell targeting](../Source/SpellCommands.cs) with [vanilla target filtering](../Source/RogueHooks.cs). Keep blind area targeting distinct.
+- [ ] **Resolve competing reactions.** Decide whether Counterspell shares the reaction used by Shield and Hellish Rebuke. Test simultaneous triggers, manual casts and suspended automation. Check both the reaction timer and slots charged.
+- [ ] **Finish feat interactions.** Give Ritual Caster useful rituals on a noncaster. Screen Spell Recall for eligible slots at selection and retraining without invalidating old picks. Review Fey Touched, Shadow Touched and elemental choices. Require actual riding for Mounted Combatant when supported. See the [feat review](FeatReview.md).
+- [ ] **Play through and reload.** Take a mixed party through recruitment, multiclassing, retraining and high-level combat. Reload during Wish and concentration, interrupt a cast, and check resources and grants after recovery. Record the build, expected result and actual outcome. Refresh the [spell audit](SpellAudit.md) for the two steeds and Detect Evil and Good.
+
 ### Campaign and presentation
 
 - [ ] Design a custom storyteller that accounts for party progression when choosing threats.
