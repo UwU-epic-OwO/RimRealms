@@ -10,16 +10,6 @@ Eight raiders. One charge rifle. When [b]Time Stop[/b] ends, every shot takes fl
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/build.png[/img]
 Select a colonist → [b]Attributes → Choose class[/b]. Level one is free. Work and combat earn XP.
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Character-Builder.gif[/img]
-At level 5, a Paladin can summon a [b]Faithful Steed[/b].
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/c753357355f61b5698f62f9d32dd7808f3363ae5/Design/Workshop/Compatibility/Faithful-Steed.gif[/img]
-Riding with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3674332861]Giddy-Up 2 Continued[/url] · Dragonborn from [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3568994651]Joe’s DnD Xenotypes[/url] (Biotech)
-
-[h2]HAR races in Core[/h2]
-Install the race you want and its dependencies. Existing colonists get their powers too.
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=1578693166]Ratkin[/url] · [b]Warren Run[/b] lets a stranded miner sprint through gunfire and take less damage.
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3256974620]Milira[/url] · [b]Dawn Mantle[/b] grants temporary HP for 30 seconds.
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3473140562]Wolfein[/url] · [b]Pack Howl[/b] boosts melee damage for you and nearby allies by 35%.
-Right-click a power in [b]Martial[/b] to set automatic use. Neither expansion is required.
 
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/battle.png[/img]
 [b]The raiders brought a Cleric.[/b] Recruit her and she keeps her level.
@@ -41,11 +31,22 @@ Going on a caravan? Leave a [b]Clone[/b] at home in case you die on the road.
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860654502]Bestiary[/url] · [b]No DLC required.[/b] Hunt eight monsters, raid vaults or become a Skywyrm with [b]Shapechange[/b].
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Shapechange.gif[/img]
 
+[h2]What about my mod list?[/h2]
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/c753357355f61b5698f62f9d32dd7808f3363ae5/Design/Workshop/Compatibility/Faithful-Steed.gif[/img]
+At level 5, this Dragonborn Paladin summoned a [b]Faithful Steed[/b]. Joe’s xenotypes require Biotech.
+
+[b]No dedicated patch?[/b] Core automatically reads modded backstories and animal stats at startup. It infers background bonuses, calculates animal ability scores and adds eligible beasts to Wild Shape.
+
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/7ea1cfd1525ed50f9d2abbc0bf4c989feefdf678/Design/Workshop/Compatibility/Ratkin-Wizard.gif[/img]
+Core gives supported [b]HAR races[/b] like Ratkin, Milira and Wolfein their own racial abilities. Spells recognize Medieval Overhaul’s Ancient Troll as a Giant.
+
+Want to play a monster? Search [b]Shapechange[/b] for Menagerie or Alpha Animals.
+[b]All built into Core.[/b] [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/Compatibility.md]Compatibility details[/url]
+
 [h2]FAQ[/h2]
 [b]CE? Yes![/b]
 [b]Mid-save?[/b] Yes. Back up first. Restore that backup to uninstall.
 [b]VEF?[/b] Optional. Load it before Core.
 [b]Classed raids?[/b] Toggle in World rules → World & creatures.
-[b]Modded forms?[/b] Search Shapechange for Menagerie or Alpha Animals. Only some species qualify.
 
-[url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/Compatibility.md]Compatibility details[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/discussions/3860218979]Report a bug[/url] · [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Design/Workshop/Showcase/Credits.md]Credits[/url]
+[url=https://steamcommunity.com/sharedfiles/filedetails/discussions/3860218979]Report a bug[/url] · [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Design/Workshop/Showcase/Credits.md]Credits[/url]

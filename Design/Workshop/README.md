@@ -8,7 +8,7 @@ Use [English](Showcase/Workshop-English.txt) or [简体中文](Showcase/Workshop
 
 From a source checkout, run `python Design/Workshop/Showcase/preview.py` at the repository root. Open the printed HTML path to preview both languages with local artwork, switch to a narrow layout or copy the BBCode. The preview approximates Steam. The script checks UTF-8 size with Windows newlines, BBCode nesting, local assets and matching image order.
 
-Keep Time Stop first and the mounted Paladin beside character progression. Pair each expansion with its requirements and a visual. Keep FAQ answers to one line and put caveats such as the experimental CE patch in the [compatibility guide](../../Guides/Compatibility.md). Review both languages together.
+Open with Time Stop, then show character building, combat and colony life. Pair each expansion with its requirements and a visual. Use the mounted Paladin to introduce compatibility, explain what Core detects automatically, then show the Ratkin encounter. Keep the FAQ short and put caveats such as the experimental CE patch in the [compatibility guide](../../Guides/Compatibility.md). Review both languages together.
 
 ## Previous kits
 

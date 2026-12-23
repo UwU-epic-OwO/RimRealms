@@ -10,16 +10,6 @@
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/build.png[/img]
 选中小人 → [b]属性 → 选择职业[/b]。第一级免费，干活、打仗都赚经验。
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Character-Builder.gif[/img]
-圣武士升到 5 级就能召唤[b]忠诚坐骑[/b]。
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/c753357355f61b5698f62f9d32dd7808f3363ae5/Design/Workshop/Compatibility/Faithful-Steed.gif[/img]
-骑乘用 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3674332861]Giddy-Up 2 Continued[/url]，龙裔来自 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3568994651]Joe’s DnD Xenotypes[/url]（需生物科技）。
-
-[h2]核心支持的 HAR 种族[/h2]
-装好对应种族及其前置即可，老档里的小人也能用。
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=1578693166]鼠族[/url] · [b]鼠巢疾奔[/b]让落单的矿工加速冲出火线，途中受到的伤害更低。
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3256974620]米莉拉[/url] · [b]破晓护幕[/b]提供临时生命值，持续 30 秒。
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3473140562]沃芬族[/url] · [b]群狼长啸[/b]让自己和附近友军的近战伤害提高 35%。
-在[b]武技[/b]栏右键设置自动使用。两个扩展都不用装。
 
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/battle.png[/img]
 [b]袭击者带了个牧师。[/b]招募她，等级照留。
@@ -41,11 +31,22 @@
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860654502]怪物图鉴[/url] · [b]无需 DLC。[/b]猎杀八种怪物，闯入宝库，或用[b]形体变化[/b]变成天穹龙。
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Shapechange.gif[/img]
 
+[h2]我装的其他模组呢？[/h2]
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/c753357355f61b5698f62f9d32dd7808f3363ae5/Design/Workshop/Compatibility/Faithful-Steed.gif[/img]
+5 级圣武士召唤[b]忠诚坐骑[/b]。图中的龙裔需要生物科技。
+
+[b]没找到专门的补丁？[/b] 核心启动时会自动读取其他模组的数据，根据背景故事推算属性加值，按动物的体型、速度等计算属性，并把符合条件的动物加入荒野变形。
+
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/7ea1cfd1525ed50f9d2abbc0bf4c989feefdf678/Design/Workshop/Compatibility/Ratkin-Wizard.gif[/img]
+核心会给鼠族、米莉拉、沃芬族等已适配的 [b]HAR 种族[/b]赋予专属能力。施法时，中世纪大修的远古巨魔也算巨人。
+
+想自己变成怪物？在[b]形体变化[/b]里搜 Menagerie 或 Alpha Animals。
+[b]以上联动均内置于核心。[/b] [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/Compatibility.md]兼容详情与已知限制[/url]
+
 [h2]FAQ[/h2]
 [b]CE？支持！[/b]
 [b]老档？[/b] 能加，先备份。卸载请回档。
 [b]VEF?[/b] 可选，排在核心前面。
 [b]不想让敌人有职业？[/b] 在世界规则 → 世界与生物里关闭。
-[b]模组变形？[/b] 在形体变化里搜索 Menagerie 或 Alpha Animals，部分物种可变。
 
-[url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/Compatibility.md]兼容详情与已知限制[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/discussions/3860218979]问题反馈[/url] · [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Design/Workshop/Showcase/Credits.md]制作与版权声明[/url]
+[url=https://steamcommunity.com/sharedfiles/filedetails/discussions/3860218979]问题反馈[/url] · [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Design/Workshop/Showcase/Credits.md]制作与版权声明[/url]
