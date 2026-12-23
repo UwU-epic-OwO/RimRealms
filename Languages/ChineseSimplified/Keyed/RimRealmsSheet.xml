@@ -90,4 +90,15 @@
   <RR_BunPower>轻盈跃步</RR_BunPower>
   <RR_BunEffect>6 秒内，移动速度翻倍，触发陷阱的概率降低 90%。</RR_BunEffect>
   <RR_BunAuto>移动时，若 6 / 9 / 12 格内有敌人，则自动触发。</RR_BunAuto>
+  <RRText_Miho>美狐</RRText_Miho>
+  <RRText_MoeLotl>萌螈</RRText_MoeLotl>
+  <RR_MihoTraits>妙手仁心 · 医疗照顾质量提高 15%。</RR_MihoTraits>
+  <RR_MihoPower>灵狐抚愈</RR_MihoPower>
+  <RR_MihoEffect>自动选择视线内 6 格内单处新伤最重的同阵营友军，包括自己和倒地者。每点熟练加值可治疗 4 点新伤。未治疗时不消耗次数。冷却 6 秒。</RR_MihoEffect>
+  <RR_MihoAuto>征召时，单处可治疗伤口的严重程度达到 16 / 10 / 5 时自动使用。</RR_MihoAuto>
+  <RR_MoeLotlTraits>强韧体质 · 免疫增长速度提高 15%。</RR_MoeLotlTraits>
+  <RR_MoeLotlPower>回春</RR_MoeLotlPower>
+  <RR_MoeLotlEffect>每点熟练加值可治疗自身 6 点新伤。不会改变伤疤、疾病或义体。未治疗时不消耗次数。冷却 6 秒。</RR_MoeLotlEffect>
+  <RR_MoeLotlAuto>征召时，自身单处新伤的严重程度达到 16 / 10 / 5 时自动使用。</RR_MoeLotlAuto>
+  <RR_BalmCooldown>冷却中 · {0}</RR_BalmCooldown>
 </LanguageData>

@@ -8,7 +8,7 @@ function Read-GameLanguage($folder){
  $lang.keyedReplacements=[Verse.LoadedLanguage].GetField('keyedReplacements').FieldType::new()
  foreach($file in Get-ChildItem "$root/Languages/$folder/Keyed/*.xml"){
   foreach($node in ([xml](Get-Content $file -Raw -Encoding utf8)).LanguageData.ChildNodes){
-   if($node.Name -notlike 'RRText_*' -and $node.Name -notmatch '^RR_(Ratkin|Milira|Wolfein|Rabbie|Bun|Kiiro|Kurin)'){continue}
+   if($node.Name -notlike 'RRText_*' -and $node.Name -notmatch '^RR_(Ratkin|Milira|Wolfein|Rabbie|Bun|Kiiro|Kurin|Miho|MoeLotl)'){continue}
    $v=[Runtime.CompilerServices.RuntimeHelpers]::GetUninitializedObject([Verse.LoadedLanguage+KeyedReplacement])
    $v.value=$node.InnerText.Replace('\n',"`n")
    $lang.keyedReplacements.Add($node.Name,$v)

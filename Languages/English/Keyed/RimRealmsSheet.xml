@@ -90,4 +90,15 @@
   <RR_BunPower>Spring Step</RR_BunPower>
   <RR_BunEffect>For 6 seconds, move twice as fast and reduce trap spring chance by 90%.</RR_BunEffect>
   <RR_BunAuto>While moving, trigger when a hostile is within 6 / 9 / 12 cells.</RR_BunAuto>
+  <RRText_Miho>Miho</RRText_Miho>
+  <RRText_MoeLotl>MoeLotl</RRText_MoeLotl>
+  <RR_MihoTraits>Gentle Hands · Medical tend quality increases by 15%.</RR_MihoTraits>
+  <RR_MihoPower>Spirit Balm</RR_MihoPower>
+  <RR_MihoEffect>Mend fresh wounds for 4 points per proficiency bonus. Choose the ally in sight within 6 cells with the worst fresh wound, including yourself and downed allies. No charge is spent without healing. Cooldown 6 s.</RR_MihoEffect>
+  <RR_MihoAuto>While drafted, wait until an eligible wound reaches 16 / 10 / 5 severity.</RR_MihoAuto>
+  <RR_MoeLotlTraits>Hardy Constitution · Gain immunity 15% faster.</RR_MoeLotlTraits>
+  <RR_MoeLotlPower>Second Spring</RR_MoeLotlPower>
+  <RR_MoeLotlEffect>Regenerate 6 points of your own fresh injuries per proficiency bonus. Leaves scars, disease and prosthetics alone. No charge is spent without healing. Cooldown 6 s.</RR_MoeLotlEffect>
+  <RR_MoeLotlAuto>While drafted, wait until one of your own fresh wounds reaches 16 / 10 / 5 severity.</RR_MoeLotlAuto>
+  <RR_BalmCooldown>Recovering · {0}</RR_BalmCooldown>
 </LanguageData>

@@ -27,6 +27,8 @@ internal static class AlliedFolk
         Add("Ancot.KiiroRace","Kiiro","kiiroFlurry",FeatureArt.Surge,"Kiiro_Race");
         Add("RunneLatki.RabbieRaceMod","Rabbie","moonVolley",FeatureArt.Ray,"Rabbie");
         Add("Seioch.Kurin.HAR","Kurin","foxFireVeil",FeatureArt.Evocation,"Kurin_Race");
+        Add("HenTaiLoliTeam.Axolotl","MoeLotl","secondSpring",FeatureArt.Recovery,"Axolotl");
+        Add("miho.fortifiedoutremer","Miho","spiritBalm",FeatureArt.Boon,"Alien_Miho");
         Add("SpankyH.BunRace.core","Bun","springStep",FeatureArt.Haste,"Alien_BunTribe");
     }
     internal static string Family(ThingDef race)=>race?.defName is string name && name!="Human" && races.TryGetValue(name,out var e) &&
@@ -44,7 +46,7 @@ public sealed partial class OriginComp
         if(HasForm)return;
         if(howlEnd>PowerTick)lines.Add(AlliedFolk.Text("Wolfein","Power")+" · "+Remaining(howlEnd));
         if(warrenEnd>PowerTick && HasHeritage("Ratkin"))lines.Add(AlliedFolk.Text("Ratkin","Power")+" · "+Remaining(warrenEnd));
-        if(folkEnd>PowerTick && AlliedFolk.Known(folkForm) && HasHeritage(folkForm))
+        if(folkEnd>PowerTick && folkForm is not ("Miho" or "MoeLotl") && AlliedFolk.Known(folkForm) && HasHeritage(folkForm))
             lines.Add(AlliedFolk.Text(folkForm,"Power")+" · "+Remaining(folkEnd));
     }
     void ExpireAllied(){
@@ -64,6 +66,8 @@ public sealed partial class OriginComp
         double factor=stat=="MeleeDamageFactor" && howlEnd>PowerTick?1.35:1;
         if(AlliedFolk.Family(Caster.def) is not string family)return factor;
         return factor*((family,stat) switch{
+            ("MoeLotl","ImmunityGainSpeed")=>1.15,
+            ("Miho","MedicalTendQuality")=>1.15,
             ("Kiiro","PlantWorkSpeed")=>1.2,
             ("Kiiro","MeleeCooldownFactor") when PersonalFolk(family)=>.6,
             ("Kiiro","StaggerDurationFactor") when PersonalFolk(family)=>.25,
@@ -86,6 +90,33 @@ public sealed partial class OriginComp
     bool FolkBusy(string family)=>family switch{
         "Ratkin"=>warrenEnd>PowerTick,"Milira"=>TempHP>=8*FolkUses,"Wolfein"=>howlEnd>PowerTick,_=>PersonalFolk(family)
     };
+    // Use the same injury, hardware and healing gates as cleric spells.
+    // The strongest single eligible wound determines priority, including downed allies.
+    Pawn BalmTarget(string family,int minimum){
+        if(!Caster.Spawned || Caster.Faction==null)return null;
+        if(family=="MoeLotl")return WorstWound(Caster)?.Severity>=minimum?Caster:null;
+        Pawn target=null;
+        float worst=0;
+        foreach(var p in Caster.Map.mapPawns.AllPawnsSpawned){
+            if(p.Faction!=Caster.Faction || p.Dead || p.InMentalState ||
+                !p.Position.InHorDistOf(Caster.Position,6) || p.Position.Fogged(Caster.Map) ||
+                WorstWound(p) is not {} wound || wound.Severity<minimum || wound.Severity<=worst ||
+                p!=Caster && !GenSight.LineOfSight(Caster.Position,p.Position,Caster.Map))continue;
+            worst=wound.Severity;
+            target=p;
+        }
+        return target;
+    }
+    void ApplyBalm(string family,int minimum){
+        string id=AlliedFolk.Profiles[family].Id;
+        if(Charges(id,FolkUses)==0 || BalmTarget(family,minimum) is not Pawn target ||
+            !HealWounds(target,(family=="MoeLotl"?6:4)*FolkUses))return;
+        SpendCharge(id,FolkUses);
+        folkForm=family;
+        folkEnd=PowerTick+360;
+        Invalidate();
+        Cue(BattleCue.Heal);
+    }
     CombatAction AlliedAction(string family){
         string id=AlliedFolk.Profiles[family].Id;
         int n=Charges(id,FolkUses);
@@ -93,14 +124,17 @@ public sealed partial class OriginComp
             Id=id,Name=AlliedFolk.Text(family,"Power"),Kind=TrayKind.Martial,
             Icon=AlliedFolk.Profiles[family].Art,
             Description=AlliedFolk.Text(family,"Effect")+"\n"+ChargeForecast(id),
-            Count=$"{n}/{FolkUses}",CanReserve=true,Policy=AlliedFolk.Text(family,"Auto"),
-            Disabled=!HeritageReady?"Unavailable.":FolkBusy(family)?"Already active.":n==0?"No uses left.":null,
+            Count=PersonalFolk(family)?Remaining(folkEnd):$"{n}/{FolkUses}",CanReserve=true,Policy=AlliedFolk.Text(family,"Auto"),
+            Disabled=!HeritageReady?"Unavailable.":FolkBusy(family)?
+                (family is "MoeLotl" or "Miho"?"RR_BalmCooldown".Translate(Remaining(folkEnd)).ToString():"Already active."):
+                n==0?"No uses left.":null,
             Use=()=>UseAllied(family)
         };
     }
-    void UseAllied(string family){
-        if(!HeritageReady || AlliedFolk.Family(Caster.def)!=family || FolkBusy(family) ||
-            !SpendCharge(AlliedFolk.Profiles[family].Id,FolkUses))return;
+    void UseAllied(string family,int minimum=0){
+        if(!HeritageReady || AlliedFolk.Family(Caster.def)!=family || FolkBusy(family))return;
+        if(family is "Miho" or "MoeLotl"){ApplyBalm(family,minimum);return;}
+        if(!SpendCharge(AlliedFolk.Profiles[family].Id,FolkUses))return;
         if(family=="Ratkin"){
             warrenEnd=PowerTick+360;
             Cue(BattleCue.Dash);
@@ -132,6 +166,10 @@ public sealed partial class OriginComp
             family=="Milira" && TempHP>0)return;
         int n=Charges(id,FolkUses);
         if(n<=0 || !Auto(id,last:n==1))return;
+        if(family is "Miho" or "MoeLotl"){
+            UseAllied(family,mode==1?16:mode==2?10:5);
+            return;
+        }
         bool trigger=family switch{
             "Kiiro"=>SenseFoes(mode+1,false),
             "Kurin"=>SenseFoes(mode==1?4:mode==2?6:9,true),

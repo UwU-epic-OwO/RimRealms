@@ -64,6 +64,53 @@ public sealed partial class GameProbe
     void AlliedChecks(bool reload,Map map,Func<IntVec3> spot,Action<bool,string> check){
         var errors=LanguageDatabase.activeLanguage.loadErrors;
         if(errors?.Count>0)System.IO.File.WriteAllLines(System.IO.Path.Combine(GenFilePaths.SaveDataFolderPath,"provider-translations.txt"),errors);
+        if(GenCommandLine.CommandLineArgPassed("rrcelestialtest")){
+            Pawn lotl=null;
+            foreach(var (race,kindName,family,id) in new[]{
+                ("Axolotl","Axolotl_Colonist","MoeLotl","secondSpring"),
+                ("Alien_Miho","Miho_PlayerColonist","Miho","spiritBalm")}){
+                var kind=DefDatabase<PawnKindDef>.GetNamed(kindName);
+                var pawn=reload?map.mapPawns.FreeColonistsSpawned.First(p=>p.def.defName==race):
+                    PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind,Faction.OfPlayer,tile:map.Tile,forceGenerateNewPawn:true,
+                        canGeneratePawnRelations:false,fixedBiologicalAge:26,allowPregnant:false));
+                if(!reload){
+                    var cell=lotl==null?spot():GenRadial.RadialCellsAround(lotl.Position,3,false).First(t=>
+                        t.InBounds(map) && t.Standable(map) && t.GetFirstPawn(map)==null && GenSight.LineOfSight(lotl.Position,t,map));
+                    GenSpawn.Spawn(pawn,cell,map);
+                }
+                lotl??=pawn;
+                var c=pawn.GetComp<OriginComp>();
+                check(pawn.def.defName==race && c.HeritageName==family && c.Families.Single()==family,"Provider "+family);
+                check(c.AlliedFactor(family=="Miho"?"MedicalTendQuality":"ImmunityGainSpeed")==1.15,"Trait "+family);
+                var action=c.Actions().Single(a=>a.Id==id);
+                check(!action.Name.StartsWith("RR_"),"Power "+action.Name);
+                if(!reload){
+                    action.Use();
+                    check(c.Charges(id,2)==2,"No charge wasted "+id);
+                    var wound=HediffMaker.MakeHediff(HediffDefOf.Cut,lotl,lotl.RaceProps.body.corePart);
+                    wound.Severity=6;
+                    lotl.health.AddHediff(wound);
+                    if(GenCommandLine.CommandLineArgPassed("rrbalmauto")){
+                        pawn.drafter.Drafted=true;
+                        var auto=HarmonyLib.AccessTools.Method(typeof(OriginComp),"AutoAllied");
+                        c.SetMode(id,AutoMode.Cautious);
+                        auto.Invoke(c,new object[]{family});
+                        check(c.Charges(id,2)==2 && wound.Severity>5,"Cautious ignores small wound "+id);
+                        c.SetMode(id,AutoMode.Eager);
+                        auto.Invoke(c,new object[]{family});
+                        pawn.drafter.Drafted=false;
+                    }else action.Use();
+                    check(wound.Severity<.01f || !lotl.health.hediffSet.hediffs.Contains(wound),
+                        $"Healed fresh wound {id} severity={wound.Severity} charges={c.Charges(id,2)} ready={c.HeritageReady} disabled={action.Disabled} eligible={Creatures.Of(lotl).CanHeal}");
+                    c.SetMode(id,AutoMode.Balanced);
+                }
+                check(c.Mode(id)==AutoMode.Balanced && c.Charges(id,2)==1,"Single charge and policy "+id);
+                check(c.Actions().Single(a=>a.Id==id).Disabled!=null,"Cooldown "+id);
+            }
+            check(!DefDatabase<ThingDef>.AllDefsListForReading.Any(d=>d.defName.StartsWith("Alien_Miho_Mech") &&
+                AlliedFolk.Family(d)!=null),"No machine inherits Miho powers");
+            if(!GenCommandLine.CommandLineArgPassed("rrextrafolk"))return;
+        }
         var cases = new (string Race, string Heritage, string ActionId)[]
         {
             ("Ratkin", "Ratkin", "warrenRun"),

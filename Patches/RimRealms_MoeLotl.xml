@@ -1,0 +1,7 @@
+<Patch>
+  <!-- HAR reads the keyed apparel paths even when the Odyssey defs are absent. -->
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="Axolotl"]/alienRace/graphicPaths/apparel/individualPaths/li[(key="Apparel_VacsuitHelmet" and not(/Defs/ThingDef[defName="Apparel_VacsuitHelmet"])) or (key="Apparel_Vacsuit" and not(/Defs/ThingDef[defName="Apparel_Vacsuit"]))]</xpath>
+    <success>Always</success>
+  </Operation>
+</Patch>
