@@ -23,7 +23,7 @@
 [b]HAR？[/b] 鼠族、米莉拉和沃芬族由核心直接支持，玩这三个种族无需本扩展。
 [b]老档？[/b] 先备份。存档用到这些基因后请保留本扩展。怪物图鉴可选。
 
-[url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/Ancestries.md]英文指南[/url]  •  [url=https://github.com/UwU-epic-OwO/RimRealms/issues]反馈问题[/url]  •  [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/NOTICE.md]许可与署名[/url]
+[url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/Ancestries.zh-Hans.md]中文指南[/url]  •  [url=https://github.com/UwU-epic-OwO/RimRealms/issues]反馈问题[/url]  •  [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/NOTICE.md]许可与署名[/url]
 
 本模组的代码和文字使用了 AI 辅助，封面插画由 OpenAI 生成。 角色图来自游戏内测试，吐息范围为示意图。
 

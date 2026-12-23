@@ -122,7 +122,7 @@ Use the [shared creature design](CreatureDesign.md) for future packs and adapter
 
 ## Later roadmap
 
-Harmony and Vanilla Expanded Framework are required. Other integrations below are planned and optional. Keep ancestries, the bestiary and adventures independently configurable within RimRealms.
+Harmony is required. Vanilla Expanded Framework is optional starting with v0.3.2. See the [player compatibility tables](../Guides/Compatibility.md) for implemented features and limitations. Keep ancestries, the bestiary and adventures independently configurable within RimRealms.
 
 ### 1. Creature framework
 

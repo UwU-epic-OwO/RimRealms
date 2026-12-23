@@ -1,92 +1,142 @@
 # Mod compatibility
 
-[RimRealms](../README.md) / [All guides](README.md)
+**[简体中文对照表](Compatibility.zh-Hans.md)** · [All guides](README.md) · [Downloads](https://github.com/UwU-epic-OwO/RimRealms/releases/latest)
 
-Core includes the shared compatibility rules. The optional content packs are documented separately.
+[Combat and equipment](#combat-and-equipment) · [Races](#races-and-xenotypes) · [Creatures](#dragons-and-monster-packs) · [Appearance](#appearance-and-animation) · [Automatic support](#automatic-support) · [FAQ](#compatibility-faq)
 
-The former RimDND package ID, assembly and save keys are unchanged. Replace any previous installation in place. Back up the colony first.
+**RimWorld 1.7** · Core requires Harmony and no DLC. Install only the mods you want with their own dependencies. The integrations below come with Core. Ancestries and Bestiary add content separately.
 
-[Optional mod support in Core](#optional-mod-support-in-core) · [Creatures and mod compatibility](#creatures-and-mod-compatibility) · [Dragons and monster packs](#dragons-and-monster-packs) · [Riding dragons](#riding-dragons)
+**Which build?** This page follows the development branch. Features marked **Dev** were added after v0.3.2. Check your [release notes](https://github.com/UwU-epic-OwO/RimRealms/releases) before looking for them in a download.
 
-## Compatibility FAQ
+<a id="optional-mod-support-in-core"></a>
 
-**Where do I download it?** [RimRealms Core on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979) · [GitHub releases](https://github.com/UwU-epic-OwO/RimRealms/releases). Core needs Harmony. Vanilla Expanded Framework (VEF) is optional starting with v0.3.2. Keep VEF if another mod requires it or your save uses its content. Load it before RimRealms when present. The official content packs are optional.
+## Combat and equipment
 
-**Can I add RimRealms mid-save?** Yes. Back up the colony, enable [Core and its dependencies](../README.md#your-first-colony), then restart. Existing eligible pawns gain ability scores, which can change their stats even before you choose a class. Their skills, passions and backstories stay intact. Open **Attributes** on a colonist, save under a new name and reload to check your mod list. Keep the original backup for removal.
+| Mod | What works | Limits and setup |
+| --- | --- | --- |
+| [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077) | Loads Core’s gameplay patches. | **Required.** Load before RimWorld Core. |
+| [Vanilla Expanded Framework (VEF)](https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013) | Detects physical shields and energy bubbles. Shield Master and Protection can use a physical off-hand shield. | Optional since v0.3.2. Load before RimRealms. A bubble does not count as a physical shield. |
+| [Combat Extended (CE)](https://steamcommunity.com/sharedfiles/filedetails/?id=2890901044) | Quick Toss uses CE ballistics. Precision Attack recognizes firearms. War Priest checks ammo. Champion uses CE melee criticals. Mage Armor uses CE plate values. Includes wound infection checks. | **Experimental.** Keep default level-based resistance. CE handles ammo and projectiles. |
+| [RPG Style Inventory Revamped](https://steamcommunity.com/sharedfiles/filedetails/?id=2478833213) | **Dev** · The gear tab includes Mage Armor in its overall armor readout. | Display only. Disabled when CE is active. |
+| [Giddy-Up 2 Continued](https://steamcommunity.com/sharedfiles/filedetails/?id=3674332861) | Ride a summoned Faithful Steed. Eligible mounts follow through Misty Step and Arcane Gate. [Skywyrm controls](#riding-dragons). | Mount eligibility and restricted areas follow Giddy-Up settings. |
 
-- Existing colonies use level-based damage resistance. Experimental body-part HP is a new-game choice. If your colony predates the extra combat and illness saving throws, enable **Also apply these saves to older colonies** in World rules along with the groups you want. Spell saves work independently.
-- [Ancestries](Ancestries.md) needs Biotech. It leaves existing pawns alone and can introduce ancestries through new arrivals and children. [Bestiary](Bestiary.md) adds future wildlife and encounters without replacing existing animals. Keep each pack enabled once its content enters the save.
+**Using Tasty Armory?** Load CE first. The High Medieval arming sword passed the Bladesong check. The pack also logged a separate headscarf patch error. [Test notes](../Design/SubclassBacklog.md)
 
-| Status | What to expect |
-| --- | --- |
-| Tested features | Mooloh’s DnD Menagerie (17 species), Alpha Animals (10 species), Joe’s DnD Xenotypes, Giddy-Up 2 Continued, Facial Animation and Show Me Your Hands. See the specific features below. |
-| Experimental | Combat Extended handles its own projectiles, ammunition and melee criticals. Core contains the integration. Start with the default health model. |
-| Partial | Medieval Overhaul has creature mappings. These do not cover every medieval mod or weapon. Load CE before Tasty Armory when using both. The High Medieval arming sword passed our equipment check, but that pack logged a separate headscarf patch error. |
-| Unverified | Dragons Descent on 1.7, RPG成长系统, 边缘仙路, 华夏, 联合轻工, 长征文化, 边缘星际 and individual Vanilla Expanded modules unless explicitly listed. Other leveling systems may multiply work speed, damage or health bonuses. |
+![Dragonborn Paladin summoning and riding a Faithful Steed](../Design/Workshop/Compatibility/Faithful-Steed.gif)
 
-**Can I turn into a monster from another mod?** Yes. Search the form picker by creature or mod name. Wild Shape and Polymorph use beasts. Shapechange and True Polymorph also accept mapped monsters. Core can discover ordinary modded animals automatically. Enable **Limit modded forms to mapped creatures** to narrow the list. Search by power as well as species. Examples include the Forsaken Behemoth’s fire breath, the Displacer Beast’s Blur effect and the Faerie Dragon’s flight and euphoric haze. These powers come with Shapechange and True Polymorph. Individual forms receive selected abilities. 天慧龙 remains unverified. [How forms work](../Design/Transformations.md#modded-forms)
+## Races and xenotypes
 
-**Does this mod add AC or a second hit roll?** RimWorld handles weapon accuracy, cover and armor. RimRealms spells can call for a d20 save. A roll of 11 with +4 meets DC 15. Open the character sheet’s **Saving throws** page to see the roll. [Combat conversion details](Combat.md)
+| Mod | What works | Limits and setup |
+| --- | --- | --- |
+| [Joe’s DnD Xenotypes](https://steamcommunity.com/sharedfiles/filedetails/?id=3568994651) | Lineage powers, Tabaxi sprints, Warforged repairs and Undead rules. Joe’s Returning Soul handles Undead revival. | Requires Biotech. With Ancestries, Auto leaves shared family spawns to Joe’s. |
+| [Humanoid Alien Races (HAR)](https://steamcommunity.com/sharedfiles/filedetails/?id=839005762) | **Dev** · Core recognizes the specific races below on existing and new pawns. | Install HAR when the race requires it. Other HAR races do not automatically gain unique powers. |
+| [Squeaky Ratkin](https://steamcommunity.com/sharedfiles/filedetails/?id=3758115669) | **Dev** · Warren Run requests a combat squeak on activation. | The voice mod controls playback. The dash works without it. |
 
-## 常见问题
+### Development branch powers
 
-**下载地址**　[核心模组创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979) · [GitHub 离线包](https://github.com/UwU-epic-OwO/RimRealms/releases)。核心需要 Harmony。从 v0.3.2 起，VEF 为选装。其他模组或存档用到 VEF 时请保留，并排在 RimRealms 前。两个官方扩展均为选装。
+**Dev** · These powers apply to the original races or xenotypes. Their mods still control appearance, reproduction and existing abilities.
 
-**可以中途加入吗？** 可以。先备份存档，启用核心和前置模组，重启游戏。符合条件的小人会获得属性，即使没选职业也可能影响数值。技能、热情和背景保留。检查殖民者的「属性」，另存新档再读档确认。卸载时请恢复原备份。
+Open **Attributes → Ancestry** for traits. Use **Martial** to activate powers and right-click for automatic use. Each charge recovers separately after 24 colony hours. [Exact values and triggers](Ancestries.md#workshop-ancestries-in-core-development-branch)
 
-- 旧档沿用等级减伤，实验性部位生命值只能在开局选择。早于战斗和疾病豁免功能的存档，可在世界规则中勾选「对旧存档也启用以上豁免」及所需分组。法术豁免独立生效。
-- 族裔需要 Biotech，新来者和后代可能拥有新族裔。怪物图鉴会在后续加入野生生物和遭遇。两个扩展都不会替换已有小人或动物。存档用到扩展内容后请保持启用。
+**Pick one Revia edition.** Loading both caused world generation errors. Both editions, MoeLotl and Miho listed support through 1.6 when tested. Try them on a copy of your save.
 
-- **实测联动**　Mooloh’s DnD Menagerie（17 种）、Alpha Animals（10 种）、Joe’s DnD Xenotypes、Giddy-Up 2 Continued、Facial Animation、Show Me Your Hands。只装核心也能使用这些联动。
-- **实验性兼容**　核心内置 CE 支持。弹药、弹道和近战暴击由 CE 处理。建议保留默认的等级减伤。
-- **部分支持**　Medieval Overhaul 已适配远古巨魔和两种拟形怪的法术分类。其他中世纪模组需要逐个确认。原版拓展系列各模组仍须单独验证。
-- **尚未验证**　Dragons Descent（1.7）、RPG成长系统、边缘仙路、华夏、联合轻工、长征文化、边缘星际。多个成长系统可能叠加伤害、工作速度和生命值。请附具体工坊链接或包 ID，方便复现。
-- **能变天慧龙吗？**　暂未验证。识别物种、骑乘、变形和使用招牌技能是四件事。可变形态请以游戏内列表为准。
-- **护甲、难度等级和豁免怎么算？**　武器命中、掩体和护甲沿用环世界机制。法术豁免掷一枚 20 面骰，加上修正值，达到难度等级就算成功。例如掷出 11，加 4，刚好通过 DC 15。打开人物卡的「豁免检定」可查看记录。
+| Race mod | Passive benefit | Activated power |
+| --- | --- | --- |
+| [NewRatkinPlus](https://steamcommunity.com/sharedfiles/filedetails/?id=1578693166) | Mining and plant work +20% | **Warren Run** · Move faster and take less damage for 6 seconds. |
+| [Milira Race](https://steamcommunity.com/sharedfiles/filedetails/?id=3256974620) | Research +20% | **Dawn Mantle** · Temporary HP for 30 seconds. Excludes Milian machines. |
+| [Wolfein Race](https://steamcommunity.com/sharedfiles/filedetails/?id=3473140562) | Movement +8% | **Pack Howl** · You and nearby allies deal 35% more melee damage for 12 seconds. |
+| [Kiiro Race](https://steamcommunity.com/sharedfiles/filedetails/?id=2988200143) | Plant work +20% | **Cat’s Flurry** · Shorter melee cooldowns and staggers for 8 seconds. |
+| [Rabbie the Moonrabbit](https://steamcommunity.com/sharedfiles/filedetails/?id=1837246563) | Construction +20% | **Moonlit Volley** · Faster aiming and ranged attacks for 10 seconds. |
+| [Kurin HAR Edition](https://steamcommunity.com/sharedfiles/filedetails/?id=2326430787) | Negotiation +20% | **Foxfire Veil** · Reveal hidden enemies within 9 cells and take less damage for 8 seconds. |
+| [Bun Race](https://steamcommunity.com/sharedfiles/filedetails/?id=2108324996) | Caravan foraging +25% | **Spring Step** · Double speed and 90% lower trap trigger chance for 6 seconds. |
+| [MoeLotl](https://steamcommunity.com/sharedfiles/filedetails/?id=3292351432) | Immunity gain +15% | **Second Spring** · Heal your own fresh wounds. Core also skips missing vacsuit art references. |
+| [Miho](https://steamcommunity.com/sharedfiles/filedetails/?id=2816826107) | Tend quality +15% | **Spirit Balm** · Heal the worst eligible wound on a visible ally within 6 cells, including yourself. |
+| [Revia HAR](https://steamcommunity.com/sharedfiles/filedetails/?id=2020041005) | Hunting stealth +20% | **Blood Hunt** · Move and strike faster for 12 seconds. Choose one edition. |
+| [Revia Biotech](https://steamcommunity.com/sharedfiles/filedetails/?id=2893157989) | Hunting stealth +20% | **Blood Hunt** · Same 12-second boost. Requires the original Revian xenotype, not individual genes. |
+| [Monolyn](https://steamcommunity.com/sharedfiles/filedetails/?id=3742031864) | Social impact +20% | **Guardian Lantern** · Light the area and grant temporary HP to yourself and nearby allies for 12 seconds. |
 
-## Optional mod support in Core
+**Miho on 1.7** · Tests used [Miho Fix](https://steamcommunity.com/sharedfiles/filedetails/?id=3763119008) after a RemoteRepairer implant error during pawn generation. Both Revia editions passed separate colony and reload checks on 1.7.5041.
 
-**Development build** · [NewRatkinPlus, Milira, Wolfein, Kiiro, Rabbie, Kurin HAR, Bun, MoeLotl, Miho, Revia and Monolyn](Ancestries.md#workshop-ancestries-in-core-development-branch) get their own homebrew traits, martial powers and automatic-use settings. Requires the relevant race and its dependencies. MoeLotl and Miho still list 1.6. Choose only one Revia edition. See the guide for the tested Miho fix and optional Squeaky Ratkin voices. 核心开发版已支持鼠族、米莉拉、沃芬族、绮罗族、月兔、魅狐、兔族、萌螈、美狐、血狐和墨诺灵，详见[血脉指南](Ancestries.md)。
-
-Keep the official add-ons optional. **Core** supplies shared rules and compatibility for supported content from other mods. **Ancestries** and **Bestiary** supply new creatures, genes, artwork and encounters. Upgrade an older Bestiary alongside Core because the Medieval Overhaul profiles have moved to Core.
-
-* [Joe’s DnD Xenotypes](https://steamcommunity.com/sharedfiles/filedetails/?id=3568994651) supports lineage abilities, [Warforged repairs and Undead rules](Ancestries.md) without Ancestries. Ordinary baseliners retain their normal rules. Medieval Overhaul’s ancient troll and both mimic bodies receive spell classifications even without Bestiary.
-* Facial Animation and Show Me Your Hands keep their normal human graphics. While a form or disguise replaces the pawn’s body, Core hides the original face and hands. Blur and invisibility also hide separately drawn hands so they cannot give away the pawn. Reverting restores the original appearance settings. The visual test also included Facial Animation Experimentals, UNAGI Facial Animation and its Biotech pack, Pumpkin hair and Nice Hands Retexture.
-* **Melee Animation** has a separate hand renderer. Core filters that renderer when the original pawn is hidden. Changing form during an active duel still needs testing.
-* Combat Extended support is experimental. Quick Toss uses CE ballistics, Precision Attack recognizes CE firearm verbs, and War Priest checks the magazine. CE retains control of ammunition. Champion uses CE’s melee critical roll. Mage Armor and physical spell penetration use CE’s steel plate ratings. [Test coverage and known gaps](../Design/CoreReleaseChecks.md) are tracked separately.
-
-See the [Core release checks](../Design/CoreReleaseChecks.md) for test scope and limitations.
-
-## Creatures and mod compatibility
-
-Humanlike pawns use the same starting distribution regardless of faction. At startup, RimRealms reads the loaded race and backstory definitions, including those added by other mods. It builds a local lookup table without editing another mod's files. Hand-authored profiles take precedence.
-
-- **Infer missing animal templates and backstory bonuses** defaults on. Missing animal profiles use adult size, health scale, movement speed, predation, trainability and petness. Non-animal races without a profile, including mechs, stay neutral. This works from ordinary pawn definitions. A mod that replaces the pawn or stat system may need a dedicated integration.
-- Backstories without an authored profile favor their strongest positive skill gains. A story with no recognized positive skills gets a stable pair of +1 bonuses based on its definition name. Disabling inference uses only authored profiles for future generation. Existing rolled abilities and background bonuses persist. A saved animal with no profile can acquire one when inference is enabled.
-- **Species baseline** is the default. A typical grizzly with Strength 19 already has the game's bear stats. Only the difference from 19 affects melee damage.
-- **Normalize animal effects against the human score curve** computes the human-scale bonus and factors out the species' expected bonus. Factors are divided, and offsets are subtracted. For example, Strength 20 gives a bear about +16.3% melee damage under this option (2.00 ÷ 1.72), versus +28% under the default. At Strength 19 both give zero net change. Hover a stat for the breakdown. No race definitions or weapon values are rewritten.
-- Per-race exclusions use ThingDef names. The interface uses English labels alongside localized vanilla names.
+![Ratkin Wizard casting Scorching Ray at a Menagerie Beholder in a Medieval Overhaul hall](../Design/Workshop/Compatibility/Ratkin-Wizard.gif)
 
 ## Dragons and monster packs
 
-RimRealms recognizes all 17 creatures in [Mooloh’s DnD Menagerie](https://steamcommunity.com/sharedfiles/filedetails/?id=2751849453) and 10 selected species in [Alpha Animals](https://steamcommunity.com/sharedfiles/filedetails/?id=1541721856). Both packs are optional. Select a creature and open **Creature** to see its type, source, innate abilities and defeat reward.
+| Mod | What works | Limits and setup |
+| --- | --- | --- |
+| [Mooloh’s DnD Menagerie](https://steamcommunity.com/sharedfiles/filedetails/?id=2751849453) | 17 species recognized. Creature types affect spells, healing and XP. Selected forms gain powers such as Displacer Beast Blur. | Native creatures keep their original attacks, including Beholder rays. |
+| [Alpha Animals](https://steamcommunity.com/sharedfiles/filedetails/?id=1541721856) | 10 species recognized. Selected forms include Forsaken Behemoth fire breath. | Alpha Animals controls the original animal’s breath attack. |
+| [Medieval Overhaul](https://steamcommunity.com/sharedfiles/filedetails/?id=3219596926) | **Partial** · Spells classify the Ancient Troll as a Giant and both Mimics as Monstrosities. | None of the three is a playable form. Bestiary can also use the troll and rustic chest mimic. |
+| [Dragons Descent](https://steamcommunity.com/sharedfiles/filedetails/?id=2026992161) | Preliminary profiles for 11 dragons, a drake and a talbuk. | **Unverified on 1.7.** Based on 1.6 definitions. |
 
-- **Dragons** include the faerie dragon, decay drake and Forsaken behemoth. Their own mods control breath, movement, defenses, taming and reproduction. The sheet shows wing health where the body actually has wings. The decay drake remains flightless. The frostbound behemoth is a separate arthropod.
-- **Beast spells** follow creature type. A dragon can be trained normally but is ineligible for Animal Friendship, Awaken, Animal Messenger and ranger bonds. Previously awakened pets keep their voice. Unknown animals keep the usual Beast rules.
-- **Growth** scales the power used for defeat XP by the average of the dragon’s health and melee life-stage factors, bounded from 10% to 200%. The pack’s raid costs stay unchanged. Colony animals award no defeat XP.
-- **Visits** pause while a supported wild dragon is on the map. Enable **World & creatures → Allow visits alongside other wild dragons** for simultaneous visits. Tamed dragons never block visitors.
-- **Other monsters** keep their own attacks, including beholder rays and rust monster corrosion. Steel and stone golems reject ordinary healing. The flesh golem can receive wound healing. Fungal husks count as undead.
+**Can I become one?** Open **Creature** for type, source, powers and defeat XP. Search **Shapechange** or **True Polymorph** by mod, species or ability. Recognition alone does not unlock a form. Wild Shape and Polymorph use eligible beasts.
 
-[Dragons Descent](https://steamcommunity.com/sharedfiles/filedetails/?id=2026992161) has preliminary mappings for 11 dragons, the drake and the talbuk. The tested definitions are from its 1.6 release. Live compatibility on RimWorld 1.7 remains unverified.
+<details>
+<summary>Creature rules, XP and duplicate encounters</summary>
+
+- Dragons can be trained but cannot receive Animal Friendship, Awaken, Animal Messenger or a Ranger bond. Previously awakened pets keep their voice. Unknown animals normally count as beasts.
+- Steel and stone golems reject ordinary healing. Flesh golems can receive wound healing. Fungal husks count as undead.
+- Growth scales defeat XP using the average of life-stage health and melee factors, capped between 10% and 200%. Raid costs stay unchanged. Colony animals award no defeat XP.
+- [Bestiary](Bestiary.md) can use Menagerie’s owlbear or Medieval Overhaul’s ancient troll and rustic chest mimic. Under **World rules → World & creatures**, Auto prefers supported alternatives. Off stops future Bestiary encounters for that species. Other mods keep their own spawn rules.
+- A recognized wild dragon pauses new dragon visits unless you enable **Allow visits alongside other wild dragons**. Tamed dragons never block visits.
+
+</details>
+
+## Appearance and animation
+
+| Mod | What works | Limits and setup |
+| --- | --- | --- |
+| [Facial Animation](https://steamcommunity.com/sharedfiles/filedetails/?id=1635901197) | Hides the original face when a form or disguise replaces the body. | Reverting restores the original appearance. |
+| [Show Me Your Hands](https://steamcommunity.com/sharedfiles/filedetails/?id=2475965842) | Hides separately drawn hands during transformations, Blur and invisibility. | Normal hand settings stay intact. |
+| [Melee Animation](https://steamcommunity.com/sharedfiles/filedetails/?id=2944488802) | Filters this mod’s separate hand renderer when the original pawn is hidden. | **Partial.** Transforming during an active duel remains untested. |
+
+**Tested alongside Core** · Facial Animation Experimentals, UNAGI Facial Animation and its Biotech pack, Pumpkin Hairstyles and Nice Hands Retexture appeared in visual tests. These checks covered the tested combinations only.
+
+<a id="creatures-and-mod-compatibility"></a>
+
+## Automatic support
+
+**No dedicated patch?** Core reads ordinary race and backstory definitions at startup. It builds its own local data without editing the other mod. Dedicated profiles take priority.
+
+| Content | Default behavior |
+| --- | --- |
+| Modded backstories | Skill gains suggest ability bonuses. With no recognized positive skill, the backstory gets a consistent pair of +1 bonuses. |
+| Modded animals | Size, health, speed, predation, trainability and petness determine base scores. Eligible beasts can appear in Wild Shape. |
+| Other races | Unmapped non-animals, including mechs, get no inferred species bonuses. A replacement pawn or stat system may need its own patch. |
+| [Better Gene Inheritance](https://steamcommunity.com/sharedfiles/filedetails/?id=3046776238) | Its xenogene setting determines whether implanted genes can pass to children. An implant alone does not change family identity. |
+
+<details>
+<summary>Adjust inference and animal stats</summary>
+
+- **Infer missing animal templates and backstory bonuses** starts enabled. Turning it off preserves existing rolls. When enabled, a saved animal missing a profile can receive one.
+- **Limit modded forms to mapped creatures** restricts the picker. Use the race’s ThingDef name for exclusions.
+- **Species baseline** measures a bear against a typical bear. A grizzly at Strength 19 gets no extra melee damage. At 20 it gets +28%. **Normalize animal effects against the human score curve** instead divides out the expected species factor, giving about +16.3% at 20. Hover over a stat for the breakdown.
+
+</details>
 
 ## Riding dragons
 
-When a mounted rider uses Misty Step or crosses an Arcane Gate, the mount travels with them if the destination allows riding. Otherwise the rider dismounts before teleporting. A downed rider loses control of the mount immediately.
+With [Bestiary](Bestiary.md#wild-skywyrms) and Giddy-Up, tame an adult Skywyrm and train **Attack** and **Guard**. Use the mount order. All four variants qualify under default settings.
 
-[Giddy-Up 2 Continued](https://steamcommunity.com/sharedfiles/filedetails/?id=3674332861) is optional. Tame an adult skywyrm, teach it Attack, then use Giddy-Up’s mount order. All four elemental variants qualify under the default settings. The rider’s equipment, the mount’s condition and Giddy-Up settings still matter.
+| Action | Check first |
+| --- | --- |
+| **Soar** | Draft the rider. Pick an empty outdoor cell within 15 cells along a clear route. Both wings need at least half health. Avoid forbidden riding areas. |
+| **Breath** | Select the rider to aim. The jaw and breath sac each need at least half health. Rider and mount share the cooldown and Auto breath toggle. Auto prioritizes the rider’s target and skips allies. |
+| **Teleport** | If the destination forbids riding, the rider dismounts first. Downed riders lose control. Dismount to use the rider’s own wings. |
 
-Select the rider to aim a breath or toggle **Auto breath**. The rider and dragon share one cooldown and one toggle. Automatic breath checks the rider’s target first. Breath ignores allies. Draft the rider and choose **Soar** to fly together up to 15 cells. The dragon needs Guard training, two functional wings and a clear outdoor route. Choose an empty landing spot outside Giddy-Up’s forbidden riding areas. If the destination becomes unsafe or the pair is interrupted, they stop on safe ground along the route. The rider’s own wing powers still require dismounting.
+Check injuries in **Creature**. A grounded Skywyrm can still carry a rider if Giddy-Up permits it. With default settings the Forsaken Behemoth is mountable, the decay drake and faerie dragon are not.
 
-The Creature tab shows each skywyrm wing, the jaw and the breath sac. A wing below half health grounds the dragon. An injured jaw or breath sac below half health prevents breath. Healing above the threshold restores that ability. A grounded dragon can still carry a rider if Giddy-Up allows it.
+<a id="常见问题"></a>
 
-Alpha Animals’ Forsaken behemoth is eligible under default mount settings. Its breath remains under Alpha Animals’ control. The decay drake and faerie dragon are excluded by Giddy-Up’s default settings. Menagerie’s faerie dragon gives euphoric haze to its master, even after losing a wing.
+## Compatibility FAQ
+
+[简体中文常见问题](Compatibility.zh-Hans.md#常见问题)
+
+**Can I add Core mid-save?** Yes. Back up first. Load Harmony → RimWorld and active DLC → optional frameworks → Core → optional packs. Restart, check **Attributes**, save under a new name and reload. Existing skills, passions and backstories stay intact. Ability scores can affect stats immediately. Restore the original backup to uninstall.
+
+**Older colony?** Keep level-based resistance. Experimental body-part HP requires a new game. Older saves can opt into combat and illness saves in **World rules**. Spell saves work independently. Updating in place preserves the original RimDND package ID and save keys.
+
+**Which packs do I need?** [Ancestries](Ancestries.md) adds inheritable xenotypes and requires Biotech. [Bestiary](Bestiary.md) adds creatures and encounters without DLC. Keep packs enabled once their content enters the save. Update older Bestiary builds alongside Core.
+
+**Does combat roll twice?** RimWorld handles accuracy, cover and armor. Spells can call for a separate d20 save. Check **Saving throws** for the result. [Combat guide](Combat.md)
+
+**My mod is missing.** Other RPG bonuses can stack. RPG成长系统, 边缘仙路, 华夏, 联合轻工, 长征文化 and 边缘星际 remain unverified. Individual Vanilla Expanded modules need their own checks. [Report a conflict](https://github.com/UwU-epic-OwO/RimRealms/issues) with versions, Workshop links, DLC, load order, reproduction steps and a log with personal information removed. [Test coverage](../Design/CoreReleaseChecks.md)

@@ -57,7 +57,7 @@
 核心会给鼠族、米莉拉、沃芬族等已适配的 [b]HAR 种族[/b]赋予专属能力。施法时，中世纪大修的远古巨魔也算巨人。
 
 想自己变成怪物？在[b]形体变化[/b]里搜 Menagerie 或 Alpha Animals。
-[b]以上联动均内置于核心。[/b] [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/Compatibility.md]兼容详情与已知限制[/url]
+[b]以上联动均内置于核心。[/b] [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/Compatibility.zh-Hans.md]兼容详情与已知限制[/url]
 
 [h2]FAQ[/h2]
 [b]CE？支持！[/b]

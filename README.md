@@ -1,5 +1,7 @@
 # RimRealms – Dungeons & Drop Pods
 
+**[简体中文主页](README.zh-Hans.md)** · [模组兼容表](Guides/Compatibility.zh-Hans.md) · [Mod compatibility](Guides/Compatibility.md)
+
 [![Watch The First Spark, a 90-second gameplay trailer for RimRealms](About/Preview.png)](https://youtu.be/KJo929rToOY)
 
 **[Watch the trailer](https://youtu.be/KJo929rToOY)** · [Player guides](Guides/README.md) · [简体中文入门](Guides/QuickStart.zh-Hans.md) · 中文交流 QQ 群 177795546 · [Classes](CLASS_GUIDE.md) · [Spells](Design/SpellCoverage.md) · [Report a bug](https://github.com/UwU-epic-OwO/RimRealms/issues)
@@ -14,7 +16,7 @@ What if your RimWorld colony was also your D&D party? Give your cook a spellbook
 
 **Already playing a colony?** You can add Core mid-save. Back up first, check your colonists’ Attributes, then save under a new name and reload. [Existing saves and optional rules](Guides/Compatibility.md#compatibility-faq)
 
-**Built into Core** · [Mooloh’s DnD Menagerie](https://steamcommunity.com/sharedfiles/filedetails/?id=2751849453) (17 species), [Alpha Animals](https://steamcommunity.com/sharedfiles/filedetails/?id=1541721856) (10 species), [Joe’s DnD Xenotypes](https://steamcommunity.com/sharedfiles/filedetails/?id=3568994651) (lineage powers, Warforged and Undead) and [Medieval Overhaul](https://steamcommunity.com/sharedfiles/filedetails/?id=3219596926) (Ancient Troll and Mimics). Install the matching mod to use its integration. Neither RimRealms expansion is required. [What works with each mod](Guides/Compatibility.md#optional-mod-support-in-core)
+**Playing with other mods?** Core infers bonuses from modded backstories and animal stats. The [compatibility tables](Guides/Compatibility.md) list dedicated integrations, including [race powers](Guides/Compatibility.md#development-branch-powers), [creatures](Guides/Compatibility.md#dragons-and-monster-packs) and [combat equipment](Guides/Compatibility.md#combat-and-equipment).
 
 ## Your first colony
 
@@ -31,9 +33,9 @@ What if your RimWorld colony was also your D&D party? Give your cook a spellbook
 | [Companions](Guides/Companions.md) | Beast Master, spirit workers and long-term summons |
 | [Travel](Guides/Travel.md) | Gates, teleportation circles and moving supplies |
 
-## Playing with other mods
+## Optional packs and development
 
-Core includes [support for selected third-party mods](Guides/Compatibility.md). Combat Extended support is experimental. The [appearance mods in the trailer](Design/Trailer/Credits.md) are optional.
+Combat Extended support is experimental. The [appearance mods in the trailer](Design/Trailer/Credits.md) are optional.
 
 The [latest GitHub release](https://github.com/UwU-epic-OwO/RimRealms/releases/latest) includes Core and two optional downloads. [Ancestries](Guides/Ancestries.md) adds playable lineages and mixed heritage with Biotech. [Bestiary](Guides/Bestiary.md) adds monsters, dragons and expeditions.
 

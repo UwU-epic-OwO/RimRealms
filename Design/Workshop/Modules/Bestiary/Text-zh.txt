@@ -16,7 +16,7 @@
 [b]装了 Menagerie 或中世纪大修？[/b] 在世界规则 → 世界与生物中逐个选择物种来源。
 [b]老档？[/b] 先备份。存档里还有相关生物或任务时请保留本扩展。族裔可选。
 
-[url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/Bestiary.md]英文指南[/url]  •  [url=https://github.com/UwU-epic-OwO/RimRealms/issues]反馈问题[/url]  •  [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/NOTICE.md]许可与署名[/url]
+[url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/Bestiary.zh-Hans.md]中文指南[/url]  •  [url=https://github.com/UwU-epic-OwO/RimRealms/issues]反馈问题[/url]  •  [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/NOTICE.md]许可与署名[/url]
 
 本模组的代码和文字使用了 AI 辅助，封面插画由 OpenAI 生成。 拟形怪动图使用模组原画演示。骑龙片段在测试地图拍摄，另启用了 Royalty、Biotech、Big and Small – Framework、Genes & More、Pumpkin Hairstyles 和 Show Me Your Hands。
 

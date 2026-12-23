@@ -1,10 +1,12 @@
 # RimRealms guides
 
+**[中文主页](../README.zh-Hans.md)** · [新手入门](QuickStart.zh-Hans.md) · [模组兼容表](Compatibility.zh-Hans.md) · [族裔与遗传](Ancestries.zh-Hans.md) · [怪物图鉴与骑龙](Bestiary.zh-Hans.md)
+
 [Project home](../README.md) · [The First Spark](https://youtu.be/KJo929rToOY) · [Report an issue](https://github.com/UwU-epic-OwO/RimRealms/issues)
 
 ## Playing Core
 
-[Combat, critical hits and experimental health](Combat.md) · [Compatibility FAQ / 兼容性常见问题](Compatibility.md#compatibility-faq)
+[Combat, critical hits and experimental health](Combat.md) · [Mod compatibility tables](Compatibility.md) · [兼容性常见问题](Compatibility.zh-Hans.md#常见问题)
 
 [All class and subclass tables](../CLASS_GUIDE.md) · [Spell catalog](../Design/SpellCoverage.md)
 
@@ -34,7 +36,7 @@
 
 ### [Mod compatibility](Compatibility.md)
 
-[Optional mod support in Core](Compatibility.md#optional-mod-support-in-core) · [Creatures and mod compatibility](Compatibility.md#creatures-and-mod-compatibility) · [Dragons and monster packs](Compatibility.md#dragons-and-monster-packs) · [Riding dragons](Compatibility.md#riding-dragons)
+[Combat and equipment](Compatibility.md#combat-and-equipment) · [Races and xenotypes](Compatibility.md#races-and-xenotypes) · [Monster packs](Compatibility.md#dragons-and-monster-packs) · [Appearance](Compatibility.md#appearance-and-animation) · [Automatic support](Compatibility.md#automatic-support) · [Riding dragons](Compatibility.md#riding-dragons)
 
 ## Optional packs
 

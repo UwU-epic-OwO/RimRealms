@@ -1,6 +1,6 @@
 # Bestiary
 
-[RimRealms](../README.md) / [All guides](README.md)
+[RimRealms](../README.md) / [All guides](README.md) · **[简体中文指南](Bestiary.zh-Hans.md)**
 
 Optional content pack for wild monsters, encounters and expeditions. For mounts, see [riding dragons](Compatibility.md#riding-dragons).
 

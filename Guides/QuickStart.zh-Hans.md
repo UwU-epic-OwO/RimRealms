@@ -1,5 +1,7 @@
 # RimRealms · 地下城与空投舱
 
+[中文主页](../README.zh-Hans.md) · [模组兼容表](Compatibility.zh-Hans.md) · [族裔](Ancestries.zh-Hans.md) · [怪物图鉴](Bestiary.zh-Hans.md)
+
 把《龙与地下城》的职业和法术带进《环世界》。你不用懂跑团规则，按平时的方式开局就行。先让厨师学会火球术，再想想仓库里的化合燃料该往哪儿搬。
 
 **中文玩家交流 QQ 群：177795546**
@@ -35,4 +37,4 @@
 
 [反馈问题](https://github.com/UwU-epic-OwO/RimRealms/issues) 时请附上游戏和模组版本、复现步骤、启用的 DLC、模组加载顺序以及去除个人信息的日志。Combat Extended 兼容性仍在测试中。
 
-[项目主页](../README.md) · [职业一览（英文）](../CLASS_GUIDE.md) · [法术目录（英文）](../Design/SpellCoverage.md)
+[英文主页](../README.md) · [职业一览（英文）](../CLASS_GUIDE.md) · [法术目录（英文）](../Design/SpellCoverage.md)

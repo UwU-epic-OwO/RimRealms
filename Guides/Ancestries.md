@@ -1,6 +1,6 @@
 # Ancestries
 
-[RimRealms](../README.md) / [All guides](README.md)
+[RimRealms](../README.md) / [All guides](README.md) · **[简体中文指南](Ancestries.zh-Hans.md)**
 
 Optional content pack for Biotech. See the [Core compatibility guide](Compatibility.md) if you use an existing race mod.
 
