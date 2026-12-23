@@ -152,6 +152,7 @@ public sealed partial class OriginComp
                 lockedDoor=(Building_Door)CraftObject(id,cell);
                 lockExpires=PowerTick+60000;
                 lockPulse=PowerTick;
+                Caster.Map.GetComponent<DoorSeals>().Track(this);
                 TickCraft();
                 break;
             case "mansion":

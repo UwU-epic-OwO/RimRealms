@@ -201,6 +201,55 @@ public sealed partial class OriginComp
         var dir=GenAdj.CardinalDirections.First(d=>SafeCell(Caster.Position+d) && SafeCell(Caster.Position+d+d));
         var p=PawnGenerator.GeneratePawn(PawnKindDefOf.Pirate,Faction.OfPirates,map.Tile);
         GenSpawn.Spawn(p,Caster.Position+dir,map);
+        if(GenCommandLine.CommandLineArgPassed("rrdoors")){
+            var cell=GenRadial.RadialCellsAround(Caster.Position,10,false).First(t=>t.InBounds(map) &&
+                t.Standable(map) && !t.GetThingList(map).Any() && (t+dir).InBounds(map) &&
+                (t+dir).Standable(map) && !(t+dir).GetThingList(map).Any());
+            var door=(Building_Door)ThingMaker.MakeThing(ThingDef.Named("Door"),ThingDefOf.Steel);
+            door.SetFaction(Faction.OfPlayer);
+            GenSpawn.Spawn(door,cell,map);
+            void Verify(bool sealedDoor,string label){
+                bool correct=true;
+                Exception error=null;
+                var worker=new System.Threading.Thread(()=>{
+                    try{
+                        for(int i=0;i<1000;i++){
+                            bool outsider=true,owner=true;
+                            RuneDoors.Filter(door,p,ref outsider);
+                            RuneDoors.Filter(door,Caster,ref owner);
+                            if(outsider==sealedDoor || !owner || !door.PawnCanOpen(Caster))correct=false;
+                        }
+                    }catch(Exception ex){error=ex;}
+                });
+                worker.Start();
+                if(!worker.Join(5000))throw new Exception("Door worker timeout");
+                if(error!=null)throw new Exception("Door worker "+label,error);
+                check(correct,"Worker door "+label);
+            }
+            Verify(false,"ordinary");
+            lockedDoor=door;
+            lockExpires=PowerTick+1000;
+            var seals=map.GetComponent<DoorSeals>();
+            seals.Track(this);
+            Verify(true,"Arcane Lock");
+            BreakLock(door);
+            Verify(false,"Knock");
+            var rune=(SpellStructure)ThingMaker.MakeThing(StructureDef("guardsWards"));
+            rune.ward="guardsWards";
+            rune.expires=PowerTick+1000;
+            GenSpawn.Spawn(rune,cell+dir,map);
+            Verify(true,"Guards and Wards");
+            rune.Destroy();
+            Verify(false,"removed ward");
+            lockedDoor=door;
+            lockExpires=PowerTick+1;
+            seals.Track(this);
+            lockExpires=PowerTick;
+            seals.MapComponentTick();
+            Verify(false,"expired seal");
+            lockedDoor=null;
+            door.Destroy();
+        }
         var v=p.GetComp<OriginComp>();
         var brain=p.health.hediffSet.GetBrain();
         DamageWorker.DamageResult Fatal(){

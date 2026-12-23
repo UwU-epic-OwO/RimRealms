@@ -103,12 +103,69 @@ public sealed partial class OriginComp
     static void BreakLock(Building_Door door){
         foreach(var p in door.Map.mapPawns.FreeColonistsSpawned)
             if(p.GetComp<OriginComp>() is OriginComp c && c.lockedDoor==door)c.lockedDoor=null;
+        door.Map.GetComponent<DoorSeals>().Refresh();
     }
-    internal static bool Locked(Building_Door door)=>door.Spawned && door.Faction==Faction.OfPlayer &&
-        (door.Map.mapPawns.FreeColonistsSpawned.Any(p=>p.GetComp<OriginComp>() is OriginComp c &&
-            c.lockedDoor==door && c.lockExpires>PowerTick) ||
-         door.Map.listerThings.ThingsOfDef(StructureDef("guardsWards")).Any(t=>t is SpellStructure {ward:"guardsWards"} s &&
-             s.expires>PowerTick && s.Position.InHorDistOf(door.Position,5f)));
+    internal bool HasSeal=>lockedDoor!=null && lockExpires>PowerTick;
+    internal Building_Door ActiveSeal(Map map)=>lockExpires>PowerTick && lockedDoor?.Map==map &&
+        Caster.Map==map && Caster.IsFreeColonist ? lockedDoor : null;
+}
+
+// PawnCanOpen also runs in PathGridDoorsBlockedJob. Publish only door identities
+// and ward centers. Worker threads must never query MapPawns or listerThings.
+public sealed class DoorSeals : MapComponent
+{
+    static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Map,DoorSeals> active=new();
+    readonly List<OriginComp> casters=new();
+    readonly List<SpellStructure> wards=new();
+    readonly List<(Building_Door door,IntVec3 center)> pending=new();
+    volatile (Building_Door door,IntVec3 center)[] snapshot=Array.Empty<(Building_Door,IntVec3)>();
+    public DoorSeals(Map map):base(map){}
+    internal void Track(OriginComp caster){
+        if(!casters.Contains(caster))casters.Add(caster);
+        Refresh();
+    }
+    internal void Track(SpellStructure ward){
+        if(!wards.Contains(ward))wards.Add(ward);
+        Refresh();
+    }
+    internal void Forget(OriginComp caster){
+        if(casters.Remove(caster))Refresh();
+    }
+    internal void Forget(SpellStructure ward){
+        if(wards.Remove(ward))Refresh();
+    }
+    public override void MapComponentTick(){
+        if(casters.Count!=0 || wards.Count!=0)Refresh();
+    }
+    internal void Refresh(){
+        pending.Clear();
+        for(int i=casters.Count-1;i>=0;i--){
+            var c=casters[i];
+            if(c.parent.Map!=map || !c.HasSeal)casters.RemoveAt(i);
+            else if(c.ActiveSeal(map) is Building_Door door)pending.Add((door,default));
+        }
+        for(int i=wards.Count-1;i>=0;i--){
+            var w=wards[i];
+            if(w.Map!=map || w.expires<=GenTicks.TicksGame)wards.RemoveAt(i);
+            else pending.Add((null,w.Position));
+        }
+        var old=snapshot;
+        if(old.Length==pending.Count){
+            int i=0;
+            while(i<old.Length && old[i]==pending[i])i++;
+            if(i==old.Length)return;
+        }
+        snapshot=pending.ToArray();
+        if(pending.Count==0)active.Remove(map);
+        else if(old.Length==0)active.Add(map,this);
+    }
+    internal static bool Locked(Building_Door door){
+        var map=door.Map;
+        if(map==null || !active.TryGetValue(map,out var seals) || door.Faction!=Faction.OfPlayer)return false;
+        foreach(var seal in seals.snapshot)
+            if(seal.door!=null ? seal.door==door : seal.center.InHorDistOf(door.Position,5f))return true;
+        return false;
+    }
 }
 
 [StaticConstructorOnStartup]
@@ -118,7 +175,7 @@ static class RuneDoors
         new Harmony("rimrealms.lock").Patch(AccessTools.Method(typeof(Building_Door),"PawnCanOpen",new[]{typeof(Pawn)}),
             postfix:new HarmonyMethod(typeof(RuneDoors),nameof(Filter)));
     }
-    static void Filter(Building_Door __instance,Pawn __0,ref bool __result){
-        if(__result && __0!=null && __0.Faction!=Faction.OfPlayer && OriginComp.Locked(__instance))__result=false;
+    internal static void Filter(Building_Door __instance,Pawn __0,ref bool __result){
+        if(__result && __0!=null && __0.Faction!=Faction.OfPlayer && DoorSeals.Locked(__instance))__result=false;
     }
 }

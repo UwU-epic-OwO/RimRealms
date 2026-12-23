@@ -28,6 +28,14 @@ public sealed partial class SpellStructure:Building
         Scribe_Values.Look(ref payload,"rrInscriptionPayload");
         Scribe_Values.Look(ref alert,"rrWardAlert");
     }
+    public override void SpawnSetup(Map map,bool respawningAfterLoad){
+        base.SpawnSetup(map,respawningAfterLoad);
+        if(ward=="guardsWards")map.GetComponent<DoorSeals>().Track(this);
+    }
+    public override void DeSpawn(DestroyMode mode=DestroyMode.Vanish){
+        if(ward=="guardsWards")Map.GetComponent<DoorSeals>().Forget(this);
+        base.DeSpawn(mode);
+    }
     protected override void Tick(){
         base.Tick();
         ExpireMagic();

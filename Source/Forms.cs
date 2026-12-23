@@ -248,6 +248,7 @@ public sealed partial class OriginComp
     }
     public override void PostSpawnSetup(bool respawningAfterLoad){
         base.PostSpawnSetup(respawningAfterLoad);
+        if(lockedDoor!=null)Caster.Map.GetComponent<DoorSeals>().Track(this);
         RegisterShelter();
         if(!HasForm)return;
         if(underForm!=null && (underForm.source!="wild" || !underForm.Valid)){
