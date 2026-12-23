@@ -10,19 +10,34 @@
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/build.png[/img]
 选中小人 → [b]属性 → 选择职业[/b]。第一级免费，干活、打仗都赚经验。
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Character-Builder.gif[/img]
+小人保留原有的技能、热情和背景故事。开局时，六项属性可以掷骰、交换数值，也可以自己购点。鼠标悬停在背景故事上，就能看到额外加值。
+
+[b]前排战士升了一级，决定去学魔法。[/b]升级时可以兼职，也能提前查看一路到 20 级的职业路线。脱离战斗后可以免费重选专长，但不能更改职业等级和子职。
 
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/battle.png[/img]
-[b]袭击者带了个牧师。[/b]招募她，等级照留。
+[b]袭击者带了个牧师。[/b]除小规模袭击外，符合条件的袭击者默认有 20% 的概率获得职业。招募这位牧师，她的等级照留。
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Spellbook-and-Commands.gif[/img]
-解除征召后准备法术，右键设置自动施放。
+[b]前排[/b]的战士可以用「动作如潮」补上一记近战攻击，暗影武僧也能自己放烟，再用「暗影步」穿过烟幕。打开[b]反应[/b]，选择要启用的防御能力。
+
+[b]后排[/b]的 1 级牧师就能准备 4 个有环阶的法术。队友就在身边，用「疗伤术」。队友在沙袋另一头受了伤？用「治愈真言」隔空救急。解除征召后打开法术书备法，右键技能可设置自动施放。
+
+法术位各自计时。普通法术位用掉后要等 24 个游戏小时，邪术师的契约法术位只需 6 小时。时间到了，施法者还得清醒、休息充足才能恢复。
+
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Power-Word-Kill.gif[/img]
 [b]律令死亡[/b]看的是当前形态的活力。只剩 100 点或更少？一镰毙命。
 
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/colony.png[/img]
+没人肯搬东西？用仪式施放[b]隐形仆役[/b]。花十秒钟，省下一个法术位，家里还多了个会搬运、打扫和灭火的帮手。
+
 备齐原料，[b]鬼斧神工[/b]瞬间完成订单。品质还得看工匠的手艺。
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Fabricate.gif[/img]
+
+[b]河对岸有人倒下了。[/b]在视野内最远 36 格处打开「奥术之门」，让救援者穿过去，赶在关门前把伤员背回来。
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/81e9273613b5e7f27415c627b509e5d58b68e089/Design/Workshop/Media/gate.gif[/img]
+
 出远门前在家安放[b]克隆术[/b]容器。万一死在半路，还能在家醒来。
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/81e9273613b5e7f27415c627b509e5d58b68e089/Design/Workshop/Showcase/Clone-and-Simulacrum.gif[/img]
+[b]拟像术[/b]能复制你的技能。征召拟像后，它还能施放你准备的部分法术。省着点用，它一辈子只有 6 点施法点数。
 
 [h2]可选扩展[/h2]
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860654172]族裔[/url] · [b]需要生物科技。[/b]九种可遗传异种。孩子继承了鳞片，未必会喷火。
@@ -30,6 +45,7 @@
 
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860654502]怪物图鉴[/url] · [b]无需 DLC。[/b]猎杀八种怪物，闯入宝库，或用[b]形体变化[/b]变成天穹龙。
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Shapechange.gif[/img]
+想骑龙？驯服一头成年天穹龙，完成守卫和攻击训练。装上 Giddy-Up，就能骑着它飞上天，指挥它吐息。
 
 [h2]我装的其他模组呢？[/h2]
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/c753357355f61b5698f62f9d32dd7808f3363ae5/Design/Workshop/Compatibility/Faithful-Steed.gif[/img]
@@ -46,7 +62,7 @@
 [h2]FAQ[/h2]
 [b]CE？支持！[/b]
 [b]老档？[/b] 能加，先备份。卸载请回档。
-[b]VEF?[/b] 可选，排在核心前面。
+[b]VEF？[/b] 可选，排在核心前面。
 [b]不想让敌人有职业？[/b] 在世界规则 → 世界与生物里关闭。
 
 [url=https://steamcommunity.com/sharedfiles/filedetails/discussions/3860218979]问题反馈[/url] · [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Design/Workshop/Showcase/Credits.md]制作与版权声明[/url]

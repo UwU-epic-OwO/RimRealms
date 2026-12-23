@@ -10,19 +10,34 @@ Eight raiders. One charge rifle. When [b]Time Stop[/b] ends, every shot takes fl
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/build.png[/img]
 Select a colonist → [b]Attributes → Choose class[/b]. Level one is free. Work and combat earn XP.
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Character-Builder.gif[/img]
+Your colonists keep their skills, passions and backstories. Roll their six ability scores, swap two rolls or spend points. Hover over a backstory to see its bonuses.
+
+[b]Your Fighter just took a level in Wizard.[/b] Preview the path to level 20, pick feats and mix classes as you go. You can retrain feats for free between fights. Class levels and subclasses stay fixed.
 
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/battle.png[/img]
-[b]The raiders brought a Cleric.[/b] Recruit her and she keeps her level.
+[b]The raiders brought a Cleric.[/b] Outside small raids, about one in five eligible raiders gets a class by default. Recruit her and she keeps her level.
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Spellbook-and-Commands.gif[/img]
-Prepare spells while undrafted. Right-click to set auto-cast.
+[b]On the front line[/b] use Action Surge for another melee strike, or send a Shadow Monk through their own smoke with Shadow Step. Open [b]Reactions[/b] to choose which defenses to enable.
+
+[b]Behind the line[/b] a level 1 Cleric can prepare four leveled spells. Take Cure Wounds for hands-on work and Healing Word to reach someone across the barricades. Prepare while undrafted. Right-click an ability to set auto-cast.
+
+Each spell slot has its own timer. Ordinary slots take 24 colony hours, Warlock pact slots take six. Your caster needs to be awake and rested to recover them.
+
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Power-Word-Kill.gif[/img]
 [b]Power Word Kill[/b] checks the target’s current form. At 100 vitality or less, the scythe is fatal.
 
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/colony.png[/img]
+Nobody wants to haul? Cast [b]Unseen Servant[/b] as a ritual. Ten seconds buys you a helper who hauls, cleans and puts out fires without spending a spell slot.
+
 Gather the ingredients. [b]Fabricate[/b] finishes the bill. Quality still depends on your crafter.
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Fabricate.gif[/img]
+
+[b]A colonist is bleeding out across the river.[/b] Open an Arcane Gate to a visible spot up to 36 cells away. Send the rescuer through and bring the patient back before the gate closes.
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/81e9273613b5e7f27415c627b509e5d58b68e089/Design/Workshop/Media/gate.gif[/img]
+
 Going on a caravan? Leave a [b]Clone[/b] at home in case you die on the road.
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/81e9273613b5e7f27415c627b509e5d58b68e089/Design/Workshop/Showcase/Clone-and-Simulacrum.gif[/img]
+[b]Simulacrum[/b] copies your skills. Draft the double to cast some of your prepared spells. Choose carefully. Its six spell points have to last a lifetime.
 
 [h2]Optional expansions[/h2]
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860654172]Ancestries[/url] · [b]Requires Biotech.[/b] Nine inheritable xenotypes. A child can inherit the scales without the fire breath.
@@ -30,6 +45,7 @@ Going on a caravan? Leave a [b]Clone[/b] at home in case you die on the road.
 
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860654502]Bestiary[/url] · [b]No DLC required.[/b] Hunt eight monsters, raid vaults or become a Skywyrm with [b]Shapechange[/b].
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Shapechange.gif[/img]
+Want to ride one? Train an adult Skywyrm in Guard and Attack. With Giddy-Up you can fly and aim its breath weapon from the saddle.
 
 [h2]What about my mod list?[/h2]
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/c753357355f61b5698f62f9d32dd7808f3363ae5/Design/Workshop/Compatibility/Faithful-Steed.gif[/img]
