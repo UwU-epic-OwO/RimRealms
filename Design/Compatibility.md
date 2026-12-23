@@ -2,6 +2,10 @@
 
 ## After v0.3.0
 
+**Status.** Core v0.3.0 is on the Workshop and [GitHub](https://github.com/UwU-epic-OwO/RimRealms/releases/tag/v0.3.0). Ancestries and Bestiary use the updated Core mechanics and keep their v0.2.2 content files. The [Core roadmap](#core-roadmap) gives the recommended order. The checklists below also contain longer-term work.
+
+### Feedback and follow-up
+
 - [ ] Build a local feedback database for Bilibili reviews. Record the video, comment and parent IDs, review date, issue category, reproduction status and linked work. Deduplicate replies across reviews, track coverage gaps and keep credentials and private viewer information out of Git. Start with Creator Center comment management or an authorized export.
 - [ ] Continue the outstanding mod compatibility cases listed below after this patch. Include transformations during animated duels, provider removal and mixed saves, Simple Sidearms, HAR, Giddy-Up, CE, Anomaly and additional appearance packs.
 
@@ -51,14 +55,25 @@ A copy of the earlier two-Wizard test colony loaded with experimental health ena
 - [ ] **贴吧 · 环世界吧图文帖。** 用「我给殖民地招了个医生，结果全村开始兼职」串起一次开局。首楼放救人前后对比和简短介绍，后续楼层用中文界面大图讲背景、购点、选职业、准备法术和自动施放。每张图标一个操作位置，末楼附前置、备份提醒、常见问题和反馈方式。
 - [ ] **Before either forum post goes live.** Verify each community's current rules on self-promotion, links, AI and tags. Capture the current public Core build, check mobile readability, disclose authorship and staged scenes, and credit optional mods. Separate optional compatibility examples and unreleased previews from the Core walkthrough. Keep both drafts local for review.
 
-- [ ] **Simplified Chinese before Bilibili.** Translate Core, the Workshop listing and the quick start. Check class progression, spell descriptions, combat trays, settings and tooltips in game for clipping, legible fonts and consistent terminology before recording the Chinese showcase.
+- [x] Publish Simplified Chinese localization for Core and prepare the Workshop copy and quick start.
+- [ ] **Chinese UI regression checks.** Check class progression, spell descriptions, combat trays, settings and tooltips in game for clipping, legible fonts and consistent terminology after UI changes.
 
-- [ ] **Bilibili · 中文功能介绍。** 面向熟悉《环世界》、没接触过 D&D 的玩家。用曼波 AI 配音，语气随意、搞怪，带点抽象梗。先让观众看懂殖民地里发生了什么，再顺手讲清楚职业、升级、施法和自动反应。比如从“让你守门，你怎么变成熊了？”切到德鲁伊变形的实机画面。
+- [x] **Bilibili · 中文功能介绍（已完成）。** 面向熟悉《环世界》、没接触过 D&D 的玩家。用曼波 AI 配音，语气随意、搞怪，带点抽象梗。先让观众看懂殖民地里发生了什么，再顺手讲清楚职业、升级、施法和自动反应。比如从“让你守门，你怎么变成熊了？”切到德鲁伊变形的实机画面。
 - [ ] **YouTube · Optional gameplay explainer.** Lead with *The First Spark* alone. If viewers want a deeper look, follow one colonist from character creation through a raid. Keep the trailer’s cinematic pacing and explain how familiar D&D choices play out in real-time RimWorld combat. Reassess after the trailer has an audience.
 
 ## Core roadmap
 
-These are planned directions for Core, with no release dates yet.
+These are development priorities, with no release dates. Keep real-time play fully functional without optional modules or third-party mods.
+
+1. **Follow up on v0.3.0.** Triage reproducible player reports first, especially lost save data, blocked progression, unavailable commands and unexpected resource use. Record the active mods and affected build. Keep speculative compatibility cases on the backlog.
+2. **Finish the existing character and combat systems.** Play through a mixed party from recruitment to high level. Compare the planner, actual effects and saved choices. Start with simultaneous reactions, automatic casting and the [feat follow-ups](FeatReview.md#revisit-when-the-supporting-systems-land). Recheck old placeholder reports against the current code before opening tasks.
+3. **Complete the spell playtest and presentation pass.** Test each school in a real colony, including interruptions, targeting, saves, concentration, metamagic and recharge. Use shared visual and audio cues for success, resistance and expiry. Keep spells that need planes or other new systems on their own dependency list.
+4. **Give high-level parties a campaign.** Start with faction-specific adventuring parties and encounters. Use those encounters to test a progression-aware storyteller before building an endgame crisis. Optional packs supply additional creatures, lineages and locations.
+5. **Plan extensive [Turn-Based Combat support](#turn-based-combat) once Core is mostly complete.** No runtime work is scheduled for the current phase.
+
+For planning purposes, Core is mostly complete when the existing classes, feats and available spells have dependable player-facing choices and combat behavior, hostile parties can use those rules, progression survives reloads and the main campaign encounters have a stable design. This milestone can be reached while optional content and individual mod integrations are still growing.
+
+### Campaign and presentation
 
 - [ ] Design a custom storyteller that accounts for party progression when choosing threats.
 - [ ] Improve spell visuals and audio so players can distinguish casts, hits, ongoing effects and breaks in a crowded fight.
@@ -67,9 +82,9 @@ These are planned directions for Core, with no release dates yet.
 
 Core owns shared rules and compatibility. Ancestries and Bestiary are separate optional content projects. New factions and visits to other planes are longer-term ideas.
 
-The [shared creature design](CreatureDesign.md) defines how the following content packs and adapters should fit together before any of them ship.
+Use the [shared creature design](CreatureDesign.md) for future packs and adapters.
 
-## First milestone after spell implementation
+## Completed creature foundation
 
 - [x] Replace new celestial summons with a winged animal. Verify injury, healing, flight, loss, regrowth and directional art in Core with Harmony and VEF. Review [remaining summon bodies and transformations](CreatureDesign.md#next-art-and-anatomy-passes) individually.
 - [x] Verify injuries and targeting during transformations, fatal overflow, reversion with a bionic arm, and one defeat payout even after resurrection. Tested native skywyrms, Alpha Animals Behemoths and Menagerie Faerie Dragons.
@@ -78,11 +93,13 @@ The [shared creature design](CreatureDesign.md) defines how the following conten
 
 ## Core release checks
 
-- [ ] Use the [362-spell audit](SpellAudit.md) and [spell decisions](SpellDecisions.md) to resolve major redesigns and verify them in game before the mixed-colony milestone. Verify modded item generation, age reversal, research, modded storyteller fallbacks and save reload during Wish warmup.
+- [x] Complete the first redesign pass. The [362-entry audit](SpellAudit.md) rates 139 complete, 210 adapted and 13 deferred. No entries remain in the redesign category. These are design assessments.
+- [ ] Verify the [spell decisions](SpellDecisions.md) in play, especially modded item generation, age reversal, research, storyteller fallbacks and reloading during Wish warmup.
 
 - [ ] When dimensions exist, extend Gate, Plane Shift, Astral Projection and Demiplane through the shared travel rules. Keep their local uses available.
 
-- [ ] Review all 12 classes and 48 subclasses through level 20. Check that feat choices, training, expertise, multiclass progression and ability point spending produce the effects shown in the planner and character sheet.
+- [x] Verify progression through level 20 for all 12 classes and 70 subclasses with `Tests/Progression.ps1`, including multiclass builds and save formats 1–4.
+- [ ] Check that feat choices, training, expertise, multiclass progression and ability point spending produce the effects shown in the planner and character sheet during play.
 - [ ] Finish class and subclass powers alongside the spells they depend on. Review remaining temporary effects against the [class action notes](ClassActions.md).
 - [x] Cover the 339-name reference index with 337 spellbook entries and two class actions. See [spell coverage and adaptations](SpellCoverage.md).
 - [ ] Playtest each school with single-class and multiclass casters. Verify preparation, targeting, components, saving throws, concentration, reactions, metamagic, autocasting and resource recovery against the [ability design](Abilities.md).
@@ -161,7 +178,19 @@ Use `-rimdndclass -rrmixed -rrheritage` with the ancestry module to exercise the
 
 ### 6. Adventures
 
-- [ ] Build classed enemy encounters, factions, settlements, monster raids, quests, dungeons and dimensions on the shared systems. See [classed raiders](#classed-raiders) for hostile casting constraints.
+- [ ] Expand existing classed raids, quests and dungeons with faction identities, settlements, monster raids and eventually dimensions. See [classed raiders](#classed-raiders) for hostile casting constraints.
+
+## Turn-Based Combat
+
+**Deferred until Core is mostly complete.** Target [fr0’s Turn-Based Combat](https://steamcommunity.com/sharedfiles/filedetails/?id=3780195289). The listing reviewed for this plan advertises RimWorld 1.6. RimRealms targets 1.7. Confirm a matching version, supported hooks and current rules when work begins. No compatibility claim yet.
+
+- [ ] **Combat ownership.** Let the host mod manage initiative, action points (AP), movement and its world phase. Keep RimRealms integration optional in Core. Activate it only during a turn-based encounter, including when the player switches modes mid-fight. Preserve the real-time path for other maps.
+- [ ] **Actions.** Prototype one movement action, weapon attack, cantrip, area spell, self buff and reaction. Use the host’s attack and psycast rules as starting points. Preview the AP, slot and charge costs before targeting. Avoid duplicate charges when a power invokes a weapon verb. Test cancellation, invalid targets and interrupted warmups.
+- [ ] **Timing.** Define what advances on a pawn’s turn, once per round and with colony time. Cover ongoing damage, control retries, concentration, summons, wards, Haste, Action Surge, Extra Attack and Time Stop. Preserve remaining durations across switches. Never reset long-rest resources by toggling modes.
+- [ ] **Reactions and AI.** Keep reactions automatic and configurable, with no modal prompts. Resolve opportunity attacks and defensive triggers once per eligible event. Give enemies, companions and summons legal actions using the same budget and targeting previews as colonists.
+- [ ] **Validation.** Try a small skirmish first. Then test split maps, downing, death, transformation, delayed projectiles, summons entering or leaving initiative, mid-round save and reload, and CE if supported. Confirm disabling the integration leaves ordinary colonies playable.
+
+Decide AP costs, reaction budgets and Time Stop behavior during the prototype. Avoid maintaining a second set of class or spell definitions.
 
 ## Frameworks and optional integrations
 
@@ -204,7 +233,7 @@ Check existing race and backstory inference first. Exercise generated attribute 
 
 Power Word Kill is reserved for manual player casts. Exclude it from enemy loadouts and automatic choices. A future lich encounter could have an explicit exception after separate design and playtesting.
 
-Core builds all twelve classes up to level 20, with 47 hostile subclasses. Reserve Beast Master until the companion has a raid cost, faction changes and departure rules. The strongest local adult sets the leader ceiling and the strongest three set the party ceiling. The combat group pays for ranks from its existing raid budget. Keep the first waves ordinary and the specialist share configurable.
+Core builds all twelve classes up to level 20, with 69 eligible hostile subclasses. Reserve Beast Master until the companion has a raid cost, faction changes and departure rules. The strongest local adult sets the leader ceiling and the strongest three set the party ceiling. The combat group pays for ranks from its existing raid budget. Keep the first waves ordinary and the specialist share configurable.
 
 Role rotation and spell selection use existing equipment, faction and resources. Shatter and Ice Storm require multiple unobstructed enemies and a safe footprint at release. Healers coordinate reservations and hostile monks share a stun recovery window per target. Test larger-scale performance, mixed raids and defensive positions before increasing the specialist budget.
 

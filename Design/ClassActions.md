@@ -2,7 +2,7 @@
 
 **Design draft 2**　·　[System rules](Abilities.md)　·　[Installed class guide](../CLASS_GUIDE.md)
 
-These are proposed playable interactions for the current twelve classes and 48 subclasses. Each row names a representative feature to convert first. The [installed guide](../CLASS_GUIDE.md) describes current behavior. Keep passive benefits when they are genuinely passive. Remove temporary stand-ins only when the corresponding action works. All swaps preserve acquired class ranks and picks.
+These are proposed playable interactions for the original twelve classes and 48 subclasses. Each row names a representative feature to convert first. The [installed guide](../CLASS_GUIDE.md) describes current behavior. Keep passive benefits when they are genuinely passive. Remove temporary stand-ins only when the corresponding action works. All swaps preserve acquired class ranks and picks.
 
 ## Implementation status
 

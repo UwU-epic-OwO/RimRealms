@@ -1,6 +1,6 @@
 # Class implementation and Workshop readiness
 
-**Next Core priority** — [Expand subclasses, starting with the five missing Wizard options](SubclassBacklog.md).
+**v0.3.0** includes the [22 new subclasses](SubclassBacklog.md), including five Wizard options. See the [Core roadmap](Compatibility.md#core-roadmap) for current priorities.
 
 Use the [class guide](../CLASS_GUIDE.md) for the level tables and this page for implementation boundaries. Earlier audit documents describe previous builds. A filled level table means each entry has a rule or an effect. It does not establish complete tabletop coverage.
 
@@ -29,11 +29,11 @@ Use **Class features → Retrain character** to fill in pending spell choices on
 - Lifedrinker and Devouring Blade require Blade. Ancient Secrets requires Tome. Older incompatible picks fall back to the first legal option at that rank. Change dependent invocations before changing pacts.
 - Keep a backup. Free retraining requires an undrafted pawn outside combat. These migrations have automated progression round trips. Play a disposable copy before adopting the build in a heavily modded colony.
 
-## Remaining release work
+## Follow-up checks from earlier builds
 
 - Battle Master currently has four maneuvers. Several invocations, class flight and some late subclass benefits still use RimWorld stat adjustments. A full flight solution needs safe landings, roof and terrain handling, downing and save tests.
 - Invoke Duplicity projects a moving, attacking image. It cannot draw attacks or perform jobs. War Priest uses normal weapon aim and burst behavior. Fast Hands accelerates selected timed vanilla jobs and consumables. Custom progress bars need individual checks.
 - Darkness and Land attunement use vanilla light and biome-name heuristics. The latter defaults to lightning on unrecognized biomes. Disguise filters new hostile searches. Veils also interrupt current enemy warmups. Neither can recall a projectile in flight.
-- The current reaction pipeline still needs a cross-class test for the cheapest sufficient defense under simultaneous triggers. Some abilities remain manual. Test offensive AI, area safety, resource reserves and enemy policy before enabling classed raids.
+- The current reaction pipeline still needs a cross-class test for the cheapest sufficient defense under simultaneous triggers. Some abilities remain manual. Test offensive AI, area safety, resource reserves and enemy policy before expanding enemy loadouts.
 - Extend the spell catalog separately. Great Old One's Create Thrall requires Summon Aberration on the same map. Revisit powers tied to named spells as more spells ship.
-- Before Workshop publication, validate DLC combinations, long-running colonies, saves in progress, localization, icon coverage, performance in large raids and the compatibility matrix. Keep races, monsters and optional integrations separate from the core character experience. Only list tested integrations as supported.
+- For future updates, recheck DLC combinations, long-running colonies, saves in progress, localization, icon coverage, performance in large raids and the compatibility matrix. Keep races, monsters and optional integrations separate from the core character experience. Only list tested integrations as supported.
