@@ -27,17 +27,33 @@ internal sealed class PreparationPlan
         };
     }
 
+    internal static int CantripCapacity(C path,int level,string sub=""){
+        if(level<1)return 0;
+        int gains=(level>=4?1:0)+(level>=10?1:0);
+        return path switch{
+            C.Bard or C.Druid or C.Warlock=>2+gains,
+            C.Cleric or C.Wizard=>3+gains,
+            C.Sorcerer=>4+gains,
+            C.Fighter when level>=3 && sub=="Eldritch Knight"=>level>=10?3:2,
+            C.Rogue when level>=3 && sub=="Arcane Trickster"=>level>=10?3:2,
+            _=>0
+        };
+    }
+
     internal readonly int[] Sources;
     internal readonly List<C> Paths=new();
     readonly Dictionary<C,List<int>> assigned=new();
     readonly Dictionary<C,int> limits=new();
     internal readonly HashSet<int> Free=new();
     internal int Used,Total;
-    internal PreparationPlan(Progression build,int[] sources){
+    internal PreparationPlan(Progression build,int[] sources,bool cantrips=false){
         Sources=sources;
         if(build==null)return;
         foreach(C path in build.Classes){
-            int count=Capacity(path,build.Rank(path),build.Subclass(path));
+            int count=cantrips?CantripCapacity(path,build.Rank(path),build.Subclass(path)):
+                Capacity(path,build.Rank(path),build.Subclass(path));
+            if(cantrips && (path==C.Cleric && build.Selected("Thaumaturge") ||
+                path==C.Druid && build.Selected("Magician")))count++;
             if(count==0)continue;
             limits[path]=count;
             assigned[path]=new();
@@ -91,7 +107,9 @@ internal sealed class PreparationPlan
 
 public sealed partial class OriginComp
 {
-    PreparationPlan preparation;
+    PreparationPlan preparation,cantrips;
+    internal PreparationPlan Cantrips {get{_=Preparation;return cantrips;}}
+    internal PreparationPlan PlanFor(int i)=>Pages[i].rank==0?Cantrips:Preparation;
     internal void ResetPreparation(){preparation=null;trayKinds=null;}
 
     // Reuse stable stored/learned IDs. On legacy saves, move any overflow to
@@ -101,16 +119,28 @@ public sealed partial class OriginComp
             var mask=SpellSources;
             if(preparation!=null && preparation.Sources==mask)return preparation;
             var next=new PreparationPlan(build,mask);
+            cantrips=new PreparationPlan(build,mask,true);
+            List<int> choices=null;
             for(int i=0;i<Pages.Length;i++){
                 if(mask[i]==0)continue;
                 var p=Pages[i];
                 // Temporary pact access must not permanently teach a multiclass Wizard
                 // a page, or erase the player's existing storage choice on swap.
                 if(PactPage(p.id)){next.Free.Add(i);continue;}
-                bool free=LineageSpell(p.id) || p.rank==0 || GrantedPage(i);
+                bool free=LineageSpell(p.id) || GrantedPage(i) ||
+                    p.id=="hand" && (build.Subclass(C.Rogue)=="Arcane Trickster" ||
+                        build.Subclass(C.Fighter)=="Psi Warrior" && build.Rank(C.Fighter)>=18);
                 if(!free)foreach(C path in next.Paths){
                     if((mask[i]&(1<<(int)path))!=0 &&
                         SpellLists.Always(path,build.Subclass(path),build.Rank(path),p.id)){free=true;break;}
+                }
+                if(p.rank==0){
+                    // Chosen tricks share the existing saved spell IDs. Legacy characters
+                    // keep a legal selection and can exchange it on the Spells tab.
+                    toLearn?.Remove(p.id);
+                    if(free){next.Free.Add(i);continue;}
+                    if(unprepared?.Contains(p.id)!=true)(choices??=new()).Add(i);
+                    continue;
                 }
                 if(free){
                     next.Free.Add(i);
@@ -123,15 +153,20 @@ public sealed partial class OriginComp
                 if(toLearn?.Contains(p.id)==true || unprepared?.Contains(p.id)==true)continue;
                 if(!next.Fit(i,true))(unprepared??=new()).Add(p.id);
             }
+            // Prefer the player's configured autocasts when upgrading a save
+            // that previously had every cantrip (or after losing capacity).
+            if(choices!=null)foreach(int i in choices.OrderByDescending(i=>Mode(Pages[i].id)!=AutoMode.Off)){
+                if(!cantrips.Fit(i,true))(unprepared??=new()).Add(Pages[i].id);
+            }
             return preparation=next;
         }
     }
     internal bool AlwaysReady(int i)=>Initiated(Pages[i].id) || LineageSpell(Pages[i].id) || Preparation.Free.Contains(i);
-    internal bool CanPrepare(int i)=>AvailablePage(i) && (AlwaysReady(i) || Prepared(Pages[i].id) || Preparation.Fit(i));
+    internal bool CanPrepare(int i)=>AvailablePage(i) && (AlwaysReady(i) || Prepared(Pages[i].id) || PlanFor(i).Fit(i));
     internal bool SwapPrepared(int add,int remove){
         if(!CanAdvance || PreparationLock!=null || !AvailablePage(add) || !AvailablePage(remove) ||
             AlwaysReady(add) || AlwaysReady(remove) || Prepared(Pages[add].id) || !Prepared(Pages[remove].id) ||
-            !Preparation.Fit(add,remove:remove))return false;
+            (Pages[add].rank==0)!=(Pages[remove].rank==0) || !PlanFor(add).Fit(add,remove:remove))return false;
         (unprepared??=new()).Add(Pages[remove].id);
         unprepared.Remove(Pages[add].id);
         toLearn?.Remove(Pages[add].id);
@@ -139,7 +174,7 @@ public sealed partial class OriginComp
         return true;
     }
     internal void LearnOnly(int i){
-        if(!CanAdvance || PreparationLock!=null || !AvailablePage(i) || Learned(i))return;
+        if(!CanAdvance || PreparationLock!=null || !AvailablePage(i) || Pages[i].rank==0 || Learned(i))return;
         (unprepared??=new()).Add(Pages[i].id);
         toLearn?.Remove(Pages[i].id);
         ResetPreparation();

@@ -34,6 +34,7 @@ public sealed partial class OriginComp
             check(Advance(path,build.NeedsTraining(path)?build.AvailableTrainings(path)[0]:"","",n==3?"Life":"",null),"Life cleric "+n);
         }
         int unlocked=Enumerable.Range(0,Pages.Length).Count(i=>AvailablePage(i) && Pages[i].rank>1);
+        ProbeLoadout("spare","guidance","sacred");
         int initial=Actions().Count(a=>a.Kind==TrayKind.Spells);
         check(NewPages==0 && unlocked>=25 && DivineRank==9 && initial>=8 &&
             !TryArmor() && !AvailablePage(0) && Preparation.Total==19,"Cleric access and preparation");
@@ -42,7 +43,7 @@ public sealed partial class OriginComp
         ProbeLoadout("word","cure","bless","restore","massWord","massCure","heal","regenerate","massHeal",
             "holyAura","deathWard","food","repose","antidote","greater","revivify","raise","resurrect","trueReturn");
         check(!ChangePage(DivineIndex("cure")) && Prepared("cure"),"Drafted Cleric cannot store a spell");
-        check(Preparation.Used==19 && Prepared("lifePrayer") && Prepared("guidance"),"Domain magic and cantrips are free");
+        check(Preparation.Used==19 && Prepared("lifePrayer") && Prepared("guidance") && Cantrips.Used==3,"Domain magic is free and cantrips have their own pool");
         var wound=HediffMaker.MakeHediff(DefDatabase<HediffDef>.GetNamed("Cut"),Caster,Caster.RaceProps.body.corePart);
         wound.Severity=4;
         Caster.health.AddHediff(wound);

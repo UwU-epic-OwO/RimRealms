@@ -32,12 +32,12 @@ public sealed partial class OriginComp
         UnlockPages(new int[Pages.Length]);
         // Set the loadout once at generation, in tactical priority order.
         for(int i=0;i<Pages.Length;i++)
-            if(Pages[i].rank>0 && AvailablePage(i))(unprepared??=new()).Add(Pages[i].id);
+            if(AvailablePage(i))(unprepared??=new()).Add(Pages[i].id);
         foreach(string id in kit){
             int i=SpellLists.Index(id);
             if(!AvailablePage(i))continue;
             toLearn?.Remove(id);
-            if(!AlwaysReady(i) && Preparation.Fit(i,true))unprepared.Remove(id);
+            if(!AlwaysReady(i) && PlanFor(i).Fit(i,true))unprepared.Remove(id);
         }
     }
 

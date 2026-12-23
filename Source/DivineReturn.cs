@@ -75,7 +75,7 @@ public sealed partial class OriginComp
     void AimReturn(string id,int rank)
     {
         TargetSpell(id,new TargetingParameters{
-            canTargetPawns=false,canTargetBuildings=false,canTargetItems=true,
+            canTargetPawns=false,canTargetBuildings=false,canTargetItems=true,mapObjectTargetsMustBeAutoAttackable=false,
             canTargetCorpses=true,onlyTargetCorpses=true,
             validator=t=>ManualTarget(id,t.Thing)
         },t=>{

@@ -112,4 +112,17 @@
   <RR_MonolynEffect>Carry a light for 12 seconds. At activation, you and visible allies of your faction within 6 cells gain temporary HP equal to 5 times your proficiency bonus for the same duration. Only the stronger ward applies.</RR_MonolynEffect>
   <RR_MonolynAuto>When you have no temporary HP, trigger on a visible enemy within 6 / 9 / 12 cells.</RR_MonolynAuto>
   <RR_HandHint>Select a loose item · {0} kg per cast · 12 cells</RR_HandHint>
+  <RR_TrickCount>Cantrips   {0} / {1}  ▾</RR_TrickCount>
+  <RR_TrickTip>Click to show cantrips. Each class grants its own choices. Shared cantrips count once. Bonus cantrips are free. Undraft to change your choices.</RR_TrickTip>
+  <RR_SpellPlanTip>Shared spells count once. Cantrips have a separate limit. Innate and always-prepared spells are free.</RR_SpellPlanTip>
+  <RR_TrickKnown>Known</RR_TrickKnown>
+  <RR_TrickAvailable>Available</RR_TrickAvailable>
+  <RR_TrickLearn>Learn cantrip</RR_TrickLearn>
+  <RR_TrickDrop>Forget cantrip</RR_TrickDrop>
+  <RR_TrickSwap>Replace a cantrip…</RR_TrickSwap>
+  <RR_FabBench>Select a workbench with a production bill</RR_FabBench>
+  <RR_FabEmpty>Add a production bill at this workbench first</RR_FabEmpty>
+  <RR_FabUnavailable>No eligible bill · Check power, restrictions and skills</RR_FabUnavailable>
+  <RR_FabRange>Requires line of sight within 18 cells</RR_FabRange>
+  <RR_FabQueue>Use the current or next workable bill · Materials required</RR_FabQueue>
 </LanguageData>

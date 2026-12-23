@@ -112,4 +112,17 @@
   <RR_MonolynEffect>点亮随身灯笼，持续 12 秒。点亮时，你和视线内 6 格范围内的同阵营友军获得相当于熟练加值 5 倍的临时生命值，持续 12 秒。仅保留较高的临时生命值。</RR_MonolynEffect>
   <RR_MonolynAuto>没有临时生命值时，若 6 / 9 / 12 格内出现可见敌人，则自动触发。</RR_MonolynAuto>
   <RR_HandHint>选择地上的物品 · 每次最多 {0} 千克 · 射程 12 格</RR_HandHint>
+  <RR_TrickCount>戏法   {0} / {1}  ▾</RR_TrickCount>
+  <RR_TrickTip>点击查看戏法。各职业分别提供可选名额，共用戏法只计一次。额外获得的戏法不占名额。解除征召后可以更换。</RR_TrickTip>
+  <RR_SpellPlanTip>多职业共用的法术只计一次。戏法名额单独计算。天生法术与始终准备的法术不占名额。</RR_SpellPlanTip>
+  <RR_TrickKnown>已学会</RR_TrickKnown>
+  <RR_TrickAvailable>可学习</RR_TrickAvailable>
+  <RR_TrickLearn>学习戏法</RR_TrickLearn>
+  <RR_TrickDrop>遗忘戏法</RR_TrickDrop>
+  <RR_TrickSwap>替换戏法…</RR_TrickSwap>
+  <RR_FabBench>选择有生产清单的工作台</RR_FabBench>
+  <RR_FabEmpty>请先在此工作台添加生产清单</RR_FabEmpty>
+  <RR_FabUnavailable>无可用清单 · 请检查供电、限制和技能要求</RR_FabUnavailable>
+  <RR_FabRange>需在 18 格内，且视线无遮挡</RR_FabRange>
+  <RR_FabQueue>执行当前或下一个可用清单 · 仍需原材料</RR_FabQueue>
 </LanguageData>

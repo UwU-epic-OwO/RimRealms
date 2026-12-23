@@ -208,7 +208,7 @@ public sealed partial class SummonedPawn : Pawn
         if(RaceProps.Humanlike && SpiritId!="beast")yield return new Command_Action{
             defaultLabel=DisplayText.Get("Equip gear"),defaultDesc=DisplayText.Get("Choose clothing, armor or a weapon on the ground."),
             icon=FeatureArt.Atlas,iconTexCoords=FeatureArt.UV(FeatureArt.Armor),
-            action=()=>Find.Targeter.BeginTargeting(new TargetingParameters{canTargetItems=true,
+            action=()=>Find.Targeter.BeginTargeting(new TargetingParameters{canTargetItems=true,mapObjectTargetsMustBeAutoAttackable=false,
                 canTargetPawns=false,canTargetBuildings=false,validator=t=>CanEquip(t.Thing)},t=>OrderGear(t.Thing))
         };
         yield return new Command_Action{

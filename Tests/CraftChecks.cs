@@ -105,7 +105,8 @@ public sealed partial class OriginComp
 public sealed partial class GameProbe
 {
     Thing liveRock;
-    int initialBlocks;
+    int initialBlocks,initialIndustrySlots;
+    Bill expectedProduction;
     void IndustryTrial(Action<bool,string> check){
         if(frames<12)return;
         var map=Find.CurrentMap;
@@ -125,6 +126,8 @@ public sealed partial class GameProbe
             bench.SetFaction(subject.Faction);
             GenSpawn.Spawn(bench,pos,map,Rot4.North);
             var bill=new Bill_Production(DefDatabase<RecipeDef>.GetNamed("Make_StoneBlocksAny"));
+            var disabled=new Bill_Production(bill.recipe){suspended=true};
+            bench.BillStack.AddBill(disabled);
             bench.BillStack.AddBill(bill);
             bill.ingredientSearchRadius=4;
             bill.SetStoreMode(BillStoreModeDefOf.DropOnFloor);
@@ -135,11 +138,13 @@ public sealed partial class GameProbe
             liveRock=ThingMaker.MakeThing(ThingDef.Named("ChunkGranite"));
             GenSpawn.Spawn(liveRock,subject.Position+IntVec3.East,map);
             liveRock.SetForbidden(false,false);
-            subject.GetComp<OriginComp>().StartIndustryTrial(check,pos);
+            expectedProduction=bill;
+            initialIndustrySlots=subject.GetComp<OriginComp>().StartIndustryTrial(check,pos,bill);
             startTick=GenTicks.TicksGame;
         }
         Find.TickManager.CurTimeSpeed=TimeSpeed.Superfast;
         if(liveRock.Destroyed && Blocks()==initialBlocks+20){
+            check(subject.GetComp<OriginComp>().IndustryPaid(initialIndustrySlots,expectedProduction),"Consumed one slot and finished the active bill");
             check(true,"Live Fabricate consumes the hauled chunk and makes exactly twenty granite blocks in "+(GenTicks.TicksGame-startTick)+" ticks");
             UnityEngine.Application.Quit();return;
         }
@@ -149,7 +154,8 @@ public sealed partial class GameProbe
 }
 public sealed partial class OriginComp
 {
-    internal void StartIndustryTrial(Action<bool,string> check,IntVec3 table){
+    internal bool IndustryPaid(int before,Bill bill)=>SlotsLeft(4)==before-1 && !Fabricating && !bill.suspended;
+    internal int StartIndustryTrial(Action<bool,string> check,IntVec3 table,Bill bill){
         build=new Progression{XP=355000};
         spells=new SpellState();
         Caster.stances.SetStance(new Stance_Mobile());
@@ -161,6 +167,15 @@ public sealed partial class OriginComp
         }
         Invalidate();
         int before=SlotsLeft(4);
-        check(BeginGround("fabricate",4,table) && ReleaseSpell() && Fabricating && SlotsLeft(4)==before-1,"Fabricate orders an eligible production bill for one rank four slot");
+        ProbeLoadout("fabricate");
+        bill.suspended=true;
+        check(!GroundTarget("fabricate",table) && SlotsLeft(4)==before,"Suspended bills cannot spend a slot");
+        bill.suspended=false;
+        check(CastProblem("fabricate",4)==null,"Fabricate ready "+CastProblem("fabricate",4));
+        check(GroundTarget("fabricate",table),"Valid workbench cell");
+        AimPrayer("fabricate",4);
+        ProbeClick(table,check);
+        check(spells.cast=="fabricate" && SlotsLeft(4)==before-1 && SharedUnavailable(4)==0,"Click reserves a slot without spending it during warmup");
+        return before;
     }
 }

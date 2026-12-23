@@ -51,19 +51,23 @@ public sealed partial class OriginComp
         }
         return control;
     }
-    void AimHand()=>TargetSpell("hand",new TargetingParameters{
-        canTargetPawns=false,canTargetBuildings=false,canTargetLocations=true,
-        validator=t=>t.Map==Caster.Map && HandPick(t.Cell)!=null
-    },t=>{
-        var item=HandPick(t.Cell);
+    bool HandEligible(Thing thing)=>HandControl(thing) || HandCount(thing)>0 && HandLanding(thing).IsValid;
+    TargetingParameters HandTargets()=>new(){
+        canTargetPawns=false,canTargetBuildings=Trickster(3),canTargetLocations=true,
+        canTargetItems=true,mapObjectTargetsMustBeAutoAttackable=false,
+        validator=t=>t.Map==Caster.Map && (t.HasThing?HandEligible(t.Thing):HandPick(t.Cell)!=null)
+    };
+    Thing HandAt(LocalTargetInfo t)=>t.HasThing?t.Thing:HandPick(t.IsValid?t.Cell:UI.MouseCell());
+    void AimHand()=>TargetSpell("hand",HandTargets(),t=>{
+        var item=HandAt(t);
         if(item!=null)BeginHand(item);
     },gui:t=>{
-        var item=HandPick(UI.MouseCell());
+        var item=HandAt(t);
         string label=item==null?"RR_HandHint".Translate(HandLimit).ToString():
             HandControl(item)?item.LabelCap.ToString():item.LabelNoCount+" × "+HandCount(item);
         GenUI.DrawMouseAttachment(null,label);
     },preview:t=>{
-        var item=HandPick(UI.MouseCell());
+        var item=HandAt(t);
         if(item==null)return;
         GenDraw.DrawTargetHighlight(item);
         if(!HandControl(item))GenDraw.DrawTargetHighlight(HandLanding(item));

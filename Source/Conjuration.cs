@@ -152,7 +152,7 @@ public sealed partial class OriginComp
         },t=>{
             if(!BeginGround(id,rank,t.Cell,passenger,party))
                 Messages.Message(DisplayText.Get(CastProblem(id,rank)??"The destination is no longer available."),MessageTypeDefOf.RejectInput,false);
-        },highlightAction:null,targetValidator:null,onUpdateAction:t=>{
+        },highlightAction:null,targetValidator:null,onGuiAction:id=="fabricate"?FabricationHint:null,onUpdateAction:t=>{
             if(!PartyReady() || Find.CurrentMap!=Caster.Map){
                 Find.Targeter.StopTargeting();
                 if(passenger!=null || party!=null)

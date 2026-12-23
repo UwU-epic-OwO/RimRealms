@@ -144,6 +144,50 @@ public sealed partial class OriginComp
         }
     }
 
+    static UnityEngine.Vector3? probeMouse;
+    static bool ProbeCell(ref IntVec3 __result){
+        if(!probeMouse.HasValue)return true;
+        __result=probeMouse.Value.ToIntVec3();return false;
+    }
+    static bool HandMouse(ref UnityEngine.Vector3 __result){
+        if(!probeMouse.HasValue)return true;
+        __result=probeMouse.Value;return false;
+    }
+    internal void ProbeTricks(Action<bool,string> check){
+        build=new Progression{XP=355000};
+        check(Advance(C.Wizard,"Scholarship",""),"Choose Wizard");
+        int hand=SpellLists.Index("hand"),bolt=SpellLists.Index("bolt"),light=SpellLists.Index("light");
+        int spare=SpellLists.Index("dancingLights");
+        int prepared=Preparation.Used;
+        check(Cantrips.Total==3 && Cantrips.Used==0 && !Prepared("hand"),"Three empty Wizard picks");
+        check(ChangePage(hand) && ChangePage(bolt) && ChangePage(light),"Learn three cantrips");
+        check(!ChangePage(spare) && !SwapPrepared(spare,SpellLists.Index("armor")) && Cantrips.Used==3,"Enforce separate limits");
+        check(SwapPrepared(spare,light) && !Prepared("light") && Prepared("dancingLights") && prepared==Preparation.Used,"Exchange cantrip only");
+        check(PreparationPlan.CantripCapacity(C.Bard,4)==3 && PreparationPlan.CantripCapacity(C.Sorcerer,10)==6 &&
+            PreparationPlan.CantripCapacity(C.Fighter,10,"Eldritch Knight")==3 && PreparationPlan.CantripCapacity(C.Ranger,12)==0,"Progression tables");
+        check(Actions().Any(x=>x.Id=="hand") && !Actions().Any(x=>x.Id=="light"),"Chosen cantrips in tray");
+        Caster.drafter.Drafted=true;
+        check(!ChangePage(hand),"Drafted picks locked");
+        Caster.drafter.Drafted=false;
+        var saved=unprepared;
+        unprepared=null;
+        SetMode("dancingLights",AutoMode.Balanced);
+        ResetPreparation();
+        check(Cantrips.Used==3 && Prepared("dancingLights"),"Legacy picks preserve preferred autocasts");
+        unprepared=saved;
+        ResetPreparation();
+        check(Cantrips.Used==3 && Prepared("hand") && !Prepared("light"),"Reload selected IDs");
+        var wizard=build;
+        build=new Progression{XP=355000};
+        check(build.Take(C.Wizard,"Scholarship","") && build.Take(C.Bard,"",""),"Multiclass fixture");
+        check(Cantrips.Total==5 && Cantrips.Used<=5,"Separate Bard and Wizard pools");
+        build=new Progression{XP=355000};
+        check(build.Take(C.Cleric,build.AvailableTrainings(C.Cleric)[0],"","","Thaumaturge") && Cantrips.Total==4,"Divine Order bonus");
+        build=wizard;
+        unprepared=saved;
+        ResetPreparation();
+        OpenBook();
+    }
     internal Thing lightStack;
     internal IntVec3 dropSpot;
     internal void CheckLights(Action<bool,string> check,Action<string> report){
@@ -190,7 +234,36 @@ public sealed partial class OriginComp
         report("Mage Hand count "+HandCount(item)+" cast problem "+CastProblem("hand",0));
         lightStack=item;
         dropSpot=HandLanding(item);
-        check(HandPick(item.Position)==item && BeginHand(item),"Mage Hand warmup");
+        var targets=HandTargets();
+        check(targets.CanTarget(item) && targets.CanTarget(new TargetInfo(item.Position,map)),"Item and ground both selectable");
+        item.SetForbidden(true,false);
+        check(!targets.CanTarget(item) && !targets.CanTarget(new TargetInfo(item.Position,map)),"Forbidden pickup denied");
+        item.SetForbidden(false,false);
+        AimHand();
+        ProbeClick(item.Position,check,item);
+        check(spells?.handItem==item,"Mage Hand warmup");
+    }
+    void ProbeClick(IntVec3 cell,Action<bool,string> check,Thing expected=null){
+        var mouse=AccessTools.Method(typeof(UI),"MouseMapPosition",Type.EmptyTypes);
+        var harmony=new Harmony("rimrealms.test.hand");
+        var tile=AccessTools.Method(typeof(UI),"MouseCell",Type.EmptyTypes);
+        harmony.Patch(tile,prefix:new HarmonyMethod(typeof(OriginComp),nameof(ProbeCell)));
+        harmony.Patch(mouse,prefix:new HarmonyMethod(typeof(OriginComp),nameof(HandMouse)));
+        try{
+            probeMouse=cell.ToVector3Shifted();
+            var targeter=Find.Targeter;
+            var target=(LocalTargetInfo)AccessTools.Method(typeof(Targeter),"CurrentTargetUnderMouse").Invoke(targeter,new object[]{false});
+            check(target.IsValid && target.Cell==cell && (expected==null || target.Thing==expected),"Vanilla targeter selects "+(expected?.Label??"cell"));
+            var prior=UnityEngine.Event.current;
+            try{
+                UnityEngine.Event.current=new UnityEngine.Event{type=UnityEngine.EventType.MouseDown,button=0};
+                targeter.ProcessInputEvents();
+            }finally{UnityEngine.Event.current=prior;}
+        }finally{
+            probeMouse=null;
+            harmony.Unpatch(tile,HarmonyPatchType.Prefix,harmony.Id);
+            harmony.Unpatch(mouse,HarmonyPatchType.Prefix,harmony.Id);
+        }
     }
     internal void CheckHooks(Action<bool,string> check,Action<string> report){
         var map=Caster.Map;

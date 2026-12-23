@@ -513,6 +513,21 @@ public sealed partial class GameProbe : GameComponent
                 }
                 return;
             }
+            if(GenCommandLine.CommandLineArgPassed("rrcantrips")){
+                if(frames==12){
+                    Find.TickManager.Pause();
+                    Find.CurrentMap.mapPawns.FreeColonistsSpawned.First(p=>p.Awake()).GetComp<OriginComp>().ProbeTricks(Check);
+                }
+                if(frames==20)Shot("Cantrips");
+                if(frames==22){
+                    var c=Find.CurrentMap.mapPawns.FreeColonistsSpawned.First(p=>p.Awake()).GetComp<OriginComp>();
+                    HarmonyLib.AccessTools.Method(typeof(Spellbook),"ReplacePage").Invoke(new Spellbook(c),new object[]{SpellLists.Index("light")});
+                    Check(Find.WindowStack.WindowOfType<ChoiceMenu>()!=null,"Replacement menu opens");
+                }
+                if(frames==25)Shot("Swap");
+                if(frames==28){Report("Cantrips complete");UnityEngine.Application.Quit();}
+                return;
+            }
             if(GenCommandLine.CommandLineArgPassed("rrlights")){
                 if(frames==12){
                     Find.CurrentMap.mapPawns.FreeColonistsSpawned.First(p=>p.Awake()).GetComp<OriginComp>().CheckLights(Check,Report);

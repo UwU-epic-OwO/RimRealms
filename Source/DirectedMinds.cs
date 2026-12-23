@@ -100,7 +100,7 @@ public sealed partial class OriginComp
                     new(DisplayText.Get("Attack"),()=>Find.Targeter.BeginTargeting(new TargetingParameters{canTargetPawns=true,canTargetBuildings=false,
                         validator=t=>Quarry(p,t.Thing as Pawn)},t=>GiveOrder(p,MindOrder.Attack,t.Thing)))};
                 if(p.RaceProps.Humanlike)list.Add(new(DisplayText.Get("Equip or wear"),()=>Find.Targeter.BeginTargeting(new TargetingParameters{
-                    canTargetItems=true,canTargetPawns=false,canTargetBuildings=false,validator=t=>Wearable(p,t.Thing)},t=>GiveOrder(p,MindOrder.Equip,t.Thing))));
+                    canTargetItems=true,mapObjectTargetsMustBeAutoAttackable=false,canTargetPawns=false,canTargetBuildings=false,validator=t=>Wearable(p,t.Thing)},t=>GiveOrder(p,MindOrder.Equip,t.Thing))));
                 Find.WindowStack.Add(ChoiceMenu.Create(list));
             }};
     }

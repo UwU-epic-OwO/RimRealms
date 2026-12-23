@@ -53,11 +53,11 @@ public static partial class ClassCatalog
         Option("Dueling", "Hit harder with any melee weapon.", "MeleeDamageFactor", 10);
         Decision(Paladin, 2, "", "", "Fighting Style", Progression.Styles);
 
-        Option("Thaumaturge", "Improve treatment quality and social influence.", "MedicalTendQuality", 12, "SocialImpact", 10);
+        Option("Thaumaturge", "Learn an extra Cleric cantrip. Improve treatment quality and social influence.", "MedicalTendQuality", 12, "SocialImpact", 10);
         Option("Protector", "While wearing torso armor, block physical attack damage equal to your proficiency bonus. Does not stack with Warden.", "MeleeDamageFactor", 10);
         Decision(Cleric, 1, "", "Divine Order", "Divine Order", "Thaumaturge", "Protector");
 
-        Option("Magician", "Work plants faster and train animals more effectively.", "PlantWorkSpeed", 15, "TrainAnimalChance", 15);
+        Option("Magician", "Learn an extra Druid cantrip. Work plants faster and train animals more effectively.", "PlantWorkSpeed", 15, "TrainAnimalChance", 15);
         Option("Warden", "While wearing torso armor, block physical attack damage equal to your proficiency bonus. Does not stack with Protector.", "CarryingCapacity", 15);
         Decision(Druid, 1, "", "Primal Order", "Primal Order", "Magician", "Warden");
 

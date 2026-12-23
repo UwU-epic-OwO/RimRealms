@@ -29,6 +29,20 @@ public sealed partial class OriginComp
         b.recipe.PawnSatisfiesSkillRequirements(Caster) && (b.recipe.products?.Count>0 || b.recipe.specialProducts?.Count>0) &&
         (b is Bill_ProductionWithUft unfinished && unfinished.BoundUft!=null?
             unfinished.BoundWorker==Caster:b.PawnAllowedToStartAnew(Caster));
+    Building_WorkTable WorkbenchAt(IntVec3 cell){
+        var map=Caster.Map;
+        if(map==null || !cell.IsValid || !cell.InBounds(map) || cell.Fogged(map))return null;
+        foreach(var thing in cell.GetThingList(map))
+            if(thing is Building_WorkTable table)return table;
+        return null;
+    }
+    void FabricationHint(LocalTargetInfo target){
+        var cell=UI.MouseCell();
+        var table=WorkbenchAt(cell);
+        string key=table==null?"RR_FabBench":table.BillStack.Bills.Count==0?"RR_FabEmpty":
+            !FabricationSite(table)?"RR_FabUnavailable":!CraftAim("fabricate",cell)?"RR_FabRange":"RR_FabQueue";
+        GenUI.DrawMouseAttachment(null,key.Translate());
+    }
     bool FabricationSite(Building_WorkTable table)=>table!=null && table.Spawned && table.Map==Caster.Map &&
         table.Faction==Caster.Faction && !table.IsForbidden(Caster) && !table.IsBurning() && table.CurrentlyUsableForBills() &&
         table.BillStack.Bills.Any(b=>b.ShouldDoNow() && ProductionBill(table,b));
@@ -114,7 +128,7 @@ public sealed partial class OriginComp
         if(id=="shadowCreation")return CreationYield(creationMaterial??"WoodLog",rank)>0;
         if(id=="weather")return SkyWard.Options(Caster.Map).Any(d=>d.defName==chosenWeather);
         if(id!="fabricate")return true;
-        if(StartFabrication(cell.GetEdifice(Caster.Map) as Building_WorkTable))return true;
+        if(StartFabrication(WorkbenchAt(cell)))return true;
         Messages.Message(DisplayText.Get("No eligible production job. Check ingredients, reservations, skill and bill restrictions. You keep the slot."),Caster,MessageTypeDefOf.RejectInput,false);
         return false;
     }

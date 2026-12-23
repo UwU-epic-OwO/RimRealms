@@ -126,7 +126,7 @@ public sealed partial class OriginComp
         if(!Caster.Spawned || !cell.IsValid || !cell.InBounds(Caster.Map) || cell.Fogged(Caster.Map) ||
             !Caster.Position.InHorDistOf(cell,18) || !GenSight.LineOfSight(Caster.Position,cell,Caster.Map,true))return false;
         return id switch{
-            "fabricate"=>FabricationSite(cell.GetEdifice(Caster.Map) as Building_WorkTable),
+            "fabricate"=>FabricationSite(WorkbenchAt(cell)),
             "waterBreathing"=>WaterParty(cell).Any(),
             "script" or "shadowCreation"=>CraftClear(cell),
             "controlWater"=>CraftArea(cell,9).Any(c=>c.GetTerrain(Caster.Map).IsWater) &&
