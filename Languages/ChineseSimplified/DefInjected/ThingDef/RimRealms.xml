@@ -39,9 +39,9 @@
   <RimRealms_Structure_light.description>临时魔法光源。无需燃料或电力。</RimRealms_Structure_light.description>
   <RimRealms_Structure_dancingLights.label>舞光</RimRealms_Structure_dancingLights.label>
   <RimRealms_Structure_dancingLights.description>临时魔法光源。无需燃料或电力。</RimRealms_Structure_dancingLights.description>
-  <RimRealms_Structure_daylight.label>太阳提灯</RimRealms_Structure_daylight.label>
+  <RimRealms_Structure_daylight.label>日光球</RimRealms_Structure_daylight.label>
   <RimRealms_Structure_daylight.description>临时魔法光源。无需燃料或电力。</RimRealms_Structure_daylight.description>
-  <RimRealms_Structure_continualFlame.label>永燃提灯</RimRealms_Structure_continualFlame.label>
+  <RimRealms_Structure_continualFlame.label>永燃之焰</RimRealms_Structure_continualFlame.label>
   <RimRealms_Structure_continualFlame.description>临时魔法光源。无需燃料或电力。</RimRealms_Structure_continualFlame.description>
   <RimRealms_Structure_wallStone.label>咒唤石料</RimRealms_Structure_wallStone.label>
   <RimRealms_Structure_wallStone.description>临时屏障。无法支撑屋顶，也不会产出建筑材料。</RimRealms_Structure_wallStone.description>

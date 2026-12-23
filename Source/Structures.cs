@@ -131,10 +131,10 @@ public sealed partial class OriginComp
     }
 
     static (string id,string name,int rank,int icon,string school,string detail)[] StructurePages=>new (string,string,int,int,string,string)[]{
-        ("light","Light",0,600,"Evocation","Set a blue lantern on an empty cell. It sheds light within 8 cells without fuel or electricity."),
+        ("light","Light",0,600,"Evocation","A mote of blue light hovers where you point. It sheds light within 8 cells without fuel or electricity."),
         ("dancingLights","Dancing Lights",0,601,"Illusion","Four blue lights appear 2 cells north, east, south and west of the chosen point. Each sheds light within 6 cells."),
-        ("daylight","Daylight",3,602,"Evocation","Conjure a sun lantern that sheds bright light within 17 cells. Walls block its rays."),
-        ("continualFlame","Continual Flame",2,603,"Evocation","A golden lantern lights the surrounding 12 cells for a colony year. It burns without heat, smoke or fuel."),
+        ("daylight","Daylight",3,602,"Evocation","Conjure a miniature sun that sheds bright light within 17 cells. Walls block its rays."),
+        ("continualFlame","Continual Flame",2,603,"Evocation","A floating flame lights the surrounding 12 cells for a colony year. It burns without heat, smoke or fuel."),
         ("wallStone","Wall of Stone",5,604,"Evocation","Raise a line of five solid stone panels with 360 durability each. The wall stands across your line of sight. Leave room to walk around it."),
         ("wallIce","Wall of Ice",6,605,"Evocation","Seven solid ice panels rise across your line of sight. Each has 180 durability. The wall must leave a route around it."),
         ("wallForce","Wall of Force",5,606,"Evocation","A barrier of force rises across your line of sight. Each of its five solid panels has 2,400 durability. Leave room to walk around it."),
@@ -222,7 +222,8 @@ public sealed partial class OriginComp
         var cells=SpellFootprint(id,cell);
         foreach(var c in cells){
             if(!c.InBounds(map) || c.Fogged(map) || !c.Standable(map) || c.GetEdifice(map)!=null ||
-                !GenSight.LineOfSight(Caster.Position,c,map,true) || c.GetThingList(map).Any(t=>t is not Mote))return false;
+                !GenSight.LineOfSight(Caster.Position,c,map,true) || c.GetThingList(map).Any(t=>t is not Mote &&
+                    (SolidPanel(id) || t is not Filth && !(t is Plant plant && !plant.def.plant.IsTree && plant.def.passability==Traversability.Standable))))return false;
         }
         return !SolidPanel(id) || WallBypass(cells,cell,map);
     }

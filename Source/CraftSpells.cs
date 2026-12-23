@@ -222,7 +222,7 @@ static class WaterBreathingMovement
     }
 }
 
-public sealed class IllusorySign : Building
+public sealed partial class IllusorySign : Building
 {
     internal int expires;
     internal string message="";

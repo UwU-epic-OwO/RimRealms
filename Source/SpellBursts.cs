@@ -10,7 +10,7 @@ namespace RimDND;
 // Short-lived, map-local graphics only. Use simulation time so pause freezes the effect.
 public sealed partial class SpellBursts : MapComponent
 {
-    enum Kind { Heal, Flash, Flame, Arc, Forge, Creation, Curse, Shock, Bless, GreaterBless, Flare, Discharge, Shimmer, Ice, Slash, Molt, Plume }
+    enum Kind { Heal, Flash, Flame, Arc, Forge, Creation, Curse, Shock, Bless, GreaterBless, Flare, Discharge, Shimmer, Ice, Slash, Molt, Plume, Hand }
     readonly record struct Part(Kind Type, Vector3 Point, Vector3 End, int Start, int Life);
     readonly List<Part> parts = new();
     public SpellBursts(Map map) : base(map) {}
@@ -21,6 +21,8 @@ public sealed partial class SpellBursts : MapComponent
         point.y=end.y=AltitudeLayer.MoteOverhead.AltitudeFor();
         parts.Add(new(kind,point,end,GenTicks.TicksGame+delay,life));
     }
+
+    internal void Fetch(Vector3 from,Vector3 to)=>Add(Kind.Hand,from,32,end:to);
 
     internal void Pulse(BattleCue cue, Vector3 point)
     {
@@ -148,6 +150,7 @@ public sealed partial class SpellBursts : MapComponent
             float t=(float)age/p.Life, fade=1f-t;
             var pos=p.Point;
             switch(p.Type){
+                case Kind.Hand: SpellLights.Fetch(pos,p.End,t);break;
                 case Kind.Slash: UltimateArt.Slash(pos,t);break;
                 case Kind.Molt: MoltArt(pos,t);break;
                 case Kind.Plume: Plume(pos,p.End,t);break;

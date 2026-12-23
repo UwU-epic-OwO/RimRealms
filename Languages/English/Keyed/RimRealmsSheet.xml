@@ -111,4 +111,5 @@
   <RR_MonolynPower>Guardian Lantern</RR_MonolynPower>
   <RR_MonolynEffect>Carry a light for 12 seconds. At activation, you and visible allies of your faction within 6 cells gain temporary HP equal to 5 times your proficiency bonus for the same duration. Only the stronger ward applies.</RR_MonolynEffect>
   <RR_MonolynAuto>When you have no temporary HP, trigger on a visible enemy within 6 / 9 / 12 cells.</RR_MonolynAuto>
+  <RR_HandHint>Select a loose item · {0} kg per cast · 12 cells</RR_HandHint>
 </LanguageData>

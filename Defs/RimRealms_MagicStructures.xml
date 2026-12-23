@@ -25,9 +25,13 @@
     <description>A temporary magical light. No fuel or power is needed.</description>
     <statBases><MaxHitPoints>35</MaxHitPoints></statBases>
     <passability>Standable</passability>
-    <fillPercent>0.05</fillPercent>
+    <fillPercent>0</fillPercent>
+    <drawerType>RealtimeOnly</drawerType>
+    <building><isEdifice>false</isEdifice></building>
+    <wipesPlants>false</wipesPlants>
+    <blockPlants>false</blockPlants>
     <graphicData>
-      <texPath>Things/Building/Furniture/LampStanding</texPath>
+      <texPath>Things/RimRealms/Circle</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <color>(159,195,255)</color>
       <drawSize>(0.85,0.85)</drawSize>
@@ -45,9 +49,13 @@
     <description>A temporary magical light. No fuel or power is needed.</description>
     <statBases><MaxHitPoints>20</MaxHitPoints></statBases>
     <passability>Standable</passability>
-    <fillPercent>0.05</fillPercent>
+    <fillPercent>0</fillPercent>
+    <drawerType>RealtimeOnly</drawerType>
+    <building><isEdifice>false</isEdifice></building>
+    <wipesPlants>false</wipesPlants>
+    <blockPlants>false</blockPlants>
     <graphicData>
-      <texPath>Things/Building/Furniture/LampStanding</texPath>
+      <texPath>Things/RimRealms/Circle</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <color>(120,200,255)</color>
       <drawSize>(0.55,0.55)</drawSize>
@@ -61,13 +69,17 @@
   </ThingDef>
   <ThingDef ParentName="RR_TimedSpellBuilding">
     <defName>RimRealms_Structure_daylight</defName>
-    <label>sun lantern</label>
+    <label>daylight orb</label>
     <description>A temporary magical light. No fuel or power is needed.</description>
     <statBases><MaxHitPoints>75</MaxHitPoints></statBases>
     <passability>Standable</passability>
-    <fillPercent>0.05</fillPercent>
+    <fillPercent>0</fillPercent>
+    <drawerType>RealtimeOnly</drawerType>
+    <building><isEdifice>false</isEdifice></building>
+    <wipesPlants>false</wipesPlants>
+    <blockPlants>false</blockPlants>
     <graphicData>
-      <texPath>Things/Building/Furniture/LampStanding</texPath>
+      <texPath>Things/RimRealms/Circle</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <color>(255,248,222)</color>
       <drawSize>(0.85,0.85)</drawSize>
@@ -81,13 +93,17 @@
   </ThingDef>
   <ThingDef ParentName="RR_TimedSpellBuilding">
     <defName>RimRealms_Structure_continualFlame</defName>
-    <label>everburning lantern</label>
+    <label>continual flame</label>
     <description>A temporary magical light. No fuel or power is needed.</description>
     <statBases><MaxHitPoints>100</MaxHitPoints></statBases>
     <passability>Standable</passability>
-    <fillPercent>0.05</fillPercent>
+    <fillPercent>0</fillPercent>
+    <drawerType>RealtimeOnly</drawerType>
+    <building><isEdifice>false</isEdifice></building>
+    <wipesPlants>false</wipesPlants>
+    <blockPlants>false</blockPlants>
     <graphicData>
-      <texPath>Things/Building/Furniture/LampStanding</texPath>
+      <texPath>Things/RimRealms/Circle</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <color>(255,168,77)</color>
       <drawSize>(0.85,0.85)</drawSize>
@@ -105,13 +121,12 @@
     <description>A temporary barrier. It cannot support a roof or yield building materials.</description>
     <statBases><MaxHitPoints>360</MaxHitPoints></statBases>
     <passability>Impassable</passability>
+    <drawerType>RealtimeOnly</drawerType>
     <fillPercent>1</fillPercent>
     <blockLight>true</blockLight>
     <graphicData>
-      <texPath>Things/Building/Linked/Barricade_Atlas</texPath>
+      <texPath>Things/Building/Linked/Barricade_MenuIcon</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <linkType>Basic</linkType>
-      <linkFlags><li>Barricades</li></linkFlags>
       <color>(185,164,130)</color>
     </graphicData>
     <uiIconPath>Things/Building/Linked/Barricade_MenuIcon</uiIconPath>
@@ -122,13 +137,12 @@
     <description>A temporary barrier. It cannot support a roof or yield building materials.</description>
     <statBases><MaxHitPoints>180</MaxHitPoints></statBases>
     <passability>Impassable</passability>
+    <drawerType>RealtimeOnly</drawerType>
     <fillPercent>1</fillPercent>
     <blockLight>true</blockLight>
     <graphicData>
-      <texPath>Things/Building/Linked/Barricade_Atlas</texPath>
+      <texPath>Things/Building/Linked/Barricade_MenuIcon</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <linkType>Basic</linkType>
-      <linkFlags><li>Barricades</li></linkFlags>
       <color>(143,228,255)</color>
     </graphicData>
     <uiIconPath>Things/Building/Linked/Barricade_MenuIcon</uiIconPath>
@@ -139,13 +153,12 @@
     <description>A temporary barrier. It cannot support a roof or yield building materials.</description>
     <statBases><MaxHitPoints>2400</MaxHitPoints></statBases>
     <passability>Impassable</passability>
+    <drawerType>RealtimeOnly</drawerType>
     <fillPercent>1</fillPercent>
     <blockLight>true</blockLight>
     <graphicData>
-      <texPath>Things/Building/Linked/Barricade_Atlas</texPath>
+      <texPath>Things/Building/Linked/Barricade_MenuIcon</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <linkType>Basic</linkType>
-      <linkFlags><li>Barricades</li></linkFlags>
       <color>(180,135,255)</color>
     </graphicData>
     <uiIconPath>Things/Building/Linked/Barricade_MenuIcon</uiIconPath>
@@ -156,9 +169,13 @@
     <description>A magical ward anchored to this spot. Its effects end when the ward fades.</description>
     <statBases><MaxHitPoints>35</MaxHitPoints></statBases>
     <passability>Standable</passability>
-    <fillPercent>0.05</fillPercent>
+    <fillPercent>0</fillPercent>
+    <drawerType>RealtimeOnly</drawerType>
+    <building><isEdifice>false</isEdifice></building>
+    <wipesPlants>false</wipesPlants>
+    <blockPlants>false</blockPlants>
     <graphicData>
-      <texPath>Things/Building/Furniture/LampStanding</texPath>
+      <texPath>Things/RimRealms/Circle</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <color>(236,164,245)</color>
       <drawSize>(0.6,0.6)</drawSize>
@@ -177,9 +194,13 @@
     <description>An inscription whose words appear when you inspect it.</description>
     <statBases><MaxHitPoints>15</MaxHitPoints></statBases>
     <passability>Standable</passability>
-    <fillPercent>0.01</fillPercent>
+    <fillPercent>0</fillPercent>
+    <drawerType>RealtimeOnly</drawerType>
+    <building><isEdifice>false</isEdifice></building>
+    <wipesPlants>false</wipesPlants>
+    <blockPlants>false</blockPlants>
     <graphicData>
-      <texPath>Things/Building/Furniture/LampStanding</texPath>
+      <texPath>Things/RimRealms/Circle</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <color>(115,240,249)</color>
       <drawSize>(0.62,0.62)</drawSize>
@@ -191,13 +212,12 @@
     <description>A temporary barrier with five layers of 60 durability each. Fire gives way to cold, lightning, acid and finally thunder. It cannot support a roof or yield building materials.</description>
     <statBases><MaxHitPoints>300</MaxHitPoints></statBases>
     <passability>Impassable</passability>
+    <drawerType>RealtimeOnly</drawerType>
     <fillPercent>1</fillPercent>
     <blockLight>true</blockLight>
     <graphicData>
-      <texPath>Things/Building/Linked/Barricade_Atlas</texPath>
+      <texPath>Things/Building/Linked/Barricade_MenuIcon</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <linkType>Basic</linkType>
-      <linkFlags><li>Barricades</li></linkFlags>
       <color>(192,132,255)</color>
     </graphicData>
     <uiIconPath>Things/Building/Linked/Barricade_MenuIcon</uiIconPath>

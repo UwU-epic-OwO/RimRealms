@@ -513,6 +513,20 @@ public sealed partial class GameProbe : GameComponent
                 }
                 return;
             }
+            if(GenCommandLine.CommandLineArgPassed("rrlights")){
+                if(frames==12){
+                    Find.CurrentMap.mapPawns.FreeColonistsSpawned.First(p=>p.Awake()).GetComp<OriginComp>().CheckLights(Check,Report);
+                    Find.TickManager.CurTimeSpeed=TimeSpeed.Normal;
+                }
+                if(frames==40 || frames==65 || frames==80 || frames==110)Shot("Lights"+frames);
+                if(frames==160){
+                    var c=Find.CurrentMap.mapPawns.FreeColonistsSpawned.Select(p=>p.GetComp<OriginComp>()).First(c=>c.lightStack!=null);
+                    Report("Remaining steel "+c.lightStack.stackCount);
+                    Check(c.lightStack.stackCount==40 && c.dropSpot.GetThingList(Find.CurrentMap).Any(t=>t.def==ThingDefOf.Steel && t.stackCount==10),"Delivered 5 kg");
+                    Report("Lights complete");UnityEngine.Application.Quit();
+                }
+                return;
+            }
             if(GenCommandLine.CommandLineArgPassed("rrhooks")){
                 if(frames==12){
                     Find.TickManager.Pause();

@@ -111,4 +111,5 @@
   <RR_MonolynPower>守护灯笼</RR_MonolynPower>
   <RR_MonolynEffect>点亮随身灯笼，持续 12 秒。点亮时，你和视线内 6 格范围内的同阵营友军获得相当于熟练加值 5 倍的临时生命值，持续 12 秒。仅保留较高的临时生命值。</RR_MonolynEffect>
   <RR_MonolynAuto>没有临时生命值时，若 6 / 9 / 12 格内出现可见敌人，则自动触发。</RR_MonolynAuto>
+  <RR_HandHint>选择地上的物品 · 每次最多 {0} 千克 · 射程 12 格</RR_HandHint>
 </LanguageData>

@@ -144,6 +144,54 @@ public sealed partial class OriginComp
         }
     }
 
+    internal Thing lightStack;
+    internal IntVec3 dropSpot;
+    internal void CheckLights(Action<bool,string> check,Action<string> report){
+        var map=Caster.Map;
+        build=new Progression{XP=355000};
+        build.Take(C.Wizard,"Scholarship","");
+        _=Preparation;
+        toLearn?.Remove("hand");unprepared?.Remove("hand");
+        var center=GenRadial.RadialCellsAround(Caster.Position,60,false).First(c=>
+            CellRect.CenteredOn(c,15,11).All(t=>t.InBounds(map) && t.Standable(map) && !t.Fogged(map) &&
+                t.GetEdifice(map)==null && t.GetThingList(map).All(v=>v is Plant or Filth)));
+        Caster.drafter.Drafted=true;
+        Caster.Position=center+IntVec3.South*2;
+        Caster.Notify_Teleported();
+        Find.CameraDriver.SetRootPosAndSize(center.ToVector3Shifted(),6f);
+        int i=-6;
+        foreach(var id in new[]{"light","dancingLights","daylight","continualFlame","guardsWards","minorIllusion"}){
+            var t=center+new IntVec3(i,0,0);i+=2;
+            foreach(var plant in t.GetThingList(map).OfType<Plant>().ToArray())plant.Destroy();
+            var grass=GenSpawn.Spawn(ThingDef.Named("Plant_Grass"),t,map);
+            var aim=id=="dancingLights"?t+IntVec3.North*2:t;
+            foreach(var spot in SpellFootprint(id,aim)){
+                if(spot==t)continue;
+                foreach(var plant in spot.GetThingList(map).OfType<Plant>().ToArray())plant.Destroy();
+            }
+            report($"Aim {id} {StructureAim(id,aim)} {t} "+string.Join(",",t.GetThingList(map).Select(x=>x.def.defName)));
+            check(StructureAim(id,aim),"Valid placement "+id);
+            CastStructure(id,aim,0);
+            check(grass.Spawned && t.GetThingList(map).OfType<SpellStructure>().Any(),"Preserved grass "+id);
+        }
+        int column=-7;
+        foreach(var kind in new[]{"wallStone","wallIce","wallForce","prismWall"}){
+            for(int n=0;n<3;n++){
+                var piece=(SpellStructure)ThingMaker.MakeThing(StructureDef(kind));
+                piece.expires=PowerTick+1200;
+                GenSpawn.Spawn(piece,center+new IntVec3(column++,0,-5),map);
+            }
+            column++;
+        }
+        var item=ThingMaker.MakeThing(ThingDefOf.Steel);
+        item.stackCount=50;
+        GenSpawn.Spawn(item,center+new IntVec3(6,0,0),map);
+        item.SetForbidden(false,false);
+        report("Mage Hand count "+HandCount(item)+" cast problem "+CastProblem("hand",0));
+        lightStack=item;
+        dropSpot=HandLanding(item);
+        check(HandPick(item.Position)==item && BeginHand(item),"Mage Hand warmup");
+    }
     internal void CheckHooks(Action<bool,string> check,Action<string> report){
         var map=Caster.Map;
         void Train(C path,string sub,int rank){

@@ -122,7 +122,7 @@
   <RRText_A_gale_sweeps_a_c27864ea8>A gale sweeps a 10-cell cone. Creatures caught in it are pushed up to 2 cells away and slowed by half for 3 seconds.</RRText_A_gale_sweeps_a_c27864ea8>
   <RRText_A_globe_of_flame_657f757d4>A globe of flame deals 12 fire damage every 2 seconds. Between pulses it rolls one cell toward the nearest visible foe within 6 cells.</RRText_A_globe_of_flame_657f757d4>
   <RRText_A_globe_of_ice_5eb134afc>A globe of ice bursts around your foe. All creatures within 6 cells take 58 cold damage. Those that fail their saves are rooted for 3 seconds.</RRText_A_globe_of_ice_5eb134afc>
-  <RRText_A_golden_lantern_lights_23231675c>A golden lantern lights the surrounding 12 cells for a colony year. It burns without heat, smoke or fuel.</RRText_A_golden_lantern_lights_23231675c>
+  <RRText_A_golden_lantern_lights_23231675c>A floating flame lights the surrounding 12 cells for a colony year. It burns without heat, smoke or fuel.</RRText_A_golden_lantern_lights_23231675c>
   <RRText_A_great_hand_of_9a542684d>A great hand of force pounds the nearest enemy for 24 force damage every 2 seconds. On a failed save the hand pushes or restrains the foe. Use Direct hand to move it or block nearby foes without dealing damage.</RRText_A_great_hand_of_9a542684d>
   <RRText_A_group_prayer_for_c84a5e88b>A group prayer for wounded allies. Learn in Spellbook.</RRText_A_group_prayer_for_c84a5e88b>
   <RRText_A_guide_and_ten_9c39e78b0>A guide and ten companions within 6 cells find safe routes. They avoid traps and walk 40% faster over passable ground.</RRText_A_guide_and_ten_9c39e78b0>
@@ -985,7 +985,7 @@
   <RRText_Conjure_Woodland_Beings_9798f35e8>Conjure Woodland Beings</RRText_Conjure_Woodland_Beings_9798f35e8>
   <RRText_Conjure_a_banquet_for_0f3530308>Conjure a banquet for up to twelve allies within 8 cells of the chosen creature, including the guest of honor. They eat their fill, gain 30 temporary HP and become immune to fear and poison damage.</RRText_Conjure_a_banquet_for_0f3530308>
   <RRText_Conjure_a_fighting_illusion_7a2495e55>Conjure a fighting illusion for 30s. Every 2s it strikes a visible foe for 8 radiant damage. Allies within 4 cells gain 20% melee and shooting accuracy. Both bonuses double at level 17.</RRText_Conjure_a_fighting_illusion_7a2495e55>
-  <RRText_Conjure_a_sun_lantern_fcdc4ce2c>Conjure a sun lantern that sheds bright light within 17 cells. Walls block its rays.</RRText_Conjure_a_sun_lantern_fcdc4ce2c>
+  <RRText_Conjure_a_sun_lantern_fcdc4ce2c>Conjure a miniature sun that sheds bright light within 17 cells. Walls block its rays.</RRText_Conjure_a_sun_lantern_fcdc4ce2c>
   <RRText_Consecrate_an_area_Allies_7c6b91bb2>Consecrate an area. Allies within 8 visible cells shake off magical fear and charm and cannot be frightened or charmed.</RRText_Consecrate_an_area_Allies_7c6b91bb2>
   <RRText_Constitution_9669201cb>Constitution</RRText_Constitution_9669201cb>
   <RRText_Constitution_and_class_levels_2f72184a5>Constitution and class levels combined, before armor and other effects.</RRText_Constitution_and_class_levels_2f72184a5>
@@ -3128,7 +3128,7 @@
   <RRText_Sentinel_1b723f9a0>Sentinel</RRText_Sentinel_1b723f9a0>
   <RRText_Sequester_4458133c7>Sequester</RRText_Sequester_4458133c7>
   <RRText_Seraph_e86ed9750>Seraph</RRText_Seraph_e86ed9750>
-  <RRText_Set_a_blue_lantern_f00ef0c29>Set a blue lantern on an empty cell. It sheds light within 8 cells without fuel or electricity.</RRText_Set_a_blue_lantern_f00ef0c29>
+  <RRText_Set_a_blue_lantern_f00ef0c29>A mote of blue light hovers where you point. It sheds light within 8 cells without fuel or electricity.</RRText_Set_a_blue_lantern_f00ef0c29>
   <RRText_Set_a_message_on_01242a8c8>Set a message on the rune. Choose whose arrival within 6 visible cells makes it speak, and whether to address the colony or a chosen listener. It speaks at most once every 30 seconds.</RRText_Set_a_message_on_01242a8c8>
   <RRText_Set_message_e7c0a16e2>Set message</RRText_Set_message_e7c0a16e2>
   <RRText_Set_the_tempo_by_088c77414>Set the tempo by taking aim sooner.</RRText_Set_the_tempo_by_088c77414>

@@ -122,7 +122,7 @@
   <RRText_A_gale_sweeps_a_c27864ea8>狂风席卷10格锥形区域。被卷入的生物被推开至多2格，移动速度减半，持续3秒。</RRText_A_gale_sweeps_a_c27864ea8>
   <RRText_A_globe_of_flame_657f757d4>火焰球每2秒造成12点火焰伤害。脉冲间歇，它会朝6格内最近的可见敌人滚动1格。</RRText_A_globe_of_flame_657f757d4>
   <RRText_A_globe_of_ice_5eb134afc>一个冰球在敌人周围爆开。6格内所有生物受到58点寒冷伤害。豁免检定失败者被定身3秒。</RRText_A_globe_of_ice_5eb134afc>
-  <RRText_A_golden_lantern_lights_23231675c>一盏金灯照亮周围12格，持续一个殖民地年。它燃烧时不产生热量或烟雾，也无需燃料。</RRText_A_golden_lantern_lights_23231675c>
+  <RRText_A_golden_lantern_lights_23231675c>一团悬浮的火焰照亮周围12格，持续一个殖民地年。它燃烧时不产生热量或烟雾，也无需燃料。</RRText_A_golden_lantern_lights_23231675c>
   <RRText_A_great_hand_of_9a542684d>一只巨大的力场之手每 2 秒猛击最近的敌人，造成 24 点力场伤害。豁免检定失败时，巨手会推开或束缚该敌人。使用“引导巨手”可移动它，或在不造成伤害的情况下阻挡附近敌人。</RRText_A_great_hand_of_9a542684d>
   <RRText_A_group_prayer_for_c84a5e88b>为受伤盟友进行集体祈祷。可在法术书中学习。</RRText_A_group_prayer_for_c84a5e88b>
   <RRText_A_guide_and_ten_9c39e78b0>一名向导及其6格内的十名同伴找到安全路线。他们避开陷阱，在可通行地面上行走速度提高40%。</RRText_A_guide_and_ten_9c39e78b0>
@@ -985,7 +985,7 @@
   <RRText_Conjure_Woodland_Beings_9798f35e8>召来林地之精</RRText_Conjure_Woodland_Beings_9798f35e8>
   <RRText_Conjure_a_banquet_for_0f3530308>为所选生物8格内的至多十二名盟友（包括主宾）变出一场宴席。他们吃饱喝足，获得30点临时生命值，并免疫恐惧和毒素伤害。</RRText_Conjure_a_banquet_for_0f3530308>
   <RRText_Conjure_a_fighting_illusion_7a2495e55>召唤一个战斗幻象，持续30秒。每2秒攻击一名可见敌人，造成8点光耀伤害。4格内盟友的近战与射击精度提高20%。两项加值在17级时翻倍。</RRText_Conjure_a_fighting_illusion_7a2495e55>
-  <RRText_Conjure_a_sun_lantern_fcdc4ce2c>召来一盏太阳灯，在17格内散发明亮光照。墙体阻挡其光线。</RRText_Conjure_a_sun_lantern_fcdc4ce2c>
+  <RRText_Conjure_a_sun_lantern_fcdc4ce2c>召来一轮微型太阳，在17格内散发明亮光照。墙体阻挡其光线。</RRText_Conjure_a_sun_lantern_fcdc4ce2c>
   <RRText_Consecrate_an_area_Allies_7c6b91bb2>祝圣一片区域。8格可见范围内的盟友可摆脱魔法恐惧与魅惑，且不会陷入恐惧或魅惑。</RRText_Consecrate_an_area_Allies_7c6b91bb2>
   <RRText_Constitution_9669201cb>体质</RRText_Constitution_9669201cb>
   <RRText_Constitution_and_class_levels_2f72184a5>体质与职业等级合计，不计护甲和其他效果。</RRText_Constitution_and_class_levels_2f72184a5>
@@ -3128,7 +3128,7 @@
   <RRText_Sentinel_1b723f9a0>哨兵</RRText_Sentinel_1b723f9a0>
   <RRText_Sequester_4458133c7>隔离术</RRText_Sequester_4458133c7>
   <RRText_Seraph_e86ed9750>炽天使</RRText_Seraph_e86ed9750>
-  <RRText_Set_a_blue_lantern_f00ef0c29>在空格上放置一盏蓝灯。它无需燃料或电力即可照亮8格范围。</RRText_Set_a_blue_lantern_f00ef0c29>
+  <RRText_Set_a_blue_lantern_f00ef0c29>一团蓝光悬浮在你指定的位置。它无需燃料或电力即可照亮8格范围。</RRText_Set_a_blue_lantern_f00ef0c29>
   <RRText_Set_a_message_on_01242a8c8>在符文上设置讯息。选择谁进入6格可见范围时让它说话，以及是向殖民地还是向选定听者发言。它每30秒至多说话一次。</RRText_Set_a_message_on_01242a8c8>
   <RRText_Set_message_e7c0a16e2>设置消息</RRText_Set_message_e7c0a16e2>
   <RRText_Set_the_tempo_by_088c77414>更早瞄准，掌控节奏。</RRText_Set_the_tempo_by_088c77414>

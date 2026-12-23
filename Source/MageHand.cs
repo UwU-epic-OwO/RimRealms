@@ -23,8 +23,9 @@ public sealed partial class OriginComp
 
     IntVec3 HandLanding(Thing item){
         var map=Caster.Map;
-        foreach(var cell in GenRadial.RadialCellsAround(Caster.Position,1.5f,true)){
-            if(cell!=item.Position && cell.InBounds(map) && cell.Standable(map) &&
+        // Prefer a visible drop beside the caster. Use their feet only in cramped rooms.
+        foreach(var cell in GenRadial.RadialCellsAround(Caster.Position,1.5f,false).Append(Caster.Position)){
+            if(cell!=item.Position && cell.InBounds(map) && cell.Standable(map) && (cell==Caster.Position || cell.GetFirstPawn(map)==null) &&
                !cell.Fogged(map) && !cell.ContainsStaticFire(map) && cell.GetEdifice(map)==null &&
                (cell==Caster.Position || GenSight.LineOfSight(Caster.Position,cell,map,true)) &&
                !cell.GetThingList(map).Any(t=>t.def.category==ThingCategory.Item))return cell;
@@ -41,10 +42,32 @@ public sealed partial class OriginComp
         return building is Building_Door door && !door.Open && door.PawnCanOpen(Caster) ||
             building.def.defName=="PowerSwitch" && building.TryGetComp<CompFlickable>()?.WantsFlick()==true;
     }
+    Thing HandPick(IntVec3 cell){
+        if(!Caster.Spawned || !cell.IsValid || !cell.InBounds(Caster.Map) || cell.Fogged(Caster.Map))return null;
+        Thing control=null;
+        foreach(var thing in cell.GetThingList(Caster.Map)){
+            if(HandCount(thing)>0 && HandLanding(thing).IsValid)return thing;
+            if(HandControl(thing))control=thing;
+        }
+        return control;
+    }
     void AimHand()=>TargetSpell("hand",new TargetingParameters{
-        canTargetPawns=false,canTargetBuildings=Trickster(3),canTargetItems=true,
-        validator=t=>HandControl(t.Thing) || HandCount(t.Thing)>0 && HandLanding(t.Thing).IsValid
-    },t=>BeginHand(t.Thing));
+        canTargetPawns=false,canTargetBuildings=false,canTargetLocations=true,
+        validator=t=>t.Map==Caster.Map && HandPick(t.Cell)!=null
+    },t=>{
+        var item=HandPick(t.Cell);
+        if(item!=null)BeginHand(item);
+    },gui:t=>{
+        var item=HandPick(UI.MouseCell());
+        string label=item==null?"RR_HandHint".Translate(HandLimit).ToString():
+            HandControl(item)?item.LabelCap.ToString():item.LabelNoCount+" × "+HandCount(item);
+        GenUI.DrawMouseAttachment(null,label);
+    },preview:t=>{
+        var item=HandPick(UI.MouseCell());
+        if(item==null)return;
+        GenDraw.DrawTargetHighlight(item);
+        if(!HandControl(item))GenDraw.DrawTargetHighlight(HandLanding(item));
+    });
 
     bool BeginHand(Thing item){
         if(CastProblem("hand",0)!=null || !HandControl(item) && (HandCount(item)==0 || !HandLanding(item).IsValid))return false;
@@ -65,6 +88,7 @@ public sealed partial class OriginComp
             if(item is Building_Door door)door.StartManualOpenBy(Caster);
             else item.TryGetComp<CompFlickable>().DoFlick();
             (divineReady??=new())["hand"]=PowerTick+120;
+            Caster.Map.GetComponent<SpellBursts>().Fetch(Caster.DrawPos,item.DrawPos);
             CombatFeedback.Play(BattleCue.Dash,item.DrawPos,Caster.Map);
             return true;
         }
@@ -86,6 +110,7 @@ public sealed partial class OriginComp
         }
         if(Trickster(13))handDistractionEnd=PowerTick+600;
         (divineReady??=new())["hand"]=PowerTick+120;
+        Caster.Map.GetComponent<SpellBursts>().Fetch(source.ToVector3Shifted(),landing.ToVector3Shifted());
         CombatFeedback.Play(BattleCue.Dash,landing.ToVector3Shifted(),Caster.Map);
         return true;
     }
