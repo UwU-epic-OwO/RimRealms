@@ -81,7 +81,7 @@ public sealed partial class OriginComp
         // their original definitions on load, then we reapply the current profile.
         var tools=IsMist?p.def.tools:FormRace?.tools;
         if(tools==null)return;
-        var maneuvers=tools.Where(Forms.Usable).SelectMany(t=>t.Maneuvers.Where(m=>Forms.NaturalVerb(m.verb.verbClass))
+        var maneuvers=tools.Where(Forms.Usable).SelectMany(t=>t.Maneuvers.Where(m=>Forms.NaturalVerb(m?.verb?.verbClass))
             .Select(m=>(tool:FormTool(t,IsMist),maneuver:m))).OrderByDescending(pair=>pair.tool.power).ToArray();
         if(maneuvers.Length==0)return;
         birthAttacks=new();

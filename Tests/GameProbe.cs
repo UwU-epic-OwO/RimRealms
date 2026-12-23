@@ -207,7 +207,11 @@ public sealed partial class GameProbe : GameComponent
                     Find.TickManager.Pause();
                     if(GenCommandLine.CommandLineArgPassed("rrcefixture"))GameDataSaveLoader.SaveGame("CEReady");
                     var test=Find.CurrentMap.mapPawns.FreeColonistsSpawned.First(p=>p.Awake() && p.def==ThingDefOf.Human && !p.WorkTagIsDisabled(WorkTags.Violent)).GetComp<OriginComp>();
-                    if(GenCommandLine.CommandLineArgPassed("rrappearance"))test.AppearanceChecks(Check,Report);
+                    if(GenCommandLine.CommandLineArgPassed("rrappearance")){
+                        test.AppearanceChecks(Check,Report);
+                        test.ProbeMeleeAppearance(Check);
+                        test.ProbeFormCandidates(Check);
+                    }
                     if(GenCommandLine.CommandLineArgPassed("rrformpowers"))test.ProbeFormPowers(Check);
                     if(GenCommandLine.CommandLineArgPassed("rrce")){
                         test.CombatExtendedChecks(Check,Report);
@@ -1143,8 +1147,17 @@ public sealed partial class GameProbe : GameComponent
         }
         catch(Exception e){ Report("Failure "+e); UnityEngine.Application.Quit(); }
     }
+    AppearanceGallery appearanceGallery;
     public override void GameComponentUpdate()
     {
+        if(GenCommandLine.CommandLineArgPassed("rrgallery")){
+            try{
+                appearanceGallery??=new AppearanceGallery();
+                if(appearanceGallery.Update(++frames,s=>File.AppendAllText(Path.Combine(GenFilePaths.SaveDataFolderPath,"gallery.txt"),s+"\n")))
+                    UnityEngine.Application.Quit();
+            }catch(Exception ex){Log.Error(ex.ToString());UnityEngine.Application.Quit();}
+            return;
+        }
         if(GenCommandLine.CommandLineArgPassed("rrlanding")){ LandingChecks.Step();return; }
         if (GenCommandLine.CommandLineArgPassed("rimdndclass")) { ClassTest(); return; }
         if (GenCommandLine.CommandLineArgPassed("rimdndscreens")) { Capture(); return; }

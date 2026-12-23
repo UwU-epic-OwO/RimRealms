@@ -7,7 +7,29 @@ namespace RimDND;
 
 public sealed partial class OriginComp
 {
+    internal void ProbeFormCandidates(Action<bool,string> check){
+        var race=Forms.Race("Hare");
+        var art=Forms.Kind(race).lifeStages.Last().bodyGraphicData;
+        PawnKindDef Kind(string id,GraphicData other=null)=>new(){
+            defName=id,race=race,modContentPack=race.modContentPack,
+            lifeStages=new(){new PawnKindLifeStage{bodyGraphicData=art,femaleGraphicData=other}}
+        };
+        var native=Kind("native");
+        var skin=Kind(race.defName);
+        skin.modContentPack=DefDatabase<HediffDef>.GetNamed("RimRealms_ChangedBody").modContentPack;
+        var blank=Kind("blank",new GraphicData{texPath=" ",graphicClass=typeof(Graphic_Multi)});
+        var wrong=Kind("wrong",new GraphicData{texPath=art.texPath,graphicClass=typeof(Pawn)});
+        var badSize=Kind("badSize",new GraphicData{texPath=art.texPath,graphicClass=art.graphicClass,drawSize=UnityEngine.Vector2.zero});
+        var invalid=Kind("invalid");
+        invalid.combatPower=float.NaN;
+        var choices=Forms.Candidates(new[]{null,skin,wrong,blank,native,badSize,invalid});
+        check(choices.SequenceEqual(new[]{native,skin}),"Prefer native adult art and skip malformed alternate skins");
+        check(!Forms.NaturalVerb(typeof(Verb)) && !Forms.NaturalVerb(null) && !Forms.Usable(null),
+            "Ignore incompatible attack definitions");
+    }
+
     internal void ProbeProviders(Action<bool,string> check){
+        ProbeFormCandidates(check);
         var settings=RimDndMod.Settings;
         var previous=settings.mappedFormsOnly;
         var p=Caster;
@@ -31,12 +53,12 @@ public sealed partial class OriginComp
             EndForm();
             foreach(var id in external){
                 var race=Forms.Race(id);
-                var tools=race.tools.Select(t=>(t,t.linkedBodyPartsGroup)).ToArray();
+                var tools=race.tools.Where(t=>t!=null).Select(t=>(t,t.linkedBodyPartsGroup)).ToArray();
                 if(!AssumeInnateForm(id,600)){check(false,"Enter "+id);continue;}
                 CheckBodyArt(check);
                 check(form.Valid && Read().Scores.Length==6 && FormRace==race && birthAttacks?.Count>0 &&
                     p.meleeVerbs.GetUpdatedAvailableVerbsList(false).Any(e=>e.verb.tool!=null &&
-                        race.tools.Any(t=>t!=e.verb.tool && t.GetType()==e.verb.tool.GetType() && t.power==e.verb.tool.power)),"Borrow attacks "+id);
+                        race.tools.Any(t=>t!=null && t!=e.verb.tool && t.GetType()==e.verb.tool.GetType() && t.power==e.verb.tool.power)),"Borrow attacks "+id);
                 EndForm();
                 check(tools.All(x=>x.t.linkedBodyPartsGroup==x.linkedBodyPartsGroup) &&
                     saved.All(x=>x.v.tool==x.tool && x.v.verbProps==x.verbProps && x.v.maneuver==x.maneuver),"Restore "+id);
