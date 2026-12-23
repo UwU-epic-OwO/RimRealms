@@ -1,44 +1,20 @@
 [h1]远行队的医生说，那个箱子在跟着他走。[/h1]
-带了药，带了驮兽，还专门挑了个手脚麻利的去开箱。早知道该带个会真视的。
+真视能在 16 格外识破拟形怪。往箱子上开一枪也行。
 
-[b]RimRealms · 怪物图鉴[/b] 带来了八种《龙与地下城》（D&D）怪物和四种野生天穹龙。有的就住在你家围墙外面，有的只是路过，还有几位正等着你开门。
-
+[b]RimRealms · 怪物图鉴[/b]新增八种 D&D 怪物、四种野生天穹龙、远行队遭遇和有守卫的宝藏。
 [b]RimWorld 1.7   •   无需 DLC   •   English / 简体中文[/b]
-加载顺序：[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] → RimWorld Core → [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979]RimRealms – Dungeons & Drop Pods[/url] → Bestiary
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] → RimWorld Core → [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979]RimRealms Core[/url] → Bestiary
 
-[h2]野外目击[/h2]
-[b]枭熊[/b]一把抱住猎人，[b]冬狼[/b]一口寒气喷中半条防线，[b]蛇蜥[/b]跟小人对个眼就能让他动弹不得。这三种都能驯服。学会攻击以后，就轮到来袭的海盗头疼了。
+打开[b]野生动物[/b]旁的[b]怪物图鉴[/b]。按栖息地线索寻找目标，在 24 格内看清它，或走到尸体两格内，就能解锁记录。
+驯服冬狼，让下一批袭击者尝尝寒冰吐息。对付巨魔记得带火或酸。
 
-[b]野生动物[/b]旁边多了本[b]怪物图鉴[/b]。没见过的物种会给出栖息地线索。让清醒、看得见东西的小人在 24 格内看清目标，或者靠近尸体到两格以内，就能解锁记录。动物离开地图后，图鉴依然保留。
+寻宝任务限时 18 天。潜入[b]灯火宝库[/b]寻宝，或顶着火力攻入[b]残破要塞[/b]。
 
-[b]几条用命换来的笔记[/b]
-[list]
-[*][b]巨魔[/b]会再生。火焰和强酸可以打断它，接下来你有十秒钟。
-[*][b]多头蛇[/b]少一个头，就能少咬你一口。记得补火，不然还会长回来。
-[*][b]移位兽[/b]每六秒就能躲掉一次直接攻击。现在你知道为什么要带手榴弹了。
-[/list]
+训练天穹龙攻击敌人。翅膀重伤就得走路，吐息囊受损则能飞却喷不了火。
 
-[h2]深入宝库[/h2]
-
-顺着火把照亮的长廊深入[b]灯火宝库[/b]，也可以绕侧路直奔库房。真视能在 16 格内看穿[b]拟形怪[/b]的伪装。不会真视？朝可疑的箱子开一枪也行。至于[b]凝胶怪[/b]，被黏住就赶紧脱身，装备还能少掉点耐久。
-
-想跟人打，就去[b]残破要塞[/b]。从外墙缺口进去，穿过一群有职业的亡命之徒把守的庭院。两处地点都是单层地表地图。地形实在太挤时，守卫和财物可能露天出现。
-
-运回宝藏也是个问题。寻宝任务限时 18 天，出门前记得留点运力。赶路的远行队也可能撞上怪物。
-
-[h2]骑龙出征[/h2]
-
-[i]联动展示。骑乘用的是 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3674332861]Giddy-Up 2 Continued[/url]，骑手是 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3568994651]Joe’s DnD Xenotypes[/url] 的龙裔。[/i]
-
-干旱地带有蓝宝石龙，寒冷地区有冰霜龙，温带森林有风暴龙，热带丛林和沼泽有剧毒龙。野生天穹龙难得来一趟，先把牲口赶回家，再派最好的驯兽师出门。
-
-训练好的龙能飞，也能吐息。翅膀伤得太重，就只能走路。下颌或吐息囊受了重伤，飞倒是还能飞，就是喷不出来了。装了 Giddy-Up，征召骑手后还可以直接在龙背上下令起飞和吐息。
-
-[b]已经装了别的怪物模组？[/b]
-在[b]世界规则 → 世界与生物[/b]里，自动模式会优先使用 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2751849453]D&D Menagerie[/url] 或 Medieval Overhaul 提供的兼容物种。你也可以逐个指定来源，分别开关野生动物、过境访客、任务地点和远行队遭遇。其他模组自己的生成规则照旧。
-
-[h2]装之前看一眼[/h2]
-请先更新 RimRealms 核心，备份旧存档。本扩展不依赖族裔。想骑龙才需要 Giddy-Up。存档里有相关动物或任务时，请保持启用。
+[b]骑龙？[/b] 装上 Giddy-Up 就能骑龙飞行、指挥吐息。
+[b]装了 Menagerie 或中世纪大修？[/b] 在世界规则 → 世界与生物中逐个选择物种来源。
+[b]老档？[/b] 先备份。存档里还有相关生物或任务时请保留本扩展。族裔可选。
 
 [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/Bestiary.md]英文指南[/url]  •  [url=https://github.com/UwU-epic-OwO/RimRealms/issues]反馈问题[/url]  •  [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/NOTICE.md]许可与署名[/url]
 

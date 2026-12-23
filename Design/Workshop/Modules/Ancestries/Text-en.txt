@@ -1,43 +1,21 @@
 [h1]The baby got the horns. Did she get the fire?[/h1]
-One parent is a Dragonborn. The other is a Tiefling. Their daughter has her father’s scales, her mother’s tail and, to the relief of everyone who works in the chemfuel stockpile, no breath weapon.
+Dad’s scales. Mum’s tail. No fire breath. The chemfuel stockpile is safe for another generation.
 
-[b]RimRealms – Ancestries[/b] brings nine inheritable D&D xenotypes to Biotech. Add the human Baseliner and you have ten ways to start a family on the Rim.
-
+[b]RimRealms – Ancestries[/b] adds nine inheritable D&D xenotypes. Pick one marked [b](RimRealms)[/b] and open [b]Attributes → Ancestry[/b].
 [b]RimWorld 1.7   •   Requires Biotech   •   English / 简体中文[/b]
-Load order  [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] → RimWorld Core + Biotech → [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979]RimRealms – Dungeons & Drop Pods[/url] → Ancestries
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] → RimWorld Core + Biotech → [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979]RimRealms Core[/url] → Ancestries
 
-[h2]The founding party[/h2]
+A Cloud Goliath can blink across a 12-cell gap. A Stone Goliath can shrug off a heavy hit.
+A Dragonborn can clear a corridor with lightning or sweep a room with fire.
 
-Pick a xenotype marked [b](RimRealms)[/b] when choosing your starting colonists. Humans use the ordinary Baseliner. Open [b]Attributes → Ancestry[/b] to see what your pawn can do before they ever pick a class.
+[b]What does the baby inherit?[/b]
+Biotech rolls the genes. You pick one family tradition, permanently. Choosing a Tiefling tradition won’t grow scales the child never inherited.
 
-[list]
-[*]Send a [b]Dwarf[/b] into the mountain. Stonecunning doubles mining speed and can reveal hidden threats.
-[*]Give the trap corridor to a [b]Halfling[/b]. Their chance of springing a trap is halved.
-[*]Get an [b]Orc[/b] out of a bad fight with a burst of speed and temporary protection.
-[*]Put an [b]Elf[/b] on the night shift. They need less sleep. A [b]Gnome[/b] brings delicate fingers and a little more peace of mind during a psychic drone.
-[/list]
+Pirates, outlanders and tribes can roll these ancestries too. Pick which ones appear in [b]World rules → World & creatures[/b].
 
-[h2]Bloodlines[/h2]
-A [b]Goliath[/b] with Cloud ancestry can teleport up to 12 cells. Stone ancestry lets them absorb a heavy hit instead. At level 5, both can grow into their Large Form.
-
-A [b]Dragonborn[/b] with the right gene can breathe lightning down a corridor or sweep a room with fire. An [b]Aasimar[/b] can mend wounds before they have a class. At level 3, they can reveal wings, unleash radiant damage or send enemies fleeing.
-
-[b]What happens when two ancestries mix?[/b]
-Biotech rolls the genes. You choose one family tradition. A child who follows a [b]Tiefling[/b]’s Chthonic tradition can turn inherited ember scales into protection against necrotic damage. If the scales were never inherited, that choice won’t grow them.
-
-The family record follows genetic parents through surrogate and growth-vat births. A grandchild can have three or more family origins. Choose carefully when you commit to a lineage. The choice is permanent.
-
-[h2]Across the Rim[/h2]
-Pirates, outlanders and tribes can include these ancestries too. By default, one in five eligible new adult Baseliners gets an extra ancestry roll. In [b]World rules → World & creatures[/b], change the source for each family or disable the extra rolls entirely.
-
-[b]Already using [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3568994651]Joe’s DnD Xenotypes[/url]?[/b]
-Auto leaves shared families to Joe’s generation rules. Choose Both to let the two versions share a place in our extra roll. A RimRealms Elf and Joe’s Wood Elf can have a child with a single Elf tradition.
-
-[b]What about [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3046776238]Better Gene Inheritance[/url]?[/b]
-Its settings decide whether implanted genes can pass to children. Giving a pawn someone else’s gene doesn’t change their family.
-
-[h2]Before you play[/h2]
-Update RimRealms Core first and back up existing saves. Bestiary is optional. Existing pawns keep their identities. Keep Ancestries enabled once a save uses its genes.
+[b]Joe’s DnD Xenotypes?[/b] Auto leaves shared families to Joe’s.
+[b]HAR?[/b] Core already supports Ratkin, Milira and Wolfein. You can skip this pack for those three.
+[b]Existing save?[/b] Back up first. Keep Ancestries enabled once a save uses its genes. Bestiary is optional.
 
 [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/Ancestries.md]Player guide[/url]  •  [url=https://github.com/UwU-epic-OwO/RimRealms/issues]Report a bug[/url]  •  [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/NOTICE.md]Credits and licensing[/url]
 

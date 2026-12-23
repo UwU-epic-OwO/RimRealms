@@ -46,7 +46,9 @@ def page(lang, name):
 
 english, en_images = page("en", "English")
 chinese, zh_images = page("zh-Hans", "ChineseSimplified")
-if en_images != zh_images or len(en_images) != len(set(en_images)):
+expected_zh = [url.replace("/Ancestries/Gallery/03-Family.png",
+                           "/Ancestries/Gallery-ZH/03.png") for url in en_images]
+if expected_zh != zh_images or len(en_images) != len(set(en_images)):
     raise ValueError("Check for duplicate images or mismatched language versions")
 
 OUT.parent.mkdir(parents=True, exist_ok=True)

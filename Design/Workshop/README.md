@@ -1,16 +1,18 @@
 # RimRealms – Dungeons & Drop Pods
 
-## Core v0.3.2
+## Next Workshop update
 
-After uploading Core v0.3.2, remove VEF from the Steam required items and refresh the load orders on all three pages.
+The Core and Ancestries descriptions announce Ratkin, Milira and Wolfein support. Use them when the matching Core build ships. Harmony is required and VEF is optional.
 
-Use [English](Showcase/Workshop-English.txt) or [简体中文](Showcase/Workshop-ChineseSimplified.txt) for the full Steam description. The [v0.3.2 change notes](Core-v0.3.2-Steam.txt) go in the update log. [Credits](Showcase/Credits.md) are linked from both descriptions.
+Use [English](Showcase/Workshop-English.txt) or [简体中文](Showcase/Workshop-ChineseSimplified.txt) for Core. Both link to [credits](Showcase/Credits.md). Open the [module preview](Modules/index.html) locally to copy the Ancestries and Bestiary descriptions.
 
 From a source checkout, run `python Design/Workshop/Showcase/preview.py` at the repository root. Open the printed HTML path to preview both languages with local artwork, switch to a narrow layout or copy the BBCode. The preview approximates Steam. The script checks UTF-8 size with Windows newlines, BBCode nesting, local assets and matching image order.
 
-Keep Time Stop first and the mounted Paladin beside character progression. Keep the expansion requirements with their examples. The FAQ covers installation and existing saves, creatures and races, then combat and appearance mods. Separate species recognition from playable forms, and identify experimental or unverified support. Review both languages together.
+Keep Time Stop first and the mounted Paladin beside character progression. Pair each expansion with its requirements and a visual. Keep FAQ answers to one line and put caveats such as the experimental CE patch in the [compatibility guide](../../Guides/Compatibility.md). Review both languages together.
 
 ## Previous kits
+
+[Core v0.3.2 change notes](Core-v0.3.2-Steam.txt) · VEF became optional.
 
 The original [index.html](index.html) and Compatibility/Open-me.html contain historical copy. Use the current descriptions above for updates. The launch kit includes an offline gallery, stills and a 720p trailer. A source checkout may omit the video.
 
