@@ -51,6 +51,7 @@ public sealed partial class OriginComp
         ["Stagger"]="The next saving throw within 6 seconds uses the lower of two rolls.",
         ["Sunder"]="The next hit by another attacker within 6 seconds deals 15 extra damage."
     };
+    static string BlowText(string key)=>Blows[key]+(ForceSaves && key is ("Push" or "Forceful")?" Strength negates.":"");
     static string BlowName(string key)=>key=="Slow"?"RimRealms_SlowMastery".Translate().ToString():DisplayText.Get(key);
     static FloatMenuOption BlowOption(string key,string selected,Action<string> apply){
         var hint=key switch{
@@ -62,14 +63,14 @@ public sealed partial class OriginComp
         var name=BlowName(key);
         var label=(key==selected?"✓ ":"")+name+(hint==""?"":"  ·  "+DisplayText.Get(hint));
         return new FloatMenuOption(label,()=>apply(key)){
-            tooltip=new TipSignal(name+"\n"+DisplayText.Get(Blows[key]))
+            tooltip=new TipSignal(name+"\n"+DisplayText.Get(BlowText(key)))
         };
     }
     CombatAction BlowChoice(string id,string title,string selected,IEnumerable<string> options,Action<string> set,string rule,int due){
         return new CombatAction{
             Id=id,Name=title,Kind=TrayKind.Martial,Icon=id=="mastery"?FeatureArt.Style:FeatureArt.Attack,
             CanAuto=false,Count=BlowName(selected)+(selected!="Off" && due>PowerTick?" · "+Remaining(due):""),
-            Description=rule+"\n"+BlowName(selected)+" · "+Blows[selected]+"\nClick to choose an effect.",
+            Description=rule+"\n"+BlowName(selected)+" · "+BlowText(selected)+"\nClick to choose an effect.",
             Use=()=>Find.WindowStack.Add(ChoiceMenu.Create(options.Select(k=>
                 BlowOption(k,selected,chosen=>{set(chosen);Invalidate();})).ToList(),title))
         };
@@ -175,7 +176,7 @@ public sealed partial class OriginComp
                         !GenSight.LineOfSight(p.Position,next,p.Map,true))break;
                     cell=next;
                 }
-                if(cell!=p.Position)Transport(p,cell);
+                if(cell!=p.Position && !other.ResistsForce(this,name))Transport(p,cell);
                 break;
             case "Stagger":other.staggerSaveUntil=PowerTick+360;break;
             case "Vex":

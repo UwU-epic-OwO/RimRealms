@@ -72,9 +72,9 @@ public sealed partial class OriginComp
 
     // One helper per failed save. The original die and the intervention stay in the same history row.
     void ArcaneRescue(SaveRoll roll){
-        if(!Caster.Spawned || Caster.Dead || roll.Passed || roll.die>=20)return;
+        if(!Caster.Spawned || Caster.Dead || roll.Passed)return;
         int needed=roll.dc-roll.modifier-roll.proficiency;
-        if(needed>20 && needed-roll.die>4)return;
+        if(needed>20 && needed-roll.die>6)return;
         if(TrySaveAid(roll,true,needed))return;
         if(Caster.Faction==null)return;
         foreach(var other in Caster.Map.mapPawns.SpawnedPawnsInFaction(Caster.Faction)){
@@ -96,11 +96,11 @@ public sealed partial class OriginComp
         }else if(balance && needed<=10 && PathIs(C.Sorcerer,3,"Clockwork") && SpendCharge("restoreBalance",Proficiency)){
             roll.effect+=$" · Restore Balance ({roll.die} → 10)";
             roll.die=10;
-        }else if(!self && bendLuck && needed-roll.die<=4 && PathIs(C.Sorcerer,6,"Wild Magic") && SpendCharge("sorcery",Sorcerer)){
+        }else if(!self && bendLuck && roll.die<20 && needed-roll.die<=4 && PathIs(C.Sorcerer,6,"Wild Magic") && SpendCharge("sorcery",Sorcerer)){
             int bonus=Rand.RangeInclusive(1,4);
             roll.effect+=" · Bend Luck +"+bonus;
             roll.modifier+=bonus;
-        }else return false;
+        }else if(!CosmicOmen(roll,needed-roll.die))return false;
         reactionUntil=PowerTick+360;
         Cue(BattleCue.Grace);
         return true;

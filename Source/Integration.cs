@@ -16,6 +16,7 @@ public sealed class Options : ModSettings
     public bool heroicRolls,rollSpecies;
     public CombatScope criticals=CombatScope.All,evasion=CombatScope.All;
     public bool newColonyHealth;
+    public bool blastSaves=true,trapSaves=true,lanceSaves=true,forceSaves=true,legacySaves;
     public bool overlapDragons=false,wildDragons=true,ancestryFactions=true;
     public bool monsterSites=true,caravanMonsters=true,monsterVisitors=true,monsterWildlife=true;
     public Dictionary<string,int> monsterChoices=new();
@@ -32,6 +33,8 @@ public sealed class Options : ModSettings
     }
     internal void Use(Options source){
         criticals=source.criticals;evasion=source.evasion;newColonyHealth=source.newColonyHealth;
+        blastSaves=source.blastSaves;trapSaves=source.trapSaves;
+        forceSaves=source.forceSaves;lanceSaves=source.lanceSaves;legacySaves=source.legacySaves;
         raiderFrequency=source.raiderFrequency;
         monsterSites=source.monsterSites;
         caravanMonsters=source.caravanMonsters;
@@ -57,6 +60,11 @@ public sealed class Options : ModSettings
     {
         Scribe_Values.Look(ref criticals,"rrCriticals",CombatScope.All);
         Scribe_Values.Look(ref evasion,"rrEvasion",CombatScope.All);
+        Scribe_Values.Look(ref blastSaves,"rrBlastSaves",true);
+        Scribe_Values.Look(ref trapSaves,"rrTrapSaves",true);
+        Scribe_Values.Look(ref forceSaves,"rrForceSaves",true);
+        Scribe_Values.Look(ref lanceSaves,"rrLanceSaves",true);
+        Scribe_Values.Look(ref legacySaves,"rrLegacySaves");
         Scribe_Values.Look(ref newColonyHealth,"rrNewColonyHealth");
         Scribe_Values.Look(ref raiderFrequency,"rrRaiderFrequency",2);
         raiderFrequency=Math.Clamp(raiderFrequency,0,3);

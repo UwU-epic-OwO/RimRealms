@@ -141,7 +141,7 @@ public static partial class ClassCatalog
         MartialFeature(Rogue, 14, "Devious Strikes", "Add Knock Out to your Cunning Strike options. Trade 6 damage for a 6-second stun. Constitution negates.");
         Add(Rogue, 15, "Slippery Mind", "You gain proficiency in Wisdom and Charisma saves, recover from staggers faster and withstand greater pain.", "StaggerDurationFactor", -25, "PainShockThreshold", 15);
         Add(Rogue, 18, "Elusive", "While able to act, you cannot be critically hit by weapons.", "MoveSpeed", 15);
-        Add(Rogue, 20, "Stroke of Luck", "Strike harder and fire successive bursts sooner.", "MeleeDamageFactor", 35, "RangedCooldownFactor", -18);
+        MartialFeature(Rogue, 20, "Stroke of Luck", "Once per day, turn your failed saving die into a 20 if that would make the save succeed.");
 
         Sub(Rogue, "Thief", 3, "Fast Hands", "Halve timed equipment and item handling delays. Hack 50% faster.", "HackingSpeed", 50);
         Sub(Rogue, "Thief", 3, "Second-Story Work", "Move faster across the map.", "MoveSpeed", 8);
@@ -236,8 +236,8 @@ public static partial class ClassCatalog
         TypedSub(Paladin, "Oath of the Ancients", 20, "Elder Champion", "Once per day for 60 seconds, heal 4 injury points each second and reduce melee recovery time by 40%.");
 
         TypedSub(Paladin, "Oath of Vengeance", 3, "Vow of Enmity", "Spend Channel Divinity to single out one foe within 12 cells. For 30 seconds your weapon hits deal 12 extra radiant damage to that foe. When it falls, the vow passes to the closest visible foe within 12 cells for the remaining duration.");
-        Sub(Paladin, "Oath of Vengeance", 7, "Relentless Avenger", "Close the distance faster.", "MoveSpeed", 14);
-        Sub(Paladin, "Oath of Vengeance", 15, "Soul of Vengeance", "Increase the force of melee attacks.", "MeleeDamageFactor", 25);
+        TypedSub(Paladin, "Oath of Vengeance", 7, "Relentless Avenger", "After a weapon hit on your vowed foe, move 30% faster for 4 seconds while the same vow holds.");
+        TypedSub(Paladin, "Oath of Vengeance", 15, "Soul of Vengeance", "While drafted and ready, use a reaction to make a melee attack when your vowed foe attacks within reach. Shares the 6-second reaction cooldown.");
         TypedSub(Paladin, "Oath of Vengeance", 20, "Avenging Angel", "Once per day for 60 seconds, move 80% faster, deal 50% more melee damage and take 35% less damage.");
     }
 }

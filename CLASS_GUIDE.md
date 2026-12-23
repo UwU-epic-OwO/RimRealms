@@ -505,7 +505,7 @@ When loading an older save, duplicate training changes to an available proficien
 | Rank | Features and effects |
 |---:|---|
 | 3 | **Star Map** · Add Guiding Bolt to your Druid spell list.<br>**Starry Form** · Spend Wild Shape to channel one constellation for 30 seconds. Archer deals 5 + your Wisdom modifier radiant damage. Chalice heals 1 + your Wisdom modifier injury points. Both have a minimum of 1. Dragon steadies concentration. Taking another form ends the effect. |
-| 6 | **Cosmic Omen** · Improve surgery success and avoid more traps. Medical Surgery Success Chance +10%, Pawn Trap Spring Chance -20% |
+| 6 | **Cosmic Omen** · Use a reaction to add 1d6 when you or a visible ally within 10 cells fail a save by 6 or less. Daily uses equal your proficiency bonus. |
 | 10 | **Twinkling Constellations** · Archer now deals 13 + your Wisdom modifier radiant damage. Chalice heals 5 + your Wisdom modifier injury points. |
 | 14 | **Full of Stars** · During Starry Form, halve sharp and blunt damage from foes. |
 
@@ -728,8 +728,8 @@ When loading an older save, duplicate training changes to an available proficien
 | Rank | Features and effects |
 |---:|---|
 | 3 | **Oath Spells** · Your oath adds spells to the spellbook as your Paladin level rises.<br>**Vow of Enmity** · Spend Channel Divinity to single out one foe within 12 cells. For 30 seconds your weapon hits deal 12 extra radiant damage to that foe. When it falls, the vow passes to the closest visible foe within 12 cells for the remaining duration. |
-| 7 | **Relentless Avenger** · Close the distance faster. Move Speed +14% |
-| 15 | **Soul of Vengeance** · Increase the force of melee attacks. Melee Damage Factor +25% |
+| 7 | **Relentless Avenger** · After a weapon hit on your vowed foe, move 30% faster for 4 seconds while the same vow holds. |
+| 15 | **Soul of Vengeance** · While drafted and ready, use a reaction to make a melee attack when your vowed foe attacks within reach. Shares the 6-second reaction cooldown. |
 | 20 | **Avenging Angel** · Once per day for 60 seconds, move 80% faster, deal 50% more melee damage and take 35% less damage. |
 
 ### Oath of the Noble Genies
@@ -848,7 +848,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 17 | No new base feature. Check your subclass below. |
 | 18 | **Elusive** · While able to act, you cannot be critically hit by weapons. Move Speed +15% |
 | 19 | [Choose an epic boon](#feats-and-epic-boons) |
-| 20 | **Stroke of Luck** · Strike harder and fire successive bursts sooner. Melee Damage Factor +35%, Ranged Cooldown Factor -18% |
+| 20 | **Stroke of Luck** · Once per day, turn your failed saving die into a 20 if that would make the save succeed. |
 
 ### Thief
 

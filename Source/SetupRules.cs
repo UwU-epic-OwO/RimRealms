@@ -14,8 +14,17 @@ public sealed class SetupControls : GameComponent
     public SetupControls(Game game){}
     bool bodyHealth;
     internal static bool BodyHealth=>Current.Game?.GetComponent<SetupControls>()?.bodyHealth==true;
-    public override void StartedNewGame()=>bodyHealth=RimDndMod.Settings?.newColonyHealth==true;
-    public override void ExposeData()=>Scribe_Values.Look(ref bodyHealth,"rrBodyHealth",false);
+    bool hazardEra;
+    internal static bool HazardsEnabled=>RimDndMod.Settings?.legacySaves==true ||
+        Current.Game?.GetComponent<SetupControls>()?.hazardEra==true;
+    public override void StartedNewGame(){
+        bodyHealth=RimDndMod.Settings?.newColonyHealth==true;
+        hazardEra=true;
+    }
+    public override void ExposeData(){
+        Scribe_Values.Look(ref bodyHealth,"rrBodyHealth",false);
+        Scribe_Values.Look(ref hazardEra,"rrHazardEra",false);
+    }
 }
 
 [StaticConstructorOnStartup]
@@ -262,6 +271,14 @@ internal sealed class RulesPanel
                 o.evasion=(CombatScope)Select("Ranged evasion",(int)o.evasion,"Off","Classes only","All eligible");
                 Note("Each Dexterity modifier above the species baseline adds 5 percentage points. Evasion caps at 60%. Shooting above 10 counters up to 10 points. Critical hits bypass evasion.");
                 y+=8;
+                Toggle("Dexterity saves against explosions",ref o.blastSaves);
+                Toggle("Dexterity saves against spike traps",ref o.trapSaves);
+                Note("Success halves the blast or all hits from one trap. Evasion prevents damage on success and halves it on failure. Fragments remain separate.");
+                Toggle("Saving throws against psychic lances",ref o.lanceSaves);
+                Note("Wisdom resists psychic shock. Charisma resists insanity. A resisted shot still uses a charge.");
+                Toggle("Strength saves against Push, Forceful and Hill’s Tumble",ref o.forceSaves);
+                Toggle("Also apply these saves to older colonies",ref o.legacySaves);
+                Note("Colonies started before this update keep their original rules unless this option is enabled.");
                 Toggle("Experimental body HP for new colonies",ref o.newColonyHealth);
                 Note("New colonies only. Class levels increase body part health and healing instead of reducing damage. This choice stays with the save.");
                 Note("Warning! Health mods can multiply these effects. Rebuilding a class or removing the mod can leave damaged limbs above their new injury limit. Back up your save.");

@@ -215,7 +215,7 @@ public static partial class ClassCatalog
 
         TypedSub(Druid, "Stars", 3, "Star Map", "Add Guiding Bolt to your Druid spell list.");
         TypedSub(Druid, "Stars", 3, "Starry Form", "Spend Wild Shape to channel one constellation for 30 seconds. Archer deals 5 + your Wisdom modifier radiant damage. Chalice heals 1 + your Wisdom modifier injury points. Both have a minimum of 1. Dragon steadies concentration. Taking another form ends the effect.");
-        Sub(Druid, "Stars", 6, "Cosmic Omen", "Improve surgery success and avoid more traps.", "MedicalSurgerySuccessChance", 10, "PawnTrapSpringChance", -20);
+        TypedSub(Druid, "Stars", 6, "Cosmic Omen", "Use a reaction to add 1d6 when you or a visible ally within 10 cells fail a save by 6 or less. Daily uses equal your proficiency bonus.");
         TypedSub(Druid, "Stars", 10, "Twinkling Constellations", "Archer now deals 13 + your Wisdom modifier radiant damage. Chalice heals 5 + your Wisdom modifier injury points.");
         TypedSub(Druid, "Stars", 14, "Full of Stars", "During Starry Form, halve sharp and blunt damage from foes.");
     }

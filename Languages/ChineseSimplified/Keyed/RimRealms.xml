@@ -1011,6 +1011,8 @@
   <RRText_Core_and_fist_14be26214>核心与拳头</RRText_Core_and_fist_14be26214>
   <RRText_Corona_of_Light_0fb35cf53>光明之冠</RRText_Corona_of_Light_0fb35cf53>
   <RRText_Cosmic_Omen_ef103b153>宇宙预兆</RRText_Cosmic_Omen_ef103b153>
+  <RRText_Cosmic_Omen_Save>自己或 10 格内可见的友军豁免失败且差值不超过 6 时，消耗一次反应，为此次豁免加上 1d6。每日可用次数等于熟练加值。</RRText_Cosmic_Omen_Save>
+  <RRText_Stroke_of_Luck_Save>每日一次，若将自己失败的豁免骰改为 20 即可成功，则自动将其改为 20。</RRText_Stroke_of_Luck_Save>
   <RRText_Cost_22a8c08b7>花费   ·</RRText_Cost_22a8c08b7>
   <RRText_Cost_1_968cc4e35>消耗   ·   1</RRText_Cost_1_968cc4e35>
   <RRText_Cost_1_Superiority_Die_288024af5>消耗 · 1枚优势骰</RRText_Cost_1_Superiority_Die_288024af5>
@@ -4677,4 +4679,24 @@
   <RRText_RangerSenses_0>感知6格内视线畅通处的隐匿敌人。其隐匿效果无法打断你的瞄准。</RRText_RangerSenses_0>
   <RRText_RangerSenses_1>无视光照不足带来的属性惩罚。</RRText_RangerSenses_1>
   <RRText_RangerSenses_2>获得感知豁免熟练。已有熟练不会重复计算。</RRText_RangerSenses_2>
+  <RRText_Hazard_0>爆炸敏捷豁免</RRText_Hazard_0>
+  <RRText_Hazard_1>尖刺陷阱敏捷豁免</RRText_Hazard_1>
+  <RRText_Hazard_2>成功时，爆炸或同一次陷阱触发造成的所有伤害减半。拥有闪避能力时，成功免伤，失败伤害减半。破片单独结算。</RRText_Hazard_2>
+  <RRText_Hazard_3>心灵长枪豁免</RRText_Hazard_3>
+  <RRText_Hazard_4>感知抵抗心灵休克，魅力抵抗精神错乱。即使目标成功抵抗，仍会消耗一次充能。</RRText_Hazard_4>
+  <RRText_Hazard_5>对推离、猛推和丘陵之绊进行力量豁免</RRText_Hazard_5>
+  <RRText_Hazard_6>对旧存档也启用以上豁免</RRText_Hazard_6>
+  <RRText_Hazard_7>本次更新前建立的殖民地保留原有规则，除非启用此选项。</RRText_Hazard_7>
+  <RRText_Hazard_8>尖刺陷阱</RRText_Hazard_8>
+  <RRText_Hazard_9>爆炸</RRText_Hazard_9>
+  <RRText_Hazard_10>心灵狂暴枪</RRText_Hazard_10>
+  <RRText_Hazard_11>心灵休克枪</RRText_Hazard_11>
+  <RRText_Hazard_12>已抵抗</RRText_Hazard_12>
+  <RRText_Hazard_13>豁免失败</RRText_Hazard_13>
+  <RRText_Hazard_14>豁免成功 · 伤害减半</RRText_Hazard_14>
+  <RRText_Hazard_15>闪避 · 伤害减半</RRText_Hazard_15>
+  <RRText_Hazard_16>已闪避</RRText_Hazard_16>
+  <RRText_Hazard_17>力量豁免成功则免疫。</RRText_Hazard_17>
+  <RRText_Relentless_Avenger_Pursuit>用武器命中仇敌之誓的目标后，移动速度提高 30%，持续 4 秒。誓言结束或更换目标时失效。</RRText_Relentless_Avenger_Pursuit>
+  <RRText_Soul_of_Vengeance_Counter>征召且可行动时，若仇敌之誓的目标在近战范围内发动攻击，消耗一次反应进行近战反击。与其他反应共享 6 秒冷却时间。</RRText_Soul_of_Vengeance_Counter>
 </LanguageData>

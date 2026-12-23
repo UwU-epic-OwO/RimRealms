@@ -69,6 +69,7 @@ public sealed partial class OriginComp
         foreach(var a in ReviewActions())yield return a;
         foreach(var a in DivineReviewActions())yield return a;
         foreach(var a in ArcaneReviewActions())yield return a;
+        foreach(var a in LuckActions())yield return a;
         foreach(var a in StyleActions())yield return a;
         foreach(var a in FeatActions())yield return a;
         foreach(var a in PathActions())yield return a;
@@ -99,6 +100,7 @@ public sealed partial class OriginComp
         ExposeReview();
         ExposeDivineReview();
         ExposeArcaneReview();
+        ExposeLuck();
         ExposeRecoveryFeats();
         ExposeStyles();
         ExposeFeatTriggers();
@@ -134,7 +136,7 @@ public sealed partial class OriginComp
         TickJoe();
         TickRecoveryFeats();
         TickReview();
-        TickDivineReview();
+        TickDivineReview(delta);
         if(Raging && (!Ready || Caster.Downed))EndRage();
         if(PowerTick>=nextHeroCheck && Caster.Drafted){
             nextHeroCheck=PowerTick+30;

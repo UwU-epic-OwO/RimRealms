@@ -10,6 +10,7 @@ public sealed partial class OriginComp
     internal void ProbeBoonSpells(Action<bool,string> check){
         ProbeBarkskin(check);
         ProbeGuard(check);
+        ProbeHazards(check);
         ProbeMonkDefense(check);
         ProbeNatureDefense(check);
         var shooter=PawnGenerator.GeneratePawn(PawnKindDefOf.Pirate,Faction.OfPirates,Caster.Map.Tile);

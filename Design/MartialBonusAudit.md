@@ -2,6 +2,11 @@
 
 Source review of [Martial.cs](../Source/Martial.cs) and [ExpansionCatalog.cs](../Source/ExpansionCatalog.cs). Levels refer to class ranks. Priorities and retention decisions are recommendations. A gap means the current stat implements only a proxy for the suggested behavior. No gameplay tests were run.
 
+## Implemented in the saving throw pass
+
+- Rogue 20 Stroke of Luck replaces permanent damage and recovery bonuses with a toggleable daily rescue on a failed saving throw that a 20 can pass.
+- Vengeance Paladin 7 gains 30% movement speed for four seconds on hitting the vowed foe. At 15, an adjacent attack by that foe can trigger a melee counter using the shared reaction. Transferring the vow ends pursuit.
+
 ## Implemented in the healing and senses pass
 
 - Paladin 14 Restoring Touch spends five Lay on Hands points to end one RimRealms condition, prioritizing fear or charm, then blindness, then deafness. Generic mental breaks, possession and native stuns are excluded.
@@ -12,8 +17,6 @@ Source review of [Martial.cs](../Source/Martial.cs) and [ExpansionCatalog.cs](..
 
 | Class and level | Evidence | Suggested replacement |
 | --- | --- | --- |
-| Rogue 20 Stroke of Luck | Permanent +35% melee damage and −18% ranged recovery. Elusive in CombatConversions.cs prevents criticals at 18, a separate effect. | Spend a daily charge to turn a failed proficient check into a success. Offer a prearmed mode for automatic rolls. |
-| Paladin Vengeance 7 Relentless Avenger and 15 Soul of Vengeance | Permanent speed and melee damage. DivineReview.cs tracks vowedFoe and adds 12 damage from rank 3. | Grant pursuit speed after hitting the vowed foe and a cooldown-limited counter when that foe attacks within reach. Prevent counter chains. |
 | Monk Open Hand 3 Open Hand Technique | The passive adjusts melee and stagger stats. | Offer a push or stagger on the first Flurry hit. |
 | Fighter Battle Master 15 Relentless and Eldritch Knight 15 Arcane Charge | Stagger and aim or movement. MartialActions.cs raises DieMax to six at 15 and manages Surge. | Allow one weaker maneuver when empty with a long cooldown. Offer an optional short relocation after Surge. |
 

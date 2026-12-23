@@ -35,6 +35,7 @@ public sealed partial class OriginComp
         Scribe_Values.Look(ref circlePulse,"rrCirclePulse");
         Scribe_Values.Look(ref pledgeEnd,"rrPledgeEnd");
         Scribe_References.Look(ref vowedFoe,"rrVowedFoe");
+        Scribe_Values.Look(ref pursuitEnd,"rrPursuitEnd");
         Scribe_Values.Look(ref blessedNext,"rrBlessedNext");
         Scribe_Values.Look(ref furyNext,"rrFuryNext");
         Scribe_Values.Look(ref dreadNext,"rrDreadNext");
@@ -151,23 +152,24 @@ public sealed partial class OriginComp
                 CancelEnemyAim();
                 break;
             case "seaWrath":case "starsArcher":case "starsChalice":case "starsDragon":constellation=id;circleEnd=PowerTick+1800;circlePulse=PowerTick;break;
-            default:vowedFoe=target;pledgeEnd=PowerTick+1800;break;
+            default:StartVow(target);pledgeEnd=PowerTick+1800;break;
         }
         Invalidate();
         Cue(BattleCue.Grace);
         return true;
     }
 
-    void TickDivineReview(){
+    void TickDivineReview(int delta=1){
         TickDivineFinish();
         if(pledgeEnd>PowerTick && Oath==VengeanceOath && (vowedFoe==null || vowedFoe.Dead || vowedFoe.Downed || vowedFoe.Destroyed)){
-            vowedFoe=PrayerEnemies(Caster,12).FirstOrDefault();
+            StartVow(PrayerEnemies(Caster,12).FirstOrDefault());
             if(vowedFoe!=null)MoteMaker.ThrowText(vowedFoe.DrawPos,Caster.Map,DisplayText.Get("Vow of Enmity"));
             else pledgeEnd=PowerTick;
         }
         if(pledgeEnd>0 && (pledgeEnd<=PowerTick || Oath==DevotionOath && !BladeHeld)){
-            pledgeEnd=0;vowedFoe=null;sacredWeapon=null;Invalidate();
+            pledgeEnd=0;StartVow(null);sacredWeapon=null;Invalidate();
         }
+        TickVengeance(delta);
         if(cloakEnd>0 && cloakEnd<=PowerTick){cloakEnd=0;Invalidate();}
         if(circleEnd<=PowerTick || circlePulse>PowerTick)return;
         circlePulse=PowerTick+180;
@@ -196,6 +198,8 @@ public sealed partial class OriginComp
         if(pledgeEnd<=PowerTick)return 1;
         return Oath switch{
             GloryOath when stat=="MoveSpeed"=>1.4,
+            VengeanceOath when stat=="MoveSpeed" && pursuitEnd>PowerTick && KnightRank>=7 &&
+                vowedFoe is {Spawned:true,Dead:false,Downed:false} && vowedFoe.Map==Caster.Map=>1.3,
             GloryOath when stat=="CarryingCapacity"=>2,
             DevotionOath when BladeHeld && stat is "MeleeHitChance" or "ShootingAccuracyPawn"=>1+SacredAccuracy/100d,
             _=>1
@@ -216,6 +220,7 @@ public sealed partial class OriginComp
     [ThreadStatic] static bool divineRider;
     void ReviewStrike(Pawn target){
         if(divineRider || target.Downed || !Ready)return;
+        PursueVow(target);
         divineRider=true;
         try{
             if(blessedOn && Ordained>=7 && blessedNext<=PowerTick){

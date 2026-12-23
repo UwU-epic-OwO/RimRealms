@@ -2,6 +2,10 @@
 
 Source review only. Priorities are design recommendations. A stat-only feature can work exactly as advertised. Names and current bonuses come from `Source/MagicClasses.cs` and the selectable options in `Source/ClassDecisions.cs`.
 
+## Implemented in the saving throw pass
+
+- Stars Druid 6 Cosmic Omen spends a reaction on a nearby failed save within 1d6 of success. It has proficiency bonus uses per day and a Reactions toggle.
+
 ## Implemented in the healing pass
 
 Life Cleric 6 Blessed Healer restores 2 plus the base spell rank to the caster once when a ranked healing spell heals another pawn’s fresh injuries. Life 17 Supreme Healing adds twice the base rank to each direct heal. Stabilization, ongoing regeneration and regrowing a missing limb alone do not trigger Blessed Healer.
@@ -10,8 +14,7 @@ Life Cleric 6 Blessed Healer restores 2 plus the base spell rank to the caster o
 
 | Feature | Current evidence | Suggested change |
 |---|---|---|
-| Stars Druid 6 Cosmic Omen | Surgery and trap modifiers. `DivineReview.cs` handles constellations without a level 6 omen. | Spend a limited reaction to shift a nearby failed ally save by 1d6. Share the reaction lock with other save aids. |
-| Lore Bard 14 Peerless Skill | Work and learning bonuses. `NatureActions.cs` spends Inspiration on Cutting Words at 3. | Allow self-Inspiration on a failed ability check where the die can change the outcome. Keep a work bonus for jobs with no roll. |
+| Lore Bard 14 Peerless Skill | Work and learning bonuses. `NatureActions.cs` spends Inspiration on Cutting Words at 3. | Consider self-Inspiration on a narrowly failed save. Keep ordinary work on vanilla stats without a skill check. |
 | Warlock 1 Pact Boon, 12 Lifedrinker | Tome, Blade and Chain grant reading/social, melee and animal stats. `Progression.cs` gates later choices by pact. Lifedrinker grants damage and passive recovery. | Give Chain a familiar, Tome a ritual and Blade a bound weapon. Let Lifedrinker heal on a damaging melee hit with a cooldown. Preserve choice prerequisites. |
 
 ## Next candidates

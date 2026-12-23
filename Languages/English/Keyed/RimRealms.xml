@@ -1011,6 +1011,8 @@
   <RRText_Core_and_fist_14be26214>Core and fist</RRText_Core_and_fist_14be26214>
   <RRText_Corona_of_Light_0fb35cf53>Corona of Light</RRText_Corona_of_Light_0fb35cf53>
   <RRText_Cosmic_Omen_ef103b153>Cosmic Omen</RRText_Cosmic_Omen_ef103b153>
+  <RRText_Cosmic_Omen_Save>Use a reaction to add 1d6 when you or a visible ally within 10 cells fail a save by 6 or less. Daily uses equal your proficiency bonus.</RRText_Cosmic_Omen_Save>
+  <RRText_Stroke_of_Luck_Save>Once per day, turn your failed saving die into a 20 if that would make the save succeed.</RRText_Stroke_of_Luck_Save>
   <RRText_Cost_22a8c08b7>Cost   ·</RRText_Cost_22a8c08b7>
   <RRText_Cost_1_968cc4e35>Cost   ·   1</RRText_Cost_1_968cc4e35>
   <RRText_Cost_1_Superiority_Die_288024af5>Cost   ·   1 Superiority Die</RRText_Cost_1_Superiority_Die_288024af5>
@@ -4677,4 +4679,24 @@
   <RRText_RangerSenses_0>Detect concealed foes within 6 cells through a clear line of sight. Their concealment cannot interrupt your aim.</RRText_RangerSenses_0>
   <RRText_RangerSenses_1>Ignore penalties from poor lighting.</RRText_RangerSenses_1>
   <RRText_RangerSenses_2>Gain proficiency in Wisdom saving throws. An existing proficiency applies only once.</RRText_RangerSenses_2>
+  <RRText_Hazard_0>Dexterity saves against explosions</RRText_Hazard_0>
+  <RRText_Hazard_1>Dexterity saves against spike traps</RRText_Hazard_1>
+  <RRText_Hazard_2>Success halves the blast or all hits from one trap. Evasion prevents damage on success and halves it on failure. Fragments remain separate.</RRText_Hazard_2>
+  <RRText_Hazard_3>Saving throws against psychic lances</RRText_Hazard_3>
+  <RRText_Hazard_4>Wisdom resists psychic shock. Charisma resists insanity. A resisted shot still uses a charge.</RRText_Hazard_4>
+  <RRText_Hazard_5>Strength saves against Push, Forceful and Hill’s Tumble</RRText_Hazard_5>
+  <RRText_Hazard_6>Also apply these saves to older colonies</RRText_Hazard_6>
+  <RRText_Hazard_7>Colonies started before this update keep their original rules unless this option is enabled.</RRText_Hazard_7>
+  <RRText_Hazard_8>Spike trap</RRText_Hazard_8>
+  <RRText_Hazard_9>Explosion</RRText_Hazard_9>
+  <RRText_Hazard_10>Insanity lance</RRText_Hazard_10>
+  <RRText_Hazard_11>Shock lance</RRText_Hazard_11>
+  <RRText_Hazard_12>Resisted</RRText_Hazard_12>
+  <RRText_Hazard_13>Failed save</RRText_Hazard_13>
+  <RRText_Hazard_14>Saved · ½ damage</RRText_Hazard_14>
+  <RRText_Hazard_15>Evasion · ½ damage</RRText_Hazard_15>
+  <RRText_Hazard_16>Evaded</RRText_Hazard_16>
+  <RRText_Hazard_17>Strength negates.</RRText_Hazard_17>
+  <RRText_Relentless_Avenger_Pursuit>After a weapon hit on your vowed foe, move 30% faster for 4 seconds while the same vow holds.</RRText_Relentless_Avenger_Pursuit>
+  <RRText_Soul_of_Vengeance_Counter>While drafted and ready, use a reaction to make a melee attack when your vowed foe attacks within reach. Shares the 6-second reaction cooldown.</RRText_Soul_of_Vengeance_Counter>
 </LanguageData>

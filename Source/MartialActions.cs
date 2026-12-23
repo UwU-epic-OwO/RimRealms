@@ -141,6 +141,8 @@ public sealed partial class OriginComp
     public override void Notify_UsedVerb(Pawn pawn,Verb verb)
     {
         base.Notify_UsedVerb(pawn,verb);
+        if(pawn==Caster && (verb.IsMeleeAttack || ExtendedCombat.FiresProjectile(verb) && verb.EquipmentSource!=null))
+            AlertAvengers(pawn);
         if (pawn!=Caster || !ArmedPrecision || lunging || !Active || !Knows(2) ||
             !(verb.IsMeleeAttack || ExtendedCombat.FiresProjectile(verb) && verb.EquipmentSource!=null) ||
             autoPrecision && !Auto("precision",1,DiceLeft==1)) return;

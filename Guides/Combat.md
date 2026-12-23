@@ -24,6 +24,22 @@ A spell's usual difficulty class is 8 + proficiency + casting ability modifier, 
 
 For a 34-damage Fireball, the normal Dexterity save gives 17 damage on a success or 34 on a failure, before other defenses. An able level 7 Monk or Rogue with Evasion takes 0 or 17 instead. Evasion does not improve a spell that already deals no damage on a successful save. It cannot prevent a fire on the ground.
 
+## Saving throws in the colony
+
+New colonies enable these saves by default. In the combat rules, you can turn off individual groups or enable them for colonies started before the update. The older-colony switch applies globally. Eligible flesh pawns on either side can resist. The result appears over the pawn and the saving throw history shows the roll and DC. Both displays have their own switches.
+
+| Threat | Save | Success |
+| --- | --- | --- |
+| Explosive damage | Dexterity, DC 12 plus half the square root of incoming damage rounded down, up to 24 | Half blast damage. CE fragments still resolve separately. |
+| Spike trap | Dexterity, DC 14 | Half damage from all five hits. The trap still springs. |
+| Psychic shock lance | Wisdom, DC 16 | Prevent shock and collateral brain injury. The shooter spends a charge. |
+| Psychic insanity lance | Charisma, DC 16 | Prevent berserk and collateral brain injury. The shooter spends a charge. |
+| Push, Forceful or Hill’s Tumble | Strength, DC 8 + attacker’s Strength modifier + proficiency (minimum proficiency 2) | Resist the added displacement or stun. The weapon hit still lands. |
+
+An incapacitated or immobile pawn cannot dodge a blast or a trap. The Evasion class feature lets a pawn avoid all damage from these hazards on success and take half on failure. A blast dealing 64 damage calls for DC 16.
+
+**Cosmic Omen** lets a sixth-level Stars Druid spend a reaction to add 1d6 to a save missed by up to six points, for themselves or a visible ally within ten cells. **Stroke of Luck** lets a level 20 Rogue turn a failed saving die into a 20 once per day when that would succeed. Both can be switched off in Reactions.
+
 ## Experimental health
 
 The **Experimental body HP for new colonies** checkbox sets a default for future games. The colony records its choice at creation. Older saves keep the original model even when the checkbox is on.

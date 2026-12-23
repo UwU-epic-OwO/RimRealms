@@ -1,5 +1,22 @@
 # Development backlog
 
+## Combined Core update in progress
+
+Bundle these changes with the compatibility work and class reworks. Hold the Workshop build and GitHub release until the whole batch is verified.
+
+- [x] Give qualifying blast hits and sprung spike traps Dexterity saves. Keep CE fragments independent. Preserve original damage when disabled.
+- [x] Add Wisdom against shock lances, Charisma against insanity lances and Strength against Push, Forceful and Hill’s Tumble. Preserve existing saves on other control effects and ordinary medical downing.
+- [x] Show the source and outcome above the pawn. Respect text and history settings. Opt older colonies in only through global rules.
+- [x] Replace Cosmic Omen, Stroke of Luck, Relentless Avenger and Soul of Vengeance stat bonuses with situational effects.
+- [ ] Next round, finish the remaining [martial](MartialBonusAudit.md) and [caster](CasterBonusAudit.md) conversions. Keep ordinary work and proficiency bonuses in RimWorld stats. Keep regular mental breaks on their existing threshold.
+- [ ] Add a Constitution save after vanilla would cause new food poisoning, wound infection or incident disease. Follow the [illness review](DiseaseSaves.md), including one save per meal or wound, no replacement victims, visible feedback and old-save opt-in.
+- [ ] Review targeted psychic attacks and Anomaly possession individually. Preserve scripted incidents, natural mental states and effects with existing rolls. Test optional DLC and other mods before hooking a new source.
+- [ ] Before shipping, repeat live fragment and area attacks with CE, modded traps, hostile and friendly lances, and old colonies with mixed providers. Verify the history and floating results in both languages.
+
+### Saving throw verification
+
+RimWorld 1.7.5041 passed 224 checks without CE and 233 with CE. The probes passed native Explosion and ExplosionCE objects through the damage worker, captured hits before injury, and triggered a real spike trap. Both lance probes forced the success branch after rolling and verified charge use and brain protection. The Paladin probe queued an adjacent attack and executed a melee counter. A copied older colony passed nine checks across two loads, including the opt-in switch and a roster comparison after resaving. These are controlled gameplay probes. Full ordnance launches and visual checks of floating results remain on the release checklist.
+
 ## Core compatibility priorities
 
 - [ ] **Transform into creatures from other mods.** Review Wild Shape, Polymorph and Shapechange against installed creature providers. Reuse real race graphics, anatomy, movement and attacks. Test unusual bodies, equipment, casting limits and damaged limbs. Keep form IDs stable and fall back to the original pawn safely when a provider disappears.

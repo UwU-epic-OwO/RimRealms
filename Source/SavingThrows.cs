@@ -131,7 +131,7 @@ public sealed partial class OriginComp
                 corona:CoronaSpell(id) && victim.Spawned && victim.Map==Caster.Map &&
                     victim.Position.InHorDistOf(Caster.Position,8f) && victim.HostileTo(Caster));
     }
-    bool RollSave(int actorId,string actor,Ability ability,int dc,string effect,bool retry=false,bool rerolled=false,bool fear=false,bool corona=false){
+    bool RollSave(int actorId,string actor,Ability ability,int dc,string effect,bool retry=false,bool rerolled=false,bool fear=false,bool corona=false,bool showResult=true){
         if(Active && CanAutomate && !rerolled)AutoBeforeSave(dc,ability);
         var roll=new SaveRoll{
             tick=PowerTick,actorId=actorId,actor=actor,targetId=Caster.thingIDNumber,target=Caster.LabelShort,
@@ -170,17 +170,18 @@ public sealed partial class OriginComp
             roll.die=10;
         }
         if(!roll.Passed && !rerolled)FeatRescue(roll);
+        if(!roll.Passed && !rerolled)StrokeOfLuck(roll);
         if(!roll.Passed && !rerolled)ArcaneRescue(roll);
         if(RimDndMod.Settings.showSaveHistory)SaveHistory.Current?.Record(roll);
         if(!roll.Passed && !rerolled && !AutoPaused && resourceful && HasHeritage("Human") && SpendCharge("resourceful",1))
-            return RollSave(actorId,actor,ability,dc,effect+" · Resourceful",true,true,fear,corona);
+            return RollSave(actorId,actor,ability,dc,effect+" · Resourceful",true,true,fear,corona,showResult);
         if(!roll.Passed && !rerolled && Active && !LostTraining && !AutoPaused){
             string source=TryFanaticalFocus()?"Fanatical Focus":TryIndomitable(dc-roll.die-roll.modifier-roll.proficiency)?"Indomitable":
                 Wizard>=3 && Build.Subclass(PathClass.Wizard)=="Divination" && SpendCharge("portent",Wizard>=14?3:2)?"Portent":
                 Build.HasFeat("Lucky") && SpendCharge("lucky",3)?"Lucky":null;
-            if(source!=null)return RollSave(actorId,actor,ability,dc,effect+" · "+source,true,true,fear,corona);
+            if(source!=null)return RollSave(actorId,actor,ability,dc,effect+" · "+source,true,true,fear,corona,showResult);
         }
-        if(RimDndMod.Settings.showSaveText && Caster.Spawned && Caster.Map==Find.CurrentMap && !Caster.Position.Fogged(Caster.Map))
+        if(showResult && RimDndMod.Settings.showSaveText && Caster.Spawned && Caster.Map==Find.CurrentMap && !Caster.Position.Fogged(Caster.Map))
             MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get(ability+(roll.Passed?" saved":" failed")),
                 roll.Passed?new Color(.53f,1f,.76f):new Color(1f,.62f,.45f),.85f);
         return roll.Passed;

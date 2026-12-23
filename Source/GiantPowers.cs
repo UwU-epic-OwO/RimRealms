@@ -48,7 +48,7 @@ public sealed partial class OriginComp
             "Cloud"=>"Teleport up to 12 cells in sight.",
             "Fire"=>"Ignite your next weapon strike for 20 extra fire damage.",
             "Frost"=>"Your next weapon strike deals 14 cold damage and slows the target for 4 seconds.",
-            "Hill"=>"Your next weapon strike staggers and stuns its target for 2 seconds.",
+            "Hill"=>"Your next weapon strike staggers and stuns its target for 2 seconds."+(ForceSaves?" Strength negates.":""),
             "Stone"=>"Reduce an incoming attack by 24 plus twice your Constitution modifier.",
             _=>"Strike an attacker within 12 cells for 20 thunder damage."
         }),
@@ -212,6 +212,7 @@ public sealed partial class OriginComp
             if(result.totalDamageDealt>0 && victim.Spawned && !victim.Dead)victim.stances.stagger.StaggerFor(240,.5f);
         }else{
             Cue(BattleCue.Strike);
+            if(victim.GetComp<OriginComp>()?.ResistsForce(this,GiantName(gift))==true)return;
             victim.stances.stunner.StunFor(120,Caster);
             victim.stances.stagger.StaggerFor(120,.35f);
         }
