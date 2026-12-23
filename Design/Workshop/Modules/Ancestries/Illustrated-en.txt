@@ -4,7 +4,7 @@ One parent is a Dragonborn. The other is a Tiefling. Their daughter has her fath
 [b]RimRealms – Ancestries[/b] brings nine inheritable D&D xenotypes to Biotech. Add the human Baseliner and you have ten ways to start a family on the Rim.
 
 [b]RimWorld 1.7   •   Requires Biotech   •   English / 简体中文[/b]
-Load order  [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] → RimWorld Core + Biotech → [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013]Vanilla Expanded Framework[/url] → [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979]RimRealms – Dungeons & Drop Pods[/url] → Ancestries
+Load order  [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] → RimWorld Core + Biotech → [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979]RimRealms – Dungeons & Drop Pods[/url] → Ancestries
 
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/e7f0c8bed30770e6840be580d2818f197ed410d2/Design/Workshop/Modules/Ancestries/Media/01.png[/img]
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/e7f0c8bed30770e6840be580d2818f197ed410d2/Design/Workshop/Modules/Ancestries/Media/roster.gif[/img]

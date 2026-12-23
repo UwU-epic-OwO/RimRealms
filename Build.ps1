@@ -17,7 +17,7 @@ if ($Benchmark) {
     if ($LASTEXITCODE) { throw 'ColonyLab compilation failed' }
     return
 }
-foreach($dependency in '2009463077\1.7\Assemblies\0Harmony.dll','2023507013\1.7\Assemblies\VEF.dll'){
+foreach($dependency in '2009463077\1.7\Assemblies\0Harmony.dll'){
     $dll=Join-Path $WorkshopDir $dependency
     if(!(Test-Path -LiteralPath $dll)){throw "Missing dependency $dll. Check -WorkshopDir."}
     $refs += "/reference:$dll"

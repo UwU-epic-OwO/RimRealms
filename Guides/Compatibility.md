@@ -10,7 +10,7 @@ The former RimDND package ID, assembly and save keys are unchanged. Replace any 
 
 ## Compatibility FAQ
 
-**Where do I download it?** [RimRealms Core on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979) · [GitHub releases](https://github.com/UwU-epic-OwO/RimRealms/releases). Core needs Harmony and Vanilla Expanded Framework (VEF). The official content packs are optional.
+**Where do I download it?** [RimRealms Core on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979) · [GitHub releases](https://github.com/UwU-epic-OwO/RimRealms/releases). Core needs Harmony. Vanilla Expanded Framework (VEF) is optional in development and required in v0.3.1. Keep VEF if another mod requires it or your save uses its content. Load it before RimRealms when present. The official content packs are optional.
 
 **Can I add RimRealms mid-save?** Yes. Back up the colony, enable [Core and its dependencies](../README.md#your-first-colony), then restart. Existing eligible pawns gain ability scores, which can change their stats even before you choose a class. Their skills, passions and backstories stay intact. Open **Attributes** on a colonist, save under a new name and reload to check your mod list. Keep the original backup for removal.
 
@@ -30,7 +30,7 @@ The former RimDND package ID, assembly and save keys are unchanged. Replace any 
 
 ## 常见问题
 
-**下载地址**　[核心模组创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979) · [GitHub 离线包](https://github.com/UwU-epic-OwO/RimRealms/releases)。核心需要 Harmony 和 VEF。两个官方扩展均为选装。
+**下载地址**　[核心模组创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979) · [GitHub 离线包](https://github.com/UwU-epic-OwO/RimRealms/releases)。核心需要 Harmony。开发版可选装 VEF，v0.3.1 仍需要 VEF。其他模组或存档用到 VEF 时请保留，并排在 RimRealms 前。两个官方扩展均为选装。
 
 **可以中途加入吗？** 可以。先备份存档，启用核心和前置模组，重启游戏。符合条件的小人会获得属性，即使没选职业也可能影响数值。技能、热情和背景保留。检查殖民者的「属性」，另存新档再读档确认。卸载时请恢复原备份。
 
@@ -39,7 +39,7 @@ The former RimDND package ID, assembly and save keys are unchanged. Replace any 
 
 - **实测联动**　Mooloh’s DnD Menagerie（17 种）、Alpha Animals（10 种）、Joe’s DnD Xenotypes、Giddy-Up 2 Continued、Facial Animation、Show Me Your Hands。只装核心也能使用这些联动。
 - **实验性兼容**　核心内置 CE 支持。弹药、弹道和近战暴击由 CE 处理。建议保留默认的等级减伤。
-- **部分支持**　Medieval Overhaul 已适配远古巨魔和两种拟形怪的法术分类。其他中世纪模组需要逐个确认。VEF 是前置，原版拓展系列各模组仍须单独验证。
+- **部分支持**　Medieval Overhaul 已适配远古巨魔和两种拟形怪的法术分类。其他中世纪模组需要逐个确认。原版拓展系列各模组仍须单独验证。
 - **尚未验证**　Dragons Descent（1.7）、RPG成长系统、边缘仙路、华夏、联合轻工、长征文化、边缘星际。多个成长系统可能叠加伤害、工作速度和生命值。请附具体工坊链接或包 ID，方便复现。
 - **能变天慧龙吗？**　暂未验证。识别物种、骑乘、变形和使用招牌技能是四件事。可变形态请以游戏内列表为准。
 - **护甲、难度等级和豁免怎么算？**　武器命中、掩体和护甲沿用环世界机制。法术豁免掷一枚 20 面骰，加上修正值，达到难度等级就算成功。例如掷出 11，加 4，刚好通过 DC 15。打开人物卡的「豁免检定」可查看记录。

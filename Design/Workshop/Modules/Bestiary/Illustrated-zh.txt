@@ -4,7 +4,7 @@
 [b]RimRealms · 怪物图鉴[/b] 带来了八种《龙与地下城》（D&D）怪物和四种野生天穹龙。有的就住在你家围墙外面，有的只是路过，还有几位正等着你开门。
 
 [b]RimWorld 1.7   •   无需 DLC   •   English / 简体中文[/b]
-加载顺序：[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] → RimWorld Core → [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013]Vanilla Expanded Framework[/url] → [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979]RimRealms – Dungeons & Drop Pods[/url] → Bestiary
+加载顺序：[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] → RimWorld Core → [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979]RimRealms – Dungeons & Drop Pods[/url] → Bestiary
 
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/e7f0c8bed30770e6840be580d2818f197ed410d2/Design/Workshop/Modules/Bestiary/Media/zh01.png[/img]
 [b]枭熊[/b]一把抱住猎人，[b]冬狼[/b]一口寒气喷中半条防线，[b]蛇蜥[/b]跟小人对个眼就能让他动弹不得。这三种都能驯服。学会攻击以后，就轮到来袭的海盗头疼了。

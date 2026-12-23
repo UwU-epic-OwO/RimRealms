@@ -6,7 +6,7 @@ using Verse;
 
 namespace RimDND;
 
-// Development probe only. Keep the shipped assembly independent of both frameworks.
+// Development probe only. VEF is optional in both builds.
 internal static class FrameworkChecks
 {
     // Observe one pawn only. Run in the isolated process that exits after ConditionTest.
@@ -38,9 +38,11 @@ internal static class FrameworkChecks
         report("Load order "+string.Join(" > ",order));
         int harmony=order.IndexOf("brrainz.harmony"),core=order.IndexOf("ludeon.rimworld"),
             vef=order.IndexOf("oskarpotocki.vanillafactionsexpanded.core");
-        check(harmony>=0 && harmony<core && core<vef && vef<order.IndexOf("rimdnd.attributes"),"Framework load order");
+        int rr=order.IndexOf("rimdnd.attributes");
+        check(harmony>=0 && harmony<core && core<rr && (vef<0 || core<vef && vef<rr),"Framework load order");
+        check((OptionalShields.Physical!=null)==(vef>=0) && (OptionalShields.Bubble!=null)==(vef>=0),"Optional VEF shield types");
         var assemblies=AppDomain.CurrentDomain.GetAssemblies();
-        foreach(string name in new[]{"0Harmony","HarmonyMod","VEF","MVCF"}){
+        foreach(string name in new[]{"0Harmony","HarmonyMod"}){
             var asm=assemblies.Single(a=>a.GetName().Name==name);
             report("Loaded "+asm.GetName().FullName);
         }

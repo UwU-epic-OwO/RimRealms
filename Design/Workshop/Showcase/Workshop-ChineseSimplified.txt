@@ -5,7 +5,7 @@
 [b]RimRealms · 地下城与空投舱[/b]让你在《环世界》里玩《龙与地下城》（D&D / DnD）。医生能隔着火线救人，矿工能变成熊堵门。没跑过团也能玩。
 
 [b]12 个职业 · 70 个子职 · 20 级 · 法术书 364 项[/b]
-环世界 1.7 · 简体中文 / English · 需要 Harmony 和 VEF · 核心无需 DLC
+环世界 1.7 · 简体中文 / English · 需要 Harmony · 核心无需 DLC
 [b]老档先备份再加。[/b]CE、中世纪大修、种族和生物联动见下方问答。
 [url=https://youtu.be/KJo929rToOY]预告片[/url] · [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/QuickStart.zh-Hans.md]中文入门[/url] · 交流 QQ 群 177795546
 
@@ -43,7 +43,10 @@
 
 [h2]常见问题 · 入门与存档[/h2]
 [b]要装什么？怎么排序？[/b]
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] → 本体及已启用的 DLC → [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013]Vanilla Expanded Framework[/url] → RimRealms 核心 → 可选扩展。
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] → 本体及已启用的 DLC → RimRealms 核心 → 可选扩展。
+
+[b]必须装 VEF 吗？[/b]
+不需要。装了 VEF 的话，排在 RimRealms 前面即可。
 
 [b]能中途加装或移除吗？[/b]
 可以中途加入，先备份。小人获得属性，保留技能、热情和背景。另存后读档确认。卸载请恢复备份。

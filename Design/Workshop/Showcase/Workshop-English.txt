@@ -5,7 +5,7 @@
 [b]RimRealms – Dungeons & Drop Pods[/b] brings Dungeons & Dragons (D&D / DnD) to RimWorld in real time. Your doctor can heal across a firing line. Your miner can hold a doorway as a bear.
 
 [b]12 classes • 70 subclasses • 20 levels • 364 spellbook entries[/b]
-RimWorld 1.7 • English / 简体中文 • Harmony + VEF • No DLC required
+RimWorld 1.7 • English / 简体中文 • Requires Harmony • No DLC required
 [b]Works mid-save.[/b] Back up first. See the FAQ for Joe’s, Menagerie, Alpha Animals, Medieval Overhaul and CE.
 [url=https://youtu.be/KJo929rToOY]Watch the trailer[/url] · [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/README.md]Player guides[/url]
 
@@ -44,7 +44,10 @@ With Bestiary and Giddy-Up, tame an adult Skywyrm, train Attack and use the moun
 
 [h2]FAQ • Getting started[/h2]
 [b]What do I need?[/b]
-Load [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] → RimWorld + active DLC → [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013]Vanilla Expanded Framework[/url] → RimRealms Core → optional packs.
+Load [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] → RimWorld + active DLC → RimRealms Core → optional packs.
+
+[b]Do I need Vanilla Expanded Framework?[/b]
+No. If you use VEF, load it before RimRealms.
 
 [b]Can I add Core mid-save?[/b]
 Yes. Back up first. Pawns gain ability scores and keep their skills, passions and backstories. Check Attributes, save under a new name and reload. Restore the backup to uninstall.

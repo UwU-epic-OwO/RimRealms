@@ -6,7 +6,6 @@
   <supportedVersions><li>1.7</li></supportedVersions>
   <modDependencies>
     <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>https://steamcommunity.com/workshop/filedetails/?id=2009463077</steamWorkshopUrl></li>
-    <li><packageId>oskarpotocki.vanillafactionsexpanded.core</packageId><displayName>Vanilla Expanded Framework</displayName><steamWorkshopUrl>https://steamcommunity.com/workshop/filedetails/?id=2023507013</steamWorkshopUrl></li>
   </modDependencies>
   <loadAfter><li>brrainz.harmony</li><li>ludeon.rimworld</li><li>oskarpotocki.vanillafactionsexpanded.core</li></loadAfter>
   <description>Bring D&amp;D-inspired character building and magic to RimWorld. Colonists, strangers and creatures each have six ability scores. Choose among 12 classes and 70 subclasses, train during colony life and combine up to 20 character levels. Choose feats and epic boons, learn spells, and use class powers in combat. Use the Attributes tab to inspect abilities or plan the next level. Manually aimed fire spells can hit allies and start fires.

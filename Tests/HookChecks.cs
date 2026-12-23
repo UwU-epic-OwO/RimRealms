@@ -116,16 +116,25 @@ public sealed partial class OriginComp
             return hit.Amount;
         }
         var gear=Caster.apparel.WornApparel.First();
-        var bubble=new VEF.Apparels.CompShieldBubble{parent=gear};
+        var belt=new CompShield{parent=gear};
+        gear.AllComps.Add(belt);
+        check(HasShield && !PhysicalShield && Explosion()==20,"Vanilla shield belt cannot qualify for Shield Master");
+        gear.AllComps.Remove(belt);
+        if(OptionalShields.Physical!=null){
+        var bubble=(ThingComp)Activator.CreateInstance(OptionalShields.Bubble);
+        bubble.parent=gear;
         gear.AllComps.Add(bubble);
         check(HasShield && !PhysicalShield && Explosion()==20,"VEF energy shield cannot qualify for Shield Master");
         gear.AllComps.Remove(bubble);
-        var offhand=new VEF.Apparels.CompShield{parent=gear,equippedOffHand=true};
+        var offhand=(ThingComp)Activator.CreateInstance(OptionalShields.Physical);
+        offhand.parent=gear;
+        OptionalShields.Equipped.SetValue(offhand,true);
         gear.AllComps.Add(offhand);
         check(!HasShield && PhysicalShield && Explosion()==10,"VEF off-hand shield qualifies for Shield Master");
-        offhand.equippedOffHand=false;
+        OptionalShields.Equipped.SetValue(offhand,false);
         check(!PhysicalShield && Explosion()==20,"Stowed shields give no bonus");
         gear.AllComps.Remove(offhand);
+        }
 
         var dir=GenAdj.CardinalDirections.First(d=>SafeCell(Caster.Position+d) && SafeCell(Caster.Position+d+d));
         var p=PawnGenerator.GeneratePawn(PawnKindDefOf.Pirate,Faction.OfPirates,map.Tile);

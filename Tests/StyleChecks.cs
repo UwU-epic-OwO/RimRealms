@@ -52,8 +52,11 @@ public sealed partial class OriginComp
                 "Champion selects a distinct second style");
             build=Progression.Unpack(build.Pack());
             var gear=Caster.apparel.WornApparel.First();
-            var shield=new VEF.Apparels.CompShield{parent=gear,equippedOffHand=true};
             check(!PhysicalShield && GuardBlock(50)==(CanIntercept?10+Proficiency:0),"Protection requires a physical shield");
+            if(OptionalShields.Physical==null)return;
+            var shield=(ThingComp)Activator.CreateInstance(OptionalShields.Physical);
+            shield.parent=gear;
+            OptionalShields.Equipped.SetValue(shield,true);
             gear.AllComps.Add(shield);
             try{
             check(StyleActions().Count()==2 && GuardBlock(7)==0 && GuardBlock(18)==10+Proficiency && GuardBlock(50)==25,

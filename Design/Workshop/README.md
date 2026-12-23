@@ -1,6 +1,8 @@
 # RimRealms – Dungeons & Drop Pods
 
-## Current Core description
+## Next Core description
+
+These drafts assume the optional VEF build. Keep VEF listed for v0.3.1. After uploading the new Core, remove VEF from the Steam required items and refresh the load orders on all three pages.
 
 Use [English](Showcase/Workshop-English.txt) or [简体中文](Showcase/Workshop-ChineseSimplified.txt) for the full Steam description. The [v0.3.1 change notes](Core-v0.3.1-Steam.txt) go in the update log. [Credits](Showcase/Credits.md) are linked from both descriptions.
 

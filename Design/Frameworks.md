@@ -2,7 +2,7 @@
 
 ## Current integration
 
-Harmony and Vanilla Expanded Framework are required. Load Harmony before Core and VEF after Core, then RimRealms. Build against the Workshop copies using `Build.ps1 -WorkshopDir <294100 folder>`. The distribution contains neither framework. The save format uses vanilla primitives for toggles, timers and queued rescues.
+Harmony is required. Load Harmony before RimWorld Core. If using VEF, load it after RimWorld Core and before RimRealms. Only Harmony is referenced at build time. Run `pwsh -File Tests/OptionalShields.ps1` and repeat with `-WithVEF` in a fresh process to check the optional bridge. Build against the Workshop copy using `Build.ps1 -WorkshopDir <294100 folder>`. The distribution contains neither framework. The save format uses vanilla primitives for toggles, timers and queued rescues.
 
 * **Movement.** In `TryEnterNextPathCell` the departure check runs after doors and collisions, before the position write. A normal melee verb can still reach the pawn. A damaging Sentinel hit suspends the path follower for 120 ticks. Entry compares committed positions in the postfix. Direct position changes outside walking do not trigger attacks. Check movement replacements and mounts separately.
 * **Injuries.** At the health tracker call inside `FinalizeAndAddInjury`, check vanilla’s fatality forecast after armor and storyteller mitigation. Suppress the fatal injury and its accounting. A weak reference to the damage result groups propagation on the same pawn. This leaves other wounds and independent hits intact. Direct kills, death on downing rolls and progressive conditions bypass the wound hook.

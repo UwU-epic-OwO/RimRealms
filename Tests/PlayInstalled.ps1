@@ -5,6 +5,7 @@ param(
     [string]$GameDir='D:\Steam\steamapps\common\RimWorld',
     [ValidateSet('Core','Ancestries','Bestiary','Both')][string]$Profile='Core',
     [switch]$QuickTest,
+    [switch]$WithVEF,
     [switch]$Interactive
 )
 $ErrorActionPreference='Stop'
@@ -33,7 +34,14 @@ foreach($dir in "$game/Mods",$workshop){
 }
 $ids=@('brrainz.harmony','ludeon.rimworld')
 if($Profile -in 'Ancestries','Both'){$ids+='ludeon.rimworld.biotech'}
-$ids+=@('oskarpotocki.vanillafactionsexpanded.core','rimdnd.attributes')
+$vefId='oskarpotocki.vanillafactionsexpanded.core'
+# A previously installed Core (through v0.3.1) still needs its declared dependencies.
+if($available.ContainsKey('rimdnd.attributes')){
+    $about=Join-Path $available['rimdnd.attributes'] 'About/About.xml'
+    $installedDeps=([xml](Get-Content -LiteralPath $about -Raw)).ModMetaData.modDependencies.li.packageId
+}
+if($WithVEF -or $installedDeps -contains $vefId){$ids+=$vefId}
+$ids+='rimdnd.attributes'
 if($Profile -in 'Ancestries','Both'){$ids+='rimrealms.ancestors'}
 if($Profile -in 'Bestiary','Both'){$ids+='rimrealms.bestiary'}
 foreach($id in $ids){

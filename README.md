@@ -6,7 +6,7 @@
 
 What if your RimWorld colony was also your D&D party? Give your cook a spellbook, send a Druid to hold the door in bear form, and keep an eye out for raiders who brought their own Cleric.
 
-**In development for RimWorld 1.7.** [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979) · English and Simplified Chinese. Core requires [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077) and [Vanilla Expanded Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013). No DLC required.
+**In development for RimWorld 1.7.** [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979) · English and Simplified Chinese. Core requires [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077). [Vanilla Expanded Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013) is optional in the development build. VEF is required on v0.3.1. No DLC required.
 
 [![Time Stop suspends spells and rifle fire until the caster finishes circling the raiders](Design/Workshop/Showcase/Time-Stop.gif)](https://github.com/UwU-epic-OwO/RimRealms/releases/latest)
 
@@ -18,7 +18,7 @@ What if your RimWorld colony was also your D&D party? Give your cook a spellbook
 
 ## Your first colony
 
-1. **Install Core.** Back up your save and follow the [manual installation instructions](Guides/Development.md#manual-installation). Load Harmony, RimWorld Core, Vanilla Expanded Framework, then RimRealms. Restart the game.
+1. **Install Core.** Back up your save and follow the [manual installation instructions](Guides/Development.md#manual-installation). Load Harmony, RimWorld Core, then RimRealms. Restart the game.
 2. **Choose a class.** Select a colonist and open **Attributes → Choose class**. Your first level is free. Work and combat earn XP. Mix 12 classes across 20 levels. Choose from 70 subclasses in [v0.3.0](https://github.com/UwU-epic-OwO/RimRealms/releases/tag/v0.3.0).
 3. **Prepare for a raid.** Choose spells while undrafted. In battle, open **Martial**, **Spells** or **Reactions** beside Draft. Right-click a supported ability to set when it fires automatically.
 
