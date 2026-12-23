@@ -15,8 +15,10 @@ RimWorld 1.7 • English / 简体中文 • No DLC required for Core
 
 [h2]Creature and race support in Core[/h2]
 Install the matching mod. Neither expansion is required.
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2751849453]Mooloh’s DnD Menagerie[/url] (17 species) and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=1541721856]Alpha Animals[/url] (10 species). Shapechange and True Polymorph grant selected powers like the Displacer Beast’s Blur.
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3568994651]Joe’s DnD Xenotypes[/url] (Biotech) supports lineage powers, Warforged repairs and Turn Undead.
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2751849453]Mooloh’s DnD Menagerie[/url] (17 species) — Take flight as a Faerie Dragon or use a Displacer Beast’s Blur.
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=1541721856]Alpha Animals[/url] (10 species) — Breathe fire as a Forsaken Behemoth.
+Find these forms by mod name in [b]Shapechange[/b] or [b]True Polymorph[/b]. Wild Shape and ordinary Polymorph stay beast-only.
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3568994651]Joe’s DnD Xenotypes[/url] (Biotech) — Use lineage powers, repair Warforged with steel and turn hostile Undead. Joe’s Returning Soul handles their revival.
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3219596926]Medieval Overhaul[/url] has spell types for the Ancient Troll and both Mimics. Dragons Descent is unverified on 1.7.
 
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/build.png[/img]
@@ -60,22 +62,11 @@ Load [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harm
 [b]Combat Extended?[/b] Experimental. Core includes the patch. CE controls ammunition and melee criticals.
 [b]Other RPG or medieval mods?[/b] Stat bonuses may stack. VEF is required, but support varies by expansion. Please include Workshop links when asking about a combination.
 
-[b]Mid-save?[/b] Yes. Back up, check Attributes, save under a new name and reload. Older colonies can opt into combat and illness saves in World rules. Restore the backup to uninstall.
+[b]Mid-save?[/b] Yes. Back up first. Existing pawns gain ability scores and keep their skills, passions and backstories. Check Attributes, save under a new name and reload. Older colonies can opt into combat and illness saves in World rules. Restore the backup to uninstall.
 [b]Performance?[/b] Tested with 30 colonists across two maps for two in-game years. Results depend on your mod list.
 [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/Compatibility.md]Compatibility guide[/url] • [url=https://steamcommunity.com/sharedfiles/filedetails/discussions/3860218979]Bug reports and discussions[/url]
 
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/future.png[/img]
 We’re planning a custom storyteller, faction-specific adventurers, more spell effects and sounds, and an endgame crisis for parties that think they’ve seen everything.
 
-[h2]Credits[/h2]
-AI assisted coding and writing. Cover, banners and trailer title art used OpenAI image generation.
-
-Optional visuals include [url=https://steamcommunity.com/sharedfiles/filedetails/?id=1635901197]Facial Animation[/url] by Nals, [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3783859385]Pumpkin Hairstyles[/url] by Pumpkinlass and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2475965842]Show Me Your Hands[/url] by Mlie. Gameplay staged in a test colony.
-
-This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
-
-Class progression, combat and spells are adapted for RimWorld.
-
-Portions of the materials used to create this content/mod are trademarks and/or copyrighted works of Ludeon Studios Inc. All rights reserved by Ludeon. This content/mod is not official and is not endorsed by Ludeon.
-
-[url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/NOTICE.md]Rights and attribution[/url]
+[url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Design/Workshop/Showcase/Credits.md]Credits, visual mods and attribution[/url]

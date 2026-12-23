@@ -16,8 +16,10 @@
 
 [h2]核心内置的生物与种族联动[/h2]
 只需安装对应模组，无需族裔或怪物图鉴。
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2751849453]Mooloh’s DnD Menagerie[/url]（17 种）和 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=1541721856]Alpha Animals[/url]（10 种）。形体变化和完全变形术可获得部分招牌能力，比如移位兽的模糊术。
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3568994651]Joe’s DnD Xenotypes[/url]（需 Biotech）支持血脉能力、战铸体维修和驱散亡灵。
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2751849453]Mooloh’s DnD Menagerie[/url]（17 种）变成妖精龙飞上天空，或化身移位兽使用模糊术。
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=1541721856]Alpha Animals[/url]（10 种）变成 Forsaken Behemoth 喷吐烈焰。
+在[b]形体变化[/b]或[b]完全变形术[/b]中搜索模组名即可找到对应形态。荒野变形和普通变形术仍限野兽。
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3568994651]Joe’s DnD Xenotypes[/url]（需 Biotech）可使用血脉能力，用钢材修理战铸体，或驱散敌对亡灵。亡灵复活沿用 Joe 的 Returning Soul 机制。
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3219596926]Medieval Overhaul[/url] 已适配远古巨魔和两种拟形怪的法术分类。Dragons Descent 尚未在 1.7 验证。
 
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/build.png[/img]
@@ -61,27 +63,11 @@
 [b]CE 呢？[/b] 核心内置实验性兼容。弹药和近战暴击由 CE 处理。
 [b]其他成长模组[/b] 属性可能叠加，兼容性需逐个确认。
 
-[b]能中途加入吗？[/b]可以。先备份，进游戏检查属性，另存后读档确认。旧档可在世界规则开启「对旧存档也启用以上豁免」。卸载请恢复备份。
+[b]能中途加入吗？[/b]可以。先备份。已有小人会获得属性，保留技能、热情和背景。检查属性后另存新档，再读档确认。旧档可在世界规则开启「对旧存档也启用以上豁免」。卸载请恢复备份。
 [b]性能[/b] 实测 30 人、双地图运行两年。表现因模组而异。
 [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/Compatibility.md]兼容说明[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/discussions/3860218979]问题反馈与讨论[/url]
 
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/future.png[/img]
 后续计划有专属故事叙述者、更多法术音效与特效、派系冒险者和终局危机。
 
-[h2]制作与致谢[/h2]
-AI 辅助开发、文案与汉化。封面、横幅和预告片标题由 OpenAI 图像工具制作。截图和动图均为实机录制。
-
-演示用外观模组（选装）
-[list]
-[*]Nals 的 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=1635901197]Facial Animation[/url]
-[*]Pumpkinlass 的 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3783859385]Pumpkin Hairstyles[/url]
-[*]Mlie 的 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2475965842]Show Me Your Hands[/url]
-[/list]
-
-This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
-
-Class progression, combat and spells are adapted for RimWorld.
-
-Portions of the materials used to create this content/mod are trademarks and/or copyrighted works of Ludeon Studios Inc. All rights reserved by Ludeon. This content/mod is not official and is not endorsed by Ludeon.
-
-[url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/NOTICE.md]许可与署名[/url]
+[url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Design/Workshop/Showcase/Credits.md]制作、外观模组与版权声明[/url]
