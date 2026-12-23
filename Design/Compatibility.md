@@ -1,8 +1,13 @@
 # Development backlog
 
-## Combined Core update in progress
+## After v0.3.0
 
-Bundle these changes with the compatibility work and class reworks. Hold the Workshop build and GitHub release until the whole batch is verified.
+- [ ] Build a local feedback database for Bilibili reviews. Record the video, comment and parent IDs, review date, issue category, reproduction status and linked work. Deduplicate replies across reviews, track coverage gaps and keep credentials and private viewer information out of Git. Start with Creator Center comment management or an authorized export.
+- [ ] Continue the outstanding mod compatibility cases listed below after this patch. Include transformations during animated duels, provider removal and mixed saves, Simple Sidearms, HAR, Giddy-Up, CE, Anomaly and additional appearance packs.
+
+## Core v0.3.0
+
+The checked items below are included in v0.3.0. Open compatibility checks remain on the backlog.
 
 - [x] Give qualifying blast hits and sprung spike traps Dexterity saves. Keep CE fragments independent. Preserve original damage when disabled.
 - [x] Add Wisdom against shock lances, Charisma against insanity lances and Strength against Push, Forceful and Hill’s Tumble. Preserve existing saves on other control effects and ordinary medical downing.
@@ -11,7 +16,7 @@ Bundle these changes with the compatibility work and class reworks. Hold the Wor
 - [x] Complete the [martial](MartialBonusAudit.md) and [caster](CasterBonusAudit.md) conversion lists. Keep ordinary work and proficiency bonuses in RimWorld stats. Keep regular mental breaks on their existing threshold.
 - [x] Add a Constitution save after vanilla or CE would cause new food poisoning, wound infection or incident disease. Follow the [illness review](DiseaseSaves.md), including one save per meal or wound, no replacement victims, visible feedback and old-save opt-in.
 - [ ] Review targeted psychic attacks and Anomaly possession individually. Preserve scripted incidents, natural mental states and effects with existing rolls. Test optional DLC and other mods before hooking a new source.
-- [ ] Before shipping, repeat live fragment and area attacks with CE, modded traps, hostile and friendly lances, and old colonies with mixed providers. Verify the history and floating results in both languages.
+- [ ] Follow up on live fragment and area attacks with CE, modded traps, hostile and friendly lances, and old colonies with mixed providers. Verify the history and floating results in both languages.
 
 ### Class and illness verification
 
@@ -19,7 +24,7 @@ RimWorld 1.7.5041 passed 275 checks without CE and 284 with CE, including its re
 
 ### Saving throw verification
 
-RimWorld 1.7.5041 passed 224 checks without CE and 233 with CE. The probes passed native Explosion and ExplosionCE objects through the damage worker, captured hits before injury, and triggered a real spike trap. Both lance probes forced the success branch after rolling and verified charge use and brain protection. The Paladin probe queued an adjacent attack and executed a melee counter. A copied older colony passed nine checks across two loads, including the opt-in switch and a roster comparison after resaving. These are controlled gameplay probes. Full ordnance launches and visual checks of floating results remain on the release checklist.
+RimWorld 1.7.5041 passed 224 checks without CE and 233 with CE. The probes passed native Explosion and ExplosionCE objects through the damage worker, captured hits before injury, and triggered a real spike trap. Both lance probes forced the success branch after rolling and verified charge use and brain protection. The Paladin probe queued an adjacent attack and executed a melee counter. A copied older colony passed nine checks across two loads, including the opt-in switch and a roster comparison after resaving. These are controlled gameplay probes. Full ordnance launches and visual checks of floating results remain on the compatibility backlog.
 
 ## Core compatibility priorities
 
@@ -32,8 +37,8 @@ RimWorld 1.7.5041 passed 224 checks without CE and 233 with CE. The probes passe
 - [ ] Review stowed weapon selection with Simple Sidearms once a supported 1.7 version is available. Check changes of shape during an ongoing Melee Animation sequence.
 - [ ] Test unloading a provider from a disposable world. Review additional species individually. Dragons Descent still needs a compatible 1.7 build for live testing.
 - [ ] **Cross-mod review.** Repeat mixed-colony tests with creature and xenotype providers, HAR, CE, Giddy-Up, appearance and equipment mods. Cover load order, duplicates, downing, caravan travel, resurrection, save and reload. Track provider versions and verified combinations separately.
-- [ ] **Old-save regression gate.** Load copies of the last public Core release and older colonies with unchanged dependencies, including classed pawns, pending resources, injuries and active effects. Verify choices and health mode before and after a second save. Keep original saves untouched.
-- [ ] Repeat the [illness compatibility checks](DiseaseSaves.md#verification) on a larger mixed colony before release.
+- [ ] **Additional old-save regression coverage.** Load copies of the last public Core release and older colonies with unchanged dependencies, including classed pawns, pending resources, injuries and active effects. Verify choices and health mode before and after a second save. Keep original saves untouched.
+- [ ] Repeat the [illness compatibility checks](DiseaseSaves.md#verification) on a larger mixed colony.
 
 ### Old-save check for healing and senses
 

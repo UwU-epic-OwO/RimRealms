@@ -1,0 +1,27 @@
+[b]RimRealms Core v0.3.0 – 70 subclasses, saving throws and creature powers[/b]
+
+[b]Only Core needs updating.[/b] Ancestries and Bestiary use the new rules in Core. Their downloads are identical to v0.2.2.
+
+• Choose from 70 subclasses across 12 classes, including 22 new paths. Wizards can now specialize in Conjuration, Enchantment, Necromancy or Transmutation, or take up Bladesinging.
+• Class features now respond to combat events and use more of your ability scores. Adjust critical hits and ranged evasion in the settings. Hover over a rule to see what it changes.
+• Dodge explosions and sprung spike traps, resist psychic lances and fight off food poisoning, wound infections and disease outbreaks. Floating results and the save history show when a roll helped.
+• Search Shapechange and True Polymorph by creature, mod or power. Fly as a skywyrm, breathe a Faerie Dragon’s euphoric mist or slip past attacks as a Displacer Beast. Wild Shape and ordinary Polymorph still require beasts.
+• Dragonborn breath now uses Constitution to set the save difficulty. Bestiary encounters can draw on the expanded subclass roster. Updated spell menus, creature graphics, appearance mod support and Simplified Chinese text.
+
+[b]Existing colonies[/b] — Back up your save before updating. Older colonies keep their previous hazard and illness rules unless you enable the older-colony option. Experimental body-part health is available only when starting a new colony.
+
+[b]Installation[/b] — Requires RimWorld 1.7, Harmony and Vanilla Expanded Framework. For manual installs, replace the existing Core folder and avoid enabling a second Workshop copy. Ancestries requires Biotech. Combat Extended compatibility remains experimental.
+
+[b]简体中文 · 核心模组 v0.3.0[/b]
+
+[b]只需更新核心模组。[/b] 族裔和怪物图鉴共用核心模组中的新机制，两个扩展包的下载内容与 v0.2.2 完全相同。
+
+• 新增 22 个子职，12 个职业现有 70 个子职可选。法师新增咒法、惑控、死灵、变化四个学派和剑咏者。
+• 更多职业特性会在战斗中触发，效果也会随属性调整。暴击和远程闪避可单独设置，鼠标悬停即可查看各项规则的说明。
+• 角色可通过豁免减轻爆炸和尖刺陷阱的伤害，抵抗心灵冲击枪和心灵狂乱枪，并尝试避免食物中毒、伤口感染和疫病。可通过头顶浮字和豁免记录查看结果。
+• 使用形体变化或完全变形术时，可按生物、模组或能力搜索形态。化身天穹龙飞越战场，用妖精龙的吐息让同伴心情愉悦，或利用移位兽的幻象躲避攻击。荒野形态和普通变形术仍限野兽。
+• 龙裔吐息的豁免难度现在受体质影响。怪物图鉴遭遇中的冒险者也有了更多子职选择。改进了法术菜单、生物外观、外观模组兼容性及简体中文翻译。
+
+[b]旧存档[/b] — 更新前请备份。旧殖民地默认沿用原有的环境伤害与疾病规则，可在设置中主动开启新豁免。实验性的部位生命值模式仅限新建殖民地时选择。
+
+[b]安装[/b] — 需要 RimWorld 1.7、Harmony 和 Vanilla Expanded Framework。手动安装时请替换旧版核心文件夹，避免同时启用本地版和创意工坊版。族裔扩展需要 Biotech。Combat Extended 兼容性仍处于实验阶段。

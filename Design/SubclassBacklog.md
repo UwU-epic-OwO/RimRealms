@@ -1,6 +1,6 @@
 # Core subclass expansion
 
-The [development roster](../CLASS_GUIDE.md) now covers 70 subclasses. The 48 from the [2024 Player’s Handbook](https://www.dndbeyond.com/sources/dnd/phb-2024) retain their existing save identifiers. The 22 additions below are RimWorld adaptations. Their exact mechanics and cooldowns are in the guide.
+The [Core roster](../CLASS_GUIDE.md) now covers 70 subclasses. The 48 from the [2024 Player’s Handbook](https://www.dndbeyond.com/sources/dnd/phb-2024) retain their existing save identifiers. The 22 additions below are RimWorld adaptations. Their exact mechanics and cooldowns are in the guide.
 
 ## First milestone — Wizard
 
@@ -11,7 +11,7 @@ The [development roster](../CLASS_GUIDE.md) now covers 70 subclasses. The 48 fro
 - [x] Bladesinger. Activate Bladesong with a melee weapon, no torso armor and no physical shield. Weave spells into melee hits. Song of Defense is off until enabled because it spends slots.
 - [x] The four new school specialists cast their own school 25% faster. The normal Wizard preparation table still applies.
 
-## Before the combined release
+## v0.3.0 verification
 
 - [x] Check 22 level tracks, progression serialization, recruitment rebuilds, unique commands, English and Simplified Chinese keys, and the 70-subclass spell menu scan.
 - [x] Exercise Wizard transposition, echo dismissal, held-slot recovery, selectable stone factors, free casting, reaction recovery and Bladesong equipment gates in a temporary colony.
