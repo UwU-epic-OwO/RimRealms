@@ -61,11 +61,87 @@ public sealed partial class GameProbe
         CheckLongevity(p,id,factor,check);
         check(Mathf.Approximately(p.GetStatValue(StatDefOf.LifespanFactor),1f),id+" avoids double lifespan scaling");
     }
+    void AlliedChecks(bool reload,Map map,Func<IntVec3> spot,Action<bool,string> check){
+        var errors=LanguageDatabase.activeLanguage.loadErrors;
+        if(errors?.Count>0)System.IO.File.WriteAllLines(System.IO.Path.Combine(GenFilePaths.SaveDataFolderPath,"provider-translations.txt"),errors);
+        var cases = new (string Race, string Heritage, string ActionId)[]
+        {
+            ("Ratkin", "Ratkin", "warrenRun"),
+            ("Milira_Race", "Milira", "dawnMantle"),
+            ("Wolfein_Race", "Wolfein", "packHowl")
+        };
+        foreach(var (race,family,id) in cases){
+            var kind=DefDatabase<PawnKindDef>.AllDefs.FirstOrDefault(k=>k.race?.defName==race && k.RaceProps.Humanlike &&
+                !k.defName.ToLowerInvariant().Contains("leader"));
+            check(kind!=null,"Provider kind "+race);
+            var pawn=reload?map.mapPawns.FreeColonistsSpawned.First(p=>p.def.defName==race):
+                PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind,Faction.OfPlayer,tile:map.Tile,forceGenerateNewPawn:true,
+                    canGeneratePawnRelations:false,fixedBiologicalAge:26,allowPregnant:false));
+            if(!reload)GenSpawn.Spawn(pawn,spot(),map);
+            var c=pawn.GetComp<OriginComp>();
+            check(c.HeritageName==family && c.Families.Single()==family && c.HeritageLocked,"Native HAR family "+family);
+            var action=c.Actions().Single(a=>a.Id==id);
+            check(!action.Name.StartsWith("RR_") && !action.Description.Contains("RR_"),"Translated "+action.Name);
+            if(!reload){
+                check(action.Disabled==null && c.Charges(id,2)==2,"Ready "+id+" "+action.Disabled);
+                action.Use();
+                action.Use();
+            }
+            check(c.Charges(id,2)==1,"Single use "+id);
+            check(family switch{
+                "Ratkin"=>c.AlliedFactor("MoveSpeed")==1.75 && c.AlliedFactor("MiningSpeed")==1.2,
+                "Milira"=>c.AlliedFactor("ResearchSpeed")==1.2 && c.Actions().Single(a=>a.Id==id).Disabled!=null,
+                _=>c.AlliedFactor("MeleeDamageFactor")==1.35
+            },"Active "+id);
+        }
+        if(!Heritage.NativeEnabled)return;
+        var elf=reload?map.mapPawns.FreeColonistsSpawned.First(p=>p.genes?.Xenotype?.defName=="RR_Elf"):
+            PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist,Faction.OfPlayer,tile:map.Tile,
+                forceGenerateNewPawn:true,fixedBiologicalAge:26,forcedXenotype:DefDatabase<XenotypeDef>.GetNamed("RR_Elf")));
+        if(!reload)GenSpawn.Spawn(elf,spot(),map);
+        var origin=elf.GetComp<OriginComp>();
+        if(!reload)check(origin.ChoosePath("Elf","Drow"),"Choose Drow");
+        check(origin.Lineage("Elf")=="Drow" && origin.FolkFactor("RestRateMultiplier")==2,"Elven Trance");
+        var skin=elf.story.SkinColor;
+        var hair=elf.story.HairColor;
+        check(skin==(Color)new Color32(85,73,102,255) && hair==(Color)new Color32(235,234,244,255),"Drow appearance");
+        origin.naturalColors=true;
+        bool Different(Color a,Color b)=>Mathf.Abs(a.r-b.r)+Mathf.Abs(a.g-b.g)+Mathf.Abs(a.b-b.b)>.01f;
+        check(Different(skin,elf.story.SkinColor) && Different(hair,elf.story.HairColor),$"Reveal original colors {elf.story.SkinColor} {elf.story.HairColor}");
+        origin.naturalColors=false;
+        Pawn Native(string name){
+            if(reload)return map.mapPawns.FreeColonistsSpawned.First(p=>p.genes?.Xenotype?.defName=="RR_"+name);
+            var p=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist,Faction.OfPlayer,tile:map.Tile,
+                forceGenerateNewPawn:true,fixedBiologicalAge:26,forcedXenotype:DefDatabase<XenotypeDef>.GetNamed("RR_"+name)));
+            GenSpawn.Spawn(p,spot(),map);
+            return p;
+        }
+        var angel=Native("Aasimar").GetComp<OriginComp>();
+        var halo=angel.Actions().Single(a=>a.Id=="haloLight");
+        if(!reload)halo.Use();
+        angel.UpdateHalo();
+        check(angel.HaloLit,"Halo illuminates cell");
+        halo.Use();
+        check(!angel.HaloLit,"Halo releases glow handle");
+        halo.Use();
+        var drake=Native("Dragonborn");
+        var scales=drake.GetComp<OriginComp>();
+        if(!reload){
+            float before=drake.GetStatValue(StatDefOf.ComfyTemperatureMin,cacheStaleAfterTicks:0);
+            check(scales.ChoosePath("Dragonborn","Silver"),"Choose silver scales");
+            check(Mathf.Approximately(before-20,drake.GetStatValue(StatDefOf.ComfyTemperatureMin,cacheStaleAfterTicks:0)),"Cold tolerance");
+        }
+        check(scales.ScaleClimate(true)==-20 && scales.ScaleClimate(false)==0,"Cold affinity persists");
+        CharacterSheet.Open(elf,SheetPage.Creature);
+        var tab=InspectTabManager.GetSharedInstance(typeof(AttributeTab));
+        HarmonyLib.AccessTools.Field(typeof(AttributeTab),"page").SetValue(tab,3);
+    }
     void HeritageChecks(bool reload,Action<bool,string> check,Action<string> log){
         var map=Find.CurrentMap;
         XenotypeDef Def(string id)=>id=="Human"?XenotypeDefOf.Baseliner:DefDatabase<XenotypeDef>.GetNamed("RR_"+id);
         IntVec3 Spot()=>GenRadial.RadialCellsAround(map.mapPawns.FreeColonistsSpawned.First().Position,40,true)
             .First(c=>c.InBounds(map)&&c.Standable(map)&&!c.Fogged(map)&&c.GetFirstPawn(map)==null);
+        if(GenCommandLine.CommandLineArgPassed("rrallied")){AlliedChecks(reload,map,Spot,check);return;}
         if(!reload){
             var people=new List<Pawn>();
             foreach(string id in ancestries){

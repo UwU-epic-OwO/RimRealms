@@ -119,6 +119,8 @@ public sealed partial class OriginComp
             if(!genes.HasEndogene(def))genes.AddGene(def,false);
         genes.SetXenotypeDirect(next);
         chosenFamily=chosenPath=null;
+        naturalColors=false;
+        RefreshPalette();
         trayKinds=null;
         ResetPreparation();
         CharacterSheet.RefreshLineage(Caster);

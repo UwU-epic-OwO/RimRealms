@@ -8,7 +8,7 @@ function Read-GameLanguage($folder){
  $lang.keyedReplacements=[Verse.LoadedLanguage].GetField('keyedReplacements').FieldType::new()
  foreach($file in Get-ChildItem "$root/Languages/$folder/Keyed/*.xml"){
   foreach($node in ([xml](Get-Content $file -Raw -Encoding utf8)).LanguageData.ChildNodes){
-   if($node.Name -notlike 'RRText_*'){continue}
+   if($node.Name -notlike 'RRText_*' -and $node.Name -notmatch '^RR_(Ratkin|Milira|Wolfein)'){continue}
    $v=[Runtime.CompilerServices.RuntimeHelpers]::GetUninitializedObject([Verse.LoadedLanguage+KeyedReplacement])
    $v.value=$node.InnerText.Replace('\n',"`n")
    $lang.keyedReplacements.Add($node.Name,$v)
@@ -36,6 +36,16 @@ $flags=[Reflection.BindingFlags]'NonPublic,Static'
 $paths=$origin.GetField('paths',$flags).GetValue($null)
 $describe=$origin.GetMethod('HeritageText',$flags)
 foreach($family in $paths.Keys){
+ if($family -in 'Ratkin','Milira','Wolfein'){
+  Assert-Translated $family | Out-Null
+  # Provider powers use live Verse keyed strings instead of milestone templates.
+  foreach($suffix in 'Traits','Power','Auto','Effect'){
+   $key="RR_$family$suffix"
+   $value=[Verse.LanguageDatabase]::activeLanguage.keyedReplacements[$key].value
+   if(!$value -or $value -cmatch '[a-zA-Z]{2,}'){throw "Missing Chinese provider text for $key"}
+  }
+  continue
+ }
  foreach($path in $paths[$family]){
   Assert-Translated $milestones.Invoke($null,@($family,$path)) | Out-Null
   # Dragonborn also uses live Verse.Translate keys for the breath geometry.

@@ -37,6 +37,7 @@ public sealed partial class AttributeTab
             "Cloud"=>FeatureArt.Haste,"Fire"=>FeatureArt.Fireball,"Frost"=>FeatureArt.Ray,
             "Stone"=>FeatureArt.Armor,"Storm"=>FeatureArt.Bolt,_=>FeatureArt.Surge},
         "Aasimar"=>path=="Heavenly Wings"?FeatureArt.Haste:path=="Inner Radiance"?FeatureArt.Boon:FeatureArt.Evocation,
+        "Ratkin"=>FeatureArt.Haste,"Milira"=>FeatureArt.Recovery,"Wolfein"=>FeatureArt.Style,
         "Tabaxi"=>FeatureArt.Haste,"Loxodon"=>48,"Shifter"=>FeatureArt.Surge,
         "Dwarf"=>FeatureArt.Armor,"Orc"=>FeatureArt.Surge,"Halfling"=>48,
         "Human"=>path=="Scholar"?FeatureArt.Book:path=="Scout"?FeatureArt.Haste:FeatureArt.Training,
@@ -69,7 +70,9 @@ public sealed partial class AttributeTab
         OverviewWash(toggle,Mouse.IsOver(toggle)?Selected:Panel);
         Label(toggle.x,toggle.y,toggle.width,31,anatomy?"‹   Lineage":"Creature details   ›",Gold,Center);
         if(Widgets.ButtonInvisible(toggle)){anatomy=!anatomy;scroll=Vector2.zero;}
-        Label(area.x+8,area.y,area.width-175,31,Ancestry.Of(p).Concept+"   ·   "+(p.genes.XenotypeLabelCap??""),Gold);
+        string titleText=AlliedFolk.Family(p.def)!=null?p.def.LabelCap.ToString():
+            Ancestry.Of(p).Concept+"   ·   "+(p.genes?.XenotypeLabelCap.ToString()??"");
+        Label(area.x+8,area.y,area.width-175,31,titleText,Gold);
         area.yMin+=37;
         if(anatomy){CreaturePanel(area,c);return;}
         if(!families.Contains(previewFamily) || !c.OptionsForFamily(previewFamily).Contains(previewPath)){
@@ -108,7 +111,14 @@ public sealed partial class AttributeTab
         else if(c.ExternalHeritage)detail+="\n\nYour xenotype supplies its own genes and biological defenses.";
         float longevity=Longevity.Factor(p);
         if(longevity>1)detail+="\n\n"+"RR_AdultLongevity".Translate(longevity.ToString("0.###"));
-        detail+="\n\n"+Milestones(previewFamily,previewPath);
+        if(previewFamily=="Aasimar" && c.HasHalo)detail+="\n\n"+"RR_HaloEffect".Translate();
+        if(live && c.ScaleClimate(true)<0)detail+="\n\n"+"RR_ColdScales".Translate();
+        if(live && c.ScaleClimate(false)>0)detail+="\n\n"+"RR_WarmScales".Translate(c.ScaleClimate(false));
+        if(previewFamily=="Elf")detail+="\n\n"+"RR_ElfTrance".Translate();
+        if(previewFamily=="Gnome")detail+="\n\n"+("RR_Gnome"+previewPath).Translate();
+        if(AlliedFolk.Known(previewFamily))
+            detail+="\n\n<b>"+AlliedFolk.Text(previewFamily,"Power")+"</b>\n"+AlliedFolk.Text(previewFamily,"Effect")+"\n"+"RR_AlliedUses".Translate();
+        else detail+="\n\n"+Milestones(previewFamily,previewPath);
         if(families.Length>1)detail+="\n\nChoose one tradition. Inherited genes from both parents remain in effect.";
         var body=new Rect(x,y+70,w,Math.Max(46,area.height-121));
         Text.Font=GameFont.Small;Text.Anchor=TextAnchor.UpperLeft;Text.WordWrap=true;
@@ -124,6 +134,11 @@ public sealed partial class AttributeTab
             OverviewWash(apply,ready && Mouse.IsOver(apply)?Selected:Panel);
             Label(x,bottom,w,38,ready?"Commit to "+previewPath+"   ·   Permanent":"Undraft and leave combat to choose",ready?Gold:Muted,Center);
             if(ready && Widgets.ButtonInvisible(apply))c.ChoosePath(previewFamily,previewPath);
+        }else if(live && c.HasPalette){
+            var colors=new Rect(x,bottom,w,38);
+            OverviewWash(colors,Mouse.IsOver(colors)?Selected:Panel);
+            Label(x,bottom,w,38,(c.naturalColors?"RR_RestorePalette":"RR_OriginalColors").Translate(),Gold,Center);
+            if(Widgets.ButtonInvisible(colors)){c.naturalColors=!c.naturalColors;c.RefreshPalette();}
         }else Label(x,bottom,w,38,live?"Active   ·   See ability trays for powers":"Preview only",Muted,Center);
     }
 }

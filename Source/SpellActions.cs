@@ -58,6 +58,7 @@ public sealed partial class OriginComp
 
     public override void PostDeSpawn(Map map, DestroyMode mode)
     {
+        ClearHalo();
         // A short airborne transfer stays on this map. It is not a departure.
         if(launchingLeap){base.PostDeSpawn(map,mode);return;}
         ClearConditions();

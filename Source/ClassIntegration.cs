@@ -106,7 +106,7 @@ public sealed partial class OriginComp
             ExposeCombat();
             if(Scribe.mode==LoadSaveMode.LoadingVars && suspendedClass==null && origin!=null)ApplySpent(origin);
         }
-        else if(Heritage.Enabled && Caster.def==ThingDefOf.Human){
+        else if(Heritage.Enabled && Caster.def==ThingDefOf.Human || AlliedFolk.Family(Caster.def)!=null){
             ExposeBook();
             Scribe_Deep.Look(ref spells,"rimDndSpells");
             ExposePolicies();
@@ -204,6 +204,7 @@ public sealed partial class OriginComp
     }
     public override void CompTickInterval(int delta)
     {
+        if(haloEnabled || HaloLit)UpdateHalo();
         TickConditions();
         // Even wild animals can carry magic. Test each effect's own state in
         // dispatch order so an earlier callback can still activate a later one.
@@ -354,6 +355,7 @@ public sealed class ClassPart : StatPart
         guidance=c.PersonalStatFactor(parentStat.defName,guidance);
         if(Heritage.Enabled && pawn.def==ThingDefOf.Human)
             guidance*=c.FolkFactor(parentStat.defName)*c.GiantFactor(parentStat.defName)*c.JoeFactor(parentStat.defName);
+        if(c.HasAlliedEffects)guidance*=c.AlliedFactor(parentStat.defName);
         if(!c.Active || c.LostTraining)return guidance;
         // HealthScale already makes each injury proportionally smaller in experimental colonies.
         if(parentStat.defName=="IncomingDamageFactor" && SetupControls.BodyHealth)guidance*=c.BodyMultiplier;

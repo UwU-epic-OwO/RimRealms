@@ -63,7 +63,7 @@ public sealed partial class AttributeTab : ITab
         GUI.DrawTexture(new Rect(26,16,80,80),PortraitsCache.Get(p,new Vector2(96,96),Rot4.South,cameraZoom:zoom));
         string role=p.story?.Adulthood?.TitleCapFor(p.gender) ?? p.story?.Childhood?.TitleCapFor(p.gender) ?? p.def.LabelCap.ToString();
         int age=p.ageTracker.AgeBiologicalYears;
-        string years=age==0 ? "Under a year" : age==1 ? "1 year" : age+" years";
+        string years=age==0 ? DisplayText.Get("Under a year") : age==1 ? DisplayText.Get("1 year") : "RR_PawnYears".Translate(age).ToString();
         float start=w*.42f;
         Label(111,22,start-120,34,p.LabelShortCap.ToString(),Gold,TextAnchor.MiddleLeft,Large,raw:true);
         Label(112,57,start-120,25,role+"   ·   "+years,Muted);

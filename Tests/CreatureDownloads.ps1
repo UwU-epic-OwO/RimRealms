@@ -1,7 +1,7 @@
 # Anonymous Workshop fixtures for the mixed-colony suite. No subscriptions or game profile changes.
 [CmdletBinding()]
 param(
-    [ValidateSet('3568994651','2925432336','2920751126','1541721856','2026992161','2751849453')]
+    [ValidateSet('839005762','2988801276','1578693166','3256974620','3473140562','3568994651','2925432336','2920751126','1541721856','2026992161','2751849453')]
     [string[]] $Items = @('3568994651','2925432336','2920751126','1541721856','2751849453'),
     [switch] $Experimental,
     [switch] $Offline

@@ -31,6 +31,7 @@ internal readonly struct Ancestry
 
     internal static string Mapped(Def d){
         if(d==null || Creatures.Conflict(d))return null;
+        if(d is ThingDef t && AlliedFolk.Family(t) is string ally)return ally;
         if(Creatures.Mapping(d) is { } profile)return profile.concept;
         return d is XenotypeDef && string.Equals(d.modContentPack?.PackageIdPlayerFacing,Joe,StringComparison.OrdinalIgnoreCase)
             && joeLineages.TryGetValue(d.defName,out var concept)?concept:null;
@@ -51,7 +52,7 @@ internal readonly struct Ancestry
         pawn=p;
         var genes=ModsConfig.BiotechActive?p.genes:null;
         var x=genes?.Xenotype;
-        var heritage=Mapped(x);
+        var heritage=AlliedFolk.Family(p.def)==null?Mapped(x):null;
         // Keep an unrecognized alien body visible even if its gene tracker
         // defaults to Baseliner. Custom and hybrid names are display only.
         bool useXeno=heritage!=null || (p.def==ThingDefOf.Human && x!=null && x!=XenotypeDefOf.Baseliner);

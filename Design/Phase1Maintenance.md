@@ -23,7 +23,11 @@ The native RimWorld 1.7 Biotech roster now has the following endogene totals. Hy
 - At biological age 18, aging slows by the listed factor. An Elf takes six normal adult years to age one biological year. Birthdays, age-related illness and fertility still use biological age. Chronological age and existing birthdays stay intact. The vanilla lifespan stat gets no second multiplier. An active aging curve or longevity gene takes precedence.
 - Each genetic parent contributes half their adult multiplier. A Dwarf and Elf have a child with a 4.75× multiplier regardless of the surrogate, growth vat or tradition chosen later. Other providers contribute 1× to this calculation and retain their own genes. Old hybrid records use genetic parents when possible, then equal shares for the distinct recorded origins. Ambiguous origins with external providers count as 1× in that fallback.
 - The three levels of ancestral metabolism share an exclusion tag. They have an archite cost and cannot enter ordinary gene extraction or random genepacks. A one-time upgrade supplies the matching gene to intact native genomes, including pawns carrying xenogerms. It leaves hybrids and edited endogenes alone.
-- Follow-up checks include third-party aging systems, resurrection and transformation. Future trait candidates include elemental temperature tolerance, distinct crafting bonuses and a controllable halo.
+- Follow-up checks include third-party aging systems, resurrection and transformation. Active ember scales now provide lineage-dependent thermal tolerance. Gnomes have distinct work bonuses and Aasimar can toggle the halo gene’s light.
+
+### Optional alien races
+
+Run `Tests/CreatureDownloads.ps1 -Items 839005762,2988801276,1578693166,3256974620,3473140562` with the IDs passed as strings in PowerShell. Use Harmony, Royalty, Biotech, HAR, Ancot Library, NewRatkinPlus, Milira, Wolfein and Core. Test with and without both RimRealms add-ons. Run the smoke build with `-quicktest -rimdndclass -rrframeworks -rrheritage -rrpaths -rrallied`, then replace `-quicktest` with `-rrmoduleload -rimdndreload` in the same isolated profile. The native checks include color restoration, Halo Light and Silver Dragonborn temperature tolerance.
 
 ## Pack boundaries
 

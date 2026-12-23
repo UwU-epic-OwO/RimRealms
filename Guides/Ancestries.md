@@ -6,6 +6,20 @@ Optional content pack for Biotech. See the [Core compatibility guide](Compatibil
 
 [Playable ancestries](#playable-ancestries) · [Lineages and abilities](#lineages-and-abilities)
 
+## Workshop ancestries in Core (development branch)
+
+Install a race mod with its own dependencies. Core recognizes the actual race definition on existing and newly generated pawns. You can play these three homebrew traditions without RimRealms Ancestries or Bestiary. The original mods handle their bodies, visuals, factions, reproduction and existing abilities.
+
+| Provider | Colony trait | Martial power |
+|---|---|---|
+| [NewRatkinPlus](https://steamcommunity.com/sharedfiles/filedetails/?id=1578693166) | Warren Keeper speeds mining and plant work by 20%. | **Warren Run** gives 75% faster movement and 35% less incoming damage for 6 seconds. |
+| [Milira Race](https://steamcommunity.com/sharedfiles/filedetails/?id=3256974620) | Celestial Scholar speeds research by 20%. | **Dawn Mantle** grants 8 temporary HP per proficiency point for 30 seconds. Only the higher temporary HP pool applies. Milian machines are excluded. |
+| [Wolfein Race](https://steamcommunity.com/sharedfiles/filedetails/?id=3473140562) | Long Stride increases movement speed by 8%. | **Pack Howl** gives the caller and standing, visible allies of their faction within 8 cells 35% more melee damage for 12 seconds. Multiple howls refresh the effect. |
+
+Open **Attributes → Ancestry** to inspect your tradition. Use the **Martial** tray to activate a power or right-click to configure automatic use. Each power has uses equal to proficiency (minimum two). Each use recovers separately after 24 colony hours.
+
+**中文说明**　安装相应种族及其前置后，核心模组会识别现有和新生成的角色，无需安装血脉或图鉴扩展。鼠族擅长采矿和种植，可用「鼠巢疾奔」脱险。米莉拉研究速度更快，可用「破晓护幕」保护自己。沃芬族跑得更快，可用「群狼长啸」强化附近友军的近战伤害。打开属性页查看血脉，在武技栏右键设置自动使用。
+
 ## Playable ancestries
 
 **RimRealms – Ancestries** is an optional Biotech add-on. Install the [RimRealmsAncestors folder](../Addons/RimRealmsAncestors) beside the main mod in the game's Mods directory and enable it after RimRealms. Select a xenotype marked **(RimRealms)** while choosing starting colonists. Keep the module enabled for saves using it. Humans use the standard **Baseliner** option.
@@ -43,6 +57,10 @@ Starting choices, existing pawns, children and other mods’ own generation stay
 
 Open **Attributes → Ancestry** to compare powers and commit to a lineage. Use **Creature details** on the same page for anatomy, genes and damage defenses. A single-ancestry pawn starts with a working default. You can confirm it or choose a different path once, while undrafted and out of combat. Commitment is permanent. Gaining a class is optional for starting powers. Later unlocks use total character level across all classes.
 
+**Development build** · Committing a native Elf, Tiefling or Dragonborn changes its colors. Drow have dusky skin and pale hair. Switch back to original colors at the bottom of the active lineage page. Hybrids and other providers keep their own palettes. Active ember scales extend heat tolerance by 15°C for fire Dragonborn or 10°C for Infernal Tieflings. Cold Dragonborn gain 20°C of cold tolerance.
+
+Adult aging slows from biological age 18. One adult biological year takes 6 normal years for an Elf, 4 for a Gnome, 3.5 for a Dwarf, 1.75 for a Halfling or Aasimar and 1.25 for a Tiefling. Hybrid children average the two genetic parents. The native roster has neutral metabolism except for Orcs and Goliaths at −1. Hybrid metabolism depends on the inherited genes.
+
 ![Goliath lineage selection](../Screenshots/LineageChoices.png)
 
 | Ancestry | Choices and powers |
@@ -51,11 +69,11 @@ Open **Attributes → Ancestry** to compare powers and commit to a lineage. Use 
 | Dwarf | Dwarven Toughness reduces incoming damage. Stonecunning doubles mining speed and reveals nearby hidden threats. |
 | Halfling | Luck rerolls a natural 1 on saves. Brave helps with fear. Nimbleness halves trap spring chance. |
 | Orc | Adrenaline Rush grants speed and temporary protection. Relentless Endurance can mend fresh wounds on collapse. It cannot undo instant death. |
-| Aasimar | Light and Healing Hands. At level 3, reveal Heavenly Wings, Inner Radiance or Necrotic Shroud. |
+| Aasimar | Light and Healing Hands. Toggle an inherited halo in the Martial tray for a moving 5-cell light that dims during invisibility. At level 3, reveal Heavenly Wings, Inner Radiance or Necrotic Shroud. |
 | Goliath | Choose Cloud, Fire, Frost, Hill, Stone or Storm. Large Form unlocks at level 5. |
 | Dragonborn | Choose among ten dragon lineages and five damage types. Red retains Biotech’s Fire Spew. Other native lineages use one matching breath in the Martial tray. Flight unlocks at level 5. |
-| Elf | High, Wood or Drow spell progression, charm save advantage and protection from magical sleep. The Low Sleep gene represents trance. |
-| Gnome | Forest or Rock magic and advantage on Intelligence, Wisdom and Charisma saves. |
+| Elf | High, Wood or Drow spell progression, charm save advantage and protection from magical sleep. Trance doubles rest recovery. Low Sleep separately reduces how quickly rest drains. |
+| Gnome | Forest or Rock magic and advantage on Intelligence, Wisdom and Charisma saves. Forest increases taming chance by 25%. Rock increases construction speed by 25%. |
 | Tiefling | Infernal, Abyssal or Chthonic magic, with fire, poison or necrotic resistance respectively when ember scales are active. |
 
 **Dragonborn breath** requires the active breath gene. Blue, Black, Silver and Brass breathe in a 12-cell line. Bronze, Copper, White, Green and Gold breathe in a 9-cell cone. Each foe caught in these lines and cones makes a Dexterity save against 8 + your proficiency bonus + your Constitution modifier. Success halves damage or poison buildup. Evasion applies. Red uses Biotech’s own Fire Spew rules. The line favors enemies in a corridor. The cone reaches groups spread across a room. Automatic targeting uses the same shape as a manual attack. Joe’s Dragonborn keep their own abilities.

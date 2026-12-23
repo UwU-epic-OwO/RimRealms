@@ -43,4 +43,31 @@
   <RRText_SheetPatch_Teleport>TELEPORT</RRText_SheetPatch_Teleport>
   <RRText_SheetPatch_Circle>TELEPORTATION CIRCLE</RRText_SheetPatch_Circle>
   <RR_AdultLongevity>From age 18, each biological year takes {0} normal years. Childhood is unchanged.</RR_AdultLongevity>
+  <RRText_Ratkin>Ratkin</RRText_Ratkin>
+  <RRText_Milira>Milira</RRText_Milira>
+  <RRText_Wolfein>Wolfein</RRText_Wolfein>
+  <RR_RatkinTraits>Warren Keeper · Mine and work crops 20% faster.</RR_RatkinTraits>
+  <RR_RatkinPower>Warren Run</RR_RatkinPower>
+  <RR_RatkinEffect>For 6 seconds, move 75% faster and take 35% less damage.</RR_RatkinEffect>
+  <RR_RatkinAuto>While moving, dash when a hostile is within 6 / 9 / 12 cells.</RR_RatkinAuto>
+  <RR_MiliraTraits>Celestial Scholar · Research 20% faster.</RR_MiliraTraits>
+  <RR_MiliraPower>Dawn Mantle</RR_MiliraPower>
+  <RR_MiliraEffect>Gain temporary hit points equal to 8 times your proficiency bonus for 30 seconds. Only the stronger pool applies.</RR_MiliraEffect>
+  <RR_MiliraAuto>When you have no temporary hit points, raise the mantle if a hostile is within 6 / 9 / 12 cells.</RR_MiliraAuto>
+  <RR_WolfeinTraits>Long Stride · Move 8% faster.</RR_WolfeinTraits>
+  <RR_WolfeinPower>Pack Howl</RR_WolfeinPower>
+  <RR_WolfeinEffect>For 12 seconds, you and standing allies of your faction within 8 cells and in sight deal 35% more melee damage. Repeated howls refresh the duration.</RR_WolfeinEffect>
+  <RR_WolfeinAuto>Howl when a hostile is within 6 / 9 / 12 cells.</RR_WolfeinAuto>
+  <RR_AlliedUses>Martial tray · Uses equal your proficiency bonus (minimum 2). Each use returns after 24 colony hours.</RR_AlliedUses>
+  <RR_ElfTrance>Trance · Recover rest twice as fast.</RR_ElfTrance>
+  <RR_GnomeForest>Forest Kin · Animal taming chance increases by 25%.</RR_GnomeForest>
+  <RR_GnomeRock>Tinker · Build 25% faster.</RR_GnomeRock>
+  <RR_OriginalColors>Use original skin and hair colors</RR_OriginalColors>
+  <RR_RestorePalette>Use lineage colors</RR_RestorePalette>
+  <RR_HaloLight>Halo Light</RR_HaloLight>
+  <RR_HaloEffect>Toggle your halo in the martial tray to light a 5-cell radius. It goes dark while you are invisible.</RR_HaloEffect>
+  <RR_ScaleClimate>Ancestral scales</RR_ScaleClimate>
+  <RR_ColdScales>Your scales lower your minimum comfortable temperature by 20 °C.</RR_ColdScales>
+  <RR_WarmScales>Your scales raise your maximum comfortable temperature by {0} °C.</RR_WarmScales>
+  <RR_PawnYears>{0} years</RR_PawnYears>
 </LanguageData>

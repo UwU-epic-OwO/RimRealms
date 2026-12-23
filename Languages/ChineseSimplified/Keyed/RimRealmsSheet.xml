@@ -43,4 +43,31 @@
   <RRText_SheetPatch_Teleport>传送术</RRText_SheetPatch_Teleport>
   <RRText_SheetPatch_Circle>传送法阵</RRText_SheetPatch_Circle>
   <RR_AdultLongevity>从生理年龄 18 岁起，衰老速度放缓，平时的 {0} 年相当于生理年龄增长 1 岁。儿童成长速度不变。</RR_AdultLongevity>
+  <RRText_Ratkin>鼠族</RRText_Ratkin>
+  <RRText_Milira>米莉拉</RRText_Milira>
+  <RRText_Wolfein>沃芬族</RRText_Wolfein>
+  <RR_RatkinTraits>鼠巢管家 · 采矿速度和植物工作速度提高 20%。</RR_RatkinTraits>
+  <RR_RatkinPower>鼠巢疾奔</RR_RatkinPower>
+  <RR_RatkinEffect>在 6 秒内，移动速度提高 75%，受到的伤害降低 35%。</RR_RatkinEffect>
+  <RR_RatkinAuto>移动时，若 6 / 9 / 12 格内有敌人，则自动疾奔。</RR_RatkinAuto>
+  <RR_MiliraTraits>天穹学者 · 研究速度提高 20%。</RR_MiliraTraits>
+  <RR_MiliraPower>破晓护幕</RR_MiliraPower>
+  <RR_MiliraEffect>获得相当于熟练加值 8 倍的临时生命值，持续 30 秒。仅保留较高的临时生命值。</RR_MiliraEffect>
+  <RR_MiliraAuto>没有临时生命值时，若 6 / 9 / 12 格内有敌人，则自动展开护幕。</RR_MiliraAuto>
+  <RR_WolfeinTraits>长步疾行 · 移动速度提高 8%。</RR_WolfeinTraits>
+  <RR_WolfeinPower>群狼长啸</RR_WolfeinPower>
+  <RR_WolfeinEffect>你和视线内 8 格范围内未倒地的同阵营友军近战伤害提高 35%，持续 12 秒。重复长啸会刷新持续时间。</RR_WolfeinEffect>
+  <RR_WolfeinAuto>若 6 / 9 / 12 格内有敌人，则自动长啸。</RR_WolfeinAuto>
+  <RR_AlliedUses>武技栏 · 使用次数等于熟练加值（至少 2 次），每次使用后分别经过 24 个游戏小时恢复。</RR_AlliedUses>
+  <RR_ElfTrance>精灵冥想 · 休息恢复速度翻倍。</RR_ElfTrance>
+  <RR_GnomeForest>森林伙伴 · 驯服动物的成功率提高 25%。</RR_GnomeForest>
+  <RR_GnomeRock>巧匠 · 建造速度提高 25%。</RR_GnomeRock>
+  <RR_OriginalColors>使用原本的肤色和发色</RR_OriginalColors>
+  <RR_RestorePalette>使用血脉配色</RR_RestorePalette>
+  <RR_HaloLight>光环照明</RR_HaloLight>
+  <RR_HaloEffect>可在武技栏开关光环，照亮半径 5 格的区域。隐形时自动熄灭。</RR_HaloEffect>
+  <RR_ScaleClimate>血脉鳞甲</RR_ScaleClimate>
+  <RR_ColdScales>鳞甲使舒适温度下限降低 20°C。</RR_ColdScales>
+  <RR_WarmScales>鳞甲使舒适温度上限提高 {0}°C。</RR_WarmScales>
+  <RR_PawnYears>{0} 岁</RR_PawnYears>
 </LanguageData>

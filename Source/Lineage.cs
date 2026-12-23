@@ -13,6 +13,7 @@ public sealed partial class OriginComp
     // A mixed child can claim one tradition. Biological effects stay on the genes.
     static readonly Dictionary<string,string[]> paths=new(){
         ["Loxodon"]=new[]{"Loxodon"},["Tabaxi"]=new[]{"Tabaxi"},["Shifter"]=new[]{"Shifter"},
+        ["Ratkin"]=new[]{"Ratkin"},["Milira"]=new[]{"Milira"},["Wolfein"]=new[]{"Wolfein"},
         ["Human"]=new[]{"Artisan","Scholar","Scout"},
         ["Dwarf"]=new[]{"Dwarf"},["Halfling"]=new[]{"Halfling"},["Orc"]=new[]{"Orc"},
         ["Goliath"]=new[]{"Cloud","Fire","Frost","Hill","Stone","Storm"},
@@ -24,8 +25,9 @@ public sealed partial class OriginComp
     string chosenFamily,chosenPath;
     internal bool ExternalHeritage=>Caster.genes?.Xenotype?.modContentPack?.PackageIdPlayerFacing
         ?.Equals("JoeOwnage.5eXenos",StringComparison.OrdinalIgnoreCase)==true;
-    bool HeritageBody=>ModsConfig.BiotechActive && Heritage.Enabled && Caster.def==ThingDefOf.Human &&
-        Caster.genes!=null && (Heritage.NativeEnabled || familyOrigins?.Count>0 || ExternalHeritage) && RimDndMod.Included(Caster);
+    bool HeritageBody=>RimDndMod.Included(Caster) && (AlliedFolk.Family(Caster.def)!=null ||
+        ModsConfig.BiotechActive && Heritage.Enabled && Caster.def==ThingDefOf.Human &&
+        Caster.genes!=null && (Heritage.NativeEnabled || familyOrigins?.Count>0 || ExternalHeritage));
     string NativeFamily{
         get{
             if(!HeritageBody)return null;
@@ -40,15 +42,17 @@ public sealed partial class OriginComp
     internal IEnumerable<string> Families{
         get{
             if(!HeritageBody)yield break;
+            if(AlliedFolk.Family(Caster.def) is string ally){yield return ally;yield break;}
             if(familyOrigins?.Count>0){
-                foreach(var name in familyOrigins)if(paths.ContainsKey(name))yield return name;
+                foreach(var name in familyOrigins)if(paths.ContainsKey(name) && !AlliedFolk.Known(name))yield return name;
             }else if(NativeFamily is string name && paths.ContainsKey(name))yield return name;
         }
     }
     internal string HeritageName{
         get{
             if(!HeritageBody)return null;
-            if(familyOrigins?.Count==1)return paths.ContainsKey(familyOrigins[0])?familyOrigins[0]:null;
+            if(AlliedFolk.Family(Caster.def) is string ally)return ally;
+            if(familyOrigins?.Count==1)return paths.ContainsKey(familyOrigins[0]) && !AlliedFolk.Known(familyOrigins[0])?familyOrigins[0]:null;
             if(familyOrigins?.Count>1)return chosenFamily!=null && familyOrigins.Contains(chosenFamily)?chosenFamily:null;
             var name=NativeFamily;
             return name!=null && paths.ContainsKey(name)?name:null;
@@ -76,7 +80,11 @@ public sealed partial class OriginComp
     internal bool CanChoosePath=>CanRetrain && !HeritageLocked && !Caster.Downed && !CastingSpell && !Approaching;
     internal bool ChoosePath(string family,string path){
         if(!CanChoosePath || !Families.Contains(family) || !OptionsForFamily(family).Contains(path))return false;
+        RememberColors();
         chosenFamily=family;chosenPath=path;
+        RefreshPalette();
+        StatDefOf.ComfyTemperatureMin.Worker.ClearCacheForThing(parent);
+        StatDefOf.ComfyTemperatureMax.Worker.ClearCacheForThing(parent);
         trayKinds=null;
         ResetPreparation();
         CharacterSheet.RefreshLineage(Caster);
@@ -87,6 +95,7 @@ public sealed partial class OriginComp
         "Goliath" or "Aasimar" or "Dragonborn"=>GiantDescription(family,path),
         "Elf" or "Tiefling" or "Gnome"=>LineageMagicDescription(family,path),
         "Loxodon" or "Tabaxi" or "Shifter"=>JoeDescription(family,path),
+        "Ratkin" or "Milira" or "Wolfein"=>AlliedFolk.Text(family,"Traits"),
         _=>FolkDescription(family,path)
     };
     internal bool ReplacesFire=>!ExternalHeritage && HasHeritage("Dragonborn") && Lineage("Dragonborn")!="Red" &&
@@ -94,6 +103,12 @@ public sealed partial class OriginComp
     void ExposeHeritage(){
         Scribe_Values.Look(ref chosenFamily,"rrChosenFamily");
         Scribe_Values.Look(ref chosenPath,"rrChosenPath");
+        Scribe_Values.Look(ref baseHair,"rrBaseHair");
+        Scribe_Values.Look(ref baseSkin,"rrBaseSkin");
+        Scribe_Values.Look(ref naturalColors,"rrNaturalColors");
+        Scribe_Values.Look(ref haloEnabled,"rrHaloEnabled");
+        Scribe_Values.Look(ref warrenEnd,"rrWarrenEnd");
+        Scribe_Values.Look(ref howlEnd,"rrHowlEnd");
         ExposeFolk();
         ExposeJoe();
         ExposeGiants();

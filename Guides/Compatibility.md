@@ -46,6 +46,8 @@ The former RimDND package ID, assembly and save keys are unchanged. Replace any 
 
 ## Optional mod support in Core
 
+**Development build** · [NewRatkinPlus, Milira Race and Wolfein Race](Ancestries.md#workshop-ancestries-in-core-development-branch) get their own homebrew traits, martial powers and automatic-use settings. Requires the relevant race and its dependencies. 核心开发版已支持鼠族、米莉拉和沃芬族，详见[血脉指南](Ancestries.md)。
+
 Keep the official add-ons optional. **Core** supplies shared rules and compatibility for supported content from other mods. **Ancestries** and **Bestiary** supply new creatures, genes, artwork and encounters. Upgrade an older Bestiary alongside Core because the Medieval Overhaul profiles have moved to Core.
 
 * [Joe’s DnD Xenotypes](https://steamcommunity.com/sharedfiles/filedetails/?id=3568994651) supports lineage abilities, [Warforged repairs and Undead rules](Ancestries.md) without Ancestries. Ordinary baseliners retain their normal rules. Medieval Overhaul’s ancient troll and both mimic bodies receive spell classifications even without Bestiary.

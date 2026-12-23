@@ -32,6 +32,9 @@ public sealed partial class OriginComp
         _=>null
     };
     internal double FolkFactor(string stat){
+        if(stat=="RestRateMultiplier" && HasHeritage("Elf"))return 2;
+        if(stat=="TameAnimalChance" && HasHeritage("Gnome") && Lineage("Gnome")=="Forest")return 1.25;
+        if(stat=="ConstructionSpeed" && HasHeritage("Gnome") && Lineage("Gnome")=="Rock")return 1.25;
         if(stat=="IncomingDamageFactor" && HasHeritage("Dwarf"))return .9;
         if(stat=="MiningSpeed" && stoneUntil>PowerTick && HasHeritage("Dwarf"))return 2;
         if(stat=="PawnTrapSpringChance" && HasHeritage("Halfling"))return .5;
@@ -51,6 +54,9 @@ public sealed partial class OriginComp
             Count=!enabled?"Off":daily?$"{Charges(id,1)}/1":"On",Use=flip,
             Kind=daily?TrayKind.Reactions:TrayKind.Martial,Toggle=true,CanAuto=false
         };
+        if(AlliedFolk.Family(Caster.def) is string ally){yield return AlliedAction(ally);yield break;}
+        if(HasHalo)yield return Toggle("haloLight","RR_HaloLight".Translate(),FeatureArt.Boon,
+            "RR_HaloEffect".Translate(),haloEnabled,()=>{haloEnabled=!haloEnabled;UpdateHalo();},false);
         if(HasHeritage("Human"))yield return Toggle("resourceful","Resourceful",FeatureArt.Feat,
             "On a failed save, spend one use to roll again before spending a feat or class reroll.",
             resourceful,()=>resourceful=!resourceful);
@@ -124,6 +130,7 @@ public sealed partial class OriginComp
         if(!HeritageReady)return;
         if(stoneUntil>PowerTick && HasHeritage("Dwarf"))SenseFoes(12,true,true);
         if(!CanAutomate)return;
+        if(AlliedFolk.Family(Caster.def) is string ally){AutoAllied(ally);return;}
         foreach(bool stone in new[]{true,false}){
             string id=stone?StoneId:RushId;
             if(Mode(id)==AutoMode.Off || (stone?stoneUntil:rushUntil)>PowerTick || !HasHeritage(stone?"Dwarf":"Orc") ||
