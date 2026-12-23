@@ -11,6 +11,7 @@ public sealed partial class OriginComp
         ProbeBarkskin(check);
         ProbeGuard(check);
         ProbeHazards(check);
+        ProbeIllness(check);
         ProbeMonkDefense(check);
         ProbeNatureDefense(check);
         var shooter=PawnGenerator.GeneratePawn(PawnKindDefOf.Pirate,Faction.OfPirates,Caster.Map.Tile);

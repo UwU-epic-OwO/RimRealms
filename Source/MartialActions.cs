@@ -54,6 +54,7 @@ public sealed partial class OriginComp
 
     public void ExposeMartial()
     {
+        ExposeMartialFinish();
         Scribe_Values.Look(ref favoriteTechnique,"rrFavoriteTechnique",-1);
         Scribe_Collections.Look(ref extraTechniques,"rimDndTechniques",LookMode.Value);
         Scribe_Values.Look(ref priestReady,"rimDndPriestReady");
@@ -85,9 +86,9 @@ public sealed partial class OriginComp
             foreach (var g in guidedBy)
                 if (g.guidedUntil > PowerTick && g.Caster.Spawned && g.Caster.Map == Caster.Map && g.Caster.Faction==Caster.Faction && !Caster.IsPrisoner && g.Ready)
                 { rating = 4; break; }
-        if (stat=="ShootingAccuracyPawn" && preciseVolley?.Bursting==true) return rating+BlessBonus+DiePower;
-        if (!lunging && ArmedPrecision && DiceLeft > 0 && !CastingSpell &&
-            (!autoPrecision || Auto("precision",1,DiceLeft==1))) rating += DiePower;
+        if (stat=="ShootingAccuracyPawn" && preciseVolley?.Bursting==true) return rating+BlessBonus+volleyPower;
+        if (!lunging && ArmedPrecision && DefensiveDice > 0 && !CastingSpell &&
+            (!autoPrecision || Auto("precision",1,DefensiveDice==1))) rating += PrecisionPower;
         return rating+BlessBonus;
     }
 
@@ -141,15 +142,17 @@ public sealed partial class OriginComp
     public override void Notify_UsedVerb(Pawn pawn,Verb verb)
     {
         base.Notify_UsedVerb(pawn,verb);
+        if(pawn==Caster && thiefHiddenUntil>PowerTick)thiefHiddenUntil=0;
         if(pawn==Caster && (verb.IsMeleeAttack || ExtendedCombat.FiresProjectile(verb) && verb.EquipmentSource!=null))
             AlertAvengers(pawn);
         if (pawn!=Caster || !ArmedPrecision || lunging || !Active || !Knows(2) ||
             !(verb.IsMeleeAttack || ExtendedCombat.FiresProjectile(verb) && verb.EquipmentSource!=null) ||
-            autoPrecision && !Auto("precision",1,DiceLeft==1)) return;
-        if (SpendCharge("dice",DieMax))
+            autoPrecision && !Auto("precision",1,DefensiveDice==1)) return;
+        int power=PrecisionPower;
+        if (SpendManeuver())
         {
             preciseReady=PowerTick+360;
-            if (!verb.IsMeleeAttack && verb.BurstShotCount>1) preciseVolley=verb;
+            if (!verb.IsMeleeAttack && verb.BurstShotCount>1){preciseVolley=verb;volleyPower=power;}
         }
         CancelPrecision();
     }
@@ -160,14 +163,15 @@ public sealed partial class OriginComp
             source.Map != Caster.Map || !source.Position.AdjacentTo8WayOrInside(Caster.Position) ||
             !hit.Def.ExternalViolenceFor(Caster) || hit.Weapon?.IsRangedWeapon == true ||
             hit.Def.armorCategory?.defName is not ("Sharp" or "Blunt")) return false;
-        int left = DiceLeft - (ArmedPrecision ? 1 : 0) - (approachJob != 0 ? 1 : 0);
+        int left = DefensiveDice - (ArmedPrecision ? 1 : 0) - (approachJob != 0 ? 1 : 0);
         int threshold = ParryMinimum(hit.Amount);
         bool raider=HostileAdventurer && AdventurerFoe(source) && threshold<=2;
         if (left <= 0 || !Guarding && !raider && (threshold > 3 || !Auto("parry",threshold,left==1))) return false;
-        if (!SpendCharge("dice",DieMax)) return false;
+        int strength=ParryPower;
+        if (!SpendManeuver()) return false;
         parryUntil=0;
         reactionUntil=PowerTick+360;
-        float block=Math.Min(ParryPower,hit.Amount);
+        float block=Math.Min(strength,hit.Amount);
         hit.SetAmount(hit.Amount-block);
         Cue(BattleCue.Parry);
         MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get(hit.Amount<=0?$"Parried {block:0.#}":$"Parry −{block:0.#} · {hit.Amount:0.#} left"));
@@ -224,13 +228,13 @@ public sealed partial class OriginComp
             if (!v.TryStartCastOn(victim,nonInterruptingSelfCast:true)) return false;
             MarkCombat(victim);
             Cue(id=="warpriest"?BattleCue.Grace:lunging?BattleCue.Dash:BattleCue.Strike);
-            if (id=="surge") { SpendCharge("surge",SurgeMax); surgeReady=PowerTick+360; BannerRally(true); }
+            if (id=="surge") { SpendCharge("surge",SurgeMax); surgeReady=PowerTick+360; ArmArcaneCharge(); BannerRally(true); }
             else if (id=="warpriest") { SpendCharge("warpriest",PriestMax); priestReady=PowerTick+360; }
             else if(id=="battleMagic")battleMagicUntil=0;
             else { SpendCharge("dice",DieMax); lungeReady=PowerTick+360; }
             if (v.IsMeleeAttack && ArmedPrecision && !lunging)
             {
-                SpendCharge("dice",DieMax);
+                SpendManeuver();
                 preciseReady=PowerTick+360;
                 CancelPrecision();
             }
@@ -358,6 +362,7 @@ public sealed partial class OriginComp
         "surge" => Charges("surge",SurgeMax),
         "warpriest" => Charges("warpriest",PriestMax),
         "guidedStrike" => Charges("channel",ChannelMax),
+        "precision" or "parry"=>DefensiveDice,
         _ => DiceLeft
     };
     int LockUntil(string id) => id switch
@@ -379,7 +384,7 @@ public sealed partial class OriginComp
         if (LockUntil(id)>PowerTick) return (id=="guidedStrike" ? "Aura active " : "Ready in ")+Remaining(LockUntil(id));
         if (Balance(id)<=0) return "No uses left.";
         if (id=="parry")
-            return DiceLeft <= (ArmedPrecision?1:0)+(approachJob!=0?1:0) ? "Last die committed." : null;
+            return DefensiveDice <= (ArmedPrecision?1:0)+(approachJob!=0?1:0) ? "Last die committed." : null;
         if (CastingSpell) return "Casting a spell.";
         if (id=="guidedStrike") return null;
         if (Caster.WorkTagIsDisabled(WorkTags.Violent)) return "Incapable of violence.";
@@ -453,7 +458,7 @@ public sealed partial class OriginComp
         bool cancel=id=="parry" && Guarding || id=="precision" && ArmedPrecision;
         return new CombatAction {
             Id=id, Name=name, Description=text+" Cost: 1 "+cost+".\n"+ChargeForecast(pool),
-            Count=$"{Balance(id)}/{max}" + (cancel ? " · Cancel "+Remaining(id=="parry"?parryUntil:preciseUntil) : ""),
+            Count=(id is ("parry" or "precision") && RelentlessReady?DisplayText.Get("Relentless · d6"):$"{Balance(id)}/{max}") + (cancel ? " · Cancel "+Remaining(id=="parry"?parryUntil:preciseUntil) : ""),
             Kind=id=="parry"?TrayKind.Reactions:TrayKind.Martial, Icon=icon, Policy=policy,
             Use=()=>SelectMartial(id), Disabled=Blocked(id), CanReserve=true
         };
@@ -492,7 +497,7 @@ public sealed partial class OriginComp
                     "Engaged foe in clear lane within 4 / 6 / 8 cells.",FeatureArt.Ray),
                 "parry"=>Maneuver(id,name,$"You guard for 3 seconds and block up to {ParryPower} melee damage. You spend a die only if struck.\nReaction cooldown   ·   6 seconds",
                     "Block melee hits of at least 20 / 12 / 5 damage after wards.",FeatureArt.Attack),
-                "precision"=>Maneuver(id,name,$"Arm or cancel +{DiePower} accuracy rating for the next weapon attack in 10s. Spend on release, even on a miss. 6s cooldown.",attackPolicy,FeatureArt.Style),
+                "precision"=>Maneuver(id,name,$"Arm or cancel +{PrecisionPower} accuracy rating for the next weapon attack in 10s. Spend on release, even on a miss. 6s cooldown.",attackPolicy,FeatureArt.Style),
                 _=>Maneuver(id,name,"Approach a foe within 3 cells and swing. Spend at the strike. No automatic chains. 6s cooldown.",
                     "After a melee defeat pursue an engaged enemy within 2 / 3 / 4 cells.",FeatureArt.Haste)
             };
@@ -543,8 +548,8 @@ public sealed partial class OriginComp
     {
         if (guidedUntil!=0 && (PowerTick>=guideRefresh || PowerTick>=guidedUntil || !Ready)) RefreshGuide();
         if (preciseVolley!=null && !preciseVolley.Bursting) { preciseVolley=null; Invalidate(); }
-        if (preciseUntil!=0 && (!ArmedPrecision || !ValidMartialUser || DiceLeft==0 ||
-            autoPrecision && !Auto("precision",1,DiceLeft==1))) CancelPrecision();
+        if (preciseUntil!=0 && (!ArmedPrecision || !ValidMartialUser || DefensiveDice==0 ||
+            autoPrecision && !Auto("precision",1,DefensiveDice==1))) CancelPrecision();
         if (parryUntil!=0 && (!Guarding || !ValidMartialUser)) parryUntil=0;
         if (approachJob!=0) { ContinueLunge(); return; }
         if (pursueUntil!=0) { Pursue(); return; }
@@ -566,7 +571,7 @@ public sealed partial class OriginComp
         }
         int minimum=Caster.health.summaryHealth.SummaryHealthPercent<.5f ? 1 :
             Caster.stances.curStance is Stance_Cooldown ? 2 : 3;
-        if(Knows(2) && Auto("precision",minimum,DiceLeft==1) && !ArmedPrecision && Immediate("precision",true)) return;
+        if(Knows(2) && Auto("precision",minimum,DefensiveDice==1) && !ArmedPrecision && Immediate("precision",true)) return;
         if(Fighter>=2 && Auto("surge",minimum,Balance("surge")==1) && ExtraSwing("surge",foe)) return;
         if(WarCleric && Auto("warpriest",minimum,Balance("warpriest")==1) && ExtraSwing("warpriest",foe)) return;
         if(Knows(0) && Auto("quickToss",1,DiceLeft==1) &&

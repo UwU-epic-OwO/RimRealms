@@ -114,6 +114,7 @@ public sealed partial class OriginComp
     int[] sources;
     int BookRequirement(C c,string sub,int i){
         int level=SpellLists.Required(c,sub,i);
+        if(c==C.Warlock && PactPage(Pages[i].id))return Pages[i].id==tomeSecond && Pages[i].id!=tomeFirst?9:1;
         return level==0 && c==C.Cleric && sub=="Arcana" && build.DomainGift(Pages[i].rank,Pages[i].id)?17:level;
     }
     int[] SpellSources{

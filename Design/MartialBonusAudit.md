@@ -1,6 +1,6 @@
 # Martial stat bonus audit
 
-Source review of [Martial.cs](../Source/Martial.cs) and [ExpansionCatalog.cs](../Source/ExpansionCatalog.cs). Levels refer to class ranks. Priorities and retention decisions are recommendations. A gap means the current stat implements only a proxy for the suggested behavior. No gameplay tests were run.
+Source review of [Martial.cs](../Source/Martial.cs) and [ExpansionCatalog.cs](../Source/ExpansionCatalog.cs). Levels refer to class ranks. See the MartialFinishChecks and RogueFinishChecks gameplay probes for level gates, resource use and triggered effects.
 
 ## Implemented in the saving throw pass
 
@@ -13,19 +13,12 @@ Source review of [Martial.cs](../Source/Martial.cs) and [ExpansionCatalog.cs](..
 - Mercy Monk 6 Physician’s Touch adds a cleanse to Hand of Healing and weakens one attack after Hand of Harm. It respects poison immunity. The cleanse uses existing magical sight and hearing timers and the existing antidote list.
 - Ranger 18 Feral Senses recognizes concealed foes through a clear line of sight within six cells. Gloom Stalker 3 Umbral Sight removes poor-light penalties. Iron Mind at 7 grants Wisdom save proficiency, preserving an existing Resilient selection without adding the bonus twice.
 
-## First priority
+## Implemented in the combat feature pass
 
-| Class and level | Evidence | Suggested replacement |
-| --- | --- | --- |
-| Monk Open Hand 3 Open Hand Technique | The passive adjusts melee and stagger stats. | Offer a push or stagger on the first Flurry hit. |
-| Fighter Battle Master 15 Relentless and Eldritch Knight 15 Arcane Charge | Stagger and aim or movement. MartialActions.cs raises DieMax to six at 15 and manages Surge. | Allow one weaker maneuver when empty with a long cooldown. Offer an optional short relocation after Surge. |
-
-## Second priority
-
-- **Fighter** — Tie Studied Attacks (13) to a recent miss against the same foe. Let Know Your Enemy (7) inspect resistances. Give Telekinetic Adept (7) a push on Psionic Strike. Tie Magic Arrow (7) to Arcane Shot or typed damage instead of universal accuracy.
-- **Monk** — Let Uncanny Metabolism (2) restore Focus once daily. Give Empowered Strikes (6) a force conversion option. Upgrade existing Focus actions at Heightened Focus (10). Let Self-Restoration (10) clear a temporary debuff. Shadow Arts (3) could create short-lived darkness compatible with Shadow Step's DimCell test.
-- **Rogue** — Apply Reliable Talent (7) to proficient checks only. Let Supreme Sneak (9) preserve concealment, Use Magic Device (13) enable a limited item activation, Thief's Reflexes (17) reset Cunning Action once per engagement and Soul Blades (9) offer a targeted blink. Current bonuses affect stealth/traps, hacking/learning, cooldowns or speed.
-- **Barbarian** — Feral Instinct (7) shortens stagger. Consider an opening reaction bonus. Animal Speaker (3) improves animal handling and could additionally reveal an animal's immediate needs.
+- **Fighter** — Studied Attacks grants 25% additional damage on the next weapon hit against the last missed foe for six seconds. Battle Masters can inspect visible enemies for resistances and immunities, then use Relentless at 15 to fuel Parry or Precision Attack with a d6 every 30 seconds when out of dice. Eldritch Knights can blink eight cells for six seconds after Action Surge. Psi Warriors can toggle a two-cell push on Psionic Strike with a Strength save against Intelligence. Arcane Archers' ready Arcane Shots convert the initiating weapon hit to force for resistances.
+- **Monk** — Uncanny Metabolism refills Focus once daily. Empowered Strikes can convert unarmed hits to force for resistances. Heightened Focus increases Flurry speed, adds temporary HP to Patient Defense and doubles mobility during Step of the Wind. Self-Restoration clears magical fear or charm with a six-second cooldown. Open Hand offers push, stagger or off for the first Flurry hit. Shadow Arts spends one Focus for a smoke cloud and Shadow Step recognizes smoke.
+- **Rogue implemented.** Reliable Talent raises the stat tier of each trained proficiency by one before Expertise. Supreme Sneak conceals a Thief during Cunning Action until attacking. Use Magic Device can replace one daily charge debit on a worn psychic shock or insanity lance, including a resisted shot. Thief’s Reflexes resets Cunning Action recovery after a minute without combat. Soul Blades offers a 12-cell targeted teleport for 8 neural heat or one psionic die.
+- **Barbarian implemented.** Feral Instinct adds six seconds of opening melee accuracy after a minute out of combat. Animal Speaker inspects a visible animal’s needs, health and current activity within 16 cells. Both keep their relevant stagger or handling bonuses.
 
 ## Keep as passive adaptations
 

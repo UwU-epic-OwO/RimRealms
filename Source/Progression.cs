@@ -224,7 +224,8 @@ namespace RimDND
         };
 
         public static int Tier(int level)=>level<=0?0:1+(level-1)/4;
-        public int Multiplier(PathClass path)=>Tier(Level)*(IsExpert(Training(path))?2:1);
+        public int TrainingTier(int level)=>Tier(level)+(Rank(Rogue)>=7 && (level>=Level || levels.Take(level).Count(c=>c==Rogue)>=7)?1:0);
+        public int Multiplier(PathClass path)=>TrainingTier(Level)*(IsExpert(Training(path))?2:1);
         public static int Die(PathClass c)=>c switch {
             Barbarian=>12, PathClass.Fighter or Paladin or Ranger=>10,
             PathClass.Wizard or Sorcerer=>6, _=>8
@@ -262,7 +263,7 @@ namespace RimDND
                     foreach(var bonus in f.Changes) Apply(bonus.Key,bonus.Value);
             }
             foreach(var name in KnownSkills)foreach(var bonus in bonuses[name])
-                training[bonus.Key]=training.GetValueOrDefault(bonus.Key)+bonus.Value*Tier(Level)*(IsExpert(name)?2:1);
+                training[bonus.Key]=training.GetValueOrDefault(bonus.Key)+bonus.Value*TrainingTier(Level)*(IsExpert(name)?2:1);
             foreach(var pair in training)Apply(pair.Key,pair.Value);
             foreach(var pick in picks)if(pick!="" && !Skills.Contains(pick))
                 foreach(var pair in ClassCatalog.Choice(pick).Changes)Apply(pair.Key,pair.Value);

@@ -59,7 +59,7 @@ public static partial class ClassCatalog
         TypedSub(C.Fighter,"Banneret",15,"United Front","Rallying Cry and Inspiring Surge reach six allies within 12 cells.");
         TypedSub(C.Fighter,"Banneret",18,"Lasting Inspiration","Inspiring Surge grants 24 temporary HP and also protects you.");
         TypedSub(C.Fighter,"Arcane Archer",3,"Arcane Shot","Every 12 seconds, a ranged weapon hit adds 8 force damage and triggers one of six shots. Choose in Martial.");
-        Sub(C.Fighter,"Arcane Archer",7,"Magic Arrow","Gain 12% shooting accuracy.","ShootingAccuracyPawn",12);
+        TypedSub(C.Fighter,"Arcane Archer",7,"Magic Arrow", "While Arcane Shot is ready and enabled, your direct ranged weapon hit also counts as force damage for resistances. Armor still applies.");
         TypedSub(C.Fighter,"Arcane Archer",10,"Seeking Burst","Bursting Shot can hit four additional foes instead of two.");
         TypedSub(C.Fighter,"Arcane Archer",15,"Ever-Ready Shot","Arcane Shot recharges in 6 seconds.");
         TypedSub(C.Fighter,"Arcane Archer",18,"Perfect Arcane Shot","All shots deal 16 force damage per target instead of 8.");

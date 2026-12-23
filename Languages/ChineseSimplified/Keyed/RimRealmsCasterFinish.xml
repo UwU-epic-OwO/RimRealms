@@ -1,0 +1,15 @@
+<LanguageData>
+  <RRText_CasterFinish0>持续 60 秒，看穿伪装，每 6 秒揭露视野内 16 格范围中的隐藏生物。每日一次。</RRText_CasterFinish0>
+  <RRText_CasterFinish1>征召时可在开阔地飞行最多 18 格。屋顶和墙壁会阻挡飞行。与其他跳跃共用 6 秒冷却。</RRText_CasterFinish1>
+  <RRText_CasterFinish2>授予吟游激励后，你和受激励者在激励期间瞄准时间缩短 12%。</RRText_CasterFinish2>
+  <RRText_CasterFinish3>自身豁免失败时，若一枚吟游激励骰有机会补足差值，则消耗一次反应和一枚激励骰，将骰值加到本次豁免上。</RRText_CasterFinish3>
+  <RRText_CasterFinish4>祝福自己或视野内 10 格范围的一名友军，持续一个殖民地小时。狩猎隐蔽性提高 20%，触发陷阱的概率降低 20%。选择新目标会结束上一次祝福。</RRText_CasterFinish4>
+  <RRText_CasterFinish5>未征召时，可在武技栏选择一个一环仪式。该法术始终准备且不占准备名额，在法术栏中施放。</RRText_CasterFinish5>
+  <RRText_CasterFinish6>始终准备获得魔宠。通过仪式召来一只灵猫，在附近时增强你的视觉。</RRText_CasterFinish6>
+  <RRText_CasterFinish7>绑定当前装备的武器。武器掉落在当前地图上后可召回身边。被持有、预留或燃烧的武器无法召回。</RRText_CasterFinish7>
+  <RRText_CasterFinish8>征召时可在开阔地跳跃最多 8 格。屋顶和墙壁会阻挡跳跃。与其他跳跃共用 6 秒冷却。</RRText_CasterFinish8>
+  <RRText_CasterFinish9>与视野内 10 格范围的一名友军连接心灵。持续 30 秒，每 6 秒揭露友军视野内 16 格范围的隐藏生物。友军离开你的视野后连接仍会维持。</RRText_CasterFinish9>
+  <RRText_CasterFinish10>未征召时，可再选择一个不高于三环的仪式。两个仪式始终准备且不占准备名额。</RRText_CasterFinish10>
+  <RRText_CasterFinish11>每 6 秒，绑定武器造成近战伤害时追加 6 点黯蚀伤害，并治愈相当于魅力调整值的新伤，至少为 1 点。</RRText_CasterFinish11>
+  <RRText_CasterDraft>请先征召</RRText_CasterDraft>
+</LanguageData>

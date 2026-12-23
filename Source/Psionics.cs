@@ -126,6 +126,7 @@ public sealed partial class OriginComp
            strikeUntil<=PowerTick && !(HostileAdventurer && AdventurerFoe(target)) && !Auto("psiStrike",Threshold(),LastPsi(6)) || !SpendPsi(6))return;
         strikeUntil=0;strikeDue=PowerTick+360;
         SpellHit(target,"psiStrike",new DamageInfo(DamageDefOf.Blunt,StrikePower,.5f,-1,Caster));
+        if(Fighter>=7 && adeptPush)MartialPush(target,Ability.INT,"Telekinetic Adept");
         Cue(BattleCue.Impact);
     }
 }

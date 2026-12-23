@@ -11,7 +11,7 @@ public sealed partial class OriginComp
 {
     internal const int ShieldCapacity=48, RayDamage=18;
     int GuardDex => Math.Max(0,((Read()?.Scores[1]??10)-10)/2);
-    int ParryPower => 3*DiePower+2*GuardDex;
+    int ParryPower => 3*PrecisionPower+2*GuardDex;
     int DeflectPower => 15+Build.Rank(PathClass.Monk)+GuardDex;
     static int ParryMinimum(float amount)=>amount>=20?1:amount>=12?2:amount>=5?3:4;
     int lastWardSound=-100;

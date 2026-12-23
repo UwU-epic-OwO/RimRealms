@@ -133,7 +133,7 @@ public sealed partial class OriginComp
             if(a.disbelievers.Contains(key))continue;
             int i=a.believers.IndexOf(key);
             if(i<0 || now>=a.retry[i]){
-                if(target.RollSave(a.author?.thingIDNumber??0,a.author?.LabelShort??"Phantom",SaveAbility(id)??Ability.INT,a.imageDC,WardLabel(id),i>=0)){
+                if(target.RollSave(a.author?.thingIDNumber??0,a.author?.LabelShort??"Phantom",SaveAbility(id)??Ability.INT,a.imageDC,WardLabel(id),i>=0,spell:true)){
                     a.disbelievers.Add(key);
                     if(i>=0){a.believers.RemoveAt(i);a.retry.RemoveAt(i);}
                     continue;

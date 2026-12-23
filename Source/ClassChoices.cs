@@ -223,7 +223,7 @@ public sealed partial class ClassWindow
                 {
                     var g=step==Step.Style?Gift.Style:Gift.Training;
                     string value=options[j];
-                    string description=step==Step.Style?Stats(ClassCatalog.Choice(value)):Describe(value,Progression.Tier(Next));
+                    string description=step==Step.Style?Stats(ClassCatalog.Choice(value)):Describe(value,Build.TrainingTier(Next));
                     if(Item(ref r,-1,value,description,Selection(Next,g)==value,true))
                     {
                         Choose(g,value);Inspect(Next,g);

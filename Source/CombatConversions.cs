@@ -81,6 +81,8 @@ internal static class CombatConversions
         h.Patch(AccessTools.Method(typeof(Projectile),"CanHit",new[]{typeof(Thing)}),postfix:Hook(nameof(Vanilla)));
         h.Patch(AccessTools.DeclaredMethod(typeof(Bullet),"Impact",new[]{typeof(Thing),typeof(bool)}),
             prefix:Hook(nameof(BeginVanilla)),finalizer:Hook(nameof(EndImpact)));
+        var melee=AccessTools.DeclaredMethod(typeof(Verb_MeleeAttack),"TryCastShot");
+        if(melee?.ReturnType==typeof(bool))h.Patch(melee,postfix:Hook(nameof(StudiedMelee)));
         if(!ModsConfig.IsActive("CETeam.CombatExtended"))return;
         var type=AccessTools.TypeByName("CombatExtended.ProjectileCE");
         var check=type==null?null:AccessTools.DeclaredMethod(type,"CanCollideWith",new[]{typeof(Thing),typeof(float).MakeByRefType()});
@@ -89,6 +91,11 @@ internal static class CombatConversions
             Log.Warning("[RimRealms] CE collision API changed. CE ranged evasion disabled.");return;
         }
         try{
+            var ceMelee=AccessTools.TypeByName("CombatExtended.Verb_MeleeAttackCE");
+            var strike=ceMelee==null?null:AccessTools.DeclaredMethod(ceMelee,"TryCastShot");
+            if(strike?.ReturnType==typeof(bool))h.Patch(strike,postfix:Hook(nameof(StudiedMelee)));
+            var field=AccessTools.Field(type,"intendedTarget");
+            if(field?.FieldType==typeof(LocalTargetInfo))ceIntended=field;
             ceBullet=AccessTools.TypeByName("CombatExtended.BulletCE");
             var impact=AccessTools.DeclaredMethod(ceBullet,"Impact",new[]{typeof(Thing)});
             if(impact==null)throw new MissingMethodException("BulletCE.Impact");
@@ -116,12 +123,26 @@ internal static class CombatConversions
         internal bool used;
     }
     [ThreadStatic] static Flight current;
+    static readonly System.Reflection.FieldInfo ceIntended;
+    static void StudiedMelee(Verb __instance,bool __result){
+        if(!__result && __instance.CurrentTarget.Pawn is Pawn victim && __instance.CasterPawn is Pawn p &&
+           p.Spawned && !p.stances.FullBodyBusy)p.GetComp<OriginComp>()?.StudyMiss(victim);
+    }
+    static void StudiedShot(Thing shot,Thing struck,Thing launcher,ThingDef weapon){
+        if(launcher is not Pawn p || weapon?.IsRangedWeapon!=true ||
+           p.GetComp<OriginComp>() is not OriginComp c || c.Fighter<13 || !Physical(shot))return;
+        var target=shot is Projectile projectile?projectile.intendedTarget:
+            ceIntended?.GetValue(shot) is LocalTargetInfo t?t:default;
+        if(target.Pawn is Pawn victim && victim!=struck)c.StudyMiss(victim);
+    }
     static void BeginVanilla(Bullet __instance,Thing __0,out Flight __state){
         __state=current;
+        if(__instance is not ArcaneBolt)StudiedShot(__instance,__0,__instance.Launcher,__instance.EquipmentDef);
         current=__instance is ArcaneBolt?default:Context(__instance,__0,__instance.Launcher,__instance.EquipmentDef);
     }
     static void BeginExtended(Thing __instance,Thing __0,Thing ___launcher,ThingDef ___equipmentDef,out Flight __state){
         __state=current;
+        StudiedShot(__instance,__0,___launcher,___equipmentDef);
         current=Context(__instance,__0,___launcher,___equipmentDef);
     }
     static void EndImpact(Flight __state)=>current=__state;

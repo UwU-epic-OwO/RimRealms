@@ -81,9 +81,9 @@ public static partial class ClassCatalog
         Option("Storm Strike","Your weapon strikes deal extra lightning damage once every 6 seconds.");
         Decision(Druid,7,"","Elemental Fury","Elemental Fury","Flame Strike","Winter Strike","Storm Strike");
 
-        Option("Pact of the Tome", "Read faster and exert more social influence.", "ReadingSpeed", 15, "SocialImpact", 10);
-        Option("Pact of the Blade", "Deliver heavier melee hits and recover sooner.", "MeleeDamageFactor", 10, "MeleeCooldownFactor", -5);
-        Option("Pact of the Chain", "Improve animal training and bonding.", "TrainAnimalChance", 15, "BondAnimalChanceFactor", 25);
+        Option("Pact of the Tome", "Choose a rank 1 ritual in the Martial tray while undrafted. It stays prepared without counting against your limit. Use the spell tray to cast it.");
+        Option("Pact of the Blade", "Bind your equipped weapon. If dropped on this map, recall it beside you. Held, reserved or burning weapons cannot return.");
+        Option("Pact of the Chain", "Find Familiar is always prepared. Cast the ritual to call a spirit cat that improves your sight while nearby.");
         Decision(Warlock, 1, "", "Eldritch Invocations", "Pact Boon", "Pact of the Tome", "Pact of the Blade", "Pact of the Chain");
 
         Option("Devil's Sight", "Ignore personal stat penalties from low light, avoid traps and approach prey quietly.", "HuntingStealth", 15, "PawnTrapSpringChance", -10);
@@ -92,8 +92,8 @@ public static partial class ClassCatalog
         Decision(Warlock, 2, "", "Field Invocations", "Field Invocations", "Devil's Sight", "Eldritch Mind", "Fiendish Vigor");
 
         Option("Eldritch Might", "Carry heavier loads and strike harder.", "CarryingCapacity", 15, "MeleeDamageFactor", 12);
-        Option("Otherworldly Leap", "Move faster and shake off stagger.", "MoveSpeed", 10, "StaggerDurationFactor", -20);
-        Option("Gaze of Two Minds", "Aim sooner and recover faster between bursts.", "AimingDelayFactor", -10, "RangedCooldownFactor", -8);
+        Option("Otherworldly Leap", "While drafted, leap up to 8 cells across open ground. Roofs and walls block the jump. Shares a 6-second cooldown with other leaps.");
+        Option("Gaze of Two Minds", "Link to an ally in sight within 10 cells. For 30 seconds, reveal hidden creatures within 16 cells of the ally every 6 seconds, even if the ally moves out of your sight.");
         Decision(Warlock, 5, "", "Further Invocations", "Further Invocations", "Eldritch Might", "Otherworldly Leap", "Gaze of Two Minds");
 
         Option("Lessons of the First Ones", "Learn skills faster.", "GlobalLearningFactor", 12);
@@ -102,11 +102,11 @@ public static partial class ClassCatalog
 
         Option("Patron's Counsel", "Research faster and negotiate more effectively.", "ResearchSpeed", 18, "NegotiationAbility", 15);
         Option("Witch Sight", "Reveal hidden foes every 6 seconds. Avoid traps and acquire targets sooner.", "PawnTrapSpringChance", -30, "AimingDelayFactor", -15);
-        Option("Ancient Secrets", "Hack machines and synthesize drugs faster.", "HackingSpeed", 30, "DrugSynthesisSpeed", 25);
+        Option("Ancient Secrets", "Choose a second ritual up to rank 3 while undrafted. Both rituals remain prepared without counting against your limit.");
         Decision(Warlock, 9, "", "Invocations of Insight", "Invocations of Insight", "Patron's Counsel", "Witch Sight", "Ancient Secrets");
 
         Option("Unceasing Assault", "Shorten melee and ranged cooldowns.", "MeleeCooldownFactor", -10, "RangedCooldownFactor", -10);
-        Option("Lifedrinker", "Strike harder and recover from injuries sooner.", "MeleeDamageFactor", 18, "InjuryHealingFactor", 25);
+        Option("Lifedrinker", "Every 6 seconds, a damaging melee hit with your bound weapon deals 6 extra necrotic damage and heals fresh injuries equal to your Charisma modifier, at least 1.");
         Decision(Warlock, 12, "", "Deepened Invocations", "Deepened Invocations", "Unceasing Assault", "Lifedrinker");
 
         Option("Eldritch Armor", "Gain permanent Mage Armor. Only the stronger of steel plate and worn armor applies at each hit location.", "RestFallRateFactor", -12);

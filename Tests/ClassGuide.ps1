@@ -196,6 +196,8 @@ foreach ($first in 1,5,9,13,17) {
     Write-GuideLine "| $first–$($first+3) | ×$multiplier | ×$($multiplier*2) |"
 }
 Write-GuideLine
+Write-GuideLine 'At Rogue 7, **Reliable Talent** adds one tier to each trained proficiency before Expertise. A level 7 Thief with Athletics gains +15% carrying capacity, or +30% with Expertise. This extra tier does not change saving throw proficiency or resource pools.'
+Write-GuideLine
 Write-GuideLine '**Expertise** doubles one known proficiency, including one just learned. You can take expertise in each proficiency once. If no eligible option remains, that choice is skipped. For example, Fighter 4 grants +5% carrying capacity from Athletics. Taking Rogue 1 brings the character to level 5, raising Athletics to +10%. Choosing Athletics expertise doubles that to +20%.'
 Write-GuideLine
 Write-GuideLine 'When loading an older save, duplicate training changes to an available proficiency and old expertise choices move to eligible proficiencies.'

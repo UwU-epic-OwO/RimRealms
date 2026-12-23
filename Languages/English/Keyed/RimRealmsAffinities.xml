@@ -1,0 +1,13 @@
+<LanguageData>
+  <RRText_Affinity_0>Halve spell damage. Roll twice on saving throws against spells and use the higher die.</RRText_Affinity_0>
+  <RRText_Affinity_1>Halve damage of your ancestral type. Add your positive Charisma modifier to each spell hit of that type, including every ray and ongoing damage pulse.</RRText_Affinity_1>
+  <RRText_Affinity_2>Halve radiant damage. Add your positive Charisma modifier to each fire or radiant spell hit, including every ray and ongoing damage pulse.</RRText_Affinity_2>
+  <RRText_Affinity_3>Enable this reaction to spend 1 Sorcery Point and add 1d4 when a visible ally within 10 cells fails a save by 4 or less.</RRText_Affinity_3>
+  <RRText_Affinity_4>Once per day, reroll a failed save and keep the higher die.</RRText_Affinity_4>
+  <RRText_Affinity_5>Use your reaction to raise a failed saving die to 10 if that saves you or a visible ally within 10 cells. Gain one use per proficiency bonus point every 24 hours.</RRText_Affinity_5>
+  <RRText_PatronPass_0>Once per day, heal up to 40 injury points when you or an ally within 12 cells falls in battle.</RRText_PatronPass_0>
+  <RRText_PatronPass_1>Automatically add 1d10 to a failed save once per Charisma modifier point per day, minimum one.</RRText_PatronPass_1>
+  <RRText_PatronPass_2>Once daily, deal 30 psychic damage and stun a foe for 3 seconds.</RRText_PatronPass_2>
+  <RRText_PatronPass_3>Once per day, deal 10 psychic damage and link your mind to the target for 30 seconds.</RRText_PatronPass_3>
+  <RRText_PatronPass_4>Take 25% less direct damage from the foe linked by Awakened Mind.</RRText_PatronPass_4>
+</LanguageData>

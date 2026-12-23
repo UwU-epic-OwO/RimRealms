@@ -79,6 +79,7 @@ public sealed partial class OriginComp
         foreach(var a in TalentActions())yield return a;
         foreach(var a in HeroActions())yield return a;
         foreach(var a in TechniqueActions())yield return a;
+        foreach(var a in FinishMartialActions())yield return a;
         foreach(var a in MartialActions())yield return a;
         foreach(var a in MartialMagicActions())yield return a;
         foreach(var a in SpellActions())if(Prepared(a.Id))yield return a;

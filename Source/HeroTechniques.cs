@@ -60,7 +60,7 @@ public sealed partial class OriginComp
         if(TechniquePool(id) is string pool && !SpendCharge(pool,TechniqueCapacity(id)))return false;
         int deadline=PowerTick+360;
         switch(id){
-            case Defense:defenseReady=deadline;break;
+            case Defense:defenseReady=deadline;if(HeightenedFocus)GrantTemp(12,"Patient Defense",PowerTick+720);break;
             case Step:stepReady=deadline;break;
             case Shift:shiftReady=deadline;break;
         }
@@ -73,7 +73,7 @@ public sealed partial class OriginComp
             return RecklessActive?1.35:1;
         if(stat=="MoveSpeed"){
             double mobility=MobilityBonus();
-            if(stepReady>PowerTick+180 && MonkAgile)return 1.75*mobility;
+            if(stepReady>PowerTick+180 && MonkAgile)return (HeightenedFocus?2:1.75)*mobility;
             if(shiftReady>PowerTick+180)return 1.5*mobility;
             return mobility;
         }
@@ -88,6 +88,7 @@ public sealed partial class OriginComp
     }
     bool AutoTechnique(){
         if(!Ready || CastingSpell)return false;
+        if(AutoMetabolism())return true;
         if(Auto("evade") && Caster.pather.Moving && recentCombat>=0 && PowerTick-recentCombat<=300 &&
             Caster.health.summaryHealth.SummaryHealthPercent<=.30f+.2f*(int)Mode("evade") && TryHero(C.Rogue,evasive:true))return true;
         foreach(var id in TechniqueIds){
@@ -122,14 +123,14 @@ public sealed partial class OriginComp
             if(!KnownTechnique(id))continue;
             var (name,detail,icon)=id switch {
                 Defense=>("Patient Defense",Build.Rank(C.Monk)>=18?"Halve recognized damage except force. Other attacks deal 35% less damage. Costs 1 Focus.":"Take 35% less attack damage. Costs 1 Focus.",30),
-                Step=>("Step of the Wind","Move 75% faster along your chosen route. Costs 1 Focus.",FeatureArt.Haste),
+                Step=>("Step of the Wind",HeightenedFocus?"Double movement speed along your chosen route. Costs 1 Focus.":"Move 75% faster along your chosen route. Costs 1 Focus.",FeatureArt.Haste),
                 _=>("Tactical Shift",Fighter>=17?"Move 50% faster and take 35% less attack damage. Costs 1 Second Wind.":"Move 50% faster and take 15% less attack damage. Costs 1 Second Wind.",29),
             };
             string pool=TechniquePool(id);
             int cap=TechniqueCapacity(id),end=TechniqueReady(id)-180;
             yield return new CombatAction{
                 Id=id,Name=name,Kind=TrayKind.Martial,Icon=icon,
-                Description=detail+" Duration 3s. Cooldown 6s."+(pool==null?"":"\n"+ChargeForecast(pool)),
+                Description=detail+" Duration 3s. Cooldown 6s."+(id==Defense && HeightenedFocus?"\nYou gain 12 temporary HP for 12 seconds.":"")+(pool==null?"":"\n"+ChargeForecast(pool)),
                 Count=end>PowerTick?Remaining(end):pool==null?"∞":$"{Charges(pool,cap)}/{cap}",
                 CanReserve=pool!=null,Disabled=TechniqueProblem(id),Use=()=>StartTechnique(id),
                 Policy="Within 5s of combat at or below 50 / 70 / 90% health."+(id==Defense?"":" Only while moving.")

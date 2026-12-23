@@ -35,12 +35,12 @@ internal sealed class ClassOverview
         rows=classes.Select(planner.CreateRow).ToArray();
         proficiencies=new ClassWindow.PathRow("Proficiencies",1);
         var known=Build.KnownSkills.ToArray();
-        int tier=Progression.Tier(Build.Level);
+        int tier=Build.TrainingTier(Build.Level),baseTier=Progression.Tier(Build.Level);
         foreach(string name in known)
         {
             string state=DisplayText.Get($"Tier {tier}")+(Build.IsExpert(name)?"   ·   Expertise ×2":"   ·   Trained");
             string detail=planner.Describe(name,tier*(Build.IsExpert(name)?2:1));
-            if(tier<5)detail+="\n"+DisplayText.Get($"At character level {tier*4+1}")+"   ·   "+planner.Describe(name,(tier+1)*(Build.IsExpert(name)?2:1));
+            if(baseTier<5)detail+="\n"+DisplayText.Get($"At character level {baseTier*4+1}")+"   ·   "+planner.Describe(name,(tier+1)*(Build.IsExpert(name)?2:1));
             proficiencies.Add(1,FeatureArt.Training,name,detail,state,Gold);
         }
         var all=Enum.GetValues(typeof(PathClass)).Cast<PathClass>().ToArray();

@@ -190,9 +190,7 @@ public sealed partial class OriginComp
         if(PsiWarrior && Fighter>=10)result.Grant(D.Psychic,"Guarded Mind");
         if(Has(C.Cleric,17,"War"))result.Grant(physical,"Avatar of Battle");
         if(Has(C.Wizard,14,"Abjuration"))result.Grant(D.Spell,"Spell Resistance");
-        if(Has(C.Sorcerer,6,"Draconic"))result.Grant(build.Selected("Cold ancestry")?D.Cold:
-            build.Selected("Lightning ancestry")?D.Lightning:build.Selected("Acid ancestry")?D.Acid:
-            build.Selected("Poison ancestry")?D.Poison:D.Fire,"Elemental Affinity");
+        if(Has(C.Sorcerer,6,"Draconic"))result.Grant(AffinityElement,"Elemental Affinity");
         if(Has(C.Sorcerer,6,"Aberrant"))result.Grant(D.Psychic,"Psychic Defenses");
         if(Has(C.Warlock,10,"Great Old One"))result.Grant(D.Psychic,"Thought Shield");
         if(Has(C.Warlock,6,"Celestial"))result.Grant(D.Radiant,"Radiant Soul");
@@ -235,16 +233,28 @@ public sealed partial class OriginComp
         }
     }
 
+    D AffinityElement=>build.Selected("Cold ancestry")?D.Cold:
+        build.Selected("Lightning ancestry")?D.Lightning:build.Selected("Acid ancestry")?D.Acid:
+        build.Selected("Poison ancestry")?D.Poison:D.Fire;
+
+    int AffinityDamage(D type){
+        if((type&D.Spell)==0 || !Active || LostTraining)return 0;
+        int count=PathIs(C.Sorcerer,6,"Draconic") && (type&AffinityElement)!=0?1:0;
+        if(PathIs(C.Warlock,6,"Celestial") && (type&(D.Fire|D.Radiant))!=0)count++;
+        return count==0?0:count*Math.Max(0,SaveMod(Ability.CHA));
+    }
+
     const D MonkEnergy=D.Acid|D.Cold|D.Fire|D.Lightning|D.Necrotic|D.Poison|D.Psychic|D.Radiant|D.Thunder;
     const D MonkResists=MonkEnergy|D.Bludgeoning|D.Piercing|D.Slashing;
     bool SuperiorDefense=>defenseReady>PowerTick+180 && build?.Rank(C.Monk)>=18 && !LostTraining;
 
-    D TypedDamage(ref DamageInfo hit,ref bool absorbed)
+    D TypedDamage(ref DamageInfo hit,ref bool absorbed,bool forceHit=false)
     {
         var type=TypedResistance.Classify(Caster,hit);
         if(type==D.Unknown || hit.Amount<=0)return type;
         if((type & (D.Bludgeoning|D.Piercing|D.Slashing))!=0 && (type & D.Spell)==0)
             PackImpact(ref hit);
+        if(forceHit)type=D.Force;
         float factor=Protection().Factor(type);
         if(factor>0 && hit.Instigator is Pawn attacker && attacker.GetComp<OriginComp>() is OriginComp source)
             source.FeatTyped(ref hit,type,ref factor);

@@ -1,0 +1,10 @@
+<LanguageData>
+  <RR_ResistedOutbreak>体质豁免成功，抵抗了{0}</RR_ResistedOutbreak>
+  <RRText_FoodSaveOption>食物中毒体质豁免</RRText_FoodSaveOption>
+  <RRText_WoundSaveOption>伤口感染体质豁免</RRText_WoundSaveOption>
+  <RRText_OutbreakSaveOption>疾病暴发体质豁免</RRText_OutbreakSaveOption>
+  <RRText_IllnessExplanation>原本会患病时，可以进行体质豁免。食物中毒难度为 12，伤口感染为 14，疾病暴发为 16。治疗和免疫力仍然有效。</RRText_IllnessExplanation>
+  <RRHelp_foodSaves>进食原本会导致食物中毒时，可进行难度 12 的体质豁免。同一次进食中，食材风险与烹饪污染共用一次豁免。已有的食物中毒仍可能加重。</RRHelp_foodSaves>
+  <RRHelp_woundSaves>伤口在原有延迟检查中判定会感染时，可通过难度 14 的体质豁免避免感染。伤势、包扎质量和房间清洁度仍然重要。不会影响狂暴症相关感染或已有感染。</RRHelp_woundSaves>
+  <RRHelp_outbreakSaves>疾病暴发选定患者并检查免疫力后，每名符合条件的患者可进行难度 16 的体质豁免。成功者会列在事件信件中，不会另选他人替代。包括动物流感和瘟疫，不包括器官衰竭和剧情指定的疾病。</RRHelp_outbreakSaves>
+</LanguageData>

@@ -8,10 +8,14 @@ Bundle these changes with the compatibility work and class reworks. Hold the Wor
 - [x] Add Wisdom against shock lances, Charisma against insanity lances and Strength against Push, Forceful and Hill’s Tumble. Preserve existing saves on other control effects and ordinary medical downing.
 - [x] Show the source and outcome above the pawn. Respect text and history settings. Opt older colonies in only through global rules.
 - [x] Replace Cosmic Omen, Stroke of Luck, Relentless Avenger and Soul of Vengeance stat bonuses with situational effects.
-- [ ] Next round, finish the remaining [martial](MartialBonusAudit.md) and [caster](CasterBonusAudit.md) conversions. Keep ordinary work and proficiency bonuses in RimWorld stats. Keep regular mental breaks on their existing threshold.
-- [ ] Add a Constitution save after vanilla would cause new food poisoning, wound infection or incident disease. Follow the [illness review](DiseaseSaves.md), including one save per meal or wound, no replacement victims, visible feedback and old-save opt-in.
+- [x] Complete the [martial](MartialBonusAudit.md) and [caster](CasterBonusAudit.md) conversion lists. Keep ordinary work and proficiency bonuses in RimWorld stats. Keep regular mental breaks on their existing threshold.
+- [x] Add a Constitution save after vanilla or CE would cause new food poisoning, wound infection or incident disease. Follow the [illness review](DiseaseSaves.md), including one save per meal or wound, no replacement victims, visible feedback and old-save opt-in.
 - [ ] Review targeted psychic attacks and Anomaly possession individually. Preserve scripted incidents, natural mental states and effects with existing rolls. Test optional DLC and other mods before hooking a new source.
 - [ ] Before shipping, repeat live fragment and area attacks with CE, modded traps, hostile and friendly lances, and old colonies with mixed providers. Verify the history and floating results in both languages.
+
+### Class and illness verification
+
+RimWorld 1.7.5041 passed 275 checks without CE and 284 with CE, including its replacement wound component. A copied legacy colony passed 11 checks across two loads, including default and edited class preferences. A worn lance drew on a Thief’s daily use for the first resisted shot and the item for the second. CE logged null-verb deflection warnings for synthetic cut hits. Retest with ordinary weapon attacks during the mixed-mod release pass. The progression suite covered all 70 subclasses through level 20.
 
 ### Saving throw verification
 
@@ -22,7 +26,7 @@ RimWorld 1.7.5041 passed 224 checks without CE and 233 with CE. The probes passe
 - [ ] **Transform into creatures from other mods.** Review Wild Shape, Polymorph and Shapechange against installed creature providers. Reuse real race graphics, anatomy, movement and attacks. Test unusual bodies, equipment, casting limits and damaged limbs. Keep form IDs stable and fall back to the original pawn safely when a provider disappears.
 - [ ] **Cross-mod review.** Repeat mixed-colony tests with creature and xenotype providers, HAR, CE, Giddy-Up, appearance and equipment mods. Cover load order, duplicates, downing, caravan travel, resurrection, save and reload. Track provider versions and verified combinations separately.
 - [ ] **Old-save regression gate.** Load copies of the last public Core release and older colonies with unchanged dependencies, including classed pawns, pending resources, injuries and active effects. Verify choices and health mode before and after a second save. Keep original saves untouched.
-- [ ] Continue the [martial](MartialBonusAudit.md) and [caster](CasterBonusAudit.md) feature audits.
+- [ ] Repeat the [illness compatibility checks](DiseaseSaves.md#verification) on a larger mixed colony before release.
 
 ### Old-save check for healing and senses
 
@@ -161,7 +165,7 @@ Core owns combat and rendering adapters, provider identification, classification
 
 ## Combat Extended
 
-Core detects CE at startup. The optional adapters cover firearm recognition, magazine checks, pilum flight, Champion melee criticals and armor. See [Core release checks](CoreReleaseChecks.md) for measured coverage.
+Core detects CE at startup. The optional adapters cover firearm recognition, magazine checks, pilum flight, Champion melee criticals, Studied Attacks, armor and CE wound infection checks. See [Core release checks](CoreReleaseChecks.md) for measured coverage.
 
 Champion adds 5 percentage points to CE’s comparative melee critical chance at Fighter 3 and 10 at Fighter 15. CE owns the damage roll. A damaging critical triggers Champion’s movement and accuracy benefits once. Other physical hits retain Core’s roll.
 

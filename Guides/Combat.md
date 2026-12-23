@@ -40,6 +40,29 @@ An incapacitated or immobile pawn cannot dodge a blast or a trap. The Evasion cl
 
 **Cosmic Omen** lets a sixth-level Stars Druid spend a reaction to add 1d6 to a save missed by up to six points, for themselves or a visible ally within ten cells. **Stroke of Luck** lets a level 20 Rogue turn a failed saving die into a 20 once per day when that would succeed. Both can be switched off in Reactions.
 
+## Illness and Constitution
+
+Food, wounds and outbreaks still use RimWorld’s normal risk checks. A pawn gets a saving throw only when a new illness would otherwise take hold. A pawn with a +0 save bonus and no special abilities has the following chances to resist.
+
+| Exposure | Constitution DC | Chance to resist |
+| --- | --- | --- |
+| Food poisoning | 12 | 45% |
+| Wound infection | 14 | 35% |
+| Disease outbreak | 16 | 25% |
+
+One meal gets one save, even if both the food and its preparation pose a risk. A wound gets its save when the infection check comes due. Combat Extended keeps its own infection calculation. An outbreak letter lists who resisted. Nobody takes their place.
+
+These saves cannot cure an existing condition. Scaria, organ decay and directly scripted illnesses keep their original rules. Each group has its own switch in **Combat**. Older colonies also need **Also apply these saves to older colonies**.
+
+## Class features in play
+
+- **Thief** can use a worn psychic lance once per day without losing an item charge. Even a resisted shot uses that daily power. Switch off Use Magic Device to save it for later.
+- **Warlock** can choose Tome rituals in the Martial tray while undrafted. They remain prepared for free. Chain grants Find Familiar. Blade can bind and recall a weapon, and Lifedrinker heals fresh injuries on a damaging melee hit with that weapon every six seconds.
+- **Draconic Sorcerer** adds positive Charisma to every spell hit of the ancestral element. **Celestial Warlock** does the same with fire and radiant spell hits. Each ray and each pulse of ongoing damage qualifies.
+- **Open Hand Monk** can set the first hit of Flurry to push or stagger. **Shadow Monk** can create smoke and use it for Shadow Step. **Eldritch Knight** can choose a destination within eight cells for six seconds after Action Surge.
+
+See the [class guide](../CLASS_GUIDE.md) for level requirements, resource costs and the complete list.
+
 ## Experimental health
 
 The **Experimental body HP for new colonies** checkbox sets a default for future games. The colony records its choice at creation. Older saves keep the original model even when the checkbox is on.

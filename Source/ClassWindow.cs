@@ -238,7 +238,7 @@ public sealed partial class ClassWindow : Window
     {
         string s=Selection(i,g);
         if(s=="")return g==Gift.Training && PickingTraining?"Choose one permanent proficiency.":cards[(int)g].text;
-        if(g==Gift.Training)return s+"\n"+Describe(s,Progression.Tier(i)*(Build.IsExpert(s)?2:1))+(PickingTraining?"":"\n"+Scaling);
+        if(g==Gift.Training)return s+"\n"+Describe(s,Build.TrainingTier(i)*(Build.IsExpert(s)?2:1))+(PickingTraining?"":"\n"+Scaling);
         return s+"\n"+Stats(ClassCatalog.Choice(s));
     }
     static void TextAt(float x,float y,float w,float h,string s,Color color,TextAnchor anchor=TextAnchor.MiddleLeft,bool big=false)
@@ -275,7 +275,7 @@ public sealed partial class ClassWindow : Window
     const string Scaling="×2 at character level 5, ×3 at 9, ×4 at 13, ×5 at 17.";
     string ExpertiseText(string name)
     {
-        int tier=Progression.Tier(Math.Min(20,Next));
+        int tier=Build.TrainingTier(Math.Min(20,Next));
         return $"Tier {tier}   ·   Double this proficiency.\n"+Describe(name,2*tier);
     }
     internal string Describe(string name,int multiplier=1)

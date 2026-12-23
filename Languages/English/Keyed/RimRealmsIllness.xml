@@ -1,0 +1,10 @@
+<LanguageData>
+  <RR_ResistedOutbreak>Resisted {0} with a Constitution save</RR_ResistedOutbreak>
+  <RRText_FoodSaveOption>Constitution saves against food poisoning</RRText_FoodSaveOption>
+  <RRText_WoundSaveOption>Constitution saves against wound infections</RRText_WoundSaveOption>
+  <RRText_OutbreakSaveOption>Constitution saves against disease outbreaks</RRText_OutbreakSaveOption>
+  <RRText_IllnessExplanation>After exposure, resist food poisoning at DC 12, wound infection at DC 14 or an outbreak at DC 16. Treatment and immunity still matter.</RRText_IllnessExplanation>
+  <RRHelp_foodSaves>If a meal would cause food poisoning, a DC 12 Constitution save can prevent it. A dangerous ingredient and a contaminated meal share one save per eating action. Existing poisoning can still worsen.</RRHelp_foodSaves>
+  <RRHelp_woundSaves>After a wound passes the usual delayed infection check, a DC 14 Constitution save prevents that infection. Wound severity, tending and room cleanliness still matter. Scaria and existing infections are unaffected.</RRHelp_woundSaves>
+  <RRHelp_outbreakSaves>After an outbreak selects victims and checks immunity, each eligible victim gets a DC 16 Constitution save. Successful saves appear in the incident letter. Nobody takes their place. Includes animal flu and plague. Organ decay and scripted illnesses are excluded.</RRHelp_outbreakSaves>
+</LanguageData>

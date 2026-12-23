@@ -8,7 +8,7 @@ using Verse;
 namespace RimDND;
 public sealed partial class OriginComp
 {
-    bool OraclePierces=>UtilityActive("trueSeeing") || FeatOn("Boon of Truesight") || build?.Selected("Witch Sight")==true;
+    bool OraclePierces=>ThirdEyeOpen || UtilityActive("trueSeeing") || FeatOn("Boon of Truesight") || build?.Selected("Witch Sight")==true;
     bool OracleBlocked(Pawn pawn)=>pawn.GetComp<OriginComp>()?.DivinationHidden==true && !OraclePierces;
 
     static IEnumerable<string> ObjectLore(Thing item){

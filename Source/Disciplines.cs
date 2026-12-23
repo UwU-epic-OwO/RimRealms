@@ -95,6 +95,7 @@ public sealed partial class OriginComp
         Caster.thingIDNumber,Caster.LabelShort,ability,8+Proficiency+SaveMod(Ability.WIS),title)!=false;
 
     void DisciplineHit(Pawn victim){
+        OpenHandStrike(victim);
         if(MercyHand && harmEnabled && Running(C.Monk) && harmReady<=PowerTick){
             harmReady=PowerTick+360;
             harmVictim=victim;
@@ -115,6 +116,7 @@ public sealed partial class OriginComp
         }
     }
     void TickDisciplines(){
+        TickMartialFinish();
         if(shadowReady>PowerTick && shadowAttack!=int.MinValue && !ShadowHidden)shadowAttack=int.MinValue;
         if(psychicVeilEnd>0 && !PsychicHidden)psychicVeilEnd=0;
         if(harmVictim!=null){
@@ -143,7 +145,7 @@ public sealed partial class OriginComp
     }
     bool ShadowCell(IntVec3 cell)=>ValidMartialUser && !CastingSpell && MonkAgile && DimCell &&
         shadowReady<=PowerTick && Caster.Position!=cell && Caster.Position.InHorDistOf(cell,build.Rank(C.Monk)>=11?18:12) &&
-        SafeCell(cell) && Caster.Map.glowGrid.PsychGlowAt(cell)==PsychGlow.Dark && GenSight.LineOfSight(Caster.Position,cell,Caster.Map,true);
+        SafeCell(cell) && ShadowDark(cell) && GenSight.LineOfSight(Caster.Position,cell,Caster.Map,true);
     bool BurstTarget(Pawn p)=>ValidMartialUser && !CastingSpell && TrainedElement && build.Rank(C.Monk)>=6 &&
         burstReady<=PowerTick && p!=null && MartialEnemy(p,12) && InSight(Caster,p,12);
     IEnumerable<Pawn> BurstVictims(IntVec3 center)=>GenRadial.RadialDistinctThingsAround(center,Caster.Map,3,true)
@@ -175,7 +177,7 @@ public sealed partial class OriginComp
     bool Recallable=>bondedBlade?.Spawned==true && bondedBlade.Map==Caster.Map && bondedBlade.stackCount==1 &&
         !bondedBlade.IsBurning() && !Caster.Map.reservationManager.IsReserved(bondedBlade);
     bool ReturnBond(){
-        if(!ValidMartialUser || CastingSpell || !Recallable || !PathIs(C.Fighter,3,"Eldritch Knight"))return false;
+        if(!ValidMartialUser || CastingSpell || !Recallable || !BondMaster)return false;
         var source=bondedBlade.Position;
         var landing=HandLanding(bondedBlade);
         if(!landing.IsValid)return false;
@@ -216,10 +218,10 @@ public sealed partial class OriginComp
                 PsychicHidden?Remaining(psychicVeilEnd):left+"/1",unavailable??(left==0?ChargeForecast("psychicVeil"):null),
                 ()=>UsePsychicVeil());
         }
-        if(PathIs(C.Fighter,3,"Eldritch Knight")){
+        if(BondMaster){
             var equipped=Caster.equipment?.Primary;
             bool recall=Recallable;
-            yield return Button("warBond",recall?"Recall Weapon":"War Bond",FeatureArt.Style,
+            yield return Button("warBond",recall?"Recall Weapon":PactBlade?"Pact of the Blade":"War Bond",FeatureArt.Style,
                 "Bind your equipped weapon. Recall it to the ground beside you if dropped on this map. Held, reserved or burning weapons cannot return.\nBound weapon   ·   "+(bondedBlade?.LabelCap.ToString()??"None"),
                 recall?"Recall":equipped==bondedBlade && equipped!=null?"Bound":"Bind",unavailable??(recall?null:equipped==null?"Equip a weapon first":equipped==bondedBlade?"Already bound":null),()=>{
                     if(recall){ReturnBond();return;}

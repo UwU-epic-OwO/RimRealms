@@ -51,7 +51,7 @@ static class RogueHooks
 
 public sealed partial class OriginComp
 {
-    internal bool HiddenFromSearch =>InRopeTrick || ControlPhased || ConcealedAssassin || PsychicHidden || ShadowHidden || BoonInvisible || cloakEnd>PowerTick && Active && !LostTraining;
+    internal bool HiddenFromSearch =>InRopeTrick || ControlPhased || ThiefHidden || ConcealedAssassin || PsychicHidden || ShadowHidden || BoonInvisible || cloakEnd>PowerTick && Active && !LostTraining;
     void CancelEnemyAim(){
         foreach(var p in Caster.Map.mapPawns.AllPawnsSpawned)
             if(p.HostileTo(Caster) && p.stances?.curStance is Stance_Warmup aim && aim.focusTarg.Thing==Caster && p.GetComp<OriginComp>()?.FeralSense(Caster)!=true)
@@ -62,5 +62,5 @@ public sealed partial class OriginComp
     bool FeralSense(Pawn p)=>Active && !LostTraining && RangerLevel>=18 && Caster.Spawned && p?.Spawned==true &&
         Caster.Map==p.Map && p.GetComp<OriginComp>() is {InRopeTrick:false,ControlPhased:false} &&
         !Controlled(Condition.Incapacitated) && InSight(Caster,p,6);
-    internal bool SeesDisguise(Pawn p)=>FeralSense(p) || (UtilityActive("seeInvisible") || UtilityActive("trueSeeing") || FeatOn("Boon of Truesight") || build?.Selected("Witch Sight")==true) && InSight(Caster,p,16);
+    internal bool SeesDisguise(Pawn p)=>FeralSense(p) || (ThirdEyeOpen || UtilityActive("seeInvisible") || UtilityActive("trueSeeing") || FeatOn("Boon of Truesight") || build?.Selected("Witch Sight")==true) && InSight(Caster,p,16);
 }

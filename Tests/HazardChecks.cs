@@ -37,6 +37,10 @@ public sealed partial class OriginComp
             else ProbeLances(check);
             check(history.Rows.Any(r=>r.effect=="Shock lance") && history.Rows.Any(r=>r.effect=="Insanity lance"),"Both lances recorded");
             history.Rows.Clear();
+            c.ProbeRogueFinish(check);
+            c.ProbeMartialFinish(check);
+            c.ProbeCasterFinish(check);
+            history.Rows.Clear();
             o.forceSaves=false;
             check(!c.ResistsForce(this,"Push") && history.Rows.Count==0,"Push opt-out");
             o.forceSaves=true;

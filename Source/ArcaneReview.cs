@@ -12,6 +12,7 @@ public sealed partial class OriginComp
     bool counterSong=true,tides=true,balance=true,bendLuck,majestic=true,beguiling=true,valorDamage=true;
     int BardDie=>Build.Rank(C.Bard) switch {>=15=>12,>=10=>10,>=5=>8,_=>6};
     void ExposeArcaneReview(){
+        ExposeCasterFinish();
         Scribe_Values.Look(ref lastSongContact,"rrSongContact",-3601);
         Scribe_Values.Look(ref valorDie,"rrValorDie");
         Scribe_Values.Look(ref counterSong,"rrCounterSong",true);
@@ -74,6 +75,7 @@ public sealed partial class OriginComp
     void ArcaneRescue(SaveRoll roll){
         if(!Caster.Spawned || Caster.Dead || roll.Passed)return;
         int needed=roll.dc-roll.modifier-roll.proficiency;
+        if(Peerless(roll,needed-roll.die))return;
         if(needed>20 && needed-roll.die>6)return;
         if(TrySaveAid(roll,true,needed))return;
         if(Caster.Faction==null)return;
@@ -116,6 +118,7 @@ public sealed partial class OriginComp
             Count=!on?"Off":pool==null?"On":$"{Charges(pool,cap)}/{cap}",
             Description=description+(pool==null?"":"\n"+ChargeForecast(pool))
         };
+        foreach(var action in CasterFinishActions())yield return action;
         if(Build.Rank(C.Bard)>=7)
             yield return Toggle("counterSong","Countercharm",FeatureArt.Book,"Use your reaction to reroll a failed Wisdom save for yourself or a visible ally within 10 cells. Keep the higher die. Requires speech.",counterSong,()=>counterSong=!counterSong);
         if(BardFeature("Valor",3))

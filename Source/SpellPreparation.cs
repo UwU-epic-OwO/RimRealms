@@ -104,6 +104,9 @@ public sealed partial class OriginComp
             for(int i=0;i<Pages.Length;i++){
                 if(mask[i]==0)continue;
                 var p=Pages[i];
+                // Temporary pact access must not permanently teach a multiclass Wizard
+                // a page, or erase the player's existing storage choice on swap.
+                if(PactPage(p.id)){next.Free.Add(i);continue;}
                 bool free=LineageSpell(p.id) || p.rank==0 || GrantedPage(i);
                 if(!free)foreach(C path in next.Paths){
                     if((mask[i]&(1<<(int)path))!=0 &&

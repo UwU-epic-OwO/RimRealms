@@ -41,12 +41,36 @@ public sealed partial class OriginComp
             origin.Scores[(int)Ability.INT]=20;
             TalentRelease("armor",1);
             check(arcaneWard==22,"Arcane Ward scales to INT +5");
+            Train(C.Wizard,"Abjuration",14);
+            var log=SaveHistory.Current;
+            var previous=log.Rows;
+            var settings=RimDndMod.Settings;
+            var flags=(settings.showSaveHistory,settings.showSaveText);
+            try{
+                log.Rows=new();
+                settings.showSaveHistory=true;
+                settings.showSaveText=false;
+                RollSave(1,"Tester",Ability.CON,1,"Test spell",spell:true);
+                RollSave(1,"Tester",Ability.CON,1,"Test hazard");
+                check(log.Rows[0].effect.Contains("/") && !log.Rows[1].effect.Contains("/"),"Abjuration advantage only applies to spells");
+            }finally{
+                log.Rows=previous;
+                (settings.showSaveHistory,settings.showSaveText)=flags;
+            }
             Train(C.Wizard,"Evocation",10);
             origin.Scores[(int)Ability.INT]=16;
             check(EvocationBonus==3 && SpellDamage(true)==RayDamage+3,"Empowered Evocation uses INT +3 on each ray");
             origin.Scores[(int)Ability.INT]=8;
             check(EvocationBonus==2,"Low Intelligence preserves Potent Cantrip");
+            Train(C.Sorcerer,"Draconic",5);
+            var fire=DamageFamily.Spell|DamageFamily.Fire;
+            check(AffinityDamage(fire)==0,"Elemental Affinity locked below 6");
+            Train(C.Sorcerer,"Draconic",6);
+            check(AffinityDamage(fire)==3 && AffinityDamage(fire)==3 && AffinityDamage(DamageFamily.Fire)==0 &&
+                AffinityDamage(DamageFamily.Spell|DamageFamily.Cold)==0,"Draconic affinity on each matching spell hit only");
             Train(C.Warlock,"Celestial",10);
+            check(AffinityDamage(fire)==3 && AffinityDamage(DamageFamily.Spell|DamageFamily.Radiant)==3 &&
+                AffinityDamage(fire|DamageFamily.Radiant)==3,"Radiant Soul applies once per fire or radiant pulse");
             temporary=null;
             WarlockRelease("sacred",0);
             check(TempHP==0,"Celestial Resilience excludes cantrips");

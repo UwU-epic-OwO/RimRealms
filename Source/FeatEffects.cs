@@ -31,6 +31,7 @@ public sealed partial class OriginComp
     }
 
     void TickFeatEffects(){
+        TickCasterVision();
         if(concertEnd>0 && concertEnd<=PowerTick){concertEnd=0;Invalidate();}
         if(PowerTick>=nextTruesight && (FeatOn("Boon of Truesight") || build?.Selected("Witch Sight")==true) && !AutoPaused && PathReady){
             nextTruesight=PowerTick+360;
@@ -52,7 +53,7 @@ public sealed partial class OriginComp
         }
     }
     bool HeavyFeatArmor=>FeatArmorTier==3;
-    bool DimCell=>Caster.Spawned && Caster.Map.glowGrid.PsychGlowAt(Caster.Position)==PsychGlow.Dark;
+    bool DimCell=>Caster.Spawned && ShadowDark(Caster.Position);
     double ExtraFeatFactor(string stat){
         if(!Active || LostTraining)return 1;
         if(stat=="MentalBreakThreshold" && PowerTick<concertEnd)return .65;
@@ -94,6 +95,8 @@ public sealed partial class OriginComp
         if(!Active || LostTraining || factor<=0)return;
         if((type&(D.Fire|D.Cold|D.Thunder|D.Lightning|D.Acid))!=0 && Build.HasFeat("Elemental Adept"))factor=1;
         if((type&D.Spell)!=0){
+            int affinity=AffinityDamage(type);
+            if(affinity>0)hit.SetAmount(hit.Amount+affinity);
             if(Build.HasFeat("Spell Sniper")){hit.SetIgnoreArmor(true);hit.SetAmount(hit.Amount*1.30f);}
         }else if(hit.Weapon?.IsWeapon==true && (type&(D.Bludgeoning|D.Piercing|D.Slashing))!=0 &&
             Build.HasFeat("Boon of Irresistible Offense")){
@@ -257,10 +260,10 @@ public sealed partial class OriginComp
     }
     // Manual scans repeat the true-form labels on demand. Watch only announces a new contact.
     // This transient set holds no pawn references and drops entries when they go out of sight.
-    int RevealHidden(bool manual,IntVec3? projection=null){
+    int RevealHidden(bool manual,IntVec3? projection=null,Pawn observer=null){
         HashSet<int> current=new();
         foreach(var p in Caster.Map.mapPawns.AllPawnsSpawned.ToArray()){
-            if(!p.Spawned || p.Position.Fogged(Caster.Map) || (projection.HasValue?!p.Position.InHorDistOf(projection.Value,24):!InSight(Caster,p,16)))continue;
+            if(!p.Spawned || p.Position.Fogged(Caster.Map) || (projection.HasValue?!p.Position.InHorDistOf(projection.Value,24):!InSight(observer??Caster,p,16)))continue;
             var subject=p.GetComp<OriginComp>();
             bool invisible=p.IsPsychologicallyInvisible();
             bool veiled=subject?.Controlled(Condition.Veiled)==true;

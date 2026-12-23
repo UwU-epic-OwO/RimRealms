@@ -238,7 +238,7 @@ public sealed partial class ClassWindow
                         icon=FeatureArt.ASI;
                     }else if(Progression.Skills.Contains(v)){
                         icon=FeatureArt.Training;
-                        description=Describe(v,Progression.Tier(d.Level)*(row.id=="Expertise"||row.label.Contains("Expertise")?2:1));
+                        description=Describe(v,d.TrainingTier(d.Level)*(row.id=="Expertise"||row.label.Contains("Expertise")?2:1));
                     }else{
                         var f=ClassCatalog.Choice(v);
                         if(Progression.Styles.Contains(v))icon=FeatureArt.Style;

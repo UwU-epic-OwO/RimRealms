@@ -113,6 +113,7 @@ public sealed partial class OriginComp
         return 1;
     }
     void TickBarbarian(){
+        if(feralOpening>0 && feralOpening<=PowerTick){feralOpening=0;Invalidate();}
         if(BarbarianRank==0)return;
         if(pounceUntil>0 && pounceUntil<=PowerTick){pounceUntil=0;Invalidate();}
         if(brutalReady>0 && brutalReady<=PowerTick){brutalReady=0;Invalidate();}
@@ -166,16 +167,7 @@ public sealed partial class OriginComp
                     other.ApplyControl(Condition.Prone,90,Caster);
                 break;
             case "Push":case "Forceful":
-                var diff=p.Position-Caster.Position;
-                var step=new IntVec3(Math.Sign(diff.x),0,Math.Sign(diff.z));
-                var cell=p.Position;
-                for(int n=name=="Push"?2:3;n>0;n--){
-                    var next=cell+step;
-                    if(!next.InBounds(p.Map) || !next.Standable(p.Map) || next.GetFirstPawn(p.Map)!=null ||
-                        next.GetEdifice(p.Map)!=null ||
-                        !GenSight.LineOfSight(p.Position,next,p.Map,true))break;
-                    cell=next;
-                }
+                var cell=PushDestination(p,name=="Push"?2:3);
                 if(cell!=p.Position && !other.ResistsForce(this,name))Transport(p,cell);
                 break;
             case "Stagger":other.staggerSaveUntil=PowerTick+360;break;

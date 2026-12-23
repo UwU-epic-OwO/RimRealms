@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <RRText_MartialFinish_0>After missing a foe, your next weapon hit against that foe within 6 seconds deals 25% more damage.</RRText_MartialFinish_0>
+  <RRText_MartialFinish_1>Inspect a visible enemy within 16 cells to learn its current health, resistances and immunities.</RRText_MartialFinish_1>
+  <RRText_MartialFinish_2>When out of Superiority Dice, use a d6 for Parry or Precision Attack once every 30 seconds.</RRText_MartialFinish_2>
+  <RRText_MartialFinish_3>Within 6 seconds after Action Surge, teleport once to a safe, visible cell within 8 cells.</RRText_MartialFinish_3>
+  <RRText_MartialFinish_4>Psionic Strike can push its target up to 2 cells away. A Strength save against your Intelligence negates the push.</RRText_MartialFinish_4>
+  <RRText_MartialFinish_5>While Arcane Shot is ready and enabled, your direct ranged weapon hit also counts as force damage for resistances. Armor still applies.</RRText_MartialFinish_5>
+  <RRText_MartialFinish_6>Once per day, recover all spent Focus.</RRText_MartialFinish_6>
+  <RRText_MartialFinish_7>Your unarmed melee hits can count as force damage for resistances. Armor still applies.</RRText_MartialFinish_7>
+  <RRText_MartialFinish_8>Flurry of Blows cuts melee cooldown by 55% instead of 45%. Patient Defense grants 12 temporary HP for 12 seconds. Step of the Wind doubles movement speed.</RRText_MartialFinish_8>
+  <RRText_MartialFinish_9>Every 6 seconds, end one magical fear or charm affecting you. Does not end possession or mental breaks.</RRText_MartialFinish_9>
+  <RRText_MartialFinish_10>Spend 1 Focus to fill a 3-cell radius with blinding smoke. Shadow Step treats smoke as darkness. The smoke disperses naturally.</RRText_MartialFinish_10>
+  <RRText_MartialFinish_11>Choose a push or stagger on your first melee hit during each Flurry of Blows. A Strength save negates the push.</RRText_MartialFinish_11>
+  <RRText_MartialFinish_12>Push up to 2 cells</RRText_MartialFinish_12>
+  <RRText_MartialFinish_13>Stagger for 3 seconds</RRText_MartialFinish_13>
+  <RRText_MartialFinish_14>Use Action Surge first.</RRText_MartialFinish_14>
+  <RRText_MartialFinish_15>All Focus available.</RRText_MartialFinish_15>
+  <RRText_MartialFinish_16>Restore Focus when none remains and a foe is within 8 cells.</RRText_MartialFinish_16>
+  <RRText_MartialFinish_17>You gain 12 temporary HP for 12 seconds.</RRText_MartialFinish_17>
+  <RRText_MartialFinish_18>Double movement speed along your chosen route. Costs 1 Focus.</RRText_MartialFinish_18>
+  <RRText_MartialFinish_19>Reduce melee cooldown by 55% and increase melee hit chance by 15%.</RRText_MartialFinish_19>
+  <RRText_MartialFinish_20>A Strength save negates the push.</RRText_MartialFinish_20>
+  <RRText_MartialFinish_22>Relentless · d6</RRText_MartialFinish_22>
+  <RRText_MartialFinish_23>Health {0}</RRText_MartialFinish_23>
+</LanguageData>

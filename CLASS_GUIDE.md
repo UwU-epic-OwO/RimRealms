@@ -207,6 +207,8 @@ Choose one proficiency at rank 1 of your first class and rank 3 of each later cl
 | 13–16 | ×4 | ×8 |
 | 17–20 | ×5 | ×10 |
 
+At Rogue 7, **Reliable Talent** adds one tier to each trained proficiency before Expertise. A level 7 Thief with Athletics gains +15% carrying capacity, or +30% with Expertise. This extra tier does not change saving throw proficiency or resource pools.
+
 **Expertise** doubles one known proficiency, including one just learned. You can take expertise in each proficiency once. If no eligible option remains, that choice is skipped. For example, Fighter 4 grants +5% carrying capacity from Athletics. Taking Rogue 1 brings the character to level 5, raising Athletics to +10%. Choosing Athletics expertise doubles that to +20%.
 
 When loading an older save, duplicate training changes to an available proficiency and old expertise choices move to eligible proficiencies.
@@ -237,7 +239,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 4 | [Feat or two ability points](#feats-and-epic-boons) |
 | 5 | **Extra Attack** · cooldowns ÷2<br>**Fast Movement** · Cross open ground faster. Move Speed +12% |
 | 6 | No new base feature. Check your subclass below. |
-| 7 | **Feral Instinct** · Shake off impacts sooner. Stagger Duration Factor -20%<br>**Instinctive Pounce** · When you enter Rage, move 75% faster for the first 3 seconds. |
+| 7 | **Feral Instinct** · Recover from stagger 20% faster. Gain 25% melee accuracy for the first 6 seconds of combat after a minute out of combat. Stagger Duration Factor -20%<br>**Instinctive Pounce** · When you enter Rage, move 75% faster for the first 3 seconds. |
 | 8 | [Feat or two ability points](#feats-and-epic-boons) |
 | 9 | **Brutal Strike** · With Reckless Attack enabled, trade 20% accuracy for 12 extra melee damage and a choice of Hamstring or Forceful Blow every 6 seconds. |
 | 10 | No new base feature. Check your subclass below. |
@@ -265,7 +267,7 @@ When loading an older save, duplicate training changes to an available proficien
 
 | Rank | Features and effects |
 |---:|---|
-| 3 | **Rage of the Wilds** · choose one<br>• Bear · While raging, also halve acid, cold, fire, lightning, poison and thunder damage.<br>• Eagle · While raging, move 60% faster and shorten stagger by 80%.<br>• Wolf · While raging, allies deal 35% more melee damage to foes adjacent to you.<br>**Animal Speaker** · Your bond with animals improves taming and training. Tame Animal Chance +20%, Train Animal Chance +20% |
+| 3 | **Rage of the Wilds** · choose one<br>• Bear · While raging, also halve acid, cold, fire, lightning, poison and thunder damage.<br>• Eagle · While raging, move 60% faster and shorten stagger by 80%.<br>• Wolf · While raging, allies deal 35% more melee damage to foes adjacent to you.<br>**Animal Speaker** · Taming and training chances improve by 20%. Read the needs, health and current activity of a visible animal within 16 cells. Tame Animal Chance +20%, Train Animal Chance +20% |
 | 6 | **Aspect of the Wilds** · choose one<br>• Panther · Move Speed +12%, Foraged Nutrition Per Day +35%<br>• Salmon · Rest Rate Multiplier +25%, Rest Fall Rate Factor -15%<br>• Owl · Pawn Trap Spring Chance -30%, Aiming Delay Factor -12% |
 | 10 | **Nature Speaker** · When you enter Rage, each allied animal within 12 cells recovers up to 15 points of injury damage. |
 | 14 | **Power of the Wilds** · choose one<br>• Lion · While raging, adjacent foes deal 35% less melee damage to your allies.<br>• Falcon · While raging, move 45% faster and cut melee and ranged cooldowns by 25%.<br>• Ram · While raging, your melee hits stun foes for 2 seconds on a failed Strength save. Once every 6 seconds. |
@@ -320,7 +322,7 @@ When loading an older save, duplicate training changes to an available proficien
 | Rank | Features and effects |
 |---:|---|
 | 3 | From level 6, the recipient moves 40% faster for 6 seconds.<br>**Dazzling Footwork** · Move faster and shorten melee cooldown. Move Speed +10%, Melee Cooldown Factor -8% |
-| 6 | **Inspiring Movement** · On entering combat after a quiet minute, grant allies within 10 cells 40% extra movement speed for 6 seconds.<br>**Tandem Footwork** · Set the tempo by taking aim sooner. Aiming Delay Factor -12% |
+| 6 | **Inspiring Movement** · On entering combat after a quiet minute, grant allies within 10 cells 40% extra movement speed for 6 seconds.<br>**Tandem Footwork** · When you grant Bardic Inspiration, you and your partner take 12% less time to aim for its duration. |
 | 14 | **Leading Evasion** · You and allies in sight within 2 cells gain Evasion while able to act. On a Dexterity save for half damage, take none on success or half on failure. Move Speed +12% |
 
 ### Glamour
@@ -337,7 +339,7 @@ When loading an older save, duplicate training changes to an available proficien
 |---:|---|
 | 3 | **Cutting Words** · Use a reaction and 1 Inspiration to reduce a direct hostile hit against you or a visible ally within 12 cells by up to 12 damage.<br>**Bonus Proficiencies** · Choose an extra proficiency in the training ledger. Its benefits grow with your character level. |
 | 6 | **Magical Discoveries** · Add Shield and Spirit Guardians to your Bard spell list. |
-| 14 | **Peerless Skill** · Work and learn faster. Work Speed Global +15%, Global Learning Factor +25% |
+| 14 | **Peerless Skill** · Spend a reaction and a Bardic Inspiration die to improve your own failed save if the die could cover the difference. |
 
 ### Valor
 
@@ -410,7 +412,7 @@ When loading an older save, duplicate training changes to an available proficien
 
 | Rank | Features and effects |
 |---:|---|
-| 3 | **Mirror Image** · Three illusory doubles intercept incoming attacks. Learn in Spellbook.<br>**Blessing of the Trickster** · Stalk prey quietly and spring fewer traps. Hunting Stealth +20%, Pawn Trap Spring Chance -20%<br>**Invoke Duplicity** · Send forth an attacking double for 30 seconds. Allies within 4 cells of it gain 20% melee and shooting accuracy. |
+| 3 | **Mirror Image** · Three illusory doubles intercept incoming attacks. Learn in Spellbook.<br>**Blessing of the Trickster** · Bless yourself or one ally in sight within 10 cells for one colony hour. The blessing grants 20% more hunting stealth and 20% less chance to spring traps. Choosing a new target ends the previous blessing.<br>**Invoke Duplicity** · Send forth an attacking double for 30 seconds. Allies within 4 cells of it gain 20% melee and shooting accuracy. |
 | 6 | **Trickster's Transposition** · Trade places with your illusory double. |
 | 17 | **Perfected Duplicity** · Your double deals twice as much damage and grants 40% accuracy. |
 
@@ -527,7 +529,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 10 | No new base feature. Check your subclass below. |
 | 11 | **Extra Attack** · cooldowns ÷3 |
 | 12 | [Feat or two ability points](#feats-and-epic-boons) |
-| 13 | **Studied Attacks** · Read openings for stronger blows and shorter aim times. Melee Damage Factor +18%, Aiming Delay Factor -15% |
+| 13 | **Studied Attacks** · After missing a foe, your next weapon hit against that foe within 6 seconds deals 25% more damage. |
 | 14 | [Feat or two ability points](#feats-and-epic-boons) |
 | 15 | No new base feature. Check your subclass below. |
 | 16 | [Feat or two ability points](#feats-and-epic-boons) |
@@ -551,9 +553,9 @@ When loading an older save, duplicate training changes to an available proficien
 | Rank | Features and effects |
 |---:|---|
 | 3 | Choose the first maneuver here and two more in Martial. Each costs one Superiority Die. Precision adds +8 accuracy and Parry blocks 24 + twice the positive DEX modifier. Auto requires 20 / 12 / 5 damage. Reactions share a 6 s lock. Other maneuvers each have a 6 s cooldown.<br>**Maneuver** · choose one<br>• Quick Toss · You hurl a pilum at an enemy within 8 cells. You need a clear line of fire.<br>Cost   ·   1 Superiority Die<br>• Parry · You guard against a melee blow for 3 seconds. You block up to 24 damage plus twice your Dexterity modifier, with a minimum of 24.<br>Cost   ·   1 Superiority Die on impact<br>• Precision Attack · You steady your next weapon attack within 10 seconds, gaining +8 accuracy. This rises to +10 at Fighter level 10 and +12 at level 18.<br>Cost   ·   1 Superiority Die when you attack<br>• Lunging Attack · You close the distance to a foe within 3 cells and make a melee attack.<br>Cost   ·   1 Superiority Die when you strike<br>**Student of War** · Build defenses and finish general labor faster. Construction Speed +15%, General Labor Speed +10% |
-| 7 | Learn the remaining maneuver. Superiority Dice increase to 5.<br>**Know Your Enemy** · Find weak points in melee and recover sooner between bursts. Melee Damage Factor +12%, Ranged Cooldown Factor -8% |
+| 7 | Learn the remaining maneuver. Superiority Dice increase to 5.<br>**Know Your Enemy** · Inspect a visible enemy within 16 cells to learn its current health, resistances and immunities. |
 | 10 | Parry now blocks 30 plus its DEX bonus. Precision Attack adds +10 accuracy.<br>**Improved Superiority** · Your superiority die grows from d8 to d10 for Parry and Precision Attack. Melee recovery is 8% faster. Melee Cooldown Factor -8% |
-| 15 | Superiority Dice increase to 6.<br>**Relentless** · Shorten staggers and bring sights on target faster. Stagger Duration Factor -30%, Aiming Delay Factor -15% |
+| 15 | Superiority Dice increase to 6.<br>**Relentless** · When out of Superiority Dice, use a d6 for Parry or Precision Attack once every 30 seconds. |
 | 18 | Parry now blocks 36 plus its DEX bonus. Precision Attack adds +12 accuracy.<br>**Master of Maneuvers** · Land heavier blows and shorten the pause between bursts. Melee Damage Factor +22%, Ranged Cooldown Factor -15% |
 
 ### Eldritch Knight
@@ -564,7 +566,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 7 | [Scorching Ray](#spellcasting)<br>**War Magic** · Cast Fire Bolt manually during weapon recovery. Fire Bolt takes half the usual time when woven into recovery. |
 | 10 | **Eldritch Strike** · Damage a foe with a weapon to raise the DC of your next spell save against it by 3 for 10 seconds. Only the latest foe is marked. |
 | 13 | [Haste](#spellcasting) |
-| 15 | **Arcane Charge** · Cross ground faster with less time lost to stagger. Move Speed +17%, Stagger Duration Factor -20% |
+| 15 | **Arcane Charge** · Within 6 seconds after Action Surge, teleport once to a safe, visible cell within 8 cells. |
 | 18 | **Improved War Magic** · Extend War Magic to Scorching Ray, including higher ranks. |
 
 ### Psi Warrior
@@ -572,7 +574,7 @@ When loading an older save, duplicate training changes to an available proficien
 | Rank | Features and effects |
 |---:|---|
 | 3 | **Psionic Power** · Protective Field guards you or a nearby ally. Psionic Strike adds force damage on a hit. Both draw on neural heat with Royalty or shared psionic dice without it. |
-| 7 | **Telekinetic Adept** · Move faster and add force to melee attacks. Move Speed +12%, Melee Damage Factor +10% |
+| 7 | **Telekinetic Adept** · Psionic Strike can push its target up to 2 cells away. A Strength save against your Intelligence negates the push. |
 | 10 | **Guarded Mind** · You take half damage from psychic attacks. |
 | 15 | **Bulwark of Force** · Raise a 5-cell shield within 20 cells for 12 seconds. Incoming shots from either side stop at the edge. Shots from inside, overhead fire and melee pass through. Protective Field also reaches 20 cells. |
 | 18 | **Telekinetic Master** · Gain Mage Hand and lift up to 25 kg per cast. |
@@ -592,7 +594,7 @@ When loading an older save, duplicate training changes to an available proficien
 | Rank | Features and effects |
 |---:|---|
 | 3 | **Arcane Shot** · Every 12 seconds, a ranged weapon hit adds 8 force damage and triggers one of six shots. Choose in Martial. |
-| 7 | **Magic Arrow** · Gain 12% shooting accuracy. Shooting Accuracy Pawn +12% |
+| 7 | **Magic Arrow** · While Arcane Shot is ready and enabled, your direct ranged weapon hit also counts as force damage for resistances. Armor still applies. |
 | 10 | **Seeking Burst** · Bursting Shot can hit four additional foes instead of two. |
 | 15 | **Ever-Ready Shot** · Arcane Shot recharges in 6 seconds. |
 | 18 | **Perfect Arcane Shot** · All shots deal 16 force damage per target instead of 8. |
@@ -604,15 +606,15 @@ When loading an older save, duplicate training changes to an available proficien
 | Rank | Features and effects |
 |---:|---|
 | 1 | **Martial Arts** · Strike faster and harder with any melee weapon. Melee Cooldown Factor -8%, Melee Damage Factor +6%<br>**Unarmored Defense** · Without torso armor, add 2 plus your positive Wisdom modifier to melee dodge and twice that many points to ranged evasion. With Barbarian training, use this defense only when Wisdom exceeds Constitution. |
-| 2 | **Flurry of Blows** (active). Reduce melee cooldown by 45% and increase melee hit chance by 15%.<br>Duration   ·   5–11 seconds   ·   Costs 1 Focus.<br>**Patient Defense** · Spend 1 Focus to take 35% less attack damage for 3 seconds.<br>**Step of the Wind** · With no torso armor, spend 1 Focus to move 75% faster for 3 seconds.<br>**Unarmored Movement** · Move 10% faster without torso armor.<br>**Uncanny Metabolism** · Recover rest and heal wounds faster. Rest Rate Multiplier +15%, Injury Healing Factor +15% |
+| 2 | **Flurry of Blows** (active). Reduce melee cooldown by 45–55% and increase melee hit chance by 15%.<br>Duration   ·   5–11 seconds   ·   Costs 1 Focus.<br>**Patient Defense** · Spend 1 Focus to take 35% less attack damage for 3 seconds.<br>**Step of the Wind** · With no torso armor, spend 1 Focus to move 75% faster for 3 seconds.<br>**Unarmored Movement** · Move 10% faster without torso armor.<br>**Uncanny Metabolism** · Once per day, recover all spent Focus. |
 | 3 | **Choose a subclass** · Warrior of Mercy, Warrior of Shadow, Warrior of the Elements, Warrior of the Open Hand, Warrior of the Mystic Arts<br>**Deflect Attacks** · Arm for 3 s or enable automation. Block up to 15 + Monk rank + positive DEX modifier in physical damage. Uses the shared 6 s reaction lock. |
 | 4 | [Feat or two ability points](#feats-and-epic-boons)<br>**Slow Fall** · Find footing sooner after a staggering hit. Stagger Duration Factor -25% |
 | 5 | **Extra Attack** · cooldowns ÷2<br>**Stunning Strike** · Arm a 6-second window. Spend 1 Focus on the next eligible melee hit to attempt a 2-second stun. A Constitution save negates it. |
-| 6 | **Empowered Strikes** · Add force to each melee strike. Melee Damage Factor +12% |
+| 6 | **Empowered Strikes** · Your unarmed melee hits can count as force damage for resistances. Armor still applies. |
 | 7 | **Evasion** · Spring fewer traps. While able to act, take no damage on a successful Dexterity save for half damage, or half on a failure. Pawn Trap Spring Chance -25% |
 | 8 | [Feat or two ability points](#feats-and-epic-boons) |
 | 9 | **Acrobatic Movement** · Unarmored Movement rises to 22%. |
-| 10 | **Heightened Focus** · Shorten the pause between melee attacks. Melee Cooldown Factor -10%<br>**Self-Restoration** · Heal wounds and gain immunity faster. Injury Healing Factor +30%, Immunity Gain Speed +25% |
+| 10 | **Heightened Focus** · Flurry of Blows cuts melee cooldown by 55% instead of 45%. Patient Defense grants 12 temporary HP for 12 seconds. Step of the Wind doubles movement speed.<br>**Self-Restoration** · Every 6 seconds, end one magical fear or charm affecting you. Does not end possession or mental breaks. |
 | 11 | No new base feature. Check your subclass below. |
 | 12 | [Feat or two ability points](#feats-and-epic-boons) |
 | 13 | **Deflect Energy** · Deflect Attacks can also block energy damage from an attacker, including spells. |
@@ -637,7 +639,7 @@ When loading an older save, duplicate training changes to an available proficien
 
 | Rank | Features and effects |
 |---:|---|
-| 3 | **Shadow Arts** · Stalk prey quietly and spring fewer traps. Hunting Stealth +25%, Pawn Trap Spring Chance -15% |
+| 3 | **Shadow Arts** · Spend 1 Focus to fill a 3-cell radius with blinding smoke. Shadow Step treats smoke as darkness. The smoke disperses naturally. |
 | 6 | **Shadow Step** · Step between two dark cells within sight and 12 cells apart. Requires an unarmored torso. Recovers in 6 seconds. |
 | 11 | **Improved Shadow Step** · Shadow Step reaches 18 cells and recovers in 3 seconds. |
 | 17 | **Cloak of Shadows** · Hunt more quietly. Shadow Step hides you from enemy searches for up to 3 seconds, ending when you attack, cast or leave darkness. Hunting Stealth +45% |
@@ -655,9 +657,9 @@ When loading an older save, duplicate training changes to an available proficien
 
 | Rank | Features and effects |
 |---:|---|
-| 3 | **Open Hand Technique** · Hit harder and recover balance sooner. Melee Damage Factor +10%, Stagger Duration Factor -15% |
+| 3 | **Open Hand Technique** · Choose a push or stagger on your first melee hit during each Flurry of Blows. A Strength save negates the push. |
 | 6 | **Wholeness of Body** · Heal your own injuries for 8 + your Wisdom modifier. Each use returns in 24 hours. Your Wisdom modifier sets the number of uses, minimum 1. |
-| 11 | **Fleet Step** · During Flurry of Blows, move 75% faster. Step of the Wind grants the same benefit and does not stack. |
+| 11 | **Fleet Step** · Move 75% faster during Flurry of Blows. Does not stack with Step of the Wind. |
 | 17 | **Quivering Palm** · Spend 4 Focus on your next melee hit. Three seconds later the mark deals 56 force damage. Constitution halves. |
 
 ### Warrior of the Mystic Arts
@@ -835,7 +837,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 4 | [Feat or two ability points](#feats-and-epic-boons) |
 | 5 | **Cunning Strike** · In Martial, trade 2 Sneak Attack damage to trip a foe, slow it with poison or withdraw at speed. Off by default.<br>**Uncanny Dodge** · Once every 6 seconds, use your reaction to halve a visible foe’s physical hit of 10 or more damage. |
 | 6 | **Expanded Expertise** · Double one known proficiency that lacks expertise, if available. |
-| 7 | **Evasion** · Spring fewer traps. While able to act, a Dexterity save that normally halves damage prevents it entirely. A failure halves the damage. Pawn Trap Spring Chance -20%<br>**Reliable Talent** · Learn faster and finish general labor sooner. General Labor Speed +20%, Global Learning Factor +20% |
+| 7 | **Evasion** · Spring fewer traps. While able to act, a Dexterity save that normally halves damage prevents it entirely. A failure halves the damage. Pawn Trap Spring Chance -20%<br>**Reliable Talent** · Your trained proficiencies gain one extra tier of stat bonuses. Expertise doubles this bonus too. |
 | 8 | [Feat or two ability points](#feats-and-epic-boons) |
 | 9 | No new base feature. Check your subclass below. |
 | 10 | [Feat or two ability points](#feats-and-epic-boons) |
@@ -855,9 +857,9 @@ When loading an older save, duplicate training changes to an available proficien
 | Rank | Features and effects |
 |---:|---|
 | 3 | Cunning Action also speeds work by 30%.<br>**Fast Hands** · Halve timed equipment and item handling delays. Hack 50% faster. Hacking Speed +50%<br>**Second-Story Work** · Move faster across the map. Move Speed +8% |
-| 9 | **Supreme Sneak** · Hunt quietly and spring fewer traps. Hunting Stealth +35%, Pawn Trap Spring Chance -25% |
-| 13 | **Use Magic Device** · Hack systems and acquire skills faster. Hacking Speed +40%, Global Learning Factor +25% |
-| 17 | **Thief's Reflexes** · Shorten recovery after melee attacks and bursts. Melee Cooldown Factor -18%, Ranged Cooldown Factor -18% |
+| 9 | **Supreme Sneak** · Cunning Action hides you from ordinary targeting until you attack or its effect ends. |
+| 13 | **Use Magic Device** · Once per day, fire a worn shock or insanity lance without consuming an item charge. A resisted shot still spends this daily use. |
+| 17 | **Thief's Reflexes** · Entering combat after a minute of peace resets Cunning Action and Evasive Retreat’s shared cooldown. An active effect must end before you can use it again. |
 
 ### Assassin
 
@@ -883,7 +885,7 @@ When loading an older save, duplicate training changes to an available proficien
 | Rank | Features and effects |
 |---:|---|
 | 3 | **Psionic Power** · Learn faster and make a stronger social impression. You gain a psylink with Royalty if sensitive and unlinked. Global Learning Factor +15%, Social Impact +15%<br>**Psychic Blades** · While empty-handed, deal 8 plus half your Rogue level in extra psychic damage on a melee hit, once per second. Toggle in Martial. |
-| 9 | **Soul Blades** · Move faster and follow up swings sooner. Move Speed +12%, Melee Cooldown Factor -8% |
+| 9 | **Soul Blades** · Teleport to a safe cell in sight within 12 cells. Costs 8 neural heat or one psionic die. Recovers in 6 seconds. |
 | 13 | **Psychic Veil** · Once per day, interrupt hostile aim and evade new target searches for 30 seconds or until you attack or cast. |
 | 17 | **Rend Mind** · A psychic blade can stun a foe for 3 seconds. Intelligence save negates. Costs 12 neural heat or one psionic die on impact. Recovers in 12 seconds. |
 
@@ -945,7 +947,7 @@ When loading an older save, duplicate training changes to an available proficien
 
 | Rank | Features and effects |
 |---:|---|
-| 3 | **Clockwork Spells** · Add Protection from Poison, Lesser Restoration and Greater Restoration to your spell list.<br>**Restore Balance** · Use your reaction to raise a failed saving die to 10 if that saves you or a visible ally within 10 cells. Gain one use per proficiency bonus point every 24 hours. Improve cooking safety and surgical success. Food Poison Chance -20%, Medical Surgery Success Chance +8% |
+| 3 | **Clockwork Spells** · Add Protection from Poison, Lesser Restoration and Greater Restoration to your spell list.<br>**Restore Balance** · Use your reaction to raise a failed saving die to 10 if that saves you or a visible ally within 10 cells. Gain one use per proficiency bonus point every 24 hours. |
 | 6 | **Bastion of Law** · Spend two sorcery points to ward yourself against 50 direct damage. |
 | 14 | **Trance of Order** · Once per day, treat saving throw rolls below 10 as 10 for 30 seconds. |
 | 18 | **Clockwork Cavalcade** · Once per day, mend up to 40 injury points on each visible friendly colonist within five cells or repair 100 HP on nearby equipment and buildings. |
@@ -955,16 +957,16 @@ When loading an older save, duplicate training changes to an available proficien
 | Rank | Features and effects |
 |---:|---|
 | 3 | **Draconic Resilience** (active). Draconic scales grant 70% of an armorskin gland’s protection, plus 10 percentage points per positive Charisma modifier (up to 140%). Stronger armor takes precedence.<br>Duration   ·   15–32 seconds   ·   Recharges in 6 hours.<br>**Dragon Ancestor** · choose one<br>• Fire ancestry · From Sorcerer 6, halve incoming fire damage.<br>• Cold ancestry · From Sorcerer 6, halve incoming cold damage.<br>• Lightning ancestry · From Sorcerer 6, halve incoming lightning damage.<br>• Acid ancestry · From Sorcerer 6, halve incoming acid damage.<br>• Poison ancestry · From Sorcerer 6, halve incoming poison damage.<br>**Draconic Spells** · Add Guiding Bolt and Summon Elemental to your spell list. |
-| 6 | **Elemental Affinity** · Halve damage of your ancestral type and increase melee damage and mining speed. Melee Damage Factor +18%, Mining Speed +20% |
-| 14 | **Dragon Wings** · Move faster and avoid traps more often. Move Speed +18%, Pawn Trap Spring Chance -25% |
+| 6 | **Elemental Affinity** · Halve damage of your ancestral type. Add your positive Charisma modifier to each spell hit of that type, including every ray and ongoing damage pulse. |
+| 14 | **Dragon Wings** · While drafted, fly up to 18 cells across open ground. Roofs and walls block flight. Shares a 6-second cooldown with other leaps. |
 | 18 | **Dragon Companion** · Summon Elemental also grants a draconic ward that absorbs 70 damage from direct hits. |
 
 ### Wild Magic
 
 | Rank | Features and effects |
 |---:|---|
-| 3 | **Tides of Chaos** · Once per day, reroll a failed save and keep the higher die. Aim faster and recover from stumbles sooner. Aiming Delay Factor -12%, Stagger Duration Factor -12%<br>**Wild Magic Surge** · Each ranked nonritual spell has a 20% chance to conjure two illusory doubles for 12 seconds, restore a sorcery point or erupt in flame that can harm allies. |
-| 6 | **Bend Luck** · Enable this reaction to spend 1 Sorcery Point and add 1d4 when a visible ally within 10 cells fails a save by 4 or less. Spring fewer traps and improve surgical success. Pawn Trap Spring Chance -25%, Medical Surgery Success Chance +10% |
+| 3 | **Tides of Chaos** · Once per day, reroll a failed save and keep the higher die.<br>**Wild Magic Surge** · Each ranked nonritual spell has a 20% chance to conjure two illusory doubles for 12 seconds, restore a sorcery point or erupt in flame that can harm allies. |
+| 6 | **Bend Luck** · Enable this reaction to spend 1 Sorcery Point and add 1d4 when a visible ally within 10 cells fails a save by 4 or less. |
 | 14 | **Controlled Chaos** · When you have spent sorcery points, a surge always restores one. |
 | 18 | **Tamed Surge** · Wild Magic now surges on half your ranked nonritual casts. |
 
@@ -992,18 +994,18 @@ When loading an older save, duplicate training changes to an available proficien
 
 | Rank | Features and effects |
 |---:|---|
-| 1 | **Pact Boon** · choose one<br>• Pact of the Tome · Reading Speed +15%, Social Impact +10%<br>• Pact of the Blade · Melee Damage Factor +10%, Melee Cooldown Factor -5%<br>• Pact of the Chain · Train Animal Chance +15%, Bond Animal Chance Factor +25%<br>**Pact Magic** · Cast Warlock spells with separate Pact slots. Each slot returns after six colony hours once rested. |
+| 1 | **Pact Boon** · choose one<br>• Pact of the Tome · Choose a rank 1 ritual in the Martial tray while undrafted. It stays prepared without counting against your limit. Use the spell tray to cast it.<br>• Pact of the Blade · Bind your equipped weapon. If dropped on this map, recall it beside you. Held, reserved or burning weapons cannot return.<br>• Pact of the Chain · Find Familiar is always prepared. Cast the ritual to call a spirit cat that improves your sight while nearby.<br>**Pact Magic** · Cast Warlock spells with separate Pact slots. Each slot returns after six colony hours once rested. |
 | 2 | **Field Invocations** · choose one<br>• Devil's Sight · Hunting Stealth +15%, Pawn Trap Spring Chance -10%<br>• Eldritch Mind · Mental Break Threshold -10%, Global Learning Factor +8%<br>• Fiendish Vigor · Pain Shock Threshold +8%, Injury Healing Factor +15%<br>**Magical Cunning** · Restore half your Pact capacity, rounded up, once per 24 colony hours. |
 | 3 | **Choose a subclass** · Archfey, Celestial, Fiend, Great Old One, Undead, Vestige |
 | 4 | [Feat or two ability points](#feats-and-epic-boons) |
-| 5 | **Further Invocations** · choose one<br>• Eldritch Might · Carrying Capacity +15%, Melee Damage Factor +12%<br>• Otherworldly Leap · Move Speed +10%, Stagger Duration Factor -20%<br>• Gaze of Two Minds · Aiming Delay Factor -10%, Ranged Cooldown Factor -8% |
+| 5 | **Further Invocations** · choose one<br>• Eldritch Might · Carrying Capacity +15%, Melee Damage Factor +12%<br>• Otherworldly Leap · While drafted, leap up to 8 cells across open ground. Roofs and walls block the jump. Shares a 6-second cooldown with other leaps.<br>• Gaze of Two Minds · Link to an ally in sight within 10 cells. For 30 seconds, reveal hidden creatures within 16 cells of the ally every 6 seconds, even if the ally moves out of your sight. |
 | 6 | No new base feature. Check your subclass below. |
 | 7 | **Eldritch Insight** · choose one<br>• Lessons of the First Ones · Global Learning Factor +12%<br>• Anatomical Insight · Medical Tend Quality +12%, Medical Surgery Success Chance +6% |
 | 8 | [Feat or two ability points](#feats-and-epic-boons) |
-| 9 | **Invocations of Insight** · choose one<br>• Patron's Counsel · Research Speed +18%, Negotiation Ability +15%<br>• Witch Sight · Pawn Trap Spring Chance -30%, Aiming Delay Factor -15%<br>• Ancient Secrets · Hacking Speed +30%, Drug Synthesis Speed +25%<br>**Contact Patron** · Raise your spell save DC by 2 for 30 seconds once per day. |
+| 9 | **Invocations of Insight** · choose one<br>• Patron's Counsel · Research Speed +18%, Negotiation Ability +15%<br>• Witch Sight · Pawn Trap Spring Chance -30%, Aiming Delay Factor -15%<br>• Ancient Secrets · Choose a second ritual up to rank 3 while undrafted. Both rituals remain prepared without counting against your limit.<br>**Contact Patron** · Raise your spell save DC by 2 for 30 seconds once per day. |
 | 10 | No new base feature. Check your subclass below. |
 | 11 | **Mystic Arcanum VI** · Choose one rank 6 Warlock spell. Cast it once every 24 colony hours using its own Arcanum. |
-| 12 | [Feat or two ability points](#feats-and-epic-boons)<br>**Deepened Invocations** · choose one<br>• Unceasing Assault · Melee Cooldown Factor -10%, Ranged Cooldown Factor -10%<br>• Lifedrinker · Melee Damage Factor +18%, Injury Healing Factor +25% |
+| 12 | [Feat or two ability points](#feats-and-epic-boons)<br>**Deepened Invocations** · choose one<br>• Unceasing Assault · Melee Cooldown Factor -10%, Ranged Cooldown Factor -10%<br>• Lifedrinker · Every 6 seconds, a damaging melee hit with your bound weapon deals 6 extra necrotic damage and heals fresh injuries equal to your Charisma modifier, at least 1. |
 | 13 | **Mystic Arcanum VII** · Choose one rank 7 Warlock spell. Cast it once every 24 colony hours using its own Arcanum. |
 | 14 | No new base feature. Check your subclass below. |
 | 15 | **Protective Invocations** · choose one<br>• Eldritch Armor · Gain permanent Mage Armor. Only the stronger of steel plate and worn armor applies at each hit location. Rest Fall Rate Factor -12%<br>• Deathless Flesh · Immunity Gain Speed +30%, Injury Healing Factor +35%<br>**Mystic Arcanum VIII** · Choose one rank 8 Warlock spell. Cast it once every 24 colony hours using its own Arcanum. |
@@ -1027,25 +1029,25 @@ When loading an older save, duplicate training changes to an available proficien
 | Rank | Features and effects |
 |---:|---|
 | 3 | **Healing Light** (active). Mend fresh injuries on yourself or a visible ally within 12 cells. Each charge heals 6 damage. Spend only as many as needed, up to your Charisma modifier (minimum 1, maximum 5). Your pool holds 4–21 charges.<br><br>**Celestial Spells** · Unlock the Celestial spell list. |
-| 6 | **Radiant Soul** · Halve radiant damage, build immunity faster and hit harder in melee. Immunity Gain Speed +18%, Melee Damage Factor +12% |
+| 6 | **Radiant Soul** · Halve radiant damage. Add your positive Charisma modifier to each fire or radiant spell hit, including every ray and ongoing damage pulse. |
 | 10 | **Celestial Resilience** · When you cast a ranked Warlock spell, gain temporary HP equal to your Warlock level plus your Charisma modifier (minimum 1) for 30 seconds. Heal faster and withstand more pain. Injury Healing Factor +30%, Pain Shock Threshold +12% |
-| 14 | **Searing Vengeance** · Once per day, heal up to 40 injury points when you or an ally within 12 cells falls in battle. Shorten melee cooldown. Melee Cooldown Factor -15% |
+| 14 | **Searing Vengeance** · Once per day, heal up to 40 injury points when you or an ally within 12 cells falls in battle. |
 
 ### Fiend
 
 | Rank | Features and effects |
 |---:|---|
 | 3 | **Fiend Spells** · Unlock the Fiend spell list.<br>**Dark One's Blessing** · When you defeat a foe or an enemy falls within 12 cells, gain temporary HP equal to your Warlock level plus your Charisma modifier (minimum +1) for 30 seconds. |
-| 6 | **Dark One's Own Luck** · Automatically add 1d10 to a failed save once per Charisma modifier point per day, minimum one. Spring fewer traps and resist stagger. Pawn Trap Spring Chance -30%, Stagger Duration Factor -20% |
+| 6 | **Dark One's Own Luck** · Automatically add 1d10 to a failed save once per Charisma modifier point per day, minimum one. |
 | 10 | **Fiendish Resilience** · Halve piercing damage, including bullets. |
-| 14 | **Hurl Through Hell** · Once daily, deal 30 psychic damage and stun a foe for 3 seconds. Increase melee damage and shorten aim time. Melee Damage Factor +30%, Aiming Delay Factor -18% |
+| 14 | **Hurl Through Hell** · Once daily, deal 30 psychic damage and stun a foe for 3 seconds. |
 
 ### Great Old One
 
 | Rank | Features and effects |
 |---:|---|
-| 3 | **Great Old One Spells** · Unlock the Great Old One spell list.<br>**Awakened Mind** · Link to a foe for 30 seconds and deal 10 psychic damage once per day. Improve social impact and learning. Social Impact +15%, Global Learning Factor +10%<br>**Psychic Spells** · Cast Hold Person and Mirror Image mentally. Chill Touch, Vampiric Touch and Blight deal psychic damage. |
-| 6 | **Clairvoyant Combatant** · Aim faster and take 25% less direct damage from the linked foe. Aiming Delay Factor -15% |
+| 3 | **Great Old One Spells** · Unlock the Great Old One spell list.<br>**Awakened Mind** · Once per day, deal 10 psychic damage and link your mind to the target for 30 seconds.<br>**Psychic Spells** · Cast Hold Person and Mirror Image mentally. Chill Touch, Vampiric Touch and Blight deal psychic damage. |
+| 6 | **Clairvoyant Combatant** · Take 25% less direct damage from the foe linked by Awakened Mind. |
 | 10 | **Thought Shield** · Halve psychic damage, lower the break threshold and tolerate more pain. Mental Break Threshold -22%, Pain Shock Threshold +10%<br>**Eldritch Hex** · Increase the initial save DC against your spells by 2 for the linked foe. |
 | 14 | **Create Thrall** · When your summoned Aberration is on the map, Awakened Mind heals it for 20 injury points and deals 24 psychic damage instead of 10. |
 
@@ -1101,7 +1103,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 3 | **Abjuration Savant** · Abjuration spells take 25% less time to cast.<br>**Arcane Ward** · Each rank of an Abjuration spell adds 12 points to your ward against direct hits. The ward holds up to four times your Wizard level plus twice your Intelligence modifier (minimum modifier +1). |
 | 6 | **Projected Ward** · Your ward also shields members of your faction within four cells. Pause automation to keep it for yourself. |
 | 10 | **Spell Breaker** · You can cast Shield in magical silence. Doing so ends the silence on you. |
-| 14 | **Spell Resistance** · Halve spell damage and improve immunity gain. Immunity Gain Speed +25% |
+| 14 | **Spell Resistance** · Halve spell damage. Roll twice on saving throws against spells and use the higher die. |
 
 ### Divination
 
@@ -1109,7 +1111,7 @@ When loading an older save, duplicate training changes to an available proficien
 |---:|---|
 | 3 | **Divination Savant** · Spells that require a saving throw take 25% less time to cast.<br>**Portent** · Automatically reroll a failed saving throw. Each of your two uses returns after 24 hours. |
 | 6 | **Expert Divination** · Foresee the moment to bind your opponent. Cast Hold Person without a slot once every six hours. |
-| 10 | **Third Eye** · Spot safe paths and stalk prey more quietly. Pawn Trap Spring Chance -30%, Hunting Stealth +25% |
+| 10 | **Third Eye** · For 60 seconds, see through disguises and reveal hidden creatures in sight within 16 cells every 6 seconds. Once per day. |
 | 14 | **Greater Portent** · Gain a third use of Portent. |
 
 ### Evocation

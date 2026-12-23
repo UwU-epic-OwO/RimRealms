@@ -31,7 +31,6 @@ function Assert-Durability($state, $hp, $context) {
     Assert-Progression ($state.HitPoints -eq $hp) "Expected $hp HP at $context, got $($state.HitPoints)"
     Assert-Progression ([Math]::Abs($state.HitResistance - $hp/(50.0+$hp)) -lt 1e-9) "Resistance at $context"
     $factor = 50.0/(50+$hp)
-    if ($state.Style -eq 'Defense') { $factor *= 0.95 }
     foreach ($class in $state.Classes) {
         foreach ($feature in [RimDND.ClassCatalog]::For($class,$state.Subclass($class))) {
             if ($feature.Rank -le $state.Rank($class) -and $feature.Changes.ContainsKey('IncomingDamageFactor')) {
@@ -41,6 +40,7 @@ function Assert-Durability($state, $hp, $context) {
         $training = $state.Training($class)
         if ($training) {
             $tier = [Math]::Ceiling($state.Level/4.0)
+            if ($state.Rank([RimDND.PathClass]::Rogue) -ge 7) { $tier += 1 }
             if ($state.IsExpert($training)) { $tier *= 2 }
             Assert-Progression ($state.Multiplier($class) -eq $tier) "Character proficiency tier for $class at $context"
         }
@@ -232,12 +232,12 @@ foreach ($mask in 0..63) {
 
 $valid = $state.Pack()
 
-# Guide example. Defense multiplies the damage remaining after the HP reduction.
+# Defense only applies on a qualifying hit while wearing torso armor.
 $state = [RimDND.Progression]::new()
 $state.XP = 900
 Assert-Progression ($state.Take($fighter,'Athletics','Defense') -and $state.Take($wizard,'','') -and $state.Take($wizard,'','')) 'Fighter 1 / Wizard 2'
 Assert-Durability $state 18 'Defense with Wizard dip'
-Assert-Progression ([Math]::Abs($state.Factor('IncomingDamageFactor') - 0.95*50/68) -lt 1e-8) 'Defense and HP must multiply'
+Assert-Progression ([Math]::Abs($state.Factor('IncomingDamageFactor') - 50.0/68) -lt 1e-8) 'Defense must not grant unconditional damage reduction'
 
 # Expertise can apply to a proficiency gained on the same level.
 $rogue = [RimDND.PathClass]::Rogue

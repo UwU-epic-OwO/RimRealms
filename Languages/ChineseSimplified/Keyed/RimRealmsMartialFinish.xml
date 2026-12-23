@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <RRText_MartialFinish_0>未命中敌人后，6 秒内下次武器命中该敌人时伤害提高 25%。</RRText_MartialFinish_0>
+  <RRText_MartialFinish_1>观察 16 格内可见的敌人，了解其当前健康状况、抗性和免疫。</RRText_MartialFinish_1>
+  <RRText_MartialFinish_2>卓越骰耗尽后，每 30 秒可用一枚 d6 发动招架或精准攻击。</RRText_MartialFinish_2>
+  <RRText_MartialFinish_3>动作如潮后的 6 秒内，可传送一次至 8 格内安全可见的地点。</RRText_MartialFinish_3>
+  <RRText_MartialFinish_4>灵能打击可将目标推离最多 2 格。目标对你的智力进行力量豁免，成功则免于被推动。</RRText_MartialFinish_4>
+  <RRText_MartialFinish_5>奥术射击开启且就绪时，远程武器直接命中的基础伤害在抗性结算时转为力场伤害。护甲仍然生效。</RRText_MartialFinish_5>
+  <RRText_MartialFinish_6>每日一次，恢复所有已消耗的气点。</RRText_MartialFinish_6>
+  <RRText_MartialFinish_7>徒手近战命中的伤害可在抗性结算时转为力场伤害。护甲仍然生效。</RRText_MartialFinish_7>
+  <RRText_MartialFinish_8>疾风连击使近战冷却缩短 55%，原为 45%。坚忍防御给予 12 点临时生命值，持续 12 秒。疾步如风使移动速度翻倍。</RRText_MartialFinish_8>
+  <RRText_MartialFinish_9>每 6 秒可解除自身一种魔法恐惧或魅惑。不能解除附身或精神崩溃。</RRText_MartialFinish_9>
+  <RRText_MartialFinish_10>消耗 1 点气，在自身周围 3 格内释放遮蔽视野的烟雾。暗影步将烟雾视为黑暗。烟雾会自然消散。</RRText_MartialFinish_10>
+  <RRText_MartialFinish_11>每次疾风连击期间，首次近战命中时可选择推离或使目标踉跄。力量豁免成功可避免被推离。</RRText_MartialFinish_11>
+  <RRText_MartialFinish_12>推离最多 2 格</RRText_MartialFinish_12>
+  <RRText_MartialFinish_13>踉跄 3 秒</RRText_MartialFinish_13>
+  <RRText_MartialFinish_14>请先使用动作如潮。</RRText_MartialFinish_14>
+  <RRText_MartialFinish_15>气点已满。</RRText_MartialFinish_15>
+  <RRText_MartialFinish_16>气点耗尽且 8 格内有敌人时恢复气点。</RRText_MartialFinish_16>
+  <RRText_MartialFinish_17>获得 12 点临时生命值，持续 12 秒。</RRText_MartialFinish_17>
+  <RRText_MartialFinish_18>沿所选路线移动时速度翻倍。消耗 1 点气。</RRText_MartialFinish_18>
+  <RRText_MartialFinish_19>近战冷却缩短 55%，近战命中率提高 15%。</RRText_MartialFinish_19>
+  <RRText_MartialFinish_20>力量豁免成功可避免被推离。</RRText_MartialFinish_20>
+  <RRText_MartialFinish_22>坚韧不拔 · d6</RRText_MartialFinish_22>
+  <RRText_MartialFinish_23>健康 {0}</RRText_MartialFinish_23>
+</LanguageData>

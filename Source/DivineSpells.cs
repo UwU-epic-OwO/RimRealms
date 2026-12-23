@@ -32,6 +32,12 @@ public sealed partial class OriginComp
     }
     void TickDivine(int delta)
     {
+        if(trickEnd>0 && trickEnd<=PowerTick){
+            if(trickAuthor?.GetComp<OriginComp>() is OriginComp source && source.trickTarget==Caster)source.trickTarget=null;
+            trickEnd=0;
+            trickAuthor=null;
+            Invalidate();
+        }
         if(formFocus!=null)TickFormFocus();
         if(regenerationTicks>0)TickMending(delta);
         if(focusField!=null || greaseField!=null)TickFields();

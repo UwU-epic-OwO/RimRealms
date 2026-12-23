@@ -54,6 +54,11 @@ public sealed partial class OriginComp
         ExposeZoneSpells();
         ExposeStrikeSpells();
         ExposeBlows();
+        // A blessing can target an ally with no class data.
+        if(Scribe.mode!=LoadSaveMode.Saving || trickEnd>PowerTick){
+            Scribe_Values.Look(ref trickEnd,"rrTrickEnd");
+            Scribe_References.Look(ref trickAuthor,"rrTrickAuthor");
+        }
         if(Scribe.mode!=LoadSaveMode.Saving || sustainedSpells?.Count>0)
             Scribe_Collections.Look(ref sustainedSpells,"rrSustainedSpells",LookMode.Value);
         ExposeDivine();
@@ -115,6 +120,7 @@ public sealed partial class OriginComp
         if(foe==null || CreditTarget(foe))creditTick=PowerTick;
         if((lastRageContact<0 || PowerTick-lastRageContact>=3600) && !LostTraining && build?.Selected("Fiendish Vigor")==true)
             GrantTemp(12,"Fiendish Vigor",PowerTick+1800);
+        if((lastRageContact<0 || PowerTick-lastRageContact>=3600) && !LostTraining)OpeningInstincts();
         ArcaneContact();
         RecoverArchdruid();
         if(BarbarianRank>=15 && (lastRageContact<0 || PowerTick-lastRageContact>=3600) && Charges("rage",HeroCapacity(PathClass.Barbarian))==0 &&
@@ -134,12 +140,12 @@ public sealed partial class OriginComp
         if(dinfo.Instigator is Pawn attacker && !dinfo.Def.isRanged && !dinfo.Def.isExplosive &&
             dinfo.Def.armorCategory!=null && attacker.GetComp<OriginComp>()?.IsMist==true){absorbed=true;return;}
         Contact(dinfo.Instigator as Pawn);
-        if(!HazardSaves.Apply(this,Caster,ref dinfo))ApplyOpeningStrike(ref dinfo);
+        bool forceHit=!HazardSaves.Apply(this,Caster,ref dinfo) && ApplyOpeningStrike(ref dinfo);
         if(dinfo.Amount<=0){absorbed=true;return;}
         FeatDefense(ref dinfo);
         if(dinfo.Amount<=0){absorbed=true;return;}
         ReviewDefense(ref dinfo);
-        var family=TypedDamage(ref dinfo,ref absorbed);
+        var family=TypedDamage(ref dinfo,ref absorbed,forceHit);
         if(absorbed)return;
         BoonImpact(ref dinfo,ref absorbed);
         if(absorbed)return;
@@ -230,7 +236,7 @@ public sealed partial class OriginComp
     // unclassed recipient with no personal effects or equipment.
     internal double PersonalStatFactor(string stat,double factor)
     {
-        factor*=PaladinFactor(stat);
+        factor*=PaladinFactor(stat)*CasterFinishFactor(stat);
         if(handler!=null)factor*=CompanionFactor(stat);
         if(utilityEffects!=null)factor*=UtilityFactor(stat);
         if((deafUntil|slowEnd|blindEnd)!=0)factor*=ControlFactor(stat);

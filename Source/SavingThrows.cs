@@ -128,10 +128,10 @@ public sealed partial class OriginComp
         var defender=victim.GetComp<OriginComp>();
         return defender!=null && SaveAbility(id) is Ability a &&
             defender.RollSave(Caster.thingIDNumber,Caster.LabelShort,a,(dc??SpellDC(id))+(retry?0:MartialSpellDC(victim)+PatronDC(victim)),Pages[DivineIndex(id)].name,retry,
-                corona:CoronaSpell(id) && victim.Spawned && victim.Map==Caster.Map &&
+                spell:true,corona:CoronaSpell(id) && victim.Spawned && victim.Map==Caster.Map &&
                     victim.Position.InHorDistOf(Caster.Position,8f) && victim.HostileTo(Caster));
     }
-    bool RollSave(int actorId,string actor,Ability ability,int dc,string effect,bool retry=false,bool rerolled=false,bool fear=false,bool corona=false,bool showResult=true){
+    bool RollSave(int actorId,string actor,Ability ability,int dc,string effect,bool retry=false,bool rerolled=false,bool fear=false,bool corona=false,bool showResult=true,bool spell=false){
         if(Active && CanAutomate && !rerolled)AutoBeforeSave(dc,ability);
         var roll=new SaveRoll{
             tick=PowerTick,actorId=actorId,actor=actor,targetId=Caster.thingIDNumber,target=Caster.LabelShort,
@@ -143,7 +143,8 @@ public sealed partial class OriginComp
         bool stagger=staggerSaveUntil>PowerTick;
         if(stagger)staggerSaveUntil=0;
         bool advantage=EnhancedSave(ability) || LineageAdvantage(ability,effect) || fear && HasHeritage("Halfling") ||
-            Active && !LostTraining && (Build.HasFeat("War Caster") && effect.StartsWith("Concentration") ||
+            Active && !LostTraining && (spell && PathIs(PathClass.Wizard,14,"Abjuration") ||
+            Build.HasFeat("War Caster") && effect.StartsWith("Concentration") ||
             BarbarianRank>=2 && ability==DEX && Caster.Awake() && !Caster.Downed && Caster.stances?.stunner.Stunned!=true ||
             Raging && ability==STR);
         bool disadvantage=corona || stagger || ability==DEX && Controlled(Condition.Restrained);
@@ -174,12 +175,12 @@ public sealed partial class OriginComp
         if(!roll.Passed && !rerolled)ArcaneRescue(roll);
         if(RimDndMod.Settings.showSaveHistory)SaveHistory.Current?.Record(roll);
         if(!roll.Passed && !rerolled && !AutoPaused && resourceful && HasHeritage("Human") && SpendCharge("resourceful",1))
-            return RollSave(actorId,actor,ability,dc,effect+" · Resourceful",true,true,fear,corona,showResult);
+            return RollSave(actorId,actor,ability,dc,effect+" · Resourceful",true,true,fear,corona,showResult,spell);
         if(!roll.Passed && !rerolled && Active && !LostTraining && !AutoPaused){
             string source=TryFanaticalFocus()?"Fanatical Focus":TryIndomitable(dc-roll.die-roll.modifier-roll.proficiency)?"Indomitable":
                 Wizard>=3 && Build.Subclass(PathClass.Wizard)=="Divination" && SpendCharge("portent",Wizard>=14?3:2)?"Portent":
                 Build.HasFeat("Lucky") && SpendCharge("lucky",3)?"Lucky":null;
-            if(source!=null)return RollSave(actorId,actor,ability,dc,effect+" · "+source,true,true,fear,corona,showResult);
+            if(source!=null)return RollSave(actorId,actor,ability,dc,effect+" · "+source,true,true,fear,corona,showResult,spell);
         }
         if(showResult && RimDndMod.Settings.showSaveText && Caster.Spawned && Caster.Map==Find.CurrentMap && !Caster.Position.Fogged(Caster.Map))
             MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get(ability+(roll.Passed?" saved":" failed")),
@@ -263,7 +264,7 @@ public sealed partial class OriginComp
         if(weakenNext==0)return;
         if(enfeebleEnd<=PowerTick){weakenNext=0;weakenName=null;return;}
         if(PowerTick<weakenNext)return;
-        if(RollSave(weakenSource,weakenName,CON,weakenDC,"Ray of Enfeeblement",true)){
+        if(RollSave(weakenSource,weakenName,CON,weakenDC,"Ray of Enfeeblement",true,spell:true)){
             enfeebleEnd=weakenNext=0;weakenName=null;
         }else weakenNext=PowerTick+RetryTicks;
     }

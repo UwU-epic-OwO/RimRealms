@@ -15,6 +15,7 @@ public sealed partial class OriginComp
     [ThreadStatic] static bool countering;
 
     void ExposeInstincts(){
+        ExposeRogueFinish();
         Scribe_Values.Look(ref rageSpirit,"rrRageSpirit");
         Scribe_Values.Look(ref deepSpirit,"rrDeepSpirit");
         Scribe_Values.Look(ref retaliate,"rrRetaliate",true);
@@ -43,6 +44,7 @@ public sealed partial class OriginComp
     }
 
     IEnumerable<CombatAction> InstinctActions(){
+        foreach(var action in RogueFinishActions())yield return action;
         CombatAction Toggle(string id,string title,string description,int icon,bool active,Action flip)=>new(){
             Id=id,Name=title,Kind=TrayKind.Martial,Icon=icon,Toggle=true,CanAuto=false,
             Count=active?"On":"Off",Description=description,Use=flip
@@ -70,6 +72,7 @@ public sealed partial class OriginComp
 
     int InstinctSave(Ability ability)=>ability==Ability.WIS && Raging && PathIs(C.Barbarian,6,"Berserker")?5:0;
     double InstinctFactor(string stat){
+        if(feralOpening>PowerTick && BarbarianRank>=7 && stat=="MeleeHitChance")return 1.25;
         if(!Raging)return 1;
         if(stat=="StaggerDurationFactor" && (PathIs(C.Barbarian,6,"Berserker") || WildAspect(3)=="Eagle"))return .2;
         if(stat=="MoveSpeed")return (WildAspect(3)=="Eagle"?1.6:1)*(WildAspect(14)=="Falcon"?1.45:1);

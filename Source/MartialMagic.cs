@@ -128,6 +128,7 @@ public sealed partial class OriginComp
     void WeaponMagic(Pawn target,bool melee){
         if(echoLevel>0){EchoHit(target,melee);return;}
         if(!Active || LostTraining || !Caster.Spawned || !target.Spawned || target.Dead || !target.HostileTo(Caster))return;
+        if(melee && !target.Downed && DrainWithBlade(target))return;
         if(!target.Downed)WeaponSpellHit(target,melee);
         if(!target.Spawned || target.Dead || target.Downed)return;
         ReviewStrike(target);

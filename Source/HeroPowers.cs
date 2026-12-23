@@ -50,6 +50,7 @@ public sealed partial class OriginComp
         {
             C.Fighter => $"You draw on a reserve of stamina to heal up to {5+r} points of injury damage.",
             C.Barbarian => "While raging, you deal 30% more melee damage, roll twice on Strength saves and keep the higher roll, and halve bludgeoning, piercing and slashing damage.",
+            C.Monk when r>=10 => "Reduce melee cooldown by 55% and increase melee hit chance by 15%.",
             C.Monk => "Reduce melee cooldown by 45% and increase melee hit chance by 15%.",
             C.Rogue => "Dash to move 50% faster and take 25% less ranged damage. Evasive Retreat instead grants 25% movement speed and 30% protection from all attacks.",
             C.Ranger => $"You catch your breath and recover {20+r}% Rest.",
@@ -137,42 +138,45 @@ public sealed partial class OriginComp
                 break;
             case "MeleeCooldownFactor":
                 if (Running(C.Barbarian) && Build.Subclass(C.Barbarian) == "Berserker") f *= .85;
-                if (Running(C.Monk)) f *= .55;
+                if (Running(C.Monk)) f *= HeightenedFocus?.45:.55;
                 break;
         }
         return f;
     }
 
-    void ApplyOpeningStrike(ref DamageInfo dinfo)
+    bool ApplyOpeningStrike(ref DamageInfo dinfo)
     {
         if(!Caster.Spawned || dinfo.Amount<=0 || !dinfo.Def.ExternalViolenceFor(Caster) ||
-            TypedResistance.TaggedImpact(Caster,dinfo))return;
+            TypedResistance.TaggedImpact(Caster,dinfo))return false;
         if(dinfo.Instigator is not Pawn attacker || attacker==Caster || !attacker.Spawned || attacker.Map!=Caster.Map ||
             dinfo.Def.isExplosive || dinfo.Def.armorCategory?.defName is not ("Sharp" or "Blunt") ||
-            !attacker.HostileTo(Caster) || attacker.GetComp<OriginComp>() is not OriginComp source)return;
+            !attacker.HostileTo(Caster) || attacker.GetComp<OriginComp>() is not OriginComp source)return false;
         int? projectile=CombatConversions.ProjectileId(Caster,attacker,dinfo,out bool secondary);
-        if(secondary)return;
+        if(secondary)return false;
         bool melee=!projectile.HasValue && !dinfo.Def.isRanged && dinfo.Weapon?.IsRangedWeapon!=true &&
             attacker.Position.AdjacentTo8WayOrInside(Caster.Position);
-        if(!projectile.HasValue && !melee && dinfo.Weapon?.IsRangedWeapon!=true)return;
+        if(!projectile.HasValue && !melee && dinfo.Weapon?.IsRangedWeapon!=true)return false;
         bool native=melee && ExtendedCritical.Owns(attacker);
         bool critical=native?ExtendedCritical.IsCritical(attacker):!Caster.Downed && !Elusive && source.RollWeaponCritical(projectile);
         // The projectile hooks already decided ranged avoidance. Never reroll at impact.
         if(!projectile.HasValue && !critical && MagicAvoidance>0 && Rand.Chance(MagicAvoidance*.01f)){
             dinfo.SetAmount(0);
             Cue(BattleCue.Dash);
-            return;
+            return false;
         }
         source.ControlAttack(ref dinfo);
         source.ControlRider(Caster,ref dinfo);
         if(!native)source.BasicCritical(Caster,ref dinfo,critical);
-        if(!source.Active || source.LostTraining)return;
+        if(!source.Active || source.LostTraining)return false;
+        bool forceHit=source.MartialForceHit(melee);
+        source.StudiedHit(Caster,ref dinfo);
         source.MarkHit(Caster,ref dinfo);
         source.OpeningStrike(Caster,ref dinfo,melee,critical && !native);
         source.StyleStrike(Caster,ref dinfo,melee);
         source.FeatStrike(Caster,ref dinfo,melee);
         source.ValorStrike(ref dinfo);
         source.StrikeEffects(Caster,ref dinfo,melee);
+        return forceHit;
     }
 
     public void HeroDamage(ref DamageInfo dinfo, ref bool absorbed)=>HeroDamage(ref dinfo,ref absorbed,TypedResistance.Family(dinfo.Def));
@@ -293,6 +297,7 @@ public sealed partial class OriginComp
                 BannerRally(false);
                 break;
             case C.Monk:
+                openHandArmed=sub=="Warrior of the Open Hand" && openHandMode!=0;
                 if(r>=6 && sub=="Warrior of the Mystic Arts")GrantTemp(r>=17?20:10,"Weave Guard",PowerTick+720);
                 if (sub == "Warrior of Mercy") HealWounds(Caster,3);
                 break;
@@ -318,7 +323,7 @@ public sealed partial class OriginComp
             case C.Bard:
                 if (!HeroTarget(c,target)) return false;
                 var ally = target.GetComp<OriginComp>();
-                if(BardFeature("Dance",6))InspireMovement(target);
+                if(BardFeature("Dance",6)){InspireMovement(target);Tandem(ally,end);}
                 ally.inspiredUntil = end;
                 ally.inspiration = 10+r;
                 ally.valorDie=valorDamage && BardFeature("Valor",3)?BardDie:0;
@@ -347,6 +352,7 @@ public sealed partial class OriginComp
         var key=HeroPool(c);
         if(key!=null)SpendCharge(key,HeroCapacity(c),cost);
         (heroReady ??= new())[c] = PowerTick + (key==null?2500*HeroHours(c):360);
+        if(c==C.Rogue)ThiefAction(end);
         Invalidate();
         Cue(c switch {
             C.Barbarian or C.Druid=>BattleCue.Fury,

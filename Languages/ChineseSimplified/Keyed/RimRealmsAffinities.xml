@@ -1,0 +1,13 @@
+<LanguageData>
+  <RRText_Affinity_0>法术伤害减半。对抗法术的豁免掷两次骰，取较高值。</RRText_Affinity_0>
+  <RRText_Affinity_1>祖先对应属性的伤害减半。该属性的每次法术命中均附加正魅力调整值，包括每道射线和每次持续伤害。</RRText_Affinity_1>
+  <RRText_Affinity_2>光耀伤害减半。每次火焰或光耀法术命中均附加正魅力调整值，包括每道射线和每次持续伤害。</RRText_Affinity_2>
+  <RRText_Affinity_3>开启此反应后，10 格内可见的友军豁免失败且差值不超过 4 时，消耗 1 点术法点，为此次豁免加上 1d4。</RRText_Affinity_3>
+  <RRText_Affinity_4>每日一次，重新投掷一次失败的豁免骰，取较高值。</RRText_Affinity_4>
+  <RRText_Affinity_5>自己或 10 格内的可见友军豁免失败时，若将骰点改为 10 即可成功，便消耗反应改为 10。可用次数等于熟练加值，每次使用后 24 小时恢复。</RRText_Affinity_5>
+  <RRText_PatronPass_0>每日一次，自己或 12 格内的友军在战斗中倒地时，为其治疗最多 40 点伤势。</RRText_PatronPass_0>
+  <RRText_PatronPass_1>豁免失败时自动加上 1d10。每日可用次数等于魅力调整值，至少一次。</RRText_PatronPass_1>
+  <RRText_PatronPass_2>每日一次，对敌人造成 30 点心灵伤害并使其眩晕 3 秒。</RRText_PatronPass_2>
+  <RRText_PatronPass_3>每日一次，造成 10 点心灵伤害并与目标建立持续 30 秒的心灵连接。</RRText_PatronPass_3>
+  <RRText_PatronPass_4>来自觉醒心灵所连接敌人的直接伤害降低 25%。</RRText_PatronPass_4>
+</LanguageData>

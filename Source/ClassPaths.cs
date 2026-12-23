@@ -157,7 +157,7 @@ public sealed partial class ClassWindow
                 else Choice(Gift.Training);
             }
             if(i is 5 or 9 or 13 or 17)
-                Add(FeatureArt.Training,"Proficiency ×"+Progression.Tier(i),
+                Add(FeatureArt.Training,"Proficiency ×"+Build.TrainingTier(i),
                     DisplayText.Get($"At character level {i}, your proficiency bonus increases for every skill you have trained or learn later.\nExpertise doubles this bonus."));
             var decision=ClassCatalog.PickAt(c,n,sub);
             if(decision!=null){

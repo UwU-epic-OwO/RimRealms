@@ -295,6 +295,10 @@ internal sealed class RulesPanel
                 Toggle("RRHelp_lanceSaves","Saving throws against psychic lances",ref o.lanceSaves);
                 Note("Wisdom resists psychic shock. Charisma resists insanity. A resisted shot still uses a charge.");
                 Toggle("RRHelp_forceSaves","Strength saves against Push, Forceful and Hill’s Tumble",ref o.forceSaves);
+                Toggle("RRHelp_foodSaves","Constitution saves against food poisoning",ref o.foodSaves);
+                Toggle("RRHelp_woundSaves","Constitution saves against wound infections",ref o.woundSaves);
+                Toggle("RRHelp_outbreakSaves","Constitution saves against disease outbreaks",ref o.outbreakSaves);
+                Note("After exposure, resist food poisoning at DC 12, wound infection at DC 14 or an outbreak at DC 16. Treatment and immunity still matter.");
                 Toggle("RRHelp_legacySaves","Also apply these saves to older colonies",ref o.legacySaves);
                 Note("Colonies started before this update keep their original rules unless this option is enabled.");
                 Toggle("RRHelp_newColonyHealth","Experimental body HP for new colonies",ref o.newColonyHealth);
