@@ -6,7 +6,8 @@
 
 ### Feedback and follow-up
 
-- [ ] Build a local feedback database for Bilibili reviews. Record the video, comment and parent IDs, review date, issue category, reproduction status and linked work. Deduplicate replies across reviews, track coverage gaps and keep credentials and private viewer information out of Git. Start with Creator Center comment management or an authorized export.
+- [x] Store the [earlier Bilibili review](DefenseConversions.md#player-feedback) in a local SQLite database under `LocalData/Feedback/`. Keep summary counts separate from individual comments. Exclude the database from Git and release packages.
+- [ ] Refresh from Creator Center or an authorized export. Deduplicate by video and comment ID, preserve reply relationships, record review dates and coverage gaps, and link actionable reports to reproduction status and follow-up work.
 - [ ] Continue the outstanding mod compatibility cases listed below after this patch. Include transformations during animated duels, provider removal and mixed saves, Simple Sidearms, HAR, Giddy-Up, CE, Anomaly and additional appearance packs.
 
 ## Core v0.3.0
@@ -50,6 +51,8 @@ A copy of the earlier two-Wizard test colony loaded with experimental health ena
 
 ## Localization and video backlog
 
+**Forum promotion is on hold.** Revisit Reddit after the author’s one-month Workshop publication wait for AI-assisted mods, then recheck current subreddit rules and eligibility. Revisit Tieba once an account is available. No posting is scheduled.
+
 - [ ] **Bilibili · 曼波法术篇补拍。** 补充隐形术（Invisibility）、造物术（Creation）和鬼斧神工（Fabricate）。用中文实机镜头展示隐身前后敌人的反应，再对比造物术和鬼斧神工各需要什么、能做出什么。
 - [ ] **Reddit · r/RimWorld picture post.** Draft an English first-person play report about a colony doctor trying to save a raid casualty. Lead with the rescue, then show four annotated screenshots covering the original wound, the cleric's loadout, the battlefield decision and the remaining injury. Pair each image with one sentence about what the player did. Close with the Core requirements and an invitation to share unusual colony builds.
 - [ ] **贴吧 · 环世界吧图文帖。** 用「我给殖民地招了个医生，结果全村开始兼职」串起一次开局。首楼放救人前后对比和简短介绍，后续楼层用中文界面大图讲背景、购点、选职业、准备法术和自动施放。每张图标一个操作位置，末楼附前置、备份提醒、常见问题和反馈方式。
@@ -65,13 +68,13 @@ A copy of the earlier two-Wizard test colony loaded with experimental health ena
 
 These are development priorities, with no release dates. Keep real-time play fully functional without optional modules or third-party mods.
 
-1. **Follow up on v0.3.0.** Triage reproducible player reports first, especially lost save data, blocked progression, unavailable commands and unexpected resource use. Record the active mods and affected build. Keep speculative compatibility cases on the backlog.
-2. **Finish the existing character and combat systems.** Play through a mixed party from recruitment to high level. Compare the planner, actual effects and saved choices. Start with simultaneous reactions, automatic casting and the [feat follow-ups](FeatReview.md#revisit-when-the-supporting-systems-land). Recheck old placeholder reports against the current code before opening tasks.
-3. **Complete the spell playtest and presentation pass.** Test each school in a real colony, including interruptions, targeting, saves, concentration, metamagic and recharge. Use shared visual and audio cues for success, resistance and expiry. Keep spells that need planes or other new systems on their own dependency list.
-4. **Give high-level parties a campaign.** Start with faction-specific adventuring parties and encounters. Use those encounters to test a progression-aware storyteller before building an endgame crisis. Optional packs supply additional creatures, lineages and locations.
-5. **Plan extensive [Turn-Based Combat support](#turn-based-combat) once Core is mostly complete.** No runtime work is scheduled for the current phase.
+1. **Finish Core mechanics.** Triage v0.3.0 reports, especially lost data, blocked choices and unexpected resource use. Play a mixed party from recruitment to high level, including reactions, autocasting, [feat follow-ups](FeatReview.md#revisit-when-the-supporting-systems-land), spell testing and audiovisual polish. Compare planner promises with actual effects and saved choices. Test each school for interruptions, targeting, saves, concentration, metamagic and recharge. Make success, resistance and expiry clear. Track spells that need planar travel separately. Keep speculative compatibility cases on the backlog.
+2. **[Colony building and magic in daily life](ColonyMagic.md).** Give colonists reasons to research, craft, enchant, trade and build together. Establish how knowledge and relics from the Forgotten Realms reach a rimworld before writing a campaign around them.
+3. **Adventures and campaign progression.** Give factions distinctive adventuring parties and encounters. Build on Phase 2 relics, workshops and trade. Test a progression-aware storyteller before designing the endgame crisis. Expand quests, dungeons and eventually planar travel.
+4. **Additional content.** Consider Artificer and [supplementary subclasses](SubclassBacklog.md#legacy-candidates), new ancestries, monsters and legendary creatures. Keep expanding optional integrations where player feedback shows demand.
+5. **[Turn-Based Combat integration](#turn-based-combat).** Defer this until Core is mostly complete. Confirm version support and prototype action costs, timing and transitions before adapting the whole roster.
 
-For planning purposes, Core is mostly complete when the existing classes, feats and available spells have dependable player-facing choices and combat behavior, hostile parties can use those rules, progression survives reloads and the main campaign encounters have a stable design. This milestone can be reached while optional content and individual mod integrations are still growing.
+For planning purposes, Core is mostly complete when the existing classes, feats and available spells have dependable player-facing choices and combat behavior, hostile parties can use those rules, progression survives reloads and the colony production systems and main campaign encounters have stable designs. This milestone can be reached while optional content and individual mod integrations are still growing.
 
 ### Campaign and presentation
 
