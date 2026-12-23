@@ -202,12 +202,13 @@ public sealed partial class GameProbe : GameComponent
                 if(frames==24){Report("Clock complete");UnityEngine.Application.Quit();}
                 return;
             }
-            if(GenCommandLine.CommandLineArgPassed("rrappearance") || GenCommandLine.CommandLineArgPassed("rrce")){
+            if(GenCommandLine.CommandLineArgPassed("rrappearance") || GenCommandLine.CommandLineArgPassed("rrce") || GenCommandLine.CommandLineArgPassed("rrformpowers")){
                 if(frames==14){
                     Find.TickManager.Pause();
                     if(GenCommandLine.CommandLineArgPassed("rrcefixture"))GameDataSaveLoader.SaveGame("CEReady");
                     var test=Find.CurrentMap.mapPawns.FreeColonistsSpawned.First(p=>p.Awake() && p.def==ThingDefOf.Human && !p.WorkTagIsDisabled(WorkTags.Violent)).GetComp<OriginComp>();
                     if(GenCommandLine.CommandLineArgPassed("rrappearance"))test.AppearanceChecks(Check,Report);
+                    if(GenCommandLine.CommandLineArgPassed("rrformpowers"))test.ProbeFormPowers(Check);
                     if(GenCommandLine.CommandLineArgPassed("rrce")){
                         test.CombatExtendedChecks(Check,Report);
                         test.CriticalChecks(Check,Report);

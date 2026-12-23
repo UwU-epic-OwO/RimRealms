@@ -84,7 +84,7 @@ public sealed partial class OriginComp
         !Caster.stances.FullBodyBusy && !CastingSpell && !InAntimagic && Caster.Awake();
     bool LeapSite(string id,int range,IntVec3 cell){
         var map=Caster.Map;
-        if(!CanManeuver || leapReady>PowerTick || !(ClassLeap(id) || HasBoon(id)) || Caster.carryTracker?.CarriedThing!=null ||
+        if(!CanManeuver || leapReady>PowerTick || (id=="borrowedFlight"?range<1 || range!=FormFlightRange || DragonRiding.Riding(Caster):!(ClassLeap(id) || HasBoon(id))) || Caster.carryTracker?.CarriedThing!=null ||
             !Caster.health.capacities.CapableOf(PawnCapacityDefOf.Moving) || !cell.InBounds(map) || cell.Fogged(map) ||
             !cell.Standable(map) || cell.GetFirstPawn(map)!=null || !cell.InHorDistOf(Caster.Position,range))return false;
         if(id=="spiderClimb"){

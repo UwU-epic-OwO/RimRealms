@@ -30,7 +30,7 @@ public sealed partial class OriginComp
         (Hasted?5:0)+(Singing?Math.Max(1,SaveMod(Ability.INT)):0)+MonkDodge;
     internal bool UsesEvasion=>Applies(RimDndMod.Settings.evasion);
     internal static int DexDodge(int score,int baseline)=>5*Math.Max(0,Effects.Mod(score)-Effects.Mod(baseline));
-    internal int MagicAvoidance=>(HasBoon("blur")?25:0)+(HasBoon("foresight")?35:0);
+    internal int MagicAvoidance=>(HasBoon("blur") || DisplacingForm?25:0)+(HasBoon("foresight")?35:0);
     internal int RangedDodge(int dex,int baseline)=>Math.Min(EvasionCap,
         DexDodge(dex,baseline)+2*AgileDefense+MagicAvoidance);
     internal int ShotEvasion=>UsesEvasion && Read() is Block data?

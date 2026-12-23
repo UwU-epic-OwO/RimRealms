@@ -1,4 +1,8 @@
 <LanguageData>
   <RRText_MappedForms>Limit modded forms to mapped creatures</RRText_MappedForms>
   <RRHelp_mappedFormsOnly>Off discovers animals with usable adult graphics and natural attacks. On limits new choices to built-in forms, verified creature mappings and explicit form profiles. Wild Shape and ordinary Polymorph require beasts. Shapechange and True Polymorph can also use mapped monsters. Changing this option can end an unsupported form on reload.</RRHelp_mappedFormsOnly>
+  <RR_FormFlight>Flight ({0} cells)</RR_FormFlight>
+  <RR_FormFlightTip>Fly up to {0} cells across open ground. Roofs and solid walls block the path. Shares a 6-second cooldown with other leaps.</RR_FormFlightTip>
+  <RR_FormFlightBlocked>Draft the pawn and move outdoors, dismounted and ready to move.</RR_FormFlightBlocked>
+  <RR_HazeTip>Breathe a euphoric mist over another free colonist within 5 cells. Their mood improves, but they move, work and aim more slowly. Uses the Menagerie effect and shares a 6-second cooldown with other form attacks.</RR_HazeTip>
 </LanguageData>

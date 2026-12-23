@@ -9,6 +9,8 @@
     <concept>Black dragon</concept>
     <types>Dragon</types>
     <wingPart>Wing</wingPart>
+    <formFlight>15</formFlight>
+    <formBreath>Fire</formBreath>
     <powers>Dragons Descent · jump, flight, fire breath and spit</powers>
   </RimDND.CreatureProfileDef>
   <RimDND.CreatureProfileDef>
@@ -18,6 +20,8 @@
     <concept>Blue dragon</concept>
     <types>Dragon</types>
     <wingPart>Wing</wingPart>
+    <formFlight>15</formFlight>
+    <formBreath>Fire</formBreath>
     <powers>Dragons Descent · jump, flight, fire breath and spit</powers>
   </RimDND.CreatureProfileDef>
   <RimDND.CreatureProfileDef>
@@ -27,6 +31,8 @@
     <concept>Green dragon</concept>
     <types>Dragon</types>
     <wingPart>Wing</wingPart>
+    <formFlight>15</formFlight>
+    <formBreath>Fire</formBreath>
     <powers>Dragons Descent · jump, flight, fire breath and spit</powers>
   </RimDND.CreatureProfileDef>
   <RimDND.CreatureProfileDef>
@@ -36,6 +42,8 @@
     <concept>Purple dragon</concept>
     <types>Dragon</types>
     <wingPart>Wing</wingPart>
+    <formFlight>15</formFlight>
+    <formBreath>Fire</formBreath>
     <powers>Dragons Descent · jump, flight, fire breath and spit</powers>
   </RimDND.CreatureProfileDef>
   <RimDND.CreatureProfileDef>
@@ -45,6 +53,8 @@
     <concept>White dragon</concept>
     <types>Dragon</types>
     <wingPart>Wing</wingPart>
+    <formFlight>15</formFlight>
+    <formBreath>Fire</formBreath>
     <powers>Dragons Descent · jump, flight, fire breath and spit</powers>
   </RimDND.CreatureProfileDef>
   <RimDND.CreatureProfileDef>
@@ -54,6 +64,8 @@
     <concept>Yellow dragon</concept>
     <types>Dragon</types>
     <wingPart>Wing</wingPart>
+    <formFlight>15</formFlight>
+    <formBreath>Fire</formBreath>
     <powers>Dragons Descent · jump, flight, fire breath and spit</powers>
   </RimDND.CreatureProfileDef>
   <RimDND.CreatureProfileDef>
@@ -63,6 +75,8 @@
     <concept>Gold dragon</concept>
     <types>Dragon</types>
     <wingPart>Wing</wingPart>
+    <formFlight>15</formFlight>
+    <formBreath>Fire</formBreath>
     <powers>Dragons Descent · jump, flight, fire breath and spit</powers>
   </RimDND.CreatureProfileDef>
   <RimDND.CreatureProfileDef>
@@ -72,6 +86,8 @@
     <concept>Silver dragon</concept>
     <types>Dragon</types>
     <wingPart>Wing</wingPart>
+    <formFlight>15</formFlight>
+    <formBreath>Fire</formBreath>
     <powers>Dragons Descent · jump, flight, fire breath and spit</powers>
   </RimDND.CreatureProfileDef>
   <RimDND.CreatureProfileDef>
@@ -81,6 +97,8 @@
     <concept>Jade dragon</concept>
     <types>Dragon</types>
     <wingPart>Wing</wingPart>
+    <formFlight>15</formFlight>
+    <formBreath>Fire</formBreath>
     <powers>Dragons Descent · jump, flight, fire breath and spit</powers>
   </RimDND.CreatureProfileDef>
   <RimDND.CreatureProfileDef>
@@ -90,6 +108,8 @@
     <concept>True dragon</concept>
     <types>Dragon</types>
     <wingPart>Wing</wingPart>
+    <formFlight>15</formFlight>
+    <formBreath>Fire</formBreath>
     <powers>Dragons Descent · jump, flight, fire breath and spit</powers>
   </RimDND.CreatureProfileDef>
   <RimDND.CreatureProfileDef>

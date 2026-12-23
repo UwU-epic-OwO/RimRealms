@@ -30,7 +30,7 @@ All transformations in the spellbook require concentration. The duration is one 
 | 2 | Alter Self | Take a human guise with 36 vitality and human physical scores. Keep mental scores and training. |
 | 3 | Gaseous Form | Touch an ally or yourself. Gain 20 vitality, resistance to physical damage and a movement base of 6.5 cells/s. Avoid traps. No attacks or spells. Vanilla pathfinding still applies. |
 | 4 | Polymorph | Replace all six scores with a beast’s. Suspend class actions and class stat bonuses. Enemies make a Wisdom save. |
-| 9 | Shapechange | Keep mental scores and training. Change bodies every six seconds. Vitality can only decrease and the original deadline stands. |
+| 9 | Shapechange | Keep mental scores and training. Change bodies every six seconds. Changing shape cannot increase vitality or extend the original deadline. |
 | 9 | True Polymorph | Replace all scores for up to 24 colony hours. Choose a creature, including a human who can use the subject’s training. Hostile creatures make a Wisdom save. Creature targets only. |
 | 9 | Power Word Kill | At 100 vitality or less, kill the original creature outright. Otherwise deal 45 base necrotic damage. Death Ward negates one use. Hover over a valid target to preview the result. |
 
@@ -55,6 +55,26 @@ Wild Shape, Animal Shapes and Polymorph require beasts. Shapechange and True Pol
 
 Core checks for an adult graphic, body, movement and usable natural attacks. It skips conflicting mappings, opt-outs and RimRealms summons. Unmapped species use RimWorld’s animal classification, so a fantastical animal may count as a beast until mapped. Exclude specific race IDs in settings if necessary. The form stores both the source package and race ID. A missing or changed provider ends the invalid form on spawn and restores any valid underlying Wild Shape. This protects the transformation record only. Removing a mod that also owns actual pawns or items can still break a save.
 
+### Borrowed powers
+
+The picker lists powers before you commit to a ninth-rank form. Search for a creature, mod or power, or hover over a row to see the source and full list. Use a selected pawn’s commands to activate powers. Attacks and euphoric haze share a six-second cooldown across bodies. Flight shares the six-second movement cooldown with other leaps. A single point of remaining vitality is enough to use a power. Casting, stun, pacifism, sight, movement and other ordinary restrictions still apply where relevant.
+
+| Form | What you gain |
+|---|---|
+| Skywyrms | Elemental breath and 15-cell outdoor flight |
+| Faerie Dragon | 12-cell outdoor flight and Menagerie’s own euphoric haze. It lifts a nearby colonist’s mood at the cost of movement, manipulation and aim speed. |
+| Beholder, Spectator | A paralyzing ray or fear ray respectively |
+| Basilisk, Medusa | A gaze that temporarily restrains a living target |
+| Displacer Beast | Blur visuals and the same evasion bonus. The two effects cannot double the bonus. |
+| Rust Monster | Temporarily disable a mechanoid or metal-equipped foe. Gear survives intact. |
+| Owlbear, Flumph, Annihilator | A close-range rend, acid lash or force attack respectively |
+| Gibbering Mouther | A babble that can stun nearby enemies |
+| Forsaken Behemoth, Engorged Tentacular Aberration, Unblinking Eye | Regeneration of borrowed vitality only. The Behemoth also breathes fire. The Eye can fly 8 cells and use a heat gaze. |
+| Green Goo, Red Goo, Mantrap | Venom spit, a piercing venom barb or acid spit respectively |
+| Aurora Sylph | 8-cell outdoor flight |
+
+Regeneration stops at the vitality you had on entering that body. Switching from a wounded hare to a Behemoth cannot heal the earlier wound. Returning to the original body never transfers this healing. For older saves without the new ceiling, a loaded Shapechange starts from its saved remaining vitality.
+
 ## Adding creatures
 
 A future monster can call `pawn.GetComp<OriginComp>().AssumeInnateForm("Human", durationTicks)` and `DismissForm()`. The caller controls costs and AI. An innate human guise supplies the speech and gestures needed by an otherwise nonhuman caster. It does not teach spells or assign a class.
@@ -73,4 +93,4 @@ An animal ThingDef with adult graphics and natural melee tools can opt into the 
 
 Scores are STR, DEX, CON, INT, WIS and CHA. Omit them to use the species template. Set beast to false to restrict the form to Shapechange, True Polymorph and innate use. A wildRank of zero excludes the form from Wild Shape. The canCast flag supplies spell components for innate forms and Shapechange. Polymorph into an animal always blocks casting.
 
-Without an explicit form profile, Core estimates the Druid level from the higher of combat power divided by 30 and twice the adult health scale, rounded up and bounded to levels 2–20. Base vitality is 26 times health scale plus 12% of combat power, rounded and bounded to 6–240. These estimates cap health scale at 8 and combat power at 1,000. A CreatureProfileDef can specify `formBreath` as Fire, Cold, Lightning or Poison for ninth-rank transformations. Use `denyForms` to exclude a mapped creature.
+Without an explicit form profile, Core estimates the Druid level from the higher of combat power divided by 30 and twice the adult health scale, rounded up and bounded to levels 2–20. Base vitality is 26 times health scale plus 12% of combat power, rounded and bounded to 6–240. These estimates cap health scale at 8 and combat power at 1,000. A CreatureProfileDef can specify `formBreath` as Fire, Cold, Lightning or Poison for ninth-rank transformations. Set `formFlight` to an outdoor flight range in cells (maximum 30). Use `denyForms` to exclude a mapped creature.

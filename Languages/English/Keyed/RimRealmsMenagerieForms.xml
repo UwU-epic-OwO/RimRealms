@@ -1,0 +1,21 @@
+<LanguageData>
+  <RR_Gift_Displace>Displacement (+25% evasion)</RR_Gift_Displace>
+  <RR_Gift_Rust>Rusting touch</RR_Gift_Rust>
+  <RR_GiftDesc_Rust>Seize the joints of an adjacent mechanoid or a foe wearing or wielding metal. A failed DC 14 Dexterity save stuns the foe for 3 seconds. Gear and implants remain intact.</RR_GiftDesc_Rust>
+  <RR_Gift_Rend>Rending claws</RR_Gift_Rend>
+  <RR_GiftDesc_Rend>Rake an adjacent foe for 18 slashing damage. On a failed DC 14 Strength save, the foe also falls prone for 2 seconds.</RR_GiftDesc_Rend>
+  <RR_Gift_Gaze>Petrifying gaze</RR_Gift_Gaze>
+  <RR_GiftDesc_Gaze>Meet the eyes of a living foe within 9 cells. A failed DC 14 Constitution save roots the foe in place for 4 seconds. Both creatures must be able to see each other.</RR_GiftDesc_Gaze>
+  <RR_Gift_Paralyze>Paralyzing ray</RR_Gift_Paralyze>
+  <RR_GiftDesc_Paralyze>Turn an eye stalk on a living foe within 14 cells. A failed DC 14 Constitution save stuns the foe for 2 seconds.</RR_GiftDesc_Paralyze>
+  <RR_Gift_Fear>Fear ray</RR_Gift_Fear>
+  <RR_GiftDesc_Fear>Fix your gaze on a foe within 14 cells. A failed DC 14 Wisdom save sends the foe fleeing for 3 seconds.</RR_GiftDesc_Fear>
+  <RR_Gift_Babble>Gibbering babble</RR_Gift_Babble>
+  <RR_GiftDesc_Babble>Choose a foe within 5 cells to unleash a chorus of maddening voices. Each visible foe within 5 cells of you who can hear and is psychically sensitive must make a DC 14 Wisdom save or be stunned for 1.5 seconds.</RR_GiftDesc_Babble>
+  <RR_Gift_Acid>Acid tentacle</RR_Gift_Acid>
+  <RR_GiftDesc_Acid>Lash an adjacent foe with a tentacle coated in acid, dealing 14 acid damage.</RR_GiftDesc_Acid>
+  <RR_Gift_Disintegrate>Unraveling touch</RR_Gift_Disintegrate>
+  <RR_GiftDesc_Disintegrate>Sweep your antennae across an adjacent foe for 28 force damage, halved on a successful DC 14 Dexterity save.</RR_GiftDesc_Disintegrate>
+  <RR_GiftRecharge>Shares a 6-second cooldown with other form attacks.</RR_GiftRecharge>
+  <RR_GiftUnavailable>You cannot use this power right now.</RR_GiftUnavailable>
+</LanguageData>

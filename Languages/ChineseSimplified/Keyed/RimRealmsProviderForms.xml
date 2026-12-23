@@ -1,4 +1,8 @@
 <LanguageData>
   <RRText_MappedForms>仅允许已适配的模组生物形态</RRText_MappedForms>
   <RRHelp_mappedFormsOnly>关闭时，自动识别具备成年贴图和天然攻击的动物。开启后仅允许内置形态、已适配的生物和显式声明的形态。荒野变形与普通变形术仅限野兽。形体变化与完全变形术还可选择已适配的怪物。更改设置后，读档时可能会解除不再支持的形态。</RRHelp_mappedFormsOnly>
+  <RR_FormFlight>飞行（{0} 格）</RR_FormFlight>
+  <RR_FormFlightTip>在露天环境下飞行最多 {0} 格。屋顶和实墙会阻挡飞行路线。与其他跳跃能力共享 6 秒冷却。</RR_FormFlightTip>
+  <RR_FormFlightBlocked>请征召角色，在户外下坐骑并确保可以移动。</RR_FormFlightBlocked>
+  <RR_HazeTip>向 5 格内的另一名自由殖民者吐出欢愉迷雾，使其心情好转，但移动、操作和瞄准变慢。使用 Menagerie 的原有效果，与其他形态攻击共享 6 秒冷却。</RR_HazeTip>
 </LanguageData>

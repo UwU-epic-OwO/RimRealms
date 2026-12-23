@@ -11,15 +11,16 @@ namespace RimDND;
 public sealed partial class OriginComp
 {
     int wyrmReady;
-    D ShapeElement=>Forms.IsWyrm(form?.id)?SkywyrmComp.ElementOf(form.id):Creatures.Mapping(FormRace)?.formBreath??D.Unknown;
-    bool HasShapeBreath=>(form?.source=="truePoly" || ChangingShape) && ShapeElement is D.Fire or D.Cold or D.Lightning or D.Poison;
+    static D BreathFor(ThingDef race)=>Forms.IsWyrm(race?.defName)?SkywyrmComp.ElementOf(race.defName):Creatures.Mapping(race)?.formBreath??D.Unknown;
+    D ShapeElement=>BreathFor(FormRace);
+    bool HasShapeBreath=>BorrowedPowers && ShapeElement is D.Fire or D.Cold or D.Lightning or D.Poison;
     int ShapeRange=>ShapeElement==D.Lightning?12:9;
     bool ShapeBreathTarget(Pawn p)=>p!=null && p.Spawned && !p.Dead && !p.Downed && p.Map==Caster.Map &&
         p.HostileTo(Caster) && p.Position!=Caster.Position && p.Position.InHorDistOf(Caster.Position,ShapeRange) &&
         GenSight.LineOfSight(Caster.Position,p.Position,Caster.Map,true) &&
         (ShapeElement!=D.Poison || p.RaceProps.IsFlesh && p.GetStatValue(StatDefOf.ToxicResistance)<1f && p.GetComp<OriginComp>()?.VenomFactor!=0);
-    bool CanExhaleShape=>HasShapeBreath && wyrmReady<=PowerTick &&
-        !Caster.WorkTagIsDisabled(WorkTags.Violent) && !Caster.stances.stunner.Stunned && !Caster.stances.FullBodyBusy;
+    bool CanExhaleShape=>HasShapeBreath && BorrowedReady &&
+        !Caster.WorkTagIsDisabled(WorkTags.Violent);
     internal bool ShapeBreath(Pawn target){
         if(!CanExhaleShape || !ShapeBreathTarget(target))return false;
         wyrmReady=PowerTick+360;
@@ -30,7 +31,8 @@ public sealed partial class OriginComp
         DragonBody.Exhale(Caster,target,targets,24,ShapeElement);
         return true;
     }
-    string ShapeBreathName=>ShapeElement switch{D.Cold=>"Frost breath",D.Lightning=>"Storm breath",D.Poison=>"Venom breath",_=>"Fire breath"};
+    string ShapeBreathName=>BreathLabel(ShapeElement);
+    static string BreathLabel(D element)=>element switch{D.Cold=>"Frost breath",D.Lightning=>"Storm breath",D.Poison=>"Venom breath",_=>"Fire breath"};
     Command_Action ShapeBreathCommand(){
         var command=new Command_Action{defaultLabel=DisplayText.Get(ShapeBreathName),groupable=false,
             defaultDesc="RR_ShapeBreath".Translate(ShapeRange),icon=DivineArt.BreathIcon(ShapeElement),

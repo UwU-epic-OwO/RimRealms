@@ -193,6 +193,7 @@ public sealed partial class OriginComp
         if(lockedDoor!=null || hostedBed!=null)TickCraft();
         if(utilityEffects!=null)TickUtility();
         if(HasForm)TickForm();
+        if(HasForm)TickAlphaForm(delta);
         TickDivine(delta);
         if(companion!=null)TickCompanion();
         if(adventurerLevel>0)TickHostileAdventurer(delta);
@@ -272,7 +273,13 @@ public sealed partial class OriginComp
                 defaultLabel=DisplayText.Get("Revert"),defaultDesc=DisplayText.Get(FormTitle+"\nReturn to your own body. Spent resources are not restored."),
                 icon=DivineArt.Icon(60),groupable=false,action=DismissForm
             };
-        if(HasShapeBreath && Caster.IsFreeNonSlaveColonist)yield return ShapeBreathCommand();
+        if(BorrowedPowers && Caster.IsFreeNonSlaveColonist){
+            if(HasShapeBreath)yield return ShapeBreathCommand();
+            if(FormFlightRange>0)yield return BorrowedFlight();
+            if(HazeFor(FormRace)!=null)yield return HazeCommand();
+            if(AlphaFormCommand() is Gizmo alphaPower)yield return alphaPower;
+            if(MenagerieCommand() is Gizmo menagerie)yield return menagerie;
+        }
         if(ChangingShape && Caster.IsFreeNonSlaveColonist){
             var shift=new Command_Action{
                 defaultLabel=DisplayText.Get("Change shape"),defaultDesc=DisplayText.Get("Assume a different body. Keep the remaining duration and at most your current vitality."),

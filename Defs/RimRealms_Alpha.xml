@@ -23,6 +23,7 @@
     <defName>RR_Profile_AA_UnblinkingEye</defName>
     <packageId>sarg.alphaanimals</packageId>
     <race>AA_UnblinkingEye</race>
+    <formFlight>8</formFlight>
     <concept>Unblinking eye</concept>
     <types>Aberration</types>
     <powers>Alpha Animals · Floating, gaze attack and regeneration</powers>
@@ -72,6 +73,7 @@
     <defName>RR_Profile_AA_AuroraSylph</defName>
     <packageId>sarg.alphaanimals</packageId>
     <race>AA_AuroraSylph</race>
+    <formFlight>8</formFlight>
     <concept>Aurora sylph</concept>
     <types>Elemental</types>
     <powers>Alpha Animals · Floating and aurora generation</powers>

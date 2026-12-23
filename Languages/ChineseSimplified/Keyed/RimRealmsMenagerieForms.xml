@@ -1,0 +1,21 @@
+<LanguageData>
+  <RR_Gift_Displace>移位（闪避率 +25%）</RR_Gift_Displace>
+  <RR_Gift_Rust>锈蚀触须</RR_Gift_Rust>
+  <RR_GiftDesc_Rust>使相邻机械族或穿戴、手持金属装备的敌人关节卡死。敏捷豁免（DC 14）失败则眩晕 3 秒。不会损坏装备和植入物。</RR_GiftDesc_Rust>
+  <RR_Gift_Rend>撕裂利爪</RR_Gift_Rend>
+  <RR_GiftDesc_Rend>抓挠相邻敌人，造成 18 点挥砍伤害。力量豁免（DC 14）失败还会倒地 2 秒。</RR_GiftDesc_Rend>
+  <RR_Gift_Gaze>石化凝视</RR_Gift_Gaze>
+  <RR_GiftDesc_Gaze>与 9 格内的活体敌人对视。体质豁免（DC 14）失败则定身 4 秒。双方必须能看见彼此。</RR_GiftDesc_Gaze>
+  <RR_Gift_Paralyze>麻痹射线</RR_Gift_Paralyze>
+  <RR_GiftDesc_Paralyze>以眼柄瞄准 14 格内的活体敌人。体质豁免（DC 14）失败则眩晕 2 秒。</RR_GiftDesc_Paralyze>
+  <RR_Gift_Fear>恐惧射线</RR_Gift_Fear>
+  <RR_GiftDesc_Fear>凝视 14 格内的敌人。感知豁免（DC 14）失败则恐慌逃窜 3 秒。</RR_GiftDesc_Fear>
+  <RR_Gift_Babble>疯嚣呓语</RR_Gift_Babble>
+  <RR_GiftDesc_Babble>选择 5 格内的敌人，发出令人发狂的呓语。自身周围 5 格内所有可见、能听见且有心灵敏感度的敌人均须进行感知豁免（DC 14），失败则眩晕 1.5 秒。</RR_GiftDesc_Babble>
+  <RR_Gift_Acid>酸液触须</RR_Gift_Acid>
+  <RR_GiftDesc_Acid>以浸满酸液的触须鞭打相邻敌人，造成 14 点强酸伤害。</RR_GiftDesc_Acid>
+  <RR_Gift_Disintegrate>解离触须</RR_Gift_Disintegrate>
+  <RR_GiftDesc_Disintegrate>以触须扫过相邻敌人，造成 28 点力场伤害。敏捷豁免（DC 14）成功则伤害减半。</RR_GiftDesc_Disintegrate>
+  <RR_GiftRecharge>与其他形态攻击共享 6 秒冷却时间。</RR_GiftRecharge>
+  <RR_GiftUnavailable>目前无法使用此能力。</RR_GiftUnavailable>
+</LanguageData>

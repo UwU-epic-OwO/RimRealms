@@ -10,7 +10,9 @@ public sealed partial class OriginComp
 {
     internal bool Veiled=>Misleading || HasBoon("invisibility") || HasBoon("greaterInvis") ||
         HasBoon("ethereal") || HasBoon("meldStone");
-    internal bool Blurred=>HasBoon("blur");
+    internal bool Blurred=>HasBoon("blur") || DisplacingForm;
+    internal Pawn PortraitSource=>Caster is SummonedPawn {Likeness:{Discarded:false} source} && !ReplacesPawnArt?source:null;
+    internal bool CompositePortrait=>Veiled || Blurred || PortraitSource!=null;
 }
 
 // Reuse the game's dirty-frame handling and render tree. No proxy pawn,
@@ -42,7 +44,7 @@ internal static class SpellPortrait
     static bool DrawEffect(PawnRenderer __instance,Pawn ___pawn,Vector3 drawLoc,Rot4? rotOverride){
         Pawn p=___pawn;
         if(!p.Spawned || p.Dead || p.Map!=Find.CurrentMap || p.GetComp<OriginComp>() is not OriginComp comp)return true;
-        var original=(p as SummonedPawn)?.Likeness;
+        var original=comp.PortraitSource;
         bool hidden=comp.Veiled,blur=!hidden && comp.Blurred;
         if(original==null && !hidden && !blur ||
             p.Position.Fogged(p.Map) || p.IsPsychologicallyInvisible())return true;

@@ -1,0 +1,13 @@
+<LanguageData>
+  <RR_AlphaRegeneration>Regenerate {0} vitality/s</RR_AlphaRegeneration>
+  <RR_AlphaGaze>Searing gaze</RR_AlphaGaze>
+  <RR_AlphaGazeDesc>Focus the eye on a foe 1–20 cells away to deal 24 fire damage.</RR_AlphaGazeDesc>
+  <RR_AlphaAcid>Acid spit</RR_AlphaAcid>
+  <RR_AlphaAcidDesc>Spit caustic sap at a foe 2–20 cells away to deal 20 acid damage.</RR_AlphaAcidDesc>
+  <RR_AlphaSpit>Venom spit</RR_AlphaSpit>
+  <RR_AlphaSpitDesc>Spit venom at a living foe 2–20 cells away. The venom adds up to 24% toxic buildup, reduced by toxic resistance and poison defenses.</RR_AlphaSpitDesc>
+  <RR_AlphaBarb>Venom barb</RR_AlphaBarb>
+  <RR_AlphaBarbDesc>Fire a barbed volley at a living foe 2–20 cells away. It deals 12 piercing damage and adds up to 18% toxic buildup, reduced by toxic resistance and poison defenses.</RR_AlphaBarbDesc>
+  <RR_AlphaRecharge>Requires line of sight. Shares a 6-second cooldown with other borrowed powers.</RR_AlphaRecharge>
+  <RR_AlphaBusy>Cannot attack in this state.</RR_AlphaBusy>
+</LanguageData>

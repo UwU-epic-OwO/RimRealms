@@ -20,6 +20,7 @@ public sealed class CreatureProfileDef : Def
     public string packageId,race,xenotype,concept;
     public CreatureType types;
     public D resistance,immunity,formBreath;
+    public int formFlight;
     public string powers,wingPart;
     public bool denyHealing,denyForms;
 }
@@ -166,7 +167,8 @@ public sealed partial class OriginComp
             yield return ("Innate abilities",lion.def.defName==SummonedPawn.Skywyrm?"Soar · Dragon breath":lion.champion?"Soar · Interpose":"Soar · Healing light");
             yield return ("Flight",lion.WingsSound?"Both wings functional":"Grounded · each wing needs at least half health");
         }else if(v.transformed){
-            if(HasShapeBreath)yield return ("Innate abilities",ShapeBreathName);
+            if(BorrowedPowers && BorrowedLabels(FormRace) is {Length:>0} labels)
+                yield return ("Innate abilities",labels);
         }else if(v.profile?.powers!=null)yield return ("Innate abilities",v.profile.powers);
         if(p is SummonedPawn {NativeSpiritBody:true} worker && p.def.defName!=SummonedPawn.Seraph){
             yield return (worker.OrganName,worker.GiftOrganReady?"Functional · "+worker.Duties:"Injured · "+worker.Duties+" unavailable");

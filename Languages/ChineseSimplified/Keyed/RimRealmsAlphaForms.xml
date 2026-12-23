@@ -1,0 +1,13 @@
+<LanguageData>
+  <RR_AlphaRegeneration>每秒恢复 {0} 点形态生命值</RR_AlphaRegeneration>
+  <RR_AlphaGaze>灼热凝视</RR_AlphaGaze>
+  <RR_AlphaGazeDesc>凝视 1–20 格内的一名敌人，造成 24 点火焰伤害。</RR_AlphaGazeDesc>
+  <RR_AlphaAcid>喷吐强酸</RR_AlphaAcid>
+  <RR_AlphaAcidDesc>向 2–20 格内的一名敌人喷吐腐蚀性汁液，造成 20 点强酸伤害。</RR_AlphaAcidDesc>
+  <RR_AlphaSpit>喷吐毒液</RR_AlphaSpit>
+  <RR_AlphaSpitDesc>向 2–20 格内的一名活体敌人喷射毒液，使其中毒程度最多增加 24%。毒素抗性和毒素防护可降低这一效果。</RR_AlphaSpitDesc>
+  <RR_AlphaBarb>毒刺齐射</RR_AlphaBarb>
+  <RR_AlphaBarbDesc>向 2–20 格内的一名活体敌人射出一簇毒刺，造成 12 点穿刺伤害，使其中毒程度最多增加 18%。毒素抗性和毒素防护可减少中毒程度。</RR_AlphaBarbDesc>
+  <RR_AlphaRecharge>需要视线畅通。与其他形态能力共享 6 秒冷却时间。</RR_AlphaRecharge>
+  <RR_AlphaBusy>当前状态下无法攻击。</RR_AlphaBusy>
+</LanguageData>

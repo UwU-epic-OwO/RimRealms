@@ -12,7 +12,7 @@ internal sealed class FormChoice : Window
     // and defer graphics, score templates and vitality to the visible rows.
     sealed class Entry
     {
-        internal readonly string id,name,provider,search;
+        internal readonly string id,name,provider,search,powers;
         internal readonly ThingDef def;
         internal readonly int rank;
         internal readonly bool current,locked;
@@ -21,7 +21,8 @@ internal sealed class FormChoice : Window
             def=Forms.Race(id);
             name=Forms.Label(id);
             provider=def?.modContentPack?.Name??"RimWorld";
-            search=name+" "+id+" "+provider+" "+def?.modContentPack?.PackageIdPlayerFacing;
+            powers=source is "shapechange" or "truePoly"?OriginComp.BorrowedLabels(def):"";
+            search=name+" "+id+" "+provider+" "+def?.modContentPack?.PackageIdPlayerFacing+" "+powers;
             current=source=="shapechange" && owner.ChangingShape && owner.FormRace==def;
             rank=source=="wild"?owner.WildRank(id):0;
             locked=current || source=="wild" && !owner.KnowsWild(id);
@@ -113,9 +114,10 @@ internal sealed class FormChoice : Window
                         else if(e.def!=null && Forms.Kind(e.def)?.lifeStages?.LastOrDefault()?.bodyGraphicData?.Graphic?.MatSouth?.mainTexture is Texture tex){
                             GUI.color=ink;GUI.DrawTexture(new Rect(3,y+5,66,66),tex,ScaleMode.ScaleToFit);GUI.color=Color.white;
                         }
-                        if(over)TooltipHandler.TipRegion(new Rect(0,y,73,76),e.name+"   ·   "+e.provider+"\n"+e.id);
+                        if(over)TooltipHandler.TipRegion(row,e.name+"   ·   "+e.provider+"\n"+e.id+
+                            (e.powers.Length>0?"\n\n"+e.powers:""));
                         Label(76,y+2,width-325,e.name,e.locked?ink:gold,translate:false);
-                        Label(76,y+25,width-213,e.provider,style.Muted,translate:false);
+                        Label(76,y+25,width-213,e.powers.Length>0?e.powers:e.provider,e.powers.Length>0?bronze:style.Muted,translate:false);
                         var scores=Forms.Scores(e.def);
                         Label(76,y+48,width-213,$"STR {scores[0]}    DEX {scores[1]}    CON {scores[2]}"+(poly?$"    INT {scores[3]}    WIS {scores[4]}    CHA {scores[5]}":""),ink);
                         Text.Anchor=TextAnchor.MiddleRight;

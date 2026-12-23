@@ -20,11 +20,12 @@ public sealed partial class OriginComp
     }
 
     // A creature can sustain its own transformation after losing access to its class.
-    bool CanFocusOnBody=>Active && Caster.Spawned && !Caster.Dead && !Caster.Downed &&
+    static bool OnMapOrFlying(Pawn p)=>p.Spawned || p.ParentHolder is PawnFlyer && p.MapHeld!=null;
+    bool CanFocusOnBody=>Active && OnMapOrFlying(Caster) && !Caster.Dead && !Caster.Downed &&
         !Caster.InMentalState && Caster.Awake() && !Caster.IsPrisoner && !Raging;
     internal bool MaintainsForm(Pawn target)=>target!=null && target==formFocus && FormSpell(formSpell) &&
         target.GetComp<OriginComp>()?.form is BodyForm body && body.author==Caster && body.source==formSpell &&
-        PowerTick<formDeadline && target.Spawned && target.Map==Caster.Map && !target.Dead && !target.Downed && CanFocusOnBody;
+        PowerTick<formDeadline && OnMapOrFlying(target) && target.MapHeld==Caster.MapHeld && !target.Dead && !target.Downed && CanFocusOnBody;
 
     internal void ForgetForm(Pawn target){
         if(formFocus!=target)return;

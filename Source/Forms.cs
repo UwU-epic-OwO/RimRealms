@@ -15,7 +15,7 @@ internal sealed class BodyForm : IExposable
     internal bool Valid=>Forms.Legal(source,id) && (provider==null ||
         string.Equals(provider,Forms.Provider(id),StringComparison.OrdinalIgnoreCase));
     internal Pawn author;
-    internal int until,capacity;
+    internal int until,capacity,entryLife;
     internal float vitality;
     internal ThingDef race;
     internal Block scores;
@@ -30,6 +30,9 @@ internal sealed class BodyForm : IExposable
         Scribe_Values.Look(ref until,"until");
         Scribe_Values.Look(ref capacity,"capacity");
         Scribe_Values.Look(ref vitality,"remaining");
+        Scribe_Values.Look(ref entryLife,"entryLife");
+        if(Scribe.mode==LoadSaveMode.LoadingVars && entryLife<=0)
+            entryLife=source=="shapechange"?(int)Math.Ceiling(vitality):capacity;
         if(Scribe.mode==LoadSaveMode.LoadingVars)race=Forms.Race(id);
     }
 }
@@ -102,6 +105,7 @@ public sealed partial class OriginComp
         form.scores=null;
         form.capacity=Forms.Bodies[id].life;
         form.vitality=Math.Min(form.capacity,form.vitality);
+        form.entryLife=(int)Math.Floor(form.vitality);
         changeReady=PowerTick+360;
         RefreshBody();
         Caster.Map.GetComponent<SpellBursts>().Molt(Caster.DrawPos);
@@ -188,7 +192,7 @@ public sealed partial class OriginComp
         if(PathIs(C.Druid,3,"Stars"))circleEnd=0;
         int life=FormLife(source,id);
         underForm=form;
-        form=new BodyForm{id=id,provider=Forms.Provider(id),source=source,author=author,race=Forms.Race(id),capacity=life,vitality=life,
+        form=new BodyForm{id=id,provider=Forms.Provider(id),source=source,author=author,race=Forms.Race(id),capacity=life,vitality=life,entryLife=life,
             until=PowerTick+Math.Min(int.MaxValue-PowerTick,durationTicks)};
         if(source=="wild")preferredWild=id;
         if(source=="shapechange")changeReady=PowerTick+360;

@@ -148,6 +148,8 @@
     <concept>Red dragon</concept>
     <types>Dragon</types>
     <wingPart>Wing</wingPart>
+    <formFlight>15</formFlight>
+    <formBreath>Fire</formBreath>
     <powers>Dragons Descent · jump, flight, fire breath and spit</powers>
   </RimDND.CreatureProfileDef>
   <RimDND.CreatureProfileDef>
@@ -183,6 +185,7 @@
     <defName>RR_Profile_DND_FaerieDragon</defName>
     <packageId>mooloh.dndmenagerie</packageId>
     <race>DND_FaerieDragon</race>
+    <formFlight>12</formFlight>
     <wingPart>DND_ButterflyWing</wingPart>
     <concept>Faerie dragon</concept>
     <types>Dragon</types>

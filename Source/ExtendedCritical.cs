@@ -13,6 +13,22 @@ internal static class ExtendedCritical
     const string Owner="rimrealms.ce.critical";
     internal static readonly bool Enabled;
     static readonly Func<Verb> Current;
+    static readonly System.Reflection.MethodInfo setCurrent;
+
+    // CE converts blocked sharp damage into blunt trauma using the active
+    // attack's ToolCE. Direct natural powers have no native attack scope.
+    internal static void BorrowedStrike(Pawn actor,Pawn target,DamageInfo hit){
+        if(!Enabled || setCurrent==null || Current()!=null){target.TakeDamage(hit);return;}
+        foreach(var verb in actor.verbTracker.AllVerbs){
+            if(verb.tool==null || !setCurrent.DeclaringType.IsInstanceOfType(verb))continue;
+            hit.SetTool(verb.tool);
+            setCurrent.Invoke(null,new object[]{verb});
+            try{target.TakeDamage(hit);}
+            finally{setCurrent.Invoke(null,new object[]{null});}
+            return;
+        }
+        target.TakeDamage(hit);
+    }
     static readonly StatDef Stat;
     [ThreadStatic] static bool nativeCrit;
     internal static bool IsCritical(Pawn p)=>nativeCrit && Owns(p);
@@ -32,6 +48,8 @@ internal static class ExtendedCritical
             last.ReturnType!=type || !typeof(Verb).IsAssignableFrom(type) || field?.FieldType!=typeof(bool))return;
         try{
             Current=last.CreateDelegate<Func<Verb>>();
+            var setter=AccessTools.PropertySetter(type,"LastAttackVerb");
+            if(setter?.IsStatic==true && setter.GetParameters() is [{ParameterType:var arg}] && arg==type)setCurrent=setter;
             var h=new Harmony(Owner);
             h.Patch(strike,prefix:new HarmonyMethod(typeof(ExtendedCritical),nameof(Begin)),
                 postfix:new HarmonyMethod(typeof(ExtendedCritical),nameof(End)),finalizer:new HarmonyMethod(typeof(ExtendedCritical),nameof(Restore)));
