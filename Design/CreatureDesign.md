@@ -2,7 +2,7 @@
 
 **Proposed design.** The same red dragon might hatch in a colony, appear in a raid, become a shape a druid takes, or arrive from another mod. All four cases need answers to the same questions about its body, senses, fire defense and breath. Only some of them should award XP, accept orders or disappear when a spell ends.
 
-The release goal is a complete character and magic game with optional official content packs. A player who already has a favorite dragon or ancestry mod should be able to keep it. The [compatibility backlog](Compatibility.md) lists candidates. Inclusion there is not a claim of tested support.
+The release goal is a complete character and magic game with optional official content packs. A player who already has a favorite dragon or ancestry mod should be able to keep it. See the [roadmap](Compatibility.md#core-roadmap) for priorities and the [compatibility tables](../Guides/Compatibility.md) for supported providers.
 
 ## First playable slice
 

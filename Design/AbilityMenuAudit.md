@@ -1,6 +1,6 @@
 # Spell and ability menu checks
 
-Bundle this pass with the [subclass expansion](SubclassBacklog.md). Keep Steam and the public ZIPs on v0.2.2 until the combined update is ready.
+Historical checks from the [subclass expansion](SubclassBacklog.md). See the [roadmap](Compatibility.md#core-roadmap) for current priorities.
 
 ## Player checks
 

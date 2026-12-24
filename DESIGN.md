@@ -1,16 +1,12 @@
-# RimRealms · Character progression
+# RimRealms · Early character progression design
 
-Proposed design for RimWorld 1.7.5041. All balance numbers are starting points for playtesting.
-
-## Current playtest
-
-The [live rules](Guides/Characters.md#class-progression) and [class guide](CLASS_GUIDE.md) cover the twelve classes and 70 subclasses. The first level is free. The shared cap is 20. Existing abilities, skills and passions stay intact. The following notes record earlier design proposals and future plans. Where they differ, the live guide takes precedence.
+Historical design notes and balance estimates. See the [roadmap](Design/Compatibility.md#core-roadmap) for priorities, the [character guide](Guides/Characters.md) for live rules and the [class guide](CLASS_GUIDE.md) for progression.
 
 ## Combat XP and Cassandra Classic
 
 The [RimWorld raid budget](https://rimworldwiki.com/wiki/Raid_points) depends on colony wealth, pawns, difficulty, time and adaptation. Enemy composition, raid type and faction can change the result. Pay for each hostile pawn defeated, once on downing or death. Use its pawn kind combat power even outside raids. An enemy that escapes before being downed gives no defeat award. Turrets and traps alone generate no recipient. Recent direct combatants share equally, with any remainder distributed one point at a time. The participation window is 2,500 ticks. This first version does not track support actions.
 
-[Experience.cs](Source/Experience.cs) maps combat power to a custom CR band and uses the [2024 monster XP table](https://www.dndbeyond.com/sources/dnd/br-2024/how-to-use-a-monster). For example, 30–39 is CR 1/2, 40–59 is CR 1, 60–79 is CR 2, 80–99 is CR 3 and 100–139 is CR 4. Each pair of class levels, rounded up, adds one band up to CR 30. This is a tuning assumption. The future raid generator can call RaidCost to budget at least the adjusted band minimum. No enemy classes are assigned and no storyteller budgets are modified in this build.
+[Experience.cs](Source/Experience.cs) maps combat power to a custom CR band and uses the [2024 monster XP table](https://www.dndbeyond.com/sources/dnd/br-2024/how-to-use-a-monster). For example, 30–39 is CR 1/2, 40–59 is CR 1, 60–79 is CR 2, 80–99 is CR 3 and 100–139 is CR 4. Each pair of class levels, rounded up, adds one band up to CR 30. This is a tuning assumption. For current classed raids and threat costs, see [raid settings](Guides/Combat.md#adjusting-raid-difficulty).
 
 Core 1.7 Storytellers.xml schedules Cassandra home ThreatBig events after day 11 in 4.6 days on and 6 off, with 1–2 incidents and 1.9 days minimum spacing. The intro, quests and small threats are excluded from this estimate. Assume 1.5 major threats per 10.6 days, 70% leading to a fight for this pawn. Illustrative constant encounters spend 1,950 points on thirty 65-power pirates. Twenty defeated yield 9,000 XP. With three participants sharing each defeat, plus ten combat checks, that gives 3,500 XP per fighter. At 90 work checks a day, 1,800 daily work XP plus combat reaches 355,000 in about 167 days. Work alone at the daily maximum takes 178 days. The standard curve makes early levels fast, with level 3 reachable on the first day.
 
@@ -219,13 +215,3 @@ Use 60 simulation ticks per normal-speed second. Pause freezes effects and faste
 | Bless | Brief concentration buff to melee and shooting accuracy. |
 | Sacred Flame | Targeted burn with a Dexterity save. |
 | Haste | Wizard 5 test case. For 20 seconds (1,200 ticks), multiply movement and global work speed by 2 and melee cooldown and aiming delay by 0.5. Require concentration. Keep weapon reloads and burst timing intact. Measure actual throughput. |
-
-## Delivery and checks
-
-1. Build and test world generation, background mapping, pawn stat effects, inspection and all three settings before classes. Then add the planner, Fighter and Wizard through 3, manual level grants, Fire Bolt and Mage Armor. Check first class choice, cancellation, multiclassing and reloading before expanding.
-2. Reach 5 in all four classes. Add the remaining spells, XP, feats, concentration, rest and shared slots. Compare Haste against identical injured, healthy and equipped controls. Test a working doctor, a melee pawn and a rifle user at multiple game speeds.
-3. Fill 6–20 in tested bands, add subclass choices and expand toward the 12 core classes. Test a martial, a full caster and a mixed build at each milestone. Leave unfinished levels visibly unavailable. Defer monsters, dimensions and enemy progression.
-
-Use XML definitions for content and C# for state and rule evaluation. Prefer native abilities, temporary health effects and stat factors. Isolate any necessary patches, especially damage interception. Validate on clean Core first, then separately with combat overhauls. Keep third-party implementation code out of the project.
-
-Regression checks include level 21 rejection, returning to a class after a gap, shared slots independent of class order, no duplicate unlocks on reload, mid-cast cancellation, save during concentration, barrier depletion, caravan travel and simultaneous casters. Compare identical pawns before and after recruitment, taming, first class, adulthood, settings changes and save migration. Check neutral controls against vanilla and classless compatibility controls for absent blocks. Benchmark a large raid and animal herd.
