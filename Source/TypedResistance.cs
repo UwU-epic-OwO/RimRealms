@@ -108,6 +108,8 @@ public sealed partial class OriginComp
 {
     DamageWorker.DamageResult SpellHit(Pawn target,string id,DamageInfo hit)
     {
+        int page=SpellLists.Index(id);
+        if(page>=0 && hit.Amount>0)hit.SetAmount(SpellBalance.Convert(Pages[page].rank,(int)hit.Amount));
         if(Patron("Great Old One") && id is "chill" or "drain" or "blight")id="pactPsychic";
         using(TypedResistance.Spell(target,hit.Instigator,hit.Def,id))
             return target.TakeDamage(hit);

@@ -274,7 +274,7 @@ namespace RimDND
                 foreach(var pair in ClassCatalog.Choice(pick).Changes)Apply(pair.Key,pair.Value);
             foreach(var style in new[]{Style,Grant("Initiate")})if(style!="")
                 foreach(var pair in ClassCatalog.Choice(style).Changes)Apply(pair.Key,pair.Value);
-            factors["IncomingDamageFactor"]=Factor("IncomingDamageFactor")*(1-HitResistance);
+            // Internal vitality is converted to one damage factor in OriginComp.UnifiedIncomingDamageFactor.
             foreach(string key in new[]{"MeleeCooldownFactor","RangedCooldownFactor"}) factors[key]=Factor(key)/Attacks;
         }
         public double Factor(string stat)=>factors.TryGetValue(stat,out double value)?value:1;

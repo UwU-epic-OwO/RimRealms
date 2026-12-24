@@ -38,7 +38,7 @@ public sealed partial class OriginComp
             c.BlessedHealer("cure",false);
             check(wound.Severity==10,"Self heals cannot trigger Blessed Healer");
             c.BlessedHealer("cure",true);
-            check(Math.Abs(wound.Severity-(10-3*c.BodyMultiplier))<.01,"Blessed Healer respects health mode");
+            check(Math.Abs(wound.Severity-7)<.01,"Blessed Healer heals three points without a separate body-health mode");
             Train(C.Cleric,"Life",17);
             check(c.MendAmount("cure")==first+2 && c.MendAmount("heal")==sixth+12,"Supreme Healing scales by base rank");
             pawn.health.Reset();

@@ -1,6 +1,8 @@
 # Phase 2 · Colony building and magic in daily life
 
-[Development roadmap](Compatibility.md#core-roadmap) · Design proposal for discussion
+[Development roadmap](Compatibility.md#core-roadmap) · **Deferred behind [adventurer guild and questing](GuildQuests.md).**
+
+This is the later industry phase, retained for discussion. Magic items first arrive as quest rewards; enchanting, potion and scroll production, trade and industrial supply chains wait until the guild contract loop is dependable. The current enemy, vitality and spell balance work is recorded in [BalanceChanges.md](BalanceChanges.md).
 
 **What does magic change on a quiet day?** A colony should have reasons to build a workshop, employ a skilled tailor, stock a hospital and trade with its neighbors even when its adventurers stay home.
 

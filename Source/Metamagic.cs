@@ -111,9 +111,9 @@ public sealed partial class OriginComp
             if(Sorcerer>0 && releasingMeta!=0)GiftCast(id,s.rank,false,out reserved);
             if(price*CountMeta(releasingMeta)+reserved>SorceryLeft){CancelCast();return false;}
             if(!ResolveSpell())return false;
-            // Each spell still pays its own normal cooldown. Give raiders time
-            // to change spells, with a longer opening after an area attack.
-            if(raid)s.nextRaidCast=PowerTick+(Blast(id)?360:90);
+            // Real spell costs and warmups still apply. The hostile-only pause follows
+            // the world activity setting, independently of player automation policies.
+            if(raid)s.nextRaidCast=PowerTick+RaidCastDelay(Blast(id));
             if(releasingMeta!=0){
                 if(price>0)SpendCharge("sorcery",Sorcerer,price*CountMeta(releasingMeta));
                 if(manual && nextMeta!=null)nextMeta[id]=(int)(Requested(id,true)&~releasingMeta);

@@ -69,10 +69,11 @@ A copy of the earlier two-Wizard test colony loaded with experimental health ena
 These are development priorities, with no release dates. Keep real-time play fully functional without optional modules or third-party mods.
 
 1. **Finish Core mechanics.** Triage v0.3.0 reports, especially lost data, blocked choices and unexpected resource use. Play a mixed party from recruitment to high level, including reactions, autocasting, [feat follow-ups](FeatReview.md#revisit-when-the-supporting-systems-land), spell testing and audiovisual polish. Compare planner promises with actual effects and saved choices. Test each school for interruptions, targeting, saves, concentration, metamagic and recharge. Make success, resistance and expiry clear. Track spells that need planar travel separately. Keep speculative compatibility cases on the backlog.
-2. **[Colony building and magic in daily life](ColonyMagic.md).** Give colonists reasons to research, craft, enchant, trade and build together. Establish how knowledge and relics from the Forgotten Realms reach a rimworld before writing a campaign around them.
-3. **Adventures and campaign progression.** Give factions distinctive adventuring parties and encounters. Build on Phase 2 relics, workshops and trade. Test a progression-aware storyteller before designing the endgame crisis. Expand quests, dungeons and eventually planar travel.
+2. **[Adventurer guild, questing and reward items](GuildQuests.md).** First make the existing combat and class systems healthy. Then give players reasons to take their gun somewhere: a persistent guild charter, world-map contracts, purpose-built powerful enemies and monsters, boss mechanics and single-settlement rewards. Magic items are initially obtainable only as quest rewards, not from a workshop economy.
+3. **[Colony building, magic production and industries](ColonyMagic.md).** Deferred behind a stable guild quest loop. After quest rewards prove fun, revisit enchanting, scroll workshops, potions, trade, upkeep and industrial supply chains. Establish how knowledge and relics reach a rimworld through campaign play rather than designing a production economy first.
 4. **Additional content.** Consider Artificer and [supplementary subclasses](SubclassBacklog.md#legacy-candidates), new ancestries, monsters and legendary creatures. Keep expanding optional integrations where player feedback shows demand.
-5. **[Turn-Based Combat integration](#turn-based-combat).** Defer this until Core is mostly complete. Confirm version support and prototype action costs, timing and transitions before adapting the whole roster.
+5. **Adventures, campaign progression and optional systems.** Expand quest families, boss expeditions, faction identity, a progression-aware storyteller, dungeons and planar travel only after the guild/quest loop is solid. Add automatic class wealth where it measurably improves raid pressure; see the current [balance audit](BalanceChanges.md).
+6. **[Turn-Based Combat integration](#turn-based-combat).** Defer this until Core is mostly complete. Confirm version support and prototype action costs, timing and transitions before adapting the whole roster.
 
 For planning purposes, Core is mostly complete when the existing classes, feats and available spells have dependable player-facing choices and combat behavior, hostile parties can use those rules, progression survives reloads and the colony production systems and main campaign encounters have stable designs. This milestone can be reached while optional content and individual mod integrations are still growing.
 
@@ -192,7 +193,8 @@ Use `-rimdndclass -rrmixed -rrheritage` with the ancestry module to exercise the
 
 ### 6. Adventures
 
-- [ ] Expand existing classed raids, quests and dungeons with faction identities, settlements, monster raids and eventually dimensions. See [classed raiders](#classed-raiders) for hostile casting constraints.
+- [ ] Follow [GuildQuests.md](GuildQuests.md): durable contracts, powerful quest enemies, single reward settlement, then more families and bosses.
+- [ ] Expand existing classed raids, quests and dungeons with faction identities, settlements, monster raids and eventually dimensions only after the guild vertical slice. See [classed raiders](#classed-raiders) for hostile casting constraints.
 
 ## Turn-Based Combat
 

@@ -8,24 +8,16 @@ using Verse;
 
 namespace RimDND;
 
-// Missing keys in existing colonies always keep the original resistance model.
+// Missing keys in existing colonies retain the hazard rules of their era.
 public sealed class SetupControls : GameComponent
 {
     public SetupControls(Game game){}
-    bool bodyHealth;
-    internal static bool BodyHealth=>Current.Game?.GetComponent<SetupControls>()?.bodyHealth==true;
     bool hazardEra;
     internal static bool HazardsEnabled=>RimDndMod.Settings?.legacySaves==true ||
         Current.Game?.GetComponent<SetupControls>()?.hazardEra==true;
     public override void LoadedGame()=>OriginComp.ApplySlaveRule();
-    public override void StartedNewGame(){
-        bodyHealth=RimDndMod.Settings?.newColonyHealth==true;
-        hazardEra=true;
-    }
-    public override void ExposeData(){
-        Scribe_Values.Look(ref bodyHealth,"rrBodyHealth",false);
-        Scribe_Values.Look(ref hazardEra,"rrHazardEra",false);
-    }
+    public override void StartedNewGame()=>hazardEra=true;
+    public override void ExposeData()=>Scribe_Values.Look(ref hazardEra,"rrHazardEra",false);
 }
 
 [StaticConstructorOnStartup]
@@ -273,6 +265,20 @@ internal sealed class RulesPanel
                 }
                 o.raiderFrequency=Select("RRHelp_raiderFrequency","Adventurers among eligible raiders",o.raiderFrequency,"Off","1 in 10","1 in 5","Half");
                 Note("Small raids are exempt. Adventurers scale with the strongest classed adults on the map, within the raid budget.");
+                int levels=o.enemyLevelPercent switch{75=>0,125=>2,150=>3,_=>1};
+                levels=Select("RRHelp_enemyLevelPercent","Adventurer level relative to the party",levels,
+                    "75% · Lower","100% · Matched","125% · Veteran","150% · Elite");
+                o.enemyLevelPercent=new[]{75,100,125,150}[levels];
+                Note("Scales the level target derived from your classed adults before raid-budget costs are paid. Levels stay within 1–20; no raw attributes or combat stats are changed.");
+                o.enemyAbilityActivity=Select("RRHelp_enemyAbilityActivity","Hostile ability activity",o.enemyAbilityActivity,
+                    "RR_EnemyActivityMeasured".Translate().ToString(),"RR_EnemyActivityStandard".Translate().ToString(),
+                    "RR_EnemyActivityAggressive".Translate().ToString());
+                Note("Controls how often hostile adventurers reconsider abilities and how long they pause between releases. Real warmups, cooldowns, slots and targeting still apply.");
+                int cap=o.enemySpellCap switch{0=>0,3=>1,6=>2,_=>3};
+                cap=Select("RRHelp_enemySpellCap","Highest spell rank hostile adventurers may use",cap,
+                    "Cantrips only","Ranks 1–3","Ranks 1–6","All ranks");
+                o.enemySpellCap=new[]{0,3,6,9}[cap];
+                Note("Limits hostile prepared spells and validates casts again at release. Higher tiers enable control spells and Power Word Kill. This does not change player spells or raise hostile attributes.");
                 if(ModsConfig.IsActive("rimrealms.bestiary")){
                     Toggle("RRHelp_monsterWildlife","Bestiary wildlife in local biomes",ref o.monsterWildlife);
                     Toggle("RRHelp_monsterVisitors","Passing monster groups",ref o.monsterVisitors);
@@ -321,11 +327,7 @@ internal sealed class RulesPanel
                 Note("After exposure, resist food poisoning at DC 12, wound infection at DC 14 or an outbreak at DC 16. Treatment and immunity still matter.");
                 Toggle("RRHelp_legacySaves","Also apply these saves to older colonies",ref o.legacySaves);
                 Note("Colonies started before this update keep their original rules unless this option is enabled.");
-                Toggle("RRHelp_newColonyHealth","Experimental body HP for new colonies",ref o.newColonyHealth);
-                Note("New colonies only. Class levels increase body part health and healing instead of reducing damage. This choice stays with the save.");
-                Note("Warning! Health mods can multiply these effects. Rebuilding a class or removing the mod can leave damaged limbs above their new injury limit. Back up your save.");
-                if(Current.ProgramState==ProgramState.Playing)Note(SetupControls.BodyHealth?
-                    "This colony uses experimental body HP.":"This colony uses level damage resistance.");
+                Note("All colonies use one internal RPG vitality pool: 50 base vitality plus class hit points, adjusted by Constitution. Damage is converted once before typed resistances, wards and armor.");
             }else{
                 o.theme=(SheetTheme)Select("RRHelp_theme","Default theme",(int)o.theme,"Moonrise","Ember","Classic");
                 Toggle("RRHelp_showSaveText","Show saving throw results above pawns",ref o.showSaveText);

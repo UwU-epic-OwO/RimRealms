@@ -52,7 +52,7 @@ public sealed partial class OriginComp
                 stat.parts.OfType<ClassPart>().Single().TransformValue(request,ref multiplier);
                 string key = stat.defName;
                 double expected = build.Factor(key)*HeroFactor(key)*PowerFactor(key)*PaladinFactor(key);
-                if(key=="IncomingDamageFactor")expected*=BodyMultiplier;
+                if(key=="IncomingDamageFactor")expected=UnifiedIncomingDamageFactor;
                 if (!float.IsFinite(value) || !float.IsFinite(multiplier) || multiplier <= 0 ||
                     Math.Abs(multiplier-expected) > .00001*Math.Max(1,expected))
                     throw new InvalidOperationException($"{context} {key}: value {value}, class multiplier {multiplier}, expected {expected}");
@@ -104,8 +104,11 @@ public sealed partial class OriginComp
                 float damage=1;
                 var stat=DefDatabase<StatDef>.GetNamed("IncomingDamageFactor");
                 stat.parts.OfType<AttributePart>().Single().TransformValue(StatRequest.For(Caster),ref damage);
-                check(con<1 && Math.Abs(damage*(1-build.HitResistance)*BodyMultiplier-(1-shown))<.00001 &&
-                    Math.Abs(1-shown-con*(SetupControls.BodyHealth?1:50d/64))<.00001,"CON 16 applies once to Fighter / Wizard resistance");
+                check(damage==1,"CON attribute part does not pre-apply IncomingDamageFactor");
+                stat.parts.OfType<ClassPart>().Single().TransformValue(StatRequest.For(Caster),ref damage);
+                double expectedFactor=50d/((50d+build.HitPoints)/con);
+                check(con<1 && Math.Abs(damage-expectedFactor)<.00001 && Math.Abs(damage-(1-shown))<.00001,
+                    "CON 16 and Fighter / Wizard hit points apply once through unified vitality");
             }
             // Stat workers can initialize or update a pawn's origin on first read.
             origin = null;

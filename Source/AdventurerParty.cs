@@ -11,15 +11,22 @@ namespace RimDND;
 internal readonly struct RaidLevels
 {
     internal readonly int leader, party;
+    RaidLevels(int leader,int party){this.leader=leader;this.party=party;}
     internal RaidLevels(IEnumerable<int> levels){
         var highest=levels.Where(n=>n>0).OrderByDescending(n=>n).Take(3).ToArray();
         leader=highest.Length==0?1:highest[0];
         party=highest.Length==0?1:(int)Math.Round(highest.Average(),MidpointRounding.AwayFromZero);
     }
 
-    internal static RaidLevels For(Map map)=>new(map.mapPawns.FreeColonistsSpawned
-        .Where(p=>p.DevelopmentalStage==DevelopmentalStage.Adult && p is not SummonedPawn)
-        .Select(p=>p.GetComp<OriginComp>()).Where(c=>c?.Active==true).Select(c=>c.Build.Level));
+    internal static int ScaledLevel(int level,int percent)=>
+        Math.Clamp((int)Math.Round(level*percent/100d,MidpointRounding.AwayFromZero),1,20);
+    internal static RaidLevels For(Map map){
+        var baseLevels=new RaidLevels(map.mapPawns.FreeColonistsSpawned
+            .Where(p=>p.DevelopmentalStage==DevelopmentalStage.Adult && p is not SummonedPawn)
+            .Select(p=>p.GetComp<OriginComp>()).Where(c=>c?.Active==true).Select(c=>c.Build.Level));
+        int percent=EnemyTuning.LevelPercent;
+        return new RaidLevels(ScaledLevel(baseLevels.leader,percent),ScaledLevel(baseLevels.party,percent));
+    }
 
     internal static int Divisor(int frequency)=>frequency switch{1=>10,2=>5,_=>2};
     internal static float Cost(float power,int rank)=>Math.Max(10*rank,Experience.RaidCost(power,rank)-power);

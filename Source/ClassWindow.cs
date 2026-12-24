@@ -30,11 +30,10 @@ public sealed partial class ClassWindow : Window
             Find.WindowStack.Add(new ClassWindow(comp,following));
     }
     readonly int entered;
-    // Display only. AttributePart and ClassPart already apply these factors in game.
+    // Display only. ClassPart applies the same unified vitality conversion in game.
     readonly double conFactor;
     readonly bool hasScores;
-    internal double BaseResistance(int points)=>1-conFactor*(SetupControls.BodyHealth?1:1-Progression.Resistance(points));
-    internal static string BodyPreview(int from,int to)=>DisplayText.Get("Body HP")+"   ×"+(1+from/50d).ToString("0.##")+" → ×"+(1+to/50d).ToString("0.##");
+    internal double BaseResistance(int points)=>1-conFactor*(1-Progression.Resistance(points));
     string ResistanceLabel=>hasScores?"Base resistance":"Level resistance";
     int PreviewGain(int level,PathClass c)
     {
@@ -50,7 +49,6 @@ public sealed partial class ClassWindow : Window
     {
         int points=0;
         for(int k=1;k<level;k++)points+=PreviewGain(k,order[k]);
-        if(SetupControls.BodyHealth)return BodyPreview(points,points+PreviewGain(level,next));
         return $"{ResistanceLabel}   {BaseResistance(points):0.##%} → {BaseResistance(points+PreviewGain(level,next)):0.##%}";
     }
     readonly PathClass?[] choices=new PathClass?[21];

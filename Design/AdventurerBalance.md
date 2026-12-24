@@ -34,6 +34,10 @@ The most dangerous pair was a level 5 Divination Wizard and Trickery Cleric. The
 
 Keep the one-in-five default for now. Bigger samples at equal storyteller points, different starting distances and prepared defenses would help distinguish the impact of party composition from numbers. These results do not establish campaign win rates.
 
+## Post-v0.4.4 adjustments
+
+These early tests predate the current balance pass. Hostile adventurers now spend every ASI (primary toward 18, next two priorities toward 12, then remaining points), prepare more impactful spells and attempt damage options without the former conservation gates. World settings separately choose adventure target level (75/100/125/150% before budget), hostile activity (Measured/Standard/Aggressive) and highest hostile spell rank (cantrips, 1–3, 1–6, all). Defaults are 100%, Standard and all ranks. Friendly class levels now raise market value and therefore colony wealth. See [BalanceChanges.md](BalanceChanges.md) for formulas and audit limits. Re-run the fights below before treating the old win rates as current.
+
 ## Repeating the test
 
 Build the smoke assembly with `Build.ps1 -Smoke` and use an isolated quicktest profile with a loaded map, free colonists and a clear outdoor field. The `-rimdndclass -rrpartyfight` arguments run the 24 party fights. Add `-rroutnumbered` for the 12 larger fights. The [test harness](../Tests/PartyFight.cs) writes to `classes.txt` in the test profile. Use a disposable map because the probe clears vegetation, spawns combatants, and runs real game ticks.

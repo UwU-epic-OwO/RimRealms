@@ -9,9 +9,14 @@ public enum CombatScope { Off, Classes, All }
 
 public sealed partial class OriginComp
 {
-    // Keep the underlying body stable during temporary form changes.
-    internal float BodyMultiplier=>Active && SetupControls.BodyHealth?(50f+build.HitPoints)/50f:1f;
-    internal static float BodyMultiplierFor(Pawn p)=>p?.GetComp<OriginComp>()?.BodyMultiplier??1f;
+    internal const double BaseVitality=50;
+    // Constitution is a durability multiplier inside the same pool as class hit points.
+    // CON 10 gives 1; CON 16 gives 0.76 and therefore a larger internal vitality pool.
+    internal double ConstitutionFactor=>RimDndMod.Settings?.mode==WorldMode.Neutral?1d:
+        Read()?.Value(Effects.All["IncomingDamageFactor"])??1d;
+    internal double InternalVitality=>(BaseVitality+(Active && !LostTraining?Build.HitPoints:0))/ConstitutionFactor;
+    // One incoming damage factor. No separate class-health and Constitution stat passes.
+    internal double UnifiedIncomingDamageFactor=>RimDndMod.Settings?.mode==WorldMode.Neutral?1d:BaseVitality/InternalVitality;
 
     bool Applies(CombatScope scope)=>scope!=CombatScope.Off && RimDndMod.Enabled(Caster) &&
         (scope==CombatScope.All || Active) && Caster.RaceProps.IsFlesh;
@@ -77,7 +82,6 @@ internal static class CombatConversions
     static CombatConversions(){
         var h=new Harmony("rimrealms.combatconversion");
         HarmonyMethod Hook(string name)=>new HarmonyMethod(typeof(CombatConversions),name);
-        h.Patch(AccessTools.PropertyGetter(typeof(Pawn),nameof(Pawn.HealthScale)),postfix:Hook(nameof(Health)));
         h.Patch(AccessTools.Method(typeof(Projectile),"CanHit",new[]{typeof(Thing)}),postfix:Hook(nameof(Vanilla)));
         h.Patch(AccessTools.DeclaredMethod(typeof(Bullet),"Impact",new[]{typeof(Thing),typeof(bool)}),
             prefix:Hook(nameof(BeginVanilla)),finalizer:Hook(nameof(EndImpact)));
@@ -103,9 +107,6 @@ internal static class CombatConversions
             h.Patch(check,postfix:Hook(nameof(Extended)));
             CEFlight=true;
         }catch(Exception e){Log.Warning("[RimRealms] CE ranged evasion unavailable. "+e.Message);}
-    }
-    static void Health(Pawn __instance,ref float __result){
-        if(SetupControls.BodyHealth)__result*=OriginComp.BodyMultiplierFor(__instance);
     }
     static void Vanilla(Projectile __instance,Thing __0,ref bool __result){
         if(__result && __instance is Bullet and not ArcaneBolt && __0 is Pawn p)

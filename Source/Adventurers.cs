@@ -98,13 +98,18 @@ public sealed partial class OriginComp
         draft.FillSpellChoices();
         if(draft.HasPending || draft.UnclaimedBoon!=0)return null;
         if(draft.Points>0 && scores!=null){
-            // Allocate before level 20's automatic Barbarian or Monk increase.
+            // Spend every ASI. Give the primary ability 18 and the next two priorities
+            // 12 first, so martials raise their physical trio instead of leaving DEX at 10.
             var current=Enumerable.Range(0,6).Select(i=>scores[i]+draft.FeatIncrease(i)).ToArray();
             var bonus=new int[6];
-            foreach(int i in priority)
-                bonus[i]=Math.Clamp(20-current[i],0,draft.Points-bonus.Sum());
+            for(int pass=0;pass<priority.Length && bonus.Sum()<draft.Points;pass++){
+                int i=priority[pass],cap=pass switch{0=>18,1 or 2=>12,_=>20};
+                int room=Math.Max(0,Math.Min(cap,20)-current[i]-bonus[i]);
+                bonus[i]=Math.Min(room,draft.Points-bonus.Sum());
+            }
             if(bonus.Sum()>0 && !draft.Spend(current,bonus))return null;
         }
+        if(draft.Points>0 && RimDndMod.Settings.mode!=WorldMode.Neutral)return null;
         return draft;
     }
 

@@ -72,4 +72,71 @@ public sealed partial class OriginComp
             (build,heroUntil,poisonWardEnd)=old;
         }
     }
+
+    internal void ProbeBalance(Action<bool,string> check){
+        var settings=RimDndMod.Settings;
+        int oldPercent=settings.enemyLevelPercent,oldActivity=settings.enemyAbilityActivity,oldCap=settings.enemySpellCap;
+        Pawn test=null;
+        try{
+            settings.enemyLevelPercent=100;settings.enemyAbilityActivity=1;settings.enemySpellCap=9;
+            check(SpellBalance.Percent(0)==100 && SpellBalance.Convert(3,34)==68 && SpellBalance.Convert(9,160)==200 &&
+                SpellBalance.Convert(1,18)==50,"Spell conversion table matches documented rank examples");
+            check(RaidLevels.ScaledLevel(10,75)==8 && RaidLevels.ScaledLevel(10,100)==10 &&
+                RaidLevels.ScaledLevel(10,125)==13 && RaidLevels.ScaledLevel(10,150)==15 &&
+                RaidLevels.ScaledLevel(20,150)==20 && RaidLevels.ScaledLevel(1,75)==1,
+                "Enemy level scaling rounds and clamps to 1–20");
+            settings.enemyAbilityActivity=0;int measured=RaidCastDelay(true);
+            settings.enemyAbilityActivity=1;int standard=RaidCastDelay(true);
+            settings.enemyAbilityActivity=2;int aggressive=RaidCastDelay(true);
+            check(measured==540 && standard==180 && aggressive==60 && measured>standard && standard>aggressive,
+                "Hostile cast pauses follow activity tier");
+            settings.enemySpellCap=3;
+            check(EnemySpellAllowed("hold") && EnemySpellAllowed("fireball") && !EnemySpellAllowed("pwk") &&
+                !EnemySpellAllowed("disintegrate"),"Ranks 1–3 allow low magic and block high magic");
+            settings.enemySpellCap=6;
+            check(EnemySpellAllowed("disintegrate") && !EnemySpellAllowed("pwk"),
+                "Ranks 1–6 allow mid magic but still block Power Word Kill");
+            settings.enemySpellCap=9;
+            check(EnemySpellAllowed("pwk"),"All ranks enable hostile Power Word Kill validation");
+
+            int[] tens=Enumerable.Repeat(10,6).ToArray();
+            foreach(C path in Enum.GetValues(typeof(C))){
+                var draft=OriginComp.AdventurerDraft(path,20,path==C.Ranger||path==C.Rogue,tens);
+                check(draft!=null && draft.Level==20 && draft.Points==0 && !draft.HasPending && draft.UnclaimedBoon==0,
+                    "Complete level 20 "+path+" build spends all ASI and choices");
+            }
+            var fighter=OriginComp.AdventurerDraft(C.Fighter,20,false,tens);
+            check(fighter.Spent((int)Ability.STR)>0 && fighter.Spent((int)Ability.DEX)>0 && fighter.Spent((int)Ability.CON)>0,
+                "Level 20 melee Fighter ASIs raise STR, DEX and CON");
+            var wizard=OriginComp.AdventurerDraft(C.Wizard,20,false,tens);
+            check(wizard.Spent((int)Ability.INT)>0 && wizard.Spent((int)Ability.CON)>0 &&
+                wizard.HasFeat("Boon of Energy Resistance"),"Level 20 Wizard raises INT and CON and completes its boon");
+
+            test=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist,Faction.OfPlayer,
+                tile:Caster.Map.Tile,forceGenerateNewPawn:true,canGeneratePawnRelations:false,
+                mustBeCapableOfViolence:true,fixedBiologicalAge:25));
+            GenSpawn.Spawn(test,CellFinder.RandomClosewalkCellNear(Caster.Position,Caster.Map,8),Caster.Map);
+            var tc=test.GetComp<OriginComp>();
+            float before=test.MarketValue;
+            Caster.Map.wealthWatcher.ForceRecount();
+            float wealthBefore=Caster.Map.wealthWatcher.WealthPawns;
+            tc.build=OriginComp.AdventurerDraft(C.Fighter,20,false,tens);
+            tc.Invalidate();
+            Caster.Map.wealthWatcher.ForceRecount();
+            float after=test.MarketValue;
+            float wealthAfter=Caster.Map.wealthWatcher.WealthPawns;
+            check(Math.Abs(after-before*2f)<Math.Max(1f,before*.01f),
+                "Level 20 friendly Fighter doubles pawn market value");
+            check(wealthAfter>wealthBefore && Math.Abs((wealthAfter-wealthBefore)-before)<Math.Max(2f,before*.02f),
+                "Class wealth reaches vanilla colony wealth used for raid points");
+            check(tc.InternalVitality>50 && tc.UnifiedIncomingDamageFactor<1,
+                "Unified vitality includes class hit points for a friendly pawn");
+        }finally{
+            settings.enemyLevelPercent=oldPercent;settings.enemyAbilityActivity=oldActivity;settings.enemySpellCap=oldCap;
+            if(test!=null){
+                if(test.Spawned)test.Destroy();
+                try{Find.CurrentMap?.wealthWatcher.ForceRecount();}catch{}
+            }
+        }
+    }
 }

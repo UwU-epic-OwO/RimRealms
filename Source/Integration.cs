@@ -15,7 +15,7 @@ public sealed class Options : ModSettings
     public WorldMode mode;
     public bool heroicRolls,rollSpecies;
     public CombatScope criticals=CombatScope.All,evasion=CombatScope.All;
-    public bool newColonyHealth,mappedFormsOnly;
+    public bool mappedFormsOnly;
     public bool foodSaves=true,woundSaves=true,outbreakSaves=true;
     public bool blastSaves=true,trapSaves=true,lanceSaves=true,forceSaves=true,legacySaves;
     public bool overlapDragons=false,wildDragons=true,ancestryFactions=true;
@@ -25,6 +25,7 @@ public sealed class Options : ModSettings
     public bool pointBuy=true;
     public bool slaveClasses=true;
     public int raiderFrequency=2;
+    public int enemyLevelPercent=100,enemyAbilityActivity=1,enemySpellCap=9;
     public int buyBudget=27;
     public ScoreAccess setupAccess=ScoreAccess.Unlimited,joinAccess=ScoreAccess.Once;
     internal Options Copy(){
@@ -35,12 +36,14 @@ public sealed class Options : ModSettings
     }
     internal void Use(Options source){
         mappedFormsOnly=source.mappedFormsOnly;
-        criticals=source.criticals;evasion=source.evasion;newColonyHealth=source.newColonyHealth;
+        criticals=source.criticals;evasion=source.evasion;
         foodSaves=source.foodSaves;woundSaves=source.woundSaves;outbreakSaves=source.outbreakSaves;
         blastSaves=source.blastSaves;trapSaves=source.trapSaves;
         forceSaves=source.forceSaves;lanceSaves=source.lanceSaves;legacySaves=source.legacySaves;
         slaveClasses=source.slaveClasses;
         raiderFrequency=source.raiderFrequency;
+        enemyLevelPercent=source.enemyLevelPercent;enemyAbilityActivity=source.enemyAbilityActivity;
+        enemySpellCap=source.enemySpellCap;
         monsterSites=source.monsterSites;
         caravanMonsters=source.caravanMonsters;
         monsterVisitors=source.monsterVisitors;
@@ -74,10 +77,15 @@ public sealed class Options : ModSettings
         Scribe_Values.Look(ref lanceSaves,"rrLanceSaves",true);
         Scribe_Values.Look(ref legacySaves,"rrLegacySaves");
         Scribe_Values.Look(ref mappedFormsOnly,"rrMappedFormsOnly",false);
-        Scribe_Values.Look(ref newColonyHealth,"rrNewColonyHealth");
         Scribe_Values.Look(ref slaveClasses,"rrSlaveClasses",true);
         Scribe_Values.Look(ref raiderFrequency,"rrRaiderFrequency",2);
         raiderFrequency=Math.Clamp(raiderFrequency,0,3);
+        Scribe_Values.Look(ref enemyLevelPercent,"rrEnemyLevelPercent",100);
+        enemyLevelPercent=enemyLevelPercent is 75 or 125 or 150?enemyLevelPercent:100;
+        Scribe_Values.Look(ref enemyAbilityActivity,"rrEnemyAbilityActivity",1);
+        enemyAbilityActivity=Math.Clamp(enemyAbilityActivity,0,2);
+        Scribe_Values.Look(ref enemySpellCap,"rrEnemySpellCap",9);
+        enemySpellCap=enemySpellCap is 0 or 3 or 6?enemySpellCap:9;
         Scribe_Values.Look(ref ancestryFactions,"rrAncestryFactions",true);
         Scribe_Collections.Look(ref ancestryChoices,"rrAncestryChoices",LookMode.Value,LookMode.Value);
         ancestryChoices??=new();
@@ -174,6 +182,9 @@ internal static class Registry
         var toxic=StatDefOf.ToxicResistance;
         toxic.parts=toxic.parts==null?new():new(toxic.parts);
         toxic.parts.Add(new PoisonWardPart());
+        var market=StatDefOf.MarketValue;
+        market.parts=market.parts==null?new():new(market.parts);
+        market.parts.Add(new ClassWealthPart{parentStat=market});
         foreach (var pair in Effects.All)
         {
             var stat = DefDatabase<StatDef>.GetNamedSilentFail(pair.Key);
@@ -208,6 +219,9 @@ public sealed class AttributePart : StatPart
     }
     public override void TransformValue(StatRequest req, ref float val)
     {
+        // Constitution is a component of OriginComp.UnifiedIncomingDamageFactor. Keep it
+        // visible in the attribute explanation and table, but never apply it a second time.
+        if(parentStat.defName=="IncomingDamageFactor")return;
         if (Get(req, out double change)) val = (float)(effect.Offset ? val + change : val * change);
     }
     public override string ExplanationPart(StatRequest req)

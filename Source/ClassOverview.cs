@@ -72,8 +72,8 @@ internal sealed class ClassOverview
         Text.WordWrap=true;
         if(training){Features(area);return;}
         float left=Math.Min(320,area.width*.36f);
-        Line(new(area.x+4,area.y,left,30),SetupControls.BodyHealth?DisplayText.Get("Body HP")+"   ×"+comp.BodyMultiplier.ToString("0.##"):$"Base resistance   {baseResistance:0.##%}",Gold);
-        TooltipHandler.TipRegion(new Rect(area.x,area.y,left,30),DisplayText.Get(SetupControls.BodyHealth?"Class levels scale body health and healing. Constitution still reduces incoming damage.":"Constitution and class levels combined, before armor and other effects."));
+        Line(new(area.x+4,area.y,left,30),$"Base resistance   {baseResistance:0.##%}",Gold);
+        TooltipHandler.TipRegion(new Rect(area.x,area.y,left,30),DisplayText.Get("Constitution and class hit points combined in one internal vitality pool, before typed resistances, armor and other effects."));
         ClassWindow.OverviewRule(area.x,area.y+33,left);
         ClassList(new Rect(area.x,area.y+39,left,area.height-39));
         var details=new Rect(area.x+left+20,area.y,area.width-left-20,area.height);

@@ -12,12 +12,12 @@ public sealed partial class OriginComp
 
     // Explicit lists only. Unlocking a page, including through an ancestry or
     // Magical Secrets, never grants the combat AI permission to use it.
-    static readonly string[] mageKit={"iceStorm","shatter","mirror","falseLife","bladeWard","shockGrasp","drain","mindWhip","frostRay","enfeeble","blight","acidArrow","magicMissile","tollDead","bolt"};
-    static readonly string[] priestKit={"massWord","heal","word","holyAura","bless","mirror","weapon","faithShield","aid","flare","inflict","guiding","tollDead","sacred"};
-    static readonly string[] bardKit={"shatter","massWord","heal","word","mirror","heroism","aid","blindness","mockery","starryWisp"};
-    static readonly string[] druidKit={"iceStorm","heal","word","barkskin","aid","guiding","sacred","thornWhip","blight","starryWisp"};
-    static readonly string[] sorceryKit={"iceStorm","shatter","mirror","falseLife","shockGrasp","mindWhip","guiding","blindness","blight","mindSpike","frostRay","magicMissile","bolt","mindSliver"};
-    static readonly string[] pactKit={"cure","mirror","falseLife","hex","drain","inflict","guiding","enfeeble","blight","mindSpike","mindSliver","eldritch"};
+    static readonly string[] mageKit={"pwk","disintegrate","fireball","lightningBolt","hold","iceStorm","shatter","mirror","falseLife","bladeWard","shockGrasp","drain","mindWhip","frostRay","enfeeble","blight","acidArrow","magicMissile","tollDead","bolt"};
+    static readonly string[] priestKit={"sun","strike","harm","massWord","heal","word","holyAura","bless","mirror","weapon","faithShield","aid","flare","inflict","guiding","tollDead","sacred"};
+    static readonly string[] bardKit={"pwk","hold","shatter","massWord","heal","word","mirror","heroism","aid","blindness","mockery","starryWisp"};
+    static readonly string[] druidKit={"sun","fireStorm","iceStorm","heal","word","barkskin","aid","guiding","sacred","thornWhip","blight","starryWisp"};
+    static readonly string[] sorceryKit={"pwk","hold","fireball","lightningBolt","iceStorm","shatter","mirror","falseLife","shockGrasp","mindWhip","guiding","blindness","blight","mindSpike","frostRay","magicMissile","bolt","mindSliver"};
+    static readonly string[] pactKit={"pwk","hold","cure","mirror","falseLife","hex","drain","inflict","guiding","enfeeble","blight","mindSpike","mindSliver","eldritch"};
     static readonly string[] knightKit={"cure","deathWard","bless","faithShield","weapon","guiding","inflict"};
     static readonly string[] rangerKit={"cure","mirror","barkskin","aid"};
     static readonly string[] thirdKit={"shatter","mirror","falseLife","shockGrasp","frostRay","magicMissile","acidArrow","bolt"};
@@ -35,7 +35,7 @@ public sealed partial class OriginComp
             if(AvailablePage(i))(unprepared??=new()).Add(Pages[i].id);
         foreach(string id in kit){
             int i=SpellLists.Index(id);
-            if(!AvailablePage(i))continue;
+            if(!EnemySpellAllowed(id) || !AvailablePage(i))continue;
             toLearn?.Remove(id);
             if(!AlwaysReady(i) && PlanFor(i).Fit(i,true))unprepared.Remove(id);
         }
@@ -63,7 +63,7 @@ public sealed partial class OriginComp
 
     // Revalidate allegiance, spell access, and safety at the end of warmup.
     bool AdventurerCastValid(string id,Pawn target){
-        if(!HostileAdventurer ||
+        if(!HostileAdventurer || !EnemySpellAllowed(id) ||
             !RaidKit(build.ClassAt(1)).Contains(id) || !Prepared(id) || !AvailablePage(SpellLists.Index(id)) ||
             Caster.CurJobDef==JobDefOf.Flee || Controlled(Condition.Fleeing))return false;
         if(Blast(id))return spells?.cast==id && SafeRaidBlast(id,spells.destination);
@@ -85,7 +85,7 @@ public sealed partial class OriginComp
 
     bool RaidCast(string id,Pawn p){
         int index=SpellLists.Index(id);
-        if(!AvailablePage(index) || (BoonConcentration(id) || ControlConcentration(id)) && !FocusFree)return false;
+        if(!EnemySpellAllowed(id) || !AvailablePage(index) || (BoonConcentration(id) || ControlConcentration(id)) && !FocusFree)return false;
         int rank=Pages[index].rank;
         return AdventurerCastValid(id,p) && BeginSpell(id,rank,p,adventurer:true);
     }
@@ -117,23 +117,10 @@ public sealed partial class OriginComp
     }
 
     bool RaidOffense(string[] kit,Pawn target){
-        bool ranged=target.equipment?.Primary?.def.IsRangedWeapon==true;
-        bool wounded=target.health.summaryHealth.SummaryHealthPercent<.8f;
-        bool closing=!ranged && target.pather?.Moving==true;
-        var path=Build.ClassAt(1);
-        string sub=Build.Subclass(path);
-        if(sub=="Great Old One" && RaidCast("mindSliver",target))return true;
+        if(Build.Subclass(Build.ClassAt(1))=="Great Old One" && RaidCast("mindSliver",target))return true;
         foreach(string id in kit){
             if(RaidHealing(id) || RaidBuff(id) || Blast(id))continue;
-            if(id=="blindness" && (!ranged || ControlFocused) || id=="enfeeble" && ranged ||
-                id=="thornWhip" && !ranged || id=="blight" && target.health.summaryHealth.SummaryHealthPercent<.6f)continue;
-            if(id=="drain" && WorstWound(Caster)==null || id=="tollDead" && !wounded ||
-                id=="magicMissile" && (Build.Level<3 || !wounded && kit!=thirdKit) ||
-                id=="guiding" && path==C.Druid && sub!="Stars" ||
-                id=="sacred" && path==C.Druid && sub!="Moon" ||
-                id=="frostRay" && !closing || id=="mindWhip" && (!closing && sub!="Aberrant" || RaidReserved(target,id)) ||
-                id=="hex" && (Caster.equipment?.Primary==null || sub=="Great Old One") ||
-                id=="mindSliver" && sub!="Aberrant")continue;
+            if(id=="hex" && Caster.equipment?.Primary==null)continue;
             if((RaidDebuff(id) || id=="guiding") && RaidReserved(target,id))continue;
             if(RaidCast(id,target))return true;
         }
@@ -146,7 +133,7 @@ public sealed partial class OriginComp
             return;
         }
         if(!Ready || CastingSpell || PowerTick<nextAdventurerDecision || Caster.stances.stunner.Stunned)return;
-        nextAdventurerDecision=PowerTick+20+Caster.thingIDNumber%11;
+        nextAdventurerDecision=PowerTick+RaidDecisionDelay();
         if(Caster.Position.Fogged(Caster.Map) || Caster.CurJobDef==JobDefOf.Flee || Controlled(Condition.Fleeing))return;
         var foes=Caster.Map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer);
         Pawn closest=null;
@@ -163,7 +150,7 @@ public sealed partial class OriginComp
     // Check exactly the cells ReleaseBlast will hit. Do not rely on Evocation
     // sculpting or make exceptions for neutrals, noncombatants or prisoners.
     bool SafeRaidBlast(string id,IntVec3 aim){
-        if(id is not ("iceStorm" or "shatter") || !aim.IsValid || !GroundTarget(id,aim))return false;
+        if(!EnemySpellAllowed(id) || !Blast(id) || !aim.IsValid || !GroundTarget(id,aim))return false;
         int count=0;
         foreach(var cell in BlastCells(id,aim)){
             if(id=="shatter" && cell.GetEdifice(Caster.Map) is Building b && b.def.useHitPoints &&
@@ -185,7 +172,7 @@ public sealed partial class OriginComp
             if(!Blast(id))continue;
             int i=SpellLists.Index(id);
             int rank=Pages[i].rank;
-            if(!AvailablePage(i) || CastProblem(id,rank,automatic:true)!=null)continue;
+            if(!EnemySpellAllowed(id) || !AvailablePage(i) || CastProblem(id,rank,automatic:true)!=null)continue;
             foreach(var p in foes){
                 if(!AdventurerFoe(p) || !ValidSpellTarget(p))continue;
                 var aim=p.Position;

@@ -44,13 +44,13 @@ public sealed partial class OriginComp
     void PreserveLife(){
         float budget=5*Ordained;
         foreach(var p in LifeTriage().ToArray()){
-            float spent=0,scale=BodyMultiplierFor(p);
+            float spent=0;
             // Recheck vanilla health after each small step. Missing parts and disease can
             // keep health below half even when all recoverable damage is gone.
             while(budget>.001f && p.health.summaryHealth.SummaryHealthPercent<.5f && WorstWound(p) is Hediff_Injury wound){
-                float amount=Math.Min(Math.Min(.5f,budget)*scale,wound.Severity);
+                float amount=Math.Min(Math.Min(.5f,budget),wound.Severity);
                 wound.Heal(amount);
-                spent+=amount;budget-=amount/scale;
+                spent+=amount;budget-=amount;
             }
             if(spent>0)MoteMaker.ThrowText(p.DrawPos,p.Map,DisplayText.Get($"+{spent:0.#} healed"));
             if(budget<=.001f)break;

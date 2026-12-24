@@ -141,6 +141,7 @@ public sealed partial class OriginComp
     internal void Invalidate()
     {
         foreach(var stat in Registry.Affected) stat.Worker.ClearCacheForThing(parent);
+        StatDefOf.MarketValue.Worker.ClearCacheForThing(parent);
     }
     internal bool Advance(PathClass path,string training,string style,string subclass="",string choice="",string feat="")
     {
@@ -382,9 +383,9 @@ public sealed class ClassPart : StatPart
         if(Heritage.Enabled && pawn.def==ThingDefOf.Human)
             guidance*=c.FolkFactor(parentStat.defName)*c.GiantFactor(parentStat.defName)*c.JoeFactor(parentStat.defName);
         if(c.HasAlliedEffects)guidance*=c.AlliedFactor(parentStat.defName);
+        // CON, the 50-point base and class hit points enter this single conversion together.
+        if(parentStat.defName=="IncomingDamageFactor")return guidance*c.UnifiedIncomingDamageFactor;
         if(!c.Active || c.LostTraining)return guidance;
-        // HealthScale already makes each injury proportionally smaller in experimental colonies.
-        if(parentStat.defName=="IncomingDamageFactor" && SetupControls.BodyHealth)guidance*=c.BodyMultiplier;
         return guidance*c.Build.Factor(parentStat.defName)*c.PowerFactor(parentStat.defName)*c.HeroFactor(parentStat.defName);
     }
     (int bonus,int penalty) Accuracy(Pawn p,OriginComp c)
