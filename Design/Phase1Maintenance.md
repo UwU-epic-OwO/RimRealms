@@ -2,6 +2,14 @@
 
 Keep fixes and improvements to released systems on main. Keep Phase 2 guild development on the separate phase-2 branch. Merge maintenance forward before testing new content. Keep shared integration rules in Core so players can use other providers independently.
 
+## Backlog — social and situational spell interactions
+
+Deferred for a future Core pass. Review spells whose effects should also change everyday colony life. Prefer vanilla interactions, memories and visible feedback. Keep optional mod integrations in Core.
+
+- **Silence and trade.** When a negotiator is silenced or tries to trade inside a Silence field, apply a substantial trade price penalty comparable to negotiating without speech or hearing. Check how vanilla handles those capacities first. Avoid charging the same penalty twice. Explain the price change in the trade interface and restore normal prices when communication returns.
+- **Vicious Mockery.** Make the target experience an actual insult through RimWorld's social system. Explore optional Interaction Bubbles support to show the taunt above the caster. Keep the insult functional without the mod. Check language, target eligibility, repeated casts, social fights and diplomatic consequences before deciding when to apply memories.
+- **Further review.** Look for other spells where a visible reaction, social consequence or situational effect would make the magic feel present outside combat. Record the vanilla system involved and how the player can tell what happened.
+
 ## Ancestries first
 
 The native RimWorld 1.7 Biotech roster now has the following endogene totals. Hybrids inherit a roll of actual genes, so their metabolism varies. Xenogerms and other mods can also change it.
