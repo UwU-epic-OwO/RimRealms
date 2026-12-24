@@ -120,6 +120,20 @@ public sealed partial class GameProbe : GameComponent
         void Check(bool ok,string name){if(!ok) throw new Exception(name);Report("OK "+name);}
         void Shot(string name)=>UnityEngine.ScreenCapture.CaptureScreenshot(Path.Combine(dir,name+".png"));
         bool reload=GenCommandLine.CommandLineArgPassed("rimdndreload");
+        if(GenCommandLine.CommandLineArgPassed("rrumd")){
+            frames++;
+            if(frames==12){
+                Find.TickManager.Pause();
+                try{
+                    var c=Find.CurrentMap.mapPawns.FreeColonistsSpawned.First().GetComp<OriginComp>();
+                    c.ProbeWeaponOwnership(Check);
+                    c.ProbeRogueFinish(Check);
+                    Report("UMD weapons complete");
+                }catch(Exception e){Report("UMD FAIL "+e);}
+            }
+            if(frames==30)UnityEngine.Application.Quit();
+            return;
+        }
         try
         {
             frames++;
