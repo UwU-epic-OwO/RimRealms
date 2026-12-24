@@ -1,18 +1,28 @@
 # Phase 2 · Adventurers, guild contracts and quest rewards
 
-[Roadmap](Compatibility.md#core-roadmap) · Design direction; nothing in this file is implemented yet.
+[Roadmap](Compatibility.md#core-roadmap) · [Phase 1 maintenance](Phase1Maintenance.md) · **Proposal only**
 
 ## Priority decision
 
-Polishing existing systems stays ahead of new systems. Once that pass is healthy, **adventuring comes before industry**. A colony can already equip a gun; the missing experience is a reason to take it somewhere dangerous and a worthy opponent on the other side. Magic industry is exciting but it does not solve that problem.
+Design contracts, encounters and their rewards together. The first test should answer whether leaving a well-defended colony is worth the risk. [Bestiary expeditions](../Guides/Bestiary.md#caravan-expeditions) already exist. Guild reputation, contracts and the rewards described here are future work.
 
-The Phase 2 order is therefore:
+1. **Guild access.** Consider a notice board for low-tech colonies and a communications console for higher-tech colonies. Both should open the same contract records.
+2. **Encounters.** Use classed enemies and existing creatures in Core. Bestiary and compatible monster mods can supply optional variants. Keep one viable path with Core alone.
+3. **Rewards.** Offer a meaningful choice on the first successful expedition. Test equipment eligibility, value and ownership immediately. Defer production, bulk trade and enchanting to [Phase 3](ColonyMagic.md).
 
-1. **Adventurer guild and questing.** Contracts send a party to a place, against a purpose-built threat, for a reason to return.
-2. **Powerful enemies, monsters and bosses.** Quest encounters are designed around a boss mechanic and a supporting roster rather than only multiplying raid numbers.
-3. **Quest-reward magic items.** Initially magic items are acquired only as quest rewards. This gives a real decision to accept a hard contract without adding a crafting economy.
+## Candidate: The Fallen Champion
 
-**Deferred to Phase 3 — magic-item production and industries.** Enchanting, scroll workshops, trade and mass production move behind a playable quest loop. The old [colony magic proposal](ColonyMagic.md) is retained as a later phase, not the next milestone.
+A former adventurer and a mercenary company occupy a ruined fortress. This is a candidate for the first contract. The original guardian hunt below remains an alternative.
+
+| Stage | Player decision | Save and reload check |
+| --- | --- | --- |
+| Offer | Compare the danger, optional prisoner rescue and reward choices. Accept or decline. | The same offer retains its destination, terms and deadline. |
+| Travel | Choose a caravan, supplies and a retreat route. | Reloading creates neither a second site nor a duplicate party. |
+| Assault | Face a classed leader with two supporting roles. Give the boss a visible action the party can interrupt or counter. | Preserve injuries, spent charges and objective progress. |
+| Rescue or retreat | Risk a detour for the prisoner or leave before losing the party. | Resolve the rescue and retreat independently. Retrying cannot duplicate a prisoner. |
+| Settlement | Choose one magical reward and return home for reputation. | Save before and after choosing. Deliver the item and reputation once, even if the site disappears. |
+
+Open decisions include the exact boss counter, whether the rescue changes the reward pool, and what happens if the returning caravan is lost. Prove this loop before adding another family. Later candidates include a rogue archmage, a necromancer’s crypt, a dragon hoard, a missing expedition, a rival company and a sealed vault.
 
 ## What the guild is for
 
@@ -21,7 +31,7 @@ The guild is a persistent campaign layer connecting the colony to the world map.
 - **Charter and reputation.** A colony earns a guild charter through a first contract, a resident adventurer, or a small dedicated guild building. Keep the first implementation to one charter per player colony and an integer reputation value. Named guilds, halls and faction politics are later content packs.
 - **Contracts.** A small board offers one to three contracts. Each shows rank, estimated enemy level, environment, primary reward, secondary condition and failure consequence before acceptance. Expiry and refresh happen on the world clock, not real time. A player can decline without punishment.
 - **Roles.** The guild provides contracts and support, not free super-soldiers. Classed colonists form the party. Caravans and new travel helpers handle arrival and return. Combat uses the same real-time rules, saves, injury and death as ordinary raids.
-- **Rewards.** Base pay, reputation and one chosen item or recipe from the contract. A successful optional objective upgrades the choice. Rewards are committed only on confirmed success. Failure can mean retreat, injury or lost deposit, never silent double payment.
+- **Rewards.** Base pay, reputation and one chosen item from the contract. A successful optional objective upgrades the choice. Rewards are committed only on confirmed success. Failure can mean retreat, injury or lost deposit, never silent double payment.
 
 ## Quest families and the first playable slice
 
@@ -34,7 +44,7 @@ The guild is a persistent campaign layer connecting the colony to the world map.
 
 **First slice.** One guild charter, one generated map site, one guardian boss with two support roles, one completion reward that can only come from that quest, return-to-colony settlement, and save/reload at every stage. The boss must do something the player can recognize and respond to; increasing only its hit points is not a boss design. The chosen reward should be desirable to more than one class but not mandatory for any build.
 
-Keep the first loop small: three contracts of two families, two signature rewards and one guild rank-up. Only expand the contract catalogue after a full accept → travel → fight → claim → return → reload cycle is dependable. Do not combine this prototype with crafting, economy or town-management work.
+After one contract works, test three contracts across two families, two signature rewards and one guild rank-up. Only expand the contract catalogue after a full accept → travel → fight → claim → return → reload cycle is dependable. Do not combine this prototype with crafting, economy or town-management work.
 
 ## Rewarding without breaking a colony
 
@@ -43,6 +53,10 @@ Keep the first loop small: three contracts of two families, two signature reward
 - **Choice over loot rain.** Offer one reward from a short list for the party or colony. Strong signature items appear rarely and visibly. Bosses do not drop a full catalogue.
 - **No forced hard lock for regular classes.** Ordinary magic weapons and armor can be useful to anyone. Class-specific benefits should be explicit requirements so Use Magic Device has something meaningful to bypass. A non-Thief Paladin should not be handed a Rogue-only item as its only reward.
 - **No production shortcut yet.** Quest reward items are finished objects. Until the production phase, they are not dismantlable into repeatable components, not buyable in bulk and not produced by bills. Their defs should still carry proper value, quality, material and source metadata so later systems can reuse them.
+
+## Magic-item design questions
+
+Start with existing vanilla and modded weapons or apparel where possible. Test a Medieval Overhaul weapon alongside a vanilla equivalent. Decide how eligibility, charges, recovery, attunement, passive triggers and activated powers appear to the player. Accessories, curses and unique artifacts can follow once ownership survives trade, death and reload. The released Thief feature permits borrowing coded weapons. Bypassing a future relic requirement is a separate design decision.
 
 ## First magic-item reward set
 
@@ -70,7 +84,7 @@ The party can withdraw if it reaches an exit or a companion carries a downed mem
 
 - [ ] Write the guild charter, reputation and contract record schema with save migration rules.
 - [ ] Prototype one contract board through vanilla quest interfaces; verify offer, decline, expiry and reroll do not advance combat RNG unexpectedly.
-- [ ] Create one hunt contract with a named guardian, two support roles and a unique success payout.
+- [ ] Choose one first contract, the fortress or the guardian hunt. Implement one leader, two support roles and one settlement record.
 - [ ] Add one reward item for general use and one with an explicit class prerequisite; verify UMD bypass and ordinary non-owner refusal.
 - [ ] Implement single settlement of rewards across success, retreat, death, save/reload and map removal.
 - [ ] Test one complete campaign loop in an isolated save: accept, travel, fight, claim, return, reload and confirm no duplicate reward.

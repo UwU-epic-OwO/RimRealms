@@ -1,6 +1,6 @@
 # Balance pass · enemies, vitality, wealth and spell conversion
 
-Development audit on main. This is a balance and observability pass, not the Phase 2 magic-item implementation. The roadmap is in [Compatibility.md](Compatibility.md); the next content direction is [GuildQuests.md](GuildQuests.md).
+Rules in [Core v0.4.6](https://github.com/UwU-epic-OwO/RimRealms/releases/tag/v0.4.6). See [player settings](../Guides/Combat.md#adjusting-raid-difficulty), [maintenance priorities](Phase1Maintenance.md) and the [guild proposal](GuildQuests.md).
 
 ## 1. Hostile adventurer builds
 

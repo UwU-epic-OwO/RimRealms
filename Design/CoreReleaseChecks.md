@@ -2,6 +2,21 @@
 
 Test target is RimWorld 1.7.5041 on Windows. The shipping build excludes the test components. Keep saves, game logs, mod settings, XML snapshots and test profiles out of version control. Run destructive gameplay probes only in disposable profiles.
 
+## v0.4.6 regression checks
+
+The [health guide](../Guides/Combat.md#experimental-health) explains how to identify an opted-in save. Preserve the original colony before testing. The revised release checked one damaged arm through these transitions.
+
+| State | Injury / part HP | Fraction injured |
+| --- | --- | --- |
+| Barbarian 20 | 148.8 / 186 | 80% |
+| Rebuilt as Wizard 20 | 73.6 / 92 | 80% |
+| Reduced to level 1 | 27.2 / 34 | 80% |
+| Class removed | 24 / 30 | 80% |
+
+The archived experimental save retained a level 16 Wizard and its torso injury. A save that lost its opt-in flag during the intervening versions uses default damage reduction. See [body scaling](../Source/BodyHealth.cs) and [health probes](../Tests/ResistanceChecks.cs).
+
+For the next pass, pair a manual neutral-target cast with an automatic cast against the same group. Test a retaliating wild animal during melee recovery, a second neutral inside the area, a cancelled concentration replacement and damage breaking concentration. Check English and Chinese feedback.
+
 ## How to reproduce
 
 Build with `./Build.ps1 -Benchmark` to create a standalone local mod in `Tests/Profile/ColonyLab`. Enable the lab last in a separate test profile. It works with or without Core. Copy a save to that profile as `Saves/autostart.rws`, enable development mode there and start RimWorld with `-savedatafolder=<profile> -rrbench`. Leave the original save untouched.

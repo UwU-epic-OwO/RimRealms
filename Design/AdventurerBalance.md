@@ -1,5 +1,7 @@
 # Hostile adventurer field tests
 
+> **Historical results.** These runs predate the 0.4.x changes to hostile builds, spell damage and health. For the current settings see [raid difficulty](../Guides/Combat.md#adjusting-raid-difficulty) and [balance calculations](BalanceChanges.md).
+
 RimWorld 1.7.5041, Harmony and Vanilla Expanded Framework. These are short encounters on a disposable save. The [combat log](AdventurerFights.csv) records each fight, its finishing state and the spells that reached release. An exclamation mark in the spell list means release failed.
 
 ## What the fights measure
@@ -19,7 +21,7 @@ A fight ends when one side has nobody standing or after 2,400 ticks (40 seconds 
 
 Colonists had a clear advantage. They completed 411 spells to the raiders’ 198. They cast Hold Person 56 times and Healing Word 47 times. The median first casualty came at 5.7 seconds. The median observation lasted 27.7 seconds including the time limit. One colonist died across 96 starts. The first lineup received twice as many runs to cover additional subclass combinations.
 
-In a preliminary 12-fight test, a shared six-second casting delay left the raiders with only 47 completed spells. Reducing the delay between different spells to 1.5 seconds yielded 97 in a second run. Each spell still observes its own cooldown. In that test Shatter and Ice Storm left a six-second recovery. The current version also lets a raider challenge a visible enemy holding an ally by dealing damage that prompts the normal concentration save.
+In a preliminary 12-fight test, a shared six-second casting delay left the raiders with only 47 completed spells. Reducing the delay between different spells to 1.5 seconds yielded 97 in a second run. Each spell still observes its own cooldown. In that test Shatter and Ice Storm left a six-second recovery. The tested version also let a raider challenge a visible enemy holding an ally by dealing damage that prompts the normal concentration save.
 
 ## Four colonists against ten pirates
 

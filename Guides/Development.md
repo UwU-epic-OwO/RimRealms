@@ -12,7 +12,7 @@ The repository includes the compiled Core mod for RimWorld 1.7. You can try it w
 
 1. Back up your colony. Install [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077). [Vanilla Expanded Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013) is optional starting with v0.3.2.
 2. [Download the current source archive](https://github.com/UwU-epic-OwO/RimRealms/archive/refs/heads/main.zip) and extract it outside RimWorld. Create a folder named `RimRealms` inside the game's `Mods` folder.
-3. Copy the **About**, **Assemblies**, **Defs**, **Patches**, **Biotech**, **LoadFolders.xml**, **Languages** and **Textures** items along with **LICENSE** and **NOTICE.md** into that folder. Check that `Mods/RimRealms/About/About.xml` exists. Keep the optional packs and development files outside this folder.
+3. Copy the **About**, **Assemblies**, **Defs**, **Patches**, **Biotech**, **LoadFolders.xml**, **Languages**, **Sounds** and **Textures** items along with **LICENSE** and **NOTICE.md** into that folder. Check that `Mods/RimRealms/About/About.xml` exists. Keep the optional packs and development files outside this folder.
 4. Enable Harmony, RimWorld Core and RimRealms in that order. Restart the game. Select a colonist and open **Attributes**.
 
 Upgrading from RimDND? Replace the previous installation in place to avoid loading the same package twice.
@@ -37,4 +37,6 @@ The development build supports `-rimdndscreens` with a dedicated test profile co
 
 ## Development plans
 
-The [development backlog](../Design/Compatibility.md) tracks monster packs, ancestries, the bestiary, adventures and optional integrations.
+Regenerate [the class guide](../CLASS_GUIDE.md) with `pwsh -NoProfile -File Tests/ClassGuide.ps1` after catalog changes. Keep the [English](Compatibility.md) and [Chinese](Compatibility.zh-Hans.md) compatibility tables aligned.
+
+[Phase 1 maintenance](../Design/Phase1Maintenance.md) covers save migration, targeting and balance checks. [Phase 2](../Design/GuildQuests.md) proposes guild contracts and quest rewards. See the [roadmap](../Design/Compatibility.md#core-roadmap) for later phases.

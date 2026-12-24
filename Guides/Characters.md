@@ -38,9 +38,9 @@ Open **RimRealms rules** on that page or **Options → Mod settings → RimRealm
 
 ## Class progression
 
-Select a free humanlike colonist on a map and use **Choose class**. The first level is free. Choose training and any class-specific options. Confirm to keep the level permanently. Later levels default to the last class. Use **Change class** to multiclass. A new class gains its own training at rank 3.
+Select an eligible humanlike colonist or colony slave on a map and use **Choose class**. The first level is free. Choose training and any class-specific options. Confirm to keep the level permanently. Later levels default to the last class. Use **Change class** to multiclass. A new class gains its own training at rank 3.
 
-- All twelve classes share a 20-level limit. Each class offers four subclasses at its own rank 3. See the [weapon comparisons and feedback guide](../Design/CombatFeedback.md) for damage values and how abilities signal a hit. See the [class guide](../CLASS_GUIDE.md) for individual benefits and decisions. Native skills, passions and origins stay intact.
+- All twelve classes share a 20-level limit. Choose a subclass at class level 3. There are 70 across the twelve classes. See the [weapon comparisons and feedback guide](../Design/CombatFeedback.md) for damage values and how abilities signal a hit. See the [class guide](../CLASS_GUIDE.md) for individual benefits and decisions. Native skills, passions and origins stay intact.
 - Click a named feature to inspect its effects. **Compare classes** shows independent ranks. Click future classes on the timeline to test a different route. Predictions do not spend XP.
 - All learned proficiency bonuses grow together at character levels 5, 9, 13 and 17. Extra Attack divides melee and ranged cooldowns by the best unlocked multiplier. Multiple classes granting Extra Attack do not multiply it again.
 - Choose a [free origin feat](../Screenshots/OriginFeat.png) with your first class. Existing characters can claim it in **Class features**. A character receives only one across all classes.
@@ -63,9 +63,26 @@ Older saves retain levels, banked full levels and fractional progress to the nex
 
 ## Base damage resistance
 
-By default the overview combines Constitution and class levels into one resistance percentage. The planner previews how each class changes it. Armor, class features and temporary powers apply separately. RimWorld still handles injuries and body parts. See the [resistance guide](../CLASS_GUIDE.md#base-damage-resistance).
+Hover over **Vitality** on the character sheet for current and maximum values, the Constitution contribution and the active health model.
 
-In experimental colonies the planner shows the [body health multiplier](Combat.md#experimental-health) instead.
+| Value | What changes it |
+| --- | --- |
+| Base vitality | Start at 50. Add class HP and the Constitution modifier for each level, with at least one point per level. Include Tough and Fortitude once. Unclassed pawns count the modifier once. Neutral mode suppresses this modifier. |
+| Default damage taken | Multiply by **50 ÷ base vitality**. Armor and other protections apply separately. An injured pawn retains the same reduction. |
+| Current vitality | Multiply base vitality by the original body’s native health scale and remaining health fraction. Round up, minimum 1. A transformation uses its own remaining pool. Temporary HP does not raise spell thresholds. |
+
+A healthy human with 16 Constitution (+3) starts at 53 vitality without a class. At Fighter 20 with no HP feats, that becomes 50 + 124 + 60 = **234**. At half health the sheet shows **117 / 234**. The default reduction stays at **78.63%**, but another injury could put the Fighter within [Power Word Kill](Casting.md#power-words) range.
+
+[Experimental health](Combat.md#experimental-health) applies the same pool to body parts and healing instead. See the [class guide](../CLASS_GUIDE.md#base-damage-resistance) for class comparisons.
+
+## Recruitment and colony wealth
+
+Prisoners keep their class when recruited. **World rules → World & creatures → Allow classes for colony slaves** defaults on. Colony slaves can then choose classes, earn XP and use abilities.
+
+> [!WARNING]
+> Disabling this option permanently clears class levels, XP and class-derived attribute bonuses from existing and newly enslaved colony slaves. This also affects other saves loaded while it is off. Base attributes and ancestry remain. Re-enabling lets them start over. Back up first.
+
+Each level adds 5% of the pawn’s original market value. Level 10 gives ×1.5 and level 20 gives ×2. Eligible humanlike colonists and classed colony slaves count. Prisoners, guests, animals and RimRealms summons are excluded. Wealth-based storytellers use the normal colony total. There is no additional raid-point surcharge.
 
 ## Character progression
 

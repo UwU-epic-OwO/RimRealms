@@ -1,8 +1,21 @@
 # Development backlog
 
-## After v0.3.0
+[Player compatibility tables](../Guides/Compatibility.md) · [简体中文兼容表](../Guides/Compatibility.zh-Hans.md) · [Core roadmap](#core-roadmap) · [Guild proposal](GuildQuests.md)
 
-**Status.** Core v0.3.0 is on the Workshop and [GitHub](https://github.com/UwU-epic-OwO/RimRealms/releases/tag/v0.3.0). Ancestries and Bestiary use the updated Core mechanics and keep their v0.2.2 content files. The [Core roadmap](#core-roadmap) gives the recommended order. The checklists below also contain longer-term work.
+<a id="after-v030"></a>
+
+## Current baseline
+
+[GitHub v0.4.6](https://github.com/UwU-epic-OwO/RimRealms/releases/tag/v0.4.6) includes the restored save-specific health option. The three ZIPs carry the same release number. Only Core changed from v0.4.5. Check the Workshop listing separately for Steam availability.
+
+| Shipped | Where to check behavior |
+| --- | --- |
+| 0.4.0–0.4.1 | [Race powers](../Guides/Compatibility.md#race-powers), [inheritance](../Guides/Ancestries.md) and fixes to ward and Arcane Lock lookups during pathfinding |
+| 0.4.2–0.4.3 | [Cantrip selection, targeting and Fabricate](../Guides/Casting.md), [slave class policy](../Guides/Characters.md#recruitment-and-colony-wealth) |
+| 0.4.4–0.4.5 | [Thief weapon ownership](../Source/WeaponOwnership.cs), [enemy builds, spell damage and wealth](BalanceChanges.md) |
+| 0.4.6 | [Vitality and save migration](../Guides/Combat.md#experimental-health), [neutral targets and concentration](../Guides/Casting.md#casting-and-rituals) |
+
+**Current work** · [Maintain Core](Phase1Maintenance.md) on main. The next proposed content milestone is [one complete guild contract](GuildQuests.md#candidate-the-fallen-champion), including its reward. The older checklists below record what individual test passes covered. Open items remain subject to prioritization.
 
 ### Feedback and follow-up
 
@@ -68,14 +81,14 @@ A copy of the earlier two-Wizard test colony loaded with experimental health ena
 
 These are development priorities, with no release dates. Keep real-time play fully functional without optional modules or third-party mods.
 
-1. **Finish Core mechanics.** Triage v0.3.0 reports, especially lost data, blocked choices and unexpected resource use. Play a mixed party from recruitment to high level, including reactions, autocasting, [feat follow-ups](FeatReview.md#revisit-when-the-supporting-systems-land), spell testing and audiovisual polish. Compare planner promises with actual effects and saved choices. Test each school for interruptions, targeting, saves, concentration, metamagic and recharge. Make success, resistance and expiry clear. Track spells that need planar travel separately. Keep speculative compatibility cases on the backlog.
-2. **[Adventurer guild, questing and reward items](GuildQuests.md).** First make the existing combat and class systems healthy. Then give players reasons to take their gun somewhere: a persistent guild charter, world-map contracts, purpose-built powerful enemies and monsters, boss mechanics and single-settlement rewards. Magic items are initially obtainable only as quest rewards, not from a workshop economy.
+1. **[Core maintenance](Phase1Maintenance.md).** Prioritize broken saves, lost resources, targeting, inaccessible choices, performance and mismatches between mechanics and the English or Chinese UI. Use focused regression tests before expanding coverage.
+2. **[Guild contracts, bosses and rewards](GuildQuests.md).** Design the first encounter and its reward together. Prove acceptance, travel, a counterable boss, retreat, payout and reload before adding more contracts.
 3. **[Colony building, magic production and industries](ColonyMagic.md).** Deferred behind a stable guild quest loop. After quest rewards prove fun, revisit enchanting, scroll workshops, potions, trade, upkeep and industrial supply chains. Establish how knowledge and relics reach a rimworld through campaign play rather than designing a production economy first.
 4. **Additional content.** Consider Artificer and [supplementary subclasses](SubclassBacklog.md#legacy-candidates), new ancestries, monsters and legendary creatures. Keep expanding optional integrations where player feedback shows demand.
 5. **Adventures, campaign progression and optional systems.** Expand quest families, boss expeditions, faction identity, a progression-aware storyteller, dungeons and planar travel only after the guild/quest loop is solid. Class levels already contribute to colony wealth through market value; see the current [balance audit](BalanceChanges.md).
 6. **[Turn-Based Combat integration](#turn-based-combat).** Defer this until Core is mostly complete. Confirm version support and prototype action costs, timing and transitions before adapting the whole roster.
 
-For planning purposes, Core is mostly complete when the existing classes, feats and available spells have dependable player-facing choices and combat behavior, hostile parties can use those rules, progression survives reloads and the colony production systems and main campaign encounters have stable designs. This milestone can be reached while optional content and individual mod integrations are still growing.
+These priorities describe a proposed sequence. No release date or version is assigned to the guild. Continue 0.4.x maintenance independently and bring the latest fixes into the Phase 2 branch before integration testing.
 
 ### Phase 1 exit checklist
 

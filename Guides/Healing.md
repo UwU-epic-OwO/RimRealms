@@ -33,7 +33,7 @@ Healing uses natural injuries, starting with the worst. Add the Wisdom modifier 
 | 17 | Power Word Heal | Close all eligible injuries on one creature, clear blood loss and end Power Word Stun. |
 | 17 | Mass Heal | Heal 55 per eligible ally within 16 cells of the target and clear blood loss and eligible acute conditions. |
 
-All cantrips and rank 1 spells arrive prepared. Learn later prayers in the spellbook. Each uses its own rank in the shared slot pool and has a six-second cooldown. Right-click Spare the Dying, Healing Word, Cure Wounds or Heal to enable triage. Cautious covers downed patients and those below 35% health. Balanced adds bleeding and health below 70%. Eager includes any eligible injury. Sacred Flame also supports Auto against engaged enemies and ordered wildlife. Group spells, wards, restoration and regeneration are manual.
+Choose cantrips separately in the [Spellbook](Casting.md#spellbook-and-resource-recovery). A first-level Cleric can prepare four leveled spells. Higher prayers become available as you level. Each uses its own rank in the shared slot pool and has a six-second cooldown. Right-click Spare the Dying, Healing Word, Cure Wounds or Heal to enable triage. Cautious covers downed patients and those below 35% health. Balanced adds bleeding and health below 70%. Eager includes any eligible injury. Sacred Flame also supports Auto against engaged enemies and ordered wildlife. Group spells, wards, restoration and regeneration are manual.
 
 ## Treating conditions
 
@@ -68,19 +68,19 @@ The book groups spells under **All**, **Support**, **Combat** and **Death**. Eac
 | Cleric level | Spell | Effect |
 |---|---|---|
 | 1 | Guidance | Touch a worker for +25% global work speed for one colony hour. |
-| 1 | Guiding Bolt | 18 radiant beam damage. The next direct hit within 10 seconds deals 50% extra. |
-| 1 | Inflict Wounds | 28 necrotic damage at touch range, bypassing armor. |
+| 1 | Guiding Bolt | 50 radiant damage. The next direct hit within 10 seconds deals 50% extra. |
+| 1 | Inflict Wounds | 78 necrotic damage at touch range, bypassing armor. |
 | 3 | Hold Person | A humanlike foe makes a Wisdom save against paralysis. Concentration, up to 24 seconds. |
-| 3 | Silence | Interrupt nearby enemy RimRealms casts and prevent new casts for 12 seconds. |
+| 3 | Silence | Interrupt speech-dependent casts and block them for 12 seconds in a four-cell radius. [Neutral targeting](Casting.md#casting-and-rituals) applies. |
 | 3, Life | Prayer of Healing | Heal 11 plus Wisdom modifier and Life bonus on up to six allies. |
-| 3, Light | Scorching Light | 22 radiant beam damage in a three-cell radius. |
+| 3, Light | Scorching Light | 51 radiant damage in a three-cell radius. |
 | 3, Trickery | Mirror Image | Three images each intercept one direct hit. Lasts 20 seconds. |
 | 3, War | Spiritual Weapon | Strike the nearest enemy within eight cells each second for ten seconds. |
-| 5 | Spirit Guardians | Burn nearby enemies for 5 damage per second for ten seconds. |
+| 5 | Spirit Guardians | Deal 10 radiant damage to nearby enemies per second for ten seconds. |
 | 5 | Create Food and Water | Place three ordinary simple meals near the caster. |
-| 9 | Flame Strike | 36 burn damage in a four-cell radius. |
-| 11 | Blade Barrier | A moving barrier cuts nearby enemies for 12 damage per second for ten seconds. |
-| 15 | Sunburst | 54 radiant beam damage and three seconds of stun in an eight-cell radius. |
+| 9 | Flame Strike | 59 combined fire and radiant damage in a four-cell radius. |
+| 11 | Blade Barrier | A moving barrier cuts nearby enemies for 18 damage per second for ten seconds. Placing the blades away from the caster can also hit allies. |
+| 15 | Sunburst | 70 radiant damage and three seconds of stun in an eight-cell radius. |
 
 ## Wizard necromancy
 
@@ -92,8 +92,8 @@ Learn advanced spells in **Spellbook** and cast manually from **Spells**. Wizard
 |---|---|
 | 1 | Chill Touch deals 8 necrotic damage at touch range and suppresses RimRealms wound healing for 6 seconds. False Life grants 16 temporary HP for 30 seconds. |
 | 3 | Ray of Enfeeblement halves an enemy’s direct melee damage for up to 12 seconds on a failed Constitution save. Gentle Repose protects a body for ten colony days. |
-| 5 | Animate Dead binds a mobile servant for one colony day by default. Vampiric Touch deals 24 necrotic damage and heals recoverable wounds for half the damage dealt. |
-| 7 | Blight deals 44 necrotic damage to a flesh target within 18 cells. |
+| 5 | Animate Dead binds a mobile servant for one colony day by default. Vampiric Touch deals 48 necrotic damage and heals recoverable wounds for half the damage dealt. |
+| 7 | Blight deals 79 necrotic damage to a flesh target within 18 cells. |
 
 **Animate Dead** takes three seconds at touch range. Choose an exposed humanlike corpse or skeleton. The body remains where it is, with all implants and apparel intact. It still decays and normal corpse reactions still apply to it. A separate thrall appears for one colony day by default. It shares the [servant work priorities](../Design/SummonWork.md), including firefighting and basic tasks. Draft it to fight, select **Equip gear** to give it a weapon or clothing from the ground, or use **Dismiss** to end the binding. The spell also ends if the master dies or leaves the player faction, the body is destroyed or revived, or Gentle Repose is cast on it.
 

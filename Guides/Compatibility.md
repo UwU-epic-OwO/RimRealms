@@ -6,7 +6,7 @@
 
 **RimWorld 1.7** · Core requires Harmony and no DLC. Install only the mods you want with their own dependencies. The integrations below come with Core. Ancestries and Bestiary add content separately.
 
-**Which build?** This page follows the development branch. Features marked **Dev** were added after v0.3.2. Check your [release notes](https://github.com/UwU-epic-OwO/RimRealms/releases) before looking for them in a download.
+**[Core v0.4.6](https://github.com/UwU-epic-OwO/RimRealms/releases/tag/v0.4.6)** includes the race powers, Ratkin voices and inventory integration below. Check the version of your own download. Experimental and partial integrations are marked separately.
 
 <a id="optional-mod-support-in-core"></a>
 
@@ -16,8 +16,8 @@
 | --- | --- | --- |
 | [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077) | Loads Core’s gameplay patches. | **Required.** Load before RimWorld Core. |
 | [Vanilla Expanded Framework (VEF)](https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013) | Detects physical shields and energy bubbles. Shield Master and Protection can use a physical off-hand shield. | Optional since v0.3.2. Load before RimRealms. A bubble does not count as a physical shield. |
-| [Combat Extended (CE)](https://steamcommunity.com/sharedfiles/filedetails/?id=2890901044) | Quick Toss uses CE ballistics. Precision Attack recognizes firearms. War Priest checks ammo. Champion uses CE melee criticals. Mage Armor uses CE plate values. Includes wound infection checks. | **Experimental.** Keep default level-based resistance. CE handles ammo and projectiles. |
-| [RPG Style Inventory Revamped](https://steamcommunity.com/sharedfiles/filedetails/?id=2478833213) | **Dev** · The gear tab includes Mage Armor in its overall armor readout. | Display only. Disabled when CE is active. |
+| [Combat Extended (CE)](https://steamcommunity.com/sharedfiles/filedetails/?id=2890901044) | Quick Toss uses CE ballistics. Precision Attack recognizes firearms. War Priest checks ammo. Champion uses CE melee criticals. Mage Armor uses CE plate values. Includes wound infection checks. | **Experimental.** Keep default vitality-based damage reduction. CE handles ammo and projectiles. |
+| [RPG Style Inventory Revamped](https://steamcommunity.com/sharedfiles/filedetails/?id=2478833213) | The gear tab includes Mage Armor in its overall armor readout. | Display only. Disabled when CE is active. |
 | [Giddy-Up 2 Continued](https://steamcommunity.com/sharedfiles/filedetails/?id=3674332861) | Ride a summoned Faithful Steed. Eligible mounts follow through Misty Step and Arcane Gate. [Skywyrm controls](#riding-dragons). | Mount eligibility and restricted areas follow Giddy-Up settings. |
 
 **Using Tasty Armory?** Load CE first. The High Medieval arming sword passed the Bladesong check. The pack also logged a separate headscarf patch error. [Test notes](../Design/SubclassBacklog.md)
@@ -29,14 +29,16 @@
 | Mod | What works | Limits and setup |
 | --- | --- | --- |
 | [Joe’s DnD Xenotypes](https://steamcommunity.com/sharedfiles/filedetails/?id=3568994651) | Lineage powers, Tabaxi sprints, Warforged repairs and Undead rules. Joe’s Returning Soul handles Undead revival. | Requires Biotech. With Ancestries, Auto leaves shared family spawns to Joe’s. |
-| [Humanoid Alien Races (HAR)](https://steamcommunity.com/sharedfiles/filedetails/?id=839005762) | **Dev** · Core recognizes the specific races below on existing and new pawns. | Install HAR when the race requires it. Other HAR races do not automatically gain unique powers. |
-| [Squeaky Ratkin](https://steamcommunity.com/sharedfiles/filedetails/?id=3758115669) | **Dev** · Warren Run requests a combat squeak on activation. | The voice mod controls playback. The dash works without it. |
+| [Humanoid Alien Races (HAR)](https://steamcommunity.com/sharedfiles/filedetails/?id=839005762) | Core recognizes the specific races below on existing and new pawns. | Install HAR when the race requires it. Other HAR races do not automatically gain unique powers. |
+| [Squeaky Ratkin](https://steamcommunity.com/sharedfiles/filedetails/?id=3758115669) | Warren Run requests a combat squeak on activation. | The voice mod controls playback. The dash works without it. |
 
-### Development branch powers
+<a id="development-branch-powers"></a>
 
-**Dev** · These powers apply to the original races or xenotypes. Their mods still control appearance, reproduction and existing abilities.
+### Race powers
 
-Open **Attributes → Ancestry** for traits. Use **Martial** to activate powers and right-click for automatic use. Each charge recovers separately after 24 colony hours. [Exact values and triggers](Ancestries.md#workshop-ancestries-in-core-development-branch)
+These powers apply to the original races or xenotypes. Their mods still control appearance, reproduction and existing abilities.
+
+Open **Attributes → Ancestry** for traits. Use **Martial** to activate powers and right-click for automatic use. Each charge recovers separately after 24 colony hours. [Exact values and triggers](Ancestries.md#workshop-ancestries-in-core)
 
 **Pick one Revia edition.** Loading both caused world generation errors. Both editions, MoeLotl and Miho listed support through 1.6 when tested. Try them on a copy of your save.
 
@@ -133,7 +135,7 @@ Check injuries in **Creature**. A grounded Skywyrm can still carry a rider if Gi
 
 **Can I add Core mid-save?** Yes. Back up first. Load Harmony → RimWorld and active DLC → optional frameworks → Core → optional packs. Restart, check **Attributes**, save under a new name and reload. Existing skills, passions and backstories stay intact. Ability scores can affect stats immediately. Restore the original backup to uninstall.
 
-**Older colony?** Keep level-based resistance. Experimental body-part HP requires a new game. Older saves can opt into combat and illness saves in **World rules**. Spell saves work independently. Updating in place preserves the original RimDND package ID and save keys.
+**Older colony?** v0.4.6 restores [experimental body HP](Combat.md#experimental-health) for saves that retained the option. Saves without the flag use vitality-based damage reduction. Choose the model when starting a new colony. Older saves can opt into combat and illness saves in **World rules**. Spell saves work independently. Updating in place preserves the original RimDND package ID and save keys.
 
 **Which packs do I need?** [Ancestries](Ancestries.md) adds inheritable xenotypes and requires Biotech. [Bestiary](Bestiary.md) adds creatures and encounters without DLC. Keep packs enabled once their content enters the save. Update older Bestiary builds alongside Core.
 

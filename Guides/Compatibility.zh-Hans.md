@@ -6,7 +6,7 @@
 
 **环世界 1.7** · 核心只需要 Harmony，无需 DLC。按需安装下表中的模组及其前置即可。联动功能内置于核心，「族裔」和「怪物图鉴」是可选内容包。
 
-**版本提示**　本页跟随开发分支更新。标有「**开发版**」的功能在 v0.3.2 之后加入。使用工坊或 GitHub 下载版时，请先核对[更新日志](https://github.com/UwU-epic-OwO/RimRealms/releases)。
+**[核心 v0.4.6](https://github.com/UwU-epic-OwO/RimRealms/releases/tag/v0.4.6)** 已包含下列种族能力、鼠族语音联动及装备栏适配。实验性兼容和部分适配均在表中单独标注。
 
 ## 战斗与装备
 
@@ -14,8 +14,8 @@
 | --- | --- | --- |
 | [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077) | 加载核心的游戏补丁。 | **必需**，排在游戏本体之前。 |
 | [Vanilla Expanded Framework (VEF)](https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013) | 识别实体盾和能量护盾。盾牌大师与防护战斗风格可使用副手实体盾。 | 从 v0.3.2 起可选，排在 RimRealms 前。能量护盾不能代替实体盾。 |
-| [Combat Extended (CE)](https://steamcommunity.com/sharedfiles/filedetails/?id=2890901044) | 快速投掷使用 CE 弹道，精准攻击识别枪械，战争祭司检查弹药。勇士沿用 CE 近战暴击，法师护甲采用 CE 板甲数值，也支持伤口感染检定。 | **实验性**。建议保留默认等级减伤。弹药和弹道由 CE 处理。 |
-| [RPG Style Inventory Revamped](https://steamcommunity.com/sharedfiles/filedetails/?id=2478833213) | **开发版** · 装备栏的综合护甲显示计入法师护甲。 | 只改显示。启用 CE 时关闭此项联动。 |
+| [Combat Extended (CE)](https://steamcommunity.com/sharedfiles/filedetails/?id=2890901044) | 快速投掷使用 CE 弹道，精准攻击识别枪械，战争祭司检查弹药。勇士沿用 CE 近战暴击，法师护甲采用 CE 板甲数值，也支持伤口感染检定。 | **实验性**。建议保留默认活力减伤。弹药和弹道由 CE 处理。 |
+| [RPG Style Inventory Revamped](https://steamcommunity.com/sharedfiles/filedetails/?id=2478833213) | 装备栏的综合护甲显示计入法师护甲。 | 只改显示。启用 CE 时关闭此项联动。 |
 | [Giddy-Up 2 Continued](https://steamcommunity.com/sharedfiles/filedetails/?id=3674332861) | 可骑乘召唤的忠诚坐骑。符合条件的坐骑可随骑手使用迷踪步和奥术之门。[骑龙操作](#骑龙操作)。 | 能否骑乘以及禁骑区由 Giddy-Up 决定。 |
 
 **还装了 Tasty Armory？** 请将 CE 排在它前面。High Medieval 的武装剑通过了剑咏测试，该模组另有头巾补丁报错。[测试记录](../Design/SubclassBacklog.md)
@@ -27,14 +27,16 @@
 | 模组 | 联动内容 | 条件与限制 |
 | --- | --- | --- |
 | [Joe’s DnD Xenotypes](https://steamcommunity.com/sharedfiles/filedetails/?id=3568994651) | 提供血脉能力、猫人疾跑、战铸体维修和不死生物规则。不死生物复活由原模组的 Returning Soul 处理。 | 需要生物科技。与族裔共用时，自动模式将重叠族裔交给原模组生成。 |
-| [Humanoid Alien Races (HAR)](https://steamcommunity.com/sharedfiles/filedetails/?id=839005762) | **开发版** · 核心可识别下表中已适配的种族，现有小人和新角色均可。 | 按种族模组要求安装 HAR。未单独适配的种族不会自动获得专属能力。 |
-| [Squeaky Ratkin](https://steamcommunity.com/sharedfiles/filedetails/?id=3758115669) | **开发版** · 鼠巢疾奔可触发战斗叫声。 | 由语音模组控制播放。未安装时仍可疾奔。 |
+| [Humanoid Alien Races (HAR)](https://steamcommunity.com/sharedfiles/filedetails/?id=839005762) | 核心可识别下表中已适配的种族，现有小人和新角色均可。 | 按种族模组要求安装 HAR。未单独适配的种族不会自动获得专属能力。 |
+| [Squeaky Ratkin](https://steamcommunity.com/sharedfiles/filedetails/?id=3758115669) | 鼠巢疾奔可触发战斗叫声。 | 由语音模组控制播放。未安装时仍可疾奔。 |
 
-### 开发版种族能力
+<a id="开发版种族能力"></a>
+
+### 种族能力
 
 以下能力适用于对应模组的原始种族或异种。外观、生育和原有能力仍由种族模组控制。
 
-在「属性 → 血统」查看特性，在「武技」栏使用能力，右键可设置自动使用。每次使用后单独计时，24 个游戏小时后恢复一次。[详细数值与触发条件](Ancestries.md#workshop-ancestries-in-core-development-branch)
+在「属性 → 血统」查看特性，在「武技」栏使用能力，右键可设置自动使用。每次使用后单独计时，24 个游戏小时后恢复一次。[详细数值与触发条件](Ancestries.md#workshop-ancestries-in-core)
 
 **血狐两个版本只能选一个。** 同时安装会导致世界生成出错。两版血狐、萌螈和美狐在测试时均只标注支持到 1.6。请先用存档副本测试。
 
@@ -127,7 +129,7 @@
 
 **老档能加吗？** 可以。先备份，按 Harmony → 游戏本体和已启用的 DLC → 可选框架 → RimRealms 核心 → 可选内容包的顺序加载。重启后检查「属性」，另存新档并重新读取。原有技能、热情和背景保留，属性加值会立即影响部分数值。卸载请恢复安装前的备份。
 
-**旧版存档要改什么？** 建议保留等级减伤。实验性部位生命值需要新开档。旧档可在「世界规则」中启用战斗和疾病豁免，法术豁免独立生效。原地更新时沿用原有 RimDND 包名和存档键名。
+**旧版存档要改什么？** v0.4.6 恢复了实验性部位生命值。保留启用标记的旧档继续使用该模式，无标记的存档采用活力减伤。[存档说明](QuickStart.zh-Hans.md#旧档与战斗设置)旧档可在「世界规则」中启用战斗和疾病豁免，法术豁免独立生效。原地更新时沿用原有 RimDND 包名和存档键名。
 
 **需要哪些扩展？** [族裔](Ancestries.zh-Hans.md)加入可遗传异种，需要生物科技。[怪物图鉴](Bestiary.md)增加生物与遭遇，无需 DLC。存档用到扩展内容后请保持启用。旧版怪物图鉴请与核心一同更新。
 

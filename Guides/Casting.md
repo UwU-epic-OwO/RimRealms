@@ -12,7 +12,9 @@ The [spell catalog](../Design/SpellCoverage.md) lists 364 spells by school and r
 
 Open the **Spellbook** from Attributes or the Spells tray. Clerics know every cleric spell available at their level. A level 1 Cleric can prepare four leveled spells. New higher-rank spells exclusive to a Wizard’s book must be learned first. At Wizard level 5 you can learn a whole filtered list without preparing it.
 
-**Prepared** shows your current loadout. Hover over the count for the breakdown by class. Each class uses its own level and preparation limit. A spell shared by two classes takes one space, and the game assigns it to whichever class has room. Cantrips, innate spells and always-prepared grants cost no space. Casting still uses spell slots as usual.
+**Prepared** shows your current loadout. Hover over the count for the breakdown by class. Each class uses its own level and preparation limit. A spell shared by two classes takes one space, and the game assigns it to whichever class has room. Innate and always-prepared grants do not use leveled preparation spaces.
+
+**Cantrips have their own limits per class.** Choose or swap them while undrafted in the Spellbook. Bonus cantrips from ancestry, feats and class features are free. When converting an older save, Core prioritizes cantrips with automatic casting enabled. Review the selection before a raid.
 
 Change your loadout while undrafted and between casts. When a class is full, choose **Replace a spell…** to swap in a new spell. Use **Manage** to store or fill a filtered list. Stored spells keep their automation settings but cannot be cast. Older saves keep their learned spells. If a loadout exceeds its new limits, the excess is stored in spellbook data order. Check your favorites before the next raid.
 
@@ -25,6 +27,14 @@ Ordinary shared slots return **24 colony hours after casting**. Pact slots take 
 [Character controls](../Screenshots/CharacterHub.png) · [Spellbook](../Screenshots/LiveSpellbook.png) · [Mage Armor, Shield and Haste](../Screenshots/Magic.png)
 
 ## Casting and rituals
+
+**Concentration** is marked in the spell tray. To replace an active effect manually, click again within five seconds. Automatic casting preserves your current concentration. If damage breaks it, listen for the sound and watch for the floating alert.
+
+**Manual targeting** ends when you deselect the caster or change draft status. The preview explains invalid placements.
+
+- Sunburst, Flame Strike, Scorching Light and Silence accept a ground cell or a neutral creature. Only a directly selected neutral is affected alongside enemies. Automatic use still targets enemies.
+- Chill Touch, Vampiric Touch and Inflict Wounds can target neutral wildlife manually, even if a retaliating animal briefly loses hostile status. Touch casting can start during melee recovery.
+- Persistent attacks such as Call Lightning continue after the original target dies. Cloudkill and Incendiary Cloud drift away from the caster’s current position.
 
 Open **Spells** on a drafted or undrafted caster. For a manual pawn or corpse order outside reach or line of sight, the pawn walks to a reachable casting position. Another order cancels the approach. The pawn checks the target again before starting and at release. Auto-casting never starts a chase.
 
@@ -72,17 +82,17 @@ Each effect costs two sorcery points on release. Select one effect, or two from 
 
 ## Area evocations
 
-Choose a point on the map from **Spells**. The preview shows the cells the spell can reach. A red outline warns of direct hits on allies or neutral creatures. Position your caster before aiming. These five spells are manual, require speech and manipulation, and have individual six-second cooldowns. Right-click to use a higher slot for 4 more damage per rank.
+Choose a point on the map from **Spells**. The preview shows the cells the spell can reach. A red outline warns of direct hits on allies or neutral creatures. Position your caster before aiming. These five spells are manual, require speech and manipulation, and have individual six-second cooldowns. Right-click to preview higher slots. Damage below is per creature at the lowest slot, before defenses. Each extra slot rank adds four base points before the spell’s [native-rank conversion](../Design/BalanceChanges.md#5-offensive-spells). Saves apply before conversion, so rounding can change the final result.
 
 | Spell | Rank | Area | Failed save | Successful save |
 | --- | --- | --- | --- | --- |
-| Thunderwave | 1 | 4-cell cone from caster | 16 thunder and push up to 2 cells | CON halves and prevents push |
-| Shatter | 2 | 2.5-cell radius | 22 thunder | CON halves |
-| Fireball | 3 | 4-cell radius | 34 fire | DEX halves |
-| Lightning Bolt | 3 | Line to the chosen cell | 38 lightning | DEX halves |
-| Ice Storm | 4 | 5-cell radius | 32 cold and 3 seconds of stagger | DEX halves and prevents stagger |
+| Thunderwave | 1 | 4-cell cone from caster | 45 thunder and push up to 2 cells | CON halves and prevents push |
+| Shatter | 2 | 2.5-cell radius | 51 thunder | CON halves |
+| Fireball | 3 | 4-cell radius | 68 fire | DEX halves |
+| Lightning Bolt | 3 | Line to the chosen cell | 76 lightning | DEX halves |
+| Ice Storm | 4 | 5-cell radius | 58 cold and 3 seconds of stagger | DEX halves and prevents stagger |
 
-**Shatter** also deals twice its listed damage as blunt damage to each affected edifice, once per structure. **Fireball** can ignite the area even when every creature saves. Sculpt Spells at Evocation Wizard 6 protects same-faction pawns from the direct blast. It cannot protect buildings, neutral visitors or anyone caught in a spreading fire.
+**Shatter** deals 44 blunt damage per structure at rank 2, once even for a multi-cell building. Structure damage uses a separate calculation. **Fireball** can ignite the area even when every creature saves. Sculpt Spells at Evocation Wizard 6 protects same-faction pawns from the direct blast. It cannot protect buildings, neutral visitors or anyone caught in a spreading fire.
 
 Wizards and Sorcerers learn all five. Bards learn Thunderwave and Shatter. Druids learn Thunderwave and Ice Storm. Light Clerics and Fiend Warlocks gain Fireball.
 
@@ -96,7 +106,7 @@ The spellbook includes Alter Self, Gaseous Form, Polymorph, Shapechange, True Po
 
 - **Power Word Heal** (rank 9, Bard and Cleric) closes eligible injuries, clears blood loss and ends Power Word Stun. Scars, implants, missing limbs and unrelated conditions remain.
 - **Power Word Stun** (rank 8, Bard, Sorcerer, Warlock and Wizard) stuns a foe for up to 24 seconds at 150 vitality or less, or 6 seconds above that. Constitution saves can end it early.
-- **Power Word Kill** (rank 9) is manual and player-only. At 100 vitality or less it kills outright. Above that it deals 45 base necrotic damage. Death Ward can stop it. Aim to see the current outcome. [How vitality works](../Design/Transformations.md#spells).
+- **Power Word Kill** (rank 9) requires a manual order for your colonists. Hostile adventurers can use it under [All ranks](Combat.md#adjusting-raid-difficulty). At 100 vitality or less it kills outright. Above that it deals 56 necrotic damage. Death Ward can stop it. Aim to see the current outcome. [How vitality works](../Design/Transformations.md#spells).
 
 ## Colony magic and high-level spells
 
@@ -122,7 +132,7 @@ The spellbook includes Alter Self, Gaseous Form, Polymorph, Shapechange, True Po
 
 **Glyph of Warding** and **Symbol** can trigger on one enemy, a group or an enemy casting. You can store Magic Missile or Thunderwave for an additional rank 1 slot. **Contingency** can grant temporary HP or store Shield.
 
-**Fabricate** works on a production bench with an active bill. Undraft the caster and target the bench. The caster collects ingredients, then completes one work phase immediately. Vanilla recipe unlocks, skill, quality, restrictions and storage apply. Interrupted work can resume on the same bill within a colony day. A loose stone chunk alone is no longer a valid target.
+**Fabricate** works on a production bench with an eligible production bill. Set up the bill normally, undraft the caster and target the bench. The preview identifies the current or next eligible bill. The caster collects ingredients, then completes one work phase immediately. Vanilla recipe unlocks, skill, quality, restrictions and storage apply. Interrupted work can resume on the same bill within a colony day. A loose stone chunk alone is no longer a valid target.
 
 **Creation** produces permanent goods. Right-click to choose a higher slot for more materials, including steel at rank 6, chemfuel at 7, plasteel at 8 and uranium at 9. **Control Weather** offers choices appropriate to the biome and temperature, with dangerous weather listed separately. Target open sky to override that map’s weather for eight colony hours. The source of forced weather continues to run.
 

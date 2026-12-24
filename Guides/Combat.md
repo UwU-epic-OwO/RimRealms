@@ -56,7 +56,7 @@ These saves cannot cure an existing condition. Scaria, organ decay and directly 
 
 ## Class features in play
 
-- **Thief** can use a worn psychic lance once per day without losing an item charge. Even a resisted shot uses that daily power. Switch off Use Magic Device to save it for later.
+- **Thief** can use a worn psychic lance once per day without losing an item charge. Even a resisted shot uses that daily power. Switch off Use Magic Device to save it for later. At Thief 13, **Use Magic Device** also lets you borrow biocoded and persona weapons without taking ownership. Your own persona bond and role restrictions still apply. Disabling the daily lance benefit leaves borrowing available.
 - **Warlock** can choose Tome rituals in the Martial tray while undrafted. They remain prepared for free. Chain grants Find Familiar. Blade can bind and recall a weapon, and Lifedrinker heals fresh injuries on a damaging melee hit with that weapon every six seconds.
 - **Draconic Sorcerer** adds positive Charisma to every spell hit of the ancestral element. **Celestial Warlock** does the same with fire and radiant spell hits. Each ray and each pulse of ongoing damage qualifies.
 - **Open Hand Monk** can set the first hit of Flurry to push or stagger. **Shadow Monk** can create smoke and use it for Shadow Step. **Eldritch Knight** can choose a destination within eight cells for six seconds after Action Surge.
@@ -65,13 +65,18 @@ See the [class guide](../CLASS_GUIDE.md) for level requirements, resource costs 
 
 ## Experimental health
 
-The **Experimental body HP for new colonies** checkbox sets a default for future games. The colony records its choice at creation. Older saves keep the original model even when the checkbox is on.
+Choose **Experimental body HP for new colonies** before starting a colony. The save records the choice. Changing the default later leaves existing colonies alone.
 
-For 66 points of class health, the default model multiplies incoming damage by 50/116. The experiment instead multiplies the pawn’s native health scale by 116/50, or 2.32. A 40-point torso becomes 93 after rounding up. Constitution still modifies incoming damage in both models. Tough and Fortitude enter the class total once.
+| Model | Example with 116 base vitality |
+| --- | --- |
+| Standard | Incoming damage × 50/116, about 57% reduction. Body-part HP stays unchanged. |
+| Experimental | Body-part HP and healing scale by 116/50 = 2.32. A 40 HP torso reaches 93 HP. There is no additional vitality damage reduction. |
 
-RimWorld uses the new scale for part health, natural and tended recovery, bleeding, pain and the lethal damage threshold. RimRealms scales wound-healing budgets separately. Other mods may apply fixed healing or add a second multiplier. This does not restore missing limbs or cure diseases.
+Both models use the same [vitality calculation](Characters.md#base-damage-resistance), including Constitution and feats. Power Word thresholds count the bonus once. Transformed bodies keep their separate pools.
 
-**Back up first.** Changing class build, excluding a race or removing the mod can reduce maximum health while injuries remain. That can destroy a damaged part. Keep the default with unfamiliar health overhauls.
+**Upgrading to v0.4.6** restores the experimental model for saves that still have the opt-in flag. Saves without it use standard reduction, including colonies resaved while the option was absent. To recover a lost flag, use a backup that still has it.
+
+When rebuilding a class or losing levels, wounds scale to preserve the injured fraction of each remaining part, allowing for rounding. A limb at 80% damage stays roughly 80% damaged. Lost limbs stay lost. Back up before changing health mods, which may also adjust healing or maximum HP.
 
 ## Combat trays
 
@@ -81,7 +86,7 @@ Select a classed colonist and open **Martial**, **Spells** or **Reactions** besi
 - Automation starts off per ability and requires a drafted pawn. The **Auto** command pauses or resumes all automatic actions without changing individual preferences. Manual orders stay available. Reactions never open a prompt.
 - Action Surge and War Priest make an extra adjacent melee strike during recovery. Battle Masters choose their first maneuver during leveling and learn two more from Martial. Choices include Parry, Precision Attack, Quick Toss and Lunging Attack.
 - Automatic fire considers engaged hostiles and wild animals under a direct player attack order. Casters stand still to cast and can begin a projectile during weapon recovery. Aiming and firing bursts take priority. Cautious, Balanced and Eager reach 8, 16 and 24 cells. Bystanders and structures can block automatic fire. Grass is allowed and can ignite.
-- The first arcane spells are Fire Bolt, Mage Armor, Shield, Scorching Ray and self-targeted Haste. The spell tray shows shared slots by rank. Fire can hit allies and start fires. Automated attacks check the lane and target area again at release. Moving targets and spreading fire remain dangerous. Mage Armor protects the same body parts as normal steel plate for six colony hours. It has no damage limit or movement penalty. For each hit, compare the relevant armor rating with the best garment covering that part. If magic wins, only the spell rolls and apparel takes no wear. Otherwise the worn layers work normally. Helmets, shields and natural armor keep their usual roles.
+- Arcane options include Fire Bolt, Mage Armor, Shield, Scorching Ray and self-targeted Haste. The spell tray shows shared slots by rank. Fire can hit allies and start fires. Automated attacks check the lane and target area again at release. Moving targets and spreading fire remain dangerous. Mage Armor protects the same body parts as normal steel plate for six colony hours. It has no damage limit or movement penalty. For each hit, compare the relevant armor rating with the best garment covering that part. If magic wins, only the spell rolls and apparel takes no wear. Otherwise the worn layers work normally. Helmets, shields and natural armor keep their usual roles.
 
 [Quick spells](../Screenshots/QuickSpells.png) · [Martial](../Screenshots/MartialTray.png) · [Spell details](../Screenshots/SpellTray.png) · [Shield settings](../Screenshots/ReactionTray.png)
 
@@ -191,7 +196,7 @@ These changes follow existing class levels. Previously spent resources keep thei
 
 Under **World rules → World & creatures**, choose the share of eligible raiders who gain classes. The default is **1 in 5**. You can also choose Off, 1 in 10 or Half. Small attacks below 400 adjusted points, quest raids and age-restricted groups are exempt. The standard raid letter identifies the strongest specialist and lists the other classes.
 
-The leader can match the highest level among classed adult colonists present on the map. The other adventurers can reach the rounded average of the top three, or all classed adults if fewer are present. For example, levels 16, 9 and 5 allow a level 16 leader and companions up to level 10. Unclassed colonies face level 1 specialists. RimWorld’s raid budget can reduce either levels or numbers. An elite group may bring fewer ordinary troops.
+At the default level setting, the leader can match the highest level among free classed adult colonists present on the map. The other adventurers can reach the rounded average of the top three, or all classed adults if fewer are present. For example, levels 16, 9 and 5 allow a level 16 leader and companions up to level 10. At this setting, a colony with no eligible classed adults faces level 1 specialists. RimWorld’s raid budget can reduce either levels or numbers. An elite group may bring fewer ordinary troops.
 
 The party draws from four roles, rotating through classes and matching equipment and skills. Raiders keep their original faction, weapons and orders. From level 3, members of the same class cycle through different subclasses before repeating. All player subclasses except Beast Master are available to raiders. A companion needs its own raid cost and departure rules first.
 
@@ -204,10 +209,20 @@ The party draws from four roles, rotating through classes and matching equipment
 
 A Battle Master can parry a heavy blow, a War Cleric can guide an ally’s attack, and a Shadow Monk can close the gap. A foe who sees a spellcaster maintaining Hold Person on an ally can attack that caster to force concentration saves.
 
-Enemy casters spend spell slots and observe each spell’s normal cooldown. After a successful cast they can switch spells after 1.5 seconds, with a six-second pause after Shatter or Ice Storm. Shatter and Ice Storm require at least two visible targets. If a friendly pawn, prisoner or bystander moves into the blast during casting, the caster cancels without spending a slot. Hostile priests supply their own reusable holy symbol for Bless and Holy Aura. They cannot spend colony silver, cast Power Word Kill or permanently take control of colonists.
+### Adjusting raid difficulty
+
+The following **World & creatures** settings are independent. For example, keep matched opponents and cap their spells at rank 6 to exclude Power Word Kill.
+
+| Setting | Choices | Effect |
+| --- | --- | --- |
+| Adventurer level relative to the party | 75%, **100%**, 125%, 150% | Scales the leader and party level targets before costs. The result stays within levels 1–20. Bestiary camps use the scaled party target. |
+| Hostile ability activity | Measured, **Standard**, Aggressive | Changes how often enemies reconsider abilities and pause after a cast. Warmups, cooldowns and slots still apply. |
+| Highest spell rank hostile adventurers may use | Cantrips only, 1–3, 1–6, **All ranks** | Limits preparation and checks the spell and slot again at release. The default permits rank 9, including Power Word Kill. |
+
+Enemies spend ability points on their class priorities and prefer eligible leveled attacks over fallback cantrips. They keep their generated equipment. They recheck blast areas before release and cancel unsafe attacks. Spreading fire can still cause collateral damage. Hostile priests supply their own reusable holy symbol. They cannot spend colony silver. These settings do not limit player spellbooks or automatic casting.
 
 Recruit a specialist to keep the build or open **Class features** to rebuild once before taking another level. Undraft them and let combat subside. Review each level in order and confirm at the end. Canceling leaves the original build intact. The rebuild preserves level, banked XP and base attributes.
 
-See the [live combat tests](../Design/AdventurerBalance.md) for four-on-four fights and ten-pirate raids.
+See the [earlier combat tests](../Design/AdventurerBalance.md) for four-on-four fights and ten-pirate raids.
 
 The **Bestiary** add-on adds wildlife, passing monsters, guarded treasure sites and caravan ambushes. Other mods still control their own creatures and events.

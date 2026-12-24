@@ -4,6 +4,10 @@
 
 [Project home](../README.md) · [The First Spark](https://youtu.be/KJo929rToOY) · [Report an issue](https://github.com/UwU-epic-OwO/RimRealms/issues)
 
+## [Core v0.4.6](https://github.com/UwU-epic-OwO/RimRealms/releases/tag/v0.4.6)
+
+[Health and save migration](Combat.md#experimental-health) · [Enemy spell limits](Combat.md#adjusting-raid-difficulty) · [Colony slaves and wealth](Characters.md#recruitment-and-colony-wealth) · [Concentration and targeting](Casting.md#casting-and-rituals) · [中文更新要点](QuickStart.zh-Hans.md#旧档与战斗设置)
+
 ## Playing Core
 
 [Combat, critical hits and experimental health](Combat.md) · [Mod compatibility tables](Compatibility.md) · [兼容性常见问题](Compatibility.zh-Hans.md#常见问题)

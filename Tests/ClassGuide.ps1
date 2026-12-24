@@ -126,7 +126,7 @@ Write-GuideLine '[Passive switches and combat orders](Guides/Combat.md#passives-
 Write-GuideLine ''
 Write-GuideLine 'Wizard 1 can call one persistent **Unseen Servant** to fight fires, handle basic tasks, haul and clean. Right-click Gentle Repose or Silence to cast as a ritual. See [casting and rituals](Guides/Casting.md#casting-and-rituals) for component costs, target restrictions and walking into range.'
 Write-GuideLine
-Write-GuideLine 'Clerics start with three cantrips and five rank 1 spells. Learn higher prayers every odd Cleric level through 17, including a domain prayer, Gentle Repose and poison protection at 3, Greater Restoration at 9 and four tiers of resurrection starting at 5. See [Cleric magic](Guides/Healing.md#cleric-magic) for the full progression, ranges and healing rules.'
+Write-GuideLine 'Choose class cantrips separately from leveled spells. A level 1 Cleric can prepare four leveled spells. Higher prayers unlock at odd Cleric levels through 17, including Gentle Repose at 3 and Greater Restoration at 9. See [Cleric magic](Guides/Healing.md#cleric-magic) for the full progression, ranges and healing rules.'
 Write-GuideLine ''
 Write-GuideLine 'Wizard and Sorcerer unlock the first group at rank 1, Scorching Ray at 3 and Haste at 5. Eldritch Knight and Arcane Trickster unlock them at 3, 7 and 13. Other classes can contribute slots without granting spells. Select a source for Fire Bolt when both INT and CHA are available. Open Spellbook from Attributes or Spells to learn newly unlocked Scorching Ray and Haste. Existing casters keep their previously unlocked spells.'
 Write-GuideLine
@@ -177,9 +177,11 @@ foreach ($level in 1..10) {
 Write-GuideLine
 Write-GuideLine '## Base damage resistance'
 Write-GuideLine
-Write-GuideLine 'In the [experimental health mode](Guides/Combat.md#experimental-health), class health increases body part health and healing instead. The following describes the default.'
+Write-GuideLine 'In the [experimental health mode](Guides/Combat.md#experimental-health), base vitality scales body-part HP and healing instead. The following describes the default.'
 Write-GuideLine
-Write-GuideLine 'The overview combines Constitution and the protection from all class levels into a single base resistance. Both reduce the damage that passes through the other. For example, 20% resistance from Constitution and 25% from levels leave 80% × 75% = 60% incoming damage, or 40% base resistance.'
+Write-GuideLine 'Base vitality starts at 50. Each level adds class HP and the Constitution modifier, with a minimum gain of one per level. Tough and Fortitude add to the same pool. An unclassed pawn counts its Constitution modifier once.'
+Write-GuideLine
+Write-GuideLine 'Incoming damage is multiplied by **50 ÷ base vitality**. A level 20 Fighter with Constitution 16 and no HP feats has 50 + 124 + 60 = 234 vitality and 78.63% reduction. Injuries lower [current vitality](Guides/Characters.md#base-damage-resistance) for spell thresholds without weakening this reduction.'
 Write-GuideLine
 Write-GuideLine 'Barbarian levels give the most protection, followed by Fighter, Paladin and Ranger. Sorcerer and Wizard give the least. All other classes fall between those groups. Your first character level gives a larger increase. The planner previews the change before you commit.'
 Write-GuideLine

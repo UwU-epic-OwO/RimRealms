@@ -6,6 +6,10 @@
 
 如果殖民地里的小人也是一支《龙与地下城》冒险队，会发生什么？厨师学会了火球术，矿工变成熊守住大门。等你打退袭击才发现，对面的牧师还活着，正好招进来当医生。
 
+## [GitHub 发行版 v0.4.6](https://github.com/UwU-epic-OwO/RimRealms/releases/tag/v0.4.6)
+
+从旧版回来的玩家可以先看[存档与战斗设置](Guides/QuickStart.zh-Hans.md#旧档与战斗设置)。敌方法师默认能用「律令：死亡」，把敌方法术上限调到 6 环即可排除。关闭奴隶职业会永久清除其职业进度，切换前请备份。
+
 ## 选哪个模组？
 
 | 工坊页面 | 需要什么 | 加入哪些内容 |
@@ -28,9 +32,13 @@
 
 ## 和其他模组一起玩
 
-核心会读取其他模组的背景故事与动物数据，自动推算属性。已有种族模组的玩家可以先查[种族能力表](Guides/Compatibility.zh-Hans.md#开发版种族能力)。这些联动由核心提供，无需额外安装族裔。开发分支可能领先于工坊版，请核对[更新日志](https://github.com/UwU-epic-OwO/RimRealms/releases)。
+核心会读取其他模组的背景故事与动物数据，自动推算属性。已有种族模组的玩家可以先查[种族能力表](Guides/Compatibility.zh-Hans.md#种族能力)。这些联动由核心提供，无需额外安装族裔。本页以 GitHub 发行版为准。工坊版本请核对[更新日志](https://github.com/UwU-epic-OwO/RimRealms/releases)。
 
 [战斗与装备](Guides/Compatibility.zh-Hans.md#战斗与装备) · [生物与骑乘](Guides/Compatibility.zh-Hans.md#生物与骑乘) · [外观与动画](Guides/Compatibility.zh-Hans.md#外观与动画) · [反馈问题](https://github.com/UwU-epic-OwO/RimRealms/issues)
+
+## 开发方向
+
+第一阶段以维护为主，优先处理存档、施法、平衡和兼容性问题。第二阶段拟加入冒险者公会、契约、首领战和任务奖励魔法物品。目前可以游玩的是[怪物图鉴的远行任务](Guides/Bestiary.zh-Hans.md#远行与寻宝)。[公会方案](Design/GuildQuests.md)仍在讨论中。
 
 ## 更多资料
 

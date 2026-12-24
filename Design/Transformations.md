@@ -32,11 +32,11 @@ All transformations in the spellbook require concentration. The duration is one 
 | 4 | Polymorph | Replace all six scores with a beast’s. Suspend class actions and class stat bonuses. Enemies make a Wisdom save. |
 | 9 | Shapechange | Keep mental scores and training. Change bodies every six seconds. Changing shape cannot increase vitality or extend the original deadline. |
 | 9 | True Polymorph | Replace all scores for up to 24 colony hours. Choose a creature, including a human who can use the subject’s training. Hostile creatures make a Wisdom save. Creature targets only. |
-| 9 | Power Word Kill | At 100 vitality or less, kill the original creature outright. Otherwise deal 45 base necrotic damage. Death Ward negates one use. Hover over a valid target to preview the result. |
+| 9 | Power Word Kill | At 100 vitality or less, kill the original creature outright. Otherwise deal 56 necrotic damage. Death Ward negates one use. Hover over a valid target to preview the result. |
 
-Power Word Kill and Power Word Stun use the current form’s remaining vitality. For an untransformed creature, start with 50 × health scale. Add internal class hit points, including Tough and the Boon of Fortitude. Add the Constitution modifier for each level, with a minimum gain of one point per level. Multiply by RimWorld’s overall health percentage and round up. Constitution does not grant another damage reduction through this calculation.
+Power Word Kill and Power Word Stun use the current form’s remaining vitality. For an untransformed creature, multiply [base vitality](../Guides/Characters.md#base-damage-resistance) by native health scale and current health fraction, then round up. Experimental body HP is factored out of the scale. Constitution does not grant another damage reduction through this calculation.
 
-A level 20 Wizard with Constitution 12 has 152 vitality at full health. Tough raises that to 192. At half health those values fall to 76 and 96. A healthy Wizard with Constitution 10 and no durability feats has 132 vitality. At level 1 that Wizard has 56, up from 50 before training. Unclassed creatures retain 50 × health scale × current health fraction. The preview can change during warmup. The outcome is checked at release.
+A level 20 Wizard with Constitution 12 has 152 vitality at full health. Tough raises that to 192. At half health those values fall to 76 and 96. A healthy Wizard with Constitution 10 and no durability feats has 132 vitality. At level 1 that Wizard has 56, up from 50 before training. Unclassed creatures apply their Constitution modifier once. The preview can change during warmup. The outcome is checked at release.
 
 ## Damage and recovery
 

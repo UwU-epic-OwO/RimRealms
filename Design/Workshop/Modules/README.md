@@ -4,7 +4,7 @@ Extract the entire kit and open [index.html](index.html). Select the pack and la
 
 ## Updating the listings
 
-1. Use the new Ancestries copy when the Core build with Ratkin, Milira and Wolfein support ships.
+1. Core v0.4.6 includes the Ratkin, Milira and Wolfein integrations described in the Ancestries listing. See the [compatibility tables](../../../Guides/Compatibility.md).
 2. Both [Ancestries](https://steamcommunity.com/sharedfiles/filedetails/?id=3860654172) and [Bestiary](https://steamcommunity.com/sharedfiles/filedetails/?id=3860654502) require [RimRealms Core](https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979). Only Ancestries requires Biotech. Neither pack requires the other.
 3. Keep this promotional kit outside the game’s Mods directory. The player ZIPs include About/Preview.png.
 4. Use the six numbered images from Gallery or Gallery-ZH for the carousel. The last Bestiary slide shows optional mods.

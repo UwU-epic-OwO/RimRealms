@@ -6,7 +6,9 @@ Optional content pack for Biotech. See the [Core compatibility guide](Compatibil
 
 [Playable ancestries](#playable-ancestries) · [Lineages and abilities](#lineages-and-abilities)
 
-## Workshop ancestries in Core (development branch)
+<a id="workshop-ancestries-in-core-development-branch"></a>
+
+## Workshop ancestries in Core
 
 Install a race mod with its own dependencies. Core recognizes the actual race definition on existing and newly generated pawns. You can play these eleven homebrew traditions without RimRealms Ancestries or Bestiary. The original mods handle their bodies, visuals, factions, reproduction and existing abilities.
 
@@ -75,7 +77,7 @@ Starting choices, existing pawns, children and other mods’ own generation stay
 
 Open **Attributes → Ancestry** to compare powers and commit to a lineage. Use **Creature details** on the same page for anatomy, genes and damage defenses. A single-ancestry pawn starts with a working default. You can confirm it or choose a different path once, while undrafted and out of combat. Commitment is permanent. Gaining a class is optional for starting powers. Later unlocks use total character level across all classes.
 
-**Development build** · Committing a native Elf, Tiefling or Dragonborn changes its colors. Drow have dusky skin and pale hair. Switch back to original colors at the bottom of the active lineage page. Hybrids and other providers keep their own palettes. Active ember scales extend heat tolerance by 15°C for fire Dragonborn or 10°C for Infernal Tieflings. Cold Dragonborn gain 20°C of cold tolerance.
+Committing a native Elf, Tiefling or Dragonborn changes its colors. Drow have dusky skin and pale hair. Switch back to original colors at the bottom of the active lineage page. Hybrids and other providers keep their own palettes. Active ember scales extend heat tolerance by 15°C for fire Dragonborn or 10°C for Infernal Tieflings. Cold Dragonborn gain 20°C of cold tolerance.
 
 Adult aging slows from biological age 18. One adult biological year takes 6 normal years for an Elf, 4 for a Gnome, 3.5 for a Dwarf, 1.75 for a Halfling or Aasimar and 1.25 for a Tiefling. Hybrid children average the two genetic parents. The native roster has neutral metabolism except for Orcs and Goliaths at −1. Hybrid metabolism depends on the inherited genes.
 

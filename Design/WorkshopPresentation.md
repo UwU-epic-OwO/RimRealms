@@ -42,9 +42,9 @@ For future modules, retain the title lettering and the same framing. Change the 
 >
 > Yesterday, Mara cooked rice for six. Today she learned Fire Bolt. Tomorrow, someone should probably move the chemfuel.
 >
-> Build an adventuring party out of the colonists you already know. Pick a first class for free, earn experience through work and combat, and plan up to 20 levels across 12 classes and 48 subclasses. Your pawns keep their backstories, skills and passions. Now the raiders can bring a Cleric of their own.
+> Build an adventuring party out of the colonists you already know. Pick a first class for free, earn experience through work and combat, and plan up to 20 levels across 12 classes and 70 subclasses. Your pawns keep their backstories, skills and passions. Now the raiders can bring a Cleric of their own.
 >
-> **RimWorld 1.7** · Requires Harmony and Vanilla Expanded Framework · DLC optional
+> **RimWorld 1.7** · Requires Harmony · VEF and DLC optional
 >
 > **Start here** — Select a colonist and open **Attributes** to choose your first class. Prepare spells before drafting. Manually aimed fire can hit friends and set your base alight.
 

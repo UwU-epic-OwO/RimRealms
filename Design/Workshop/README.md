@@ -2,7 +2,7 @@
 
 ## Next Workshop update
 
-The Core and Ancestries descriptions announce Ratkin, Milira and Wolfein support. Use them when the matching Core build ships. Harmony is required and VEF is optional.
+The [v0.4.6 GitHub release](https://github.com/UwU-epic-OwO/RimRealms/releases/tag/v0.4.6) includes the Ratkin, Milira and Wolfein integrations in these descriptions. Check Steam availability separately. Harmony is required and VEF is optional.
 
 Use [English](Showcase/Workshop-English.txt) or [简体中文](Showcase/Workshop-ChineseSimplified.txt) for Core. Both link to [credits](Showcase/Credits.md). Open the [module preview](Modules/index.html) locally to copy the Ancestries and Bestiary descriptions.
 
