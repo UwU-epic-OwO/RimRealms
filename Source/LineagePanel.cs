@@ -16,7 +16,7 @@ internal sealed class InnateBook : Window
     }
     public override Vector2 InitialSize=>new(Math.Min(UI.screenWidth-32,940),Math.Min(UI.screenHeight-32,600));
     public override void DoWindowContents(Rect rect){
-        if(!owner.CanAdvance || !owner.HasBook){Close();return;}
+        if(!owner.CanCommandHero || !owner.HasBook){Close();return;}
         owner.PawnStyle.Paint(rect.size);
         Widgets.Label(new Rect(36,24,rect.width-75,32),DisplayText.Get(owner.HeritageName+"   ·   Innate spells"));
         book.Draw(new Rect(36,64,rect.width-72,rect.height-102));
@@ -128,7 +128,7 @@ public sealed partial class AttributeTab
         finally{Widgets.EndScrollView();Text.WordWrap=false;GUI.color=Color.white;}
         float bottom=area.yMax-40;
         OverviewRule(x,bottom-6,w);
-        if(!locked && c.CanAdvance){
+        if(!locked && c.CanCommandHero){
             bool ready=c.CanChoosePath;
             var apply=new Rect(x,bottom,w,38);
             OverviewWash(apply,ready && Mouse.IsOver(apply)?Selected:Panel);

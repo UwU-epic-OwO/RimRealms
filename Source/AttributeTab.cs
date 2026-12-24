@@ -39,7 +39,7 @@ public sealed partial class AttributeTab : ITab
     public override bool IsVisible => SelThing is Pawn p && (RimDndMod.Enabled(p) || p is SummonedPawn) && p.GetComp<OriginComp>() != null;
     protected override void UpdateSize()
     {
-        bool hero=SelThing is Pawn p && p.IsFreeNonSlaveColonist && p.GetComp<OriginComp>()?.Active==true;
+        bool hero=SelThing is Pawn p && p.IsFreeColonist && p.GetComp<OriginComp>()?.Active==true;
         size=new Vector2(Math.Min(hero?1010:876,UI.screenWidth-28),Math.Min(hero?700:574,Math.Max(326,PaneTopY-48)));
     }
     static void Label(float x,float y,float w,float h,string text,Color color,
@@ -97,7 +97,7 @@ public sealed partial class AttributeTab : ITab
     internal void DrawPawn(Pawn pawn,Vector2 size)
     {
         if(pawn.GetComp<OriginComp>() is not OriginComp comp)return;
-        if(comp.Active && pawn.IsFreeNonSlaveColonist){
+        if(comp.Active && pawn.IsFreeColonist){
             CharacterSheet.DrawTab(pawn,size);
             return;
         }

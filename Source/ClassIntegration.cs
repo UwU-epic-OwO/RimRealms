@@ -32,7 +32,31 @@ public sealed partial class OriginComp
     public int Wizard => build?.Wizard ?? 0;
     internal bool HasClassLevels => build?.Level > 0;
     public bool Active => HasClassLevels && RimDndMod.Included(Caster);
-    public bool CanAdvance => suspendedClass==null && Caster.Spawned && Caster.IsFreeNonSlaveColonist &&
+    internal static void ApplySlaveRule(){
+        if(RimDndMod.Settings?.slaveClasses!=false)return;
+        foreach(var p in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive.ToArray())
+            if(p.Faction==Faction.OfPlayer && p.IsSlave)p.GetComp<OriginComp>()?.CheckSlaveClass();
+    }
+
+    internal void CheckSlaveClass(){
+        if(RimDndMod.Settings?.slaveClasses!=false || Caster.Faction!=Faction.OfPlayer || !Caster.IsSlave ||
+           (!HasClassLevels && !ClassSuspended && adventurerLevel==0))return;
+        CancelCast();
+        EndConcentration();
+        HandlerLost();
+        RestoreClassRecord(null);
+        adventurerLevel=0;
+        extraTechniques=null;
+        favoriteTechnique=-1;
+        toLearn=unprepared=null;
+        ResetPreparation();
+        if(origin!=null)ApplySpent(origin);
+        Invalidate();
+    }
+
+    // RimWorld includes secure colony slaves here and excludes prisoners, guests and rebels.
+    public bool CanAdvance => CanCommandHero && (!Caster.IsSlave || RimDndMod.Settings.slaveClasses);
+    internal bool CanCommandHero => suspendedClass==null && Caster.Spawned && Caster.IsFreeColonist &&
         Caster.RaceProps.Humanlike && !Caster.Dead && RimDndMod.Included(Caster);
     internal bool Capped => build?.Level>=20;
     internal bool Earned => !Capped && Build.XP>=Build.Cost;
@@ -204,6 +228,7 @@ public sealed partial class OriginComp
     }
     public override void CompTickInterval(int delta)
     {
+        if(HasClassLevels && !RimDndMod.Settings.slaveClasses)CheckSlaveClass();
         if(warrenEnd!=0 || howlEnd!=0 || folkEnd!=0)ExpireAllied();
         if(haloEnabled || HaloLit || LanternActive)UpdateHalo();
         TickConditions();
@@ -296,14 +321,14 @@ public sealed partial class OriginComp
                 defaultLabel=DisplayText.Get("Revert"),defaultDesc=DisplayText.Get(FormTitle+"\nReturn to your own body. Spent resources are not restored."),
                 icon=DivineArt.Icon(60),groupable=false,action=DismissForm
             };
-        if(BorrowedPowers && Caster.IsFreeNonSlaveColonist){
+        if(BorrowedPowers && Caster.IsFreeColonist){
             if(HasShapeBreath)yield return ShapeBreathCommand();
             if(FormFlightRange>0)yield return BorrowedFlight();
             if(HazeFor(FormRace)!=null)yield return HazeCommand();
             if(AlphaFormCommand() is Gizmo alphaPower)yield return alphaPower;
             if(MenagerieCommand() is Gizmo menagerie)yield return menagerie;
         }
-        if(ChangingShape && Caster.IsFreeNonSlaveColonist){
+        if(ChangingShape && Caster.IsFreeColonist){
             var shift=new Command_Action{
                 defaultLabel=DisplayText.Get("Change shape"),defaultDesc=DisplayText.Get("Assume a different body. Keep the remaining duration and at most your current vitality."),
                 icon=DivineArt.Icon(59),groupable=false,action=()=>ChooseForm("shapechange",id=>ChangeShape(id))
@@ -312,7 +337,7 @@ public sealed partial class OriginComp
             else if(CastingSpell || Caster.stances?.stunner?.Stunned==true)shift.Disable("Busy or stunned.");
             yield return shift;
         }
-        if(!CanAdvance || LostTraining) yield break;
+        if(!CanCommandHero || LostTraining) yield break;
         if(!Active && RimDndMod.Settings.mode==WorldMode.ClassesOnly && MayEditScores(false)){
             var ability=new Command_Action{
                 defaultLabel=DisplayText.Get("Edit scores"),defaultDesc=DisplayText.Get("Prepare base scores before choosing a class."),
@@ -333,7 +358,7 @@ public sealed partial class OriginComp
                 action=()=>Find.WindowStack.Add(new SheetWindow(Caster))
             };
         }
-        if(!Active || Earned || Find.Selector.SingleSelectedThing==Caster)
+        if(CanAdvance && (!Active || Earned || Find.Selector.SingleSelectedThing==Caster))
             yield return new Command_Action {
                 defaultLabel=DisplayText.Get(!Active ? "Choose class" : Earned ? "Level up" : "Classes"),
                 defaultDesc=DisplayText.Get(Active ? "Open the class planner. Review features and plan your next level." :

@@ -17,6 +17,7 @@ public sealed class SetupControls : GameComponent
     bool hazardEra;
     internal static bool HazardsEnabled=>RimDndMod.Settings?.legacySaves==true ||
         Current.Game?.GetComponent<SetupControls>()?.hazardEra==true;
+    public override void LoadedGame()=>OriginComp.ApplySlaveRule();
     public override void StartedNewGame(){
         bodyHealth=RimDndMod.Settings?.newColonyHealth==true;
         hazardEra=true;
@@ -33,10 +34,17 @@ internal static class CreationStrip
     static readonly FieldInfo Index=AccessTools.Field(typeof(Page_ConfigureStartingPawns),"curPawnIndex");
     static CreationStrip(){
         var patch=new Harmony("rimrealms.character");
+        patch.Patch(AccessTools.Method(typeof(Pawn_GuestTracker),nameof(Pawn_GuestTracker.SetGuestStatus)),
+            postfix:new HarmonyMethod(typeof(CreationStrip),nameof(AfterGuestStatus)));
         patch.Patch(AccessTools.Method(typeof(Page_ConfigureStartingPawns),"DoWindowContents"),
             postfix:new HarmonyMethod(typeof(CreationStrip),nameof(AfterPage)));
         patch.Patch(AccessTools.Method(typeof(BackstoryDef),nameof(BackstoryDef.FullDescriptionFor)),
             postfix:new HarmonyMethod(typeof(CreationStrip),nameof(AfterStory)));
+    }
+
+    static void AfterGuestStatus(Pawn ___pawn){
+        if(RimDndMod.Settings?.slaveClasses==false && ___pawn.Faction==Faction.OfPlayer && ___pawn.IsSlave)
+            ___pawn.GetComp<OriginComp>()?.CheckSlaveClass();
     }
 
     internal static Pawn Candidate(Page_ConfigureStartingPawns page){
@@ -251,6 +259,17 @@ internal sealed class RulesPanel
                             Note(family.Summary(o));
                         }
                     }
+                }
+                if(ModsConfig.IdeologyActive){
+                    bool allow=o.slaveClasses;
+                    Toggle("RRHelp_slaveClasses","RRSlaveClasses".Translate().ToString(),ref allow);
+                    if(allow)o.slaveClasses=true;
+                    else if(o.slaveClasses)Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
+                        "RRSlaveClassRemoval".Translate(),()=>{
+                            o.slaveClasses=false;
+                            if(o==RimDndMod.Settings && Current.ProgramState==ProgramState.Playing)
+                                OriginComp.ApplySlaveRule();
+                        },true));
                 }
                 o.raiderFrequency=Select("RRHelp_raiderFrequency","Adventurers among eligible raiders",o.raiderFrequency,"Off","1 in 10","1 in 5","Half");
                 Note("Small raids are exempt. Adventurers scale with the strongest classed adults on the map, within the raid budget.");

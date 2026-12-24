@@ -70,7 +70,7 @@ public sealed partial class OriginComp
         !target.DivinationHidden && (PainfulMemories(p).Any() || CanCondition(p,Rewrite.Loyalty) || CanCondition(p,Rewrite.Resistance) ||
             CanCondition(p,Rewrite.Recruit) || CanCondition(p,Rewrite.Will) || CanCondition(p,Rewrite.Suppression));
     bool CanCondition(Pawn p,Rewrite mode){
-        if(!Caster.IsFreeNonSlaveColonist || p.guest==null || !p.RaceProps.Humanlike || p.IsMutant ||
+        if(!Caster.IsFreeColonist || p.guest==null || !p.RaceProps.Humanlike || p.IsMutant ||
             p.IsSubhuman || p.IsWildMan() || p.IsQuestLodger() || p==Caster || p.Dead || !p.Spawned ||
             p.Map!=Caster.Map || p.Downed || p.InMentalState || !p.Awake())return false;
         if(mode==Rewrite.Suppression)return ModsConfig.IdeologyActive && p.IsSlaveOfColony &&

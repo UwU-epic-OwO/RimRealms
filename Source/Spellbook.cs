@@ -149,7 +149,7 @@ public sealed partial class OriginComp
         return true;
     }
     internal void OpenBook(){
-        if(!HasBook || !CanAdvance)return;
+        if(!HasBook || !CanCommandHero)return;
         if(Active)CharacterSheet.Open(Caster,SheetPage.Book);
         else Find.WindowStack.Add(new InnateBook(this));
     }

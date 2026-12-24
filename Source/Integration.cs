@@ -23,6 +23,7 @@ public sealed class Options : ModSettings
     public Dictionary<string,int> monsterChoices=new();
     public Dictionary<string,int> ancestryChoices=new();
     public bool pointBuy=true;
+    public bool slaveClasses=true;
     public int raiderFrequency=2;
     public int buyBudget=27;
     public ScoreAccess setupAccess=ScoreAccess.Unlimited,joinAccess=ScoreAccess.Once;
@@ -38,6 +39,7 @@ public sealed class Options : ModSettings
         foodSaves=source.foodSaves;woundSaves=source.woundSaves;outbreakSaves=source.outbreakSaves;
         blastSaves=source.blastSaves;trapSaves=source.trapSaves;
         forceSaves=source.forceSaves;lanceSaves=source.lanceSaves;legacySaves=source.legacySaves;
+        slaveClasses=source.slaveClasses;
         raiderFrequency=source.raiderFrequency;
         monsterSites=source.monsterSites;
         caravanMonsters=source.caravanMonsters;
@@ -73,6 +75,7 @@ public sealed class Options : ModSettings
         Scribe_Values.Look(ref legacySaves,"rrLegacySaves");
         Scribe_Values.Look(ref mappedFormsOnly,"rrMappedFormsOnly",false);
         Scribe_Values.Look(ref newColonyHealth,"rrNewColonyHealth");
+        Scribe_Values.Look(ref slaveClasses,"rrSlaveClasses",true);
         Scribe_Values.Look(ref raiderFrequency,"rrRaiderFrequency",2);
         raiderFrequency=Math.Clamp(raiderFrequency,0,3);
         Scribe_Values.Look(ref ancestryFactions,"rrAncestryFactions",true);
@@ -127,6 +130,7 @@ public sealed class RimDndMod : Mod
     public override void WriteSettings()
     {
         base.WriteSettings();
+        if(Current.ProgramState==ProgramState.Playing)OriginComp.ApplySlaveRule();
         if(ModsConfig.IsActive("rimrealms.bestiary"))Bestiary.SyncWildlife();
         if(ModsConfig.BiotechActive && ModsConfig.IsActive("rimrealms.ancestors"))AncestryGeneration.Refresh();
         Refresh();

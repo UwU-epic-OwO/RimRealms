@@ -15,7 +15,7 @@ public sealed partial class OriginComp
     internal Dictionary<TrayKind,Vector2> TrayScroll=>trayOffsets??=new();
 
     internal static OriginComp[] TraySelection()=>Find.Selector.SelectedPawns
-        .Select(p=>p.GetComp<OriginComp>()).Where(c=>c!=null && (c.Active || c.HeritageName!=null) && c.CanAdvance).ToArray();
+        .Select(p=>p.GetComp<OriginComp>()).Where(c=>c!=null && (c.Active || c.HeritageName!=null) && c.CanCommandHero).ToArray();
 
     sealed class TrayCommand : Command_Action
     {
@@ -28,7 +28,7 @@ public sealed partial class OriginComp
     TrayKind[] trayKinds;
     internal IEnumerable<Gizmo> TrayGizmos()
     {
-        if(!CanAdvance || !Active && HeritageName==null)yield break;
+        if(!CanCommandHero || !Active && HeritageName==null)yield break;
         var current=(Build,Build.Level,extraTechniques?.Count??0,HeritageName,HasForm,ReplacesFire);
         if(trayKinds==null || trayKey!=current){
             trayKinds=Actions().Select(a=>a.Kind).Concat(HasBook?new[]{TrayKind.Spells}:Array.Empty<TrayKind>()).Distinct().OrderBy(k=>k).ToArray();
@@ -130,7 +130,7 @@ internal sealed class CombatTray : Window
     public override void WindowUpdate()
     {
         base.WindowUpdate();
-        if(!owner.CanAdvance || !owner.Active && owner.HeritageName==null || Actor.Map!=Find.CurrentMap || !Find.Selector.IsSelected(Actor))
+        if(!owner.CanCommandHero || !owner.Active && owner.HeritageName==null || Actor.Map!=Find.CurrentMap || !Find.Selector.IsSelected(Actor))
         {
             Close();return;
         }

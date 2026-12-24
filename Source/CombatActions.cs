@@ -46,13 +46,13 @@ public sealed partial class OriginComp
     internal bool Reserve(string id)=>reserves!=null && reserves.TryGetValue(id,out bool r)?r:id is "shield" or "armor";
     internal void SetReserve(string id,bool value)=>(reserves??=new())[id]=value;
     // The player policy gate lives here. A future raider controller can supply its own orders.
-    internal bool CanAutomate=>!LostTraining && CanAdvance && !pausedAutomation && Caster.Drafted && (Ready || !Active && HeritageReady) && Caster.stances?.stunner?.Stunned!=true;
+    internal bool CanAutomate=>!LostTraining && CanCommandHero && !pausedAutomation && Caster.Drafted && (Ready || !Active && HeritageReady) && Caster.stances?.stunner?.Stunned!=true;
     internal bool Auto(string id,int minimum=1,bool last=false)=>
         CanAutomate && Mode(id)!=AutoMode.Off && (int)Mode(id)>=minimum && (!last || !Reserve(id));
 
     internal IEnumerable<CombatAction> Actions()
     {
-        if(!CanAdvance || LostTraining)yield break;
+        if(!CanCommandHero || LostTraining)yield break;
         if(HeritageName!=null && !HasForm){
             foreach(var a in FolkActions())yield return a;
             foreach(var a in JoeActions())yield return a;

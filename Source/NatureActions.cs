@@ -186,7 +186,7 @@ public sealed partial class OriginComp
     }
 
     void ProtectWithWords(ref DamageInfo hit,ref bool absorbed){
-        if(!Caster.IsFreeNonSlaveColonist || !DirectImpact(hit) || hit.Instigator is not Pawn foe || !foe.HostileTo(Caster))return;
+        if(!Caster.IsFreeColonist || !DirectImpact(hit) || hit.Instigator is not Pawn foe || !foe.HostileTo(Caster))return;
         float before=hit.Amount;
         if(Active && !LostTraining)CuttingWords(ref hit,ref absorbed);
         if(absorbed || hit.Amount<before)return;

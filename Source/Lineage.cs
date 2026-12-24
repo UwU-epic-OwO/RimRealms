@@ -59,7 +59,7 @@ public sealed partial class OriginComp
         }
     }
     internal bool HasHeritage(string name)=>!HasForm && HeritageName==name;
-    internal bool HeritageReady=>CanAdvance && !HasForm && !Caster.Downed && !Caster.InMentalState &&
+    internal bool HeritageReady=>CanCommandHero && !HasForm && !Caster.Downed && !Caster.InMentalState &&
         Caster.Awake() && Caster.stances?.stunner?.Stunned!=true;
     static readonly string[] tordune={"Tordune"};
     static readonly string[] joeWood={"Wood"},joeDark={"Drow"},joeRed={"Red"};

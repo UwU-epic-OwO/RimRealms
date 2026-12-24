@@ -4,6 +4,9 @@
   <RRHelp_ancestryFactions>海盗、外来者或部落派系生成符合条件的成年基准人时，RimRealms 有20%的概率尝试从已启用的族裔中抽取一种。已有角色和指定异种类型的角色不受影响。关闭后，其他模组的派系生成规则仍然生效。</RRHelp_ancestryFactions>
   <RRHelp_ancestrySources>展开列表，可为派系成员的每种族裔选择来源模组。RimRealms 先抽取族裔，再从中抽取具体变种，因此增加变种不会提高该族裔的出现率。</RRHelp_ancestrySources>
   <RRHelp_ancestryChoice>“自动”将已有兼容模组提供的族裔交给该模组的派系规则处理，其余族裔使用 RimRealms 版本。“RimRealms”只用本模组版本，“仅外部”只用其他模组的兼容变种，找不到时跳过该族裔。“两者”会从所有可用版本中抽取。“关闭”仅将该族裔移出 RimRealms 的派系抽取范围。</RRHelp_ancestryChoice>
+  <RRSlaveClasses>允许殖民地奴隶拥有职业</RRSlaveClasses>
+  <RRHelp_slaveClasses>殖民地奴隶可保留或选择职业并获得经验。关闭后，现有奴隶、读档时的奴隶和新收的奴隶都会永久失去职业。囚犯和招募为自由殖民者的角色不受影响。</RRHelp_slaveClasses>
+  <RRSlaveClassRemoval>确定移除殖民地奴隶的职业吗？这项全局设置会清除他们的等级、经验、职业选择及职业带来的属性提升。关闭期间载入其他存档时也会生效。重新开启后可以重新选择职业，但无法恢复已失去的进度。</RRSlaveClassRemoval>
   <RRHelp_raiderFrequency>“关闭”会停用普通敌袭中的冒险者，并停止生成新的冒险者营地任务。其余选项分别以符合条件的袭击者中有十分之一、五分之一或一半拥有职业为目标。袭击点数不足时人数可能更少，任务引发的袭击不受影响。</RRHelp_raiderFrequency>
   <RRHelp_monsterWildlife>允许图鉴中由 RimRealms 提供的动物作为普通野生动物出现在适宜的生物群系中。其他模组仍自行决定其动物的分布。关闭后，地图上已有的动物会保留。</RRHelp_monsterWildlife>
   <RRHelp_monsterVisitors>允许成群的怪物在栖息环境和温度适宜时路过地表殖民地。地图上有活跃的敌对威胁或已有同种野生怪物时，该种怪物不会来访。</RRHelp_monsterVisitors>
