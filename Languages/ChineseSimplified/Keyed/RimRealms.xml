@@ -4747,4 +4747,11 @@
   <RR_FocusLost>专注中断 · {0}</RR_FocusLost>
   <RR_FocusStatus>专注中 · {0}</RR_FocusStatus>
   <RR_KeepFocus>保持当前专注</RR_KeepFocus>
+  <RR_BodySetting>实验性身体部位生命值（仅限新殖民地）</RR_BodySetting>
+  <RRHelp_newColonyHealth>仅对新殖民地生效，选择随存档保留。用身体部位生命值和治疗量加成代替活力减伤，倍率为基础活力除以50。重选职业时会调整伤势，以尽量保持各部位的受伤比例。其他健康模组可能叠加这些倍率。</RRHelp_newColonyHealth>
+  <RR_BodyWarning>实验性功能。移除本模组或更换健康模组前请备份存档，否则受伤部位的伤势可能超过正常上限。更改此默认选项不会影响已有殖民地。</RR_BodyWarning>
+  <RR_BodyOn>当前殖民地使用实验性身体部位生命值。</RR_BodyOn>
+  <RR_BodyOff>当前殖民地使用活力减伤。</RR_BodyOff>
+  <RR_BodyFactor>部位生命值 ×{0}</RR_BodyFactor>
+  <RR_BodyTip>部位生命值与治疗量 ×{0}\n以基础活力除以50作为身体生命值倍率，取代活力减伤。法术判定只计算一次该加成。</RR_BodyTip>
 </LanguageData>

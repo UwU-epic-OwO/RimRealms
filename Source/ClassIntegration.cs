@@ -141,6 +141,7 @@ public sealed partial class OriginComp
     }
     internal void Invalidate()
     {
+        if(SetupControls.BodyHealth)SyncBody();
         foreach(var stat in Registry.Affected) stat.Worker.ClearCacheForThing(parent);
         StatDefOf.MarketValue.Worker.ClearCacheForThing(parent);
     }

@@ -4747,4 +4747,11 @@
   <RR_FocusLost>Concentration broken · {0}</RR_FocusLost>
   <RR_FocusStatus>Concentrating · {0}</RR_FocusStatus>
   <RR_KeepFocus>Keeping current concentration</RR_KeepFocus>
+  <RR_BodySetting>Experimental body HP for new colonies</RR_BodySetting>
+  <RRHelp_newColonyHealth>New colonies only. Replaces vitality damage reduction with body part HP and scaled healing. The choice stays with the save. Each part scales by base vitality divided by 50. Respecs adjust injury severity to keep roughly the same fraction of HP missing. Other health mods may multiply these effects.</RRHelp_newColonyHealth>
+  <RR_BodyWarning>Experimental. Back up your save before removing RimRealms or changing health mods. Injured limbs may exceed their normal limits. Changing this default does not switch an existing colony.</RR_BodyWarning>
+  <RR_BodyOn>This colony uses experimental body HP.</RR_BodyOn>
+  <RR_BodyOff>This colony uses vitality damage reduction.</RR_BodyOff>
+  <RR_BodyFactor>Body HP ×{0}</RR_BodyFactor>
+  <RR_BodyTip>Body HP and healing ×{0}\nBase vitality divided by 50 scales the body instead of reducing damage. Spell thresholds count this bonus once.</RR_BodyTip>
 </LanguageData>

@@ -73,6 +73,52 @@ public sealed partial class OriginComp
         }
     }
 
+    internal void ProbeOldBody(Action<bool,string> check){
+        var torso=Caster.RaceProps.body.corePart;
+        var wound=Caster.health.hediffSet.hediffs.OfType<Hediff_Injury>().First(h=>h.Part==torso);
+        check(SetupControls.BodyHealth && recordedBodyPool==InternalVitality && Wizard==16,
+            "Legacy opt-in and class restored, vitality "+recordedBodyPool);
+        check(Math.Abs(wound.Severity/torso.def.GetMaxHealth(Caster)-8.36f/93f)<.002f,
+            "Legacy torso wound preserved "+wound.Severity+" / "+torso.def.GetMaxHealth(Caster));
+    }
+
+    internal void ProbeBody(Action<bool,string> check,bool reload){
+        var p=Caster;
+        var set=p.health.hediffSet;
+        var arm=set.GetNotMissingParts().First(b=>b.def.defName=="Arm");
+        float Max()=>arm.def.GetMaxHealth(p);
+        float Fraction()=>set.hediffs.OfType<Hediff_Injury>().Where(h=>h.Part==arm).Sum(h=>h.Severity)/Max();
+        check(SetupControls.BodyHealth && !RimDndMod.Settings.newColonyHealth,"Save opts in independently of default");
+        if(reload){
+            check(Build.Level==1 && recordedBodyPool==InternalVitality && Math.Abs(Fraction()-.8f)<.01f &&
+                !p.Dead && !set.PartIsMissing(arm),"Injured pawn after reload "+Fraction()+" of "+Max());
+            return;
+        }
+        if(p.Drafted)p.drafter.Drafted=false;
+        var scores=GeneratedScores().Scores.ToArray();
+        void Change(Progression next){build=next;ApplySpent(origin);Invalidate();}
+        Change(AdventurerDraft(C.Barbarian,20,false,scores));
+        check(UnifiedIncomingDamageFactor==1 && Math.Abs(BodyMultiplierFor(p)-InternalVitality/50f)<.001f &&
+            Math.Abs(CurrentVitality-InternalVitality)<=1,"One vitality multiplier, no extra resistance or spell scaling");
+        var injury=(Hediff_Injury)HediffMaker.MakeHediff(HediffDefOf.Cut,p,arm);
+        injury.Severity=Max()*.8f;
+        p.health.AddHediff(injury,arm);
+        float initial=Max();
+        check(Fraction()>.79f && !p.Downed,"Injured Barbarian "+injury.Severity+" / "+initial);
+        adventurerLevel=20;
+        check(CommitRecruit(AdventurerDraft(C.Wizard,20,false,scores)),"Rebuild into Wizard");
+        check(Max()<initial && Math.Abs(Fraction()-.8f)<.01f && !set.PartIsMissing(arm),"Wounded Wizard "+injury.Severity+" / "+Max());
+        float prior=injury.Severity;
+        check(HealWounds(p,1) && Math.Abs(prior-injury.Severity-BodyMultiplierFor(p))<.001f,"Scaled injury healing");
+        injury.Severity=prior;
+        Change(AdventurerDraft(C.Wizard,1,false,scores));
+        check(prior>Max() && !p.Dead && !set.PartIsMissing(arm) && Math.Abs(Fraction()-.8f)<.01f,
+            "Level loss "+injury.Severity+" / "+Max());
+        Change(null);
+        check(!p.Dead && !set.PartIsMissing(arm) && Math.Abs(Fraction()-.8f)<.01f,"Class removed "+injury.Severity+" / "+Max());
+        Change(AdventurerDraft(C.Wizard,1,false,scores));
+    }
+
     void ProbeTouchAndFocus(Action<bool,string> check){
         build=AdventurerDraft(C.Wizard,20,false,GeneratedScores().Scores);
         Invalidate();
@@ -134,6 +180,7 @@ public sealed partial class OriginComp
         CharacterSheet.Open(Caster,SheetPage.Scores);
     }
     internal void ProbeBalance(Action<bool,string> check){
+        check(!SetupControls.BodyHealth,"Unmarked old save keeps resistance");
         var settings=RimDndMod.Settings;
         int oldPercent=settings.enemyLevelPercent,oldActivity=settings.enemyAbilityActivity,oldCap=settings.enemySpellCap;
         Pawn test=null;

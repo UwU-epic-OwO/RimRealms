@@ -45,10 +45,12 @@ public sealed partial class ClassWindow : Window
         }
         return gain;
     }
+    static string BodyPreview(int from,int to)=>"RR_BodyFactor".Translate((1+from/50f).ToString("0.##")).ToString()+" → ×"+(1+to/50f).ToString("0.##");
     string ResistancePreview(int level,PathClass next)
     {
         int points=0;
         for(int k=1;k<level;k++)points+=PreviewGain(k,order[k]);
+        if(SetupControls.BodyHealth)return BodyPreview(level==1?conMod:points,points+PreviewGain(level,next));
         return $"{ResistanceLabel}   {Progression.Resistance(level==1?conMod:points):0.##%} → {Progression.Resistance(points+PreviewGain(level,next)):0.##%}";
     }
     readonly PathClass?[] choices=new PathClass?[21];

@@ -70,7 +70,7 @@ internal sealed class ClassOverview
         Text.WordWrap=true;
         if(training){Features(area);return;}
         float left=Math.Min(320,area.width*.36f);
-        Line(new(area.x+4,area.y,left,30),$"Base resistance   {1-comp.UnifiedIncomingDamageFactor:0.##%}",Gold);
+        Line(new(area.x+4,area.y,left,30),SetupControls.BodyHealth?"RR_BodyFactor".Translate((comp.InternalVitality/50f).ToString("0.##")).ToString():$"Base resistance   {1-comp.UnifiedIncomingDamageFactor:0.##%}",Gold);
         TooltipHandler.TipRegion(new Rect(area.x,area.y,left,30),comp.VitalityTip);
         ClassWindow.OverviewRule(area.x,area.y+33,left);
         ClassList(new Rect(area.x,area.y+39,left,area.height-39));

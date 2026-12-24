@@ -12,12 +12,25 @@ namespace RimDND;
 public sealed class SetupControls : GameComponent
 {
     public SetupControls(Game game){}
-    bool hazardEra;
+    bool hazardEra,bodyHealth;
+    internal static bool BodyHealth=>Current.Game?.GetComponent<SetupControls>()?.bodyHealth==true;
+    internal void SyncBodies(){
+        if(!bodyHealth)return;
+        foreach(var p in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive.ToArray())
+            p.GetComp<OriginComp>()?.SyncBody();
+    }
     internal static bool HazardsEnabled=>RimDndMod.Settings?.legacySaves==true ||
         Current.Game?.GetComponent<SetupControls>()?.hazardEra==true;
-    public override void LoadedGame()=>OriginComp.ApplySlaveRule();
-    public override void StartedNewGame()=>hazardEra=true;
-    public override void ExposeData()=>Scribe_Values.Look(ref hazardEra,"rrHazardEra",false);
+    public override void LoadedGame(){SyncBodies();OriginComp.ApplySlaveRule();}
+    public override void StartedNewGame(){
+        hazardEra=true;
+        bodyHealth=RimDndMod.Settings?.newColonyHealth==true;
+        SyncBodies();
+    }
+    public override void ExposeData(){
+        Scribe_Values.Look(ref hazardEra,"rrHazardEra",false);
+        Scribe_Values.Look(ref bodyHealth,"rrBodyHealth",false);
+    }
 }
 
 [StaticConstructorOnStartup]
@@ -327,7 +340,10 @@ internal sealed class RulesPanel
                 Note("After exposure, resist food poisoning at DC 12, wound infection at DC 14 or an outbreak at DC 16. Treatment and immunity still matter.");
                 Toggle("RRHelp_legacySaves","Also apply these saves to older colonies",ref o.legacySaves);
                 Note("Colonies started before this update keep their original rules unless this option is enabled.");
-                Note("Start with 50 vitality. Class levels add hit points and your Constitution modifier per level. Unclassed pawns count once. Base vitality reduces incoming damage after wards and armor. Injuries reduce current vitality for spell checks.");
+                Toggle("RRHelp_newColonyHealth","RR_BodySetting".Translate().ToString(),ref o.newColonyHealth);
+                Note("RR_BodyWarning".Translate().ToString());
+                if(Current.ProgramState==ProgramState.Playing)Note((SetupControls.BodyHealth?"RR_BodyOn":"RR_BodyOff").Translate().ToString());
+                if(!SetupControls.BodyHealth)Note("Start with 50 vitality. Class levels add hit points and your Constitution modifier per level. Unclassed pawns count once. Base vitality reduces incoming damage after wards and armor. Injuries reduce current vitality for spell checks.");
             }else{
                 o.theme=(SheetTheme)Select("RRHelp_theme","Default theme",(int)o.theme,"Moonrise","Ember","Classic");
                 Toggle("RRHelp_showSaveText","Show saving throw results above pawns",ref o.showSaveText);

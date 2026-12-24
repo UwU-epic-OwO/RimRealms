@@ -73,6 +73,7 @@ internal static class CombatConversions
     static CombatConversions(){
         var h=new Harmony("rimrealms.combatconversion");
         HarmonyMethod Hook(string name)=>new HarmonyMethod(typeof(CombatConversions),name);
+        h.Patch(AccessTools.PropertyGetter(typeof(Pawn),nameof(Pawn.HealthScale)),postfix:Hook(nameof(Health)));
         h.Patch(AccessTools.Method(typeof(Projectile),"CanHit",new[]{typeof(Thing)}),postfix:Hook(nameof(Vanilla)));
         h.Patch(AccessTools.DeclaredMethod(typeof(Bullet),"Impact",new[]{typeof(Thing),typeof(bool)}),
             prefix:Hook(nameof(BeginVanilla)),finalizer:Hook(nameof(EndImpact)));
@@ -98,6 +99,9 @@ internal static class CombatConversions
             h.Patch(check,postfix:Hook(nameof(Extended)));
             CEFlight=true;
         }catch(Exception e){Log.Warning("[RimRealms] CE ranged evasion unavailable. "+e.Message);}
+    }
+    static void Health(Pawn __instance,ref float __result){
+        if(SetupControls.BodyHealth)__result*=OriginComp.BodyMultiplierFor(__instance);
     }
     static void Vanilla(Projectile __instance,Thing __0,ref bool __result){
         if(__result && __instance is Bullet and not ArcaneBolt && __0 is Pawn p)

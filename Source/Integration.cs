@@ -15,7 +15,7 @@ public sealed class Options : ModSettings
     public WorldMode mode;
     public bool heroicRolls,rollSpecies;
     public CombatScope criticals=CombatScope.All,evasion=CombatScope.All;
-    public bool mappedFormsOnly;
+    public bool newColonyHealth,mappedFormsOnly;
     public bool foodSaves=true,woundSaves=true,outbreakSaves=true;
     public bool blastSaves=true,trapSaves=true,lanceSaves=true,forceSaves=true,legacySaves;
     public bool overlapDragons=false,wildDragons=true,ancestryFactions=true;
@@ -40,6 +40,7 @@ public sealed class Options : ModSettings
         return copy;
     }
     internal void Use(Options source){
+        newColonyHealth=source.newColonyHealth;
         mappedFormsOnly=source.mappedFormsOnly;
         criticals=source.criticals;evasion=source.evasion;
         foodSaves=source.foodSaves;woundSaves=source.woundSaves;outbreakSaves=source.outbreakSaves;
@@ -82,6 +83,7 @@ public sealed class Options : ModSettings
         Scribe_Values.Look(ref forceSaves,"rrForceSaves",true);
         Scribe_Values.Look(ref lanceSaves,"rrLanceSaves",true);
         Scribe_Values.Look(ref legacySaves,"rrLegacySaves");
+        Scribe_Values.Look(ref newColonyHealth,"rrNewColonyHealth",false);
         Scribe_Values.Look(ref mappedFormsOnly,"rrMappedFormsOnly",false);
         Scribe_Values.Look(ref slaveClasses,"rrSlaveClasses",true);
         Scribe_Values.Look(ref raiderFrequency,"rrRaiderFrequency",2);
@@ -146,6 +148,7 @@ public sealed class RimDndMod : Mod
         if(ModsConfig.IsActive("rimrealms.bestiary"))Bestiary.SyncWildlife();
         if(ModsConfig.BiotechActive && ModsConfig.IsActive("rimrealms.ancestors"))AncestryGeneration.Refresh();
         Refresh();
+        if(SetupControls.BodyHealth)Current.Game.GetComponent<SetupControls>().SyncBodies();
         foreach (var stat in Registry.Affected) stat.Worker.TryClearCache();
         StatDefOf.MarketValue.Worker.TryClearCache();
     }

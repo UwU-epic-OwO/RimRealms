@@ -63,6 +63,9 @@ public sealed partial class OriginComp : ThingComp
         ExposeConditions();
         ExposeScoreChoices();
         ExposeClass();
+        Scribe_Values.Look(ref recordedBodyPool,"rrBodyVitality",0);
+        if(Scribe.mode==LoadSaveMode.LoadingVars && recordedBodyPool<=0)
+            legacyBodyPool=BaseVitality+(build?.HitPoints??0);
         ExposeWarforgedRepair();
         ExposeCompanion();
         ExposeForm();

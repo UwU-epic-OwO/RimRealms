@@ -223,7 +223,7 @@ public sealed partial class OriginComp
     static bool RestoreInjuries(Pawn p,int amount,bool negative)
     {
         if(!negative && p?.GetComp<OriginComp>()?.HopeBoon==true)amount+=amount/2;
-        float budget=amount;
+        float budget=amount*BodyMultiplierFor(p);
         float left=budget;
         while (left > .001f && RecoverableWound(p,negative) is Hediff_Injury wound)
         {

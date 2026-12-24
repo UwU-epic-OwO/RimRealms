@@ -13,7 +13,8 @@ public sealed partial class OriginComp
 
     static int Pool(Progression levels,int modifier)=>BaseVitality+(levels?.VitalityBonus(modifier)??modifier);
     internal int InternalVitality=>Pool(VitalityLevels,VitalityModifier(Read()));
-    internal double UnifiedIncomingDamageFactor=>(double)BaseVitality/InternalVitality;
+    internal double UnifiedIncomingDamageFactor=>SetupControls.BodyHealth?1d:(double)BaseVitality/InternalVitality;
+    float NativeScale=>Caster.HealthScale/BodyMultiplierFor(Caster);
     internal int Contribution(int[] scores,Block data){
         var levels=VitalityLevels;
         return Pool(levels,VitalityModifier(data,scores))-Pool(levels,0);
@@ -25,8 +26,8 @@ public sealed partial class OriginComp
 
     // Injury changes thresholds, never the reduction applied to the next hit.
     internal int CurrentVitality=>HasForm?(int)Math.Ceiling(form.vitality):
-        ScaledVitality(InternalVitality,Caster.HealthScale,Caster.health.summaryHealth.SummaryHealthPercent);
-    int MaximumVitality=>HasForm?(int)Math.Ceiling((double)form.capacity):ScaledVitality(InternalVitality,Caster.HealthScale,1);
+        ScaledVitality(InternalVitality,NativeScale,Caster.health.summaryHealth.SummaryHealthPercent);
+    int MaximumVitality=>HasForm?(int)Math.Ceiling((double)form.capacity):ScaledVitality(InternalVitality,NativeScale,1);
     internal string VitalityLabel=>"RR_Vitality".Translate().ToString()+"   "+CurrentVitality+" / "+MaximumVitality;
     internal string VitalityTip{
         get{
@@ -37,8 +38,10 @@ public sealed partial class OriginComp
             int con=Pool(levels,modifier)-Pool(levels,0);
             string breakdown="RR_VitalityBreakdown".Translate(levels?.HitPoints??0,con.ToString("+0;-0;0"),
                 Math.Max(1,levels?.Level??0),InternalVitality).ToString();
-            return heading+breakdown+"\n"+"RR_VitalityReduction".Translate((1-UnifiedIncomingDamageFactor).ToString("0.##%"))+
-                "\n\n"+"RR_VitalityHealth".Translate(Caster.HealthScale.ToString("0.##"),Caster.health.summaryHealth.SummaryHealthPercent.ToString("0.#%"));
+            return heading+breakdown+"\n"+(SetupControls.BodyHealth?
+                "RR_BodyTip".Translate(BodyMultiplierFor(Caster).ToString("0.##")):
+                "RR_VitalityReduction".Translate((1-UnifiedIncomingDamageFactor).ToString("0.##%")))+
+                "\n\n"+"RR_VitalityHealth".Translate(NativeScale.ToString("0.##"),Caster.health.summaryHealth.SummaryHealthPercent.ToString("0.#%"));
         }
     }
 }
