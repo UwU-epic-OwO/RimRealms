@@ -76,7 +76,13 @@ public sealed partial class OriginComp
     internal bool MindBlankBoon=>hallowCover>PowerTick || HasBoon("mindBlank");
     internal bool PureBoon=>HasBoon("magicCircle") || HasBoon("dispelEvil") || HasBoon("purity") || HasBoon("protectEvil");
     bool SureFootedBoon=>HasBoon("flight") || HasBoon("spiderClimb");
-    int BoonSaveBonus=>(HasBoon("foresight")?5:0)+(HasBoon("nondetection")?3:0)+(HasBoon("message")?2:0);
+    int NondetectionBonus(int actorId){
+        if(actorId<=0 || actorId==Caster.thingIDNumber || !Caster.Spawned || !HasBoon("nondetection"))return 0;
+        foreach(var source in Caster.Map.mapPawns.AllPawnsSpawned)
+            if(source.thingIDNumber==actorId)return source.HostileTo(Caster)?3:0;
+        return 0;
+    }
+    int BoonSaveBonus=>(HasBoon("foresight")?5:0)+(HasBoon("message")?2:0);
     void EndBoonFocus(){
         if(boonFocus==null)return;
         string prior=boonFocus;
@@ -111,10 +117,10 @@ public sealed partial class OriginComp
         if(HasBoon("ethereal"))yield return new CombatAction{
             Id="phaseStep",Name="Ethereal Step",Kind=TrayKind.Spells,Icon=Pages[DivineIndex("ethereal")].icon,
             Description="Pass through walls to a clear, explored cell within 8 cells. Dismount and put down carried cargo first.",
-            CanAuto=false,Use=()=>Find.Targeter.BeginTargeting(new TargetingParameters{
+            CanAuto=false,Use=()=>AimWithCaster(new TargetingParameters{
                 canTargetLocations=true,canTargetBuildings=false,canTargetPawns=false,
                 validator=t=>t.Map==Caster.Map && CanPhaseTo(t.Cell)
-            },t=>PhaseTo(t.Cell),highlightAction:null,targetValidator:null,onUpdateAction:t=>{
+            },t=>PhaseTo(t.Cell),onUpdateAction:t=>{
                 if(!Caster.Spawned || Find.CurrentMap!=Caster.Map || !HasBoon("ethereal"))Find.Targeter.StopTargeting();
                 else GenDraw.DrawRadiusRing(Caster.Position,8);
             })

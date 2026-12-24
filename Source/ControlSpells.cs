@@ -160,6 +160,9 @@ public sealed partial class OriginComp
         var targets=radius==0?SplitControl(id,p):PrayerEnemies(p,radius).Where(x=>ControlTarget(id,x)).OrderByDescending(x=>x==p)
             .Take(id switch{"psychicScream"=>10,"massSuggestion"=>12,"eyebite" or "bane"=>3,"slow"=>6,_=>int.MaxValue}).ToArray();
         var affected=focus?new List<Entranced>():null;
+        bool resisted=true;
+        var point=p.DrawPos;
+        var castMap=p.Map;
         foreach(var victim in targets){
             if(!ControlTarget(id,victim))continue;
             var target=victim.GetComp<OriginComp>();
@@ -171,9 +174,10 @@ public sealed partial class OriginComp
                 "mockery"=>saved?0:6*dice,"mindSliver"=>saved?0:5*dice,
                 "symbol"=>saved?24:48,"befuddlement"=>saved?15:30,"whispers"=>saved?7:14,"synapticStatic"=>saved?17:34,"psychicScream"=>saved?36:72,_=>0
             };
+            if(!saved)resisted=false;
             if(damage>0)PrayerHit(victim,id,RadiantDamage,damage);
             if(saved || victim.Dead || !victim.Spawned || victim.Downed && id!="sequester")continue;
-            if(damage==0)CombatFeedback.Play(BattleCue.Curse,victim.DrawPos,victim.Map,false);
+            if(damage==0 && victim!=p)CombatFeedback.Play(BattleCue.Curse,victim.DrawPos,victim.Map,false);
             if((id=="enthrall" || id=="antipathy" && attract) && victim.MentalState is CombatMind drawn)drawn.drawNear=true;
             if(CharmSpell(id))target.charmWakeEnd=Domination(id)?0:end;
             switch(id){
@@ -195,6 +199,7 @@ public sealed partial class OriginComp
                 affected.Add(new Entranced{pawn=victim,retry=PowerTick+(id is "irresistibleDance" or "maze"?180:target.RetryTicks),damageAtStart=target.controlWounds});
             }
         }
+        CombatFeedback.Play(resisted?BattleCue.Block:id=="sequester"?BattleCue.Refraction:BattleCue.Curse,point,castMap);
         if(!focus || affected.Count==0)return;
         if(id=="blindness")deafFocus=sensePick==1;
         controlId=id;

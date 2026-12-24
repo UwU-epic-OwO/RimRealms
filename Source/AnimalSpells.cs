@@ -25,11 +25,26 @@ public sealed partial class OriginComp
     static Ability? AnimalSave(string id)=>id=="friendship"?Ability.WIS:null;
     static string AnimalRule(string id)=>"The animal remains wild";
     string animalForm="Bear_Grizzly";
-    Pawn animalRecipient;
+    Pawn animalRecipient,deliveryTarget;
+    void AimMessenger(int rank){
+        TargetSpell("messenger",new TargetingParameters{
+            canTargetPawns=true,canTargetBuildings=false,validator=t=>ManualTarget("messenger",t.Thing)
+        },t=>{
+            var beast=t.Pawn?.GetComp<OriginComp>();
+            if(beast==null || !ManualTarget("messenger",t.Pawn)){RejectSpell();return;}
+            var menu=beast.MessengerDestinations().Select(q=>new FloatMenuOption(q.LabelShortCap,()=>{
+                if(!OrderCast("messenger",rank,t.Pawn))return;
+                deliveryTarget=q;
+            })).ToList();
+            if(menu.Count>0)Find.WindowStack.Add(ChoiceMenu.Create(menu));
+            else RejectSpell();
+        });
+    }
     int animalDeadline;
     void ExposeAnimals(){
         ExposeAwakening();
         Scribe_Values.Look(ref animalForm,"rrAnimalForm","Bear_Grizzly");
+        Scribe_References.Look(ref deliveryTarget,"rrMessengerRecipient");
         Scribe_References.Look(ref animalRecipient,"rrAnimalRecipient");
         Scribe_Values.Look(ref animalDeadline,"rrAnimalDeadline");
     }
@@ -108,11 +123,7 @@ public sealed partial class OriginComp
                 p.GetComp<OriginComp>().Awaken(Caster);
                 break;
             case "messenger":
-                var beast=p.GetComp<OriginComp>();
-                var menu=beast.MessengerDestinations().Select(q=>new FloatMenuOption(q.LabelShortCap,()=>{
-                    if(!beast.DispatchAnimal(q))Messages.Message(DisplayText.Get("The animal cannot reach that colonist."),MessageTypeDefOf.RejectInput,false);
-                })).ToList();
-                if(menu.Count>0)Find.WindowStack.Add(ChoiceMenu.Create(menu));
+                CombatFeedback.Play(BattleCue.Grace,p.DrawPos,p.Map);
                 return;
             case "animalShapes":
                 var party=Caster.Map.mapPawns.FreeColonistsSpawned.Where(q=>ShapeAlly(q) && InSight(p,q,5)).ToArray();

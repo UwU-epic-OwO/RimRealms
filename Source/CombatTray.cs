@@ -119,7 +119,7 @@ internal sealed class CombatTray : Window
     protected override void SetInitialSizeAndPosition()
     {
         // A zero-sized GameUI window leaves native targeting completely unobstructed.
-        if(Find.Targeter.IsTargeting){windowRect=new Rect(0,0,0,0);return;}
+        if(Find.Targeter.IsTargeting || Find.WorldTargeter.IsTargeting){windowRect=new Rect(0,0,0,0);return;}
         float bottom=UI.screenHeight-Math.Max(132,GizmoGridDrawer.HeightDrawnRecently+8);
         float x=Math.Min(520,Math.Max(8,UI.screenWidth-466));
         float width=Math.Min(UI.screenWidth-x-8,expanded?645:502);
@@ -154,7 +154,7 @@ internal sealed class CombatTray : Window
 
     public override void DoWindowContents(Rect rect)
     {
-        if(Find.Targeter.IsTargeting || rect.height<80)return;
+        if(Find.Targeter.IsTargeting || Find.WorldTargeter.IsTargeting || rect.height<80)return;
         var old=GUI.color;var font=Text.Font;var anchor=Text.Anchor;bool wrap=Text.WordWrap;
         try
         {

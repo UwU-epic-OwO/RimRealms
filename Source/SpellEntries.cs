@@ -29,6 +29,7 @@ public sealed partial class OriginComp
         _ when IsSpirit(id)=> "24 colony hours",
         "earth" or "fey"=>"24 colony hours",
         "shield" or "chill"=>"6 seconds",
+        "mirror" when PathIs(PathClass.Wizard,3,"Illusion")=>"40 seconds",
         "haste" or "mirror"=>"20 seconds",
         "bless" or "regenerate" or "holyAura" or "falseLife"=>"30 seconds",
         "guiding" or "spirits" or "blade" or "weapon" or "tentacles"=>"10 seconds",
@@ -39,6 +40,10 @@ public sealed partial class OriginComp
         "fog"=>"Until the smoke disperses", _=>"Instantaneous"
     };
     string SpellRange(string id){
+        if(id is "ethereal" or "disguiseSelf" or "thaumaturgy" or "meldStone")return "Self";
+        if(id is "tongues" or "trueSeeing")return "Touch";
+        if(id=="scrying")return "RR_ScryMaps".Translate();
+        if(id=="prismWall")return "RR_PrismRange".Translate();
         if(id=="conjureMinor")return "Self · 4-cell radius";
         if(WeaponStrike(id))return "Self · next weapon hit";
         if(UtilitySelf(id))return UtilityData.Book[id].radius>0?$"Self · {UtilityData.Book[id].radius}-cell radius":"Self";
@@ -50,12 +55,14 @@ public sealed partial class OriginComp
         if(id=="lightningBolt")return "24-cell line";
         float reach=GroundSpell(id)?GroundRange(id):ManualRange(id);
         string range=reach>=600?"Local map":reach<2?"Touch":$"{reach} cells";
-        return FieldRadius(id)>0?range+$"   ·   {FieldRadius(id)}-cell radius":range;
+        var radius=FieldRadius(id);
+        return radius>0?range+$"   ·   {radius}-cell radius":range;
     }
     internal string SpellProse(int index){
         var page=Pages[index];
         string id=page.id;
         if(StrikeSpell(id))return StrikeProse(id);
+        if(id=="mirror" && PathIs(PathClass.Wizard,14,"Illusion"))return "RR_FiveImages".Translate();
         if(id=="hand")return DisplayText.Get(page.detail).Replace("5",HandLimit.ToString());
         if(id=="misty" && CanCarryPassenger(id))return page.detail+" You may bring one adjacent ally.";
         if(id=="regenerate")return DisplayText.Get($"You immediately heal up to {MendAmount(id)} points of injury damage.")+" "+DisplayText.Get(page.detail);

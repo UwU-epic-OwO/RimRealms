@@ -343,6 +343,49 @@ internal sealed partial class DivineArt
             case 691:Wings();Paw();Star(32,17,9);break;
             case 692:Twin(s=>Spirit(32+s*14,24,Sky));Paw();break;
             case 693:Paw();Crown();Star(32,41,9);break;
+            case 420:Wave();Sound();Star(48,12,8,Sky);break;
+            case 421:Sound();Crown();Star(32,39,13,Gold);break;
+            case 422:Skull();Twin(s=>Ring(32+s*23,46,5,4,Mint));break;
+            case 423:FlameMark();Sword();break;
+            case 424:Drop(18,21,12);Star(43,20,12,Gold);Wave();break;
+            case 566:Wings();Halo(28,15);Star(32,28,12,Gold);break;
+            case 567:Shards();Spirit(32,27,Gold);break;
+            case 568:Wings();Leaf();Star(32,43,7);break;
+            case 569:
+                for(int k=0;k<4;k++)Shape(Sky,14+k*9,12-System.Math.Min(k,2)*3,20+k*9,12-System.Math.Min(k,2)*3,20+k*9,38,14+k*9,38);
+                Shape(Sky,14,30,47,30,54,20,60,25,45,51,40,57,23,57,14,45);
+                Star(31,39,10);break;
+            case 570:Halo();Sword();Star(49,15,8,Sky);break;
+            case 571:
+                int[] spectrum={Rose,Gold,Mint,Sky,Light};
+                for(int j=0;j<5;j++)Shape(spectrum[j],5+j*11,16,13+j*11,10,13+j*11,49,5+j*11,55);
+                break;
+            case 572:Twin(s=>{int x=32+s*14;Shape(Sky,x,4,x+12,22,x+4,22,x+4,46,x-4,46,x-4,22,x-12,22);});Wave();break;
+            case 573:FlameMark();Twin(s=>Star(32+s*19,17,8,Rose));break;
+            case 574:Halo();Star(32,32,13,Sky);Slash();break;
+            case 660:Rays();Star(32,32,25,Gold);Star(32,32,14);Star(49,12,7);break;
+            case 661:
+                Ring(32,32,28,3,Gold);
+                Shape(Sky,16,12,48,12,35,32,48,52,16,52,29,32);
+                Shape(Ink,23,16,41,16,32,30);Shape(Gold,23,48,32,37,41,48);break;
+            case 662:FlameMark();Eye(34);break;
+            case 663:Leaf();Spirit(32,30,Light);Halo(24,16);break;
+            case 664:Skull();Crown();Twin(s=>Star(32+s*20,48,7,Mint));break;
+            case 694:Paw();Eye(26);break;
+            case 695:Moon();Heart(37,42,15);break;
+            case 700:Wings();Ring(32,32,24,3,Sky);Eye();Star(32,32,6,Gold);break;
+            case 701:Guard();Shape(Light,13,32,32,14,51,32,44,32,44,46,36,46,36,35,28,35,28,46,20,46,20,32);break;
+            case 702:Ring(32,32,27,4,Sky);Ring(32,32,19,4,Mint);Ring(32,32,11,3,Light);Star(32,32,6,Gold);break;
+            case 703:Shape(Sky,4,24,28,8,38,26,14,42);Shape(Mint,26,38,50,22,60,40,36,56);Star(32,32,14,Gold);break;
+            case 704:Book();Shape(Sky,20,13,46,24,27,34,44,44,40,49,16,33,31,24,20,20);break;
+            case 705:Wave();Ring(22,19,10,4,Sky);Ring(41,13,6,3,Light);break;
+            case 706:Shape(Mint,14,6,50,6,50,57,14,57);Shape(Ink,18,13,46,13,46,50,18,50);Spirit(32,28,Sky);break;
+            case 707:Shape(Gold,20,8,44,8,40,20,54,32,48,56,16,56,10,32,24,20);Ring(32,37,16,16,Ink);Star(32,37,13,Mint);break;
+            case 708:Shards();Twin(s=>Spirit(32+s*12,28,s<0?Sky:Light));break;
+            case 709:
+                Shape(Mint,10,54,16,34,9,18,21,25,27,10,34,22,47,26,59,34,52,45,40,41,32,44,26,54);
+                Shape(Gold,24,24,10,5,30,18);Shape(Gold,32,18,39,4,41,22);
+                Shape(Ink,36,27,49,31,40,36);Shape(Light,45,42,50,43,46,50);break;
             default:
                 if(id>=607){
                     if(id%3==0)Shards();else if(id%3==1)Halo();

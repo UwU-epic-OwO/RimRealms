@@ -111,6 +111,19 @@
   <RR_MonolynPower>Guardian Lantern</RR_MonolynPower>
   <RR_MonolynEffect>Carry a light for 12 seconds. At activation, you and visible allies of your faction within 6 cells gain temporary HP equal to 5 times your proficiency bonus for the same duration. Only the stronger ward applies.</RR_MonolynEffect>
   <RR_MonolynAuto>When you have no temporary HP, trigger on a visible enemy within 6 / 9 / 12 cells.</RR_MonolynAuto>
+  <RR_CastUnavailable>The spell can no longer be cast. Select the caster and try again.</RR_CastUnavailable>
+  <RR_NoSpellTarget>No eligible target on this map</RR_NoSpellTarget>
+  <RR_FiveImages>Five illusory doubles appear beside you. Each intercepts one direct hit before it vanishes.</RR_FiveImages>
+  <RR_ScryMaps>Explored areas on loaded maps</RR_ScryMaps>
+  <RR_PrismRange>24 cells · 5 panels · 1.5-cell reach</RR_PrismRange>
+  <RR_Aim_mansion>Select an allied bed in an enclosed room within sight.</RR_Aim_mansion>
+  <RR_Aim_planarBinding>Select the cell of your unsustained summon with one day or less remaining.</RR_Aim_planarBinding>
+  <RR_Aim_secretChest>Select the cargo cell within sight.</RR_Aim_secretChest>
+  <RR_TreatCondition>Treat {0}</RR_TreatCondition>
+  <RR_StunLimit>Stun up to {0}s</RR_StunLimit>
+  <RR_WordDamage>{0} necrotic damage</RR_WordDamage>
+  <RR_WordPreview>{0} vitality  ·  {1}</RR_WordPreview>
+  <RR_ApproachCast>Move into range before casting</RR_ApproachCast>
   <RR_HandHint>Select a loose item · {0} kg per cast · 12 cells</RR_HandHint>
   <RR_TrickCount>Cantrips   {0} / {1}  ▾</RR_TrickCount>
   <RR_TrickTip>Click to show cantrips. Each class grants its own choices. Shared cantrips count once. Bonus cantrips are free. Undraft to change your choices.</RR_TrickTip>

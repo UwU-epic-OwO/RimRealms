@@ -73,6 +73,7 @@ public sealed partial class OriginComp
         if(!AvailablePage(i) || (Pages[i].rank!=rank && !((id is "daggers" or "shadowCreation" || Blast(id) || StrikeSpell(id) && StrikeUpcast(id)) && rank>Pages[i].rank && rank<=9) && !(rank==0 && OptionalRitual(id))) || !Prepared(id))return "Prepare this spell first";
         if(id=="fabricate" && Caster.Drafted)return "Undraft to work at a bench";
         if(id=="fabricate" && Fabricating)return "Finish the enchanted bill at "+fabricationTable.LabelShort+" · "+Remaining(fabricationUntil);
+        if(!releasing && WeaponStrike(id) && Primed)return "Already active";
         if(id=="weather" && !SkyWard.Options(Caster.Map).Any())return "No suitable weather for this map";
         if(id=="magicalSilence" && reactionUntil>PowerTick)return "Reactions in "+Remaining(reactionUntil);
         if(id=="rebuke" && !RebukeReady)return "Requires a recent attacker within 18 cells and a free reaction";
@@ -86,7 +87,7 @@ public sealed partial class OriginComp
         if(id=="unseen" && HasServant)return "Already serving this caster";
         if(MaterialProblem(id) is string shortfall)return shortfall;
         if(rank>0 && !Ritual(id,rank) && GiftCast(id,rank,false)==null && !PactAvailable(id,rank) && Capacity(rank)<=SharedUnavailable(rank))return $"Requires a rank {rank} slot";
-        return (id is "magicJar" or "rebuke" or "stopTime" or "createUndead" || ZoneSpell(id) || Blast(id) || StrikeSpell(id) || (ControlSpell(id) && id!="modifyMemory") || id is "pwk" or "pws" or "hold" or "steel" or "daggers" or "tentacles" or "cloudkill" or "sacred" or "guiding" or "inflict" or "strike" or "sun" or "flare" or "blade" or "weapon" or "spirits" || GraveSpell(id) && id!="falseLife") && Caster.WorkTagIsDisabled(WorkTags.Violent)?"Incapable of violence":null;
+        return (id is "magicJar" or "rebuke" or "createUndead" || ZoneSpell(id) || Blast(id) || StrikeSpell(id) || (ControlSpell(id) && id is not ("modifyMemory" or "sequester")) || id is "pwk" or "pws" or "hold" or "steel" or "daggers" or "tentacles" or "cloudkill" or "sacred" or "guiding" or "inflict" or "strike" or "sun" or "flare" or "blade" or "weapon" or "spirits" || GraveSpell(id) && id!="falseLife") && Caster.WorkTagIsDisabled(WorkTags.Violent)?"Incapable of violence":null;
     }
     bool Friendly(Pawn p)=>p!=null && p.Spawned && !p.Dead && p.Map==Caster.Map && p.Faction==Caster.Faction &&
         !p.HostileTo(Caster) && p.RaceProps.IsFlesh && RimDndMod.Included(p) && !p.Position.Fogged(p.Map);
@@ -117,12 +118,35 @@ public sealed partial class OriginComp
         }
         if(id is "pwk" or "pws"){AimOffensiveWord(id,rank);return;}
         if(id=="hand"){AimHand();return;}
+        if(id=="scrying"){if(!BeginGround(id,rank,Caster.Position))RejectSpell(id,rank);return;}
+        if(id=="messenger"){AimMessenger(rank);return;}
         if(GroundSpell(id)){AimGround(id,rank);return;}
         if(ReturnSpell(id)){AimReturn(id,rank);return;}
         if(id is "restore" or "greater"){AimRemedy(id,rank);return;}
         TargetSpell(id,new TargetingParameters{
             canTargetSelf=true,canTargetPawns=true,canTargetBuildings=false,validator=t=>ManualTarget(id,t.Thing)
-        },t=>OrderCast(id,rank,t.Thing),preview:t=>{if(StrikeSpell(id))PreviewStrike(id,t.Thing as Pawn);});
+        },t=>OrderCast(id,rank,t.Thing),preview:t=>{if(StrikeSpell(id))PreviewStrike(id,t.Thing as Pawn);
+            else if(t.IsValid){
+                int radius=id switch{"strike" or "silence"=>4,"sun"=>8,"flare"=>3,"lifePrayer"=>6,
+                    _ when ControlSpell(id)=>ControlRadius(id),_ when BoonSpell(id)=>BoonRadius(id),_=>0};
+                if(radius>0)GenDraw.DrawRadiusRing(t.Cell,radius,UnityEngine.Color.yellow,c=>FieldReaches(t.Cell,c,Caster.Map));
+            }});
+    }
+    // Cache only the tray hint. The targeter and release still validate the actual choice.
+    Dictionary<string,(int tick,Map map,bool any)> targetHints;
+    string PrayerHint(string id,bool self){
+        if(self)return DivineTarget(id,Caster,false)?null:"Already active";
+        if(!Prepared(id) || GroundSpell(id) || id is "sending" or "wish" or "rebuke" ||
+            !(ReturnSpell(id) || BoonSpell(id) || ControlSpell(id) || id is "magicalSilence" or "darkvision"))return null;
+        var map=Caster.Map;
+        if(map==null)return "Caster unavailable";
+        targetHints??=new();
+        if(!targetHints.TryGetValue(id,out var hint) || hint.map!=map || PowerTick-hint.tick>=15){
+            bool any=ReturnSpell(id)?map.listerThings.ThingsInGroup(ThingRequestGroup.Corpse).Any(t=>ManualTarget(id,t)):
+                map.mapPawns.AllPawnsSpawned.Any(p=>id=="modifyMemory"?CanRewrite(p):ManualTarget(id,p));
+            targetHints[id]=hint=(PowerTick,map,any);
+        }
+        return hint.any?null:"RR_NoSpellTarget".Translate().ToString();
     }
     IEnumerable<CombatAction> DivineActions()
     {
@@ -144,11 +168,11 @@ public sealed partial class OriginComp
             // A ritual remains usable when the last slot (including Pact or a free use)
             // is spent. Keep the book rank for grouping and the actual cost on the button.
             int primary=OptionalRitual(id) && CastSlots(id,rank)==0?0:rank;
-            bool self=UtilitySelf(id) || IsSpirit(id) || id is "shapechange" or "alterSelf" or "earth" or "fey" or "familiar" or "unseen" or "falseLife" or "food" or "mirror" or "spirits" or "blade" or "weapon";
+            bool self=id is "ethereal" or "disguiseSelf" or "thaumaturgy" or "meldStone" || UtilitySelf(id) || IsSpirit(id) || id is "shapechange" or "alterSelf" or "earth" or "fey" or "familiar" or "unseen" or "falseLife" or "food" or "mirror" or "spirits" or "blade" or "weapon";
             yield return new CombatAction{
                 Id=id,Name=page.name,Rank=rank,Kind=id is "rebuke" or "magicalSilence"?TrayKind.Reactions:TrayKind.Spells,Icon=page.icon,
                 Count=(Ritual(id,primary)?"Ritual":rank==0?"Free":CastCost(id,rank))+$" · {Warmup(id,primary)/60f:0.##}s · "+(MentalCast(id)?"Mental":Components(id)),
-                Description=SpellSummary(i),Disabled=CastProblem(id,primary)??(self && !DivineTarget(id,Caster,false)?"Already active":null),
+                Description=SpellSummary(i),Disabled=CastProblem(id,primary)??PrayerHint(id,self),
                 CanAuto=AutomaticPrayer(id),CanReserve=rank>0 && AutomaticPrayer(id),
                 Policy=id=="magicalSilence"?"Rank 3+ threats to allies or areas / rank 1+ threats or any rank 4+ / any hostile cast. Highest rank first.":id=="rebuke"?"Return fire after 20 / 10 / any damage.":AutoDefense(id)?DefensePolicy(id):AutoOffense(id)?OffensePolicy(id):"Downed or critical / also bleeding or below 70% / any eligible injury. Drafted allies and civilians are eligible.",
                 ChooseRank=id=="shadowCreation" && Capacity(6)>0?CreationRanks:StrikeSpell(id) && StrikeUpcast(id) && (Capacity(rank+1)>0 || PactTier>rank)?()=>ChooseStrike(id):id=="daggers" && (Capacity(3)>0 || PactTier>2 && WarlockSpell(id))?ChooseDaggers:Blast(id) && (Capacity(rank+1)>0 || PactTier>rank)?()=>ChooseBlast(id):null,
@@ -209,6 +233,14 @@ public sealed partial class OriginComp
             PayCast(id,rank);
             (divineReady??=new())[id]=PowerTick+360;
             return true;
+        }
+        if(id=="messenger"){
+            var recipient=deliveryTarget;
+            deliveryTarget=null;
+            if(recipient==null || !target.GetComp<OriginComp>().DispatchAnimal(recipient)){
+                Messages.Message(DisplayText.Get("The animal cannot reach that colonist."),MessageTypeDefOf.RejectInput,false);
+                return false;
+            }
         }
         if(id=="earth" && !SummonEarth())return false;
         if(id=="fey" && !SummonFey())return false;

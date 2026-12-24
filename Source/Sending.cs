@@ -35,9 +35,9 @@ public sealed partial class OriginComp
                 Messages.Message(DisplayText.Get("Could not establish contact."),MessageTypeDefOf.RejectInput,false);
             }
         }
-        var menu=new List<FloatMenuOption>{
-            new(DisplayText.Get("Reassure a nearby ally"),()=>AimPrayer("sending",rank))
-        };
+        var menu=new List<FloatMenuOption>();
+        if(Caster.Map.mapPawns.AllPawnsSpawned.Any(p=>p!=Caster && ManualTarget("sending",p)))
+            menu.Add(new FloatMenuOption(DisplayText.Get("Reassure a nearby ally"),()=>AimPrayer("sending",rank)));
         if(Caster.Faction==Faction.OfPlayer){
             foreach(var caravan in SendingCaravans()){
                 int count=caravan.PawnsListForReading.Count(CaravanContact);

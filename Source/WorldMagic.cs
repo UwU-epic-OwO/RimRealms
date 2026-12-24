@@ -11,14 +11,15 @@ namespace RimDND;
 public sealed partial class OriginComp
 {
     void PlanJourney(bool circle){
+        bool drafted=Caster.Drafted;
         var map=Caster.Map;
         if(map==null)return;
         WorldDestinations.Choose(map.Tile,circle,tile=>{
-            if(Caster.Map!=map)return;
-            Find.Targeter.BeginTargeting(new TargetingParameters{
+            if(Caster.Map!=map || Caster.Drafted!=drafted || Caster.Dead || Caster.Downed || !Find.Selector.IsSelected(Caster)){RejectSpell();return;}
+            AimWithCaster(new TargetingParameters{
                 canTargetLocations=true,canTargetBuildings=false,canTargetPawns=false,
                 validator=t=>t.Map==map && TransitCircle.CanPlace(Caster,t.Cell)
-            },t=>StartJourney(circle,tile,t.Cell),t=>{
+            },t=>StartJourney(circle,tile,t.Cell),onUpdateAction:t=>{
                 if(Caster.Map!=map || Find.CurrentMap!=map)return;
                 GenDraw.DrawRadiusRing(Caster.Position,6);
                 TransitCircle.Preview(Caster,UI.MouseCell());

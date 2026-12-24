@@ -118,7 +118,7 @@ public sealed partial class OriginComp
         }
         if(Caster.Faction==Faction.OfPlayer && UtilityActive("animals") && !Caster.Downed)
             yield return new Command_Action{defaultLabel=DisplayText.Get("Ask an animal"),defaultDesc=DisplayText.Get("Ask a friendly or neutral animal what it has seen nearby."),
-                icon=DivineArt.Icon(65),groupable=false,action=()=>Find.Targeter.BeginTargeting(new TargetingParameters{
+                icon=DivineArt.Icon(65),groupable=false,action=()=>AimWithCaster(new TargetingParameters{
                     canTargetPawns=true,canTargetBuildings=false,validator=t=>UtilityActive("animals") && CanAsk(Caster,t.Thing as Pawn)
                 },t=>{if(UtilityActive("animals") && t.Pawn!=null)AnimalReport(Caster,t.Pawn);})};
     }

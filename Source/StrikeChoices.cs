@@ -59,14 +59,14 @@ public sealed partial class OriginComp
     }
 
     bool AimSpecialStrike(string id,int rank){
-        if(WeaponStrike(id)){BeginSpell(id,rank,Caster);return true;}
+        if(WeaponStrike(id)){if(!BeginSpell(id,rank,Caster))RejectSpell(id,rank);return true;}
         if(id=="conjureMinor"){BeginGround(id,rank,Caster.Position);return true;}
         if(id is not ("elementalism" or "disintegrate"))return false;
         void Ground(string mode){
             TargetSpell(id,new TargetingParameters{
                 canTargetLocations=true,canTargetPawns=false,canTargetBuildings=false,
                 validator=t=>t.Map==Caster.Map && SpecialSite(id,mode,t.Cell)
-            },t=>BeginSpecialStrike(id,rank,mode,t.Cell));
+            },t=>{if(!BeginSpecialStrike(id,rank,mode,t.Cell))RejectSpell(id,rank);});
         }
         void Creature()=>TargetSpell(id,new TargetingParameters{
             canTargetPawns=true,canTargetBuildings=false,validator=t=>ManualTarget(id,t.Thing)

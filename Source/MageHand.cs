@@ -60,7 +60,7 @@ public sealed partial class OriginComp
     Thing HandAt(LocalTargetInfo t)=>t.HasThing?t.Thing:HandPick(t.IsValid?t.Cell:UI.MouseCell());
     void AimHand()=>TargetSpell("hand",HandTargets(),t=>{
         var item=HandAt(t);
-        if(item!=null)BeginHand(item);
+        if(item==null || !BeginHand(item))RejectSpell("hand");
     },gui:t=>{
         var item=HandAt(t);
         string label=item==null?"RR_HandHint".Translate(HandLimit).ToString():

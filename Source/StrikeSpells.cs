@@ -153,6 +153,10 @@ public sealed partial class OriginComp
     static bool StrikeCone(string id)=>id is "gustWind" or "burningHands" or "dragonBreath" or "coneCold" or "prismSpray";
     static bool StrikeConcentration(string id)=>id is "flameBlade" or "sunbeam" or "heatMetal" or "moonbeam" or "callLightning" or "tsunami" or "weird" or "stormVengeance";
     static string StrikeDuration(string id)=>id=="dragonBreath"?"30 seconds":id=="contagion"?"Up to 1 minute":WeaponStrike(id)?"Up to 30 seconds":StrikeConcentration(id)?"12 seconds":null;
+    // Areas persist at the chosen point. Heat Metal and Flame Blade stay bound to their victim.
+    static bool StationaryStrike(string id)=>id is "callLightning" or "moonbeam" or "tsunami" or "stormVengeance" or "weird" or "sunbeam";
+    IntVec3 strikePoint=IntVec3.Invalid;
+    Map strikeMap;
     Pawn strikeAnchor;
     string strikeId;
     int strikeEnd,strikeNext,strikeRank,strikeDC;
@@ -166,6 +170,10 @@ public sealed partial class OriginComp
     void ExposeStrikeSpells(){
         ExposeStrikeChoices();
         ExposeContagion();
+        if(Scribe.mode!=LoadSaveMode.Saving || strikePoint.IsValid){
+            Scribe_Values.Look(ref strikePoint,"rrStrikePoint",IntVec3.Invalid);
+            Scribe_References.Look(ref strikeMap,"rrStrikeMap");
+        }
         Scribe_References.Look(ref strikeAnchor,"rrStrikeAnchor");
         Scribe_Values.Look(ref strikeId,"rrStrikeId");
         Scribe_Values.Look(ref strikeEnd,"rrStrikeEnd");
@@ -173,11 +181,18 @@ public sealed partial class OriginComp
         Scribe_Values.Look(ref strikeRank,"rrStrikeRank");
         Scribe_Values.Look(ref strikeDC,"rrStrikeDC");
     }
-    void EndStrikeFocus(){strikeAnchor=null;strikeId=null;}
+    void EndStrikeFocus(){strikeAnchor=null;strikeId=null;strikePoint=IntVec3.Invalid;strikeMap=null;}
     void TickStrikeSpells(){
         if(!StrikeFocused)return;
-        if(PowerTick>=strikeEnd || !LineageReady || !StrikeConcentration(strikeId) || strikeAnchor?.Spawned!=true ||
-            strikeAnchor.Map!=Caster.Map || !StrikeTarget(strikeId,strikeAnchor) || !InCastPosition(strikeId,strikeAnchor)){
+        bool area=StationaryStrike(strikeId);
+        if(area && !strikePoint.IsValid && strikeAnchor?.Spawned==true){
+            strikePoint=strikeAnchor.Position;
+            strikeMap=strikeAnchor.Map;
+            strikeAnchor=null;
+        }
+        if(PowerTick>=strikeEnd || !LineageReady || !StrikeConcentration(strikeId) ||
+            (area ? strikeMap!=Caster.Map || !strikePoint.InBounds(Caster.Map) : strikeAnchor?.Spawned!=true ||
+            strikeAnchor.Map!=Caster.Map || !StrikeTarget(strikeId,strikeAnchor) || !InCastPosition(strikeId,strikeAnchor))){
             EndStrikeFocus();return;
         }
         if(PowerTick<strikeNext)return;
@@ -208,7 +223,8 @@ public sealed partial class OriginComp
         if(StrikeConcentration(id)){
             EndConcentration();
             strikeId=id;
-            strikeAnchor=p;
+            strikeAnchor=StationaryStrike(id)?null:p;
+            if(strikeAnchor==null){strikePoint=p.Position;strikeMap=p.Map;}
             strikeNext=PowerTick+180;
             strikeEnd=PowerTick+720;
             strikeRank=rank;
@@ -242,9 +258,10 @@ public sealed partial class OriginComp
         StrikeData.Info[id].radius>0 && id is not ("chromaticOrb" or "chainLightning");
     void StrikePulse(string id,Pawn p,int rank,int dc,int pulse){
         var map=Caster.Map;
-        var center=p.Position;
+        var center=p?.Position??strikePoint;
         var rule=StrikeData.Info[id];
-        var targets=new List<Pawn>{p};
+        var targets=new List<Pawn>();
+        if(p!=null)targets.Add(p);
         bool hazardous=HazardousStrike(id);
         bool Exposed(Pawn q)=>q!=p && !q.Dead && !(Sculpted(q) && Pages[DivineIndex(id)].school=="Evocation");
         if(StrikeCone(id)){
@@ -267,16 +284,18 @@ public sealed partial class OriginComp
             "dragonBreath"=>BreathTypes[breathType],
             "stormVengeance"=>pulse switch{1=>"acidArrow",2=>"shockGrasp",3=>"frostRay",_=>"shatter"},
             _=>id};
+        bool audible=true;
         foreach(var q in targets.OrderBy(t=>t==Caster)){
             if(!q.Spawned || q.Map!=map || q.Dead || q.Downed && !hazardous)continue;
             string effect=id=="prismSpray"?OrbType():selected;
             D type=effect=="shatter"?D.Thunder:StrikeFamily(effect);
             DamageDef injury=type switch{
                 D.Acid=>DefDatabase<DamageDef>.GetNamed("AcidBurn"),D.Cold=>DefDatabase<DamageDef>.GetNamed("Frostbite"),
-                D.Fire or D.Lightning=>DamageDefOf.Burn,D.Radiant=>RadiantDamage,D.Necrotic=>NecroticDamage,
+                D.Fire or D.Lightning=>DamageDefOf.Burn,D.Radiant or D.Psychic=>RadiantDamage,D.Necrotic=>NecroticDamage,
                 D.Piercing=>DamageDefOf.Stab,_=>DamageDefOf.Blunt};
             var c=q.GetComp<OriginComp>();
-            if(id!="meteorSwarm")StrikeTrace(q==p?Caster.Position:center,q,type,q==p);
+            if(id!="meteorSwarm")StrikeTrace(q==p?Caster.Position:center,q,type,audible);
+            audible=false;
             if(id=="magicMissile" && c?.Shielded==true){
                 MoteMaker.ThrowText(q.DrawPos,map,DisplayText.Get("Shield"));
                 continue;

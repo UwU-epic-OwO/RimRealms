@@ -36,7 +36,7 @@ public sealed partial class OriginComp
             ["growth"]=("Plant Growth",3,"Transmutation","Bard Druid Ranger",6,"Living plants in the area advance 30 percentage points toward maturity. Blighted plants cannot benefit."),
             ["stoneShape"]=("Stone Shape",4,"Transmutation","Cleric Druid Wizard",3,"Repair up to 250 durability on nearby colony stonework, or carve an opening in a single stone wall or barren rock. Removing a roof support can cause a collapse."),
             ["knock"]=("Knock",2,"Transmutation","Bard Sorcerer Wizard",1,"Break Arcane Lock and open a nearby door, even one belonging to another faction. The door can close again normally."),
-            ["findTraps"]=("Find Traps",2,"Divination","Cleric Druid Ranger",12,"Mark every visible trap in the area. You learn its location without disturbing it."),
+            ["findTraps"]=("Find Traps",2,"Divination","Cleric Druid Ranger",12,"Highlight every visible trap in the area for 30 seconds. You learn its location without disturbing it."),
             ["weather"]=("Control Weather",8,"Transmutation","Cleric Druid Wizard",0,"Select local weather suited to the biome and temperature, then choose open sky. Your choice prevails for eight colony hours. Dangerous weather has a separate list. Forced weather returns afterward if its source persists."),
             ["detectMagic"]=("Detect Magic",1,"Divination","Bard Cleric Druid Paladin Ranger Sorcerer Wizard",10,"Read the magical traces around creatures in sight. Reveal transformations, concentration and active enchantments."),
             ["detectPoison"]=("Detect Poison and Disease",1,"Divination","Cleric Druid Paladin Ranger",10,"Reveal nearby creatures suffering from toxic buildup, food poisoning or an immunizable illness."),

@@ -47,7 +47,7 @@ public sealed partial class OriginComp
         ("trueStrike","True Strike",0,461,"Divination","Guide a creature’s hand. Its next weapon hit deals 10 extra radiant damage and ends the spell."),
         ("contingency","Contingency",6,462,"Abjuration","Choose a hostile hit of 20 damage or more, any hostile hit or a ranged hit. The first such blow grants 40 temporary HP or triggers a prepared Shield paid for at casting. Death ends the enchantment."),
         ("antilife","Antilife Shell",5,463,"Abjuration","An invisible boundary repels living foes. Every 3 seconds, push adjacent hostile living creatures up to 2 cells away. Undead and machines pass freely."),
-        ("disk","Floating Disk",1,580,"Conjuration","A floating disk bears the load for a hauler. Its carrying capacity triples while it moves supplies."),
+        ("disk","Floating Disk",1,580,"Conjuration","A floating disk bears the load for a hauler. The creature’s carrying capacity triples for the duration."),
         ("findPath","Find the Path",6,581,"Divination","A guide and ten companions within 6 cells find safe routes. They avoid traps and walk 40% faster over passable ground."),
         ("truthZone","Zone of Truth",2,582,"Enchantment","Question a prisoner about hidden threats and what they know, or call allies within 5 cells to honest parley. They gain 50% more negotiation ability and 20% more trade price improvement."),
         ("wardBond","Warding Bond",2,583,"Abjuration","Bind your life to another creature. Within 12 cells of you, the bearer takes half damage from hostile attacks. The other half rebounds on you as force damage. You cannot chain bonds."),
@@ -135,8 +135,8 @@ public sealed partial class OriginComp
     };
     // Append to the end of Pages so old spell indices remain stable.
     static (string id,string name,int rank,int icon,string school,string detail)[] AdditionalRites=>new (string,string,int,int,string,string)[]{
-        ("beastSense","Beast Sense",2,620,"Divination","Touch a tame Beast to borrow its senses. Every 6 seconds it marks the nearest visible enemy within 16 cells. Use View scout in the spell tray to follow its position. The link breaks if the Beast can no longer see or leaves your faction."),
-        ("feignDeath","Feign Death",3,107,"Necromancy","Touch a living ally to place them in a deathlike trance. They cannot act and most foes overlook them. They resist all physical and elemental damage, including poison and necrotic damage. Psychic attacks still harm them normally. Bleeding continues.")
+        ("beastSense","Beast Sense",2,694,"Divination","Touch a tame Beast to borrow its senses. Every 6 seconds it marks the nearest visible enemy within 16 cells. Use View scout in the spell tray to follow its position. The link breaks if the Beast can no longer see or leaves your faction."),
+        ("feignDeath","Feign Death",3,695,"Necromancy","Touch a living ally to place them in a deathlike trance. They cannot act and most foes overlook them. They resist all physical and elemental damage, including poison and necrotic damage. Psychic attacks still harm them normally. Bleeding continues.")
     };
     static bool BoonSpell(string id)=>BoonClasses(id).Length>0;
     static bool BoonRitual(string id)=>id is "beastSense" or "feignDeath" or "disk" or "telepathicBond" or "waterWalk" or "meldStone";

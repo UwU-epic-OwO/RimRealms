@@ -140,6 +140,13 @@ public sealed partial class GameProbe : GameComponent
                 if(frames==35){Report("Finish complete");UnityEngine.Application.Quit();}
                 return;
             }
+            if(GenCommandLine.CommandLineArgPassed("rrspellinterface")){
+                Find.TickManager.Pause();
+                if(frames==18)Find.CurrentMap.mapPawns.FreeColonistsSpawned.First(p=>p.drafter!=null && !p.Downed)
+                    .GetComp<OriginComp>().ProbeSpellInterface(Check);
+                if(frames==25){Report("Spell interface checks complete");UnityEngine.Application.Quit();}
+                return;
+            }
             if(GenCommandLine.CommandLineArgPassed("rrart")){SpellArtChecks(Check,Report,Shot);return;}
             if(GenCommandLine.CommandLineArgPassed("rrsoulauto")){SoulAutosave(reload,Check,Report);return;}
             if(GenCommandLine.CommandLineArgPassed("rrrecruitauto")){RecruitAutosave(reload,Check,Report);return;}

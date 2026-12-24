@@ -20,10 +20,12 @@ public sealed partial class OriginComp
 
     internal bool OrderCast(string id,int rank,Thing target,int remedy=-1,string form=null)
     {
-        if(!MayApproach(id,rank,target,remedy,form))return false;
+        if(!MayApproach(id,rank,target,remedy,form)){RejectSpell(id,rank);return false;}
         if(InCastPosition(id,target)){
             if(Approaching)Caster.jobs.StopAll();
-            return StartOnArrival(id,rank,target,remedy,form);
+            if(StartOnArrival(id,rank,target,remedy,form))return true;
+            RejectSpell(id,rank);
+            return false;
         }
         var goal=IntVec3.Invalid;
         int best=int.MaxValue;
@@ -41,7 +43,7 @@ public sealed partial class OriginComp
         }
         var job=JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("RimRealms_CastApproach"),goal,target);
         if(!Caster.jobs.TryTakeOrderedJob(job,requestQueueing:false) || Caster.CurJob!=job ||
-            Caster.jobs.curDriver is not CastApproachDriver driver)return false;
+            Caster.jobs.curDriver is not CastApproachDriver driver){RejectSpell(id,rank);return false;}
         driver.spell=id;
         driver.rank=rank;
         driver.remedy=remedy;

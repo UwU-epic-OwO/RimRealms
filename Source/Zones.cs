@@ -13,11 +13,11 @@ public sealed partial class OriginComp
     Command_Action HandCommand()=>new(){
         defaultLabel=DisplayText.Get("Direct hand"),defaultDesc=DisplayText.Get("Move the hand and choose its next action. This does not extend its duration."),
         groupable=false,icon=DivineArt.Icon(53),action=()=>{
-            void Aim(int mode)=>Find.Targeter.BeginTargeting(new TargetingParameters{
+            void Aim(int mode)=>AimWithCaster(new TargetingParameters{
                 canTargetLocations=true,canTargetPawns=false,canTargetBuildings=false,
                 validator=t=>Caster.Spawned && t.Map==Caster.Map && zoneId=="arcaneHand" &&
                     !t.Cell.Fogged(t.Map) && Caster.Position.InHorDistOf(t.Cell,24) && FieldReaches(Caster.Position,t.Cell,t.Map)
-            },t=>{if(zoneId=="arcaneHand"){handMode=mode;zoneCenter=t.Cell;}},highlightAction:null,targetValidator:null,onUpdateAction:t=>{if(t.IsValid)PreviewZone("arcaneHand",t.Cell);});
+            },t=>{if(zoneId=="arcaneHand"){handMode=mode;zoneCenter=t.Cell;}},onUpdateAction:t=>{if(t.IsValid)PreviewZone("arcaneHand",t.Cell);});
             Find.WindowStack.Add(ChoiceMenu.Create(new(){
                 new FloatMenuOption(DisplayText.Get("Shove · damage and push"),()=>Aim(0)),
                 new FloatMenuOption(DisplayText.Get("Grasp · damage and restrain"),()=>Aim(1)),
@@ -25,6 +25,7 @@ public sealed partial class OriginComp
             }));
         }
     };
+    int zoneSoundAt;
     int zoneEnd,zoneNext,zoneDC,zoneMap,zoneBlows,zoneDraw,zoneWeaponReady;
     IntVec3 zoneCenter,zoneDrift;
     bool ZoneFocused=>zoneId!=null;
@@ -66,12 +67,13 @@ public sealed partial class OriginComp
         zoneEnd=PowerTick+ZoneData.Rules[id].seconds*60;
         zoneDC=SpellDC(id);
         zoneNext=zoneDraw=PowerTick;
+        zoneSoundAt=PowerTick+120;
         zoneBlows=0;
         zoneWeaponReady=0;
         if(id=="prismWall")BuildPrism();
         var delta=cell-Caster.Position;
         zoneDrift=new IntVec3(Math.Sign(delta.x),0,Math.Sign(delta.z));
-        Cue(id=="prismWall"?BattleCue.Prism:BattleCue.Cast);
+        CombatFeedback.Play(id=="prismWall"?BattleCue.Prism:BattleCue.Cast,zoneCenter.ToVector3Shifted(),Caster.Map);
         TickZoneSpells();
     }
     static bool ZoneFriendly(string id)=>id is "conjureCelestial" or "conjureElemental" or "conjureFey" or "arcaneHand" or "arcaneSword" or "faerieFire" or "conjureWoodland" or "conjureMinor" or "conjureAnimals" or "guardianFaith" or "faithfulHound";
@@ -131,6 +133,11 @@ public sealed partial class OriginComp
         }
         if(zoneNext>PowerTick || id=="delayedFireball")return;
         if(zoneNext>zoneEnd-ZoneData.Rules[id].seconds*60 && id is "incCloud" or "flamingSphere"){
+            if(id=="incCloud"){
+                var delta=zoneCenter-Caster.Position;
+                if(delta!=IntVec3.Zero)zoneDrift=new IntVec3(Math.Sign(delta.x),0,Math.Sign(delta.z));
+                else if(zoneDrift==IntVec3.Zero)zoneDrift=IntVec3.North;
+            }
             var dir=zoneDrift;
             if(id=="flamingSphere"){
                 var foe=Caster.Map.mapPawns.AllPawnsSpawned.Where(p=>!p.Downed && p.HostileTo(Caster) &&
@@ -203,13 +210,14 @@ public sealed partial class OriginComp
         if(id=="darkness")return;
         if(rule.type==D.Fire && id!="flamingSphere")foreach(var tile in cells)
             if(Rand.Chance(.07f))FireUtility.TryStartFireIn(tile,map,.33f,Caster);
-        if(id=="delayedFireball")CombatFeedback.Play(BattleCue.Kindle,center.ToVector3Shifted(),map);
+        if(id=="delayedFireball")CombatFeedback.Play(BattleCue.Meteor,center.ToVector3Shifted(),map);
         string effect=id;
         D kind=rule.type;
         DamageDef wound=kind switch{
             D.Acid=>DefDatabase<DamageDef>.GetNamed("AcidBurn"),D.Lightning=>DamageDefOf.Burn,
             D.Slashing=>DamageDefOf.Cut,D.Piercing=>DamageDefOf.Stab,D.Fire=>DamageDefOf.Burn,
             D.Cold=>DefDatabase<DamageDef>.GetNamed("Frostbite"),D.Radiant=>RadiantDamage,_=>DamageDefOf.Blunt};
+        bool sounded=single || id=="delayedFireball" || zoneSoundAt>PowerTick;
         foreach(var p in victims){
             if(!p.Spawned || p.Map!=map || p.Dead || id=="spikeGrowth" && p.pather?.Moving!=true)continue;
             var other=p.GetComp<OriginComp>();
@@ -246,7 +254,9 @@ public sealed partial class OriginComp
                 }
             }
             if(rule.damage<=0 || id=="conjureMinor" || id=="arcaneHand" && handMode==2)continue;
-            StrikeTrace(center,p,kind,single);
+            // Give a wave one impact, never a simultaneous sound per target.
+            StrikeTrace(center,p,kind,single || !sounded);
+            if(!sounded){zoneSoundAt=PowerTick+240;sounded=true;}
             int dealt=SaveDamage(p,rule.save,rule.damage,saved);
             if(dealt>0)SpellHit(p,effect,new DamageInfo(wound,dealt,id=="arcaneSword"?.9f:.35f,-1,Caster));
             if(id=="guardianFaith" && ++zoneBlows>=3)EndZoneFocus();

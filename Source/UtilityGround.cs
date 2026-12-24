@@ -8,6 +8,15 @@ namespace RimDND;
 
 public sealed partial class OriginComp
 {
+    List<Thing> revealedTraps;
+    int trapMarkEnd;
+    void DrawTrapMarks(){
+        if(revealedTraps==null)return;
+        if(PowerTick>=trapMarkEnd){revealedTraps=null;return;}
+        foreach(var trap in revealedTraps)
+            if(trap?.Spawned==true && trap.Map==Find.CurrentMap && !trap.Position.Fogged(trap.Map))
+                GenDraw.DrawTargetHighlight(trap);
+    }
     static bool MendObject(Thing t)=>t.def.useHitPoints && t.HitPoints<t.MaxHitPoints &&
         (t.def.category==ThingCategory.Item || t is Building && t.Faction==Faction.OfPlayer);
     IEnumerable<Thing> UtilityObjects(string id,IntVec3 cell){
@@ -24,7 +33,7 @@ public sealed partial class OriginComp
                     "findTraps"=>t is Building_Trap,
                     "water"=>t is Fire,
                     "prestidigitation"=>t is Filth,
-                    _=>t is Plant plant && !plant.Blighted && plant.Growth<1f && !plant.def.plant.IsTree
+                    _=>t is Plant plant && !plant.Blighted && plant.Growth<1f
                 })yield return t;
             }
         }
@@ -63,7 +72,13 @@ public sealed partial class OriginComp
                 case "stoneShape":case "mending":
                     t.HitPoints=Math.Min(t.MaxHitPoints,t.HitPoints+(id=="mending"?20:250));break;
                 case "knock":KnockOpen((Building_Door)t);break;
-                case "findTraps":MoteMaker.ThrowText(t.DrawPos,map,t.LabelCap);break;
+                case "findTraps":
+                    if(trapMarkEnd<=PowerTick)revealedTraps=null;
+                    revealedTraps??=new();
+                    if(!revealedTraps.Contains(t))revealedTraps.Add(t);
+                    trapMarkEnd=PowerTick+1800;
+                    MoteMaker.ThrowText(t.DrawPos,map,t.LabelCap);
+                    break;
                 case "water":case "prestidigitation":t.Destroy();break;
                 default:
                     var plant=(Plant)t;

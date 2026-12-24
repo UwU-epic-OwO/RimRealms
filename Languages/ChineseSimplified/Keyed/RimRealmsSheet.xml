@@ -111,6 +111,19 @@
   <RR_MonolynPower>守护灯笼</RR_MonolynPower>
   <RR_MonolynEffect>点亮随身灯笼，持续 12 秒。点亮时，你和视线内 6 格范围内的同阵营友军获得相当于熟练加值 5 倍的临时生命值，持续 12 秒。仅保留较高的临时生命值。</RR_MonolynEffect>
   <RR_MonolynAuto>没有临时生命值时，若 6 / 9 / 12 格内出现可见敌人，则自动触发。</RR_MonolynAuto>
+  <RR_CastUnavailable>当前无法施放此法术。请重新选择施法者后再试。</RR_CastUnavailable>
+  <RR_NoSpellTarget>当前地图上没有符合条件的目标</RR_NoSpellTarget>
+  <RR_FiveImages>五个幻影分身出现在你身旁。每个分身可替你挡下一次直接命中，随后消失。</RR_FiveImages>
+  <RR_ScryMaps>已加载地图上的已探索区域</RR_ScryMaps>
+  <RR_PrismRange>24 格 · 5 段墙体 · 影响距离 1.5 格</RR_PrismRange>
+  <RR_Aim_mansion>请选择视线内、封闭房间中的友方床铺。</RR_Aim_mansion>
+  <RR_Aim_planarBinding>请选择自己召唤的生物所在格。剩余时间须不超过一天，且未启用长期维持。</RR_Aim_planarBinding>
+  <RR_Aim_secretChest>请选择视线内货物所在的格子。</RR_Aim_secretChest>
+  <RR_TreatCondition>治疗 {0}</RR_TreatCondition>
+  <RR_StunLimit>震慑至多 {0} 秒</RR_StunLimit>
+  <RR_WordDamage>{0} 点黯蚀伤害</RR_WordDamage>
+  <RR_WordPreview>生命力 {0}  ·  {1}</RR_WordPreview>
+  <RR_ApproachCast>先移动至施法范围内再施法</RR_ApproachCast>
   <RR_HandHint>选择地上的物品 · 每次最多 {0} 千克 · 射程 12 格</RR_HandHint>
   <RR_TrickCount>戏法   {0} / {1}  ▾</RR_TrickCount>
   <RR_TrickTip>点击查看戏法。各职业分别提供可选名额，共用戏法只计一次。额外获得的戏法不占名额。解除征召后可以更换。</RR_TrickTip>

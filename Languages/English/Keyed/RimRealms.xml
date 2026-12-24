@@ -114,7 +114,7 @@
   <RRText_A_fey_trickster_harrows_04b752b73>A fey trickster harrows the nearest enemy for 26 psychic damage every 2 seconds. A failed save leaves the victim stunned for 1 second.</RRText_A_fey_trickster_harrows_04b752b73>
   <RRText_A_fit_of_helpless_4da6c441a>A fit of helpless laughter leaves one foe unable to move or act. Taking damage ends the fit.</RRText_A_fit_of_helpless_4da6c441a>
   <RRText_A_flash_of_sunlight_9f433952b>A flash of sunlight deals 22 radiant damage to your foe and other enemies within 3 cells of it.</RRText_A_flash_of_sunlight_9f433952b>
-  <RRText_A_floating_disk_bears_77f0a051a>A floating disk bears the load for a hauler. Its carrying capacity triples while it moves supplies.</RRText_A_floating_disk_bears_77f0a051a>
+  <RRText_A_floating_disk_bears_77f0a051a>A floating disk bears the load for a hauler. The creature’s carrying capacity triples for the duration.</RRText_A_floating_disk_bears_77f0a051a>
   <RRText_A_floating_sword_strikes_5d941cbaf>A floating sword strikes the nearest foe for 35 force damage every 2 seconds. Each strike ignores most armor.</RRText_A_floating_sword_strikes_5d941cbaf>
   <RRText_A_flourish_sweeps_away_30cf8862e>A flourish sweeps away ordinary dirt, blood and other filth. Toxic pollution is unaffected.</RRText_A_flourish_sweeps_away_30cf8862e>
   <RRText_A_foe_with_150_97a2525de>A foe with 150 vitality or less is stunned for up to 24 seconds. A hardier foe is stunned for 6 seconds. A Constitution save ends the effect early.</RRText_A_foe_with_150_97a2525de>
@@ -2155,7 +2155,7 @@
   <RRText_Many_heads_893b7c696>Many heads</RRText_Many_heads_893b7c696>
   <RRText_Mark_0_5b832c407>Mark +{0}</RRText_Mark_0_5b832c407>
   <RRText_Mark_a_visible_hostile_1ec1b9016>Mark a visible hostile within 30 cells for 60s. Your physical weapon and melee hits deal +{0} damage once per {1}s. Replaces concentration. Transfer for free after the target falls. 6s cooldown.\nSpend a Favored Enemy use first, then a rank 1 slot.</RRText_Mark_a_visible_hostile_1ec1b9016>
-  <RRText_Mark_every_visible_trap_db260ec53>Mark every visible trap in the area. You learn its location without disturbing it.</RRText_Mark_every_visible_trap_db260ec53>
+  <RRText_Mark_every_visible_trap_db260ec53>Highlight every visible trap in the area for 30 seconds. You learn its location without disturbing it.</RRText_Mark_every_visible_trap_db260ec53>
   <RRText_Mark_or_transfer_to_3fa2071cb>Mark or transfer to your last hostile target within 1.7 / 3.3 / 5s of attacking. Preserve concentration.</RRText_Mark_or_transfer_to_3fa2071cb>
   <RRText_Marked_99a860635>Marked</RRText_Marked_99a860635>
   <RRText_Martial_8897663db>Martial</RRText_Martial_8897663db>
@@ -3350,7 +3350,7 @@
   <RRText_Steel_Wind_Strike_05c150504>Steel Wind Strike</RRText_Steel_Wind_Strike_05c150504>
   <RRText_Step_between_two_dark_db87c72df>Step between two dark cells within sight and 12 cells apart. Requires an unarmored torso. Recovers in 6 seconds.</RRText_Step_between_two_dark_db87c72df>
   <RRText_Step_between_two_dark_8c6ce2611>Step between two dark cells within sight, up to {0} cells. Requires an unarmored torso. Recovers in {1}s.</RRText_Step_between_two_dark_8c6ce2611>
-  <RRText_Step_into_a_hidden_0408d0dab>Step into a hidden refuge on a clear cell within sight. Enemies lose aim and cannot easily target you for up to 30 seconds. Moving, attacking or casting ends the concealment. Area damage can still reach you.</RRText_Step_into_a_hidden_0408d0dab>
+  <RRText_Step_into_a_hidden_0408d0dab>Step into a hidden refuge on a clear cell within sight up to 4 cells away. Enemies lose aim and cannot easily target you for up to 30 seconds. Moving, attacking or casting ends the concealment. Area damage can still reach you.</RRText_Step_into_a_hidden_0408d0dab>
   <RRText_Step_of_the_Wind_70389880d>Step of the Wind</RRText_Step_of_the_Wind_70389880d>
   <RRText_Step_outside_the_world_1f14c13e6>Step outside the world and return on clear ground anywhere on this map. Up to eight drafted or downed allies within 4 cells travel with you. The wounded come first.</RRText_Step_outside_the_world_1f14c13e6>
   <RRText_Step_through_the_Feywild_e3585b45a>Step through the Feywild to an open cell in sight within 8 cells, once per colony day.</RRText_Step_through_the_Feywild_e3585b45a>

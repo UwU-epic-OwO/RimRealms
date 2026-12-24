@@ -139,7 +139,7 @@ public sealed partial class OriginComp
             proficiency=SaveTrained(ability)?Proficiency:0,dc=dc,effect=effect,retry=retry
         };
         if(ability==Ability.CON && Singing && effect.StartsWith("Concentration · ",StringComparison.Ordinal))roll.modifier+=Math.Max(0,SaveMod(Ability.INT));
-        roll.modifier+=ConsumeSliver()+BoonSaveBonus;
+        roll.modifier+=ConsumeSliver()+BoonSaveBonus+NondetectionBonus(actorId);
         bool stagger=staggerSaveUntil>PowerTick;
         if(stagger)staggerSaveUntil=0;
         bool advantage=EnhancedSave(ability) || LineageAdvantage(ability,effect) || fear && HasHeritage("Halfling") ||

@@ -90,7 +90,10 @@ public sealed partial class OriginComp
     internal static bool ImageSpell(string id)=>id is "minorIllusion" or "silentImage" or "majorImage" or "mislead" or "programmedIllusion" or "projectImage" or "hallucinatoryTerrain" or "mirageArcane";
     void CreateImage(SpellStructure a){
         a.imageDC=SpellDC(a.ward);
-        a.guise="simulacrum";
+        a.guise=a.ward switch{
+            "minorIllusion"=>"fey","silentImage"=>"fiend","majorImage"=>"dragon",
+            _=>"simulacrum"
+        };
         if(ControlConcentration(a.ward)){
             EndConcentration();
             focusedImage=a;

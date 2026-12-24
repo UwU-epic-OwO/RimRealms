@@ -19,7 +19,7 @@ public sealed partial class OriginComp
         ("passwall","Passwall",5,653,"Transmutation","Choose clear ground beyond a wall or rock face in a straight cardinal line, up to 6 cells away. You step through a momentary passage. The wall closes intact behind you."),
         ("telekinesis","Telekinesis",5,654,"Transmutation","Pull a visible drafted or downed ally to safety beside you. Alternatively, draw one loose stack weighing up to 450 kg to your feet. Reserved, forbidden and burning items cannot move."),
         ("instantSummons","Instant Summons",6,655,"Conjuration","Summon one loose stack weighing up to 10 kg from anywhere on this map. Choose its cell, even through walls. Reserved, forbidden and burning items cannot move."),
-        ("ropeTrick","Rope Trick",2,656,"Transmutation","Step into a hidden refuge on a clear cell within sight. Enemies lose aim and cannot easily target you for up to 30 seconds. Moving, attacking or casting ends the concealment. Area damage can still reach you.")
+        ("ropeTrick","Rope Trick",2,656,"Transmutation","Step into a hidden refuge on a clear cell within sight up to 4 cells away. Enemies lose aim and cannot easily target you for up to 30 seconds. Moving, attacking or casting ends the concealment. Area damage can still reach you.")
     };
     internal static string WayClasses(string id)=>id switch{
         "astralScout"=>"Cleric Warlock Wizard","refugePlane"=>"Warlock Wizard",
@@ -120,7 +120,7 @@ public sealed partial class OriginComp
         if(id=="ropeTrick")return GenSight.LineOfSight(from,cell,map,true);
         if(id=="recallWord"){
             if(!SanctuaryAt(cell))return false;
-        }else if(id!="planarShift" && (!TreeBeside(from) || !TreeBeside(cell) || from.InHorDistOf(cell,3)))return false;
+        }else if(id!="planarShift" && (!TreeBeside(from) || !TreeBeside(cell)))return false;
         if(id=="treeStride")return true;
         var group=WayGroup(id);
         return group.Length==0 || PartyLandings(group,cell)!=null;
@@ -131,6 +131,7 @@ public sealed partial class OriginComp
         if(id=="astralScout"){
             astralCell=cell;astralMap=map.uniqueID;astralEnd=PowerTick+3600;astralNext=0;
             CameraJumper.TryJump(new GlobalTargetInfo(cell,map));
+            CombatFeedback.Play(BattleCue.Refraction,cell.ToVector3Shifted(),map);
             TickWays();
             return;
         }

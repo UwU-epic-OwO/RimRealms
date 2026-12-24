@@ -49,6 +49,7 @@ internal static class CombatFeedback
         BattleCue.Frost=>("EnergyShield_Reset",Ice,1.15f,10,.57f,1.18f),
         BattleCue.Storm=>("EnergyShield_Broken",Violet,1.35f,13,.65f,1.2f),
         BattleCue.Venom=>("FireSpew_Resolve",new Color(.57f,.95f,.23f),1.12f,9,.54f,.75f),
+        BattleCue.Release=>("Power_OffSmall",Violet,.6f,3,.32f,.83f),
         BattleCue.Focus=>("Power_OnSmall",Violet,.8f,6,.32f,1.25f),
         BattleCue.Kindle=>("Power_OnSmall",Ember,.85f,7,.34f,.86f),
         BattleCue.Cast=>("FireSpew_Resolve",Ember,1.55f,8,.69f,1.14f),
@@ -86,6 +87,7 @@ internal static class CombatFeedback
         map.flecks.CreateFleck(data);
     }
 
+    internal static int SoundSequence {get;private set;}
     internal static void Play(BattleCue cue,Vector3 pos,Map map,bool audible=true)
     {
         if(map==null || map!=Find.CurrentMap || !pos.ToIntVec3().InBounds(map) || pos.ToIntVec3().Fogged(map))return;
@@ -96,6 +98,7 @@ internal static class CombatFeedback
                 var info=SoundInfo.InMap(new TargetInfo(pos.ToIntVec3(),map));
                 info.volumeFactor=s.volume;
                 info.pitchFactor=s.pitch;
+                if(cue is not (BattleCue.Focus or BattleCue.Release))SoundSequence++;
                 sound.PlayOneShot(info);
             }
             if(!Find.CameraDriver.CurrentViewRect.ExpandedBy(2).Contains(pos.ToIntVec3()))return;

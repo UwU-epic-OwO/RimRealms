@@ -62,6 +62,7 @@ public sealed partial class OriginComp
         },t=>{
             if(t.Thing is not Pawn p || !ManualTarget(id,p))return;
             var options=Remedies(id,p);
+            if(options.Length==0)return;
             int i=last==p?Array.FindIndex(options,h=>h.loadID==selected):-1;
             if(i<0)i=0;
             if(options.Length>1 && Event.current.type==EventType.KeyDown && Event.current.keyCode==KeyCode.Tab){
@@ -73,7 +74,7 @@ public sealed partial class OriginComp
             selected=h.loadID;
             string part=h.Part==null?"":" · "+h.Part.Label;
             string hint=options.Length>1?$"   {i+1}/{options.Length}  [Tab]":"";
-            GenUI.DrawMouseAttachment(null,"Treat "+h.Label+part+hint);
+            GenUI.DrawMouseAttachment(null,"RR_TreatCondition".Translate(h.Label.ToString()+part+hint));
         });
     }
 }

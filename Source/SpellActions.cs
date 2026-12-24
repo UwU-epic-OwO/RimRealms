@@ -232,6 +232,7 @@ public sealed partial class OriginComp
     internal void CancelCast(bool released=false)
     {
         if (!CastingSpell) return;
+        if(!released && spells.cast=="messenger")deliveryTarget=null;
         if(!released && spells.cast=="wish")wishPatient=null;
         if(!released && Caster.Spawned)Cue(BattleCue.Release);
         spells.meta=spells.metaPrice=0;
@@ -250,7 +251,26 @@ public sealed partial class OriginComp
         if (Caster.stances?.curStance is SpellWarmup) Caster.stances.SetStance(new Stance_Mobile());
     }
 
-    bool ResolveSpell()
+    bool ResolveSpell(){
+        targetHints=null;
+        var id=spells.cast;
+        var map=Caster.Map;
+        var pos=spells.target?.DrawPos??Caster.DrawPos;
+        int sound=CombatFeedback.SoundSequence;
+        if(!ResolveSpellEffect())return false;
+        // Use one release cue when the effect had only silent flecks or text.
+        if(sound==CombatFeedback.SoundSequence && map!=null){
+            var cue=id switch{
+                "unseen" or "familiar" or "earth" or "fey" or "wish"=>BattleCue.Creation,
+                "chill"=>BattleCue.Frost,"magicJar" or "drain" or "blight"=>BattleCue.Curse,
+                "rebuke"=>BattleCue.Ray,_ when WeaponStrike(id)=>BattleCue.Strike,
+                _=>BattleCue.Cast
+            };
+            CombatFeedback.Play(cue,pos,map);
+        }
+        return true;
+    }
+    bool ResolveSpellEffect()
     {
         string id = spells.cast;
         int rank = spells.rank;

@@ -114,7 +114,7 @@
   <RRText_A_fey_trickster_harrows_04b752b73>精类诡术师每 2 秒折磨最近的敌人，造成 26 点心灵伤害。豁免检定失败会使受害者被震慑 1 秒。</RRText_A_fey_trickster_harrows_04b752b73>
   <RRText_A_fit_of_helpless_4da6c441a>一阵无法自控的大笑使一名敌人无法移动或行动。受到伤害会结束该状态。</RRText_A_fit_of_helpless_4da6c441a>
   <RRText_A_flash_of_sunlight_9f433952b>一道阳光闪光对你的敌人及其3格内的其他敌人造成22点光耀伤害。</RRText_A_flash_of_sunlight_9f433952b>
-  <RRText_A_floating_disk_bears_77f0a051a>一个浮空圆盘替搬运工承载重物。其搬运物资时负重能力提升至三倍。</RRText_A_floating_disk_bears_77f0a051a>
+  <RRText_A_floating_disk_bears_77f0a051a>一个浮空圆盘替搬运工承载重物。法术持续期间，目标的负重能力提升至三倍。</RRText_A_floating_disk_bears_77f0a051a>
   <RRText_A_floating_sword_strikes_5d941cbaf>一把浮空剑每 2 秒斩击最近的敌人，造成 35 点力场伤害。每次斩击无视大部分护甲。</RRText_A_floating_sword_strikes_5d941cbaf>
   <RRText_A_flourish_sweeps_away_30cf8862e>一挥之间扫除普通污垢、血迹和其他污物。毒性污染不受影响。</RRText_A_flourish_sweeps_away_30cf8862e>
   <RRText_A_foe_with_150_97a2525de>活力不超过 150 点的敌人会被震慑至多 24 秒。更强韧的敌人会被震慑 6 秒。一次成功的体质豁免检定可提前结束该效果。</RRText_A_foe_with_150_97a2525de>
@@ -2155,7 +2155,7 @@
   <RRText_Many_heads_893b7c696>多头</RRText_Many_heads_893b7c696>
   <RRText_Mark_0_5b832c407>标记 +{0}</RRText_Mark_0_5b832c407>
   <RRText_Mark_a_visible_hostile_1ec1b9016>标记 30 格内一名可见的敌对目标，持续 60 秒。你的物理武器与近战命中造成 +{0} 伤害，每 {1} 秒一次。取代专注。目标倒下后可免费转移。冷却 6 秒。\n先消耗一次宿敌次数，再消耗一个 1 环法术位。</RRText_Mark_a_visible_hostile_1ec1b9016>
-  <RRText_Mark_every_visible_trap_db260ec53>标记区域内所有可见陷阱。你会在不扰动它的情况下得知其位置。</RRText_Mark_every_visible_trap_db260ec53>
+  <RRText_Mark_every_visible_trap_db260ec53>高亮标记区域内所有可见陷阱，持续 30 秒。你会在不扰动它的情况下得知其位置。</RRText_Mark_every_visible_trap_db260ec53>
   <RRText_Mark_or_transfer_to_3fa2071cb>攻击后1.7 / 3.3 / 5秒内标记或转移至你最后一个敌对目标。保持专注。</RRText_Mark_or_transfer_to_3fa2071cb>
   <RRText_Marked_99a860635>已标记</RRText_Marked_99a860635>
   <RRText_Martial_8897663db>武技</RRText_Martial_8897663db>
@@ -3350,7 +3350,7 @@
   <RRText_Steel_Wind_Strike_05c150504>钢风斩</RRText_Steel_Wind_Strike_05c150504>
   <RRText_Step_between_two_dark_db87c72df>在视线内且相距12格的两个黑暗格之间穿行。需要上身无甲。6秒后恢复。</RRText_Step_between_two_dark_db87c72df>
   <RRText_Step_between_two_dark_8c6ce2611>在视野内两个黑暗格之间移动，最多 {0} 格。需要上身无甲。{1} 秒后恢复。</RRText_Step_between_two_dark_8c6ce2611>
-  <RRText_Step_into_a_hidden_0408d0dab>踏入视野内一处空格上的隐秘庇护所。最多30秒内，敌人会失去准头且难以瞄准你。移动、攻击或施法会终止隐蔽。区域伤害仍可波及你。</RRText_Step_into_a_hidden_0408d0dab>
+  <RRText_Step_into_a_hidden_0408d0dab>踏入视线内 4 格以内一处空地上的隐秘庇护所。最多30秒内，敌人会失去准头且难以瞄准你。移动、攻击或施法会终止隐蔽。区域伤害仍可波及你。</RRText_Step_into_a_hidden_0408d0dab>
   <RRText_Step_of_the_Wind_70389880d>风之步</RRText_Step_of_the_Wind_70389880d>
   <RRText_Step_outside_the_world_1f14c13e6>暂时离开这个世界，并返回本地图任意一处空地。4格内至多八名已征召或倒地的盟友随你同行。伤员优先。</RRText_Step_outside_the_world_1f14c13e6>
   <RRText_Step_through_the_Feywild_e3585b45a>每个游戏日可穿行妖精荒野一次，到达8格内视线所及的空地格。</RRText_Step_through_the_Feywild_e3585b45a>

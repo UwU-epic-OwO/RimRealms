@@ -60,8 +60,39 @@ public sealed partial class OriginComp
             aim.Map==Find.CurrentMap && !aim.Position.Fogged(aim.Map) && spells.release-PowerTick is >=0 and <60)
             SpellBursts.Fall(aim.Position.ToVector3Shifted(),spells.release-PowerTick);
         DrawBlastWarmup();
+        DrawTrapMarks();
+        if((chillEnd|slowEnd|blindEnd|enfeebleEnd|baneEnd|curseEnd)!=0 && VisibleStatus && !Veiled){
+            var mark=Caster.DrawPos;
+            mark.y=AltitudeLayer.MoteOverheadLow.AltitudeFor();
+            if(chillEnd>PowerTick || slowEnd>PowerTick)
+                Stamp(mark+new Vector3(0,0,-.32f),StatusInk.Wisp,1.18f,.48f,0);
+            if(blindEnd>PowerTick || enfeebleEnd>PowerTick || baneEnd>PowerTick || curseEnd>PowerTick)
+                Stamp(mark+new Vector3(0,0,.57f),blindEnd>PowerTick?StatusInk.Sigil:StatusInk.Daze,.41f,.41f,PowerTick*.6f);
+        }
         DrawDouble();
-        if(boons!=null && HasBoon("foresight") && VisibleStatus && !Veiled)DrawEyes();
+        if(boons!=null && VisibleStatus && !Veiled){
+            if(HasBoon("foresight"))DrawEyes();
+            else{
+                var pos=Caster.DrawPos;
+                pos.y=AltitudeLayer.MoteOverheadLow.AltitudeFor();
+                pos+=new Vector3(-.42f,0,.44f+.04f*Mathf.Sin(PowerTick*.05f));
+                // Keep one small sign even when a whole party has multiple buffs.
+                foreach(var b in boons){
+                    if(b==null || !BenefitActive(b))continue;
+                    var ink=b.id switch{
+                        "feignDeath"=>StatusInk.Down,
+                        "flight" or "windWalk" or "levitate" or "longstrider" or "jump"=>StatusInk.Wisp,
+                        "heroism" or "crusader" or "flameArrows" or "magicWeapon"=>StatusInk.Sword,
+                        "barkskin" or "wardBond" or "shieldFaith" or "sanctuary"=>StatusInk.Armor,
+                        "beacon" or "lifeAura" or "aid" or "regenerate"=>StatusInk.Speed,
+                        "trueSeeing" or "beastSense" or "mindBlank"=>StatusInk.Sigil,
+                        _=>StatusInk.Gold
+                    };
+                    Stamp(pos,ink,.39f,.44f);
+                    break;
+                }
+            }
+        }
         if(motionTrail!=null || Hasted || Surging || StillTime.MovingInTime(Caster))
             DrawMotionTrail();
         if(parent is SummonedPawn { SpiritId:string id })DrawSpiritAura(id);

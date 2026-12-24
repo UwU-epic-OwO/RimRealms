@@ -48,10 +48,34 @@ public sealed partial class OriginComp
 
     // The three-argument overload runs during OnGUI. Map meshes belong in the frame
     // update, even while paused or when the pointer is over an invalid destination.
+    // Bind every targeting stage to the pawn and its command state, including paused frames.
+    void AimWithCaster(TargetingParameters targets,Action<LocalTargetInfo> cast,
+        Action<LocalTargetInfo> onGuiAction=null,Action<LocalTargetInfo> onUpdateAction=null){
+        var owner=Caster;
+        bool drafted=owner.Drafted;
+        var map=owner.Map;
+        bool Valid()=>owner.Spawned && !owner.Dead && !owner.Downed && !owner.InMentalState &&
+            owner.Map==map && Find.CurrentMap==map && owner.Drafted==drafted && Find.Selector.IsSelected(owner);
+        Find.Targeter.BeginTargeting(targets,t=>{
+            if(Valid())cast(t);
+            else RejectSpell();
+        },highlightAction:null,targetValidator:null,caster:owner,onGuiAction:onGuiAction,onUpdateAction:t=>{
+            if(!Valid()){Find.Targeter.StopTargeting();return;}
+            onUpdateAction?.Invoke(t);
+        });
+    }
+    void RejectSpell(string id=null,int rank=0){
+        var reason=id!=null && Caster.Spawned?CastProblem(id,rank):null;
+        Messages.Message(reason==null?"RR_CastUnavailable".Translate().ToString():DisplayText.Get(reason),
+            MessageTypeDefOf.RejectInput,false);
+    }
     void TargetSpell(string id,TargetingParameters targets,Action<LocalTargetInfo> cast,
         Action<LocalTargetInfo> gui=null,Action<LocalTargetInfo> preview=null){
-        Find.Targeter.BeginTargeting(targets,cast,highlightAction:null,targetValidator:null,
-            onGuiAction:gui,onUpdateAction:t=>{
+        AimWithCaster(targets,cast,
+            onGuiAction:gui??(t=>{
+                if(t.Thing!=null && t.Thing.Spawned && Caster.Spawned && t.Thing.Map==Caster.Map &&
+                   !InCastPosition(id,t.Thing))GenUI.DrawMouseAttachment(null,"RR_ApproachCast".Translate());
+            }),onUpdateAction:t=>{
                 if(!Caster.Spawned || Find.CurrentMap!=Caster.Map)return;
                 PreviewCastRange(id);
                 preview?.Invoke(t);

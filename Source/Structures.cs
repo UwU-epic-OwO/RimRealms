@@ -252,6 +252,6 @@ public sealed partial class OriginComp
             if(id=="magicMouth")piece.when=1;
             CombatFeedback.Play(SolidPanel(id)?BattleCue.Block:BattleCue.Grace,c.ToVector3Shifted(),Caster.Map,false);
         }
-        Cue(BattleCue.Cast);
+        CombatFeedback.Play(ImageSpell(id)?BattleCue.Refraction:BattleCue.Cast,cell.ToVector3Shifted(),Caster.Map);
     }
 }

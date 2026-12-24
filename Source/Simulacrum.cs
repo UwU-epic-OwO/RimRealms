@@ -110,7 +110,7 @@ public sealed partial class OriginComp
                     var page=Pages[index];
                     string label=page.name+" · "+(page.rank==0?"Free":page.rank+" pt")+" · "+ManualRange(id)+" cells";
                     string issue=page.rank>echoPool?"Spent":ComponentProblem(id);
-                    options.Add(new FloatMenuOption(DisplayText.Get(label+(issue==null?"":" · "+issue)),issue!=null?null:()=>Find.Targeter.BeginTargeting(
+                    options.Add(new FloatMenuOption(DisplayText.Get(label+(issue==null?"":" · "+issue)),issue!=null?null:()=>AimWithCaster(
                         new TargetingParameters{canTargetPawns=true,canTargetBuildings=false,validator=t=>EchoAim(id,t.Thing as Pawn)},
                         t=>StartEcho(id,t.Pawn))));
                 }

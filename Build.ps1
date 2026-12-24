@@ -28,6 +28,7 @@ $src = (Get-ChildItem (Join-Path $PSScriptRoot 'Source') -Filter *.cs).FullName
 if ($Smoke) {
     $src += Join-Path $PSScriptRoot 'Tests\GameProbe.cs'
     $src += Join-Path $PSScriptRoot 'Tests\SpellArtChecks.cs'
+    $src += Join-Path $PSScriptRoot 'Tests\SpellInterfaceChecks.cs'
     $src += Join-Path $PSScriptRoot 'Tests\PowerChecks.cs'
     $src += Join-Path $PSScriptRoot 'Tests\AllPaths.cs'
     $src += Join-Path $PSScriptRoot 'Tests\CombatChecks.cs'

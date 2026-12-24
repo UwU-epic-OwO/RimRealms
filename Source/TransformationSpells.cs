@@ -80,8 +80,10 @@ public sealed partial class OriginComp
             if(t.Thing is not Pawn p || !ManualTarget(id,p))return;
             var c=p.GetComp<OriginComp>();
             int vitality=c.KillWordHealth;
-            string outcome=id=="pws"?(vitality<=150?"Stun up to 24s":"Stun up to 6s"):vitality<=100 && c.deathEnd>PowerTick?"Death Ward":vitality<=100?"RR_Execution".Translate().ToString():"45 necrotic damage";
-            GenUI.DrawMouseAttachment(null,$"{vitality} vitality  ·  {outcome}");
+            string outcome=id=="pws"?"RR_StunLimit".Translate(vitality<=150?24:6).ToString():
+                vitality<=100 && c.deathEnd>PowerTick?DisplayText.Get("Death Ward"):
+                vitality<=100?"RR_Execution".Translate().ToString():"RR_WordDamage".Translate(45).ToString();
+            GenUI.DrawMouseAttachment(null,"RR_WordPreview".Translate(vitality,outcome));
         });
     }
 

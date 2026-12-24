@@ -43,6 +43,7 @@ public sealed partial class OriginComp
     static bool GroundSpell(string id)=>CallSpell(id) || CraftSpell(id) || DivinationSpell(id) || WaySpell(id) || StructureSpell(id) || ZoneSpell(id) || UtilityGround(id) || Blast(id) || id is "circle" or "teleport" or "gate" or "fog" or "steel" or "grease" or "web" or "daggers" or "misty" or "door" or "tentacles" or "cloudkill";
     static bool Blink(string id)=>id is "teleport" or "steel" or "misty" or "door";
     static float FieldRadius(string id)=>id switch{
+        "controlWater"=>9,"waterBreathing"=>6,"moveEarth" or "purifyFood"=>3,
         _ when ZoneSpell(id)=>ZoneRadius(id),
         _ when UtilityGround(id)=>UtilityData.Book[id].radius,
         "thunderwave" or "fireball"=>4f,"iceStorm"=>5f,"shatter"=>2.5f,
@@ -77,7 +78,7 @@ public sealed partial class OriginComp
         Count="Free   ·   "+Remaining(field.end),
         Disabled=PowerTick<field.nextMove?"Ready in "+Remaining(field.nextMove):CastingSpell?"Already casting":null,
         Description="Move the blades up to 12 cells to a point you can see within spell range. The duration stays the same.",
-        Use=()=>Find.Targeter.BeginTargeting(new TargetingParameters{
+        Use=()=>AimWithCaster(new TargetingParameters{
             canTargetLocations=true,canTargetBuildings=false,canTargetPawns=false,
             validator=t=>t.Map==Caster.Map && CanMoveDaggers(field,t.Cell)
         },t=>MoveDaggers(field,t.Cell))
@@ -146,13 +147,14 @@ public sealed partial class OriginComp
     void AimLanding(string id,int rank,Pawn passenger,Pawn[] party=null){
         bool PartyReady()=>Caster.Spawned && (passenger==null || DoorPassenger(passenger)) &&
             (party==null || party.All(Traveller));
-        Find.Targeter.BeginTargeting(new TargetingParameters{
+        AimWithCaster(new TargetingParameters{
             canTargetLocations=true,canTargetBuildings=false,canTargetPawns=false,
             validator=t=>t.Map==Caster.Map && PartyReady() && GroundTarget(id,t.Cell) && (party==null || PartyLandings(party,t.Cell)!=null) && (passenger==null || PassengerLanding(t.Cell).IsValid)
         },t=>{
             if(!BeginGround(id,rank,t.Cell,passenger,party))
                 Messages.Message(DisplayText.Get(CastProblem(id,rank)??"The destination is no longer available."),MessageTypeDefOf.RejectInput,false);
-        },highlightAction:null,targetValidator:null,onGuiAction:id=="fabricate"?FabricationHint:null,onUpdateAction:t=>{
+        },onGuiAction:id=="fabricate"?FabricationHint:id is "mansion" or "planarBinding" or "secretChest"?
+            t=>GenUI.DrawMouseAttachment(null,("RR_Aim_"+id).Translate()):null,onUpdateAction:t=>{
             if(!PartyReady() || Find.CurrentMap!=Caster.Map){
                 Find.Targeter.StopTargeting();
                 if(passenger!=null || party!=null)
@@ -160,8 +162,9 @@ public sealed partial class OriginComp
                 return;
             }
             if(id!="teleport" && GroundRange(id)<55)GenDraw.DrawRadiusRing(Caster.Position,GroundRange(id));
-            if(id=="prismWall" && t.IsValid)StructurePreview("wallStone",t.Cell);
-            else if(StructureSpell(id) && t.IsValid)StructurePreview(id,t.Cell);
+            var hover=t.IsValid?t.Cell:UI.MouseCell();
+            if((id=="prismWall" || StructureSpell(id)) && hover.InBounds(Caster.Map))
+                StructurePreview(id=="prismWall"?"wallStone":id,hover);
             else if(ZoneSpell(id) && t.IsValid && GroundTarget(id,t.Cell))PreviewZone(id,t.Cell);
             else if(Blast(id) && t.IsValid && GroundTarget(id,t.Cell))PreviewBlast(id,t.Cell);
             else if(FieldRadius(id)>0 && t.IsValid && GroundTarget(id,t.Cell))
@@ -224,7 +227,7 @@ public sealed partial class OriginComp
                 foreach(var foe in SteelTargets(cell).ToArray()){
                     if(!foe.Spawned || foe.Dead)continue;
                     CombatFeedback.Play(BattleCue.Parry,foe.DrawPos,foe.Map,false);
-                    SpellHit(foe,id,new DamageInfo(DamageDefOf.Cut,32,.55f,-1,Caster));
+                    SpellHit(foe,id,new DamageInfo(DamageDefOf.Blunt,32,.55f,-1,Caster));
                 }
                 if(!Caster.Spawned || Caster.Downed || !cell.Standable(Caster.Map) || cell.GetFirstPawn(Caster.Map)!=null)return true;
             }
@@ -264,6 +267,10 @@ public sealed partial class OriginComp
         if(f.id=="gate"){EnsurePortals(f,map);return;}
         if(f.id=="cloudkill" && PowerTick>=f.nextMove){
             f.nextMove=PowerTick+120;
+            var delta=f.center-Caster.Position;
+            if(delta!=IntVec3.Zero)f.drift=Math.Abs(delta.x)>Math.Abs(delta.z)?
+                new IntVec3(Math.Sign(delta.x),0,0):new IntVec3(0,0,Math.Sign(delta.z));
+            else if(f.drift==IntVec3.Zero)f.drift=IntVec3.North;
             if(FieldReaches(f.center,f.center+f.drift,map))f.center+=f.drift;
         }
         float radius=FieldRadius(f.id);
