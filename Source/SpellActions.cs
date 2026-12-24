@@ -100,14 +100,16 @@ public sealed partial class OriginComp
     internal void CheckConcentration(float totalDamageDealt)
     {
         if ((!ZoneFocused && !StrikeFocused && !ControlFocused && !BoonFocused && !Hasted && focusField==null && held==null && formFocus==null) || totalDamageDealt <= 0) return;
-        string name=ZoneFocused?ZoneFocusName:StrikeFocused?StrikeFocusName:ControlFocused?ControlFocusName:BoonFocused?BoonFocusName:formFocus!=null?FormSpellName:held!=null?"Hold Person":focusField!=null?Pages[DivineIndex(focusField.id)].name:"Haste";
+        string name=FocusName;
         if(School("Conjurer",10) && LineageReady){
             string id=ZoneFocused?zoneId:StrikeFocused?strikeId:ControlFocused?controlId:BoonFocused?boonFocus:focusField?.id;
             if(id!=null && SpellLists.Index(id) is int i && i>=0 && Pages[i].school=="Conjuration")return;
         }
         int dc=FocusDifficulty(totalDamageDealt);
-        if (!(formFocus!=null?CanFocusOnBody:LineageReady) || !RollSave(Caster.thingIDNumber,Caster.LabelShort,Ability.CON,dc,"Concentration · "+name))
+        if (!(formFocus!=null?CanFocusOnBody:LineageReady) || !RollSave(Caster.thingIDNumber,Caster.LabelShort,Ability.CON,dc,"Concentration · "+name)){
+            FocusBroken(name);
             EndConcentration();
+        }
     }
 
     static bool DirectImpact(DamageInfo hit) => hit.Amount > 0 && hit.Def.harmsHealth &&
@@ -162,6 +164,8 @@ public sealed partial class OriginComp
 
     string CastProblem(string id,int rank,bool releasing=false,bool automatic=false)
     {
+        if((automatic || releasing && (spells?.automatic==true || spells?.adventurerCast==true)) &&
+            !FocusFree && Concentration(id))return "RR_KeepFocus".Translate();
         if(InAntimagic)return "Inside an antimagic field";
         if(HostileAdventurer && (rank>EnemyTuning.SpellCap || !EnemySpellAllowed(id)))return "RR_HostileRankBlocked".Translate();
         if(id=="pwk" && !(HostileAdventurer && EnemySpellAllowed(id)) && (automatic || Caster.Faction!=Faction.OfPlayer))return "Manual player casting only";
@@ -220,7 +224,7 @@ public sealed partial class OriginComp
         s.adventurerCast = adventurer;
         s.origin = Caster.Position;
         Cue(id is "bolt" or "ray"?BattleCue.Kindle:BattleCue.Focus);
-        s.weaving = (automatic || adventurer || id is "magicalSilence" or "rebuke" || CanWeave(id)) && target != null && WeaponRecovery;
+        s.weaving = (automatic || adventurer || TouchCast(id) || id is "magicalSilence" or "rebuke" || CanWeave(id)) && target != null && WeaponRecovery;
         if(s.weaving && CanWeave(id))s.release=PowerTick+Math.Max(1,(s.release-PowerTick)/2);
         if (!s.weaving) Caster.stances.SetStance(new SpellWarmup(Warmup(id,rank),target??Caster));
         return true;
@@ -278,7 +282,7 @@ public sealed partial class OriginComp
         Pawn target = spells.target;
         if(spells.adventurerCast && !AdventurerCastValid(id,target)){CancelCast();return false;}
         if(id=="hand")return ReleaseHand();
-        if(GroundSpell(id))return ReleaseGround(id,rank);
+        if(GroundSpell(id) || AreaPrayer(id) && target==null && spells.destination.IsValid)return ReleaseGround(id,rank);
         if(DivineIndex(id)>=0)return ReleaseDivine(id,rank,target);
         bool valid = CastProblem(id,rank,true)==null &&
             (id is not ("ray" or "bolt") || ValidSpellTarget(target) && target.HostileTo(Caster)==spells.hostile) &&

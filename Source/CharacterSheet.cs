@@ -83,8 +83,11 @@ internal sealed partial class CharacterSheet
         OverviewWash(new Rect(-100,44,w+200,110),Shade);
         var b=comp.Build;
         GUI.DrawTexture(new Rect(26,13,84,84),PortraitsCache.Get(pawn,new Vector2(128,128),Rot4.South,cameraZoom:1.45f));
-        Label(new(116,21,w-611,37),pawn.LabelShortCap,Gold,true,raw:true);
-        Label(new(116,58,w-610,27),comp.FormTitle??comp.ClassLabel,Paper);
+        Label(new(116,8,w-611,32),pawn.LabelShortCap,Gold,true,raw:true);
+        Label(new(116,39,w-610,24),comp.FormTitle??comp.ClassLabel,Paper);
+        var vitality=new Rect(116,63,w-610,26);
+        Label(vitality,comp.VitalityLabel,Gold);
+        TooltipHandler.TipRegion(vitality,()=>comp.VitalityTip,pawn.thingIDNumber);
         float crest=w-480;
         FeatureArt.Draw(FeatureArt.Level,crest,19,70);
         Label(new(crest,35,70,39),level.ToString(),Paper,true,Mid);

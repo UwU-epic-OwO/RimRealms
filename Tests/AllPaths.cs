@@ -100,14 +100,14 @@ public sealed partial class OriginComp
                 TakeRank(PathClass.Wizard,"",0);
                 var data=Read();
                 double con=Effects.All["IncomingDamageFactor"].Value(data.Scores,data.Baseline);
-                double shown=new ClassWindow(this).BaseResistance(build.HitPoints);
+                double shown=new ClassWindow(this).BaseResistance;
                 float damage=1;
                 var stat=DefDatabase<StatDef>.GetNamed("IncomingDamageFactor");
                 stat.parts.OfType<AttributePart>().Single().TransformValue(StatRequest.For(Caster),ref damage);
                 check(damage==1,"CON attribute part does not pre-apply IncomingDamageFactor");
                 stat.parts.OfType<ClassPart>().Single().TransformValue(StatRequest.For(Caster),ref damage);
-                double expectedFactor=50d/((50d+build.HitPoints)/con);
-                check(con<1 && Math.Abs(damage-expectedFactor)<.00001 && Math.Abs(damage-(1-shown))<.00001,
+                double expectedFactor=50d/(50+build.HitPoints+con*build.Level);
+                check(con==3 && Math.Abs(damage-expectedFactor)<.00001 && Math.Abs(damage-(1-shown))<.00001,
                     "CON 16 and Fighter / Wizard hit points apply once through unified vitality");
             }
             // Stat workers can initialize or update a pawn's origin on first read.

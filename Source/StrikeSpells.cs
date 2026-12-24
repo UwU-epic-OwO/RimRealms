@@ -320,7 +320,7 @@ public sealed partial class OriginComp
                 }
                 continue;
             }
-            bool weak=id=="divineWord" && c!=null && c.KillWordHealth<=50;
+            bool weak=id=="divineWord" && c!=null && c.CurrentVitality<=50;
             if(id=="tollDead" && q.health.summaryHealth.SummaryHealthPercent<1f)amount=16*StrikeTier;
             if(q!=p && id is "chromaticOrb" or "lightningArrow")amount/=2;
             if(id=="sorcerousBurst" && Rand.Chance(.125f))amount*=2;

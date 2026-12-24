@@ -146,8 +146,8 @@ public sealed partial class ClassWindow
             FeatureArt.Draw(ClassIcon(path),9,y+5,45);
             TextAt(63,y,w-71,31,Summary,Gold,TextAnchor.MiddleLeft,true);
             TextAt(64,y+28,115,22,"Change class  ›",Theme.Muted);
-            double next=BaseResistance(Build.HitPoints+PreviewGain(Next,path));
-            TextAt(176,y+28,w-182,22,$"Resist  {BaseResistance(Build.HitPoints):0.#%} → {next:0.#%}",Gold,Right);
+            double next=Progression.Resistance((Build.Level==0?0:Build.VitalityBonus(conMod))+PreviewGain(Next,path));
+            TextAt(176,y+28,w-182,22,$"Resist  {BaseResistance:0.#%} → {next:0.#%}",Gold,Right);
             TooltipHandler.TipRegion(new Rect(0,y,w,54),DisplayText.Get(ResistancePreview(Next,path)));
             if(Widgets.ButtonInvisible(new Rect(0,y,w,54))) SetStep(Step.Class);
             y+=58;

@@ -38,13 +38,13 @@ public sealed partial class OriginComp
         try{
             Caster.stances.SetStance(new Stance_Mobile());
             BondClass(C.Wizard,1);
-            check(WordVitality(null,10,1,1)==50 && WordVitality(build,10,1,1)==56 && WordVitality(build,1,1,1)>50,"First level adds to the body");
+            check(ScaledVitality(null,10,1,1)==50 && ScaledVitality(build,10,1,1)==56 && ScaledVitality(build,1,1,1)>50,"First level adds to the body");
             BondClass(C.Wizard,20);
-            check(WordVitality(build,10,1,1)==132 && WordVitality(build,12,1,1)==152 &&
-                WordVitality(build,12,1,.5f)==76,"Wizard vitality includes CON and health");
+            check(ScaledVitality(build,10,1,1)==132 && ScaledVitality(build,12,1,1)==152 &&
+                ScaledVitality(build,12,1,.5f)==76,"Wizard vitality includes CON and health");
             check(CastProblem("pwk",9,automatic:true)=="Manual player casting only","No automatic killing word");
             BondClass(C.Wizard,20,true);
-            check(WordVitality(build,12,1,1)==192 && WordVitality(build,12,1,.5f)==96,"Tough counted once");
+            check(ScaledVitality(build,12,1,1)==192 && ScaledVitality(build,12,1,.5f)==96,"Tough counted once");
             ToggleBond("fey");
             int left=SlotsLeft(3);
             check(BeginSpell("fey",3,Caster) && SlotsLeft(3)==left-1,"Long-term reserves one during warmup");

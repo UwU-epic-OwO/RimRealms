@@ -58,7 +58,10 @@ public sealed partial class OriginComp
     void CheckMarkDamage(float damage){
         if(!MarkActive || damage<=0 || RangerLevel>=13)return;
         if(!Ready || !RollSave(Caster.thingIDNumber,Caster.LabelShort,Ability.CON,
-            FocusDifficulty(damage),"Concentration · Hunter's Mark"))EndMark();
+            FocusDifficulty(damage),"Concentration · Hunter's Mark")){
+            FocusBroken("Hunter’s Mark");
+            EndMark();
+        }
     }
     string MarkProblem(){
         if(!SpellReady || RangerLevel==0 || CastingSpell || Silenced || Caster.WorkTagIsDisabled(WorkTags.Violent))return "Unavailable.";

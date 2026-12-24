@@ -62,7 +62,7 @@ Assert-Number ($stats['RestRateMultiplier'].Value([int[]](10,10,15,10,10,10),$nu
 $v=[int[]](24,16,24,14,16,10)
 Assert-Number ($stats['MeleeDamageFactor'].Value($v,$null)) 2.68
 Assert-Number ($stats['MeleeCooldownFactor'].Value($v,$null)) (1/2.96)
-Assert-Number ($stats['IncomingDamageFactor'].Value($v,$null)) 0.25
+Assert-Number ($stats['IncomingDamageFactor'].Value($v,$null)) 7
 Assert-Number ($stats['GeneralLaborSpeed'].Value($v,$null)) 1.324
 Assert-Number ($stats['MentalBreakThreshold'].Value($v,$null)) -0.072
 Assert-Number ($stats['PawnTrapSpringChance'].Value($v,$null)) 0.616

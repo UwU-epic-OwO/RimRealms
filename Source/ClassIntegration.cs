@@ -408,7 +408,7 @@ public sealed class ClassPart : StatPart
         if(req.Thing is not Pawn pawn || pawn.GetComp<OriginComp>() is not OriginComp c)return null;
         double change=Factor(pawn,c)-1;
         var (bonus,penalty)=Accuracy(pawn,c);
-        string factor=Math.Abs(change)<1e-6?"":"RimRealms · Class   "+(change*100).ToString("+0.##;-0.##;0")+"%";
+        string factor=Math.Abs(change)<1e-6?"":(parentStat.defName=="IncomingDamageFactor"?"RR_VitalityStat".Translate().ToString()+"   ":"RimRealms · Class   ")+(change*100).ToString("+0.##;-0.##;0")+"%";
         if(bonus!=0)factor+=(factor==""?"":"\n")+(parentStat.defName=="MeleeDodgeChance"?"RimRealms · "+parentStat.LabelCap+"   ":"RimRealms · Martial accuracy   ")+bonus.ToString("+0;-0");
         if(penalty!=0)factor+=(factor==""?"":"\n")+"RimRealms · Combat condition   "+penalty;
         return factor==""?null:factor;

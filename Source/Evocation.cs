@@ -25,7 +25,7 @@ public sealed partial class OriginComp
             bool pact=PactAvailable(id,rank);
             if(!OfferRank(id,rank))continue;
             string problem=CastProblem(id,rank);
-            string label=$"Rank {rank}   ·   {SpellBalance.Damage(id,BlastDamage(id,pact?PactTier:rank))} damage   ·   "+(problem??CastCost(id,rank));
+            string label=$"Rank {rank}   ·   {"RR_SpellDamage".Translate(SpellBalance.Damage(id,BlastDamage(id,pact?PactTier:rank)))}   ·   "+(problem??CastCost(id,rank));
             options.Add(new FloatMenuOption(DisplayText.Get(label),problem==null?()=>AimGround(id,rank):null));
         }
         Find.WindowStack.Add(ChoiceMenu.Create(options,Pages[DivineIndex(id)].name));

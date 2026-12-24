@@ -34,10 +34,10 @@ public sealed partial class OriginComp
             foe=PawnGenerator.GeneratePawn(PawnKindDefOf.Pirate,Faction.OfPirates,map.Tile);
             GenSpawn.Spawn(foe,cell,map);
             var subject=foe.GetComp<OriginComp>();
-            check(subject.AssumeInnateForm("Thrumbo",2500) && subject.KillWordHealth>100,"Large form starts above PWK threshold");
-            int life=subject.KillWordHealth;
+            check(subject.AssumeInnateForm("Thrumbo",2500) && subject.CurrentVitality>100,"Large form starts above PWK threshold");
+            int life=subject.CurrentVitality;
             check(BeginSpell("pwk",9,foe) && ReleaseSpell() && !foe.Dead && subject.HasForm &&
-                  subject.KillWordHealth<life,"Power Word Kill deals damage over threshold");
+                  subject.CurrentVitality<life,"Power Word Kill deals damage over threshold");
             subject.EndForm();
             // Replay isolated turns to exercise the actual save rather than forcing a result.
             for(int n=0;n<32 && !subject.HasForm;n++){
@@ -45,7 +45,7 @@ public sealed partial class OriginComp
                 divineReady=null;
                 check(BeginSpell("poly",4,foe,form:"Hare") && ReleaseSpell() && spells.Used(4)==1,"Hostile Polymorph pays on release");
             }
-            check(subject.HasForm && MaintainsForm(foe) && subject.KillWordHealth<=100,"Failed Wisdom save leaves foe in hare form");
+            check(subject.HasForm && MaintainsForm(foe) && subject.CurrentVitality<=100,"Failed Wisdom save leaves foe in hare form");
             subject.deathEnd=PowerTick+360;
             check(BeginSpell("pwk",9,foe) && ReleaseSpell() && !foe.Dead && subject.HasForm && subject.deathEnd==0,"Death Ward negates instant death once");
             spells=new SpellState();

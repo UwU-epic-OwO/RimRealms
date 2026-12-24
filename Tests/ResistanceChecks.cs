@@ -73,6 +73,66 @@ public sealed partial class OriginComp
         }
     }
 
+    void ProbeTouchAndFocus(Action<bool,string> check){
+        build=AdventurerDraft(C.Wizard,20,false,GeneratedScores().Scores);
+        Invalidate();
+        UnlockPages(new int[Pages.Length]);
+        unprepared=new(Pages.Select(p=>p.id));toLearn=null;
+        ResetPreparation();
+        foreach(string id in new[]{"chill","drain","hold","haste","sun"}){
+            int i=SpellLists.Index(id);
+            if(PlanFor(i).Fit(i,true))unprepared.Remove(id);
+            check(Prepared(id),"Prepared "+id);
+        }
+        var map=Caster.Map;
+        var bear=PawnGenerator.GeneratePawn(DefDatabase<PawnKindDef>.GetNamed("Bear_Grizzly"));
+        try{
+            GenSpawn.Spawn(bear,GenAdj.CellsAdjacent8Way(Caster).First(c=>c.InBounds(map) && c.Standable(map) &&
+                c.GetFirstPawn(map)==null && GenSight.LineOfSight(Caster.Position,c,map,true)),map);
+            check(ManualTarget("chill",bear) && !AutoOffenseCandidate("chill",bear),"Manual wildlife selection stays separate from autocast");
+            foreach(string area in new[]{"sun","strike","silence","flare"}){
+                var picker=PrayerTargets(area);
+                check(picker.CanTarget(new TargetInfo(Caster.Position,map)) && picker.CanTarget(bear) &&
+                    !picker.CanTarget(Caster) && !AutoOffenseCandidate(area,bear),"Ground and deliberate neutral selection · "+area);
+            }
+            float before=bear.health.summaryHealth.SummaryHealthPercent;
+            check(BeginGround("sun",8,Caster.Position) && ReleaseSpell() &&
+                divineReady["sun"]>PowerTick && bear.health.summaryHealth.SummaryHealthPercent==before,
+                "Sunburst resolves on ground without harming incidental neutrals");
+            bear.mindState.enemyTarget=Caster;
+            check(ManualTarget("chill",bear) && ManualTarget("drain",bear),"Retaliating wild animal can be targeted");
+            bear.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.Manhunter,forced:true,forceWake:true,transitionSilently:true);
+            foreach(string id in new[]{"chill","drain"}){
+                int rank=Pages[SpellLists.Index(id)].rank;
+                Caster.stances.SetStance(new Stance_Cooldown(120,bear,null));
+                check(GenUI.TargetsAt(bear.DrawPos,PrayerTargets(id),true).FirstOrDefault().Thing==bear &&
+                    GenUI.TargetsAt(bear.Position.ToVector3Shifted(),PrayerTargets(id),true).FirstOrDefault().Thing==bear,
+                    "Vanilla cursor selects bear by sprite and cell · "+id);
+                check(OrderCast(id,rank,bear) && spells.weaving,"Melee recovery allows "+id);
+                check(ReleaseSpell(),"Touch spell resolves · "+id);
+            }
+            Caster.stances.SetStance(new Stance_Mobile());
+            Ledger.hasteUntil=PowerTick+1200;
+            check(CastProblem("hold",2,automatic:true)!=null && CastProblem("hold",2)==null &&
+                CastProblem("hold",2,true,true)!=null && Hasted,"Auto preserves focus through release");
+            int clicks=0;
+            var action=new CombatAction{Id="hold",Kind=TrayKind.Spells,Name="Hold Person",Description="Test",Use=()=>clicks++};
+            MarkFocusAction(action);
+            action.Use();
+            check(clicks==0 && Hasted,"First manual click warns without breaking focus");
+            action.Use();
+            check(clicks==1,"Second click confirms the same replacement");
+        }finally{
+            if(!bear.Destroyed)bear.Destroy();
+        }
+    }
+    internal void ProbeVitalitySheet(){
+        build=AdventurerDraft(C.Wizard,20,false,GeneratedScores().Scores);
+        Invalidate();
+        GrantTemp(16,"False Life",PowerTick+1800);
+        Ledger.hasteUntil=PowerTick+720;
+        CharacterSheet.Open(Caster,SheetPage.Scores);
+    }
     internal void ProbeBalance(Action<bool,string> check){
         var settings=RimDndMod.Settings;
         int oldPercent=settings.enemyLevelPercent,oldActivity=settings.enemyAbilityActivity,oldCap=settings.enemySpellCap;
@@ -103,6 +163,12 @@ public sealed partial class OriginComp
             if(LanguageDatabase.activeLanguage.folderName.StartsWith("ChineseSimplified")){
                 check(DisplayText.Get("Extra Attack ×3")=="额外攻击 ×3" && DisplayText.Get("Extra Attack ×4")=="额外攻击 ×4",
                     "Simplified Chinese Fighter attack progression");
+                for(int i=0;i<Pages.Length;i++){
+                    string body=DisplayText.Get(SpellProse(i));
+                    if(body.Contains("damage",StringComparison.OrdinalIgnoreCase))
+                        throw new Exception("Untranslated damage for "+Pages[i].id+" "+body);
+                }
+                check(!"RR_SpellDamage".Translate(68).ToString().Contains("damage"),"Localized damage in spellbook and rank picker");
                 check(DisplayText.Get(Pages[DivineIndex("fireball")].detail).Contains("火焰"),"Simplified Chinese Fireball");
             }
             check(SpellBalance.Percent(0)==100 && SpellBalance.Convert(3,34)==68 && SpellBalance.Convert(9,160)==200 &&
@@ -167,14 +233,19 @@ public sealed partial class OriginComp
             float storyBefore=Caster.Map.PlayerWealthForStoryteller;
             var data=tc.GeneratedScores();
             data.Scores[(int)Ability.CON]=16;
-            check(Math.Abs(tc.UnifiedIncomingDamageFactor-.76)<.0001 && tc.KillWordHealth==
-                WordVitality(null,16,test.HealthScale,test.health.summaryHealth.SummaryHealthPercent),"Unclassed CON applies to damage and power words");
+            check(Math.Abs(tc.UnifiedIncomingDamageFactor-50d/53)<.0001 && tc.CurrentVitality==
+                ScaledVitality(null,16,test.HealthScale,test.health.summaryHealth.SummaryHealthPercent),"Unclassed CON applies to damage and power words");
+            int current=tc.CurrentVitality;
+            tc.GrantTemp(16,"False Life",PowerTick+1800);
+            check(tc.CurrentVitality==current && tc.TempHP==16 && (!LanguageDatabase.activeLanguage.folderName.StartsWith("ChineseSimplified") ||
+                tc.TempSummary.StartsWith("临时生命值 16/16") && !tc.TempSummary.Contains("False Life") && tc.TempSummary.EndsWith("秒")),
+                "Temporary HP is localized and independent of vitality");
             float damage=1;
             var stat=StatDefOf.IncomingDamageFactor;
             var req=StatRequest.For(test);
             stat.parts.OfType<AttributePart>().Single().TransformValue(req,ref damage);
             stat.parts.OfType<ClassPart>().Single().TransformValue(req,ref damage);
-            check(Math.Abs(damage-.76)<.0001,"Only one CON multiplier across the two stat parts");
+            check(Math.Abs(damage-50d/53)<.0001,"Only one CON multiplier across the two stat parts");
             tc.build=OriginComp.AdventurerDraft(C.Fighter,20,false,tens);
             tc.Invalidate();
             Caster.Map.wealthWatcher.ForceRecount();
@@ -195,8 +266,16 @@ public sealed partial class OriginComp
                 check(Math.Abs(tc.UnifiedIncomingDamageFactor-50d/(50+tc.Build.HitPoints))<.0001 &&
                     tc.ClassWealthMultiplier==2,"Neutral suspends attributes only");
             }finally{settings.mode=prior;}
-            check(tc.InternalVitality>50 && tc.UnifiedIncomingDamageFactor<1,
+            check(tc.InternalVitality==50+tc.Build.HitPoints+60 && Math.Abs(tc.UnifiedIncomingDamageFactor-50d/tc.InternalVitality)<.00001 &&
+                tc.VitalityTip.Contains(tc.CurrentVitality.ToString()) && !tc.VitalityTip.Contains("ERR"),
                 "Unified vitality includes class hit points for a friendly pawn");
+            check(ScaledVitality(null,8,1,1)==49 && ScaledVitality(null,16,1,1)==53 &&
+                ScaledVitality(null,16,2,.5f)==53,"Unclassed vitality, scale and injuries");
+            check(Progression.VitalityGain(C.Wizard,2,-5)==1 && Progression.VitalityGain(C.Fighter,2,3)==9,
+                "Each class level gains its Constitution modifier with a minimum of one");
+            check(Math.Abs(new ClassWindow(tc).BaseResistance-(1-tc.UnifiedIncomingDamageFactor))<.00001,
+                "Planner resistance matches actual vitality");
+            tc.ProbeTouchAndFocus(check);
         }finally{
             settings.enemyLevelPercent=oldPercent;settings.enemyAbilityActivity=oldActivity;settings.enemySpellCap=oldCap;
             if(test!=null){

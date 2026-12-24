@@ -113,7 +113,7 @@ public sealed partial class OriginComp
         return true;
     }
     internal int DisplayLife(string source,string id)=>source=="shapechange" && ChangingShape?
-        Math.Min(KillWordHealth,Forms.Bodies[id].life):FormLife(source,id);
+        Math.Min(CurrentVitality,Forms.Bodies[id].life):FormLife(source,id);
     internal bool HasForm=>form!=null;
     internal ThingDef FormRace=>form?.race;
     internal bool IsMist=>form?.id=="Mist";
@@ -125,16 +125,6 @@ public sealed partial class OriginComp
     internal bool FormBlocksCasting=>NeedsFormLimits && !FormSuppliesCasting && !(form.source=="wild" && build?.Rank(C.Druid)>=18);
     internal bool LostTraining=>form?.Poly==true && !FormHumanoidBody || IsMist;
     internal string FormTitle=>!HasForm?null:Forms.Label(form.id)+"   ·   "+Math.Ceiling(form.vitality)+"/"+form.capacity+"   ·   "+Remaining(form.until);
-    // Power Word vitality uses the same 50-base pool and CON factor as incoming damage.
-    internal static int WordVitality(Progression levels,int constitution,float scale,float health){
-        int[] scores={10,10,constitution,10,10,10};
-        double con=Effects.All["IncomingDamageFactor"].Value(scores,null);
-        double maximum=VitalityPool(levels?.Level>0?levels.HitPoints:0,con)*scale;
-        return Math.Max(1,(int)Math.Ceiling(maximum*Math.Clamp(health,0f,1f)-.00001));
-    }
-    internal int KillWordHealth=>HasForm?(int)Math.Ceiling(form.vitality):
-        Math.Max(1,(int)Math.Ceiling(InternalVitality*Caster.HealthScale*
-            Math.Clamp(Caster.health.summaryHealth.SummaryHealthPercent,0f,1f)-.00001));
     internal bool MoonShape=>build?.Subclass(C.Druid)=="Moon";
     internal int WildRank(string id)=>MoonShape?Math.Max(2,Forms.Bodies[id].rank-3):Forms.Bodies[id].rank;
     internal int FormLife(string source,string id)=>Forms.Bodies[id].life+(source=="wild"?Build.Rank(C.Druid)*(MoonShape?3:1):0);

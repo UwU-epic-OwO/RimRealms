@@ -24,8 +24,8 @@ public sealed partial class OriginComp
     TempLife temporary;
     int tempFlash;
     float TempHP=>temporary!=null && temporary.end>PowerTick && (!temporary.rage || Raging)?temporary.points:0;
-    string TempSummary=>TempHP>0?$"Temporary HP {temporary.points:0.#}/{temporary.maximum:0.#} · {temporary.source} · "+
-        (temporary.rage?"Rage":Remaining(temporary.end)):null;
+    string TempSummary=>TempHP>0?"RR_TempStatus".Translate(temporary.points.ToString("0.#"),temporary.maximum.ToString("0.#"),
+        DisplayText.Get(temporary.source),temporary.rage?DisplayText.Get("Rage"):"RR_TempSeconds".Translate((temporary.end-PowerTick+59)/60).ToString()).ToString():null;
     int SpeechPoints=>Math.Max(1,Build.Level+Math.Max(SaveMod(Ability.CHA),SaveMod(Ability.WIS)));
 
     bool GrantTemp(float points,string source,int end,bool rage=false,bool visible=true){

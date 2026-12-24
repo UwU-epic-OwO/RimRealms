@@ -184,6 +184,7 @@ internal sealed class CombatTray : Window
     {
         var actors=OriginComp.TraySelection();
         var actions=owner.Actions().ToArray();
+        foreach(var action in actions)owner.MarkFocusAction(action);
         var list=actions.Where(a=>a.Kind==kind && a.Id is not ("endHaste" or "endFormFocus" or "cancelCast")).ToArray();
         bool book=kind==TrayKind.Spells && owner.HasBook;
         if(book && Button(new(w-305,0,110,30),owner.BookLabel,owner.NewPages>0)){Close();owner.OpenBook();return;}

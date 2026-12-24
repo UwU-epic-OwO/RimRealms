@@ -104,7 +104,7 @@ namespace RimDND
             { "MeleeHitChance", new Effect(STR, 0.6, DEX, 0.25, Rating, stepped: true) },
             { "ShootingAccuracyPawn", new Effect(WIS, 0.2, DEX, 0.6, Rating, stepped: true) },
             { "AimingDelayFactor", new Effect(DEX, -1, WIS, -1) },
-            { "IncomingDamageFactor", new Effect(CON, -2.5, stepped: true) },
+            { "IncomingDamageFactor", new Effect(CON, 1, unit: Rating, modifierBased: true) },
             { "StaggerDurationFactor", new Effect(CON, -1, STR, -1) },
             { "MoveSpeed", new Effect(DEX, 1.5, stepped: true) },
             { "MiningSpeed", new Effect(STR, 4, CON, 1) },

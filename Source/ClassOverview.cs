@@ -19,7 +19,6 @@ internal sealed class ClassOverview
     readonly PathClass[] classes;
     readonly ClassWindow.PathRow[] rows;
     readonly ClassWindow.PathRow proficiencies;
-    double baseResistance;
     bool showProficiencies;
     int selected;
     Vector2 classScroll, featureScroll;
@@ -31,7 +30,6 @@ internal sealed class ClassOverview
         this.comp=comp;source=Build;
         classes=Build.Classes.ToArray();
         var planner=new ClassWindow(comp);
-        baseResistance=planner.BaseResistance(Build.HitPoints);
         rows=classes.Select(planner.CreateRow).ToArray();
         proficiencies=new ClassWindow.PathRow("Proficiencies",1);
         var known=Build.KnownSkills.ToArray();
@@ -72,8 +70,8 @@ internal sealed class ClassOverview
         Text.WordWrap=true;
         if(training){Features(area);return;}
         float left=Math.Min(320,area.width*.36f);
-        Line(new(area.x+4,area.y,left,30),$"Base resistance   {baseResistance:0.##%}",Gold);
-        TooltipHandler.TipRegion(new Rect(area.x,area.y,left,30),DisplayText.Get("Constitution and class hit points share a single vitality pool. This reduction applies to damage remaining after wards and armor."));
+        Line(new(area.x+4,area.y,left,30),$"Base resistance   {1-comp.UnifiedIncomingDamageFactor:0.##%}",Gold);
+        TooltipHandler.TipRegion(new Rect(area.x,area.y,left,30),comp.VitalityTip);
         ClassWindow.OverviewRule(area.x,area.y+33,left);
         ClassList(new Rect(area.x,area.y+39,left,area.height-39));
         var details=new Rect(area.x+left+20,area.y,area.width-left-20,area.height);

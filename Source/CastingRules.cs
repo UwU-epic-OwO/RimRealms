@@ -75,6 +75,7 @@ public sealed partial class OriginComp
             onGuiAction:gui??(t=>{
                 if(t.Thing!=null && t.Thing.Spawned && Caster.Spawned && t.Thing.Map==Caster.Map &&
                    !InCastPosition(id,t.Thing))GenUI.DrawMouseAttachment(null,"RR_ApproachCast".Translate());
+                else if(t.Pawn!=null && (TouchCast(id) || AreaPrayer(id)))GenUI.DrawMouseAttachment(null,t.Pawn.LabelShortCap);
             }),onUpdateAction:t=>{
                 if(!Caster.Spawned || Find.CurrentMap!=Caster.Map)return;
                 PreviewCastRange(id);
@@ -126,8 +127,18 @@ public sealed partial class OriginComp
     static bool Medical(string id)=>id is "word" or "cure" or "spare" or "massWord" or "massCure" or
         "heal" or "massHeal" or "lifePrayer" or "regenerate" or "antidote" or "restore" or "greater";
     bool Patient(Pawn p)=>VisiblePawn(p) && Creatures.Of(p).CanHeal && (RimDndMod.Included(p) || p is SummonedPawn {LivingSpirit:true});
+    // Wildlife retaliation can start before the faction hostility check agrees.
+    // Only count a real attack on this pawn, never a nearby neutral animal.
+    bool AnimalAttackingCaster(Pawn p)=>p.Faction==null && p.RaceProps.Animal &&
+        (p.mindState?.enemyTarget==Caster || p.CurJobDef==JobDefOf.AttackMelee && p.CurJob.targetA.Thing==Caster);
+    bool TouchCast(string id)=>BaseSpellRange(id)>0 && BaseSpellRange(id)<=1.5f;
+    // Explicit manual attacks may select wildlife between retaliation jobs. Never
+    // expand the pool searched by autocast or hostile adventurers.
+    bool DirectedAttack(Pawn p)=>OffensiveCandidate(p) || Caster.Faction==Faction.OfPlayer &&
+        VisiblePawn(p) && p!=Caster && !p.Downed && !p.IsPrisonerOfColony && !p.IsSlaveOfColony &&
+        p.Faction!=Caster.Faction && (p.Faction==null || p.Faction.RelationKindWith(Caster.Faction)==FactionRelationKind.Neutral);
     bool OffensiveCandidate(Pawn p)=>VisiblePawn(p) && p!=Caster && !p.Downed &&
-        (p.HostileTo(Caster) || p==OrderedTarget() && p.Faction==null && p.RaceProps.Animal);
+        (p.HostileTo(Caster) || AnimalAttackingCaster(p) || p==OrderedTarget() && p.Faction==null && p.RaceProps.Animal);
     bool DivineCandidate(string id,Pawn p,bool automatic){
         if(!VisiblePawn(p))return false;
         if(id is "pwh" or "pws")return !automatic && WordCandidate(id,p);

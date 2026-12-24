@@ -47,13 +47,13 @@ An active player humanlike gets a MarketValue factor of 1 + 0.05 × total level.
 
 ## 4. Vitality and damage order
 
-For eligible pawns, V = (50 + active class HP) / ConstitutionFactor. IncomingDamageFactor receives 50 / V once in ClassPart. AttributePart keeps the CON explanation but skips its multiplication. Class HP includes hit dice, Tough and Fortitude. Unclassed or lost-training pawns contribute zero class HP. Neutral suppresses CON variation while preserving active class HP. The class conversion itself has no flesh test.
+Base vitality is 50 plus class hit points (including Tough and Fortitude) plus the Constitution modifier for every class level. Each hit die contributes at least 1 after Constitution, before feats. Use one modifier for unclassed pawns. Species use the modifier difference from their baseline. Neutral suppresses Constitution bonuses while retaining class gains. A form that suspends training does not receive class gains. No flesh check is required.
 
-CON 16 at human baseline gives 0.76. A level 20 Fighter without HP feats contributes 10 + 19 × 6 = 124 HP. V is 174 / 0.76 ≈ 228.95, the multiplier is 0.21839 and the reduction is 78.16%. An unclassed human at CON 10 has V = 50.
+IncomingDamageFactor receives 50 / base vitality once through ClassPart. The sheet shows the Constitution contribution in points. A level 20 Fighter with CON 16 and no HP feats gets 50 + 124 + 60 = 234 vitality, or 78.63% reduction. An unclassed human at CON 16 gets 53 vitality and 5.66% reduction. CON 8 gives an unclassed human 49 vitality, or about 2.04% more incoming damage.
 
 For ordinary external violence, typed defenses, wards, temporary HP and other pre-damage effects act before vanilla armor. Vanilla then applies IncomingDamageFactor to remaining damage. Form vitality intercepts damage separately. Damage workers that bypass the vanilla stat need not behave identically. No body-part HP or healing scaling is installed. Old experimental settings are ignored. Recorded injuries are retained, so switching back to vanilla body capacity can affect injured limbs.
 
-Power words use the ceiling of V × pawn HealthScale × remaining health fraction, with a small floating-point tolerance and a minimum of one. A transformed target uses its remaining form vitality instead. Power Word Kill checks 100, Power Word Stun checks 150.
+Current vitality on the sheet and in spells uses the ceiling of base vitality × pawn HealthScale × remaining health fraction, with a small floating-point tolerance and a minimum of one. A transformed target uses its remaining form vitality instead. Power Word Kill checks 100, Power Word Stun checks 150 and Divine Word checks 50. Current injuries and temporary HP do not alter the base reduction. Temporary HP does not increase current vitality.
 
 ## 5. Offensive spells
 

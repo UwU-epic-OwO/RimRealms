@@ -39,6 +39,7 @@ public sealed partial class OriginComp
     {
         var parts = new List<string>();
         parts.AddRange(BoonSummary());
+        if(!FocusFree)parts.Add(FocusStatus);
         if(TempHP>0)parts.Add(TempSummary);
         AlliedSummary(parts);
         if(bastion>0)parts.Add($"Bastion of Law {bastion:0.#}");

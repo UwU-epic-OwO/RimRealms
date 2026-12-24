@@ -65,8 +65,11 @@ public sealed partial class AttributeTab : ITab
         int age=p.ageTracker.AgeBiologicalYears;
         string years=age==0 ? DisplayText.Get("Under a year") : age==1 ? DisplayText.Get("1 year") : "RR_PawnYears".Translate(age).ToString();
         float start=w*.42f;
-        Label(111,22,start-120,34,p.LabelShortCap.ToString(),Gold,TextAnchor.MiddleLeft,Large,raw:true);
-        Label(112,57,start-120,25,role+"   ·   "+years,Muted);
+        Label(111,11,start-120,32,p.LabelShortCap.ToString(),Gold,TextAnchor.MiddleLeft,Large,raw:true);
+        Label(112,44,start-120,25,role+"   ·   "+years,Muted);
+        var vitality=new Rect(112,69,start-120,26);
+        Label(vitality.x,vitality.y,vitality.width,vitality.height,comp.VitalityLabel,Gold);
+        TooltipHandler.TipRegion(vitality,()=>comp.VitalityTip,p.thingIDNumber);
         float span=w-start-31;
         var action=new Rect(start,18,span-136,34);
         if(comp.CanAdvance){
@@ -294,6 +297,18 @@ public sealed partial class AttributeTab : ITab
                     var row=new Rect(0,y,width,step-2);
                     y+=step;
                     if(row.yMax<scroll.y || row.y>scroll.y+view.height) continue;
+                    if(item.Key=="IncomingDamageFactor"){
+                        int bonus=defender.Contribution(b.Scores,b);
+                        int projected=preview==null?bonus:defender.Contribution(preview,b);
+                        if(Mouse.IsOver(row))OverviewWash(row,Panel);
+                        Label(8,row.y,source-10,row.height,"RR_Vitality".Translate(),Light);
+                        Label(source,row.y,106,row.height,"CON",Muted,Center);
+                        Label(change,row.y,94,row.height,Signed(bonus),bonus<0?Bad:bonus>0?Good:Muted,Right);
+                        Label(current,row.y,86,row.height,preview==null?defender.CurrentVitality.ToString():Signed(projected),
+                            projected==bonus?Light:projected>bonus?Good:Bad,Right);
+                        if(Mouse.IsOver(row))TooltipHandler.TipRegion(row,defender.VitalityTip);
+                        continue;
+                    }
                     var stat=item.Value;
                     bool off=stat.Worker.IsDisabledFor(pawn);
                     double value=b.Value(e);

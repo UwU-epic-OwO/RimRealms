@@ -113,7 +113,7 @@
   <RRText_A_fever_takes_hold_f1a6f19de>A fever takes hold of a living creature you touch. Its movement falls by 25%. A second failed save brings tremors, reducing movement by 40% and manipulation by 20%. A third halves movement and reduces manipulation by 40% for the remaining duration.</RRText_A_fever_takes_hold_f1a6f19de>
   <RRText_A_fey_trickster_harrows_04b752b73>A fey trickster harrows the nearest enemy for 39 psychic damage every 2 seconds. A failed save leaves the victim stunned for 1 second.</RRText_A_fey_trickster_harrows_04b752b73>
   <RRText_A_fit_of_helpless_4da6c441a>A fit of helpless laughter leaves one foe unable to move or act. Taking damage ends the fit.</RRText_A_fit_of_helpless_4da6c441a>
-  <RRText_A_flash_of_sunlight_9f433952b>A flash of sunlight deals 51 radiant damage to your foe and other enemies within 3 cells of it.</RRText_A_flash_of_sunlight_9f433952b>
+  <RRText_A_flash_of_sunlight_9f433952b>Choose a creature or a point on the ground. A flash of sunlight deals 51 radiant damage to the chosen creature and enemies within 3 cells.</RRText_A_flash_of_sunlight_9f433952b>
   <RRText_A_floating_disk_bears_77f0a051a>A floating disk bears the load for a hauler. The creature’s carrying capacity triples for the duration.</RRText_A_floating_disk_bears_77f0a051a>
   <RRText_A_floating_sword_strikes_5d941cbaf>A floating sword strikes the nearest foe for 49 force damage every 2 seconds. Each strike ignores most armor.</RRText_A_floating_sword_strikes_5d941cbaf>
   <RRText_A_flourish_sweeps_away_30cf8862e>A flourish sweeps away ordinary dirt, blood and other filth. Toxic pollution is unaffected.</RRText_A_flourish_sweeps_away_30cf8862e>
@@ -146,7 +146,7 @@
   <RRText_A_pale_ray_deals_a4c43d143>A pale ray deals 10 cold damage and halves your foe's movement speed for 3 seconds.</RRText_A_pale_ray_deals_a4c43d143>
   <RRText_A_phantom_horse_gallops_6e8d77618>A phantom horse gallops at 13 cells per second before modifiers. It carries up to 125 kg, but is less durable than a spirit steed. It can carry a rider in caravans or with Giddy-Up. You may conjure one phantom.</RRText_A_phantom_horse_gallops_6e8d77618>
   <RRText_A_piercing_note_erupts_579531d3f>A piercing note erupts at a point you choose. Creatures in the area take 51 thunder damage. Structures take 44 blunt damage, even if they occupy several cells.</RRText_A_piercing_note_erupts_579531d3f>
-  <RRText_A_pillar_of_flame_c4d3e4338>A pillar of flame engulfs your foe, dealing 59 combined fire and radiant damage to the target and other enemies within 4 cells.</RRText_A_pillar_of_flame_c4d3e4338>
+  <RRText_A_pillar_of_flame_c4d3e4338>Choose a creature or a point on the ground. A pillar of flame deals 59 combined fire and radiant damage to the chosen creature and enemies within 4 cells.</RRText_A_pillar_of_flame_c4d3e4338>
   <RRText_A_psychic_blade_can_77889970f>A psychic blade can stun a foe for 3 seconds. Intelligence save negates. Costs 12 neural heat or one psionic die on impact. Recovers in 12 seconds.</RRText_A_psychic_blade_can_77889970f>
   <RRText_A_ring_of_wind_be394a043>A ring of wind shields allies within 4 visible cells, halving damage from hostile ranged attacks.</RRText_A_ring_of_wind_be394a043>
   <RRText_A_rune_conceals_allies_2cf9e10ef>A rune conceals allies within 8 visible cells from magical scans and thought reading.</RRText_A_rune_conceals_allies_2cf9e10ef>
@@ -179,7 +179,6 @@
   <RRText_A_swarm_of_biting_420c896ea>A swarm of biting insects deals 30 piercing damage every 2 seconds. A failed save also slows movement for 2 seconds.</RRText_A_swarm_of_biting_420c896ea>
   <RRText_A_thin_green_ray_c052d2fc1>A thin green ray tears into one creature for 132 force damage. Alternatively, breach a wall, door or rock face for 880 damage at rank 6, plus 140 per higher rank. Removing supports may collapse a roof. Possessions and bodies remain intact.</RRText_A_thin_green_ray_c052d2fc1>
   <RRText_A_touch_of_grave_e3309009c>A touch of grave magic deals 78 necrotic damage to a foe, bypassing armor.</RRText_A_touch_of_grave_e3309009c>
-  <RRText_A_transformed_target_uses_7bf981140>A transformed target uses its form's remaining vitality. Otherwise use the same internal vitality pool as incoming damage: 50 base vitality plus class hit points, including Tough and Fortitude, divided by the Constitution damage factor, then multiplied by body health scale and the fraction of health remaining.</RRText_A_transformed_target_uses_7bf981140>
   <RRText_A_veil_of_slumber_46d8451bf>A veil of slumber settles over foes within 3 cells of your target. A sleeping creature cannot act and wakes when it takes damage.</RRText_A_veil_of_slumber_46d8451bf>
   <RRText_A_vision_of_terror_7f6aab588>A vision of terror sends your target and nearby foes within 4 cells fleeing from you.</RRText_A_vision_of_terror_7f6aab588>
   <RRText_A_ward_turns_aside_31f8141d8>A ward turns aside 75% of damage dealt by hostile pawns. Attacking or beginning a spell ends the ward.</RRText_A_ward_turns_aside_31f8141d8>
@@ -2061,7 +2060,7 @@
   <RRText_Lift_Geas_Hex_Bane_87bfa9bf4>Lift Geas, Hex, Bane and Bestow Curse. Break the target’s concentration and end control spells currently maintained on it. This does not remove implants or ordinary illnesses.</RRText_Lift_Geas_Hex_Bane_87bfa9bf4>
   <RRText_Lift_an_ally_just_efbc8d071>Lift an ally just out of reach. Adjacent melee attacks from hostile pawns miss the target, but its movement speed is halved.</RRText_Lift_an_ally_just_efbc8d071>
   <RRText_Light_a36ef8aba>Light</RRText_Light_a36ef8aba>
-  <RRText_Light_erupts_around_your_82cc45f96>Light erupts around your foe. The target and other enemies within 8 cells take 70 radiant damage and are stunned for 3 seconds.</RRText_Light_erupts_around_your_82cc45f96>
+  <RRText_Light_erupts_around_your_82cc45f96>Choose a creature or a point on the ground. The chosen creature and enemies within 8 cells take 70 radiant damage and are stunned for 3 seconds.</RRText_Light_erupts_around_your_82cc45f96>
   <RRText_Light_illuminates_an_area_ef50d4726>Light illuminates an area. Healing Hands mends wounds by touch. At level 3, Celestial Revelation grants a bonus strike every 6 seconds and</RRText_Light_illuminates_an_area_ef50d4726>
   <RRText_Lighten_the_steps_of_f0861c2b9>Lighten the steps of a creature and four nearby allies within 4 cells. They spring no traps and recover from stagger 75% sooner.</RRText_Lighten_the_steps_of_f0861c2b9>
   <RRText_Lightly_Armored_8874c13af>Lightly Armored</RRText_Lightly_Armored_8874c13af>
@@ -4039,7 +4038,7 @@
   <RRText_You_shape_ice_into_54a7297dc>You shape ice into an apprentice with your current skill levels. It can cook, build, craft, research and tend wounds. While drafted, it lashes a foe within 14 cells every 6 seconds for 12 psychic damage. On a failed DC 15 Wisdom save, the foe is stunned for 2 seconds. It copies your prepared single-target attack spells through rank 3 that need no concentration or materials, along with enabled Sneak Attack and Radiant Strike. It has six spell points for its lifetime. Each cast costs its rank. Cantrips are free.</RRText_You_shape_ice_into_54a7297dc>
   <RRText_You_staunch_the_bleeding_2ee2808e3>You staunch the bleeding of a creature you can see. Each bleeding wound receives care, but the wounds still need time to heal.</RRText_You_staunch_the_bleeding_2ee2808e3>
   <RRText_You_steady_your_next_8dfba466c>You steady your next weapon attack within 10 seconds, gaining +8 accuracy. This rises to +10 at Fighter level 10 and +12 at level 18.</RRText_You_steady_your_next_8dfba466c>
-  <RRText_You_steal_the_voices_6737bbb52>You steal the voices of enemies within 4 cells of your target. Spells that require speech are interrupted and cannot be cast while the silence lasts.</RRText_You_steal_the_voices_6737bbb52>
+  <RRText_You_steal_the_voices_6737bbb52>Choose a creature or a point on the ground. The chosen creature and enemies within 4 cells are silenced. Spells that require speech are interrupted and cannot be cast while the silence lasts.</RRText_You_steal_the_voices_6737bbb52>
   <RRText_You_still_a_humanlike_998dc3dbf>You still a humanlike foe’s hostility. It stands idle until it takes damage or the charm ends. Its allegiance remains unchanged.</RRText_You_still_a_humanlike_998dc3dbf>
   <RRText_You_summon_a_whirlwind_dd634b960>You summon a whirlwind of blades at a point you can see. Each creature in the area takes 32 cutting damage when the blades appear and every second thereafter.</RRText_You_summon_a_whirlwind_dd634b960>
   <RRText_You_surround_allies_within_f1edfcfb4>You surround allies within 9 cells of your chosen ally with holy light. Each takes half damage from external attacks, even after leaving the area.</RRText_You_surround_allies_within_f1edfcfb4>
@@ -4717,13 +4716,35 @@
   <RRText_Balance11>Ranks 1–6</RRText_Balance11>
   <RRText_Balance12>All ranks</RRText_Balance12>
   <RRText_Balance13>Limits hostile prepared spells and validates casts again at release. Higher tiers enable control spells and Power Word Kill. This does not change player spells or raise hostile attributes.</RRText_Balance13>
-  <RRText_Balance14>All colonies use one internal RPG vitality pool: 50 base vitality plus class hit points, adjusted by Constitution. For ordinary attacks, the vitality multiplier applies after wards and armor.</RRText_Balance14>
-  <RRText_Balance15>Constitution and class hit points share a single vitality pool. This reduction applies to damage remaining after wards and armor.</RRText_Balance15>
+  <RRText_Balance14>Start with 50 vitality. Class levels add hit points and your Constitution modifier per level. Unclassed pawns count once. Base vitality reduces incoming damage after wards and armor. Injuries reduce current vitality for spell checks.</RRText_Balance14>
   <RRText_Balance16>Player casts are manual. Hostile adventurers may use it only when All ranks is allowed; their UI never previews the outcome for you.</RRText_Balance16>
-  <RRText_Balance18>The word checks the target's current internal vitality against its threshold.</RRText_Balance18>
   <RRText_FighterAttack3>Extra Attack ×3</RRText_FighterAttack3>
   <RRText_FighterAttack4>Extra Attack ×4</RRText_FighterAttack4>
   <RR_SpellDamageRanks>Damage per hit by slot rank</RR_SpellDamageRanks>
   <RR_SpellStructureRanks>Structures take 44 damage at rank 2, plus 8 per higher rank.</RR_SpellStructureRanks>
   <RR_ToxinRank>Each higher slot adds 5 percentage points of toxic buildup.</RR_ToxinRank>
+  <RR_Vitality>Vitality</RR_Vitality>
+  <RR_VitalityForm>While transformed, vitality checks use the remaining vitality of this form. When the form breaks, your original injuries remain.</RR_VitalityForm>
+  <RR_VitalityStat>RimRealms · Vitality and defenses</RR_VitalityStat>
+  <RR_VitalityBreakdown>Base 50   +   class and feats {0}   ·   CON {1} ({2} levels)\nBase vitality  {3}\nEach level adds your Constitution modifier. Unclassed creatures count as level 1. Class levels grant at least 1 vitality each.</RR_VitalityBreakdown>
+  <RR_VitalityReduction>Base damage reduction  {0}\nAfter wards and armor, incoming damage is multiplied by 50 divided by base vitality. Injuries do not reduce this protection.</RR_VitalityReduction>
+  <RR_VitalityHealth>Body health scale ×{0}   ·   Health {1}\nCurrent vitality scales with both and rounds up. Spells such as Power Word Kill, Power Word Stun and Divine Word check this number. It is an estimate of resilience. RimWorld still tracks wounds and organ function, so a vital injury can kill you with vitality remaining.</RR_VitalityHealth>
+  <RR_SpellDamage>{0} damage</RR_SpellDamage>
+  <RR_BoltHit>On a hit, the target takes {0} fire damage.</RR_BoltHit>
+  <RR_RayHit>Each ray deals {0} fire damage.</RR_RayHit>
+  <RR_SacredHit>The target takes {0} radiant damage.</RR_SacredHit>
+  <RR_ShieldHit>The barrier absorbs up to {0} damage from direct hits.</RR_ShieldHit>
+  <RR_MendOne>The creature heals up to {0} points of injury damage.</RR_MendOne>
+  <RR_MendGroup>Each creature heals up to {0} points of injury damage.</RR_MendGroup>
+  <RR_WordRule>Spells check current vitality, shown on the character sheet. Injuries reduce it. While transformed, use the remaining vitality of the form.</RR_WordRule>
+  <RR_TempStatus>Temporary HP {0}/{1} · {2} · {3}</RR_TempStatus>
+  <RR_TempSeconds>{0}s</RR_TempSeconds>
+  <RR_RayCommand>{0} rays deal {1} fire damage each. All ranks share a cooldown.</RR_RayCommand>
+  <RR_SpellCooldown>6s cooldown.</RR_SpellCooldown>
+  <RR_FireRange>Range {0} cells. Allies and terrain can burn.</RR_FireRange>
+  <RR_FocusConfirm>This ends {0}. Select the same action again within 5 seconds to continue.</RR_FocusConfirm>
+  <RR_FocusReplace>Replaces concentration on {0}.</RR_FocusReplace>
+  <RR_FocusLost>Concentration broken · {0}</RR_FocusLost>
+  <RR_FocusStatus>Concentrating · {0}</RR_FocusStatus>
+  <RR_KeepFocus>Keeping current concentration</RR_KeepFocus>
 </LanguageData>

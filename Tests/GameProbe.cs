@@ -130,7 +130,18 @@ public sealed partial class GameProbe : GameComponent
                     Report("Balance complete");
                 }catch(Exception e){Report("BALANCE FAIL "+e);}
             }
-            if(frames==30)UnityEngine.Application.Quit();
+            if(GenCommandLine.CommandLineArgPassed("rrvit")){
+                if(frames>=10)foreach(var window in Find.WindowStack.Windows.Where(w=>w.layer==WindowLayer.Dialog && w.GetType().Name.Contains("Faction")).ToArray())window.Close(false);
+                if(frames==15)Find.CurrentMap.mapPawns.FreeColonistsSpawned.First().GetComp<OriginComp>().ProbeVitalitySheet();
+                if(frames==25)Shot("Vitality");
+                if(frames==29){
+                    var viewer=Find.CurrentMap.mapPawns.FreeColonistsSpawned.First();
+                    CharacterSheet.Open(viewer,SheetPage.Book);
+                    CharacterSheet.ShowConjuration(viewer);
+                }
+                if(frames==38)Shot("Book");
+                if(frames==45)UnityEngine.Application.Quit();
+            }else if(frames==30)UnityEngine.Application.Quit();
             return;
         }
         if(GenCommandLine.CommandLineArgPassed("rrumd")){

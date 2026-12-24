@@ -38,7 +38,7 @@ public sealed partial class OriginComp
             return;
         }
         c.Contact(Caster);
-        c.wordEnd=PowerTick+(c.KillWordHealth<=150?1440:360);
+        c.wordEnd=PowerTick+(c.CurrentVitality<=150?1440:360);
         c.wordNext=PowerTick+c.RetryTicks;
         c.wordDC=SpellDC(id)+MartialSpellDC(target)+PatronDC(target);
         c.wordSpeaker=Caster.thingIDNumber;

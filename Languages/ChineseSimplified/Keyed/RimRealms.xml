@@ -113,7 +113,7 @@
   <RRText_A_fever_takes_hold_f1a6f19de>热病侵袭你触碰的一个活体生物。其移动能力降低25%。第二次豁免检定失败会引发震颤，使移动能力降低40%、操作能力降低20%。第三次豁免失败则使移动能力减半，并在剩余持续时间内降低40%操作能力。</RRText_A_fever_takes_hold_f1a6f19de>
   <RRText_A_fey_trickster_harrows_04b752b73>精类诡术师每 2 秒折磨最近的敌人，造成 39 点心灵伤害。豁免检定失败会使受害者被震慑 1 秒。</RRText_A_fey_trickster_harrows_04b752b73>
   <RRText_A_fit_of_helpless_4da6c441a>一阵无法自控的大笑使一名敌人无法移动或行动。受到伤害会结束该状态。</RRText_A_fit_of_helpless_4da6c441a>
-  <RRText_A_flash_of_sunlight_9f433952b>一道阳光闪光对你的敌人及其3格内的其他敌人造成51点光耀伤害。</RRText_A_flash_of_sunlight_9f433952b>
+  <RRText_A_flash_of_sunlight_9f433952b>选择一个生物或一处地面。日光迸发，对选中的生物和3格内的敌人造成51点光耀伤害。</RRText_A_flash_of_sunlight_9f433952b>
   <RRText_A_floating_disk_bears_77f0a051a>一个浮空圆盘替搬运工承载重物。法术持续期间，目标的负重能力提升至三倍。</RRText_A_floating_disk_bears_77f0a051a>
   <RRText_A_floating_sword_strikes_5d941cbaf>一把浮空剑每 2 秒斩击最近的敌人，造成 49 点力场伤害。每次斩击无视大部分护甲。</RRText_A_floating_sword_strikes_5d941cbaf>
   <RRText_A_flourish_sweeps_away_30cf8862e>一挥之间扫除普通污垢、血迹和其他污物。毒性污染不受影响。</RRText_A_flourish_sweeps_away_30cf8862e>
@@ -146,7 +146,7 @@
   <RRText_A_pale_ray_deals_a4c43d143>一道苍白射线造成10点寒冷伤害，并使敌人的移动速度减半，持续3秒。</RRText_A_pale_ray_deals_a4c43d143>
   <RRText_A_phantom_horse_gallops_6e8d77618>一匹幻影马以每秒13格的速度疾驰（未计入修正前）。它至多承载125千克，但不如灵马坐骑耐用。它可在远行队中或借助骑乘模组承载骑手。你只能召唤一匹幻影马。</RRText_A_phantom_horse_gallops_6e8d77618>
   <RRText_A_piercing_note_erupts_579531d3f>一声刺耳的音符在你选择的点炸响。区域内的生物受到 51 点雷鸣伤害。建筑受到 44 点钝击伤害，即使其占据多格。</RRText_A_piercing_note_erupts_579531d3f>
-  <RRText_A_pillar_of_flame_c4d3e4338>一道火柱吞没你的敌人，对目标及其4格内的其他敌人造成共59点火焰与光耀混合伤害。</RRText_A_pillar_of_flame_c4d3e4338>
+  <RRText_A_pillar_of_flame_c4d3e4338>选择一个生物或一处地面。火柱对选中的生物和4格内的敌人造成共计59点火焰与光耀伤害。</RRText_A_pillar_of_flame_c4d3e4338>
   <RRText_A_psychic_blade_can_77889970f>心灵之刃可震慑敌人3秒。智力豁免成功则无效。命中时消耗12点神经热或1枚灵能骰。12秒后恢复。</RRText_A_psychic_blade_can_77889970f>
   <RRText_A_ring_of_wind_be394a043>风环为4格可见范围内的盟友提供护盾，使敌对远程攻击的伤害减半。</RRText_A_ring_of_wind_be394a043>
   <RRText_A_rune_conceals_allies_2cf9e10ef>符文会隐藏8格可见范围内的盟友，使其免受魔法扫描与读心。</RRText_A_rune_conceals_allies_2cf9e10ef>
@@ -179,7 +179,6 @@
   <RRText_A_swarm_of_biting_420c896ea>一群叮咬昆虫每2秒造成30点穿刺伤害。豁免检定失败还会使其减速2秒。</RRText_A_swarm_of_biting_420c896ea>
   <RRText_A_thin_green_ray_c052d2fc1>一道细绿射线撕裂一个生物，造成132点力场伤害。或者对墙壁、门或岩面造成880点伤害，每升一环额外造成140点伤害，将其破开。移除支撑可能导致屋顶坍塌。物品和尸体保持完好。</RRText_A_thin_green_ray_c052d2fc1>
   <RRText_A_touch_of_grave_e3309009c>坟墓魔法之触对一名敌人造成78点黯蚀伤害，无视护甲。</RRText_A_touch_of_grave_e3309009c>
-  <RRText_A_transformed_target_uses_7bf981140>变形时使用当前形态的剩余活力。否则将 50 点基础活力与职业生命值（包括健壮与强健恩惠）相加，除以体质伤害系数，再乘以身体健康倍率与当前健康百分比。</RRText_A_transformed_target_uses_7bf981140>
   <RRText_A_veil_of_slumber_46d8451bf>沉睡之幕笼罩你目标3格内的敌人。沉睡的生物无法行动，受到伤害时醒来。</RRText_A_veil_of_slumber_46d8451bf>
   <RRText_A_vision_of_terror_7f6aab588>恐怖幻象使你的目标及4格内的附近敌人逃离你。</RRText_A_vision_of_terror_7f6aab588>
   <RRText_A_ward_turns_aside_31f8141d8>一道结界偏转敌方角色造成的75%伤害。攻击或开始施法会终止该结界。</RRText_A_ward_turns_aside_31f8141d8>
@@ -2061,7 +2060,7 @@
   <RRText_Lift_Geas_Hex_Bane_87bfa9bf4>解除指使术、脆弱诅咒、灾祸术与降咒。打断目标的专注，并终止当前施加于其身的控制法术。这不会移除植入物或普通疾病。</RRText_Lift_Geas_Hex_Bane_87bfa9bf4>
   <RRText_Lift_an_ally_just_efbc8d071>将一名盟友托举至刚好脱离攻击范围。敌方角色的相邻近战攻击会未命中该目标，但其移动速度减半。</RRText_Lift_an_ally_just_efbc8d071>
   <RRText_Light_a36ef8aba>光亮术</RRText_Light_a36ef8aba>
-  <RRText_Light_erupts_around_your_82cc45f96>光芒在你的敌人周围爆发。目标及8格内的其他敌人受到70点光耀伤害，并被震慑3秒。</RRText_Light_erupts_around_your_82cc45f96>
+  <RRText_Light_erupts_around_your_82cc45f96>选择一个生物或一处地面。选中的生物和8格内的敌人受到70点光耀伤害，并被震慑3秒。</RRText_Light_erupts_around_your_82cc45f96>
   <RRText_Light_illuminates_an_area_ef50d4726>光亮术照亮一片区域。治愈之手通过触碰治愈伤口。3级时，天界启示每6秒赋予一次额外打击，并</RRText_Light_illuminates_an_area_ef50d4726>
   <RRText_Lighten_the_steps_of_f0861c2b9>使一个生物及4格内的四名盟友步履轻盈。他们不会触发陷阱，从踉跄中恢复的时间缩短75%。</RRText_Lighten_the_steps_of_f0861c2b9>
   <RRText_Lightly_Armored_8874c13af>轻甲熟练</RRText_Lightly_Armored_8874c13af>
@@ -4039,7 +4038,7 @@
   <RRText_You_shape_ice_into_54a7297dc>你以当前技能等级将冰塑造成一名学徒。它能烹饪、建造、制作、研究和治疗伤口。被征召时，它每6秒鞭笞14格内的一个敌人，造成12点心灵伤害。若目标DC 15感知豁免检定失败，则被震慑2秒。它复制你已准备的3环及以下、无需专注或材料成分的单体攻击法术，以及已启用的偷袭和光耀打击。它在存续期间拥有6点法术点。每次施法消耗等同于其环阶的法术点。戏法免费。</RRText_You_shape_ice_into_54a7297dc>
   <RRText_You_staunch_the_bleeding_2ee2808e3>你止住你能看见的一个生物的流血。每处流血伤口都得到处理，但伤口仍需时间愈合。</RRText_You_staunch_the_bleeding_2ee2808e3>
   <RRText_You_steady_your_next_8dfba466c>你在10秒内稳定下一次武器攻击，获得+8精准度。战士10级时升至+10，18级时升至+12。</RRText_You_steady_your_next_8dfba466c>
-  <RRText_You_steal_the_voices_6737bbb52>你夺走目标4格内敌人的声音。需要言语的法术会被打断，且在沉默持续期间无法施放。</RRText_You_steal_the_voices_6737bbb52>
+  <RRText_You_steal_the_voices_6737bbb52>选择一个生物或一处地面。选中的生物和4格内的敌人陷入沉默。需要言语的法术会被打断，且在沉默期间无法施放。</RRText_You_steal_the_voices_6737bbb52>
   <RRText_You_still_a_humanlike_998dc3dbf>你平息一名类人敌人的敌意。它原地待命，直到受到伤害或魅惑结束。其阵营归属不变。</RRText_You_still_a_humanlike_998dc3dbf>
   <RRText_You_summon_a_whirlwind_dd634b960>你在一个可见位置召出刀刃旋风。区域内的每个生物在刀刃出现时及其后每秒受到 32 点挥砍伤害。</RRText_You_summon_a_whirlwind_dd634b960>
   <RRText_You_surround_allies_within_f1edfcfb4>你以圣光环绕所选盟友9格内的盟友。每名盟友受到的外部攻击伤害减半，即使离开该区域也是如此。</RRText_You_surround_allies_within_f1edfcfb4>
@@ -4717,13 +4716,35 @@
   <RRText_Balance11>最高 6 环</RRText_Balance11>
   <RRText_Balance12>全部环阶</RRText_Balance12>
   <RRText_Balance13>限制敌方备法，法术生效前还会再次检查。较高环阶可使用更多控制法术，只有选择全部环阶才能使用律令死亡。不会影响玩家施法或提高敌方属性。</RRText_Balance13>
-  <RRText_Balance14>所有殖民地都使用统一的活力计算方式。基础活力 50 点，加上职业生命值后再根据体质调整。普通攻击先结算护盾和护甲，再应用活力减伤。</RRText_Balance14>
-  <RRText_Balance15>体质与职业生命值共同决定活力。护盾和护甲结算后，剩余伤害才会受到此项减免。</RRText_Balance15>
+  <RRText_Balance14>基础活力为50点。每级增加职业生命值和体质调整值。无职业角色按1级计算。基础活力决定护盾和护甲结算后的减伤比例。受伤会降低法术判定所用的当前活力。</RRText_Balance14>
   <RRText_Balance16>玩家需手动施放。敌方冒险者仅在允许全部环阶时才能使用，且不会向你预告结果。</RRText_Balance16>
-  <RRText_Balance18>将目标当前的剩余活力与法术阈值比较。</RRText_Balance18>
   <RRText_FighterAttack3>额外攻击 ×3</RRText_FighterAttack3>
   <RRText_FighterAttack4>额外攻击 ×4</RRText_FighterAttack4>
   <RR_SpellDamageRanks>各环阶每次命中的伤害</RR_SpellDamageRanks>
   <RR_SpellStructureRanks>2环对建筑造成44点伤害，每升一环额外造成8点伤害。</RR_SpellStructureRanks>
   <RR_ToxinRank>每升一环，毒素累积额外增加5个百分点。</RR_ToxinRank>
+  <RR_Vitality>活力</RR_Vitality>
+  <RR_VitalityForm>变形期间，法术以当前形态的剩余活力判定效果。形态解除后，本体原有的伤势仍会保留。</RR_VitalityForm>
+  <RR_VitalityStat>RimRealms · 活力与防御</RR_VitalityStat>
+  <RR_VitalityBreakdown>基础 50   +   职业与专长 {0}   ·   体质 {1}（共 {2} 级）\n基础活力  {3}\n每级额外获得等同于体质调整值的活力。无职业生物按1级计算。每个职业等级至少提供1点活力。</RR_VitalityBreakdown>
+  <RR_VitalityReduction>基础减伤  {0}\n护盾与护甲结算后，剩余伤害乘以 50 ÷ 基础活力。受伤不会降低这项防护。</RR_VitalityReduction>
+  <RR_VitalityHealth>身体健康倍率 ×{0}   ·   健康度 {1}\n当前活力为基础活力乘以以上两项后向上取整。律令死亡、律令震慑和圣言术等法术会检查当前活力。活力反映承伤能力，并非独立血条。游戏仍按伤势和器官功能判定生死，即使活力尚有剩余，致命伤也可能使你死亡。</RR_VitalityHealth>
+  <RR_SpellDamage>{0} 点伤害</RR_SpellDamage>
+  <RR_BoltHit>命中时，目标受到{0}点火焰伤害。</RR_BoltHit>
+  <RR_RayHit>每条射线造成{0}点火焰伤害。</RR_RayHit>
+  <RR_SacredHit>目标受到{0}点光耀伤害。</RR_SacredHit>
+  <RR_ShieldHit>屏障最多吸收{0}点直接命中伤害。</RR_ShieldHit>
+  <RR_MendOne>该生物最多恢复{0}点损伤。</RR_MendOne>
+  <RR_MendGroup>每个生物最多恢复{0}点损伤。</RR_MendGroup>
+  <RR_WordRule>法术检查角色面板上的当前活力。受伤会降低当前活力。变形时改用当前形态的剩余活力。</RR_WordRule>
+  <RR_TempStatus>临时生命值 {0}/{1} · {2} · {3}</RR_TempStatus>
+  <RR_TempSeconds>{0}秒</RR_TempSeconds>
+  <RR_RayCommand>发射{0}条射线，每条造成{1}点火焰伤害。所有环阶共用冷却时间。</RR_RayCommand>
+  <RR_SpellCooldown>冷却6秒。</RR_SpellCooldown>
+  <RR_FireRange>射程{0}格。可能点燃友军和地面。</RR_FireRange>
+  <RR_FocusConfirm>此操作会结束「{0}」。请在5秒内再次选择同一操作以继续。</RR_FocusConfirm>
+  <RR_FocusReplace>会中断对「{0}」的专注。</RR_FocusReplace>
+  <RR_FocusLost>专注中断 · {0}</RR_FocusLost>
+  <RR_FocusStatus>专注中 · {0}</RR_FocusStatus>
+  <RR_KeepFocus>保持当前专注</RR_KeepFocus>
 </LanguageData>

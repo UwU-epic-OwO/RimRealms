@@ -79,7 +79,7 @@ public sealed partial class OriginComp
         },t=>OrderCast(id,rank,t.Thing),t=>{
             if(t.Thing is not Pawn p || !ManualTarget(id,p))return;
             var c=p.GetComp<OriginComp>();
-            int vitality=c.KillWordHealth;
+            int vitality=c.CurrentVitality;
             string outcome=id=="pws"?"RR_StunLimit".Translate(vitality<=150?24:6).ToString():
                 vitality<=100 && c.deathEnd>PowerTick?DisplayText.Get("Death Ward"):
                 vitality<=100?"RR_Execution".Translate().ToString():"RR_WordDamage".Translate(SpellBalance.Damage("pwk",45)).ToString();
@@ -91,11 +91,11 @@ public sealed partial class OriginComp
         var subject=target.GetComp<OriginComp>();
         if(id=="pwk"){
             subject.Contact(Caster);
-            if(subject.KillWordHealth<=100 && subject.deathEnd>PowerTick){
+            if(subject.CurrentVitality<=100 && subject.deathEnd>PowerTick){
                 subject.deathEnd=0;
                 subject.Cue(BattleCue.Block);
                 MoteMaker.ThrowText(target.DrawPos,target.Map,DisplayText.Get("Death Ward"));
-            }else if(subject.KillWordHealth<=100){
+            }else if(subject.CurrentVitality<=100){
                 target.Map.GetComponent<StillTime>().Condemn(target,Caster);
             }else{
                 subject.Cue(BattleCue.Curse);

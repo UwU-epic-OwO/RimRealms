@@ -49,7 +49,7 @@ public sealed partial class OriginComp
         "thunderwave" or "fireball"=>4f,"iceStorm"=>5f,"shatter"=>2.5f,
         "fog"=>3.5f,"grease"=>2.5f,"web" or "tentacles"=>3.5f,"daggers"=>1.5f,"cloudkill"=>4.5f,_=>0
     };
-    static int GroundRange(string id)=>CallSpell(id)?12:CraftSpell(id)?18:DivinationSpell(id)?DivinationRange(id):WaySpell(id)?WayRange(id):StructureSpell(id)?StructureRange(id):ZoneSpell(id)?ZoneRange(id):id switch{"thunderwave"=>4,"circle"=>6,"gate" or "door"=>36,"misty" or "steel"=>12,_=>24};
+    static int GroundRange(string id)=>CallSpell(id)?12:CraftSpell(id)?18:DivinationSpell(id)?DivinationRange(id):WaySpell(id)?WayRange(id):StructureSpell(id)?StructureRange(id):ZoneSpell(id)?ZoneRange(id):id switch{"silence" or "flare"=>18,"thunderwave"=>4,"circle"=>6,"gate" or "door"=>36,"misty" or "steel"=>12,_=>24};
     static int DaggerDamage(int rank)=>14+7*(rank-2);
     void ChooseDaggers(){
         var options=new System.Collections.Generic.List<FloatMenuOption>();
@@ -57,7 +57,7 @@ public sealed partial class OriginComp
             int rank=n;
             if(!OfferRank("daggers",rank))continue;
             string reason=CastProblem("daggers",rank);
-            string label=$"Rank {rank}   ·   {SpellBalance.Damage("daggers",DaggerDamage(PactAvailable("daggers",rank)?PactTier:rank))} damage   ·   "+(reason??$"{CastSlots("daggers",rank)} slots left");
+            string label=$"Rank {rank}   ·   {"RR_SpellDamage".Translate(SpellBalance.Damage("daggers",DaggerDamage(PactAvailable("daggers",rank)?PactTier:rank)))}   ·   "+(reason??$"{CastSlots("daggers",rank)} slots left");
             options.Add(new FloatMenuOption(DisplayText.Get(label),reason==null?()=>AimGround("daggers",rank):null));
         }
         Find.WindowStack.Add(ChoiceMenu.Create(options,"Cloud of Daggers"));
@@ -172,7 +172,7 @@ public sealed partial class OriginComp
         });
     }
     bool BeginGround(string id,int rank,IntVec3 cell,Pawn passenger=null,Pawn[] party=null,bool adventurer=false){
-        if(!GroundSpell(id) || CastProblem(id,rank,automatic:adventurer)!=null || !GroundTarget(id,cell))return false;
+        if(!(GroundSpell(id) || AreaPrayer(id) && !adventurer) || CastProblem(id,rank,automatic:adventurer)!=null || !GroundTarget(id,cell))return false;
         var landing=IntVec3.Invalid;
         if(passenger!=null){
             if(!CanCarryPassenger(id) || !DoorPassenger(passenger))return false;
@@ -207,6 +207,7 @@ public sealed partial class OriginComp
         PayMaterial(id);
         rank=PayCast(id,rank);
         (divineReady??=new())[id]=PowerTick+360;
+        if(AreaPrayer(id))return ResolvePrayerArea(id,cell);
         if(CallSpell(id)){CastCall(id,cell,rank);return true;}
         if(id=="fabricate")return true;
         if(CraftSpell(id)){CastCraft(id,cell,rank);return true;}

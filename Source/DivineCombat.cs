@@ -45,9 +45,9 @@ public sealed partial class OriginComp
         "weapon" => p==Caster && weaponLeft==0,
         "mirror" => p==Caster && (images==0 || imagesEnd<=PowerTick),
         "lifePrayer" => Patient(p) && WorstWound(p)!=null,
-        "inflict" => OffensiveCandidate(p),
-        "silence" or "flare" => OffensiveCandidate(p),
-        "guiding" or "strike" or "sun" => OffensiveCandidate(p),
+        "inflict" => DirectedAttack(p),
+        _ when AreaPrayer(id) => DirectedAttack(p),
+        "guiding" => OffensiveCandidate(p),
         _ => false
     };
 
@@ -65,6 +65,8 @@ public sealed partial class OriginComp
         }
     }
 
+    static int PrayerRadius(string id)=>id switch{"strike" or "silence"=>4,"sun"=>8,"flare"=>3,_=>0};
+    static bool AreaPrayer(string id)=>PrayerRadius(id)>0;
     Pawn[] PrayerEnemies(Pawn center,int radius) => Caster.Map.mapPawns.AllPawnsSpawned
         .Where(p=>p!=Caster && !p.Dead && !p.Downed && !p.Position.Fogged(p.Map) &&
             (p.HostileTo(Caster) || p==center) && InSight(center,p,radius))
@@ -141,7 +143,19 @@ public sealed partial class OriginComp
                 if(!p.Dead && p.GetComp<OriginComp>() is OriginComp marked)marked.guideEnd=PowerTick+600;
                 return true;
         }
-        foreach(var enemy in PrayerEnemies(p,id=="sun"?8:id=="flare"?3:4)){
+        return ResolvePrayerArea(id,p.Position,p);
+    }
+
+    bool ResolvePrayerArea(string id,IntVec3 center,Pawn selected=null)
+    {
+        var map=Caster.Map;
+        int radius=PrayerRadius(id);
+        if(selected==null)CombatFeedback.Play(BattleCue.Grace,center.ToVector3Shifted(),map,true);
+        var victims=map.mapPawns.AllPawnsSpawned.Where(p=>p!=Caster && !p.Dead && !p.Downed &&
+            (p==selected || p.HostileTo(Caster)) && !p.Position.Fogged(map) &&
+            center.InHorDistOf(p.Position,radius) && FieldReaches(center,p.Position,map))
+            .OrderBy(p=>p.Position.DistanceToSquared(center)).ToArray();
+        foreach(var enemy in victims){
             if(id=="silence"){
                 var c=enemy.GetComp<OriginComp>();
                 if(c==null)continue;

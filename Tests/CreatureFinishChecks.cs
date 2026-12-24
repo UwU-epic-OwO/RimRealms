@@ -40,9 +40,9 @@ public sealed partial class OriginComp
             check(!adventurer.ControlTarget("dominatePerson",pirate) &&
                 adventurer.ControlTarget("dominateBeast",pirate)==adventurer.ControlTarget("dominateMonster",pirate),
                 "Only Beast and Monster domination match a borrowed bear");
-            var vitality=c.KillWordHealth;
+            var vitality=c.CurrentVitality;
             Strike(pirate,5);
-            check(c.HasForm && c.KillWordHealth<vitality && pirate.health.hediffSet.hediffs.OfType<Hediff_Injury>().SequenceEqual(initial),
+            check(c.HasForm && c.CurrentVitality<vitality && pirate.health.hediffSet.hediffs.OfType<Hediff_Injury>().SequenceEqual(initial),
                 "Real attack hits only form reserve");
             c.EndForm();
             check(!adventurer.ControlTarget("dominateBeast",pirate) &&

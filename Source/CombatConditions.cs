@@ -169,6 +169,7 @@ public sealed partial class OriginComp
     string ConditionSummary(){
         var title=FormTitle;
         if(CompanionOwner!=null)title="Companion of "+handler.LabelShortCap;
+        if(!FocusFree)title=(title==null?"":title+"   ·   ")+FocusStatus;
         if(TempHP>0)title=(title==null?"":title+"   ·   ")+TempSummary;
         void Info(string label,int end){
             if(end>PowerTick)title=(title==null?"":title+"   ·   ")+label+" "+Remaining(end);

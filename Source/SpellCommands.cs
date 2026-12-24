@@ -78,7 +78,7 @@ public sealed partial class OriginComp
         if(!Caster.Position.InHorDistOf(target.Position,AutoReach(action.Id)))return "Target beyond Auto range";
         if(offense){
             if(action.CanReserve && Reserve(action.Id) && CastSlots(action.Id,action.Rank)<=1)return "Holding the last slot";
-            if(action.Id=="hold" && !FocusFree)return "Keeping current concentration";
+            if(!FocusFree && Concentration(action.Id))return "RR_KeepFocus".Translate();
             if(!DivineTarget(action.Id,target,true))return "Waiting for an eligible target in spell range";
             return CastProblem(action.Id,action.Rank,automatic:true)??"Tracking "+target.LabelShortCap;
         }
@@ -150,7 +150,7 @@ public sealed partial class OriginComp
             Id=CastId(id,rank), Name=name, Kind=TrayKind.Spells, Icon=icon, CanReserve=rank>0,
             Count=cost+" · "+(Warmup(id)/60f).ToString("0.##")+"s · "+Components(id),
             Disabled=CastProblem(id,rank),
-            Description=detail+" 6s cooldown."+ (targeted?FeatOn("Spell Sniper")?" Aim within 36 cells. Allies and terrain can burn.":" Aim within 24 cells. Allies and terrain can burn.":""),
+            Description=DisplayText.Get(detail)+" "+"RR_SpellCooldown".Translate().ToString()+(targeted?" "+"RR_FireRange".Translate(FeatOn("Spell Sniper")?36:24).ToString():""),
             Policy=SpellPolicy+(targeted?" Can cast during weapon recovery. Avoids nearby allies.":""),
             Use=()=>{ if (targeted) AimSpell(id,rank); else BeginSpell(id,rank); }
         };
@@ -196,12 +196,12 @@ public sealed partial class OriginComp
         if(AvailablePage(0)){
             bool inherited=LineageSpell("bolt"),featBolt=Initiated("bolt");
             var bolt = SpellCommand("bolt","Fire Bolt",FeatureArt.Bolt,0,
-                $"Deal {SpellDamage(false)} flame damage ({(featBolt?"Magic Initiate":inherited?"highest mental ability":UseCharisma?"CHA":"INT")}).");
+                "RR_BoltHit".Translate(SpellDamage(false)).ToString());
             bolt.Source = featBolt?"Magic Initiate · "+build.InitiateStat(build.InitiateIndex("bolt")):inherited?"Infernal legacy":UseCharisma ? (Sorcerer>0?"Sorcerer · CHA":"Bard · CHA") : Wizard>0 ? "Wizard · INT" :
                 ArcaneFighter>0 ? "Eldritch Knight · INT" : "Arcane Trickster · INT";
             if (!featBolt && !inherited && HasIntCasting && HasChaBolt && !CastingSpell)
                 bolt.CycleSource = ()=>{ if(!CastingSpell) Ledger.charisma = !UseCharisma; };
-            bolt.Description+=" "+bolt.Source+".";
+            bolt.Description+=" "+DisplayText.Get(bolt.Source)+".";
             yield return bolt;
         }
         if(AvailablePage(1))
@@ -213,7 +213,7 @@ public sealed partial class OriginComp
         if (AvailablePage(3))
             foreach (int rank in RayRanks)
                 yield return SpellCommand("ray",rank==2?"Scorching Ray":"Scorching Ray R"+rank,FeatureArt.Ray,rank,
-                    $"{rank+1} rays deal {SpellBalance.Damage("ray",SpellDamage(true))} flame damage each. All ranks share a");
+                    "RR_RayCommand".Translate(rank+1,SpellBalance.Damage("ray",SpellDamage(true))).ToString());
         if(PactLevel>=2)yield return CunningAction();
         if (Wizard>=2)
             yield return new CombatAction {

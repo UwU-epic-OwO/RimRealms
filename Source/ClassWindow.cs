@@ -31,13 +31,13 @@ public sealed partial class ClassWindow : Window
     }
     readonly int entered;
     // Display only. ClassPart applies the same unified vitality conversion in game.
-    readonly double conFactor;
+    readonly int conMod;
     readonly bool hasScores;
-    internal double BaseResistance(int points)=>1-conFactor*(1-Progression.Resistance(points));
+    internal double BaseResistance=>Progression.Resistance(Build.VitalityBonus(conMod));
     string ResistanceLabel=>hasScores?"Base resistance":"Level resistance";
     int PreviewGain(int level,PathClass c)
     {
-        int gain=Progression.HitGain(c,level);
+        int gain=Progression.VitalityGain(c,level,conMod);
         for(int i=1;i<=Math.Min(level,Next);i++){
             string taken=i<=Build.Level?Build.FeatAt(i):hasClass && (i!=level||c==path)?feat:"";
             if(taken=="Tough")gain+=i==level?2*level:2;
@@ -49,7 +49,7 @@ public sealed partial class ClassWindow : Window
     {
         int points=0;
         for(int k=1;k<level;k++)points+=PreviewGain(k,order[k]);
-        return $"{ResistanceLabel}   {BaseResistance(points):0.##%} → {BaseResistance(points+PreviewGain(level,next)):0.##%}";
+        return $"{ResistanceLabel}   {Progression.Resistance(level==1?conMod:points):0.##%} → {Progression.Resistance(points+PreviewGain(level,next)):0.##%}";
     }
     readonly PathClass?[] choices=new PathClass?[21];
     readonly PathClass[] order=new PathClass[21];
@@ -116,7 +116,7 @@ public sealed partial class ClassWindow : Window
         var data=owner.Read();
         hasScores=data!=null;
         var scores=Rebuilding && hasScores?Enumerable.Range(0,6).Select(i=>owner.ChoiceScore(Build,i)).ToArray():data?.Scores;
-        conFactor=hasScores?data.Value(Effects.All["IncomingDamageFactor"],scores):1;
+        conMod=OriginComp.VitalityModifier(data,scores);
         forcePause=true; doCloseX=true; closeOnAccept=false; absorbInputAroundWindow=true;
         var last=entered==0 ? PathClass.Fighter : Build.ClassAt(entered);
         if(entered>0 && Build.CanTake(last)) Select(last);

@@ -19,7 +19,7 @@ public sealed partial class OriginComp
         return "RR_SpellDamageRanks".Translate().ToString()+"\n"+string.Join("   ·   ",values);
     }
 
-    static bool Concentration(string id)=>ZoneConcentration(id) || StrikeSpell(id) && StrikeConcentration(id) || BoonSpell(id) && BoonConcentration(id) || ControlSpell(id) && ControlConcentration(id) || FormSpell(id) || id is "magicJar" or "gate" or "hold" or "haste" or "web" or "daggers" or "tentacles" or "cloudkill";
+    static bool Concentration(string id)=>ZoneConcentration(id) || StrikeSpell(id) && StrikeConcentration(id) || BoonSpell(id) && BoonConcentration(id) || ControlSpell(id) && ControlConcentration(id) || FormSpell(id) || id is "magicJar" or "fog" or "gate" or "hold" or "haste" or "web" or "daggers" or "tentacles" or "cloudkill";
     string Duration(string id)=>Sustain(id)?"Until dismissed or lost":id switch{
         "weather"=>"8 colony hours","fabricate"=>"One bill within a day",
         "createUndead"=>"3 colony days","stopTime"=>"12 seconds",
@@ -78,13 +78,13 @@ public sealed partial class OriginComp
         if(id=="hand")return DisplayText.Get(page.detail).Replace("5",HandLimit.ToString());
         if(id=="misty" && CanCarryPassenger(id))return page.detail+" You may bring one adjacent ally.";
         if(id=="regenerate")return DisplayText.Get($"You immediately heal up to {MendAmount(id)} points of injury damage.")+" "+DisplayText.Get(page.detail);
-        if(MendAmount(id)>0)return page.detail+" "+(id is "massCure" or "massWord" or "massHeal" or "lifePrayer"?"Each creature heals":"The creature heals")+
-            $" up to {MendAmount(id)} points of injury damage.";
-        return page.detail+(id switch{
-            "bolt"=>$" On a hit, the target takes {SpellDamage(false)} fire damage.",
-            "ray"=>$" Each ray deals {SpellBalance.Damage("ray",SpellDamage(true))} fire damage.",
-            "sacred"=>$" The target takes {SacredPower} radiant damage.",
-            "shield"=>$" The barrier absorbs up to {ShieldCapacity} damage from direct hits.",
+        string prose=DisplayText.Get(page.detail);
+        if(MendAmount(id)>0)return prose+" "+(id is "massCure" or "massWord" or "massHeal" or "lifePrayer"?"RR_MendGroup":"RR_MendOne").Translate(MendAmount(id));
+        return prose+(id switch{
+            "bolt"=>" "+"RR_BoltHit".Translate(SpellDamage(false)),
+            "ray"=>" "+"RR_RayHit".Translate(SpellBalance.Damage("ray",SpellDamage(true))),
+            "sacred"=>" "+"RR_SacredHit".Translate(SacredPower),
+            "shield"=>" "+"RR_ShieldHit".Translate(ShieldCapacity),
             "armor"=>$"\n\n{MageArmor.Ratings}",
             _=>""
         });
@@ -139,9 +139,8 @@ public sealed partial class OriginComp
         if(id=="wish")yield return ("Artifact","A new hostile ancient arrives 4–8 cells away wielding the requested legendary weapon. This leaves existing relics and quest characters untouched.");
         if(id=="pwk"){
             yield return ("Control","Player casts are manual. Hostile adventurers may use it only when All ranks is allowed; their UI never previews the outcome for you.");
-            yield return ("Vitality","A transformed target uses its form's remaining vitality. Otherwise use the same internal vitality pool as incoming damage: 50 base vitality plus class hit points, including Tough and Fortitude, divided by the Constitution damage factor, then multiplied by body health scale and the fraction of health remaining.");
         }
-        if(id=="pws")yield return ("Vitality","The word checks the target's current internal vitality against its threshold.");
+        if(id is "pwk" or "pws" or "divineWord")yield return ("Vitality","RR_WordRule".Translate().ToString());
         if(CanSustain(id))yield return ("Long-term",BondHint(id));
         if(CanRetry(id))yield return ("Repeat saves","On a failure, the target can try again after 6 seconds. Constitution and Wisdom can shorten this interval.");
         if(Concentration(id))yield return ("Concentration","Damage can break the spell. Casting another concentration spell ends it.");

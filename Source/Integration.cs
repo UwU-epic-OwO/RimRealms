@@ -225,13 +225,13 @@ public sealed class AttributePart : StatPart
     public override void TransformValue(StatRequest req, ref float val)
     {
         // Constitution is a component of OriginComp.UnifiedIncomingDamageFactor. Keep it
-        // visible in the attribute explanation and table, but never apply it a second time.
+        // visible in the attribute table, but never apply it a second time.
         if(parentStat.defName=="IncomingDamageFactor")return;
         if (Get(req, out double change)) val = (float)(effect.Offset ? val + change : val * change);
     }
     public override string ExplanationPart(StatRequest req)
     {
-        if (!Get(req, out double value)) return null;
+        if (parentStat.defName=="IncomingDamageFactor" || !Get(req, out double value)) return null;
         return "RimRealms · " + effect.Sources() + "   " + effect.Format(value);
     }
     public override bool ForceShow(StatRequest req) =>

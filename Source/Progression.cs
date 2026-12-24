@@ -236,6 +236,18 @@ namespace RimDND
             PathClass.Wizard or Sorcerer=>6, _=>8
         };
         public static int HitGain(PathClass c,int level)=>level==1?Die(c):Die(c)/2+1;
+        // Constitution is read live, never baked into a saved class record.
+        internal static int VitalityGain(PathClass c,int level,int modifier)=>Math.Max(1,HitGain(c,level)+modifier);
+        internal int VitalityBonus(int modifier){
+            if(Level==0)return modifier;
+            if(modifier>=-3)return HitPoints+Level*modifier;
+            int total=HitPoints;
+            for(int i=1;i<=Level;i++){
+                var path=ClassAt(i);
+                total+=VitalityGain(path,i,modifier)-HitGain(path,i);
+            }
+            return total;
+        }
         public int HitPoints {get;private set;}
         public static double Resistance(int points)=>points/(50d+points);
         public double HitResistance=>Resistance(HitPoints);

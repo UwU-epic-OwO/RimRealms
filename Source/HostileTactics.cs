@@ -37,7 +37,7 @@ public sealed partial class OriginComp
         if(best<=324 && OccultRaid(closest,threatened))return true;
         bool Wounded(Pawn p)=>WorstWound(p) is Hediff_Injury h && (h.Severity>=4 || BleedingPatient(p));
         if(BarbarianRank>0){
-            if(!Raging && best<=81 && TryHero(C.Barbarian))return true;
+            if(FocusFree && !Raging && best<=81 && TryHero(C.Barbarian))return true;
             if(Zeal(3) && Wounded(Caster) && GodsHeal())return true;
             return Raging && Zeal(10) && Charges("zealPresence",1)>0 && ZealAllies().Any(a=>a!=this) && ZealPresence();
         }

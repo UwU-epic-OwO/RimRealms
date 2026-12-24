@@ -78,7 +78,7 @@ public sealed partial class OriginComp
         if(id=="magicalSilence" && reactionUntil>PowerTick)return "Reactions in "+Remaining(reactionUntil);
         if(id=="rebuke" && !RebukeReady)return "Requires a recent attacker within 18 cells and a free reaction";
         if(!releasing && CastingSpell)return "Already casting";
-        if(!releasing && Caster.stances.FullBodyBusy && !((automatic || id is "magicalSilence" or "rebuke") && WeaponRecovery))return "Busy with another action";
+        if(!releasing && Caster.stances.FullBodyBusy && !((automatic || TouchCast(id) || id is "magicalSilence" or "rebuke") && WeaponRecovery))return "Busy with another action";
         if(divineReady!=null && divineReady.TryGetValue(id,out int end) && end>PowerTick)return "Ready in "+Remaining(end);
         if(IsSpirit(id) && Spirit(id)!=null)return "This spirit already serves you";
         if(id=="earth" && HasEarth)return "An earth elemental already serves you";
@@ -107,6 +107,11 @@ public sealed partial class OriginComp
         };
     }
     bool DivineTarget(string id,Pawn p,bool automatic)=>DivineCandidate(id,p,automatic) && InCastPosition(id,p);
+    TargetingParameters PrayerTargets(string id)=>new(){
+        canTargetSelf=true,canTargetPawns=true,canTargetAnimals=true,canTargetBuildings=false,
+        canTargetLocations=AreaPrayer(id),
+        validator=t=>t.HasThing?ManualTarget(id,t.Thing):AreaPrayer(id) && t.Map==Caster.Map && GroundTarget(id,t.Cell)
+    };
     void AimPrayer(string id,int rank){
         if(Inscription(id)){Inscribe(id,rank);return;}
         if(AimTransmutation(id,rank) || AimMindChoice(id,rank))return;
@@ -123,11 +128,12 @@ public sealed partial class OriginComp
         if(GroundSpell(id)){AimGround(id,rank);return;}
         if(ReturnSpell(id)){AimReturn(id,rank);return;}
         if(id is "restore" or "greater"){AimRemedy(id,rank);return;}
-        TargetSpell(id,new TargetingParameters{
-            canTargetSelf=true,canTargetPawns=true,canTargetBuildings=false,validator=t=>ManualTarget(id,t.Thing)
-        },t=>OrderCast(id,rank,t.Thing),preview:t=>{if(StrikeSpell(id))PreviewStrike(id,t.Thing as Pawn);
+        TargetSpell(id,PrayerTargets(id),t=>{
+            if(t.HasThing)OrderCast(id,rank,t.Thing);
+            else if(!BeginGround(id,rank,t.Cell))RejectSpell(id,rank);
+        },preview:t=>{if(StrikeSpell(id))PreviewStrike(id,t.Thing as Pawn);
             else if(t.IsValid){
-                int radius=id switch{"strike" or "silence"=>4,"sun"=>8,"flare"=>3,"lifePrayer"=>6,
+                int radius=id switch{_ when AreaPrayer(id)=>PrayerRadius(id),"lifePrayer"=>6,
                     _ when ControlSpell(id)=>ControlRadius(id),_ when BoonSpell(id)=>BoonRadius(id),_=>0};
                 if(radius>0)GenDraw.DrawRadiusRing(t.Cell,radius,UnityEngine.Color.yellow,c=>FieldReaches(t.Cell,c,Caster.Map));
             }});

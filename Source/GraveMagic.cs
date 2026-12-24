@@ -32,7 +32,7 @@ public sealed partial class OriginComp
     bool GraveCandidate(string id,Pawn target)
     {
         if(id=="falseLife")return target==Caster && TempHP<16;
-        if(!OffensiveCandidate(target))return false;
+        if(!(id is "chill" or "drain"?DirectedAttack(target):OffensiveCandidate(target)))return false;
         return id switch {
             "chill" => target.GetComp<OriginComp>()!=null,
             "enfeeble" => target.GetComp<OriginComp>() is OriginComp foe &&
