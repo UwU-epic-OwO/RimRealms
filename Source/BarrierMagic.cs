@@ -77,7 +77,7 @@ public sealed partial class OriginComp
                 4=>DamageDefOf.Blunt,_=>DamageDefOf.Burn};
             StrikeTrace(p.Position,q,layer==4?DamageFamily.Thunder:StrikeFamily(effect),true);
             int dealt=SaveDamage(q,Ability.DEX,58,SpellSaved("prismWall",q,false,zoneDC));
-            if(dealt>0)SpellHit(q,effect,new DamageInfo(type,dealt,.35f,-1,Caster));
+            if(dealt>0)SpellHit(q,effect,new DamageInfo(type,dealt,.35f,-1,Caster),"prismWall");
         }
     }
 }

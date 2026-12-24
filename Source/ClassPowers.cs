@@ -227,7 +227,7 @@ public sealed class ArcaneBolt : Bullet
             base.Impact(hitThing,blockedByShield);
         if(!Secondary && !blockedByShield)CombatFeedback.Play(BattleCue.Impact,pos,map);
     }
-    public override int DamageAmount => CastDamage > 0 ? CastDamage : base.DamageAmount;
+    public override int DamageAmount => CastDamage > 0 ? SpellBalance.Damage(SpellId,CastDamage) : base.DamageAmount;
 
     public override void ExposeData()
     {

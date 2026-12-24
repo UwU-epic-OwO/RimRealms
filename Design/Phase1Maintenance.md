@@ -1,6 +1,6 @@
 # Phase 1 maintenance and ancestry design
 
-Keep fixes and improvements to released systems on main. Phase 2 starts on phase-2 at v0.3.2. Merge maintenance forward before testing new content. Keep shared integration rules in Core so players can use other providers independently.
+Keep fixes and improvements to released systems on main. Keep Phase 2 guild development on the separate phase-2 branch. Merge maintenance forward before testing new content. Keep shared integration rules in Core so players can use other providers independently.
 
 ## Ancestries first
 
@@ -39,7 +39,7 @@ Ancestries and Bestiary are released packs. Improve both before expanding the ca
 
 Candidate content packs below group existing roadmap ideas. Names and packaging remain open.
 
-- **Relics and workshops** are a later Phase 2 industry candidate, after [guild contracts and quest-reward items](GuildQuests.md) exist. They could add recipes, special materials and artifacts using shared crafting and research rules.
+- **Relics and workshops** are a Phase 3 industry candidate, after [guild contracts and quest-reward items](GuildQuests.md) exist. They could add recipes, special materials and artifacts using shared crafting and research rules.
 - **Factions** could add settlements, equipment and party rosters using Core's hostile adventurers.
 - **Adventures** could add quest chains, dungeon layouts and encounters built on existing site tools.
 - **Planes** could add destinations, creatures and planar hazards once travel and save transitions are reliable.

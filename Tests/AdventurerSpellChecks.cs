@@ -16,7 +16,7 @@ public sealed partial class OriginComp
         var legal=allowed.Where(id=>SpellLists.Index(id)>=0 && classes.Any(c=>RaidKit(c).Contains(id) &&
             ClassCatalog.Options(c).Any(branch=>SpellLists.Required(c,branch,SpellLists.Index(id))>0))).ToList();
         log($"Hostile spells · {legal.Count}/{allowed.Count} accessible · unreachable {string.Join(", ",allowed.Except(legal))}");
-        check(legal.Count==allowed.Count && !legal.Contains("pwk") && legal.All(id=>SilverCost(id)==0 || ReusableFocus(id)),
+        check(legal.Count==allowed.Count && legal.Contains("pwk") && legal.All(id=>SilverCost(id)==0 || ReusableFocus(id)),
             "Raid spell choices have legal class sources and no consumable costs");
         var spawned=new List<Pawn>();
         var center=GenRadial.RadialCellsAround(Caster.Position,64,false).First(c=>
@@ -40,6 +40,22 @@ public sealed partial class OriginComp
         }
         try{
             var victim=Spawn(0,false);
+            foreach(var path in new[]{C.Bard,C.Warlock,C.Wizard,C.Sorcerer}){
+                var enemy=Spawn(10).GetComp<OriginComp>();
+                int cap=RimDndMod.Settings.enemySpellCap;
+                try{
+                    RimDndMod.Settings.enemySpellCap=9;
+                    check(enemy.MakeAdventurer(path,20) && enemy.Prepared("pwk") && enemy.AvailablePage(SpellLists.Index("pwk")),
+                        "All ranks grants an eligible killing word · "+path);
+                    int slots=enemy.CastSlots("pwk",9);
+                    check(slots>0 && enemy.RaidCast("pwk",victim),"All ranks permits a real killing word warmup · "+path);
+                    RimDndMod.Settings.enemySpellCap=0;
+                    check(!enemy.Prepared("pwk"),"Blocked preparation");
+                    check(!enemy.ReleaseSpell(),"Blocked release");
+                    check(enemy.CastSlots("pwk",9)==slots,$"Refund {slots} vs {enemy.CastSlots("pwk",9)}");
+                    check(!enemy.RaidCast("pwk",victim),"Lowering cap cancels killing word without charge · "+path);
+                }finally{RimDndMod.Settings.enemySpellCap=cap;enemy.Caster.Destroy();}
+            }
             foreach(var path in new[]{C.Bard,C.Sorcerer,C.Druid,C.Warlock,C.Wizard,C.Cleric}){
                 var c=Raider(path,9);
                 c.TryRaidSpell(victim);
@@ -74,19 +90,19 @@ public sealed partial class OriginComp
             }finally{controller.held=null;restrained.Destroy();protector.Caster.Destroy();}
             var other=Spawn(1,false);
             var mage=Raider(C.Wizard,9);
-            int before=mage.SlotsLeft(4);
+            int before=mage.SlotsLeft(3);
             mage.TryRaidSpell(victim);
-            check(mage.spells?.cast=="iceStorm" && mage.spells.adventurerCast,"Packed enemies justify Ice Storm");
+            check(mage.spells?.cast=="fireball" && mage.spells.adventurerCast,"Packed enemies justify Fireball");
             var ally=Spawn(2);
-            check(!mage.SafeRaidBlast("iceStorm",center) && !mage.SafeRaidBlast("shatter",center),"Friendly pawn vetoes either blast");
-            check(!mage.ReleaseSpell() && mage.SlotsLeft(4)==before,"Moving ally cancels area spell with full refund");
+            check(!mage.SafeRaidBlast("fireball",center) && !mage.SafeRaidBlast("iceStorm",center) && !mage.SafeRaidBlast("shatter",center),"Friendly pawn vetoes either blast");
+            check(!mage.ReleaseSpell() && mage.SlotsLeft(3)==before,"Moving ally cancels area spell with full refund");
             ally.Destroy();
             var recovery=new Stance_Cooldown(120,victim,null);
             mage.Caster.stances.SetStance(recovery);
             mage.TryRaidSpell(victim);
             check(mage.spells.weaving && mage.Caster.stances.curStance==recovery,"Area casting preserves weapon recovery");
-            check(mage.spells?.cast=="iceStorm" && mage.ReleaseSpell() && mage.SlotsLeft(4)==before-1,"Safe Ice Storm spends exactly one slot");
-            check(mage.spells.nextRaidCast==PowerTick+360,"Area spells leave a six-second opening");
+            check(mage.spells?.cast=="fireball" && mage.ReleaseSpell() && mage.SlotsLeft(3)==before-1,"Safe Fireball spends exactly one slot");
+            check(mage.spells.nextRaidCast==PowerTick+mage.RaidCastDelay(true),"Area spells use configured pause");
             mage.Caster.Destroy();
             var healer=Raider(C.Cleric,15);
             var friend=Spawn(9);
@@ -95,8 +111,8 @@ public sealed partial class OriginComp
             log("Cleric selects "+healer.spells?.cast);
             check(healer.spells?.cast=="holyAura" && healer.ReleaseSpell() && friend.GetComp<OriginComp>().holyEnd>PowerTick,
                 "High-level Cleric wards nearby allies");
-            check(healer.spells.nextRaidCast==PowerTick+90 && healer.CastProblem("holyAura",8)!=null,
-                "Enemy can switch spells after 1.5 seconds while the first spell stays on cooldown");
+            check(healer.spells.nextRaidCast==PowerTick+healer.RaidCastDelay(false) && healer.CastProblem("holyAura",8)!=null,
+                "Enemy can switch spells after the raid pause while the first spell stays on cooldown");
         }finally{
             foreach(var p in spawned)if(!p.Destroyed)p.Destroy();
         }

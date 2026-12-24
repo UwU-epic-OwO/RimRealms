@@ -106,10 +106,11 @@ internal sealed class TypedResistance : IDisposable
 
 public sealed partial class OriginComp
 {
-    DamageWorker.DamageResult SpellHit(Pawn target,string id,DamageInfo hit)
+    DamageWorker.DamageResult SpellHit(Pawn target,string id,DamageInfo hit,string sourcePage=null)
     {
-        int page=SpellLists.Index(id);
-        if(page>=0 && hit.Amount>0)hit.SetAmount(SpellBalance.Convert(Pages[page].rank,(int)hit.Amount));
+        // Damage type aliases (e.g. Meteor's physical half) do not set spell rank.
+        int page=SpellLists.Index(sourcePage??id);
+        if(page>=0 && hit.Amount>0)hit.SetAmount(SpellBalance.Convert(Pages[page].rank,hit.Amount));
         if(Patron("Great Old One") && id is "chill" or "drain" or "blight")id="pactPsychic";
         using(TypedResistance.Spell(target,hit.Instigator,hit.Def,id))
             return target.TakeDamage(hit);

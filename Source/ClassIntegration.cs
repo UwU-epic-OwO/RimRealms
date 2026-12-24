@@ -83,6 +83,7 @@ public sealed partial class OriginComp
     void ExposeClass()
     {
         Scribe_Values.Look(ref adventurerLevel,"rrAdventurerLevel");
+        if(adventurerLevel>0)Scribe_Values.Look(ref preparedRaidCap,"rrPreparedRaidCap",-1);
         Scribe_Values.Look(ref raidStunSafeUntil,"rrRaidStunSafe");
         ExposeSoul();
         ExposeDefeat();

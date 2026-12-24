@@ -61,7 +61,9 @@ public sealed partial class OriginComp
             C.Fighter when sub is "Eldritch Knight" or "Psi Warrior"=>3,
             C.Rogue when sub=="Arcane Trickster"=>3,_=>2
         };
-        var priority=new[]{main,second,2,1,4,0,3,5}.Distinct().ToArray();
+        // A ranged frontliner still needs Strength. Casters use Dexterity for defense.
+        int third=second==2 && main==1?0:second==2?1:2;
+        var priority=new[]{main,second,third,1,2,4,0,3,5}.Distinct().ToArray();
         string boon=path switch{
             C.Wizard or C.Druid or C.Cleric or C.Bard or C.Sorcerer or C.Warlock=>"Boon of Energy Resistance",
             C.Rogue or C.Monk=>"Boon of the Night Spirit",_=>"Boon of Fortitude"
@@ -95,21 +97,32 @@ public sealed partial class OriginComp
                 if(!draft.SetGrant("Score "+boon,Progression.Abilities[score]))return null;
             }
         }
+        if(path==C.Warlock && level>=17 && EnemyTuning.SpellCap==9)
+            draft.SetGrant(Progression.Arcana[3],"pwk");
         draft.FillSpellChoices();
         if(draft.HasPending || draft.UnclaimedBoon!=0)return null;
-        if(draft.Points>0 && scores!=null){
+        if(draft.Points>0 && RimDndMod.Settings.mode!=WorldMode.Neutral){
+            scores??=Enumerable.Repeat(10,6).ToArray();
             // Spend every ASI. Give the primary ability 18 and the next two priorities
             // 12 first, so martials raise their physical trio instead of leaving DEX at 10.
             var current=Enumerable.Range(0,6).Select(i=>scores[i]+draft.FeatIncrease(i)).ToArray();
             var bonus=new int[6];
-            for(int pass=0;pass<priority.Length && bonus.Sum()<draft.Points;pass++){
-                int i=priority[pass],cap=pass switch{0=>18,1 or 2=>12,_=>20};
-                int room=Math.Max(0,Math.Min(cap,20)-current[i]-bonus[i]);
-                bonus[i]=Math.Min(room,draft.Points-bonus.Sum());
+            int left=draft.Points;
+            void Raise(int i,int cap){
+                int add=Math.Min(left,Math.Max(0,cap-current[i]-bonus[i]));
+                bonus[i]+=add;
+                left-=add;
             }
+            Raise(main,18);
+            Raise(second,12);
+            Raise(third,12);
+            foreach(int i in priority)Raise(i,20);
+            // Some capstones permit further spending. Never discard a pawn whose
+            // rolled scores already exhaust all legal room.
+            if(left>0)foreach(int i in priority)Raise(i,draft.AllocationCap(i));
             if(bonus.Sum()>0 && !draft.Spend(current,bonus))return null;
         }
-        if(draft.Points>0 && RimDndMod.Settings.mode!=WorldMode.Neutral)return null;
+
         return draft;
     }
 

@@ -327,7 +327,7 @@ internal sealed class RulesPanel
                 Note("After exposure, resist food poisoning at DC 12, wound infection at DC 14 or an outbreak at DC 16. Treatment and immunity still matter.");
                 Toggle("RRHelp_legacySaves","Also apply these saves to older colonies",ref o.legacySaves);
                 Note("Colonies started before this update keep their original rules unless this option is enabled.");
-                Note("All colonies use one internal RPG vitality pool: 50 base vitality plus class hit points, adjusted by Constitution. Damage is converted once before typed resistances, wards and armor.");
+                Note("All colonies use one internal RPG vitality pool: 50 base vitality plus class hit points, adjusted by Constitution. For ordinary attacks, the vitality multiplier applies after wards and armor.");
             }else{
                 o.theme=(SheetTheme)Select("RRHelp_theme","Default theme",(int)o.theme,"Moonrise","Ember","Classic");
                 Toggle("RRHelp_showSaveText","Show saving throw results above pawns",ref o.showSaveText);

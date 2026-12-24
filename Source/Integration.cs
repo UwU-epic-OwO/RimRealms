@@ -28,6 +28,11 @@ public sealed class Options : ModSettings
     public int enemyLevelPercent=100,enemyAbilityActivity=1,enemySpellCap=9;
     public int buyBudget=27;
     public ScoreAccess setupAccess=ScoreAccess.Unlimited,joinAccess=ScoreAccess.Once;
+    void NormalizeEnemyOptions(){
+        enemyLevelPercent=enemyLevelPercent is 75 or 125 or 150?enemyLevelPercent:100;
+        enemyAbilityActivity=Math.Clamp(enemyAbilityActivity,0,2);
+        enemySpellCap=enemySpellCap switch{<3=>0,<6=>3,<9=>6,_=>9};
+    }
     internal Options Copy(){
         var copy=(Options)MemberwiseClone();
         copy.monsterChoices=new(monsterChoices);
@@ -44,6 +49,7 @@ public sealed class Options : ModSettings
         raiderFrequency=source.raiderFrequency;
         enemyLevelPercent=source.enemyLevelPercent;enemyAbilityActivity=source.enemyAbilityActivity;
         enemySpellCap=source.enemySpellCap;
+        NormalizeEnemyOptions();
         monsterSites=source.monsterSites;
         caravanMonsters=source.caravanMonsters;
         monsterVisitors=source.monsterVisitors;
@@ -81,11 +87,9 @@ public sealed class Options : ModSettings
         Scribe_Values.Look(ref raiderFrequency,"rrRaiderFrequency",2);
         raiderFrequency=Math.Clamp(raiderFrequency,0,3);
         Scribe_Values.Look(ref enemyLevelPercent,"rrEnemyLevelPercent",100);
-        enemyLevelPercent=enemyLevelPercent is 75 or 125 or 150?enemyLevelPercent:100;
         Scribe_Values.Look(ref enemyAbilityActivity,"rrEnemyAbilityActivity",1);
-        enemyAbilityActivity=Math.Clamp(enemyAbilityActivity,0,2);
         Scribe_Values.Look(ref enemySpellCap,"rrEnemySpellCap",9);
-        enemySpellCap=enemySpellCap is 0 or 3 or 6?enemySpellCap:9;
+        NormalizeEnemyOptions();
         Scribe_Values.Look(ref ancestryFactions,"rrAncestryFactions",true);
         Scribe_Collections.Look(ref ancestryChoices,"rrAncestryChoices",LookMode.Value,LookMode.Value);
         ancestryChoices??=new();
@@ -143,6 +147,7 @@ public sealed class RimDndMod : Mod
         if(ModsConfig.BiotechActive && ModsConfig.IsActive("rimrealms.ancestors"))AncestryGeneration.Refresh();
         Refresh();
         foreach (var stat in Registry.Affected) stat.Worker.TryClearCache();
+        StatDefOf.MarketValue.Worker.TryClearCache();
     }
     readonly RulesPanel rules=new();
     public override void DoSettingsWindowContents(Rect rect)=>rules.Draw(rect,Settings);

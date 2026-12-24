@@ -213,7 +213,7 @@ public sealed partial class OriginComp
         if (AvailablePage(3))
             foreach (int rank in RayRanks)
                 yield return SpellCommand("ray",rank==2?"Scorching Ray":"Scorching Ray R"+rank,FeatureArt.Ray,rank,
-                    $"{rank+1} rays deal {SpellDamage(true)} flame damage each. All ranks share a");
+                    $"{rank+1} rays deal {SpellBalance.Damage("ray",SpellDamage(true))} flame damage each. All ranks share a");
         if(PactLevel>=2)yield return CunningAction();
         if (Wizard>=2)
             yield return new CombatAction {

@@ -28,11 +28,14 @@ static class WeaponOwnershipHooks
     }
     // Vanilla stops at an ownership refusal before checking the remaining rules. Only lift
     // that refusal, and only when every later vanilla rule would have allowed the equip.
-    static void AllowOwnedWeapon(bool checkBonded,Thing thing,Pawn pawn,ref bool __result){
+    static void AllowOwnedWeapon(bool checkBonded,Thing thing,Pawn pawn,ref string cantReason,ref bool __result){
         if(__result || !Umd(pawn,thing) || !OtherOwner(thing,pawn))return;
+        if(cantReason!="BladelinkBondedToSomeoneElse".Translate().ToString() &&
+           cantReason!="BiocodedCodedForSomeoneElse".Translate().ToString())return;
         if(checkBonded && EquipmentUtility.AlreadyBondedToWeapon(thing,pawn))return;
         if(EquipmentUtility.RolePreventsFromUsing(pawn,thing,out _))return;
         if(thing.def.IsApparel && !thing.def.apparel.developmentalStageFilter.Has(pawn.DevelopmentalStage))return;
+        cantReason=null;
         __result=true;
     }
     // Persona bonding is a write performed by CompBladelinkWeapon.Notify_Equipped through

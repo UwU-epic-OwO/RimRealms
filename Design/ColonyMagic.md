@@ -1,4 +1,4 @@
-# Phase 2 · Colony building and magic in daily life
+# Phase 3 · Colony building and magic in daily life
 
 [Development roadmap](Compatibility.md#core-roadmap) · **Deferred behind [adventurer guild and questing](GuildQuests.md).**
 
@@ -22,7 +22,7 @@ Keep the shared rules setting-neutral in Core. Put named Realms lore, relic sets
 | Production and medicine | Start with potions at a drug lab and single-use scrolls at a writing desk. Use normal bill limits, stockpiles, hauling and treatment rules. | Stock the hospital, equip a caravan or sell surplus. |
 | Buildings and rooms | Try an enchanting bench, a study linked to bookshelves and a reusable ward at a doorway. Show range, charges and upkeep on selection. | Choose where skilled labor and reagents are worth spending. |
 | Food, power and defense | Try a cold rune for a small pantry, a soil ward for a vulnerable crop and a warning glyph near an entrance. | Compare the cost of magical upkeep with fuel, electricity, labor and space. |
-| Trade and wealth | Give finished items market value and a visible source. Let traders supply reagents and buy finished goods. | Powerful stockpiles raise wealth. Rare relics can become hooks for Phase 3 encounters. |
+| Trade and wealth | Give finished items market value and a visible source. Let traders supply reagents and buy finished goods. | Powerful stockpiles raise wealth. Rare relics can become hooks for later encounters. |
 
 ## First playable experiment
 

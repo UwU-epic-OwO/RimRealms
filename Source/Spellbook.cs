@@ -80,7 +80,7 @@ public sealed partial class OriginComp
         ("poly","Polymorph",4,159,"Transmutation","Choose a beast and transform yourself, an ally or a foe into that beast. The beast’s six ability scores replace the creature’s own, and it cannot cast spells. A hostile creature can resist the change."),
         ("shapechange","Shapechange",9,160,"Transmutation","You assume a form of your choice. You keep your training, Intelligence, Wisdom and Charisma. You can change shape every 6 seconds without regaining vitality or extending the spell. A human guise allows spellcasting."),
         ("truePoly","True Polymorph",9,161,"Transmutation","You reshape yourself, an ally or a foe into a creature of your choice. The new shape supplies all six ability scores, including Intelligence, Wisdom and Charisma. In human form the subject keeps its training and can cast spells. A hostile creature can resist the change."),
-        ("pwk","Power Word Kill",9,162,"Enchantment","You utter a word of death. If your foe has 100 internal vitality or less in its current form, a spectral scythe holds it still for 0.9 seconds, then kills it even if transformed. Otherwise it deals converted necrotic damage. Death Ward can foil the killing word. Hostile use requires the All ranks setting."),
+        ("pwk","Power Word Kill",9,162,"Enchantment","You utter a word of death. If your foe has 100 internal vitality or less in its current form, a spectral scythe holds it still for 0.9 seconds, then kills it even if transformed. Otherwise it deals 56 necrotic damage. Death Ward can foil the killing word. Hostile use requires the All ranks setting."),
         ("pwh","Power Word Heal",9,163,"Enchantment","Your word closes all naturally healing wounds and ends blood loss and Power Word Stun. Scars, missing limbs and implants remain unchanged."),
         ("pws","Power Word Stun",8,164,"Enchantment","A foe with 150 vitality or less is stunned for up to 24 seconds. A hardier foe is stunned for 6 seconds. A Constitution save ends the effect early."),
         ("beast","Summon Beast",2,165,"Conjuration","A wolf pads out of the wilds to join your pack. It carries supplies and tears into foes with its fangs and claws. It cannot wear gear."),
@@ -102,13 +102,14 @@ public sealed partial class OriginComp
     internal int NewPages { get{if(toLearn==null)return 0; _=Preparation;return toLearn.Count(id=>!PactPage(id));} }
     internal string BookLabel=>NewPages==0?"Spellbook":$"Spellbook +{NewPages}";
     internal bool AvailablePage(int i)=>(uint)i<Pages.Length && (Initiated(Pages[i].id) || LineageSpell(Pages[i].id) || Active && SpellSources[i]!=0) &&
-        (Pages[i].id!="pwk" || PowerWordAllowed);
+        (!HostileAdventurer || Pages[i].rank<=EnemyTuning.SpellCap) && (Pages[i].id!="pwk" || PowerWordAllowed);
     internal bool Learned(int i)=>AvailablePage(i) && (Pages[i].rank==0?Prepared(Pages[i].id):AlwaysReady(i) || toLearn?.Contains(Pages[i].id)!=true);
     internal bool Prepared(string id)
     {
         if(id.Length==4 && id.StartsWith("ray",StringComparison.Ordinal) && char.IsDigit(id[3]))id="ray";
         int index=SpellLists.Index(id);
         if(index<0)return true; // Dismissal, recovery and other non-spell commands.
+        if(HostileAdventurer && Pages[index].rank>EnemyTuning.SpellCap)return false;
         if(Preparation.Free.Contains(index))return true;
         return Initiated(id) || LineageSpell(id) || PactPage(id) || toLearn?.Contains(id)!=true && unprepared?.Contains(id)!=true;
     }

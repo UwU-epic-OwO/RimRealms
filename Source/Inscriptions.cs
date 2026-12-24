@@ -74,7 +74,7 @@ public sealed partial class OriginComp
             if(damage==0)continue;
             var def=payload is "magicMissile" or "thunderwave"?DamageDefOf.Blunt:RadiantDamage;
             using(TypedResistance.Spell(victim,source,def,payload=="glyph"?"sacred":payload))
-                victim.TakeDamage(new DamageInfo(def,damage,.3f,-1,source));
+                victim.TakeDamage(new DamageInfo(def,SpellBalance.Damage(anchor.ward,damage),.3f,-1,source));
             if(!saved && payload=="symbol" && victim.Spawned && !victim.Downed)victim.stances?.stunner.StunFor(240,source);
         }
         if(anchor.Spawned)anchor.Destroy();

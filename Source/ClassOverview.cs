@@ -73,7 +73,7 @@ internal sealed class ClassOverview
         if(training){Features(area);return;}
         float left=Math.Min(320,area.width*.36f);
         Line(new(area.x+4,area.y,left,30),$"Base resistance   {baseResistance:0.##%}",Gold);
-        TooltipHandler.TipRegion(new Rect(area.x,area.y,left,30),DisplayText.Get("Constitution and class hit points combined in one internal vitality pool, before typed resistances, armor and other effects."));
+        TooltipHandler.TipRegion(new Rect(area.x,area.y,left,30),DisplayText.Get("Constitution and class hit points share a single vitality pool. This reduction applies to damage remaining after wards and armor."));
         ClassWindow.OverviewRule(area.x,area.y+33,left);
         ClassList(new Rect(area.x,area.y+39,left,area.height-39));
         var details=new Rect(area.x+left+20,area.y,area.width-left-20,area.height);

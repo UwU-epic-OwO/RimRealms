@@ -330,10 +330,10 @@ public sealed partial class OriginComp
             int hits=id switch{"acidArrow"=>2,"magicMissile"=>rank+2,"eldritch"=>StrikeTier,_=>1};
             for(int i=0;i<hits && q.Spawned && !q.Dead && (hazardous || !q.Downed);i++){
                 if(id=="magicMissile" && c?.Shielded==true)break;
-                SpellHit(q,effect,new DamageInfo(injury,amount,id=="disintegrate"?.95f:.35f,-1,Caster));
+                SpellHit(q,effect,new DamageInfo(injury,amount,id=="disintegrate"?.95f:.35f,-1,Caster),id);
             }
             if(id=="meteorSwarm" && q.Spawned && !q.Dead)
-                SpellHit(q,"eruptEarth",new DamageInfo(DamageDefOf.Blunt,amount,.65f,-1,Caster));
+                SpellHit(q,"eruptEarth",new DamageInfo(DamageDefOf.Blunt,amount,.65f,-1,Caster),id);
             if(q.Dead && id is "negativeFlood" or "fingerDeath")BindVictim(q.Corpse);
             if(id=="scorchingSmite" && q.Spawned && !q.Dead && FireUtility.CanEverAttachFire(q))
                 FireUtility.TryAttachFire(q,.35f,Caster);

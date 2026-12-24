@@ -63,7 +63,7 @@ public sealed partial class OriginComp
             check(!EquipmentUtility.CanEquip(gun,other),"A non-Thief cannot equip another owner's biocoded weapon");
             check(!EquipmentUtility.CanEquip(gun,below),"A Thief below rank 13 cannot bypass a biocode");
             check(!EquipmentUtility.CanEquip(gun,assassin),"An Assassin cannot bypass a biocode");
-            check(EquipmentUtility.CanEquip(gun,thief),"An eligible Thief can bypass a biocode");
+            check(EquipmentUtility.CanEquip(gun,thief,out var reason,false) && reason==null,"An eligible Thief can bypass a biocode");
             int daily=u.Charges(DeviceCharge,1);
             thief.equipment.AddEquipment(gun);
             check(thief.equipment.Primary==gun && gun.GetComp<CompEquippable>()?.PrimaryVerb!=null,

@@ -37,9 +37,15 @@ public sealed partial class OriginComp
             p.health.AddHediff(h);
             return h;
         }
+        int oldCap=RimDndMod.Settings.enemySpellCap;
         try{
             var victim=Spawn(0,false);
             var mage=Raider(C.Wizard,8);
+            mage.TickHostileAdventurer(1);
+            check(mage.spells?.cast=="magicMissile","Wizard prefers a prepared leveled attack");
+            mage.CancelCast();
+            RimDndMod.Settings.enemySpellCap=0;
+            mage.nextAdventurerDecision=0;
             mage.TickHostileAdventurer(1);
             log("Wizard · "+mage.CastProblem("bolt",0,true)+" "+mage.spells?.cast);
             check(mage.spells?.cast=="bolt" && mage.spells.target==victim && !mage.AdventurerCastValid("pwk",victim),"Wizard begins Fire Bolt only");
@@ -49,6 +55,7 @@ public sealed partial class OriginComp
             mage.nextAdventurerDecision=0;
             mage.TickHostileAdventurer(1);
             check(mage.ReleaseSpell() && mage.Cooldown("bolt")>PowerTick,"Safe Fire Bolt launches and goes on cooldown");
+            RimDndMod.Settings.enemySpellCap=oldCap;
             foreach(var shot in mage.Caster.Position.GetThingList(map).OfType<ArcaneBolt>().ToList())shot.Destroy();
             mage.Caster.Destroy();
             var barbarian=Raider(C.Barbarian,6);
@@ -73,6 +80,7 @@ public sealed partial class OriginComp
             check(!second.CastingSpell,"Second healer avoids duplicate commitment");
             check(healer.ReleaseSpell() && wound.Severity<6 && healer.SlotsLeft(1)==before-1,"Healing Word pays one slot on release");
         }finally{
+            RimDndMod.Settings.enemySpellCap=oldCap;
             foreach(var p in spawned)if(!p.Destroyed)p.Destroy();
         }
     }

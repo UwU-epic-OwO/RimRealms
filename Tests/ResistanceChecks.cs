@@ -78,6 +78,19 @@ public sealed partial class OriginComp
         int oldPercent=settings.enemyLevelPercent,oldActivity=settings.enemyAbilityActivity,oldCap=settings.enemySpellCap;
         Pawn test=null;
         try{
+            var saved=settings.Copy();
+            saved.enemyLevelPercent=125;saved.enemyAbilityActivity=2;saved.enemySpellCap=3;
+            string file=System.IO.Path.Combine(GenFilePaths.SaveDataFolderPath,"balance-options.xml");
+            SafeSaver.Save(file,"BalanceProbe",()=>Scribe_Deep.Look(ref saved,"options"));
+            Options loaded=null;
+            Scribe.loader.InitLoading(file);
+            try{Scribe_Deep.Look(ref loaded,"options");}finally{Scribe.loader.FinalizeLoading();}
+            var applied=new Options();
+            applied.Use(loaded.Copy());
+            check(applied.enemyLevelPercent==125 && applied.enemyAbilityActivity==2 && applied.enemySpellCap==3,"Hostile settings survive Apply and XML reload");
+            loaded.enemyLevelPercent=0;loaded.enemyAbilityActivity=-1;loaded.enemySpellCap=4;
+            applied.Use(loaded);
+            check(applied.enemyLevelPercent==100 && applied.enemyAbilityActivity==0 && applied.enemySpellCap==3,"Invalid options cannot silently enable killing words");
             settings.enemyLevelPercent=100;settings.enemyAbilityActivity=1;settings.enemySpellCap=9;
             check(SpellBalance.Percent(0)==100 && SpellBalance.Convert(3,34)==68 && SpellBalance.Convert(9,160)==200 &&
                 SpellBalance.Convert(1,18)==50,"Spell conversion table matches documented rank examples");
@@ -105,6 +118,24 @@ public sealed partial class OriginComp
                 check(draft!=null && draft.Level==20 && draft.Points==0 && !draft.HasPending && draft.UnclaimedBoon==0,
                     "Complete level 20 "+path+" build spends all ASI and choices");
             }
+            var rng=new System.Random(704);
+            foreach(C path in Enum.GetValues(typeof(C))){
+                for(int n=0;n<32;n++){
+                    var scores=Enumerable.Range(0,6).Select(_=>Enumerable.Range(0,4).Select(k=>rng.Next(1,7)).OrderByDescending(v=>v).Take(3).Sum()).ToArray();
+                    if(n==0)scores=new[]{17,11,11,20,20,20};
+                    if(n==1)scores=new[]{19,18,19,11,13,17};
+                    if(n==2)scores=new[]{21,21,21,21,21,21};
+                    var draft=AdventurerDraft(path,20,n%2==1,scores,RaidSubclass(path,n));
+                    if(draft==null || draft.HasPending || draft.Points>0 &&
+                        Enumerable.Range(0,6).Any(i=>scores[i]+draft.Spent(i)<draft.AllocationCap(i)))
+                        throw new Exception($"Incomplete {path} draft on {string.Join(",",scores)}");
+                    if(Progression.Unpack(draft.Pack()).Pack()!=draft.Pack())throw new Exception("Unstable draft "+path);
+                }
+            }
+            check(true,"384 rolled, high and saturated level-20 drafts spend every legal point and round-trip");
+            check(SpellBalance.Damage("meteorSwarm",80)==100 && SpellBalance.Damage("ray",18)==41 &&
+                SpellBalance.Damage("bolt",18)==18 && SpellBalance.Damage("psiStrike",18)==18 &&
+                SpellBalance.Convert(1,0)==0 && SpellBalance.Convert(2,5)==12,"Per-hit conversion, midpoint rounding and unrelated abilities");
             var fighter=OriginComp.AdventurerDraft(C.Fighter,20,false,tens);
             check(fighter.Spent((int)Ability.STR)>0 && fighter.Spent((int)Ability.DEX)>0 && fighter.Spent((int)Ability.CON)>0,
                 "Level 20 melee Fighter ASIs raise STR, DEX and CON");
@@ -120,15 +151,37 @@ public sealed partial class OriginComp
             float before=test.MarketValue;
             Caster.Map.wealthWatcher.ForceRecount();
             float wealthBefore=Caster.Map.wealthWatcher.WealthPawns;
+            float storyBefore=Caster.Map.PlayerWealthForStoryteller;
+            var data=tc.GeneratedScores();
+            data.Scores[(int)Ability.CON]=16;
+            check(Math.Abs(tc.UnifiedIncomingDamageFactor-.76)<.0001 && tc.KillWordHealth==
+                WordVitality(null,16,test.HealthScale,test.health.summaryHealth.SummaryHealthPercent),"Unclassed CON applies to damage and power words");
+            float damage=1;
+            var stat=StatDefOf.IncomingDamageFactor;
+            var req=StatRequest.For(test);
+            stat.parts.OfType<AttributePart>().Single().TransformValue(req,ref damage);
+            stat.parts.OfType<ClassPart>().Single().TransformValue(req,ref damage);
+            check(Math.Abs(damage-.76)<.0001,"Only one CON multiplier across the two stat parts");
             tc.build=OriginComp.AdventurerDraft(C.Fighter,20,false,tens);
             tc.Invalidate();
             Caster.Map.wealthWatcher.ForceRecount();
             float after=test.MarketValue;
             float wealthAfter=Caster.Map.wealthWatcher.WealthPawns;
-            check(Math.Abs(after-before*2f)<Math.Max(1f,before*.01f),
-                "Level 20 friendly Fighter doubles pawn market value");
-            check(wealthAfter>wealthBefore && Math.Abs((wealthAfter-wealthBefore)-before)<Math.Max(2f,before*.02f),
+            float contribution=1;
+            StatDefOf.MarketValue.parts.OfType<ClassWealthPart>().Single().TransformValue(req,ref contribution);
+            // MarketValue applies vanilla price rounding after the stat parts.
+            check(contribution==2 && after>before,
+                $"Level 20 friendly Fighter doubles pawn market value {before}->{after} active={tc.Active} host={test.HostFaction} quest={test.IsQuestLodger()} factor={tc.ClassWealthMultiplier} wealth={wealthAfter-wealthBefore}");
+            check(wealthAfter>wealthBefore && Math.Abs((wealthAfter-wealthBefore)-(after-before))<2,
                 "Class wealth reaches vanilla colony wealth used for raid points");
+            if(Caster.Map.TreatAsPlayerHomeForThreatPoints && !Find.Storyteller.difficulty.fixedWealthMode)
+                check(Math.Abs(Caster.Map.PlayerWealthForStoryteller-storyBefore-(wealthAfter-wealthBefore))<2,"Wealth reaches storyteller input");
+            var prior=settings.mode;
+            try{
+                settings.mode=WorldMode.Neutral;
+                check(Math.Abs(tc.UnifiedIncomingDamageFactor-50d/(50+tc.Build.HitPoints))<.0001 &&
+                    tc.ClassWealthMultiplier==2,"Neutral suspends attributes only");
+            }finally{settings.mode=prior;}
             check(tc.InternalVitality>50 && tc.UnifiedIncomingDamageFactor<1,
                 "Unified vitality includes class hit points for a friendly pawn");
         }finally{

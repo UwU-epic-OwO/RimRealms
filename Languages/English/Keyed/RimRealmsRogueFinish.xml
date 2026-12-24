@@ -3,7 +3,7 @@
   <RRText_RogueFinish_1>Taming and training chances improve by 20%. Read the needs, health and current activity of a visible animal within 16 cells.</RRText_RogueFinish_1>
   <RRText_RogueFinish_2>Your trained proficiencies gain one extra tier of stat bonuses. Expertise doubles this bonus too.</RRText_RogueFinish_2>
   <RRText_RogueFinish_3>Cunning Action hides you from ordinary targeting until you attack or its effect ends.</RRText_RogueFinish_3>
-  <RRText_RogueFinish_4>Once per day, fire a worn shock or insanity lance without consuming an item charge. A resisted shot still spends this daily use.</RRText_RogueFinish_4>
+  <RRText_RogueFinish_4>Once per day, fire a worn shock or insanity lance without consuming an item charge. A resisted shot still spends this daily use. You can also borrow biocoded and persona weapons without changing their bonds. Your own existing persona bond still restricts you.</RRText_RogueFinish_4>
   <RRText_RogueFinish_5>Entering combat after a minute of peace resets Cunning Action and Evasive Retreat’s shared cooldown. An active effect must end before you can use it again.</RRText_RogueFinish_5>
   <RRText_RogueFinish_6>Teleport to a safe cell in sight within 12 cells. Costs 8 neural heat or one psionic die. Recovers in 6 seconds.</RRText_RogueFinish_6>
   <RRText_RogueFinish_7>Read the needs, health and current activity of a visible animal within 16 cells.</RRText_RogueFinish_7>

@@ -26,4 +26,6 @@
   <RRHelp_normalizeAnimals>Off measures each animal’s variation from its species baseline before calculating effects. On uses the human curve for both the animal and a typical member of its species, then compares their effects. Either way, a typical animal keeps its usual stats.</RRHelp_normalizeAnimals>
   <RRHelp_autoTemplates>For animals without a preset template, estimate scores from traits such as size, speed and trainability. Backstories without preset bonuses can also use their skill gains. Turn this off to use only predefined templates and bonuses.</RRHelp_autoTemplates>
   <RRHelp_excluded>Enter the internal ThingDef names of races to exclude from attribute effects, separated by commas. For example, Human, Bear_Grizzly excludes humans and grizzly bears. Names ignore capitalization and spaces around commas.</RRHelp_excluded>
+  <RR_ClassWealth>RimRealms · Class wealth ×</RR_ClassWealth>
+  <RR_HostileRankBlocked>This spell exceeds the hostile spell rank limit.</RR_HostileRankBlocked>
 </LanguageData>

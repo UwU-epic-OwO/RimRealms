@@ -82,7 +82,7 @@ public sealed partial class OriginComp
             int vitality=c.KillWordHealth;
             string outcome=id=="pws"?"RR_StunLimit".Translate(vitality<=150?24:6).ToString():
                 vitality<=100 && c.deathEnd>PowerTick?DisplayText.Get("Death Ward"):
-                vitality<=100?"RR_Execution".Translate().ToString():"RR_WordDamage".Translate(45).ToString();
+                vitality<=100?"RR_Execution".Translate().ToString():"RR_WordDamage".Translate(SpellBalance.Damage("pwk",45)).ToString();
             GenUI.DrawMouseAttachment(null,"RR_WordPreview".Translate(vitality,outcome));
         });
     }

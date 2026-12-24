@@ -179,7 +179,7 @@
   <RRText_A_swarm_of_biting_420c896ea>A swarm of biting insects deals 18 piercing damage every 2 seconds. A failed save also slows movement for 2 seconds.</RRText_A_swarm_of_biting_420c896ea>
   <RRText_A_thin_green_ray_c052d2fc1>A thin green ray tears into one creature for 88 force damage. Alternatively, breach a wall, door or rock face for ten times that damage. Removing supports may collapse a roof. Possessions and bodies remain intact.</RRText_A_thin_green_ray_c052d2fc1>
   <RRText_A_touch_of_grave_e3309009c>A touch of grave magic deals 28 necrotic damage to a foe, bypassing armor.</RRText_A_touch_of_grave_e3309009c>
-  <RRText_A_transformed_target_uses_7bf981140>A transformed target uses the remaining vitality of its form. Add class hit points, Tough and Constitution to the body's base vitality, then scale the total by current health.</RRText_A_transformed_target_uses_7bf981140>
+  <RRText_A_transformed_target_uses_7bf981140>A transformed target uses its form's remaining vitality. Otherwise use the same internal vitality pool as incoming damage: 50 base vitality plus class hit points, including Tough and Fortitude, divided by the Constitution damage factor, then multiplied by body health scale and the fraction of health remaining.</RRText_A_transformed_target_uses_7bf981140>
   <RRText_A_veil_of_slumber_46d8451bf>A veil of slumber settles over foes within 3 cells of your target. A sleeping creature cannot act and wakes when it takes damage.</RRText_A_veil_of_slumber_46d8451bf>
   <RRText_A_vision_of_terror_7f6aab588>A vision of terror sends your target and nearby foes within 4 cells fleeing from you.</RRText_A_vision_of_terror_7f6aab588>
   <RRText_A_ward_turns_aside_31f8141d8>A ward turns aside 75% of damage dealt by hostile pawns. Attacking or beginning a spell ends the ward.</RRText_A_ward_turns_aside_31f8141d8>
@@ -4047,7 +4047,7 @@
   <RRText_You_touch_an_ally_3ca3cb77f>You touch an ally and guide their hands. Their global work speed increases by 25% for the duration.</RRText_You_touch_an_ally_3ca3cb77f>
   <RRText_You_turn_yourself_or_b9f361c57>You turn yourself or an ally you touch into drifting mist. The mist has 20 vitality, resists physical damage and avoids traps. It cannot attack or cast spells. Walls still block its path.</RRText_You_turn_yourself_or_b9f361c57>
   <RRText_You_unleash_a_silent_4cddf6520>You unleash a silent cry at up to ten foes within 8 cells of the target. Each takes 72 psychic damage and is stunned for 6 seconds.</RRText_You_unleash_a_silent_4cddf6520>
-  <RRText_You_utter_a_word_dd796c92a>You utter a word of death. If your foe has 100 vitality or less in its current form, a spectral scythe holds it still for 0.9 seconds, then kills it even if transformed. Otherwise it takes 45 necrotic damage. Death Ward can foil the killing word.</RRText_You_utter_a_word_dd796c92a>
+  <RRText_You_utter_a_word_dd796c92a>You utter a word of death. If your foe has 100 internal vitality or less in its current form, a spectral scythe holds it still for 0.9 seconds, then kills it even if transformed. Otherwise it deals 56 necrotic damage. Death Ward can foil the killing word. Hostile use requires the All ranks setting.</RRText_You_utter_a_word_dd796c92a>
   <RRText_You_vanish_in_a_7e20825f0>You vanish in a flurry of steel. You strike up to five visible enemies within 12 cells of you for 32 force damage each, then reappear in an empty space beside one of them.</RRText_You_vanish_in_a_7e20825f0>
   <RRText_You_ward_a_body_794279d41>You ward a body against decay and reanimation, ending any existing binding. Time spent under the ward does not count toward a resurrection deadline. An expired deadline cannot be renewed.</RRText_You_ward_a_body_794279d41>
   <RRText_You_weave_a_mass_28c8c49f0>You weave a mass of sticky strands. Creatures caught in the webs move at one tenth of their usual speed, including you and your allies.</RRText_You_weave_a_mass_28c8c49f0>
@@ -4634,14 +4634,7 @@
   <RRText_Conversion1>Hostile physical attacks have a 5% chance to deal double damage. Champions use their own chance. Combat Extended handles its own melee criticals.</RRText_Conversion1>
   <RRText_Conversion2>Ranged evasion</RRText_Conversion2>
   <RRText_Conversion3>Each Dexterity modifier above the species baseline adds 5 percentage points. Evasion caps at 60%. Shooting above 10 counters up to 10 points. Critical hits bypass evasion.</RRText_Conversion3>
-  <RRText_Conversion4>Experimental body HP for new colonies</RRText_Conversion4>
-  <RRText_Conversion5>New colonies only. Class levels increase body part health and healing instead of reducing damage. This choice stays with the save.</RRText_Conversion5>
-  <RRText_Conversion6>Warning! Health mods can multiply these effects. Rebuilding a class or removing the mod can leave damaged limbs above their new injury limit. Back up your save.</RRText_Conversion6>
-  <RRText_Conversion7>This colony uses experimental body HP.</RRText_Conversion7>
-  <RRText_Conversion8>This colony uses level damage resistance.</RRText_Conversion8>
   <RRText_Conversion9>All eligible</RRText_Conversion9>
-  <RRText_Conversion10>Body HP</RRText_Conversion10>
-  <RRText_Conversion11>Class levels scale body health and healing. Constitution still reduces incoming damage.</RRText_Conversion11>
   <RRText_ConversionShot>Before enemy accuracy. Each Shooting level above 10 counters one point, up to 10. Critical hits bypass evasion. A pawn unable to move retains only magical avoidance.</RRText_ConversionShot>
   <RRText_CombatScope>Combat options are global. The health model is fixed when a colony starts.</RRText_CombatScope>
   <RRText_DefenseReview_00>Take 40% less weapon damage from the same attacker until 3 seconds pass between hits.</RRText_DefenseReview_00>
@@ -4710,4 +4703,22 @@
   <RRText_PhaseOne_Paused>Progression paused</RRText_PhaseOne_Paused>
   <RRText_PhaseOne_Version>Check mod versions</RRText_PhaseOne_Version>
   <RRText_PhaseOne_Restore>This version cannot read a saved choice. The original class record is preserved. Restore the missing mod or matching version, then reload.</RRText_PhaseOne_Restore>
+  <RRText_Balance0>Adventurer level relative to the party</RRText_Balance0>
+  <RRText_Balance1>75% · Lower</RRText_Balance1>
+  <RRText_Balance2>100% · Matched</RRText_Balance2>
+  <RRText_Balance3>125% · Veteran</RRText_Balance3>
+  <RRText_Balance4>150% · Elite</RRText_Balance4>
+  <RRText_Balance5>Scales the level target derived from your classed adults before raid-budget costs are paid. Levels stay within 1–20; no raw attributes or combat stats are changed.</RRText_Balance5>
+  <RRText_Balance6>Hostile ability activity</RRText_Balance6>
+  <RRText_Balance7>Controls how often hostile adventurers reconsider abilities and how long they pause between releases. Real warmups, cooldowns, slots and targeting still apply.</RRText_Balance7>
+  <RRText_Balance8>Highest spell rank hostile adventurers may use</RRText_Balance8>
+  <RRText_Balance9>Cantrips only</RRText_Balance9>
+  <RRText_Balance10>Ranks 1–3</RRText_Balance10>
+  <RRText_Balance11>Ranks 1–6</RRText_Balance11>
+  <RRText_Balance12>All ranks</RRText_Balance12>
+  <RRText_Balance13>Limits hostile prepared spells and validates casts again at release. Higher tiers enable control spells and Power Word Kill. This does not change player spells or raise hostile attributes.</RRText_Balance13>
+  <RRText_Balance14>All colonies use one internal RPG vitality pool: 50 base vitality plus class hit points, adjusted by Constitution. For ordinary attacks, the vitality multiplier applies after wards and armor.</RRText_Balance14>
+  <RRText_Balance15>Constitution and class hit points share a single vitality pool. This reduction applies to damage remaining after wards and armor.</RRText_Balance15>
+  <RRText_Balance16>Player casts are manual. Hostile adventurers may use it only when All ranks is allowed; their UI never previews the outcome for you.</RRText_Balance16>
+  <RRText_Balance18>The word checks the target's current internal vitality against its threshold.</RRText_Balance18>
 </LanguageData>

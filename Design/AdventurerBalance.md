@@ -19,7 +19,7 @@ A fight ends when one side has nobody standing or after 2,400 ticks (40 seconds 
 
 Colonists had a clear advantage. They completed 411 spells to the raiders’ 198. They cast Hold Person 56 times and Healing Word 47 times. The median first casualty came at 5.7 seconds. The median observation lasted 27.7 seconds including the time limit. One colonist died across 96 starts. The first lineup received twice as many runs to cover additional subclass combinations.
 
-In a preliminary 12-fight test, a shared six-second casting delay left the raiders with only 47 completed spells. Reducing the delay between different spells to 1.5 seconds yielded 97 in a second run. Each spell still observes its own cooldown. Shatter and Ice Storm leave a six-second recovery. The final version also lets a raider challenge a visible enemy holding an ally by dealing damage that prompts the normal concentration save.
+In a preliminary 12-fight test, a shared six-second casting delay left the raiders with only 47 completed spells. Reducing the delay between different spells to 1.5 seconds yielded 97 in a second run. Each spell still observes its own cooldown. In that test Shatter and Ice Storm left a six-second recovery. The current version also lets a raider challenge a visible enemy holding an ally by dealing damage that prompts the normal concentration save.
 
 ## Four colonists against ten pirates
 

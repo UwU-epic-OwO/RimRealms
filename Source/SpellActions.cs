@@ -163,6 +163,7 @@ public sealed partial class OriginComp
     string CastProblem(string id,int rank,bool releasing=false,bool automatic=false)
     {
         if(InAntimagic)return "Inside an antimagic field";
+        if(HostileAdventurer && (rank>EnemyTuning.SpellCap || !EnemySpellAllowed(id)))return "RR_HostileRankBlocked".Translate();
         if(id=="pwk" && !(HostileAdventurer && EnemySpellAllowed(id)) && (automatic || Caster.Faction!=Faction.OfPlayer))return "Manual player casting only";
         if (ComponentProblem(id) is string problem)return problem;
         if (!SpellReady) return Raging ? "Cannot cast while raging" : "Caster unavailable";

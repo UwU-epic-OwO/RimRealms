@@ -26,4 +26,6 @@
   <RRHelp_normalizeAnimals>关闭时，先计算动物属性与物种基准的偏差，再据此计算效果。开启后，分别按人类曲线计算这只动物和同种典型个体的效果，再比较两者。两种方式都会保留典型个体原有的能力。</RRHelp_normalizeAnimals>
   <RRHelp_autoTemplates>开启后，会根据体型、速度和可训练度等特征，为没有预设模板的动物估算属性。没有预设加成的背景故事也可根据技能增益推算加成。关闭后仅使用预设模板和加成。</RRHelp_autoTemplates>
   <RRHelp_excluded>输入要排除在属性效果之外的种族内部名称（ThingDef），用英文逗号分隔。例如，输入 Human, Bear_Grizzly 可排除人类和灰熊。名称不区分大小写，逗号两侧的空格会被忽略。</RRHelp_excluded>
+  <RR_ClassWealth>职业身价 ×</RR_ClassWealth>
+  <RR_HostileRankBlocked>此法术超出敌方可用的最高环阶。</RR_HostileRankBlocked>
 </LanguageData>

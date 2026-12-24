@@ -10,7 +10,12 @@ internal static class SpellBalance
 {
     static readonly int[] PercentByRank={100,280,230,200,180,165,150,140,130,125};
     internal static int Percent(int rank)=>rank>=0&&rank<PercentByRank.Length?PercentByRank[rank]:100;
-    internal static int Convert(int rank,int baseDamage)=>Math.Max(1,(int)Math.Round(baseDamage*Percent(rank)/100d,MidpointRounding.AwayFromZero));
+    internal static int Convert(int rank,double baseDamage)=>baseDamage<=0?0:
+        Math.Max(1,(int)Math.Round(baseDamage*Percent(rank)/100d,MidpointRounding.AwayFromZero));
+    internal static int Damage(string page,int amount){
+        int i=SpellLists.Index(page);
+        return i<0?amount:Convert(OriginComp.Pages[i].rank,amount);
+    }
 }
 
 internal static class EnemyTuning
@@ -29,5 +34,5 @@ public sealed partial class OriginComp
     // Only the hostile controller reads these. Player automation never uses them.
     int RaidDecisionDelay()=>EnemyTuning.Activity switch{0=>45+Caster.thingIDNumber%11,2=>8+Caster.thingIDNumber%5,_=>18+Caster.thingIDNumber%9};
     int RaidCastDelay(bool blast)=>EnemyTuning.Activity switch{0=>blast?540:180,2=>blast?60:12,_=>blast?180:30};
-    internal double ClassWealthMultiplier=>RimDndMod.Settings?.mode==WorldMode.Neutral?1d:1d+0.05d*(build?.Level??0);
+    internal double ClassWealthMultiplier=>1d+0.05d*(build?.Level??0);
 }

@@ -1,6 +1,6 @@
 # Balance pass · enemies, vitality, wealth and spell conversion
 
-Audit record for the changes shipped after v0.4.4. This is a balance and observability pass, not the Phase 2 magic-item implementation. The roadmap is in [Compatibility.md](Compatibility.md); the next content direction is [GuildQuests.md](GuildQuests.md).
+Development audit on main. This is a balance and observability pass, not the Phase 2 magic-item implementation. The roadmap is in [Compatibility.md](Compatibility.md); the next content direction is [GuildQuests.md](GuildQuests.md).
 
 ## 1. Hostile adventurer builds
 
@@ -8,12 +8,12 @@ Audit record for the changes shipped after v0.4.4. This is a balance and observa
 
 **Change.**
 
-- For every hostile single-class draft, ASIs are still taken as ability improvements, not arbitrary stat buffs outside the build. After normal feat choices and the rank-19 boon, the primary ability is raised toward 18 and the next two priorities toward 12. Remaining points go to the priority list up to 20. A melee Fighter from 10s therefore raises STR, DEX and CON; a Wizard raises INT and CON.
-- A non-Neutral draft with unspent points is rejected instead of being accepted incomplete. Neutral mode deliberately keeps all attributes at 10, as the world setting promises; it does not secretly apply ASI.
+- For every hostile single-class draft, ASIs are still taken as ability improvements, not arbitrary stat buffs outside the build. After normal feat choices and the rank-19 boon, the primary ability is raised toward 18 and the next two priorities toward 12. Remaining points revisit all six priorities up to 20, then any higher legal cap. Missing score snapshots use tens for allocation. Fully saturated arrays keep any legally unspendable points and remain classed. A melee Fighter from 10s therefore raises STR, DEX and CON; a Wizard raises INT and CON.
+- An invalid allocation fails the draft. An exhausted array does not cause a reroll. Neutral mode deliberately keeps all attributes at 10, as the world setting promises; it does not secretly apply ASI.
 - Origin feat, fighting style, subclass, expertise, invocations and epic boon selection continue through the same normal `NextDecision`/`Take`/`SetGrant` path a recruited adventurer uses. A captured specialist can still be rebuilt from their recorded choices.
-- Spell provisioning still prepares a curated hostile loadout, but the loadout now includes high-impact options such as Fireball, Lightning Bolt, Disintegrate, Sun, Strike, Harm and Power Word Kill where the class can learn them. Party role, hit dice, equipment and faction remain from the normal pawn generator.
+- Spell provisioning still prepares a curated hostile loadout, but the loadout now includes high-impact options such as Fireball, Lightning Bolt, Disintegrate, Sun, Strike, Harm and Power Word Kill where the class can learn them. Class hit dice follow progression. Equipment and faction remain from the normal pawn generator. Hostile casters try eligible ranked offense before fallback cantrips. A Wizard restricted to cantrips can still prepare Fire Bolt.
 
-**Deliberately unchanged.** Budget still pays for actual ranks; `Plan` may lower a rank or reduce party size when points are tight. The ai does not gain extra raw attributes, hit points or free gear. The default subclasses and single-class restriction remain.
+**Deliberately unchanged.** Budget still pays for actual ranks; `Plan` may lower a rank or reduce party size when points are tight. The AI does not gain extra raw attributes, hit points or free gear. The default subclasses and single-class restriction remain.
 
 ## 2. Hostile spell activity and danger settings
 
@@ -35,38 +35,29 @@ Activity timings, in ticks (60 per second):
 
 These are pauses, not free actions. Warmup, target validity, spell cooldown, slots, materials, range, line of sight, safe blast footprint and friendly-fire checks still apply. The settings never write to a colonist’s policies or AutoPaused flag. Saving throws and existing automatic defensive rules are unchanged.
 
-**AI conservatism removed.** The former damage rotation skipped finishing spells on wounded targets, waited for specific closing conditions and reserved several spells for narrow subclass combinations. That made high-level casters underperform their build. Offensive spells are now attempted in priority order whenever preparation, resource and target validation allow. Duplicate concentration/control effects and friendly fire are still prevented. Healers still triage. Area casts now permit every blast in the kit that passes the common safe-cell check, not only Ice Storm and Shatter. Power Word Kill is allowed for hostile adventurers only when the cap is All ranks; player casting remains manual.
+The level target uses the highest eligible free adult colonist for the leader and the rounded average of up to three highest for the party. Both start at one if nobody qualifies. Percentage scaling then rounds midpoint up and clamps to 1–20. Bestiary camps reuse the scaled party rank. Raid reserves leave vanilla at least 350 points and the majority of the budget.
+
+Default settings are Matched, Standard and All ranks. Invalid percentages reset to 100, activity clamps to 0–2 and intermediate caps round down to a supported tier. Control spells follow the same cap. Changing it refreshes surviving single-class hostile kits on their next idle decision. Release checks both the page and requested rank. Recruitment removes hostile restrictions. New high-level Warlocks choose Power Word Kill as their ninth-rank Arcanum. Existing Arcanum choices stay intact. Players cast it manually.
+
+Blasts recount eligible enemies and reject bystanders again at release. Fireball and Fire Storm also screen for non-hostile structures and explosive objects. Shatter checks destructible edifices. These checks cannot predict spreading fire, later movement or every modded secondary effect.
 
 ## 3. Friendly class wealth
 
-`ClassWealthPart` is a dedicated stat part on `MarketValue`, not a general attribute multiplier. For an active classed pawn whose faction is the player, market value is multiplied by:
+An active player humanlike gets a MarketValue factor of 1 + 0.05 × total level. At level 20 this factor is 2. Vanilla pricing, rounding, trade and slave adjustments still apply. Colony slaves qualify while classed. Prisoners, lodgers, hosted visitors, animals and RimRealms summons are excluded. Vanilla WealthWatcher already counts eligible pawn value. Wealth-based storytellers use that total through their normal curves. No second raid-point bonus is added. Fixed-wealth difficulty can ignore the change.
 
-`1 + 0.05 × class level`
+## 4. Vitality and damage order
 
-A level 20 friend is worth 2× their ordinary market value. This enters `WealthWatcher.WealthPawns`, then vanilla colony wealth and storyteller threat-point calculation. It also naturally affects sale, ransom and other market-value consumers. Prisoners, guests, enemies, summons and unclassed friends are unaffected. The multiplier follows the existing generated origin and health factors; it does not directly grant raid points or change gear values. Market-value cache for that pawn is cleared when class choices are invalidated, while `WealthWatcher` keeps its normal recount interval.
+For eligible pawns, V = (50 + active class HP) / ConstitutionFactor. IncomingDamageFactor receives 50 / V once in ClassPart. AttributePart keeps the CON explanation but skips its multiplication. Class HP includes hit dice, Tough and Fortitude. Unclassed or lost-training pawns contribute zero class HP. Neutral suppresses CON variation while preserving active class HP. The class conversion itself has no flesh test.
 
-## 4. One internal RPG vitality pool
+CON 16 at human baseline gives 0.76. A level 20 Fighter without HP feats contributes 10 + 19 × 6 = 124 HP. V is 174 / 0.76 ≈ 228.95, the multiplier is 0.21839 and the reduction is 78.16%. An unclassed human at CON 10 has V = 50.
 
-**Old behaviour.** Two colony modes coexisted. Default colonies kept vanilla body HP at a nominal 50 baseline and applied two stat passes: Constitution multiplied IncomingDamageFactor, then class hit points multiplied it again through `points/(50+points)`. Experimental colonies scaled HealthScale instead, then multiplied body HP and healing, while also keeping the old resistance factor to cancel itself. The attribute sheet showed one model or the other.
+For ordinary external violence, typed defenses, wards, temporary HP and other pre-damage effects act before vanilla armor. Vanilla then applies IncomingDamageFactor to remaining damage. Form vitality intercepts damage separately. Damage workers that bypass the vanilla stat need not behave identically. No body-part HP or healing scaling is installed. Old experimental settings are ignored. Recorded injuries are retained, so switching back to vanilla body capacity can affect injured limbs.
 
-**New behaviour.** The experimental body-health toggle is removed. Every colony uses the same internal pool:
+Power words use the ceiling of V × pawn HealthScale × remaining health fraction, with a small floating-point tolerance and a minimum of one. A transformed target uses its remaining form vitality instead. Power Word Kill checks 100, Power Word Stun checks 150.
 
-`effective vitality V = (50 + class hit points) / ConstitutionFactor`
+## 5. Offensive spells
 
-`UnifiedIncomingDamageFactor = 50 / V = ConstitutionFactor × 50/(50 + hit points)`
-
-where class hit points are the normal HitDie gains plus Tough and Boon of Fortitude, and ConstitutionFactor is the existing CON curve relative to baseline 10. For example CON 16 gives 0.76; a level-20 Fighter with 124 class HP has V=(174)/0.76=228.95 and factor≈0.2184. CON 10 with no class has V=50 and factor=1.
-
-- `OriginComp.UnifiedIncomingDamageFactor` is the only calculation of base CON/class mitigation. `ClassPart` publishes it to the game’s incoming-damage stat once.
-- `AttributePart` no longer transforms IncomingDamageFactor, so CON is not applied twice. Its explanation and Attribute tab still show the CON effect, including for non-classed pawns.
-- Class HP remains part of the same vitality pool even when CON changes. The planner and overview show combined base resistance again; no Body HP multiplier remains.
-- Typed resistances (fire, cold, physical…), armor, temporary HP, wards and Reactive Shield are separate encounter effects and still apply after the base conversion. They are not a second CON/class resistance pass.
-- Power Word Kill vitality uses the same 50-base + class HP divided by CON factor formula, and form health scaling still applies. Healing no longer has a hidden body-health scale mode.
-- Old saves need no new field. A legacy experimental `rrBodyHealth` value is ignored; normal aging, injuries and mod health scaling continue through RimWorld.
-
-## 5. Offensive spell conversion
-
-Offensive spell constants in the code are base damage figures. `SpellHit` now converts them once, before typing/resistance/armor, when the hit belongs to a spellbook page. Saves and upcast increments are already included in the incoming amount; scaling commutes with the halving. Class talents that are not spellbook hits are not automatically converted.
+Scale the chosen hit after any save and upcast adjustments using the source page’s native rank. Round positive damage to nearest with ties away from zero, minimum one. Zero remains zero. Save rounding before conversion can change the result by a point or more. Resolve each pulse, ray and damage type separately.
 
 | Spell rank | Multiplier | Reason |
 |---:|---:|---|
@@ -85,7 +76,7 @@ This is a first audited calibration, not a claim that every spell matches probab
 
 ## 6. Audit limits and next tuning inputs
 
-- The spell conversion is applied at `SpellHit`; any damage path that calls `TakeDamage` directly and never passes through `SpellHit` still needs individual classification. This was already true of some typed-resistance tagging. All sorcerer, wizard, cleric, druid and ranger strike and evocation paths routed through `SpellHit` are covered.
-- Static power-word text, zone descriptions and some old spellbook prose still use base numbers. Runtime damage and newly generated notes should be treated as authoritative until the descriptions are generated from the same table in a follow-up polish pass.
-- `ProbeBalance` checks the table, settings, complete level-20 drafts for all 12 classes, Fighter/Wizard ASI distribution, wealth entering vanilla wealth and unified vitality. Broader observed-fight balance still needs samples at levels 5, 11 and 17 with the new settings, as described in [AdventurerBalance.md](AdventurerBalance.md).
-- No new magic item, industry, guild or quest content is implemented in this pass. Those are plans only.
+- SpellHit converts recognized spell pages. Effects using another page as a damage type now pass their real source separately, including both Meteor Swarm hits and Prismatic Wall layers. Arcane projectiles convert their stored base amount on impact. Glyph and Symbol traps convert explicitly. Unrelated class attacks keep their own numbers. Other direct damage, structure damage and environmental fire are outside this general conversion. Some static spellbook and zone descriptions still quote base damage.
+- ProbeBalance checks level-20 drafts, hostile settings, vitality and storyteller wealth. The raid and Rogue probes exercise actual casts and equipment. This is not a statistical combat balance study.
+- Thief 13 can borrow another pawn’s coded or persona weapon without transferring its bond. The separate personal bond and role restrictions still apply. Toggling the daily lance charge does not disable borrowing.
+- Guild contracts, bosses and quest-only magic rewards are planned for Phase 2. Production and industry follow in Phase 3.

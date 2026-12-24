@@ -70,7 +70,7 @@ public sealed partial class OriginComp
             $" up to {MendAmount(id)} points of injury damage.";
         return page.detail+(id switch{
             "bolt"=>$" On a hit, the target takes {SpellDamage(false)} fire damage.",
-            "ray"=>$" Each ray deals {SpellDamage(true)} fire damage.",
+            "ray"=>$" Each ray deals {SpellBalance.Damage("ray",SpellDamage(true))} fire damage.",
             "sacred"=>$" The target takes {SacredPower} radiant damage.",
             "shield"=>$" The barrier absorbs up to {ShieldCapacity} damage from direct hits.",
             "armor"=>$"\n\n{MageArmor.Ratings}",
@@ -127,7 +127,7 @@ public sealed partial class OriginComp
         if(id=="wish")yield return ("Artifact","A new hostile ancient arrives 4–8 cells away wielding the requested legendary weapon. This leaves existing relics and quest characters untouched.");
         if(id=="pwk"){
             yield return ("Control","Player casts are manual. Hostile adventurers may use it only when All ranks is allowed; their UI never previews the outcome for you.");
-            yield return ("Vitality","A transformed target uses its form's remaining vitality. Otherwise use the same internal vitality pool as incoming damage: 50 base vitality plus class hit points, including Tough and Fortitude, divided by the Constitution damage factor, then multiplied by current health.");
+            yield return ("Vitality","A transformed target uses its form's remaining vitality. Otherwise use the same internal vitality pool as incoming damage: 50 base vitality plus class hit points, including Tough and Fortitude, divided by the Constitution damage factor, then multiplied by body health scale and the fraction of health remaining.");
         }
         if(id=="pws")yield return ("Vitality","The word checks the target's current internal vitality against its threshold.");
         if(CanSustain(id))yield return ("Long-term",BondHint(id));

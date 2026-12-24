@@ -11,7 +11,8 @@ The Phase 2 order is therefore:
 1. **Adventurer guild and questing.** Contracts send a party to a place, against a purpose-built threat, for a reason to return.
 2. **Powerful enemies, monsters and bosses.** Quest encounters are designed around a boss mechanic and a supporting roster rather than only multiplying raid numbers.
 3. **Quest-reward magic items.** Initially magic items are acquired only as quest rewards. This gives a real decision to accept a hard contract without adding a crafting economy.
-4. **Magic-item production and industries.** Enchanting, scroll workshops, trade and mass production move behind a playable quest loop. The old [colony magic proposal](ColonyMagic.md) is retained as a later phase, not the next milestone.
+
+**Deferred to Phase 3 — magic-item production and industries.** Enchanting, scroll workshops, trade and mass production move behind a playable quest loop. The old [colony magic proposal](ColonyMagic.md) is retained as a later phase, not the next milestone.
 
 ## What the guild is for
 

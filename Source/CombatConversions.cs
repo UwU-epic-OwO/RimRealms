@@ -14,9 +14,10 @@ public sealed partial class OriginComp
     // CON 10 gives 1; CON 16 gives 0.76 and therefore a larger internal vitality pool.
     internal double ConstitutionFactor=>RimDndMod.Settings?.mode==WorldMode.Neutral?1d:
         Read()?.Value(Effects.All["IncomingDamageFactor"])??1d;
-    internal double InternalVitality=>(BaseVitality+(Active && !LostTraining?Build.HitPoints:0))/ConstitutionFactor;
+    internal static double VitalityPool(int hp,double con)=>(BaseVitality+hp)/con;
+    internal double InternalVitality=>VitalityPool(Active && !LostTraining?Build.HitPoints:0,ConstitutionFactor);
     // One incoming damage factor. No separate class-health and Constitution stat passes.
-    internal double UnifiedIncomingDamageFactor=>RimDndMod.Settings?.mode==WorldMode.Neutral?1d:BaseVitality/InternalVitality;
+    internal double UnifiedIncomingDamageFactor=>BaseVitality/InternalVitality;
 
     bool Applies(CombatScope scope)=>scope!=CombatScope.Off && RimDndMod.Enabled(Caster) &&
         (scope==CombatScope.All || Active) && Caster.RaceProps.IsFlesh;

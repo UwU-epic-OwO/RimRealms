@@ -8,31 +8,33 @@ namespace RimDND;
 
 public sealed partial class OriginComp
 {
-    int nextAdventurerDecision;
+    int nextAdventurerDecision,preparedRaidCap=-1;
 
     // Explicit lists only. Unlocking a page, including through an ancestry or
     // Magical Secrets, never grants the combat AI permission to use it.
-    static readonly string[] mageKit={"pwk","disintegrate","fireball","lightningBolt","hold","iceStorm","shatter","mirror","falseLife","bladeWard","shockGrasp","drain","mindWhip","frostRay","enfeeble","blight","acidArrow","magicMissile","tollDead","bolt"};
+    static readonly string[] mageKit={"pwk","disintegrate","fireball","lightningBolt","hold","iceStorm","shatter","mirror","falseLife","bladeWard","drain","mindWhip","enfeeble","blight","acidArrow","magicMissile","bolt","shockGrasp","frostRay","tollDead"};
     static readonly string[] priestKit={"sun","strike","harm","massWord","heal","word","holyAura","bless","mirror","weapon","faithShield","aid","flare","inflict","guiding","tollDead","sacred"};
     static readonly string[] bardKit={"pwk","hold","shatter","massWord","heal","word","mirror","heroism","aid","blindness","mockery","starryWisp"};
-    static readonly string[] druidKit={"sun","fireStorm","iceStorm","heal","word","barkskin","aid","guiding","sacred","thornWhip","blight","starryWisp"};
-    static readonly string[] sorceryKit={"pwk","hold","fireball","lightningBolt","iceStorm","shatter","mirror","falseLife","shockGrasp","mindWhip","guiding","blindness","blight","mindSpike","frostRay","magicMissile","bolt","mindSliver"};
+    static readonly string[] druidKit={"sun","fireStorm","iceStorm","heal","word","barkskin","aid","guiding","blight","sacred","thornWhip","starryWisp"};
+    static readonly string[] sorceryKit={"pwk","hold","fireball","lightningBolt","iceStorm","shatter","mirror","falseLife","mindWhip","guiding","blindness","blight","mindSpike","magicMissile","shockGrasp","frostRay","bolt","mindSliver"};
     static readonly string[] pactKit={"pwk","hold","cure","mirror","falseLife","hex","drain","inflict","guiding","enfeeble","blight","mindSpike","mindSliver","eldritch"};
     static readonly string[] knightKit={"cure","deathWard","bless","faithShield","weapon","guiding","inflict"};
     static readonly string[] rangerKit={"cure","mirror","barkskin","aid"};
-    static readonly string[] thirdKit={"shatter","mirror","falseLife","shockGrasp","frostRay","magicMissile","acidArrow","bolt"};
+    static readonly string[] thirdKit={"shatter","mirror","falseLife","magicMissile","acidArrow","shockGrasp","frostRay","bolt"};
     static string[] RaidKit(C path)=>path switch{
         C.Wizard=>mageKit,C.Cleric=>priestKit,C.Bard=>bardKit,C.Druid=>druidKit,
         C.Sorcerer=>sorceryKit,C.Warlock=>pactKit,C.Paladin=>knightKit,C.Ranger=>rangerKit,C.Fighter or C.Rogue=>thirdKit,
         _=>Array.Empty<string>()
     };
     internal void PrepareAdventurer(C path){
+        preparedRaidCap=EnemyTuning.SpellCap;
         var kit=RaidKit(path);
         if(kit.Length==0 || kit==thirdKit && ArcaneFighter+ArcaneRogue==0)return;
         UnlockPages(new int[Pages.Length]);
         // Set the loadout once at generation, in tactical priority order.
         for(int i=0;i<Pages.Length;i++)
-            if(AvailablePage(i))(unprepared??=new()).Add(Pages[i].id);
+            if(SpellSources[i]!=0)(unprepared??=new()).Add(Pages[i].id);
+        ResetPreparation();
         foreach(string id in kit){
             int i=SpellLists.Index(id);
             if(!EnemySpellAllowed(id) || !AvailablePage(i))continue;
@@ -78,6 +80,15 @@ public sealed partial class OriginComp
         if(id=="mindWhip" && target.GetComp<OriginComp>()?.reactionUntil>PowerTick)return false;
         if(id=="bolt")return SafeShot(target,false);
         if(!DivineTarget(id,target,false))return false;
+        if(id=="fireStorm"){
+            var center=target.Position;
+            foreach(var cell in GenRadial.RadialCellsAround(center,StrikeData.Info[id].radius,true)){
+                if(!cell.InBounds(Caster.Map) || !FieldReaches(center,cell,Caster.Map))continue;
+                if(!SafeFireCell(cell))return false;
+                foreach(var thing in cell.GetThingList(Caster.Map))
+                    if(thing is Pawn nearby && !AdventurerFoe(nearby))return false;
+            }
+        }
         var foe=target.GetComp<OriginComp>();
         if(RaidDebuff(id) && (foe==null || foe.blindEnd>PowerTick || foe.enfeebleEnd>PowerTick || foe.mockeryEnd>PowerTick))return false;
         return id!="guiding" || foe?.guideEnd<=PowerTick;
@@ -85,7 +96,7 @@ public sealed partial class OriginComp
 
     bool RaidCast(string id,Pawn p){
         int index=SpellLists.Index(id);
-        if(!EnemySpellAllowed(id) || !AvailablePage(index) || (BoonConcentration(id) || ControlConcentration(id)) && !FocusFree)return false;
+        if(!EnemySpellAllowed(id) || !AvailablePage(index) || (id=="hold" || BoonConcentration(id) || ControlConcentration(id)) && !FocusFree)return false;
         int rank=Pages[index].rank;
         return AdventurerCastValid(id,p) && BeginSpell(id,rank,p,adventurer:true);
     }
@@ -117,7 +128,6 @@ public sealed partial class OriginComp
     }
 
     bool RaidOffense(string[] kit,Pawn target){
-        if(Build.Subclass(Build.ClassAt(1))=="Great Old One" && RaidCast("mindSliver",target))return true;
         foreach(string id in kit){
             if(RaidHealing(id) || RaidBuff(id) || Blast(id))continue;
             if(id=="hex" && Caster.equipment?.Primary==null)continue;
@@ -132,6 +142,8 @@ public sealed partial class OriginComp
             if(spells?.adventurerCast==true)CancelCast();
             return;
         }
+        if(!CastingSpell && preparedRaidCap!=EnemyTuning.SpellCap && build.Classes.Count()==1)
+            PrepareAdventurer(build.ClassAt(1));
         if(!Ready || CastingSpell || PowerTick<nextAdventurerDecision || Caster.stances.stunner.Stunned)return;
         nextAdventurerDecision=PowerTick+RaidDecisionDelay();
         if(Caster.Position.Fogged(Caster.Map) || Caster.CurJobDef==JobDefOf.Flee || Controlled(Condition.Fleeing))return;
@@ -149,10 +161,18 @@ public sealed partial class OriginComp
 
     // Check exactly the cells ReleaseBlast will hit. Do not rely on Evocation
     // sculpting or make exceptions for neutrals, noncombatants or prisoners.
+    bool SafeFireCell(IntVec3 cell){
+        foreach(var t in cell.GetThingList(Caster.Map)){
+            if(t.def.GetCompProperties<CompProperties_Explosive>()!=null)return false;
+            if(t is Building b && !b.HostileTo(Caster))return false;
+        }
+        return true;
+    }
     bool SafeRaidBlast(string id,IntVec3 aim){
         if(!EnemySpellAllowed(id) || !Blast(id) || !aim.IsValid || !GroundTarget(id,aim))return false;
         int count=0;
         foreach(var cell in BlastCells(id,aim)){
+            if(id=="fireball" && !SafeFireCell(cell))return false;
             if(id=="shatter" && cell.GetEdifice(Caster.Map) is Building b && b.def.useHitPoints &&
                 (!b.HostileTo(Caster) || b.def.GetCompProperties<CompProperties_Explosive>()!=null))return false;
             foreach(var thing in cell.GetThingList(Caster.Map)){
@@ -176,7 +196,7 @@ public sealed partial class OriginComp
             foreach(var p in foes){
                 if(!AdventurerFoe(p) || !ValidSpellTarget(p))continue;
                 var aim=p.Position;
-                if(!foes.Any(q=>q!=p && q.Position.InHorDistOf(aim,FieldRadius(id)) && AdventurerFoe(q)))continue;
+                if(id!="lightningBolt" && !foes.Any(q=>q!=p && q.Position.InHorDistOf(aim,FieldRadius(id)) && AdventurerFoe(q)))continue;
                 if(!SafeRaidBlast(id,aim) || !BeginGround(id,rank,aim,adventurer:true))continue;
                 return true;
             }
