@@ -1,7 +1,7 @@
 <LanguageData>
   <RRHelp_open>Open the same global rules as Mod Settings. You can review the roll method, creature sources, combat rules and display options here before landing. Changes take effect when you apply them.</RRHelp_open>
   <RRHelp_cancel>Discard the changes in this window. Your current rules and confirmed character choices stay as they were.</RRHelp_cancel>
-  <RRHelp_apply>Save these rules for all colonies. Changing the roll method refreshes starting candidates whose scores you haven’t confirmed. The body health model is chosen separately when a colony starts.</RRHelp_apply>
+  <RRHelp_apply>Save these rules for all colonies. Changing the roll method refreshes starting candidates whose scores you haven’t confirmed.</RRHelp_apply>
   <RRHelp_heroicRolls>Average gives each score an equal chance of 8 through 12. The dice option rolls four six-sided dice per score and sums the best three, giving 3 to 18. Backstory bonuses come afterward. Existing confirmed scores stay intact.</RRHelp_heroicRolls>
   <RRHelp_setupAccess>Control score editing during starting pawn selection. Once gives each candidate one new roll and one confirmed change. Unlimited allows repeated edits. Locked keeps their generated scores. Landing starts a separate allowance.</RRHelp_setupAccess>
   <RRHelp_joinAccess>Applies to eligible colonists, including your starting pawns after landing. Once allows one new roll and one confirmed change per pawn. Closing the sheet or reloading keeps the same offer. Unlimited allows further edits and Locked prevents changes. Wait one minute after combat and finish casting, undraft and leave any transformed form before editing.</RRHelp_joinAccess>

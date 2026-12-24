@@ -92,6 +92,19 @@ public sealed partial class OriginComp
             applied.Use(loaded);
             check(applied.enemyLevelPercent==100 && applied.enemyAbilityActivity==0 && applied.enemySpellCap==3,"Invalid options cannot silently enable killing words");
             settings.enemyLevelPercent=100;settings.enemyAbilityActivity=1;settings.enemySpellCap=9;
+            foreach(var (id,raw) in new[]{("fireball",34),("shatter",22),("meteorSwarm",80),("daggers",14),
+                ("prismWall",58),("magicMissile",7),("symbol",48),("wallFire",14),("disintegrate",88)}){
+                string value=SpellBalance.Damage(id,raw).ToString();
+                string detail=Pages[DivineIndex(id)].detail;
+                check(detail.Contains(value) && DisplayText.Get(detail).Contains(value),"Spellbook damage · "+id);
+            }
+            check(DamageByRank("daggers").Contains("3 → 48") && DamageByRank("fireball").Contains("4 → 76")
+                && StrikeHigher("acidArrow").Contains("3 → 39"),"Rounded damage by slot rank");
+            if(LanguageDatabase.activeLanguage.folderName.StartsWith("ChineseSimplified")){
+                check(DisplayText.Get("Extra Attack ×3")=="额外攻击 ×3" && DisplayText.Get("Extra Attack ×4")=="额外攻击 ×4",
+                    "Simplified Chinese Fighter attack progression");
+                check(DisplayText.Get(Pages[DivineIndex("fireball")].detail).Contains("火焰"),"Simplified Chinese Fireball");
+            }
             check(SpellBalance.Percent(0)==100 && SpellBalance.Convert(3,34)==68 && SpellBalance.Convert(9,160)==200 &&
                 SpellBalance.Convert(1,18)==50,"Spell conversion table matches documented rank examples");
             check(RaidLevels.ScaledLevel(10,75)==8 && RaidLevels.ScaledLevel(10,100)==10 &&

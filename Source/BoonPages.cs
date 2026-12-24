@@ -37,7 +37,7 @@ public sealed partial class OriginComp
         ("blinkWard","Blink",3,451,"Transmutation","A creature briefly slips out of reach. Once every 6 seconds, the first direct hostile hit of at least 10 damage misses it."),
         ("flight","Fly",3,452,"Transmutation","The target moves twice as fast, avoids traps and resists being knocked prone. While drafted it can fly up to 18 cells every 6 seconds across open ground or water. Roofs and solid walls block the flight."),
         ("lifeAura","Aura of Life",4,453,"Abjuration","Grant resistance to necrotic damage to one creature and visible allies within 6 cells. Every 3 seconds, each downed recipient recovers up to 4 points of fresh injuries."),
-        ("fireShield","Fire Shield",4,454,"Evocation","Wreath a creature in flame. It takes half cold damage. Once each second, an adjacent attacker that strikes it in melee takes 12 fire damage."),
+        ("fireShield","Fire Shield",4,454,"Evocation","Wreath a creature in flame. It takes half cold damage. Once each second, an adjacent attacker that strikes it in melee takes 22 fire damage."),
         ("sphereWard","Resilient Sphere",4,455,"Abjuration","A shell of force surrounds a creature. It blocks incoming and outgoing combat damage. The bearer can still move and work."),
         ("globe","Globe of Invulnerability",6,456,"Abjuration","Protect the chosen creature and visible allies within 4 cells against spell damage. Other effects, including restraints and hostile transformations, can still reach them."),
         ("glibness","Glibness",8,457,"Enchantment","A creature speaks with preternatural confidence. Double its negotiation ability, social impact and arrest success."),

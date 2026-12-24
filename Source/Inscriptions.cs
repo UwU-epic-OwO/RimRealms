@@ -37,9 +37,9 @@ public sealed partial class OriginComp
                 Add("Safeguard · 40 temporary HP");
                 Add("Shield · absorb 60 damage for 6 seconds · +1 slot","shield");
             }else{
-                Add(id=="symbol"?"Pain · 48 psychic and stun":"Radiance · 36 radiant");
-                Add("Magic Missile · 21 force to each foe · +1 slot","magicMissile");
-                Add("Thunderwave · 24 thunder to each foe · +1 slot","thunderwave");
+                Add(id=="symbol"?"Pain · 67 psychic and stun":"Radiance · 72 radiant");
+                Add($"Magic Missile · {SpellBalance.Damage(id,21)} force to each foe · +1 slot","magicMissile");
+                Add($"Thunderwave · {SpellBalance.Damage(id,24)} thunder to each foe · +1 slot","thunderwave");
             }
             Find.WindowStack.Add(ChoiceMenu.Create(choices,Pages[DivineIndex(id)].name));
         })).ToList(),Pages[DivineIndex(id)].name));

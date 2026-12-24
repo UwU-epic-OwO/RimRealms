@@ -7,6 +7,18 @@ namespace RimDND;
 
 public sealed partial class OriginComp
 {
+    // Convert each native-rank hit after applying slot growth. Rounding makes a
+    // single fixed increment inaccurate for spells such as Cloud of Daggers.
+    string DamageByRank(string id){
+        int first=Pages[DivineIndex(id)].rank;
+        var values=new List<string>();
+        for(int rank=first;rank<=9;rank++){
+            int raw=id=="daggers"?DaggerDamage(rank):Blast(id)?BlastDamage(id,rank):StrikeAmount(id,rank);
+            values.Add(rank+" → "+SpellBalance.Damage(id,raw));
+        }
+        return "RR_SpellDamageRanks".Translate().ToString()+"\n"+string.Join("   ·   ",values);
+    }
+
     static bool Concentration(string id)=>ZoneConcentration(id) || StrikeSpell(id) && StrikeConcentration(id) || BoonSpell(id) && BoonConcentration(id) || ControlSpell(id) && ControlConcentration(id) || FormSpell(id) || id is "magicJar" or "gate" or "hold" or "haste" or "web" or "daggers" or "tentacles" or "cloudkill";
     string Duration(string id)=>Sustain(id)?"Until dismissed or lost":id switch{
         "weather"=>"8 colony hours","fabricate"=>"One bill within a day",
@@ -142,7 +154,7 @@ public sealed partial class OriginComp
         if(StrikeSpell(id) && StrikeUpcast(id))yield return ("Higher ranks",StrikeHigher(id));
         if(Blast(id)){
             yield return ("Area",SculptsFire?"Sculpt Spells spares your faction from the direct blast. Other creatures, structures and spreading fires remain hazardous.":"Manual only. The blast can hit allies and neutral creatures. A red outline warns of friendly fire.");
-            yield return ("Higher ranks","Each additional slot rank adds 4 damage."+(id=="shatter"?" Structures take twice the total.":"")+" Right-click to choose a slot.");
+            yield return ("Higher ranks",DamageByRank(id)+(id=="shatter"?"\n"+"RR_SpellStructureRanks".Translate():""));
         }
         if(id=="steel")yield return ("Destination","Choose an empty cell beside a foe. The spell favors enemies closest to that cell.");
         if(id=="gate")yield return ("Passage","Cross for free from within 1.5 cells. The exit must be clear.");
@@ -171,7 +183,7 @@ public sealed partial class OriginComp
         if(SilverCost(id)>0)yield return ("Materials",(ReusableFocus(id)?"Keep ":"A successful cast consumes ")+SilverCost(id)+(ReusableFocus(id)?" silver in reachable storage. You keep the silver.":" silver from colony storage.")+" One gold counts as 10 silver.");
         if(id=="daggers"){
             yield return ("Move Daggers","Every 2 seconds, you can move the cloud up to 12 cells within range at no cost.");
-            yield return ("Higher ranks","Each rank above 2 adds 7 damage to every strike. Right-click the spell in the tray to choose a slot.");
+            yield return ("Higher ranks",DamageByRank(id));
         }
     }
 }

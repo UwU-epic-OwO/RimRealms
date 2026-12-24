@@ -5,7 +5,7 @@ public sealed partial class OriginComp
     internal static (string id,string name,int rank,int icon,string school,string detail)[] ControlPages=>new (string,string,int,int,string,string)[]{
         ("bane","Bane",1,480,"Enchantment","Up to three foes within 4 cells of the target falter. Their saving throws suffer a 1d4 penalty and their weapon hits deal 25% less damage."),
         ("banishment","Banishment",4,481,"Abjuration","You seal a foe away from the battle. It remains in its cell, untargetable by ordinary searches, unable to act and immune to direct damage until it returns."),
-        ("befuddlement","Befuddlement",8,482,"Enchantment","You fracture one foe’s thoughts for 30 psychic damage. A befuddled creature cannot begin casting spells for 30 seconds."),
+        ("befuddlement","Befuddlement",8,482,"Enchantment","You fracture one foe’s thoughts for 39 psychic damage. A befuddled creature cannot begin casting spells for 30 seconds."),
         ("bestowCurse","Bestow Curse",3,483,"Necromancy","You curse a creature in reach. Its saves suffer a penalty of 4 and its weapon hits deal half damage."),
         ("blindness","Blindness/Deafness",2,484,"Transmutation","Blind a foe to reduce shooting and melee accuracy by 60%, or deafen it to suppress hearing and halve melee dodge."),
         ("colorSpray","Color Spray",1,485,"Illusion","A blaze of color dazzles sighted foes within 3 cells of your target. They lose 60% of their melee and shooting accuracy for 6 seconds."),
@@ -13,7 +13,7 @@ public sealed partial class OriginComp
         ("entangle","Entangle",1,487,"Conjuration","Vines seize your target and nearby foes within 3 cells, rooting them in place. They can still attack."),
         ("enthrall","Enthrall",2,488,"Enchantment","Your words draw the attention of nearby foes within 5 cells of the target. They approach you and stand transfixed until struck or the spell ends."),
         ("eyebite","Eyebite",6,489,"Necromancy","Choose panic or slumber for up to three foes within 5 cells. While a victim remains, your gaze seeks another enemy every 6 seconds. Damage wakes a sleeper."),
-        ("geas","Geas",5,490,"Enchantment","Forbid a foe from striking its enemies for 60 seconds. Once every 6 seconds, the next direct sharp or blunt hit is thwarted and the offender takes 24 psychic damage. Remove Curse lifts the prohibition."),
+        ("geas","Geas",5,490,"Enchantment","Forbid a foe from striking its enemies for 60 seconds. Once every 6 seconds, the next direct sharp or blunt hit is thwarted and the offender takes 40 psychic damage. Remove Curse lifts the prohibition."),
         ("hex","Hex",1,491,"Enchantment","You curse a foe. Once each second, your weapon hits against it deal 6 additional damage of the weapon’s type."),
         ("irresistibleDance","Irresistible Dance",6,492,"Enchantment","Your foe dances helplessly, unable to act. The first 3 seconds of the dance allow no saving throw."),
         ("massSuggestion","Mass Suggestion",6,493,"Enchantment","Give one order to up to twelve foes within 6 cells of the target. They stand down, drop eligible weapons or withdraw from you. Each stops fighting until harmed or the spell ends."),
@@ -29,7 +29,7 @@ public sealed partial class OriginComp
         ("imprisonment","Imprisonment",9,503,"Abjuration","You imprison a foe in a timeless cell for up to one colony hour. It cannot act, and the seal protects it from direct damage. Aging, bleeding and needs are suspended while sealed. End concentration to release it."),
         ("modifyMemory","Modify Memory",5,504,"Enchantment","Erase one temporary painful mood memory without changing opinions or history. Alternatively, break unwavering loyalty without changing resistance, reduce a recruitable prisoner’s resistance by 8, or recruit one whose resistance is already zero. With Ideology, reduce prisoner will by 5 or raise slave suppression by 50 percentage points. Each casting grants one choice."),
         ("sequester","Sequester",7,505,"Transmutation","Suspend a living ally, even one who has fallen. Bleeding, needs and aging pause. End concentration to release the ally. World and quest clocks continue."),
-        ("symbol","Symbol",7,506,"Abjuration","Inscribe a single-use trap. Choose a trigger and a symbol of pain or store a prepared attack for one additional rank 1 slot. Pain deals 48 psychic damage and stuns foes within 6 cells for 4 seconds. A Constitution save halves damage and prevents the stun."),
+        ("symbol","Symbol",7,506,"Abjuration","Inscribe a single-use trap. Choose a trigger and a symbol of pain or store a prepared attack for one additional rank 1 slot. Pain deals 67 psychic damage and stuns foes within 6 cells for 4 seconds. A Constitution save halves damage and prevents the stun."),
         ("minorIllusion","Minor Illusion",0,507,"Illusion","Place a fleeting decoy. A foe within 4 cells that fails its save tries to strike the image."),
         ("silentImage","Silent Image",1,508,"Illusion","Place a silent apparition that draws attacks from foes within 6 cells."),
         ("majorImage","Major Image",3,509,"Illusion","A fearsome phantom draws attacks from as many as five foes within 10 cells at once."),
@@ -41,19 +41,19 @@ public sealed partial class OriginComp
         ("mockery","Vicious Mockery",0,300,"Enchantment","Your taunt cuts deeper than steel. The foe takes 6 psychic damage and its next weapon hit within 6 seconds deals half damage. The psychic damage rises by 6 at character levels 5, 11 and 17."),
         ("mindSliver","Mind Sliver",0,301,"Enchantment","You drive a splinter of doubt into a foe’s mind. It takes 5 psychic damage and subtracts 1d4 from its next saving throw within 6 seconds. The damage rises by 5 at character levels 5, 11 and 17."),
         ("command","Command",1,302,"Enchantment","Speak a word of authority to a humanlike foe. Halt stuns for 3 seconds. Drop also makes the foe release an eligible weapon. Kneel forces the foe prone instead."),
-        ("whispers","Dissonant Whispers",1,303,"Enchantment","A discordant melody fills one foe’s mind. It takes 14 psychic damage and flees from you for 4 seconds."),
+        ("whispers","Dissonant Whispers",1,303,"Enchantment","A discordant melody fills one foe’s mind. It takes 39 psychic damage and flees from you for 4 seconds."),
         ("charmPerson","Charm Person",1,304,"Enchantment","You still a humanlike foe’s hostility. It stands idle until it takes damage or the charm ends. Its allegiance remains unchanged."),
         ("laughter","Tasha’s Hideous Laughter",1,305,"Enchantment","A fit of helpless laughter leaves one foe unable to move or act. Taking damage ends the fit."),
         ("sleep","Sleep",1,306,"Enchantment","A veil of slumber settles over foes within 3 cells of your target. A sleeping creature cannot act and wakes when it takes damage."),
-        ("phantasmalForce","Phantasmal Force",2,307,"Illusion","You conjure a nightmare that only one foe can see. It takes 8 psychic damage at once and every 3 seconds thereafter. The apparition briefly interrupts its actions with each blow."),
+        ("phantasmalForce","Phantasmal Force",2,307,"Illusion","You conjure a nightmare that only one foe can see. It takes 18 psychic damage at once and every 3 seconds thereafter. The apparition briefly interrupts its actions with each blow."),
         ("fear","Fear",3,308,"Illusion","A vision of terror sends your target and nearby foes within 4 cells fleeing from you."),
         ("hypnoticPattern","Hypnotic Pattern",3,309,"Illusion","Shifting colors entrance sighted foes within 4 cells of the target. A charmed creature stands idle until it takes damage or the pattern fades."),
         ("confusion","Confusion",4,310,"Enchantment","Foes within 4 cells of the target lose their grasp on battle. At once and every 3 seconds, each affected foe has an equal chance to falter, freeze in place, lose its footing or act normally."),
-        ("phantasmalKiller","Phantasmal Killer",4,311,"Illusion","A foe’s deepest fear takes shape. It flees from you and takes 18 psychic damage at once and every 3 seconds thereafter."),
+        ("phantasmalKiller","Phantasmal Killer",4,311,"Illusion","A foe’s deepest fear takes shape. It flees from you and takes 32 psychic damage at once and every 3 seconds thereafter."),
         ("charmMonster","Charm Monster",4,312,"Enchantment","You entrance a foe, including one in beast form. It stands idle until it takes damage or the charm ends. Its allegiance remains unchanged."),
         ("holdMonster","Hold Monster",5,313,"Enchantment","You bind a living foe in place. Even a beast or a creature in another shape can be held. It cannot move or act while held."),
-        ("synapticStatic","Synaptic Static",5,314,"Enchantment","Psychic noise washes over foes within 4 cells of the target. Each takes 34 psychic damage. For 12 seconds, its weapon hits deal 35% less damage."),
-        ("psychicScream","Psychic Scream",9,315,"Enchantment","You unleash a silent cry at up to ten foes within 8 cells of the target. Each takes 72 psychic damage and is stunned for 6 seconds.")
+        ("synapticStatic","Synaptic Static",5,314,"Enchantment","Psychic noise washes over foes within 4 cells of the target. Each takes 56 psychic damage. For 12 seconds, its weapon hits deal 35% less damage."),
+        ("psychicScream","Psychic Scream",9,315,"Enchantment","You unleash a silent cry at up to ten foes within 8 cells of the target. Each takes 90 psychic damage and is stunned for 6 seconds.")
     };
 
     internal static bool ControlSpell(string id)=>ControlClasses(id).Length>0;

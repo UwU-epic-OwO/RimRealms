@@ -82,19 +82,19 @@
   <RRText_A_12_point_barrier_63e6639d8>A {0}-point ward absorbs the remaining blow and lasts 6s.</RRText_A_12_point_barrier_63e6639d8>
   <RRText_A_barrier_of_force_1fc16c53f>A barrier of force rises across your line of sight. Each of its five solid panels has 2,400 durability. Leave room to walk around it.</RRText_A_barrier_of_force_1fc16c53f>
   <RRText_A_barrier_springs_up_49a2ea59d>A barrier springs up before you. If you raise it in response to a blow, it protects you from that blow as well.</RRText_A_barrier_springs_up_49a2ea59d>
-  <RRText_A_bead_of_flame_c268fbe0c>A bead of flame detonates after 6 seconds for 100 fire damage and ignites the area. Breaking concentration before detonation quenches the spark.</RRText_A_bead_of_flame_c268fbe0c>
+  <RRText_A_bead_of_flame_c268fbe0c>A bead of flame detonates after 6 seconds for 140 fire damage and ignites the area. Breaking concentration before detonation quenches the spark.</RRText_A_bead_of_flame_c268fbe0c>
   <RRText_A_beam_of_crackling_f2d21c1d2>A beam of crackling power strikes your foe for 13 force damage. You fire one more beam at character levels 5, 11 and 17. All beams strike the same foe.</RRText_A_beam_of_crackling_f2d21c1d2>
-  <RRText_A_beam_of_sunlight_d2fc11cd4>A beam of sunlight cuts through each creature between you and your foe, dealing 28 radiant damage. The beam strikes again every 3 seconds. A failed save briefly stuns.</RRText_A_beam_of_sunlight_d2fc11cd4>
-  <RRText_A_blade_of_fire_c0e7edf95>A blade of fire strikes an adjacent foe for 18 fire damage now and every 3 seconds. Leaving reach ends the spell.</RRText_A_blade_of_fire_c0e7edf95>
+  <RRText_A_beam_of_sunlight_d2fc11cd4>A beam of sunlight cuts through each creature between you and your foe, dealing 42 radiant damage. The beam strikes again every 3 seconds. A failed save briefly stuns.</RRText_A_beam_of_sunlight_d2fc11cd4>
+  <RRText_A_blade_of_fire_c0e7edf95>A blade of fire strikes an adjacent foe for 41 fire damage now and every 3 seconds. Leaving reach ends the spell.</RRText_A_blade_of_fire_c0e7edf95>
   <RRText_A_blaze_of_color_edb506114>A blaze of color dazzles sighted foes within 3 cells of your target. They lose 60% of their melee and shooting accuracy for 6 seconds.</RRText_A_blaze_of_color_edb506114>
   <RRText_A_blunt_melee_hit_bb985adf3>A blunt melee hit can push an enemy back every 6 seconds.</RRText_A_blunt_melee_hit_bb985adf3>
-  <RRText_A_bolt_of_light_f980005d3>A bolt of light deals 18 radiant damage and marks your foe. The next direct hit against the marked creature deals 50% more damage and ends the mark.</RRText_A_bolt_of_light_f980005d3>
+  <RRText_A_bolt_of_light_f980005d3>A bolt of light deals 50 radiant damage and marks your foe. The next direct hit against the marked creature deals 50% more damage and ends the mark.</RRText_A_bolt_of_light_f980005d3>
   <RRText_A_briar_fox_springs_936a222e1>A briar fox springs from the undergrowth. It sows and harvests crops, cuts marked plants and hauls supplies. You can call one fox at a time.</RRText_A_briar_fox_springs_936a222e1>
   <RRText_A_cage_of_force_b2846ec83>A cage of force closes around foes within 3 cells of the target. They are unable to move or attack, and the walls absorb incoming damage.</RRText_A_cage_of_force_b2846ec83>
   <RRText_A_caster_works_for_fb5dfb065>A caster works for four colony hours and spends 500 silver to make this circle permanent.</RRText_A_caster_works_for_fb5dfb065>
-  <RRText_A_cloud_of_embers_92dd7bd0e>A cloud of embers deals 36 fire damage every 2 seconds. It ignites the ground and drifts one cell away from you with each pulse.</RRText_A_cloud_of_embers_92dd7bd0e>
+  <RRText_A_cloud_of_embers_92dd7bd0e>A cloud of embers deals 47 fire damage every 2 seconds. It ignites the ground and drifts one cell away from you with each pulse.</RRText_A_cloud_of_embers_92dd7bd0e>
   <RRText_A_cloud_of_venom_9d359e12d>A cloud of venom gives a living foe 12% toxic buildup. Toxic resistance and poison defenses reduce the exposure.</RRText_A_cloud_of_venom_9d359e12d>
-  <RRText_A_cone_of_fire_e5c95dd88>A cone of fire erupts from your hands toward a nearby foe. Creatures within the 5-cell cone take 18 fire damage. The flames can ignite the ground.</RRText_A_cone_of_fire_e5c95dd88>
+  <RRText_A_cone_of_fire_e5c95dd88>A cone of fire erupts from your hands toward a nearby foe. Creatures within the 5-cell cone take 50 fire damage. The flames can ignite the ground.</RRText_A_cone_of_fire_e5c95dd88>
   <RRText_A_conscious_caster_must_c1cc9de47>A conscious caster must have Teleport prepared.</RRText_A_conscious_caster_must_c1cc9de47>
   <RRText_A_creature_briefly_slips_e768c933a>A creature briefly slips out of reach. Once every 6 seconds, the first direct hostile hit of at least 10 damage misses it.</RRText_A_creature_briefly_slips_e768c933a>
   <RRText_A_creature_glimpses_the_aa745adba>Glimpse the future. Gain +5 on saves, 35% more accuracy and 35 percentage points of evasion against direct physical attacks. The spell warns of the next scheduled threat on your map before it ends.</RRText_A_creature_glimpses_the_aa745adba>
@@ -103,27 +103,27 @@
   <RRText_A_creature_s_outline_b1855927b>The creature’s outline wavers. Gain 25 percentage points of evasion against direct physical attacks. Critical hits pierce the illusion.</RRText_A_creature_s_outline_b1855927b>
   <RRText_A_creature_s_skin_fda61595b>Bark hardens the creature’s skin to the strength of an armorskin gland. Stronger natural or worn armor takes precedence. Stagger duration is halved.</RRText_A_creature_s_skin_fda61595b>
   <RRText_A_creature_s_stride_6e5994efd>A creature’s stride lengthens until it can run twice as fast.</RRText_A_creature_s_stride_6e5994efd>
-  <RRText_A_deluge_batters_your_e58212955>A deluge batters your foe and nearby creatures within 6 cells for 42 bludgeoning damage. Each wave pushes them up to 2 cells away. Another wave follows every 3 seconds.</RRText_A_deluge_batters_your_e58212955>
+  <RRText_A_deluge_batters_your_e58212955>A deluge batters your foe and nearby creatures within 6 cells for 55 bludgeoning damage. Each wave pushes them up to 2 cells away. Another wave follows every 3 seconds.</RRText_A_deluge_batters_your_e58212955>
   <RRText_A_direct_hit_opens_5dfa76ba8>A direct hit opens a 10-second window for one free Misty Step.</RRText_A_direct_hit_opens_5dfa76ba8>
-  <RRText_A_discordant_melody_fills_adfa66ca1>A discordant melody fills one foe’s mind. It takes 14 psychic damage and flees from you for 4 seconds.</RRText_A_discordant_melody_fills_adfa66ca1>
+  <RRText_A_discordant_melody_fills_adfa66ca1>A discordant melody fills one foe’s mind. It takes 39 psychic damage and flees from you for 4 seconds.</RRText_A_discordant_melody_fills_adfa66ca1>
   <RRText_A_drafted_ally_can_3d4a74ad1>A drafted ally can leap up to 8 cells across open ground every 6 seconds. Its movement speed rises by 75% and its chance to spring traps drops by 75%.</RRText_A_drafted_ally_can_3d4a74ad1>
   <RRText_A_false_mire_covers_baa5cf187>A false mire covers a 5-cell radius. Foes that fail to see through it seek another route and stumble in the mire.</RRText_A_false_mire_covers_baa5cf187>
   <RRText_A_familiar_is_already_ad45b51f4>A familiar is already bound.</RRText_A_familiar_is_already_ad45b51f4>
   <RRText_A_fearsome_phantom_draws_f4d5c1c08>A fearsome phantom draws attacks from as many as five foes within 10 cells at once.</RRText_A_fearsome_phantom_draws_f4d5c1c08>
   <RRText_A_fever_takes_hold_f1a6f19de>A fever takes hold of a living creature you touch. Its movement falls by 25%. A second failed save brings tremors, reducing movement by 40% and manipulation by 20%. A third halves movement and reduces manipulation by 40% for the remaining duration.</RRText_A_fever_takes_hold_f1a6f19de>
-  <RRText_A_fey_trickster_harrows_04b752b73>A fey trickster harrows the nearest enemy for 26 psychic damage every 2 seconds. A failed save leaves the victim stunned for 1 second.</RRText_A_fey_trickster_harrows_04b752b73>
+  <RRText_A_fey_trickster_harrows_04b752b73>A fey trickster harrows the nearest enemy for 39 psychic damage every 2 seconds. A failed save leaves the victim stunned for 1 second.</RRText_A_fey_trickster_harrows_04b752b73>
   <RRText_A_fit_of_helpless_4da6c441a>A fit of helpless laughter leaves one foe unable to move or act. Taking damage ends the fit.</RRText_A_fit_of_helpless_4da6c441a>
-  <RRText_A_flash_of_sunlight_9f433952b>A flash of sunlight deals 22 radiant damage to your foe and other enemies within 3 cells of it.</RRText_A_flash_of_sunlight_9f433952b>
+  <RRText_A_flash_of_sunlight_9f433952b>A flash of sunlight deals 51 radiant damage to your foe and other enemies within 3 cells of it.</RRText_A_flash_of_sunlight_9f433952b>
   <RRText_A_floating_disk_bears_77f0a051a>A floating disk bears the load for a hauler. The creature’s carrying capacity triples for the duration.</RRText_A_floating_disk_bears_77f0a051a>
-  <RRText_A_floating_sword_strikes_5d941cbaf>A floating sword strikes the nearest foe for 35 force damage every 2 seconds. Each strike ignores most armor.</RRText_A_floating_sword_strikes_5d941cbaf>
+  <RRText_A_floating_sword_strikes_5d941cbaf>A floating sword strikes the nearest foe for 49 force damage every 2 seconds. Each strike ignores most armor.</RRText_A_floating_sword_strikes_5d941cbaf>
   <RRText_A_flourish_sweeps_away_30cf8862e>A flourish sweeps away ordinary dirt, blood and other filth. Toxic pollution is unaffected.</RRText_A_flourish_sweeps_away_30cf8862e>
   <RRText_A_foe_with_150_97a2525de>A foe with 150 vitality or less is stunned for up to 24 seconds. A hardier foe is stunned for 6 seconds. A Constitution save ends the effect early.</RRText_A_foe_with_150_97a2525de>
-  <RRText_A_foe_s_deepest_c7505e5a0>A foe’s deepest fear takes shape. It flees from you and takes 18 psychic damage at once and every 3 seconds thereafter.</RRText_A_foe_s_deepest_c7505e5a0>
+  <RRText_A_foe_s_deepest_c7505e5a0>A foe’s deepest fear takes shape. It flees from you and takes 32 psychic damage at once and every 3 seconds thereafter.</RRText_A_foe_s_deepest_c7505e5a0>
   <RRText_A_gale_sweeps_a_c27864ea8>A gale sweeps a 10-cell cone. Creatures caught in it are pushed up to 2 cells away and slowed by half for 3 seconds.</RRText_A_gale_sweeps_a_c27864ea8>
-  <RRText_A_globe_of_flame_657f757d4>A globe of flame deals 12 fire damage every 2 seconds. Between pulses it rolls one cell toward the nearest visible foe within 6 cells.</RRText_A_globe_of_flame_657f757d4>
-  <RRText_A_globe_of_ice_5eb134afc>A globe of ice bursts around your foe. All creatures within 6 cells take 58 cold damage. Those that fail their saves are rooted for 3 seconds.</RRText_A_globe_of_ice_5eb134afc>
+  <RRText_A_globe_of_flame_657f757d4>A globe of flame deals 28 fire damage every 2 seconds. Between pulses it rolls one cell toward the nearest visible foe within 6 cells.</RRText_A_globe_of_flame_657f757d4>
+  <RRText_A_globe_of_ice_5eb134afc>A globe of ice bursts around your foe. All creatures within 6 cells take 87 cold damage. Those that fail their saves are rooted for 3 seconds.</RRText_A_globe_of_ice_5eb134afc>
   <RRText_A_golden_lantern_lights_23231675c>A floating flame lights the surrounding 12 cells for a colony year. It burns without heat, smoke or fuel.</RRText_A_golden_lantern_lights_23231675c>
-  <RRText_A_great_hand_of_9a542684d>A great hand of force pounds the nearest enemy for 24 force damage every 2 seconds. On a failed save the hand pushes or restrains the foe. Use Direct hand to move it or block nearby foes without dealing damage.</RRText_A_great_hand_of_9a542684d>
+  <RRText_A_great_hand_of_9a542684d>A great hand of force pounds the nearest enemy for 40 force damage every 2 seconds. On a failed save the hand pushes or restrains the foe. Use Direct hand to move it or block nearby foes without dealing damage.</RRText_A_great_hand_of_9a542684d>
   <RRText_A_group_prayer_for_c84a5e88b>A group prayer for wounded allies. Learn in Spellbook.</RRText_A_group_prayer_for_c84a5e88b>
   <RRText_A_guide_and_ten_9c39e78b0>A guide and ten companions within 6 cells find safe routes. They avoid traps and walk 40% faster over passable ground.</RRText_A_guide_and_ten_9c39e78b0>
   <RRText_A_healing_aura_follows_457df2f54>A healing aura follows the chosen creature. Every 3 seconds it mends up to 6 points of fresh injuries on the most wounded visible ally within 5 cells, including the bearer.</RRText_A_healing_aura_follows_457df2f54>
@@ -145,47 +145,47 @@
   <RRText_A_new_hostile_ancient_78dd081a6>A new hostile ancient arrives 4–8 cells away wielding the requested legendary weapon. This leaves existing relics and quest characters untouched.</RRText_A_new_hostile_ancient_78dd081a6>
   <RRText_A_pale_ray_deals_a4c43d143>A pale ray deals 10 cold damage and halves your foe's movement speed for 3 seconds.</RRText_A_pale_ray_deals_a4c43d143>
   <RRText_A_phantom_horse_gallops_6e8d77618>A phantom horse gallops at 13 cells per second before modifiers. It carries up to 125 kg, but is less durable than a spirit steed. It can carry a rider in caravans or with Giddy-Up. You may conjure one phantom.</RRText_A_phantom_horse_gallops_6e8d77618>
-  <RRText_A_piercing_note_erupts_579531d3f>A piercing note erupts at a point you choose. Creatures in the area take 22 thunder damage. Structures take 44 blunt damage, even if they occupy several cells.</RRText_A_piercing_note_erupts_579531d3f>
-  <RRText_A_pillar_of_flame_c4d3e4338>A pillar of flame engulfs your foe, dealing 18 fire and 18 radiant damage to the target and other enemies within 4 cells.</RRText_A_pillar_of_flame_c4d3e4338>
+  <RRText_A_piercing_note_erupts_579531d3f>A piercing note erupts at a point you choose. Creatures in the area take 51 thunder damage. Structures take 44 blunt damage, even if they occupy several cells.</RRText_A_piercing_note_erupts_579531d3f>
+  <RRText_A_pillar_of_flame_c4d3e4338>A pillar of flame engulfs your foe, dealing 59 combined fire and radiant damage to the target and other enemies within 4 cells.</RRText_A_pillar_of_flame_c4d3e4338>
   <RRText_A_psychic_blade_can_77889970f>A psychic blade can stun a foe for 3 seconds. Intelligence save negates. Costs 12 neural heat or one psionic die on impact. Recovers in 12 seconds.</RRText_A_psychic_blade_can_77889970f>
   <RRText_A_ring_of_wind_be394a043>A ring of wind shields allies within 4 visible cells, halving damage from hostile ranged attacks.</RRText_A_ring_of_wind_be394a043>
   <RRText_A_rune_conceals_allies_2cf9e10ef>A rune conceals allies within 8 visible cells from magical scans and thought reading.</RRText_A_rune_conceals_allies_2cf9e10ef>
   <RRText_A_sapphire_skywyrm_answers_cf929c913>A sapphire skywyrm answers your call. It hauls with its jaws and soars on two sound wings. Fire breath requires a working jaw and breath sac. While drafted, it breathes fire in a 9-cell cone toward the nearest visible foe every 6 seconds. Each enemy caught in the flames takes 24 fire damage. You can command one dragon at a time.</RRText_A_sapphire_skywyrm_answers_cf929c913>
   <RRText_A_scheduled_event_may_fece407f9>A scheduled event may still be cancelled. Cycles show opportunities, and random events can arise without warning.</RRText_A_scheduled_event_may_fece407f9>
   <RRText_A_shaft_of_searing_9a72ae639>A shaft of searing light descends upon one foe. The light leaves no flame behind.</RRText_A_shaft_of_searing_9a72ae639>
-  <RRText_A_shard_of_ice_7a2ed6182>A shard of ice bursts over your target. The target and all other creatures within 2 cells take 18 cold damage.</RRText_A_shard_of_ice_7a2ed6182>
+  <RRText_A_shard_of_ice_7a2ed6182>A shard of ice bursts over your target. The target and all other creatures within 2 cells take 50 cold damage.</RRText_A_shard_of_ice_7a2ed6182>
   <RRText_A_shell_of_force_e51ae519a>A shell of force surrounds a creature. It blocks incoming and outgoing combat damage. The bearer can still move and work.</RRText_A_shell_of_force_e51ae519a>
   <RRText_A_sickly_ray_gives_b734a5eb6>A sickly ray gives one living foe 15% toxic buildup and slows it for 3 seconds. Poison and toxic defenses reduce the exposure.</RRText_A_sickly_ray_gives_b734a5eb6>
   <RRText_A_sickly_ray_saps_bb8c8859a>A sickly ray saps a foe’s strength. Its direct physical melee attacks deal half damage.</RRText_A_sickly_ray_saps_bb8c8859a>
   <RRText_A_slashing_hit_can_6b2d9aa6d>A slashing hit can halve movement for 4 seconds. Recharges in 6 seconds.</RRText_A_slashing_hit_can_6b2d9aa6d>
-  <RRText_A_spark_blossoms_into_1b5049f24>A spark blossoms into a roaring ball of flame. Each creature in the area takes 34 fire damage. The ground can catch fire, and the flames can spread.</RRText_A_spark_blossoms_into_1b5049f24>
+  <RRText_A_spark_blossoms_into_1b5049f24>A spark blossoms into a roaring ball of flame. Each creature in the area takes 68 fire damage. The ground can catch fire, and the flames can spread.</RRText_A_spark_blossoms_into_1b5049f24>
   <RRText_A_spark_of_unpredictable_8fcb00a5e>A spark of unpredictable magic deals 10 acid, cold, fire, lightning or thunder damage. Each cast has a one-in-eight chance to deal double damage.</RRText_A_spark_of_unpredictable_8fcb00a5e>
-  <RRText_A_spectral_guardian_strikes_51ccf8a19>A spectral guardian strikes the nearest enemy for 28 radiant damage every 2 seconds. It vanishes after three attacks.</RRText_A_spectral_guardian_strikes_51ccf8a19>
+  <RRText_A_spectral_guardian_strikes_51ccf8a19>A spectral guardian strikes the nearest enemy for 50 radiant damage every 2 seconds. It vanishes after three attacks.</RRText_A_spectral_guardian_strikes_51ccf8a19>
   <RRText_A_spectral_hand_brings_8ffe86415>A spectral hand brings you a loose item you can see. It carries up to 5 kg from a stack and leaves the rest in place. You cannot take corpses, forbidden goods, burning items or supplies reserved for a job.</RRText_A_spectral_hand_brings_8ffe86415>
-  <RRText_A_spectral_pack_lashes_de0dbbfec>A spectral pack lashes out at enemies for 13 slashing damage every 2 seconds. These spirits leave no bodies.</RRText_A_spectral_pack_lashes_de0dbbfec>
+  <RRText_A_spectral_pack_lashes_de0dbbfec>A spectral pack lashes out at enemies for 26 slashing damage every 2 seconds. These spirits leave no bodies.</RRText_A_spectral_pack_lashes_de0dbbfec>
   <RRText_A_spectral_weapon_fights_2f607b96c>A spectral weapon fights alongside you. Learn in Spellbook.</RRText_A_spectral_weapon_fights_2f607b96c>
-  <RRText_A_sphere_of_caustic_9b852bc77>A sphere of caustic fluid bursts around your foe. The target and each other creature within 4 cells take 40 acid damage.</RRText_A_sphere_of_caustic_9b852bc77>
+  <RRText_A_sphere_of_caustic_9b852bc77>A sphere of caustic fluid bursts around your foe. The target and each other creature within 4 cells take 72 acid damage.</RRText_A_sphere_of_caustic_9b852bc77>
   <RRText_A_sphere_of_stillness_95ad8d134>A sphere of stillness prevents spellcasting inside it. Every 2 seconds it interrupts ongoing casts and ends the concentration of other casters inside the sphere. Existing non-concentration magic persists.</RRText_A_sphere_of_stillness_95ad8d134>
-  <RRText_A_spike_of_pain_7b7afd66c>A spike of pain deals 24 psychic damage and strips magical concealment from your foe.</RRText_A_spike_of_pain_7b7afd66c>
+  <RRText_A_spike_of_pain_7b7afd66c>A spike of pain deals 55 psychic damage and strips magical concealment from your foe.</RRText_A_spike_of_pain_7b7afd66c>
   <RRText_A_spirit_horse_answers_adfc0c904>A spirit horse answers your call. It hauls up to 210 kg and fights beside you when drafted. It can carry a rider in caravans or with Giddy-Up. You may have one such steed.</RRText_A_spirit_horse_answers_adfc0c904>
   <RRText_A_spirit_takes_the_85c495b28>A spirit takes the form of a cat and follows you. While it stays within 5 cells, you gain +10% Sight. You can have one familiar at a time.</RRText_A_spirit_takes_the_85c495b28>
   <RRText_A_stone_vault_lies_f7fcba001>A stone vault lies at the end of an old trade road. Follow the torches through its galleries to the strongroom. Beware of ambushes.</RRText_A_stone_vault_lies_f7fcba001>
-  <RRText_A_storm_of_flame_200d4ac57>A storm of flame sweeps through your foe and each creature within 7 cells, dealing 66 fire damage. Fires can spread beyond the storm.</RRText_A_storm_of_flame_200d4ac57>
-  <RRText_A_streak_of_green_531e8c666>A streak of green acid washes over your foe in two successive splashes, each dealing 14 acid damage.</RRText_A_streak_of_green_531e8c666>
-  <RRText_A_stroke_of_lightning_3bf0f4425>A stroke of lightning leaps from your hand to the chosen point. Each creature along the line takes 38 lightning damage.</RRText_A_stroke_of_lightning_3bf0f4425>
+  <RRText_A_storm_of_flame_200d4ac57>A storm of flame sweeps through your foe and each creature within 7 cells, dealing 92 fire damage. Fires can spread beyond the storm.</RRText_A_storm_of_flame_200d4ac57>
+  <RRText_A_streak_of_green_531e8c666>A streak of green acid washes over your foe in two successive splashes, each dealing 32 acid damage.</RRText_A_streak_of_green_531e8c666>
+  <RRText_A_stroke_of_lightning_3bf0f4425>A stroke of lightning leaps from your hand to the chosen point. Each creature along the line takes 76 lightning damage.</RRText_A_stroke_of_lightning_3bf0f4425>
   <RRText_A_successful_cast_consumes_1632212cd>A successful cast consumes</RRText_A_successful_cast_consumes_1632212cd>
-  <RRText_A_sudden_hailstorm_pelts_3f5f09f85>A sudden hailstorm pelts the area with shards of ice. Each creature there takes 32 cold damage and staggers for 3 seconds.</RRText_A_sudden_hailstorm_pelts_3f5f09f85>
+  <RRText_A_sudden_hailstorm_pelts_3f5f09f85>A sudden hailstorm pelts the area with shards of ice. Each creature there takes 58 cold damage and staggers for 3 seconds.</RRText_A_sudden_hailstorm_pelts_3f5f09f85>
   <RRText_A_surge_of_life_6dca58e01>A surge of life closes a creature’s wounds and cures blood loss, common diseases, poisons and ailments of sight or hearing.</RRText_A_surge_of_life_6dca58e01>
-  <RRText_A_swarm_of_biting_420c896ea>A swarm of biting insects deals 18 piercing damage every 2 seconds. A failed save also slows movement for 2 seconds.</RRText_A_swarm_of_biting_420c896ea>
-  <RRText_A_thin_green_ray_c052d2fc1>A thin green ray tears into one creature for 88 force damage. Alternatively, breach a wall, door or rock face for ten times that damage. Removing supports may collapse a roof. Possessions and bodies remain intact.</RRText_A_thin_green_ray_c052d2fc1>
-  <RRText_A_touch_of_grave_e3309009c>A touch of grave magic deals 28 necrotic damage to a foe, bypassing armor.</RRText_A_touch_of_grave_e3309009c>
+  <RRText_A_swarm_of_biting_420c896ea>A swarm of biting insects deals 30 piercing damage every 2 seconds. A failed save also slows movement for 2 seconds.</RRText_A_swarm_of_biting_420c896ea>
+  <RRText_A_thin_green_ray_c052d2fc1>A thin green ray tears into one creature for 132 force damage. Alternatively, breach a wall, door or rock face for 880 damage at rank 6, plus 140 per higher rank. Removing supports may collapse a roof. Possessions and bodies remain intact.</RRText_A_thin_green_ray_c052d2fc1>
+  <RRText_A_touch_of_grave_e3309009c>A touch of grave magic deals 78 necrotic damage to a foe, bypassing armor.</RRText_A_touch_of_grave_e3309009c>
   <RRText_A_transformed_target_uses_7bf981140>A transformed target uses its form's remaining vitality. Otherwise use the same internal vitality pool as incoming damage: 50 base vitality plus class hit points, including Tough and Fortitude, divided by the Constitution damage factor, then multiplied by body health scale and the fraction of health remaining.</RRText_A_transformed_target_uses_7bf981140>
   <RRText_A_veil_of_slumber_46d8451bf>A veil of slumber settles over foes within 3 cells of your target. A sleeping creature cannot act and wakes when it takes damage.</RRText_A_veil_of_slumber_46d8451bf>
   <RRText_A_vision_of_terror_7f6aab588>A vision of terror sends your target and nearby foes within 4 cells fleeing from you.</RRText_A_vision_of_terror_7f6aab588>
   <RRText_A_ward_turns_aside_31f8141d8>A ward turns aside 75% of damage dealt by hostile pawns. Attacking or beginning a spell ends the ward.</RRText_A_ward_turns_aside_31f8141d8>
   <RRText_A_watch_rune_warns_31b74c7ba>A watch rune warns you when a hostile creature is visible within 10 cells. It sounds at most once every 30 seconds.</RRText_A_watch_rune_warns_31b74c7ba>
   <RRText_A_wave_of_healing_89a6cbcdb>A wave of healing washes over one creature and all allies within 16 cells of it. It also cures blood loss, common diseases, poisoning and ailments of sight or hearing.</RRText_A_wave_of_healing_89a6cbcdb>
-  <RRText_A_wave_of_thunder_7875039ed>A wave of thunder sweeps out from you in a 4-cell cone. Each creature in its path takes 16 thunder damage and is pushed up to 2 cells away.</RRText_A_wave_of_thunder_7875039ed>
+  <RRText_A_wave_of_thunder_7875039ed>A wave of thunder sweeps out from you in a 4-cell cone. Each creature in its path takes 45 thunder damage and is pushed up to 2 cells away.</RRText_A_wave_of_thunder_7875039ed>
   <RRText_A_weapon_hit_raises_a9d5f076a>A weapon hit raises your next spell save DC against that foe by 3 for up to 10s.</RRText_A_weapon_hit_raises_a9d5f076a>
   <RRText_A_winged_celestial_lion_b37320783>A winged celestial lion answers your call. It mends up to 10 points of injury on a nearby ally every 12 seconds. Draft it to fight with fang and claw or fly up to 15 cells. A badly wounded wing grounds it.</RRText_A_winged_celestial_lion_b37320783>
   <RRText_A_wolf_pads_out_07520c8cc>A wolf pads out of the wilds to join your pack. It carries supplies and tears into foes with its fangs and claws. It cannot wear gear.</RRText_A_wolf_pads_out_07520c8cc>
@@ -311,7 +311,7 @@
   <RRText_An_active_trunk_gene_cbcc1b6b6>An active trunk gene increases carrying capacity by 25%. Use Keen Smell to reveal hidden enemies within {0} cells for 30 seconds.</RRText_An_active_trunk_gene_cbcc1b6b6>
   <RRText_An_artifact_a_hostile_6fdfc97c6>An artifact · a hostile owner brings a legendary weapon</RRText_An_artifact_a_hostile_6fdfc97c6>
   <RRText_An_earth_elemental_already_a4dc20f4d>An earth elemental already serves you</RRText_An_earth_elemental_already_a4dc20f4d>
-  <RRText_An_elemental_of_frost_b3bdf3cc2>An elemental of frost seizes the nearest foe every 2 seconds. It deals 22 cold damage and grips the foe for 2 seconds on a failed save.</RRText_An_elemental_of_frost_b3bdf3cc2>
+  <RRText_An_elemental_of_frost_b3bdf3cc2>An elemental of frost seizes the nearest foe every 2 seconds. It deals 36 cold damage and grips the foe for 2 seconds on a failed save.</RRText_An_elemental_of_frost_b3bdf3cc2>
   <RRText_An_equipped_melee_weapon_297e06898>An equipped melee weapon adds {0} damage every 6s. Down or kill a foe with that weapon to refresh the bonus immediately.</RRText_An_equipped_melee_weapon_297e06898>
   <RRText_An_intangible_shelter_keeps_c3ee57c3c>An intangible shelter keeps allies at 21°C, halves incoming ranged damage and grants 15 temporary HP every 6 seconds to allies within 4 visible cells. Each grant lasts 12 seconds. It leaves the roof and walls unchanged.</RRText_An_intangible_shelter_keeps_c3ee57c3c>
   <RRText_An_invested_score_would_716d868a5>An invested score would exceed its cap. Rearrange scores or refund ASI first.</RRText_An_invested_score_would_716d868a5>
@@ -320,7 +320,7 @@
   <RRText_An_otherworldly_mind_reveals_9ba8d8edd>An otherworldly mind reveals seven days of scheduled events, including factions, points and arrival methods where known. You may also inspect the ten most powerful foes on this map.</RRText_An_otherworldly_mind_reveals_9ba8d8edd>
   <RRText_An_overlapping_animal_has_de0080852>An overlapping animal has no unique provider. Bestiary will skip this species.</RRText_An_overlapping_animal_has_de0080852>
   <RRText_An_unseen_bell_tolls_1f03603d6>An unseen bell tolls for one foe. It takes 10 necrotic damage, or 16 if it has already lost health.</RRText_An_unseen_bell_tolls_1f03603d6>
-  <RRText_An_unseen_watchdog_reveals_ad651f8d7>An unseen watchdog reveals hidden threats and warns you once when an enemy comes within 10 cells. It bites the nearest enemy within reach for 22 piercing damage every 2 seconds.</RRText_An_unseen_watchdog_reveals_ad651f8d7>
+  <RRText_An_unseen_watchdog_reveals_ad651f8d7>An unseen watchdog reveals hidden threats and warns you once when an enemy comes within 10 cells. It bites the nearest enemy within reach for 40 piercing damage every 2 seconds.</RRText_An_unseen_watchdog_reveals_ad651f8d7>
   <RRText_An_unwritten_seal_c79d9dcf8>An unwritten seal</RRText_An_unwritten_seal_c79d9dcf8>
   <RRText_Anatomical_Insight_abb936e21>Anatomical Insight</RRText_Anatomical_Insight_abb936e21>
   <RRText_Anatomy_41570b18c>Anatomy</RRText_Anatomy_41570b18c>
@@ -570,7 +570,7 @@
   <RRText_Blacksmith72_795d3976f>Blacksmith72</RRText_Blacksmith72_795d3976f>
   <RRText_Blade_Barrier_961bef80a>Blade Barrier</RRText_Blade_Barrier_961bef80a>
   <RRText_Blade_Ward_e88ee7333>Blade Ward</RRText_Blade_Ward_e88ee7333>
-  <RRText_Blades_follow_you_dealing_1c52267b8>Blades follow you, dealing 12 cutting damage each second to enemies within 3 cells. Use Place blades to anchor them within 18 cells, where they also cut allies. Recall them at will.</RRText_Blades_follow_you_dealing_1c52267b8>
+  <RRText_Blades_follow_you_dealing_1c52267b8>Blades follow you, dealing 18 cutting damage each second to enemies within 3 cells. Use Place blades to anchor them within 18 cells, where they also cut allies. Recall them at will.</RRText_Blades_follow_you_dealing_1c52267b8>
   <RRText_Blast_visible_enemies_within_af5bd0663>Blast visible enemies within seven cells for 45 blunt damage once per day. A Strength save halves damage.</RRText_Blast_visible_enemies_within_af5bd0663>
   <RRText_Blast_visible_hostiles_within_0cb5de4ea>Blast visible hostiles within 7 cells for 45 blunt damage. A successful Strength save halves damage.</RRText_Blast_visible_hostiles_within_0cb5de4ea>
   <RRText_Bless_caac95b51>Bless</RRText_Bless_caac95b51>
@@ -825,7 +825,7 @@
   <RRText_Choose_a_tradeable_item_90973689d>Choose a tradeable item to appear near you. You may ask for one stack. Special objects with quest or owner data are excluded.</RRText_Choose_a_tradeable_item_90973689d>
   <RRText_Choose_a_working_bench_36861e30c>Choose a working bench with a production bill. You gather the ingredients as usual, then finish the work in an instant using your skill. You may resume your own unfinished work. If interrupted, return to the same bill within one day.</RRText_Choose_a_working_bench_36861e30c>
   <RRText_Choose_a_world_tile_580beb2d5>Choose a world tile.</RRText_Choose_a_world_tile_580beb2d5>
-  <RRText_Choose_acid_cold_fire_1e0751280>Choose acid, cold, fire, lightning or thunder. A drafted ally can exhale that element every 6 seconds in a 6-cell cone. Each creature in the cone takes 20 damage, including allies.</RRText_Choose_acid_cold_fire_1e0751280>
+  <RRText_Choose_acid_cold_fire_1e0751280>Choose acid, cold, fire, lightning or thunder. A drafted ally can exhale that element every 6 seconds in a 6-cell cone. Each creature in the cone takes 46 damage, including allies.</RRText_Choose_acid_cold_fire_1e0751280>
   <RRText_Choose_an_adjacent_ally_c26d03b15>Choose an adjacent ally before selecting your destination. If either landing is blocked, you keep the spell slot.</RRText_Choose_an_adjacent_ally_c26d03b15>
   <RRText_Choose_an_element_while_74fec066b>Choose an element while undrafted and out of combat. A melee hit deals 6 extra damage of this type once per second, rising to 12 at rank 17.</RRText_Choose_an_element_while_74fec066b>
   <RRText_Choose_an_empty_cell_86cd45615>Choose an empty cell beside a foe. The spell favors enemies closest to that cell.</RRText_Choose_an_empty_cell_86cd45615>
@@ -1374,7 +1374,7 @@
   <RRText_Evasion_bce8cf990>Evasion</RRText_Evasion_bce8cf990>
   <RRText_Evasive_Retreat_7de273edf>Evasive Retreat</RRText_Evasive_Retreat_7de273edf>
   <RRText_Every_12_seconds_mend_37c237c3d>Every 12 seconds, mend up to 10 points of fresh wounds on a visible ally within 6 cells. Downed allies take priority.</RRText_Every_12_seconds_mend_37c237c3d>
-  <RRText_Every_2_seconds_the_c4bf11c9c>Every 2 seconds the air yanks creatures upward and drops them for 20 blunt damage. A failed save knocks them prone for 1.5 seconds.</RRText_Every_2_seconds_the_c4bf11c9c>
+  <RRText_Every_2_seconds_the_c4bf11c9c>Every 2 seconds the air yanks creatures upward and drops them for 28 blunt damage. A failed save knocks them prone for 1.5 seconds.</RRText_Every_2_seconds_the_c4bf11c9c>
   <RRText_Every_2_seconds_a_a611c7b92>Every 2 seconds, a wash of colored light tests each enemy in the area. A failed save strips magical concealment and increases the next direct hit by half for 2 seconds.</RRText_Every_2_seconds_a_a611c7b92>
   <RRText_Every_2_seconds_you_823b5a7a4>Every 2 seconds, you can move the cloud up to 12 cells within range at no cost.</RRText_Every_2_seconds_you_823b5a7a4>
   <RRText_Every_6_seconds_a_c31012c10>Every 6 seconds, a melee hit deals an extra 25–75% damage.</RRText_Every_6_seconds_a_c31012c10>
@@ -1548,7 +1548,7 @@
   <RRText_For_60_seconds_grow_88a6a781b>For 60 seconds grow larger, deal 40% more melee damage, move 25% faster and carry 50% more.</RRText_For_60_seconds_grow_88a6a781b>
   <RRText_For_8_colony_hours_95461daf6>For 8 colony hours, darkness no longer imposes personal light penalties on the creature.</RRText_For_8_colony_hours_95461daf6>
   <RRText_Forage_more_on_the_5d1aad925>Forage more on the road and spring fewer traps.</RRText_Forage_more_on_the_5d1aad925>
-  <RRText_Forbid_a_foe_from_8ad5f3cfa>Forbid a foe from striking its enemies for 60 seconds. Once every 6 seconds, the next direct sharp or blunt hit is thwarted and the offender takes 24 psychic damage. Remove Curse lifts the prohibition.</RRText_Forbid_a_foe_from_8ad5f3cfa>
+  <RRText_Forbid_a_foe_from_8ad5f3cfa>Forbid a foe from striking its enemies for 60 seconds. Once every 6 seconds, the next direct sharp or blunt hit is thwarted and the offender takes 40 psychic damage. Remove Curse lifts the prohibition.</RRText_Forbid_a_foe_from_8ad5f3cfa>
   <RRText_Forbiddance_e22efbd6d>Forbiddance</RRText_Forbiddance_e22efbd6d>
   <RRText_Forcecage_0f5e7450e>Forcecage</RRText_Forcecage_0f5e7450e>
   <RRText_Forceful_c82db04ac>Forceful</RRText_Forceful_c82db04ac>
@@ -1560,7 +1560,7 @@
   <RRText_Foresight_b307e9b31>Foresight</RRText_Foresight_b307e9b31>
   <RRText_Foresight_0_foresees_1_d7425387c>Foresight · {0} foresees {1} · {2}</RRText_Foresight_0_foresees_1_d7425387c>
   <RRText_Forest_f41c4e4da>Forest</RRText_Forest_f41c4e4da>
-  <RRText_Forest_spirits_batter_enemies_4e4aa9070>Forest spirits batter enemies for 16 force damage every 2 seconds. A failed save also briefly roots the victim.</RRText_Forest_spirits_batter_enemies_4e4aa9070>
+  <RRText_Forest_spirits_batter_enemies_4e4aa9070>Forest spirits batter enemies for 29 force damage every 2 seconds. A failed save also briefly roots the victim.</RRText_Forest_spirits_batter_enemies_4e4aa9070>
   <RRText_Form_80446347e>Form</RRText_Form_80446347e>
   <RRText_Form_permits_casting_c1351d3af>Form permits casting</RRText_Form_permits_casting_c1351d3af>
   <RRText_Fortify_a_creature_and_9396440c6>Fortify a creature and up to two nearby allies within 5 cells of it. Each gains 18 temporary HP. A stronger grant takes precedence.</RRText_Fortify_a_creature_and_9396440c6>
@@ -1574,7 +1574,7 @@
   <RRText_Free_step_8c227b626>Free step</RRText_Free_step_8c227b626>
   <RRText_Freedom_of_Movement_9c614e967>Freedom of Movement</RRText_Freedom_of_Movement_9c614e967>
   <RRText_Freezing_Sphere_defd526cf>Freezing Sphere</RRText_Freezing_Sphere_defd526cf>
-  <RRText_Freezing_air_surges_toward_04070097d>Freezing air surges toward your foe in a 12-cell cone. Creatures in its path take 48 cold damage and stagger for 4 seconds.</RRText_Freezing_air_surges_toward_04070097d>
+  <RRText_Freezing_air_surges_toward_04070097d>Freezing air surges toward your foe in a 12-cell cone. Creatures in its path take 79 cold damage and stagger for 4 seconds.</RRText_Freezing_air_surges_toward_04070097d>
   <RRText_Freezing_rain_shrouds_the_6b9c55f94>Freezing rain shrouds the area in smoke and tests footing every 2 seconds. A creature that slips falls prone for 1 second.</RRText_Freezing_rain_shrouds_the_6b9c55f94>
   <RRText_Frenzy_c095734e9>Frenzy</RRText_Frenzy_c095734e9>
   <RRText_Friendly_fire_Check_the_73fee7591>Friendly fire · Check the highlighted area before casting.</RRText_Friendly_fire_Check_the_73fee7591>
@@ -1589,7 +1589,7 @@
   <RRText_From_level_6_the_219345625>From level 6, the recipient moves 40% faster for 6 seconds.</RRText_From_level_6_the_219345625>
   <RRText_Frost_6032a672e>Frost</RRText_Frost_6032a672e>
   <RRText_Frost_breath_164da8e5b>Frost breath</RRText_Frost_breath_164da8e5b>
-  <RRText_Frost_spirits_circle_you_c27ce8628>Frost spirits circle you, following as you move. Once per second, when you hit an enemy within the circle with a weapon, the spirits deal 19 extra cold damage. Every 2 seconds, enemies in the circle must save or move at half speed for 2 seconds.</RRText_Frost_spirits_circle_you_c27ce8628>
+  <RRText_Frost_spirits_circle_you_c27ce8628>Frost spirits circle you, following as you move. Once per second, when you hit an enemy within the circle with a weapon, the spirits deal 34 extra cold damage. Every 2 seconds, enemies in the circle must save or move at half speed for 2 seconds.</RRText_Frost_spirits_circle_you_c27ce8628>
   <RRText_Frostbite_58f60e582>Frostbite</RRText_Frostbite_58f60e582>
   <RRText_Frost_s_Chill_934f0fd95>Frost’s Chill</RRText_Frost_s_Chill_934f0fd95>
   <RRText_Fuel_0_e6bd81c4d>Fuel · {0}</RRText_Fuel_0_e6bd81c4d>
@@ -1672,7 +1672,7 @@
   <RRText_Guarded_Mind_59e1c0cc3>Guarded Mind</RRText_Guarded_Mind_59e1c0cc3>
   <RRText_Guardian_6809e8745>Guardian</RRText_Guardian_6809e8745>
   <RRText_Guardian_of_Faith_6f0c46b99>Guardian of Faith</RRText_Guardian_of_Faith_6f0c46b99>
-  <RRText_Guardian_spirits_circle_you_9ca41d51a>Guardian spirits circle you. Each second, they deal 5 radiant damage to every enemy within 4 cells of you.</RRText_Guardian_spirits_circle_you_9ca41d51a>
+  <RRText_Guardian_spirits_circle_you_9ca41d51a>Guardian spirits circle you. Each second, they deal 10 radiant damage to every enemy within 4 cells of you.</RRText_Guardian_spirits_circle_you_9ca41d51a>
   <RRText_Guarding_3079d60c5>Guarding</RRText_Guarding_3079d60c5>
   <RRText_Guards_and_Wards_fc3dc2a0a>Guards and Wards</RRText_Guards_and_Wards_fc3dc2a0a>
   <RRText_Guidance_b5e0b544d>Guidance</RRText_Guidance_b5e0b544d>
@@ -1760,7 +1760,7 @@
   <RRText_Heat_Metal_63229fae3>Heat Metal</RRText_Heat_Metal_63229fae3>
   <RRText_Heatstroke_7886518d3>Heatstroke</RRText_Heatstroke_7886518d3>
   <RRText_Heavenly_Wings_30eafd870>Heavenly Wings</RRText_Heavenly_Wings_30eafd870>
-  <RRText_Heavenly_light_deals_30_27c3c492b>Heavenly light deals 30 radiant damage to foes every 2 seconds. Each pulse also heals up to 10 fresh injury points on a wounded ally in the light.</RRText_Heavenly_light_deals_30_27c3c492b>
+  <RRText_Heavenly_light_deals_30_27c3c492b>Heavenly light deals 42 radiant damage to foes every 2 seconds. Each pulse also heals up to 10 fresh injury points on a wounded ally in the light.</RRText_Heavenly_light_deals_30_27c3c492b>
   <RRText_Heavily_Armored_05243f508>Heavily Armored</RRText_Heavily_Armored_05243f508>
   <RRText_Heavy_Armor_Master_ce3311df4>Heavy Armor Master</RRText_Heavy_Armor_Master_ce3311df4>
   <RRText_Heavy_hit_20_damage_a129b0b5f>Heavy hit · 20+ damage</RRText_Heavy_hit_20_damage_a129b0b5f>
@@ -1928,8 +1928,8 @@
   <RRText_Innate_Always_prepared_4404986c2>Innate · Always prepared</RRText_Innate_Always_prepared_4404986c2>
   <RRText_Inner_Radiance_61929af52>Inner Radiance</RRText_Inner_Radiance_61929af52>
   <RRText_Inscribe_b4aec3eb5>Inscribe</RRText_Inscribe_b4aec3eb5>
-  <RRText_Inscribe_a_single_use_d882d0ae1>Inscribe a single-use trap. Choose a trigger and a symbol of pain or store a prepared attack for one additional rank 1 slot. Pain deals 48 psychic damage and stuns foes within 6 cells for 4 seconds. A Constitution save halves damage and prevents the stun.</RRText_Inscribe_a_single_use_d882d0ae1>
-  <RRText_Inscribe_a_trap_within_94e004235>Inscribe a trap within 2 cells of its intended victims. Choose a trigger and a burst of 36 radiant damage, halved on a Dexterity save, or store a prepared attack for one additional rank 1 slot. The first activation consumes the rune.</RRText_Inscribe_a_trap_within_94e004235>
+  <RRText_Inscribe_a_single_use_d882d0ae1>Inscribe a single-use trap. Choose a trigger and a symbol of pain or store a prepared attack for one additional rank 1 slot. Pain deals 67 psychic damage and stuns foes within 6 cells for 4 seconds. A Constitution save halves damage and prevents the stun.</RRText_Inscribe_a_single_use_d882d0ae1>
+  <RRText_Inscribe_a_trap_within_94e004235>Inscribe a trap within 2 cells of its intended victims. Choose a trigger and a burst of 72 radiant damage, halved on a Dexterity save, or store a prepared attack for one additional rank 1 slot. The first activation consumes the rune.</RRText_Inscribe_a_trap_within_94e004235>
   <RRText_Inscribe_an_apparition_Select_89b5aba0c>Inscribe an apparition. Select the rune to choose its appearance and trigger. When triggered it draws attacks within 8 cells for 30 seconds.</RRText_Inscribe_an_apparition_Select_89b5aba0c>
   <RRText_Insect_Plague_246c1d269>Insect Plague</RRText_Insect_Plague_246c1d269>
   <RRText_Inside_an_antimagic_field_b3fd03ef8>Inside an antimagic field</RRText_Inside_an_antimagic_field_b3fd03ef8>
@@ -2053,7 +2053,7 @@
   <RRText_Level_0_8051c09f7>Level {0}</RRText_Level_0_8051c09f7>
   <RRText_Levitate_1044953c1>Levitate</RRText_Levitate_1044953c1>
   <RRText_Life_d438aa800>Life</RRText_Life_d438aa800>
-  <RRText_Life_drains_from_every_6b6d111cc>Life drains from every creature within 7 cells of your foe, dealing 48 necrotic damage. Allies are vulnerable.</RRText_Life_drains_from_every_6b6d111cc>
+  <RRText_Life_drains_from_every_6b6d111cc>Life drains from every creature within 7 cells of your foe, dealing 72 necrotic damage. Allies are vulnerable.</RRText_Life_drains_from_every_6b6d111cc>
   <RRText_Life_stage_07da38b9e>Life stage</RRText_Life_stage_07da38b9e>
   <RRText_Lifedrinker_06b099188>Lifedrinker</RRText_Lifedrinker_06b099188>
   <RRText_Life_s_deeds_0_0c3f19065>Life’s deeds · {0} kills · {1} patients tended</RRText_Life_s_deeds_0_0c3f19065>
@@ -2061,7 +2061,7 @@
   <RRText_Lift_Geas_Hex_Bane_87bfa9bf4>Lift Geas, Hex, Bane and Bestow Curse. Break the target’s concentration and end control spells currently maintained on it. This does not remove implants or ordinary illnesses.</RRText_Lift_Geas_Hex_Bane_87bfa9bf4>
   <RRText_Lift_an_ally_just_efbc8d071>Lift an ally just out of reach. Adjacent melee attacks from hostile pawns miss the target, but its movement speed is halved.</RRText_Lift_an_ally_just_efbc8d071>
   <RRText_Light_a36ef8aba>Light</RRText_Light_a36ef8aba>
-  <RRText_Light_erupts_around_your_82cc45f96>Light erupts around your foe. The target and other enemies within 8 cells take 54 radiant damage and are stunned for 3 seconds.</RRText_Light_erupts_around_your_82cc45f96>
+  <RRText_Light_erupts_around_your_82cc45f96>Light erupts around your foe. The target and other enemies within 8 cells take 70 radiant damage and are stunned for 3 seconds.</RRText_Light_erupts_around_your_82cc45f96>
   <RRText_Light_illuminates_an_area_ef50d4726>Light illuminates an area. Healing Hands mends wounds by touch. At level 3, Celestial Revelation grants a bonus strike every 6 seconds and</RRText_Light_illuminates_an_area_ef50d4726>
   <RRText_Lighten_the_steps_of_f0861c2b9>Lighten the steps of a creature and four nearby allies within 4 cells. They spring no traps and recover from stagger 75% sooner.</RRText_Lighten_the_steps_of_f0861c2b9>
   <RRText_Lightly_Armored_8874c13af>Lightly Armored</RRText_Lightly_Armored_8874c13af>
@@ -2070,8 +2070,8 @@
   <RRText_Lightning_Bolt_be2d99460>Lightning Bolt</RRText_Lightning_Bolt_be2d99460>
   <RRText_Lightning_ancestry_6bebe384f>Lightning ancestry</RRText_Lightning_ancestry_6bebe384f>
   <RRText_Lightning_leaps_from_your_5477886ad>Lightning leaps from your hand, dealing 12 lightning damage and preventing reactions for 6 seconds.</RRText_Lightning_leaps_from_your_5477886ad>
-  <RRText_Lightning_strikes_your_foe_12a1ab11c>Lightning strikes your foe and creatures within 2 cells for 18 lightning damage. A fresh bolt falls every 3 seconds. The primary target must be outdoors.</RRText_Lightning_strikes_your_foe_12a1ab11c>
-  <RRText_Lightning_strikes_your_foe_6963a1fba>Lightning strikes your foe and forks to up to three other enemies within 6 cells of it. Each takes 54 lightning damage.</RRText_Lightning_strikes_your_foe_6963a1fba>
+  <RRText_Lightning_strikes_your_foe_12a1ab11c>Lightning strikes your foe and creatures within 2 cells for 36 lightning damage. A fresh bolt falls every 3 seconds. The primary target must be outdoors.</RRText_Lightning_strikes_your_foe_12a1ab11c>
+  <RRText_Lightning_strikes_your_foe_6963a1fba>Lightning strikes your foe and forks to up to three other enemies within 6 cells of it. Each takes 81 lightning damage.</RRText_Lightning_strikes_your_foe_6963a1fba>
   <RRText_Limit_Overchannel_to_one_ca0c0cb81>Limit Overchannel to one safe use each day. With this off, each extra use burns you for 8 more damage than the last until the safe use returns.</RRText_Limit_Overchannel_to_one_ca0c0cb81>
   <RRText_Link_to_a_foe_d3af164ad>Link to a foe for 30 seconds and deal 10 psychic damage once per day. Improve social impact and learning.</RRText_Link_to_a_foe_d3af164ad>
   <RRText_Link_to_a_visible_c960082e9>Link to a visible enemy for 30 seconds and deal 10 psychic damage. From level 14, your summoned aberration on this map heals up to 20 injury points and the link deals 24 damage instead.</RRText_Link_to_a_visible_c960082e9>
@@ -2118,7 +2118,7 @@
   <RRText_Magic_Initiate_1656b0d45>Magic Initiate</RRText_Magic_Initiate_1656b0d45>
   <RRText_Magic_Jar_7a3b8c614>Magic Jar</RRText_Magic_Jar_7a3b8c614>
   <RRText_Magic_Missile_dc2f718d5>Magic Missile</RRText_Magic_Missile_dc2f718d5>
-  <RRText_Magic_Missile_21_force_b1cc95ac0>Magic Missile · 21 force to each foe · +1 slot</RRText_Magic_Missile_21_force_b1cc95ac0>
+  <RRText_Magic_Missile_21_force_b1cc95ac0>Magic Missile · {0} force to each foe · +1 slot</RRText_Magic_Missile_21_force_b1cc95ac0>
   <RRText_Magic_Mouth_8d30c8703>Magic Mouth</RRText_Magic_Mouth_8d30c8703>
   <RRText_Magic_Mouth_e5954a174>Magic Mouth ·</RRText_Magic_Mouth_e5954a174>
   <RRText_Magic_Mouth_spoken_message_297d6bb70>Magic Mouth · spoken message</RRText_Magic_Mouth_spoken_message_297d6bb70>
@@ -2201,7 +2201,7 @@
   <RRText_Message_delivered_9dc37d134>Message delivered</RRText_Message_delivered_9dc37d134>
   <RRText_Metamagic_864789f17>Metamagic</RRText_Metamagic_864789f17>
   <RRText_Meteor_Swarm_6b2079745>Meteor Swarm</RRText_Meteor_Swarm_6b2079745>
-  <RRText_Meteors_converge_on_your_e15d83da1>Meteors converge on your foe. Every creature within 8 cells takes 80 fire and 80 bludgeoning damage. The impacts kindle fires.</RRText_Meteors_converge_on_your_e15d83da1>
+  <RRText_Meteors_converge_on_your_e15d83da1>Meteors converge on your foe. Every creature within 8 cells takes 100 fire and 100 bludgeoning damage. The impacts kindle fires.</RRText_Meteors_converge_on_your_e15d83da1>
   <RRText_Mimic_3f27eab30>Mimic</RRText_Mimic_3f27eab30>
   <RRText_Mimic_2369757af>Mimic!</RRText_Mimic_2369757af>
   <RRText_Mind_Blank_dce443bac>Mind Blank</RRText_Mind_Blank_dce443bac>
@@ -2284,7 +2284,7 @@
   <RRText_Muffalo_82aed3954>Muffalo</RRText_Muffalo_82aed3954>
   <RRText_Muffalo_Bison_Yak_469edd21e>Muffalo Bison Yak</RRText_Muffalo_Bison_Yak_469edd21e>
   <RRText_Multiattack_Defense_0aa45eb85>Multiattack Defense</RRText_Multiattack_Defense_0aa45eb85>
-  <RRText_Multicolored_rays_fan_out_74b4bc609>Multicolored rays fan out toward your foe in a 12-cell cone. Each creature takes 64 acid, cold, fire, lightning or thunder damage, rolled separately.</RRText_Multicolored_rays_fan_out_74b4bc609>
+  <RRText_Multicolored_rays_fan_out_74b4bc609>Multicolored rays fan out toward your foe in a 12-cell cone. Each creature takes 90 acid, cold, fire, lightning or thunder damage, rolled separately.</RRText_Multicolored_rays_fan_out_74b4bc609>
   <RRText_Musician_1cb401314>Musician</RRText_Musician_1cb401314>
   <RRText_Mystic_Arcanum_IX_97ee809ec>Mystic Arcanum IX</RRText_Mystic_Arcanum_IX_97ee809ec>
   <RRText_Mystic_Arcanum_VI_10c11c90b>Mystic Arcanum VI</RRText_Mystic_Arcanum_VI_10c11c90b>
@@ -2528,14 +2528,14 @@
   <RRText_Pact_slots_return_six_e8de79782>Pact slots return six hours after use.</RRText_Pact_slots_return_six_e8de79782>
   <RRText_Pact_96a0df269>Pact ·</RRText_Pact_96a0df269>
   <RRText_Pain_a03659777>Pain</RRText_Pain_a03659777>
-  <RRText_Pain_48_psychic_and_6952431de>Pain · 48 psychic and stun</RRText_Pain_48_psychic_and_6952431de>
+  <RRText_Pain_48_psychic_and_6952431de>Pain · 67 psychic and stun</RRText_Pain_48_psychic_and_6952431de>
   <RRText_Paladin_1ac85b7c3>Paladin</RRText_Paladin_1ac85b7c3>
   <RRText_Paladin_Channel_Divinity_f6832e994>Paladin Channel Divinity</RRText_Paladin_Channel_Divinity_f6832e994>
   <RRText_Paladin_Ranger_Sorcerer_Wizard_272da5b7a>Paladin Ranger Sorcerer Wizard</RRText_Paladin_Ranger_Sorcerer_Wizard_272da5b7a>
   <RRText_Paladin_auras_reach_allies_609e626c0>Paladin auras reach allies within 12 cells.</RRText_Paladin_auras_reach_allies_609e626c0>
   <RRText_Paladin_unavailable_8fcbd67b0>Paladin unavailable</RRText_Paladin_unavailable_8fcbd67b0>
   <RRText_Paladin_s_Smite_8734cf00d>Paladin's Smite</RRText_Paladin_s_Smite_8734cf00d>
-  <RRText_Pale_light_burns_your_a6b4abf9e>Pale light burns your foe and nearby creatures within 2 cells for 14 radiant damage. The beam follows your foe and pulses every 3 seconds. A failed save reveals a hidden form.</RRText_Pale_light_burns_your_a6b4abf9e>
+  <RRText_Pale_light_burns_your_a6b4abf9e>Pale light burns your foe and nearby creatures within 2 cells for 32 radiant damage. The beam follows your foe and pulses every 3 seconds. A failed save reveals a hidden form.</RRText_Pale_light_burns_your_a6b4abf9e>
   <RRText_Panic_flee_and_lose_99c3e61b3>Panic · flee and lose accuracy</RRText_Panic_flee_and_lose_99c3e61b3>
   <RRText_Panther_086aec3c9>Panther</RRText_Panther_086aec3c9>
   <RRText_Parried_0_5f288b7ec>Parried {0}</RRText_Parried_0_5f288b7ec>
@@ -2692,7 +2692,7 @@
   <RRText_Psychic_Scream_57aa8c14e>Psychic Scream</RRText_Psychic_Scream_57aa8c14e>
   <RRText_Psychic_Spells_c78a2e1bf>Psychic Spells</RRText_Psychic_Spells_c78a2e1bf>
   <RRText_Psychic_Veil_6c644e829>Psychic Veil</RRText_Psychic_Veil_6c644e829>
-  <RRText_Psychic_noise_washes_over_7450af6d4>Psychic noise washes over foes within 4 cells of the target. Each takes 34 psychic damage. For 12 seconds, its weapon hits deal 35% less damage.</RRText_Psychic_noise_washes_over_7450af6d4>
+  <RRText_Psychic_noise_washes_over_7450af6d4>Psychic noise washes over foes within 4 cells of the target. Each takes 56 psychic damage. For 12 seconds, its weapon hits deal 35% less damage.</RRText_Psychic_noise_washes_over_7450af6d4>
   <RRText_Pull_a_visible_drafted_e1a62af2b>Pull a visible drafted or downed ally to safety beside you. Alternatively, draw one loose stack weighing up to 450 kg to your feet. Reserved, forbidden and burning items cannot move.</RRText_Pull_a_visible_drafted_e1a62af2b>
   <RRText_Pull_a_visible_foe_b1f69da9a>Pull a visible foe within 10 cells to your side and restrain it for 1.5s. A Strength save negates both effects. Requires Rage. Recharges in 6s.</RRText_Pull_a_visible_foe_b1f69da9a>
   <RRText_Pull_your_current_foe_97964eb75>Pull your current foe within 4 / 7 / 10 cells.</RRText_Pull_your_current_foe_97964eb75>
@@ -2725,7 +2725,7 @@
   <RRText_Raccoon_03697dc22>Raccoon</RRText_Raccoon_03697dc22>
   <RRText_Radiance_3932a8217>Radiance</RRText_Radiance_3932a8217>
   <RRText_Radiance_of_the_Dawn_be197729c>Radiance of the Dawn</RRText_Radiance_of_the_Dawn_be197729c>
-  <RRText_Radiance_36_radiant_033fbbee5>Radiance · 36 radiant</RRText_Radiance_36_radiant_033fbbee5>
+  <RRText_Radiance_36_radiant_033fbbee5>Radiance · 72 radiant</RRText_Radiance_36_radiant_033fbbee5>
   <RRText_Radiant_Soul_a5e62f15c>Radiant Soul</RRText_Radiant_Soul_a5e62f15c>
   <RRText_Radiant_Strike_8_radiant_fb7c9b24e>Radiant Strike  +8 radiant damage on melee hits.</RRText_Radiant_Strike_8_radiant_fb7c9b24e>
   <RRText_Radiant_Strikes_33dc73db9>Radiant Strikes</RRText_Radiant_Strikes_33dc73db9>
@@ -2739,7 +2739,7 @@
   <RRText_Raise_Dead_6291d8758>Raise Dead</RRText_Raise_Dead_6291d8758>
   <RRText_Raise_a_line_of_933a13f35>Raise a line of five solid stone panels with 360 durability each. The wall stands across your line of sight. Leave room to walk around it.</RRText_Raise_a_line_of_933a13f35>
   <RRText_Raise_a_treacherous_landscape_6067094ad>Raise a treacherous landscape within 8 cells. Deceived foes avoid the ground, stumble and lose 60% of their accuracy while inside.</RRText_Raise_a_treacherous_landscape_6067094ad>
-  <RRText_Raise_five_solid_panels_13f9da549>Raise five solid panels. Adjacent creatures take 58 damage every 2 seconds. Each panel loses one layer per 60 damage, changing from fire to cold, lightning, acid and thunder before breaking.</RRText_Raise_five_solid_panels_13f9da549>
+  <RRText_Raise_five_solid_panels_13f9da549>Raise five solid panels. Adjacent creatures take 73 damage every 2 seconds. Each panel loses one layer per 60 damage, changing from fire to cold, lightning, acid and thunder before breaking.</RRText_Raise_five_solid_panels_13f9da549>
   <RRText_Raise_spell_save_DC_858b60a92>Raise spell save DC by 2 for 30 seconds.</RRText_Raise_spell_save_DC_858b60a92>
   <RRText_Raise_the_save_DC_633ddfdeb>Raise the save DC by {0}, including retries.</RRText_Raise_the_save_DC_633ddfdeb>
   <RRText_Raise_your_save_DC_ec8650882>Raise your save DC or affect a second target. Learn Quickened at Sorcerer 10.</RRText_Raise_your_save_DC_ec8650882>
@@ -3502,11 +3502,11 @@
   <RRText_The_circle_is_unavailable_09ff1e470>The circle is unavailable.</RRText_The_circle_is_unavailable_09ff1e470>
   <RRText_The_creature_heals_352799a2a>The creature heals</RRText_The_creature_heals_352799a2a>
   <RRText_The_creature_heals_up_a7bda2614>The creature heals up to {0} points of injury damage.</RRText_The_creature_heals_up_a7bda2614>
-  <RRText_The_earth_heaves_beneath_e19caa1a4>The earth heaves beneath your foe. It and each creature within 3 cells take 30 bludgeoning damage and fall prone for 2 seconds.</RRText_The_earth_heaves_beneath_e19caa1a4>
+  <RRText_The_earth_heaves_beneath_e19caa1a4>The earth heaves beneath your foe. It and each creature within 3 cells take 60 bludgeoning damage and fall prone for 2 seconds.</RRText_The_earth_heaves_beneath_e19caa1a4>
   <RRText_The_effect_scales_at_9dc673795>The effect scales at character levels 5, 11 and 17.</RRText_The_effect_scales_at_9dc673795>
   <RRText_The_ember_tail_powers_8985d2027>The ember tail powers Hellfire claws and firefighting. Hauling requires a sound jaw.</RRText_The_ember_tail_powers_8985d2027>
   <RRText_The_fever_must_run_9840688d4>The fever must run its course unless cured. Remaining time</RRText_The_fever_must_run_9840688d4>
-  <RRText_The_ground_heaves_every_9d11efc8d>The ground heaves every 2 seconds for 18 blunt damage. A failed save knocks the creature prone for 1 second. Each tremor also deals 80 damage to structures.</RRText_The_ground_heaves_every_9d11efc8d>
+  <RRText_The_ground_heaves_every_9d11efc8d>The ground heaves every 2 seconds for 23 blunt damage. A failed save knocks the creature prone for 1 second. Each tremor also deals 80 damage to structures.</RRText_The_ground_heaves_every_9d11efc8d>
   <RRText_The_item_appears_near_c566f9f9c>The item appears near your caster. It contributes to colony wealth.</RRText_The_item_appears_near_c566f9f9c>
   <RRText_The_load_exceeds_500_398247dc9>The load exceeds 500 kg.</RRText_The_load_exceeds_500_398247dc9>
   <RRText_The_next_hit_by_d01559045>The next hit by another attacker within 6 seconds deals 15 extra damage.</RRText_The_next_hit_by_d01559045>
@@ -3535,10 +3535,10 @@
   <RRText_This_spirit_already_serves_32b4fd9e0>This spirit already serves you</RRText_This_spirit_already_serves_32b4fd9e0>
   <RRText_This_toggle_leaves_ordinary_f9af04051>This toggle leaves ordinary trained animal behavior intact.</RRText_This_toggle_leaves_ordinary_f9af04051>
   <RRText_Thorn_Whip_3a9a396d6>Thorn Whip</RRText_Thorn_Whip_3a9a396d6>
-  <RRText_Thorns_slow_creatures_by_b30efe1da>Thorns slow creatures by half. A creature moving among the spikes takes 10 piercing damage every 2 seconds.</RRText_Thorns_slow_creatures_by_b30efe1da>
+  <RRText_Thorns_slow_creatures_by_b30efe1da>Thorns slow creatures by half. A creature moving among the spikes takes 23 piercing damage every 2 seconds.</RRText_Thorns_slow_creatures_by_b30efe1da>
   <RRText_Thought_Shield_bab4813a4>Thought Shield</RRText_Thought_Shield_bab4813a4>
   <RRText_Thrall_fbae93cd8>Thrall</RRText_Thrall_fbae93cd8>
-  <RRText_Three_darts_unerringly_strike_7e2cfcfe1>Three darts unerringly strike one foe for 7 force damage each. An active Shield spell turns the darts aside.</RRText_Three_darts_unerringly_strike_7e2cfcfe1>
+  <RRText_Three_darts_unerringly_strike_7e2cfcfe1>Three darts unerringly strike one foe for 20 force damage each. An active Shield spell turns the darts aside.</RRText_Three_darts_unerringly_strike_7e2cfcfe1>
   <RRText_Three_illusory_doubles_appear_2550d21ee>Three illusory doubles appear beside you. Each intercepts one direct hit before it vanishes.</RRText_Three_illusory_doubles_appear_2550d21ee>
   <RRText_Three_illusory_doubles_intercept_752acc46a>Three illusory doubles intercept incoming attacks. Learn in Spellbook.</RRText_Three_illusory_doubles_intercept_752acc46a>
   <RRText_Three_successful_saves_before_027ba06fd>Three successful saves before the third failure end the illness. Poison and toxic resistance shorten its duration. The fever cannot spread.</RRText_Three_successful_saves_before_027ba06fd>
@@ -3548,7 +3548,7 @@
   <RRText_Thrumbo_a252d1e17>Thrumbo</RRText_Thrumbo_a252d1e17>
   <RRText_Thunder_134e93053>Thunder</RRText_Thunder_134e93053>
   <RRText_Thunderwave_a0778e4c2>Thunderwave</RRText_Thunderwave_a0778e4c2>
-  <RRText_Thunderwave_24_thunder_to_82b9d84f1>Thunderwave · 24 thunder to each foe · +1 slot</RRText_Thunderwave_24_thunder_to_82b9d84f1>
+  <RRText_Thunderwave_24_thunder_to_82b9d84f1>Thunderwave · {0} thunder to each foe · +1 slot</RRText_Thunderwave_24_thunder_to_82b9d84f1>
   <RRText_Tidal_Wave_fc929cd01>Tidal Wave</RRText_Tidal_Wave_fc929cd01>
   <RRText_Tides_of_Chaos_8dde02ff2>Tides of Chaos</RRText_Tides_of_Chaos_8dde02ff2>
   <RRText_Tiefling_a6f8ac877>Tiefling</RRText_Tiefling_a6f8ac877>
@@ -3790,7 +3790,7 @@
   <RRText_Watchful_6de978444>Watchful</RRText_Watchful_6de978444>
   <RRText_Water_Breathing_f1ac1f265>Water Breathing</RRText_Water_Breathing_f1ac1f265>
   <RRText_Water_Walk_3240fea8e>Water Walk</RRText_Water_Walk_3240fea8e>
-  <RRText_Water_crashes_over_your_686b5527b>Water crashes over your foe and all creatures within 3 cells. Each takes 26 bludgeoning damage and is swept up to 2 cells away from you.</RRText_Water_crashes_over_your_686b5527b>
+  <RRText_Water_crashes_over_your_686b5527b>Water crashes over your foe and all creatures within 3 cells. Each takes 52 bludgeoning damage and is swept up to 2 cells away from you.</RRText_Water_crashes_over_your_686b5527b>
   <RRText_Water_quench_one_fire_08bfeca4f>Water · quench one fire</RRText_Water_quench_one_fire_08bfeca4f>
   <RRText_Weaken_resistance_0_1_1c6b320c8>Weaken resistance · {0} → {1}</RRText_Weaken_resistance_0_1_1c6b320c8>
   <RRText_Weaken_will_0_1_f3a48a69b>Weaken will · {0} → {1}</RRText_Weaken_will_0_1_f3a48a69b>
@@ -3916,9 +3916,9 @@
   <RRText_With_no_torso_armor_e2b7e0ce8>With no torso armor, spend 1 Focus to move 75% faster for 3 seconds.</RRText_With_no_torso_armor_e2b7e0ce8>
   <RRText_Withdraw_47e564194>Withdraw</RRText_Withdraw_47e564194>
   <RRText_Withdraw_flee_from_the_d9f73c74b>Withdraw · flee from the caster</RRText_Withdraw_flee_from_the_d9f73c74b>
-  <RRText_Withering_magic_deals_44_b66de59a6>Withering magic deals 44 necrotic damage to a living creature. The magic passes through armor.</RRText_Withering_magic_deals_44_b66de59a6>
+  <RRText_Withering_magic_deals_44_b66de59a6>Withering magic deals 79 necrotic damage to a living creature. The magic passes through armor.</RRText_Withering_magic_deals_44_b66de59a6>
   <RRText_Within_12_cells_heal_6d3c630c4>Within 12 cells, heal an ally's injuries or deal radiant damage to a foe. Constitution halves. Power starts at 9 + positive Wisdom modifier and increases by 4 at Cleric levels 7, 13 and 18. Auto targets foes.</RRText_Within_12_cells_heal_6d3c630c4>
-  <RRText_Within_3_seconds_of_822f191c6>Within 3 seconds of taking damage, wreathe the last attacker in flames for 22 fire damage. A higher Pact slot adds 8 damage per additional rank.</RRText_Within_3_seconds_of_822f191c6>
+  <RRText_Within_3_seconds_of_822f191c6>Within 3 seconds of taking damage, wreathe the last attacker in flames for 62 fire damage. Pact ranks 2–5 deal 84, 106, 129 or 151 damage respectively.</RRText_Within_3_seconds_of_822f191c6>
   <RRText_Within_5s_of_combat_c77173460>Within 5s of combat at or below 50 / 70 / 90% health.</RRText_Within_5s_of_combat_c77173460>
   <RRText_Within_guarding_range_d519a611e>Within guarding range</RRText_Within_guarding_range_d519a611e>
   <RRText_Without_torso_armor_resist_01dd1188d>Without torso armor, reduce sharp and blunt physical damage by 10% plus 5 percentage points per positive Constitution modifier, up to 45%. Dexterity improves dodge separately.</RRText_Without_torso_armor_resist_01dd1188d>
@@ -3948,10 +3948,10 @@
   <RRText_Wrath_of_the_Sea_1acea2c38>Wrath of the Sea</RRText_Wrath_of_the_Sea_1acea2c38>
   <RRText_Wrath_of_the_Sea_b38923d37>Wrath of the Sea now lashes two foes at once.</RRText_Wrath_of_the_Sea_b38923d37>
   <RRText_Wrath_of_the_Sea_a7beec9fa>Wrath of the Sea now reaches 5 cells.</RRText_Wrath_of_the_Sea_a7beec9fa>
-  <RRText_Wreath_a_creature_in_de1217534>Wreath a creature in flame. It takes half cold damage. Once each second, an adjacent attacker that strikes it in melee takes 12 fire damage.</RRText_Wreath_a_creature_in_de1217534>
+  <RRText_Wreath_a_creature_in_de1217534>Wreath a creature in flame. It takes half cold damage. Once each second, an adjacent attacker that strikes it in melee takes 22 fire damage.</RRText_Wreath_a_creature_in_de1217534>
   <RRText_Write_message_01b891087>Write message</RRText_Write_message_01b891087>
   <RRText_Write_the_words_this_06d469c22>Write the words this mouth will speak.</RRText_Write_the_words_this_06d469c22>
-  <RRText_Writhing_tentacles_erupt_from_231f648c0>Writhing tentacles erupt from the ground. Creatures in the area move at one fifth of their usual speed and take 12 blunt damage when the tentacles appear and every second thereafter.</RRText_Writhing_tentacles_erupt_from_231f648c0>
+  <RRText_Writhing_tentacles_erupt_from_231f648c0>Writhing tentacles erupt from the ground. Creatures in the area move at one fifth of their usual speed and take 22 blunt damage when the tentacles appear and every second thereafter.</RRText_Writhing_tentacles_erupt_from_231f648c0>
   <RRText_XP_53af63893>XP</RRText_XP_53af63893>
   <RRText_XP_shared_by_eligible_23bd95ebc>XP shared by eligible combatants</RRText_XP_shared_by_eligible_23bd95ebc>
   <RRText_Xenogene_29736dc4e>Xenogene</RRText_Xenogene_29736dc4e>
@@ -3974,8 +3974,8 @@
   <RRText_You_bless_up_to_b0f55181b>You bless up to three allies within 5 cells of your chosen ally. Each gains +3 to melee and shooting accuracy. Repeated blessings do not stack.</RRText_You_bless_up_to_b0f55181b>
   <RRText_You_call_a_tireless_d7e0d8517>You call a tireless servant to fight fires, perform basic tasks, haul goods and clean. It cannot fight or equip gear. You can have one such servant at a time.</RRText_You_call_a_tireless_d7e0d8517>
   <RRText_You_call_an_ally_3835f475e>You call an ally back to life, however long ago they died. Even a skeleton suffices. Missing natural parts regrow without disturbing implants.</RRText_You_call_an_ally_3835f475e>
-  <RRText_You_call_forth_a_86a90fe34>You call forth a spectral weapon. Each second it strikes the nearest enemy within 8 cells of you for 7 force damage.</RRText_You_call_forth_a_86a90fe34>
-  <RRText_You_call_up_a_e71fd6065>You call up a ring of thorns. Every 2 seconds, creatures on its outer rim take 24 slashing damage. A failed save also briefly roots them.</RRText_You_call_up_a_e71fd6065>
+  <RRText_You_call_forth_a_86a90fe34>You call forth a spectral weapon. Each second it strikes the nearest enemy within 8 cells of you for 16 force damage.</RRText_You_call_forth_a_86a90fe34>
+  <RRText_You_call_up_a_e71fd6065>You call up a ring of thorns. Every 2 seconds, creatures on its outer rim take 36 slashing damage. A failed save also briefly roots them.</RRText_You_call_up_a_e71fd6065>
   <RRText_You_can_cast_Shield_59911afca>You can cast Shield in magical silence. Doing so ends the silence on you.</RRText_You_can_cast_Shield_59911afca>
   <RRText_You_can_confirm_once_ab396099a>You can confirm once. Cancel keeps your scores and any roll you’ve seen.</RRText_You_can_confirm_once_ab396099a>
   <RRText_You_can_make_an_5ef85b72b>You can make an extra melee attack against a foe within reach, even while recovering from your last attack.</RRText_You_can_make_an_5ef85b72b>
@@ -3984,13 +3984,13 @@
   <RRText_You_close_the_distance_a539b409a>You close the distance to a foe within 3 cells and make a melee attack.</RRText_You_close_the_distance_a539b409a>
   <RRText_You_coat_the_ground_e121d7456>You coat the ground in slippery grease. Creatures crossing the slick stagger and move at half speed. Casting the spell again clears the previous slick.</RRText_You_coat_the_ground_e121d7456>
   <RRText_You_conjure_a_bank_df74baff7>You conjure a bank of poisonous vapor. Creatures of flesh in the cloud gain 12% toxic buildup each second, reduced by toxic resistance. The cloud drifts one cell away from you every 2 seconds until obstructed.</RRText_You_conjure_a_bank_df74baff7>
-  <RRText_You_conjure_a_nightmare_ae640e776>You conjure a nightmare that only one foe can see. It takes 8 psychic damage at once and every 3 seconds thereafter. The apparition briefly interrupts its actions with each blow.</RRText_You_conjure_a_nightmare_ae640e776>
-  <RRText_You_conjure_an_orb_a723ad12b>You conjure an orb of acid, cold, fire, lightning or thunder. It deals 22 damage of its randomly chosen type, then leaps once to another enemy within 4 cells for half damage.</RRText_You_conjure_an_orb_a723ad12b>
+  <RRText_You_conjure_a_nightmare_ae640e776>You conjure a nightmare that only one foe can see. It takes 18 psychic damage at once and every 3 seconds thereafter. The apparition briefly interrupts its actions with each blow.</RRText_You_conjure_a_nightmare_ae640e776>
+  <RRText_You_conjure_an_orb_a723ad12b>You conjure an orb of acid, cold, fire, lightning or thunder. It deals 62 damage of its randomly chosen type, then leaps once to another enemy within 4 cells for half damage.</RRText_You_conjure_an_orb_a723ad12b>
   <RRText_You_conjure_three_simple_ae6bb9fc8>You conjure three simple meals nearby. They spoil as ordinary food does.</RRText_You_conjure_three_simple_ae6bb9fc8>
   <RRText_You_curse_a_creature_7a5cb2616>You curse a creature in reach. Its saves suffer a penalty of 4 and its weapon hits deal half damage.</RRText_You_curse_a_creature_7a5cb2616>
   <RRText_You_curse_a_foe_29a6d33c8>You curse a foe. Once each second, your weapon hits against it deal 6 additional damage of the weapon’s type.</RRText_You_curse_a_foe_29a6d33c8>
   <RRText_You_draw_a_strange_ec5b6890e>You draw a strange intelligence into a mortal vessel. It unravels mysteries at a research bench (Intellectual 16) and has a keen eye for distant targets (Shooting 12).</RRText_You_draw_a_strange_ec5b6890e>
-  <RRText_You_draw_life_from_ce1ce7121>You draw life from a living creature, dealing 24 necrotic damage. Your wounds heal by half the damage dealt.</RRText_You_draw_life_from_ce1ce7121>
+  <RRText_You_draw_life_from_ce1ce7121>You draw life from a living creature, dealing 48 necrotic damage. Your wounds heal by half the damage dealt.</RRText_You_draw_life_from_ce1ce7121>
   <RRText_You_draw_on_a_a79f35b16>You draw on a reserve of stamina to heal up to {0} points of injury damage.</RRText_You_draw_on_a_a79f35b16>
   <RRText_You_draw_on_a_b5fbe8b4f>You draw on a semblance of life and gain 16 temporary HP. Only the higher pool remains. Existing wounds are unchanged.</RRText_You_draw_on_a_b5fbe8b4f>
   <RRText_You_drive_a_splinter_d0efc15fa>You drive a splinter of doubt into a foe’s mind. It takes 5 psychic damage and subtracts 1d4 from its next saving throw within 6 seconds. The damage rises by 5 at character levels 5, 11 and 17.</RRText_You_drive_a_splinter_d0efc15fa>
@@ -3998,14 +3998,14 @@
   <RRText_You_entrance_a_foe_331b44b94>You entrance a foe, including one in beast form. It stands idle until it takes damage or the charm ends. Its allegiance remains unchanged.</RRText_You_entrance_a_foe_331b44b94>
   <RRText_You_fill_the_air_094404b26>You fill the air with thick fog. The smoke obscures shots through it and blocks automated turrets’ sight. The smoke disperses naturally.</RRText_You_fill_the_air_094404b26>
   <RRText_You_fling_a_handful_d08204579>You fling a handful of flame at one foe. It deals 12 fire damage and can kindle a fire beneath the target.</RRText_You_fling_a_handful_d08204579>
-  <RRText_You_flood_a_living_c2c7101ad>You flood a living foe with negative energy, dealing 48 necrotic damage. Target a friendly undead creature instead to grant 48 temporary HP for 30 seconds. For Joe’s Undead, this also mends up to 24 points of fresh injuries. Enable Bind the fallen to animate an eligible slain foe.</RRText_You_flood_a_living_c2c7101ad>
-  <RRText_You_fracture_one_foe_1509c4047>You fracture one foe’s thoughts for 30 psychic damage. A befuddled creature cannot begin casting spells for 30 seconds.</RRText_You_fracture_one_foe_1509c4047>
+  <RRText_You_flood_a_living_c2c7101ad>You flood a living foe with negative energy, dealing 79 necrotic damage. Target a friendly undead creature instead to grant 48 temporary HP for 30 seconds. For Joe’s Undead, this also mends up to 24 points of fresh injuries. Enable Bind the fallen to animate an eligible slain foe.</RRText_You_flood_a_living_c2c7101ad>
+  <RRText_You_fracture_one_foe_1509c4047>You fracture one foe’s thoughts for 39 psychic damage. A befuddled creature cannot begin casting spells for 30 seconds.</RRText_You_fracture_one_foe_1509c4047>
   <RRText_You_gain_proficiency_in_cc2f0000f>You gain proficiency in Wisdom and Charisma saves, recover from staggers faster and withstand greater pain.</RRText_You_gain_proficiency_in_cc2f0000f>
   <RRText_You_gain_proficiency_in_8e8b31a12>You gain proficiency in all saving throws, withstand pain and recover from staggers faster.</RRText_You_gain_proficiency_in_8e8b31a12>
   <RRText_You_gained_two_ability_651040aec>You gained two ability points.</RRText_You_gained_two_ability_651040aec>
   <RRText_You_guard_against_a_727eb9799>You guard against a melee blow for 3 seconds. You block up to 24 damage plus twice your Dexterity modifier, with a minimum of 24.</RRText_You_guard_against_a_727eb9799>
   <RRText_You_guard_for_3_27aecc024>You guard for 3 seconds and block up to {0} melee damage. You spend a die only if struck.\nReaction cooldown   ·   6 seconds</RRText_You_guard_for_3_27aecc024>
-  <RRText_You_haunt_your_foe_fe30589b8>You haunt your foe and each creature within 6 cells with waking nightmares. They take 38 psychic damage now and every 3 seconds. A failed save briefly incapacitates.</RRText_You_haunt_your_foe_fe30589b8>
+  <RRText_You_haunt_your_foe_fe30589b8>You haunt your foe and each creature within 6 cells with waking nightmares. They take 48 psychic damage now and every 3 seconds. A failed save briefly incapacitates.</RRText_You_haunt_your_foe_fe30589b8>
   <RRText_You_have_0_unspent_cbd298351>You have {0} unspent points. Applying now forfeits them.</RRText_You_have_0_unspent_cbd298351>
   <RRText_You_hurl_a_mote_54bd8ebd6>You hurl a mote of flame at a creature. The bolt can ignite the ground or strike a creature in its path.</RRText_You_hurl_a_mote_54bd8ebd6>
   <RRText_You_hurl_a_mote_600a181c7>You hurl a mote of flame. Its damage increases with your casting ability and character level.</RRText_You_hurl_a_mote_600a181c7>
@@ -4024,7 +4024,7 @@
   <RRText_You_need_a_clear_8df50b551>You need a clear cell within 3 tiles.</RRText_You_need_a_clear_8df50b551>
   <RRText_You_offer_a_prayer_aacc60f10>You offer a prayer for a wounded creature and up to five wounded allies within 6 cells of it.</RRText_You_offer_a_prayer_aacc60f10>
   <RRText_You_open_a_passage_eae674409>You open a passage to an empty space you have explored, even beyond a wall. You may bring one adjacent ally, including a downed ally. Both of you need room to arrive.</RRText_You_open_a_passage_eae674409>
-  <RRText_You_raise_a_ring_786c956fd>You raise a ring of flames. The outermost cell of the circle burns creatures for 14 fire damage every 2 seconds and can kindle fires.</RRText_You_raise_a_ring_786c956fd>
+  <RRText_You_raise_a_ring_786c956fd>You raise a ring of flames. The outermost cell of the circle burns creatures for 25 fire damage every 2 seconds and can kindle fires.</RRText_You_raise_a_ring_786c956fd>
   <RRText_You_recover_between_melee_fb1f0399a>You recover between melee and ranged attacks {0} times as fast.\nIf more than one class grants Extra Attack, use the highest bonus.</RRText_You_recover_between_melee_fb1f0399a>
   <RRText_You_reshape_your_flesh_870baee01>You reshape your flesh into a human guise. Your new shape allows speech and gestures.</RRText_You_reshape_your_flesh_870baee01>
   <RRText_You_reshape_yourself_an_48362b2c5>You reshape yourself, an ally or a foe into a creature of your choice. The new shape supplies all six ability scores, including Intelligence, Wisdom and Charisma. In human form the subject keeps its training and can cast spells. A hostile creature can resist the change.</RRText_You_reshape_yourself_an_48362b2c5>
@@ -4032,7 +4032,7 @@
   <RRText_You_restore_life_to_a072542bf>You restore life to an ally who died within the last 60 colony days. Even a decaying body can be restored. Missing natural parts regrow around existing implants.</RRText_You_restore_life_to_a072542bf>
   <RRText_You_return_a_fallen_e0bf0af7d>You return a fallen ally to life within 60 seconds of death. The body must be fresh and its vital organs intact.</RRText_You_return_a_fallen_e0bf0af7d>
   <RRText_You_seal_a_foe_84c4f343b>You seal a foe away from the battle. It remains in its cell, untargetable by ordinary searches, unable to act and immune to direct damage until it returns.</RRText_You_seal_a_foe_84c4f343b>
-  <RRText_You_seed_a_living_752926070>You seed a living foe with decay, dealing 70 necrotic damage. The resulting wounds can be lethal.</RRText_You_seed_a_living_752926070>
+  <RRText_You_seed_a_living_752926070>You seed a living foe with decay, dealing 105 necrotic damage. The resulting wounds can be lethal.</RRText_You_seed_a_living_752926070>
   <RRText_You_seize_the_mind_474b7b679>You seize the mind of a humanlike foe. Use Direct to order movement, attacks or equipment changes. It hunts your enemies with its own attacks and retains its faction.</RRText_You_seize_the_mind_474b7b679>
   <RRText_You_seize_the_mind_516d549df>You seize the mind of a living foe. Use Direct to order movement, attacks or equipment changes. It hunts your enemies with its own attacks and retains its faction.</RRText_You_seize_the_mind_516d549df>
   <RRText_You_seize_the_mind_b79f2311d>You seize the mind of an animal or a foe in beast form. Use Direct to order movement, attacks or equipment changes. It hunts your enemies with its own attacks and retains its faction.</RRText_You_seize_the_mind_b79f2311d>
@@ -4041,14 +4041,14 @@
   <RRText_You_steady_your_next_8dfba466c>You steady your next weapon attack within 10 seconds, gaining +8 accuracy. This rises to +10 at Fighter level 10 and +12 at level 18.</RRText_You_steady_your_next_8dfba466c>
   <RRText_You_steal_the_voices_6737bbb52>You steal the voices of enemies within 4 cells of your target. Spells that require speech are interrupted and cannot be cast while the silence lasts.</RRText_You_steal_the_voices_6737bbb52>
   <RRText_You_still_a_humanlike_998dc3dbf>You still a humanlike foe’s hostility. It stands idle until it takes damage or the charm ends. Its allegiance remains unchanged.</RRText_You_still_a_humanlike_998dc3dbf>
-  <RRText_You_summon_a_whirlwind_dd634b960>You summon a whirlwind of blades at a point you can see. Each creature in the area takes 14 cutting damage when the blades appear and every second thereafter.</RRText_You_summon_a_whirlwind_dd634b960>
+  <RRText_You_summon_a_whirlwind_dd634b960>You summon a whirlwind of blades at a point you can see. Each creature in the area takes 32 cutting damage when the blades appear and every second thereafter.</RRText_You_summon_a_whirlwind_dd634b960>
   <RRText_You_surround_allies_within_f1edfcfb4>You surround allies within 9 cells of your chosen ally with holy light. Each takes half damage from external attacks, even after leaving the area.</RRText_You_surround_allies_within_f1edfcfb4>
   <RRText_You_take_half_damage_7c7418979>You take half damage from psychic attacks.</RRText_You_take_half_damage_7c7418979>
   <RRText_You_touch_an_ally_3ca3cb77f>You touch an ally and guide their hands. Their global work speed increases by 25% for the duration.</RRText_You_touch_an_ally_3ca3cb77f>
   <RRText_You_turn_yourself_or_b9f361c57>You turn yourself or an ally you touch into drifting mist. The mist has 20 vitality, resists physical damage and avoids traps. It cannot attack or cast spells. Walls still block its path.</RRText_You_turn_yourself_or_b9f361c57>
-  <RRText_You_unleash_a_silent_4cddf6520>You unleash a silent cry at up to ten foes within 8 cells of the target. Each takes 72 psychic damage and is stunned for 6 seconds.</RRText_You_unleash_a_silent_4cddf6520>
+  <RRText_You_unleash_a_silent_4cddf6520>You unleash a silent cry at up to ten foes within 8 cells of the target. Each takes 90 psychic damage and is stunned for 6 seconds.</RRText_You_unleash_a_silent_4cddf6520>
   <RRText_You_utter_a_word_dd796c92a>You utter a word of death. If your foe has 100 internal vitality or less in its current form, a spectral scythe holds it still for 0.9 seconds, then kills it even if transformed. Otherwise it deals 56 necrotic damage. Death Ward can foil the killing word. Hostile use requires the All ranks setting.</RRText_You_utter_a_word_dd796c92a>
-  <RRText_You_vanish_in_a_7e20825f0>You vanish in a flurry of steel. You strike up to five visible enemies within 12 cells of you for 32 force damage each, then reappear in an empty space beside one of them.</RRText_You_vanish_in_a_7e20825f0>
+  <RRText_You_vanish_in_a_7e20825f0>You vanish in a flurry of steel. You strike up to five visible enemies within 12 cells of you for 53 force damage each, then reappear in an empty space beside one of them.</RRText_You_vanish_in_a_7e20825f0>
   <RRText_You_ward_a_body_794279d41>You ward a body against decay and reanimation, ending any existing binding. Time spent under the ward does not count toward a resurrection deadline. An expired deadline cannot be renewed.</RRText_You_ward_a_body_794279d41>
   <RRText_You_weave_a_mass_28c8c49f0>You weave a mass of sticky strands. Creatures caught in the webs move at one tenth of their usual speed, including you and your allies.</RRText_You_weave_a_mass_28c8c49f0>
   <RRText_Your_Bardic_Inspiration_adds_daeadf97e>Your Bardic Inspiration adds 1d6 damage to each weapon hit before it expires. The die grows to d8 at Bard 5, d10 at 10 and d12 at 15.</RRText_Your_Bardic_Inspiration_adds_daeadf97e>
@@ -4066,18 +4066,18 @@
   <RRText_Your_double_deals_twice_6e57337d5>Your double deals twice as much damage and grants 40% accuracy.</RRText_Your_double_deals_twice_6e57337d5>
   <RRText_Your_fire_cold_acid_e218444a5>Your fire, cold, acid, thunder and lightning hits overcome resistance. Immunity still applies.</RRText_Your_fire_cold_acid_e218444a5>
   <RRText_Your_first_physical_hit_8a96ca1a3>Your first physical hit on a hostile pawn deals 40% more damage. Rearms after 15 seconds without landing another hostile physical hit.</RRText_Your_first_physical_hit_8a96ca1a3>
-  <RRText_Your_foe_and_all_c1b189e35>Your foe and all creatures within 8 cells endure 45 damage per wave. Thunder, acid, lightning and cold strike in succession, 3 seconds apart.</RRText_Your_foe_and_all_c1b189e35>
+  <RRText_Your_foe_and_all_c1b189e35>Your foe and all creatures within 8 cells endure 56 damage per wave. Thunder, acid, lightning and cold strike in succession, 3 seconds apart.</RRText_Your_foe_and_all_c1b189e35>
   <RRText_Your_foe_dances_helplessly_29a933a50>Your foe dances helplessly, unable to act. The first 3 seconds of the dance allow no saving throw.</RRText_Your_foe_dances_helplessly_29a933a50>
-  <RRText_Your_foe_takes_20_4c850e27d>Your foe takes 20 psychic damage. Its movement stops for 2 seconds and it loses its reactions for 6 seconds.</RRText_Your_foe_takes_20_4c850e27d>
-  <RRText_Your_foe_s_metal_7dcc620ce>Your foe’s metal weapon or apparel glows red-hot. It takes 12 fire damage now and again every 3 seconds while it carries metal.</RRText_Your_foe_s_metal_7dcc620ce>
-  <RRText_Your_gesture_drives_a_c2c3541f3>Your gesture drives a torrent of negative energy through a foe, dealing 84 necrotic damage. Enable Bind the fallen to animate one eligible slain foe for a day. This limit is shared with Negative Energy Flood.</RRText_Your_gesture_drives_a_c2c3541f3>
+  <RRText_Your_foe_takes_20_4c850e27d>Your foe takes 46 psychic damage. Its movement stops for 2 seconds and it loses its reactions for 6 seconds.</RRText_Your_foe_takes_20_4c850e27d>
+  <RRText_Your_foe_s_metal_7dcc620ce>Your foe’s metal weapon or apparel glows red-hot. It takes 28 fire damage now and again every 3 seconds while it carries metal.</RRText_Your_foe_s_metal_7dcc620ce>
+  <RRText_Your_gesture_drives_a_c2c3541f3>Your gesture drives a torrent of negative energy through a foe, dealing 118 necrotic damage. Enable Bind the fallen to animate one eligible slain foe for a day. This limit is shared with Negative Energy Flood.</RRText_Your_gesture_drives_a_c2c3541f3>
   <RRText_Your_initial_spell_save_1f4ac31ef>Your initial spell save DC increases by 2 against foes that have not attacked in the last 5 seconds.</RRText_Your_initial_spell_save_1f4ac31ef>
   <RRText_Your_movements_quicken_You_49d4e4f0b>Move and work twice as fast. Aiming and recovery between attacks take half as long. Gain 5 melee dodge rating and 10 percentage points of ranged evasion.</RRText_Your_movements_quicken_You_49d4e4f0b>
   <RRText_Your_next_Cleric_spell_228c7c57e>Your next Cleric spell up to rank {0} costs no slot. Materials still apply. Press again to cancel.</RRText_Your_next_Cleric_spell_228c7c57e>
-  <RRText_Your_next_damaging_melee_fb0a71ad1>Your next damaging melee weapon hit against a foe deals 18 extra fire damage and sets flammable targets alight. Only one strike can be armed at once.</RRText_Your_next_damaging_melee_fb0a71ad1>
-  <RRText_Your_next_damaging_melee_6294efe22>Your next damaging melee weapon hit against a foe deals 25 extra radiant damage and disrupts magical concealment. Only one strike can be armed at once.</RRText_Your_next_damaging_melee_6294efe22>
-  <RRText_Your_next_damaging_ranged_d76c3d472>Your next damaging ranged weapon hit against a foe adds 36 lightning damage. Every other creature within 2 cells takes half as much, including allies. Only one strike can be armed at once.</RRText_Your_next_damaging_ranged_d76c3d472>
-  <RRText_Your_next_damaging_weapon_6c5d7409e>Your next damaging weapon hit against a foe draws barbed vines, dealing 14 extra piercing damage and restraining it for 6 seconds. Only one strike can be armed at once.</RRText_Your_next_damaging_weapon_6c5d7409e>
+  <RRText_Your_next_damaging_melee_fb0a71ad1>Your next damaging melee weapon hit against a foe deals 50 extra fire damage and sets flammable targets alight. Only one strike can be armed at once.</RRText_Your_next_damaging_melee_fb0a71ad1>
+  <RRText_Your_next_damaging_melee_6294efe22>Your next damaging melee weapon hit against a foe deals 58 extra radiant damage and disrupts magical concealment. Only one strike can be armed at once.</RRText_Your_next_damaging_melee_6294efe22>
+  <RRText_Your_next_damaging_ranged_d76c3d472>Your next damaging ranged weapon hit against a foe adds 72 lightning damage. Every other creature within 2 cells takes half as much, including allies. Only one strike can be armed at once.</RRText_Your_next_damaging_ranged_d76c3d472>
+  <RRText_Your_next_damaging_weapon_6c5d7409e>Your next damaging weapon hit against a foe draws barbed vines, dealing 39 extra piercing damage and restraining it for 6 seconds. Only one strike can be armed at once.</RRText_Your_next_damaging_weapon_6c5d7409e>
   <RRText_Your_next_hit_within_b49964a82>Your next hit within 6 seconds deals 8 extra damage.</RRText_Your_next_hit_within_b49964a82>
   <RRText_Your_next_psychic_blade_2884e2195>Your next psychic blade can stun a foe for 3s. Intelligence save negates. Recovery 12s.</RRText_Your_next_psychic_blade_2884e2195>
   <RRText_Your_next_weapon_strike_405756b31>Your next weapon strike deals 14 cold damage and slows the target for 4 seconds.</RRText_Your_next_weapon_strike_405756b31>
@@ -4087,7 +4087,7 @@
   <RRText_Your_party_will_arrive_bdca19bb0>Your party will arrive at the selected destination.</RRText_Your_party_will_arrive_bdca19bb0>
   <RRText_Your_pending_choices_are_66e14e102>Your pending choices are preserved.</RRText_Your_pending_choices_are_66e14e102>
   <RRText_Your_physical_attacks_have_244e743fb>Your physical attacks have a 10% chance to deal double damage.</RRText_Your_physical_attacks_have_244e743fb>
-  <RRText_Your_pronouncement_deals_35_47ff87457>Your pronouncement deals 35 radiant damage to a foe and creatures within 6 cells. Those with 50 or less vitality before the blow are also stunned for 4 seconds on a failed save.</RRText_Your_pronouncement_deals_35_47ff87457>
+  <RRText_Your_pronouncement_deals_35_47ff87457>Your pronouncement deals 49 radiant damage to a foe and creatures within 6 cells. Those with 50 or less vitality before the blow are also stunned for 4 seconds on a failed save.</RRText_Your_pronouncement_deals_35_47ff87457>
   <RRText_Your_subject_resists_the_92097c2eb>Your subject resists the vision.</RRText_Your_subject_resists_the_92097c2eb>
   <RRText_Your_taunt_cuts_deeper_ba5a56c66>Your taunt cuts deeper than steel. The foe takes 6 psychic damage and its next weapon hit within 6 seconds deals half damage. The psychic damage rises by 6 at character levels 5, 11 and 17.</RRText_Your_taunt_cuts_deeper_ba5a56c66>
   <RRText_Your_touch_banishes_fear_57c3f61e2>Your touch banishes fear. The creature cannot be frightened and gains 8 temporary HP now and every 6 seconds. A stronger grant takes precedence.</RRText_Your_touch_banishes_fear_57c3f61e2>
@@ -4721,4 +4721,9 @@
   <RRText_Balance15>Constitution and class hit points share a single vitality pool. This reduction applies to damage remaining after wards and armor.</RRText_Balance15>
   <RRText_Balance16>Player casts are manual. Hostile adventurers may use it only when All ranks is allowed; their UI never previews the outcome for you.</RRText_Balance16>
   <RRText_Balance18>The word checks the target's current internal vitality against its threshold.</RRText_Balance18>
+  <RRText_FighterAttack3>Extra Attack ×3</RRText_FighterAttack3>
+  <RRText_FighterAttack4>Extra Attack ×4</RRText_FighterAttack4>
+  <RR_SpellDamageRanks>Damage per hit by slot rank</RR_SpellDamageRanks>
+  <RR_SpellStructureRanks>Structures take 44 damage at rank 2, plus 8 per higher rank.</RR_SpellStructureRanks>
+  <RR_ToxinRank>Each higher slot adds 5 percentage points of toxic buildup.</RR_ToxinRank>
 </LanguageData>

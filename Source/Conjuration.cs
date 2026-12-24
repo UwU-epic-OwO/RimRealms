@@ -57,7 +57,7 @@ public sealed partial class OriginComp
             int rank=n;
             if(!OfferRank("daggers",rank))continue;
             string reason=CastProblem("daggers",rank);
-            string label=$"Rank {rank}   ·   {DaggerDamage(PactAvailable("daggers",rank)?PactTier:rank)} damage   ·   "+(reason??$"{CastSlots("daggers",rank)} slots left");
+            string label=$"Rank {rank}   ·   {SpellBalance.Damage("daggers",DaggerDamage(PactAvailable("daggers",rank)?PactTier:rank))} damage   ·   "+(reason??$"{CastSlots("daggers",rank)} slots left");
             options.Add(new FloatMenuOption(DisplayText.Get(label),reason==null?()=>AimGround("daggers",rank):null));
         }
         Find.WindowStack.Add(ChoiceMenu.Create(options,"Cloud of Daggers"));

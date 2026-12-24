@@ -82,19 +82,19 @@
   <RRText_A_12_point_barrier_63e6639d8>一道可吸收 {0} 点伤害的护盾会抵挡剩余伤害，持续 6 秒。</RRText_A_12_point_barrier_63e6639d8>
   <RRText_A_barrier_of_force_1fc16c53f>一道力场屏障横亘于你的视线方向升起。其五块坚固面板每块耐久度2,400。需留出绕行空间。</RRText_A_barrier_of_force_1fc16c53f>
   <RRText_A_barrier_springs_up_49a2ea59d>一道屏障在你面前升起。若你在受到一次打击时升起它，它也能保护你免受那次打击。</RRText_A_barrier_springs_up_49a2ea59d>
-  <RRText_A_bead_of_flame_c268fbe0c>火焰珠在6秒后引爆，造成100点火焰伤害并点燃区域。引爆前中断专注会熄灭这颗火花。</RRText_A_bead_of_flame_c268fbe0c>
+  <RRText_A_bead_of_flame_c268fbe0c>火焰珠在6秒后引爆，造成140点火焰伤害并点燃区域。引爆前中断专注会熄灭这颗火花。</RRText_A_bead_of_flame_c268fbe0c>
   <RRText_A_beam_of_crackling_f2d21c1d2>一道噼啪作响的能量束击中敌人，造成13点力场伤害。在角色等级5、11和17时，你额外发射一道光束。所有光束击中同一敌人。</RRText_A_beam_of_crackling_f2d21c1d2>
-  <RRText_A_beam_of_sunlight_d2fc11cd4>一束阳光贯穿你与敌人之间的每个生物，造成28点光耀伤害。光束每3秒再次攻击。豁免检定失败会短暂震慑。</RRText_A_beam_of_sunlight_d2fc11cd4>
-  <RRText_A_blade_of_fire_c0e7edf95>火焰之刃斩击一个相邻敌人，现在以及每3秒造成18点火焰伤害。离开触及范围会结束法术。</RRText_A_blade_of_fire_c0e7edf95>
+  <RRText_A_beam_of_sunlight_d2fc11cd4>一束阳光贯穿你与敌人之间的每个生物，造成42点光耀伤害。光束每3秒再次攻击。豁免检定失败会短暂震慑。</RRText_A_beam_of_sunlight_d2fc11cd4>
+  <RRText_A_blade_of_fire_c0e7edf95>火焰之刃斩击一个相邻敌人，现在以及每3秒造成41点火焰伤害。离开触及范围会结束法术。</RRText_A_blade_of_fire_c0e7edf95>
   <RRText_A_blaze_of_color_edb506114>一道炫彩光芒使目标 3 格内的有视力敌人目眩。它们在 6 秒内近战与射击精度降低 60%。</RRText_A_blaze_of_color_edb506114>
   <RRText_A_blunt_melee_hit_bb985adf3>每 6 秒，一次钝击近战命中可将一名敌人击退。</RRText_A_blunt_melee_hit_bb985adf3>
-  <RRText_A_bolt_of_light_f980005d3>一道光箭造成18点光耀伤害并标记你的敌人。下一次直接命中标记生物时，伤害提高50%，并结束标记。</RRText_A_bolt_of_light_f980005d3>
+  <RRText_A_bolt_of_light_f980005d3>一道光箭造成50点光耀伤害并标记你的敌人。下一次直接命中标记生物时，伤害提高50%，并结束标记。</RRText_A_bolt_of_light_f980005d3>
   <RRText_A_briar_fox_springs_936a222e1>一只荆棘狐从灌木丛中跃出。它会播种并收获作物、砍伐标记的植物并搬运补给。你一次只能召唤一只荆棘狐。</RRText_A_briar_fox_springs_936a222e1>
   <RRText_A_cage_of_force_b2846ec83>力场牢笼在目标3格内的敌人周围合拢。他们无法移动或攻击，牢笼壁会吸收来袭伤害。</RRText_A_cage_of_force_b2846ec83>
   <RRText_A_caster_works_for_fb5dfb065>施法者工作四个游戏小时并花费 500 银币，使该法阵永久化。</RRText_A_caster_works_for_fb5dfb065>
-  <RRText_A_cloud_of_embers_92dd7bd0e>余烬云每2秒造成36点火焰伤害。它会点燃地面，并随每次脉冲向远离你的方向飘移1格。</RRText_A_cloud_of_embers_92dd7bd0e>
+  <RRText_A_cloud_of_embers_92dd7bd0e>余烬云每2秒造成47点火焰伤害。它会点燃地面，并随每次脉冲向远离你的方向飘移1格。</RRText_A_cloud_of_embers_92dd7bd0e>
   <RRText_A_cloud_of_venom_9d359e12d>一团毒云使一个活体敌人获得12%毒素积累。毒素抗性和毒素防御会降低暴露量。</RRText_A_cloud_of_venom_9d359e12d>
-  <RRText_A_cone_of_fire_e5c95dd88>一道火焰锥从你手中向附近敌人喷出。5格锥形范围内的生物受到18点火焰伤害。火焰可点燃地面。</RRText_A_cone_of_fire_e5c95dd88>
+  <RRText_A_cone_of_fire_e5c95dd88>一道火焰锥从你手中向附近敌人喷出。5格锥形范围内的生物受到50点火焰伤害。火焰可点燃地面。</RRText_A_cone_of_fire_e5c95dd88>
   <RRText_A_conscious_caster_must_c1cc9de47>一名意识清醒的施法者必须已准备传送术。</RRText_A_conscious_caster_must_c1cc9de47>
   <RRText_A_creature_briefly_slips_e768c933a>一个生物短暂闪出触及范围。每6秒一次，首个至少造成10点伤害的敌方直接命中会落空。</RRText_A_creature_briefly_slips_e768c933a>
   <RRText_A_creature_glimpses_the_aa745adba>窥见未来。豁免检定 +5，命中提高 35%，对直接物理攻击的闪避率提高 35 个百分点。法术会预警持续期间本地图已排定的下一次威胁。</RRText_A_creature_glimpses_the_aa745adba>
@@ -103,27 +103,27 @@
   <RRText_A_creature_s_outline_b1855927b>目标的轮廓变得模糊。对直接物理攻击的闪避率提高 25 个百分点。暴击可穿透幻象。</RRText_A_creature_s_outline_b1855927b>
   <RRText_A_creature_s_skin_fda61595b>树皮覆盖目标皮肤，提供相当于装甲皮肤腺体的防护。若天然护甲或穿戴的护甲更强，则优先使用较强的防护。踉跄时间减半。</RRText_A_creature_s_skin_fda61595b>
   <RRText_A_creature_s_stride_6e5994efd>一个生物的步幅加大，奔跑速度提升至两倍。</RRText_A_creature_s_stride_6e5994efd>
-  <RRText_A_deluge_batters_your_e58212955>洪流冲击你的敌人及6格内的邻近生物，造成42点钝击伤害。每道波涛将它们推开至多2格。每3秒会有另一道波涛袭来。</RRText_A_deluge_batters_your_e58212955>
+  <RRText_A_deluge_batters_your_e58212955>洪流冲击你的敌人及6格内的邻近生物，造成55点钝击伤害。每道波涛将它们推开至多2格。每3秒会有另一道波涛袭来。</RRText_A_deluge_batters_your_e58212955>
   <RRText_A_direct_hit_opens_5dfa76ba8>一次直接命中会开启10秒的窗口，可免费施放一次迷踪步。</RRText_A_direct_hit_opens_5dfa76ba8>
-  <RRText_A_discordant_melody_fills_adfa66ca1>不和谐旋律充满一名敌人的心灵。它受到14点心灵伤害，并在4秒内逃离你。</RRText_A_discordant_melody_fills_adfa66ca1>
+  <RRText_A_discordant_melody_fills_adfa66ca1>不和谐旋律充满一名敌人的心灵。它受到39点心灵伤害，并在4秒内逃离你。</RRText_A_discordant_melody_fills_adfa66ca1>
   <RRText_A_drafted_ally_can_3d4a74ad1>一名被征召的盟友每6秒可越过空地跳跃至多8格。其移动速度提高75%，触发陷阱的几率降低75%。</RRText_A_drafted_ally_can_3d4a74ad1>
   <RRText_A_false_mire_covers_baa5cf187>虚假泥沼覆盖半径5格。未能看穿它的敌人会另寻路线，并在泥沼中踉跄。</RRText_A_false_mire_covers_baa5cf187>
   <RRText_A_familiar_is_already_ad45b51f4>已绑定一只魔宠。</RRText_A_familiar_is_already_ad45b51f4>
   <RRText_A_fearsome_phantom_draws_f4d5c1c08>一个可怕的魅影同时吸引10格内至多5名敌人的攻击。</RRText_A_fearsome_phantom_draws_f4d5c1c08>
   <RRText_A_fever_takes_hold_f1a6f19de>热病侵袭你触碰的一个活体生物。其移动能力降低25%。第二次豁免检定失败会引发震颤，使移动能力降低40%、操作能力降低20%。第三次豁免失败则使移动能力减半，并在剩余持续时间内降低40%操作能力。</RRText_A_fever_takes_hold_f1a6f19de>
-  <RRText_A_fey_trickster_harrows_04b752b73>精类诡术师每 2 秒折磨最近的敌人，造成 26 点心灵伤害。豁免检定失败会使受害者被震慑 1 秒。</RRText_A_fey_trickster_harrows_04b752b73>
+  <RRText_A_fey_trickster_harrows_04b752b73>精类诡术师每 2 秒折磨最近的敌人，造成 39 点心灵伤害。豁免检定失败会使受害者被震慑 1 秒。</RRText_A_fey_trickster_harrows_04b752b73>
   <RRText_A_fit_of_helpless_4da6c441a>一阵无法自控的大笑使一名敌人无法移动或行动。受到伤害会结束该状态。</RRText_A_fit_of_helpless_4da6c441a>
-  <RRText_A_flash_of_sunlight_9f433952b>一道阳光闪光对你的敌人及其3格内的其他敌人造成22点光耀伤害。</RRText_A_flash_of_sunlight_9f433952b>
+  <RRText_A_flash_of_sunlight_9f433952b>一道阳光闪光对你的敌人及其3格内的其他敌人造成51点光耀伤害。</RRText_A_flash_of_sunlight_9f433952b>
   <RRText_A_floating_disk_bears_77f0a051a>一个浮空圆盘替搬运工承载重物。法术持续期间，目标的负重能力提升至三倍。</RRText_A_floating_disk_bears_77f0a051a>
-  <RRText_A_floating_sword_strikes_5d941cbaf>一把浮空剑每 2 秒斩击最近的敌人，造成 35 点力场伤害。每次斩击无视大部分护甲。</RRText_A_floating_sword_strikes_5d941cbaf>
+  <RRText_A_floating_sword_strikes_5d941cbaf>一把浮空剑每 2 秒斩击最近的敌人，造成 49 点力场伤害。每次斩击无视大部分护甲。</RRText_A_floating_sword_strikes_5d941cbaf>
   <RRText_A_flourish_sweeps_away_30cf8862e>一挥之间扫除普通污垢、血迹和其他污物。毒性污染不受影响。</RRText_A_flourish_sweeps_away_30cf8862e>
   <RRText_A_foe_with_150_97a2525de>活力不超过 150 点的敌人会被震慑至多 24 秒。更强韧的敌人会被震慑 6 秒。一次成功的体质豁免检定可提前结束该效果。</RRText_A_foe_with_150_97a2525de>
-  <RRText_A_foe_s_deepest_c7505e5a0>一名敌人最深的恐惧化为实体。它逃离你，并立即受到18点心灵伤害，此后每3秒再受一次。</RRText_A_foe_s_deepest_c7505e5a0>
+  <RRText_A_foe_s_deepest_c7505e5a0>一名敌人最深的恐惧化为实体。它逃离你，并立即受到32点心灵伤害，此后每3秒再受一次。</RRText_A_foe_s_deepest_c7505e5a0>
   <RRText_A_gale_sweeps_a_c27864ea8>狂风席卷10格锥形区域。被卷入的生物被推开至多2格，移动速度减半，持续3秒。</RRText_A_gale_sweeps_a_c27864ea8>
-  <RRText_A_globe_of_flame_657f757d4>火焰球每2秒造成12点火焰伤害。脉冲间歇，它会朝6格内最近的可见敌人滚动1格。</RRText_A_globe_of_flame_657f757d4>
-  <RRText_A_globe_of_ice_5eb134afc>一个冰球在敌人周围爆开。6格内所有生物受到58点寒冷伤害。豁免检定失败者被定身3秒。</RRText_A_globe_of_ice_5eb134afc>
+  <RRText_A_globe_of_flame_657f757d4>火焰球每2秒造成28点火焰伤害。脉冲间歇，它会朝6格内最近的可见敌人滚动1格。</RRText_A_globe_of_flame_657f757d4>
+  <RRText_A_globe_of_ice_5eb134afc>一个冰球在敌人周围爆开。6格内所有生物受到87点寒冷伤害。豁免检定失败者被定身3秒。</RRText_A_globe_of_ice_5eb134afc>
   <RRText_A_golden_lantern_lights_23231675c>一团悬浮的火焰照亮周围12格，持续一个殖民地年。它燃烧时不产生热量或烟雾，也无需燃料。</RRText_A_golden_lantern_lights_23231675c>
-  <RRText_A_great_hand_of_9a542684d>一只巨大的力场之手每 2 秒猛击最近的敌人，造成 24 点力场伤害。豁免检定失败时，巨手会推开或束缚该敌人。使用“引导巨手”可移动它，或在不造成伤害的情况下阻挡附近敌人。</RRText_A_great_hand_of_9a542684d>
+  <RRText_A_great_hand_of_9a542684d>一只巨大的力场之手每 2 秒猛击最近的敌人，造成 40 点力场伤害。豁免检定失败时，巨手会推开或束缚该敌人。使用“引导巨手”可移动它，或在不造成伤害的情况下阻挡附近敌人。</RRText_A_great_hand_of_9a542684d>
   <RRText_A_group_prayer_for_c84a5e88b>为受伤盟友进行集体祈祷。可在法术书中学习。</RRText_A_group_prayer_for_c84a5e88b>
   <RRText_A_guide_and_ten_9c39e78b0>一名向导及其6格内的十名同伴找到安全路线。他们避开陷阱，在可通行地面上行走速度提高40%。</RRText_A_guide_and_ten_9c39e78b0>
   <RRText_A_healing_aura_follows_457df2f54>治疗灵光跟随所选生物。每3秒，为5格内伤势最重的可见盟友（包括受术者本人）治疗至多6点新伤。</RRText_A_healing_aura_follows_457df2f54>
@@ -145,47 +145,47 @@
   <RRText_A_new_hostile_ancient_78dd081a6>一名新的敌对古龙手持指定的传奇武器，出现在 4–8 格外。这不会影响现有遗物和任务角色。</RRText_A_new_hostile_ancient_78dd081a6>
   <RRText_A_pale_ray_deals_a4c43d143>一道苍白射线造成10点寒冷伤害，并使敌人的移动速度减半，持续3秒。</RRText_A_pale_ray_deals_a4c43d143>
   <RRText_A_phantom_horse_gallops_6e8d77618>一匹幻影马以每秒13格的速度疾驰（未计入修正前）。它至多承载125千克，但不如灵马坐骑耐用。它可在远行队中或借助骑乘模组承载骑手。你只能召唤一匹幻影马。</RRText_A_phantom_horse_gallops_6e8d77618>
-  <RRText_A_piercing_note_erupts_579531d3f>一声刺耳的音符在你选择的点炸响。区域内的生物受到 22 点雷鸣伤害。建筑受到 44 点钝击伤害，即使其占据多格。</RRText_A_piercing_note_erupts_579531d3f>
-  <RRText_A_pillar_of_flame_c4d3e4338>一道火柱吞没你的敌人，对目标及其4格内的其他敌人造成18点火焰伤害和18点光耀伤害。</RRText_A_pillar_of_flame_c4d3e4338>
+  <RRText_A_piercing_note_erupts_579531d3f>一声刺耳的音符在你选择的点炸响。区域内的生物受到 51 点雷鸣伤害。建筑受到 44 点钝击伤害，即使其占据多格。</RRText_A_piercing_note_erupts_579531d3f>
+  <RRText_A_pillar_of_flame_c4d3e4338>一道火柱吞没你的敌人，对目标及其4格内的其他敌人造成共59点火焰与光耀混合伤害。</RRText_A_pillar_of_flame_c4d3e4338>
   <RRText_A_psychic_blade_can_77889970f>心灵之刃可震慑敌人3秒。智力豁免成功则无效。命中时消耗12点神经热或1枚灵能骰。12秒后恢复。</RRText_A_psychic_blade_can_77889970f>
   <RRText_A_ring_of_wind_be394a043>风环为4格可见范围内的盟友提供护盾，使敌对远程攻击的伤害减半。</RRText_A_ring_of_wind_be394a043>
   <RRText_A_rune_conceals_allies_2cf9e10ef>符文会隐藏8格可见范围内的盟友，使其免受魔法扫描与读心。</RRText_A_rune_conceals_allies_2cf9e10ef>
   <RRText_A_sapphire_skywyrm_answers_cf929c913>一条蓝宝石天穹龙响应你的召唤。它用双颚搬运，并靠两片完好的翅膀翱翔。火焰吐息需要可用的双颚和吐息囊。被征召时，它每6秒朝最近的可见敌人喷出9格锥形火焰。被火焰波及的每个敌人承受24点火焰伤害。你一次只能指挥一条龙。</RRText_A_sapphire_skywyrm_answers_cf929c913>
   <RRText_A_scheduled_event_may_fece407f9>预定事件仍可能被取消。周期显示机会，随机事件可能毫无预警地发生。</RRText_A_scheduled_event_may_fece407f9>
   <RRText_A_shaft_of_searing_9a72ae639>一道灼热光束落在一名敌人身上。该光芒不会留下火焰。</RRText_A_shaft_of_searing_9a72ae639>
-  <RRText_A_shard_of_ice_7a2ed6182>一块冰晶在目标处炸开。目标及2格内所有其他生物受到18点寒冷伤害。</RRText_A_shard_of_ice_7a2ed6182>
+  <RRText_A_shard_of_ice_7a2ed6182>一块冰晶在目标处炸开。目标及2格内所有其他生物受到50点寒冷伤害。</RRText_A_shard_of_ice_7a2ed6182>
   <RRText_A_shell_of_force_e51ae519a>一层力场壳包裹一个生物。它阻挡其受到和造成的战斗伤害。承受者仍可使用移动和工作。</RRText_A_shell_of_force_e51ae519a>
   <RRText_A_sickly_ray_gives_b734a5eb6>一道病态射线使一个活体敌人获得15%毒素积累，并使其减速3秒。毒素抗性和毒素防御会降低暴露量。</RRText_A_sickly_ray_gives_b734a5eb6>
   <RRText_A_sickly_ray_saps_bb8c8859a>一道病态射线削弱一名敌人的力量。其直接物理近战攻击伤害减半。</RRText_A_sickly_ray_saps_bb8c8859a>
   <RRText_A_slashing_hit_can_6b2d9aa6d>挥砍命中可使移动速度减半，持续4秒。6秒后充能。</RRText_A_slashing_hit_can_6b2d9aa6d>
-  <RRText_A_spark_blossoms_into_1b5049f24>一点火星骤然炸成炽烈的火球。范围内的所有生物受到34点火焰伤害。地面可能起火，火势会向四周蔓延。</RRText_A_spark_blossoms_into_1b5049f24>
+  <RRText_A_spark_blossoms_into_1b5049f24>一点火星骤然炸成炽烈的火球。范围内的所有生物受到68点火焰伤害。地面可能起火，火势会向四周蔓延。</RRText_A_spark_blossoms_into_1b5049f24>
   <RRText_A_spark_of_unpredictable_8fcb00a5e>一点变幻莫测的魔法火花造成10点强酸、寒冷、火焰、闪电或雷鸣伤害。每次施法有八分之一几率造成双倍伤害。</RRText_A_spark_of_unpredictable_8fcb00a5e>
-  <RRText_A_spectral_guardian_strikes_51ccf8a19>灵体守卫每2秒打击最近的敌人，造成28点光耀伤害。攻击三次后它会消失。</RRText_A_spectral_guardian_strikes_51ccf8a19>
+  <RRText_A_spectral_guardian_strikes_51ccf8a19>灵体守卫每2秒打击最近的敌人，造成50点光耀伤害。攻击三次后它会消失。</RRText_A_spectral_guardian_strikes_51ccf8a19>
   <RRText_A_spectral_hand_brings_8ffe86415>一只幽灵之手将一件可见的散落物品带给你。它最多从一叠物品中搬运 5 千克，其余物品留在原处。你不能拿取尸体、违禁品、燃烧中的物品或为工作预留的补给。</RRText_A_spectral_hand_brings_8ffe86415>
-  <RRText_A_spectral_pack_lashes_de0dbbfec>一群灵体每2秒猛击敌人，造成13点挥砍伤害。这些精魂不会留下尸体。</RRText_A_spectral_pack_lashes_de0dbbfec>
+  <RRText_A_spectral_pack_lashes_de0dbbfec>一群灵体每2秒猛击敌人，造成26点挥砍伤害。这些精魂不会留下尸体。</RRText_A_spectral_pack_lashes_de0dbbfec>
   <RRText_A_spectral_weapon_fights_2f607b96c>一把灵体武器与你并肩作战。可在法术书中学习。</RRText_A_spectral_weapon_fights_2f607b96c>
-  <RRText_A_sphere_of_caustic_9b852bc77>一个腐蚀性液体球在敌人周围爆开。目标及4格内每个其他生物受到40点强酸伤害。</RRText_A_sphere_of_caustic_9b852bc77>
+  <RRText_A_sphere_of_caustic_9b852bc77>一个腐蚀性液体球在敌人周围爆开。目标及4格内每个其他生物受到72点强酸伤害。</RRText_A_sphere_of_caustic_9b852bc77>
   <RRText_A_sphere_of_stillness_95ad8d134>静止法球阻止其内部施法。每 2 秒，它会打断正在进行的施法并终止球内其他施法者的专注。已有的非专注魔法仍然持续。</RRText_A_sphere_of_stillness_95ad8d134>
-  <RRText_A_spike_of_pain_7b7afd66c>一道痛苦尖刺造成24点心灵伤害，并剥除敌人身上的魔法隐蔽。</RRText_A_spike_of_pain_7b7afd66c>
+  <RRText_A_spike_of_pain_7b7afd66c>一道痛苦尖刺造成55点心灵伤害，并剥除敌人身上的魔法隐蔽。</RRText_A_spike_of_pain_7b7afd66c>
   <RRText_A_spirit_horse_answers_adfc0c904>一匹灵马响应你的召唤。它至多搬运210千克，被征召时在你身旁战斗。它可在远行队中或借助骑乘模组承载骑手。你只能拥有一匹这样的坐骑。</RRText_A_spirit_horse_answers_adfc0c904>
   <RRText_A_spirit_takes_the_85c495b28>一个灵魂化为猫形跟随你。只要它停留在你5格内，你获得+10%视力。你同时只能拥有一只魔宠。</RRText_A_spirit_takes_the_85c495b28>
   <RRText_A_stone_vault_lies_f7fcba001>古老商道的尽头有一座石制地宫。沿火炬穿过其廊道前往宝库。当心伏击。</RRText_A_stone_vault_lies_f7fcba001>
-  <RRText_A_storm_of_flame_200d4ac57>烈焰风暴席卷你的敌人及7格内的每个生物，造成66点火焰伤害。火焰可蔓延至风暴范围之外。</RRText_A_storm_of_flame_200d4ac57>
-  <RRText_A_streak_of_green_531e8c666>一道绿色酸液分两次连续泼溅在敌人身上，每次造成14点强酸伤害。</RRText_A_streak_of_green_531e8c666>
-  <RRText_A_stroke_of_lightning_3bf0f4425>一道闪电从你手中跃向选定点。直线路径上的每个生物受到 38 点闪电伤害。</RRText_A_stroke_of_lightning_3bf0f4425>
+  <RRText_A_storm_of_flame_200d4ac57>烈焰风暴席卷你的敌人及7格内的每个生物，造成92点火焰伤害。火焰可蔓延至风暴范围之外。</RRText_A_storm_of_flame_200d4ac57>
+  <RRText_A_streak_of_green_531e8c666>一道绿色酸液分两次连续泼溅在敌人身上，每次造成32点强酸伤害。</RRText_A_streak_of_green_531e8c666>
+  <RRText_A_stroke_of_lightning_3bf0f4425>一道闪电从你手中跃向选定点。直线路径上的每个生物受到 76 点闪电伤害。</RRText_A_stroke_of_lightning_3bf0f4425>
   <RRText_A_successful_cast_consumes_1632212cd>成功施放消耗</RRText_A_successful_cast_consumes_1632212cd>
-  <RRText_A_sudden_hailstorm_pelts_3f5f09f85>一场突如其来的冰雹以冰片猛击该区域。区域内的每个生物受到 32 点寒冷伤害并踉跄 3 秒。</RRText_A_sudden_hailstorm_pelts_3f5f09f85>
+  <RRText_A_sudden_hailstorm_pelts_3f5f09f85>一场突如其来的冰雹以冰片猛击该区域。区域内的每个生物受到 58 点寒冷伤害并踉跄 3 秒。</RRText_A_sudden_hailstorm_pelts_3f5f09f85>
   <RRText_A_surge_of_life_6dca58e01>一波生命之力涌过，愈合一个生物的伤口，并治愈失血、常见疾病、中毒及影响视觉或听觉的疾患。</RRText_A_surge_of_life_6dca58e01>
-  <RRText_A_swarm_of_biting_420c896ea>一群叮咬昆虫每2秒造成18点穿刺伤害。豁免检定失败还会使其减速2秒。</RRText_A_swarm_of_biting_420c896ea>
-  <RRText_A_thin_green_ray_c052d2fc1>一道细绿射线撕裂一个生物，造成88点力场伤害。或者对墙壁、门或岩面造成十倍该伤害，将其破开。移除支撑可能导致屋顶坍塌。物品和尸体保持完好。</RRText_A_thin_green_ray_c052d2fc1>
-  <RRText_A_touch_of_grave_e3309009c>坟墓魔法之触对一名敌人造成28点黯蚀伤害，无视护甲。</RRText_A_touch_of_grave_e3309009c>
+  <RRText_A_swarm_of_biting_420c896ea>一群叮咬昆虫每2秒造成30点穿刺伤害。豁免检定失败还会使其减速2秒。</RRText_A_swarm_of_biting_420c896ea>
+  <RRText_A_thin_green_ray_c052d2fc1>一道细绿射线撕裂一个生物，造成132点力场伤害。或者对墙壁、门或岩面造成880点伤害，每升一环额外造成140点伤害，将其破开。移除支撑可能导致屋顶坍塌。物品和尸体保持完好。</RRText_A_thin_green_ray_c052d2fc1>
+  <RRText_A_touch_of_grave_e3309009c>坟墓魔法之触对一名敌人造成78点黯蚀伤害，无视护甲。</RRText_A_touch_of_grave_e3309009c>
   <RRText_A_transformed_target_uses_7bf981140>变形时使用当前形态的剩余活力。否则将 50 点基础活力与职业生命值（包括健壮与强健恩惠）相加，除以体质伤害系数，再乘以身体健康倍率与当前健康百分比。</RRText_A_transformed_target_uses_7bf981140>
   <RRText_A_veil_of_slumber_46d8451bf>沉睡之幕笼罩你目标3格内的敌人。沉睡的生物无法行动，受到伤害时醒来。</RRText_A_veil_of_slumber_46d8451bf>
   <RRText_A_vision_of_terror_7f6aab588>恐怖幻象使你的目标及4格内的附近敌人逃离你。</RRText_A_vision_of_terror_7f6aab588>
   <RRText_A_ward_turns_aside_31f8141d8>一道结界偏转敌方角色造成的75%伤害。攻击或开始施法会终止该结界。</RRText_A_ward_turns_aside_31f8141d8>
   <RRText_A_watch_rune_warns_31b74c7ba>警戒符文会在10格内出现可见敌对生物时警告你。它每30秒至多鸣响一次。</RRText_A_watch_rune_warns_31b74c7ba>
   <RRText_A_wave_of_healing_89a6cbcdb>治疗波涌过一个生物及其16格内的所有盟友。它还会治愈失血、常见疾病、中毒及影响视觉或听觉的疾患。</RRText_A_wave_of_healing_89a6cbcdb>
-  <RRText_A_wave_of_thunder_7875039ed>一道雷鸣波从你身前呈 4 格锥形扫出。路径上的每个生物受到 16 点雷鸣伤害，并被推离至多 2 格。</RRText_A_wave_of_thunder_7875039ed>
+  <RRText_A_wave_of_thunder_7875039ed>一道雷鸣波从你身前呈 4 格锥形扫出。路径上的每个生物受到 45 点雷鸣伤害，并被推离至多 2 格。</RRText_A_wave_of_thunder_7875039ed>
   <RRText_A_weapon_hit_raises_a9d5f076a>武器命中后，你对该敌人的下一次法术豁免难度提高3，最多持续10秒。</RRText_A_weapon_hit_raises_a9d5f076a>
   <RRText_A_winged_celestial_lion_b37320783>一只带翼天界雄狮回应你的召唤。它每 12 秒为附近一名盟友治疗至多 10 点伤势。征召它可用尖牙利爪战斗，或飞行至多 15 格。翅膀重伤会使它无法飞行。</RRText_A_winged_celestial_lion_b37320783>
   <RRText_A_wolf_pads_out_07520c8cc>一只狼从荒野中悄然走来，加入你的队伍。它搬运补给，并用尖牙和利爪撕咬敌人。它不能穿戴装备。</RRText_A_wolf_pads_out_07520c8cc>
@@ -311,7 +311,7 @@
   <RRText_An_active_trunk_gene_cbcc1b6b6>激活的躯干基因使负重上限提高 25%。使用灵敏嗅觉揭示 {0} 格内的隐藏敌人，持续 30 秒。</RRText_An_active_trunk_gene_cbcc1b6b6>
   <RRText_An_artifact_a_hostile_6fdfc97c6>神器 · 敌对拥有者带来一件传奇武器</RRText_An_artifact_a_hostile_6fdfc97c6>
   <RRText_An_earth_elemental_already_a4dc20f4d>已有土元素在为你效力</RRText_An_earth_elemental_already_a4dc20f4d>
-  <RRText_An_elemental_of_frost_b3bdf3cc2>冰霜元素每 2 秒攫取最近的敌人，造成 22 点寒冷伤害；豁免检定失败时擒抱该敌人 2 秒。</RRText_An_elemental_of_frost_b3bdf3cc2>
+  <RRText_An_elemental_of_frost_b3bdf3cc2>冰霜元素每 2 秒攫取最近的敌人，造成 36 点寒冷伤害；豁免检定失败时擒抱该敌人 2 秒。</RRText_An_elemental_of_frost_b3bdf3cc2>
   <RRText_An_equipped_melee_weapon_297e06898>已装备的近战武器每 6 秒额外造成 {0} 点伤害。用该武器击倒或击杀敌人可立即刷新此加成。</RRText_An_equipped_melee_weapon_297e06898>
   <RRText_An_intangible_shelter_keeps_c3ee57c3c>一座无形庇护所使4格可见范围内的盟友保持21摄氏度，将其所受远程伤害减半，并每6秒给予15点临时生命值。每次给予持续12秒。它不改变屋顶和墙体。</RRText_An_intangible_shelter_keeps_c3ee57c3c>
   <RRText_An_invested_score_would_716d868a5>已投入的属性值将超过上限。请先重新分配属性值或退还属性值提升。</RRText_An_invested_score_would_716d868a5>
@@ -320,7 +320,7 @@
   <RRText_An_otherworldly_mind_reveals_9ba8d8edd>异界心灵揭示七天的预定事件，包括已知的派系、地点和抵达方式。你也可以检查本地图上最强大的十个敌人。</RRText_An_otherworldly_mind_reveals_9ba8d8edd>
   <RRText_An_overlapping_animal_has_de0080852>重叠的动物没有唯一提供者。图鉴将跳过该物种。</RRText_An_overlapping_animal_has_de0080852>
   <RRText_An_unseen_bell_tolls_1f03603d6>无形钟声为一个敌人鸣响。其受到10点暗蚀伤害；若已损失生命值，则改为16点。</RRText_An_unseen_bell_tolls_1f03603d6>
-  <RRText_An_unseen_watchdog_reveals_ad651f8d7>一只隐形看门犬会揭示隐藏威胁，并在敌人进入10格内时警告你一次。它每2秒咬击触及范围内最近的敌人，造成22点穿刺伤害。</RRText_An_unseen_watchdog_reveals_ad651f8d7>
+  <RRText_An_unseen_watchdog_reveals_ad651f8d7>一只隐形看门犬会揭示隐藏威胁，并在敌人进入10格内时警告你一次。它每2秒咬击触及范围内最近的敌人，造成40点穿刺伤害。</RRText_An_unseen_watchdog_reveals_ad651f8d7>
   <RRText_An_unwritten_seal_c79d9dcf8>未书写的印记</RRText_An_unwritten_seal_c79d9dcf8>
   <RRText_Anatomical_Insight_abb936e21>解剖洞察</RRText_Anatomical_Insight_abb936e21>
   <RRText_Anatomy_41570b18c>身体结构</RRText_Anatomy_41570b18c>
@@ -570,7 +570,7 @@
   <RRText_Blacksmith72_795d3976f>铁匠72</RRText_Blacksmith72_795d3976f>
   <RRText_Blade_Barrier_961bef80a>剑刃障壁</RRText_Blade_Barrier_961bef80a>
   <RRText_Blade_Ward_e88ee7333>剑刃防护</RRText_Blade_Ward_e88ee7333>
-  <RRText_Blades_follow_you_dealing_1c52267b8>刀刃跟随你，每秒对你3格内的敌人造成12点切割伤害。使用“放置刀刃”可将它们固定在18格内，它们在该处也会割伤盟友。可随意召回。</RRText_Blades_follow_you_dealing_1c52267b8>
+  <RRText_Blades_follow_you_dealing_1c52267b8>刀刃跟随你，每秒对你3格内的敌人造成18点切割伤害。使用“放置刀刃”可将它们固定在18格内，它们在该处也会割伤盟友。可随意召回。</RRText_Blades_follow_you_dealing_1c52267b8>
   <RRText_Blast_visible_enemies_within_af5bd0663>每天一次，轰击7格内的可见敌人，造成45点钝击伤害。力量豁免检定成功则伤害减半。</RRText_Blast_visible_enemies_within_af5bd0663>
   <RRText_Blast_visible_hostiles_within_0cb5de4ea>冲击7格内可见敌对目标，造成45点钝击伤害。成功的力量豁免检定使伤害减半。</RRText_Blast_visible_hostiles_within_0cb5de4ea>
   <RRText_Bless_caac95b51>祝福术</RRText_Bless_caac95b51>
@@ -825,7 +825,7 @@
   <RRText_Choose_a_tradeable_item_90973689d>选择一件可交易物品出现在你附近。你可以要求一组。带有任务或所有者数据的特殊物品除外。</RRText_Choose_a_tradeable_item_90973689d>
   <RRText_Choose_a_working_bench_36861e30c>选择一个带有生产订单的可用工作台。你照常收集原料，然后运用技能瞬间完成工作。你可以继续自己未完成的工作。若被打断，需在一天内返回同一订单。</RRText_Choose_a_working_bench_36861e30c>
   <RRText_Choose_a_world_tile_580beb2d5>选择世界格。</RRText_Choose_a_world_tile_580beb2d5>
-  <RRText_Choose_acid_cold_fire_1e0751280>选择强酸、寒冷、火焰、闪电或雷鸣。一名被征召的盟友可每6秒在6格锥形范围内呼出该元素。锥形范围内每个生物受到20点伤害，包括盟友。</RRText_Choose_acid_cold_fire_1e0751280>
+  <RRText_Choose_acid_cold_fire_1e0751280>选择强酸、寒冷、火焰、闪电或雷鸣。一名被征召的盟友可每6秒在6格锥形范围内呼出该元素。锥形范围内每个生物受到46点伤害，包括盟友。</RRText_Choose_acid_cold_fire_1e0751280>
   <RRText_Choose_an_adjacent_ally_c26d03b15>先选择一名相邻盟友，再选择目的地。若任一落点受阻，你保留法术位。</RRText_Choose_an_adjacent_ally_c26d03b15>
   <RRText_Choose_an_element_while_74fec066b>未征召且脱离战斗时选择一种元素。近战命中额外造成6点该类型伤害，每秒一次，17环时提高至12点。</RRText_Choose_an_element_while_74fec066b>
   <RRText_Choose_an_empty_cell_86cd45615>选择一名敌人旁边的空格。该法术优先选择最靠近该格的敌人。</RRText_Choose_an_empty_cell_86cd45615>
@@ -1374,7 +1374,7 @@
   <RRText_Evasion_bce8cf990>闪避</RRText_Evasion_bce8cf990>
   <RRText_Evasive_Retreat_7de273edf>规避撤退</RRText_Evasive_Retreat_7de273edf>
   <RRText_Every_12_seconds_mend_37c237c3d>每 12 秒，为 6 格内一名可见盟友治疗最多 10 点新伤。倒地盟友优先。</RRText_Every_12_seconds_mend_37c237c3d>
-  <RRText_Every_2_seconds_the_c4bf11c9c>每 2 秒，气流将生物猛拽至空中再摔落，造成 20 点钝击伤害。豁免检定失败会使它们倒地 1.5 秒。</RRText_Every_2_seconds_the_c4bf11c9c>
+  <RRText_Every_2_seconds_the_c4bf11c9c>每 2 秒，气流将生物猛拽至空中再摔落，造成 28 点钝击伤害。豁免检定失败会使它们倒地 1.5 秒。</RRText_Every_2_seconds_the_c4bf11c9c>
   <RRText_Every_2_seconds_a_a611c7b92>每 2 秒，彩色光芒扫过区域并考验每个敌人。豁免检定失败会剥离其魔法隐蔽，并在 2 秒内使下一次直接命中的伤害提高一半。</RRText_Every_2_seconds_a_a611c7b92>
   <RRText_Every_2_seconds_you_823b5a7a4>每 2 秒，你可以免费将云雾在范围内移动至多 12 格。</RRText_Every_2_seconds_you_823b5a7a4>
   <RRText_Every_6_seconds_a_c31012c10>每6秒，近战命中额外造成25–75%伤害。</RRText_Every_6_seconds_a_c31012c10>
@@ -1548,7 +1548,7 @@
   <RRText_For_60_seconds_grow_88a6a781b>持续60秒，体型变大，近战伤害提高40%，移动速度提高25%，携带量提高50%。</RRText_For_60_seconds_grow_88a6a781b>
   <RRText_For_8_colony_hours_95461daf6>持续 8 个游戏小时，黑暗不再对该生物造成个人光照惩罚。</RRText_For_8_colony_hours_95461daf6>
   <RRText_Forage_more_on_the_5d1aad925>在路上采集更多，并更少触发陷阱。</RRText_Forage_more_on_the_5d1aad925>
-  <RRText_Forbid_a_foe_from_8ad5f3cfa>禁止一名敌人在 60 秒内攻击其敌人。每 6 秒一次，下一次直接挥砍或钝击命中会被阻止，攻击者受到 24 点心灵伤害。移除诅咒可解除此禁令。</RRText_Forbid_a_foe_from_8ad5f3cfa>
+  <RRText_Forbid_a_foe_from_8ad5f3cfa>禁止一名敌人在 60 秒内攻击其敌人。每 6 秒一次，下一次直接挥砍或钝击命中会被阻止，攻击者受到 40 点心灵伤害。移除诅咒可解除此禁令。</RRText_Forbid_a_foe_from_8ad5f3cfa>
   <RRText_Forbiddance_e22efbd6d>禁制术</RRText_Forbiddance_e22efbd6d>
   <RRText_Forcecage_0f5e7450e>力场监牢</RRText_Forcecage_0f5e7450e>
   <RRText_Forceful_c82db04ac>猛推</RRText_Forceful_c82db04ac>
@@ -1560,7 +1560,7 @@
   <RRText_Foresight_b307e9b31>预见术</RRText_Foresight_b307e9b31>
   <RRText_Foresight_0_foresees_1_d7425387c>预知 · {0} 预见 {1} · {2}</RRText_Foresight_0_foresees_1_d7425387c>
   <RRText_Forest_f41c4e4da>森林</RRText_Forest_f41c4e4da>
-  <RRText_Forest_spirits_batter_enemies_4e4aa9070>森林精魂每2秒痛击敌人，造成16点力场伤害。豁免检定失败还会短暂缠住受害者。</RRText_Forest_spirits_batter_enemies_4e4aa9070>
+  <RRText_Forest_spirits_batter_enemies_4e4aa9070>森林精魂每2秒痛击敌人，造成29点力场伤害。豁免检定失败还会短暂缠住受害者。</RRText_Forest_spirits_batter_enemies_4e4aa9070>
   <RRText_Form_80446347e>形态</RRText_Form_80446347e>
   <RRText_Form_permits_casting_c1351d3af>此形态允许施法</RRText_Form_permits_casting_c1351d3af>
   <RRText_Fortify_a_creature_and_9396440c6>强化一个生物及其5格内至多两名附近盟友。每个目标获得18点临时生命值。更强的给予效果优先。</RRText_Fortify_a_creature_and_9396440c6>
@@ -1574,7 +1574,7 @@
   <RRText_Free_step_8c227b626>免费移动</RRText_Free_step_8c227b626>
   <RRText_Freedom_of_Movement_9c614e967>行动自如</RRText_Freedom_of_Movement_9c614e967>
   <RRText_Freezing_Sphere_defd526cf>冰封法球</RRText_Freezing_Sphere_defd526cf>
-  <RRText_Freezing_air_surges_toward_04070097d>寒气向敌人席卷，形成12格锥形范围。路径上的生物受到48点寒冷伤害并踉跄4秒。</RRText_Freezing_air_surges_toward_04070097d>
+  <RRText_Freezing_air_surges_toward_04070097d>寒气向敌人席卷，形成12格锥形范围。路径上的生物受到79点寒冷伤害并踉跄4秒。</RRText_Freezing_air_surges_toward_04070097d>
   <RRText_Freezing_rain_shrouds_the_6b9c55f94>冻雨以烟雾笼罩该区域，并每2秒考验其立足。滑倒的生物会倒地1秒。</RRText_Freezing_rain_shrouds_the_6b9c55f94>
   <RRText_Frenzy_c095734e9>狂乱</RRText_Frenzy_c095734e9>
   <RRText_Friendly_fire_Check_the_73fee7591>友军伤害 · 施法前检查高亮区域。</RRText_Friendly_fire_Check_the_73fee7591>
@@ -1589,7 +1589,7 @@
   <RRText_From_level_6_the_219345625>6级起，受术者移动速度提高40%，持续6秒。</RRText_From_level_6_the_219345625>
   <RRText_Frost_6032a672e>霜</RRText_Frost_6032a672e>
   <RRText_Frost_breath_164da8e5b>寒霜吐息</RRText_Frost_breath_164da8e5b>
-  <RRText_Frost_spirits_circle_you_c27ce8628>冰霜精魂环绕你，并随你移动。每秒一次，当你用武器命中环内敌人时，精魂额外造成19点寒冷伤害。每2秒，环内敌人须进行豁免检定，失败则移动速度减半，持续2秒。</RRText_Frost_spirits_circle_you_c27ce8628>
+  <RRText_Frost_spirits_circle_you_c27ce8628>冰霜精魂环绕你，并随你移动。每秒一次，当你用武器命中环内敌人时，精魂额外造成34点寒冷伤害。每2秒，环内敌人须进行豁免检定，失败则移动速度减半，持续2秒。</RRText_Frost_spirits_circle_you_c27ce8628>
   <RRText_Frostbite_58f60e582>霜噬</RRText_Frostbite_58f60e582>
   <RRText_Frost_s_Chill_934f0fd95>霜之寒意</RRText_Frost_s_Chill_934f0fd95>
   <RRText_Fuel_0_e6bd81c4d>燃料 · {0}</RRText_Fuel_0_e6bd81c4d>
@@ -1672,7 +1672,7 @@
   <RRText_Guarded_Mind_59e1c0cc3>戒备心智</RRText_Guarded_Mind_59e1c0cc3>
   <RRText_Guardian_6809e8745>守护者</RRText_Guardian_6809e8745>
   <RRText_Guardian_of_Faith_6f0c46b99>信仰守卫</RRText_Guardian_of_Faith_6f0c46b99>
-  <RRText_Guardian_spirits_circle_you_9ca41d51a>守护灵环绕着你。它们每秒对你4格内的每名敌人造成5点光耀伤害。</RRText_Guardian_spirits_circle_you_9ca41d51a>
+  <RRText_Guardian_spirits_circle_you_9ca41d51a>守护灵环绕着你。它们每秒对你4格内的每名敌人造成10点光耀伤害。</RRText_Guardian_spirits_circle_you_9ca41d51a>
   <RRText_Guarding_3079d60c5>守护</RRText_Guarding_3079d60c5>
   <RRText_Guards_and_Wards_fc3dc2a0a>铜墙铁壁</RRText_Guards_and_Wards_fc3dc2a0a>
   <RRText_Guidance_b5e0b544d>神导术</RRText_Guidance_b5e0b544d>
@@ -1760,7 +1760,7 @@
   <RRText_Heat_Metal_63229fae3>灼热金属</RRText_Heat_Metal_63229fae3>
   <RRText_Heatstroke_7886518d3>中暑</RRText_Heatstroke_7886518d3>
   <RRText_Heavenly_Wings_30eafd870>天界之翼</RRText_Heavenly_Wings_30eafd870>
-  <RRText_Heavenly_light_deals_30_27c3c492b>天界之光每 2 秒对敌人造成 30 点光耀伤害。每次脉动还会治疗光芒中一名受伤盟友至多 10 点新伤。</RRText_Heavenly_light_deals_30_27c3c492b>
+  <RRText_Heavenly_light_deals_30_27c3c492b>天界之光每 2 秒对敌人造成 42 点光耀伤害。每次脉动还会治疗光芒中一名受伤盟友至多 10 点新伤。</RRText_Heavenly_light_deals_30_27c3c492b>
   <RRText_Heavily_Armored_05243f508>重甲熟练</RRText_Heavily_Armored_05243f508>
   <RRText_Heavy_Armor_Master_ce3311df4>重甲大师</RRText_Heavy_Armor_Master_ce3311df4>
   <RRText_Heavy_hit_20_damage_a129b0b5f>沉重打击 · 20+ 伤害</RRText_Heavy_hit_20_damage_a129b0b5f>
@@ -1928,8 +1928,8 @@
   <RRText_Innate_Always_prepared_4404986c2>天生 · 始终准备</RRText_Innate_Always_prepared_4404986c2>
   <RRText_Inner_Radiance_61929af52>内在光辉</RRText_Inner_Radiance_61929af52>
   <RRText_Inscribe_b4aec3eb5>铭刻</RRText_Inscribe_b4aec3eb5>
-  <RRText_Inscribe_a_single_use_d882d0ae1>铭刻一个一次性陷阱。选择一个触发条件；随后选择痛苦符文，或额外消耗一个1环法术位储存一次准备攻击。痛苦造成48点心灵伤害，并使6格内的敌人震慑4秒。体质豁免检定成功则伤害减半并避免震慑。</RRText_Inscribe_a_single_use_d882d0ae1>
-  <RRText_Inscribe_a_trap_within_94e004235>在预期受害者2格内铭刻陷阱。选择触发条件及36点光耀伤害的爆发（敏捷豁免检定成功则伤害减半），或额外消耗一个1环法术位储存一次已准备攻击。首次激活会消耗符文。</RRText_Inscribe_a_trap_within_94e004235>
+  <RRText_Inscribe_a_single_use_d882d0ae1>铭刻一个一次性陷阱。选择一个触发条件；随后选择痛苦符文，或额外消耗一个1环法术位储存一次准备攻击。痛苦造成67点心灵伤害，并使6格内的敌人震慑4秒。体质豁免检定成功则伤害减半并避免震慑。</RRText_Inscribe_a_single_use_d882d0ae1>
+  <RRText_Inscribe_a_trap_within_94e004235>在预期受害者2格内铭刻陷阱。选择触发条件及72点光耀伤害的爆发（敏捷豁免检定成功则伤害减半），或额外消耗一个1环法术位储存一次已准备攻击。首次激活会消耗符文。</RRText_Inscribe_a_trap_within_94e004235>
   <RRText_Inscribe_an_apparition_Select_89b5aba0c>铭刻一个幻影。选择符文以决定其外观和触发条件。触发后，它在30秒内吸引8格内敌人的攻击。</RRText_Inscribe_an_apparition_Select_89b5aba0c>
   <RRText_Insect_Plague_246c1d269>疫病虫群</RRText_Insect_Plague_246c1d269>
   <RRText_Inside_an_antimagic_field_b3fd03ef8>处于反魔法场中</RRText_Inside_an_antimagic_field_b3fd03ef8>
@@ -2053,7 +2053,7 @@
   <RRText_Level_0_8051c09f7>{0}级</RRText_Level_0_8051c09f7>
   <RRText_Levitate_1044953c1>浮空术</RRText_Levitate_1044953c1>
   <RRText_Life_d438aa800>生命领域</RRText_Life_d438aa800>
-  <RRText_Life_drains_from_every_6b6d111cc>敌人7格内每个生物的生命被汲取，造成48点暗蚀伤害。盟友也会被波及。</RRText_Life_drains_from_every_6b6d111cc>
+  <RRText_Life_drains_from_every_6b6d111cc>敌人7格内每个生物的生命被汲取，造成72点暗蚀伤害。盟友也会被波及。</RRText_Life_drains_from_every_6b6d111cc>
   <RRText_Life_stage_07da38b9e>生命阶段</RRText_Life_stage_07da38b9e>
   <RRText_Lifedrinker_06b099188>饮命者</RRText_Lifedrinker_06b099188>
   <RRText_Life_s_deeds_0_0c3f19065>生平事迹 · {0} 次击杀 · {1} 名患者已救治</RRText_Life_s_deeds_0_0c3f19065>
@@ -2061,7 +2061,7 @@
   <RRText_Lift_Geas_Hex_Bane_87bfa9bf4>解除指使术、脆弱诅咒、灾祸术与降咒。打断目标的专注，并终止当前施加于其身的控制法术。这不会移除植入物或普通疾病。</RRText_Lift_Geas_Hex_Bane_87bfa9bf4>
   <RRText_Lift_an_ally_just_efbc8d071>将一名盟友托举至刚好脱离攻击范围。敌方角色的相邻近战攻击会未命中该目标，但其移动速度减半。</RRText_Lift_an_ally_just_efbc8d071>
   <RRText_Light_a36ef8aba>光亮术</RRText_Light_a36ef8aba>
-  <RRText_Light_erupts_around_your_82cc45f96>光芒在你的敌人周围爆发。目标及8格内的其他敌人受到54点光耀伤害，并被震慑3秒。</RRText_Light_erupts_around_your_82cc45f96>
+  <RRText_Light_erupts_around_your_82cc45f96>光芒在你的敌人周围爆发。目标及8格内的其他敌人受到70点光耀伤害，并被震慑3秒。</RRText_Light_erupts_around_your_82cc45f96>
   <RRText_Light_illuminates_an_area_ef50d4726>光亮术照亮一片区域。治愈之手通过触碰治愈伤口。3级时，天界启示每6秒赋予一次额外打击，并</RRText_Light_illuminates_an_area_ef50d4726>
   <RRText_Lighten_the_steps_of_f0861c2b9>使一个生物及4格内的四名盟友步履轻盈。他们不会触发陷阱，从踉跄中恢复的时间缩短75%。</RRText_Lighten_the_steps_of_f0861c2b9>
   <RRText_Lightly_Armored_8874c13af>轻甲熟练</RRText_Lightly_Armored_8874c13af>
@@ -2070,8 +2070,8 @@
   <RRText_Lightning_Bolt_be2d99460>闪电束</RRText_Lightning_Bolt_be2d99460>
   <RRText_Lightning_ancestry_6bebe384f>闪电血统</RRText_Lightning_ancestry_6bebe384f>
   <RRText_Lightning_leaps_from_your_5477886ad>闪电从你手中跃出，造成12点闪电伤害，并使目标6秒内无法作出反应。</RRText_Lightning_leaps_from_your_5477886ad>
-  <RRText_Lightning_strikes_your_foe_12a1ab11c>闪电击中敌人及2格内生物，造成18点闪电伤害。每3秒落下一道新闪电。主目标必须在室外。</RRText_Lightning_strikes_your_foe_12a1ab11c>
-  <RRText_Lightning_strikes_your_foe_6963a1fba>闪电击中敌人，并分叉至其6格内至多三名其他敌人。每个敌人受到54点闪电伤害。</RRText_Lightning_strikes_your_foe_6963a1fba>
+  <RRText_Lightning_strikes_your_foe_12a1ab11c>闪电击中敌人及2格内生物，造成36点闪电伤害。每3秒落下一道新闪电。主目标必须在室外。</RRText_Lightning_strikes_your_foe_12a1ab11c>
+  <RRText_Lightning_strikes_your_foe_6963a1fba>闪电击中敌人，并分叉至其6格内至多三名其他敌人。每个敌人受到81点闪电伤害。</RRText_Lightning_strikes_your_foe_6963a1fba>
   <RRText_Limit_Overchannel_to_one_ca0c0cb81>将超载限制为每天一次安全使用。关闭此项时，每次额外使用会使你受到的伤害比上次多8点，直到安全使用次数恢复。</RRText_Limit_Overchannel_to_one_ca0c0cb81>
   <RRText_Link_to_a_foe_d3af164ad>每天一次，与一名敌人连接30秒并造成10点心灵伤害。提升社交影响力与学习能力。</RRText_Link_to_a_foe_d3af164ad>
   <RRText_Link_to_a_visible_c960082e9>与一名可见敌人建立链接30秒，并对其造成10点心灵伤害。14级起，你在此地图上召唤的异怪会治疗最多20点伤势，且链接改为造成24点伤害。</RRText_Link_to_a_visible_c960082e9>
@@ -2118,7 +2118,7 @@
   <RRText_Magic_Initiate_1656b0d45>魔法入门</RRText_Magic_Initiate_1656b0d45>
   <RRText_Magic_Jar_7a3b8c614>魔魂壶</RRText_Magic_Jar_7a3b8c614>
   <RRText_Magic_Missile_dc2f718d5>魔法飞弹</RRText_Magic_Missile_dc2f718d5>
-  <RRText_Magic_Missile_21_force_b1cc95ac0>魔法飞弹 · 对每个敌人造成21点力场伤害 · +1法术位</RRText_Magic_Missile_21_force_b1cc95ac0>
+  <RRText_Magic_Missile_21_force_b1cc95ac0>魔法飞弹 · 对每个敌人造成{0}点力场伤害 · +1法术位</RRText_Magic_Missile_21_force_b1cc95ac0>
   <RRText_Magic_Mouth_8d30c8703>魔嘴术</RRText_Magic_Mouth_8d30c8703>
   <RRText_Magic_Mouth_e5954a174>魔嘴术 ·</RRText_Magic_Mouth_e5954a174>
   <RRText_Magic_Mouth_spoken_message_297d6bb70>魔嘴术 · 口述讯息</RRText_Magic_Mouth_spoken_message_297d6bb70>
@@ -2201,7 +2201,7 @@
   <RRText_Message_delivered_9dc37d134>信息已送达</RRText_Message_delivered_9dc37d134>
   <RRText_Metamagic_864789f17>超魔法</RRText_Metamagic_864789f17>
   <RRText_Meteor_Swarm_6b2079745>流星爆</RRText_Meteor_Swarm_6b2079745>
-  <RRText_Meteors_converge_on_your_e15d83da1>陨石汇聚于你的敌人。8格内的每个生物承受80点火焰伤害和80点钝击伤害。撞击会引燃火焰。</RRText_Meteors_converge_on_your_e15d83da1>
+  <RRText_Meteors_converge_on_your_e15d83da1>陨石汇聚于你的敌人。8格内的每个生物承受100点火焰伤害和100点钝击伤害。撞击会引燃火焰。</RRText_Meteors_converge_on_your_e15d83da1>
   <RRText_Mimic_3f27eab30>拟态怪</RRText_Mimic_3f27eab30>
   <RRText_Mimic_2369757af>拟态怪！</RRText_Mimic_2369757af>
   <RRText_Mind_Blank_dce443bac>心灵屏障</RRText_Mind_Blank_dce443bac>
@@ -2284,7 +2284,7 @@
   <RRText_Muffalo_82aed3954>牦牛</RRText_Muffalo_82aed3954>
   <RRText_Muffalo_Bison_Yak_469edd21e>牦牛 野牛 野牦牛</RRText_Muffalo_Bison_Yak_469edd21e>
   <RRText_Multiattack_Defense_0aa45eb85>多重攻击防御</RRText_Multiattack_Defense_0aa45eb85>
-  <RRText_Multicolored_rays_fan_out_74b4bc609>多彩射线以12格锥形朝你的敌人散开。每个生物分别掷骰承受64点强酸、寒冷、火焰、闪电或雷鸣伤害。</RRText_Multicolored_rays_fan_out_74b4bc609>
+  <RRText_Multicolored_rays_fan_out_74b4bc609>多彩射线以12格锥形朝你的敌人散开。每个生物分别掷骰承受90点强酸、寒冷、火焰、闪电或雷鸣伤害。</RRText_Multicolored_rays_fan_out_74b4bc609>
   <RRText_Musician_1cb401314>乐师</RRText_Musician_1cb401314>
   <RRText_Mystic_Arcanum_IX_97ee809ec>秘法奥术 IX</RRText_Mystic_Arcanum_IX_97ee809ec>
   <RRText_Mystic_Arcanum_VI_10c11c90b>秘法奥术 VI</RRText_Mystic_Arcanum_VI_10c11c90b>
@@ -2528,14 +2528,14 @@
   <RRText_Pact_slots_return_six_e8de79782>契约法术位在使用六小时后恢复。</RRText_Pact_slots_return_six_e8de79782>
   <RRText_Pact_96a0df269>契约 ·</RRText_Pact_96a0df269>
   <RRText_Pain_a03659777>痛苦</RRText_Pain_a03659777>
-  <RRText_Pain_48_psychic_and_6952431de>痛苦 · 48 心灵伤害并震慑</RRText_Pain_48_psychic_and_6952431de>
+  <RRText_Pain_48_psychic_and_6952431de>痛苦 · 67 心灵伤害并震慑</RRText_Pain_48_psychic_and_6952431de>
   <RRText_Paladin_1ac85b7c3>圣武士</RRText_Paladin_1ac85b7c3>
   <RRText_Paladin_Channel_Divinity_f6832e994>圣武士引导神力</RRText_Paladin_Channel_Divinity_f6832e994>
   <RRText_Paladin_Ranger_Sorcerer_Wizard_272da5b7a>圣武士 游侠 术士 法师</RRText_Paladin_Ranger_Sorcerer_Wizard_272da5b7a>
   <RRText_Paladin_auras_reach_allies_609e626c0>圣武士光环可覆盖12格内的盟友。</RRText_Paladin_auras_reach_allies_609e626c0>
   <RRText_Paladin_unavailable_8fcbd67b0>圣武士不可用</RRText_Paladin_unavailable_8fcbd67b0>
   <RRText_Paladin_s_Smite_8734cf00d>圣武士惩击</RRText_Paladin_s_Smite_8734cf00d>
-  <RRText_Pale_light_burns_your_a6b4abf9e>苍白光芒灼烧敌人及2格内的附近生物，造成14点光耀伤害。光束跟随敌人，每3秒脉冲一次。豁免检定失败会揭示隐藏形态。</RRText_Pale_light_burns_your_a6b4abf9e>
+  <RRText_Pale_light_burns_your_a6b4abf9e>苍白光芒灼烧敌人及2格内的附近生物，造成32点光耀伤害。光束跟随敌人，每3秒脉冲一次。豁免检定失败会揭示隐藏形态。</RRText_Pale_light_burns_your_a6b4abf9e>
   <RRText_Panic_flee_and_lose_99c3e61b3>恐慌 · 逃跑并失去精准度</RRText_Panic_flee_and_lose_99c3e61b3>
   <RRText_Panther_086aec3c9>黑豹</RRText_Panther_086aec3c9>
   <RRText_Parried_0_5f288b7ec>已招架 {0}</RRText_Parried_0_5f288b7ec>
@@ -2692,7 +2692,7 @@
   <RRText_Psychic_Scream_57aa8c14e>心灵尖啸</RRText_Psychic_Scream_57aa8c14e>
   <RRText_Psychic_Spells_c78a2e1bf>心灵法术</RRText_Psychic_Spells_c78a2e1bf>
   <RRText_Psychic_Veil_6c644e829>心灵面纱</RRText_Psychic_Veil_6c644e829>
-  <RRText_Psychic_noise_washes_over_7450af6d4>心灵噪音席卷目标4格内的敌人。每个敌人受到34点心灵伤害。在12秒内，其武器命中造成的伤害降低35%。</RRText_Psychic_noise_washes_over_7450af6d4>
+  <RRText_Psychic_noise_washes_over_7450af6d4>心灵噪音席卷目标4格内的敌人。每个敌人受到56点心灵伤害。在12秒内，其武器命中造成的伤害降低35%。</RRText_Psychic_noise_washes_over_7450af6d4>
   <RRText_Pull_a_visible_drafted_e1a62af2b>将一名可见的已征召或倒地盟友拉到身旁安全处。或将一堆重至多450千克的散放物品拉到脚下。被预留、禁用和燃烧中的物品无法移动。</RRText_Pull_a_visible_drafted_e1a62af2b>
   <RRText_Pull_a_visible_foe_b1f69da9a>将10格内一名可见敌人拉至身边并束缚1.5秒。力量豁免检定可同时抵消这两项效果。需要狂暴。冷却6秒。</RRText_Pull_a_visible_foe_b1f69da9a>
   <RRText_Pull_your_current_foe_97964eb75>将当前敌人拉至身边，距离上限为4 / 7 / 10格。</RRText_Pull_your_current_foe_97964eb75>
@@ -2725,7 +2725,7 @@
   <RRText_Raccoon_03697dc22>浣熊</RRText_Raccoon_03697dc22>
   <RRText_Radiance_3932a8217>光辉</RRText_Radiance_3932a8217>
   <RRText_Radiance_of_the_Dawn_be197729c>破晓之光</RRText_Radiance_of_the_Dawn_be197729c>
-  <RRText_Radiance_36_radiant_033fbbee5>光辉 · 36 光耀伤害</RRText_Radiance_36_radiant_033fbbee5>
+  <RRText_Radiance_36_radiant_033fbbee5>光辉 · 72 光耀伤害</RRText_Radiance_36_radiant_033fbbee5>
   <RRText_Radiant_Soul_a5e62f15c>光耀之魂</RRText_Radiant_Soul_a5e62f15c>
   <RRText_Radiant_Strike_8_radiant_fb7c9b24e>光耀打击：近战命中时造成 +8 光耀伤害。</RRText_Radiant_Strike_8_radiant_fb7c9b24e>
   <RRText_Radiant_Strikes_33dc73db9>光耀打击</RRText_Radiant_Strikes_33dc73db9>
@@ -2739,7 +2739,7 @@
   <RRText_Raise_Dead_6291d8758>死者复活</RRText_Raise_Dead_6291d8758>
   <RRText_Raise_a_line_of_933a13f35>升起一排五块坚固石板，每块耐久度360。墙体横挡在你的视线前。需留出绕行空间。</RRText_Raise_a_line_of_933a13f35>
   <RRText_Raise_a_treacherous_landscape_6067094ad>在8格内升起一片险恶地形。受骗的敌人会避开该地面，在其中踉跄，且命中率降低60%。</RRText_Raise_a_treacherous_landscape_6067094ad>
-  <RRText_Raise_five_solid_panels_13f9da549>升起五块坚固屏障。相邻生物每 2 秒受到 58 点伤害。每块屏障每承受 60 点伤害便失去一层，依次由火焰转为寒冷、闪电、强酸与雷鸣，随后破碎。</RRText_Raise_five_solid_panels_13f9da549>
+  <RRText_Raise_five_solid_panels_13f9da549>升起五块坚固屏障。相邻生物每 2 秒受到 73 点伤害。每块屏障每承受 60 点伤害便失去一层，依次由火焰转为寒冷、闪电、强酸与雷鸣，随后破碎。</RRText_Raise_five_solid_panels_13f9da549>
   <RRText_Raise_spell_save_DC_858b60a92>法术豁免难度提高2，持续30秒。</RRText_Raise_spell_save_DC_858b60a92>
   <RRText_Raise_the_save_DC_633ddfdeb>使豁免检定难度提高 {0}，包括重试。</RRText_Raise_the_save_DC_633ddfdeb>
   <RRText_Raise_your_save_DC_ec8650882>提高你的豁免难度或影响第二个目标。术士10级时习得瞬发法术。</RRText_Raise_your_save_DC_ec8650882>
@@ -3502,11 +3502,11 @@
   <RRText_The_circle_is_unavailable_09ff1e470>法阵不可用。</RRText_The_circle_is_unavailable_09ff1e470>
   <RRText_The_creature_heals_352799a2a>该生物恢复</RRText_The_creature_heals_352799a2a>
   <RRText_The_creature_heals_up_a7bda2614>目标最多恢复{0}点伤势。</RRText_The_creature_heals_up_a7bda2614>
-  <RRText_The_earth_heaves_beneath_e19caa1a4>大地在敌人脚下翻涌。敌人及其3格内每个生物受到30点钝击伤害，并倒地2秒。</RRText_The_earth_heaves_beneath_e19caa1a4>
+  <RRText_The_earth_heaves_beneath_e19caa1a4>大地在敌人脚下翻涌。敌人及其3格内每个生物受到60点钝击伤害，并倒地2秒。</RRText_The_earth_heaves_beneath_e19caa1a4>
   <RRText_The_effect_scales_at_9dc673795>效果在角色达到5、11和17级时增强。</RRText_The_effect_scales_at_9dc673795>
   <RRText_The_ember_tail_powers_8985d2027>余烬尾为狱火爪和灭火供能。搬运需要完好的下颌。</RRText_The_ember_tail_powers_8985d2027>
   <RRText_The_fever_must_run_9840688d4>发热必须自然消退，除非被治愈。剩余时间</RRText_The_fever_must_run_9840688d4>
-  <RRText_The_ground_heaves_every_9d11efc8d>地面每 2 秒震颤一次，造成 18 点钝击伤害。豁免检定失败会使该生物倒地 1 秒。每次震动还会对建筑造成 80 点伤害。</RRText_The_ground_heaves_every_9d11efc8d>
+  <RRText_The_ground_heaves_every_9d11efc8d>地面每 2 秒震颤一次，造成 23 点钝击伤害。豁免检定失败会使该生物倒地 1 秒。每次震动还会对建筑造成 80 点伤害。</RRText_The_ground_heaves_every_9d11efc8d>
   <RRText_The_item_appears_near_c566f9f9c>物品会出现在你的施法者附近。它会计入殖民地财富。</RRText_The_item_appears_near_c566f9f9c>
   <RRText_The_load_exceeds_500_398247dc9>载荷超过 500 千克。</RRText_The_load_exceeds_500_398247dc9>
   <RRText_The_next_hit_by_d01559045>6秒内另一名攻击者的下一次命中额外造成15点伤害。</RRText_The_next_hit_by_d01559045>
@@ -3535,10 +3535,10 @@
   <RRText_This_spirit_already_serves_32b4fd9e0>此精魂已在为你效力</RRText_This_spirit_already_serves_32b4fd9e0>
   <RRText_This_toggle_leaves_ordinary_f9af04051>此开关保持普通训练动物的行为不变。</RRText_This_toggle_leaves_ordinary_f9af04051>
   <RRText_Thorn_Whip_3a9a396d6>荆棘之鞭</RRText_Thorn_Whip_3a9a396d6>
-  <RRText_Thorns_slow_creatures_by_b30efe1da>荆棘使生物的速度减半。在尖刺间移动的生物每2秒受到10点穿刺伤害。</RRText_Thorns_slow_creatures_by_b30efe1da>
+  <RRText_Thorns_slow_creatures_by_b30efe1da>荆棘使生物的速度减半。在尖刺间移动的生物每2秒受到23点穿刺伤害。</RRText_Thorns_slow_creatures_by_b30efe1da>
   <RRText_Thought_Shield_bab4813a4>思维护盾</RRText_Thought_Shield_bab4813a4>
   <RRText_Thrall_fbae93cd8>奴役</RRText_Thrall_fbae93cd8>
-  <RRText_Three_darts_unerringly_strike_7e2cfcfe1>三枚飞镖准确命中一个敌人，各造成7点力场伤害。生效中的护盾术会挡开飞镖。</RRText_Three_darts_unerringly_strike_7e2cfcfe1>
+  <RRText_Three_darts_unerringly_strike_7e2cfcfe1>三枚飞镖准确命中一个敌人，各造成20点力场伤害。生效中的护盾术会挡开飞镖。</RRText_Three_darts_unerringly_strike_7e2cfcfe1>
   <RRText_Three_illusory_doubles_appear_2550d21ee>三个幻影分身出现在你身旁。每个分身可拦截一次直接命中，随后消失。</RRText_Three_illusory_doubles_appear_2550d21ee>
   <RRText_Three_illusory_doubles_intercept_752acc46a>三个幻影分身会拦截来袭攻击。可在法术书中学习。</RRText_Three_illusory_doubles_intercept_752acc46a>
   <RRText_Three_successful_saves_before_027ba06fd>在第3次失败前通过3次豁免即可痊愈。毒素抗性和毒性抵抗力可以缩短病程。此热病不会传染。</RRText_Three_successful_saves_before_027ba06fd>
@@ -3548,7 +3548,7 @@
   <RRText_Thrumbo_a252d1e17>敲击兽</RRText_Thrumbo_a252d1e17>
   <RRText_Thunder_134e93053>雷鸣</RRText_Thunder_134e93053>
   <RRText_Thunderwave_a0778e4c2>雷鸣波</RRText_Thunderwave_a0778e4c2>
-  <RRText_Thunderwave_24_thunder_to_82b9d84f1>雷鸣波 · 对每个敌人造成24点雷鸣伤害 · +1法术位</RRText_Thunderwave_24_thunder_to_82b9d84f1>
+  <RRText_Thunderwave_24_thunder_to_82b9d84f1>雷鸣波 · 对每个敌人造成{0}点雷鸣伤害 · +1法术位</RRText_Thunderwave_24_thunder_to_82b9d84f1>
   <RRText_Tidal_Wave_fc929cd01>潮涌术</RRText_Tidal_Wave_fc929cd01>
   <RRText_Tides_of_Chaos_8dde02ff2>混沌之潮</RRText_Tides_of_Chaos_8dde02ff2>
   <RRText_Tiefling_a6f8ac877>提夫林</RRText_Tiefling_a6f8ac877>
@@ -3790,7 +3790,7 @@
   <RRText_Watchful_6de978444>警觉</RRText_Watchful_6de978444>
   <RRText_Water_Breathing_f1ac1f265>水下呼吸</RRText_Water_Breathing_f1ac1f265>
   <RRText_Water_Walk_3240fea8e>水上行走</RRText_Water_Walk_3240fea8e>
-  <RRText_Water_crashes_over_your_686b5527b>水流冲击敌人及3格内所有生物。每个生物受到26点钝击伤害，并被冲离你至多2格。</RRText_Water_crashes_over_your_686b5527b>
+  <RRText_Water_crashes_over_your_686b5527b>水流冲击敌人及3格内所有生物。每个生物受到52点钝击伤害，并被冲离你至多2格。</RRText_Water_crashes_over_your_686b5527b>
   <RRText_Water_quench_one_fire_08bfeca4f>水 · 熄灭一处火焰</RRText_Water_quench_one_fire_08bfeca4f>
   <RRText_Weaken_resistance_0_1_1c6b320c8>削弱抗性 · {0} → {1}</RRText_Weaken_resistance_0_1_1c6b320c8>
   <RRText_Weaken_will_0_1_f3a48a69b>削弱意志 · {0} → {1}</RRText_Weaken_will_0_1_f3a48a69b>
@@ -3916,9 +3916,9 @@
   <RRText_With_no_torso_armor_e2b7e0ce8>未穿躯干护甲时，消耗1点专注，移动速度提高75%，持续3秒。</RRText_With_no_torso_armor_e2b7e0ce8>
   <RRText_Withdraw_47e564194>撤退</RRText_Withdraw_47e564194>
   <RRText_Withdraw_flee_from_the_d9f73c74b>撤退 · 逃离施法者</RRText_Withdraw_flee_from_the_d9f73c74b>
-  <RRText_Withering_magic_deals_44_b66de59a6>枯萎魔法对一个活体生物造成44点黯蚀伤害。该魔法穿透护甲。</RRText_Withering_magic_deals_44_b66de59a6>
+  <RRText_Withering_magic_deals_44_b66de59a6>枯萎魔法对一个活体生物造成79点黯蚀伤害。该魔法穿透护甲。</RRText_Withering_magic_deals_44_b66de59a6>
   <RRText_Within_12_cells_heal_6d3c630c4>在12格内，治疗盟友的伤势或对敌人造成光耀伤害。体质豁免减半。威力起始为9 + 正感知调整值，并在牧师7、13和18级时提高4点。自动以敌人为目标。</RRText_Within_12_cells_heal_6d3c630c4>
-  <RRText_Within_3_seconds_of_822f191c6>受到伤害后 3 秒内，以火焰缠绕最后攻击者，造成 22 点火焰伤害。使用更高环的契约法术位时，每额外一环增加 8 点伤害。</RRText_Within_3_seconds_of_822f191c6>
+  <RRText_Within_3_seconds_of_822f191c6>受到伤害后的3秒内，用火焰包围上一个攻击者，造成62点火焰伤害。使用2至5环契约法术位时，分别造成84、106、129或151点伤害。</RRText_Within_3_seconds_of_822f191c6>
   <RRText_Within_5s_of_combat_c77173460>最近5秒内处于战斗状态且生命值不高于50 / 70 / 90%。</RRText_Within_5s_of_combat_c77173460>
   <RRText_Within_guarding_range_d519a611e>在守护范围内</RRText_Within_guarding_range_d519a611e>
   <RRText_Without_torso_armor_resist_01dd1188d>躯干无甲时，锐器与钝器的物理伤害降低 10%。体质调整值每高于零 1 点，额外降低 5 个百分点，上限 45%。敏捷单独影响闪避。</RRText_Without_torso_armor_resist_01dd1188d>
@@ -3948,10 +3948,10 @@
   <RRText_Wrath_of_the_Sea_1acea2c38>海洋之怒</RRText_Wrath_of_the_Sea_1acea2c38>
   <RRText_Wrath_of_the_Sea_b38923d37>海之怒现在可同时抽击两名敌人。</RRText_Wrath_of_the_Sea_b38923d37>
   <RRText_Wrath_of_the_Sea_a7beec9fa>海之怒现在可达5格。</RRText_Wrath_of_the_Sea_a7beec9fa>
-  <RRText_Wreath_a_creature_in_de1217534>让一个生物周身环绕火焰。其受到的寒冷伤害减半。每秒一次，以近战命中它的相邻攻击者会受到12点火焰伤害。</RRText_Wreath_a_creature_in_de1217534>
+  <RRText_Wreath_a_creature_in_de1217534>让一个生物周身环绕火焰。其受到的寒冷伤害减半。每秒一次，以近战命中它的相邻攻击者会受到22点火焰伤害。</RRText_Wreath_a_creature_in_de1217534>
   <RRText_Write_message_01b891087>撰写讯息</RRText_Write_message_01b891087>
   <RRText_Write_the_words_this_06d469c22>写下这张嘴要说的话。</RRText_Write_the_words_this_06d469c22>
-  <RRText_Writhing_tentacles_erupt_from_231f648c0>扭动的触手从地面钻出。区域内的生物移动速度降为通常速度的五分之一，并在触手出现时及其后每秒受到 12 点钝击伤害。</RRText_Writhing_tentacles_erupt_from_231f648c0>
+  <RRText_Writhing_tentacles_erupt_from_231f648c0>扭动的触手从地面钻出。区域内的生物移动速度降为通常速度的五分之一，并在触手出现时及其后每秒受到 22 点钝击伤害。</RRText_Writhing_tentacles_erupt_from_231f648c0>
   <RRText_XP_53af63893>经验</RRText_XP_53af63893>
   <RRText_XP_shared_by_eligible_23bd95ebc>符合条件的参战者共享经验值</RRText_XP_shared_by_eligible_23bd95ebc>
   <RRText_Xenogene_29736dc4e>异种基因</RRText_Xenogene_29736dc4e>
@@ -3974,8 +3974,8 @@
   <RRText_You_bless_up_to_b0f55181b>你祝福所选盟友5格内的至多三名盟友。每名盟友的近战与射击精准度+3。重复祝福不叠加。</RRText_You_bless_up_to_b0f55181b>
   <RRText_You_call_a_tireless_d7e0d8517>你召唤一名不知疲倦的仆从，负责灭火、执行基础任务、搬运物资和清洁。它无法战斗或装备物品。你同时只能拥有一名此类仆从。</RRText_You_call_a_tireless_d7e0d8517>
   <RRText_You_call_an_ally_3835f475e>无论盟友死去多久，你都能将其唤回人世。即使只剩一具骷髅也可以。缺失的天然部位会再生，且不会干扰植入物。</RRText_You_call_an_ally_3835f475e>
-  <RRText_You_call_forth_a_86a90fe34>你唤出一把灵体武器。它每秒攻击你8格内最近的敌人，造成7点力场伤害。</RRText_You_call_forth_a_86a90fe34>
-  <RRText_You_call_up_a_e71fd6065>你唤起一圈荆棘。每2秒，其外缘上的生物受到24点挥砍伤害。豁免检定失败还会短暂缠住它们。</RRText_You_call_up_a_e71fd6065>
+  <RRText_You_call_forth_a_86a90fe34>你唤出一把灵体武器。它每秒攻击你8格内最近的敌人，造成16点力场伤害。</RRText_You_call_forth_a_86a90fe34>
+  <RRText_You_call_up_a_e71fd6065>你唤起一圈荆棘。每2秒，其外缘上的生物受到36点挥砍伤害。豁免检定失败还会短暂缠住它们。</RRText_You_call_up_a_e71fd6065>
   <RRText_You_can_cast_Shield_59911afca>你可以在魔法沉默中施放护盾术，但这会结束你身上的沉默。</RRText_You_can_cast_Shield_59911afca>
   <RRText_You_can_confirm_once_ab396099a>只能确认一次。取消会保留你的属性值和已看到的掷骰结果。</RRText_You_can_confirm_once_ab396099a>
   <RRText_You_can_make_an_5ef85b72b>即使正处于上次攻击的恢复中，你也可以对触及范围内的敌人额外进行一次近战攻击。</RRText_You_can_make_an_5ef85b72b>
@@ -3984,13 +3984,13 @@
   <RRText_You_close_the_distance_a539b409a>你逼近3格内的一名敌人，并进行一次近战攻击。</RRText_You_close_the_distance_a539b409a>
   <RRText_You_coat_the_ground_e121d7456>你将滑腻油脂覆于地面。穿过油脂的生物会踉跄，移动速度减半。再次施放该法术会清除先前的油脂。</RRText_You_coat_the_ground_e121d7456>
   <RRText_You_conjure_a_bank_df74baff7>你召出一团毒雾。雾中的血肉生物每秒获得 12% 毒素积累，该积累受毒素抗性削减。毒雾每 2 秒远离你飘移 1 格，直到受阻。</RRText_You_conjure_a_bank_df74baff7>
-  <RRText_You_conjure_a_nightmare_ae640e776>你召唤一个只有一名敌人能看见的梦魇。它立即受到8点心灵伤害，此后每3秒再受一次。每次打击时，该幻影会短暂打断其行动。</RRText_You_conjure_a_nightmare_ae640e776>
-  <RRText_You_conjure_an_orb_a723ad12b>你凝聚一颗强酸、寒冷、火焰、闪电或雷鸣法球。随机选择一种类型，造成22点该类型伤害，随后弹射至4格内另一名敌人一次，造成一半伤害。</RRText_You_conjure_an_orb_a723ad12b>
+  <RRText_You_conjure_a_nightmare_ae640e776>你召唤一个只有一名敌人能看见的梦魇。它立即受到18点心灵伤害，此后每3秒再受一次。每次打击时，该幻影会短暂打断其行动。</RRText_You_conjure_a_nightmare_ae640e776>
+  <RRText_You_conjure_an_orb_a723ad12b>你凝聚一颗强酸、寒冷、火焰、闪电或雷鸣法球。随机选择一种类型，造成62点该类型伤害，随后弹射至4格内另一名敌人一次，造成一半伤害。</RRText_You_conjure_an_orb_a723ad12b>
   <RRText_You_conjure_three_simple_ae6bb9fc8>你在附近变出三份简单餐。它们会像普通食物一样腐坏。</RRText_You_conjure_three_simple_ae6bb9fc8>
   <RRText_You_curse_a_creature_7a5cb2616>你诅咒触及范围内的一名生物。其豁免检定承受 4 点减值，武器命中造成一半伤害。</RRText_You_curse_a_creature_7a5cb2616>
   <RRText_You_curse_a_foe_29a6d33c8>你诅咒一名敌人。每秒一次，你的武器命中它时会造成 6 点额外伤害，伤害类型与武器相同。</RRText_You_curse_a_foe_29a6d33c8>
   <RRText_You_draw_a_strange_ec5b6890e>你将一种奇异智能引入凡人之躯。它能在研究台解析谜团（智识 16），并对远处目标目光敏锐（射击 12）。</RRText_You_draw_a_strange_ec5b6890e>
-  <RRText_You_draw_life_from_ce1ce7121>你从活体生物身上汲取生命，造成24点黯蚀伤害。你的伤口恢复量为所造成伤害的一半。</RRText_You_draw_life_from_ce1ce7121>
+  <RRText_You_draw_life_from_ce1ce7121>你从活体生物身上汲取生命，造成48点黯蚀伤害。你的伤口恢复量为所造成伤害的一半。</RRText_You_draw_life_from_ce1ce7121>
   <RRText_You_draw_on_a_a79f35b16>你调动体力储备，治疗最多 {0} 点伤势。</RRText_You_draw_on_a_a79f35b16>
   <RRText_You_draw_on_a_b5fbe8b4f>你借助一丝生命假象，获得16点临时生命值。只保留较高的临时生命值池。现有伤口不变。</RRText_You_draw_on_a_b5fbe8b4f>
   <RRText_You_drive_a_splinter_d0efc15fa>你将怀疑的碎片刺入敌人心中。它受到5点心灵伤害，并在6秒内的下一次豁免检定中减去1d4。该伤害在角色等级5、11和17时提高5点。</RRText_You_drive_a_splinter_d0efc15fa>
@@ -3998,14 +3998,14 @@
   <RRText_You_entrance_a_foe_331b44b94>你使一名敌人着迷，包括处于野兽形态者。它原地待命，直到受到伤害或魅惑结束。其阵营归属不变。</RRText_You_entrance_a_foe_331b44b94>
   <RRText_You_fill_the_air_094404b26>你使空气中弥漫浓雾。烟雾会遮蔽穿过它的射击，并阻挡自动炮塔的视线。烟雾会自然消散。</RRText_You_fill_the_air_094404b26>
   <RRText_You_fling_a_handful_d08204579>你向一个敌人掷出一把火焰，造成12点火焰伤害，并可能点燃目标脚下的地面。</RRText_You_fling_a_handful_d08204579>
-  <RRText_You_flood_a_living_c2c7101ad>你以负能量灌注一个活体敌人，造成48点暗蚀伤害。若改为瞄准一个友方亡灵生物，则为其提供48点临时生命值，持续30秒。对乔的亡灵，这还能修复至多24点新伤。启用束缚亡者可唤起一个符合条件的阵亡敌人。</RRText_You_flood_a_living_c2c7101ad>
-  <RRText_You_fracture_one_foe_1509c4047>你击裂一名敌人的思维，造成 30 点心灵伤害。陷入迷茫的生物在 30 秒内无法开始施放法术。</RRText_You_fracture_one_foe_1509c4047>
+  <RRText_You_flood_a_living_c2c7101ad>你以负能量灌注一个活体敌人，造成79点暗蚀伤害。若改为瞄准一个友方亡灵生物，则为其提供48点临时生命值，持续30秒。对乔的亡灵，这还能修复至多24点新伤。启用束缚亡者可唤起一个符合条件的阵亡敌人。</RRText_You_flood_a_living_c2c7101ad>
+  <RRText_You_fracture_one_foe_1509c4047>你击裂一名敌人的思维，造成 39 点心灵伤害。陷入迷茫的生物在 30 秒内无法开始施放法术。</RRText_You_fracture_one_foe_1509c4047>
   <RRText_You_gain_proficiency_in_cc2f0000f>获得感知与魅力豁免检定熟练项，踉跄恢复更快，更能忍痛。</RRText_You_gain_proficiency_in_cc2f0000f>
   <RRText_You_gain_proficiency_in_8e8b31a12>你的所有豁免检定获得熟练项，更能忍受疼痛，并更快从踉跄中恢复。</RRText_You_gain_proficiency_in_8e8b31a12>
   <RRText_You_gained_two_ability_651040aec>你获得了两点属性点。</RRText_You_gained_two_ability_651040aec>
   <RRText_You_guard_against_a_727eb9799>你防范一次近战打击，持续3秒。最多可格挡24点伤害加你敏捷调整值的两倍，最低为24。</RRText_You_guard_against_a_727eb9799>
   <RRText_You_guard_for_3_27aecc024>你防御 3 秒，最多格挡 {0} 点近战伤害。仅在被击中时消耗一枚骰子。\n反应冷却 · 6 秒</RRText_You_guard_for_3_27aecc024>
-  <RRText_You_haunt_your_foe_fe30589b8>你以清醒噩梦纠缠你的敌人及6格内的每个生物。它们现在以及每3秒承受38点心灵伤害。豁免检定失败会短暂失能。</RRText_You_haunt_your_foe_fe30589b8>
+  <RRText_You_haunt_your_foe_fe30589b8>你以清醒噩梦纠缠你的敌人及6格内的每个生物。它们现在以及每3秒承受48点心灵伤害。豁免检定失败会短暂失能。</RRText_You_haunt_your_foe_fe30589b8>
   <RRText_You_have_0_unspent_cbd298351>你还有 {0} 点未分配。现在应用将放弃这些点数。</RRText_You_have_0_unspent_cbd298351>
   <RRText_You_hurl_a_mote_54bd8ebd6>你向目标掷出一团火焰。火焰箭可能点燃地面，也可能击中沿途的生物。</RRText_You_hurl_a_mote_54bd8ebd6>
   <RRText_You_hurl_a_mote_600a181c7>你掷出一团火焰。其伤害随你的施法属性和角色等级提高。</RRText_You_hurl_a_mote_600a181c7>
@@ -4024,7 +4024,7 @@
   <RRText_You_need_a_clear_8df50b551>你需要在 3 格内有一个空格。</RRText_You_need_a_clear_8df50b551>
   <RRText_You_offer_a_prayer_aacc60f10>你为一个受伤生物及其6格内的至多五名受伤盟友献上祈祷。</RRText_You_offer_a_prayer_aacc60f10>
   <RRText_You_open_a_passage_eae674409>你开启一条通往已探索空格的通道，即使隔着墙也可以。你可以带一名相邻盟友同行，包括倒地盟友。你们两人都需要有空位抵达。</RRText_You_open_a_passage_eae674409>
-  <RRText_You_raise_a_ring_786c956fd>你升起一圈火焰。火环最外圈格每2秒对生物造成14点火焰伤害，并可引燃。</RRText_You_raise_a_ring_786c956fd>
+  <RRText_You_raise_a_ring_786c956fd>你升起一圈火焰。火环最外圈格每2秒对生物造成25点火焰伤害，并可引燃。</RRText_You_raise_a_ring_786c956fd>
   <RRText_You_recover_between_melee_fb1f0399a>你在近战与远程攻击之间的恢复速度是原来的 {0} 倍。\n若多个职业赋予额外攻击，采用最高加值。</RRText_You_recover_between_melee_fb1f0399a>
   <RRText_You_reshape_your_flesh_870baee01>你将自身血肉重塑为人类外形。新形态允许你说话和做手势。</RRText_You_reshape_your_flesh_870baee01>
   <RRText_You_reshape_yourself_an_48362b2c5>你将自身、一名盟友或一名敌人重塑为你选择的生物。新形态提供全部六项属性值，包括智力、感知和魅力。处于人类形态时，受术者保留其训练并可施放法术。敌对生物可以抵抗此变化。</RRText_You_reshape_yourself_an_48362b2c5>
@@ -4032,7 +4032,7 @@
   <RRText_You_restore_life_to_a072542bf>你使一名在过去60个游戏日内死亡的盟友复生。即使遗体已腐烂也能复生。缺失的天然部位会在现有植入物周围再生。</RRText_You_restore_life_to_a072542bf>
   <RRText_You_return_a_fallen_e0bf0af7d>你在其死亡后60秒内使一名倒下的盟友复生。遗体必须新鲜，且重要器官完整。</RRText_You_return_a_fallen_e0bf0af7d>
   <RRText_You_seal_a_foe_84c4f343b>你将一名敌人封印，使其脱离战斗。它留在其所在格中，普通搜寻无法选中它，无法行动，且免疫直接伤害，直到它返回。</RRText_You_seal_a_foe_84c4f343b>
-  <RRText_You_seed_a_living_752926070>你以腐朽感染一个活体敌人，造成70点暗蚀伤害。由此产生的伤口可能致命。</RRText_You_seed_a_living_752926070>
+  <RRText_You_seed_a_living_752926070>你以腐朽感染一个活体敌人，造成105点暗蚀伤害。由此产生的伤口可能致命。</RRText_You_seed_a_living_752926070>
   <RRText_You_seize_the_mind_474b7b679>你夺取一名类人敌人的心智。使用“指挥”命令其移动、攻击或更换装备。它用自己的攻击追猎你的敌人，并保留原阵营。</RRText_You_seize_the_mind_474b7b679>
   <RRText_You_seize_the_mind_516d549df>你夺取一名存活敌人的心智。使用“指挥”命令其移动、攻击或更换装备。它用自己的攻击追猎你的敌人，并保留原阵营。</RRText_You_seize_the_mind_516d549df>
   <RRText_You_seize_the_mind_b79f2311d>你夺取一只动物或一名处于野兽形态的敌人的心智。使用“指挥”命令其移动、攻击或更换装备。它用自己的攻击追猎你的敌人，并保留原阵营。</RRText_You_seize_the_mind_b79f2311d>
@@ -4041,14 +4041,14 @@
   <RRText_You_steady_your_next_8dfba466c>你在10秒内稳定下一次武器攻击，获得+8精准度。战士10级时升至+10，18级时升至+12。</RRText_You_steady_your_next_8dfba466c>
   <RRText_You_steal_the_voices_6737bbb52>你夺走目标4格内敌人的声音。需要言语的法术会被打断，且在沉默持续期间无法施放。</RRText_You_steal_the_voices_6737bbb52>
   <RRText_You_still_a_humanlike_998dc3dbf>你平息一名类人敌人的敌意。它原地待命，直到受到伤害或魅惑结束。其阵营归属不变。</RRText_You_still_a_humanlike_998dc3dbf>
-  <RRText_You_summon_a_whirlwind_dd634b960>你在一个可见位置召出刀刃旋风。区域内的每个生物在刀刃出现时及其后每秒受到 14 点挥砍伤害。</RRText_You_summon_a_whirlwind_dd634b960>
+  <RRText_You_summon_a_whirlwind_dd634b960>你在一个可见位置召出刀刃旋风。区域内的每个生物在刀刃出现时及其后每秒受到 32 点挥砍伤害。</RRText_You_summon_a_whirlwind_dd634b960>
   <RRText_You_surround_allies_within_f1edfcfb4>你以圣光环绕所选盟友9格内的盟友。每名盟友受到的外部攻击伤害减半，即使离开该区域也是如此。</RRText_You_surround_allies_within_f1edfcfb4>
   <RRText_You_take_half_damage_7c7418979>你受到的心灵攻击伤害减半。</RRText_You_take_half_damage_7c7418979>
   <RRText_You_touch_an_ally_3ca3cb77f>你触碰一名盟友并引导其双手。持续时间内其全局工作速度提高25%。</RRText_You_touch_an_ally_3ca3cb77f>
   <RRText_You_turn_yourself_or_b9f361c57>你将自身或触及的一名盟友化为飘浮薄雾。薄雾拥有 20 点活力，抵抗物理伤害并避开陷阱。它无法攻击或施放法术。墙壁仍会阻挡其路径。</RRText_You_turn_yourself_or_b9f361c57>
-  <RRText_You_unleash_a_silent_4cddf6520>你向目标8格内至多10名敌人释放无声呐喊。每个敌人受到72点心灵伤害，并被震慑6秒。</RRText_You_unleash_a_silent_4cddf6520>
+  <RRText_You_unleash_a_silent_4cddf6520>你向目标8格内至多10名敌人释放无声呐喊。每个敌人受到90点心灵伤害，并被震慑6秒。</RRText_You_unleash_a_silent_4cddf6520>
   <RRText_You_utter_a_word_dd796c92a>你说出死亡之言。若目标当前形态的活力不超过 100 点，幽魂镰刀会将其定身 0.9 秒后斩杀，变形也无法幸免。否则造成 56 点黯蚀伤害。防死结界可以阻止斩杀。敌方仅在允许全部环阶时可用。</RRText_You_utter_a_word_dd796c92a>
-  <RRText_You_vanish_in_a_7e20825f0>你在一阵钢铁疾风中消失。你对 12 格内至多五名可见敌人各造成 32 点力场伤害，然后重新出现在其中一名敌人旁边的空格。</RRText_You_vanish_in_a_7e20825f0>
+  <RRText_You_vanish_in_a_7e20825f0>你在一阵钢铁疾风中消失。你对 12 格内至多五名可见敌人各造成 53 点力场伤害，然后重新出现在其中一名敌人旁边的空格。</RRText_You_vanish_in_a_7e20825f0>
   <RRText_You_ward_a_body_794279d41>你守护一具遗体，防止其腐烂或亡灵化，并终止任何现存的束缚。处于守护下的时间不计入复活期限。已过期的期限无法续期。</RRText_You_ward_a_body_794279d41>
   <RRText_You_weave_a_mass_28c8c49f0>你织出一片黏稠丝网。被困网中的生物移动速度降为通常速度的十分之一，包括你和盟友。</RRText_You_weave_a_mass_28c8c49f0>
   <RRText_Your_Bardic_Inspiration_adds_daeadf97e>你的吟游诗人激励在失效前使每次武器命中额外造成 1d6 伤害。该骰在吟游诗人 5 级时升至 d8，10 级时升至 d10，15 级时升至 d12。</RRText_Your_Bardic_Inspiration_adds_daeadf97e>
@@ -4066,18 +4066,18 @@
   <RRText_Your_double_deals_twice_6e57337d5>你的分身造成双倍伤害，并提供40%精准度。</RRText_Your_double_deals_twice_6e57337d5>
   <RRText_Your_fire_cold_acid_e218444a5>你的火焰、寒冷、强酸、雷鸣和闪电伤害可无视抗性。免疫仍然生效。</RRText_Your_fire_cold_acid_e218444a5>
   <RRText_Your_first_physical_hit_8a96ca1a3>你对敌对角色的首次物理命中造成40%额外伤害。若15秒内未再次物理命中敌人，则重新激活。</RRText_Your_first_physical_hit_8a96ca1a3>
-  <RRText_Your_foe_and_all_c1b189e35>你的敌人及8格内的所有生物每道波涛承受45点伤害。雷鸣、强酸、闪电和寒冷依次袭来，间隔3秒。</RRText_Your_foe_and_all_c1b189e35>
+  <RRText_Your_foe_and_all_c1b189e35>你的敌人及8格内的所有生物每道波涛承受56点伤害。雷鸣、强酸、闪电和寒冷依次袭来，间隔3秒。</RRText_Your_foe_and_all_c1b189e35>
   <RRText_Your_foe_dances_helplessly_29a933a50>你的敌人无助地起舞，无法行动。舞蹈的前3秒不允许豁免检定。</RRText_Your_foe_dances_helplessly_29a933a50>
-  <RRText_Your_foe_takes_20_4c850e27d>敌人受到20点心灵伤害，移动停止2秒，并在6秒内无法作出反应。</RRText_Your_foe_takes_20_4c850e27d>
-  <RRText_Your_foe_s_metal_7dcc620ce>敌人的金属武器或衣物烧得通红。其现在受到12点火焰伤害，且只要携带金属，每3秒再次受到伤害。</RRText_Your_foe_s_metal_7dcc620ce>
-  <RRText_Your_gesture_drives_a_c2c3541f3>你的手势驱动负能量洪流穿过敌人，造成84点暗蚀伤害。启用束缚亡者可唤起一个符合条件的阵亡敌人，持续一天。此上限与负能量洪流共享。</RRText_Your_gesture_drives_a_c2c3541f3>
+  <RRText_Your_foe_takes_20_4c850e27d>敌人受到46点心灵伤害，移动停止2秒，并在6秒内无法作出反应。</RRText_Your_foe_takes_20_4c850e27d>
+  <RRText_Your_foe_s_metal_7dcc620ce>敌人的金属武器或衣物烧得通红。其现在受到28点火焰伤害，且只要携带金属，每3秒再次受到伤害。</RRText_Your_foe_s_metal_7dcc620ce>
+  <RRText_Your_gesture_drives_a_c2c3541f3>你的手势驱动负能量洪流穿过敌人，造成118点暗蚀伤害。启用束缚亡者可唤起一个符合条件的阵亡敌人，持续一天。此上限与负能量洪流共享。</RRText_Your_gesture_drives_a_c2c3541f3>
   <RRText_Your_initial_spell_save_1f4ac31ef>对最近5秒内未发动攻击的敌人，你的初始法术豁免难度提高2。</RRText_Your_initial_spell_save_1f4ac31ef>
   <RRText_Your_movements_quicken_You_49d4e4f0b>移动和工作速度翻倍，瞄准和攻击间隔减半。近战闪避提高 5 点，远程闪避提高 10 个百分点。</RRText_Your_movements_quicken_You_49d4e4f0b>
   <RRText_Your_next_Cleric_spell_228c7c57e>你的下一个不超过 {0} 环的牧师法术不消耗法术位。仍需材料。再次按下取消。</RRText_Your_next_Cleric_spell_228c7c57e>
-  <RRText_Your_next_damaging_melee_fb0a71ad1>你下一次对敌人造成伤害的近战武器命中会额外造成18点火焰伤害，并点燃易燃目标。同时只能蓄势一次打击。</RRText_Your_next_damaging_melee_fb0a71ad1>
-  <RRText_Your_next_damaging_melee_6294efe22>你下一次对敌人造成伤害的近战武器命中会额外造成25点光耀伤害，并破除魔法隐蔽。同时只能蓄势一次打击。</RRText_Your_next_damaging_melee_6294efe22>
-  <RRText_Your_next_damaging_ranged_d76c3d472>你下一次对敌人造成伤害的远程武器命中会额外造成36点闪电伤害。2格内其他所有生物受到一半伤害，包括盟友。同时只能蓄势一次打击。</RRText_Your_next_damaging_ranged_d76c3d472>
-  <RRText_Your_next_damaging_weapon_6c5d7409e>你下一次对敌人造成伤害的武器命中会召来带刺藤蔓，额外造成14点穿刺伤害并束缚其6秒。同时只能蓄势一次打击。</RRText_Your_next_damaging_weapon_6c5d7409e>
+  <RRText_Your_next_damaging_melee_fb0a71ad1>你下一次对敌人造成伤害的近战武器命中会额外造成50点火焰伤害，并点燃易燃目标。同时只能蓄势一次打击。</RRText_Your_next_damaging_melee_fb0a71ad1>
+  <RRText_Your_next_damaging_melee_6294efe22>你下一次对敌人造成伤害的近战武器命中会额外造成58点光耀伤害，并破除魔法隐蔽。同时只能蓄势一次打击。</RRText_Your_next_damaging_melee_6294efe22>
+  <RRText_Your_next_damaging_ranged_d76c3d472>你下一次对敌人造成伤害的远程武器命中会额外造成72点闪电伤害。2格内其他所有生物受到一半伤害，包括盟友。同时只能蓄势一次打击。</RRText_Your_next_damaging_ranged_d76c3d472>
+  <RRText_Your_next_damaging_weapon_6c5d7409e>你下一次对敌人造成伤害的武器命中会召来带刺藤蔓，额外造成39点穿刺伤害并束缚其6秒。同时只能蓄势一次打击。</RRText_Your_next_damaging_weapon_6c5d7409e>
   <RRText_Your_next_hit_within_b49964a82>6秒内的下一次命中额外造成8点伤害。</RRText_Your_next_hit_within_b49964a82>
   <RRText_Your_next_psychic_blade_2884e2195>你的下一把心灵之刃可使一名敌人震慑3秒。智力豁免可抵消。恢复时间12秒。</RRText_Your_next_psychic_blade_2884e2195>
   <RRText_Your_next_weapon_strike_405756b31>你的下一次武器攻击造成14点寒冷伤害，并使目标减速4秒。</RRText_Your_next_weapon_strike_405756b31>
@@ -4087,7 +4087,7 @@
   <RRText_Your_party_will_arrive_bdca19bb0>你的队伍将抵达所选目的地。</RRText_Your_party_will_arrive_bdca19bb0>
   <RRText_Your_pending_choices_are_66e14e102>你待定的选择会被保留。</RRText_Your_pending_choices_are_66e14e102>
   <RRText_Your_physical_attacks_have_244e743fb>你的物理攻击有10%几率造成双倍伤害。</RRText_Your_physical_attacks_have_244e743fb>
-  <RRText_Your_pronouncement_deals_35_47ff87457>你的宣告对一个敌人及6格内的生物造成35点光耀伤害。受击前生命值不高于50的生物，若豁免检定失败，还会被震慑4秒。</RRText_Your_pronouncement_deals_35_47ff87457>
+  <RRText_Your_pronouncement_deals_35_47ff87457>你的宣告对一个敌人及6格内的生物造成49点光耀伤害。受击前生命值不高于50的生物，若豁免检定失败，还会被震慑4秒。</RRText_Your_pronouncement_deals_35_47ff87457>
   <RRText_Your_subject_resists_the_92097c2eb>你的受试者抵抗了幻象。</RRText_Your_subject_resists_the_92097c2eb>
   <RRText_Your_taunt_cuts_deeper_ba5a56c66>你的嘲讽比利刃更伤人。敌人受到6点心灵伤害，且6秒内的下一次武器命中伤害减半。心灵伤害在角色等级5、11和17时提高6点。</RRText_Your_taunt_cuts_deeper_ba5a56c66>
   <RRText_Your_touch_banishes_fear_57c3f61e2>你的触碰驱散恐惧。该生物不会陷入恐惧，并立即及每6秒获得8点临时生命值。更强的给予效果优先。</RRText_Your_touch_banishes_fear_57c3f61e2>
@@ -4721,4 +4721,9 @@
   <RRText_Balance15>体质与职业生命值共同决定活力。护盾和护甲结算后，剩余伤害才会受到此项减免。</RRText_Balance15>
   <RRText_Balance16>玩家需手动施放。敌方冒险者仅在允许全部环阶时才能使用，且不会向你预告结果。</RRText_Balance16>
   <RRText_Balance18>将目标当前的剩余活力与法术阈值比较。</RRText_Balance18>
+  <RRText_FighterAttack3>额外攻击 ×3</RRText_FighterAttack3>
+  <RRText_FighterAttack4>额外攻击 ×4</RRText_FighterAttack4>
+  <RR_SpellDamageRanks>各环阶每次命中的伤害</RR_SpellDamageRanks>
+  <RR_SpellStructureRanks>2环对建筑造成44点伤害，每升一环额外造成8点伤害。</RR_SpellStructureRanks>
+  <RR_ToxinRank>每升一环，毒素累积额外增加5个百分点。</RR_ToxinRank>
 </LanguageData>

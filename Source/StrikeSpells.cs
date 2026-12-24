@@ -71,11 +71,11 @@ public sealed partial class OriginComp
     internal static string StrikeClasses(string id)=>StrikeData.Info[id].classes;
     static bool StrikeSingle(string id)=>StrikeSpell(id) && !WeaponStrike(id) && !StrikeConcentration(id) && !StrikeCone(id) && StrikeData.Info[id].radius==0 && id is not ("produceFlame" or "scorchingSmite");
     static bool StrikeUpcast(string id)=>StrikeSpell(id) && (id is "magicMissile" or "chainLightning" || StrikeData.Info[id].extra>0);
-    static string StrikeHigher(string id)=>id switch{
+    string StrikeHigher(string id)=>id switch{
         "magicMissile"=>"Each rank above 1 adds another dart.",
         "chainLightning"=>"Each rank above 6 adds another secondary target.",
-        "acidArrow"=>"Each rank above 2 adds 3 damage to each splash.",
-        _=>StrikeUpcast(id)?$"Each additional slot rank adds {StrikeData.Info[id].extra} damage.":null
+        "sicknessRay"=>"RR_ToxinRank".Translate().ToString(),
+        _=>StrikeUpcast(id)?DamageByRank(id):null
     };
     static int StrikeRange(string id)=>StrikeData.Info[id].range;
     static Ability? StrikeSave(string id)=>StrikeData.Info[id].save;

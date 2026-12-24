@@ -195,7 +195,7 @@ public sealed partial class ClassWindow
             if(n==ClassCatalog.ExtraAt(c,sub) || c==PathClass.Fighter && (n==11 || n==20))
             {
                 int speed=n==20?4:n==11?3:2;
-                Add(FeatureArt.Attack,speed==2?"Extra Attack":"Extra Attack ×"+speed,$"You recover between melee and ranged attacks {speed} times as fast.\nIf more than one class grants Extra Attack, use the highest bonus.");
+                Add(FeatureArt.Attack,speed==2?"Extra Attack":DisplayText.Get("Extra Attack ×"+speed),$"You recover between melee and ranged attacks {speed} times as fast.\nIf more than one class grants Extra Attack, use the highest bonus.");
             }
             if(n==OriginComp.HeroUnlock(c) && OriginComp.HeroAvailable(c,sub))
                 Add(ClassIcon(c),OriginComp.HeroName(c),OriginComp.HeroDescription(c,Math.Max(n,Build.Rank(c)))+" "+OriginComp.HeroVariant(c,sub));
