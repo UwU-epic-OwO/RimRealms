@@ -1,0 +1,37 @@
+[b]RimRealms Core v0.4.8 — Fire and lightning ignition refined[/b]
+
+Only Core needs updating. Ancestries and Bestiary are unchanged from v0.4.7. Existing saves are compatible; no new colony is required.
+
+We reviewed which spells leave RimWorld fires behind. Ignition is now based on what the spell actually does, not merely whether it deals fire or lightning damage.
+
+[b]Still ignites[/b]
+• Actual fire bursts: Burning Hands, Fireball, Fire Storm, Meteor Swarm.
+• Strong lightning: Chain Lightning, Call Lightning, Lightning Bolt and Storm Vengeance.
+• Searing Smite sets its struck target alight, but no longer seeds fire on the surrounding ground.
+
+[b]No longer ignites[/b]
+• Heat Metal superheats metal without creating flame.
+• Shock Grasp and Lightning Arrow are too weak to ignite the environment.
+• Flame Blade does not inherit ignition just because it deals fire damage.
+• Produce Flame is outside the global ignition blanket; its original cantrip-specific behavior is unchanged.
+
+Fireball and Lightning Bolt still spread fires through their blast cells, and RimWorld's normal burning, spreading, rain and firefighting rules continue to apply.
+
+[b]简体中文 · RimRealms 核心模组 v0.4.8 — 火焰与闪电引燃规则调整[/b]
+
+本次只需更新核心模组。族裔和怪物图鉴与 v0.4.7 相同。旧存档兼容，无需重新开档。
+
+我们重新检查了哪些法术会在环世界中留下真实火焰。现在是否引燃取决于法术的实际效果，而不是只看它造成火焰或闪电伤害。
+
+[b]仍会引燃[/b]
+• 真正的火焰范围法术：燃烧之手、火球术、火焰风暴、流星爆。
+• 强力闪电：连锁闪电、召雷术、闪电束与风暴复仇。
+• 炽焰斩会点燃命中的目标，但不会再让目标周围的地面起火。
+
+[b]不再引燃[/b]
+• 灼热金属只会加热金属，不会凭空生火。
+• 电爪与闪电箭威力不足，不再点燃环境。
+• 火焰刀不会仅因造成火焰伤害就附带引燃。
+• 燃火术不纳入全局引燃规则，仍保留原本的戏法专属行为。
+
+火球术与闪电束依旧会在爆破范围内播撒火焰；环世界原有的燃烧、蔓延、降雨与灭火规则照常生效。

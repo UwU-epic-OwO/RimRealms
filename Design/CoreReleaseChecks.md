@@ -2,6 +2,15 @@
 
 Test target is RimWorld 1.7.5041 on Windows. The shipping build excludes the test components. Keep saves, game logs, mod settings, XML snapshots and test profiles out of version control. Run destructive gameplay probes only in disposable profiles.
 
+## v0.4.8 regression checks
+
+Patch scope: refine blanket fire/lightning ignition introduced in v0.4.7. Full design record is in [TargetingRules.md](TargetingRules.md).
+
+- Release and smoke compilation passed after splitting ignition into target-only and target-plus-ground allowlists in `SpellBalance`.
+- Runtime `-rimdndclass -rrfixes` passed the updated ignition checks: actual fire bursts, Searing Smite target, strong lightning positive; Heat Metal, Flame Blade, Shock Grasp, Lightning Arrow and Produce Flame excluded from the blanket; Searing Smite target-only ground distinction verified.
+- Fireball and Lightning Bolt blast-cell fire seeding remains unchanged. Existing explicit cantrip behavior remains unchanged.
+- `Tests/Check.ps1` and `Tests/Localization.ps1` passed. Package modules validation is repeated for the v0.4.8 archives.
+
 ## v0.4.7 regression checks
 
 Release scope: Action Surge self haste, duplicate-autocast guards, bilingual Extra Attack coverage, and expanded manual spell targeting. Full details are in [PolishPass.md](PolishPass.md) and [TargetingRules.md](TargetingRules.md).

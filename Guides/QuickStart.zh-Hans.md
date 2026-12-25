@@ -6,7 +6,7 @@
 
 **中文玩家交流 QQ 群：177795546**
 
-适用版本　[GitHub v0.4.7](https://github.com/UwU-epic-OwO/RimRealms/releases/tag/v0.4.7) · [旧档与战斗设置](#旧档与战斗设置)
+适用版本　[GitHub v0.4.8](https://github.com/UwU-epic-OwO/RimRealms/releases/tag/v0.4.8) · [旧档与战斗设置](#旧档与战斗设置)
 
 ## 开局前
 
