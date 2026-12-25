@@ -28,6 +28,7 @@ public sealed class SpellState : IExposable
     internal List<Pawn> party;
     internal IntVec3 origin, destination=IntVec3.Invalid;
     internal Pawn target,twin;
+    internal Thing objectTarget;
     internal int meta,metaPrice;
     internal IntVec3 passengerLanding=IntVec3.Invalid;
     internal Corpse body;
@@ -88,6 +89,7 @@ public sealed class SpellState : IExposable
         Scribe_Collections.Look(ref party,"rrParty",LookMode.Reference);
         Scribe_Values.Look(ref destination,"rrDestination",IntVec3.Invalid);
         Scribe_References.Look(ref target,"target");
+        Scribe_References.Look(ref objectTarget,"rrSpellObjectTarget");
         Scribe_Values.Look(ref passengerLanding,"rrPassengerLanding",IntVec3.Invalid);
         Scribe_References.Look(ref body,"body");
         Scribe_Values.Look(ref remedy,"rdRemedy",-1);

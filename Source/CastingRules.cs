@@ -120,14 +120,20 @@ public sealed partial class OriginComp
     // hostile target searches never enter this scope and still skip helpless targets.
     [ThreadStatic] static Pawn manualDownedTarget;
     static bool ManualAllowsDowned(Pawn p)=>p!=null && manualDownedTarget==p;
+    static bool DamagingControl(string id)=>id is "mockery" or "mindSliver" or "symbol" or "befuddlement" or "whispers" or "synapticStatic" or "psychicScream";
     bool ManualTarget(string id,Thing target){
         if(ReturnSpell(id))return ReturnCandidate(id,target as Corpse);
+        if(id is "bolt" or "ray" && target is not Pawn && target!=null)
+            return VisiblePawn(Caster) && target.Spawned && target.Map==Caster.Map && !target.Position.Fogged(Caster.Map) &&
+                target.def.useHitPoints && target.HitPoints>0 && Caster.Position.InHorDistOf(target.Position,ManualRange(id)) &&
+                GenSight.LineOfSight(Caster.Position,target.Position,Caster.Map,true);
         if(target is not Pawn p || !VisiblePawn(p))return false;
         var previous=manualDownedTarget;
         if(p.Downed)manualDownedTarget=p;
         try{
             if(id=="magicalSilence")return DivineTarget(id,p,false);
             if(id=="haste")return HasteTarget(p);
+            if(p.Downed && ControlSpell(id) && !DamagingControl(id))return false;
             if(id is "bolt" or "ray")return p!=Caster && p.Position!=Caster.Position;
             return DivineCandidate(id,p,false);
         }finally{manualDownedTarget=previous;}
@@ -142,8 +148,8 @@ public sealed partial class OriginComp
         (p.mindState?.enemyTarget==Caster || p.CurJobDef==JobDefOf.AttackMelee && p.CurJob.targetA.Thing==Caster);
     bool TouchCast(string id)=>BaseSpellRange(id)>0 && BaseSpellRange(id)<=1.5f;
     // Spells whose D&D or documented RimRealms form can target an object or structure.
-    static bool ManualBuildingSpell(string id)=>id is "shatter" or "disintegrate" or "mending" or "knock" or "stoneShape";
-    static bool DamagingBuildingSpell(string id)=>id is "shatter" or "disintegrate";
+    static bool ManualBuildingSpell(string id)=>id is "shatter" or "disintegrate" or "mending" or "knock" or "stoneShape" or "bolt" or "ray" || Blast(id);
+    static bool DamagingBuildingSpell(string id)=>id is "shatter" or "disintegrate" or "bolt" or "ray" || Blast(id);
     string FriendlyBuildingWarning(string id,Thing target)=>DamagingBuildingSpell(id) && target is Building b &&
         b.Faction==Caster.Faction && !b.HostileTo(Caster)
         ? "Are you sure? This will damage a friendly building claimed by your faction." : null;

@@ -55,7 +55,7 @@ public sealed partial class OriginComp
         var cells=BlastCells(id,aim);
         bool risk=cells.Any(c=>c.GetThingList(Caster.Map).Any(t=>
             t is Pawn p && !p.HostileTo(Caster) && !Sculpted(p) ||
-            id=="shatter" && t is Building b && b==c.GetEdifice(Caster.Map) && b.Faction==Caster.Faction));
+            DamagingBuildingSpell(id) && t is Building b && b==c.GetEdifice(Caster.Map) && b.Faction==Caster.Faction));
         GenDraw.DrawFieldEdges(cells,risk?Color.red:Color.yellow);
     }
     bool Sculpted(Pawn p)=>SculptsFire && Caster.Faction!=null && p.Faction==Caster.Faction;
@@ -95,7 +95,7 @@ public sealed partial class OriginComp
         int power=BlastDamage(id,rank),dc=SpellDC(id);
         var victims=cells.SelectMany(c=>c.GetThingList(map)).OfType<Pawn>()
             .Where(p=>!p.Dead && !Sculpted(p)).Distinct().OrderBy(p=>p==Caster).ToArray();
-        var structures=id=="shatter"?cells.Select(c=>c.GetEdifice(map)).Where(b=>b!=null && b.def.useHitPoints).Distinct().ToArray():null;
+        var structures=cells.Select(c=>c.GetEdifice(map)).Where(b=>b!=null && b.def.useHitPoints).Distinct().ToArray();
         foreach(var p in victims){
             if(!p.Spawned || p.Map!=map || p.Dead)continue;
             bool saved=SpellSaved(id,p,false,dc);
@@ -109,8 +109,9 @@ public sealed partial class OriginComp
             if(id=="iceStorm")p.stances?.stagger.StaggerFor(180,.5f);
             if(id=="thunderwave" && p.GetComp<OriginComp>() is OriginComp target)ApplyBlow(target,"Push");
         }
-        if(structures!=null)foreach(var b in structures)
-            if(b.Spawned)b.TakeDamage(new DamageInfo(DamageDefOf.Blunt,2*power,.45f,-1,Caster));
+        var structureWound=id switch{"fireball" or "lightningBolt"=>DamageDefOf.Burn,"iceStorm"=>DefDatabase<DamageDef>.GetNamed("Frostbite"),_=>DamageDefOf.Blunt};
+        foreach(var b in structures)
+            if(b.Spawned)b.TakeDamage(new DamageInfo(structureWound,id=="shatter"?2*power:power,.45f,-1,Caster));
         if(id=="fireball")foreach(var c in cells)
             if((c==aim || Rand.Chance(.08f)) && !c.ContainsStaticFire(map))FireUtility.TryStartFireIn(c,map,.45f,Caster);
     }

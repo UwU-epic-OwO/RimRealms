@@ -78,9 +78,11 @@ public sealed partial class OriginComp
             if(build==null)throw new Exception("Targeting probe Wizard draft");
             usedCharges=null;spells=new SpellState();divineReady=null;toLearn=null;policies=new();reactionUntil=0;pausedAutomation=false;
             unprepared=new(Pages.Select(p=>p.id));ResetPreparation();
-            int hasteIndex=SpellLists.Index("haste");
-            if(PlanFor(hasteIndex).Fit(hasteIndex,true))unprepared.Remove("haste");
-            check(Prepared("haste"),"Targeting probe prepared haste");
+            foreach(string id in new[]{"haste","bolt","ray"}){
+                int index=SpellLists.Index(id);
+                if(PlanFor(index).Fit(index,true))unprepared.Remove(id);
+                check(Prepared(id),"Targeting probe prepared "+id);
+            }
             Invalidate();Caster.stances.SetStance(new Stance_Mobile());
             Pawn Spawn(PawnKindDef kind,Faction faction,int offset){
                 var p=PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind,faction,tile:Caster.Map.Tile,
@@ -121,14 +123,29 @@ public sealed partial class OriginComp
             wall=ThingMaker.MakeThing(wallDef,ThingDefOf.Steel);
             GenSpawn.Spawn(wall,Caster.Position+new IntVec3(0,0,2),Caster.Map);
             wall.SetFaction(Faction.OfPlayer);
-            check(GroundTarget("shatter",wall.Position) && SpecialSite("disintegrate","breach",wall.Position),
-                "Shatter can aim directly at a wall and Disintegrate can breach it");
+            check(GroundTarget("shatter",wall.Position) && GroundTarget("fireball",wall.Position) && SpecialSite("disintegrate","breach",wall.Position),
+                "Shatter and Fireball can aim directly at a wall and Disintegrate can breach it");
+            check(ManualTarget("bolt",wall),"Fire Bolt accepts a visible building as an object target");
+            check(ManualTarget("ray",wall),"Scorching Ray accepts a visible building as an object target");
+            Caster.stances.SetStance(new Stance_Mobile());spells.boltReady=0;
+            string boltProblem=CastProblem("bolt",0);
+            bool boltStarted=BeginSpell("bolt",0,objectTarget:wall);
+            check(boltStarted && spells.objectTarget==wall,"Fire Bolt persists the building target through warmup · started "+boltStarted+" object "+(spells?.objectTarget?.LabelCap??"null")+" problem "+boltProblem);
+            CancelCast();
             string warning=FriendlyBuildingWarning("shatter",wall);
-            check(!string.IsNullOrEmpty(warning) && !string.IsNullOrEmpty(FriendlyBuildingWarning("disintegrate",wall)),
-                "Friendly claimed buildings produce a damage warning: "+warning);
+            check(!string.IsNullOrEmpty(warning) && !string.IsNullOrEmpty(FriendlyBuildingWarning("disintegrate",wall)) &&
+                !string.IsNullOrEmpty(FriendlyBuildingWarning("fireball",wall)) && !string.IsNullOrEmpty(FriendlyBuildingWarning("ray",wall)),
+                "Friendly claimed buildings produce warnings for physical and spell attacks: "+warning);
+            int wallHp=wall.HitPoints;
+            ReleaseBlast("lightningBolt",3,wall.Position);
+            check(!wall.Destroyed && wall.HitPoints<wallHp,"Area damage spells actually damage structures in the blast");
+            var enemy2=Spawn(PawnKindDefOf.Pirate,Faction.OfPirates,4);
+            enemy2.health.AddHediff(HediffDefOf.Anesthetic);
+            check(!ManualTarget("command",enemy2) && ManualTarget("mockery",enemy2),
+                "Pure control rejects a downed target; damaging control can still execute them");
             wall.SetFaction(Faction.OfPirates);
             check(FriendlyBuildingWarning("shatter",wall)==null && FriendlyBuildingWarning("mending",ThingMaker.MakeThing(wallDef,ThingDefOf.Steel))==null,
-                "Warnings apply only to damaging spells on friendly claimed buildings");
+                "Damage warnings require a friendly claimed building and never apply to Mending");
         }finally{
             (build,usedCharges,spells,divineReady,unprepared,toLearn,policies,reactionUntil,pausedAutomation)=saved;
             if(wall!=null && !wall.Destroyed)wall.Destroy();
