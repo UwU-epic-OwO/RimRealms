@@ -116,11 +116,12 @@ public sealed partial class OriginComp
         DamageWorker.DamageResult result;
         using(TypedResistance.Spell(target,hit.Instigator,hit.Def,id))
             result=target.TakeDamage(hit);
-        if(target.Spawned && SpellBalance.Ignites(effect)){
-            if(!target.Position.Fogged(target.Map) && Rand.Chance(.24f) && !target.Position.ContainsStaticFire(target.Map))
+        if(target.Spawned){
+            if(SpellBalance.IgnitesGroundCell(effect) && !target.Position.Fogged(target.Map) &&
+                Rand.Chance(.24f) && !target.Position.ContainsStaticFire(target.Map))
                 FireUtility.TryStartFireIn(target.Position,target.Map,.4f,Caster);
-            if(target.Dead || target.Downed)return result;
-            if(FireUtility.CanEverAttachFire(target))FireUtility.TryAttachFire(target,.35f,Caster);
+            if(SpellBalance.Ignites(effect) && !target.Dead && !target.Downed && FireUtility.CanEverAttachFire(target))
+                FireUtility.TryAttachFire(target,.35f,Caster);
         }
         return result;
     }

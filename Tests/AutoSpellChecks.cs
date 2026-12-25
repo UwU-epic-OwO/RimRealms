@@ -150,9 +150,17 @@ public sealed partial class OriginComp
             check(ManualTarget("command",enemy2),"Command can reach a downed target");
             check(ManualTarget("charmPerson",enemy2),"Charm Person can reach a downed target");
             check(ManualTarget("mockery",enemy2),"Damaging control can still execute a downed target");
-            check(SpellBalance.Ignites("fireball") && SpellBalance.Ignites("lightningBolt") &&
-                SpellBalance.Ignites("scorchingSmite") && SpellBalance.Ignites("chainLightning"),
-                "Fire and lightning spell impacts are registered for RimWorld ignition");
+            check(SpellBalance.Ignites("fireball") && SpellBalance.Ignites("fireStorm") && SpellBalance.Ignites("meteorSwarm") &&
+                SpellBalance.Ignites("burningHands") && SpellBalance.Ignites("scorchingSmite") &&
+                SpellBalance.Ignites("chainLightning") && SpellBalance.Ignites("callLightning") &&
+                SpellBalance.Ignites("lightningBolt") && SpellBalance.Ignites("stormVengeance"),
+                "Fire bursts, Searing Smite target and strong lightning remain registered for ignition");
+            check(!SpellBalance.Ignites("heatMetal") && !SpellBalance.Ignites("flameBlade") && !SpellBalance.Ignites("shockGrasp") &&
+                !SpellBalance.Ignites("lightningArrow") && !SpellBalance.Ignites("produceFlame"),
+                "Heat Metal, weak lightning and non-flaming fire magic do not ignite via the spell-hit blanket");
+            check(SpellBalance.IgnitesGroundCell("fireball") && SpellBalance.IgnitesGroundCell("lightningBolt") &&
+                !SpellBalance.IgnitesGroundCell("scorchingSmite") && !SpellBalance.IgnitesGroundCell("heatMetal"),
+                "Searing Smite ignites its target only while actual bursts and strong lightning may seed ground fires");
             wall.SetFaction(Faction.OfPirates);
             check(FriendlyBuildingWarning("mending",ThingMaker.MakeThing(wallDef,ThingDefOf.Steel))==null,
                 "Mending remains comfort-build safe with no damage warning");

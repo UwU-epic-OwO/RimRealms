@@ -16,11 +16,20 @@ internal static class SpellBalance
         int i=SpellLists.Index(page);
         return i<0?amount:Convert(OriginComp.Pages[i].rank,amount);
     }
-    static readonly System.Collections.Generic.HashSet<string> Flaming=new(){
-        "burningHands","produceFlame","scorchingSmite","heatMetal","flameBlade","fireStorm","meteorSwarm","fireball",
-        "shockGrasp","lightningArrow","chainLightning","callLightning","lightningBolt","stormVengeance"
+    // Only actual fire bursts and strong lightning leave RimWorld fires behind.
+    // Weak electric attacks (Shock Grasp, Lightning Arrow) and non-flaming fire magic
+    // (Heat Metal, Flame Blade) must not inherit ignition merely from their damage type.
+    // Searing Smite sets its struck target alight but does not seed the ground around it.
+    static readonly System.Collections.Generic.HashSet<string> IgnitesTargets=new(){
+        "burningHands","scorchingSmite","fireball","fireStorm","meteorSwarm",
+        "chainLightning","callLightning","lightningBolt","stormVengeance"
     };
-    internal static bool Ignites(string id)=>id!=null && Flaming.Contains(id);
+    static readonly System.Collections.Generic.HashSet<string> IgnitesGround=new(){
+        "burningHands","fireball","fireStorm","meteorSwarm",
+        "chainLightning","callLightning","lightningBolt","stormVengeance"
+    };
+    internal static bool Ignites(string id)=>id!=null && IgnitesTargets.Contains(id);
+    internal static bool IgnitesGroundCell(string id)=>id!=null && IgnitesGround.Contains(id);
 }
 
 internal static class EnemyTuning

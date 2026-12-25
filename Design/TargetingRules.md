@@ -32,7 +32,7 @@ The following spells can directly select supported buildings/walls when clicked.
 | Spell | Target | Resolution |
 |---|---|---|
 | Fire Bolt / Scorching Ray | Spawned visible building or object with hit points in range and sight | Object target is serialized separately from pawn targets, survives warmup/approach and the projectile is launched at that Thing |
-| Fireball, Lightning Bolt, Ice Storm, Thunderwave, Shatter | Direct building cell or ground point | All blast spells now damage hit-point-bearing edifices in their footprint; Shatter keeps double splash damage and fire/lightning use burn, cold uses frostbite |
+| Fireball, Lightning Bolt, Ice Storm, Thunderwave, Shatter | Direct building cell or ground point | All blast spells now damage hit-point-bearing edifices in their footprint; Shatter keeps double splash damage, fire/lightning use burn, cold uses frostbite. Only actual fire bursts and strong lightning seed RimWorld fires. |
 | Disintegrate | Wall, door or natural rock, via Breach | Existing captured-building damage resolves on release |
 | Mending | Damaged object/building point | Existing strongest-damage repair resolves |
 | Knock | Door point | Existing nearest-door opening resolves |
@@ -59,7 +59,7 @@ Manual fire at friendly claimed buildings is **not blocked and no longer shows a
 | Shatter | Nonmagical object or area | Walls/buildings directly selectable; area still damages eligible structures |
 | Disintegrate | Creature or nonmagical object | Creature and documented Breach building mode; target-downed creature accepted through normal damage path |
 | Mending, Knock, Stone Shape | Object/structure | Existing point aiming now also permits direct building click for these supported families |
-| Fireball, Lightning Bolt, cone/line spells | Point/area origin | Blasts may target any visible in-range cell, including non-walkable tree, item, rubble, wall and structure cells; fire and lightning leave RimWorld fire |
+| Fireball, Lightning Bolt, cone/line spells | Point/area origin | Blasts may target any visible in-range cell, including non-walkable tree, item, rubble, wall and structure cells. Only actual fire bursts and strong lightning leave RimWorld fire; weak shocks and heat-metal magic do not. |
 | Revivify/Raise/Finger of Death binding | Dead creature | Existing ally-only resurrection and exposed-corpse homebrew rules remain; not changed here |
 
 ## Deliberate or still-open differences
@@ -70,7 +70,7 @@ Manual fire at friendly claimed buildings is **not blocked and no longer shows a
 - Physical holds reject downed targets. Mind control reaches downed targets. Damage-dealing control spells execute for damage but do not apply their control rider to an already downed victim unless they are mind-control spells.
 - Friendly-building warning was removed entirely.
 - Buildings with hit points are direct projectile targets. Ground blasts can target any visible cell in range where sight applies, including non-walkable wall, tree, item, filth and structure cells, so scenery and unwanted stock can be set ablaze.
-- Fire/lightning spell impacts attempt to attach RimWorld fire to surviving targets and ignite their ground cell; fireball/lightning blasts seed fires across affected cells. Existing fire spreading, rain and firefighting rules then apply.
+- Ignition is explicitly allowlisted by effect, not by damage type. **Target ignition:** Burning Hands, Searing/Scorching Smite, Fireball, Fire Storm, Meteor Swarm, Chain Lightning, Call Lightning, Lightning Bolt and Storm Vengeance. **Ground-cell ignition as well:** the same list except Scorching Smite (a smite sets its struck target alight, not the surrounding ground). **Excluded:** Heat Metal (superheats metal, creates no flame), Flame Blade (fiery weapon, not a blast), Produce Flame (existing cantrip-only behavior is unchanged; it does not join the global ignition blanket), Shock Grasp, Lightning Arrow, and cantrip/ray lightning or fire attacks. Fireball and Lightning Bolt blast code still seeds fires across their affected cells; those two are actual strong bursts. Existing RimWorld spreading, rain and firefighting rules apply.
 - Mage Armor now targets self or a willing allied humanoid, including a non-classed friendly pawn. Armored status no longer requires class levels. Haste still requires class levels because its movement/work/cooldown multipliers live in the class power stat pipeline. Non-classed living slaves already qualify as Friendly and receive boon/stat effects through PersonalStatFactor. Fleshless mechs are not blanket-enabled for all buffs: healing, regeneration, polymorph and anatomy-dependent boons are unsafe on them. Only explicitly safe non-flesh effects should be added later, not by removing the IsFlesh gate globally.
 
 ## Probe coverage
