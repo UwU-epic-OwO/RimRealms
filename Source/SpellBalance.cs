@@ -16,6 +16,11 @@ internal static class SpellBalance
         int i=SpellLists.Index(page);
         return i<0?amount:Convert(OriginComp.Pages[i].rank,amount);
     }
+    static readonly System.Collections.Generic.HashSet<string> Flaming=new(){
+        "burningHands","produceFlame","scorchingSmite","heatMetal","flameBlade","fireStorm","meteorSwarm","fireball",
+        "shockGrasp","lightningArrow","chainLightning","callLightning","lightningBolt","stormVengeance"
+    };
+    internal static bool Ignites(string id)=>id!=null && Flaming.Contains(id);
 }
 
 internal static class EnemyTuning

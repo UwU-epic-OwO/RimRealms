@@ -54,13 +54,13 @@ public sealed partial class OriginComp
     string SpellRange(string id){
         if(id is "ethereal" or "disguiseSelf" or "thaumaturgy" or "meldStone")return "Self";
         if(id is "tongues" or "trueSeeing")return "Touch";
-        if(id=="haste")return "Touch · self or willing ally";
+        if(id is "haste" or "armor")return "Touch · self or willing ally";
         if(id=="scrying")return "RR_ScryMaps".Translate();
         if(id=="prismWall")return "RR_PrismRange".Translate();
         if(id=="conjureMinor")return "Self · 4-cell radius";
         if(WeaponStrike(id))return "Self · next weapon hit";
         if(UtilitySelf(id))return UtilityData.Book[id].radius>0?$"Self · {UtilityData.Book[id].radius}-cell radius":"Self";
-        if(IsSpirit(id) || id is "alterSelf" or "shapechange" or "shield" or "armor" or "unseen" or "familiar" or "earth" or "fey" or "falseLife" or
+        if(IsSpirit(id) || id is "alterSelf" or "shapechange" or "shield" or "unseen" or "familiar" or "earth" or "fey" or "falseLife" or
             "mirror" or "food" or "spirits" or "blade" or "weapon")return "Self";
         if(id=="teleport")return "Local or world · same layer";
         if(id=="hand")return "12 cells";

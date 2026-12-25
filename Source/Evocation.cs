@@ -54,8 +54,7 @@ public sealed partial class OriginComp
     void PreviewBlast(string id,IntVec3 aim){
         var cells=BlastCells(id,aim);
         bool risk=cells.Any(c=>c.GetThingList(Caster.Map).Any(t=>
-            t is Pawn p && !p.HostileTo(Caster) && !Sculpted(p) ||
-            DamagingBuildingSpell(id) && t is Building b && b==c.GetEdifice(Caster.Map) && b.Faction==Caster.Faction));
+            t is Pawn p && !p.HostileTo(Caster) && !Sculpted(p)));
         GenDraw.DrawFieldEdges(cells,risk?Color.red:Color.yellow);
     }
     bool Sculpted(Pawn p)=>SculptsFire && Caster.Faction!=null && p.Faction==Caster.Faction;
@@ -112,7 +111,8 @@ public sealed partial class OriginComp
         var structureWound=id switch{"fireball" or "lightningBolt"=>DamageDefOf.Burn,"iceStorm"=>DefDatabase<DamageDef>.GetNamed("Frostbite"),_=>DamageDefOf.Blunt};
         foreach(var b in structures)
             if(b.Spawned)b.TakeDamage(new DamageInfo(structureWound,id=="shatter"?2*power:power,.45f,-1,Caster));
-        if(id=="fireball")foreach(var c in cells)
-            if((c==aim || Rand.Chance(.08f)) && !c.ContainsStaticFire(map))FireUtility.TryStartFireIn(c,map,.45f,Caster);
+        if(id is "fireball" or "lightningBolt")foreach(var c in cells)
+            if((c==aim || Rand.Chance(id=="fireball"?.08f:.24f)) && !c.ContainsStaticFire(map))
+                FireUtility.TryStartFireIn(c,map,.45f,Caster);
     }
 }

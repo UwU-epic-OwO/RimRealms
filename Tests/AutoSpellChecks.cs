@@ -78,7 +78,7 @@ public sealed partial class OriginComp
             if(build==null)throw new Exception("Targeting probe Wizard draft");
             usedCharges=null;spells=new SpellState();divineReady=null;toLearn=null;policies=new();reactionUntil=0;pausedAutomation=false;
             unprepared=new(Pages.Select(p=>p.id));ResetPreparation();
-            foreach(string id in new[]{"haste","bolt","ray"}){
+            foreach(string id in new[]{"haste","armor","bolt","ray"}){
                 int index=SpellLists.Index(id);
                 if(PlanFor(index).Fit(index,true))unprepared.Remove(id);
                 check(Prepared(id),"Targeting probe prepared "+id);
@@ -118,6 +118,12 @@ public sealed partial class OriginComp
             EndConcentration();
             check(!allyComp.Hasted && Math.Abs(allyComp.PowerFactor("MoveSpeed")-1f)<.001f,
                 "Ending the caster’s concentration ends Haste on the ally");
+            check(FormCandidate("poly",ally) && ManualTarget("poly",ally),
+                "Polymorph accepts a downed willing ally as a valid body");
+            allyComp.build=null;allyComp.Invalidate();
+            check(ArmorTarget(ally) && BeginSpell("armor",1,ally,false) && ReleaseSpell() && allyComp.Armored && !Armored,
+                "Mage Armor protects a willing non-classed ally, not only the caster");
+            allyComp.build=OriginComp.AdventurerDraft(PathClass.Fighter,5,false,Enumerable.Repeat(10,6).ToArray());allyComp.Invalidate();
 
             var wallDef=ThingDef.Named("Wall");
             wall=ThingMaker.MakeThing(wallDef,ThingDefOf.Steel);
@@ -132,20 +138,24 @@ public sealed partial class OriginComp
             bool boltStarted=BeginSpell("bolt",0,objectTarget:wall);
             check(boltStarted && spells.objectTarget==wall,"Fire Bolt persists the building target through warmup · started "+boltStarted+" object "+(spells?.objectTarget?.LabelCap??"null")+" problem "+boltProblem);
             CancelCast();
-            string warning=FriendlyBuildingWarning("shatter",wall);
-            check(!string.IsNullOrEmpty(warning) && !string.IsNullOrEmpty(FriendlyBuildingWarning("disintegrate",wall)) &&
-                !string.IsNullOrEmpty(FriendlyBuildingWarning("fireball",wall)) && !string.IsNullOrEmpty(FriendlyBuildingWarning("ray",wall)),
-                "Friendly claimed buildings produce warnings for physical and spell attacks: "+warning);
+            check(FriendlyBuildingWarning("shatter",wall)==null && FriendlyBuildingWarning("disintegrate",wall)==null &&
+                FriendlyBuildingWarning("fireball",wall)==null && FriendlyBuildingWarning("ray",wall)==null,
+                "Friendly claimed buildings no longer block or warn manual spell fire");
             int wallHp=wall.HitPoints;
             ReleaseBlast("lightningBolt",3,wall.Position);
             check(!wall.Destroyed && wall.HitPoints<wallHp,"Area damage spells actually damage structures in the blast");
             var enemy2=Spawn(PawnKindDefOf.Pirate,Faction.OfPirates,4);
             enemy2.health.AddHediff(HediffDefOf.Anesthetic);
-            check(!ManualTarget("command",enemy2) && ManualTarget("mockery",enemy2),
-                "Pure control rejects a downed target; damaging control can still execute them");
+            check(!ManualTarget("holdMonster",enemy2),"Physical hold rejects a downed target");
+            check(ManualTarget("command",enemy2),"Command can reach a downed target");
+            check(ManualTarget("charmPerson",enemy2),"Charm Person can reach a downed target");
+            check(ManualTarget("mockery",enemy2),"Damaging control can still execute a downed target");
+            check(SpellBalance.Ignites("fireball") && SpellBalance.Ignites("lightningBolt") &&
+                SpellBalance.Ignites("scorchingSmite") && SpellBalance.Ignites("chainLightning"),
+                "Fire and lightning spell impacts are registered for RimWorld ignition");
             wall.SetFaction(Faction.OfPirates);
-            check(FriendlyBuildingWarning("shatter",wall)==null && FriendlyBuildingWarning("mending",ThingMaker.MakeThing(wallDef,ThingDefOf.Steel))==null,
-                "Damage warnings require a friendly claimed building and never apply to Mending");
+            check(FriendlyBuildingWarning("mending",ThingMaker.MakeThing(wallDef,ThingDefOf.Steel))==null,
+                "Mending remains comfort-build safe with no damage warning");
         }finally{
             (build,usedCharges,spells,divineReady,unprepared,toLearn,policies,reactionUntil,pausedAutomation)=saved;
             if(wall!=null && !wall.Destroyed)wall.Destroy();

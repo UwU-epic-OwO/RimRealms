@@ -121,6 +121,8 @@ public sealed partial class OriginComp
     [ThreadStatic] static Pawn manualDownedTarget;
     static bool ManualAllowsDowned(Pawn p)=>p!=null && manualDownedTarget==p;
     static bool DamagingControl(string id)=>id is "mockery" or "mindSliver" or "symbol" or "befuddlement" or "whispers" or "synapticStatic" or "psychicScream";
+    static bool MindControlDowned(string id)=>id=="command" || id!="projectImage" && (CharmSpell(id) || FearSpell(id));
+    static bool PhysicalHold(string id)=>id is "hold" or "holdMonster" or "sleep" or "forcecage" or "imprisonment" or "sequester" or "maze" or "banishment" or "irresistibleDance";
     bool ManualTarget(string id,Thing target){
         if(ReturnSpell(id))return ReturnCandidate(id,target as Corpse);
         if(id is "bolt" or "ray" && target is not Pawn && target!=null)
@@ -133,7 +135,9 @@ public sealed partial class OriginComp
         try{
             if(id=="magicalSilence")return DivineTarget(id,p,false);
             if(id=="haste")return HasteTarget(p);
-            if(p.Downed && ControlSpell(id) && !DamagingControl(id))return false;
+            if(id=="armor")return ArmorTarget(p);
+            if(p.Downed && PhysicalHold(id))return false;
+            if(p.Downed && ControlSpell(id) && !DamagingControl(id) && !MindControlDowned(id))return false;
             if(id is "bolt" or "ray")return p!=Caster && p.Position!=Caster.Position;
             return DivineCandidate(id,p,false);
         }finally{manualDownedTarget=previous;}
@@ -150,9 +154,8 @@ public sealed partial class OriginComp
     // Spells whose D&D or documented RimRealms form can target an object or structure.
     static bool ManualBuildingSpell(string id)=>id is "shatter" or "disintegrate" or "mending" or "knock" or "stoneShape" or "bolt" or "ray" || Blast(id);
     static bool DamagingBuildingSpell(string id)=>id is "shatter" or "disintegrate" or "bolt" or "ray" || Blast(id);
-    string FriendlyBuildingWarning(string id,Thing target)=>DamagingBuildingSpell(id) && target is Building b &&
-        b.Faction==Caster.Faction && !b.HostileTo(Caster)
-        ? "Are you sure? This will damage a friendly building claimed by your faction." : null;
+    // Manual building fire is intentionally unrestricted; no warning popup blocks the fun.
+    string FriendlyBuildingWarning(string id,Thing target)=>null;
     // Explicit manual attacks may select wildlife between retaliation jobs. Never
     // expand the pool searched by autocast or hostile adventurers.
     bool DirectedAttack(Pawn p)=>OffensiveCandidate(p) || Caster.Faction==Faction.OfPlayer &&

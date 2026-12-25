@@ -109,11 +109,20 @@ public sealed partial class OriginComp
     DamageWorker.DamageResult SpellHit(Pawn target,string id,DamageInfo hit,string sourcePage=null)
     {
         // Damage type aliases (e.g. Meteor's physical half) do not set spell rank.
-        int page=SpellLists.Index(sourcePage??id);
+        string effect=sourcePage??id;
+        int page=SpellLists.Index(effect);
         if(page>=0 && hit.Amount>0)hit.SetAmount(SpellBalance.Convert(Pages[page].rank,hit.Amount));
         if(Patron("Great Old One") && id is "chill" or "drain" or "blight")id="pactPsychic";
+        DamageWorker.DamageResult result;
         using(TypedResistance.Spell(target,hit.Instigator,hit.Def,id))
-            return target.TakeDamage(hit);
+            result=target.TakeDamage(hit);
+        if(target.Spawned && SpellBalance.Ignites(effect)){
+            if(!target.Position.Fogged(target.Map) && Rand.Chance(.24f) && !target.Position.ContainsStaticFire(target.Map))
+                FireUtility.TryStartFireIn(target.Position,target.Map,.4f,Caster);
+            if(target.Dead || target.Downed)return result;
+            if(FireUtility.CanEverAttachFire(target))FireUtility.TryAttachFire(target,.35f,Caster);
+        }
+        return result;
     }
 
     struct Protections

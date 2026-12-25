@@ -84,7 +84,8 @@ public sealed partial class OriginComp
         grappler.stances?.stunner?.Stunned!=true && grappler.equipment?.Primary==null && grappler.HostileTo(Caster);
     internal bool MindImmune(bool fear)=>MindBlankBoon || (fear?FearlessBoon:PureBoon) || !LostTraining && PathIs(C.Barbarian,6,"Berserker") && Raging ||
         (fear?HasAura(10):HasAura(7,DevotionOath));
-    bool CanInfluence(bool fear)=>Caster.Spawned && !Caster.Dead && !Caster.Downed && Caster.Awake() &&
+    bool CanInfluence(bool fear)=>Caster.Spawned && !Caster.Dead &&
+        (!Caster.Downed && Caster.Awake() || ManualAllowsDowned(Caster)) &&
         Caster.RaceProps.IsFlesh && Caster.GetStatValue(StatDefOf.PsychicSensitivity)>0 &&
         (!Caster.InMentalState || Caster.MentalState is CombatMind m && m.Fear==fear) && !MindImmune(fear);
 

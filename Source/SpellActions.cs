@@ -185,7 +185,6 @@ public sealed partial class OriginComp
         if (Cooldown(id) > PowerTick) return "Ready in " + Remaining(Cooldown(id));
         if (rank>0 && (rank>9 || GiftCast(id,rank,false)==null && !PactAvailable(id,rank) && Capacity(rank) <= SharedUnavailable(rank))) return $"Requires a rank {rank} slot";
         if (id is "bolt" or "ray" && Caster.WorkTagIsDisabled(WorkTags.Violent)) return "Incapable of violence";
-        if (id=="armor" && PlateProtection) return Armored?$"Mage Armor · {Remaining(armorUntil)}":"Eldritch Armor";
         if (id=="haste" && spells?.hasteUntil>PowerTick) return "Concentrating · " + Remaining(spells.hasteUntil);
         return null;
     }
@@ -213,11 +212,13 @@ public sealed partial class OriginComp
 
     bool HasteTarget(Pawn p)=>VisiblePawn(p) && (p==Caster || Friendly(p) && p.RaceProps.Humanlike) &&
         p.GetComp<OriginComp>() is OriginComp target && target.Active && !target.LostTraining && !target.Hasted;
+    bool ArmorTarget(Pawn p)=>VisiblePawn(p) && (p==Caster || Friendly(p) && p.RaceProps.Humanlike) &&
+        p.GetComp<OriginComp>() is OriginComp target && !target.PlateProtection;
     bool BeginSpell(string id,int rank,Pawn target=null,bool automatic=false,int remedy=-1,string form=null,bool adventurer=false,Thing objectTarget=null)
     {
-        if(id=="haste"){
+        if(id is "haste" or "armor"){
             if(target==null)target=Caster;
-            if(!HasteTarget(target) || automatic && target!=Caster)return false;
+            if(id=="haste" ? !HasteTarget(target) || automatic && target!=Caster : !ArmorTarget(target))return false;
         }
         if(id is "ray" or "bolt" && !automatic && !adventurer){
             if(objectTarget!=null){if(!ValidSpellObject(objectTarget))return false;}
@@ -319,9 +320,13 @@ public sealed partial class OriginComp
         {
             case "armor":
                 spells.armorReady = PowerTick+360;
-                armorUntil = PowerTick+15000;
+                if(target?.GetComp<OriginComp>() is OriginComp armored){
+                    armored.armorUntil=PowerTick+15000;
+                    armored.Invalidate();
+                    MoteMaker.ThrowText(target.DrawPos,target.Map,DisplayText.Get("Mage Armor"));
+                }
                 Cue(BattleCue.Raise);
-                MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("Mage Armor"));
+                Invalidate();
                 break;
             case "haste":
                 EndConcentration();

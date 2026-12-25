@@ -11,7 +11,9 @@ A downed creature is still a creature target.
 - Manual hostile spells now accept downed enemies through a scoped manual-target context. Auto target searches and hostile adventurers never enter that context and continue skipping downed enemies.
 - Single-target Strike spells, Magical Missile, Guiding Bolt, Inflict Wounds, damage prayers and Grave damage resolve on a downed enemy instead of silently skipping them. Direct Strike damage uses an explicit manual-release flag carried through concentration ticks.
 - Healing already accepted downed patients of either faction. Bless now accepts a downed willing ally too.
-- Pure control effects remain ineligible on downed targets. Damaging control spells (Vicious Mockery, Mind Sliver, Symbol damage, Befuddlement, Whispers, Synaptic Static and Psychic Scream) may be aimed manually at a downed enemy just like any other execution spell; their lasting control rider is skipped, so no spell slot is wasted trying to charm an unconscious creature.
+- **Mind control is allowed on downed targets:** Charm Person/Monster, Dominate Person/Monster/Beast, Command, Suggestion/Mass Suggestion and fear/compulsion effects can be aimed at a downed enemy. The mind can still be influenced while the body is helpless.
+- **Physical holds remain rejected:** Hold Person/Hold Monster, Sleep, Forcecage, Imprisonment, Maze, Banishment and Irresistible Dance are not valid on a downed target. “Anything like that” follows the physical-incapacitation category, not the mind-affecting category.
+- Damaging control spells may be aimed manually at a downed enemy for execution damage. Their lasting control rider is skipped where the target is already downed.
 - Automatic casts still do not select downed targets. Automatic area damage retains its previous downed exclusion to avoid wasting scarce slots finishing helpless pawns.
 
 ### Ally-targeted Haste
@@ -38,35 +40,39 @@ The following spells can directly select supported buildings/walls when clicked.
 
 Ground-only non-damaging spells still do not pretend walls are standing space. Blast spells can also be aimed at an adjacent ground point as before. Fire Bolt/Ray building attacks use a persisted `objectTarget` while pawn casts continue using `target`; the target's faction is not used to make it invalid, enabling friendly fire at scenery as requested.
 
-### Friendly claimed building warning
+### Friendly claimed building warning removed
 
-Every damaging building-capable spell (Fire Bolt, Scorching Ray, Shatter, Fireball, Lightning Bolt, Ice Storm, Thunderwave and Disintegrate) shows an explicit targeted mouse warning when hovering a building claimed by the caster’s faction: “Are you sure? This will damage a friendly building claimed by your faction.” Blast previews paint a red danger outline for friendly pawns or claimed buildings in the area. Mending, Knock and Stone Shape repair/utility do not show this damage warning. Enemy or unclaimed buildings do not trigger the friendly warning; the warning informs the player without vetoing the cast.
+Manual fire at friendly claimed buildings is **not blocked and no longer shows a mouse warning**. The prior warning was intentionally removed: players may burn or demolish their own scenery for fun. Blast outlines still warn about friendly pawns in the area, since that concerns characters rather than scenery.
 
 ## D&D comparison summary
 
 | Category | D&D normally allows | RimRealms after this pass |
 |---|---|---|
 | Healing Word/Cure Wounds/Heal | Any creature, including enemies and unconscious | Any visible healable creature, including downed enemies/allies |
-| Bless, Aid, Invisibility, Greater Invisibility, Fly, Protection, Stoneskin | Willing creatures within range/touch | Allied classed pawns; Bless now includes downed allies; existing boon/utility “not already active” checks still apply |
+| Bless, Aid, Invisibility, Greater Invisibility, Fly, Protection, Stoneskin | Willing creatures within range/touch | Friendly living pawns, including non-classed colonists and living slaves; Bless includes downed allies; existing boon/utility “not already active” checks still apply |
 | Haste | Willing creature touched | Self or willing allied classed humanoid, including downed; concentration tied to caster |
+| Mage Armor | Self or touched willing creature | Self or willing allied humanoid, including unclassed and downed; armor timer is carried by the beneficiary and no class level is required for Armored |
 | Fire Bolt / Scorching Ray | Creature or object for Fire Bolt; ranged spell attack | Creatures and now hit-point-bearing objects/buildings are direct targets; bounded by range, line of sight and normal projectile behavior |
 | Magic Missile / Guiding Bolt / Inflict / Harm-like damage | Chosen creature, including unconscious | Downed enemy now allowed for the implemented direct spells and damage paths |
-| Hold/Control, banishment, polymorph | Creature, with D&D’s creature-type and condition rules | Pure control rejects downed; damaging control can execute for damage only; transforms still require a valid awake body |
+| Hold, Sleep, Banishment, force effects | Creature/control | Physical holds reject downed targets; damaging control can execute for damage only; mind control is allowed on downed |
+| Polymorph / True Polymorph | Willing creature or hostile creature per save | Now accepts a valid downed flesh body too; form persists while downed as long as caster maintains concentration |
 | Shatter | Nonmagical object or area | Walls/buildings directly selectable; area still damages eligible structures |
 | Disintegrate | Creature or nonmagical object | Creature and documented Breach building mode; target-downed creature accepted through normal damage path |
 | Mending, Knock, Stone Shape | Object/structure | Existing point aiming now also permits direct building click for these supported families |
-| Fireball, Lightning Bolt, cone/line spells | Point/area origin | Ground cell targeting unchanged; do not pretend a wall is a creature target |
+| Fireball, Lightning Bolt, cone/line spells | Point/area origin | Blasts may target any visible in-range cell, including non-walkable tree, item, rubble, wall and structure cells; fire and lightning leave RimWorld fire |
 | Revivify/Raise/Finger of Death binding | Dead creature | Existing ally-only resurrection and exposed-corpse homebrew rules remain; not changed here |
 
 ## Deliberate or still-open differences
 
 - Enemies are still not valid targets for Beneficial buffs unless the spell explicitly accepts hostile creatures (for example Polymorph has its own rules). “Willing” is represented by same-faction allied pawns, not a new consent UI.
 - Haste requires an active classed ally because only active classed pawns receive the stat pipeline that applies Haste. Unclassed-by-RimRealms colonists do not gain the buff.
-- Levitate/Enlarge object use, Mage Armor on another creature, and transformation of downed creatures are not implemented in this pass. They were reviewed and recorded rather than silently claimed.
-- Pure control effects are rejected for downed targets. Damage-dealing control spells execute for their damage but do not apply their control rider to an already downed victim.
-- Building warning is a mouse-attachment warning, not a modal confirmation dialog. The cast still requires the normal click.
-- Only Buildings with hit points are direct projectile targets here; loose inventory items are not yet aimed individually by Fire Bolt. Ground blast spells can affect structures in the area as before.
+- Levitate/Enlarge object use and blanket buffs on mechs remain unimplemented after safety review. Mage Armor on allies and Polymorph/True Polymorph on downed bodies are now implemented.
+- Physical holds reject downed targets. Mind control reaches downed targets. Damage-dealing control spells execute for damage but do not apply their control rider to an already downed victim unless they are mind-control spells.
+- Friendly-building warning was removed entirely.
+- Buildings with hit points are direct projectile targets. Ground blasts can target any visible cell in range where sight applies, including non-walkable wall, tree, item, filth and structure cells, so scenery and unwanted stock can be set ablaze.
+- Fire/lightning spell impacts attempt to attach RimWorld fire to surviving targets and ignite their ground cell; fireball/lightning blasts seed fires across affected cells. Existing fire spreading, rain and firefighting rules then apply.
+- Mage Armor now targets self or a willing allied humanoid, including a non-classed friendly pawn. Armored status no longer requires class levels. Haste still requires class levels because its movement/work/cooldown multipliers live in the class power stat pipeline. Non-classed living slaves already qualify as Friendly and receive boon/stat effects through PersonalStatFactor. Fleshless mechs are not blanket-enabled for all buffs: healing, regeneration, polymorph and anatomy-dependent boons are unsafe on them. Only explicitly safe non-flesh effects should be added later, not by removing the IsFlesh gate globally.
 
 ## Probe coverage
 
-`-rimdndclass -rrfixes` checks manual targeting/actual damage on a downed enemy, pure control rejection and damaging-control acceptance on downed, downed Bless acceptance, hostile rejection, Haste on a downed ally, caster/beneficiary separation, no stacking, concentration end, Shatter/Fireball wall aim, Disintegrate breach site, Fire Bolt/Scorching Ray building targeting and persisted object state, actual Lightning Bolt damage to a wall, and friendly-building warning conditions for physical and spell attacks.
+`-rimdndclass -rrfixes` checks manual targeting/actual damage on a downed enemy; physical-hold rejection; Command, Charm Person and damaging-control acceptance on downed; downed Bless; Haste on a downed ally; caster/beneficiary separation; Mage Armor on a non-classed ally; no Haste stacking; concentration end; Polymorph on a downed willing body; Shatter/Fireball wall aim; Disintegrate breach site; Fire Bolt/Scorching Ray building targets persisted through warmup; actual Lightning Bolt structural damage; and absence of the removed friendly-building warning.

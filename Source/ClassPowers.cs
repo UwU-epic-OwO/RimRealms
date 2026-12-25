@@ -12,7 +12,7 @@ public sealed partial class OriginComp
     Pawn Caster => (Pawn)parent;
     static int PowerTick => Find.TickManager?.TicksGame ?? 0;
     internal bool PlateProtection => Armored || Active && !LostTraining && build.Selected("Eldritch Armor");
-    internal bool Armored => armorUntil > PowerTick && Active;
+    internal bool Armored => armorUntil > PowerTick && RimDndMod.Included(Caster);
     bool PhysicalShield {
         get {
             if(Caster.apparel!=null)

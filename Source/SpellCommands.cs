@@ -144,7 +144,7 @@ public sealed partial class OriginComp
     string SpellPolicy=>FeatOn("Spell Sniper")?"Hostile or ordered wildlife within 8 / 16 / 36 cells. Stand still.":"Hostile or ordered wildlife within 8 / 16 / 24 cells. Stand still.";
     CombatAction SpellCommand(string id,string name,int icon,int rank,string detail)
     {
-        bool targeted = id is "bolt" or "ray" or "haste";
+        bool targeted = id is "bolt" or "ray" or "haste" or "armor";
         string cost = rank==0 ? "Free" : CastCost(id,rank);
         return new CombatAction {
             Id=CastId(id,rank), Name=name, Kind=TrayKind.Spells, Icon=icon, CanReserve=rank>0,
@@ -206,7 +206,7 @@ public sealed partial class OriginComp
         }
         if(AvailablePage(1))
             yield return SpellCommand("armor","Mage Armor",FeatureArt.Armor,1,
-            $"Gain the protection of steel plate for 6 colony hours. Stronger worn armor takes precedence.\n{MageArmor.Ratings}");
+            $"Choose yourself or a willing allied humanoid. Gain the protection of steel plate for 6 colony hours. Stronger worn armor takes precedence.\n{MageArmor.Ratings}");
         if (AvailablePage(4))
             yield return SpellCommand("haste","Haste",FeatureArt.Haste,3,
                 "Concentration, up to 20 seconds. Target yourself or a willing ally. The beneficiary moves and works twice as fast; aiming and attack recovery take half as long.");

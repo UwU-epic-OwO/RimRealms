@@ -98,7 +98,7 @@ public sealed partial class OriginComp
             (id=="teleport" || Caster.Position.InHorDistOf(cell,GroundRange(id))) &&
             (id!="gate" || !Caster.Position.InHorDistOf(cell,3f)) &&
             (id is "door" or "teleport" || cell==Caster.Position || GenSight.LineOfSight(Caster.Position,cell,map,true)) &&
-            (Blink(id) || id=="gate"?cell.Standable(map) && cell.GetFirstPawn(map)==null && !cell.ContainsStaticFire(map):
+            (Blast(id)?true:Blink(id) || id=="gate"?cell.Standable(map) && cell.GetFirstPawn(map)==null && !cell.ContainsStaticFire(map):
                 cell.Walkable(map) || ManualBuildingSpell(id) && cell.GetEdifice(map) is Building);
     }
     // The first strike anchors the landing. The remaining strikes favor nearby foes.
