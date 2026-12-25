@@ -1,37 +1,39 @@
-[b]RimRealms Core v0.4.8 — Fire and lightning ignition refined[/b]
+[b]RimRealms Core v0.4.7 + v0.4.8 — Spell targeting freedom, Action Surge and combat polish[/b]
 
-Only Core needs updating. Ancestries and Bestiary are unchanged from v0.4.7. Existing saves are compatible; no new colony is required.
+Only Core needs updating. Ancestries and Bestiary are unchanged from v0.4.6. Existing saves are compatible; no new colony is required. This Steam update combines v0.4.7 and its v0.4.8 ignition refinement.
 
-We reviewed which spells leave RimWorld fires behind. Ignition is now based on what the spell actually does, not merely whether it deals fire or lightning damage.
+[b]More freedom when casting manually[/b]
+• You can now finish downed enemies with spells, heal downed allies or enemies, and cast mind control such as Charm Person, Command or Dominate on a downed target. Physical holds such as Hold Person and Hold Monster still reject downed targets. Automatic casting and hostile AI continue to avoid downed pawns.
+• Haste and Mage Armor can target willing allied humanoids, including downed allies. Mage Armor also protects non-classed friends.
+• Polymorph, True Polymorph and Mist Form accept valid downed bodies; concentration and form rules still apply.
+• Fire Bolt and Scorching Ray can target buildings. Blast spells can aim at any visible cell in range—walls, trees, unwanted stockpiles and scenery—and damage eligible structures in the area. The friendly-building damage warning was removed so you can freely scorch your own scenery.
 
-[b]Still ignites[/b]
-• Actual fire bursts: Burning Hands, Fireball, Fire Storm, Meteor Swarm.
-• Strong lightning: Chain Lightning, Call Lightning, Lightning Bolt and Storm Vengeance.
-• Searing Smite sets its struck target alight, but no longer seeds fire on the surrounding ground.
+[b]Real fire and lightning[/b]
+• Actual fire bursts—Burning Hands, Fireball, Fire Storm and Meteor Swarm—and strong lightning—Chain Lightning, Call Lightning, Lightning Bolt and Storm Vengeance—leave real RimWorld fires that can spread. Searing Smite sets its struck target alight but does not seed the surrounding ground.
+• Heat Metal, Flame Blade, Shock Grasp and Lightning Arrow no longer ignite the environment. Produce Flame keeps its original cantrip-specific behavior.
+• Fireball and Lightning Bolt still seed fires through their blast cells. RimWorld's normal burning, spreading, rain and firefighting rules apply.
 
-[b]No longer ignites[/b]
-• Heat Metal superheats metal without creating flame.
-• Shock Grasp and Lightning Arrow are too weak to ignite the environment.
-• Flame Blade does not inherit ignition just because it deals fire damage.
-• Produce Flame is outside the global ignition blanket; its original cantrip-specific behavior is unchanged.
+[b]Action Surge and automation[/b]
+• Action Surge is now an instant six-second self haste: move and work twice as fast, aim faster, recover from weapon attacks twice as fast and gain a dodge bonus. It needs no target and does not interrupt an action in progress. Enemy Fighters use it too; Arcane Charge and Inspiring Surge still trigger from it.
+• Automatic casting no longer tries to reapply a buff or debuff already active on its target. Auto and hostile AI still avoid helpless targets.
+• All Extra Attack progression labels and the new Action Surge descriptions now have Simplified Chinese localization.
 
-Fireball and Lightning Bolt still spread fires through their blast cells, and RimWorld's normal burning, spreading, rain and firefighting rules continue to apply.
+[b]简体中文 · RimRealms 核心模组 v0.4.7 + v0.4.8 — 法术目标自由、动作如潮与战斗打磨[/b]
 
-[b]简体中文 · RimRealms 核心模组 v0.4.8 — 火焰与闪电引燃规则调整[/b]
+本次只需更新核心模组。族裔和怪物图鉴与 v0.4.6 相同。旧存档兼容，无需重新开档。本次 Steam 更新合并了 v0.4.7 与 v0.4.8 的引燃规则修正。
 
-本次只需更新核心模组。族裔和怪物图鉴与 v0.4.7 相同。旧存档兼容，无需重新开档。
+[b]手动施法更自由[/b]
+• 现在可以用法术补刀倒地敌人、治疗倒地友军或敌人，也能对倒地目标施加「魅惑人类」「命令术」「支配」等精神控制。定身术、怪物定身术等物理定身仍不能指定倒地目标。自动施法与敌方 AI 依旧会避开倒地角色。
+• 加速术与法师护甲可以对自愿的友方类人施放，包括倒地友军；法师护甲也能保护无职业的友方。
+• 变形术、完全变形术与雾化形态可以作用于有效的倒地身体，但仍受专注与变形规则限制。
+• 火焰箭与灼热射线可以指定建筑。爆破法术能瞄准视野内任意格——墙面、树木、不要的物资堆和景物——并伤害范围内的有效建筑。友方建筑的伤害警告已移除，可以自由焚烧自己的景物。
 
-我们重新检查了哪些法术会在环世界中留下真实火焰。现在是否引燃取决于法术的实际效果，而不是只看它造成火焰或闪电伤害。
+[b]真实的火焰与闪电[/b]
+• 真正的火焰范围法术（燃烧之手、火球术、火焰风暴、流星爆）与强力闪电（连锁闪电、召雷术、闪电束、风暴复仇）会留下能蔓延的环世界火焰。炽焰斩会点燃命中的目标，但不会让周围地面起火。
+• 灼热金属、火焰刀、电爪与闪电箭不再点燃环境。燃火术仍保留原本的戏法专属行为。
+• 火球术与闪电束仍会在爆破范围内播撒火焰；环世界原有的燃烧、蔓延、降雨与灭火规则照常生效。
 
-[b]仍会引燃[/b]
-• 真正的火焰范围法术：燃烧之手、火球术、火焰风暴、流星爆。
-• 强力闪电：连锁闪电、召雷术、闪电束与风暴复仇。
-• 炽焰斩会点燃命中的目标，但不会再让目标周围的地面起火。
-
-[b]不再引燃[/b]
-• 灼热金属只会加热金属，不会凭空生火。
-• 电爪与闪电箭威力不足，不再点燃环境。
-• 火焰刀不会仅因造成火焰伤害就附带引燃。
-• 燃火术不纳入全局引燃规则，仍保留原本的戏法专属行为。
-
-火球术与闪电束依旧会在爆破范围内播撒火焰；环世界原有的燃烧、蔓延、降雨与灭火规则照常生效。
+[b]动作如潮与自动施法[/b]
+• 「动作如潮」改为持续 6 秒的即时自身加速：移动与工作速度翻倍、瞄准更快、武器攻击恢复速度翻倍，并获得闪避加值。无需目标，也不会打断正在进行的动作。敌方战士同样会用；奥术充能与激励勇潮仍会由它触发。
+• 自动施放不会再尝试给已有相同增益或减益的目标重复施加效果。自动施法与敌方 AI 仍会避开倒地或失控的目标。
+• 所有「额外攻击」成长档位与新版「动作如潮」说明均已完成简体中文本地化。
