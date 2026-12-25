@@ -50,8 +50,25 @@ Deferred for a future Core pass. Review spells whose effects should also change 
 | Speak with Animals, Thaumaturgy | Could taming, training, speeches or rituals react to these effects in a way players can see? |
 | Gentle Repose | How should existing corpse preservation interact with burial and funeral scheduling? |
 
-## After v0.4.7 — shared spell rules
+## After v0.4.7 — shared gameplay rules
 
-- Consolidate targeting one spell family at a time. Reuse the rules for tray availability, cursor selection, approach, warmup and release. Keep separate policies for manual casting, autocast and raiders.
-- Share area geometry across previews, impact, recurring pulses and ignition. Separate the current aim from persistent concentration. Resolve elemental variants before applying fire rules.
-- Derive bilingual descriptions and values from gameplay rules. Preserve spell IDs and saved casts. Compare each migrated family against the existing targeting probes and a saved colony before moving on.
+Follow the [Core refactor audit and migration plan](CoreRefactor.md). Start with a shared description of the area a spell affects. Prove it with Fire Storm, Flame Strike and Sunburst before migrating more families. Keep gameplay changes separate from structural changes so a balance difference can be investigated.
+
+## Required audiovisual audit
+
+The previous [spell audit](SpellAudit.md) rated gameplay. Reopen presentation for **every spell**, including those marked complete. Start with large area spells and other effects where players cannot tell what just happened. A preview circle, a handful of sparks, a damage number or a generic sound alone fails this review.
+
+| First review | What players should see | What players should hear |
+| --- | --- | --- |
+| Fire Storm | A whirlwind of fire sweeps across the affected ground. Rotating tongues of fire and drifting embers reveal the outer reach. Lasting RimWorld fires remain distinct after the surge. | A rising rush of air turns into a roaring flame front, then falls away to the fires left behind. |
+| Flame Strike | A tight column descends like an orbital bombardment. A white-hot core hits the chosen point and a ring of radiant fire spreads to the actual edge. | A descending whistle, one heavy impact and a short radiant tail. |
+| Sunburst | A suspended orb of sunlight swells, ruptures and throws rays and a wave of light out to the boundary. Preserve visibility of pawns and terrain. | A gathering harmonic tone breaks into a sharp burst and a brief ringing decay. |
+| Meteor Swarm | Check the incoming meteors on a bare ground target as well as a pawn. Impacts land within the chosen footprint. | Approach and staggered impacts must still be distinguishable with many victims. |
+
+### How to approve an effect
+
+- Keep a per-spell record with ID, casting variants, expected shape and outcome, audio, clip, reviewer verdict and outstanding issues. Use **unreviewed**, **needs work** and **approved in game**. Source inspection and automated checks can identify gaps. Approval requires watching and listening to gameplay.
+- Capture a normal-speed cast at ordinary colony zoom. Hide the selection and targeting overlay after committing. Can a viewer identify the spell's origin, direction, extent, moment of impact and duration? For utility spells, can they identify what changed and where? Can they tell a successful cast from interruption, resistance or expiry?
+- For area spells, compare a valid empty tile, one victim, a crowd, a friendly pawn near the edge and intervening cover. Compare against the actual affected cells in a separate debug view. Empty areas should still show the event. A crowded cast should not multiply the main audio by the number of victims. Preserve visibility of protected and unaffected pawns.
+- Check day and night, zoom changes, pause, accelerated speed, simultaneous casts, fog and off-screen effects. Record frame cost and audio overlap. Preserve the main shape and timing when reducing particle detail. Check that graphics never consume gameplay randomness or reveal hidden targets.
+- Reuse visual and sound families for common buffs, curses, shields, healing and elemental hits. Scale complexity with rank. Give signature spells distinctive motion, silhouettes and sound. Keep the existing high-quality sequences as references and recheck them after migrations.
