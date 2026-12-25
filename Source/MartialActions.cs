@@ -216,7 +216,7 @@ public sealed partial class OriginComp
     }
     bool ExtraSwing(string id,Pawn victim)
     {
-        if (Blocked(id) != null || (id=="warpriest"?PriestAttack(victim):LegalSwing(victim)) is not Verb v) return false;
+        if (id=="surge" || Blocked(id) != null || (id=="warpriest"?PriestAttack(victim):LegalSwing(victim)) is not Verb v) return false;
         var tracker = Caster.stances;
         var held = tracker.curStance as Stance_Cooldown;
         var mirror = held == null ? null : new BonusRecovery(held);
@@ -228,8 +228,7 @@ public sealed partial class OriginComp
             if (!v.TryStartCastOn(victim,nonInterruptingSelfCast:true)) return false;
             MarkCombat(victim);
             Cue(id=="warpriest"?BattleCue.Grace:lunging?BattleCue.Dash:BattleCue.Strike);
-            if (id=="surge") { SpendCharge("surge",SurgeMax); surgeReady=PowerTick+360; ArmArcaneCharge(); BannerRally(true); }
-            else if (id=="warpriest") { SpendCharge("warpriest",PriestMax); priestReady=PowerTick+360; }
+            if (id=="warpriest") { SpendCharge("warpriest",PriestMax); priestReady=PowerTick+360; }
             else if(id=="battleMagic")battleMagicUntil=0;
             else { SpendCharge("dice",DieMax); lungeReady=PowerTick+360; }
             if (v.IsMeleeAttack && ArmedPrecision && !lunging)
@@ -385,10 +384,13 @@ public sealed partial class OriginComp
         if (Balance(id)<=0) return "No uses left.";
         if (id=="parry")
             return DefensiveDice <= (ArmedPrecision?1:0)+(approachJob!=0?1:0) ? "Last die committed." : null;
+        // Action Surge is an instant self buff: it needs no target and does not
+        // interrupt a spell, movement, recovery or burst already in progress.
+        if(id=="surge") return null;
         if (CastingSpell) return "Casting a spell.";
         if (id=="guidedStrike") return null;
         if (Caster.WorkTagIsDisabled(WorkTags.Violent)) return "Incapable of violence.";
-        if (!Caster.Drafted && !(HostileAdventurer && id is ("surge" or "quickToss" or "precision" or "warpriest"))) return "Draft to attack.";
+        if (!Caster.Drafted && !(HostileAdventurer && id is ("quickToss" or "precision" or "warpriest"))) return "Draft to attack.";
         if (approachJob!=0) return "Approaching for Lunging Attack.";
         if (BusyForStrike) return "Wait for movement, warmup or burst to finish.";
         if (id is "precision" or "quickToss" or "lunge" && Guarding && DiceLeft <= 1) return "Cancel Parry first.";
@@ -400,6 +402,16 @@ public sealed partial class OriginComp
         if (Blocked(id)!=null) return false;
         switch (id)
         {
+            case "surge":
+                if(!SpendCharge("surge",SurgeMax)) return false;
+                surgeUntil=PowerTick+360;
+                surgeReady=PowerTick+360;
+                ArmArcaneCharge();
+                BannerRally(true);
+                Cue(BattleCue.Haste);
+                if(Caster.Spawned)MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("Action Surge"));
+                Invalidate();
+                break;
             case "guidedStrike":
                 if(!SpendCharge("channel",ChannelMax)) return false;
                 guidedUntil=PowerTick+600;
@@ -426,9 +438,7 @@ public sealed partial class OriginComp
     void SelectMartial(string id)
     {
         if (Blocked(id)!=null) return;
-        if (id is "guidedStrike" or "parry" or "precision") { Immediate(id); return; }
-        if (id=="surge" && Caster.CurJob?.def==JobDefOf.AttackMelee &&
-            Caster.CurJob.targetA.Thing is Pawn engaged && ExtraSwing(id,engaged)) return;
+        if (id is "surge" or "guidedStrike" or "parry" or "precision") { Immediate(id); return; }
         bool Valid(Pawn p) => id switch
         {
             "lunge"=>Approach(p,3,out _),"quickToss"=>ClearToss(p),"warpriest"=>PriestAttack(p)!=null,_=>LegalSwing(p)!=null
@@ -468,7 +478,7 @@ public sealed partial class OriginComp
     {
         const string attackPolicy="Engaged target only. Cautious below half health, Balanced in recovery, Eager whenever legal.";
         if(Fighter>=2) yield return Maneuver("surge","Action Surge",
-            "You make an extra melee attack against a foe within reach, even during recovery.\nCooldown   ·   6 seconds",attackPolicy,FeatureArt.Surge);
+            "Gain self haste for 6 seconds: move and work twice as fast, aim faster and recover from melee and ranged attacks twice as fast. Does not interrupt an action already in progress.\nCooldown   ·   6 seconds","Engaged hostile in combat. Use whenever available.",FeatureArt.Surge);
         if(WarCleric)
         {
             yield return Maneuver("warpriest","War Priest","Make a bonus attack with your equipped weapon or strike in melee. Ranged weapons use their normal aiming and burst rules.\nCooldown   ·   6 seconds",attackPolicy,FeatureArt.Attack);
@@ -572,7 +582,7 @@ public sealed partial class OriginComp
         int minimum=Caster.health.summaryHealth.SummaryHealthPercent<.5f ? 1 :
             Caster.stances.curStance is Stance_Cooldown ? 2 : 3;
         if(Knows(2) && Auto("precision",minimum,DefensiveDice==1) && !ArmedPrecision && Immediate("precision",true)) return;
-        if(Fighter>=2 && Auto("surge",minimum,Balance("surge")==1) && ExtraSwing("surge",foe)) return;
+        if(Fighter>=2 && Auto("surge",1,Balance("surge")==1) && Immediate("surge",true)) return;
         if(WarCleric && Auto("warpriest",minimum,Balance("warpriest")==1) && ExtraSwing("warpriest",foe)) return;
         if(Knows(0) && Auto("quickToss",1,DiceLeft==1) &&
             Caster.Position.InHorDistOf(foe.Position,2+2*(int)Mode("quickToss"))) Toss(foe);

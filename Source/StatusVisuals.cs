@@ -18,7 +18,8 @@ public sealed partial class OriginComp
     {
         bool stun=Caster.stances?.stunner?.Stunned==true;
         bool ward=Armored;
-        if(!ward && !Shielded && !Hasted && !Raging && !ProjectsAura && !ProjectsGuidance &&
+        bool speed=Hasted||Surging;
+        if(!ward && !Shielded && !speed && !Raging && !ProjectsAura && !ProjectsGuidance &&
            !stun && inspiredUntil<=PowerTick)return;
         if(!VisibleStatus || !Find.CameraDriver.CurrentViewRect.Contains(Caster.Position))return;
         float angle=(PowerTick*3+Caster.thingIDNumber)%360;
@@ -26,7 +27,7 @@ public sealed partial class OriginComp
         var data=FleckMaker.GetDataStatic(Caster.DrawPos+offset,Caster.Map,FleckDefOf.MicroSparksFast,.64f);
         data.instanceColor=stun ? new Color(1f,.35f,.65f) : Shielded ? new Color(.24f,.87f,1f) :
             ward ? new Color(.69f,.42f,1f) : Raging ? new Color(1f,.27f,.04f) :
-            Hasted ? new Color(.24f,1f,.61f) : new Color(1f,.78f,.17f);
+            speed ? new Color(.24f,1f,.61f) : new Color(1f,.78f,.17f);
         data.velocitySpeed=.6f;
         data.velocityAngle=stun?180f:0f;
         Caster.Map.flecks.CreateFleck(data);
@@ -138,7 +139,8 @@ public sealed partial class OriginComp
                 if (pair.Key != C.Barbarian && pair.Value > now) { boon = true; break; }
 
         bool impaired=Caster.stances?.stunner?.Stunned==true && Active;
-        if (!impaired && !aura && !boon && !Armored && !Shielded && !Hasted && !Raging) return;
+        bool speed=Hasted||Surging;
+        if (!impaired && !aura && !boon && !Armored && !Shielded && !speed && !Raging) return;
         if (!VisibleStatus || (!Active && !boon)) return;
         Vector3 p = Caster.DrawPos;
         float t = ((now + Caster.thingIDNumber * 17) % 360) * (Mathf.PI / 180f);
@@ -167,7 +169,7 @@ public sealed partial class OriginComp
                 Stamp(p + new Vector3(.34f*Mathf.Cos(a),0,.58f+.09f*Mathf.Sin(a)),
                     StatusInk.Daze, .21f, .24f, 18f*pulse);
             }
-        if (Hasted || Raging)
+        if (speed || Raging)
             for (int i=0; i<6; i++)
             {
                 float age = Mathf.Repeat(t*(9f/(2f*Mathf.PI)) + i*.37f, 1f);
@@ -175,7 +177,7 @@ public sealed partial class OriginComp
                 float scale = Mathf.Sin(age*Mathf.PI);
                 var pos = p + new Vector3(side*(.42f+.07f*Mathf.Sin(i+age*4f)),0,age*.85f-.47f);
                 if (Raging) Stamp(pos, StatusInk.Rage, .22f*scale, .52f*scale, side*12f);
-                if (Hasted) Stamp(pos + new Vector3(side*.13f,0,-.18f), StatusInk.Speed,
+                if (speed) Stamp(pos + new Vector3(side*.13f,0,-.18f), StatusInk.Speed,
                     .1f*scale, .51f*scale, -side*32f);
             }
     }

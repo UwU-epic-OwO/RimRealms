@@ -1410,6 +1410,7 @@
   <RRText_Extend_your_own_summoned_d8550f853>将你自己召唤的元素生物、精类、天界生物或邪魔的服务时间延长至五个游戏日。当其剩余时间不超过一天时，选择其所在格。持续型召唤物无法被绑定。</RRText_Extend_your_own_summoned_d8550f853>
   <RRText_Extra_Attack_8f50e68b3>额外攻击</RRText_Extra_Attack_8f50e68b3>
   <RRText_Extra_Attack_555e9e83f>额外攻击 ×</RRText_Extra_Attack_555e9e83f>
+  <RRText_ExtraAttack2>额外攻击 ×2</RRText_ExtraAttack2>
   <RRText_Extract_more_research_from_09bdeafec>每次研究获得更多研究点。</RRText_Extract_more_research_from_09bdeafec>
   <RRText_Eyebite_48c0f4d72>摄心目光</RRText_Eyebite_48c0f4d72>
   <RRText_FEATURES_54e01da89>特性</RRText_FEATURES_54e01da89>
@@ -3977,7 +3978,7 @@
   <RRText_You_call_up_a_e71fd6065>你唤起一圈荆棘。每2秒，其外缘上的生物受到36点挥砍伤害。豁免检定失败还会短暂缠住它们。</RRText_You_call_up_a_e71fd6065>
   <RRText_You_can_cast_Shield_59911afca>你可以在魔法沉默中施放护盾术，但这会结束你身上的沉默。</RRText_You_can_cast_Shield_59911afca>
   <RRText_You_can_confirm_once_ab396099a>只能确认一次。取消会保留你的属性值和已看到的掷骰结果。</RRText_You_can_confirm_once_ab396099a>
-  <RRText_You_can_make_an_5ef85b72b>即使正处于上次攻击的恢复中，你也可以对触及范围内的敌人额外进行一次近战攻击。</RRText_You_can_make_an_5ef85b72b>
+  <RRText_You_can_make_an_5ef85b72b>获得持续6秒的自身加速：移动和工作速度翻倍，瞄准更快，近战与远程攻击的恢复速度翻倍。不会打断正在进行的动作。</RRText_You_can_make_an_5ef85b72b>
   <RRText_You_cannot_assume_that_87aa276d5>你现在无法变成该形态。</RRText_You_cannot_assume_that_87aa276d5>
   <RRText_You_catch_your_breath_ebcbde94d>你稍作喘息，恢复 {0}% 休息值。</RRText_You_catch_your_breath_ebcbde94d>
   <RRText_You_close_the_distance_a539b409a>你逼近3格内的一名敌人，并进行一次近战攻击。</RRText_You_close_the_distance_a539b409a>
@@ -4016,7 +4017,7 @@
   <RRText_You_link_the_ground_6aef0d48d>你将脚下地面与超过 3 格的一处可见位置相连。右键点击传送门可携带负重穿过。使用穿越门可移动一名倒地盟友。</RRText_You_link_the_ground_6aef0d48d>
   <RRText_You_loose_three_rays_a320cff6c>你向一个生物射出三道火焰射线。法术位每比2环高1环，就增加一道射线。</RRText_You_loose_three_rays_a320cff6c>
   <RRText_You_loose_three_rays_dc5d24806>你向一个生物射出三道火焰射线。火焰可蔓延至附近的盟友和建筑。</RRText_You_loose_three_rays_dc5d24806>
-  <RRText_You_make_an_extra_bb7b7e1e8>即使处于恢复期，你也会对触及范围内的敌人额外进行一次近战攻击。</RRText_You_make_an_extra_bb7b7e1e8>
+  <RRText_You_make_an_extra_bb7b7e1e8>获得持续6秒的自身加速：移动和工作速度翻倍，瞄准更快，近战与远程攻击的恢复速度翻倍。不会打断正在进行的动作。</RRText_You_make_an_extra_bb7b7e1e8>
   <RRText_You_may_aid_a_b55ff75c4>你可以援助任何派系的生物。自动护理和额外治疗仅限你的派系。</RRText_You_may_aid_a_b55ff75c4>
   <RRText_You_may_bring_one_ca88372ee>你可以带上一名相邻盟友。</RRText_You_may_bring_one_ca88372ee>
   <RRText_You_may_have_one_469497782>同时只能拥有一只此类精魂。征召它以战斗，或解散它以解除束缚。</RRText_You_may_have_one_469497782>
@@ -4720,6 +4721,7 @@
   <RRText_Balance16>玩家需手动施放。敌方冒险者仅在允许全部环阶时才能使用，且不会向你预告结果。</RRText_Balance16>
   <RRText_FighterAttack3>额外攻击 ×3</RRText_FighterAttack3>
   <RRText_FighterAttack4>额外攻击 ×4</RRText_FighterAttack4>
+  <RRText_ActionSurgeAutoPolicy>交战中存在敌对目标时，可用即自动使用。</RRText_ActionSurgeAutoPolicy>
   <RR_SpellDamageRanks>各环阶每次命中的伤害</RR_SpellDamageRanks>
   <RR_SpellStructureRanks>2环对建筑造成44点伤害，每升一环额外造成8点伤害。</RR_SpellStructureRanks>
   <RR_ToxinRank>每升一环，毒素累积额外增加5个百分点。</RR_ToxinRank>

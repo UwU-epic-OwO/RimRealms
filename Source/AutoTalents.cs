@@ -54,7 +54,7 @@ public sealed partial class OriginComp
         if(foe==null || !foe.HostileTo(Caster))return false;
         int danger=foe.Position.InHorDistOf(Caster.Position,8)?1:foe.Position.InHorDistOf(Caster.Position,16)?2:3;
         if(Auto("commandFoe",1,majestyUntil<=PowerTick) && foe.Position.InHorDistOf(Caster.Position,4*(int)Mode("commandFoe")) &&
-            DazeFoe("commandFoe",foe))return true;
+            foe.GetComp<OriginComp>()?.Controlled(Condition.Charmed)!=true && DazeFoe("commandFoe",foe))return true;
         if(Auto("magicalCunning",PactUsed>=PactCapacity?1:PactUsed>=CunningLimit?2:3,true) && CunningProblem==null){
             UseCunning();return true;
         }
@@ -81,7 +81,7 @@ public sealed partial class OriginComp
                 Auto("awakenMind",danger,true) && Patron("Great Old One") && !Linked(foe) && StrikePatron(foe,false))return true;
         }
         if(Caster.pather.Moving && (Auto("flesh",danger,Charges("sorcery",Sorcerer)<=1) && Talent("flesh") ||
-            Auto("mantle",danger,SongLeft<=1) && Nature("mantle")))return true;
+            Auto("mantle",danger,SongLeft<=1) && inspiringMoveUntil<=PowerTick && Nature("mantle")))return true;
         if(Auto("natureSanctuary",danger,ShapeLeft<=1) && PlaceSanctuary(Caster.Position))return true;
         if(Mode("wildCompanion")!=AutoMode.Off && Auto("wildCompanion",danger,ShapeLeft<=1) && Nature("wildCompanion") ||
             Auto("naturalRecovery",danger,true) && Nature("naturalRecovery"))return true;

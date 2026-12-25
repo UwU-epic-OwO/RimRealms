@@ -67,7 +67,7 @@ public sealed partial class OriginComp
             !(GraveSpell(id)?GraveCandidate(id,p):PrayerCandidate(id,p)))return false;
         var foe=p.GetComp<OriginComp>();
         return id switch {
-            "hold"=>FocusFree && !p.stances.stunner.Stunned,
+            "hold"=>FocusFree && foe?.Controlled(Condition.Incapacitated)!=true,
             "silence"=>foe?.CastingSpell==true && !foe.Silenced &&
                 !foe.MentalCast(foe.spells.cast) && NeedsVoice(foe.spells.cast),
             "enfeeble"=>p.Position.AdjacentTo8WayOrInside(Caster.Position) && !p.stances.stunner.Stunned &&
@@ -75,7 +75,8 @@ public sealed partial class OriginComp
             "flare" or "sun"=>PrayerEnemies(p,id=="sun"?8:3).Length>=2,
             "drain"=>WorstWound(Caster)!=null,
             "guiding"=>foe==null || foe.guideEnd<=PowerTick,
-            "inflict" or "blight" or "chill"=>true,
+            "chill"=>foe!=null && foe.chillEnd<=PowerTick,
+            "inflict" or "blight"=>true,
             _=>false
         };
     }

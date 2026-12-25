@@ -10,6 +10,34 @@ namespace RimDND;
 // Run after the final save on a disposable map. Uses a real hostile pawn and real melee verbs.
 public sealed partial class OriginComp
 {
+    internal void ProbeSurgeFix(Action<bool,string> check){
+        var state=(build,usedCharges,policies,pausedAutomation,surgeUntil,surgeReady,reactionUntil,deflectUntil);
+        bool drafted=Caster.Drafted;var job=Caster.CurJob;
+        try{
+            build=new Progression{XP=50000};usedCharges=null;policies=null;pausedAutomation=false;
+            surgeUntil=surgeReady=reactionUntil=deflectUntil=0;
+            for(int n=1;n<=3;n++)
+                check(Build.Take(PathClass.Fighter,n==1?"Athletics":"",n==1?"Defense":"",n==3?"Battle Master":"",n==3?"Parry":null),
+                    "Surge fix Fighter "+n);
+            Invalidate();Caster.drafter.Drafted=false;
+            check(Blocked("surge")==null && Immediate("surge") && Surging && surgeUntil==PowerTick+360 && surgeReady==PowerTick+360 &&
+                Balance("surge")==0,"Action Surge is an instant six-second self haste usable while undrafted");
+            check(ExtraSwing("surge",Caster)==false && !Immediate("surge"),
+                "Action Surge neither attacks nor spends a second use during cooldown");
+            check(Math.Abs(PowerFactor("MoveSpeed")-2f)<.001f && Math.Abs(PowerFactor("WorkSpeedGlobal")-2f)<.001f &&
+                Math.Abs(PowerFactor("MeleeCooldownFactor")-.5f)<.001f && Math.Abs(PowerFactor("AimingDelayFactor")-.5f)<.001f &&
+                AgileDefense>=5,"Action Surge supplies the Haste movement, work, aiming, recovery and dodge profile");
+            surgeUntil=PowerTick;CheckRest();
+            check(!Surging && PowerFactor("MoveSpeed")==1f && PowerFactor("WorkSpeedGlobal")==1f,
+                "Action Surge haste expires cleanly");
+            check(Caster.CurJob==job,"Self haste leaves the current job intact");
+        }finally{
+            (build,usedCharges,policies,pausedAutomation,surgeUntil,surgeReady,reactionUntil,deflectUntil)=state;
+            Caster.drafter.Drafted=drafted;
+            Invalidate();
+        }
+    }
+
     internal void ProbeMartial(Action<bool,string> check)
     {
         if (!Ready || Caster.WorkTagIsDisabled(WorkTags.Violent) || Caster.pather.Moving || CastingSpell ||
@@ -27,7 +55,7 @@ public sealed partial class OriginComp
             return;
         }
         var state=(build,usedCharges,extraTechniques,policies,reserves,pausedAutomation);
-        var clocks=(reactionUntil,parryUntil,preciseUntil,preciseReady,priestReady,guidedUntil,surgeReady,preciseVolley);
+        var clocks=(reactionUntil,parryUntil,preciseUntil,preciseReady,priestReady,guidedUntil,surgeUntil,surgeReady,preciseVolley);
         var oldStance=Caster.stances.curStance;
         bool drafted=Caster.Drafted;
         Pawn victim=null;
@@ -37,7 +65,7 @@ public sealed partial class OriginComp
             usedCharges=null;
             extraTechniques=new List<string>{"precision","lunge"};
             policies=null; reserves=null; pausedAutomation=false;
-            reactionUntil=parryUntil=preciseUntil=preciseReady=priestReady=guidedUntil=surgeReady=0;
+            reactionUntil=parryUntil=preciseUntil=preciseReady=priestReady=guidedUntil=surgeUntil=surgeReady=0;
             for(int n=1;n<=3;n++)
                 check(Build.Take(PathClass.Fighter,n==1?"Athletics":"",n==1?"Defense":"",
                     n==3?"Battle Master":"",n==3?"Parry":null),"Martial probe Fighter "+n);
@@ -96,10 +124,24 @@ public sealed partial class OriginComp
             check(Caster.stances.curStance==recovery && recovery.ticksLeft==left &&
                 Caster.CurJob==job && !verb.Bursting,"Original job and recovery preserved");
             check(!ArmedPrecision && DiceLeft==1,"Precision commits once on melee release");
-            if(!victim.Dead && !victim.Downed)
-                check(ExtraSwing("surge",victim) && Balance("surge")==0 &&
-                    Caster.stances.curStance==recovery && recovery.ticksLeft==left,
-                    "Independent Action Surge preserves recovery");
+            bool draftedNow=Caster.Drafted;
+            Caster.drafter.Drafted=false;
+            int surgeUses=Balance("surge");
+            check(Blocked("surge")==null && Immediate("surge") && Surging && Balance("surge")==surgeUses-1 &&
+                surgeUntil==PowerTick+360 && surgeReady==PowerTick+360,
+                "Action Surge is an instant self haste usable without drafting or a target");
+            check(ExtraSwing("surge",victim)==false && Caster.stances.curStance==recovery && recovery.ticksLeft==left &&
+                Caster.CurJob==job,"Self haste does not make an extra attack or interrupt recovery");
+            check(Math.Abs(PowerFactor("MoveSpeed")-2f)<.001f && Math.Abs(PowerFactor("WorkSpeedGlobal")-2f)<.001f &&
+                Math.Abs(PowerFactor("MeleeCooldownFactor")-.5f)<.001f && Math.Abs(PowerFactor("RangedCooldownFactor")-.5f)<.001f &&
+                Math.Abs(PowerFactor("AimingDelayFactor")-.5f)<.001f && AgileDefense>=5,
+                "Action Surge uses the Haste stat profile for six seconds");
+            check(!Immediate("surge") && Balance("surge")==surgeUses-1,"Action Surge cooldown blocks a second use");
+            surgeUntil=PowerTick;
+            CheckRest();
+            check(!Surging && PowerFactor("MoveSpeed")==1f && PowerFactor("WorkSpeedGlobal")==1f && AgileDefense<5,
+                "Action Surge haste expires cleanly");
+            Caster.drafter.Drafted=draftedNow;
 
             var previousBuild=build;
             var previousDeflect=(deflectUntil,deflectReady);
@@ -135,7 +177,7 @@ public sealed partial class OriginComp
             if(victim?.Spawned==true) victim.DeSpawn();
             guidedUntil=0; RefreshGuide();
             (build,usedCharges,extraTechniques,policies,reserves,pausedAutomation)=state;
-            (reactionUntil,parryUntil,preciseUntil,preciseReady,priestReady,guidedUntil,surgeReady,preciseVolley)=clocks;
+            (reactionUntil,parryUntil,preciseUntil,preciseReady,priestReady,guidedUntil,surgeUntil,surgeReady,preciseVolley)=clocks;
             Caster.drafter.Drafted=drafted;
             Caster.stances.curStance=oldStance;
             Invalidate();

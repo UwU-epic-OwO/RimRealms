@@ -239,7 +239,7 @@ foreach ($path in $paths) {
                         $row.Add('**Fighting Style** · choose one')
                         foreach ($style in [RimDND.Progression]::Styles) { $row.Add("$style · $([RimDND.ClassCatalog]::Choice($style).Description)") }
                     }
-                    if ($rank -eq 2) { $row.Add('**Action Surge** (active). Spend one use on an extra melee swing in reach without resetting recovery. Cooldown 6 s.') }
+                    if ($rank -eq 2) { $row.Add('**Action Surge** (active). Gain self haste for 6 s: move and work twice as fast, aim faster and recover from weapon attacks twice as fast. Cooldown 6 s.') }
                     if ($rank -eq 11) { $row.Add('**Extra Attack** · cooldowns ÷3') }
                     if ($rank -eq 20) { $row.Add('**Extra Attack** · cooldowns ÷4') }
                 }

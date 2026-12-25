@@ -158,25 +158,22 @@ public sealed partial class OriginComp
         ReturnCharges(now,eligible);
     }
 
-    internal bool Surging => surgeUntil > PowerTick && Fighter >= 2 && Active;
+    internal bool Surging => surgeUntil > PowerTick && Fighter >= 2 && Active && !LostTraining;
 
     public float PowerFactor(string stat)
     {
-        float factor = !Surging ? 1f : stat switch
-        {
-            "AimingDelayFactor" or "RangedCooldownFactor" or "MeleeCooldownFactor" => 0.65f,
-            "WorkSpeedGlobal" => 1.5f,
-            _ => 1f
-        };
-        if(Wizard>=3)factor*=WizardFactor(stat);
-        if(fleshEnd>PowerTick)factor*=stat switch{"MoveSpeed"=>2f,"StaggerDurationFactor"=>.5f,_=>1f};
-        if(steedEnd>PowerTick && !DragonRiding.Available)factor*=stat switch{"MoveSpeed"=>1.35f,"CarryingCapacity"=>1.5f,_=>1f};
-        if (Hasted) factor *= stat switch
+        float factor = 1f;
+        // Action Surge grants the same self-haste stat profile as the Haste spell
+        // for six seconds, without concentration and without stacking twice.
+        if(Surging || Hasted) factor *= stat switch
         {
             "AimingDelayFactor" or "RangedCooldownFactor" or "MeleeCooldownFactor" => .5f,
             "WorkSpeedGlobal" or "MoveSpeed" => 2f,
             _ => 1f
         };
+        if(Wizard>=3)factor*=WizardFactor(stat);
+        if(fleshEnd>PowerTick)factor*=stat switch{"MoveSpeed"=>2f,"StaggerDurationFactor"=>.5f,_=>1f};
+        if(steedEnd>PowerTick && !DragonRiding.Available)factor*=stat switch{"MoveSpeed"=>1.35f,"CarryingCapacity"=>1.5f,_=>1f};
         return factor;
     }
 

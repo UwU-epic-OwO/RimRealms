@@ -319,6 +319,11 @@ public sealed partial class OriginComp
             int urgency=foe.Position.InHorDistOf(Caster.Position,4)?1:foe.Position.InHorDistOf(Caster.Position,8)?2:3;
             if(!Auto(id,urgency,Charges(pool,max)<=1))continue;
             if(id is "turnDead" or "dawnBurst" or "abjureFoes" or "rootsOath" && ReviewArea(id).Length<4-(int)Mode(id))continue;
+            // A spent control power must affect at least one target that does not already have it.
+            // Manual use may still refresh; automatic use never burns a long-rest charge on only active foes.
+            if(id=="turnDead" && !ReviewArea(id).Any(p=>p.GetComp<OriginComp>()?.Controlled(Condition.Stunned)!=true) ||
+               id=="abjureFoes" && !ReviewArea(id).Any(p=>p.GetComp<OriginComp>()?.Controlled(Condition.Frightened)!=true) ||
+               id=="rootsOath" && !ReviewArea(id).Any(p=>p.GetComp<OriginComp>()?.Controlled(Condition.Restrained)!=true))continue;
             if(ReviewUse(id,id is "divineSpark" or "vowFoe"?foe:null))return true;
         }
         return false;

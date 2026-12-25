@@ -1343,6 +1343,7 @@
   <RRText_Engaged_foe_in_clear_27e87d96d>Engaged foe in clear lane within 4 / 6 / 8 cells.</RRText_Engaged_foe_in_clear_27e87d96d>
   <RRText_Engaged_hostile_within_8_2949e4fd2>Engaged hostile within 8 / 16 / 24 cells.</RRText_Engaged_hostile_within_8_2949e4fd2>
   <RRText_Engaged_target_only_Cautious_d8e6efa89>Engaged target only. Cautious below half health, Balanced in recovery, Eager whenever legal.</RRText_Engaged_target_only_Cautious_d8e6efa89>
+  <RRText_ActionSurgeAutoPolicy>Engaged hostile in combat. Use whenever available.</RRText_ActionSurgeAutoPolicy>
   <RRText_Engulf_99449c263>Engulf</RRText_Engulf_99449c263>
   <RRText_Enhance_Ability_e6084bbe1>Enhance Ability</RRText_Enhance_Ability_e6084bbe1>
   <RRText_Enlarge_a_friend_to_b26c42dcf>Enlarge a friend to double carrying capacity and gain 40% melee damage at the cost of 15% speed. Or shrink them to move 40% faster and dodge 50% better, halving carrying capacity and reducing melee damage by 25%.</RRText_Enlarge_a_friend_to_b26c42dcf>
@@ -1410,6 +1411,7 @@
   <RRText_Extend_your_own_summoned_d8550f853>Extend your own summoned elemental, fey, celestial or fiend to five colony days of service. Choose its cell when it has one day or less remaining. Sustained summons cannot be bound.</RRText_Extend_your_own_summoned_d8550f853>
   <RRText_Extra_Attack_8f50e68b3>Extra Attack</RRText_Extra_Attack_8f50e68b3>
   <RRText_Extra_Attack_555e9e83f>Extra Attack ×</RRText_Extra_Attack_555e9e83f>
+  <RRText_ExtraAttack2>Extra Attack ×2</RRText_ExtraAttack2>
   <RRText_Extract_more_research_from_09bdeafec>Extract more research from each session.</RRText_Extract_more_research_from_09bdeafec>
   <RRText_Eyebite_48c0f4d72>Eyebite</RRText_Eyebite_48c0f4d72>
   <RRText_FEATURES_54e01da89>FEATURES</RRText_FEATURES_54e01da89>
@@ -3977,7 +3979,7 @@
   <RRText_You_call_up_a_e71fd6065>You call up a ring of thorns. Every 2 seconds, creatures on its outer rim take 36 slashing damage. A failed save also briefly roots them.</RRText_You_call_up_a_e71fd6065>
   <RRText_You_can_cast_Shield_59911afca>You can cast Shield in magical silence. Doing so ends the silence on you.</RRText_You_can_cast_Shield_59911afca>
   <RRText_You_can_confirm_once_ab396099a>You can confirm once. Cancel keeps your scores and any roll you’ve seen.</RRText_You_can_confirm_once_ab396099a>
-  <RRText_You_can_make_an_5ef85b72b>You can make an extra melee attack against a foe within reach, even while recovering from your last attack.</RRText_You_can_make_an_5ef85b72b>
+  <RRText_You_can_make_an_5ef85b72b>Gain self haste for 6 seconds: move and work twice as fast, aim faster and recover from melee and ranged attacks twice as fast. Does not interrupt an action already in progress.</RRText_You_can_make_an_5ef85b72b>
   <RRText_You_cannot_assume_that_87aa276d5>You cannot assume that form now.</RRText_You_cannot_assume_that_87aa276d5>
   <RRText_You_catch_your_breath_ebcbde94d>You catch your breath and recover {0}% Rest.</RRText_You_catch_your_breath_ebcbde94d>
   <RRText_You_close_the_distance_a539b409a>You close the distance to a foe within 3 cells and make a melee attack.</RRText_You_close_the_distance_a539b409a>
@@ -4016,7 +4018,7 @@
   <RRText_You_link_the_ground_6aef0d48d>You link the ground at your feet to a visible point more than 3 cells away. Right-click a portal to walk through it with your load. Use Traverse Gate to move a downed ally.</RRText_You_link_the_ground_6aef0d48d>
   <RRText_You_loose_three_rays_a320cff6c>You loose three rays of fire at a creature. Each slot rank above 2 adds one ray.</RRText_You_loose_three_rays_a320cff6c>
   <RRText_You_loose_three_rays_dc5d24806>You loose three rays of fire at a creature. The flames can spread to nearby allies and buildings.</RRText_You_loose_three_rays_dc5d24806>
-  <RRText_You_make_an_extra_bb7b7e1e8>You make an extra melee attack against a foe within reach, even during recovery.</RRText_You_make_an_extra_bb7b7e1e8>
+  <RRText_You_make_an_extra_bb7b7e1e8>Gain self haste for 6 seconds: move and work twice as fast, aim faster and recover from melee and ranged attacks twice as fast. Does not interrupt an action already in progress.</RRText_You_make_an_extra_bb7b7e1e8>
   <RRText_You_may_aid_a_b55ff75c4>You may aid a creature of any faction. Automatic care and additional healing are limited to your faction.</RRText_You_may_aid_a_b55ff75c4>
   <RRText_You_may_bring_one_ca88372ee>You may bring one adjacent ally.</RRText_You_may_bring_one_ca88372ee>
   <RRText_You_may_have_one_469497782>You may have one such spirit at a time. Draft it to fight or dismiss it to release its bond.</RRText_You_may_have_one_469497782>

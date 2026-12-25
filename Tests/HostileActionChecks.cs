@@ -67,7 +67,8 @@ public sealed partial class OriginComp
             check(wound.Severity<=0 && fighter.Charges("wind",2)==1,"Enemy Second Wind closes injury");
             fighter.nextAdventurerDecision=0;
             fighter.TickHostileAdventurer(1);
-            check(fighter.Charges("surge",1)==0,"Enemy Action Surge spends a charge on a legal melee attack");
+            check(fighter.Charges("surge",1)==0 && fighter.Surging,
+                "Enemy Action Surge spends a charge on six-second self haste without needing a melee target");
             var healer=Raider(C.Cleric,7);
             var patient=Spawn(5);
             wound=Injury(patient);

@@ -114,12 +114,12 @@ public sealed partial class OriginComp
             shooter.equipment.DestroyAllEquipment();
             target=Spawn(false,1);
             var melee=c.LegalSwing(target);
-            check(melee!=null,"CE melee verb available for Action Surge");
+            check(melee!=null,"CE melee verb available before Action Surge");
             var stance=new Stance_Cooldown(120,target,melee);
             shooter.stances.SetStance(stance);
-            check(c.ExtraSwing("surge",target) && c.Balance("surge")==0 && c.surgeReady==PowerTick+360 &&
-                !c.ExtraSwing("surge",target) && shooter.stances.curStance==stance && stance.ticksLeft==120,
-                "CE Action Surge preserves recovery and spends one use");
+            check(c.Immediate("surge") && c.Surging && c.Balance("surge")==0 && c.surgeReady==PowerTick+360 &&
+                c.ExtraSwing("surge",target)==false && shooter.stances.curStance==stance && stance.ticksLeft==120,
+                "CE Action Surge grants self haste, spends one use and preserves recovery");
         }finally{
             if(target?.Spawned==true)target.Destroy();
             if(shooter.Spawned)shooter.Destroy();

@@ -107,7 +107,7 @@ public sealed partial class OriginComp
             !(glamourFollow && beguileUntil>PowerTick || valorFollow && battleMagicUntil>PowerTick))return;
         var foe=EngagedTarget();
         if(foe==null || !foe.HostileTo(Caster))return;
-        if(glamourFollow && beguileUntil>PowerTick)DazeFoe("beguile",foe);
+        if(glamourFollow && beguileUntil>PowerTick && foe.GetComp<OriginComp>()?.Controlled(Condition.Charmed)!=true)DazeFoe("beguile",foe);
         if(valorFollow && battleMagicUntil>PowerTick && !ArmedPrecision)ExtraSwing("battleMagic",foe);
     }
     void NatureUse(string id){

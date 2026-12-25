@@ -68,6 +68,40 @@ public sealed partial class OriginComp
         }
     }
 
+    internal void ProbeDuplicateAuto(Action<bool,string> check){
+        var map=Caster.Map;
+        var cell=GenAdj.CellsAdjacent8Way(Caster).First(c=>c.Standable(map) && c.GetFirstPawn(map)==null &&
+            !c.Fogged(map) && GenSight.LineOfSight(Caster.Position,c,map,true));
+        var enemy=PawnGenerator.GeneratePawn(PawnKindDefOf.Pirate,Faction.OfAncientsHostile,map.Tile);
+        var saved=policies;int previousMark=markUntil;
+        try{
+            GenSpawn.Spawn(enemy,cell,map);
+            policies=new();markUntil=0;
+            SetMode("hold",AutoMode.Eager);SetMode("chill",AutoMode.Eager);
+            check(AutoOffenseCandidate("hold",enemy),"Hold Person eligible for autocast on a free humanoid");
+            enemy.stances.stunner.StunFor(300,Caster);
+            check(!AutoOffenseCandidate("hold",enemy),"Auto skips Hold Person on an already incapacitated target");
+            var foe=enemy.GetComp<OriginComp>();
+            foe.chillEnd=0;
+            check(AutoOffenseCandidate("chill",enemy),"Chill Touch eligible for autocast when healing block is inactive");
+            foe.chillEnd=PowerTick+300;
+            check(!AutoOffenseCandidate("chill",enemy),"Auto skips Chill Touch while its healing block is already active");
+            foe.chillEnd=0;
+            if(LanguageDatabase.activeLanguage.folderName.StartsWith("ChineseSimplified")){
+                check(DisplayText.Get("Extra Attack")=="额外攻击" && DisplayText.Get("Extra Attack ×2")=="额外攻击 ×2" &&
+                    DisplayText.Get("Extra Attack ×3")=="额外攻击 ×3" && DisplayText.Get("Extra Attack ×4")=="额外攻击 ×4",
+                    "All Extra Attack progression labels are Simplified Chinese");
+                check(DisplayText.Get("Gain self haste for 6 seconds: move and work twice as fast, aim faster and recover from melee and ranged attacks twice as fast. Does not interrupt an action already in progress.").StartsWith("获得持续6秒的自身加速"),
+                    "New Action Surge description is Simplified Chinese");
+                check(DisplayText.Get("Engaged hostile in combat. Use whenever available.")=="交战中存在敌对目标时，可用即自动使用。",
+                    "New Action Surge auto policy is Simplified Chinese");
+            }
+        }finally{
+            policies=saved;markUntil=previousMark;
+            if(enemy.Spawned)enemy.DeSpawn();
+        }
+    }
+
     internal void ProbeAutoSpells(Action<bool,string> check)
     {
         var map=Caster.Map;
@@ -103,6 +137,17 @@ public sealed partial class OriginComp
             foe.guideEnd=PowerTick+600;
             check(!DivineTarget("guiding",enemy,true),"Preserve unconsumed guiding mark");
             ProbeSharedReaction(check,enemy,foe);
+            markUntil=0;
+            enemy.stances.stunner.StunFor(300,Caster);
+            check(!DivineTarget("hold",enemy,true) && DivineTarget("hold",enemy,false),
+                "Auto skips Hold Person on an already incapacitated target; manual refresh remains available");
+            foe.spells=new SpellState();
+            foe.chillEnd=0;
+            check(DivineTarget("chill",enemy,true),"Chill Touch eligible when its healing block is inactive");
+            foe.chillEnd=PowerTick+300;
+            check(!AutoOffenseCandidate("chill",enemy) && DivineTarget("chill",enemy,false),
+                "Auto skips Chill Touch while healing block is active; manual refresh remains available");
+            foe.chillEnd=0;
         }finally{
             policies=saved;
             markUntil=previousMark;

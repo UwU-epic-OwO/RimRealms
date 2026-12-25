@@ -78,6 +78,7 @@ public sealed partial class OriginComp
             if(group.Length<2 || group.Any(p=>!AdventurerFoe(p)))return false;
         }
         if(id=="mindWhip" && target.GetComp<OriginComp>()?.reactionUntil>PowerTick)return false;
+        if(id=="hold" && target.GetComp<OriginComp>()?.Controlled(Condition.Incapacitated)==true)return false;
         if(id=="bolt")return SafeShot(target,false);
         if(!DivineTarget(id,target,false))return false;
         if(id=="fireStorm"){

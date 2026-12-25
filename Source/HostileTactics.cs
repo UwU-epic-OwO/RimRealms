@@ -48,7 +48,7 @@ public sealed partial class OriginComp
                 if((inReach || Caster.equipment?.Primary?.def.IsRangedWeapon==true && SafeShot(closest,false)) &&
                     (!inReach || DiceLeft>1) && Immediate("precision"))return true;
             }
-            if(Fighter>=2 && inReach && ExtraSwing("surge",closest))return true;
+            if(Fighter>=2 && Immediate("surge"))return true;
             return Fighter>=5 && moving && threatened && Charges("wind",HeroCapacity(C.Fighter))>1 && StartTechnique(Shift);
         }
         if(build.Rank(C.Monk)>=2){

@@ -141,6 +141,20 @@ public sealed partial class GameProbe : GameComponent
             if(frames==30)UnityEngine.Application.Quit();
             return;
         }
+        if(GenCommandLine.CommandLineArgPassed("rrfixes")){
+            frames++;
+            if(frames==12){
+                Find.TickManager.Pause();
+                try{
+                    var c = Find.CurrentMap.mapPawns.FreeColonistsSpawned.First().GetComp<OriginComp>();
+                    c.ProbeDuplicateAuto(Check);
+                    c.ProbeSurgeFix(Check);
+                    Report("Polish fixes complete");
+                }catch(Exception e){Report("POLISH FAIL "+e);}
+            }
+            if(frames==30)UnityEngine.Application.Quit();
+            return;
+        }
         if(GenCommandLine.CommandLineArgPassed("rrbalance")){
             frames++;
             if(frames==12){

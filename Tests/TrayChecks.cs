@@ -6,16 +6,8 @@ using Verse;
 namespace RimDND;
 public sealed partial class OriginComp
 {
-    // Compatibility hook for the old smoke test. New actions never issue a legacy surge.
-    internal bool TrySurge()
-    {
-        if (!Ready || Fighter < 2 || surgeReady > PowerTick) return false;
-        surgeUntil = PowerTick + 600;
-        surgeReady = PowerTick + 15000;
-        Invalidate();
-        MoteMaker.ThrowText(Caster.DrawPos, Caster.Map, "Action Surge");
-        return true;
-    }
+    // Compatibility hook for the old smoke test; both paths now use Action Surge.
+    internal bool TrySurge()=>Immediate("surge");
 
     internal void ProbeTray(Action<bool,string> check)
     {
