@@ -130,21 +130,20 @@ public sealed partial class OriginComp
         }
         if(step!=p.Position)Transport(p,step);
     }
-    static void StrikeTrace(IntVec3 source,Pawn p,D type,bool sound){
-        var start=source.ToVector3Shifted();
-        var end=p.DrawPos;
-        var beam=FleckMaker.GetDataStatic((start+end)*.5f,p.Map,FleckDefOf.LightningGlow,1f);
+    static void StrikeTrace(IntVec3 source,Thing target,D type,bool sound)=>StrikeBeam(source.ToVector3Shifted(),target.DrawPos,target.Map,type,sound);
+    static void StrikeBeam(Vector3 start,Vector3 end,Map map,D type,bool sound){
+        var beam=FleckMaker.GetDataStatic((start+end)*.5f,map,FleckDefOf.LightningGlow,1f);
         beam.instanceColor=type switch{
             D.Fire=>new(1,.32f,.08f),D.Cold=>new(.36f,.9f,1),D.Lightning=>new(.68f,.74f,1),
             D.Acid or D.Poison or D.Piercing=>new(.5f,.95f,.16f),D.Radiant=>new(1,.88f,.32f),
             D.Necrotic=>new(.67f,.22f,.88f),D.Psychic=>new(1,.4f,.72f),_=>new(.36f,.93f,.82f)};
         beam.rotation=(end-start).AngleFlat();
         beam.exactScale=new Vector3(.16f,1f,(end-start).magnitude);
-        p.Map.flecks.CreateFleck(beam);
+        map.flecks.CreateFleck(beam);
         CombatFeedback.Play(type switch{
             D.Fire=>BattleCue.Impact,D.Cold=>BattleCue.Frost,D.Lightning or D.Thunder=>BattleCue.Storm,
             D.Acid or D.Poison=>BattleCue.Venom,D.Radiant=>BattleCue.Grace,
-            D.Necrotic or D.Psychic=>BattleCue.Curse,_=>BattleCue.Strike},end,p.Map,sound);
+            D.Necrotic or D.Psychic=>BattleCue.Curse,_=>BattleCue.Strike},end,map,sound);
     }
     static bool CarriedMetal(Pawn p){
         bool Metal(Thing t)=>t?.Stuff?.stuffProps?.categories?.Contains(StuffCategoryDefOf.Metallic)==true;
@@ -201,7 +200,7 @@ public sealed partial class OriginComp
         strikeNext+=180;
         StrikePulse(strikeId,strikeAnchor,strikeRank,strikeDC,pulse,strikeManual);
     }
-    void CastStrike(string id,Pawn p,int rank,bool manual=false){
+    void CastStrike(string id,Pawn p,int rank,bool manual=false,IntVec3? groundAim=null){
         if(id=="dragonBreath"){
             var t=p.GetComp<OriginComp>();
             t.breathType=breathPick;t.breathDC=SpellDC(id);t.breathRank=rank;
@@ -225,31 +224,20 @@ public sealed partial class OriginComp
             EndConcentration();
             strikeId=id;strikeManual=manual;
             strikeAnchor=StationaryStrike(id)?null:p;
-            if(strikeAnchor==null){strikePoint=p.Position;strikeMap=p.Map;}
+            if(strikeAnchor==null){strikePoint=p?.Position??groundAim??IntVec3.Invalid;strikeMap=Caster.Map;}
             strikeNext=PowerTick+180;
             strikeEnd=PowerTick+720;
             strikeRank=rank;
             strikeDC=dc;
         }
-        StrikePulse(id,p,rank,dc,0,manual);
+        StrikePulse(id,p,rank,dc,0,manual,groundAim);
     }
     static string OrbType()=>Rand.Range(0,5) switch{
         0=>"acidArrow",1=>"frostRay",2=>"produceFlame",3=>"shockGrasp",_=>"shatter"};
     void PreviewStrike(string id,Pawn target){
         if(!Caster.Spawned || target?.Spawned!=true || target.Map!=Caster.Map || Find.CurrentMap!=Caster.Map)return;
-        var aim=target.Position;
-        var rule=StrikeData.Info[id];
         var map=Caster.Map;
-        var start=Caster.Position;
-        var cells=new List<IntVec3>();
-        if(StrikeCone(id)){
-            var a=aim-start;
-            foreach(var c in GenRadial.RadialCellsAround(start,rule.range,false)){
-                var b=c-start;
-                if(a.x*b.x+a.z*b.z>=Math.Abs(a.x*b.z-a.z*b.x) && FieldReaches(start,c,map))cells.Add(c);
-            }
-        }else if(id=="sunbeam")cells=BlastCells("lightningBolt",aim);
-        else if(rule.radius>0)cells=GenRadial.RadialCellsAround(aim,rule.radius,true).Where(c=>FieldReaches(aim,c,map)).ToList();
+        var cells=StrikeEffectCells(id,target,target.Position);
         if(cells.Count==0)return;
         bool danger=HazardousStrike(id) &&
             cells.Any(c=>c.GetFirstPawn(map) is Pawn q && !q.HostileTo(Caster) && !(Pages[DivineIndex(id)].school=="Evocation" && Sculpted(q)));
@@ -257,28 +245,37 @@ public sealed partial class OriginComp
     }
     static bool HazardousStrike(string id)=>StrikeCone(id) || id=="sunbeam" ||
         StrikeData.Info[id].radius>0 && id is not ("chromaticOrb" or "chainLightning");
-    void StrikePulse(string id,Pawn p,int rank,int dc,int pulse,bool manual=false){
+    static DamageDef StrikeInjury(D type)=>type switch{
+        D.Acid=>DefDatabase<DamageDef>.GetNamed("AcidBurn"),D.Cold=>DefDatabase<DamageDef>.GetNamed("Frostbite"),
+        D.Fire or D.Lightning=>DamageDefOf.Burn,D.Radiant or D.Psychic=>RadiantDamage,D.Necrotic=>NecroticDamage,
+        D.Piercing=>DamageDefOf.Stab,_=>DamageDefOf.Blunt};
+    void StrikePulse(string id,Pawn p,int rank,int dc,int pulse,bool manual=false,IntVec3? aim=null){
         var map=Caster.Map;
-        var center=p?.Position??strikePoint;
+        var center=p?.Position??aim??strikePoint;
         var rule=StrikeData.Info[id];
+        var areaCells=StrikeEffectCells(id,p,center);
         var targets=new List<Pawn>();
         if(p!=null)targets.Add(p);
         bool hazardous=HazardousStrike(id);
         bool Exposed(Pawn q)=>q!=p && !q.Dead && !(Sculpted(q) && Pages[DivineIndex(id)].school=="Evocation");
-        if(StrikeCone(id)){
-            foreach(var q in map.mapPawns.AllPawnsSpawned){
-                if(q==Caster || !Exposed(q) || !InSight(Caster,q,rule.range))continue;
-                var a=center-Caster.Position;
-                var b=q.Position-Caster.Position;
-                if(a.x*b.x+a.z*b.z>=Math.Abs(a.x*b.z-a.z*b.x))targets.Add(q);
-            }
-        }else if(id=="sunbeam"){
-            targets.AddRange(BlastCells("lightningBolt",center).SelectMany(cell=>cell.GetThingList(map)).OfType<Pawn>()
-                .Where(q=>q!=Caster && Exposed(q)).Distinct());
+        if(StrikeCone(id) || id=="sunbeam"){
+            var affected=new HashSet<IntVec3>(areaCells);
+            targets.AddRange(map.mapPawns.AllPawnsSpawned.Where(q=>q!=Caster && Exposed(q) && affected.Contains(q.Position)));
         }else if(rule.radius>0){
             int cap=id=="chromaticOrb"?1:id=="chainLightning"?3+Math.Max(0,rank-6):int.MaxValue;
             targets.AddRange(map.mapPawns.AllPawnsSpawned.Where(q=>Exposed(q) && (hazardous || q!=Caster && !q.Downed && q.HostileTo(Caster)) && q.Position.InHorDistOf(center,rule.radius) && !q.Position.Fogged(map) &&
-                FieldReaches(center,q.Position,map)).OrderBy(q=>q.Position.DistanceToSquared(center)).ThenBy(q=>q.thingIDNumber).Take(cap));
+                AreaReaches(center,q.Position,map)).OrderBy(q=>q.Position.DistanceToSquared(center)).ThenBy(q=>q.thingIDNumber).Take(cap));
+        }
+        // Only the fiery and lightning versions of Dragon's Breath can kindle a fire.
+        // Storm of Vengeance cycles through other elements between lightning strikes.
+        string fireSource=id switch{
+            "dragonBreath"=>breathType switch{2=>"breathFire",3=>"breathLightning",_=>null},
+            "stormVengeance" when pulse!=2=>null,
+            _=>id
+        };
+        if(SpellBalance.IgnitesGroundCell(fireSource)){
+            var ignition=id=="chainLightning"?targets.Select(q=>q.Position).Append(center):areaCells;
+            SpellIgnition.IgniteArea(fireSource,ignition,map,Caster);
         }
         string selected=id switch{
             "chromaticOrb" or "sorcerousBurst"=>OrbType(),
@@ -286,14 +283,17 @@ public sealed partial class OriginComp
             "stormVengeance"=>pulse switch{1=>"acidArrow",2=>"shockGrasp",3=>"frostRay",_=>"shatter"},
             _=>id};
         bool audible=true;
+        if(p==null && StrikeProjectile(id)){
+            string beamEffect=id=="prismSpray"?OrbType():selected;
+            D beamType=beamEffect=="shatter"?D.Thunder:StrikeFamily(beamEffect);
+            StrikeBeam(Caster.DrawPos,center.ToVector3Shifted(),map,beamType,true);
+            audible=false;
+        }
         foreach(var q in targets.OrderBy(t=>t==Caster)){
             if(!q.Spawned || q.Map!=map || q.Dead || q.Downed && !hazardous && !manual)continue;
             string effect=id=="prismSpray"?OrbType():selected;
             D type=effect=="shatter"?D.Thunder:StrikeFamily(effect);
-            DamageDef injury=type switch{
-                D.Acid=>DefDatabase<DamageDef>.GetNamed("AcidBurn"),D.Cold=>DefDatabase<DamageDef>.GetNamed("Frostbite"),
-                D.Fire or D.Lightning=>DamageDefOf.Burn,D.Radiant or D.Psychic=>RadiantDamage,D.Necrotic=>NecroticDamage,
-                D.Piercing=>DamageDefOf.Stab,_=>DamageDefOf.Blunt};
+            DamageDef injury=StrikeInjury(type);
             var c=q.GetComp<OriginComp>();
             if(id!="meteorSwarm")StrikeTrace(q==p?Caster.Position:center,q,type,audible);
             audible=false;
@@ -336,10 +336,6 @@ public sealed partial class OriginComp
             if(id=="meteorSwarm" && q.Spawned && !q.Dead)
                 SpellHit(q,"eruptEarth",new DamageInfo(DamageDefOf.Blunt,amount,.65f,-1,Caster),id);
             if(q.Dead && id is "negativeFlood" or "fingerDeath")BindVictim(q.Corpse);
-            if(id=="scorchingSmite" && q.Spawned && !q.Dead && FireUtility.CanEverAttachFire(q))
-                FireUtility.TryAttachFire(q,.35f,Caster);
-            if(id=="produceFlame" && Rand.Chance(.2f))
-                FireUtility.TryStartFireIn(center,map,.32f,Caster);
             if(saved || !q.Spawned || q.Map!=map || q.Dead || q.Downed)continue;
             switch(id){
                 case "ensnaringStrike":c?.ApplyControl(Condition.Restrained,360,Caster);break;
@@ -363,11 +359,37 @@ public sealed partial class OriginComp
             }
         }
         if(id=="meteorSwarm")CombatFeedback.Play(BattleCue.Meteor,center.ToVector3Shifted(),map);
-        if(id is "meteorSwarm" or "fireStorm" or "burningHands"){
-            float radius=id=="burningHands"?0:rule.radius;
-            foreach(var tile in GenRadial.RadialCellsAround(center,radius,true))
-                if(FieldReaches(center,tile,map) && (tile==center || Rand.Chance(.09f)))
-                    FireUtility.TryStartFireIn(tile,map,.35f,Caster);
+    }
+
+    bool ReleaseStrikeAtPoint(string id,int rank,bool manual){
+        var map=Caster.Map;
+        var cell=spells.destination;
+        var objectTarget=spells.objectTarget;
+        bool valid=CastProblem(id,rank,true)==null && StrikePointValid(id,cell) &&
+            (objectTarget==null || objectTarget.Spawned && objectTarget.Map==map && objectTarget.Position==cell);
+        CancelCast(valid);
+        if(!valid)return false;
+        PayMaterial(id);
+        int effective=PayCast(id,rank);
+        (divineReady??=new())[id]=PowerTick+360;
+        if(objectTarget!=null && StrikeProjectile(id))StrikeObjectImpact(id,objectTarget,effective);
+        CastStrike(id,null,effective,manual,cell);
+        return true;
+    }
+
+    void StrikeObjectImpact(string id,Thing target,int rank){
+        if(id is "poisonSpray" or "sicknessRay")return;
+        string effect=id is "chromaticOrb" or "sorcerousBurst" ? OrbType() : id;
+        D type=effect=="shatter"?D.Thunder:StrikeFamily(effect);
+        DamageDef injury=StrikeInjury(type);
+        int amount=StrikeAmount(id,rank);
+        if(id=="sorcerousBurst" && Rand.Chance(.125f))amount*=2;
+        int damage=SpellBalance.Convert(Pages[DivineIndex(id)].rank,amount);
+        int hits=id switch{"acidArrow"=>2,"magicMissile"=>rank+2,"eldritch"=>StrikeTier,_=>1};
+        for(int i=0;i<hits;i++){
+            if(!target.Spawned || target.Destroyed || target.Map!=Caster.Map)break;
+            using(TypedResistance.Spell(target,Caster,injury,effect))
+                target.TakeDamage(new DamageInfo(injury,damage,.35f,-1,Caster));
         }
     }
 }

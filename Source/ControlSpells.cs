@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace RimDND;
@@ -148,7 +149,61 @@ public sealed partial class OriginComp
         "slow" or "bane" or "fear" or "hypnoticPattern" or "confusion" or "synapticStatic"=>4,
         "psychicScream"=>8,_=>0
     };
-    void CastControl(string id,Pawn p,int rank){
+    static bool ControlCone(string id)=>id is "colorSpray" or "fear";
+    static bool ControlGroundCast(string id)=>ControlCone(id) || id is
+        "slow" or "antipathy" or "sleep" or "entangle" or "hypnoticPattern" or "confusion" or "synapticStatic" or "forcecage";
+
+    List<IntVec3> ControlConeCells(string id,IntVec3 aim,Map map){
+        var direction=aim-Caster.Position;
+        var cells=new List<IntVec3>();
+        foreach(var c in GenRadial.RadialCellsAround(Caster.Position,ControlRange(id),false)){
+            if(c==Caster.Position || !AreaReaches(Caster.Position,c,map))continue;
+            var offset=c-Caster.Position;
+            if(direction.x*offset.x+direction.z*offset.z>=Math.Abs(direction.x*offset.z-direction.z*offset.x))cells.Add(c);
+        }
+        return cells;
+    }
+
+    bool ControlPointValid(string id,IntVec3 cell){
+        if(!Caster.Spawned || !ControlGroundCast(id))return false;
+        var map=Caster.Map;
+        if(!cell.InBounds(map) || cell.Fogged(map) || !Caster.Position.InHorDistOf(cell,ControlRange(id)) ||
+            ControlCone(id) && cell==Caster.Position)return false;
+        return cell==Caster.Position || GenSight.LineOfSight(Caster.Position,cell,map,true);
+    }
+
+    void AimControlAtPoint(string id,int rank){
+        var targets=PointTargets();
+        targets.validator=t=>Caster.Spawned && t.IsValid && t.Map==Caster.Map && ControlPointValid(id,t.Cell);
+        TargetSpell(id,targets,t=>{
+            if(!BeginSpell(id,rank,null,aimCell:t.Cell))RejectSpell(id,rank);
+        },preview:t=>{
+            if(Find.CurrentMap==Caster.Map && t.IsValid)PreviewControlPoint(id,t.Cell);
+        });
+    }
+
+    void PreviewControlPoint(string id,IntVec3 cell){
+        if(!ControlPointValid(id,cell))return;
+        var map=Caster.Map;
+        var cells=ControlCone(id)?ControlConeCells(id,cell,map)
+            :GenRadial.RadialCellsAround(cell,ControlRadius(id),true).Where(c=>AreaReaches(cell,c,map)).ToList();
+        bool danger=!ZoneFriendly(id) && cells.Any(c=>c.GetFirstPawn(map) is Pawn q && !q.HostileTo(Caster));
+        if(cells.Count>0)GenDraw.DrawFieldEdges(cells,danger?Color.red:Color.yellow);
+    }
+
+    bool ReleaseControlAtPoint(string id,int rank){
+        var cell=spells.destination;
+        bool valid=ControlGroundCast(id) && CastProblem(id,rank,true)==null && ControlPointValid(id,cell);
+        CancelCast(valid);
+        if(!valid)return false;
+        PayMaterial(id);
+        int effective=PayCast(id,rank);
+        (divineReady??=new())[id]=PowerTick+360;
+        CastControl(id,null,effective,cell);
+        return true;
+    }
+
+    void CastControl(string id,Pawn p,int rank,IntVec3? groundPoint=null){
         if(id=="modifyMemory"){Forget(p);return;}
         bool focus=ControlConcentration(id);
         if(focus)EndConcentration();
@@ -157,12 +212,22 @@ public sealed partial class OriginComp
         int dc=SpellDC(id),end=PowerTick+(id=="imprisonment"?2500:60*ControlSeconds(id));
         int radius=ControlRadius(id);
         if(Wizard>=14 && Enchants(id))end+=(end-PowerTick)/2;
-        var targets=radius==0?SplitControl(id,p):PrayerEnemies(p,radius).Where(x=>ControlTarget(id,x)).OrderByDescending(x=>x==p)
+        var map=Caster.Map;
+        var center=groundPoint??p.Position;
+        Pawn[] targets;
+        if(ControlCone(id)){
+            var cells=new HashSet<IntVec3>(ControlConeCells(id,center,map));
+            targets=map.mapPawns.AllPawnsSpawned.Where(x=>x!=Caster && cells.Contains(x.Position) && ControlTarget(id,x)).ToArray();
+        }else if(radius==0)targets=SplitControl(id,p);
+        else targets=(groundPoint.HasValue
+            ? map.mapPawns.AllPawnsSpawned.Where(x=>x!=Caster && !x.Dead && !x.Downed && !x.Position.Fogged(map) && x.HostileTo(Caster) &&
+                x.Position.InHorDistOf(center,radius) && AreaReaches(center,x.Position,map))
+            : PrayerEnemies(p,radius)).Where(x=>ControlTarget(id,x)).OrderByDescending(x=>x==p)
             .Take(id switch{"psychicScream"=>10,"massSuggestion"=>12,"eyebite" or "bane"=>3,"slow"=>6,_=>int.MaxValue}).ToArray();
         var affected=focus?new List<Entranced>():null;
         bool resisted=true;
-        var point=p.DrawPos;
-        var castMap=p.Map;
+        var point=center.ToVector3Shifted();
+        var castMap=map;
         foreach(var victim in targets){
             if(!ControlTarget(id,victim))continue;
             var target=victim.GetComp<OriginComp>();

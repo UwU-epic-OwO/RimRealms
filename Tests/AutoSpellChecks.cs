@@ -144,7 +144,13 @@ public sealed partial class OriginComp
             int wallHp=wall.HitPoints;
             ReleaseBlast("lightningBolt",3,wall.Position);
             check(!wall.Destroyed && wall.HitPoints<wallHp,"Area damage spells actually damage structures in the blast");
-            var enemy2=Spawn(PawnKindDefOf.Pirate,Faction.OfPirates,4);
+            Pawn enemy2=null;
+            for(int attempt=0;attempt<8 && enemy2==null;attempt++){
+                var candidate=Spawn(PawnKindDefOf.Pirate,Faction.OfPirates,4);
+                if(candidate.GetStatValue(StatDefOf.PsychicSensitivity)>0 && candidate.GetComp<OriginComp>()!=null)enemy2=candidate;
+                else candidate.Destroy();
+            }
+            if(enemy2==null)throw new Exception("Targeting probe could not generate a psychically sensitive pirate");
             enemy2.health.AddHediff(HediffDefOf.Anesthetic);
             check(!ManualTarget("holdMonster",enemy2),"Physical hold rejects a downed target");
             check(ManualTarget("command",enemy2),"Command can reach a downed target");

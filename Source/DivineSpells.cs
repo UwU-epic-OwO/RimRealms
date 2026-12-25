@@ -114,7 +114,9 @@ public sealed partial class OriginComp
     };
     void AimPrayer(string id,int rank){
         if(Inscription(id)){Inscribe(id,rank);return;}
+        if(StrikeGroundCast(id)){AimAttackSpell(id,rank);return;}
         if(AimTransmutation(id,rank) || AimMindChoice(id,rank))return;
+        if(ControlGroundCast(id)){AimControlAtPoint(id,rank);return;}
         if(AimSpecialStrike(id,rank))return;
         if(id is "modifyMemory" or "command" or "suggestion" or "massSuggestion"){AimDirective(id,rank);return;}
         if(id=="animalShapes"){
@@ -142,7 +144,7 @@ public sealed partial class OriginComp
     Dictionary<string,(int tick,Map map,bool any)> targetHints;
     string PrayerHint(string id,bool self){
         if(self)return DivineTarget(id,Caster,false)?null:"Already active";
-        if(!Prepared(id) || GroundSpell(id) || id is "sending" or "wish" or "rebuke" ||
+        if(!Prepared(id) || GroundSpell(id) || ControlGroundCast(id) || Inscription(id) || id is "sending" or "wish" or "rebuke" ||
             !(ReturnSpell(id) || BoonSpell(id) || ControlSpell(id) || id is "magicalSilence" or "darkvision"))return null;
         var map=Caster.Map;
         if(map==null)return "Caster unavailable";
@@ -227,6 +229,8 @@ public sealed partial class OriginComp
     bool ReleaseDivineCore(string id,int rank,Pawn target,bool manual)
     {
         if(id is "disintegrate" or "elementalism" && spells.target==null)return ReleaseSpecialStrike(id,rank);
+        if(StrikeGroundCast(id) && spells.target==null && spells.destination.IsValid)return ReleaseStrikeAtPoint(id,rank,manual);
+        if(ControlGroundCast(id) && spells.target==null && spells.destination.IsValid)return ReleaseControlAtPoint(id,rank);
         if(ReturnSpell(id))return ReleaseReturn(id,rank);
         bool valid=(id!="contingency" || CanStore(runePayload)) && CastProblem(id,rank,true)==null && DivineTarget(id,target,spells.automatic) &&
             (!spells.automatic || Auto(id,1,rank>0 && CastSlots(id,rank)==0));

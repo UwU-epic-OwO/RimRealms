@@ -16,20 +16,27 @@ internal static class SpellBalance
         int i=SpellLists.Index(page);
         return i<0?amount:Convert(OriginComp.Pages[i].rank,amount);
     }
-    // Only actual fire bursts and strong lightning leave RimWorld fires behind.
-    // Weak electric attacks (Shock Grasp, Lightning Arrow) and non-flaming fire magic
-    // (Heat Metal, Flame Blade) must not inherit ignition merely from their damage type.
-    // Searing Smite sets its struck target alight but does not seed the ground around it.
+    // Ignition is an explicit property of individual spells, never a damage-family blanket.
+    // Weak electric attacks and non-flaming fire magic do not inherit it from their damage type.
+    // Searing Smite sets only its struck target alight; Produce Flame is a projectile, not a burst.
     static readonly System.Collections.Generic.HashSet<string> IgnitesTargets=new(){
-        "burningHands","scorchingSmite","fireball","fireStorm","meteorSwarm",
+        "burningHands","scorchingSmite","fireball","fireStorm","meteorSwarm","strike","delayedFireball",
         "chainLightning","callLightning","lightningBolt","stormVengeance"
     };
-    static readonly System.Collections.Generic.HashSet<string> IgnitesGround=new(){
-        "burningHands","fireball","fireStorm","meteorSwarm",
-        "chainLightning","callLightning","lightningBolt","stormVengeance"
+    // These are chance multipliers per affected cell, following vanilla FireSpew and
+    // DamageWorker_Flame. Natural terrain/object flammability still controls eligibility.
+    internal static float IgnitionChance(string id)=>id switch{
+        "burningHands" or "fireball" or "fireStorm" or "delayedFireball" or "strike" or "breathFire"=>.60f,
+        "breathLightning"=>.40f,
+        "meteorSwarm"=>.70f,
+        "lightningBolt" or "chainLightning" or "callLightning" or "stormVengeance"=>.40f,
+        "wallFire" or "incCloud" or "flamingSphere"=>.35f,
+        "bolt" or "produceFlame"=>.20f,
+        "ray"=>.25f,
+        _=>0f
     };
     internal static bool Ignites(string id)=>id!=null && IgnitesTargets.Contains(id);
-    internal static bool IgnitesGroundCell(string id)=>id!=null && IgnitesGround.Contains(id);
+    internal static bool IgnitesGroundCell(string id)=>IgnitionChance(id)>0f;
 }
 
 internal static class EnemyTuning

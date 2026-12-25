@@ -125,10 +125,7 @@ public sealed partial class OriginComp
     static bool PhysicalHold(string id)=>id is "hold" or "holdMonster" or "sleep" or "forcecage" or "imprisonment" or "sequester" or "maze" or "banishment" or "irresistibleDance";
     bool ManualTarget(string id,Thing target){
         if(ReturnSpell(id))return ReturnCandidate(id,target as Corpse);
-        if(id is "bolt" or "ray" && target is not Pawn && target!=null)
-            return VisiblePawn(Caster) && target.Spawned && target.Map==Caster.Map && !target.Position.Fogged(Caster.Map) &&
-                target.def.useHitPoints && target.HitPoints>0 && Caster.Position.InHorDistOf(target.Position,ManualRange(id)) &&
-                GenSight.LineOfSight(Caster.Position,target.Position,Caster.Map,true);
+        if(ProjectileAttack(id) && target is not Pawn)return target!=null && ValidAttackObject(id,target);
         if(target is not Pawn p || !VisiblePawn(p))return false;
         var previous=manualDownedTarget;
         if(p.Downed)manualDownedTarget=p;

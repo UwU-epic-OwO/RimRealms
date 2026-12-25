@@ -29,7 +29,7 @@ public sealed partial class OriginComp
     }
     bool AimMindChoice(string id,int rank){
         void Choose(string a,string b,Action<bool> pick){
-            void Begin(bool alt){if(CastingSpell)return;pick(alt);if(id=="planarAlly")AimGround(id,rank);else AimSpell(id,rank);}
+            void Begin(bool alt){if(CastingSpell)return;pick(alt);if(id=="planarAlly")AimGround(id,rank);else if(ControlGroundCast(id))AimControlAtPoint(id,rank);else AimSpell(id,rank);}
             Find.WindowStack.Add(ChoiceMenu.Create(new(){new FloatMenuOption(DisplayText.Get(a),()=>Begin(false)),new FloatMenuOption(DisplayText.Get(b),()=>Begin(true))}));
         }
         switch(id){

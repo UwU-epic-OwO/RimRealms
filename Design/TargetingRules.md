@@ -25,6 +25,10 @@ Haste now targets **self or a willing allied humanoid with class levels**, inclu
 - The previous self-only save state migrates to a self-beneficiary Haste. Ending concentration, losing readiness, expiry or casting another concentration spell ends the effect on the beneficiary. Re-hasting an already hasted character is rejected instead of stacking.
 - The spell entry now reports `Touch · self or willing ally` and explains the choice.
 
+### Point and directional casting
+
+Use a visible cell for bursts, cones and beams. The cast keeps its chosen direction or centre through warmup. Sustained spells keep a separate anchor. Control spells such as Slow and Sleep can start without a pawn at the centre. Creature-only spells and weapon riders retain their original conditions.
+
 ### Objects and buildings
 
 The following spells can directly select supported buildings/walls when clicked. The guiding idea is manual FPS-like freedom: shoot the scenery for fun, while automatic and hostile target selection stay conservative.
@@ -70,7 +74,7 @@ Manual fire at friendly claimed buildings is **not blocked and no longer shows a
 - Physical holds reject downed targets. Mind control reaches downed targets. Damage-dealing control spells execute for damage but do not apply their control rider to an already downed victim unless they are mind-control spells.
 - Friendly-building warning was removed entirely.
 - Buildings with hit points are direct projectile targets. Ground blasts can target any visible cell in range where sight applies, including non-walkable wall, tree, item, filth and structure cells, so scenery and unwanted stock can be set ablaze.
-- Ignition is explicitly allowlisted by effect, not by damage type. **Target ignition:** Burning Hands, Searing/Scorching Smite, Fireball, Fire Storm, Meteor Swarm, Chain Lightning, Call Lightning, Lightning Bolt and Storm Vengeance. **Ground-cell ignition as well:** the same list except Scorching Smite (a smite sets its struck target alight, not the surrounding ground). **Excluded:** Heat Metal (superheats metal, creates no flame), Flame Blade (fiery weapon, not a blast), Produce Flame (existing cantrip-only behavior is unchanged; it does not join the global ignition blanket), Shock Grasp, Lightning Arrow, and cantrip/ray lightning or fire attacks. Fireball and Lightning Bolt blast code still seeds fires across their affected cells; those two are actual strong bursts. Existing RimWorld spreading, rain and firefighting rules apply.
+- Each eligible tile rolls against its RimWorld flammability. The spell-specific factors live in SpellBalance.IgnitionChance. Fire Bolt, Scorching Ray and Produce Flame can kindle their impact tile. Fire bursts, Flame Strike, persistent flames and strong lightning use the affected cells. Dragon’s Breath checks its element and Storm of Vengeance only ignites during its lightning wave. Searing Smite ignites its victim only. Heat Metal, Flame Blade, Shock Grasp and Lightning Arrow do not seed fires.
 - Mage Armor now targets self or a willing allied humanoid, including a non-classed friendly pawn. Armored status no longer requires class levels. Haste still requires class levels because its movement/work/cooldown multipliers live in the class power stat pipeline. Non-classed living slaves already qualify as Friendly and receive boon/stat effects through PersonalStatFactor. Fleshless mechs are not blanket-enabled for all buffs: healing, regeneration, polymorph and anatomy-dependent boons are unsafe on them. Only explicitly safe non-flesh effects should be added later, not by removing the IsFlesh gate globally.
 
 ## Probe coverage

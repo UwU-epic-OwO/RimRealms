@@ -98,7 +98,7 @@ public sealed partial class OriginComp
             (id=="teleport" || Caster.Position.InHorDistOf(cell,GroundRange(id))) &&
             (id!="gate" || !Caster.Position.InHorDistOf(cell,3f)) &&
             (id is "door" or "teleport" || cell==Caster.Position || GenSight.LineOfSight(Caster.Position,cell,map,true)) &&
-            (Blast(id)?true:Blink(id) || id=="gate"?cell.Standable(map) && cell.GetFirstPawn(map)==null && !cell.ContainsStaticFire(map):
+            (AreaGroundSpell(id)?true:Blink(id) || id=="gate"?cell.Standable(map) && cell.GetFirstPawn(map)==null && !cell.ContainsStaticFire(map):
                 cell.Walkable(map) || ManualBuildingSpell(id) && cell.GetEdifice(map) is Building);
     }
     // The first strike anchors the landing. The remaining strikes favor nearby foes.
@@ -148,10 +148,9 @@ public sealed partial class OriginComp
     void AimLanding(string id,int rank,Pawn passenger,Pawn[] party=null){
         bool PartyReady()=>Caster.Spawned && (passenger==null || DoorPassenger(passenger)) &&
             (party==null || party.All(Traveller));
-        AimWithCaster(new TargetingParameters{
-            canTargetLocations=true,canTargetBuildings=ManualBuildingSpell(id),canTargetPawns=false,
-            validator=t=>t.Map==Caster.Map && PartyReady() && GroundTarget(id,t.Cell) && (party==null || PartyLandings(party,t.Cell)!=null) && (passenger==null || PassengerLanding(t.Cell).IsValid)
-        },t=>{
+        var targ=PointTargets();
+        targ.validator=t=>t.Map==Caster.Map && PartyReady() && GroundTarget(id,t.Cell) && (party==null || PartyLandings(party,t.Cell)!=null) && (passenger==null || PassengerLanding(t.Cell).IsValid);
+        AimWithCaster(targ,t=>{
             if(!BeginGround(id,rank,t.Cell,passenger,party))
                 Messages.Message(DisplayText.Get(CastProblem(id,rank)??"The destination is no longer available."),MessageTypeDefOf.RejectInput,false);
         },onGuiAction:t=>{

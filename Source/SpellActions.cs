@@ -189,10 +189,7 @@ public sealed partial class OriginComp
         return null;
     }
 
-    bool ValidSpellObject(Thing target)=>target!=null && target!=Caster && target.Spawned && target.Map==Caster.Map &&
-        !target.Position.Fogged(Caster.Map) && target.def.useHitPoints && target.HitPoints>0 &&
-        Caster.Position.InHorDistOf(target.Position,ManualRange("bolt")) &&
-        GenSight.LineOfSight(Caster.Position,target.Position,Caster.Map,true);
+    bool ValidSpellObject(Thing target)=>ValidAttackObject("bolt",target);
     bool ValidSpellTarget(Pawn target) => target != null && target != Caster && target.Spawned &&
         Caster.Spawned && target.Map == Caster.Map && !target.Dead && CanPerceive(target) && target.Position != Caster.Position &&
         !target.Position.Fogged(Caster.Map) && Caster.Position.InHorDistOf(target.Position,ManualRange("bolt")) &&
@@ -201,6 +198,7 @@ public sealed partial class OriginComp
     void AimSpell(string id,int rank)
     {
         if (CastProblem(id,rank)!=null) return;
+        if(ProjectileAttack(id) || StrikeGroundCast(id)){AimAttackSpell(id,rank);return;}
         var targets = new TargetingParameters {
             canTargetPawns=true, canTargetAnimals=true, canTargetBuildings=true, validator=t=>ManualTarget(id,t.Thing)
         };
@@ -214,18 +212,27 @@ public sealed partial class OriginComp
         p.GetComp<OriginComp>() is OriginComp target && target.Active && !target.LostTraining && !target.Hasted;
     bool ArmorTarget(Pawn p)=>VisiblePawn(p) && (p==Caster || Friendly(p) && p.RaceProps.Humanlike) &&
         p.GetComp<OriginComp>() is OriginComp target && !target.PlateProtection;
-    bool BeginSpell(string id,int rank,Pawn target=null,bool automatic=false,int remedy=-1,string form=null,bool adventurer=false,Thing objectTarget=null)
+    bool BeginSpell(string id,int rank,Pawn target=null,bool automatic=false,int remedy=-1,string form=null,bool adventurer=false,Thing objectTarget=null,IntVec3? aimCell=null)
     {
         if(id is "haste" or "armor"){
             if(target==null)target=Caster;
             if(id=="haste" ? !HasteTarget(target) || automatic && target!=Caster : !ArmorTarget(target))return false;
         }
-        if(id is "ray" or "bolt" && !automatic && !adventurer){
-            if(objectTarget!=null){if(!ValidSpellObject(objectTarget))return false;}
-            else if(!ValidSpellTarget(target))return false;
+        bool groundAttack=aimCell.HasValue && target==null && !automatic && !adventurer;
+        if(ProjectileAttack(id) && !automatic && !adventurer){
+            if(objectTarget!=null){if(!ValidAttackObject(id,objectTarget))return false;}
+            else if(target!=null){if(!ValidSpellTarget(target))return false;}
+            else if(!groundAttack || !ValidAttackCell(id,aimCell.Value))return false;
         }
-        if (CastProblem(id,rank,automatic:automatic || adventurer)!=null || id is "ray" or "bolt" && !ValidSpellTarget(target) && objectTarget==null) return false;
-        if(DivineIndex(id)>=0 && !DivineTarget(id,target,automatic))return false;
+        if (CastProblem(id,rank,automatic:automatic || adventurer)!=null) return false;
+        bool aimedStrike=groundAttack && StrikeGroundCast(id) && StrikePointValid(id,aimCell.Value);
+        bool aimedControl=groundAttack && ControlGroundCast(id) && ControlPointValid(id,aimCell.Value);
+        if(DivineIndex(id)>=0 && !aimedStrike && !aimedControl){
+            // Keep manual downed eligibility through the start of warmup as well as selection and release.
+            if(!automatic && !adventurer && target?.Downed==true){
+                if(!ManualTarget(id,target) || !InCastPosition(id,target))return false;
+            }else if(!DivineTarget(id,target,automatic))return false;
+        }
         if(FormSpell(id) && !ValidForm(id,target,form))return false;
         if(id is "restore" or "greater"){
             var options=Remedies(id,target);
@@ -241,6 +248,7 @@ public sealed partial class OriginComp
         s.release = PowerTick+Warmup(id,rank);
         s.target = target;
         s.objectTarget = objectTarget;
+        s.destination = aimCell ?? IntVec3.Invalid;
         s.hostile = target != null && target.HostileTo(Caster);
         s.automatic = automatic;
         s.adventurerCast = adventurer;
@@ -248,7 +256,11 @@ public sealed partial class OriginComp
         Cue(id is "bolt" or "ray"?BattleCue.Kindle:BattleCue.Focus);
         s.weaving = (automatic || adventurer || TouchCast(id) || id is "magicalSilence" or "rebuke" || CanWeave(id)) && target != null && WeaponRecovery;
         if(s.weaving && CanWeave(id))s.release=PowerTick+Math.Max(1,(s.release-PowerTick)/2);
-        if (!s.weaving) Caster.stances.SetStance(new SpellWarmup(Warmup(id,rank),target??Caster));
+        if (!s.weaving){
+            var warmup=new SpellWarmup(Warmup(id,rank),target??Caster);
+            if(groundAttack)warmup.focusTarg=aimCell.Value;
+            Caster.stances.SetStance(warmup);
+        }
         return true;
     }
 
@@ -308,8 +320,11 @@ public sealed partial class OriginComp
         if(id=="hand")return ReleaseHand();
         if(GroundSpell(id) || AreaPrayer(id) && target==null && spells.destination.IsValid)return ReleaseGround(id,rank);
         if(DivineIndex(id)>=0)return ReleaseDivine(id,rank,target);
+        var aim=spells.destination;
+        bool aimedProjectile=id is "ray" or "bolt" && target==null && spells.objectTarget==null &&
+            spells.destination.IsValid && ValidAttackCell(id,spells.destination);
         bool validTarget=id is not ("ray" or "bolt") || (spells.objectTarget!=null ? ValidSpellObject(spells.objectTarget) :
-            target!=null && ValidSpellTarget(target) && target.HostileTo(Caster)==spells.hostile);
+            aimedProjectile || target!=null && ValidSpellTarget(target) && target.HostileTo(Caster)==spells.hostile);
         bool valid = CastProblem(id,rank,true)==null && validTarget &&
             (!spells.automatic || Auto(CastId(id,rank),1,rank>0 && CastSlots(id,rank)==0)
                 && (target==null || SafeShot(target,id=="ray")));
@@ -346,19 +361,21 @@ public sealed partial class OriginComp
             default:
                 if (id=="ray") spells.rayReady = PowerTick+360;
                 else spells.boltReady = PowerTick+360;
-                if(target==null || !StolenBy(target,rank))LaunchSpell(boltTarget,rank);
+                if(target==null || !StolenBy(target,rank))LaunchSpell(boltTarget,rank,aimedProjectile?aim:(IntVec3?)null);
                 break;
         }
         return true;
     }
 
-    void LaunchSpell(Thing target,int rank)
+    void LaunchSpell(Thing target,int rank,IntVec3? ground=null)
     {
         bool ray = rank >= 2;
         var def = DefDatabase<ThingDef>.GetNamed("RimDND_FireBolt");
         int damage = SpellDamage(ray), count = ray ? rank+1 : 1;
         var origin = Caster.DrawPos;
-        var direction = (target.DrawPos-origin).normalized;
+        var destination=target!=null?new LocalTargetInfo(target):new LocalTargetInfo(ground??Caster.Position);
+        var end=target!=null?target.DrawPos:destination.Cell.ToVector3Shifted();
+        var direction = (end-origin).normalized;
         var spread = new UnityEngine.Vector3(-direction.z,0f,direction.x)*0.27f;
         for (int i=0;i<count;i++)
         {
@@ -367,7 +384,7 @@ public sealed partial class OriginComp
             bolt.CastDamage = damage;
             bolt.Secondary = i!=0;
             bolt.HideTrail = i>=3;
-            bolt.Launch(Caster, origin+spread*(i%3-1)*(ray?1:0),target,target,ProjectileHitFlags.All,false,null,null);
+            bolt.Launch(Caster, origin+spread*(i%3-1)*(ray?1:0),destination,destination,ProjectileHitFlags.All,false,null,null);
         }
         Cue(ray?BattleCue.Ray:BattleCue.Cast);
         if (target is Pawn victim && victim.HostileTo(Caster)) MarkCombat(victim);

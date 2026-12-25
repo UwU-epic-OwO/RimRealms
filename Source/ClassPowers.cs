@@ -223,6 +223,8 @@ public sealed class ArcaneBolt : Bullet
             source.GetComp<OriginComp>()?.SculptsFire==true)blockedByShield=true;
         using (TypedResistance.Spell(hitThing,Launcher,def.projectile.damageDef,SpellId))
             base.Impact(hitThing,blockedByShield);
+        if(!blockedByShield && map!=null)
+            SpellIgnition.IgniteArea(SpellId,new[]{pos.ToIntVec3()},map,Launcher);
         if(!Secondary && !blockedByShield)CombatFeedback.Play(BattleCue.Impact,pos,map);
     }
     public override int DamageAmount => CastDamage > 0 ? SpellBalance.Damage(SpellId,CastDamage) : base.DamageAmount;

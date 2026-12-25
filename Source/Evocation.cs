@@ -30,24 +30,27 @@ public sealed partial class OriginComp
         }
         Find.WindowStack.Add(ChoiceMenu.Create(options,Pages[DivineIndex(id)].name));
     }
+    // Area footprints include walls, trees, bushes, items and other non-walkable cells.
+    // FieldReaches remains the traversal rule for conjured fields and cloud drift.
+    static bool AreaReaches(IntVec3 center,IntVec3 cell,Map map)=>cell.InBounds(map) && !cell.Fogged(map) &&
+        (cell==center || GenSight.LineOfSight(center,cell,map,true));
     // Both targeting and impact use this footprint. Take the snapshot before damaging walls.
     List<IntVec3> BlastCells(string id,IntVec3 aim){
         var map=Caster.Map;
         var start=Caster.Position;
         if(id=="lightningBolt")
-            return GenSight.PointsOnLineOfSight(start,aim).Append(aim).Where(c=>c!=start).Distinct().ToList();
+            return GenSight.PointsOnLineOfSight(start,aim).Append(aim).Where(c=>c!=start&&c.InBounds(map)).Distinct().ToList();
         bool wave=id=="thunderwave";
         var center=wave?start:aim;
         var cells=new List<IntVec3>();
         foreach(var c in GenRadial.RadialCellsAround(center,FieldRadius(id),!wave)){
-            if(!c.InBounds(map))continue;
+            if(!AreaReaches(center,c,map) || wave && c==start)continue;
             if(wave){
                 var a=aim-start;
                 var b=c-start;
                 if(a.x*b.x+a.z*b.z<Math.Abs(a.x*b.z-a.z*b.x))continue;
             }
-            if(FieldReaches(center,c,map) || id=="shatter" && c.GetEdifice(map)!=null &&
-                GenSight.LineOfSight(center,c,map,true))cells.Add(c);
+            cells.Add(c);
         }
         return cells;
     }
@@ -91,6 +94,9 @@ public sealed partial class OriginComp
         var map=Caster.Map;
         var cells=BlastCells(id,aim);
         BlastVisual(id,aim,cells,map);
+        // Ignite while plants and other flammable objects still exist. RimWorld burns
+        // them over time; fire is not an instant extra damage roll bolted onto this loop.
+        SpellIgnition.IgniteArea(id,cells,map,Caster);
         int power=BlastDamage(id,rank),dc=SpellDC(id);
         var victims=cells.SelectMany(c=>c.GetThingList(map)).OfType<Pawn>()
             .Where(p=>!p.Dead && !Sculpted(p)).Distinct().OrderBy(p=>p==Caster).ToArray();
@@ -111,8 +117,5 @@ public sealed partial class OriginComp
         var structureWound=id switch{"fireball" or "lightningBolt"=>DamageDefOf.Burn,"iceStorm"=>DefDatabase<DamageDef>.GetNamed("Frostbite"),_=>DamageDefOf.Blunt};
         foreach(var b in structures)
             if(b.Spawned)b.TakeDamage(new DamageInfo(structureWound,id=="shatter"?2*power:power,.45f,-1,Caster));
-        if(id is "fireball" or "lightningBolt")foreach(var c in cells)
-            if((c==aim || Rand.Chance(id=="fireball"?.08f:.24f)) && !c.ContainsStaticFire(map))
-                FireUtility.TryStartFireIn(c,map,.45f,Caster);
     }
 }

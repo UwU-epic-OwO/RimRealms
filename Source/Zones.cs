@@ -101,8 +101,7 @@ public sealed partial class OriginComp
         var map=Caster.Map;
         var radius=ZoneRadius(id);
         var cells=GenRadial.RadialCellsAround(center,radius,true).Where(c=>c.InBounds(map) &&
-            (!ZoneRim(id) || !center.InHorDistOf(c,radius-1)) && (FieldReaches(center,c,map) ||
-            id=="earthquake" && c.GetEdifice(map)!=null && GenSight.LineOfSight(center,c,map,true))).ToList();
+            (!ZoneRim(id) || !center.InHorDistOf(c,radius-1)) && AreaReaches(center,c,map)).ToList();
         bool hazard=!ZoneFriendly(id) && cells.Any(c=>c.GetFirstPawn(map) is Pawn q && !q.HostileTo(Caster));
         GenDraw.DrawFieldEdges(cells,hazard?Color.red:Color.yellow);
     }
@@ -180,8 +179,7 @@ public sealed partial class OriginComp
         var center=zoneCenter;
         var rule=ZoneData.Rules[id];
         var cells=GenRadial.RadialCellsAround(center,rule.radius,true).Where(c=>c.InBounds(map) &&
-            (!ZoneRim(id) || !center.InHorDistOf(c,rule.radius-1)) && (FieldReaches(center,c,map) ||
-            id=="earthquake" && c.GetEdifice(map)!=null && GenSight.LineOfSight(center,c,map,true))).ToArray();
+            (!ZoneRim(id) || !center.InHorDistOf(c,rule.radius-1)) && AreaReaches(center,c,map)).ToArray();
         bool single=id is "guardianFaith" or "faithfulHound" or "arcaneHand" or "arcaneSword" or "conjureFey" or "conjureElemental";
         if(id=="arcaneHand" && handMode==2)single=false;
         if(id=="faithfulHound"){
@@ -208,8 +206,7 @@ public sealed partial class OriginComp
         }
         if(id is "sleetStorm" or "darkness")foreach(var c in cells)GasUtility.AddGas(c,map,GasType.BlindSmoke,180);
         if(id=="darkness")return;
-        if(rule.type==D.Fire && id!="flamingSphere")foreach(var tile in cells)
-            if(Rand.Chance(.07f))FireUtility.TryStartFireIn(tile,map,.33f,Caster);
+        SpellIgnition.IgniteArea(id,cells,map,Caster);
         if(id=="delayedFireball")CombatFeedback.Play(BattleCue.Meteor,center.ToVector3Shifted(),map);
         string effect=id;
         D kind=rule.type;

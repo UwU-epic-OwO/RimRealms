@@ -106,8 +106,9 @@ public sealed partial class OriginComp
             GenSpawn.Spawn(flyer,dest,map);
         }finally{launchingLeap=false;}
     }
-    bool CanExhale(Pawn foe)=>CanManeuver && breathUntil>PowerTick && breathReady<=PowerTick &&
-        OffensiveCandidate(foe) && InSight(Caster,foe,6);
+    bool CanExhaleAt(IntVec3 cell)=>CanManeuver && breathUntil>PowerTick && breathReady<=PowerTick &&
+        cell.InBounds(Caster.Map) && !cell.Fogged(Caster.Map) && cell!=Caster.Position &&
+        Caster.Position.InHorDistOf(cell,6) && GenSight.LineOfSight(Caster.Position,cell,Caster.Map,true);
     IEnumerable<Gizmo> TransmutationCommands(){
         foreach(var cmd in BladeControl())yield return cmd;
         if(!Caster.Spawned || Caster.Faction!=Faction.OfPlayer || !Caster.Drafted)yield break;
@@ -123,13 +124,12 @@ public sealed partial class OriginComp
         }
         if(breathUntil<=PowerTick)yield break;
         var breath=new Command_Action{defaultLabel=DisplayText.Get(Elements[breathType]+" breath"),groupable=false,icon=DivineArt.Icon(409),
-            defaultDesc=DisplayText.Get("Exhale toward a foe in a 6-cell cone. Allies can be hit. "+Remaining(breathUntil)),
-            action=()=>AimWithCaster(new TargetingParameters{canTargetPawns=true,canTargetBuildings=false,
-                validator=t=>CanExhale(t.Thing as Pawn)},t=>{
-                    if(!CanExhale(t.Pawn))return;
+            defaultDesc=DisplayText.Get("Exhale in a 6-cell cone toward a visible point. Allies can be hit. "+Remaining(breathUntil)),
+            action=()=>AimWithCaster(PointTargets(),t=>{
+                    if(!CanExhaleAt(t.Cell))return;
                     breathReady=PowerTick+360;
-                    StrikePulse("dragonBreath",t.Pawn,breathRank,breathDC,0);
-                },onUpdateAction:t=>{if(t.Pawn!=null)PreviewStrike("dragonBreath",t.Pawn);})};
+                    StrikePulse("dragonBreath",null,breathRank,breathDC,0,aim:t.Cell);
+                },onUpdateAction:t=>{if(t.IsValid)PreviewStrikePoint("dragonBreath",t.Cell);})};
         if(!CanManeuver || breathReady>PowerTick)breath.Disable(breathReady>PowerTick?Remaining(breathReady):"Cannot breathe now");
         yield return breath;
     }

@@ -151,7 +151,9 @@ public sealed partial class OriginComp
         var map=Caster.Map;
         int radius=PrayerRadius(id);
         if(selected==null)CombatFeedback.Play(BattleCue.Grace,center.ToVector3Shifted(),map,true);
-        var victims=map.mapPawns.AllPawnsSpawned.Where(p=>p!=Caster && !p.Dead && !p.Downed &&
+        if(id=="strike")SpellIgnition.IgniteArea(id,GenRadial.RadialCellsAround(center,radius,true)
+            .Where(c=>AreaReaches(center,c,map)),map,Caster);
+        var victims=map.mapPawns.AllPawnsSpawned.Where(p=>p!=Caster && !p.Dead && (!p.Downed || p==selected && ManualAllowsDowned(p)) &&
             (p==selected || p.HostileTo(Caster)) && !p.Position.Fogged(map) &&
             center.InHorDistOf(p.Position,radius) && FieldReaches(center,p.Position,map))
             .OrderBy(p=>p.Position.DistanceToSquared(center)).ToArray();

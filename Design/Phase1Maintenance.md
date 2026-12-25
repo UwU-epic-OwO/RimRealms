@@ -49,3 +49,9 @@ Deferred for a future Core pass. Review spells whose effects should also change 
 | Enhance Ability, Prestidigitation | Which work, cleaning and recreation effects already exist, and where would a new bonus stack twice? |
 | Speak with Animals, Thaumaturgy | Could taming, training, speeches or rituals react to these effects in a way players can see? |
 | Gentle Repose | How should existing corpse preservation interact with burial and funeral scheduling? |
+
+## After v0.4.7 — shared spell rules
+
+- Consolidate targeting one spell family at a time. Reuse the rules for tray availability, cursor selection, approach, warmup and release. Keep separate policies for manual casting, autocast and raiders.
+- Share area geometry across previews, impact, recurring pulses and ignition. Separate the current aim from persistent concentration. Resolve elemental variants before applying fire rules.
+- Derive bilingual descriptions and values from gameplay rules. Preserve spell IDs and saved casts. Compare each migrated family against the existing targeting probes and a saved colony before moving on.
