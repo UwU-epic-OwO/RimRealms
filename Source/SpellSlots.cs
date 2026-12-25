@@ -17,6 +17,8 @@ public sealed class SpellState : IExposable
     internal int arcaneDue,cunningDue;
     internal List<int> pactDue;
     internal readonly int[] arcanumDue=new int[10];
+    internal int grantedHasteUntil,hasteVersion;
+    internal Pawn hasteSource;
     internal int boltReady, rayReady, armorReady, hasteReady, shieldReady, hasteUntil, shieldUntil;
     internal float shield;
     internal string cast,chosenForm;
@@ -57,6 +59,15 @@ public sealed class SpellState : IExposable
         Scribe_Values.Look(ref rayReady,"rayReady");
         Scribe_Values.Look(ref armorReady,"armorReady");
         Scribe_Values.Look(ref hasteReady,"hasteReady");
+        if(Scribe.mode==LoadSaveMode.Saving && hasteVersion==0)hasteVersion=1;
+        Scribe_Values.Look(ref hasteVersion,"rrHasteVersion",0);
+        Scribe_Values.Look(ref grantedHasteUntil,"rrGrantedHasteUntil");
+        Scribe_References.Look(ref hasteSource,"rrHasteSource");
+        if(Scribe.mode==LoadSaveMode.LoadingVars && hasteVersion==0){
+            // Old saves stored Haste only on the casting pawn.
+            if(grantedHasteUntil==0 && hasteUntil>0)grantedHasteUntil=hasteUntil;
+            hasteVersion=1;
+        }
         Scribe_Values.Look(ref shieldReady,"shieldReady");
         Scribe_Values.Look(ref hasteUntil,"hasteUntil");
         Scribe_Values.Look(ref shieldUntil,"shieldUntil");

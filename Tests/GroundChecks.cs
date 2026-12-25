@@ -39,7 +39,7 @@ public sealed partial class OriginComp
             Caster.Notify_Teleported();
         }finally{friend.Destroy();}
         check(BeginGround("grease",1,cell) && ReleaseSpell() && greaseField!=null,"Grease");
-        spells.hasteUntil=PowerTick+600;
+        spells.hasteUntil=PowerTick+600;spells.grantedHasteUntil=PowerTick+600;spells.hasteSource=Caster;
         check(BeginGround("web",2,from) && ReleaseSpell() && !Hasted && focusField.saves.ContainsKey(Caster.thingIDNumber),"Web checks caster save");
         check(focusField?.id=="web" && greaseField!=null,"Slick independent of concentration");
         EndConcentration();

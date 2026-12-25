@@ -65,7 +65,7 @@ public sealed partial class OriginComp
                 if(i>=0 && pair.Value>PowerTick)parts.Add(Pages[i].name+" "+Remaining(pair.Value));
             }
         }
-        if (Hasted) parts.Add("Haste " + Remaining(spells.hasteUntil));
+        if (Hasted) parts.Add("Haste " + Remaining(spells.grantedHasteUntil));
         if (Shielded) parts.Add($"Shield {spells.shield:0.#} " + Remaining(spells.shieldUntil));
         if (Armored) parts.Add("Mage Armor · "+Remaining(armorUntil));
         if(activeOnly && PlateProtection){

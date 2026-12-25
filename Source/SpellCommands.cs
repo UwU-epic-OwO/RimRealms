@@ -108,7 +108,7 @@ public sealed partial class OriginComp
 
     void TickSpells(int delta)
     {
-        if (spells?.hasteUntil > 0 && (!Hasted || !Ready)) EndConcentration();
+        if (spells?.hasteUntil > 0 && (spells.hasteUntil<=PowerTick || !HasteConcentrationActive || Raging)) EndConcentration();
         if (CastingSpell)
         {
             if (!SpellReady || ComponentProblem(spells.cast)!=null || Caster.Position != spells.origin || !ContinueWarmup() ||
@@ -144,7 +144,7 @@ public sealed partial class OriginComp
     string SpellPolicy=>FeatOn("Spell Sniper")?"Hostile or ordered wildlife within 8 / 16 / 36 cells. Stand still.":"Hostile or ordered wildlife within 8 / 16 / 24 cells. Stand still.";
     CombatAction SpellCommand(string id,string name,int icon,int rank,string detail)
     {
-        bool targeted = id is "bolt" or "ray";
+        bool targeted = id is "bolt" or "ray" or "haste";
         string cost = rank==0 ? "Free" : CastCost(id,rank);
         return new CombatAction {
             Id=CastId(id,rank), Name=name, Kind=TrayKind.Spells, Icon=icon, CanReserve=rank>0,
@@ -188,10 +188,10 @@ public sealed partial class OriginComp
                 Count=Remaining(focusField.end),Description="Release concentration and clear the field. The spent slot stays spent.",Use=EndConcentration
             };
         }
-        if (Hasted)
+        if (HasteConcentrationActive)
             yield return new CombatAction {
                 Id="endHaste", Name="End Haste", Kind=TrayKind.Spells, Icon=FeatureArt.Haste, CanAuto=false,
-                Count=Remaining(spells.hasteUntil), Description="End concentration now. The spent slot stays spent.", Use=EndConcentration
+                Count=Remaining(spells.hasteUntil), Description="End concentration now, ending Haste on its beneficiary. The spent slot stays spent.", Use=EndConcentration
             };
         if(AvailablePage(0)){
             bool inherited=LineageSpell("bolt"),featBolt=Initiated("bolt");
@@ -209,7 +209,7 @@ public sealed partial class OriginComp
             $"Gain the protection of steel plate for 6 colony hours. Stronger worn armor takes precedence.\n{MageArmor.Ratings}");
         if (AvailablePage(4))
             yield return SpellCommand("haste","Haste",FeatureArt.Haste,3,
-                "Concentration, up to 20 seconds. You move and work twice as fast. Aiming and attack recovery take half as long.");
+                "Concentration, up to 20 seconds. Target yourself or a willing ally. The beneficiary moves and works twice as fast; aiming and attack recovery take half as long.");
         if (AvailablePage(3))
             foreach (int rank in RayRanks)
                 yield return SpellCommand("ray",rank==2?"Scorching Ray":"Scorching Ray R"+rank,FeatureArt.Ray,rank,

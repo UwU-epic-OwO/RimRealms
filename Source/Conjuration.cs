@@ -98,7 +98,8 @@ public sealed partial class OriginComp
             (id=="teleport" || Caster.Position.InHorDistOf(cell,GroundRange(id))) &&
             (id!="gate" || !Caster.Position.InHorDistOf(cell,3f)) &&
             (id is "door" or "teleport" || cell==Caster.Position || GenSight.LineOfSight(Caster.Position,cell,map,true)) &&
-            (Blink(id) || id=="gate"?cell.Standable(map) && cell.GetFirstPawn(map)==null && !cell.ContainsStaticFire(map):cell.Walkable(map));
+            (Blink(id) || id=="gate"?cell.Standable(map) && cell.GetFirstPawn(map)==null && !cell.ContainsStaticFire(map):
+                cell.Walkable(map) || ManualBuildingSpell(id) && cell.GetEdifice(map) is Building);
     }
     // The first strike anchors the landing. The remaining strikes favor nearby foes.
     System.Collections.Generic.IEnumerable<Pawn> SteelTargets(IntVec3 landing){
@@ -148,13 +149,17 @@ public sealed partial class OriginComp
         bool PartyReady()=>Caster.Spawned && (passenger==null || DoorPassenger(passenger)) &&
             (party==null || party.All(Traveller));
         AimWithCaster(new TargetingParameters{
-            canTargetLocations=true,canTargetBuildings=false,canTargetPawns=false,
+            canTargetLocations=true,canTargetBuildings=ManualBuildingSpell(id),canTargetPawns=false,
             validator=t=>t.Map==Caster.Map && PartyReady() && GroundTarget(id,t.Cell) && (party==null || PartyLandings(party,t.Cell)!=null) && (passenger==null || PassengerLanding(t.Cell).IsValid)
         },t=>{
             if(!BeginGround(id,rank,t.Cell,passenger,party))
                 Messages.Message(DisplayText.Get(CastProblem(id,rank)??"The destination is no longer available."),MessageTypeDefOf.RejectInput,false);
-        },onGuiAction:id=="fabricate"?FabricationHint:id is "mansion" or "planarBinding" or "secretChest"?
-            t=>GenUI.DrawMouseAttachment(null,("RR_Aim_"+id).Translate()):null,onUpdateAction:t=>{
+        },onGuiAction:t=>{
+            string warning=FriendlyBuildingWarning(id,t.Thing);
+            if(warning!=null){GenUI.DrawMouseAttachment(null,warning);return;}
+            if(id=="fabricate")FabricationHint(t);
+            else if(id is "mansion" or "planarBinding" or "secretChest")GenUI.DrawMouseAttachment(null,("RR_Aim_"+id).Translate());
+        },onUpdateAction:t=>{
             if(!PartyReady() || Find.CurrentMap!=Caster.Map){
                 Find.Targeter.StopTargeting();
                 if(passenger!=null || party!=null)

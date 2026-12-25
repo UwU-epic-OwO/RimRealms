@@ -22,7 +22,11 @@ public sealed class SpellWarmup : Stance_Busy
 public sealed partial class OriginComp
 {
     internal bool CastingSpell => spells?.cast != null;
-    bool Hasted => spells?.hasteUntil > PowerTick && !Raging && Active;
+    bool Hasted => spells!=null && spells.grantedHasteUntil>PowerTick && Active && !LostTraining && !Raging &&
+        (spells.hasteSource==null || spells.hasteSource==Caster ? spells.hasteUntil>PowerTick :
+         spells.hasteSource.GetComp<OriginComp>() is OriginComp source && source.Active && !source.LostTraining &&
+         source.Ready && source.spells?.hasteUntil>PowerTick);
+    bool HasteConcentrationActive=>spells?.hasteUntil>PowerTick;
     bool Shielded => spells?.shield > 0 && spells.shieldUntil > PowerTick;
     internal bool SculptsFire=>Active && Wizard>=6 && Evoker;
     bool Evoker => Wizard >= 3 && Build.Subclass(PathClass.Wizard) == "Evocation";
@@ -53,6 +57,7 @@ public sealed partial class OriginComp
         ClearFocusField();
         if (spells == null || spells.hasteUntil == 0) return;
         spells.hasteUntil = 0;
+        if(spells.hasteSource==Caster || spells.hasteSource==null)spells.grantedHasteUntil=0;
         Invalidate();
     }
 
@@ -181,7 +186,7 @@ public sealed partial class OriginComp
         if (rank>0 && (rank>9 || GiftCast(id,rank,false)==null && !PactAvailable(id,rank) && Capacity(rank) <= SharedUnavailable(rank))) return $"Requires a rank {rank} slot";
         if (id is "bolt" or "ray" && Caster.WorkTagIsDisabled(WorkTags.Violent)) return "Incapable of violence";
         if (id=="armor" && PlateProtection) return Armored?$"Mage Armor · {Remaining(armorUntil)}":"Eldritch Armor";
-        if (id=="haste" && Hasted) return "Concentrating · " + Remaining(spells.hasteUntil);
+        if (id=="haste" && spells?.hasteUntil>PowerTick) return "Concentrating · " + Remaining(spells.hasteUntil);
         return null;
     }
 
@@ -194,15 +199,21 @@ public sealed partial class OriginComp
     {
         if (CastProblem(id,rank)!=null) return;
         var targets = new TargetingParameters {
-            canTargetPawns=true, canTargetBuildings=false, validator=t=>ManualTarget(id,t.Thing)
+            canTargetPawns=true, canTargetAnimals=true, canTargetBuildings=false, validator=t=>ManualTarget(id,t.Thing)
         };
         TargetSpell(id,targets,t=>OrderCast(id,rank,t.Thing));
     }
     internal bool TryCast(bool ray,Pawn target) => BeginSpell(ray?"ray":"bolt",ray?2:0,target);
     internal bool TryArmor() => BeginSpell("armor",1);
 
+    bool HasteTarget(Pawn p)=>VisiblePawn(p) && (p==Caster || Friendly(p) && p.RaceProps.Humanlike) &&
+        p.GetComp<OriginComp>() is OriginComp target && target.Active && !target.LostTraining && !target.Hasted;
     bool BeginSpell(string id,int rank,Pawn target=null,bool automatic=false,int remedy=-1,string form=null,bool adventurer=false)
     {
+        if(id=="haste"){
+            if(target==null)target=Caster;
+            if(!HasteTarget(target) || automatic && target!=Caster)return false;
+        }
         if (CastProblem(id,rank,automatic:automatic || adventurer)!=null || id is "ray" or "bolt" && !ValidSpellTarget(target)) return false;
         if(DivineIndex(id)>=0 && !DivineTarget(id,target,automatic))return false;
         if(FormSpell(id) && !ValidForm(id,target,form))return false;
@@ -301,11 +312,18 @@ public sealed partial class OriginComp
                 break;
             case "haste":
                 EndConcentration();
-                spells.hasteReady = PowerTick+360;
-                spells.hasteUntil = PowerTick+1200;
+                int hasteEnd=PowerTick+1200;
+                spells.hasteReady=PowerTick+360;
+                spells.hasteUntil=hasteEnd;
+                if(target?.GetComp<OriginComp>() is OriginComp beneficiary){
+                    beneficiary.spells??=new SpellState();
+                    beneficiary.spells.grantedHasteUntil=hasteEnd;
+                    beneficiary.spells.hasteSource=Caster;
+                    beneficiary.Invalidate();
+                }
                 Cue(BattleCue.Haste);
                 Invalidate();
-                MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("Haste"));
+                MoteMaker.ThrowText(target?.DrawPos??Caster.DrawPos,target?.Map??Caster.Map,DisplayText.Get("Haste"));
                 break;
             default:
                 if (id=="ray") spells.rayReady = PowerTick+360;

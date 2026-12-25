@@ -68,6 +68,76 @@ public sealed partial class OriginComp
         }
     }
 
+    internal void ProbeTargetingRules(Action<bool,string> check){
+        var saved=(build,usedCharges,spells,divineReady,unprepared,toLearn,policies,reactionUntil,pausedAutomation);
+        var stance=Caster.stances.curStance;
+        var spawned=new System.Collections.Generic.List<Pawn>();
+        Thing wall=null;
+        try{
+            build=OriginComp.AdventurerDraft(PathClass.Wizard,20,false,Enumerable.Repeat(10,6).ToArray());
+            if(build==null)throw new Exception("Targeting probe Wizard draft");
+            usedCharges=null;spells=new SpellState();divineReady=null;toLearn=null;policies=new();reactionUntil=0;pausedAutomation=false;
+            unprepared=new(Pages.Select(p=>p.id));ResetPreparation();
+            int hasteIndex=SpellLists.Index("haste");
+            if(PlanFor(hasteIndex).Fit(hasteIndex,true))unprepared.Remove("haste");
+            check(Prepared("haste"),"Targeting probe prepared haste");
+            Invalidate();Caster.stances.SetStance(new Stance_Mobile());
+            Pawn Spawn(PawnKindDef kind,Faction faction,int offset){
+                var p=PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind,faction,tile:Caster.Map.Tile,
+                    forceGenerateNewPawn:true,canGeneratePawnRelations:false,allowPregnant:false,mustBeCapableOfViolence:true,fixedBiologicalAge:25));
+                var cell=Caster.Position+new IntVec3(offset,0,0);
+                if(!cell.Standable(Caster.Map) || cell.GetFirstPawn(Caster.Map)!=null || cell.Fogged(Caster.Map))throw new Exception("Targeting probe cell unavailable");
+                GenSpawn.Spawn(p,cell,Caster.Map);spawned.Add(p);return p;
+            }
+            var enemy=Spawn(PawnKindDefOf.Pirate,Faction.OfPirates,2);
+            var ally=Spawn(PawnKindDefOf.Colonist,Faction.OfPlayer,3);
+            var allyComp=ally.GetComp<OriginComp>();
+            allyComp.build=OriginComp.AdventurerDraft(PathClass.Fighter,5,false,Enumerable.Repeat(10,6).ToArray());
+            allyComp.Invalidate();
+            var foe=enemy.GetComp<OriginComp>();
+            enemy.health.AddHediff(HediffDefOf.Anesthetic);
+            ally.health.AddHediff(HediffDefOf.Anesthetic);
+            check(enemy.Downed && ally.Downed,"Targeting probe enemies and allies are actually downed");
+            check(ManualTarget("magicMissile",enemy) && !AutoOffenseCandidate("magicMissile",enemy),
+                "Manual Magic Missile accepts a downed enemy while auto target search still skips them");
+            check(ManualTarget("guiding",enemy),"Manual Guiding Bolt accepts a downed enemy");
+            check(ManualTarget("bless",ally),"Manual Bless accepts a downed willing ally");
+            check(HasteTarget(ally) && ManualTarget("haste",ally) && !ManualTarget("haste",enemy),
+                "Haste targets a willing downed ally and rejects an enemy");
+            float before=enemy.health.summaryHealth.SummaryHealthPercent;
+            CastStrike("magicMissile",enemy,1,true);
+            check(enemy.Dead || enemy.health.summaryHealth.SummaryHealthPercent<before,
+                "Manual spell damage resolves against a downed enemy");
+            bool hasteStarted=BeginSpell("haste",3,ally,false),hasteReleased=hasteStarted && ReleaseSpell();
+            check(hasteReleased && !CastingSpell && allyComp.Hasted && !Hasted &&
+                Math.Abs(allyComp.PowerFactor("MoveSpeed")-2f)<.001f && allyComp.spells.hasteSource==Caster,
+                "Casting Haste grants the ally, not the caster, the self-haste stat profile");
+            check(!HasteTarget(ally) && !BeginSpell("haste",3,ally,false),"Haste cannot stack on an already hasted ally");
+            EndConcentration();
+            check(!allyComp.Hasted && Math.Abs(allyComp.PowerFactor("MoveSpeed")-1f)<.001f,
+                "Ending the caster’s concentration ends Haste on the ally");
+
+            var wallDef=ThingDef.Named("Wall");
+            wall=ThingMaker.MakeThing(wallDef,ThingDefOf.Steel);
+            GenSpawn.Spawn(wall,Caster.Position+new IntVec3(0,0,2),Caster.Map);
+            wall.SetFaction(Faction.OfPlayer);
+            check(GroundTarget("shatter",wall.Position) && SpecialSite("disintegrate","breach",wall.Position),
+                "Shatter can aim directly at a wall and Disintegrate can breach it");
+            string warning=FriendlyBuildingWarning("shatter",wall);
+            check(!string.IsNullOrEmpty(warning) && !string.IsNullOrEmpty(FriendlyBuildingWarning("disintegrate",wall)),
+                "Friendly claimed buildings produce a damage warning: "+warning);
+            wall.SetFaction(Faction.OfPirates);
+            check(FriendlyBuildingWarning("shatter",wall)==null && FriendlyBuildingWarning("mending",ThingMaker.MakeThing(wallDef,ThingDefOf.Steel))==null,
+                "Warnings apply only to damaging spells on friendly claimed buildings");
+        }finally{
+            (build,usedCharges,spells,divineReady,unprepared,toLearn,policies,reactionUntil,pausedAutomation)=saved;
+            if(wall!=null && !wall.Destroyed)wall.Destroy();
+            foreach(var p in spawned)if(!p.Destroyed)p.Destroy();
+            Caster.stances.SetStance(stance);
+            ResetPreparation();Invalidate();
+        }
+    }
+
     internal void ProbeDuplicateAuto(Action<bool,string> check){
         var map=Caster.Map;
         var cell=GenAdj.CellsAdjacent8Way(Caster).First(c=>c.Standable(map) && c.GetFirstPawn(map)==null &&

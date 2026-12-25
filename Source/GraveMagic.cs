@@ -43,7 +43,7 @@ public sealed partial class OriginComp
         };
     }
 
-    bool ResolveGrave(string id,Pawn target)
+    bool ResolveGrave(string id,Pawn target,bool manual=false)
     {
         if(!GraveTarget(id,target))return false;
         switch(id){
@@ -55,7 +55,7 @@ public sealed partial class OriginComp
                 break;
             case "chill":
                 target.GetComp<OriginComp>().chillEnd=PowerTick+360;
-                PrayerHit(target,id,NecroticDamage,8);
+                PrayerHit(target,id,NecroticDamage,8,allowDowned:manual);
                 break;
             case "drain":
                 CombatFeedback.Play(BattleCue.Impact,target.DrawPos,target.Map,false);
@@ -64,7 +64,7 @@ public sealed partial class OriginComp
                 if(amount>0 && Caster.Spawned && !Caster.Dead)HealWounds(Caster,amount);
                 break;
             case "blight":
-                PrayerHit(target,id,NecroticDamage,SpellSaved(id,target)?22:44);
+                PrayerHit(target,id,NecroticDamage,SpellSaved(id,target)?22:44,allowDowned:manual);
                 break;
             default:return false;
         }

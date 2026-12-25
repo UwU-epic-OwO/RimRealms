@@ -72,9 +72,9 @@ public sealed partial class OriginComp
             (p.HostileTo(Caster) || p==center) && InSight(center,p,radius))
         .OrderBy(p=>p.Position.DistanceToSquared(center.Position)).ToArray();
 
-    void PrayerHit(Pawn p,string id,DamageDef type,int damage,float penetration=.3f)
+    void PrayerHit(Pawn p,string id,DamageDef type,int damage,float penetration=.3f,bool allowDowned=false)
     {
-        if(!p.Spawned || p.Dead || p.Downed)return;
+        if(!p.Spawned || p.Dead || p.Downed && !allowDowned)return;
         CombatFeedback.Play(BattleCue.Impact,p.DrawPos,p.Map,false);
         SpellHit(p,id,new DamageInfo(type,damage,penetration,-1,Caster));
     }
@@ -137,9 +137,9 @@ public sealed partial class OriginComp
                     }
                 BlessedHealer(id,helpedOther);
                 return true;
-            case "inflict": PrayerHit(p,id,NecroticDamage,SpellSaved(id,p)?14:28,0f); return true;
+            case "inflict": PrayerHit(p,id,NecroticDamage,SpellSaved(id,p)?14:28,0f,allowDowned:ManualAllowsDowned(p)); return true;
             case "guiding":
-                PrayerHit(p,id,RadiantDamage,18);
+                PrayerHit(p,id,RadiantDamage,18,allowDowned:ManualAllowsDowned(p));
                 if(!p.Dead && p.GetComp<OriginComp>() is OriginComp marked)marked.guideEnd=PowerTick+600;
                 return true;
         }
@@ -164,10 +164,10 @@ public sealed partial class OriginComp
                 MoteMaker.ThrowText(enemy.DrawPos,enemy.Map,DisplayText.Get("Silenced"));
             }else{
                 bool saved=SpellSaved(id,enemy);
-                if(id=="sun" && !saved)enemy.stances.stunner.StunFor(180,Caster);
+                if(id=="sun" && !saved && !enemy.Downed)enemy.stances.stunner.StunFor(180,Caster);
                 int amount=id=="sun"?54:id=="strike"?36:22;
                 int dealt=SaveDamage(enemy,SaveAbility(id),amount,saved);
-                if(dealt>0)PrayerHit(enemy,id,id=="strike"?DamageDefOf.Burn:RadiantDamage,dealt);
+                if(dealt>0)PrayerHit(enemy,id,id=="strike"?DamageDefOf.Burn:RadiantDamage,dealt,allowDowned:ManualAllowsDowned(enemy));
             }
         }
         return true;

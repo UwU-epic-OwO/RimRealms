@@ -76,7 +76,7 @@ public sealed partial class OriginComp
             divineReady.Remove("hold");
             check(BeginSpell("hold",2,victim),"Cast again");
             WithDie(20,()=>check(ReleaseSpell() && held==null && SlotsLeft(2)==slots-2,"Resisted spell still costs slot"));
-            spells.hasteUntil=PowerTick+600;
+            spells.hasteUntil=PowerTick+600;spells.grantedHasteUntil=PowerTick+600;spells.hasteSource=Caster;
             var hit=new DamageInfo(DamageDefOf.Blunt,12);
             WithDie(1,()=>PostPostApplyDamage(hit,12));
             check(!Hasted && rows.Last().ability==Ability.CON && rows.Last().dc==10,$"Concentration uses save history {rows.Last().effect} {rows.Last().die} {rows.Last().dc} {Hasted}");

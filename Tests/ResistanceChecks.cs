@@ -158,7 +158,7 @@ public sealed partial class OriginComp
                 check(ReleaseSpell(),"Touch spell resolves · "+id);
             }
             Caster.stances.SetStance(new Stance_Mobile());
-            Ledger.hasteUntil=PowerTick+1200;
+            Ledger.hasteUntil=PowerTick+1200;Ledger.grantedHasteUntil=PowerTick+1200;Ledger.hasteSource=Caster;
             check(CastProblem("hold",2,automatic:true)!=null && CastProblem("hold",2)==null &&
                 CastProblem("hold",2,true,true)!=null && Hasted,"Auto preserves focus through release");
             int clicks=0;
@@ -176,7 +176,7 @@ public sealed partial class OriginComp
         build=AdventurerDraft(C.Wizard,20,false,GeneratedScores().Scores);
         Invalidate();
         GrantTemp(16,"False Life",PowerTick+1800);
-        Ledger.hasteUntil=PowerTick+720;
+        Ledger.hasteUntil=PowerTick+720;Ledger.grantedHasteUntil=PowerTick+720;Ledger.hasteSource=Caster;
         CharacterSheet.Open(Caster,SheetPage.Scores);
     }
     internal void ProbeBalance(Action<bool,string> check){

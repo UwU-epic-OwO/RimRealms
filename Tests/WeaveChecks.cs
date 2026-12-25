@@ -20,14 +20,14 @@ public sealed partial class OriginComp
             c.armorUntil=c.guidedUntil=0;
             if(i==0){c.armorUntil=PowerTick+500;}
             if(i==1){c.spells.shieldUntil=PowerTick+360;c.spells.shield=ShieldCapacity;}
-            if(i==2)c.spells.hasteUntil=PowerTick+500;
+            if(i==2){c.spells.hasteUntil=PowerTick+500;c.spells.grantedHasteUntil=PowerTick+500;c.spells.hasteSource=c.Caster;}
             i++;
         }
     }
     internal void WardDemo(){
         armorUntil=PowerTick+1000;
         spells.shield=ShieldCapacity;spells.shieldUntil=PowerTick+360;
-        spells.hasteUntil=PowerTick+500;
+        spells.hasteUntil=PowerTick+500;spells.grantedHasteUntil=PowerTick+500;spells.hasteSource=Caster;
         guidedUntil=PowerTick+500;
     }
     internal void ClearDemo(){

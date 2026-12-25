@@ -148,6 +148,7 @@ public sealed partial class GameProbe : GameComponent
                 try{
                     var c = Find.CurrentMap.mapPawns.FreeColonistsSpawned.First().GetComp<OriginComp>();
                     c.ProbeDuplicateAuto(Check);
+                    c.ProbeTargetingRules(Check);
                     c.ProbeSurgeFix(Check);
                     Report("Polish fixes complete");
                 }catch(Exception e){Report("POLISH FAIL "+e);}

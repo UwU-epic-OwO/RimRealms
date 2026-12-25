@@ -116,12 +116,21 @@ public sealed partial class OriginComp
         GenSight.LineOfSight(Caster.Position,target.Position,Caster.Map,true));
     bool VisiblePawn(Pawn p)=>p!=null && p.Spawned && !p.Dead && Caster.Spawned &&
         p.Map==Caster.Map && !p.Position.Fogged(p.Map) && CanPerceive(p);
+    // Manual aiming may finish a downed enemy or aid a downed ally. Automatic and
+    // hostile target searches never enter this scope and still skip helpless targets.
+    [ThreadStatic] static Pawn manualDownedTarget;
+    static bool ManualAllowsDowned(Pawn p)=>p!=null && manualDownedTarget==p;
     bool ManualTarget(string id,Thing target){
         if(ReturnSpell(id))return ReturnCandidate(id,target as Corpse);
         if(target is not Pawn p || !VisiblePawn(p))return false;
-        if(id=="magicalSilence")return DivineTarget(id,p,false);
-        if(id is "bolt" or "ray")return p!=Caster && p.Position!=Caster.Position;
-        return DivineCandidate(id,p,false);
+        var previous=manualDownedTarget;
+        if(p.Downed)manualDownedTarget=p;
+        try{
+            if(id=="magicalSilence")return DivineTarget(id,p,false);
+            if(id=="haste")return HasteTarget(p);
+            if(id is "bolt" or "ray")return p!=Caster && p.Position!=Caster.Position;
+            return DivineCandidate(id,p,false);
+        }finally{manualDownedTarget=previous;}
     }
 
     static bool Medical(string id)=>id is "word" or "cure" or "spare" or "massWord" or "massCure" or
@@ -132,12 +141,18 @@ public sealed partial class OriginComp
     bool AnimalAttackingCaster(Pawn p)=>p.Faction==null && p.RaceProps.Animal &&
         (p.mindState?.enemyTarget==Caster || p.CurJobDef==JobDefOf.AttackMelee && p.CurJob.targetA.Thing==Caster);
     bool TouchCast(string id)=>BaseSpellRange(id)>0 && BaseSpellRange(id)<=1.5f;
+    // Spells whose D&D or documented RimRealms form can target an object or structure.
+    static bool ManualBuildingSpell(string id)=>id is "shatter" or "disintegrate" or "mending" or "knock" or "stoneShape";
+    static bool DamagingBuildingSpell(string id)=>id is "shatter" or "disintegrate";
+    string FriendlyBuildingWarning(string id,Thing target)=>DamagingBuildingSpell(id) && target is Building b &&
+        b.Faction==Caster.Faction && !b.HostileTo(Caster)
+        ? "Are you sure? This will damage a friendly building claimed by your faction." : null;
     // Explicit manual attacks may select wildlife between retaliation jobs. Never
     // expand the pool searched by autocast or hostile adventurers.
     bool DirectedAttack(Pawn p)=>OffensiveCandidate(p) || Caster.Faction==Faction.OfPlayer &&
-        VisiblePawn(p) && p!=Caster && !p.Downed && !p.IsPrisonerOfColony && !p.IsSlaveOfColony &&
+        VisiblePawn(p) && p!=Caster && (ManualAllowsDowned(p) || !p.Downed) && !p.IsPrisonerOfColony && !p.IsSlaveOfColony &&
         p.Faction!=Caster.Faction && (p.Faction==null || p.Faction.RelationKindWith(Caster.Faction)==FactionRelationKind.Neutral);
-    bool OffensiveCandidate(Pawn p)=>VisiblePawn(p) && p!=Caster && !p.Downed &&
+    bool OffensiveCandidate(Pawn p)=>VisiblePawn(p) && p!=Caster && (ManualAllowsDowned(p) || !p.Downed) &&
         (p.HostileTo(Caster) || AnimalAttackingCaster(p) || p==OrderedTarget() && p.Faction==null && p.RaceProps.Animal);
     bool DivineCandidate(string id,Pawn p,bool automatic){
         if(!VisiblePawn(p))return false;

@@ -64,9 +64,14 @@ public sealed partial class OriginComp
         if(id is not ("elementalism" or "disintegrate"))return false;
         void Ground(string mode){
             TargetSpell(id,new TargetingParameters{
-                canTargetLocations=true,canTargetPawns=false,canTargetBuildings=false,
+                canTargetLocations=true,canTargetPawns=false,canTargetBuildings=mode=="breach",
                 validator=t=>t.Map==Caster.Map && SpecialSite(id,mode,t.Cell)
-            },t=>{if(!BeginSpecialStrike(id,rank,mode,t.Cell))RejectSpell(id,rank);});
+            },t=>{if(!BeginSpecialStrike(id,rank,mode,t.Cell))RejectSpell(id,rank);},
+            gui:t=>{
+                string warning=FriendlyBuildingWarning(id,t.Thing);
+                if(warning!=null)GenUI.DrawMouseAttachment(null,warning);
+                else if(t.Thing is Building)GenUI.DrawMouseAttachment(null,t.Thing.LabelCap.ToString());
+            });
         }
         void Creature()=>TargetSpell(id,new TargetingParameters{
             canTargetPawns=true,canTargetBuildings=false,validator=t=>ManualTarget(id,t.Thing)

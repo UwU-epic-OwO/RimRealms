@@ -100,7 +100,7 @@ public sealed partial class OriginComp
         return id switch{
             "restore" or "greater"=>p.health.hediffSet.hediffs.Any(h=>Remedy(id,h)),
             "antidote"=>c!=null && (!c.PoisonWard || p.health.hediffSet.hediffs.Any(h=>Remedy(id,h))),
-            "bless"=>c!=null && c.blessEnd<=PowerTick && !p.Downed,
+            "bless"=>c!=null && c.blessEnd<=PowerTick,
             "deathWard"=>c!=null && c.deathEnd<=PowerTick,
             "holyAura"=>c!=null && c.holyEnd<=PowerTick,
             _=>CanMend(id,p)
@@ -217,7 +217,14 @@ public sealed partial class OriginComp
         }
         return AutoOffensiveSpell(EngagedTarget());
     }
-    bool ReleaseDivine(string id,int rank,Pawn target)
+    bool ReleaseDivine(string id,int rank,Pawn target){
+        var previous=manualDownedTarget;
+        bool manual=spells!=null && !spells.automatic && !spells.adventurerCast;
+        if(manual && target?.Downed==true)manualDownedTarget=target;
+        try{return ReleaseDivineCore(id,rank,target,manual);}
+        finally{manualDownedTarget=previous;}
+    }
+    bool ReleaseDivineCore(string id,int rank,Pawn target,bool manual)
     {
         if(id is "disintegrate" or "elementalism" && spells.target==null)return ReleaseSpecialStrike(id,rank);
         if(ReturnSpell(id))return ReleaseReturn(id,rank);
@@ -270,9 +277,9 @@ public sealed partial class OriginComp
             int effective=PayCast(id,rank);
             (divineReady??=new())[id]=PowerTick+360;
             if(StrikeSpell(id)){
-                CastStrike(id,target,effective);
+                CastStrike(id,target,effective,manual);
                 if(releasingTwin?.Spawned==true && releasingTwin.Map==Caster.Map && StrikeTarget(id,releasingTwin))
-                    CastStrike(id,releasingTwin,effective);
+                    CastStrike(id,releasingTwin,effective,manual);
             }else if(ControlSpell(id))CastControl(id,target,effective);
             else if(BoonSpell(id))CastBoon(id,target,effective);
             else if(SoulSpell(id))CastSoul(id,target,effective);
@@ -283,12 +290,12 @@ public sealed partial class OriginComp
         if(IsSpirit(id) && !CallSpirit(id))return false;
         if((FormSpell(id) || id=="pwk") && !ResolveTransformation(id,target,form))return false;
         bool combat=CombatPrayer(id);
-        if(GraveSpell(id) && !ResolveGrave(id,target))return false;
+        if(GraveSpell(id) && !ResolveGrave(id,target,manual))return false;
         if(combat && !ResolveCombatPrayer(id,target))return false;
         if(releasingTwin!=null && id!="hold"){
             if(id=="sacred"){
                 if(!SpellSaved(id,releasingTwin))SpellHit(releasingTwin,id,new DamageInfo(RadiantDamage,SacredPower,.3f,-1,Caster));
-            }else if(GraveSpell(id))ResolveGrave(id,releasingTwin);
+            }else if(GraveSpell(id))ResolveGrave(id,releasingTwin,manual);
             else ResolveCombatPrayer(id,releasingTwin);
         }
         PayMaterial(id);
