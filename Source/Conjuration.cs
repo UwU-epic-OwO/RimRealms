@@ -194,7 +194,7 @@ public sealed partial class OriginComp
         s.adventurerCast=adventurer;
         s.weaving=adventurer && WeaponRecovery;
         if(!s.weaving)Caster.stances.SetStance(new SpellWarmup(ticks,Caster){focusTarg=cell});
-        Cue(BattleCue.Focus);
+        Cue(AreaRule.For(id)?.Charge??BattleCue.Focus);
         return true;
     }
     bool ReleaseGround(string id,int rank){

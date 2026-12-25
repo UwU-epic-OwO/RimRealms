@@ -32,7 +32,7 @@ public sealed partial class OriginComp
     }
     // Area footprints include walls, trees, bushes, items and other non-walkable cells.
     // FieldReaches remains the traversal rule for conjured fields and cloud drift.
-    static bool AreaReaches(IntVec3 center,IntVec3 cell,Map map)=>cell.InBounds(map) && !cell.Fogged(map) &&
+    internal static bool AreaReaches(IntVec3 center,IntVec3 cell,Map map)=>cell.InBounds(map) && !cell.Fogged(map) &&
         (cell==center || GenSight.LineOfSight(center,cell,map,true));
     // Both targeting and impact use this footprint. Take the snapshot before damaging walls.
     List<IntVec3> BlastCells(string id,IntVec3 aim){

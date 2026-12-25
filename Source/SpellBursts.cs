@@ -136,6 +136,7 @@ public sealed partial class SpellBursts : MapComponent
     {
         bool visible=Find.CurrentMap==map && !WorldRendererUtility.WorldRendered;
         if(visible){DrawGates();DrawPrisms();}
+        DrawAreas(visible);
         if(parts.Count==0)return;
         int now=GenTicks.TicksGame;
         for(int i=parts.Count-1;i>=0;i--){

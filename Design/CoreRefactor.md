@@ -2,6 +2,24 @@
 
 [Maintenance roadmap and audiovisual review](Phase1Maintenance.md) · Baseline commit `0c559c8` · Source review, before implementation
 
+## v0.5.0 pilot · shared spell areas
+
+The build now discovers nested source directories. Start new area work in `Source/Spells/Areas`. Keep the save owner and existing class names in place while moving responsibilities.
+
+| Spell | Open footprint | Presentation | Gameplay retained |
+| --- | --- | --- | --- |
+| Fire Storm | 7 cells out, 149 tiles | A rising gale turns into five rotating arms of flame | Hazardous area, including allies and downed pawns, with existing sculpting rules |
+| Flame Strike | 4 cells out, 49 tiles | A falling column strikes a circle of fire | Prayer target rules, separate terrain ignition |
+| Sunburst | 8 cells out, 197 tiles | An orb gathers light and explodes into rays | Prayer target rules, save against stun, no ground ignition |
+
+`AreaRule` owns the radius, terrain policy and cue IDs. Each preview resolves against the current map. Release resolves again, taking a snapshot before ignition or damage. `SpellArea.Terrain` includes visible cells within line of sight. Prayer victims also require walkable ground. Combat handlers retain their own eligibility, saves, spending and damage. `SpellBursts` holds up to twelve short-lived impacts per map. A visual can expire without changing a cast or save file.
+
+Run a smoke build with `-rimdndclass -rrpilot` in a disposable colony only. The probe changes terrain, creates a caster and removes fires. It compares the footprint with the prior rules behind a wall, removes the wall, checks the edge and casts each spell on empty ground. Add `-rrclip` for a 20 fps frame sequence. Use `-rrfixes` and `-rrbalance` separately for live targets. Regenerate the six sound assets with `Tools/AreaSounds.py`.
+
+Keep spell routing independent of the radius lookup. During the pilot, deriving prayer eligibility from all area definitions sent Fire Storm through the prayer resolver. The preview, charge and release all succeeded while the downed target escaped damage. The route check and armored victim test cover different parts of this failure.
+
+Before expanding the pattern, review clips at combat zoom, compare pending casts across save/load, check off-camera warmups and profile overlapping effects. The pilot leaves the remaining spell families and project-wide migration open.
+
 ## Where changes spread
 
 The Core source directory contains 253 C# files and 37,938 lines. Of these files, 165 extend the same partial class, `OriginComp`. Splitting the files gave each feature a home, but they still share mutable pawn state. The counts below are source matches, including declarations, and establish review scope rather than runtime frequency.
@@ -28,4 +46,4 @@ The Core source directory contains 253 C# files and 37,938 lines. Of these files
 - Keep `OriginComp` as the pawn and save entry point. Preserve existing field names, spell IDs, class records and Harmony integration points. Avoid mass renames and new per-pawn allocations for unused features.
 - Compare old and new geometry and eligibility on the same inputs. Run combat effects, random rolls, costs and rewards only once. Avoid retaining map cells or references past their lifetime.
 - Run the existing `-rrfixes` and `-rrbalance` probes, preparation and localization checks, then load a prior save and reload a pending cast or persistent effect. Review English and Chinese UI and actual audio/video. Verify Core alone with its required dependencies before adding CE, appearance mods or optional modules.
-- Migrate one family per reviewable change. Leave a special case explicit when forcing it through the common path would change gameplay. Remove the old branch only after its replacement passes. Keep expansion development on `phase-2`.
+- Migrate one family per reviewable change. Leave a special case explicit when forcing it through the common path would change gameplay. Remove the old branch only after its replacement passes. Pause expansion work through the v0.5.0 overhaul. Split maintenance and Phase 2 from the released tag.

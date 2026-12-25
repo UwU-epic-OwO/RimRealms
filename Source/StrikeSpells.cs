@@ -59,7 +59,7 @@ public sealed partial class OriginComp
             ["circleDeath"]=("Sorcerer Warlock Wizard",D.Necrotic,CON,24,48,10,7),
             ["freezingSphere"]=("Wizard",D.Cold,CON,24,58,6,6),
             ["sunbeam"]=("Cleric Druid Sorcerer Wizard",D.Radiant,CON,18,28,0,0),
-            ["fireStorm"]=("Cleric Druid Sorcerer",D.Fire,DEX,24,66,0,7),
+            ["fireStorm"]=("Cleric Druid Sorcerer",D.Fire,DEX,24,66,0,AreaRule.FireStorm.Radius),
             ["prismSpray"]=("Sorcerer Wizard",D.Fire,DEX,12,64,0,0),
             ["tsunami"]=("Druid",D.Bludgeoning,STR,24,42,0,6),
             ["meteorSwarm"]=("Sorcerer Wizard",D.Fire,DEX,32,160,0,8),
@@ -253,7 +253,8 @@ public sealed partial class OriginComp
         var map=Caster.Map;
         var center=p?.Position??aim??strikePoint;
         var rule=StrikeData.Info[id];
-        var areaCells=StrikeEffectCells(id,p,center);
+        var area=AreaRule.For(id)?.Resolve(map,center);
+        var areaCells=area?.Cells??StrikeEffectCells(id,p,center);
         var targets=new List<Pawn>();
         if(p!=null)targets.Add(p);
         bool hazardous=HazardousStrike(id);
@@ -263,8 +264,8 @@ public sealed partial class OriginComp
             targets.AddRange(map.mapPawns.AllPawnsSpawned.Where(q=>q!=Caster && Exposed(q) && affected.Contains(q.Position)));
         }else if(rule.radius>0){
             int cap=id=="chromaticOrb"?1:id=="chainLightning"?3+Math.Max(0,rank-6):int.MaxValue;
-            targets.AddRange(map.mapPawns.AllPawnsSpawned.Where(q=>Exposed(q) && (hazardous || q!=Caster && !q.Downed && q.HostileTo(Caster)) && q.Position.InHorDistOf(center,rule.radius) && !q.Position.Fogged(map) &&
-                AreaReaches(center,q.Position,map)).OrderBy(q=>q.Position.DistanceToSquared(center)).ThenBy(q=>q.thingIDNumber).Take(cap));
+            targets.AddRange(map.mapPawns.AllPawnsSpawned.Where(q=>Exposed(q) && (hazardous || q!=Caster && !q.Downed && q.HostileTo(Caster)) &&
+                (area?.Contains(q.Position) ?? (q.Position.InHorDistOf(center,rule.radius) && AreaReaches(center,q.Position,map)))).OrderBy(q=>q.Position.DistanceToSquared(center)).ThenBy(q=>q.thingIDNumber).Take(cap));
         }
         // Only the fiery and lightning versions of Dragon's Breath can kindle a fire.
         // Storm of Vengeance cycles through other elements between lightning strikes.
@@ -273,7 +274,8 @@ public sealed partial class OriginComp
             "stormVengeance" when pulse!=2=>null,
             _=>id
         };
-        if(SpellBalance.IgnitesGroundCell(fireSource)){
+        if(area!=null)area.Impact(map,Caster);
+        else if(SpellBalance.IgnitesGroundCell(fireSource)){
             var ignition=id=="chainLightning"?targets.Select(q=>q.Position).Append(center):areaCells;
             SpellIgnition.IgniteArea(fireSource,ignition,map,Caster);
         }
@@ -295,7 +297,7 @@ public sealed partial class OriginComp
             D type=effect=="shatter"?D.Thunder:StrikeFamily(effect);
             DamageDef injury=StrikeInjury(type);
             var c=q.GetComp<OriginComp>();
-            if(id!="meteorSwarm")StrikeTrace(q==p?Caster.Position:center,q,type,audible);
+            if(area==null && id!="meteorSwarm")StrikeTrace(q==p?Caster.Position:center,q,type,audible);
             audible=false;
             if(id=="magicMissile" && c?.Shielded==true){
                 MoteMaker.ThrowText(q.DrawPos,map,DisplayText.Get("Shield"));

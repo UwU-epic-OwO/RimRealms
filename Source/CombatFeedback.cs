@@ -21,7 +21,7 @@ public sealed partial class OriginComp
     }
 }
 
-internal enum BattleCue { Focus,Kindle,Cast,Impact,Raise,Block,Break,Guard,Parry,Strike,Dash,Grace,Heal,Fury,Haste,Release,Frost,Storm,Venom,Forge,Creation,Freeze,Resume,Meteor,Curse,Prism,Ray,Refraction,IceDouble,ClockTick,ClockTock,Thunder,Drone,Reap,Vision,Exhale }
+internal enum BattleCue { Focus,Kindle,Cast,Impact,Raise,Block,Break,Guard,Parry,Strike,Dash,Grace,Heal,Fury,Haste,Release,Frost,Storm,Venom,Forge,Creation,Freeze,Resume,Meteor,Curse,Prism,Ray,Refraction,IceDouble,ClockTick,ClockTock,Thunder,Drone,Reap,Vision,Exhale,Gale,FireStorm,Descent,FlameStrike,Dawn,Sunburst }
 
 // No gameplay timers or charges live here. Each cue uses Core assets, including on a DLC-free install.
 internal static class CombatFeedback
@@ -29,6 +29,12 @@ internal static class CombatFeedback
     static readonly Color Ice=new(.25f,.84f,1f),Gold=new(1f,.78f,.24f),Ember=new(1f,.29f,.05f),
         Mint=new(.22f,1f,.65f),Violet=new(.71f,.5f,1f);
     internal static (string sound,Color tint,float size,int sparks,float volume,float pitch) Style(BattleCue cue)=>cue switch {
+        BattleCue.Gale=>("RimRealms_Gale",Gold,0,0,1f,1f),
+        BattleCue.FireStorm=>("RimRealms_FireStorm",Gold,0,0,1f,1f),
+        BattleCue.Descent=>("RimRealms_Descent",Gold,0,0,1f,1f),
+        BattleCue.FlameStrike=>("RimRealms_FlameStrike",Gold,0,0,1f,1f),
+        BattleCue.Dawn=>("RimRealms_Dawn",Gold,0,0,1f,1f),
+        BattleCue.Sunburst=>("RimRealms_Sunburst",Gold,0,0,1f,1f),
         BattleCue.Reap=>("RimRealms_Reap",Violet,0,0,1f,1f),
         BattleCue.Vision=>("RimRealms_Vision",Violet,0,0,1f,1f),
         BattleCue.Exhale=>("RimRealms_Exhale",Ember,0,0,1f,1f),
@@ -102,6 +108,7 @@ internal static class CombatFeedback
                 sound.PlayOneShot(info);
             }
             if(!Find.CameraDriver.CurrentViewRect.ExpandedBy(2).Contains(pos.ToIntVec3()))return;
+            if(cue is BattleCue.Gale or BattleCue.FireStorm or BattleCue.Descent or BattleCue.FlameStrike or BattleCue.Dawn or BattleCue.Sunburst)return;
             if(cue is BattleCue.ClockTick or BattleCue.ClockTock or BattleCue.Drone or BattleCue.Reap or BattleCue.Vision or BattleCue.Exhale)return;
             if(cue is BattleCue.Refraction or BattleCue.IceDouble)
                 map.GetComponent<SpellBursts>().Refract(pos,cue==BattleCue.IceDouble);

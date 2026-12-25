@@ -82,6 +82,7 @@ public sealed partial class OriginComp
     List<IntVec3> StrikeEffectCells(string id,Pawn primary,IntVec3 center){
         var map=Caster.Map;
         var rule=StrikeData.Info[id];
+        if(AreaRule.For(id) is { } area)return area.Resolve(map,center).Cells;
         if(StrikeCone(id)){
             var direction=center-Caster.Position;
             var cells=new List<IntVec3>();

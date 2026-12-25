@@ -57,9 +57,14 @@ public sealed partial class OriginComp
 
     public override void PostDraw()
     {
-        if(spells?.cast=="meteorSwarm" && spells.target is {Spawned:true} aim &&
-            aim.Map==Find.CurrentMap && !aim.Position.Fogged(aim.Map) && spells.release-PowerTick is >=0 and <60)
-            SpellBursts.Fall(aim.Position.ToVector3Shifted(),spells.release-PowerTick);
+        if(CastingSpell && VisibleStatus && (spells.cast=="meteorSwarm" || AreaRule.For(spells.cast)!=null)){
+            var cell=spells.target is {Spawned:true} aim && aim.Map==Caster.Map?aim.Position:spells.destination;
+            int left=spells.release-PowerTick;
+            if(left>=0 && cell.InBounds(Caster.Map) && !cell.Fogged(Caster.Map)){
+                if(spells.cast=="meteorSwarm"){if(left<60)SpellBursts.Fall(cell.ToVector3Shifted(),left);}
+                else SpellBursts.Gather(AreaRule.For(spells.cast),cell,left);
+            }
+        }
         DrawBlastWarmup();
         DrawTrapMarks();
         if((chillEnd|slowEnd|blindEnd|enfeebleEnd|baneEnd|curseEnd)!=0 && VisibleStatus && !Veiled){

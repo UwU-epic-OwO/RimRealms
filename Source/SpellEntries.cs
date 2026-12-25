@@ -68,7 +68,7 @@ public sealed partial class OriginComp
         if(id=="lightningBolt")return "24-cell line";
         float reach=GroundSpell(id)?GroundRange(id):ManualRange(id);
         string range=reach>=600?"Local map":reach<2?"Touch":$"{reach} cells";
-        var radius=FieldRadius(id);
+        var radius=AreaRule.For(id)?.Radius??FieldRadius(id);
         return radius>0?range+$"   ·   {radius}-cell radius":range;
     }
     internal string SpellProse(int index){

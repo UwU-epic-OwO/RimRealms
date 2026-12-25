@@ -2,7 +2,7 @@
 
 [Core roadmap](Compatibility.md#core-roadmap) · [Player compatibility tables](../Guides/Compatibility.md)
 
-Keep fixes and improvements to released systems on main. Keep Phase 2 guild development on the separate phase-2 branch. Merge maintenance forward before testing new content. Keep shared integration rules in Core so players can use other providers independently.
+Keep Core maintenance and the project-wide architecture overhaul on `main` through v0.5.0. Pause Phase 2 until the full overhaul has shipped. Start the maintenance and Phase 2 lines from that same release tag, carrying forward any earlier Phase 2 work selectively. Merge fixes forward before testing expansion content. Shared integration rules stay in Core.
 
 ## Maintenance priorities
 

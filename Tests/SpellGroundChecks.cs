@@ -73,11 +73,12 @@ public sealed partial class OriginComp
                 c.GetFirstPawn(Caster.Map)==null && !c.Fogged(Caster.Map)).OrderByDescending(c=>c.DistanceToSquared(Caster.Position)).First();
             var stormVictim=Spawn(PawnKindDefOf.Pirate,Faction.OfPirates,outer);
             stormVictim.health.AddHediff(HediffDefOf.Anesthetic);
+            check(AreaRule.FireStorm.Resolve(Caster.Map,aim).Contains(stormVictim.Position),"Fire Storm victim is inside the exposed footprint");
             float stormBefore=stormVictim.health.summaryHealth.SummaryHealthPercent;
             bool stormStart=BeginSpell("fireStorm",7,null,aimCell:aim),stormRelease=stormStart && ReleaseSpell();
             check(stormStart && stormRelease && !StrikeFocused && !CastingSpell &&
                 (stormVictim.Destroyed || stormVictim.Dead || stormVictim.health.summaryHealth.SummaryHealthPercent<stormBefore),
-                "Fire Storm resolves at a ground point with no creature at its centre and burns a creature within its area");
+                $"Fire Storm resolves at a ground point with no creature at its centre and burns a creature within its area (start {stormStart}, release {stormRelease}, focus {StrikeFocused}, casting {CastingSpell}, problem {CastProblem("fireStorm",7)}, aim {aim} victim {stormVictim.thingIDNumber} health {stormBefore} -> {stormVictim.health.summaryHealth.SummaryHealthPercent})");
             EndConcentration();spells=new SpellState();divineReady=null;Caster.stances.SetStance(new Stance_Mobile());
 
             var enemy=Spawn(PawnKindDefOf.Pirate,Faction.OfPirates,Caster.Position+new IntVec3(2,0,0));

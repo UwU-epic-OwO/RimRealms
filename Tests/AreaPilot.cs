@@ -1,0 +1,94 @@
+using System;
+using System.Linq;
+using RimWorld;
+using Verse;
+
+namespace RimDND;
+
+public sealed partial class GameProbe
+{
+    IntVec3 pilotSite;
+    Pawn pilotCaster;
+    readonly string[] pilotIds={"fireStorm","strike","sun"};
+    void PilotFrame(Action<bool,string> check,Action<string> report,Action<string> shot){
+        var map=Find.CurrentMap;
+        Find.TickManager.Pause();
+        if(++frames<15)return;
+        Find.ScreenshotModeHandler.Active=true;
+        foreach(var window in Find.WindowStack.Windows.Where(w=>w.layer==WindowLayer.Dialog).ToArray())Find.WindowStack.TryRemove(window,false);
+        if(frames==15){
+            pilotSite=GenRadial.RadialCellsAround(map.Center,65,true).First(p=>
+                (p+new IntVec3(-10,0,0)).Standable(map) && GenRadial.RadialCellsAround(p,8,true).All(c=>c.InBounds(map) && !c.Fogged(map) && c.GetEdifice(map)==null && !c.Roofed(map) && c.GetFirstPawn(map)==null));
+            foreach(var c in GenRadial.RadialCellsAround(pilotSite,8,true)){
+                if(!c.Standable(map))map.terrainGrid.SetTerrain(c,TerrainDefOf.Soil);
+                if(c.GetPlant(map) is Plant plant && plant.def.plant.IsTree)plant.Destroy();
+            }
+            pilotCaster=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist,Faction.OfPlayer,
+                tile:map.Tile,forceGenerateNewPawn:true,canGeneratePawnRelations:false,
+                allowPregnant:false,mustBeCapableOfViolence:true,fixedBiologicalAge:25));
+            GenSpawn.Spawn(pilotCaster,pilotSite+new IntVec3(-10,0,0),map);
+            pilotCaster.health.Reset();
+            pilotCaster.drafter.Drafted=true;
+            pilotCaster.Rotation=Rot4.East;
+            Find.Selector.ClearSelection();
+            Find.CameraDriver.SetRootPosAndSize(pilotSite.ToVector3Shifted(),12f);
+            pilotCaster.GetComp<OriginComp>().TestAreas(pilotSite,check);
+        }
+        if(frames<26)return;
+        int index=(frames-26)/95, frame=(frames-26)%95;
+        if(index>=pilotIds.Length){
+            if(index==3 && frame==0)report("Area pilot complete");
+            if(frame==8)UnityEngine.Application.Quit();
+            return;
+        }
+        var comp=pilotCaster.GetComp<OriginComp>();
+        string id=pilotIds[index];
+        if(frame==0){
+            foreach(var fire in map.listerThings.ThingsOfDef(ThingDefOf.Fire).ToArray())fire.Destroy();
+            comp.PilotStart(id,pilotSite,check,report);
+        }else{
+            for(int i=0;i<3;i++)Find.TickManager.DoSingleTick();
+        }
+        if(frame==90)check(!comp.CastingSpell && comp.PilotPaid(id),"Released "+id);
+        if(GenCommandLine.CommandLineArgPassed("rrclip") || frame%5==0)shot(id+frame.ToString("D3"));
+    }
+}
+
+public sealed partial class OriginComp
+{
+    internal void TestAreas(IntVec3 center,Action<bool,string> check){
+        var map=Caster.Map;
+        var wall=GenSpawn.Spawn(ThingMaker.MakeThing(ThingDefOf.Wall,ThingDefOf.Steel),center+new IntVec3(2,0,0),map);
+        foreach(var rule in new[]{AreaRule.FireStorm,AreaRule.FlameStrike,AreaRule.Sunburst}){
+            int radius=rule.Id=="sun"?8:rule.Id=="strike"?4:7;
+            check(rule.Id=="fireStorm"?StrikeGroundCast(rule.Id) && !AreaPrayer(rule.Id):
+                AreaPrayer(rule.Id) && !StrikeGroundCast(rule.Id),"Cast route "+rule.Id);
+            var actual=rule.Resolve(map,center);
+            var old=GenRadial.RadialCellsAround(center,radius,true).Where(c=>AreaReaches(center,c,map));
+            var expected=old.Where(c=>rule.Id=="fireStorm" || FieldReaches(center,c,map));
+            check(old.SequenceEqual(actual.Terrain) && actual.Cells.SequenceEqual(expected) &&
+                !actual.Contains(center+new IntVec3(4,0,0)) && actual.Contains(center),"Blocked area and terrain parity "+rule.Id);
+            foreach(var cue in new[]{rule.Charge,rule.Impact})
+                check(DefDatabase<SoundDef>.GetNamedSilentFail(CombatFeedback.Style(cue).sound)!=null,"Sound "+cue);
+        }
+        wall.Destroy();
+        foreach(var rule in new[]{AreaRule.FireStorm,AreaRule.FlameStrike,AreaRule.Sunburst}){
+            var area=rule.Resolve(map,center);
+            check(area.Cells.Count==GenRadial.NumCellsInRadius(rule.Radius) &&
+                area.Contains(center+new IntVec3(rule.Radius,0,0)) &&
+                !area.Contains(center+new IntVec3(rule.Radius+1,0,0)),"Open radius "+rule.Id+" "+area.Cells.Count);
+        }
+    }
+    internal bool PilotPaid(string id)=>divineReady?.ContainsKey(id)==true;
+    internal void PilotStart(string id,IntVec3 cell,Action<bool,string> check,Action<string> report){
+        build=AdventurerDraft(PathClass.Cleric,20,false,GeneratedScores().Scores);
+        usedCharges=null;spells=new SpellState();divineReady=null;toLearn=new();policies=new();
+        unprepared=new(Pages.Select(p=>p.id));Invalidate();Caster.stances.SetStance(new Stance_Mobile());ResetPreparation();
+        int i=SpellLists.Index(id),rank=Pages[i].rank;
+        check(PlanFor(i).Fit(i,true),"Prepared "+id);
+        unprepared.Remove(id);
+        bool started=id=="fireStorm"?BeginSpell(id,rank,aimCell:cell):BeginGround(id,rank,cell);
+        check(started,"Begin "+id+(started?"":" "+CastProblem(id,rank)));
+        report(id+" warmup "+(spells.release-PowerTick));
+    }
+}

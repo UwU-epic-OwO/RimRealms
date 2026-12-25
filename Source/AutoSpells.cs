@@ -72,7 +72,7 @@ public sealed partial class OriginComp
                 !foe.MentalCast(foe.spells.cast) && NeedsVoice(foe.spells.cast),
             "enfeeble"=>p.Position.AdjacentTo8WayOrInside(Caster.Position) && !p.stances.stunner.Stunned &&
                 p.equipment?.Primary?.def.IsRangedWeapon!=true,
-            "flare" or "sun"=>PrayerEnemies(p,id=="sun"?8:3).Length>=2,
+            "flare" or "sun"=>PrayerEnemies(p,PrayerRadius(id)).Length>=2,
             "drain"=>WorstWound(Caster)!=null,
             "guiding"=>foe==null || foe.guideEnd<=PowerTick,
             "chill"=>foe!=null && foe.chillEnd<=PowerTick,

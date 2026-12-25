@@ -253,7 +253,7 @@ public sealed partial class OriginComp
         s.automatic = automatic;
         s.adventurerCast = adventurer;
         s.origin = Caster.Position;
-        Cue(id is "bolt" or "ray"?BattleCue.Kindle:BattleCue.Focus);
+        Cue(AreaRule.For(id)?.Charge??(id is "bolt" or "ray"?BattleCue.Kindle:BattleCue.Focus));
         s.weaving = (automatic || adventurer || TouchCast(id) || id is "magicalSilence" or "rebuke" || CanWeave(id)) && target != null && WeaponRecovery;
         if(s.weaving && CanWeave(id))s.release=PowerTick+Math.Max(1,(s.release-PowerTick)/2);
         if (!s.weaving){

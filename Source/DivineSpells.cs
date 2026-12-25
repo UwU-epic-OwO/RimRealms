@@ -134,7 +134,9 @@ public sealed partial class OriginComp
             if(t.HasThing)OrderCast(id,rank,t.Thing);
             else if(!BeginGround(id,rank,t.Cell))RejectSpell(id,rank);
         },preview:t=>{if(StrikeSpell(id))PreviewStrike(id,t.Thing as Pawn);
-            else if(t.IsValid){
+            else if(t.IsValid && AreaRule.For(id) is { } rule){
+                GenDraw.DrawFieldEdges(rule.Resolve(Caster.Map,t.Cell).Cells,UnityEngine.Color.yellow);
+            }else if(t.IsValid){
                 int radius=id switch{_ when AreaPrayer(id)=>PrayerRadius(id),"lifePrayer"=>6,
                     _ when ControlSpell(id)=>ControlRadius(id),_ when BoonSpell(id)=>BoonRadius(id),_=>0};
                 if(radius>0)GenDraw.DrawRadiusRing(t.Cell,radius,UnityEngine.Color.yellow,c=>FieldReaches(t.Cell,c,Caster.Map));

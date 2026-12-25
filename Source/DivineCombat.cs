@@ -65,7 +65,10 @@ public sealed partial class OriginComp
         }
     }
 
-    static int PrayerRadius(string id)=>id switch{"strike" or "silence"=>4,"sun"=>8,"flare"=>3,_=>0};
+    static int PrayerRadius(string id)=>id switch{
+        "strike"=>AreaRule.FlameStrike.Radius,"sun"=>AreaRule.Sunburst.Radius,
+        "silence"=>4,"flare"=>3,_=>0
+    };
     static bool AreaPrayer(string id)=>PrayerRadius(id)>0;
     Pawn[] PrayerEnemies(Pawn center,int radius) => Caster.Map.mapPawns.AllPawnsSpawned
         .Where(p=>p!=Caster && !p.Dead && !p.Downed && !p.Position.Fogged(p.Map) &&
@@ -75,7 +78,7 @@ public sealed partial class OriginComp
     void PrayerHit(Pawn p,string id,DamageDef type,int damage,float penetration=.3f,bool allowDowned=false)
     {
         if(!p.Spawned || p.Dead || p.Downed && !allowDowned)return;
-        CombatFeedback.Play(BattleCue.Impact,p.DrawPos,p.Map,false);
+        if(AreaRule.For(id)==null)CombatFeedback.Play(BattleCue.Impact,p.DrawPos,p.Map,false);
         SpellHit(p,id,new DamageInfo(type,damage,penetration,-1,Caster));
     }
 
@@ -109,7 +112,7 @@ public sealed partial class OriginComp
     bool ResolveCombatPrayer(string id,Pawn p)
     {
         if(!CombatPrayerTarget(id,p))return false;
-        CombatFeedback.Play(id=="mirror"?BattleCue.Refraction:BattleCue.Grace,p.DrawPos,p.Map,true);
+        if(AreaRule.For(id)==null)CombatFeedback.Play(id=="mirror"?BattleCue.Refraction:BattleCue.Grace,p.DrawPos,p.Map,true);
         switch(id){
             case "guidance":
                 var worker=p.GetComp<OriginComp>();
@@ -150,12 +153,12 @@ public sealed partial class OriginComp
     {
         var map=Caster.Map;
         int radius=PrayerRadius(id);
-        if(selected==null)CombatFeedback.Play(BattleCue.Grace,center.ToVector3Shifted(),map,true);
-        if(id=="strike")SpellIgnition.IgniteArea(id,GenRadial.RadialCellsAround(center,radius,true)
-            .Where(c=>AreaReaches(center,c,map)),map,Caster);
+        var area=AreaRule.For(id)?.Resolve(map,center);
+        if(area!=null)area.Impact(map,Caster);
+        else if(selected==null)CombatFeedback.Play(BattleCue.Grace,center.ToVector3Shifted(),map,true);
         var victims=map.mapPawns.AllPawnsSpawned.Where(p=>p!=Caster && !p.Dead && (!p.Downed || p==selected && ManualAllowsDowned(p)) &&
             (p==selected || p.HostileTo(Caster)) && !p.Position.Fogged(map) &&
-            center.InHorDistOf(p.Position,radius) && FieldReaches(center,p.Position,map))
+            (area?.Contains(p.Position) ?? (center.InHorDistOf(p.Position,radius) && FieldReaches(center,p.Position,map))))
             .OrderBy(p=>p.Position.DistanceToSquared(center)).ToArray();
         foreach(var enemy in victims){
             if(id=="silence"){
