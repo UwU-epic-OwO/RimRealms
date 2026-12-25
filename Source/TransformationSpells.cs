@@ -26,7 +26,7 @@ public sealed partial class OriginComp
     internal bool MaintainsForm(Pawn target)=>target!=null && target==formFocus && FormSpell(formSpell) &&
         target.GetComp<OriginComp>()?.form is BodyForm body && body.author==Caster && body.source==formSpell &&
         PowerTick<formDeadline && OnMapOrFlying(target) && target.MapHeld==Caster.MapHeld && !target.Dead &&
-        (!target.Downed || body.source is "poly" or "truePoly") && CanFocusOnBody;
+        (!target.Downed || body.source is "poly" or "truePoly" or "mistForm") && CanFocusOnBody;
 
     internal void ForgetForm(Pawn target){
         if(formFocus!=target)return;
@@ -49,7 +49,7 @@ public sealed partial class OriginComp
     bool FormCandidate(string id,Pawn target){
         if(!target.RaceProps.IsFlesh || !RimDndMod.Included(target) || target.GetComp<OriginComp>()==null)return false;
         if(id=="pwk")return OffensiveCandidate(target);
-        if(target.Downed && id is not ("poly" or "truePoly"))return false;
+        if(target.Downed && id is not ("poly" or "truePoly" or "mistForm"))return false;
         if(id is "shapechange" or "alterSelf")return target==Caster;
         if(Friendly(target))return true;
         return id!="mistForm" && !Caster.WorkTagIsDisabled(WorkTags.Violent) && OffensiveCandidate(target);

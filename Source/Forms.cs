@@ -167,7 +167,7 @@ public sealed partial class OriginComp
         return 1;
     }
     internal bool CanTakeForm(string source,string id)=>Forms.Legal(source,id) && Caster.Spawned && !Caster.Dead &&
-        (!Caster.Downed || source is "poly" or "truePoly") && Caster.RaceProps.IsFlesh && RimDndMod.Included(Caster) &&
+        (!Caster.Downed || source is "poly" or "truePoly" or "mistForm") && Caster.RaceProps.IsFlesh && RimDndMod.Included(Caster) &&
         (!HasForm || form.source=="wild" && source is "poly" or "truePoly") &&
         (source!="wild" || KnowsWild(id));
 

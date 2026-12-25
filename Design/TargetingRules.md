@@ -55,7 +55,7 @@ Manual fire at friendly claimed buildings is **not blocked and no longer shows a
 | Fire Bolt / Scorching Ray | Creature or object for Fire Bolt; ranged spell attack | Creatures and now hit-point-bearing objects/buildings are direct targets; bounded by range, line of sight and normal projectile behavior |
 | Magic Missile / Guiding Bolt / Inflict / Harm-like damage | Chosen creature, including unconscious | Downed enemy now allowed for the implemented direct spells and damage paths |
 | Hold, Sleep, Banishment, force effects | Creature/control | Physical holds reject downed targets; damaging control can execute for damage only; mind control is allowed on downed |
-| Polymorph / True Polymorph | Willing creature or hostile creature per save | Now accepts a valid downed flesh body too; form persists while downed as long as caster maintains concentration |
+| Polymorph / True Polymorph / Mist Form | Willing creature or hostile creature per save | Now accepts a valid downed flesh body too (Mist Form for willing allies); form persists while downed as long as caster maintains concentration |
 | Shatter | Nonmagical object or area | Walls/buildings directly selectable; area still damages eligible structures |
 | Disintegrate | Creature or nonmagical object | Creature and documented Breach building mode; target-downed creature accepted through normal damage path |
 | Mending, Knock, Stone Shape | Object/structure | Existing point aiming now also permits direct building click for these supported families |
@@ -66,7 +66,7 @@ Manual fire at friendly claimed buildings is **not blocked and no longer shows a
 
 - Enemies are still not valid targets for Beneficial buffs unless the spell explicitly accepts hostile creatures (for example Polymorph has its own rules). “Willing” is represented by same-faction allied pawns, not a new consent UI.
 - Haste requires an active classed ally because only active classed pawns receive the stat pipeline that applies Haste. Unclassed-by-RimRealms colonists do not gain the buff.
-- Levitate/Enlarge object use and blanket buffs on mechs remain unimplemented after safety review. Mage Armor on allies and Polymorph/True Polymorph on downed bodies are now implemented.
+- Levitate/Enlarge object use and blanket buffs on mechs remain unimplemented after safety review. Mage Armor on allies and Polymorph/True Polymorph/Mist Form on downed bodies are now implemented (Shapechange and Alter Self remain self-only, so a downed caster cannot initiate them).
 - Physical holds reject downed targets. Mind control reaches downed targets. Damage-dealing control spells execute for damage but do not apply their control rider to an already downed victim unless they are mind-control spells.
 - Friendly-building warning was removed entirely.
 - Buildings with hit points are direct projectile targets. Ground blasts can target any visible cell in range where sight applies, including non-walkable wall, tree, item, filth and structure cells, so scenery and unwanted stock can be set ablaze.
