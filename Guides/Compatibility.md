@@ -6,7 +6,7 @@
 
 **RimWorld 1.7** · Core requires Harmony and no DLC. Install only the mods you want with their own dependencies. The integrations below come with Core. Ancestries and Bestiary add content separately.
 
-**[Core v0.4.6](https://github.com/UwU-epic-OwO/RimRealms/releases/tag/v0.4.6)** includes the race powers, Ratkin voices and inventory integration below. Check the version of your own download. Experimental and partial integrations are marked separately.
+**[Core v0.4.7](https://github.com/UwU-epic-OwO/RimRealms/releases/tag/v0.4.7)** includes the race powers, Ratkin voices and inventory integration below. Check the version of your own download. Experimental and partial integrations are marked separately.
 
 <a id="optional-mod-support-in-core"></a>
 

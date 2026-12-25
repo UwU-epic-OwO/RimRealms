@@ -6,7 +6,7 @@
 
 **环世界 1.7** · 核心只需要 Harmony，无需 DLC。按需安装下表中的模组及其前置即可。联动功能内置于核心，「族裔」和「怪物图鉴」是可选内容包。
 
-**[核心 v0.4.6](https://github.com/UwU-epic-OwO/RimRealms/releases/tag/v0.4.6)** 已包含下列种族能力、鼠族语音联动及装备栏适配。实验性兼容和部分适配均在表中单独标注。
+**[核心 v0.4.7](https://github.com/UwU-epic-OwO/RimRealms/releases/tag/v0.4.7)** 已包含下列种族能力、鼠族语音联动及装备栏适配。实验性兼容和部分适配均在表中单独标注。
 
 ## 战斗与装备
 

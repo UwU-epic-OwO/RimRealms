@@ -8,7 +8,7 @@
 
 What if your RimWorld colony was also your D&D party? Give your cook a spellbook, send a Druid to hold the door in bear form, and keep an eye out for raiders who brought their own Cleric.
 
-**[GitHub release v0.4.6](https://github.com/UwU-epic-OwO/RimRealms/releases/tag/v0.4.6) · RimWorld 1.7** [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979) · English and Simplified Chinese. Core requires [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077). [Vanilla Expanded Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013) is optional starting with v0.3.2. No DLC required.
+**[GitHub release v0.4.7](https://github.com/UwU-epic-OwO/RimRealms/releases/tag/v0.4.7) · RimWorld 1.7** [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979) · English and Simplified Chinese. Core requires [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077). [Vanilla Expanded Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013) is optional starting with v0.3.2. No DLC required.
 
 [![Time Stop suspends spells and rifle fire until the caster finishes circling the raiders](Design/Workshop/Showcase/Time-Stop.gif)](https://github.com/UwU-epic-OwO/RimRealms/releases/latest)
 
@@ -22,6 +22,7 @@ What if your RimWorld colony was also your D&D party? Give your cook a spellbook
 
 | What changed in 0.4.x | Where to look |
 | --- | --- |
+| v0.4.7 adds free manual targeting of downed enemies, allies, walls and scenery; Action Surge is six seconds of self haste; fire and lightning ignite RimWorld fires. | [Targeting rules](Design/TargetingRules.md) · [Polish pass](Design/PolishPass.md) |
 | Constitution now contributes vitality per level. Experimental body HP returned in v0.4.6 for saves with the opt-in flag. | [Read the sheet](Guides/Characters.md#base-damage-resistance) · [Check your save](Guides/Combat.md#experimental-health) |
 | Enemies can cast Power Word Kill by default. Lower the hostile cap to rank 6 to exclude it. | [Raid settings](Guides/Combat.md#adjusting-raid-difficulty) |
 | Class levels affect pawn value. Disabling classes for colony slaves permanently clears their class progress. | [Recruitment and wealth](Guides/Characters.md#recruitment-and-colony-wealth) |

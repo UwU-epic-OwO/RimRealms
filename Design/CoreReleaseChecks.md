@@ -2,6 +2,16 @@
 
 Test target is RimWorld 1.7.5041 on Windows. The shipping build excludes the test components. Keep saves, game logs, mod settings, XML snapshots and test profiles out of version control. Run destructive gameplay probes only in disposable profiles.
 
+## v0.4.7 regression checks
+
+Release scope: Action Surge self haste, duplicate-autocast guards, bilingual Extra Attack coverage, and expanded manual spell targeting. Full details are in [PolishPass.md](PolishPass.md) and [TargetingRules.md](TargetingRules.md).
+
+- Runtime `-rimdndclass -rrfixes` in the English disposable profile passed: duplicate Hold Person/Chill Touch skips; Action Surge usability without drafting, six-second stat profile, expiry, no extra attack and preserved job; downed enemy damage; downed Bless; Haste on downed ally with caster/beneficiary separation and concentration end; Mage Armor on non-classed ally; no Haste stacking; Polymorph on downed willing ally; Shatter/Fireball wall aim; Disintegrate breach site; Fire Bolt/Scorching Ray persistent building target; actual Lightning Bolt structural damage; no friendly-building warning; downed mind control (Command, Charm Person), physical-hold rejection and damaging-control execution; fire/lightning ignition registry.
+- The same probe was run earlier in the Simplified Chinese fixture and passed all Extra Attack labels and updated Action Surge description/policy translations while running the feature checks.
+- Release build, `Tests/Check.ps1`, `Tests/Localization.ps1` and clean smoke compilation passed after final changes.
+- `Tests/Preparation.ps1` had a stale reflection-arity failure earlier in this release cycle and was repaired separately in commit `6cbb157`; final packaging reruns the module validation.
+- Known fixture gap: the inherited `ProbeSharedReaction` Counterspell assertion still failed when invoked alone in the old UMDCheck disposable profile. The new duplicate-autocast checks use a standalone probe and do not mask that unrelated fixture failure.
+
 ## v0.4.6 regression checks
 
 The [health guide](../Guides/Combat.md#experimental-health) explains how to identify an opted-in save. Preserve the original colony before testing. The revised release checked one damaged arm through these transitions.
