@@ -38,7 +38,7 @@ internal sealed class ClassOverview
         foreach(string name in known)
         {
             string state=DisplayText.Get($"Tier {tier}")+(Build.IsExpert(name)?"   ·   Expertise ×2":"   ·   Trained");
-            string detail=planner.Describe(name,tier*(Build.IsExpert(name)?2:1));
+            string detail=ClassWindow.TrainingRole(name)+"\n"+planner.Describe(name,tier*(Build.IsExpert(name)?2:1));
             if(baseTier<5)detail+="\n"+DisplayText.Get($"At character level {baseTier*4+1}")+"   ·   "+planner.Describe(name,(tier+1)*(Build.IsExpert(name)?2:1));
             proficiencies.Add(1,FeatureArt.Training,name,detail,state,Gold);
         }
@@ -46,7 +46,7 @@ internal sealed class ClassOverview
         foreach(string name in all.SelectMany(Progression.Trainings).Distinct().Except(known))
         {
             string teachers=string.Join(", ",all.Where(c=>Progression.Trainings(c).Contains(name)));
-            proficiencies.Add(1,FeatureArt.Training,name,planner.Describe(name,tier)+"\nOffered by "+teachers,$"Untrained   ·   Tier {tier} preview",Theme.Muted);
+            proficiencies.Add(1,FeatureArt.Training,name,ClassWindow.TrainingRole(name)+"\n"+planner.Describe(name,tier)+"\nOffered by "+teachers,$"Untrained   ·   Tier {tier} preview",Theme.Muted);
         }
     }
 

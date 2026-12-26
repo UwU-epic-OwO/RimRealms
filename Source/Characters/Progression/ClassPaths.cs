@@ -165,7 +165,7 @@ public sealed partial class ClassWindow
                 if(decision.Expertise)
                 {
                     bool none=earned || (i==Next && hasClass && Decision==null && !Build.NeedsTraining(c));
-                    if(selection!="")Add(29,"Expertise",selection+"   ·   "+ExpertiseText(selection));
+                    if(selection!="")Add(29,"Expertise",selection+"   ·   "+ExpertiseText(selection,i));
                     else Add(29,decision.Title,none?"You already have expertise in every eligible proficiency.":"Double one trained proficiency, including its future tier increases. Each proficiency can gain expertise once.");
                 }
                 else if(selection=="")Add(29,decision.Title,"Choose one of "+string.Join(", ",decision.Options)+".");

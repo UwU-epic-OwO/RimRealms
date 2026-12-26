@@ -171,22 +171,24 @@ public sealed partial class ClassWindow
         if(y>4) Rule(5,y,w-10);
         string title=step switch{
             Step.Feat=>Rank==19?"Epic boon":"Feat or ability points",Step.Feature=>Decision.Title,Step.Subclass=>"Choose a subclass",Step.Class=>entered==0?"Choose your class":"Choose a class",
-            Step.Future=>$"Plan level {editing}",Step.Style=>"Fighting style",Step.Training=>"Training",
+            Step.Future=>$"Plan level {editing}",Step.Style=>"Fighting style",Step.Training=>DisplayText.Get("Training")+"    ×"+Build.NextTrainingTier(path),
             _=>AtCap?"Class history":"Level rewards"};
         TextAt(12,y+7,w-18,34,title,Gold,TextAnchor.MiddleLeft,true);
         string subtitle=selecting ? (step==Step.Future?"Forecast only. No XP is spent.":entered==0?"Pick your first rank.":"Choose the class to advance.") :
             step==Step.Review ? (AtCap?"No more ranks available.":"Review your level rewards.") :
-            step==Step.Subclass?"Select a path to preview its features.":step==Step.Feat?"Choose one. Filter by name, effect or score.":step==Step.Training?"Choose a new proficiency.":step==Step.Feature && Decision.Expertise?"Double one trained proficiency." :
+            step==Step.Subclass?"Select a path to preview its features.":step==Step.Feat?"Choose one. Filter by name, effect or score.":step==Step.Feature && Decision.Expertise?"Double one trained proficiency." :
             step==Step.Feature && Decision.Subclass=="Battle Master"?"First maneuver · learn two more in Martial.":"Choose one benefit.";
-        TextAt(13,y+41,w-18,25,subtitle,Theme.Muted);
-        y+=73;
+        if(step!=Step.Training)TextAt(13,y+41,w-18,25,subtitle,Theme.Muted);
+        y+=step==Step.Training?41:73;
         if(step==Step.Training)
         {
+            string scale="RR_TrainLevels".Translate();
             Text.Font=GameFont.Small;
             Text.WordWrap=true;
-            float lines=Text.CalcHeight(DisplayText.Get(Scaling),w-26);
-            Paragraph(new Rect(13,y,w-26,lines),Scaling,Gold);
-            y+=lines+12;
+            float lines=Text.CalcHeight(scale,w-26);
+            Paragraph(new Rect(13,y,w-26,lines),scale,Gold);
+            TooltipHandler.TipRegion(new Rect(13,y,w-26,lines),DisplayText.Get(Scaling));
+            y+=lines+6;
         }
         float foot=selecting ? (hasClass||step==Step.Future ? 49:0) : AtCap?0:NeedsSubclass&&Decision!=null&&Build.NeedsTraining(path)?136:103;
         float height=Math.Max(65,h-y-foot);
@@ -216,7 +218,7 @@ public sealed partial class ClassWindow
                 }
                 else if(step==Step.Feature && Decision.Expertise){
                     string name=options[j];
-                    if(Item(ref r,29,name,ExpertiseText(name),pick==name,true)){PickFeature(name);break;}
+                    if(TrainingItem(ref r,Build,name,true,pick==name)){PickFeature(name);break;}
                 }
                 else if(step==Step.Feature){
                     var opt=ClassCatalog.Choice(options[j]);
@@ -239,8 +241,9 @@ public sealed partial class ClassWindow
                 {
                     var g=step==Step.Style?Gift.Style:Gift.Training;
                     string value=options[j];
-                    string description=step==Step.Style?Stats(ClassCatalog.Choice(value)):Describe(value,Build.TrainingTier(Next));
-                    if(Item(ref r,-1,value,description,Selection(Next,g)==value,true))
+                    bool chosen=Selection(Next,g)==value;
+                    if(g==Gift.Training?TrainingItem(ref r,Build,value,false,chosen):
+                        Item(ref r,-1,value,Stats(ClassCatalog.Choice(value)),chosen,true))
                     {
                         Choose(g,value);Inspect(Next,g);
                         break;

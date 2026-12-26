@@ -14,6 +14,7 @@ public sealed partial class OriginComp
         var savedOrigin = origin;
         var paths = Enum.GetValues<PathClass>();
         var names = new HashSet<string>(Effects.All.Keys) { "WorkSpeedGlobal", "SmoothingSpeed" };
+        names.UnionWith(Progression.Skills.SelectMany(Progression.TrainingStats).Select(pair=>pair.Key));
         foreach (var path in paths)
             foreach (var option in ClassCatalog.Options(path))
                 foreach (var feature in ClassCatalog.For(path,option))

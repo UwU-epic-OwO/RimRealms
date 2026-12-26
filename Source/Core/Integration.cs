@@ -3,6 +3,7 @@ using Verse;
 using UnityEngine;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace RimDND;
 
@@ -205,7 +206,9 @@ internal static class Registry
             stat.parts = stat.parts == null ? new() : new(stat.parts);
             stat.parts.Add(new AttributePart { parentStat = stat, effect = pair.Value });
         }
-        foreach (string id in new[]{"WorkSpeedGlobal","SmoothingSpeed"})
+        // Class-only stats do not have an attribute rule or an AttributePart.
+        var trainingStats=Progression.Skills.SelectMany(Progression.TrainingStats).Select(pair=>pair.Key);
+        foreach(string id in trainingStats.Append("WorkSpeedGlobal").Except(Stats.Keys))
         {
             var stat=DefDatabase<StatDef>.GetNamed(id);
             stat.parts=stat.parts==null ? new() : new(stat.parts);

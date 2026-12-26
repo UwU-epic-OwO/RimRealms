@@ -440,7 +440,12 @@ public sealed class ClassPart : StatPart
     public override void TransformValue(StatRequest req,ref float val)
     {
         if(req.Thing is not Pawn pawn || pawn.GetComp<OriginComp>() is not OriginComp c)return;
-        val*=(float)Factor(pawn,c);
+        double factor=Factor(pawn,c);
+        if(TrainingPreview.TryFactor(pawn,parentStat,out double projected)){
+            double live=c.Active && !c.LostTraining?c.Build.TrainingFactor(parentStat.defName):1;
+            factor=factor/live*projected;
+        }
+        val*=(float)factor;
         var (bonus,penalty)=Accuracy(pawn,c);
         val=val+bonus+penalty;
     }

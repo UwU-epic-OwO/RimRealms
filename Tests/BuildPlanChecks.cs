@@ -24,6 +24,72 @@ public sealed partial class OriginComp
         }
         return plan;
     }
+    // Preview only the training change. Use the same actor, class features,
+    // work restrictions and attributes for the preview and committed result.
+    void ProbeTrainingValues(Action<bool,string> check){
+        var original=build;
+        try{
+            foreach(string name in Progression.Skills){
+                var stats=Progression.TrainingStats(name).ToArray();
+                check(stats.Length>0 && stats.All(x=>Registry.Affected.Any(s=>s.defName==x.Key)),
+                    "Proficiency maps to registered RimWorld stats for "+name);
+            }
+            var rogue=new Progression{XP=355000};
+            var pending=TrainingPreview.Compare(Caster,rogue,1,"Investigation","Investigation",true,"");
+            var trained=new Progression();
+            check(trained.Take(PathClass.Wizard,"Investigation","","") &&
+                pending.SequenceEqual(TrainingPreview.Compare(Caster,trained,1,"","Investigation",true,"")) && rogue.Level==0,
+                "First-level expertise previews the pending proficiency as already trained");
+            for(int n=1;n<=7;n++){
+                int projected=rogue.NextTrainingTier(PathClass.Rogue);
+                if(n==7)check(rogue.NextTrainingTier(PathClass.Wizard)==2 && projected==3,
+                    "Reliable Talent applies only when taking Rogue 7");
+                check(rogue.Take(PathClass.Rogue,n==1?"Investigation":"","",n==3?"Thief":"") &&
+                    rogue.TrainingTier(n)==projected,"Projected tier matches committed Rogue "+n);
+            }
+            build=new Progression{XP=355000};
+            for(int n=1;n<=5;n++){
+                check(build.Take(PathClass.Wizard,n==1?"Medicine":"","",n==3?"Evocation":"",null,n==4?"Skill Expert":""),
+                    "Wizard training fixture "+n);
+            }
+            check(build.SetGrant("Origin","Skilled") && build.SetGrant("Skilled 1","Scouting") &&
+                build.SetGrant("Skilled 2","Scholarship") && build.SetGrant("Skilled 3","Arcana"),
+                "Preview begins with existing trap protection and research training");
+            Invalidate();
+            foreach(string grant in new[]{"Skill Expert","Expertise"}){
+                var prior=build;
+                string record=prior.Pack();
+                var candidate=Progression.Unpack(record);
+                check(candidate.SetGrant(grant,"Investigation"),"Preview "+grant+" on Investigation");
+                string rows=string.Join("\n",TrainingPreview.Compare(Caster,prior,prior.TrainingTier(prior.Level),"","Investigation",grant=="Expertise","").Select(line=>line.ToString()));
+                check(rows.Contains("→") && rows.Contains(DefDatabase<StatDef>.GetNamed("PawnTrapSpringChance").LabelCap.ToString()) &&
+                    !rows.Contains("RR_Train"),"Projection contains localized stat changes for "+grant);
+                int changed=0;
+                foreach(string key in new[]{"PawnTrapSpringChance","ResearchSpeed","HackingStealth","HuntingStealth"}){
+                    var stat=DefDatabase<StatDef>.GetNamedSilentFail(key);
+                    check(stat!=null && Registry.Affected.Contains(stat),"Registered training stat "+key);
+                    if(stat.Worker.IsDisabledFor(Caster))continue;
+                    float before=Caster.GetStatValue(stat);
+                    float preview=TrainingPreview.Value(Caster,stat,candidate.TrainingFactor(key));
+                    check(build==prior && build.Pack()==record && Caster.GetStatValue(stat)==before,
+                        "Preview leaves character record and live value unchanged for "+key);
+                    build=candidate;
+                    Invalidate();
+                    float actual=Caster.GetStatValue(stat);
+                    check(Math.Abs(actual-preview)<.0001f,$"{grant} {key} projected {preview}, applied {actual}");
+                    if(key=="HuntingStealth")check(before==actual,"Investigation does not duplicate Scouting's hunting bonus");
+                    else if(Math.Abs(actual-before)>.0001f)changed++;
+                    build=prior;
+                    Invalidate();
+                }
+                check(changed>0,"Preview checked an effective "+grant+" change");
+                build=candidate;
+                Invalidate();
+            }
+            check(TrainingPreview.Compare(Caster,build,build.TrainingTier(build.Level),"","Investigation",false,"Investigation").All(line=>line.direction==0),
+                "Keeping the same expert training changes no stats");
+        }finally{build=original;Invalidate();}
+    }
     internal void ProbeBuildPlans(Action<bool,string> check){
         var p=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist,Faction.OfPlayer,
             tile:Caster.Map.Tile,forceGenerateNewPawn:true,canGeneratePawnRelations:false,fixedBiologicalAge:25,
@@ -31,6 +97,8 @@ public sealed partial class OriginComp
         GenSpawn.Spawn(p,CellFinder.RandomClosewalkCellNear(Caster.Position,Caster.Map,6),Caster.Map);
         try{
             var c=p.GetComp<OriginComp>();
+            c.ProbeTrainingValues(check);
+            c.ProbeRetrainReplay(check);
             check(!c.HasPlan && !c.FollowPlan && c.CurrentPlan==null,"No implicit plan on an unassigned pawn");
             var plan=c.TrialRoute();
             string key="RR Test "+Guid.NewGuid();
@@ -97,6 +165,49 @@ internal sealed partial class BuildPlanWindow
         owner.FollowPlan=true;
     }
     internal void ProbeTab(int index){tab=index;rightScroll=UnityEngine.Vector2.zero;}
+}
+
+public sealed partial class OriginComp
+{
+    void ProbeRetrainReplay(Action<bool,string> check){
+        var d=new Progression{XP=355000};
+        bool Reloads()=>Progression.Unpack(d.Pack()).Pack()==d.Pack();
+        check(d.Take(PathClass.Rogue,"Scouting","","","Scouting") && d.SetGrant("Origin","Skilled") &&
+            d.SetGrant("Skilled 1","Medicine") && d.SetGrant("Skilled 2","Arcana") && d.SetGrant("Skilled 3","Performance"),
+            "Rogue class training precedes Skilled origin grants");
+        d.RetrainPick(1,"Medicine");
+        check(d.PickOptions(1).SequenceEqual(new[]{"Scouting"}) && d.Pick(1)=="Scouting" && Reloads(),
+            "Rogue cannot retrain first expertise onto a later origin grant");
+        d.RetrainSkill(PathClass.Rogue,"Investigation");
+        check(d.Pick(1)=="Investigation" && d.IsExpert("Investigation") && Reloads(),
+            "Class training transfers expertise and survives replay");
+        check(d.Take(PathClass.Bard,"","") && d.Take(PathClass.Bard,"","","","Medicine") &&
+            d.Take(PathClass.Bard,"Diplomacy","","Lore") && d.SetGrant("Lore proficiency","Scholarship"),
+            "Bard can specialize in an earlier origin grant");
+        check(d.PickOptions(3).Contains("Arcana") && !d.PickOptions(3).Contains("Scholarship") &&
+            !d.PickOptions(3).Contains("Diplomacy") && d.SetGrant("Skilled 1","Survival") &&
+            d.Pick(3)=="Survival" && !d.IsExpert("Medicine") && d.IsExpert("Survival") && Reloads(),
+            "Skilled replacement carries Bard expertise without admitting future class or Lore choices");
+        check(d.Take(PathClass.Bard,"","","","","Skill Expert") && d.SetGrant("Score Skill Expert","INT") &&
+            d.SetGrant("Skill Expert","Athletics") && d.SetGrant("Expertise","Athletics") &&
+            d.SetGrant("Skill Expert","Field Engineering") && d.Grant("Expertise")=="Field Engineering" && Reloads(),
+            "Skill Expert can specialize in its own grant and keep expertise on replacement");
+        check(d.SetGrant("Expertise","Scholarship") && d.SetGrant("Lore proficiency","Medicine") &&
+            d.Grant("Expertise")=="Medicine" && d.IsExpert("Medicine") && Reloads(),
+            "Replacing Lore training transfers granted expertise");
+        check(d.Take(PathClass.Fighter,"","Archery") && d.Take(PathClass.Fighter,"","") &&
+            d.Take(PathClass.Fighter,"Athletics","","Champion") && !d.GrantOptions("Expertise").Contains("Athletics") &&
+            !d.SetGrant("Expertise","Athletics") && Reloads(),
+            "Skill Expert cannot depend on a later multiclass training");
+        d=new Progression{XP=355000};
+        for(int rank=1;rank<=19;rank++)
+            if(!d.Take(PathClass.Wizard,rank==1?"Scholarship":"","",rank==3?"Evocation":"",null,rank==19?"Boon of Skill":""))
+                throw new Exception("Boon of Skill fixture at Wizard "+rank);
+        check(d.Take(PathClass.Rogue,"","","","Investigation") && d.PickOptions(20).Contains("Animal Handling"),
+            "Boon of Skill opens all proficiencies for later class expertise");
+        d.RetrainPick(20,"Animal Handling");
+        check(d.IsExpert("Animal Handling") && Reloads(),"Boon-only expertise survives retraining and reload");
+    }
 }
 public sealed partial class GameProbe
 {

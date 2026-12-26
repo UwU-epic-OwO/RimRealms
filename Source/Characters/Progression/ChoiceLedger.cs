@@ -55,6 +55,7 @@ public sealed partial class ClassWindow
     Vector2 grantScroll,optionScroll;
     sealed class GrantRow{
         public string id,label,current;
+        public bool expertise;
         public string[] options;
         public Action<string> apply;
     }
@@ -134,7 +135,7 @@ public sealed partial class ClassWindow
                 "Expertise"=>"Skill Expert  ·  Expertise",_ when key.StartsWith("Score ")=>key.Substring(6)+"  ·  +1",
                 _=>key
             };
-            yield return new GrantRow{id=key,label=label,current=value,options=opts,apply=v=>d.SetGrant(key,v)};
+            yield return new GrantRow{id=key,label=label,current=value,expertise=key=="Expertise",options=opts,apply=v=>d.SetGrant(key,v)};
         }
         if(!revising)yield break;
         if(d.UnclaimedBoon>0)yield return new GrantRow{id="Boon",label="Unclaimed epic boon",current="",
@@ -150,7 +151,7 @@ public sealed partial class ClassWindow
                 yield return new GrantRow{id="Fighter",label=lead+"Style",current=d.Style,
                     options=Progression.Styles.Where(v=>v==d.Style||!d.HasStyle(v)).ToArray(),apply=v=>d.ChangeStyle(i,v)};
             if(d.Pick(i)!="")yield return new GrantRow{id="Pick "+i,label=lead+d.DecisionAt(i).Title,
-                current=d.Pick(i),options=d.PickOptions(i),apply=v=>d.RetrainPick(i,v)};
+                current=d.Pick(i),expertise=d.DecisionAt(i).Expertise,options=d.PickOptions(i),apply=v=>d.RetrainPick(i,v)};
             if(d.IsImprovement(i) || d.FeatAt(i)!="")yield return new GrantRow{id="Feat "+i,
                 label=lead+(d.IsImprovement(i)?"Feat or improvement":"Epic boon"),
                 current=d.FeatAt(i)==""?ClassCatalog.Improvement:d.FeatAt(i),options=d.RetrainFeats(i),
@@ -226,6 +227,7 @@ public sealed partial class ClassWindow
                 float y=0;
                 for(int j=0;j<entries.Length;j++){
                     string v=row.options[j],title=v,description;
+                    bool skill=Progression.Skills.Contains(v);
                     bool enabled=true;
                     int icon=FeatureArt.FeatIcon(v);
                     if(spell){
@@ -248,18 +250,18 @@ public sealed partial class ClassWindow
                         title=v+"    "+before+(enabled?"   →   "+(before+1):"   ·   At limit");
                         description=enabled?ScorePreview(a,before,row.id=="Score Resilient"):"Choose another score or return to the feat list.";
                         icon=FeatureArt.ASI;
-                    }else if(Progression.Skills.Contains(v)){
-                        icon=FeatureArt.Training;
-                        description=Describe(v,d.TrainingTier(d.Level)*(row.id=="Expertise"||row.label.Contains("Expertise")?2:1));
-                    }else{
+                    }else if(skill)description=null;
+                    else{
                         var f=ClassCatalog.Choice(v);
                         if(Progression.Styles.Contains(v))icon=FeatureArt.Style;
                         description=ClassCatalog.Feats.Contains(v)?FeatDescription(v):Stats(f);
                     }
                     if(!draw)entries[j]=new Rect(0,y,rw-20,0);
-                    if(Item(ref entries[j],icon,title,description,row.current==v,enabled)){
+                    if(skill?TrainingItem(ref entries[j],d,v,row.expertise,row.current==v,row.current):
+                        Item(ref entries[j],icon,title,description,row.current==v,enabled)){
                         error="";
                         row.apply(v);
+                        trainingRows.Clear();
                         if(error==""){
                             var next=GrantRows().FirstOrDefault(x=>x.current=="");
                             if(next!=null){grantFilter="";selectedKey=next.id;optionScroll=Vector2.zero;}
@@ -288,7 +290,7 @@ public sealed partial class ClassWindow
             return comp.ChoiceScore(d,a)>=d.AllocationCap(a);
         });
         string status=cappedChoice?"At limit. Choose another feat.":locked?"Undraft and leave combat for 60 seconds.":error!=""?error:pending!=null?"Choose "+pending.label:
-            d.Points+" unspent ability points";
+            "RR_TrainPoints".Translate(d.Points).ToString();
         TextAt(304,fy,rect.width-570,40,status,error!=""?Gold:Theme.Muted,Right);
         TooltipHandler.TipRegion(new Rect(304,fy,rect.width-570,40),DisplayText.Get(status));
         if(Pick(new Rect(rect.width-253,fy,211,40),revising?"Apply changes":TakeLabel,true,"",!locked && pending==null)){

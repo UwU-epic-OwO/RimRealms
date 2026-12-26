@@ -220,13 +220,23 @@ namespace RimDND
             { "Scholarship", new Dictionary<string, int> { { "ResearchSpeed", 4 }, { "ReadingSpeed", 4 } } },
             { "Arcana", new Dictionary<string, int> { { "HackingSpeed", 4 }, { "DrugSynthesisSpeed", 4 } } },
             { "Medicine", new Dictionary<string, int> { { "MedicalTendQuality", 3 }, { "MedicalOperationSpeed", 3 } } },
-            { "Investigation", new Dictionary<string, int> { { "HuntingStealth", 4 }, { "PawnTrapSpringChance", -4 } } },
+            { "Investigation", new() { { "ResearchSpeed", 4 }, { "HackingStealth", 4 }, { "PawnTrapSpringChance", -3 } } },
             { "Archery", new Dictionary<string, int> { { "AimingDelayFactor", -10 } } },
             { "Dueling", new Dictionary<string, int> { { "MeleeDamageFactor", 10 } } },
             { "Survival", new() { {"ForagedNutritionPerDay", 5}, {"PlantWorkSpeed", 4} } },
             { "Diplomacy", new() { {"NegotiationAbility", 6}, {"TradePriceImprovement", 3} } },
             { "Performance", new() { {"SocialImpact", 6}, {"GlobalLearningFactor", 3} } }
         };
+
+        internal static IEnumerable<KeyValuePair<string,int>> TrainingStats(string name)=>bonuses[name];
+
+        // Speed bonuses share a baseline. Each source of risk reduction acts
+        // on the risk left over after the previous source, including expertise.
+        internal static double CombineTraining(string stat,double prior,int percent)=>
+            stat=="PawnTrapSpringChance"?prior*(1+percent/100d):prior+percent/100d;
+        readonly Dictionary<string,double> trainingFactors=new();
+        public double TrainingFactor(string stat)=>trainingFactors.TryGetValue(stat,out var value)?value:1;
+        internal int NextTrainingTier(PathClass path)=>TrainingTier(Level+1)+(path==Rogue && Rank(Rogue)==6?1:0);
 
         public static int Tier(int level)=>level<=0?0:1+(level-1)/4;
         public int TrainingTier(int level)=>Tier(level)+(Rank(Rogue)>=7 && (level>=Level || levels.Take(level).Count(c=>c==Rogue)>=7)?1:0);
@@ -271,18 +281,18 @@ namespace RimDND
             for(int i=1;i<=Level;i++)HitPoints+=HitGain(ClassAt(i),i);
             HitPoints+=ToughVitality+FortitudeVitality;
             void Apply(string stat,int pct)=>factors[stat]=Factor(stat)*(1+pct/100d);
-            var training=new Dictionary<string,int>();
+            trainingFactors.Clear();
             VisitModifiers((stat,pct,group,name,skill)=>{
-                if(skill)training[stat]=training.GetValueOrDefault(stat)+pct;
+                if(skill)trainingFactors[stat]=CombineTraining(stat,TrainingFactor(stat),pct);
                 else Apply(stat,pct);
             },()=>{
-                foreach(var pair in training)Apply(pair.Key,pair.Value);
+                foreach(var pair in trainingFactors)factors[pair.Key]=Factor(pair.Key)*pair.Value;
             });
             // Internal vitality is converted to one damage factor in OriginComp.UnifiedIncomingDamageFactor.
             foreach(string key in new[]{"MeleeCooldownFactor","RangedCooldownFactor"}) factors[key]=Factor(key)/Attacks;
         }
         // Use the same ordered sources for the cache and the inspection panel.
-        // Proficiencies sum into one percentage before later choices multiply it.
+        // Resolve training as a group before multiplying later choices.
         internal void VisitModifiers(Action<string,int,string,string,bool> visit,Action endTraining){
             void Choice(string label,string group){
                 foreach(var pair in ClassCatalog.Choice(label).Changes)visit(pair.Key,pair.Value,group,label,false);
@@ -296,7 +306,7 @@ namespace RimDND
             foreach(var name in KnownSkills){
                 bool expert=IsExpert(name);
                 int scale=TrainingTier(Level)*(expert?2:1);
-                foreach(var pair in bonuses[name])
+                foreach(var pair in TrainingStats(name))
                     visit(pair.Key,pair.Value*scale,expert?"Expertise":"Proficiency",name,true);
             }
             endTraining();

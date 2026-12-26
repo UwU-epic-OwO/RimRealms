@@ -121,6 +121,11 @@ public sealed partial class GameProbe : GameComponent
         void Check(bool ok,string name){if(!ok) throw new Exception(name);Report("OK "+name);}
         void Shot(string name)=>UnityEngine.ScreenCapture.CaptureScreenshot(Path.Combine(dir,name+".png"));
         bool reload=GenCommandLine.CommandLineArgPassed("rimdndreload");
+        if(GenCommandLine.CommandLineArgPassed("rrtrainingpreview")){
+            try{TrainingPreviewFrame(Check,Report,Shot);}
+            catch(Exception e){Report("TRAINING PREVIEW FAIL "+e);UnityEngine.Application.Quit();}
+            return;
+        }
         if(GenCommandLine.CommandLineArgPassed("rrreview")){
             try{ReviewFrame(dir,Check,Report,Shot);}
             catch(Exception e){reviewTimes?.Dispose();Report("REVIEW FAIL "+e);UnityEngine.Application.Quit();}

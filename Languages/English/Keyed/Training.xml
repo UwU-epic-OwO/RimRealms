@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_TrainRoleAthletics>Haul more per trip, mine faster and run deep drills faster.</RR_TrainRoleAthletics>
+  <RR_TrainRoleFieldEngineering>Build, repair and smooth stone more quickly.</RR_TrainRoleFieldEngineering>
+  <RR_TrainRoleScouting>Reduce animal retaliation while hunting and avoid triggering traps.</RR_TrainRoleScouting>
+  <RR_TrainRoleAnimalHandling>Improve your chances of taming and training animals.</RR_TrainRoleAnimalHandling>
+  <RR_TrainRoleScholarship>Finish research, scan for deposits and read books faster.</RR_TrainRoleScholarship>
+  <RR_TrainRoleArcana>Hack terminals faster and synthesize complex drugs more quickly.</RR_TrainRoleArcana>
+  <RR_TrainRoleMedicine>Improve tending quality and shorten operations.</RR_TrainRoleMedicine>
+  <RR_TrainRoleInvestigation>Research and scan faster, make more hacking progress before detection, and avoid traps.</RR_TrainRoleInvestigation>
+  <RR_TrainRoleSurvival>Work crops faster and forage more food on caravans.</RR_TrainRoleSurvival>
+  <RR_TrainRoleDiplomacy>Negotiate more effectively and get better trade prices.</RR_TrainRoleDiplomacy>
+  <RR_TrainRolePerformance>Make a stronger impression in conversation and learn skills faster.</RR_TrainRolePerformance>
+  <RR_TrainUnavailable>Unavailable</RR_TrainUnavailable>
+  <RR_TrainDisabled>Disabled</RR_TrainDisabled>
+  <RR_TrainUnchanged>No change</RR_TrainUnchanged>
+  <RR_TrainBasis>Compares this choice at the same tier on the current pawn. Other level rewards are excluded.</RR_TrainBasis>
+  <RR_TrainRisk>Each trap bonus reduces the remaining risk.</RR_TrainRisk>
+  <RR_TrainLevels>Lv 5 ×2    ·    9 ×3    ·    13 ×4    ·    17 ×5</RR_TrainLevels>
+  <RR_TrainPoints>Ability points left   {0}</RR_TrainPoints>
+  <RR_TrainDouble>Tier {0}   ·   Expertise ×2</RR_TrainDouble>
+</LanguageData>

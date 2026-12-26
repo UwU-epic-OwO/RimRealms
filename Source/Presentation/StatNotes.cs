@@ -24,18 +24,18 @@ internal sealed class StatNotes
         if(value!=0)Row(DisplayText.Get(name),value.ToString("+0;-0"));
     }
     internal void Progression(Progression build,string stat){
-        int skills=0,added=0;
+        int skills=0;
         build.VisitModifiers((key,pct,group,name,skill)=>{
             if(key!=stat || pct==0)return;
             var label=DisplayText.Get(name);
             if(!string.IsNullOrWhiteSpace(group) && group!=name)label=DisplayText.Get(group)+" · "+label;
             if(skill){
-                added+=pct;skills++;
+                skills++;
                 label+=" ×"+(build.TrainingTier(build.Level)*(build.IsExpert(name)?2:1));
             }
             Row(label,Change(pct));
         },()=>{
-            if(skills>1)Row("RR_TrainingSum".Translate(),Change(added));
+            if(skills>1)Row("RR_TrainingSum".Translate(),Change((build.TrainingFactor(stat)-1)*100));
         });
         if(stat is "MeleeCooldownFactor" or "RangedCooldownFactor" && build.Attacks>1)
             Row(DisplayText.Get("Extra Attack"),"÷"+build.Attacks);

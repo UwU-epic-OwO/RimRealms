@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_TrainRoleAthletics>每趟搬运更多物品，加快采矿和深钻速度。</RR_TrainRoleAthletics>
+  <RR_TrainRoleFieldEngineering>加快建造、维修和打磨岩石的速度。</RR_TrainRoleFieldEngineering>
+  <RR_TrainRoleScouting>降低猎物反击和误触陷阱的概率。</RR_TrainRoleScouting>
+  <RR_TrainRoleAnimalHandling>提高驯服和训练动物的成功率。</RR_TrainRoleAnimalHandling>
+  <RR_TrainRoleScholarship>加快研究、扫描矿藏和阅读的速度。</RR_TrainRoleScholarship>
+  <RR_TrainRoleArcana>加快入侵终端和合成复杂药物的速度。</RR_TrainRoleArcana>
+  <RR_TrainRoleMedicine>提高包扎质量，缩短手术时间。</RR_TrainRoleMedicine>
+  <RR_TrainRoleInvestigation>加快研究和矿藏扫描，入侵终端时更晚被发现，并降低误触陷阱的概率。</RR_TrainRoleInvestigation>
+  <RR_TrainRoleSurvival>加快种植和收获，远行时采集更多食物。</RR_TrainRoleSurvival>
+  <RR_TrainRoleDiplomacy>提高谈判能力，争取更有利的交易价格。</RR_TrainRoleDiplomacy>
+  <RR_TrainRolePerformance>交谈时更有感染力，学习技能更快。</RR_TrainRolePerformance>
+  <RR_TrainUnavailable>不可用</RR_TrainUnavailable>
+  <RR_TrainDisabled>已禁用</RR_TrainDisabled>
+  <RR_TrainUnchanged>无变化</RR_TrainUnchanged>
+  <RR_TrainBasis>按角色当前状态和相同训练阶级比较选择前后的数值，不含其他升级奖励。</RR_TrainBasis>
+  <RR_TrainRisk>每项陷阱减免均按剩余触发概率计算。</RR_TrainRisk>
+  <RR_TrainLevels>5 级 ×2    ·    9 级 ×3    ·    13 级 ×4    ·    17 级 ×5</RR_TrainLevels>
+  <RR_TrainPoints>剩余属性点   {0}</RR_TrainPoints>
+  <RR_TrainDouble>{0} 阶   ·   专精 ×2</RR_TrainDouble>
+</LanguageData>
