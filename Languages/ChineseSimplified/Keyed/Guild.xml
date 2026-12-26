@@ -30,7 +30,7 @@
   <RR_NextDue>下次发布还需 {0}</RR_NextDue>
   <RR_PowerReady>佩戴者须保持清醒，且临时生命值少于 30。</RR_PowerReady>
   <RR_Lich>第二场葬礼</RR_Lich>
-  <RR_LichTerms>去年冬天，公会埋葬了一名死灵法师。昨天，他又走回了村子。\n\n在墓穴里找到并摧毁命匣。命匣一碎，{0} 级巫妖就会死亡，永远无法复活。如果先杀死巫妖，他会在两小时后复活。\n\n小心陷阱和骷髅守卫。</RR_LichTerms>
+  <RR_LichTerms>去年冬天，公会埋葬了一名死灵法师。昨天，他又走回了村子。\n\n攻破墓穴中的塑钢密室，摧毁里面的命匣。命匣一碎，{0} 级巫妖就会死亡，永远无法复活。如果先杀死巫妖，他会在两小时后复活。\n\n小心陷阱和骷髅守卫。</RR_LichTerms>
   <RR_BonusBlade>完成可选目标后还可选择黎明誓约。任何人都能使用这把镀银剑。圣武士用它击伤敌人时会额外造成 6 点光耀伤害。</RR_BonusBlade>
   <RR_Retaliate>公会派来一队冒险者报复。他们携带附魔武器和护符。</RR_Retaliate>
   <RR_Reinforce>公会冒险者赶来支援你的殖民地。</RR_Reinforce>

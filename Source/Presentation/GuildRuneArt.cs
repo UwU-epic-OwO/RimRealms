@@ -1,4 +1,5 @@
 using RimWorld;
+using System.Collections.Generic;
 using RimWorld.Planet;
 using UnityEngine;
 using Verse;
@@ -49,27 +50,24 @@ internal static class GuildRuneArt
     internal static bool Visible(Map map,IntVec3 cell)=>map!=null && map==Find.CurrentMap &&
         !WorldRendererUtility.WorldRendered && cell.InBounds(map) && !cell.Fogged(map);
 
-    internal static void Weapon(Pawn pawn,GuildEnchantment gear,Vector3 pos,float angle){
+    // One material per original and hue. Preserve the original texture, alpha,
+    // shader, masks and quality variations. No second sprite or light source.
+    static readonly Dictionary<(Material,Hue),Material> filters=new();
+    internal static Material Tint(Material original,Thing w){
+        if(original==null || w?.ParentHolder is not Pawn_EquipmentTracker holder ||
+           w.TryGetComp<GuildEnchantment>() is not { } gear || (gear.effect==null && gear.level<=0))return original;
+        var pawn=holder.pawn;
         if(!pawn.Spawned || !Visible(pawn.Map,pawn.Position) || pawn.IsPsychologicallyInvisible() ||
            MeleeAppearance.Captured(pawn) || pawn.GetComp<OriginComp>() is
-             {CompositePortrait:true} or {ReplacesPawnArt:true} or {ShowMotion:false})return;
+             {CompositePortrait:true} or {ReplacesPawnArt:true} or {ShowMotion:false})return original;
         var hue=ColorFor(gear.effect);
-        var forward=SpellBursts.Facing(angle);
-        var side=new Vector3(-forward.z,0,forward.x);
-        float phase=(GenTicks.TicksGame+gear.parent.thingIDNumber%120)*.11f;
-        float pulse=.5f+.5f*Mathf.Sin(phase);
-        pos.y+=.035f;
-        Stamp(pos+forward*.08f,hue.sheen,.28f+.1f*pulse,.95f,angle);
-        var tip=pos+forward*(.19f+.13f*pulse);
-        Stamp(tip,hue.flare,.35f,.55f,angle+45);
-        if(hue==flame){
-            for(int i=0;i<3;i++){
-                float t=Mathf.Repeat(phase*.24f+i/3f,1);
-                Stamp(pos+forward*(.35f-i*.21f)+side*(t*.18f),Ink.Fire,.15f*(1-t),.28f*(1-t),angle+65);
-            }
-        }else if(hue==frost){
-            Stamp(tip,hue.flare,.44f,.44f,angle);
+        if(!filters.TryGetValue((original,hue),out var result) || result==null){
+            var color=original.color;
+            var tint=Color.Lerp(Color.white,hue.tint,.36f);
+            result=new Material(original){color=new Color(color.r*tint.r,color.g*tint.g,color.b*tint.b,color.a)};
+            filters[(original,hue)]=result;
         }
+        return result;
     }
 
     internal static void Trail(Thing shot,string effect,Vector3 point,Vector3 axis){
@@ -77,21 +75,21 @@ internal static class GuildRuneArt
         var hue=ColorFor(effect);
         point.y=AltitudeLayer.MoteOverhead.AltitudeFor();
         float angle=axis.AngleFlat();
-        Stamp(point,hue.flare,.39f,.58f,angle);
+        Stamp(point,hue.flare,.24f,.37f,angle);
         var side=new Vector3(-axis.z,0,axis.x);
-        Stamp(point-axis*.46f,hue.sheen,.29f,1.48f,angle);
+        Stamp(point-axis*.46f,hue.sheen,.17f,1.12f,angle);
         if(hue==flame){
             for(int i=0;i<3;i++){
                 float sway=.1f*Mathf.Sin(GenTicks.TicksGame*.45f+shot.thingIDNumber+i*4);
-                Stamp(point-axis*(.48f+.27f*i)+side*sway,i==0?Ink.Gold:Ink.Fire,.17f,.46f,angle+80*sway);
+                Stamp(point-axis*(.48f+.27f*i)+side*sway,i==0?Ink.Gold:Ink.Fire,.11f,.31f,angle+80*sway);
             }
         }else if(hue==frost){
             for(int i=-1;i<=1;i+=2)
-                Stamp(point-axis*.29f+side*(i*.1f),hue.flare,.21f,.74f,angle+20*i);
+                Stamp(point-axis*.29f+side*(i*.1f),hue.flare,.13f,.51f,angle+20*i);
         }else if(hue==drain || hue==blood){
             Stamp(point-axis*.89f+side*.09f,hue.flare,.19f,.25f,angle);
         }else{
-            Stamp(point-axis*.17f,hue.flare,.43f,.27f,angle+45);
+            Stamp(point-axis*.17f,hue.flare,.27f,.17f,angle+45);
         }
     }
 }
@@ -114,13 +112,13 @@ public sealed partial class SpellBursts
         }
         Rand.PushState(now*397 ^ cell.GetHashCode());
         try{
-            var flash=FleckMaker.GetDataStatic(point,map,FleckDefOf.LightningGlow,.94f);
+            var flash=FleckMaker.GetDataStatic(point,map,FleckDefOf.LightningGlow,.62f);
             flash.instanceColor=hue.tint;
             map.flecks.CreateFleck(flash);
-            for(int i=0;i<5;i++){
+            for(int i=0;i<3;i++){
                 var spark=FleckMaker.GetDataStatic(point,map,FleckDefOf.MicroSparksFast,.63f);
                 spark.instanceColor=hue.tint;
-                spark.velocityAngle=now%72+i*72;
+                spark.velocityAngle=now%120+i*120;
                 spark.velocitySpeed=i%2==0?2.6f:1.7f;
                 map.flecks.CreateFleck(spark);
             }

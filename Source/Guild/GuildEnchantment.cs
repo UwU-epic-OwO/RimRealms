@@ -90,6 +90,32 @@ public sealed class GuildEnchantment : ThingComp
         if(readyAt>0 && readyAt>GuildLedger.Now)lines.Add("RR_Gear_Cooldown".Translate((readyAt-GuildLedger.Now).ToStringTicksToPeriod()));
         return string.Join("\n",lines);
     }
+    // The native final value is the projectile's own damage. A rider depends
+    // on the actual wound and cannot be folded into that number unconditionally.
+    internal string DamageExplanation(string projectile){
+        var lines=new List<string>();
+        bool numeric=float.TryParse(projectile,out float amount) && amount>0;
+        if(level>0){
+            amount*=1+.05f*level;
+            lines.Add("RR_Gear_BonusDamage".Translate(level*5)+(numeric?" → "+amount.ToString("0.##"):""));
+        }
+        if(effect!=null){
+            string name=(ember?"RR_RuneEmberDamage":"RR_Gear_"+effect).Translate();
+            if(projectile!=null){
+                float rate=GuildWeaponHit.Rate((ThingWithComps)parent);
+                var (percent,cap)=GuildWeapons.Profile(effect,rate);
+                if(percent>0){
+                    lines.Add(name+"  "+"RR_RuneShotDamage".Translate(percent,cap));
+                    if(numeric)lines.Add("RR_RuneShotExample".Translate(amount.ToString("0.##"),
+                        GuildWeapons.RangedBonus(effect,amount,rate).ToString("0.##")));
+                }
+            }else if(GuildWeapons.MeleeBonus(effect)>0)
+                lines.Add("RR_RuneStrike".Translate(name,GuildWeapons.MeleeBonus(effect)));
+            if(ember)lines.Add("RR_EmberEffect".Translate());
+            else if(Recover(false) is ThingDef rune)lines.Add(rune.description);
+        }
+        return lines.Count==0?"":"\n\n"+string.Join("\n",lines);
+    }
     public override IEnumerable<StatDrawEntry> SpecialDisplayStats(){
         if(parent is Apparel || (level<=0 && effect==null))yield break;
         var report=Details();

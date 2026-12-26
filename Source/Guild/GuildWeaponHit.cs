@@ -1,5 +1,7 @@
 using System;
 using System.Linq;
+using System.Collections.Generic;
+using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
 using HarmonyLib;
 using RimWorld;
@@ -63,12 +65,20 @@ internal sealed class GuildWeaponHit
             if(expose!=null)h.Patch(expose,postfix:Hook(nameof(Save)));
         }
         h.Patch(AccessTools.DeclaredMethod(typeof(PawnRenderUtility),"DrawEquipmentAiming"),
-            postfix:Hook(nameof(DrawWeapon)));
+            transpiler:Hook(nameof(FilterEquipment)));
+        h.Patch(AccessTools.Method(typeof(StatDrawEntry),nameof(StatDrawEntry.GetExplanationText)),
+            postfix:Hook(nameof(DamageReport)));
         h.Patch(AccessTools.DeclaredMethod(typeof(Bullet),"Impact",new[]{typeof(Thing),typeof(bool)}),
             prefix:Hook(nameof(Land)),postfix:Hook(nameof(Landed)));
         Flight(typeof(Projectile));
         if(!ModsConfig.IsActive("CETeam.CombatExtended"))return;
         Flight(AccessTools.TypeByName("CombatExtended.ProjectileCE"));
+        h.Patch(AccessTools.DeclaredMethod(typeof(ThingDef),nameof(ThingDef.SpecialDisplayStats)),
+            postfix:Hook(nameof(AmmoRow)));
+        var platform=AccessTools.TypeByName("CombatExtended.WeaponPlatform");
+        var layers=platform==null?null:AccessTools.DeclaredMethod(platform,"DrawPlatform",
+            new[]{typeof(Matrix4x4),typeof(bool),typeof(int)});
+        if(layers!=null)h.Patch(layers,transpiler:Hook(nameof(FilterPlatform)));
         var bullet=AccessTools.TypeByName("CombatExtended.BulletCE");
         var impact=bullet==null?null:AccessTools.DeclaredMethod(bullet,"Impact",new[]{typeof(Thing)});
         if(impact!=null)h.Patch(impact,prefix:Hook(nameof(LandExtended)),postfix:Hook(nameof(Landed)));
@@ -92,10 +102,66 @@ internal sealed class GuildWeaponHit
         __state.Map.GetComponent<SpellBursts>().RuneImpact("FlameTongue",__state.Cell.ToVector3Shifted());
     }
 
-    static void DrawWeapon(Thing eq,Vector3 drawLoc,float aimAngle,bool __runOriginal){
-        if(!__runOriginal || eq?.ParentHolder is not Pawn_EquipmentTracker holder ||
-           eq.TryGetComp<GuildEnchantment>() is not { } gear || (gear.effect==null && gear.level<=0))return;
-        GuildRuneArt.Weapon(holder.pawn,gear,drawLoc,aimAngle);
+    // CE usually removes the vanilla Damage row in favor of ammo definitions.
+    // Only supply the missing row for a loaded, enchanted gun.
+    static IEnumerable<StatDrawEntry> AmmoRow(IEnumerable<StatDrawEntry> __result,StatRequest req){
+        if(req.Thing is not ThingWithComps w || !w.def.IsRangedWeapon ||
+           w.TryGetComp<GuildEnchantment>() is not { } gear || (gear.effect==null && gear.level<=0))return __result;
+        return AddAmmoDamage(__result,w);
+    }
+    static IEnumerable<StatDrawEntry> AddAmmoDamage(IEnumerable<StatDrawEntry> entries,ThingWithComps w){
+        string label="Damage".Translate().ToString().CapitalizeFirst();
+        bool found=false;
+        foreach(var entry in entries){
+            if(entry.LabelCap==label)found=true;
+            yield return entry;
+        }
+        if(found || w.TryGetComp<CompEquippable>()?.PrimaryVerb is not Verb verb ||
+           !ExtendedCombat.Loaded(verb) || ExtendedCombat.Ammunition(verb) is not ThingDef ammo ||
+           ammo.projectile?.damageDef?.harmsHealth!=true || ammo.projectile.explosionRadius>0f)yield break;
+        var report=new System.Text.StringBuilder();
+        report.AppendLine("Stat_Thing_Damage_Desc".Translate());
+        report.AppendLine();
+        report.AppendLine(ammo.LabelCap);
+        if(ammo.projectile.GetType().GetField("pelletCount")?.GetValue(ammo.projectile) is int count && count>1)
+            report.AppendLine("RR_PerPellet".Translate(count));
+        float amount=ammo.projectile.GetDamageAmount(w,report);
+        yield return new StatDrawEntry(StatCategoryDefOf.Weapon_Ranged,label,amount.ToString("0.##"),report.ToString(),5500);
+    }
+
+    static void DamageReport(StatDrawEntry __instance,StatRequest __0,ref string __result){
+        if(__0.Thing is not ThingWithComps w || !w.def.IsWeapon ||
+           w.TryGetComp<GuildEnchantment>() is not { } gear || (gear.effect==null && gear.level<=0))return;
+        bool ranged=__instance.stat==null && __instance.LabelCap=="Damage".Translate().ToString().CapitalizeFirst();
+        if(!ranged && (w.def.IsRangedWeapon || __instance.stat?.defName is not ("MeleeWeapon_AverageDPS" or "MeleeDamage" or "MeleeDamageAverage")))return;
+        __result+=gear.DamageExplanation(ranged?__instance.ValueString:null);
+    }
+
+    // Leave recoil, pose, flip and scale to the active renderer. Modify only
+    // the material returned for this equipment draw, never the shared graphic.
+    static IEnumerable<CodeInstruction> FilterEquipment(IEnumerable<CodeInstruction> instructions){
+        foreach(var ins in instructions){
+            yield return ins;
+            if(ins.operand is System.Reflection.MethodInfo {Name:"MatSingleFor"} m && m.ReturnType==typeof(Material)){
+                yield return new CodeInstruction(OpCodes.Ldarg_0);
+                yield return CodeInstruction.Call(typeof(GuildRuneArt),nameof(GuildRuneArt.Tint));
+            }
+        }
+    }
+
+    // CE platforms submit separate material/mesh pairs for the gun and attachments.
+    static IEnumerable<CodeInstruction> FilterPlatform(IEnumerable<CodeInstruction> instructions,ILGenerator generator){
+        var layer=generator.DeclareLocal(typeof(int));
+        var draw=AccessTools.Method(typeof(Graphics),nameof(Graphics.DrawMesh),
+            new[]{typeof(Mesh),typeof(Matrix4x4),typeof(Material),typeof(int)});
+        foreach(var ins in instructions){
+            if(!ins.Calls(draw)){yield return ins;continue;}
+            yield return new CodeInstruction(OpCodes.Stloc,layer).MoveLabelsFrom(ins);
+            yield return new CodeInstruction(OpCodes.Ldarg_0);
+            yield return CodeInstruction.Call(typeof(GuildRuneArt),nameof(GuildRuneArt.Tint));
+            yield return new CodeInstruction(OpCodes.Ldloc,layer);
+            yield return ins;
+        }
     }
 
     // Vanilla adds the parabolic offset inside DrawAt. CE supplies its own

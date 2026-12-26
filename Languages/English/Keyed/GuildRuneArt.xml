@@ -3,4 +3,7 @@
   <RR_RunePhysicalDamage>Physical damage bonus</RR_RunePhysicalDamage>
   <RR_RuneEmberDamage>Ember</RR_RuneEmberDamage>
   <RR_RuneShotDamage>+{0}% (max {1})</RR_RuneShotDamage>
+  <RR_RuneShotExample>If {0} physical damage gets through armor, a qualifying hit adds {1} before resistances.</RR_RuneShotExample>
+  <RR_RuneStrike>{0} adds {1} damage per qualifying melee hit.</RR_RuneStrike>
+  <RR_PerPellet>Damage and rune bonuses apply per pellet. This shell fires {0} pellets.</RR_PerPellet>
 </LanguageData>

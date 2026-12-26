@@ -74,7 +74,12 @@ public sealed partial class GuildLedger
         }else if(Now>=rebirth){
             // A destroyed body cannot be resurrected. The vessel supplies a new one.
             if(leader?.Corpse==null && vessel.Map==map){
-                leader=GuildCompany.Spawn(map,CellFinder.RandomClosewalkCellNear(vessel.Position,map,3),
+                // Re-form outside the sealed vault, even when the center is standable.
+                var cell=GenRadial.RadialCellsAround(vessel.Position,8f,false).FirstOrDefault(c=>
+                    c.InBounds(map) && !c.AdjacentTo8WayOrInside(vessel.Position) && c.Standable(map) &&
+                    c.GetFirstPawn(map)==null && c.GetEdifice(map)==null && !c.GetThingList(map).Any(t=>t is Building_Trap));
+                if(cell==default){rebirth=Now+600;return false;}
+                leader=GuildCompany.Spawn(map,cell,
                     Faction.OfAncientsHostile,PathClass.Wizard,level,false,"Necromancer");
                 if(leader!=null)leader.Name=new NameSingle("RR_LichName".Translate());
             }else if(leader?.Corpse?.MapHeld==map)

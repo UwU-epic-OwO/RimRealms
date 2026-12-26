@@ -30,7 +30,7 @@
   <RR_NextDue>New posting in {0}</RR_NextDue>
   <RR_PowerReady>Requires a conscious wearer with fewer than 30 temporary HP.</RR_PowerReady>
   <RR_Lich>The second funeral</RR_Lich>
-  <RR_LichTerms>The guild buried a necromancer last winter. Yesterday he walked back into the village.\n\nFind and destroy the phylactery in his crypt. Breaking it kills the level {0} lich and prevents him from rising again. If you kill him first, you have two hours before he returns.\n\nWatch for traps and skeletal guards.</RR_LichTerms>
+  <RR_LichTerms>The guild buried a necromancer last winter. Yesterday he walked back into the village.\n\nBreach the plasteel vault in his crypt and destroy the phylactery inside. Breaking it kills the level {0} lich and prevents him from rising again. If you kill him first, you have two hours before he returns.\n\nWatch for traps and skeletal guards.</RR_LichTerms>
   <RR_BonusBlade>Complete the optional objective to add Dawn Oath to your choices. Anyone can wield this silvered sword. In a Paladin’s hands it deals 6 extra radiant damage when it wounds an enemy.</RR_BonusBlade>
   <RR_Retaliate>A guild party has come to settle the feud. They carry enchanted weapons and wards.</RR_Retaliate>
   <RR_Reinforce>Guild adventurers have arrived to defend your colony.</RR_Reinforce>

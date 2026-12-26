@@ -203,6 +203,8 @@ public sealed partial class GameProbe
             g.Refresh();
             check(g.stage==GuildStage.Assault && g.leader.Map==map && (soul?g.vessel.Map==map:g.captive.IsPrisoner),"Portal opponents and objective");
             if(soul){
+                check(GenAdj.AdjacentCells.All(d=>(g.vessel.Position+d).GetEdifice(map) is { } wall &&
+                    wall.def==ThingDefOf.Wall && wall.Stuff==ThingDefOf.Plasteel),"Sealed plasteel vault");
                 var lich=g.leader;
                 check(GuildUndead.IsUndead(lich) && Creatures.Of(lich).Is(CreatureType.Undead) &&
                     lich.Drawer.renderer.CurRotDrawMode==RotDrawMode.Dessicated &&

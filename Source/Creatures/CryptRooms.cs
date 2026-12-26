@@ -160,8 +160,13 @@ public sealed class CryptRooms : GenStep
     }
 
     internal static void Fortify(Map map,IntVec3 vessel,int side){
-        // Break both long sight lines from the doors. Intruders can still
-        // circle the screens, disarm the traps or break through the masonry.
+        // Seal the vessel itself. The party needs to breach one segment,
+        // even when it can fire down the corridor or bypass the guards.
+        foreach(var offset in GenAdj.AdjacentCells){
+            var wall=ThingMaker.MakeThing(ThingDefOf.Wall,ThingDefOf.Plasteel);
+            wall.SetFactionDirect(Faction.OfAncientsHostile);
+            GenSpawn.Spawn(wall,vessel+offset,map);
+        }
         foreach(var offset in new[]{new IntVec3(0,0,-2),new IntVec3(-2*side,0,0)})
             GenSpawn.Spawn(ThingMaker.MakeThing(ThingDefOf.Wall,ThingDefOf.BlocksGranite),vessel+offset,map);
         Trap(map,vessel+new IntVec3(side,0,-2));

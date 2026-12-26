@@ -3,4 +3,7 @@
   <RR_RunePhysicalDamage>物理伤害加成</RR_RunePhysicalDamage>
   <RR_RuneEmberDamage>余烬</RR_RuneEmberDamage>
   <RR_RuneShotDamage>+{0}%（上限 {1}）</RR_RuneShotDamage>
+  <RR_RuneShotExample>若护甲减伤后造成 {0} 点物理伤害，符合条件的命中将额外造成 {1} 点伤害，另计抗性。</RR_RuneShotExample>
+  <RR_RuneStrike>{0} 每次符合条件的近战命中额外造成 {1} 点伤害。</RR_RuneStrike>
+  <RR_PerPellet>伤害和符文加成按单颗弹丸计算。每发射出 {0} 颗弹丸。</RR_PerPellet>
 </LanguageData>

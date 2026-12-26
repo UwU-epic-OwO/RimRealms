@@ -28,7 +28,7 @@ internal static class GuildUndead
         var guards=new List<Pawn>();
         var cells=GenRadial.RadialCellsAround(vesselPosition,5f,false).Where(c=>
             c.InBounds(map) && c.Standable(map) && c.GetFirstPawn(map)==null && c.GetEdifice(map)==null &&
-            !c.GetThingList(map).Any(t=>t is Building_Trap) && GenSight.LineOfSight(c,vesselPosition,map,true)).ToList();
+            !c.GetThingList(map).Any(t=>t is Building_Trap) && !c.AdjacentTo8WayOrInside(vesselPosition)).ToList();
         foreach(var offset in GenAdj.CardinalDirections){
             if(cells.Count==0)break;
             var cell=cells.OrderBy(c=>c.DistanceToSquared(vesselPosition+offset*3)).First();
@@ -40,7 +40,7 @@ internal static class GuildUndead
             guard.Name=new NameSingle("RR_BoneSentinel".Translate(guards.Count+1));
             guards.Add(guard);
         }
-        if(guards.Count>0)LordMaker.MakeNewLord(faction,new LordJob_DefendPoint(vesselPosition,5f,12f),map,guards);
+        if(guards.Count>0)LordMaker.MakeNewLord(faction,new LordJob_DefendPoint(guards[0].Position,5f,12f),map,guards);
     }
 
     internal static void Provision(Pawn pawn)=>pawn.Map.GetComponent<GuildProvisions>().Add(pawn);

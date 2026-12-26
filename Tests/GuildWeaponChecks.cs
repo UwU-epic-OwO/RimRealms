@@ -41,6 +41,13 @@ internal static class GuildWeaponChecks
             var rune=gun.TryGetComp<GuildEnchantment>();
             rune.effect="FlameTongue";
             rune.level=2;
+            var req=StatRequest.For(gun);
+            var damage=gun.def.SpecialDisplayStats(req).FirstOrDefault(s=>s.LabelCap=="Damage".Translate().ToString().CapitalizeFirst());
+            if(damage!=null){
+                string report=damage.GetExplanationText(req);
+                check(report.Contains("RR_RuneShotDamage".Translate(20,12).ToString()) && report.Contains("+10%") &&
+                    report.Contains("RR_Gear_FlameTongue".Translate().ToString()),"Native Damage explanation includes enhancement and conditional rune");
+            }else check(ModsConfig.IsActive("CETeam.CombatExtended"),"An unloaded CE weapon may omit projectile damage");
             var card=gun.SpecialDisplayStats().Select(stat=>stat.ValueString).ToArray();
             check(card.Contains("+10%") && card.Contains("RR_RuneShotDamage".Translate(20,12).ToString()),
                 "Assault rifle info card shows both the enhancement and the per-projectile Flame Tongue limit");
