@@ -23,10 +23,20 @@ public sealed partial class OriginComp
     internal void CEFirefight(Action<bool,string> check,Action<string> log){
         check(ExtendedArmor.Enabled,"CE armor active for live firefight");
         var map=Caster.Map;
-        var center=GenRadial.RadialCellsAround(Caster.Position,80,false).First(c=>
+        // Search the whole disposable map for a clear range. Only the exact
+        // firing positions must be standable after clearing the vegetation.
+        bool Open(IntVec3 t)=>!t.Fogged(map) && t.GetFirstPawn(map)==null && t.GetEdifice(map)==null;
+        bool Positions(IntVec3 c){
+            for(int i=0;i<8;i++){
+                if(!(c+new IntVec3(-6,0,2*i-7)).Standable(map) ||
+                   !(c+new IntVec3(6,0,2*i-7)).Standable(map))return false;
+                if(i<4 && !(c+new IntVec3(-7,0,4*i-6)).Standable(map))return false;
+            }
+            return true;
+        }
+        var center=map.AllCells.First(c=>
             c.DistanceToSquared(Caster.Position)>1600 && c.x>15 && c.x<map.Size.x-15 &&
-            c.z>15 && c.z<map.Size.z-15 && CellRect.CenteredOn(c,10,8).All(t=>
-                !t.Fogged(map) && t.Standable(map) && t.GetFirstPawn(map)==null && t.GetEdifice(map)==null));
+            c.z>15 && c.z<map.Size.z-15 && Positions(c) && CellRect.CenteredOn(c,15,15).All(Open));
         var guards=new List<Pawn>();
         var enemies=new List<Pawn>();
         var guns=new List<(Pawn pawn,Verb verb,string shell,Func<int> remaining,int loaded)>();
@@ -40,7 +50,10 @@ public sealed partial class OriginComp
             p.apparel.DestroyAll();
             p.equipment.DestroyAllEquipment();
             p.skills.GetSkill(SkillDefOf.Shooting).Level=16;
-            GenSpawn.Spawn(p,center+new IntVec3(x,0,z),map);
+            var cell=center+new IntVec3(x,0,z);
+            check(cell.Standable(map) && cell.GetEdifice(map)==null && cell.GetRegion(map,RegionType.Set_Passable)!=null,
+                "Valid CE firing position "+cell);
+            GenSpawn.Spawn(p,cell,map);
             if(!pirate)p.drafter.Drafted=true;
             return p;
         }
@@ -63,7 +76,7 @@ public sealed partial class OriginComp
         h.Patch(armor,postfix:new HarmonyMethod(typeof(OriginComp),nameof(ObserveCEImpact)));
         Rand.PushState(46162);
         try{
-            foreach(var cell in CellRect.CenteredOn(center,10,8))
+            foreach(var cell in CellRect.CenteredOn(center,15,15))
                 foreach(var plant in cell.GetThingList(map).OfType<Plant>().ToList())plant.Destroy();
             for(int i=0;i<8;i++){
                 int row=2*i-7;

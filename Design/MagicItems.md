@@ -65,4 +65,10 @@ Each side has twelve pawns wearing lamellar armor with a +2 enhancement except i
 
 Compare CE magazine expenditure times pellet count against launches. Compare each eligible contact's scale against the configured burst and pellet count. A killing blow has no living victim left for the extra effect. Fractional damage is rolled per contact, so the expected and rolled totals can differ. Final damage can be lower still. These tests measure proc behavior, not relative weapon balance.
 
-**Observed on RimWorld 1.7.5041.** The mixed fights completed without game errors in both profiles. The CE Guns USAS-12 stress test launched 1,008 pellets from 112 shells and delivered 36 bonus fire wounds from 190 qualifying hits. The control launched 576 pellets from 64 shells with zero bonus wounds. Both stress logs reported null references in CombatExtended.SuppressionUtility.GetCoverPositionFrom during projectile ticks. The same error occurred in an earlier encounter with cover. The test establishes that the exception can occur without enchanted equipment. It does not establish the root cause or isolate CE from other loaded mods. Retest after CE changes and exclude affected fights from damage balance comparisons.
+### Suppression regression
+
+On RimWorld 1.7.5041 the initial USAS-12 probe checked an 8 by 8 area around (150, 97), then placed its west firing line at x = 145. The last pawn spawned on the industrial component deposit at (145, 102). CE's cover search tried to read neighbors of a missing region. A trace before and immediately after spawning identified the same blocked cell. No movement or spell was required to reproduce it. Discard those earlier stress measurements.
+
+The firing field now includes both lines and every row. Check each position after the preparation ticks and check all pawns again before starting combat. The corrected unenchanted control completed with 1,170 pellets and more than 300 cover searches before enabling the compatibility guards.
+
+In normal play, ExtendedSuppression declines smoke requests for off-map pawns and pawns without the suppression component. It declines cover searches without a valid passable region. The `-rrplain` probe checks a rock cell and invokes both CE methods on a despawned fighter after the battle. The guards leave CE's suppression calculation, target selection and smoke jobs intact.

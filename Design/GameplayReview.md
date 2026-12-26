@@ -6,6 +6,7 @@ Read [Core architecture](CoreArchitecture.md) for ownership and build instructio
 
 | Earlier work | What can go wrong | Check before merging |
 | --- | --- | --- |
+| Firing field dimensions | The three-argument CellRect.CenteredOn uses full width and height. An 8 by 8 check missed the entire firing line five cells west and allowed a pawn to spawn in rock. | Run `-rrguild -rrplain` with CE Guns. Assert all starting cells are inside the checked area, walkable and in a passable region. Confirm that the off-map smoke and cover requests fail safely. |
 | Live shotgun coverage | A simulation can keep ticking after CE throws during a cover search, and a lethal slug may leave no target for a bonus wound. A gun used in melee can also skew the pellet totals. | Use the [firefight profiles](MagicItems.md#live-firefights) with passable lanes, prepared cover and an assault group. Check the full log, magazine use and qualifying contacts. |
 | Waking a group | A job change can rebuild FreeColonistsSpawned while an alarm loops through it. | Snapshot the list before waking sleepers. Run the Warning checks after the equipment jobs and verify the raid alarm completes. |
 | Weapon ownership in flight | Looking up the current weapon at impact can give an arrow the wrong enchantment, even when both bows share a def. | Run the [modded equipment sequence](MagicItems.md#regression-sequence) with and without CE. Exchange weapons before impact and check the actual wound. |

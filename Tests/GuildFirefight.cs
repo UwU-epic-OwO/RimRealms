@@ -47,6 +47,22 @@ internal static class GuildFirefight
             else if(__instance is Pawn { Dead:true } || !__instance.Spawned)g.lethal++;
         }
     }
+    static void CheckSuppression(Map map,Pawn pawn,Action<bool,string> check){
+        var utility=AccessTools.TypeByName("CombatExtended.SuppressionUtility");
+        var help=AccessTools.DeclaredMethod(utility,"TryRequestHelp");
+        var cover=AccessTools.DeclaredMethod(utility,"GetCoverPositionFrom");
+        check(ExtendedSuppression.HasRegion(map,pawn.Position),"Valid cover search cell");
+        var rock=map.listerThings.AllThings.First(t=>t.def.defName=="MineableComponentsIndustrial");
+        check(!ExtendedSuppression.HasRegion(map,rock.Position),"Solid rock has no passable region");
+        // Remove a real fighter only after the measurements. A stale CE callback
+        // must not search for smoke or cover using its former map position.
+        var prior=pawn.Position;
+        pawn.DeSpawn();
+        check(!(bool)help.Invoke(null,new object[]{pawn}),"Off-map smoke request declined");
+        var args=new object[]{pawn,prior,10f,prior};
+        check(!(bool)cover.Invoke(null,args) && (IntVec3)args[3]==IntVec3.Invalid,"Off-map cover request declined");
+    }
+
     internal static void Run(Map map,Action<bool,string> check,Action<string> log){
         bool ce=ModsConfig.IsActive("CETeam.CombatExtended");
         bool rapid=GenCommandLine.CommandLineArgPassed("rrrapid");
@@ -54,10 +70,16 @@ internal static class GuildFirefight
         bool usas=GenCommandLine.CommandLineArgPassed("rrusas") || control;
         if(usas && !ce)throw new InvalidOperationException("USAS requires CE Guns");
         var h=new Harmony("rimrealms.test.guildfirefight");
+        // The three-argument CenteredOn takes full dimensions. Include every
+        // firing position and the cover, then recheck after the settling ticks.
+        const int offset=5, rows=12;
+        static CellRect Field(IntVec3 c)=>CellRect.CenteredOn(c,2*offset+1,rows);
+        static bool Clear(IntVec3 c,Map map)=>c.InBounds(map) && !c.Fogged(map) && c.Standable(map) &&
+            c.GetFirstPawn(map)==null && c.GetEdifice(map)==null;
         var center=GenRadial.RadialCellsAround(map.mapPawns.FreeColonistsSpawned.First().Position,76,false)
             .First(c=>(!usas || c.DistanceToSquared(map.mapPawns.FreeColonistsSpawned.First().Position)>1600) &&
                 c.x>14 && c.x<map.Size.x-14 && c.z>14 && c.z<map.Size.z-14 &&
-                CellRect.CenteredOn(c,8,8).All(t=>!t.Fogged(map) && t.Standable(map) && t.GetFirstPawn(map)==null && t.GetEdifice(map)==null));
+                Field(c).All(t=>Clear(t,map)));
         teams=new();
         var groups=new Dictionary<string,Group>();
         var magazines=new List<(Group group,int loaded,Func<int> remaining)>();
@@ -75,7 +97,7 @@ internal static class GuildFirefight
             h.Patch(contact,prefix:new HarmonyMethod(typeof(GuildFirefight),nameof(StartContact)),
                 finalizer:new HarmonyMethod(typeof(GuildFirefight),nameof(EndContact)));
             Observe(typeof(Thing),"TakeDamage",nameof(Wound));
-            foreach(var cell in CellRect.CenteredOn(center,8,8))
+            foreach(var cell in Field(center))
                 foreach(var plant in cell.GetThingList(map).OfType<Plant>().ToList())plant.Destroy();
             // Give both squads cover and allow the map to refresh regions after setup.
             // Run the automatic-shotgun stress case in open ground.
@@ -85,11 +107,14 @@ internal static class GuildFirefight
                 GenSpawn.Spawn(ThingMaker.MakeThing(ThingDef.Named("Barricade"),ThingDefOf.Steel),center+new IntVec3(x,0,z),map);
             }
             for(int tick=0;tick<120;tick++)Find.TickManager.DoSingleTick();
-            for(int side=0;side<2;side++)for(int row=0;row<12;row++){
+            for(int side=0;side<2;side++)for(int row=0;row<rows;row++){
                 var p=PawnGenerator.GeneratePawn(new PawnGenerationRequest(side==0?PawnKindDefOf.Colonist:PawnKindDefOf.Pirate,
                     side==0?Faction.OfPlayer:Faction.OfPirates,tile:map.Tile,forceGenerateNewPawn:true,forceNoGear:true,
                     canGeneratePawnRelations:false,mustBeCapableOfViolence:true,fixedBiologicalAge:25));
-                GenSpawn.Spawn(p,center+new IntVec3(side==0?-5:5,0,row-6),map);
+                var spot=center+new IntVec3(side==0?-offset:offset,0,row-rows/2);
+                if(!Field(center).Contains(spot) || !Clear(spot,map) || spot.GetRegion(map,RegionType.Set_Passable)==null)
+                    throw new InvalidOperationException("Invalid firing position "+spot);
+                GenSpawn.Spawn(p,spot,map);
                 if(side==0)p.drafter.Drafted=true;
                 p.skills.GetSkill(SkillDefOf.Shooting).Level=17;
                 bool rifle=!usas && row%3==0;
@@ -116,6 +141,8 @@ internal static class GuildFirefight
                         throw new InvalidOperationException("Wrong CE load for "+ammo.defName);
                 }
             }
+            check(teams.Count==2*rows && teams.Keys.All(p=>p.Spawned && p.Position.Walkable(map) &&
+                p.Position.GetRegion(map,RegionType.Set_Passable)!=null),"All shooters spawned on passable ground "+Field(center));
             LordMaker.MakeNewLord(Faction.OfPirates,new LordJob_AssaultColony(Faction.OfPirates,false,false,false,false,false),map,
                 teams.Keys.Where(p=>p.Faction==Faction.OfPirates).ToList());
             bool Up(Pawn p)=>p.Spawned && !p.Downed && !p.Dead;
@@ -146,6 +173,7 @@ internal static class GuildFirefight
                 if(usas)check(g.burst*g.pellets==27,"USAS combines three shells with nine pellets each");
                 if(ce)check(magazines.Where(x=>x.group==g).Sum(x=>x.loaded-x.remaining())*g.pellets==g.shots.Count,"Magazine matches launches "+g.name);
             }
+            if(control)CheckSuppression(map,teams.Keys.First(Up),check);
         }finally{
             foreach(var m in hooks)h.Unpatch(m,HarmonyPatchType.All,h.Id);
             Rand.PopState();
