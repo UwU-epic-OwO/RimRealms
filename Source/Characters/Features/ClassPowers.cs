@@ -185,18 +185,20 @@ public sealed partial class OriginComp
             BlockImpact(ref dinfo, ref absorbed, ref spells.shield,"Shield");
     }
 
+    static float ReduceImpact(ref DamageInfo hit,ref bool absorbed,float limit){
+        float block=Math.Min(limit,hit.Amount);
+        absorbed=block>=hit.Amount;
+        hit.SetAmount(hit.Amount-block);
+        return block;
+    }
     void BlockImpact(ref DamageInfo hit,ref bool absorbed,ref float remaining,string label="Ward")
     {
-        float block = Math.Min(remaining,hit.Amount);
-        remaining -= block;
-        absorbed = block >= hit.Amount;
-        hit.SetAmount(hit.Amount-block);
-        if (!Caster.Spawned)return;
+        float block=ReduceImpact(ref hit,ref absorbed,remaining);
+        remaining-=block;
+        if (block<=0 || !ShowMotion)return;
         bool broken=remaining<=0;
-        bool audible=broken || PowerTick-lastWardSound>=10;
-        Cue(broken?BattleCue.Break:BattleCue.Block,audible);
-        if(audible)lastWardSound=PowerTick;
-        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get(broken?$"{label} broken · −{block:0.#}":$"Blocked {block:0.#}"));
+        ImpactProtection(label=="Shield"?GuardLayer.Shield:GuardLayer.Ward,broken,hit.Instigator);
+        MartialLabel(broken?$"{label} broken · −{block:0.#}":$"Blocked {block:0.#}");
     }
 
 }

@@ -12,7 +12,10 @@ public sealed partial class OriginComp
     // distinct from both a successful hostile effect and a resisted one.
     static BattleCue ControlCue(string id,bool attempted,bool resisted)=>
         !attempted ? BattleCue.Refraction : resisted ? BattleCue.Block :
-        id=="sequester" ? BattleCue.Refraction : BattleCue.Curse;
+        id switch{
+            "sequester"=>BattleCue.Refraction,"slow"=>BattleCue.Drag,
+            "holdMonster"=>BattleCue.Shackle,_=>BattleCue.Curse
+        };
 }
 
 public sealed partial class SpellBursts

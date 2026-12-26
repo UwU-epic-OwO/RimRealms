@@ -131,6 +131,8 @@ public sealed partial class SpellBursts : MapComponent
         DrawAreas(visible);
         DrawSpreads(visible);
         DrawExchanges(visible);
+        DrawDefenses(visible);
+        DrawSignatures(visible);
         DrawReleases(visible);
         DrawFields(visible);
         DrawPassages(visible);

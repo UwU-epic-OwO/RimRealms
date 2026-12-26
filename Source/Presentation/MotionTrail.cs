@@ -19,10 +19,13 @@ public sealed partial class OriginComp
 
     void DrawMotionTrail(){
         var p=Caster;
-        if(!(Hasted || Surging || StillTime.MovingInTime(p) ||
-                stepReady>PowerTick+180 && MonkAgile || shiftReady>PowerTick+180 ||
-                withdrawUntil>PowerTick || Running(PathClass.Rogue) || pounceUntil>PowerTick && Raging) ||
-               !ShowMotion || p.Downed || HasForm || PortraitSource!=null){
+        // Keep entry and expiry on one predicate. A Haste-only caller used to
+        // prevent the first frame of Step, Shift, retreat and pounce.
+        bool moving=Hasted || Surging || StillTime.MovingInTime(p) ||
+            stepReady>PowerTick+180 && MonkAgile || shiftReady>PowerTick+180 ||
+            withdrawUntil>PowerTick || Running(PathClass.Rogue) || pounceUntil>PowerTick && Raging;
+        if(!moving && motionTrail==null)return;
+        if(!moving || !ShowMotion || p.Downed || HasForm || PortraitSource!=null || MeleeAppearance.Captured(p)){
             motionTrail=null;
             trailCount=trailHead=0;
             return;

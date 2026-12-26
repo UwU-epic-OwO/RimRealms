@@ -17,12 +17,13 @@ public sealed partial class SpellBursts
             BattleCue cue=!applied?BattleCue.Block:id switch{
                 "armor" or "falseLife"=>BattleCue.Raise,
                 "haste"=>BattleCue.Haste,
-                "hold" or "enfeeble" or "drain" or "chill" or "blight" or "inflict"=>BattleCue.Curse,
+                "hold"=>BattleCue.Shackle,
+                "enfeeble" or "drain" or "chill" or "blight" or "inflict"=>BattleCue.Curse,
                 "lifePrayer" or "drainHeal"=>BattleCue.Heal,
                 "food"=>BattleCue.Creation,
                 _=>BattleCue.Grace
             };
-            CombatFeedback.Play(cue,Position,Map,audible);
+            CombatFeedback.Play(cue,Position,Map,audible,particles:!applied || id is not ("armor" or "falseLife"));
             if(!applied || !Find.CameraDriver.CurrentViewRect.ExpandedBy(2).Contains(Position.ToIntVec3()))return;
             var fx=Map.GetComponent<SpellBursts>();
             switch(id){

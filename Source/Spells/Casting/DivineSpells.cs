@@ -358,7 +358,7 @@ public sealed partial class OriginComp
             if(id is "holyAura" or "bless" or "deathWard")SpellBursts.PrayerAt(p).Play(id,audible:p==target);
             else CombatFeedback.Play(BattleCue.Heal,p.DrawPos,p.Map,p==target);
             if(id is "holyAura" or "bless" or "deathWard" or "spare" or "antidote")
-                MoteMaker.ThrowText(p.DrawPos,p.Map,DisplayText.Get(Pages[DivineIndex(id)].name));
+                c.MartialLabel(Pages[DivineIndex(id)].name);
         }
         BlessedHealer(id,helpedOther);
         return true;

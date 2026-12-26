@@ -192,6 +192,7 @@ public sealed partial class OriginComp
         }
         foreach(var q in targets){
             var t=q.GetComp<OriginComp>();
+            bool visible=t.ShowMotion;
             if(id=="aid")t.GrantTemp(18,"Aid",end);
             else{
                 (t.boons??=new()).RemoveAll(b=>b?.id==id);
@@ -206,7 +207,7 @@ public sealed partial class OriginComp
                     if(!q.Downed)q.stances.stunner.StunFor(BoonTicks(id),Caster);
                     t.CancelEnemyAim();
                 }
-                if(id=="foresight")t.OpenEyes();
+                if(id=="foresight" && visible)t.OpenEyes();
                 if(id=="contingency")SaveContingency(t);
                 if(id is "disguiseSelf" or "seeming")t.RefreshFormVisual();
                 if(id=="feast"){
@@ -223,13 +224,7 @@ public sealed partial class OriginComp
                 t.PulseBoon(benefit);
                 t.Invalidate();
             }
-            var cue=id switch{
-                "invisibility" or "greaterInvis" or "blur" or "ethereal" or "meldStone"=>BattleCue.Refraction,
-                "protectEvil" or "globe" or "sanctuary" or "wardBond" or "faithShield"=>BattleCue.Raise,
-                "flight" or "windWalk" or "freedom" or "levitate"=>BattleCue.Dash,
-                _=>BattleCue.Grace};
-            CombatFeedback.Play(cue,q.DrawPos,q.Map,q==p);
-            if(rank>=3)q.Map.GetComponent<SpellBursts>().Blessing(q.DrawPos,rank);
+            if(visible && id!="foresight")t.BoonArrival(id,rank,q==p);
         }
     }
     static void ShareJoy(Pawn p)=>p.needs?.mood?.thoughts?.memories?.TryGainMemory(DefDatabase<ThoughtDef>.GetNamed("RimRealms_SharedJoy"));

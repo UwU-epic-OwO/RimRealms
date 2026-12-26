@@ -135,16 +135,21 @@ public sealed partial class OriginComp
         if (spells?.shieldReady > PowerTick) return "Shield in " + Remaining(spells.shieldReady);
         return CastSlots("shield",1) == 0 ? "Requires a rank 1 slot" : null;
     }
-    bool RaiseShield()
+    bool RaiseShield(float incoming=0)
     {
         if (ShieldProblem() != null) return false;
         PayCast("shield",1);
         Ledger.shield = ShieldCapacity;
         spells.shieldUntil = reactionUntil = PowerTick+360;
         spells.shieldReady = PowerTick+720;
-        Cue(BattleCue.Raise);
-        lastWardSound=PowerTick;
-        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get($"Shield +{ShieldCapacity}"));
+        // An auto reaction which immediately shatters has no sustained
+        // protection to announce. Its actual break owns the sound and label.
+        if(incoming<ShieldCapacity && ShowMotion){
+            RaiseProtection(GuardLayer.Shield);
+            CombatFeedback.Play(BattleCue.Raise,Caster.DrawPos,Caster.Map,particles:false);
+            lastWardSound=PowerTick;
+            MartialLabel($"Shield +{ShieldCapacity}");
+        }
         return true;
     }
     static int ShieldMinimum(float damage) => damage >= 24 ? 1 : damage >= 16 ? 2 : damage >= 12 ? 3 : 4;
@@ -153,7 +158,7 @@ public sealed partial class OriginComp
     internal void ShieldHit(ref DamageInfo hit,ref bool absorbed,bool allowAuto)
     {
         if (!allowAuto || absorbed || hit.Amount < 12 || !DirectImpact(hit) ||
-            !Auto("shield",ShieldMinimum(hit.Amount),LastCastUse("shield",1)) || !RaiseShield()) return;
+            !Auto("shield",ShieldMinimum(hit.Amount),LastCastUse("shield",1)) || !RaiseShield(hit.Amount)) return;
         BlockImpact(ref hit,ref absorbed,ref spells.shield,"Shield");
     }
 
@@ -336,7 +341,8 @@ public sealed partial class OriginComp
                 if(target?.GetComp<OriginComp>() is OriginComp armored){
                     armored.armorUntil=PowerTick+15000;
                     armored.Invalidate();
-                    if(armored.ShowMotion)MoteMaker.ThrowText(target.DrawPos,target.Map,DisplayText.Get("Mage Armor"));
+                    armored.RaiseProtection(GuardLayer.Plate);
+                    armored.MartialLabel("Mage Armor");
                 }
                 SpellBursts.PrayerAt(target).Play(id);
                 Invalidate();
@@ -351,7 +357,7 @@ public sealed partial class OriginComp
                     beneficiary.spells.grantedHasteUntil=hasteEnd;
                     beneficiary.spells.hasteSource=Caster;
                     beneficiary.Invalidate();
-                    if(beneficiary.ShowMotion)MoteMaker.ThrowText(target.DrawPos,target.Map,DisplayText.Get("Haste"));
+                    beneficiary.MartialLabel("Haste");
                 }
                 SpellBursts.PrayerAt(target).Play(id);
                 Invalidate();

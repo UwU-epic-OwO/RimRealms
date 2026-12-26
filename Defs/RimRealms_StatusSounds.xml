@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SoundDef>
+    <defName>RimRealms_Aegis</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>RimRealms/Aegis</clipPath></li></grains>
+        <volumeRange>19~19</volumeRange>
+        <distRange>0~32</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>RimRealms_Repel</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>RimRealms/Repel</clipPath></li></grains>
+        <volumeRange>16~16</volumeRange>
+        <distRange>0~32</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>RimRealms_Fracture</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>RimRealms/Fracture</clipPath></li></grains>
+        <volumeRange>22~22</volumeRange>
+        <distRange>0~32</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>RimRealms_Mend</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>RimRealms/Mend</clipPath></li></grains>
+        <volumeRange>18~18</volumeRange>
+        <distRange>0~32</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>RimRealms_Benediction</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>RimRealms/Benediction</clipPath></li></grains>
+        <volumeRange>20~20</volumeRange>
+        <distRange>0~32</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>RimRealms_Rush</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>RimRealms/Rush</clipPath></li></grains>
+        <volumeRange>20~20</volumeRange>
+        <distRange>0~32</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>RimRealms_Blight</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>RimRealms/Blight</clipPath></li></grains>
+        <volumeRange>20~20</volumeRange>
+        <distRange>0~32</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>RimRealms_Drag</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>RimRealms/Drag</clipPath></li></grains>
+        <volumeRange>20~20</volumeRange>
+        <distRange>0~32</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>RimRealms_Shackle</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>RimRealms/Shackle</clipPath></li></grains>
+        <volumeRange>21~21</volumeRange>
+        <distRange>0~32</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>RimRealms_Sever</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>RimRealms/Sever</clipPath></li></grains>
+        <volumeRange>22~22</volumeRange>
+        <distRange>0~32</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>RimRealms_Inspire</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>RimRealms/Inspire</clipPath></li></grains>
+        <volumeRange>24~24</volumeRange>
+        <distRange>0~32</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>RimRealms_Discord</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>RimRealms/Discord</clipPath></li></grains>
+        <volumeRange>19~19</volumeRange>
+        <distRange>0~32</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>RimRealms_Flare</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>RimRealms/Flare</clipPath></li></grains>
+        <volumeRange>20~20</volumeRange>
+        <distRange>0~32</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>RimRealms_Recover</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>RimRealms/Recover</clipPath></li></grains>
+        <volumeRange>21~21</volumeRange>
+        <distRange>0~32</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+</Defs>

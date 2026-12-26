@@ -21,14 +21,21 @@ public sealed partial class OriginComp
     }
 }
 
-internal enum BattleCue { Focus,Kindle,Cast,Impact,Raise,Block,Break,Guard,Parry,Strike,Dash,Grace,Heal,Fury,Haste,Release,Frost,Storm,Venom,Forge,Creation,Freeze,Resume,Detonate,Curse,Prism,Ray,Refraction,IceDouble,ClockTick,ClockTock,Thunder,Drone,Reap,Vision,Exhale,Gale,FireStorm,Descent,FlameStrike,Dawn,Sunburst,Infall,Bombardment,Slip,Bind,Turn,Ambush,Hammer,Roar,Flurry,Unfold,Glimpse,Undertone,Temper,MeteorShard }
+internal enum BattleCue { Focus,Kindle,Cast,Impact,Raise,Block,Break,Guard,Parry,Strike,Dash,Grace,Heal,Fury,Haste,Release,Frost,Storm,Venom,Forge,Creation,Freeze,Resume,Detonate,Curse,Prism,Ray,Refraction,IceDouble,ClockTick,ClockTock,Thunder,Drone,Reap,Vision,Exhale,Gale,FireStorm,Descent,FlameStrike,Dawn,Sunburst,Infall,Bombardment,Slip,Bind,Turn,Ambush,Hammer,Roar,Flurry,Unfold,Glimpse,Undertone,Temper,MeteorShard,Shackle,Drag,Sever,Inspire,Discord,Flare,Recover }
 
 // No gameplay timers or charges live here. Each cue uses Core assets, including on a DLC-free install.
-internal static class CombatFeedback
+internal static partial class CombatFeedback
 {
     static readonly Color Ice=new(.25f,.84f,1f),Gold=new(1f,.78f,.24f),Ember=new(1f,.29f,.05f),
         Mint=new(.22f,1f,.65f),Violet=new(.71f,.5f,1f);
     internal static (string sound,Color tint,float size,int sparks,float volume,float pitch) Style(BattleCue cue)=>cue switch {
+        BattleCue.Shackle=>("RimRealms_Shackle",Ice,0,0,1,1),
+        BattleCue.Drag=>("RimRealms_Drag",Violet,0,0,1,1),
+        BattleCue.Sever=>("RimRealms_Sever",Violet,0,0,1,1),
+        BattleCue.Inspire=>("RimRealms_Inspire",Gold,0,0,1,1),
+        BattleCue.Discord=>("RimRealms_Discord",Ember,0,0,1,1),
+        BattleCue.Flare=>("RimRealms_Flare",Gold,0,0,1,1),
+        BattleCue.Recover=>("RimRealms_Recover",Mint,0,0,1,1),
         BattleCue.Unfold=>("RimRealms_Unfold",Violet,0,0,1,1),
         BattleCue.Glimpse=>("RimRealms_Glimpse",Gold,0,0,1,1),
         BattleCue.Undertone=>("RimRealms_Undertone",Mint,0,0,1,1),
@@ -63,7 +70,7 @@ internal static class CombatFeedback
         BattleCue.MeteorShard=>("RimRealms_MeteorShard",Ember,0,0,1f,1f),
         BattleCue.Bombardment=>("RimRealms_Bombardment",Ember,0,0,1f,1f),
         BattleCue.Detonate=>("Explosion_Bomb",Ember,3.6f,23,.88f,.72f),
-        BattleCue.Curse=>("Power_OffSmall",new Color(.83f,.27f,.93f),1.25f,8,.56f,.74f),
+        BattleCue.Curse=>("RimRealms_Blight",new Color(.83f,.27f,.93f),1.25f,8,1f,1f),
         BattleCue.Prism=>("RimRealms_Refraction",Violet,1.45f,12,.7f,1.15f),
         BattleCue.Ray=>("FireSpew_Resolve",Ember,1.73f,12,.68f,.93f),
         BattleCue.Frost=>("EnergyShield_Reset",Ice,1.15f,10,.57f,1.18f),
@@ -74,17 +81,17 @@ internal static class CombatFeedback
         BattleCue.Kindle=>("Power_OnSmall",Ember,.85f,7,.34f,.86f),
         BattleCue.Cast=>("FireSpew_Resolve",Ember,1.55f,8,.69f,1.14f),
         BattleCue.Impact=>("Explosion_Flame",Ember,1.8f,10,.42f,1.32f),
-        BattleCue.Raise=>("EnergyShield_Reset",Ice,1.75f,12,.65f,1.08f),
-        BattleCue.Block=>("EnergyShield_AbsorbDamage",Ice,1.2f,6,.66f,1f),
-        BattleCue.Break=>("EnergyShield_Broken",Ice,1.9f,14,.72f,1.12f),
+        BattleCue.Raise=>("RimRealms_Aegis",Ice,1.75f,12,1f,1f),
+        BattleCue.Block=>("RimRealms_Repel",Ice,1.2f,6,1f,1f),
+        BattleCue.Break=>("RimRealms_Fracture",Ice,1.9f,14,1f,1f),
         BattleCue.Guard=>("Interact_ChargeRifle",Gold,.65f,4,.4f,1.22f),
         BattleCue.Parry=>("Deflect_Metal",Gold,1.7f,13,1f,.9f),
         BattleCue.Strike=>("MeleeMiss_BionicPunch",Gold,1.3f,7,.72f,1.15f),
         BattleCue.Dash=>("Pawn_MeleeDodge",Mint,1.1f,5,.72f,1.1f),
-        BattleCue.Grace=>("PsychicSoothePulserCast",Gold,1.6f,10,.46f,1.17f),
-        BattleCue.Heal=>("EnergyShield_Reset",Mint,1.2f,7,.5f,1.3f),
+        BattleCue.Grace=>("RimRealms_Benediction",Gold,1.6f,10,1f,1f),
+        BattleCue.Heal=>("RimRealms_Mend",Mint,1.2f,7,1f,1f),
         BattleCue.Fury=>("Longjump_Jump",new Color(1f,.09f,.06f),1.9f,12,.78f,.73f),
-        BattleCue.Haste=>("Longjump_Jump",Violet,1.6f,9,.55f,1.35f),
+        BattleCue.Haste=>("RimRealms_Rush",Violet,1.6f,9,1f,1f),
         _=>("Power_OffSmall",Violet,.6f,3,.32f,1.1f)
     };
 
@@ -107,8 +114,11 @@ internal static class CombatFeedback
         map.flecks.CreateFleck(data);
     }
 
+    // A smoke probe can timestamp the actual requests for a synchronized review.
+    // Without a partial implementation this call is removed by the compiler.
+    static partial void TraceCue(BattleCue cue,float volume,float pitch);
     internal static int SoundSequence {get;private set;}
-    internal static void Play(BattleCue cue,Vector3 pos,Map map,bool audible=true)
+    internal static void Play(BattleCue cue,Vector3 pos,Map map,bool audible=true,bool particles=true)
     {
         if(map==null || map!=Find.CurrentMap || !pos.ToIntVec3().InBounds(map) || pos.ToIntVec3().Fogged(map))return;
         var s=Style(cue);
@@ -120,8 +130,9 @@ internal static class CombatFeedback
                 info.pitchFactor=cue==BattleCue.MeteorShard ? .82f+.055f*((pos.ToIntVec3().x*5+pos.ToIntVec3().z*3)%8) : s.pitch;
                 if(cue is not (BattleCue.Focus or BattleCue.Release))SoundSequence++;
                 sound.PlayOneShot(info);
+                TraceCue(cue,info.volumeFactor,info.pitchFactor);
             }
-            if(!Find.CameraDriver.CurrentViewRect.ExpandedBy(2).Contains(pos.ToIntVec3()))return;
+            if(!particles || !Find.CameraDriver.CurrentViewRect.ExpandedBy(2).Contains(pos.ToIntVec3()))return;
             if(s.size<=0)return;
             if(cue is BattleCue.ClockTick or BattleCue.ClockTock)return;
             if(cue is BattleCue.Refraction or BattleCue.IceDouble)

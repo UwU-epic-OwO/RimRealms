@@ -139,14 +139,19 @@ public sealed partial class OriginComp
         if(i<0)return;
         if(PathIs(C.Wizard,3,"Abjuration") && Pages[i].school=="Abjuration"){
             int ceiling=4*Wizard+2*Math.Max(1,SaveMod(Ability.INT));
+            float before=arcaneWard;
             arcaneWard=Math.Min(ceiling,arcaneWard+rank*12);
+            if(arcaneWard>before)RaiseProtection(GuardLayer.Ward);
             if(Wizard>=10 && id=="shield")silenceEnd=0;
         }
         if(id=="fey" && PathIs(C.Wizard,6,"Illusion")){
             images=Math.Max(images,2);
             imagesEnd=Math.Max(imagesEnd,PowerTick+1200);
         }
-        if(id=="earth" && PathIs(C.Sorcerer,18,"Draconic"))dragonWard=Math.Max(dragonWard,70);
+        if(id=="earth" && PathIs(C.Sorcerer,18,"Draconic") && dragonWard<70){
+            dragonWard=70;
+            RaiseProtection(GuardLayer.Ward);
+        }
         if(PathIs(C.Sorcerer,3,"Wild Magic") && Rand.Chance(Sorcerer>=18?.5f:.2f)){
             bool restore=Charges("sorcery",Sorcerer)<Sorcerer && (Sorcerer>=14 || Rand.Bool);
             bool flame=!restore && Rand.Chance(Sorcerer>=14?.15f:.35f);
@@ -177,7 +182,12 @@ public sealed partial class OriginComp
                 Description=detail+"\n"+ChargeForecast(pool),Disabled=Problem(),
                 Use=()=>{
                     if(Problem()!=null || price>0 && !SpendCharge(pool,max,price))return;
-                    activate();Cue(BattleCue.Focus);
+                    activate();
+                    if(key!="bastion")Cue(BattleCue.Focus);
+                    else if(ShowMotion){
+                        RaiseProtection(GuardLayer.Ward);
+                        CombatFeedback.Play(BattleCue.Raise,Caster.DrawPos,Caster.Map,particles:false);
+                    }
                 }};
         }
         if(PathIs(C.Sorcerer,6,"Clockwork"))

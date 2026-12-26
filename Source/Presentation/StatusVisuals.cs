@@ -66,40 +66,10 @@ public sealed partial class OriginComp
         DrawSchoolSign();
         DrawBlastWarmup();
         DrawTrapMarks();
-        if((chillEnd|slowEnd|blindEnd|enfeebleEnd|baneEnd|curseEnd)!=0 && VisibleStatus && !Veiled){
-            var mark=Caster.DrawPos;
-            mark.y=AltitudeLayer.MoteOverheadLow.AltitudeFor();
-            if(chillEnd>PowerTick || slowEnd>PowerTick)
-                Stamp(mark+new Vector3(0,0,-.32f),StatusInk.Wisp,1.18f,.48f,0);
-            if(blindEnd>PowerTick || enfeebleEnd>PowerTick || baneEnd>PowerTick || curseEnd>PowerTick)
-                Stamp(mark+new Vector3(0,0,.57f),blindEnd>PowerTick?StatusInk.Sigil:StatusInk.Daze,.41f,.41f,PowerTick*.6f);
-        }
+        DrawConditions();
         DrawDouble();
-        if(boons!=null && VisibleStatus && !Veiled){
-            if(HasBoon("foresight"))DrawEyes();
-            else{
-                var pos=Caster.DrawPos;
-                pos.y=AltitudeLayer.MoteOverheadLow.AltitudeFor();
-                pos+=new Vector3(-.42f,0,.44f+.04f*Mathf.Sin(PowerTick*.05f));
-                // Keep one small sign even when a whole party has multiple buffs.
-                foreach(var b in boons){
-                    if(b==null || !BenefitActive(b))continue;
-                    var ink=b.id switch{
-                        "feignDeath"=>StatusInk.Down,
-                        "flight" or "windWalk" or "levitate" or "longstrider" or "jump"=>StatusInk.Wisp,
-                        "heroism" or "crusader" or "flameArrows" or "magicWeapon"=>StatusInk.Sword,
-                        "barkskin" or "wardBond" or "faithShield" or "sanctuary"=>StatusInk.Armor,
-                        "beacon" or "lifeAura" or "aid" or "regenerate"=>StatusInk.Speed,
-                        "trueSeeing" or "beastSense" or "mindBlank"=>StatusInk.Sigil,
-                        _=>StatusInk.Gold
-                    };
-                    Stamp(pos,ink,.39f,.44f);
-                    break;
-                }
-            }
-        }
-        if(motionTrail!=null || Hasted || Surging || StillTime.MovingInTime(Caster))
-            DrawMotionTrail();
+        if(boons!=null && ShowMotion)DrawBoonSign();
+        DrawMotionTrail();
         if(parent is SummonedPawn { SpiritId:string id })DrawSpiritAura(id);
         if(IsMist && VisibleStatus){
             var mist=Caster.DrawPos;
@@ -111,25 +81,11 @@ public sealed partial class OriginComp
                 Stamp(pos,StatusInk.Wisp,1.22f,.85f,20f*Mathf.Sin(a));
             }
         }
-        if((imagesEnd|guideEnd|silenceEnd|spiritsLeft|bladesLeft|weaponLeft|deathEnd|holyEnd|blessEnd|regenerationTicks)!=0 ||
+        if((imagesEnd|guideEnd|silenceEnd|spiritsLeft|bladesLeft|weaponLeft|deathEnd|holyEnd|regenerationTicks)!=0 ||
             spells?.body!=null)DrawPrayers();
-        if(((rootEnd|gripEnd|proneEnd)!=0 || Caster.MentalState is CombatMind) && VisibleStatus)
+        if(((rootEnd|gripEnd|proneEnd)!=0 || Caster.MentalState is CombatMind) && ShowMotion)
             DrawControl();
-        if(TempHP>0 && VisibleStatus){
-            var center=Caster.DrawPos;
-            center.y=AltitudeLayer.MoteOverheadLow.AltitudeFor();
-            float phase=PowerTick+Caster.thingIDNumber*17;
-            float flash=Mathf.Clamp01((tempFlash-PowerTick)/15f);
-            float fraction=TempHP/Mathf.Max(.001f,temporary.maximum);
-            float size=2.02f+.028f*Mathf.Sin(.054f*phase)+.12f*flash;
-            Stamp(center,StatusInk.Life,size,size,4f*Mathf.Sin(phase*.03f));
-            // Each light represents an eighth of the original grant.
-            for(int i=0;i<8*fraction;i++){
-                float angle=45f*i;
-                var gem=center+Vector3Utility.FromAngleFlat(angle)*(.393f*size);
-                Stamp(gem,StatusInk.Gold,.19f+.06f*flash,.24f+.08f*flash,angle);
-            }
-        }
+        DrawProtection();
         if(build==null && inspiredUntil==0 && guidedBy==null && (armorUntil==0 || armorUntil<=PowerTick))return;
         int now = PowerTick;
         bool aura = ProjectsAura || ProjectsGuidance;
@@ -142,7 +98,7 @@ public sealed partial class OriginComp
             foreach (var pair in heroUntil)
                 if (pair.Key != C.Barbarian && pair.Value > now) { boon = true; break; }
 
-        bool impaired=Caster.stances?.stunner?.Stunned==true && Active;
+        bool impaired=heldSignUntil<=now && Caster.stances?.stunner?.Stunned==true && Active;
         bool speed=Hasted||Surging;
         bool armor=Armored;
         if (!impaired && !aura && !boon && !armor && !Shielded && !speed && !Raging) return;
@@ -158,13 +114,6 @@ public sealed partial class OriginComp
             Stamp(feet, StatusInk.Halo, 1.94f + pulse*.04f, 1.03f);
         }
         p.y = AltitudeLayer.MoteOverheadLow.AltitudeFor();
-        if (armor)
-            Stamp(p, StatusInk.Armor, 1.44f + pulse*.04f, 1.62f, pulse*4f);
-        if (Shielded)
-        {
-            float d = 1.74f + pulse*.035f;
-            Stamp(p, StatusInk.Shield, d, d, t*Mathf.Rad2Deg);
-        }
         if (boon)
             Stamp(p + new Vector3(.4f,0,.44f+.05f*pulse), StatusInk.Gold, .32f, .4f);
         if (impaired)
@@ -231,7 +180,7 @@ public sealed partial class OriginComp
             }
             if(weaponLeft>0)Stamp(p+new Vector3(.72f,0,.45f+.13f*Mathf.Sin(angle*Mathf.Deg2Rad)),StatusInk.Sword,.72f,1.24f,32);
         }
-        if(deathEnd>PowerTick || holyEnd>PowerTick || blessEnd>PowerTick)
+        if(deathEnd>PowerTick || holyEnd>PowerTick)
             Stamp(p+new Vector3(0,0,.65f),StatusInk.Halo,.92f,.43f);
         if(Silenced || guideEnd>PowerTick)Stamp(p+new Vector3(0,0,.78f),Silenced?StatusInk.Daze:StatusInk.Gold,.43f,.52f,45);
         if(regenerationTicks>0)Stamp(p+new Vector3(-.42f,0,.44f),StatusInk.Speed,.37f,.54f);

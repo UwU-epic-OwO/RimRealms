@@ -104,7 +104,7 @@ public sealed partial class OriginComp
         else if(!SpendCharge("undying",1))return false;
         guardedHit=new System.WeakReference<Result>(result);
         Cue(zeal?BattleCue.Fury:BattleCue.Block);
-        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get(ward?"Death Ward":zeal?"Rage of the Gods":"Undying Sentinel"));
+        MartialLabel(ward?"Death Ward":zeal?"Rage of the Gods":"Undying Sentinel");
         return true;
     }
 

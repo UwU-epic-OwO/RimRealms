@@ -40,9 +40,24 @@ def motion_hooks():
     hooks = {}
     for stem, text in CODE.items():
         for m in re.finditer(r'\b(Contact|Respond|MotionAt)\(\s*Motion\.(\w+)', text):
-            key = MOTIONS[m[2]]
+            key = 'triggerDefensiveDuelist' if stem=='FeatEffects' and m[2]=='Bind' else MOTIONS[m[2]]
             hooks[key] = (stem, f"{location(stem,m.start())} {m[1]} {m[2]}",mapping.get(m[2],mapping['_']))
-    missing = set(MOTIONS.values()) - set(hooks)
+    accents = {
+        'Song': ('inspire', 'Inspire'), 'Words': ('cutting', 'Discord'),
+        'Wind': ('wind', 'Recover'), 'Hands': ('hands handsOne handsPoison', 'Heal'),
+        'Light': ('light', 'Heal'), 'Divinity': ('channel', 'Heal'),
+        'Flash': ('wardingFlare', 'Flare'), 'Glory': ('gloryGuard', 'Flare'),
+        'Mind': ('psiField', 'Block'), 'Step': ('windStep', 'Slip'),
+        'Shift': ('tacticalShift', 'Haste'), 'Surge': ('surge', 'Haste'),
+        'Escape': ('cunning evade', 'Slip')
+    }
+    for stem, text in CODE.items():
+        for m in re.finditer(r'\bSpellBursts\.AccentAt\(([^;]+)\);', text):
+            for name in re.findall(r'\bSignature\.(\w+)', m[1]):
+                keys, cue = accents[name]
+                for key in keys.split():
+                    hooks[key] = (stem, f"{location(stem,m.start())} AccentAt {name}", cue)
+    missing = (set(MOTIONS.values()) | {k for keys,_ in accents.values() for k in keys.split()}) - set(hooks)
     if missing:
         raise ValueError(f"Check removed motion hooks {sorted(missing)}")
     return hooks
@@ -128,14 +143,25 @@ def spells(path):
             goal+=' Verify actual endpoints, group audio and dismissal where applicable.'
         if shape:
             goal += ' Check edge and cover.' if not shape.startswith('group') else ' Identify all recipients.'
-        priority = '1' if shape or key in {'shield','rebuke','magicalSilence'} else '2'
+        if key in {'armor','falseLife','shield'}:
+            stem='DefenseMotion'
+            if key=='falseLife':
+                goal='Watch the green ring lose lights as temporary HP falls. Ensure weaker offers leave it intact.'
+        if key in {'haste','hold','bless','bane','slow'}:
+            stem='ConditionSigns'
+            if key!='haste':
+                goal='Compare caster and recipient, successful save, active mark and expiry. Bless stays independent of focus.'
+        priority = '1' if shape or key in {'shield','rebuke','magicalSilence','falseLife','armor','haste','hold','bless','bane','slow'} else '2'
         registered = item['registered area cues']
         if (f'new("{key}",' in CODE['SpellArea']) != bool(registered):
             raise ValueError(f'Rerun -rrgeometry to update area cues for {key}')
+        feedback = {'armor':'Raise Bind', 'shield':'Raise Block Break', 'falseLife':'Raise Block Break',
+                    'hold':'Shackle Block Sever','slow':'Drag Block Sever', 'bane':'Curse Block Sever',
+                    'bless':'Grace','haste':'Haste Sever','meteorSwarm':'Infall Bombardment MeteorShard'}
         yield dict(id=key, name=item['name'], priority=priority, rank=item['rank'], family=item['family'],
                    variants=item['resource'], target=item['target form'], geometry=shape, duration=item['duration'],
                    inspection=FILES[stem].relative_to(ROOT).as_posix(), registered=registered,
-                   candidates='Infall Bombardment MeteorShard' if key=='meteorSwarm' else registered or cues(stem), check=goal)
+                   candidates=feedback.get(key) or registered or cues(stem), check=goal)
 
 
 def pairs(stem, pattern):
@@ -286,7 +312,7 @@ def abilities():
         stem = PREFER.get(key, source)
         stem, evidence, cue = hooks.get(key, (stem,'',''))
         if key in {'surge','windStep','tacticalShift','cunning','evade'}:
-            evidence = 'Source/Presentation/MotionTrail.cs DrawMotionTrail'
+            evidence += ' + Source/Presentation/MotionTrail.cs DrawMotionTrail'
         default = {'command': 'Compare activation with a denied attempt and verify the result or expiry.',
                    'reaction': 'Compare eligible hit or roll and one on cooldown. Link the protected pawn and source.',
                    'trigger': 'Compare eligible and ineligible events. Check feedback on the outcome, separate from the toggle.'}

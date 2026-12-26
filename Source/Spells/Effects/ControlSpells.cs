@@ -344,6 +344,7 @@ public sealed partial class OriginComp
             if(id=="eyebite" && sleepGaze || id is "forcecage" or "sequester" or "imprisonment" or "sleep" or "laughter" or "holdMonster" or "banishment" or "maze" or "irresistibleDance" || id=="fleshStone" && controlEnd-PowerTick<=1440){
                 if(victim.stances.stunner.StunTicksLeft<=4)
                     victim.stances.stunner.StunFor(Math.Min(12,controlEnd-PowerTick),Caster,false,false);
+                if(id=="holdMonster")target.MarkHold(controlEnd);
                 continue;
             }
             if(!pulse)continue;

@@ -120,6 +120,21 @@ public sealed partial class GameProbe : GameComponent
         void Check(bool ok,string name){if(!ok) throw new Exception(name);Report("OK "+name);}
         void Shot(string name)=>UnityEngine.ScreenCapture.CaptureScreenshot(Path.Combine(dir,name+".png"));
         bool reload=GenCommandLine.CommandLineArgPassed("rimdndreload");
+        if(GenCommandLine.CommandLineArgPassed("rrstatus") || GenCommandLine.CommandLineArgPassed("rrduel")){
+            try{StatusFrame(Check,Report,Shot);}catch(Exception e){Report("STATUS FAIL "+e);UnityEngine.Application.Quit();}
+            return;
+        }
+        if(GenCommandLine.CommandLineArgPassed("rrfocuspair")){
+            Find.TickManager.Pause();
+            if(++frames==15){
+                try{
+                    OriginComp.CheckFocusTransfer(reload,Check);
+                    Report("Focus pair "+(reload?"reload":"save")+" complete");
+                }catch(Exception e){Report("FOCUS FAIL "+e);}
+            }
+            if(frames==34)UnityEngine.Application.Quit();
+            return;
+        }
         if(GenCommandLine.CommandLineArgPassed("rrmeteors")){
             Find.TickManager.Pause();
             if(++frames==15){

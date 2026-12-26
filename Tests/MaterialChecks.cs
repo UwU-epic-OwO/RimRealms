@@ -8,11 +8,12 @@ namespace RimDND;
 
 public sealed partial class OriginComp
 {
-    Thing StockTestMetal(ThingDef def,int count)
+    Thing StockTestMetal(ThingDef def,int count,int minDistance=0)
     {
         var map=Caster.Map;
         var cell=GenRadial.RadialCellsAround(Caster.Position,16,false).First(c=>
             c.InBounds(map) && c.Standable(map) && !c.Fogged(map) && c.GetZone(map)==null &&
+            (minDistance==0 || !c.InHorDistOf(Caster.Position,minDistance)) &&
             c.GetEdifice(map)==null && !c.GetThingList(map).Any(t=>t.def.category==ThingCategory.Item) &&
             Caster.CanReach(c,PathEndMode.Touch,Danger.Some));
         var stock=new Zone_Stockpile(StorageSettingsPreset.DefaultStockpile,map.zoneManager);

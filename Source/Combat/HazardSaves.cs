@@ -87,7 +87,7 @@ public sealed partial class OriginComp
     }
     void ShowHazard(string name,bool passed,string outcome){
         if(!RimDndMod.Settings.showSaveText || !Caster.Spawned || Caster.Map!=Find.CurrentMap || Caster.Position.Fogged(Caster.Map))return;
-        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get(name)+" · "+DisplayText.Get(outcome),
-            passed?new Color(.53f,1f,.76f):new Color(1f,.7f,.45f),.95f);
+        MartialLabel(DisplayText.Get(name)+" · "+DisplayText.Get(outcome),
+            passed?new Color(.53f,1f,.76f):new Color(1f,.7f,.45f));
     }
 }

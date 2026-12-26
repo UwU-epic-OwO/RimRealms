@@ -188,23 +188,25 @@ public sealed partial class OriginComp
     void ProtectWithWords(ref DamageInfo hit,ref bool absorbed){
         if(!Caster.IsFreeColonist || !DirectImpact(hit) || hit.Instigator is not Pawn foe || !foe.HostileTo(Caster))return;
         float before=hit.Amount;
-        if(Active && !LostTraining)CuttingWords(ref hit,ref absorbed);
+        if(Active && !LostTraining)CuttingWords(this,ref hit,ref absorbed);
         if(absorbed || hit.Amount<before)return;
         foreach(var ally in Caster.Map.mapPawns.FreeColonistsSpawned){
             if(ally==Caster || ally.GetComp<OriginComp>() is not OriginComp bard ||
                 !bard.Active || bard.LostTraining || !bard.BardFeature("Lore",3) || !InSight(ally,Caster,12))continue;
-            bard.CuttingWords(ref hit,ref absorbed);
+            bard.CuttingWords(this,ref hit,ref absorbed);
             if(absorbed || hit.Amount<before)return;
         }
     }
-    void CuttingWords(ref DamageInfo hit,ref bool absorbed){
+    void CuttingWords(OriginComp protectedPawn,ref DamageInfo hit,ref bool absorbed){
         if(!Ready || Raging || Silenced || Caster.stances?.stunner?.Stunned==true || !BardFeature("Lore",3) || reactionUntil>PowerTick || !DirectImpact(hit) ||
             hit.Instigator is not Pawn p || !MartialEnemy(p,12))return;
         if(cuttingUntil<=PowerTick && (hit.Amount<8 || !Auto("cutting",hit.Amount>=20?1:hit.Amount>=12?2:3,SongLeft==1)))return;
         if(!SpendSong())return;
         reactionUntil=PowerTick+360;
         cuttingUntil=0;
-        float remaining=12;
-        BlockImpact(ref hit,ref absorbed,ref remaining);
+        // This use of Inspiration reduces one attack. It creates no ward pool.
+        ReduceImpact(ref hit,ref absorbed,12);
+        SpellBursts.AccentAt(Signature.Words,protectedPawn.Caster,Caster);
+        protectedPawn.MartialLabel("Cutting Words");
     }
 }

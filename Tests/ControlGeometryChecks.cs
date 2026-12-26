@@ -23,7 +23,9 @@ public sealed partial class OriginComp
         var start=Caster.Position;
         check(ControlCue("slow",false,true)==BattleCue.Refraction &&
             ControlCue("slow",true,true)==BattleCue.Block &&
-            ControlCue("slow",true,false)==BattleCue.Curse &&
+            ControlCue("slow",true,false)==BattleCue.Drag &&
+            ControlCue("holdMonster",true,false)==BattleCue.Shackle &&
+            ControlCue("bane",true,false)==BattleCue.Curse &&
             ControlCue("sequester",true,false)==BattleCue.Refraction,
             "Empty control, resisted cast, affected target and friendly sequester have appropriate cues");
         foreach(var id in new[]{"fear","colorSpray","slow","antipathy","sleep","entangle","hypnoticPattern","confusion","synapticStatic","forcecage"}){

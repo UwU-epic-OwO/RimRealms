@@ -66,7 +66,7 @@ public sealed partial class OriginComp
         }
         Invalidate();
         if(id==Defense)Respond(Motion.Guard);
-        else Cue(BattleCue.Dash);
+        else SpellBursts.AccentAt(id==Step?Signature.Step:Signature.Shift,Caster);
         return true;
     }
     double TechniqueFactor(string stat){

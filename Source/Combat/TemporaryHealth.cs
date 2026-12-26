@@ -31,7 +31,10 @@ public sealed partial class OriginComp
     bool GrantTemp(float points,string source,int end,bool rage=false,bool visible=true){
         if(points<=TempHP || end<=PowerTick || rage && !Raging)return false;
         temporary=new TempLife{source=source,points=points,maximum=points,end=end,rage=rage};
-        if(visible && Caster.Spawned)tempFlash=PowerTick+18;
+        if(visible && Caster.Spawned){
+            tempFlash=PowerTick+18;
+            RaiseProtection(GuardLayer.Life);
+        }
         return true;
     }
 
@@ -43,12 +46,10 @@ public sealed partial class OriginComp
         absorbed=hit.Amount<=0;
         bool broken=temporary.points<=0;
         if(broken)temporary=null;
-        if(!VisibleStatus)return;
+        if(!ShowMotion)return;
         tempFlash=PowerTick+15;
-        bool audible=broken || PowerTick-lastWardSound>=10;
-        Cue(broken?BattleCue.Break:BattleCue.Block,audible);
-        if(audible)lastWardSound=PowerTick;
-        if(broken)MoteMaker.ThrowText(Caster.DrawPos+UnityEngine.Vector3.forward*.95f,Caster.Map,DisplayText.Get("Temporary HP depleted"));
+        ImpactProtection(GuardLayer.Life,broken,hit.Instigator);
+        if(broken)MartialLabel("Temporary HP depleted");
     }
 
     void ExposeProtection(){

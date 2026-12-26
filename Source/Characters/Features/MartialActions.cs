@@ -408,7 +408,7 @@ public sealed partial class OriginComp
                 surgeReady=surgeUntil;
                 ArmArcaneCharge();
                 BannerRally(true);
-                Cue(BattleCue.Haste);
+                SpellBursts.AccentAt(Signature.Surge,Caster);
                 MartialLabel("Action Surge");
                 Invalidate();
                 break;

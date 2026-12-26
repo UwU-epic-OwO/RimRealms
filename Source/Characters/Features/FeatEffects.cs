@@ -89,7 +89,8 @@ public sealed partial class OriginComp
             !attacker.HostileTo(Caster) || !attacker.Position.AdjacentTo8WayOrInside(Caster.Position))return;
         hit.SetAmount(Math.Max(0,hit.Amount-20));
         reactionUntil=PowerTick+360;
-        Cue(BattleCue.Block);
+        Respond(Motion.Bind,attacker,glancing:hit.Amount>0);
+        MartialLabel("Defensive Duelist");
     }
     D FeatElement(string key)=>Build.Grant(key) switch{
         "Fire"=>D.Fire,"Acid"=>D.Acid,"Cold"=>D.Cold,"Thunder"=>D.Thunder,"Lightning"=>D.Lightning,

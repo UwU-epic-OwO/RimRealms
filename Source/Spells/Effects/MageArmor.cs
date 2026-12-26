@@ -40,6 +40,7 @@ internal static class MageArmor
         Roll(ref amount,penetration,rating,null,ref damage,pawn,out _);
         if(amount<.001f)deflected=true;
         else if(amount<before)diminished=true;
+        if(amount<before)pawn.GetComp<OriginComp>()?.PlateContact();
         return true;
     }
 

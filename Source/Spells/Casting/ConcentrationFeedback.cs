@@ -13,10 +13,11 @@ public sealed partial class OriginComp
     string FocusStatus=>"RR_FocusStatus".Translate(DisplayText.Get(FocusName)).ToString();
 
     void FocusBroken(string name){
-        if(!Caster.Spawned || Caster.Faction!=Faction.OfPlayer)return;
-        MoteMaker.ThrowText(Caster.DrawPos+Vector3.forward*.9f,Caster.Map,
-            "RR_FocusLost".Translate(DisplayText.Get(name)).ToString(),new Color(1f,.68f,.4f));
-        Cue(BattleCue.Break);
+        if(!ShowMotion)return;
+        focusShatterUntil=PowerTick+32;
+        if(Caster.Faction!=Faction.OfPlayer)return;
+        MartialLabel("RR_FocusLost".Translate(DisplayText.Get(name)).ToString(),new Color(1f,.68f,.4f));
+        Cue(BattleCue.Sever);
     }
 
     // UI acknowledgement only. Never serialize an armed click or pause combat.

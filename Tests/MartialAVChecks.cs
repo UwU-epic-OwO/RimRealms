@@ -12,6 +12,7 @@ public sealed partial class GameProbe
 {
     Pawn sparring;
     Stance unstaged;
+    float maxPoseDistance;
     readonly string[] exchanges={"Slip","Bind","Turn","Ambush","Flurry","Palm","Hammer","Roar","Guard","Frenzy","Radiant"};
     void MartialFrames(Action<bool,string> check,Action<string> report,Action<string> shot){
         var map=Find.CurrentMap;
@@ -38,7 +39,18 @@ public sealed partial class GameProbe
             sparring=PawnGenerator.GeneratePawn(PawnKindDefOf.Pirate,Faction.OfPirates,map.Tile);
             GenSpawn.Spawn(sparring,pilotSite+IntVec3.East,map);
             sparring.Rotation=Rot4.West;
-            sparring.stances.stunner.StunFor(1200,pilotCaster,false);
+            // Hold still without an opaque STUN label over the contact.
+            sparring.stances.SetStance(new Stance_Cooldown(1200,LocalTargetInfo.Invalid,null));
+            bool melee=ModsConfig.IsActive(MeleeAppearance.Package),hands=ModsConfig.IsActive(AppearanceCompatibility.Hands);
+            bool squishy=ModsConfig.IsActive(MeleeAppearance.Squishy),recoil=ModsConfig.IsActive(MeleeAppearance.Recoil);
+            report($"Melee Animation {melee}, Show Me Your Hands {hands}, Squishy Melee {squishy}, Squishy Ranged {recoil}");
+            check(MeleeAppearance.Installed==melee && MeleeAppearance.Captures==melee,
+                "Animation capture and hand guards follow Melee Animation availability");
+            check(MeleeAppearance.SquishyPose==(squishy && recoil) && MeleeAppearance.Holsters==recoil &&
+                MeleeAppearance.InlineHands==(recoil && hands),"Squishy pose, holster and inline hand adapters");
+            var hand=pilotCaster.AllComps.FirstOrDefault(c=>c.GetType().FullName=="ShowMeYourHands.HandDrawer");
+            check((hand!=null)==hands && (hand==null || AppearanceCompatibility.HandsVisible(hand)) &&
+                MeleeAppearance.AllowEquipment(pilotCaster),"Ordinary hands and equipment remain visible");
             Find.Selector.ClearSelection();
             Find.CameraDriver.SetRootPosAndSize(pilotSite.ToVector3Shifted(),7f);
             foreach(var cue in new[]{BattleCue.Slip,BattleCue.Bind,BattleCue.Turn,BattleCue.Ambush,BattleCue.Hammer,BattleCue.Roar,BattleCue.Flurry})
@@ -49,23 +61,67 @@ public sealed partial class GameProbe
         if(index>=exchanges.Length && index<exchanges.Length+2 && !CombatConversions.CEFlight){
             // Keep native weapon checks separate from the eleven controlled
             // showcase clips. CE supplies its own combat harness.
+            bool counter=index>exchanges.Length;
+            // Give weapon renderers a full second to see the equipped sword
+            // before the counter. The controlled Monk cases remain unarmed.
+            if(!counter && frame==2){
+                pilotCaster.equipment.DestroyAllEquipment();
+                pilotCaster.equipment.AddEquipment((ThingWithComps)ThingMaker.MakeThing(
+                    ThingDef.Named("MeleeWeapon_LongSword"),ThingDefOf.Steel));
+            }
             if(frame==0){
                 var actor=pilotCaster.GetComp<OriginComp>();
                 // A native weapon cooldown survives CancelBusyStanceHard.
                 // Unwind our artificial freeze, not an actual pawn's attack.
-                if(index>exchanges.Length)pilotCaster.stances.curStance=unstaged;
-                actor.Spar(index==exchanges.Length?"Round":"Counter",sparring,check);
+                if(counter){
+                    pilotCaster.stances.curStance=unstaged;
+                    check(pilotCaster.equipment.Primary?.def.defName=="MeleeWeapon_LongSword","Armed for the native counter");
+                }
+                actor.Spar(counter?"Counter":"Round",sparring,check);
+            }
+            if(counter && (GenCommandLine.CommandLineArgPassed("rrclip") || frame is 0 or 1 or 3 or 6 or 10 or 17))
+                shot("Counter"+frame.ToString("D3"));
+            if(counter){
+                if(frame==0){
+                    var recovery=pilotCaster.stances.curStance as Stance_Cooldown;
+                    report("Counter verb equipment "+(recovery?.verb?.EquipmentSource?.def.defName??"unreported"));
+                    check(map.GetComponent<SpellBursts>().CounterCompact(pilotCaster)==
+                        (ModsConfig.IsActive(MeleeAppearance.Squishy) || ModsConfig.IsActive(MeleeAppearance.Package)),
+                        "Animated longswords keep the counter cue behind the attacker");
+                }
+                maxPoseDistance=Math.Max(maxPoseDistance,MeleeAppearance.BodyOffset(pilotCaster).magnitude);
+                if(frame==25){
+                    report($"Largest counter pose offset {maxPoseDistance:0.000} cells");
+                    check(maxPoseDistance<=1.2f && MeleeAppearance.SquishyPose==
+                        (ModsConfig.IsActive(MeleeAppearance.Squishy) && ModsConfig.IsActive(MeleeAppearance.Recoil)),
+                        "Counter pose remains local and adapter remains available");
+                }
             }
             for(int i=0;i<3;i++)Find.TickManager.DoSingleTick();
             return;
         }
         if(index>=exchanges.Length){
-            if(frame==1){
-                check(map.GetComponent<SpellBursts>().LiveExchanges==0,"No retained exchanges");
+            // A real swing can connect near the end of the recorded clip.
+            // End the sparring only after filming. A drafted pawn may swing
+            // again in melee even with Fire at Will off. Leave every cue
+            // intact and allow a full 49-tick lifetime plus an update.
+            var fx=map.GetComponent<SpellBursts>();
+            if(frame==0){
+                report("Counter tail "+fx.ExchangeAges());
+                check(!fx.HasStaleExchange(),"No expired exchanges retained at the end of the counter");
+                if(pilotCaster.Spawned && !pilotCaster.Downed)
+                    pilotCaster.stances.SetStance(new Stance_Cooldown(120,LocalTargetInfo.Invalid,null));
+            }
+            if(frame<20){
+                for(int i=0;i<3;i++)Find.TickManager.DoSingleTick();
+                return;
+            }
+            if(frame==21){
+                check(fx.LiveExchanges==0,"No retained exchanges after counter recovery "+fx.ExchangeAges());
                 new SpellBursts(map).CheckExchangeLimits(pilotCaster,sparring,check);
                 report("Martial audiovisual complete");
             }
-            if(frame==4)UnityEngine.Application.Quit();
+            if(frame==24)UnityEngine.Application.Quit();
             return;
         }
         var id=exchanges[index];
@@ -98,6 +154,12 @@ public sealed partial class OriginComp
         switch(id){
             case "Slip":
                 Train(C.Rogue,"Thief");
+                var oldBoon=(boons,boonFocus,boonDeadline);
+                try{
+                    boonFocus="blur";boonDeadline=PowerTick+60;
+                    boons=new(){new Benefit{id=boonFocus,end=boonDeadline,author=Caster,attack=Caster.LastAttackTargetTick}};
+                    check(!MeleeAppearance.AllowEquipment(Caster),"Composite portraits suppress detached equipment");
+                }finally{(boons,boonFocus,boonDeadline)=oldBoon;}
                 cloakEnd=PowerTick+60;
                 Respond(Motion.Slip,foe);
                 check(fx.LiveExchanges==0 && CombatFeedback.SoundSequence==sounds,"No silhouette or sound on a concealed pawn");
@@ -227,8 +289,8 @@ public sealed partial class OriginComp
                 check(counterWindow>PowerTick,"Adjacent marked attack queues a counter");
                 TickVengeance(1);
                 check(reactionUntil==PowerTick+360 && fx.CounterSeen(Caster),
-                    "Native melee counter spends the reaction and shows an attack arc on the avenger");
-                Caster.stances.SetStance(new Stance_Cooldown(1200,LocalTargetInfo.Invalid,null));
+                    "Native melee counter spends the reaction and shows a launch cue on the avenger");
+                // Keep the actual melee recovery stance for the animation.
                 return;
             case "Round":
                 Train(C.Monk,"Warrior of the Open Hand");
@@ -259,7 +321,11 @@ public sealed partial class OriginComp
 
 public sealed partial class SpellBursts
 {
+    internal bool HasStaleExchange()=>exchanges.Any(e=>GenTicks.TicksGame-e.Tick>e.Life+3);
+    internal string ExchangeAges()=>exchanges.Count==0?"clear":string.Join(", ",exchanges.Select(e=>
+        $"{e.Kind} {GenTicks.TicksGame-e.Tick}/{e.Life} ticks"));
     internal bool CounterSeen(Pawn pawn)=>exchanges.Any(e=>e.Kind==Motion.Counter && e.Pawn==pawn);
+    internal bool CounterCompact(Pawn pawn)=>exchanges.Any(e=>e.Kind==Motion.Counter && e.Pawn==pawn && e.Compact);
     internal bool OnlyMotion(Motion kind,bool glancing)=>
         exchanges.Count==1 && exchanges[0].Kind==kind && exchanges[0].Glancing==glancing;
 

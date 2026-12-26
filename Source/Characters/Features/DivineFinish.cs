@@ -52,7 +52,7 @@ public sealed partial class OriginComp
                 wound.Heal(amount);
                 spent+=amount;budget-=amount/scale;
             }
-            if(spent>0)MoteMaker.ThrowText(p.DrawPos,p.Map,DisplayText.Get($"+{spent:0.#} healed"));
+            if(spent>0)p.GetComp<OriginComp>()?.MartialLabel($"+{spent:0.#} healed");
             if(budget<=.001f)break;
         }
     }
@@ -114,7 +114,7 @@ public sealed partial class OriginComp
         Transport(Caster,landing);
     }
     void DrawDouble(){
-        if(flareWardEnd>PowerTick && flareWard>0 && VisibleStatus){
+        if(flareWardEnd>PowerTick && flareWard>0 && ShowMotion){
             var pos=Caster.DrawPos;
             pos.y=AltitudeLayer.MoteOverheadLow.AltitudeFor();
             Stamp(pos,StatusInk.Halo,1.9f,1.9f,PowerTick%360);
@@ -163,14 +163,17 @@ public sealed partial class OriginComp
             if(!glory && (foe.Position.Fogged(foe.Map) || !GenSight.LineOfSight(pawn.Position,foe.Position,pawn.Map,true) || !source.FlareFor(Caster,hit.Amount)))continue;
             source.reactionUntil=PowerTick+360;
             hit.SetAmount(hit.Amount*(glory?(100-source.GloryProtection)/100f:.5f));
-            source.Cue(BattleCue.Guard);
-            MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get(glory?"Glorious Defense":"Warding Flare"));
+            SpellBursts.AccentAt(glory?Signature.Glory:Signature.Flash,Caster);
+            MartialLabel(glory?"Glorious Defense":"Warding Flare");
             if(glory){
                 if(pawn.Position.AdjacentTo8WayOrInside(foe.Position) && !pawn.WorkTagIsDisabled(WorkTags.Violent))
                     source.PrayerHit(foe,"pledgedStrike",RadiantDamage,12);
             }else if(source.Ordained>=6){
-                flareWardEnd=PowerTick+360;flareWard=source.FlareProtection;
-                BlockImpact(ref hit,ref absorbed,ref flareWard,"Warding Flare");
+                // Apply the initial buffer as part of the flare. Only a later
+                // hit can break an already visible ward.
+                flareWardEnd=PowerTick+360;
+                float limit=source.FlareProtection;
+                flareWard=limit-ReduceImpact(ref hit,ref absorbed,limit);
             }
             return;
         }

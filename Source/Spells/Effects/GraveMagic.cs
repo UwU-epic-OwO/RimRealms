@@ -48,7 +48,7 @@ public sealed partial class OriginComp
         if(!GraveTarget(id,target))return false;
         switch(id){
             case "falseLife":
-                GrantTemp(16,"False Life",PowerTick+1800);
+                if(GrantTemp(16,"False Life",PowerTick+1800))MartialLabel(Pages[DivineIndex(id)].name);
                 SpellBursts.PrayerAt(target).Play(id,audible:audible);
                 break;
             case "enfeeble":

@@ -27,6 +27,10 @@ New-Item -ItemType Directory -Force -Path $dest | Out-Null
 # Keep partial-class field initialization order independent of folder layout.
 $src = (Get-ChildItem (Join-Path $PSScriptRoot 'Source') -Recurse -Filter *.cs | Sort-Object Name).FullName
 if ($Smoke) {
+    $src += Join-Path $PSScriptRoot 'Tests\StatusAVChecks.cs'
+    $src += Join-Path $PSScriptRoot 'Tests\ConditionAVChecks.cs'
+    $src += Join-Path $PSScriptRoot 'Tests\DefenseAVChecks.cs'
+    $src += Join-Path $PSScriptRoot 'Tests\FocusTransferChecks.cs'
     $src += Join-Path $PSScriptRoot 'Tests\GameProbe.cs'
     $src += Join-Path $PSScriptRoot 'Tests\AreaPilot.cs'
     $src += Join-Path $PSScriptRoot 'Tests\MeteorChecks.cs'

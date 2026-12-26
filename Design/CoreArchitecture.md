@@ -43,7 +43,10 @@ The production build compiles the C# files under `Source` recursively in filenam
 - Send a resolved event to `SpellBursts` on its actual map. Use `Facing` with `AngleFlat` headings. The two Verse angle helpers disagree by a quarter turn. Keep attacks, saves, damage and gameplay RNG independent of graphics.
 - `SchoolSigns` reads the live warmup and snapshots the visible recipient before release. Give signature spells their own sequence. A school sign alone cannot show the extent of an attack.
 - `PersistentFields` and `FieldArt` use the occupied cells and lifetime of existing spells. `PassageSigns` marks successful arrivals, departures and dismissals. Group movement shares one sound. `MartialMotion` handles short exchanges and reserves audio for defensive reactions.
-- `MeteorFlights` owns pending gameplay and saves it. Each actual landing requests its own impact sound. Never schedule the entire barrage as an audio track. Regenerate the local assets with `Tools/AreaSounds.py`, `Tools/MeteorSounds.py` and `Tools/SchoolSounds.py` when changing their synthesis.
+- `MeteorFlights` owns pending gameplay and saves it. Each actual landing requests its own impact sound. Never schedule the entire barrage as an audio track. Regenerate the local assets with `Tools/AreaSounds.py`, `Tools/MeteorSounds.py`, `Tools/SchoolSounds.py` and `Tools/StatusSounds.py` when changing their synthesis.
+- `ConditionSigns` reads the caster’s focus and the recipient’s actual effect independently. `DefenseMotion` draws armor, wards, timed Shield and temporary HP as separate layers. `SignatureMotion` receives committed support and technique events. Keep all three transient. Use the shared caption stack for fast combat feedback.
+- Leave poses and weapons to the animation provider. `MeleeAppearance` binds optional renderer methods once and disables unavailable adapters. Where another mod draws the swing, shorten the accent, track a small local offset and suppress overlays during a captured execution. Leave attack selection, recovery, damage rolls and job ownership to gameplay.
+- `MotionTrail` checks the movement state in one place. A second gate in the caller can prevent the first sample from ever being taken. A paused capture that advances the simulation must sample the path root in the test harness. Never reset tweeners to force movement in the player build.
 
 ## Reproducing checks
 
@@ -53,6 +56,10 @@ Run `Build.ps1` for the player DLL, `Build.ps1 -Smoke` for the isolated probe an
 | --- | --- |
 | `-rrgeometry` | Ordered footprints, walls and edges, moving zones, projection cleanup, classless hearing, spell inventory TSV and tray parity |
 | `-rrmartialav` | Controlled sparring, visual direction and cleanup, crowded feedback, native rifle deflection and melee counter outside CE |
+| `-rrstatus` | 18 defensive, condition, support and movement scenes. Add `-rrsignatures` to start at Action Surge. The probe records cue requests by simulation tick in sound.txt. |
+| `-rrduel` | Two steel longswords. Observe native verb launches, timing and the actual outcome. A miss is legal. |
+| `-rrfocuspair` | Write FocusPair with two pawns, shared Haste, armor, a ward and temporary HP. Use the same probe on the earlier source tree to test an upgrade. |
+| `-rrfocuspair -rimdndreload` | Load a copy of FocusPair as the starting save and verify ownership, payment and ending concentration. |
 | `-rrpilot`, `-rrfields` | Separate runs for large strikes and persistent spells. The latter ends with Meteor Swarm and a checked Misty Step arrival. |
 | `-rrmeteors` | Save InFlight with two volleys, each after the first landing |
 | `-rrmeteors -rimdndreload` | Load a copy of InFlight and check later hits, cover, deduplication, caster transfer and death, audio and cleanup |

@@ -232,8 +232,10 @@ public sealed partial class OriginComp
             left -= points;
         }
         if (left >= budget) return false;
-        FleckMaker.Static(p.DrawPos,p.Map,FleckDefOf.HealingCross,.85f);
-        MoteMaker.ThrowText(p.DrawPos,p.Map,DisplayText.Get($"+{budget-left:0.#} healed"));
+        if(p.GetComp<OriginComp>() is OriginComp patient && patient.ShowMotion){
+            FleckMaker.Static(p.DrawPos,p.Map,FleckDefOf.HealingCross,.85f);
+            patient.MartialLabel($"+{budget-left:0.#} healed");
+        }
         return true;
     }
 
@@ -315,8 +317,7 @@ public sealed partial class OriginComp
                 foreach (var pawn in Caster.Map.mapPawns.AllPawnsSpawned.ToArray())
                     if (HeroTarget(c,pawn) && HealWounds(pawn,3+r/2+(sub == "Life" ? 3 : 0))){
                         healed=true;
-                        if(pawn!=Caster && pawn.GetComp<OriginComp>()?.ShowMotion==true)
-                            CombatFeedback.Play(BattleCue.Heal,pawn.DrawPos,pawn.Map,false);
+                        SpellBursts.AccentAt(Signature.Divinity,pawn,audible:false);
                     }
                 if (!healed)
                 {
@@ -332,7 +333,7 @@ public sealed partial class OriginComp
                 ally.inspiration = 10+r;
                 ally.valorDie=valorDamage && BardFeature("Valor",3)?BardDie:0;
                 ally.Invalidate();
-                MoteMaker.ThrowText(target.DrawPos,target.Map,DisplayText.Get("Inspired"));
+                ally.MartialLabel("Inspired");
                 break;
             case C.Ranger:
                 Caster.needs.rest.CurLevel = Math.Min(1f,Caster.needs.rest.CurLevel + (20+r+(sub == "Hunter" ? 10 : 0))/100f);
@@ -359,14 +360,15 @@ public sealed partial class OriginComp
         if(c==C.Rogue)ThiefAction(end);
         Invalidate();
         if(c==C.Barbarian)Respond(Motion.Fury);
-        else if(c is C.Paladin or C.Warlock or C.Bard){
-            if(target.GetComp<OriginComp>()?.ShowMotion==true)
-                CombatFeedback.Play(c==C.Bard?BattleCue.Grace:BattleCue.Heal,target.DrawPos,target.Map);
-        }
-        else Cue(c switch {
+        else if(c is C.Paladin or C.Warlock or C.Bard)
+            SpellBursts.AccentAt(c==C.Bard?Signature.Song:c==C.Paladin?Signature.Hands:Signature.Light,target,Caster);
+        else if(c==C.Fighter)SpellBursts.AccentAt(Signature.Wind,Caster);
+        else if(c==C.Rogue)SpellBursts.AccentAt(Signature.Escape,Caster);
+        else if(c==C.Cleric){
+            if(ShowMotion)CombatFeedback.Play(BattleCue.Heal,Caster.DrawPos,Caster.Map,particles:false);
+        }else Cue(c switch {
             C.Druid=>BattleCue.Fury,
-            C.Cleric or C.Fighter=>BattleCue.Heal,
-            C.Rogue or C.Monk=>BattleCue.Dash,_=>BattleCue.Haste
+            C.Monk=>BattleCue.Dash,_=>BattleCue.Haste
         });
         MartialLabel(HeroName(c));
         return true;

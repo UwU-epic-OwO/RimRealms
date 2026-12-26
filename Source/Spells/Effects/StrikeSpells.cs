@@ -307,7 +307,7 @@ public sealed partial class OriginComp
             if(area==null && !directional && !disc)StrikeTrace(q==p?Caster.Position:center,q,type,audible);
             audible=false;
             if(id=="magicMissile" && c?.Shielded==true){
-                MoteMaker.ThrowText(q.DrawPos,map,DisplayText.Get("Shield"));
+                c.MartialLabel("Shield");
                 continue;
             }
             bool saved=rule.save.HasValue && SpellSaved(id,q,false,dc);

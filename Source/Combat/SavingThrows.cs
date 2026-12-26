@@ -183,8 +183,8 @@ public sealed partial class OriginComp
             if(source!=null)return RollSave(actorId,actor,ability,dc,effect+" · "+source,true,true,fear,corona,showResult,spell);
         }
         if(showResult && RimDndMod.Settings.showSaveText && Caster.Spawned && Caster.Map==Find.CurrentMap && !Caster.Position.Fogged(Caster.Map))
-            MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get(ability+(roll.Passed?" saved":" failed")),
-                roll.Passed?new Color(.53f,1f,.76f):new Color(1f,.62f,.45f),.85f);
+            MartialLabel(ability+(roll.Passed?" saved":" failed"),
+                roll.Passed?new Color(.53f,1f,.76f):new Color(1f,.62f,.45f));
         return roll.Passed;
     }
 
@@ -238,13 +238,15 @@ public sealed partial class OriginComp
         if(!Ready || PowerTick>=holdEnd){EndConcentration();return;}
         void Maintain(ref Pawn target,ref int next){
             if(target==null)return;
-            if(!target.Spawned || target.Map!=Caster.Map || target.Dead || target.Downed || target.GetComp<OriginComp>()?.IsPerson!=true){target=null;return;}
+            if(!target.Spawned || target.Map!=Caster.Map || target.Dead || target.Downed ||
+                target.GetComp<OriginComp>() is not OriginComp recipient || !recipient.IsPerson){target=null;return;}
             if(PowerTick>=next){
                 if(SpellSaved("hold",target,true,holdDC)){target=null;return;}
-                next=PowerTick+target.GetComp<OriginComp>().RetryTicks;
+                next=PowerTick+recipient.RetryTicks;
             }
             if(target.stances.stunner.StunTicksLeft<=4)
                 target.stances.stunner.StunFor(Math.Min(12,holdEnd-PowerTick),Caster,false,false);
+            recipient.MarkHold(holdEnd);
         }
         Maintain(ref held,ref holdNext);
         Maintain(ref twinHeld,ref twinNext);

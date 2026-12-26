@@ -15,6 +15,12 @@ Read [Core architecture](CoreArchitecture.md) for ownership and build instructio
 | Time Stop and motion, 908825e, 192e90f | A captured viewport can leave a visible rectangle. Static copies, trails through walls and repeated sounds can obscure combat. | Zoom out after casting, pan away, pause, accelerate and change maps. Skip fog, hidden actors and transformed humanoid art. Verify retraction on expiry, teleport, death and reload. Use actual positions for travel. |
 | Persistence and saves, 87715ac, a28779a | An apparently cosmetic move can reorder partial-class initializers or affect persistent state. | Keep save names, class records and Def IDs stable. Compare a previous save and reload a cast in progress. Never serialize transient render references or advance gameplay randomness for art. |
 
+## Verifying animation compatibility
+
+Use separate profiles with Core alone, Show Me Your Hands, Melee Animation with Show Me Your Hands, and SQUISHY Ranged with SQUISHY Melee and Show Me Your Hands. Load the hand mod before SQUISHY Melee. Keep the two replacements separate. Check a regular human, a replacement form, an invisible actor, a moving beneficiary and a held target. Compare the unarmed probe to the equipped counter. Confirm the verb actually used the weapon in the log. Leave time for delayed contact before checking cleanup, as a provider can start a hit after the attack order. Stop subsequent sparring before checking for stale cues.
+
+Keep the controlled hit tests distinct from footage of native melee verbs. A combat overlay must not invent a second sword, move the actor, expose a hidden source or imply a successful hit during windup. Preserve nonverbal feedback when text is disabled. For attack comparisons, report whether sound was recorded from the game or reconstructed from cue files.
+
 ## Where the code goes
 
 - Put ability eligibility, costs and results in the owning feature or spell. Use shared casting, reaction, targeting and area rules before introducing another path. Keep optional mod hooks in Compatibility.
