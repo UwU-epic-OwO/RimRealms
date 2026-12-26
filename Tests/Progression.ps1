@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 $source = Join-Path $PSScriptRoot '../Source'
-$files = 'Experience.cs','Progression.cs','ChoiceGrants.cs','ClassCatalog.cs','MagicClasses.cs','ExpansionCatalog.cs','Martial.cs','ClassDecisions.cs' | ForEach-Object { Join-Path $source $_ }
+$files = 'Experience.cs','Progression.cs','ChoiceGrants.cs','ClassCatalog.cs','MagicClasses.cs','ExpansionCatalog.cs','Martial.cs','ClassDecisions.cs' | ForEach-Object { Join-Path $source "Characters/Progression/$_" }
 Add-Type -Path $files
 
 function Assert-Progression($condition, [string]$reason) {
@@ -76,7 +76,7 @@ $fighter = [RimDND.PathClass]::Fighter
 $wizard = [RimDND.PathClass]::Wizard
 $style = [RimDND.Progression]::Styles[0]
 $stats = @('SmoothingSpeed','WorkSpeedGlobal')
-$stats += [regex]::Matches((Get-Content "$source/Effects.cs" -Raw), '"(\w+)",\s*new Effect\(') | ForEach-Object { $_.Groups[1].Value }
+$stats += [regex]::Matches((Get-Content "$source/Characters/Attributes/Effects.cs" -Raw), '"(\w+)",\s*new Effect\(') | ForEach-Object { $_.Groups[1].Value }
 Assert-Progression ($paths.Length -eq 12) 'Expected twelve classes'
 $count = 0
 foreach ($path in $paths) {

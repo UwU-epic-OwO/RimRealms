@@ -4,7 +4,7 @@ This design review uses commit `de342df` as the baseline, updated for the Wish, 
 
 ## Conjuration
 
-Travel and logistics use [Conjuration](../Source/Conjuration.cs), [WaySpells](../Source/WaySpells.cs), [Travel](../Source/Travel.cs), [TransitCircle](../Source/TransitCircle.cs) and [CraftSpells](../Source/CraftSpells.cs). Summoned workers and combatants use [CallSpells](../Source/CallSpells.cs) and [SpiritPowers](../Source/SpiritPowers.cs). Area and direct effects use [Zones](../Source/Zones.cs), [StrikeSpells](../Source/StrikeSpells.cs), [BoonSpells](../Source/BoonSpells.cs) and [ControlSpells](../Source/ControlSpells.cs). See [HighMagic](../Source/HighMagic.cs) for Wish.
+Travel and logistics use [Conjuration](../Source/Spells/Areas/Conjuration.cs), [WaySpells](../Source/Spells/Utility/WaySpells.cs), [Travel](../Source/Spells/Travel/Travel.cs), [TransitCircle](../Source/Spells/Travel/TransitCircle.cs) and [CraftSpells](../Source/Spells/Utility/CraftSpells.cs). Summoned workers and combatants use [CallSpells](../Source/Spells/Summons/CallSpells.cs) and [SpiritPowers](../Source/Spells/Summons/SpiritPowers.cs). Area and direct effects use [Zones](../Source/Spells/Areas/Zones.cs), [StrikeSpells](../Source/Spells/Effects/StrikeSpells.cs), [BoonSpells](../Source/Spells/Effects/BoonSpells.cs) and [ControlSpells](../Source/Spells/Effects/ControlSpells.cs). See [HighMagic](../Source/Spells/Utility/HighMagic.cs) for Wish.
 
 | Spell | Status | Current effect and assessment |
 | --- | --- | --- |
@@ -76,7 +76,7 @@ Travel and logistics use [Conjuration](../Source/Conjuration.cs), [WaySpells](..
 
 ## Necromancy
 
-The revival and servant rules live in [DivineReturn](../Source/DivineReturn.cs), [CorpseBinding](../Source/CorpseBinding.cs) and [SoulSpells](../Source/SoulSpells.cs). See [GraveMagic](../Source/GraveMagic.cs), [DivineCombat](../Source/DivineCombat.cs), [StrikeSpells](../Source/StrikeSpells.cs) and [ControlSpells](../Source/ControlSpells.cs) for hostile effects. The information spells use [Divinations](../Source/Divinations.cs) and [WaySpells](../Source/WaySpells.cs).
+The revival and servant rules live in [DivineReturn](../Source/Spells/Effects/DivineReturn.cs), [CorpseBinding](../Source/Spells/Summons/CorpseBinding.cs) and [SoulSpells](../Source/Spells/Effects/SoulSpells.cs). See [GraveMagic](../Source/Spells/Effects/GraveMagic.cs), [DivineCombat](../Source/Spells/Effects/DivineCombat.cs), [StrikeSpells](../Source/Spells/Effects/StrikeSpells.cs) and [ControlSpells](../Source/Spells/Effects/ControlSpells.cs) for hostile effects. The information spells use [Divinations](../Source/Spells/Utility/Divinations.cs) and [WaySpells](../Source/Spells/Utility/WaySpells.cs).
 
 | Spell | Status | Current effect and assessment |
 | --- | --- | --- |
@@ -115,4 +115,4 @@ The revival and servant rules live in [DivineReturn](../Source/DivineReturn.cs),
 
 The caster can opt into corpse binding. Clone still requires an undiscarded pawn and safe anatomy. True Resurrection still needs a way to retrieve a soul without remains. Temporary maps need safe evacuation before they close.
 
-See [StrikeChoices](../Source/StrikeChoices.cs), [StrikeIllness](../Source/StrikeIllness.cs), [OracleLore](../Source/OracleLore.cs) and the [spell decisions](SpellDecisions.md).
+See [StrikeChoices](../Source/Spells/Effects/StrikeChoices.cs), [StrikeIllness](../Source/Spells/Effects/StrikeIllness.cs), [OracleLore](../Source/Spells/Utility/OracleLore.cs) and the [spell decisions](SpellDecisions.md).

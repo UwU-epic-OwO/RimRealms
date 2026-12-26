@@ -4,7 +4,7 @@ This source review covers 122 spellbook entries. Complete means the central effe
 
 ## Enchantment
 
-Handlers include [ControlSpells](../Source/ControlSpells.cs), [AnimalSpells](../Source/AnimalSpells.cs), [BoonSpells](../Source/BoonSpells.cs), [DivineSpells](../Source/DivineSpells.cs), [SavingThrows](../Source/SavingThrows.cs), [PowerWords](../Source/PowerWords.cs), [UtilitySpells](../Source/UtilitySpells.cs), [StrikeSpells](../Source/StrikeSpells.cs).
+Handlers include [ControlSpells](../Source/Spells/Effects/ControlSpells.cs), [AnimalSpells](../Source/Spells/Effects/AnimalSpells.cs), [BoonSpells](../Source/Spells/Effects/BoonSpells.cs), [DivineSpells](../Source/Spells/Casting/DivineSpells.cs), [SavingThrows](../Source/Combat/SavingThrows.cs), [PowerWords](../Source/Spells/Effects/PowerWords.cs), [UtilitySpells](../Source/Spells/Utility/UtilitySpells.cs), [StrikeSpells](../Source/Spells/Effects/StrikeSpells.cs).
 
 | Spell | Rating | Effect and assessment |
 | --- | --- | --- |
@@ -49,7 +49,7 @@ Handlers include [ControlSpells](../Source/ControlSpells.cs), [AnimalSpells](../
 
 ## Evocation
 
-Handlers include [SpellActions](../Source/SpellActions.cs), [DivineCombat](../Source/DivineCombat.cs), [StrikeSpells](../Source/StrikeSpells.cs), [Evocation](../Source/Evocation.cs), [Structures](../Source/Structures.cs), [Zones](../Source/Zones.cs), [HighMagic](../Source/HighMagic.cs), [ControlSpells](../Source/ControlSpells.cs), [BoonSpells](../Source/BoonSpells.cs), [TypedResistance](../Source/TypedResistance.cs).
+Handlers include [SpellActions](../Source/Spells/Casting/SpellActions.cs), [DivineCombat](../Source/Spells/Effects/DivineCombat.cs), [StrikeSpells](../Source/Spells/Effects/StrikeSpells.cs), [Evocation](../Source/Spells/Areas/Evocation.cs), [Structures](../Source/Spells/Areas/Structures.cs), [Zones](../Source/Spells/Areas/Zones.cs), [HighMagic](../Source/Spells/Utility/HighMagic.cs), [ControlSpells](../Source/Spells/Effects/ControlSpells.cs), [BoonSpells](../Source/Spells/Effects/BoonSpells.cs), [TypedResistance](../Source/Combat/TypedResistance.cs).
 
 | Spell | Rating | Effect and assessment |
 | --- | --- | --- |
@@ -111,7 +111,7 @@ Handlers include [SpellActions](../Source/SpellActions.cs), [DivineCombat](../So
 
 ## Illusion
 
-Handlers include [ControlSpells](../Source/ControlSpells.cs), [BoonSpells](../Source/BoonSpells.cs), [RogueHooks](../Source/RogueHooks.cs), [Structures](../Source/Structures.cs), [CraftSpells](../Source/CraftSpells.cs), [CallSpells](../Source/CallSpells.cs), [DivineCombat](../Source/DivineCombat.cs), [StrikeSpells](../Source/StrikeSpells.cs).
+Handlers include [ControlSpells](../Source/Spells/Effects/ControlSpells.cs), [BoonSpells](../Source/Spells/Effects/BoonSpells.cs), [RogueHooks](../Source/Characters/Features/RogueHooks.cs), [Structures](../Source/Spells/Areas/Structures.cs), [CraftSpells](../Source/Spells/Utility/CraftSpells.cs), [CallSpells](../Source/Spells/Summons/CallSpells.cs), [DivineCombat](../Source/Spells/Effects/DivineCombat.cs), [StrikeSpells](../Source/Spells/Effects/StrikeSpells.cs).
 
 | Spell | Rating | Effect and assessment |
 | --- | --- | --- |
@@ -149,4 +149,4 @@ Handlers include [ControlSpells](../Source/ControlSpells.cs), [BoonSpells](../So
 
 Modify Memory preserves social relationships. Possession uses the host’s own jobs. The death-thought hook covers direct vanilla deaths involving an actively controlled pawn. Indirect kills and third-party mood systems need separate testing.
 
-See [ControlDirectives](../Source/ControlDirectives.cs), [Simulacrum](../Source/Simulacrum.cs) and the [spell decisions](SpellDecisions.md).
+See [ControlDirectives](../Source/Spells/Effects/ControlDirectives.cs), [Simulacrum](../Source/Spells/Utility/Simulacrum.cs) and the [spell decisions](SpellDecisions.md).

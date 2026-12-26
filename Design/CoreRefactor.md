@@ -2,6 +2,15 @@
 
 [Maintenance roadmap and audiovisual review](Phase1Maintenance.md) · Baseline commit `0c559c8` · Source review, before implementation
 
+## v0.5.0 implementation
+
+See [Core architecture](CoreArchitecture.md) for the current source layout, invariants and test entry points. The counts and migration plan below describe the original audit.
+
+- The inventory probe checks the loaded spellbook and writes a TSV with the class grants, targeting route, geometry, saves and resource rules for each spell.
+- Shared geometry covers discs, rings, cones and lines, with different policies for wall hits and field movement. The tests cover live drift, changing cover and old-versus-new cell order. Travel destinations, pathfinding, physical panels and ordinary weapon projectiles still use their own rules.
+- Shared warmup and release code now handles recurring setup, costs and cooldowns. A two-stage game test reloads a pending Fire Storm alongside an active Guardian of Faith. Scope includes the trial of shared charge spending, count and expiry for martial and ancestry powers.
+- The audiovisual audit remains open. Three new area effects and shared targeting do not establish the presentation quality of the remaining spells. Continue the individual checks on the maintenance roadmap.
+
 ## v0.5.0 pilot · shared spell areas
 
 The build now discovers nested source directories. Start new area work in `Source/Spells/Areas`. Keep the save owner and existing class names in place while moving responsibilities.
@@ -18,11 +27,11 @@ Run a smoke build with `-rimdndclass -rrpilot` in a disposable colony only. The 
 
 Keep spell routing independent of the radius lookup. During the pilot, deriving prayer eligibility from all area definitions sent Fire Storm through the prayer resolver. The preview, charge and release all succeeded while the downed target escaped damage. The route check and armored victim test cover different parts of this failure.
 
-Before expanding the pattern, review clips at combat zoom, compare pending casts across save/load, check off-camera warmups and profile overlapping effects. The pilot leaves the remaining spell families and project-wide migration open.
+Continue to review combat zoom, off-camera warmups and overlapping effects. The pilot leaves the remaining spell families and project-wide migration open.
 
 ## Where changes spread
 
-The Core source directory contains 253 C# files and 37,938 lines. Of these files, 165 extend the same partial class, `OriginComp`. Splitting the files gave each feature a home, but they still share mutable pawn state. The counts below are source matches, including declarations, and establish review scope rather than runtime frequency.
+At the baseline the Core source directory contained 253 C# files and 37,938 lines. Of these files, 165 extend the same partial class, `OriginComp`. Splitting the files gave each feature a home, but they still share mutable pawn state. The counts below are source matches, including declarations, and establish review scope rather than runtime frequency.
 
 | Finding | Consequence | First change |
 | --- | --- | --- |

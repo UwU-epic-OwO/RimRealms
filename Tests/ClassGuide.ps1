@@ -1,7 +1,13 @@
 # Run with pwsh -File Tests/ClassGuide.ps1 in a fresh process.
+param([switch]$VerifyOnly)
 $ErrorActionPreference = 'Stop'
 $source = Join-Path $PSScriptRoot '../Source'
-function Read-GuideSource($file) { Get-Content (Join-Path $source "$file.cs") -Raw }
+$guidePaths = @{}
+foreach($entry in Get-ChildItem $source -Filter '*.cs' -File -Recurse){
+    if($guidePaths.ContainsKey($entry.BaseName)){throw "Ambiguous guide source $($entry.Name)"}
+    $guidePaths[$entry.BaseName]=$entry.FullName
+}
+function Read-GuideSource($file) { Get-Content -LiteralPath $guidePaths[$file] -Raw }
 
 # Compile the actual catalog plus the pure display helpers from the game-facing classes.
 # Keep all source in memory so the generator needs neither RimWorld nor an assembly on disk.
@@ -330,5 +336,5 @@ foreach ($path in $paths) {
     if (($ranks -join ',') -ne (1..20 -join ',')) { throw "Incomplete ranks for $path" }
 }
 $target = Join-Path $PSScriptRoot '../CLASS_GUIDE.md'
-[IO.File]::WriteAllText($target,($lines -join "`n")+"`n")
+if(!$VerifyOnly){[IO.File]::WriteAllText($target,($lines -join "`n")+"`n")}
 "Generated $($paths.Count) classes, $subCount subclasses, $decisionCount decisions and $featureCount catalog features ($reservedCount reserved)."

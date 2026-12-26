@@ -2,7 +2,7 @@
 
 This compares the [2024 class tables and free subclasses](https://www.dndbeyond.com/sources/dnd/br-2024/character-classes) with the catalog and runtime, including this pass. Levels are **class levels**. An adaptation keeps part of the tabletop function. A stat-only entry has no dedicated action or trigger. The final column is proposed work.
 
-All three use the common level 4, 8, 12 and 16 ability or feat choices and the level 19 boon. Fighter adds 6 and 14. Rogue adds 10. Proficiencies scale with total character level. [Class guide](../CLASS_GUIDE.md) lists the numbers. The relevant runtime files include [martial triggers](../Source/MartialReview.cs), [combat techniques](../Source/HeroTechniques.cs), [core powers](../Source/HeroPowers.cs), [maneuvers](../Source/MartialActions.cs) and [martial magic](../Source/MartialMagic.cs).
+All three use the common level 4, 8, 12 and 16 ability or feat choices and the level 19 boon. Fighter adds 6 and 14. Rogue adds 10. Proficiencies scale with total character level. [Class guide](../CLASS_GUIDE.md) lists the numbers. The relevant runtime files include [martial triggers](../Source/Characters/Features/MartialReview.cs), [combat techniques](../Source/Characters/Features/HeroTechniques.cs), [core powers](../Source/Characters/Features/HeroPowers.cs), [maneuvers](../Source/Characters/Features/MartialActions.cs) and [martial magic](../Source/Characters/Features/MartialMagic.cs).
 
 ## Fighter
 

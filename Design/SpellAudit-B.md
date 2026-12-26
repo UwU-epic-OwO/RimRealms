@@ -4,7 +4,7 @@ This source review covers 116 entries in [the catalog](SpellCoverage.md). Comple
 
 ## Abjuration
 
-Healing values precede casting modifiers and Life bonuses. See [DivineHealing](../Source/DivineHealing.cs), [Restoration](../Source/Restoration.cs), [DivineSpells](../Source/DivineSpells.cs) and [DivineCombat](../Source/DivineCombat.cs). For defensive interactions see [BoonSpells](../Source/BoonSpells.cs), [SpellActions](../Source/SpellActions.cs), [Structures](../Source/Structures.cs), [ControlSpells](../Source/ControlSpells.cs), [UtilitySpells](../Source/UtilitySpells.cs) and [Zones](../Source/Zones.cs).
+Healing values precede casting modifiers and Life bonuses. See [DivineHealing](../Source/Spells/Effects/DivineHealing.cs), [Restoration](../Source/Spells/Effects/Restoration.cs), [DivineSpells](../Source/Spells/Casting/DivineSpells.cs) and [DivineCombat](../Source/Spells/Effects/DivineCombat.cs). For defensive interactions see [BoonSpells](../Source/Spells/Effects/BoonSpells.cs), [SpellActions](../Source/Spells/Casting/SpellActions.cs), [Structures](../Source/Spells/Areas/Structures.cs), [ControlSpells](../Source/Spells/Effects/ControlSpells.cs), [UtilitySpells](../Source/Spells/Utility/UtilitySpells.cs) and [Zones](../Source/Spells/Areas/Zones.cs).
 
 | Spell | Assessment | Gameplay and remaining work |
 | --- | --- | --- |
@@ -63,7 +63,7 @@ Healing values precede casting modifiers and Life bonuses. See [DivineHealing](.
 
 ## Transmutation
 
-Check colony effects in [UtilityGround](../Source/UtilityGround.cs), [CraftSpells](../Source/CraftSpells.cs), [AnimalSpells](../Source/AnimalSpells.cs) and [CallSpells](../Source/CallSpells.cs). For bodies and movement see [Forms](../Source/Forms.cs), [WaySpells](../Source/WaySpells.cs) and [BoonSpells](../Source/BoonSpells.cs). Combat uses [StrikeSpells](../Source/StrikeSpells.cs), [ControlSpells](../Source/ControlSpells.cs), [Zones](../Source/Zones.cs) and [HighMagic](../Source/HighMagic.cs).
+Check colony effects in [UtilityGround](../Source/Spells/Utility/UtilityGround.cs), [CraftSpells](../Source/Spells/Utility/CraftSpells.cs), [AnimalSpells](../Source/Spells/Effects/AnimalSpells.cs) and [CallSpells](../Source/Spells/Summons/CallSpells.cs). For bodies and movement see [Forms](../Source/Spells/Forms/Forms.cs), [WaySpells](../Source/Spells/Utility/WaySpells.cs) and [BoonSpells](../Source/Spells/Effects/BoonSpells.cs). Combat uses [StrikeSpells](../Source/Spells/Effects/StrikeSpells.cs), [ControlSpells](../Source/Spells/Effects/ControlSpells.cs), [Zones](../Source/Spells/Areas/Zones.cs) and [HighMagic](../Source/Spells/Utility/HighMagic.cs).
 
 | Spell | Assessment | Gameplay and remaining work |
 | --- | --- | --- |
@@ -134,6 +134,6 @@ Check colony effects in [UtilityGround](../Source/UtilityGround.cs), [CraftSpell
 
 ## Implementation notes
 
-The [inscription editor](../Source/Inscriptions.cs) supports Contingency, Glyph of Warding and Symbol. Counterspell uses three threat presets. [Jump and Fly](../Source/Transmutation.cs) check roofs and landing cells. [Still Time](../Source/StillTime.cs) suspends pawn ticks for Imprisonment and Sequester.
+The [inscription editor](../Source/Spells/Utility/Inscriptions.cs) supports Contingency, Glyph of Warding and Symbol. Counterspell uses three threat presets. [Jump and Fly](../Source/Spells/Utility/Transmutation.cs) check roofs and landing cells. [Still Time](../Source/Spells/Effects/StillTime.cs) suspends pawn ticks for Imprisonment and Sequester.
 
-See [Awakened](../Source/Awakened.cs), [AnimalSpells](../Source/AnimalSpells.cs), [StrikeChoices](../Source/StrikeChoices.cs) and the [spell decisions](SpellDecisions.md).
+See [Awakened](../Source/Spells/Effects/Awakened.cs), [AnimalSpells](../Source/Spells/Effects/AnimalSpells.cs), [StrikeChoices](../Source/Spells/Effects/StrikeChoices.cs) and the [spell decisions](SpellDecisions.md).

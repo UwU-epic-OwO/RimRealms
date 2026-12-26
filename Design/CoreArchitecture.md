@@ -1,0 +1,77 @@
+# Core architecture for v0.5.0
+
+[Audit and migration plan](CoreRefactor.md) · [Maintenance and audiovisual review](Phase1Maintenance.md)
+
+## Finding the owner of a change
+
+The production build compiles the C# files under `Source` recursively in filename order. Folder moves preserve the order of partial-class fields. Keep filenames unique. The namespaces, assembly, saved field names and Def IDs are independent of these folders.
+
+| Folder | Responsibility |
+| --- | --- |
+| Core | Mod startup, settings, origin component, localization and developer entry points |
+| Characters | Attributes, progression, class features, ancestry powers and companions |
+| Combat | Damage, conditions, saves, reactions and hostile adventurer decisions |
+| Spells | Catalog, preparation, resources, casting, areas, effects, summons, forms, travel and utility |
+| Creatures | Creatures, encounter rules, sites and journal |
+| Compatibility | Integrations with optional external combat, appearance, equipment and riding mods |
+| Presentation | Drawing, status effects, portraits, icons, motion and timing |
+| UI | Character sheet, planner, spellbook, trays and dialogs |
+
+`OriginComp` remains the saved pawn component. Moving a partial class leaves its shared mutable state intact. Use plain calculations and explicit inputs for new rules. Keep third-party checks in Core so other providers can supply content independently of the official modules.
+
+## Adding a spell
+
+1. Register its book page, class access, preparation and rank. Run the inventory probe and examine the row, including any deliberate overlap. Symbol and eight image spells use control metadata and resolve as structures.
+2. Assign one release route. A shape describes the cells an effect reaches. It cannot determine who pays for it, which factions it hits or whether it starts a concentration effect.
+3. For a normal map cast, validate the target, store the payload and call `StartWarmup` in [CastLifecycle.cs](../Source/Spells/Casting/CastLifecycle.cs). Preserve the intended recipient. Check current visibility, position, eligibility, preparation and resources again before release.
+4. Point strikes and control spells end their reservation through `CommitPointCast`. Other regular releases call `CommitSpell` once after validation. Gift, Pact and regular slot precedence stay in `PayCast`. A successful save by the target still consumes the cast. Held summons, resurrection, Wish, world travel and other outcomes that can fail late keep their own commit boundaries.
+5. In [SpellGeometry.cs](../Source/Spells/Areas/SpellGeometry.cs), choose a disc, rim, cone or line and a cell policy. Use `Contains` for a sparse point query. Snapshot impact cells before changing walls or igniting terrain. Recompute moving hazards on their normal pulse. Lines retain the engine raster and exclude the caster. Aim validation owns line of sight.
+6. Borrow a preview list only for a synchronous query. Quit the scope before returning to the game. Never retain a borrowed list in a deferred callback, save record, projectile or animation. The buffer retains capacity, never a pawn or map.
+7. Keep the feedback review separate. Automatic coverage of shape and dispatch cannot judge whether a player can recognize a spell in real time. Inspect the actual effect on bare ground, in cover and in a crowd. Check the sound mix.
+
+## Cost and lifetime
+
+- Tick guards represent real pending work. When adding an effect, test the undrafted, classless, off-map and expired states as appropriate. Check whether the recipient needs to invalidate a cached RimWorld capacity.
+- Keep short-lived bonuses in their original saved deadline fields. `StartTimedCharge` spends one charge and starts a duration. `ExpireStatEffect` invalidates affected stats. Resource recovery retains its own timer.
+- Keep mutable decisions local. The tray builds commands for the requested category and defers descriptions until use. Live target validity and costs can change during a single pause. An aura index stores possible sources and checks current eligibility on use.
+- A simulated tick benchmark excludes rendering. Measure actual colony time separately from per-component work, UI allocations and changing raid populations.
+
+## Reproducing checks
+
+Run `Build.ps1` for the player DLL, `Build.ps1 -Smoke` for the isolated probe and `Build.ps1 -Benchmark` for the separate ColonyLab harness. Use fresh test profiles and copies of saves only. The probes modify the loaded colony and can exit the game.
+
+| Switch alongside `-rimdndclass` | Coverage |
+| --- | --- |
+| `-rrgeometry` | Ordered footprints, walls and edges, moving zones, projection cleanup, classless hearing, spell inventory TSV and tray parity |
+| `-rrgeosave` | Saves GeoCheck with Guardian of Faith active and Fire Storm warming up |
+| `-rrgeosave -rimdndreload` | Load a copy of GeoCheck as the starting save and verify one release and continued pulses |
+| `-rrgeoperf` | Same 20 idle pawns before and after class assignment, plus repeated radius-seven previews |
+| `-rrfixes`, `-rrbalance`, `-rrspellinterface` | Run separately for actual combat, resource and interaction regressions |
+| `-rrraidperf` | 30 defenders and 100 attackers. Add `-rrordinary` to remove classes from both armies while keeping Core loaded |
+
+For the separate ColonyLab profile use `-rrbench -rrsteady`. It warms up for 14,400 ticks, then measures eight consecutive batches of 3,000 ticks. Compare independent launches with identical saves. Read `bench.txt` and check the loaded mod count, starting tick, pawns, batch sizes and completion. Treat single-run timing differences as estimates.
+
+## Measurements during the overhaul
+
+Each launch began with a copy of the same vanilla colony at tick 95. It still had 68 map pawns, including three colonists, at the end of warmup. The benchmark harness was active in every launch. These are medians across eight batches covering 24,000 simulation ticks per launch. Allocation counts cover the simulation thread. Rendering and audio costs are outside this test.
+
+| Enabled alongside the benchmark | ms per tick | Managed bytes per tick |
+| --- | ---: | ---: |
+| Vanilla game | 0.163 | 1,512 |
+| Harmony | 0.170 | 1,538 |
+| Harmony and Core pilot c0dabf8 | 0.198 | 1,542 |
+| Harmony and reworked Core, run 1 | 0.159 | 1,528 |
+| Harmony and reworked Core, run 2 | 0.150 | 1,500 |
+
+The quiet-colony runs show no clear penalty for Core at this scale. Timing varies across launches and part of the pilot comparison overlapped a build. Avoid inferring a speedup over vanilla.
+
+In a separate geometry probe, a radius-seven preview went from 1,480 to zero managed bytes per call and from 51.8 to 35.5 microseconds per call over 2,500 measurements per implementation. This measures cell selection before drawing. Building the spell tray used 72 to 81 percent fewer managed bytes across the Cleric, Wizard and Sorcerer probes.
+
+The live raid comparison used Core in both runs. After 180 warmup ticks, seven batches of 180 ticks produced these results.
+
+| Armies | Median ms per tick | Mean ms per tick | Median managed bytes per tick |
+| --- | ---: | ---: | ---: |
+| 30 ordinary defenders, 100 ordinary attackers | 5.136 | 7.532 | 24,449 |
+| 30 level-11 defenders, 20 level-11 and 80 ordinary attackers | 11.126 | 10.004 | 83,093 |
+
+The ordinary defenders were all down or dead by the end of the third measured batch. The classed defenders were still fighting at the end of the seventh. The first two measured batches averaged 12.25 and 11.82 ms per tick respectively. The full-run difference includes the cost of continuing combat. Profile a fixed population with identical targets and controlled damage before assigning that difference to class logic.

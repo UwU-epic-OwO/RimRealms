@@ -9,7 +9,7 @@ param(
     [ValidateRange(0,240)][int]$CombatChecks=10,
     [ValidateRange(0,100)][int]$WorkChecks=90
 )
-Add-Type -Path "$PSScriptRoot/../Source/Experience.cs"
+Add-Type -Path "$PSScriptRoot/../Source/Characters/Progression/Experience.cs"
 $cost=[RimDND.Experience]::RaidCost($Power,$EnemyLevel)
 $size=[Math]::Floor($RaidPoints/$cost)
 $reward=[RimDND.Experience]::Defeat($Power,$EnemyLevel)

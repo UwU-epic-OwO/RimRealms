@@ -4,6 +4,8 @@
 
 Keep Core maintenance and the project-wide architecture overhaul on `main` through v0.5.0. Pause Phase 2 until the full overhaul has shipped. Start the maintenance and Phase 2 lines from that same release tag, carrying forward any earlier Phase 2 work selectively. Merge fixes forward before testing expansion content. Shared integration rules stay in Core.
 
+The [v0.5.0 architecture guide](CoreArchitecture.md) tracks shared systems and repeatable checks. Before release, repeat the heavy combat profile with fixed numbers of active combatants, and run the compatibility and visual checks against the reorganized build.
+
 ## Maintenance priorities
 
 | Priority | What to verify |

@@ -28,7 +28,7 @@ All twelve base classes and their 48 paths have progression entries. A level can
 
 ## Barbarian
 
-See [martial progression](../Source/Martial.cs), [Rage and mastery](../Source/Barbarian.cs), [path actions](../Source/BarbarianPaths.cs) and [defense](../Source/HeroPowers.cs). The [class guide](../CLASS_GUIDE.md) lists values at each level. Choices at 4, 8, 12, 16 and 19 follow shared progression.
+See [martial progression](../Source/Characters/Progression/Martial.cs), [Rage and mastery](../Source/Characters/Features/Barbarian.cs), [path actions](../Source/Characters/Features/BarbarianPaths.cs) and [defense](../Source/Characters/Features/HeroPowers.cs). The [class guide](../CLASS_GUIDE.md) lists values at each level. Choices at 4, 8, 12, 16 and 19 follow shared progression.
 
 | Path | What works | Gaps and tradeoffs |
 | --- | --- | --- |

@@ -1,6 +1,6 @@
 # Martial stat bonus audit
 
-Source review of [Martial.cs](../Source/Martial.cs) and [ExpansionCatalog.cs](../Source/ExpansionCatalog.cs). Levels refer to class ranks. See the MartialFinishChecks and RogueFinishChecks gameplay probes for level gates, resource use and triggered effects.
+Source review of [Martial.cs](../Source/Characters/Progression/Martial.cs) and [ExpansionCatalog.cs](../Source/Characters/Progression/ExpansionCatalog.cs). Levels refer to class ranks. See the MartialFinishChecks and RogueFinishChecks gameplay probes for level gates, resource use and triggered effects.
 
 ## Implemented in the saving throw pass
 

@@ -1,6 +1,6 @@
 # Divination audit
 
-This source review covers prophecy, scouting and communication. See [Divinations](../Source/Divinations.cs), [Prophecy](../Source/Prophecy.cs), [BoonSpells](../Source/BoonSpells.cs), [UtilitySpells](../Source/UtilitySpells.cs), [UtilityGround](../Source/UtilityGround.cs), [FeatEffects](../Source/FeatEffects.cs), [StrikeSpells](../Source/StrikeSpells.cs) and [DivineCombat](../Source/DivineCombat.cs).
+This source review covers prophecy, scouting and communication. See [Divinations](../Source/Spells/Utility/Divinations.cs), [Prophecy](../Source/Spells/Utility/Prophecy.cs), [BoonSpells](../Source/Spells/Effects/BoonSpells.cs), [UtilitySpells](../Source/Spells/Utility/UtilitySpells.cs), [UtilityGround](../Source/Spells/Utility/UtilityGround.cs), [FeatEffects](../Source/Characters/Features/FeatEffects.cs), [StrikeSpells](../Source/Spells/Effects/StrikeSpells.cs) and [DivineCombat](../Source/Spells/Effects/DivineCombat.cs).
 
 ## Divination
 
@@ -42,4 +42,4 @@ This source review covers prophecy, scouting and communication. See [Divinations
 
 Temporary settlement previews remain pending for Scrying. Faction communication uses ordinary diplomacy, and caravan contacts report on existing travelers.
 
-See [OracleLore](../Source/OracleLore.cs), [Sending](../Source/Sending.cs) and the [spell decisions](SpellDecisions.md).
+See [OracleLore](../Source/Spells/Utility/OracleLore.cs), [Sending](../Source/Spells/Utility/Sending.cs) and the [spell decisions](SpellDecisions.md).

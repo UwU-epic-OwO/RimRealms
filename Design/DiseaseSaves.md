@@ -1,6 +1,6 @@
 # Constitution saves against illness
 
-Implementation notes for [IllnessSaves.cs](../Source/IllnessSaves.cs), based on the installed RimWorld 1.7.5041 rev1065 and Combat Extended. See [IllnessChecks.cs](../Tests/IllnessChecks.cs) for the game probes.
+Implementation notes for [IllnessSaves.cs](../Source/Combat/IllnessSaves.cs), based on the installed RimWorld 1.7.5041 rev1065 and Combat Extended. See [IllnessChecks.cs](../Tests/IllnessChecks.cs) for the game probes.
 
 ## Rules
 

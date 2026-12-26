@@ -22,7 +22,7 @@ foreach($id in $english.Keys){
     $cn=[regex]::Matches($chinese[$id],$pattern).Value | Sort-Object
     if(($en -join ' ') -cne ($cn -join ' ')){throw "Substitution mismatch for $id"}
 }
-$rules=Get-Content "$root/Source/SetupRules.cs" -Raw -Encoding utf8
+$rules=Get-Content "$root/Source/Core/SetupRules.cs" -Raw -Encoding utf8
 $helpKeys=[regex]::Matches($rules,'RRHelp_\w+').Value | Sort-Object -Unique
 foreach($key in $helpKeys){
     if(!$english.ContainsKey("Keyed.$key")){throw "Missing settings help for $key"}

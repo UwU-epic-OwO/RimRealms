@@ -27,7 +27,7 @@ The [health guide](../Guides/Combat.md#experimental-health) explains how to iden
 | Reduced to level 1 | 27.2 / 34 | 80% |
 | Class removed | 24 / 30 | 80% |
 
-The archived experimental save retained a level 16 Wizard and its torso injury. A save that lost its opt-in flag during the intervening versions uses default damage reduction. See [body scaling](../Source/BodyHealth.cs) and [health probes](../Tests/ResistanceChecks.cs).
+The archived experimental save retained a level 16 Wizard and its torso injury. A save that lost its opt-in flag during the intervening versions uses default damage reduction. See [body scaling](../Source/Characters/Attributes/BodyHealth.cs) and [health probes](../Tests/ResistanceChecks.cs).
 
 For the next pass, pair a manual neutral-target cast with an automatic cast against the same group. Test a retaliating wild animal during melee recovery, a second neutral inside the area, a cancelled concentration replacement and damage breaking concentration. Check English and Chinese feedback.
 
