@@ -1,0 +1,64 @@
+using System;
+using System.IO;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace RimDND;
+
+// Smoke builds only. Use an isolated autostart colony with -rrguide and optionally -rrchinese.
+public sealed class GuideChecks : GameComponent
+{
+    public GuideChecks(Game game) {}
+    int frame;
+    public override void GameComponentUpdate()
+    {
+        if(!GenCommandLine.CommandLineArgPassed("rrguide") || Current.ProgramState!=ProgramState.Playing) return;
+        Find.TickManager.Pause();
+        string dir = GenFilePaths.SaveDataFolderPath;
+        void Report(string line) => File.AppendAllText(Path.Combine(dir,"guide.txt"),line+"\n");
+        void Shot(string name) => ScreenCapture.CaptureScreenshot(Path.Combine(dir,name+".png"));
+        try
+        {
+            ++frame;
+            var def = DefDatabase<MainButtonDef>.GetNamed("RR_Guide");
+            bool zh = GenCommandLine.CommandLineArgPassed("rrchinese");
+            var guide = (MainTabWindow_Guide)def.TabWindow;
+            if(frame==10)
+            {
+                if(!def.minimized || def.label!=(zh?"RimRealms 游戏指南":"RimRealms guide"))
+                    throw new Exception("Wrong button or language "+def.label);
+                foreach(string id in MainTabWindow_Guide.Chapters)
+                {
+                    string body = ("RR_Guide_"+id+"Text").Translate();
+                    if(body.Split('\n').Length!=6 || body.StartsWith("RR_")) throw new Exception(id);
+                }
+                Report(def.label);
+                Find.MainTabsRoot.SetCurrentTab(def);
+            }
+            if(frame==16) Shot("Guide");
+            if(frame==20 || frame==30 || frame==40 || frame==50)
+            {
+                string query = frame==20 ? (zh?"训练木人":"DUMMY") : frame==30?"zzzxxyy":frame==50?(zh?"公告板":"notice board"):"";
+                guide.Filter(query);
+                string title = guide.CurrentTitle;
+                string expected = frame==20 ? (zh?"练习场":"Practice range") : frame==30?null:(zh?"落地第一天":"Your first day");
+                if(frame==50) expected = DefDatabase<ThingDef>.GetNamedSilentFail("RR_NoticeBoard")==null
+                    ? null : (zh?"冒险者公会":"Adventurers’ Guild");
+                if(title!=expected) throw new Exception("Expected "+expected+" got "+title);
+                Report("OK "+query+" → "+title);
+            }
+            if(frame==26) Shot("Practice");
+            if(frame==36) Shot("Empty");
+            if(frame==56) Shot("Guild");
+            if(frame==60) guide.Filter(zh?"成长规划":"build plans");
+            if(frame==66) Shot("Plan");
+            if(frame==70) guide.Filter(zh?"维生术":"Spare the Dying");
+            if(frame==76) Shot("Healing");
+            if(frame==80) guide.Filter(zh?"知敌":"Know Your Enemy");
+            if(frame==86) Shot("Raid");
+            if(frame==92) { Report("PASS"); Application.Quit(); }
+        }
+        catch(Exception e) { Report("FAIL "+e); Application.Quit(); }
+    }
+}
