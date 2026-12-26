@@ -10,6 +10,12 @@ namespace RimDND;
 // Keeps combat rolls and presentation verifications separate.
 public sealed partial class GameProbe
 {
+    internal static void InitializeTestHands(){
+        // Autostart skips SMYH's one-time main menu hook, including its
+        // race defaults, grip definitions and weapon tracking patches.
+        var menu=HarmonyLib.AccessTools.TypeByName("ShowMeYourHands.RimWorld_MainMenuDrawer_MainMenuOnGUI");
+        HarmonyLib.AccessTools.DeclaredMethod(menu,"Postfix").Invoke(null,null);
+    }
     Pawn sparring;
     Stance unstaged;
     float maxPoseDistance;
@@ -31,6 +37,7 @@ public sealed partial class GameProbe
                 allowPregnant:false,mustBeCapableOfViolence:true,fixedBiologicalAge:25));
             GenSpawn.Spawn(pilotCaster,pilotSite,map);
             pilotCaster.health.Reset();
+            pilotCaster.equipment.DestroyAllEquipment();
             pilotCaster.drafter.Drafted=true;
             pilotCaster.drafter.FireAtWill=false;
             unstaged=pilotCaster.stances.curStance;
@@ -48,6 +55,8 @@ public sealed partial class GameProbe
                 "Animation capture and hand guards follow Melee Animation availability");
             check(MeleeAppearance.SquishyPose==(squishy && recoil) && MeleeAppearance.Holsters==recoil &&
                 MeleeAppearance.InlineHands==(recoil && hands),"Squishy pose, holster and inline hand adapters");
+            if(hands)InitializeTestHands();
+            check(MartialAnimator.Ready==melee,"Idle grip hook matches Melee Animation availability");
             var hand=pilotCaster.AllComps.FirstOrDefault(c=>c.GetType().FullName=="ShowMeYourHands.HandDrawer");
             check((hand!=null)==hands && (hand==null || AppearanceCompatibility.HandsVisible(hand)) &&
                 MeleeAppearance.AllowEquipment(pilotCaster),"Ordinary hands and equipment remain visible");
@@ -125,7 +134,42 @@ public sealed partial class GameProbe
             return;
         }
         var id=exchanges[index];
-        if(frame==0)pilotCaster.GetComp<OriginComp>().Spar(id,sparring,check);
+        if(frame==0){
+            pilotCaster.GetComp<OriginComp>().Spar(id,sparring,check);
+            check(pilotCaster.GetComp<OriginComp>().gesture!=null,"Actor pose for "+id);
+        }
+        if(frame==14)
+            check(!MartialPose.Read(pilotCaster,out _) && MeleeAppearance.AllowEquipment(pilotCaster),"Pose ended and normal equipment restored after "+id);
+        if(frame==17 && id is "Slip" or "Flurry"){
+            pilotCaster.equipment.AddEquipment((ThingWithComps)ThingMaker.MakeThing(
+                ThingDef.Named("MeleeWeapon_LongSword"),ThingDefOf.Steel));
+        }
+        if(frame==21 && id is "Bind" or "Palm")pilotCaster.equipment.DestroyAllEquipment();
+        if(frame==3){
+            bool posed=MartialPose.Read(pilotCaster,out var motion);
+            var g=pilotCaster.GetComp<OriginComp>().gesture;
+            check(posed && g!=null && motion.Tilt!=0 && motion.Offset.sqrMagnitude>0 &&
+                pilotCaster.Position==pilotSite && pilotCaster.Rotation==Rot4.East,"Render-only motion for "+id);
+            if(id is "Flurry" or "Palm" or "Turn" or "Guard"){
+                bool enabled=ModsConfig.IsActive(AppearanceCompatibility.Hands);
+                check(motion.Empty==enabled && (g.Hands.Off!=null)==enabled &&
+                    MeleeAppearance.AllowEquipment(pilotCaster)!=enabled,"Native hand pair without duplicate grip for "+id);
+                if(id=="Flurry"){
+                    var center=pilotCaster.Position.ToVector3Shifted();
+                    var capped=motion.Root(center+motion.Forward*.58f);
+                    check((capped-center).MagnitudeHorizontal()<.21f,"Existing melee lunge shares reach with the fist pose");
+                    var first=MartialPose.Sample(g,4);
+                    var second=MartialPose.Sample(g,11);
+                    var last=MartialPose.Sample(g,18);
+                    check(first.Right>first.Left && second.Left>second.Right && last.Right>last.Left &&
+                        first.Tilt*second.Tilt<0,"Three alternating fist extensions and shoulder turns");
+                }
+            }
+            if(id is "Bind" or "Palm")
+                check(pilotCaster.equipment.Primary?.def.defName=="MeleeWeapon_LongSword" &&
+                    (id=="Bind"?motion.Lift>.7f:motion.Lift==0),"Longsword equipped throughout "+id);
+            report($"{id} pose {posed} offset {motion.Offset} tilt {motion.Tilt} lift {motion.Lift} fists {motion.Empty}");
+        }
         if(GenCommandLine.CommandLineArgPassed("rrclip") || frame is 1 or 3 or 6 or 10 or 17)
             shot(id+frame.ToString("D3"));
         for(int i=0;i<3;i++)Find.TickManager.DoSingleTick();

@@ -138,6 +138,11 @@ public sealed partial class SpellBursts
             Motion.Thrust or Motion.Frenzy or Motion.Counter=>16,Motion.Radiant=>21,_=>29};
         bool compact=MeleeAppearance.HasSwing(subject) || known && other is Pawn fighter && MeleeAppearance.HasSwing(fighter);
         fx.exchanges.Add(new(kind,subject,pos,angle,now,life,audible,glancing,compact));
+        bool contact=kind is Motion.Flurry or Motion.Palm or Motion.Hammer or Motion.Ambush or Motion.Frenzy or Motion.Radiant;
+        if(!contact || known && other is Pawn){
+            var actor=contact?(Pawn)other:subject;
+            MartialPose.Begin(kind,actor,Facing(angle)*(contact?-1:1),known?(other.DrawPos-pos).MagnitudeHorizontal():1,now);
+        }
         if(!audible)return;
         var cue=kind switch{
             Motion.Slip or Motion.Thrust=>BattleCue.Slip,
@@ -197,7 +202,7 @@ public sealed partial class SpellBursts
             var pt=e.Point;
             if(e.Compact){
                 // Follow a small recoil, never a teleport or a dash to another
-                // cell. Never reposition the pawn, weapon, or rendered hands.
+                // cell. The actor pose is applied separately by the pawn renderer.
                 var point=e.Pawn.DrawPos+MeleeAppearance.BodyOffset(e.Pawn);
                 var at=point.ToIntVec3();
                 if((point-pt).sqrMagnitude<=1.44f && at.InBounds(map) && !at.Fogged(map) &&
@@ -232,7 +237,8 @@ public sealed partial class SpellBursts
                     bool parry=e.Kind==Motion.Bind;
                     var guard=pt+axis*(.43f+.19f*pop);
                     if(parry){
-                        float length=(e.Compact?1.05f:1.82f)*fade;
+                        bool armed=e.Pawn.equipment?.Primary!=null;
+                        float length=(e.Compact || armed ? .89f : 1.46f)*fade;
                         Stamp(guard,Steel.EdgeLight,.76f*fade,length,a+53-16*t);
                         Stamp(guard,Steel.EdgeLight,.76f*fade,length,a-53+16*t);
                     }else{
@@ -311,11 +317,12 @@ public sealed partial class SpellBursts
                     break;
                 case Motion.Flurry:
                     for(int k=0;k<3;k++){
-                        float u=(age-4*k)/15f;
+                        float u=(age-2-7*k)/7f;
                         if(u<0 || u>=1)continue;
-                        var strike=pt+side*(.34f*(k-1))+axis*((e.Compact?.38f:.89f)*(1-u));
-                        if(!e.Compact)Stamp(strike,Steel.Wind,1.08f*(1-u),.64f*(1-u),a+(k-1)*27);
-                        Stamp(strike,Ink.Speed,.41f*(1-u),1.28f*(1-u),a);
+                        // Three short contacts just ahead of the alternating fists.
+                        var strike=pt+side*(k==1?-.095f:.14f)+axis*(.25f-.27f*u);
+                        if(!e.Compact)Stamp(strike,Steel.Wind,.62f*(1-u),.42f*(1-u),a+(k-1)*27);
+                        Stamp(strike,Ink.Speed,.32f*(1-u),.73f*(1-u),a);
                     }
                     break;
             }

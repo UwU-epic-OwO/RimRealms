@@ -62,7 +62,7 @@ internal static class AppearanceCompatibility
     // likeness would leave opaque, unblurred hands floating in the world.
     internal static bool HandsVisible(ThingComp __instance)=>
         __instance.parent?.GetComp<OriginComp>() is not OriginComp c ||
-        !(c.ReplacesPawnArt || c.CompositePortrait);
+        !(c.ReplacesPawnArt || c.CompositePortrait || MartialPose.FreeHands(__instance.parent as Pawn));
     static void FilterFace(Pawn __0,ref bool __result){
         if(__result && __0?.GetComp<OriginComp>()?.ReplacesPawnArt==true)__result=false;
     }

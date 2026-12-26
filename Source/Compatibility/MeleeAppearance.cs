@@ -70,7 +70,7 @@ internal static class MeleeAppearance
             return false;
         }
     }
-    internal static bool AllowEquipment(Pawn __0)=>AllowHands(true,__0);
+    internal static bool AllowEquipment(Pawn __0)=>AllowHands(true,__0) && !MartialPose.FreeHands(__0);
 
     // A captured pawn in a duel or execution is posed by AM away from its
     // normal DrawPos. Avoid drawing a second actor or striking its old cell.

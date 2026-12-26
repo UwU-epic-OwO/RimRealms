@@ -31,6 +31,7 @@ public sealed partial class GameProbe
         Find.ScreenshotModeHandler.Active=true;
         foreach(var w in Find.WindowStack.Windows.Where(w=>w.layer==WindowLayer.Dialog).ToArray())Find.WindowStack.TryRemove(w,false);
         if(frames==15){
+            if(duel && ModsConfig.IsActive(AppearanceCompatibility.Hands))InitializeTestHands();
             if(!duel && GenCommandLine.CommandLineArgPassed("rrsignatures"))statusIndex=Array.IndexOf(statusScenes,"surge");
             Find.Selector.ClearSelection();
             map.weatherManager.TransitionTo(WeatherDefOf.Clear);
@@ -100,7 +101,8 @@ public sealed partial class GameProbe
         }
         if(n>0)for(int t=0;t<3;t++)Find.TickManager.DoSingleTick();
         var actor=pilotCaster.GetComp<OriginComp>();
-        if(duel)actor.DuelScene(sparring,n,check,report);
+        if(duel && GenCommandLine.CommandLineArgPassed("rrcontact"))actor.ContactScene(sparring,n,check,report);
+        else if(duel)actor.DuelScene(sparring,n,check,report);
         else if(statusIndex<4)actor.DefenseScene(id,sparring,n,check);
         else if(statusIndex<9)actor.ConditionScene(id,sparring,n,check);
         else actor.SignatureScene(id,sparring,statusAlly,n,check,report);
@@ -206,6 +208,40 @@ public sealed partial class OriginComp
 
     int scenePeakTrail;
     int duelAttacks;
+    // Optional real-verb review. A miss is legitimate, so record the exact
+    // triggering frames separately from the repeatable staged assertions.
+    internal void ContactScene(Pawn foe,int frame,Action<bool,string> check,Action<string> report){
+        if(frame==0){
+            SceneTrain(C.Fighter,"Battle Master");
+            check(Ready && Knows(1) && DefensiveDice>0,"Equipped Battle Master ready for live Parry");
+            Caster.skills.GetSkill(SkillDefOf.Melee).Level=0;
+            parryUntil=PowerTick+195;
+        }
+        if(frame==68){
+            SceneTrain(C.Monk,"Warrior of the Open Hand");
+            Caster.skills.GetSkill(SkillDefOf.Melee).Level=20;
+            foe.skills.GetSkill(SkillDefOf.Melee).Level=0;
+            heroUntil=new(){{C.Monk,PowerTick+320}};
+            check(Ready && Running(C.Monk),"Equipped Monk ready for live Flurry");
+            foe.stances.SetStance(new Stance_Cooldown(300,LocalTargetInfo.Invalid,null));
+        }
+        if(frame is 12 or 44 or 82 or 118){
+            var attacker=frame<68?foe:Caster;
+            var defender=attacker==Caster?foe:Caster;
+            attacker.stances.curStance=new Stance_Mobile();
+            Rand.PushState(9213+frame);
+            try{
+                if(attacker.meleeVerbs.TryMeleeAttack(defender)){
+                    duelAttacks++;
+                    report($"Swing {frame} {attacker.equipment.Primary?.def.defName} at {PowerTick}");
+                }
+            }finally{Rand.PopState();}
+        }
+        if(gesture!=null && PowerTick-gesture.Start<3)
+            report($"Contact frame {frame} {gesture.Kind}, hands {gesture.Hands.Ready}, weapon {Caster.equipment.Primary?.def.defName}");
+        if(frame==149)check(duelAttacks>0,"Native melee contact review complete");
+    }
+
     internal void DuelScene(Pawn foe,int frame,Action<bool,string> check,Action<string> report){
         var opponent=foe.GetComp<OriginComp>();
         if(frame==0){

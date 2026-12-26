@@ -55,7 +55,8 @@ Run `Build.ps1` for the player DLL, `Build.ps1 -Smoke` for the isolated probe an
 | Switch alongside `-rimdndclass` | Coverage |
 | --- | --- |
 | `-rrgeometry` | Ordered footprints, walls and edges, moving zones, projection cleanup, classless hearing, spell inventory TSV and tray parity |
-| `-rrmartialav` | Controlled sparring, visual direction and cleanup, crowded feedback, native rifle deflection and melee counter outside CE |
+| `-rrduel -rrcontact` | Native melee swings with Parry armed, then a Monk with Flurry active. Read the contact log, since a swing alone can miss. |
+| `-rrmartialav` | Controlled sparring, actor poses, alternating SMYH fists, armed guard, grip recovery, crowded feedback, native rifle deflection and melee counter outside CE |
 | `-rrstatus` | 18 defensive, condition, support and movement scenes. Add `-rrsignatures` to start at Action Surge. The probe records cue requests by simulation tick in sound.txt. |
 | `-rrduel` | Two steel longswords. Observe native verb launches, timing and the actual outcome. A miss is legal. |
 | `-rrfocuspair` | Write FocusPair with two pawns, shared Haste, armor, a ward and temporary HP. Use the same probe on the earlier source tree to test an upgrade. |
