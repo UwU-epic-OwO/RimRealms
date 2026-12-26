@@ -17,6 +17,7 @@ internal sealed class InnateBook : Window
     public override Vector2 InitialSize=>new(Math.Min(UI.screenWidth-32,940),Math.Min(UI.screenHeight-32,600));
     public override void DoWindowContents(Rect rect){
         if(!owner.CanCommandHero || !owner.HasBook){Close();return;}
+        using var palette=owner.PawnStyle.Enter();
         owner.PawnStyle.Paint(rect.size);
         Widgets.Label(new Rect(36,24,rect.width-75,32),DisplayText.Get(owner.HeritageName+"   ·   Innate spells"));
         book.Draw(new Rect(36,64,rect.width-72,rect.height-102));

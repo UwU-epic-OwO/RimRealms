@@ -15,7 +15,7 @@ public sealed partial class SummonedPawn : Pawn
     Pawn summoner;
     internal Pawn Likeness=>SpiritId=="simulacrum"?summoner:null;
     const string Helper="RimRealms_UnseenServant";
-    bool Peaceful=>def.defName==Helper;
+    internal bool IsUnseenServant=>def.defName==Helper;
     bool primal;
     int expires;
     string heldSlot;
@@ -103,7 +103,7 @@ public sealed partial class SummonedPawn : Pawn
         base.SpawnSetup(map,respawningAfterLoad);
         if(IsSteed && training!=null && !training.HasLearned(TrainableDefOf.Tameness))
             training.Train(TrainableDefOf.Tameness,summoner,true);
-        if(!Peaceful)drafter??=new Pawn_DraftController(this);
+        if(!IsUnseenServant)drafter??=new Pawn_DraftController(this);
         if(def.defName==Briar){
             skills??=new Pawn_SkillTracker(this);
             skills.GetSkill(SkillDefOf.Plants).Level=12;
@@ -124,13 +124,13 @@ public sealed partial class SummonedPawn : Pawn
         Scribe_Values.Look(ref expires,"rrExpires");
         Scribe_Values.Look(ref heldSlot,"rrHeldSlot");
     }
-    public override string GetInspectString()=>Peaceful
+    public override string GetInspectString()=>IsUnseenServant
         ? base.GetInspectString()+$"\nUnseen Servant · {summoner?.LabelShort} · Firefighting, basic tasks, hauling and cleaning"
         : SpiritId!=null ? base.GetInspectString()+$"\n{def.LabelCap} · {summoner?.LabelShort} · {Lifetime}"+(string.IsNullOrEmpty(SpiritPowerText)?"":"\n"+SpiritPowerText)
         : IsFey || IsEarth ? base.GetInspectString()+$"\n{(IsEarth?"Summon Elemental":"Summon Fey")} · {summoner?.LabelShort} · {Lifetime}\n{SpiritPowerText}"
         : base.GetInspectString()+$"\nAnimate Dead · {Lifetime}";
     protected override void TickInterval(int delta){
-        bool lost=SpiritId!=null || Peaceful || IsFey || IsEarth
+        bool lost=SpiritId!=null || IsUnseenServant || IsFey || IsEarth
             ? summoner==null || summoner.Destroyed || summoner.Dead || summoner.Faction!=Faction.OfPlayer ||
               (primal ? summoner.GetComp<OriginComp>()?.Companion!=this : SpiritId!=null ? Expired || summoner.GetComp<OriginComp>()?.OwnsBoundSpirit(this)!=true
                : IsEarth ? Expired || summoner.GetComp<OriginComp>()?.OwnsEarth(this)!=true
@@ -172,21 +172,21 @@ public sealed partial class SummonedPawn : Pawn
             equipment?.DropAllEquipment(cell,false);
             apparel?.DropAll(cell,false);
             inventory?.DropAllNearPawn(cell,false);
-            SpellBursts.Manifest(this,SpiritId??(Peaceful?"unseen":IsEarth?"earth":IsFey?"fey":"animate"),closing:true);
+            SpellBursts.Manifest(this,SpiritId??(IsUnseenServant?"unseen":IsEarth?"earth":IsFey?"fey":"animate"),closing:true);
         }
         // Vanishing skips Pawn.Kill, corpse creation and death memories. Clean
         // apparel stays clean and already tainted gear retains its own history.
         Destroy(DestroyMode.Vanish);
     }
 
-    internal bool CanEquip(Thing item)=>!Peaceful && RaceProps.Humanlike && SpiritId!="beast" && item!=null && item.Spawned && item.Map==Map && !item.Position.Fogged(Map) &&
+    internal bool CanEquip(Thing item)=>!IsUnseenServant && RaceProps.Humanlike && SpiritId!="beast" && item!=null && item.Spawned && item.Map==Map && !item.Position.Fogged(Map) &&
         (item is Apparel ? ApparelUtility.HasPartsToWear(this,item.def) : item.def.IsWeapon && item.def.equipmentType==EquipmentType.Primary) &&
         this.CanReserveAndReach(item,PathEndMode.Touch,Danger.Deadly);
     internal bool OrderGear(Thing item)=>CanEquip(item) && jobs.TryTakeOrderedJob(
         JobMaker.MakeJob(item is Apparel?JobDefOf.Wear:JobDefOf.Equip,item),JobTag.Misc);
     public override IEnumerable<Gizmo> GetGizmos(){
         if(!Spawned || Faction!=Faction.OfPlayer || Downed)yield break;
-        if(Peaceful){
+        if(IsUnseenServant){
             yield return new Command_Action{
                 defaultLabel=DisplayText.Get("Dismiss"),defaultDesc=DisplayText.Get("Release this servant and drop its cargo here."),
                 icon=FeatureArt.Atlas,iconTexCoords=FeatureArt.UV(FeatureArt.Recovery),action=Dissolve

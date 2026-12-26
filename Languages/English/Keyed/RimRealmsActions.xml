@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_RevelationStrikes>For 60 seconds, your weapon hits deal {0} extra {1} damage once every 6 seconds.</RR_RevelationStrikes>
+  <RR_RevelationTrigger>Reveal when at least 3 / 2 / 1 enemies are within {0} cells.</RR_RevelationTrigger>
+  <RR_SlotsRemaining>Slots left   {0}</RR_SlotsRemaining>
+  <RR_ChoicesMade>{0} / {1}   ·   Choices made</RR_ChoicesMade>
+  <RR_GrantXPToOne>Granted {0} XP to {1} colonist.</RR_GrantXPToOne>
+  <RR_GrantXPToMany>Granted {0} XP in total to {1} colonists.</RR_GrantXPToMany>
+  <RRText_Damage_Bludgeoning>Bludgeoning</RRText_Damage_Bludgeoning>
+  <RRText_Damage_Piercing>Piercing</RRText_Damage_Piercing>
+  <RRText_Damage_Slashing>Slashing</RRText_Damage_Slashing>
+  <RRText_Damage_Force>Force</RRText_Damage_Force>
+  <RRText_Damage_Necrotic>Necrotic</RRText_Damage_Necrotic>
+  <RRText_Damage_Psychic>Psychic</RRText_Damage_Psychic>
+  <RRText_Damage_Radiant>Radiant</RRText_Damage_Radiant>
+  <RRText_Damage_Spell>Spell</RRText_Damage_Spell>
+</LanguageData>

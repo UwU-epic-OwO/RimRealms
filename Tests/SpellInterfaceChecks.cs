@@ -37,5 +37,29 @@ public sealed partial class OriginComp
         CastBoon("nondetection",pawn,3);
         check(HasBoon("nondetection") && NondetectionBonus(pawn.thingIDNumber)==0 &&
             NondetectionBonus(0)==0,"Nondetection excludes self and environmental checks");
+        ProbeRepeatTimers(check);
+    }
+
+    void ProbeRepeatTimers(Action<bool,string> check){
+        var state=(spells,divineReady);
+        try{
+            spells=new SpellState();divineReady=null;
+            check(Pages.All(p=>RepeatTicks(p.id,p.rank)==(p.id switch{
+                "hand"=>120,"shield"=>720,"magicalSilence" or "rebuke"=>360,
+                _=>p.rank<4?180:360
+            })),"Base spell timers include special utility and reaction recoveries");
+            int now=PowerTick;
+            StartSpellCooldown("hand",0);
+            StartSpellCooldown("shield",1);
+            StartSpellCooldown("bolt",0);
+            StartSpellCooldown("armor",1);
+            StartSpellCooldown("haste",3);
+            StartSpellCooldown("ray",3);
+            check(divineReady["hand"]==now+120 && spells.shieldReady==now+720 &&
+                spells.boltReady==now+180 && spells.armorReady==now+180 &&
+                spells.hasteReady==now+180 && spells.rayReady==now+180,"Legacy saved spell timers retain their individual clocks");
+            StartSpellCooldown("ray",4);
+            check(spells.rayReady==now+360,"A fourth-rank upcast locks all ranks of the same spell for six seconds");
+        }finally{(spells,divineReady)=state;}
     }
 }

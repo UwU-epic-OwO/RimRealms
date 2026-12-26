@@ -59,7 +59,8 @@ public sealed partial class OriginComp
             int rank=n;
             if(!OfferRank("daggers",rank))continue;
             string reason=CastProblem("daggers",rank);
-            string label=$"Rank {rank}   ·   {"RR_SpellDamage".Translate(SpellBalance.Damage("daggers",DaggerDamage(PactAvailable("daggers",rank)?PactTier:rank)))}   ·   "+(reason??$"{CastSlots("daggers",rank)} slots left");
+            string remaining=reason??"RR_SlotsRemaining".Translate(CastSlots("daggers",rank)).ToString();
+            string label=$"Rank {rank}   ·   {"RR_SpellDamage".Translate(SpellBalance.Damage("daggers",DaggerDamage(PactAvailable("daggers",rank)?PactTier:rank)))}   ·   "+remaining;
             options.Add(new FloatMenuOption(DisplayText.Get(label),reason==null?()=>AimGround("daggers",rank):null));
         }
         Find.WindowStack.Add(ChoiceMenu.Create(options,"Cloud of Daggers"));

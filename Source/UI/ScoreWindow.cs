@@ -15,7 +15,8 @@ internal sealed class ScoreWindow : Window
     readonly int[] previous;
     readonly int[][] sets=new int[3][];
     internal static readonly string[] Names={"Strength","Dexterity","Constitution","Intelligence","Wisdom","Charisma"};
-    static readonly Color Gold=new(1,.82f,.53f),Paper=new(.95f,.95f,.9f),Good=new(.6f,.95f,.78f),Bad=new(1,.54f,.49f);
+    static Color Gold=>SheetStyle.Accent(new Color(1,.82f,.53f));
+    static readonly Color Paper=new(.95f,.95f,.9f),Good=new(.6f,.95f,.78f),Bad=new(1,.54f,.49f);
     const TextAnchor Center=TextAnchor.MiddleCenter;
     SheetStyle Style=>owner.PawnStyle;
     int selected=-1;
@@ -85,6 +86,7 @@ internal sealed class ScoreWindow : Window
         var color=GUI.color;var font=Text.Font;var anchor=Text.Anchor;bool wrap=Text.WordWrap;
         try{
             Text.WordWrap=false;GUI.color=Color.white;
+            using var palette=Style.Enter();
             Style.Paint(r.size);
             float w=r.width,h=r.height;
             float l=42,span=w-2*l;

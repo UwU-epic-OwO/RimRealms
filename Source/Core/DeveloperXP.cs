@@ -80,7 +80,9 @@ public sealed partial class OriginComp
                 count++;
                 total+=granted;
             }
-            Messages.Message(DisplayText.Get(count==0?"No XP needed for that level.":$"Granted {total:N0} XP in total to {count} colonist{(count==1?"":"s")}."),MessageTypeDefOf.NeutralEvent,false);
+            string result=count==0?DisplayText.Get("No XP needed for that level."):
+                (count==1?"RR_GrantXPToOne":"RR_GrantXPToMany").Translate(total.ToString("N0"),count).ToString();
+            Messages.Message(result,MessageTypeDefOf.NeutralEvent,false);
             Close();
         }
     }

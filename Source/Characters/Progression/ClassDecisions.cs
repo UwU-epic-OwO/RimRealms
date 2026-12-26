@@ -8,8 +8,8 @@ public static partial class ClassCatalog
     {
         // Legacy builds take the first option. Keep the former passive first when replacing one.
         Option("Quick Toss", "You hurl a pilum at an enemy within 8 cells. You need a clear line of fire.\nCost   ·   1 Superiority Die");
-        Option("Parry", "You guard against a melee blow for 3 seconds. You block up to 24 damage plus twice your Dexterity modifier, with a minimum of 24.\nCost   ·   1 Superiority Die on impact");
-        Option("Precision Attack", "You steady your next weapon attack within 10 seconds, gaining +8 accuracy. This rises to +10 at Fighter level 10 and +12 at level 18.\nCost   ·   1 Superiority Die when you attack");
+        Option("Parry", "You guard for 3 seconds against one sharp or blunt melee hit. Block up to 24 damage, rising to 30 at Fighter level 10 and 36 at level 18. Relentless blocks 18 instead. Add twice your positive Dexterity modifier in either case.\nCost   ·   1 Superiority Die on impact");
+        Option("Precision Attack", "Your next weapon attack within 10 seconds gains +8 accuracy, rising to +10 at Fighter level 10 and +12 at level 18. Relentless grants +6 instead.\nCost   ·   1 Superiority Die when you attack");
         Option("Lunging Attack", "You close the distance to a foe within 3 cells and make a melee attack.\nCost   ·   1 Superiority Die when you strike");
         Decision(Fighter, 3, "Battle Master", "Combat Superiority", "Maneuver", "Quick Toss", "Parry", "Precision Attack", "Lunging Attack");
 

@@ -41,7 +41,8 @@ internal sealed partial class CharacterSheet
     SpendPoints draft;
     SheetPage page;
     SheetStyle Style=>comp.PawnStyle;
-    static readonly Color Gold=new(1f,.84f,.54f),Paper=new(.97f,.94f,.86f),Shade=new(.018f,.024f,.042f,.86f);
+    static Color Gold=>SheetStyle.Accent(new Color(1f,.84f,.54f));
+    static readonly Color Paper=new(.97f,.94f,.86f),Shade=new(.018f,.024f,.042f,.86f);
     const TextAnchor Mid=TextAnchor.MiddleCenter;
     CharacterSheet(Pawn p){pawn=p;comp=p.GetComp<OriginComp>();source=comp.Build;level=source.Level;}
     static CharacterSheet For(Pawn p){
@@ -72,6 +73,12 @@ internal sealed partial class CharacterSheet
         GUI.color=Color.white;Text.Font=GameFont.Small;Text.Anchor=TextAnchor.UpperLeft;
     }
     bool Tab(Rect r,string name,bool active=false,bool accent=false){
+        if(SheetStyle.Vanilla){
+            var button=new Rect(r.x+1,r.y,r.width-2,r.height);
+            bool clicked=Widgets.ButtonText(button,DisplayText.Get(name));
+            if(active)Widgets.DrawBoxSolid(new Rect(button.x+1,button.yMax-3,button.width-2,3),new Color(.6f,.84f,1f));
+            return clicked;
+        }
         bool hot=Mouse.IsOver(r);
         if(active || hot || accent)OverviewWash(r,active||hot?Style.Selected:Style.Row);
         Label(r,name,active||accent||hot?Gold:Paper,false,Mid);
@@ -89,7 +96,8 @@ internal sealed partial class CharacterSheet
         Label(vitality,comp.VitalityLabel,Gold);
         TooltipHandler.TipRegion(vitality,()=>comp.VitalityTip,pawn.thingIDNumber);
         float crest=w-480;
-        FeatureArt.Draw(FeatureArt.Level,crest,19,70);
+        if(SheetStyle.Vanilla)Label(new(crest,15,70,22),"Level",Style.Muted,false,Mid);
+        else FeatureArt.Draw(FeatureArt.Level,crest,19,70);
         Label(new(crest,35,70,39),level.ToString(),Paper,true,Mid);
         var plan=new Rect(crest+76,20,209,39);
         if(comp.ClassSuspended){
@@ -125,6 +133,7 @@ internal sealed partial class CharacterSheet
         var font=Text.Font;var anchor=Text.Anchor;var color=GUI.color;bool wrap=Text.WordWrap;
         try{
             GUI.color=Color.white;Text.Font=GameFont.Small;Text.WordWrap=false;
+            using var palette=Style.Enter();
             Style.Paint(size);
             Header(size.x);
             var area=new Rect(32,143,size.x-64,size.y-184);

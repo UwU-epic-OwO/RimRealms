@@ -235,7 +235,14 @@ public sealed class AttributePart : StatPart
     public override string ExplanationPart(StatRequest req)
     {
         if (parentStat.defName=="IncomingDamageFactor" || !Get(req, out double value)) return null;
-        return "RimRealms · " + effect.Sources() + "   " + effect.Format(value);
+        var data=((Pawn)req.Thing).GetComp<OriginComp>().Read();
+        string result="RimRealms · "+DisplayText.Get(effect.Format(value));
+        for(int i=0;i<6;i++){
+            var ability=(Ability)i;
+            if(!effect.Uses(ability))continue;
+            result+="\n  "+DisplayText.Get(ability.ToString())+" "+data.Scores[i]+"    "+DisplayText.Get(effect.Describe(ability));
+        }
+        return result;
     }
     public override bool ForceShow(StatRequest req) =>
         parentStat.showOnPawns && parentStat.hideAtValue == 1f && req.Thing is Pawn p &&

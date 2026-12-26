@@ -156,9 +156,7 @@ public sealed partial class OriginComp
                     magic.Servant.GetComp<OriginComp>()?.GrantTemp(60,"Create Undead",PowerTick+3*SlotDay);
                 }}
             else magic.Preserve(PowerTick);
-            if(id=="animate")PaySummon(id,rank,magic.Servant);
-            else PayCast(id,rank);
-            StartSpellCooldown(id);
+            StartSpellCooldown(id,id=="animate"?PaySummon(id,rank,magic.Servant):PayCast(id,rank));
             if(id=="repose")CombatFeedback.Play(BattleCue.Grace,body.DrawPos,body.Map,true);
             else SpellBursts.Manifest(magic.Servant,id);
             MoteMaker.ThrowText(body.DrawPos,body.Map,DisplayText.Get(id=="createUndead"?"Create Undead · 3 days":id=="animate"?Sustain(id)?"Animate Dead · Slot held":"Animate Dead · 1 day":"Gentle Repose · 10 days"));
@@ -174,8 +172,7 @@ public sealed partial class OriginComp
         if(change && RebirthOptions(p).TryRandomElement(out var next))p.GetComp<OriginComp>().Rebirth(next);
         PayMaterial(id);
         ApparelCare.ClearTaint(p);
-        PayCast(id,rank);
-        StartSpellCooldown(id);
+        StartSpellCooldown(id,PayCast(id,rank));
         if(p.Spawned){
             SpellBursts.Manifest(p,"resurrection");
             MoteMaker.ThrowText(p.DrawPos,p.Map,DisplayText.Get(Pages[DivineIndex(id)].name));

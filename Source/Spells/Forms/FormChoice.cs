@@ -61,6 +61,7 @@ internal sealed class FormChoice : Window
         string selected=null;
         try{
             Text.WordWrap=false;
+            using var palette=style.Enter();
             style.Paint(r.size);
             OverviewWash(new(-30,0,r.width+60,r.height),new Color(.01f,.02f,.04f,.85f));
             void Label(float x,float y,float w,string text,Color ink,bool large=false,bool translate=true){

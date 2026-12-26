@@ -95,14 +95,15 @@ public sealed partial class OriginComp
             _=>""
         });
     }
-    string SpellSummary(int i){
+    string RepeatText(string id,int rank)=>"RR_SpellCooldown".Translate(RepeatTicks(id,PreviewSpellRank(id,rank))/60).ToString();
+    string SpellSummary(int i,int rank){
         string id=Pages[i].id;
         string duration=Duration(id);
         string timing=duration=="Instantaneous"?"":"   ·   "+(Concentration(id)?"Concentration, up to ":"")+duration;
         string save=SaveAbility(id) is Ability a?$"\n{a} save   ·   DC {SpellDC(id)}   ·   {SaveRule(id)}":"";
         if(Blast(id))save+="\n"+(SculptsFire?"Sculpt Spells protects your faction from direct damage.":"Friendly fire · Check the highlighted area before casting.");
         if(id=="meteorSwarm")save+="\n"+"RR_MeteorPattern".Translate();
-        return SpellRange(id)+timing+(Ritual(id,Pages[i].rank)?"   ·   No slot":id=="hand"?"   ·   2s cooldown":"   ·   6s cooldown")+"\n"+SpellProse(i)+save;
+        return SpellRange(id)+timing+(Ritual(id,rank)?"   ·   No slot":"")+"   ·   "+RepeatText(id,rank)+"\n"+SpellProse(i)+save;
     }
     internal IEnumerable<(string label,string value)> SpellFacts(int i){
         var page=Pages[i];
@@ -137,7 +138,11 @@ public sealed partial class OriginComp
         yield return ("Components",MentalCast(id)?"Mental · no voice or gesture":Components(id)+"   ·   "+(!NeedsVoice(id)?"25% Manipulation":NeedsHands(id)?"25% Talking and Manipulation":"25% Talking"));
         yield return ("Duration",(Concentration(id)?"Concentration, up to ":"")+Duration(id));
         if(SaveAbility(id) is Ability save)yield return ("Saving throw",$"{save}   ·   DC {SpellDC(id)}   ·   {SaveRule(id)}");
-        if(!ritual)yield return ("Cooldown",id=="shield"?"12 seconds   ·   6 seconds between reactions":id=="hand"?"2 seconds":"6 seconds");
+        int seconds=RepeatTicks(id,page.rank)/60;
+        bool scales=seconds==3 && page.rank>0 && (id is "daggers" or "ray" || Blast(id) ||
+            StrikeSpell(id) && StrikeUpcast(id) || PactTier>=4 && PactEligible(id,page.rank));
+        yield return ("Cooldown",id=="shield"?"12 seconds   ·   6 seconds between reactions":
+            scales?"RR_RankCooldown".Translate(seconds,RepeatTicks(id,4)/60).ToString():"RR_RepeatTime".Translate(seconds).ToString());
     }
     internal IEnumerable<(string label,string value)> SpellNotes(int i){
         string id=Pages[i].id;

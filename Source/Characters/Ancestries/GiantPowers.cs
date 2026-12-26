@@ -235,10 +235,12 @@ public sealed partial class OriginComp
                     "Inner Radiance"=>$"Deal {6*HeritageBonus} radiant damage to enemies within 4 cells on activation.",
                     _=>"Enemies within 4 cells must make a Wisdom save or flee for 6 seconds."
                 };
+                var damage=form=="Necrotic Shroud"?D.Necrotic:D.Radiant;
                 yield return RacialAction(Revelation,"Celestial Revelation · "+form,
-                    extra+$" For 60 seconds your weapon strikes deal {3*HeritageBonus} extra {(form=="Necrotic Shroud"?"necrotic":"radiant")} damage once every 6 seconds.",
+                    DisplayText.Get(extra)+" "+"RR_RevelationStrikes".Translate(3*HeritageBonus,
+                        DisplayText.Get(damage.ToString()).ToLowerInvariant()),
                     FeatureArt.Boon,1,GiantProblem(Revelation,1,angelEnd,true),()=>RevealAngel(),
-                    "Reveal when 3 / 2 / 1 enemies close within "+(form=="Heavenly Wings"?"12":"4")+" cells.");
+                    "RR_RevelationTrigger".Translate(form=="Heavenly Wings"?12:4));
             }
         }
         if(SkyBound || HasHeritage("Dragonborn") && HeritageLevel>=5){

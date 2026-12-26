@@ -37,6 +37,13 @@ public sealed partial class ClassWindow
     }
     static void Wash(Rect r,Color color,bool rule=false)
     {
+        if(SheetStyle.Vanilla){
+            if(rule)Widgets.DrawBoxSolid(new Rect(r.x,r.center.y,r.width,1),new Color(.55f,.58f,.6f,.55f));
+            else if(color.maxColorComponent>.08f)Widgets.DrawBoxSolid(r,color);
+            else Widgets.DrawBoxSolid(r,new Color(0,0,0,.11f));
+            return;
+        }
+        if(rule)color=SheetStyle.Accent(color);
         GUI.color=color;GUI.DrawTexture(r,rule?Ink.Rule:Ink.Wash);GUI.color=Color.white;
     }
     static void Rule(float x,float y,float w)=>Wash(new Rect(x,y-9,w,18),new Color(.96f,.72f,.38f,.78f),true);

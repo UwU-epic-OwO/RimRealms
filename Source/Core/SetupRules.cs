@@ -135,6 +135,7 @@ internal sealed class RulesWindow : Window
     public RulesWindow(){absorbInputAroundWindow=true;doCloseX=true;closeOnAccept=false;layer=WindowLayer.Super;}
     public override void DoWindowContents(Rect rect){
         var style=SheetStyle.For(draft.theme);
+        using var palette=style.Enter();
         style.Paint(rect.size);
         ClassWindow.OverviewWash(new Rect(-70,-40,rect.width+140,250),new Color(.01f,.025f,.035f,.9f));
         panel.Draw(new Rect(46,29,rect.width-92,rect.height-117),draft);
@@ -160,7 +161,7 @@ internal sealed class RulesPanel
     int tab;
     float height;
     static readonly string[] Tabs={"Ability scores","World & creatures","Combat","Display"};
-    static readonly Color Gold=new(1f,.82f,.51f);
+    static Color Gold=>SheetStyle.Accent(new Color(1f,.82f,.51f));
     internal static bool Choice(Rect r,string title,SheetStyle style,bool chosen){
         var anchor=Text.Anchor;
         bool hover=Mouse.IsOver(r);
@@ -345,7 +346,7 @@ internal sealed class RulesPanel
                 if(Current.ProgramState==ProgramState.Playing)Note((SetupControls.BodyHealth?"RR_BodyOn":"RR_BodyOff").Translate().ToString());
                 if(!SetupControls.BodyHealth)Note("Start with 50 vitality. Class levels add hit points and your Constitution modifier per level. Unclassed pawns count once. Base vitality reduces incoming damage after wards and armor. Injuries reduce current vitality for spell checks.");
             }else{
-                o.theme=(SheetTheme)Select("RRHelp_theme","Default theme",(int)o.theme,"Moonrise","Ember","Classic");
+                o.theme=(SheetTheme)Select("RRHelp_theme","Default theme",(int)o.theme,System.Enum.GetNames<SheetTheme>());
                 Toggle("RRHelp_showSaveText","Show saving throw results above pawns",ref o.showSaveText);
                 Toggle("RRHelp_showSaveHistory","Keep and display saving throw history",ref o.showSaveHistory);
                 Note("Stores the last 200 rolls per colony. Disabling history pauses recording and hides saved rolls without changing outcomes.");

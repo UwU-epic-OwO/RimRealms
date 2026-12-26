@@ -319,12 +319,12 @@ public sealed partial class OriginComp
         if(boons.Count==0)boons=null;
     }
 
-    internal double BoonFactor(string stat){
+    internal double BoonFactor(string stat,StatNotes notes=null){
         if(boons==null)return 1;
         double result=1;
         foreach(var b in boons){
             if(!BenefitActive(b))continue;
-            result*=(b.id,stat) switch{
+            double value=(b.id,stat) switch{
                 ("disk","CarryingCapacity")=>3,
                 ("findPath","PawnTrapSpringChance")=>0,
                 ("findPath","MoveSpeed")=>1.4,
@@ -368,6 +368,8 @@ public sealed partial class OriginComp
                 ("purity","ImmunityGainSpeed")=>2,
                 _=>1
             };
+            result*=value;
+            if(notes!=null && value!=1 && DivineIndex(b.id) is int i && i>=0)notes.Multiply(Pages[i].name,value);
         }
         return result;
     }

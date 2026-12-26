@@ -71,7 +71,7 @@ public sealed class MainTabWindow_FieldJournal : MainTabWindow
     FieldJournal owner;
     List<ThingDef> rows;
     readonly Dictionary<ThingDef,string> labels=new();
-    static readonly Color Gold=new(1,.83f,.54f);
+    static Color Gold=>SheetStyle.Accent(new Color(1,.83f,.54f));
     static string T(string key)=>("RR_Journal_"+key).Translate();
     public override void PreOpen(){
         base.PreOpen();
@@ -128,6 +128,7 @@ public sealed class MainTabWindow_FieldJournal : MainTabWindow
         var style=SheetStyle.For(RimDndMod.Settings.theme);
         var oldColor=GUI.color;var oldAnchor=Text.Anchor;var oldFont=Text.Font;bool oldWrap=Text.WordWrap;
         try{
+            using var palette=style.Enter();
             style.Paint(rect.size,false);
             ClassWindow.OverviewWash(new Rect(35,15,rect.width-70,43),new Color(.01f,.025f,.035f,.87f));
             Text.Font=GameFont.Medium;Text.Anchor=TextAnchor.MiddleLeft;GUI.color=Gold;

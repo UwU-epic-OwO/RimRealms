@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_HealthEffects>Active effects ({0})</RR_HealthEffects>
+  <RR_TrainingSum>Combined training</RR_TrainingSum>
+  <RR_MageArmorRatings>Sharp {0}   ·   Blunt {1}   ·   Heat {2}</RR_MageArmorRatings>
+  <RRText_SheetVanilla>Vanilla</RRText_SheetVanilla>
+  <RRText_SheetGlacier>Glacier</RRText_SheetGlacier>
+  <RRText_GiantAncestrySource>Giant Ancestry</RRText_GiantAncestrySource>
+  <RRText_ConditionSource>Combat condition</RRText_ConditionSource>
+  <RRText_LevelSource>Level choice</RRText_LevelSource>
+  <RRText_StatMagic>Magic</RRText_StatMagic>
+  <RRText_BlindedState>Blinded</RRText_BlindedState>
+  <RRText_DeafenedState>Deafened</RRText_DeafenedState>
+  <RRText_StatClassLevels>Class levels</RRText_StatClassLevels>
+</LanguageData>

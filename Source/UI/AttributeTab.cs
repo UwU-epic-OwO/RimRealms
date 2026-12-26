@@ -14,7 +14,8 @@ public sealed partial class AttributeTab : ITab
     static readonly string[] Pages = {"Abilities","Origins","All effects","Creature"};
     static readonly string[] Signature = {"MeleeDamageFactor","ShootingAccuracyPawn","IncomingDamageFactor",
         "GlobalLearningFactor","MentalBreakThreshold","SocialImpact"};
-    static readonly Color Gold = new(0.99f,0.82f,0.51f), Light = new(0.94f,0.93f,0.88f),
+    static Color Gold=>SheetStyle.Accent(new Color(0.99f,0.82f,0.51f));
+    static readonly Color  Light = new(0.94f,0.93f,0.88f),
         Good = new(0.51f,0.88f,0.65f), Bad = new(1f,0.58f,0.50f);
     static readonly HashSet<string> LowerBetter = new() {
         "AimingDelayFactor","IncomingDamageFactor","StaggerDurationFactor","PawnTrapSpringChance",
@@ -112,6 +113,7 @@ public sealed partial class AttributeTab : ITab
         try {
             Text.WordWrap=false;
             GUI.color=Color.white;
+            using var palette=pawn.GetComp<OriginComp>().PawnStyle.Enter();
             Header(pawn,size.x);
             DrawEmbedded(pawn,new Rect(26,109,size.x-52,size.y-143),page);
         }
@@ -174,7 +176,8 @@ public sealed partial class AttributeTab : ITab
         float width=area.width-18,split=Math.Min(194,width*.34f);
         OverviewWash(new Rect(area.x,area.y,area.width,32),Panel);
         Label(area.x+12,area.y,split-12,30,"Creature",Gold);
-        Label(area.x+split,area.y,area.width-split-12,30,comp.Creature.Concept.CapitalizeFirst()+"   ·   "+comp.Creature.type,Gold);
+        var creature=comp.Creature;
+        Label(area.x+split,area.y,area.width-split-12,30,creature.Concept.CapitalizeFirst()+"   ·   "+creature.TypeLabel,Gold);
         var view=new Rect(area.x,area.y+35,area.width,area.height-35);
         Widgets.BeginScrollView(view,ref scroll,new Rect(0,0,width,rows.Length*32));
         try{
@@ -204,8 +207,8 @@ public sealed partial class AttributeTab : ITab
             if(selected || Mouse.IsOver(row))OverviewWash(row,selected?Selected:Panel);
             if(selected)OverviewRule(row.x,row.yMax,row.width);
             float icon=Math.Min(30,row.height-6);
-            AbilityMarks.Draw(i,r.x+23-icon/2,row.center.y-icon/2,icon,selected ? Gold : new Color(.83f,.7f,.49f));
-            Label(r.x+46,row.y,94,row.height,Names[i],selected ? Gold : Light);
+            if(!SheetStyle.Vanilla)AbilityMarks.Draw(i,r.x+23-icon/2,row.center.y-icon/2,icon,selected ? Gold : new Color(.83f,.7f,.49f));
+            Label(r.x+(SheetStyle.Vanilla?10:46),row.y,SheetStyle.Vanilla?130:94,row.height,Names[i],selected ? Gold : Light);
             int score=preview?[i]??b.Scores[i];
             bool changed=score!=b.Scores[i];
             Label(r.x+137,row.y,62,row.height,changed?$"{b.Scores[i]} → {score}":score.ToString(),
@@ -336,7 +339,8 @@ public sealed partial class AttributeTab : ITab
                         }
                         tip+="\n\n"+(major?"Changes at even ability scores.":"Changes with each ability point.")+
                             "\npp = percentage points. Ratings apply before the vanilla curve.";
-                        TooltipHandler.TipRegion(row,DisplayText.Get(tip));
+                        string sources=stat.parts?.OfType<ClassPart>().FirstOrDefault()?.ExplanationPart(StatRequest.For(pawn));
+                        TooltipHandler.TipRegion(row,DisplayText.Get(tip)+(sources==null?"":"\n\n"+sources));
                     }
                 }
             }
@@ -359,8 +363,8 @@ public sealed partial class AttributeTab : ITab
             Rect row=new(r.x,r.y+31+i*stride,r.width,stride-3);
             if(Mouse.IsOver(row))OverviewWash(row,Panel);
             float icon=Math.Min(26,row.height-3);
-            AbilityMarks.Draw(i,row.x+14,row.center.y-icon/2,icon,Gold);
-            Label(row.x+54,row.y,130,row.height,Names[i],Light);
+            if(!SheetStyle.Vanilla)AbilityMarks.Draw(i,row.x+14,row.center.y-icon/2,icon,Gold);
+            Label(row.x+(SheetStyle.Vanilla?10:54),row.y,130,row.height,Names[i],Light);
             if(Widgets.ButtonInvisible(row)){index=i;page=0;scroll=Vector2.zero;CharacterSheet.ReturnToScores(pawn);}
             int[] values=human ? new[]{b.Base[i],b.Child[i],b.Adult[i],b.Scores[i]-b.Base[i]-Math.Min(3,b.Child[i]+b.Adult[i]),b.Scores[i],Effects.Mod(b.Scores[i])} :
                 new[]{b.Baseline[i],b.Scores[i]-b.Baseline[i],b.Scores[i],Effects.Mod(b.Scores[i])};

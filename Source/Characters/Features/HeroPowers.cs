@@ -115,30 +115,35 @@ public sealed partial class OriginComp
         if (changed) Invalidate();
     }
 
-    public double HeroFactor(string stat)
+    public double HeroFactor(string stat)=>HeroFactor(stat,null);
+    internal double HeroFactor(string stat,StatNotes notes)
     {
-        double f = TechniqueFactor(stat)*FeatFactor(stat)*InstinctFactor(stat)*BarbarianFactor(stat)*ReviewFactor(stat)*DivineReviewFactor(stat);
-        if(stat=="MoveSpeed" && inspiringMoveUntil>PowerTick)f*=1.4;
+        double Term(string label,double value){notes?.Multiply(label,value);return value;}
+        double f = TechniqueFactor(stat,notes)*FeatFactor(stat,notes)*
+            Term(stat=="MeleeHitChance"?"Feral Instinct":"Rage",InstinctFactor(stat))*
+            Term(stat=="MoveSpeed"?"Instinctive Pounce":"Brutal Strike",BarbarianFactor(stat))*
+            ReviewFactor(stat,notes)*DivineReviewFactor(stat,notes);
+        if(stat=="MoveSpeed" && inspiringMoveUntil>PowerTick)f*=Term("Mantle of Inspiration",1.4);
         if (inspiredUntil > PowerTick && stat is "WorkSpeedGlobal" or "MeleeHitChance" or "ShootingAccuracyPawn")
-            f *= 1 + inspiration/100d;
+            f *= Term("Bardic Inspiration",1+inspiration/100d);
         if (heroUntil == null || heroUntil.Count == 0) return f;
         switch (stat)
         {
             case "WorkSpeedGlobal":
-                if (Running(C.Rogue) && Build.Subclass(C.Rogue) == "Thief") f *= 1.30;
+                if (Running(C.Rogue) && Build.Subclass(C.Rogue) == "Thief") f *= Term("Fast Hands",1.30);
                 break;
             case "MeleeDamageFactor":
-                if (Running(C.Barbarian)) f *= 1.30;
+                if (Running(C.Barbarian)) f *= Term("Rage",1.30);
                 break;
             case "MoveSpeed":
-                if (Running(C.Rogue)) f *= retreat?1.25:1.50;
+                if (Running(C.Rogue)) f *= Term("Cunning Action",retreat?1.25:1.50);
                 break;
             case "MeleeHitChance":
-                if (Running(C.Monk)) f *= 1.15;
+                if (Running(C.Monk)) f *= Term("Flurry of Blows",1.15);
                 break;
             case "MeleeCooldownFactor":
-                if (Running(C.Barbarian) && Build.Subclass(C.Barbarian) == "Berserker") f *= .85;
-                if (Running(C.Monk)) f *= HeightenedFocus?.45:.55;
+                if (Running(C.Barbarian) && Build.Subclass(C.Barbarian) == "Berserker") f *= Term("Frenzy",.85);
+                if (Running(C.Monk)) f *= Term("Flurry of Blows",HeightenedFocus?.45:.55);
                 break;
         }
         return f;

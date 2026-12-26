@@ -10,7 +10,7 @@ internal sealed class SpendPoints
     readonly OriginComp comp;
     readonly int[] pending=new int[6];
     internal int[] Preview(Block b)=>pending.Any(n=>n>0)?b.Scores.Select((score,i)=>score+pending[i]).ToArray():null;
-    static readonly Color Gold=new(.99f,.82f,.51f);
+    static Color Gold=>SheetStyle.Accent(new Color(.99f,.82f,.51f));
     const TextAnchor Mid=TextAnchor.MiddleCenter;
     internal int Remaining=>comp.Build.Points-pending.Sum();
     internal SpendPoints(OriginComp c)

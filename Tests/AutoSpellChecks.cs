@@ -10,8 +10,11 @@ public sealed partial class OriginComp
     void ProbeSharedReaction(Action<bool,string> check,Pawn enemy,OriginComp foe){
         var saved=(build,spells,divineReady,unprepared,toLearn,policies,reactionUntil,pausedAutomation,featDisabled);
         var stance=Caster.stances.curStance;
-        bool fire=Caster.drafter.FireAtWill;
+        bool fire=Caster.drafter.FireAtWill,drafted=Caster.Drafted;
         try{
+            // The focused cooldown probe starts with a civilian. Player automation
+            // requires a drafted caster, even for reactions while holding fire.
+            Caster.drafter.Drafted=true;
             Caster.drafter.FireAtWill=false;
             build=new Progression{XP=355000};
             const PathClass path=PathClass.Wizard;
@@ -26,7 +29,7 @@ public sealed partial class OriginComp
             toLearn=null;
             featDisabled=null;
             pausedAutomation=false;
-            unprepared=new(Pages.Where(p=>p.rank>0 && p.id!=counter && p.id!="shield").Select(p=>p.id));
+            unprepared=new(Pages.Where(p=>p.id!=counter && p.id!="shield" && p.id!="shockGrasp").Select(p=>p.id));
             ResetPreparation();
             reactionUntil=0;
             Caster.stances.SetStance(new Stance_Mobile());
@@ -37,6 +40,8 @@ public sealed partial class OriginComp
             SetMode("bolt",AutoMode.Off);
             SetMode(counter,AutoMode.Balanced);
             foe.spells=new SpellState{cast="ray",target=Caster,rank=2,release=PowerTick+180};
+            check(CanAutomate && Prepared(counter) && Prepared("shockGrasp"),
+                "Drafted reaction caster has Counterspell and Shocking Grasp ready");
             check(CounterIncoming(),"Counterspell starts automatically against an incoming spell");
             check(RaiseShield() && !ReleaseSpell() && spells.Used(3)==0 && foe.CastingSpell,
                 "Shield during Counterspell consumes the reaction without losing the counter slot");
@@ -59,9 +64,10 @@ public sealed partial class OriginComp
             pausedAutomation=false;
             Caster.stances.SetStance(new Stance_Mobile());
             check(TryWarCantrip(enemy) && !CastingSpell && reactionUntil==PowerTick+360 &&
-                divineReady["shockGrasp"]==PowerTick+360 && spells.Used(3)==1,"War Caster releases an enabled cantrip immediately and respects its cooldown");
+                divineReady["shockGrasp"]==PowerTick+180 && spells.Used(3)==1,"War Caster releases an enabled cantrip immediately and respects its cooldown");
         }finally{
             (build,spells,divineReady,unprepared,toLearn,policies,reactionUntil,pausedAutomation,featDisabled)=saved;
+            Caster.drafter.Drafted=drafted;
             Caster.drafter.FireAtWill=fire;
             Caster.stances.SetStance(stance);
             ResetPreparation();
@@ -329,22 +335,28 @@ public sealed partial class OriginComp
             check(DivineTarget("silence",enemy,true),"Silence verbal casting");
             foe.guideEnd=PowerTick+600;
             check(!DivineTarget("guiding",enemy,true),"Preserve unconsumed guiding mark");
-            ProbeSharedReaction(check,enemy,foe);
+            foe.guideEnd=0;
+            foe.spells=new SpellState();
             markUntil=0;
             enemy.stances.stunner.StunFor(300,Caster);
+            check(foe.Controlled(Condition.Incapacitated) && !enemy.Downed,"Stunned enemy remains a standing spell target");
             check(!DivineTarget("hold",enemy,true) && DivineTarget("hold",enemy,false),
                 "Auto skips Hold Person on an already incapacitated target; manual refresh remains available");
-            foe.spells=new SpellState();
+            enemy.stances.stunner.StopStun();
             foe.chillEnd=0;
             check(DivineTarget("chill",enemy,true),"Chill Touch eligible when its healing block is inactive");
             foe.chillEnd=PowerTick+300;
             check(!AutoOffenseCandidate("chill",enemy) && DivineTarget("chill",enemy,false),
                 "Auto skips Chill Touch while healing block is active; manual refresh remains available");
             foe.chillEnd=0;
+            // War Caster actually hits the target. A lethal or disabling hit
+            // must not change any of the standing-target eligibility checks.
+            ProbeSharedReaction(check,enemy,foe);
         }finally{
             policies=saved;
             markUntil=previousMark;
             if(enemy.Spawned)enemy.DeSpawn();
+            else if(enemy.Corpse?.Spawned==true)enemy.Corpse.Destroy();
         }
     }
 }

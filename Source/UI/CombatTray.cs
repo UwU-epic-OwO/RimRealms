@@ -97,7 +97,8 @@ internal sealed class CombatTray : Window
     internal void EditPolicy(string id)=>editing=editing==id?null:id;
     Pawn Actor=>(Pawn)owner.parent;
     SheetStyle Style=>owner.PawnStyle;
-    static readonly Color Gold=new(1f,.84f,.55f), Light=new(.96f,.95f,.90f), Warning=new(1f,.69f,.54f);
+    static Color Gold=>SheetStyle.Accent(new Color(1f,.84f,.55f));
+    static readonly Color  Light=new(.96f,.95f,.90f), Warning=new(1f,.69f,.54f);
     static readonly AutoMode[] Modes=(AutoMode[])Enum.GetValues(typeof(AutoMode));
     protected override float Margin=>0;
     int Pad=>expanded?32:10;
@@ -185,7 +186,9 @@ internal sealed class CombatTray : Window
                 return;
             }
             GUI.color=Color.white;Text.WordWrap=false;Text.Font=GameFont.Small;
-            Widgets.DrawBoxSolid(rect,new Color(.035f,.071f,.085f,.97f));
+            using var palette=Style.Enter();
+            if(SheetStyle.Vanilla)Widgets.DrawWindowBackground(rect);
+            else Widgets.DrawBoxSolid(rect,new Color(.035f,.071f,.085f,.97f));
             if(expanded)
             {
                 Style.Paint(rect.size);

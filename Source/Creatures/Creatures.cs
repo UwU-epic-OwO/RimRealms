@@ -23,6 +23,17 @@ public sealed class CreatureProfileDef : Def
     public int formFlight;
     public string powers,wingPart;
     public bool denyHealing,denyForms;
+
+    // Leave concept untouched for provider matching. Some names double as
+    // spells or Warlock patrons, with a different translation for creatures.
+    internal string DisplayConcept=>concept switch{
+        "Fiend" or "Simulacrum" or "Guardian" or "Mimic"=>("RR_CreatureName_"+concept).Translate().ToString(),
+        "FrostSkywyrm"=>DisplayText.Get("Frost skywyrm"),
+        "StormSkywyrm"=>DisplayText.Get("Storm skywyrm"),
+        "VenomSkywyrm"=>DisplayText.Get("Venom skywyrm"),
+        "WinterWolf"=>DisplayText.Get("Winter wolf"),
+        _=>DisplayText.Get(concept)
+    };
 }
 
 [StaticConstructorOnStartup]
@@ -113,7 +124,10 @@ internal readonly struct CreatureView
     }
     internal float CombatPower=>pawn.kindDef.combatPower*Growth;
     internal bool CanReward=>!Temporary && !pawn.IsPrisoner && pawn.Faction!=Faction.OfPlayer;
-    internal string Concept=>profile?.concept??(!transformed?Ancestry.Of(pawn).Concept:null)??body?.label??"Mist";
+    internal string Concept=>profile?.DisplayConcept??(!transformed?Ancestry.Of(pawn).Concept:null)??body?.label??"Mist";
+    // A body may have multiple types (e.g. Aberration, Construct).
+    internal string TypeLabel=>string.Join(", ",type.ToString().Split(',').Select(
+        name=>("RR_CreatureType_"+name.Trim()).Translate().ToString()));
 }
 
 public sealed partial class OriginComp
@@ -127,14 +141,14 @@ public sealed partial class OriginComp
         var identity=Creatures.Mapping(p.def);
         var heritage=Ancestry.Of(p);
         yield return heritage.Concept!=null?("Ancestry",heritage.Concept):
-            ("Identity",identity?.concept??p.def.LabelCap.ToString());
+            ("Identity",identity?.DisplayConcept??p.def.LabelCap.ToString());
         if(familyOrigins?.Count>0 && p.genes!=null){
             var traits=p.genes.Endogenes.Where(g=>g.Active && g.def.modContentPack?.PackageIdPlayerFacing=="rimrealms.ancestors")
                 .Select(g=>g.def.label).ToArray();
             if(traits.Length>0)yield return ("Inherited traits",string.Join(", ",traits));
         }
         yield return ("Current form",v.transformed?Forms.Label(form.id):"Natural body");
-        yield return ("Creature type",v.type.ToString());
+        yield return ("Creature type",v.TypeLabel);
         if(Caster.GetComp<RegrowthComp>() is RegrowthComp regrowth)yield return (regrowth.PowerName,regrowth.Status);
         if(Caster.GetComp<BestiaryTrickComp>() is BestiaryTrickComp trick)yield return (trick.PowerName,trick.Status);
         if(Caster.GetComp<BestiaryPowerComp>() is BestiaryPowerComp beast)yield return (beast.PowerName,beast.Status);
@@ -160,7 +174,8 @@ public sealed partial class OriginComp
             yield return ("Training",p.RaceProps.trainability?.LabelCap.ToString()??"None");
             yield return ("Spell targeting","Dragon · ineligible for Beast spells and ranger bonds");
             yield return ("Growth",$"{v.Growth:P0} of base combat power for XP");
-            yield return ("Fire defenses",$"Flammability {p.GetStatValue(StatDefOf.Flammability):P0} · heat armor {p.GetStatValue(StatDefOf.ArmorRating_Heat):P0}");
+            yield return ("Fire defenses","RR_CreatureFireDefenses".Translate(
+                p.GetStatValue(StatDefOf.Flammability).ToString("P0"),p.GetStatValue(StatDefOf.ArmorRating_Heat).ToString("P0")).ToString());
         }
         if(p is SummonedPawn {Repairable:true} construct)yield return ("Field repair",construct.RepairStatus);
         if(p is SummonedPawn {Winged:true} lion){
@@ -169,10 +184,12 @@ public sealed partial class OriginComp
         }else if(v.transformed){
             if(BorrowedPowers && BorrowedLabels(FormRace) is {Length:>0} labels)
                 yield return ("Innate abilities",labels);
-        }else if(v.profile?.powers!=null)yield return ("Innate abilities",v.profile.powers);
+        }else if(v.profile?.powers!=null)yield return ("Innate abilities",DisplayText.Get(v.profile.powers));
         if(p is SummonedPawn {NativeSpiritBody:true} worker && p.def.defName!=SummonedPawn.Seraph){
-            yield return (worker.OrganName,worker.GiftOrganReady?"Functional · "+worker.Duties:"Injured · "+worker.Duties+" unavailable");
-            yield return ("Hauling",worker.HaulParts+(worker.CanCarryCargo?" functional":" injured · cannot haul"));
+            yield return (worker.OrganName,(worker.GiftOrganReady?"RR_CreatureDuties":"RR_CreatureNoDuties")
+                .Translate(DisplayText.Get(worker.Duties)).ToString());
+            yield return ("Hauling",(worker.CanCarryCargo?"RR_CreatureCanHaul":"RR_CreatureNoHaul")
+                .Translate(DisplayText.Get(worker.HaulParts)).ToString());
             yield return ("Recovery","Each required part needs at least half health.");
         }
         if(ModsConfig.BiotechActive && p.genes!=null)

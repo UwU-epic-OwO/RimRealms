@@ -129,6 +129,7 @@ internal abstract class OracleWindow : Window
         var font=Text.Font;var anchor=Text.Anchor;var color=GUI.color;bool wrap=Text.WordWrap;
         try{
             Text.Anchor=TextAnchor.UpperLeft;Text.WordWrap=true;GUI.color=Color.white;
+            using var palette=reader.PawnStyle.Enter();
             reader.PawnStyle.Paint(r.size);
             ClassWindow.OverviewWash(new Rect(-40,0,r.width+80,r.height),new Color(.01f,.02f,.04f,.76f));
             Widgets.DrawBoxSolid(new Rect(23,23,r.width-46,118),new Color(.015f,.02f,.035f,.60f));

@@ -161,7 +161,8 @@ internal sealed partial class Spellbook
 {
     readonly OriginComp owner;
     SheetStyle Style=>owner.PawnStyle;
-    static readonly Color Gold=new(1f,.82f,.51f),Light=new(.94f,.94f,.89f),Green=new(.52f,.91f,.71f);
+    static Color Gold=>SheetStyle.Accent(new Color(1f,.82f,.51f));
+    static readonly Color Light=new(.94f,.94f,.89f),Green=new(.52f,.91f,.71f);
     const TextAnchor Mid=TextAnchor.MiddleCenter;
     internal int selected;
     Vector2 scroll,listScroll;

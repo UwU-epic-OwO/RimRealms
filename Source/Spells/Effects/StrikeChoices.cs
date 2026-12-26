@@ -123,7 +123,7 @@ public sealed partial class OriginComp
         CancelCast(valid);
         if(!valid)return false;
         rank=PayCast(id,rank);
-        StartSpellCooldown(id);
+        StartSpellCooldown(id,rank);
         switch(elementMode){
             case "water":foreach(var t in cell.GetThingList(map).OfType<Fire>().ToArray())t.Destroy();break;
             case "earth":foreach(var t in cell.GetThingList(map).OfType<Filth>().ToArray())t.Destroy();break;

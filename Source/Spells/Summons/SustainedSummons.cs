@@ -50,13 +50,14 @@ public sealed partial class OriginComp
         return count;
     }
     int SharedUnavailable(int rank)=>(spells?.Used(rank)??0)+HeldSlots(rank);
-    void PaySummon(string id,int rank,SummonedPawn pawn){
-        if(!Sustain(id)){PayCast(id,rank);return;}
+    int PaySummon(string id,int rank,SummonedPawn pawn){
+        if(!Sustain(id))return PayCast(id,rank);
         bool pact=PactAvailable(id,rank);
         var bond=new SummonBond{creature=pawn,rank=pact && rank<=5?PactTier:rank,pact=pact};
         (Ledger.bonds??=new()).Add(bond);
         pawn.SustainFor(Caster,bond.Label);
         TalentRelease(id,rank);
+        return bond.rank;
     }
     internal void EndBond(SummonedPawn pawn){
         var bonds=spells?.bonds;

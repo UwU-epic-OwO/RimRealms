@@ -695,7 +695,7 @@
   <RRText_Cannot_take_flight_now_e62cbe760>当前无法起飞</RRText_Cannot_take_flight_now_e62cbe760>
   <RRText_Cannot_use_breath_now_5bd929d1e>现在无法使用吐息</RRText_Cannot_use_breath_now_5bd929d1e>
   <RRText_Cantrip_33476c4e3>戏法</RRText_Cantrip_33476c4e3>
-  <RRText_Cantrip_24_cells_6_6f5cf1362>戏法 · 24格 · 6秒冷却</RRText_Cantrip_24_cells_6_6f5cf1362>
+  <RRText_Cantrip_24_cells_6_6f5cf1362>戏法 · 24格 · 3秒冷却</RRText_Cantrip_24_cells_6_6f5cf1362>
   <RRText_Cantrip_growth_18fd67fce>戏法成长</RRText_Cantrip_growth_18fd67fce>
   <RRText_Capybara_d3eba3caf>水豚</RRText_Capybara_d3eba3caf>
   <RRText_Caravan_overloaded_by_0_5e4450450>商队超载 {0} 千克。</RRText_Caravan_overloaded_by_0_5e4450450>
@@ -2758,7 +2758,7 @@
   <RRText_Ranger_Wizard_898a1b932>游侠 法师</RRText_Ranger_Wizard_898a1b932>
   <RRText_Ranger_unavailable_ca4130188>游侠不可用</RRText_Ranger_unavailable_ca4130188>
   <RRText_Rank_dd48a1149>环阶</RRText_Rank_dd48a1149>
-  <RRText_Rank_2_24_cells_82bbe4b1f>2环 · 24格 · 6秒冷却</RRText_Rank_2_24_cells_82bbe4b1f>
+  <RRText_Rank_2_24_cells_82bbe4b1f>2环 · 24格 · 3秒冷却（升至4环及以上时为6秒）</RRText_Rank_2_24_cells_82bbe4b1f>
   <RRText_Rank_3_threats_to_fb82e3461>对盟友或区域构成威胁的3环及以上 / 1环及以上威胁或任意4环及以上 / 任意敌对施法。优先最高环。</RRText_Rank_3_threats_to_fb82e3461>
   <RRText_Rank_nearby_enemies_d75ee2834>评定附近敌人</RRText_Rank_nearby_enemies_d75ee2834>
   <RRText_Rank_0_aaf3045d8>{0}环</RRText_Rank_0_aaf3045d8>
@@ -4008,7 +4008,7 @@
   <RRText_You_gain_proficiency_in_cc2f0000f>获得感知与魅力豁免检定熟练项，踉跄恢复更快，更能忍痛。</RRText_You_gain_proficiency_in_cc2f0000f>
   <RRText_You_gain_proficiency_in_8e8b31a12>你的所有豁免检定获得熟练项，更能忍受疼痛，并更快从踉跄中恢复。</RRText_You_gain_proficiency_in_8e8b31a12>
   <RRText_You_gained_two_ability_651040aec>你获得了两点属性点。</RRText_You_gained_two_ability_651040aec>
-  <RRText_You_guard_against_a_727eb9799>你防范一次近战打击，持续3秒。最多可格挡24点伤害加你敏捷调整值的两倍，最低为24。</RRText_You_guard_against_a_727eb9799>
+  <RRText_You_guard_against_a_727eb9799>你在3秒内可格挡一次锐器或钝器近战攻击。最多格挡24点伤害，战士10级时升至30点，18级时升至36点。若使用“无情”，基础格挡量改为18点。以上格挡量均额外加上敏捷调整值的两倍（仅限正值）。</RRText_You_guard_against_a_727eb9799>
   <RRText_You_guard_for_3_27aecc024>你防御 3 秒，最多格挡 {0} 点近战伤害。仅在被击中时消耗一枚骰子。\n反应冷却 · 6 秒</RRText_You_guard_for_3_27aecc024>
   <RRText_You_haunt_your_foe_fe30589b8>你以清醒噩梦纠缠你的敌人及6格内的每个生物。它们现在以及每3秒承受48点心灵伤害。豁免检定失败会短暂失能。</RRText_You_haunt_your_foe_fe30589b8>
   <RRText_You_have_0_unspent_cbd298351>你还有 {0} 点未分配。现在应用将放弃这些点数。</RRText_You_have_0_unspent_cbd298351>
@@ -4043,7 +4043,7 @@
   <RRText_You_seize_the_mind_b79f2311d>你夺取一只动物或一名处于野兽形态的敌人的心智。使用“指挥”命令其移动、攻击或更换装备。它用自己的攻击追猎你的敌人，并保留原阵营。</RRText_You_seize_the_mind_b79f2311d>
   <RRText_You_shape_ice_into_54a7297dc>你以当前技能等级将冰塑造成一名学徒。它能烹饪、建造、制作、研究和治疗伤口。被征召时，它每6秒鞭笞14格内的一个敌人，造成12点心灵伤害。若目标DC 15感知豁免检定失败，则被震慑2秒。它复制你已准备的3环及以下、无需专注或材料成分的单体攻击法术，以及已启用的偷袭和光耀打击。它在存续期间拥有6点法术点。每次施法消耗等同于其环阶的法术点。戏法免费。</RRText_You_shape_ice_into_54a7297dc>
   <RRText_You_staunch_the_bleeding_2ee2808e3>你止住你能看见的一个生物的流血。每处流血伤口都得到处理，但伤口仍需时间愈合。</RRText_You_staunch_the_bleeding_2ee2808e3>
-  <RRText_You_steady_your_next_8dfba466c>你在10秒内稳定下一次武器攻击，获得+8精准度。战士10级时升至+10，18级时升至+12。</RRText_You_steady_your_next_8dfba466c>
+  <RRText_You_steady_your_next_8dfba466c>你在10秒内的下一次武器攻击获得+8精准度，战士10级时升至+10，18级时升至+12。若使用“无情”，则改为+6。</RRText_You_steady_your_next_8dfba466c>
   <RRText_You_steal_the_voices_6737bbb52>选择一个生物或一处地面。选中的生物和4格内的敌人陷入沉默。需要言语的法术会被打断，且在沉默期间无法施放。</RRText_You_steal_the_voices_6737bbb52>
   <RRText_You_still_a_humanlike_998dc3dbf>你平息一名类人敌人的敌意。它原地待命，直到受到伤害或魅惑结束。其阵营归属不变。</RRText_You_still_a_humanlike_998dc3dbf>
   <RRText_You_summon_a_whirlwind_dd634b960>你在一个可见位置召出刀刃旋风。区域内的每个生物在刀刃出现时及其后每秒受到 32 点挥砍伤害。</RRText_You_summon_a_whirlwind_dd634b960>
@@ -4747,7 +4747,9 @@
   <RR_TempStatus>临时生命值 {0}/{1} · {2} · {3}</RR_TempStatus>
   <RR_TempSeconds>{0}秒</RR_TempSeconds>
   <RR_RayCommand>发射{0}条射线，每条造成{1}点火焰伤害。所有环阶共用冷却时间。</RR_RayCommand>
-  <RR_SpellCooldown>冷却6秒。</RR_SpellCooldown>
+  <RR_SpellCooldown>冷却{0}秒。</RR_SpellCooldown>
+  <RR_RepeatTime>{0}秒</RR_RepeatTime>
+  <RR_RankCooldown>1至3环为{0}秒，4环及以上为{1}秒</RR_RankCooldown>
   <RR_FireRange>射程{0}格。可能点燃友军和地面。</RR_FireRange>
   <RR_HasteRange>{0}格 · 自己或自愿接受法术且拥有职业的类人友方</RR_HasteRange>
   <RR_MageArmorRange>{0}格 · 自己或自愿接受法术的类人友方</RR_MageArmorRange>

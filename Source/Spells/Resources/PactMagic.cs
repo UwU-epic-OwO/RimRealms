@@ -59,6 +59,11 @@ public sealed partial class OriginComp
         unlimited=gift==MasteryCost;
         return SlotsLeft(rank)+(gift!=null?1:0)+(PactEligible(id,rank)?PactLeft(rank):0);
     }
+    // Match PayCast without reserving a slot or consuming a free use.
+    int PreviewSpellRank(string id,int rank){
+        if(Ritual(id,rank))return Pages[SpellLists.Index(id)].rank;
+        return rank>0 && rank<PactTier && PactAvailable(id,rank) && GiftCast(id,rank,false)==null?PactTier:rank;
+    }
     string CastCost(string id,int rank)
     {
         if(rank>0 && GiftCast(id,rank,false) is string gift)return DisplayText.Get(gift);

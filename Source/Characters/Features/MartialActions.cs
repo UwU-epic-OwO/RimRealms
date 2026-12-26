@@ -78,7 +78,8 @@ public sealed partial class OriginComp
     }
 
     // Guided Strike is an additive rating. Multiple sources never multiply or stack.
-    public int MartialOffset(string stat)
+    public int MartialOffset(string stat)=>MartialOffset(stat,null);
+    internal int MartialOffset(string stat,StatNotes notes)
     {
         if (stat != "ShootingAccuracyPawn" && stat != "MeleeHitChance") return 0;
         int rating = 0;
@@ -86,10 +87,14 @@ public sealed partial class OriginComp
             foreach (var g in guidedBy)
                 if (g.guidedUntil > PowerTick && g.Caster.Spawned && g.Caster.Map == Caster.Map && g.Caster.Faction==Caster.Faction && !Caster.IsPrisoner && g.Ready)
                 { rating = 4; break; }
-        if (stat=="ShootingAccuracyPawn" && preciseVolley?.Bursting==true) return rating+BlessBonus+volleyPower;
-        if (!lunging && ArmedPrecision && DefensiveDice > 0 && !CastingSpell &&
-            (!autoPrecision || Auto("precision",1,DefensiveDice==1))) rating += PrecisionPower;
-        return rating+BlessBonus;
+        int precision=0;
+        if (stat=="ShootingAccuracyPawn" && preciseVolley?.Bursting==true)precision=volleyPower;
+        else if (!lunging && ArmedPrecision && DefensiveDice > 0 && !CastingSpell &&
+            (!autoPrecision || Auto("precision",1,DefensiveDice==1)))precision=PrecisionPower;
+        notes?.Offset("Guided Strike",rating);
+        notes?.Offset("Precision Attack",precision);
+        notes?.Offset("Bless",BlessBonus);
+        return rating+BlessBonus+precision;
     }
 
     internal void ClearMartialMap()

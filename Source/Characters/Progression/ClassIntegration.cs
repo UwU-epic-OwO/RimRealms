@@ -289,14 +289,31 @@ public sealed partial class OriginComp
     }
     // Aura sources may be other pawns. Always consult them, even for an
     // unclassed recipient with no personal effects or equipment.
-    internal double PersonalStatFactor(string stat,double factor)
+    internal double PersonalStatFactor(string stat,double factor,StatNotes notes=null)
     {
-        factor*=PaladinFactor(stat)*((tandemEnd|trickEnd)==0?1:CasterFinishFactor(stat));
-        if(handler!=null)factor*=CompanionFactor(stat);
-        if(utilityEffects!=null)factor*=UtilityFactor(stat);
-        if((deafUntil|slowEnd|blindEnd)!=0)factor*=ControlFactor(stat);
-        if(boons!=null)factor*=BoonFactor(stat);
-        if(HasForm)factor*=FormFactor(stat);
+        double Add(string name,double value){
+            notes?.Multiply(name,value);
+            return value;
+        }
+        factor*=PaladinFactor(stat,notes)*((tandemEnd|trickEnd)==0?1:Add(stat=="AimingDelayFactor"?"Tandem Footwork":"Blessing of the Trickster",CasterFinishFactor(stat)));
+        if(handler!=null)factor*=Add("Primal Companion",CompanionFactor(stat));
+        if(utilityEffects!=null){
+            var value=UtilityFactor(stat);
+            if(notes!=null && value!=1){
+                var id=stat switch{
+                    "TrainAnimalChance" or "TameAnimalChance"=>"animals","PlantWorkSpeed"=>"plants",
+                    "NegotiationAbility" or "SocialImpact"=>"tongues","MentalBreakThreshold"=>"calm",_=>"languages"
+                };
+                int index=DivineIndex(id);
+                notes.Multiply(index>=0?Pages[index].name:"Magic",value);
+            }
+            factor*=value;
+        }
+        if((deafUntil|slowEnd|blindEnd)!=0)factor*=Add(stat switch{
+            "MeleeDodgeChance"=>"Deafened","MeleeHitChance" or "ShootingAccuracyPawn"=>"Blindness",_=>"Slow"
+        },ControlFactor(stat));
+        if(boons!=null)factor*=BoonFactor(stat,notes);
+        if(HasForm)factor*=Add(notes==null?null:FormTitle,FormFactor(stat));
         return factor;
     }
     internal void AwardWork(int tick)=>Award(tick,Experience.WorkRate(Build.Level));
@@ -381,24 +398,38 @@ public sealed partial class OriginComp
 // Separate stat part also works in Neutral mode and respects disabled races.
 public sealed class ClassPart : StatPart
 {
-    double Factor(Pawn pawn,OriginComp c)
+    double Factor(Pawn pawn,OriginComp c,StatNotes notes=null)
     {
-        double guidance=parentStat.defName=="WorkSpeedGlobal" && c.guidanceUntil>0 &&
+        var stat=parentStat.defName;
+        double guidance=stat=="WorkSpeedGlobal" && c.guidanceUntil>0 &&
             c.guidanceUntil>GenTicks.TicksGame && RimDndMod.Included(pawn)?1.25:1;
-        guidance=c.PersonalStatFactor(parentStat.defName,guidance);
-        if(Heritage.Enabled && pawn.def==ThingDefOf.Human)
-            guidance*=c.FolkFactor(parentStat.defName)*c.GiantFactor(parentStat.defName)*c.JoeFactor(parentStat.defName);
-        guidance*=c.AlliedFactor(parentStat.defName);
-        // CON, the 50-point base and class hit points enter this single conversion together.
-        if(parentStat.defName=="IncomingDamageFactor")return guidance*c.UnifiedIncomingDamageFactor;
+        notes?.Multiply("Guidance",guidance);
+        guidance=c.PersonalStatFactor(stat,guidance,notes);
+        if(Heritage.Enabled && pawn.def==ThingDefOf.Human){
+            double folk=c.FolkFactor(stat),giant=c.GiantFactor(stat),joe=c.JoeFactor(stat);
+            guidance*=folk*giant*joe;
+            notes?.Multiply("Ancestry",folk);
+            notes?.Multiply("Giant Ancestry",giant);
+            notes?.Multiply("Ancestry",joe);
+        }
+        double allied=c.AlliedFactor(stat);
+        guidance*=allied;
+        if(notes!=null && allied!=1)notes.Multiply(AlliedFolk.ForPawn(pawn)??"Ancestry",allied);
+        if(stat=="IncomingDamageFactor"){
+            double vitality=c.UnifiedIncomingDamageFactor;
+            if(notes!=null && vitality!=1)notes.Vitality(c,vitality);
+            return guidance*vitality;
+        }
         if(!c.Active || c.LostTraining)return guidance;
-        return guidance*c.Build.Factor(parentStat.defName)*c.PowerFactor(parentStat.defName)*c.HeroFactor(parentStat.defName);
+        notes?.Progression(c.Build,stat);
+        return guidance*c.Build.Factor(stat)*c.PowerFactor(stat,notes)*c.HeroFactor(stat,notes);
     }
-    (int bonus,int penalty) Accuracy(Pawn p,OriginComp c)
+    (int bonus,int penalty) Accuracy(Pawn p,OriginComp c,StatNotes notes=null)
     {
-        if(parentStat.defName=="MeleeDodgeChance" && p.Spawned)return (c.AgileDefense,0);
+        if(parentStat.defName=="MeleeDodgeChance" && p.Spawned)return (c.AgilitySources(notes),0);
         if(parentStat.defName is not ("MeleeHitChance" or "ShootingAccuracyPawn") || !p.Spawned)return default;
-        int bonus=p.Faction==Faction.OfPlayer && RimDndMod.Included(p) && !c.LostTraining?c.MartialOffset(parentStat.defName):0;
+        int bonus=p.Faction==Faction.OfPlayer && RimDndMod.Included(p) && !c.LostTraining?c.MartialOffset(parentStat.defName,notes):0;
+        notes?.Offset("Combat condition",c.ControlPenalty);
         return (bonus,c.ControlPenalty);
     }
     public override void TransformValue(StatRequest req,ref float val)
@@ -411,11 +442,9 @@ public sealed class ClassPart : StatPart
     public override string ExplanationPart(StatRequest req)
     {
         if(req.Thing is not Pawn pawn || pawn.GetComp<OriginComp>() is not OriginComp c)return null;
-        double change=Factor(pawn,c)-1;
-        var (bonus,penalty)=Accuracy(pawn,c);
-        string factor=Math.Abs(change)<1e-6?"":(parentStat.defName=="IncomingDamageFactor"?"RR_VitalityStat".Translate().ToString()+"   ":"RimRealms · Class   ")+(change*100).ToString("+0.##;-0.##;0")+"%";
-        if(bonus!=0)factor+=(factor==""?"":"\n")+(parentStat.defName=="MeleeDodgeChance"?"RimRealms · "+parentStat.LabelCap+"   ":"RimRealms · Martial accuracy   ")+bonus.ToString("+0;-0");
-        if(penalty!=0)factor+=(factor==""?"":"\n")+"RimRealms · Combat condition   "+penalty;
-        return factor==""?null:factor;
+        var notes=new StatNotes();
+        double factor=Factor(pawn,c,notes);
+        var (bonus,penalty)=Accuracy(pawn,c,notes);
+        return notes.Render(factor,bonus+penalty);
     }
 }

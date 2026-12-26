@@ -44,7 +44,7 @@ public sealed partial class OriginComp
         }
     }
 
-    internal double PaladinFactor(string stat){
+    internal double PaladinFactor(string stat,StatNotes notes=null){
         double factor=stat switch{
             "MoveSpeed" when HasAura(7,GloryOath)=>1.12,
             "PainShockThreshold" when HasAura(10)=>1.15,
@@ -53,8 +53,12 @@ public sealed partial class OriginComp
             _=>1
         };
         if(stat is "MeleeHitChance" or "ShootingAccuracyPawn")factor*=DoubleAura();
+        notes?.Multiply(stat switch{
+            "MoveSpeed"=>"Aura of Alacrity","PainShockThreshold"=>"Aura of Courage",
+            "MeleeHitChance" or "ShootingAccuracyPawn"=>"Invoke Duplicity",_=>"Aura of Devotion"
+        },factor);
         if(oathEnd==0 || oathEnd<=PowerTick || build?.Rank(C.Paladin)!=20)return factor;
-        return factor*((Oath,stat) switch{
+        double power=(Oath,stat) switch{
             (GloryOath,"MeleeDamageFactor")=>1.6,
             (GloryOath,"MeleeCooldownFactor" or "RangedCooldownFactor")=>.6,
             (AncientsOath,"MeleeCooldownFactor")=>.6,
@@ -63,7 +67,9 @@ public sealed partial class OriginComp
             (VengeanceOath,"MeleeDamageFactor")=>1.5,
             (VengeanceOath,"IncomingDamageFactor")=>.65,
             _=>1
-        });
+        };
+        notes?.Multiply(Oath,power);
+        return factor*power;
     }
 
     static (string title,string text,int icon) OathPower(string sub)=>sub switch{

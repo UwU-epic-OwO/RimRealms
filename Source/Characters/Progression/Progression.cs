@@ -248,6 +248,8 @@ namespace RimDND
             }
             return total;
         }
+        internal int ToughVitality=>HasFeat("Tough")?2*Level:0;
+        internal int FortitudeVitality=>HasFeat("Boon of Fortitude")?35:0;
         public int HitPoints {get;private set;}
         public static double Resistance(int points)=>points/(50d+points);
         public double HitResistance=>Resistance(HitPoints);
@@ -267,27 +269,39 @@ namespace RimDND
             factors.Clear();
             HitPoints=0;
             for(int i=1;i<=Level;i++)HitPoints+=HitGain(ClassAt(i),i);
-            if(HasFeat("Tough"))HitPoints+=2*Level;
-            if(HasFeat("Boon of Fortitude"))HitPoints+=35;
-            foreach(string feat in GrantedFeats)
-                foreach(var pair in ClassCatalog.Choice(feat).Changes)Apply(pair.Key,pair.Value);
+            HitPoints+=ToughVitality+FortitudeVitality;
             void Apply(string stat,int pct)=>factors[stat]=Factor(stat)*(1+pct/100d);
             var training=new Dictionary<string,int>();
-            foreach(var c in Classes){
-                int n=Rank(c);
-
-                foreach(var f in ClassCatalog.For(c,Subclass(c)))if(f.Rank<=n)
-                    foreach(var bonus in f.Changes) Apply(bonus.Key,bonus.Value);
-            }
-            foreach(var name in KnownSkills)foreach(var bonus in bonuses[name])
-                training[bonus.Key]=training.GetValueOrDefault(bonus.Key)+bonus.Value*TrainingTier(Level)*(IsExpert(name)?2:1);
-            foreach(var pair in training)Apply(pair.Key,pair.Value);
-            foreach(var pick in picks)if(pick!="" && !Skills.Contains(pick))
-                foreach(var pair in ClassCatalog.Choice(pick).Changes)Apply(pair.Key,pair.Value);
-            foreach(var style in new[]{Style,Grant("Initiate")})if(style!="")
-                foreach(var pair in ClassCatalog.Choice(style).Changes)Apply(pair.Key,pair.Value);
+            VisitModifiers((stat,pct,group,name,skill)=>{
+                if(skill)training[stat]=training.GetValueOrDefault(stat)+pct;
+                else Apply(stat,pct);
+            },()=>{
+                foreach(var pair in training)Apply(pair.Key,pair.Value);
+            });
             // Internal vitality is converted to one damage factor in OriginComp.UnifiedIncomingDamageFactor.
             foreach(string key in new[]{"MeleeCooldownFactor","RangedCooldownFactor"}) factors[key]=Factor(key)/Attacks;
+        }
+        // Use the same ordered sources for the cache and the inspection panel.
+        // Proficiencies sum into one percentage before later choices multiply it.
+        internal void VisitModifiers(Action<string,int,string,string,bool> visit,Action endTraining){
+            void Choice(string label,string group){
+                foreach(var pair in ClassCatalog.Choice(label).Changes)visit(pair.Key,pair.Value,group,label,false);
+            }
+            foreach(string feat in GrantedFeats)Choice(feat,"Feat");
+            foreach(var c in Classes){
+                int n=Rank(c);
+                foreach(var f in ClassCatalog.For(c,Subclass(c)))if(f.Rank<=n)
+                    foreach(var pair in f.Changes)visit(pair.Key,pair.Value,f.Subclass??c.ToString(),f.Name,false);
+            }
+            foreach(var name in KnownSkills){
+                bool expert=IsExpert(name);
+                int scale=TrainingTier(Level)*(expert?2:1);
+                foreach(var pair in bonuses[name])
+                    visit(pair.Key,pair.Value*scale,expert?"Expertise":"Proficiency",name,true);
+            }
+            endTraining();
+            foreach(var pick in picks)if(pick!="" && !Skills.Contains(pick))Choice(pick,"Level choice");
+            foreach(var style in new[]{Style,Grant("Initiate")})if(style!="")Choice(style,"Fighting Style");
         }
         public double Factor(string stat)=>factors.TryGetValue(stat,out double value)?value:1;
     }

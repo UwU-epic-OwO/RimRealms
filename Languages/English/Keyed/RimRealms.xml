@@ -695,7 +695,7 @@
   <RRText_Cannot_take_flight_now_e62cbe760>Cannot take flight now</RRText_Cannot_take_flight_now_e62cbe760>
   <RRText_Cannot_use_breath_now_5bd929d1e>Cannot use breath now</RRText_Cannot_use_breath_now_5bd929d1e>
   <RRText_Cantrip_33476c4e3>Cantrip</RRText_Cantrip_33476c4e3>
-  <RRText_Cantrip_24_cells_6_6f5cf1362>Cantrip   ·   24 cells   ·   6-second cooldown</RRText_Cantrip_24_cells_6_6f5cf1362>
+  <RRText_Cantrip_24_cells_6_6f5cf1362>Cantrip   ·   24 cells   ·   3-second cooldown</RRText_Cantrip_24_cells_6_6f5cf1362>
   <RRText_Cantrip_growth_18fd67fce>Cantrip growth</RRText_Cantrip_growth_18fd67fce>
   <RRText_Capybara_d3eba3caf>Capybara</RRText_Capybara_d3eba3caf>
   <RRText_Caravan_overloaded_by_0_5e4450450>Caravan overloaded by {0} kg.</RRText_Caravan_overloaded_by_0_5e4450450>
@@ -2759,7 +2759,7 @@
   <RRText_Ranger_Wizard_898a1b932>Ranger Wizard</RRText_Ranger_Wizard_898a1b932>
   <RRText_Ranger_unavailable_ca4130188>Ranger unavailable</RRText_Ranger_unavailable_ca4130188>
   <RRText_Rank_dd48a1149>Rank</RRText_Rank_dd48a1149>
-  <RRText_Rank_2_24_cells_82bbe4b1f>Rank 2   ·   24 cells   ·   6-second cooldown</RRText_Rank_2_24_cells_82bbe4b1f>
+  <RRText_Rank_2_24_cells_82bbe4b1f>Rank 2   ·   24 cells   ·   3-second cooldown (6 at rank 4+)</RRText_Rank_2_24_cells_82bbe4b1f>
   <RRText_Rank_3_threats_to_fb82e3461>Rank 3+ threats to allies or areas / rank 1+ threats or any rank 4+ / any hostile cast. Highest rank first.</RRText_Rank_3_threats_to_fb82e3461>
   <RRText_Rank_nearby_enemies_d75ee2834>Rank nearby enemies</RRText_Rank_nearby_enemies_d75ee2834>
   <RRText_Rank_0_aaf3045d8>Rank {0}</RRText_Rank_0_aaf3045d8>
@@ -4009,7 +4009,7 @@
   <RRText_You_gain_proficiency_in_cc2f0000f>You gain proficiency in Wisdom and Charisma saves, recover from staggers faster and withstand greater pain.</RRText_You_gain_proficiency_in_cc2f0000f>
   <RRText_You_gain_proficiency_in_8e8b31a12>You gain proficiency in all saving throws, withstand pain and recover from staggers faster.</RRText_You_gain_proficiency_in_8e8b31a12>
   <RRText_You_gained_two_ability_651040aec>You gained two ability points.</RRText_You_gained_two_ability_651040aec>
-  <RRText_You_guard_against_a_727eb9799>You guard against a melee blow for 3 seconds. You block up to 24 damage plus twice your Dexterity modifier, with a minimum of 24.</RRText_You_guard_against_a_727eb9799>
+  <RRText_You_guard_against_a_727eb9799>You guard for 3 seconds against one sharp or blunt melee hit. Block up to 24 damage, rising to 30 at Fighter level 10 and 36 at level 18. Relentless blocks 18 instead. Add twice your positive Dexterity modifier in either case.</RRText_You_guard_against_a_727eb9799>
   <RRText_You_guard_for_3_27aecc024>You guard for 3 seconds and block up to {0} melee damage. You spend a die only if struck.\nReaction cooldown   ·   6 seconds</RRText_You_guard_for_3_27aecc024>
   <RRText_You_haunt_your_foe_fe30589b8>You haunt your foe and each creature within 6 cells with waking nightmares. They take 48 psychic damage now and every 3 seconds. A failed save briefly incapacitates.</RRText_You_haunt_your_foe_fe30589b8>
   <RRText_You_have_0_unspent_cbd298351>You have {0} unspent points. Applying now forfeits them.</RRText_You_have_0_unspent_cbd298351>
@@ -4044,7 +4044,7 @@
   <RRText_You_seize_the_mind_b79f2311d>You seize the mind of an animal or a foe in beast form. Use Direct to order movement, attacks or equipment changes. It hunts your enemies with its own attacks and retains its faction.</RRText_You_seize_the_mind_b79f2311d>
   <RRText_You_shape_ice_into_54a7297dc>You shape ice into an apprentice with your current skill levels. It can cook, build, craft, research and tend wounds. While drafted, it lashes a foe within 14 cells every 6 seconds for 12 psychic damage. On a failed DC 15 Wisdom save, the foe is stunned for 2 seconds. It copies your prepared single-target attack spells through rank 3 that need no concentration or materials, along with enabled Sneak Attack and Radiant Strike. It has six spell points for its lifetime. Each cast costs its rank. Cantrips are free.</RRText_You_shape_ice_into_54a7297dc>
   <RRText_You_staunch_the_bleeding_2ee2808e3>You staunch the bleeding of a creature you can see. Each bleeding wound receives care, but the wounds still need time to heal.</RRText_You_staunch_the_bleeding_2ee2808e3>
-  <RRText_You_steady_your_next_8dfba466c>You steady your next weapon attack within 10 seconds, gaining +8 accuracy. This rises to +10 at Fighter level 10 and +12 at level 18.</RRText_You_steady_your_next_8dfba466c>
+  <RRText_You_steady_your_next_8dfba466c>Your next weapon attack within 10 seconds gains +8 accuracy, rising to +10 at Fighter level 10 and +12 at level 18. Relentless grants +6 instead.</RRText_You_steady_your_next_8dfba466c>
   <RRText_You_steal_the_voices_6737bbb52>Choose a creature or a point on the ground. The chosen creature and enemies within 4 cells are silenced. Spells that require speech are interrupted and cannot be cast while the silence lasts.</RRText_You_steal_the_voices_6737bbb52>
   <RRText_You_still_a_humanlike_998dc3dbf>You still a humanlike foe’s hostility. It stands idle until it takes damage or the charm ends. Its allegiance remains unchanged.</RRText_You_still_a_humanlike_998dc3dbf>
   <RRText_You_summon_a_whirlwind_dd634b960>You summon a whirlwind of blades at a point you can see. Each creature in the area takes 32 cutting damage when the blades appear and every second thereafter.</RRText_You_summon_a_whirlwind_dd634b960>
@@ -4747,7 +4747,9 @@
   <RR_TempStatus>Temporary HP {0}/{1} · {2} · {3}</RR_TempStatus>
   <RR_TempSeconds>{0}s</RR_TempSeconds>
   <RR_RayCommand>{0} rays deal {1} fire damage each. All ranks share a cooldown.</RR_RayCommand>
-  <RR_SpellCooldown>6s cooldown.</RR_SpellCooldown>
+  <RR_SpellCooldown>{0}s cooldown.</RR_SpellCooldown>
+  <RR_RepeatTime>{0} seconds</RR_RepeatTime>
+  <RR_RankCooldown>{0} seconds at ranks 1–3, {1} seconds at rank 4 or higher</RR_RankCooldown>
   <RR_FireRange>Range {0} cells. Allies and terrain can burn.</RR_FireRange>
   <RR_HasteRange>{0} cells · Self or a willing humanoid ally with a class</RR_HasteRange>
   <RR_MageArmorRange>{0} cells · Self or a willing humanoid ally</RR_MageArmorRange>

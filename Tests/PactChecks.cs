@@ -8,7 +8,7 @@ public sealed partial class OriginComp
 {
     internal void ProbePact(Action<bool,string> check)
     {
-        var state=(build,spells,heroUntil);
+        var state=(build,spells,heroUntil,divineReady);
         var patronState=(usedCharges,temporary,freeStepEnd);
         void Advance(int level,string patron="Fiend")
         {
@@ -22,6 +22,7 @@ public sealed partial class OriginComp
             build=new Progression();
             spells=new SpellState();
             heroUntil=null;
+            divineReady=null;
             usedCharges=null;
             temporary=null;freeStepEnd=0;
             Advance(1);
@@ -29,7 +30,11 @@ public sealed partial class OriginComp
             Advance(9);
             check(Enumerable.Range(3,7).Where(r=>OfferRank("fireball",r)).SequenceEqual(new[]{5}),
                 "Fiend upcasting lists the one effective pact tier");
-            PayCast("fireball",3);PayCast("fireball",3);
+            check(PreviewSpellRank("fireball",3)==5 && PactUsed==0,"Pact cooldown preview uses release tier without payment");
+            int released=CommitSpell("fireball",3);
+            check(released==5 && PactUsed==1 && divineReady["fireball"]==PowerTick+360,
+                "Pact upgrade of a third-rank spell has a six-second cooldown");
+            PayCast("fireball",3);
             check(!PactAvailable("fireball",5) && OfferRank("fireball",5) && !OfferRank("fireball",3),
                 "Spent pact tier remains visible without duplicate rows");
             spells=new SpellState();
@@ -82,7 +87,7 @@ public sealed partial class OriginComp
             check(PactUsed==2 && SlotsLeft(1)==1,"Eligible spell falls back to shared slot");
         }finally{
             (usedCharges,temporary,freeStepEnd)=patronState;
-            (build,spells,heroUntil)=state;
+            (build,spells,heroUntil,divineReady)=state;
         }
     }
 }

@@ -124,6 +124,45 @@ public sealed partial class GameProbe : GameComponent
             try{StatusFrame(Check,Report,Shot);}catch(Exception e){Report("STATUS FAIL "+e);UnityEngine.Application.Quit();}
             return;
         }
+        if(GenCommandLine.CommandLineArgPassed("rrsheets")){
+            Find.TickManager.Pause();
+            try{
+                ++frames;
+                var pawn=Find.CurrentMap.mapPawns.FreeColonistsSpawned.First(p=>p.drafter!=null && !p.Downed);
+                var c=pawn.GetComp<OriginComp>();
+                if(frames>=10)foreach(var w in Find.WindowStack.Windows.Where(w=>w.layer==WindowLayer.Dialog && w.GetType().Name.Contains("Faction")).ToArray())w.Close(false);
+                if(frames==15)c.ProbeSupportSheet(Check,Report);
+                if(frames==25)Shot("Vanilla");
+                if(frames==30)InspectPaneUtility.OpenTab(typeof(ITab_Pawn_Health));
+                if(frames==40)Shot("Health");
+                if(frames==45){c.themeOverride=(int)SheetTheme.Glacier;CharacterSheet.Open(pawn,SheetPage.Scores);}
+                if(frames==55)Shot("Glacier");
+                if(frames==60)CharacterSheet.Open(pawn,SheetPage.Effects);
+                if(frames==70)Shot("Effects");
+                if(frames==77){Report("Sheet checks complete");UnityEngine.Application.Quit();}
+            }catch(Exception e){Report("SHEETS FAIL "+e);UnityEngine.Application.Quit();}
+            return;
+        }
+        if(GenCommandLine.CommandLineArgPassed("rrsupport") || GenCommandLine.CommandLineArgPassed("rrcooldowns")){
+            Find.TickManager.Pause();
+            if(++frames==18){
+                var worker=Find.CurrentMap.mapPawns.FreeColonistsSpawned.First(p=>p.drafter!=null && !p.Downed && p.Awake() && !p.InMentalState && !p.WorkTagIsDisabled(WorkTags.Violent)).GetComp<OriginComp>();
+                void Run(Action<Action<bool,string>> test){
+                    try{test(Check);Report(test.Method.Name+" complete");}
+                    catch(Exception e){Report(test.Method.Name+" FAIL "+e);}
+                }
+                if(GenCommandLine.CommandLineArgPassed("rrsupport")){
+                    Run(worker.ProbeTrainingDummy);
+                    Run(worker.ProbeServantSleep);
+                }else{
+                    Run(worker.ProbeAutoSpells);
+                    Run(worker.ProbePact);
+                    Run(worker.ProbeWeave);
+                }
+                UnityEngine.Application.Quit();
+            }
+            return;
+        }
         if(GenCommandLine.CommandLineArgPassed("rrworkxp")){
             Find.TickManager.Pause();
             if(++frames==15){

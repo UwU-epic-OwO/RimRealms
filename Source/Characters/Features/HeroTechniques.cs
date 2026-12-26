@@ -69,13 +69,14 @@ public sealed partial class OriginComp
         else SpellBursts.AccentAt(id==Step?Signature.Step:Signature.Shift,Caster);
         return true;
     }
-    double TechniqueFactor(string stat){
+    double TechniqueFactor(string stat,StatNotes notes=null){
+        double Term(string name,double factor){notes?.Multiply(name,factor);return factor;}
         if(stat=="MeleeDamageFactor")
-            return RecklessActive?1.35:1;
+            return RecklessActive?Term("Reckless Attack",1.35):1;
         if(stat=="MoveSpeed"){
-            double mobility=MobilityBonus();
-            if(stepReady>PowerTick+180 && MonkAgile)return (HeightenedFocus?2:1.75)*mobility;
-            if(shiftReady>PowerTick+180)return 1.5*mobility;
+            double mobility=Term("Unarmored Movement",MobilityBonus());
+            if(stepReady>PowerTick+180 && MonkAgile)return Term("Step of the Wind",HeightenedFocus?2:1.75)*mobility;
+            if(shiftReady>PowerTick+180)return Term("Tactical Shift",1.5)*mobility;
             return mobility;
         }
         return 1;

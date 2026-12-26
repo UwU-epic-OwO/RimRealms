@@ -138,10 +138,9 @@ public sealed partial class OriginComp
     bool RaiseShield(float incoming=0)
     {
         if (ShieldProblem() != null) return false;
-        PayCast("shield",1);
+        StartSpellCooldown("shield",PayCast("shield",1));
         Ledger.shield = ShieldCapacity;
         spells.shieldUntil = reactionUntil = PowerTick+360;
-        spells.shieldReady = PowerTick+720;
         // An auto reaction which immediately shatters has no sustained
         // protection to announce. Its actual break owns the sound and label.
         if(incoming<ShieldCapacity && ShowMotion){
@@ -333,11 +332,10 @@ public sealed partial class OriginComp
                 && (id is not ("ray" or "bolt") || target==null || SafeShot(target,id=="ray")));
         CancelCast(valid);
         if (!valid) return false;
-        PayCast(id,rank);
+        StartSpellCooldown(id,PayCast(id,rank));
         switch (id)
         {
             case "armor":
-                spells.armorReady = PowerTick+360;
                 if(target?.GetComp<OriginComp>() is OriginComp armored){
                     armored.armorUntil=PowerTick+15000;
                     armored.Invalidate();
@@ -350,7 +348,6 @@ public sealed partial class OriginComp
             case "haste":
                 EndConcentration();
                 int hasteEnd=PowerTick+HasteTicks;
-                spells.hasteReady=PowerTick+360;
                 spells.hasteUntil=hasteEnd;
                 if(target?.GetComp<OriginComp>() is OriginComp beneficiary){
                     beneficiary.spells??=new SpellState();
@@ -363,8 +360,6 @@ public sealed partial class OriginComp
                 Invalidate();
                 break;
             default:
-                if (id=="ray") spells.rayReady = PowerTick+360;
-                else spells.boltReady = PowerTick+360;
                 if(target==null || !StolenBy(target,rank))LaunchSpell(boltTarget,rank,aimedProjectile?aim:(IntVec3?)null);
                 break;
         }

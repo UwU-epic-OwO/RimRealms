@@ -23,15 +23,33 @@ public sealed partial class OriginComp
         Cue(AreaRule.For(id)?.Charge??cue);
     }
 
+    // Per-spell recovery follows the rank actually released, including Pact
+    // upgrades. Reaction locks, warmup, effect duration and slot debt are separate.
+    static int RepeatTicks(string id,int effectiveRank)=>id switch{
+        "hand"=>120,
+        "shield"=>720,
+        "magicalSilence" or "rebuke"=>360,
+        _=>effectiveRank<=3?180:360
+    };
+    void StartSpellCooldown(string id,int effectiveRank){
+        int end=PowerTick+RepeatTicks(id,effectiveRank);
+        // Preserve the original save fields and the shared timer across ranks.
+        switch(id){
+            case "shield": Ledger.shieldReady=end;break;
+            case "armor": Ledger.armorReady=end;break;
+            case "haste": Ledger.hasteReady=end;break;
+            case "ray": Ledger.rayReady=end;break;
+            case "bolt": Ledger.boltReady=end;break;
+            default: (divineReady??=new())[id]=end;break;
+        }
+    }
+
     // A generic release may only commit once, after clearing its reservation.
     // Travel, held summons and resurrection validate their side effects first.
-    void StartSpellCooldown(string id,int duration=360)
-        => (divineReady??=new())[id]=PowerTick+duration;
-
     int CommitSpell(string id,int rank){
         PayMaterial(id);
         int effective=PayCast(id,rank);
-        StartSpellCooldown(id);
+        StartSpellCooldown(id,effective);
         return effective;
     }
 

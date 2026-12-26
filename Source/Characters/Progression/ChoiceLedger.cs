@@ -185,7 +185,7 @@ public sealed partial class ClassWindow
             Wash(new Rect(-100,-100,w+200,h+200),new Color(.01f,.023f,.03f,.78f));
             Fill(split,6,1,h-12,new Color(.94f,.73f,.4f,.42f));
             TextAt(12,0,split-20,36,revising?"Retrain character":"Complete your level",Gold,TextAnchor.MiddleLeft,true);
-            TextAt(12,38,split-16,24,$"{rows.Count(x=>x.current!="")} / {rows.Length}   ·   Choices made",Theme.Muted);
+            TextAt(12,38,split-16,24,"RR_ChoicesMade".Translate(rows.Count(x=>x.current!=""),rows.Length),Theme.Muted);
             Widgets.BeginScrollView(new Rect(0,69,split-10,h-70),ref grantScroll,new Rect(0,0,split-29,rows.Length*63));
             try{
                 float y=0;

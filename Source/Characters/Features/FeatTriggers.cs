@@ -28,8 +28,18 @@ public sealed partial class OriginComp
         skirmishUntil=0;
         Invalidate();
     }
-    double FeatFactor(string stat)=>ExtraFeatFactor(stat)*(stat=="MoveSpeed" && skirmishEnabled && skirmishUntil>PowerTick &&
-        !LostTraining && build?.HasFeat("Speedy")==true?1.5:1);
+    double FeatFactor(string stat,StatNotes notes=null){
+        double result=ExtraFeatFactor(stat);
+        if(notes!=null && result!=1)notes.Multiply(stat switch{
+            "MentalBreakThreshold"=>"Musician","MeleeCooldownFactor"=>"Dual Wielder",
+            _=>FeatArmorTier==1?"Lightly Armored":"Medium Armor Master"
+        },result);
+        if(stat=="MoveSpeed" && skirmishEnabled && skirmishUntil>PowerTick && !LostTraining && build?.HasFeat("Speedy")==true){
+            notes?.Multiply("Speedy",1.5);
+            return 1.5*result;
+        }
+        return result;
+    }
     int HewDamage=>2*(1+Progression.Tier(Build.Level));
 
     IEnumerable<CombatAction> FeatActions(){

@@ -27,6 +27,7 @@ internal sealed class PassageWindow : Window
     public override void DoWindowContents(Rect r){
         var font=Text.Font;var anchor=Text.Anchor;var color=GUI.color;
         try{
+            using var palette=style.Enter();
             style.Paint(r.size);
             ClassWindow.OverviewWash(new(-20,3,r.width+40,235),new Color(.01f,.02f,.045f,.82f));
             DivineArt.Draw(circle?56:55,31,24,61,1);

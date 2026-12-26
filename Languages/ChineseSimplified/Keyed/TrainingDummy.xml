@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_DummyReady>选中已征召的角色，右键点击木人进行练习。</RR_DummyReady>
+  <RR_DummyLast>上次命中   {0} 点伤害（{1}）</RR_DummyLast>
+  <RR_DummyGroup>总伤害   {0}   ·   命中次数   {1}</RR_DummyGroup>
+  <RR_DummyStrike>练习一次近战攻击</RR_DummyStrike>
+  <RR_DummyNoPath>练习一次近战攻击（无法到达）</RR_DummyNoPath>
+  <RR_DummyShoot>练习一次射击</RR_DummyShoot>
+  <RR_DummyNoShot>练习一次射击（当前位置无法射击）</RR_DummyNoShot>
+</LanguageData>

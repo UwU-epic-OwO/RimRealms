@@ -8,7 +8,7 @@ namespace RimDND;
 public sealed partial class OriginComp
 {
     internal int themeOverride=-1;
-    internal SheetStyle PawnStyle=>SheetStyle.For(themeOverride is >=0 and <=2 ? (SheetTheme)themeOverride : RimDndMod.Settings.theme);
+    internal SheetStyle PawnStyle=>SheetStyle.For(themeOverride is >=0 and <=(int)SheetTheme.Glacier ? (SheetTheme)themeOverride : RimDndMod.Settings.theme);
     internal void ThemeButton(Rect r)
     {
         var ink=GUI.color;var font=Text.Font;var anchor=Text.Anchor;

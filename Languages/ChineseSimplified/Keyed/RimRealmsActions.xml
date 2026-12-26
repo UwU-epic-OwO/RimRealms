@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_RevelationStrikes>接下来的60秒内，武器命中时额外造成{0}点{1}伤害，每6秒可触发一次。</RR_RevelationStrikes>
+  <RR_RevelationTrigger>{0}格内至少有3 / 2 / 1名敌人时自动发动天界启示。</RR_RevelationTrigger>
+  <RR_SlotsRemaining>剩余法术位：{0}</RR_SlotsRemaining>
+  <RR_ChoicesMade>{0} / {1}   ·   已完成选择</RR_ChoicesMade>
+  <RR_GrantXPToOne>已为{1}名殖民者发放{0}点经验。</RR_GrantXPToOne>
+  <RR_GrantXPToMany>已为{1}名殖民者发放共计{0}点经验。</RR_GrantXPToMany>
+  <RRText_Damage_Bludgeoning>钝击</RRText_Damage_Bludgeoning>
+  <RRText_Damage_Piercing>穿刺</RRText_Damage_Piercing>
+  <RRText_Damage_Slashing>挥砍</RRText_Damage_Slashing>
+  <RRText_Damage_Force>力场</RRText_Damage_Force>
+  <RRText_Damage_Necrotic>黯蚀</RRText_Damage_Necrotic>
+  <RRText_Damage_Psychic>心灵</RRText_Damage_Psychic>
+  <RRText_Damage_Radiant>光耀</RRText_Damage_Radiant>
+  <RRText_Damage_Spell>法术</RRText_Damage_Spell>
+</LanguageData>

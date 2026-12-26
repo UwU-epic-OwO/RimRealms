@@ -42,18 +42,19 @@ public sealed partial class OriginComp
         Cue(BattleCue.Strike);
         if(announce && victim.Spawned)MoteMaker.ThrowText(victim.DrawPos,victim.Map,DisplayText.Get("Critical!"));
     }
-    double ReviewFactor(string stat){
+    double ReviewFactor(string stat,StatNotes notes=null){
+        double Term(string name,double value){notes?.Multiply(name,value);return value;}
         if(LostTraining)return 1;
-        if(stat=="AimingDelayFactor" && SteadyActive)return .70;
+        if(stat=="AimingDelayFactor" && SteadyActive)return Term("Steady Aim",.70);
         if(stat=="MoveSpeed"){
-            double move=athleteUntil>PowerTick && critOn?1.5:1;
-            if(withdrawUntil>PowerTick)move*=1.5;
+            double move=athleteUntil>PowerTick && critOn?Term("Remarkable Athlete",1.5):1;
+            if(withdrawUntil>PowerTick)move*=Term("Withdraw",1.5);
             if(fleetOn && MonkAgile && Running(C.Monk) && PathIs(C.Monk,11,"Warrior of the Open Hand") && stepReady<=PowerTick+180)
-                move*=1.75;
-            return move*(SteadyActive?.5:1);
+                move*=Term("Fleet Step",1.75);
+            return move*(SteadyActive?Term("Steady Aim",.5):1);
         }
-        double precision=heroicUntil>PowerTick && critOn && stat is "MeleeHitChance" or "ShootingAccuracyPawn"?1.30:1;
-        return precision*(stat=="ShootingAccuracyPawn" && SteadyActive?1.35:1);
+        double precision=heroicUntil>PowerTick && critOn && stat is "MeleeHitChance" or "ShootingAccuracyPawn"?Term("Heroic Warrior",1.30):1;
+        return precision*(stat=="ShootingAccuracyPawn" && SteadyActive?Term("Steady Aim",1.35):1);
     }
     void TickReview(){
         TickDisciplines();

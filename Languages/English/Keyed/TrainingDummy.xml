@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_DummyReady>Ready for practice. Right-click with a drafted pawn.</RR_DummyReady>
+  <RR_DummyLast>Last hit   {0} damage ({1})</RR_DummyLast>
+  <RR_DummyGroup>Total damage   {0}   ·   Hits   {1}</RR_DummyGroup>
+  <RR_DummyStrike>Practice one melee strike</RR_DummyStrike>
+  <RR_DummyNoPath>Practice one melee strike (no path)</RR_DummyNoPath>
+  <RR_DummyShoot>Fire one practice burst</RR_DummyShoot>
+  <RR_DummyNoShot>Fire one practice burst (no clear shot)</RR_DummyNoShot>
+</LanguageData>

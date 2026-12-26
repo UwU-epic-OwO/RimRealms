@@ -151,7 +151,7 @@ public sealed partial class OriginComp
             Id=CastId(id,rank), Name=name, Kind=TrayKind.Spells, Icon=icon, CanReserve=rank>0,
             Count=cost+" · "+(Warmup(id)/60f).ToString("0.##")+"s · "+Components(id),
             Disabled=CastProblem(id,rank),
-            Description=DisplayText.Get(detail)+" "+"RR_SpellCooldown".Translate().ToString()+" "+range,
+            Description=DisplayText.Get(detail)+" "+RepeatText(id,rank)+" "+range,
             Policy=buff?"RR_AutoWardPolicy".Translate(ManualRange("bolt")).ToString():
                 SpellPolicy+" Can cast during weapon recovery. Avoids nearby allies.",
             Use=()=>AimSpell(id,rank)

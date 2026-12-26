@@ -172,6 +172,39 @@ public sealed partial class OriginComp
             if(!bear.Destroyed)bear.Destroy();
         }
     }
+    internal void ProbeSupportSheet(Action<bool,string> check,Action<string> report){
+        themeOverride=(int)SheetTheme.Vanilla;
+        ProbeVitalitySheet();
+        armorUntil=PowerTick+9000;
+        guidanceUntil=PowerTick+900;
+        blessEnd=PowerTick+1200;
+        Invalidate();
+        var rows=PowerLines(true,true);
+        report(string.Join(" | ",rows.Select(DisplayText.Get)));
+        report(MageArmor.Ratings);
+        bool chinese=GenCommandLine.CommandLineArgPassed("rrchinese");
+        foreach(var lang in new[]{LanguageDatabase.defaultLanguage,LanguageDatabase.activeLanguage}){
+            report(lang.folderName+" keys "+lang.keyedReplacements.Count+" Mage Armor "+
+                (lang.keyedReplacements.TryGetValue("RRText_Mage_Armor_fcffa7ce6",out var entry)?entry.value:"missing"));
+            foreach(var error in lang.loadErrors.Where(e=>e.Contains("RimRealms")).Take(3))report(error);
+        }
+        report(DisplayText.Get(Pages[1].detail));
+        check(MageArmor.Ratings.Contains(chinese?"利器":"Sharp") &&
+            DisplayText.Get(Pages[1].detail).Contains(chinese?"钢制板甲":"steel plate") &&
+            rows.Any(line=>DisplayText.Get(line).Contains(chinese?"法师护甲":"Mage Armor")),
+            "Mage Armor paragraph, active row and ratings use "+(chinese?"Simplified Chinese":"English"));
+        check(rows.Count>=5 && !rows.Contains(MageArmor.Ratings),"Health rows count each protection once");
+        var part=new ClassPart{parentStat=StatDefOf.MoveSpeed};
+        var req=StatRequest.For(Caster);
+        float value=1;
+        part.TransformValue(req,ref value);
+        var text=part.ExplanationPart(req);
+        report(text);
+        check(text!=null && text.Contains(DisplayText.Get("Haste")) && text.Contains("×"+value.ToString("0.####")),"Move speed source and gameplay multiplier agree");
+        armorUntil=PowerTick;
+        check(!PowerLines(true,true).Any(r=>r.StartsWith("Mage Armor")),"Expired armor disappears from Health");
+        armorUntil=PowerTick+9000;
+    }
     internal void ProbeVitalitySheet(){
         build=AdventurerDraft(C.Wizard,20,false,GeneratedScores().Scores);
         Invalidate();

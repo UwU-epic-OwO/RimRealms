@@ -123,7 +123,7 @@ public sealed partial class OriginComp
             if (!CastingSpell) return;
             spells.release = PowerTick;
             TickSpells(1);
-            check(!CastingSpell && spells.boltReady==PowerTick+360 && Caster.stances.curStance==recovery &&
+            check(!CastingSpell && spells.boltReady==PowerTick+180 && Caster.stances.curStance==recovery &&
                 recovery.ticksLeft==remaining && OrderedTarget()==animal,"Bolt preserves weapon cooldown and order");
             build.XP=355000;
             check(build.Take(PathClass.Cleric,"",""),"Add cleric to wizard");
@@ -131,7 +131,7 @@ public sealed partial class OriginComp
             check(AutoDivine() && spells.cast=="sacred","Auto Sacred Flame on ordered wildlife");
             int wounds=animal.health.hediffSet.hediffs.Count;
             WithDie(20,()=>check(ReleaseSpell() && Caster.stances.curStance==recovery && !animal.Dead &&
-                animal.health.hediffSet.hediffs.Count==wounds && divineReady["sacred"]>PowerTick,"Successful Dexterity save avoids Sacred Flame"));
+                animal.health.hediffSet.hediffs.Count==wounds && divineReady["sacred"]==PowerTick+180,"Successful Dexterity save avoids Sacred Flame"));
             divineReady.Remove("sacred");
             check(BeginSpell("sacred",0,animal,true),"Retry Sacred Flame during recovery");
             WithDie(1,()=>check(ReleaseSpell() && Caster.stances.curStance==recovery &&

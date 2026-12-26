@@ -87,7 +87,7 @@ public sealed partial class OriginComp
             CancelCast(true);
             if(item is Building_Door door)door.StartManualOpenBy(Caster);
             else item.TryGetComp<CompFlickable>().DoFlick();
-            StartSpellCooldown("hand",120);
+            StartSpellCooldown("hand",0);
             Caster.Map.GetComponent<SpellBursts>().Fetch(Caster.DrawPos,item.DrawPos);
             CombatFeedback.Play(BattleCue.Dash,item.DrawPos,Caster.Map);
             return true;
@@ -109,7 +109,7 @@ public sealed partial class OriginComp
             return false;
         }
         if(Trickster(13))handDistractionEnd=PowerTick+600;
-        StartSpellCooldown("hand",120);
+        StartSpellCooldown("hand",0);
         Caster.Map.GetComponent<SpellBursts>().Fetch(source.ToVector3Shifted(),landing.ToVector3Shifted());
         CombatFeedback.Play(BattleCue.Dash,landing.ToVector3Shifted(),Caster.Map);
         return true;

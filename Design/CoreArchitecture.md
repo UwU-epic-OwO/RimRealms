@@ -48,12 +48,19 @@ The production build compiles the C# files under `Source` recursively in filenam
 - Leave poses and weapons to the animation provider. `MeleeAppearance` binds optional renderer methods once and disables unavailable adapters. Where another mod draws the swing, shorten the accent, track a small local offset and suppress overlays during a captured execution. Leave attack selection, recovery, damage rolls and job ownership to gameplay.
 - `MotionTrail` checks the movement state in one place. A second gate in the caller can prevent the first sample from ever being taken. A paused capture that advances the simulation must sample the path root in the test harness. Never reset tweeners to force movement in the player build.
 
+## Display text and language files
+
+Keep English and Simplified Chinese entries paired. Labels resolved from English text use `RRText_` entries. Direct keyed messages use `.Translate()`. RimWorld may leave the English table empty in a translated game. `Build.ps1` embeds a fallback index of English source phrases for this case. Rebuild the DLL after editing English phrases and deploy the updated language files alongside it. Run `Tests/Localization.ps1` and check representative assembled strings on screen.
+
 ## Reproducing checks
 
 Run `Build.ps1` for the player DLL, `Build.ps1 -Smoke` for the isolated probe and `Build.ps1 -Benchmark` for the separate ColonyLab harness. Use fresh test profiles and copies of saves only. The probes modify the loaded colony and can exit the game.
 
 | Switch alongside `-rimdndclass` | Coverage |
 | --- | --- |
+| `-rrsupport` | Training dummy impacts, practice orders and sleep disturbances from Unseen Servant versus other pawns |
+| `-rrcooldowns` | Automation, shared reactions, Pact slot rank and interleaving attacks with spells. Look for any `FAIL` line across the complete log. |
+| `-rrsheets` | Health list, Mage Armor, movement breakdown, Vanilla and Glacier screenshots. Run again with the profile’s `Prefs.xml` set to `ChineseSimplified (简体中文)` and add `-rrchinese` to assert the actual translations. |
 | `-rrgeometry` | Ordered footprints, walls and edges, moving zones, projection cleanup, classless hearing, spell inventory TSV and tray parity |
 | `-rrduel -rrcontact` | Native melee swings with Parry armed, then a Monk with Flurry active. Read the contact log, since a swing alone can miss. |
 | `-rrmartialav` | Controlled sparring, actor poses, alternating SMYH fists, armed guard, grip recovery, crowded feedback, native rifle deflection and melee counter outside CE |

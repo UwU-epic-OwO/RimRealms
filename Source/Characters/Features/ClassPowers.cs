@@ -35,7 +35,7 @@ public sealed partial class OriginComp
         !Caster.InMentalState && Caster.Awake() && !Caster.IsPrisoner;
     static string Remaining(int tick) => ((tick - PowerTick + 59) / 60) + "s";
     public string PowerSummary=>string.Join(" · ",PowerLines(false));
-    internal List<string> PowerLines(bool activeOnly)
+    internal List<string> PowerLines(bool activeOnly,bool health=false)
     {
         var parts = new List<string>();
         parts.AddRange(BoonSummary());
@@ -59,6 +59,19 @@ public sealed partial class OriginComp
                 if (Wizard >= 2) parts.Add(recovered ? "Recovery used" : "Recovery ready");
             }
         }else{
+            void Timed(string title,int end){
+                if(end>PowerTick)parts.Add(title+" "+Remaining(end));
+            }
+            Timed("Slow",slowEnd);
+            Timed("Bane",baneEnd);
+            Timed("Bestow Curse",curseEnd);
+            Timed("Geas",geasEnd);
+            Timed("Blinded",blindEnd);
+            Timed("Deafened",deafUntil);
+            Timed("Revelation in Flesh",fleshEnd);
+            Timed("Mantle of Inspiration",inspiringMoveUntil);
+            if(Singing)Timed("Bladesong",songUntil);
+            if(steedEnd>PowerTick && !DragonRiding.Available)Timed("Faithful Steed",steedEnd);
             if(surgeUntil>PowerTick)parts.Add("Action Surge "+Remaining(surgeUntil));
             if(utilityEffects!=null)foreach(var pair in utilityEffects){
                 int i=DivineIndex(pair.Key);
@@ -70,8 +83,10 @@ public sealed partial class OriginComp
         if (Armored) parts.Add("Mage Armor · "+Remaining(armorUntil));
         if(activeOnly && PlateProtection){
             if(!Armored)parts.Add("Eldritch Armor");
-            parts.Add(MageArmor.Ratings);
-            parts.Add("On covered body parts, stronger apparel takes precedence.");
+            if(!health){
+                parts.Add(MageArmor.Ratings);
+                parts.Add("On covered body parts, stronger apparel takes precedence.");
+            }
         }
         if(guidanceUntil>PowerTick)parts.Add("Guidance "+Remaining(guidanceUntil));
         if(freeStepEnd>PowerTick)parts.Add("Free Misty Step "+Remaining(freeStepEnd));
@@ -160,20 +175,33 @@ public sealed partial class OriginComp
 
     internal bool Surging => surgeUntil > PowerTick && Fighter >= 2 && Active && !LostTraining;
 
-    public float PowerFactor(string stat)
+    public float PowerFactor(string stat)=>PowerFactor(stat,null);
+    internal float PowerFactor(string stat,StatNotes notes)
     {
-        float factor = 1f;
-        // Action Surge grants the same self-haste stat profile as the Haste spell
-        // for six seconds, without concentration and without stacking twice.
-        if(Surging || Hasted) factor *= stat switch
-        {
-            "AimingDelayFactor" or "RangedCooldownFactor" or "MeleeCooldownFactor" => .5f,
-            "WorkSpeedGlobal" or "MoveSpeed" => 2f,
-            _ => 1f
-        };
-        if(Wizard>=3)factor*=WizardFactor(stat);
-        if(fleshEnd>PowerTick)factor*=stat switch{"MoveSpeed"=>2f,"StaggerDurationFactor"=>.5f,_=>1f};
-        if(steedEnd>PowerTick && !DragonRiding.Available)factor*=stat switch{"MoveSpeed"=>1.35f,"CarryingCapacity"=>1.5f,_=>1f};
+        float factor=1f;
+        // Haste and Surge form a single effect even while both are active.
+        if(Surging || Hasted){
+            factor=stat switch{
+                "AimingDelayFactor" or "RangedCooldownFactor" or "MeleeCooldownFactor"=>.5f,
+                "WorkSpeedGlobal" or "MoveSpeed"=>2f,_=>1f
+            };
+            notes?.Multiply(Hasted?"Haste":"Action Surge",factor);
+        }
+        if(Wizard>=3){
+            float wizard=WizardFactor(stat);
+            notes?.Multiply(Singing?"Bladesong":"Transmuter's Stone",wizard);
+            factor*=wizard;
+        }
+        if(fleshEnd>PowerTick){
+            float value=stat switch{"MoveSpeed"=>2f,"StaggerDurationFactor"=>.5f,_=>1f};
+            notes?.Multiply("Revelation in Flesh",value);
+            factor*=value;
+        }
+        if(steedEnd>PowerTick && !DragonRiding.Available){
+            float value=stat switch{"MoveSpeed"=>1.35f,"CarryingCapacity"=>1.5f,_=>1f};
+            notes?.Multiply("Faithful Steed",value);
+            factor*=value;
+        }
         return factor;
     }
 

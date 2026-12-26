@@ -27,6 +27,8 @@ New-Item -ItemType Directory -Force -Path $dest | Out-Null
 # Keep partial-class field initialization order independent of folder layout.
 $src = (Get-ChildItem (Join-Path $PSScriptRoot 'Source') -Recurse -Filter *.cs | Sort-Object Name).FullName
 if ($Smoke) {
+    $src += Join-Path $PSScriptRoot 'Tests\ServantSleepChecks.cs'
+    $src += Join-Path $PSScriptRoot 'Tests\TrainingDummyChecks.cs'
     $src += Join-Path $PSScriptRoot 'Tests\StatusAVChecks.cs'
     $src += Join-Path $PSScriptRoot 'Tests\ConditionAVChecks.cs'
     $src += Join-Path $PSScriptRoot 'Tests\DefenseAVChecks.cs'
@@ -59,5 +61,22 @@ if ($Smoke) {
     $dest = Join-Path $PSScriptRoot 'Tests\Probe'
     New-Item -ItemType Directory -Force -Path $dest | Out-Null
 }
-dotnet $csc /noconfig /nostdlib /langversion:latest /target:library /optimize+ /deterministic /nologo "/out:$dest\RimDND.dll" @refs @src
-if($LASTEXITCODE){ throw 'RimDND compilation failed' }
+# RimWorld can start with only the selected language loaded. Include the
+# English source phrases needed to resolve dynamically composed RRText labels.
+$index = Join-Path ([IO.Path]::GetTempPath()) ("RimRealms-" + [guid]::NewGuid() + ".txt")
+try {
+    $phrases = foreach($file in Get-ChildItem "$PSScriptRoot/Languages/English/Keyed" -Filter *.xml | Sort-Object Name){
+        $data=[xml](Get-Content $file.FullName -Raw -Encoding utf8)
+        foreach($entry in $data.LanguageData.ChildNodes){
+            if($entry.Name.StartsWith('RRText_')){
+                $entry.Name
+                $entry.InnerText.Replace("\n","`n").Replace("`r","").Replace("`n","\n")
+            }
+        }
+    }
+    [IO.File]::WriteAllLines($index,[string[]]$phrases,[Text.UTF8Encoding]::new($false))
+    dotnet $csc /noconfig /nostdlib /langversion:latest /target:library /optimize+ /deterministic /nologo "/out:$dest\RimDND.dll" "/resource:$index,RimRealms.Phrases" @refs @src
+    if($LASTEXITCODE){ throw 'RimDND compilation failed' }
+} finally {
+    if(Test-Path -LiteralPath $index){Remove-Item -LiteralPath $index}
+}

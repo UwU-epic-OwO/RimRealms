@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_CreatureFireDefenses>Flammability {0} · heat armor {1}</RR_CreatureFireDefenses>
+  <RR_CreatureDuties>Functional · {0}</RR_CreatureDuties>
+  <RR_CreatureNoDuties>Injured · cannot perform task ({0})</RR_CreatureNoDuties>
+  <RR_CreatureCanHaul>{0} functional</RR_CreatureCanHaul>
+  <RR_CreatureNoHaul>{0} injured · cannot haul</RR_CreatureNoHaul>
+  <RR_CreatureType_Unknown>Unknown</RR_CreatureType_Unknown>
+  <RR_CreatureType_Aberration>Aberration</RR_CreatureType_Aberration>
+  <RR_CreatureType_Beast>Beast</RR_CreatureType_Beast>
+  <RR_CreatureType_Celestial>Celestial</RR_CreatureType_Celestial>
+  <RR_CreatureType_Construct>Construct</RR_CreatureType_Construct>
+  <RR_CreatureType_Dragon>Dragon</RR_CreatureType_Dragon>
+  <RR_CreatureType_Elemental>Elemental</RR_CreatureType_Elemental>
+  <RR_CreatureType_Fey>Fey</RR_CreatureType_Fey>
+  <RR_CreatureType_Fiend>Fiend</RR_CreatureType_Fiend>
+  <RR_CreatureType_Giant>Giant</RR_CreatureType_Giant>
+  <RR_CreatureType_Humanoid>Humanoid</RR_CreatureType_Humanoid>
+  <RR_CreatureType_Monstrosity>Monstrosity</RR_CreatureType_Monstrosity>
+  <RR_CreatureType_Ooze>Ooze</RR_CreatureType_Ooze>
+  <RR_CreatureType_Plant>Plant</RR_CreatureType_Plant>
+  <RR_CreatureType_Undead>Undead</RR_CreatureType_Undead>
+  <RR_CreatureName_Fiend>Fiend</RR_CreatureName_Fiend>
+  <RR_CreatureName_Mimic>Mimic</RR_CreatureName_Mimic>
+  <RR_CreatureName_Guardian>Guardian</RR_CreatureName_Guardian>
+  <RR_CreatureName_Simulacrum>Simulacrum</RR_CreatureName_Simulacrum>
+  <RRText_Creature_Animated_dead>Animated dead</RRText_Creature_Animated_dead>
+  <RRText_Creature_Animated_dining_chair>Animated dining chair</RRText_Creature_Animated_dining_chair>
+  <RRText_Creature_Animated_stool>Animated stool</RRText_Creature_Animated_stool>
+  <RRText_Creature_Animated_tool_cabinet>Animated tool cabinet</RRText_Creature_Animated_tool_cabinet>
+  <RRText_Creature_Annihilator>Annihilator</RRText_Creature_Annihilator>
+  <RRText_Creature_Aurora_sylph>Aurora sylph</RRText_Creature_Aurora_sylph>
+  <RRText_Creature_Basilisk>Basilisk</RRText_Creature_Basilisk>
+  <RRText_Creature_Beholder>Beholder</RRText_Creature_Beholder>
+  <RRText_Creature_Black_dragon>Black dragon</RRText_Creature_Black_dragon>
+  <RRText_Creature_Blue_dragon>Blue dragon</RRText_Creature_Blue_dragon>
+  <RRText_Creature_Brass_guardian>Brass guardian</RRText_Creature_Brass_guardian>
+  <RRText_Creature_Briar_fox>Briar fox</RRText_Creature_Briar_fox>
+  <RRText_Creature_Celestial_spirit>Celestial spirit</RRText_Creature_Celestial_spirit>
+  <RRText_Creature_Decay_drake>Decay drake</RRText_Creature_Decay_drake>
+  <RRText_Creature_Displacer_beast>Displacer beast</RRText_Creature_Displacer_beast>
+  <RRText_Creature_Earth_elemental>Earth elemental</RRText_Creature_Earth_elemental>
+  <RRText_Creature_Earth_spirit>Earth spirit</RRText_Creature_Earth_spirit>
+  <RRText_Creature_Engorged_tentacular_aberration>Engorged tentacular aberration</RRText_Creature_Engorged_tentacular_aberration>
+  <RRText_Creature_Faerie_dragon>Faerie dragon</RRText_Creature_Faerie_dragon>
+  <RRText_Creature_Far_realm_spirit>Far realm spirit</RRText_Creature_Far_realm_spirit>
+  <RRText_Creature_Fey_spirit>Fey spirit</RRText_Creature_Fey_spirit>
+  <RRText_Creature_Flesh_golem>Flesh golem</RRText_Creature_Flesh_golem>
+  <RRText_Creature_Flumph>Flumph</RRText_Creature_Flumph>
+  <RRText_Creature_Forsaken_behemoth>Forsaken behemoth</RRText_Creature_Forsaken_behemoth>
+  <RRText_Creature_Frost_skywyrm>Frost skywyrm</RRText_Creature_Frost_skywyrm>
+  <RRText_Creature_Fungal_husk>Fungal husk</RRText_Creature_Fungal_husk>
+  <RRText_Creature_Giant_insect>Giant insect</RRText_Creature_Giant_insect>
+  <RRText_Creature_Gelatinous_cube>Gelatinous cube</RRText_Creature_Gelatinous_cube>
+  <RRText_Creature_Gibbering_mouther>Gibbering mouther</RRText_Creature_Gibbering_mouther>
+  <RRText_Creature_Gold_dragon>Gold dragon</RRText_Creature_Gold_dragon>
+  <RRText_Creature_Green_dragon>Green dragon</RRText_Creature_Green_dragon>
+  <RRText_Creature_Green_goo>Green goo</RRText_Creature_Green_goo>
+  <RRText_Creature_Hellhound>Hellhound</RRText_Creature_Hellhound>
+  <RRText_Creature_Hydra>Hydra</RRText_Creature_Hydra>
+  <RRText_Creature_Jade_dragon>Jade dragon</RRText_Creature_Jade_dragon>
+  <RRText_Creature_Mantrap>Mantrap</RRText_Creature_Mantrap>
+  <RRText_Creature_Medusa>Medusa</RRText_Creature_Medusa>
+  <RRText_Creature_Mime>Mime</RRText_Creature_Mime>
+  <RRText_Creature_Owlbear>Owlbear</RRText_Creature_Owlbear>
+  <RRText_Creature_Phantom_steed>Phantom steed</RRText_Creature_Phantom_steed>
+  <RRText_Creature_Purple_dragon>Purple dragon</RRText_Creature_Purple_dragon>
+  <RRText_Creature_Red_dragon>Red dragon</RRText_Creature_Red_dragon>
+  <RRText_Creature_Red_goo>Red goo</RRText_Creature_Red_goo>
+  <RRText_Creature_Royal_mimic>Royal mimic</RRText_Creature_Royal_mimic>
+  <RRText_Creature_Rust_monster>Rust monster</RRText_Creature_Rust_monster>
+  <RRText_Creature_Silver_dragon>Silver dragon</RRText_Creature_Silver_dragon>
+  <RRText_Creature_Skywyrm>Skywyrm</RRText_Creature_Skywyrm>
+  <RRText_Creature_Spectator>Spectator</RRText_Creature_Spectator>
+  <RRText_Creature_Spirit_drake>Spirit drake</RRText_Creature_Spirit_drake>
+  <RRText_Creature_Spirit_wolf>Spirit wolf</RRText_Creature_Spirit_wolf>
+  <RRText_Creature_Steel_golem>Steel golem</RRText_Creature_Steel_golem>
+  <RRText_Creature_Stone_golem>Stone golem</RRText_Creature_Stone_golem>
+  <RRText_Creature_Storm_skywyrm>Storm skywyrm</RRText_Creature_Storm_skywyrm>
+  <RRText_Creature_Talbuk>Talbuk</RRText_Creature_Talbuk>
+  <RRText_Creature_Troll>Troll</RRText_Creature_Troll>
+  <RRText_Creature_True_dragon>True dragon</RRText_Creature_True_dragon>
+  <RRText_Creature_Unblinking_eye>Unblinking eye</RRText_Creature_Unblinking_eye>
+  <RRText_Creature_Venom_skywyrm>Venom skywyrm</RRText_Creature_Venom_skywyrm>
+  <RRText_Creature_Warforged>Warforged</RRText_Creature_Warforged>
+  <RRText_Creature_White_dragon>White dragon</RRText_Creature_White_dragon>
+  <RRText_Creature_Winged_lion>Winged lion</RRText_Creature_Winged_lion>
+  <RRText_Creature_Winter_wolf>Winter wolf</RRText_Creature_Winter_wolf>
+  <RRText_Creature_Yellow_dragon>Yellow dragon</RRText_Creature_Yellow_dragon>
+  <RRText_Creature_Alpha_Animals_Carnivorous_plant>Alpha Animals · Carnivorous plant</RRText_Creature_Alpha_Animals_Carnivorous_plant>
+  <RRText_Creature_Alpha_Animals_Flame_breath_regeneration_and_pack_training>Alpha Animals · Flame breath, regeneration and pack training</RRText_Creature_Alpha_Animals_Flame_breath_regeneration_and_pack_training>
+  <RRText_Creature_Alpha_Animals_Floating_and_aurora_generation>Alpha Animals · Floating and aurora generation</RRText_Creature_Alpha_Animals_Floating_and_aurora_generation>
+  <RRText_Creature_Alpha_Animals_Floating_gaze_attack_and_regeneration>Alpha Animals · Floating, gaze attack and regeneration</RRText_Creature_Alpha_Animals_Floating_gaze_attack_and_regeneration>
+  <RRText_Creature_Alpha_Animals_Fungal_infection_untameable>Alpha Animals · Fungal infection, untameable</RRText_Creature_Alpha_Animals_Fungal_infection_untameable>
+  <RRText_Creature_Alpha_Animals_Mimicry_untameable>Alpha Animals · Mimicry, untameable</RRText_Creature_Alpha_Animals_Mimicry_untameable>
+  <RRText_Creature_Alpha_Animals_Poison_bolt_and_asexual_reproduction>Alpha Animals · Poison bolt and asexual reproduction</RRText_Creature_Alpha_Animals_Poison_bolt_and_asexual_reproduction>
+  <RRText_Creature_Alpha_Animals_Red_poison_bolt_and_asexual_reproduction>Alpha Animals · Red poison bolt and asexual reproduction</RRText_Creature_Alpha_Animals_Red_poison_bolt_and_asexual_reproduction>
+  <RRText_Creature_Alpha_Animals_Regeneration>Alpha Animals · Regeneration</RRText_Creature_Alpha_Animals_Regeneration>
+  <RRText_Creature_Alpha_Animals_vegetation_decay_flightless>Alpha Animals · vegetation decay, flightless</RRText_Creature_Alpha_Animals_vegetation_decay_flightless>
+  <RRText_Creature_Dragons_Descent_jump_flight_fire_breath_and_spit>Dragons Descent · jump, flight, fire breath and spit</RRText_Creature_Dragons_Descent_jump_flight_fire_breath_and_spit>
+  <RRText_Creature_Healing_or_Interpose>Healing or Interpose</RRText_Creature_Healing_or_Interpose>
+  <RRText_Creature_Medieval_Overhaul_Swallow_whole>Medieval Overhaul · Swallow whole</RRText_Creature_Medieval_Overhaul_Swallow_whole>
+  <RRText_Creature_Medieval_Overhaul_Troll_regeneration>Medieval Overhaul · Troll regeneration</RRText_Creature_Medieval_Overhaul_Troll_regeneration>
+  <RRText_Creature_Menagerie_acid_tentacles>Menagerie · acid tentacles</RRText_Creature_Menagerie_acid_tentacles>
+  <RRText_Creature_Menagerie_beak_and_claws>Menagerie · beak and claws</RRText_Creature_Menagerie_beak_and_claws>
+  <RRText_Creature_Menagerie_comfort_and_slam>Menagerie · comfort and slam</RRText_Creature_Menagerie_comfort_and_slam>
+  <RRText_Creature_Menagerie_corrosion>Menagerie · corrosion</RRText_Creature_Menagerie_corrosion>
+  <RRText_Creature_Menagerie_disintegrating_antennae>Menagerie · disintegrating antennae</RRText_Creature_Menagerie_disintegrating_antennae>
+  <RRText_Creature_Menagerie_eight_eye_rays>Menagerie · eight eye rays</RRText_Creature_Menagerie_eight_eye_rays>
+  <RRText_Creature_Menagerie_euphoric_haze_for_its_master>Menagerie · euphoric haze for its master</RRText_Creature_Menagerie_euphoric_haze_for_its_master>
+  <RRText_Creature_Menagerie_gibbering_babble>Menagerie · gibbering babble</RRText_Creature_Menagerie_gibbering_babble>
+  <RRText_Creature_Menagerie_natural_attacks>Menagerie · natural attacks</RRText_Creature_Menagerie_natural_attacks>
+  <RRText_Creature_Menagerie_optical_displacement_and_lashers>Menagerie · optical displacement and lashers</RRText_Creature_Menagerie_optical_displacement_and_lashers>
+  <RRText_Creature_Menagerie_petrifying_gaze>Menagerie · petrifying gaze</RRText_Creature_Menagerie_petrifying_gaze>
+  <RRText_Creature_Menagerie_petrifying_gaze_and_snake_hair>Menagerie · petrifying gaze and snake hair</RRText_Creature_Menagerie_petrifying_gaze_and_snake_hair>
+  <RRText_Creature_Menagerie_slam>Menagerie · slam</RRText_Creature_Menagerie_slam>
+  <RRText_Creature_Menagerie_three_eye_rays>Menagerie · three eye rays</RRText_Creature_Menagerie_three_eye_rays>
+  <RRText_Creature_Menagerie_thrown_tools>Menagerie · thrown tools</RRText_Creature_Menagerie_thrown_tools>
+  <RRText_Creature_Soar_Healing_or_Interpose>Soar · Healing or Interpose</RRText_Creature_Soar_Healing_or_Interpose>
+</LanguageData>

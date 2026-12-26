@@ -22,8 +22,15 @@ public sealed partial class OriginComp
         }
     }
     int MonkDodge=>UnarmoredPath==PathClass.Monk?Math.Max(0,SaveMod(Ability.WIS))+2:0;
-    internal int AgileDefense=>!Active || LostTraining?0:
-        (Hasted||Surging?5:0)+(Singing?Math.Max(1,SaveMod(Ability.INT)):0)+MonkDodge;
+    internal int AgileDefense=>AgilitySources(null);
+    internal int AgilitySources(StatNotes notes){
+        if(!Active || LostTraining)return 0;
+        int speed=Hasted||Surging?5:0,song=Singing?Math.Max(1,SaveMod(Ability.INT)):0,monk=MonkDodge;
+        notes?.Offset(Hasted?"Haste":"Action Surge",speed);
+        notes?.Offset("Bladesong",song);
+        notes?.Offset("Unarmored Defense",monk);
+        return speed+song+monk;
+    }
     internal bool UsesEvasion=>Applies(RimDndMod.Settings.evasion);
     internal static int DexDodge(int score,int baseline)=>5*Math.Max(0,Effects.Mod(score)-Effects.Mod(baseline));
     internal int MagicAvoidance=>(HasBoon("blur") || DisplacingForm?25:0)+(HasBoon("foresight")?35:0);

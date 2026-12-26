@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Collections.Generic;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -12,6 +13,7 @@ internal static class DisplayText
 {
     const string Prefix="RRText_";
     static LoadedLanguage language;
+    static int englishCount,activeCount;
     static readonly Dictionary<string,string> exact=new(StringComparer.Ordinal);
     static readonly Dictionary<string,string> cache=new(StringComparer.Ordinal);
     static readonly Dictionary<char,List<string>> phrases=new();
@@ -54,14 +56,32 @@ internal static class DisplayText
                 index<args.Length ? args[index] : m.Value);
         }
     }
+    static IEnumerable<(string key,string text)> SourcePhrases(LoadedLanguage english){
+        // The default language can have metadata but no keyed text. Never
+        // force a global language reload or overwrite another mod's strings.
+        bool hasPhrases=false;
+        foreach(var id in english.keyedReplacements.Keys)
+            if(id.StartsWith(Prefix,StringComparison.Ordinal)){hasPhrases=true;break;}
+        if(hasPhrases){
+            foreach(var pair in english.keyedReplacements)
+                if(pair.Key.StartsWith(Prefix,StringComparison.Ordinal))yield return (pair.Key,pair.Value.value);
+            yield break;
+        }
+        using var stream=typeof(DisplayText).Assembly.GetManifestResourceStream("RimRealms.Phrases");
+        if(stream==null)yield break;
+        using var reader=new StreamReader(stream);
+        while(reader.ReadLine() is string key && reader.ReadLine() is string text)
+            yield return (key,text.Replace("\\n","\n"));
+    }
     static void Load(LoadedLanguage active,LoadedLanguage english){
         language=active;
+        englishCount=english.keyedReplacements.Count;
+        activeCount=active.keyedReplacements.Count;
         exact.Clear();cache.Clear();phrases.Clear();formats.Clear();
-        foreach(var entry in english.keyedReplacements){
-            if(!entry.Key.StartsWith(Prefix,StringComparison.Ordinal) ||
-                !active.keyedReplacements.TryGetValue(entry.Key,out var replacement) ||
-                string.IsNullOrWhiteSpace(replacement.value) || replacement.value==entry.Value.value)continue;
-            string key=Normal(entry.Value.value);
+        foreach(var (id,text) in SourcePhrases(english)){
+            if(!active.keyedReplacements.TryGetValue(id,out var replacement) ||
+                string.IsNullOrWhiteSpace(replacement.value) || replacement.value==text)continue;
+            string key=Normal(text);
             if(key.Length==0)continue;
             if(placeholder.IsMatch(key)){
                 string token=key.StartsWith("{")?"":firstWord.Match(key).Value;
@@ -129,7 +149,10 @@ internal static class DisplayText
         var current=LanguageDatabase.activeLanguage;
         var english=LanguageDatabase.defaultLanguage;
         if(current==null || english==null || current==english)return text;
-        if(current!=language)Load(current,english);
+        // A mod can ask for UI text while keyed data is still being loaded.
+        // Rebuild the fragment table when the language dictionaries fill in.
+        if(current!=language || englishCount!=english.keyedReplacements.Count ||
+            activeCount!=current.keyedReplacements.Count)Load(current,english);
         if(exact.Count==0 || text.Length>8192)return text;
         if(exact.TryGetValue(text,out string localized))return localized;
         if(cache.TryGetValue(text,out var hit))return hit;

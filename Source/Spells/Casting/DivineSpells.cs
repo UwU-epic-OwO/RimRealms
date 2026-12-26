@@ -195,7 +195,7 @@ public sealed partial class OriginComp
         return new CombatAction{
             Id=id,Name=page.name,Rank=rank,Kind=kind,Icon=page.icon,
             Count=(Ritual(id,primary)?"Ritual":rank==0?"Free":CastCost(id,rank))+$" · {Warmup(id,primary)/60f:0.##}s · "+(MentalCast(id)?"Mental":Components(id)),
-            Description=deferText?null:SpellSummary(i),describe=deferText?()=>SpellSummary(i):null,
+            Description=deferText?null:SpellSummary(i,primary),describe=deferText?()=>SpellSummary(i,primary):null,
             Disabled=CastProblem(id,primary)??PrayerHint(id,self),
             CanAuto=auto,CanReserve=rank>0 && auto,
             Policy=id=="magicalSilence"?"Rank 3+ threats to allies or areas / rank 1+ threats or any rank 4+ / any hostile cast. Highest rank first.":id=="rebuke"?"Return fire after 20 / 10 / any damage.":AutoDefense(id)?DefensePolicy(id):AutoOffense(id)?OffensePolicy(id):"Downed or critical / also bleeding or below 70% / any eligible injury. Drafted allies and civilians are eligible.",
@@ -318,10 +318,9 @@ public sealed partial class OriginComp
             else ResolveCombatPrayer(id,releasingTwin,false);
         }
         PayMaterial(id);
-        if(IsSpirit(id))PaySummon(id,rank,Spirit(id));
-        else if(id is "earth" or "fey")PaySummon(id,rank,id=="earth"?earth:fey);
-        else PayCast(id,rank);
-        StartSpellCooldown(id);
+        int paidRank=IsSpirit(id)?PaySummon(id,rank,Spirit(id)):
+            id is "earth" or "fey"?PaySummon(id,rank,id=="earth"?earth:fey):PayCast(id,rank);
+        StartSpellCooldown(id,paidRank);
         if(id is "pwh" or "pws"){ResolveWord(id,target);return true;}
         if(IsSpirit(id) || FormSpell(id) || id=="pwk" || combat || GraveSpell(id) || id is "fey" or "earth")return true;
         if(id=="sacred"){

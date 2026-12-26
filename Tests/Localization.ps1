@@ -14,14 +14,40 @@ function Read-LanguageMap([string]$directory) {
 }
 $english=Read-LanguageMap "$root/Languages/English/Keyed"
 $chinese=Read-LanguageMap "$root/Languages/ChineseSimplified/Keyed"
-if($english.Count -ne $chinese.Count){throw 'Keyed language counts differ'}
-foreach($id in $english.Keys){
-    if(!$chinese.ContainsKey($id)){throw "Missing translation of $id"}
-    $pattern='\{\d+\}'
-    $en=[regex]::Matches($english[$id],$pattern).Value | Sort-Object
-    $cn=[regex]::Matches($chinese[$id],$pattern).Value | Sort-Object
-    if(($en -join ' ') -cne ($cn -join ' ')){throw "Substitution mismatch for $id"}
+function Assert-TranslationPairs($module,$english,$chinese) {
+    if($english.Count -ne $chinese.Count){throw "Keyed language counts differ in $module"}
+    foreach($id in $english.Keys){
+        if(!$chinese.ContainsKey($id)){throw "Missing translation of $id"}
+        $pattern='\{[0-9]+(?:,[^}:]+)?(?::[^}]+)?\}'
+        $en=[regex]::Matches($english[$id],$pattern).Value | Sort-Object
+        $cn=[regex]::Matches($chinese[$id],$pattern).Value | Sort-Object
+        if(($en -join ' ') -cne ($cn -join ' ')){throw "Substitution mismatch for $id"}
+    }
+    "PASS $module bilingual keys and arguments ($($english.Count))"
 }
+Assert-TranslationPairs Core $english $chinese
+$known=[Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+foreach($key in $english.Keys){[void]$known.Add($key)}
+foreach($module in Get-ChildItem "$root/Addons" -Directory){
+    $folder=Join-Path $module.FullName 'Languages'
+    if(!(Test-Path "$folder/English/Keyed")){continue}
+    $en=Read-LanguageMap "$folder/English/Keyed"
+    $zh=Read-LanguageMap "$folder/ChineseSimplified/Keyed"
+    Assert-TranslationPairs $module.Name $en $zh
+    foreach($key in $en.Keys){[void]$known.Add($key)}
+}
+# A literal key can be absent in both languages. Dynamic keys and English
+# fragment lookups still require a runtime check with real parameters.
+$direct=[Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+foreach($file in Get-ChildItem "$root/Source" -Recurse -Filter '*.cs'){
+    $code=Get-Content $file.FullName -Raw -Encoding utf8
+    foreach($match in [regex]::Matches($code,'"(RR\w+|RimDND_\w+|RimRealms_\w+)"\s*\.Translate\(')){
+        $key=$match.Groups[1].Value
+        if(!$known.Contains("Keyed.$key")){throw "Missing literal translation $key in $($file.Name)"}
+        [void]$direct.Add($key)
+    }
+}
+"PASS $($direct.Count) literal translation references"
 $rules=Get-Content "$root/Source/Core/SetupRules.cs" -Raw -Encoding utf8
 $helpKeys=[regex]::Matches($rules,'RRHelp_\w+').Value | Sort-Object -Unique
 foreach($key in $helpKeys){

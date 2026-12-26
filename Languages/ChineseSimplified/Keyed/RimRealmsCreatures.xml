@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_CreatureFireDefenses>易燃性 {0} · 热能护甲 {1}</RR_CreatureFireDefenses>
+  <RR_CreatureDuties>功能正常 · {0}</RR_CreatureDuties>
+  <RR_CreatureNoDuties>部位受伤 · 无法执行任务（{0}）</RR_CreatureNoDuties>
+  <RR_CreatureCanHaul>{0}正常</RR_CreatureCanHaul>
+  <RR_CreatureNoHaul>{0}受伤 · 无法搬运</RR_CreatureNoHaul>
+  <RR_CreatureType_Unknown>未知</RR_CreatureType_Unknown>
+  <RR_CreatureType_Aberration>异怪</RR_CreatureType_Aberration>
+  <RR_CreatureType_Beast>野兽</RR_CreatureType_Beast>
+  <RR_CreatureType_Celestial>天界生物</RR_CreatureType_Celestial>
+  <RR_CreatureType_Construct>构装生物</RR_CreatureType_Construct>
+  <RR_CreatureType_Dragon>龙类</RR_CreatureType_Dragon>
+  <RR_CreatureType_Elemental>元素生物</RR_CreatureType_Elemental>
+  <RR_CreatureType_Fey>精类</RR_CreatureType_Fey>
+  <RR_CreatureType_Fiend>邪魔</RR_CreatureType_Fiend>
+  <RR_CreatureType_Giant>巨人</RR_CreatureType_Giant>
+  <RR_CreatureType_Humanoid>类人生物</RR_CreatureType_Humanoid>
+  <RR_CreatureType_Monstrosity>怪兽</RR_CreatureType_Monstrosity>
+  <RR_CreatureType_Ooze>泥怪</RR_CreatureType_Ooze>
+  <RR_CreatureType_Plant>植物</RR_CreatureType_Plant>
+  <RR_CreatureType_Undead>亡灵</RR_CreatureType_Undead>
+  <RR_CreatureName_Fiend>炼狱勇士</RR_CreatureName_Fiend>
+  <RR_CreatureName_Mimic>拟形怪</RR_CreatureName_Mimic>
+  <RR_CreatureName_Guardian>黄铜守卫</RR_CreatureName_Guardian>
+  <RR_CreatureName_Simulacrum>寒冰拟像</RR_CreatureName_Simulacrum>
+  <RRText_Creature_Animated_dead>受缚亡者</RRText_Creature_Animated_dead>
+  <RRText_Creature_Animated_dining_chair>活化餐椅</RRText_Creature_Animated_dining_chair>
+  <RRText_Creature_Animated_stool>活化凳子</RRText_Creature_Animated_stool>
+  <RRText_Creature_Animated_tool_cabinet>活化工具柜</RRText_Creature_Animated_tool_cabinet>
+  <RRText_Creature_Annihilator>湮灭兽</RRText_Creature_Annihilator>
+  <RRText_Creature_Aurora_sylph>极光风灵</RRText_Creature_Aurora_sylph>
+  <RRText_Creature_Basilisk>蛇蜥</RRText_Creature_Basilisk>
+  <RRText_Creature_Beholder>眼魔</RRText_Creature_Beholder>
+  <RRText_Creature_Black_dragon>黑龙</RRText_Creature_Black_dragon>
+  <RRText_Creature_Blue_dragon>蓝龙</RRText_Creature_Blue_dragon>
+  <RRText_Creature_Brass_guardian>黄铜哨兵</RRText_Creature_Brass_guardian>
+  <RRText_Creature_Briar_fox>荆棘狐</RRText_Creature_Briar_fox>
+  <RRText_Creature_Celestial_spirit>天界医者</RRText_Creature_Celestial_spirit>
+  <RRText_Creature_Decay_drake>腐朽龙兽</RRText_Creature_Decay_drake>
+  <RRText_Creature_Displacer_beast>移位兽</RRText_Creature_Displacer_beast>
+  <RRText_Creature_Earth_elemental>土元素</RRText_Creature_Earth_elemental>
+  <RRText_Creature_Earth_spirit>大地精魂</RRText_Creature_Earth_spirit>
+  <RRText_Creature_Engorged_tentacular_aberration>膨胀触手异怪</RRText_Creature_Engorged_tentacular_aberration>
+  <RRText_Creature_Faerie_dragon>妖精龙</RRText_Creature_Faerie_dragon>
+  <RRText_Creature_Far_realm_spirit>远界学者</RRText_Creature_Far_realm_spirit>
+  <RRText_Creature_Fey_spirit>林地妖精</RRText_Creature_Fey_spirit>
+  <RRText_Creature_Flesh_golem>血肉魔像</RRText_Creature_Flesh_golem>
+  <RRText_Creature_Flumph>呋噜</RRText_Creature_Flumph>
+  <RRText_Creature_Forsaken_behemoth>被遗弃的巨兽</RRText_Creature_Forsaken_behemoth>
+  <RRText_Creature_Frost_skywyrm>寒霜天穹龙</RRText_Creature_Frost_skywyrm>
+  <RRText_Creature_Fungal_husk>真菌躯壳</RRText_Creature_Fungal_husk>
+  <RRText_Creature_Giant_insect>巨型昆虫</RRText_Creature_Giant_insect>
+  <RRText_Creature_Gelatinous_cube>凝胶怪</RRText_Creature_Gelatinous_cube>
+  <RRText_Creature_Gibbering_mouther>呓语之球</RRText_Creature_Gibbering_mouther>
+  <RRText_Creature_Gold_dragon>金龙</RRText_Creature_Gold_dragon>
+  <RRText_Creature_Green_dragon>绿龙</RRText_Creature_Green_dragon>
+  <RRText_Creature_Green_goo>绿色黏液怪</RRText_Creature_Green_goo>
+  <RRText_Creature_Hellhound>地狱犬</RRText_Creature_Hellhound>
+  <RRText_Creature_Hydra>多头蛇</RRText_Creature_Hydra>
+  <RRText_Creature_Jade_dragon>翡翠龙</RRText_Creature_Jade_dragon>
+  <RRText_Creature_Mantrap>食人花</RRText_Creature_Mantrap>
+  <RRText_Creature_Medusa>美杜莎</RRText_Creature_Medusa>
+  <RRText_Creature_Mime>拟态兽</RRText_Creature_Mime>
+  <RRText_Creature_Owlbear>枭熊</RRText_Creature_Owlbear>
+  <RRText_Creature_Phantom_steed>魅影坐骑</RRText_Creature_Phantom_steed>
+  <RRText_Creature_Purple_dragon>紫龙</RRText_Creature_Purple_dragon>
+  <RRText_Creature_Red_dragon>红龙</RRText_Creature_Red_dragon>
+  <RRText_Creature_Red_goo>红色黏液怪</RRText_Creature_Red_goo>
+  <RRText_Creature_Royal_mimic>皇家拟形怪</RRText_Creature_Royal_mimic>
+  <RRText_Creature_Rust_monster>锈蚀怪</RRText_Creature_Rust_monster>
+  <RRText_Creature_Silver_dragon>银龙</RRText_Creature_Silver_dragon>
+  <RRText_Creature_Skywyrm>天穹龙</RRText_Creature_Skywyrm>
+  <RRText_Creature_Spectator>观者眼魔</RRText_Creature_Spectator>
+  <RRText_Creature_Spirit_drake>龙族精魂</RRText_Creature_Spirit_drake>
+  <RRText_Creature_Spirit_wolf>灵狼</RRText_Creature_Spirit_wolf>
+  <RRText_Creature_Steel_golem>钢铁魔像</RRText_Creature_Steel_golem>
+  <RRText_Creature_Stone_golem>石魔像</RRText_Creature_Stone_golem>
+  <RRText_Creature_Storm_skywyrm>风暴天穹龙</RRText_Creature_Storm_skywyrm>
+  <RRText_Creature_Talbuk>塔布羊</RRText_Creature_Talbuk>
+  <RRText_Creature_Troll>巨魔</RRText_Creature_Troll>
+  <RRText_Creature_True_dragon>真龙</RRText_Creature_True_dragon>
+  <RRText_Creature_Unblinking_eye>不眨之眼</RRText_Creature_Unblinking_eye>
+  <RRText_Creature_Venom_skywyrm>剧毒天穹龙</RRText_Creature_Venom_skywyrm>
+  <RRText_Creature_Warforged>机关人</RRText_Creature_Warforged>
+  <RRText_Creature_White_dragon>白龙</RRText_Creature_White_dragon>
+  <RRText_Creature_Winged_lion>天界翼狮</RRText_Creature_Winged_lion>
+  <RRText_Creature_Winter_wolf>冬狼</RRText_Creature_Winter_wolf>
+  <RRText_Creature_Yellow_dragon>黄龙</RRText_Creature_Yellow_dragon>
+  <RRText_Creature_Alpha_Animals_Carnivorous_plant>Alpha Animals · 食肉植物</RRText_Creature_Alpha_Animals_Carnivorous_plant>
+  <RRText_Creature_Alpha_Animals_Flame_breath_regeneration_and_pack_training>Alpha Animals · 火焰吐息、再生与驮运训练</RRText_Creature_Alpha_Animals_Flame_breath_regeneration_and_pack_training>
+  <RRText_Creature_Alpha_Animals_Floating_and_aurora_generation>Alpha Animals · 漂浮与引发极光</RRText_Creature_Alpha_Animals_Floating_and_aurora_generation>
+  <RRText_Creature_Alpha_Animals_Floating_gaze_attack_and_regeneration>Alpha Animals · 漂浮、凝视攻击与再生</RRText_Creature_Alpha_Animals_Floating_gaze_attack_and_regeneration>
+  <RRText_Creature_Alpha_Animals_Fungal_infection_untameable>Alpha Animals · 真菌感染、无法驯服</RRText_Creature_Alpha_Animals_Fungal_infection_untameable>
+  <RRText_Creature_Alpha_Animals_Mimicry_untameable>Alpha Animals · 拟态、无法驯服</RRText_Creature_Alpha_Animals_Mimicry_untameable>
+  <RRText_Creature_Alpha_Animals_Poison_bolt_and_asexual_reproduction>Alpha Animals · 毒液弹与无性繁殖</RRText_Creature_Alpha_Animals_Poison_bolt_and_asexual_reproduction>
+  <RRText_Creature_Alpha_Animals_Red_poison_bolt_and_asexual_reproduction>Alpha Animals · 红色毒液弹与无性繁殖</RRText_Creature_Alpha_Animals_Red_poison_bolt_and_asexual_reproduction>
+  <RRText_Creature_Alpha_Animals_Regeneration>Alpha Animals · 再生</RRText_Creature_Alpha_Animals_Regeneration>
+  <RRText_Creature_Alpha_Animals_vegetation_decay_flightless>Alpha Animals · 植被枯萎、无法飞行</RRText_Creature_Alpha_Animals_vegetation_decay_flightless>
+  <RRText_Creature_Dragons_Descent_jump_flight_fire_breath_and_spit>Dragons Descent · 跳跃、飞行、火焰吐息与喷吐</RRText_Creature_Dragons_Descent_jump_flight_fire_breath_and_spit>
+  <RRText_Creature_Healing_or_Interpose>治疗或格挡</RRText_Creature_Healing_or_Interpose>
+  <RRText_Creature_Medieval_Overhaul_Swallow_whole>Medieval Overhaul · 整只吞下</RRText_Creature_Medieval_Overhaul_Swallow_whole>
+  <RRText_Creature_Medieval_Overhaul_Troll_regeneration>Medieval Overhaul · 巨魔再生</RRText_Creature_Medieval_Overhaul_Troll_regeneration>
+  <RRText_Creature_Menagerie_acid_tentacles>Menagerie · 强酸触手</RRText_Creature_Menagerie_acid_tentacles>
+  <RRText_Creature_Menagerie_beak_and_claws>Menagerie · 喙与利爪</RRText_Creature_Menagerie_beak_and_claws>
+  <RRText_Creature_Menagerie_comfort_and_slam>Menagerie · 安抚与猛击</RRText_Creature_Menagerie_comfort_and_slam>
+  <RRText_Creature_Menagerie_corrosion>Menagerie · 腐蚀</RRText_Creature_Menagerie_corrosion>
+  <RRText_Creature_Menagerie_disintegrating_antennae>Menagerie · 分解触须</RRText_Creature_Menagerie_disintegrating_antennae>
+  <RRText_Creature_Menagerie_eight_eye_rays>Menagerie · 八种眼射线</RRText_Creature_Menagerie_eight_eye_rays>
+  <RRText_Creature_Menagerie_euphoric_haze_for_its_master>Menagerie · 使主人愉悦的雾气</RRText_Creature_Menagerie_euphoric_haze_for_its_master>
+  <RRText_Creature_Menagerie_gibbering_babble>Menagerie · 疯嚣呓语</RRText_Creature_Menagerie_gibbering_babble>
+  <RRText_Creature_Menagerie_natural_attacks>Menagerie · 天生武器攻击</RRText_Creature_Menagerie_natural_attacks>
+  <RRText_Creature_Menagerie_optical_displacement_and_lashers>Menagerie · 视觉移位与触须鞭击</RRText_Creature_Menagerie_optical_displacement_and_lashers>
+  <RRText_Creature_Menagerie_petrifying_gaze>Menagerie · 石化凝视</RRText_Creature_Menagerie_petrifying_gaze>
+  <RRText_Creature_Menagerie_petrifying_gaze_and_snake_hair>Menagerie · 石化凝视与蛇发</RRText_Creature_Menagerie_petrifying_gaze_and_snake_hair>
+  <RRText_Creature_Menagerie_slam>Menagerie · 猛击</RRText_Creature_Menagerie_slam>
+  <RRText_Creature_Menagerie_three_eye_rays>Menagerie · 三种眼射线</RRText_Creature_Menagerie_three_eye_rays>
+  <RRText_Creature_Menagerie_thrown_tools>Menagerie · 投掷工具</RRText_Creature_Menagerie_thrown_tools>
+  <RRText_Creature_Soar_Healing_or_Interpose>翱翔 · 治疗或格挡</RRText_Creature_Soar_Healing_or_Interpose>
+</LanguageData>

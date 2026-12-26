@@ -192,15 +192,16 @@ public sealed partial class OriginComp
         }
     }
 
-    double DivineReviewFactor(string stat){
-        if(stat=="HuntingStealth" && cloakEnd>PowerTick)return 1.6;
+    double DivineReviewFactor(string stat,StatNotes notes=null){
+        double Term(string name,double factor){notes?.Multiply(name,factor);return factor;}
+        if(stat=="HuntingStealth" && cloakEnd>PowerTick)return Term("Cloak of Shadows",1.6);
         if(pledgeEnd<=PowerTick)return 1;
         return Oath switch{
-            GloryOath when stat=="MoveSpeed"=>1.4,
+            GloryOath when stat=="MoveSpeed"=>Term("Peerless Athlete",1.4),
             VengeanceOath when stat=="MoveSpeed" && pursuitEnd>PowerTick && KnightRank>=7 &&
-                vowedFoe is {Spawned:true,Dead:false,Downed:false} && vowedFoe.Map==Caster.Map=>1.3,
-            GloryOath when stat=="CarryingCapacity"=>2,
-            DevotionOath when BladeHeld && stat is "MeleeHitChance" or "ShootingAccuracyPawn"=>1+SacredAccuracy/100d,
+                vowedFoe is {Spawned:true,Dead:false,Downed:false} && vowedFoe.Map==Caster.Map=>Term("Relentless Avenger",1.3),
+            GloryOath when stat=="CarryingCapacity"=>Term("Peerless Athlete",2),
+            DevotionOath when BladeHeld && stat is "MeleeHitChance" or "ShootingAccuracyPawn"=>Term("Sacred Weapon",1+SacredAccuracy/100d),
             _=>1
         };
     }
