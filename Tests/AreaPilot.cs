@@ -10,7 +10,34 @@ public sealed partial class GameProbe
     IntVec3 pilotSite;
     Pawn pilotCaster;
     IntVec3 pilotLanding;
-    readonly string[] pilotIds=GenCommandLine.CommandLineArgPassed("rrfields")
+    TrainingDummy rayTarget;
+    Pawn inspectTarget;
+    void InspectionFrame(Action<bool,string> check,Action<string> report,Action<string> shot){
+        var map=pilotCaster.Map;
+        Find.ScreenshotModeHandler.Active=false;
+        if(frames==15){
+            bool chinese=GenCommandLine.CommandLineArgPassed("rrchinese");
+            check("RR_VisitorDetails".Translate().ToString()==(chinese?"职业详情":"Class details"),"Inspection language");
+            check(DisplayText.Get(" (Permanent) ").Trim()==(chinese?"(永久)":"(Permanent)"),"Know Your Enemy duration localized");
+            RimDndMod.Settings.showVisitorBuilds=false;
+            inspectTarget=PawnGenerator.GeneratePawn(PawnKindDefOf.Pirate,Faction.OfPirates,map.Tile);
+            GenSpawn.Spawn(inspectTarget,pilotSite,map);
+            check(inspectTarget.GetComp<OriginComp>().MakeAdventurer(PathClass.Wizard,20,"Evocation"),"Visitor fixture");
+            Find.Selector.ClearSelection();Find.Selector.Select(inspectTarget);
+        }
+        if(frames==20)shot("Summary");
+        if(frames==24){
+            var tab=(AttributeTab)InspectPaneUtility.OpenTab(typeof(AttributeTab));
+            HarmonyLib.AccessTools.Field(typeof(AttributeTab),"page").SetValue(tab,4);
+        }
+        if(frames==32)shot("Locked");
+        if(frames==34)pilotCaster.GetComp<OriginComp>().CheckVisitor(inspectTarget.GetComp<OriginComp>(),check);
+        if(frames==45)shot("Revealed");
+        if(frames==50){report("Inspection complete");UnityEngine.Application.Quit();}
+    }
+    readonly string[] pilotIds=GenCommandLine.CommandLineArgPassed("rrrays")
+        ?new[]{"magicMissile","iceKnife","acidSplash","chainLightning","disintegrate","tollDead","shockGrasp"}
+        :GenCommandLine.CommandLineArgPassed("rrfields")
         ?new[]{"daggers","web","tentacles","cloudkill","wallFire","sleetStorm","meteorSwarm","misty"}
         :new[]{"fireStorm","strike","sun","meteorSwarm"};
     void PilotFrame(Action<bool,string> check,Action<string> report,Action<string> shot){
@@ -38,6 +65,13 @@ public sealed partial class GameProbe
             Find.CameraDriver.SetRootPosAndSize(pilotSite.ToVector3Shifted(),12f);
             var origin=pilotCaster.GetComp<OriginComp>();
             origin.TestAreas(pilotSite,check);
+            if(GenCommandLine.CommandLineArgPassed("rrrays")){
+                rayTarget=(TrainingDummy)ThingMaker.MakeThing(ThingDef.Named("RimRealms_TrainingDummy"));
+                rayTarget.SetFaction(Faction.OfPlayer);
+                GenSpawn.Spawn(rayTarget,pilotSite,map);
+                for(int i=0;i<rayTarget.Defenses.saves.Length;i++)rayTarget.Defenses.saves[i]=-10;
+                Find.CameraDriver.SetRootPosAndSize((pilotSite+IntVec3.West*5).ToVector3Shifted(),9f);
+            }
             if(geometry){
                 map.GetComponent<SpellBursts>().CheckSchoolSigns(check);
                 origin.ProbeBlastGeometry(check);
@@ -52,6 +86,7 @@ public sealed partial class GameProbe
                 return;
             }
         }
+        if(GenCommandLine.CommandLineArgPassed("rrinspection")){InspectionFrame(check,report,shot);return;}
         if(frames<26)return;
         int index=(frames-26)/95, frame=(frames-26)%95;
         if(index>=pilotIds.Length){
@@ -68,15 +103,24 @@ public sealed partial class GameProbe
                 ?GenRadial.RadialCellsAround(pilotSite,3,true).First(c=>c.Standable(map) && c.GetFirstPawn(map)==null &&
                     !c.ContainsStaticFire(map) && pilotCaster.Position.InHorDistOf(c,12) && GenSight.LineOfSight(pilotCaster.Position,c,map))
                 :pilotSite;
-            comp.PilotStart(id,pilotLanding,check,report);
+            rayTarget?.ClearReadings();
+            comp.PilotStart(id,pilotLanding,check,report,rayTarget);
         }else{
             for(int i=0;i<3;i++)Find.TickManager.DoSingleTick();
+            // A paused probe advances jobs without the real-time pawn tween.
+            // Sample the path root so the touch cast appears at actual reach.
+            if(rayTarget!=null)pilotCaster.Drawer.tweener.ResetTweenedPosToRoot();
         }
         if(frame==90){
             check(!comp.CastingSpell && comp.PilotPaid(id),"Released "+id);
+            if(rayTarget!=null){
+                check(rayTarget.Impacts==(id=="magicMissile"?3:1),id+" practice impact count "+rayTarget.Impacts);
+                report(rayTarget.GetInspectString());
+            }
             if(id=="misty")check(pilotCaster.Position==pilotLanding,"Caster arrived on the chosen Misty Step cell");
         }
-        if(GenCommandLine.CommandLineArgPassed("rrclip") || frame%5==0)shot(id+frame.ToString("D3"));
+        if(GenCommandLine.CommandLineArgPassed("rrclip") || frame%5==0 ||
+           rayTarget!=null && frame is 17 or 22 or 72 or 77)shot(id+frame.ToString("D3"));
     }
 }
 
@@ -122,7 +166,7 @@ public sealed partial class OriginComp
         }
     }
     internal bool PilotPaid(string id)=>divineReady?.ContainsKey(id)==true;
-    internal void PilotStart(string id,IntVec3 cell,Action<bool,string> check,Action<string> report){
+    internal void PilotStart(string id,IntVec3 cell,Action<bool,string> check,Action<string> report,TrainingDummy rayTarget=null){
         if(GenCommandLine.CommandLineArgPassed("rrfields"))EndConcentration();
         build=AdventurerDraft(id is "fireStorm" or "strike" or "sun"?PathClass.Cleric:PathClass.Wizard,20,false,GeneratedScores().Scores);
         usedCharges=null;spells=new SpellState();divineReady=null;toLearn=new();policies=new();
@@ -130,9 +174,10 @@ public sealed partial class OriginComp
         int i=SpellLists.Index(id),rank=Pages[i].rank;
         check(PlanFor(i).Fit(i,true),"Prepared "+id);
         unprepared.Remove(id);
-        bool started=StrikeGroundCast(id)?BeginSpell(id,rank,aimCell:cell):BeginGround(id,rank,cell);
+        bool started=rayTarget!=null && !StrikeGroundCast(id)?OrderCast(id,rank,rayTarget):
+            StrikeGroundCast(id)?BeginSpell(id,rank,aimCell:cell):BeginGround(id,rank,cell);
         check(started,"Begin "+id+(started?"":" "+CastProblem(id,rank)));
-        report(id+" warmup "+(spells.release-PowerTick));
+        report(id+(Approaching?" approaching touch range":" warmup "+(spells.release-PowerTick)));
     }
 }
 

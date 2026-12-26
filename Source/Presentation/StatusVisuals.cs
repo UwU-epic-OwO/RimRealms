@@ -35,6 +35,9 @@ public sealed partial class OriginComp
 
     public override void PostDrawExtraSelectionOverlays()
     {
+        if(MarkActive && LivePrey && ShowMotion && markedPrey.GetComp<OriginComp>()?.ShowMotion==true &&
+            !MeleeAppearance.Captured(markedPrey) && Find.CameraDriver.CurrentViewRect.Contains(markedPrey.Position))
+            SpellBursts.DrawQuarry(markedPrey.DrawPos,.69f,.82f);
         if (ProjectsAura && VisibleStatus)
             DrawReach(build.Rank(C.Paladin) >= 18 ? 12f : 6f);
         if ((spiritsLeft|bladesLeft|weaponLeft)!=0 && VisibleStatus){

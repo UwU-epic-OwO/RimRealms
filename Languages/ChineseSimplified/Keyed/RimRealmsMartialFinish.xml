@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <RRText_MartialFinish_0>未命中敌人后，6 秒内下次武器命中该敌人时伤害提高 25%。</RRText_MartialFinish_0>
-  <RRText_MartialFinish_1>观察 16 格内可见的敌人，了解其当前健康状况、抗性和免疫。</RRText_MartialFinish_1>
+  <RRText_MartialFinish_1>观察 16 格内可见的敌人，了解其当前健康状况、抗性和免疫，并在属性页揭示其子职业、专长和已准备的法术。</RRText_MartialFinish_1>
   <RRText_MartialFinish_2>卓越骰耗尽后，每 30 秒可用一枚 d6 发动招架或精准攻击。</RRText_MartialFinish_2>
   <RRText_MartialFinish_3>动作如潮后的 6 秒内，可传送一次至 8 格内安全可见的地点。</RRText_MartialFinish_3>
   <RRText_MartialFinish_4>灵能打击可将目标推离最多 2 格。目标对你的智力进行力量豁免，成功则免于被推动。</RRText_MartialFinish_4>

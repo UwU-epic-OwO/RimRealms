@@ -88,6 +88,12 @@ public sealed partial class ClassWindow
         return FinishDraft(choiceDraft);
     }
     bool FinishDraft(Progression d){
+        if(Planning){
+            if(original!=comp.Build || d.HasPending || d.Level!=Next)return false;
+            d.XP=0;
+            savePlan(d);
+            return true;
+        }
         if(!Rebuilding && !revising && comp.HasRecruitRebuild){
             Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
                 $"Advancing {pawn.LabelShortCap} to level {d.Level} ends the free rebuild offered on recruitment. To change classes first, cancel and open Class features.\n\nKeep the current classes and level up?",

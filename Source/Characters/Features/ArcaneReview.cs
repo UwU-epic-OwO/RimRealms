@@ -58,7 +58,7 @@ public sealed partial class OriginComp
                 8+Proficiency+SaveMod(Ability.CHA),"Unbreakable Majesty")){
                 hit.SetAmount(0);
                 absorbed=true;
-                Cue(BattleCue.Grace);
+                SpellBursts.AccentAt(Signature.Majesty,Caster);
             }
             return;
         }
@@ -67,7 +67,7 @@ public sealed partial class OriginComp
             hit.SetAmount(hit.Amount*.5f);
             feyAttacker=foe;
             feyRebuke=hit.Amount;
-            Cue(BattleCue.Guard);
+            SpellBursts.AccentAt(Signature.Fey,Caster);
         }
     }
 
@@ -82,19 +82,22 @@ public sealed partial class OriginComp
         foreach(var other in Caster.Map.mapPawns.SpawnedPawnsInFaction(Caster.Faction)){
             if(other==Caster || other.GetComp<OriginComp>() is not OriginComp helper || !helper.Active ||
                 !InSight(other,Caster,10))continue;
-            if(helper.TrySaveAid(roll,false,needed))return;
+            if(helper.TrySaveAid(roll,false,needed,Caster))return;
         }
     }
-    bool TrySaveAid(SaveRoll roll,bool self,int needed){
+    bool TrySaveAid(SaveRoll roll,bool self,int needed,Pawn recipient=null){
         if(!Active || !Ready || AutoPaused)return false;
         if(self && tides && needed<=20 && PathIs(C.Sorcerer,3,"Wild Magic") && SpendCharge("tides",1)){
             SaveSecondChance(roll,"Tides of Chaos");
+            SpellBursts.AccentAt(Signature.Tides,Caster);
             return true;
         }
         if(!ArcaneReaction)return false;
+        bool singing=false;
         if(counterSong && Build.Rank(C.Bard)>=7 && roll.ability==Ability.WIS && needed<=20 && !Silenced &&
             Caster.health.capacities.GetLevel(PawnCapacityDefOf.Talking)>=.25f){
             SaveSecondChance(roll,"Countercharm");
+            singing=true;
         }else if(balance && needed<=10 && PathIs(C.Sorcerer,3,"Clockwork") && SpendCharge("restoreBalance",Proficiency)){
             roll.effect+=$" · Restore Balance ({roll.die} → 10)";
             roll.die=10;
@@ -104,7 +107,7 @@ public sealed partial class OriginComp
             roll.modifier+=bonus;
         }else if(!CosmicOmen(roll,needed-roll.die))return false;
         reactionUntil=PowerTick+360;
-        Cue(BattleCue.Grace);
+        SpellBursts.AccentAt(singing?Signature.CounterSong:Signature.Aid,recipient??Caster,Caster);
         return true;
     }
     static void SaveSecondChance(SaveRoll roll,string name){

@@ -92,7 +92,7 @@ public sealed partial class OriginComp
         if(!Caster.Spawned || !cell.InBounds(map) || cell.Fogged(map) || !Caster.Position.InHorDistOf(cell,StrikeRange(id)) ||
             !GenSight.LineOfSight(Caster.Position,cell,map,true))return false;
         if(id=="disintegrate")return mode=="breach" && cell.GetEdifice(map) is Building b &&
-            (b is Building_Door || b.def.defName=="Wall" || b.def.building?.isNaturalRock==true) &&
+            (b is Building_Door || b.def.IsWall || b.def.building?.isNaturalRock==true) &&
             b.def.useHitPoints && b.def.destroyable;
         if(id!="elementalism")return false;
         return mode switch{
@@ -103,13 +103,13 @@ public sealed partial class OriginComp
             _=>false
         };
     }
-    bool BeginSpecialStrike(string id,int rank,string mode,IntVec3 cell){
+    bool BeginSpecialStrike(string id,int rank,string mode,IntVec3 cell,bool adventurer=false){
         if(CastProblem(id,rank)!=null || !SpecialSite(id,mode,cell))return false;
         var s=Ledger;
         elementMode=mode;
         s.target=null;s.destination=cell;
         s.handItem=id=="disintegrate"?cell.GetEdifice(Caster.Map):null;
-        StartWarmup(id,rank,cell);
+        StartWarmup(id,rank,cell,adventurer:adventurer);
         return true;
     }
     bool ReleaseSpecialStrike(string id,int rank){

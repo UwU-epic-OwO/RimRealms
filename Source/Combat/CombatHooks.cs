@@ -145,7 +145,8 @@ public sealed partial class OriginComp
                     reactionUntil=previous;
                     return false;
                 }
-                if(Caster.Spawned)MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("War Caster"));
+                SpellBursts.AccentAt(Signature.WarCast,Caster,foe,false);
+                MartialLabel("War Caster");
                 return true;
             }
         }
@@ -178,7 +179,8 @@ public sealed partial class OriginComp
                 try{
                     if(!fighter.meleeVerbs.TryMeleeAttack(mover,verb,false))continue;
                     c.reactionUntil=PowerTick+360;
-                    MoteMaker.ThrowText(fighter.DrawPos,map,DisplayText.Get(entering?"Polearm Master":"Opportunity"));
+                    SpellBursts.AccentAt(entering?Signature.Polearm:Signature.Opportunity,fighter,mover,false);
+                    c.MartialLabel(entering?"Polearm Master":"Opportunity");
                 }finally{target.opportunitySource=null;}
             }
             if(!mover.Spawned || mover.Dead || mover.Downed || mover.Map!=map || mover.Position!=here ||

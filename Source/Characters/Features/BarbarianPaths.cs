@@ -52,11 +52,12 @@ public sealed partial class OriginComp
         if(rootsOn && Tree(10)){
             pathStrikeReady=PowerTick+360;
             if(ResistRoots(target,"Battering Roots"))return;
-            target.GetComp<OriginComp>()?.ApplyControl(Condition.Prone,120,Caster);
-            Cue(BattleCue.Impact);
+            var recipient=target.GetComp<OriginComp>();
+            recipient?.ApplyControl(Condition.Prone,120,Caster);
+            if(recipient?.Controlled(Condition.Prone)==true)SpellBursts.AccentAt(Signature.Tumble,target);
         }else if(furyOn && Zeal(3)){
             pathStrikeReady=PowerTick+360;
-            Cue(BattleCue.Grace);
+            SpellBursts.AccentAt(Signature.Flash,target);
             SpellHit(target,"radiantStrike",new DamageInfo(RadiantDamage,8+Build.Rank(C.Barbarian)/2,.5f,-1,Caster));
         }
     }
@@ -71,7 +72,7 @@ public sealed partial class OriginComp
         if(cells.Length==0){Messages.Message(DisplayText.Get("No clear space beside you."),Caster,MessageTypeDefOf.RejectInput,false);return false;}
         branchesReady=PowerTick+360;
         if(!ResistRoots(p,"Branches of the Tree")){
-            Transport(p,cells[0]);
+            TravelBySpell("branches",p,cells[0]);
             p.GetComp<OriginComp>()?.ApplyControl(Condition.Restrained,90,Caster);
         }
         return true;
@@ -80,14 +81,14 @@ public sealed partial class OriginComp
         if(!PathReady || !Raging || !Tree(14) || travelReady>PowerTick || !GroundTarget("misty",cell) ||
             !Caster.Position.InHorDistOf(cell,12f))return false;
         travelReady=PowerTick+360;
-        Transport(Caster,cell);
+        TravelBySpell("treeStep",Caster,cell);
         return true;
     }
     bool GodsHeal(){
         if(!PathReady || !Zeal(3) || godsReady>PowerTick || Charges("godsHeal",GodsCapacity)==0 || !HealWounds(Caster,12))return false;
         SpendCharge("godsHeal",GodsCapacity);
         godsReady=PowerTick+360;
-        Cue(BattleCue.Heal);
+        SpellBursts.AccentAt(Signature.Wind,Caster);
         return true;
     }
     IEnumerable<OriginComp> ZealAllies(){
@@ -104,7 +105,7 @@ public sealed partial class OriginComp
             ally.inspiration=30;
             ally.inspiredUntil=PowerTick+720;
             ally.Invalidate();
-            ally.Cue(BattleCue.Grace,ally==this);
+            SpellBursts.AccentAt(Signature.Glory,ally.Caster,audible:ally==this);
         }
         return true;
     }

@@ -13,6 +13,9 @@ public sealed partial class SpellBursts
     // A resisted or empty cast still has one identifiable area impact.
     static (Kind mark,BattleCue cue) DiscStyle(string id,string element)=>id switch{
         "callLightning"=>(Kind.Lightning,BattleCue.Thunder),
+        "lightningArrow"=>(Kind.Lightning,BattleCue.Voltage),
+        "iceKnife"=>(Kind.IceShard,BattleCue.Refraction),
+        "acidSplash"=>(Kind.AcidDrop,BattleCue.Venom),
         "moonbeam"=>(Kind.Moon,BattleCue.Dawn),
         "divineWord"=>(Kind.Voice,BattleCue.Sunburst),
         "tidalWave" or "tsunami"=>(Kind.Foam,BattleCue.Gale),

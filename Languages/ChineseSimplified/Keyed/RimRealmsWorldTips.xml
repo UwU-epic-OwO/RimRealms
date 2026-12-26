@@ -10,7 +10,7 @@
   <RRHelp_raiderFrequency>“关闭”会停用普通敌袭中的冒险者，并停止生成新的冒险者营地任务。其余选项分别以符合条件的袭击者中有十分之一、五分之一或一半拥有职业为目标。袭击点数不足时人数可能更少，任务引发的袭击不受影响。</RRHelp_raiderFrequency>
   <RRHelp_enemyLevelPercent>在读取殖民地有职业成年人后，调整敌方冒险者瞄准的等级。“较低”“同级”“老练”“精英”分别将该目标调整为75%、100%、125%、150%，四舍五入到最近等级并限制在1–20级。袭击预算仍要支付每个等级的费用，因此点数紧张时更高目标可能意味着人数更少或实际等级更低。</RRHelp_enemyLevelPercent>
   <RRHelp_enemyAbilityActivity>“从容”“标准”“激进”设置敌方冒险者重新考虑能力的频率，以及仅用于敌方施法者两次施法之间的停顿。“从容”最保守，“标准”为默认。真实的准备动作、法术冷却、法术位、视线和安全条件仍会生效；此设置不会改变你的殖民者的自动化设置。</RRHelp_enemyAbilityActivity>
-  <RRHelp_enemySpellCap>限制敌方冒险者只能使用戏法、1–3环、1–6环或全部1–9环法术。该限制会筛选准备的法术，并在施法时再次检查。更高等级会允许更强伤害、控制和律令：死亡。玩家的法术不受此设置影响。</RRHelp_enemySpellCap>
+  <RRHelp_enemySpellCap>限制敌方冒险者准备和施放的法术，可选仅戏法、最高3环、最高6环或全部环阶。开放9环后，敌人可在交战一段时间后施放律令：死亡、流星爆和时间停止。法术生效前会再次检查环阶限制。玩家的施法者不受影响。</RRHelp_enemySpellCap>
   <RR_EnemyActivityMeasured>从容</RR_EnemyActivityMeasured>
   <RR_EnemyActivityStandard>标准</RR_EnemyActivityStandard>
   <RR_EnemyActivityAggressive>激进</RR_EnemyActivityAggressive>

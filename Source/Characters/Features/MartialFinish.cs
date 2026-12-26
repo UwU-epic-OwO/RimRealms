@@ -15,6 +15,7 @@ public sealed partial class OriginComp
     int openHandMode=1;
     bool adeptPush=true,openHandArmed,empoweredOn=true,restoreMindOn=true;
     void ExposeMartialFinish(){
+        Scribe_Values.Look(ref scoutedBuild,"rrScoutedBuild");
         Scribe_Values.Look(ref relentlessDue,"rrRelentlessDue");
         Scribe_Values.Look(ref volleyPower,"rrVolleyPower",8);
         Scribe_Values.Look(ref arcaneChargeEnd,"rrArcaneChargeEnd");
@@ -49,7 +50,7 @@ public sealed partial class OriginComp
     bool ArcaneCharge(IntVec3 cell){
         if(!ChargeDestination(cell))return false;
         arcaneChargeEnd=0;
-        Transport(Caster,cell);
+        TravelBySpell("chargeBlink",Caster,cell);
         return true;
     }
     internal void StudyMiss(Pawn target){
@@ -70,6 +71,7 @@ public sealed partial class OriginComp
     void InspectEnemy(Pawn foe){
         if(!ValidMartialUser || !BattleMaster || Fighter<7 || !MartialEnemy(foe,16) || foe.IsPsychologicallyInvisible())return;
         string defense=foe.GetComp<OriginComp>()?.ResistanceSummary;
+        ScoutBuild(foe);
         string hp=string.Format(DisplayText.Get("Health {0}"),foe.health.summaryHealth.SummaryHealthPercent.ToString("P0"));
         Messages.Message(foe.LabelShort+" · "+hp+"\n"+DisplayText.Get(string.IsNullOrEmpty(defense)?"No known resistances.":defense),
             foe,MessageTypeDefOf.NeutralEvent,false);

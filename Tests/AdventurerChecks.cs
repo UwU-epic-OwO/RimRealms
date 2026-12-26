@@ -28,9 +28,10 @@ public sealed partial class OriginComp
                     target=map,faction=pirates,points=points,forced=true,
                     raidStrategy=RaidStrategyDefOf.ImmediateAttack,raidArrivalMode=PawnsArrivalModeDefOf.EdgeWalkIn
                 };
-                if(!IncidentDefOf.RaidEnemy.Worker.TryExecute(incident))return false;
+                bool success=IncidentDefOf.RaidEnemy.Worker.TryExecute(incident);
                 var added=map.mapPawns.SpawnedPawnsInFaction(pirates).Where(p=>!old.Contains(p.thingIDNumber)).ToList();
-                return added.Count>0 && added.All(p=>p.GetComp<OriginComp>()?.Active!=true);
+                log($"Requested {points} pirate raid. Generated {success} for {incident.points} points, {added.Count} arrivals.");
+                return success && added.Count>0 && added.All(p=>p.GetComp<OriginComp>()?.Active!=true);
             }
             var rules=RimDndMod.Settings;
             int saved=rules.raiderFrequency;

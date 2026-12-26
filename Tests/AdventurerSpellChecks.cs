@@ -40,6 +40,10 @@ public sealed partial class OriginComp
         }
         try{
             var victim=Spawn(0,false);
+            var visitor=Spawn(10).GetComp<OriginComp>();
+            check(visitor.MakeAdventurer(C.Wizard,11,"Evocation"),"Inspection fixture has a class");
+            victim.GetComp<OriginComp>().CheckVisitor(visitor,check);
+            visitor.Caster.Destroy();
             foreach(var path in new[]{C.Bard,C.Warlock,C.Wizard,C.Sorcerer}){
                 var enemy=Spawn(10).GetComp<OriginComp>();
                 int cap=RimDndMod.Settings.enemySpellCap;
@@ -115,6 +119,40 @@ public sealed partial class OriginComp
                 "Enemy can switch spells after the raid pause while the first spell stays on cooldown");
         }finally{
             foreach(var p in spawned)if(!p.Destroyed)p.Destroy();
+        }
+    }
+    internal void CheckVisitor(OriginComp visitor,Action<bool,string> check){
+        var original=build;
+        bool drafted=Caster.Drafted;
+        var rules=RimDndMod.Settings;
+        bool setting=rules.showVisitorBuilds;
+        try{
+            rules.showVisitorBuilds=false;
+            var foe=visitor.Caster;
+            string branch=DisplayText.Get(visitor.Build.Subclass(C.Wizard));
+            string summary=foe.GetInspectString();
+            check(visitor.Visitor && !visitor.RevealBuild && !visitor.ScoutedSpells().Any() &&
+                summary.Contains(visitor.VisitorClass) && !summary.Contains(branch),
+                "Selecting an unscouted hostile shows class and level only · "+summary);
+            string stable=visitor.ClassRecord;
+            rules.showVisitorBuilds=true;
+            check(visitor.RevealBuild && visitor.ScoutedSpells().Any() &&
+                visitor.ScoutedSpells().All(i=>visitor.AvailablePage(i) && visitor.Prepared(Pages[i].id)) &&
+                foe.GetInspectString().Contains(branch),"Global reveal shows specialization and prepared pages");
+            rules.showVisitorBuilds=false;
+            check(!visitor.RevealBuild,"Global override never grants permanent intelligence");
+            build=AdventurerDraft(C.Fighter,6,false,null,"Battle Master");Invalidate();
+            Caster.drafter.Drafted=true;
+            InspectEnemy(foe);
+            check(!visitor.RevealBuild,"Unqualified inspection cannot scout");
+            build=AdventurerDraft(C.Fighter,7,false,null,"Battle Master");Invalidate();
+            InspectEnemy(foe);
+            check(visitor.RevealBuild && visitor.ScoutedSpells().Any() && visitor.ClassRecord==stable &&
+                !visitor.CanAdvance,"Battle Master unlocks a read-only build without changing the enemy");
+        }finally{
+            rules.showVisitorBuilds=setting;
+            build=original;Invalidate();
+            Caster.drafter.Drafted=drafted;
         }
     }
 }

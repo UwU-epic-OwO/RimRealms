@@ -2080,7 +2080,7 @@
   <RRText_Link_to_a_visible_c960082e9>Link to a visible enemy for 30 seconds and deal 10 psychic damage. From level 14, your summoned aberration on this map heals up to 20 injury points and the link deals 24 damage instead.</RRText_Link_to_a_visible_c960082e9>
   <RRText_Link_up_to_eight_b32d7e27a>Link up to eight minds within 6 cells of the chosen creature. Every 6 seconds, a linked ally in good spirits can share 6 mood with the unhappiest member on the same map.</RRText_Link_up_to_eight_b32d7e27a>
   <RRText_Lion_9f19d4dcd>Lion</RRText_Lion_9f19d4dcd>
-  <RRText_Listen_through_walls_for_2059e3c4b>Listen through walls for nearby creatures. The sensor identifies creatures within 16 cells of the chosen point, their weapons and their current activities.</RRText_Listen_through_walls_for_2059e3c4b>
+  <RRText_Listen_through_walls_for_2059e3c4b>Listen through walls for nearby creatures. The sensor identifies creatures within 16 cells of the chosen point, their weapons, class details and current activities.</RRText_Listen_through_walls_for_2059e3c4b>
   <RRText_Living_Legend_22affa209>Living Legend</RRText_Living_Legend_22affa209>
   <RRText_Living_plants_in_the_1f3777226>Living plants in the area advance 30 percentage points toward maturity. Blighted plants cannot benefit.</RRText_Living_plants_in_the_1f3777226>
   <RRText_Living_world_b2949543e>Living world</RRText_Living_world_b2949543e>
@@ -3092,7 +3092,7 @@
   <RRText_Second_Story_Work_38707ca4b>Second-Story Work</RRText_Second_Story_Work_38707ca4b>
   <RRText_Secret_Chest_b4835c0ff>Secret Chest</RRText_Secret_Chest_b4835c0ff>
   <RRText_See_Invisibility_f2076c7b3>See Invisibility</RRText_See_Invisibility_f2076c7b3>
-  <RRText_Seek_a_creature_in_cc3891496>Seek a creature in explored territory on a loaded map. A hostile subject can resist with a Wisdom save. Success reveals its surroundings, health, allegiance and equipment.</RRText_Seek_a_creature_in_cc3891496>
+  <RRText_Seek_a_creature_in_cc3891496>Seek a creature in explored territory on a loaded map. A hostile subject can resist with a Wisdom save. Success reveals its surroundings, health, allegiance, equipment and class details.</RRText_Seek_a_creature_in_cc3891496>
   <RRText_Seek_an_item_lying_c7124068b>Seek an item lying on this map. Choose its kind to find the nearest stack and learn how many units are present. Held items are beyond your sight.</RRText_Seek_an_item_lying_c7124068b>
   <RRText_Seek_any_known_creature_0a3bef375>Seek any known creature on this map. Choose a species, then an individual. Results are ordered by distance from the chosen point.</RRText_Seek_any_known_creature_0a3bef375>
   <RRText_Seeming_23437e613>Seeming</RRText_Seeming_23437e613>
@@ -3120,7 +3120,7 @@
   <RRText_Send_a_mobile_colonist_782171d20>Send a mobile colonist or choose a base that accepts cargo.</RRText_Send_a_mobile_colonist_782171d20>
   <RRText_Send_a_phantom_to_b31510ddb>Send a phantom to draw attacks and reveal the ground it sees within 12 cells. Select its rune to scout nearby threats.</RRText_Send_a_phantom_to_b31510ddb>
   <RRText_Send_a_pleasant_dream_2826b08f3>Send a pleasant dream to a sleeping ally. The sleeper gains 6 mood and recovers rest twice as quickly while asleep.</RRText_Send_a_pleasant_dream_2826b08f3>
-  <RRText_Send_an_invisible_eye_0645b4294>Send an invisible eye up to 36 cells away. It reveals unexplored ground, creatures, traps and fires within 12 cells, even across walls. Choose a sighting to visit it.</RRText_Send_an_invisible_eye_0645b4294>
+  <RRText_Send_an_invisible_eye_0645b4294>Send an invisible eye up to 36 cells away. It reveals unexplored ground, creatures, traps and fires within 12 cells, even across walls. Select a sighting to visit it. The eye reveals the class details of adventurers it sees.</RRText_Send_an_invisible_eye_0645b4294>
   <RRText_Send_forth_an_attacking_f2f3cf783>Send forth an attacking double for 30 seconds. Allies within 4 cells of it gain 20% melee and shooting accuracy.</RRText_Send_forth_an_attacking_f2f3cf783>
   <RRText_Send_gift_5b4dfb295>Send gift</RRText_Send_gift_5b4dfb295>
   <RRText_Send_this_load_through_00e61f428>Send this load through the circle?</RRText_Send_this_load_through_00e61f428>
@@ -3659,7 +3659,7 @@
   <RRText_Unclaimed_epic_boon_88d6015df>Unclaimed epic boon</RRText_Unclaimed_epic_boon_88d6015df>
   <RRText_Unclassed_77236280f>Unclassed</RRText_Unclassed_77236280f>
   <RRText_Unclear_no_threat_or_72493f55e>Unclear · no threat or trader is scheduled. Danger is still possible.</RRText_Unclear_no_threat_or_72493f55e>
-  <RRText_Uncover_the_childhood_calling_ef038e7c7>Uncover the childhood, calling, skills and deeds of a living or dead creature. You can also trace a work of art or relic to its maker and read the traits of a persona weapon.</RRText_Uncover_the_childhood_calling_ef038e7c7>
+  <RRText_Uncover_the_childhood_calling_ef038e7c7>Uncover the childhood, calling, skills and deeds of a living or dead creature. A living adventurer reveals their class details. You can also trace a work of art or relic to its maker and read the traits of a persona weapon.</RRText_Uncover_the_childhood_calling_ef038e7c7>
   <RRText_Undecided_2a03a4b73>Undecided</RRText_Undecided_2a03a4b73>
   <RRText_Under_a_year_549245c91>Under a year</RRText_Under_a_year_549245c91>
   <RRText_Undraft_9b533271a>Undraft</RRText_Undraft_9b533271a>

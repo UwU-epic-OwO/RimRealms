@@ -58,14 +58,16 @@ Run `Build.ps1` for the player DLL, `Build.ps1 -Smoke` for the isolated probe an
 
 | Switch alongside `-rimdndclass` | Coverage |
 | --- | --- |
-| `-rrsupport` | Training dummy impacts, practice orders and sleep disturbances from Unseen Servant versus other pawns |
+| `-rrsupport` | Build preset round trips, multiclass choices, spell grants, automatic advancement and invalid-plan handling, training dummy impacts, practice orders and sleep disturbances from Unseen Servant versus other pawns |
+| `-rrsheets -rrplans` | Start from a colony with no plans. Save BuildPlan with one earned level, queued choices, auto-leveling and a named preset. Capture the route, ability points, spell priorities and next-level draft. |
+| `-rrsheets -rrplans -rimdndreload` | Use BuildPlan as the starting save. Check the independent preset, pawn plan, XP and origin. For a cross-language test, change the profile to Simplified Chinese and include `-rrchinese`. |
 | `-rrcooldowns` | Automation, shared reactions, Pact slot rank and interleaving attacks with spells. Look for any `FAIL` line across the complete log. |
 | `-rrsheets` | Health list, Mage Armor, movement breakdown, Vanilla and Glacier screenshots. Run again with the profile’s `Prefs.xml` set to `ChineseSimplified (简体中文)` and add `-rrchinese` to assert the actual translations. |
 | `-rrsheets -rrhealthlayout` | Active effects on the Health tab, long injury list, collapse, scrolling and switching pawns. With Nice Health Tab enabled add `-rrnice` for its new, legacy and original layouts. Test either load order and use `-rrchinese` for a Chinese profile. |
 | `-rrgeometry` | Ordered footprints, walls and edges, moving zones, projection cleanup, classless hearing, spell inventory TSV and tray parity |
 | `-rrduel -rrcontact` | Native melee swings with Parry armed, then a Monk with Flurry active. Read the contact log, since a swing alone can miss. |
 | `-rrmartialav` | Controlled sparring, actor poses, alternating SMYH fists, armed guard, grip recovery, crowded feedback, native rifle deflection and melee counter outside CE |
-| `-rrstatus` | 18 defensive, condition, support and movement scenes. Add `-rrsignatures` to start at Action Surge. The probe records cue requests by simulation tick in sound.txt. |
+| `-rrstatus` | 30 defensive, condition, support, movement and signature scenes. Add `-rrsignatures` to start at Action Surge. The probe records cue requests by simulation tick in sound.txt. |
 | `-rrduel` | Two steel longswords. Observe native verb launches, timing and the actual outcome. A miss is legal. |
 | `-rrfocuspair` | Write FocusPair with two pawns, shared Haste, armor, a ward and temporary HP. Use the same probe on the earlier source tree to test an upgrade. |
 | `-rrfocuspair -rimdndreload` | Load a copy of FocusPair as the starting save and verify ownership, payment and ending concentration. |
@@ -76,6 +78,11 @@ Run `Build.ps1` for the player DLL, `Build.ps1 -Smoke` for the isolated probe an
 | `-rrgeosave -rimdndreload` | Load a copy of GeoCheck as the starting save and verify one release and continued pulses |
 | `-rrgeoperf` | Same 20 idle pawns before and after class assignment, plus repeated radius-seven previews |
 | `-rrfixes`, `-rrbalance`, `-rrspellinterface` | Run separately for actual combat, resource and interaction regressions |
+| `-rrpilot -rrrays` | Seven separate casts on the practice target, including a walking touch attack. Check each launch, impact count, sound and recovery. |
+| `-rrpilot -rrinspection` | Select a hostile specialist. Compare the summary, locked tab, global reveal and individual scouting. Repeat with `-rrchinese` in a Chinese profile. |
+| `-rrraidmagic` | Test hostile target choice, step destinations, ally reservations, wall breaches, combatant status and late cancellation. The CE run also places an actual embrasure. |
+| `-rrmagefight` | Observe a level 20 Evoker against a pursuing Rogue and then a line of three turrets and riflemen. Add `-rrfortress` for seven turrets and six level 16 Champion snipers. Count shots and read the trace for releases, interrupts and remaining defenses. |
+| `-rrraidperf -rrfixed` | Repeat sight checks and synthetic damage hooks on the same 130 pawns at a fixed tick. Compare the three samples and allocation counts, then run the live tick test separately. |
 | `-rrraidperf` | 30 defenders and 100 attackers. Add `-rrordinary` to remove classes from both armies while keeping Core loaded |
 
 For the separate ColonyLab profile use `-rrbench -rrsteady`. It warms up for 14,400 ticks, then measures eight consecutive batches of 3,000 ticks. Compare independent launches with identical saves. Read `bench.txt` and check the loaded mod count, starting tick, pawns, batch sizes and completion. Treat single-run timing differences as estimates.

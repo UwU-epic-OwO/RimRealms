@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_Plans>成长规划</RR_Plans>
+  <RR_PlanChoiceLeft>还有 {0} 项待选</RR_PlanChoiceLeft>
+  <RR_PlanChoicesLeft>还有 {0} 项待选</RR_PlanChoicesLeft>
+  <RR_PlanForecast>点击特性查看详情。更改后续行的职业仅用于预览。</RR_PlanForecast>
+  <RR_PlanTitle>{0}   /   成长规划</RR_PlanTitle>
+  <RR_PlanState>当前等级 {0}   ·   已规划至 {1} 级</RR_PlanState>
+  <RR_PlanAdd>规划第 {0} 级   ›</RR_PlanAdd>
+  <RR_PlanDraft>仅作规划   ·   不消耗经验</RR_PlanDraft>
+  <RR_PlanPreview>规划等级</RR_PlanPreview>
+  <RR_PlanHelp>逐级规划。载入预设时会关闭自动升级，已取得的等级不受影响。</RR_PlanHelp>
+  <RR_PlanOn>自动升级   ·   开启</RR_PlanOn>
+  <RR_PlanOff>自动升级   ·   关闭</RR_PlanOff>
+  <RR_PlanAutoHelp>请先手动取得第 1 级。之后，角色在清醒、未征召且能够行动时，会自动消耗已获得的经验按计划升级。达到规划上限或选项失效后停止。</RR_PlanAutoHelp>
+  <RR_PlanLevels>等级</RR_PlanLevels>
+  <RR_PlanPoints>属性点</RR_PlanPoints>
+  <RR_PlanBook>法术优先级</RR_PlanBook>
+  <RR_PlanLibrary>殖民地预设</RR_PlanLibrary>
+  <RR_PlanLibraryHelp>输入名称保存副本。选择预设后，可将其载入到已选项目相符的角色。</RR_PlanLibraryHelp>
+  <RR_PlanEmpty>暂无预设</RR_PlanEmpty>
+  <RR_PlanSave>保存</RR_PlanSave>
+  <RR_PlanLoad>载入</RR_PlanLoad>
+  <RR_PlanDelete>删除</RR_PlanDelete>
+  <RR_PlanSaved>已为本殖民地保存“{0}”。</RR_PlanSaved>
+  <RR_PlanReplace>覆盖预设“{0}”？其他角色已采用的方案不受影响。</RR_PlanReplace>
+  <RR_PlanLoaded>已载入“{0}”。准备好后即可按计划升级。</RR_PlanLoaded>
+  <RR_PlanLoadPrompt>用“{0}”替换此角色的规划并关闭自动升级？已取得的等级不受影响。</RR_PlanLoadPrompt>
+  <RR_PlanDeletePrompt>从殖民地预设中删除“{0}”？已分配的副本不受影响。</RR_PlanDeletePrompt>
+  <RR_PlanBack>‹   职业规划</RR_PlanBack>
+  <RR_PlanReset>重置规划</RR_PlanReset>
+  <RR_PlanResetPrompt>清除此角色的后续规划和法术优先级，并关闭自动升级？已获得的等级和殖民地预设不受影响。</RR_PlanResetPrompt>
+  <RR_PlanConflict>请检查现有选择和属性上限。完成未选项目，或重置规划并从当前配置重新开始。</RR_PlanConflict>
+  <RR_PlanRecruit>请先在职业规划界面处理招募后的免费重建，再按计划升级。</RR_PlanRecruit>
+  <RR_PlanWait>请等待角色清醒、解除征召、恢复原形并结束施法。</RR_PlanWait>
+  <RR_PlanXP>再获得 {0} 经验即可按计划升至下一级。</RR_PlanXP>
+  <RR_PlanAdvance>升至第 {0} 级</RR_PlanAdvance>
+  <RR_PlanAdvanceEmpty>尚无下一级</RR_PlanAdvanceEmpty>
+  <RR_PlanAdvanceHelp>消耗已获得的经验升一级，同时应用规划的属性点和法术优先级。第一级免费。</RR_PlanAdvanceHelp>
+  <RR_PlanTrim>撤销最后一级规划</RR_PlanTrim>
+  <RR_PlanStart>选择“规划第 1 级”，按正常流程选择职业和专长。无需先获得经验，即可提前规划后续等级，之后在此取得第一级。也可直接载入殖民地预设。</RR_PlanStart>
+  <RR_PlanTaken>已获得</RR_PlanTaken>
+  <RR_PlanFuture>已规划</RR_PlanFuture>
+  <RR_PlanNoChoice>职业成长</RR_PlanNoChoice>
+  <RR_PlanPointsHelp>规划中还剩 {0} 点。可按顺序分配，或留到角色面板手动分配。达到属性上限可能导致自动升级暂停。</RR_PlanPointsHelp>
+  <RR_PlanNone>未分配属性点</RR_PlanNone>
+  <RR_PlanUndoPoint>撤销上一个规划属性点</RR_PlanUndoPoint>
+  <RR_PlanBookHelp>按优先顺序选择法术。每次按计划升级时，自动在职业上限内准备已解锁法术，必要时替换低优先级法术。始终准备的法术不占名额。</RR_PlanBookHelp>
+  <RR_PlanCopyBook>添加已准备法术</RR_PlanCopyBook>
+  <RR_PlanCopyHelp>将此角色已准备的法术和已选戏法添加到优先级列表末尾。</RR_PlanCopyHelp>
+  <RR_PlanNoPages>没有匹配的法术。请添加施法职业等级或修改搜索内容。</RR_PlanNoPages>
+  <RR_PlanGained>{0} 已按规划升至第 {1} 级，获得 1 级{2}。</RR_PlanGained>
+  <RR_PlanPaused>{0} 的自动升级已暂停。请检查成长规划和属性上限。</RR_PlanPaused>
+</LanguageData>

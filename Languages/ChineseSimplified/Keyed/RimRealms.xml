@@ -2079,7 +2079,7 @@
   <RRText_Link_to_a_visible_c960082e9>与一名可见敌人建立链接30秒，并对其造成10点心灵伤害。14级起，你在此地图上召唤的异怪会治疗最多20点伤势，且链接改为造成24点伤害。</RRText_Link_to_a_visible_c960082e9>
   <RRText_Link_up_to_eight_b32d7e27a>连接所选生物6格内至多八个心灵。每6秒，一名情绪良好的已连接盟友可与同一地图上最不快乐的成员分享6点心情。</RRText_Link_up_to_eight_b32d7e27a>
   <RRText_Lion_9f19d4dcd>狮</RRText_Lion_9f19d4dcd>
-  <RRText_Listen_through_walls_for_2059e3c4b>隔墙聆听附近的生物。感应器会识别所选点16格内的生物、其武器及当前活动。</RRText_Listen_through_walls_for_2059e3c4b>
+  <RRText_Listen_through_walls_for_2059e3c4b>隔墙聆听附近的生物。感应器会识别所选点16格内的生物、其武器、职业详情及当前活动。</RRText_Listen_through_walls_for_2059e3c4b>
   <RRText_Living_Legend_22affa209>活传奇</RRText_Living_Legend_22affa209>
   <RRText_Living_plants_in_the_1f3777226>区域内的活体植物向成熟推进 30 个百分点。枯萎的植物无法受益。</RRText_Living_plants_in_the_1f3777226>
   <RRText_Living_world_b2949543e>全体生物</RRText_Living_world_b2949543e>
@@ -3091,7 +3091,7 @@
   <RRText_Second_Story_Work_38707ca4b>飞檐走壁</RRText_Second_Story_Work_38707ca4b>
   <RRText_Secret_Chest_b4835c0ff>秘法箱</RRText_Secret_Chest_b4835c0ff>
   <RRText_See_Invisibility_f2076c7b3>识破隐形</RRText_See_Invisibility_f2076c7b3>
-  <RRText_Seek_a_creature_in_cc3891496>在已加载地图的已探索区域寻找一个生物。敌对目标可用感知豁免检定抵抗。成功则揭示其周围环境、健康状况、阵营和装备。</RRText_Seek_a_creature_in_cc3891496>
+  <RRText_Seek_a_creature_in_cc3891496>在已加载地图的已探索区域寻找一个生物。敌对目标可用感知豁免检定抵抗。成功则揭示其周围环境、健康状况、阵营、装备和职业详情。</RRText_Seek_a_creature_in_cc3891496>
   <RRText_Seek_an_item_lying_c7124068b>搜索本地图上的物品。选择物品类型，找到最近的一堆并得知数量。被持有的物品不在视野内。</RRText_Seek_an_item_lying_c7124068b>
   <RRText_Seek_any_known_creature_0a3bef375>搜索本地图上任何已知生物。先选择物种，再选择个体。结果按距选定点的距离排序。</RRText_Seek_any_known_creature_0a3bef375>
   <RRText_Seeming_23437e613>伪装术</RRText_Seeming_23437e613>
@@ -3119,7 +3119,7 @@
   <RRText_Send_a_mobile_colonist_782171d20>派遣一名可移动的殖民者，或选择一个接收货物的基地。</RRText_Send_a_mobile_colonist_782171d20>
   <RRText_Send_a_phantom_to_b31510ddb>派出一个魅影吸引攻击，并揭示它在12格内看到的地面。选择其符文以侦察附近威胁。</RRText_Send_a_phantom_to_b31510ddb>
   <RRText_Send_a_pleasant_dream_2826b08f3>向睡眠中的盟友送去美梦。睡眠者获得6点心情，睡眠时休息恢复速度翻倍。</RRText_Send_a_pleasant_dream_2826b08f3>
-  <RRText_Send_an_invisible_eye_0645b4294>派出一只隐形之眼，最远至36格外。它会揭示12格内未探索的地面、生物、陷阱和火焰，即使隔着墙也能看见。选择一个观测点以探访该处。</RRText_Send_an_invisible_eye_0645b4294>
+  <RRText_Send_an_invisible_eye_0645b4294>派出一只隐形之眼，最远至36格外。它会揭示12格内未探索的地面、生物、陷阱和火焰，即使隔着墙也能看见。选中观测结果即可前往该处。秘法眼还能揭示所见冒险者的职业详情。</RRText_Send_an_invisible_eye_0645b4294>
   <RRText_Send_forth_an_attacking_f2f3cf783>派出一个攻击分身，持续30秒。其4格内的盟友近战与射击命中率提高20%。</RRText_Send_forth_an_attacking_f2f3cf783>
   <RRText_Send_gift_5b4dfb295>赠送礼物</RRText_Send_gift_5b4dfb295>
   <RRText_Send_this_load_through_00e61f428>让这批载荷通过法阵？</RRText_Send_this_load_through_00e61f428>
@@ -3658,7 +3658,7 @@
   <RRText_Unclaimed_epic_boon_88d6015df>未领取的史诗恩赐</RRText_Unclaimed_epic_boon_88d6015df>
   <RRText_Unclassed_77236280f>无职业</RRText_Unclassed_77236280f>
   <RRText_Unclear_no_threat_or_72493f55e>不明 · 未安排威胁或商人。危险仍有可能。</RRText_Unclear_no_threat_or_72493f55e>
-  <RRText_Uncover_the_childhood_calling_ef038e7c7>揭示一个存活或死亡生物的童年、志向、技能和事迹。你也可以追溯艺术品或遗物的制作者，并读取人格武器的特性。</RRText_Uncover_the_childhood_calling_ef038e7c7>
+  <RRText_Uncover_the_childhood_calling_ef038e7c7>揭示一个存活或死亡生物的童年、志向、技能和事迹。若目标是活着的冒险者，还会揭示其职业详情。你也可以追溯艺术品或遗物的制作者，并读取人格武器的特性。</RRText_Uncover_the_childhood_calling_ef038e7c7>
   <RRText_Undecided_2a03a4b73>未决定</RRText_Undecided_2a03a4b73>
   <RRText_Under_a_year_549245c91>不足一年</RRText_Under_a_year_549245c91>
   <RRText_Undraft_9b533271a>取消征召</RRText_Undraft_9b533271a>

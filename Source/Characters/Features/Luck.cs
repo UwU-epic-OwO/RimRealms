@@ -16,6 +16,7 @@ public sealed partial class OriginComp
             roll.Passed || roll.dc-roll.modifier-roll.proficiency>20 || !SpendCharge("strokeOfLuck",1))return;
         roll.effect+=$" · Stroke of Luck ({roll.die} → 20)";
         roll.die=20;
+        SpellBursts.AccentAt(Signature.Luck,Caster);
     }
     // TrySaveAid enforces visibility, reaction availability and the shared reaction lock.
     bool CosmicOmen(SaveRoll roll,int gap){

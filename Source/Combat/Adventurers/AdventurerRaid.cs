@@ -71,7 +71,9 @@ static class AdventurerRaid
                 if(!draws.TryGetValue(member.path,out int draw))draw=Rand.Range(0,OriginComp.RaidBranchCount(member.path));
                 var branch=OriginComp.RaidSubclass(member.path,draw);
                 draws[member.path]=draw+1;
-                member.pawn.GetComp<OriginComp>().MakeAdventurer(member.path,member.rank,branch);
+                var c=member.pawn.GetComp<OriginComp>();
+                if(c.MakeAdventurer(member.path,member.rank,branch))
+                    c.raidSiege=current.raid.raidStrategy?.defName is "ImmediateAttackBreaching" or "ImmediateAttackBreachingSmart" or "ImmediateAttackSappers" or "Siege";
             }
         }finally{Rand.PopState();}
     }
@@ -84,10 +86,10 @@ static class AdventurerRaid
         if(team.Length==0)return;
         var lead=team[0];
         var others=team.Skip(1).GroupBy(c=>c.Build.ClassAt(1))
-            .Select(g=>g.Count()==1?g.Key.ToString():$"{g.Key} ×{g.Count()}");
-        __result+=$"\n\nAdventurers ({team.Length})   ·   {((Pawn)lead.parent).LabelShortCap}, {lead.ClassLabel}";
+            .Select(g=>g.Count()==1?DisplayText.Get(g.Key.ToString()):$"{DisplayText.Get(g.Key.ToString())} ×{g.Count()}");
+        __result+=$"\n\n{"RR_RaidRoster".Translate(team.Length)}   ·   {((Pawn)lead.parent).LabelShortCap}, {lead.VisitorClass}";
         string subclass=lead.Build.Subclass(lead.Build.ClassAt(1));
-        if(!string.IsNullOrEmpty(subclass))__result+=" ("+subclass+")";
+        if(lead.RevealBuild && !string.IsNullOrEmpty(subclass))__result+=" ("+DisplayText.Specialization(lead.Build.ClassAt(1),subclass)+")";
         if(team.Length>1)__result+="\n"+string.Join("   ·   ",others);
     }
 }

@@ -9,7 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 RATE = 44100
 # Spatial mixing leaves room for simultaneous actions and signature spells.
 SOUNDS = {'Gather': (.37, 13), 'Unravel': (.43, 20), 'Temper': (.76, 23),
-          'Unfold': (.71, 23), 'Glimpse': (.87, 21), 'Undertone': (.85, 23)}
+          'Unfold': (.71, 23), 'Glimpse': (.87, 21), 'Undertone': (.85, 23),
+          'Volley': (.55, 22), 'Rend': (.92, 26), 'Knell': (1.31, 22), 'Voltage': (.54, 22)}
 
 
 def render(name, length):
@@ -50,6 +51,27 @@ def render(name, length):
         elif name == 'Glimpse':
             value = .32*wind*breath(.11,.09)+.32*voice(523,5)+.19*voice(1055,7,.023)
             value += .3*voice(782,5,.07)+.14*voice(784,4,.08)+.27*voice(261,6,.055)
+        elif name == 'Volley':
+            # A fan of tuned glass strikes, with a single shared bass impulse.
+            value = .48*voice(137,12,0,-274) + .5*rumble*breath(.04,.04)
+            for n, pitch in enumerate((523, 784, 1047)):
+                start = .043*n
+                value += .26*voice(pitch,10,start,-365) + .19*voice(2.03*pitch,28,start)
+                value += .36*wind*breath(start+.016,.019)
+        elif name == 'Rend':
+            # Short, tearing downward sweep, disintegrating into fine grit.
+            value = .57*voice(146,6,0,-123) + .7*rumble*breath(.09,.12)
+            value += .36*voice(713,11,0,-2005)+.21*voice(1197,12,.012,-3170)
+            value += .79*wind*exp(-4.6*t)*(.65+.35*wave(37,-21)) + .32*x*exp(-12*t)
+        elif name == 'Knell':
+            # Inharmonic, beating partials keep the bell distinct from healing.
+            value = .51*wind*exp(-47*t)+.79*rumble*exp(-21*t)
+            value += .34*voice(131,3)+.19*voice(133,4)+.31*voice(261,2.8)
+            value += .18*voice(309,3.2)+.24*voice(524,4)+.13*voice(713,5)+.13*voice(1102,8)
+        elif name == 'Voltage':
+            value = .5*voice(109,10,0,-165)+.29*voice(387,17,0,-1195)
+            value += (.34*x+.59*wind)*(breath(.02,.023)+.65*breath(.086,.016)+.37*breath(.15,.023))
+            value += .7*rumble*breath(.07,.13)
         else:
             value = (.63*rumble+.23*wind)*breath(.16,.14)+.38*voice(169,4,0,-89)
             value += .27*voice(153,4,.05,-68)+.32*voice(73,5,.029,8)+.21*voice(470,9,.18,-326)

@@ -71,7 +71,7 @@ public sealed partial class OriginComp
             !TriggerFeat("Boon of Fate",3600))return;
         roll.modifier+=10;
         roll.effect+=" · Fate";
-        Cue(BattleCue.Grace);
+        SpellBursts.AccentAt(Signature.Luck,Caster);
     }
     void FeatDefense(ref DamageInfo hit){
         if(!Active || LostTraining || hit.Amount<=0 || !hit.Def.ExternalViolenceFor(Caster))return;

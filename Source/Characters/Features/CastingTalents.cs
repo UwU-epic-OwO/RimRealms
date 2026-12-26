@@ -121,9 +121,13 @@ public sealed partial class OriginComp
         if(!absorbed && Active && dragonWard>0)BlockImpact(ref hit,ref absorbed,ref dragonWard,"Draconic ward");
         if(!absorbed && Active && arcaneWard>0)BlockImpact(ref hit,ref absorbed,ref arcaneWard,"Arcane Ward");
         if(absorbed || !Caster.Spawned || Caster.Faction!=Faction.OfPlayer || !RimDndMod.Included(Caster))return;
-        foreach(var cell in GenRadial.RadialCellsAround(Caster.Position,4,true)){
-            if(!cell.InBounds(Caster.Map))continue;
-            var p=cell.GetFirstPawn(Caster.Map);
+        var map=Caster.Map;
+        if(!ReactionSources.For(map).HasProjector)return;
+        int count=GenRadial.NumCellsInRadius(4);
+        for(int i=0;i<count;i++){
+            var cell=Caster.Position+GenRadial.RadialPattern[i];
+            if(!cell.InBounds(map))continue;
+            var p=cell.GetFirstPawn(map);
             if(p==null || p==Caster || p.Faction!=Caster.Faction || p.Downed)continue;
             var ally=p.GetComp<OriginComp>();
             if(ally?.arcaneWard>0 && ally.PathIs(C.Wizard,6,"Abjuration") && ally.Ready && !ally.AutoPaused){

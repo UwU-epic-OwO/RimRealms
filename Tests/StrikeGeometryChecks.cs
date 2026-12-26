@@ -51,13 +51,14 @@ public sealed partial class OriginComp
             var oldVictims=GenRadial.RadialCellsAround(center,rule.radius+1,true)
                 .Where(c=>c.InHorDistOf(center,rule.radius) && Visible(center,c));
             check(cells.SequenceEqual(old) && cells.ToHashSet().SetEquals(oldVictims),"Strike explosion and victim parity "+id);
-            if(StrikeAreaPoint(id) && AreaRule.For(id)==null)
+            if((StrikeAreaPoint(id) || id is "iceKnife" or "acidSplash" or "lightningArrow") && AreaRule.For(id)==null)
                 check(new SpellBursts(map).DiscTest(id,center,rule.radius,cells),
                     "Resolved strike burst reaches the edge without a pawn "+id);
         }
         check(StrikeEffectCells("fireStorm",center).SequenceEqual(AreaRule.FireStorm.Resolve(map,center).Cells),
             "Fire Storm preview matches impact");
         check(StrikeEffectCells("frostRay",center).SequenceEqual(new[]{center}),"Single target stays one cell");
+        new SpellBursts(map).CheckRaySigns(origin,center,StrikeCount("magicMissile",1),StrikeCount("magicMissile",9),check);
         var breath=StrikeEffectCells("dragonBreath",origin+new IntVec3(1,0,0));
         check(!StrikeGroundCast("dragonBreath") && StrikeConeOrLine("dragonBreath") &&
             breath.Contains(origin+new IntVec3(6,0,0)) && breath.Contains(origin+new IntVec3(3,0,3)) &&
@@ -87,5 +88,41 @@ public sealed partial class OriginComp
             check(ReferenceEquals(line,first) && line.SequenceEqual(new[]{center}) &&
                 released.SequenceEqual(snapshot),"Switching to a beam clears cone and preserves released cells");
         }
+    }
+}
+
+public sealed partial class SpellBursts
+{
+    internal void CheckRaySigns(IntVec3 origin,IntVec3 center,int normal,int high,Action<bool,string> check){
+        foreach(var (id,cue) in new[]{("magicMissile",BattleCue.Volley),("disintegrate",BattleCue.Rend),
+                 ("shockGrasp",BattleCue.Voltage),("chainLightning",BattleCue.Voltage),("tollDead",BattleCue.Knell)}){
+            string name=CombatFeedback.Style(cue).sound;
+            check(RaySound(id,OriginComp.StrikeFamily(id),false)==cue && DefDatabase<SoundDef>.GetNamedSilentFail(name)!=null,
+                "Directed spell cue "+id+" "+name);
+        }
+        check(RaySound("disintegrate",DamageFamily.Force,true)==BattleCue.Block &&
+            RaySound("magicMissile",DamageFamily.Force,true)==BattleCue.Block,
+            "Negated ray and shielded missiles scatter without a damage cue");
+        var from=origin.ToVector3Shifted();
+        var to=center.ToVector3Shifted();
+        var sounds=CombatFeedback.SoundSequence;
+        RaySign("magicMissile",DamageFamily.Force,from,to,1,normal,true);
+        RaySign("magicMissile",DamageFamily.Force,from,to,9,high,true);
+        check(CombatFeedback.SoundSequence==sounds+2,"One sound per missile cast, including upcast");
+        // The geometry suite can run before the camera reaches the test site.
+        if(!Find.CameraDriver.CurrentViewRect.Contains(center))return;
+        check(rays.Count==2 && rays[0].Count==3 && rays[1].Count==11 && rays[1].Life>rays[0].Life,
+            "One visible strand per missile and longer afterglow at rank nine");
+        RaySign("chainLightning",DamageFamily.Lightning,from,to,6,1,true);
+        for(int i=0;i<50;i++)RaySign("chainLightning",DamageFamily.Lightning,to,from,6,1,false);
+        check(rays.Count==RayLimit && CombatFeedback.SoundSequence==sounds+3,"Bounded silent secondary forks");
+        RaySign("disintegrate",DamageFamily.Force,from,to,6,1,true,true);
+        check(rays[^1].Stopped && CombatFeedback.SoundSequence==sounds+4,"A resisted discharge suppresses the generic school chime");
+        RaySign("disintegrate",DamageFamily.Force,from,IntVec3.Invalid.ToVector3Shifted(),6,1,true);
+        check(rays[^1].Stopped && CombatFeedback.SoundSequence==sounds+4,
+            "No strike feedback at invalid destination");
+        for(int i=0;i<rays.Count;i++)rays[i]=rays[i] with {Tick=GenTicks.TicksGame-60};
+        DrawRays(false);
+        check(rays.Count==0,"Remove expired ray graphics even off map");
     }
 }

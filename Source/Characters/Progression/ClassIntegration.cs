@@ -45,6 +45,7 @@ public sealed partial class OriginComp
         EndConcentration();
         HandlerLost();
         RestoreClassRecord(null);
+        SetPlan(null);
         adventurerLevel=0;
         extraTechniques=null;
         favoriteTechnique=-1;
@@ -82,7 +83,9 @@ public sealed partial class OriginComp
     internal int Today => GenTicks.TicksGame/60000==xpDay ? xpToday : 0;
     void ExposeClass()
     {
+        ExposePlan();
         Scribe_Values.Look(ref adventurerLevel,"rrAdventurerLevel");
+        if(adventurerLevel>0)Scribe_Values.Look(ref raidSiege,"rrSiegeCaster");
         if(adventurerLevel>0)Scribe_Values.Look(ref preparedRaidCap,"rrPreparedRaidCap",-1);
         Scribe_Values.Look(ref raidStunSafeUntil,"rrRaidStunSafe");
         ExposeSoul();
@@ -141,6 +144,7 @@ public sealed partial class OriginComp
     }
     internal void Invalidate()
     {
+        if(parent?.Map is Map map)map.GetComponent<ReactionSources>()?.Dirty();
         if(SetupControls.BodyHealth)SyncBody();
         foreach(var stat in Registry.Affected) stat.Worker.ClearCacheForThing(parent);
         StatDefOf.MarketValue.Worker.ClearCacheForThing(parent);
@@ -276,6 +280,7 @@ public sealed partial class OriginComp
         CheckRest();
         TickHeroes();
         if(!CanAdvance || Capped || Caster.Downed || Caster.InMentalState || !Caster.Awake()) return;
+        if(FollowPlan && Earned)AutoPlan();
         int tick=GenTicks.TicksGame;
         bool fighting=tick-creditTick<=250 || (Caster.LastAttackTargetTick>0 &&
             tick-Caster.LastAttackTargetTick<250 && Caster.LastAttackedTarget.Thing is Pawn enemy &&
@@ -325,10 +330,11 @@ public sealed partial class OriginComp
         bool wasReady=Earned;
         if(combat)combatToday+=delta; else xpToday+=delta;
         Build.XP=(int)Math.Min(int.MaxValue,(long)Build.XP+delta);
-        if(!wasReady && Earned)
+        if(!wasReady && Earned && !FollowPlan)
             Messages.Message(DisplayText.Get(Caster.LabelShortCap+" can gain a class level."),Caster,MessageTypeDefOf.PositiveEvent,false);
     }
-    internal void OpenPlanner() => Find.WindowStack.Add(new ClassWindow(this));
+    internal void OpenPlanner() => Find.WindowStack.Add(HasPlan && CurrentPlan?.route.Level>Build.Level
+        ?new BuildPlanWindow(this):new ClassWindow(this));
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {
         foreach(var trans in TransmutationCommands())yield return trans;

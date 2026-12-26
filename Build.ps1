@@ -29,10 +29,13 @@ $src = (Get-ChildItem (Join-Path $PSScriptRoot 'Source') -Recurse -Filter *.cs |
 if ($Smoke) {
     $src += Join-Path $PSScriptRoot 'Tests\ServantSleepChecks.cs'
     $src += Join-Path $PSScriptRoot 'Tests\TrainingDummyChecks.cs'
+    $src += Join-Path $PSScriptRoot 'Tests\BuildPlanChecks.cs'
     $src += Join-Path $PSScriptRoot 'Tests\StatusAVChecks.cs'
     $src += Join-Path $PSScriptRoot 'Tests\ConditionAVChecks.cs'
     $src += Join-Path $PSScriptRoot 'Tests\DefenseAVChecks.cs'
     $src += Join-Path $PSScriptRoot 'Tests\FocusTransferChecks.cs'
+    $src += Join-Path $PSScriptRoot 'Tests\RaidMagicChecks.cs'
+    $src += Join-Path $PSScriptRoot 'Tests\MageFight.cs'
     $src += Join-Path $PSScriptRoot 'Tests\GameProbe.cs'
     $src += Join-Path $PSScriptRoot 'Tests\HealthLayoutChecks.cs'
     $src += Join-Path $PSScriptRoot 'Tests\AreaPilot.cs'

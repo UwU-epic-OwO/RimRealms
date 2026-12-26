@@ -15,6 +15,33 @@ namespace RimDND;
 // issued by the test driver, and reporting are outside the tick measurements.
 public sealed partial class OriginComp
 {
+    // Isolate mod-side costs on one frozen map. Invoke the real damage hook
+    // without committing injuries. The live raid below still tests full ticks.
+    static void FixedCosts(List<Pawn> home,List<Pawn> raid,Action<bool,string> check,Action<string> log){
+        var all=home.Concat(raid).Select(p=>p.GetComp<OriginComp>()).ToArray();
+        void Time(string label,int count,Action<int> run){
+            var sw=new Stopwatch();
+            for(int i=0;i<50;i++)run(i);
+            for(int round=0;round<3;round++){
+                long before=GC.GetAllocatedBytesForCurrentThread();
+                sw.Restart();
+                for(int i=0;i<count;i++)run(i);
+                sw.Stop();
+                long bytes=GC.GetAllocatedBytesForCurrentThread()-before;
+                log($"Fixed {label} {count} calls {sw.Elapsed.TotalMilliseconds*1000/count:F3} us/call {bytes/(double)count:F1} B/call");
+            }
+        }
+        var mage=raid[25].GetComp<OriginComp>();
+        int safe=0;
+        Time("blast",500,i=>{if(mage.SafeRaidBlast("fireball",home[i%15].Position))safe++;});
+        Time("damage",1000,i=>{
+            var hit=new DamageInfo(DamageDefOf.Bullet,12,.25f,-1,raid[i%100]);
+            all[i%30].PostPreApplyDamage(ref hit,out _);
+        });
+        Time("tick",13000,i=>all[i%130].CompTickInterval(1));
+        check(all.All(c=>c.Caster.Spawned && !c.Caster.Downed),"Fixed population retained all 130 pawns, safe checks "+safe);
+    }
+
     internal void RaidPerfChecks(Action<bool,string> check,Action<string> log){
         var map=Caster.Map;
         bool ordinary=GenCommandLine.CommandLineArgPassed("rrordinary");
@@ -71,6 +98,10 @@ public sealed partial class OriginComp
             check(home.Count(Standing)==30 && raid.Count(Standing)==100,"30 defenders and 100 pirates ready");
             check(home.Count(p=>p.GetComp<OriginComp>().Active)==(ordinary?0:30) &&
                 raid.Count(p=>p.GetComp<OriginComp>().Active)==(ordinary?0:20),"Expected class distribution");
+            if(GenCommandLine.CommandLineArgPassed("rrfixed")){
+                FixedCosts(home,raid,check,log);
+                return;
+            }
             LordMaker.MakeNewLord(Faction.OfPirates,new LordJob_AssaultColony(Faction.OfPirates,false,false,false,false,false),map,raid);
             log($"Raid stress seed={seed} ordinary={ordinary} center={center} tick={tm.TicksGame}");
             var times=new List<double>();

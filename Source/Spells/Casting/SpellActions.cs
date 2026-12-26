@@ -85,8 +85,10 @@ public sealed partial class OriginComp
         base.PostPostApplyDamage(dinfo,totalDamageDealt);
         if(totalDamageDealt>0)WakeFromControl();
         if(totalDamageDealt>0 && opportunitySource!=null && dinfo.Instigator==opportunitySource &&
-           !dinfo.Def.isRanged && !dinfo.Def.isExplosive)
+           !dinfo.Def.isRanged && !dinfo.Def.isExplosive){
             ApplyControl(Condition.Halted,120,opportunitySource);
+            if(Controlled(Condition.Halted))SpellBursts.AccentAt(Signature.Stop,Caster);
+        }
         if(totalDamageDealt>0 && dinfo.Instigator is Pawn attacker && attacker!=Caster &&
            dinfo.Def.armorCategory?.defName is "Sharp" or "Blunt" && dinfo.Weapon!=null && !dinfo.Def.isExplosive && !TypedResistance.IsSpellImpact(Caster,dinfo))
         {
@@ -156,7 +158,7 @@ public sealed partial class OriginComp
     // Existing wards were checked by Absorb. A new barrier must include this very impact.
     internal void ShieldHit(ref DamageInfo hit,ref bool absorbed,bool allowAuto)
     {
-        if (!allowAuto || absorbed || hit.Amount < 12 || !DirectImpact(hit) ||
+        if (!allowAuto || absorbed || hit.Amount < 12 || Mode("shield")==AutoMode.Off || !DirectImpact(hit) ||
             !Auto("shield",ShieldMinimum(hit.Amount),LastCastUse("shield",1)) || !RaiseShield(hit.Amount)) return;
         BlockImpact(ref hit,ref absorbed,ref spells.shield,"Shield");
     }
@@ -231,7 +233,8 @@ public sealed partial class OriginComp
             target??=Caster;
             if(!ValidBuffRecipient(id,target,automatic))return false;
         }
-        bool groundAttack=aimCell.HasValue && target==null && !automatic && !adventurer;
+        bool groundAttack=aimCell.HasValue && target==null && !automatic &&
+            (!adventurer || id=="meteorSwarm" || objectTarget is Building_Turret && StrikeProjectile(id));
         if(ProjectileAttack(id) && !automatic && !adventurer){
             if(objectTarget!=null){if(!ValidAttackObject(id,objectTarget))return false;}
             else if(target!=null){if(!ValidSpellTarget(target))return false;}

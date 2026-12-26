@@ -72,4 +72,52 @@
       </li>
     </subSounds>
   </SoundDef>
+  <SoundDef>
+    <defName>RimRealms_Volley</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>RimRealms/Volley</clipPath></li></grains>
+        <volumeRange>22~22</volumeRange>
+        <distRange>0~35</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>RimRealms_Rend</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>RimRealms/Rend</clipPath></li></grains>
+        <volumeRange>26~26</volumeRange>
+        <distRange>0~35</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>RimRealms_Knell</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>RimRealms/Knell</clipPath></li></grains>
+        <volumeRange>22~22</volumeRange>
+        <distRange>0~35</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>RimRealms_Voltage</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>RimRealms/Voltage</clipPath></li></grains>
+        <volumeRange>22~22</volumeRange>
+        <distRange>0~35</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
 </Defs>

@@ -43,11 +43,16 @@ internal static class SpellGeometry
     internal static List<IntVec3> Disc(Map map,IntVec3 center,float radius,bool rim=false,CellPolicy policy=CellPolicy.Exposed,List<IntVec3> buffer=null)
         => Radial(map,center,radius,rim,policy,false,default,buffer);
 
+    // Safety polls only inspect things. Empty cells cannot contribute an
+    // occupant, so defer the expensive sight ray until after the grid query.
+    internal static List<IntVec3> OccupiedDisc(Map map,IntVec3 center,float radius,List<IntVec3> buffer)
+        => Radial(map,center,radius,false,CellPolicy.Exposed,false,default,buffer,true);
+
     internal static List<IntVec3> Cone(Map map,IntVec3 start,IntVec3 aim,float radius,List<IntVec3> buffer=null)
         => Radial(map,start,radius,false,CellPolicy.Exposed,true,aim-start,buffer);
 
     // Preserve RimWorld's radial order for saves, fire rolls and target caps.
-    static List<IntVec3> Radial(Map map,IntVec3 origin,float radius,bool rim,CellPolicy policy,bool cone,IntVec3 direction,List<IntVec3> buffer){
+    static List<IntVec3> Radial(Map map,IntVec3 origin,float radius,bool rim,CellPolicy policy,bool cone,IntVec3 direction,List<IntVec3> buffer,bool occupiedOnly=false){
         int count=GenRadial.NumCellsInRadius(radius);
         buffer?.Clear();
         var cells=buffer??new List<IntVec3>(cone?count/4+4:count);
@@ -56,6 +61,7 @@ internal static class SpellGeometry
             if(cone && (offset==IntVec3.Zero || direction.x*offset.x+direction.z*offset.z <
                 Math.Abs(direction.x*offset.z-direction.z*offset.x)))continue;
             var cell=origin+offset;
+            if(occupiedOnly && (!cell.InBounds(map) || cell.GetThingList(map).Count==0))continue;
             if(rim && origin.InHorDistOf(cell,radius-1))continue;
             if(Reaches(map,origin,cell,policy))cells.Add(cell);
         }

@@ -25,6 +25,7 @@ public sealed class Options : ModSettings
     public bool pointBuy=true;
     public bool slaveClasses=true;
     public int raiderFrequency=2;
+    public bool showVisitorBuilds;
     public int enemyLevelPercent=100,enemyAbilityActivity=1,enemySpellCap=9;
     public int buyBudget=27;
     public ScoreAccess setupAccess=ScoreAccess.Unlimited,joinAccess=ScoreAccess.Once;
@@ -48,6 +49,7 @@ public sealed class Options : ModSettings
         forceSaves=source.forceSaves;lanceSaves=source.lanceSaves;legacySaves=source.legacySaves;
         slaveClasses=source.slaveClasses;
         raiderFrequency=source.raiderFrequency;
+        showVisitorBuilds=source.showVisitorBuilds;
         enemyLevelPercent=source.enemyLevelPercent;enemyAbilityActivity=source.enemyAbilityActivity;
         enemySpellCap=source.enemySpellCap;
         NormalizeEnemyOptions();
@@ -87,6 +89,7 @@ public sealed class Options : ModSettings
         Scribe_Values.Look(ref mappedFormsOnly,"rrMappedFormsOnly",false);
         Scribe_Values.Look(ref slaveClasses,"rrSlaveClasses",true);
         Scribe_Values.Look(ref raiderFrequency,"rrRaiderFrequency",2);
+        Scribe_Values.Look(ref showVisitorBuilds,"rrShowVisitorBuilds");
         raiderFrequency=Math.Clamp(raiderFrequency,0,3);
         Scribe_Values.Look(ref enemyLevelPercent,"rrEnemyLevelPercent",100);
         Scribe_Values.Look(ref enemyAbilityActivity,"rrEnemyAbilityActivity",1);

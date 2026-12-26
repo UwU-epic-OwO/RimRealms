@@ -137,7 +137,7 @@ public sealed partial class OriginComp
     {
         internal D half,immune;
         internal List<string> lines;
-        internal void Grant(D types,string name,bool immunity=false,string duration="permanent")
+        internal void Grant(D types,string name,bool immunity=false,string duration="Permanent")
         {
             if(immunity)immune|=types;
             else half|=types;

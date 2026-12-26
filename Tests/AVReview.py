@@ -40,7 +40,10 @@ def motion_hooks():
     hooks = {}
     for stem, text in CODE.items():
         for m in re.finditer(r'\b(Contact|Respond|MotionAt)\(\s*Motion\.(\w+)', text):
-            key = 'triggerDefensiveDuelist' if stem=='FeatEffects' and m[2]=='Bind' else MOTIONS[m[2]]
+            if stem=='StyleEffects' and m[2]=='Bind':
+                continue  # Silent guard pose. The Intercede accent carries the sound.
+            key = {('FeatEffects','Bind'):'triggerDefensiveDuelist', ('DivineReview','Slip'):'shadowDodge'}.get(
+                (stem,m[2]), MOTIONS[m[2]])
             hooks[key] = (stem, f"{location(stem,m.start())} {m[1]} {m[2]}",mapping.get(m[2],mapping['_']))
     accents = {
         'Song': ('inspire', 'Inspire'), 'Words': ('cutting', 'Discord'),
@@ -49,14 +52,59 @@ def motion_hooks():
         'Flash': ('wardingFlare', 'Flare'), 'Glory': ('gloryGuard', 'Flare'),
         'Mind': ('psiField', 'Block'), 'Step': ('windStep', 'Slip'),
         'Shift': ('tacticalShift', 'Haste'), 'Surge': ('surge', 'Haste'),
-        'Escape': ('cunning evade', 'Slip')
+        'Escape': ('cunning evade', 'Slip'),
+        'Critical': ('critical','Hammer'), 'Fatal': ('deathStrike','Ambush'),
+        'Mark': ('huntersMark','Glimpse'), 'PsychicBlade': ('psychicBlades','Turn'),
+        'PsiStrike': ('psiStrike','Block'), 'Stun': ('stunningStrike','Hammer'),
+        'CounterSong': ('counterSong', 'Inspire'), 'Aid': ('restoreBalance bendLuck cosmicOmen', 'Glimpse'),
+        'Tides': ('tides', 'Refraction'), 'Indomitable': ('indomitable', 'Bind'),
+        'Majesty': ('majestic', 'Flare'), 'Fey': ('beguilingDefense', 'Refraction'),
+        'Twist': ('beguilingTwist', 'Discord'), 'Charm': ('xwCharm', 'Discord'),
+        'SpellThief': ('spellThief', 'Refraction'), 'BladeSong': ('xwDefense', 'Inspire'),
+        'Intercede': ('styleIntercept styleProtect', 'Bind'), 'Opportunity': ('opportunity', 'native'),
+        'Polearm': ('triggerPolearmMaster', 'native'), 'WarCast': ('triggerWarCaster', 'cantrip'),
+        'Stop': ('triggerSentinel', 'Shackle'), 'Smite': ('paladinSmite', 'Flare'),
+        'Stone': ('rrGiantGift', 'Bind'), 'Thunder': ('rrGiantGift', 'Thunder'),
+        'Ember': ('rrGiantGift', 'Kindle'), 'Rime': ('rrGiantGift', 'Frost'),
+        'Tumble': ('rrGiantGift', 'Hammer'), 'Nimbus': ('oathPower', 'Flare'),
+        'Legend': ('oathPower', 'Glimpse'), 'Elder': ('oathPower', 'Heal'),
+        'Marid': ('oathPower', 'Gale'), 'Vengeance': ('oathPower', 'Roar'),
     }
+    shared = {('Luck','Luck'):('strokeOfLuck','Glimpse'), ('CasterFinish','Luck'):('peerlessSkill','Glimpse'),
+              ('FeatEffects','Luck'):('triggerBoonofFate','Glimpse'), ('CombatConditions','Mind'):('beguilingTwist','Block'),
+              ('HeroHunt','Mind'):('stunningStrike','Block'), ('Psionics','Stun'):('rendMind','Turn'),
+              ('BarbarianPaths','Flash'):('divineFury','Flare'), ('BarbarianPaths','Glory'):('zealPresence','Flare'),
+              ('BarbarianPaths','Tumble'):('roots','Hammer'), ('BarbarianPaths','Wind'):('godsHeal','Recover'),
+              ('MartialReview','Wind'):('survivor','Recover'), ('MartialReview','Hands'):('mercyHand wholeness','Heal'),
+              ('Disciplines','Hands'):('ultimateMercy','Heal'), ('GiantPowers','Hands'):('rrAngelicTouch','Heal')}
+    def add(key,stem,detail,cue):
+        if key in hooks:
+            _, old, played = hooks[key]
+            detail = old + ' + ' + detail
+            cue = ' '.join(dict.fromkeys((played+' '+cue).split()))
+        hooks[key] = (stem,detail,cue)
     for stem, text in CODE.items():
         for m in re.finditer(r'\bSpellBursts\.AccentAt\(([^;]+)\);', text):
             for name in re.findall(r'\bSignature\.(\w+)', m[1]):
-                keys, cue = accents[name]
+                keys, cue = shared.get((stem,name)) or accents[name]
                 for key in keys.split():
-                    hooks[key] = (stem, f"{location(stem,m.start())} AccentAt {name}", cue)
+                    add(key, stem, f"{location(stem,m.start())} AccentAt {name}", cue)
+    for stem, cases in {
+        'Disciplines': {'elementBurst':'Detonate IceDouble Venom'},
+        'DivineReview': {'turnDead':'Flare','dawnBurst':'Dawn','rootsOath':'Shackle','abjureFoes':'Discord'},
+    }.items():
+        where=location(stem,CODE[stem].index('SpellBursts.TechniqueArea('))
+        for key,cue in cases.items():
+            add(key,stem,where+' TechniqueArea',cue)
+    for key,stem,method,cue in [
+        ('rrGiantGift','GiantPowers','TravelBySpell','Refraction'),
+        ('treeStep','BarbarianPaths','TravelBySpell','Heal'), ('branches','BarbarianPaths','TravelBySpell','Heal'),
+        ('soulBlink','RogueFinish','TravelBySpell','Curse'), ('chargeBlink','MartialFinish','TravelBySpell','Refraction'),
+        ('xwStep','ExpansionWizard','TravelBySpell','Refraction'), ('shadowStep','Disciplines','SpellBursts.Manifest','Release'),
+        ('warBond','Disciplines','SpellBursts.Cross','Forge')
+    ]:
+        anchor = method + ('("' + key + '"' if method == 'TravelBySpell' else '(')
+        add(key,stem,location(stem,CODE[stem].index(anchor))+' '+method,cue)
     missing = (set(MOTIONS.values()) | {k for keys,_ in accents.values() for k in keys.split()}) - set(hooks)
     if missing:
         raise ValueError(f"Check removed motion hooks {sorted(missing)}")
@@ -131,6 +179,16 @@ def spells(path):
         if item['family']=='StrikeSpell' and item['target form']=='cell/pawn' and shape.startswith('disc') and key not in SPECIAL:
             stem = 'StrikeDiscs'
             goal = 'Compare one impact over bare ground and a crowd. Recheck every pulse and element.'
+        if key in {'iceKnife', 'acidSplash', 'lightningArrow'}:
+            stem = 'StrikeDiscs'
+            goal = 'One path to the center, one impact sound. Compare splash against the occupied cells.'
+        elif item['family']=='StrikeSpell' and stem=='StrikeSpells' and key!='dragonBreath':
+            stem = 'RaySigns'
+            goal = 'Trace discharge from source to target. Check resistance, invisible caster and single sound.'
+            if key in {'eldritch','magicMissile'}:
+                goal += ' Compare baseline, scaled strand count and shield interception.'
+            elif key in {'chainLightning','chromaticOrb'}:
+                goal += ' Link only the selected secondaries to the primary.'
         if item['family'] == 'Utility' and item['release'] == 'ground' and key not in SPECIAL:
             stem = 'UtilityGround'
         if item['family']=='Zone' and key!='prismWall' or key in {'grease','web','tentacles','cloudkill','daggers'}:

@@ -26,8 +26,7 @@ public sealed partial class OriginComp
             InCastPosition(id,dummy) && CastProblem(id,rank,true)==null;
         if(!CommitPointCast(id,rank,valid,out int effective))return false;
         if(StrikeSpell(id)){
-            StrikeTrace(Caster.Position,dummy,StrikeFamily(id),true);
-            PracticeStrike(dummy,id,id,effective,SpellDC(id));
+            PracticeStrike(dummy,id,id,effective,SpellDC(id),trace:true);
         }else{
             bool saved=PracticeSave(dummy,id,SpellDC(id));
             var point=new SpellBursts.PrayerPoint(dummy.Map,dummy.DrawPos);
@@ -68,8 +67,9 @@ public sealed partial class OriginComp
             return dummy.Measure(Caster,new DamageInfo(damage,SpellBalance.Damage(page,amount),pen,-1,Caster));
     }
 
-    void PracticeStrike(TrainingDummy dummy,string id,string effect,int rank,int dc){
+    void PracticeStrike(TrainingDummy dummy,string id,string effect,int rank,int dc,bool trace=false){
         bool saved=PracticeSave(dummy,id,dc);
+        if(trace)StrikeTrace(Caster.Position,dummy,StrikeFamily(id),true,id,rank,saved && StrikeNegated(id));
         if(id is "contagion" or "gustWind" or "elementalism" or "poisonSpray" or "sicknessRay")return;
         int amount=StrikeImpactAmount(id,rank,saved,null,false);
         if(amount<=0)return;

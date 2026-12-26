@@ -36,9 +36,11 @@ public sealed partial class OriginComp
     bool ShadowStep(IntVec3 cell){
         if(!PathIs(C.Monk,6,"Warrior of Shadow") || !ShadowCell(cell))return false;
         shadowReady=PowerTick+(build.Rank(C.Monk)>=11?180:360);
-        Transport(Caster,cell,!HostileAdventurer);
+        // A master may be hidden on arrival. Always respect the new cloak.
+        SpellBursts.Manifest(Caster,"shadowStep",closing:true);
+        DragonRiding.Teleport(Caster,cell,!HostileAdventurer);
         CloakAfterStep();
-        Cue(BattleCue.Dash);
+        SpellBursts.Manifest(Caster,"shadowStep",audible:false);
         return true;
     }
     bool UseUltimateMercy(Pawn target){
@@ -48,7 +50,7 @@ public sealed partial class OriginComp
         SpendCharge("focus",HandCapacity,5);
         SpendCharge("ultimateMercy",1);
         handHealReady=PowerTick+360;
-        Cue(BattleCue.Heal);
+        SpellBursts.AccentAt(Signature.Hands,target,Caster);
         return true;
     }
     ThingWithComps bondedBlade;
@@ -149,7 +151,8 @@ public sealed partial class OriginComp
         SafeCell(cell) && ShadowDark(cell) && GenSight.LineOfSight(Caster.Position,cell,Caster.Map,true);
     bool BurstTarget(Pawn p)=>ValidMartialUser && !CastingSpell && TrainedElement && build.Rank(C.Monk)>=6 &&
         burstReady<=PowerTick && p!=null && MartialEnemy(p,12) && InSight(Caster,p,12);
-    IEnumerable<Pawn> BurstVictims(IntVec3 center)=>GenRadial.RadialDistinctThingsAround(center,Caster.Map,3,true)
+    const int ElementBurstRadius=3;
+    IEnumerable<Pawn> BurstVictims(IntVec3 center)=>GenRadial.RadialDistinctThingsAround(center,Caster.Map,ElementBurstRadius,true)
         .OfType<Pawn>().Where(x=>x.HostileTo(Caster) && !x.Downed && !x.Dead &&
             (center==x.Position || GenSight.LineOfSight(center,x.Position,Caster.Map,true)));
     bool AutoBurst(){
@@ -168,7 +171,7 @@ public sealed partial class OriginComp
         burstReady=PowerTick+360;
         var center=p.Position;
         int power=12+build.Rank(C.Monk);
-        Cue(BattleCue.Strike);
+        SpellBursts.TechniqueArea(Caster,"elementBurst",center,ElementBurstRadius,elementIndex);
         foreach(var foe in BurstVictims(center).ToArray()){
             int dealt=SaveDamage(foe,Ability.DEX,power,DisciplineSave(foe,Ability.DEX,"Elemental Burst"));
             if(dealt>0)PrayerHit(foe,"elementBurst",ElementWound,dealt);
@@ -187,7 +190,7 @@ public sealed partial class OriginComp
             GenSpawn.Spawn(bondedBlade,source,Caster.Map);
             return false;
         }
-        Cue(BattleCue.Dash);
+        SpellBursts.Cross(Caster.Map,source,bondedBlade.Position,"warBond",true);
         return true;
     }
     internal bool ConcealedAssassin=>disguiseUntil>PowerTick && Caster.LastAttackTargetTick<=disguiseStart &&

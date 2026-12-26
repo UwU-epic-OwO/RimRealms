@@ -39,8 +39,8 @@ public sealed partial class OriginComp
         athleteUntil=PowerTick+180;
         if(Fighter>=10)heroicUntil=PowerTick+360;
         Invalidate();
-        Cue(BattleCue.Strike);
-        if(announce && victim.Spawned)MoteMaker.ThrowText(victim.DrawPos,victim.Map,DisplayText.Get("Critical!"));
+        SpellBursts.AccentAt(Signature.Critical,victim,audible:announce);
+        if(announce)victim.GetComp<OriginComp>()?.MartialLabel("Critical!");
     }
     double ReviewFactor(string stat,StatNotes notes=null){
         double Term(string name,double value){notes?.Multiply(name,value);return value;}
@@ -68,7 +68,7 @@ public sealed partial class OriginComp
             !PathIs(C.Fighter,18,"Champion") || !Ready || Caster.health.summaryHealth.SummaryHealthPercent>.5f)return;
         if(HealWounds(Caster,Math.Max(1,5+SaveMod(Ability.CON)))){
             survivorReady=PowerTick+360;
-            Cue(BattleCue.Heal);
+            SpellBursts.AccentAt(Signature.Wind,Caster);
         }
     }
 
@@ -98,7 +98,7 @@ public sealed partial class OriginComp
     void DeathStrike(Pawn victim,ref DamageInfo hit){
         if(!deathOn || !PathIs(C.Rogue,17,"Assassin") || RogueSave(victim,Ability.CON,"Death Strike"))return;
         hit.SetAmount(hit.Amount*2);
-        Cue(BattleCue.Impact);
+        SpellBursts.AccentAt(Signature.Fatal,victim);
     }
     static readonly Dictionary<string,string> CunningModes=new(){
         ["Off"]="Keep your Sneak Attack damage.",
@@ -173,7 +173,7 @@ public sealed partial class OriginComp
         if(!(Physician && p.GetComp<OriginComp>()?.CleanTouch(false)==true) && !healed)return false;
         SpendCharge(HandPool,HandCapacity);
         handHealReady=PowerTick+360;
-        Cue(BattleCue.Heal);
+        SpellBursts.AccentAt(Signature.Hands,p,Caster);
         return true;
     }
     bool AutoReview(){

@@ -21,7 +21,7 @@ public sealed partial class OriginComp
     }
 }
 
-internal enum BattleCue { Focus,Kindle,Cast,Impact,Raise,Block,Break,Guard,Parry,Strike,Dash,Grace,Heal,Fury,Haste,Release,Frost,Storm,Venom,Forge,Creation,Freeze,Resume,Detonate,Curse,Prism,Ray,Refraction,IceDouble,ClockTick,ClockTock,Thunder,Drone,Reap,Vision,Exhale,Gale,FireStorm,Descent,FlameStrike,Dawn,Sunburst,Infall,Bombardment,Slip,Bind,Turn,Ambush,Hammer,Roar,Flurry,Unfold,Glimpse,Undertone,Temper,MeteorShard,Shackle,Drag,Sever,Inspire,Discord,Flare,Recover }
+internal enum BattleCue { Focus,Kindle,Cast,Impact,Raise,Block,Break,Guard,Parry,Strike,Dash,Grace,Heal,Fury,Haste,Release,Frost,Storm,Venom,Forge,Creation,Freeze,Resume,Detonate,Curse,Prism,Ray,Refraction,IceDouble,ClockTick,ClockTock,Thunder,Drone,Reap,Vision,Exhale,Gale,FireStorm,Descent,FlameStrike,Dawn,Sunburst,Infall,Bombardment,Slip,Bind,Turn,Ambush,Hammer,Roar,Flurry,Unfold,Glimpse,Undertone,Temper,MeteorShard,Shackle,Drag,Sever,Inspire,Discord,Flare,Recover,Volley,Rend,Voltage,Knell }
 
 // No gameplay timers or charges live here. Each cue uses Core assets, including on a DLC-free install.
 internal static partial class CombatFeedback
@@ -29,6 +29,10 @@ internal static partial class CombatFeedback
     static readonly Color Ice=new(.25f,.84f,1f),Gold=new(1f,.78f,.24f),Ember=new(1f,.29f,.05f),
         Mint=new(.22f,1f,.65f),Violet=new(.71f,.5f,1f);
     internal static (string sound,Color tint,float size,int sparks,float volume,float pitch) Style(BattleCue cue)=>cue switch {
+        BattleCue.Volley=>("RimRealms_Volley",Violet,0,0,1,1),
+        BattleCue.Rend=>("RimRealms_Rend",Mint,0,0,1,1),
+        BattleCue.Voltage=>("RimRealms_Voltage",Ice,0,0,1,1),
+        BattleCue.Knell=>("RimRealms_Knell",Violet,0,0,1,1),
         BattleCue.Shackle=>("RimRealms_Shackle",Ice,0,0,1,1),
         BattleCue.Drag=>("RimRealms_Drag",Violet,0,0,1,1),
         BattleCue.Sever=>("RimRealms_Sever",Violet,0,0,1,1),

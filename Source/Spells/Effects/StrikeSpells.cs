@@ -130,17 +130,11 @@ public sealed partial class OriginComp
         }
         if(step!=p.Position)Transport(p,step);
     }
-    static void StrikeTrace(IntVec3 source,Thing target,D type,bool sound)=>StrikeBeam(source.ToVector3Shifted(),target.DrawPos,target.Map,type,sound);
-    static void StrikeBeam(Vector3 start,Vector3 end,Map map,D type,bool sound){
-        var beam=FleckMaker.GetDataStatic((start+end)*.5f,map,FleckDefOf.LightningGlow,1f);
-        beam.instanceColor=type switch{
-            D.Fire=>new(1,.32f,.08f),D.Cold=>new(.36f,.9f,1),D.Lightning=>new(.68f,.74f,1),
-            D.Acid or D.Poison or D.Piercing=>new(.5f,.95f,.16f),D.Radiant=>new(1,.88f,.32f),
-            D.Necrotic=>new(.67f,.22f,.88f),D.Psychic=>new(1,.4f,.72f),_=>new(.36f,.93f,.82f)};
-        beam.rotation=(end-start).AngleFlat();
-        beam.exactScale=new Vector3(.16f,1f,(end-start).magnitude);
-        map.flecks.CreateFleck(beam);
-        CombatFeedback.Play(StrikeCue(type),end,map,sound);
+    void StrikeTrace(IntVec3 source,Thing target,D type,bool sound,string id=null,int rank=0,bool stopped=false){
+        if(target is Pawn p && p.GetComp<OriginComp>()?.ShowMotion!=true)return;
+        var to=target.DrawPos;
+        var from=source==Caster.Position?ShowMotion?Caster.DrawPos:to:source.ToVector3Shifted();
+        target.Map.GetComponent<SpellBursts>().RaySign(id,type,from,to,rank,StrikeCount(id,rank),sound,stopped);
     }
     static BattleCue StrikeCue(D type)=>type switch{
             D.Fire=>BattleCue.Impact,D.Cold=>BattleCue.Frost,D.Lightning or D.Thunder=>BattleCue.Storm,
@@ -299,13 +293,15 @@ public sealed partial class OriginComp
             selected=="shatter"?D.Thunder:StrikeFamily(selected));
         // Point bursts own their one impact cue, including on bare ground.
         // Projectile jumps still trace each of the actual victims separately.
-        bool disc=area==null && StrikeAreaPoint(id);
+        bool splash=id is "iceKnife" or "acidSplash" or "lightningArrow";
+        bool disc=area==null && (StrikeAreaPoint(id) || splash);
         if(disc)map.GetComponent<SpellBursts>().StrikeDisc(id,center,rule.radius,areaCells,selected);
-        bool audible=true;
-        if(p==null && StrikeProjectile(id)){
+        bool audible=!disc;
+        if(splash || p==null && StrikeProjectile(id)){
             string beamEffect=id=="prismSpray"?OrbType():selected;
             D beamType=beamEffect=="shatter"?D.Thunder:StrikeFamily(beamEffect);
-            StrikeBeam(Caster.DrawPos,center.ToVector3Shifted(),map,beamType,true);
+            var to=center.ToVector3Shifted();
+            map.GetComponent<SpellBursts>().RaySign(id,beamType,ShowMotion?Caster.DrawPos:to,to,rank,StrikeCount(id,rank),audible);
             audible=false;
         }
         // Reuse the resolved cells, including delayed pulses. A ground projectile
@@ -323,14 +319,16 @@ public sealed partial class OriginComp
             D type=effect=="shatter"?D.Thunder:StrikeFamily(effect);
             DamageDef injury=StrikeInjury(type);
             var c=q.GetComp<OriginComp>();
-            if(area==null && !directional && !disc)StrikeTrace(q==p?Caster.Position:center,q,type,audible);
+            bool blocked=id=="magicMissile" && c?.Shielded==true;
+            bool saved=!blocked && rule.save.HasValue && SpellSaved(id,q,false,dc);
+            bool negates=StrikeNegated(id);
+            if(area==null && !directional && !disc)
+                StrikeTrace(q==p?Caster.Position:center,q,type,audible,id,rank,blocked || saved && negates);
             audible=false;
-            if(id=="magicMissile" && c?.Shielded==true){
+            if(blocked){
                 c.MartialLabel("Shield");
                 continue;
             }
-            bool saved=rule.save.HasValue && SpellSaved(id,q,false,dc);
-            bool negates=StrikeNegated(id);
             if(saved && negates)continue;
             if(id is "gustWind" or "elementalism"){
                 if(!saved){

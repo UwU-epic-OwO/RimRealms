@@ -277,6 +277,7 @@ internal sealed class RulesPanel
                                 OriginComp.ApplySlaveRule();
                         },true));
                 }
+                Toggle("RRHelp_showVisitorBuilds","RR_VisitorShow".Translate(),ref o.showVisitorBuilds);
                 o.raiderFrequency=Select("RRHelp_raiderFrequency","Adventurers among eligible raiders",o.raiderFrequency,"Off","1 in 10","1 in 5","Half");
                 Note("Small raids are exempt. Adventurers scale with the strongest classed adults on the map, within the raid budget.");
                 int levels=o.enemyLevelPercent switch{75=>0,125=>2,150=>3,_=>1};

@@ -104,9 +104,19 @@ public sealed partial class OriginComp
         foreach(var b in boons)if(BenefitActive(b))
             yield return (Pages[DivineIndex(b.id)].name+(b.id=="enhance"?" · "+(Ability)b.option:b.id=="enlarge"?b.option==1?" · smaller":" · larger":""),b.end);
     }
+    bool PhaseDestination(IntVec3 cell){
+        // Raid path danger and permitted work areas aren't physical barriers.
+        var map=Caster.Map;
+        if(!cell.InBounds(map) || SealedArrival(map,cell))return false;
+        return HostileAdventurer
+            ? cell.Standable(map) && cell.GetEdifice(map)==null && !cell.Fogged(map) &&
+              !cell.ContainsStaticFire(map) && cell.GetFirstPawn(map)==null &&
+              !cell.GetThingList(map).Exists(t=>t is Building_Trap)
+            : SafeCell(cell);
+    }
     bool CanPhaseTo(IntVec3 cell)=>Ready && Caster.Spawned && !CastingSpell && !InAntimagic && HasBoon("ethereal") &&
         !DragonRiding.Riding(Caster) && Caster.carryTracker?.CarriedThing==null && cell!=Caster.Position &&
-        cell.InBounds(Caster.Map) && Caster.Position.InHorDistOf(cell,8f) && SafeCell(cell);
+        cell.InBounds(Caster.Map) && Caster.Position.InHorDistOf(cell,8f) && PhaseDestination(cell);
     void PhaseTo(IntVec3 cell){
         if(!CanPhaseTo(cell))return;
         Cue(BattleCue.Refraction);

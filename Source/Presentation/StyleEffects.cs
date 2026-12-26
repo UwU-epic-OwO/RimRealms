@@ -79,7 +79,7 @@ public sealed partial class OriginComp
             if(!cell.InBounds(Caster.Map))continue;
             var candidate=cell.GetFirstPawn(Caster.Map);
             if(candidate==null || candidate.Faction!=Caster.Faction || candidate.GetComp<OriginComp>() is not OriginComp c ||
-                !c.Active || !InSight(candidate,Caster,1.5f))continue;
+                !c.Active || !(c.interceptStyle && c.Build.HasStyle("Interception") || c.protectStyle && c.Build.HasStyle("Protection")) || !InSight(candidate,Caster,1.5f))continue;
             float block=c.GuardBlock(hit.Amount);
             if(block<=best)continue;
             best=block;
@@ -89,7 +89,8 @@ public sealed partial class OriginComp
         if(guard==null)return;
         guard.reactionUntil=PowerTick+360;
         hit.SetAmount(Math.Max(0,hit.Amount-best));
-        guard.Cue(BattleCue.Guard);
-        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get($"Guard −{best:0.#}"));
+        guard.Respond(Motion.Bind,attacker,false);
+        SpellBursts.AccentAt(Signature.Intercede,Caster,guard.Caster);
+        MartialLabel($"Guard −{best:0.#}");
     }
 }

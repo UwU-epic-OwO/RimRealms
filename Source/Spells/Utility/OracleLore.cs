@@ -97,6 +97,7 @@ public sealed partial class OriginComp
             Messages.Message(DisplayText.Get("Your subject resists the vision."),Caster,MessageTypeDefOf.RejectInput,false);
             return;
         }
+        ScoutBuild(target);
         CameraJumper.TryJumpAndSelect(target);
         Messages.Message(DisplayText.Get(OracleLife(target)),target,MessageTypeDefOf.NeutralEvent,false);
     }

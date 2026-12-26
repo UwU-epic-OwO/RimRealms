@@ -62,8 +62,8 @@ public sealed partial class OriginComp
         thief.reactionUntil=PowerTick+360;
         thief.spellThiefDue=PowerTick+SlotDay;
         if(thief.spells?.Used(rank)>0)thief.spells.returns[rank].RemoveAt(0);
-        thief.Cue(BattleCue.Block);
-        MoteMaker.ThrowText(target.DrawPos,target.Map,DisplayText.Get("Spell Thief"));
+        SpellBursts.AccentAt(Signature.SpellThief,target,Caster);
+        thief.MartialLabel("Spell Thief");
         return true;
     }
 
@@ -166,7 +166,7 @@ public sealed partial class OriginComp
             foreach(var ally in Caster.Map.mapPawns.SpawnedPawnsInFaction(Caster.Faction))
                 if(ally.Position.InHorDistOf(Caster.Position,4f) && ally.GetComp<OriginComp>() is OriginComp c)
                     c.holyEnd=Math.Max(c.holyEnd,PowerTick+360);
-        if(before==CombatFeedback.SoundSequence)Cue(BattleCue.Strike);
+        SpellBursts.AccentAt(Signature.Smite,target,audible:before==CombatFeedback.SoundSequence);
         SpellHit(target,"smite",new DamageInfo(RadiantDamage,SmitePower(target),.5f,-1,Caster));
     }
 }

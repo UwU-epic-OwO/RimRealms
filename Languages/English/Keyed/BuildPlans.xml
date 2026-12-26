@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_Plans>Build plans</RR_Plans>
+  <RR_PlanChoiceLeft>{0} choice remaining</RR_PlanChoiceLeft>
+  <RR_PlanChoicesLeft>{0} choices remaining</RR_PlanChoicesLeft>
+  <RR_PlanForecast>Click a feature for details. Changes to later rows only preview classes.</RR_PlanForecast>
+  <RR_PlanTitle>{0}   /   Build plans</RR_PlanTitle>
+  <RR_PlanState>Current level {0}   ·   Planned through level {1}</RR_PlanState>
+  <RR_PlanAdd>Plan level {0}   ›</RR_PlanAdd>
+  <RR_PlanDraft>Planning only   ·   No XP spent</RR_PlanDraft>
+  <RR_PlanPreview>Planned level</RR_PlanPreview>
+  <RR_PlanHelp>Plan one level at a time. Loading a preset switches off auto-leveling and preserves earned levels.</RR_PlanHelp>
+  <RR_PlanOn>Auto-level   ·   On</RR_PlanOn>
+  <RR_PlanOff>Auto-level   ·   Off</RR_PlanOff>
+  <RR_PlanAutoHelp>Take the first level yourself. After that, automatically spend earned XP on this plan while awake, undrafted and able to act. Stops at the last planned level or if a choice becomes invalid.</RR_PlanAutoHelp>
+  <RR_PlanLevels>Levels</RR_PlanLevels>
+  <RR_PlanPoints>Ability points</RR_PlanPoints>
+  <RR_PlanBook>Spell priorities</RR_PlanBook>
+  <RR_PlanLibrary>Colony presets</RR_PlanLibrary>
+  <RR_PlanLibraryHelp>Name this plan to save a copy. Select a preset and load it onto a pawn with matching choices.</RR_PlanLibraryHelp>
+  <RR_PlanEmpty>No saved presets</RR_PlanEmpty>
+  <RR_PlanSave>Save</RR_PlanSave>
+  <RR_PlanLoad>Load</RR_PlanLoad>
+  <RR_PlanDelete>Delete</RR_PlanDelete>
+  <RR_PlanSaved>Saved “{0}” for this colony.</RR_PlanSaved>
+  <RR_PlanReplace>Replace the preset “{0}”? Pawns using a previous copy keep their own plans.</RR_PlanReplace>
+  <RR_PlanLoaded>Loaded “{0}”. Take the next level when ready.</RR_PlanLoaded>
+  <RR_PlanLoadPrompt>Replace this pawn’s plan with “{0}” and turn off auto-leveling? Existing levels stay intact.</RR_PlanLoadPrompt>
+  <RR_PlanDeletePrompt>Delete “{0}” from the colony library? Assigned copies stay intact.</RR_PlanDeletePrompt>
+  <RR_PlanBack>‹   Planner</RR_PlanBack>
+  <RR_PlanReset>Reset plan</RR_PlanReset>
+  <RR_PlanResetPrompt>Clear future levels, spell priorities and automatic leveling for this pawn? Current levels and colony presets stay intact.</RR_PlanResetPrompt>
+  <RR_PlanConflict>Check existing choices and ability caps. Complete any pending choices or reset the plan to start from the current build.</RR_PlanConflict>
+  <RR_PlanRecruit>Use the regular planner to resolve the free recruitment rebuild before following a plan.</RR_PlanRecruit>
+  <RR_PlanWait>Wait until awake, undrafted, in normal form and finished casting.</RR_PlanWait>
+  <RR_PlanXP>Earn {0} more XP to take the next planned level.</RR_PlanXP>
+  <RR_PlanAdvance>Take level {0}</RR_PlanAdvance>
+  <RR_PlanAdvanceEmpty>No next level</RR_PlanAdvanceEmpty>
+  <RR_PlanAdvanceHelp>Commit one planned level with earned XP. Applies planned ability points and spell priorities. The first level is free.</RR_PlanAdvanceHelp>
+  <RR_PlanTrim>Undo last level</RR_PlanTrim>
+  <RR_PlanStart>Choose Plan level 1 to start with the normal class and feat choices. Add more levels before earning XP, then take the first level here. You can also load a colony preset.</RR_PlanStart>
+  <RR_PlanTaken>Taken</RR_PlanTaken>
+  <RR_PlanFuture>Planned</RR_PlanFuture>
+  <RR_PlanNoChoice>Class progression</RR_PlanNoChoice>
+  <RR_PlanPointsHelp>{0} points left in the plan. Assign them in order or leave them for the character sheet. An ability cap can pause automatic leveling.</RR_PlanPointsHelp>
+  <RR_PlanNone>No points assigned</RR_PlanNone>
+  <RR_PlanUndoPoint>Undo last planned point</RR_PlanUndoPoint>
+  <RR_PlanBookHelp>Select spells in priority order. Each planned level prepares available choices within class limits, replacing lower priorities if necessary. Always-prepared spells remain free.</RR_PlanBookHelp>
+  <RR_PlanCopyBook>Add prepared spells</RR_PlanCopyBook>
+  <RR_PlanCopyHelp>Append this pawn’s prepared spells and chosen cantrips to the priority list.</RR_PlanCopyHelp>
+  <RR_PlanNoPages>No matching spells. Add a spellcasting level or change your search.</RR_PlanNoPages>
+  <RR_PlanGained>{0} followed the plan and reached level {1} with a rank in {2}.</RR_PlanGained>
+  <RR_PlanPaused>Automatic leveling paused for {0}. Check the build plan and ability caps.</RR_PlanPaused>
+</LanguageData>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_VisitorShow>Always show full class details for visitors and enemies</RR_VisitorShow>
+  <RRHelp_showVisitorBuilds>When you select a visitor, prisoner or enemy, you can see their class and level. Turn this on to see subclasses, feats and prepared spells in the Attributes tab without scouting. Turning it off preserves information your colony discovered through Know Your Enemy, Arcane Eye, Clairvoyance, Legend Lore or Scrying.</RRHelp_showVisitorBuilds>
+  <RR_VisitorDetails>Class details</RR_VisitorDetails>
+  <RR_VisitorHint>Use Know Your Enemy on a visible foe or scout this adventurer with Arcane Eye, Clairvoyance, Legend Lore or Scrying. Your colony will remember their class details. You can also reveal all builds in World rules under World &amp; creatures.</RR_VisitorHint>
+  <RR_VisitorKnown>View this adventurer’s subclasses, feats and prepared spells. Hover over a feat or spell for its effects.</RR_VisitorKnown>
+  <RR_VisitorClasses>Classes and subclasses</RR_VisitorClasses>
+  <RR_VisitorFeats>Feats and boons</RR_VisitorFeats>
+  <RR_VisitorSpells>Prepared spells and cantrips</RR_VisitorSpells>
+</LanguageData>

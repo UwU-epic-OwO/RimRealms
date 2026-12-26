@@ -131,6 +131,7 @@ public sealed partial class GameProbe : GameComponent
                 var pawn=Find.CurrentMap.mapPawns.FreeColonistsSpawned.First(p=>p.drafter!=null && !p.Downed);
                 var c=pawn.GetComp<OriginComp>();
                 if(frames>=10)foreach(var w in Find.WindowStack.Windows.Where(w=>w.layer==WindowLayer.Dialog && w.GetType().Name.Contains("Faction")).ToArray())w.Close(false);
+                if(GenCommandLine.CommandLineArgPassed("rrplans")){PlanFrame(c,Check,Report,Shot);return;}
                 if(frames==15)c.ProbeSupportSheet(Check,Report);
                 if(frames==25)Shot("Vanilla");
                 if(frames==30)InspectPaneUtility.OpenTab(typeof(ITab_Pawn_Health));
@@ -156,6 +157,7 @@ public sealed partial class GameProbe : GameComponent
                     catch(Exception e){Report(test.Method.Name+" FAIL "+e);}
                 }
                 if(GenCommandLine.CommandLineArgPassed("rrsupport")){
+                    Run(worker.ProbeBuildPlans);
                     Run(worker.ProbeTrainingDummy);
                     Run(worker.ProbeServantSleep);
                 }else{
@@ -497,6 +499,17 @@ public sealed partial class GameProbe : GameComponent
                     if(travel)expedition.FinishBestiaryCaravanChecks(Check,Report);
                     foreach(var msg in Log.Messages.Where(m=>m.type==LogMessageType.Error).Take(8))Report("Error "+msg.text.Substring(0,Math.Min(300,msg.text.Length)));
                     Report("Bestiary complete");
+                    UnityEngine.Application.Quit();
+                }
+                return;
+            }
+            if(GenCommandLine.CommandLineArgPassed("rrraidmagic") || GenCommandLine.CommandLineArgPassed("rrmagefight")){
+                if(frames==14){
+                    Find.TickManager.Pause();
+                    var test=Find.CurrentMap.mapPawns.FreeColonistsSpawned.First(p=>p.Awake()).GetComp<OriginComp>();
+                    if(GenCommandLine.CommandLineArgPassed("rrmagefight"))test.MageFight(Check,Report);
+                    else test.RaidMagicChecks(Check,Report);
+                    Report("Mage tactics complete");
                     UnityEngine.Application.Quit();
                 }
                 return;

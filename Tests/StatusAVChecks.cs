@@ -18,7 +18,8 @@ internal static partial class CombatFeedback
 
 public sealed partial class GameProbe
 {
-    static readonly string[] statusScenes={"plate","shield","life","ward","haste","bless","hold","slow","bane","song","hands","wind","words","surge","step","shift","psi","flare"};
+    static readonly string[] statusScenes={"plate","shield","life","ward","haste","bless","hold","slow","bane","song","hands","wind","words","surge","step","shift","psi","flare",
+        "aid","chorus","retry","shadow","intercept","nim","elder","legend","marid","vengeance","dawnBurst","burst"};
     Pawn statusAlly;
     int statusIndex,statusFrame;
 
@@ -65,8 +66,8 @@ public sealed partial class GameProbe
             statusAlly=null;
             bool close=duel || id=="hands";
             bool running=id is "step" or "shift" or "surge";
-            bool trio=id is "words" or "flare";
-            bool friendly=id is "haste" or "bless" or "song" or "hands" or "psi" || running;
+            bool trio=id is "words" or "flare" or "intercept";
+            bool friendly=id is "haste" or "bless" or "song" or "hands" or "psi" or "aid" or "chorus" or "retry" or "nim" or "elder" or "legend" or "marid" or "vengeance" || running;
             Pawn Place(bool player,int delta){
                 var p=PawnGenerator.GeneratePawn(new PawnGenerationRequest(player?PawnKindDefOf.Colonist:PawnKindDefOf.Pirate,
                     player?Faction.OfPlayer:Faction.OfPirates,tile:map.Tile,forceGenerateNewPawn:true,
@@ -89,7 +90,7 @@ public sealed partial class GameProbe
             }
             Rand.PushState(712+statusIndex);
             try{
-                pilotCaster=Place(true,close?0:trio?-2:running?-3:-1);
+                pilotCaster=Place(true,close?0:id=="intercept"?-1:trio?-2:running?-3:-1);
                 sparring=Place(friendly,close?1:running?5:2);
                 if(trio)statusAlly=Place(true,0);
             }finally{Rand.PopState();}
@@ -113,11 +114,11 @@ public sealed partial class GameProbe
 
 public sealed partial class OriginComp
 {
-    void SceneTrain(C path,string sub){
+    void SceneTrain(C path,string sub,int rank=11,string style="Defense"){
         build=new Progression{XP=355000};
-        for(int i=1;i<=11;i++)
+        for(int i=1;i<=rank;i++)
             if(!build.Take(path,build.NeedsTraining(path)?build.AvailableTrainings(path).First():"",
-                i==1 && path==C.Fighter?"Defense":"",i==3?sub:"",i==3 && sub=="Battle Master"?"Parry":null))
+                i==1 && path==C.Fighter?style:"",i==3?sub:"",i==3 && sub=="Battle Master"?"Parry":null))
                 throw new Exception("Scene training "+sub+i);
         reactionUntil=0;
         usedCharges=null;
@@ -133,7 +134,21 @@ public sealed partial class OriginComp
                 case "hands":SceneTrain(C.Paladin,"Oath of Devotion");break;
                 case "step":SceneTrain(C.Monk,"Warrior of the Open Hand");break;
                 case "psi":SceneTrain(C.Fighter,"Psi Warrior");break;
-                case "flare":SceneTrain(C.Cleric,"Light");break;
+                case "dawnBurst":case "flare":SceneTrain(C.Cleric,"Light");break;
+                case "burst":SceneTrain(C.Monk,"Warrior of the Elements");break;
+                case "aid":SceneTrain(C.Sorcerer,"Clockwork");break;
+                case "chorus":SceneTrain(C.Bard,"Valor");break;
+                case "retry":SceneTrain(C.Fighter,"Champion");break;
+                case "shadow":SceneTrain(C.Ranger,"Gloom Stalker",15);break;
+                case "intercept":
+                    SceneTrain(C.Fighter,"Champion",11,"Interception");
+                    Caster.equipment.AddEquipment((ThingWithComps)ThingMaker.MakeThing(ThingDef.Named("MeleeWeapon_LongSword"),ThingDefOf.Steel));
+                    break;
+                case "nim":SceneTrain(C.Paladin,DevotionOath,20);break;
+                case "elder":SceneTrain(C.Paladin,AncientsOath,20);break;
+                case "legend":SceneTrain(C.Paladin,GloryOath,20);break;
+                case "marid":SceneTrain(C.Paladin,GenieOath,20);break;
+                case "vengeance":SceneTrain(C.Paladin,VengeanceOath,20);break;
                 default:SceneTrain(C.Fighter,"Champion");break;
             }
             if(id=="song")other.GetComp<OriginComp>().SceneTrain(C.Fighter,"Champion");
@@ -181,6 +196,51 @@ public sealed partial class OriginComp
                     check(incoming.Amount<=21 && reactionUntil>PowerTick && fx.Shows(Signature.Flash,ally),
                         "Warding Flare lights the defended ally");
                     break;
+                case "aid":case "chorus":{
+                    var failed=new SaveRoll{die=3,dc=10,ability=Ability.WIS};
+                    var kind=id=="aid"?Signature.Aid:Signature.CounterSong;
+                    check(!TrySaveAid(failed,false,10,other) && !fx.Shows(kind,other),"Paused save aid stays quiet "+id);
+                    pausedAutomation=false;
+                    check(TrySaveAid(failed,false,10,other) && !TrySaveAid(failed,false,10,other) &&
+                        fx.Shows(kind,other) && !fx.Shows(kind,Caster) && (id=="aid"?failed.die==10:failed.die>=3),
+                        "Single visible aid on the recipient "+id);
+                    pausedAutomation=true;
+                    break;
+                }
+                case "retry":
+                    indomitableUntil=PowerTick+180;
+                    check(!fx.Shows(Signature.Indomitable,Caster) && TryIndomitable(2) && !TryIndomitable(2) &&
+                        fx.Shows(Signature.Indomitable,Caster),"Indomitable only at the retry");
+                    break;
+                case "shadow":{
+                    var weak=new DamageInfo(DamageDefOf.Cut,11,.2f,-1,other);
+                    ReviewDefense(ref weak);
+                    check(weak.Amount==11 && fx.LiveExchanges==0,"No Shadowy Dodge below threshold");
+                    var heavy=new DamageInfo(DamageDefOf.Cut,24,.2f,-1,other);
+                    ReviewDefense(ref heavy);
+                    ReviewDefense(ref heavy);
+                    check(heavy.Amount==12 && fx.LiveExchanges==1,"Shadowy Dodge halves once");
+                    break;
+                }
+                case "intercept":{
+                    var attack=new DamageInfo(DamageDefOf.Cut,34,.2f,-1,other);
+                    pausedAutomation=false;
+                    ally.GetComp<OriginComp>().StyleGuard(ref attack);
+                    check(attack.Amount==34-10-Proficiency && fx.Shows(Signature.Intercede,ally) &&
+                        fx.LiveExchanges==1 && reactionUntil>PowerTick,"Interception braces the guard and marks the ally");
+                    pausedAutomation=true;
+                    break;
+                }
+                case "nim":case "elder":case "legend":case "marid":case "vengeance":{
+                    var style=id switch{"nim"=>Signature.Nimbus,"elder"=>Signature.Elder,"legend"=>Signature.Legend,
+                        "marid"=>Signature.Marid,_=>Signature.Vengeance};
+                    var action=OathAction();
+                    action.Use();action.Use();
+                    check(oathEnd>PowerTick && fx.Shows(style,Caster) && Charges("oathPower",1)==0,"Single oath activation "+id);
+                    break;
+                }
+                case "dawnBurst":check(ReviewUse(id) && !ReviewUse(id),"One Radiance of the Dawn");break;
+                case "burst":check(BurstAt(other) && !BurstAt(other),"One Elemental Burst");break;
                 case "step":case "shift":case "surge":
                     if(id=="surge")check(Immediate("surge") && fx.Shows(Signature.Surge,Caster) && Surging,"Action Surge without a false strike");
                     else check(StartTechnique(id=="step"?Step:Shift) && fx.Shows(id=="step"?Signature.Step:Signature.Shift,Caster),"Launch "+id);

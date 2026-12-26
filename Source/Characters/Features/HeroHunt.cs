@@ -89,8 +89,8 @@ public sealed partial class OriginComp
         if(!PayMark())return false;
         markedPrey=prey;
         markReady=PowerTick+360;
-        Cue(BattleCue.Grace);
-        MoteMaker.ThrowText(prey.DrawPos,prey.Map,DisplayText.Get("Marked"));
+        SpellBursts.AccentAt(Signature.Mark,prey);
+        prey.GetComp<OriginComp>()?.MartialLabel("Marked");
         return true;
     }
     void SwitchPrey(){
@@ -120,7 +120,7 @@ public sealed partial class OriginComp
             extra+=RangerLevel>=11?6:3;
         hit.SetAmount(hit.Amount+extra);
         markHitReady=PowerTick+MarkInterval;
-        MoteMaker.ThrowText(victim.DrawPos,victim.Map,DisplayText.Get($"Mark +{extra}"));
+        victim.GetComp<OriginComp>()?.MartialLabel($"Mark +{extra}");
     }
 
     string StunProblem(){
@@ -145,7 +145,7 @@ public sealed partial class OriginComp
         stunningReady=PowerTick+360;
         if(!target.RollSave(Caster.thingIDNumber,Caster.LabelShort,Ability.CON,8+Proficiency+SaveMod(Ability.WIS),"Stunning Strike"))
             target.ApplyControl(Condition.Stunned,120,Caster);
-        Cue(BattleCue.Strike);
+        SpellBursts.AccentAt(victim.stances.stunner.Stunned?Signature.Stun:Signature.Mind,victim);
     }
     IEnumerable<CombatAction> HuntActions(){
         if(RangerLevel>0){

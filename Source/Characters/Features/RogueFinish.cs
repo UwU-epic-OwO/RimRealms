@@ -51,7 +51,7 @@ public sealed partial class OriginComp
     bool SoulBlink(IntVec3 cell){
         if(!SoulLanding(cell) || !SpendPsi(8))return false;
         soulBlinkDue=PowerTick+360;
-        Transport(Caster,cell);
+        TravelBySpell("soulBlink",Caster,cell);
         return true;
     }
 
