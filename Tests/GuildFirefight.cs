@@ -1,0 +1,155 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using HarmonyLib;
+using RimWorld;
+using Verse;
+using Verse.AI;
+using Verse.AI.Group;
+
+namespace RimDND;
+
+// Smoke-only. The pawns aim, shoot and resolve their own projectiles. No direct
+// damage, forced accuracy, warmup skips or manual impact calls in this probe.
+internal static class GuildFirefight
+{
+    sealed class Group {
+        internal string name;
+        internal int invalid,melee,damage,burst,pellets,contacts,impacts,stopped,lethal,extras;
+        internal float budget,bonus,dealt;
+        internal HashSet<Thing> shots=new();
+    }
+    static Dictionary<Pawn,Group> teams;
+    static void Launch(Thing __0,Thing __1,Thing __2){
+        if(__1 is Pawn p && __2!=null && teams.TryGetValue(p,out var g))g.shots.Add(__0);
+    }
+    // Rifle butt strikes can occur after a charge. Keep their entire nested
+    // damage call separate from ranged totals, including the magical wound.
+    static bool ranged;
+    static void StartContact(Pawn __0,DamageInfo __2,float __4,out bool __state){
+        __state=ranged;
+        ranged=__2.Def.isRanged;
+        if(!teams.TryGetValue(__0,out var g))return;
+        if(!ranged){g.melee++;return;}
+        if(Math.Abs(__4*g.burst*g.pellets-1f)>.001f)g.invalid++;
+        g.contacts++;
+        g.budget+=g.damage*__4;
+    }
+    static void EndContact(bool __state)=>ranged=__state;
+    static void Wound(Thing __instance,DamageInfo __0,DamageWorker.DamageResult __result){
+        if(__instance is not Pawn || __0.Instigator is not Pawn p || !teams.TryGetValue(p,out var g) || __result==null)return;
+        if(__0.Def.defName is "RR_RiderFire" or "RR_RiderCold" or "RR_Wounding"){
+            if(!ranged)return;
+            g.extras++;g.bonus+=__0.Amount;g.dealt+=__result.totalDamageDealt;
+        }else if(__0.Def.isRanged && __0.Weapon!=null){
+            g.impacts++;
+            if(__result.deflected || __result.totalDamageDealt<=0)g.stopped++;
+            else if(__instance is Pawn { Dead:true } || !__instance.Spawned)g.lethal++;
+        }
+    }
+    internal static void Run(Map map,Action<bool,string> check,Action<string> log){
+        bool ce=ModsConfig.IsActive("CETeam.CombatExtended");
+        bool rapid=GenCommandLine.CommandLineArgPassed("rrrapid");
+        bool control=GenCommandLine.CommandLineArgPassed("rrplain");
+        bool usas=GenCommandLine.CommandLineArgPassed("rrusas") || control;
+        if(usas && !ce)throw new InvalidOperationException("USAS requires CE Guns");
+        var h=new Harmony("rimrealms.test.guildfirefight");
+        var center=GenRadial.RadialCellsAround(map.mapPawns.FreeColonistsSpawned.First().Position,76,false)
+            .First(c=>(!usas || c.DistanceToSquared(map.mapPawns.FreeColonistsSpawned.First().Position)>1600) &&
+                c.x>14 && c.x<map.Size.x-14 && c.z>14 && c.z<map.Size.z-14 &&
+                CellRect.CenteredOn(c,8,8).All(t=>!t.Fogged(map) && t.Standable(map) && t.GetFirstPawn(map)==null && t.GetEdifice(map)==null));
+        teams=new();
+        var groups=new Dictionary<string,Group>();
+        var magazines=new List<(Group group,int loaded,Func<int> remaining)>();
+        var hooks=new List<System.Reflection.MethodInfo>();
+        void Observe(Type t,string name,string handler){
+            var m=AccessTools.DeclaredMethod(t,name);
+            hooks.Add(m);
+            h.Patch(m,postfix:new HarmonyMethod(typeof(GuildFirefight),handler));
+        }
+        Rand.PushState(83702);
+        try{
+            Observe(typeof(GuildWeaponHit),"Capture",nameof(Launch));
+            var contact=AccessTools.DeclaredMethod(typeof(GuildWeapons),"Contact");
+            hooks.Add(contact);
+            h.Patch(contact,prefix:new HarmonyMethod(typeof(GuildFirefight),nameof(StartContact)),
+                finalizer:new HarmonyMethod(typeof(GuildFirefight),nameof(EndContact)));
+            Observe(typeof(Thing),"TakeDamage",nameof(Wound));
+            foreach(var cell in CellRect.CenteredOn(center,8,8))
+                foreach(var plant in cell.GetThingList(map).OfType<Plant>().ToList())plant.Destroy();
+            // Give both squads cover and allow the map to refresh regions after setup.
+            // Run the automatic-shotgun stress case in open ground.
+            if(!usas)foreach(int x in new[]{-4,4})for(int z=-6;z<6;z++){
+                // Leave open lanes between sections of cover for the slug shooters.
+                if(ce && !rapid && (z+6)%3==2)continue;
+                GenSpawn.Spawn(ThingMaker.MakeThing(ThingDef.Named("Barricade"),ThingDefOf.Steel),center+new IntVec3(x,0,z),map);
+            }
+            for(int tick=0;tick<120;tick++)Find.TickManager.DoSingleTick();
+            for(int side=0;side<2;side++)for(int row=0;row<12;row++){
+                var p=PawnGenerator.GeneratePawn(new PawnGenerationRequest(side==0?PawnKindDefOf.Colonist:PawnKindDefOf.Pirate,
+                    side==0?Faction.OfPlayer:Faction.OfPirates,tile:map.Tile,forceGenerateNewPawn:true,forceNoGear:true,
+                    canGeneratePawnRelations:false,mustBeCapableOfViolence:true,fixedBiologicalAge:25));
+                GenSpawn.Spawn(p,center+new IntVec3(side==0?-5:5,0,row-6),map);
+                if(side==0)p.drafter.Drafted=true;
+                p.skills.GetSkill(SkillDefOf.Shooting).Level=17;
+                bool rifle=!usas && row%3==0;
+                string gun=rifle?(rapid?"Gun_Minigun":ce?"CE_Gun_AKM":"Gun_AssaultRifle"):
+                    usas?"CE_Gun_USASTwelve":rapid?"Gun_ChainShotgun":"Gun_PumpShotgun";
+                string name=rifle || !ce?gun:usas || row%3==1?"Buck":"Slug";
+                var w=(ThingWithComps)ThingMaker.MakeThing(ThingDef.Named(gun));
+                p.equipment.AddEquipment(w);
+                if(!control)w.TryGetComp<GuildEnchantment>().effect=rapid?(rifle?"FrostBrand":"Wounding"):"FlameTongue";
+                var armor=ThingDef.Named("TA_LamellarArmor");
+                var a=(Apparel)ThingMaker.MakeThing(armor,armor.MadeFromStuff?GenStuff.DefaultStuffFor(armor):null);
+                if(!control)a.TryGetComp<GuildEnchantment>().level=2;
+                p.apparel.Wear(a,true);
+                var v=p.equipment.PrimaryEq.PrimaryVerb;
+                if(!groups.TryGetValue(name,out var g))groups[name]=g=new Group{name=rifle || !ce?gun:gun+"_"+name,damage=rapid?(rifle?4:3):6,burst=v.verbProps.burstShotCount,pellets=name=="Buck"?9:1};
+                teams[p]=g;
+                if(ce){
+                    var comp=AccessTools.Property(v.GetType(),"CompAmmo").GetValue(v);
+                    var ammo=ThingDef.Named(rifle?(rapid?"Ammo_762x51mmNATO_FMJ":"Ammo_762x39mmSoviet_FMJ"):"Ammo_12Gauge_"+name);
+                    AccessTools.Method(comp.GetType(),"ResetAmmoCount").Invoke(comp,new object[]{ammo});
+                    int Left()=>(int)AccessTools.Property(comp.GetType(),"CurMagCount").GetValue(comp);
+                    magazines.Add((g,Left(),Left));
+                    if(ExtendedCombat.Ammunition(v).defName!=ammo.defName.Replace("Ammo_","Bullet_"))
+                        throw new InvalidOperationException("Wrong CE load for "+ammo.defName);
+                }
+            }
+            LordMaker.MakeNewLord(Faction.OfPirates,new LordJob_AssaultColony(Faction.OfPirates,false,false,false,false,false),map,
+                teams.Keys.Where(p=>p.Faction==Faction.OfPirates).ToList());
+            bool Up(Pawn p)=>p.Spawned && !p.Downed && !p.Dead;
+            int start=GenTicks.TicksGame;
+            for(int n=0;n<18;n++){
+                foreach(var p in teams.Keys){
+                    if(!Up(p) || p.stances.FullBodyBusy || p.equipment.PrimaryEq?.PrimaryVerb is not Verb v ||
+                       !ExtendedCombat.Loaded(v) || p.CurJobDef==JobDefOf.AttackStatic && p.CurJob.targetA.Thing is Pawn prior && Up(prior))continue;
+                    var target=teams.Keys.Where(q=>Up(q) && p.HostileTo(q)).OrderBy(q=>p.Position.DistanceToSquared(q.Position)).FirstOrDefault();
+                    if(target==null)continue;
+                    var job=JobMaker.MakeJob(JobDefOf.AttackStatic,target);
+                    job.verbToUse=v;
+                    job.maxNumStaticAttacks=10;
+                    p.jobs.StartJob(job,JobCondition.InterruptForced);
+                }
+                for(int tick=0;tick<60;tick++)Find.TickManager.DoSingleTick();
+            }
+            log($"Live CE={ce} USAS={usas} control={control} rapid={rapid} ticks={GenTicks.TicksGame-start} standing={teams.Keys.Count(Up)}");
+            foreach(var g in groups.Values){
+                int spent=magazines.Where(x=>x.group==g).Sum(x=>x.loaded-x.remaining());
+                log($"{g.name} burst={g.burst} pellets={g.pellets} spent={spent} launches={g.shots.Count} impacts={g.impacts} stopped={g.stopped} lethal={g.lethal} contacts={g.contacts} melee={g.melee} invalid={g.invalid} riders={g.extras} expected={g.budget:F2} rolled={g.bonus} dealt={g.dealt}");
+            }
+            foreach(var g in groups.Values){
+                check(g.shots.Count>=2*g.pellets && g.impacts>0,"Live rounds connected "+g.name);
+                if(control)check(g.contacts==0 && g.extras==0,"Unenchanted firearm has no bonus damage");
+                else check(g.invalid==0 && g.contacts>0 && (g.extras>0 || g.budget<4) && g.extras<=g.contacts &&
+                    g.contacts<=g.shots.Count && g.bonus<=g.contacts*Math.Ceiling((double)g.damage/(g.burst*g.pellets)),"Live enchantment "+g.name);
+                if(usas)check(g.burst*g.pellets==27,"USAS combines three shells with nine pellets each");
+                if(ce)check(magazines.Where(x=>x.group==g).Sum(x=>x.loaded-x.remaining())*g.pellets==g.shots.Count,"Magazine matches launches "+g.name);
+            }
+        }finally{
+            foreach(var m in hooks)h.Unpatch(m,HarmonyPatchType.All,h.Id);
+            Rand.PopState();
+            teams=null;
+        }
+    }
+}

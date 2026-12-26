@@ -49,3 +49,20 @@ The original equipment keeps its identity, damage definitions, quality, durabili
 Build the smoke DLL and run a copy of the Guild Offer save with Harmony, Core, Tasty Armory Core and Steppe Warriors. Run again with Combat Extended and Combat Extended Guns enabled before Tasty Armory. Use `-rimdndclass -rrguild -rrench`, then load the resulting Enchanted save with `-rimdndclass -rrguild -rrenchload`. Check the latest run in classes.txt and review the entire game log. A save converted from vanilla to CE may report missing stuff on vanilla flak equipment. Recheck the saved CE colony separately.
 
 The probe uses the mod's actual saber, lamellar armor and bow. It launches native projectiles, exchanges weapons and calls the engine impact on a controlled target. This isolates launch and impact from accuracy, cover and travel time. The rifle is a vanilla assault rifle or an AKM from CE Guns. Also check the Enchantments filter using the English board and Simplified Chinese board runs.
+
+### Live firefights
+
+Use a separate copy of an inhabited player map for every run. Keep Tasty Armory Core and Steppe Warriors enabled. For the CE runs also enable Combat Extended with ammunition and Combat Extended Guns. Load the CE save once under that mod list before measuring. Use the smoke build with `-rimdndclass -rrguild` and one switch from the table.
+
+| Switch | Ordinary combat | Combat Extended |
+| --- | --- | --- |
+| `-rrfight` | Flame Tongue assault rifles and pump shotguns | Flame Tongue AKMs and pump shotguns with buckshot and slugs |
+| `-rrrapid` | Frost Brand miniguns and Wounding chain shotguns | Same weapons with NATO ammunition, buckshot and slugs |
+| `-rrusas` | CE only | Flame Tongue USAS-12 automatic shotguns with three shells per burst and nine pellets per shell |
+| `-rrplain` | CE only | USAS-12 control with all equipment unenchanted |
+
+Each side has twelve pawns wearing lamellar armor with a +2 enhancement except in the control. Mixed fights use barricades. The USAS-12 stress tests use open ground away from the starting colonist. Give the game time to refresh the firing lanes, then run normal attack jobs for 1,080 ticks. The observers in Tests/GuildFirefight.cs count distinct launched projectiles, physical impacts, blocked and lethal hits, eligible contacts, bonus damage rolls and final damage. A gun used in melee also carries the enchantment. Record butt strikes separately and exclude their bonus wounds from projectile totals. Inspect the latest block of classes.txt and the game log together. A green assertion alone can miss exceptions in the game's projectile tick loop.
+
+Compare CE magazine expenditure times pellet count against launches. Compare each eligible contact's scale against the configured burst and pellet count. A killing blow has no living victim left for the extra effect. Fractional damage is rolled per contact, so the expected and rolled totals can differ. Final damage can be lower still. These tests measure proc behavior, not relative weapon balance.
+
+**Observed on RimWorld 1.7.5041.** The mixed fights completed without game errors in both profiles. The CE Guns USAS-12 stress test launched 1,008 pellets from 112 shells and delivered 36 bonus fire wounds from 190 qualifying hits. The control launched 576 pellets from 64 shells with zero bonus wounds. Both stress logs reported null references in CombatExtended.SuppressionUtility.GetCoverPositionFrom during projectile ticks. The same error occurred in an earlier encounter with cover. The test establishes that the exception can occur without enchanted equipment. It does not establish the root cause or isolate CE from other loaded mods. Retest after CE changes and exclude affected fights from damage balance comparisons.

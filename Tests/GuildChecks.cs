@@ -54,6 +54,11 @@ public sealed partial class GameProbe
     void GuildChecks(Action<bool,string> check,Action<string> log){
         var g=GuildLedger.CurrentLedger;
         var home=Find.Maps.First(m=>m.IsPlayerHome);
+        if(GenCommandLine.CommandLineArgPassed("rrfight") || GenCommandLine.CommandLineArgPassed("rrrapid") ||
+           GenCommandLine.CommandLineArgPassed("rrusas") || GenCommandLine.CommandLineArgPassed("rrplain")){
+            GuildFirefight.Run(home,check,log);
+            return;
+        }
         var boardDef=ThingDef.Named("RR_NoticeBoard");
         var board=home.listerThings.ThingsOfDef(boardDef).FirstOrDefault();
         log($"Guild {g.stage} at {g.tile} • {g.reputation}");

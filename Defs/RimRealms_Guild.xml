@@ -102,7 +102,7 @@
     <stackLimit>1</stackLimit><generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability>
     <thingCategories><li>Artifacts</li></thingCategories>
     <statBases><Mass>0.15</Mass><MarketValue>520</MarketValue></statBases>
-    <graphicData><texPath>Things/Item/Artifact/PsychicAnimalPulser</texPath><graphicClass>Graphic_Single</graphicClass><color>(255,99,62)</color></graphicData>
+    <graphicData><texPath>Things/RimRealms/Runes/Ember</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
   </ThingDef>
   <JobDef>
     <defName>RR_GuildUse</defName><driverClass>RimDND.GuildUseDriver</driverClass>
