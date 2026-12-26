@@ -28,7 +28,7 @@ internal sealed class GuildBoard : Window
     readonly Thing board;
     readonly Faction guild;
     readonly string[] pages={"RR_WorkTab","RR_DelveTab","RR_RelationsTab","RR_Catalogue"};
-    static readonly string[] items={"RR_Cinder","RR_DawnOath","RR_EmberRune","RR_Ward","RR_Seal","RR_Holding","RR_Mason","RR_Root"};
+    static readonly string[] items=new[]{"RR_Cinder","RR_DawnOath","RR_EmberRune","RR_Ward","RR_Seal","RR_Holding"}.Concat(GuildGoods.Tools).ToArray();
     internal int page;
     int filter;
     GuildJob selected;
@@ -39,6 +39,7 @@ internal sealed class GuildBoard : Window
     void Route(GuildLedger g){
         distance=-1;
         if(g.stage!=GuildStage.Offered)return;
+        if(g.portalMode){distance=0;return;}
         var t=g.Destination(board.Map,selected);
         if(t.Valid)distance=Find.WorldGrid.TraversalDistanceBetween(board.Map.Tile,t);
     }
@@ -108,7 +109,7 @@ internal sealed class GuildBoard : Window
             }));
         Find.WindowStack.Add(new FloatMenu(choices));
     }
-    internal void Tools(){filter=2;rightScroll=Vector2.zero;}
+    internal void Tools(){filter=3;rightScroll=Vector2.zero;}
     internal void Switch(int i){
         page=i;
         leftScroll=rightScroll=Vector2.zero;
@@ -122,8 +123,23 @@ internal sealed class GuildBoard : Window
         GUI.BeginGroup(area);
         float w=area.width;
         Label(new(4,0,226,40),T("RR_Guild"),Gold,true);
-        Label(new(235,0,w-437,40),"RR_Standing".Translate(g.reputation,g.Veteran?"II":"I",
+        Label(new(224,0,w-625,40),"RR_Standing".Translate(g.reputation,g.Veteran?"II":"I",
             ("RR_"+guild.PlayerRelationKind).Translate(),guild.PlayerGoodwill),Muted);
+        var travel=new Rect(w-390,3,156,33);
+        if(Control(travel,T(g.portalMode?"RR_TravelPortal":"RR_TravelCaravan")+"   ▾")){
+            void Mode(bool portal){
+                g.portalMode=portal;
+                if(g.stage==GuildStage.Offered && !portal){
+                    var dest=g.Destination(board.Map,selected);
+                    if(dest.Valid)g.tile=dest;
+                }
+                if(g.stage==GuildStage.Waiting){g.Open(board.Map);selected=g.job;}
+                Route(g);
+            }
+            Find.WindowStack.Add(new FloatMenu(new List<FloatMenuOption>{
+                new(T("RR_TravelCaravan"),()=>Mode(false)),new(T("RR_TravelPortal"),()=>Mode(true))}));
+        }
+        TooltipHandler.TipRegion(travel,T("RR_ModeHint"));
         var theme=new Rect(w-227,3,177,33);
         if(Control(theme,T("RR_StyleTitle")+"   ·   "+(Hall?T("RR_Hall"):T("RR_Style"+style))+"   ▾"))ThemeMenu();
         TooltipHandler.TipRegion(theme,T("RR_StyleTitle"));
@@ -175,15 +191,15 @@ internal sealed class GuildBoard : Window
             r.yMax-=36;
         }
         var list=GuildLedger.Jobs.Where(k=>!g.Closed(k)).OrderByDescending(k=>g.CanTake(k)).ToArray();
-        float size=page==0 && offers?list.Length*65:page==3?202:148;
+        float size=page==0 && offers?list.Length*65:page==3?263:148;
         float width=r.width-(size>r.height?18:0);
         Widgets.BeginScrollView(r,ref leftScroll,new Rect(0,0,width,size));
         int n=0;
         Rect Next()=>new(0,n++*65,width,59);
         if(page==3){
-            foreach(string key in new[]{"RR_GuildAll","RR_GuildArms","RR_GuildGear"}){
+            foreach(string key in new[]{"RR_GuildAll","RR_GuildArms","RR_GuildGear","RR_GuildTools"}){
                 int i=n;
-                if(Card(Next(),T(key),(i==0?8:i==1?3:5)+"  ·  "+T("RR_Catalogue"),filter==i)){
+                if(Card(Next(),T(key),(i==0?items.Length:i==3?GuildGoods.Tools.Length:3)+"  ·  "+T("RR_Catalogue"),filter==i)){
                     filter=i;rightScroll=Vector2.zero;
                 }
             }
@@ -266,7 +282,7 @@ internal sealed class GuildBoard : Window
             }
         }
         if(blocked)LineText(T("RR_Peace"),Paper);
-        else if(page==3)Gear(items.Where((id,i)=>filter==0 || (filter==1)==(i<3)).ToArray(),true);
+        else if(page==3)Gear(items.Where((id,i)=>filter==0 || filter==(i<3?1:i<6?2:3)).ToArray(),true);
         else if(page==2){
             Section("RR_GuildAid");
             LineText(T("RR_RelationsText"),Paper);
@@ -282,11 +298,11 @@ internal sealed class GuildBoard : Window
                     Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("RR_FeudConfirm".Translate(),()=>g.Denounce(),true));
             }
         }else if(page==1){
-            LineText(T("RR_DelveText"),Paper);
+            LineText(T(g.exploreGate!=null || !g.HasLead && g.portalMode?"RR_PortalText":"RR_DelveText"),Paper);
             Section("RR_PayHeading");
             Gear(items.Skip(2).Where(id=>id!="RR_Ward" && id!="RR_Seal").ToArray());
         }else if(offered || active){
-            if(offered)LineText(distance<0?T("RR_NoJobs"):"RR_GuildRoute".Translate(distance).ToString(),Muted);
+            if(offered)LineText(g.portalMode?T("RR_PortalOffer"):distance<0?T("RR_NoJobs"):"RR_GuildRoute".Translate(distance).ToString(),Muted);
             else LineText("RR_ReturnDue".Translate(Mathf.Max(0,g.deadline-GuildLedger.Now).ToStringTicksToPeriod()),Gold);
             var paragraphs=("RR_"+key+"Terms").Translate(offered?Level(key):g.level).ToString()
                 .Split(new[]{"\n\n"},System.StringSplitOptions.RemoveEmptyEntries);
@@ -320,12 +336,18 @@ internal sealed class GuildBoard : Window
         Widgets.EndScrollView();
         if(blocked)return;
         if(page==1){
-            if(g.delve?.Spawned==true){
+            if(g.exploreGate?.Spawned==true){
+                if(Control(foot,T("RR_ShowSite"),primary:true)){Close();CameraJumper.TryJumpAndSelect(g.exploreGate);}
+            }else if(g.delve?.Spawned==true){
                 if(Control(foot,T("RR_ShowSite"),primary:true)){Close();CameraJumper.TryJumpAndSelect(g.delve);}
             }else if(g.exploreAt>GuildLedger.Now)
                 Label(foot,"RR_NextDue".Translate((g.exploreAt-GuildLedger.Now).ToStringTicksToPeriod()),Muted);
-            else if(Control(foot,T("RR_Locate"),primary:true)){
-                if(g.Locate(board.Map)){Close();CameraJumper.TryJumpAndSelect(g.delve);}
+            else if(Control(foot,T(g.portalMode?"RR_OpenGate":"RR_Locate"),primary:true)){
+                if(g.Locate(board.Map,board)){
+                    Close();
+                    if(g.exploreGate!=null)CameraJumper.TryJumpAndSelect(g.exploreGate);
+                    else CameraJumper.TryJumpAndSelect(g.delve);
+                }
                 else Messages.Message("RR_NoLead".Translate(),MessageTypeDefOf.RejectInput,false);
             }
         }else if(page==0){
@@ -337,10 +359,11 @@ internal sealed class GuildBoard : Window
                 if(!g.CanTake(key))Label(foot,"RR_JobLocked".Translate(GuildLedger.Required(key)),Gold);
                 else{
                     Label(left,T("RR_GuildOfferInfo"),Muted);
-                    if(Control(right,T("RR_Sign"),primary:true) && g.SelectOffer(board.Map,key) && g.Accept())ShowQuest(g.quest);
+                    if(Control(right,T("RR_Sign"),primary:true) && g.SelectOffer(board.Map,key) && g.Accept(board))ShowQuest(g.quest);
                 }
             }else if(active){
-                if(g.site?.Spawned==true && Control(left,T("RR_ShowSite"))){Close();CameraJumper.TryJumpAndSelect(g.site);}
+                if(g.missionGate?.Spawned==true && Control(left,T("RR_ShowSite"))){Close();CameraJumper.TryJumpAndSelect(g.missionGate);}
+                else if(g.site?.Spawned==true && Control(left,T("RR_ShowSite"))){Close();CameraJumper.TryJumpAndSelect(g.site);}
                 if(g.quest!=null && Control(right,T("RR_SeeQuest"),primary:true))ShowQuest(g.quest);
             }
         }

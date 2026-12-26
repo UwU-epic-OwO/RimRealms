@@ -57,7 +57,7 @@ public sealed partial class GuildLedger : GameComponent
     }
     internal bool SelectOffer(Map home,GuildJob key){
         if(stage!=GuildStage.Offered || !CanTake(key))return false;
-        var target=Destination(home,key);
+        var target=portalMode?home.Tile:Destination(home,key);
         if(!target.Valid)return false;
         tile=target;
         job=key;
@@ -77,7 +77,7 @@ public sealed partial class GuildLedger : GameComponent
             yield return "RR_Seal";
             yield return "RR_Holding";
             yield return "RR_EmberRune";
-            if(Veteran){yield return "RR_Mason";yield return "RR_Root";}
+            foreach(var id in GuildGoods.Tools)yield return id;
             if(bonus && BladeAvailable(key))yield return "RR_DawnOath";
     }
     public GuildLedger(Game game){}
@@ -125,7 +125,8 @@ public sealed partial class GuildLedger : GameComponent
         job=Draw();
         Rand.PushState(Gen.HashCombineInt(home.uniqueID,Now/60000));
         try{
-            if(!TileFinder.TryFindNewSiteTile(out tile,home.Tile,1,5,false,null,0,false,TileFinderMode.Near,false,false)){
+            if(portalMode)tile=home.Tile;
+            else if(!TileFinder.TryFindNewSiteTile(out tile,home.Tile,1,5,false,null,0,false,TileFinderMode.Near,false,false)){
                 deadline=Now+60000;
                 return;
             }
@@ -143,14 +144,22 @@ public sealed partial class GuildLedger : GameComponent
         stage=GuildStage.Waiting;
         deadline=Now+60000;
     }
-    internal bool Accept(){
+    internal bool Accept(Thing board=null){
         Refresh();
         if(stage!=GuildStage.Offered || !Available || !CanTake(job))return false;
+        if(portalMode){
+            missionGate=Deliver(board,true);
+            if(missionGate==null)return false;
+        }
         var slate=new Slate();
         slate.Set("points",500f);
         slate.Set("siteTile",tile);
         quest=QuestUtility.GenerateQuestAndMakeAvailable(DefDatabase<QuestScriptDef>.GetNamed("RR_GuildContract"),slate);
-        if(quest==null)return false;
+        if(quest==null){
+            missionGate?.Retire();
+            missionGate=null;
+            return false;
+        }
         stage=GuildStage.Travel;
         deadline=Now+Duration;
         QuestUtility.SendLetterQuestAvailable(quest);
@@ -163,7 +172,7 @@ public sealed partial class GuildLedger : GameComponent
     }
     internal void Refresh(){
         if(stage==GuildStage.Offered){
-            if(Now>=deadline || !Available || Find.WorldObjects.AnyWorldObjectAt(tile))Decline();
+            if(Now>=deadline || !Available || !portalMode && Find.WorldObjects.AnyWorldObjectAt(tile))Decline();
             return;
         }
         if(stage is GuildStage.Travel or GuildStage.Assault or GuildStage.Return){
@@ -180,11 +189,11 @@ public sealed partial class GuildLedger : GameComponent
             }
         }
         if(stage==GuildStage.Travel){
-            if(site==null || !site.Spawned || !Available)Close(false);
+            if(site?.Spawned!=true && missionGate?.Spawned!=true || !Available)Close(false);
             return;
         }
         if(stage==GuildStage.Assault){
-            var map=Lich?Depths:site?.Map;
+            var map=missionGate!=null?missionGate.PocketMap:Lich?Depths:site?.Map;
             if(map==null || leader==null && (!Lich || rebirth==0) || leader is {Dead:false} && leader.MapHeld!=map){Close(false);return;}
             var visitors=map.mapPawns.FreeColonistsSpawned;
             foreach(var pawn in visitors)
@@ -221,7 +230,7 @@ public sealed partial class GuildLedger : GameComponent
     internal bool Pay(Thing board,string reward){
         if(stage!=GuildStage.Claim || !Choices.Contains(reward) || !GuildAccess.Usable(board))return false;
         if(job!=GuildJob.Bounty){
-            var item=ThingMaker.MakeThing(ThingDef.Named(reward));
+            var item=GuildGoods.Create(reward);
             item.TryGetComp<CompQuality>()?.SetQuality(QualityCategory.Excellent,ArtGenerationContext.Outsider);
             if(!GenPlace.TryPlaceThing(item,board.Position,board.Map,ThingPlaceMode.Near))return false;
             earned|=reward switch{"RR_Cinder"=>1,"RR_Ward"=>2,"RR_DawnOath"=>4,_=>0};
@@ -244,6 +253,8 @@ public sealed partial class GuildLedger : GameComponent
         stage=won?GuildStage.Paid:GuildStage.Failed;
         if(site?.Spawned==true && !site.HasMap)Find.WorldObjects.Remove(site);
         site=null;
+        if(missionGate?.PocketMapExists==false)missionGate.Retire();
+        missionGate=null;
         if(quest!=null && !quest.Historical)quest.End(won?QuestEndOutcome.Success:QuestEndOutcome.Fail);
         quest=null;
         vessel=null;
@@ -262,10 +273,12 @@ public sealed class QuestNode_Guild : QuestNode
         var g=GuildLedger.CurrentLedger;
         QuestGen.AddQuestNameRules(new List<Rule>{new Rule_String("rrTitle",g.Title)});
         QuestGen.AddQuestDescriptionRules(new List<Rule>{new Rule_String("rrTerms",g.Terms)});
-        g.site=SiteMaker.MakeSite(DefDatabase<SitePartDef>.GetNamed(g.Lich?"RR_GuildDelve":"RR_GuildSite"),
-            g.tile,g.Lich?null:BestiaryGuards.Outlaws??Faction.OfAncientsHostile);
-        g.site.customLabel=g.Title;
-        Find.WorldObjects.Add(g.site);
+        if(g.missionGate==null){
+            g.site=SiteMaker.MakeSite(DefDatabase<SitePartDef>.GetNamed(g.Lich?"RR_GuildDelve":"RR_GuildSite"),
+                g.tile,g.Lich?null:BestiaryGuards.Outlaws??Faction.OfAncientsHostile);
+            g.site.customLabel=g.Title;
+            Find.WorldObjects.Add(g.site);
+        }
         QuestGen.quest.AddPart(new GuildTarget());
         QuestGen.quest.AddPart(new QuestPart_Delay{
             inSignalEnable=QuestGen.quest.InitiateSignal,delayTicks=GuildLedger.Duration,isBad=true,
@@ -288,7 +301,9 @@ public sealed class GuildTarget : QuestPart
     public override IEnumerable<GlobalTargetInfo> QuestLookTargets {
         get{
             var g=GuildLedger.CurrentLedger;
-            if(g.quest==quest && g.site?.Spawned==true)yield return g.site;
+            if(g.quest!=quest)yield break;
+            if(g.missionGate?.Spawned==true)yield return g.missionGate;
+            else if(g.site?.Spawned==true)yield return g.site;
         }
     }
     public override IEnumerable<GlobalTargetInfo> QuestSelectTargets=>QuestLookTargets;

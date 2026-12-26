@@ -18,8 +18,10 @@ public sealed class GuildEncounter : SitePartWorker
             map.reachability.CanReachMapEdge(c,TraverseParms.For(TraverseMode.PassDoors))).Take(90).ToList();
         if(cells.Count<4 || !g.Available || GuildLedger.Now>=g.deadline){g.Close(false);return;}
         if(!g.Hunt)cells=BestiaryDungeon.Build(map,g.site.parts[0],true,cells);
+        Populate(map,g,cells,g.site.Faction??Faction.OfAncientsHostile);
+    }
+    internal static void Populate(Map map,GuildLedger g,List<IntVec3> cells,Faction faction){
         var guards=new List<Pawn>();
-        var faction=g.site.Faction??Faction.OfAncientsHostile;
         var roles=g.job switch{
             GuildJob.Ash=>new[]{PathClass.Wizard,PathClass.Paladin,PathClass.Rogue},
             GuildJob.Greymaw=>new[]{PathClass.Ranger,PathClass.Rogue,PathClass.Fighter},

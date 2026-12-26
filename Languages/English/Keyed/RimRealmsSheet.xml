@@ -124,7 +124,7 @@
   <RR_WordDamage>{0} necrotic damage</RR_WordDamage>
   <RR_WordPreview>{0} vitality  ·  {1}</RR_WordPreview>
   <RR_ApproachCast>Move into range before casting</RR_ApproachCast>
-  <RR_HandHint>Select a loose item · {0} kg per cast · 12 cells</RR_HandHint>
+  <RR_HandHint>Select a loose item or anchored rod · {0} kg per cast · 12 cells</RR_HandHint>
   <RR_TrickCount>Cantrips   {0} / {1}  ▾</RR_TrickCount>
   <RR_TrickTip>Click to show cantrips. Each class grants its own choices. Shared cantrips count once. Bonus cantrips are free. Undraft to change your choices.</RR_TrickTip>
   <RR_SpellPlanTip>Shared spells count once. Cantrips have a separate limit. Innate and always-prepared spells are free.</RR_SpellPlanTip>

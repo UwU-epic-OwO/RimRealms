@@ -6,6 +6,7 @@ Read [Core architecture](CoreArchitecture.md) for ownership and build instructio
 
 | Earlier work | What can go wrong | Check before merging |
 | --- | --- | --- |
+| Magic item work orders | A direct item test can pass while a pawn fails during the actual haul or finishing toil. | Run `-rrguild -rrtools` and `-rrguild -rrjobs` with `-rimdndclass` on Offer. When placing a test blueprint, check terrain support before assuming the artist can finish it. Follow the job load ID because job objects can be reused. Check the same item survived and only one consumable was spent. See [magic item design](MagicItems.md). |
 | Guild rescue and timeout | Adjacency incorrectly recruited the captive and victory restarted the timer. | Run the [guild sequence](GuildQuests.md#persistence-and-verification). Verify no recruitment on approach, native Free prisoner after victory, a single deadline through return, and the separate late-combat case. |
 | Dead quest actors | A normal pawn reference can vanish on reload while a lich is waiting to rise. | Preserve the destroyed pawn reference with Scribe_References. Run `-rimdndclass -rrguild -rrlich` on a colony and again on SoulVault. Check identity, destroyed body and final death. |
 | Quest-exclusive rewards | A melee parent can supply a smithing recipe, and Wish can offer an otherwise exclusive weapon. | Run `-rimdndclass -rrguild -items` on a copied save. Check the resolved definition and both Wish filters, then trigger a real injury. |

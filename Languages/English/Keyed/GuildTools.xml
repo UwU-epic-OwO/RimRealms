@@ -1,0 +1,26 @@
+<LanguageData>
+  <RR_JugWait>Next batch in {0}</RR_JugWait>
+  <RR_MendTo>Repair to {0}%</RR_MendTo>
+  <RR_RodDanger>Releasing the rod may drop the roof on {0}. Release it anyway?</RR_RodDanger>
+  <RR_ReleaseRod>Release rod</RR_ReleaseRod>
+  <RR_CancelMagic>Cancel enchantment job</RR_CancelMagic>
+  <RR_PaintOrder>Paint into existence</RR_PaintOrder>
+  <RR_ImproveOrder>Apply oil of perfection</RR_ImproveOrder>
+  <RR_ArtistOdds>{0}   ·   {1} success</RR_ArtistOdds>
+  <RR_Reserved>Already reserved for another job.</RR_Reserved>
+  <RR_PaintFailed>{0} used up the pigments. The {1} blueprint is ready for normal construction.</RR_PaintFailed>
+  <RR_Improved>Improved {0}.</RR_Improved>
+  <RR_NoGate>Clear a walkable space near the guild board.</RR_NoGate>
+  <RR_GateArrives>A waygate has appeared beside your guild board. Select it to send a party through. Use the stairs inside to return.</RR_GateArrives>
+  <RR_GateFinished>Expedition ended</RR_GateFinished>
+  <RR_GateClose>Close waygate</RR_GateClose>
+  <RR_GateConfirm>Close this waygate permanently? Anything left inside will be lost.</RR_GateConfirm>
+  <RR_GateOccupied>Finish the contract, cancel pending transfers and bring everyone home first.</RR_GateOccupied>
+  <RR_TravelPortal>Travel · Portal</RR_TravelPortal>
+  <RR_TravelCaravan>Travel · Caravan</RR_TravelCaravan>
+  <RR_ModeHint>Choose how to reach new expeditions. Existing destinations stay where they are.</RR_ModeHint>
+  <RR_PortalText>The guild can open a waygate beside this board. Select the gate to choose explorers. Return through the stairs and close the gate when you have everything you want. Unused gates expire after 18 days.</RR_PortalText>
+  <RR_PortalOffer>A waygate will open beside this board. Return through the stairs.</RR_PortalOffer>
+  <RR_OpenGate>Request a waygate</RR_OpenGate>
+  <RR_GuildTools>Guild tools</RR_GuildTools>
+</LanguageData>

@@ -22,7 +22,7 @@ public sealed class GuildDelve : SitePartWorker
     }
 }
 
-public sealed class GuildStair : MapPortal
+public sealed partial class GuildStair : MapPortal
 {
     public override bool AutoDraftOnEnter=>true;
     static PawnKindDef Monster(BiomeDef biome){
@@ -37,7 +37,13 @@ public sealed class GuildStair : MapPortal
     protected override Map GeneratePocketMapInt(){
         var map=base.GeneratePocketMapInt();
         var g=GuildLedger.CurrentLedger;
-        bool lich=g.job==GuildJob.Lich && g.stage==GuildStage.Travel && g.site==Map.Parent;
+        bool mission=g.stage==GuildStage.Travel && (g.missionGate==this || g.site==Map.Parent);
+        if(mission && !g.Lich){
+            var rooms=new[]{new IntVec3(0,0,17),new IntVec3(-17,0,0),new IntVec3(17,0,0),new IntVec3(17,0,17)};
+            GuildEncounter.Populate(map,g,rooms.Select(offset=>map.Center+offset).ToList(),Faction.OfAncientsHostile);
+            return map;
+        }
+        bool lich=mission && g.Lich;
         var center=map.Center;
         int level=lich?g.level:Math.Clamp(Find.AnyPlayerHomeMap is Map home?RaidLevels.For(home).party:3,3,12);
         var faction=Faction.OfAncientsHostile;
@@ -60,7 +66,7 @@ public sealed class GuildStair : MapPortal
             }
         }
         int side=Rand.Bool?1:-1;
-        var loot=new List<string>{"RR_Holding","RR_Mason","RR_Root","RR_EmberRune"};
+        var loot=new List<string>(GuildGoods.Tools){"RR_Holding","RR_EmberRune"};
         loot.Shuffle();
         for(int i=0;i<3;i++){
             var cell=center+new IntVec3(i==2?3:i==0?-19:19,0,i==2?19:3);
@@ -148,7 +154,7 @@ public sealed class GuildChest : Building
     internal bool Open(Pawn pawn){
         if(loot==null || !Spawned || pawn.Map!=Map || pawn.Downed || !pawn.IsColonistPlayerControlled ||
             !pawn.Position.AdjacentTo8WayOrInside(Position))return false;
-        var item=ThingMaker.MakeThing(ThingDef.Named(loot));
+        var item=GuildGoods.Create(loot);
         if(!GenPlace.TryPlaceThing(item,Position,Map,ThingPlaceMode.Near))return false;
         loot=null;
         Destroy();

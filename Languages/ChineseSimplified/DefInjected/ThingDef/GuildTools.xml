@@ -1,0 +1,16 @@
+<LanguageData>
+  <RR_Rod.label>定身棒</RR_Rod.label>
+  <RR_Rod.description>安装后可支撑屋顶。选中时以红色预览失去支撑的屋顶。可拆卸回收，也可在 12 格内用法师之手远程释放。落石可能掩埋定身棒。</RR_Rod.description>
+  <RR_Pigments.label>奇妙颜料</RR_Pigments.label>
+  <RR_Pigments.description>选中尚未施工的建筑蓝图并选择绘制成真。艺术家消耗一罐颜料代替建筑材料。越昂贵复杂的建筑越难成功。失败后保留蓝图。</RR_Pigments.description>
+  <RR_Oil.label>完美之油</RR_Oil.label>
+  <RR_Oil.description>选中地上的武器或衣物，消耗一瓶油将品质提高一级，最高可达传奇。保留原物品和附魔。</RR_Oil.description>
+  <RR_Cleansing.label>净化石</RR_Cleansing.label>
+  <RR_Cleansing.description>安装后添加净化清单。工匠可清除衣物的尸体污染，不改变品质或耐久度。使用清单筛选要保留的衣物。</RR_Cleansing.description>
+  <RR_Mending.label>修补石</RR_Mending.label>
+  <RR_Mending.description>自动修复 4 格内可见存储区中破损最严重的武器或衣物。每小时为一件物品恢复 3 点耐久度。选中石头可设置修复上限。</RR_Mending.description>
+  <RR_Jug.label>炼金壶</RR_Jug.label>
+  <RR_Jug.description>安装后按优先顺序添加清单。炼金壶每天自动完成首个有需求的清单一次。无需原料或人工，产物由搬运工收取。</RR_Jug.description>
+  <RR_Waygate.label>公会传送门</RR_Waygate.label>
+  <RR_Waygate.description>选择队员进入探险地点。关闭前请让所有人返回，遗留的战利品将会丢失。</RR_Waygate.description>
+</LanguageData>

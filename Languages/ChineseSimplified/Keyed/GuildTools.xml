@@ -1,0 +1,26 @@
+<LanguageData>
+  <RR_JugWait>下一批还需 {0}</RR_JugWait>
+  <RR_MendTo>修复至 {0}%</RR_MendTo>
+  <RR_RodDanger>释放定身棒可能使屋顶坍塌并砸中 {0}。仍要释放吗？</RR_RodDanger>
+  <RR_ReleaseRod>释放定身棒</RR_ReleaseRod>
+  <RR_CancelMagic>取消魔法作业</RR_CancelMagic>
+  <RR_PaintOrder>绘制成真</RR_PaintOrder>
+  <RR_ImproveOrder>涂抹完美之油</RR_ImproveOrder>
+  <RR_ArtistOdds>{0}   ·   成功率 {1}</RR_ArtistOdds>
+  <RR_Reserved>已有其他工作预留了此目标。</RR_Reserved>
+  <RR_PaintFailed>{0} 用完了颜料，绘制失败。{1}蓝图已恢复正常施工。</RR_PaintFailed>
+  <RR_Improved>已提升 {0} 的品质。</RR_Improved>
+  <RR_NoGate>请在公会公告板附近留出可通行的空地。</RR_NoGate>
+  <RR_GateArrives>公会公告板旁出现了传送门。选中它派遣队员，从内部的石阶返回。</RR_GateArrives>
+  <RR_GateFinished>探险已结束</RR_GateFinished>
+  <RR_GateClose>关闭传送门</RR_GateClose>
+  <RR_GateConfirm>永久关闭此传送门吗？门内的所有物品都会丢失。</RR_GateConfirm>
+  <RR_GateOccupied>请先结算委托，取消待转移的任务，并让所有人返回。</RR_GateOccupied>
+  <RR_TravelPortal>出行 · 传送门</RR_TravelPortal>
+  <RR_TravelCaravan>出行 · 远行队</RR_TravelCaravan>
+  <RR_ModeHint>选择新探险的出行方式。已生成的目的地不受影响。</RR_ModeHint>
+  <RR_PortalText>公会可在此公告板旁开启传送门。选中传送门派遣队员，经石阶返回。取完战利品后关闭传送门。未使用的传送门将在 18 天后消失。</RR_PortalText>
+  <RR_PortalOffer>传送门将在此公告板旁开启。请经石阶返回。</RR_PortalOffer>
+  <RR_OpenGate>申请传送门</RR_OpenGate>
+  <RR_GuildTools>公会工具</RR_GuildTools>
+</LanguageData>

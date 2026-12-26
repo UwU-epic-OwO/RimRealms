@@ -124,7 +124,7 @@
   <RR_WordDamage>{0} 点黯蚀伤害</RR_WordDamage>
   <RR_WordPreview>生命力 {0}  ·  {1}</RR_WordPreview>
   <RR_ApproachCast>先移动至施法范围内再施法</RR_ApproachCast>
-  <RR_HandHint>选择地上的物品 · 每次最多 {0} 千克 · 射程 12 格</RR_HandHint>
+  <RR_HandHint>选择散落物品或定身棒 · 每次最多 {0} 千克 · 射程 12 格</RR_HandHint>
   <RR_TrickCount>戏法   {0} / {1}  ▾</RR_TrickCount>
   <RR_TrickTip>点击查看戏法。各职业分别提供可选名额，共用戏法只计一次。额外获得的戏法不占名额。解除征召后可以更换。</RR_TrickTip>
   <RR_SpellPlanTip>多职业共用的法术只计一次。戏法名额单独计算。天生法术与始终准备的法术不占名额。</RR_SpellPlanTip>

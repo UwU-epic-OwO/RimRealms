@@ -34,18 +34,19 @@ public sealed partial class OriginComp
     }
 
     bool HandControl(Thing item){
-        if(!Trickster(3) || item is not Building building || !Caster.Spawned || !building.Spawned ||
+        if(item is not Building building || (building is not ImmovableRod && !Trickster(3)) || !Caster.Spawned || !building.Spawned ||
            building.Map!=Caster.Map || building.Faction!=Caster.Faction || building.IsForbidden(Caster) ||
            building.Position.Fogged(building.Map) || building.IsBurning() || building.Map.reservationManager.IsReserved(building) ||
            !Caster.Position.InHorDistOf(building.Position,12f) ||
            !GenSight.LineOfSight(Caster.Position,building.Position,building.Map,true))return false;
-        return building is Building_Door door && !door.Open && door.PawnCanOpen(Caster) ||
+        return building is ImmovableRod || building is Building_Door door && !door.Open && door.PawnCanOpen(Caster) ||
             building.def.defName=="PowerSwitch" && building.TryGetComp<CompFlickable>()?.WantsFlick()==true;
     }
     Thing HandPick(IntVec3 cell){
         if(!Caster.Spawned || !cell.IsValid || !cell.InBounds(Caster.Map) || cell.Fogged(Caster.Map))return null;
         Thing control=null;
         foreach(var thing in cell.GetThingList(Caster.Map)){
+            if(thing is ImmovableRod && HandControl(thing))return thing;
             if(HandCount(thing)>0 && HandLanding(thing).IsValid)return thing;
             if(HandControl(thing))control=thing;
         }
@@ -53,23 +54,26 @@ public sealed partial class OriginComp
     }
     bool HandEligible(Thing thing)=>HandControl(thing) || HandCount(thing)>0 && HandLanding(thing).IsValid;
     TargetingParameters HandTargets()=>new(){
-        canTargetPawns=false,canTargetBuildings=Trickster(3),canTargetLocations=true,
+        canTargetPawns=false,canTargetBuildings=true,canTargetLocations=true,
         canTargetItems=true,mapObjectTargetsMustBeAutoAttackable=false,
         validator=t=>t.Map==Caster.Map && (t.HasThing?HandEligible(t.Thing):HandPick(t.Cell)!=null)
     };
     Thing HandAt(LocalTargetInfo t)=>t.HasThing?t.Thing:HandPick(t.IsValid?t.Cell:UI.MouseCell());
     void AimHand()=>TargetSpell("hand",HandTargets(),t=>{
         var item=HandAt(t);
-        if(item==null || !BeginHand(item))RejectSpell("hand");
+        void Cast(){if(item==null || !BeginHand(item))RejectSpell("hand");}
+        if(item is ImmovableRod rod)rod.Confirm(Cast);
+        else Cast();
     },gui:t=>{
         var item=HandAt(t);
-        string label=item==null?"RR_HandHint".Translate(HandLimit).ToString():
+        string label=item is ImmovableRod?"RR_ReleaseRod".Translate().ToString():item==null?"RR_HandHint".Translate(HandLimit).ToString():
             HandControl(item)?item.LabelCap.ToString():item.LabelNoCount+" × "+HandCount(item);
         GenUI.DrawMouseAttachment(null,label);
     },preview:t=>{
         var item=HandAt(t);
         if(item==null)return;
         GenDraw.DrawTargetHighlight(item);
+        if(item is ImmovableRod rod)rod.Preview();
         if(!HandControl(item))GenDraw.DrawTargetHighlight(HandLanding(item));
     });
 
@@ -85,11 +89,13 @@ public sealed partial class OriginComp
         var item=spells.handItem;
         if(HandControl(item) && item.Position==spells.destination && CastProblem("hand",0,true)==null){
             CancelCast(true);
-            if(item is Building_Door door)door.StartManualOpenBy(Caster);
+            var pos=item.DrawPos;
+            if(item is ImmovableRod rod)rod.Release();
+            else if(item is Building_Door door)door.StartManualOpenBy(Caster);
             else item.TryGetComp<CompFlickable>().DoFlick();
             StartSpellCooldown("hand",0);
-            Caster.Map.GetComponent<SpellBursts>().Fetch(Caster.DrawPos,item.DrawPos);
-            CombatFeedback.Play(BattleCue.Dash,item.DrawPos,Caster.Map);
+            Caster.Map.GetComponent<SpellBursts>().Fetch(Caster.DrawPos,pos);
+            CombatFeedback.Play(BattleCue.Dash,pos,Caster.Map);
             return true;
         }
         int count=HandCount(item);

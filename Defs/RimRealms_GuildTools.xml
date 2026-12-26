@@ -1,0 +1,105 @@
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RR_Rod</defName><label>immovable rod</label>
+    <description>Install to anchor a roof. Select to preview unsupported roofs in red. Uninstall to recover it, or target it with Mage Hand to release it from up to 12 cells away. Falling rock can bury the rod.</description>
+    <graphicData><texPath>Things/Guild/Rod</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <statBases><Mass>3</Mass><MarketValue>850</MarketValue><MaxHitPoints>130</MaxHitPoints><WorkToBuild>240</WorkToBuild></statBases>
+    <modExtensions><li Class="RimDND.GuildReward"/></modExtensions>
+    <thingClass>RimDND.ImmovableRod</thingClass><minifiedDef>MinifiedThing</minifiedDef><thingCategories><li>BuildingsMisc</li></thingCategories><passability>PassThroughOnly</passability>
+    <building><deconstructible>false</deconstructible></building><rotatable>false</rotatable>
+    <holdsRoof>true</holdsRoof><fillPercent>0.1</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>RR_Pigments</defName><label>marvelous pigments</label>
+    <description>Select an empty building blueprint and choose Paint into existence. An artist consumes one tin instead of building materials. Expensive, complex buildings are harder to paint. Failure leaves the blueprint.</description>
+    <graphicData><texPath>Things/Guild/Pigments</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <statBases><Mass>0.2</Mass><MarketValue>1300</MarketValue></statBases>
+    <modExtensions><li Class="RimDND.GuildReward"/></modExtensions>
+    <thingCategories><li>Artifacts</li></thingCategories><stackLimit>1</stackLimit><generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability>
+
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>RR_Oil</defName><label>oil of perfection</label>
+    <description>Select a loose weapon or piece of apparel to raise its quality by one grade, up to legendary. Consumes one vial. Keeps the original item and enchantments.</description>
+    <graphicData><texPath>Things/Guild/Oil</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <statBases><Mass>0.2</Mass><MarketValue>950</MarketValue></statBases>
+    <modExtensions><li Class="RimDND.GuildReward"/></modExtensions>
+    <thingCategories><li>Artifacts</li></thingCategories><stackLimit>1</stackLimit><generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability>
+
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RR_Cleansing</defName><label>cleansing stone</label>
+    <description>Install and add a cleansing bill. Crafters remove the tainted status from apparel without changing quality or durability. Use bill filters to choose what to keep.</description>
+    <graphicData><texPath>Things/Guild/Cleansing</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <statBases><Mass>3</Mass><MarketValue>950</MarketValue><MaxHitPoints>130</MaxHitPoints><WorkToBuild>240</WorkToBuild></statBases>
+    <modExtensions><li Class="RimDND.GuildReward"/></modExtensions>
+    <thingClass>Building_WorkTable</thingClass><minifiedDef>MinifiedThing</minifiedDef><thingCategories><li>BuildingsMisc</li></thingCategories><passability>PassThroughOnly</passability>
+    <building><deconstructible>false</deconstructible></building><rotatable>false</rotatable>
+    <hasInteractionCell>true</hasInteractionCell><interactionCellOffset>(0,0,-1)</interactionCellOffset><surfaceType>Item</surfaceType><inspectorTabs><li>ITab_Bills</li></inspectorTabs><recipes><li>RR_Cleanse</li></recipes>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RR_Mending</defName><label>mending stone</label>
+    <description>Repairs the most damaged weapon or apparel in visible storage within 4 cells. Restores 3 hit points per hour to one item at a time. Select the stone to set a repair limit.</description>
+    <graphicData><texPath>Things/Guild/Mending</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <statBases><Mass>3</Mass><MarketValue>1450</MarketValue><MaxHitPoints>130</MaxHitPoints><WorkToBuild>240</WorkToBuild></statBases>
+    <modExtensions><li Class="RimDND.GuildReward"/></modExtensions>
+    <thingClass>RimDND.MendingStone</thingClass><minifiedDef>MinifiedThing</minifiedDef><thingCategories><li>BuildingsMisc</li></thingCategories><passability>PassThroughOnly</passability>
+    <building><deconstructible>false</deconstructible></building><rotatable>false</rotatable>
+    <tickerType>Rare</tickerType>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RR_Jug</defName><label>alchemy jug</label>
+    <description>Install and add bills in priority order. The jug automatically pours one batch per day for the first bill that needs it. No ingredients or labor required. Haulers collect the output.</description>
+    <graphicData><texPath>Things/Guild/Jug</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <statBases><Mass>3</Mass><MarketValue>1100</MarketValue><MaxHitPoints>130</MaxHitPoints><WorkToBuild>240</WorkToBuild></statBases>
+    <modExtensions><li Class="RimDND.GuildReward"/></modExtensions>
+    <thingClass>RimDND.AlchemyJug</thingClass><minifiedDef>MinifiedThing</minifiedDef><thingCategories><li>BuildingsMisc</li></thingCategories><passability>PassThroughOnly</passability>
+    <building><deconstructible>false</deconstructible></building><rotatable>false</rotatable>
+    <hasInteractionCell>true</hasInteractionCell><interactionCellOffset>(0,0,-1)</interactionCellOffset><surfaceType>Item</surfaceType><inspectorTabs><li>ITab_Bills</li></inspectorTabs><tickerType>Rare</tickerType><recipes><li>RR_PourFuel</li><li>RR_PourNeutro</li><li>RR_PourBeer</li><li>RR_PourTea</li></recipes>
+  </ThingDef>
+  <RecipeDef>
+    <defName>RR_Cleanse</defName><label>cleanse tainted apparel</label><description>Removes corpse taint while keeping the original garment.</description><jobString>Working at the cleansing stone.</jobString>
+    <workAmount>900</workAmount>
+    <workerClass>RimDND.Recipe_Cleanse</workerClass>
+    <ingredients><li><filter><categories><li>Apparel</li></categories></filter><count>1</count></li></ingredients>
+    <fixedIngredientFilter><categories><li>Apparel</li></categories><specialFiltersToDisallow><li>AllowNonDeadmansApparel</li></specialFiltersToDisallow></fixedIngredientFilter>
+  </RecipeDef>
+  <RecipeDef>
+    <defName>RR_PourFuel</defName><label>pour chemfuel</label><description>Produces 15 per batch. The jug can fill one order per day.</description><jobString>Working at the jug.</jobString>
+    <workAmount>1</workAmount>
+    <products><Chemfuel>15</Chemfuel></products>
+  </RecipeDef>
+  <RecipeDef>
+    <defName>RR_PourNeutro</defName><label>pour neutroamine</label><description>Produces 3 per batch. The jug can fill one order per day.</description><jobString>Working at the jug.</jobString>
+    <workAmount>1</workAmount>
+    <products><Neutroamine>3</Neutroamine></products>
+  </RecipeDef>
+  <RecipeDef>
+    <defName>RR_PourBeer</defName><label>pour beer</label><description>Produces 6 per batch. The jug can fill one order per day.</description><jobString>Working at the jug.</jobString>
+    <workAmount>1</workAmount>
+    <products><Beer>6</Beer></products>
+  </RecipeDef>
+  <RecipeDef>
+    <defName>RR_PourTea</defName><label>pour psychite tea</label><description>Produces 4 per batch. The jug can fill one order per day.</description><jobString>Working at the jug.</jobString>
+    <workAmount>1</workAmount>
+    <products><PsychiteTea>4</PsychiteTea></products>
+  </RecipeDef>
+  <WorkGiverDef>
+    <defName>RR_Wash</defName><label>cleanse apparel</label><giverClass>WorkGiver_DoBill</giverClass><workType>Crafting</workType><priorityInType>87</priorityInType>
+    <verb>cleanse apparel at</verb><gerund>cleansing apparel at</gerund><requiredCapacities><li>Manipulation</li></requiredCapacities>
+    <fixedBillGiverDefs><li>RR_Cleansing</li></fixedBillGiverDefs>
+  </WorkGiverDef>
+  <WorkGiverDef>
+    <defName>RR_Paint</defName><label>paint buildings</label><giverClass>RimDND.WorkGiver_Guild</giverClass><workType>Art</workType><priorityInType>110</priorityInType>
+    <verb>paint</verb><gerund>painting</gerund><requiredCapacities><li>Manipulation</li></requiredCapacities>
+
+  </WorkGiverDef>
+  <WorkGiverDef>
+    <defName>RR_Polish</defName><label>improve gear</label><giverClass>RimDND.WorkGiver_Guild</giverClass><workType>Crafting</workType><priorityInType>88</priorityInType>
+    <verb>improve</verb><gerund>improving</gerund><requiredCapacities><li>Manipulation</li></requiredCapacities>
+
+  </WorkGiverDef>
+<DesignationDef><defName>RR_Paint</defName><targetType>Thing</targetType><texturePath>Things/Guild/Pigments</texturePath></DesignationDef>
+<DesignationDef><defName>RR_Polish</defName><targetType>Thing</targetType><texturePath>Things/Guild/Oil</texturePath></DesignationDef>
+<JobDef><defName>RR_Artisan</defName><driverClass>RimDND.ArtisanJob</driverClass><reportString>Applying magic to TargetA.</reportString><suspendable>false</suspendable></JobDef>
+</Defs>

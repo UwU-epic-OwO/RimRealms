@@ -50,7 +50,7 @@
   </ThingDef>
   <ThingDef ParentName="RR_GuildSword">
     <defName>RR_DawnOath</defName><label>dawn oath</label>
-    <description>The guild’s silvered oathblade. Anyone can wield it. A Paladin or level 13 Thief deals 6 extra radiant damage on a wounding melee hit.</description>
+    <description>The guild’s silvered oathblade. Anyone can wield it. A Paladin deals 6 extra radiant damage on a wounding melee hit.</description>
     <graphicData><color>(255,226,120)</color></graphicData>
   </ThingDef>
   <ThingDef Name="RR_GuildBelt" Abstract="True" ParentName="ApparelBase">
@@ -73,7 +73,7 @@
   </ThingDef>
   <ThingDef ParentName="RR_GuildBelt">
     <defName>RR_Seal</defName><label>seal of refuge</label><thingClass>RimDND.GuildSeal</thingClass>
-    <description>A guild talisman. A Cleric or level 13 Thief wearing it can break it once for 30 temporary HP for 60 seconds. Costs no spell slot. Does not stack.</description>
+    <description>A guild talisman. A Cleric wearing it can break it once for 30 temporary HP for 60 seconds. Costs no spell slot. Does not stack.</description>
     <graphicData><color>(210,126,255)</color></graphicData>
   </ThingDef>
   <ThingDef ParentName="RR_GuildBelt">

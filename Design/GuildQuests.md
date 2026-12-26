@@ -4,7 +4,7 @@
 
 ## Development build
 
-On `guild-phase-2`, build a notice board under Misc for 25 wood. It works without power or research. The colony shares one contract and one independent dungeon lead across boards. Choose Vanilla, Simple or Adventurers’ Guild from the board header. This preference is independent of the character sheet. The two columns scroll separately. The Magic items tab shows all eight items with their effects and links to their native info cards.
+On `guild-phase-2`, build a notice board under Misc for 25 wood. It works without power or research. The colony shares one contract and one independent dungeon lead across boards. Choose Vanilla, Simple or Adventurers’ Guild from the board header. This preference is independent of the character sheet. The two columns scroll separately. The Magic items tab shows all current rewards with their effects and links to native info cards. Read the [magic item design principles and implementation checklist](MagicItems.md) before adding or changing items.
 
 ### Contracts
 
@@ -26,6 +26,12 @@ Named jobs close on success or failure. Success grants 10 reputation and goodwil
 
 First contact registers a hidden RimWorld faction with no settlements. Reputation gates work and reward choices. Native goodwill controls diplomacy. Offer 300 unforbidden silver within five cells of the board for 20 goodwill, or declare a feud while free of obligations. Hostility blocks new work and leads. Expect retaliation after a day and every ten days thereafter while violent quests are enabled. Allied guild parties can answer raids by mutual enemies once every three days. Each dispatched member has a class, a magic blade and a ward.
 
+### Travel choice
+
+Use the travel menu beside the theme selector to choose Caravan or Portal. This preference persists with the colony and affects future contracts and dungeon leads. Caravan remains the default.
+
+Portal mode delivers a gate near the notice board. Select it to assign explorers and supplies. Use the linked stairs to return. Standard contracts use the same classed enemies and prisoner rules in underground rooms. The lich retains its soul vessel and resurrection countdown. No duplicate world site is created. Independent leads and contracts can coexist. Unvisited exploration gates expire after 18 days. Once visited, keep the gate until everyone returns. Closing it abandons any remaining loot. A contract gate stays open until settlement or failure and cannot close on the party.
+
 ### Dungeon maps
 
 Request a site one to five world tiles away independently of contracts. Unvisited leads expire after 18 days. Another lead requires the previous site to close and seven days to pass. Travel to the stair and choose explorers. A linked pocket map contains a loop of rooms, guards, chests and a return stair. Each chest pays once. Core supplies classed guards. With monster sites enabled, Bestiary can replace one guard or disguise a mimic as a chest. Without Bestiary, only animals with verified external creature profiles qualify to replace a guard.
@@ -37,7 +43,7 @@ The lich has a separate quest site. Break the vessel first to prevent resurrecti
 - A wounding melee attack keeps the source weapon's actual damage definition, armor interaction and material. Cut, stab and blunt hits can trigger a separate resistance-aware effect. Cinderbrand and an Ember rune add 3 fire damage. Dawn Oath adds 6 radiant for a Paladin. No blanket armor bypass applies.
 - To enchant, select a pawn wielding a compatible nonstacking melee weapon and right-click an Ember rune. The three-second job consumes one rune and saves the effect on the individual item. This includes compatible modded weapons. Guild rewards and disposable weapons are excluded. A full crafting system and Artificer remain future work.
 - Stoneheart adds 12 percentage points of sharp and blunt armor. A Cleric can break a worn Seal of Refuge for 30 temporary HP for 60 seconds. A level 13 Thief meets both class gates.
-- The Bag of Holding adds 35 kg caravan capacity and 40 carrying capacity. Combat Extended adds 35 inventory mass capacity and 25 bulk. The other work belts improve construction speed and success, or mining and plant work speed.
+- The Bag of Holding adds 35 kg caravan capacity and 40 carrying capacity. Combat Extended adds 35 inventory mass capacity and 25 bulk. The six [guild tools](MagicItems.md#current-field-tools) replace the two work belts in new rewards. Existing belts remain loadable.
 
 
 ### Persistence and verification
@@ -48,6 +54,10 @@ Build with `Build.ps1 -Smoke`. In an isolated profile with Harmony and Core, use
 
 | Input | Additional switch | Check |
 | --- | --- | --- |
+| Offer | `-rrbench` | Research gate and both pigment outcomes on the vanilla fabrication bench |
+| Offer | `-rrtools`, `-rrjobs` | Installation, daily bill priority, item preservation, stockpile repair, roof prediction and collapse, work giver and pawn job execution |
+| Offer, then Waygate | `-rrgate` | Gate without world travel, closure guard, save with explorer inside, return and retire |
+| Offer | `-rrmission` or `-rrsoul` | Native portal quest, objective, return home, packed reward paid once |
 | Fresh colony | `-items` | Wish, recipes, attunement, seal consumption, armor and fire injury |
 | Offer or Claim | `-board` or `-rrchinese` | Set the matching language in Prefs first. Check the heading, three board styles, list and details, reward catalogue and native countdown. |
 | Travel | `-expiry` | Unvisited site removed |

@@ -19,7 +19,7 @@
   </ThingDef>
   <ThingDef ParentName="PocketMapExit">
     <defName>RR_StairExit</defName><label>stairs to the surface</label>
-    <description>The way back to the caravan.</description>
+    <description>Return through the entrance.</description>
     <graphicData><graphicClass>Graphic_Single</graphicClass><texPath>Things/Building/Misc/CaveExit/CaveExit</texPath><drawSize>(3,3)</drawSize></graphicData>
   </ThingDef>
   <MapGeneratorDef>
@@ -47,5 +47,14 @@
     <rotatable>false</rotatable><passability>PassThroughOnly</passability>
     <building><deconstructible>false</deconstructible><claimable>false</claimable></building>
     <statBases><MaxHitPoints>80</MaxHitPoints><Flammability>0</Flammability></statBases>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RR_Waygate</defName><label>guild waygate</label>
+    <description>Select a party to enter the guild expedition. Bring everyone home before closing the gate. Closing it abandons all remaining loot.</description>
+    <thingClass>RimDND.GuildStair</thingClass><tickerType>Normal</tickerType>
+    <graphicData><graphicClass>Graphic_Single</graphicClass><texPath>Things/Guild/Portal</texPath><drawSize>(1.8,1.8)</drawSize></graphicData>
+    <useHitPoints>false</useHitPoints><rotatable>false</rotatable><passability>Standable</passability><destroyable>false</destroyable>
+    <building><deconstructible>false</deconstructible><claimable>false</claimable><expandHomeArea>false</expandHomeArea></building>
+    <portal><pocketMapGenerator>RR_BuriedHall</pocketMapGenerator><exitDef>RR_StairExit</exitDef><pocketMapSize>61</pocketMapSize></portal>
   </ThingDef>
 </Defs>

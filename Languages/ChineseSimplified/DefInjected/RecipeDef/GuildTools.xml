@@ -1,0 +1,17 @@
+<LanguageData>
+  <RR_Cleanse.label>净化受污染的衣物</RR_Cleanse.label>
+  <RR_Cleanse.description>清除尸体污染，保留原衣物。</RR_Cleanse.description>
+  <RR_Cleanse.jobString>正在净化受污染的衣物。</RR_Cleanse.jobString>
+  <RR_PourFuel.label>倒出化合燃料</RR_PourFuel.label>
+  <RR_PourFuel.description>每批产出 15 份。炼金壶每天可完成一批。</RR_PourFuel.description>
+  <RR_PourFuel.jobString>正在倒出化合燃料。</RR_PourFuel.jobString>
+  <RR_PourNeutro.label>倒出中性胺</RR_PourNeutro.label>
+  <RR_PourNeutro.description>每批产出 3 份。炼金壶每天可完成一批。</RR_PourNeutro.description>
+  <RR_PourNeutro.jobString>正在倒出中性胺。</RR_PourNeutro.jobString>
+  <RR_PourBeer.label>倒出啤酒</RR_PourBeer.label>
+  <RR_PourBeer.description>每批产出 6 份。炼金壶每天可完成一批。</RR_PourBeer.description>
+  <RR_PourBeer.jobString>正在倒出啤酒。</RR_PourBeer.jobString>
+  <RR_PourTea.label>倒出精神茶</RR_PourTea.label>
+  <RR_PourTea.description>每批产出 4 份。炼金壶每天可完成一批。</RR_PourTea.description>
+  <RR_PourTea.jobString>正在倒出精神茶。</RR_PourTea.jobString>
+</LanguageData>

@@ -4,11 +4,11 @@
   <RR_Cinder.label>烬锋</RR_Cinder.label>
   <RR_Cinder.description>公会以余烬钢锻造的剑。任何人持此剑近战致伤时追加 3 点火焰伤害。</RR_Cinder.description>
   <RR_DawnOath.label>黎明誓约</RR_DawnOath.label>
-  <RR_DawnOath.description>任何人都能挥舞的公会镀银誓剑。圣武士或 13 级盗贼近战致伤时追加 6 点光耀伤害。</RR_DawnOath.description>
+  <RR_DawnOath.description>任何人都能挥舞的公会镀银誓剑。圣武士近战致伤时追加 6 点光耀伤害。</RR_DawnOath.description>
   <RR_Ward.label>石心护符</RR_Ward.label>
   <RR_Ward.description>以石丝编成的公会护符。占用腰带栏位，利器与钝器护甲各提高 12 个百分点。</RR_Ward.description>
   <RR_Seal.label>庇护之印</RR_Seal.label>
-  <RR_Seal.description>公会护符。牧师或 13 级盗贼佩戴后可将其破坏，获得 30 点临时生命值，持续 60 秒。不消耗法术位，不叠加。</RR_Seal.description>
+  <RR_Seal.description>公会护符。牧师佩戴后可将其破坏，获得 30 点临时生命值，持续 60 秒。不消耗法术位，不叠加。</RR_Seal.description>
   <RR_Holding.label>次元袋</RR_Holding.label>
   <RR_Holding.description>佩戴在腰带栏位。远行载重增加 35 千克，手持搬运量增加 40。启用 Combat Extended 时，个人负重上限增加 35 千克，容积上限增加 25。物品仍存放在正常的物品栏中。</RR_Holding.description>
   <RR_Mason.label>石匠的铅垂线</RR_Mason.label>
@@ -20,7 +20,7 @@
   <RR_Stair.label>石阶</RR_Stair.label>
   <RR_Stair.description>台阶通往黑暗深处。请带好武器，留出携带战利品的空间。</RR_Stair.description>
   <RR_StairExit.label>通往地表的楼梯</RR_StairExit.label>
-  <RR_StairExit.description>沿此路返回远行队。</RR_StairExit.description>
+  <RR_StairExit.description>从入口返回。</RR_StairExit.description>
   <RR_GuildChest.label>旧宝箱</RR_GuildChest.label>
   <RR_GuildChest.description>选中殖民者，右键点击宝箱即可打开。砸锁会毁掉里面的东西。</RR_GuildChest.description>
   <RR_Phylactery.label>巫妖的命匣</RR_Phylactery.label>

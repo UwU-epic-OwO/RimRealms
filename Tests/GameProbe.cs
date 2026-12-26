@@ -131,9 +131,9 @@ public sealed partial class GameProbe : GameComponent
                 var lang=LanguageDatabase.activeLanguage.folderName;
                 var board=Find.WindowStack.WindowOfType<GuildBoard>();
                 if(frames==24)Shot("Guild"+g.stage+lang);
-                if(frames==27 && board!=null)board.Switch(1);
+                if(frames==27 && board!=null){g.portalMode=true;board.Switch(1);}
                 if(frames==31)Shot("GuildMaps"+lang);
-                if(frames==34 && board!=null)board.Switch(2);
+                if(frames==34 && board!=null){g.portalMode=false;board.Switch(2);}
                 if(frames==38)Shot("GuildRelations"+lang);
                 if(frames==41 && board!=null)board.Switch(3);
                 if(frames==46)Shot("GuildItems"+lang);

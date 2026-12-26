@@ -8,6 +8,19 @@ namespace RimDND;
 
 public sealed partial class OriginComp
 {
+    internal void TestRod(ImmovableRod rod,Action<bool,string> check){
+        build=new Progression{XP=355000};
+        spells=new SpellState();
+        Caster.stances.SetStance(new Stance_Mobile());
+        toLearn=unprepared=null;
+        var prior=SpellSources;
+        check(build.Take(PathClass.Wizard,build.NeedsTraining(PathClass.Wizard)?build.AvailableTrainings(PathClass.Wizard).First():"","",""),"Wizard for rod release");
+        UnlockPages(prior);
+        ProbeLoadout("hand");
+        check(HandControl(rod),"Rod in range and visible");
+        check(BeginHand(rod),"Mage Hand starts on rod");
+        check(ReleaseSpell() && !rod.Spawned,"Ordinary Mage Hand releases anchor");
+    }
     internal void GuildItemChecks(Action<bool,string> check){
         foreach(var id in new[]{"RR_Cinder","RR_DawnOath","RR_Ward","RR_Seal"}){
             var def=ThingDef.Named(id);
@@ -44,6 +57,203 @@ public sealed partial class GameProbe
         var boardDef=ThingDef.Named("RR_NoticeBoard");
         var board=home.listerThings.ThingsOfDef(boardDef).FirstOrDefault();
         log($"Guild {g.stage} at {g.tile} • {g.reputation}");
+        if(GenCommandLine.CommandLineArgPassed("rrbench")){
+            var artist=home.mapPawns.FreeColonistsSpawned.First(p=>!p.skills.GetSkill(SkillDefOf.Artistic).TotallyDisabled);
+            var def=ThingDef.Named("FabricationBench");
+            var center=GenRadial.RadialCellsAround(artist.Position,50,false).First(c=>c.InBounds(home) &&
+                GenRadial.RadialCellsAround(c,4,true).All(x=>x.InBounds(home) && x.Standable(home) &&
+                x.GetEdifice(home)==null && !x.Fogged(home) && !x.GetThingList(home).Any(t=>t is Pawn or Blueprint)));
+            foreach(var c in GenRadial.RadialCellsAround(center,4,true)){
+                c.GetPlant(home)?.Destroy();
+                home.terrainGrid.SetTerrain(c,TerrainDefOf.Soil);
+            }
+            var bp=GenConstruct.PlaceBlueprintForBuild(def,center,home,Rot4.North,Faction.OfPlayer,null);
+            check(!GuildOrders.Eligible(bp),"No early fabrication tech bypass");
+            foreach(var project in def.researchPrerequisites)Find.ResearchManager.FinishProject(project,false,null,false);
+            check(GuildOrders.Eligible(bp),"Researched fabrication bench can be painted");
+            foreach(bool success in new[]{false,true}){
+                artist.skills.GetSkill(SkillDefOf.Artistic).Level=success?20:0;
+                float chance=GuildOrders.Chance(bp,artist.skills.GetSkill(SkillDefOf.Artistic).Level);
+                log("Bench odds "+chance);
+                int seed=0;
+                while(true){
+                    Rand.PushState(++seed);
+                    bool won=Rand.Chance(chance);
+                    Rand.PopState();
+                    if(won==success)break;
+                    if(seed>100)throw new Exception("No matching seed");
+                }
+                var tin=GenSpawn.Spawn(ThingDef.Named("RR_Pigments"),artist.Position,home);
+                home.designationManager.AddDesignation(new Designation(bp,GuildOrders.Paint));
+                Rand.PushState(seed);
+                try{check(GuildOrders.Apply(artist,bp,tin) && tin.Destroyed,"One tin consumed");}
+                finally{Rand.PopState();}
+                if(!success)check(bp.Spawned && home.designationManager.DesignationOn(bp,GuildOrders.Paint)==null,"Failed paint leaves order for builders");
+                else check(center.GetEdifice(home)?.def==def,"Functional fabrication bench with no materials");
+            }
+            return;
+        }
+        if(GenCommandLine.CommandLineArgPassed("rrjobs")){
+            var p=home.mapPawns.FreeColonistsSpawned.First(p=>!p.skills.GetSkill(SkillDefOf.Artistic).TotallyDisabled && !p.WorkTagIsDisabled(WorkTags.ManualDumb));
+            var spot=GenRadial.RadialCellsAround(p.Position,40,false).First(c=>c.InBounds(home) &&
+                GenRadial.RadialCellsAround(c,4,true).All(x=>x.InBounds(home) && !x.Roofed(home) && x.Standable(home) && x.GetEdifice(home)==null && !x.Fogged(home)));
+            p.Position=spot;
+            p.Notify_Teleported();
+            void Execute(string name,Thing t){
+                var worker=(WorkGiver_Scanner)DefDatabase<WorkGiverDef>.GetNamed(name).Worker;
+                var job=worker.JobOnThing(p,t,true);
+                check(job!=null,"Generated job "+name);
+                job.playerForced=true;
+                p.jobs.StartJob(job,Verse.AI.JobCondition.InterruptForced);
+                int start=GuildLedger.Now;
+                var runId=job.loadID;
+                while(p.CurJob?.loadID==runId && GuildLedger.Now-start<3500){
+                    Find.TickManager.DoSingleTick();
+                }
+                log(name+" ticks "+(GuildLedger.Now-start));
+            }
+            var weapon=ThingMaker.MakeThing(ThingDef.Named("MeleeWeapon_Mace"),ThingDefOf.Steel);
+            GenSpawn.Spawn(weapon,spot+IntVec3.East,home);
+            var oil=GenSpawn.Spawn(ThingDef.Named("RR_Oil"),spot+IntVec3.North,home);
+            weapon.TryGetComp<CompQuality>().SetQuality(QualityCategory.Good,null);
+            var icon=weapon.GetGizmos().OfType<Command_Action>().First(g=>g.defaultLabel=="RR_ImproveOrder".Translate());
+            icon.action();
+            Execute("RR_Polish",weapon);
+            check(oil.Destroyed && weapon.TryGetComp<CompQuality>().Quality==QualityCategory.Excellent,"Pawn fetched and applied oil");
+            var paints=GenSpawn.Spawn(ThingDef.Named("RR_Pigments"),spot+IntVec3.North,home);
+            var loc=spot+IntVec3.West*2;
+            home.terrainGrid.SetTerrain(loc,TerrainDefOf.Soil);
+            var bp=GenConstruct.PlaceBlueprintForBuild(ThingDefOf.Wall,loc,home,Rot4.North,Faction.OfPlayer,ThingDefOf.Steel);
+            p.skills.GetSkill(SkillDefOf.Artistic).Level=20;
+            bp.GetGizmos().OfType<Command_Action>().First(g=>g.defaultLabel=="RR_PaintOrder".Translate()).action();
+            Execute("RR_Paint",bp);
+            bool painted=paints.Destroyed && loc.GetEdifice(home)?.def==ThingDefOf.Wall;
+            var wash=(Building_WorkTable)ThingMaker.MakeThing(ThingDef.Named("RR_Cleansing"));
+            wash.SetFactionDirect(Faction.OfPlayer);
+            GenSpawn.Spawn(wash,spot+IntVec3.East*3,home);
+            var garment=(Apparel)ThingMaker.MakeThing(ThingDef.Named("Apparel_Pants"),ThingDefOf.Cloth);
+            garment.WornByCorpse=true;
+            GenSpawn.Spawn(garment,spot+IntVec3.South,home);
+            var bill=new Bill_Production(DefDatabase<RecipeDef>.GetNamed("RR_Cleanse")){repeatCount=1};
+            wash.BillStack.AddBill(bill);
+            Execute("RR_Wash",wash);
+            check(!garment.WornByCorpse && garment.Spawned && bill.repeatCount==0,"Crafter completed cleansing bill");
+            check(painted,"Artist fetched pigments and built wall");
+            return;
+        }
+        if(GenCommandLine.CommandLineArgPassed("rrgate")){
+            Find.Storyteller.difficulty.allowViolentQuests=true;
+            if(g.exploreGate?.PocketMapExists==true){
+                var gate=g.exploreGate;
+                var visitor=gate.PocketMap.mapPawns.FreeColonistsSpawned.Single();
+                check(gate.exit.GetOtherMap()==home && !gate.Empty && gate.PocketMap.IsPocketMap,"Gate link and traveler persist");
+                visitor.DeSpawn();
+                GenSpawn.Spawn(visitor,gate.Position,home);
+                gate.exit.OnEntered(visitor);
+                check(gate.Empty,"Empty gate after return");
+                gate.Retire();
+                check(!gate.Spawned,"Retired empty gate");
+                return;
+            }
+            g.portalMode=true;
+            check(g.Locate(home,board) && !g.Locate(home,board) && g.delve==null,"Independent gate without caravan");
+            var stair=g.exploreGate;
+            var map=stair.GetOtherMap();
+            var pawn=home.mapPawns.FreeColonistsSpawned.First();
+            pawn.DeSpawn();
+            GenSpawn.Spawn(pawn,stair.GetDestinationLocation(),map);
+            stair.OnEntered(pawn);
+            stair.Retire();
+            check(stair.Spawned && !stair.Empty && map.listerThings.AllThings.OfType<GuildChest>().Count()>=2,"Occupied gate stays open");
+            GameDataSaveLoader.SaveGame("Waygate");
+            return;
+        }
+        if(GenCommandLine.CommandLineArgPassed("rrmission") || GenCommandLine.CommandLineArgPassed("rrsoul")){
+            g.portalMode=true;
+            bool soul=GenCommandLine.CommandLineArgPassed("rrsoul");
+            if(soul)g.reputation=20;
+            check(g.SelectOffer(home,soul?GuildJob.Lich:GuildJob.Fallen) && g.Accept(board) &&
+                g.site==null && g.missionGate.Spawned && g.quest.State==QuestState.Ongoing,"Native contract with home portal");
+            var gate=g.missionGate;
+            var map=gate.GetOtherMap();
+            var pawn=home.mapPawns.FreeColonistsSpawned.First();
+            pawn.DeSpawn();
+            GenSpawn.Spawn(pawn,gate.GetDestinationLocation(),map);
+            gate.OnEntered(pawn);
+            g.Refresh();
+            check(g.stage==GuildStage.Assault && g.leader.Map==map && (soul?g.vessel.Map==map:g.captive.IsPrisoner),"Portal opponents and objective");
+            if(soul)g.vessel.Destroy();
+            g.leader.Kill(null);
+            g.Refresh();
+            check(g.stage==GuildStage.Return,"Portal victory");
+            pawn.DeSpawn();
+            GenSpawn.Spawn(pawn,gate.Position,home);
+            gate.exit.OnEntered(pawn);
+            g.Refresh();
+            check(g.stage==GuildStage.Claim && g.Pay(board,"RR_Jug") && !g.Pay(board,"RR_Jug") &&
+                home.listerThings.AllThings.OfType<MinifiedThing>().Any(m=>m.InnerThing is AlchemyJug),"Home return and one packed reward");
+            return;
+        }
+        if(GenCommandLine.CommandLineArgPassed("rrtools")){
+            var pawn=home.mapPawns.FreeColonistsSpawned.First(p=>!p.skills.GetSkill(SkillDefOf.Artistic).TotallyDisabled);
+            var spot=GenRadial.RadialCellsAround(pawn.Position,40,false).First(c=>c.InBounds(home) && !c.Fogged(home) &&
+                GenRadial.RadialCellsAround(c,5,true).All(x=>x.InBounds(home) && !x.Roofed(home) && x.Standable(home) && x.GetEdifice(home)==null && !x.Fogged(home)));
+            Thing Place(string id,int x,int z){
+                var t=ThingMaker.MakeThing(ThingDef.Named(id));
+                if(t is Building)t.SetFactionDirect(Faction.OfPlayer);
+                return GenSpawn.Spawn(t,spot+new IntVec3(x,0,z),home);
+            }
+            foreach(string id in GuildGoods.Tools){
+                var thing=GuildGoods.Create(id);
+                check(thing!=null && (thing is not MinifiedThing mini || mini.InnerThing.def.installBlueprintDef!=null),"Reward and installation "+id);
+            }
+            var jug=(AlchemyJug)Place("RR_Jug",2,1);
+            var fuel=new Bill_Production(DefDatabase<RecipeDef>.GetNamed("RR_PourFuel")){repeatMode=BillRepeatModeDefOf.TargetCount,targetCount=0};
+            var tea=new Bill_Production(DefDatabase<RecipeDef>.GetNamed("RR_PourTea")){repeatCount=1};
+            jug.BillStack.AddBill(fuel);
+            jug.BillStack.AddBill(tea);
+            int before=home.listerThings.ThingsOfDef(ThingDef.Named("PsychiteTea")).Sum(t=>t.stackCount);
+            check(jug.Produce() && !jug.Produce() && tea.repeatCount==0 &&
+                home.listerThings.ThingsOfDef(ThingDef.Named("PsychiteTea")).Sum(t=>t.stackCount)==before+4,"Jug priority, counts and shared daily limit");
+            var cloth=ThingDefOf.Cloth;
+            var garment=(Apparel)ThingMaker.MakeThing(ThingDef.Named("Apparel_Pants"),cloth);
+            GenSpawn.Spawn(garment,spot,home);
+            garment.WornByCorpse=true;
+            garment.HitPoints=10;
+            var wash=(Building_WorkTable)Place("RR_Cleansing",1,-2);
+            var clean=new Bill_Production(DefDatabase<RecipeDef>.GetNamed("RR_Cleanse"));
+            wash.BillStack.AddBill(clean);
+            check(clean.IsFixedOrAllowedIngredient(garment),"Cleansing bill accepts tainted apparel");
+            clean.recipe.Worker.ConsumeIngredient(garment,clean.recipe,home);
+            check(!garment.WornByCorpse && garment.Spawned && !clean.IsFixedOrAllowedIngredient(garment) && garment.HitPoints==10,"Cleansing retains garment and excludes clean apparel");
+            var stone=(MendingStone)Place("RR_Mending",1,0);
+            var zone=new Zone_Stockpile(StorageSettingsPreset.DefaultStockpile,home.zoneManager);
+            home.zoneManager.RegisterZone(zone);
+            zone.AddCell(spot);
+            check(stone.Mend()==garment && garment.HitPoints==13,"Mending stored equipment");
+            var oil=Place("RR_Oil",-2,-1);
+            var q=garment.TryGetComp<CompQuality>();
+            q.SetQuality(QualityCategory.Masterwork,null);
+            home.designationManager.AddDesignation(new Designation(garment,GuildOrders.Polish));
+            check(GuildOrders.Apply(pawn,garment,oil) && oil.Destroyed && q.Quality==QualityCategory.Legendary &&
+                !GuildOrders.Eligible(garment) && garment.Stuff==cloth && garment.HitPoints==13,"Oil improves original item once");
+            var rod=(ImmovableRod)Place("RR_Rod",-3,0);
+            home.roofGrid.SetRoof(rod.Position,RoofDefOf.RoofRockThick);
+            check(rod.Risk().Contains(rod.Position) && RoofCollapseUtility.WithinRangeOfRoofHolder(rod.Position,home),"Rod supports mountain and previews collapse");
+            var at=rod.Position;
+            pawn.Position=spot+IntVec3.West;
+            pawn.Notify_Teleported();
+            pawn.GetComp<OriginComp>().TestRod(rod,check);
+            check(home.roofCollapseBuffer.IsMarkedToCollapse(at),"Rod release marks collapse");
+            var paints=Place("RR_Pigments",1,3);
+            var bp=GenConstruct.PlaceBlueprintForBuild(ThingDefOf.Wall,spot+new IntVec3(0,0,3),home,Rot4.North,Faction.OfPlayer,ThingDefOf.Steel);
+            home.designationManager.AddDesignation(new Designation(bp,GuildOrders.Paint));
+            var loc=bp.Position;
+            pawn.skills.GetSkill(SkillDefOf.Artistic).Level=20;
+            check(GuildOrders.Eligible(bp) && GuildOrders.Chance(bp,20)>GuildOrders.Chance(bp,0),"Paint probability uses art");
+            check(GuildOrders.Apply(pawn,bp,paints) && paints.Destroyed && loc.GetEdifice(home)?.def==ThingDefOf.Wall,"Paint completes native blueprint");
+            return;
+        }
         if(GenCommandLine.CommandLineArgPassed("board") || GenCommandLine.CommandLineArgPassed("rrchinese")){
             bool chinese=GenCommandLine.CommandLineArgPassed("rrchinese");
             check("RR_Guild".Translate().ToString()==(chinese?"冒险者公会":"Adventurers’ Guild"),"Board language "+LanguageDatabase.activeLanguage.folderName);

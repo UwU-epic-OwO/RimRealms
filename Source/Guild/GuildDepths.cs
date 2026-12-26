@@ -24,6 +24,7 @@ public sealed partial class GuildLedger
         }
     }
     void ExposeDepths(){
+        ExposeGates();
         Scribe_References.Look(ref delve,"delve");
         Scribe_References.Look(ref vessel,"phylactery");
         Scribe_Values.Look(ref rebirth,"rebirth");
@@ -31,16 +32,24 @@ public sealed partial class GuildLedger
         Scribe_Values.Look(ref delveExpiry,"delveExpiry");
     }
     void DelveTick(){
+        CheckGates();
         if(delve==null)return;
         if(!delve.Spawned){delve=null;return;}
         if(delve.HasMap || Now<delveExpiry)return;
         Find.WorldObjects.Remove(delve);
         delve=null;
     }
-    internal bool Locate(Map home){
+    internal bool Locate(Map home,Thing board=null){
         DelveTick();
-        if(delve!=null || Now<exploreAt || !home.IsPlayerHome || home.Tile.LayerDef.isSpace ||
+        if(HasLead || Now<exploreAt || !home.IsPlayerHome || home.Tile.LayerDef.isSpace ||
             !Find.Storyteller.difficulty.allowViolentQuests || GuildCompany.Register().HostileTo(Faction.OfPlayer))return false;
+        if(portalMode){
+            exploreGate=Deliver(board,false);
+            if(exploreGate==null)return false;
+            exploreAt=Now+7*60000;
+            delveExpiry=Now+18*60000;
+            return true;
+        }
         if(!TileFinder.TryFindNewSiteTile(out var where,home.Tile,1,5,false,null,0,false,TileFinderMode.Near,
             false,false,validator:t=>stage!=GuildStage.Offered || t!=tile))return false;
         delve=SiteMaker.MakeSite(DefDatabase<SitePartDef>.GetNamed("RR_GuildDelve"),where,null);
