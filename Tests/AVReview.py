@@ -318,6 +318,21 @@ def spells(path):
         if key in {'shapechange','animalShapes','poly','truePoly','mistForm','alterSelf'}:
             stem='FormSigns'
             goal+=' Compare the form on entry, voluntary return and vitality loss. Check resisted changes stay quiet.'
+        if stem=='ControlSpells':
+            stem='MindSigns'
+            goal+=' Compare resistance, partial damage and successful control. Check that the primary sound plays once.'
+        if stem=='Structures':
+            stem='SealSigns'
+            goal+=' Compare the placement, activation and collapse at the anchor. Inspect the visible footprint after selecting a ward.'
+        if key in {'misty','door','teleport','gate','circle','greatGate','planarShift','refugePlane',
+                   'telekinesis','instantSummons','passwall','ropeTrick','secretChest'}:
+            stem='RiftSigns'
+            goal+=' Confirm actual endpoints, visibility on each map and any crossed barriers.'
+        if key=='astralScout':
+            stem='OracleSigns'
+        if key in {'clone','magicJar'}:
+            stem='SoulSigns'
+            goal+=' Confirm the direction and result. Test a resisted possession and an unavailable vessel.'
         if shape:
             goal += ' Check edge and cover.' if not shape.startswith('group') else ' Identify all recipients.'
         if key in {'armor','falseLife','shield'}:
@@ -338,7 +353,8 @@ def spells(path):
         yield dict(id=key, name=item['name'], priority=priority, rank=item['rank'], family=item['family'],
                    variants=item['resource'], target=item['target form'], geometry=shape, duration=item['duration'],
                    inspection=FILES[stem].relative_to(ROOT).as_posix(), registered=registered,
-                   candidates=feedback.get(key) or registered or cues(stem), check=goal)
+                   candidates=feedback.get(key) or registered or cues(
+                       {'MindSigns':'ControlRipple','RiftSigns':'PassageSigns'}.get(stem,stem)), check=goal)
 
 
 def pairs(stem, pattern):

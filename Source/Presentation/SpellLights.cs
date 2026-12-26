@@ -141,8 +141,27 @@ internal static class SpellLights
 
 public sealed partial class SpellStructure
 {
+    // Selection can last for hours. Refresh the visible footprint on the
+    // game clock, not on every repaint. No preview buffer survives its scope.
+    System.Collections.Generic.List<IntVec3> outline;
+    int outlineUntil;
+    public override void DrawExtraSelectionOverlays(){
+        base.DrawExtraSelectionOverlays();
+        int radius=OriginComp.WardRadius(ward);
+        if(!Spawned || radius<=0 || Position.Fogged(Map))return;
+        if(outline==null || GenTicks.TicksGame>=outlineUntil){
+            outline=SpellGeometry.Disc(Map,Position,radius,buffer:outline);
+            outlineUntil=GenTicks.TicksGame+12;
+        }
+        GenDraw.DrawFieldEdges(outline,Color.cyan);
+    }
     protected override void DrawAt(Vector3 drawLoc,bool flip=false){
-        if(!Spawned || Position.Fogged(Map) || OriginComp.ImageSpell(ward))return;
+        if(!Spawned || Position.Fogged(Map))return;
+        if(ward!=null){
+            if(!OriginComp.ImageSpell(ward) || Landscape || ward=="programmedIllusion" && !sprung)
+                SpellBursts.DrawRune(drawLoc,ward,thingIDNumber);
+            return;
+        }
         switch(def.defName){
             case "RimRealms_Structure_prismWall":return; // SpellBursts draws its remaining layers.
             case "RimRealms_Structure_wallStone":SpellLights.Panel(drawLoc,0,thingIDNumber);return;

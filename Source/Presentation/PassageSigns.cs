@@ -8,16 +8,21 @@ using static RimDND.OriginComp;
 
 namespace RimDND;
 
-// A passage remembers only the two places a player could actually see.
-// It never connects distant rooms with a trail or holds a pawn past dismissal.
+// Capture visible endpoints, plus the individual barriers crossed by Passwall.
+// Never draw a trail through unseen rooms or hold a pawn past dismissal.
 public sealed partial class SpellBursts
 {
-    enum PassageArt { Mist, Fold, Grove, Brass, Flame, Shade, Dawn, Ice }
-    readonly record struct Passage(IntVec3 Cell,PassageArt Art,int Started,int Life,bool Closing,bool Grand,string Spirit=null);
+    enum PassageArt { Mist, Fold, Grove, Brass, Flame, Shade, Dawn, Ice, Door, Portal, Planes, Stone, Rope, Parcel, Pull }
+    readonly record struct Passage(IntVec3 Cell,PassageArt Art,int Started,int Life,bool Closing,bool Grand,
+        string Spirit=null,float Yaw=0,bool Barrier=false);
     const int PassageLimit=48;
     readonly List<Passage> passages=new();
     static PassageArt Motif(string id)=>id switch{
-        "rrGiantGift" or "misty" or "passwall" or "ropeTrick" or "phantom" or "unseen" or "familiar" or "telekinesis"=>PassageArt.Mist,
+        "rrGiantGift" or "misty" or "phantom" or "unseen" or "familiar"=>PassageArt.Mist,
+        "passwall"=>PassageArt.Stone,"ropeTrick"=>PassageArt.Rope,
+        "telekinesis"=>PassageArt.Pull,"instantSummons" or "secretChest"=>PassageArt.Parcel,
+        "door" or "greatGate"=>PassageArt.Door,"gate" or "circle"=>PassageArt.Portal,
+        "planarShift" or "refugePlane" or "teleport"=>PassageArt.Planes,
         "warBond" or "earth" or "construct" or "steel"=>PassageArt.Brass,
         "treeStep" or "branches" or "beast" or "fey" or "insect" or "treeStride" or "viaPlants"=>PassageArt.Grove,
         "fiend" or "dragon"=>PassageArt.Flame,
@@ -30,25 +35,30 @@ public sealed partial class SpellBursts
         PassageArt.Brass=>BattleCue.Forge,PassageArt.Flame=>BattleCue.Roar,
         PassageArt.Ice=>BattleCue.IceDouble,PassageArt.Shade=>BattleCue.Curse,
         PassageArt.Dawn=>BattleCue.Grace,PassageArt.Grove=>BattleCue.Heal,
+        PassageArt.Stone=>BattleCue.RaiseWall,PassageArt.Parcel=>BattleCue.Temper,
+        PassageArt.Pull=>BattleCue.Drag,PassageArt.Planes=>BattleCue.Unfold,
         _=>BattleCue.Refraction
     };
     internal static bool VisibleTraveller(Thing thing)=>thing?.Spawned==true &&
         (thing is not Pawn p || (p.GetComp<OriginComp>()?.ShowMotion??!p.IsPsychologicallyInvisible()));
 
-    static void Sign(Map map,IntVec3 cell,string id,bool closing,bool audible,bool grand,bool summon=false){
+    static void Sign(Map map,IntVec3 cell,string id,bool closing,bool audible,bool grand,bool summon=false,
+        float yaw=0,bool barrier=false){
         if(map==null || map!=Find.CurrentMap || WorldRendererUtility.WorldRendered || !cell.InBounds(map) || cell.Fogged(map))return;
         var art=Motif(id);
         if(audible){
-            var cue=!closing?(summon?SummonCue(id,art):PassageCue(art)):id switch{
-                "refugePlane" or "circle"=>BattleCue.Refraction,"simulacrum"=>BattleCue.Break,_=>BattleCue.Release
+            var cue=!closing?(summon?SummonCue(id,art):id=="greatGate"?BattleCue.Unfold:PassageCue(art)):id switch{
+                "refugePlane"=>BattleCue.Undertone,"circle"=>BattleCue.Refraction,"simulacrum"=>BattleCue.Break,_=>BattleCue.Release
             };
-            CombatFeedback.Play(cue,cell.ToVector3Shifted(),map,particles:!summon);
+            CombatFeedback.Play(cue,cell.ToVector3Shifted(),map,particles:false);
         }
         if(!Find.CameraDriver.CurrentViewRect.ExpandedBy(3).Contains(cell))return;
         var list=map.GetComponent<SpellBursts>().passages;
         if(list.Count>=PassageLimit)return;
-        int life=summon?(closing?34:grand?58:44):grand?54:art==PassageArt.Mist?25:35;
-        list.Add(new(cell,art,GenTicks.TicksGame,life,closing,grand,summon?id:null));
+        int life=summon?(closing?34:grand?58:44):grand?58:art switch{
+            PassageArt.Rope or PassageArt.Door=>49,PassageArt.Stone=>44,PassageArt.Mist=>28,_=>35
+        };
+        list.Add(new(cell,art,GenTicks.TicksGame,life,closing,grand,summon?id:null,yaw,barrier));
     }
 
     internal static void Manifest(Thing body,string id,bool closing=false,bool audible=true){
@@ -57,10 +67,21 @@ public sealed partial class SpellBursts
                 IsSummonSign(id));
     }
     internal static void Cross(Map map,IntVec3 from,IntVec3 to,string id,bool audible){
-        if(from==to)return;
+        if(map==null || map!=Find.CurrentMap || WorldRendererUtility.WorldRendered || from==to ||
+            !from.InBounds(map) || !to.InBounds(map))return;
         bool grand=audible && id is "teleport" or "greatGate" or "planarShift" or "viaPlants";
-        Sign(map,from,id,true,false,grand);
-        Sign(map,to,id,false,audible,grand);
+        var delta=to-from;
+        float yaw=new Vector3(delta.x,0,delta.z).AngleFlat();
+        Sign(map,from,id,true,false,grand,yaw:yaw);
+        Sign(map,to,id,false,audible,grand,yaw:yaw);
+        if(id!="passwall" || delta.x!=0 && delta.z!=0)return;
+        var step=new IntVec3(System.Math.Sign(delta.x),0,System.Math.Sign(delta.z));
+        int distance=System.Math.Abs(delta.x)+System.Math.Abs(delta.z);
+        for(int i=1;i<distance;i++){
+            var c=from+step*i;
+            if(!c.Fogged(map) && PasswallBarrier(c.GetEdifice(map)))
+                Sign(map,c,id,false,false,false,yaw:yaw,barrier:true);
+        }
     }
     internal static void GatePair(Map map,IntVec3 near,IntVec3 far,bool closing=false){
         Sign(map,near,"gate",closing,false,true);
@@ -96,15 +117,7 @@ public sealed partial class SpellBursts
         float size=sign.Grand?1.45f:1f;
         float spread=(.35f+.88f*phase)*size;
         float spin=phase*114f;
-        if(sign.Art==PassageArt.Mist){
-            for(int i=0;i<5;i++){
-                float a=spin+i*72;
-                var cloud=p+Facing(a)*spread*.77f;
-                cloud.z+=phase*.73f-.3f;
-                Stamp(cloud,Ink.Wisp,1.42f*glow,.87f*glow,a+80f);
-            }
-            return;
-        }
+        if(DrawRift(p,sign,t,phase,glow,size))return;
         bool gold=sign.Art is PassageArt.Dawn or PassageArt.Brass or PassageArt.Flame;
         var seal=gold?Ink.Halo:sign.Art==PassageArt.Grove?Ink.Life:Ink.Sigil;
         var spark=sign.Art switch{

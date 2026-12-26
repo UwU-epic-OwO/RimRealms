@@ -108,8 +108,11 @@ public sealed partial class OriginComp
         if(PowerTick<gazeNext)return;
         gazeNext=PowerTick+360;
         var foe=PrayerEnemies(Caster,18).FirstOrDefault(q=>!IsControlling(q) && ControlTarget("eyebite",q));
-        if(foe==null || foe.GetComp<OriginComp>() is not OriginComp subject ||
-            !subject.AffectMind(Caster,!sleepGaze,controlEnd-PowerTick,controlDC,"Eyebite"))return;
+        if(foe==null || foe.GetComp<OriginComp>() is not OriginComp subject)return;
+        bool affected=subject.AffectMind(Caster,!sleepGaze,controlEnd-PowerTick,controlDC,"Eyebite");
+        SpellBursts.MindAt("eyebite",foe,Caster,!affected,alternate:sleepGaze);
+        CombatFeedback.Play(ControlCue("eyebite",true,!affected),foe.DrawPos,foe.Map,particles:false,gain:.7f);
+        if(!affected)return;
         entranced.Add(new Entranced{pawn=foe,retry=PowerTick+subject.RetryTicks,damageAtStart=subject.controlWounds});
     }
 }

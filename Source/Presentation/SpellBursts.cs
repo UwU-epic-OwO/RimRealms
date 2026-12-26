@@ -145,6 +145,9 @@ public sealed partial class SpellBursts : MapComponent
         DrawAncestry(visible);
         DrawSummons(visible);
         DrawForms(visible);
+        DrawMinds(visible);
+        DrawSeals(visible);
+        DrawSouls(visible);
         if(parts.Count==0)return;
         int now=GenTicks.TicksGame;
         for(int i=parts.Count-1;i>=0;i--){

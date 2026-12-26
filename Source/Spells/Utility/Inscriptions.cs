@@ -62,7 +62,8 @@ public sealed partial class OriginComp
            anchor.trigger==2 && !enemies.Any(p=>p.GetComp<OriginComp>()?.CastingSpell==true))return;
         var source=anchor.author is {Destroyed:false,Dead:false} pawn?pawn:null;
         var payload=anchor.payload??anchor.ward;
-        CombatFeedback.Play(BattleCue.Impact,anchor.DrawPos,anchor.Map);
+        var signs=anchor.Map.GetComponent<SpellBursts>();
+        signs.TriggerSeal(anchor);
         foreach(var victim in enemies){
             if(!victim.Spawned || victim.Dead)continue;
             var c=victim.GetComp<OriginComp>();
@@ -72,6 +73,7 @@ public sealed partial class OriginComp
                 payload=="glyph"?Ability.DEX:Ability.CON,anchor.dc>0?anchor.dc:15,WardLabel(anchor.ward),spell:true)==true;
             damage=SaveDamage(victim,payload=="glyph"?Ability.DEX:Ability.CON,damage,saved);
             if(damage==0)continue;
+            signs.RuneContact(anchor.Position,victim,payload);
             var def=payload is "magicMissile" or "thunderwave"?DamageDefOf.Blunt:RadiantDamage;
             using(TypedResistance.Spell(victim,source,def,payload=="glyph"?"sacred":payload))
                 victim.TakeDamage(new DamageInfo(def,SpellBalance.Damage(anchor.ward,damage),.3f,-1,source));

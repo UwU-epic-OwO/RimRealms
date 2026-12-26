@@ -39,6 +39,8 @@ public sealed partial class OriginComp
         geasBacklash=false;
         if(!Caster.Spawned || Caster.Dead || Caster.Downed)return;
         MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("Geas · backlash"));
+        SpellBursts.MindAt("geas",Caster);
+        CombatFeedback.Play(BattleCue.Sever,Caster.DrawPos,Caster.Map,particles:false);
         SpellHit(Caster,"geas",new DamageInfo(RadiantDamage,24,.3f,-1,Caster));
     }
     bool ControlPhased=>phaseEnd>PowerTick;
@@ -218,7 +220,7 @@ public sealed partial class OriginComp
                 SpellGeometry.Contains(map,center,x.Position,radius))
             : PrayerEnemies(p,radius)).Where(x=>ControlTarget(id,x)).OrderByDescending(x=>x==p)
             .Take(id switch{"psychicScream"=>10,"massSuggestion"=>12,"eyebite" or "bane"=>3,"slow"=>6,_=>int.MaxValue}).ToArray();
-        if(groundPoint.HasValue && radius>0 && !ControlCone(id))
+        if(radius>0 && !ControlCone(id))
             map.GetComponent<SpellBursts>().ControlRipple(id,center,radius);
         if(groundPoint.HasValue && TrainingDummy.OnRange(Caster,map)){
             foreach(var cell in ControlCells(id,center,map)){
@@ -241,9 +243,15 @@ public sealed partial class OriginComp
                 id is not ("maze" or "sequester" or "irresistibleDance") && SpellSaved(id,victim,false,dc);
             int damage=ControlDamage(id,saved);
             if(!saved)resisted=false;
-            if(damage>0)PrayerHit(victim,id,RadiantDamage,damage,allowDowned:ManualAllowsDowned(victim));
+            // Capture the visible contact before a fatal strike or phase change.
+            // Ground and cone shapes already show their own extent at release.
+            bool targeted=!groundPoint.HasValue && !ControlCone(id);
+            if(targeted && (saved || id is not ("phantasmalForce" or "phantasmalKiller")))
+                SpellBursts.MindAt(id,victim,radius==0?Caster:null,saved,damage>0,
+                    id=="blindness" && sensePick==1 || id=="eyebite" && sleepGaze);
+            if(damage>0)PrayerHit(victim,id,RadiantDamage,damage,allowDowned:ManualAllowsDowned(victim),customContact:targeted);
             if(saved || victim.Dead || !victim.Spawned || victim.Downed && id!="sequester" && !MindControlDowned(id))continue;
-            if(damage==0 && victim!=p)CombatFeedback.Play(BattleCue.Curse,victim.DrawPos,victim.Map,false);
+            if(!targeted && damage==0 && victim!=p)CombatFeedback.Play(BattleCue.Curse,victim.DrawPos,victim.Map,false);
             if((id=="enthrall" || id=="antipathy" && attract) && victim.MentalState is CombatMind drawn)drawn.drawNear=true;
             if(CharmSpell(id))target.charmWakeEnd=Domination(id)?0:end;
             switch(id){
@@ -266,7 +274,7 @@ public sealed partial class OriginComp
             }
         }
         // Cones have already played a single directional cue at release.
-        if(!ControlCone(id))CombatFeedback.Play(ControlCue(id,attempted,resisted),point,castMap);
+        if(!ControlCone(id))CombatFeedback.Play(ControlCue(id,attempted,resisted),point,castMap,particles:groundPoint.HasValue);
         if(!focus || affected.Count==0)return;
         if(id=="blindness")deafFocus=sensePick==1;
         controlId=id;
@@ -279,6 +287,7 @@ public sealed partial class OriginComp
     bool OwnedMind(Pawn victim)=>victim?.MentalState is CombatMind mind &&
         mind.causedByPawn==Caster && mind.until==controlEnd && mind.Fear==OrdersFear(controlId);
     void ReleaseControlTarget(Pawn victim){
+        if(controlId=="magicJar")ReleaseJarSign(victim);
         if(victim!=null && controlId is "sequester" or "imprisonment"){
             victim.Map?.GetComponent<StillTime>()?.Free(victim);
             if(victim.GetComp<OriginComp>() is OriginComp freed)freed.phaseEnd=0;
@@ -366,7 +375,10 @@ public sealed partial class OriginComp
             }
             if(id is "phantasmalKiller" or "phantasmalForce"){
                 if(id=="phantasmalForce")target.ApplyControl(Condition.Stunned,45,Caster);
-                PrayerHit(victim,id,RadiantDamage,id=="phantasmalKiller"?18:8);
+                // The first pulse occurs in the release frame. Each actual
+                // pulse draws one nightmare, even if the damage is lethal.
+                SpellBursts.MindAt(id,victim);
+                PrayerHit(victim,id,RadiantDamage,id=="phantasmalKiller"?18:8,customContact:true);
             }
         }
         if(entranced?.Count==0)EndControlSpell();

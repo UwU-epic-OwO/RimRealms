@@ -91,14 +91,17 @@ public sealed partial class OriginComp
             target.cloneBound=target.physicalClone=true;
             target.cloneAnchor=IntVec3.Invalid;
             target.cloneMap=-1;
-            CombatFeedback.Play(BattleCue.IceDouble,shell.DrawPos,shell.Map);
+            SpellBursts.SoulAt(p,shell,SpellBursts.SoulBeat.Bind);
             MoteMaker.ThrowText(p.DrawPos,p.Map,DisplayText.Get("Clone bound"));
             return;
         }
         EndConcentration();
         if(SpellSaved(id,p) || !p.mindState.mentalStateHandler.TryStartMentalState(
             DefDatabase<MentalStateDef>.GetNamed("RR_Charmed"),forced:true,otherPawn:Caster,transitionSilently:true,causedByPsycast:true) ||
-            p.MentalState is not CombatMind hostMind)return;
+            p.MentalState is not CombatMind hostMind){
+            SpellBursts.SoulAt(Caster,p,SpellBursts.SoulBeat.Repel);
+            return;
+        }
         hostMind.causedByPawn=Caster;
         hostMind.until=PowerTick+1800;
         target.CancelCast();
@@ -108,8 +111,12 @@ public sealed partial class OriginComp
         controlDC=SpellDC(id);
         controlPulse=PowerTick;
         entranced=new List<Entranced>{new Entranced{pawn=p,retry=PowerTick+target.RetryTicks}};
+        SpellBursts.SoulAt(Caster,p,SpellBursts.SoulBeat.Enter);
         TickSoul();
         TickControlSpells();
+    }
+    void ReleaseJarSign(Pawn host){
+        if(host!=null && !Caster.Dead)SpellBursts.SoulAt(host,Caster,SpellBursts.SoulBeat.Release);
     }
     void TickSoul(){
         if(controlId!="magicJar")return;
@@ -148,8 +155,10 @@ public sealed partial class OriginComp
                 !c.Fogged(map) && c.Standable(map) && !c.ContainsStaticFire(map) && c.GetFirstPawn(map)==null &&
                 c.GetEdifice(map)==null && GenSight.LineOfSight(vessel.Position,c,map),IntVec3.Invalid);
             if(!arrival.IsValid)arrival=vessel.Position;
+            var origin=SpellBursts.SoulOrigin(corpse,vessel);
             if(!ReturnPlan(p,true,out var plan) || !RebuildBody(p,plan,true))return false;
             if(p.IsWorldPawn())Find.WorldPawns.RemovePawn(p);
+            SpellBursts.SoulAt(origin,vessel,SpellBursts.SoulBeat.Recall);
             vessel.Destroy();
             vessel=null;
             physicalClone=false;

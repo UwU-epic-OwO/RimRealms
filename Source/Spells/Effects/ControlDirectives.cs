@@ -126,10 +126,15 @@ public sealed partial class OriginComp
         chosenMemory=null;memoryDef=null;
         var mode=rewrite;
         rewrite=Rewrite.Memory;
-        if((mode!=Rewrite.Memory || !Friendly(p) || p.IsSlaveOfColony || p.IsPrisonerOfColony) && SpellSaved("modifyMemory",p))return;
+        if((mode!=Rewrite.Memory || !Friendly(p) || p.IsSlaveOfColony || p.IsPrisonerOfColony) && SpellSaved("modifyMemory",p)){
+            SpellBursts.MindAt("modifyMemory",p,Caster,saved:true);
+            CombatFeedback.Play(BattleCue.Block,p.DrawPos,p.Map,particles:false);
+            return;
+        }
         if(mode!=Rewrite.Memory){
             if(ConditionMind(p,mode)){
-                CombatFeedback.Play(BattleCue.Grace,p.DrawPos,p.Map);
+                SpellBursts.MindAt("modifyMemory",p,Caster);
+                CombatFeedback.Play(BattleCue.Grace,p.DrawPos,p.Map,particles:false);
                 MoteMaker.ThrowText(p.DrawPos,p.Map,DisplayText.Get(mode switch{
                     Rewrite.Loyalty=>"Loyalty broken",Rewrite.Recruit=>"Recruited",Rewrite.Will=>"Will weakened",
                     Rewrite.Suppression=>"Suppression increased",_=>"Resistance weakened"
@@ -138,7 +143,8 @@ public sealed partial class OriginComp
             return;
         }
         p.needs.mood.thoughts.memories.RemoveMemory(memory);
-        CombatFeedback.Play(BattleCue.Grace,p.DrawPos,p.Map);
+        SpellBursts.MindAt("modifyMemory",p,Caster);
+        CombatFeedback.Play(BattleCue.Grace,p.DrawPos,p.Map,particles:false);
         MoteMaker.ThrowText(p.DrawPos,p.Map,DisplayText.Get("Memory fades"));
     }
     static bool CanDropWeapon(Pawn p)=>p.equipment?.Primary is ThingWithComps weapon &&

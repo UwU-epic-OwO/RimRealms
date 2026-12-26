@@ -74,6 +74,7 @@ public sealed partial class OriginComp
             c.AutoPaused=true;
             return c;
         }
+        if(ArcanaScene!=null)return SetupArcanaReview(check,log,origin,Actor,out finish);
         OriginComp a,b,caster=null;
         Pawn one=null,two=null,three=null;
         string[] ids;

@@ -34,6 +34,7 @@ public sealed partial class SpellStructure:Building
     }
     public override void DeSpawn(DestroyMode mode=DestroyMode.Vanish){
         if(ward=="guardsWards")Map.GetComponent<DoorSeals>().Forget(this);
+        if(Spawned && Map==Find.CurrentMap)Map.GetComponent<SpellBursts>().CloseSeal(this);
         base.DeSpawn(mode);
     }
     protected override void Tick(){
@@ -64,7 +65,7 @@ public sealed partial class OriginComp
         Scribe_Values.Look(ref sanctumCover,"rrSanctumCover");
         Scribe_Values.Look(ref hallowCover,"rrHallowCover");
     }
-    static int WardRadius(string id)=>id switch{
+    internal static int WardRadius(string id)=>id switch{
         "minorIllusion"=>4,"silentImage"=>6,"majorImage"=>10,"mislead"=>8,"programmedIllusion"=>8,"projectImage"=>12,"hallucinatoryTerrain"=>5,"mirageArcane"=>8,
         "alarm"=>10,"sanctum"=>8,"hallow"=>8,"tinyHut"=>4,"glyph"=>2,"symbol"=>6,"forbiddance"=>8,
         "guardsWards"=>5,"magicMouth"=>6,"windWall"=>4,_=>0
@@ -88,7 +89,7 @@ public sealed partial class OriginComp
             Messages.Message(DisplayText.Get((id=="alarm"?"Alarm · ":"Magic Mouth · ")+found.LabelShortCap+" approaches."),found,
                 id=="alarm"?MessageTypeDefOf.ThreatSmall:MessageTypeDefOf.NeutralEvent,false);
             anchor.alert=now+1800;
-            CombatFeedback.Play(BattleCue.Focus,anchor.DrawPos,map);
+            map.GetComponent<SpellBursts>().TriggerSeal(anchor);
             return;
         }
         foreach(var p in group){
@@ -97,14 +98,18 @@ public sealed partial class OriginComp
             if(p.HostileTo(caster) && !p.Downed){
                 if(id=="guardsWards"){
                     if(anchor.trigger==0)p.stances?.stagger.StaggerFor(75,.4f);
-                    else if(anchor.alert<=now && !target.RollSave(caster.thingIDNumber,caster.LabelShort,Ability.WIS,anchor.dc>0?anchor.dc:15,"Guards and Wards"))
+                    else if(anchor.alert<=now && !target.RollSave(caster.thingIDNumber,caster.LabelShort,Ability.WIS,anchor.dc>0?anchor.dc:15,"Guards and Wards")){
+                        int before=target.haltEnd;
                         target.ApplyControl(Condition.Halted,180,caster);
+                        if(target.haltEnd>before)map.GetComponent<SpellBursts>().RuneContact(anchor.Position,p,id);
+                    }
                 }
                 if(id=="forbiddance" && WardedFoe(p,true)){
                     if(id=="forbiddance" && anchor.alert>now)continue;
                     bool saved=target.RollSave(caster.thingIDNumber,caster.LabelShort,Ability.DEX,15,Pages[DivineIndex(id)].name,spell:true);
                     int damage=SaveDamage(p,Ability.DEX,18,saved);
                     if(damage==0)continue;
+                    map.GetComponent<SpellBursts>().RuneContact(anchor.Position,p,id);
                     using(TypedResistance.Spell(p,caster,RadiantDamage,"sacred"))
                         p.TakeDamage(new DamageInfo(RadiantDamage,damage,.3f,-1,caster));
                 }
@@ -255,13 +260,9 @@ public sealed partial class OriginComp
             if(ImageSpell(id))CreateImage(piece);
             if(id=="magicMouth")piece.when=1;
             if(SolidPanel(id))signs.WorkAt(id,c,cell);
-            else CombatFeedback.Play(BattleCue.Grace,c.ToVector3Shifted(),Caster.Map,false);
+            else signs.PlaceSeal(piece,id,cell);
         }
         if(SolidPanel(id))signs.WorkSound(id,cell);
-        else if(ImageSpell(id))CombatFeedback.Play(BattleCue.Refraction,cell.ToVector3Shifted(),Caster.Map);
-        else{
-            if(WardRadius(id)>0)signs.TraceWard(id,cell,WardRadius(id));
-            SpellBursts.FinishSign(id,rank,new(Caster.Map,cell.ToVector3Shifted()));
-        }
+        else signs.SealSound(id,cell);
     }
 }

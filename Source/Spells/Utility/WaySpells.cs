@@ -55,7 +55,11 @@ public sealed partial class OriginComp
         var enemy=Caster.Map.mapPawns.AllPawnsSpawned.Where(p=>p.HostileTo(Caster) && !p.Downed &&
             !p.Position.Fogged(Caster.Map) && p.Position.InHorDistOf(astralCell,24))
             .OrderBy(p=>p.Position.DistanceToSquared(astralCell)).FirstOrDefault();
-        if(enemy!=null)MoteMaker.ThrowText(enemy.DrawPos,Caster.Map,DisplayText.Get("Astral sight"));
+        if(enemy!=null){
+            if(SpellBursts.VisibleTraveller(enemy))
+                Caster.Map.GetComponent<SpellBursts>().Reveal("astralScout",enemy.DrawPos,found:true);
+            MoteMaker.ThrowText(enemy.DrawPos,Caster.Map,DisplayText.Get("Astral sight"));
+        }
     }
 
     bool TreeBeside(IntVec3 cell){
@@ -70,6 +74,7 @@ public sealed partial class OriginComp
             (cell==c || GenSight.LineOfSight(cell,c,map,true)) &&
             c.GetThingList(map).Any(t=>t is Building_Bed bed && bed.Faction==Caster.Faction && !bed.ForPrisoners && !bed.IsBurning()));
     }
+    internal static bool PasswallBarrier(Building b)=>b!=null && (b.def.building?.isNaturalRock==true || b.def.defName=="Wall");
     bool Passage(IntVec3 cell){
         var map=Caster.Map;
         var delta=cell-Caster.Position;
@@ -77,8 +82,7 @@ public sealed partial class OriginComp
         var step=new IntVec3(Math.Sign(delta.x),0,Math.Sign(delta.z));
         bool wall=false;
         for(var c=Caster.Position+step;c!=cell;c+=step){
-            var b=c.GetEdifice(map);
-            if(b!=null && (b.def.building?.isNaturalRock==true || b.def.defName=="Wall"))wall=true;
+            if(PasswallBarrier(c.GetEdifice(map)))wall=true;
             else if(!c.Walkable(map))return false;
         }
         return wall;
@@ -131,7 +135,7 @@ public sealed partial class OriginComp
         if(id=="astralScout"){
             astralCell=cell;astralMap=map.uniqueID;astralEnd=PowerTick+3600;astralNext=0;
             CameraJumper.TryJump(new GlobalTargetInfo(cell,map));
-            CombatFeedback.Play(BattleCue.Refraction,cell.ToVector3Shifted(),map);
+            map.GetComponent<SpellBursts>().Reveal(id,cell.ToVector3Shifted(),24);
             TickWays();
             return;
         }

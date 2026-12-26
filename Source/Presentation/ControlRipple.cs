@@ -13,8 +13,14 @@ public sealed partial class OriginComp
     static BattleCue ControlCue(string id,bool attempted,bool resisted)=>
         !attempted ? BattleCue.Refraction : resisted ? BattleCue.Block :
         id switch{
-            "sequester"=>BattleCue.Refraction,"slow"=>BattleCue.Drag,
-            "holdMonster"=>BattleCue.Shackle,_=>BattleCue.Curse
+            "sequester" or "maze" or "banishment"=>BattleCue.Refraction,"slow"=>BattleCue.Drag,
+            "holdMonster" or "imprisonment" or "command" or "fleshStone"=>BattleCue.Shackle,
+            "mindSliver" or "befuddlement"=>BattleCue.Sever,
+            "psychicScream" or "whispers" or "laughter" or "mockery" or "compulsion"=>BattleCue.Discord,
+            "enthrall" or "suggestion" or "massSuggestion" or "charmMonster" or "charmPerson"=>BattleCue.Glimpse,
+            "irresistibleDance"=>BattleCue.Inspire,
+            "eyebite" or "phantasmalForce" or "phantasmalKiller" or "blindness"=>BattleCue.Undertone,
+            _=>BattleCue.Curse
         };
 }
 
@@ -24,7 +30,9 @@ public sealed partial class SpellBursts
         if(map!=Find.CurrentMap || WorldRendererUtility.WorldRendered || radius<=0)return;
         var view=Find.CameraDriver.CurrentViewRect.ExpandedBy(radius+1);
         if(!view.Contains(center))return;
-        SeedControlRipple(id,center,radius);
+        if(id is "psychicScream" or "compulsion" or "enthrall" or "eyebite" or "massSuggestion")
+            MindWave(id,center,radius);
+        else SeedControlRipple(id,center,radius);
     }
 
     void SeedControlRipple(string id,IntVec3 center,int radius){

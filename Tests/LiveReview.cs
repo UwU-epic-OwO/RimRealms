@@ -61,7 +61,8 @@ public sealed partial class GameProbe {
                 return;
             }
             bool adventure=OriginComp.AdventureScene!=null;
-            if(adventure){
+            bool arcana=OriginComp.ArcanaScene!=null;
+            if(arcana || adventure){
                 crowdFrame=director.SetupAdventureReview(check,log,out reviewCenter,out reviewFinish);
                 phase=true;
             }else if(GenCommandLine.CommandLineArgPassed("rrworkfilm") || GenCommandLine.CommandLineArgPassed("rrmercyfilm") || GenCommandLine.CommandLineArgPassed("rromensfilm")){
@@ -76,7 +77,7 @@ public sealed partial class GameProbe {
             else crowdFrame=director.SetupCrowd(check,log,out reviewCenter,out reviewActors);
             if(reviewMage!=null)releaseTrace=reviewMage.GetComp<OriginComp>().BeginReviewTrace(log);
             reviewStart=tm.TicksGame;
-            Find.CameraDriver.SetRootPosAndSize(reviewCenter.ToVector3Shifted(),adventure?5.5f:phase?8f:box?10.5f:corner?9.6f:11f);
+            Find.CameraDriver.SetRootPosAndSize(reviewCenter.ToVector3Shifted(),arcana?5.8f:adventure?5.5f:phase?8f:box?10.5f:corner?9.6f:11f);
             reviewTimes=new StreamWriter(Path.Combine(dir,"frames.tsv"));
             log($"Live scene at {reviewCenter} tick={reviewStart} CE={ExtendedArmor.Enabled}");
         }

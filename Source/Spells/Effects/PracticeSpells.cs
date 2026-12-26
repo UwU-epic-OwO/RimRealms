@@ -32,8 +32,9 @@ public sealed partial class OriginComp
             var point=new SpellBursts.PrayerPoint(dummy.Map,dummy.DrawPos);
             if(ControlSpell(id)){
                 int damage=ControlDamage(id,saved);
+                SpellBursts.MindAt(id,dummy,Caster,saved,damage>0);
                 if(damage>0)PracticeHit(dummy,id,RadiantDamage,damage);
-                CombatFeedback.Play(ControlCue(id,true,saved),point.Position,point.Map);
+                CombatFeedback.Play(ControlCue(id,true,saved),point.Position,point.Map,particles:false);
             }else{
                 int power=DirectPrayerPower(id,saved);
                 bool radiant=id is "sacred" or "guiding";

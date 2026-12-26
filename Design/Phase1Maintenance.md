@@ -2,16 +2,25 @@
 
 [Core roadmap](Compatibility.md#core-roadmap) · [Player compatibility tables](../Guides/Compatibility.md)
 
-Keep Core maintenance and the v0.5.0 overhaul on `main`. Phase 2 has a separate worktree and branch (`guild-phase-2`). Coordinate the Core v0.5.0 release with Phase 2. Merge fixes forward and test the combined candidate before tagging either build. Shared integration rules stay in Core.
+Guild development merged into `main` at `adb83f0`. Test the combined Core candidate before tagging v0.5.0. Shared integration rules stay in Core. Ancestries and Bestiary remain optional.
 
 ## v0.5.0 release review
 
 The [architecture guide](CoreArchitecture.md) covers the folder migration, cast lifecycle, geometry, idle cost, active effects and test entry points. The remaining work is grouped by the result players should see.
 
-1. **Recognizable spells and abilities.** The [spell ledger](AVSpells.tsv) has 138 priority entries out of 364. The [ability ledger](AVAbilities.tsv) has 83 out of 317. These are review counts. Several entries already have dedicated effects and gameplay checks. Review existing footage and capture missing cases with live sound. Begin with area boundaries, reactions and high-impact spells. Continue through utility, summoning, travel and ordinary variants. Record shared demonstrations by ID and flag failures for rework. Keep formal approval tied to the criteria below.
+1. **Recognizable spells and abilities.** The [spell ledger](AVSpells.tsv) has 138 priority entries out of 364. The [ability ledger](AVAbilities.tsv) has 143 out of 317. These are review counts. Several entries already have dedicated effects and gameplay checks. Review existing footage and capture missing cases with live sound. Begin with area boundaries, reactions and high-impact spells. Continue through utility, summoning, travel and ordinary variants. Record shared demonstrations by ID and flag failures for rework. Keep formal approval tied to the criteria below.
 2. **Predictable combat cost.** Repeat the [raid profile](CoreArchitecture.md#measurements-during-the-overhaul) with the same active population, targets and controlled damage in both runs. Separate idle, ordinary combat and classed combat. Measure tick time, allocations, retained memory and rendered frame time separately. Profile repeated targeting, ally checks, auras, reaction checks and overlapping effects before changing them. Include the larger colony and multiple maps from [release checks](CoreReleaseChecks.md#outstanding-release-checks).
 3. **Old colonies and optional mods.** Test a copy of a v0.4.7 colony through a level change and a second save. Verify both vitality modes, existing spell debts, pending casts and held summons. Check concentration and overlapping volleys across reload. Repeat with Core and Harmony alone, then add modules and representative providers independently. Include actual CE mitigation, alternate melee renderers, forms and crowded Health panels.
 4. **Candidate build.** Recheck manual targeting at different zoom, cooldown text and spell costs at the rank 3/4 boundary, XP pacing and the new interface in both languages. Run the checks in [the refactor plan](CoreRefactor.md) against the candidate. Build the player DLL, verify ZIP contents and hashes, and keep Workshop submission with the author.
+
+### Combined release checklist
+
+- [ ] Load a known v0.4.7 save with stable providers, exercise a level change and save twice. Compare both vitality modes, form state, concentration, prepared spells, held summons and slot debts after reload. The earlier recruitment, injury, volley and two-map fixtures cover subsets of this work. Enabling CE mid-save is a separate migration scenario.
+- [ ] Launch the packaged build with Harmony and Core alone, then with Ancestries and Bestiary together. Repeat representative Guild equipment and raid checks with CE. Earlier Guild profiles included extra providers, while the Round 3 films have the official DLC enabled.
+- [ ] Exercise the Guild board, portal entry and exit, rune application and removal by assigning jobs normally. Check allied intervention, Bestiary chest encounters, reward value and duplicate settlement. The merged quest tests cover saved state changes with forced movement and deaths.
+- [ ] Measure matched combat and colony workloads on the merged candidate. Hold population and targets steady and report CE separately. Watch for retained memory and stutters on rendered maps. Do not infer the cost of Core from two fights with different survivors.
+- [ ] Review the busiest combat effects with sound, small-screen controls, costs and targeting in both languages. Include the merged Guild, travel and health screens. Flag any changed player steps to the guide owner.
+- [ ] Regenerate and hash all three ZIPs from the final commit, check the Workshop dependency lists, and coordinate the English and Chinese release notes and Guild descriptions with the publishing owner. Root-level ZIPs from older builds are unsuitable for release.
 
 ## Maintenance priorities
 
@@ -76,6 +85,13 @@ Follow the [Core refactor audit and migration plan](CoreRefactor.md). Start with
 - Check the [four adventure scenes](CoreArchitecture.md) for entries with local clip evidence. Forms covers Wild Shape, a Bestiary Frost Skywyrm, its breath, a voluntary return and an exhausted body. Subclass covers Bursting Shot, Rime Strike and Distant Palm. Ancestries covers Heavenly Wings, Large Form and lightning breath. Summons covers calling and dismissing a drake and a celestial.
 - The tests stage stationary opponents and drive the first two subclass riders at the hit callback. They do not test weapon accuracy. Keep the unreviewed variants open, including every provider-specific ancestry, borrowed power, alternate body, blocked lane, failed save and overlapping effect that has not had a visual review.
 - The ability ledger distinguishes callers that share motifs. Check the specific activation and its outcome before signing off. Group scans and split summons should have one main sound, even when many subjects receive effects.
+
+### Round 3 · Control, wards, magical travel and soul magic
+
+- The review sheet points to MindSigns for 31 spells, SealSigns for 22, RiftSigns for 13 and SoulSigns for two. Astral Projection uses the shared divination scan. These are inspection routes, not individual visual approvals.
+- Reproduce the four [Arcana scenes](CoreArchitecture.md). Mind shows Mind Sliver, Maze and mixed saves on Psychic Scream. Wards shows four Dancing Lights, Major Image and Tiny Hut. Travel crosses one wall, returns by Dimension Door and finishes with Misty Step. Clone-and-Magic-Jar begins near the end of Clone’s warmup, shows a return to an installed vessel and ends with a resisted possession. Check the successful possession and release separately.
+- Local review clips live under `Tests/Profile/Release/Showcase050`. Prior recordings from this conversation on C: were retired. Their ledger references describe historical runs that can be re-created with the listed probes.
+- Revisit psychic injury separately. Many psychic spells carry the correct resistance tag but deliver a Beam injury through RimWorld’s normal hit-location logic. Consider recoverable trauma on the creature’s consciousness source and compare downing risk against real wounds. Preserve saves, wards, typed defenses, form vitality, the training dummy and class interactions. No injury model change in this pass.
 
 ### Earlier passes
 

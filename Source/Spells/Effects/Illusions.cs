@@ -117,13 +117,14 @@ public sealed partial class OriginComp
             if(a.listener==null)Messages.Message(DisplayText.Get("Magic Mouth · "+words),found,MessageTypeDefOf.NeutralEvent,false);
             else if(a.listener.Spawned && a.listener.Map==map)MoteMaker.ThrowText(a.listener.DrawPos,map,DisplayText.Get(words));
             else return;
-            CombatFeedback.Play(BattleCue.Focus,a.DrawPos,map);
+            map.GetComponent<SpellBursts>().TriggerSeal(a);
             a.alert=now+1800;
             return;
         }
         if(id=="programmedIllusion" && !a.sprung){
             if(!group.Any(a.Responds))return;
             a.sprung=true;a.expires=now+1800;
+            map.GetComponent<SpellBursts>().TriggerSeal(a);
         }
         if(a.Landscape){
             for(int i=0;i<10;i++)FleckMaker.ThrowDustPuff((a.Position+GenRadial.RadialPattern[Rand.Range(0,GenRadial.NumCellsInRadius(radius))]).ToVector3Shifted(),map,1.5f);
