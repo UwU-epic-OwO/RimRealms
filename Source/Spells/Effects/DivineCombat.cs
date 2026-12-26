@@ -93,12 +93,12 @@ public sealed partial class OriginComp
             SpellHit(p,"sacred",new DamageInfo(RadiantDamage,DirectPrayerPower("sacred",false),.3f,-1,Caster)).totalDamageDealt>0;
         point.Play("sacred",landed,audible);
     }
-    void PrayerHit(Pawn p,string id,DamageDef type,int damage,float penetration=.3f,bool allowDowned=false,bool audible=true)
+    void PrayerHit(Pawn p,string id,DamageDef type,int damage,float penetration=.3f,bool allowDowned=false,bool audible=true,bool customContact=false)
     {
         if(!p.Spawned || p.Dead || p.Downed && !allowDowned)return;
         bool direct=id is "guiding" or "inflict" or "chill" or "blight";
         var point=direct?SpellBursts.PrayerAt(p):default;
-        if(!direct && AreaRule.For(id)==null && !SpellBursts.FeatureContact(p,id,type.defName))
+        if(!customContact && !direct && AreaRule.For(id)==null && !SpellBursts.FeatureContact(p,id,type.defName))
             CombatFeedback.Play(BattleCue.Impact,p.DrawPos,p.Map,false);
         var result=SpellHit(p,id,new DamageInfo(type,damage,penetration,-1,Caster));
         if(direct)point.Play(id,result.totalDamageDealt>0,audible);

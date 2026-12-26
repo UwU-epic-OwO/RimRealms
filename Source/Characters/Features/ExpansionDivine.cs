@@ -65,6 +65,7 @@ public sealed partial class OriginComp
                 ally.imagesEnd=PowerTick+720;
             }
             ally.Invalidate();
+            SpellBursts.AccentAt(Signature.Song,ally.Caster,Caster,audible:false);
         }
     }
     void ShareKnowledge(){
@@ -72,6 +73,7 @@ public sealed partial class OriginComp
             ally.guidanceUntil=Math.Max(ally.guidanceUntil,PowerTick+(Ordained>=17?10000:2500));
             if(Ordained>=6)ally.blessEnd=Math.Max(ally.blessEnd,PowerTick+1800);
             ally.Invalidate();
+            SpellBursts.AccentAt(Signature.Aid,ally.Caster,Caster,audible:false);
         }
     }
     void ArcaneEdict(Pawn p){
@@ -83,7 +85,8 @@ public sealed partial class OriginComp
             if(foe.CastingSpell && !foe.MentalCast(foe.spells.cast) && NeedsVoice(foe.spells.cast))foe.CancelCast();
             if(WardedFoe(p,true))foe.ApplyControl(Condition.Stunned,180,Caster);
         }
-        if(Ordained>=17)PrayerHit(p,"xdArcana",RadiantDamage,saved?12:24);
+        SpellBursts.AccentAt(saved?Signature.Mind:Signature.SpellThief,p,Caster);
+        if(Ordained>=17)PrayerHit(p,"xdArcana",RadiantDamage,saved?12:24,customContact:true);
     }
     bool DivineInvoke(string id,Pawn target=null){
         if(DivineBlock(id)!=null || id is not ("xdMoon" or "xdKnowledge") && !DivineAim(id,target))return false;
@@ -96,24 +99,25 @@ public sealed partial class OriginComp
         }
         int tale=SongPower(id)?2*BardDie+(BardFeature(SpiritsCollege,6)?6:0):0;
         switch(id){
-            case "xdMoon":MarchByMoonlight();break;
-            case "xdKnowledge":ShareKnowledge();break;
+            case "xdMoon":MarchByMoonlight();Cue(BattleCue.Inspire);break;
+            case "xdKnowledge":ShareKnowledge();Cue(BattleCue.Glimpse);break;
             case "xdHealer":
-                HealWounds(target,tale);
+                if(HealWounds(target,tale))SpellBursts.RestoreAt(target,id,Caster);
                 if(BardFeature(SpiritsCollege,14))target.GetComp<OriginComp>()?.GrantTemp(12,"Tale of the Healer",PowerTick+1800);
                 break;
             case "xdAvenger":
-                PrayerHit(target,id,RadiantDamage,ReviewPass(target,"Tale of the Avenger",Ability.WIS,true)?tale/2:tale);
+                SpellBursts.AccentAt(Signature.Flash,target,Caster);
+                PrayerHit(target,id,RadiantDamage,ReviewPass(target,"Tale of the Avenger",Ability.WIS,true)?tale/2:tale,customContact:true);
                 if(BardFeature(SpiritsCollege,14) && !target.Dead)target.GetComp<OriginComp>().guideEnd=PowerTick+600;
                 break;
             case "xdGrave":
                 target.GetComp<OriginComp>().guideEnd=PowerTick+600;
+                SpellBursts.AccentAt(Signature.Mark,target,Caster);
                 if(Ordained>=17 && MartialAllies().Where(DivinePatient).OrderBy(p=>p.health.summaryHealth.SummaryHealthPercent).FirstOrDefault() is Pawn patient)
-                    HealWounds(patient,17);
+                    if(HealWounds(patient,17))SpellBursts.RestoreAt(patient,id,Caster,false);
                 break;
             case "xdArcana":ArcaneEdict(target);break;
         }
-        Cue(BattleCue.Grace);
         return true;
     }
     void DivineSelect(string id){

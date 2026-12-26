@@ -34,11 +34,14 @@ public sealed partial class OriginComp
         }
         var map=Caster.Map;
         for(int t=0;t<200;t++)Find.TickManager.DoSingleTick();
+        // Include the wizard at x=-10 and the edges of the 12-cell Fear cone.
+        // CenteredOn takes full dimensions. A bystander can veto a safe cast.
+        static CellRect Field(IntVec3 origin)=>CellRect.CenteredOn(origin, 21, 17);
         var center=GenRadial.RadialCellsAround(map.Center,70,false).First(c=>
-            c.DistanceToSquared(Caster.Position)>900 && CellRect.CenteredOn(c,14,9).All(t=>t.InBounds(map) &&
+            c.DistanceToSquared(Caster.Position)>900 && Field(c).All(t=>t.InBounds(map) &&
                 !t.Fogged(map) && t.GetFirstPawn(map)==null && t.GetEdifice(map)==null && !t.Roofed(map)));
         var things=new List<Thing>();
-        foreach(var cell in CellRect.CenteredOn(center,14,9)){
+        foreach(var cell in Field(center)){
             foreach(var thing in cell.GetThingList(map).ToList())
                 if(thing is Plant || thing.def.category==ThingCategory.Item)thing.Destroy();
             if(!cell.Standable(map))map.terrainGrid.SetTerrain(cell,TerrainDefOf.Soil);
@@ -47,7 +50,10 @@ public sealed partial class OriginComp
             var p=PawnGenerator.GeneratePawn(new PawnGenerationRequest(enemy?PawnKindDefOf.Pirate:PawnKindDefOf.Colonist,
                 enemy?Faction.OfPirates:Faction.OfPlayer,tile:map.Tile,forceGenerateNewPawn:true,
                 canGeneratePawnRelations:false,allowPregnant:false,mustBeCapableOfViolence:true,fixedBiologicalAge:25));
-            GenSpawn.Spawn(p,center+new IntVec3(x,0,z),map);
+            var position=center+new IntVec3(x,0,z);
+            if(!Field(center).Contains(position) || !position.Standable(map))
+                throw new Exception("Invalid raid test position "+position);
+            GenSpawn.Spawn(p,position,map);
             p.health.Reset();
             p.equipment.DestroyAllEquipment();
             if(!enemy)p.drafter.Drafted=true;
@@ -70,7 +76,7 @@ public sealed partial class OriginComp
             things.Clear();
             // A destroyed wall leaves slag and building materials. Keep the next
             // scenario independent, particularly for area safety checks.
-            foreach(var cell in CellRect.CenteredOn(center,14,9))
+            foreach(var cell in Field(center))
                 foreach(var t in cell.GetThingList(map).ToList())
                     if(t.def.category==ThingCategory.Item)t.Destroy();
         }
@@ -98,7 +104,9 @@ public sealed partial class OriginComp
             c=Mage(-6);
             var pair=Spawn(1,0,false); Spawn(2,0,false);
             int uses=c.SlotsLeft(3);
-            check(c.RaidDisrupt(pair,49) && c.spells.cast=="fear","Close packed foes draw a Fear cone");
+            bool began=c.RaidDisrupt(pair,49);
+            log($"Packed targets at {center}, opening cast {c.spells.cast}");
+            check(began && c.spells.cast=="fear","Close packed foes draw a Fear cone");
             var crossing=Spawn(-2,0,true);
             check(!c.ReleaseSpell() && c.SlotsLeft(3)==uses,"Friendly crossing the cone cancels Fear without spending");
             crossing.Destroy();

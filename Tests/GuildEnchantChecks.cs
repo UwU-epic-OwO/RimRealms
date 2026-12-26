@@ -116,6 +116,9 @@ internal static class GuildEnchantChecks
             worker.jobs.StartJob(job,JobCondition.InterruptForced);
             int run=job.loadID;
             while(worker.CurJob?.loadID==run && GuildLedger.Now-before<3000)Find.TickManager.DoSingleTick();
+            if(worker.Downed || worker.Dead)
+                throw new Exception("Enchanter incapacitated during "+id+" at "+worker.Position+": "+
+                    string.Join(", ",worker.health.hediffSet.hediffs.Select(h=>h.ToString())));
             check(reagent.Destroyed,"Pawn completed "+id+" on "+target.def.defName+" ticks="+(GuildLedger.Now-before)+
                 " next="+worker.CurJobDef+" equipped="+GuildEnchantment.Equipped(worker,target)+" down="+worker.Downed);
         }

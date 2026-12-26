@@ -107,7 +107,7 @@ On RimWorld 1.7.5041 the initial USAS-12 probe checked an 8 by 8 area around (15
 
 The firing field now includes both lines and every row. Check each position after the preparation ticks and check all pawns again before starting combat. The corrected unenchanted control completed with 1,170 pellets and more than 300 cover searches before enabling the compatibility guards.
 
-In normal play, ExtendedSuppression declines smoke requests for off-map pawns and pawns without the suppression component. It declines cover searches without a valid passable region. The `-rrplain` probe checks a rock cell and invokes both CE methods on a despawned fighter after the battle. The guards leave CE's suppression calculation, target selection and smoke jobs intact.
+In normal play, `ExtendedSuppressionGuards` declines smoke requests for off-map pawns and pawns without the suppression component. It declines cover searches without a valid passable region. The `-rrplain` probe checks a rock cell and invokes both CE methods on a despawned fighter after the battle. The guards leave CE's suppression calculation, target selection and smoke jobs intact.
 
 ### CE hunkering diagnostic
 

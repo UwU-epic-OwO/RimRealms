@@ -59,8 +59,7 @@ public sealed class BestiaryPowerComp : ThingComp
         if(Wolf){
             readyAt=GenTicks.TicksGame+480;
             var foes=GenRadial.RadialDistinctThingsAround(p.Position,p.Map,7,false).OfType<Pawn>().Where(Enemy).ToArray();
-            CombatFeedback.Play(BattleCue.Frost,p.DrawPos,p.Map);
-            DragonBody.Exhale(p,target,foes,14,DamageFamily.Cold);
+            DragonBody.Exhale(p,target,foes,14,DamageFamily.Cold,reach:7);
             return true;
         }
         var victim=target.GetComp<OriginComp>();

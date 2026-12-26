@@ -156,7 +156,7 @@ Use only a few templates to validate the reward loop.
 - **A single-use scroll or talisman** as a consumable alternative reward, to prove that item activation is separate from spell slots. UMD may bypass its class prerequisite but still consumes the item once.
 - **A defensive charm** that competes for a limited slot with the offensive choices, so rewards require a decision.
 
-Magic items remain a Phase 2 code and content project. The current main branch only contains the Use Magic Device weapon ownership rule; it does not contain these item templates yet.
+These early proposals predate the playable rewards. See [Magic items](MagicItems.md) for current rules and tests.
 
 ## Failure, retreat and consequences
 

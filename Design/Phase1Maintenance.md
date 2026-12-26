@@ -71,6 +71,12 @@ Follow the [Core refactor audit and migration plan](CoreRefactor.md). Start with
 - Use the [colony review scenes](CoreArchitecture.md) to reproduce the three local recordings named in the clip column. They use normal speed and recorded game audio. Colony-magic follows 24 growing crops, five wall panels and a damaged table. Healing-and-return shows four patients and a fallen ally. Wards-and-divination compares protected allies with a nearby unprotected colonist, then Detect Magic and Arcane Eye. Keep recordings outside player packages.
 - The live scenes ran with and without Combat Extended. The separate colony regression suite passed 470 checks without CE and 474 with CE, including resurrection tiers, preserved implants, bench work and walkable light anchors. The footage samples successful releases in daylight. Inspect failure cases, crowded night scenes, acceleration, simultaneous casts and other variants before formal approval.
 
+### Round 2 · Subclasses, ancestry powers, summons and forms
+
+- Check the [four adventure scenes](CoreArchitecture.md) for entries with local clip evidence. Forms covers Wild Shape, a Bestiary Frost Skywyrm, its breath, a voluntary return and an exhausted body. Subclass covers Bursting Shot, Rime Strike and Distant Palm. Ancestries covers Heavenly Wings, Large Form and lightning breath. Summons covers calling and dismissing a drake and a celestial.
+- The tests stage stationary opponents and drive the first two subclass riders at the hit callback. They do not test weapon accuracy. Keep the unreviewed variants open, including every provider-specific ancestry, borrowed power, alternate body, blocked lane, failed save and overlapping effect that has not had a visual review.
+- The ability ledger distinguishes callers that share motifs. Check the specific activation and its outcome before signing off. Group scans and split summons should have one main sound, even when many subjects receive effects.
+
 ### Earlier passes
 
 Start with the [gameplay checklist](GameplayReview.md). Review [spells](AVSpells.tsv) and [abilities](AVAbilities.tsv) by priority, using the acceptance criteria below. Regenerate with `python Tests/AVReview.py PATH_TO_SPELL_INVENTORY_TSV` after the geometry probe. Use `--check` for a read-only comparison. Candidate cues are search hints from handlers that can serve many abilities. They do not prove the cue plays. The ledgers retain manual verdicts and evidence on regeneration.

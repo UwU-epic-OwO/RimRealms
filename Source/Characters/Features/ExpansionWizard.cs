@@ -42,7 +42,7 @@ public sealed partial class OriginComp
         if(!Ready || CastingSpell || InAntimagic || !School("Bladesinger") || !SingerGear || Singing || !SpendCharge("xwSong",Proficiency))return false;
         songUntil=PowerTick+1800;
         Invalidate();
-        Cue(BattleCue.Kindle);
+        SpellBursts.AccentAt(Signature.BladeSong,Caster);
         return true;
     }
     float WizardFactor(string stat){
@@ -82,8 +82,8 @@ public sealed partial class OriginComp
         8+Proficiency+SaveMod(Ability.INT),name);
     bool WizardGaze(Pawn p){
         if(!Ready || CastingSpell || InAntimagic || !School("Enchanter") || !CanGaze(p,5) || !SpendCharge("xwGaze",2))return false;
-        CharmAttacker(p,Wizard>=14?720:360,"Hypnotic Gaze");
-        Cue(BattleCue.Focus);
+        bool charmed=CharmAttacker(p,Wizard>=14?720:360,"Hypnotic Gaze");
+        SpellBursts.AccentAt(charmed?Signature.Charm:Signature.Mind,p,Caster);
         return true;
     }
     bool Enchants(string id)=>School("Enchanter",6) && Pages[DivineIndex(id)].school=="Enchantment";
@@ -165,7 +165,7 @@ public sealed partial class OriginComp
                 stone=d;
                 stoneReady=Wizard>=10?0:PowerTick+360;
                 Invalidate();
-                Cue(BattleCue.Grace);
+                SpellBursts.AccentAt(Signature.Stone,Caster);
             })).ToList(),"Transmuter’s Stone"));
     }
     IEnumerable<CombatAction> ExpansionWizardActions(){
@@ -220,7 +220,11 @@ public sealed partial class OriginComp
                 yield return tune;
                 if(Wizard>=14)yield return Power("xwMend","Master Transmuter",FeatureArt.Recovery,()=>Pick(
                     p=>Friendly(p) && InSight(Caster,p,6) && Creatures.Of(p).LivingBody && WorstWound(p)!=null,
-                    p=>{if(Charges("xwMend",1)>0 && HealWounds(p,80))SpendCharge("xwMend",1);}),1);
+                    p=>{
+                        if(Charges("xwMend",1)<=0 || !HealWounds(p,80))return;
+                        SpendCharge("xwMend",1);
+                        SpellBursts.RestoreAt(p,"xwMend",Caster);
+                    }),1);
                 break;
             case "Bladesinger":
                 var song=Power("xwSong","Bladesong",FeatureArt.Attack,()=>StartSong(),Proficiency,

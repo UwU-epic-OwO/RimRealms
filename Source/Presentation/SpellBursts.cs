@@ -10,7 +10,7 @@ namespace RimDND;
 // Short-lived, map-local graphics only. Use simulation time so pause freezes the effect.
 public sealed partial class SpellBursts : MapComponent
 {
-    enum Kind { Heal, Flash, Flame, Arc, Forge, Creation, Curse, Bless, GreaterBless, Flare, Discharge, Shimmer, Ice, Slash, Molt, Plume, Hand,
+    enum Kind { Heal, Flash, Flame, Arc, Forge, Creation, Curse, Bless, GreaterBless, Flare, Discharge, Shimmer, Ice, Slash, Plume, Hand,
         Tangle, Drift, Mesmerize, Dread, Lattice, Radiance, Wither, Shackles,
         IceShard, AcidDrop, Stone, Foam, Lightning, Moon, Death, Voice, Nightmare, Shock, Cinder }
     readonly record struct Part(Kind Type, Vector3 Point, Vector3 End, int Start, int Life);
@@ -141,6 +141,10 @@ public sealed partial class SpellBursts : MapComponent
         DrawRestoration(visible);
         DrawSupport(visible);
         DrawVisions(visible);
+        DrawSubclass(visible);
+        DrawAncestry(visible);
+        DrawSummons(visible);
+        DrawForms(visible);
         if(parts.Count==0)return;
         int now=GenTicks.TicksGame;
         for(int i=parts.Count-1;i>=0;i--){
@@ -164,7 +168,6 @@ public sealed partial class SpellBursts : MapComponent
                 case Kind.Radiance:case Kind.Wither:case Kind.Shackles:
                     DrawPrayer(p,t);break;
                 case Kind.Slash: UltimateArt.Slash(pos,t);break;
-                case Kind.Molt: MoltArt(pos,t);break;
                 case Kind.Plume: Plume(pos,p.End,t);break;
                 case Kind.Flare:
                     float burst=1-fade*fade*fade;

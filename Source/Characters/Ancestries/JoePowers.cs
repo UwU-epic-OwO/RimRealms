@@ -64,16 +64,16 @@ public sealed partial class OriginComp
         if(id==AgilityId){
             if(!HasHeritage("Tabaxi") || agilityEnd!=0)return;
             agilityEnd=PowerTick+360;
-            Cue(BattleCue.Dash);
+            SpellBursts.AccentAt(Signature.Step,Caster);
         }else if(id==ShiftId){
             if(!HasHeritage("Shifter") || shiftEnd>PowerTick || !SpendCharge(id,HeritageBonus))return;
             shiftEnd=PowerTick+3600;
             GrantTemp(4*HeritageBonus,"Shifting",shiftEnd);
-            Cue(BattleCue.Fury);
+            SpellBursts.AncestryAt(Caster,"Shifter");
         }else if(id==ScentId){
             if(!LoxodonTrunk || scentEnd>PowerTick || !SpendCharge(id,HeritageBonus))return;
             scentEnd=PowerTick+1800;
-            Cue(BattleCue.Focus);
+            SpellBursts.FolkSense(Caster,id,ScentRange(Lineage("Loxodon")));
             SenseFoes(ScentRange(Lineage("Loxodon")),true,true);
             return;
         }else return;

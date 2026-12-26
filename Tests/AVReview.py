@@ -114,10 +114,32 @@ def motion_hooks():
             detail = old + ' + ' + detail
             cue = ' '.join(dict.fromkeys((played+' '+cue).split()))
         hooks[key] = (stem,detail,cue)
+    # Shared motifs can play for unrelated actions. Record each caller against
+    # its own command instead of crediting the original owner of the motif.
+    scoped = {
+        'ExpansionDivine': {'Song':'xdMoon','Aid':'xdKnowledge','Mind':'xdArcana','SpellThief':'xdArcana',
+                            'Flash':'xdAvenger','Mark':'xdGrave'},
+        'ExpansionOccult': {'Wither':'xoVow','Stun':'xoVow xoDread','Intercede':'xoVow xoRelic',
+                            'Escape':'xoGhost','Mark':'xoHound','Glory':'xoFlare','Flash':'xoFlare'},
+        'ExpansionMartial': {'Intercede':'xmbanner'},
+        'ExpansionWizard': {'Stone':'xwStone','Mind':'xwGaze','BladeSong':'xwSong xwDefense','Charm':'xwCharm xwGaze'},
+        'AlliedFolk': {'Escape':'warrenRun','Step':'springStep'},
+        'FolkPowers': {'Surge':'adrenalineRush'}, 'JoePowers': {'Step':'joeAgility'}
+    }
     for stem, text in CODE.items():
         for m in re.finditer(r'\bSpellBursts\.AccentAt\(([^;]+)\);', text):
             for name in re.findall(r'\bSignature\.(\w+)', m[1]):
-                keys, cue = shared.get((stem,name)) or accents[name]
+                if stem in scoped:
+                    keys=scoped[stem][name]
+                    cue='silent' if 'audible:false' in m[0] or ',false)' in m[0] else accents[name][1]
+                    if stem=='ExpansionOccult':
+                        if name=='Wither' and 'second,victim' in m[0]:continue  # Phantom's secondary hit, no toggle
+                        if name=='Stun':keys='xoVow' if 'victim' in m[0] else 'xoDread'
+                        if name=='Intercede':keys='xoVow' if 'victim' in m[0] else 'xoRelic'
+                    if stem=='ExpansionWizard':
+                        if name=='BladeSong':keys='xwDefense' if m.start()>text.index('float WizardFactor(') else 'xwSong'
+                        if name=='Charm':keys='xwGaze' if 'charmed?' in m[0] else 'xwCharm'
+                else:keys, cue = shared.get((stem,name)) or accents[name]
                 for key in keys.split():
                     add(key, stem, f"{location(stem,m.start())} AccentAt {name}", cue)
     for stem, cases in {
@@ -136,6 +158,49 @@ def motion_hooks():
     ]:
         anchor = method + ('("' + key + '"' if method == 'TravelBySpell' else '(')
         add(key,stem,location(stem,CODE[stem].index(anchor))+' '+method,cue)
+    for stem,anchor,keys,cue in [
+        ('Forms','SpellBursts.FormAt(Caster,form);','form/change','Roar Unfold'),
+        ('Forms','if(source=="wild")preferredWild=id','shape','Fury'),
+        ('Forms','SpellBursts.FormAt(Caster,old,true)','form/revert','Release Break'),
+        ('WildSkywyrm','SpellBursts.BreathAt','form/breath','Exhale Gale Voltage Venom'),
+        ('GiantPowers','SpellBursts.BreathAt','rrBreathWeapon','Exhale Gale Voltage Venom'),
+        ('GiantPowers','SpellBursts.AncestryAt(Caster,revealed','rrRevelation','Unfold Flare Undertone'),
+        ('GiantPowers','SpellBursts.AncestryAt(Caster,"Goliath"','rrGiantSize','RaiseWall'),
+        ('JoePowers','SpellBursts.AncestryAt','joeShift','Rend'),
+        ('JoePowers','SpellBursts.FolkSense','joeScent','Oracle'),
+        ('FolkPowers','SpellBursts.FolkSense','stonecunning','Oracle'),
+        ('FolkPowers','SpellBursts.RestoreAt','orcEndurance','Heal'),
+        ('AlliedFolk','SpellBursts.RestoreAt','spiritBalm secondSpring','Heal'),
+        ('AlliedFolk','SpellBursts.FolkSense','foxFireVeil','Oracle'),
+        ('AlliedFolk','SpellBursts.AncestryAt','guardianLantern','Grace'),
+        ('AlliedFolk','SpellBursts.AncestryAt','packHowl','Roar'),
+        ('AlliedFolk','SpellBursts.AncestryAt','dawnMantle','Raise'),
+        ('AlliedFolk','SpellBursts.AncestryAt','bloodHunt','Rend'),
+        ('AlliedFolk','SpellBursts.AncestryAt','kiiroFlurry','Flurry'),
+        ('AlliedFolk','SpellBursts.AncestryAt','moonVolley','Volley'),
+        ('ExpansionDivine','SpellBursts.RestoreAt','xdHealer','Heal'),
+        ('ExpansionWizard','SpellBursts.RestoreAt','xwMend','Heal'),
+        ('ExpansionWizard','SummonedPawn.BindSpirit','xwSplit','silent'),
+        ('SubclassSigns','SubclassSign.Bind=>','xmShot','Shackle Refraction Discord Hammer Bind Sever'),
+        ('SubclassSigns','SubclassSign.Palm=>','xmPalm','Gale'),
+        ('SubclassSigns','SubclassSign.Mystic=>','xmmystic','Flurry'),
+        ('SubclassSigns','SubclassSign.Rime=>','xmwarden/Winter_Walker','Frost'),
+        ('SubclassSigns','SubclassSign.Hunger=>','xmwarden/Hollow_Warden','Drag'),
+        ('SubclassSigns','SubclassSign.Fangs=>','xoHound','Rend'),
+        ('SubclassSigns','SubclassSign.Dread=>','xoDread','Discord'),
+        ('ExpansionMartial','SubclassSign.Efreet','xmEfreet','Kindle'),
+        ('SpiritPowers','SpellBursts.SpiritGift','spirit/beast spirit/fey','Strike'),
+        ('SpiritPowers','SpellBursts.SpiritGift','spirit/earth spirit/steed','Hammer'),
+        ('SpiritPowers','SpellBursts.SpiritGift','spirit/construct','Block'),
+        ('SpiritPowers','SpellBursts.SpiritGift','spirit/phantom','Slip'),
+        ('SpiritPowers','SpellBursts.SpiritGift','spirit/fiend','Rend'),
+        ('SpiritPowers','SpellBursts.SpiritGift','spirit/insect','Bind'),
+        ('SpiritPowers','SpellBursts.SpiritGift','spirit/simulacrum spirit/aberration','Discord'),
+        ('SpiritPowers','SpellBursts.RestoreAt','spirit/celestial','Heal'),
+        ('SpiritPowers','DragonBody.Exhale','spirit/dragon','Exhale')
+    ]:
+        for key in keys.split():
+            add(key.replace('_',' '),stem,location(stem,CODE[stem].index(anchor))+' '+anchor,cue)
     missing = (set(MOTIONS.values()) | {k for keys,_ in accents.values() for k in keys.split()}) - set(hooks)
     if missing:
         raise ValueError(f"Check removed motion hooks {sorted(missing)}")
@@ -247,6 +312,12 @@ def spells(path):
                 'greatGate','planarShift','refugePlane','simulacrum','animate','createUndead','telekinesis'}:
             stem='PassageSigns'
             goal+=' Verify actual endpoints, group audio and dismissal where applicable.'
+        if item['family'] in {'Companion','Spirit','Call'} or key in {'simulacrum','animate','createUndead'}:
+            stem='SummonSigns'
+            goal+=' Check the arrival, departure and any power on the correct body. A split arrival shares one sound.'
+        if key in {'shapechange','animalShapes','poly','truePoly','mistForm','alterSelf'}:
+            stem='FormSigns'
+            goal+=' Compare the form on entry, voluntary return and vitality loss. Check resisted changes stay quiet.'
         if shape:
             goal += ' Check edge and cover.' if not shape.startswith('group') else ' Identify all recipients.'
         if key in {'armor','falseLife','shield'}:

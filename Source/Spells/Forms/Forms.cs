@@ -108,8 +108,7 @@ public sealed partial class OriginComp
         form.entryLife=(int)Math.Floor(form.vitality);
         changeReady=PowerTick+360;
         RefreshBody();
-        Caster.Map.GetComponent<SpellBursts>().Molt(Caster.DrawPos);
-        Cue(BattleCue.Fury);
+        SpellBursts.FormAt(Caster,form);
         return true;
     }
     internal int DisplayLife(string source,string id)=>source=="shapechange" && ChangingShape?
@@ -187,8 +186,7 @@ public sealed partial class OriginComp
         if(form.Poly || IsMist)EndRage();
         if(author!=Caster && (form.Poly || IsMist))EndConcentration();
         RefreshBody();
-        if(source!="wild")Cue(BattleCue.Fury);
-        if(source=="shapechange")Caster.Map.GetComponent<SpellBursts>().Molt(Caster.DrawPos);
+        SpellBursts.FormAt(Caster,form);
         return true;
     }
     internal bool CanDismissForm=>HasForm && (form.author==Caster || !form.Poly && form.author?.Faction==Caster.Faction);
@@ -213,7 +211,7 @@ public sealed partial class OriginComp
             (heroReady??=new())[C.Druid]=PowerTick+360;
         }
         RefreshBody();
-        if(!silent && Caster.Spawned && !Caster.Dead)Cue(BattleCue.Release);
+        if(!silent && Caster.Spawned && !Caster.Dead)SpellBursts.FormAt(Caster,old,true);
     }
     void RefreshBody(){
         Invalidate();

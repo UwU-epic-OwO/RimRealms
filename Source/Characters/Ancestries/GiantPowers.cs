@@ -76,7 +76,7 @@ public sealed partial class OriginComp
     bool EnlargeGiant(){
         if(!HasHeritage("Goliath") || HeritageLevel<5 || GiantProblem(GiantSize,1)!=null || !SpendCharge(GiantSize,1))return false;
         giantEnd=PowerTick+3600;
-        Invalidate();Cue(BattleCue.Fury);
+        Invalidate();SpellBursts.AncestryAt(Caster,"Goliath");
         return true;
     }
     bool SkyBound=>Revealing && revealed=="Heavenly Wings";
@@ -119,7 +119,7 @@ public sealed partial class OriginComp
         if(!HasHeritage("Aasimar") || HeritageLevel<3 || GiantProblem(Revelation,1,0,true)!=null || !SpendCharge(Revelation,1))return false;
         revealed=Lineage("Aasimar");
         angelEnd=PowerTick+3600;
-        Cue(BattleCue.Grace);
+        SpellBursts.AncestryAt(Caster,revealed);
         if(revealed!="Heavenly Wings"){
             foreach(var foe in PrayerEnemies(Caster,4)){
                 if(revealed=="Inner Radiance")PrayerHit(foe,"radiantStrike",RadiantDamage,6*HeritageBonus);
@@ -142,8 +142,8 @@ public sealed partial class OriginComp
         breathReadyAt=PowerTick+360;
         var element=GiantResistance;
         var foes=PrayerEnemies(Caster,BreathReach).Where(BreathAim).ToArray();
-        Cue(element==D.Acid?BattleCue.Venom:DragonBody.Cue(element));
         bool line=BreathReach==12;
+        SpellBursts.BreathAt(Caster,p,element,line,BreathReach);
         int dc=BreathDC;
         string name=BreathName(element);
         int Resolve(Pawn foe,int power){

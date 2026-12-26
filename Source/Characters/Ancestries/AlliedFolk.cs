@@ -128,7 +128,7 @@ public sealed partial class OriginComp
         folkForm=family;
         folkEnd=PowerTick+360;
         Invalidate();
-        Cue(BattleCue.Heal);
+        SpellBursts.RestoreAt(target,id,Caster);
     }
     CombatAction AlliedAction(string family){
         string id=AlliedFolk.Profiles[family].Id;
@@ -164,11 +164,11 @@ public sealed partial class OriginComp
         if(!SpendCharge(AlliedFolk.Profiles[family].Id,FolkUses))return;
         if(family=="Ratkin"){
             warrenEnd=PowerTick+360;
-            Cue(BattleCue.Dash);
+            SpellBursts.AccentAt(Signature.Escape,Caster);
             WarrenCry(Caster);
         }else if(family=="Milira"){
             GrantTemp(8*FolkUses,AlliedFolk.Text(family,"Power"),PowerTick+1800);
-            Cue(BattleCue.Focus);
+            SpellBursts.AncestryAt(Caster,family);
         }else if(family=="Monolyn"){
             folkForm=family;
             folkEnd=PowerTick+720;
@@ -180,7 +180,7 @@ public sealed partial class OriginComp
                 ally.GetComp<OriginComp>()?.GrantTemp(5*FolkUses,name,folkEnd);
             }
             UpdateHalo();
-            Cue(BattleCue.Grace);
+            SpellBursts.AncestryAt(Caster,family);
         }else if(family=="Wolfein"){
             foreach(var p in Caster.Map.mapPawns.AllPawnsSpawned){
                 if(p.Faction!=Caster.Faction || p.Downed || p.InMentalState || !p.Position.InHorDistOf(Caster.Position,8) ||
@@ -189,13 +189,15 @@ public sealed partial class OriginComp
                 c.Invalidate();
             }
             howlEnd=PowerTick+720;
-            Cue(BattleCue.Fury);
+            SpellBursts.AncestryAt(Caster,family);
         }else{
             folkForm=family;
             folkEnd=PowerTick+(family switch{"Revia"=>720,"Rabbie"=>600,"Bun"=>360,_=>480});
-            if(family=="Kurin")SenseFoes(9,true,true);
-            Cue(family switch{"Revia"=>BattleCue.Fury,"Kiiro"=>BattleCue.Strike,"Kurin"=>BattleCue.Vision,
-                "Rabbie"=>BattleCue.Focus,_=>BattleCue.Dash});
+            if(family=="Kurin"){
+                SpellBursts.FolkSense(Caster,AlliedFolk.Profiles[family].Id,9);
+                SenseFoes(9,true,true);
+            }else if(family=="Bun")SpellBursts.AccentAt(Signature.Step,Caster);
+            else SpellBursts.AncestryAt(Caster,family);
         }
         Invalidate();
     }

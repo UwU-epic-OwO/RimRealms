@@ -43,6 +43,8 @@ The production build compiles the C# files under `Source` recursively in filenam
 
 - Send a resolved event to `SpellBursts` on its actual map. Use `Facing` with `AngleFlat` headings. The two Verse angle helpers disagree by a quarter turn. Keep attacks, saves, damage and gameplay RNG independent of graphics.
 - `SchoolSigns` reads the live warmup and snapshots the visible recipient before release. Give signature spells their own sequence. A school sign alone cannot show the extent of an attack.
+- `SubclassSigns` draws successful hit riders. Use `PrayerHit(...,customContact:true)` only when the caller already owns the impact. Save-dependent marks must reflect the actual control or protection applied. `AncestrySigns` shares breath rendering between lineages, borrowed powers and natural creatures. Respect line versus cone, range, sight and native Fire Spew.
+- `FormSigns` listens after body changes. It captures the old form on exit and distinguishes depleted vitality from dismissal. `SummonSigns` uses the passage pool for arrival and collapse, with a separate bounded queue for powers. Keep split arrivals and secondary hits silent.
 - `PersistentFields` and `FieldArt` use the occupied cells and lifetime of existing spells. `PassageSigns` marks successful arrivals, departures and dismissals. Group movement shares one sound. `MartialMotion` handles short exchanges and reserves audio for defensive reactions.
 - `MeteorFlights` owns pending gameplay and saves it. Each actual landing requests its own impact sound. Never schedule the entire barrage as an audio track. Regenerate the local assets with `Tools/AreaSounds.py`, `Tools/MeteorSounds.py`, `Tools/SchoolSounds.py` and `Tools/StatusSounds.py` when changing their synthesis.
 - `ConditionSigns` reads the caster’s focus and the recipient’s actual effect independently. `DefenseMotion` draws armor, wards, timed Shield and temporary HP as separate layers. `SignatureMotion` receives committed support and technique events. Keep all three transient. Use the shared caption stack for fast combat feedback.
@@ -57,6 +59,8 @@ Keep English and Simplified Chinese entries paired. Labels resolved from English
 ## Reproducing checks
 
 Run `Build.ps1` for the player DLL, `Build.ps1 -Smoke` for the isolated probe and `Build.ps1 -Benchmark` for the separate ColonyLab harness. Use fresh test profiles and copies of saves only. The probes modify the loaded colony and can exit the game.
+
+Run `-rrguide` separately in English and with Chinese preferences plus `-rrchinese`. Check the guild, contract, dungeon, relation, rune and tool pages in Core. Repeat with both optional modules for the ancestry and bestiary chapters.
 
 | Switch alongside `-rimdndclass` | Coverage |
 | --- | --- |
@@ -95,6 +99,7 @@ Run `Build.ps1` for the player DLL, `Build.ps1 -Smoke` for the isolated probe an
 | `-rrreview -rrcorner` | With CE, place a manned KPV at a right angle behind an embrasure. Verify sight to the weapon and solid cover for its operator. Compare a 23-cell start with `-rrclose` at 17 cells. Log belt use, gun health and mage actions. |
 | `-rrreview -rrphase` | Walk a drafted Wizard up to a sealed room, reject a blocked and a distant destination, cross twice with Ethereal Step and check the next movement order. Run with and without CE. |
 | `-rrreview -rrtriage` | Set up a drafted Cleric with automation paused. Run the divine healing checks including simultaneous treatment of two wounds. |
+| `-rrreview` with `-rrheroclip`, `-rrsummonclip`, `-rrfolkclip` or `-rrshapeclip` | Run each in a separate disposable colony, with and without CE. Enable Biotech and Ancestries for folk, Bestiary for forms. Use `-rrnocapture` for logs only. Check one primary cue, the resolved marks and their retirement. The weapon fixtures inject successful hit callbacks. The last Wild Shape step applies an exact form-depleting hit. |
 | `-rrreview -rrcolonychecks` | Exercise healing, failed cures, prosthetics and resurrection, then undraft for fabrication. Check divination, lighting, walls and boons. |
 | `-rrreview` with `-rrworkfilm`, `-rrmercyfilm` or `-rromensfilm` | Use a separate disposable colony per scene. Match the effect count and release sound to real crops, panels, patients or scan results. Arcane Eye opens a report which the test dismisses to resume time. Add `-rrnocapture` for logs only. |
 | `-rrmagefight` | Observe a level 20 Evoker against a pursuing Rogue and then a line of three turrets and riflemen. Add `-rrfortress` for seven turrets and six level 16 Champion snipers. Count shots and read the trace for releases, interrupts and remaining defenses. |
