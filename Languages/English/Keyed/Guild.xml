@@ -1,0 +1,34 @@
+<LanguageData>
+  <RR_Guild>Adventurers’ Guild</RR_Guild>
+  <RR_GuildHelp>Open the colony charter, read contracts and claim rewards.</RR_GuildHelp>
+  <RR_Standing>Colony charter   •   Rank {1}   •   Reputation {0}</RR_Standing>
+  <RR_Fallen>The Fallen Champion</RR_Fallen>
+  <RR_FallenTerms>Rank I   •   Level {0}   •   {1}   •   Tile {2}\n\nA former champion holds a ruined keep with a Cleric and a Ranger. Down or kill the Fighter.\n\nOptional — Move beside the captive before victory to free them and unlock Dawn Oath if unclaimed (+5 reputation).</RR_FallenTerms>
+  <RR_NoJobs>No open contract. Check back tomorrow on a surface home map. Fortress contracts require violent quests, hostile pirates and adventurer raiders.</RR_NoJobs>
+  <RR_Sign>Accept contract</RR_Sign>
+  <RR_Decline>Decline without penalty</RR_Decline>
+  <RR_ShowSite>Show destination</RR_ShowSite>
+  <RR_Assault>Down or kill the leader. Move out of the red circle or stun the leader within 3 seconds. Move beside the captive before victory to free them.</RR_Assault>
+  <RR_Freed>The captive joins your colony. Rescue bonus earned.</RR_Freed>
+  <RR_Incoming>Strike in 3 seconds!</RR_Incoming>
+  <RR_GuildReturn>Target defeated. Return a participant home within 18 days, then claim payment at any guild board or powered console.</RR_GuildReturn>
+  <RR_GuildClaim>Your party has returned. Choose one reward at a guild board or powered console. Selection is final.</RR_GuildClaim>
+  <RR_Paid>Payment received with {0}.</RR_Paid>
+  <RR_Failed>Contract lost. No payment or reputation awarded.</RR_Failed>
+  <RR_BreakSeal>Break seal</RR_BreakSeal>
+  <RR_Greymaw>Greymaw</RR_Greymaw>
+  <RR_GreymawTerms>Rank I   •   Grizzly and two wargs   •   {1}   •   Tile {2}\n\nGreymaw has taken to hunting travellers. Down or kill the marked bear. Defeat it within two in-game hours of arrival to unlock Dawn Oath if unclaimed and earn 5 extra reputation.</RR_GreymawTerms>
+  <RR_Ash>The Ash Archivist</RR_Ash>
+  <RR_AshTerms>Rank II   •   Level {0}   •   {1}   •   Tile {2}\n\nThe Archivist is burning the guild’s records. Down or kill the Wizard in the ruined keep. A Paladin and a Rogue stand guard. Free the captive by moving beside them before victory for 5 extra reputation and access to Dawn Oath if unclaimed.</RR_AshTerms>
+  <RR_Bounty>Road patrol</RR_Bounty>
+  <RR_BountyTerms>Rank I   •   Warg and two timber wolves   •   {1}   •   Tile {2}\n\nDown or kill the marked warg. This repeatable patrol pays silver and reputation only.</RR_BountyTerms>
+  <RR_GuildRules>Move outside the red circle or stun the leader within 3 seconds. Arrive within 18 days. Retreat or party loss forfeits payment. Return a survivor home within 18 days of victory.</RR_GuildRules>
+  <RR_ContractPay>{0} silver   •   +{1} reputation</RR_ContractPay>
+  <RR_Prizes>Choose one at home — {0}</RR_Prizes>
+  <RR_Promoted>Guild rank II attained. The Ash Archivist contract is now available.</RR_Promoted>
+  <RR_OfferDue>Offer expires in {0}</RR_OfferDue>
+  <RR_ArriveDue>Reach the site within {0}</RR_ArriveDue>
+  <RR_ReturnDue>Return home within {0}</RR_ReturnDue>
+  <RR_NextDue>New posting in {0}</RR_NextDue>
+  <RR_PowerReady>Requires a conscious wearer with fewer than 30 temporary HP.</RR_PowerReady>
+</LanguageData>

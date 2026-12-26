@@ -1,0 +1,79 @@
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RR_NoticeBoard</defName>
+    <label>guild notice board</label>
+    <description>A rack of sealed contracts. Select it to register a charter, compare expeditions or collect payment. Powered comms consoles share the same records.</description>
+    <thingClass>Building</thingClass>
+    <graphicData><texPath>Things/Building/Furniture/ShelfSmall</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>(2,2)</drawSize><color>(149,101,63)</color></graphicData>
+    <designationCategory>Misc</designationCategory>
+    <passability>PassThroughOnly</passability><pathCost>30</pathCost><fillPercent>0.4</fillPercent>
+    <statBases><MaxHitPoints>100</MaxHitPoints><WorkToBuild>800</WorkToBuild><Flammability>1</Flammability></statBases>
+    <costList><WoodLog>45</WoodLog></costList>
+    <comps><li><compClass>RimDND.GuildAccess</compClass></li></comps>
+  </ThingDef>
+  <SitePartDef>
+    <defName>RR_GuildSite</defName>
+    <label>guild target</label>
+    <description>The guild has marked this position for an expedition.</description>
+    <workerClass>RimDND.GuildEncounter</workerClass>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/Manhunters</expandingIconTexture>
+    <arrivedLetter>Your expedition has arrived. Watch for the leader’s marked strike.</arrivedLetter>
+    <arrivedLetterDef>ThreatSmall</arrivedLetterDef>
+  </SitePartDef>
+  <QuestScriptDef>
+    <defName>RR_GuildContract</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <autoAccept>true</autoAccept>
+    <root Class="RimDND.QuestNode_Guild"/>
+    <questNameRules><rulesStrings><li>questName->[rrTitle]</li></rulesStrings></questNameRules>
+    <questDescriptionRules><rulesStrings><li>questDescription->[rrTerms]</li></rulesStrings></questDescriptionRules>
+  </QuestScriptDef>
+  <ThingDef Name="RR_GuildSword" Abstract="True" ParentName="BaseWeapon">
+    <thingCategories><li>WeaponsMelee</li></thingCategories>
+    <weaponClasses><li>Melee</li><li>MeleePiercer</li></weaponClasses>
+    <comps><li><compClass>CompQuality</compClass></li></comps>
+    <graphicData><texPath>Things/Item/Equipment/WeaponMelee/LongSword</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <modExtensions><li Class="RimDND.GuildReward"/></modExtensions>
+    <generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability><smeltable>false</smeltable>
+    <techLevel>Medieval</techLevel><equippedAngleOffset>-65</equippedAngleOffset>
+    <statBases><MarketValue>1050</MarketValue><Mass>2</Mass><MaxHitPoints>180</MaxHitPoints></statBases>
+    <tools>
+      <li><label>point</label><capacities><li>Stab</li></capacities><power>21</power><cooldownTime>2.6</cooldownTime></li>
+      <li><label>edge</label><capacities><li>Cut</li></capacities><power>21</power><cooldownTime>2.6</cooldownTime></li>
+    </tools>
+  </ThingDef>
+  <ThingDef ParentName="RR_GuildSword">
+    <defName>RR_Cinder</defName><label>cinderbrand</label>
+    <description>A guild blade forged from ember steel. Any wielder deals 3 extra fire damage on a wounding melee hit.</description>
+    <graphicData><color>(255,126,65)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RR_GuildSword">
+    <defName>RR_DawnOath</defName><label>dawn oath</label>
+    <description>The guild’s silvered oathblade. Anyone can wield it. A Paladin or level 13 Thief deals 6 extra radiant damage on a wounding melee hit.</description>
+    <graphicData><color>(255,226,120)</color></graphicData>
+  </ThingDef>
+  <ThingDef Name="RR_GuildBelt" Abstract="True" ParentName="ApparelBase">
+    <thingClass>Apparel</thingClass>
+    <graphicData><texPath>Things/Pawn/Humanlike/Apparel/ShieldBelt/ShieldBelt</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <modExtensions><li Class="RimDND.GuildReward"/></modExtensions>
+    <generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability><smeltable>false</smeltable>
+    <statBases><MarketValue>800</MarketValue><Mass>0.3</Mass><MaxHitPoints>150</MaxHitPoints><EquipDelay>2</EquipDelay></statBases>
+    <thingCategories><li>ApparelUtility</li></thingCategories>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity><careIfWornByCorpse>false</careIfWornByCorpse>
+      <wearPerDay>0</wearPerDay><bodyPartGroups><li>Waist</li></bodyPartGroups><layers><li>Belt</li></layers>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="RR_GuildBelt">
+    <defName>RR_Ward</defName><label>stoneheart charm</label>
+    <description>A guild charm of woven stone. Worn in the belt slot, it adds 12 percentage points of sharp and blunt armor.</description>
+    <graphicData><color>(97,201,220)</color></graphicData>
+    <equippedStatOffsets><ArmorRating_Sharp>0.12</ArmorRating_Sharp><ArmorRating_Blunt>0.12</ArmorRating_Blunt></equippedStatOffsets>
+  </ThingDef>
+  <ThingDef ParentName="RR_GuildBelt">
+    <defName>RR_Seal</defName><label>seal of refuge</label><thingClass>RimDND.GuildSeal</thingClass>
+    <description>A guild talisman. A Cleric or level 13 Thief wearing it can break it once for 30 temporary HP for 60 seconds. Costs no spell slot. Does not stack.</description>
+    <graphicData><color>(210,126,255)</color></graphicData>
+  </ThingDef>
+</Defs>

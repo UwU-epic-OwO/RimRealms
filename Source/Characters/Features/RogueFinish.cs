@@ -85,7 +85,7 @@ public sealed partial class OriginComp
             yield return new CombatAction{
                 Id=DeviceCharge,Name="Use Magic Device",Icon=55,Kind=TrayKind.Reactions,CanAuto=false,
                 Toggle=true,Count=spareLance?$"{Charges(DeviceCharge,1)}/1":"Off",
-                Description="Once per day, fire a worn shock or insanity lance without consuming an item charge. A resisted shot still spends this daily use. You can also borrow biocoded and persona weapons without changing their bonds. Your own existing persona bond still restricts you."+"\n"+ChargeForecast(DeviceCharge),
+                Description="Once per day, fire a worn shock or insanity lance without consuming an item charge. A resisted shot still spends this daily use. You can also borrow biocoded and persona weapons without changing their bonds. Your own existing persona bond still restricts you. You also meet guild relic class requirements. Breaking a seal still consumes it."+"\n"+ChargeForecast(DeviceCharge),
                 Use=()=>spareLance=!spareLance};
         if(PathIs(C.Rogue,9,"Soulknife"))
             yield return new CombatAction{

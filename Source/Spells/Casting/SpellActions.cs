@@ -90,6 +90,7 @@ public sealed partial class OriginComp
         if(totalDamageDealt>0 && dinfo.Instigator is Pawn attacker && attacker!=Caster &&
            dinfo.Def.armorCategory?.defName is "Sharp" or "Blunt" && dinfo.Weapon!=null && !dinfo.Def.isExplosive && !TypedResistance.IsSpellImpact(Caster,dinfo))
         {
+            RelicContact(attacker,Caster,dinfo);
             attacker.GetComp<OriginComp>()?.GiantStrike(Caster);
             attacker.GetComp<OriginComp>()?.WeaponMagic(Caster,!dinfo.Def.isRanged &&
                 !dinfo.Weapon.IsRangedWeapon && attacker.Position.AdjacentTo8WayOrInside(Caster.Position));

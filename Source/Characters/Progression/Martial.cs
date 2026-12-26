@@ -146,7 +146,7 @@ public static partial class ClassCatalog
         Sub(Rogue, "Thief", 3, "Fast Hands", "Halve timed equipment and item handling delays. Hack 50% faster.", "HackingSpeed", 50);
         Sub(Rogue, "Thief", 3, "Second-Story Work", "Move faster across the map.", "MoveSpeed", 8);
         TypedSub(Rogue, "Thief", 9, "Supreme Sneak", "Cunning Action hides you from ordinary targeting until you attack or its effect ends.");
-        TypedSub(Rogue, "Thief", 13, "Use Magic Device", "Once per day, fire a worn shock or insanity lance without consuming an item charge. A resisted shot still spends this daily use. You can also borrow biocoded and persona weapons without changing their bonds. Your own existing persona bond still restricts you.");
+        TypedSub(Rogue, "Thief", 13, "Use Magic Device", "Once per day, fire a worn shock or insanity lance without consuming an item charge. A resisted shot still spends this daily use. You can also borrow biocoded and persona weapons without changing their bonds. Your own existing persona bond still restricts you. You also meet guild relic class requirements. Breaking a seal still consumes it.");
         TypedSub(Rogue, "Thief", 17, "Thief's Reflexes", "Entering combat after a minute of peace resets Cunning Action and Evasive Retreat’s shared cooldown. An active effect must end before you can use it again.");
 
         MartialFeature(Rogue, 3, "Assassinate", "Sneak Attack deals 4 additional damage against a foe with no recent target.", "Assassin");

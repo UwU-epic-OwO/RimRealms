@@ -1,0 +1,34 @@
+<LanguageData>
+  <RR_Guild>冒险者公会</RR_Guild>
+  <RR_GuildHelp>查阅殖民地公会章程、查看委托并领取报酬。</RR_GuildHelp>
+  <RR_Standing>殖民地公会章程   •   {1} 阶   •   声望 {0}</RR_Standing>
+  <RR_Fallen>堕落的勇士</RR_Fallen>
+  <RR_FallenTerms>一阶   •   等级 {0}   •   {1}   •   地块 {2}\n\n一名昔日勇士与一名牧师、一名游侠占据了废弃堡垒。击倒或击杀战士。\n\n可选目标 — 获胜前走到俘虏身边，将其解救并解锁尚未领取的「黎明誓约」（声望 +5）。</RR_FallenTerms>
+  <RR_NoJobs>暂无委托。请明天在地表基地再来查看。堡垒委托需要允许暴力任务、存在敌对海盗并启用冒险者袭击者。</RR_NoJobs>
+  <RR_Sign>接受委托</RR_Sign>
+  <RR_Decline>婉拒（无惩罚）</RR_Decline>
+  <RR_ShowSite>显示目的地</RR_ShowSite>
+  <RR_Assault>击倒或击杀首领。请在 3 秒内离开红圈或击晕首领。胜利前走到俘虏身边即可解救。</RR_Assault>
+  <RR_Freed>俘虏已加入殖民地。已获得解救奖励。</RR_Freed>
+  <RR_Incoming>3 秒后重击！</RR_Incoming>
+  <RR_GuildReturn>已击败目标。请在 18 天内让一名队员回家，然后通过任一公会公告板或通电的通讯台领取报酬。</RR_GuildReturn>
+  <RR_GuildClaim>队员已归来。请通过公会公告板或通电的通讯台选择一件奖励。选定后无法更改。</RR_GuildClaim>
+  <RR_Paid>已收到报酬及{0}。</RR_Paid>
+  <RR_Failed>委托失败。未获得报酬或声望。</RR_Failed>
+  <RR_BreakSeal>破印</RR_BreakSeal>
+  <RR_Greymaw>灰颚</RR_Greymaw>
+  <RR_GreymawTerms>一阶   •   灰熊和两只座狼   •   {1}   •   地块 {2}\n\n灰颚开始猎杀旅人。击倒或击杀标记的灰熊。抵达后两游戏小时内获胜可解锁尚未领取的黎明誓约，另加 5 点声望。</RR_GreymawTerms>
+  <RR_Ash>灰烬档案官</RR_Ash>
+  <RR_AshTerms>二阶   •   等级 {0}   •   {1}   •   地块 {2}\n\n档案官正在焚烧公会档案。击倒或击杀废堡中的法师。圣武士和游荡者负责守卫。胜利前走到俘虏身边即可解救，另加 5 点声望，若未领取过黎明誓约还可将其解锁。</RR_AshTerms>
+  <RR_Bounty>道路巡逻</RR_Bounty>
+  <RR_BountyTerms>一阶   •   座狼和两只森林狼   •   {1}   •   地块 {2}\n\n击倒或击杀标记的座狼。此委托可重复，仅奖励白银和声望。</RR_BountyTerms>
+  <RR_GuildRules>请在 3 秒内离开红圈或击晕首领。请在 18 天内抵达。撤退或全军覆没将失去报酬。胜利后 18 天内，至少一名幸存队员须返回基地。</RR_GuildRules>
+  <RR_ContractPay>{0} 白银   •   声望 +{1}</RR_ContractPay>
+  <RR_Prizes>回家后选择一件 — {0}</RR_Prizes>
+  <RR_Promoted>公会晋升至二阶。已解锁灰烬档案官委托。</RR_Promoted>
+  <RR_OfferDue>委托将在 {0} 后过期</RR_OfferDue>
+  <RR_ArriveDue>请在 {0} 内抵达</RR_ArriveDue>
+  <RR_ReturnDue>请在 {0} 内回家</RR_ReturnDue>
+  <RR_NextDue>下次发布还需 {0}</RR_NextDue>
+  <RR_PowerReady>佩戴者须保持清醒，且临时生命值少于 30。</RR_PowerReady>
+</LanguageData>

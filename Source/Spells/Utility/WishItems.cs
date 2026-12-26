@@ -26,7 +26,7 @@ public sealed partial class OriginComp
     internal static bool Wishable(ThingDef d,bool relic){
         if(d==null || d.category!=ThingCategory.Item || !d.EverHaulable || d.destroyOnDrop ||
             d.thingClass==null || d.thingClass.IsAbstract || d.IsCorpse || d.stackLimit<1 ||
-            d.tradeability==Tradeability.None)return false;
+            d.tradeability==Tradeability.None || d.HasModExtension<GuildReward>())return false;
         // Avoid quest containers, books with required content, genepacks and other stateful subclasses.
         if(d.thingClass!=typeof(Thing) && d.thingClass!=typeof(ThingWithComps) &&
            d.thingClass!=typeof(Apparel) && d.thingClass!=typeof(Medicine))return false;

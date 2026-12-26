@@ -15,6 +15,7 @@ The production build compiles the C# files under `Source` recursively in filenam
 | Combat | Damage, conditions, saves, reactions and hostile adventurer decisions |
 | Spells | Catalog, preparation, resources, casting, areas, effects, summons, forms, travel and utility |
 | Creatures | Creatures, encounter rules, sites and journal |
+| Guild | Colony charter, quest lifecycle, settlement and reward eligibility. Site generation belongs in Creatures and board commands in UI. |
 | Compatibility | Integrations with optional external combat, appearance, equipment and riding mods |
 | Presentation | Drawing, status effects, portraits, icons, motion and timing |
 | UI | Character sheet, planner, spellbook, trays and dialogs |
@@ -58,6 +59,7 @@ Run `Build.ps1` for the player DLL, `Build.ps1 -Smoke` for the isolated probe an
 
 | Switch alongside `-rimdndclass` | Coverage |
 | --- | --- |
+| `-rrguild` | [Guild save sequence and focused switches](GuildQuests.md#persistence-and-verification) for offers, sites, return, settlement and magic items |
 | `-rrsupport` | Training dummy impacts, practice orders and sleep disturbances from Unseen Servant versus other pawns |
 | `-rrcooldowns` | Automation, shared reactions, Pact slot rank and interleaving attacks with spells. Look for any `FAIL` line across the complete log. |
 | `-rrsheets` | Health list, Mage Armor, movement breakdown, Vanilla and Glacier screenshots. Run again with the profile’s `Prefs.xml` set to `ChineseSimplified (简体中文)` and add `-rrchinese` to assert the actual translations. |

@@ -1,6 +1,49 @@
 # Phase 2 · Adventurers, guild contracts and quest rewards
 
-[Roadmap](Compatibility.md#core-roadmap) · [Phase 1 maintenance](Phase1Maintenance.md) · **Proposal only**
+[Roadmap](Compatibility.md#core-roadmap) · [Phase 1 maintenance](Phase1Maintenance.md) · **Phase 2 development branch**
+
+## Development build
+
+The Core branch `guild-phase-2` adds one shared charter. Build a guild notice board (45 wood under Misc) or select a powered comms console on a home map. The colony receives one offer at a time. Opening the board on a surface home map generates a reachable destination under a scoped random seed. The contract lasts seven days on the board. Declining or letting it expire rotates the selection after a one-day wait. Both paths preserve reputation.
+
+Accepting creates an ongoing RimWorld quest and a single world site. The party has 18 days to arrive. Fortress jobs require eligible hostile pirates and the adventurer raider setting. Hunts are available without either. All jobs respect the violent quest setting.
+
+| Job | Target and counterplay | Pay |
+| --- | --- | --- |
+| The Fallen Champion | Down or kill the Fighter in a ruined keep guarded by a Cleric and Ranger. Reach the captive before victory to recruit them. | 300 silver, 10 reputation, reward choice |
+| Greymaw | Down or kill the grizzly with two wargs. Win within two in-game hours for the bonus. | 300 silver, 10 reputation, reward choice |
+| The Ash Archivist | Rank II at 10 reputation. A Wizard guarded by a Paladin and Rogue uses fire in place of blunt damage. Free the captive before victory. | 500 silver, 10 reputation, reward choice |
+| Road patrol | Repeatable warg hunt with two timber wolves when the named jobs are unavailable. | 150 silver, 5 reputation |
+
+The leader marks a two-cell radius for three seconds. Leave the circle, break sight or stun the leader. Ordinary attacks continue. Withdrawing before victory, losing all participants or missing the return deadline closes the job without payment. A rescued pawn remains a colonist even after a retreat. The rescue itself grants no payment.
+
+A surviving participant present at victory must reach a player home within 18 days. Claim at any functioning board or console. Optional objectives add 5 reputation and unlock Dawn Oath if still available. The claim consumes the named contract's one reward choice. The charter remembers previously claimed permanent items even after sale or destruction.
+
+- Cinderbrand adds 3 fire damage to a wounding melee hit. Dawn Oath adds 6 radiant damage for a Paladin and remains a usable sword for others.
+- Stoneheart occupies the belt slot and adds 12 percentage points of sharp and blunt armor.
+- A Cleric can break a worn Seal of Refuge for 30 temporary HP for 60 seconds. It follows the existing replacement rule and costs no slot. A level 13 Thief meets both class gates and still consumes the seal.
+- These are distinct finished item definitions with fixed materials, value, quality and a guild reward marker. The marker excludes Wish. Crafting, enchanting and conversion of arbitrary weapons remain outside this build.
+
+### Persistence and verification
+
+`Source/Guild/GuildLedger.cs` owns the charter, deadlines, closed jobs, reward history and active references. Existing saves start with an empty ledger. Keep saved enum names and job bit positions stable. The site generates opponents once. After victory the ledger retains the eligible party, so deleting the site cannot create a second encounter or erase payment. A paid claim cannot reopen.
+
+Build with `Build.ps1 -Smoke`. In an isolated profile with Harmony and Core, use `-rimdndclass -rrguild` and a fresh copy of a vanilla colony. Run again with each output copied to `autostart.rws` in sequence — Offer, Travel, Battle, Claim, Paid. Inspect `classes.txt` and the complete game log. Other cases use the same flags plus one switch.
+
+| Input | Additional switch | Check |
+| --- | --- | --- |
+| Fresh colony | `-items` | Wish, recipes, attunement, seal consumption, armor and fire injury |
+| Offer or Claim | `-board` or `-rrchinese` | Set the matching language in Prefs first. Assert the translated heading and inspect the screenshot. |
+| Travel | `-expiry` | Unvisited site removed |
+| Battle | `-retreat` or `-loss` | Withdraw before victory or lose the last survivor afterwards |
+| Paid | `-catalogue` | Rank, additional encounters, stun, unique rewards and ordinary patrol settlement |
+
+Probes move real caravans directly to destinations and force leader deaths. They cover state transitions and persistence. They do not measure travel balance, full live combat, visual readability at speed or modded equipment compatibility. Review those before release. Public guide and Workshop copy belong to the documentation owner.
+
+## Original proposal and future ideas
+
+The sections below preserve the initial design questions and sequencing. The development notes above describe the implemented rules.
+
 
 ## Priority decision
 
