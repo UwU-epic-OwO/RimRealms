@@ -10,9 +10,9 @@ namespace RimDND;
 // method and RimWorld still applies the pawn's own natural armor afterward.
 internal static class MageArmor
 {
-    delegate void ArmorRoll(ref float amount,float penetration,float rating,Thing armor,
+    internal delegate void ArmorRoll(ref float amount,float penetration,float rating,Thing armor,
         ref DamageDef damage,Pawn pawn,out bool metal);
-    static readonly ArmorRoll Roll=AccessTools.MethodDelegate<ArmorRoll>(
+    internal static readonly ArmorRoll Roll=AccessTools.MethodDelegate<ArmorRoll>(
         AccessTools.Method(typeof(ArmorUtility),"ApplyArmor"));
     static readonly ThingDef Plate=ThingDef.Named("Apparel_PlateArmor");
 

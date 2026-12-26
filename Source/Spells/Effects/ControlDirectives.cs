@@ -148,9 +148,11 @@ public sealed partial class OriginComp
     void AimDirective(string id,int rank){
         if(CastingSpell)return;
         TargetSpell(id,new TargetingParameters{
-            canTargetSelf=id=="modifyMemory",canTargetPawns=true,canTargetBuildings=false,
-            validator=t=>t.Thing is Pawn p && (id=="modifyMemory"?CanRewrite(p):ControlTarget(id,p))
+            canTargetSelf=id=="modifyMemory",canTargetPawns=true,canTargetBuildings=PracticeSpell(id),
+            mapObjectTargetsMustBeAutoAttackable=false,
+            validator=t=>t.Thing is TrainingDummy dummy?PracticeTarget(id,dummy):t.Thing is Pawn p && (id=="modifyMemory"?CanRewrite(p):ControlTarget(id,p))
         },t=>{
+            if(t.Thing is TrainingDummy dummy && !CastingSpell){OrderCast(id,rank,dummy);return;}
             if(t.Thing is not Pawn p || CastingSpell)return;
             var menu=new List<FloatMenuOption>();
             if(id=="modifyMemory"){

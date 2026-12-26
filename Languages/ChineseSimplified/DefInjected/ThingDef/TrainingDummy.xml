@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <RimRealms_TrainingDummy.label>训练木人</RimRealms_TrainingDummy.label>
-  <RimRealms_TrainingDummy.description>裹着软垫的木制靶子，可用于测试武器和破坏性法术。征召角色后右键点击木人即可练习一次攻击，也可以对它施放能破坏建筑的法术。选中木人可查看上次命中的伤害和累计伤害。两次命中间隔超过6秒时重新计数。\n\n木人按建筑计算伤害，没有护甲，也不会进行豁免检定。攻击木人不会获得职业经验。己方角色的攻击只要没有摧毁木人，木人就能立即恢复这次损失的耐久度。实弹和法术仍可能误伤旁人或引发火灾。</RimRealms_TrainingDummy.description>
+  <RimRealms_TrainingDummy.description>征召角色后，右键点击训练木人即可练习一次近战攻击或射击。也可以对它施放攻击性法术。选中木人可查看命中次数、伤害和豁免结果。超过6秒未命中后，下次攻击会重新计数。\n\n点击“设置防御”可模拟生物护甲和豁免，也可切换为建筑模式。练习不会获得职业经验，施法仍会消耗资源。流弹、火焰和爆炸可能误伤旁人。</RimRealms_TrainingDummy.description>
 </LanguageData>

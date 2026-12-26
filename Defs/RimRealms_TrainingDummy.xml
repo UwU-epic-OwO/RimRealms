@@ -3,7 +3,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>RimRealms_TrainingDummy</defName>
     <label>training dummy</label>
-    <description>A padded wooden target for testing weapons and destructive spells. Draft a colonist and right-click for a single attack, or aim a spell that can damage buildings. Select the dummy to inspect the last hit and total damage. A pause of more than six seconds starts a new count.\n\nThe target measures damage to a building. It has no armor or saving throws and grants no class XP. It recovers from nonlethal hits by your pawns. Real shots and spells can still harm bystanders and start fires.</description>
+    <description>Draft a colonist and right-click for one strike or burst. You can also aim offensive spells at the dummy. Select it to check hits, damage and saving throws. After six seconds without a hit, the next attack starts a new count.\n\nUse Set defenses to test a creature’s armor and saves or measure damage to a building. Practice grants no class XP. Spells still cost resources. Stray shots, fires and blasts can hurt bystanders.</description>
     <thingClass>RimDND.TrainingDummy</thingClass>
     <graphicData>
       <texPath>Things/RimRealms/TrainingDummy</texPath>

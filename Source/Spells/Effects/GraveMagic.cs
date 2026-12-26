@@ -57,18 +57,18 @@ public sealed partial class OriginComp
                 break;
             case "chill":
                 target.GetComp<OriginComp>().chillEnd=PowerTick+360;
-                PrayerHit(target,id,NecroticDamage,8,allowDowned:manual,audible:audible);
+                PrayerHit(target,id,NecroticDamage,DirectPrayerPower(id,false),allowDowned:manual,audible:audible);
                 break;
             case "drain":
                 var point=SpellBursts.PrayerAt(target);
-                var result=SpellHit(target,id,new DamageInfo(NecroticDamage,24,0f,-1,Caster));
+                var result=SpellHit(target,id,new DamageInfo(NecroticDamage,DirectPrayerPower(id,false),0f,-1,Caster));
                 point.Play(id,result.totalDamageDealt>0,audible);
                 int amount=(int)(result.totalDamageDealt/2);
                 if(amount>0 && Caster.Spawned && !Caster.Dead && HealWounds(Caster,amount))
                     SpellBursts.PrayerAt(Caster).Play("drainHeal",audible:false);
                 break;
             case "blight":
-                PrayerHit(target,id,NecroticDamage,SpellSaved(id,target)?22:44,allowDowned:manual,audible:audible);
+                PrayerHit(target,id,NecroticDamage,DirectPrayerPower(id,SpellSaved(id,target)),allowDowned:manual,audible:audible);
                 break;
             default:return false;
         }

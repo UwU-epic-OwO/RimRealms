@@ -187,6 +187,14 @@ public sealed partial class OriginComp
         return true;
     }
 
+    int ControlDamage(string id,bool saved){
+        int dice=Build.Level>=17?4:Build.Level>=11?3:Build.Level>=5?2:1;
+        return id switch{
+            "mockery"=>saved?0:6*dice,"mindSliver"=>saved?0:5*dice,
+            "symbol"=>saved?24:48,"befuddlement"=>saved?15:30,"whispers"=>saved?7:14,"synapticStatic"=>saved?17:34,"psychicScream"=>saved?36:72,_=>0
+        };
+    }
+
     void CastControl(string id,Pawn p,int rank,IntVec3? groundPoint=null){
         if(id=="modifyMemory"){Forget(p);return;}
         bool focus=ControlConcentration(id);
@@ -212,6 +220,14 @@ public sealed partial class OriginComp
             .Take(id switch{"psychicScream"=>10,"massSuggestion"=>12,"eyebite" or "bane"=>3,"slow"=>6,_=>int.MaxValue}).ToArray();
         if(groundPoint.HasValue && radius>0 && !ControlCone(id))
             map.GetComponent<SpellBursts>().ControlRipple(id,center,radius);
+        if(groundPoint.HasValue && TrainingDummy.OnRange(Caster,map)){
+            foreach(var cell in ControlCells(id,center,map)){
+                if(cell.GetEdifice(map) is not TrainingDummy d || !d.Simulates(Caster))continue;
+                bool saved=PracticeSave(d,id,dc);
+                int damage=ControlDamage(id,saved);
+                if(damage>0)PracticeHit(d,id,RadiantDamage,damage);
+            }
+        }
         var affected=focus?new List<Entranced>():null;
         bool attempted=false,resisted=true;
         var point=center.ToVector3Shifted();
@@ -223,11 +239,7 @@ public sealed partial class OriginComp
             bool mind=CharmSpell(id) || FearSpell(id);
             bool saved=mind?!target.AffectMind(Caster,OrdersFear(id),end-PowerTick,dc+MartialSpellDC(victim)+PatronDC(victim),Pages[DivineIndex(id)].name):
                 id is not ("maze" or "sequester" or "irresistibleDance") && SpellSaved(id,victim,false,dc);
-            int dice=Build.Level>=17?4:Build.Level>=11?3:Build.Level>=5?2:1;
-            int damage=id switch{
-                "mockery"=>saved?0:6*dice,"mindSliver"=>saved?0:5*dice,
-                "symbol"=>saved?24:48,"befuddlement"=>saved?15:30,"whispers"=>saved?7:14,"synapticStatic"=>saved?17:34,"psychicScream"=>saved?36:72,_=>0
-            };
+            int damage=ControlDamage(id,saved);
             if(!saved)resisted=false;
             if(damage>0)PrayerHit(victim,id,RadiantDamage,damage,allowDowned:ManualAllowsDowned(victim));
             if(saved || victim.Dead || !victim.Spawned || victim.Downed && id!="sequester" && !MindControlDowned(id))continue;

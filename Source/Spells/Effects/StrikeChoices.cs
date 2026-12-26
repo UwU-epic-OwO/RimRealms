@@ -73,9 +73,7 @@ public sealed partial class OriginComp
                 else if(t.Thing is Building)GenUI.DrawMouseAttachment(null,t.Thing.LabelCap.ToString());
             });
         }
-        void Creature()=>TargetSpell(id,new TargetingParameters{
-            canTargetPawns=true,canTargetBuildings=false,validator=t=>ManualTarget(id,t.Thing)
-        },t=>OrderCast(id,rank,t.Thing));
+        void Creature()=>TargetSpell(id,PrayerTargets(id),t=>OrderCast(id,rank,t.Thing));
         var choices=new List<FloatMenuOption>();
         if(id=="elementalism"){
             choices.Add(new("Air · push a foe",Creature));

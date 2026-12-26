@@ -109,7 +109,8 @@ public sealed partial class OriginComp
     }
     bool DivineTarget(string id,Pawn p,bool automatic)=>DivineCandidate(id,p,automatic) && InCastPosition(id,p);
     TargetingParameters PrayerTargets(string id)=>new(){
-        canTargetSelf=true,canTargetPawns=true,canTargetAnimals=true,canTargetBuildings=false,
+        canTargetSelf=true,canTargetPawns=true,canTargetAnimals=true,canTargetBuildings=PracticeSpell(id),
+        mapObjectTargetsMustBeAutoAttackable=false,
         canTargetLocations=AreaPrayer(id),
         validator=t=>t.HasThing?ManualTarget(id,t.Thing):AreaPrayer(id) && t.Map==Caster.Map && GroundTarget(id,t.Cell)
     };
@@ -157,6 +158,8 @@ public sealed partial class OriginComp
         if(!targetHints.TryGetValue(id,out var hint) || hint.map!=map || PowerTick-hint.tick>=15){
             bool any=ReturnSpell(id)?map.listerThings.ThingsInGroup(ThingRequestGroup.Corpse).Any(t=>ManualTarget(id,t)):
                 map.mapPawns.AllPawnsSpawned.Any(p=>id=="modifyMemory"?CanRewrite(p):ManualTarget(id,p));
+            if(!any && PracticeSpell(id))any=TrainingDummy.Installed(map)
+                .Any(t=>t is TrainingDummy d && PracticeTarget(id,d));
             targetHints[id]=hint=(PowerTick,map,any);
         }
         return hint.any?null:"RR_NoSpellTarget".Translate().ToString();
@@ -250,6 +253,7 @@ public sealed partial class OriginComp
     }
     bool ReleaseDivineCore(string id,int rank,Pawn target,bool manual)
     {
+        if(spells.objectTarget is TrainingDummy dummy && PracticeSpell(id))return ReleasePractice(id,rank,dummy);
         if(id is "disintegrate" or "elementalism" && spells.target==null)return ReleaseSpecialStrike(id,rank);
         if(StrikeGroundCast(id) && spells.target==null && spells.destination.IsValid)return ReleaseStrikeAtPoint(id,rank,manual);
         if(ControlGroundCast(id) && spells.target==null && spells.destination.IsValid)return ReleaseControlAtPoint(id,rank);

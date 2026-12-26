@@ -7,4 +7,26 @@
   <RR_DummyNoPath>Practice one melee strike (no path)</RR_DummyNoPath>
   <RR_DummyShoot>Fire one practice burst</RR_DummyShoot>
   <RR_DummyNoShot>Fire one practice burst (no clear shot)</RR_DummyNoShot>
+  <RR_DummySetup>Set defenses</RR_DummySetup>
+  <RR_DummySetupHelp>Choose creature or building damage. Set sharp, blunt and heat armor and a separate bonus for each saving throw. Applying changes clears the current count.</RR_DummySetupHelp>
+  <RR_DummyCreature>Simulate a creature</RR_DummyCreature>
+  <RR_DummyPracticeHelp>One armor layer covers every hit. Spells test the initial save or damage without applying lasting effects or healing the caster. Practice hits leave the dummy intact.</RR_DummyPracticeHelp>
+  <RR_DummyBuildingHelp>Test real damage against wood. Creature-only spells cannot target it. The dummy repairs nonlethal practice damage, but a lethal hit can destroy it.</RR_DummyBuildingHelp>
+  <RR_DummyBuilding>Building · wooden target</RR_DummyBuilding>
+  <RR_DummyRatings>Creature · Sharp {0}%   Blunt {1}%   Heat {2}%</RR_DummyRatings>
+  <RR_DummySharp>Sharp armor</RR_DummySharp>
+  <RR_DummyBlunt>Blunt armor</RR_DummyBlunt>
+  <RR_DummyHeat>Heat armor</RR_DummyHeat>
+  <RR_DummyBonuses>Saving throws   ·   Add each bonus to a d20 roll</RR_DummyBonuses>
+  <RR_DummySTR>Strength</RR_DummySTR>
+  <RR_DummyDEX>Dexterity</RR_DummyDEX>
+  <RR_DummyCON>Constitution</RR_DummyCON>
+  <RR_DummyINT>Intelligence</RR_DummyINT>
+  <RR_DummyWIS>Wisdom</RR_DummyWIS>
+  <RR_DummyCHA>Charisma</RR_DummyCHA>
+  <RR_DummySave>{0}   {1}{2} vs DC {3}   ·   {4}</RR_DummySave>
+  <RR_DummyPass>Saved</RR_DummyPass>
+  <RR_DummyFail>Failed</RR_DummyFail>
+  <RR_DummyApply>Apply and clear</RR_DummyApply>
+  <RR_DummyReset>Defaults</RR_DummyReset>
 </LanguageData>

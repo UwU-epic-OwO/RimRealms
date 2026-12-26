@@ -7,4 +7,26 @@
   <RR_DummyNoPath>练习一次近战攻击（无法到达）</RR_DummyNoPath>
   <RR_DummyShoot>练习一次射击</RR_DummyShoot>
   <RR_DummyNoShot>练习一次射击（当前位置无法射击）</RR_DummyNoShot>
+  <RR_DummySetup>设置防御</RR_DummySetup>
+  <RR_DummySetupHelp>选择按生物或建筑计算伤害。可分别设置利器、钝器、热能护甲和六项豁免加值。应用设置后将清空本次记录。</RR_DummySetupHelp>
+  <RR_DummyCreature>模拟生物</RR_DummyCreature>
+  <RR_DummyPracticeHelp>每次命中都按一层护甲计算。法术只测试初次豁免或伤害，不会施加持续效果，也不会治疗施法者。练习攻击不会损坏木人。</RR_DummyPracticeHelp>
+  <RR_DummyBuildingHelp>按木制建筑计算伤害。仅限生物的法术无法选中木人。木人会恢复非致命练习攻击造成的损伤，但致命一击仍可将其摧毁。</RR_DummyBuildingHelp>
+  <RR_DummyBuilding>建筑 · 木制目标</RR_DummyBuilding>
+  <RR_DummyRatings>生物 · 利器 {0}%   钝器 {1}%   热能 {2}%</RR_DummyRatings>
+  <RR_DummySharp>利器护甲</RR_DummySharp>
+  <RR_DummyBlunt>钝器护甲</RR_DummyBlunt>
+  <RR_DummyHeat>热能护甲</RR_DummyHeat>
+  <RR_DummyBonuses>豁免检定   ·   掷一枚20面骰并加上对应的加值</RR_DummyBonuses>
+  <RR_DummySTR>力量</RR_DummySTR>
+  <RR_DummyDEX>敏捷</RR_DummyDEX>
+  <RR_DummyCON>体质</RR_DummyCON>
+  <RR_DummyINT>智力</RR_DummyINT>
+  <RR_DummyWIS>感知</RR_DummyWIS>
+  <RR_DummyCHA>魅力</RR_DummyCHA>
+  <RR_DummySave>{0}   {1}{2} 对抗 DC {3}   ·   {4}</RR_DummySave>
+  <RR_DummyPass>豁免成功</RR_DummyPass>
+  <RR_DummyFail>豁免失败</RR_DummyFail>
+  <RR_DummyApply>应用并清空记录</RR_DummyApply>
+  <RR_DummyReset>恢复默认</RR_DummyReset>
 </LanguageData>

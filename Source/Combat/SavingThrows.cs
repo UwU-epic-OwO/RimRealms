@@ -73,7 +73,7 @@ public sealed partial class OriginComp
     };
     // Only for effects whose normal successful save halves damage.
     internal static int SaveDamage(Pawn target,Ability? save,int amount,bool passed){
-        if(save==DEX && target.GetComp<OriginComp>() is OriginComp c && c.CanEvadeSave())return passed?0:amount/2;
+        if(save==DEX && target?.GetComp<OriginComp>() is OriginComp c && c.CanEvadeSave())return passed?0:amount/2;
         return passed?amount/2:amount;
     }
     bool CanEvadeSave(){

@@ -238,9 +238,13 @@ public sealed partial class OriginComp
             else if(!groundAttack || !ValidAttackCell(id,aimCell.Value))return false;
         }
         if (CastProblem(id,rank,automatic:automatic || adventurer)!=null) return false;
+        var dummy=objectTarget as TrainingDummy;
+        bool practice=dummy!=null && PracticeSpell(id);
+        if(practice && (target!=null || automatic || adventurer || !PracticeTarget(id,dummy) ||
+            !InCastPosition(id,dummy)))return false;
         bool aimedStrike=groundAttack && StrikeGroundCast(id) && StrikePointValid(id,aimCell.Value);
         bool aimedControl=groundAttack && ControlGroundCast(id) && ControlPointValid(id,aimCell.Value);
-        if(DivineIndex(id)>=0 && !aimedStrike && !aimedControl){
+        if(DivineIndex(id)>=0 && !aimedStrike && !aimedControl && !practice){
             // Keep manual downed eligibility through the start of warmup as well as selection and release.
             if(!automatic && !adventurer && target?.Downed==true){
                 if(!ManualTarget(id,target) || !InCastPosition(id,target))return false;
@@ -262,7 +266,7 @@ public sealed partial class OriginComp
         s.hostile=target!=null && target.HostileTo(Caster);
         bool quick=target!=null && CanWeave(id);
         bool weave=target!=null && (automatic || adventurer || TouchCast(id) || id is "magicalSilence" or "rebuke" || quick) && WeaponRecovery;
-        LocalTargetInfo focus=groundAttack?aimCell.Value:target??Caster;
+        LocalTargetInfo focus=groundAttack?aimCell.Value:objectTarget??target??Caster;
         StartWarmup(id,rank,focus,id is "bolt" or "ray"?BattleCue.Kindle:BattleCue.Focus,target,automatic,adventurer,weave,quick);
         return true;
     }

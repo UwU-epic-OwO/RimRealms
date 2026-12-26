@@ -101,7 +101,12 @@ public sealed partial class OriginComp
             if(id=="thunderwave" && p.GetComp<OriginComp>() is OriginComp target)ApplyBlow(target,"Push");
         }
         var structureWound=id switch{"fireball" or "lightningBolt"=>DamageDefOf.Burn,"iceStorm"=>DefDatabase<DamageDef>.GetNamed("Frostbite"),_=>DamageDefOf.Blunt};
-        foreach(var b in structures)
-            if(b.Spawned)b.TakeDamage(new DamageInfo(structureWound,id=="shatter"?2*power:power,.45f,-1,Caster));
+        foreach(var b in structures){
+            if(!b.Spawned)continue;
+            if(b is TrainingDummy d && d.Simulates(Caster)){
+                bool saved=PracticeSave(d,id,dc);
+                PracticeHit(d,id,structureWound,SaveDamage(null,SaveAbility(id),power,saved),.45f);
+            }else b.TakeDamage(new DamageInfo(structureWound,id=="shatter"?2*power:power,.45f,-1,Caster));
+        }
     }
 }

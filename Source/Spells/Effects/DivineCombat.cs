@@ -81,10 +81,16 @@ public sealed partial class OriginComp
         .Where(p=>PrayerEnemy(p,center,radius))
         .OrderBy(p=>p.Position.DistanceToSquared(center.Position)).ToArray();
 
+    int DirectPrayerPower(string id,bool saved)=>id switch{
+        "sacred"=>saved?0:SacredPower,"guiding"=>18,"chill"=>8,"drain"=>24,
+        "blight"=>saved?22:44,"inflict"=>saved?14:28,_=>0
+    };
+    static int AreaPrayerPower(string id)=>id=="sun"?54:id=="strike"?36:22;
+
     void SacredImpact(Pawn p,bool audible){
         var point=SpellBursts.PrayerAt(p);
         bool landed=!SpellSaved("sacred",p) &&
-            SpellHit(p,"sacred",new DamageInfo(RadiantDamage,SacredPower,.3f,-1,Caster)).totalDamageDealt>0;
+            SpellHit(p,"sacred",new DamageInfo(RadiantDamage,DirectPrayerPower("sacred",false),.3f,-1,Caster)).totalDamageDealt>0;
         point.Play("sacred",landed,audible);
     }
     void PrayerHit(Pawn p,string id,DamageDef type,int damage,float penetration=.3f,bool allowDowned=false,bool audible=true)
@@ -164,9 +170,9 @@ public sealed partial class OriginComp
                     }
                 BlessedHealer(id,helpedOther);
                 return true;
-            case "inflict": PrayerHit(p,id,NecroticDamage,SpellSaved(id,p)?14:28,0f,ManualAllowsDowned(p),audible); return true;
+            case "inflict": PrayerHit(p,id,NecroticDamage,DirectPrayerPower(id,SpellSaved(id,p)),0f,ManualAllowsDowned(p),audible); return true;
             case "guiding":
-                PrayerHit(p,id,RadiantDamage,18,allowDowned:ManualAllowsDowned(p),audible:audible);
+                PrayerHit(p,id,RadiantDamage,DirectPrayerPower(id,false),allowDowned:ManualAllowsDowned(p),audible:audible);
                 if(!p.Dead && p.GetComp<OriginComp>() is OriginComp marked)marked.guideEnd=PowerTick+600;
                 return true;
         }
@@ -180,6 +186,14 @@ public sealed partial class OriginComp
         var area=AreaRule.For(id)?.Resolve(map,center);
         if(area!=null)area.Impact(map,Caster);
         else if(selected==null)CombatFeedback.Play(BattleCue.Grace,center.ToVector3Shifted(),map,true);
+        if(id!="silence" && TrainingDummy.OnRange(Caster,map)){
+            foreach(var cell in area?.Cells??SpellGeometry.Disc(map,center,radius,policy:CellPolicy.VisibleField)){
+                if(cell.GetEdifice(map) is not TrainingDummy d || !d.Simulates(Caster))continue;
+                int amount=AreaPrayerPower(id);
+                if(PracticeSave(d,id,SpellDC(id)))amount/=2;
+                PracticeHit(d,id,id=="strike"?DamageDefOf.Burn:RadiantDamage,amount);
+            }
+        }
         var victims=map.mapPawns.AllPawnsSpawned.Where(p=>p!=Caster && !p.Dead && (!p.Downed || p==selected && ManualAllowsDowned(p)) &&
             (p==selected || p.HostileTo(Caster)) && !p.Position.Fogged(map) &&
             (area?.Contains(p.Position) ?? (center.InHorDistOf(p.Position,radius) && FieldReaches(center,p.Position,map))))
@@ -194,7 +208,7 @@ public sealed partial class OriginComp
             }else{
                 bool saved=SpellSaved(id,enemy);
                 if(id=="sun" && !saved && !enemy.Downed)enemy.stances.stunner.StunFor(180,Caster);
-                int amount=id=="sun"?54:id=="strike"?36:22;
+                int amount=AreaPrayerPower(id);
                 int dealt=SaveDamage(enemy,SaveAbility(id),amount,saved);
                 if(dealt>0)PrayerHit(enemy,id,id=="strike"?DamageDefOf.Burn:RadiantDamage,dealt,allowDowned:ManualAllowsDowned(enemy));
             }
