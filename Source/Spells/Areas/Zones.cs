@@ -191,7 +191,7 @@ public sealed partial class OriginComp
         if(id=="conjureCelestial"){
             var patient=cells.SelectMany(c=>c.GetThingList(map)).OfType<Pawn>()
                 .Where(q=>Friendly(q) && WorstWound(q)!=null).OrderBy(q=>q.health.summaryHealth.SummaryHealthPercent).FirstOrDefault();
-            if(patient!=null && HealWounds(patient,10))CombatFeedback.Play(BattleCue.Heal,patient.DrawPos,map,false);
+            if(patient!=null && HealWounds(patient,10))SpellBursts.RestoreAt(patient,id,audible:false);
         }
         if(id=="earthquake"){
             var structures=cells.Select(c=>c.GetEdifice(map)).Where(b=>b!=null && b.def.useHitPoints).Distinct().ToArray();

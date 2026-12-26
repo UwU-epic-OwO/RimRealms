@@ -37,17 +37,33 @@ public sealed partial class GameProbe {
             var map=Find.CurrentMap;
             map.weatherManager.TransitionTo(WeatherDefOf.Clear);
             tm.DebugSetTicksGame(tm.TicksGame+(int)((1.46f-GenLocalDate.DayPercent(map))*60000)%60000);
-            director=Find.CurrentMap.mapPawns.FreeColonistsSpawned.First(p=>p.Awake()).GetComp<OriginComp>();
-            if(GenCommandLine.CommandLineArgPassed("rrtriage")){
+            bool colonyChecks=GenCommandLine.CommandLineArgPassed("rrcolonychecks");
+            director=Find.CurrentMap.mapPawns.FreeColonistsSpawned.First(p=>p.Awake() &&
+                (!colonyChecks || !p.WorkTypeIsDisabled(WorkTypeDefOf.Crafting))).GetComp<OriginComp>();
+            if(colonyChecks || GenCommandLine.CommandLineArgPassed("rrtriage")){
                 director.FundTestMagic();
                 director.AutoPaused=true;
                 ((Pawn)director.parent).drafter.Drafted=true;
                 director.ProbeDivine(check);
-                log("Triage complete");
+                if(colonyChecks){
+                    director.ProbeRestoration(check);
+                    director.ProbeLimbs(check);
+                    director.ProbeReturns(check);
+                    ((Pawn)director.parent).drafter.Drafted=false;
+                    director.ProbeCraft(check);
+                    director.ProbeUtility(check);
+                    director.ProbeDivinations(check);
+                    director.ProbeStructures(check);
+                    director.ProbeBoonSpells(check);
+                    log("Colony checks complete");
+                }else log("Triage complete");
                 UnityEngine.Application.Quit();
                 return;
             }
-            if(phase){
+            if(GenCommandLine.CommandLineArgPassed("rrworkfilm") || GenCommandLine.CommandLineArgPassed("rrmercyfilm") || GenCommandLine.CommandLineArgPassed("rromensfilm")){
+                crowdFrame=director.SetupColonyReview(check,log,out reviewCenter,out reviewFinish);
+                phase=true;
+            }else if(phase){
                 crowdFrame=director.SetupPhaseReview(check,log,out reviewCenter);
                 reviewFinish=650;
             }

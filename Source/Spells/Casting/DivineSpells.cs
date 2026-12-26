@@ -335,7 +335,7 @@ public sealed partial class OriginComp
             .Where(p=>(p==target || Friendly(p)) && InSight(target,p,Radius(id)) && InSight(Caster,p,Reach(id)+Radius(id)) && Eligible(id,p))
             .OrderByDescending(p=>p==target).ThenByDescending(p=>id=="bless"?0:MendPriority(p))
             .ThenBy(p=>p.Position.DistanceToSquared(target.Position)).Take(Limit(id)).ToArray();
-        bool helpedOther=false;
+        bool helpedOther=false,heard=false;
         foreach(var p in recipients){
             var c=p.GetComp<OriginComp>();
             switch(id){
@@ -359,7 +359,7 @@ public sealed partial class OriginComp
             }
             if(p==Caster)ShareCompanionSpell(id);
             if(id is "holyAura" or "bless" or "deathWard")SpellBursts.PrayerAt(p).Play(id,audible:p==target);
-            else CombatFeedback.Play(BattleCue.Heal,p.DrawPos,p.Map,p==target);
+            else heard|=SpellBursts.RestoreAt(p,id,p==target?Caster:target,!heard);
             if(id is "holyAura" or "bless" or "deathWard" or "spare" or "antidote")
                 c.MartialLabel(Pages[DivineIndex(id)].name);
         }

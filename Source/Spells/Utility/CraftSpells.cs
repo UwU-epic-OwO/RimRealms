@@ -139,14 +139,19 @@ public sealed partial class OriginComp
     void CastCraft(string id,IntVec3 cell,int rank){
         if(!CraftAim(id,cell))return;
         var map=Caster.Map;
+        var signs=map.GetComponent<SpellBursts>();
         switch(id){
             case "script":
                 var sign=(IllusorySign)ThingMaker.MakeThing(ThingDef.Named("RimRealms_IllusorySign"));
                 sign.expires=PowerTick+600000;
                 GenSpawn.Spawn(sign,cell,map);
+                signs.WorkAt(id,cell,cell);
                 break;
             case "waterBreathing":
-                foreach(var target in WaterParty(cell))target.waterBreathingUntil=PowerTick+60000;
+                foreach(var target in WaterParty(cell)){
+                    target.waterBreathingUntil=PowerTick+60000;
+                    if(target.ShowMotion)signs.WorkAt(id,target.Caster.Position,cell);
+                }
                 break;
             case "arcaneLock":
                 lockedDoor=(Building_Door)CraftObject(id,cell);
@@ -154,48 +159,61 @@ public sealed partial class OriginComp
                 lockPulse=PowerTick;
                 Caster.Map.GetComponent<DoorSeals>().Track(this);
                 TickCraft();
+                signs.WorkAt(id,cell,cell);
                 break;
             case "mansion":
                 hostedBed=(Building_Bed)CraftObject(id,cell);
                 hostExpires=PowerTick+60000;
                 hostPulse=PowerTick;
                 TickCraft();
+                signs.WorkAt(id,cell,cell);
                 break;
             case "shadowCreation":
                 var material=ThingMaker.MakeThing(ThingDef.Named(creationMaterial??"WoodLog"));
                 material.stackCount=CreationYield(material.def.defName,rank);
                 GenSpawn.Spawn(material,cell,map);
-                break;
+                CombatFeedback.Play(BattleCue.Creation,cell.ToVector3Shifted(),map);
+                return;
             case "secretChest":
                 var item=CraftObject(id,cell);
                 var landing=ShelfCell(item);
                 if(!landing.IsValid)return;
                 item.DeSpawn();
                 if(!GenPlace.TryPlaceThing(item,landing,map,ThingPlaceMode.Direct))GenSpawn.Spawn(item,cell,map);
-                else CombatFeedback.Play(BattleCue.Dash,landing.ToVector3Shifted(),map,false);
-                break;
+                else SpellBursts.Cross(map,cell,landing,id,true);
+                return;
             case "moveEarth":
-                foreach(var c in CraftArea(cell,3).Where(PlantableSoil).ToArray())map.terrainGrid.SetTerrain(c,TerrainDefOf.Soil);
+                foreach(var c in CraftArea(cell,3).Where(PlantableSoil).ToArray()){
+                    map.terrainGrid.SetTerrain(c,TerrainDefOf.Soil);
+                    signs.WorkAt(id,c,cell);
+                }
                 break;
             case "controlWater":
+                signs.WorkAt(id,cell,cell);
                 foreach(var enemy in PrayerEnemiesAtWater(cell).ToArray()){
                     if(enemy.GetComp<OriginComp>() is not OriginComp target)continue;
+                    var hit=enemy.Position;
                     ApplyBlow(target,"Push");
                     enemy.stances.stagger.StaggerFor(360,.5f);
-                    CombatFeedback.Play(BattleCue.Focus,enemy.DrawPos,map);
+                    if(target.ShowMotion)signs.WorkAt("water",hit,cell);
                 }
-                foreach(var f in CraftArea(cell,9).SelectMany(c=>c.GetThingList(map)).OfType<Fire>().Distinct().ToArray())
-                    if(f.Spawned)f.Destroy();
+                foreach(var f in CraftArea(cell,9).SelectMany(c=>c.GetThingList(map)).OfType<Fire>().Distinct().ToArray()){
+                    if(!f.Spawned)continue;
+                    var site=f.Position;
+                    f.Destroy();
+                    signs.WorkAt("water",site,cell);
+                }
                 break;
             case "purifyFood":
                 foreach(var stack in FoodToPurify(cell).ToArray()){
                     stack.TryGetComp<CompRottable>().RotProgress=0;
                     var poison=stack.TryGetComp<CompFoodPoisonable>();
                     if(poison!=null && poison.PoisonPercent>0)AccessTools.Field(typeof(CompFoodPoisonable),"poisonPct")?.SetValue(poison,0f);
+                    signs.WorkAt(id,stack.Position,cell);
                 }
                 break;
         }
-        CombatFeedback.Play(id=="shadowCreation"?BattleCue.Creation:BattleCue.Grace,cell.ToVector3Shifted(),map);
+        signs.WorkSound(id,cell);
     }
 }
 

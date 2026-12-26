@@ -61,8 +61,8 @@ public sealed partial class OriginComp
     }
     void CastDivination(string id,IntVec3 cell,int rank){
         var map=Caster.Map;
-        Cue(BattleCue.Grace);
         if(Prophecy.Oracle(id)){
+            if(ShowMotion)map.GetComponent<SpellBursts>().Reveal(id,Caster.DrawPos);
             Find.WindowStack.Add(new ProphecyWindow(this,id,map,()=>{
                 if(Caster.Spawned && Caster.Map==map)ReadLocal(id,cell,map);
             }));
@@ -72,8 +72,10 @@ public sealed partial class OriginComp
         var menu=new List<FloatMenuOption>();
         int distance(Thing t)=>cell.DistanceToSquared(t.Position);
         void visit(Thing t){
-            if(t!=null && t.Spawned && t.Map==map && KnownToOracle(t) && Find.CurrentMap==map)
+            if(t!=null && t.Spawned && t.Map==map && KnownToOracle(t) && Find.CurrentMap==map){
                 CameraJumper.TryJumpAndSelect(t);
+                map.GetComponent<SpellBursts>().Reveal(id,t.DrawPos,found:true);
+            }
         }
         void add(string text,Thing t=null){
             Action go=null;
@@ -83,6 +85,10 @@ public sealed partial class OriginComp
         IEnumerable<Pawn> people()=>map.mapPawns.AllPawnsSpawned.Where(p=>KnownToOracle(p)).OrderBy(distance);
         IEnumerable<Thing> objects()=>map.listerThings.AllThings.Where(KnownToOracle);
         if(id=="arcaneEye")add($"New ground revealed · {EyeReveal(map,cell)} cells");
+        // The eye may have just unfogged this location. Do not mark the
+        // subjects of remote searches until the player chooses a result.
+        float reach=id switch{"arcaneEye" or "divination"=>12,"clairvoyance"=>16,"augury"=>8,_=>0};
+        map.GetComponent<SpellBursts>().Reveal(id,cell.ToVector3Shifted(),reach,quiet:Prophecy.Oracle(id));
         if(id is "identify" or "legendLore" or "speakDead"){
             foreach(var t in cell.GetThingList(map).Where(t=>OracleSubject(id,t))){
                 if(t is not (Pawn or Corpse)){

@@ -94,11 +94,13 @@ public sealed partial class OriginComp
     void ScryVision(Pawn target){
         if(!Caster.Spawned || !KnownToOracle(target))return;
         if(target.HostileTo(Caster) && SpellSaved("scrying",target)){
+            if(ShowMotion)Caster.Map.GetComponent<SpellBursts>().Reveal("resistVision",Caster.DrawPos);
             Messages.Message(DisplayText.Get("Your subject resists the vision."),Caster,MessageTypeDefOf.RejectInput,false);
             return;
         }
         ScoutBuild(target);
         CameraJumper.TryJumpAndSelect(target);
+        target.Map.GetComponent<SpellBursts>().Reveal("scrying",target.DrawPos);
         Messages.Message(DisplayText.Get(OracleLife(target)),target,MessageTypeDefOf.NeutralEvent,false);
     }
     void ScryChoices(Map map,List<FloatMenuOption> menu){

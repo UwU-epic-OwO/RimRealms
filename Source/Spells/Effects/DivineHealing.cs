@@ -129,7 +129,7 @@ public sealed partial class OriginComp
     void BlessedHealer(string id,bool helpedOther){
         if(!helpedOther || !PathIs(PathClass.Cleric,6,"Life") || LostTraining)return;
         int rank=Pages[DivineIndex(id)].rank;
-        if(rank>0 && HealWounds(Caster,2+rank))Cue(BattleCue.Heal);
+        if(rank>0 && HealWounds(Caster,2+rank))SpellBursts.RestoreAt(Caster,"blessedHealer",audible:false);
     }
 
     internal void Mend(string id, Pawn target)=>MendInjury(id,target);

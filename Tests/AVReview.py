@@ -220,8 +220,25 @@ def spells(path):
                 goal += ' Compare baseline, scaled strand count and shield interception.'
             elif key in {'chainLightning','chromaticOrb'}:
                 goal += ' Link only the selected secondaries to the primary.'
-        if item['family'] == 'Utility' and item['release'] == 'ground' and key not in SPECIAL:
-            stem = 'UtilityGround'
+        if item['family']=='BoonSpell' and key!='foresight':
+            stem='SupportSigns'
+            goal='Confirm only actual recipients are marked. Check the link during movement, concealed targets, dismissal and a single group sound.'
+        if item['family']=='Divination' or item['family']=='Utility' and key not in {'wish','rebuke','stopTime'}:
+            stem='OracleSigns'
+            goal='Check the revealed point, report, individual matches and empty search. Watch for leaks into fog or after a resisted scan.'
+            if key in {'curseRemoval','dispel','magicalSilence'}:
+                goal='Compare severing an effect and resisting an interruption. Do not show a successful cut on a save.'
+            if item['family']=='Utility' and item['release']=='ground' and key!='findTraps':
+                stem='WorkSigns'
+        if item['family']=='Craft' and key not in {'fabricate','secretChest','shadowCreation'} or key in {'wallIce','wallForce','wallStone'}:
+            stem='WorkSigns'
+        if stem=='WorkSigns':
+            goal='Compare changed objects or panels to the visible marks. Verify one sound per group and no extra marks on rejected cells.'
+        if key=='secretChest':
+            stem='PassageSigns'
+        if item['family'] in {'Healing','Return'} and key not in {'bless','holyAura','deathWard','animate','createUndead'} or key in {'pwh','lifePrayer','drain'}:
+            stem='RestorationSigns'
+            goal+=' Verify the actual recipients, one sound per cast and no success effect on a failed return.'
         if item['family']=='Zone' and key!='prismWall' or key in {'grease','web','tentacles','cloudkill','daggers'}:
             stem='PersistentFields'
             goal='Follow the occupied cells through placement, pulse, drift or relocation, then dismissal or expiry.'

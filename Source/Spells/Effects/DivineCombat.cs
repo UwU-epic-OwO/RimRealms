@@ -161,13 +161,13 @@ public sealed partial class OriginComp
             case "blade": bladeAnchor=IntVec3.Invalid;bladeMove=0;bladeDC=SpellDC(id);bladeSaves=null;bladesLeft=600; return true;
             case "weapon": weaponLeft=600; return true;
             case "lifePrayer":
-                bool helpedOther=false;
+                bool helpedOther=false,heard=!audible;
                 foreach(var ally in Caster.Map.mapPawns.AllPawnsSpawned
                     .Where(a=>(a==p || Friendly(a)) && InSight(p,a,6) && WorstWound(a)!=null)
                     .OrderByDescending(a=>a==p).ThenByDescending(MendPriority).Take(6).ToArray())
                     if(HealWounds(ally,MendAmount("lifePrayer"))){
                         if(ally!=Caster)helpedOther=true;
-                        SpellBursts.PrayerAt(ally).Play(id,audible:audible && ally==p);
+                        heard|=SpellBursts.RestoreAt(ally,id,ally==p?Caster:p,!heard);
                     }
                 BlessedHealer(id,helpedOther);
                 return true;

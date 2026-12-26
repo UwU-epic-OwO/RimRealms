@@ -239,6 +239,7 @@ public sealed partial class OriginComp
     void CastStructure(string id,IntVec3 cell,int rank){
         if(!StructureAim(id,cell))return;
         var def=StructureDef(id);
+        var signs=Caster.Map.GetComponent<SpellBursts>();
         foreach(var c in SpellFootprint(id,cell)){
             var piece=(SpellStructure)ThingMaker.MakeThing(def);
             piece.expires=PowerTick+StructureTicks(id);
@@ -253,9 +254,14 @@ public sealed partial class OriginComp
             GenSpawn.Spawn(piece,c,Caster.Map);
             if(ImageSpell(id))CreateImage(piece);
             if(id=="magicMouth")piece.when=1;
-            CombatFeedback.Play(SolidPanel(id)?BattleCue.Block:BattleCue.Grace,c.ToVector3Shifted(),Caster.Map,false);
+            if(SolidPanel(id))signs.WorkAt(id,c,cell);
+            else CombatFeedback.Play(BattleCue.Grace,c.ToVector3Shifted(),Caster.Map,false);
         }
-        if(ImageSpell(id))CombatFeedback.Play(BattleCue.Refraction,cell.ToVector3Shifted(),Caster.Map);
-        else SpellBursts.FinishSign(id,rank,new(Caster.Map,cell.ToVector3Shifted()));
+        if(SolidPanel(id))signs.WorkSound(id,cell);
+        else if(ImageSpell(id))CombatFeedback.Play(BattleCue.Refraction,cell.ToVector3Shifted(),Caster.Map);
+        else{
+            if(WardRadius(id)>0)signs.TraceWard(id,cell,WardRadius(id));
+            SpellBursts.FinishSign(id,rank,new(Caster.Map,cell.ToVector3Shifted()));
+        }
     }
 }

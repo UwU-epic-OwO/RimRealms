@@ -50,23 +50,34 @@ public sealed partial class OriginComp
     }
     void UtilityRelease(string id,IntVec3 cell){
         var map=Caster.Map;
-        CombatFeedback.Play(BattleCue.Grace,cell.ToVector3Shifted(),map);
+        var signs=map.GetComponent<SpellBursts>();
         if(id=="weather"){
             map.GetComponent<SkyWard>().Apply(WeatherDef.Named(chosenWeather));
+            signs.WorkAt(id,cell,cell);
+            signs.WorkSound(id,cell);
             return;
         }
         if(id=="goodberry"){
             var berries=ThingMaker.MakeThing(ThingDef.Named("RawBerries"));
             berries.stackCount=10;
-            if(!GenPlace.TryPlaceThing(berries,cell,map,ThingPlaceMode.Near))GenPlace.TryPlaceThing(berries,Caster.Position,map,ThingPlaceMode.Near);
+            if(!GenPlace.TryPlaceThing(berries,cell,map,ThingPlaceMode.Near,out var placed))
+                GenPlace.TryPlaceThing(berries,Caster.Position,map,ThingPlaceMode.Near,out placed);
+            if(placed?.Spawned==true){
+                signs.WorkAt(id,placed.Position,placed.Position);
+                signs.WorkSound(id,placed.Position);
+            }
             return;
         }
         var things=UtilityObjects(id,cell).Distinct().OrderBy(t=>t.Position.DistanceToSquared(cell)).ToArray();
         if(id=="mending")things=things.OrderBy(t=>(float)t.HitPoints/t.MaxHitPoints).Take(1).ToArray();
         if(id=="druidcraft")things=things.OrderBy(t=>((Plant)t).Growth).Take(1).ToArray();
         if(id=="knock")things=things.Take(1).ToArray();
+        string effect=id=="stoneShape" && stonePick==1?"carve":id;
+        var soundAt=things.Length==1?things[0].Position:cell;
         foreach(var t in things){
             if(!t.Spawned || t.Map!=map)continue;
+            var site=t.Position;
+            var surface=t is Building?t.DrawPos:site.ToVector3Shifted();
             switch(id){
                 case "stoneShape" when stonePick==1:t.Destroy(DestroyMode.Vanish);break;
                 case "stoneShape":case "mending":
@@ -85,7 +96,11 @@ public sealed partial class OriginComp
                     plant.Growth=Math.Min(1f,plant.Growth+(id=="growth"?.30f:.05f));
                     break;
             }
+            if(id=="findTraps")signs.Reveal(id,site.ToVector3Shifted(),found:true);
+            else signs.WorkAt(effect,site,cell,surface);
         }
+        if(id=="findTraps")signs.Reveal(id,cell.ToVector3Shifted(),UtilityData.Book[id].radius);
+        else signs.WorkSound(effect,soundAt);
         if(things.Length==0)MoteMaker.ThrowText(cell.ToVector3Shifted(),map,DisplayText.Get("Nothing detected"));
     }
 }

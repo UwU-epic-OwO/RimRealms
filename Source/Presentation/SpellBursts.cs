@@ -137,6 +137,10 @@ public sealed partial class SpellBursts : MapComponent
         DrawReleases(visible);
         DrawFields(visible);
         DrawPassages(visible);
+        DrawWork(visible);
+        DrawRestoration(visible);
+        DrawSupport(visible);
+        DrawVisions(visible);
         if(parts.Count==0)return;
         int now=GenTicks.TicksGame;
         for(int i=parts.Count-1;i>=0;i--){

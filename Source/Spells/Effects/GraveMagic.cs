@@ -65,7 +65,7 @@ public sealed partial class OriginComp
                 point.Play(id,result.totalDamageDealt>0,audible);
                 int amount=(int)(result.totalDamageDealt/2);
                 if(amount>0 && Caster.Spawned && !Caster.Dead && HealWounds(Caster,amount))
-                    SpellBursts.PrayerAt(Caster).Play("drainHeal",audible:false);
+                    SpellBursts.RestoreAt(Caster,"drainHeal",target,false);
                 break;
             case "blight":
                 PrayerHit(target,id,NecroticDamage,DirectPrayerPower(id,SpellSaved(id,target)),allowDowned:manual,audible:audible);

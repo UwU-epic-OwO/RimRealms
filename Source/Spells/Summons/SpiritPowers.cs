@@ -36,7 +36,7 @@ public sealed partial class SummonedPawn
     bool CanUseGift=>!powerOff && GiftOrganReady && GenTicks.TicksGame>=powerReady && Spawned && !Downed && !Dead && this.Awake() && !InMentalState && stances?.stunner.Stunned!=true;
     void SpendGift(int ticks,BattleCue cue){
         powerReady=GenTicks.TicksGame+ticks;
-        CombatFeedback.Play(cue,DrawPos,Map,false);
+        if(cue!=BattleCue.Heal)CombatFeedback.Play(cue,DrawPos,Map,false);
     }
     int nextScan;
     void TickSpiritPower(int delta){
@@ -146,7 +146,9 @@ public sealed partial class OriginComp
             float score=wound.Severity+(ally.Downed?1000:0);
             if(score>priority){chosen=ally;priority=score;}
         }
-        return chosen!=null && HealWounds(chosen,10);
+        if(chosen==null || !HealWounds(chosen,10))return false;
+        SpellBursts.RestoreAt(chosen,"celestial",source);
+        return true;
     }
     internal void MindLash(SummonedPawn source){
         if(!RollSave(source.thingIDNumber,source.LabelShort,Ability.WIS,15,"Mind lash"))

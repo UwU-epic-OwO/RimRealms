@@ -19,22 +19,26 @@ public sealed partial class OriginComp
         }
         check(!StructureAim("light",Caster.Position),"Never displace a pawn with a spell building");
         var map=Caster.Map;
-        foreach(string id in new[]{"light","wallStone"}){
+        foreach(string id in new[]{"light","dancingLights","wallStone"}){
             var aim=GenRadial.RadialCellsAround(Caster.Position,StructureRange(id),false).First(c=>StructureAim(id,c));
             var cells=SpellFootprint(id,aim);
+            var def=StructureDef(id);
+            SpellStructure Piece(IntVec3 c)=>c.GetThingList(map).OfType<SpellStructure>().FirstOrDefault(t=>t.def==def);
             try{
                 CastStructure(id,aim,1);
-                check(cells.All(c=>c.GetEdifice(map) is SpellStructure magic &&
-                    (id=="light"?magic.GetComp<CompGlower>()?.GlowRadius==8:!c.Walkable(map))) &&
+                // Light anchors appear on the thing grid, never in the edifice grid.
+                check(cells.Count==(id=="light"?1:id=="dancingLights"?4:5) && cells.All(c=>Piece(c) is SpellStructure magic &&
+                    (SolidPanel(id)?c.GetEdifice(map)==magic && !c.Walkable(map):
+                    c.GetEdifice(map)==null && c.Walkable(map) && magic.GetComp<CompGlower>()?.GlowRadius==(id=="light"?8:6))) &&
                     !StructureAim(id,aim),"Physical footprint · "+id);
                 foreach(var c in cells){
-                    var piece=(SpellStructure)c.GetEdifice(map);
+                    var piece=Piece(c);
                     piece.expires=PowerTick;
                     piece.ExpireMagic();
                 }
-                check(cells.All(c=>c.GetEdifice(map)==null && c.Walkable(map)),"Magic structure expires · "+id);
+                check(cells.All(c=>Piece(c)==null && c.GetEdifice(map)==null && c.Walkable(map)),"Magic structure expires · "+id);
             }finally{
-                foreach(var c in cells)if(c.GetEdifice(map) is SpellStructure piece)piece.Destroy();
+                foreach(var c in cells)Piece(c)?.Destroy();
             }
         }
     }

@@ -168,4 +168,52 @@
       </li>
     </subSounds>
   </SoundDef>
+  <SoundDef>
+    <defName>RimRealms_Rebirth</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>RimRealms/Rebirth</clipPath></li></grains>
+        <volumeRange>28~28</volumeRange>
+        <distRange>0~32</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>RimRealms_Sprout</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>RimRealms/Sprout</clipPath></li></grains>
+        <volumeRange>26~26</volumeRange>
+        <distRange>0~32</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>RimRealms_RaiseWall</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>RimRealms/RaiseWall</clipPath></li></grains>
+        <volumeRange>29~29</volumeRange>
+        <distRange>0~32</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>RimRealms_Oracle</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>RimRealms/Oracle</clipPath></li></grains>
+        <volumeRange>23~23</volumeRange>
+        <distRange>0~32</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
 </Defs>
