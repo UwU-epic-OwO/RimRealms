@@ -60,6 +60,7 @@ public sealed partial class OriginComp
 
     public override void PostDraw()
     {
+        if(TinyHut.Sheltered(Caster))return;
         if(CastingSpell && VisibleStatus && AreaRule.For(spells.cast) is { } rule){
             var cell=spells.target is {Spawned:true} aim && aim.Map==Caster.Map?aim.Position:spells.destination;
             int left=spells.release-PowerTick;

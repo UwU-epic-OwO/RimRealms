@@ -10,14 +10,14 @@ public sealed partial class OriginComp
 {
     int nextAdventurerDecision,preparedRaidCap=-1;
     // A new kit must also reach already spawned hostile specialists after load.
-    static int RaidKitRevision=>30+EnemyTuning.SpellCap;
+    static int RaidKitRevision=>50+EnemyTuning.SpellCap;
 
     // Explicit lists only. Unlocking a page, including through an ancestry or
     // Magical Secrets, never grants the combat AI permission to use it.
     static readonly string[] mageKit={"armor","shield","magicMissile","misty","pwk","mirror","fireball","hold","haste","magicalSilence","acidArrow","falseLife","fear","greaterInvis","disintegrate","meteorSwarm","stopTime","ethereal","blur","slow","lightningBolt","iceStorm","shatter","bladeWard","drain","mindWhip","enfeeble","blight","bolt","shockGrasp","frostRay","tollDead"};
-    static readonly string[] priestKit={"shield","sun","strike","harm","massWord","heal","word","holyAura","bless","hold","mirror","weapon","faithShield","aid","flare","inflict","guiding","tollDead","sacred"};
-    static readonly string[] bardKit={"shield","pwk","hold","shatter","massWord","heal","word","mirror","fear","slow","heroism","aid","blindness","mockery","starryWisp"};
-    static readonly string[] druidKit={"sun","fireStorm","iceStorm","heal","word","barkskin","entangle","aid","guiding","blight","sacred","thornWhip","starryWisp"};
+    static readonly string[] priestKit={"word","revivify","shield","sun","strike","harm","massWord","heal","holyAura","bless","hold","mirror","weapon","faithShield","aid","flare","inflict","guiding","tollDead","sacred"};
+    static readonly string[] bardKit={"word","shield","pwk","hold","shatter","massWord","heal","mirror","fear","slow","heroism","aid","blindness","mockery","starryWisp"};
+    static readonly string[] druidKit={"word","revivify","sun","fireStorm","iceStorm","heal","barkskin","entangle","aid","guiding","blight","sacred","thornWhip","starryWisp"};
     static readonly string[] sorceryKit={"armor","shield","magicMissile","misty","pwk","mirror","fireball","hold","haste","magicalSilence","fear","greaterInvis","meteorSwarm","stopTime","blur","slow","lightningBolt","iceStorm","shatter","falseLife","mindWhip","guiding","blindness","blight","mindSpike","shockGrasp","frostRay","bolt","mindSliver"};
     static readonly string[] pactKit={"rebuke","misty","pwk","hold","mirror","magicalSilence","fear","cure","falseLife","hex","drain","inflict","guiding","enfeeble","blight","mindSpike","mindSliver","eldritch"};
     static readonly string[] knightKit={"shield","cure","deathWard","bless","faithShield","weapon","guiding","inflict"};
@@ -77,6 +77,7 @@ public sealed partial class OriginComp
         if(!HostileAdventurer || !EnemySpellAllowed(id) ||
             !RaidKit(build.ClassAt(1)).Contains(id) || !Prepared(id) || !AvailablePage(SpellLists.Index(id)) ||
             Caster.CurJobDef==JobDefOf.Flee || Controlled(Condition.Fleeing))return false;
+        if(id=="revivify")return RaidBody(spells?.body);
         if(id=="armor")return target==Caster && ValidBuffRecipient(id,target,false);
         if(RaidField(id))return target==null && SafeRaidControl(id,spells.destination);
         if(id=="misty")return SafeRaidStep(spells.destination);
@@ -150,7 +151,7 @@ public sealed partial class OriginComp
         (p.Drafted || FightingUs(p));
     bool RaidOffense(string[] kit,Pawn target){
         foreach(string id in kit){
-            if(id is "shield" or "magicalSilence" or "rebuke" or "hold" || RaidField(id) || RaidHealing(id) || RaidBuff(id) || Blast(id) || RaidSelf(id) || id is "misty" or "haste" or "meteorSwarm")continue;
+            if(id is "revivify" or "shield" or "magicalSilence" or "rebuke" or "hold" || RaidField(id) || RaidHealing(id) || RaidBuff(id) || Blast(id) || RaidSelf(id) || id is "misty" or "haste" or "meteorSwarm")continue;
             if(id=="pwk" && (!RaidEscalated || !FinisherTarget(target) || RaidReserved(target,id)))continue;
             if(id=="hex" && Caster.equipment?.Primary==null)continue;
             if((RaidDebuff(id) || id=="guiding") && RaidReserved(target,id))continue;
@@ -179,6 +180,7 @@ public sealed partial class OriginComp
             if(d>=best || !VisibleRaidFoe(p))continue;
             closest=p;best=d;
         }
+        if(RaidMedicine())return;
         if(MageDecision(closest,best))return;
         if(closest==null || AutoBulwark() || AdventurerTactics(closest,best))return;
         TryRaidSpell(closest);
@@ -286,7 +288,7 @@ public sealed partial class OriginComp
         if(!SpellReady || Caster.stances.FullBodyBusy && !WeaponRecovery ||
             spells?.nextRaidCast>PowerTick)return;
         var kit=RaidKit(build.ClassAt(1));
-        if(kit.Length==0 || kit==thirdKit && ArcaneFighter+ArcaneRogue==0 || RaidTriage(kit) || ChallengeHold(kit))return;
+        if(kit.Length==0 || kit==thirdKit && ArcaneFighter+ArcaneRogue==0 || ChallengeHold(kit))return;
         string branch=Build.Subclass(Build.ClassAt(1));
         int distance=closest.Position.DistanceToSquared(Caster.Position);
         bool threatened=distance<=36 || recentCombat>=0 && PowerTick-recentCombat<=300;

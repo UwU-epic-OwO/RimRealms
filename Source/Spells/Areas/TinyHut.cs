@@ -45,10 +45,12 @@ public sealed partial class TinyHut : Building_Bed
 
     // Only the sleeper gets attack immunity. Never infer occupancy from the
     // area ward, a reserved bed, a pending walk or a lingering climate buff.
-    internal static bool Blocks(Pawn p,DamageInfo hit)=>
+    internal static bool Sheltered(Pawn p)=>
         !p.Drafted && p.jobs?.curDriver is JobDriver_LayDown {asleep:true} &&
         p.CurrentBed() is TinyHut hut && hut.Spawned && hut.Faction==p.Faction &&
-        hut.expires>GenTicks.TicksGame && hit.Def.ExternalViolenceFor(p) &&
+        hut.expires>GenTicks.TicksGame;
+
+    internal static bool Blocks(Pawn p,DamageInfo hit)=>Sheltered(p) && hit.Def.ExternalViolenceFor(p) &&
         (hit.Instigator is Pawn or Building or Projectile || hit.Def.isRanged || hit.Def.isExplosive);
 
     public override void DeSpawn(DestroyMode mode=DestroyMode.Vanish){

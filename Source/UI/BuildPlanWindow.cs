@@ -43,12 +43,8 @@ internal sealed partial class BuildPlanWindow : Window
         notice="";
     }
     void Store(bool replace=false){
-        // Importing another preset requires consent to automatic advancement.
-        // Edits within this route preserve the player's existing preference.
-        bool follow=owner.FollowPlan && !replace;
-        owner.SetPlan(plan);
+        owner.StorePlan(plan,replace);
         Refresh();
-        owner.FollowPlan=follow && compatible && Goal.Level>Live.Level;
     }
     static void Label(Rect r,string value,Color color,bool big=false,TextAnchor anchor=TextAnchor.MiddleLeft){
         GUI.color=color;
@@ -88,7 +84,7 @@ internal sealed partial class BuildPlanWindow : Window
             Label(new Rect(66,22,toggle-77,36),"RR_PlanTitle".Translate(pawn.LabelShortCap),Gold,true);
             Label(new Rect(66,55,toggle-71,28),"RR_PlanState".Translate(Live.Level,Goal.Level),Light);
             if(Action(new Rect(toggle,32,202,38),owner.FollowPlan?"RR_PlanOn".Translate():"RR_PlanOff".Translate(),
-                owner.FollowPlan || compatible && Goal.Level>Live.Level && Live.Level>0 && !owner.HasRecruitRebuild,owner.FollowPlan,"RR_PlanAutoHelp".Translate()))
+                owner.FollowPlan || compatible && Goal.Level>Live.Level && !owner.HasRecruitRebuild,owner.FollowPlan,"RR_PlanAutoHelp".Translate()))
                 owner.FollowPlan=!owner.FollowPlan;
             ClassWindow.OverviewRule(36,90,w);
             Widgets.BeginGroup(new Rect(36,100,split-10,h-25));

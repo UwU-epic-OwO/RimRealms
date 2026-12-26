@@ -45,6 +45,7 @@ public sealed partial class OriginComp
         // This never supplies consumables or survives as a free focus on recruitment.
         if(HostileAdventurer && id is ("holyAura" or "bless") && ReusableFocus(id) &&
             Array.IndexOf(RaidKit(Build.ClassAt(1)),id)>=0)return null;
+        if(id=="revivify" && HostileAdventurer && RaidSilver(cost,false))return null;
         if(cost==0 || FindMaterials(cost,null))return null;
         string purpose=ReusableFocus(id) ? "a reusable focus worth" : "components worth";
         return $"Requires {purpose} {cost} silver in reachable colony storage. 1 gold counts as 10 silver. Forbidden and reserved stacks are excluded.";
@@ -54,6 +55,7 @@ public sealed partial class OriginComp
     {
         int cost=SilverCost(id);
         if(cost==0 || ReusableFocus(id))return;
+        if(id=="revivify" && HostileAdventurer && RaidSilver(cost,true))return;
         var payment=new List<(Thing stack,int count)>();
         if(!FindMaterials(cost,payment)){
             Log.Error($"[RimRealms] Components disappeared during resolution of {id}.");

@@ -151,13 +151,15 @@ public sealed partial class OriginComp
             float spent=arrivals.Where(p=>p.GetComp<OriginComp>()?.HostileAdventurer==true).Sum(p=>{
                 int rank=p.GetComp<OriginComp>().Build.Level;
                 float power=p.kindDef.combatPower;
-                return Math.Max(10*rank,Experience.RaidCost(power,rank)-power);
+                return RaidLevels.Cost(power,rank,p.GetComp<OriginComp>().Build.ClassAt(1));
             });
             check(spent>0 && spent<=limits.Reserve(parms.points,saved)+.01f,"Class upgrades fit the standard raid reserve");
             var crew=arrivals.Select(p=>p.GetComp<OriginComp>()).Where(p=>p?.HostileAdventurer==true).ToList();
             log("Roster · "+string.Join(", ",crew.Select(c=>c.ClassLabel)));
             check(Find.LetterStack.LettersListForReading.OfType<ChoiceLetter>().Any(l=>
                 l.Text.ToString().Contains($"Adventurers ({crew.Count})")),"Vanilla raid letter includes the party");
+            check(RaidLevels.Cost(85,10,PathClass.Wizard)>RaidLevels.Cost(85,10,PathClass.Cleric) &&
+                RaidLevels.Cost(85,10,PathClass.Cleric)>RaidLevels.Cost(85,10,PathClass.Fighter),"Caster premiums apply before selection");
             var novices=AdventurerParty.Plan(arrivals,5,new RaidLevels(new[]{0,0}),5000);
             check(novices.Count==5 && novices.All(n=>n.rank==1),"Wealth cannot overlevel an unclassed colony");
             var epic=AdventurerParty.Plan(arrivals,4,new RaidLevels(new[]{20,12,10,1}),5000);
@@ -171,6 +173,8 @@ public sealed partial class OriginComp
                 crew.Any(c=>AdventurerParty.Role(c.Build.ClassAt(1))==1),"Large raid mixes roles and support");
             check(crew.Where(c=>AdventurerParty.Role(c.Build.ClassAt(1))==0)
                 .All(c=>c.Caster.equipment?.Primary?.def.IsRangedWeapon!=true),"Frontline specialists suit their weapons");
+            check(crew.Count(c=>AdventurerParty.Role(c.Build.ClassAt(1)) is 1 or 2)<=(crew.Count+2)/3,
+                "Gun-heavy party keeps its full caster limit");
             log($"Pirates · {specialists} specialists among {arrivals.Count} arrivals");
             check(specialists>0 && specialists<arrivals.Count,"Raid naturally mixes specialists with regular pirates");
         }

@@ -120,6 +120,11 @@ public sealed partial class OriginComp
     internal bool FollowPlan;
     internal BuildPlan CurrentPlan=>BuildPlan.Read(plannedBuild);
     internal bool HasPlan=>!string.IsNullOrEmpty(plannedBuild);
+    internal void StorePlan(BuildPlan plan,bool replace=false){
+        bool auto=replace || !HasPlan || FollowPlan || CurrentPlan?.route.Level<=Build.Level;
+        SetPlan(plan);
+        FollowPlan=auto && plan!=null && plan.route.Level>Build.Level && !HasRecruitRebuild && plan.Compatible(Build);
+    }
     internal void SetPlan(BuildPlan plan){
         plannedBuild=plan?.Pack();
         FollowPlan=false;
@@ -145,6 +150,7 @@ public sealed partial class OriginComp
         if(!PlanAvailable)return;
         bool advanced=TakePlannedLevel();
         if(!advanced)FollowPlan=false;
+        if(advanced && FollowPlan)return;
         Messages.Message(advanced?"RR_PlanGained".Translate(Caster.LabelShortCap,Build.Level,DisplayText.Get(Build.ClassAt(Build.Level).ToString())):
             "RR_PlanPaused".Translate(Caster.LabelShortCap),Caster,
             advanced?MessageTypeDefOf.PositiveEvent:MessageTypeDefOf.CautionInput,false);

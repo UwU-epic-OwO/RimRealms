@@ -161,7 +161,7 @@ public sealed partial class ClassWindow
                     DisplayText.Get($"At character level {i}, your proficiency bonus increases for every skill you have trained or learn later.\nExpertise doubles this bonus."));
             var decision=ClassCatalog.PickAt(c,n,sub);
             if(decision!=null){
-                string selection=earned?Build.Pick(i):i==Next && path==c?pick:"";
+                string selection=earned?Build.Pick(i):i>0 && i<=QueuedThrough?queued.route.Pick(i):i==Next && path==c?pick:"";
                 if(decision.Expertise)
                 {
                     bool none=earned || (i==Next && hasClass && Decision==null && !Build.NeedsTraining(c));
@@ -172,7 +172,7 @@ public sealed partial class ClassWindow
                 else Add(29,selection,Stats(ClassCatalog.Choice(selection)));
             }
             if(Progression.ASI(c,n)||n==19){
-                string selected=earned?Build.FeatAt(i):i==Next&&c==path?feat:"";
+                string selected=earned?Build.FeatAt(i):i>0 && i<=QueuedThrough?queued.route.FeatAt(i):i==Next&&c==path?feat:"";
                 if(selected!=""){
                     string detail=Stats(ClassCatalog.Choice(selected));
                     if(earned){

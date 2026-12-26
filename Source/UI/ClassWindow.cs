@@ -7,7 +7,7 @@ using Verse;
 
 namespace RimDND;
 
-// Only the next level can commit. Later cells are a disposable, editable forecast.
+// A forecast stays local until the player explicitly queues a destination.
 public sealed partial class ClassWindow : Window
 {
     readonly OriginComp comp;
@@ -61,7 +61,8 @@ public sealed partial class ClassWindow : Window
     readonly string[] subclasses=Enumerable.Repeat("",playable.Length).ToArray();
     bool NeedsSubclass=>!AtCap && Rank==3;
     string specialty=>NeedsSubclass?subclasses[(int)path]:"";
-    string Branch(PathClass c)=>Build.Subclass(c)!=""?Build.Subclass(c):subclasses[(int)c];
+    string Branch(PathClass c)=>Build.Subclass(c)!=""?Build.Subclass(c):
+        queued?.route.Rank(c)>=3?queued.route.Subclass(c):subclasses[(int)c];
     PathClass path;
 
     int Next=>Build.Level+1;
@@ -124,8 +125,10 @@ public sealed partial class ClassWindow : Window
         var scores=recruit!=null && hasScores?Enumerable.Range(0,6).Select(i=>owner.ChoiceScore(Build,i)).ToArray():data?.Scores;
         conMod=OriginComp.VitalityModifier(data,scores);
         forcePause=true; doCloseX=true; closeOnAccept=false; absorbInputAroundWindow=true;
+        if(!Rebuilding && !Planning)ReadRoute();
         var last=entered==0 ? PathClass.Fighter : Build.ClassAt(entered);
-        if(entered>0 && Build.CanTake(last)) Select(last);
+        if(queued!=null && queued.route.Level>entered)Select(queued.route.ClassAt(Next));
+        else if(entered>0 && Build.CanTake(last)) Select(last);
         else
         {
             path=playable.FirstOrDefault(Build.CanTake);
@@ -232,6 +235,7 @@ public sealed partial class ClassWindow : Window
     internal bool Confirm()=>!Planning && !Rebuilding && Ready && comp.Advance(path,training,style,specialty,pick,feat);
     string Selection(int i,Gift g)
     {
+        if(i>entered && i<=QueuedThrough)return g==Gift.Style?queued.route.Style:g==Gift.Training?queued.route.Training(order[i]):"";
         if(i==Next) return g==Gift.Style ? style : g==Gift.Training ? training : "";
         if(i>Next) return "";
         if(g==Gift.Style) return Build.Style;
@@ -256,6 +260,7 @@ public sealed partial class ClassWindow : Window
     public override void DoWindowContents(Rect rect)
     {
         if(!comp.CanAdvance || entered!=Build.Level || Rebuilding && (original!=comp.Build || !comp.CanRebuildAdventurer)){ Close();return; }
+        if(waypoint!=null){waypoint.DoWindowContents(rect);return;}
         var font=Text.Font; var anchor=Text.Anchor; var color=GUI.color; bool wrap=Text.WordWrap;
         try
         {

@@ -3,16 +3,16 @@
   <RR_Plans>Build plans</RR_Plans>
   <RR_PlanChoiceLeft>{0} choice remaining</RR_PlanChoiceLeft>
   <RR_PlanChoicesLeft>{0} choices remaining</RR_PlanChoicesLeft>
-  <RR_PlanForecast>Click a feature for details. Changes to later rows only preview classes.</RR_PlanForecast>
+  <RR_PlanForecast>Select a future feature, then add it to your plan.</RR_PlanForecast>
   <RR_PlanTitle>{0}   /   Build plans</RR_PlanTitle>
   <RR_PlanState>Current level {0}   ·   Planned through level {1}</RR_PlanState>
   <RR_PlanAdd>Plan level {0}   ›</RR_PlanAdd>
   <RR_PlanDraft>Planning only   ·   No XP spent</RR_PlanDraft>
   <RR_PlanPreview>Planned level</RR_PlanPreview>
-  <RR_PlanHelp>Plan one level at a time. Loading a preset switches off auto-leveling and preserves earned levels.</RR_PlanHelp>
+  <RR_PlanHelp>Choose a future feature on the timeline or load a preset. New plans level automatically.</RR_PlanHelp>
   <RR_PlanOn>Auto-level   ·   On</RR_PlanOn>
   <RR_PlanOff>Auto-level   ·   Off</RR_PlanOff>
-  <RR_PlanAutoHelp>Take the first level yourself. After that, automatically spend earned XP on this plan while awake, undrafted and able to act. Stops at the last planned level or if a choice becomes invalid.</RR_PlanAutoHelp>
+  <RR_PlanAutoHelp>Follow this plan automatically, including the free first level. The pawn must be awake, undrafted and able to act. Invalid choices pause the plan without spending XP.</RR_PlanAutoHelp>
   <RR_PlanLevels>Levels</RR_PlanLevels>
   <RR_PlanPoints>Ability points</RR_PlanPoints>
   <RR_PlanBook>Spell priorities</RR_PlanBook>
@@ -24,8 +24,8 @@
   <RR_PlanDelete>Delete</RR_PlanDelete>
   <RR_PlanSaved>Saved “{0}” for this colony.</RR_PlanSaved>
   <RR_PlanReplace>Replace the preset “{0}”? Pawns using a previous copy keep their own plans.</RR_PlanReplace>
-  <RR_PlanLoaded>Loaded “{0}”. Take the next level when ready.</RR_PlanLoaded>
-  <RR_PlanLoadPrompt>Replace this pawn’s plan with “{0}” and turn off auto-leveling? Existing levels stay intact.</RR_PlanLoadPrompt>
+  <RR_PlanLoaded>Loaded “{0}”. Check Auto-level above.</RR_PlanLoaded>
+  <RR_PlanLoadPrompt>Replace future choices with “{0}” and enable automatic leveling? Earned levels stay intact.</RR_PlanLoadPrompt>
   <RR_PlanDeletePrompt>Delete “{0}” from the colony library? Assigned copies stay intact.</RR_PlanDeletePrompt>
   <RR_PlanBack>‹   Planner</RR_PlanBack>
   <RR_PlanReset>Reset plan</RR_PlanReset>
@@ -38,7 +38,7 @@
   <RR_PlanAdvanceEmpty>No next level</RR_PlanAdvanceEmpty>
   <RR_PlanAdvanceHelp>Commit one planned level with earned XP. Applies planned ability points and spell priorities. The first level is free.</RR_PlanAdvanceHelp>
   <RR_PlanTrim>Undo last level</RR_PlanTrim>
-  <RR_PlanStart>Choose Plan level 1 to start with the normal class and feat choices. Add more levels before earning XP, then take the first level here. You can also load a colony preset.</RR_PlanStart>
+  <RR_PlanStart>Choose a future feature in the class table, load a colony preset, or plan one level at a time here. Automatic leveling includes the free first level.</RR_PlanStart>
   <RR_PlanTaken>Taken</RR_PlanTaken>
   <RR_PlanFuture>Planned</RR_PlanFuture>
   <RR_PlanNoChoice>Class progression</RR_PlanNoChoice>
@@ -51,4 +51,16 @@
   <RR_PlanNoPages>No matching spells. Add a spellcasting level or change your search.</RR_PlanNoPages>
   <RR_PlanGained>{0} followed the plan and reached level {1} with a rank in {2}.</RR_PlanGained>
   <RR_PlanPaused>Automatic leveling paused for {0}. Check the build plan and ability caps.</RR_PlanPaused>
+  <RR_QueueTo>Plan to level {0}  ›</RR_QueueTo>
+  <RR_EditPlanAt>Revise level {0}</RR_EditPlanAt>
+  <RR_QueueTip>Queue the classes shown through level {0}. Choose any required features now. XP is spent only when leveling.</RR_QueueTip>
+  <RR_ReplaceFrom>Replace the plan from level {0} onward? This removes later planned levels once you finish choosing.</RR_ReplaceFrom>
+  <RR_QueuedThrough>Planned to level {0}</RR_QueuedThrough>
+  <RR_PlanTo>Planning through level {0}</RR_PlanTo>
+  <RR_QueuedHelp>Click a planned feature to revise it. Choose a later feature to extend your plan. Manage spells, points and presets in Build plans.</RR_QueuedHelp>
+  <RR_AssignBuild>Assign build</RR_AssignBuild>
+  <RR_AssignHelp>Pick a colony preset for the selected pawns. Replaces compatible future plans and enables auto-leveling, including the free first level. Earned choices stay intact.</RR_AssignHelp>
+  <RR_NoFit>No compatible pawns</RR_NoFit>
+  <RR_GroupFit>{0}/{1} eligible  ·  level {2}</RR_GroupFit>
+  <RR_Assigned>{0}   ·   Assigned to {1}. Skipped {2}.</RR_Assigned>
 </LanguageData>

@@ -127,7 +127,7 @@ public sealed partial class OriginComp
         Invalidate();
         Caster.Drawer?.renderer?.SetAllGraphicsDirty();
     }
-    bool BeginReturn(string id,int rank,Corpse body,bool changeAncestry=false)
+    bool BeginReturn(string id,int rank,Corpse body,bool changeAncestry=false,bool adventurer=false)
     {
         if(!ReturnSpell(id) || CastProblem(id,rank)!=null || !ReturnTarget(id,body))return false;
         if(id is not ("repose" or "animate" or "createUndead") && !ReturnPlan(body.InnerPawn,rank>=7 || id=="reincarnate",out _)){
@@ -137,7 +137,7 @@ public sealed partial class OriginComp
         var s=Ledger;
         s.body=body;s.target=null;s.hostile=false;
         s.remedy=id=="reincarnate" && changeAncestry?NewAncestry:-1;
-        StartWarmup(id,rank,Caster,BattleCue.Grace);
+        StartWarmup(id,rank,Caster,BattleCue.Grace,adventurer:adventurer);
         return true;
     }
     bool ReleaseReturn(string id,int rank)
@@ -172,6 +172,7 @@ public sealed partial class OriginComp
             CancelCast();return false;
         }
         Pawn p=body.InnerPawn;
+        bool fieldRescue=spells.adventurerCast && id=="revivify";
         bool change=id=="reincarnate" && spells.remedy==NewAncestry;
         CancelCast(true);
         if(!RebuildBody(p,restore)){
@@ -183,6 +184,7 @@ public sealed partial class OriginComp
         ApparelCare.ClearTaint(p);
         StartSpellCooldown(id,PayCast(id,rank));
         if(p.Spawned){
+            if(fieldRescue)RejoinParty(p);
             SpellBursts.RestoreAt(p,id);
             MoteMaker.ThrowText(p.DrawPos,p.Map,DisplayText.Get(Pages[DivineIndex(id)].name));
         }

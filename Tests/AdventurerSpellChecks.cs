@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using Verse;
+using Verse.AI.Group;
 using C=RimDND.PathClass;
 
 namespace RimDND;
@@ -16,8 +17,8 @@ public sealed partial class OriginComp
         var legal=allowed.Where(id=>SpellLists.Index(id)>=0 && classes.Any(c=>RaidKit(c).Contains(id) &&
             ClassCatalog.Options(c).Any(branch=>SpellLists.Required(c,branch,SpellLists.Index(id))>0))).ToList();
         log($"Hostile spells · {legal.Count}/{allowed.Count} accessible · unreachable {string.Join(", ",allowed.Except(legal))}");
-        check(legal.Count==allowed.Count && legal.Contains("pwk") && legal.All(id=>SilverCost(id)==0 || ReusableFocus(id)),
-            "Raid spell choices have legal class sources and no consumable costs");
+        check(legal.Count==allowed.Count && legal.Contains("pwk") && legal.All(id=>SilverCost(id)==0 || ReusableFocus(id) || id=="revivify"),
+            "Raid spell choices have legal class sources and only the carried Revivify consumable");
         var spawned=new List<Pawn>();
         var center=GenRadial.RadialCellsAround(Caster.Position,64,false).First(c=>
             c.DistanceToSquared(Caster.Position)>900 && Enumerable.Range(0,11).All(i=>{
@@ -39,6 +40,38 @@ public sealed partial class OriginComp
             return c;
         }
         try{
+            var medic=Raider(C.Cleric,11,"Life");
+            var casualty=Spawn(8);
+            casualty.health.Reset();
+            var wound=HediffMaker.MakeHediff(HediffDefOf.Cut,casualty,casualty.RaceProps.body.corePart);
+            wound.Severity=7;casualty.health.AddHediff(wound);
+            check(medic.RaidMedicine() && medic.spells.cast=="word" && medic.spells.target==casualty &&
+                medic.ReleaseSpell() && (!casualty.health.hediffSet.hediffs.Contains(wound) || wound.Severity<7),
+                "Field medic heals an ally without a visible enemy");
+            medic.Caster.Destroy();
+            var rescue=Raider(C.Cleric,11,"Life");
+            var party=LordMaker.MakeNewLord(Faction.OfPirates,new LordJob_AssaultColony(Faction.OfPirates,false,false,false,false,false),map,new[]{rescue.Caster,casualty});
+            casualty.health.Reset();
+            casualty.Kill(null);
+            int price=SilverCost("revivify"),stock=rescue.SlotsLeft(3);
+            check(rescue.RaidSilver(price,false) && rescue.RaidMedicine() && rescue.spells.cast=="revivify" &&
+                rescue.spells.body==casualty.Corpse && rescue.spells.adventurerCast,"Corpse reserved with real components");
+            var otherMedic=Raider(C.Druid,11);
+            check(!otherMedic.RaidMedicine(),"Second medic skips a reserved corpse");
+            rescue.CancelCast();
+            check(rescue.RaidSilver(price,false) && rescue.SlotsLeft(3)==stock,"Interrupt keeps slot and silver");
+            rescue.nextRaidTriage=0;
+            check(rescue.RaidMedicine() && rescue.spells.cast=="revivify","Interrupted rescue can retry");
+            check(rescue.ReleaseSpell() && casualty.Spawned && !casualty.Dead &&
+                casualty.Faction==Faction.OfPirates && !rescue.RaidSilver(price,false) && rescue.SlotsLeft(3)==stock-1,
+                "Revivify spends one payment and one slot on success");
+            log($"Rescue group: medic attached={rescue.Caster.GetLord()==party}, patient lord={casualty.GetLord()?.LordJob?.GetType().Name}, downed={casualty.Downed}, same={casualty.GetLord()==party}");
+            // Vanilla can create a new assault lord during resurrection. Do not steal
+            // that pawn or leave it attached to two groups just to preserve a lord ID.
+            check(casualty.GetLord() is Lord activeParty && activeParty.faction==Faction.OfPirates &&
+                activeParty.LordJob is LordJob_AssaultColony && activeParty.ownedPawns.Contains(casualty) &&
+                (activeParty==party || !party.ownedPawns.Contains(casualty)),"Revived pawn has one active assault order");
+            casualty.Destroy();rescue.Caster.Destroy();otherMedic.Caster.Destroy();
             var victim=Spawn(0,false);
             var visitor=Spawn(10).GetComp<OriginComp>();
             check(visitor.MakeAdventurer(C.Wizard,11,"Evocation"),"Inspection fixture has a class");

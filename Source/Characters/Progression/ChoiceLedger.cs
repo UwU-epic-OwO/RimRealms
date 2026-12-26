@@ -93,7 +93,7 @@ public sealed partial class ClassWindow
             if(original!=comp.Build || d.HasPending || d.Level!=Next)return false;
             d.XP=0;
             savePlan(d);
-            return true;
+            return inlineOwner==null;
         }
         if(!Rebuilding && !revising && comp.HasRecruitRebuild){
             Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
@@ -295,7 +295,7 @@ public sealed partial class ClassWindow
         TooltipHandler.TipRegion(new Rect(304,fy,rect.width-570,40),DisplayText.Get(status));
         if(Pick(new Rect(rect.width-253,fy,211,40),revising?"Apply changes":TakeLabel,true,"",!locked && pending==null)){
             if(FinishDraft(d)){choicesSaved?.Invoke();Close();}
-            else if(!Rebuilding && (revising || !comp.HasRecruitRebuild))error="Check ability caps and earlier training prerequisites.";
+            else if(!Planning && !Rebuilding && (revising || !comp.HasRecruitRebuild))error="Check ability caps and earlier training prerequisites.";
         }
     }
 }

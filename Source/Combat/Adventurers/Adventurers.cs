@@ -39,6 +39,7 @@ public sealed partial class OriginComp
                 if(!Knows(i))extraTechniques.Add(Techniques[i]);
         }
         PrepareAdventurer(path);
+        PackRaidMedicine();
         Invalidate();
         raidArmorPending=PreparedForArrival(path);
         if(raidArmorPending && Caster.Spawned)PrepareRaidArmor();

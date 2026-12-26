@@ -30,6 +30,12 @@ internal readonly struct RaidLevels
 
     internal static int Divisor(int frequency)=>frequency switch{1=>10,2=>5,_=>2};
     internal static float Cost(float power,int rank)=>Math.Max(10*rank,Experience.RaidCost(power,rank)-power);
+    internal static float Cost(float power,int rank,C path)=>Cost(power,rank)*(path switch{
+        C.Wizard or C.Sorcerer or C.Warlock=>1.60f,
+        C.Cleric or C.Druid or C.Bard=>1.40f,
+        C.Ranger or C.Paladin=>1.15f,
+        _=>1f
+    });
     internal float Reserve(float points,int frequency){
         if(frequency<=0 || points<400)return 0;
         // Estimate the mix before pawn kinds are known. Leave at least 350 points
@@ -44,7 +50,7 @@ internal readonly struct RaidLevels
 
 internal static class AdventurerParty
 {
-    // Each cycle offers one of each role before repeating. Use every suitable
+    // Each six-seat cycle has two frontliners, two skirmishers and two casters. Use every suitable
     // class in the role before drawing a duplicate. Equipment stays untouched.
     static readonly C[][] roles={
         new[]{C.Barbarian,C.Paladin,C.Monk},
@@ -83,10 +89,17 @@ internal static class AdventurerParty
         var available=pool.Select(p=>new Candidate(p)).ToList();
         var decks=roles.Select(r=>r.ToList()).ToArray();
         foreach(var deck in decks)deck.Shuffle();
-        var order=new List<int>{0,1,2,3};
+        var order=new List<int>{0,3,0,3,1,2};
         order.Shuffle();
-        // A group of three should bring support even when the draw put it last.
-        if(order[3]==1)(order[2],order[3])=(order[3],order[2]);
+        // A large party gets support without making a lone specialist a guaranteed healer.
+        if(wanted>=4){
+            // Lead with a weapon specialist and guarantee a support draw before an arcanist.
+            order=new List<int>{3,1,0,3,0,2};
+            if(Rand.Bool)(order[2],order[5])=(order[5],order[2]);
+            if(Rand.Bool)(order[0],order[4])=(order[4],order[0]);
+        }
+        // Skipping frontliners in gun-heavy factions must not promote extra casters.
+        int casterSeats=(Math.Min(wanted,available.Count)+2)/3;
         int turn=0;
         while(wanted>0 && available.Count>0 && budget>=10){
             bool captain=result.Count==0;
@@ -97,11 +110,13 @@ internal static class AdventurerParty
             C path=default;
             for(int attempt=0;attempt<order.Count && selected<0;attempt++){
                 role=order[turn++%order.Count];
+                if(role is 1 or 2 && casterSeats<=0)continue;
+                if(role==0 && !available.Any(p=>p.Fit(decks[0][0],0)>=0))role=3;
                 path=decks[role][0];
                 int best=-1;
                 for(int i=0;i<available.Count;i++){
                     var c=available[i];
-                    if(RaidLevels.Cost(c.power,1)>allowance)continue;
+                    if(RaidLevels.Cost(c.power,1,path)>allowance)continue;
                     int score=c.Fit(path,role);
                     if(score<=best)continue;
                     best=score;
@@ -115,8 +130,9 @@ internal static class AdventurerParty
             }
             var pick=available[selected];
             int rank=cap;
-            while(rank>1 && RaidLevels.Cost(pick.power,rank)>allowance)rank--;
-            budget-=RaidLevels.Cost(pick.power,rank);
+            while(rank>1 && RaidLevels.Cost(pick.power,rank,path)>allowance)rank--;
+            budget-=RaidLevels.Cost(pick.power,rank,path);
+            if(role is 1 or 2)casterSeats--;
             result.Add((pick.pawn,path,rank));
             available.RemoveAt(selected);
             decks[role].RemoveAt(0);

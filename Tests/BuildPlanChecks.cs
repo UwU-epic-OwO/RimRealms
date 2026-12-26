@@ -101,6 +101,19 @@ public sealed partial class OriginComp
             c.ProbeRetrainReplay(check);
             check(!c.HasPlan && !c.FollowPlan && c.CurrentPlan==null,"No implicit plan on an unassigned pawn");
             var plan=c.TrialRoute();
+            var worker=Caster.GetComp<OriginComp>();
+            if(worker.Build.Level==0 && worker.CanAdvance && !worker.HasPlan){
+                bool wasDrafted=Caster.Drafted;
+                Caster.drafter.Drafted=true;
+                check(worker.AssignPlan(plan) && worker.FollowPlan,"Group assignment arms automatic first level");
+                worker.CompTickInterval(250);
+                check(worker.Build.Level==0,"Drafted template waits for availability");
+                Caster.drafter.Drafted=false;
+                worker.CompTickInterval(250);
+                check(worker.Build.Level==1 && worker.Build.Origin=="Tough" && worker.FollowPlan &&
+                    worker.Prepared("bolt") && worker.Prepared("shield"),"Undrafted worker starts a template without opening the class sheet");
+                worker.SetPlan(null);Caster.drafter.Drafted=wasDrafted;
+            }
             string key="RR Test "+Guid.NewGuid();
             BuildPresets.Colony.entries[key]=plan.Pack();
             c.SetPlan(BuildPlan.Read(BuildPresets.Colony.entries[key]));
@@ -117,6 +130,9 @@ public sealed partial class OriginComp
             check(c.TakePlannedLevel() && c.Build.Wizard==1 && c.Build.Origin=="Tough" && c.Build.XP==0,"Free planned level grants only its own choices");
             check(c.Prepared("bolt") && c.Prepared("shield") && !c.AvailablePage(SpellLists.Index("fireball")),"Priority cantrip and rank one spell respect unlocks");
             check(!c.TakePlannedLevel() && c.Build.Level==1,"No automatic advance without earned XP");
+            c.SetPlan(null);
+            ClassWindow.TestTimeline(c,check);
+            c.SetPlan(plan);
             c.FollowPlan=true;
             c.Build.XP=Experience.Total(8)+37;
             for(int i=2;i<=8;i++){
@@ -155,13 +171,47 @@ public sealed partial class OriginComp
         }finally{p.Destroy();}
     }
 }
+internal sealed partial class ChoiceMenu
+{
+    internal void ApplyTestPreset(){
+        var action=items.Single(x=>!x.Disabled).action;
+        Close(false);
+        action();
+    }
+}
+
+public sealed partial class ClassWindow
+{
+    internal static void TestTimeline(OriginComp c,Action<bool,string> check){
+        var w=new ClassWindow(c);
+        string before=c.Build.Pack();
+        w.OpenFeature(3,0);
+        w.QueueTo(3);
+        check(w.waypoint?.Next==3 && w.waypoint.NeedsSubclass && !c.HasPlan,
+            "Timeline skips fixed gains and pauses at the first mandatory choice");
+        w.DiscardRoute();
+        check(!c.HasPlan && c.Build.Pack()==before,"Canceled route leaves all XP and ranks untouched");
+        w.QueueTo(3);
+        var pick=w.waypoint;
+        pick.subclasses[(int)PathClass.Wizard]="Evocation";
+        pick.Select(PathClass.Wizard);
+        pick.ReviewChoices();
+        check(c.FollowPlan && c.CurrentPlan?.route.Subclass(PathClass.Wizard)=="Evocation" &&
+            c.Build.Pack()==before && w.QueuedThrough==3 && w.waypoint==null,"Confirmed forecast queues the choice with auto-level enabled");
+        c.SetPlan(null);
+    }
+}
+
 internal sealed partial class BuildPlanWindow
 {
     internal void ProbePlanEdits(Action<bool,string> check){
         Store();
         check(owner.FollowPlan,"Editing a compatible route keeps automatic leveling on");
         Store(replace:true);
-        check(!owner.FollowPlan,"Importing a route leaves automation off");
+        check(owner.FollowPlan,"Importing a compatible preset enables auto-leveling");
+        owner.FollowPlan=false;
+        Store();
+        check(!owner.FollowPlan,"Editing an opted-out route keeps automation off");
         owner.FollowPlan=true;
     }
     internal void ProbeTab(int index){tab=index;rightScroll=UnityEngine.Vector2.zero;}
@@ -249,6 +299,34 @@ public sealed partial class GameProbe
             Find.WindowStack.Add(new ClassWindow(c,d,_=>{}));
         }
         if(frames==60)shot("PlanNext");
-        if(frames==66){report("Plan views complete");UnityEngine.Application.Quit();}
+        if(frames==64){
+            Find.WindowStack.WindowOfType<ClassWindow>()?.Close();
+            var unit=Find.CurrentMap.mapPawns.FreeColonistsSpawned.Select(x=>x.GetComp<OriginComp>()).Single(x=>x?.FollowPlan==true);
+            var timeline=new ClassWindow(unit);
+            timeline.OpenFeature(9,0);
+            Find.WindowStack.Add(timeline);
+        }
+        if(frames==74)shot("Timeline");
+        if(frames==78)Find.WindowStack.WindowOfType<ClassWindow>()?.QueueTo(9);
+        if(frames==88)shot("TimelineChoice");
+        if(frames==94){
+            Find.WindowStack.WindowOfType<ClassWindow>()?.Close();
+            Find.Selector.ClearSelection();
+            var workers=Find.CurrentMap.mapPawns.FreeColonistsSpawned.Where(p=>p.GetComp<OriginComp>()?.Build.Level==0).Take(2).ToArray();
+            check(workers.Length==2,"Two fresh workers for group assignment");
+            foreach(var p in workers)Find.Selector.Select(p);
+            var commands=workers.Select(p=>p.GetComp<OriginComp>().CompGetGizmosExtra().OfType<Command_Action>()
+                .Single(x=>x.defaultLabel=="RR_AssignBuild".Translate())).ToArray();
+            check(commands[0].GroupsWith(commands[1]),"Group shares the Assign build command");
+            commands[0].action();
+        }
+        if(frames==104)shot("AssignBuild");
+        if(frames==108){
+            var menu=Find.WindowStack.WindowOfType<ChoiceMenu>();
+            menu.ApplyTestPreset();
+            check(Find.Selector.SelectedObjects.OfType<Pawn>().Count(p=>p.GetComp<OriginComp>()?.FollowPlan==true)==2,
+                "One menu selection assigns both workers");
+        }
+        if(frames==115){report("Plan views complete");UnityEngine.Application.Quit();}
     }
 }

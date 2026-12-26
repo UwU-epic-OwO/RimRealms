@@ -3,16 +3,16 @@
   <RR_Plans>成长规划</RR_Plans>
   <RR_PlanChoiceLeft>还有 {0} 项待选</RR_PlanChoiceLeft>
   <RR_PlanChoicesLeft>还有 {0} 项待选</RR_PlanChoicesLeft>
-  <RR_PlanForecast>点击特性查看详情。更改后续行的职业仅用于预览。</RR_PlanForecast>
+  <RR_PlanForecast>点击未来特性，再将它加入规划。</RR_PlanForecast>
   <RR_PlanTitle>{0}   /   成长规划</RR_PlanTitle>
   <RR_PlanState>当前等级 {0}   ·   已规划至 {1} 级</RR_PlanState>
   <RR_PlanAdd>规划第 {0} 级   ›</RR_PlanAdd>
   <RR_PlanDraft>仅作规划   ·   不消耗经验</RR_PlanDraft>
   <RR_PlanPreview>规划等级</RR_PlanPreview>
-  <RR_PlanHelp>逐级规划。载入预设时会关闭自动升级，已取得的等级不受影响。</RR_PlanHelp>
+  <RR_PlanHelp>点击未来特性或载入预设。新规划默认自动升级。</RR_PlanHelp>
   <RR_PlanOn>自动升级   ·   开启</RR_PlanOn>
   <RR_PlanOff>自动升级   ·   关闭</RR_PlanOff>
-  <RR_PlanAutoHelp>请先手动取得第 1 级。之后，角色在清醒、未征召且能够行动时，会自动消耗已获得的经验按计划升级。达到规划上限或选项失效后停止。</RR_PlanAutoHelp>
+  <RR_PlanAutoHelp>按规划自动升级，包括免费的第一级。角色须清醒、未征召且能行动。选项失效时暂停规划，保留经验。</RR_PlanAutoHelp>
   <RR_PlanLevels>等级</RR_PlanLevels>
   <RR_PlanPoints>属性点</RR_PlanPoints>
   <RR_PlanBook>法术优先级</RR_PlanBook>
@@ -24,8 +24,8 @@
   <RR_PlanDelete>删除</RR_PlanDelete>
   <RR_PlanSaved>已为本殖民地保存“{0}”。</RR_PlanSaved>
   <RR_PlanReplace>覆盖预设“{0}”？其他角色已采用的方案不受影响。</RR_PlanReplace>
-  <RR_PlanLoaded>已载入“{0}”。准备好后即可按计划升级。</RR_PlanLoaded>
-  <RR_PlanLoadPrompt>用“{0}”替换此角色的规划并关闭自动升级？已取得的等级不受影响。</RR_PlanLoadPrompt>
+  <RR_PlanLoaded>已载入“{0}”。可在上方查看自动升级状态。</RR_PlanLoaded>
+  <RR_PlanLoadPrompt>用“{0}”替换未来规划并开启自动升级？已获等级不会改变。</RR_PlanLoadPrompt>
   <RR_PlanDeletePrompt>从殖民地预设中删除“{0}”？已分配的副本不受影响。</RR_PlanDeletePrompt>
   <RR_PlanBack>‹   职业规划</RR_PlanBack>
   <RR_PlanReset>重置规划</RR_PlanReset>
@@ -38,7 +38,7 @@
   <RR_PlanAdvanceEmpty>尚无下一级</RR_PlanAdvanceEmpty>
   <RR_PlanAdvanceHelp>消耗已获得的经验升一级，同时应用规划的属性点和法术优先级。第一级免费。</RR_PlanAdvanceHelp>
   <RR_PlanTrim>撤销最后一级规划</RR_PlanTrim>
-  <RR_PlanStart>选择“规划第 1 级”，按正常流程选择职业和专长。无需先获得经验，即可提前规划后续等级，之后在此取得第一级。也可直接载入殖民地预设。</RR_PlanStart>
+  <RR_PlanStart>在职业表中选择未来特性，载入殖民地预设，或在此逐级规划。自动升级包含免费的第一级。</RR_PlanStart>
   <RR_PlanTaken>已获得</RR_PlanTaken>
   <RR_PlanFuture>已规划</RR_PlanFuture>
   <RR_PlanNoChoice>职业成长</RR_PlanNoChoice>
@@ -51,4 +51,16 @@
   <RR_PlanNoPages>没有匹配的法术。请添加施法职业等级或修改搜索内容。</RR_PlanNoPages>
   <RR_PlanGained>{0} 已按规划升至第 {1} 级，获得 1 级{2}。</RR_PlanGained>
   <RR_PlanPaused>{0} 的自动升级已暂停。请检查成长规划和属性上限。</RR_PlanPaused>
+  <RR_QueueTo>规划至 {0} 级  ›</RR_QueueTo>
+  <RR_EditPlanAt>修改第 {0} 级</RR_EditPlanAt>
+  <RR_QueueTip>将表中直到第 {0} 级的职业加入规划。现在选好必选特性，实际升级时才消耗经验。</RR_QueueTip>
+  <RR_ReplaceFrom>从第 {0} 级开始重新规划？完成选择后将清除后续等级的规划。</RR_ReplaceFrom>
+  <RR_QueuedThrough>已规划至 {0} 级</RR_QueuedThrough>
+  <RR_PlanTo>正在规划至 {0} 级</RR_PlanTo>
+  <RR_QueuedHelp>点击已规划的特性可修改规划。选择更高等级的特性可延长规划。在成长规划中管理法术、属性点及预设。</RR_QueuedHelp>
+  <RR_AssignBuild>套用预设</RR_AssignBuild>
+  <RR_AssignHelp>为选中的角色套用殖民地预设，替换相符角色的后续规划并开启自动升级，包括免费的第一级。保留已有选择。</RR_AssignHelp>
+  <RR_NoFit>无相符角色</RR_NoFit>
+  <RR_GroupFit>可用 {0}/{1}  ·  至 {2} 级</RR_GroupFit>
+  <RR_Assigned>{0}   ·   已套用 {1} 人，跳过 {2} 人。</RR_Assigned>
 </LanguageData>

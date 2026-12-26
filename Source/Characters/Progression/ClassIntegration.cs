@@ -272,12 +272,15 @@ public sealed partial class OriginComp
             if(usedCharges?.Count>0 && HasDueCharge(PowerTick))CheckRest();
         }
         if(rescuePending)ResolveRescue();
-        if(!HasClassLevels) return;
+        if(!HasClassLevels && !FollowPlan)return;
         elapsed+=delta;
         if(elapsed<250) return;
         int sampled=elapsed-elapsed%250;
         elapsed%=250;
-        if(!Active) return;
+        if(!Active){
+            if(FollowPlan && !HasClassLevels && PlanAvailable && Earned)AutoPlan();
+            return;
+        }
 
         if(spells?.bonds?.Count>0)EndBond(null);
         EnsurePsylink();
@@ -337,8 +340,7 @@ public sealed partial class OriginComp
         if(!wasReady && Earned && !FollowPlan)
             Messages.Message(DisplayText.Get(Caster.LabelShortCap+" can gain a class level."),Caster,MessageTypeDefOf.PositiveEvent,false);
     }
-    internal void OpenPlanner() => Find.WindowStack.Add(HasPlan && CurrentPlan?.route.Level>Build.Level
-        ?new BuildPlanWindow(this):new ClassWindow(this));
+    internal void OpenPlanner() => Find.WindowStack.Add(new ClassWindow(this));
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {
         foreach(var trans in TransmutationCommands())yield return trans;
@@ -392,6 +394,11 @@ public sealed partial class OriginComp
                 action=()=>Find.WindowStack.Add(new SheetWindow(Caster))
             };
         }
+        if(CanAdvance && !Capped && BuildPresets.Colony?.entries.Count>0)
+            yield return new AssignPlanCommand{
+                defaultLabel="RR_AssignBuild".Translate(),defaultDesc="RR_AssignHelp".Translate(),
+                icon=FeatureArt.Atlas,iconTexCoords=FeatureArt.UV(FeatureArt.Training),action=ChoosePreset
+            };
         if(CanAdvance && (!Active || Earned || Find.Selector.SingleSelectedThing==Caster))
             yield return new Command_Action {
                 defaultLabel=DisplayText.Get(!Active ? "Choose class" : Earned ? "Level up" : "Classes"),

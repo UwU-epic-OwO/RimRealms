@@ -148,8 +148,7 @@ public sealed partial class TinyHut
     }
     protected override void DrawAt(Vector3 drawLoc,bool flip=false){
         if(!Spawned || Position.Fogged(Map))return;
-        base.DrawAt(drawLoc,flip);
-        SpellBursts.DrawRune(Position.ToVector3Shifted(),"tinyHut",thingIDNumber);
+        HutCanopy.Draw(this,drawLoc);
     }
 }
 

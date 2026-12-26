@@ -205,6 +205,13 @@ public sealed partial class GameProbe : GameComponent
         if(GenCommandLine.CommandLineArgPassed("rrsupport") || GenCommandLine.CommandLineArgPassed("rrcooldowns") ||
             GenCommandLine.CommandLineArgPassed("rrpsychic") || GenCommandLine.CommandLineArgPassed("rrhut")){
             Find.TickManager.Pause();
+            if(GenCommandLine.CommandLineArgPassed("rrhut") && reload){
+                if(frames==1){
+                    var bed=Find.CurrentMap.listerThings.AllThings.OfType<TinyHut>().Single();
+                    Find.CameraDriver.SetRootPosAndSize(bed.DrawPos,6f);
+                }
+                if(frames==12)Shot("Shelter");
+            }
             if(++frames==18){
                 var worker=Find.CurrentMap.mapPawns.FreeColonistsSpawned.First(p=>p.drafter!=null && !p.Downed && p.Awake() && !p.InMentalState && !p.WorkTagIsDisabled(WorkTags.Violent)).GetComp<OriginComp>();
                 void Run(Action<Action<bool,string>> test){

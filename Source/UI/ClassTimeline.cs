@@ -20,7 +20,10 @@ public sealed partial class ClassWindow
     {
         TextAt(5,4,w-174,34,"Character progression",Gold,TextAnchor.MiddleLeft,true);
         TextAt(w-180,6,174,32,AtCap?"History":hasClass?$"Next    {path} {Rank}":$"Preview    {path}",Theme.Muted,Right);
-        TextAt(6,38,w-9,25,"RR_PlanForecast".Translate(),Theme.Muted);
+        bool following=QueuedThrough>entered;
+        if(following && Pick(new Rect(w-164,34,162,31),(comp.FollowPlan?"RR_PlanOn":"RR_PlanOff").Translate(),comp.FollowPlan,"RR_PlanAutoHelp".Translate(),CanQueue))
+            comp.FollowPlan=!comp.FollowPlan;
+        TextAt(6,38,w-(following?176:9),25,inlineOwner!=null?"RR_PlanTo".Translate(inlineOwner.destination):Planning||Rebuilding?"RR_PlanDraft".Translate():"RR_PlanForecast".Translate(),Theme.Muted);
         float left=84, middle=w<585 ? 118:145;
         int columns=Math.Max(1,(int)((w-left-middle-18)/144));
         float width=(w-left-middle-18)/columns;
@@ -66,10 +69,10 @@ public sealed partial class ClassWindow
                 }
                 else TextAt(0,y,72,rh,next?"NEXT  "+i:i.ToString(),tint,Mid);
                 var cell=new Rect(left,y,middle-6,rh);
-                bool editable=i>entered && !AtCap;
+                bool editable=i>Math.Max(entered,QueuedThrough) && !AtCap && inlineOwner==null;
                 if(editable && Mouse.IsOver(cell)) Wash(cell,Theme.Selected);
                 TextAt(left,y+rh/2-23,middle-4,24,$"{order[i]} {rank[i]}"+(editable?"  ›":""),now?Light:tint);
-                TextAt(left,y+rh/2,middle-4,22,Planning && i>original.Level && i<=entered?"RR_PlanFuture".Translate().ToString():now?"CURRENT":i<Next?"Earned":next?hasClass?"Pending":"Preview":"Forecast",tint);
+                TextAt(left,y+rh/2,middle-4,22,(Planning && i>original.Level && i<=entered || i>entered && i<=QueuedThrough)?"RR_PlanFuture".Translate().ToString():now?"CURRENT":i<Next?"Earned":next?hasClass?"Pending":"Preview":"Forecast",tint);
                 if(editable)
                 {
                     TooltipHandler.TipRegion(cell,DisplayText.Get(next?"Choose a class":"Change this prediction only. The new class continues until the next planned change."));
@@ -105,7 +108,10 @@ public sealed partial class ClassWindow
         float bottom=h-132;
         Rule(0,bottom,w);
         FeatureArt.Draw(detail.icon,6,bottom+24,61);
-        TextAt(78,bottom+9,w-82,31,detail.title,Gold,TextAnchor.MiddleLeft,true);
+        bool queue=CanQueue && level>entered;
+        TextAt(78,bottom+9,w-(queue?268:82),31,detail.title,Gold,TextAnchor.MiddleLeft,true);
+        if(queue && Pick(new Rect(w-184,bottom+5,183,35),
+            (level<=QueuedThrough?"RR_EditPlanAt":"RR_QueueTo").Translate(level),true,"RR_QueueTip".Translate(level)))QueueTo(level);
         TextAt(78,bottom+41,w-82,24,$"{order[level]} {rank[level]}    /    {detail.state}",Theme.Muted);
         string body=Body(detail.title,detail.description);
         if(lastDetail!=body){detailScroll=Vector2.zero;lastDetail=body;}

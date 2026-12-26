@@ -52,6 +52,10 @@ internal static class SpellPortrait
     static bool DrawEffect(PawnRenderer __instance,Pawn ___pawn,Vector3 drawLoc,Rot4? rotOverride){
         Pawn p=___pawn;
         if(!p.Spawned || p.Dead || p.Map!=Find.CurrentMap || p.GetComp<OriginComp>() is not OriginComp comp)return true;
+        if(TinyHut.Sheltered(p)){
+            Results.SetValue(__instance,null);
+            return false;
+        }
         var original=comp.PortraitSource;
         bool hidden=comp.Veiled,blur=!hidden && comp.Blurred;
         if(original==null && !hidden && !blur ||

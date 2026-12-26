@@ -124,15 +124,24 @@ public sealed partial class ClassWindow
             if(Pick(new Rect(w-258,y,206,40),"Back to build",true)) ReturnToBuild();
             return;
         }
-        if(Pick(new Rect(70,y,92,40),AtCap?"Close":"Cancel",false)) Close();
+        if(Pick(new Rect(70,y,92,40),AtCap?"Close":"Cancel",false)){if(inlineOwner!=null)inlineOwner.DiscardRoute();else Close();}
         if(Pick(new Rect(163,y,140,40),"Compare classes",false)) ViewPaths();
-        bool dev=!Rebuilding && comp.CanGrantDevXP && !Eligible;
+        if(QueuedThrough>entered && !Comparing){
+            bool available=comp.PlanAvailable && comp.Earned;
+            TextAt(310,y,w-604,40,"RR_QueuedThrough".Translate(QueuedThrough),Theme.Muted,Right);
+            if(Pick(new Rect(w-285,y,208,40),"RR_PlanAdvance".Translate(Next),available,"RR_PlanAdvanceHelp".Translate(),available)){
+                if(comp.TakePlannedLevel())Close();else PlanConflict();
+            }
+            return;
+        }
+        bool dev=!Planning && !Rebuilding && comp.CanGrantDevXP && !Eligible;
         if(dev && Pick(new Rect(304,y,113,40),"DEV +level XP",false)) comp.GrantDevXP(Build.Cost-Build.XP);
         float start=dev?422:302;
         string status=AtCap?"All available levels earned":step==Step.Future?"Preview only":step==Step.Class?"Choose a class to continue":
             Missing>0 ? (Missing==1?"RR_PlanChoiceLeft":"RR_PlanChoicesLeft").Translate(Missing).ToString() :
             !Eligible?"Earn XP from work and combat":Rebuilding?"Cancel discards the whole draft":"Only this level is permanent";
         if(Planning && Missing==0)status="RR_PlanDraft".Translate();
+        if(inlineOwner!=null)status="RR_PlanTo".Translate(inlineOwner.destination);
         TextAt(start,y,w-start-293,40,status,Theme.Muted,Right);
         if(hasClass && !AtCap && step!=Step.Class && step!=Step.Future &&
             Pick(new Rect(w-285,y,208,40),Eligible?(SpellGrant?"Choose spells   ›":entered==0 || HasFeatStep && feat!=ClassCatalog.Improvement || Build.HasPending?"Continue   ›":TakeLabel):$"{Build.Cost-Build.XP} XP needed",Ready,"",Ready) && ReviewChoices()) Close();
@@ -143,7 +152,8 @@ public sealed partial class ClassWindow
         Wash(new Rect(-90,-120,w+180,h+240),new Color(.01f,.023f,.03f,.66f));
         Fill(split,16,1,h-32,new Color(.94f,.73f,.4f,.42f));
         TextAt(split-12,h/2-12,25,24,"◆",Gold,Mid);
-        DrawSteps(split-12,h);
+        if(QueuedThrough>entered && step!=Step.Future)DrawQueuedSteps(split-12,h);
+        else DrawSteps(split-12,h);
         Widgets.BeginGroup(new Rect(split+17,0,w-split-22,h));
         try { DrawTimeline(w-split-22,h); } finally { Widgets.EndGroup(); }
     }
