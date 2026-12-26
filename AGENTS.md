@@ -1,3 +1,7 @@
+## Core edits
+
+Before changing Core, read [Core architecture](Design/CoreArchitecture.md) and the [gameplay regression checklist](Design/GameplayReview.md). Follow the folder ownership, shared rules and relevant checks. Record remaining gaps honestly.
+
 # Release workflow
 
 Push every project commit to GitHub in the same task, including development work between releases. Verify the remote branch matches the local commit. Reserve versioned releases for Workshop-ready builds.

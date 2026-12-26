@@ -29,6 +29,9 @@ public sealed class SpellState : IExposable
     internal IntVec3 origin, destination=IntVec3.Invalid;
     internal Pawn target,twin;
     internal Thing objectTarget;
+    // A missing cross-reference after a load must not redirect a projectile to
+    // the ground cell that supplied its original preview.
+    internal bool aimedAtObject;
     internal int meta,metaPrice;
     internal IntVec3 passengerLanding=IntVec3.Invalid;
     internal Corpse body;
@@ -60,6 +63,7 @@ public sealed class SpellState : IExposable
         Scribe_Values.Look(ref rayReady,"rayReady");
         Scribe_Values.Look(ref armorReady,"armorReady");
         Scribe_Values.Look(ref hasteReady,"hasteReady");
+        Scribe_Values.Look(ref hasteUntil,"hasteUntil");
         if(Scribe.mode==LoadSaveMode.Saving && hasteVersion==0)hasteVersion=1;
         Scribe_Values.Look(ref hasteVersion,"rrHasteVersion",0);
         Scribe_Values.Look(ref grantedHasteUntil,"rrGrantedHasteUntil");
@@ -70,7 +74,6 @@ public sealed class SpellState : IExposable
             hasteVersion=1;
         }
         Scribe_Values.Look(ref shieldReady,"shieldReady");
-        Scribe_Values.Look(ref hasteUntil,"hasteUntil");
         Scribe_Values.Look(ref shieldUntil,"shieldUntil");
         Scribe_Values.Look(ref shield,"shield");
         Scribe_Values.Look(ref cast,"cast");
@@ -90,6 +93,8 @@ public sealed class SpellState : IExposable
         Scribe_Values.Look(ref destination,"rrDestination",IntVec3.Invalid);
         Scribe_References.Look(ref target,"target");
         Scribe_References.Look(ref objectTarget,"rrSpellObjectTarget");
+        if(Scribe.mode==LoadSaveMode.Saving && objectTarget!=null)aimedAtObject=true;
+        Scribe_Values.Look(ref aimedAtObject,"rrAimedAtObject");
         Scribe_Values.Look(ref passengerLanding,"rrPassengerLanding",IntVec3.Invalid);
         Scribe_References.Look(ref body,"body");
         Scribe_Values.Look(ref remedy,"rdRemedy",-1);

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SoundDef>
+    <defName>RimRealms_Slip</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>RimRealms/Slip</clipPath></li></grains>
+        <volumeRange>27~27</volumeRange>
+        <distRange>0~35</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>RimRealms_Bind</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>RimRealms/Bind</clipPath></li></grains>
+        <volumeRange>30~30</volumeRange>
+        <distRange>0~35</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>RimRealms_Turn</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>RimRealms/Turn</clipPath></li></grains>
+        <volumeRange>28~28</volumeRange>
+        <distRange>0~35</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>RimRealms_Ambush</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>RimRealms/Ambush</clipPath></li></grains>
+        <volumeRange>24~24</volumeRange>
+        <distRange>0~35</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>RimRealms_Hammer</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>RimRealms/Hammer</clipPath></li></grains>
+        <volumeRange>29~29</volumeRange>
+        <distRange>0~35</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>RimRealms_Roar</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>RimRealms/Roar</clipPath></li></grains>
+        <volumeRange>30~30</volumeRange>
+        <distRange>0~35</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>RimRealms_Flurry</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>RimRealms/Flurry</clipPath></li></grains>
+        <volumeRange>20~20</volumeRange>
+        <distRange>0~35</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+</Defs>

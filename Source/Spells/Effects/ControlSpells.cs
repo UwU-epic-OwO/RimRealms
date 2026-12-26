@@ -200,7 +200,9 @@ public sealed partial class OriginComp
         var center=groundPoint??p.Position;
         Pawn[] targets;
         if(ControlCone(id)){
-            var cells=new HashSet<IntVec3>(ControlCells(id,center,map));
+            var footprint=ControlCells(id,center,map);
+            map.GetComponent<SpellBursts>().Spread(id,Caster,center,footprint);
+            var cells=new HashSet<IntVec3>(footprint);
             targets=map.mapPawns.AllPawnsSpawned.Where(x=>x!=Caster && cells.Contains(x.Position) && ControlTarget(id,x)).ToArray();
         }else if(radius==0)targets=SplitControl(id,p);
         else targets=(groundPoint.HasValue
@@ -208,12 +210,15 @@ public sealed partial class OriginComp
                 SpellGeometry.Contains(map,center,x.Position,radius))
             : PrayerEnemies(p,radius)).Where(x=>ControlTarget(id,x)).OrderByDescending(x=>x==p)
             .Take(id switch{"psychicScream"=>10,"massSuggestion"=>12,"eyebite" or "bane"=>3,"slow"=>6,_=>int.MaxValue}).ToArray();
+        if(groundPoint.HasValue && radius>0 && !ControlCone(id))
+            map.GetComponent<SpellBursts>().ControlRipple(id,center,radius);
         var affected=focus?new List<Entranced>():null;
-        bool resisted=true;
+        bool attempted=false,resisted=true;
         var point=center.ToVector3Shifted();
         var castMap=map;
         foreach(var victim in targets){
             if(!ControlTarget(id,victim))continue;
+            attempted=true;
             var target=victim.GetComp<OriginComp>();
             bool mind=CharmSpell(id) || FearSpell(id);
             bool saved=mind?!target.AffectMind(Caster,OrdersFear(id),end-PowerTick,dc+MartialSpellDC(victim)+PatronDC(victim),Pages[DivineIndex(id)].name):
@@ -248,7 +253,8 @@ public sealed partial class OriginComp
                 affected.Add(new Entranced{pawn=victim,retry=PowerTick+(id is "irresistibleDance" or "maze"?180:target.RetryTicks),damageAtStart=target.controlWounds});
             }
         }
-        CombatFeedback.Play(resisted?BattleCue.Block:id=="sequester"?BattleCue.Refraction:BattleCue.Curse,point,castMap);
+        // Cones have already played a single directional cue at release.
+        if(!ControlCone(id))CombatFeedback.Play(ControlCue(id,attempted,resisted),point,castMap);
         if(!focus || affected.Count==0)return;
         if(id=="blindness")deafFocus=sensePick==1;
         controlId=id;

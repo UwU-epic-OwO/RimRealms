@@ -43,28 +43,32 @@ public sealed partial class OriginComp
         };
     }
 
-    bool ResolveGrave(string id,Pawn target,bool manual=false)
+    bool ResolveGrave(string id,Pawn target,bool manual=false,bool audible=true)
     {
         if(!GraveTarget(id,target))return false;
         switch(id){
             case "falseLife":
                 GrantTemp(16,"False Life",PowerTick+1800);
+                SpellBursts.PrayerAt(target).Play(id,audible:audible);
                 break;
             case "enfeeble":
                 Weaken(target);
+                SpellBursts.PrayerAt(target).Play(id,target.GetComp<OriginComp>().enfeebleEnd>PowerTick,audible);
                 break;
             case "chill":
                 target.GetComp<OriginComp>().chillEnd=PowerTick+360;
-                PrayerHit(target,id,NecroticDamage,8,allowDowned:manual);
+                PrayerHit(target,id,NecroticDamage,8,allowDowned:manual,audible:audible);
                 break;
             case "drain":
-                CombatFeedback.Play(BattleCue.Impact,target.DrawPos,target.Map,false);
+                var point=SpellBursts.PrayerAt(target);
                 var result=SpellHit(target,id,new DamageInfo(NecroticDamage,24,0f,-1,Caster));
+                point.Play(id,result.totalDamageDealt>0,audible);
                 int amount=(int)(result.totalDamageDealt/2);
-                if(amount>0 && Caster.Spawned && !Caster.Dead)HealWounds(Caster,amount);
+                if(amount>0 && Caster.Spawned && !Caster.Dead && HealWounds(Caster,amount))
+                    SpellBursts.PrayerAt(Caster).Play("drainHeal",audible:false);
                 break;
             case "blight":
-                PrayerHit(target,id,NecroticDamage,SpellSaved(id,target)?22:44,allowDowned:manual);
+                PrayerHit(target,id,NecroticDamage,SpellSaved(id,target)?22:44,allowDowned:manual,audible:audible);
                 break;
             default:return false;
         }

@@ -208,7 +208,10 @@ public sealed partial class OriginComp
         if(id is "sleetStorm" or "darkness")foreach(var c in cells)GasUtility.AddGas(c,map,GasType.BlindSmoke,180);
         if(id=="darkness")return;
         SpellIgnition.IgniteArea(id,cells,map,Caster);
-        if(id=="delayedFireball")CombatFeedback.Play(BattleCue.Meteor,center.ToVector3Shifted(),map);
+        if(id=="delayedFireball"){
+            CombatFeedback.Play(BattleCue.Detonate,center.ToVector3Shifted(),map);
+            map.GetComponent<SpellBursts>().Blast("fireball",center,center,cells);
+        }
         string effect=id;
         D kind=rule.type;
         DamageDef wound=kind switch{

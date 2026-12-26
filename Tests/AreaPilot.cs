@@ -9,7 +9,7 @@ public sealed partial class GameProbe
 {
     IntVec3 pilotSite;
     Pawn pilotCaster;
-    readonly string[] pilotIds={"fireStorm","strike","sun"};
+    readonly string[] pilotIds={"fireStorm","strike","sun","meteorSwarm"};
     void PilotFrame(Action<bool,string> check,Action<string> report,Action<string> shot){
         var map=Find.CurrentMap;
         Find.TickManager.Pause();
@@ -51,7 +51,7 @@ public sealed partial class GameProbe
         if(frames<26)return;
         int index=(frames-26)/95, frame=(frames-26)%95;
         if(index>=pilotIds.Length){
-            if(index==3 && frame==0)report("Area pilot complete");
+            if(index==pilotIds.Length && frame==0)report("Area pilot complete");
             if(frame==8)UnityEngine.Application.Quit();
             return;
         }
@@ -73,21 +73,37 @@ public sealed partial class OriginComp
     internal void TestAreas(IntVec3 center,Action<bool,string> check){
         var map=Caster.Map;
         var wall=GenSpawn.Spawn(ThingMaker.MakeThing(ThingDefOf.Wall,ThingDefOf.Steel),center+new IntVec3(2,0,0),map);
-        foreach(var rule in new[]{AreaRule.FireStorm,AreaRule.FlameStrike,AreaRule.Sunburst}){
-            int radius=rule.Id=="sun"?8:rule.Id=="strike"?4:7;
-            check(rule.Id=="fireStorm"?StrikeGroundCast(rule.Id) && !AreaPrayer(rule.Id):
+        foreach(var rule in new[]{AreaRule.FireStorm,AreaRule.FlameStrike,AreaRule.Sunburst,AreaRule.MeteorSwarm}){
+            int radius=rule.Id switch{"fireStorm"=>7,"strike"=>4,"meteorSwarm"=>3,_=>8};
+            bool strike=rule.Id is "fireStorm" or "meteorSwarm";
+            check(strike?StrikeGroundCast(rule.Id) && !AreaPrayer(rule.Id):
                 AreaPrayer(rule.Id) && !StrikeGroundCast(rule.Id),"Cast route "+rule.Id);
             var actual=rule.Resolve(map,center);
             var old=GenRadial.RadialCellsAround(center,radius,true).Where(c=>AreaReaches(center,c,map));
-            var expected=old.Where(c=>rule.Id=="fireStorm" || FieldReaches(center,c,map));
+            var expected=old.Where(c=>strike || FieldReaches(center,c,map));
+            if(rule==AreaRule.MeteorSwarm){
+                var mask=MeteorPattern.Landings(map,center);
+                var union=MeteorPattern.Sites.Where((m,i)=>(mask&(1<<i))!=0)
+                    .SelectMany(m=>rule.Resolve(map,center+m.Offset).Cells).ToHashSet();
+                var preview=StrikeEffectCells(rule.Id,center);
+                check(union.SetEquals(preview) && union.Count==preview.Count,"Meteor preview matches union of craters behind cover");
+                check((mask&2)==0 && (mask&1)==1,"Blocked landing skipped independently");
+            }
             check(old.SequenceEqual(actual.Terrain) && actual.Cells.SequenceEqual(expected) &&
                 !actual.Contains(center+new IntVec3(4,0,0)) && actual.Contains(center),"Blocked area and terrain parity "+rule.Id);
             foreach(var cue in new[]{rule.Charge,rule.Impact})
                 check(DefDatabase<SoundDef>.GetNamedSilentFail(CombatFeedback.Style(cue).sound)!=null,"Sound "+cue);
         }
         wall.Destroy();
-        foreach(var rule in new[]{AreaRule.FireStorm,AreaRule.FlameStrike,AreaRule.Sunburst}){
+        foreach(var rule in new[]{AreaRule.FireStorm,AreaRule.FlameStrike,AreaRule.Sunburst,AreaRule.MeteorSwarm}){
             var area=rule.Resolve(map,center);
+            if(rule==AreaRule.MeteorSwarm)
+                {
+                    var cells=StrikeEffectCells(rule.Id,center);
+                    check(MeteorPattern.Sites.All(m=>cells.Contains(center+m.Offset)) &&
+                        !cells.Contains(center+new IntVec3(0,0,-8)) && cells.Contains(center+IntVec3.East*8),
+                        "Meteor Swarm reaches separate sites while leaving gaps");
+                }
             check(area.Cells.Count==GenRadial.NumCellsInRadius(rule.Radius) &&
                 area.Contains(center+new IntVec3(rule.Radius,0,0)) &&
                 !area.Contains(center+new IntVec3(rule.Radius+1,0,0)),"Open radius "+rule.Id+" "+area.Cells.Count);
@@ -95,13 +111,13 @@ public sealed partial class OriginComp
     }
     internal bool PilotPaid(string id)=>divineReady?.ContainsKey(id)==true;
     internal void PilotStart(string id,IntVec3 cell,Action<bool,string> check,Action<string> report){
-        build=AdventurerDraft(PathClass.Cleric,20,false,GeneratedScores().Scores);
+        build=AdventurerDraft(id=="meteorSwarm"?PathClass.Wizard:PathClass.Cleric,20,false,GeneratedScores().Scores);
         usedCharges=null;spells=new SpellState();divineReady=null;toLearn=new();policies=new();
         unprepared=new(Pages.Select(p=>p.id));Invalidate();Caster.stances.SetStance(new Stance_Mobile());ResetPreparation();
         int i=SpellLists.Index(id),rank=Pages[i].rank;
         check(PlanFor(i).Fit(i,true),"Prepared "+id);
         unprepared.Remove(id);
-        bool started=id=="fireStorm"?BeginSpell(id,rank,aimCell:cell):BeginGround(id,rank,cell);
+        bool started=StrikeGroundCast(id)?BeginSpell(id,rank,aimCell:cell):BeginGround(id,rank,cell);
         check(started,"Begin "+id+(started?"":" "+CastProblem(id,rank)));
         report(id+" warmup "+(spells.release-PowerTick));
     }

@@ -313,10 +313,9 @@ public sealed partial class OriginComp
         if(GraveSpell(id) && !ResolveGrave(id,target,manual))return false;
         if(combat && !ResolveCombatPrayer(id,target))return false;
         if(releasingTwin!=null && id!="hold"){
-            if(id=="sacred"){
-                if(!SpellSaved(id,releasingTwin))SpellHit(releasingTwin,id,new DamageInfo(RadiantDamage,SacredPower,.3f,-1,Caster));
-            }else if(GraveSpell(id))ResolveGrave(id,releasingTwin,manual);
-            else ResolveCombatPrayer(id,releasingTwin);
+            if(id=="sacred")SacredImpact(releasingTwin,false);
+            else if(GraveSpell(id))ResolveGrave(id,releasingTwin,manual,false);
+            else ResolveCombatPrayer(id,releasingTwin,false);
         }
         PayMaterial(id);
         if(IsSpirit(id))PaySummon(id,rank,Spirit(id));
@@ -326,8 +325,7 @@ public sealed partial class OriginComp
         if(id is "pwh" or "pws"){ResolveWord(id,target);return true;}
         if(IsSpirit(id) || FormSpell(id) || id=="pwk" || combat || GraveSpell(id) || id is "fey" or "earth")return true;
         if(id=="sacred"){
-            CombatFeedback.Play(BattleCue.Grace,target.DrawPos,target.Map,true);
-            if(!SpellSaved(id,target))SpellHit(target,id,new DamageInfo(RadiantDamage,SacredPower,.3f,-1,Caster));
+            SacredImpact(target,true);
             return true;
         }
         var recipients=Radius(id)==0?new[]{target}:Caster.Map.mapPawns.AllPawnsSpawned
@@ -357,7 +355,8 @@ public sealed partial class OriginComp
                     break;
             }
             if(p==Caster)ShareCompanionSpell(id);
-            CombatFeedback.Play(id is "holyAura" or "bless" or "deathWard"?BattleCue.Grace:BattleCue.Heal,p.DrawPos,p.Map,p==target);
+            if(id is "holyAura" or "bless" or "deathWard")SpellBursts.PrayerAt(p).Play(id,audible:p==target);
+            else CombatFeedback.Play(BattleCue.Heal,p.DrawPos,p.Map,p==target);
             if(id is "holyAura" or "bless" or "deathWard" or "spare" or "antidote")
                 MoteMaker.ThrowText(p.DrawPos,p.Map,DisplayText.Get(Pages[DivineIndex(id)].name));
         }

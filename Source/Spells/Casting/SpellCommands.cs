@@ -108,7 +108,7 @@ public sealed partial class OriginComp
 
     void TickSpells(int delta)
     {
-        if (spells?.hasteUntil > 0 && (spells.hasteUntil<=PowerTick || !HasteConcentrationActive || Raging)) EndConcentration();
+        if (spells?.hasteUntil > 0 && (!HasteConcentrationActive || !Ready || Raging)) EndConcentration();
         if (CastingSpell)
         {
             if (!SpellReady || ComponentProblem(spells.cast)!=null || Caster.Position != spells.origin || !ContinueWarmup() ||
@@ -144,15 +144,17 @@ public sealed partial class OriginComp
     string SpellPolicy=>FeatOn("Spell Sniper")?"Hostile or ordered wildlife within 8 / 16 / 36 cells. Stand still.":"Hostile or ordered wildlife within 8 / 16 / 24 cells. Stand still.";
     CombatAction SpellCommand(string id,string name,int icon,int rank,string detail)
     {
-        bool targeted = id is "bolt" or "ray" or "haste" or "armor";
+        bool buff = id is "haste" or "armor";
+        string range=buff?SpellRange(id):"RR_FireRange".Translate(ManualRange(id)).ToString();
         string cost = rank==0 ? "Free" : CastCost(id,rank);
         return new CombatAction {
             Id=CastId(id,rank), Name=name, Kind=TrayKind.Spells, Icon=icon, CanReserve=rank>0,
             Count=cost+" · "+(Warmup(id)/60f).ToString("0.##")+"s · "+Components(id),
             Disabled=CastProblem(id,rank),
-            Description=DisplayText.Get(detail)+" "+"RR_SpellCooldown".Translate().ToString()+(targeted?" "+"RR_FireRange".Translate(FeatOn("Spell Sniper")?36:24).ToString():""),
-            Policy=SpellPolicy+(targeted?" Can cast during weapon recovery. Avoids nearby allies.":""),
-            Use=()=>{ if (targeted) AimSpell(id,rank); else BeginSpell(id,rank); }
+            Description=DisplayText.Get(detail)+" "+"RR_SpellCooldown".Translate().ToString()+" "+range,
+            Policy=buff?"RR_AutoWardPolicy".Translate(ManualRange("bolt")).ToString():
+                SpellPolicy+" Can cast during weapon recovery. Avoids nearby allies.",
+            Use=()=>AimSpell(id,rank)
         };
     }
 
@@ -210,10 +212,10 @@ public sealed partial class OriginComp
         }
         if(showSpells && AvailablePage(1) && (!preparedOnly || Prepared("armor")))
             yield return SpellCommand("armor","Mage Armor",FeatureArt.Armor,1,
-            $"Choose yourself or a willing allied humanoid. Gain the protection of steel plate for 6 colony hours. Stronger worn armor takes precedence.\n{MageArmor.Ratings}");
+            $"Gain the protection of steel plate for 6 colony hours. Stronger worn armor takes precedence.\n{MageArmor.Ratings}");
         if (showSpells && AvailablePage(4) && (!preparedOnly || Prepared("haste")))
             yield return SpellCommand("haste","Haste",FeatureArt.Haste,3,
-                "Concentration, up to 20 seconds. Target yourself or a willing ally. The beneficiary moves and works twice as fast; aiming and attack recovery take half as long.");
+                "RR_HasteCommand".Translate(HasteTicks/60).ToString());
         if (showSpells && AvailablePage(3) && (!preparedOnly || Prepared("ray")))
             foreach (int rank in RayRanks)
                 yield return SpellCommand("ray",rank==2?"Scorching Ray":"Scorching Ray R"+rank,FeatureArt.Ray,rank,

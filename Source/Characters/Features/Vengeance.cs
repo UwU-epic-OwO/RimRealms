@@ -47,8 +47,10 @@ public sealed partial class OriginComp
         if(counteringVow || until+delta<=PowerTick || !CanCounterVow(foe) || LegalSwing(foe) is not Verb verb)return;
         counteringVow=true;
         try{
+            int before=CombatFeedback.SoundSequence;
             if(!Caster.meleeVerbs.TryMeleeAttack(foe,verb,false))return;
             reactionUntil=PowerTick+360;
+            Respond(Motion.Counter,foe,before==CombatFeedback.SoundSequence);
             if(Caster.Spawned)MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("Soul of Vengeance"));
         }finally{counteringVow=false;}
     }

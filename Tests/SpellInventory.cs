@@ -93,6 +93,7 @@ public sealed partial class OriginComp
                 "dragonBreath"=>"granted cone "+StrikeRange(id),"prismWall"=>"panels",
                 _ when StrikeCone(id)=>"cone "+StrikeRange(id),
                 _ when ControlCone(id)=>"cone "+ControlRange(id),
+                "meteorSwarm"=>MeteorPattern.Sites.Length+" discs "+AreaRule.MeteorSwarm.Radius,
                 _ when StrikeSpell(id) && StrikeData.Info[id].radius>0=>"disc "+StrikeData.Info[id].radius,
                 _ when StructureSpell(id) && WardRadius(id)>0=>"ward "+WardRadius(id),
                 _ when ControlSpell(id) && ControlRadius(id)>0=>"disc "+ControlRadius(id),

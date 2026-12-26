@@ -84,9 +84,9 @@
   <RRText_A_barrier_springs_up_49a2ea59d>A barrier springs up before you. If you raise it in response to a blow, it protects you from that blow as well.</RRText_A_barrier_springs_up_49a2ea59d>
   <RRText_A_bead_of_flame_c268fbe0c>A bead of flame detonates after 6 seconds for 140 fire damage and ignites the area. Breaking concentration before detonation quenches the spark.</RRText_A_bead_of_flame_c268fbe0c>
   <RRText_A_beam_of_crackling_f2d21c1d2>A beam of crackling power strikes your foe for 13 force damage. You fire one more beam at character levels 5, 11 and 17. All beams strike the same foe.</RRText_A_beam_of_crackling_f2d21c1d2>
-  <RRText_A_beam_of_sunlight_d2fc11cd4>A beam of sunlight cuts through each creature between you and your foe, dealing 42 radiant damage. The beam strikes again every 3 seconds. A failed save briefly stuns.</RRText_A_beam_of_sunlight_d2fc11cd4>
+  <RRText_A_beam_of_sunlight_d2fc11cd4>Every 3 seconds, a beam of sunlight shines from you toward the chosen point, stopping at cover or maximum range. Creatures in its path take 42 radiant damage. A failed save briefly stuns.</RRText_A_beam_of_sunlight_d2fc11cd4>
   <RRText_A_blade_of_fire_c0e7edf95>A blade of fire strikes an adjacent foe for 41 fire damage now and every 3 seconds. Leaving reach ends the spell.</RRText_A_blade_of_fire_c0e7edf95>
-  <RRText_A_blaze_of_color_edb506114>A blaze of color dazzles sighted foes within 3 cells of your target. They lose 60% of their melee and shooting accuracy for 6 seconds.</RRText_A_blaze_of_color_edb506114>
+  <RRText_A_blaze_of_color_edb506114>A fan of brilliant colors dazzles sighted creatures in front of you. They lose 60% of their melee and shooting accuracy for 6 seconds.</RRText_A_blaze_of_color_edb506114>
   <RRText_A_blunt_melee_hit_bb985adf3>A blunt melee hit can push an enemy back every 6 seconds.</RRText_A_blunt_melee_hit_bb985adf3>
   <RRText_A_bolt_of_light_f980005d3>A bolt of light deals 50 radiant damage and marks your foe. The next direct hit against the marked creature deals 50% more damage and ends the mark.</RRText_A_bolt_of_light_f980005d3>
   <RRText_A_briar_fox_springs_936a222e1>A briar fox springs from the undergrowth. It sows and harvests crops, cuts marked plants and hauls supplies. You can call one fox at a time.</RRText_A_briar_fox_springs_936a222e1>
@@ -180,7 +180,9 @@
   <RRText_A_thin_green_ray_c052d2fc1>A thin green ray tears into one creature for 132 force damage. Alternatively, breach a wall, door or rock face for 880 damage at rank 6, plus 140 per higher rank. Removing supports may collapse a roof. Possessions and bodies remain intact.</RRText_A_thin_green_ray_c052d2fc1>
   <RRText_A_touch_of_grave_e3309009c>A touch of grave magic deals 78 necrotic damage to a foe, bypassing armor.</RRText_A_touch_of_grave_e3309009c>
   <RRText_A_veil_of_slumber_46d8451bf>A veil of slumber settles over foes within 3 cells of your target. A sleeping creature cannot act and wakes when it takes damage.</RRText_A_veil_of_slumber_46d8451bf>
-  <RRText_A_vision_of_terror_7f6aab588>A vision of terror sends your target and nearby foes within 4 cells fleeing from you.</RRText_A_vision_of_terror_7f6aab588>
+  <RRText_A_vision_of_terror_7f6aab588>You project a vision of terror in a cone. Creatures that fail their save flee from you.</RRText_A_vision_of_terror_7f6aab588>
+  <RR_ConeRange>Self · {0}-cell cone</RR_ConeRange>
+  <RR_BeamRange>{0}-cell line</RR_BeamRange>
   <RRText_A_ward_turns_aside_31f8141d8>A ward turns aside 75% of damage dealt by hostile pawns. Attacking or beginning a spell ends the ward.</RRText_A_ward_turns_aside_31f8141d8>
   <RRText_A_watch_rune_warns_31b74c7ba>A watch rune warns you when a hostile creature is visible within 10 cells. It sounds at most once every 30 seconds.</RRText_A_watch_rune_warns_31b74c7ba>
   <RRText_A_wave_of_healing_89a6cbcdb>A wave of healing washes over one creature and all allies within 16 cells of it. It also cures blood loss, common diseases, poisoning and ailments of sight or hearing.</RRText_A_wave_of_healing_89a6cbcdb>
@@ -2202,7 +2204,9 @@
   <RRText_Message_delivered_9dc37d134>Message delivered</RRText_Message_delivered_9dc37d134>
   <RRText_Metamagic_864789f17>Metamagic</RRText_Metamagic_864789f17>
   <RRText_Meteor_Swarm_6b2079745>Meteor Swarm</RRText_Meteor_Swarm_6b2079745>
-  <RRText_Meteors_converge_on_your_e15d83da1>Meteors converge on your foe. Every creature within 8 cells takes 100 fire and 100 bludgeoning damage. The impacts kindle fires.</RRText_Meteors_converge_on_your_e15d83da1>
+  <RRText_Meteors_converge_on_your_e15d83da1>Seven meteors fall in quick succession around a point you choose. Each explodes in a 3-cell radius and can start fires. A creature caught in one or more blasts takes 100 fire and 100 bludgeoning damage once per casting, or half on a successful Dexterity save.</RRText_Meteors_converge_on_your_e15d83da1>
+  <RR_MeteorRange>{0} cells · {1} impacts, {2}-cell radius each</RR_MeteorRange>
+  <RR_MeteorPattern>The blasts follow a fixed pattern reaching up to 8.4 cells from the chosen point. Cover and map edges can cut off part of the pattern. Check the highlighted ground for allies.</RR_MeteorPattern>
   <RRText_Mimic_3f27eab30>Mimic</RRText_Mimic_3f27eab30>
   <RRText_Mimic_2369757af>Mimic!</RRText_Mimic_2369757af>
   <RRText_Mind_Blank_dce443bac>Mind Blank</RRText_Mind_Blank_dce443bac>
@@ -4744,6 +4748,13 @@
   <RR_RayCommand>{0} rays deal {1} fire damage each. All ranks share a cooldown.</RR_RayCommand>
   <RR_SpellCooldown>6s cooldown.</RR_SpellCooldown>
   <RR_FireRange>Range {0} cells. Allies and terrain can burn.</RR_FireRange>
+  <RR_HasteRange>{0} cells · Self or a willing humanoid ally with a class</RR_HasteRange>
+  <RR_MageArmorRange>{0} cells · Self or a willing humanoid ally</RR_MageArmorRange>
+  <RR_AutoWardPolicy>Automatically cast on yourself when an enemy or ordered animal target is within 8 / 16 / {0} cells. Stand still.</RR_AutoWardPolicy>
+  <RR_HasteCommand>Concentration, up to {0} seconds. The target moves and works twice as fast. Aiming and attack recovery take half as long.</RR_HasteCommand>
+  <RRText_EndHasteCommand>End concentration now, ending Haste on its beneficiary. The spent slot stays spent.</RRText_EndHasteCommand>
+  <RRText_HasteRecipient>Choose yourself or a willing ally, including a downed one. The beneficiary moves and works twice as fast. Aiming and recovery between attacks take half as long. Gain 5 melee dodge rating and 10 percentage points of ranged evasion.</RRText_HasteRecipient>
+  <RRText_MageArmorRecipient>Choose yourself or a willing allied humanoid. Shimmering plates of force guard the beneficiary's torso, neck, shoulders, arms and legs as well as a suit of steel plate. For each hit, the stronger of worn armor and the spell protects the struck part. Shields work normally.</RRText_MageArmorRecipient>
   <RR_FocusConfirm>This ends {0}. Select the same action again within 5 seconds to continue.</RR_FocusConfirm>
   <RR_FocusReplace>Replaces concentration on {0}.</RR_FocusReplace>
   <RR_FocusLost>Concentration broken · {0}</RR_FocusLost>

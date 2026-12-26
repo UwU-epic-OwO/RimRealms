@@ -9,7 +9,7 @@ public sealed partial class OriginComp
 {
     string FocusName=>ZoneFocused?ZoneFocusName:StrikeFocused?StrikeFocusName:ControlFocused?ControlFocusName:
         BoonFocused?BoonFocusName:formFocus!=null?FormSpellName:held!=null?"Hold Person":
-        focusField!=null?Pages[DivineIndex(focusField.id)].name:Hasted?"Haste":MarkActive?"Hunter’s Mark":null;
+        focusField!=null?Pages[DivineIndex(focusField.id)].name:HasteConcentrationActive?"Haste":MarkActive?"Hunter’s Mark":null;
     string FocusStatus=>"RR_FocusStatus".Translate(DisplayText.Get(FocusName)).ToString();
 
     void FocusBroken(string name){

@@ -56,7 +56,8 @@ public sealed partial class SpellBursts
             Stamp(p+Vector3Utility.FromAngleFlat(a)*(.53f*len),Radiance.Ray,size*.13f,len,a);
         }
     }
-    internal static void Gather(AreaRule rule,IntVec3 cell,int remaining){
+    internal static void Gather(AreaRule rule,Map map,IntVec3 cell,int remaining){
+        if(rule==AreaRule.MeteorSwarm){GatherMeteors(map,cell,remaining);return;}
         float u=1-Mathf.Clamp01(remaining/55f);
         if(u<=0)return;
         var p=At(cell);
@@ -84,11 +85,13 @@ public sealed partial class SpellBursts
             if(age>=area.Rule.Lifetime){impacts.RemoveAt(i);continue;}
             if(!visible || age<0 || area.Center.Fogged(map) ||
                 !Find.CameraDriver.CurrentViewRect.ExpandedBy(area.Rule.Radius+2).Contains(area.Center))continue;
-            DrawArea(area,age,impacts.Count>3);
+            // One Meteor Swarm can occupy seven small footprints at once.
+            DrawArea(area,age,impacts.Count>(area.Rule==AreaRule.MeteorSwarm?7:3));
         }
     }
     static void DrawArea(SpellArea area,int age,bool busy){
         var rule=area.Rule;
+        if(rule==AreaRule.MeteorSwarm){Bombard(area,age,busy);return;}
         var p=At(area.Center);
         bool fire=rule==AreaRule.FireStorm, sun=rule==AreaRule.Sunburst;
         float t=age/(float)rule.Lifetime,fade=1-t;

@@ -1,3 +1,4 @@
+using RimWorld;
 using System;
 using System.Linq;
 using Verse;
@@ -29,14 +30,30 @@ public sealed partial class OriginComp
                 .Where(c=>c!=origin && c.InBounds(map)).Distinct();
             check(old.SequenceEqual(StrikeEffectCells("sunbeam",origin+d)),"Sunbeam parity "+d);
         }
+        // The same aim persists between pulses. If a door closes or the caster
+        // retreats, clip this pulse without losing the original destination.
+        var beamAim=origin+IntVec3.East*6;
+        var door=GenSpawn.Spawn(ThingMaker.MakeThing(ThingDefOf.Wall,ThingDefOf.Steel),origin+IntVec3.East*3,map);
+        var stopped=StrikeEffectCells("sunbeam",beamAim);
+        door.Destroy();
+        var reopened=StrikeEffectCells("sunbeam",beamAim);
+        check(stopped.Count==3 && stopped.Last()==origin+IntVec3.East*3 && reopened.Count==6 && reopened.Last()==beamAim,
+            "Sunbeam stops at the first obstruction, then resumes after it clears");
+        var shortened=SpellGeometry.Beam(map,origin,beamAim,3);
+        check(shortened.SequenceEqual(reopened.Take(3)) && StrikeEffectCells("sunbeam",origin).Count==0 &&
+            StrikeEffectCells("sunbeam",origin+IntVec3.East*24).All(c=>origin.InHorDistOf(c,18)),
+            "A displaced Sunbeam caster retains the range limit and cannot shoot through itself");
         var center=origin+new IntVec3(1,0,0);
         foreach(var (id,rule) in StrikeData.Info){
-            if(rule.radius<=0)continue;
+            if(rule.radius<=0 || id=="meteorSwarm")continue;
             var cells=StrikeEffectCells(id,center);
             var old=GenRadial.RadialCellsAround(center,rule.radius,true).Where(c=>Visible(center,c));
             var oldVictims=GenRadial.RadialCellsAround(center,rule.radius+1,true)
                 .Where(c=>c.InHorDistOf(center,rule.radius) && Visible(center,c));
             check(cells.SequenceEqual(old) && cells.ToHashSet().SetEquals(oldVictims),"Strike explosion and victim parity "+id);
+            if(StrikeAreaPoint(id) && AreaRule.For(id)==null)
+                check(new SpellBursts(map).DiscTest(id,center,rule.radius,cells),
+                    "Resolved strike burst reaches the edge without a pawn "+id);
         }
         check(StrikeEffectCells("fireStorm",center).SequenceEqual(AreaRule.FireStorm.Resolve(map,center).Cells),
             "Fire Storm preview matches impact");

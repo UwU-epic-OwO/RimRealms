@@ -11,8 +11,6 @@ public sealed partial class SpellBursts
     [StaticConstructorOnStartup]
     static class Art
     {
-        internal static readonly Material Ring=Ink.Bake(new Color(1,.48f,.09f),(x,y)=>
-            .74f*Mathf.Clamp01(1-12*Mathf.Abs(x*x+y*y-.87f)),256);
         internal static readonly Material Dial=Ink.Bake(new Color(.48f,.84f,1),(x,y)=>{
             float r=Mathf.Sqrt(x*x+y*y),a=Mathf.Atan2(x,y);
             float tick=Mathf.Abs(Mathf.Sin(30*a));
@@ -161,33 +159,5 @@ public sealed partial class SpellBursts
             if(i%2==0)Segment(node,pos,.085f*size);
         }
         if(t>.58f)Stamp(pos,Ink.Flash,2.2f*size,3f*size);
-    }
-
-    internal static void Fall(Vector3 center,int remaining){
-        center.y=AltitudeLayer.MoteOverhead.AltitudeFor();
-        for(int i=0;i<7;i++){
-            float t=remaining/(60f-4*i);
-            if(t>1)continue;
-            var offset=i==0?Vector3.zero:Vector3Utility.FromAngleFlat(60*i)*(3.4f+i%3);
-            float slope=.42f+.045f*(i%4);
-            float distance=12*t*(1.24f-.24f*t);
-            var head=center+offset+new Vector3(slope*distance,0,distance);
-            float size=(i==0?1.62f:.92f)*(1-.48f*t);
-            var axis=new Vector3(slope,0,1).normalized*size;
-            var side=new Vector3(axis.z,0,-axis.x);
-            float angle=Mathf.Atan(slope)*Mathf.Rad2Deg;
-            float length=3.45f+.32f*Mathf.Cos(25*t+i);
-            Stamp(head+axis*(length*.5f-.16f),Art.Wake,1.52f*size,length*size,angle);
-            Stamp(head+axis*.63f,Ink.Gold,.92f*size,2.7f*size,angle);
-            Stamp(head,Ink.Fire,1.68f*size,1.68f*size);
-            for(int j=1;j<=6;j++){
-                float age=Mathf.Repeat(i*.417f+j*.618f-t*3.4f,1);
-                float r=(1-age)*size*(j%3==0?.32f:.18f);
-                var spark=head+axis*(.17f+3.34f*age)+side*((j%2==0?1:-1)*(.37f+.55f*age));
-                Stamp(spark+axis*.17f,Art.Wake,r*1.4f,r*4.6f,angle);
-                Stamp(spark,j%3==0?Art.Stone:Ink.Gold,r,r,210*age);
-            }
-            Stamp(head,Art.Stone,size,size,360*t+i*71);
-        }
     }
 }

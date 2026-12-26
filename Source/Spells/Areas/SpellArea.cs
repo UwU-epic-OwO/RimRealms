@@ -10,8 +10,9 @@ internal sealed record AreaRule(string Id,int Radius,bool WalkableVictims,Battle
     internal static readonly AreaRule FireStorm=new("fireStorm",7,false,BattleCue.Gale,BattleCue.FireStorm,104);
     internal static readonly AreaRule FlameStrike=new("strike",4,true,BattleCue.Descent,BattleCue.FlameStrike,68);
     internal static readonly AreaRule Sunburst=new("sun",8,true,BattleCue.Dawn,BattleCue.Sunburst,85);
+    internal static readonly AreaRule MeteorSwarm=new("meteorSwarm",3,false,BattleCue.Infall,BattleCue.Bombardment,105);
     internal static AreaRule For(string id)=>id switch{
-        "fireStorm"=>FireStorm,"strike"=>FlameStrike,"sun"=>Sunburst,_=>null
+        "fireStorm"=>FireStorm,"strike"=>FlameStrike,"sun"=>Sunburst,"meteorSwarm"=>MeteorSwarm,_=>null
     };
     internal SpellArea Resolve(Map map,IntVec3 center)=>new(this,map,center);
 }
@@ -36,9 +37,9 @@ internal sealed class SpellArea
         }
     }
 
-    internal void Impact(Map map,Pawn caster){
+    internal void Impact(Map map,Pawn caster,bool audible=true){
         SpellIgnition.IgniteArea(Rule.Id,Terrain,map,caster);
-        CombatFeedback.Play(Rule.Impact,Center.ToVector3Shifted(),map);
+        if(audible)CombatFeedback.Play(Rule.Impact,Center.ToVector3Shifted(),map);
         if(map==Find.CurrentMap && !Center.Fogged(map))map.GetComponent<SpellBursts>().ShowArea(this);
     }
 }

@@ -313,7 +313,11 @@ public sealed partial class OriginComp
             case C.Cleric:
                 bool healed = false;
                 foreach (var pawn in Caster.Map.mapPawns.AllPawnsSpawned.ToArray())
-                    if (HeroTarget(c,pawn)) healed |= HealWounds(pawn,3+r/2+(sub == "Life" ? 3 : 0));
+                    if (HeroTarget(c,pawn) && HealWounds(pawn,3+r/2+(sub == "Life" ? 3 : 0))){
+                        healed=true;
+                        if(pawn!=Caster && pawn.GetComp<OriginComp>()?.ShowMotion==true)
+                            CombatFeedback.Play(BattleCue.Heal,pawn.DrawPos,pawn.Map,false);
+                    }
                 if (!healed)
                 {
                     MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("No injuries nearby"));
@@ -354,10 +358,15 @@ public sealed partial class OriginComp
         (heroReady ??= new())[c] = PowerTick + (key==null?2500*HeroHours(c):360);
         if(c==C.Rogue)ThiefAction(end);
         Invalidate();
-        Cue(c switch {
-            C.Barbarian or C.Druid=>BattleCue.Fury,
-            C.Cleric or C.Paladin or C.Fighter or C.Warlock=>BattleCue.Heal,
-            C.Bard=>BattleCue.Grace,C.Rogue or C.Monk=>BattleCue.Dash,_=>BattleCue.Haste
+        if(c==C.Barbarian)Respond(Motion.Fury);
+        else if(c is C.Paladin or C.Warlock or C.Bard){
+            if(target.GetComp<OriginComp>()?.ShowMotion==true)
+                CombatFeedback.Play(c==C.Bard?BattleCue.Grace:BattleCue.Heal,target.DrawPos,target.Map);
+        }
+        else Cue(c switch {
+            C.Druid=>BattleCue.Fury,
+            C.Cleric or C.Fighter=>BattleCue.Heal,
+            C.Rogue or C.Monk=>BattleCue.Dash,_=>BattleCue.Haste
         });
         MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get(HeroName(c)));
         return true;

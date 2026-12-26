@@ -225,7 +225,7 @@ public sealed partial class OriginComp
             }
             var cue=id switch{
                 "invisibility" or "greaterInvis" or "blur" or "ethereal" or "meldStone"=>BattleCue.Refraction,
-                "protectEvil" or "globe" or "sanctuary" or "wardBond"=>BattleCue.Raise,
+                "protectEvil" or "globe" or "sanctuary" or "wardBond" or "faithShield"=>BattleCue.Raise,
                 "flight" or "windWalk" or "freedom" or "levitate"=>BattleCue.Dash,
                 _=>BattleCue.Grace};
             CombatFeedback.Play(cue,q.DrawPos,q.Map,q==p);

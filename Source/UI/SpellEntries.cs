@@ -35,6 +35,7 @@ public sealed partial class OriginComp
         _ when BoonSpell(id)=>BoonDuration(id),
         _ when ControlSpell(id)=>ControlDuration(id),
         "pws"=>"Up to 24 seconds",
+        "meteorSwarm"=>$"{MeteorPattern.Sites[MeteorPattern.Sites.Length-1].Delay/60f:0.##} seconds",
         "truePoly"=>"24 colony hours", "shapechange" or "poly" or "alterSelf" or "mistForm"=>"1 colony hour",
         "circle"=>"Until used or dismissed", "gate"=>"60 seconds", "hold"=>"24 seconds",
         "armor" or "deathWard"=>"6 colony hours",
@@ -42,7 +43,8 @@ public sealed partial class OriginComp
         "earth" or "fey"=>"24 colony hours",
         "shield" or "chill"=>"6 seconds",
         "mirror" when PathIs(PathClass.Wizard,3,"Illusion")=>"40 seconds",
-        "haste" or "mirror"=>"20 seconds",
+        "haste"=>$"{HasteTicks/60} seconds",
+        "mirror"=>"20 seconds",
         "bless" or "regenerate" or "holyAura" or "falseLife"=>"30 seconds",
         "guiding" or "spirits" or "blade" or "weapon" or "tentacles"=>"10 seconds",
         "silence" or "enfeeble" or "cloudkill"=>"12 seconds",
@@ -54,7 +56,7 @@ public sealed partial class OriginComp
     string SpellRange(string id){
         if(id is "ethereal" or "disguiseSelf" or "thaumaturgy" or "meldStone")return "Self";
         if(id is "tongues" or "trueSeeing")return "Touch";
-        if(id is "haste" or "armor")return "Touch · self or willing ally";
+        if(id is "haste" or "armor")return (id=="haste"?"RR_HasteRange":"RR_MageArmorRange").Translate(ManualRange(id));
         if(id=="scrying")return "RR_ScryMaps".Translate();
         if(id=="prismWall")return "RR_PrismRange".Translate();
         if(id=="conjureMinor")return "Self · 4-cell radius";
@@ -64,8 +66,11 @@ public sealed partial class OriginComp
             "mirror" or "food" or "spirits" or "blade" or "weapon")return "Self";
         if(id=="teleport")return "Local or world · same layer";
         if(id=="hand")return "12 cells";
-        if(id=="thunderwave")return "Self   ·   4-cell cone";
-        if(id=="lightningBolt")return "24-cell line";
+        if(id=="meteorSwarm")return "RR_MeteorRange".Translate(ManualRange(id),MeteorPattern.Sites.Length,AreaRule.MeteorSwarm.Radius);
+        if(id=="thunderwave" || ControlCone(id) || StrikeCone(id) && id!="dragonBreath")
+            return "RR_ConeRange".Translate(id=="thunderwave"?FieldRadius(id):ManualRange(id));
+        if(id is "lightningBolt" or "sunbeam")
+            return "RR_BeamRange".Translate(id=="lightningBolt"?GroundRange(id):ManualRange(id));
         float reach=GroundSpell(id)?GroundRange(id):ManualRange(id);
         string range=reach>=600?"Local map":reach<2?"Touch":$"{reach} cells";
         var radius=AreaRule.For(id)?.Radius??FieldRadius(id);
@@ -96,6 +101,7 @@ public sealed partial class OriginComp
         string timing=duration=="Instantaneous"?"":"   ·   "+(Concentration(id)?"Concentration, up to ":"")+duration;
         string save=SaveAbility(id) is Ability a?$"\n{a} save   ·   DC {SpellDC(id)}   ·   {SaveRule(id)}":"";
         if(Blast(id))save+="\n"+(SculptsFire?"Sculpt Spells protects your faction from direct damage.":"Friendly fire · Check the highlighted area before casting.");
+        if(id=="meteorSwarm")save+="\n"+"RR_MeteorPattern".Translate();
         return SpellRange(id)+timing+(Ritual(id,Pages[i].rank)?"   ·   No slot":id=="hand"?"   ·   2s cooldown":"   ·   6s cooldown")+"\n"+SpellProse(i)+save;
     }
     internal IEnumerable<(string label,string value)> SpellFacts(int i){
@@ -137,6 +143,7 @@ public sealed partial class OriginComp
         string id=Pages[i].id;
         if(Prophecy.Oracle(id))yield return ("Omens","A scheduled event may still be cancelled. Cycles show opportunities, and random events can arise without warning.");
         if(id=="shadowCreation")yield return ("Higher ranks","Right-click in the tray to choose a higher slot before picking materials.");
+        if(id=="meteorSwarm")yield return ("Area","RR_MeteorPattern".Translate().ToString());
         if(id=="wish")yield return ("Artifact","A new hostile ancient arrives 4–8 cells away wielding the requested legendary weapon. This leaves existing relics and quest characters untouched.");
         if(id=="pwk"){
             yield return ("Control","Player casts are manual. Hostile adventurers may use it only when All ranks is allowed; their UI never previews the outcome for you.");

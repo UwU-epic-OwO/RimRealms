@@ -51,7 +51,7 @@ public sealed partial class OriginComp
         }
         return (divine,basic,ray);
     }
-    bool FocusFree=>!ZoneFocused && !StrikeFocused && !BoonFocused && !ControlFocused && formFocus==null && held==null && focusField==null && !Hasted && !MarkActive;
+    bool FocusFree=>!ZoneFocused && !StrikeFocused && !BoonFocused && !ControlFocused && formFocus==null && held==null && focusField==null && !HasteConcentrationActive && !MarkActive;
     string OffensePolicy(string id)
     {
         if(id=="sacred")return SpellPolicy;

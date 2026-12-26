@@ -77,8 +77,9 @@ public sealed partial class OriginComp
     List<IntVec3> StrikeEffectCells(string id,IntVec3 center,List<IntVec3> buffer=null){
         var map=Caster.Map;
         var rule=StrikeData.Info[id];
+        if(id=="meteorSwarm")return MeteorPattern.Footprint(map,center,buffer);
         if(StrikeCone(id))return SpellGeometry.Cone(map,Caster.Position,center,rule.range,buffer);
-        if(id=="sunbeam")return SpellGeometry.Line(map,Caster.Position,center,buffer);
+        if(id=="sunbeam")return SpellGeometry.Beam(map,Caster.Position,center,ManualRange(id),buffer);
         if(rule.radius>0)return SpellGeometry.Disc(map,center,rule.radius,buffer:buffer);
         buffer?.Clear();
         var cells=buffer??new List<IntVec3>(1);

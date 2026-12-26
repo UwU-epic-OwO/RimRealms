@@ -173,7 +173,7 @@ public sealed partial class OriginComp
         reactionUntil=PowerTick+360;
         float block=Math.Min(strength,hit.Amount);
         hit.SetAmount(hit.Amount-block);
-        Cue(BattleCue.Parry);
+        Respond(Motion.Bind,source);
         MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get(hit.Amount<=0?$"Parried {block:0.#}":$"Parry −{block:0.#} · {hit.Amount:0.#} left"));
         return true;
     }
@@ -227,7 +227,8 @@ public sealed partial class OriginComp
             if (mirror != null) tracker.curStance=mirror;
             if (!v.TryStartCastOn(victim,nonInterruptingSelfCast:true)) return false;
             MarkCombat(victim);
-            Cue(id=="warpriest"?BattleCue.Grace:lunging?BattleCue.Dash:BattleCue.Strike);
+            if(lunging)Respond(Motion.Thrust,victim);
+            else Cue(id=="warpriest"?BattleCue.Grace:BattleCue.Strike);
             if (id=="warpriest") { SpendCharge("warpriest",PriestMax); priestReady=PowerTick+360; }
             else if(id=="battleMagic")battleMagicUntil=0;
             else { SpendCharge("dice",DieMax); lungeReady=PowerTick+360; }

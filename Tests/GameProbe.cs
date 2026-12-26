@@ -120,6 +120,10 @@ public sealed partial class GameProbe : GameComponent
         void Check(bool ok,string name){if(!ok) throw new Exception(name);Report("OK "+name);}
         void Shot(string name)=>UnityEngine.ScreenCapture.CaptureScreenshot(Path.Combine(dir,name+".png"));
         bool reload=GenCommandLine.CommandLineArgPassed("rimdndreload");
+        if(GenCommandLine.CommandLineArgPassed("rrmartialav")){
+            try{MartialFrames(Check,Report,Shot);}catch(Exception e){Report("MOTION FAIL "+e);UnityEngine.Application.Quit();}
+            return;
+        }
         if(GenCommandLine.CommandLineArgPassed("rrgeoperf")){
             if(++frames==1)Find.TickManager.Pause();
             if(frames==12){

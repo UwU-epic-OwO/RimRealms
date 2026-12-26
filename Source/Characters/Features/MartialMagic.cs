@@ -125,6 +125,9 @@ public sealed partial class OriginComp
         SlotsLeft(1)<1?"Requires a rank 1 slot":null;
 
     bool RadiantStrikeEnabled=>radiantStrikes && build?.Rank(C.Paladin)>=11;
+    void RadiantContact(Pawn target,float damage){
+        if(damage>0)Contact(Motion.Radiant,target);
+    }
     void WeaponMagic(Pawn target,bool melee){
         if(echoLevel>0){EchoHit(target,melee);return;}
         if(!Active || LostTraining || !Caster.Spawned || !target.Spawned || target.Dead || !target.HostileTo(Caster))return;
@@ -141,8 +144,10 @@ public sealed partial class OriginComp
         }
         PsiHit(target,melee);
         if(!target.Spawned || target.Dead || target.Downed)return;
+        int before=CombatFeedback.SoundSequence;
         if(melee && RadiantStrikeEnabled && !target.Downed){
-            SpellHit(target,"radiantStrike",new DamageInfo(RadiantDamage,8,.5f,-1,Caster));
+            var result=SpellHit(target,"radiantStrike",new DamageInfo(RadiantDamage,8,.5f,-1,Caster));
+            RadiantContact(target,result.totalDamageDealt);
             if(!target.Spawned || target.Dead || target.Downed)return;
         }
         if(eldritchRider && ArcaneFighter>=10){
@@ -161,7 +166,7 @@ public sealed partial class OriginComp
             foreach(var ally in Caster.Map.mapPawns.SpawnedPawnsInFaction(Caster.Faction))
                 if(ally.Position.InHorDistOf(Caster.Position,4f) && ally.GetComp<OriginComp>() is OriginComp c)
                     c.holyEnd=Math.Max(c.holyEnd,PowerTick+360);
-        Cue(BattleCue.Strike);
+        if(before==CombatFeedback.SoundSequence)Cue(BattleCue.Strike);
         SpellHit(target,"smite",new DamageInfo(RadiantDamage,SmitePower(target),.5f,-1,Caster));
     }
 }

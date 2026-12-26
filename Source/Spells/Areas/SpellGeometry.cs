@@ -73,6 +73,24 @@ internal static class SpellGeometry
         if(aim.InBounds(map) && (cells.Count==0 || cells[cells.Count-1]!=aim))cells.Add(aim);
         return cells;
     }
+
+    // A sustained beam remembers its aim even as the caster moves. Keep the
+    // first opaque cell as the surface struck, and resume when it opens.
+    internal static List<IntVec3> Beam(Map map,IntVec3 start,IntVec3 aim,float range,List<IntVec3> buffer=null){
+        var cells=Line(map,start,aim,buffer);
+        for(int i=0;i<cells.Count;i++){
+            var cell=cells[i];
+            if(!start.InHorDistOf(cell,range) || cell.Fogged(map)){
+                cells.RemoveRange(i,cells.Count-i);
+                break;
+            }
+            if(!cell.CanBeSeenOverFast(map)){
+                cells.RemoveRange(i+1,cells.Count-i-1);
+                break;
+            }
+        }
+        return cells;
+    }
 }
 
 public sealed partial class OriginComp

@@ -108,10 +108,23 @@ public sealed partial class OriginComp
                 "Haste targets a willing downed ally and rejects an enemy");
             var map=Caster.Map;
             var near=ally.Position;
+            var effect=SpellBursts.PrayerAt(ally);
+            check(effect.Map==map && effect.Position==ally.DrawPos,"Prayer impact snapshots the beneficiary’s visible position");
+            int sounds=CombatFeedback.SoundSequence;
+            effect.Play("sacred",applied:false);
+            effect.Play("sacred",audible:false);
+            check(CombatFeedback.SoundSequence==sounds+1,"A blocked prayer and a silent twin emit one release sound");
+            allyComp.cloakEnd=PowerTick+60;
+            check(SpellBursts.PrayerAt(ally).Map==null,"A concealed recipient leaves no impact marker");
+            allyComp.cloakEnd=0;
             var far=GenRadial.RadialCellsAround(Caster.Position,30,false).First(c=>c.InBounds(map) && !c.Fogged(map) &&
                 c.Standable(map) && c.GetFirstPawn(map)==null && !c.InHorDistOf(Caster.Position,ManualRange("haste")));
             foreach(var (id,rank) in new[]{("haste",3),("armor",1)}){
                 int available=CastSlots(id,rank);
+                var command=SpellActions(true,TrayKind.Spells).Single(a=>a.Id==id);
+                check(command.Description.Contains(SpellRange(id)) && SpellRange(id).Contains(ManualRange(id).ToString()) &&
+                    !command.Description.Contains("RR_FireRange".Translate(ManualRange("bolt")).ToString()),
+                    "Beneficial spell range and tray agree without a fire warning "+id);
                 check(BeginSpell(id,rank,ally),"Begin ally buff "+id);
                 ally.Position=far;
                 ally.Notify_Teleported();
@@ -133,10 +146,19 @@ public sealed partial class OriginComp
             check(hasteReleased && !CastingSpell && allyComp.Hasted && !Hasted &&
                 Math.Abs(allyComp.PowerFactor("MoveSpeed")-2f)<.001f && allyComp.spells.hasteSource==Caster,
                 "Casting Haste grants the ally, not the caster, the self-haste stat profile");
+            check(!FocusFree && FocusName=="Haste" && allyComp.FocusFree && allyComp.FocusName==null &&
+                CastProblem("hold",2,automatic:true)=="RR_KeepFocus".Translate().ToString() &&
+                spells.hasteUntil-PowerTick==HasteTicks && Duration("haste")=="20 seconds",
+                "Haste on an ally blocks automatic replacement and marks concentration only on the caster");
+            allyComp.CheckConcentration(24);
+            check(allyComp.Hasted && !FocusFree,"Damage to a beneficiary cannot break the caster’s Haste");
             check(!HasteTarget(ally) && !BeginSpell("haste",3,ally,false),"Haste cannot stack on an already hasted ally");
             EndConcentration();
             check(!allyComp.Hasted && Math.Abs(allyComp.PowerFactor("MoveSpeed")-1f)<.001f,
                 "Ending the caster’s concentration ends Haste on the ally");
+            spells.hasteUntil=PowerTick+HasteTicks+360;
+            check(!allyComp.Hasted,"A later concentration deadline cannot revive a stale Haste grant");
+            EndConcentration();
             check(FormCandidate("poly",ally) && ManualTarget("poly",ally),
                 "Polymorph accepts a downed willing ally as a valid body");
             allyComp.build=null;allyComp.Invalidate();
@@ -153,6 +175,11 @@ public sealed partial class OriginComp
             check(ManualTarget("bolt",wall),"Fire Bolt accepts a visible building as an object target");
             check(ManualTarget("ray",wall),"Scorching Ray accepts a visible building as an object target");
             Caster.stances.SetStance(new Stance_Mobile());spells.boltReady=0;
+            int availableRays=CastSlots("ray",2);
+            check(BeginSpell("ray",2,objectTarget:wall,aimCell:wall.Position),"Aim Scorching Ray at the wall");
+            spells.objectTarget=null; // lost cross-reference on load, original preview cell remains
+            check(!ReleaseSpell() && !CastingSpell && Cooldown("ray")==0 && CastSlots("ray",2)==availableRays,
+                "A lost object target cannot turn into a paid ground shot");
             string boltProblem=CastProblem("bolt",0);
             bool boltStarted=BeginSpell("bolt",0,objectTarget:wall);
             check(boltStarted && spells.objectTarget==wall,"Fire Bolt persists the building target through warmup · started "+boltStarted+" object "+(spells?.objectTarget?.LabelCap??"null")+" problem "+boltProblem);

@@ -21,7 +21,7 @@ public sealed partial class OriginComp
         bool speed=Hasted||Surging;
         if(!ward && !Shielded && !speed && !Raging && !ProjectsAura && !ProjectsGuidance &&
            !stun && inspiredUntil<=PowerTick)return;
-        if(!VisibleStatus || !Find.CameraDriver.CurrentViewRect.Contains(Caster.Position))return;
+        if(!ShowMotion || !Find.CameraDriver.CurrentViewRect.Contains(Caster.Position))return;
         float angle=(PowerTick*3+Caster.thingIDNumber)%360;
         var offset=Vector3Utility.FromAngleFlat(angle)*.62f;
         var data=FleckMaker.GetDataStatic(Caster.DrawPos+offset,Caster.Map,FleckDefOf.MicroSparksFast,.64f);
@@ -57,13 +57,11 @@ public sealed partial class OriginComp
 
     public override void PostDraw()
     {
-        if(CastingSpell && VisibleStatus && (spells.cast=="meteorSwarm" || AreaRule.For(spells.cast)!=null)){
+        if(CastingSpell && VisibleStatus && AreaRule.For(spells.cast) is { } rule){
             var cell=spells.target is {Spawned:true} aim && aim.Map==Caster.Map?aim.Position:spells.destination;
             int left=spells.release-PowerTick;
-            if(left>=0 && cell.InBounds(Caster.Map) && !cell.Fogged(Caster.Map)){
-                if(spells.cast=="meteorSwarm"){if(left<60)SpellBursts.Fall(cell.ToVector3Shifted(),left);}
-                else SpellBursts.Gather(AreaRule.For(spells.cast),cell,left);
-            }
+            if(left>=0 && cell.InBounds(Caster.Map) && !cell.Fogged(Caster.Map))
+                SpellBursts.Gather(rule,Caster.Map,cell,left);
         }
         DrawBlastWarmup();
         DrawTrapMarks();
@@ -89,7 +87,7 @@ public sealed partial class OriginComp
                         "feignDeath"=>StatusInk.Down,
                         "flight" or "windWalk" or "levitate" or "longstrider" or "jump"=>StatusInk.Wisp,
                         "heroism" or "crusader" or "flameArrows" or "magicWeapon"=>StatusInk.Sword,
-                        "barkskin" or "wardBond" or "shieldFaith" or "sanctuary"=>StatusInk.Armor,
+                        "barkskin" or "wardBond" or "faithShield" or "sanctuary"=>StatusInk.Armor,
                         "beacon" or "lifeAura" or "aid" or "regenerate"=>StatusInk.Speed,
                         "trueSeeing" or "beastSense" or "mindBlank"=>StatusInk.Sigil,
                         _=>StatusInk.Gold
@@ -131,7 +129,7 @@ public sealed partial class OriginComp
                 Stamp(gem,StatusInk.Gold,.19f+.06f*flash,.24f+.08f*flash,angle);
             }
         }
-        if(build==null && inspiredUntil==0 && guidedBy==null)return;
+        if(build==null && inspiredUntil==0 && guidedBy==null && (armorUntil==0 || armorUntil<=PowerTick))return;
         int now = PowerTick;
         bool aura = ProjectsAura || ProjectsGuidance;
         bool boon = inspiredUntil > now || Surging || Guarding || ArmedPrecision;
@@ -145,8 +143,9 @@ public sealed partial class OriginComp
 
         bool impaired=Caster.stances?.stunner?.Stunned==true && Active;
         bool speed=Hasted||Surging;
-        if (!impaired && !aura && !boon && !Armored && !Shielded && !speed && !Raging) return;
-        if (!VisibleStatus || (!Active && !boon)) return;
+        bool armor=Armored;
+        if (!impaired && !aura && !boon && !armor && !Shielded && !speed && !Raging) return;
+        if (!ShowMotion || (!Active && !boon && !armor)) return;
         Vector3 p = Caster.DrawPos;
         float t = ((now + Caster.thingIDNumber * 17) % 360) * (Mathf.PI / 180f);
         float pulse = Mathf.Sin(t * 3f);
@@ -158,7 +157,7 @@ public sealed partial class OriginComp
             Stamp(feet, StatusInk.Halo, 1.94f + pulse*.04f, 1.03f);
         }
         p.y = AltitudeLayer.MoteOverheadLow.AltitudeFor();
-        if (Armored)
+        if (armor)
             Stamp(p, StatusInk.Armor, 1.44f + pulse*.04f, 1.62f, pulse*4f);
         if (Shielded)
         {
@@ -200,7 +199,7 @@ public sealed partial class OriginComp
 
     void DrawPrayers()
     {
-        if(!VisibleStatus)return;
+        if(!ShowMotion)return;
         float angle=(PowerTick*2+Caster.thingIDNumber)%360;
         var p=Caster.DrawPos;
         p.y=AltitudeLayer.MoteOverheadLow.AltitudeFor();

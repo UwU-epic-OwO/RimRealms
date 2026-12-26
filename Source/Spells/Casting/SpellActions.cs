@@ -22,10 +22,13 @@ public sealed class SpellWarmup : Stance_Busy
 public sealed partial class OriginComp
 {
     internal bool CastingSpell => spells?.cast != null;
+    // The giver owns concentration. A recipient keeps the matching deadline so
+    // a later Haste cast on somebody else cannot revive an interrupted grant.
     bool Hasted => spells!=null && spells.grantedHasteUntil>PowerTick && Active && !LostTraining && !Raging &&
-        (spells.hasteSource==null || spells.hasteSource==Caster ? spells.hasteUntil>PowerTick :
+        (spells.hasteSource==null || spells.hasteSource==Caster ? spells.hasteUntil==spells.grantedHasteUntil :
          spells.hasteSource.GetComp<OriginComp>() is OriginComp source && source.Active && !source.LostTraining &&
-         source.Ready && source.spells?.hasteUntil>PowerTick);
+         source.Ready && source.spells?.hasteUntil==spells.grantedHasteUntil);
+    const int HasteTicks=1200;
     bool HasteConcentrationActive=>spells?.hasteUntil>PowerTick;
     bool Shielded => spells?.shield > 0 && spells.shieldUntil > PowerTick;
     internal bool SculptsFire=>Active && Wizard>=6 && Evoker;
@@ -105,7 +108,7 @@ public sealed partial class OriginComp
     }
     internal void CheckConcentration(float totalDamageDealt)
     {
-        if ((!ZoneFocused && !StrikeFocused && !ControlFocused && !BoonFocused && !Hasted && focusField==null && held==null && formFocus==null) || totalDamageDealt <= 0) return;
+        if ((!ZoneFocused && !StrikeFocused && !ControlFocused && !BoonFocused && !HasteConcentrationActive && focusField==null && held==null && formFocus==null) || totalDamageDealt <= 0) return;
         string name=FocusName;
         if(School("Conjurer",10) && LineageReady){
             string id=ZoneFocused?zoneId:StrikeFocused?strikeId:ControlFocused?controlId:BoonFocused?boonFocus:focusField?.id;
@@ -202,18 +205,16 @@ public sealed partial class OriginComp
     {
         if (CastProblem(id,rank)!=null) return;
         if(ProjectileAttack(id) || StrikeGroundCast(id)){AimAttackSpell(id,rank);return;}
-        var targets = new TargetingParameters {
-            canTargetPawns=true, canTargetAnimals=true, canTargetBuildings=true, validator=t=>ManualTarget(id,t.Thing)
-        };
-        TargetSpell(id,targets,t=>OrderCast(id,rank,t.Thing),
-            gui:t=>{string warning=FriendlyBuildingWarning(id,t.Thing);if(warning!=null)GenUI.DrawMouseAttachment(null,warning);});
+        // Projectile and ground choices have already branched above. Reuse the
+        // pawn picker and its walk-into-range hint for buffs and choice spells.
+        TargetSpell(id,PrayerTargets(id),t=>OrderCast(id,rank,t.Thing));
     }
     internal bool TryCast(bool ray,Pawn target) => BeginSpell(ray?"ray":"bolt",ray?2:0,target);
     internal bool TryArmor() => BeginSpell("armor",1);
 
     bool HasteTarget(Pawn p)=>VisiblePawn(p) && (p==Caster || Friendly(p) && p.RaceProps.Humanlike) &&
         p.GetComp<OriginComp>() is OriginComp target && target.Active && !target.LostTraining && !target.Hasted;
-    bool ArmorTarget(Pawn p)=>VisiblePawn(p) && (p==Caster || Friendly(p) && p.RaceProps.Humanlike) &&
+    bool ArmorTarget(Pawn p)=>VisiblePawn(p) && RimDndMod.Included(p) && (p==Caster || Friendly(p) && p.RaceProps.Humanlike) &&
         p.GetComp<OriginComp>() is OriginComp target && !target.PlateProtection;
     bool ValidBuffRecipient(string id,Pawn target,bool automatic)=>
         (id=="haste"?(!automatic || target==Caster) && HasteTarget(target):ArmorTarget(target)) &&
@@ -252,6 +253,7 @@ public sealed partial class OriginComp
         s.remedy=remedy;
         s.target=target;
         s.objectTarget=objectTarget;
+        s.aimedAtObject=objectTarget!=null;
         s.destination=aimCell??IntVec3.Invalid;
         s.hostile=target!=null && target.HostileTo(Caster);
         bool quick=target!=null && CanWeave(id);
@@ -276,6 +278,7 @@ public sealed partial class OriginComp
         spells.cast = null;
         spells.target = null;
         spells.objectTarget = null;
+        spells.aimedAtObject=false;
         spells.body = null;
         spells.handItem=null;
         spells.worldTile=RimWorld.Planet.PlanetTile.Invalid;
@@ -291,19 +294,20 @@ public sealed partial class OriginComp
     bool ResolveSpell(){
         targetHints=null;
         var id=spells.cast;
-        var map=Caster.Map;
-        var pos=spells.target is {Spawned:true} recipient?recipient.DrawPos:Caster.DrawPos;
+        // A suppressed cue on a concealed target must stay suppressed. Snapshot
+        // visibility before release, as a lethal hit can despawn the recipient.
+        var fallback=SpellBursts.PrayerAt(spells.target is {Spawned:true} recipient?recipient:Caster);
         int sound=CombatFeedback.SoundSequence;
         if(!ResolveSpellEffect())return false;
         // Use one release cue when the effect had only silent flecks or text.
-        if(sound==CombatFeedback.SoundSequence && map!=null){
+        if(sound==CombatFeedback.SoundSequence && fallback.Map!=null){
             var cue=id switch{
                 "unseen" or "familiar" or "earth" or "fey" or "wish"=>BattleCue.Creation,
                 "chill"=>BattleCue.Frost,"magicJar" or "drain" or "blight"=>BattleCue.Curse,
                 "rebuke"=>BattleCue.Ray,_ when WeaponStrike(id)=>BattleCue.Strike,
                 _=>BattleCue.Cast
             };
-            CombatFeedback.Play(cue,pos,map);
+            CombatFeedback.Play(cue,fallback.Position,fallback.Map);
         }
         return true;
     }
@@ -313,6 +317,7 @@ public sealed partial class OriginComp
         int rank = spells.rank;
         Pawn target = spells.target;
         Thing boltTarget=spells.objectTarget??(Thing)target;
+        if(spells.aimedAtObject && spells.objectTarget==null){CancelCast();return false;}
         if(spells.adventurerCast && !AdventurerCastValid(id,target)){CancelCast();return false;}
         if(id=="hand")return ReleaseHand();
         if(GroundSpell(id) || AreaPrayer(id) && target==null && spells.destination.IsValid)return ReleaseGround(id,rank);
@@ -339,14 +344,14 @@ public sealed partial class OriginComp
                 if(target?.GetComp<OriginComp>() is OriginComp armored){
                     armored.armorUntil=PowerTick+15000;
                     armored.Invalidate();
-                    MoteMaker.ThrowText(target.DrawPos,target.Map,DisplayText.Get("Mage Armor"));
+                    if(armored.ShowMotion)MoteMaker.ThrowText(target.DrawPos,target.Map,DisplayText.Get("Mage Armor"));
                 }
-                Cue(BattleCue.Raise);
+                SpellBursts.PrayerAt(target).Play(id);
                 Invalidate();
                 break;
             case "haste":
                 EndConcentration();
-                int hasteEnd=PowerTick+1200;
+                int hasteEnd=PowerTick+HasteTicks;
                 spells.hasteReady=PowerTick+360;
                 spells.hasteUntil=hasteEnd;
                 if(target?.GetComp<OriginComp>() is OriginComp beneficiary){
@@ -354,10 +359,10 @@ public sealed partial class OriginComp
                     beneficiary.spells.grantedHasteUntil=hasteEnd;
                     beneficiary.spells.hasteSource=Caster;
                     beneficiary.Invalidate();
+                    if(beneficiary.ShowMotion)MoteMaker.ThrowText(target.DrawPos,target.Map,DisplayText.Get("Haste"));
                 }
-                Cue(BattleCue.Haste);
+                SpellBursts.PrayerAt(target).Play(id);
                 Invalidate();
-                MoteMaker.ThrowText(target?.DrawPos??Caster.DrawPos,target?.Map??Caster.Map,DisplayText.Get("Haste"));
                 break;
             default:
                 if (id=="ray") spells.rayReady = PowerTick+360;

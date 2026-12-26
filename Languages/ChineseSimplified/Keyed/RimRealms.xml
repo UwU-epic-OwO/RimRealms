@@ -84,9 +84,9 @@
   <RRText_A_barrier_springs_up_49a2ea59d>一道屏障在你面前升起。若你在受到一次打击时升起它，它也能保护你免受那次打击。</RRText_A_barrier_springs_up_49a2ea59d>
   <RRText_A_bead_of_flame_c268fbe0c>火焰珠在6秒后引爆，造成140点火焰伤害并点燃区域。引爆前中断专注会熄灭这颗火花。</RRText_A_bead_of_flame_c268fbe0c>
   <RRText_A_beam_of_crackling_f2d21c1d2>一道噼啪作响的能量束击中敌人，造成13点力场伤害。在角色等级5、11和17时，你额外发射一道光束。所有光束击中同一敌人。</RRText_A_beam_of_crackling_f2d21c1d2>
-  <RRText_A_beam_of_sunlight_d2fc11cd4>一束阳光贯穿你与敌人之间的每个生物，造成42点光耀伤害。光束每3秒再次攻击。豁免检定失败会短暂震慑。</RRText_A_beam_of_sunlight_d2fc11cd4>
+  <RRText_A_beam_of_sunlight_d2fc11cd4>每隔 3 秒，你向选定位置射出一道阳光，直至遇到遮挡或达到最大射程。沿途的生物受到 42 点光耀伤害，豁免失败时还会短暂陷入震慑。</RRText_A_beam_of_sunlight_d2fc11cd4>
   <RRText_A_blade_of_fire_c0e7edf95>火焰之刃斩击一个相邻敌人，现在以及每3秒造成41点火焰伤害。离开触及范围会结束法术。</RRText_A_blade_of_fire_c0e7edf95>
-  <RRText_A_blaze_of_color_edb506114>一道炫彩光芒使目标 3 格内的有视力敌人目眩。它们在 6 秒内近战与射击精度降低 60%。</RRText_A_blaze_of_color_edb506114>
+  <RRText_A_blaze_of_color_edb506114>绚烂的彩光呈扇形向前迸发，使有视觉的生物目眩。它们在 6 秒内近战与射击精度降低 60%。</RRText_A_blaze_of_color_edb506114>
   <RRText_A_blunt_melee_hit_bb985adf3>每 6 秒，一次钝击近战命中可将一名敌人击退。</RRText_A_blunt_melee_hit_bb985adf3>
   <RRText_A_bolt_of_light_f980005d3>一道光箭造成50点光耀伤害并标记你的敌人。下一次直接命中标记生物时，伤害提高50%，并结束标记。</RRText_A_bolt_of_light_f980005d3>
   <RRText_A_briar_fox_springs_936a222e1>一只荆棘狐从灌木丛中跃出。它会播种并收获作物、砍伐标记的植物并搬运补给。你一次只能召唤一只荆棘狐。</RRText_A_briar_fox_springs_936a222e1>
@@ -180,7 +180,9 @@
   <RRText_A_thin_green_ray_c052d2fc1>一道细绿射线撕裂一个生物，造成132点力场伤害。或者对墙壁、门或岩面造成880点伤害，每升一环额外造成140点伤害，将其破开。移除支撑可能导致屋顶坍塌。物品和尸体保持完好。</RRText_A_thin_green_ray_c052d2fc1>
   <RRText_A_touch_of_grave_e3309009c>坟墓魔法之触对一名敌人造成78点黯蚀伤害，无视护甲。</RRText_A_touch_of_grave_e3309009c>
   <RRText_A_veil_of_slumber_46d8451bf>沉睡之幕笼罩你目标3格内的敌人。沉睡的生物无法行动，受到伤害时醒来。</RRText_A_veil_of_slumber_46d8451bf>
-  <RRText_A_vision_of_terror_7f6aab588>恐怖幻象使你的目标及4格内的附近敌人逃离你。</RRText_A_vision_of_terror_7f6aab588>
+  <RRText_A_vision_of_terror_7f6aab588>你在前方的锥形区域内投射恐怖幻象。豁免失败的生物会惊恐地逃离你。</RRText_A_vision_of_terror_7f6aab588>
+  <RR_ConeRange>自身 · {0} 格锥形</RR_ConeRange>
+  <RR_BeamRange>{0} 格直线</RR_BeamRange>
   <RRText_A_ward_turns_aside_31f8141d8>一道结界偏转敌方角色造成的75%伤害。攻击或开始施法会终止该结界。</RRText_A_ward_turns_aside_31f8141d8>
   <RRText_A_watch_rune_warns_31b74c7ba>警戒符文会在10格内出现可见敌对生物时警告你。它每30秒至多鸣响一次。</RRText_A_watch_rune_warns_31b74c7ba>
   <RRText_A_wave_of_healing_89a6cbcdb>治疗波涌过一个生物及其16格内的所有盟友。它还会治愈失血、常见疾病、中毒及影响视觉或听觉的疾患。</RRText_A_wave_of_healing_89a6cbcdb>
@@ -2201,7 +2203,9 @@
   <RRText_Message_delivered_9dc37d134>信息已送达</RRText_Message_delivered_9dc37d134>
   <RRText_Metamagic_864789f17>超魔法</RRText_Metamagic_864789f17>
   <RRText_Meteor_Swarm_6b2079745>流星爆</RRText_Meteor_Swarm_6b2079745>
-  <RRText_Meteors_converge_on_your_e15d83da1>陨石汇聚于你的敌人。8格内的每个生物承受100点火焰伤害和100点钝击伤害。撞击会引燃火焰。</RRText_Meteors_converge_on_your_e15d83da1>
+  <RRText_Meteors_converge_on_your_e15d83da1>七颗陨石接连砸向你指定的地点及其周围。每颗陨石的爆炸半径为3格，并可能引发火灾。爆炸范围内的生物受到100点火焰伤害和100点钝击伤害，敏捷豁免成功则伤害减半。即使多处爆炸重叠，每次施法也只对同一生物造成一次伤害。</RRText_Meteors_converge_on_your_e15d83da1>
+  <RR_MeteorRange>{0}格 · {1}处落点，每处爆炸半径{2}格</RR_MeteorRange>
+  <RR_MeteorPattern>陨石落点按固定阵形分布，爆炸最远可波及指定地点周围8.4格。掩体和地图边界可能挡住部分落点。施法前请确认高亮区域内是否有友军。</RR_MeteorPattern>
   <RRText_Mimic_3f27eab30>拟态怪</RRText_Mimic_3f27eab30>
   <RRText_Mimic_2369757af>拟态怪！</RRText_Mimic_2369757af>
   <RRText_Mind_Blank_dce443bac>心灵屏障</RRText_Mind_Blank_dce443bac>
@@ -4744,6 +4748,13 @@
   <RR_RayCommand>发射{0}条射线，每条造成{1}点火焰伤害。所有环阶共用冷却时间。</RR_RayCommand>
   <RR_SpellCooldown>冷却6秒。</RR_SpellCooldown>
   <RR_FireRange>射程{0}格。可能点燃友军和地面。</RR_FireRange>
+  <RR_HasteRange>{0}格 · 自己或自愿接受法术且拥有职业的类人友方</RR_HasteRange>
+  <RR_MageArmorRange>{0}格 · 自己或自愿接受法术的类人友方</RR_MageArmorRange>
+  <RR_AutoWardPolicy>敌人或指定攻击的动物进入8 / 16 / {0}格范围时，自动对自己施法。需要保持静止。</RR_AutoWardPolicy>
+  <RR_HasteCommand>专注，至多{0}秒。目标的移动和工作速度翻倍，瞄准时间和攻击后摇减半。</RR_HasteCommand>
+  <RRText_EndHasteCommand>立即结束专注，解除目标身上的加速术。已消耗的法术位不会返还。</RRText_EndHasteCommand>
+  <RRText_HasteRecipient>选择自己或自愿接受法术的友方，倒地者也可成为目标。目标的移动和工作速度翻倍，瞄准时间和攻击后摇减半。近战闪避值提高5点，远程闪避率提高10个百分点。</RRText_HasteRecipient>
+  <RRText_MageArmorRecipient>选择自己或自愿接受法术的类人友方。微光闪烁的力场甲片为目标的躯干、颈部、肩部和四肢提供相当于钢制板甲的防护。每次受击时，取该部位穿戴的护甲和法术防护中较强的一项。盾牌照常生效。</RRText_MageArmorRecipient>
   <RR_FocusConfirm>此操作会结束「{0}」。请在5秒内再次选择同一操作以继续。</RR_FocusConfirm>
   <RR_FocusReplace>会中断对「{0}」的专注。</RR_FocusReplace>
   <RR_FocusLost>专注中断 · {0}</RR_FocusLost>

@@ -132,7 +132,7 @@ public sealed partial class OriginComp
         deflectUntil=0;deflectReady=reactionUntil=PowerTick+360;
         float blocked=Math.Min(hit.Amount,DeflectPower);
         hit.SetAmount(hit.Amount-blocked);
-        Cue(BattleCue.Parry);
+        Respond(Motion.Turn,hit.Instigator);
         MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get($"Deflected {blocked:0.#}"));
         return true;
     }

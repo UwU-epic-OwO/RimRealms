@@ -108,11 +108,16 @@ public sealed partial class OriginComp
 {
     DamageWorker.DamageResult SpellHit(Pawn target,string id,DamageInfo hit,string sourcePage=null)
     {
+        sourcePage??=id;
+        if(Patron("Great Old One") && id is "chill" or "drain" or "blight")id="pactPsychic";
+        return ApplySpellDamage(Caster,target,id,hit,sourcePage);
+    }
+
+    static DamageWorker.DamageResult ApplySpellDamage(Pawn source,Pawn target,string id,DamageInfo hit,string sourcePage){
         // Damage type aliases (e.g. Meteor's physical half) do not set spell rank.
         string effect=sourcePage??id;
         int page=SpellLists.Index(effect);
         if(page>=0 && hit.Amount>0)hit.SetAmount(SpellBalance.Convert(Pages[page].rank,hit.Amount));
-        if(Patron("Great Old One") && id is "chill" or "drain" or "blight")id="pactPsychic";
         DamageWorker.DamageResult result;
         using(TypedResistance.Spell(target,hit.Instigator,hit.Def,id))
             result=target.TakeDamage(hit);
@@ -123,7 +128,7 @@ public sealed partial class OriginComp
         };
         if(target.Spawned && ignites && !target.Dead && !target.Downed &&
             FireUtility.CanEverAttachFire(target))
-            FireUtility.TryAttachFire(target,.35f,Caster);
+            FireUtility.TryAttachFire(target,.35f,source);
         return result;
     }
 

@@ -95,6 +95,7 @@ public sealed partial class OriginComp
         Caster.thingIDNumber,Caster.LabelShort,ability,8+Proficiency+SaveMod(Ability.WIS),title)!=false;
 
     void DisciplineHit(Pawn victim){
+        if(Running(C.Monk) && palmArmed<=PowerTick)Contact(Motion.Flurry,victim);
         OpenHandStrike(victim);
         if(MercyHand && harmEnabled && Running(C.Monk) && harmReady<=PowerTick){
             harmReady=PowerTick+360;
@@ -107,7 +108,7 @@ public sealed partial class OriginComp
             palmEnds=PowerTick+180;
             palmReady=PowerTick+360;
             MoteMaker.ThrowText(victim.DrawPos,victim.Map,DisplayText.Get("Quivering Palm"));
-            Cue(BattleCue.Strike);
+            Contact(Motion.Palm,victim);
         }
         if(attunedHits && elementReady<=PowerTick && TrainedElement){
             elementReady=PowerTick+60;

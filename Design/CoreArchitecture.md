@@ -2,6 +2,8 @@
 
 [Audit and migration plan](CoreRefactor.md) · [Maintenance and audiovisual review](Phase1Maintenance.md)
 
+Review [recurring failures and change checks](GameplayReview.md) before editing gameplay or presentation.
+
 ## Finding the owner of a change
 
 The production build compiles the C# files under `Source` recursively in filename order. Folder moves preserve the order of partial-class fields. Keep filenames unique. The namespaces, assembly, saved field names and Def IDs are independent of these folders.

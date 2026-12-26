@@ -65,7 +65,8 @@ public sealed partial class OriginComp
             case Shift:shiftReady=deadline;break;
         }
         Invalidate();
-        Cue(id==Defense?BattleCue.Guard:BattleCue.Dash);
+        if(id==Defense)Respond(Motion.Guard);
+        else Cue(BattleCue.Dash);
         return true;
     }
     double TechniqueFactor(string stat){
@@ -159,12 +160,14 @@ public sealed partial class OriginComp
 
     void OpeningStrike(Pawn victim,ref DamageInfo hit,bool melee,bool critical){
         if(!Active || !Ready || victim.Downed || victim.Dead)return;
+        int before=CombatFeedback.SoundSequence;
         disguiseUntil=0;
         if(melee){SongStrike(ref hit);StunningHit(victim,hit.Amount);DisciplineHit(victim);}
         int extra=0;
         if(melee && frenzy && Raging && frenzyReady<=PowerTick && Build.Subclass(C.Barbarian)=="Berserker"){
             extra=3+Build.Rank(C.Barbarian)/3;
             frenzyReady=PowerTick+360;
+            Contact(Motion.Frenzy,victim);
         }
         int rogue=Build.Rank(C.Rogue);
         if(sneakAttack && rogue>0 && sneakReady<=PowerTick){
@@ -175,6 +178,7 @@ public sealed partial class OriginComp
                 sneakReady=PowerTick+360;
                 CunningHit(victim,ref extra);
                 OccultSneak(victim,ref extra);
+                Contact(Motion.Ambush,victim);
             }
         }
         if(extra>0){
@@ -185,7 +189,7 @@ public sealed partial class OriginComp
             if(openerReady<=PowerTick){
                 hit.SetAmount(hit.Amount*1.4f);
                 DeathStrike(victim,ref hit);
-                Cue(BattleCue.Strike);
+                if(before==CombatFeedback.SoundSequence)Cue(BattleCue.Strike);
                 MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("Assassinate"));
             }
             openerReady=PowerTick+900;

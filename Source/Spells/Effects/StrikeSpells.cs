@@ -62,7 +62,7 @@ public sealed partial class OriginComp
             ["fireStorm"]=("Cleric Druid Sorcerer",D.Fire,DEX,24,66,0,AreaRule.FireStorm.Radius),
             ["prismSpray"]=("Sorcerer Wizard",D.Fire,DEX,12,64,0,0),
             ["tsunami"]=("Druid",D.Bludgeoning,STR,24,42,0,6),
-            ["meteorSwarm"]=("Sorcerer Wizard",D.Fire,DEX,32,160,0,8),
+            ["meteorSwarm"]=("Sorcerer Wizard",D.Fire,DEX,32,160,0,AreaRule.MeteorSwarm.Radius),
             ["weird"]=("Warlock Wizard",D.Psychic,WIS,24,38,0,6),
             ["stormVengeance"]=("Druid",D.Thunder,CON,32,45,0,8),
         };
@@ -244,6 +244,10 @@ public sealed partial class OriginComp
         var map=Caster.Map;
         var center=p?.Position??aim??strikePoint;
         var rule=StrikeData.Info[id];
+        if(id=="meteorSwarm"){
+            map.GetComponent<MeteorFlights>().Release(Caster,center,dc,StrikeAmount(id,rank),SculptsFire);
+            return;
+        }
         var area=AreaRule.For(id)?.Resolve(map,center);
         var areaCells=area?.Cells??StrikeEffectCells(id,center);
         var targets=new List<Pawn>();
@@ -280,6 +284,12 @@ public sealed partial class OriginComp
             "dragonBreath"=>BreathTypes[breathType],
             "stormVengeance"=>pulse switch{1=>"acidArrow",2=>"shockGrasp",3=>"frostRay",_=>"shatter"},
             _=>id};
+        if(directional)map.GetComponent<SpellBursts>().Spread(id,Caster,center,areaCells,
+            selected=="shatter"?D.Thunder:StrikeFamily(selected));
+        // Point bursts own their one impact cue, including on bare ground.
+        // Projectile jumps still trace each of the actual victims separately.
+        bool disc=area==null && StrikeAreaPoint(id);
+        if(disc)map.GetComponent<SpellBursts>().StrikeDisc(id,center,rule.radius,areaCells,selected);
         bool audible=true;
         if(p==null && StrikeProjectile(id)){
             string beamEffect=id=="prismSpray"?OrbType():selected;
@@ -293,7 +303,7 @@ public sealed partial class OriginComp
             D type=effect=="shatter"?D.Thunder:StrikeFamily(effect);
             DamageDef injury=StrikeInjury(type);
             var c=q.GetComp<OriginComp>();
-            if(area==null && id!="meteorSwarm")StrikeTrace(q==p?Caster.Position:center,q,type,audible);
+            if(area==null && !directional && !disc)StrikeTrace(q==p?Caster.Position:center,q,type,audible);
             audible=false;
             if(id=="magicMissile" && c?.Shielded==true){
                 MoteMaker.ThrowText(q.DrawPos,map,DisplayText.Get("Shield"));
@@ -325,14 +335,11 @@ public sealed partial class OriginComp
             if(id=="sorcerousBurst" && Rand.Chance(.125f))amount*=2;
             if(!negates)amount=SaveDamage(q,rule.save,amount,saved);
             if(amount==0 && saved)continue;
-            if(id=="meteorSwarm")amount/=2;
             int hits=id switch{"acidArrow"=>2,"magicMissile"=>rank+2,"eldritch"=>StrikeTier,_=>1};
             for(int i=0;i<hits && q.Spawned && !q.Dead && (hazardous || manual || !q.Downed);i++){
                 if(id=="magicMissile" && c?.Shielded==true)break;
                 SpellHit(q,effect,new DamageInfo(injury,amount,id=="disintegrate"?.95f:.35f,-1,Caster),id);
             }
-            if(id=="meteorSwarm" && q.Spawned && !q.Dead)
-                SpellHit(q,"eruptEarth",new DamageInfo(DamageDefOf.Blunt,amount,.65f,-1,Caster),id);
             if(q.Dead && id is "negativeFlood" or "fingerDeath")BindVictim(q.Corpse);
             if(saved || !q.Spawned || q.Map!=map || q.Dead || q.Downed)continue;
             switch(id){
@@ -356,7 +363,6 @@ public sealed partial class OriginComp
                     break;
             }
         }
-        if(id=="meteorSwarm")CombatFeedback.Play(BattleCue.Meteor,center.ToVector3Shifted(),map);
     }
 
     bool ReleaseStrikeAtPoint(string id,int rank,bool manual){

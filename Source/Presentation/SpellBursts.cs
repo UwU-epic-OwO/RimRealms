@@ -10,7 +10,9 @@ namespace RimDND;
 // Short-lived, map-local graphics only. Use simulation time so pause freezes the effect.
 public sealed partial class SpellBursts : MapComponent
 {
-    enum Kind { Heal, Flash, Flame, Arc, Forge, Creation, Curse, Shock, Bless, GreaterBless, Flare, Discharge, Shimmer, Ice, Slash, Molt, Plume, Hand }
+    enum Kind { Heal, Flash, Flame, Arc, Forge, Creation, Curse, Bless, GreaterBless, Flare, Discharge, Shimmer, Ice, Slash, Molt, Plume, Hand,
+        Tangle, Drift, Mesmerize, Dread, Lattice, Radiance, Wither, Shackles,
+        IceShard, AcidDrop, Stone, Foam, Lightning, Moon, Death, Voice, Nightmare, Shock }
     readonly record struct Part(Kind Type, Vector3 Point, Vector3 End, int Start, int Life);
     readonly List<Part> parts = new();
     public SpellBursts(Map map) : base(map) {}
@@ -30,17 +32,7 @@ public sealed partial class SpellBursts : MapComponent
         else if(cue==BattleCue.Forge)Add(Kind.Forge,point,80);
         else if(cue==BattleCue.Creation)Add(Kind.Creation,point,90);
         else if(cue==BattleCue.Curse)Add(Kind.Curse,point,36);
-        else if(cue==BattleCue.Meteor){
-            Add(Kind.Shock,point,46);
-            // Each rock lands on its own cluster. Keep the outer edge of the blast readable.
-            for(int i=0;i<7;i++){
-                var crater=point+(i==0?Vector3.zero:Vector3Utility.FromAngleFlat(60*i)*(3.4f+i%3));
-                Add(Kind.Flare,crater,i==0?31:20);
-                for(int j=0;j<7;j++)
-                    Add(Kind.Flame,crater+Vector3Utility.FromAngleFlat(137.51f*j+i*33)*(.67f*Mathf.Sqrt(j)),
-                        37+(i*3+j*7)%26,j*2,crater);
-            }
-        }else Add(Kind.Flash,point,15);
+        else Add(Kind.Flash,point,15);
     }
 
     internal void Refract(Vector3 point,bool ice){
@@ -137,6 +129,8 @@ public sealed partial class SpellBursts : MapComponent
         bool visible=Find.CurrentMap==map && !WorldRendererUtility.WorldRendered;
         if(visible){DrawGates();DrawPrisms();}
         DrawAreas(visible);
+        DrawSpreads(visible);
+        DrawExchanges(visible);
         if(parts.Count==0)return;
         int now=GenTicks.TicksGame;
         for(int i=parts.Count-1;i>=0;i--){
@@ -151,7 +145,14 @@ public sealed partial class SpellBursts : MapComponent
             float t=(float)age/p.Life, fade=1f-t;
             var pos=p.Point;
             switch(p.Type){
+                case Kind.Tangle:case Kind.Drift:case Kind.Mesmerize:case Kind.Dread:case Kind.Lattice:
+                    DrawControl(p,t);break;
+                case Kind.IceShard:case Kind.AcidDrop:case Kind.Stone:case Kind.Foam:case Kind.Lightning:
+                case Kind.Moon:case Kind.Death:case Kind.Voice:case Kind.Nightmare:case Kind.Shock:
+                    DrawDisc(p,t);break;
                 case Kind.Hand: SpellLights.Fetch(pos,p.End,t);break;
+                case Kind.Radiance:case Kind.Wither:case Kind.Shackles:
+                    DrawPrayer(p,t);break;
                 case Kind.Slash: UltimateArt.Slash(pos,t);break;
                 case Kind.Molt: MoltArt(pos,t);break;
                 case Kind.Plume: Plume(pos,p.End,t);break;
@@ -207,10 +208,6 @@ public sealed partial class SpellBursts : MapComponent
                         if(k%2==0)Stamp(flake,Ink.Wisp,.66f*shimmer,.36f*shimmer,azimuth);
                     }
                     if(ice)Stamp(pos,Ink.Shield,1.42f*shimmer,1.96f*shimmer);
-                    break;
-                case Kind.Shock:
-                    Stamp(pos,Art.Ring,16*t,16*t);
-                    Stamp(pos,Ink.Flash,10*fade,10*fade);
                     break;
                 case Kind.Flame:
                     float lean=Mathf.Sin(pos.x*17f+pos.z*21f+t*5f);

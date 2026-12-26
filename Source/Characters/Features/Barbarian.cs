@@ -154,7 +154,7 @@ public sealed partial class OriginComp
         hit.SetAmount(hit.Amount+(BarbarianRank>=17?24:12));
         ApplyBlow(other,rider);
         if(BarbarianRank>=17 && secondRider!=rider)ApplyBlow(other,secondRider);
-        Cue(BattleCue.Strike);
+        Contact(Motion.Hammer,target);
         Invalidate();
     }
     void ApplyBlow(OriginComp other,string name){

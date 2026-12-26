@@ -56,6 +56,15 @@ Deferred for a future Core pass. Review spells whose effects should also change 
 
 Follow the [Core refactor audit and migration plan](CoreRefactor.md). Start with a shared description of the area a spell affects. Prove it with Fire Storm, Flame Strike and Sunburst before migrating more families. Keep gameplay changes separate from structural changes so a balance difference can be investigated.
 
+## Audiovisual checkpoint for v0.5.0
+
+Start with the [gameplay checklist](GameplayReview.md). Review [spells](AVSpells.tsv) and [abilities](AVAbilities.tsv) by priority, using the acceptance criteria below. Regenerate with `python Tests/AVReview.py PATH_TO_SPELL_INVENTORY_TSV` after the geometry probe. Use `--check` for a read-only comparison. Candidate cues are search hints from handlers that can serve many abilities. They do not prove the cue plays. The ledgers retain manual verdicts and evidence on regeneration.
+
+- Recheck the `-rrmartialav` controlled hit sequence alongside `-rrfixes`, `-rrbalance`, `-rrgeometry` and `-rrpilot`. The isolated run directory is `Tests/Profile/Release/ReviewMotionC`. Geometry passed 264 checks. The first five sparring cases passed before the level-11 fixture tried a level-17 Quivering Palm. The fixture now gives that Monk level 17. Rerun it through the final two rider cases. Review the response against real melee verbs and projectiles too. Check overlapping combat labels at normal speed with sound.
+- Meteor Swarm now has seven separately timed, three-cell blasts. The geometry probe covers the irregular preview, skipped sites and gaps. Next, reload during the 43-tick flight, check a creature entering and leaving a later landing, ensure one save and damage pair across overlaps, and check cover changes, caster death, simultaneous casts and map transitions.
+- Check concentration and beneficiary visibility using a pre-update save with active Haste. Exercise mouse selection at varied zoom and test the combat presentation under CE. Review final timing with actual audio in both languages before marking an entry approved.
+- Continue through outstanding families before the fixed-population combat profiling pass. Keep Phase 2 paused.
+
 ## Required audiovisual audit
 
 The previous [spell audit](SpellAudit.md) rated gameplay. Reopen presentation for **every spell**, including those marked complete. Start with large area spells and other effects where players cannot tell what just happened. A preview circle, a handful of sparks, a damage number or a generic sound alone fails this review.

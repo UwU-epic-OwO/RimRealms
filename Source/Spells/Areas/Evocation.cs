@@ -50,7 +50,11 @@ public sealed partial class OriginComp
         SpellBursts.Charge(spells.cast,Caster.DrawPos,spells.destination.ToVector3Shifted(),left,spells.rank);
     }
     void BlastVisual(string id,IntVec3 aim,List<IntVec3> cells,Map map){
-        var center=id=="thunderwave"?Caster.Position:aim;
+        if(id=="thunderwave"){
+            map.GetComponent<SpellBursts>().Spread(id,Caster,aim,cells);
+            return;
+        }
+        var center=aim;
         CombatFeedback.Play(id switch {
             "fireball"=>BattleCue.Impact, "iceStorm"=>BattleCue.Break,
             "lightningBolt"=>BattleCue.Thunder, _=>BattleCue.Strike

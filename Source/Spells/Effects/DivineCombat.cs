@@ -81,11 +81,20 @@ public sealed partial class OriginComp
         .Where(p=>PrayerEnemy(p,center,radius))
         .OrderBy(p=>p.Position.DistanceToSquared(center.Position)).ToArray();
 
-    void PrayerHit(Pawn p,string id,DamageDef type,int damage,float penetration=.3f,bool allowDowned=false)
+    void SacredImpact(Pawn p,bool audible){
+        var point=SpellBursts.PrayerAt(p);
+        bool landed=!SpellSaved("sacred",p) &&
+            SpellHit(p,"sacred",new DamageInfo(RadiantDamage,SacredPower,.3f,-1,Caster)).totalDamageDealt>0;
+        point.Play("sacred",landed,audible);
+    }
+    void PrayerHit(Pawn p,string id,DamageDef type,int damage,float penetration=.3f,bool allowDowned=false,bool audible=true)
     {
         if(!p.Spawned || p.Dead || p.Downed && !allowDowned)return;
-        if(AreaRule.For(id)==null)CombatFeedback.Play(BattleCue.Impact,p.DrawPos,p.Map,false);
-        SpellHit(p,id,new DamageInfo(type,damage,penetration,-1,Caster));
+        bool direct=id is "guiding" or "inflict" or "chill" or "blight";
+        var point=direct?SpellBursts.PrayerAt(p):default;
+        if(!direct && AreaRule.For(id)==null)CombatFeedback.Play(BattleCue.Impact,p.DrawPos,p.Map,false);
+        var result=SpellHit(p,id,new DamageInfo(type,damage,penetration,-1,Caster));
+        if(direct)point.Play(id,result.totalDamageDealt>0,audible);
     }
 
     void TickPrayers(int delta)
@@ -115,10 +124,12 @@ public sealed partial class OriginComp
     }
 
     int mirrorStart=-100;
-    bool ResolveCombatPrayer(string id,Pawn p)
+    bool ResolveCombatPrayer(string id,Pawn p,bool audible=true)
     {
         if(!CombatPrayerTarget(id,p))return false;
-        if(AreaRule.For(id)==null)CombatFeedback.Play(id=="mirror"?BattleCue.Refraction:BattleCue.Grace,p.DrawPos,p.Map,true);
+        if(id=="mirror")CombatFeedback.Play(BattleCue.Refraction,p.DrawPos,p.Map,audible);
+        else if(id is "guidance" or "spirits" or "weapon" or "blade" || AreaPrayer(id) && AreaRule.For(id)==null)
+            SpellBursts.PrayerAt(p).Play(id,audible:audible);
         switch(id){
             case "guidance":
                 var worker=p.GetComp<OriginComp>();
@@ -129,9 +140,16 @@ public sealed partial class OriginComp
             case "food":
                 var meals=ThingMaker.MakeThing(ThingDefOf.MealSimple);
                 meals.stackCount=3;
-                return GenPlace.TryPlaceThing(meals,Caster.Position,Caster.Map,ThingPlaceMode.Near);
+                if(!GenPlace.TryPlaceThing(meals,Caster.Position,Caster.Map,ThingPlaceMode.Near))return false;
+                SpellBursts.PrayerAt(p).Play(id,audible:audible);
+                return true;
             case "mirror": mirrorStart=PowerTick; images=PathIs(PathClass.Wizard,14,"Illusion")?5:3; imagesEnd=PowerTick+(PathIs(PathClass.Wizard,3,"Illusion")?2400:1200); return true;
-            case "hold": StartHold(p);return true;
+            case "hold":
+                StartHold(p);
+                SpellBursts.PrayerAt(p).Play(id,held==p || twinHeld==p,audible);
+                var second=held==p?twinHeld:held;
+                if(second!=null)SpellBursts.PrayerAt(second).Play(id,audible:false);
+                return true;
             case "spirits": spiritDC=SpellDC(id);spiritSaves=null;spiritsLeft=600; return true;
             case "blade": bladeAnchor=IntVec3.Invalid;bladeMove=0;bladeDC=SpellDC(id);bladeSaves=null;bladesLeft=600; return true;
             case "weapon": weaponLeft=600; return true;
@@ -142,13 +160,13 @@ public sealed partial class OriginComp
                     .OrderByDescending(a=>a==p).ThenByDescending(MendPriority).Take(6).ToArray())
                     if(HealWounds(ally,MendAmount("lifePrayer"))){
                         if(ally!=Caster)helpedOther=true;
-                        CombatFeedback.Play(BattleCue.Heal,ally.DrawPos,ally.Map,false);
+                        SpellBursts.PrayerAt(ally).Play(id,audible:audible && ally==p);
                     }
                 BlessedHealer(id,helpedOther);
                 return true;
-            case "inflict": PrayerHit(p,id,NecroticDamage,SpellSaved(id,p)?14:28,0f,allowDowned:ManualAllowsDowned(p)); return true;
+            case "inflict": PrayerHit(p,id,NecroticDamage,SpellSaved(id,p)?14:28,0f,ManualAllowsDowned(p),audible); return true;
             case "guiding":
-                PrayerHit(p,id,RadiantDamage,18,allowDowned:ManualAllowsDowned(p));
+                PrayerHit(p,id,RadiantDamage,18,allowDowned:ManualAllowsDowned(p),audible:audible);
                 if(!p.Dead && p.GetComp<OriginComp>() is OriginComp marked)marked.guideEnd=PowerTick+600;
                 return true;
         }

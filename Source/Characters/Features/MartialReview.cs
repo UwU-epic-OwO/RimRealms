@@ -79,7 +79,7 @@ public sealed partial class OriginComp
            !GenSight.LineOfSight(Caster.Position,foe.Position,Caster.Map,true) || Caster.stances.stunner.Stunned)return;
         reactionUntil=PowerTick+360;
         hit.SetAmount(hit.Amount*.5f);
-        Cue(BattleCue.Dash);
+        Respond(Motion.Slip,foe);
         MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("Uncanny Dodge"));
     }
     bool RogueSave(Pawn target,Ability ability,string name)=>target.GetComp<OriginComp>()?.RollSave(

@@ -19,8 +19,10 @@ public sealed partial class OriginComp
 
     void DrawMotionTrail(){
         var p=Caster;
-        if(!VisibleStatus || Veiled || p.Downed || p.Dead || p.IsPsychologicallyInvisible() ||
-            !(Hasted || Surging || StillTime.MovingInTime(p))){
+        if(!(Hasted || Surging || StillTime.MovingInTime(p) ||
+                stepReady>PowerTick+180 && MonkAgile || shiftReady>PowerTick+180 ||
+                withdrawUntil>PowerTick || Running(PathClass.Rogue) || pounceUntil>PowerTick && Raging) ||
+               !ShowMotion || p.Downed || HasForm || PortraitSource!=null){
             motionTrail=null;
             trailCount=trailHead=0;
             return;
