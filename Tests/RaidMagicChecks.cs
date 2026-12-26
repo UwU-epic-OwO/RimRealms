@@ -9,6 +9,23 @@ namespace RimDND;
 
 public sealed partial class OriginComp
 {
+    internal void CheckRaidResume(Action<bool,string> check){
+        var c=Caster.Map.mapPawns.AllPawnsSpawned.Select(p=>p.GetComp<OriginComp>())
+            .Single(p=>p?.spells is {cast:"pwk",adventurerCast:true});
+        check(c.raidSiege && c.RaidEscalated && c.raidContact==PowerTick-190 && c.raidLastSeen==PowerTick,
+            "Siege role and established combat contact survive reload");
+        check(c.nextStructureCheck==PowerTick+70 && c.nextAdventurerDecision==PowerTick+8 &&
+            c.lastRaidEscape==PowerTick-110 && c.nextRaidVeil==PowerTick+115,
+            "Decision, escape and veil timers survive reload");
+        check(c.spells.target?.Drafted==true && c.spells.Used(9)==0 && c.SlotsLeft(9)==0 &&
+            c.spells.release>PowerTick && c.Caster.stances.curStance is SpellWarmup,
+            "Killing word still reserves one slot and keeps its target and warmup");
+        c.spells.release=PowerTick;
+        c.CompTickInterval(1);
+        check(!c.CastingSpell && c.spells.Used(9)==1 && !c.ReleaseSpell() && c.spells.Used(9)==1,
+            "The resumed cast spends exactly one ninth-rank slot");
+    }
+
     internal void RaidMagicChecks(Action<bool,string> verify,Action<string> log){
         int failed=0;
         void check(bool passed,string name){
@@ -117,6 +134,16 @@ public sealed partial class OriginComp
             check(!c.RaidOffense(new[]{"pwk"},foe),"No killing word as the first contact");
             c.raidContact=PowerTick-190;
             check(c.RaidOffense(new[]{"pwk"},foe),"Archmage selects a vulnerable combatant for Power Word Kill");
+            if(GenCommandLine.CommandLineArgPassed("rrraidresume")){
+                verify(failed==0 && c.CastingSpell,"Valid hostile warmup before save");
+                c.raidSiege=true;
+                c.nextStructureCheck=PowerTick+70;
+                c.nextAdventurerDecision=PowerTick+8;
+                c.lastRaidEscape=PowerTick-110;
+                c.nextRaidVeil=PowerTick+115;
+                GameDataSaveLoader.SaveGame("RaidResume050");
+                return;
+            }
             foe.drafter.Drafted=false;
             check(!c.ReleaseSpell() && c.SlotsLeft(9)==1 && !c.FinisherTarget(foe),
                 "Power Word Kill rechecks combatant status and refunds a cancelled cast");

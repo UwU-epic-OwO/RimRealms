@@ -23,7 +23,7 @@ public sealed partial class SpellBursts
             "rootsOath"=>(Kind.Tangle,BattleCue.Shackle),
             "elementBurst" when element==1=>(Kind.IceShard,BattleCue.IceDouble),
             "elementBurst" when element==2=>(Kind.AcidDrop,BattleCue.Venom),
-            _=>(Kind.Flame,BattleCue.Detonate)
+            _=>(Kind.Cinder,BattleCue.Detonate)
         };
         CombatFeedback.Play(cue,center.ToVector3Shifted(),map,particles:false);
         if(!Find.CameraDriver.CurrentViewRect.ExpandedBy(radius+1).Contains(center))return;
@@ -200,6 +200,18 @@ public sealed partial class SpellBursts
         }
     }
 
+    [StaticConstructorOnStartup]
+    static class OathArt
+    {
+        // A pair of curved leaf blades. Taper both ends and keep the vein
+        // brighter so individual leaves stay legible at ordinary map zoom.
+        internal static readonly Material Leaf=Ink.Bake(new Color(.35f,1f,.33f),(x,y)=>{
+            float blade=Mathf.Max(0,1-y*y);
+            float d=Mathf.Abs(x+.18f*blade);
+            return Mathf.Clamp01((blade*.68f-d)*10)*(.77f+.83f*Mathf.Clamp01(1-7*d));
+        },48);
+    }
+
     static void DrawOath(Signature kind,Vector3 p,float t,float pulse){
         float rise=Mathf.SmoothStep(0,1,Mathf.Min(1,t*3));
         var center=p+Vector3.forward*(.8f*rise-.4f);
@@ -210,17 +222,28 @@ public sealed partial class SpellBursts
                     var q=center+Facing(b)*(.65f+i*.16f)*rise;
                     Stamp(q,Ink.Sword,.33f*pulse,(2.34f-i*.23f)*pulse,b);
                 }
+        }else if(kind==Signature.Elder){
+            // The oath grows like a laurel, leaving the pawn visible between
+            // the branches. The restraint icon would read as a debuff here.
+            for(int side=-1;side<=1;side+=2)
+                for(int i=0;i<6;i++){
+                    float u=(i+.5f)/6;
+                    float bud=Mathf.SmoothStep(0,1,(t*3-u)*2)*pulse;
+                    if(bud<=.01f)continue;
+                    float arc=side*(154-133*u);
+                    var leaf=center+Facing(arc)*(1.12f+.25f*rise);
+                    Stamp(leaf,OathArt.Leaf,.62f*bud,1.13f*bud,arc-side*(65+13*Mathf.Cos(i+t*6)));
+                }
         }else{
             var mark=kind switch{
-                Signature.Elder=>Ink.Vines, Signature.Marid=>Ink.Wisp,
+                Signature.Marid=>Ink.Wisp,
                 Signature.Legend=>Motifs.Push, _=>Ink.Flash
             };
             for(int i=0;i<10;i++){
                 float b=i*36+t*78;
                 var q=p+Facing(b)*(.42f+rise*.94f);
-                if(kind==Signature.Elder)q.z+=t*1.35f-.56f;
                 Stamp(q,mark,.72f*pulse,(kind==Signature.Nimbus?2.46f:1.36f)*pulse,
-                    kind==Signature.Marid?b+90:kind==Signature.Elder?90:b);
+                    kind==Signature.Marid?b+90:b);
             }
         }
         Stamp(center,kind==Signature.Marid?Ink.Shield:Ink.Halo,2*pulse,2*pulse,120*t);

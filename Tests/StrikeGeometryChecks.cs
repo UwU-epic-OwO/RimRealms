@@ -106,6 +106,8 @@ public sealed partial class SpellBursts
         var from=origin.ToVector3Shifted();
         var to=center.ToVector3Shifted();
         var sounds=CombatFeedback.SoundSequence;
+        int now=GenTicks.TicksGame;
+        check(RayGain(center,now)==1f,"First discharge at full volume");
         RaySign("magicMissile",DamageFamily.Force,from,to,1,normal,true);
         RaySign("magicMissile",DamageFamily.Force,from,to,9,high,true);
         check(CombatFeedback.SoundSequence==sounds+2,"One sound per missile cast, including upcast");
@@ -113,7 +115,15 @@ public sealed partial class SpellBursts
         if(!Find.CameraDriver.CurrentViewRect.Contains(center))return;
         check(rays.Count==2 && rays[0].Count==3 && rays[1].Count==11 && rays[1].Life>rays[0].Life,
             "One visible strand per missile and longer afterglow at rank nine");
+        check(VisibleLanes(rays[1],false)==11 && VisibleLanes(rays[1],true)==3 && rays[1].Count==high,
+            "Crowded volleys limit trail drawing without changing the upcast hit count");
+        float mix=RayGain(center,now);
+        check(mix>0 && mix<1 && RayGain(center,now+9)==1f && RayGain(center+IntVec3.East*6,now)==1f,
+            "Directed sounds duck briefly and locally in a crowded volley");
         RaySign("chainLightning",DamageFamily.Lightning,from,to,6,1,true);
+        float afterLead=RayGain(center,now);
+        RaySign("chainLightning",DamageFamily.Lightning,to,from,6,1,false);
+        check(afterLead<mix && RayGain(center,now)==afterLead,"Silent fork does not further lower the mix");
         for(int i=0;i<50;i++)RaySign("chainLightning",DamageFamily.Lightning,to,from,6,1,false);
         check(rays.Count==RayLimit && CombatFeedback.SoundSequence==sounds+3,"Bounded silent secondary forks");
         RaySign("disintegrate",DamageFamily.Force,from,to,6,1,true,true);

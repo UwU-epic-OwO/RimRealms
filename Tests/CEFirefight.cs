@@ -23,10 +23,7 @@ public sealed partial class OriginComp
     internal void CEFirefight(Action<bool,string> check,Action<string> log){
         check(ExtendedArmor.Enabled,"CE armor active for live firefight");
         var map=Caster.Map;
-        var center=GenRadial.RadialCellsAround(Caster.Position,80,false).First(c=>
-            c.DistanceToSquared(Caster.Position)>1600 && c.x>15 && c.x<map.Size.x-15 &&
-            c.z>15 && c.z<map.Size.z-15 && CellRect.CenteredOn(c,10,8).All(t=>
-                !t.Fogged(map) && t.Standable(map) && t.GetFirstPawn(map)==null && t.GetEdifice(map)==null));
+        var center=PrepareCombatField(map);
         var guards=new List<Pawn>();
         var enemies=new List<Pawn>();
         var guns=new List<(Pawn pawn,Verb verb,string shell,Func<int> remaining,int loaded)>();
@@ -63,8 +60,6 @@ public sealed partial class OriginComp
         h.Patch(armor,postfix:new HarmonyMethod(typeof(OriginComp),nameof(ObserveCEImpact)));
         Rand.PushState(46162);
         try{
-            foreach(var cell in CellRect.CenteredOn(center,10,8))
-                foreach(var plant in cell.GetThingList(map).OfType<Plant>().ToList())plant.Destroy();
             for(int i=0;i<8;i++){
                 int row=2*i-7;
                 var guard=Spawn(false,-6,row);
@@ -81,6 +76,7 @@ public sealed partial class OriginComp
             for(int i=0;i<4;i++)Arm(Spawn(false,-7,4*i-6),i%2==0?"Slug":"Buck");
             check(guards.All(p=>p.GetComp<OriginComp>().PhysicalShield && p.GetComp<OriginComp>().Armored),
                 "Eight live defenders have both ballistic shields and Mage Armor");
+            var actors=guards.Concat(guns.Select(g=>g.pawn)).ToList();
             int start=PowerTick;
             var tm=Find.TickManager;
             for(int phase=0;phase<24;phase++){
@@ -97,7 +93,10 @@ public sealed partial class OriginComp
                     job.maxNumStaticAttacks=10;
                     p.jobs.StartJob(job,JobCondition.InterruptForced);
                 }
-                for(int tick=0;tick<60;tick++)tm.DoSingleTick();
+                for(int tick=0;tick<60;tick++){
+                    SyncTestPositions(actors);
+                    tm.DoSingleTick();
+                }
                 if(phase%6==5)log($"CE {PowerTick-start} ticks, guards {guards.Count(Up)}, pirates {enemies.Count(Up)}, ranged impacts {ceHits}, blocks {ceBlocks}, distinct shields {ceStopped.Count}");
             }
             check(PowerTick-start==1440,"CE firefight ran for 1,440 simulation ticks");

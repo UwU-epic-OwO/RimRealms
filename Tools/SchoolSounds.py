@@ -14,6 +14,9 @@ SOUNDS = {'Gather': (.37, 13), 'Unravel': (.43, 20), 'Temper': (.76, 23),
 
 
 def render(name, length):
+    # Transient-heavy ray cues can overshoot full scale after Vorbis decoding.
+    # Reserve headroom before encoding, independent of crowd attenuation.
+    headroom = .72 if name in ('Volley', 'Rend', 'Knell', 'Voltage') else 1.
     rng = Random(name)
     low = high = 0.
     samples = array.array('f')
@@ -75,7 +78,7 @@ def render(name, length):
         else:
             value = (.63*rumble+.23*wind)*breath(.16,.14)+.38*voice(169,4,0,-89)
             value += .27*voice(153,4,.05,-68)+.32*voice(73,5,.029,8)+.21*voice(470,9,.18,-326)
-        samples.append(tanh(value)*min(1,420*t,17*(length-t)))
+        samples.append(headroom*tanh(value)*min(1,420*t,17*(length-t)))
 
     dest = ROOT/'Sounds'/'RimRealms'/(name+'.ogg')
     subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(RATE),'-ac','1',

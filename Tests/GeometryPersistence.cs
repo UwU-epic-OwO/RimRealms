@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Linq;
 using RimWorld;
 using Verse;
@@ -22,20 +23,45 @@ public sealed partial class OriginComp
             Caster.drafter.Drafted=true;
             Caster.stances.SetStance(new Stance_Mobile());
         }
-        // Recompute independent expected locations after loading, without saving
-        // any fixture-only fields or relying on pawn enumeration order.
-        var anchor=GenRadial.RadialCellsAround(origin,4,false).First(c=>
-            c.InBounds(map) && c.Walkable(map) && GroundTarget(guardian,c));
-        var aim=GenRadial.RadialCellsAround(origin,16,false).First(c=>
-            c.DistanceToSquared(origin)>=100 && StrikePointValid(storm,c) &&
-            !map.mapPawns.AllPawnsSpawned.Any(p=>p.Position.InHorDistOf(c,7)));
+        // The first equally distant legal cell can change across game builds
+        // and mod lists. Compare to the actual serialized cast on this pawn.
+        IntVec3 anchor,aim;
+        if(reload){
+            string[] fields={"rrZoneCenter","rrZoneEnd","rrZoneNext","origin","rrDestination","release"};
+            var saved=new System.Collections.Generic.Dictionary<string,string>();
+            bool found=false;
+            foreach(var line in File.ReadLines(Path.Combine(GenFilePaths.SaveDataFolderPath,"Saves","autostart.rws"))){
+                var text=line.Trim();
+                if(!found){found=text=="<id>"+Caster.ThingID+"</id>";continue;}
+                if(text=="</rimDndSpells>")break;
+                foreach(var key in fields)
+                    if(text.StartsWith("<"+key+">",StringComparison.Ordinal))
+                        saved[key]=text.Substring(key.Length+2,text.Length-2*key.Length-5);
+            }
+            check(found && saved.Count==fields.Length,"Read original cast and zone fields for "+Caster.ThingID);
+            IntVec3 ReadCell(string key){
+                var xyz=saved[key].Trim('(',')').Split(',');
+                return new IntVec3(int.Parse(xyz[0]),int.Parse(xyz[1]),int.Parse(xyz[2]));
+            }
+            anchor=ReadCell("rrZoneCenter");
+            aim=ReadCell("rrDestination");
+            check(zoneEnd==int.Parse(saved["rrZoneEnd"]) && zoneNext==int.Parse(saved["rrZoneNext"]) &&
+                origin==ReadCell("origin") && spells?.release==int.Parse(saved["release"]),
+                $"Original expiry, pulse, origin and warmup match at tick {PowerTick}");
+        }else{
+            anchor=GenRadial.RadialCellsAround(origin,4,false).First(c=>
+                c.InBounds(map) && c.Walkable(map) && GroundTarget(guardian,c));
+            aim=GenRadial.RadialCellsAround(origin,16,false).First(c=>
+                c.DistanceToSquared(origin)>=100 && StrikePointValid(storm,c) &&
+                !map.mapPawns.AllPawnsSpawned.Any(p=>p.Position.InHorDistOf(c,7)));
+        }
         if(!reload){
             check(BeginGround(guardian,4,anchor) && ReleaseSpell(),"Guardian cast and released");
             check(BeginSpell(storm,7,aimCell:aim),"Fire Storm began during Guardian concentration");
         }
         check(zoneId==guardian && zoneMap==map.uniqueID && zoneCenter==anchor &&
             zoneEnd>PowerTick && zoneNext>PowerTick && ZoneCells(guardian,map,anchor).Contains(anchor),
-            "Guardian retained its map, center, pulse and expiry");
+            $"Guardian retained its map, center, pulse and expiry. id={zoneId} map={zoneMap}/{map.uniqueID} center={zoneCenter}/{anchor} pulse={zoneNext} end={zoneEnd} tick={PowerTick}");
         check(spells?.cast==storm && spells.rank==7 && spells.origin==origin &&
             spells.destination==aim && spells.target==null && spells.release>PowerTick &&
             Caster.stances.curStance is SpellWarmup && Prepared(storm),

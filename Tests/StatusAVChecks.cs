@@ -240,7 +240,11 @@ public sealed partial class OriginComp
                     break;
                 }
                 case "dawnBurst":check(ReviewUse(id) && !ReviewUse(id),"One Radiance of the Dawn");break;
-                case "burst":check(BurstAt(other) && !BurstAt(other),"One Elemental Burst");break;
+                case "burst":
+                    var epicenter=other.Position;
+                    check(BurstAt(other) && !BurstAt(other),"One Elemental Burst");
+                    check(fx.BurstVisible(epicenter),"Elemental Burst keeps its center and visible outer sparks");
+                    break;
                 case "step":case "shift":case "surge":
                     if(id=="surge")check(Immediate("surge") && fx.Shows(Signature.Surge,Caster) && Surging,"Action Surge without a false strike");
                     else check(StartTechnique(id=="step"?Step:Shift) && fx.Shows(id=="step"?Signature.Step:Signature.Shift,Caster),"Launch "+id);
@@ -331,4 +335,6 @@ public sealed partial class SpellBursts
 {
     internal bool Shows(Signature kind,Pawn pawn)=>accents.Any(a=>a.Kind==kind && a.Subject==pawn);
     internal bool AccentsGone=>accents.Count==0;
+    internal bool BurstVisible(IntVec3 center)=>parts.Any(p=>p.Type==Kind.Cinder && p.Point.ToIntVec3()==center) &&
+        parts.Any(p=>p.Type==Kind.Cinder && !p.Point.ToIntVec3().InHorDistOf(center,1));
 }

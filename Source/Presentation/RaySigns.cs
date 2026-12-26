@@ -12,7 +12,7 @@ public sealed partial class SpellBursts
 {
     // These spells resolve instantly. Trail the discharge from the impact
     // along its path, never schedule a second impact or follow a fleeing pawn.
-    readonly record struct RayMark(string Id,D Type,Vector3 From,Vector3 To,int Tick,int Life,int Count,bool Stopped);
+    readonly record struct RayMark(string Id,D Type,Vector3 From,Vector3 To,int Tick,int Life,int Count,bool Stopped,bool Audible);
     const int RayLimit=32;
     readonly List<RayMark> rays=new();
 
@@ -30,19 +30,34 @@ public sealed partial class SpellBursts
         }
     };
 
+    // A leading impact owns a cue even when the mix is busy. Secondary forks
+    // stay silent and don't lower the next cast's volume. Keep SoundSequence
+    // advancing so the school's fallback cannot add a second chime.
+    float RayGain(IntVec3 cell,int now){
+        int nearby=0;
+        for(int i=rays.Count-1;i>=0;i--){
+            var other=rays[i];
+            int age=now-other.Tick;
+            if(age>8)break;
+            if(age<0 || !other.Audible || !other.To.ToIntVec3().InHorDistOf(cell,5))continue;
+            if(++nearby==3)return .18f;
+        }
+        return nearby==0?1f:nearby==1?.55f:.32f;
+    }
     internal void RaySign(string id,D type,Vector3 from,Vector3 to,int rank,int hits,bool audible,bool stopped=false){
         if(map!=Find.CurrentMap || WorldRendererUtility.WorldRendered)return;
         var dst=to.ToIntVec3();
         if(!dst.InBounds(map) || dst.Fogged(map))return;
         var src=from.ToIntVec3();
         if(!src.InBounds(map) || src.Fogged(map))from=to;
-        if(audible)CombatFeedback.Play(RaySound(id,type,stopped),to,map,particles:false);
+        int now=GenTicks.TicksGame;
+        if(audible)CombatFeedback.Play(RaySound(id,type,stopped),to,map,particles:false,gain:RayGain(dst,now));
         var view=Find.CameraDriver.CurrentViewRect.ExpandedBy(3);
         if(!view.Contains(dst) && !view.Contains(src) && !view.Contains(((from+to)*.5f).ToIntVec3()))return;
         if(rays.Count>=RayLimit)rays.RemoveAt(0);
         from.y=to.y=AltitudeLayer.MoteOverhead.AltitudeFor();
         int count=id is "magicMissile" or "eldritch"?Mathf.Clamp(hits,1,11):1;
-        rays.Add(new(id,type,from,to,GenTicks.TicksGame,stopped?16:24+Mathf.Clamp(rank,0,9)*2,count,stopped));
+        rays.Add(new(id,type,from,to,now,stopped?16:24+Mathf.Clamp(rank,0,9)*2,count,stopped,audible));
     }
 
     [StaticConstructorOnStartup]
@@ -51,6 +66,11 @@ public sealed partial class SpellBursts
         static float Core(float x,float y)=>(.57f/(1+7*x*x)+1.04f/(1+136*x*x))*Mathf.Clamp01((1-Mathf.Abs(y))*15);
         internal static readonly Material Jade=Ink.Bake(new Color(.18f,1,.56f),Core,64),
             Indigo=Ink.Bake(new Color(.55f,.24f,1),Core,64),
+            Missile=Ink.Bake(new Color(.67f,.42f,1),(x,y)=>{
+                float tip=y-.27f;
+                float glow=1.72f*Mathf.Max(0,1-1.6f*x*x-3.1f*tip*tip);
+                return glow+.86f*Mathf.Max(0,1-10*x*x-y*y)*Mathf.Clamp01(.6f-y);
+            },48),
             Rose=Ink.Bake(new Color(1,.2f,.59f),Core,64),
             Lime=Ink.Bake(new Color(.64f,.96f,.09f),Core,64),
             Dust=Ink.Bake(new Color(.28f,1,.61f),(x,y)=>Mathf.Clamp01((.75f-Mathf.Max(Mathf.Abs(x),Mathf.Abs(y)))*10),32);
@@ -68,6 +88,9 @@ public sealed partial class SpellBursts
         var vector=b-a;
         Stamp((a+b)*.5f,mat,width,vector.magnitude*1.08f,vector.AngleFlat());
     }
+    // A crowded salvo keeps its fan and endpoint. Limit the paths we submit
+    // to the renderer without changing the number of missiles that resolved.
+    static int VisibleLanes(RayMark r,bool busy)=>busy?Mathf.Min(3,r.Count):r.Count;
     static void ChannelPath(RayMark r,Material mat,int age,float fade,bool busy){
         var v=r.To-r.From;
         if(v.sqrMagnitude<.01f || fade<=0)return;
@@ -76,9 +99,10 @@ public sealed partial class SpellBursts
         int steps=fork?Mathf.Clamp(Mathf.CeilToInt(v.magnitude),4,busy?6:15):
             vine || r.Count>1?busy?3:7:1;
         float spread=Mathf.Min(.64f,v.magnitude*.12f);
-        for(int k=0;k<r.Count;k++){
+        int lanes=VisibleLanes(r,busy);
+        for(int k=0;k<lanes;k++){
             var last=r.From;
-            float lane=(k-(r.Count-1)*.5f)*spread*(r.Count>5?.55f:1f);
+            float lane=(k-(lanes-1)*.5f)*spread*(lanes>5?.55f:1f);
             float energy=fade*(.84f+.16f*Mathf.Cos(age*.77f+k));
             for(int j=1;j<=steps;j++){
                 float u=(float)j/steps;
@@ -93,7 +117,7 @@ public sealed partial class SpellBursts
             if(r.Count>1){
                 float u=Mathf.Clamp01(.66f+.043f*age-.045f*k);
                 var point=r.From+v*u+side*(Mathf.Sin(u*Mathf.PI)*lane);
-                Stamp(point,r.Id=="eldritch"?Ink.Speed:Ink.Shield,.54f*fade,.7f*fade,v.AngleFlat());
+                Stamp(point,r.Id=="eldritch"?Ink.Speed:RayInk.Missile,.54f*fade,.98f*fade,v.AngleFlat());
             }
         }
     }

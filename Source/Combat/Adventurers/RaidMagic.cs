@@ -9,6 +9,19 @@ public sealed partial class OriginComp
 {
     internal bool raidSiege;
     int raidContact=-1,raidLastSeen=-1,nextStructureCheck;
+    int lastRaidEscape=-1,nextRaidVeil;
+    void ExposeRaidTactics(){
+        Scribe_Values.Look(ref raidSiege,"rrSiegeCaster");
+        Scribe_Values.Look(ref preparedRaidCap,"rrPreparedRaidCap",-1);
+        // The contact clock participates in release validation. Resetting it
+        // during a warmup would silently cancel a legal ninth-rank cast.
+        Scribe_Values.Look(ref raidContact,"rrRaidContact",-1);
+        Scribe_Values.Look(ref raidLastSeen,"rrRaidLastSeen",-1);
+        Scribe_Values.Look(ref lastRaidEscape,"rrLastRaidEscape",-1);
+        Scribe_Values.Look(ref nextRaidVeil,"rrNextRaidVeil");
+        Scribe_Values.Look(ref nextAdventurerDecision,"rrRaidDecision");
+        Scribe_Values.Look(ref nextStructureCheck,"rrRaidStructureCheck");
+    }
     // Give a newly arrived party time to establish contact. In particular a drop
     // pod landing in a room is not a licence to open with a ninth-level spell.
     bool RaidEscalated=>raidContact>=0 && PowerTick-raidContact>=180;
@@ -37,7 +50,6 @@ public sealed partial class OriginComp
             if(cell.InHorDistOf(foe.Position,4) && VisibleRaidFoe(foe))return false;
         return true;
     }
-    int lastRaidEscape=-1,nextRaidVeil;
     bool EscapeMelee(Pawn threat){
         // After one retreat, stand and fight if pursued. A badly wounded or
         // aggressively configured caster may spend another slot to disengage.

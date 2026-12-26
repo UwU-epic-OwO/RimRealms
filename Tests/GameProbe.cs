@@ -30,6 +30,7 @@ internal static class ProbeStartup
 public sealed partial class GameProbe : GameComponent
 {
     int frames;
+    System.Collections.Generic.IEnumerator<bool> mageTrial;
     OriginComp expedition;
     bool journey;
     IntVec3 journeyStart;
@@ -120,6 +121,18 @@ public sealed partial class GameProbe : GameComponent
         void Check(bool ok,string name){if(!ok) throw new Exception(name);Report("OK "+name);}
         void Shot(string name)=>UnityEngine.ScreenCapture.CaptureScreenshot(Path.Combine(dir,name+".png"));
         bool reload=GenCommandLine.CommandLineArgPassed("rimdndreload");
+        if(GenCommandLine.CommandLineArgPassed("rrmigrate")){
+            Find.TickManager.Pause();
+            if(++frames==12){
+                try{
+                    OriginComp.CheckLegacyMigration(reload,Check);
+                    if(!reload)GameDataSaveLoader.SaveGame("Migration050");
+                    Report("Migration "+(reload?"reload":"save")+" complete");
+                }catch(Exception e){Report("MIGRATION FAIL "+e);}
+            }
+            if(frames==30)UnityEngine.Application.Quit();
+            return;
+        }
         if(GenCommandLine.CommandLineArgPassed("rrstatus") || GenCommandLine.CommandLineArgPassed("rrduel")){
             try{StatusFrame(Check,Report,Shot);}catch(Exception e){Report("STATUS FAIL "+e);UnityEngine.Application.Quit();}
             return;
@@ -507,8 +520,12 @@ public sealed partial class GameProbe : GameComponent
                 if(frames==14){
                     Find.TickManager.Pause();
                     var test=Find.CurrentMap.mapPawns.FreeColonistsSpawned.First(p=>p.Awake()).GetComp<OriginComp>();
-                    if(GenCommandLine.CommandLineArgPassed("rrmagefight"))test.MageFight(Check,Report);
+                    if(GenCommandLine.CommandLineArgPassed("rrmagefight"))mageTrial=test.MageFight(Check,Report);
+                    else if(reload && GenCommandLine.CommandLineArgPassed("rrraidresume"))test.CheckRaidResume(Check);
                     else test.RaidMagicChecks(Check,Report);
+                }
+                if(frames>=14 && (mageTrial==null || !mageTrial.MoveNext())){
+                    mageTrial?.Dispose();mageTrial=null;
                     Report("Mage tactics complete");
                     UnityEngine.Application.Quit();
                 }

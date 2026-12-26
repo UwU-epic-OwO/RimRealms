@@ -106,7 +106,19 @@ public sealed partial class GameProbe
             rayTarget?.ClearReadings();
             comp.PilotStart(id,pilotLanding,check,report,rayTarget);
         }else{
-            for(int i=0;i<3;i++)Find.TickManager.DoSingleTick();
+            for(int i=0;i<3;i++){
+                Find.TickManager.DoSingleTick();
+                // Chain Lightning ignites the ground on some seeds. A later
+                // fire tick is credited to the caster, so it can add a second
+                // reading on this wooden dummy. Measure the actual release,
+                // then isolate it from environmental DoT for the rest of the shot.
+                if(rayTarget!=null && id=="chainLightning" && pilotSite.ContainsStaticFire(map)){
+                    report("Chain Lightning ignited the dummy's tile at "+GenTicks.TicksGame);
+                    check(rayTarget.Impacts==1 && rayTarget.Total==SpellBalance.Damage(id,54),
+                        "One full lightning impact before ground fire");
+                    pilotSite.GetThingList(map).First(t=>t.def==ThingDefOf.Fire).Destroy();
+                }
+            }
             // A paused probe advances jobs without the real-time pawn tween.
             // Sample the path root so the touch cast appears at actual reach.
             if(rayTarget!=null)pilotCaster.Drawer.tweener.ResetTweenedPosToRoot();
@@ -114,8 +126,9 @@ public sealed partial class GameProbe
         if(frame==90){
             check(!comp.CastingSpell && comp.PilotPaid(id),"Released "+id);
             if(rayTarget!=null){
-                check(rayTarget.Impacts==(id=="magicMissile"?3:1),id+" practice impact count "+rayTarget.Impacts);
                 report(rayTarget.GetInspectString());
+                check(rayTarget.Impacts==(id=="magicMissile"?3:1),id+" practice impact count "+rayTarget.Impacts);
+                if(id=="chainLightning")check(rayTarget.Total==SpellBalance.Damage(id,54),"No extra lightning or fire damage");
             }
             if(id=="misty")check(pilotCaster.Position==pilotLanding,"Caster arrived on the chosen Misty Step cell");
         }

@@ -1,6 +1,8 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using HarmonyLib;
 using RimWorld;
 using Verse;
 using C=RimDND.PathClass;
@@ -9,9 +11,97 @@ namespace RimDND;
 
 public sealed partial class OriginComp
 {
+    // Observe the native combat group separately from actual map arrivals.
+    // TryExecute alone cannot tell a rejected incident from an upgraded pawn.
+    static class RaidObservation
+    {
+        static IncidentParms incident;
+        static float budget;
+        static int generated,generatedClasses;
+        static void Group(IncidentParms __1,PawnGroupMakerParms __result){
+            if(__1==incident && __result?.groupKind==PawnGroupKindDefOf.Combat)budget=__result.points;
+        }
+        static void Result(IncidentParms __0,List<Pawn> __1){
+            if(__0!=incident)return;
+            generated=__1?.Count??-1;
+            generatedClasses=__1?.Count(p=>p.GetComp<OriginComp>()?.Active==true)??0;
+        }
+        internal static bool Execute(IncidentParms request,int seed){
+            Rand.PushState(seed);
+            try{return IncidentDefOf.RaidEnemy.Worker.TryExecute(request);}
+            finally{Rand.PopState();}
+        }
+        internal static void Run(Map map,Faction pirates,Action<bool,string> check,Action<string> log){
+            var observer=new Harmony("rimrealms.test.raidseeds");
+            var group=AccessTools.Method(typeof(IncidentParmsUtility),"GetDefaultPawnGroupMakerParms");
+            var generate=AccessTools.Method(typeof(IncidentWorker_Raid),"TryGenerateRaidInfo");
+            var rules=RimDndMod.Settings;
+            int saved=rules.raiderFrequency;
+            int rejected=0,unexpected=0,ordinary=0,total=0,errors=0;
+            bool control=GenCommandLine.CommandLineArgPassed("rrraidbaseline");
+            try{
+                observer.Patch(group,postfix:new HarmonyMethod(typeof(RaidObservation),nameof(Group)){priority=Priority.Last});
+                observer.Patch(generate,postfix:new HarmonyMethod(typeof(RaidObservation),nameof(Result)){priority=Priority.Last});
+                log($"Small raid sweep CE={ExtendedArmor.Enabled} control={control} faction={pirates.def.defName}");
+                (bool passed,bool nativeEmpty,int count) Attempt(int seed,int points,int frequency){
+                    rules.raiderFrequency=frequency;
+                    var old=map.mapPawns.AllPawnsSpawned.Select(p=>p.thingIDNumber).ToHashSet();
+                    budget=-1;generated=-2;generatedClasses=0;
+                    incident=new IncidentParms{
+                        target=map,faction=pirates,points=points,forced=true,
+                        raidStrategy=RaidStrategyDefOf.ImmediateAttack,raidArrivalMode=PawnsArrivalModeDefOf.EdgeWalkIn
+                    };
+                    bool success=Execute(incident,seed);
+                    var arrivals=map.mapPawns.AllPawnsSpawned.Where(p=>!old.Contains(p.thingIDNumber)).ToList();
+                    var added=arrivals.Where(p=>p.Faction==pirates).ToList();
+                    var special=added.Where(p=>p.GetComp<OriginComp>()?.Active==true).ToList();
+                    log($"Raid seed={seed} request={points} frequency={rules.raiderFrequency} resolved={incident.points} " +
+                        $"budget={budget} generated={generated} classified={generatedClasses} success={success} " +
+                        $"arrivals={arrivals.Count} pirates={added.Count} specialists={special.Count} " +
+                        $"faction={incident.faction?.def.defName} mode={incident.raidArrivalMode?.defName} " +
+                        $"age={incident.raidAgeRestriction?.defName} " +
+                        string.Join(",",special.Select(p=>p.thingIDNumber+"/"+p.GetComp<OriginComp>().ClassLabel)));
+                    if(special.Count!=0 || generatedClasses>0)unexpected++;
+                    bool full=incident.faction==pirates && incident.points==points && budget==points;
+                    foreach(var p in arrivals)if(p.Spawned)p.Destroy();
+                    return (full && success && generated>0 && added.Count==generated,
+                        full && !success && generated==0 && arrivals.Count==0,added.Count);
+                }
+                for(int i=0;i<56;i++){
+                    int seed=50500+i, points=i<48?175:i<52?350:1250;
+                    var trial=Attempt(seed,points,control || points==1250?0:3);
+                    total+=trial.count;
+                    if(trial.passed){ordinary++;continue;}
+                    // Some native 175-point rolls produce an empty combat group.
+                    // Accept only a real empty list, full budget and no arrivals,
+                    // reproduced at the same seed with upgrades disabled. Keep
+                    // one positive fixture per band, including the first raid.
+                    if(i>0 && points==175 && trial.nativeEmpty && Attempt(seed,points,0).nativeEmpty){
+                        rejected++;
+                        log($"Matched empty native group at seed {seed} with upgrades off");
+                    }else{
+                        errors++;
+                        log($"Unmatched generation or arrival at seed {seed}");
+                    }
+                }
+                log($"Small raid totals ordinary={ordinary} matchedNativeRejections={rejected} errors={errors} classified={unexpected} pirates={total}");
+                check(unexpected==0,"No generated specialist in a small or disabled raid");
+                check(errors==0 && ordinary+rejected==56,"Every group arrived intact or matched a native empty control");
+            }finally{
+                observer.Unpatch(group,HarmonyPatchType.Postfix,observer.Id);
+                observer.Unpatch(generate,HarmonyPatchType.Postfix,observer.Id);
+                rules.raiderFrequency=saved;
+                incident=null;
+            }
+        }
+    }
     internal void AdventurerChecks(bool reload,Action<bool,string> check,Action<string> log){
         var map=Caster.Map;
         var pirates=Faction.OfPirates;
+        if(!reload && GenCommandLine.CommandLineArgPassed("rrraidseeds")){
+            RaidObservation.Run(map,pirates,check,log);
+            return;
+        }
         var snapshot=Path.Combine(GenFilePaths.SaveDataFolderPath,"adventurers.txt");
         if(!reload){
             check(DefDatabase<IncidentDef>.GetNamedSilentFail("RimRealms_SkywyrmArrival")==null,"Core has no skywyrm incident");
@@ -22,24 +112,24 @@ public sealed partial class OriginComp
                 DefDatabase<QuestScriptDef>.GetNamedSilentFail("RR_TheLostVault")==null &&
                 DefDatabase<PawnKindDef>.GetNamedSilentFail("RimRealms_Hydra")==null,
                 "Core alone has no Bestiary wildlife, encounters or guarded quests");
-            bool OrdinaryRaid(float points){
+            bool OrdinaryRaid(float points,int seed){
                 var old=map.mapPawns.AllPawnsSpawned.Select(p=>p.thingIDNumber).ToHashSet();
                 var incident=new IncidentParms{
                     target=map,faction=pirates,points=points,forced=true,
                     raidStrategy=RaidStrategyDefOf.ImmediateAttack,raidArrivalMode=PawnsArrivalModeDefOf.EdgeWalkIn
                 };
-                bool success=IncidentDefOf.RaidEnemy.Worker.TryExecute(incident);
+                bool success=RaidObservation.Execute(incident,seed);
                 var added=map.mapPawns.SpawnedPawnsInFaction(pirates).Where(p=>!old.Contains(p.thingIDNumber)).ToList();
-                log($"Requested {points} pirate raid. Generated {success} for {incident.points} points, {added.Count} arrivals.");
+                log($"Requested {points} pirate raid, seed {seed}. Generated {success} for {incident.points} points, {added.Count} arrivals.");
                 return success && added.Count>0 && added.All(p=>p.GetComp<OriginComp>()?.Active!=true);
             }
             var rules=RimDndMod.Settings;
             int saved=rules.raiderFrequency;
             try{
                 rules.raiderFrequency=3;
-                check(OrdinaryRaid(175),"First small pirate raid stays ordinary at maximum frequency");
+                check(OrdinaryRaid(175,50500),"First small pirate raid stays ordinary at maximum frequency");
                 rules.raiderFrequency=0;
-                check(OrdinaryRaid(1250),"Off leaves a large pirate raid ordinary");
+                check(OrdinaryRaid(1250,50552),"Off leaves a large pirate raid ordinary");
             }finally{rules.raiderFrequency=saved;}
             check(new RaidLevels(Array.Empty<int>()).leader==1 &&
                 new RaidLevels(new[]{20,10,6,2,0}).party==12,"Unclassed baseline and strongest three");

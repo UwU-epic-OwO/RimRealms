@@ -12,7 +12,7 @@ public sealed partial class SpellBursts : MapComponent
 {
     enum Kind { Heal, Flash, Flame, Arc, Forge, Creation, Curse, Bless, GreaterBless, Flare, Discharge, Shimmer, Ice, Slash, Molt, Plume, Hand,
         Tangle, Drift, Mesmerize, Dread, Lattice, Radiance, Wither, Shackles,
-        IceShard, AcidDrop, Stone, Foam, Lightning, Moon, Death, Voice, Nightmare, Shock }
+        IceShard, AcidDrop, Stone, Foam, Lightning, Moon, Death, Voice, Nightmare, Shock, Cinder }
     readonly record struct Part(Kind Type, Vector3 Point, Vector3 End, int Start, int Life);
     readonly List<Part> parts = new();
     public SpellBursts(Map map) : base(map) {}
@@ -154,7 +154,7 @@ public sealed partial class SpellBursts : MapComponent
                 case Kind.Tangle:case Kind.Drift:case Kind.Mesmerize:case Kind.Dread:case Kind.Lattice:
                     DrawControl(p,t);break;
                 case Kind.IceShard:case Kind.AcidDrop:case Kind.Stone:case Kind.Foam:case Kind.Lightning:
-                case Kind.Moon:case Kind.Death:case Kind.Voice:case Kind.Nightmare:case Kind.Shock:
+                case Kind.Moon:case Kind.Death:case Kind.Voice:case Kind.Nightmare:case Kind.Shock:case Kind.Cinder:
                     DrawDisc(p,t);break;
                 case Kind.Hand: SpellLights.Fetch(pos,p.End,t);break;
                 case Kind.Radiance:case Kind.Wither:case Kind.Shackles:

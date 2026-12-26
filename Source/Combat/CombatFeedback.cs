@@ -122,7 +122,7 @@ internal static partial class CombatFeedback
     // Without a partial implementation this call is removed by the compiler.
     static partial void TraceCue(BattleCue cue,float volume,float pitch);
     internal static int SoundSequence {get;private set;}
-    internal static void Play(BattleCue cue,Vector3 pos,Map map,bool audible=true,bool particles=true)
+    internal static void Play(BattleCue cue,Vector3 pos,Map map,bool audible=true,bool particles=true,float gain=1f)
     {
         if(map==null || map!=Find.CurrentMap || !pos.ToIntVec3().InBounds(map) || pos.ToIntVec3().Fogged(map))return;
         var s=Style(cue);
@@ -130,7 +130,7 @@ internal static partial class CombatFeedback
         try {
             if(audible && DefDatabase<SoundDef>.GetNamedSilentFail(s.sound) is SoundDef sound){
                 var info=SoundInfo.InMap(new TargetInfo(pos.ToIntVec3(),map));
-                info.volumeFactor=s.volume;
+                info.volumeFactor=s.volume*gain;
                 info.pitchFactor=cue==BattleCue.MeteorShard ? .82f+.055f*((pos.ToIntVec3().x*5+pos.ToIntVec3().z*3)%8) : s.pitch;
                 if(cue is not (BattleCue.Focus or BattleCue.Release))SoundSequence++;
                 sound.PlayOneShot(info);
@@ -147,7 +147,10 @@ internal static partial class CombatFeedback
             glow.instanceColor=s.tint;
             map.flecks.CreateFleck(glow);
             bool inward=cue is BattleCue.Focus or BattleCue.Kindle or BattleCue.Guard;
-            if(s.size>=1.5f)FleckMaker.Static(pos,map,FleckDefOf.PsycastAreaEffect,.85f);
+            // Bless and Haste can pulse on a whole group. A lens on every pawn
+            // magnifies faces and hides the individual halos and speed marks.
+            if(s.size>=1.5f && cue is not (BattleCue.Grace or BattleCue.Haste))
+                FleckMaker.Static(pos,map,FleckDefOf.PsycastAreaEffect,.85f);
             if(cue==BattleCue.Parry){
                 Stripe(map,pos,48,.27f,3.2f,Gold);
                 Stripe(map,pos,-48,.27f,3.2f,Color.white);

@@ -46,10 +46,7 @@ public sealed partial class OriginComp
         var map=Caster.Map;
         bool ordinary=GenCommandLine.CommandLineArgPassed("rrordinary");
         const int level=11,seed=35148;
-        var center=GenRadial.RadialCellsAround(Caster.Position,72,false).First(c=>
-            c.DistanceToSquared(Caster.Position)>2500 && c.x>23 && c.x<map.Size.x-23 && c.z>20 && c.z<map.Size.z-20 &&
-            CellRect.CenteredOn(c,15,7).All(t=>!t.Fogged(map) && t.Standable(map) &&
-                t.GetFirstPawn(map)==null && t.GetEdifice(map)==null));
+        var center=PrepareCombatField(map);
         var paths=new[]{C.Fighter,C.Wizard,C.Paladin,C.Ranger,C.Cleric,C.Monk,
             C.Warlock,C.Barbarian,C.Druid,C.Rogue,C.Bard,C.Sorcerer};
         var home=new List<Pawn>();
@@ -58,8 +55,6 @@ public sealed partial class OriginComp
         var tm=Find.TickManager;
         Rand.PushState(seed);
         try{
-            foreach(var cell in CellRect.CenteredOn(center,15,7))
-                foreach(var plant in cell.GetThingList(map).OfType<Plant>().ToList())plant.Destroy();
             for(int i=0;i<130;i++){
                 bool enemy=i>=30;
                 int n=enemy?i-30:i;
@@ -77,6 +72,7 @@ public sealed partial class OriginComp
                 p.equipment.AddEquipment((ThingWithComps)ThingMaker.MakeThing(weapon,melee?ThingDefOf.Steel:null));
                 foreach(var skill in new[]{SkillDefOf.Shooting,SkillDefOf.Melee})p.skills.GetSkill(skill).Level=12;
                 GenSpawn.Spawn(p,center+new IntVec3(enemy?8+column:-9-column,0,n%15-7),map);
+                if(!melee)LoadTestMagazine(p.equipment.PrimaryEq.PrimaryVerb);
                 (enemy?raid:home).Add(p);
                 if(!enemy)p.drafter.Drafted=true;
             }
@@ -124,9 +120,13 @@ public sealed partial class OriginComp
                         p.jobs.TryTakeOrderedJob(job,requestQueueing:false);
                     }
                     long before=GC.GetAllocatedBytesForCurrentThread();
-                    sw.Start();
-                    for(int tick=0;tick<60;tick++)tm.DoSingleTick();
-                    sw.Stop();
+                    for(int tick=0;tick<60;tick++){
+                        SyncTestPositions(home);
+                        SyncTestPositions(raid);
+                        sw.Start();
+                        tm.DoSingleTick();
+                        sw.Stop();
+                    }
                     allocated+=GC.GetAllocatedBytesForCurrentThread()-before;
                 }
                 double ms=sw.Elapsed.TotalMilliseconds/180;

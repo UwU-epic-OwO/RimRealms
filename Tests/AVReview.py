@@ -17,6 +17,37 @@ def table(path):
         return list(csv.DictReader(stream, delimiter="\t"))
 
 
+def check_sounds():
+    # A valid SoundDef can still reference a missing or mis-cased clip. Use
+    # actual directory entries so a Windows check also protects Linux players.
+    clips = {p.relative_to(ROOT / 'Sounds').with_suffix('').as_posix(): p
+             for p in (ROOT / 'Sounds').rglob('*.ogg')}
+    defs = {}
+    for path in (ROOT / 'Defs').glob('*Sounds.xml'):
+        for sound in ET.parse(path).findall('SoundDef'):
+            name = sound.findtext('defName')
+            if name in defs:
+                raise ValueError(f'Duplicate SoundDef {name}')
+            defs[name] = sound
+    cues = set(re.findall(r'"(RimRealms_\w+)"', CODE['CombatFeedback']))
+    for name in sorted(cues):
+        if name not in defs:
+            raise ValueError(f'Missing SoundDef {name}')
+        sound = defs[name]
+        if sound.findtext('context') != 'MapOnly' or int(sound.findtext('maxSimultaneous', '0')) < 1:
+            raise ValueError(f'Check the map context and voice limit of {name}')
+        paths = sound.findall('.//clipPath')
+        if not paths:
+            raise ValueError(f'No local sound asset for {name}')
+        for ref in paths:
+            if ref.text not in clips:
+                raise ValueError(f'{name} expects Sounds/{ref.text}.ogg')
+            with clips[ref.text].open('rb') as stream:
+                if stream.read(4) != b'OggS':
+                    raise ValueError(f'Invalid Ogg header for {name}')
+    print(f'Sound assets: {len(cues)} Core cues checked')
+
+
 def location(stem, pos):
     return f"{FILES[stem].relative_to(ROOT).as_posix()}:{CODE[stem].count(chr(10),0,pos)+1}"
 
@@ -420,5 +451,6 @@ if __name__ == '__main__':
     parser.add_argument("inventory",type=Path,help="spell-inventory.tsv from -rrgeometry")
     parser.add_argument("--check",action="store_true",help="Fail on stale rows without modifying files")
     args = parser.parse_args()
+    check_sounds()
     write('Abilities',abilities(),args.check)
     write('Spells',spells(args.inventory),args.check)
