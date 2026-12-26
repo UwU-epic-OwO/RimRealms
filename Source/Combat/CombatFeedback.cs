@@ -130,7 +130,10 @@ internal static partial class CombatFeedback
         try {
             if(audible && DefDatabase<SoundDef>.GetNamedSilentFail(s.sound) is SoundDef sound){
                 var info=SoundInfo.InMap(new TargetInfo(pos.ToIntVec3(),map));
-                info.volumeFactor=s.volume*gain;
+                // Local pools (for example ray impacts) already attenuate
+                // their own secondary hits. Avoid multiplying two reductions.
+                float mix=map.GetComponent<SpellBursts>().CueGain(cue,pos.ToIntVec3());
+                info.volumeFactor=s.volume*(gain<1f?Mathf.Min(gain,mix):gain*mix);
                 info.pitchFactor=cue==BattleCue.MeteorShard ? .82f+.055f*((pos.ToIntVec3().x*5+pos.ToIntVec3().z*3)%8) : s.pitch;
                 if(cue is not (BattleCue.Focus or BattleCue.Release))SoundSequence++;
                 sound.PlayOneShot(info);

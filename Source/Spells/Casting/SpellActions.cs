@@ -149,7 +149,7 @@ public sealed partial class OriginComp
             RaiseProtection(GuardLayer.Shield);
             CombatFeedback.Play(BattleCue.Raise,Caster.DrawPos,Caster.Map,particles:false);
             lastWardSound=PowerTick;
-            MartialLabel($"Shield +{ShieldCapacity}");
+            MartialLabel($"Shield +{ShieldCapacity}",priority:true);
         }
         return true;
     }
@@ -158,8 +158,12 @@ public sealed partial class OriginComp
     // Existing wards were checked by Absorb. A new barrier must include this very impact.
     internal void ShieldHit(ref DamageInfo hit,ref bool absorbed,bool allowAuto)
     {
-        if (!allowAuto || absorbed || hit.Amount < 12 || Mode("shield")==AutoMode.Off || !DirectImpact(hit) ||
-            !Auto("shield",ShieldMinimum(hit.Amount),LastCastUse("shield",1)) || !RaiseShield(hit.Amount)) return;
+        if (!allowAuto || absorbed || !DirectImpact(hit))return;
+        if(HostileAdventurer){
+            if(!RaidShieldTrigger(hit))return;
+        }else if(hit.Amount<12 || Mode("shield")==AutoMode.Off ||
+            !Auto("shield",ShieldMinimum(hit.Amount),LastCastUse("shield",1)))return;
+        if(!RaiseShield(hit.Amount))return;
         BlockImpact(ref hit,ref absorbed,ref spells.shield,"Shield");
     }
 
@@ -216,6 +220,10 @@ public sealed partial class OriginComp
         TargetSpell(id,PrayerTargets(id),t=>OrderCast(id,rank,t.Thing));
     }
     internal bool TryCast(bool ray,Pawn target) => BeginSpell(ray?"ray":"bolt",ray?2:0,target);
+    void ApplyMageArmor(){
+        armorUntil=PowerTick+15000;
+        Invalidate();
+    }
     internal bool TryArmor() => BeginSpell("armor",1);
 
     bool HasteTarget(Pawn p)=>VisiblePawn(p) && (p==Caster || Friendly(p) && p.RaceProps.Humanlike) &&
@@ -234,7 +242,7 @@ public sealed partial class OriginComp
             if(!ValidBuffRecipient(id,target,automatic))return false;
         }
         bool groundAttack=aimCell.HasValue && target==null && !automatic &&
-            (!adventurer || id=="meteorSwarm" || objectTarget is Building_Turret && StrikeProjectile(id));
+            (!adventurer || id=="meteorSwarm" || RaidField(id) || objectTarget is Building_Turret && StrikeProjectile(id));
         if(ProjectileAttack(id) && !automatic && !adventurer){
             if(objectTarget!=null){if(!ValidAttackObject(id,objectTarget))return false;}
             else if(target!=null){if(!ValidSpellTarget(target))return false;}
@@ -344,8 +352,7 @@ public sealed partial class OriginComp
         {
             case "armor":
                 if(target?.GetComp<OriginComp>() is OriginComp armored){
-                    armored.armorUntil=PowerTick+15000;
-                    armored.Invalidate();
+                    armored.ApplyMageArmor();
                     armored.RaiseProtection(GuardLayer.Plate);
                     armored.MartialLabel("Mage Armor");
                 }
@@ -394,6 +401,6 @@ public sealed partial class OriginComp
         }
         Cue(ray?BattleCue.Ray:BattleCue.Cast);
         if (target is Pawn victim && victim.HostileTo(Caster)) MarkCombat(victim);
-        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get(ray?"Scorching Ray":"Fire Bolt"));
+        MartialLabel(ray?"Scorching Ray":"Fire Bolt");
     }
 }

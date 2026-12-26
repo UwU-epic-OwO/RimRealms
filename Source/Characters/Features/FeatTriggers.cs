@@ -71,7 +71,7 @@ public sealed partial class OriginComp
                 deadeyeReady=tick+360;
                 hit.SetIgnoreArmor(true);
                 hit.SetAmount(hit.Amount*1.35f);
-                MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("Sharpshooter"));
+                MartialLabel("Sharpshooter");
             }
             return;
         }
@@ -87,7 +87,7 @@ public sealed partial class OriginComp
         if(hewReady>tick)return;
         hewReady=tick+360;
         hit.SetAmount(hit.Amount+HewDamage);
-        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("Hew +"+HewDamage));
+        MartialLabel("Hew +"+HewDamage);
     }
     void FeatDefeat(Pawn victim){
         if(hewVictim!=victim.thingIDNumber || hewTick!=PowerTick || !hewEnabled)return;

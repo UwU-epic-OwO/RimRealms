@@ -114,11 +114,12 @@ public sealed partial class OriginComp
             // Real spell costs and warmups still apply. The hostile-only pause follows
             // the world activity setting, independently of player automation policies.
             if(raid && id=="misty")lastRaidEscape=PowerTick;
-            if(raid)s.nextRaidCast=PowerTick+RaidCastDelay(Blast(id) || id is "meteorSwarm" or "fireStorm" or "sun" or "strike");
+            if(raid && id is not ("magicalSilence" or "rebuke"))
+                s.nextRaidCast=PowerTick+RaidCastDelay(Blast(id) || id is "meteorSwarm" or "fireStorm" or "sun" or "strike");
             if(releasingMeta!=0){
                 if(price>0)SpendCharge("sorcery",Sorcerer,price*CountMeta(releasingMeta));
                 if(manual && nextMeta!=null)nextMeta[id]=(int)(Requested(id,true)&~releasingMeta);
-                if(Caster.Spawned)MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get(releasingMeta.ToString()));
+                if(Caster.Spawned)MartialLabel(releasingMeta.ToString());
             }
             return true;
         }finally{releasingMeta=0;releasingTwin=null;}

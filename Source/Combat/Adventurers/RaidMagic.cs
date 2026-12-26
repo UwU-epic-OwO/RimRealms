@@ -12,6 +12,11 @@ public sealed partial class OriginComp
     int lastRaidEscape=-1,nextRaidVeil;
     void ExposeRaidTactics(){
         Scribe_Values.Look(ref raidSiege,"rrSiegeCaster");
+        Scribe_Values.Look(ref raidArmorPending,"rrArrivalArmor");
+        Scribe_Values.Look(ref raidGunCell,"rrObservedGun",IntVec3.Invalid);
+        Scribe_Values.Look(ref raidGunUntil,"rrObservedGunUntil");
+        Scribe_Values.Look(ref raidRecoverUntil,"rrRecoverUntil");
+        Scribe_Values.Look(ref nextRaidGuard,"rrGuardDecision");
         Scribe_Values.Look(ref preparedRaidCap,"rrPreparedRaidCap",-1);
         // The contact clock participates in release validation. Resetting it
         // during a warmup would silently cancel a legal ninth-rank cast.
@@ -162,13 +167,20 @@ public sealed partial class OriginComp
         for(int depth=1;depth<=5;depth++){
             var landing=wall.Position+unit*depth;
             if(!Caster.Position.InHorDistOf(landing,8))break;
-            if(PhaseDestination(landing))return landing;
+            if(!PhaseDestination(landing))continue;
+            // A gap between two rings of walls may be a sealed one-cell pocket.
+            // A phased raider must have at least one usable onward step.
+            foreach(var offset in GenAdj.CardinalDirections){
+                var next=landing+offset;
+                if(next.InBounds(Caster.Map) && next.Walkable(Caster.Map) && !next.ContainsStaticFire(Caster.Map) &&
+                    !next.Fogged(Caster.Map) && !next.GetThingList(Caster.Map).Exists(t=>t is Building_Trap))return landing;
+            }
         }
         return IntVec3.Invalid;
     }
     bool RaidStructures(bool engaged){
         if(PowerTick<nextStructureCheck)return false;
-        nextStructureCheck=PowerTick+90;
+        nextStructureCheck=PowerTick+(EnemyTuning.Activity==0?75:EnemyTuning.Activity==2?30:45);
         Building_Turret turret=null;
         int best=24*24+1;
         foreach(var b in Caster.Map.listerBuildings.allBuildingsColonistCombatTargets){
@@ -180,6 +192,9 @@ public sealed partial class OriginComp
         }
         if(turret!=null){
             ContactRaid();
+            raidGunCell=turret.Position;
+            raidGunUntil=PowerTick+540;
+            if(turret.HitPoints>turret.MaxHitPoints/2 && RaidCover(true))return true;
             bool Fire(string id)=>TurretShot(id,turret) && RaidReady(id) &&
                 BeginSpell(id,Pages[SpellLists.Index(id)].rank,adventurer:true,objectTarget:turret,aimCell:turret.Position);
             if(Build.ClassAt(1)==C.Warlock?Fire("eldritch"):Fire("acidArrow") || Fire("magicMissile"))return true;
@@ -202,16 +217,12 @@ public sealed partial class OriginComp
         if(path is not (C.Wizard or C.Sorcerer or C.Warlock) || !SpellReady ||
             Caster.stances.FullBodyBusy && !WeaponRecovery || spells?.nextRaidCast>PowerTick)return false;
         if(closest!=null && distance<=16 && !School("Bladesinger") && EscapeMelee(closest))return true;
+        if(ExtendedSuppression.IsSuppressed(Caster))raidRecoverUntil=PowerTick+300;
         if(closest!=null && Archmage(closest,distance))return true;
+        if(closest!=null && distance>16 && RaidCover(false))return true;
         if((closest==null || distance>64) && RaidStructures(closest!=null))return true;
-        if(closest==null || distance<36 || Caster.pather.Moving)return false;
-        if(PowerTick>=nextRaidVeil && !BoonInvisible && recentCombat>=0 && PowerTick-recentCombat<180 && FocusFree &&
-            RaidReady("greaterInvis") && RaidCast("greaterInvis",Caster)){
-            // A defender who interrupts this warmup gets a chance to press the
-            // attack. Try a different tactic rather than looping on a failed cast.
-            nextRaidVeil=PowerTick+360;
-            return true;
-        }
+        if(closest==null)return RecoverGunPosition();
+        if(distance<36)return false;
         return path!=C.Warlock && PartyHaste();
     }
 }

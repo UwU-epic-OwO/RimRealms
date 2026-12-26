@@ -104,7 +104,7 @@ public sealed partial class OriginComp
         else if(!SpendCharge("undying",1))return false;
         guardedHit=new System.WeakReference<Result>(result);
         Cue(zeal?BattleCue.Fury:BattleCue.Block);
-        MartialLabel(ward?"Death Ward":zeal?"Rage of the Gods":"Undying Sentinel");
+        MartialLabel(ward?"Death Ward":zeal?"Rage of the Gods":"Undying Sentinel",priority:true);
         return true;
     }
 
@@ -125,7 +125,7 @@ public sealed partial class OriginComp
         if(best==null || !HealWounds(Caster,40))return;
         best.SpendCharge("searing",1);
         best.Cue(BattleCue.Heal);
-        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("Searing Vengeance"));
+        MartialLabel("Searing Vengeance",priority:true);
     }
 
     // Only use cantrips the player has enabled. No slot, sorcery points,

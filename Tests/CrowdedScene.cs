@@ -85,6 +85,8 @@ public sealed partial class OriginComp
             }
         }finally{Rand.PopState();}
         check(all.Count==16 && all.All(Up),"Both eight-person parties standing");
+        CheckSuppressionPart(home[2],level,check,log);
+        CheckSuppressionPart(raid[2],level,check,log);
         // The original caster stays over 50 cells from the range. Stock the
         // colony there, leaving the lanes clear for fire and area checks.
         FundTestMagic();

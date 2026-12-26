@@ -79,30 +79,34 @@ public sealed partial class OriginComp
         }
         if(anchor.Spawned)anchor.Destroy();
     }
-    bool CounterThreat(OriginComp foe){
+    bool CounterThreat(OriginComp foe,bool raider=false){
         if(foe?.CastingSpell!=true || foe.spells.release<=PowerTick+Warmup("magicalSilence",3))return false;
         var cast=foe.spells;
         bool ally=cast.target?.Faction==Caster.Faction;
         bool blast=Blast(cast.cast) || ZoneSpell(cast.cast) || StrikeSpell(cast.cast) && !StrikeSingle(cast.cast);
+        if(raider)return RaidCounterThreat(cast,ally || blast || cast.objectTarget?.Faction==Caster.Faction);
         return Mode("magicalSilence") switch{
             AutoMode.Cautious=>cast.rank>=3 && (ally || blast),
             AutoMode.Balanced=>cast.rank>=1 && (ally || blast || cast.rank>=4),
             AutoMode.Eager=>true,_=>false
         };
     }
-    bool CounterIncoming(){
+    bool CounterIncoming(bool raider=false){
         const string id="magicalSilence";
-        if(Mode(id)==AutoMode.Off || !Auto(id,1,LastCastUse(id,3)) || CastProblem(id,3,automatic:true)!=null)return false;
+        if(!raider && (Mode(id)==AutoMode.Off || !Auto(id,1,LastCastUse(id,3))))return false;
+        if(CastProblem(id,3,automatic:true)!=null)return false;
         Pawn foe=null;
         int highest=int.MinValue;
-        foreach(var p in Caster.Map.mapPawns.AllPawnsSpawned){
+        var pawns=Caster.Map.mapPawns;
+        foreach(var p in raider?pawns.SpawnedPawnsInFaction(Faction.OfPlayer):pawns.AllPawnsSpawned){
             if(p==Caster || p.GetComp<OriginComp>() is not OriginComp source || !source.CastingSpell ||
-                source.spells.rank<=highest || !p.HostileTo(Caster) || !CounterThreat(source) || !DivineTarget(id,p,true))continue;
+                source.spells.rank<=highest || !p.HostileTo(Caster) || !CounterThreat(source,raider) || !DivineTarget(id,p,true) ||
+                raider && (!AdventurerFoe(p) || RaidReserved(p,id)))continue;
             // A strict improvement preserves the original map-order tie break.
             foe=p;
             highest=source.spells.rank;
         }
-        return foe!=null && BeginSpell(id,3,foe,true);
+        return foe!=null && (raider?RaidCast(id,foe):BeginSpell(id,3,foe,true));
     }
     static bool SealedArrival(Map map,IntVec3 cell)=>map.listerThings.ThingsOfDef(StructureDef("forbiddance"))
         .Any(t=>t is SpellStructure {ward:"forbiddance"} s && s.expires>PowerTick && s.Position.InHorDistOf(cell,8f));

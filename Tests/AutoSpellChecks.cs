@@ -7,6 +7,59 @@ namespace RimDND;
 
 public sealed partial class OriginComp
 {
+    void ProbeRaidReactions(Action<bool,string> check,Func<int,int,bool,Pawn> spawn){
+        var settings=RimDndMod.Settings;
+        int oldActivity=settings.enemyAbilityActivity,oldCap=settings.enemySpellCap;
+        try{
+            settings.enemyAbilityActivity=1;
+            settings.enemySpellCap=9;
+            var enemy=spawn(0,0,true).GetComp<OriginComp>();
+            var attacker=spawn(4,0,false);
+            var player=attacker.GetComp<OriginComp>();
+            check(enemy.MakeAdventurer(PathClass.Wizard,12,"Evocation") && enemy.Prepared("shield") &&
+                enemy.Prepared("magicalSilence") && !enemy.CanAutomate,"Undrafted raider has both reactions without player automation");
+            int slots=enemy.SlotsLeft(1);
+            bool blocked=false;
+            var graze=new DamageInfo(DamageDefOf.Bullet,4,0,-1,attacker);
+            enemy.ShieldHit(ref graze,ref blocked,true);
+            check(!blocked && enemy.SlotsLeft(1)==slots,"Raider ignores a glancing hit");
+            var heavy=new DamageInfo(DamageDefOf.Bullet,26,0,-1,attacker);
+            settings.enemySpellCap=0;
+            enemy.ShieldHit(ref heavy,ref blocked,true);
+            check(!blocked && !enemy.Shielded,"Cantrip-only cap blocks even immediate Shield");
+            settings.enemySpellCap=9;
+            enemy.Ledger.hasteUntil=PowerTick+300;
+            enemy.ShieldHit(ref heavy,ref blocked,true);
+            check(blocked && enemy.Shielded && enemy.SlotsLeft(1)==slots-1 &&
+                enemy.Ledger.shield==ShieldCapacity-26 && enemy.HasteConcentrationActive,
+                "Enemy Shield pays once, blocks the triggering shot and preserves concentration");
+            player.spells=new SpellState{cast="ray",target=enemy.Caster,rank=2,release=PowerTick+90};
+            check(!enemy.RaidCounterIncoming(),"Shield locks the shared reaction against Counterspell");
+            enemy.reactionUntil=0;
+            enemy.spells.shieldUntil=0;
+            enemy.spells.nextRaidCast=PowerTick+240;
+            int counter=enemy.SlotsLeft(3);
+            check(enemy.RaidCounterIncoming() && enemy.spells.adventurerCast && enemy.ReleaseSpell() &&
+                enemy.SlotsLeft(3)==counter-1 && enemy.reactionUntil==PowerTick+360 &&
+                enemy.spells.nextRaidCast==PowerTick+240 && enemy.HasteConcentrationActive,
+                "Counterspell leaves the attack timer and concentration intact, even on a save");
+            check(enemy.Mode("shield")==AutoMode.Off && enemy.Mode("magicalSilence")==AutoMode.Off,
+                "Hostile spell reactions leave recruitable player settings untouched");
+            player.CancelCast();
+            var warlock=spawn(0,2,true).GetComp<OriginComp>();
+            check(warlock.MakeAdventurer(PathClass.Warlock,11,"Fiend") && warlock.Prepared("rebuke"),"Warlock has Hellish Rebuke");
+            var wound=new DamageInfo(DamageDefOf.Bullet,22,0,-1,attacker);
+            int pact=warlock.PactUsed;
+            warlock.RecordRebuke(wound,22);
+            check(warlock.spells?.cast=="rebuke" && warlock.spells.target==attacker && warlock.ReleaseSpell() &&
+                warlock.PactUsed==pact+1 && warlock.reactionUntil==PowerTick+360,
+                "Raider returns fire with the original attacker as target, spending one Pact slot and reaction");
+        }finally{
+            settings.enemyAbilityActivity=oldActivity;
+            settings.enemySpellCap=oldCap;
+        }
+    }
+
     void ProbeSharedReaction(Action<bool,string> check,Pawn enemy,OriginComp foe){
         var saved=(build,spells,divineReady,unprepared,toLearn,policies,reactionUntil,pausedAutomation,featDisabled);
         var stance=Caster.stances.curStance;

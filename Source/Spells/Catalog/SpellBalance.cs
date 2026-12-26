@@ -53,7 +53,7 @@ public sealed partial class OriginComp
         return i>=0 && Pages[i].rank<=EnemyTuning.SpellCap;
     }
     // Only the hostile controller reads these. Player automation never uses them.
-    int RaidDecisionDelay()=>EnemyTuning.Activity switch{0=>45+Caster.thingIDNumber%11,2=>8+Caster.thingIDNumber%5,_=>18+Caster.thingIDNumber%9};
-    int RaidCastDelay(bool blast)=>EnemyTuning.Activity switch{0=>blast?540:180,2=>blast?60:12,_=>blast?180:30};
+    int RaidDecisionDelay()=>EnemyTuning.Activity switch{0=>30+Caster.thingIDNumber%9,2=>6+Caster.thingIDNumber%4,_=>12+Caster.thingIDNumber%7};
+    int RaidCastDelay(bool blast)=>EnemyTuning.Activity switch{0=>blast?300:90,2=>blast?30:6,_=>blast?90:15};
     internal double ClassWealthMultiplier=>1d+0.05d*(build?.Level??0);
 }

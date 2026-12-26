@@ -22,6 +22,9 @@ public sealed partial class OriginComp
         internal CompMannable crew;
         internal Func<int> magazine;
         internal int start,rounds,hp,spent;
+        internal Func<float> pressure;
+        internal float peak;
+        internal bool suppressed;
         internal bool sight,operating;
         internal string aim;
         internal Vector3 gunCell,camera;
@@ -47,6 +50,26 @@ public sealed partial class OriginComp
         internal Action<string> report;
     }
     CornerTrial cornerTrial;
+
+    static void CheckSuppressionPart(Pawn pawn,int level,Action<bool,string> check,Action<string> log){
+        var stat=ExtendedSuppression.Stat;
+        if(!ModsConfig.IsActive("CETeam.CombatExtended")){
+            check(stat==null && !ExtendedSuppression.IsSuppressed(pawn),"No CE suppression adapter in vanilla");
+            return;
+        }
+        var part=stat?.parts?.OfType<SuppressionPart>().SingleOrDefault();
+        check(part!=null,"One CE suppression modifier");
+        var req=StatRequest.For(pawn);
+        float scaled=.25f,zero=0;
+        part.TransformValue(req,ref scaled);
+        part.TransformValue(req,ref zero);
+        string explanation=part.ExplanationPart(req);
+        log($"Suppression {pawn.Faction} level={level} factor={scaled*4:F3} live={pawn.GetStatValue(stat):F3} {explanation}");
+        check(zero==0 && (level==0?scaled==.25f && explanation==null:
+            scaled>0 && scaled*4<=LevelSuppression(level)+.0001 && explanation!=null &&
+            !explanation.Contains("RR_CE") && !explanation.Contains("{")),
+            "Respect CE baseline and immunity, reduce suppression on trained pawns");
+    }
 
     internal Pawn SetupCorner(Action<bool,string> check,Action<string> log,out IntVec3 center,
         out List<Pawn> defenders,out List<Thing> structures)
@@ -128,6 +151,10 @@ public sealed partial class OriginComp
         LoadTestMagazine(mage.equipment.PrimaryEq.PrimaryVerb,log);
         var comp=mage.GetComp<OriginComp>();
         check(comp.MakeAdventurer(PathClass.Wizard,20,"Evocation"),"Level 20 Evocation specialist");
+        CheckSuppressionPart(op,0,check,log);
+        CheckSuppressionPart(mage,20,check,log);
+        var ce=mage.AllComps.Single(c=>c.GetType().FullName=="CombatExtended.CompSuppressable");
+        var pressure=AccessTools.Property(ce.GetType(),"CurrentSuppression").GetMethod.CreateDelegate<Func<float>>(ce);
         comp.raidSiege=GenCommandLine.CommandLineArgPassed("rrcornerbreach");
         LordMaker.MakeNewLord(Faction.OfPirates,new LordJob_AssaultColony(Faction.OfPirates,false,false,false,false,false),map,new[]{mage});
         bool gunSight=GenSight.LineOfSight(mage.Position,turret.Position,map,true);
@@ -137,6 +164,7 @@ public sealed partial class OriginComp
         check(gunSight && !opSight,"Weapon exposed through embrasure, operator hidden");
         log($"Wizard turret check magicMissile={comp.TurretShot("magicMissile",turret)} acidArrow={comp.TurretShot("acidArrow",turret)}");
         cornerTrial=new CornerTrial{wizard=mage,operatorPawn=op,turret=turret,crew=crew,magazine=Magazine,
+            pressure=pressure,
             gunCell=turret.Position.ToVector3Shifted(),camera=center.ToVector3Shifted(),
             start=GenTicks.TicksGame,rounds=Magazine(),hp=turret.HitPoints,report=log,operating=true};
         // Normal player order. Do not direct the hostile, force a hit, skip
@@ -154,6 +182,13 @@ public sealed partial class OriginComp
         int ticks=GenTicks.TicksGame-state.start;
         void Log(string msg)=>state.report($"Corner +{ticks} {msg}");
         state.Frame(ticks);
+        float pressure=state.pressure();
+        state.peak=Math.Max(state.peak,pressure);
+        bool suppressed=ExtendedSuppression.IsSuppressed(mage);
+        if(state.suppressed!=suppressed){
+            state.suppressed=suppressed;
+            Log($"CE suppressed={suppressed}, pressure={pressure:F1}");
+        }
         bool visible=mage.Spawned && op.Spawned && mage.Map==op.Map &&
             GenSight.LineOfSight(mage.Position,op.Position,mage.Map,true);
         if(visible!=state.sight){state.sight=visible;Log($"operator LOS={visible}, mage {mage.Position}, operator {op.Position}");}
@@ -175,6 +210,7 @@ public sealed partial class OriginComp
             state.rounds=count;
         }
         if(!final)return;
+        Log($"Peak CE suppression {state.peak:F1}");
         Log($"KPV rounds spent={state.spent}, HP={hp}, manned={operating}, wizard down={mage.Downed}, dead={mage.Dead}, gunner down={op.Downed}, dead={op.Dead}");
         cornerTrial=null;
     }

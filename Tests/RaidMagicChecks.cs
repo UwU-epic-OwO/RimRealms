@@ -77,7 +77,49 @@ public sealed partial class OriginComp
         int cap=RimDndMod.Settings.enemySpellCap;
         try{
             RimDndMod.Settings.enemySpellCap=9;
+            ProbeRaidReactions(check,Spawn); Reset();
             var c=Mage();
+            check(c.Armored && c.armorUntil==PowerTick+15000 && !c.raidArmorPending &&
+                c.Build.WizardGift("armor",1)=="mastery" && c.spells.Used(1)==0,
+                "Archmage enters with six hours of Mage Armor through Spell Mastery");
+            Reset();
+            c=Spawn(0,0,true).GetComp<OriginComp>();
+            check(c.MakeAdventurer(C.Wizard,8) && c.Armored && c.armorUntil==PowerTick+15000 && c.spells.Used(1)==1,
+                "Ordinary mage spends a slot for six hours of Mage Armor");
+            c.PrepareRaidArmor();
+            check(c.spells.Used(1)==1,"Active Mage Armor cannot charge an extra slot");
+            Reset();
+            RimDndMod.Settings.enemySpellCap=0;
+            c=Spawn(0,0,true).GetComp<OriginComp>();
+            check(c.MakeAdventurer(C.Wizard,8) && !c.Armored && c.SlotsLeft(1)==4,
+                "Cantrip-only raid grants no entry armor");
+            RimDndMod.Settings.enemySpellCap=9;
+            Reset();
+            c=Mage(-6);
+            var pair=Spawn(1,0,false); Spawn(2,0,false);
+            int uses=c.SlotsLeft(3);
+            check(c.RaidDisrupt(pair,49) && c.spells.cast=="fear","Close packed foes draw a Fear cone");
+            var crossing=Spawn(-2,0,true);
+            check(!c.ReleaseSpell() && c.SlotsLeft(3)==uses,"Friendly crossing the cone cancels Fear without spending");
+            crossing.Destroy();
+            check(c.RaidDisrupt(pair,49) && c.ReleaseSpell() && c.SlotsLeft(3)==uses-1,"Clear Fear cone spends one slot");
+            Reset();
+            c=Mage(-6);
+            var solo=Spawn(-2,0,false);
+            c.Ledger.hasteUntil=PowerTick+300;
+            check(!c.RaidDisrupt(solo,16) && c.RaidCover(true) && c.spells.cast=="mirror" &&
+                c.ReleaseSpell() && c.HasteConcentrationActive && c.images>0,"Mirror Image protects a concentrating mage");
+            c.nextRaidGuard=0;
+            check(!c.RaidCover(true),"Do not replace live images with another guard");
+            c.Ledger.hasteUntil=0;
+            check(c.RaidDisrupt(solo,16) && c.spells.cast=="hold" && c.ReleaseSpell(),"Close pursuer draws Hold Person");
+            Reset();
+            c=Mage();
+            c.raidRecoverUntil=PowerTick+300;
+            check(c.RaidCover(true) && c.spells.cast=="blur" && c.ReleaseSpell() && c.HasBoon("blur"),
+                "Suppression recovery favors sustained Blur with free concentration");
+            Reset();
+            c=Mage();
             foreach(var id in new[]{"misty","haste","ethereal","greaterInvis","stopTime","meteorSwarm","pwk","disintegrate","magicMissile"})
                 log(id+" prepared="+c.Prepared(id)+" available="+c.AvailablePage(SpellLists.Index(id))+" "+c.CastProblem(id,Pages[SpellLists.Index(id)].rank,automatic:true));
             var attacker=Spawn(-1,0,false);
@@ -120,12 +162,36 @@ public sealed partial class OriginComp
             check(c.SiegeTarget(wall) && c.BeginSpecialStrike("disintegrate",6,"breach",wall.Position,adventurer:true)
                 && c.ReleaseSpell() && wall.Destroyed,"Breach order destroys a hostile wall through ordinary spell release");
             Reset();
-            c=Mage();wall=Place("Wall",3);
+            var arrival=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Pirate,Faction.OfPirates,
+                tile:map.Tile,forceGenerateNewPawn:true,canGeneratePawnRelations:false,allowPregnant:false,
+                mustBeCapableOfViolence:true,fixedBiologicalAge:25));
+            c=arrival.GetComp<OriginComp>();
+            check(c.MakeAdventurer(C.Wizard,20,"Illusion") && c.raidArmorPending && !c.Armored,
+                "Off-map raiders defer approach effects until arrival");
+            GenSpawn.Spawn(arrival,center,map);
+            things.Add(arrival);
+            c.TickHostileAdventurer(1);
+            check(c.Armored && !c.raidArmorPending,"First spawned tick activates the prepared defense");
+            wall=Place("Wall",3);
             check(!c.SafeRaidStep(center+IntVec3.East*6),"Misty Step respects a solid wall");
+            c.raidSiege=true;
+            Place("Wall",5);
+            var pocket=center+IntVec3.East*4;
+            foreach(var side in new[]{IntVec3.North,IntVec3.South}){
+                var block=(Building)ThingMaker.MakeThing(ThingDefOf.Wall,ThingDefOf.Steel);
+                block.SetFaction(Faction.OfPlayer);
+                GenSpawn.Spawn(block,pocket+side,map);
+                things.Add(block);
+            }
             var exit=c.PhaseExit(wall);
+            check(exit.IsValid && exit.x>pocket.x,"Bypass the sealed pocket between two walls");
             log($"Phase exit {exit} from {center} at {PowerTick}");
-            check(exit.IsValid && c.RaidCast("ethereal",c.Caster) && c.ReleaseSpell() && c.CanPhaseTo(exit),"Ethereal Step can pass the same wall");
-            if(exit.IsValid)c.PhaseTo(exit);
+            c.Caster.jobs.StartJob(JobMaker.MakeJob(JobDefOf.AttackMelee,wall),Verse.AI.JobCondition.InterruptForced);
+            c.nextStructureCheck=0;
+            check(exit.IsValid && c.RaidStructures(false) && c.spells.cast=="ethereal" &&
+                c.ReleaseSpell() && c.CanPhaseTo(exit),"Siege Illusionist chooses Etherealness on a real wall order");
+            c.nextStructureCheck=0;
+            check(c.RaidStructures(false) && !wall.Destroyed,"Siege controller steps through without damaging the wall");
             check(c.Caster.Position==exit && c.Caster.Position.x>wall.Position.x,"Ethereal Step reaches the chosen exit");
             Reset();
             c=Mage(-10);
