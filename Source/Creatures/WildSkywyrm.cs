@@ -51,11 +51,14 @@ internal static class DragonBody
         return line ? 4*cross*cross<=axis.LengthHorizontalSquared : System.Math.Abs(cross)<=dot*.58f;
     }
     internal static void Exhale(Pawn p,Pawn target,Pawn[] foes,int damage,D element=D.Fire,bool? line=null,
-        System.Func<Pawn,int,int> resolveDamage=null){
+        System.Func<Pawn,int,int> resolveDamage=null,int reach=9){
         var map=p.Map;
         var from=p.Position;
         var axis=target.Position-from;
-        if(element==D.Fire && !line.HasValue)map.GetComponent<SpellBursts>().Breathe(p.DrawPos,target.DrawPos);
+        if(!line.HasValue){
+            if(element==D.Fire)map.GetComponent<SpellBursts>().Breathe(p.DrawPos,target.DrawPos,reach);
+            else SpellBursts.BreathAt(p,target,element,element==D.Lightning,reach);
+        }
         foreach(var foe in foes){
             if(!foe.Spawned || foe.Map!=map || !p.Spawned || p.Dead)continue;
             var to=foe.Position-from;
@@ -193,8 +196,7 @@ public sealed class SkywyrmComp : ThingComp
         if(BreathBlock!=null || !Valid(t))return false;
         breathDue=GenTicks.TicksGame+360;
         var targets=Wyrm.Map.mapPawns.AllPawnsSpawned.Where(Valid).ToArray();
-        CombatFeedback.Play(DragonBody.Cue(Element),Wyrm.DrawPos,Wyrm.Map);
-        DragonBody.Exhale(Wyrm,t,targets,Damage,Element);
+        DragonBody.Exhale(Wyrm,t,targets,Damage,Element,reach:Range);
         return true;
     }
     public override void CompTickInterval(int delta){

@@ -88,12 +88,12 @@ public sealed partial class OriginComp
         if(!HeritageReady || !HasHeritage(stone?"Dwarf":"Orc"))return;
         if(stone){
             if(!StartTimedCharge(StoneId,FolkUses,1800,ref stoneUntil))return;
-            Cue(BattleCue.Focus);
+            SpellBursts.FolkSense(Caster,StoneId,12);
             SenseFoes(12,true,true);
         }else{
             if(!StartTimedCharge(RushId,FolkUses,360,ref rushUntil))return;
             GrantTemp(4*FolkUses,"Adrenaline Rush",rushUntil);
-            Cue(BattleCue.Dash);
+            SpellBursts.AccentAt(Signature.Surge,Caster);
         }
         Invalidate();
     }
@@ -108,6 +108,7 @@ public sealed partial class OriginComp
             if(!reveal)return true;
             if(veil){target.cloakEnd=0;target.Invalidate();}
             if(invisible)InvisibilityUtility.GetInvisibilityComp(p)?.DisruptInvisibility();
+            if(target?.ShowMotion==true)SpellBursts.FolkSense(p,"revealed",0);
             MoteMaker.ThrowText(p.DrawPos,p.Map,DisplayText.Get("Revealed"));
         }
         return false;
@@ -118,7 +119,7 @@ public sealed partial class OriginComp
             if(orcEndurance && !AutoPaused && Caster.Spawned && Caster.Downed && !Caster.Dead && HasHeritage("Orc") &&
                Charges("orcEndurance",1)>0 && HealWounds(Caster,12+4*FolkUses)){
                 SpendCharge("orcEndurance",1);
-                Cue(BattleCue.Fury);
+                SpellBursts.RestoreAt(Caster,"orcEndurance");
                 if(!Caster.Downed)standPending=rescuePending=false;
             }
         }

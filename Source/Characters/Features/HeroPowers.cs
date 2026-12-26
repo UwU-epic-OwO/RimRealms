@@ -371,8 +371,7 @@ public sealed partial class OriginComp
         else if(c==C.Rogue)SpellBursts.AccentAt(Signature.Escape,Caster);
         else if(c==C.Cleric){
             if(ShowMotion)CombatFeedback.Play(BattleCue.Heal,Caster.DrawPos,Caster.Map,particles:false);
-        }else Cue(c switch {
-            C.Druid=>BattleCue.Fury,
+        }else if(c!=C.Druid)Cue(c switch {
             C.Monk=>BattleCue.Dash,_=>BattleCue.Haste
         });
         MartialLabel(HeroName(c));

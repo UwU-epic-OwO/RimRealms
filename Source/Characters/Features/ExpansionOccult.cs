@@ -31,10 +31,16 @@ public sealed partial class OriginComp
         int rank=Build.Rank(C.Rogue);
         if(PathIs(C.Rogue,3,"Scion of the Three")){
             int strength=rank>=13?2:1;
-            if(rank>=17 || xoVow==0)extra+=4*strength;
-            if((rank>=17 || xoVow==1) && !RogueSave(victim,Ability.WIS,"Threefold Vow"))
+            if(rank>=17 || xoVow==0){
+                extra+=4*strength;
+                SpellBursts.AccentAt(Signature.Wither,victim,Caster,false);
+            }
+            if((rank>=17 || xoVow==1) && !RogueSave(victim,Ability.WIS,"Threefold Vow")){
                 victim.stances?.stunner.StunFor(60*strength,Caster);
-            if(rank>=17 || xoVow==2)GrantTemp(6*strength,"Threefold Vow",PowerTick+720);
+                if(victim.stances?.stunner.Stunned==true)SpellBursts.AccentAt(Signature.Stun,victim,Caster,false);
+            }
+            if((rank>=17 || xoVow==2) && GrantTemp(6*strength,"Threefold Vow",PowerTick+720))
+                SpellBursts.AccentAt(Signature.Intercede,Caster,victim,false);
             if(rank>=9 && victim.health.summaryHealth.SummaryHealthPercent<.5f)HealWounds(Caster,4);
         }
         if(!PathIs(C.Rogue,3,"Phantom"))return;
@@ -43,6 +49,7 @@ public sealed partial class OriginComp
             .Where(p=>p!=victim && OccultEnemy(p) && !p.Position.Fogged(p.Map) && VisibleSecondary(p))
             .OrderBy(p=>p.Position.DistanceToSquared(victim.Position)).FirstOrDefault();
         if(second==null)return;
+        SpellBursts.AccentAt(Signature.Wither,second,victim,false);
         SpellHit(second,"xoWail",new DamageInfo(NecroticDamage,3+rank/2,0,-1,Caster));
         if(rank>=9)GrantTemp(8,"Tokens of the Departed",PowerTick+720);
     }
@@ -63,8 +70,10 @@ public sealed partial class OriginComp
         if(xoFrightReady>PowerTick || hit.Instigator is not Pawn p || !OccultEnemy(p) || !InSight(Caster,p,18))return;
         xoFrightReady=PowerTick+360;
         if(p.GetComp<OriginComp>()?.RollSave(Caster.thingIDNumber,Caster.LabelShort,Ability.WIS,
-            8+Proficiency+SaveMod(Ability.CHA),"Form of Dread",fear:true)==false)
+            8+Proficiency+SaveMod(Ability.CHA),"Form of Dread",fear:true)==false){
             p.stances?.stunner.StunFor(120,Caster);
+            if(p.stances?.stunner.Stunned==true)SpellBursts.AccentAt(Signature.Stun,p,Caster);
+        }
     }
 
     void TickExpansionOccult(){
@@ -79,6 +88,7 @@ public sealed partial class OriginComp
         xoHoundNext=PowerTick+180;
         var wolf=Spirit("beast");
         bool close=wolf?.Spawned==true && !wolf.Downed && wolf.Map==target.Map && wolf.Position.InHorDistOf(target.Position,6);
+        SpellBursts.SubclassHit(SubclassSign.Fangs,target,close?wolf:Caster,close);
         SpellHit(target,"xoHound",new DamageInfo(NecroticDamage,close?10:5,0,-1,Caster));
         if(Sorcerer>=18)HealWounds(Caster,4);
     }
@@ -115,30 +125,34 @@ public sealed partial class OriginComp
             case "xoGhost":
                 xoGhostEnd=PowerTick+1200;
                 CancelEnemyAim();
+                SpellBursts.AccentAt(Signature.Escape,Caster);
                 break;
             case "xoDread":
                 xoDreadEnd=PowerTick+1800;
                 GrantTemp(10+(PactLevel>=6?PactLevel:0),"Form of Dread",xoDreadEnd);
+                SpellBursts.SubclassHit(SubclassSign.Dread,Caster,null);
                 break;
             case "xoRelic":
                 p.GetComp<OriginComp>().GrantTemp(8+PactLevel,"Relic Bearer",PowerTick+1800);
                 if(PactLevel>=6)HealWounds(p,PactLevel>=14?20:8);
                 if(p!=Caster && PactLevel>=10)GrantTemp(15,"Shared Sanctuary",PowerTick+1800);
+                SpellBursts.AccentAt(Signature.Intercede,p,Caster);
                 break;
             case "xoHound":
                 xoQuarry=p;
                 xoPulses=4;
                 xoHoundNext=PowerTick+180;
+                SpellBursts.AccentAt(Signature.Mark,p,Caster);
                 break;
             case "xoFlare":
                 int spent=Math.Min(SparkCap,xoSparks);
                 xoSparks=0;
+                SpellBursts.AccentAt(spent>=5?Signature.Glory:Signature.Flash,p,Caster);
                 SpellHit(p,"radiantStrike",new DamageInfo(RadiantDamage,6*spent,.3f,-1,Caster));
                 if(Sorcerer>=6)HealWounds(Caster,2*spent);
                 if(Sorcerer>=18)GrantTemp(4*spent,"Crown of Spellfire",PowerTick+1800);
                 break;
         }
-        Cue(BattleCue.Grace);
         return true;
     }
 

@@ -13,7 +13,7 @@ namespace RimDND;
 public sealed partial class SpellBursts
 {
     enum PassageArt { Mist, Fold, Grove, Brass, Flame, Shade, Dawn, Ice }
-    readonly record struct Passage(IntVec3 Cell,PassageArt Art,int Started,int Life,bool Closing,bool Grand);
+    readonly record struct Passage(IntVec3 Cell,PassageArt Art,int Started,int Life,bool Closing,bool Grand,string Spirit=null);
     const int PassageLimit=48;
     readonly List<Passage> passages=new();
     static PassageArt Motif(string id)=>id switch{
@@ -35,25 +35,26 @@ public sealed partial class SpellBursts
     internal static bool VisibleTraveller(Thing thing)=>thing?.Spawned==true &&
         (thing is not Pawn p || (p.GetComp<OriginComp>()?.ShowMotion??!p.IsPsychologicallyInvisible()));
 
-    static void Sign(Map map,IntVec3 cell,string id,bool closing,bool audible,bool grand){
+    static void Sign(Map map,IntVec3 cell,string id,bool closing,bool audible,bool grand,bool summon=false){
         if(map==null || map!=Find.CurrentMap || WorldRendererUtility.WorldRendered || !cell.InBounds(map) || cell.Fogged(map))return;
         var art=Motif(id);
         if(audible){
-            var cue=!closing?PassageCue(art):id switch{
+            var cue=!closing?(summon?SummonCue(id,art):PassageCue(art)):id switch{
                 "refugePlane" or "circle"=>BattleCue.Refraction,"simulacrum"=>BattleCue.Break,_=>BattleCue.Release
             };
-            CombatFeedback.Play(cue,cell.ToVector3Shifted(),map);
+            CombatFeedback.Play(cue,cell.ToVector3Shifted(),map,particles:!summon);
         }
         if(!Find.CameraDriver.CurrentViewRect.ExpandedBy(3).Contains(cell))return;
         var list=map.GetComponent<SpellBursts>().passages;
         if(list.Count>=PassageLimit)return;
-        int life=grand?54:art==PassageArt.Mist?25:35;
-        list.Add(new(cell,art,GenTicks.TicksGame,life,closing,grand));
+        int life=summon?(closing?34:grand?58:44):grand?54:art==PassageArt.Mist?25:35;
+        list.Add(new(cell,art,GenTicks.TicksGame,life,closing,grand,summon?id:null));
     }
 
     internal static void Manifest(Thing body,string id,bool closing=false,bool audible=true){
         if(VisibleTraveller(body))
-            Sign(body.Map,body.Position,id,closing,audible,id is "dragon" or "celestial" or "fiend" or "resurrection" or "createUndead");
+            Sign(body.Map,body.Position,id,closing,audible,id is "dragon" or "celestial" or "fiend" or "resurrection" or "createUndead",
+                IsSummonSign(id));
     }
     internal static void Cross(Map map,IntVec3 from,IntVec3 to,string id,bool audible){
         if(from==to)return;
@@ -86,6 +87,10 @@ public sealed partial class SpellBursts
     static void DrawPassage(Passage sign,float t){
         var p=sign.Cell.ToVector3Shifted();
         p.y=AltitudeLayer.MoteOverheadLow.AltitudeFor();
+        if(sign.Spirit!=null){
+            DrawCalling(p,sign,t);
+            return;
+        }
         float phase=sign.Closing?1f-t:t;
         float glow=Mathf.Sin(Mathf.PI*t);
         float size=sign.Grand?1.45f:1f;

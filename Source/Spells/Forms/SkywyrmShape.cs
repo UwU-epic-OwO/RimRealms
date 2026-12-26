@@ -27,8 +27,7 @@ public sealed partial class OriginComp
         Caster.rotationTracker.FaceTarget(target);
         Caster.stances.SetStance(new Stance_Cooldown(42,target,null));
         var targets=Caster.Map.mapPawns.AllPawnsSpawned.Where(ShapeBreathTarget).ToArray();
-        if(ShapeElement!=D.Fire)Cue(DragonBody.Cue(ShapeElement));
-        DragonBody.Exhale(Caster,target,targets,24,ShapeElement);
+        DragonBody.Exhale(Caster,target,targets,24,ShapeElement,reach:ShapeRange);
         return true;
     }
     string ShapeBreathName=>BreathLabel(ShapeElement);
@@ -47,26 +46,16 @@ public sealed partial class OriginComp
 public sealed partial class SpellBursts
 {
     internal void Cut(Vector3 p)=>Add(Kind.Slash,p,32);
-    internal void Molt(Vector3 p)=>Add(Kind.Molt,p,68);
-    internal void Breathe(Vector3 p,Vector3 target){
+    internal void Breathe(Vector3 p,Vector3 target,int range){
         CombatFeedback.Play(BattleCue.Exhale,p,map);
         target.y=p.y;
         var dir=(target-p).normalized;
-        float reach=9;
-        for(int i=1;i<=9;i++){
+        float reach=range;
+        for(int i=1;i<=range;i++){
             var c=(p+dir*i).ToIntVec3();
             if(!c.InBounds(map) || !GenSight.LineOfSight(p.ToIntVec3(),c,map,true)){reach=i-1;break;}
         }
         if(reach>0)Add(Kind.Plume,p,54,0,p+dir*reach);
-    }
-    static void MoltArt(Vector3 pos,float t){
-        float f=Mathf.Sin(t*Mathf.PI);
-        for(int i=0;i<24;i++){
-            float a=i*137.5f+185*t;
-            var q=pos+Vector3Utility.FromAngleFlat(a)*(.52f+t*2.25f);
-            Stamp(q,i%3==0?Ink.Gold:Ink.Arc,.32f*f,1.55f*f,a+48);
-        }
-        Stamp(pos,Ink.Flash,3.6f*(1-t),3.6f*(1-t));
     }
     [StaticConstructorOnStartup]
     static class Embers

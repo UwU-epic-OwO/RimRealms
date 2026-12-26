@@ -34,9 +34,10 @@ public sealed partial class SummonedPawn
         };
     }
     bool CanUseGift=>!powerOff && GiftOrganReady && GenTicks.TicksGame>=powerReady && Spawned && !Downed && !Dead && this.Awake() && !InMentalState && stances?.stunner.Stunned!=true;
-    void SpendGift(int ticks,BattleCue cue){
+    void SpendGift(int ticks,Pawn target=null){
         powerReady=GenTicks.TicksGame+ticks;
-        if(cue!=BattleCue.Heal)CombatFeedback.Play(cue,DrawPos,Map,false);
+        // Breath and Healing Light already present the actual cone / healed ally.
+        if(target!=null)SpellBursts.SpiritGift(this,target,champion?"construct":SpiritId??Aspect);
     }
     int nextScan;
     void TickSpiritPower(int delta){
@@ -58,19 +59,19 @@ public sealed partial class SummonedPawn
             if(foes.Length==0)return;
             if(!dragon){
                 if(foes[0].GetComp<OriginComp>() is OriginComp target){
-                    SpendGift(360,BattleCue.Focus);
+                    SpendGift(360,foes[0]);
                     target.MindLash(this);
                 }
                 return;
             }
-            SpendGift(360,BattleCue.Kindle);
+            SpendGift(360);
             DragonBody.Exhale(this,foes[0],foes,24);
             return;
         }
         if(champion || Aspect!="celestial" || !CanUseGift || (nextScan-=delta)>0)return;
         nextScan=60;
         if(OriginComp.HealNearby(this))
-            SpendGift(720,BattleCue.Heal);
+            SpendGift(720);
     }
     internal static void Interpose(Pawn ally,ref DamageInfo hit){
         if(!ally.Spawned || ally.Faction!=Faction.OfPlayer || hit.Amount<10 || !hit.Def.harmsHealth ||
@@ -80,7 +81,7 @@ public sealed partial class SummonedPawn
             if(!cell.InBounds(ally.Map) || cell.GetFirstPawn(ally.Map) is not SummonedPawn guard ||
                 !guard.champion && guard.Aspect!="construct" || guard.Faction!=ally.Faction || !guard.CanUseGift ||
                 !GenSight.LineOfSight(guard.Position,ally.Position,ally.Map,true))continue;
-            guard.SpendGift(360,BattleCue.Block);
+            guard.SpendGift(360,ally);
             hit.SetAmount(System.Math.Max(0,hit.Amount-24));
             MoteMaker.ThrowText(ally.DrawPos,ally.Map,DisplayText.Get("Interpose"));
             return;
@@ -93,15 +94,15 @@ public sealed partial class SummonedPawn
         if(Aspect is not ("aberration" or "fey") && (hit.Def.isRanged || !Position.AdjacentTo8WayOrInside(target.Position)))return;
         switch(SpiritId??Aspect){
             case "steed":
-                SpendGift(360,BattleCue.Impact);
+                SpendGift(360,target);
                 target.stances?.stagger.StaggerFor(180,.35f);
                 return;
             case "phantom":
-                SpendGift(360,BattleCue.Haste);
+                SpendGift(360,target);
                 target.stances?.stagger.StaggerFor(240,.25f);
                 return;
             case "insect":
-                SpendGift(360,BattleCue.Strike);
+                SpendGift(360,target);
                 target.GetComp<OriginComp>()?.PinWithClaw(this);
                 return;
             case "beast":
@@ -109,25 +110,25 @@ public sealed partial class SummonedPawn
                     var cell=target.Position+offset;
                     if(!cell.InBounds(Map) || cell.GetFirstPawn(Map) is not Pawn mate || mate==this ||
                        mate.Downed || mate.Faction!=Faction || !GenSight.LineOfSight(cell,target.Position,Map,true))continue;
-                    SpendGift(360,BattleCue.Strike);
+                    SpendGift(360,target);
                     target.stances?.stunner.StunFor(90,this);
                     return;
                 }
                 return;
             case "earth":
-                SpendGift(360,BattleCue.Impact);
+                SpendGift(360,target);
                 target.stances?.stunner.StunFor(120,this);
                 return;
             case "fiend":
-                SpendGift(360,BattleCue.Kindle);
+                SpendGift(360,target);
                 target.TakeDamage(new DamageInfo(DamageDefOf.Burn,14,.35f,-1,this));
                 return;
             case "fey":
-                SpendGift(360,BattleCue.Strike);
+                SpendGift(360,target);
                 target.TakeDamage(new DamageInfo(DamageDefOf.Stab,10,.3f,-1,this));
                 return;
             case "aberration":
-                SpendGift(360,BattleCue.Focus);
+                SpendGift(360,target);
                 target.GetComp<OriginComp>()?.MindLash(this);
                 return;
         }
