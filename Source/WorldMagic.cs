@@ -48,9 +48,7 @@ public sealed partial class OriginComp
         return true;
     }
     void SpendPassage(string id,int rank){
-        PayMaterial(id);
-        PayCast(id,rank);
-        (divineReady??=new())[id]=PowerTick+360;
+        CommitSpell(id,rank);
     }
     internal string InscriptionProblem(bool bind){
         if(!Ready || Raging || CastingSpell || !AvailablePage(DivineIndex("circle")) || !Prepared("circle"))return "Requires a caster with Teleportation Circle prepared.";

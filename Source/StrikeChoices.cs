@@ -109,13 +109,9 @@ public sealed partial class OriginComp
         if(CastProblem(id,rank)!=null || !SpecialSite(id,mode,cell))return false;
         var s=Ledger;
         elementMode=mode;
-        s.cast=id;s.rank=rank;s.target=null;s.destination=cell;s.origin=Caster.Position;
+        s.target=null;s.destination=cell;
         s.handItem=id=="disintegrate"?cell.GetEdifice(Caster.Map):null;
-        PlanMeta(id,rank);
-        int ticks=Warmup(id,rank);
-        s.release=PowerTick+ticks;
-        Caster.stances.SetStance(new SpellWarmup(ticks,Caster){focusTarg=cell});
-        Cue(BattleCue.Focus);
+        StartWarmup(id,rank,cell);
         return true;
     }
     bool ReleaseSpecialStrike(string id,int rank){
@@ -127,7 +123,7 @@ public sealed partial class OriginComp
         CancelCast(valid);
         if(!valid)return false;
         rank=PayCast(id,rank);
-        (divineReady??=new())[id]=PowerTick+360;
+        StartSpellCooldown(id);
         switch(elementMode){
             case "water":foreach(var t in cell.GetThingList(map).OfType<Fire>().ToArray())t.Destroy();break;
             case "earth":foreach(var t in cell.GetThingList(map).OfType<Filth>().ToArray())t.Destroy();break;

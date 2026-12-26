@@ -8,6 +8,50 @@ namespace RimDND;
 
 public sealed partial class OriginComp
 {
+    internal void ProbeProjectionIndex(Action<bool,string> check){
+        var map=Caster.Map;
+        var owners=map.GetComponent<PaladinAuras>().Projections;
+        int prior=owners.Count;
+        var clerics=new System.Collections.Generic.List<Pawn>();
+        OriginComp Project(int rank,IntVec3 cell){
+            var p=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist,Faction.OfPlayer,
+                tile:map.Tile,forceGenerateNewPawn:true,canGeneratePawnRelations:false,allowPregnant:false,
+                mustBeCapableOfViolence:true,fixedBiologicalAge:25));
+            clerics.Add(p);
+            GenSpawn.Spawn(p,cell,map);
+            p.health.Reset();
+            var c=p.GetComp<OriginComp>();
+            c.build=new Progression{XP=355000};
+            for(int i=1;i<=rank;i++)
+                if(!c.build.Take(C.Cleric,c.build.NeedsTraining(C.Cleric)?c.build.AvailableTrainings(C.Cleric).First():"","",i==3?"Trickery":""))
+                    throw new Exception("Projection training "+i);
+            c.Invalidate();
+            c.StartDouble();
+            c.doubleCell=cell;
+            return c;
+        }
+        try{
+            var weak=Project(3,Caster.Position+IntVec3.North);
+            check(DoubleAura()==1.2,"Trickery projection reaches nearby allies immediately");
+            var strong=Project(17,Caster.Position+IntVec3.East);
+            strong.TrackDouble();
+            check(owners.Count==prior+2 && DoubleAura()==1.4,"Only the strongest projection applies, once");
+            strong.doubleCell=Caster.Position+IntVec3.East*5;
+            check(DoubleAura()==1.2,"Projection movement changes the aura without waiting a tick");
+            strong.doubleCell=Caster.Position+IntVec3.East;
+            strong.Caster.DeSpawn();
+            check(owners.Count==prior+1 && DoubleAura()==1.2,"Despawn removes the source");
+            GenSpawn.Spawn(strong.Caster,strong.doubleCell,map);
+            check(owners.Count==prior+2 && DoubleAura()==1.4,"Spawn rebuilds the source from saved fields");
+            strong.doubleEnd=PowerTick;
+            check(DoubleAura()==1.2,"Expired projection cannot grant a stale bonus");
+            strong.TickDivineFinish();
+            check(!owners.Contains(strong) && owners.Contains(weak),"Expiry removes only the correct owner");
+        }finally{
+            foreach(var p in clerics)if(!p.Destroyed)p.Destroy();
+        }
+        check(owners.Count==prior,"Projection index returns to its original size");
+    }
     void ProbeHealingFeatures(Action<bool,string> check){
         var pawn=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist,Faction.OfPlayer,
             tile:Caster.Map.Tile,forceGenerateNewPawn:true,canGeneratePawnRelations:false,fixedBiologicalAge:25));

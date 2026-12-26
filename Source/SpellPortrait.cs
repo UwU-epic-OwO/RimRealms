@@ -8,9 +8,9 @@ namespace RimDND;
 
 public sealed partial class OriginComp
 {
-    internal bool Veiled=>Misleading || HasBoon("invisibility") || HasBoon("greaterInvis") ||
-        HasBoon("ethereal") || HasBoon("meldStone");
-    internal bool Blurred=>HasBoon("blur") || DisplacingForm;
+    internal bool Veiled=>Misleading || boons!=null && (HasBoon("invisibility") || HasBoon("greaterInvis") ||
+        HasBoon("ethereal") || HasBoon("meldStone"));
+    internal bool Blurred=>boons!=null && HasBoon("blur") || HasForm && DisplacingForm;
     internal Pawn PortraitSource=>Caster is SummonedPawn {Likeness:{Discarded:false} source} && !ReplacesPawnArt?source:null;
     internal bool CompositePortrait=>Veiled || Blurred || PortraitSource!=null;
 }
@@ -33,12 +33,20 @@ internal static class SpellPortrait
     }
 
     internal static bool Draw(Pawn source,Vector3 pos,Rot4 facing,Color tint,float scale=1f,float angle=0f){
+        if(!TryFrame(source,facing,tint,out var mesh,out var mat))return false;
+        Blit(mesh,mat,pos,Quaternion.AngleAxis(angle,Vector3.up),Vector3.one*scale);
+        return true;
+    }
+    static void Blit(Mesh mesh,Material mat,Vector3 pos,Quaternion rotation,Vector3 scale)=>
+        GenDraw.DrawMeshNowOrLater(mesh,Matrix4x4.TRS(pos,rotation,scale),mat,false,null);
+    static bool TryFrame(Pawn source,Rot4 facing,Color tint,out Mesh mesh,out Material mat){
+        mesh=null;
+        mat=null;
         if(source==null || source.Discarded || source.Drawer?.renderer is not PawnRenderer renderer ||
             !GlobalTextureAtlasManager.TryGetPawnFrameSet(source,out var frames,out _))return false;
         renderer.EnsureGraphicsInitialized();
-        var mesh=Frame(renderer,frames,facing,PawnDrawMode.BodyAndHead);
-        var mat=MaterialPool.MatFrom(new MaterialRequest(frames.atlas,ShaderDatabase.Transparent){color=tint});
-        GenDraw.DrawMeshNowOrLater(mesh,Matrix4x4.TRS(pos,Quaternion.AngleAxis(angle,Vector3.up),Vector3.one*scale),mat,false,null);
+        mesh=Frame(renderer,frames,facing,PawnDrawMode.BodyAndHead);
+        mat=MaterialPool.MatFrom(new MaterialRequest(frames.atlas,ShaderDatabase.Transparent){color=tint});
         return true;
     }
     static bool DrawEffect(PawnRenderer __instance,Pawn ___pawn,Vector3 drawLoc,Rot4? rotOverride){
@@ -52,12 +60,15 @@ internal static class SpellPortrait
         bool standing=p.GetPosture()==PawnPosture.Standing;
         var rot=rotOverride??(standing?p.Rotation:__instance.LayingFacing());
         float angle=standing?0:__instance.BodyAngle(PawnRenderFlags.None);
-        if(!Draw(model,drawLoc,rot,hidden?Veil:blur?Soft:Ice,1,angle))return true;
+        if(!TryFrame(model,rot,hidden?Veil:blur?Soft:Ice,out var mesh,out var material))return true;
+        var rotation=Quaternion.AngleAxis(angle,Vector3.up);
+        Blit(mesh,material,drawLoc,rotation,Vector3.one);
         if(blur){
             float phase=(GenTicks.TicksGame%360)*Mathf.PI/18;
             var drift=new Vector3(.155f+.065f*Mathf.Sin(phase),.001f,.05f*Mathf.Cos(phase));
-            Draw(model,drawLoc+drift,rot,Fringe,1,angle);
-            Draw(model,drawLoc-drift,rot,Fringe,1,angle);
+            var fringe=MaterialPool.MatFrom(new MaterialRequest(material.mainTexture,ShaderDatabase.Transparent){color=Fringe});
+            Blit(mesh,fringe,drawLoc+drift,rotation,Vector3.one);
+            Blit(mesh,fringe,drawLoc-drift,rotation,Vector3.one);
         }
         // The normal draw phase consumes the pre-rendered frame and clears it.
         Results.SetValue(__instance,null);

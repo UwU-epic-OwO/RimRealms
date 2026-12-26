@@ -68,11 +68,12 @@ public sealed partial class OriginComp
             return true;
         }
     }
-    internal bool HasAlliedEffects=>howlEnd>PowerTick || AlliedFolk.ForPawn(Caster)!=null;
     internal double AlliedFactor(string stat){
-        if(HasForm || !RimDndMod.Included(Caster))return 1;
-        double factor=stat=="MeleeDamageFactor" && howlEnd>PowerTick?1.35:1;
-        if(AlliedFolk.ForPawn(Caster) is not string family)return factor;
+        var family=AlliedFolk.ForPawn(Caster);
+        bool howl=howlEnd!=0 && stat=="MeleeDamageFactor" && howlEnd>PowerTick;
+        if(family==null && !howl || HasForm || !RimDndMod.Included(Caster))return 1;
+        double factor=howl?1.35:1;
+        if(family==null)return factor;
         return factor*((family,stat) switch{
             ("MoeLotl","ImmunityGainSpeed")=>1.15,
             ("Miho","MedicalTendQuality")=>1.15,

@@ -148,8 +148,8 @@ public sealed partial class OriginComp
 
     public void CheckRest()
     {
-        if(fleshEnd>0 && fleshEnd<=PowerTick){fleshEnd=0;Invalidate();}
-        if (surgeUntil > 0 && surgeUntil <= PowerTick) { surgeUntil = 0; Invalidate(); }
+        ExpireStatEffect(ref fleshEnd);
+        ExpireStatEffect(ref surgeUntil);
         int now=PowerTick;
         bool slotsDue=spells!=null && HasDueSlot(now);
         if(!slotsDue && !HasDueCharge(now))return;

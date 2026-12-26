@@ -77,12 +77,12 @@ public sealed partial class OriginComp
         if(target==null)return "Waiting for a visible target or attack order";
         if(!Caster.Position.InHorDistOf(target.Position,AutoReach(action.Id)))return "Target beyond Auto range";
         if(offense){
-            if(action.CanReserve && Reserve(action.Id) && CastSlots(action.Id,action.Rank)<=1)return "Holding the last slot";
+            if(action.CanReserve && Reserve(action.Id) && LastCastUse(action.Id,action.Rank))return "Holding the last slot";
             if(!FocusFree && Concentration(action.Id))return "RR_KeepFocus".Translate();
             if(!DivineTarget(action.Id,target,true))return "Waiting for an eligible target in spell range";
             return CastProblem(action.Id,action.Rank,automatic:true)??"Tracking "+target.LabelShortCap;
         }
-        if(action.CanReserve && Reserve(action.Id) && CastSlots("ray",action.Id=="ray"?2:int.Parse(action.Id.Substring(3)))<=1)
+        if(action.CanReserve && Reserve(action.Id) && LastCastUse("ray",action.Id=="ray"?2:int.Parse(action.Id.Substring(3))))
             return "Holding the last slot";
         if(!SafeShot(target,action.Id!="bolt"))return "Unsafe line or impact area";
         return action.Disabled??"Tracking "+target.LabelShortCap;
@@ -119,22 +119,22 @@ public sealed partial class OriginComp
         if (Approaching || PowerTick < nextSpellCheck || policies?.Count is not >0 || AutoPaused || !Caster.Drafted) return;
         nextSpellCheck = PowerTick + 6;
         if (!SpellReady || (Caster.stances.FullBodyBusy && !WeaponRecovery) || Caster.pather.Moving) return;
-        if(!HasBook || AutoDivine())return;
+        if(!HasBook || AutoDivine(out var enemy,out var rays))return;
 
-        if (Recoverable>0 && Auto("recovery",Slots==0?1:Slots*2<=MaxSlots?2:3,true)) { Recover(); return; }
+        if (Mode("recovery")!=AutoMode.Off && Recoverable>0 && Auto("recovery",Slots==0?1:Slots*2<=MaxSlots?2:3,true)) { Recover(); return; }
 
-        var enemy = EngagedTarget();
         if (enemy == null) return;
 
         int danger = enemy.Position.InHorDistOf(Caster.Position,8f) ? 1 :
             enemy.Position.InHorDistOf(Caster.Position,16f) ? 2 : 3;
-        if (Auto("armor",danger,CastSlots("armor",1)<=1) && BeginSpell("armor",1,null,true)) return;
-        if (FocusFree && AvailablePage(4) && Auto("haste",danger,CastSlots("haste",3)<=1) && BeginSpell("haste",3,null,true)) return;
+        if (Auto("armor",danger) && (!Reserve("armor") || !LastCastUse("armor",1)) && BeginSpell("armor",1,null,true)) return;
+        if (Auto("haste",danger) && FocusFree && AvailablePage(4) && (!Reserve("haste") || !LastCastUse("haste",3)) && BeginSpell("haste",3,null,true)) return;
         if (Caster.WorkTagIsDisabled(WorkTags.Violent)) return;
-        if (AvailablePage(3))
+        if (rays && AvailablePage(3))
             foreach (int rank in RayRanks)
             {
-                if (!Auto(CastId("ray",rank),danger,CastSlots("ray",rank)<=1) || CastProblem("ray",rank,automatic:true)!=null) continue;
+                var id=CastId("ray",rank);
+                if (!Auto(id,danger) || Reserve(id) && LastCastUse("ray",rank) || CastProblem("ray",rank,automatic:true)!=null) continue;
                 if (SafeShot(enemy,true) && BeginSpell("ray",rank,enemy,true)) return;
             }
         if (Auto("bolt",danger) && CastProblem("bolt",0,automatic:true)==null && SafeShot(enemy,false))
@@ -156,7 +156,9 @@ public sealed partial class OriginComp
         };
     }
 
-    internal IEnumerable<CombatAction> SpellActions()
+    // Menu audits can explicitly enumerate the entire book. The live tray
+    // requests prepared spells only, before building labels, costs and targets.
+    internal IEnumerable<CombatAction> SpellActions(bool preparedOnly=false,TrayKind? tray=null)
     {
         if (!HasBook) yield break;
         if (CastingSpell)
@@ -164,7 +166,8 @@ public sealed partial class OriginComp
                 Id="cancelCast", Name="Cancel cast", Kind=TrayKind.Spells, Icon=FeatureArt.Book, CanAuto=false,
                 Count=CastName+" · "+Remaining(spells.release), Description="Stop casting and release the reserved slot.", Use=()=>CancelCast()
             };
-        foreach(var entry in DivineActions())yield return entry;
+        if(tray!=TrayKind.Martial)
+            foreach(var entry in DivineActions(preparedOnly,tray))yield return entry;
         foreach(var action in BoonCommands())yield return action;
         if(ZoneFocused)yield return ZoneDismiss();
         foreach(var action in StrikeOptions())yield return action;
@@ -193,7 +196,8 @@ public sealed partial class OriginComp
                 Id="endHaste", Name="End Haste", Kind=TrayKind.Spells, Icon=FeatureArt.Haste, CanAuto=false,
                 Count=Remaining(spells.hasteUntil), Description="End concentration now, ending Haste on its beneficiary. The spent slot stays spent.", Use=EndConcentration
             };
-        if(AvailablePage(0)){
+        bool showSpells=tray==null || tray==TrayKind.Spells;
+        if(showSpells && AvailablePage(0) && (!preparedOnly || Prepared("bolt"))){
             bool inherited=LineageSpell("bolt"),featBolt=Initiated("bolt");
             var bolt = SpellCommand("bolt","Fire Bolt",FeatureArt.Bolt,0,
                 "RR_BoltHit".Translate(SpellDamage(false)).ToString());
@@ -204,18 +208,18 @@ public sealed partial class OriginComp
             bolt.Description+=" "+DisplayText.Get(bolt.Source)+".";
             yield return bolt;
         }
-        if(AvailablePage(1))
+        if(showSpells && AvailablePage(1) && (!preparedOnly || Prepared("armor")))
             yield return SpellCommand("armor","Mage Armor",FeatureArt.Armor,1,
             $"Choose yourself or a willing allied humanoid. Gain the protection of steel plate for 6 colony hours. Stronger worn armor takes precedence.\n{MageArmor.Ratings}");
-        if (AvailablePage(4))
+        if (showSpells && AvailablePage(4) && (!preparedOnly || Prepared("haste")))
             yield return SpellCommand("haste","Haste",FeatureArt.Haste,3,
                 "Concentration, up to 20 seconds. Target yourself or a willing ally. The beneficiary moves and works twice as fast; aiming and attack recovery take half as long.");
-        if (AvailablePage(3))
+        if (showSpells && AvailablePage(3) && (!preparedOnly || Prepared("ray")))
             foreach (int rank in RayRanks)
                 yield return SpellCommand("ray",rank==2?"Scorching Ray":"Scorching Ray R"+rank,FeatureArt.Ray,rank,
                     "RR_RayCommand".Translate(rank+1,SpellBalance.Damage("ray",SpellDamage(true))).ToString());
-        if(PactLevel>=2)yield return CunningAction();
-        if (Wizard>=2)
+        if(showSpells && PactLevel>=2)yield return CunningAction();
+        if (showSpells && Wizard>=2)
             yield return new CombatAction {
                 Id="recovery", Name="Arcane Recovery", Kind=TrayKind.Spells, Icon=FeatureArt.Recovery,
                 Count=recovered?"0/1":"1/1", Disabled=!SpellReady?"Caster unavailable":recovered?ArcaneWait:Recoverable==0?"No eligible spent slot":null,
@@ -223,7 +227,7 @@ public sealed partial class OriginComp
                 Policy="Recover at zero / half / any missing slots. Reserve last keeps this manual.",
                 CanReserve=true, Use=Recover
             };
-        if(!AvailablePage(2))yield break;
+        if(tray is TrayKind.Spells or TrayKind.Martial || !AvailablePage(2) || preparedOnly && !Prepared("shield"))yield break;
         yield return new CombatAction {
             Id="shield", Name="Shield", Kind=TrayKind.Reactions, Icon=FeatureArt.Armor, CanReserve=true,
             Count=CastCost("shield",1)+" · V · S", Disabled=ShieldProblem(),

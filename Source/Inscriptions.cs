@@ -92,10 +92,16 @@ public sealed partial class OriginComp
     }
     bool CounterIncoming(){
         const string id="magicalSilence";
-        if(Mode(id)==AutoMode.Off || !Auto(id,1,CastSlots(id,3)<=1) || CastProblem(id,3,automatic:true)!=null)return false;
-        var foe=Caster.Map.mapPawns.AllPawnsSpawned.Where(p=>p!=Caster && p.HostileTo(Caster) &&
-            CounterThreat(p.GetComp<OriginComp>()) && DivineTarget(id,p,true))
-            .OrderByDescending(p=>p.GetComp<OriginComp>().spells.rank).FirstOrDefault();
+        if(Mode(id)==AutoMode.Off || !Auto(id,1,LastCastUse(id,3)) || CastProblem(id,3,automatic:true)!=null)return false;
+        Pawn foe=null;
+        int highest=int.MinValue;
+        foreach(var p in Caster.Map.mapPawns.AllPawnsSpawned){
+            if(p==Caster || p.GetComp<OriginComp>() is not OriginComp source || !source.CastingSpell ||
+                source.spells.rank<=highest || !p.HostileTo(Caster) || !CounterThreat(source) || !DivineTarget(id,p,true))continue;
+            // A strict improvement preserves the original map-order tie break.
+            foe=p;
+            highest=source.spells.rank;
+        }
         return foe!=null && BeginSpell(id,3,foe,true);
     }
     static bool SealedArrival(Map map,IntVec3 cell)=>map.listerThings.ThingsOfDef(StructureDef("forbiddance"))

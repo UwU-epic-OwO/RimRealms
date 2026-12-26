@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using Verse;
@@ -16,7 +17,7 @@ public sealed partial class OriginComp
             void Aim(int mode)=>AimWithCaster(new TargetingParameters{
                 canTargetLocations=true,canTargetPawns=false,canTargetBuildings=false,
                 validator=t=>Caster.Spawned && t.Map==Caster.Map && zoneId=="arcaneHand" &&
-                    !t.Cell.Fogged(t.Map) && Caster.Position.InHorDistOf(t.Cell,24) && FieldReaches(Caster.Position,t.Cell,t.Map)
+                    SpellGeometry.Contains(t.Map,Caster.Position,t.Cell,ZoneRange("arcaneHand"),CellPolicy.VisibleField)
             },t=>{if(zoneId=="arcaneHand"){handMode=mode;zoneCenter=t.Cell;}},onUpdateAction:t=>{if(t.IsValid)PreviewZone("arcaneHand",t.Cell);});
             Find.WindowStack.Add(ChoiceMenu.Create(new(){
                 new FloatMenuOption(DisplayText.Get("Shove · damage and push"),()=>Aim(0)),
@@ -91,25 +92,26 @@ public sealed partial class OriginComp
             foreach(var pawn in map.mapPawns.AllPawnsSpawned){
                 var source=pawn.GetComp<OriginComp>();
                 if(source?.zoneId=="antimagicField" && source.zoneMap==map.uniqueID && source.zoneEnd>PowerTick &&
-                    Caster.Position.InHorDistOf(source.zoneCenter,ZoneRadius("antimagicField")) &&
-                    FieldReaches(source.zoneCenter,Caster.Position,map))return cachedField=true;
+                    SpellGeometry.Contains(map,source.zoneCenter,Caster.Position,ZoneRadius("antimagicField"),CellPolicy.Field))return cachedField=true;
             }
             return cachedField=false;
         }
     }
+    // A pulse samples the current cover before applying any damage. Physical
+    // Prismatic Wall uses surviving panels and their own adjacency checks.
+    static List<IntVec3> ZoneCells(string id,Map map,IntVec3 center,List<IntVec3> buffer=null)=>
+        SpellGeometry.Disc(map,center,ZoneRadius(id),ZoneRim(id),buffer:buffer);
     void PreviewZone(string id,IntVec3 center){
-        var map=Caster.Map;
-        var radius=ZoneRadius(id);
-        var cells=GenRadial.RadialCellsAround(center,radius,true).Where(c=>c.InBounds(map) &&
-            (!ZoneRim(id) || !center.InHorDistOf(c,radius-1)) && AreaReaches(center,c,map)).ToList();
-        bool hazard=!ZoneFriendly(id) && cells.Any(c=>c.GetFirstPawn(map) is Pawn q && !q.HostileTo(Caster));
+        using var preview=SpellGeometry.Preview();
+        var cells=ZoneCells(id,Caster.Map,center,preview.Cells);
+        bool hazard=!ZoneFriendly(id) && PreviewRisk(cells);
         GenDraw.DrawFieldEdges(cells,hazard?Color.red:Color.yellow);
     }
     void MinorElementalHit(Pawn victim){
         const string id="conjureMinor";
         if(zoneId!=id || zoneEnd<=PowerTick || zoneWeaponReady>PowerTick || !LineageReady || !Caster.Spawned ||
-            zoneMap!=Caster.Map.uniqueID || !Caster.Position.InHorDistOf(victim.Position,ZoneRadius(id)) ||
-            !FieldReaches(Caster.Position,victim.Position,Caster.Map))return;
+            zoneMap!=Caster.Map.uniqueID ||
+            !SpellGeometry.Contains(Caster.Map,Caster.Position,victim.Position,ZoneRadius(id),CellPolicy.Field))return;
         zoneWeaponReady=PowerTick+60;
         StrikeTrace(Caster.Position,victim,D.Cold,true);
         SpellHit(victim,id,new DamageInfo(DefDatabase<DamageDef>.GetNamed("Frostbite"),ZoneData.Rules[id].damage,.35f,-1,Caster));
@@ -140,7 +142,7 @@ public sealed partial class OriginComp
             var dir=zoneDrift;
             if(id=="flamingSphere"){
                 var foe=Caster.Map.mapPawns.AllPawnsSpawned.Where(p=>!p.Downed && p.HostileTo(Caster) &&
-                    p.Position.InHorDistOf(zoneCenter,6) && FieldReaches(zoneCenter,p.Position,Caster.Map))
+                    SpellGeometry.Contains(Caster.Map,zoneCenter,p.Position,6,CellPolicy.Field))
                     .OrderBy(p=>p.Position.DistanceToSquared(zoneCenter)).FirstOrDefault();
                 var delta=foe==null?IntVec3.Zero:foe.Position-zoneCenter;
                 dir=new IntVec3(Math.Sign(delta.x),0,Math.Sign(delta.z));
@@ -165,7 +167,7 @@ public sealed partial class OriginComp
         for(int i=0;i<segments;i++){
             float angle=360f*i/segments+(rim?0:PowerTick*.12f);
             var site=i==0&&!rim?pos:pos+Vector3Utility.FromAngleFlat(angle)*(radius-.3f);
-            if(!FieldReaches(zoneCenter,site.ToIntVec3(),map) || site.ToIntVec3().Fogged(map))continue;
+            if(!SpellGeometry.Reaches(map,zoneCenter,site.ToIntVec3(),CellPolicy.VisibleField))continue;
             var f=FleckMaker.GetDataStatic(site,map,FleckDefOf.LightningGlow,1f);
             f.instanceColor=color;
             f.exactScale=rim?new Vector3(.94f,1,.4f):new Vector3(.55f,1,.29f);
@@ -178,14 +180,13 @@ public sealed partial class OriginComp
         var map=Caster.Map;
         var center=zoneCenter;
         var rule=ZoneData.Rules[id];
-        var cells=GenRadial.RadialCellsAround(center,rule.radius,true).Where(c=>c.InBounds(map) &&
-            (!ZoneRim(id) || !center.InHorDistOf(c,rule.radius-1)) && AreaReaches(center,c,map)).ToArray();
+        var cells=ZoneCells(id,map,center);
         bool single=id is "guardianFaith" or "faithfulHound" or "arcaneHand" or "arcaneSword" or "conjureFey" or "conjureElemental";
         if(id=="arcaneHand" && handMode==2)single=false;
         if(id=="faithfulHound"){
             RevealHidden(false,center);
             var intruder=map.mapPawns.AllPawnsSpawned.FirstOrDefault(q=>!q.Downed && q.HostileTo(Caster) &&
-                q.Position.InHorDistOf(center,10) && !q.Position.Fogged(map) && FieldReaches(center,q.Position,map));
+                SpellGeometry.Contains(map,center,q.Position,10,CellPolicy.VisibleField));
             if(intruder!=null && houndAlert<=PowerTick && Caster.Faction==Faction.OfPlayer){
                 Messages.Message(DisplayText.Get("Faithful Hound warns of "+intruder.LabelShort+"."),intruder,MessageTypeDefOf.ThreatSmall,false);
                 houndAlert=zoneEnd;

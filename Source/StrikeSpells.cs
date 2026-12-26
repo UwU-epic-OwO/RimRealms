@@ -234,16 +234,7 @@ public sealed partial class OriginComp
     }
     static string OrbType()=>Rand.Range(0,5) switch{
         0=>"acidArrow",1=>"frostRay",2=>"produceFlame",3=>"shockGrasp",_=>"shatter"};
-    void PreviewStrike(string id,Pawn target){
-        if(!Caster.Spawned || target?.Spawned!=true || target.Map!=Caster.Map || Find.CurrentMap!=Caster.Map)return;
-        var map=Caster.Map;
-        var cells=StrikeEffectCells(id,target,target.Position);
-        if(cells.Count==0)return;
-        bool danger=HazardousStrike(id) &&
-            cells.Any(c=>c.GetFirstPawn(map) is Pawn q && !q.HostileTo(Caster) && !(Pages[DivineIndex(id)].school=="Evocation" && Sculpted(q)));
-        GenDraw.DrawFieldEdges(cells,danger?Color.red:Color.yellow);
-    }
-    static bool HazardousStrike(string id)=>StrikeCone(id) || id=="sunbeam" ||
+    static bool HazardousStrike(string id)=>StrikeConeOrLine(id) ||
         StrikeData.Info[id].radius>0 && id is not ("chromaticOrb" or "chainLightning");
     static DamageDef StrikeInjury(D type)=>type switch{
         D.Acid=>DefDatabase<DamageDef>.GetNamed("AcidBurn"),D.Cold=>DefDatabase<DamageDef>.GetNamed("Frostbite"),
@@ -254,18 +245,23 @@ public sealed partial class OriginComp
         var center=p?.Position??aim??strikePoint;
         var rule=StrikeData.Info[id];
         var area=AreaRule.For(id)?.Resolve(map,center);
-        var areaCells=area?.Cells??StrikeEffectCells(id,p,center);
+        var areaCells=area?.Cells??StrikeEffectCells(id,center);
         var targets=new List<Pawn>();
         if(p!=null)targets.Add(p);
         bool hazardous=HazardousStrike(id);
         bool Exposed(Pawn q)=>q!=p && !q.Dead && !(Sculpted(q) && Pages[DivineIndex(id)].school=="Evocation");
-        if(StrikeCone(id) || id=="sunbeam"){
+        bool directional=StrikeConeOrLine(id);
+        if(directional || rule.radius>0){
+            // Snapshot before ignition. Keep the primary first, preserve map order
+            // for directional spells and break distance ties by pawn ID for bursts.
             var affected=new HashSet<IntVec3>(areaCells);
-            targets.AddRange(map.mapPawns.AllPawnsSpawned.Where(q=>q!=Caster && Exposed(q) && affected.Contains(q.Position)));
-        }else if(rule.radius>0){
-            int cap=id=="chromaticOrb"?1:id=="chainLightning"?3+Math.Max(0,rank-6):int.MaxValue;
-            targets.AddRange(map.mapPawns.AllPawnsSpawned.Where(q=>Exposed(q) && (hazardous || q!=Caster && !q.Downed && q.HostileTo(Caster)) &&
-                (area?.Contains(q.Position) ?? (q.Position.InHorDistOf(center,rule.radius) && AreaReaches(center,q.Position,map)))).OrderBy(q=>q.Position.DistanceToSquared(center)).ThenBy(q=>q.thingIDNumber).Take(cap));
+            var nearby=map.mapPawns.AllPawnsSpawned.Where(q=>affected.Contains(q.Position) && Exposed(q));
+            if(directional)targets.AddRange(nearby.Where(q=>q!=Caster));
+            else{
+                int cap=id=="chromaticOrb"?1:id=="chainLightning"?3+Math.Max(0,rank-6):int.MaxValue;
+                targets.AddRange(nearby.Where(q=>hazardous || q!=Caster && !q.Downed && q.HostileTo(Caster))
+                    .OrderBy(q=>q.Position.DistanceToSquared(center)).ThenBy(q=>q.thingIDNumber).Take(cap));
+            }
         }
         // Only the fiery and lightning versions of Dragon's Breath can kindle a fire.
         // Storm of Vengeance cycles through other elements between lightning strikes.
@@ -369,11 +365,7 @@ public sealed partial class OriginComp
         var objectTarget=spells.objectTarget;
         bool valid=CastProblem(id,rank,true)==null && StrikePointValid(id,cell) &&
             (objectTarget==null || objectTarget.Spawned && objectTarget.Map==map && objectTarget.Position==cell);
-        CancelCast(valid);
-        if(!valid)return false;
-        PayMaterial(id);
-        int effective=PayCast(id,rank);
-        (divineReady??=new())[id]=PowerTick+360;
+        if(!CommitPointCast(id,rank,valid,out int effective))return false;
         if(objectTarget!=null && StrikeProjectile(id))StrikeObjectImpact(id,objectTarget,effective);
         CastStrike(id,null,effective,manual,cell);
         return true;

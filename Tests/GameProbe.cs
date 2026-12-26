@@ -120,7 +120,32 @@ public sealed partial class GameProbe : GameComponent
         void Check(bool ok,string name){if(!ok) throw new Exception(name);Report("OK "+name);}
         void Shot(string name)=>UnityEngine.ScreenCapture.CaptureScreenshot(Path.Combine(dir,name+".png"));
         bool reload=GenCommandLine.CommandLineArgPassed("rimdndreload");
-        if(GenCommandLine.CommandLineArgPassed("rrpilot")){
+        if(GenCommandLine.CommandLineArgPassed("rrgeoperf")){
+            if(++frames==1)Find.TickManager.Pause();
+            if(frames==12){
+                try{
+                    Find.CurrentMap.mapPawns.FreeColonistsSpawned.First().GetComp<OriginComp>().ProbeGeometryPerformance(Check,Report);
+                    Report("Geometry performance complete");
+                }catch(Exception ex){Report("Performance FAIL "+ex);}
+            }
+            if(frames==30)UnityEngine.Application.Quit();
+            return;
+        }
+        if(GenCommandLine.CommandLineArgPassed("rrgeosave")){
+            if(++frames==1)Find.TickManager.Pause();
+            if(frames==12){
+                try{
+                    var caster=Find.CurrentMap.mapPawns.FreeColonistsSpawned.First(p=>reload?
+                        p.GetComp<OriginComp>()?.CastingSpell==true:p.Awake() && !p.WorkTagIsDisabled(WorkTags.Violent));
+                    caster.GetComp<OriginComp>().GeometryPersistence(reload,Check);
+                    if(!reload)GameDataSaveLoader.SaveGame("GeoCheck");
+                    Report("Area persistence complete");
+                }catch(Exception ex){Report("Persistence FAIL "+ex);}
+            }
+            if(frames==30)UnityEngine.Application.Quit();
+            return;
+        }
+        if(GenCommandLine.CommandLineArgPassed("rrpilot") || GenCommandLine.CommandLineArgPassed("rrgeometry")){
             try{PilotFrame(Check,Report,Shot);}catch(Exception e){Report("PILOT FAIL "+e);UnityEngine.Application.Quit();}
             return;
         }

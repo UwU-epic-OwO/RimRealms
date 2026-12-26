@@ -26,11 +26,19 @@ static class RogueHooks
     static void Disguise(IAttackTargetSearcher searcher,ref Predicate<Thing> validator){
         var observer=searcher?.Thing;
         if(observer==null)return;
-        var prior=validator;
-        validator=t=>(prior==null || prior(t)) &&
-            (t is not Pawn p || p.GetComp<OriginComp>()?.HiddenFromSearch!=true || !p.HostileTo(observer) ||
-             observer is Pawn viewer && viewer.GetComp<OriginComp>()?.SeesDisguise(p)==true);
+        if(validator==null && observer is Pawn pawn && pawn.GetComp<OriginComp>() is OriginComp comp){
+            validator=comp.DisguiseValidator;
+            return;
+        }
+        validator=Combine(observer,validator);
     }
+    // Keep closures off the common path. A caller-supplied predicate may
+    // contain per-search state and must never be retained by the pawn.
+    static Predicate<Thing> Combine(Thing observer,Predicate<Thing> prior)=>
+        t=>(prior==null || prior(t)) && SearchVisible(observer,t);
+    internal static bool SearchVisible(Thing observer,Thing t)=>
+        t is not Pawn p || p.GetComp<OriginComp>()?.HiddenFromSearch!=true || !p.HostileTo(observer) ||
+        observer is Pawn viewer && viewer.GetComp<OriginComp>()?.SeesDisguise(p)==true;
     // Only reduce a timed delay. Movement, reservations, charges and finish
     // actions still run in the game's original job driver.
     internal static bool TimedHandling(string job)=>job is "Equip" or "Wear" or "RemoveApparel" or "DropEquipment" or
@@ -51,6 +59,8 @@ static class RogueHooks
 
 public sealed partial class OriginComp
 {
+    Predicate<Thing> disguiseValidator;
+    internal Predicate<Thing> DisguiseValidator=>disguiseValidator??=t=>RogueHooks.SearchVisible(Caster,t);
     internal bool HiddenFromSearch =>FeigningDeath || InRopeTrick || ControlPhased || ThiefHidden || ConcealedAssassin || PsychicHidden || ShadowHidden || BoonInvisible || cloakEnd>PowerTick && Active && !LostTraining;
     internal bool CanPerceive(Pawn p){
         if(p==null)return false;

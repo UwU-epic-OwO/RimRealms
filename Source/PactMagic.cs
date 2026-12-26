@@ -50,7 +50,15 @@ public sealed partial class OriginComp
         return Capacity(rank)>0;
     }
 
-    int CastSlots(string id,int rank)=>SlotsLeft(rank)+(rank>0 && GiftCast(id,rank,false)!=null?1:0)+(PactEligible(id,rank)?PactLeft(rank):0);
+    // A mastered spell remains available with every ordinary slot spent.
+    // Keep the reserve policy separate from counts shown in rank menus.
+    bool LastCastUse(string id,int rank)=>rank>0 && CastSlots(id,rank,out bool unlimited)<=1 && !unlimited;
+    int CastSlots(string id,int rank)=>CastSlots(id,rank,out _);
+    int CastSlots(string id,int rank,out bool unlimited){
+        var gift=rank>0?GiftCast(id,rank,false):null;
+        unlimited=gift==MasteryCost;
+        return SlotsLeft(rank)+(gift!=null?1:0)+(PactEligible(id,rank)?PactLeft(rank):0);
+    }
     string CastCost(string id,int rank)
     {
         if(rank>0 && GiftCast(id,rank,false) is string gift)return DisplayText.Get(gift);

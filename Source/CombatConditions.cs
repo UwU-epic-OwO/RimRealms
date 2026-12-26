@@ -149,14 +149,18 @@ public sealed partial class OriginComp
         }else if(ownsLock){path.debugDisabled=false;ownsLock=false;}
     }
     void TickConditions(){
-        TickGeas();
+        // Hearing is cached on the victim. Even an animal or classless pawn
+        // needs to invalidate its capacity when the caster stops renewing it.
+        if(deafUntil!=0)CheckHearing();
+        if(geasBacklash)TickGeas();
         if(Caster.MentalState is CombatMind m)m.CheckEnd();
         if((haltEnd|rootEnd|gripEnd|proneEnd)==0 && !ownsLock)return;
         bool changed=false;
-        if(haltEnd!=0 && haltEnd<=PowerTick){haltEnd=0;changed=true;}
-        if(rootEnd!=0 && rootEnd<=PowerTick){rootEnd=0;changed=true;}
-        if(proneEnd!=0 && proneEnd<=PowerTick){proneEnd=0;changed=true;}
-        if(gripEnd!=0 && (gripEnd<=PowerTick || !GripValid)){gripEnd=0;grappler=null;changed=true;}
+        int now=PowerTick;
+        if(haltEnd!=0 && haltEnd<=now){haltEnd=0;changed=true;}
+        if(rootEnd!=0 && rootEnd<=now){rootEnd=0;changed=true;}
+        if(proneEnd!=0 && proneEnd<=now){proneEnd=0;changed=true;}
+        if(gripEnd!=0 && (gripEnd<=now || !GripValid)){gripEnd=0;grappler=null;changed=true;}
         SyncLock();
         if(changed)Invalidate();
     }

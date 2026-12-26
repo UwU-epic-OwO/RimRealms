@@ -60,25 +60,40 @@ public sealed partial class OriginComp
     // A projection has no pawn identity, inventory, faction record or corpse.
     bool DoubleActive=>doubleEnd>PowerTick && Caster.Spawned && doubleMap==Caster.Map.uniqueID &&
         doubleCell.InBounds(Caster.Map) && Ready && PathIs(C.Cleric,3,"Trickery");
+    void TrackDouble(){
+        // During load readiness and faction may still be settling. Only index
+        // the saved source and map here. DoubleAura checks eligibility live.
+        if(doubleEnd==0 || !Caster.Spawned || doubleMap!=Caster.Map.uniqueID)return;
+        var owners=Caster.Map.GetComponent<PaladinAuras>().Projections;
+        if(!owners.Contains(this))owners.Add(this);
+    }
+    void ForgetDouble(Map map){
+        if(doubleEnd!=0)map?.GetComponent<PaladinAuras>()?.Projections.Remove(this);
+    }
     void StartDouble(){
         doubleEnd=PowerTick+1800;
         doubleMap=Caster.Map.uniqueID;
         doublePulse=PowerTick;
         doubleCell=Arrivals(Caster.Position,2,false).DefaultIfEmpty(Caster.Position).First();
+        TrackDouble();
     }
     double DoubleAura(){
         if(!Caster.Spawned || Caster.Faction!=Faction.OfPlayer || !RimDndMod.Included(Caster))return 1;
+        var map=Caster.Map;
         double bonus=1;
-        foreach(var p in Caster.Map.mapPawns.FreeColonistsSpawned)
-            if(p.GetComp<OriginComp>() is OriginComp source && source.DoubleActive &&
-                source.doubleCell.InHorDistOf(Caster.Position,4) && FieldReaches(source.doubleCell,Caster.Position,Caster.Map))
-                bonus=Math.Max(bonus,source.Ordained>=17?1.4:1.2);
+        foreach(var source in map.GetComponent<PaladinAuras>().Projections){
+            if(!source.doubleCell.InHorDistOf(Caster.Position,4) || source.Caster.Map!=map ||
+                !map.mapPawns.FreeColonistsSpawned.Contains(source.Caster) || !source.DoubleActive ||
+                !FieldReaches(source.doubleCell,Caster.Position,map))continue;
+            if(source.Ordained>=17)return 1.4;
+            bonus=1.2;
+        }
         return bonus;
     }
     void TickDivineFinish(){
         if(flareReadyEnd!=0 && flareReadyEnd<=PowerTick){flareReadyEnd=0;flareAlly=null;}
         if(doubleEnd==0)return;
-        if(!DoubleActive){doubleEnd=0;Invalidate();return;}
+        if(!DoubleActive){ForgetDouble(Caster.Map);doubleEnd=0;Invalidate();return;}
         if(doublePulse>PowerTick)return;
         doublePulse=PowerTick+120;
         if(!Caster.Drafted || Caster.WorkTagIsDisabled(WorkTags.Violent) || Caster.stances.stunner.Stunned)return;

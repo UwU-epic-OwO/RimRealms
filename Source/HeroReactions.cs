@@ -9,6 +9,9 @@ namespace RimDND;
 public sealed class PaladinAuras : MapComponent
 {
     readonly List<OriginComp> sources = new();
+    // Trickery projections begin and end between paladin refreshes. Track
+    // their owners at cast/spawn time, never save or cache the final bonus.
+    internal readonly List<OriginComp> Projections = new();
     int refreshAt;
     public PaladinAuras(Map map) : base(map) { }
     internal List<OriginComp> Sources()

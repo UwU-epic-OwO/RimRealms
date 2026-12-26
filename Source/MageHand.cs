@@ -76,12 +76,8 @@ public sealed partial class OriginComp
     bool BeginHand(Thing item){
         if(CastProblem("hand",0)!=null || !HandControl(item) && (HandCount(item)==0 || !HandLanding(item).IsValid))return false;
         var s=Ledger;
-        s.cast="hand";s.rank=0;s.handItem=item;s.destination=item.Position;s.origin=Caster.Position;
-        PlanMeta("hand",0);
-        int ticks=Warmup("hand",0);
-        s.release=PowerTick+ticks;
-        Caster.stances.SetStance(new SpellWarmup(ticks,Caster){focusTarg=item});
-        Cue(BattleCue.Focus);
+        s.handItem=item;s.destination=item.Position;
+        StartWarmup("hand",0,item);
         return true;
     }
 
@@ -91,7 +87,7 @@ public sealed partial class OriginComp
             CancelCast(true);
             if(item is Building_Door door)door.StartManualOpenBy(Caster);
             else item.TryGetComp<CompFlickable>().DoFlick();
-            (divineReady??=new())["hand"]=PowerTick+120;
+            StartSpellCooldown("hand",120);
             Caster.Map.GetComponent<SpellBursts>().Fetch(Caster.DrawPos,item.DrawPos);
             CombatFeedback.Play(BattleCue.Dash,item.DrawPos,Caster.Map);
             return true;
@@ -113,7 +109,7 @@ public sealed partial class OriginComp
             return false;
         }
         if(Trickster(13))handDistractionEnd=PowerTick+600;
-        (divineReady??=new())["hand"]=PowerTick+120;
+        StartSpellCooldown("hand",120);
         Caster.Map.GetComponent<SpellBursts>().Fetch(source.ToVector3Shifted(),landing.ToVector3Shifted());
         CombatFeedback.Play(BattleCue.Dash,landing.ToVector3Shifted(),Caster.Map);
         return true;

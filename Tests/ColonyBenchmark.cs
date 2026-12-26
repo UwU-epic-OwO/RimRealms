@@ -46,7 +46,16 @@ public sealed class ColonyBenchmark : GameComponent
             }else{
                 File.WriteAllLines(FileAt("entry.txt"),before);
                 bool native=GenCommandLine.CommandLineArgPassed("rrnative");
-                int count=native?1800:180;
+                bool steady=GenCommandLine.CommandLineArgPassed("rrsteady");
+                if(steady){
+                    // Exclude initial JIT and map setup from comparisons. Verify
+                    // that a paused event has not stopped the simulation.
+                    int startTick=tm.TicksGame;
+                    for(int i=0;i<14400;i++)tm.DoSingleTick();
+                    if(tm.TicksGame-startTick!=14400)throw new InvalidOperationException("Benchmark stalled in warmup");
+                    Report($"Steady-state start tick={tm.TicksGame} pawns={Snapshot().Length}");
+                }
+                int count=steady?3000:native?1800:180;
                 if(native)NativeSample(tm.TicksGame);
                 for(int i=0;i<8;i++){
                     int tick=tm.TicksGame,collections=GC.CollectionCount(0);
@@ -55,6 +64,7 @@ public sealed class ColonyBenchmark : GameComponent
                     for(int j=0;j<count;j++)tm.DoSingleTick();
                     sw.Stop();
                     long bytes=GC.GetAllocatedBytesForCurrentThread()-start;
+                    if(steady && tm.TicksGame-tick!=count)throw new InvalidOperationException("Benchmark lost ticks");
                     if(native)NativeSample(tm.TicksGame);
                     Report($"batch={i} ticks={tm.TicksGame-tick} ms={sw.Elapsed.TotalMilliseconds:F2} bytes={bytes} collections={GC.CollectionCount(0)-collections}");
                 }

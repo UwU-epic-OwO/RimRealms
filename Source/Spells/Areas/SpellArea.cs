@@ -22,22 +22,18 @@ internal sealed class SpellArea
     internal readonly IntVec3 Center;
     internal readonly List<IntVec3> Terrain;
     internal readonly List<IntVec3> Cells;
-    readonly HashSet<IntVec3> reached;
-    internal bool Contains(IntVec3 cell)=>reached.Contains(cell);
+    HashSet<IntVec3> reached;
+    internal bool Contains(IntVec3 cell)=> (reached??=new(Cells)).Contains(cell);
 
     internal SpellArea(AreaRule rule,Map map,IntVec3 center){
         Rule=rule;
         Center=center;
-        int count=GenRadial.NumCellsInRadius(rule.Radius);
-        Terrain=new(count);
-        Cells=rule.WalkableVictims?new(count):Terrain;
-        for(int i=0;i<count;i++){
-            var cell=center+GenRadial.RadialPattern[i];
-            if(!OriginComp.AreaReaches(center,cell,map))continue;
-            Terrain.Add(cell);
-            if(rule.WalkableVictims && cell.Walkable(map))Cells.Add(cell);
+        Terrain=SpellGeometry.Disc(map,center,rule.Radius);
+        Cells=Terrain;
+        if(rule.WalkableVictims){
+            Cells=new(Terrain.Count);
+            foreach(var cell in Terrain)if(cell.Walkable(map))Cells.Add(cell);
         }
-        reached=new(Cells);
     }
 
     internal void Impact(Map map,Pawn caster){

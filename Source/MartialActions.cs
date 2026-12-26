@@ -403,9 +403,8 @@ public sealed partial class OriginComp
         switch (id)
         {
             case "surge":
-                if(!SpendCharge("surge",SurgeMax)) return false;
-                surgeUntil=PowerTick+360;
-                surgeReady=PowerTick+360;
+                if(!StartTimedCharge("surge",SurgeMax,360,ref surgeUntil))return false;
+                surgeReady=surgeUntil;
                 ArmArcaneCharge();
                 BannerRally(true);
                 Cue(BattleCue.Haste);
@@ -413,8 +412,7 @@ public sealed partial class OriginComp
                 Invalidate();
                 break;
             case "guidedStrike":
-                if(!SpendCharge("channel",ChannelMax)) return false;
-                guidedUntil=PowerTick+600;
+                if(!StartTimedCharge("channel",ChannelMax,600,ref guidedUntil))return false;
                 Cue(BattleCue.Grace);
                 RefreshGuide();
                 break;
@@ -468,7 +466,8 @@ public sealed partial class OriginComp
         bool cancel=id=="parry" && Guarding || id=="precision" && ArmedPrecision;
         return new CombatAction {
             Id=id, Name=name, Description=text+" Cost: 1 "+cost+".\n"+ChargeForecast(pool),
-            Count=(id is ("parry" or "precision") && RelentlessReady?DisplayText.Get("Relentless · d6"):$"{Balance(id)}/{max}") + (cancel ? " · Cancel "+Remaining(id=="parry"?parryUntil:preciseUntil) : ""),
+            Count=(id is ("parry" or "precision") && RelentlessReady?DisplayText.Get("Relentless · d6"):
+                id is "surge" or "guidedStrike"?ChargeCount(pool,max):$"{Balance(id)}/{max}") + (cancel ? " · Cancel "+Remaining(id=="parry"?parryUntil:preciseUntil) : ""),
             Kind=id=="parry"?TrayKind.Reactions:TrayKind.Martial, Icon=icon, Policy=policy,
             Use=()=>SelectMartial(id), Disabled=Blocked(id), CanReserve=true
         };

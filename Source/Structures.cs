@@ -77,7 +77,7 @@ public sealed partial class OriginComp
         var map=anchor.Map;
         int now=PowerTick;
         var group=GenRadial.RadialDistinctThingsAround(anchor.Position,map,WardRadius(id),true).OfType<Pawn>()
-            .Where(p=>p.Spawned && !p.Dead && !p.Position.Fogged(map) && GenSight.LineOfSight(anchor.Position,p.Position,map,true))
+            .Where(p=>p.Spawned && !p.Dead && SpellGeometry.Reaches(map,anchor.Position,p.Position,CellPolicy.Exposed))
             .ToArray();
         if(id is "symbol" or "glyph"){FireRune(anchor,group);return;}
         if(caster==null || caster.Destroyed || caster.Faction!=Faction.OfPlayer)return;
@@ -230,7 +230,10 @@ public sealed partial class OriginComp
     void StructurePreview(string id,IntVec3 cell){
         if(!Caster.Spawned || !cell.IsValid || !cell.InBounds(Caster.Map))return;
         var cells=SpellFootprint(id,cell).Where(c=>c.InBounds(Caster.Map)).ToList();
-        if(WardRadius(id)>0)GenDraw.DrawRadiusRing(cell,WardRadius(id),Color.cyan,c=>FieldReaches(cell,c,Caster.Map));
+        if(WardRadius(id)>0){
+            using var preview=SpellGeometry.Preview();
+            GenDraw.DrawFieldEdges(SpellGeometry.Disc(Caster.Map,cell,WardRadius(id),buffer:preview.Cells),Color.cyan);
+        }
         if(cells.Count>0)GenDraw.DrawFieldEdges(cells,StructureAim(id,cell)?Color.cyan:Color.red);
     }
     void CastStructure(string id,IntVec3 cell,int rank){

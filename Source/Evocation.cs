@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -30,34 +29,17 @@ public sealed partial class OriginComp
         }
         Find.WindowStack.Add(ChoiceMenu.Create(options,Pages[DivineIndex(id)].name));
     }
-    // Area footprints include walls, trees, bushes, items and other non-walkable cells.
-    // FieldReaches remains the traversal rule for conjured fields and cloud drift.
-    internal static bool AreaReaches(IntVec3 center,IntVec3 cell,Map map)=>cell.InBounds(map) && !cell.Fogged(map) &&
-        (cell==center || GenSight.LineOfSight(center,cell,map,true));
-    // Both targeting and impact use this footprint. Take the snapshot before damaging walls.
-    List<IntVec3> BlastCells(string id,IntVec3 aim){
-        var map=Caster.Map;
-        var start=Caster.Position;
-        if(id=="lightningBolt")
-            return GenSight.PointsOnLineOfSight(start,aim).Append(aim).Where(c=>c!=start&&c.InBounds(map)).Distinct().ToList();
-        bool wave=id=="thunderwave";
-        var center=wave?start:aim;
-        var cells=new List<IntVec3>();
-        foreach(var c in GenRadial.RadialCellsAround(center,FieldRadius(id),!wave)){
-            if(!AreaReaches(center,c,map) || wave && c==start)continue;
-            if(wave){
-                var a=aim-start;
-                var b=c-start;
-                if(a.x*b.x+a.z*b.z<Math.Abs(a.x*b.z-a.z*b.x))continue;
-            }
-            cells.Add(c);
-        }
-        return cells;
-    }
+    // Preview, raider safety and release use the same ordered footprint.
+    // Snapshot cover before damaging walls. Blasts can hit the walls themselves.
+    List<IntVec3> BlastCells(string id,IntVec3 aim,List<IntVec3> buffer=null)=>id switch{
+        "lightningBolt"=>SpellGeometry.Line(Caster.Map,Caster.Position,aim,buffer),
+        "thunderwave"=>SpellGeometry.Cone(Caster.Map,Caster.Position,aim,FieldRadius(id),buffer),
+        _=>SpellGeometry.Disc(Caster.Map,aim,FieldRadius(id),buffer:buffer)
+    };
     void PreviewBlast(string id,IntVec3 aim){
-        var cells=BlastCells(id,aim);
-        bool risk=cells.Any(c=>c.GetThingList(Caster.Map).Any(t=>
-            t is Pawn p && !p.HostileTo(Caster) && !Sculpted(p)));
+        using var preview=SpellGeometry.Preview();
+        var cells=BlastCells(id,aim,preview.Cells);
+        bool risk=PreviewRisk(cells,sculpt:true);
         GenDraw.DrawFieldEdges(cells,risk?Color.red:Color.yellow);
     }
     bool Sculpted(Pawn p)=>SculptsFire && Caster.Faction!=null && p.Faction==Caster.Faction;

@@ -70,9 +70,15 @@ public sealed partial class OriginComp
         "silence"=>4,"flare"=>3,_=>0
     };
     static bool AreaPrayer(string id)=>PrayerRadius(id)>0;
+    bool PrayerEnemy(Pawn p,Pawn center,int radius)=>p!=Caster && !p.Dead && !p.Downed && !p.Position.Fogged(p.Map) &&
+        (p.HostileTo(Caster) || p==center) && InSight(center,p,radius);
+    bool EnoughPrayerEnemies(Pawn center,int radius,int needed){
+        foreach(var p in Caster.Map.mapPawns.AllPawnsSpawned)
+            if(PrayerEnemy(p,center,radius) && --needed==0)return true;
+        return false;
+    }
     Pawn[] PrayerEnemies(Pawn center,int radius) => Caster.Map.mapPawns.AllPawnsSpawned
-        .Where(p=>p!=Caster && !p.Dead && !p.Downed && !p.Position.Fogged(p.Map) &&
-            (p.HostileTo(Caster) || p==center) && InSight(center,p,radius))
+        .Where(p=>PrayerEnemy(p,center,radius))
         .OrderBy(p=>p.Position.DistanceToSquared(center.Position)).ToArray();
 
     void PrayerHit(Pawn p,string id,DamageDef type,int damage,float penetration=.3f,bool allowDowned=false)

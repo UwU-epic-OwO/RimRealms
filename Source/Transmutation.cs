@@ -108,7 +108,7 @@ public sealed partial class OriginComp
     }
     bool CanExhaleAt(IntVec3 cell)=>CanManeuver && breathUntil>PowerTick && breathReady<=PowerTick &&
         cell.InBounds(Caster.Map) && !cell.Fogged(Caster.Map) && cell!=Caster.Position &&
-        Caster.Position.InHorDistOf(cell,6) && GenSight.LineOfSight(Caster.Position,cell,Caster.Map,true);
+        Caster.Position.InHorDistOf(cell,StrikeRange("dragonBreath")) && GenSight.LineOfSight(Caster.Position,cell,Caster.Map,true);
     IEnumerable<Gizmo> TransmutationCommands(){
         foreach(var cmd in BladeControl())yield return cmd;
         if(!Caster.Spawned || Caster.Faction!=Faction.OfPlayer || !Caster.Drafted)yield break;
@@ -124,7 +124,7 @@ public sealed partial class OriginComp
         }
         if(breathUntil<=PowerTick)yield break;
         var breath=new Command_Action{defaultLabel=DisplayText.Get(Elements[breathType]+" breath"),groupable=false,icon=DivineArt.Icon(409),
-            defaultDesc=DisplayText.Get("Exhale in a 6-cell cone toward a visible point. Allies can be hit. "+Remaining(breathUntil)),
+            defaultDesc=DisplayText.Get("Exhale in a 6-cell cone toward a visible point. Allies can be hit.")+" "+Remaining(breathUntil),
             action=()=>AimWithCaster(PointTargets(),t=>{
                     if(!CanExhaleAt(t.Cell))return;
                     breathReady=PowerTick+360;

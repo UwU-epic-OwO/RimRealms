@@ -135,13 +135,9 @@ public sealed partial class OriginComp
             return false;
         }
         var s=Ledger;
-        s.cast=id;s.rank=rank;s.body=body;s.target=null;
+        s.body=body;s.target=null;s.hostile=false;
         s.remedy=id=="reincarnate" && changeAncestry?NewAncestry:-1;
-        PlanMeta(id,rank);
-        s.release=PowerTick+Warmup(id,rank);s.origin=Caster.Position;
-        s.automatic=s.hostile=s.weaving=false;
-        Caster.stances.SetStance(new SpellWarmup(Warmup(id,rank),Caster));
-        Cue(BattleCue.Grace);
+        StartWarmup(id,rank,Caster,BattleCue.Grace);
         return true;
     }
     bool ReleaseReturn(string id,int rank)
@@ -162,7 +158,7 @@ public sealed partial class OriginComp
             else magic.Preserve(PowerTick);
             if(id=="animate")PaySummon(id,rank,magic.Servant);
             else PayCast(id,rank);
-            (divineReady??=new())[id]=PowerTick+360;
+            StartSpellCooldown(id);
             CombatFeedback.Play(BattleCue.Grace,body.DrawPos,body.Map,true);
             MoteMaker.ThrowText(body.DrawPos,body.Map,DisplayText.Get(id=="createUndead"?"Create Undead · 3 days":id=="animate"?Sustain(id)?"Animate Dead · Slot held":"Animate Dead · 1 day":"Gentle Repose · 10 days"));
             return true;
@@ -178,7 +174,7 @@ public sealed partial class OriginComp
         PayMaterial(id);
         ApparelCare.ClearTaint(p);
         PayCast(id,rank);
-        (divineReady??=new())[id]=PowerTick+360;
+        StartSpellCooldown(id);
         if(p.Spawned){
             CombatFeedback.Play(BattleCue.Grace,p.DrawPos,p.Map,true);
             MoteMaker.ThrowText(p.DrawPos,p.Map,DisplayText.Get(Pages[DivineIndex(id)].name));

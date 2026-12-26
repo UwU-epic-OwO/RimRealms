@@ -105,12 +105,11 @@ public sealed partial class OriginComp
         var (pool,max)=ReviewPool(id);
         return Charges(pool,max)==0?"No uses remaining.":null;
     }
-    bool ReviewUse(string id,Pawn target=null){
+    bool ReviewUse(string id,Pawn target=null,Pawn[] area=null){
         if(ReviewProblem(id)!=null)return false;
         if(id is "divineSpark" or "vowFoe" && !ReviewTarget(id,target))return false;
-        Pawn[] area=null;
         if(id is "turnDead" or "dawnBurst" or "abjureFoes" or "rootsOath"){
-            area=ReviewArea(id);
+            area??=ReviewArea(id);
             if(area.Length==0)return false;
         }
         var (pool,max)=ReviewPool(id);
@@ -318,13 +317,16 @@ public sealed partial class OriginComp
             if(!foe.Position.InHorDistOf(Caster.Position,range))continue;
             int urgency=foe.Position.InHorDistOf(Caster.Position,4)?1:foe.Position.InHorDistOf(Caster.Position,8)?2:3;
             if(!Auto(id,urgency,Charges(pool,max)<=1))continue;
-            if(id is "turnDead" or "dawnBurst" or "abjureFoes" or "rootsOath" && ReviewArea(id).Length<4-(int)Mode(id))continue;
-            // A spent control power must affect at least one target that does not already have it.
-            // Manual use may still refresh; automatic use never burns a long-rest charge on only active foes.
-            if(id=="turnDead" && !ReviewArea(id).Any(p=>p.GetComp<OriginComp>()?.Controlled(Condition.Stunned)!=true) ||
-               id=="abjureFoes" && !ReviewArea(id).Any(p=>p.GetComp<OriginComp>()?.Controlled(Condition.Frightened)!=true) ||
-               id=="rootsOath" && !ReviewArea(id).Any(p=>p.GetComp<OriginComp>()?.Controlled(Condition.Restrained)!=true))continue;
-            if(ReviewUse(id,id is "divineSpark" or "vowFoe"?foe:null))return true;
+            Pawn[] area=null;
+            if(id is "turnDead" or "dawnBurst" or "abjureFoes" or "rootsOath"){
+                area=ReviewArea(id);
+                if(area.Length<4-(int)Mode(id))continue;
+                // Avoid spending a control charge on an entirely affected group.
+                if(id=="turnDead" && !area.Any(p=>p.GetComp<OriginComp>()?.Controlled(Condition.Stunned)!=true) ||
+                   id=="abjureFoes" && !area.Any(p=>p.GetComp<OriginComp>()?.Controlled(Condition.Frightened)!=true) ||
+                   id=="rootsOath" && !area.Any(p=>p.GetComp<OriginComp>()?.Controlled(Condition.Restrained)!=true))continue;
+            }
+            if(ReviewUse(id,id is "divineSpark" or "vowFoe"?foe:null,area))return true;
         }
         return false;
     }

@@ -26,13 +26,27 @@ public sealed partial class GameProbe
             pilotCaster=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist,Faction.OfPlayer,
                 tile:map.Tile,forceGenerateNewPawn:true,canGeneratePawnRelations:false,
                 allowPregnant:false,mustBeCapableOfViolence:true,fixedBiologicalAge:25));
-            GenSpawn.Spawn(pilotCaster,pilotSite+new IntVec3(-10,0,0),map);
+            bool geometry=GenCommandLine.CommandLineArgPassed("rrgeometry");
+            GenSpawn.Spawn(pilotCaster,geometry?pilotSite:pilotSite+new IntVec3(-10,0,0),map);
             pilotCaster.health.Reset();
             pilotCaster.drafter.Drafted=true;
             pilotCaster.Rotation=Rot4.East;
             Find.Selector.ClearSelection();
             Find.CameraDriver.SetRootPosAndSize(pilotSite.ToVector3Shifted(),12f);
-            pilotCaster.GetComp<OriginComp>().TestAreas(pilotSite,check);
+            var origin=pilotCaster.GetComp<OriginComp>();
+            origin.TestAreas(pilotSite,check);
+            if(geometry){
+                origin.ProbeBlastGeometry(check);
+                origin.ProbeStrikeGeometry(check);
+                origin.ProbeZoneGeometry(check);
+                origin.ProbeControlGeometry(check);
+                origin.ProbeProjectionIndex(check);
+                origin.ProbeSpellInventory(check,report);
+                origin.ProbeTrayGeometry(check,report);
+                report("Geometry complete");
+                UnityEngine.Application.Quit();
+                return;
+            }
         }
         if(frames<26)return;
         int index=(frames-26)/95, frame=(frames-26)%95;

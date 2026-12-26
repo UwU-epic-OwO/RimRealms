@@ -51,7 +51,7 @@ public sealed partial class OriginComp
             p==Caster || !p.Spawned || !Caster.Spawned || p.Map!=Caster.Map || !p.HostileTo(Caster))return;
         rebukeTarget=p;
         rebukeEnd=PowerTick+180;
-        if(CanAutomate && !CastingSpell && Auto("rebuke",amount>=20?1:amount>=10?2:3,CastSlots("rebuke",1)<=1))
+        if(CanAutomate && !CastingSpell && Auto("rebuke",amount>=20?1:amount>=10?2:3,LastCastUse("rebuke",1)))
             BeginSpell("rebuke",1,p,true);
     }
     bool RebukeReady=>rebukeTarget?.Spawned==true && rebukeTarget.Map==Caster.Map && rebukeEnd>PowerTick &&

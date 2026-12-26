@@ -40,13 +40,15 @@ public sealed partial class OriginComp
         Scribe_Deep.Look(ref greaseField,"rrGrease");
         Scribe_Deep.Look(ref focusField,"rrConcentration");
     }
-    static bool GroundSpell(string id)=>CallSpell(id) || CraftSpell(id) || DivinationSpell(id) || WaySpell(id) || StructureSpell(id) || ZoneSpell(id) || UtilityGround(id) || Blast(id) || id is "circle" or "teleport" or "gate" or "fog" or "steel" or "grease" or "web" or "daggers" or "misty" or "door" or "tentacles" or "cloudkill";
+    static bool GroundSpell(string id)=>CallSpell(id) || CraftSpell(id) || DivinationSpell(id) || WaySpell(id) || StructureSpell(id) || ZoneSpell(id) || UtilityGround(id) || Blast(id) || ConjuredFieldRadius(id)>0 || id is "circle" or "teleport" or "gate" or "steel" or "misty" or "door";
     static bool Blink(string id)=>id is "teleport" or "steel" or "misty" or "door";
     static float FieldRadius(string id)=>id switch{
         "controlWater"=>9,"waterBreathing"=>6,"moveEarth" or "purifyFood"=>3,
         _ when ZoneSpell(id)=>ZoneRadius(id),
         _ when UtilityGround(id)=>UtilityData.Book[id].radius,
-        "thunderwave" or "fireball"=>4f,"iceStorm"=>5f,"shatter"=>2.5f,
+        "thunderwave" or "fireball"=>4f,"iceStorm"=>5f,"shatter"=>2.5f,_=>ConjuredFieldRadius(id)
+    };
+    static float ConjuredFieldRadius(string id)=>id switch{
         "fog"=>3.5f,"grease"=>2.5f,"web" or "tentacles"=>3.5f,"daggers"=>1.5f,"cloudkill"=>4.5f,_=>0
     };
     static int GroundRange(string id)=>CallSpell(id)?12:CraftSpell(id)?18:DivinationSpell(id)?DivinationRange(id):WaySpell(id)?WayRange(id):StructureSpell(id)?StructureRange(id):ZoneSpell(id)?ZoneRange(id):id switch{"silence" or "flare"=>18,"thunderwave"=>4,"circle"=>6,"gate" or "door"=>36,"misty" or "steel"=>12,_=>24};
@@ -81,8 +83,17 @@ public sealed partial class OriginComp
         Use=()=>AimWithCaster(new TargetingParameters{
             canTargetLocations=true,canTargetBuildings=false,canTargetPawns=false,
             validator=t=>t.Map==Caster.Map && CanMoveDaggers(field,t.Cell)
-        },t=>MoveDaggers(field,t.Cell))
+        },t=>MoveDaggers(field,t.Cell),onUpdateAction:t=>{
+            if(t.IsValid && Caster.Spawned && Find.CurrentMap==Caster.Map && CanMoveDaggers(field,t.Cell))
+                PreviewField(field.id,t.Cell);
+        })
     };
+    void PreviewField(string id,IntVec3 center){
+        using var preview=SpellGeometry.Preview();
+        var cells=SpellGeometry.Disc(Caster.Map,center,FieldRadius(id),policy:CellPolicy.VisibleField,buffer:preview.Cells);
+        bool hazard=id!="fog" && PreviewRisk(cells);
+        GenDraw.DrawFieldEdges(cells,hazard?Color.red:Color.yellow);
+    }
     bool GroundTarget(string id,IntVec3 cell){
         if(!Caster.Spawned)return false;
         var map=Caster.Map;
@@ -94,12 +105,14 @@ public sealed partial class OriginComp
         if(WaySpell(id))return WayAim(id,cell);
         if(StructureSpell(id))return StructureAim(id,cell);
         if(UtilityGround(id))return UtilityAim(id,cell);
-        return cell.InBounds(map) && (cell!=Caster.Position || id is not ("thunderwave" or "lightningBolt")) && (id!="steel" || SteelTargets(cell).Any()) && !cell.Fogged(map) &&
-            (id=="teleport" || Caster.Position.InHorDistOf(cell,GroundRange(id))) &&
-            (id!="gate" || !Caster.Position.InHorDistOf(cell,3f)) &&
-            (id is "door" or "teleport" || cell==Caster.Position || GenSight.LineOfSight(Caster.Position,cell,map,true)) &&
-            (AreaGroundSpell(id)?true:Blink(id) || id=="gate"?cell.Standable(map) && cell.GetFirstPawn(map)==null && !cell.ContainsStaticFire(map):
-                cell.Walkable(map) || ManualBuildingSpell(id) && cell.GetEdifice(map) is Building);
+        if(id is "door" or "teleport"){
+            if(!cell.InBounds(map) || cell.Fogged(map) ||
+                id=="door" && !Caster.Position.InHorDistOf(cell,GroundRange(id)))return false;
+        }else if(!VisibleAim(cell,GroundRange(id),id is not ("thunderwave" or "lightningBolt")))return false;
+        if(id=="steel" && !SteelTargets(cell).Any() || id=="gate" && Caster.Position.InHorDistOf(cell,3f))return false;
+        if(AreaGroundSpell(id))return true;
+        if(Blink(id) || id=="gate")return cell.Standable(map) && cell.GetFirstPawn(map)==null && !cell.ContainsStaticFire(map);
+        return cell.Walkable(map) || ManualBuildingSpell(id) && cell.GetEdifice(map) is Building;
     }
     // The first strike anchors the landing. The remaining strikes favor nearby foes.
     System.Collections.Generic.IEnumerable<Pawn> SteelTargets(IntVec3 landing){
@@ -171,6 +184,7 @@ public sealed partial class OriginComp
                 StructurePreview(id=="prismWall"?"wallStone":id,hover);
             else if(ZoneSpell(id) && t.IsValid && GroundTarget(id,t.Cell))PreviewZone(id,t.Cell);
             else if(Blast(id) && t.IsValid && GroundTarget(id,t.Cell))PreviewBlast(id,t.Cell);
+            else if(ConjuredFieldRadius(id)>0 && t.IsValid && GroundTarget(id,t.Cell))PreviewField(id,t.Cell);
             else if(FieldRadius(id)>0 && t.IsValid && GroundTarget(id,t.Cell))
                 GenDraw.DrawRadiusRing(t.Cell,FieldRadius(id),Color.yellow,c=>FieldReaches(t.Cell,c,Caster.Map));
         });
@@ -187,14 +201,8 @@ public sealed partial class OriginComp
         var s=Ledger;
         s.party=party?.ToList();
         s.target=id=="greatGate"?cell.GetFirstPawn(Caster.Map):passenger;s.passengerLanding=landing;
-        s.cast=id;s.rank=rank;s.destination=cell;s.origin=Caster.Position;
-        PlanMeta(id,rank);
-        int ticks=Warmup(id,rank);
-        s.release=PowerTick+ticks;
-        s.adventurerCast=adventurer;
-        s.weaving=adventurer && WeaponRecovery;
-        if(!s.weaving)Caster.stances.SetStance(new SpellWarmup(ticks,Caster){focusTarg=cell});
-        Cue(AreaRule.For(id)?.Charge??BattleCue.Focus);
+        s.destination=cell;
+        StartWarmup(id,rank,cell,adventurer:adventurer,weave:adventurer && WeaponRecovery);
         return true;
     }
     bool ReleaseGround(string id,int rank){
@@ -208,9 +216,7 @@ public sealed partial class OriginComp
             (id=="greatGate"?passenger!=null && passenger==cell.GetFirstPawn(Caster.Map):landing.IsValid?CanCarryPassenger(id) && DoorPassenger(passenger) && DoorLanding(cell,landing):passenger==null);
         CancelCast(valid);
         if(!valid || Inscription(id) && !CanStore(runePayload) || !ValidIndustry(id,rank,cell))return false;
-        PayMaterial(id);
-        rank=PayCast(id,rank);
-        (divineReady??=new())[id]=PowerTick+360;
+        rank=CommitSpell(id,rank);
         if(AreaPrayer(id))return ResolvePrayerArea(id,cell);
         if(CallSpell(id)){CastCall(id,cell,rank);return true;}
         if(id=="fabricate")return true;
@@ -222,8 +228,8 @@ public sealed partial class OriginComp
         if(UtilityGround(id)){UtilityRelease(id,cell);return true;}
         if(Blast(id)){ReleaseBlast(id,rank,cell);return true;}
         if(id=="fog"){
-            foreach(var c in GenRadial.RadialCellsAround(cell,FieldRadius(id),true))
-                if(FieldReaches(cell,c,Caster.Map))GasUtility.AddGas(c,Caster.Map,GasType.BlindSmoke,230);
+            foreach(var c in SpellGeometry.Disc(Caster.Map,cell,FieldRadius(id),policy:CellPolicy.Field))
+                GasUtility.AddGas(c,Caster.Map,GasType.BlindSmoke,230);
             CombatFeedback.Play(BattleCue.Dash,cell.ToVector3Shifted(),Caster.Map);
             return true;
         }
@@ -255,8 +261,6 @@ public sealed partial class OriginComp
         Pulse(field);
         return true;
     }
-    static bool FieldReaches(IntVec3 center,IntVec3 c,Map map)=>c.InBounds(map) && c.Walkable(map) &&
-        (c==center || GenSight.LineOfSight(center,c,map,true));
     void TickFields(){
         if(focusField!=null){
             if(!Ready || !Active || PowerTick>=focusField.end)ClearFocusField();
@@ -286,8 +290,9 @@ public sealed partial class OriginComp
         }
         if(PowerTick<f.nextHit)return;
         f.nextHit=PowerTick+(f.id is "grease" or "web"?15:60);
-        foreach(var p in map.mapPawns.AllPawnsSpawned.Where(p=>p.Position.InHorDistOf(f.center,radius) &&
-            FieldReaches(f.center,p.Position,map)).ToArray()){
+        // Preserve spawn order and check only pawn positions on frequent pulses.
+        foreach(var p in map.mapPawns.AllPawnsSpawned.Where(p=>
+            SpellGeometry.Contains(map,f.center,p.Position,radius,CellPolicy.Field)).ToArray()){
             if(!p.Spawned || p.Dead)continue;
             if(f.id=="cloudkill" && (!p.RaceProps.IsFlesh || p.GetStatValue(StatDefOf.ToxicResistance)>=1f))continue;
             bool saved=SaveAbility(f.id)!=null && AreaSaved(f.id,p,ref f.saves,f.dc);
@@ -320,7 +325,7 @@ public sealed partial class OriginComp
             float angle=i*15+(f.id=="web"?0:PowerTick*(f.id=="daggers"?1.2f:.12f));
             float r=i%3==0?radius*(.5f+.32f*Mathf.Sin(i+PowerTick*.04f)):radius*.92f;
             var pos=origin+Vector3Utility.FromAngleFlat(angle)*r;
-            if(!FieldReaches(f.center,pos.ToIntVec3(),map) || pos.ToIntVec3().Fogged(map))continue;
+            if(!SpellGeometry.Reaches(map,f.center,pos.ToIntVec3(),CellPolicy.VisibleField))continue;
             bool spoke=f.id=="web" && i%3==0;
             var data=FleckMaker.GetDataStatic(spoke?(origin+pos)*.5f:pos,map,FleckDefOf.LightningGlow,1f);
             data.instanceColor=tint;

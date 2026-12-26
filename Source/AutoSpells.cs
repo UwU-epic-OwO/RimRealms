@@ -30,11 +30,27 @@ public sealed partial class OriginComp
         foreach(string id in DefensiveOrder){
             if(!DefensiveThreat(id,enemy) || id=="falseLife" && TempHP>0)continue;
             int rank=Pages[DivineIndex(id)].rank;
-            if(Auto(id,1,CastSlots(id,rank)<=1) && BeginSpell(id,rank,Caster,true))return true;
+            if(Auto(id,1,LastCastUse(id,rank)) && BeginSpell(id,rank,Caster,true))return true;
         }
         return false;
     }
-    static bool AutoOffense(string id)=>Array.IndexOf(OffensiveOrder,id)>=0;
+    static readonly System.Collections.Generic.HashSet<string> OffensivePolicies=new(OffensiveOrder,StringComparer.Ordinal);
+    static bool AutoOffense(string id)=>OffensivePolicies.Contains(id);
+
+    // A drafted pawn may only have a reaction or martial toggle. Inspect the
+    // selected policies once before asking for a target or enumerating rays.
+    (bool divine,bool basic,bool ray) AutoAttackChoices(){
+        bool divine=false,basic=false,ray=false;
+        if(policies!=null)foreach(var entry in policies){
+            if(entry.Value==AutoMode.Off)continue;
+            var id=entry.Key;
+            if(id is "armor" or "haste" or "bolt")basic=true;
+            else if(id is "ray" or "ray3" or "ray4" or "ray5" or "ray6" or "ray7" or "ray8" or "ray9")ray=true;
+            else if(!divine && (AutoOffense(id) || AutoDefense(id)))divine=true;
+            if(divine && basic && ray)break;
+        }
+        return (divine,basic,ray);
+    }
     bool FocusFree=>!ZoneFocused && !StrikeFocused && !BoonFocused && !ControlFocused && formFocus==null && held==null && focusField==null && !Hasted && !MarkActive;
     string OffensePolicy(string id)
     {
@@ -72,7 +88,7 @@ public sealed partial class OriginComp
                 !foe.MentalCast(foe.spells.cast) && NeedsVoice(foe.spells.cast),
             "enfeeble"=>p.Position.AdjacentTo8WayOrInside(Caster.Position) && !p.stances.stunner.Stunned &&
                 p.equipment?.Primary?.def.IsRangedWeapon!=true,
-            "flare" or "sun"=>PrayerEnemies(p,PrayerRadius(id)).Length>=2,
+            "flare" or "sun"=>EnoughPrayerEnemies(p,PrayerRadius(id),2),
             "drain"=>WorstWound(Caster)!=null,
             "guiding"=>foe==null || foe.guideEnd<=PowerTick,
             "chill"=>foe!=null && foe.chillEnd<=PowerTick,
@@ -88,7 +104,7 @@ public sealed partial class OriginComp
         foreach(string id in OffensiveOrder){
             if(Mode(id)==AutoMode.Off)continue;
             int rank=Pages[DivineIndex(id)].rank;
-            if(Auto(id,1,rank>0 && CastSlots(id,rank)<=1) && BeginSpell(id,rank,enemy,true))return true;
+            if(Auto(id,1,rank>0 && LastCastUse(id,rank)) && BeginSpell(id,rank,enemy,true))return true;
         }
         return false;
     }

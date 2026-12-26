@@ -49,10 +49,11 @@ public sealed partial class OriginComp
         }
         if((guidanceUntil|spiritsLeft|bladesLeft|weaponLeft)!=0)TickPrayers(delta);
         if((blessEnd|holyEnd|deathEnd)==0)return;
-        if(blessEnd!=0 && blessEnd<=PowerTick){blessEnd=0;Invalidate();}
-        if(holyEnd<=PowerTick)holyEnd=0;
-        if(deathEnd<=PowerTick)deathEnd=0;
-        if(Caster.Spawned && !Caster.Dead && (PowerTick+Caster.thingIDNumber)%120==0)
+        int now=PowerTick;
+        if(blessEnd!=0 && blessEnd<=now){blessEnd=0;Invalidate();}
+        if(holyEnd<=now)holyEnd=0;
+        if(deathEnd<=now)deathEnd=0;
+        if(Caster.Spawned && !Caster.Dead && (now+Caster.thingIDNumber)%120==0)
             CombatFeedback.Play(BattleCue.Grace,Caster.DrawPos,Caster.Map,false);
     }
     void DivineGuard(ref DamageInfo hit,ref bool absorbed)
@@ -135,7 +136,9 @@ public sealed partial class OriginComp
             else if(!BeginGround(id,rank,t.Cell))RejectSpell(id,rank);
         },preview:t=>{if(StrikeSpell(id))PreviewStrike(id,t.Thing as Pawn);
             else if(t.IsValid && AreaRule.For(id) is { } rule){
-                GenDraw.DrawFieldEdges(rule.Resolve(Caster.Map,t.Cell).Cells,UnityEngine.Color.yellow);
+                using var preview=SpellGeometry.Preview();
+                GenDraw.DrawFieldEdges(SpellGeometry.Disc(Caster.Map,t.Cell,rule.Radius,
+                    policy:CellPolicy.VisibleField,buffer:preview.Cells),UnityEngine.Color.yellow);
             }else if(t.IsValid){
                 int radius=id switch{_ when AreaPrayer(id)=>PrayerRadius(id),"lifePrayer"=>6,
                     _ when ControlSpell(id)=>ControlRadius(id),_ when BoonSpell(id)=>BoonRadius(id),_=>0};
@@ -158,46 +161,59 @@ public sealed partial class OriginComp
         }
         return hint.any?null:"RR_NoSpellTarget".Translate().ToString();
     }
-    IEnumerable<CombatAction> DivineActions()
+    IEnumerable<CombatAction> DivineActions(bool preparedOnly,TrayKind? tray)
     {
         for(int i=ArcanePages;i<Pages.Length;i++){
+            var kind=Pages[i].id is "rebuke" or "magicalSilence"?TrayKind.Reactions:TrayKind.Spells;
+            if(tray.HasValue && kind!=tray.Value)continue;
             if(!AvailablePage(i))continue;
-            var page=Pages[i];
-            string id=page.id;
-            int rank=page.rank;
-            if(id=="unseen" && HasServant || id=="familiar" && HasFamiliar || id=="earth" && HasEarth || id=="fey" && HasFey || IsSpirit(id) && Spirit(id)!=null){
-                Thing helper=IsSpirit(id)?Spirit(id):id=="unseen"?unseenServant:id=="earth"?earth:id=="fey"?fey:familiar;
-                yield return new CombatAction{
-                    Id=id,Name=page.name,Rank=rank,Kind=TrayKind.Spells,Icon=page.icon,CanAuto=false,
-                    Count="Active · Locate",Description=(helper as SummonedPawn)?.BondLabel??"Select your companion to inspect or dismiss it.",
-                    Disabled=helper.Spawned?null:"Away from the map",
-                    Use=()=>{if(helper.Spawned)CameraJumper.TryJumpAndSelect(helper);}
-                };
-                continue;
-            }
-            // A ritual remains usable when the last slot (including Pact or a free use)
-            // is spent. Keep the book rank for grouping and the actual cost on the button.
-            int primary=OptionalRitual(id) && CastSlots(id,rank)==0?0:rank;
-            bool self=id is "ethereal" or "disguiseSelf" or "thaumaturgy" or "meldStone" || UtilitySelf(id) || IsSpirit(id) || id is "shapechange" or "alterSelf" or "earth" or "fey" or "familiar" or "unseen" or "falseLife" or "food" or "mirror" or "spirits" or "blade" or "weapon";
-            yield return new CombatAction{
-                Id=id,Name=page.name,Rank=rank,Kind=id is "rebuke" or "magicalSilence"?TrayKind.Reactions:TrayKind.Spells,Icon=page.icon,
-                Count=(Ritual(id,primary)?"Ritual":rank==0?"Free":CastCost(id,rank))+$" · {Warmup(id,primary)/60f:0.##}s · "+(MentalCast(id)?"Mental":Components(id)),
-                Description=SpellSummary(i),Disabled=CastProblem(id,primary)??PrayerHint(id,self),
-                CanAuto=AutomaticPrayer(id),CanReserve=rank>0 && AutomaticPrayer(id),
-                Policy=id=="magicalSilence"?"Rank 3+ threats to allies or areas / rank 1+ threats or any rank 4+ / any hostile cast. Highest rank first.":id=="rebuke"?"Return fire after 20 / 10 / any damage.":AutoDefense(id)?DefensePolicy(id):AutoOffense(id)?OffensePolicy(id):"Downed or critical / also bleeding or below 70% / any eligible injury. Drafted allies and civilians are eligible.",
-                ChooseRank=id=="shadowCreation" && Capacity(6)>0?CreationRanks:StrikeSpell(id) && StrikeUpcast(id) && (Capacity(rank+1)>0 || PactTier>rank)?()=>ChooseStrike(id):id=="daggers" && (Capacity(3)>0 || PactTier>2 && WarlockSpell(id))?ChooseDaggers:Blast(id) && (Capacity(rank+1)>0 || PactTier>rank)?()=>ChooseBlast(id):null,
-                RitualCast=OptionalRitual(id)?()=>{
-                    var problem=CastProblem(id,0);
-                    if(problem==null){if(self)BeginSpell(id,0,Caster);else AimPrayer(id,0);}
-                    else Messages.Message(DisplayText.Get(problem),Caster,MessageTypeDefOf.RejectInput,false);
-                }:null,
-                Use=()=>{if(id=="wish")AimWish();else if(id=="rebuke")BeginSpell(id,rank,rebukeTarget);else if(id=="sending")AimSending(rank);else if(FormSpell(id))AimForm(id,rank);else if(self)BeginSpell(id,primary,Caster);else AimPrayer(id,primary);}
-            };
+            if(preparedOnly && !Prepared(Pages[i].id))continue;
+            yield return DivineButton(i,kind,tray.HasValue);
         }
     }
-    static readonly string[] Triage={"spare","cure","word","heal"};
-    bool AutoDivine()
+    // Keep captured spell arguments outside the page loop. Skipped pages
+    // should never allocate command closures or run a map-wide target hint.
+    CombatAction DivineButton(int i,TrayKind kind,bool deferText)
     {
+        var page=Pages[i];
+        string id=page.id;
+        int rank=page.rank;
+        if(id=="unseen" && HasServant || id=="familiar" && HasFamiliar || id=="earth" && HasEarth || id=="fey" && HasFey || IsSpirit(id) && Spirit(id)!=null){
+            Thing helper=IsSpirit(id)?Spirit(id):id=="unseen"?unseenServant:id=="earth"?earth:id=="fey"?fey:familiar;
+            return new CombatAction{
+                Id=id,Name=page.name,Rank=rank,Kind=TrayKind.Spells,Icon=page.icon,CanAuto=false,
+                Count="Active · Locate",Description=(helper as SummonedPawn)?.BondLabel??"Select your companion to inspect or dismiss it.",
+                Disabled=helper.Spawned?null:"Away from the map",
+                Use=()=>{if(helper.Spawned)CameraJumper.TryJumpAndSelect(helper);}
+            };
+        }
+        // A ritual remains usable when the last slot (including Pact or a free use)
+        // is spent. Keep the book rank for grouping and the actual cost on the button.
+        int primary=OptionalRitual(id) && CastSlots(id,rank)==0?0:rank;
+        bool self=id is "ethereal" or "disguiseSelf" or "thaumaturgy" or "meldStone" || UtilitySelf(id) || IsSpirit(id) || id is "shapechange" or "alterSelf" or "earth" or "fey" or "familiar" or "unseen" or "falseLife" or "food" or "mirror" or "spirits" or "blade" or "weapon";
+        bool auto=AutomaticPrayer(id);
+        return new CombatAction{
+            Id=id,Name=page.name,Rank=rank,Kind=kind,Icon=page.icon,
+            Count=(Ritual(id,primary)?"Ritual":rank==0?"Free":CastCost(id,rank))+$" · {Warmup(id,primary)/60f:0.##}s · "+(MentalCast(id)?"Mental":Components(id)),
+            Description=deferText?null:SpellSummary(i),describe=deferText?()=>SpellSummary(i):null,
+            Disabled=CastProblem(id,primary)??PrayerHint(id,self),
+            CanAuto=auto,CanReserve=rank>0 && auto,
+            Policy=id=="magicalSilence"?"Rank 3+ threats to allies or areas / rank 1+ threats or any rank 4+ / any hostile cast. Highest rank first.":id=="rebuke"?"Return fire after 20 / 10 / any damage.":AutoDefense(id)?DefensePolicy(id):AutoOffense(id)?OffensePolicy(id):"Downed or critical / also bleeding or below 70% / any eligible injury. Drafted allies and civilians are eligible.",
+            ChooseRank=id=="shadowCreation" && Capacity(6)>0?CreationRanks:StrikeSpell(id) && StrikeUpcast(id) && (Capacity(rank+1)>0 || PactTier>rank)?()=>ChooseStrike(id):id=="daggers" && (Capacity(3)>0 || PactTier>2 && WarlockSpell(id))?ChooseDaggers:Blast(id) && (Capacity(rank+1)>0 || PactTier>rank)?()=>ChooseBlast(id):null,
+            RitualCast=OptionalRitual(id)?()=>{
+                var problem=CastProblem(id,0);
+                if(problem==null){if(self)BeginSpell(id,0,Caster);else AimPrayer(id,0);}
+                else Messages.Message(DisplayText.Get(problem),Caster,MessageTypeDefOf.RejectInput,false);
+            }:null,
+            Use=()=>{if(id=="wish")AimWish();else if(id=="rebuke")BeginSpell(id,rank,rebukeTarget);else if(id=="sending")AimSending(rank);else if(FormSpell(id))AimForm(id,rank);else if(self)BeginSpell(id,primary,Caster);else AimPrayer(id,primary);}
+        };
+    }
+    static readonly string[] Triage={"spare","cure","word","heal"};
+    bool AutoDivine()=>AutoDivine(out _,out _);
+    bool AutoDivine(out Pawn enemy,out bool rays)
+    {
+        enemy=null;
+        rays=false;
         if(AutoPaused || !Caster.Drafted)return false;
         if(CounterIncoming())return true;
         if(PowerTick>=nextTriage){
@@ -208,7 +224,7 @@ public sealed partial class OriginComp
             foreach(string id in Triage){
                 if(Mode(id)==AutoMode.Off)continue;
                 int rank=Pages[DivineIndex(id)].rank;
-                if(!Auto(id,1,rank>0 && CastSlots(id,rank)<=1) || CastProblem(id,rank,automatic:true)!=null)continue;
+                if(!Auto(id,1,rank>0 && LastCastUse(id,rank)) || CastProblem(id,rank,automatic:true)!=null)continue;
                 foreach(var p in Caster.Map.mapPawns.SpawnedPawnsInFaction(Caster.Faction)){
                     if(!DivineTarget(id,p,true))continue;
                     int weight=MendPriority(p);
@@ -219,7 +235,11 @@ public sealed partial class OriginComp
             }
             if(patient!=null && BeginSpell(choice,Pages[DivineIndex(choice)].rank,patient,true))return true;
         }
-        return AutoOffensiveSpell(EngagedTarget());
+        var choices=AutoAttackChoices();
+        rays=choices.ray;
+        if(!choices.divine && !choices.basic && !rays)return false;
+        enemy=EngagedTarget();
+        return choices.divine && AutoOffensiveSpell(enemy);
     }
     bool ReleaseDivine(string id,int rank,Pawn target){
         var previous=manualDownedTarget;
@@ -248,9 +268,7 @@ public sealed partial class OriginComp
         if(!valid)return false;
         if(id is "unseen" or "familiar"){
             if(!(id=="unseen"?SummonServant():SummonFamiliar()))return false;
-            PayMaterial(id);
-            PayCast(id,rank);
-            (divineReady??=new())[id]=PowerTick+360;
+            CommitSpell(id,rank);
             return true;
         }
         if(id=="messenger"){
@@ -269,9 +287,7 @@ public sealed partial class OriginComp
         if(StolenBy(target,rank)){
             if(id=="wish")wishPatient=null;
             releasingMeta&=~Meta.Twinned;
-            PayMaterial(id);
-            PayCast(id,rank);
-            (divineReady??=new())[id]=PowerTick+360;
+            CommitSpell(id,rank);
             return true;
         }
         if(id=="wish" && wishChoice>=3 && !TrySpecialWish()){
@@ -279,9 +295,7 @@ public sealed partial class OriginComp
             return false;
         }
         if(SoulSpell(id) || AnimalSpell(id) || StrikeSpell(id) || ControlSpell(id) || BoonSpell(id) || UtilitySpell(id)){
-            PayMaterial(id);
-            int effective=PayCast(id,rank);
-            (divineReady??=new())[id]=PowerTick+360;
+            int effective=CommitSpell(id,rank);
             if(StrikeSpell(id)){
                 CastStrike(id,target,effective,manual);
                 if(releasingTwin?.Spawned==true && releasingTwin.Map==Caster.Map && StrikeTarget(id,releasingTwin))
@@ -308,7 +322,7 @@ public sealed partial class OriginComp
         if(IsSpirit(id))PaySummon(id,rank,Spirit(id));
         else if(id is "earth" or "fey")PaySummon(id,rank,id=="earth"?earth:fey);
         else PayCast(id,rank);
-        (divineReady??=new())[id]=PowerTick+360;
+        StartSpellCooldown(id);
         if(id is "pwh" or "pws"){ResolveWord(id,target);return true;}
         if(IsSpirit(id) || FormSpell(id) || id=="pwk" || combat || GraveSpell(id) || id is "fey" or "earth")return true;
         if(id=="sacred"){

@@ -63,6 +63,7 @@ public sealed partial class OriginComp
 
     public override void PostDeSpawn(Map map, DestroyMode mode)
     {
+        ForgetDouble(map);
         if(lockedDoor!=null)map.GetComponent<DoorSeals>().Forget(this);
         ClearHalo();
         // A short airborne transfer stays on this map. It is not a departure.
@@ -149,7 +150,7 @@ public sealed partial class OriginComp
     internal void ShieldHit(ref DamageInfo hit,ref bool absorbed,bool allowAuto)
     {
         if (!allowAuto || absorbed || hit.Amount < 12 || !DirectImpact(hit) ||
-            !Auto("shield",ShieldMinimum(hit.Amount),CastSlots("shield",1)<=1) || !RaiseShield()) return;
+            !Auto("shield",ShieldMinimum(hit.Amount),LastCastUse("shield",1)) || !RaiseShield()) return;
         BlockImpact(ref hit,ref absorbed,ref spells.shield,"Shield");
     }
 
@@ -160,7 +161,9 @@ public sealed partial class OriginComp
         "bolt" or "spare" or "sacred"=>30, "armor"=>45, _=>60
     };
     string CastName=>Array.Find(Pages,page=>page.id==spells.cast).name??spells.cast;
-    static string CastId(string id,int rank) => id=="ray" && rank>2 ? "ray"+rank : id;
+    static string CastId(string id,int rank) => id!="ray" || rank<=2?id:rank switch{
+        3=>"ray3",4=>"ray4",5=>"ray5",6=>"ray6",7=>"ray7",8=>"ray8",9=>"ray9",_=>"ray"+rank
+    };
     int Cooldown(string id) => spells==null ? 0 : id switch
     {
         "bolt"=>spells.boltReady, "ray"=>spells.rayReady,
@@ -212,11 +215,16 @@ public sealed partial class OriginComp
         p.GetComp<OriginComp>() is OriginComp target && target.Active && !target.LostTraining && !target.Hasted;
     bool ArmorTarget(Pawn p)=>VisiblePawn(p) && (p==Caster || Friendly(p) && p.RaceProps.Humanlike) &&
         p.GetComp<OriginComp>() is OriginComp target && !target.PlateProtection;
+    bool ValidBuffRecipient(string id,Pawn target,bool automatic)=>
+        (id=="haste"?(!automatic || target==Caster) && HasteTarget(target):ArmorTarget(target)) &&
+        InCastPosition(id,target);
     bool BeginSpell(string id,int rank,Pawn target=null,bool automatic=false,int remedy=-1,string form=null,bool adventurer=false,Thing objectTarget=null,IntVec3? aimCell=null)
     {
         if(id is "haste" or "armor"){
-            if(target==null)target=Caster;
-            if(id=="haste" ? !HasteTarget(target) || automatic && target!=Caster : !ArmorTarget(target))return false;
+            // Only an initial self-cast can omit a recipient. A lost reference
+            // during warmup or load must cancel the cast, never redirect it.
+            target??=Caster;
+            if(!ValidBuffRecipient(id,target,automatic))return false;
         }
         bool groundAttack=aimCell.HasValue && target==null && !automatic && !adventurer;
         if(ProjectileAttack(id) && !automatic && !adventurer){
@@ -242,25 +250,14 @@ public sealed partial class OriginComp
         var s = Ledger;
         s.chosenForm=form;
         s.remedy=remedy;
-        s.cast = id;
-        s.rank = rank;
-        PlanMeta(id,rank,target,automatic);
-        s.release = PowerTick+Warmup(id,rank);
-        s.target = target;
-        s.objectTarget = objectTarget;
-        s.destination = aimCell ?? IntVec3.Invalid;
-        s.hostile = target != null && target.HostileTo(Caster);
-        s.automatic = automatic;
-        s.adventurerCast = adventurer;
-        s.origin = Caster.Position;
-        Cue(AreaRule.For(id)?.Charge??(id is "bolt" or "ray"?BattleCue.Kindle:BattleCue.Focus));
-        s.weaving = (automatic || adventurer || TouchCast(id) || id is "magicalSilence" or "rebuke" || CanWeave(id)) && target != null && WeaponRecovery;
-        if(s.weaving && CanWeave(id))s.release=PowerTick+Math.Max(1,(s.release-PowerTick)/2);
-        if (!s.weaving){
-            var warmup=new SpellWarmup(Warmup(id,rank),target??Caster);
-            if(groundAttack)warmup.focusTarg=aimCell.Value;
-            Caster.stances.SetStance(warmup);
-        }
+        s.target=target;
+        s.objectTarget=objectTarget;
+        s.destination=aimCell??IntVec3.Invalid;
+        s.hostile=target!=null && target.HostileTo(Caster);
+        bool quick=target!=null && CanWeave(id);
+        bool weave=target!=null && (automatic || adventurer || TouchCast(id) || id is "magicalSilence" or "rebuke" || quick) && WeaponRecovery;
+        LocalTargetInfo focus=groundAttack?aimCell.Value:target??Caster;
+        StartWarmup(id,rank,focus,id is "bolt" or "ray"?BattleCue.Kindle:BattleCue.Focus,target,automatic,adventurer,weave,quick);
         return true;
     }
 
@@ -295,7 +292,7 @@ public sealed partial class OriginComp
         targetHints=null;
         var id=spells.cast;
         var map=Caster.Map;
-        var pos=spells.target?.DrawPos??Caster.DrawPos;
+        var pos=spells.target is {Spawned:true} recipient?recipient.DrawPos:Caster.DrawPos;
         int sound=CombatFeedback.SoundSequence;
         if(!ResolveSpellEffect())return false;
         // Use one release cue when the effect had only silent flecks or text.
@@ -323,11 +320,15 @@ public sealed partial class OriginComp
         var aim=spells.destination;
         bool aimedProjectile=id is "ray" or "bolt" && target==null && spells.objectTarget==null &&
             spells.destination.IsValid && ValidAttackCell(id,spells.destination);
-        bool validTarget=id is not ("ray" or "bolt") || (spells.objectTarget!=null ? ValidSpellObject(spells.objectTarget) :
-            aimedProjectile || target!=null && ValidSpellTarget(target) && target.HostileTo(Caster)==spells.hostile);
+        bool validTarget=id switch{
+            "haste" or "armor"=>ValidBuffRecipient(id,target,spells.automatic),
+            "ray" or "bolt"=>spells.objectTarget!=null ? ValidSpellObject(spells.objectTarget) :
+                aimedProjectile || target!=null && ValidSpellTarget(target) && target.HostileTo(Caster)==spells.hostile,
+            _=>true
+        };
         bool valid = CastProblem(id,rank,true)==null && validTarget &&
             (!spells.automatic || Auto(CastId(id,rank),1,rank>0 && CastSlots(id,rank)==0)
-                && (target==null || SafeShot(target,id=="ray")));
+                && (id is not ("ray" or "bolt") || target==null || SafeShot(target,id=="ray")));
         CancelCast(valid);
         if (!valid) return false;
         PayCast(id,rank);

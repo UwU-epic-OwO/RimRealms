@@ -58,7 +58,9 @@ public sealed partial class OriginComp
         foreach(var ally in Caster.Map.mapPawns.SpawnedPawnsInFaction(Caster.Faction)){
             if(ally==Caster || ally.GetComp<OriginComp>()?.spells is not {adventurerCast:true,target:{Spawned:true}} s)continue;
             if(s.cast!=id && !(RaidHealing(id) && RaidHealing(s.cast)) && !(RaidDebuff(id) && RaidDebuff(s.cast)))continue;
-            if(s.target==p || RaidRadius(s.cast)>0 && InSight(s.target,p,RaidRadius(s.cast)))return true;
+            if(s.target==p)return true;
+            int radius=RaidRadius(s.cast);
+            if(radius>0 && InSight(s.target,p,radius))return true;
         }
         return false;
     }
@@ -74,8 +76,9 @@ public sealed partial class OriginComp
             DivineTarget(id,target,false) && (!RaidHealing(id) || WorstWound(target)!=null);
         if(!AdventurerFoe(target))return false;
         if(id=="flare"){
-            var group=PrayerEnemies(target,3);
-            if(group.Length<2 || group.Any(p=>!AdventurerFoe(p)))return false;
+            var group=PrayerEnemies(target,PrayerRadius(id));
+            if(group.Length<2)return false;
+            foreach(var member in group)if(!AdventurerFoe(member))return false;
         }
         if(id=="mindWhip" && target.GetComp<OriginComp>()?.reactionUntil>PowerTick)return false;
         if(id=="hold" && target.GetComp<OriginComp>()?.Controlled(Condition.Incapacitated)==true)return false;
@@ -83,8 +86,8 @@ public sealed partial class OriginComp
         if(!DivineTarget(id,target,false))return false;
         if(id=="fireStorm"){
             var center=target.Position;
-            foreach(var cell in GenRadial.RadialCellsAround(center,StrikeData.Info[id].radius,true)){
-                if(!cell.InBounds(Caster.Map) || !FieldReaches(center,cell,Caster.Map))continue;
+            using var scratch=SpellGeometry.Preview();
+            foreach(var cell in SpellGeometry.Disc(Caster.Map,center,AreaRule.FireStorm.Radius,buffer:scratch.Cells)){
                 if(!SafeFireCell(cell))return false;
                 foreach(var thing in cell.GetThingList(Caster.Map))
                     if(thing is Pawn nearby && !AdventurerFoe(nearby))return false;
@@ -121,9 +124,14 @@ public sealed partial class OriginComp
             patient=p;
         }
         if(patient==null)return pending;
-        if(kit.Contains("massWord") && AvailablePage(SpellLists.Index("massWord")) &&
-            allies.Any(p=>p!=patient && Friendly(p) && !p.IsPrisoner && InSight(patient,p,6) &&
-                WorstWound(p)?.Severity>=4 && !RaidReserved(p,basic)) && RaidCast("massWord",patient))return true;
+        if(kit.Contains("massWord") && AvailablePage(SpellLists.Index("massWord"))){
+            foreach(var p in allies){
+                if(p==patient || !Friendly(p) || p.IsPrisoner || !InSight(patient,p,6) ||
+                    !(WorstWound(p)?.Severity>=4) || RaidReserved(p,basic))continue;
+                if(RaidCast("massWord",patient))return true;
+                break;
+            }
+        }
         if(kit.Contains("heal") && (patient.Downed || WorstWound(patient).Severity>=16) && RaidCast("heal",patient))return true;
         return RaidCast(basic,patient);
     }
@@ -145,7 +153,7 @@ public sealed partial class OriginComp
         }
         if(!CastingSpell && preparedRaidCap!=EnemyTuning.SpellCap && build.Classes.Count()==1)
             PrepareAdventurer(build.ClassAt(1));
-        if(!Ready || CastingSpell || PowerTick<nextAdventurerDecision || Caster.stances.stunner.Stunned)return;
+        if(CastingSpell || PowerTick<nextAdventurerDecision || !Ready || Caster.stances.stunner.Stunned)return;
         nextAdventurerDecision=PowerTick+RaidDecisionDelay();
         if(Caster.Position.Fogged(Caster.Map) || Caster.CurJobDef==JobDefOf.Flee || Controlled(Condition.Fleeing))return;
         var foes=Caster.Map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer);
@@ -172,7 +180,10 @@ public sealed partial class OriginComp
     bool SafeRaidBlast(string id,IntVec3 aim){
         if(!EnemySpellAllowed(id) || !Blast(id) || !aim.IsValid || !GroundTarget(id,aim))return false;
         int count=0;
-        foreach(var cell in BlastCells(id,aim)){
+        // The safety check is synchronous. Release resolves fresh cover and
+        // occupants, and never retains this scratch list.
+        using var scratch=SpellGeometry.Preview();
+        foreach(var cell in BlastCells(id,aim,scratch.Cells)){
             if(id=="fireball" && !SafeFireCell(cell))return false;
             if(id=="shatter" && cell.GetEdifice(Caster.Map) is Building b && b.def.useHitPoints &&
                 (!b.HostileTo(Caster) || b.def.GetCompProperties<CompProperties_Explosive>()!=null))return false;
@@ -185,19 +196,43 @@ public sealed partial class OriginComp
         return count>=2;
     }
 
+    enum RaidCandidate : byte { Unknown, NotFoe, Foe, BadAim, ValidAim }
     bool RaidArea(string[] kit){
         if(Caster.stances.FullBodyBusy && !WeaponRecovery)return false;
         var foes=Caster.Map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer);
         if(foes.Count<2)return false;
+        // Only cache within one synchronous decision. Multiple blast choices
+        // share the same observer and target requirements. Secondary foes need
+        // not be legal aim points. SafeRaidBlast still checks every occupant.
+        Span<RaidCandidate> candidates=foes.Count<=256?stackalloc RaidCandidate[foes.Count]:new RaidCandidate[foes.Count];
+        candidates.Clear();
         foreach(string id in kit){
             if(!Blast(id))continue;
             int i=SpellLists.Index(id);
             int rank=Pages[i].rank;
             if(!EnemySpellAllowed(id) || !AvailablePage(i) || CastProblem(id,rank,automatic:true)!=null)continue;
-            foreach(var p in foes){
-                if(!AdventurerFoe(p) || !ValidSpellTarget(p))continue;
+            float radius=FieldRadius(id);
+            int range=GroundRange(id);
+            for(int n=0;n<foes.Count;n++){
+                var p=foes[n];
                 var aim=p.Position;
-                if(id!="lightningBolt" && !foes.Any(q=>q!=p && q.Position.InHorDistOf(aim,FieldRadius(id)) && AdventurerFoe(q)))continue;
+                if(!Caster.Position.InHorDistOf(aim,range))continue;
+                if(candidates[n]==RaidCandidate.Unknown)
+                    candidates[n]=AdventurerFoe(p)?RaidCandidate.Foe:RaidCandidate.NotFoe;
+                if(candidates[n]==RaidCandidate.Foe)
+                    candidates[n]=ValidSpellTarget(p)?RaidCandidate.ValidAim:RaidCandidate.BadAim;
+                if(candidates[n]!=RaidCandidate.ValidAim)continue;
+                if(id!="lightningBolt"){
+                    bool pair=false;
+                    for(int j=0;j<foes.Count;j++){
+                        var q=foes[j];
+                        if(q==p || !q.Position.InHorDistOf(aim,radius))continue;
+                        if(candidates[j]==RaidCandidate.Unknown)
+                            candidates[j]=AdventurerFoe(q)?RaidCandidate.Foe:RaidCandidate.NotFoe;
+                        if(candidates[j]!=RaidCandidate.NotFoe){pair=true;break;}
+                    }
+                    if(!pair)continue;
+                }
                 if(!SafeRaidBlast(id,aim) || !BeginGround(id,rank,aim,adventurer:true))continue;
                 return true;
             }
@@ -243,8 +278,16 @@ public sealed partial class OriginComp
             if(!RaidBuff(id) || RaidGuard(id) || !AvailablePage(SpellLists.Index(id)))continue;
             bool Needs(Pawn p)=>id=="aid"?BoonTarget(id,p):Eligible(id,p);
             if(id=="aid" && !partyWard && !hurt || !Needs(Caster))continue;
-            if(id!="deathWard" && !Caster.Map.mapPawns.SpawnedPawnsInFaction(Caster.Faction)
-                .Any(p=>p!=Caster && Friendly(p) && InSight(Caster,p,RaidRadius(id)) && Needs(p)))continue;
+            if(id!="deathWard"){
+                int radius=RaidRadius(id);
+                bool other=false;
+                foreach(var p in Caster.Map.mapPawns.SpawnedPawnsInFaction(Caster.Faction)){
+                    if(p==Caster || !Friendly(p) || !InSight(Caster,p,radius) || !Needs(p))continue;
+                    other=true;
+                    break;
+                }
+                if(!other)continue;
+            }
             if(!RaidReserved(Caster,id) && RaidCast(id,Caster))return;
         }
         if(kit==rangerKit || RaidArea(kit))return;

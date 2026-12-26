@@ -14,8 +14,23 @@ public sealed partial class OriginComp
     Dictionary<TrayKind,Vector2> trayOffsets;
     internal Dictionary<TrayKind,Vector2> TrayScroll=>trayOffsets??=new();
 
+    static bool TrayActor(OriginComp c)=>c!=null && c.CanCommandHero && (c.Active || c.HeritageName!=null);
     internal static OriginComp[] TraySelection()=>Find.Selector.SelectedPawns
-        .Select(p=>p.GetComp<OriginComp>()).Where(c=>c!=null && (c.Active || c.HeritageName!=null) && c.CanCommandHero).ToArray();
+        .Select(p=>p.GetComp<OriginComp>()).Where(TrayActor).ToArray();
+    internal static void FillTraySelection(List<OriginComp> actors){
+        actors.Clear();
+        foreach(var p in Find.Selector.SelectedPawns){
+            var c=p.GetComp<OriginComp>();
+            if(TrayActor(c))actors.Add(c);
+        }
+    }
+    bool MixedAutomation(){
+        foreach(var p in Find.Selector.SelectedPawns){
+            var c=p.GetComp<OriginComp>();
+            if(c!=null && c.AutoPaused!=AutoPaused && TrayActor(c))return true;
+        }
+        return false;
+    }
 
     sealed class TrayCommand : Command_Action
     {
@@ -44,8 +59,7 @@ public sealed partial class OriginComp
                 alsoClickIfOtherInGroupClicked=false,action=()=>CombatTray.Toggle(this,kind)
             };
         }
-        var group=TraySelection();
-        bool mixed=group.Any(c=>c.AutoPaused!=AutoPaused);
+        bool mixed=MixedAutomation();
         yield return new TrayCommand {
             key=-1,defaultLabel=DisplayText.Get(mixed?"Auto: mixed":AutoPaused?"Auto: paused":"Auto: on"),
             defaultDesc=DisplayText.Get("Pause or resume automatic actions for the selection. Manual orders and individual policies are preserved."),
@@ -74,6 +88,12 @@ internal sealed class CombatTray : Window
     string editing;
     internal string metamagic;
     int spellRank=-1;
+    // Reuse storage, never the action snapshots. A click while paused can
+    // change a spell, policy, resource or selected pawn without a new tick.
+    readonly List<OriginComp> actors=new();
+    readonly List<CombatAction> list=new(),sustained=new();
+    readonly List<int> ranks=new(10);
+    float[] offsets=Array.Empty<float>();
     internal void EditPolicy(string id)=>editing=editing==id?null:id;
     Pawn Actor=>(Pawn)owner.parent;
     SheetStyle Style=>owner.PawnStyle;
@@ -182,24 +202,29 @@ internal sealed class CombatTray : Window
 
     void Draw(float w,float h)
     {
-        var actors=OriginComp.TraySelection();
-        var actions=owner.Actions().ToArray();
-        foreach(var action in actions)owner.MarkFocusAction(action);
-        var list=actions.Where(a=>a.Kind==kind && a.Id is not ("endHaste" or "endFormFocus" or "cancelCast")).ToArray();
+        OriginComp.FillTraySelection(actors);
+        list.Clear();
+        sustained.Clear();
+        foreach(var action in owner.Actions(kind)){
+            if(action.Id is "endHaste" or "endFormFocus" or "cancelCast")sustained.Add(action);
+            else if(action.Kind==kind)list.Add(action);
+            else continue;
+            owner.MarkFocusAction(action);
+        }
         bool book=kind==TrayKind.Spells && owner.HasBook;
         if(book && Button(new(w-305,0,110,30),owner.BookLabel,owner.NewPages>0)){Close();owner.OpenBook();return;}
         var name=new Rect(0,0,w-(book?308:193),30);
-        string title=kind+"   /   "+Actor.LabelShortCap+(actors.Length>1?"   ›":"");
+        string title=kind+"   /   "+Actor.LabelShortCap+(actors.Count>1?"   ›":"");
         Label(name,title,Gold);
-        if(actors.Length>1)
+        if(actors.Count>1)
         {
             TooltipHandler.TipRegion(name,DisplayText.Get("Change the acting pawn. Counts and manual orders belong to this pawn only."));
             if(Event.current.button==0 && Widgets.ButtonInvisible(name))
             {
-                int start=Array.IndexOf(actors,owner);
-                for(int i=1;i<=actors.Length;i++)
+                int start=actors.IndexOf(owner);
+                for(int i=1;i<=actors.Count;i++)
                 {
-                    var next=actors[(start+i)%actors.Length];
+                    var next=actors[(start+i)%actors.Count];
                     if(!(kind==TrayKind.Spells && next.HasBook) && !next.Actions().Any(a=>a.Kind==kind))continue;
                     owner=next;editing=metamagic=null;spellRank=-1;break;
                 }
@@ -210,10 +235,11 @@ internal sealed class CombatTray : Window
         if(Button(new(w-109,0,78,30),expanded?"Compact":"Details")){preferDetails=expanded=!expanded;return;}
         if(Button(new(w-31,0,31,30),"×")){Close();return;}
         float y=31;
-        if(actors.Length>1)
+        if(actors.Count>1)
         {
-            bool mixed=actors.Any(c=>c.AutoPaused!=actors[0].AutoPaused);
-            Label(new(0,y,w-203,27),actors.Length+" pawns   ·   "+(mixed?"Mixed":actors[0].AutoPaused?"Paused":"Auto on"),Style.Muted);
+            bool mixed=false;
+            foreach(var c in actors)if(c.AutoPaused!=actors[0].AutoPaused){mixed=true;break;}
+            Label(new(0,y,w-203,27),actors.Count+" pawns   ·   "+(mixed?"Mixed":actors[0].AutoPaused?"Paused":"Auto on"),Style.Muted);
             if(Button(new(w-202,y,98,27),"Pause all"))foreach(var c in actors)c.AutoPaused=true;
             if(Button(new(w-103,y,103,27),"Resume all"))foreach(var c in actors)c.AutoPaused=false;
             y+=29;
@@ -232,13 +258,13 @@ internal sealed class CombatTray : Window
         {
             var line=new Rect(0,y,w,24);
             Label(line,slots,Style.Muted,TextAnchor.MiddleLeft,slots.Length>55);
-            TooltipHandler.TipRegion(line,DisplayText.Get(slots+"\n"+owner.SlotForecast));y+=25;
+            if(Mouse.IsOver(line))TooltipHandler.TipRegion(line,DisplayText.Get(slots+"\n"+owner.SlotForecast));
+            y+=25;
         }
-        var sustained=actions.Where(a=>a.Id is "endHaste" or "endFormFocus" or "cancelCast").ToArray();
-        if(sustained.Length>0)
+        if(sustained.Count>0)
         {
-            float width=w/sustained.Length;
-            for(int i=0;i<sustained.Length;i++)
+            float width=w/sustained.Count;
+            for(int i=0;i<sustained.Count;i++)
             {
                 var action=sustained[i];
                 var control=new Rect(i*width,y,width,27);
@@ -250,12 +276,19 @@ internal sealed class CombatTray : Window
             }
             y+=28;
         }
-        int trayRows=Math.Clamp((list.Length+1)/2,1,3);
+        int trayRows=Math.Clamp((list.Count+1)/2,1,3);
         if(kind==TrayKind.Spells)
         {
-            int[] ranks=list.Select(SpellRank).Where(r=>r>=0).Distinct().OrderBy(r=>r).ToArray();
+            ranks.Clear();
+            CombatAction source=null;
+            foreach(var entry in list){
+                int rank=SpellRank(entry);
+                if(rank>=0 && !ranks.Contains(rank))ranks.Add(rank);
+                if(source==null && entry.CycleSource!=null)source=entry;
+            }
+            ranks.Sort();
             if(!ranks.Contains(spellRank))spellRank=-1;
-            var source=list.FirstOrDefault(a=>a.CycleSource!=null && spellRank<=0);
+            if(spellRank>0)source=null;
             float filters=source==null?w:w-155;
             if(source!=null)
             {
@@ -263,8 +296,8 @@ internal sealed class CombatTray : Window
                 if(source.CycleSource==null)Label(control,source.Source,Gold,TextAnchor.MiddleRight);
                 else if(Button(control,"Bolt · "+source.Source+"  ›")){source.CycleSource();return;}
             }
-            float cell=filters/(ranks.Length+1);
-            for(int i=0;i<=ranks.Length;i++)
+            float cell=filters/(ranks.Count+1);
+            for(int i=0;i<=ranks.Count;i++)
             {
                 int rank=i==0?-1:ranks[i-1];
                 string label=rank<0?"All":rank==0?"Free":"R"+rank;
@@ -273,16 +306,16 @@ internal sealed class CombatTray : Window
                     spellRank=rank;owner.TrayScroll[kind]=Vector2.zero;editing=null;
                 }
             }
-            if(spellRank>=0)list=list.Where(a=>SpellRank(a)==spellRank ||
-                a.Id is "moveDaggers" or "traverseGate" or "dismissZone" or "endHold" or "endField" or "endBoon"
-                    or "endStrikeMagic" or "endControlMagic" or "endWeaponSpell").ToArray();
+            if(spellRank>=0)list.RemoveAll(a=>SpellRank(a)!=spellRank &&
+                a.Id is not ("moveDaggers" or "traverseGate" or "dismissZone" or "endHold" or "endField" or "endBoon"
+                    or "endStrikeMagic" or "endControlMagic" or "endWeaponSpell"));
             y+=28;
         }
-        var settings=list.FirstOrDefault(a=>a.Id==editing);
+        var settings=editing==null?null:list.Find(a=>a.Id==editing);
         if(settings==null)editing=null;
-        if(expanded && !string.IsNullOrEmpty(owner.RestSummary) && h-y>250)
+        if(expanded && h-y>250 && owner.RestSummary is { Length:>0 } rest)
         {
-            Label(new(0,y,w,23),owner.RestSummary,Style.Muted);
+            Label(new(0,y,w,23),rest,Style.Muted);
             y+=24;
         }
         ClassWindow.OverviewRule(0,y+2,w);
@@ -292,7 +325,7 @@ internal sealed class CombatTray : Window
         if(!expanded)compactHeight=2*Pad+y+trayRows*CompactRow+footer+1;
         float end=h-footer;
         if(end-y<50)end=y+50;
-        if(list.Length==0)Label(new(0,y,w,30),book?"Prepare spells in the Spellbook.":"No actions available.",Style.Muted);
+        if(list.Count==0)Label(new(0,y,w,30),book?"Prepare spells in the Spellbook.":"No actions available.",Style.Muted);
         else Actions(new Rect(0,y,w,end-y),list);
         if(settings!=null)Settings(settings,w,end);
         else Label(new(0,h-22,w,22),"Left-click to use   ·   Right-click for options",Style.Muted,TextAnchor.MiddleCenter);
@@ -301,26 +334,25 @@ internal sealed class CombatTray : Window
     static int SpellRank(CombatAction action)=>action.Id switch
     {
         "bolt"=>0,"armor"=>1,"ray"=>2,"haste"=>3,
-        string id when id.StartsWith("ray",StringComparison.Ordinal) && int.TryParse(id.Substring(3),out int rank)=>rank,
+        string id when id.StartsWith("ray",StringComparison.Ordinal) && int.TryParse(id.AsSpan(3),out int rank)=>rank,
         _=>action.Rank
     };
 
-    void Actions(Rect view,CombatAction[] list)
+    void Actions(Rect view,List<CombatAction> list)
     {
         int columns=expanded?1:2;
         float width=view.width-18,cell=width/columns;
         float row=expanded?104:CompactRow;
         owner.TrayScroll.TryGetValue(kind,out var scroll);
-        float total=row*((list.Length+columns-1)/columns);
-        float[] offsets=null;
+        float total=row*((list.Count+columns-1)/columns);
         if(expanded){
-            offsets=new float[list.Length+1];
+            if(offsets.Length<=list.Count)offsets=new float[list.Count+8];
             Text.WordWrap=true;
             Text.Font=GameFont.Small;
-            for(int i=0;i<list.Length;i++)
+            for(int i=0;i<list.Count;i++)
                 offsets[i+1]=offsets[i]+Math.Max(row,Text.CalcHeight(DisplayText.Get(list[i].Disabled??list[i].Description??""),cell-71)+56);
             Text.WordWrap=false;
-            total=offsets[list.Length];
+            total=offsets[list.Count];
         }
         if(total>view.height && Mouse.IsOver(view) && Event.current.type==EventType.ScrollWheel)
         {
@@ -331,7 +363,7 @@ internal sealed class CombatTray : Window
         Widgets.BeginScrollView(view,ref scroll,new Rect(0,0,width,total));
         try
         {
-            for(int i=0;i<list.Length;i++)
+            for(int i=0;i<list.Count;i++)
             {
                 float y=expanded?offsets[i]:i/columns*row;
                 float height=expanded?offsets[i+1]-y:row;
@@ -364,19 +396,21 @@ internal sealed class CombatTray : Window
                     GUI.color=Color.white;Text.WordWrap=false;
                 }
                 else Label(new(x,y+38,w,21),action.Disabled??policy,ready?Style.Muted:Warning);
-                string tip=action.Name+"   ·   "+action.Count+"\n"+action.Description+
-                    (ready?"":"\n\n"+action.Disabled)+"\n\n"+DisplayText.Get("Automation   ·")+" "+policy+
-                    (action.CanAuto?"\nRight-click to configure.":"");
-                if(meta){
-                    tip+="\nRight-click for Metamagic, casting and automation.";
-                    if(owner.Requested(action.Id,true)!=0)tip+="\nNext manual cast   ·   "+owner.Requested(action.Id,true);
-                    if(owner.Requested(action.Id,false)!=0)tip+="\nAlways   ·   "+owner.Requested(action.Id,false);
+                if(hover){
+                    string tip=action.Name+"   ·   "+action.Count+"\n"+action.Description+
+                        (ready?"":"\n\n"+action.Disabled)+"\n\n"+DisplayText.Get("Automation   ·")+" "+policy+
+                        (action.CanAuto?"\nRight-click to configure.":"");
+                    if(meta){
+                        tip+="\nRight-click for Metamagic, casting and automation.";
+                        if(owner.Requested(action.Id,true)!=0)tip+="\nNext manual cast   ·   "+owner.Requested(action.Id,true);
+                        if(owner.Requested(action.Id,false)!=0)tip+="\nAlways   ·   "+owner.Requested(action.Id,false);
+                    }
+                    if(summon)tip+="\n"+owner.BondHint(action.Id);
+                    if(action.Description?.Contains("h per use")==true)tip+="\n"+OriginComp.RecoveryText;
+                    if(action.Toggle)tip=action.Name+"   ·   "+action.Count+"\n"+action.Description+"\nClick to toggle."+(action.Kind==TrayKind.Reactions || action.Id=="xwSplit"?" Pauses with Auto.":" Independent of Auto pause.");
+                    if(owner.AutoHint(action) is string reason)tip+="\n"+reason;
+                    TooltipHandler.TipRegion(r,DisplayText.Get(tip));
                 }
-                if(summon)tip+="\n"+owner.BondHint(action.Id);
-                if(action.Description?.Contains("h per use")==true)tip+="\n"+OriginComp.RecoveryText;
-                if(action.Toggle)tip=action.Name+"   ·   "+action.Count+"\n"+action.Description+"\nClick to toggle."+(action.Kind==TrayKind.Reactions || action.Id=="xwSplit"?" Pauses with Auto.":" Independent of Auto pause.");
-                if(hover && owner.AutoHint(action) is string reason)tip+="\n"+reason;
-                TooltipHandler.TipRegion(r,DisplayText.Get(tip));
                 if(hover && Event.current.type==EventType.MouseDown && Event.current.button==1)
                 {
                     Event.current.Use();

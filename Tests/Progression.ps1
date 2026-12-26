@@ -30,7 +30,9 @@ $dice = @{
 function Assert-Durability($state, $hp, $context) {
     Assert-Progression ($state.HitPoints -eq $hp) "Expected $hp HP at $context, got $($state.HitPoints)"
     Assert-Progression ([Math]::Abs($state.HitResistance - $hp/(50.0+$hp)) -lt 1e-9) "Resistance at $context"
-    $factor = 50.0/(50+$hp)
+    # OriginComp applies vitality once, with live Constitution. Progression
+    # must only contribute independent class and choice modifiers here.
+    $factor = 1.0
     foreach ($class in $state.Classes) {
         foreach ($feature in [RimDND.ClassCatalog]::For($class,$state.Subclass($class))) {
             if ($feature.Rank -le $state.Rank($class) -and $feature.Changes.ContainsKey('IncomingDamageFactor')) {
@@ -237,7 +239,7 @@ $state = [RimDND.Progression]::new()
 $state.XP = 900
 Assert-Progression ($state.Take($fighter,'Athletics','Defense') -and $state.Take($wizard,'','') -and $state.Take($wizard,'','')) 'Fighter 1 / Wizard 2'
 Assert-Durability $state 18 'Defense with Wizard dip'
-Assert-Progression ([Math]::Abs($state.Factor('IncomingDamageFactor') - 50.0/68) -lt 1e-8) 'Defense must not grant unconditional damage reduction'
+Assert-Progression ($state.Factor('IncomingDamageFactor') -eq 1.0) 'Defense must not grant unconditional damage reduction'
 
 # Expertise can apply to a proficiency gained on the same level.
 $rogue = [RimDND.PathClass]::Rogue

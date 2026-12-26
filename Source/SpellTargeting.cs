@@ -1,6 +1,4 @@
-using System;
 using System.Collections.Generic;
-using System.Linq;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -16,7 +14,9 @@ public sealed partial class OriginComp
     static bool StrikeAreaPoint(string id)=>id is
         "divineWord" or "eruptEarth" or "tidalWave" or "vitriolicSphere" or "circleDeath" or "freezingSphere" or
         "moonbeam" or "callLightning" or "fireStorm" or "tsunami" or "meteorSwarm" or "weird" or "stormVengeance";
-    static bool StrikeDirectional(string id)=>StrikeCone(id) && id!="dragonBreath" || id=="sunbeam";
+    // Dragon's Breath grants a pawn an action. Only the later exhale aims its cone.
+    static bool StrikeConeOrLine(string id)=>StrikeCone(id) || id=="sunbeam";
+    static bool StrikeDirectional(string id)=>id!="dragonBreath" && StrikeConeOrLine(id);
     static bool StrikeGroundCast(string id)=>StrikeProjectile(id) || StrikeAreaPoint(id) || StrikeDirectional(id);
     static bool ProjectileAttack(string id)=>id is "bolt" or "ray" || StrikeProjectile(id);
     static bool AreaGroundSpell(string id)=>Blast(id) || ZoneSpell(id) ||
@@ -35,29 +35,24 @@ public sealed partial class OriginComp
         mapObjectTargetsMustBeAutoAttackable=false
     };
 
-    bool ValidAttackObject(string id,Thing target)=>Caster.Spawned && target!=null && target!=Caster &&
-        target.Spawned && target.Map==Caster.Map && !target.Position.Fogged(Caster.Map) &&
-        target is not (Pawn or Fire or Corpse) &&
+    // Use the same sight and range test at hover, start and release.
+    // Doors, teleportation and scripted destinations have separate rules.
+    bool VisibleAim(IntVec3 cell,float range,bool allowSelf){
+        if(!Caster.Spawned)return false;
+        var start=Caster.Position;
+        return (allowSelf || start!=cell) && SpellGeometry.Contains(Caster.Map,start,cell,range);
+    }
+
+    bool ValidAttackObject(string id,Thing target)=>target!=null && target!=Caster &&
+        target.Spawned && target.Map==Caster.Map && target is not (Pawn or Fire or Corpse) &&
         target.def.category is ThingCategory.Building or ThingCategory.Plant or ThingCategory.Item &&
-        Caster.Position.InHorDistOf(target.Position,ManualRange(id)) &&
-        GenSight.LineOfSight(Caster.Position,target.Position,Caster.Map,true);
+        VisibleAim(target.Position,ManualRange(id),true);
 
-    bool StrikePointValid(string id,IntVec3 cell){
-        if(!Caster.Spawned || !StrikeGroundCast(id))return false;
-        var map=Caster.Map;
-        if(!cell.InBounds(map) || cell.Fogged(map) || cell==Caster.Position && !StrikeAreaPoint(id) ||
-            !Caster.Position.InHorDistOf(cell,ManualRange(id)))return false;
-        if(id=="callLightning" && cell.Roofed(map))return false;
-        return GenSight.LineOfSight(Caster.Position,cell,map,true);
-    }
+    bool StrikePointValid(string id,IntVec3 cell)=>StrikeGroundCast(id) &&
+        VisibleAim(cell,ManualRange(id),StrikeAreaPoint(id)) && (id!="callLightning" || !cell.Roofed(Caster.Map));
 
-    bool ValidAttackCell(string id,IntVec3 cell){
-        if(!Caster.Spawned || cell==Caster.Position && !StrikeAreaPoint(id))return false;
-        return StrikeProjectile(id) ? StrikePointValid(id,cell) :
-            cell.InBounds(Caster.Map) && !cell.Fogged(Caster.Map) &&
-            Caster.Position.InHorDistOf(cell,ManualRange(id)) &&
-            GenSight.LineOfSight(Caster.Position,cell,Caster.Map,true);
-    }
+    bool ValidAttackCell(string id,IntVec3 cell)=>StrikeGroundCast(id)
+        ? StrikePointValid(id,cell) : VisibleAim(cell,ManualRange(id),false);
 
     void AimAttackSpell(string id,int rank){
         var targets=ProjectileAttack(id)?CellTargets():PointTargets();
@@ -79,35 +74,43 @@ public sealed partial class OriginComp
     }
 
     // The aim cell is both the centre of point areas and the direction of cones/beams.
-    List<IntVec3> StrikeEffectCells(string id,Pawn primary,IntVec3 center){
+    List<IntVec3> StrikeEffectCells(string id,IntVec3 center,List<IntVec3> buffer=null){
         var map=Caster.Map;
         var rule=StrikeData.Info[id];
-        if(AreaRule.For(id) is { } area)return area.Resolve(map,center).Cells;
-        if(StrikeCone(id)){
-            var direction=center-Caster.Position;
-            var cells=new List<IntVec3>();
-            foreach(var c in GenRadial.RadialCellsAround(Caster.Position,rule.range,false)){
-                if(c==Caster.Position || !AreaReaches(Caster.Position,c,map))continue;
-                var offset=c-Caster.Position;
-                if(direction.x*offset.x+direction.z*offset.z>=Math.Abs(direction.x*offset.z-direction.z*offset.x))cells.Add(c);
-            }
-            return cells;
-        }
-        if(id=="sunbeam")return BlastCells("lightningBolt",center);
-        if(rule.radius>0)
-            return GenRadial.RadialCellsAround(center,rule.radius,true).Where(c=>AreaReaches(center,c,map)).ToList();
-        return center.InBounds(map)?new List<IntVec3>{center}:new List<IntVec3>();
+        if(StrikeCone(id))return SpellGeometry.Cone(map,Caster.Position,center,rule.range,buffer);
+        if(id=="sunbeam")return SpellGeometry.Line(map,Caster.Position,center,buffer);
+        if(rule.radius>0)return SpellGeometry.Disc(map,center,rule.radius,buffer:buffer);
+        buffer?.Clear();
+        var cells=buffer??new List<IntVec3>(1);
+        if(center.InBounds(map))cells.Add(center);
+        return cells;
+    }
+
+    void PreviewStrike(string id,Pawn target){
+        if(id=="dragonBreath" || !Caster.Spawned || target?.Spawned!=true || target.Map!=Caster.Map || Find.CurrentMap!=Caster.Map)return;
+        DrawStrikePreview(id,target.Position);
     }
 
     void PreviewStrikePoint(string id,IntVec3 cell){
-        if(Find.CurrentMap!=Caster.Map)return;
+        if(!Caster.Spawned || Find.CurrentMap!=Caster.Map)return;
         if(id=="dragonBreath" ? !CanExhaleAt(cell) : !StrikePointValid(id,cell))return;
-        var rule=StrikeData.Info[id];
-        var aim=cell;
-        if(rule.radius<=0 && !StrikeDirectional(id))return;
-        var cells=StrikeEffectCells(id,null,aim);
-        bool danger=HazardousStrike(id) && cells.Any(c=>c.GetFirstPawn(Caster.Map) is Pawn q &&
-            !q.HostileTo(Caster) && !(Pages[DivineIndex(id)].school=="Evocation" && Sculpted(q)));
-        if(cells.Count>0)GenDraw.DrawFieldEdges(cells,danger?Color.red:Color.yellow);
+        if(StrikeData.Info[id].radius>0 || StrikeConeOrLine(id))DrawStrikePreview(id,cell);
+    }
+
+    void DrawStrikePreview(string id,IntVec3 center){
+        using var preview=SpellGeometry.Preview();
+        var cells=StrikeEffectCells(id,center,preview.Cells);
+        if(cells.Count==0)return;
+        bool danger=HazardousStrike(id) && PreviewRisk(cells,Pages[DivineIndex(id)].school=="Evocation");
+        GenDraw.DrawFieldEdges(cells,danger?Color.red:Color.yellow);
+    }
+
+    // Check everyone in the tile, including downed allies under a standing pawn.
+    bool PreviewRisk(List<IntVec3> cells,bool sculpt=false){
+        var map=Caster.Map;
+        foreach(var cell in cells)
+            foreach(var thing in cell.GetThingList(map))
+                if(thing is Pawn p && !p.HostileTo(Caster) && !(sculpt && Sculpted(p)))return true;
+        return false;
     }
 }

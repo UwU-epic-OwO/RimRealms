@@ -232,8 +232,9 @@ public sealed partial class OriginComp
     public override void CompTickInterval(int delta)
     {
         if(HasClassLevels && !RimDndMod.Settings.slaveClasses)CheckSlaveClass();
-        if(warrenEnd!=0 || howlEnd!=0 || folkEnd!=0)ExpireAllied();
-        if(haloEnabled || HaloLit || LanternActive)UpdateHalo();
+        if(doubleEnd!=0 && !Active){ForgetDouble(Caster.Map);doubleEnd=0;Invalidate();}
+        if((warrenEnd|howlEnd|folkEnd)!=0)ExpireAllied();
+        if(haloEnabled || HaloLit || folkEnd!=0 && LanternActive)UpdateHalo();
         TickConditions();
         // Even wild animals can carry magic. Test each effect's own state in
         // dispatch order so an earlier callback can still activate a later one.
@@ -243,17 +244,18 @@ public sealed partial class OriginComp
         if(animalRecipient!=null)TickAnimalMessenger();
         if(lockedDoor!=null || hostedBed!=null)TickCraft();
         if(utilityEffects!=null)TickUtility();
-        if(HasForm)TickForm();
-        if(HasForm)TickAlphaForm(delta);
+        if(HasForm){
+            TickForm();
+            if(HasForm)TickAlphaForm(delta);
+        }
         TickDivine(delta);
         if(companion!=null)TickCompanion();
         if(adventurerLevel>0)TickHostileAdventurer(delta);
-        if(build?.Level>0)TickCombat(delta);
+        if(HasClassLevels)TickCombat(delta);
         else if(HeritageBody){
-            TickFolk();
-            TickJoe();
+            TickFolkPowers();
             if(Caster.Spawned){
-                if(LineageBook || CastingSpell)TickCombat(delta);
+                TickCombat(delta,lineageOnly:true);
                 if(Caster.Drafted && PowerTick>=nextHeroCheck){
                     nextHeroCheck=PowerTick+30;
                     if(policies?.Count>0 && CanAutomate)AutoGiants();
@@ -262,7 +264,7 @@ public sealed partial class OriginComp
             if(usedCharges?.Count>0 && HasDueCharge(PowerTick))CheckRest();
         }
         if(rescuePending)ResolveRescue();
-        if(build==null || build.Level==0) return;
+        if(!HasClassLevels) return;
         elapsed+=delta;
         if(elapsed<250) return;
         int sampled=elapsed-elapsed%250;
@@ -288,7 +290,7 @@ public sealed partial class OriginComp
     // unclassed recipient with no personal effects or equipment.
     internal double PersonalStatFactor(string stat,double factor)
     {
-        factor*=PaladinFactor(stat)*CasterFinishFactor(stat);
+        factor*=PaladinFactor(stat)*((tandemEnd|trickEnd)==0?1:CasterFinishFactor(stat));
         if(handler!=null)factor*=CompanionFactor(stat);
         if(utilityEffects!=null)factor*=UtilityFactor(stat);
         if((deafUntil|slowEnd|blindEnd)!=0)factor*=ControlFactor(stat);
@@ -384,7 +386,7 @@ public sealed class ClassPart : StatPart
         guidance=c.PersonalStatFactor(parentStat.defName,guidance);
         if(Heritage.Enabled && pawn.def==ThingDefOf.Human)
             guidance*=c.FolkFactor(parentStat.defName)*c.GiantFactor(parentStat.defName)*c.JoeFactor(parentStat.defName);
-        if(c.HasAlliedEffects)guidance*=c.AlliedFactor(parentStat.defName);
+        guidance*=c.AlliedFactor(parentStat.defName);
         // CON, the 50-point base and class hit points enter this single conversion together.
         if(parentStat.defName=="IncomingDamageFactor")return guidance*c.UnifiedIncomingDamageFactor;
         if(!c.Active || c.LostTraining)return guidance;

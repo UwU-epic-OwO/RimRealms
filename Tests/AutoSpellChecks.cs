@@ -106,6 +106,25 @@ public sealed partial class OriginComp
             check(ManualTarget("bless",ally),"Manual Bless accepts a downed willing ally");
             check(HasteTarget(ally) && ManualTarget("haste",ally) && !ManualTarget("haste",enemy),
                 "Haste targets a willing downed ally and rejects an enemy");
+            var map=Caster.Map;
+            var near=ally.Position;
+            var far=GenRadial.RadialCellsAround(Caster.Position,30,false).First(c=>c.InBounds(map) && !c.Fogged(map) &&
+                c.Standable(map) && c.GetFirstPawn(map)==null && !c.InHorDistOf(Caster.Position,ManualRange("haste")));
+            foreach(var (id,rank) in new[]{("haste",3),("armor",1)}){
+                int available=CastSlots(id,rank);
+                check(BeginSpell(id,rank,ally),"Begin ally buff "+id);
+                ally.Position=far;
+                ally.Notify_Teleported();
+                check(!ReleaseSpell() && !CastingSpell && CastSlots(id,rank)==available && Cooldown(id)==0 &&
+                    !allyComp.Armored && !allyComp.Hasted && !BeginSpell(id,rank,ally),
+                    "Out-of-range ally refunds "+id+" and cannot start another cast");
+                ally.Position=near;
+                ally.Notify_Teleported();
+                check(BeginSpell(id,rank,ally),"Retry ally buff "+id);
+                spells.target=null; // missing reference on load
+                check(!ReleaseSpell() && !CastingSpell && CastSlots(id,rank)==available && Cooldown(id)==0 &&
+                    !Armored && !Hasted && !HasteConcentrationActive,"Lost recipient never redirects "+id+" to caster");
+            }
             float before=enemy.health.summaryHealth.SummaryHealthPercent;
             CastStrike("magicMissile",enemy,1,true);
             check(enemy.Dead || enemy.health.summaryHealth.SummaryHealthPercent<before,
@@ -170,6 +189,23 @@ public sealed partial class OriginComp
             wall.SetFaction(Faction.OfPirates);
             check(FriendlyBuildingWarning("mending",ThingMaker.MakeThing(wallDef,ThingDefOf.Steel))==null,
                 "Mending remains comfort-build safe with no damage warning");
+            int priorArmor=armorUntil;
+            bool drafted=Caster.Drafted;
+            try{
+                Caster.drafter.Drafted=true;
+                SetMode("haste",AutoMode.Eager);
+                SetMode("armor",AutoMode.Eager);
+                foreach(bool automatic in new[]{false,true}){
+                    armorUntil=0;
+                    spells=new SpellState();
+                    Caster.stances.SetStance(new Stance_Mobile());
+                    check(BeginSpell("haste",3,automatic:automatic) && spells.target==Caster && ReleaseSpell() && Hasted,
+                        "Haste preserves explicit self recipient, automatic="+automatic);
+                    EndConcentration();
+                    check(BeginSpell("armor",1,automatic:automatic) && spells.target==Caster && ReleaseSpell() && Armored,
+                        "Mage Armor preserves explicit self recipient, automatic="+automatic);
+                }
+            }finally{armorUntil=priorArmor;Caster.drafter.Drafted=drafted;}
         }finally{
             (build,usedCharges,spells,divineReady,unprepared,toLearn,policies,reactionUntil,pausedAutomation)=saved;
             if(wall!=null && !wall.Destroyed)wall.Destroy();
@@ -188,7 +224,26 @@ public sealed partial class OriginComp
         try{
             GenSpawn.Spawn(enemy,cell,map);
             policies=new();markUntil=0;
+            SetMode("parry",AutoMode.Balanced);
+            SetMode("magicalSilence",AutoMode.Eager);
+            check(AutoAttackChoices()==(false,false,false),"Martial and counter toggles require no offensive target scan");
+            for(int rank=2;rank<=9;rank++){
+                var id=CastId("ray",rank);
+                SetMode(id,AutoMode.Eager);
+                check(id==(rank==2?"ray":"ray"+rank) && AutoAttackChoices()==(false,false,true),"Ray autocast policy "+rank);
+                policies.Remove(id);
+            }
+            SetMode("armor",AutoMode.Eager);
+            SetMode("mirror",AutoMode.Cautious);
+            check(AutoAttackChoices()==(true,true,false),"Basic and defensive policies share a target");
+            policies.Clear();
             SetMode("hold",AutoMode.Eager);SetMode("chill",AutoMode.Eager);
+            check(AutoAttackChoices()==(true,false,false),"Offense policies update immediately");
+            foreach(string id in new[]{"flare","sun"}){
+                int radius=PrayerRadius(id);
+                check(EnoughPrayerEnemies(enemy,radius,2)==(PrayerEnemies(enemy,radius).Length>=2),
+                    "Autocast target count matches full prayer area "+id);
+            }
             check(AutoOffenseCandidate("hold",enemy),"Hold Person eligible for autocast on a free humanoid");
             enemy.stances.stunner.StunFor(300,Caster);
             check(!AutoOffenseCandidate("hold",enemy),"Auto skips Hold Person on an already incapacitated target");

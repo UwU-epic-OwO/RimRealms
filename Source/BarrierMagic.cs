@@ -11,6 +11,7 @@ namespace RimDND;
 public sealed partial class OriginComp
 {
     IntVec3 bladeAnchor=IntVec3.Invalid;
+    const float BladeRadius=3f;
     int bladeMap,bladeMove,hutCover;
     List<SpellStructure> prismPanels;
     void ExposeBarriers(){
@@ -23,8 +24,8 @@ public sealed partial class OriginComp
     }
     internal bool Sheltered=>hutCover>PowerTick;
     bool BladesPlaced=>bladeAnchor.IsValid && Caster.Spawned && bladeMap==Caster.Map.uniqueID;
-    bool BladeSite(IntVec3 site)=>bladesLeft>0 && Caster.Spawned && site.InBounds(Caster.Map) &&
-        site.InHorDistOf(Caster.Position,18) && !site.Fogged(Caster.Map) && FieldReaches(Caster.Position,site,Caster.Map);
+    bool BladeSite(IntVec3 site)=>bladesLeft>0 && Caster.Spawned &&
+        SpellGeometry.Contains(Caster.Map,Caster.Position,site,18,CellPolicy.VisibleField);
     IEnumerable<Gizmo> BladeControl(){
         if(bladesLeft<=0 || !Caster.Spawned || Caster.Faction!=Faction.OfPlayer)yield break;
         var move=new Command_Action{defaultLabel=DisplayText.Get("Place blades"),defaultDesc=DisplayText.Get("Move the barrier to a visible point within 18 cells. The stationary blades cut allies too."),
@@ -33,14 +34,19 @@ public sealed partial class OriginComp
                     validator=t=>Caster.Map==t.Map && BladeSite(t.Cell)},t=>{
                     if(!BladeSite(t.Cell) || bladeMove>PowerTick)return;
                     bladeMap=Caster.Map.uniqueID;bladeAnchor=t.Cell;bladeMove=PowerTick+120;
-                },highlightAction:null,targetValidator:null,onUpdateAction:t=>{if(t.IsValid && BladeSite(t.Cell))GenDraw.DrawRadiusRing(t.Cell,3,Color.red,c=>FieldReaches(t.Cell,c,Caster.Map));})};
+                },highlightAction:null,targetValidator:null,onUpdateAction:t=>{
+                    if(t.IsValid && BladeSite(t.Cell)){
+                        using var preview=SpellGeometry.Preview();
+                        GenDraw.DrawFieldEdges(SpellGeometry.Disc(Caster.Map,t.Cell,BladeRadius,policy:CellPolicy.VisibleField,buffer:preview.Cells),Color.red);
+                    }
+                })};
         if(bladeMove>PowerTick)move.Disable(Remaining(bladeMove));
         yield return move;
         if(BladesPlaced)yield return new Command_Action{defaultLabel=DisplayText.Get("Recall blades"),defaultDesc=DisplayText.Get("The barrier follows you and spares allies."),
             icon=DivineArt.Icon(122),groupable=false,action=()=>bladeAnchor=IntVec3.Invalid};
     }
-    Pawn[] BladeVictims()=>Caster.Map.mapPawns.AllPawnsSpawned.Where(p=>!p.Dead && !p.Position.Fogged(Caster.Map) &&
-        p.Position.InHorDistOf(bladeAnchor,3) && FieldReaches(bladeAnchor,p.Position,Caster.Map) && !Sculpted(p))
+    Pawn[] BladeVictims()=>Caster.Map.mapPawns.AllPawnsSpawned.Where(p=>!p.Dead &&
+        SpellGeometry.Contains(Caster.Map,bladeAnchor,p.Position,BladeRadius,CellPolicy.VisibleField) && !Sculpted(p))
         .OrderBy(p=>p==Caster).ToArray();
 
     static readonly string[] LayerSpells={"produceFlame","frostRay","shockGrasp","acidArrow","shatter"};
@@ -65,7 +71,7 @@ public sealed partial class OriginComp
         var map=Caster.Map;
         var targets=prismPanels.Where(p=>p?.Spawned==true)
             .SelectMany(p=>GenRadial.RadialDistinctThingsAround(p.Position,map,1.5f,false).OfType<Pawn>()
-                .Where(q=>q.Spawned && !q.Dead && !q.Position.Fogged(map) && GenSight.LineOfSight(p.Position,q.Position,map,true))
+                .Where(q=>q.Spawned && !q.Dead && SpellGeometry.Reaches(map,p.Position,q.Position,CellPolicy.Exposed))
                 .Select(q=>(q,p))).GroupBy(t=>t.q).Select(g=>g.OrderBy(t=>t.q.Position.DistanceToSquared(t.p.Position)).First())
             .OrderBy(t=>t.q==Caster).ToArray();
         foreach(var (q,p) in targets){

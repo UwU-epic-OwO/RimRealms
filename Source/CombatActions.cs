@@ -11,7 +11,15 @@ internal enum AutoMode { Off, Cautious, Balanced, Eager }
 // Build these on demand. Only stable string IDs and pawn balances go into saves.
 internal sealed class CombatAction
 {
-    public string Id, Name, Description, Count, Disabled, Policy;
+    public string Id, Name, Count, Disabled, Policy;
+    // A compact tray only needs the full spell text for a hovered row or a
+    // concentration warning. Resolve once per action, never across GUI events.
+    string description;
+    internal Func<string> describe;
+    public string Description {
+        get=>description??=describe?.Invoke();
+        set{description=value;describe=null;}
+    }
     public bool Toggle,CanReserve, CanAuto=true;
     public TrayKind Kind;
     public int Icon, Rank=-1;
@@ -47,10 +55,12 @@ public sealed partial class OriginComp
     internal void SetReserve(string id,bool value)=>(reserves??=new())[id]=value;
     // The player policy gate lives here. A future raider controller can supply its own orders.
     internal bool CanAutomate=>!LostTraining && CanCommandHero && !pausedAutomation && Caster.Drafted && (Ready || !Active && HeritageReady) && Caster.stances?.stunner?.Stunned!=true;
-    internal bool Auto(string id,int minimum=1,bool last=false)=>
-        CanAutomate && Mode(id)!=AutoMode.Off && (int)Mode(id)>=minimum && (!last || !Reserve(id));
+    internal bool Auto(string id,int minimum=1,bool last=false){
+        var mode=Mode(id);
+        return mode!=AutoMode.Off && (int)mode>=minimum && (!last || !Reserve(id)) && CanAutomate;
+    }
 
-    internal IEnumerable<CombatAction> Actions()
+    internal IEnumerable<CombatAction> Actions(TrayKind? tray=null)
     {
         if(!CanCommandHero || LostTraining)yield break;
         if(HeritageName!=null && !HasForm){
@@ -59,7 +69,7 @@ public sealed partial class OriginComp
             foreach(var a in GiantActions())yield return a;
         }
         if(!Active){
-            if(LineageBook)foreach(var a in SpellActions())if(Prepared(a.Id))yield return a;
+            if(LineageBook)foreach(var a in SpellActions(true,tray))if(Prepared(a.Id))yield return a;
             yield break;
         }
         foreach(var a in CompanionActions())yield return a;
@@ -82,7 +92,7 @@ public sealed partial class OriginComp
         foreach(var a in FinishMartialActions())yield return a;
         foreach(var a in MartialActions())yield return a;
         foreach(var a in MartialMagicActions())yield return a;
-        foreach(var a in SpellActions())if(Prepared(a.Id))yield return a;
+        foreach(var a in SpellActions(true,tray))if(Prepared(a.Id))yield return a;
         if(Build.Rank(PathClass.Monk)>=3)yield return DeflectAction();
     }
     internal int ChannelMax=>Build.Rank(PathClass.Cleric) switch {>=18=>4,>=6=>3,>=2=>2,_=>0};
@@ -111,33 +121,51 @@ public sealed partial class OriginComp
         Scribe_Values.Look(ref deflectUntil,"rdDeflectUntil");
         ExposeMartial();
     }
-    void TickCombat(int delta)
+    // Unclassed ancestry powers and classed combat both use these timers.
+    // An active scan still runs undrafted, even when no personal buff is up.
+    void TickFolkPowers()
     {
-        TickSoul();
-        TickArcaneFinish();
-        TickExpansionWizard();
-        TickExpansionDivine();
-        TickExpansionOccult();
-        TickControlSpells();
-        TickWays();
-        TickZoneSpells();
-        TickSanctuary();
-        TickStrikeSpells();
+        if(orcPending || (rushUntil|stoneUntil)!=0 || policies?.Count>0)TickFolk();
+        if((agilityEnd|shiftEnd|scentEnd)!=0 || policies?.Count>0)TickJoe();
+    }
+    bool SpellTickPending=>CastingSpell || spells?.hasteUntil>0 || policies?.Count>0 && Caster.Drafted;
+    void TickCombat(int delta,bool lineageOnly=false)
+    {
+        // These effects can outlive a class, or end while the caster is off-map.
+        // Skip ancestry resolution when an unclassed pawn has no combat work.
+        bool upkeep=ControlFocused || ZoneFocused || StrikeFocused || sanctuaryMap>=0 ||
+            (songUntil|taleReady|sentinelReady|ropeEnd|astralEnd)!=0 ||
+            chosenMemory!=null || xoPulses>0 || feyRebuke>0 || wildFlame;
+        if(lineageOnly && !CastingSpell && (!(upkeep || SpellTickPending) || !LineageBook))return;
+        if(upkeep){
+            // Recheck each group in order. Damage callbacks can set later flags.
+            if(ControlFocused)TickSoul();
+            if(feyRebuke>0 || wildFlame)TickArcaneFinish();
+            if(songUntil!=0)TickExpansionWizard();
+            if((taleReady|sentinelReady)!=0)TickExpansionDivine();
+            if(xoPulses>0)TickExpansionOccult();
+            if(chosenMemory!=null || ControlFocused)TickControlSpells();
+            if((ropeEnd|astralEnd)!=0)TickWays();
+            if(ZoneFocused)TickZoneSpells();
+            if(sanctuaryMap>=0)TickSanctuary();
+            if(StrikeFocused)TickStrikeSpells();
+        }
         if(!Caster.Spawned)return;
-        if(!Active){TickSpells(delta);return;}
+        if(!Active){if(SpellTickPending)TickSpells(delta);return;}
         if((PowerTick+Caster.thingIDNumber)%24==0)StatusParticles();
         if(steedEnd>0 && PowerTick>=steedEnd){steedEnd=0;Invalidate();}
-        TickOath();
-        TickSpells(delta);
-        TickMartial(delta);
-        TickTechniques();
+        if(oathEnd!=0)TickOath();
+        if(SpellTickPending)TickSpells(delta);
+        if((guidedUntil|preciseUntil|parryUntil|approachJob|pursueUntil)!=0 ||
+            preciseVolley!=null || policies?.Count>0 && Caster.Drafted)TickMartial(delta);
+        if(hunterWindows!=null || (markUntil|stepReady|shiftReady|defenseReady)!=0)TickTechniques();
         TickFeatTriggers();
-        TickBarbarian();
-        TickFolk();
-        TickJoe();
-        TickRecoveryFeats();
+        if((feralOpening|pounceUntil|brutalReady|relentlessReset)!=0 || relentlessPending)TickBarbarian();
+        TickFolkPowers();
+        if(standPending)TickRecoveryFeats();
         TickReview();
-        TickDivineReview(delta);
+        if((flareReadyEnd|doubleEnd|pledgeEnd|pursuitEnd|counterWindow|cloakEnd|circleEnd)!=0)
+            TickDivineReview(delta);
         if(Raging && (!Ready || Caster.Downed))EndRage();
         if(PowerTick>=nextHeroCheck && Caster.Drafted){
             nextHeroCheck=PowerTick+30;

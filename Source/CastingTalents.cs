@@ -39,6 +39,7 @@ public sealed partial class OriginComp
         return ticks;
     }
     // Queries never consume a use. Only a successful release commits the gift.
+    const string MasteryCost="Mastery · free";
     string GiftCast(string id,int rank,bool spend)=>GiftCast(id,rank,spend,out _);
     string GiftCast(string id,int rank,bool spend,out int points){
         points=0;
@@ -46,7 +47,7 @@ public sealed partial class OriginComp
         int i=SpellLists.Index(id);
         if(i<0)return null;
         string gift=Active && rank==Pages[i].rank?build?.WizardGift(id,rank):null;
-        if(gift=="mastery")return "Mastery · free";
+        if(gift=="mastery")return MasteryCost;
         if(rank==1 && Pages[i].rank==1 && Initiated(id)){
             for(int n=build.InitiateIndex(id);n>=0;n=build.InitiateIndex(id,n+1)){
                 string pool=Progression.InitiatePool(n);

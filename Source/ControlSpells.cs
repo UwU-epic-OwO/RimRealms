@@ -153,24 +153,12 @@ public sealed partial class OriginComp
     static bool ControlGroundCast(string id)=>ControlCone(id) || id is
         "slow" or "antipathy" or "sleep" or "entangle" or "hypnoticPattern" or "confusion" or "synapticStatic" or "forcecage";
 
-    List<IntVec3> ControlConeCells(string id,IntVec3 aim,Map map){
-        var direction=aim-Caster.Position;
-        var cells=new List<IntVec3>();
-        foreach(var c in GenRadial.RadialCellsAround(Caster.Position,ControlRange(id),false)){
-            if(c==Caster.Position || !AreaReaches(Caster.Position,c,map))continue;
-            var offset=c-Caster.Position;
-            if(direction.x*offset.x+direction.z*offset.z>=Math.Abs(direction.x*offset.z-direction.z*offset.x))cells.Add(c);
-        }
-        return cells;
-    }
+    List<IntVec3> ControlCells(string id,IntVec3 aim,Map map,List<IntVec3> buffer=null)=>ControlCone(id)
+        ? SpellGeometry.Cone(map,Caster.Position,aim,ControlRange(id),buffer)
+        : SpellGeometry.Disc(map,aim,ControlRadius(id),buffer:buffer);
 
-    bool ControlPointValid(string id,IntVec3 cell){
-        if(!Caster.Spawned || !ControlGroundCast(id))return false;
-        var map=Caster.Map;
-        if(!cell.InBounds(map) || cell.Fogged(map) || !Caster.Position.InHorDistOf(cell,ControlRange(id)) ||
-            ControlCone(id) && cell==Caster.Position)return false;
-        return cell==Caster.Position || GenSight.LineOfSight(Caster.Position,cell,map,true);
-    }
+    bool ControlPointValid(string id,IntVec3 cell)=>ControlGroundCast(id) &&
+        VisibleAim(cell,ControlRange(id),!ControlCone(id));
 
     void AimControlAtPoint(string id,int rank){
         var targets=PointTargets();
@@ -185,20 +173,16 @@ public sealed partial class OriginComp
     void PreviewControlPoint(string id,IntVec3 cell){
         if(!ControlPointValid(id,cell))return;
         var map=Caster.Map;
-        var cells=ControlCone(id)?ControlConeCells(id,cell,map)
-            :GenRadial.RadialCellsAround(cell,ControlRadius(id),true).Where(c=>AreaReaches(cell,c,map)).ToList();
-        bool danger=!ZoneFriendly(id) && cells.Any(c=>c.GetFirstPawn(map) is Pawn q && !q.HostileTo(Caster));
+        using var preview=SpellGeometry.Preview();
+        var cells=ControlCells(id,cell,map,preview.Cells);
+        bool danger=!ZoneFriendly(id) && PreviewRisk(cells);
         if(cells.Count>0)GenDraw.DrawFieldEdges(cells,danger?Color.red:Color.yellow);
     }
 
     bool ReleaseControlAtPoint(string id,int rank){
         var cell=spells.destination;
         bool valid=ControlGroundCast(id) && CastProblem(id,rank,true)==null && ControlPointValid(id,cell);
-        CancelCast(valid);
-        if(!valid)return false;
-        PayMaterial(id);
-        int effective=PayCast(id,rank);
-        (divineReady??=new())[id]=PowerTick+360;
+        if(!CommitPointCast(id,rank,valid,out int effective))return false;
         CastControl(id,null,effective,cell);
         return true;
     }
@@ -216,12 +200,12 @@ public sealed partial class OriginComp
         var center=groundPoint??p.Position;
         Pawn[] targets;
         if(ControlCone(id)){
-            var cells=new HashSet<IntVec3>(ControlConeCells(id,center,map));
+            var cells=new HashSet<IntVec3>(ControlCells(id,center,map));
             targets=map.mapPawns.AllPawnsSpawned.Where(x=>x!=Caster && cells.Contains(x.Position) && ControlTarget(id,x)).ToArray();
         }else if(radius==0)targets=SplitControl(id,p);
         else targets=(groundPoint.HasValue
             ? map.mapPawns.AllPawnsSpawned.Where(x=>x!=Caster && !x.Dead && !x.Downed && !x.Position.Fogged(map) && x.HostileTo(Caster) &&
-                x.Position.InHorDistOf(center,radius) && AreaReaches(center,x.Position,map))
+                SpellGeometry.Contains(map,center,x.Position,radius))
             : PrayerEnemies(p,radius)).Where(x=>ControlTarget(id,x)).OrderByDescending(x=>x==p)
             .Take(id switch{"psychicScream"=>10,"massSuggestion"=>12,"eyebite" or "bane"=>3,"slow"=>6,_=>int.MaxValue}).ToArray();
         var affected=focus?new List<Entranced>():null;
@@ -301,7 +285,6 @@ public sealed partial class OriginComp
         controlEnd=controlPulse=controlDC=0;
     }
     void TickControlSpells(){
-        CheckHearing();
         if(chosenMemory!=null && spells?.cast!="modifyMemory" && !Approaching){
             chosenMemory=null;memoryDef=null;
         }

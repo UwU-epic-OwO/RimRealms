@@ -18,6 +18,21 @@ public sealed partial class OriginComp
         }
     }
 
+    // Keep deadlines in their original saved fields. Activation spends once,
+    // while subsequent recovery remains independent of the buff duration.
+    bool StartTimedCharge(string pool,int capacity,int duration,ref int until){
+        if(until>PowerTick || !SpendCharge(pool,capacity))return false;
+        until=PowerTick+duration;
+        return true;
+    }
+    void ExpireStatEffect(ref int until){
+        if(until<=0 || PowerTick<until)return;
+        until=0;
+        Invalidate();
+    }
+    string ChargeCount(string pool,int capacity,int until=0)=>
+        until>PowerTick?Remaining(until):$"{Charges(pool,capacity)}/{capacity}";
+
     // Sorted by deadline across pools so idle ticks only inspect the first entry.
     List<ChargeReturn> usedCharges;
     int ChargeDelay(string id)=>id switch {

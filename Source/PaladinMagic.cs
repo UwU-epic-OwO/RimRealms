@@ -17,8 +17,8 @@ public sealed partial class OriginComp
         var p=Caster;
         if(build==null || build.Rank(C.Paladin)<rank || oath!=null && Oath!=oath ||
            !p.Spawned || !recipient.Spawned || p.Map!=recipient.Map || p.Faction==null ||
-           p.Faction!=recipient.Faction || !Ready)return false;
-        return p.Position.InHorDistOf(recipient.Position,build.Rank(C.Paladin)>=18?12f:6f);
+           p.Faction!=recipient.Faction)return false;
+        return p.Position.InHorDistOf(recipient.Position,build.Rank(C.Paladin)>=18?12f:6f) && Ready;
     }
 
     bool HasAura(int rank,string oath=null){
@@ -53,7 +53,7 @@ public sealed partial class OriginComp
             _=>1
         };
         if(stat is "MeleeHitChance" or "ShootingAccuracyPawn")factor*=DoubleAura();
-        if(oathEnd<=PowerTick || build?.Rank(C.Paladin)!=20)return factor;
+        if(oathEnd==0 || oathEnd<=PowerTick || build?.Rank(C.Paladin)!=20)return factor;
         return factor*((Oath,stat) switch{
             (GloryOath,"MeleeDamageFactor")=>1.6,
             (GloryOath,"MeleeCooldownFactor" or "RangedCooldownFactor")=>.6,
