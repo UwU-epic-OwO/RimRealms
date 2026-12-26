@@ -194,6 +194,12 @@ These changes follow existing class levels. Previously spent resources keep thei
 
 ## Hostile adventurers
 
+**Core 0.5.0 preview.** Full casters cost more raid points and take roughly one in three specialist slots. Enemy support casters can heal without a visible foe. Eligible Clerics and Druids can spend a spell slot and 300 carried silver on **Revivify**. They use their own supplies.
+
+Scout with **Know Your Enemy**, **Clairvoyance**, **Arcane Eye**, **Scrying** or **Legend Lore**, then select the target → **Attributes → Class details** to inspect subclasses, feats and prepared spells.
+
+**Psychic damage** builds up as brain trauma. At 100% it can knock a pawn unconscious. The trauma fades naturally. Check the Health tab after a psychic attack.
+
 Under **World rules → World & creatures**, choose the share of eligible raiders who gain classes. The default is **1 in 5**. You can also choose Off, 1 in 10 or Half. Small attacks below 400 adjusted points, quest raids and age-restricted groups are exempt. The standard raid letter identifies the strongest specialist and lists the other classes.
 
 At the default level setting, the leader can match the highest level among free classed adult colonists present on the map. The other adventurers can reach the rounded average of the top three, or all classed adults if fewer are present. For example, levels 16, 9 and 5 allow a level 16 leader and companions up to level 10. At this setting, a colony with no eligible classed adults faces level 1 specialists. RimWorld’s raid budget can reduce either levels or numbers. An elite group may bring fewer ordinary troops.

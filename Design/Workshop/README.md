@@ -2,13 +2,13 @@
 
 ## Next Workshop update
 
-The [v0.4.7 GitHub release](https://github.com/UwU-epic-OwO/RimRealms/releases/tag/v0.4.7) includes the Ratkin, Milira and Wolfein integrations in these descriptions. Check Steam availability separately. Harmony is required and VEF is optional.
+These are **Core 0.5.0 drafts** for the merged Guild and build planner. Check the version before posting. Harmony is required and VEF is optional.
 
 Use [English](Showcase/Workshop-English.txt) or [简体中文](Showcase/Workshop-ChineseSimplified.txt) for Core. Both link to [credits](Showcase/Credits.md). Open the [module preview](Modules/index.html) locally to copy the Ancestries and Bestiary descriptions.
 
 From a source checkout, run `python Design/Workshop/Showcase/preview.py` at the repository root. Open the printed HTML path to preview both languages with local artwork, switch to a narrow layout or copy the BBCode. The preview approximates Steam. The script checks UTF-8 size with Windows newlines, BBCode nesting, local assets and matching image order.
 
-Open with Time Stop, then show character building, combat and colony life. Pair each expansion with its requirements and a visual. Use the mounted Paladin to introduce compatibility, explain what Core detects automatically, then show the Ratkin encounter. Keep the FAQ short and put caveats such as the experimental CE patch in the [compatibility guide](../../Guides/Compatibility.md). Review both languages together.
+Use the preview’s gallery links to open the full-size files. [Gallery](Gallery/) contains the English set. For Chinese, substitute all six same-name shots in [Gallery-ZH](Gallery-ZH/). [Extras/Legacy](Extras/Legacy/) contains superseded UI shots. Keep source drafts, preview tools and gallery files outside the player packages.
 
 ## Previous kits
 

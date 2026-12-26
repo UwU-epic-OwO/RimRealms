@@ -13,11 +13,25 @@ IMAGE = re.compile(r"\[img\](.*?)\[/img\]")
 def local_image(match):
     path = re.fullmatch(
         r"https://raw\.githubusercontent\.com/UwU-epic-OwO/RimRealms/[a-f0-9]{40}/"
-        r"(Design/Workshop/[\w/-]+\.(?:gif|png))", match[1])
+        r"(Design/Workshop/[\w/-]+\.(?:gif|png|jpg))", match[1])
     if not path or not (ROOT / path[1]).is_file():
         raise ValueError(f"Missing or unpinned image {match[1]}")
     src = Path(os.path.relpath(ROOT / path[1], OUT.parent)).as_posix()
     return f'<img alt="{Path(src).stem}" src="{src}">'
+
+
+def gallery(lang):
+    files = sorted((HERE.parent / "Gallery").glob("*.jpg"))
+    translated = {p.name: p for p in (HERE.parent / "Gallery-ZH").glob("*.jpg")}
+    assert set(translated) == {p.name for p in files if p.name.startswith(("02-", "03-", "04-", "05"))}
+    zh = lang == "zh-Hans"
+    title = "工坊截图" if zh else "Workshop gallery"
+    links = []
+    for original in files:
+        pic = translated.get(original.name, original) if zh else original
+        src = escape(Path(os.path.relpath(pic, OUT.parent)).as_posix())
+        links.append(f'<a href="{src}" target="_blank"><img loading="lazy" src="{src}" alt="{pic.stem}">{pic.stem}</a>')
+    return f'<details><summary>{title} · {len(files)}</summary><div>{"".join(links)}</div></details>'
 
 
 def page(lang, name):
@@ -40,14 +54,14 @@ def page(lang, name):
     text = re.sub(r"\[(/?)(b|h1|h2|h3)\]", r"<\1\2>", text)
     if "[" in text or "]" in text:
         raise ValueError("Unparsed BBCode")
-    return (f'<article lang="{lang}" data-size="{size}" hidden>{text}'
+    return (f'<article lang="{lang}" data-size="{size}" hidden>{gallery(lang)}{text}'
             f'<textarea hidden>{escape(raw)}</textarea></article>', IMAGE.findall(raw))
 
 
 english, en_images = page("en", "English")
 chinese, zh_images = page("zh-Hans", "ChineseSimplified")
 expected_zh = [url.replace("/Ancestries/Gallery/03-Family.png",
-                           "/Ancestries/Gallery-ZH/03.png") for url in en_images]
+                           "/Ancestries/Gallery-ZH/03.png").replace("-EN.gif", "-ZH.gif") for url in en_images]
 if expected_zh != zh_images or len(en_images) != len(set(en_images)):
     raise ValueError("Check for duplicate images or mismatched language versions")
 
@@ -64,6 +78,8 @@ article{margin:auto;background:#1b2838;max-width:678px;padding:18px 20px;white-s
 article.narrow,nav.narrow{max-width:390px;margin:auto}img{width:100%;height:auto;vertical-align:middle}
 a,b{color:white}a:hover{color:#70ccff}h1,h2,h3{display:inline;color:#67c1f5;font-size:21px;font-weight:400;line-height:1.4}
 h2{font-size:19px}h3{font-size:17px}article:lang(zh-Hans){line-height:1.65}
+details{margin-bottom:15px}summary{cursor:pointer;color:#ffda97}
+details div{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin-top:12px;font-size:12px}
 </style>
 <nav><button onclick="show(0)">English</button><button onclick="show(1)">简体中文</button>
 <button onclick="widthToggle(this)">Mobile</button><button onclick="copyText()">Copy BBCode</button>

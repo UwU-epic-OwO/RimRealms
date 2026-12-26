@@ -14,7 +14,8 @@
 | --- | --- | --- |
 | [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077) | 加载核心的游戏补丁。 | **必需**，排在游戏本体之前。 |
 | [Vanilla Expanded Framework (VEF)](https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013) | 识别实体盾和能量护盾。盾牌大师与防护战斗风格可使用副手实体盾。 | 从 v0.3.2 起可选，排在 RimRealms 前。能量护盾不能代替实体盾。 |
-| [Combat Extended (CE)](https://steamcommunity.com/sharedfiles/filedetails/?id=2890901044) | 快速投掷使用 CE 弹道，精准攻击识别枪械，战争祭司检查弹药。勇士沿用 CE 近战暴击，法师护甲采用 CE 板甲数值，也支持伤口感染检定。 | **实验性**。建议保留默认活力减伤。弹药和弹道由 CE 处理。 |
+| [Combat Extended (CE)](https://steamcommunity.com/sharedfiles/filedetails/?id=2890901044) | 快速投掷使用 CE 弹道，精准攻击识别枪械，战争祭司检查弹药。勇士沿用 CE 近战暴击，法师护甲采用 CE 板甲数值，也支持伤口感染检定。 | **实验性**。建议保留默认活力减伤。弹药和弹道由 CE 处理。0.5.0 中先装弹再查看[符文伤害](Guild.zh-Hans.md#把魔法带回家)。 |
+| [Nice Health Tab](https://steamcommunity.com/sharedfiles/filedetails/?id=3328729902) | **0.5.0 预览。** 在医疗栏内为核心的效果面板保留空间。 | [已核对中英文界面](../Design/CoreReleaseChecks.md#v050-health-tab-compatibility)，无需 VEF。 |
 | [RPG Style Inventory Revamped](https://steamcommunity.com/sharedfiles/filedetails/?id=2478833213) | 装备栏的综合护甲显示计入法师护甲。 | 只改显示。启用 CE 时关闭此项联动。 |
 | [Giddy-Up 2 Continued](https://steamcommunity.com/sharedfiles/filedetails/?id=3674332861) | 可骑乘召唤的忠诚坐骑。符合条件的坐骑可随骑手使用迷踪步和奥术之门。[骑龙操作](#骑龙操作)。 | 能否骑乘以及禁骑区由 Giddy-Up 决定。 |
 

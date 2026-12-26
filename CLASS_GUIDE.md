@@ -60,7 +60,7 @@ Choose one free origin feat at your first character level. An improvement gives 
 - **Sharpshooter** · Every 6s, a ranged weapon hit from at least 12 cells away deals 35% more damage and bypasses armor. · +1 to DEX
 - **Skilled** · Choose three distinct new proficiencies. Their benefits grow with your level. · Origin option
 - **Speedy** · Move 25% faster. After landing a melee hit, move another 50% faster for 3s. Recharges in 6s. · +1 to DEX / CON · Move Speed +25%
-- **Tough** · Gain damage resistance for each character level, including those already earned. · Origin option
+- **Tough** · Gain 2 base vitality per character level, including levels already earned. · Origin option
 - **War Caster** · Roll twice to maintain concentration and keep the higher result. With this reaction enabled, a departing foe provokes an instant single-target cantrip instead of a melee attack. Enable autocasting on the cantrips you want to use. Melee is the fallback. · +1 to INT / WIS / CHA
 - **Magic Initiate** · Choose a Cleric, Druid or Wizard list, two cantrips and a rank 1 spell. Choose INT, WIS or CHA. Cast the spell once for free every 24 hours or use slots. Repeat with a different list. · Origin option
 - **Musician** · Play a refrain that strengthens nearby classed allies against mental breaks for 60 seconds. Recharges in six colony hours. · Social Impact +20% · Origin option
@@ -106,7 +106,7 @@ Choose one free origin feat at your first character level. An improvement gives 
 - **Boon of Skill** · Gain the benefits of every proficiency, scaling with your character level. · +1 to STR / DEX / CON / INT / WIS / CHA
 - **Boon of Spell Recall** · Restore a spent shared spell slot of rank 1–4 every minute, highest rank first. Pact slots recharge separately. · +1 to STR / DEX / CON / INT / WIS / CHA
 - **Boon of Truesight** · Every 6 seconds, reveal invisible pawns, transformed creatures and hidden metalhorrors within 16 visible cells. · +1 to STR / DEX / CON / INT / WIS / CHA · [Revisit](Design/FeatReview.md)
-- **Boon of Fortitude** · Gain the damage resistance of five extra Barbarian ranks and endure greater pain. · +1 to STR / DEX / CON / INT / WIS / CHA · Pain Shock Threshold +35%
+- **Boon of Fortitude** · Gain 35 base vitality and endure greater pain. · +1 to STR / DEX / CON / INT / WIS / CHA · Pain Shock Threshold +35%
 - **Boon of Speed** · Move twice as fast. · +1 to STR / DEX / CON / INT / WIS / CHA · Move Speed +100%
 - **Boon of Recovery** · Recover Vitality grants ten d10s for self-healing. Last Stand mends fresh wounds when downed, up to half your class hit points. Each die and Last Stand recover in 24 hours. · +1 to STR / DEX / CON / INT / WIS / CHA · Injury Healing Factor +300%, Immunity Gain Speed +75%
 - **Boon of Fate** · Once a minute, turn a failed saving throw into a success when it falls short by 10 or less. · +1 to STR / DEX / CON / INT / WIS / CHA
@@ -164,7 +164,7 @@ Shared slots recover in 24 colony hours. [Long-term summons](Guides/Companions.m
 
 ## Experience
 
-Qualifying work earns 20 XP per check up to 2000 XP a day. Recent combat earns 50 XP per check without a daily cap. Defeating an enemy also awards shared XP based on the enemy’s combat power and class level.
+Work XP scales with total character level. Each qualifying check earns 2 XP at level 1, 20 at level 11 and 36 at level 19. The daily work limit is worth 100 checks at your current level. Recent combat earns 50 XP per check without a daily cap. Defeating an enemy also awards shared XP based on the enemy’s combat power and class level.
 
 When an enemy goes down or dies, classed colonists below the level cap who exchanged blows with that enemy on the same map in the past in-game hour split the reward. An enemy pays out only once. Prisoners and player pawns give no defeat XP.
 
@@ -199,7 +199,7 @@ Armor, fighting styles, other class features and temporary powers apply separate
 
 ## Proficiency and expertise
 
-Choose one proficiency at rank 1 of your first class and rank 3 of each later class. If you already know every proficiency offered, skip the choice. All proficiencies use **total character level**, including those you just learned. Training bonuses to the same stat add together before applying the multiplier.
+Choose one proficiency at rank 1 of your first class and rank 3 of each later class. If you already know every proficiency offered, skip the choice. All proficiencies use **total character level**, including those you just learned. Speed bonuses from training add together. Trap avoidance reduces the remaining risk each time. For example, Scouting and Investigation together leave 95% times 97% of the original risk at tier 1. Hover an option for its full bonus. The displayed comparison uses the same tier on both sides and isolates the training choice.
 
 | Character level | Proficient | Expert |
 |---|---:|---:|
@@ -222,7 +222,7 @@ When loading an older save, duplicate training changes to an available proficien
 | Athletics | Carrying Capacity +5%, Mining Speed +3%, Deep Drilling Speed +3% |
 | Diplomacy | Negotiation Ability +6%, Trade Price Improvement +3% |
 | Field Engineering | Construction Speed +4%, Smoothing Speed +4% |
-| Investigation | Hunting Stealth +4%, Pawn Trap Spring Chance -4% |
+| Investigation | Research Speed +4%, Hacking Stealth +4%, Pawn Trap Spring Chance -3% |
 | Medicine | Medical Tend Quality +3%, Medical Operation Speed +3% |
 | Performance | Social Impact +6%, Global Learning Factor +3% |
 | Scholarship | Research Speed +4%, Reading Speed +4% |
@@ -554,8 +554,8 @@ When loading an older save, duplicate training changes to an available proficien
 
 | Rank | Features and effects |
 |---:|---|
-| 3 | Choose the first maneuver here and two more in Martial. Each costs one Superiority Die. Precision adds +8 accuracy and Parry blocks 24 + twice the positive DEX modifier. Auto requires 20 / 12 / 5 damage. Reactions share a 6 s lock. Other maneuvers each have a 6 s cooldown.<br>**Maneuver** · choose one<br>• Quick Toss · You hurl a pilum at an enemy within 8 cells. You need a clear line of fire.<br>Cost   ·   1 Superiority Die<br>• Parry · You guard against a melee blow for 3 seconds. You block up to 24 damage plus twice your Dexterity modifier, with a minimum of 24.<br>Cost   ·   1 Superiority Die on impact<br>• Precision Attack · You steady your next weapon attack within 10 seconds, gaining +8 accuracy. This rises to +10 at Fighter level 10 and +12 at level 18.<br>Cost   ·   1 Superiority Die when you attack<br>• Lunging Attack · You close the distance to a foe within 3 cells and make a melee attack.<br>Cost   ·   1 Superiority Die when you strike<br>**Student of War** · Build defenses and finish general labor faster. Construction Speed +15%, General Labor Speed +10% |
-| 7 | Learn the remaining maneuver. Superiority Dice increase to 5.<br>**Know Your Enemy** · Inspect a visible enemy within 16 cells to learn its current health, resistances and immunities. |
+| 3 | Choose the first maneuver here and two more in Martial. Each costs one Superiority Die. Precision adds +8 accuracy and Parry blocks 24 + twice the positive DEX modifier. Auto requires 20 / 12 / 5 damage. Reactions share a 6 s lock. Other maneuvers each have a 6 s cooldown.<br>**Maneuver** · choose one<br>• Quick Toss · You hurl a pilum at an enemy within 8 cells. You need a clear line of fire.<br>Cost   ·   1 Superiority Die<br>• Parry · You guard for 3 seconds against one sharp or blunt melee hit. Block up to 24 damage, rising to 30 at Fighter level 10 and 36 at level 18. Relentless blocks 18 instead. Add twice your positive Dexterity modifier in either case.<br>Cost   ·   1 Superiority Die on impact<br>• Precision Attack · Your next weapon attack within 10 seconds gains +8 accuracy, rising to +10 at Fighter level 10 and +12 at level 18. Relentless grants +6 instead.<br>Cost   ·   1 Superiority Die when you attack<br>• Lunging Attack · You close the distance to a foe within 3 cells and make a melee attack.<br>Cost   ·   1 Superiority Die when you strike<br>**Student of War** · Build defenses and finish general labor faster. Construction Speed +15%, General Labor Speed +10% |
+| 7 | Learn the remaining maneuver. Superiority Dice increase to 5.<br>**Know Your Enemy** · Inspect a visible enemy within 16 cells to learn its health, resistances and immunities. Reveal its subclass, feats and prepared spells in the Attributes tab. |
 | 10 | Parry now blocks 30 plus its DEX bonus. Precision Attack adds +10 accuracy.<br>**Improved Superiority** · Your superiority die grows from d8 to d10 for Parry and Precision Attack. Melee recovery is 8% faster. Melee Cooldown Factor -8% |
 | 15 | Superiority Dice increase to 6.<br>**Relentless** · When out of Superiority Dice, use a d6 for Parry or Precision Attack once every 30 seconds. |
 | 18 | Parry now blocks 36 plus its DEX bonus. Precision Attack adds +12 accuracy.<br>**Master of Maneuvers** · Land heavier blows and shorten the pause between bursts. Melee Damage Factor +22%, Ranged Cooldown Factor -15% |
@@ -860,7 +860,7 @@ When loading an older save, duplicate training changes to an available proficien
 |---:|---|
 | 3 | Cunning Action also speeds work by 30%.<br>**Fast Hands** · Halve timed equipment and item handling delays. Hack 50% faster. Hacking Speed +50%<br>**Second-Story Work** · Move faster across the map. Move Speed +8% |
 | 9 | **Supreme Sneak** · Cunning Action hides you from ordinary targeting until you attack or its effect ends. |
-| 13 | **Use Magic Device** · Once per day, fire a worn shock or insanity lance without consuming an item charge. A resisted shot still spends this daily use. You can also borrow biocoded and persona weapons without changing their bonds. Your own existing persona bond still restricts you. |
+| 13 | **Use Magic Device** · Once per day, fire a worn shock or insanity lance without consuming an item charge. A resisted shot still spends this daily use. You can also borrow biocoded and persona weapons without changing their bonds. Your own existing persona bond still restricts you. You also meet guild relic class requirements. Breaking a seal still consumes it. |
 | 17 | **Thief's Reflexes** · Entering combat after a minute of peace resets Cunning Action and Evasive Retreat’s shared cooldown. An active effect must end before you can use it again. |
 
 ### Assassin

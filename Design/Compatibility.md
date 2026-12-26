@@ -11,8 +11,8 @@ This page sets development priorities. The linked designs explore how to get the
 | Phase | Direction | What matters |
 | --- | --- | --- |
 | 1 · Ongoing | [Core maintenance](Phase1Maintenance.md) | Protect saves, make costs and outcomes clear in both languages, and balance characters, colonies and encounters together. |
-| 2 · Integrated | [Guild contracts and magic rewards](GuildQuests.md) | Give a party a reason to leave a defended colony. Test one complete expedition, including retreat and a meaningful reward choice. |
-| 3 | [Colony magic and industry](ColonyMagic.md) | Let discoveries lead to enchanting, potions, scrolls and trade. Establish the value of quest rewards before making them reproducible. |
+| 2 · Integrated on main | [Guild contracts and magic rewards](../Guides/Guild.md) | Keep contract outcomes, rescues, travel and reward choices consistent across caravans, portals and reloads. |
+| 3 | [Colony magic and industry](ColonyMagic.md) | Explore potion and scroll production, trade and supply chains. Build on the existing rune, repair and magical tool systems. |
 | 4 | Expand the roster | Consider Artificer, [additional subclasses](SubclassBacklog.md#legacy-candidates), new ancestries and [legendary creatures](CreatureDesign.md). |
 | 5 | Campaigns | Connect expeditions through factions, dungeons and planar travel. Explore a storyteller that responds to party strength and a crisis for high-level colonies. |
 | 6 · Deferred | [Optional turn-based combat](#turn-based-combat) | Revisit once Core is stable enough to test a second combat mode. |

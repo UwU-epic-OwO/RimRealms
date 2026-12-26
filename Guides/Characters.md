@@ -6,7 +6,7 @@
 
 Start with a colonist’s existing backstory, choose a first class and plan up to 20 levels across classes.
 
-[Character controls](#character-controls) · [Starting scores and world rules](#starting-scores-and-world-rules) · [Attributes](#attributes) · [Class progression](#class-progression) · [Proficiencies and expertise](#proficiencies-and-expertise) · [Base damage resistance](#base-damage-resistance) · [Character progression](#character-progression) · [In-game screenshots](#in-game-screenshots)
+[Character controls](#character-controls) · [Starting scores and world rules](#starting-scores-and-world-rules) · [Attributes](#attributes) · [Build plans](#build-plans) · [Class progression](#class-progression) · [Proficiencies and expertise](#proficiencies-and-expertise) · [Base damage resistance](#base-damage-resistance) · [Character progression](#character-progression) · [In-game screenshots](#in-game-screenshots)
 
 ## Character controls
 
@@ -36,6 +36,22 @@ Open **RimRealms rules** on that page or **Options → Mod settings → RimRealm
 - Choose a sheet theme in the same settings. **Moonrise** is the default. **Ember** uses a sunset citadel and bronze trim. **Classic** keeps RimWorld's plain dark panels. Change individual pawns from their sheet, overview, planner or spellbook. Default follows the global choice.
 - Major effects improve at even scores. STR 14 and 15 both grant +28% melee damage, while STR 16 grants +48%. Minor effects such as carrying capacity improve at every point. Existing saves keep their rolled abilities and use the new effect schedules.
 
+## Build plans
+
+**Core 0.5.0 preview.** To use a saved colony preset, select one or more workers on the map → **Assign build** → pick the preset. Check the eligible count before clicking. This replaces future plans for matching pawns and turns on auto-level. Existing levels and choices stay intact. Incompatible pawns and recruits with an unresolved rebuild are skipped.
+
+![The Assign build command and a shared preset](../Design/Workshop/Showcase/Assign-EN.gif)
+
+### Save your first preset
+
+1. Open **Classes** or **Level up**. Click a future class feature and choose **Plan to level**. Complete the required choices inline. Planning spends no XP.
+2. Open **Build plans**. Review the class sequence and feats, queue ability points and rank spells by priority. Preparation still follows class limits. Name and save the preset for this colony.
+3. New plans auto-level by default, including the free first level. Later levels require earned XP. The pawn must be awake, undrafted, in normal form and free to act. If a choice becomes invalid, revise the plan. Banked XP stays available.
+
+![Timeline, inline choices, points and spell priorities](../Design/Workshop/Showcase/Planner-EN.gif)
+
+Open **RimRealms guide → XP and build plans** for a reminder in game. Try your build on a training dummy under **Architect → Security**. Practice spends resources, awards no class XP and can send stray shots past the dummy.
+
 ## Class progression
 
 Select an eligible humanlike colonist or colony slave on a map and use **Choose class**. The first level is free. Choose training and any class-specific options. Confirm to keep the level permanently. Later levels default to the last class. Use **Change class** to multiclass. A new class gains its own training at rank 3.
@@ -48,7 +64,7 @@ Select an eligible humanlike colonist or colony slave on a map and use **Choose 
 - Open **Class features → [Feats, styles & retraining](../Screenshots/Retraining.png)** to change training, styles, individual feature choices, feats and boons for free while undrafted and out of combat for 60 seconds. You can refund ordinary ASI points and reallocate them on the attribute sheet. Class ranks and subclasses stay fixed.
 - Battle Medic tends one fresh injury using one carried dose allowed by the patient's care policy. Durable improves natural healing. Neither uses Hit Dice. No furniture or special rest job is required.
 - See [all feat effects](../CLASS_GUIDE.md#feats-and-epic-boons) and the [revisit list](../Design/FeatReview.md) for adaptations awaiting further work.
-- Every 250 ticks, qualifying work grants 20 XP up to 2,000 per day. Recent hostile combat grants 50 XP instead, without a daily limit. Defeat XP is also uncapped. Hover the level crest for daily totals and the latest split. The [advancement table](../CLASS_GUIDE.md#experience) reaches level 20 at 355,000 XP. In developer mode use **DEV +level XP** for accelerated testing.
+- In the 0.5.0 preview, qualifying work pays every 250 ticks. Each check earns 2 XP at level 1, 20 at level 11 and 36 at level 19. The daily limit equals 100 checks at your current level. Recent hostile combat grants 50 XP instead, without a daily limit. Defeat XP is also uncapped. Hover the level crest for daily totals and the latest split. The [advancement table](../CLASS_GUIDE.md#experience) reaches level 20 at 355,000 XP. In developer mode use **DEV +level XP** for accelerated testing.
 - Active powers appear as pawn commands. Wild Shape replaces the visible body, portrait, physical scores and attacks. [Transformation rules and available bodies](../Design/Transformations.md). Most passive features translate directly into vanilla stat modifiers. [Hostile adventurers](Combat.md#hostile-adventurers) can use class powers in eligible raids.
 
 [First class](../Screenshots/ChooseClass.png) · [Subclass](../Screenshots/Subclass.png) · [Maneuver](../Screenshots/Maneuver.png) · [Spend points](../Screenshots/SpendPoints.png) · [Overview](../Screenshots/ClassOverview.png) · [Level 20](../Screenshots/Level20.png) · [Compare classes](../Screenshots/ClassPaths.png)
@@ -59,7 +75,7 @@ Open **Attributes → Proficiencies** to review all eleven proficiencies, live b
 
 Older saves retain levels, banked full levels and fractional progress to the next level. Legacy duplicate training is replaced by the first unused option for that class where possible. Old expertise picks convert to the first eligible learned proficiency. Keep a backup before migrating.
 
-[Proficiencies](../Screenshots/Proficiencies.png) · [Expertise](../Screenshots/Expertise.png) · [XP and Cassandra estimates](../DESIGN.md#combat-xp-and-cassandra-classic)
+[Proficiencies](../Screenshots/Proficiencies.png) · [Expertise](../Screenshots/Expertise.png) · [Current XP thresholds](../CLASS_GUIDE.md#experience)
 
 ## Base damage resistance
 
@@ -67,7 +83,7 @@ Hover over **Vitality** on the character sheet for current and maximum values, t
 
 | Value | What changes it |
 | --- | --- |
-| Base vitality | Start at 50. Add class HP and the Constitution modifier for each level, with at least one point per level. Include Tough and Fortitude once. Unclassed pawns count the modifier once. Neutral mode suppresses this modifier. |
+| Base vitality | Start at 50. Add class HP and the Constitution modifier for each level, with at least one point per level. Tough adds 2 per character level. Boon of Fortitude adds 35 once. Unclassed pawns count the modifier once. Neutral mode suppresses this modifier. |
 | Default damage taken | Multiply by **50 ÷ base vitality**. Armor and other protections apply separately. An injured pawn retains the same reduction. |
 | Current vitality | Multiply base vitality by the original body’s native health scale and remaining health fraction. Round up, minimum 1. A transformation uses its own remaining pool. Temporary HP does not raise spell thresholds. |
 

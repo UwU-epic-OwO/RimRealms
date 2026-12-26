@@ -18,6 +18,18 @@ What if your RimWorld colony was also your D&D party? Give your cook a spellbook
 
 **Playing with other mods?** Core infers bonuses from modded backstories and animal stats. The [compatibility tables](Guides/Compatibility.md) list dedicated integrations, including [race powers](Guides/Compatibility.md#race-powers), [creatures](Guides/Compatibility.md#dragons-and-monster-packs) and [combat equipment](Guides/Compatibility.md#combat-and-equipment).
 
+## Core 0.5.0 preview on main
+
+**One plan for a whole shift.** Select one or more workers → **Assign build** → choose a saved colony preset. The first level is free. The plan waits for earned XP after that. [Make a preset](Guides/Characters.md#build-plans)
+
+![Two eligible workers sharing the Battlemage preset](Design/Workshop/Showcase/Assign-EN.gif)
+
+**Take a contract.** Spend 25 wood on a guild notice board, raid a ruined keep and bring a survivor home. [The Adventurers’ Guild](Guides/Guild.md) is part of Core. [Bestiary expeditions](Guides/Bestiary.md#caravan-expeditions) are separate.
+
+![The Fallen Champion contract at the guild board](Design/Workshop/Gallery/05b-Guild.jpg)
+
+These features are in the development build. Check the [published downloads](https://github.com/UwU-epic-OwO/RimRealms/releases/latest) for the version you have. In game, search **RimRealms guide** for a spell, command or quest.
+
 ## Returning to a colony?
 
 | What changed in 0.4.x | Where to look |
@@ -31,7 +43,7 @@ What if your RimWorld colony was also your D&D party? Give your cook a spellbook
 ## Your first colony
 
 1. **Install Core.** Back up your save and follow the [manual installation instructions](Guides/Development.md#manual-installation). Load Harmony, RimWorld Core, then RimRealms. Restart the game.
-2. **Choose a class.** Select a colonist and open **Attributes → Choose class**. Your first level is free. Work and combat earn XP. Mix 12 classes across 20 levels. Choose from [70 subclasses](CLASS_GUIDE.md).
+2. **Choose a class.** Select a colonist on the map and click **Choose class**. Your first level is free. Work and combat earn XP. Mix 12 classes across 20 levels. Choose from [70 subclasses](CLASS_GUIDE.md).
 3. **Prepare for a raid.** Choose spells while undrafted. In battle, open **Martial**, **Spells** or **Reactions** beside Draft. Right-click a supported ability to set when it fires automatically.
 
 | Explore Core | What you'll find |
@@ -49,7 +61,7 @@ Combat Extended support is experimental. The [appearance mods in the trailer](De
 
 The [latest GitHub release](https://github.com/UwU-epic-OwO/RimRealms/releases/latest) includes Core and two optional downloads. [Ancestries](Guides/Ancestries.md) adds playable lineages and mixed heritage with Biotech. [Bestiary](Guides/Bestiary.md) adds monsters, dragons and expeditions.
 
-Core maintenance continues alongside planning for [guild contracts and quest rewards](Design/GuildQuests.md). Guild contracts are a proposal for Phase 2. Bestiary’s [existing expeditions](Guides/Bestiary.md#caravan-expeditions) are playable today.
+[Guild contracts and magic items](Guides/Guild.md) · [Raid casters and field medicine](Guides/Combat.md#hostile-adventurers) · [Tiny Hut](Guides/Travel.md#tiny-hut)
 
 [Core roadmap](Design/Compatibility.md#core-roadmap) · [Build and test](Guides/Development.md) · [Release checks](Design/CoreReleaseChecks.md)
 

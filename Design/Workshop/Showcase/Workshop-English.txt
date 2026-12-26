@@ -3,41 +3,49 @@
 Eight raiders. One charge rifle. When [b]Time Stop[/b] ends, every shot takes flight at once.
 
 [b]RimRealms – Dungeons & Drop Pods[/b] brings real-time D&D to RimWorld. Your doctor can heal across a firing line. Your miner can turn into a bear and hold the door.
-[b]12 classes • 70 subclasses • 20 levels • 364 spellbook entries[/b]
+[b]12 classes • 70 subclasses • 20 levels • 360+ spells[/b]
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] → RimWorld 1.7 → RimRealms Core · No DLC required · English / 简体中文
 [url=https://youtu.be/KJo929rToOY]Watch the trailer[/url] · [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/README.md]Player guides[/url]
 
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/build.png[/img]
-Select a colonist → [b]Attributes → Choose class[/b]. Level one is free. Work and combat earn XP.
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Character-Builder.gif[/img]
-Your colonists keep their skills, passions and backstories. Roll their six ability scores, swap two rolls or spend points. Hover over a backstory to see its bonuses.
+[b]Two miners. One Battlemage build.[/b]
+Select one or more workers → [b]Assign build[/b] → pick a saved colony preset.
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/899a39dfe97adb9b087812a0152899192107a298/Design/Workshop/Showcase/Assign-EN.gif[/img]
+The preset replaces future plans for matching pawns. They follow your class choices, feats, point allocations and spell priorities. They keep every level they’ve earned. Incompatible recruits are skipped.
 
-[b]Your Fighter just took a level in Wizard.[/b] Preview the path to level 20, pick feats and mix classes as you go. You can retrain feats for free between fights. Class levels and subclasses stay fixed.
+[b]Make your own preset[/b]
+In Classes or Level up, click a future feature → [b]Plan to level[/b]. Fill in just the required choices right there. Open [b]Build plans[/b] to allocate points, prioritize spells and save the build.
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/899a39dfe97adb9b087812a0152899192107a298/Design/Workshop/Showcase/Planner-EN.gif[/img]
+Auto-level starts on. Level one is free. Later levels need earned XP from work, combat or quests. The plan waits until your pawn is awake, undrafted, in normal form and able to act.
+
+[h2]The Adventurers’ Guild · New in Core 0.5.0[/h2]
+[b]A fallen champion holds a ruined keep.[/b] A Cleric and a Ranger guard him. Can you get the prisoner out too?
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/899a39dfe97adb9b087812a0152899192107a298/Design/Workshop/Showcase/Guild-EN.gif[/img]
+Build a [b]guild notice board[/b] for 25 wood under Architect → Misc. Go by caravan or portal. You have 18 days to win and get a survivor home. Claim silver and choose a magic item. Rescue the prisoner to unlock [b]Dawn Oath[/b] as a reward option.
+
+At 20 reputation, hunt a lich. He’ll be back two hours after you kill him. Destroy his phylactery to keep him dead.
+
+Prefer to explore? Ask for [b]Dungeon maps[/b]. Dodge traps, loot chests and take the glowing stairs home. Use a rune to enchant your rifle or paint a blueprint into existence with Marvelous Pigments. [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/Guild.md]Guild guide[/url]
 
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/battle.png[/img]
-[b]The raiders brought a Cleric.[/b] Outside small raids, about one in five eligible raiders gets a class by default. Recruit her and she keeps her level.
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Spellbook-and-Commands.gif[/img]
-[b]On the front line[/b] use Action Surge for another melee strike, or send a Shadow Monk through their own smoke with Shadow Step. Open [b]Reactions[/b] to choose which defenses to enable.
+[b]Their healer is still alive.[/b] Enemy casters are rarer and cost more raid points. Support casters can heal out of sight of your squad. A Cleric or Druid with [b]Revivify[/b], a slot and 300 silver in their pack can bring back a fallen ally.
 
-[b]Behind the line[/b] a level 1 Cleric can prepare four leveled spells. Take Cure Wounds for hands-on work and Healing Word to reach someone across the barricades. Prepare while undrafted. Right-click an ability to set auto-cast.
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/899a39dfe97adb9b087812a0152899192107a298/Design/Workshop/Showcase/Psychic-Scream.gif[/img]
+[b]Psychic Scream[/b] hits a crowd. Psychic damage builds up as brain trauma. At 100% it can knock someone out. The trauma fades naturally.
 
-Each spell slot has its own timer. Ordinary slots take 24 colony hours, Warlock pact slots take six. Your caster needs to be awake and rested to recover them.
-
+Prepare spells while undrafted. Right-click a supported ability to set auto-cast. Use [b]Reactions[/b] to choose when to defend.
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Power-Word-Kill.gif[/img]
 [b]Power Word Kill[/b] checks the target’s current form. At 100 vitality or less, the scythe is fatal.
 
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/colony.png[/img]
-Nobody wants to haul? Cast [b]Unseen Servant[/b] as a ritual. Ten seconds buys you a helper who hauls, cleans and puts out fires without spending a spell slot.
+[b]No spare bed?[/b] Cast [b]Tiny Hut[/b] on two clear cells. Undraft a pawn and right-click the starry tent. The canopy hides the sleeper. Their bed at home stays theirs.
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/899a39dfe97adb9b087812a0152899192107a298/Design/Workshop/Gallery/09b-Tiny-Hut.jpg[/img]
 
-Gather the ingredients. [b]Fabricate[/b] finishes the bill. Quality still depends on your crafter.
+Set a bill and allow the materials. [b]Fabricate[/b] gathers the ingredients and completes a work phase. Quality still depends on your crafter.
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Fabricate.gif[/img]
 
-[b]A colonist is bleeding out across the river.[/b] Open an Arcane Gate to a visible spot up to 36 cells away. Send the rescuer through and bring the patient back before the gate closes.
+[b]Someone is bleeding out across the river.[/b] Open an Arcane Gate. Send the rescuer through and bring the patient back.
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/81e9273613b5e7f27415c627b509e5d58b68e089/Design/Workshop/Media/gate.gif[/img]
-
-Going on a caravan? Leave a [b]Clone[/b] at home in case you die on the road.
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/81e9273613b5e7f27415c627b509e5d58b68e089/Design/Workshop/Showcase/Clone-and-Simulacrum.gif[/img]
-[b]Simulacrum[/b] copies your skills. Draft the double to cast some of your prepared spells. Choose carefully. Its six spell points have to last a lifetime.
 
 [h2]Optional expansions[/h2]
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860654172]Ancestries[/url] · [b]Requires Biotech.[/b] Nine inheritable xenotypes. A child can inherit the scales without the fire breath.
@@ -61,6 +69,7 @@ Want to play a monster? Search [b]Shapechange[/b] for Menagerie or Alpha Animals
 
 [h2]FAQ[/h2]
 [b]CE? Yes![/b]
+[b]Where do I start?[/b] Select a colonist → Choose class. Open RimRealms guide and search for “build plans”.
 [b]Mid-save?[/b] Yes. Back up first. Restore that backup to uninstall.
 [b]VEF?[/b] Optional. Load it before Core.
 [b]Classed raids?[/b] Toggle in World rules → World & creatures.

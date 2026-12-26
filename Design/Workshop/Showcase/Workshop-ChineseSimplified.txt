@@ -3,41 +3,49 @@
 八个袭击者，一把电荷步枪。[b]时间停止[/b]结束的瞬间，所有子弹一起飞向敌人。
 
 [b]RimRealms · 地下城与空投舱[/b]让你在《环世界》里实时玩《龙与地下城》。医生隔着火线救人，矿工变成熊堵门。
-[b]12 个职业 · 70 个子职 · 20 级 · 法术书 364 项[/b]
+[b]12 个职业 · 70 个子职 · 20 级 · 360 多项法术[/b]
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] → RimWorld 1.7 → RimRealms Core · 无需 DLC · 简体中文 / English
 [url=https://youtu.be/KJo929rToOY]预告片[/url] · [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/QuickStart.zh-Hans.md]中文入门[/url] · 交流 QQ 群 177795546
 
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/build.png[/img]
-选中小人 → [b]属性 → 选择职业[/b]。第一级免费，干活、打仗都赚经验。
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Character-Builder.gif[/img]
-小人保留原有的技能、热情和背景故事。开局时，六项属性可以掷骰、交换数值，也可以自己购点。鼠标悬停在背景故事上，就能看到额外加值。
+[b]两个矿工，一套战法师预设。[/b]
+选中一人或多人 → [b]套用预设[/b] → 选择保存好的殖民地预设。
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/899a39dfe97adb9b087812a0152899192107a298/Design/Workshop/Showcase/Assign-ZH.gif[/img]
+预设会替换符合条件的小人的后续规划，按预设选职业、选专长、加点、安排备法。已有等级保留，条件不符的新成员自动跳过。
 
-[b]前排战士升了一级，决定去学魔法。[/b]升级时可以兼职，也能提前查看一路到 20 级的职业路线。脱离战斗后可以免费重选专长，但不能更改职业等级和子职。
+[b]想自己配一套？[/b]
+打开「职业」或「升级」，点选未来的职业特性 → [b]规划至 × 级[/b]。在当前页面填完必选项，再到[b]成长规划[/b]分配属性点、排列法术优先级、保存预设。
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/899a39dfe97adb9b087812a0152899192107a298/Design/Workshop/Showcase/Planner-ZH.gif[/img]
+新规划默认开启自动升级，第一级免费。之后得靠干活、战斗或完成委托赚经验。小人清醒、解除征召、恢复原形且能行动时，规划才会执行。
+
+[h2]冒险者公会 · 核心 0.5.0 新增[/h2]
+[b]堕落的勇士占据了一座废堡。[/b]一名牧师和一名游侠替他守门。打赢这仗，还能把囚犯救出来吗？
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/899a39dfe97adb9b087812a0152899192107a298/Design/Workshop/Showcase/Guild-ZH.gif[/img]
+在「建筑规划 → 杂项」花 25 木材建造[b]公会公告板[/b]。派远行队或走传送门。从接下委托起，你有 18 天打赢并让至少一名幸存队员回家。领取白银，再挑一件魔法物品。救出囚犯，还能选[b]黎明誓约[/b]。
+
+声望达到 20，就能去猎杀巫妖。杀了他，两小时后他又爬起来了。想让他彻底安息，得摧毁命匣。
+
+想自由探险？在公告板选择[b]地牢地图[/b]，绕开陷阱、搜刮宝箱，走发光的楼梯回家。用符文给步枪附魔，或用奇妙颜料把蓝图画成建筑。[url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/Guild.zh-Hans.md]公会指南[/url]
 
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/battle.png[/img]
-[b]袭击者带了个牧师。[/b]除小规模袭击外，符合条件的袭击者默认有 20% 的概率获得职业。招募这位牧师，她的等级照留。
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Spellbook-and-Commands.gif[/img]
-[b]前排[/b]的战士可以用「动作如潮」补上一记近战攻击，暗影武僧也能自己放烟，再用「暗影步」穿过烟幕。打开[b]反应[/b]，选择要启用的防御能力。
+[b]对面的牧师还活着。[/b]敌方施法者更少，消耗的袭击点数更高。即使看不见你的人，敌方辅助也能治疗队友。备好[b]回生术[/b]的牧师或德鲁伊还能消耗一个法术位和随身携带的 300 白银，复活刚阵亡的同伴。
 
-[b]后排[/b]的 1 级牧师就能准备 4 个有环阶的法术。队友就在身边，用「疗伤术」。队友在沙袋另一头受了伤？用「治愈真言」隔空救急。解除征召后打开法术书备法，右键技能可设置自动施放。
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/899a39dfe97adb9b087812a0152899192107a298/Design/Workshop/Showcase/Psychic-Scream.gif[/img]
+[b]心灵尖啸[/b]能同时击中一群敌人。心灵伤害会在大脑累积心灵创伤，达到 100% 时可能昏迷。创伤会自然消退。
 
-法术位各自计时。普通法术位用掉后要等 24 个游戏小时，邪术师的契约法术位只需 6 小时。时间到了，施法者还得清醒、休息充足才能恢复。
-
+解除征召后打开法术书备法。右键技能设置自动施放，在[b]反应[/b]里选择何时防御。
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Power-Word-Kill.gif[/img]
 [b]律令死亡[/b]看的是当前形态的活力。只剩 100 点或更少？一镰毙命。
 
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/colony.png[/img]
-没人肯搬东西？用仪式施放[b]隐形仆役[/b]。花十秒钟，省下一个法术位，家里还多了个会搬运、打扫和灭火的帮手。
+[b]今晚没床睡？[/b]找两格空地施放[b]微型小屋[/b]。解除征召后右键点击小屋，睡着的小人就藏进了星空帐篷，家里的床位照样保留。
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/899a39dfe97adb9b087812a0152899192107a298/Design/Workshop/Gallery/09b-Tiny-Hut.jpg[/img]
 
-备齐原料，[b]鬼斧神工[/b]瞬间完成订单。品质还得看工匠的手艺。
+在工作台下单，允许使用原料。[b]鬼斧神工[/b]会收集原料并完成一个工作阶段。品质还得看工匠的手艺。
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Fabricate.gif[/img]
 
-[b]河对岸有人倒下了。[/b]在视野内最远 36 格处打开「奥术之门」，让救援者穿过去，赶在关门前把伤员背回来。
+[b]河对岸有人倒下了。[/b]打开「奥术之门」，让救援者穿过去，把伤员背回来。
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/81e9273613b5e7f27415c627b509e5d58b68e089/Design/Workshop/Media/gate.gif[/img]
-
-出远门前在家安放[b]克隆术[/b]容器。万一死在半路，还能在家醒来。
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/81e9273613b5e7f27415c627b509e5d58b68e089/Design/Workshop/Showcase/Clone-and-Simulacrum.gif[/img]
-[b]拟像术[/b]能复制你的技能。征召拟像后，它还能施放你准备的部分法术。省着点用，它一辈子只有 6 点施法点数。
 
 [h2]可选扩展[/h2]
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860654172]族裔[/url] · [b]需要生物科技。[/b]九种可遗传异种。孩子继承了鳞片，未必会喷火。
@@ -61,6 +69,7 @@
 
 [h2]FAQ[/h2]
 [b]CE？支持！[/b]
+[b]从哪儿开始？[/b] 选中小人 → 选择职业。打开「RimRealms 游戏指南」搜索「升级规划」。
 [b]老档？[/b] 能加，先备份。卸载请回档。
 [b]VEF？[/b] 可选，排在核心前面。
 [b]不想让敌人有职业？[/b] 在世界规则 → 世界与生物里关闭。
