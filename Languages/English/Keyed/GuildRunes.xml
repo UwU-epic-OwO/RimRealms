@@ -28,7 +28,7 @@
   <RR_Gear_Recover>Recover {0} from {1}</RR_Gear_Recover>
   <RR_Gear_Recovered>Recovered {0} from {1}.</RR_Gear_Recovered>
   <RR_Gear_Magic>Weapon attacks count as magical against physical resistances.</RR_Gear_Magic>
-  <RR_Gear_Burst>Bonus damage is shared between shots and pellets.</RR_Gear_Burst>
+  <RR_Gear_Burst>This weapon adds up to {0}% per projectile.</RR_Gear_Burst>
   <RR_Gear_Busy>No colonist can reach and reserve both items.</RR_Gear_Busy>
   <RR_Gear_Unavailable>Allow the item and wait for it to be free.</RR_Gear_Unavailable>
   <RR_Gear_None>No compatible equipment</RR_Gear_None>

@@ -1,6 +1,5 @@
 using System;
 using System.Linq;
-using System.Reflection;
 using System.Runtime.CompilerServices;
 using HarmonyLib;
 using RimWorld;
@@ -20,25 +19,27 @@ internal sealed class GuildWeaponHit
         internal string effect;
         internal int level;
         internal bool magic;
-        internal float scale=1;
+        internal float rate;
         public void ExposeData(){
             Scribe_References.Look(ref weapon,"weapon");
             Scribe_Defs.Look(ref stuff,"stuff");
             Scribe_Values.Look(ref effect,"effect");
             Scribe_Values.Look(ref level,"level");
             Scribe_Values.Look(ref magic,"magic");
-            Scribe_Values.Look(ref scale,"scale",1f);
+            Scribe_Values.Look(ref rate,"rrRate");
+            if(Scribe.mode==LoadSaveMode.PostLoadInit && rate<=0)rate=Rate(weapon);
         }
     }
     static readonly ConditionalWeakTable<Thing,Shot> shots=new();
-    static readonly FieldInfo pellets;
+    internal static float Rate(ThingWithComps weapon)=>
+        weapon?.TryGetComp<CompEquippable>()?.PrimaryVerb?.verbProps?.burstShotCount>1 ? .2f : .4f;
     [ThreadStatic] static GuildWeaponHit active;
     GuildWeaponHit previous;
     IDisposable scope;
     Pawn attacker,victim;
     GuildEnchantment gear;
     bool critical;
-    float scale;
+    float rate;
 
     static GuildWeaponHit(){
         var h=new Harmony("rimrealms.guild.weapon");
@@ -58,8 +59,6 @@ internal sealed class GuildWeaponHit
         }
         Flight(typeof(Projectile));
         if(!ModsConfig.IsActive("CETeam.CombatExtended"))return;
-        var props=AccessTools.TypeByName("CombatExtended.ProjectilePropertiesCE");
-        pellets=props?.GetField("pelletCount");
         Flight(AccessTools.TypeByName("CombatExtended.ProjectileCE"));
     }
 
@@ -75,11 +74,8 @@ internal sealed class GuildWeaponHit
            __instance is ArcaneBolt || shots.TryGetValue(__instance,out _))return;
         var gear=w.TryGetComp<GuildEnchantment>();
         bool magic=gear?.level>0 || !string.IsNullOrEmpty(gear?.effect) || MagicalDamage.IsMagicWeapon(p,w);
-        int burst=w.TryGetComp<CompEquippable>()?.PrimaryVerb?.verbProps?.burstShotCount??1;
-        var props=__instance.def.projectile;
-        int count=pellets?.DeclaringType.IsInstanceOfType(props)==true && pellets.GetValue(props) is int n?n:1;
         shots.Add(__instance,new Shot{weapon=w,stuff=w.Stuff,effect=gear?.effect,level=gear?.level??0,
-            magic=magic,scale=1f/(Math.Max(1,burst)*Math.Max(1,count))});
+            magic=magic,rate=Rate(w)});
     }
 
     internal static void RecordCritical(Pawn attacker,Pawn victim){
@@ -94,13 +90,13 @@ internal sealed class GuildWeaponHit
         GuildEnchantment gear;
         bool magic;
         ThingDef stuff;
-        float scale=1f;
+        float rate=0;
         if(CombatConversions.GuildShot(victim,attacker,__0) is Thing projectile){
             if(!shots.TryGetValue(projectile,out var shot))return;
             gear=shot.effect==null && shot.level==0?null:new GuildEnchantment{parent=shot.weapon,effect=shot.effect,level=shot.level};
             stuff=shot.stuff;
             magic=shot.magic;
-            scale=shot.scale;
+            rate=shot.rate;
         }else{
             var weapon=attacker.equipment?.Primary;
             if(__0.Def.isRanged || weapon?.def!=__0.Weapon || attacker.Map!=victim.Map ||
@@ -113,7 +109,7 @@ internal sealed class GuildWeaponHit
         // Even an ordinary, stuffless shot must override buffs gained during flight.
         if(!magic && stuff==null && !__0.Def.isRanged && !__0.Weapon.IsRangedWeapon)return;
         if(gear?.level>0)__0.SetAmount(__0.Amount*(1+.05f*gear.level));
-        __state=active=new GuildWeaponHit{attacker=attacker,victim=victim,gear=gear,scale=scale,previous=active,
+        __state=active=new GuildWeaponHit{attacker=attacker,victim=victim,gear=gear,rate=rate,previous=active,
             scope=MagicalDamage.Impact(victim,attacker,__0.Def,magic,stuff)};
     }
 
@@ -122,7 +118,7 @@ internal sealed class GuildWeaponHit
         if(x==null || string.IsNullOrEmpty(x.gear?.effect) || x.gear.effect=="Ember" ||
            __result==null || __result.totalDamageDealt<=0 || __result.deflected ||
            x.victim.Dead || !x.victim.Spawned)return;
-        GuildWeapons.Contact(x.attacker,x.victim,__0,x.gear,x.scale,x.critical);
+        GuildWeapons.Contact(x.attacker,x.victim,__0,x.gear,x.rate,x.critical,__result.totalDamageDealt);
     }
     static void End(GuildWeaponHit __state){
         if(__state==null)return;

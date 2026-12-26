@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 using HarmonyLib;
 using RimWorld;
 using Verse;
@@ -33,24 +34,35 @@ internal static class GuildWeapons
         if(__0 is GuildWound {treated:false})__result=false;
     }
 
+    // At most one attempt per target per second, even on a failed roll.
+    sealed class Attempts { internal int fire,execution; }
+    static readonly ConditionalWeakTable<Pawn,Attempts> attempts=new();
+    static bool Attempt(Pawn target,bool fire,float chance){
+        var state=attempts.GetOrCreateValue(target);
+        ref int next=ref (fire ? ref state.fire : ref state.execution);
+        int now=GenTicks.TicksGame;
+        if(now<next)return false;
+        next=now+60;
+        return Rand.Chance(chance);
+    }
+
+    internal static float RangedBonus(float dealt,float rate)=>Math.Min(12f,dealt*rate);
+
     // The outer weapon hit has already penetrated. These are individual, typed
     // riders like Blessed Strikes. No weapon on the rider means no further procs.
-    internal static void Contact(Pawn attacker,Pawn victim,DamageInfo hit,GuildEnchantment gear,float scale,bool critical){
+    internal static void Contact(Pawn attacker,Pawn victim,DamageInfo hit,GuildEnchantment gear,float rate,bool critical,float dealt){
         if(gear?.effect==null || victim==null || victim.Dead || !victim.Spawned ||
-            attacker==null || victim==attacker || scale<=0 || hit.Amount<=0)return;
+            attacker==null || victim==attacker || dealt<=0 || hit.Amount<=0)return;
         float Extra(int amount,DamageDef def){
-            // Integer wounds with stochastic rounding keep a swarm of pellets
-            // from each dealing a minimum of one point of magical damage.
-            float budget=amount*scale;
-            int points=(int)budget;
-            if(budget>points && Rand.Chance(budget-points))points++;
-            if(points<=0)return 0;
+            // Use the physical damage that got through, once per projectile.
+            // Melee keeps its fixed values. Leave fractional damage to RimWorld.
+            float points=rate>0 ? RangedBonus(dealt,rate) : amount;
             return victim.TakeDamage(new DamageInfo(def,points,.2f,-1,attacker,
                     hit.HitPart!=null && !victim.health.hediffSet.PartIsMissing(hit.HitPart)?hit.HitPart:null)).totalDamageDealt;
         }
         switch(gear.effect){
             case "FlameTongue":
-                if(Extra(6,DefDatabase<DamageDef>.GetNamed("RR_RiderFire"))>0 && victim.Spawned && !victim.Dead && Rand.Chance(.15f*scale))
+                if(Extra(6,DefDatabase<DamageDef>.GetNamed("RR_RiderFire"))>0 && victim.Spawned && !victim.Dead && Attempt(victim,true,.15f))
                     FireUtility.TryAttachFire(victim,.35f,attacker);
                 break;
             case "FrostBrand":
@@ -63,7 +75,7 @@ internal static class GuildWeapons
                 if(!Creatures.Of(victim).Is(CreatureType.Undead|CreatureType.Fiend))break;
                 var radiant=DefDatabase<DamageDef>.GetNamed("RR_RiderRadiant");
                 if(Extra(10,radiant)>0 && victim.Spawned && !victim.Dead &&
-                    victim.health.summaryHealth.SummaryHealthPercent<=.2f && Rand.Chance(.25f*scale))
+                    victim.health.summaryHealth.SummaryHealthPercent<=.2f && Attempt(victim,false,.25f))
                     victim.Kill(new DamageInfo(radiant,1,0,-1,attacker));
                 break;
             case "LifeStealing":

@@ -83,7 +83,7 @@ public sealed class GuildEnchantment : ThingComp
         if(ember)lines.Add("RR_EmberEffect".Translate());
         else if(Recover(false) is ThingDef rune)lines.Add(rune.description);
         if(weapon)lines.Add("RR_Gear_Magic".Translate());
-        if(parent.def.IsRangedWeapon && effect!=null && effect!="Warning")lines.Add("RR_Gear_Burst".Translate());
+        if(parent.def.IsRangedWeapon && effect!=null && effect!="Warning")lines.Add("RR_Gear_Burst".Translate((int)(100*GuildWeaponHit.Rate(parent))));
         if(readyAt>0 && readyAt>GuildLedger.Now)lines.Add("RR_Gear_Cooldown".Translate((readyAt-GuildLedger.Now).ToStringTicksToPeriod()));
         return string.Join("\n",lines);
     }

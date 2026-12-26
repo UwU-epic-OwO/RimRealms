@@ -30,10 +30,10 @@ internal static class GuildWeaponChecks
         var fiend=SummonedPawn.BindSpirit(attacker,"fiend",Cell());
         var gear=new GuildEnchantment();
         float Pool(Pawn p,bool shield=false)=>p.GetComp<OriginComp>().RunePool(shield);
-        void Strike(string effect,Pawn target,float scale=1,bool crit=false){
+        void Strike(string effect,Pawn target,float rate=0,bool crit=false){
             gear.effect=effect;
             var hit=new DamageInfo(DamageDefOf.Cut,1,0,-1,attacker,target.RaceProps.body.corePart);
-            GuildWeapons.Contact(attacker,target,hit,gear,scale,crit);
+            GuildWeapons.Contact(attacker,target,hit,gear,rate,crit,15);
         }
         try{
             var now=GenTicks.TicksGame;
@@ -69,8 +69,10 @@ internal static class GuildWeaponChecks
             Strike("Disruption",foe);
             Strike("LifeStealing",foe);
             check(Pool(foe)==before,"Specialized runes skip ordinary targets and non-crits");
-            Strike("FlameTongue",foe,.5f);
-            check(Pool(foe)==before-3,"Half of Flame Tongue's budget reaches the target");
+            check(GuildWeapons.RangedBonus(100,.4f)==12 && GuildWeapons.RangedBonus(100,.2f)==12 &&
+                GuildWeapons.RangedBonus(1,.2f)==.2f,"Projectile ceiling and fractional damage");
+            Strike("FlameTongue",foe,.2f);
+            check(Pool(foe)==before-3,"A 15 damage burst hit adds 3 fire damage");
             before=Pool(foe);
             Strike("FrostBrand",foe);
             check(Pool(foe)==before-4,"Frost Brand deals cold damage");
@@ -100,7 +102,7 @@ internal static class GuildWeaponChecks
                     "Wounding resists natural healing and accepts ordinary care");
                 wound?.Tended(.7f,1,0);
                 check(wound!=null && wound.CanHealNaturally(),"One treatment breaks the curse");
-                Strike("LifeStealing",patient,1,true);
+                Strike("LifeStealing",patient,crit:true);
                 check(Pool(attacker)>0 && patient.health.hediffSet.hediffs.Any(h=>h.def.defName=="RimRealms_Withering"),
                     "Critical Life Stealing drains a living enemy and grants temporary HP");
             }finally{ if(!patient.Destroyed)patient.Destroy(); }
