@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <RR_Contagion.label>法术热病</RR_Contagion.label>
+  <RR_PsychicTrauma.label>心灵创伤</RR_PsychicTrauma.label>
+  <RR_PsychicTrauma.description>心灵伤害会扰乱心智，却不会损伤脑组织。连续受击会引发疼痛、限制意识水平，严重时可导致昏迷。活力越高，创伤累积越慢。创伤会自然消退，每六小时降低 100 个百分点。</RR_PsychicTrauma.description>
+  <RR_PsychicTrauma.stages.headache.label>头痛</RR_PsychicTrauma.stages.headache.label>
+  <RR_PsychicTrauma.stages.dazed.label>恍惚</RR_PsychicTrauma.stages.dazed.label>
+  <RR_PsychicTrauma.stages.confused.label>意识混乱</RR_PsychicTrauma.stages.confused.label>
+  <RR_PsychicTrauma.stages.overwhelmed.label>心神崩溃</RR_PsychicTrauma.stages.overwhelmed.label>
+  <RR_PsychicTrauma.stages.blackout.label>昏迷</RR_PsychicTrauma.stages.blackout.label>
   <RR_Contagion.description>一种不会传染他人的魔法疾病。每次体质豁免检定失败都会加重高热。三次豁免检定成功即可痊愈。三次失败后，除非以魔法治愈，否则疾病会自然走完病程。</RR_Contagion.description>
   <RimRealms_Withering.label>黯蚀创伤</RimRealms_Withering.label>
   <RimRealms_Withering.description>黯蚀魔法使该部位变得脆弱且变色。创伤可随时间与护理愈合。</RimRealms_Withering.description>

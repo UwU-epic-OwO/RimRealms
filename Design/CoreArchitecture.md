@@ -32,6 +32,14 @@ The production build compiles the C# files under `Source` recursively in filenam
 6. Borrow a preview list only for a synchronous query. Quit the scope before returning to the game. Never retain a borrowed list in a deferred callback, save record, projectile or animation. The buffer retains capacity, never a pawn or map.
 7. Keep the feedback review separate. Automatic coverage of shape and dispatch cannot judge whether a player can recognize a spell in real time. Inspect the actual effect on bare ground, in cover and in a crowd. Check the sound mix.
 
+## Damage and shelter
+
+Keep the damage family independent of the original RimWorld injury worker. Check shelter before consuming defenses. Use a non-consuming classification only when that early veto needs the family. The shared hit pipeline spends resistance, wards, temporary HP and borrowed-body vitality before `TypedResistance.RouteImpact` chooses how to deliver any remainder. Practice uses the same final routing and records the numerical impact. New psychic attacks should supply the correct family through their catalog or `TypedResistance`. No spell handler needs to construct a brain injury.
+
+`PsychicTrauma` uses the normal incoming damage stat and the current body's health scale. Each colony mode includes vitality in one of these factors. Consciousness ceilings apply after penalties. Leave the brain's physical health intact and use the ordinary hediff lifecycle for recovery. A pawn with no surviving consciousness source receives no neural condition.
+
+Keep magical shelter placement in `SpellFootprint` and `StructureAim`. A bed needs its own vanilla building and sleep driver. Its temporary sleeping slot is independent of the pawn's permanent bed. Old one-cell hut runes and new beds call the same ward pulse. Their selection preview and audiovisual event use shared ward drawing and release code.
+
 ## Cost and lifetime
 
 - Tick guards represent real pending work. When adding an effect, test the undrafted, classless, off-map and expired states as appropriate. Check whether the recipient needs to invalidate a cached RimWorld capacity.
@@ -65,6 +73,10 @@ Run `-rrguide` separately in English and with Chinese preferences plus `-rrchine
 
 | Switch alongside `-rimdndclass` | Coverage |
 | --- | --- |
+| `-rrpsychic -rrcandidate` | Damage families, borrowed body overflow, recovery, mind protection, physical brain health, practice and structure definitions. Repeat with CE. Use `-rrpsychic` alone on a body-health colony. |
+| `-rrhut`, then `-rrhut -rimdndreload` | Save TinyHut050 with an occupant. Restore in a fresh profile. Verify the original bed, remaining shelter lifetime, sleep, immunity and expiry. |
+| `-rrguild -rrdispatch` | Exercise the gear commands and work jobs, portal menu in both directions, reward collection and allied reinforcements in successive raids. Add `-rrmimic` with Bestiary to trigger a disguised chest on the mission map. |
+| `-rrpersist -rrupgrade` | Write RRIntegrityA with the old gameplay code and a test writer. Preserve rrIntegrity.txt, add `-rimdndreload` in the newer build, then load RRIntegrityB with `-rrfinal`. Run both modes, adding `-rrbodyhp` for the opted-in fixture. |
 | `-rrguild` | [Guild save sequence and focused switches](GuildQuests.md#persistence-and-verification) for offers, sites, return, settlement and magic items |
 | `-rrsupport` | Build preset round trips, multiclass choices, spell grants, automatic advancement and invalid-plan handling, training dummy impacts, practice orders and sleep disturbances from Unseen Servant versus other pawns |
 | `-rrsheets -rrplans` | Start from a colony with no plans. Save BuildPlan with one earned level, queued choices, auto-leveling and a named preset. Capture the route, ability points, spell priorities and next-level draft. |

@@ -84,7 +84,7 @@ Handlers include [SpellActions](../Source/Spells/Casting/SpellActions.cs), [Divi
 | Daylight | Complete | A broad light source interacts with map walls and needs no electricity. |
 | Fireball | Complete | A blast damages creatures, ignites terrain and can threaten allies. Sculpting spares direct hits only. |
 | Lightning Bolt | Complete | A line strike checks creatures along the beam and allows Dexterity saves. |
-| Tiny Hut | Adapted | Protect allies with temporary HP and shelter them at 21°C. The hut does not create a roof or sealed room. |
+| Tiny Hut | Adapted | Conjure a walkable, indestructible 1×2 bedroll for eight colony hours. Right-click with an undrafted pawn to rest without losing their home bed. The sleeper is sheltered from attacks except psychic damage. Allies within four visible cells stay at 21°C, take half ranged damage and receive temporary HP. No physical roof or walls are created. |
 | Wind Wall | Adapted | A ward halves hostile ranged damage around allies. It never blocks individual projectiles in flight. |
 | Fire Shield | Adapted | Provides cold resistance and retaliates with fire against melee attackers. No alternate shield mode. |
 | Ice Storm | Adapted | Frostbite damage and brief stagger replace a lasting patch of difficult terrain. |

@@ -1,4 +1,57 @@
 <Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RimRealms_Structure_tinyHut</defName>
+    <label>Tiny Hut</label>
+    <description>A magical bedroll that vanishes after eight colony hours. Select an undrafted pawn and right-click the hut to take shelter. Attacks cannot harm the sleeper, but psychic damage and existing ailments can still affect them.</description>
+    <thingClass>RimDND.TinyHut</thingClass>
+    <tickerType>Normal</tickerType>
+    <size>(1,2)</size>
+    <drawerType>RealtimeOnly</drawerType>
+    <graphicData>
+      <texPath>Things/Building/Furniture/Bed/Bedroll</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <color>(83,111,183)</color>
+      <colorTwo>(174,226,246)</colorTwo>
+      <drawSize>(1,2)</drawSize>
+    </graphicData>
+    <useHitPoints>false</useHitPoints>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <scatterableOnMapGen>false</scatterableOnMapGen>
+    <passability>Standable</passability>
+    <holdsRoof>false</holdsRoof>
+    <wipesPlants>false</wipesPlants>
+    <blockPlants>false</blockPlants>
+    <building>
+      <allowAutoroof>false</allowAutoroof>
+      <deconstructible>false</deconstructible>
+      <repairable>false</repairable>
+      <bed_showSleeperBody>false</bed_showSleeperBody>
+      <bed_canBeMedical>false</bed_canBeMedical>
+      <bed_countsForBedroomOrBarracks>false</bed_countsForBedroomOrBarracks>
+      <bed_emptyCountsForBarracks>false</bed_emptyCountsForBarracks>
+      <buildingTags><li>Bed</li></buildingTags>
+    </building>
+    <statBases>
+      <WorkToBuild>0</WorkToBuild>
+      <Flammability>0</Flammability>
+      <BedRestEffectiveness>1</BedRestEffectiveness>
+      <Comfort>0.68</Comfort>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_AssignableToPawn">
+        <drawAssignmentOverlay>false</drawAssignmentOverlay>
+        <compClass>RimDND.HutSleepingSlot</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+  <JobDef>
+    <defName>RimRealms_HutRest</defName>
+    <driverClass>RimDND.JobDriver_HutRest</driverClass>
+    <reportString>taking shelter in the hut.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <neverShowWeapon>true</neverShowWeapon>
+  </JobDef>
   <ThingDef Name="RR_TimedSpellBuilding" Abstract="True">
     <category>Building</category>
     <thingClass>RimDND.SpellStructure</thingClass>

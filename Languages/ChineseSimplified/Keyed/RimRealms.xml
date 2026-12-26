@@ -314,7 +314,11 @@
   <RRText_An_earth_elemental_already_a4dc20f4d>已有土元素在为你效力</RRText_An_earth_elemental_already_a4dc20f4d>
   <RRText_An_elemental_of_frost_b3bdf3cc2>冰霜元素每 2 秒攫取最近的敌人，造成 36 点寒冷伤害；豁免检定失败时擒抱该敌人 2 秒。</RRText_An_elemental_of_frost_b3bdf3cc2>
   <RRText_An_equipped_melee_weapon_297e06898>已装备的近战武器每 6 秒额外造成 {0} 点伤害。用该武器击倒或击杀敌人可立即刷新此加成。</RRText_An_equipped_melee_weapon_297e06898>
-  <RRText_An_intangible_shelter_keeps_c3ee57c3c>一座无形庇护所使4格可见范围内的盟友保持21摄氏度，将其所受远程伤害减半，并每6秒给予15点临时生命值。每次给予持续12秒。它不改变屋顶和墙体。</RRText_An_intangible_shelter_keeps_c3ee57c3c>
+  <RRText_An_intangible_shelter_keeps_c3ee57c3c>在两格空地上召唤一个无法摧毁的睡袋。选中未征召的角色，右键点击小屋即可休息，原有床位会保留。小屋可供一人安睡，睡眠期间能抵挡攻击和爆炸，但无法阻挡心灵伤害。\n\n小屋周围4格内、视线可及的友军体感温度保持在21°C，所受远程伤害减半，每6秒获得15点临时生命值，每次持续12秒。</RRText_An_intangible_shelter_keeps_c3ee57c3c>
+  <RR_HutTime>将在 {0} 游戏小时后消散</RR_HutTime>
+  <RR_HutHint>选中未征召的角色，右键点击小屋即可休息。</RR_HutHint>
+  <RR_HutRest>在微型小屋中休息</RR_HutRest>
+  <RR_HutUnavailable>无法在微型小屋中休息（请检查睡眠需求、路径和床位）</RR_HutUnavailable>
   <RRText_An_invested_score_would_716d868a5>已投入的属性值将超过上限。请先重新分配属性值或退还属性值提升。</RRText_An_invested_score_would_716d868a5>
   <RRText_An_invisible_boundary_repels_8936b7f23>一道无形边界排斥活体敌人。每3秒，将相邻的敌存活体生物推开至多2格。不死生物和机械可自由通过。</RRText_An_invisible_boundary_repels_8936b7f23>
   <RRText_An_object_choose_an_b418fd12f>物件 · 选择物品、材料与数量</RRText_An_object_choose_an_b418fd12f>
@@ -1605,7 +1609,7 @@
   <RRText_Gain_12_temporary_HP_be0ee8ab0>平静1分钟后进入战斗时，获得12点临时生命值，持续30秒。更能忍痛，伤口愈合更快。</RRText_Gain_12_temporary_HP_be0ee8ab0>
   <RRText_Gain_Mage_Hand_and_a47c04038>获得法师之手，每次施法可举起至多25千克。</RRText_Gain_Mage_Hand_and_a47c04038>
   <RRText_Gain_a_third_use_a609ac094>预兆的使用次数增加至3次。</RRText_Gain_a_third_use_a609ac094>
-  <RRText_Gain_damage_resistance_for_8a496dab9>每个角色等级均提供伤害抗性，包括已获得的等级。</RRText_Gain_damage_resistance_for_8a496dab9>
+  <RRText_Gain_damage_resistance_for_8a496dab9>每个角色等级增加 2 点基础活力，已获得的等级也计入。</RRText_Gain_damage_resistance_for_8a496dab9>
   <RRText_Gain_immunity_and_heal_54b4e6e57>获得免疫，并更快治愈伤口。</RRText_Gain_immunity_and_heal_54b4e6e57>
   <RRText_Gain_insight_at_the_b4431280e>在工作台与谈判桌上获得洞察。</RRText_Gain_insight_at_the_b4431280e>
   <RRText_Gain_one_sorcery_point_c50d1c7cf>每级术士获得1点术法点。消耗（环 + 1）点，恢复可负担的最高已消耗法术位，最高5环。</RRText_Gain_one_sorcery_point_c50d1c7cf>
@@ -1613,7 +1617,7 @@
   <RRText_Gain_resistance_to_acid_735b7a5c0>获得强酸、寒冷、火焰、闪电和雷鸣抗性。</RRText_Gain_resistance_to_acid_735b7a5c0>
   <RRText_Gain_resistance_to_bludgeoning_ef9a63572>穿着重量至少8千克的重型躯干护甲时，获得钝击、穿刺和挥砍伤害抗性。</RRText_Gain_resistance_to_bludgeoning_ef9a63572>
   <RRText_Gain_the_benefits_of_8671306c3>获得每一项熟练项的增益，效果随角色等级提升。</RRText_Gain_the_benefits_of_8671306c3>
-  <RRText_Gain_the_damage_resistance_0b73b44b2>获得相当于额外5级野蛮人的伤害抗性，更能忍受疼痛。</RRText_Gain_the_damage_resistance_0b73b44b2>
+  <RRText_Gain_the_damage_resistance_0b73b44b2>增加 35 点基础活力，并提高疼痛耐受力。</RRText_Gain_the_damage_resistance_0b73b44b2>
   <RRText_Gain_the_protection_of_1cfcaa18f>获得钢板保护，持续 6 个游戏小时。所穿更强护甲优先。\n{0}</RRText_Gain_the_protection_of_1cfcaa18f>
   <RRText_Gaseous_Form_51b2b4ef1>气化形体</RRText_Gaseous_Form_51b2b4ef1>
   <RRText_Gate_5701b5f6f>异界之门</RRText_Gate_5701b5f6f>

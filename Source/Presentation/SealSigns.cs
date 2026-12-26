@@ -29,7 +29,7 @@ public sealed partial class SpellBursts
         CombatFeedback.Play(cue,center.ToVector3Shifted(),map,particles:false);
     }
 
-    internal void PlaceSeal(SpellStructure anchor,string id,IntVec3 center){
+    internal void PlaceSeal(Thing anchor,string id,IntVec3 center){
         int radius=WardRadius(id);
         if(!SealInView(anchor.Position,3+radius))return;
         if(radius>0)TraceWard(id,center,radius);
@@ -65,6 +65,9 @@ public sealed partial class SpellBursts
             "RimRealms_Structure_continualFlame"=>"continualFlame","RimRealms_Structure_dancingLights"=>"dancingLights",
             _=>null
         });
+        CloseSeal(anchor,id);
+    }
+    internal void CloseSeal(Thing anchor,string id){
         if(id==null)return;
         // An activated inscription consumes the building on the very same
         // tick. Keep its discharge, without adding a second collapse or cue.

@@ -13,8 +13,10 @@ public sealed partial class OriginComp
             int i=DivineIndex(page.id);
             check(i>=0 && GroundSpell(page.id) && StructureSpell(page.id) &&
                 StructureClasses(page.id).Split(' ').All(c=>SpellLists.Required(Enum.Parse<PathClass>(c),"",i)>0)
-                && def.thingClass==typeof(SpellStructure) && !def.holdsRoof &&
-                !def.leaveResourcesWhenKilled && (SolidPanel(page.id)?def.passability==Traversability.Impassable:
+                && def.thingClass==(page.id=="tinyHut"?typeof(TinyHut):typeof(SpellStructure)) && !def.holdsRoof &&
+                !def.leaveResourcesWhenKilled && (page.id=="tinyHut" ?
+                def.IsBed && !def.useHitPoints && def.passability==Traversability.Standable :
+                SolidPanel(page.id)?def.passability==Traversability.Impassable:
                 def.HasComp(typeof(CompGlower))),"Magic structure · "+page.name);
         }
         check(!StructureAim("light",Caster.Position),"Never displace a pawn with a spell building");

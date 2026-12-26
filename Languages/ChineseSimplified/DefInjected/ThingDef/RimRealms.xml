@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
+  <RimRealms_Structure_tinyHut.label>微型小屋</RimRealms_Structure_tinyHut.label>
+  <RimRealms_Structure_tinyHut.description>这个魔法睡袋会在8个游戏小时后消散。选中未征召的角色，右键点击小屋即可入内休息。睡眠期间可抵挡攻击，但心灵伤害和原有病症仍会生效。</RimRealms_Structure_tinyHut.description>
   <RimDND_FireBolt.label>奥术火焰</RimDND_FireBolt.label>
   <RimRealms_IllusoryBarricade.label>幻象路障</RimRealms_IllusoryBarricade.label>
   <RimRealms_IllusoryBarricade.description>短暂凝实的幻象。在魔法消退前可阻挡来袭火力。</RimRealms_IllusoryBarricade.description>

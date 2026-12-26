@@ -314,7 +314,11 @@
   <RRText_An_earth_elemental_already_a4dc20f4d>An earth elemental already serves you</RRText_An_earth_elemental_already_a4dc20f4d>
   <RRText_An_elemental_of_frost_b3bdf3cc2>An elemental of frost seizes the nearest foe every 2 seconds. It deals 36 cold damage and grips the foe for 2 seconds on a failed save.</RRText_An_elemental_of_frost_b3bdf3cc2>
   <RRText_An_equipped_melee_weapon_297e06898>An equipped melee weapon adds {0} damage every 6s. Down or kill a foe with that weapon to refresh the bonus immediately.</RRText_An_equipped_melee_weapon_297e06898>
-  <RRText_An_intangible_shelter_keeps_c3ee57c3c>An intangible shelter keeps allies at 21°C, halves incoming ranged damage and grants 15 temporary HP every 6 seconds to allies within 4 visible cells. Each grant lasts 12 seconds. It leaves the roof and walls unchanged.</RRText_An_intangible_shelter_keeps_c3ee57c3c>
+  <RRText_An_intangible_shelter_keeps_c3ee57c3c>Conjure an indestructible bedroll on two clear cells. Select an undrafted pawn and right-click the hut to rest without giving up their usual bed. It shields one sleeper from attacks, including explosions. Psychic damage still reaches them.\n\nAllies within 4 visible cells stay at 21°C, take half ranged damage and gain 15 temporary HP every 6 seconds. Each grant lasts 12 seconds.</RRText_An_intangible_shelter_keeps_c3ee57c3c>
+  <RR_HutTime>Fades in {0} colony hours</RR_HutTime>
+  <RR_HutHint>Right-click with an undrafted pawn to rest here.</RR_HutHint>
+  <RR_HutRest>Rest in Tiny Hut</RR_HutRest>
+  <RR_HutUnavailable>Cannot rest in Tiny Hut (check rest, access and occupancy)</RR_HutUnavailable>
   <RRText_An_invested_score_would_716d868a5>An invested score would exceed its cap. Rearrange scores or refund ASI first.</RRText_An_invested_score_would_716d868a5>
   <RRText_An_invisible_boundary_repels_8936b7f23>An invisible boundary repels living foes. Every 3 seconds, push adjacent hostile living creatures up to 2 cells away. Undead and machines pass freely.</RRText_An_invisible_boundary_repels_8936b7f23>
   <RRText_An_object_choose_an_b418fd12f>An object · choose an item, material and quantity</RRText_An_object_choose_an_b418fd12f>
@@ -1606,7 +1610,7 @@
   <RRText_Gain_12_temporary_HP_be0ee8ab0>Gain 12 temporary HP for 30 seconds on entering combat after a quiet minute. Tolerate more pain and heal wounds faster.</RRText_Gain_12_temporary_HP_be0ee8ab0>
   <RRText_Gain_Mage_Hand_and_a47c04038>Gain Mage Hand and lift up to 25 kg per cast.</RRText_Gain_Mage_Hand_and_a47c04038>
   <RRText_Gain_a_third_use_a609ac094>Gain a third use of Portent.</RRText_Gain_a_third_use_a609ac094>
-  <RRText_Gain_damage_resistance_for_8a496dab9>Gain damage resistance for each character level, including those already earned.</RRText_Gain_damage_resistance_for_8a496dab9>
+  <RRText_Gain_damage_resistance_for_8a496dab9>Gain 2 base vitality per character level, including levels already earned.</RRText_Gain_damage_resistance_for_8a496dab9>
   <RRText_Gain_immunity_and_heal_54b4e6e57>Gain immunity and heal wounds faster.</RRText_Gain_immunity_and_heal_54b4e6e57>
   <RRText_Gain_insight_at_the_b4431280e>Gain insight at the bench and bargaining table.</RRText_Gain_insight_at_the_b4431280e>
   <RRText_Gain_one_sorcery_point_c50d1c7cf>Gain one sorcery point per Sorcerer level. Spend rank + 1 points to recover the highest affordable spent slot up to rank 5.</RRText_Gain_one_sorcery_point_c50d1c7cf>
@@ -1614,7 +1618,7 @@
   <RRText_Gain_resistance_to_acid_735b7a5c0>Gain resistance to acid, cold, fire, lightning and thunder.</RRText_Gain_resistance_to_acid_735b7a5c0>
   <RRText_Gain_resistance_to_bludgeoning_ef9a63572>Gain resistance to bludgeoning, piercing and slashing in heavy torso armor weighing at least 8 kg.</RRText_Gain_resistance_to_bludgeoning_ef9a63572>
   <RRText_Gain_the_benefits_of_8671306c3>Gain the benefits of every proficiency, scaling with your character level.</RRText_Gain_the_benefits_of_8671306c3>
-  <RRText_Gain_the_damage_resistance_0b73b44b2>Gain the damage resistance of five extra Barbarian ranks and endure greater pain.</RRText_Gain_the_damage_resistance_0b73b44b2>
+  <RRText_Gain_the_damage_resistance_0b73b44b2>Gain 35 base vitality and endure greater pain.</RRText_Gain_the_damage_resistance_0b73b44b2>
   <RRText_Gain_the_protection_of_1cfcaa18f>Gain the protection of steel plate for 6 colony hours. Stronger worn armor takes precedence.\n{0}</RRText_Gain_the_protection_of_1cfcaa18f>
   <RRText_Gaseous_Form_51b2b4ef1>Gaseous Form</RRText_Gaseous_Form_51b2b4ef1>
   <RRText_Gate_5701b5f6f>Gate</RRText_Gate_5701b5f6f>

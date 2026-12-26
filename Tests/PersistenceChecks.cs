@@ -14,11 +14,31 @@ public sealed partial class OriginComp
     internal static void PersistenceChecks(int frame,Action<bool,string> check,Action<string> log){
         bool final=GenCommandLine.CommandLineArgPassed("rrfinal");
         bool reload=final || GenCommandLine.CommandLineArgPassed("rimdndreload");
+        bool upgrade=GenCommandLine.CommandLineArgPassed("rrupgrade");
         if(frame==1)Find.TickManager.Pause();
         if(frame==12){
             Find.TickManager.Pause();
             var map=Find.CurrentMap;
             var path=Path.Combine(GenFilePaths.SaveDataFolderPath,"rrIntegrity.txt");
+            // With -rrupgrade run the writer on the old tag, then both readers on
+            // the candidate. -rrbodyhp expects a seed opted into body scaling.
+            bool body=GenCommandLine.CommandLineArgPassed("rrbodyhp");
+            void Wound(OriginComp wizard,bool create){
+                var pawn=wizard.Caster;
+                var arm=pawn.health.hediffSet.GetNotMissingParts().First(b=>b.def.defName=="Arm");
+                float max=arm.def.GetMaxHealth(pawn);
+                if(create){
+                    var injury=(Hediff_Injury)HediffMaker.MakeHediff(HediffDefOf.Cut,pawn,arm);
+                    injury.Severity=.25f*max;
+                    pawn.health.AddHediff(injury,arm);
+                }
+                float severity=pawn.health.hediffSet.hediffs.OfType<Hediff_Injury>().Where(h=>h.Part==arm).Sum(h=>h.Severity);
+                check(SetupControls.BodyHealth==body && (body
+                        ? wizard.recordedBodyPool==wizard.InternalVitality && wizard.UnifiedIncomingDamageFactor==1
+                        : BodyMultiplierFor(pawn)==1 && wizard.UnifiedIncomingDamageFactor<1),
+                    $"Vitality mode verified, body HP {body}, vitality {wizard.InternalVitality}");
+                check(!pawn.Dead && Math.Abs(severity/max-.25f)<.001f,$"Arm wound {severity} / {max} stays at 25%");
+            }
             if(!reload){
                 var group=map.mapPawns.FreeColonistsSpawned.Where(p=>p.Awake() && !p.Downed).ToList();
                 var fighter=group.First(p=>!p.WorkTagIsDisabled(WorkTags.Violent));
@@ -32,10 +52,18 @@ public sealed partial class OriginComp
                 mage.stances.SetStance(new Stance_Mobile());
                 wizard.BondClass(PathClass.Wizard,7);
                 wizard.build.XP=1234;
+                wizard.unprepared=new(Pages.Select(p=>p.id));
+                wizard.ResetPreparation();
+                int feyIndex=SpellLists.Index("fey");
+                check(wizard.PlanFor(feyIndex).Fit(feyIndex,true),"Prepare Summon Fey within the Wizard limit");
+                wizard.unprepared.Remove("fey");
+                if(wizard.MaterialProblem("fey")!=null)wizard.FundTestMagic();
                 wizard.ToggleBond("fey");
+                check(wizard.CastProblem("fey",3)==null,"Summon Fey ready "+wizard.CastProblem("fey",3));
                 check(wizard.BeginSpell("fey",3,mage) && wizard.ReleaseSpell() && wizard.fey.Sustained,
                     "Summon a persistent fey with one held slot");
                 wizard.PaySlot(2);
+                if(upgrade)Wound(wizard,true);
                 fighter.drafter.Drafted=true;
                 var druid=fighter.GetComp<OriginComp>();
                 druid.ShapeDemo();
@@ -57,10 +85,21 @@ public sealed partial class OriginComp
                 var fighter=One(1);
                 var druid=fighter.GetComp<OriginComp>();
                 var mist=One(2).GetComp<OriginComp>();
-                check(wizard.Build.Rank(PathClass.Wizard)==7 && wizard.Build.XP==1234 &&
+                check(wizard.Build.Rank(PathClass.Wizard)==(upgrade && final?8:7) && wizard.Build.XP==1234 &&
                     druid.Build.Rank(PathClass.Druid)==6,"Class ranks and banked XP follow the original pawns");
                 check(wizard.spells.returns[2].Single()==int.Parse(saved[7]) &&
                     wizard.SlotsLeft(2)==wizard.Capacity(2)-1,"Unrelated rolling recovery keeps its original deadline");
+                if(upgrade){
+                    Wound(wizard,false);
+                    if(!final){
+                        int before=wizard.InternalVitality,points=wizard.Build.Points;
+                        wizard.Build.XP+=Experience.Cost(7);
+                        check(wizard.Advance(PathClass.Wizard,"","") && wizard.Wizard==8 &&
+                            wizard.Build.XP==1234 && wizard.Build.Points==points+2 && wizard.InternalVitality>before,
+                            "Migrated wizard advances one level and receives the ability points once");
+                        Wound(wizard,false);
+                    }
+                }
                 if(!final){
                     check(wizard.fey==One(3) && wizard.fey.Sustained && wizard.HeldSlots(3)==1 &&
                         wizard.spells.Used(3)==0 && wizard.SlotsLeft(3)==wizard.Capacity(3)-1,

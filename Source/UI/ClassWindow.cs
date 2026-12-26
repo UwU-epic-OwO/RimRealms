@@ -42,8 +42,8 @@ public sealed partial class ClassWindow : Window
         int gain=Progression.VitalityGain(c,level,conMod);
         for(int i=1;i<=Math.Min(level,Next);i++){
             string taken=i<=Build.Level?Build.FeatAt(i):hasClass && (i!=level||c==path)?feat:"";
-            if(taken=="Tough")gain+=i==level?2*level:2;
-            if(taken=="Boon of Fortitude" && i==level)gain+=35;
+            gain+=Progression.FeatVitality(taken,level);
+            if(i<level)gain-=Progression.FeatVitality(taken,level-1);
         }
         return gain;
     }

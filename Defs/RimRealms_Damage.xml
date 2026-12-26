@@ -1,5 +1,50 @@
 <Defs>
   <DamageDef>
+    <defName>RimRealms_Psychic</defName>
+    <label>psychic</label>
+    <workerClass>RimDND.PsychicTrauma</workerClass>
+    <hediff>RR_PsychicTrauma</hediff>
+    <externalViolence>true</externalViolence>
+    <hasForcefulImpact>false</hasForcefulImpact>
+    <makesBlood>false</makesBlood>
+    <canUseDeflectMetalEffect>false</canUseDeflectMetalEffect>
+  </DamageDef>
+  <HediffDef>
+    <defName>RR_PsychicTrauma</defName>
+    <label>psychic trauma</label>
+    <description>Psychic damage clouds the mind without tearing brain tissue. Repeated hits cause pain, limit consciousness and can knock the victim out. Higher vitality slows the buildup. Trauma fades naturally by 100 percentage points every six hours.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <forceRemoveOnResurrection>true</forceRemoveOnResurrection>
+    <canApplyDodChanceForCapacityChanges>false</canApplyDodChanceForCapacityChanges>
+    <initialSeverity>0</initialSeverity>
+    <maxSeverity>1.25</maxSeverity>
+    <alwaysShowSeverity>true</alwaysShowSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>-4</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>headache</label><painOffset>0.04</painOffset></li>
+      <li>
+        <minSeverity>0.25</minSeverity><label>dazed</label><painOffset>0.10</painOffset>
+        <capMods><li><capacity>Consciousness</capacity><setMax>0.85</setMax></li></capMods>
+      </li>
+      <li>
+        <minSeverity>0.5</minSeverity><label>confused</label><painOffset>0.15</painOffset>
+        <capMods><li><capacity>Consciousness</capacity><setMax>0.65</setMax></li></capMods>
+      </li>
+      <li>
+        <minSeverity>0.75</minSeverity><label>overwhelmed</label><painOffset>0.20</painOffset>
+        <capMods><li><capacity>Consciousness</capacity><setMax>0.45</setMax></li></capMods>
+      </li>
+      <li>
+        <minSeverity>1</minSeverity><label>blackout</label><painOffset>0.20</painOffset>
+        <capMods><li><capacity>Consciousness</capacity><setMax>0.20</setMax></li></capMods>
+      </li>
+    </stages>
+  </HediffDef>
+  <DamageDef>
     <defName>RimRealms_Necrotic</defName>
     <label>necrotic</label>
     <workerClass>DamageWorker_AddInjury</workerClass>

@@ -7,6 +7,14 @@ namespace RimDND;
 
 public sealed partial class ClassWindow
 {
+    internal static void CheckVitalityText(bool zh,Action<bool,string> check){
+        foreach(string name in new[]{"Boon of Fortitude","Tough"}){
+            string text=DisplayText.Get(FeatDescription(name));
+            int gain=Progression.FeatVitality(name,1);
+            check(text.Contains(gain+(zh?" 点基础活力":" base vitality")) &&
+                !text.Contains("Barbarian") && !text.Contains("野蛮人"),name+" · "+text);
+        }
+    }
     internal void PreviewTrainingPage(string key,Action<bool,string> check)
     {
         var row=GrantRows().Single(r=>r.id==key);
@@ -28,6 +36,7 @@ public sealed partial class GameProbe
         if(frames==12){
             foreach(var w in Find.WindowStack.Windows.Where(w=>w.layer==WindowLayer.Dialog).ToArray())w.Close(false);
             bool zh=GenCommandLine.CommandLineArgPassed("rrchinese");
+            ClassWindow.CheckVitalityText(zh,check);
             check(DisplayText.Get("Investigation")==(zh?"调查":"Investigation") &&
                 DisplayText.Get("Scouting")==(zh?"侦察":"Scouting"),
                 "Training language "+LanguageDatabase.activeLanguage.folderName);

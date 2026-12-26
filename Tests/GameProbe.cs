@@ -202,7 +202,8 @@ public sealed partial class GameProbe : GameComponent
             }catch(Exception e){Report("SHEETS FAIL "+e);UnityEngine.Application.Quit();}
             return;
         }
-        if(GenCommandLine.CommandLineArgPassed("rrsupport") || GenCommandLine.CommandLineArgPassed("rrcooldowns")){
+        if(GenCommandLine.CommandLineArgPassed("rrsupport") || GenCommandLine.CommandLineArgPassed("rrcooldowns") ||
+            GenCommandLine.CommandLineArgPassed("rrpsychic") || GenCommandLine.CommandLineArgPassed("rrhut")){
             Find.TickManager.Pause();
             if(++frames==18){
                 var worker=Find.CurrentMap.mapPawns.FreeColonistsSpawned.First(p=>p.drafter!=null && !p.Downed && p.Awake() && !p.InMentalState && !p.WorkTagIsDisabled(WorkTags.Violent)).GetComp<OriginComp>();
@@ -210,7 +211,15 @@ public sealed partial class GameProbe : GameComponent
                     try{test(Check);Report(test.Method.Name+" complete");}
                     catch(Exception e){Report(test.Method.Name+" FAIL "+e);}
                 }
-                if(GenCommandLine.CommandLineArgPassed("rrsupport")){
+                if(GenCommandLine.CommandLineArgPassed("rrhut"))Run(worker.ProbeTinyHut);
+                else if(GenCommandLine.CommandLineArgPassed("rrpsychic")){
+                    Run(worker.ProbePsychic);
+                    if(GenCommandLine.CommandLineArgPassed("rrcandidate")){
+                        Run(worker.ProbeStructures);
+                        Run(worker.ProbeTrainingDummy);
+                    }
+                }
+                else if(GenCommandLine.CommandLineArgPassed("rrsupport")){
                     Run(worker.ProbeBuildPlans);
                     Run(worker.ProbeTrainingDummy);
                     Run(worker.ProbeServantSleep);
@@ -219,6 +228,8 @@ public sealed partial class GameProbe : GameComponent
                     Run(worker.ProbePact);
                     Run(worker.ProbeWeave);
                 }
+                foreach(var message in Log.Messages.Where(m=>m.type==LogMessageType.Error))
+                    Report("Engine error "+message.text);
                 UnityEngine.Application.Quit();
             }
             return;

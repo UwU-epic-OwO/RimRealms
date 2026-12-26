@@ -51,6 +51,52 @@ public sealed partial class OriginComp
 
 public sealed partial class GameProbe
 {
+    // Exercise the actual two-stage context menu. A directly constructed job bypasses
+    // gear availability, the supply search and player worker selection.
+    static void RuneMenus(Map home,Pawn actor,Action<bool,string> check){
+        var spot=GenRadial.RadialCellsAround(actor.Position,8,false).First(c=>c.InBounds(home) &&
+            c.Standable(home) && !c.Fogged(home) && c.GetThingList(home).Count==0 &&
+            home.reachability.CanReach(actor.Position,c,Verse.AI.PathEndMode.OnCell,TraverseParms.For(actor)));
+        var mace=ThingMaker.MakeThing(ThingDef.Named("MeleeWeapon_Mace"),ThingDefOf.Steel);
+        GenSpawn.Spawn(mace,spot,home);
+        var rune=ThingDef.Named("RR_RuneWarning");
+        void Select(string match){
+            var menu=Find.WindowStack.WindowOfType<FloatMenu>();
+            var options=(System.Collections.Generic.List<FloatMenuOption>)HarmonyLib.AccessTools.Field(
+                typeof(FloatMenu),"options").GetValue(menu);
+            var option=options.First(o=>!o.Disabled && (match==null || o.Label.Contains(match)));
+            menu.Close();
+            option.action();
+        }
+        foreach(var extract in new[]{false,true}){
+            var item=GenSpawn.Spawn(extract?ThingDef.Named("RR_Disenchant"):rune,actor.Position,home);
+            string key=extract?"RR_Gear_Extract":"RR_Gear_Enchant";
+            mace.GetGizmos().OfType<Command_Action>().Single(a=>!a.Disabled && a.defaultLabel==key.Translate()).action();
+            Select(null);
+            Select(actor.LabelShortCap);
+            check(actor.CurJobDef?.defName==(extract?"RR_GuildExtract":"RR_GuildEngrave"),key+" ordered from equipment menu");
+            int run=actor.CurJob.loadID;
+            for(int i=0;i<2500 && actor.CurJob?.loadID==run;i++)Find.TickManager.DoSingleTick();
+            check(item.Destroyed && mace.Spawned && mace.Stuff==ThingDefOf.Steel &&
+                mace.TryGetComp<GuildEnchantment>().effect==(extract?null:"Warning") &&
+                home.listerThings.ThingsOfDef(rune).Sum(t=>t.stackCount)==(extract?1:0),
+                key+" consumed one supply and preserved the original weapon");
+        }
+    }
+    static void GuildTransfer(MapPortal portal,Pawn pawn,Action<bool,string> check){
+        var origin=pawn.Map;
+        var dialog=new Dialog_EnterPortal(portal);
+        Find.WindowStack.Add(dialog);
+        var rows=(System.Collections.Generic.List<TransferableOneWay>)HarmonyLib.AccessTools.Field(
+            typeof(Dialog_EnterPortal),"transferables").GetValue(dialog);
+        rows.Single(r=>r.things.Contains(pawn)).AdjustTo(1);
+        check((bool)HarmonyLib.AccessTools.Method(typeof(Dialog_EnterPortal),"TryAccept").Invoke(dialog,null),
+            "Accepted native gate transfer");
+        dialog.Close();
+        check(!pawn.Drafted,"Portal departure can proceed");
+        for(int i=0;i<2500 && pawn.Map==origin;i++)Find.TickManager.DoSingleTick();
+        check(pawn.Map!=null && pawn.Map!=origin && !portal.LoadInProgress,"Native gate lord and job transferred pawn");
+    }
     void GuildChecks(Action<bool,string> check,Action<string> log){
         var g=GuildLedger.CurrentLedger;
         var home=Find.Maps.First(m=>m.IsPlayerHome);
@@ -188,18 +234,50 @@ public sealed partial class GameProbe
             GameDataSaveLoader.SaveGame("Waygate");
             return;
         }
-        if(GenCommandLine.CommandLineArgPassed("rrmission") || GenCommandLine.CommandLineArgPassed("rrsoul")){
+        bool dispatch=GenCommandLine.CommandLineArgPassed("rrdispatch");
+        if(dispatch || GenCommandLine.CommandLineArgPassed("rrmission") || GenCommandLine.CommandLineArgPassed("rrsoul")){
             g.portalMode=true;
             bool soul=GenCommandLine.CommandLineArgPassed("rrsoul");
+            var pawn=home.mapPawns.FreeColonistsSpawned.First();
+            if(dispatch){
+                log("Combat Extended active="+ModsConfig.IsActive("CETeam.CombatExtended")+
+                    " language="+LanguageDatabase.activeLanguage.folderName);
+                Find.Storyteller.difficulty.allowViolentQuests=true;
+                board=ThingMaker.MakeThing(boardDef);
+                board.SetFaction(Faction.OfPlayer);
+                GenSpawn.Spawn(board,CellFinder.RandomClosewalkCellNear(pawn.Position,home,6),home);
+                board.GetGizmos().OfType<Command_Action>().Single(a=>!a.Disabled && a.defaultLabel=="RR_Guild".Translate()).action();
+                var window=Find.WindowStack.WindowOfType<GuildBoard>();
+                check(window!=null && g.stage==GuildStage.Offered,"Notice board offers a contract");
+                window.Close();
+                RuneMenus(home,pawn,check);
+            }
             if(soul)g.reputation=20;
             check(g.SelectOffer(home,soul?GuildJob.Lich:GuildJob.Fallen) && g.Accept(board) &&
                 g.site==null && g.missionGate.Spawned && g.quest.State==QuestState.Ongoing,"Native contract with home portal");
             var gate=g.missionGate;
+            if(dispatch)GuildTransfer(gate,pawn,check);
             var map=gate.GetOtherMap();
-            var pawn=home.mapPawns.FreeColonistsSpawned.First();
-            pawn.DeSpawn();
-            GenSpawn.Spawn(pawn,gate.GetDestinationLocation(),map);
-            gate.OnEntered(pawn);
+            if(!dispatch){
+                pawn.DeSpawn();
+                GenSpawn.Spawn(pawn,gate.GetDestinationLocation(),map);
+                gate.OnEntered(pawn);
+            }else check(pawn.Map==map && !gate.Empty,"Traveler occupies generated mission map");
+            if(dispatch && GenCommandLine.CommandLineArgPassed("rrmimic")){
+                // The normal chest roll is random. Exercise the resolved Bestiary
+                // provider on a spare tile without replacing the rune reward.
+                var kind=Bestiary.Entries.Single(e=>e.concept=="Mimic").Resolve(RimDndMod.Settings);
+                var site=GenRadial.RadialCellsAround(pawn.Position,8,false).First(c=>
+                    c.InBounds(map) && c.Standable(map) && c.GetEdifice(map)==null && c.GetFirstPawn(map)==null);
+                check(kind!=null && BestiaryTrickComp.TryPlaceDisguise(kind,site,map),"Hide a Bestiary mimic on the Guild map");
+                var chest=site.GetEdifice(map);
+                var trap=chest.GetComp<BestiaryTrickComp>();
+                chest.TakeDamage(new DamageInfo(DamageDefOf.Bullet,2,.5f,-1,pawn));
+                var mimic=site.GetFirstPawn(map);
+                check(chest.Destroyed && mimic?.kindDef==kind && mimic.HostileTo(pawn) && trap.Reveal()==null,
+                    "One attacked chest reveals one hostile mimic");
+                mimic.Destroy();
+            }
             g.Refresh();
             check(g.stage==GuildStage.Assault && g.leader.Map==map && (soul?g.vessel.Map==map:g.captive.IsPrisoner),"Portal opponents and objective");
             if(soul){
@@ -235,15 +313,46 @@ public sealed partial class GameProbe
             if(!hero.Active)hero.Build.Take(PathClass.Wizard,hero.Build.NeedsTraining(PathClass.Wizard)?
                 hero.Build.AvailableTrainings(PathClass.Wizard).First():"","","");
             var oldXP=hero.Build.XP;
-            ReturnDrafted(gate,pawn);
+            if(dispatch){
+                pawn.drafter.Drafted=true;
+                GuildTransfer(gate.exit,pawn,check);
+                check(pawn.Map==home && gate.Empty,"Drafted adventurer returned home");
+            }else ReturnDrafted(gate,pawn);
             g.Refresh();
             check(hero.Active && hero.Build.XP==oldXP+g.XP && gate.GetGizmos().OfType<Command_Action>().Any(
                 a=>a.defaultLabel=="RR_GuildClaimNow".Translate()),"XP once and payment command at the home gate");
             int Money()=>home.listerThings.ThingsOfDef(ThingDefOf.Silver).Sum(t=>t.stackCount);
             int total=Money()+g.Silver;
+            if(dispatch){
+                gate.GetGizmos().OfType<Command_Action>().Single(a=>!a.Disabled && a.defaultLabel=="RR_GuildClaimNow".Translate()).action();
+                var claim=Find.WindowStack.WindowOfType<GuildBoard>();
+                check(claim!=null && g.Choices.Contains("RR_Jug"),"Gate claim command opens board with advertised reward");
+                claim.Close();
+            }
             check(g.stage==GuildStage.Claim && g.Pay(board,"RR_Jug") && !g.Pay(board,"RR_Jug") &&
                 home.listerThings.AllThings.OfType<MinifiedThing>().Any(m=>m.InnerThing is AlchemyJug),"Home return and one packed reward");
             check(Money()==total,"Exactly the displayed silver, including multi-stack payments");
+            if(dispatch){
+                g.Refresh();
+                check(g.stage==GuildStage.Paid && hero.Build.XP==oldXP+g.XP && Money()==total &&
+                    home.listerThings.AllThings.OfType<MinifiedThing>().Count(m=>m.InnerThing is AlchemyJug)==1 &&
+                    !gate.GetGizmos().OfType<Command_Action>().Any(a=>a.defaultLabel=="RR_GuildClaimNow".Translate()),
+                    "Settled contract removes claim command and never repeats XP or payment");
+                // Verify the actual raid hook independently of the direct Assist test.
+                var guild=GuildCompany.Register();
+                guild.TryAffectGoodwillWith(Faction.OfPlayer,100);
+                RimDndMod.Settings.raiderFrequency=0;
+                check(guild.PlayerRelationKind==FactionRelationKind.Ally && Faction.OfPirates.HostileTo(guild),
+                    "Guild alliance and hostile pirate faction");
+                for(int i=0;i<2;i++){
+                    var raid=new IncidentParms{target=home,faction=Faction.OfPirates,points=1100f,forced=true,
+                        raidStrategy=RaidStrategyDefOf.ImmediateAttack,raidArrivalMode=PawnsArrivalModeDefOf.EdgeWalkIn};
+                    check(IncidentDefOf.RaidEnemy.Worker.TryExecute(raid),"Live pirate raid "+(i+1));
+                    check(home.mapPawns.SpawnedPawnsInFaction(guild).Count(p=>p.GetComp<OriginComp>().Active)==3,
+                        i==0?"Successful raid summoned allied Guild party":"Aid cooldown prevents duplicate backup");
+                }
+                foreach(var error in Log.Messages.Where(m=>m.type==LogMessageType.Error))log("Engine error "+error.text);
+            }
             return;
         }
         if(GenCommandLine.CommandLineArgPassed("rrtools")){

@@ -55,7 +55,7 @@ public static partial class ClassCatalog
         Grant("Sharpshooter","Every 6s, a ranged weapon hit from at least 12 cells away deals 35% more damage and bypasses armor.");
         Grant("Skilled","Choose three distinct new proficiencies. Their benefits grow with your level.");
         Grant("Speedy","Move 25% faster. After landing a melee hit, move another 50% faster for 3s. Recharges in 6s.","MoveSpeed",25);
-        Grant("Tough","Gain damage resistance for each character level, including those already earned.");
+        Grant("Tough",$"Gain {Progression.ToughPerLevel} base vitality per character level, including levels already earned.");
         Grant("War Caster","Roll twice to maintain concentration and keep the higher result. With this reaction enabled, a departing foe provokes an instant single-target cantrip instead of a melee attack. Enable autocasting on the cantrips you want to use. Melee is the fallback.");
         Grant("Magic Initiate","Choose a Cleric, Druid or Wizard list, two cantrips and a rank 1 spell. Choose INT, WIS or CHA. Cast the spell once for free every 24 hours or use slots. Repeat with a different list.");
         Grant("Musician","Play a refrain that strengthens nearby classed allies against mental breaks for 60 seconds. Recharges in six colony hours.","SocialImpact",20);
@@ -101,7 +101,7 @@ public static partial class ClassCatalog
         Grant("Boon of Skill","Gain the benefits of every proficiency, scaling with your character level.");
         Grant("Boon of Spell Recall","Restore a spent shared spell slot of rank 1–4 every minute, highest rank first. Pact slots recharge separately.");
         Grant("Boon of Truesight","Every 6 seconds, reveal invisible pawns, transformed creatures and hidden metalhorrors within 16 visible cells.");
-        Grant("Boon of Fortitude","Gain the damage resistance of five extra Barbarian ranks and endure greater pain.","PainShockThreshold",35);
+        Grant("Boon of Fortitude",$"Gain {Progression.FortitudeBonus} base vitality and endure greater pain.","PainShockThreshold",35);
         Grant("Boon of Speed","Move twice as fast.","MoveSpeed",100);
         Grant("Boon of Recovery","Recover Vitality grants ten d10s for self-healing. Last Stand mends fresh wounds when downed, up to half your class hit points. Each die and Last Stand recover in 24 hours.","InjuryHealingFactor",300,"ImmunityGainSpeed",75);
         Grant("Boon of Fate","Once a minute, turn a failed saving throw into a success when it falls short by 10 or less.");

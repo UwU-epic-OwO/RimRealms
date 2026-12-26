@@ -35,7 +35,7 @@ internal sealed class TypedResistance : IDisposable
     [ThreadStatic] static TypedResistance current;
     readonly TypedResistance previous;
     readonly Thing victim, source;
-    readonly DamageDef wound;
+    DamageDef wound;
     readonly string spell;
     bool consumed;
 
@@ -60,11 +60,20 @@ internal sealed class TypedResistance : IDisposable
         current.source==hit.Instigator && current.wound==hit.Def && current.victim is Pawn p &&
         (hit.HitPart==null || p.RaceProps.body.AllParts.Contains(hit.HitPart));
 
-    internal static D Classify(Thing target,DamageInfo hit)
+    // Both practice and live impacts arrive here after their own defenses.
+    // Retain provenance for post-hit callbacks, without re-arming the tag.
+    internal static void RouteImpact(Thing victim,D family,ref DamageInfo hit){
+        if((family&D.Psychic)==0)return;
+        bool scoped=IsSpellImpact(victim,hit);
+        PsychicTrauma.Route(ref hit);
+        if(scoped)current.wound=hit.Def;
+    }
+
+    internal static D Classify(Thing target,DamageInfo hit,bool consume=true)
     {
         var tag=current;
         if(TaggedImpact(target,hit)){
-            tag.consumed=true;
+            if(consume)tag.consumed=true;
             if(tag.spell=="mercyHarm")return D.Necrotic;
             if(OriginComp.ZoneSpell(tag.spell))return D.Spell|OriginComp.ZoneFamily(tag.spell);
             if(OriginComp.StrikeSpell(tag.spell))return D.Spell|OriginComp.StrikeFamily(tag.spell);
@@ -100,6 +109,7 @@ internal sealed class TypedResistance : IDisposable
             "AcidBurn"=>D.Acid,
             "TornadoScratch"=>D.Slashing,
             "RimRealms_Necrotic"=>D.Necrotic,
+            "RimRealms_Psychic"=>D.Psychic,
             _=>D.Unknown
         });
 }

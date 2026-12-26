@@ -73,6 +73,14 @@ public sealed class ColonyBenchmark : GameComponent
                     GameDataSaveLoader.SaveGame("ColonyRoundTrip");
                 }
             }
+            if(GenCommandLine.CommandLineArgPassed("rrcandidate")){
+                Report(string.Join(" ",LoadedModManager.RunningModsListForReading.Select(m=>m.PackageId)));
+                if(DefDatabase<HediffDef>.GetNamedSilentFail("RR_PsychicTrauma")==null ||
+                    DefDatabase<ThingDef>.GetNamedSilentFail("RimRealms_Structure_tinyHut")?.thingClass.Name!="TinyHut")
+                    throw new InvalidOperationException("Missing candidate definitions");
+                foreach(var message in Log.Messages.Where(m=>m.type==LogMessageType.Error))
+                    Report("Engine error "+message.text);
+            }
             Report("Complete");
         }catch(Exception e){Report("Failure "+e);}
         UnityEngine.Application.Quit();

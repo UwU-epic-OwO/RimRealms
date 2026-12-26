@@ -258,8 +258,14 @@ namespace RimDND
             }
             return total;
         }
-        internal int ToughVitality=>HasFeat("Tough")?2*Level:0;
-        internal int FortitudeVitality=>HasFeat("Boon of Fortitude")?35:0;
+        internal const int ToughPerLevel=2, FortitudeBonus=35;
+        internal static int FeatVitality(string name,int level)=>name switch{
+            "Tough"=>ToughPerLevel*level,
+            "Boon of Fortitude"=>FortitudeBonus,
+            _=>0
+        };
+        internal int ToughVitality=>HasFeat("Tough")?FeatVitality("Tough",Level):0;
+        internal int FortitudeVitality=>HasFeat("Boon of Fortitude")?FeatVitality("Boon of Fortitude",Level):0;
         public int HitPoints {get;private set;}
         public static double Resistance(int points)=>points/(50d+points);
         public double HitResistance=>Resistance(HitPoints);

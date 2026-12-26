@@ -139,21 +139,43 @@ internal static class SpellLights
     }
 }
 
-public sealed partial class SpellStructure
+public sealed partial class TinyHut
+{
+    WardOutline outline;
+    public override void DrawExtraSelectionOverlays(){
+        base.DrawExtraSelectionOverlays();
+        outline.Draw(this,"tinyHut");
+    }
+    protected override void DrawAt(Vector3 drawLoc,bool flip=false){
+        if(!Spawned || Position.Fogged(Map))return;
+        base.DrawAt(drawLoc,flip);
+        SpellBursts.DrawRune(Position.ToVector3Shifted(),"tinyHut",thingIDNumber);
+    }
+}
+
+internal struct WardOutline
 {
     // Selection can last for hours. Refresh the visible footprint on the
     // game clock, not on every repaint. No preview buffer survives its scope.
     System.Collections.Generic.List<IntVec3> outline;
     int outlineUntil;
-    public override void DrawExtraSelectionOverlays(){
-        base.DrawExtraSelectionOverlays();
+    internal void Draw(Thing anchor,string ward){
         int radius=OriginComp.WardRadius(ward);
-        if(!Spawned || radius<=0 || Position.Fogged(Map))return;
+        if(!anchor.Spawned || radius<=0 || anchor.Position.Fogged(anchor.Map))return;
         if(outline==null || GenTicks.TicksGame>=outlineUntil){
-            outline=SpellGeometry.Disc(Map,Position,radius,buffer:outline);
+            outline=SpellGeometry.Disc(anchor.Map,anchor.Position,radius,buffer:outline);
             outlineUntil=GenTicks.TicksGame+12;
         }
         GenDraw.DrawFieldEdges(outline,Color.cyan);
+    }
+}
+
+public sealed partial class SpellStructure
+{
+    WardOutline outline;
+    public override void DrawExtraSelectionOverlays(){
+        base.DrawExtraSelectionOverlays();
+        outline.Draw(this,ward);
     }
     protected override void DrawAt(Vector3 drawLoc,bool flip=false){
         if(!Spawned || Position.Fogged(Map))return;

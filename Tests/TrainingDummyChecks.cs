@@ -77,6 +77,13 @@ public sealed partial class OriginComp
                 dummy.Total==3*SpellBalance.Damage("magicMissile",actor.StrikeAmount("magicMissile",1)),
                 $"One real missile cast resolves exactly three hits (start {started}, {actor.CastProblem("magicMissile",1)})");
             dummy.ClearReadings();
+            var originalSharp=defenses.sharp;
+            defenses.sharp=200;
+            actor.PracticeHit(dummy,"mindSpike",RadiantDamage,24);
+            defenses.sharp=originalSharp;
+            check(dummy.Impacts==1 && dummy.Total==SpellBalance.Damage("mindSpike",24) &&
+                dummy.HitPoints==damaged,"Psychic practice bypasses armor and records one hit");
+            dummy.ClearReadings();
             defenses.saves[(int)Ability.CON]=30;
             actor.ReleaseBlast("shatter",2,center);
             check(dummy.Impacts==1 && dummy.Total==SpellBalance.Damage("shatter",BlastDamage("shatter",2)/2) && dummy.HitPoints==damaged,

@@ -60,7 +60,9 @@ public sealed partial class OriginComp
 
     internal void PracticeModifiers(TrainingDummy dummy,ref DamageInfo hit){
         float factor=1f;
-        FeatTyped(ref hit,TypedResistance.Classify(dummy,hit),ref factor);
+        var family=TypedResistance.Classify(dummy,hit);
+        FeatTyped(ref hit,family,ref factor);
+        TypedResistance.RouteImpact(dummy,family,ref hit);
     }
 
     float PracticeHit(TrainingDummy dummy,string page,DamageDef damage,int amount,float pen=.3f,string effect=null){

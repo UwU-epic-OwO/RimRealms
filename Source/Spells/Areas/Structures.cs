@@ -73,6 +73,11 @@ public sealed partial class OriginComp
     internal static string WardLabel(string id)=>Pages[DivineIndex(id)].name+" · "+WardRadius(id)+" cells";
     internal static void WardPulse(SpellStructure anchor){
         string id=anchor.ward;
+        // Existing saves retain the single-cell rune until its original deadline.
+        if(id=="tinyHut"){
+            if(anchor.author?.Faction==Faction.OfPlayer)HutPulse(anchor,ref anchor.alert);
+            return;
+        }
         if(ImageSpell(id) || id=="magicMouth"){PulseImage(anchor);return;}
         var caster=anchor.author;
         var map=anchor.Map;
@@ -123,16 +128,10 @@ public sealed partial class OriginComp
                     target.hallowCover=now+75;
                     if(p.MentalState is CombatMind mind)mind.CheckEnd();
                     break;
-                case "tinyHut":
-                    target.hutCover=now+75;
-                    target.windCover=now+75;
-                    if(anchor.alert<=now)target.GrantTemp(15,"Tiny Hut",now+720);
-                    break;
             }
         }
         if(id=="forbiddance" && anchor.alert<=now)anchor.alert=now+180;
         else if(id=="guardsWards" && anchor.trigger==1 && anchor.alert<=now)anchor.alert=now+360;
-        else if(id=="tinyHut" && anchor.alert<=now)anchor.alert=now+360;
     }
 
     static (string id,string name,int rank,int icon,string school,string detail)[] StructurePages=>new (string,string,int,int,string,string)[]{
@@ -146,7 +145,7 @@ public sealed partial class OriginComp
         ("alarm","Alarm",1,640,"Abjuration","A watch rune warns you when a hostile creature is visible within 10 cells. It sounds at most once every 30 seconds."),
         ("sanctum","Private Sanctum",4,641,"Abjuration","A rune conceals allies within 8 visible cells from magical scans and thought reading."),
         ("hallow","Hallow",5,642,"Abjuration","Consecrate an area. Allies within 8 visible cells shake off magical fear and charm and cannot be frightened or charmed."),
-        ("tinyHut","Tiny Hut",3,643,"Evocation","An intangible shelter keeps allies at 21°C, halves incoming ranged damage and grants 15 temporary HP every 6 seconds to allies within 4 visible cells. Each grant lasts 12 seconds. It leaves the roof and walls unchanged."),
+        ("tinyHut","Tiny Hut",3,643,"Evocation","Conjure an indestructible bedroll on two clear cells. Select an undrafted pawn and right-click the hut to rest without giving up their usual bed. It shields one sleeper from attacks, including explosions. Psychic damage still reaches them.\n\nAllies within 4 visible cells stay at 21°C, take half ranged damage and gain 15 temporary HP every 6 seconds. Each grant lasts 12 seconds."),
         ("glyph","Glyph of Warding",3,644,"Abjuration","Inscribe a trap within 2 cells of its intended victims. Choose a trigger and a burst of 72 radiant damage, halved on a Dexterity save, or store a prepared attack for one additional rank 1 slot. The first activation consumes the rune."),
         ("forbiddance","Forbiddance",6,645,"Abjuration","Block local teleport arrivals and Arcane Gates within 8 cells. Every 3 seconds, hostile summons, Aberrations, Celestials, Elementals, Fey, Fiends and Undead within 8 visible cells take 18 radiant damage. A DC 15 Dexterity save halves the damage."),
         ("guardsWards","Guards and Wards",6,646,"Abjuration","Seal doors within 5 cells against outsiders. Select the rune to slow intruders or test their Wisdom every 6 seconds, halting them for 3 seconds on a failure."),
@@ -185,8 +184,9 @@ public sealed partial class OriginComp
     static string StructureDuration(string id)=>ImageSpell(id)?ControlDuration(id):StructureTicks(id) switch{
         20000=>"8 colony hours",60000=>"24 colony hours",2500=>"1 colony hour",15000=>"6 colony hours",3600000=>"1 colony year",1800=>"30 seconds",_=>"20 seconds"
     };
-    static ThingDef StructureDef(string id)=>ThingDef.Named("RimRealms_Structure_"+(WardRadius(id)>0?"rune":id));
+    static ThingDef StructureDef(string id)=>ThingDef.Named("RimRealms_Structure_"+(id!="tinyHut" && WardRadius(id)>0?"rune":id));
     List<IntVec3> SpellFootprint(string id,IntVec3 aim){
+        if(id=="tinyHut")return GenAdj.OccupiedRect(aim,Rot4.South,StructureDef(id).size).Cells.ToList();
         if(id=="dancingLights")return GenAdj.CardinalDirections.Select(d=>aim+d*2).ToList();
         if(!SolidPanel(id))return new List<IntVec3>{aim};
         var dir=aim-Caster.Position;
@@ -230,6 +230,7 @@ public sealed partial class OriginComp
                 !GenSight.LineOfSight(Caster.Position,c,map,true) || c.GetThingList(map).Any(t=>t is not Mote &&
                     (SolidPanel(id) || t is not Filth && !(t is Plant plant && !plant.def.plant.IsTree && plant.def.passability==Traversability.Standable))))return false;
         }
+        if(id=="tinyHut")return !GenSpawn.WouldWipeAnythingWith(cell,Rot4.South,StructureDef(id),map,_=>true);
         return !SolidPanel(id) || WallBypass(cells,cell,map);
     }
     void StructurePreview(string id,IntVec3 cell){
@@ -245,6 +246,15 @@ public sealed partial class OriginComp
         if(!StructureAim(id,cell))return;
         var def=StructureDef(id);
         var signs=Caster.Map.GetComponent<SpellBursts>();
+        if(id=="tinyHut"){
+            var hut=(TinyHut)ThingMaker.MakeThing(def);
+            hut.expires=PowerTick+StructureTicks(id);
+            hut.SetFaction(Caster.Faction);
+            GenSpawn.Spawn(hut,cell,Caster.Map,Rot4.South);
+            signs.PlaceSeal(hut,id,cell);
+            signs.SealSound(id,cell);
+            return;
+        }
         foreach(var c in SpellFootprint(id,cell)){
             var piece=(SpellStructure)ThingMaker.MakeThing(def);
             piece.expires=PowerTick+StructureTicks(id);

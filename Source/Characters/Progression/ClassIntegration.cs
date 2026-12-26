@@ -185,6 +185,8 @@ public sealed partial class OriginComp
     {
         absorbed=false;
         if(ControlPhased){absorbed=true;return;}
+        if(TinyHut.Blocks(Caster,dinfo) &&
+           (TypedResistance.Classify(Caster,dinfo,consume:false)&DamageFamily.Psychic)==0){absorbed=true;return;}
         if(dinfo.Instigator is Pawn attacker && !dinfo.Def.isRanged && !dinfo.Def.isExplosive &&
             dinfo.Def.armorCategory!=null && attacker.GetComp<OriginComp>()?.IsMist==true){absorbed=true;return;}
         Contact(dinfo.Instigator as Pawn);
@@ -225,12 +227,14 @@ public sealed partial class OriginComp
         if(Active && !LostTraining)Absorb(ref dinfo,out absorbed);
         else if(Shielded && DirectImpact(dinfo))BlockImpact(ref dinfo,ref absorbed,ref spells.shield,"Shield");
         SpendTemp(ref dinfo,ref absorbed);
-        if(!Active || LostTraining){FormHit(ref dinfo,ref absorbed);return;}
-        if(absorbed || dinfo.Amount<=0)return;
-        bool parried=Deflect(ref dinfo,family) || TryParry(ref dinfo);
-        if(dinfo.Amount<=0){absorbed=true;return;}
-        ShieldHit(ref dinfo,ref absorbed,!parried);
+        if(Active && !LostTraining){
+            if(absorbed || dinfo.Amount<=0)return;
+            bool parried=Deflect(ref dinfo,family) || TryParry(ref dinfo);
+            if(dinfo.Amount<=0){absorbed=true;return;}
+            ShieldHit(ref dinfo,ref absorbed,!parried);
+        }
         FormHit(ref dinfo,ref absorbed);
+        if(!absorbed)TypedResistance.RouteImpact(Caster,family,ref dinfo);
     }
     public override void CompTickInterval(int delta)
     {

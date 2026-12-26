@@ -96,8 +96,20 @@ public sealed partial class OriginComp
 [StaticConstructorOnStartup]
 static class HutClimate
 {
-    static HutClimate()=>new Harmony("rimrealms.hut").Patch(AccessTools.PropertyGetter(typeof(Thing),"AmbientTemperature"),
-        postfix:new HarmonyMethod(typeof(HutClimate),nameof(Temperature)));
+    static HutClimate(){
+        var harmony=new Harmony("rimrealms.hut");
+        harmony.Patch(AccessTools.PropertyGetter(typeof(Thing),"AmbientTemperature"),
+            postfix:new HarmonyMethod(typeof(HutClimate),nameof(Temperature)));
+        // Vanilla treats a bed without material costs as sleeping on the ground.
+        // Only suppress those two memories when the actual bed was the hut.
+        if(AccessTools.Method(typeof(Toils_LayDown),"ApplyBedThoughts") is {} thoughts)
+            harmony.Patch(thoughts,postfix:new HarmonyMethod(typeof(HutClimate),nameof(RestThoughts)));
+    }
+    static void RestThoughts(Pawn __0,Building_Bed __1){
+        if(__1 is not TinyHut || __0.needs?.mood?.thoughts?.memories is not {} memories)return;
+        memories.RemoveMemoriesOfDef(ThoughtDefOf.SleptOnGround);
+        memories.RemoveMemoriesOfDef(ThoughtDefOf.SleptOutside);
+    }
     static void Temperature(Thing __instance,ref float __result){
         if(__instance is Pawn p && p.Spawned && p.GetComp<OriginComp>()?.Sheltered==true)__result=21f;
     }

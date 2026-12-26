@@ -416,6 +416,9 @@ foreach ($n in 1..20) {
     $save=$state.Pack()
     $state=[RimDND.Progression]::Unpack($save)
     Assert-Progression ($state.Pack() -ceq $save) "Feat round trip $n"
+    $bonus=if($n -ge 4){2*$n}else{0}
+    if($n -ge 19){$bonus+=35}
+    Assert-Progression ($state.HitPoints -eq (8+5*($n-1)+$bonus)) "Tough retroactivity and Fortitude once at level $n"
 }
 Assert-Progression ($state.Points -eq 2 -and $state.Pick(12) -and $state.FeatAt(12) -ceq 'Speedy' -and $state.HitPoints -eq 178) 'Stacked decisions and durability'
 Assert-Progression ($state.Pack().StartsWith('4|') -and $state.Factor('MoveSpeed') -ge 1.25) 'Feat multiplier'
