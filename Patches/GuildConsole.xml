@@ -1,6 +1,0 @@
-<Patch>
-  <Operation Class="PatchOperationAdd">
-    <xpath>Defs/ThingDef[defName="CommsConsole"]/comps</xpath>
-    <value><li><compClass>RimDND.GuildAccess</compClass></li></value>
-  </Operation>
-</Patch>

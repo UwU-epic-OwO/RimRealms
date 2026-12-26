@@ -43,7 +43,11 @@ public sealed partial class OriginComp
         }
     }
 
-    bool AdventurerFoe(Pawn p)=>p?.Faction==Faction.OfPlayer && !p.IsPrisoner &&
+    bool GuildAlly=>GuildCompany.Member(Caster.Faction) && !Caster.HostileTo(Faction.OfPlayer);
+    System.Collections.Generic.IReadOnlyList<Pawn> RaidTargets()=>GuildAlly?
+        Caster.Map.mapPawns.AllPawnsSpawned:Caster.Map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer);
+
+    bool AdventurerFoe(Pawn p)=>p!=null && (GuildAlly?p.HostileTo(Faction.OfPlayer):p.Faction==Faction.OfPlayer) && !p.IsPrisoner &&
         p.HostileTo(Caster) && !p.Downed && !p.Dead && CanPerceive(p) &&
         p.GetComp<OriginComp>()?.Controlled(Condition.Veiled)!=true &&
         (p.RaceProps.Humanlike || p.RaceProps.IsMechanoid || p.mindState?.enemyTarget!=null || p.Drafted || p is SummonedPawn);
@@ -156,7 +160,7 @@ public sealed partial class OriginComp
         if(CastingSpell || PowerTick<nextAdventurerDecision || !Ready || Caster.stances.stunner.Stunned)return;
         nextAdventurerDecision=PowerTick+RaidDecisionDelay();
         if(Caster.Position.Fogged(Caster.Map) || Caster.CurJobDef==JobDefOf.Flee || Controlled(Condition.Fleeing))return;
-        var foes=Caster.Map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer);
+        var foes=RaidTargets();
         Pawn closest=null;
         int best=24*24+1;
         foreach(var p in foes){
@@ -199,7 +203,7 @@ public sealed partial class OriginComp
     enum RaidCandidate : byte { Unknown, NotFoe, Foe, BadAim, ValidAim }
     bool RaidArea(string[] kit){
         if(Caster.stances.FullBodyBusy && !WeaponRecovery)return false;
-        var foes=Caster.Map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer);
+        var foes=RaidTargets();
         if(foes.Count<2)return false;
         // Only cache within one synchronous decision. Multiple blast choices
         // share the same observer and target requirements. Secondary foes need
@@ -244,7 +248,7 @@ public sealed partial class OriginComp
     // nearest fighter. Real damage prompts the usual concentration saves.
     bool ChallengeHold(string[] kit){
         if(kit==knightKit || kit==rangerKit)return false;
-        foreach(var p in Caster.Map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer)){
+        foreach(var p in RaidTargets()){
             var enemy=p.GetComp<OriginComp>();
             if(enemy==null || enemy.held==null && enemy.twinHeld==null)continue;
             if(!AdventurerFoe(p) || !ValidSpellTarget(p) ||
@@ -291,7 +295,7 @@ public sealed partial class OriginComp
             if(!RaidReserved(Caster,id) && RaidCast(id,Caster))return;
         }
         if(kit==rangerKit || RaidArea(kit))return;
-        var foes=Caster.Map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer);
+        var foes=RaidTargets();
         var preferred=Caster.mindState?.enemyTarget as Pawn;
         if(preferred!=closest && AdventurerFoe(preferred) && ValidSpellTarget(preferred) && RaidOffense(kit,preferred))return;
         if(RaidOffense(kit,closest))return;

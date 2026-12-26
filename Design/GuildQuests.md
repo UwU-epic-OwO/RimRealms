@@ -4,25 +4,41 @@
 
 ## Development build
 
-The Core branch `guild-phase-2` adds one shared charter. Build a guild notice board (45 wood under Misc) or select a powered comms console on a home map. The colony receives one offer at a time. Opening the board on a surface home map generates a reachable destination under a scoped random seed. The contract lasts seven days on the board. Declining or letting it expire rotates the selection after a one-day wait. Both paths preserve reputation.
+On `guild-phase-2`, build a notice board under Misc for 25 wood. It works without power or research. The colony shares one contract and one independent dungeon lead across boards. The board uses the selected character sheet theme.
 
-Accepting creates an ongoing RimWorld quest and a single world site. The party has 18 days to arrive. Fortress jobs require eligible hostile pirates and the adventurer raider setting. Hunts are available without either. All jobs respect the violent quest setting.
+### Contracts
 
-| Job | Target and counterplay | Pay |
+Opening the board generates a seven-day offer. Decline or let it lapse to rotate after a day without penalty. Confirmation creates an ongoing RimWorld quest, selects it in Quests and places a world site. The native quest records the guild as an involved faction and shows the destination and guaranteed silver. Violent quests must be enabled. Ordinary raider frequency does not control these encounters.
+
+| Job | Objective | Silver |
 | --- | --- | --- |
-| The Fallen Champion | Down or kill the Fighter in a ruined keep guarded by a Cleric and Ranger. Reach the captive before victory to recruit them. | 300 silver, 10 reputation, reward choice |
-| Greymaw | Down or kill the grizzly with two wargs. Win within two in-game hours for the bonus. | 300 silver, 10 reputation, reward choice |
-| The Ash Archivist | Rank II at 10 reputation. A Wizard guarded by a Paladin and Rogue uses fire in place of blunt damage. Free the captive before victory. | 500 silver, 10 reputation, reward choice |
-| Road patrol | Repeatable warg hunt with two timber wolves when the named jobs are unavailable. | 150 silver, 5 reputation |
+| The Fallen Champion | Down or kill a Fighter guarded by a Cleric and Ranger. Reach the captive before victory to recruit them. | 300 |
+| The toll at Greymaw Pass | Defeat a Ranger and evade or fight two accomplices. Win within two hours of arrival for the bonus. | 300 |
+| The Ash Archivist | At 10 reputation, face a Wizard, Paladin and Rogue. Rescue the clerk before defeating the Wizard. | 500 |
+| The second funeral | At 20 reputation, enter the crypt, kill the lich and break the phylactery. The entrance clue identifies a side chamber. | 750 |
+| Road patrol | Repeatable when named jobs run out. Defeat a Rogue accompanied by a Fighter. | 150 |
 
-The leader marks a two-cell radius for three seconds. Leave the circle, break sight or stun the leader. Ordinary attacks continue. Withdrawing before victory, losing all participants or missing the return deadline closes the job without payment. A rescued pawn remains a colonist even after a retreat. The rescue itself grants no payment.
+Arrive within 18 days. For the lich, enter the crypt before the deadline. Avoid a marked strike by leaving the circle, breaking sight or stunning the leader. Withdrawing before victory or losing the party fails the job. A rescued pawn stays recruited. Get a surviving participant home within 18 days of victory and collect payment at a board.
 
-A surviving participant present at victory must reach a player home within 18 days. Claim at any functioning board or console. Optional objectives add 5 reputation and unlock Dawn Oath if still available. The claim consumes the named contract's one reward choice. The charter remembers previously claimed permanent items even after sale or destruction.
+Named jobs close on success or failure. Success grants 10 reputation and goodwill plus a choice of magic item. Rescue or a timely Greymaw win adds 5 to both and unlocks Dawn Oath for that claim. Patrol pays 5 of each and silver. The board tracks previously claimed blades and Stoneheart even after sale or destruction. Gear carried by guild members can also be looted.
 
-- Cinderbrand adds 3 fire damage to a wounding melee hit. Dawn Oath adds 6 radiant damage for a Paladin and remains a usable sword for others.
-- Stoneheart occupies the belt slot and adds 12 percentage points of sharp and blunt armor.
-- A Cleric can break a worn Seal of Refuge for 30 temporary HP for 60 seconds. It follows the existing replacement rule and costs no slot. A level 13 Thief meets both class gates and still consumes the seal.
-- These are distinct finished item definitions with fixed materials, value, quality and a guild reward marker. The marker excludes Wish. Crafting, enchanting and conversion of arbitrary weapons remain outside this build.
+### Guild relations
+
+First contact registers a hidden RimWorld faction with no settlements. Reputation gates work and reward choices. Native goodwill controls diplomacy. Offer 300 unforbidden silver within five cells of the board for 20 goodwill, or declare a feud while free of obligations. Hostility blocks new work and leads. Expect retaliation after a day and every ten days thereafter while violent quests are enabled. Allied guild parties can answer raids by mutual enemies once every three days. Each dispatched member has a class, a magic blade and a ward.
+
+### Dungeon maps
+
+Request a site independently of contracts. Unvisited leads expire after 18 days. Another lead requires the previous site to close and seven days to pass. Travel to the stair and choose explorers. A linked pocket map contains a loop of rooms, guards, chests and a return stair. Each chest pays once. Core supplies classed guards. With monster sites enabled, Bestiary can replace one guard or disguise a mimic as a chest. Without Bestiary, only animals with verified external creature profiles qualify to replace a guard.
+
+The lich has a separate quest site. Break the vessel first to prevent resurrection. Otherwise killing the lich starts a two-hour timer. Save the dead pawn reference and timer so the same necromancer can rise after reload. If the body is destroyed the vessel supplies a replacement.
+
+### Equipment
+
+- A wounding melee attack keeps the source weapon's actual damage definition, armor interaction and material. Cut, stab and blunt hits can trigger a separate resistance-aware effect. Cinderbrand and an Ember rune add 3 fire damage. Dawn Oath adds 6 radiant for a Paladin. No blanket armor bypass applies.
+- To enchant, select a pawn wielding a compatible nonstacking melee weapon and right-click an Ember rune. The three-second job consumes one rune and saves the effect on the individual item. This includes compatible modded weapons. Guild rewards and disposable weapons are excluded. A full crafting system and Artificer remain future work.
+- Stoneheart adds 12 percentage points of sharp and blunt armor. A Cleric can break a worn Seal of Refuge for 30 temporary HP for 60 seconds. A level 13 Thief meets both class gates.
+- The Bag of Holding adds 35 kg caravan capacity and 40 carrying capacity. Combat Extended adds 35 inventory mass capacity and 25 bulk. The other work belts improve construction speed and success, or mining and plant work speed.
+
 
 ### Persistence and verification
 
@@ -36,9 +52,14 @@ Build with `Build.ps1 -Smoke`. In an isolated profile with Harmony and Core, use
 | Offer or Claim | `-board` or `-rrchinese` | Set the matching language in Prefs first. Assert the translated heading and inspect the screenshot. |
 | Travel | `-expiry` | Unvisited site removed |
 | Battle | `-retreat` or `-loss` | Withdraw before victory or lose the last survivor afterwards |
-| Paid | `-catalogue` | Rank, additional encounters, stun, unique rewards and ordinary patrol settlement |
+| Paid | `-catalogue` | Rank, Greymaw and Archivist encounters, stun, unique rewards |
+| Fresh colony | `-rrdiplomacy` | Hidden faction, hostility, fully equipped parties, allied aid with random adventurers disabled |
+| Fresh colony, then Buried | `-rrcrypt` | Independent site, linked pocket map, reachable chests, one payout, exit after reload |
+| Fresh colony, then SoulVault | `-rrlich` | Native quest, timer across reload, same pawn rises, destroyed body, vessel and final death |
+| Fresh colony, then Runed | `-rrgear`, then `-rrbound` | Bag capacity, CE wearer stats if enabled, one rune, steel mace after reload |
+| Fresh colony with Medieval Overhaul | `-rrmedieval` | Apply the rune to a provider weapon and retain material and identity |
 
-Probes move real caravans directly to destinations and force leader deaths. They cover state transitions and persistence. They do not measure travel balance, full live combat, visual readability at speed or modded equipment compatibility. Review those before release. Public guide and Workshop copy belong to the documentation owner.
+Probes move real caravans directly to destinations and force leader deaths. They cover state transitions and persistence. They do not measure travel balance, full live combat, visual readability at speed or compatibility with every modded attack. Check the actual portal and rune jobs, allied raid trigger, loot economy and optional mimic roll in play. Review those before release. Public guide and Workshop copy belong to the documentation owner.
 
 ## Original proposal and future ideas
 

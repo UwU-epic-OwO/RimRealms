@@ -2,4 +2,7 @@
   <RR_GuildSite.label>公会委托目标</RR_GuildSite.label>
   <RR_GuildSite.description>公会已标记此远征地点。</RR_GuildSite.description>
   <RR_GuildSite.arrivedLetter>远征队已抵达。请留意首领标记的攻击范围。</RR_GuildSite.arrivedLetter>
+  <RR_GuildDelve.label>地下遗迹</RR_GuildDelve.label>
+  <RR_GuildDelve.description>石阶通往地下。先派远行队抵达石阶，再选择进入地牢的队员。</RR_GuildDelve.description>
+  <RR_GuildDelve.arrivedLetter>发现了石阶。选中石阶即可进入地牢。</RR_GuildDelve.arrivedLetter>
 </LanguageData>

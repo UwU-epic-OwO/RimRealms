@@ -1,0 +1,51 @@
+<Defs>
+  <SitePartDef>
+    <defName>RR_GuildDelve</defName><label>buried hall</label>
+    <description>A stone stair leads underground. Send the caravan to the stairs, then choose who goes down.</description>
+    <workerClass>RimDND.GuildDelve</workerClass>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/ItemStash</expandingIconTexture>
+    <arrivedLetter>You found the stair. Select it to enter the dungeon.</arrivedLetter>
+    <arrivedLetterDef>NeutralEvent</arrivedLetterDef>
+  </SitePartDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RR_Stair</defName><label>stone stair</label>
+    <description>Steps lead into the dark. Bring a weapon and leave room to carry treasure out.</description>
+    <thingClass>RimDND.GuildStair</thingClass><tickerType>Normal</tickerType>
+    <graphicData><graphicClass>Graphic_Single</graphicClass><texPath>Things/Building/Misc/CaveExit/CaveExit</texPath><drawSize>(3,3)</drawSize></graphicData>
+    <useHitPoints>false</useHitPoints><rotatable>false</rotatable><passability>Standable</passability><destroyable>false</destroyable>
+    <building><deconstructible>false</deconstructible><claimable>false</claimable><expandHomeArea>false</expandHomeArea></building>
+    <portal><pocketMapGenerator>RR_BuriedHall</pocketMapGenerator><exitDef>RR_StairExit</exitDef><pocketMapSize>61</pocketMapSize></portal>
+  </ThingDef>
+  <ThingDef ParentName="PocketMapExit">
+    <defName>RR_StairExit</defName><label>stairs to the surface</label>
+    <description>The way back to the caravan.</description>
+    <graphicData><graphicClass>Graphic_Single</graphicClass><texPath>Things/Building/Misc/CaveExit/CaveExit</texPath><drawSize>(3,3)</drawSize></graphicData>
+  </ThingDef>
+  <MapGeneratorDef>
+    <defName>RR_BuriedHall</defName><label>buried hall</label>
+    <isUnderground>true</isUnderground><disableCallAid>true</disableCallAid>
+    <pocketMapProperties><biome>Underground</biome><temperature>15</temperature><canBeCleaned>true</canBeCleaned></pocketMapProperties>
+    <genSteps><li>ElevationFertility</li><li>Underground_RocksFromGrid</li><li>Terrain</li><li>RR_CryptRooms</li><li>Fog</li></genSteps>
+  </MapGeneratorDef>
+  <GenStepDef>
+    <defName>RR_CryptRooms</defName><order>551</order><genStep Class="RimDND.CryptRooms"/>
+  </GenStepDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RR_GuildChest</defName><label>old chest</label>
+    <description>Select a colonist and right-click the chest to open it. Smashing the lock destroys the contents.</description>
+    <thingClass>RimDND.GuildChest</thingClass>
+    <graphicData><texPath>Things/RimRealms/GuildChest</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(1.4,1.4)</drawSize></graphicData>
+    <rotatable>false</rotatable><passability>PassThroughOnly</passability><fillPercent>0.3</fillPercent>
+    <building><deconstructible>false</deconstructible><claimable>false</claimable></building>
+    <statBases><MaxHitPoints>100</MaxHitPoints><Flammability>0.4</Flammability></statBases>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RR_Phylactery</defName><label>lich’s phylactery</label>
+    <description>A piece of the lich’s soul is sealed inside. Destroy this vessel to prevent the lich from returning.</description>
+    <graphicData><texPath>Things/Item/Artifact/PsychicSoothePulser</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(1.6,1.6)</drawSize><color>(180,119,255)</color></graphicData>
+    <rotatable>false</rotatable><passability>PassThroughOnly</passability>
+    <building><deconstructible>false</deconstructible><claimable>false</claimable></building>
+    <statBases><MaxHitPoints>80</MaxHitPoints><Flammability>0</Flammability></statBases>
+  </ThingDef>
+</Defs>

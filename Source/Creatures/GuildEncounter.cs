@@ -17,42 +17,29 @@ public sealed class GuildEncounter : SitePartWorker
             c.Standable(map) && !c.Roofed(map) && c.GetFirstPawn(map)==null &&
             map.reachability.CanReachMapEdge(c,TraverseParms.For(TraverseMode.PassDoors))).Take(90).ToList();
         if(cells.Count<4 || !g.Available || GuildLedger.Now>=g.deadline){g.Close(false);return;}
-        if(g.Hunt){
-            var kinds=g.job==GuildJob.Bounty?new[]{"Warg","Wolf_Timber","Wolf_Timber"}:
-                new[]{"Bear_Grizzly","Warg","Warg"};
-            for(int i=0;i<kinds.Length;i++){
-                var animal=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDef.Named(kinds[i]),null,
-                    tile:map.Tile,forceGenerateNewPawn:true,allowPregnant:false,developmentalStages:DevelopmentalStage.Adult));
-                GenSpawn.Spawn(animal,cells[i],map);
-                animal.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent,
-                    forced:true,forceWake:true,transitionSilently:true);
-                if(i==0)g.leader=animal;
-            }
-            g.leader.Name=new NameSingle(g.Title);
-            g.stage=GuildStage.Assault;
-            g.deadline=0;
-            if(g.job==GuildJob.Greymaw)g.swiftUntil=GuildLedger.Now+5000;
-            Find.LetterStack.ReceiveLetter(g.Title,g.Terms,LetterDefOf.ThreatSmall,g.leader);
-            return;
-        }
-        cells=BestiaryDungeon.Build(map,g.site.parts[0],true,cells);
+        if(!g.Hunt)cells=BestiaryDungeon.Build(map,g.site.parts[0],true,cells);
         var guards=new List<Pawn>();
-        var faction=g.site.Faction;
-        var roles=g.job==GuildJob.Ash?new[]{PathClass.Wizard,PathClass.Paladin,PathClass.Rogue}:
-            new[]{PathClass.Fighter,PathClass.Cleric,PathClass.Ranger};
+        var faction=g.site.Faction??Faction.OfAncientsHostile;
+        var roles=g.job switch{
+            GuildJob.Ash=>new[]{PathClass.Wizard,PathClass.Paladin,PathClass.Rogue},
+            GuildJob.Greymaw=>new[]{PathClass.Ranger,PathClass.Rogue,PathClass.Fighter},
+            GuildJob.Bounty=>new[]{PathClass.Rogue,PathClass.Fighter},
+            _=>new[]{PathClass.Fighter,PathClass.Cleric,PathClass.Ranger}
+        };
         foreach(var role in roles){
-            var pawn=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Pirate,faction,
-                tile:map.Tile,forceGenerateNewPawn:true,allowPregnant:false,mustBeCapableOfViolence:true,
-                canGeneratePawnRelations:false,developmentalStages:DevelopmentalStage.Adult));
-            GenSpawn.Spawn(pawn,cells[guards.Count],map);
-            if(pawn.GetComp<OriginComp>()?.MakeAdventurer(role,g.level)!=true){
-                g.Close(false);
-                return;
-            }
-            guards.Add(pawn);
+            var guard=GuildCompany.Spawn(map,cells[guards.Count],faction,role,g.level,false);
+            if(guard==null){g.Close(false);return;}
+            guards.Add(guard);
         }
         g.leader=guards[0];
         LordMaker.MakeNewLord(faction,new LordJob_DefendPoint(g.leader.Position,8f,26f),map,guards);
+        if(g.Hunt){
+            g.stage=GuildStage.Assault;
+            g.deadline=0;
+            if(g.job==GuildJob.Greymaw)g.swiftUntil=GuildLedger.Now+5000;
+            Find.LetterStack.ReceiveLetter(g.Title,"RR_Ambush".Translate(g.leader.LabelShortCap),LetterDefOf.ThreatSmall,g.leader);
+            return;
+        }
         g.captive=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist,null,
             tile:map.Tile,forceGenerateNewPawn:true,allowPregnant:false,canGeneratePawnRelations:false));
         GenSpawn.Spawn(g.captive,cells.Skip(3).OrderByDescending(c=>c.DistanceToSquared(g.leader.Position)).First(),map);

@@ -15,7 +15,7 @@ The production build compiles the C# files under `Source` recursively in filenam
 | Combat | Damage, conditions, saves, reactions and hostile adventurer decisions |
 | Spells | Catalog, preparation, resources, casting, areas, effects, summons, forms, travel and utility |
 | Creatures | Creatures, encounter rules, sites and journal |
-| Guild | Colony charter, quest lifecycle, settlement and reward eligibility. Site generation belongs in Creatures and board commands in UI. |
+| Guild | Colony charter, hidden guild diplomacy, quest lifecycle, settlement, per-weapon enchantment and reward eligibility. Site generation belongs in Creatures and board commands in UI. |
 | Compatibility | Integrations with optional external combat, appearance, equipment and riding mods |
 | Presentation | Drawing, status effects, portraits, icons, motion and timing |
 | UI | Character sheet, planner, spellbook, trays and dialogs |

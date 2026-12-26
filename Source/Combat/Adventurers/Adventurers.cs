@@ -10,7 +10,7 @@ public sealed partial class OriginComp
 {
     int adventurerLevel;
     internal bool HostileAdventurer=>adventurerLevel>0 && Active && !Caster.Dead &&
-        !Caster.IsPrisoner && Caster.Faction?.HostileTo(Faction.OfPlayer)==true;
+        !Caster.IsPrisoner && (GuildCompany.Member(Caster.Faction) || Caster.Faction?.HostileTo(Faction.OfPlayer)==true);
 
     // A bond and its companion require their own raid budget and lifecycle.
     static readonly string[] raidRangers=ClassCatalog.Options(C.Ranger).Where(s=>s!="Beast Master").ToArray();
@@ -24,7 +24,7 @@ public sealed partial class OriginComp
 
     internal bool MakeAdventurer(C path,int level,string subclass){
         if(level<1 || level>20 || suspendedClass!=null || Build.Level!=0 || HasForm || !RimDndMod.Included(Caster) ||
-            !Caster.RaceProps.Humanlike || Caster.Faction?.HostileTo(Faction.OfPlayer)!=true)return false;
+            !Caster.RaceProps.Humanlike || !GuildCompany.Member(Caster.Faction) && Caster.Faction?.HostileTo(Faction.OfPlayer)!=true)return false;
         bool ranged=Caster.equipment?.Primary?.def.IsRangedWeapon==true;
         var scores=RimDndMod.Settings.mode==WorldMode.Neutral?null:GeneratedScores();
         var draft=AdventurerDraft(path,level,ranged,scores?.Scores,subclass);

@@ -16,7 +16,7 @@ public sealed partial class OriginComp
             hit.Weapon!=attacker.equipment?.Primary?.def || !attacker.Position.AdjacentTo8WayOrInside(victim.Position))return;
         bool holy=hit.Weapon.defName=="RR_DawnOath";
         if(holy?attacker.GetComp<OriginComp>()?.GuildAttuned(PathClass.Paladin)!=true:
-            hit.Weapon.defName!="RR_Cinder")return;
+            hit.Weapon.defName!="RR_Cinder" && attacker.equipment.Primary.TryGetComp<GuildEnchantment>()?.ember!=true)return;
         var damage=holy?RadiantDamage:DamageDefOf.Burn;
         using(TypedResistance.Spell(victim,attacker,damage,holy?"blessedStrike":"elementalFury"))
             victim.TakeDamage(new DamageInfo(damage,holy?6:3,.2f,-1,attacker));

@@ -126,7 +126,7 @@ public sealed class RimDndMod : Mod
     internal static RimDndMod Instance;
     static readonly HashSet<string> Exclusions = new(StringComparer.OrdinalIgnoreCase);
     internal static bool ExcludedRace(string name)=>Exclusions.Contains(name);
-    internal static bool Included(Pawn p) => p is not SummonedPawn && !Exclusions.Contains(p.def.defName);
+    internal static bool Included(Pawn p) => p is not SummonedPawn && (!Exclusions.Contains(p.def.defName) || GuildCompany.Member(p.Faction));
     internal static bool Enabled(Pawn p) => Included(p) && (Settings?.mode != WorldMode.ClassesOnly ||
         p.GetComp<OriginComp>()?.HasClassLevels == true);
     public RimDndMod(ModContentPack content) : base(content)
@@ -169,6 +169,10 @@ internal static class Registry
         var tab = InspectTabManager.GetSharedInstance(typeof(AttributeTab));
         foreach (ThingDef race in DefDatabase<ThingDef>.AllDefsListForReading)
         {
+            if(GuildEnchantment.Eligible(race)){
+                race.comps=race.comps==null?new():new(race.comps);
+                race.comps.Add(new CompProperties(typeof(GuildEnchantment)));
+            }
             if(race.thingClass!=null && typeof(Corpse).IsAssignableFrom(race.thingClass) && race.comps!=null){
                 int rot=race.comps.FindIndex(c=>c.compClass==typeof(CompRottable));
                 if(rot>=0){

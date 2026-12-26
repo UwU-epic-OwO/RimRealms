@@ -1,0 +1,16 @@
+<Defs>
+  <FactionDef ParentName="AncientsBase">
+    <defName>RR_AdventurersGuild</defName>
+    <label>adventurers’ guild</label>
+    <fixedName>Adventurers’ Guild</fixedName>
+    <description>Independent adventurers take contracts at roadside notice boards. The guild keeps no towns or permanent camps.</description>
+    <pawnSingular>adventurer</pawnSingular><pawnsPlural>adventurers</pawnsPlural>
+    <requiredCountAtGameStart>0</requiredCountAtGameStart>
+    <maxConfigurableAtWorldCreation>0</maxConfigurableAtWorldCreation>
+    <techLevel>Medieval</techLevel>
+    <categoryTag>RR_Guild</categoryTag>
+    <generateNewLeaderFromMapMembersOnly>true</generateNewLeaderFromMapMembersOnly>
+    <settlementGenerationWeight>0</settlementGenerationWeight>
+    <pawnGroupMakers Inherit="False"/>
+  </FactionDef>
+</Defs>

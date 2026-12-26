@@ -125,9 +125,20 @@ public sealed partial class GameProbe : GameComponent
                 Find.TickManager.Pause();
                 try{GuildChecks(Check,Report);}catch(Exception e){Report("GUILD FAIL "+e);}
             }
-            if(frames==24 && (GenCommandLine.CommandLineArgPassed("board") || GenCommandLine.CommandLineArgPassed("rrchinese")))
-                Shot("Guild"+GuildLedger.CurrentLedger.stage+LanguageDatabase.activeLanguage.folderName);
-            if(frames==32)UnityEngine.Application.Quit();
+            bool boardTest=GenCommandLine.CommandLineArgPassed("board") || GenCommandLine.CommandLineArgPassed("rrchinese");
+            if(boardTest){
+                var g=GuildLedger.CurrentLedger;
+                var lang=LanguageDatabase.activeLanguage.folderName;
+                var board=Find.WindowStack.WindowOfType<GuildBoard>();
+                if(frames==24)Shot("Guild"+g.stage+lang);
+                if(frames==27 && board!=null)board.page=1;
+                if(frames==31)Shot("GuildMaps"+lang);
+                if(frames==34 && board!=null)board.page=2;
+                if(frames==38)Shot("GuildRelations"+lang);
+                if(frames==41 && board!=null && g.stage==GuildStage.Offered && g.Accept())board.ShowQuest(g.quest);
+                if(frames==51 && g.quest!=null)Shot("GuildNative"+lang);
+            }
+            if(frames==(boardTest?56:32))UnityEngine.Application.Quit();
             return;
         }
         if(GenCommandLine.CommandLineArgPassed("rrstatus") || GenCommandLine.CommandLineArgPassed("rrduel")){

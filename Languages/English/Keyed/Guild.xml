@@ -1,34 +1,72 @@
 <LanguageData>
   <RR_Guild>Adventurers’ Guild</RR_Guild>
-  <RR_GuildHelp>Open the colony charter, read contracts and claim rewards.</RR_GuildHelp>
-  <RR_Standing>Colony charter   •   Rank {1}   •   Reputation {0}</RR_Standing>
+  <RR_GuildHelp>Read job offers, ask for a dungeon map, or contact the guild.</RR_GuildHelp>
+  <RR_Standing>Rank {1}     •     {0} reputation     •     {2} ({3})</RR_Standing>
   <RR_Fallen>The Fallen Champion</RR_Fallen>
-  <RR_FallenTerms>Rank I   •   Level {0}   •   {1}   •   Tile {2}\n\nA former champion holds a ruined keep with a Cleric and a Ranger. Down or kill the Fighter.\n\nOptional — Move beside the captive before victory to free them and unlock Dawn Oath if unclaimed (+5 reputation).</RR_FallenTerms>
-  <RR_NoJobs>No open contract. Check back tomorrow on a surface home map. Fortress contracts require violent quests, hostile pirates and adventurer raiders.</RR_NoJobs>
+  <RR_FallenTerms>A former guild champion has taken over a ruined keep. Down or kill the level {0} Fighter. A Cleric and a Ranger stand guard.\n\nTo rescue the captive, move beside them before the Fighter falls. They’ll join you, and you’ll earn 5 extra reputation and goodwill.</RR_FallenTerms>
+  <RR_NoJobs>No jobs today. Check back tomorrow. The guild only posts combat jobs on surface maps when violent quests are enabled.</RR_NoJobs>
   <RR_Sign>Accept contract</RR_Sign>
   <RR_Decline>Decline without penalty</RR_Decline>
   <RR_ShowSite>Show destination</RR_ShowSite>
   <RR_Assault>Down or kill the leader. Move out of the red circle or stun the leader within 3 seconds. Move beside the captive before victory to free them.</RR_Assault>
   <RR_Freed>The captive joins your colony. Rescue bonus earned.</RR_Freed>
   <RR_Incoming>Strike in 3 seconds!</RR_Incoming>
-  <RR_GuildReturn>Target defeated. Return a participant home within 18 days, then claim payment at any guild board or powered console.</RR_GuildReturn>
-  <RR_GuildClaim>Your party has returned. Choose one reward at a guild board or powered console. Selection is final.</RR_GuildClaim>
+  <RR_GuildReturn>The job is done. Bring a survivor home within 18 days, then collect payment at the notice board.</RR_GuildReturn>
+  <RR_GuildClaim>Your party is home. Collect payment at the notice board. You can claim it once.</RR_GuildClaim>
   <RR_Paid>Payment received with {0}.</RR_Paid>
   <RR_Failed>Contract lost. No payment or reputation awarded.</RR_Failed>
   <RR_BreakSeal>Break seal</RR_BreakSeal>
-  <RR_Greymaw>Greymaw</RR_Greymaw>
-  <RR_GreymawTerms>Rank I   •   Grizzly and two wargs   •   {1}   •   Tile {2}\n\nGreymaw has taken to hunting travellers. Down or kill the marked bear. Defeat it within two in-game hours of arrival to unlock Dawn Oath if unclaimed and earn 5 extra reputation.</RR_GreymawTerms>
+  <RR_Greymaw>The toll at Greymaw Pass</RR_Greymaw>
+  <RR_GreymawTerms>A level {0} Ranger and two accomplices are robbing caravans at Greymaw Pass. Down or kill the Ranger.\n\nFinish within two hours of arriving to earn 5 extra reputation and goodwill.</RR_GreymawTerms>
   <RR_Ash>The Ash Archivist</RR_Ash>
-  <RR_AshTerms>Rank II   •   Level {0}   •   {1}   •   Tile {2}\n\nThe Archivist is burning the guild’s records. Down or kill the Wizard in the ruined keep. A Paladin and a Rogue stand guard. Free the captive by moving beside them before victory for 5 extra reputation and access to Dawn Oath if unclaimed.</RR_AshTerms>
+  <RR_AshTerms>A Wizard stole the guild’s ledger and took its clerk hostage. Defeat the level {0} Wizard at the fort. Expect a Paladin and a Rogue.\n\nMove beside the clerk before the Wizard falls to recruit them and earn 5 extra reputation and goodwill.</RR_AshTerms>
   <RR_Bounty>Road patrol</RR_Bounty>
-  <RR_BountyTerms>Rank I   •   Warg and two timber wolves   •   {1}   •   Tile {2}\n\nDown or kill the marked warg. This repeatable patrol pays silver and reputation only.</RR_BountyTerms>
-  <RR_GuildRules>Move outside the red circle or stun the leader within 3 seconds. Arrive within 18 days. Retreat or party loss forfeits payment. Return a survivor home within 18 days of victory.</RR_GuildRules>
-  <RR_ContractPay>{0} silver   •   +{1} reputation</RR_ContractPay>
-  <RR_Prizes>Choose one at home — {0}</RR_Prizes>
-  <RR_Promoted>Guild rank II attained. The Ash Archivist contract is now available.</RR_Promoted>
+  <RR_BountyTerms>Two bandits have blocked the road. Down or kill their leader, a level {0} Rogue, so the next caravan can get through.</RR_BountyTerms>
+  <RR_GuildRules>Arrive within 18 days. Retreat ends the job. Once you win, get a survivor home within 18 days.</RR_GuildRules>
+  <RR_ContractPay>{0} silver     •     +{1} reputation and goodwill</RR_ContractPay>
+  <RR_Prizes>You may also choose one magic item at the board.</RR_Prizes>
+  <RR_Promoted>You reached rank II. The Ash Archivist is available. At 20 reputation the guild will offer The Second Funeral.</RR_Promoted>
   <RR_OfferDue>Offer expires in {0}</RR_OfferDue>
   <RR_ArriveDue>Reach the site within {0}</RR_ArriveDue>
   <RR_ReturnDue>Return home within {0}</RR_ReturnDue>
   <RR_NextDue>New posting in {0}</RR_NextDue>
   <RR_PowerReady>Requires a conscious wearer with fewer than 30 temporary HP.</RR_PowerReady>
+  <RR_Lich>The second funeral</RR_Lich>
+  <RR_LichTerms>The guild buried a necromancer last winter. Yesterday he walked back into the village.\n\nEnter the crypt. Kill the level {0} lich and destroy his phylactery. You can break it first. If you kill him first, you have two hours before he rises again.</RR_LichTerms>
+  <RR_BonusBlade>The optional objective also unlocks Dawn Oath.</RR_BonusBlade>
+  <RR_Retaliate>A guild party has come to settle the feud. They carry enchanted weapons and wards.</RR_Retaliate>
+  <RR_Reinforce>Guild adventurers have arrived to defend your colony.</RR_Reinforce>
+  <RR_Ambush>Down or kill {0}. If a red circle appears, move out or stun the leader within three seconds.</RR_Ambush>
+  <RR_StairFound>Select the stone stair to send colonists underground. They can use the stairs below to return with loot.</RR_StairFound>
+  <RR_LichName>Veyr the Twice-Buried</RR_LichName>
+  <RR_EastClue>The gravedigger’s notes say the soul vessel is in the northeast chamber. Break it to stop the lich returning.</RR_EastClue>
+  <RR_WestClue>The gravedigger’s notes say the soul vessel is in the northwest chamber. Break it to stop the lich returning.</RR_WestClue>
+  <RR_SoulClock>The lich has fallen. Destroy the phylactery within two hours or he will rise again.</RR_SoulClock>
+  <RR_Risen>The lich has risen. His phylactery is still intact.</RR_Risen>
+  <RR_OpenChest>Open chest</RR_OpenChest>
+  <RR_Found>Found {0}.</RR_Found>
+  <RR_EmberLabel>Emberbound {0}</RR_EmberLabel>
+  <RR_EmberEffect>Wounding melee hits deal 3 extra fire damage.</RR_EmberEffect>
+  <RR_Bound>The rune binds to {0}.</RR_Bound>
+  <RR_NeedWeapon>Equip an unenchanted melee weapon first</RR_NeedWeapon>
+  <RR_Bind>Consume rune to enchant {0}</RR_Bind>
+  <RR_WorkTab>Contracts</RR_WorkTab>
+  <RR_DelveTab>Dungeon maps</RR_DelveTab>
+  <RR_RelationsTab>Guild relations</RR_RelationsTab>
+  <RR_Ally>Allied</RR_Ally>
+  <RR_Hostile>Hostile</RR_Hostile>
+  <RR_Neutral>Neutral</RR_Neutral>
+  <RR_RelationsText>At 75 goodwill the guild becomes an ally. Allied parties can help against shared enemies once every three days.\n\nIf you declare a feud, the guild stops offering work and sends a raiding party after a day. More can follow every ten days. Restore goodwill to zero to make peace.</RR_RelationsText>
+  <RR_SendSilver>Send 300 silver for goodwill</RR_SendSilver>
+  <RR_NeedSilver>Place 300 unforbidden silver within five tiles of the notice board.</RR_NeedSilver>
+  <RR_Feud>Declare a feud</RR_Feud>
+  <RR_FeudConfirm>Declare war on the guild? Contracts will stop and a guild party will attack your colony.</RR_FeudConfirm>
+  <RR_DelveText>The guild can mark a buried hall on your map. Take a caravan to the stone stair and choose who goes inside. Explore the rooms, open chests and bring home whatever you find.\n\nThis is a lead, not a contract. You can leave at any time. Unvisited entrances disappear after 18 days.</RR_DelveText>
+  <RR_Locate>Mark a dungeon on the world map</RR_Locate>
+  <RR_NoLead>No reachable dungeon is available.</RR_NoLead>
+  <RR_SeeQuest>Open in Quests</RR_SeeQuest>
+  <RR_Peace>The guild refuses to deal with your colony. Send silver under Guild relations to make peace.</RR_Peace>
+  <RR_Busy>Finish your current contract before declaring a feud.</RR_Busy>
+  <RR_NoTribute>The guild cannot accept the payment. Check your goodwill and nearby silver.</RR_NoTribute>
+  <RR_TabPreview>Preview rewards</RR_TabPreview>
 </LanguageData>

@@ -2,13 +2,13 @@
   <ThingDef ParentName="BuildingBase">
     <defName>RR_NoticeBoard</defName>
     <label>guild notice board</label>
-    <description>A rack of sealed contracts. Select it to register a charter, compare expeditions or collect payment. Powered comms consoles share the same records.</description>
+    <description>A wooden board for contacting the Adventurers’ Guild. Take a job, ask for a dungeon map, or settle accounts with the guild.</description>
     <thingClass>Building</thingClass>
     <graphicData><texPath>Things/Building/Furniture/ShelfSmall</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>(2,2)</drawSize><color>(149,101,63)</color></graphicData>
     <designationCategory>Misc</designationCategory>
     <passability>PassThroughOnly</passability><pathCost>30</pathCost><fillPercent>0.4</fillPercent>
     <statBases><MaxHitPoints>100</MaxHitPoints><WorkToBuild>800</WorkToBuild><Flammability>1</Flammability></statBases>
-    <costList><WoodLog>45</WoodLog></costList>
+    <costList><WoodLog>25</WoodLog></costList>
     <comps><li><compClass>RimDND.GuildAccess</compClass></li></comps>
   </ThingDef>
   <SitePartDef>
@@ -76,4 +76,36 @@
     <description>A guild talisman. A Cleric or level 13 Thief wearing it can break it once for 30 temporary HP for 60 seconds. Costs no spell slot. Does not stack.</description>
     <graphicData><color>(210,126,255)</color></graphicData>
   </ThingDef>
+  <ThingDef ParentName="RR_GuildBelt">
+    <defName>RR_Holding</defName><label>bag of holding</label>
+    <description>Worn on the belt. Adds 35 kg of caravan capacity and 40 units of hand carrying capacity. With Combat Extended it also adds 35 kg of inventory capacity and 25 bulk capacity. Contents remain in the regular inventory.</description>
+    <graphicData><color>(162,111,215)</color></graphicData>
+    <equippedStatOffsets><CarryingCapacity>40</CarryingCapacity></equippedStatOffsets>
+  </ThingDef>
+  <ThingDef ParentName="RR_GuildBelt">
+    <defName>RR_Mason</defName><label>mason’s plumb line</label>
+    <description>A belt weight that always points straight down, even on a moving scaffold. Adds 30 percentage points to construction speed and 5 to construction success chance.</description>
+    <graphicData><color>(239,167,83)</color></graphicData>
+    <equippedStatOffsets><ConstructionSpeed>0.30</ConstructionSpeed><ConstructSuccessChance>0.05</ConstructSuccessChance></equippedStatOffsets>
+  </ThingDef>
+  <ThingDef ParentName="RR_GuildBelt">
+    <defName>RR_Root</defName><label>rootfinder’s sash</label>
+    <description>Tugs toward good soil and loose stone. Adds 25 percentage points to plant work speed and mining speed.</description>
+    <graphicData><color>(116,212,100)</color></graphicData>
+    <equippedStatOffsets><PlantWorkSpeed>0.25</PlantWorkSpeed><MiningSpeed>0.25</MiningSpeed></equippedStatOffsets>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>RR_EmberRune</defName><label>ember rune</label>
+    <description>Experimental enchantment. Equip an ordinary melee weapon, select its wielder and right-click this rune. After 3 seconds the rune is consumed. The weapon keeps its material, quality and normal damage. Wounding hits also deal 3 fire damage. One rune per weapon.</description>
+    <thingClass>RimDND.GuildRune</thingClass>
+    <modExtensions><li Class="RimDND.GuildReward"/></modExtensions>
+    <stackLimit>1</stackLimit><generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability>
+    <thingCategories><li>Artifacts</li></thingCategories>
+    <statBases><Mass>0.15</Mass><MarketValue>520</MarketValue></statBases>
+    <graphicData><texPath>Things/Item/Artifact/PsychicAnimalPulser</texPath><graphicClass>Graphic_Single</graphicClass><color>(255,99,62)</color></graphicData>
+  </ThingDef>
+  <JobDef>
+    <defName>RR_GuildUse</defName><driverClass>RimDND.GuildUseDriver</driverClass>
+    <reportString>Working on TargetA.</reportString><suspendable>false</suspendable>
+  </JobDef>
 </Defs>

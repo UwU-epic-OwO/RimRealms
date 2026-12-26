@@ -1,34 +1,72 @@
 <LanguageData>
   <RR_Guild>冒险者公会</RR_Guild>
-  <RR_GuildHelp>查阅殖民地公会章程、查看委托并领取报酬。</RR_GuildHelp>
-  <RR_Standing>殖民地公会章程   •   {1} 阶   •   声望 {0}</RR_Standing>
+  <RR_GuildHelp>查看委托、索取地牢地图或联系公会。</RR_GuildHelp>
+  <RR_Standing>{1} 阶     •     声望 {0}     •     {2}（{3}）</RR_Standing>
   <RR_Fallen>堕落的勇士</RR_Fallen>
-  <RR_FallenTerms>一阶   •   等级 {0}   •   {1}   •   地块 {2}\n\n一名昔日勇士与一名牧师、一名游侠占据了废弃堡垒。击倒或击杀战士。\n\n可选目标 — 获胜前走到俘虏身边，将其解救并解锁尚未领取的「黎明誓约」（声望 +5）。</RR_FallenTerms>
-  <RR_NoJobs>暂无委托。请明天在地表基地再来查看。堡垒委托需要允许暴力任务、存在敌对海盗并启用冒险者袭击者。</RR_NoJobs>
+  <RR_FallenTerms>公会想夺回一座废堡。请击倒或击杀占据堡垒的 {0} 级战士。另有一名牧师和一名游侠守卫堡垒。\n\n堡里还有一名俘虏。战士倒下前走到俘虏身边即可招募，并额外获得 5 点声望和好感度。</RR_FallenTerms>
+  <RR_NoJobs>今天暂无委托，请明天再来。公会只在允许暴力任务的地表基地发布战斗委托。</RR_NoJobs>
   <RR_Sign>接受委托</RR_Sign>
   <RR_Decline>婉拒（无惩罚）</RR_Decline>
   <RR_ShowSite>显示目的地</RR_ShowSite>
   <RR_Assault>击倒或击杀首领。请在 3 秒内离开红圈或击晕首领。胜利前走到俘虏身边即可解救。</RR_Assault>
   <RR_Freed>俘虏已加入殖民地。已获得解救奖励。</RR_Freed>
   <RR_Incoming>3 秒后重击！</RR_Incoming>
-  <RR_GuildReturn>已击败目标。请在 18 天内让一名队员回家，然后通过任一公会公告板或通电的通讯台领取报酬。</RR_GuildReturn>
-  <RR_GuildClaim>队员已归来。请通过公会公告板或通电的通讯台选择一件奖励。选定后无法更改。</RR_GuildClaim>
+  <RR_GuildReturn>委托已完成。请在 18 天内让一名幸存队员回家，然后在公告板领取报酬。</RR_GuildReturn>
+  <RR_GuildClaim>队员已归来。请在公告板领取报酬，仅可领取一次。</RR_GuildClaim>
   <RR_Paid>已收到报酬及{0}。</RR_Paid>
   <RR_Failed>委托失败。未获得报酬或声望。</RR_Failed>
   <RR_BreakSeal>破印</RR_BreakSeal>
-  <RR_Greymaw>灰颚</RR_Greymaw>
-  <RR_GreymawTerms>一阶   •   灰熊和两只座狼   •   {1}   •   地块 {2}\n\n灰颚开始猎杀旅人。击倒或击杀标记的灰熊。抵达后两游戏小时内获胜可解锁尚未领取的黎明誓约，另加 5 点声望。</RR_GreymawTerms>
+  <RR_Greymaw>灰颚山口的路霸</RR_Greymaw>
+  <RR_GreymawTerms>一名 {0} 级游侠和两名同伙在灰颚山口劫掠商队。请击倒或击杀游侠。\n\n抵达后两小时内得手，可额外获得 5 点声望和好感度。</RR_GreymawTerms>
   <RR_Ash>灰烬档案官</RR_Ash>
-  <RR_AshTerms>二阶   •   等级 {0}   •   {1}   •   地块 {2}\n\n档案官正在焚烧公会档案。击倒或击杀废堡中的法师。圣武士和游荡者负责守卫。胜利前走到俘虏身边即可解救，另加 5 点声望，若未领取过黎明誓约还可将其解锁。</RR_AshTerms>
+  <RR_AshTerms>一名法师偷走公会账簿，还劫持了书记员。请在堡垒击倒或击杀这名 {0} 级法师。守卫是一名圣武士和一名游荡者。\n\n法师倒下前走到书记员身边即可招募，并额外获得 5 点声望和好感度。</RR_AshTerms>
   <RR_Bounty>道路巡逻</RR_Bounty>
-  <RR_BountyTerms>一阶   •   座狼和两只森林狼   •   {1}   •   地块 {2}\n\n击倒或击杀标记的座狼。此委托可重复，仅奖励白银和声望。</RR_BountyTerms>
-  <RR_GuildRules>请在 3 秒内离开红圈或击晕首领。请在 18 天内抵达。撤退或全军覆没将失去报酬。胜利后 18 天内，至少一名幸存队员须返回基地。</RR_GuildRules>
-  <RR_ContractPay>{0} 白银   •   声望 +{1}</RR_ContractPay>
-  <RR_Prizes>回家后选择一件 — {0}</RR_Prizes>
-  <RR_Promoted>公会晋升至二阶。已解锁灰烬档案官委托。</RR_Promoted>
+  <RR_BountyTerms>两名劫匪封锁了道路。请击倒或击杀为首的 {0} 级游荡者，让下一支商队顺利通过。</RR_BountyTerms>
+  <RR_GuildRules>请在 18 天内抵达。胜利前撤退视为失败。获胜后 18 天内让一名幸存队员返回基地，即可在公告板领取报酬。</RR_GuildRules>
+  <RR_ContractPay>{0} 白银     •     声望和好感度各 +{1}</RR_ContractPay>
+  <RR_Prizes>还可在公告板任选一件魔法物品。</RR_Prizes>
+  <RR_Promoted>公会已升至二阶，解锁灰烬档案官委托。声望达到 20 时可接取「第二场葬礼」。</RR_Promoted>
   <RR_OfferDue>委托将在 {0} 后过期</RR_OfferDue>
   <RR_ArriveDue>请在 {0} 内抵达</RR_ArriveDue>
   <RR_ReturnDue>请在 {0} 内回家</RR_ReturnDue>
   <RR_NextDue>下次发布还需 {0}</RR_NextDue>
   <RR_PowerReady>佩戴者须保持清醒，且临时生命值少于 30。</RR_PowerReady>
+  <RR_Lich>第二场葬礼</RR_Lich>
+  <RR_LichTerms>去年冬天，公会下葬了一名死灵法师。昨天他又走回了村子。\n\n请进入墓穴，杀死 {0} 级巫妖并摧毁命匣。可以先摧毁命匣。如果先杀巫妖，他会在两小时后复活。</RR_LichTerms>
+  <RR_BonusBlade>完成可选目标还可解锁黎明誓约。</RR_BonusBlade>
+  <RR_Retaliate>公会派来一队冒险者报复。他们携带附魔武器和护符。</RR_Retaliate>
+  <RR_Reinforce>公会冒险者赶来支援你的殖民地。</RR_Reinforce>
+  <RR_Ambush>击倒或击杀{0}。出现红圈后，请在三秒内离开红圈或击晕首领。</RR_Ambush>
+  <RR_StairFound>选中石阶，派殖民者前往地下。可从地下的楼梯带着战利品返回地表。</RR_StairFound>
+  <RR_LichName>两度下葬的维尔</RR_LichName>
+  <RR_EastClue>据掘墓人记载，命匣藏在东北侧墓室。摧毁它可阻止巫妖复活。</RR_EastClue>
+  <RR_WestClue>据掘墓人记载，命匣藏在西北侧墓室。摧毁它可阻止巫妖复活。</RR_WestClue>
+  <RR_SoulClock>巫妖已经倒下。请在两小时内摧毁命匣，否则他会复活。</RR_SoulClock>
+  <RR_Risen>命匣尚存，巫妖已经复活。</RR_Risen>
+  <RR_OpenChest>打开宝箱</RR_OpenChest>
+  <RR_Found>找到了{0}。</RR_Found>
+  <RR_EmberLabel>余烬附魔·{0}</RR_EmberLabel>
+  <RR_EmberEffect>近战致伤时追加 3 点火焰伤害。</RR_EmberEffect>
+  <RR_Bound>符文已附着于{0}。</RR_Bound>
+  <RR_NeedWeapon>请先装备一把未附魔的近战武器</RR_NeedWeapon>
+  <RR_Bind>消耗符文为{0}附魔</RR_Bind>
+  <RR_WorkTab>委托</RR_WorkTab>
+  <RR_DelveTab>地牢地图</RR_DelveTab>
+  <RR_RelationsTab>公会关系</RR_RelationsTab>
+  <RR_Ally>盟友</RR_Ally>
+  <RR_Hostile>敌对</RR_Hostile>
+  <RR_Neutral>中立</RR_Neutral>
+  <RR_RelationsText>好感度达到 75 时公会将与你结盟。盟友可派人协助抵御共同的敌人，每三天最多一次。\n\n向公会宣战后，公会会停止发布委托，并在一天后派人袭击。此后每十天可能再次袭击。好感度恢复至零即可议和。</RR_RelationsText>
+  <RR_SendSilver>赠送 300 白银以提升好感度</RR_SendSilver>
+  <RR_NeedSilver>请将 300 白银放在公告板五格以内，并取消禁用。</RR_NeedSilver>
+  <RR_Feud>向公会宣战</RR_Feud>
+  <RR_FeudConfirm>确定向公会宣战？公会将停止发布委托，并派冒险者袭击殖民地。</RR_FeudConfirm>
+  <RR_DelveText>公会可以标出一座地下遗迹。派远行队抵达石阶，选择入内的队员。探索墓室、打开宝箱，带回找到的物品。\n\n这条线索不算委托，随时可以离开。若无人前往，入口会在 18 天后消失。</RR_DelveText>
+  <RR_Locate>在世界地图上标出地牢</RR_Locate>
+  <RR_NoLead>暂无可抵达的地牢。</RR_NoLead>
+  <RR_SeeQuest>在任务栏中查看</RR_SeeQuest>
+  <RR_Peace>公会拒绝与你往来。可在「公会关系」中赠送白银以议和。</RR_Peace>
+  <RR_Busy>请先结清当前委托再宣战。</RR_Busy>
+  <RR_NoTribute>公会无法收款。请检查好感度和附近的白银。</RR_NoTribute>
+  <RR_TabPreview>预览奖励</RR_TabPreview>
 </LanguageData>
