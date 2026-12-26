@@ -18,7 +18,9 @@ public sealed partial class OriginComp
                 ("fiend",C.Warlock,6,"Firefighting")}){
                 BondClass(type,17);
                 Caster.stances.SetStance(new Stance_Mobile());
+                ProbeLoadout(id);
                 if(id!="beast")ToggleBond(id);
+                if(CastProblem(id,rank) is string reason)throw new InvalidOperationException("Cannot cast "+id+" · "+reason);
                 check(BeginSpell(id,rank,Caster) && ReleaseSpell(),"Cast "+id);
                 var p=Spirit(id);
                 check(p!=null && p.Spawned && !p.IsColonist && p.needs.mood==null && p.drafter!=null &&
