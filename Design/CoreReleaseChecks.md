@@ -2,6 +2,16 @@
 
 Test target is RimWorld 1.7.5041 on Windows. The shipping build excludes the test components. Keep saves, game logs, mod settings, XML snapshots and test profiles out of version control. Run destructive gameplay probes only in disposable profiles.
 
+## v0.5.0 Health tab compatibility
+
+On RimWorld 1.7, Nice Health Tab (Workshop 3328729902) replaced the medical list and hid the Core panel while the original list-data checks continued to pass. The optional adapter now allocates room inside its medical column. The isolated checks passed on vanilla Health in English and Simplified Chinese and with Nice Health Tab after Core in English and before Core in Chinese. All four profiles ran without VEF.
+
+Use `-rimdndclass -rrsheets -rrhealthlayout` on the sheet fixture, adding `-rrnice` when the provider is enabled. For Chinese set the profile language and add `-rrchinese`. Inspect the default, legacy and vanilla views at 1280×800. Verify the bleeding warning and separate scroll areas, collapse and restoration, and removal of the effects panel on switching to an unaffected pawn. The test sets scroll and collapse state directly. Check manual input and any other health renderer independently.
+
+## v0.5.0 targeting fixture
+
+The isolated `-rrfixes` pass completed 181 checks in English with VEF and 184 in Simplified Chinese without VEF. The extra three check translated labels and descriptions. Use live unarmored targets for the two wound assertions. Separate scripted casts on the same paused tick by restoring a mobile stance, since a native cooldown can survive a normal stance change. For Fireball keep fuel away from the centre, check the centre’s flammability before impact and check the resulting fires independently. These checks do not isolate the reason an earlier randomly equipped target took no wound. Retain armored combat as a separate case.
+
 ## v0.4.7 final targeting and ignition pass
 
 The isolated RimWorld game passed 134 checks with `-rimdndclass -rrfixes`. These covered the cast path for downed targets, projectile destinations, object and ground targeting, cone damage, repeated Sunbeam pulses, flammability on wood, duplicate effects and Action Surge. The earlier ignition draft was folded into this release.

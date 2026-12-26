@@ -61,6 +61,7 @@ Run `Build.ps1` for the player DLL, `Build.ps1 -Smoke` for the isolated probe an
 | `-rrsupport` | Training dummy impacts, practice orders and sleep disturbances from Unseen Servant versus other pawns |
 | `-rrcooldowns` | Automation, shared reactions, Pact slot rank and interleaving attacks with spells. Look for any `FAIL` line across the complete log. |
 | `-rrsheets` | Health list, Mage Armor, movement breakdown, Vanilla and Glacier screenshots. Run again with the profile’s `Prefs.xml` set to `ChineseSimplified (简体中文)` and add `-rrchinese` to assert the actual translations. |
+| `-rrsheets -rrhealthlayout` | Active effects on the Health tab, long injury list, collapse, scrolling and switching pawns. With Nice Health Tab enabled add `-rrnice` for its new, legacy and original layouts. Test either load order and use `-rrchinese` for a Chinese profile. |
 | `-rrgeometry` | Ordered footprints, walls and edges, moving zones, projection cleanup, classless hearing, spell inventory TSV and tray parity |
 | `-rrduel -rrcontact` | Native melee swings with Parry armed, then a Monk with Flurry active. Read the contact log, since a swing alone can miss. |
 | `-rrmartialav` | Controlled sparring, actor poses, alternating SMYH fists, armed guard, grip recovery, crowded feedback, native rifle deflection and melee counter outside CE |

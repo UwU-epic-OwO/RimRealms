@@ -99,10 +99,10 @@ public sealed partial class OriginComp
         }
         boonRecipients=null;
     }
-    IEnumerable<string> BoonSummary(){
+    IEnumerable<(string label,int end)> BoonSummary(){
         if(boons==null)yield break;
         foreach(var b in boons)if(BenefitActive(b))
-            yield return Pages[DivineIndex(b.id)].name+(b.id=="enhance"?" · "+(Ability)b.option:b.id=="enlarge"?b.option==1?" · smaller":" · larger":"")+" "+Remaining(b.end);
+            yield return (Pages[DivineIndex(b.id)].name+(b.id=="enhance"?" · "+(Ability)b.option:b.id=="enlarge"?b.option==1?" · smaller":" · larger":""),b.end);
     }
     bool CanPhaseTo(IntVec3 cell)=>Ready && Caster.Spawned && !CastingSpell && !InAntimagic && HasBoon("ethereal") &&
         !DragonRiding.Riding(Caster) && Caster.carryTracker?.CarriedThing==null && cell!=Caster.Position &&

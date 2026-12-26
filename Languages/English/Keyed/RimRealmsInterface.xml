@@ -12,4 +12,5 @@
   <RRText_BlindedState>Blinded</RRText_BlindedState>
   <RRText_DeafenedState>Deafened</RRText_DeafenedState>
   <RRText_StatClassLevels>Class levels</RRText_StatClassLevels>
+  <RR_HealthTemp>Temporary HP {0}/{1} · {2}</RR_HealthTemp>
 </LanguageData>

@@ -135,6 +135,10 @@ public sealed partial class GameProbe : GameComponent
                 if(frames==25)Shot("Vanilla");
                 if(frames==30)InspectPaneUtility.OpenTab(typeof(ITab_Pawn_Health));
                 if(frames==40)Shot("Health");
+                if(GenCommandLine.CommandLineArgPassed("rrhealthlayout") && frames>40){
+                    HealthLayoutFrame(pawn,Check,Report,Shot);
+                    return;
+                }
                 if(frames==45){c.themeOverride=(int)SheetTheme.Glacier;CharacterSheet.Open(pawn,SheetPage.Scores);}
                 if(frames==55)Shot("Glacier");
                 if(frames==60)CharacterSheet.Open(pawn,SheetPage.Effects);

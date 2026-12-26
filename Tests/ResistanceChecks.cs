@@ -180,7 +180,10 @@ public sealed partial class OriginComp
         blessEnd=PowerTick+1200;
         Invalidate();
         var rows=PowerLines(true,true);
-        report(string.Join(" | ",rows.Select(DisplayText.Get)));
+        report(string.Join(" | ",rows.Select((line,i)=>DisplayText.Get(line)+" "+rows.Timer(i))));
+        int armorRow=rows.FindIndex(line=>line=="Mage Armor");
+        check(armorRow>=0 && rows.Timer(armorRow)=="RR_TempSeconds".Translate(150).ToString(),
+            "Health lists Mage Armor duration separately in the active language");
         report(MageArmor.Ratings);
         bool chinese=GenCommandLine.CommandLineArgPassed("rrchinese");
         foreach(var lang in new[]{LanguageDatabase.defaultLanguage,LanguageDatabase.activeLanguage}){

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <RR_HealthEffects>生效中的效果（{0}）</RR_HealthEffects>
+  <RR_HealthEffects>当前效果（{0}）</RR_HealthEffects>
   <RR_TrainingSum>训练加成合计</RR_TrainingSum>
   <RR_MageArmorRatings>利器 {0}   ·   钝器 {1}   ·   热量 {2}</RR_MageArmorRatings>
   <RRText_SheetVanilla>原版</RRText_SheetVanilla>
@@ -12,4 +12,5 @@
   <RRText_BlindedState>目盲</RRText_BlindedState>
   <RRText_DeafenedState>耳聋</RRText_DeafenedState>
   <RRText_StatClassLevels>职业等级</RRText_StatClassLevels>
+  <RR_HealthTemp>临时生命值 {0}/{1} · {2}</RR_HealthTemp>
 </LanguageData>

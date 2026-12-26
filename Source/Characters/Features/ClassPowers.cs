@@ -35,12 +35,30 @@ public sealed partial class OriginComp
         !Caster.InMentalState && Caster.Awake() && !Caster.IsPrisoner;
     static string Remaining(int tick) => ((tick - PowerTick + 59) / 60) + "s";
     public string PowerSummary=>string.Join(" · ",PowerLines(false));
-    internal List<string> PowerLines(bool activeOnly,bool health=false)
+    // Keep the end ticks separate for Health. The sheet and inspect text
+    // use the same entries inline, without parsing localized durations.
+    internal sealed class EffectLines(bool health) : List<string>
     {
-        var parts = new List<string>();
-        parts.AddRange(BoonSummary());
+        readonly Dictionary<int,int> deadlines=health?new():null;
+        internal void Timed(string label,int end,string separator=" "){
+            if(!health){Add(label+separator+Remaining(end));return;}
+            deadlines[Count]=end;
+            Add(label);
+        }
+        internal string Timer(int index)=>deadlines!=null && deadlines.TryGetValue(index,out var end)
+            ?"RR_TempSeconds".Translate(Math.Max(0,(end-PowerTick+59)/60)).ToString():null;
+    }
+
+    internal EffectLines PowerLines(bool activeOnly,bool health=false)
+    {
+        var parts = new EffectLines(health);
+        foreach(var (label,end) in BoonSummary())parts.Timed(label,end);
         if(!FocusFree)parts.Add(FocusStatus);
-        if(TempHP>0)parts.Add(TempSummary);
+        if(TempHP>0){
+            if(!health || temporary.rage)parts.Add(TempSummary);
+            else parts.Timed("RR_HealthTemp".Translate(temporary.points.ToString("0.#"),
+                temporary.maximum.ToString("0.#"),DisplayText.Get(temporary.source)),temporary.end);
+        }
         AlliedSummary(parts);
         if(bastion>0)parts.Add($"Bastion of Law {bastion:0.#}");
         if(dragonWard>0)parts.Add($"Draconic ward {dragonWard:0.#}");
@@ -60,7 +78,7 @@ public sealed partial class OriginComp
             }
         }else{
             void Timed(string title,int end){
-                if(end>PowerTick)parts.Add(title+" "+Remaining(end));
+                if(end>PowerTick)parts.Timed(title,end);
             }
             Timed("Slow",slowEnd);
             Timed("Bane",baneEnd);
@@ -72,15 +90,15 @@ public sealed partial class OriginComp
             Timed("Mantle of Inspiration",inspiringMoveUntil);
             if(Singing)Timed("Bladesong",songUntil);
             if(steedEnd>PowerTick && !DragonRiding.Available)Timed("Faithful Steed",steedEnd);
-            if(surgeUntil>PowerTick)parts.Add("Action Surge "+Remaining(surgeUntil));
+            if(surgeUntil>PowerTick)parts.Timed("Action Surge",surgeUntil);
             if(utilityEffects!=null)foreach(var pair in utilityEffects){
                 int i=DivineIndex(pair.Key);
-                if(i>=0 && pair.Value>PowerTick)parts.Add(Pages[i].name+" "+Remaining(pair.Value));
+                if(i>=0 && pair.Value>PowerTick)parts.Timed(Pages[i].name,pair.Value);
             }
         }
-        if (Hasted) parts.Add("Haste " + Remaining(spells.grantedHasteUntil));
-        if (Shielded) parts.Add($"Shield {spells.shield:0.#} " + Remaining(spells.shieldUntil));
-        if (Armored) parts.Add("Mage Armor · "+Remaining(armorUntil));
+        if (Hasted) parts.Timed("Haste",spells.grantedHasteUntil);
+        if (Shielded) parts.Timed($"Shield {spells.shield:0.#}",spells.shieldUntil);
+        if (Armored) parts.Timed("Mage Armor",armorUntil," · ");
         if(activeOnly && PlateProtection){
             if(!Armored)parts.Add("Eldritch Armor");
             if(!health){
@@ -88,23 +106,23 @@ public sealed partial class OriginComp
                 parts.Add("On covered body parts, stronger apparel takes precedence.");
             }
         }
-        if(guidanceUntil>PowerTick)parts.Add("Guidance "+Remaining(guidanceUntil));
-        if(freeStepEnd>PowerTick)parts.Add("Free Misty Step "+Remaining(freeStepEnd));
-        if(hexEnd>PowerTick && mindLink!=null)parts.Add("Awakened Mind · "+mindLink.LabelShort+" "+Remaining(hexEnd));
-        if(PoisonWard)parts.Add("Protection from Poison "+Remaining(poisonWardEnd));
-        if(Silenced)parts.Add("Silence "+Remaining(silenceEnd));
-        if(imagesEnd>PowerTick)parts.Add($"Mirror Image ×{images} "+Remaining(imagesEnd));
-        if(spiritsLeft>0)parts.Add("Spirit Guardians "+Remaining(PowerTick+spiritsLeft));
-        if(bladesLeft>0)parts.Add("Blade Barrier "+Remaining(PowerTick+bladesLeft));
-        if(weaponLeft>0)parts.Add("Spiritual Weapon "+Remaining(PowerTick+weaponLeft));
-        if (blessEnd>PowerTick) parts.Add("Bless +3 "+Remaining(blessEnd));
-        if (deathEnd>PowerTick) parts.Add("Death Ward "+Remaining(deathEnd));
-        if (holyEnd>PowerTick) parts.Add("Holy Aura "+Remaining(holyEnd));
-        if (regenerationTicks>0) parts.Add("Regenerate "+Remaining(PowerTick+regenerationTicks));
-        if (inspiredUntil > PowerTick) parts.Add($"Inspired +{inspiration}% for {Remaining(inspiredUntil)}");
+        if(guidanceUntil>PowerTick)parts.Timed("Guidance",guidanceUntil);
+        if(freeStepEnd>PowerTick)parts.Timed("Free Misty Step",freeStepEnd);
+        if(hexEnd>PowerTick && mindLink!=null)parts.Timed("Awakened Mind · "+mindLink.LabelShort,hexEnd);
+        if(PoisonWard)parts.Timed("Protection from Poison",poisonWardEnd);
+        if(Silenced)parts.Timed("Silence",silenceEnd);
+        if(imagesEnd>PowerTick)parts.Timed($"Mirror Image ×{images}",imagesEnd);
+        if(spiritsLeft>0)parts.Timed("Spirit Guardians",PowerTick+spiritsLeft);
+        if(bladesLeft>0)parts.Timed("Blade Barrier",PowerTick+bladesLeft);
+        if(weaponLeft>0)parts.Timed("Spiritual Weapon",PowerTick+weaponLeft);
+        if (blessEnd>PowerTick) parts.Timed("Bless +3",blessEnd);
+        if (deathEnd>PowerTick) parts.Timed("Death Ward",deathEnd);
+        if (holyEnd>PowerTick) parts.Timed("Holy Aura",holyEnd);
+        if (regenerationTicks>0) parts.Timed("Regenerate",PowerTick+regenerationTicks);
+        if (inspiredUntil > PowerTick) parts.Timed($"Inspired +{inspiration}%",inspiredUntil," for ");
         if (heroUntil?.Count > 0)
             foreach (var c in HeroClasses)
-                if (Running(c)) parts.Add($"{HeroName(c)} {Remaining(heroUntil[c])}");
+                if (Running(c)) parts.Timed(HeroName(c),heroUntil[c]);
         return parts;
     }
 
