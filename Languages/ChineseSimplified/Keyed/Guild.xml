@@ -3,32 +3,30 @@
   <RR_GuildHelp>查看委托、索取地牢地图或联系公会。</RR_GuildHelp>
   <RR_Standing>{1} 阶     •     声望 {0}     •     {2}（{3}）</RR_Standing>
   <RR_Fallen>堕落的勇士</RR_Fallen>
-  <RR_FallenTerms>公会想夺回一座废堡。请击倒或击杀占据堡垒的 {0} 级战士。另有一名牧师和一名游侠守卫堡垒。\n\n堡里还有一名俘虏。战士倒下前走到俘虏身边即可招募，并额外获得 5 点声望和好感度。</RR_FallenTerms>
+  <RR_FallenTerms>一名前公会勇士占据了一座废堡。一名牧师和一名游侠为他守卫。\n\n击倒或杀死这名 {0} 级战士。\n\n可选目标：右键点击囚犯，选择解救。获救者会加入殖民地，你还将额外获得 5 点声望和好感度。</RR_FallenTerms>
   <RR_NoJobs>今天暂无委托，请明天再来。公会只在允许暴力任务的地表基地发布战斗委托。</RR_NoJobs>
   <RR_Sign>接受委托</RR_Sign>
-  <RR_Decline>婉拒（无惩罚）</RR_Decline>
   <RR_ShowSite>显示目的地</RR_ShowSite>
-  <RR_Assault>击倒或击杀首领。请在 3 秒内离开红圈或击晕首领。胜利前走到俘虏身边即可解救。</RR_Assault>
+  <RR_Assault>击败首领。走出红圈或击晕首领即可躲避攻击。右键点击囚犯即可解救。</RR_Assault>
   <RR_Freed>俘虏已加入殖民地。已获得解救奖励。</RR_Freed>
   <RR_Incoming>3 秒后重击！</RR_Incoming>
-  <RR_GuildReturn>委托已完成。请在 18 天内让一名幸存队员回家，然后在公告板领取报酬。</RR_GuildReturn>
+  <RR_GuildReturn>请在任务截止前让一名幸存队员返回基地。之后可在公告板领取报酬。</RR_GuildReturn>
   <RR_GuildClaim>队员已归来。请在公告板领取报酬，仅可领取一次。</RR_GuildClaim>
   <RR_Paid>已收到报酬及{0}。</RR_Paid>
   <RR_Failed>委托失败。未获得报酬或声望。</RR_Failed>
   <RR_BreakSeal>破印</RR_BreakSeal>
   <RR_Greymaw>灰颚山口的路霸</RR_Greymaw>
-  <RR_GreymawTerms>一名 {0} 级游侠和两名同伙在灰颚山口劫掠商队。请击倒或击杀游侠。\n\n抵达后两小时内得手，可额外获得 5 点声望和好感度。</RR_GreymawTerms>
+  <RR_GreymawTerms>三名强盗正在灰颚山口劫掠商队。\n\n击倒或杀死他们的首领，一名 {0} 级游侠。\n\n可选目标：抵达后两小时内击败游侠，额外获得 5 点声望和好感度。</RR_GreymawTerms>
   <RR_Ash>灰烬档案官</RR_Ash>
-  <RR_AshTerms>一名法师偷走公会账簿，还劫持了书记员。请在堡垒击倒或击杀这名 {0} 级法师。守卫是一名圣武士和一名游荡者。\n\n法师倒下前走到书记员身边即可招募，并额外获得 5 点声望和好感度。</RR_AshTerms>
+  <RR_AshTerms>一名法师抢走了公会账簿，绑架了书记员。一名圣武士和一名游荡者守卫着堡垒。\n\n击倒或杀死这名 {0} 级法师。\n\n可选目标：右键点击书记员，选择解救。书记员会加入殖民地，你还将额外获得 5 点声望和好感度。</RR_AshTerms>
   <RR_Bounty>道路巡逻</RR_Bounty>
-  <RR_BountyTerms>两名劫匪封锁了道路。请击倒或击杀为首的 {0} 级游荡者，让下一支商队顺利通过。</RR_BountyTerms>
-  <RR_GuildRules>请在 18 天内抵达。胜利前撤退视为失败。获胜后 18 天内让一名幸存队员返回基地，即可在公告板领取报酬。</RR_GuildRules>
+  <RR_BountyTerms>两名强盗封锁了道路。下一支商队很快就要到了。\n\n击倒或杀死他们的首领，一名 {0} 级游荡者。</RR_BountyTerms>
+  <RR_GuildRules>接下委托后，你有 18 天时间完成任务并让至少一名幸存队员返回基地。胜利前撤退视为失败。</RR_GuildRules>
   <RR_ContractPay>{0} 白银     •     声望和好感度各 +{1}</RR_ContractPay>
   <RR_Prizes>还可在公告板任选一件魔法物品。</RR_Prizes>
   <RR_Promoted>公会已升至二阶，解锁灰烬档案官委托。声望达到 20 时可接取「第二场葬礼」。</RR_Promoted>
   <RR_OfferDue>委托将在 {0} 后过期</RR_OfferDue>
-  <RR_ArriveDue>请在 {0} 内抵达</RR_ArriveDue>
-  <RR_ReturnDue>请在 {0} 内回家</RR_ReturnDue>
+  <RR_ReturnDue>任务将在 {0} 后失败</RR_ReturnDue>
   <RR_NextDue>下次发布还需 {0}</RR_NextDue>
   <RR_PowerReady>佩戴者须保持清醒，且临时生命值少于 30。</RR_PowerReady>
   <RR_Lich>第二场葬礼</RR_Lich>
@@ -68,5 +66,28 @@
   <RR_Peace>公会拒绝与你往来。可在「公会关系」中赠送白银以议和。</RR_Peace>
   <RR_Busy>请先结清当前委托再宣战。</RR_Busy>
   <RR_NoTribute>公会无法收款。请检查好感度和附近的白银。</RR_NoTribute>
-  <RR_TabPreview>预览奖励</RR_TabPreview>
+  <RR_DueDate>请在 {0} 前返回</RR_DueDate>
+  <RR_Catalogue>魔法物品</RR_Catalogue>
+  <RR_StyleVanilla>原版</RR_StyleVanilla>
+  <RR_StyleSimple>简约</RR_StyleSimple>
+  <RR_StyleGuild>冒险者公会</RR_StyleGuild>
+  <RR_StyleTitle>主题</RR_StyleTitle>
+  <RR_JobList>可接委托</RR_JobList>
+  <RR_Objective>任务目标</RR_Objective>
+  <RR_PayHeading>报酬</RR_PayHeading>
+  <RR_JobLocked>需要 {0} 点声望</RR_JobLocked>
+  <RR_GuildRoute>距基地 {0} 格</RR_GuildRoute>
+  <RR_GuildLevel>等级 {0}</RR_GuildLevel>
+  <RR_GuildPay>{0} 白银</RR_GuildPay>
+  <RR_GuildActive>当前委托</RR_GuildActive>
+  <RR_GuildOfferInfo>一次只能接一份委托。</RR_GuildOfferInfo>
+  <RR_GuildPick>选择一件物品</RR_GuildPick>
+  <RR_GuildClaimNow>领取报酬</RR_GuildClaimNow>
+  <RR_GuildDelveTitle>地下遗迹</RR_GuildDelveTitle>
+  <RR_GuildAid>结盟与敌对</RR_GuildAid>
+  <RR_GuildTribute>赠礼</RR_GuildTribute>
+  <RR_GuildArms>武器和符文</RR_GuildArms>
+  <RR_GuildGear>护符和工具</RR_GuildGear>
+  <RR_GuildAll>全部物品</RR_GuildAll>
+  <RR_Hall>公会</RR_Hall>
 </LanguageData>

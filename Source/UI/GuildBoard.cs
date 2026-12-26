@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
+using RimWorld.Planet;
 using UnityEngine;
 using Verse;
 
@@ -20,150 +22,327 @@ public sealed class GuildAccess : ThingComp
     }
 }
 
+public enum GuildStyle { Vanilla, Simple, Guild }
 internal sealed class GuildBoard : Window
 {
     readonly Thing board;
     readonly Faction guild;
-    readonly SheetStyle style;
-    readonly string[] pages={"RR_WorkTab","RR_DelveTab","RR_RelationsTab"};
-    Vector2 scroll;
-    float height;
+    readonly string[] pages={"RR_WorkTab","RR_DelveTab","RR_RelationsTab","RR_Catalogue"};
+    static readonly string[] items={"RR_Cinder","RR_DawnOath","RR_EmberRune","RR_Ward","RR_Seal","RR_Holding","RR_Mason","RR_Root"};
     internal int page;
-    bool preview;
-    public override Vector2 InitialSize=>new(720,668);
+    int filter;
+    GuildJob selected;
+    Vector2 leftScroll,rightScroll;
+    float height;
+    int distance;
+    bool ink;
+    void Route(GuildLedger g){
+        distance=-1;
+        if(g.stage!=GuildStage.Offered)return;
+        var t=g.Destination(board.Map,selected);
+        if(t.Valid)distance=Find.WorldGrid.TraversalDistanceBetween(board.Map.Tile,t);
+    }
+    readonly int partyLevel;
+    internal GuildStyle style;
+    bool Native=>style==GuildStyle.Vanilla;
+    bool Hall=>style==GuildStyle.Guild;
+    Color Paper=>ink?new(.16f,.085f,.037f):Hall?new(1f,.94f,.81f):Color.white;
+    Color Gold=>ink?new(.4f,.135f,.048f):Hall?new(1f,.78f,.4f):Native?Color.white:new(.54f,.88f,.95f);
+    Color Muted=>ink?new(.29f,.177f,.085f):Hall?new(.85f,.76f,.62f):new(.73f,.79f,.83f);
+    Color Base=>Hall?new(.108f,.076f,.057f):new(.075f,.09f,.11f);
+    Color Panel=>Hall?new(.154f,.111f,.081f):Native?new(.16f,.16f,.16f):new(.115f,.145f,.17f);
+    Color Row=>ink?new(.39f,.19f,.035f,.14f):Hall?new(.226f,.162f,.115f):Native?new(.21f,.21f,.21f):new(.15f,.19f,.22f);
+    Color Active=>Hall?(page==1?new(.085f,.24f,.25f):page==2?new(.37f,.11f,.078f):new(.39f,.23f,.105f)):Native?new(.33f,.33f,.29f):new(.13f,.31f,.37f);
+    Color Line=>Hall?new(.44f,.307f,.163f):new(.28f,.32f,.34f);
+    static string T(string key)=>key.Translate().ToString();
+    public override Vector2 InitialSize=>new(Mathf.Min(1090,UI.screenWidth-20),Mathf.Min(738,UI.screenHeight-18));
     internal GuildBoard(Thing board){
         this.board=board;
         guild=GuildCompany.Register();
-        style=SheetStyle.For(RimDndMod.Settings.theme);
+        style=RimDndMod.Settings.guildStyle;
+        var g=GuildLedger.CurrentLedger;
+        selected=g.job;
+        partyLevel=RaidLevels.For(board.Map).party;
+        Route(g);
         forcePause=true;
         doCloseX=true;
         closeOnClickedOutside=true;
         absorbInputAroundWindow=true;
     }
+    static void Fill(Rect r,Color color)=>Widgets.DrawBoxSolid(r,color);
+    static void Label(Rect r,string s,Color c,bool large=false,TextAnchor anchor=TextAnchor.MiddleLeft){
+        var a=Text.Anchor;
+        var f=Text.Font;
+        var old=GUI.color;
+        Text.Font=large?GameFont.Medium:GameFont.Small;
+        Text.Anchor=anchor;
+        GUI.color=c;
+        Widgets.Label(r,s);
+        GUI.color=old;
+        Text.Anchor=a;
+        Text.Font=f;
+    }
+    bool Control(Rect r,string label,bool active=false,bool primary=false){
+        if(Native && !active)return Widgets.ButtonText(r,label);
+        bool light=ink;
+        ink=false;
+        Fill(r,primary?(Hall?new Color(.49f,.225f,.09f):Active):active?Active:Row);
+        if(Hall){
+            Fill(new(r.x,r.y,r.width,1),Line);
+            foreach(float x in new[]{r.x+6,r.xMax-9}){
+                Fill(new(x,r.center.y-1,3,3),active || primary?Gold:Line);
+            }
+        }
+        if(primary || active)Fill(new Rect(r.x,r.yMax-2,r.width,2),Gold);
+        Widgets.DrawHighlightIfMouseover(r);
+        Label(r,label,active?Gold:Paper,false,TextAnchor.MiddleCenter);
+        ink=light;
+        return Widgets.ButtonInvisible(r);
+    }
+    void ThemeMenu(){
+        var choices=new List<FloatMenuOption>();
+        foreach(var key in new[]{GuildStyle.Vanilla,GuildStyle.Simple,GuildStyle.Guild})
+            choices.Add(new FloatMenuOption(T("RR_Style"+key),()=>{
+                style=RimDndMod.Settings.guildStyle=key;
+                RimDndMod.Instance.WriteSettings();
+            }));
+        Find.WindowStack.Add(new FloatMenu(choices));
+    }
+    internal void Tools(){filter=2;rightScroll=Vector2.zero;}
+    internal void Switch(int i){
+        page=i;
+        leftScroll=rightScroll=Vector2.zero;
+        height=0;
+    }
     public override void DoWindowContents(Rect rect){
         if(!GuildAccess.Usable(board)){Close();return;}
-        using var palette=style.Enter();
-        style.Paint(rect.size);
-        if(!SheetStyle.Vanilla)Widgets.DrawBoxSolid(rect.ContractedBy(7),new Color(.012f,.023f,.03f,.65f));
         var g=GuildLedger.CurrentLedger;
-        rect=rect.ContractedBy(21);
-        Text.Font=GameFont.Medium;
-        Widgets.Label(new Rect(rect.x,rect.y,rect.width,36),"RR_Guild".Translate());
-        Text.Font=GameFont.Small;
-        var old=GUI.color;
-        GUI.color=style.Muted;
-        Widgets.Label(new Rect(rect.x,rect.y+34,rect.width,28),"RR_Standing".Translate(g.reputation,g.Veteran?"II":"I",
-            ("RR_"+guild.PlayerRelationKind).Translate(),guild.PlayerGoodwill));
-        GUI.color=old;
-        float w=rect.width/pages.Length;
-        for(int i=0;i<pages.Length;i++){
-            var tab=new Rect(rect.x+i*w,rect.y+65,w-3,36);
-            Widgets.DrawBoxSolid(tab,i==page?style.Selected:style.Row);
-            Widgets.DrawHighlightIfMouseover(tab);
-            var anchor=Text.Anchor;
-            Text.Anchor=TextAnchor.MiddleCenter;
-            Widgets.Label(tab,pages[i].Translate());
-            Text.Anchor=anchor;
-            if(Widgets.ButtonInvisible(tab)){page=i;scroll=Vector2.zero;height=0;}
+        if(!Native)Fill(rect,Base);
+        var area=rect.ContractedBy(14);
+        GUI.BeginGroup(area);
+        float w=area.width;
+        Label(new(4,0,226,40),T("RR_Guild"),Gold,true);
+        Label(new(235,0,w-437,40),"RR_Standing".Translate(g.reputation,g.Veteran?"II":"I",
+            ("RR_"+guild.PlayerRelationKind).Translate(),guild.PlayerGoodwill),Muted);
+        var theme=new Rect(w-227,3,177,33);
+        if(Control(theme,T("RR_StyleTitle")+"   ·   "+(Hall?T("RR_Hall"):T("RR_Style"+style))+"   ▾"))ThemeMenu();
+        TooltipHandler.TipRegion(theme,T("RR_StyleTitle"));
+        float step=(w+4)/pages.Length;
+        for(int i=0;i<pages.Length;i++)
+            if(Control(new(i*step,53,step-4,38),T(pages[i]),page==i))Switch(i);
+        float left=Mathf.Clamp(w*.32f,245,342);
+        var rail=new Rect(0,103,left,area.height-103);
+        var detail=new Rect(left+12,103,w-left-12,rail.height);
+        Fill(rail,Panel);
+        Fill(detail,Panel);
+        Rail(rail.ContractedBy(10),g);
+        if(Hall){
+            Fill(detail,Line);
+            var pageRect=detail.ContractedBy(2);
+            float scale=Mathf.Max(pageRect.width,pageRect.height);
+            float u=pageRect.width/scale,v=pageRect.height/scale;
+            GUI.DrawTextureWithTexCoords(pageRect,ContentFinder<Texture2D>.Get("RimDND/Guild/Paper"),new Rect(1-u,0,u,v));
+            ink=true;
         }
-        rect.yMin+=118;
-        var area=new Rect(0,0,rect.width-18,Mathf.Max(height,rect.height));
-        Widgets.BeginScrollView(rect,ref scroll,area);
-        var list=new Listing_Standard();
-        list.Begin(new Rect(0,0,area.width,6000));
-        if(page==2)Relations(list,g);
-        else if(guild.HostileTo(Faction.OfPlayer) && g.stage!=GuildStage.Claim)list.Label("RR_Peace".Translate());
-        else if(page==1)Dungeon(list,g);
-        else Contracts(list,g);
-        height=list.CurHeight+10;
-        list.End();
+        Body(detail.ContractedBy(19),g);
+        ink=false;
+        GUI.EndGroup();
+    }
+    int Level(GuildJob key)=>Mathf.Clamp(partyLevel,key==GuildJob.Lich?10:key==GuildJob.Ash?7:3,20);
+    bool Card(Rect r,string name,string sub,bool current){
+        Fill(r,current?Active:Row);
+        if(current)Fill(new(r.x,r.y,3,r.height),Gold);
+        Widgets.DrawHighlightIfMouseover(r);
+        Label(new(r.x+14,r.y+5,r.width-20,25),name,current?Gold:Paper);
+        Label(new(r.x+14,r.y+30,r.width-20,22),sub,Muted);
+        return Widgets.ButtonInvisible(r);
+    }
+    void Rail(Rect r,GuildLedger g){
+        if(Hall){
+            var art=ContentFinder<Texture2D>.Get("RimDND/Guild/Rooms");
+            int strip=page==3?2:page;
+            float h=r.width*.324f;
+            GUI.DrawTextureWithTexCoords(new Rect(r.x,r.y,r.width,h),art,new Rect(0,(2-strip)/3f+.005f,1,.324f));
+            r.yMin+=h+10;
+        }
+        bool offers=g.stage==GuildStage.Offered;
+        bool busy=g.stage is GuildStage.Travel or GuildStage.Assault or GuildStage.Return or GuildStage.Claim;
+        string title=page==0?(busy?"RR_GuildActive":"RR_JobList"):pages[page];
+        Label(new(r.x+5,r.y,r.width-10,25),T(title),Gold);
+        r.yMin+=34;
+        if(page==0 && offers && !guild.HostileTo(Faction.OfPlayer)){
+            Label(new(r.x+5,r.yMax-29,r.width-8,28),"RR_OfferDue".Translate((g.deadline-GuildLedger.Now).ToStringTicksToPeriod()),Muted);
+            r.yMax-=36;
+        }
+        var list=GuildLedger.Jobs.Where(k=>!g.Closed(k)).OrderByDescending(k=>g.CanTake(k)).ToArray();
+        float size=page==0 && offers?list.Length*65:page==3?202:148;
+        float width=r.width-(size>r.height?18:0);
+        Widgets.BeginScrollView(r,ref leftScroll,new Rect(0,0,width,size));
+        int n=0;
+        Rect Next()=>new(0,n++*65,width,59);
+        if(page==3){
+            foreach(string key in new[]{"RR_GuildAll","RR_GuildArms","RR_GuildGear"}){
+                int i=n;
+                if(Card(Next(),T(key),(i==0?8:i==1?3:5)+"  ·  "+T("RR_Catalogue"),filter==i)){
+                    filter=i;rightScroll=Vector2.zero;
+                }
+            }
+        }else if(page==2){
+            Card(Next(),guild.Name,("RR_"+guild.PlayerRelationKind).Translate()+"  ·  "+guild.PlayerGoodwill,true);
+        }else if(page==1){
+            Card(Next(),T("RR_GuildDelveTitle"),g.delve?.Spawned==true?g.delve.LabelCap.ToString():T("RR_DelveTab"),true);
+        }else if(!guild.HostileTo(Faction.OfPlayer) || g.stage==GuildStage.Claim){
+            if(offers){
+                foreach(var k in list){
+                    var sub=g.CanTake(k)?"RR_GuildLevel".Translate(Level(k)).ToString()+"   ·   "+"RR_GuildPay".Translate(GuildLedger.PayFor(k)).ToString():
+                        "RR_JobLocked".Translate(GuildLedger.Required(k)).ToString();
+                    if(Card(Next(),T("RR_"+k),sub,selected==k)){selected=k;Route(g);rightScroll=Vector2.zero;}
+                }
+            }else if(g.stage!=GuildStage.Waiting)Card(Next(),g.Title,"RR_GuildPay".Translate(g.Silver),true);
+        }
         Widgets.EndScrollView();
-    }
-    void Relations(Listing_Standard list,GuildLedger g){
-        list.Label("RR_RelationsText".Translate());
-        list.GapLine();
-        list.Label("RR_NeedSilver".Translate());
-        if(list.ButtonText("RR_SendSilver".Translate())){
-            if(!g.Tribute(board))Messages.Message("RR_NoTribute".Translate(),MessageTypeDefOf.RejectInput,false);
-            else g.Open(board.Map);
-        }
-        if(guild.HostileTo(Faction.OfPlayer))return;
-        list.Gap();
-        if(g.stage is GuildStage.Travel or GuildStage.Assault or GuildStage.Return or GuildStage.Claim)
-            list.Label("RR_Busy".Translate());
-        else if(list.ButtonText("RR_Feud".Translate()))
-            Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("RR_FeudConfirm".Translate(),()=>g.Denounce(),true));
-    }
-    void Dungeon(Listing_Standard list,GuildLedger g){
-        list.Label("RR_DelveText".Translate());
-        list.GapLine();
-        if(g.delve?.Spawned==true){
-            if(list.ButtonText("RR_ShowSite".Translate())){Close();CameraJumper.TryJumpAndSelect(g.delve);}
-        }else if(g.exploreAt>GuildLedger.Now)list.Label("RR_NextDue".Translate((g.exploreAt-GuildLedger.Now).ToStringTicksToPeriod()));
-        else if(list.ButtonText("RR_Locate".Translate())){
-            if(g.Locate(board.Map)){Close();CameraJumper.TryJumpAndSelect(g.delve);}
-            else Messages.Message("RR_NoLead".Translate(),MessageTypeDefOf.RejectInput,false);
-        }
     }
     internal void ShowQuest(Quest quest){
         Close();
         Find.MainTabsRoot.SetCurrentTab(MainButtonDefOf.Quests);
         ((MainTabWindow_Quests)MainButtonDefOf.Quests.TabWindow).Select(quest);
     }
-    void Contracts(Listing_Standard list,GuildLedger g){
-        if(g.stage!=GuildStage.Waiting){
-            Text.Font=GameFont.Medium;
-            list.Label(g.Title);
-            Text.Font=GameFont.Small;
+    void Body(Rect r,GuildLedger g){
+        bool offered=g.stage==GuildStage.Offered;
+        bool claim=g.stage==GuildStage.Claim;
+        bool active=g.stage is GuildStage.Travel or GuildStage.Assault or GuildStage.Return;
+        bool blocked=page<2 && guild.HostileTo(Faction.OfPlayer) && !(page==0 && claim);
+        var key=offered?selected:g.job;
+        string title=page switch{1=>T("RR_GuildDelveTitle"),2=>guild.Name,3=>T("RR_Catalogue"),
+            _=>blocked || g.stage==GuildStage.Waiting?T("RR_WorkTab"):T("RR_"+key)};
+        Label(new(r.x,r.y,r.width,35),title,Paper,true);
+        r.yMin+=43;
+        Fill(new(r.x,r.y,r.width,1),Line);
+        r.yMin+=12;
+        var foot=new Rect(r.x,r.yMax-38,r.width,38);
+        if(!blocked && (page==1 || page==0 && (offered || active)))r.yMax-=51;
+        float w=r.width-19;
+        Widgets.BeginScrollView(r,ref rightScroll,new Rect(0,0,w,Mathf.Max(r.height,height)));
+        float y=0;
+        Rect Take(float h,float gap=8){
+            Rect row=new(0,y,w,h);
+            y+=h+gap;
+            return row;
         }
-        if(g.deadline>0){
-            var label=g.stage switch{
-                GuildStage.Offered=>"RR_OfferDue",GuildStage.Travel=>"RR_ArriveDue",
-                GuildStage.Return=>"RR_ReturnDue",_=>"RR_NextDue"};
-            list.Label(label.Translate(Mathf.Max(0,g.deadline-GuildLedger.Now).ToStringTicksToPeriod()));
+        void LineText(string text,Color c){
+            Label(Take(Text.CalcHeight(text,w)+3),text,c);
         }
-        list.GapLine();
-        switch(g.stage){
-            case GuildStage.Waiting:list.Label("RR_NoJobs".Translate());break;
-            case GuildStage.Offered:
-                list.Label(g.Terms);
-                list.Gap();
-                if(list.ButtonText("RR_Sign".Translate()) && g.Accept()){ShowQuest(g.quest);return;}
-                if(list.ButtonText("RR_Decline".Translate())){g.Decline();Close();return;}
-                if(g.job!=GuildJob.Bounty){
-                    if(list.ButtonText("RR_TabPreview".Translate()))preview=!preview;
-                    if(preview)foreach(var name in g.Choices)Reward(list,ThingDef.Named(name),false);
-                }
-                break;
-            case GuildStage.Travel:
-            case GuildStage.Assault:
-            case GuildStage.Return:
-                list.Label(g.stage==GuildStage.Return?"RR_GuildReturn".Translate().ToString():g.Terms);
-                if(g.quest!=null && list.ButtonText("RR_SeeQuest".Translate()))ShowQuest(g.quest);
-                if(g.site?.Spawned==true && list.ButtonText("RR_ShowSite".Translate())){
-                    Close();
-                    CameraJumper.TryJumpAndSelect(g.site);
-                }
-                break;
-            case GuildStage.Claim:
-                list.Label("RR_GuildClaim".Translate());
-                list.Label("RR_ContractPay".Translate(g.Silver,g.Renown));
-                foreach(var name in g.Choices){
-                    if(Reward(list,ThingDef.Named(name),true) && g.Pay(board,name)){Close();break;}
-                }
-                break;
-            case GuildStage.Paid:list.Label("RR_Paid".Translate(ThingDef.Named(g.prize).LabelCap));break;
-            case GuildStage.Failed:list.Label("RR_Failed".Translate());break;
+        void Section(string id){
+            y+=6;
+            var band=Take(23,5);
+            string text=T(id);
+            Label(band,text,Gold);
+            float start=Text.CalcSize(text).x+14;
+            if(start<w)Fill(new(start,band.center.y,w-start,1),Hall?new Color(.49f,.26f,.09f,.42f):Line);
         }
-    }
-    static bool Reward(Listing_Standard list,ThingDef def,bool claim){
-        list.Gap();
-        var row=list.GetRect(38);
-        Widgets.DefIcon(new Rect(row.x,row.y,36,36),def);
-        row.xMin+=46;
-        bool choose=claim && Widgets.ButtonText(row,def.LabelCap);
-        if(!claim)Widgets.Label(row,def.LabelCap);
-        if(def!=ThingDefOf.Silver)list.Label(def.description);
-        return choose;
+        void Gear(string[] ids,bool catalogue=false){
+            int cols=w>=460?2:1;
+            float col=(w-8*(cols-1))/cols;
+            for(int i=0;i<ids.Length;i+=cols){
+                float h=50;
+                if(catalogue)
+                    for(int j=i;j<Mathf.Min(i+cols,ids.Length);j++)
+                        h=Mathf.Max(h,56+Text.CalcHeight(ThingDef.Named(ids[j]).description,col-24));
+                var row=Take(h);
+                for(int j=i;j<Mathf.Min(i+cols,ids.Length);j++){
+                    var d=ThingDef.Named(ids[j]);
+                    var card=new Rect((j-i)*(col+8),row.y,col,h);
+                    Fill(card,Row);
+                    Widgets.DrawHighlightIfMouseover(card);
+                    Widgets.DefIcon(new(card.x+8,card.y+6,36,36),d);
+                    Label(new(card.x+52,card.y+2,col-78,43),d.LabelCap,Paper);
+                    if(catalogue)Label(new(card.x+12,card.y+42,col-24,h-47),d.description,Muted,false,TextAnchor.UpperLeft);
+                    else TooltipHandler.TipRegion(card,d.description);
+                    if(!catalogue && page==0 && claim){
+                        Label(new(card.xMax-24,card.y,22,45),"›",Gold,true);
+                        if(Widgets.ButtonInvisible(card) && g.Pay(board,d.defName))Close();
+                    }else Widgets.InfoCardButton(card.xMax-25,card.y+12,d);
+                }
+            }
+        }
+        if(blocked)LineText(T("RR_Peace"),Paper);
+        else if(page==3)Gear(items.Where((id,i)=>filter==0 || (filter==1)==(i<3)).ToArray(),true);
+        else if(page==2){
+            Section("RR_GuildAid");
+            LineText(T("RR_RelationsText"),Paper);
+            Section("RR_GuildTribute");
+            LineText(T("RR_NeedSilver"),Muted);
+            if(Control(Take(38),T("RR_SendSilver"),primary:true)){
+                if(!g.Tribute(board))Messages.Message("RR_NoTribute".Translate(),MessageTypeDefOf.RejectInput,false);
+                else {g.Open(board.Map);selected=g.job;Route(g);}
+            }
+            if(!guild.HostileTo(Faction.OfPlayer)){
+                if(active || claim)LineText(T("RR_Busy"),Muted);
+                else if(Control(Take(38),T("RR_Feud")))
+                    Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("RR_FeudConfirm".Translate(),()=>g.Denounce(),true));
+            }
+        }else if(page==1){
+            LineText(T("RR_DelveText"),Paper);
+            Section("RR_PayHeading");
+            Gear(items.Skip(2).Where(id=>id!="RR_Ward" && id!="RR_Seal").ToArray());
+        }else if(offered || active){
+            if(offered)LineText(distance<0?T("RR_NoJobs"):"RR_GuildRoute".Translate(distance).ToString(),Muted);
+            else LineText("RR_ReturnDue".Translate(Mathf.Max(0,g.deadline-GuildLedger.Now).ToStringTicksToPeriod()),Gold);
+            var paragraphs=("RR_"+key+"Terms").Translate(offered?Level(key):g.level).ToString()
+                .Split(new[]{"\n\n"},System.StringSplitOptions.RemoveEmptyEntries);
+            LineText(paragraphs[0],Paper);
+            Section("RR_Objective");
+            if(g.stage==GuildStage.Return)LineText(T("RR_GuildReturn"),Paper);
+            else for(int i=1;i<paragraphs.Length;i++)LineText(paragraphs[i],Paper);
+            if(g.BladeAvailable(key) && g.stage!=GuildStage.Return)LineText(T("RR_BonusBlade"),Muted);
+            if(offered)LineText(T("RR_GuildRules"),Muted);
+            Section("RR_PayHeading");
+            LineText("RR_ContractPay".Translate(GuildLedger.PayFor(key),key==GuildJob.Bounty?5:10),Paper);
+            if(key!=GuildJob.Bounty){
+                LineText(T("RR_Prizes"),Muted);
+                Gear(g.Rewards(key,g.Bonus).ToArray());
+            }
+        }else if(claim){
+            LineText(T("RR_GuildClaim"),Paper);
+            LineText("RR_ContractPay".Translate(g.Silver,g.Renown),Gold);
+            if(key==GuildJob.Bounty){
+                if(Control(Take(40),T("RR_GuildClaimNow"),primary:true) && g.Pay(board,"Silver"))Close();
+            }else{
+                Section("RR_GuildPick");
+                Gear(g.Choices.ToArray());
+            }
+        }else{
+            LineText(g.stage switch{GuildStage.Paid=>"RR_Paid".Translate(ThingDef.Named(g.prize).LabelCap).ToString(),
+                GuildStage.Failed=>T("RR_Failed"),_=>T("RR_NoJobs")},Paper);
+            if(g.deadline>GuildLedger.Now)LineText("RR_NextDue".Translate((g.deadline-GuildLedger.Now).ToStringTicksToPeriod()),Muted);
+        }
+        height=y;
+        Widgets.EndScrollView();
+        if(blocked)return;
+        if(page==1){
+            if(g.delve?.Spawned==true){
+                if(Control(foot,T("RR_ShowSite"),primary:true)){Close();CameraJumper.TryJumpAndSelect(g.delve);}
+            }else if(g.exploreAt>GuildLedger.Now)
+                Label(foot,"RR_NextDue".Translate((g.exploreAt-GuildLedger.Now).ToStringTicksToPeriod()),Muted);
+            else if(Control(foot,T("RR_Locate"),primary:true)){
+                if(g.Locate(board.Map)){Close();CameraJumper.TryJumpAndSelect(g.delve);}
+                else Messages.Message("RR_NoLead".Translate(),MessageTypeDefOf.RejectInput,false);
+            }
+        }else if(page==0){
+            float half=(foot.width-10)/2;
+            var left=new Rect(foot.x,foot.y,half,foot.height);
+            var right=new Rect(foot.xMax-half,foot.y,half,foot.height);
+            if(offered){
+                if(distance<0)return;
+                if(!g.CanTake(key))Label(foot,"RR_JobLocked".Translate(GuildLedger.Required(key)),Gold);
+                else{
+                    Label(left,T("RR_GuildOfferInfo"),Muted);
+                    if(Control(right,T("RR_Sign"),primary:true) && g.SelectOffer(board.Map,key) && g.Accept())ShowQuest(g.quest);
+                }
+            }else if(active){
+                if(g.site?.Spawned==true && Control(left,T("RR_ShowSite"))){Close();CameraJumper.TryJumpAndSelect(g.site);}
+                if(g.quest!=null && Control(right,T("RR_SeeQuest"),primary:true))ShowQuest(g.quest);
+            }
+        }
     }
 }

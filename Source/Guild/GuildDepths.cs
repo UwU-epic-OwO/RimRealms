@@ -41,7 +41,7 @@ public sealed partial class GuildLedger
         DelveTick();
         if(delve!=null || Now<exploreAt || !home.IsPlayerHome || home.Tile.LayerDef.isSpace ||
             !Find.Storyteller.difficulty.allowViolentQuests || GuildCompany.Register().HostileTo(Faction.OfPlayer))return false;
-        if(!TileFinder.TryFindNewSiteTile(out var where,home.Tile,4,15,false,null,0,false,TileFinderMode.Near,
+        if(!TileFinder.TryFindNewSiteTile(out var where,home.Tile,1,5,false,null,0,false,TileFinderMode.Near,
             false,false,validator:t=>stage!=GuildStage.Offered || t!=tile))return false;
         delve=SiteMaker.MakeSite(DefDatabase<SitePartDef>.GetNamed("RR_GuildDelve"),where,null);
         Find.WorldObjects.Add(delve);

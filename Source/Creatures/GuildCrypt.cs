@@ -72,7 +72,6 @@ public sealed class GuildStair : MapPortal
         if(lich){
             g.vessel=GenSpawn.Spawn(ThingDef.Named("RR_Phylactery"),center+new IntVec3(17*side,0,17),map);
             g.stage=GuildStage.Assault;
-            g.deadline=0;
             g.rebirth=0;
             Find.LetterStack.ReceiveLetter(g.Title,(side>0?"RR_EastClue":"RR_WestClue").Translate(),LetterDefOf.ThreatSmall,exit);
         }

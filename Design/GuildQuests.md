@@ -4,21 +4,21 @@
 
 ## Development build
 
-On `guild-phase-2`, build a notice board under Misc for 25 wood. It works without power or research. The colony shares one contract and one independent dungeon lead across boards. The board uses the selected character sheet theme.
+On `guild-phase-2`, build a notice board under Misc for 25 wood. It works without power or research. The colony shares one contract and one independent dungeon lead across boards. Choose Vanilla, Simple or Adventurers’ Guild from the board header. This preference is independent of the character sheet. The two columns scroll separately. The Magic items tab shows all eight items with their effects and links to their native info cards.
 
 ### Contracts
 
-Opening the board generates a seven-day offer. Decline or let it lapse to rotate after a day without penalty. Confirmation creates an ongoing RimWorld quest, selects it in Quests and places a world site. The native quest records the guild as an involved faction and shows the destination and guaranteed silver. Violent quests must be enabled. Ordinary raider frequency does not control these encounters.
+Opening the board lists the available contracts for seven days. Browse locked jobs to see their requirements. Each posting previews a nearby destination, one to five world tiles from the home board. The repeatable patrol is available alongside named contracts. A posting cycle can expire without penalty. Confirmation creates an ongoing RimWorld quest, selects it in Quests and places a world site. The native quest records the guild as an involved faction and shows the destination and guaranteed silver. Violent quests must be enabled. Ordinary raider frequency does not control these encounters.
 
 | Job | Objective | Silver |
 | --- | --- | --- |
-| The Fallen Champion | Down or kill a Fighter guarded by a Cleric and Ranger. Reach the captive before victory to recruit them. | 300 |
+| The Fallen Champion | Down or kill a Fighter guarded by a Cleric and Ranger. Right-click the prisoner and choose Free prisoner. | 300 |
 | The toll at Greymaw Pass | Defeat a Ranger and evade or fight two accomplices. Win within two hours of arrival for the bonus. | 300 |
-| The Ash Archivist | At 10 reputation, face a Wizard, Paladin and Rogue. Rescue the clerk before defeating the Wizard. | 500 |
+| The Ash Archivist | At 10 reputation, face a Wizard, Paladin and Rogue. Free the clerk before returning home. | 500 |
 | The second funeral | At 20 reputation, enter the crypt, kill the lich and break the phylactery. The entrance clue identifies a side chamber. | 750 |
-| Road patrol | Repeatable when named jobs run out. Defeat a Rogue accompanied by a Fighter. | 150 |
+| Road patrol | Repeatable. Defeat a Rogue accompanied by a Fighter. | 150 |
 
-Arrive within 18 days. For the lich, enter the crypt before the deadline. Avoid a marked strike by leaving the circle, breaking sight or stunning the leader. Withdrawing before victory or losing the party fails the job. A rescued pawn stays recruited. Get a surviving participant home within 18 days of victory and collect payment at a board.
+A single 18-day countdown starts at acceptance. The vanilla Quests tab displays it through QuestPart_Delay. Complete the objective and bring a survivor home before it expires, including time spent in combat or underground. Avoid a marked strike by leaving the circle, breaking sight or stunning the leader. Withdrawing before victory or losing the party fails the job. The prisoner uses RimWorld’s PrisonerWillingToJoinQuestUtility and Free prisoner action. A rescue before or after victory counts until a participant gets home. The survivor’s return ends the quest. Collect payment at a board at any time afterwards.
 
 Named jobs close on success or failure. Success grants 10 reputation and goodwill plus a choice of magic item. Rescue or a timely Greymaw win adds 5 to both and unlocks Dawn Oath for that claim. Patrol pays 5 of each and silver. The board tracks previously claimed blades and Stoneheart even after sale or destruction. Gear carried by guild members can also be looted.
 
@@ -28,7 +28,7 @@ First contact registers a hidden RimWorld faction with no settlements. Reputatio
 
 ### Dungeon maps
 
-Request a site independently of contracts. Unvisited leads expire after 18 days. Another lead requires the previous site to close and seven days to pass. Travel to the stair and choose explorers. A linked pocket map contains a loop of rooms, guards, chests and a return stair. Each chest pays once. Core supplies classed guards. With monster sites enabled, Bestiary can replace one guard or disguise a mimic as a chest. Without Bestiary, only animals with verified external creature profiles qualify to replace a guard.
+Request a site one to five world tiles away independently of contracts. Unvisited leads expire after 18 days. Another lead requires the previous site to close and seven days to pass. Travel to the stair and choose explorers. A linked pocket map contains a loop of rooms, guards, chests and a return stair. Each chest pays once. Core supplies classed guards. With monster sites enabled, Bestiary can replace one guard or disguise a mimic as a chest. Without Bestiary, only animals with verified external creature profiles qualify to replace a guard.
 
 The lich has a separate quest site. Break the vessel first to prevent resurrection. Otherwise killing the lich starts a two-hour timer. Save the dead pawn reference and timer so the same necromancer can rise after reload. If the body is destroyed the vessel supplies a replacement.
 
@@ -49,9 +49,9 @@ Build with `Build.ps1 -Smoke`. In an isolated profile with Harmony and Core, use
 | Input | Additional switch | Check |
 | --- | --- | --- |
 | Fresh colony | `-items` | Wish, recipes, attunement, seal consumption, armor and fire injury |
-| Offer or Claim | `-board` or `-rrchinese` | Set the matching language in Prefs first. Assert the translated heading and inspect the screenshot. |
+| Offer or Claim | `-board` or `-rrchinese` | Set the matching language in Prefs first. Check the heading, three board styles, list and details, reward catalogue and native countdown. |
 | Travel | `-expiry` | Unvisited site removed |
-| Battle | `-retreat` or `-loss` | Withdraw before victory or lose the last survivor afterwards |
+| Battle | `-retreat`, `-rrlate` or `-loss` | Withdraw before victory, exceed the deadline in combat or lose the last survivor afterwards |
 | Paid | `-catalogue` | Rank, Greymaw and Archivist encounters, stun, unique rewards |
 | Fresh colony | `-rrdiplomacy` | Hidden faction, hostility, fully equipped parties, allied aid with random adventurers disabled |
 | Fresh colony, then Buried | `-rrcrypt` | Independent site, linked pocket map, reachable chests, one payout, exit after reload |

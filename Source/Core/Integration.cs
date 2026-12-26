@@ -63,11 +63,12 @@ public sealed class Options : ModSettings
         heroicRolls=source.heroicRolls;rollSpecies=source.rollSpecies;
         setupAccess=source.setupAccess;joinAccess=source.joinAccess;
         pointBuy=source.pointBuy;buyBudget=source.buyBudget;
-        theme=source.theme;mode=source.mode;
+        theme=source.theme;guildStyle=source.guildStyle;mode=source.mode;
         autoTemplates=source.autoTemplates;normalizeAnimals=source.normalizeAnimals;
         showSaveHistory=source.showSaveHistory;showSaveText=source.showSaveText;excluded=source.excluded;
     }
     public SheetTheme theme;
+    public GuildStyle guildStyle=GuildStyle.Guild;
     public bool autoTemplates=true,normalizeAnimals;
     public bool showSaveHistory=true,showSaveText=true;
     public string excluded = "";
@@ -113,6 +114,7 @@ public sealed class Options : ModSettings
         Scribe_Values.Look(ref showSaveHistory,"rrSaveHistory",true);
         Scribe_Values.Look(ref showSaveText,"rrSaveText",true);
         Scribe_Values.Look(ref mode, "mode", WorldMode.Living);
+        Scribe_Values.Look(ref guildStyle,"guildStyle",GuildStyle.Guild);
         Scribe_Values.Look(ref theme, "sheetTheme", SheetTheme.Moonrise);
         Scribe_Values.Look(ref autoTemplates,"autoTemplates",true);
         Scribe_Values.Look(ref normalizeAnimals,"normalizeAnimals");

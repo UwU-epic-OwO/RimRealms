@@ -3,37 +3,35 @@
   <RR_GuildHelp>Read job offers, ask for a dungeon map, or contact the guild.</RR_GuildHelp>
   <RR_Standing>Rank {1}     •     {0} reputation     •     {2} ({3})</RR_Standing>
   <RR_Fallen>The Fallen Champion</RR_Fallen>
-  <RR_FallenTerms>A former guild champion has taken over a ruined keep. Down or kill the level {0} Fighter. A Cleric and a Ranger stand guard.\n\nTo rescue the captive, move beside them before the Fighter falls. They’ll join you, and you’ll earn 5 extra reputation and goodwill.</RR_FallenTerms>
+  <RR_FallenTerms>A former guild champion has taken over a ruined keep. A Cleric and a Ranger stand guard.\n\nDown or kill the level {0} Fighter.\n\nOptional: Right-click the prisoner and choose Free prisoner. They’ll join you, and you’ll earn 5 extra reputation and goodwill.</RR_FallenTerms>
   <RR_NoJobs>No jobs today. Check back tomorrow. The guild only posts combat jobs on surface maps when violent quests are enabled.</RR_NoJobs>
   <RR_Sign>Accept contract</RR_Sign>
-  <RR_Decline>Decline without penalty</RR_Decline>
   <RR_ShowSite>Show destination</RR_ShowSite>
-  <RR_Assault>Down or kill the leader. Move out of the red circle or stun the leader within 3 seconds. Move beside the captive before victory to free them.</RR_Assault>
+  <RR_Assault>Defeat the leader. Step out of the red circle or stun the leader to avoid the strike. Right-click the prisoner to free them.</RR_Assault>
   <RR_Freed>The captive joins your colony. Rescue bonus earned.</RR_Freed>
   <RR_Incoming>Strike in 3 seconds!</RR_Incoming>
-  <RR_GuildReturn>The job is done. Bring a survivor home within 18 days, then collect payment at the notice board.</RR_GuildReturn>
+  <RR_GuildReturn>Bring a survivor home before the quest deadline. Collect your pay at the board afterwards.</RR_GuildReturn>
   <RR_GuildClaim>Your party is home. Collect payment at the notice board. You can claim it once.</RR_GuildClaim>
   <RR_Paid>Payment received with {0}.</RR_Paid>
   <RR_Failed>Contract lost. No payment or reputation awarded.</RR_Failed>
   <RR_BreakSeal>Break seal</RR_BreakSeal>
   <RR_Greymaw>The toll at Greymaw Pass</RR_Greymaw>
-  <RR_GreymawTerms>A level {0} Ranger and two accomplices are robbing caravans at Greymaw Pass. Down or kill the Ranger.\n\nFinish within two hours of arriving to earn 5 extra reputation and goodwill.</RR_GreymawTerms>
+  <RR_GreymawTerms>Three bandits are robbing caravans at Greymaw Pass.\n\nDown or kill their leader, a level {0} Ranger.\n\nOptional: Defeat the Ranger within two hours of arrival for 5 extra reputation and goodwill.</RR_GreymawTerms>
   <RR_Ash>The Ash Archivist</RR_Ash>
-  <RR_AshTerms>A Wizard stole the guild’s ledger and took its clerk hostage. Defeat the level {0} Wizard at the fort. Expect a Paladin and a Rogue.\n\nMove beside the clerk before the Wizard falls to recruit them and earn 5 extra reputation and goodwill.</RR_AshTerms>
+  <RR_AshTerms>A Wizard stole the guild ledger and took the clerk hostage. A Paladin and a Rogue guard the fort.\n\nDown or kill the level {0} Wizard.\n\nOptional: Right-click the clerk and choose Free prisoner. The clerk will join you, and you’ll earn 5 extra reputation and goodwill.</RR_AshTerms>
   <RR_Bounty>Road patrol</RR_Bounty>
-  <RR_BountyTerms>Two bandits have blocked the road. Down or kill their leader, a level {0} Rogue, so the next caravan can get through.</RR_BountyTerms>
-  <RR_GuildRules>Arrive within 18 days. Retreat ends the job. Once you win, get a survivor home within 18 days.</RR_GuildRules>
+  <RR_BountyTerms>Two bandits have blocked the road. The next caravan is due soon.\n\nDown or kill their leader, a level {0} Rogue.</RR_BountyTerms>
+  <RR_GuildRules>You have 18 days from acceptance to finish the job and bring at least one survivor home. Retreating before victory fails the quest.</RR_GuildRules>
   <RR_ContractPay>{0} silver     •     +{1} reputation and goodwill</RR_ContractPay>
   <RR_Prizes>You may also choose one magic item at the board.</RR_Prizes>
   <RR_Promoted>You reached rank II. The Ash Archivist is available. At 20 reputation the guild will offer The Second Funeral.</RR_Promoted>
   <RR_OfferDue>Offer expires in {0}</RR_OfferDue>
-  <RR_ArriveDue>Reach the site within {0}</RR_ArriveDue>
-  <RR_ReturnDue>Return home within {0}</RR_ReturnDue>
+  <RR_ReturnDue>Quest fails in {0}</RR_ReturnDue>
   <RR_NextDue>New posting in {0}</RR_NextDue>
   <RR_PowerReady>Requires a conscious wearer with fewer than 30 temporary HP.</RR_PowerReady>
   <RR_Lich>The second funeral</RR_Lich>
   <RR_LichTerms>The guild buried a necromancer last winter. Yesterday he walked back into the village.\n\nEnter the crypt. Kill the level {0} lich and destroy his phylactery. You can break it first. If you kill him first, you have two hours before he rises again.</RR_LichTerms>
-  <RR_BonusBlade>The optional objective also unlocks Dawn Oath.</RR_BonusBlade>
+  <RR_BonusBlade>This also unlocks Dawn Oath.</RR_BonusBlade>
   <RR_Retaliate>A guild party has come to settle the feud. They carry enchanted weapons and wards.</RR_Retaliate>
   <RR_Reinforce>Guild adventurers have arrived to defend your colony.</RR_Reinforce>
   <RR_Ambush>Down or kill {0}. If a red circle appears, move out or stun the leader within three seconds.</RR_Ambush>
@@ -68,5 +66,28 @@
   <RR_Peace>The guild refuses to deal with your colony. Send silver under Guild relations to make peace.</RR_Peace>
   <RR_Busy>Finish your current contract before declaring a feud.</RR_Busy>
   <RR_NoTribute>The guild cannot accept the payment. Check your goodwill and nearby silver.</RR_NoTribute>
-  <RR_TabPreview>Preview rewards</RR_TabPreview>
+  <RR_DueDate>Return by {0}</RR_DueDate>
+  <RR_Catalogue>Magic items</RR_Catalogue>
+  <RR_StyleVanilla>Vanilla</RR_StyleVanilla>
+  <RR_StyleSimple>Simple</RR_StyleSimple>
+  <RR_StyleGuild>Adventurers’ Guild</RR_StyleGuild>
+  <RR_StyleTitle>Theme</RR_StyleTitle>
+  <RR_JobList>Available contracts</RR_JobList>
+  <RR_Objective>Objectives</RR_Objective>
+  <RR_PayHeading>Rewards</RR_PayHeading>
+  <RR_JobLocked>Requires {0} reputation</RR_JobLocked>
+  <RR_GuildRoute>{0} tiles from home</RR_GuildRoute>
+  <RR_GuildLevel>Level {0}</RR_GuildLevel>
+  <RR_GuildPay>{0} silver</RR_GuildPay>
+  <RR_GuildActive>Current contract</RR_GuildActive>
+  <RR_GuildOfferInfo>Choose one contract at a time.</RR_GuildOfferInfo>
+  <RR_GuildPick>Choose one item</RR_GuildPick>
+  <RR_GuildClaimNow>Collect payment</RR_GuildClaimNow>
+  <RR_GuildDelveTitle>The buried hall</RR_GuildDelveTitle>
+  <RR_GuildAid>Alliance and feud</RR_GuildAid>
+  <RR_GuildTribute>Gifts</RR_GuildTribute>
+  <RR_GuildArms>Weapons and runes</RR_GuildArms>
+  <RR_GuildGear>Charms and tools</RR_GuildGear>
+  <RR_GuildAll>All items</RR_GuildAll>
+  <RR_Hall>Guild</RR_Hall>
 </LanguageData>

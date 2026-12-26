@@ -6,6 +6,7 @@ Read [Core architecture](CoreArchitecture.md) for ownership and build instructio
 
 | Earlier work | What can go wrong | Check before merging |
 | --- | --- | --- |
+| Guild rescue and timeout | Adjacency incorrectly recruited the captive and victory restarted the timer. | Run the [guild sequence](GuildQuests.md#persistence-and-verification). Verify no recruitment on approach, native Free prisoner after victory, a single deadline through return, and the separate late-combat case. |
 | Dead quest actors | A normal pawn reference can vanish on reload while a lich is waiting to rise. | Preserve the destroyed pawn reference with Scribe_References. Run `-rimdndclass -rrguild -rrlich` on a colony and again on SoulVault. Check identity, destroyed body and final death. |
 | Quest-exclusive rewards | A melee parent can supply a smithing recipe, and Wish can offer an otherwise exclusive weapon. | Run `-rimdndclass -rrguild -items` on a copied save. Check the resolved definition and both Wish filters, then trigger a real injury. |
 | Rule changes and translated descriptions | Parry gained level scaling while its choice text still promised a flat value. Mage Armor had a translated paragraph while its ratings were assembled separately. | Search both languages for the old sentence and numeric constants. Check a baseline and scaled case, then render an actual command, active row and tooltip. Verify the live values and units. Test a translated sentence with every placeholder populated. |

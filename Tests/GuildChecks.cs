@@ -48,7 +48,7 @@ public sealed partial class GameProbe
             bool chinese=GenCommandLine.CommandLineArgPassed("rrchinese");
             check("RR_Guild".Translate().ToString()==(chinese?"冒险者公会":"Adventurers’ Guild"),"Board language "+LanguageDatabase.activeLanguage.folderName);
             foreach(var w in Find.WindowStack.Windows.Where(w=>w.layer==WindowLayer.Dialog).ToArray())w.Close(false);
-            RimDndMod.Settings.theme=chinese?SheetTheme.Glacier:SheetTheme.Moonrise;
+            RimDndMod.Settings.guildStyle=GuildStyle.Guild;
             Find.WindowStack.Add(new GuildBoard(board));
             return;
         }
@@ -254,7 +254,10 @@ public sealed partial class GameProbe
                 g.Open(home);
                 check(Rand.Int==expected,"Offer generation preserves random sequence");
             }finally{Rand.PopState();}
-            check(g.stage==GuildStage.Offered,"Offer generated");
+            check(g.stage==GuildStage.Offered && g.SelectOffer(home,GuildJob.Bounty) && g.SelectOffer(home,GuildJob.Greymaw) &&
+                !g.SelectOffer(home,GuildJob.Lich) && g.SelectOffer(home,GuildJob.Fallen),"Selectable offers and reputation gate");
+            check(GuildLedger.Jobs.All(k=>g.Destination(home,k) is var where && where.Valid &&
+                Find.WorldGrid.TraversalDistanceBetween(home.Tile,where) is >=1 and <=5),"Nearby contract destinations");
             log(g.Terms);
             GameDataSaveLoader.SaveGame("Offer");
             g.Decline();
@@ -269,6 +272,7 @@ public sealed partial class GameProbe
         }else if(g.stage==GuildStage.Offered){
             var tile=g.tile;
             check(g.Accept() && !g.Accept() && g.quest.State==QuestState.Ongoing && g.site.Spawned && g.site.Tile==tile,"Unique live quest and destination");
+            check(g.quest.GetFirstPartOfType<QuestPart_Delay>().TicksLeft==GuildLedger.Duration,"Native quest countdown");
             log(g.quest.name+" "+g.quest.description);
             GameDataSaveLoader.SaveGame("Travel");
         }else if(g.stage==GuildStage.Travel){
@@ -285,14 +289,24 @@ public sealed partial class GameProbe
         }else if(g.stage==GuildStage.Assault){
             var actor=g.party.Single();
             var camp=actor.Map;
+            if(GenCommandLine.CommandLineArgPassed("rrlate")){
+                g.deadline=GuildLedger.Now;
+                g.Refresh();
+                check(g.stage==GuildStage.Failed && g.reputation==0,"Expiry in combat");
+                return;
+            }
             if(!GenCommandLine.CommandLineArgPassed("retreat")){
                 actor.Position=GenAdj.CellsAdjacent8Way(g.captive).First(c=>c.Standable(camp));
                 actor.Notify_Teleported();
                 g.Refresh();
-                check(g.rescued && g.captive.Faction==Faction.OfPlayer,"Rescue unlocks relic");
+                check(!g.rescued && g.captive.IsPrisoner && g.captive.mindState.WillJoinColonyIfRescued,"Adjacency does not rescue prisoner");
+                int due=g.deadline;
                 g.leader.Kill(null);
                 g.Refresh();
-                check(g.stage==GuildStage.Return,"Victory held until return");
+                check(g.stage==GuildStage.Return && g.deadline==due,"Victory keeps original deadline");
+                g.captive.mindState.JoinColonyBecauseRescuedBy(actor);
+                g.Refresh();
+                check(g.rescued && g.captive.Faction==Faction.OfPlayer,"Free prisoner after victory unlocks relic");
             }
             var back=CaravanExitMapUtility.ExitMapAndCreateCaravan(new[]{actor},Faction.OfPlayer,camp.Tile,home.Tile,home.Tile,false);
             TravelArrival.Move(back,home.Tile);
@@ -301,7 +315,7 @@ public sealed partial class GameProbe
                 check(g.stage==GuildStage.Failed && g.reputation==0 && !g.Pay(board,"RR_Cinder"),"Retreat closes without payment");
                 return;
             }
-            check(g.stage==GuildStage.Claim && g.reputation==0,"Survivor returned");
+            check(g.stage==GuildStage.Claim && g.reputation==0 && g.quest.Historical,"Return ends quest before payment");
             GameDataSaveLoader.SaveGame("Claim");
         }else if(g.stage==GuildStage.Claim){
             check(g.Pay(board,"RR_DawnOath") && !g.Pay(board,"RR_Ward"),"One exclusive reward");

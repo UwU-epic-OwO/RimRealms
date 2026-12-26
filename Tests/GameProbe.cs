@@ -131,14 +131,22 @@ public sealed partial class GameProbe : GameComponent
                 var lang=LanguageDatabase.activeLanguage.folderName;
                 var board=Find.WindowStack.WindowOfType<GuildBoard>();
                 if(frames==24)Shot("Guild"+g.stage+lang);
-                if(frames==27 && board!=null)board.page=1;
+                if(frames==27 && board!=null)board.Switch(1);
                 if(frames==31)Shot("GuildMaps"+lang);
-                if(frames==34 && board!=null)board.page=2;
+                if(frames==34 && board!=null)board.Switch(2);
                 if(frames==38)Shot("GuildRelations"+lang);
-                if(frames==41 && board!=null && g.stage==GuildStage.Offered && g.Accept())board.ShowQuest(g.quest);
-                if(frames==51 && g.quest!=null)Shot("GuildNative"+lang);
+                if(frames==41 && board!=null)board.Switch(3);
+                if(frames==46)Shot("GuildItems"+lang);
+                if(frames==47 && board!=null)board.Tools();
+                if(frames==49)Shot("GuildTools"+lang);
+                if(frames==50 && board!=null){board.Switch(0);board.style=GuildStyle.Simple;}
+                if(frames==54)Shot("GuildSimple"+lang);
+                if(frames==57 && board!=null)board.style=GuildStyle.Vanilla;
+                if(frames==62)Shot("GuildVanilla"+lang);
+                if(frames==65 && board!=null && g.stage==GuildStage.Offered && g.Accept())board.ShowQuest(g.quest);
+                if(frames==75 && g.quest!=null)Shot("GuildNative"+lang);
             }
-            if(frames==(boardTest?56:32))UnityEngine.Application.Quit();
+            if(frames==(boardTest?80:32))UnityEngine.Application.Quit();
             return;
         }
         if(GenCommandLine.CommandLineArgPassed("rrstatus") || GenCommandLine.CommandLineArgPassed("rrduel")){

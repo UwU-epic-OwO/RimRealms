@@ -35,17 +35,14 @@ public sealed class GuildEncounter : SitePartWorker
         LordMaker.MakeNewLord(faction,new LordJob_DefendPoint(g.leader.Position,8f,26f),map,guards);
         if(g.Hunt){
             g.stage=GuildStage.Assault;
-            g.deadline=0;
             if(g.job==GuildJob.Greymaw)g.swiftUntil=GuildLedger.Now+5000;
             Find.LetterStack.ReceiveLetter(g.Title,"RR_Ambush".Translate(g.leader.LabelShortCap),LetterDefOf.ThreatSmall,g.leader);
             return;
         }
-        g.captive=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist,null,
-            tile:map.Tile,forceGenerateNewPawn:true,allowPregnant:false,canGeneratePawnRelations:false));
+        g.captive=PrisonerWillingToJoinQuestUtility.GeneratePrisoner(map.Tile,faction);
         GenSpawn.Spawn(g.captive,cells.Skip(3).OrderByDescending(c=>c.DistanceToSquared(g.leader.Position)).First(),map);
-        HealthUtility.TryAnesthetize(g.captive);
+        g.captive.mindState.WillJoinColonyIfRescued=true;
         g.stage=GuildStage.Assault;
-        g.deadline=0;
         Find.LetterStack.ReceiveLetter(g.Title,"RR_Assault".Translate(),LetterDefOf.ThreatSmall,
             new LookTargets(g.leader,g.captive));
     }
