@@ -8,6 +8,7 @@ namespace RimDND;
 internal static class GuildGoods
 {
     internal static readonly string[] Tools={"RR_Rod","RR_Pigments","RR_Oil","RR_Cleansing","RR_Mending","RR_Jug"};
+    internal static readonly string[] Runes=GuildEnchantment.Runes.Select(d=>d.defName).Where(id=>id!="RR_EmberRune").ToArray();
     internal static Thing Create(string id){
         var item=ThingMaker.MakeThing(ThingDef.Named(id));
         return item is Building?item.MakeMinified():item;

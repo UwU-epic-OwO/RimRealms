@@ -1,0 +1,12 @@
+<LanguageData>
+  <RR_Wounding.label>创伤诅咒</RR_Wounding.label>
+  <RR_Wounding.deathMessage>{0}死于诅咒伤口。</RR_Wounding.deathMessage>
+  <RR_RiderFire.label>火焰</RR_RiderFire.label>
+  <RR_RiderFire.deathMessage>{0}被魔焰烧死了。</RR_RiderFire.deathMessage>
+  <RR_RiderCold.label>寒冷</RR_RiderCold.label>
+  <RR_RiderCold.deathMessage>{0}被魔法冻死了。</RR_RiderCold.deathMessage>
+  <RR_RiderRadiant.label>光耀</RR_RiderRadiant.label>
+  <RR_RiderRadiant.deathMessage>{0}被光耀能量吞噬了。</RR_RiderRadiant.deathMessage>
+  <RR_RiderForce.label>力场</RR_RiderForce.label>
+  <RR_RiderForce.deathMessage>{0}被魔法力场碾碎了。</RR_RiderForce.deathMessage>
+</LanguageData>

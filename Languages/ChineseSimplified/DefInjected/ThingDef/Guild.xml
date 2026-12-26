@@ -16,7 +16,7 @@
   <RR_Root.label>寻根腰带</RR_Root.label>
   <RR_Root.description>在肥沃的土壤和松动的岩石附近轻轻拉动佩戴者。植物工作速度和采矿速度各提高 25 个百分点。</RR_Root.description>
   <RR_EmberRune.label>余烬符文</RR_EmberRune.label>
-  <RR_EmberRune.description>实验性附魔。装备普通近战武器，选中持有者并右键点击符文。三秒后消耗符文。武器保留原有材料、品质和伤害，近战致伤时追加 3 点火焰伤害。每把武器限用一枚。</RR_EmberRune.description>
+  <RR_EmberRune.description>为近战武器附魔。致伤时追加 3 点火焰伤害。可与 +1、+2 或 +3 强化共存。</RR_EmberRune.description>
   <RR_Stair.label>石阶</RR_Stair.label>
   <RR_Stair.description>台阶通往黑暗深处。请带好武器，留出携带战利品的空间。</RR_Stair.description>
   <RR_StairExit.label>通往地表的楼梯</RR_StairExit.label>

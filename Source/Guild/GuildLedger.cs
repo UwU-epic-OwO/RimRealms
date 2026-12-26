@@ -77,6 +77,14 @@ public sealed partial class GuildLedger : GameComponent
             yield return "RR_Seal";
             yield return "RR_Holding";
             yield return "RR_EmberRune";
+            yield return "RR_Disenchant";
+            yield return key==GuildJob.Lich?"RR_RunePlusThree":key==GuildJob.Ash?"RR_RunePlusTwo":"RR_RunePlusOne";
+            foreach(var id in key switch{
+                GuildJob.Fallen=>new[]{"Warning","SelfRepair","CastOff","Resistance","Wounding"},
+                GuildJob.Greymaw=>new[]{"DragonSlayer","Oathbow","Glamoured","FeatherFall","ResistanceCold"},
+                GuildJob.Ash=>new[]{"FlameTongue","FrostBrand","Adamantine","ResistanceLightning"},
+                _=>new[]{"LifeStealing","Disruption","Freedom","DeathWard"}
+            })yield return "RR_Rune"+id;
             foreach(var id in GuildGoods.Tools)yield return id;
             if(bonus && BladeAvailable(key))yield return "RR_DawnOath";
     }

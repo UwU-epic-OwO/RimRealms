@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef Name="RR_GuildRuneBase" ParentName="ResourceBase" Abstract="True">
+    <thingClass>RimDND.GuildRune</thingClass>
+    <modExtensions><li Class="RimDND.GuildReward"/></modExtensions>
+    <stackLimit>1</stackLimit><generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability>
+    <thingCategories><li>Artifacts</li></thingCategories>
+    <statBases><Mass>0.15</Mass></statBases>
+    <graphicData><texPath>Things/Item/Artifact/PsychicAnimalPulser</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RR_GuildRuneBase">
+    <defName>RR_RuneFlameTongue</defName><label>Flame Tongue rune</label>
+    <description>Weapon. Adds 6 fire damage per attack, with up to a 15% chance to ignite the target.</description>
+    <statBases><MarketValue>1250</MarketValue></statBases>
+    <graphicData><color>(255,91,28)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RR_GuildRuneBase">
+    <defName>RR_RuneFrostBrand</defName><label>Frost Brand rune</label>
+    <description>Weapon. Adds 4 cold damage per attack. Halves fire damage to the wielder and puts out flames on them once per hour.</description>
+    <statBases><MarketValue>1800</MarketValue></statBases>
+    <graphicData><color>(106,220,255)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RR_GuildRuneBase">
+    <defName>RR_RuneWarning</defName><label>Warning rune</label>
+    <description>Weapon. Warns of scheduled enemy raids up to 3 hours early. Wakes sleeping colonists when raiders arrive.</description>
+    <statBases><MarketValue>900</MarketValue></statBases>
+    <graphicData><color>(246,198,68)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RR_GuildRuneBase">
+    <defName>RR_RuneDragonSlayer</defName><label>Dragon Slayer rune</label>
+    <description>Weapon. Adds 15 force damage per attack against dragons.</description>
+    <statBases><MarketValue>1500</MarketValue></statBases>
+    <graphicData><color>(198,94,60)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RR_GuildRuneBase">
+    <defName>RR_RuneDisruption</defName><label>Disruption rune</label>
+    <description>Weapon. Adds 10 radiant damage per attack against undead and fiends. At 20% health or less, they have up to a 25% chance of being destroyed outright.</description>
+    <statBases><MarketValue>1650</MarketValue></statBases>
+    <graphicData><color>(255,238,150)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RR_GuildRuneBase">
+    <defName>RR_RuneLifeStealing</defName><label>Life Stealing rune</label>
+    <description>Weapon. Critical hits against living enemies deal 10 extra necrotic damage. The wielder gains temporary HP equal to the damage dealt for 60 seconds.</description>
+    <statBases><MarketValue>1400</MarketValue></statBases>
+    <graphicData><color>(210,54,105)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RR_GuildRuneBase">
+    <defName>RR_RuneWounding</defName><label>Wounding rune</label>
+    <description>Weapon. Inflicts an extra 3-point wound that cannot heal naturally until tended.</description>
+    <statBases><MarketValue>1250</MarketValue></statBases>
+    <graphicData><color>(229,65,53)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RR_GuildRuneBase">
+    <defName>RR_RuneOathbow</defName><label>Oathbow rune</label>
+    <description>Ranged weapon. The first hostile hit marks a foe for 30 seconds. Attacks against that foe deal 8 extra force damage. The mark ends if the foe dies or leaves the map.</description>
+    <statBases><MarketValue>1750</MarketValue></statBases>
+    <graphicData><color>(145,243,132)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RR_GuildRuneBase">
+    <defName>RR_RuneAdamantine</defName><label>Adamantine rune</label>
+    <description>Apparel. Prevents weapon critical hits against covered parts. If no part is targeted, it protects the wearer.</description>
+    <statBases><MarketValue>1450</MarketValue></statBases>
+    <graphicData><color>(135,164,187)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RR_GuildRuneBase">
+    <defName>RR_RuneResistance</defName><label>Fire Resistance rune</label>
+    <description>Apparel. Halves fire damage. Multiple sources of fire resistance do not stack.</description>
+    <statBases><MarketValue>1200</MarketValue></statBases>
+    <graphicData><color>(255,129,50)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RR_GuildRuneBase">
+    <defName>RR_RuneResistanceCold</defName><label>Cold Resistance rune</label>
+    <description>Apparel. Halves cold damage. Multiple sources of cold resistance do not stack.</description>
+    <statBases><MarketValue>1200</MarketValue></statBases>
+    <graphicData><color>(92,203,255)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RR_GuildRuneBase">
+    <defName>RR_RuneResistanceLightning</defName><label>Lightning Resistance rune</label>
+    <description>Apparel. Halves lightning damage. Multiple sources of lightning resistance do not stack.</description>
+    <statBases><MarketValue>1200</MarketValue></statBases>
+    <graphicData><color>(168,139,251)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RR_GuildRuneBase">
+    <defName>RR_RuneDeathWard</defName><label>Death Ward rune</label>
+    <description>Apparel. Prevents one fatal combat wound per day.</description>
+    <statBases><MarketValue>2450</MarketValue></statBases>
+    <graphicData><color>(250,238,188)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RR_GuildRuneBase">
+    <defName>RR_RuneGlamoured</defName><label>Glamoured rune</label>
+    <description>Apparel. While wearing this garment, copy the look of a garment from home storage with the same outermost layer. Protection stays the same.</description>
+    <statBases><MarketValue>800</MarketValue></statBases>
+    <graphicData><color>(228,158,246)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RR_GuildRuneBase">
+    <defName>RR_RuneSelfRepair</defName><label>Self-Repair rune</label>
+    <description>Apparel. Restores 1 point of durability per hour while the wearer is undrafted and out of combat.</description>
+    <statBases><MarketValue>950</MarketValue></statBases>
+    <graphicData><color>(100,225,157)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RR_GuildRuneBase">
+    <defName>RR_RuneCastOff</defName><label>Cast-Off rune</label>
+    <description>Apparel. If the wearer catches fire, this piece drops off and puts out the flames. The wearer can also shed it instantly. Locked gear stays on.</description>
+    <statBases><MarketValue>800</MarketValue></statBases>
+    <graphicData><color>(249,157,88)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RR_GuildRuneBase">
+    <defName>RR_RuneFeatherFall</defName><label>Feather Fall rune</label>
+    <description>Apparel. Reduces crushing damage by 75%, including damage from collapsing roofs.</description>
+    <statBases><MarketValue>1100</MarketValue></statBases>
+    <graphicData><color>(184,217,250)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RR_GuildRuneBase">
+    <defName>RR_RuneFreedom</defName><label>Freedom of Movement rune</label>
+    <description>Apparel. Breaks and prevents magical restraint and grappling. Ignores movement penalties from snow and passable terrain.</description>
+    <statBases><MarketValue>1700</MarketValue></statBases>
+    <graphicData><color>(97,240,218)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RR_GuildRuneBase">
+    <defName>RR_RunePlusOne</defName><label>+1 rune</label>
+    <description>Weapon or apparel. Adds 5% weapon damage or reduces damage to covered body parts by 5%. Only the strongest armor bonus applies. Uses the enhancement slot.</description>
+    <statBases><MarketValue>750</MarketValue></statBases>
+    <graphicData><color>(180,220,180)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RR_GuildRuneBase">
+    <defName>RR_RunePlusTwo</defName><label>+2 rune</label>
+    <description>Weapon or apparel. Adds 10% weapon damage or reduces damage to covered body parts by 10%. Only the strongest armor bonus applies. Uses the enhancement slot.</description>
+    <statBases><MarketValue>1400</MarketValue></statBases>
+    <graphicData><color>(120,169,255)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RR_GuildRuneBase">
+    <defName>RR_RunePlusThree</defName><label>+3 rune</label>
+    <description>Weapon or apparel. Adds 15% weapon damage or reduces damage to covered body parts by 15%. Only the strongest armor bonus applies. Uses the enhancement slot.</description>
+    <statBases><MarketValue>2400</MarketValue></statBases>
+    <graphicData><color>(195,120,255)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RR_GuildRuneBase">
+    <defName>RR_Disenchant</defName><label>scroll of disenchantment</label>
+    <description>Recovers one enhancement or special enchantment as a reusable rune. The item and its other slot remain intact. Consumes this scroll. Unique relics cannot be disenchanted.</description>
+    <statBases><MarketValue>1500</MarketValue></statBases>
+    <graphicData><color>(255,235,160)</color><texPath>Things/Item/Artifact/PsychicSoothePulser</texPath></graphicData>
+  </ThingDef>
+  <JobDef>
+    <defName>RR_GuildEngrave</defName><driverClass>RimDND.GuildEngraveDriver</driverClass>
+    <reportString>Enchanting TargetB.</reportString><suspendable>false</suspendable>
+  </JobDef>
+  <JobDef>
+    <defName>RR_GuildExtract</defName><driverClass>RimDND.GuildEngraveDriver</driverClass>
+    <reportString>Disenchanting TargetB.</reportString><suspendable>false</suspendable>
+  </JobDef>
+</Defs>

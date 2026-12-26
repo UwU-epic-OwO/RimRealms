@@ -162,7 +162,9 @@ public sealed partial class OriginComp
             attacker.Position.AdjacentTo8WayOrInside(Caster.Position);
         if(!projectile.HasValue && !melee && dinfo.Weapon?.IsRangedWeapon!=true)return false;
         bool native=melee && ExtendedCritical.Owns(attacker);
-        bool critical=native?ExtendedCritical.IsCritical(attacker):!Caster.Downed && !Elusive && source.RollWeaponCritical(projectile);
+        bool critical=GuildArmor.Find(Caster,"Adamantine",dinfo.HitPart)==null &&
+            (native?ExtendedCritical.IsCritical(attacker):!Caster.Downed && !Elusive && source.RollWeaponCritical(projectile));
+        if(critical)GuildWeaponHit.RecordCritical(attacker,Caster);
         // The projectile hooks already decided ranged avoidance. Never reroll at impact.
         if(!projectile.HasValue && !critical && MagicAvoidance>0 && Rand.Chance(MagicAvoidance*.01f)){
             dinfo.SetAmount(0);

@@ -22,5 +22,6 @@
   <RR_PortalText>The guild can open a waygate beside this board. Select the gate to choose explorers. Return through the stairs and close the gate when you have everything you want. Unused gates expire after 18 days.</RR_PortalText>
   <RR_PortalOffer>A waygate will open beside this board. Return through the stairs.</RR_PortalOffer>
   <RR_OpenGate>Request a waygate</RR_OpenGate>
+  <RR_GuildEnchantments>Enchantments</RR_GuildEnchantments>
   <RR_GuildTools>Guild tools</RR_GuildTools>
 </LanguageData>

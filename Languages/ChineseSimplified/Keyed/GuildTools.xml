@@ -22,5 +22,6 @@
   <RR_PortalText>公会可在此公告板旁开启传送门。选中传送门派遣队员，经石阶返回。取完战利品后关闭传送门。未使用的传送门将在 18 天后消失。</RR_PortalText>
   <RR_PortalOffer>传送门将在此公告板旁开启。请经石阶返回。</RR_PortalOffer>
   <RR_OpenGate>申请传送门</RR_OpenGate>
+  <RR_GuildEnchantments>附魔</RR_GuildEnchantments>
   <RR_GuildTools>公会工具</RR_GuildTools>
 </LanguageData>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_ChangeGlamour>更换幻化外观</RR_ChangeGlamour>
+  <RR_ChangeGlamourTip>{0}\n当前外观 — {1}\n\n模仿基地仓库中最外穿戴层相同的衣物。若原衣物被穿上或离开殖民地，幻象将消失。</RR_ChangeGlamourTip>
+  <RR_TrueGear>恢复原貌</RR_TrueGear>
+  <RR_NoGlamour>此处的基地仓库中没有合适的衣物。</RR_NoGlamour>
+  <RR_CastOffNow>瞬间卸下</RR_CastOffNow>
+  <RR_CastOffNowTip>立即将{0}脱下并丢在脚边。穿戴者着火时，衣物会自动脱落并扑灭火焰。</RR_CastOffNowTip>
+  <RR_CastOffLocked>无法安全脱下该衣物。</RR_CastOffLocked>
+  <RR_GearResistFire>{0} · 火焰伤害减半</RR_GearResistFire>
+  <RR_GearResistCold>{0} · 寒冷伤害减半</RR_GearResistCold>
+  <RR_GearResistLightning>{0} · 闪电伤害减半</RR_GearResistLightning>
+</LanguageData>

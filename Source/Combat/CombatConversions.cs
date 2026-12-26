@@ -123,7 +123,7 @@ internal static class CombatConversions
         internal Pawn attacker,target;
         internal Thing shot;
         internal ThingDef weapon;
-        internal bool used;
+        internal bool used,guildUsed;
     }
     [ThreadStatic] static Flight current;
     static readonly System.Reflection.FieldInfo ceIntended;
@@ -152,6 +152,15 @@ internal static class CombatConversions
     static Flight Context(Thing shot,Thing target,Thing launcher,ThingDef weapon)=>
         target is Pawn p && launcher is Pawn a && weapon?.IsRangedWeapon==true && Physical(shot)?
         new Flight{attacker=a,target=p,shot=shot,weapon=weapon}:default;
+    internal static bool FromWeapon(Pawn target,Pawn attacker,DamageInfo hit,ThingDef weapon)=>
+        current.target==target && current.attacker==attacker && current.weapon==weapon && current.shot?.def==hit.Weapon;
+    // The first physical hit only. Leave the critical roll's used bit independent.
+    internal static Thing GuildShot(Pawn target,Pawn attacker,DamageInfo hit){
+        if(current.guildUsed || current.target!=target || current.attacker!=attacker || current.shot==null ||
+           hit.Weapon!=current.weapon && hit.Weapon!=current.shot.def)return null;
+        current.guildUsed=true;
+        return current.shot;
+    }
     internal static int? ProjectileId(Pawn target,Pawn attacker,DamageInfo hit,out bool secondary){
         secondary=false;
         if(current.target!=target || current.attacker!=attacker || current.shot==null ||
@@ -168,6 +177,6 @@ internal static class CombatConversions
         int id=shot.thingIDNumber;
         var defender=target.GetComp<OriginComp>();
         return defender?.AvoidProjectile(id,attacker)==true &&
-            (defender.Elusive || attacker.GetComp<OriginComp>()?.RollWeaponCritical(id)!=true);
+            (defender.Elusive || GuildArmor.Find(target,"Adamantine")!=null || attacker.GetComp<OriginComp>()?.RollWeaponCritical(id)!=true);
     }
 }

@@ -28,3 +28,24 @@ Use the tabletop fantasy as a starting point. Translate its effect into the econ
 | Alchemy jug | Order bills and set target counts. | The first eligible bill produces one batch per 24 hours. A batch yields 15 chemfuel, 3 neutroamine, 6 beers or 4 psychite teas. Each jug has a shared cooldown across its bills. Haulers collect the result. |
 
 Guild chests and non-patrol contract rewards use the same item factory. Placeable tools arrive packed for installation. Keep old reward definitions loadable when removing them from the new reward pool. The mason’s plumb line and rootfinder’s sash remain usable on existing saves.
+
+## Equipment enchantments
+
+A favorite weapon or piece of apparel can hold one special effect and one enhancement from +1 to +3. Select loose equipment and choose Enchant, or target an item or its wearer with a rune. A pawn retrieves the reagent and spends 180 ticks applying it. A worn item stays on its owner. An occupied slot must be emptied first. Select a scroll of disenchantment and choose the slot to recover. One successful extraction consumes one scroll and returns one reusable rune. A ward's remaining recharge follows its rune.
+
+The original equipment keeps its identity, damage definitions, quality, durability, stuff, magazine and other components. Old Ember bindings load as a special enchantment. Unique guild relics, stacks and disposable weapons are excluded. Test unusual verbs before advertising compatibility. Ranged effects require a supported projectile path. Passive Warning can also work on other weapons.
+
+### Combat rules
+
+- Each enhancement level grants 5% weapon damage or 5% less injury to covered parts, with only the strongest covering layer applied. Armor effects run after normal wound resolution. Resistance to the same element from several sources halves damage once.
+- Follow the [Core damage contract](MagicalDamage.md). Weapons with either slot filled count as magical against defenses restricted to nonmagical attacks. Native physical damage retains its family. The actual tool or projectile decides whether a hit cuts, pierces or bludgeons. The weapon remains subject to armor. DamageDef authors can specify a DamageFamilyExtension for unusual damage types.
+- Save the launch state even for an unenchanted shot. A later weapon swap, spell expiry or extraction must never alter it. CE and vanilla retain ownership of trajectories, magazine use, penetration and impact. Additional effects require a damaging, undeflected hit. A secondary damage event cannot trigger the rune again. Divide bonus damage over the configured burst and CE pellet count. Fractional points use stochastic rounding.
+- Warning can only predict queued enemy raids within three game hours. A successful raid also wakes sleepers. Oathbow automatically marks the first hostile it injures. A different enemy cannot replace a living target on the same map during the 30-second oath.
+- Glamour borrows a stored garment's graphic on the same layer. Losing the model ends the disguise. Cast-Off can shed unlocked gear immediately and does so automatically when burning. Feather Fall reduces crushing injuries. Freedom helps with restraint, snow and passable terrain, without enabling travel through walls.
+- Guild postings offer a selection by contract, and each crypt reserves one chest for the rune pool. Keep ordinary runes class-independent. Artificer production is deferred.
+
+### Regression sequence
+
+Build the smoke DLL and run a copy of the Guild Offer save with Harmony, Core, Tasty Armory Core and Steppe Warriors. Run again with Combat Extended and Combat Extended Guns enabled before Tasty Armory. Use `-rimdndclass -rrguild -rrench`, then load the resulting Enchanted save with `-rimdndclass -rrguild -rrenchload`. Check the latest run in classes.txt and review the entire game log. A save converted from vanilla to CE may report missing stuff on vanilla flak equipment. Recheck the saved CE colony separately.
+
+The probe uses the mod's actual saber, lamellar armor and bow. It launches native projectiles, exchanges weapons and calls the engine impact on a controlled target. This isolates launch and impact from accuracy, cover and travel time. The rifle is a vanilla assault rifle or an AKM from CE Guns. Also check the Enchantments filter using the English board and Simplified Chinese board runs.

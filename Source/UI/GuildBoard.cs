@@ -28,7 +28,7 @@ internal sealed class GuildBoard : Window
     readonly Thing board;
     readonly Faction guild;
     readonly string[] pages={"RR_WorkTab","RR_DelveTab","RR_RelationsTab","RR_Catalogue"};
-    static readonly string[] items=new[]{"RR_Cinder","RR_DawnOath","RR_EmberRune","RR_Ward","RR_Seal","RR_Holding"}.Concat(GuildGoods.Tools).ToArray();
+    static readonly string[] items=new[]{"RR_Cinder","RR_DawnOath","RR_EmberRune","RR_Ward","RR_Seal","RR_Holding"}.Concat(GuildGoods.Tools).Concat(GuildGoods.Runes).ToArray();
     internal int page;
     int filter;
     GuildJob selected;
@@ -109,6 +109,7 @@ internal sealed class GuildBoard : Window
             }));
         Find.WindowStack.Add(new FloatMenu(choices));
     }
+    internal void Runes(){filter=4;rightScroll=Vector2.zero;}
     internal void Tools(){filter=3;rightScroll=Vector2.zero;}
     internal void Switch(int i){
         page=i;
@@ -191,15 +192,15 @@ internal sealed class GuildBoard : Window
             r.yMax-=36;
         }
         var list=GuildLedger.Jobs.Where(k=>!g.Closed(k)).OrderByDescending(k=>g.CanTake(k)).ToArray();
-        float size=page==0 && offers?list.Length*65:page==3?263:148;
+        float size=page==0 && offers?list.Length*65:page==3?5*65:148;
         float width=r.width-(size>r.height?18:0);
         Widgets.BeginScrollView(r,ref leftScroll,new Rect(0,0,width,size));
         int n=0;
         Rect Next()=>new(0,n++*65,width,59);
         if(page==3){
-            foreach(string key in new[]{"RR_GuildAll","RR_GuildArms","RR_GuildGear","RR_GuildTools"}){
+            foreach(string key in new[]{"RR_GuildAll","RR_GuildArms","RR_GuildGear","RR_GuildTools","RR_GuildEnchantments"}){
                 int i=n;
-                if(Card(Next(),T(key),(i==0?items.Length:i==3?GuildGoods.Tools.Length:3)+"  ·  "+T("RR_Catalogue"),filter==i)){
+                if(Card(Next(),T(key),(i==0?items.Length:i==3?GuildGoods.Tools.Length:i==4?GuildGoods.Runes.Length:3)+"  ·  "+T("RR_Catalogue"),filter==i)){
                     filter=i;rightScroll=Vector2.zero;
                 }
             }
@@ -282,7 +283,7 @@ internal sealed class GuildBoard : Window
             }
         }
         if(blocked)LineText(T("RR_Peace"),Paper);
-        else if(page==3)Gear(items.Where((id,i)=>filter==0 || filter==(i<3?1:i<6?2:3)).ToArray(),true);
+        else if(page==3)Gear(items.Where((id,i)=>filter==0 || filter==(i<3?1:i<6?2:i<6+GuildGoods.Tools.Length?3:4)).ToArray(),true);
         else if(page==2){
             Section("RR_GuildAid");
             LineText(T("RR_RelationsText"),Paper);

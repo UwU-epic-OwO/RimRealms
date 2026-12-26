@@ -123,7 +123,7 @@ public sealed partial class OriginComp
     }
     void ApplyControl(Condition kind,int ticks,Pawn source){
         if(kind==Condition.Prone && SureFootedBoon)return;
-        if(FreeMoveBoon && kind is Condition.Restrained or Condition.Grappled)return;
+        if((kind is Condition.Restrained or Condition.Grappled) && (FreeMoveBoon || GuildArmor.Find(Caster,"Freedom")!=null))return;
         if(!Caster.Spawned || Caster.Dead || Caster.Downed || ticks<=0)return;
         int end=PowerTick+ticks;
         switch(kind){

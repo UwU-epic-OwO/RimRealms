@@ -68,6 +68,8 @@ public sealed partial class GuildStair : MapPortal
         int side=Rand.Bool?1:-1;
         var loot=new List<string>(GuildGoods.Tools){"RR_Holding","RR_EmberRune"};
         loot.Shuffle();
+        // Keep the existing tool pool intact and reserve one chest for a rune.
+        loot[2]=GuildGoods.Runes.RandomElement();
         for(int i=0;i<3;i++){
             var cell=center+new IntVec3(i==2?3:i==0?-19:19,0,i==2?19:3);
             if(i==1 && RimDndMod.Settings.monsterSites && Rand.Chance(.35f) &&

@@ -1,0 +1,7 @@
+<LanguageData>
+  <RR_UnhealingCut.label>诅咒伤口</RR_UnhealingCut.label>
+  <RR_UnhealingCut.labelNoun>一处诅咒伤口</RR_UnhealingCut.labelNoun>
+  <RR_UnhealingCut.description>这种伤口无法自行愈合。接受一次包扎即可解除诅咒，此后伤口能正常愈合。</RR_UnhealingCut.description>
+  <RR_UnhealingCut.injuryProps.destroyedLabel>切断</RR_UnhealingCut.injuryProps.destroyedLabel>
+  <RR_UnhealingCut.injuryProps.destroyedOutLabel>切断</RR_UnhealingCut.injuryProps.destroyedOutLabel>
+</LanguageData>

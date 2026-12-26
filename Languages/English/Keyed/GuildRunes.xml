@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_Gear_FlameTongue>Flame Tongue</RR_Gear_FlameTongue>
+  <RR_Gear_FrostBrand>Frost Brand</RR_Gear_FrostBrand>
+  <RR_Gear_Warning>Warning</RR_Gear_Warning>
+  <RR_Gear_DragonSlayer>Dragon Slayer</RR_Gear_DragonSlayer>
+  <RR_Gear_Disruption>Disruption</RR_Gear_Disruption>
+  <RR_Gear_LifeStealing>Life Stealing</RR_Gear_LifeStealing>
+  <RR_Gear_Wounding>Wounding</RR_Gear_Wounding>
+  <RR_Gear_Oathbow>Oathbow</RR_Gear_Oathbow>
+  <RR_Gear_Adamantine>Adamantine</RR_Gear_Adamantine>
+  <RR_Gear_Resistance>Fire Resistance</RR_Gear_Resistance>
+  <RR_Gear_ResistanceCold>Cold Resistance</RR_Gear_ResistanceCold>
+  <RR_Gear_ResistanceLightning>Lightning Resistance</RR_Gear_ResistanceLightning>
+  <RR_Gear_DeathWard>Death Ward</RR_Gear_DeathWard>
+  <RR_Gear_Glamoured>Glamoured</RR_Gear_Glamoured>
+  <RR_Gear_SelfRepair>Self-Repair</RR_Gear_SelfRepair>
+  <RR_Gear_CastOff>Cast-Off</RR_Gear_CastOff>
+  <RR_Gear_FeatherFall>Feather Fall</RR_Gear_FeatherFall>
+  <RR_Gear_Freedom>Freedom of Movement</RR_Gear_Freedom>
+  <RR_Gear_Label>{0} · {1}</RR_Gear_Label>
+  <RR_Gear_Ember>Ember</RR_Gear_Ember>
+  <RR_Gear_Enchant>Enchant</RR_Gear_Enchant>
+  <RR_Gear_Extract>Disenchant</RR_Gear_Extract>
+  <RR_Gear_Pick>Choose a loose item or its wearer. Consumes one rune. Each item can hold one special enchantment and one enhancement bonus.</RR_Gear_Pick>
+  <RR_Gear_Choose>Choose a rune to bind. A colonist will fetch it and enchant this item.</RR_Gear_Choose>
+  <RR_Gear_ExtractHelp>Choose loose gear or its wearer, then pick one slot to recover. Consumes one scroll.</RR_Gear_ExtractHelp>
+  <RR_Gear_Recover>Recover {0} from {1}</RR_Gear_Recover>
+  <RR_Gear_Recovered>Recovered {0} from {1}.</RR_Gear_Recovered>
+  <RR_Gear_Magic>Weapon attacks count as magical against physical resistances.</RR_Gear_Magic>
+  <RR_Gear_Burst>Bonus damage is shared between shots and pellets.</RR_Gear_Burst>
+  <RR_Gear_Busy>No colonist can reach and reserve both items.</RR_Gear_Busy>
+  <RR_Gear_Unavailable>Allow the item and wait for it to be free.</RR_Gear_Unavailable>
+  <RR_Gear_None>No compatible equipment</RR_Gear_None>
+  <RR_Gear_Slot>Extract the existing rune from this slot first.</RR_Gear_Slot>
+  <RR_Gear_Empty>This item has no rune to recover.</RR_Gear_Empty>
+  <RR_Gear_Weapon>Requires a weapon.</RR_Gear_Weapon>
+  <RR_Gear_Melee>Requires a melee weapon.</RR_Gear_Melee>
+  <RR_Gear_Ranged>Requires a ranged weapon.</RR_Gear_Ranged>
+  <RR_Gear_Apparel>Requires apparel.</RR_Gear_Apparel>
+  <RR_Gear_Graphic>Requires a visible worn graphic.</RR_Gear_Graphic>
+  <RR_Gear_Unsupported>This item or attack type does not support runes.</RR_Gear_Unsupported>
+  <RR_Gear_Cooldown>Recharges in {0}.</RR_Gear_Cooldown>
+  <RR_Gear_PickWorker>{0} — {1}</RR_Gear_PickWorker>
+  <RR_Gear_Apply>Use {0} on {1}</RR_Gear_Apply>
+  <RR_Gear_BonusDamage>+{0}% weapon damage.</RR_Gear_BonusDamage>
+  <RR_Gear_BonusDefense>Reduces damage to covered parts by {0}%. Only the strongest layer applies.</RR_Gear_BonusDefense>
+</LanguageData>

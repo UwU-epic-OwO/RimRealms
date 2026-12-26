@@ -235,6 +235,7 @@ public sealed partial class OriginComp
         if(doubleEnd!=0 && !Active){ForgetDouble(Caster.Map);doubleEnd=0;Invalidate();}
         if((warrenEnd|howlEnd|folkEnd)!=0)ExpireAllied();
         if(haloEnabled || HaloLit || folkEnd!=0 && LanternActive)UpdateHalo();
+        TickGuildArmor(delta);
         TickConditions();
         // Even wild animals can carry magic. Test each effect's own state in
         // dispatch order so an earlier callback can still activate a later one.

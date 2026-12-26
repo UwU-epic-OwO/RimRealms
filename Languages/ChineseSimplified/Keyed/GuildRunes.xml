@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_Gear_FlameTongue>焰舌</RR_Gear_FlameTongue>
+  <RR_Gear_FrostBrand>霜铭</RR_Gear_FrostBrand>
+  <RR_Gear_Warning>警觉</RR_Gear_Warning>
+  <RR_Gear_DragonSlayer>屠龙</RR_Gear_DragonSlayer>
+  <RR_Gear_Disruption>破敌</RR_Gear_Disruption>
+  <RR_Gear_LifeStealing>窃命</RR_Gear_LifeStealing>
+  <RR_Gear_Wounding>致伤</RR_Gear_Wounding>
+  <RR_Gear_Oathbow>誓仇</RR_Gear_Oathbow>
+  <RR_Gear_Adamantine>精金</RR_Gear_Adamantine>
+  <RR_Gear_Resistance>火焰抗性</RR_Gear_Resistance>
+  <RR_Gear_ResistanceCold>寒冷抗性</RR_Gear_ResistanceCold>
+  <RR_Gear_ResistanceLightning>闪电抗性</RR_Gear_ResistanceLightning>
+  <RR_Gear_DeathWard>防死结界</RR_Gear_DeathWard>
+  <RR_Gear_Glamoured>幻饰</RR_Gear_Glamoured>
+  <RR_Gear_SelfRepair>自我修复</RR_Gear_SelfRepair>
+  <RR_Gear_CastOff>速脱</RR_Gear_CastOff>
+  <RR_Gear_FeatherFall>羽落</RR_Gear_FeatherFall>
+  <RR_Gear_Freedom>行动自如</RR_Gear_Freedom>
+  <RR_Gear_Label>{0}·{1}</RR_Gear_Label>
+  <RR_Gear_Ember>余烬</RR_Gear_Ember>
+  <RR_Gear_Enchant>附魔</RR_Gear_Enchant>
+  <RR_Gear_Extract>解咒</RR_Gear_Extract>
+  <RR_Gear_Pick>选择地上的装备或穿戴者。消耗一枚符文。每件装备可同时拥有一种特殊附魔和一项强化加值。</RR_Gear_Pick>
+  <RR_Gear_Choose>选择要绑定的符文。殖民者会取来符文并为这件装备附魔。</RR_Gear_Choose>
+  <RR_Gear_ExtractHelp>选择地上的装备或穿戴者，再选择一个槽位进行提取。消耗一张卷轴。</RR_Gear_ExtractHelp>
+  <RR_Gear_Recover>从{1}提取{0}</RR_Gear_Recover>
+  <RR_Gear_Recovered>已从{1}提取{0}。</RR_Gear_Recovered>
+  <RR_Gear_Magic>武器攻击在判定物理抗性时视为魔法攻击。</RR_Gear_Magic>
+  <RR_Gear_Burst>追加伤害由各次连发和弹丸分摊。</RR_Gear_Burst>
+  <RR_Gear_Busy>没有殖民者能到达并预留这两件物品。</RR_Gear_Busy>
+  <RR_Gear_Unavailable>请先允许使用物品，等待其空闲。</RR_Gear_Unavailable>
+  <RR_Gear_None>没有兼容的装备</RR_Gear_None>
+  <RR_Gear_Slot>请先提取此槽位中已有的符文。</RR_Gear_Slot>
+  <RR_Gear_Empty>这件装备没有可供提取的符文。</RR_Gear_Empty>
+  <RR_Gear_Weapon>需要武器。</RR_Gear_Weapon>
+  <RR_Gear_Melee>需要近战武器。</RR_Gear_Melee>
+  <RR_Gear_Ranged>需要远程武器。</RR_Gear_Ranged>
+  <RR_Gear_Apparel>需要服装。</RR_Gear_Apparel>
+  <RR_Gear_Graphic>需要可见的穿戴贴图。</RR_Gear_Graphic>
+  <RR_Gear_Unsupported>此物品或攻击类型不支持符文。</RR_Gear_Unsupported>
+  <RR_Gear_Cooldown>还需{0}充能。</RR_Gear_Cooldown>
+  <RR_Gear_PickWorker>{0} — {1}</RR_Gear_PickWorker>
+  <RR_Gear_Apply>对{1}使用{0}</RR_Gear_Apply>
+  <RR_Gear_BonusDamage>武器伤害 +{0}%。</RR_Gear_BonusDamage>
+  <RR_Gear_BonusDefense>受防护部位所受伤害降低 {0}%。只取最高加值。</RR_Gear_BonusDefense>
+</LanguageData>

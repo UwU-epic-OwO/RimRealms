@@ -96,7 +96,7 @@
   </ThingDef>
   <ThingDef ParentName="ResourceBase">
     <defName>RR_EmberRune</defName><label>ember rune</label>
-    <description>Experimental enchantment. Equip an ordinary melee weapon, select its wielder and right-click this rune. After 3 seconds the rune is consumed. The weapon keeps its material, quality and normal damage. Wounding hits also deal 3 fire damage. One rune per weapon.</description>
+    <description>Enchant a melee weapon. Hits that wound the target deal 3 extra fire damage. Can be combined with a +1, +2 or +3 enhancement.</description>
     <thingClass>RimDND.GuildRune</thingClass>
     <modExtensions><li Class="RimDND.GuildReward"/></modExtensions>
     <stackLimit>1</stackLimit><generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability>

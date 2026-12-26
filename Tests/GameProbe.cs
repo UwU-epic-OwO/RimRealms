@@ -139,7 +139,9 @@ public sealed partial class GameProbe : GameComponent
                 if(frames==46)Shot("GuildItems"+lang);
                 if(frames==47 && board!=null)board.Tools();
                 if(frames==49)Shot("GuildTools"+lang);
-                if(frames==50 && board!=null){board.Switch(0);board.style=GuildStyle.Simple;}
+                if(frames==50 && board!=null)board.Runes();
+                if(frames==52)Shot("GuildRunes"+lang);
+                if(frames==53 && board!=null){board.Switch(0);board.style=GuildStyle.Simple;}
                 if(frames==54)Shot("GuildSimple"+lang);
                 if(frames==57 && board!=null)board.style=GuildStyle.Vanilla;
                 if(frames==62)Shot("GuildVanilla"+lang);

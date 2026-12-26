@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_RuneFlameTongue.label>焰舌符文</RR_RuneFlameTongue.label>
+  <RR_RuneFlameTongue.description>武器。每次攻击追加 6 点火焰伤害，最多有 15% 的概率点燃目标。</RR_RuneFlameTongue.description>
+  <RR_RuneFrostBrand.label>霜铭符文</RR_RuneFrostBrand.label>
+  <RR_RuneFrostBrand.description>武器。每次攻击追加 4 点寒冷伤害。持有者所受火焰伤害减半，每小时可自动扑灭身上的火焰一次。</RR_RuneFrostBrand.description>
+  <RR_RuneWarning.label>警觉符文</RR_RuneWarning.label>
+  <RR_RuneWarning.description>武器。可提前最多 3 小时预警已排定的敌袭。敌人来袭时唤醒熟睡的殖民者。</RR_RuneWarning.description>
+  <RR_RuneDragonSlayer.label>屠龙符文</RR_RuneDragonSlayer.label>
+  <RR_RuneDragonSlayer.description>武器。对龙类的每次攻击追加 15 点力场伤害。</RR_RuneDragonSlayer.description>
+  <RR_RuneDisruption.label>破敌符文</RR_RuneDisruption.label>
+  <RR_RuneDisruption.description>武器。每次攻击亡灵或邪魔时追加 10 点光耀伤害。若其生命值不超过 20%，最多有 25% 的概率将其直接消灭。</RR_RuneDisruption.description>
+  <RR_RuneLifeStealing.label>窃命符文</RR_RuneLifeStealing.label>
+  <RR_RuneLifeStealing.description>武器。对活着的敌人暴击时追加 10 点黯蚀伤害。持有者获得等于实际黯蚀伤害的临时生命值，持续 60 秒。</RR_RuneLifeStealing.description>
+  <RR_RuneWounding.label>致伤符文</RR_RuneWounding.label>
+  <RR_RuneWounding.description>武器。额外造成 3 点创伤。未经包扎的魔法创伤无法自然愈合。</RR_RuneWounding.description>
+  <RR_RuneOathbow.label>誓仇符文</RR_RuneOathbow.label>
+  <RR_RuneOathbow.description>远程武器。首次命中的敌人将被标记 30 秒。对该敌人的每次攻击追加 8 点力场伤害。目标死亡或离开地图后标记消失。</RR_RuneOathbow.description>
+  <RR_RuneAdamantine.label>精金符文</RR_RuneAdamantine.label>
+  <RR_RuneAdamantine.description>服装。保护覆盖部位免受武器暴击。若攻击未指定目标部位，则保护穿戴者。</RR_RuneAdamantine.description>
+  <RR_RuneResistance.label>火焰抗性符文</RR_RuneResistance.label>
+  <RR_RuneResistance.description>服装。所受火焰伤害减半。同类抗性无法叠加。</RR_RuneResistance.description>
+  <RR_RuneResistanceCold.label>寒冷抗性符文</RR_RuneResistanceCold.label>
+  <RR_RuneResistanceCold.description>服装。所受寒冷伤害减半。同类抗性无法叠加。</RR_RuneResistanceCold.description>
+  <RR_RuneResistanceLightning.label>闪电抗性符文</RR_RuneResistanceLightning.label>
+  <RR_RuneResistanceLightning.description>服装。所受闪电伤害减半。同类抗性无法叠加。</RR_RuneResistanceLightning.description>
+  <RR_RuneDeathWard.label>防死结界符文</RR_RuneDeathWard.label>
+  <RR_RuneDeathWard.description>服装。每天可抵挡一次战斗中的致命创伤。</RR_RuneDeathWard.description>
+  <RR_RuneGlamoured.label>幻饰符文</RR_RuneGlamoured.label>
+  <RR_RuneGlamoured.description>服装。穿戴后可模仿基地仓储中最外穿戴层相同的衣物外观。防护效果不变。</RR_RuneGlamoured.description>
+  <RR_RuneSelfRepair.label>自我修复符文</RR_RuneSelfRepair.label>
+  <RR_RuneSelfRepair.description>服装。穿戴者未被征召且未处于战斗中时，每小时恢复 1 点耐久度。</RR_RuneSelfRepair.description>
+  <RR_RuneCastOff.label>速脱符文</RR_RuneCastOff.label>
+  <RR_RuneCastOff.description>服装。穿戴者着火时，此件装备会自动脱落并扑灭火焰。也可立即手动脱下。锁定装备无法脱落。</RR_RuneCastOff.description>
+  <RR_RuneFeatherFall.label>羽落符文</RR_RuneFeatherFall.label>
+  <RR_RuneFeatherFall.description>服装。所受挤压伤害降低 75%，包括屋顶坍塌造成的伤害。</RR_RuneFeatherFall.description>
+  <RR_RuneFreedom.label>行动自如符文</RR_RuneFreedom.label>
+  <RR_RuneFreedom.description>服装。解除并免疫魔法束缚和擒抱。忽略积雪和可通行地形带来的移动惩罚。</RR_RuneFreedom.description>
+  <RR_RunePlusOne.label>+1符文</RR_RunePlusOne.label>
+  <RR_RunePlusOne.description>武器或服装。武器伤害提高 5%，或使受防护部位所受伤害降低 5%。多层护甲只取最高加值。占用强化槽。</RR_RunePlusOne.description>
+  <RR_RunePlusTwo.label>+2符文</RR_RunePlusTwo.label>
+  <RR_RunePlusTwo.description>武器或服装。武器伤害提高 10%，或使受防护部位所受伤害降低 10%。多层护甲只取最高加值。占用强化槽。</RR_RunePlusTwo.description>
+  <RR_RunePlusThree.label>+3符文</RR_RunePlusThree.label>
+  <RR_RunePlusThree.description>武器或服装。武器伤害提高 15%，或使受防护部位所受伤害降低 15%。多层护甲只取最高加值。占用强化槽。</RR_RunePlusThree.description>
+  <RR_Disenchant.label>解咒卷轴</RR_Disenchant.label>
+  <RR_Disenchant.description>消耗一张卷轴，将装备的强化或特殊附魔提取为一枚可再次使用的符文。装备本体和另一槽位保持不变。独特遗物无法解咒。</RR_Disenchant.description>
+</LanguageData>

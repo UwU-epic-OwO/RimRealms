@@ -47,8 +47,11 @@ static class CombatHooks
         return code;
     }
     static bool AddInjury(Pawn_HealthTracker health,Hediff wound,BodyPartRecord part,DamageInfo? hit,Result result){
-        if(wound is Hediff_Injury && hit.HasValue && hit.Value.Def.ExternalViolenceFor(wound.pawn) &&
-           wound.pawn.GetComp<OriginComp>()?.GuardFatal(wound,result)==true)return false;
+        if(wound is Hediff_Injury && hit.HasValue && hit.Value.Def.ExternalViolenceFor(wound.pawn)){
+            float scale=GuildArmor.WoundFactor(wound.pawn,wound.Part,hit.Value.Def);
+            if(scale<1f)wound.Severity*=scale;
+            if(wound.pawn.GetComp<OriginComp>()?.GuardFatal(wound,result)==true)return false;
+        }
         health.AddHediff(wound,part,hit,result);
         return true;
     }
@@ -98,8 +101,10 @@ public sealed partial class OriginComp
         bool available=!ward && !AutoPaused && Active && !LostTraining;
         bool zeal=available && divineGuard && zealReady==0 && Raging && Zeal(14);
         bool sentinel=available && undyingOn && PathIs(C.Paladin,15,"Oath of the Ancients") && Charges("undying",1)>0;
-        if(!(ward || zeal || sentinel) || !Caster.health.WouldDieAfterAddingHediff(wound))return false;
+        var armor=ward?null:GuildArmor.Find(Caster,"DeathWard",ready:true);
+        if(!(ward || armor!=null || zeal || sentinel) || !Caster.health.WouldDieAfterAddingHediff(wound))return false;
         if(ward)deathEnd=0;
+        else if(armor!=null){armor.readyAt=GuildLedger.Now+60000;ward=true;}
         else if(zeal)zealReady=PowerTick+SlotDay;
         else if(!SpendCharge("undying",1))return false;
         guardedHit=new System.WeakReference<Result>(result);

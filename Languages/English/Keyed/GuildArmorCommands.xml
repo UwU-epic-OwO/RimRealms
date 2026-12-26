@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_ChangeGlamour>Change appearance</RR_ChangeGlamour>
+  <RR_ChangeGlamourTip>{0}\nCurrent appearance — {1}\n\nCopy the look of a garment in home storage that occupies the same outermost layer. The illusion ends if the original garment is worn or leaves your colony.</RR_ChangeGlamourTip>
+  <RR_TrueGear>Original appearance</RR_TrueGear>
+  <RR_NoGlamour>No matching garments in home storage here.</RR_NoGlamour>
+  <RR_CastOffNow>Cast off</RR_CastOffNow>
+  <RR_CastOffNowTip>Drop {0} at your feet immediately. If you catch fire, it falls away on its own and puts out the flames.</RR_CastOffNowTip>
+  <RR_CastOffLocked>This garment cannot be removed safely.</RR_CastOffLocked>
+  <RR_GearResistFire>{0} · Half fire damage</RR_GearResistFire>
+  <RR_GearResistCold>{0} · Half cold damage</RR_GearResistCold>
+  <RR_GearResistLightning>{0} · Half lightning damage</RR_GearResistLightning>
+</LanguageData>

@@ -57,6 +57,10 @@ public sealed partial class GameProbe
         var boardDef=ThingDef.Named("RR_NoticeBoard");
         var board=home.listerThings.ThingsOfDef(boardDef).FirstOrDefault();
         log($"Guild {g.stage} at {g.tile} • {g.reputation}");
+        if(GenCommandLine.CommandLineArgPassed("rrench") || GenCommandLine.CommandLineArgPassed("rrenchload")){
+            GuildEnchantChecks.Run(home,check);
+            return;
+        }
         if(GenCommandLine.CommandLineArgPassed("rrbench")){
             var artist=home.mapPawns.FreeColonistsSpawned.First(p=>!p.skills.GetSkill(SkillDefOf.Artistic).TotallyDisabled);
             var def=ThingDef.Named("FabricationBench");
@@ -374,7 +378,7 @@ public sealed partial class GameProbe
             }
             if(actor.equipment.Primary!=null)actor.equipment.DestroyEquipment(actor.equipment.Primary);
             if(GenCommandLine.CommandLineArgPassed("rrmedieval")){
-                var def=DefDatabase<ThingDef>.AllDefsListForReading.First(d=>GuildEnchantment.Eligible(d) &&
+                var def=DefDatabase<ThingDef>.AllDefsListForReading.First(d=>d.IsMeleeWeapon && GuildEnchantment.Eligible(d) &&
                     string.Equals(d.modContentPack?.PackageIdPlayerFacing,"DankPyon.Medieval.Overhaul",StringComparison.OrdinalIgnoreCase));
                 var weapon=(ThingWithComps)ThingMaker.MakeThing(def,def.MadeFromStuff?GenStuff.DefaultStuffFor(def):null);
                 var material=weapon.Stuff;

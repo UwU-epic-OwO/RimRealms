@@ -6,6 +6,8 @@ Read [Core architecture](CoreArchitecture.md) for ownership and build instructio
 
 | Earlier work | What can go wrong | Check before merging |
 | --- | --- | --- |
+| Waking a group | A job change can rebuild FreeColonistsSpawned while an alarm loops through it. | Snapshot the list before waking sleepers. Run the Warning checks after the equipment jobs and verify the raid alarm completes. |
+| Weapon ownership in flight | Looking up the current weapon at impact can give an arrow the wrong enchantment, even when both bows share a def. | Run the [modded equipment sequence](MagicItems.md#regression-sequence) with and without CE. Exchange weapons before impact and check the actual wound. |
 | Magic item work orders | A direct item test can pass while a pawn fails during the actual haul or finishing toil. | Run `-rrguild -rrtools` and `-rrguild -rrjobs` with `-rimdndclass` on Offer. When placing a test blueprint, check terrain support before assuming the artist can finish it. Follow the job load ID because job objects can be reused. Check the same item survived and only one consumable was spent. See [magic item design](MagicItems.md). |
 | Guild rescue and timeout | Adjacency incorrectly recruited the captive and victory restarted the timer. | Run the [guild sequence](GuildQuests.md#persistence-and-verification). Verify no recruitment on approach, native Free prisoner after victory, a single deadline through return, and the separate late-combat case. |
 | Dead quest actors | A normal pawn reference can vanish on reload while a lich is waiting to rise. | Preserve the destroyed pawn reference with Scribe_References. Run `-rimdndclass -rrguild -rrlich` on a colony and again on SoulVault. Check identity, destroyed body and final death. |

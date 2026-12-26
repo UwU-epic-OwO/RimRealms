@@ -1,0 +1,69 @@
+<Defs>
+  <!-- These follow penetration. Keep the real wound and family without
+       rolling physical armor again or treating a weapon effect as a spell. -->
+  <DamageDef Name="RR_WeaponMagic" Abstract="True">
+    <workerClass>DamageWorker_AddInjury</workerClass>
+    <externalViolence>true</externalViolence>
+    <armorCategory />
+    <hasForcefulImpact>false</hasForcefulImpact>
+    <canUseDeflectMetalEffect>false</canUseDeflectMetalEffect>
+    <makesBlood>false</makesBlood>
+  </DamageDef>
+  <DamageDef ParentName="RR_WeaponMagic">
+    <defName>RR_RiderFire</defName>
+    <label>fire</label>
+    <hediff>Burn</hediff>
+    <deathMessage>{0} was burned to death.</deathMessage>
+    <modExtensions><li Class="RimDND.DamageFamilyExtension"><family>Fire</family></li></modExtensions>
+  </DamageDef>
+  <DamageDef ParentName="RR_WeaponMagic">
+    <defName>RR_RiderCold</defName>
+    <label>cold</label>
+    <hediff>Frostbite</hediff>
+    <deathMessage>{0} was frozen to death.</deathMessage>
+    <modExtensions><li Class="RimDND.DamageFamilyExtension"><family>Cold</family></li></modExtensions>
+  </DamageDef>
+  <DamageDef ParentName="RR_WeaponMagic">
+    <defName>RR_RiderRadiant</defName>
+    <label>radiant energy</label>
+    <hediff>BeamWound</hediff>
+    <deathMessage>{0} was consumed by radiant energy.</deathMessage>
+    <modExtensions><li Class="RimDND.DamageFamilyExtension"><family>Radiant</family></li></modExtensions>
+  </DamageDef>
+  <DamageDef ParentName="RR_WeaponMagic">
+    <defName>RR_RiderForce</defName>
+    <label>magical force</label>
+    <hediff>Bruise</hediff>
+    <deathMessage>{0} was crushed by magical force.</deathMessage>
+    <modExtensions><li Class="RimDND.DamageFamilyExtension"><family>Force</family></li></modExtensions>
+  </DamageDef>
+  <DamageDef ParentName="RR_WeaponMagic">
+    <defName>RR_Wounding</defName>
+    <label>wounding curse</label>
+    <hediff>RR_UnhealingCut</hediff>
+    <deathMessage>{0} succumbed to a cursed wound.</deathMessage>
+    <modExtensions><li Class="RimDND.DamageFamilyExtension"><family>Necrotic</family></li></modExtensions>
+  </DamageDef>
+
+  <HediffDef ParentName="InjuryBase">
+    <defName>RR_UnhealingCut</defName>
+    <hediffClass>RimDND.GuildWound</hediffClass>
+    <label>cursed wound</label>
+    <labelNoun>a cursed wound</labelNoun>
+    <description>This wound cannot heal on its own. A single treatment breaks the curse and allows the wound to heal normally.</description>
+    <comps>
+      <li Class="HediffCompProperties_TendDuration">
+        <labelTendedWell>bandaged</labelTendedWell>
+        <labelTendedWellInner>treated</labelTendedWellInner>
+        <labelSolidTendedWell>treated</labelSolidTendedWell>
+      </li>
+    </comps>
+    <injuryProps>
+      <painPerSeverity>0.01875</painPerSeverity>
+      <bleedRate>0.015</bleedRate>
+      <canMerge>false</canMerge>
+      <destroyedLabel>Severed</destroyedLabel>
+      <destroyedOutLabel>Severed</destroyedOutLabel>
+    </injuryProps>
+  </HediffDef>
+</Defs>

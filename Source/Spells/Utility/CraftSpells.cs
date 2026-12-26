@@ -199,8 +199,8 @@ public sealed partial class OriginComp
     }
 }
 
-// Adjust steps only after vanilla has selected a traversable route. Preserve other terrain
-// penalties, obstacles and any reductions from other movement abilities.
+// Adjust steps after vanilla selects a traversable route. Freedom covers passable
+// terrain and snow, Water Breathing covers water and snow. Both respect obstacles.
 [StaticConstructorOnStartup]
 static class WaterBreathingMovement
 {
@@ -209,12 +209,14 @@ static class WaterBreathingMovement
         new Harmony("rimrealms.waterbreathing").Patch(method,postfix:new HarmonyMethod(typeof(WaterBreathingMovement),nameof(Step)));
     }
     static void Step(Pawn __0,IntVec3 __1,ref float __result){
-        if(__0?.Spawned!=true || __0.GetComp<OriginComp>()?.BreathingWater!=true)return;
+        if(__0?.Spawned!=true)return;
+        bool free=GuildArmor.Find(__0,"Freedom")!=null;
+        if(!free && __0.GetComp<OriginComp>()?.BreathingWater!=true)return;
         var map=__0.Map;
         if(!__1.InBounds(map) || !__1.Walkable(map) || __1.GetEdifice(map)!=null)return;
         var ground=__1.GetTerrain(map);
         int snow=WeatherBuildupUtility.MovementTicksAddOn(map.snowGrid.GetCategory(__1));
-        int reduction=ground.IsWater?Math.Max(ground.pathCost,snow):Math.Max(0,snow-ground.pathCost);
+        int reduction=free || ground.IsWater?Math.Max(ground.pathCost,snow):Math.Max(0,snow-ground.pathCost);
         if(reduction<=0)return;
         bool diagonal=__0.Position.x!=__1.x && __0.Position.z!=__1.z;
         float normal=diagonal?__0.TicksPerMoveDiagonal:__0.TicksPerMoveCardinal;

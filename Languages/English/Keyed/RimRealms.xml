@@ -3582,7 +3582,7 @@
   <RRText_Total_b25928c69>Total</RRText_Total_b25928c69>
   <RRText_Touch_e3f139abb>Touch</RRText_Touch_e3f139abb>
   <RRText_Touch_a_creature_to_72ee3a4f0>Touch a creature to turn aside harmful magic. It takes half damage from spells.</RRText_Touch_a_creature_to_72ee3a4f0>
-  <RRText_Touch_an_armed_creature_d4c44bc8f>Touch an armed creature. While it wields a weapon, its melee hits deal 30% more damage and its aim time falls by 25%.</RRText_Touch_an_armed_creature_d4c44bc8f>
+  <RRText_Touch_an_armed_creature_d4c44bc8f>Touch an armed creature. Its weapon attacks count as magical against defenses that stop ordinary weapons. Its melee hits deal 30% more damage and its aim time falls by 25% while armed.</RRText_Touch_an_armed_creature_d4c44bc8f>
   <RRText_Touch_yourself_or_an_9de9aea77>Touch yourself or an adjacent ally to heal up to {0} wound severity.</RRText_Touch_yourself_or_an_9de9aea77>
   <RRText_Tough_698873766>Tough</RRText_Tough_698873766>
   <RRText_Trace_a_luminous_seal_8bb6e8ba7>Trace a luminous seal on clear ground. Select the seal to write, revise or erase a message for your colony. Its words appear only on inspection.</RRText_Trace_a_luminous_seal_8bb6e8ba7>
@@ -4770,4 +4770,7 @@
   <RR_BodyOff>This colony uses vitality damage reduction.</RR_BodyOff>
   <RR_BodyFactor>Body HP ×{0}</RR_BodyFactor>
   <RR_BodyTip>Body HP and healing ×{0}\nBase vitality divided by 50 scales the body instead of reducing damage. Spell thresholds count this bonus once.</RR_BodyTip>
+  <RR_NonmagicResist>Half damage from nonmagical hits ({0}).</RR_NonmagicResist>
+  <RR_NonmagicImmune>Immune to nonmagical hits ({0}).</RR_NonmagicImmune>
+  <RR_MaterialException>Bypassed by {0}.</RR_MaterialException>
 </LanguageData>
