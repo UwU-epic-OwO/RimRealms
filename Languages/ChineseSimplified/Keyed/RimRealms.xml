@@ -3581,7 +3581,7 @@
   <RRText_Total_b25928c69>总计</RRText_Total_b25928c69>
   <RRText_Touch_e3f139abb>触碰</RRText_Touch_e3f139abb>
   <RRText_Touch_a_creature_to_72ee3a4f0>触碰一个生物以挡开有害魔法。它受到的法术伤害减半。</RRText_Touch_a_creature_to_72ee3a4f0>
-  <RRText_Touch_an_armed_creature_d4c44bc8f>触碰一名持械生物。其持用武器时，近战命中造成的伤害提高30%，瞄准时间缩短25%。</RRText_Touch_an_armed_creature_d4c44bc8f>
+  <RRText_Touch_an_armed_creature_d4c44bc8f>触碰一名持械生物。其武器攻击视为魔法攻击，可穿透仅针对非魔法伤害的抗性与免疫。持械时，近战命中造成的伤害提高30%，瞄准时间缩短25%。</RRText_Touch_an_armed_creature_d4c44bc8f>
   <RRText_Touch_yourself_or_an_9de9aea77>触碰自己或相邻盟友，最多治愈 {0} 点伤口严重度。</RRText_Touch_yourself_or_an_9de9aea77>
   <RRText_Tough_698873766>强健</RRText_Tough_698873766>
   <RRText_Trace_a_luminous_seal_8bb6e8ba7>在空地上描绘一个发光印记。选择该印记可为你的殖民地书写、修改或擦除讯息。其文字仅在查看时显现。</RRText_Trace_a_luminous_seal_8bb6e8ba7>
@@ -4770,4 +4770,7 @@
   <RR_BodyOff>当前殖民地使用活力减伤。</RR_BodyOff>
   <RR_BodyFactor>部位生命值 ×{0}</RR_BodyFactor>
   <RR_BodyTip>部位生命值与治疗量 ×{0}\n以基础活力除以50作为身体生命值倍率，取代活力减伤。法术判定只计算一次该加成。</RR_BodyTip>
+  <RR_NonmagicResist>来自非魔法攻击的伤害减半（{0}）。</RR_NonmagicResist>
+  <RR_NonmagicImmune>免疫非魔法攻击造成的伤害（{0}）。</RR_NonmagicImmune>
+  <RR_MaterialException>{0}制武器可穿透此防护。</RR_MaterialException>
 </LanguageData>

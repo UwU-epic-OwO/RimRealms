@@ -33,6 +33,7 @@ public sealed partial class OriginComp
             build=new Progression();
             heroUntil=new();
             poisonWardEnd=0;
+            ProbeMagicalDamage(check);
             if(ModsConfig.BiotechActive){
                 var genes=new[]{"fiend","celestial","aberration"}.Select(id=>Caster.genes.AddGene(
                     DefDatabase<GeneDef>.GetNamed("RimRealms_"+id+"Blood"),true)).ToArray();
@@ -50,6 +51,8 @@ public sealed partial class OriginComp
             heroUntil[C.Barbarian]=PowerTick+60;
             check(Hit(DamageDefOf.Bullet)==10 && Hit(DamageDefOf.Burn)==10 &&
                 Hit(DamageDefOf.Cut,"steel")==20,"Bear, bullets and force wounds");
+            using(MagicalDamage.Impact(Caster,null,DamageDefOf.Bullet,true))
+                check(Hit(DamageDefOf.Bullet)==10,"Rage still resists magical piercing");
             var custom=new DamageDef{defName="TestAcid",modExtensions=new(){new DamageFamilyExtension{family=D.Acid}}};
             check(TypedResistance.Family(custom)==D.Acid && Hit(RadiantDamage)==20,"Extension mapping and unmapped beam");
             Add(C.Sorcerer,"Draconic",6);
@@ -62,6 +65,8 @@ public sealed partial class OriginComp
             check(Hit(RadiantDamage,"spirits")==10 && Hit(RadiantDamage)==20 &&
                 Hit(DamageDefOf.Burn,"ray")==10 && Hit(DamageDefOf.Burn)==20,
                 "Source-less pulse and projectile tags do not leak into vanilla hits");
+            using(MagicalDamage.Impact(Caster,null,DamageDefOf.Bullet,true))
+                check(Hit(DamageDefOf.Bullet)==20,"Spell Resistance does not halve enchanted weapon hits");
             poisonWardEnd=PowerTick+60;
             check(CloudkillFactor==1,"Toxic stat already includes poison ward");
             build=new Progression();

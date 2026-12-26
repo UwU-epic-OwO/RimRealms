@@ -12,7 +12,7 @@ public sealed partial class OriginComp
         ("aid","Aid",2,326,"Abjuration","Fortify a creature and up to two nearby allies within 5 cells of it. Each gains 18 temporary HP. A stronger grant takes precedence."),
         ("enhance","Enhance Ability",2,327,"Transmutation","Choose one ability. Its saving throws have advantage and two related tasks improve, or immunity gain for Constitution. Choose a gift before selecting its recipient."),
         ("barkskin","Barkskin",2,328,"Transmutation","Bark hardens the creature’s skin to the strength of an armorskin gland. Stronger natural or worn armor takes precedence. Stagger duration is halved."),
-        ("magicWeapon","Magic Weapon",2,329,"Transmutation","Touch an armed creature. While it wields a weapon, its melee hits deal 30% more damage and its aim time falls by 25%."),
+        ("magicWeapon","Magic Weapon",2,329,"Transmutation","Touch an armed creature. Its weapon attacks count as magical against defenses that stop ordinary weapons. Its melee hits deal 30% more damage and its aim time falls by 25% while armed."),
         ("energyWard","Protection from Energy",3,330,"Abjuration","Shelter a creature from the elements. It takes half damage from acid, cold, fire, lightning and thunder."),
         ("beacon","Beacon of Hope",3,331,"Abjuration","Hope fills the chosen creature and visible allies within 6 cells of it. They receive 50% more healing from abilities that mend fresh wounds and recover naturally twice as fast."),
         ("vitalityAura","Aura of Vitality",3,332,"Abjuration","A healing aura follows the chosen creature. Every 3 seconds it mends up to 6 points of fresh injuries on the most wounded visible ally within 5 cells, including the bearer."),

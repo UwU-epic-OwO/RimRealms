@@ -152,6 +152,8 @@ internal static class CombatConversions
     static Flight Context(Thing shot,Thing target,Thing launcher,ThingDef weapon)=>
         target is Pawn p && launcher is Pawn a && weapon?.IsRangedWeapon==true && Physical(shot)?
         new Flight{attacker=a,target=p,shot=shot,weapon=weapon}:default;
+    internal static bool FromWeapon(Pawn target,Pawn attacker,DamageInfo hit,ThingDef weapon)=>
+        current.target==target && current.attacker==attacker && current.weapon==weapon && current.shot?.def==hit.Weapon;
     internal static int? ProjectileId(Pawn target,Pawn attacker,DamageInfo hit,out bool secondary){
         secondary=false;
         if(current.target!=target || current.attacker!=attacker || current.shot==null ||

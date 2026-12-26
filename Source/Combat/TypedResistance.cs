@@ -146,6 +146,25 @@ public sealed partial class OriginComp
                 lines.Add($"{name} ({duration}) · {label} {(immunity?"immune":"½ damage")}");
             }
         }
+        internal void Nonmagical(Def def,ThingDef material){
+            if(def?.GetModExtension<NonmagicalProtection>() is not {} rule)return;
+            if(material!=null && rule.bypassMaterials?.Contains(material)==true)return;
+            D resist=rule.resistance&MagicalDamage.Physical,block=rule.immunity&MagicalDamage.Physical;
+            half|=resist;
+            immune|=block;
+            if(lines==null)return;
+            if(resist!=0)lines.Add(Describe(rule,resist,false));
+            if(block!=0)lines.Add(Describe(rule,block,true));
+        }
+        static string Describe(NonmagicalProtection rule,D types,bool immunity){
+            var names=new List<string>();
+            foreach(var family in new[]{D.Bludgeoning,D.Piercing,D.Slashing})
+                if((family&types)!=0)names.Add(DisplayText.Get(family.ToString()));
+            string line=(immunity?"RR_NonmagicImmune":"RR_NonmagicResist").Translate(string.Join(", ",names));
+            if(rule.bypassMaterials is {Count:>0} materials)
+                line+=" "+"RR_MaterialException".Translate(string.Join(", ",materials.ConvertAll(d=>d.LabelCap.ToString())));
+            return line;
+        }
         internal float Factor(D type)
         {
             // Flame Strike is one wound with two equal components. Reactions fire once.
@@ -155,11 +174,19 @@ public sealed partial class OriginComp
         }
     }
 
-    Protections Protection(List<string> lines=null)
+    Protections Protection(List<string> lines=null,bool nonmagical=false,ThingDef material=null)
     {
         var result=new Protections{lines=lines};
         if(Caster is not SummonedPawn && !RimDndMod.Included(Caster))return result;
         var creature=Creature;
+        if(nonmagical || lines!=null){
+            result.Nonmagical(creature.body,material);
+            result.Nonmagical(creature.profile,material);
+            if(!creature.transformed){
+                result.Nonmagical(Caster.kindDef,material);
+                result.Nonmagical(creature.ancestry,material);
+            }
+        }
         void Apply(CreatureProfileDef profile,ref Protections effects){
             if(profile==null)return;
             if(profile.resistance!=0)effects.Grant(profile.resistance,profile.concept);
@@ -275,7 +302,8 @@ public sealed partial class OriginComp
         if((type & (D.Bludgeoning|D.Piercing|D.Slashing))!=0 && (type & D.Spell)==0)
             PackImpact(ref hit);
         if(forceHit)type=D.Force;
-        float factor=Protection().Factor(type);
+        bool ordinary=MagicalDamage.Nonmagical(Caster,hit,type,out var material);
+        float factor=Protection(nonmagical:ordinary,material:material).Factor(type);
         if(factor>0 && hit.Instigator is Pawn attacker && attacker.GetComp<OriginComp>() is OriginComp source)
             source.FeatTyped(ref hit,type,ref factor);
         if(factor<1f)hit.SetAmount(hit.Amount*factor);
