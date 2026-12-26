@@ -13,6 +13,9 @@ public sealed partial class SpellBursts
     // A resisted or empty cast still has one identifiable area impact.
     static (Kind mark,BattleCue cue) DiscStyle(string id,string element)=>id switch{
         "callLightning"=>(Kind.Lightning,BattleCue.Thunder),
+        "lightningArrow"=>(Kind.Lightning,BattleCue.Voltage),
+        "iceKnife"=>(Kind.IceShard,BattleCue.Refraction),
+        "acidSplash"=>(Kind.AcidDrop,BattleCue.Venom),
         "moonbeam"=>(Kind.Moon,BattleCue.Dawn),
         "divineWord"=>(Kind.Voice,BattleCue.Sunburst),
         "tidalWave" or "tsunami"=>(Kind.Foam,BattleCue.Gale),
@@ -61,6 +64,14 @@ public sealed partial class SpellBursts
         float seed=Mathf.Sin(p.x*37+p.z*71);
         float size=f*(1.05f+.23f*seed);
         switch(part.Type){
+            case Kind.Cinder:
+                // Edge-on sparks sweep along the radius. Avoid a solid sheet
+                // of fire over the pawn and the result of its saving throw.
+                float yaw=center?seed*30:a+seed*16;
+                var spark=p+Facing(yaw)*(.36f*(t-.5f));
+                Stamp(spark,Art.Flame,.53f*size,1.41f*size,yaw);
+                Stamp(spark+Facing(yaw)*(.46f*t),Ink.Gold,.28f*size,.8f*size,yaw);
+                break;
             case Kind.Lightning:
                 if(center){
                     var last=p;

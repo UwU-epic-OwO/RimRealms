@@ -21,6 +21,39 @@ public sealed partial class GameProbe
 
 public sealed partial class OriginComp
 {
+    // Use the untouched RecruitCheck and recruitCheck.txt from the pre-0.5
+    // slave fixture. Keep its independent class packets as the oracle for
+    // both the first load and the resaved colony.
+    internal static void CheckLegacyMigration(bool reload,Action<bool,string> check){
+        var records=File.ReadAllLines(Path.Combine(GenFilePaths.SaveDataFolderPath,"recruitCheck.txt"));
+        check(records.Length==9 && RimDndMod.Settings.slaveClasses,"Three legacy records and slave classes enabled");
+        OriginComp Resolve(int index){
+            var p=Find.CurrentMap.mapPawns.FreeColonistsSpawned.Single(q=>q.ThingID==records[index]);
+            var c=p.GetComp<OriginComp>();
+            check(c!=null && c.Active && c.Build.Pack()==records[index+1] &&
+                string.Join(",",c.Read().Scores)==records[index+2],
+                "Preserved identity, scores, XP and choices for "+p.ThingID);
+            check(!c.HostileAdventurer && !c.raidSiege && !c.scoutedBuild && !c.FollowPlan && !c.HasPlan,
+                "No raid, scouting or plan state invented for "+p.ThingID);
+            return c;
+        }
+        var fighter=Resolve(0);
+        var barbarian=Resolve(3);
+        var wizard=Resolve(6);
+        check(fighter.Caster.IsSlaveOfColony && fighter.CanAdvance && barbarian.Caster.IsFreeNonSlaveColonist &&
+            wizard.Caster.IsSlaveOfColony && wizard.Prepared("hand") && wizard.AvailablePage(SpellLists.Index("hand")),
+            "Slave status, recruitment and learned Mage Hand survive migration");
+        check(fighter.CanRebuildAdventurer && barbarian.CanRebuildAdventurer,"Original rebuild rights preserved");
+        var library=BuildPresets.Colony.entries;
+        const string key="Legacy · 战士";
+        if(!reload){
+            check(library.Count==0,"Older colony starts with an empty build library");
+            library.Add(key,new BuildPlan(Progression.Unpack(fighter.Build.Pack())).Pack());
+        }
+        check(library.Count==1 && library.TryGetValue(key,out var saved) &&
+            BuildPlan.Read(saved)?.route.Pack()==records[1],"Multilingual preset preserves original Battle Master");
+    }
+
     internal static void CheckRecruitSave(bool reload,bool rebuilt,Action<bool,string> check,bool scheduled=false){
         var map=Find.CurrentMap;
         bool slaves=GenCommandLine.CommandLineArgPassed("rrslave");

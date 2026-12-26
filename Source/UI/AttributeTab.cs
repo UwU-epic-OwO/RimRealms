@@ -78,6 +78,7 @@ public sealed partial class AttributeTab : ITab
             Label(start,18,action.width,34,"Choose first class   ·   Free",Gold,Center);
             if(Widgets.ButtonInvisible(action))comp.OpenPlanner();
         }
+        else if(comp.Visitor)VisitorHeader(action,comp);
         else if(comp.Active){
             Label(start,18,action.width,34,comp.ClassLabel,Gold,Center);
             TooltipHandler.TipRegion(action,DisplayText.Get(string.Join("\n",comp.Build.Classes.Select(c=>$"{c} {comp.Build.Rank(c)}   {comp.Build.Subclass(c)}"))));
@@ -105,7 +106,8 @@ public sealed partial class AttributeTab : ITab
             CharacterSheet.DrawTab(pawn,size);
             return;
         }
-        if(pawnId!=pawn.thingIDNumber && pawnId!=0)page=0;
+        if(pawnId!=pawn.thingIDNumber && pawnId!=0 || page==VisitorSection && !comp.Visitor)page=0;
+        if(page!=VisitorSection)visitorId=0;
         var font=Text.Font;
         var anchor=Text.Anchor;
         var color=GUI.color;
@@ -124,7 +126,7 @@ public sealed partial class AttributeTab : ITab
     {
         var comp=pawn.GetComp<OriginComp>();
         var b=section==1?comp?.ReadOriginal():comp?.Read();
-        if(section!=3 && b==null)return;
+        if(section!=3 && section!=VisitorSection && b==null)return;
         Style=comp.PawnStyle;
         if(pawnId!=pawn.thingIDNumber){index=0;pawnId=pawn.thingIDNumber;lastSection=-1;}
         if(section!=lastSection){scroll=Vector2.zero;lastSection=section;}
@@ -135,6 +137,7 @@ public sealed partial class AttributeTab : ITab
         try {
             Text.WordWrap=false;
             GUI.color=Color.white;
+            if(section==VisitorSection){VisitorPanel(area,comp,pawn);return;}
             if(section==3){AncestryPanel(area,comp,pawn);return;}
             if(comp.HasForm && section!=1){
                 Label(area.x,area.yMax-28,area.width,27,comp.FormTitle+(comp.FormBlocksCasting?"   ·   Cannot cast":"")+"   ·   Origins shows your true body.",Gold,Center);

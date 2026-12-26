@@ -165,7 +165,7 @@ public sealed partial class OriginComp
         if(id=="door")yield return ("Passenger","Choose an adjacent ally before selecting your destination. If either landing is blocked, you keep the spell slot.");
         if(StrikeSpell(id) && StrikeUpcast(id))yield return ("Higher ranks",StrikeHigher(id));
         if(Blast(id)){
-            yield return ("Area",SculptsFire?"Sculpt Spells spares your faction from the direct blast. Other creatures, structures and spreading fires remain hazardous.":"Manual only. The blast can hit allies and neutral creatures. A red outline warns of friendly fire.");
+            yield return ("Area",SculptsFire?"Sculpt Spells spares your faction from the direct blast. Other creatures, structures and spreading fires remain hazardous.":"The blast can hit allies and neutral creatures. A red outline warns of friendly fire.");
             yield return ("Higher ranks",DamageByRank(id)+(id=="shatter"?"\n"+"RR_SpellStructureRanks".Translate():""));
         }
         if(id=="steel")yield return ("Destination","Choose an empty cell beside a foe. The spell favors enemies closest to that cell.");

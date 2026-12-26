@@ -91,7 +91,7 @@ public sealed partial class ClassWindow
         var scores=comp.Read()?.Scores;
         return scores==null || Build.GrantOptions("Score "+name).Any(s=>{
             int a=Array.IndexOf(Progression.Abilities,s);
-            return (Rebuilding?comp.ChoiceScore(Build,a):scores[a])<Build.AllocationCap(a);
+            return (recruit!=null?comp.ChoiceScore(Build,a):scores[a])<Build.AllocationCap(a);
         });
     }
     void Header(Rect rect)
@@ -99,14 +99,19 @@ public sealed partial class ClassWindow
         float right=rect.width-403;
         Wash(new Rect(4,6,436,112),Dark);
         TextAt(52,30,325,34,pawn.LabelShortCap.ToString(),Gold,TextAnchor.MiddleLeft,true);
-        TextAt(52,62,325,26,Rebuilding?"Recruitment   ·   Uncommitted draft":comp.ClassLabel,Light);
+        TextAt(52,62,325,26,Planning?"RR_PlanDraft".Translate().ToString():Rebuilding?"Recruitment   ·   Uncommitted draft":comp.ClassLabel,Light);
         Wash(new Rect(right-78,6,469,112),Dark);
         FeatureArt.Draw(FeatureArt.Level,right-24,25,76);
         TextAt(right-24,44,76,38,Build.Level.ToString(),Light,Mid,true);
-        TextAt(right+60,30,250,34,"Character level",Gold,TextAnchor.MiddleLeft,true);
-        TextAt(right+60,63,248,25,Rebuilding?$"Choose level {Next} of {original.Level}":AtCap?"Available ranks complete":entered==0?"First level is free":$"{Build.XP:N0} / {Build.Cost:N0} XP",Light);
-        TooltipHandler.TipRegion(new Rect(right-24,25,320,76),DisplayText.Get(Rebuilding?"Rebuild one level at a time. Closing the planner discards the entire draft and keeps your free rebuild.":comp.XpSummary+"\n"+comp.PowerSummary));
-        comp.ThemeButton(new Rect(rect.width/2-84,40,168,34));
+        TextAt(right+60,30,250,34,Planning?"RR_PlanPreview".Translate().ToString():"Character level",Gold,TextAnchor.MiddleLeft,true);
+        TextAt(right+60,63,248,25,Planning?"RR_PlanAdd".Translate(Next).ToString():Rebuilding?$"Choose level {Next} of {original.Level}":AtCap?"Available ranks complete":entered==0?"First level is free":$"{Build.XP:N0} / {Build.Cost:N0} XP",Light);
+        TooltipHandler.TipRegion(new Rect(right-24,25,320,76),DisplayText.Get(Planning?"RR_PlanHelp".Translate().ToString():Rebuilding?"Rebuild one level at a time. Closing the planner discards the entire draft and keeps your free rebuild.":comp.XpSummary+"\n"+comp.PowerSummary));
+        bool plans=!Planning && !revising && !Rebuilding && choiceDraft==null;
+        comp.ThemeButton(new Rect(rect.width/2-84,plans?20:40,168,34));
+        if(plans && Pick(new Rect(rect.width/2-84,57,168,35),"RR_Plans".Translate(),comp.HasPlan,"RR_PlanHelp".Translate())){
+            Close();
+            Find.WindowStack.Add(new BuildPlanWindow(comp));
+        }
         Rule(42,105,rect.width-84);
     }
     void Footer(Rect rect)
@@ -125,7 +130,9 @@ public sealed partial class ClassWindow
         if(dev && Pick(new Rect(304,y,113,40),"DEV +level XP",false)) comp.GrantDevXP(Build.Cost-Build.XP);
         float start=dev?422:302;
         string status=AtCap?"All available levels earned":step==Step.Future?"Preview only":step==Step.Class?"Choose a class to continue":
-            Missing>0 ? $"{Missing} choice{(Missing==1?"":"s")} remaining" : !Eligible?"Earn XP from work and combat":Rebuilding?"Cancel discards the whole draft":"Only this level is permanent";
+            Missing>0 ? (Missing==1?"RR_PlanChoiceLeft":"RR_PlanChoicesLeft").Translate(Missing).ToString() :
+            !Eligible?"Earn XP from work and combat":Rebuilding?"Cancel discards the whole draft":"Only this level is permanent";
+        if(Planning && Missing==0)status="RR_PlanDraft".Translate();
         TextAt(start,y,w-start-293,40,status,Theme.Muted,Right);
         if(hasClass && !AtCap && step!=Step.Class && step!=Step.Future &&
             Pick(new Rect(w-285,y,208,40),Eligible?(SpellGrant?"Choose spells   ›":entered==0 || HasFeatStep && feat!=ClassCatalog.Improvement || Build.HasPending?"Continue   ›":TakeLabel):$"{Build.Cost-Build.XP} XP needed",Ready,"",Ready) && ReviewChoices()) Close();
@@ -154,7 +161,9 @@ public sealed partial class ClassWindow
             TextAt(63,y,w-71,31,Summary,Gold,TextAnchor.MiddleLeft,true);
             TextAt(64,y+28,115,22,"Change class  ›",Theme.Muted);
             double next=Progression.Resistance((Build.Level==0?0:Build.VitalityBonus(conMod))+PreviewGain(Next,path));
-            TextAt(176,y+28,w-182,22,SetupControls.BodyHealth?BodyPreview(Build.VitalityBonus(conMod),(Build.Level==0?0:Build.VitalityBonus(conMod))+PreviewGain(Next,path)):$"Resist  {BaseResistance:0.#%} → {next:0.#%}",Gold,Right);
+            string comparison=SetupControls.BodyHealth?BodyPreview(Build.VitalityBonus(conMod),(Build.Level==0?0:Build.VitalityBonus(conMod))+PreviewGain(Next,path)):
+                w<341?$"{BaseResistance:0.#%} → {next:0.#%}":$"Resist  {BaseResistance:0.#%} → {next:0.#%}";
+            TextAt(176,y+28,w-182,22,comparison,Gold,Right);
             TooltipHandler.TipRegion(new Rect(0,y,w,54),DisplayText.Get(ResistancePreview(Next,path)));
             if(Widgets.ButtonInvisible(new Rect(0,y,w,54))) SetStep(Step.Class);
             y+=58;
@@ -162,22 +171,24 @@ public sealed partial class ClassWindow
         if(y>4) Rule(5,y,w-10);
         string title=step switch{
             Step.Feat=>Rank==19?"Epic boon":"Feat or ability points",Step.Feature=>Decision.Title,Step.Subclass=>"Choose a subclass",Step.Class=>entered==0?"Choose your class":"Choose a class",
-            Step.Future=>$"Plan level {editing}",Step.Style=>"Fighting style",Step.Training=>"Training",
+            Step.Future=>$"Plan level {editing}",Step.Style=>"Fighting style",Step.Training=>DisplayText.Get("Training")+"    ×"+Build.NextTrainingTier(path),
             _=>AtCap?"Class history":"Level rewards"};
         TextAt(12,y+7,w-18,34,title,Gold,TextAnchor.MiddleLeft,true);
         string subtitle=selecting ? (step==Step.Future?"Forecast only. No XP is spent.":entered==0?"Pick your first rank.":"Choose the class to advance.") :
             step==Step.Review ? (AtCap?"No more ranks available.":"Review your level rewards.") :
-            step==Step.Subclass?"Select a path to preview its features.":step==Step.Feat?"Choose one. Filter by name, effect or score.":step==Step.Training?"Choose a new proficiency.":step==Step.Feature && Decision.Expertise?"Double one trained proficiency." :
+            step==Step.Subclass?"Select a path to preview its features.":step==Step.Feat?"Choose one. Filter by name, effect or score.":step==Step.Feature && Decision.Expertise?"Double one trained proficiency." :
             step==Step.Feature && Decision.Subclass=="Battle Master"?"First maneuver · learn two more in Martial.":"Choose one benefit.";
-        TextAt(13,y+41,w-18,25,subtitle,Theme.Muted);
-        y+=73;
+        if(step!=Step.Training)TextAt(13,y+41,w-18,25,subtitle,Theme.Muted);
+        y+=step==Step.Training?41:73;
         if(step==Step.Training)
         {
+            string scale="RR_TrainLevels".Translate();
             Text.Font=GameFont.Small;
             Text.WordWrap=true;
-            float lines=Text.CalcHeight(DisplayText.Get(Scaling),w-26);
-            Paragraph(new Rect(13,y,w-26,lines),Scaling,Gold);
-            y+=lines+12;
+            float lines=Text.CalcHeight(scale,w-26);
+            Paragraph(new Rect(13,y,w-26,lines),scale,Gold);
+            TooltipHandler.TipRegion(new Rect(13,y,w-26,lines),DisplayText.Get(Scaling));
+            y+=lines+6;
         }
         float foot=selecting ? (hasClass||step==Step.Future ? 49:0) : AtCap?0:NeedsSubclass&&Decision!=null&&Build.NeedsTraining(path)?136:103;
         float height=Math.Max(65,h-y-foot);
@@ -207,7 +218,7 @@ public sealed partial class ClassWindow
                 }
                 else if(step==Step.Feature && Decision.Expertise){
                     string name=options[j];
-                    if(Item(ref r,29,name,ExpertiseText(name),pick==name,true)){PickFeature(name);break;}
+                    if(TrainingItem(ref r,Build,name,true,pick==name)){PickFeature(name);break;}
                 }
                 else if(step==Step.Feature){
                     var opt=ClassCatalog.Choice(options[j]);
@@ -230,8 +241,9 @@ public sealed partial class ClassWindow
                 {
                     var g=step==Step.Style?Gift.Style:Gift.Training;
                     string value=options[j];
-                    string description=step==Step.Style?Stats(ClassCatalog.Choice(value)):Describe(value,Build.TrainingTier(Next));
-                    if(Item(ref r,-1,value,description,Selection(Next,g)==value,true))
+                    bool chosen=Selection(Next,g)==value;
+                    if(g==Gift.Training?TrainingItem(ref r,Build,value,false,chosen):
+                        Item(ref r,-1,value,Stats(ClassCatalog.Choice(value)),chosen,true))
                     {
                         Choose(g,value);Inspect(Next,g);
                         break;
@@ -271,7 +283,7 @@ public sealed partial class ClassWindow
         if(HasFeatStep) Edit(Step.Feat,Rank==19?"Boon":"Feat",feat);
         if(!HasFeatStep && Decision==null && !NeedsSubclass && !StyleNeeded && !Build.NeedsTraining(path))
             Paragraph(new Rect(12,line,w-22,76),ArcanaGrant?"Choose four Wizard spells on the next screen, one each from ranks 6 to 9.":"Continue to review any remaining choices or change your class above.",Theme.Muted);
-        else if(line<y+60) TextAt(12,line,w-20,42,"Retrain choices in Class features.",Theme.Muted);
+        else if(line<y+60) TextAt(12,line,w-20,42,Planning?"RR_PlanDraft".Translate().ToString():"Retrain choices in Class features.",Theme.Muted);
     }
     Step LastDecision()=>NeedsSubclass&&specialty==""?Step.Subclass:Decision!=null&&pick==""?Step.Feature:StyleNeeded && style=="" ? Step.Style : Build.NeedsTraining(path)?Step.Training:HasFeatStep?Step.Feat:Decision!=null?Step.Feature:NeedsSubclass?Step.Subclass:StyleNeeded?Step.Style:Step.Review;
     internal static string Body(string title,string text)

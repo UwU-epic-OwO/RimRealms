@@ -143,7 +143,8 @@ public sealed partial class OriginComp
                 LifeTriage().All(p=>p.health.summaryHealth.SummaryHealthPercent<.5f && WorstWound(p)!=null),"Life triage eligibility");
             Train(C.Cleric,"Trickery",17);
             check(ReviewUse("duplicity") && DoubleActive && Charges("channel",ChannelMax)==ChannelMax-1 &&
-                DivineReviewActions().Any(a=>a.Id=="swapDouble"),"Perfected Duplicity creates a temporary projection and unlocks transposition");
+                FollowUps().Any(a=>a.Id=="swapDouble") && !DivineReviewActions().Any(a=>a.Id=="swapDouble"),
+                "Perfected Duplicity creates a temporary projection with a direct transposition command");
             doubleEnd=PowerTick;
             TickDivineReview();
             check(!DoubleActive,"Duplicity expires");

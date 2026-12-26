@@ -30,6 +30,7 @@ internal static class ProbeStartup
 public sealed partial class GameProbe : GameComponent
 {
     int frames;
+    System.Collections.Generic.IEnumerator<bool> mageTrial;
     OriginComp expedition;
     bool journey;
     IntVec3 journeyStart;
@@ -151,6 +152,28 @@ public sealed partial class GameProbe : GameComponent
             if(frames==(boardTest?80:32))UnityEngine.Application.Quit();
             return;
         }
+        if(GenCommandLine.CommandLineArgPassed("rrtrainingpreview")){
+            try{TrainingPreviewFrame(Check,Report,Shot);}
+            catch(Exception e){Report("TRAINING PREVIEW FAIL "+e);UnityEngine.Application.Quit();}
+            return;
+        }
+        if(GenCommandLine.CommandLineArgPassed("rrreview")){
+            try{ReviewFrame(dir,Check,Report,Shot);}
+            catch(Exception e){reviewTimes?.Dispose();Report("REVIEW FAIL "+e);UnityEngine.Application.Quit();}
+            return;
+        }
+        if(GenCommandLine.CommandLineArgPassed("rrmigrate")){
+            Find.TickManager.Pause();
+            if(++frames==12){
+                try{
+                    OriginComp.CheckLegacyMigration(reload,Check);
+                    if(!reload)GameDataSaveLoader.SaveGame("Migration050");
+                    Report("Migration "+(reload?"reload":"save")+" complete");
+                }catch(Exception e){Report("MIGRATION FAIL "+e);}
+            }
+            if(frames==30)UnityEngine.Application.Quit();
+            return;
+        }
         if(GenCommandLine.CommandLineArgPassed("rrstatus") || GenCommandLine.CommandLineArgPassed("rrduel")){
             try{StatusFrame(Check,Report,Shot);}catch(Exception e){Report("STATUS FAIL "+e);UnityEngine.Application.Quit();}
             return;
@@ -162,6 +185,7 @@ public sealed partial class GameProbe : GameComponent
                 var pawn=Find.CurrentMap.mapPawns.FreeColonistsSpawned.First(p=>p.drafter!=null && !p.Downed);
                 var c=pawn.GetComp<OriginComp>();
                 if(frames>=10)foreach(var w in Find.WindowStack.Windows.Where(w=>w.layer==WindowLayer.Dialog && w.GetType().Name.Contains("Faction")).ToArray())w.Close(false);
+                if(GenCommandLine.CommandLineArgPassed("rrplans")){PlanFrame(c,Check,Report,Shot);return;}
                 if(frames==15)c.ProbeSupportSheet(Check,Report);
                 if(frames==25)Shot("Vanilla");
                 if(frames==30)InspectPaneUtility.OpenTab(typeof(ITab_Pawn_Health));
@@ -187,6 +211,7 @@ public sealed partial class GameProbe : GameComponent
                     catch(Exception e){Report(test.Method.Name+" FAIL "+e);}
                 }
                 if(GenCommandLine.CommandLineArgPassed("rrsupport")){
+                    Run(worker.ProbeBuildPlans);
                     Run(worker.ProbeTrainingDummy);
                     Run(worker.ProbeServantSleep);
                 }else{
@@ -528,6 +553,21 @@ public sealed partial class GameProbe : GameComponent
                     if(travel)expedition.FinishBestiaryCaravanChecks(Check,Report);
                     foreach(var msg in Log.Messages.Where(m=>m.type==LogMessageType.Error).Take(8))Report("Error "+msg.text.Substring(0,Math.Min(300,msg.text.Length)));
                     Report("Bestiary complete");
+                    UnityEngine.Application.Quit();
+                }
+                return;
+            }
+            if(GenCommandLine.CommandLineArgPassed("rrraidmagic") || GenCommandLine.CommandLineArgPassed("rrmagefight")){
+                if(frames==14){
+                    Find.TickManager.Pause();
+                    var test=Find.CurrentMap.mapPawns.FreeColonistsSpawned.First(p=>p.Awake()).GetComp<OriginComp>();
+                    if(GenCommandLine.CommandLineArgPassed("rrmagefight"))mageTrial=test.MageFight(Check,Report);
+                    else if(reload && GenCommandLine.CommandLineArgPassed("rrraidresume"))test.CheckRaidResume(Check);
+                    else test.RaidMagicChecks(Check,Report);
+                }
+                if(frames>=14 && (mageTrial==null || !mageTrial.MoveNext())){
+                    mageTrial?.Dispose();mageTrial=null;
+                    Report("Mage tactics complete");
                     UnityEngine.Application.Quit();
                 }
                 return;

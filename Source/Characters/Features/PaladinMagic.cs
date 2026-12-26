@@ -98,7 +98,10 @@ public sealed partial class OriginComp
                 oathEnd=PowerTick+3600;
                 oathPulse=PowerTick+60;
                 Invalidate();
-                Cue(BattleCue.Grace);
+                SpellBursts.AccentAt(Oath switch{
+                    DevotionOath=>Signature.Nimbus,AncientsOath=>Signature.Elder,
+                    GloryOath=>Signature.Legend,GenieOath=>Signature.Marid,_=>Signature.Vengeance
+                },Caster);
             }
         };
     }

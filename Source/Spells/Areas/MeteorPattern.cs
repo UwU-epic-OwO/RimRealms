@@ -121,6 +121,13 @@ public sealed partial class MeteorFlights : MapComponent
             // the first sound, since walls can remove sites and game speed varies.
             if(i!=0)CombatFeedback.Play(BattleCue.MeteorShard,site.ToVector3Shifted(),map);
             area.Impact(map,v.caster,i==0);
+            if(TrainingDummy.OnRange(v.caster,map) && v.caster.GetComp<OriginComp>() is OriginComp caster){
+                foreach(var cell in area.Cells)
+                    if(cell.GetEdifice(map) is TrainingDummy d && d.Simulates(v.caster) && !v.struck.Contains(d.thingIDNumber)){
+                        v.struck.Add(d.thingIDNumber);
+                        caster.PracticeMeteor(v,d);
+                    }
+            }
             foreach(var pawn in victims){
                 if(!pawn.Spawned || pawn.Map!=map || pawn.Dead)continue;
                 v.struck.Add(pawn.thingIDNumber);
@@ -133,6 +140,13 @@ public sealed partial class MeteorFlights : MapComponent
 
 public sealed partial class OriginComp
 {
+    internal void PracticeMeteor(MeteorFlights.Volley v,TrainingDummy dummy){
+        const string id="meteorSwarm";
+        int half=SaveDamage(null,Ability.DEX,v.damage,PracticeSave(dummy,id,v.dc))/2;
+        if(half<=0)return;
+        PracticeHit(dummy,id,DamageDefOf.Burn,half,.35f);
+        PracticeHit(dummy,id,DamageDefOf.Blunt,half,.65f,"eruptEarth");
+    }
     internal static void MeteorHit(MeteorFlights.Volley v,Pawn target){
         const string spell="meteorSwarm";
         var source=v.caster?.GetComp<OriginComp>();

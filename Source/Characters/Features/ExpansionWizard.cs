@@ -65,14 +65,14 @@ public sealed partial class OriginComp
                 reactionUntil=PowerTick+360;
                 hit.SetAmount(Math.Max(0,hit.Amount-10*r));
                 absorbed=hit.Amount<=0;
-                Cue(BattleCue.Block);
+                SpellBursts.AccentAt(Signature.BladeSong,Caster);
                 return;
             }
         }
         if(hit.Amount>=12 && instinct && School("Enchanter",10) && CanGaze(enemy,12) && SpendCharge("xwCharm",1)){
             reactionUntil=PowerTick+360;
             if(CharmAttacker(enemy,180,"Instinctive Charm")){
-                hit.SetAmount(0);absorbed=true;Cue(BattleCue.Block);
+                hit.SetAmount(0);absorbed=true;SpellBursts.AccentAt(Signature.Charm,enemy,Caster);
             }
         }
     }
@@ -108,10 +108,8 @@ public sealed partial class OriginComp
     void Transpose(LocalTargetInfo t){
         if(!CanTranspose(t) || !SpendCharge("xwStep",2))return;
         var from=Caster.Position;var to=t.Cell;
-        Cue(BattleCue.Focus);
-        DragonRiding.Teleport(Caster,to);
-        if(t.Pawn!=null)DragonRiding.Teleport(t.Pawn,from);
-        Cue(BattleCue.Grace);
+        TravelBySpell("xwStep",Caster,to);
+        if(t.Pawn!=null)TravelBySpell("xwStep",t.Pawn,from,false);
     }
 
     void ReinforceSpirit(SummonedPawn first){

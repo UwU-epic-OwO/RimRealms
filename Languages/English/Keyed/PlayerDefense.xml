@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_AutoPartyHastePolicy>Stand still with a hostile or ordered animal target within 8 / 16 / {0} cells. Favor a nearby drafted martial ally, otherwise cast on yourself. Keeps existing concentration.</RR_AutoPartyHastePolicy>
+  <RR_AutoCoverPolicy>Visible hostile within 6 / 12 / 18 cells. Wait while invisible or protected by Blur or Mirror Image. Keeps existing concentration.</RR_AutoCoverPolicy>
+  <RR_AutoFalseLifePolicy>Visible hostile within 6 / 12 / 18 cells. Wait while you have temporary HP, invisibility, Blur or Mirror Image.</RR_AutoFalseLifePolicy>
+  <RR_AutoPartyWard>With a visible hostile within 6 / 12 / 18 cells, cast on yourself if a drafted ally within {0} cells also needs the ward.</RR_AutoPartyWard>
+  <RR_GroupTriage>At least two allies within {0} cells of each other must need healing. Critical or downed / also bleeding or below 70% health / any eligible injury.</RR_GroupTriage>
+</LanguageData>

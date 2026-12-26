@@ -68,7 +68,7 @@ public sealed partial class OriginComp
         int chance=BasicCriticalChance;
         if(chance==0 || !(critical??Rand.Chance(chance*.01f)))return;
         hit.SetAmount(hit.Amount*2);
-        MoteMaker.ThrowText(target.DrawPos,target.Map,DisplayText.Get("Critical!"));
+        target.GetComp<OriginComp>()?.MartialLabel("Critical!");
     }
 }
 
@@ -132,6 +132,7 @@ internal static class CombatConversions
            p.Spawned && !p.stances.FullBodyBusy)p.GetComp<OriginComp>()?.StudyMiss(victim);
     }
     static void StudiedShot(Thing shot,Thing struck,Thing launcher,ThingDef weapon){
+        SpellBursts.NoteGunfire(shot);
         if(launcher is not Pawn p || weapon?.IsRangedWeapon!=true ||
            p.GetComp<OriginComp>() is not OriginComp c || c.Fighter<13 || !Physical(shot))return;
         var target=shot is Projectile projectile?projectile.intendedTarget:

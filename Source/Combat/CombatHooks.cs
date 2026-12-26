@@ -109,7 +109,7 @@ public sealed partial class OriginComp
         else if(!SpendCharge("undying",1))return false;
         guardedHit=new System.WeakReference<Result>(result);
         Cue(zeal?BattleCue.Fury:BattleCue.Block);
-        MartialLabel(ward?"Death Ward":zeal?"Rage of the Gods":"Undying Sentinel");
+        MartialLabel(ward?"Death Ward":zeal?"Rage of the Gods":"Undying Sentinel",priority:true);
         return true;
     }
 
@@ -130,7 +130,7 @@ public sealed partial class OriginComp
         if(best==null || !HealWounds(Caster,40))return;
         best.SpendCharge("searing",1);
         best.Cue(BattleCue.Heal);
-        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("Searing Vengeance"));
+        MartialLabel("Searing Vengeance",priority:true);
     }
 
     // Only use cantrips the player has enabled. No slot, sorcery points,
@@ -150,7 +150,8 @@ public sealed partial class OriginComp
                     reactionUntil=previous;
                     return false;
                 }
-                if(Caster.Spawned)MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("War Caster"));
+                SpellBursts.AccentAt(Signature.WarCast,Caster,foe,false);
+                MartialLabel("War Caster");
                 return true;
             }
         }
@@ -183,7 +184,8 @@ public sealed partial class OriginComp
                 try{
                     if(!fighter.meleeVerbs.TryMeleeAttack(mover,verb,false))continue;
                     c.reactionUntil=PowerTick+360;
-                    MoteMaker.ThrowText(fighter.DrawPos,map,DisplayText.Get(entering?"Polearm Master":"Opportunity"));
+                    SpellBursts.AccentAt(entering?Signature.Polearm:Signature.Opportunity,fighter,mover,false);
+                    c.MartialLabel(entering?"Polearm Master":"Opportunity");
                 }finally{target.opportunitySource=null;}
             }
             if(!mover.Spawned || mover.Dead || mover.Downed || mover.Map!=map || mover.Position!=here ||

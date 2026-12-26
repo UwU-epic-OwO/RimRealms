@@ -89,8 +89,9 @@ public sealed partial class OriginComp
             !p.Downed && !Caster.WorkTagIsDisabled(WorkTags.Violent):id=="divineSpark" && p.Faction==Caster.Faction && WorstWound(p)!=null);
     bool ReviewPass(Pawn p,string name,Ability ability,bool oath=false)=>p.GetComp<OriginComp>()?.RollSave(
         Caster.thingIDNumber,Caster.LabelShort,ability,8+Proficiency+SaveMod(oath?Ability.CHA:Ability.WIS),name)!=false;
+    static int ReviewRadius(string id)=>id=="rootsOath"?4:8;
     Pawn[] ReviewArea(string id){
-        var targets=PrayerEnemies(Caster,id=="rootsOath"?4:8);
+        var targets=PrayerEnemies(Caster,ReviewRadius(id));
         if(id=="abjureFoes")return targets.Where(p=>p.GetComp<OriginComp>()?.CanInfluence(true)==true).ToArray();
         return id=="turnDead"?targets.Where(Unliving).ToArray():targets;
     }
@@ -108,13 +109,15 @@ public sealed partial class OriginComp
     bool ReviewUse(string id,Pawn target=null,Pawn[] area=null){
         if(ReviewProblem(id)!=null)return false;
         if(id is "divineSpark" or "vowFoe" && !ReviewTarget(id,target))return false;
-        if(id is "turnDead" or "dawnBurst" or "abjureFoes" or "rootsOath"){
+        bool burst=id is "turnDead" or "dawnBurst" or "abjureFoes" or "rootsOath";
+        if(burst){
             area??=ReviewArea(id);
             if(area.Length==0)return false;
         }
         var (pool,max)=ReviewPool(id);
         if(!SpendCharge(pool,max))return false;
         devotionLock=PowerTick+360;
+        if(burst)SpellBursts.TechniqueArea(Caster,id,Caster.Position,ReviewRadius(id));
         switch(id){
             case "preserveLife":PreserveLife();break;
             case "xmEfreet":
@@ -154,7 +157,7 @@ public sealed partial class OriginComp
             default:StartVow(target);pledgeEnd=PowerTick+1800;break;
         }
         Invalidate();
-        Cue(BattleCue.Grace);
+        if(!burst)Cue(BattleCue.Grace);
         return true;
     }
 
@@ -214,7 +217,7 @@ public sealed partial class OriginComp
         if(hunterOn && hunterNext<=PowerTick && PathIs(C.Ranger,15,"Gloom Stalker") && hit.Amount>=12 && Ready){
             hunterNext=PowerTick+360;
             hit.SetAmount(hit.Amount*.5f);
-            Cue(BattleCue.Dash);
+            Respond(Motion.Slip,foe);
         }
     }
     [ThreadStatic] static bool divineRider;

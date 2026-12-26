@@ -34,7 +34,7 @@ public sealed partial class OriginComp
                 target.health.RemoveHediff(h);
             foreach(var wound in target.health.hediffSet.hediffs.OfType<Hediff_Injury>().ToArray())
                 if(SafeInjury(wound))wound.Heal(wound.Severity);
-            c.Cue(BattleCue.Heal);
+            SpellBursts.RestoreAt(target,id,Caster);
             return;
         }
         c.Contact(Caster);

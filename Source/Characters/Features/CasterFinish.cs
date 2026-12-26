@@ -37,7 +37,7 @@ public sealed partial class OriginComp
         roll.modifier+=extra;
         roll.effect+=" · Peerless Skill +"+extra;
         reactionUntil=PowerTick+360;
-        Cue(BattleCue.Grace);
+        SpellBursts.AccentAt(Signature.Luck,Caster);
         return true;
     }
     void Tandem(OriginComp ally,int end){

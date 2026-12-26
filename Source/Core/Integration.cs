@@ -3,6 +3,7 @@ using Verse;
 using UnityEngine;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace RimDND;
 
@@ -25,6 +26,7 @@ public sealed class Options : ModSettings
     public bool pointBuy=true;
     public bool slaveClasses=true;
     public int raiderFrequency=2;
+    public bool showVisitorBuilds;
     public int enemyLevelPercent=100,enemyAbilityActivity=1,enemySpellCap=9;
     public int buyBudget=27;
     public ScoreAccess setupAccess=ScoreAccess.Unlimited,joinAccess=ScoreAccess.Once;
@@ -48,6 +50,7 @@ public sealed class Options : ModSettings
         forceSaves=source.forceSaves;lanceSaves=source.lanceSaves;legacySaves=source.legacySaves;
         slaveClasses=source.slaveClasses;
         raiderFrequency=source.raiderFrequency;
+        showVisitorBuilds=source.showVisitorBuilds;
         enemyLevelPercent=source.enemyLevelPercent;enemyAbilityActivity=source.enemyAbilityActivity;
         enemySpellCap=source.enemySpellCap;
         NormalizeEnemyOptions();
@@ -88,6 +91,7 @@ public sealed class Options : ModSettings
         Scribe_Values.Look(ref mappedFormsOnly,"rrMappedFormsOnly",false);
         Scribe_Values.Look(ref slaveClasses,"rrSlaveClasses",true);
         Scribe_Values.Look(ref raiderFrequency,"rrRaiderFrequency",2);
+        Scribe_Values.Look(ref showVisitorBuilds,"rrShowVisitorBuilds");
         raiderFrequency=Math.Clamp(raiderFrequency,0,3);
         Scribe_Values.Look(ref enemyLevelPercent,"rrEnemyLevelPercent",100);
         Scribe_Values.Look(ref enemyAbilityActivity,"rrEnemyAbilityActivity",1);
@@ -208,7 +212,9 @@ internal static class Registry
             stat.parts = stat.parts == null ? new() : new(stat.parts);
             stat.parts.Add(new AttributePart { parentStat = stat, effect = pair.Value });
         }
-        foreach (string id in new[]{"WorkSpeedGlobal","SmoothingSpeed"})
+        // Class-only stats do not have an attribute rule or an AttributePart.
+        var trainingStats=Progression.Skills.SelectMany(Progression.TrainingStats).Select(pair=>pair.Key);
+        foreach(string id in trainingStats.Append("WorkSpeedGlobal").Except(Stats.Keys))
         {
             var stat=DefDatabase<StatDef>.GetNamed(id);
             stat.parts=stat.parts==null ? new() : new(stat.parts);

@@ -17,11 +17,11 @@ public sealed partial class SpellBursts
     const int PassageLimit=48;
     readonly List<Passage> passages=new();
     static PassageArt Motif(string id)=>id switch{
-        "misty" or "passwall" or "ropeTrick" or "phantom" or "unseen" or "familiar" or "telekinesis"=>PassageArt.Mist,
-        "earth" or "construct" or "steel"=>PassageArt.Brass,
-        "beast" or "fey" or "insect" or "treeStride" or "viaPlants"=>PassageArt.Grove,
+        "rrGiantGift" or "misty" or "passwall" or "ropeTrick" or "phantom" or "unseen" or "familiar" or "telekinesis"=>PassageArt.Mist,
+        "warBond" or "earth" or "construct" or "steel"=>PassageArt.Brass,
+        "treeStep" or "branches" or "beast" or "fey" or "insect" or "treeStride" or "viaPlants"=>PassageArt.Grove,
         "fiend" or "dragon"=>PassageArt.Flame,
-        "animate" or "createUndead" or "aberration"=>PassageArt.Shade,
+        "shadowStep" or "soulBlink" or "animate" or "createUndead" or "aberration"=>PassageArt.Shade,
         "recallWord" or "celestial" or "steed" or "resurrection"=>PassageArt.Dawn,
         "simulacrum"=>PassageArt.Ice,
         _=>PassageArt.Fold

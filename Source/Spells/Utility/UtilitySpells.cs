@@ -109,9 +109,11 @@ public sealed partial class OriginComp
     void CastUtility(string id,Pawn p,int rank){
         if(id is "wish" or "stopTime" or "rebuke"){HighMagic(id,p,rank);return;}
         var c=p.GetComp<OriginComp>();
-        Cue(BattleCue.Grace);
+        var signs=Caster.Map.GetComponent<SpellBursts>();
         if(id=="magicalSilence"){
-            if(!SpellSaved(id,p))c.CancelCast();
+            bool saved=SpellSaved(id,p);
+            if(!saved)c.CancelCast();
+            if(c.ShowMotion)signs.Reveal(saved?"resistVision":id,p.DrawPos);
             return;
         }
         if(id is "dispel" or "curseRemoval"){
@@ -122,13 +124,16 @@ public sealed partial class OriginComp
                 if(origin?.IsControlling(p)==true)origin.DispelControlled(p);
             }
             if(p.MentalState is CombatMind m)m.RecoverFromState();
+            if(c.ShowMotion)signs.Reveal(id,p.DrawPos);
             return;
         }
         if(id=="detectThoughts"){
+            if(c.ShowMotion)signs.Reveal(id,p.DrawPos);
             ReadThoughts(p);
             return;
         }
         int radius=UtilityData.Book[id].radius;
+        if(c.ShowMotion)signs.Reveal(id,p.DrawPos,radius);
         if(radius==0){c.UtilityBuff(id);return;}
         int found=0;
         foreach(var q in Caster.Map.mapPawns.AllPawnsSpawned.ToArray()){
@@ -146,7 +151,11 @@ public sealed partial class OriginComp
                 other.BoonSummary().Any() || other.utilityEffects?.Count>0?"Enchanted":null;
             if(id=="detectPoison")label=q.health.hediffSet.hediffs.FirstOrDefault(h=>
                 h.def.defName is "ToxicBuildup" or "FoodPoisoning" || h.TryGetComp<HediffComp_Immunizable>()!=null)?.LabelCap;
-            if(!string.IsNullOrEmpty(label)){MoteMaker.ThrowText(q.DrawPos,q.Map,DisplayText.Get(label));found++;}
+            if(!string.IsNullOrEmpty(label)){
+                if(other.ShowMotion)signs.Reveal(id,q.DrawPos,found:true);
+                MoteMaker.ThrowText(q.DrawPos,q.Map,DisplayText.Get(label));
+                found++;
+            }
         }
         if(found==0)MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("Nothing detected"));
     }

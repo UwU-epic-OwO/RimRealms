@@ -43,13 +43,16 @@ public sealed partial class OriginComp
     TrayKind[] trayKinds;
     internal IEnumerable<Gizmo> TrayGizmos()
     {
-        if(!CanCommandHero || !Active && HeritageName==null)yield break;
+        if(!CanCommandHero || LostTraining || !Active && HeritageName==null)yield break;
         var current=(Build,Build.Level,extraTechniques?.Count??0,HeritageName,HasForm,ReplacesFire);
         if(trayKinds==null || trayKey!=current){
             trayKinds=Actions().Select(a=>a.Kind).Concat(HasBook?new[]{TrayKind.Spells}:Array.Empty<TrayKind>()).Distinct().OrderBy(k=>k).ToArray();
             trayKey=current;
         }
-        if(trayKinds.Length==0)yield break;
+        if(trayKinds.Length==0){
+            foreach(var action in FollowUps())yield return FollowUpButton(action);
+            yield break;
+        }
         foreach(TrayKind kind in trayKinds)
         {
             int icon=kind==TrayKind.Martial?FeatureArt.Attack:kind==TrayKind.Spells?FeatureArt.Book:FeatureArt.Armor;
@@ -72,6 +75,7 @@ public sealed partial class OriginComp
                 else foreach(var actor in actors)actor.AutoPaused=pause;
             }
         };
+        foreach(var action in FollowUps())yield return FollowUpButton(action);
     }
 
     internal void ShowTray(TrayKind kind,bool expanded=false)=>CombatTray.Open(this,kind,expanded);
@@ -91,7 +95,7 @@ internal sealed class CombatTray : Window
     // Reuse storage, never the action snapshots. A click while paused can
     // change a spell, policy, resource or selected pawn without a new tick.
     readonly List<OriginComp> actors=new();
-    readonly List<CombatAction> list=new(),sustained=new();
+    readonly List<CombatAction> list=new();
     readonly List<int> ranks=new(10);
     float[] offsets=Array.Empty<float>();
     internal void EditPolicy(string id)=>editing=editing==id?null:id;
@@ -207,11 +211,9 @@ internal sealed class CombatTray : Window
     {
         OriginComp.FillTraySelection(actors);
         list.Clear();
-        sustained.Clear();
         foreach(var action in owner.Actions(kind)){
-            if(action.Id is "endHaste" or "endFormFocus" or "cancelCast")sustained.Add(action);
-            else if(action.Kind==kind)list.Add(action);
-            else continue;
+            if(action.Kind!=kind)continue;
+            list.Add(action);
             owner.MarkFocusAction(action);
         }
         bool book=kind==TrayKind.Spells && owner.HasBook;
@@ -264,21 +266,6 @@ internal sealed class CombatTray : Window
             if(Mouse.IsOver(line))TooltipHandler.TipRegion(line,DisplayText.Get(slots+"\n"+owner.SlotForecast));
             y+=25;
         }
-        if(sustained.Count>0)
-        {
-            float width=w/sustained.Count;
-            for(int i=0;i<sustained.Count;i++)
-            {
-                var action=sustained[i];
-                var control=new Rect(i*width,y,width,27);
-                TooltipHandler.TipRegion(control,DisplayText.Get(action.Disabled??action.Description));
-                if(Button(control,action.Name+"   ·   "+action.Count,true) && action.Disabled==null)
-                {
-                    action.Use?.Invoke();return;
-                }
-            }
-            y+=28;
-        }
         int trayRows=Math.Clamp((list.Count+1)/2,1,3);
         if(kind==TrayKind.Spells)
         {
@@ -309,9 +296,7 @@ internal sealed class CombatTray : Window
                     spellRank=rank;owner.TrayScroll[kind]=Vector2.zero;editing=null;
                 }
             }
-            if(spellRank>=0)list.RemoveAll(a=>SpellRank(a)!=spellRank &&
-                a.Id is not ("moveDaggers" or "traverseGate" or "dismissZone" or "endHold" or "endField" or "endBoon"
-                    or "endStrikeMagic" or "endControlMagic" or "endWeaponSpell"));
+            if(spellRank>=0)list.RemoveAll(a=>SpellRank(a)!=spellRank);
             y+=28;
         }
         var settings=editing==null?null:list.Find(a=>a.Id==editing);

@@ -104,9 +104,19 @@ public sealed partial class OriginComp
         foreach(var b in boons)if(BenefitActive(b))
             yield return (Pages[DivineIndex(b.id)].name+(b.id=="enhance"?" · "+(Ability)b.option:b.id=="enlarge"?b.option==1?" · smaller":" · larger":""),b.end);
     }
+    bool PhaseDestination(IntVec3 cell){
+        // Raid path danger and permitted work areas aren't physical barriers.
+        var map=Caster.Map;
+        if(!cell.InBounds(map) || SealedArrival(map,cell))return false;
+        return HostileAdventurer
+            ? cell.Standable(map) && cell.GetEdifice(map)==null && !cell.Fogged(map) &&
+              !cell.ContainsStaticFire(map) && cell.GetFirstPawn(map)==null &&
+              !cell.GetThingList(map).Exists(t=>t is Building_Trap)
+            : SafeCell(cell);
+    }
     bool CanPhaseTo(IntVec3 cell)=>Ready && Caster.Spawned && !CastingSpell && !InAntimagic && HasBoon("ethereal") &&
         !DragonRiding.Riding(Caster) && Caster.carryTracker?.CarriedThing==null && cell!=Caster.Position &&
-        cell.InBounds(Caster.Map) && Caster.Position.InHorDistOf(cell,8f) && SafeCell(cell);
+        cell.InBounds(Caster.Map) && Caster.Position.InHorDistOf(cell,8f) && PhaseDestination(cell);
     void PhaseTo(IntVec3 cell){
         if(!CanPhaseTo(cell))return;
         Cue(BattleCue.Refraction);
@@ -190,10 +200,15 @@ public sealed partial class OriginComp
             boonDeadline=end;
             boonRecipients=targets.ToList();
         }
+        // The primary may be concealed. Let the first visible recipient
+        // carry the one sound for the entire cast.
+        bool audible=true;
         foreach(var q in targets){
             var t=q.GetComp<OriginComp>();
             bool visible=t.ShowMotion;
-            if(id=="aid")t.GrantTemp(18,"Aid",end);
+            if(id=="aid"){
+                if(!t.GrantTemp(18,"Aid",end))continue;
+            }
             else{
                 (t.boons??=new()).RemoveAll(b=>b?.id==id);
                 var benefit=new Benefit{option=id=="enhance"?enhancePick:id=="enlarge"?sizePick:0,id=id,author=focus || id=="wardBond"?Caster:null,end=end,attack=q.LastAttackTargetTick,anchor=q.Position};
@@ -224,7 +239,10 @@ public sealed partial class OriginComp
                 t.PulseBoon(benefit);
                 t.Invalidate();
             }
-            if(visible && id!="foresight")t.BoonArrival(id,rank,q==p);
+            if(visible && id!="foresight"){
+                t.BoonArrival(id,rank,q==p?Caster:p,audible,id=="enlarge" && sizePick==1);
+                audible=false;
+            }
         }
     }
     static void ShareJoy(Pawn p)=>p.needs?.mood?.thoughts?.memories?.TryGainMemory(DefDatabase<ThoughtDef>.GetNamed("RimRealms_SharedJoy"));
@@ -268,9 +286,13 @@ public sealed partial class OriginComp
             GrantTemp(8,"Heroism",b.end);
             b.pulse=PowerTick+360;
         }
+        // Reuse the quiet healing effect only when a wound actually closes.
+        // The opening animation already marks the bearer on the initial pulse.
+        bool opening=b.pulse==0;
         if(b.id=="lifeAura"){
             b.pulse=PowerTick+180;
-            if(Caster.Downed)HealWounds(Caster,4);
+            if(Caster.Downed && HealWounds(Caster,4) && !opening)
+                SpellBursts.RestoreAt(Caster,b.id,audible:false);
         }
         if(b.id=="antilife"){
             b.pulse=PowerTick+180;
@@ -282,7 +304,8 @@ public sealed partial class OriginComp
         b.pulse=PowerTick+180;
         Pawn patient=Caster.Map.mapPawns.AllPawnsSpawned.Where(q=>Friendly(q) && InSight(Caster,q,5) && WorstWound(q)!=null)
             .OrderBy(q=>q.health.summaryHealth.SummaryHealthPercent).ThenBy(q=>q.thingIDNumber).FirstOrDefault();
-        if(patient!=null)HealWounds(patient,6);
+        if(patient!=null && HealWounds(patient,6) && (!opening || patient!=Caster))
+            SpellBursts.RestoreAt(patient,b.id,Caster,audible:false);
     }
     void TickBoons(){
         if(Caster.ParentHolder is PawnFlyer)return;

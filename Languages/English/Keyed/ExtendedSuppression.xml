@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RRText_CESuppressionWisdom>Wisdom save proficiency</RRText_CESuppressionWisdom>
+  <RRText_CESuppressionFear>Fear immunity</RRText_CESuppressionFear>
+  <RR_CESuppressionHelp>Level alone reduces suppression buildup to {0} at level 5 and {1} at level 20. Positive WIS and CON modifiers count up to +{2} each. Sustained fire can still pin this pawn down.</RR_CESuppressionHelp>
+</LanguageData>

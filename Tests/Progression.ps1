@@ -80,7 +80,7 @@ $paths = [Enum]::GetValues([RimDND.PathClass])
 $fighter = [RimDND.PathClass]::Fighter
 $wizard = [RimDND.PathClass]::Wizard
 $style = [RimDND.Progression]::Styles[0]
-$stats = @('SmoothingSpeed','WorkSpeedGlobal')
+$stats = @('SmoothingSpeed','WorkSpeedGlobal','HackingStealth')
 $stats += [regex]::Matches((Get-Content "$source/Characters/Attributes/Effects.cs" -Raw), '"(\w+)",\s*new Effect\(') | ForEach-Object { $_.Groups[1].Value }
 Assert-Progression ($paths.Length -eq 12) 'Expected twelve classes'
 $count = 0
@@ -274,6 +274,80 @@ $oldExpert = ($state.Pack() -replace '^3\|','2|' -replace '\|Athletics,,,,,,,,Di
 Assert-Progression ($oldExpert.Contains('Tinkering')) 'Invalid old expertise fixture'
 $migrated = [RimDND.Progression]::Unpack($oldExpert)
 Assert-Progression ($migrated.Level -eq 9 -and $migrated.Pick(1) -ceq 'Athletics' -and !$migrated.Pick(3) -and $migrated.Pick(9) -ceq 'Diplomacy') 'Legacy expertise migration'
+
+# Exercise the shared Skill Expert pool, even when two professions would otherwise
+# be offered by different classes. Compare actual factors, not localized labels.
+$skills = [RimDND.Progression]::Skills
+Assert-Progression ($skills.Count -eq 11) 'Unexpected proficiency pool'
+$effects = @{}
+foreach ($skill in $skills) {
+    # Use a starting proficiency with no shared stats to isolate the candidate.
+    $initial = if ($skill -eq 'Medicine') { 'Arcana' } else { 'Medicine' }
+    $base = [RimDND.Progression]::new()
+    $base.XP = 355000
+    foreach ($n in 1..17) {
+        $training = if ($n -eq 1) { $initial } else { '' }
+        $branch = if ($n -eq 3) { 'Evocation' } else { '' }
+        $feat = if ($n -eq 4) { 'Skill Expert' } else { '' }
+        Assert-Progression ($base.Take($wizard,$training,'',$branch,$null,$feat)) "Skill Expert fixture at $n"
+        if ($n -notin 4,5,9,13,17) { continue }
+        $trained = [RimDND.Progression]::Unpack($base.Pack())
+        Assert-Progression ($trained.SetGrant('Skill Expert',$skill)) "Cannot train $skill at $n"
+        $expert = [RimDND.Progression]::Unpack($trained.Pack())
+        Assert-Progression ($expert.SetGrant('Expertise',$skill) -and $expert.IsExpert($skill)) "Cannot specialize in $skill at $n"
+        $tier = [Math]::Ceiling($n/4.0)
+        if ($n -eq 4) { $effects[$skill] = @{} }
+        foreach ($key in $stats) {
+            $before = $base.Factor($key)
+            if ($before -eq 0) { continue }
+            $delta = $trained.Factor($key)/$before - 1
+            $twice = $expert.Factor($key)/$before - 1
+            if ($n -eq 4 -and [Math]::Abs($delta) -gt 1e-8) {
+                $effects[$skill][$key] = $delta
+            }
+            $expected = $tier * [double]$effects[$skill][$key]
+            Assert-Progression ([Math]::Abs($delta-$expected) -lt 1e-8 -and [Math]::Abs($twice-2*$expected) -lt 1e-8) "Incorrect $skill training or expertise on $key at $n"
+            Assert-Progression ([Math]::Abs($trained.TrainingFactor($key)/$base.TrainingFactor($key)-1-$delta) -lt 1e-8) "Preview differs from applied $skill on $key at $n"
+        }
+    }
+}
+foreach ($skill in $skills) {
+    foreach ($other in $skills) {
+        if ($skill -eq $other) { continue }
+        $better = $false
+        foreach ($key in $effects[$skill].Keys) {
+            $sign = if ($key -in 'PawnTrapSpringChance','FoodPoisonChance','AimingDelayFactor','FilthRate') { -1 } else { 1 }
+            Assert-Progression ($sign*$effects[$skill][$key] -gt 0) "Unintended penalty in $skill on $key"
+            if ($sign*($effects[$skill][$key]-[double]$effects[$other][$key]) -gt 1e-8) { $better = $true }
+        }
+        Assert-Progression $better "$skill has no advantage over $other in the common training pool"
+    }
+}
+
+# A pre-rework Rogue record stores the choice twice (training and expertise).
+$oldInvestigation = '3|49|9||,,,,,,,,,Investigation,,|,,,,,,,,,,,|Investigation|0,0,0,0,0,0'
+$loaded = [RimDND.Progression]::Unpack($oldInvestigation)
+Assert-Progression ($loaded.Pack() -ceq $oldInvestigation -and $loaded.IsExpert('Investigation')) 'Legacy Investigation choice or XP lost'
+Assert-Progression ($loaded.TrainingFactor('ResearchSpeed') -eq 1.08 -and $loaded.TrainingFactor('HackingStealth') -eq 1.08 -and $loaded.TrainingFactor('HuntingStealth') -eq 1) 'Investigation should reward research and discreet hacking, not hunting'
+foreach ($key in $effects['Investigation'].Keys) {
+    Assert-Progression ([Math]::Abs($loaded.Factor($key)-1-2*$effects['Investigation'][$key]) -lt 1e-8) "Legacy Investigation did not receive the current $key effect"
+}
+
+# Stack two expert risk reductions through real picks and the Skilled origin.
+Assert-Progression ($loaded.SetGrant('Origin','Skilled') -and $loaded.SetGrant('Skilled 1','Scouting') -and
+    $loaded.SetGrant('Skilled 2','Scholarship') -and $loaded.SetGrant('Skilled 3','Medicine')) 'Stacked proficiency fixture'
+$loaded.XP = 355000
+foreach ($n in 2..17) {
+    $sub = if ($n -eq 3) { 'Thief' } else { '' }
+    $choice = if ($n -eq 6) { 'Scouting' } else { '' }
+    Assert-Progression ($loaded.Take($rogue,'','',$sub,$choice)) "Stacked expertise at Rogue $n"
+}
+$copy = [RimDND.Progression]::Unpack($loaded.Pack())
+Assert-Progression ($copy.Pack() -ceq $loaded.Pack() -and $copy.TrainingTier(17) -eq 6) 'Reliable Talent and expertise survive save round trip'
+$risk = (1 - 12*0.05)*(1 - 12*0.03)
+Assert-Progression ([Math]::Abs($copy.TrainingFactor('PawnTrapSpringChance')-$risk) -lt 1e-8) 'Two expert trap reductions should leave some risk'
+Assert-Progression ($copy.Factor('PawnTrapSpringChance') -gt 0 -and $copy.Factor('PawnTrapSpringChance') -le $risk) 'Class and training together must leave a positive trap factor'
+Assert-Progression ([Math]::Abs($copy.TrainingFactor('ResearchSpeed')-1.72) -lt 1e-8) 'Scholarship and expert Investigation still add on research speed'
 
 # A new class must choose a different proficiency. Old duplicates migrate deterministically.
 $state = [RimDND.Progression]::new()

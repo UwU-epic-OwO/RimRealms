@@ -20,7 +20,7 @@ public sealed partial class ClassWindow
     {
         TextAt(5,4,w-174,34,"Character progression",Gold,TextAnchor.MiddleLeft,true);
         TextAt(w-180,6,174,32,AtCap?"History":hasClass?$"Next    {path} {Rank}":$"Preview    {path}",Theme.Muted,Right);
-        TextAt(6,38,w-9,25,"Select a feature for details. Click a future class to change your plan.",Theme.Muted);
+        TextAt(6,38,w-9,25,"RR_PlanForecast".Translate(),Theme.Muted);
         float left=84, middle=w<585 ? 118:145;
         int columns=Math.Max(1,(int)((w-left-middle-18)/144));
         float width=(w-left-middle-18)/columns;
@@ -69,7 +69,7 @@ public sealed partial class ClassWindow
                 bool editable=i>entered && !AtCap;
                 if(editable && Mouse.IsOver(cell)) Wash(cell,Theme.Selected);
                 TextAt(left,y+rh/2-23,middle-4,24,$"{order[i]} {rank[i]}"+(editable?"  ›":""),now?Light:tint);
-                TextAt(left,y+rh/2,middle-4,22,now?"CURRENT":i<Next?"Earned":next?hasClass?"Pending":"Preview":"Forecast",tint);
+                TextAt(left,y+rh/2,middle-4,22,Planning && i>original.Level && i<=entered?"RR_PlanFuture".Translate().ToString():now?"CURRENT":i<Next?"Earned":next?hasClass?"Pending":"Preview":"Forecast",tint);
                 if(editable)
                 {
                     TooltipHandler.TipRegion(cell,DisplayText.Get(next?"Choose a class":"Change this prediction only. The new class continues until the next planned change."));

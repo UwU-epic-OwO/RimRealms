@@ -1,0 +1,12 @@
+<Defs>
+  <MainButtonDef>
+    <defName>RR_Guide</defName>
+    <label>RimRealms guide</label>
+    <description>Search the RimRealms guide for character building, combat, magic and colony life.</description>
+    <tabWindowClass>RimDND.MainTabWindow_Guide</tabWindowClass>
+    <order>95</order>
+    <validWithoutMap>true</validWithoutMap>
+    <minimized>true</minimized>
+    <iconPath>UI/RimRealms/Guide</iconPath>
+  </MainButtonDef>
+</Defs>

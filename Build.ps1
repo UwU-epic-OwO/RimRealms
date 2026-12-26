@@ -33,12 +33,20 @@ if ($Smoke) {
     $src += Join-Path $PSScriptRoot 'Tests\GuildEnchantChecks.cs'
     $src += Join-Path $PSScriptRoot 'Tests\GuildWeaponChecks.cs'
     $src += Join-Path $PSScriptRoot 'Tests\GuildArmorChecks.cs'
+    $src += Join-Path $PSScriptRoot 'Tests\GuideChecks.cs'
     $src += Join-Path $PSScriptRoot 'Tests\ServantSleepChecks.cs'
     $src += Join-Path $PSScriptRoot 'Tests\TrainingDummyChecks.cs'
+    $src += Join-Path $PSScriptRoot 'Tests\BuildPlanChecks.cs'
+    $src += Join-Path $PSScriptRoot 'Tests\TrainingPreviewChecks.cs'
     $src += Join-Path $PSScriptRoot 'Tests\StatusAVChecks.cs'
     $src += Join-Path $PSScriptRoot 'Tests\ConditionAVChecks.cs'
     $src += Join-Path $PSScriptRoot 'Tests\DefenseAVChecks.cs'
     $src += Join-Path $PSScriptRoot 'Tests\FocusTransferChecks.cs'
+    $src += Join-Path $PSScriptRoot 'Tests\RaidMagicChecks.cs'
+    foreach($probe in 'LiveReview','ColonyAVChecks','CornerKpv','CrowdedScene','VanillaBox'){
+        $src += Join-Path $PSScriptRoot ('Tests\'+$probe+'.cs')
+    }
+    $src += Join-Path $PSScriptRoot 'Tests\MageFight.cs'
     $src += Join-Path $PSScriptRoot 'Tests\GameProbe.cs'
     $src += Join-Path $PSScriptRoot 'Tests\HealthLayoutChecks.cs'
     $src += Join-Path $PSScriptRoot 'Tests\AreaPilot.cs'
@@ -82,8 +90,14 @@ try {
         }
     }
     [IO.File]::WriteAllLines($index,[string[]]$phrases,[Text.UTF8Encoding]::new($false))
-    dotnet $csc /noconfig /nostdlib /langversion:latest /target:library /optimize+ /deterministic /nologo "/out:$dest\RimDND.dll" "/resource:$index,RimRealms.Phrases" @refs @src
+    # The combined gameplay probes exceed Windows' process command-line limit.
+    # Keep the exact source order and quote spaces without changing the build paths.
+    $response = $index + '.rsp'
+    $paths = foreach($path in $src){ '"' + $path + '"' }
+    [IO.File]::WriteAllLines($response,[string[]]$paths,[Text.UTF8Encoding]::new($false))
+    dotnet $csc /noconfig /nostdlib /langversion:latest /target:library /optimize+ /deterministic /nologo "/out:$dest\RimDND.dll" "/resource:$index,RimRealms.Phrases" @refs "@$response"
     if($LASTEXITCODE){ throw 'RimDND compilation failed' }
 } finally {
+    if($response -and (Test-Path -LiteralPath $response)){Remove-Item -LiteralPath $response}
     if(Test-Path -LiteralPath $index){Remove-Item -LiteralPath $index}
 }

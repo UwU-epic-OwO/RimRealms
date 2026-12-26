@@ -388,6 +388,25 @@ public sealed partial class SpellBursts
         for(int i=0;i<30;i++)Caption(subject,i.ToString());
         check(notes.Count==CaptionLimit && notes[0].Text=="6","Combat label history bounded");
         notes.Clear();
+        Caption(subject,"Concentration",priority:true);
+        for(int i=0;i<30;i++)Caption(subject,i.ToString());
+        check(notes.Count==CaptionLimit && notes[0].Priority,"Important feedback survives a flurry of hit riders");
+        notes.Clear();
+        var cluster=new Anchor[]{new(1,new(30,30)),new(2,new(36,38))};
+        check(!RoomForCaption(cluster,1,1,new(30,30),false) && RoomForCaption(cluster,1,1,new(30,30),true),
+            "Reserve a second line for a priority outcome on one pawn");
+        check(!RoomForCaption(cluster,2,3,new(48,45),false) && RoomForCaption(cluster,2,3,new(48,45),true) &&
+            RoomForCaption(cluster,2,3,new(220,45),false),"Competing hit labels thin out only within one cluster");
+        var localMix=new CombatMix();
+        var at=subject.Position;
+        localMix.Shot(at,now);
+        localMix.Shot(at,now+6);
+        check(localMix.Gain(BattleCue.Focus,at,now+7)<1 && localMix.Gain(BattleCue.Volley,at,now+7)>1 &&
+              localMix.Gain(BattleCue.Sever,at,now+7)>1.22f,"Gunfire prioritizes releases and broken concentration over warmup");
+        check(localMix.Gain(BattleCue.Sever,at,now+8)<1 && localMix.Gain(BattleCue.ClockTick,at,now+8)==1 &&
+              localMix.Gain(BattleCue.MeteorShard,at,now+8)==1,"Repeated cues ease back while clock and impacts keep their level");
+        check(localMix.Gain(BattleCue.Raise,at+new IntVec3(50,0,0),now+8)==1 &&
+              localMix.Gain(BattleCue.Raise,at,now+31)==1,"Distant and expired gunfire leave normal volume");
         notes.Add(new(subject,subject.DrawPos,"Expired",GenTicks.TicksGame-CaptionTicks));
         DrawExchanges(false);
         check(notes.Count==0,"Old combat labels retire off camera");

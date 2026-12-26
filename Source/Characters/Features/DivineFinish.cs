@@ -154,9 +154,9 @@ public sealed partial class OriginComp
         if(flareWardEnd>PowerTick && flareWard>0)BlockImpact(ref hit,ref absorbed,ref flareWard,"Warding Flare");
         if(absorbed || hit.Instigator is not Pawn foe || !foe.Spawned || foe.Map!=Caster.Map || !foe.HostileTo(Caster) ||
             hit.Def.isExplosive || TypedResistance.IsSpellImpact(Caster,hit))return;
-        foreach(var pawn in Caster.Map.mapPawns.FreeColonistsSpawned){
-            var source=pawn.GetComp<OriginComp>();
-            if(source==null || source.reactionUntil>PowerTick || source.KnightRank<15 && source.Ordained<3 || !source.Ready || pawn.stances.stunner.Stunned ||
+        foreach(var source in ReactionSources.For(Caster.Map).Divine){
+            var pawn=source.Caster;
+            if(pawn.Map!=Caster.Map || !pawn.IsFreeColonist || source.reactionUntil>PowerTick || source.KnightRank<15 && source.Ordained<3 || !source.Ready || pawn.stances.stunner.Stunned ||
                !pawn.Position.InHorDistOf(Caster.Position,9))continue;
             bool glory=source.gloriousDefense && source.KnightRank>=15 && source.Oath==GloryOath && pawn!=Caster &&
                 source.CanProtect(Caster,6) && source.GloryTarget()==Caster;
@@ -227,10 +227,10 @@ public sealed partial class OriginComp
                 Use=()=>AimProtection(true)
             };
         }
-        if(Ordained>=6 && DoubleActive)yield return new CombatAction{
-            Id="swapDouble",Name="Trickster's Transposition",Kind=TrayKind.Martial,Icon=62,CanAuto=false,
-            Description="Swap places with your double within 12 cells. Its position must be clear. Cooldown 6s.",
-            Disabled=CanSwap?null:swapReady>PowerTick?Remaining(swapReady):"Cannot swap here.",Use=SwapDouble
-        };
     }
+    CombatAction SwapDoubleAction()=>new(){
+        Id="swapDouble",Name="Trickster's Transposition",Kind=TrayKind.Martial,Icon=62,CanAuto=false,
+        Count=Remaining(doubleEnd),Description="Swap places with your double within 12 cells. Its position must be clear. Cooldown 6s.",
+        Disabled=CanSwap?null:swapReady>PowerTick?Remaining(swapReady):"Cannot swap here.",Use=SwapDouble
+    };
 }

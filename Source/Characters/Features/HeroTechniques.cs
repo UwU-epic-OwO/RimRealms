@@ -114,7 +114,7 @@ public sealed partial class OriginComp
         if(!SpendCharge("indomitable",RetryCapacity))return false;
         indomitableUntil=0;
         reactionUntil=PowerTick+360;
-        Cue(BattleCue.Guard);
+        SpellBursts.AccentAt(Signature.Indomitable,Caster);
         return true;
     }
     string RetryProblem()=>!Ready || Fighter<9?"Unavailable.":reactionUntil>PowerTick?"Recovering "+Remaining(reactionUntil):

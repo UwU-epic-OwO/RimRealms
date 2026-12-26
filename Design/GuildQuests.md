@@ -1,10 +1,10 @@
 # Phase 2 · Adventurers, guild contracts and quest rewards
 
-[Roadmap](Compatibility.md#core-roadmap) · [Phase 1 maintenance](Phase1Maintenance.md) · **Phase 2 development branch**
+[Roadmap](Compatibility.md#core-roadmap) · [Phase 1 maintenance](Phase1Maintenance.md) · **Phase 2 · Core**
 
 ## Development build
 
-On `guild-phase-2`, build a notice board under Misc for 25 wood. It works without power or research. The colony shares one contract and one independent dungeon lead across boards. Choose Vanilla, Simple or Adventurers’ Guild from the board header. This preference is independent of the character sheet. The two columns scroll separately. The Magic items tab shows all current rewards with their effects and links to native info cards. Read the [magic item design principles and implementation checklist](MagicItems.md) before adding or changing items.
+Build a notice board under Misc for 25 wood. It works without power or research. The colony shares one contract and one independent dungeon lead across boards. Choose Vanilla, Simple or Adventurers’ Guild from the board header. This preference is independent of the character sheet. The two columns scroll separately. The Magic items tab shows all current rewards with their effects and links to native info cards. Read the [magic item design principles and implementation checklist](MagicItems.md) before adding or changing items.
 
 ### Contracts
 

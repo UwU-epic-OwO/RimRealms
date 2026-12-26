@@ -109,9 +109,10 @@ public sealed partial class OriginComp
     DamageWorker.DamageResult SpellHit(Pawn target,string id,DamageInfo hit,string sourcePage=null)
     {
         sourcePage??=id;
-        if(Patron("Great Old One") && id is "chill" or "drain" or "blight")id="pactPsychic";
-        return ApplySpellDamage(Caster,target,id,hit,sourcePage);
+        return ApplySpellDamage(Caster,target,SpellDamageTag(id),hit,sourcePage);
     }
+
+    string SpellDamageTag(string id)=>Patron("Great Old One") && id is "chill" or "drain" or "blight"?"pactPsychic":id;
 
     static DamageWorker.DamageResult ApplySpellDamage(Pawn source,Pawn target,string id,DamageInfo hit,string sourcePage){
         // Damage type aliases (e.g. Meteor's physical half) do not set spell rank.
@@ -136,7 +137,7 @@ public sealed partial class OriginComp
     {
         internal D half,immune;
         internal List<string> lines;
-        internal void Grant(D types,string name,bool immunity=false,string duration="permanent")
+        internal void Grant(D types,string name,bool immunity=false,string duration="Permanent")
         {
             if(immunity)immune|=types;
             else half|=types;

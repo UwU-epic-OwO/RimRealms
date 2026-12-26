@@ -22,7 +22,7 @@ World settings now contain three independent controls. All are saved in `Options
 | Setting | Saved field | Options | Effect |
 |---|---|---|---|
 | Adventurer level relative to party | `enemyLevelPercent` | 75, 100, 125, 150 | Applied to the leader and party target derived from the strongest three classed adults. Rounded to nearest and clamped to 1–20. Budget still pays the scaled rank. |
-| Hostile ability activity | `enemyAbilityActivity` | 0 Measured, 1 Standard, 2 Aggressive | Hostile-only decision interval and raid pause after a release. |
+| Hostile ability activity | `enemyAbilityActivity` | 0 Measured, 1 Standard, 2 Aggressive | Raid decision interval, reaction threshold and pause after ordinary spells (90/15/6 ticks) or major area attacks (300/90/30 ticks). Normal cooldowns still apply. |
 | Highest hostile spell rank | `enemySpellCap` | 0, 3, 6, 9 | Filters hostile preparation and is checked again at cast validation. Higher tiers allow stronger damage, control and Power Word Kill. |
 
 Activity timings, in ticks (60 per second):

@@ -165,7 +165,7 @@ public sealed partial class OriginComp
         cloneAnchor=IntVec3.Invalid;
         ApparelCare.ClearTaint(p);
         if(p.Spawned){
-            CombatFeedback.Play(BattleCue.Grace,p.DrawPos,p.Map);
+            SpellBursts.RestoreAt(p,"clone");
             MoteMaker.ThrowText(p.DrawPos,p.Map,DisplayText.Get("Clone · life restored"));
         }
         return true;

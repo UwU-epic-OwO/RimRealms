@@ -146,7 +146,7 @@ public sealed partial class OriginComp
         if(!ResurrectionUtility.TryResurrect(animal,new ResurrectionParams{restoreMissingParts=false,gettingScarsChance=0f}))return false;
         PaySlot(rank);
         ApparelCare.ClearTaint(animal);
-        if(animal.Spawned)CombatFeedback.Play(BattleCue.Grace,animal.DrawPos,animal.Map,true);
+        if(animal.Spawned)SpellBursts.RestoreAt(animal,"reviveCompanion");
         return true;
     }
 
@@ -169,7 +169,8 @@ public sealed partial class OriginComp
         if(id=="deathWard")link.deathEnd=Math.Max(link.deathEnd,PowerTick+15000);
         else if(id is "word" or "cure" or "heal" && CanMend(id,p))Mend(id,p);
         else return;
-        CombatFeedback.Play(BattleCue.Heal,p.DrawPos,p.Map);
+        if(id=="deathWard")SpellBursts.PrayerAt(p).Play(id,audible:false);
+        else SpellBursts.RestoreAt(p,id,Caster,false);
     }
 
     internal bool Assist=>assist;

@@ -49,7 +49,7 @@ public sealed partial class OriginComp
         if(!ShowMotion)return;
         tempFlash=PowerTick+15;
         ImpactProtection(GuardLayer.Life,broken,hit.Instigator);
-        if(broken)MartialLabel("Temporary HP depleted");
+        if(broken)MartialLabel("Temporary HP depleted",priority:true);
     }
 
     void ExposeProtection(){

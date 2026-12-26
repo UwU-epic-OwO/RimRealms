@@ -25,7 +25,7 @@ public static partial class ClassCatalog
 
         Sub(Fighter, "Battle Master", 3, "Combat Superiority", "Learn three maneuvers, rising to four at rank 7. Pin a favorite in Martial. Attack and aim faster.", "MeleeCooldownFactor", -10, "AimingDelayFactor", -8);
         Sub(Fighter, "Battle Master", 3, "Student of War", "Build defenses and finish general labor faster.", "ConstructionSpeed", 15, "GeneralLaborSpeed", 10);
-        TypedSub(Fighter, "Battle Master", 7, "Know Your Enemy", "Inspect a visible enemy within 16 cells to learn its current health, resistances and immunities.");
+        TypedSub(Fighter, "Battle Master", 7, "Know Your Enemy", "Inspect a visible enemy within 16 cells to learn its health, resistances and immunities. Reveal its subclass, feats and prepared spells in the Attributes tab.");
         Sub(Fighter, "Battle Master", 10, "Improved Superiority", "Your superiority die grows from d8 to d10 for Parry and Precision Attack. Melee recovery is 8% faster.", "MeleeCooldownFactor", -8);
         TypedSub(Fighter, "Battle Master", 15, "Relentless", "When out of Superiority Dice, use a d6 for Parry or Precision Attack once every 30 seconds.");
         Sub(Fighter, "Battle Master", 18, "Master of Maneuvers", "Land heavier blows and shorten the pause between bursts.", "MeleeDamageFactor", 22, "RangedCooldownFactor", -15);

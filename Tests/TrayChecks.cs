@@ -46,7 +46,9 @@ public sealed partial class OriginComp
             build=new Progression{XP=355000};
             build.Take(PathClass.Barbarian,"Athletics","");
             check(TryHero(PathClass.Barbarian) && Raging && Charges("rage",2)==1,"Rage spends charge");
-            EndRage();
+            var stop=TrayGizmos().OfType<FollowUpCommand>().Single(g=>g.id=="endRage");
+            check(Actions().All(a=>a.Name!="End Rage") && Raging,"End Rage is direct, with no duplicate in the tray");
+            stop.action();
             check(!Raging&&!TryHero(PathClass.Barbarian),"Early end keeps cooldown");
             int now=PowerTick;
             ScheduleCharge("rage",now+15500);

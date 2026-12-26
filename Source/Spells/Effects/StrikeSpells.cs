@@ -130,17 +130,11 @@ public sealed partial class OriginComp
         }
         if(step!=p.Position)Transport(p,step);
     }
-    static void StrikeTrace(IntVec3 source,Thing target,D type,bool sound)=>StrikeBeam(source.ToVector3Shifted(),target.DrawPos,target.Map,type,sound);
-    static void StrikeBeam(Vector3 start,Vector3 end,Map map,D type,bool sound){
-        var beam=FleckMaker.GetDataStatic((start+end)*.5f,map,FleckDefOf.LightningGlow,1f);
-        beam.instanceColor=type switch{
-            D.Fire=>new(1,.32f,.08f),D.Cold=>new(.36f,.9f,1),D.Lightning=>new(.68f,.74f,1),
-            D.Acid or D.Poison or D.Piercing=>new(.5f,.95f,.16f),D.Radiant=>new(1,.88f,.32f),
-            D.Necrotic=>new(.67f,.22f,.88f),D.Psychic=>new(1,.4f,.72f),_=>new(.36f,.93f,.82f)};
-        beam.rotation=(end-start).AngleFlat();
-        beam.exactScale=new Vector3(.16f,1f,(end-start).magnitude);
-        map.flecks.CreateFleck(beam);
-        CombatFeedback.Play(StrikeCue(type),end,map,sound);
+    void StrikeTrace(IntVec3 source,Thing target,D type,bool sound,string id=null,int rank=0,bool stopped=false){
+        if(target is Pawn p && p.GetComp<OriginComp>()?.ShowMotion!=true)return;
+        var to=target.DrawPos;
+        var from=source==Caster.Position?ShowMotion?Caster.DrawPos:to:source.ToVector3Shifted();
+        target.Map.GetComponent<SpellBursts>().RaySign(id,type,from,to,rank,StrikeCount(id,rank),sound,stopped);
     }
     static BattleCue StrikeCue(D type)=>type switch{
             D.Fire=>BattleCue.Impact,D.Cold=>BattleCue.Frost,D.Lightning or D.Thunder=>BattleCue.Storm,
@@ -241,6 +235,16 @@ public sealed partial class OriginComp
         D.Acid=>DefDatabase<DamageDef>.GetNamed("AcidBurn"),D.Cold=>DefDatabase<DamageDef>.GetNamed("Frostbite"),
         D.Fire or D.Lightning=>DamageDefOf.Burn,D.Radiant or D.Psychic=>RadiantDamage,D.Necrotic=>NecroticDamage,
         D.Piercing=>DamageDefOf.Stab,_=>DamageDefOf.Blunt};
+    static bool StrikeNegated(string id)=>id is "tollDead" or "disintegrate" or "acidSplash" or "poisonSpray" or "sicknessRay" or "contagion";
+    int StrikeCount(string id,int rank)=>id switch{"acidArrow"=>2,"magicMissile"=>rank+2,"eldritch"=>StrikeTier,_=>1};
+    static float StrikePenetration(string id)=>id=="disintegrate"?.95f:.35f;
+    int StrikeImpactAmount(string id,int rank,bool saved,Pawn victim,bool secondary){
+        if(saved && StrikeNegated(id))return 0;
+        int amount=id=="tollDead" && victim!=null && victim.health.summaryHealth.SummaryHealthPercent<1f?16*StrikeTier:StrikeAmount(id,rank);
+        if(secondary && id is "chromaticOrb" or "lightningArrow")amount/=2;
+        if(id=="sorcerousBurst" && Rand.Chance(.125f))amount*=2;
+        return StrikeNegated(id)?amount:SaveDamage(victim,StrikeSave(id),amount,saved);
+    }
     void StrikePulse(string id,Pawn p,int rank,int dc,int pulse,bool manual=false,IntVec3? aim=null){
         var map=Caster.Map;
         var center=p?.Position??aim??strikePoint;
@@ -289,14 +293,25 @@ public sealed partial class OriginComp
             selected=="shatter"?D.Thunder:StrikeFamily(selected));
         // Point bursts own their one impact cue, including on bare ground.
         // Projectile jumps still trace each of the actual victims separately.
-        bool disc=area==null && StrikeAreaPoint(id);
+        bool splash=id is "iceKnife" or "acidSplash" or "lightningArrow";
+        bool disc=area==null && (StrikeAreaPoint(id) || splash);
         if(disc)map.GetComponent<SpellBursts>().StrikeDisc(id,center,rule.radius,areaCells,selected);
-        bool audible=true;
-        if(p==null && StrikeProjectile(id)){
+        bool audible=!disc;
+        if(splash || p==null && StrikeProjectile(id)){
             string beamEffect=id=="prismSpray"?OrbType():selected;
             D beamType=beamEffect=="shatter"?D.Thunder:StrikeFamily(beamEffect);
-            StrikeBeam(Caster.DrawPos,center.ToVector3Shifted(),map,beamType,true);
+            var to=center.ToVector3Shifted();
+            map.GetComponent<SpellBursts>().RaySign(id,beamType,ShowMotion?Caster.DrawPos:to,to,rank,StrikeCount(id,rank),audible);
             audible=false;
+        }
+        // Reuse the resolved cells, including delayed pulses. A ground projectile
+        // and the selected object share a single impact, never two damage rolls.
+        if((hazardous || p==null && StrikeProjectile(id)) && TrainingDummy.OnRange(Caster,map)){
+            foreach(var cell in areaCells){
+                if(!hazardous && cell!=center)continue;
+                if(cell.GetEdifice(map) is TrainingDummy d && d.Simulates(Caster))
+                    PracticeStrike(d,id,id=="prismSpray"?OrbType():selected,rank,dc);
+            }
         }
         foreach(var q in targets.OrderBy(t=>t==Caster)){
             if(!q.Spawned || q.Map!=map || q.Dead || q.Downed && !hazardous && !manual)continue;
@@ -304,16 +319,17 @@ public sealed partial class OriginComp
             D type=effect=="shatter"?D.Thunder:StrikeFamily(effect);
             DamageDef injury=StrikeInjury(type);
             var c=q.GetComp<OriginComp>();
-            if(area==null && !directional && !disc)StrikeTrace(q==p?Caster.Position:center,q,type,audible);
+            bool blocked=id=="magicMissile" && c?.Shielded==true;
+            bool saved=!blocked && rule.save.HasValue && SpellSaved(id,q,false,dc);
+            bool negates=StrikeNegated(id);
+            if(area==null && !directional && !disc)
+                StrikeTrace(q==p?Caster.Position:center,q,type,audible,id,rank,blocked || saved && negates);
             audible=false;
-            if(id=="magicMissile" && c?.Shielded==true){
+            if(blocked){
                 c.MartialLabel("Shield");
                 continue;
             }
-            bool saved=rule.save.HasValue && SpellSaved(id,q,false,dc);
-            bool negates=id is "tollDead" or "disintegrate" or "acidSplash" or "poisonSpray" or "sicknessRay" or "contagion";
             if(saved && negates)continue;
-            int amount=StrikeAmount(id,rank);
             if(id is "gustWind" or "elementalism"){
                 if(!saved){
                     if(c!=null)ApplyBlow(c,"Push");
@@ -323,7 +339,7 @@ public sealed partial class OriginComp
             }
             if(id=="contagion"){c?.ContractFever(Caster,dc);continue;}
             if(id is "poisonSpray" or "sicknessRay"){
-                float toxin=.01f*amount*Mathf.Clamp01(1-q.GetStatValue(StatDefOf.ToxicResistance))*(c?.CloudkillFactor??1f);
+                float toxin=.01f*StrikeAmount(id,rank)*Mathf.Clamp01(1-q.GetStatValue(StatDefOf.ToxicResistance))*(c?.CloudkillFactor??1f);
                 if(toxin>0){
                     HealthUtility.AdjustSeverity(q,HediffDefOf.ToxicBuildup,toxin);
                     if(id=="sicknessRay" && q.Spawned && !q.Dead)q.stances?.stagger.StaggerFor(180,.5f);
@@ -331,15 +347,12 @@ public sealed partial class OriginComp
                 continue;
             }
             bool weak=id=="divineWord" && c!=null && c.CurrentVitality<=50;
-            if(id=="tollDead" && q.health.summaryHealth.SummaryHealthPercent<1f)amount=16*StrikeTier;
-            if(q!=p && id is "chromaticOrb" or "lightningArrow")amount/=2;
-            if(id=="sorcerousBurst" && Rand.Chance(.125f))amount*=2;
-            if(!negates)amount=SaveDamage(q,rule.save,amount,saved);
+            int amount=StrikeImpactAmount(id,rank,saved,q,q!=p);
             if(amount==0 && saved)continue;
-            int hits=id switch{"acidArrow"=>2,"magicMissile"=>rank+2,"eldritch"=>StrikeTier,_=>1};
+            int hits=StrikeCount(id,rank);
             for(int i=0;i<hits && q.Spawned && !q.Dead && (hazardous || manual || !q.Downed);i++){
                 if(id=="magicMissile" && c?.Shielded==true)break;
-                SpellHit(q,effect,new DamageInfo(injury,amount,id=="disintegrate"?.95f:.35f,-1,Caster),id);
+                SpellHit(q,effect,new DamageInfo(injury,amount,StrikePenetration(id),-1,Caster),id);
             }
             if(q.Dead && id is "negativeFlood" or "fingerDeath")BindVictim(q.Corpse);
             if(saved || !q.Spawned || q.Map!=map || q.Dead || q.Downed)continue;
@@ -373,7 +386,8 @@ public sealed partial class OriginComp
         bool valid=CastProblem(id,rank,true)==null && StrikePointValid(id,cell) &&
             (objectTarget==null || objectTarget.Spawned && objectTarget.Map==map && objectTarget.Position==cell);
         if(!CommitPointCast(id,rank,valid,out int effective))return false;
-        if(objectTarget!=null && StrikeProjectile(id))StrikeObjectImpact(id,objectTarget,effective);
+        if(objectTarget!=null && StrikeProjectile(id) && !(objectTarget is TrainingDummy dummy && dummy.Simulates(Caster)))
+            StrikeObjectImpact(id,objectTarget,effective);
         CastStrike(id,null,effective,manual,cell);
         return true;
     }
@@ -386,7 +400,7 @@ public sealed partial class OriginComp
         int amount=StrikeAmount(id,rank);
         if(id=="sorcerousBurst" && Rand.Chance(.125f))amount*=2;
         int damage=SpellBalance.Convert(Pages[DivineIndex(id)].rank,amount);
-        int hits=id switch{"acidArrow"=>2,"magicMissile"=>rank+2,"eldritch"=>StrikeTier,_=>1};
+        int hits=StrikeCount(id,rank);
         for(int i=0;i<hits;i++){
             if(!target.Spawned || target.Destroyed || target.Map!=Caster.Map)break;
             using(TypedResistance.Spell(target,Caster,injury,effect))

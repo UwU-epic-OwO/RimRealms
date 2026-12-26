@@ -67,7 +67,7 @@ public sealed partial class OriginComp
     static int Limit(string id)=>id switch{"bless"=>3,"massWord" or "massCure"=>6,_=>int.MaxValue};
     static DamageDef RadiantDamage=>DefDatabase<DamageDef>.GetNamed("Beam");
     static float Reach(string id)=>id switch{"cure" or "regenerate" or "deathWard" or "antidote" or "restore" or "greater"=>1.5f,"spare"=>6,"sacred"=>24,_=>18};
-    static bool AutomaticPrayer(string id)=>id is "rebuke" or "magicalSilence" or "word" or "cure" or "spare" or "heal" || AutoOffense(id) || AutoDefense(id);
+    static bool AutomaticPrayer(string id)=>id is "rebuke" or "magicalSilence" or "word" or "cure" or "spare" or "heal" or "massWord" || AutoOffense(id) || AutoDefense(id);
     string DivineProblem(string id,int rank,bool releasing,bool automatic)
     {
         int i=DivineIndex(id);
@@ -109,7 +109,8 @@ public sealed partial class OriginComp
     }
     bool DivineTarget(string id,Pawn p,bool automatic)=>DivineCandidate(id,p,automatic) && InCastPosition(id,p);
     TargetingParameters PrayerTargets(string id)=>new(){
-        canTargetSelf=true,canTargetPawns=true,canTargetAnimals=true,canTargetBuildings=false,
+        canTargetSelf=true,canTargetPawns=true,canTargetAnimals=true,canTargetBuildings=PracticeSpell(id),
+        mapObjectTargetsMustBeAutoAttackable=false,
         canTargetLocations=AreaPrayer(id),
         validator=t=>t.HasThing?ManualTarget(id,t.Thing):AreaPrayer(id) && t.Map==Caster.Map && GroundTarget(id,t.Cell)
     };
@@ -157,6 +158,8 @@ public sealed partial class OriginComp
         if(!targetHints.TryGetValue(id,out var hint) || hint.map!=map || PowerTick-hint.tick>=15){
             bool any=ReturnSpell(id)?map.listerThings.ThingsInGroup(ThingRequestGroup.Corpse).Any(t=>ManualTarget(id,t)):
                 map.mapPawns.AllPawnsSpawned.Any(p=>id=="modifyMemory"?CanRewrite(p):ManualTarget(id,p));
+            if(!any && PracticeSpell(id))any=TrainingDummy.Installed(map)
+                .Any(t=>t is TrainingDummy d && PracticeTarget(id,d));
             targetHints[id]=hint=(PowerTick,map,any);
         }
         return hint.any?null:"RR_NoSpellTarget".Translate().ToString();
@@ -198,7 +201,7 @@ public sealed partial class OriginComp
             Description=deferText?null:SpellSummary(i,primary),describe=deferText?()=>SpellSummary(i,primary):null,
             Disabled=CastProblem(id,primary)??PrayerHint(id,self),
             CanAuto=auto,CanReserve=rank>0 && auto,
-            Policy=id=="magicalSilence"?"Rank 3+ threats to allies or areas / rank 1+ threats or any rank 4+ / any hostile cast. Highest rank first.":id=="rebuke"?"Return fire after 20 / 10 / any damage.":AutoDefense(id)?DefensePolicy(id):AutoOffense(id)?OffensePolicy(id):"Downed or critical / also bleeding or below 70% / any eligible injury. Drafted allies and civilians are eligible.",
+            Policy=id=="magicalSilence"?"Rank 3+ threats to allies or areas / rank 1+ threats or any rank 4+ / any hostile cast. Highest rank first.":id=="rebuke"?"Return fire after 20 / 10 / any damage.":AutoDefense(id)?DefensePolicy(id):AutoOffense(id)?OffensePolicy(id):id=="massWord"?"RR_GroupTriage".Translate(Radius(id)).ToString():"Downed or critical / also bleeding or below 70% / any eligible injury. Drafted allies and civilians are eligible.",
             ChooseRank=id=="shadowCreation" && Capacity(6)>0?CreationRanks:StrikeSpell(id) && StrikeUpcast(id) && (Capacity(rank+1)>0 || PactTier>rank)?()=>ChooseStrike(id):id=="daggers" && (Capacity(3)>0 || PactTier>2 && WarlockSpell(id))?ChooseDaggers:Blast(id) && (Capacity(rank+1)>0 || PactTier>rank)?()=>ChooseBlast(id):null,
             RitualCast=OptionalRitual(id)?()=>{
                 var problem=CastProblem(id,0);
@@ -208,7 +211,7 @@ public sealed partial class OriginComp
             Use=()=>{if(id=="wish")AimWish();else if(id=="rebuke")BeginSpell(id,rank,rebukeTarget);else if(id=="sending")AimSending(rank);else if(FormSpell(id))AimForm(id,rank);else if(self)BeginSpell(id,primary,Caster);else AimPrayer(id,primary);}
         };
     }
-    static readonly string[] Triage={"spare","cure","word","heal"};
+    static readonly string[] Triage={"spare","massWord","cure","word","heal"};
     bool AutoDivine()=>AutoDivine(out _,out _);
     bool AutoDivine(out Pawn enemy,out bool rays)
     {
@@ -226,9 +229,9 @@ public sealed partial class OriginComp
                 int rank=Pages[DivineIndex(id)].rank;
                 if(!Auto(id,1,rank>0 && LastCastUse(id,rank)) || CastProblem(id,rank,automatic:true)!=null)continue;
                 foreach(var p in Caster.Map.mapPawns.SpawnedPawnsInFaction(Caster.Faction)){
-                    if(!DivineTarget(id,p,true))continue;
+                    if(!p.Position.InHorDistOf(Caster.Position,Reach(id)))continue;
                     int weight=MendPriority(p);
-                    if(weight<=priority)continue;
+                    if(weight<=priority || !DivineTarget(id,p,true) || RaidReserved(p,id))continue;
                     priority=weight;patient=p;choice=id;
                 }
                 if(priority==3)break;
@@ -239,7 +242,7 @@ public sealed partial class OriginComp
         rays=choices.ray;
         if(!choices.divine && !choices.basic && !rays)return false;
         enemy=EngagedTarget();
-        return choices.divine && AutoOffensiveSpell(enemy);
+        return enemy!=null && (TryAutoDefense(enemy) || choices.divine && AutoOffensiveSpell(enemy));
     }
     bool ReleaseDivine(string id,int rank,Pawn target){
         var previous=manualDownedTarget;
@@ -250,6 +253,7 @@ public sealed partial class OriginComp
     }
     bool ReleaseDivineCore(string id,int rank,Pawn target,bool manual)
     {
+        if(spells.objectTarget is TrainingDummy dummy && PracticeSpell(id))return ReleasePractice(id,rank,dummy);
         if(id is "disintegrate" or "elementalism" && spells.target==null)return ReleaseSpecialStrike(id,rank);
         if(StrikeGroundCast(id) && spells.target==null && spells.destination.IsValid)return ReleaseStrikeAtPoint(id,rank,manual);
         if(ControlGroundCast(id) && spells.target==null && spells.destination.IsValid)return ReleaseControlAtPoint(id,rank);
@@ -331,7 +335,7 @@ public sealed partial class OriginComp
             .Where(p=>(p==target || Friendly(p)) && InSight(target,p,Radius(id)) && InSight(Caster,p,Reach(id)+Radius(id)) && Eligible(id,p))
             .OrderByDescending(p=>p==target).ThenByDescending(p=>id=="bless"?0:MendPriority(p))
             .ThenBy(p=>p.Position.DistanceToSquared(target.Position)).Take(Limit(id)).ToArray();
-        bool helpedOther=false;
+        bool helpedOther=false,heard=false;
         foreach(var p in recipients){
             var c=p.GetComp<OriginComp>();
             switch(id){
@@ -355,7 +359,7 @@ public sealed partial class OriginComp
             }
             if(p==Caster)ShareCompanionSpell(id);
             if(id is "holyAura" or "bless" or "deathWard")SpellBursts.PrayerAt(p).Play(id,audible:p==target);
-            else CombatFeedback.Play(BattleCue.Heal,p.DrawPos,p.Map,p==target);
+            else heard|=SpellBursts.RestoreAt(p,id,p==target?Caster:target,!heard);
             if(id is "holyAura" or "bless" or "deathWard" or "spare" or "antidote")
                 c.MartialLabel(Pages[DivineIndex(id)].name);
         }

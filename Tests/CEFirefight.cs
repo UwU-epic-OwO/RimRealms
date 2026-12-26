@@ -23,20 +23,7 @@ public sealed partial class OriginComp
     internal void CEFirefight(Action<bool,string> check,Action<string> log){
         check(ExtendedArmor.Enabled,"CE armor active for live firefight");
         var map=Caster.Map;
-        // Search the whole disposable map for a clear range. Only the exact
-        // firing positions must be standable after clearing the vegetation.
-        bool Open(IntVec3 t)=>!t.Fogged(map) && t.GetFirstPawn(map)==null && t.GetEdifice(map)==null;
-        bool Positions(IntVec3 c){
-            for(int i=0;i<8;i++){
-                if(!(c+new IntVec3(-6,0,2*i-7)).Standable(map) ||
-                   !(c+new IntVec3(6,0,2*i-7)).Standable(map))return false;
-                if(i<4 && !(c+new IntVec3(-7,0,4*i-6)).Standable(map))return false;
-            }
-            return true;
-        }
-        var center=map.AllCells.First(c=>
-            c.DistanceToSquared(Caster.Position)>1600 && c.x>15 && c.x<map.Size.x-15 &&
-            c.z>15 && c.z<map.Size.z-15 && Positions(c) && CellRect.CenteredOn(c,15,15).All(Open));
+        var center=PrepareCombatField(map);
         var guards=new List<Pawn>();
         var enemies=new List<Pawn>();
         var guns=new List<(Pawn pawn,Verb verb,string shell,Func<int> remaining,int loaded)>();
@@ -76,8 +63,6 @@ public sealed partial class OriginComp
         h.Patch(armor,postfix:new HarmonyMethod(typeof(OriginComp),nameof(ObserveCEImpact)));
         Rand.PushState(46162);
         try{
-            foreach(var cell in CellRect.CenteredOn(center,15,15))
-                foreach(var plant in cell.GetThingList(map).OfType<Plant>().ToList())plant.Destroy();
             for(int i=0;i<8;i++){
                 int row=2*i-7;
                 var guard=Spawn(false,-6,row);
@@ -94,6 +79,7 @@ public sealed partial class OriginComp
             for(int i=0;i<4;i++)Arm(Spawn(false,-7,4*i-6),i%2==0?"Slug":"Buck");
             check(guards.All(p=>p.GetComp<OriginComp>().PhysicalShield && p.GetComp<OriginComp>().Armored),
                 "Eight live defenders have both ballistic shields and Mage Armor");
+            var actors=guards.Concat(guns.Select(g=>g.pawn)).ToList();
             int start=PowerTick;
             var tm=Find.TickManager;
             for(int phase=0;phase<24;phase++){
@@ -110,7 +96,10 @@ public sealed partial class OriginComp
                     job.maxNumStaticAttacks=10;
                     p.jobs.StartJob(job,JobCondition.InterruptForced);
                 }
-                for(int tick=0;tick<60;tick++)tm.DoSingleTick();
+                for(int tick=0;tick<60;tick++){
+                    SyncTestPositions(actors);
+                    tm.DoSingleTick();
+                }
                 if(phase%6==5)log($"CE {PowerTick-start} ticks, guards {guards.Count(Up)}, pirates {enemies.Count(Up)}, ranged impacts {ceHits}, blocks {ceBlocks}, distinct shields {ceStopped.Count}");
             }
             check(PowerTick-start==1440,"CE firefight ran for 1,440 simulation ticks");

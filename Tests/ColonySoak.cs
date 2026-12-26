@@ -12,6 +12,8 @@ public sealed partial class GameProbe
     // The game can run simulation ticks before the first rendered update.
     public override void LoadedGame(){
         if(GenCommandLine.CommandLineArgPassed("rrsoak") || GenCommandLine.CommandLineArgPassed("rryears") ||
+            GenCommandLine.CommandLineArgPassed("rrraidresume") || GenCommandLine.CommandLineArgPassed("rrgeosave") ||
+            GenCommandLine.CommandLineArgPassed("rrmigrate") ||
             GenCommandLine.CommandLineArgPassed("rrsoulauto") || GenCommandLine.CommandLineArgPassed("rrrecruitauto"))Find.TickManager.Pause();
     }
     readonly Stopwatch soakTimer=new();

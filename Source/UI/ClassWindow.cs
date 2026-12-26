@@ -14,11 +14,13 @@ public sealed partial class ClassWindow : Window
     readonly Pawn pawn;
     readonly Progression original,recruit;
     Progression following;
-    bool Rebuilding=>recruit!=null;
+    readonly Action<Progression> savePlan;
+    bool Planning=>savePlan!=null;
+    bool Rebuilding=>recruit!=null && !Planning;
     Progression Build=>recruit??comp.Build;
     bool AtCap=>Build.Level>=20;
-    bool Eligible=>Rebuilding?Build.Level<original.Level && Build.XP>=Build.Cost:comp.Earned;
-    string TakeLabel=>Rebuilding?(Next==original.Level?"Review rebuild   ›":"Next level   ›"):$"Take {path} {Rank}";
+    bool Eligible=>Planning?!AtCap:Rebuilding?Build.Level<original.Level && Build.XP>=Build.Cost:comp.Earned;
+    string TakeLabel=>Planning?"RR_PlanAdd".Translate(Next).ToString():Rebuilding?(Next==original.Level?"Review rebuild   ›":"Next level   ›"):$"Take {path} {Rank}";
     internal static void Rebuild(OriginComp owner){
         if(!owner.CanRebuildAdventurer)return;
         Find.WindowStack.Add(new ClassWindow(owner,new Progression{XP=Experience.Total(owner.Build.Level)}));
@@ -111,14 +113,15 @@ public sealed partial class ClassWindow : Window
     internal bool PickingTraining=>step==Step.Training;
     internal PathClass ForecastAt(int level)=>order[level];
     public ClassWindow(OriginComp owner):this(owner,null){}
-    ClassWindow(OriginComp owner,Progression draft)
+    internal ClassWindow(OriginComp owner,Progression draft,Action<Progression> planning=null)
     {
+        savePlan=planning;
         original=owner.Build;
         recruit=draft;
         comp=owner; pawn=(Pawn)owner.parent; entered=Build.Level;
         var data=owner.Read();
         hasScores=data!=null;
-        var scores=Rebuilding && hasScores?Enumerable.Range(0,6).Select(i=>owner.ChoiceScore(Build,i)).ToArray():data?.Scores;
+        var scores=recruit!=null && hasScores?Enumerable.Range(0,6).Select(i=>owner.ChoiceScore(Build,i)).ToArray():data?.Scores;
         conMod=OriginComp.VitalityModifier(data,scores);
         forcePause=true; doCloseX=true; closeOnAccept=false; absorbInputAroundWindow=true;
         var last=entered==0 ? PathClass.Fighter : Build.ClassAt(entered);
@@ -226,7 +229,7 @@ public sealed partial class ClassWindow : Window
         RefreshRows();
     }
     internal bool Ready=>hasClass && step!=Step.Class && step!=Step.Future && !Comparing && !AtCap && Eligible && Missing==0;
-    internal bool Confirm()=>!Rebuilding && Ready && comp.Advance(path,training,style,specialty,pick,feat);
+    internal bool Confirm()=>!Planning && !Rebuilding && Ready && comp.Advance(path,training,style,specialty,pick,feat);
     string Selection(int i,Gift g)
     {
         if(i==Next) return g==Gift.Style ? style : g==Gift.Training ? training : "";
@@ -238,8 +241,8 @@ public sealed partial class ClassWindow : Window
     string Description(int i,Gift g)
     {
         string s=Selection(i,g);
-        if(s=="")return g==Gift.Training && PickingTraining?"Choose one permanent proficiency.":cards[(int)g].text;
-        if(g==Gift.Training)return s+"\n"+Describe(s,Build.TrainingTier(i)*(Build.IsExpert(s)?2:1))+(PickingTraining?"":"\n"+Scaling);
+        if(s=="")return g==Gift.Training && PickingTraining?"Choose a new proficiency.":cards[(int)g].text;
+        if(g==Gift.Training)return s+"\n"+Describe(s,(i==Next?Build.NextTrainingTier(path):Build.TrainingTier(i))*(Build.IsExpert(s)?2:1))+(PickingTraining?"":"\n"+Scaling);
         return s+"\n"+Stats(ClassCatalog.Choice(s));
     }
     static void TextAt(float x,float y,float w,float h,string s,Color color,TextAnchor anchor=TextAnchor.MiddleLeft,bool big=false)
@@ -275,10 +278,10 @@ public sealed partial class ClassWindow : Window
         finally { Text.Font=font;Text.Anchor=anchor;GUI.color=color;Text.WordWrap=wrap; }
     }
     const string Scaling="×2 at character level 5, ×3 at 9, ×4 at 13, ×5 at 17.";
-    string ExpertiseText(string name)
+    string ExpertiseText(string name,int level)
     {
-        int tier=Build.TrainingTier(Math.Min(20,Next));
-        return $"Tier {tier}   ·   Double this proficiency.\n"+Describe(name,2*tier);
+        int tier=level==Next?Build.NextTrainingTier(path):Build.TrainingTier(level);
+        return "RR_TrainDouble".Translate(tier).ToString()+"\n"+Describe(name,2*tier);
     }
     internal string Describe(string name,int multiplier=1)
     {

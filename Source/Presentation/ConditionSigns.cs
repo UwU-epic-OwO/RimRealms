@@ -45,31 +45,20 @@ public sealed partial class OriginComp
             Haste=StatusInk.Bake(new Color(.18f,1f,.67f),(x,y)=>Edge(y+Mathf.Abs(x)-.33f,.11f)*Clip(x,.71f),64);
     }
 
-    enum BoonSign { Star, Wing, Guard, Edge, Life, Mind, Veil }
+    internal enum BoonSign { Star, Wing, Guard, Edge, Life, Mind, Veil }
     static BoonSign SignForBoon(string id)=>id switch{
         "flight" or "windWalk" or "levitate" or "longstrider" or "jump" or "expeditious" or "freedom" or
-            "featherFall" or "waterWalk" or "spiderClimb"=>BoonSign.Wing,
+            "featherFall" or "waterWalk" or "spiderClimb" or "findPath" or "passTrace"=>BoonSign.Wing,
         "barkskin" or "stoneskin" or "bladeWard" or "wardBond" or "faithShield" or "sanctuary" or
-            "globe" or "sphereWard" or "energyWard" or "protectEvil" or "fireShield"=>BoonSign.Guard,
+            "globe" or "sphereWard" or "energyWard" or "protectEvil" or "fireShield" or "resistance" or
+            "antilife" or "magicCircle" or "dispelEvil" or "contingency" or "blinkWard"=>BoonSign.Guard,
         "heroism" or "crusader" or "divineFavor" or "magicWeapon" or "shillelagh" or "trueStrike"=>BoonSign.Edge,
         "beacon" or "vitalityAura" or "lifeAura" or "purity" or "aid" or "feast"=>BoonSign.Life,
-        "beastSense" or "mindBlank" or "magicAura" or "telepathicBond" or "nondetection"=>BoonSign.Mind,
+        "beastSense" or "mindBlank" or "magicAura" or "telepathicBond" or "nondetection" or
+            "dream" or "message" or "sending" or "truthZone" or "glibness" or "thaumaturgy"=>BoonSign.Mind,
         "invisibility" or "greaterInvis" or "blur" or "ethereal" or "meldStone" or "disguiseSelf" or "seeming" or "feignDeath"=>BoonSign.Veil,
         _=>BoonSign.Star
     };
-    void BoonArrival(string id,int rank,bool audible){
-        var sign=SignForBoon(id);
-        var cue=sign switch{
-            BoonSign.Wing=>BattleCue.Dash,BoonSign.Guard=>BattleCue.Raise,
-            BoonSign.Mind=>BattleCue.Glimpse,BoonSign.Veil=>BattleCue.Refraction,
-            _=>BattleCue.Grace
-        };
-        CombatFeedback.Play(cue,Caster.DrawPos,Caster.Map,audible);
-        // Veils have a vanishing shimmer. Never leave a blessing over
-        // the creature's former position after it disappears.
-        if(rank>=3 && sign!=BoonSign.Veil && ShowMotion)
-            Caster.Map.GetComponent<SpellBursts>().Blessing(Caster.DrawPos,rank);
-    }
     void DrawBoonSign(){
         if(HasBoon("foresight")){DrawEyes();return;}
         // Favor the most recent live benefit. Layering a mark per spell

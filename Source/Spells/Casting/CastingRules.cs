@@ -124,6 +124,7 @@ public sealed partial class OriginComp
     static bool MindControlDowned(string id)=>id=="command" || id!="projectImage" && (CharmSpell(id) || FearSpell(id));
     static bool PhysicalHold(string id)=>id is "hold" or "holdMonster" or "sleep" or "forcecage" or "imprisonment" or "sequester" or "maze" or "banishment" or "irresistibleDance";
     bool ManualTarget(string id,Thing target){
+        if(target is TrainingDummy dummy && PracticeTarget(id,dummy))return true;
         if(ReturnSpell(id))return ReturnCandidate(id,target as Corpse);
         if(ProjectileAttack(id) && target is not Pawn)return target!=null && ValidAttackObject(id,target);
         if(target is not Pawn p || !VisiblePawn(p))return false;
@@ -181,6 +182,6 @@ public sealed partial class OriginComp
         if(CombatPrayer(id))return !automatic && PrayerCandidate(id,p);
         if(id=="sacred")return OffensiveCandidate(p) && (!automatic || p.Position.InHorDistOf(Caster.Position,8*(int)Mode(id)));
         return (!automatic && Medical(id)?Patient(p):Friendly(p)) && Eligible(id,p) &&
-            (!automatic || MendPriority(p)>=4-(int)Mode(id));
+            (!automatic || MendPriority(p)>=4-(int)Mode(id) && (id!="massWord" || SecondPatient(p,true)));
     }
 }

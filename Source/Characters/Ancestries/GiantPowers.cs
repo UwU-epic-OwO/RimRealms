@@ -100,9 +100,7 @@ public sealed partial class OriginComp
             if(cloud){
                 if(!SpendCharge(GiantGift,HeritageBonus))return;
                 giantReady=PowerTick+360;
-                Cue(BattleCue.Dash);
-                DragonRiding.Teleport(Caster,t.Cell);
-                Cue(BattleCue.Release,false);
+                TravelBySpell("rrGiantGift",Caster,t.Cell);
             }else{
                 if(!SkyBound && !SpendCharge(SkyFlight,HeritageBonus))return;
                 flightReady=PowerTick+360;
@@ -115,7 +113,7 @@ public sealed partial class OriginComp
         InSight(Caster,ally,1.5f) && Creatures.Of(ally).CanHeal && WorstWound(ally)!=null;
     bool GiveHealingHands(Pawn ally){
         if(!HealingHandsTarget(ally) || !HealWounds(ally,6*HeritageBonus))return false;
-        SpendCharge(AngelicTouch,1);Cue(BattleCue.Heal);return true;
+        SpendCharge(AngelicTouch,1);SpellBursts.AccentAt(Signature.Hands,ally,Caster);return true;
     }
     bool RevealAngel(){
         if(!HasHeritage("Aasimar") || HeritageLevel<3 || GiantProblem(Revelation,1,0,true)!=null || !SpendCharge(Revelation,1))return false;
@@ -183,9 +181,9 @@ public sealed partial class OriginComp
             float remainder=hit.Amount-Math.Max(1,24+2*SaveMod(Ability.CON));
             hit.SetAmount(Math.Max(0,remainder));
             absorbed=remainder<=0;
-            Cue(BattleCue.Parry);
+            SpellBursts.AccentAt(Signature.Stone,Caster);
         }else{
-            Cue(BattleCue.Storm);
+            SpellBursts.AccentAt(Signature.Thunder,enemy);
             PrayerHit(enemy,"shatter",DamageDefOf.Blunt,20);
         }
     }
@@ -204,15 +202,15 @@ public sealed partial class OriginComp
         float health=victim.health.summaryHealth.SummaryHealthPercent;
         if(!GiftEnabled(gift,health>=.8f?1:health>=.5f?2:3))return;
         if(gift=="Fire"){
-            Cue(BattleCue.Kindle);
+            SpellBursts.AccentAt(Signature.Ember,victim);
             victim.TakeDamage(new DamageInfo(DamageDefOf.Burn,20,.35f,-1,Caster));
         }else if(gift=="Frost"){
-            Cue(BattleCue.Frost);
+            SpellBursts.AccentAt(Signature.Rime,victim);
             var result=victim.TakeDamage(new DamageInfo(DefDatabase<DamageDef>.GetNamed("RR_FreezingBreath"),14,.35f,-1,Caster));
             if(result.totalDamageDealt>0 && victim.Spawned && !victim.Dead)victim.stances.stagger.StaggerFor(240,.5f);
         }else{
-            Cue(BattleCue.Strike);
             if(victim.GetComp<OriginComp>()?.ResistsForce(this,GiantName(gift))==true)return;
+            SpellBursts.AccentAt(Signature.Tumble,victim);
             victim.stances.stunner.StunFor(120,Caster);
             victim.stances.stagger.StaggerFor(120,.35f);
         }

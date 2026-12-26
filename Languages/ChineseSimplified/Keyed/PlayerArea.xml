@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_AutoCluster>以基础环阶瞄准交战目标。范围内至少需有 {0} / {1} / {2} 名可见敌人。施法结束前再次检查，若有无关人员进入则取消。</RR_AutoCluster>
+  <RR_AutoCollateral>避开友方建筑和地上的物品。</RR_AutoCollateral>
+  <RR_AutoFlames>避开屋顶、储存区和居住区。火势仍可能蔓延。</RR_AutoFlames>
+  <RR_AutoClusterWait>等待敌人聚集且范围内没有误伤风险</RR_AutoClusterWait>
+</LanguageData>

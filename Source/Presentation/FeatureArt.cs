@@ -63,11 +63,40 @@ internal static class FeatureArt
     };
     internal static readonly Texture2D Atlas=DivineArt.FeatureAtlas();
     internal static Rect UV(int i)=>new((i%4)*.25f,(3-i/4)*.25f,.25f,.25f);
-    internal static void Draw(int id,float x,float y,float size,float brightness=1)
+    internal static Texture2D Texture(int id,out Rect uv)
     {
-        if(id>=300 && id<710) DivineArt.Draw(id-225,x,y,size,brightness);
-        else if(id>=100 && id<175) DivineArt.Draw(id-100,x,y,size,brightness);
-        else if(id>=0 && id<16) IconFinish.Draw(Atlas,UV(id),x,y,size,brightness);
-        else IconFinish.Draw(DivineArt.Emblem(id),new Rect(0,0,1,1),x,y,size,brightness);
+        if(id>=0 && id<16){uv=UV(id);return Atlas;}
+        uv=new Rect(0,0,1,1);
+        if(id>=300 && id<710)return DivineArt.Icon(id-225);
+        if(id>=100 && id<175)return DivineArt.Icon(id-100);
+        return DivineArt.Emblem(id);
+    }
+    internal static void Draw(int id,float x,float y,float size,float brightness=1)=>
+        IconFinish.Draw(Texture(id,out var uv),uv,x,y,size,brightness);
+}
+
+internal sealed partial class DivineArt
+{
+    // Distinct from the spell's own icon, which belongs to the adjacent
+    // action that keeps concentration (move daggers, traverse a gate, etc.).
+    static Texture2D brokenFocus,cancelCast;
+    internal static Texture2D StopIcon(bool casting){
+        ref var cached=ref (casting?ref cancelCast:ref brokenFocus);
+        if(cached)return cached;
+        var art=new DivineArt();
+        art.Background(Ruby);
+        if(casting)art.Tome();
+        else{
+            art.Ring(32,32,25,2,Rose);
+            art.Shape(Mint,32,8,50,32,32,56,14,32);
+            art.Shape(Teal,32,15,45,32,32,49,19,32);
+            art.Shape(Ink,32,19,42,32,32,45,22,32);
+            art.Star(14,14,5);
+            art.Star(50,50,5);
+        }
+        art.Shape(Ink,5,53,53,5,60,12,12,60);
+        art.Shape(Ruby,6,54,54,6,59,11,11,59);
+        art.Shape(Rose,6,54,54,6,57,9,9,57);
+        return cached=Texture(art.Bevel(),N);
     }
 }

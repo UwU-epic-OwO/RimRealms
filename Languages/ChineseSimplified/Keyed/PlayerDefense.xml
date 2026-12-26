@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_AutoPartyHastePolicy>保持静止，敌人或指定攻击的动物进入8 / 16 / {0}格范围时，优先对附近已征召的武职队友施放，否则对自己施放。不会打断现有专注。</RR_AutoPartyHastePolicy>
+  <RR_AutoCoverPolicy>可见敌人进入6 / 12 / 18格范围时施放。隐形或已有「朦胧术」「镜影术」保护时跳过。不会打断现有专注。</RR_AutoCoverPolicy>
+  <RR_AutoFalseLifePolicy>可见敌人进入6 / 12 / 18格范围时施放。已有临时生命值、隐形或受「朦胧术」「镜影术」保护时跳过。</RR_AutoFalseLifePolicy>
+  <RR_AutoPartyWard>6 / 12 / 18 格内有可见敌人时，若自身及周围 {0} 格内至少一名已征召的友军都需要此增益，则以自身为中心施法。</RR_AutoPartyWard>
+  <RR_GroupTriage>至少两名相距不超过 {0} 格的友军需要治疗。濒危或倒地 / 也包括流血或健康低于 70% / 任何可治疗的伤势。</RR_GroupTriage>
+</LanguageData>

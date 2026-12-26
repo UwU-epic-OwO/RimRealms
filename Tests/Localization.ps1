@@ -26,6 +26,24 @@ function Assert-TranslationPairs($module,$english,$chinese) {
     "PASS $module bilingual keys and arguments ($($english.Count))"
 }
 Assert-TranslationPairs Core $english $chinese
+$guide=Get-Content "$root/Source/UI/Guide.cs" -Raw
+$chapterBlock=[regex]::Match($guide,'(?s)string\[\] Chapters\s*=\s*\{([^}]+)\}').Groups[1].Value
+$chapters=[regex]::Matches($chapterBlock,'"([A-Za-z]+)"') | ForEach-Object { $_.Groups[1].Value }
+if(!$chapters -or ($chapters | Sort-Object -Unique).Count -ne $chapters.Count){throw 'Missing or duplicate guide chapter IDs'}
+foreach($id in $chapters){
+    $key="Keyed.RR_Guide_$id"
+    foreach($language in $english,$chinese){
+        if(!$language[$key]){throw "Missing guide title $id"}
+        $lines=$language[$key+'Text'] -split '\\n'
+        if($lines.Count -ne 6){throw "Expected three guide sections for $id"}
+        for($i=0;$i -lt $lines.Count;$i++){
+            if(!$lines[$i].Trim('#',' ').Length -or $lines[$i].StartsWith('#') -ne ($i%2 -eq 0)){
+                throw "Check guide heading and body in $id at line $i"
+            }
+        }
+    }
+}
+"PASS $($chapters.Count) bilingual guide chapters"
 $known=[Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
 foreach($key in $english.Keys){[void]$known.Add($key)}
 foreach($module in Get-ChildItem "$root/Addons" -Directory){

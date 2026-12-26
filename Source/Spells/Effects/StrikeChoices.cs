@@ -42,13 +42,13 @@ public sealed partial class OriginComp
         MoteMaker.ThrowText(body.DrawPos,body.Map,DisplayText.Get("Bound · one day"));
         return true;
     }
+    CombatAction ReleaseWeaponSpell(){
+        var page=Pages[DivineIndex(primedStrike)];
+        return new CombatAction{Id="endWeaponSpell",Name="Release "+page.name,Icon=page.icon,Kind=TrayKind.Spells,
+            Count="Armed · "+Remaining(primeUntil),Description="Dismiss this weapon blessing. The slot stays spent.",
+            CanAuto=false,Use=()=>primedStrike=null};
+    }
     IEnumerable<CombatAction> StrikeOptions(){
-        if(Primed){
-            var page=Pages[DivineIndex(primedStrike)];
-            yield return new CombatAction{Id="endWeaponSpell",Name="Release "+page.name,Icon=page.icon,Kind=TrayKind.Spells,
-                Count="Armed · "+Remaining(primeUntil),Description="Dismiss this weapon blessing. The slot stays spent.",
-                CanAuto=false,Use=()=>primedStrike=null};
-        }
         if(Caster.Faction==Faction.OfPlayer && (AvailablePage(DivineIndex("negativeFlood")) && Prepared("negativeFlood") ||
            AvailablePage(DivineIndex("fingerDeath")) && Prepared("fingerDeath"))){
             yield return new CombatAction{Id="bindVictims",Name="Bind the fallen",Kind=TrayKind.Spells,Icon=367,
@@ -73,9 +73,7 @@ public sealed partial class OriginComp
                 else if(t.Thing is Building)GenUI.DrawMouseAttachment(null,t.Thing.LabelCap.ToString());
             });
         }
-        void Creature()=>TargetSpell(id,new TargetingParameters{
-            canTargetPawns=true,canTargetBuildings=false,validator=t=>ManualTarget(id,t.Thing)
-        },t=>OrderCast(id,rank,t.Thing));
+        void Creature()=>TargetSpell(id,PrayerTargets(id),t=>OrderCast(id,rank,t.Thing));
         var choices=new List<FloatMenuOption>();
         if(id=="elementalism"){
             choices.Add(new("Air · push a foe",Creature));
@@ -94,7 +92,7 @@ public sealed partial class OriginComp
         if(!Caster.Spawned || !cell.InBounds(map) || cell.Fogged(map) || !Caster.Position.InHorDistOf(cell,StrikeRange(id)) ||
             !GenSight.LineOfSight(Caster.Position,cell,map,true))return false;
         if(id=="disintegrate")return mode=="breach" && cell.GetEdifice(map) is Building b &&
-            (b is Building_Door || b.def.defName=="Wall" || b.def.building?.isNaturalRock==true) &&
+            (b is Building_Door || b.def.IsWall || b.def.building?.isNaturalRock==true) &&
             b.def.useHitPoints && b.def.destroyable;
         if(id!="elementalism")return false;
         return mode switch{
@@ -105,13 +103,13 @@ public sealed partial class OriginComp
             _=>false
         };
     }
-    bool BeginSpecialStrike(string id,int rank,string mode,IntVec3 cell){
+    bool BeginSpecialStrike(string id,int rank,string mode,IntVec3 cell,bool adventurer=false){
         if(CastProblem(id,rank)!=null || !SpecialSite(id,mode,cell))return false;
         var s=Ledger;
         elementMode=mode;
         s.target=null;s.destination=cell;
         s.handItem=id=="disintegrate"?cell.GetEdifice(Caster.Map):null;
-        StartWarmup(id,rank,cell);
+        StartWarmup(id,rank,cell,adventurer:adventurer);
         return true;
     }
     bool ReleaseSpecialStrike(string id,int rank){

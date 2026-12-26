@@ -92,8 +92,8 @@ public sealed partial class OriginComp
            hit.Def.armorCategory?.defName is not ("Sharp" or "Blunt") || TypedResistance.IsSpellImpact(Caster,hit) ||
            hit.Instigator is not Pawn enemy || !enemy.HostileTo(Caster))return;
         if(TryField(Caster,ref hit) || HostileAdventurer)return;
-        foreach(var ally in Caster.Map.mapPawns.FreeColonistsSpawned)
-            if(ally!=Caster && ally.GetComp<OriginComp>() is { } other && other.TryField(Caster,ref hit))return;
+        foreach(var other in ReactionSources.For(Caster.Map).Psi)
+            if(other!=this && other.Caster.Map==Caster.Map && other.Caster.IsFreeColonist && other.TryField(Caster,ref hit))return;
     }
     bool TryField(Pawn target,ref DamageInfo hit){
         if(!PsiWarrior || reactionUntil>PowerTick || !Ready || !InSight(Caster,target,FieldRange))return false;
@@ -111,8 +111,8 @@ public sealed partial class OriginComp
         int Threshold()=>target.health.summaryHealth.SummaryHealthPercent switch{>=.7f=>1,>=.35f=>2,_=>3};
         if(Soulknife && melee && bladesEnabled && bladeDue<=PowerTick && Caster.equipment?.Primary==null && !HasForm){
             bladeDue=PowerTick+60;
+            SpellBursts.AccentAt(Signature.PsychicBlade,target,Caster);
             var result=SpellHit(target,"psychicBlade",new DamageInfo(DamageDefOf.Blunt,BladePower,.6f,-1,Caster));
-            Cue(BattleCue.Strike);
             if(!target.Spawned || target.Dead || target.Downed)return;
             if(Build.Rank(C.Rogue)>=17 && result.totalDamageDealt>0 && rendDue<=PowerTick &&
                target.stances?.stunner?.Stunned==false && target.GetComp<OriginComp>() is { } victim &&
@@ -120,13 +120,14 @@ public sealed partial class OriginComp
                 rendUntil=0;rendDue=PowerTick+720;
                 if(!victim.RollSave(Caster.thingIDNumber,Caster.LabelShort,Ability.INT,8+Proficiency+SaveMod(Ability.DEX),"Rend Mind"))
                     victim.ApplyControl(Condition.Stunned,180,Caster);
+                if(target.stances?.stunner?.Stunned==true)SpellBursts.AccentAt(Signature.Stun,target,audible:false);
             }
         }
         if(!PsiWarrior || strikeDue>PowerTick || !InSight(Caster,target,12) ||
            strikeUntil<=PowerTick && !(HostileAdventurer && AdventurerFoe(target)) && !Auto("psiStrike",Threshold(),LastPsi(6)) || !SpendPsi(6))return;
         strikeUntil=0;strikeDue=PowerTick+360;
+        SpellBursts.AccentAt(Signature.PsiStrike,target);
         SpellHit(target,"psiStrike",new DamageInfo(DamageDefOf.Blunt,StrikePower,.5f,-1,Caster));
         if(Fighter>=7 && adeptPush)MartialPush(target,Ability.INT,"Telekinetic Adept");
-        Cue(BattleCue.Impact);
     }
 }

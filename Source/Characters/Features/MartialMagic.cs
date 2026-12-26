@@ -62,8 +62,8 @@ public sealed partial class OriginComp
         thief.reactionUntil=PowerTick+360;
         thief.spellThiefDue=PowerTick+SlotDay;
         if(thief.spells?.Used(rank)>0)thief.spells.returns[rank].RemoveAt(0);
-        thief.Cue(BattleCue.Block);
-        MoteMaker.ThrowText(target.DrawPos,target.Map,DisplayText.Get("Spell Thief"));
+        SpellBursts.AccentAt(Signature.SpellThief,target,Caster);
+        thief.MartialLabel("Spell Thief");
         return true;
     }
 
@@ -110,12 +110,12 @@ public sealed partial class OriginComp
         if(build?.Rank(C.Paladin)>=2){
             bool armed=smiteEnd>PowerTick;
             yield return new CombatAction{
-                Id="paladinSmite",Name=armed?"Cancel Smite":"Paladin's Smite",Kind=TrayKind.Martial,
+                Id="paladinSmite",Name="Paladin's Smite",Kind=TrayKind.Martial,
                 Icon=127,CanAuto=true,CanReserve=true,Policy="Smite on melee hits with 3 / 2 / 1 slots left.",
                 Count=armed?Remaining(smiteEnd):$"R1  {SlotsLeft(1)}/{Capacity(1)}",
-                Disabled=armed?null:SmiteProblem(),
+                Disabled=armed?"Armed.":SmiteProblem(),
                 Description="Arm for 30 seconds. The next damaging melee weapon hit against a hostile pawn spends a rank 1 slot to deal 18 extra radiant damage, or 27 against Fiends and Undead.",
-                Use=()=>{if(smiteEnd>PowerTick)smiteEnd=0;else if(SmiteProblem()==null)smiteEnd=PowerTick+1800;}
+                Use=()=>{if(smiteEnd<=PowerTick && SmiteProblem()==null)smiteEnd=PowerTick+1800;}
             };
         }
     }
@@ -166,7 +166,7 @@ public sealed partial class OriginComp
             foreach(var ally in Caster.Map.mapPawns.SpawnedPawnsInFaction(Caster.Faction))
                 if(ally.Position.InHorDistOf(Caster.Position,4f) && ally.GetComp<OriginComp>() is OriginComp c)
                     c.holyEnd=Math.Max(c.holyEnd,PowerTick+360);
-        if(before==CombatFeedback.SoundSequence)Cue(BattleCue.Strike);
+        SpellBursts.AccentAt(Signature.Smite,target,audible:before==CombatFeedback.SoundSequence);
         SpellHit(target,"smite",new DamageInfo(RadiantDamage,SmitePower(target),.5f,-1,Caster));
     }
 }

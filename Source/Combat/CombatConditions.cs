@@ -115,8 +115,9 @@ public sealed partial class OriginComp
             foreach(var foe in c.PrayerEnemies(ally,12)){
                 if(foe==Caster || foe.GetComp<OriginComp>() is not OriginComp target || !target.CanInfluence(true))continue;
                 c.reactionUntil=PowerTick+360;
-                target.AffectMind(ally,true,180,8+c.Proficiency+c.SaveMod(Ability.WIS),"Beguiling Twist",false);
-                c.Cue(BattleCue.Focus);
+                if(target.AffectMind(ally,true,180,8+c.Proficiency+c.SaveMod(Ability.WIS),"Beguiling Twist",false))
+                    SpellBursts.AccentAt(Signature.Twist,foe,ally);
+                else SpellBursts.AccentAt(Signature.Mind,foe);
                 return;
             }
         }

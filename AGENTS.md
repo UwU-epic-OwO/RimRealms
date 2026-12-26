@@ -4,6 +4,7 @@ Before changing Core, read [Core architecture](Design/CoreArchitecture.md) and t
 
 ## Finish the whole player-facing change
 
+- Include the in-game guide in rule and UI reviews. Flag changed player steps for the guide maintainer, especially commands outside the sheet. Check both `Languages/*/Keyed/Guide.xml` files against the live feature. Chapter order and availability live in `Source/UI/Guide.cs`. Run the smoke build with `-rrguide` in a disposable autostart colony, then repeat with Chinese preferences and `-rrchinese`. Inspect the screenshots and `guide.txt`. Check optional chapters with and without their content.
 - Trace each rule change from the shared implementation to every explanation of it. Search by stable ID, English name, old wording and old numbers. Include commands, spellbook, planner, tooltips, stat reports, active effects, settings help, XML definitions and applicable modules. Derive values from the live rule where possible.
 - Update English and Simplified Chinese in the same change. Check formatted strings with real arguments, plurals, units, fallbacks and mixed-language fragments. Keep persistent identifiers independent of translated labels.
 - Run `Tests/Localization.ps1` and the relevant gameplay checks. Matching key counts cannot detect a stale rule or a missing translation for a composed string. For UI changes, inspect the affected screen in both languages and verify the test actually selected that language. Record untested paths explicitly.

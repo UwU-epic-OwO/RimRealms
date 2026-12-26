@@ -95,7 +95,7 @@ public sealed partial class OriginComp
             int index=DivineIndex(id);
             int rank=Pages[index].rank+(id=="shatter"?1:0);
             ProbeLoadout(id);
-            check(Prepared(id) && !AutomaticPrayer(id) && DivineArt.Icon(Pages[index].icon-100)!=null,"Manual blast "+id);
+            check(Prepared(id) && AutomaticPrayer(id) && Mode(id)==AutoMode.Off && DivineArt.Icon(Pages[index].icon-100)!=null,"Blast remains manual until explicitly enabled "+id);
             spells.returns[rank]?.Clear();
             var aim=id=="thunderwave"?GenRadial.RadialCellsAround(from,3,false).First(c=>GroundTarget(id,c) &&
                 BlastCells(id,c).All(q=>q.GetFirstPawn(map)==null)):far;

@@ -85,8 +85,10 @@ public sealed partial class OriginComp
         base.PostPostApplyDamage(dinfo,totalDamageDealt);
         if(totalDamageDealt>0)WakeFromControl();
         if(totalDamageDealt>0 && opportunitySource!=null && dinfo.Instigator==opportunitySource &&
-           !dinfo.Def.isRanged && !dinfo.Def.isExplosive)
+           !dinfo.Def.isRanged && !dinfo.Def.isExplosive){
             ApplyControl(Condition.Halted,120,opportunitySource);
+            if(Controlled(Condition.Halted))SpellBursts.AccentAt(Signature.Stop,Caster);
+        }
         if(totalDamageDealt>0 && dinfo.Instigator is Pawn attacker && attacker!=Caster &&
            dinfo.Def.armorCategory?.defName is "Sharp" or "Blunt" && dinfo.Weapon!=null && !dinfo.Def.isExplosive && !TypedResistance.IsSpellImpact(Caster,dinfo))
         {
@@ -148,7 +150,7 @@ public sealed partial class OriginComp
             RaiseProtection(GuardLayer.Shield);
             CombatFeedback.Play(BattleCue.Raise,Caster.DrawPos,Caster.Map,particles:false);
             lastWardSound=PowerTick;
-            MartialLabel($"Shield +{ShieldCapacity}");
+            MartialLabel($"Shield +{ShieldCapacity}",priority:true);
         }
         return true;
     }
@@ -157,8 +159,12 @@ public sealed partial class OriginComp
     // Existing wards were checked by Absorb. A new barrier must include this very impact.
     internal void ShieldHit(ref DamageInfo hit,ref bool absorbed,bool allowAuto)
     {
-        if (!allowAuto || absorbed || hit.Amount < 12 || !DirectImpact(hit) ||
-            !Auto("shield",ShieldMinimum(hit.Amount),LastCastUse("shield",1)) || !RaiseShield(hit.Amount)) return;
+        if (!allowAuto || absorbed || !DirectImpact(hit))return;
+        if(HostileAdventurer){
+            if(!RaidShieldTrigger(hit))return;
+        }else if(hit.Amount<12 || Mode("shield")==AutoMode.Off ||
+            !Auto("shield",ShieldMinimum(hit.Amount),LastCastUse("shield",1)))return;
+        if(!RaiseShield(hit.Amount))return;
         BlockImpact(ref hit,ref absorbed,ref spells.shield,"Shield");
     }
 
@@ -215,6 +221,10 @@ public sealed partial class OriginComp
         TargetSpell(id,PrayerTargets(id),t=>OrderCast(id,rank,t.Thing));
     }
     internal bool TryCast(bool ray,Pawn target) => BeginSpell(ray?"ray":"bolt",ray?2:0,target);
+    void ApplyMageArmor(){
+        armorUntil=PowerTick+15000;
+        Invalidate();
+    }
     internal bool TryArmor() => BeginSpell("armor",1);
 
     bool HasteTarget(Pawn p)=>VisiblePawn(p) && (p==Caster || Friendly(p) && p.RaceProps.Humanlike) &&
@@ -222,7 +232,7 @@ public sealed partial class OriginComp
     bool ArmorTarget(Pawn p)=>VisiblePawn(p) && RimDndMod.Included(p) && (p==Caster || Friendly(p) && p.RaceProps.Humanlike) &&
         p.GetComp<OriginComp>() is OriginComp target && !target.PlateProtection;
     bool ValidBuffRecipient(string id,Pawn target,bool automatic)=>
-        (id=="haste"?(!automatic || target==Caster) && HasteTarget(target):ArmorTarget(target)) &&
+        (id=="haste"?(!automatic || AutoHasteRecipient(target)) && HasteTarget(target):ArmorTarget(target)) &&
         InCastPosition(id,target);
     bool BeginSpell(string id,int rank,Pawn target=null,bool automatic=false,int remedy=-1,string form=null,bool adventurer=false,Thing objectTarget=null,IntVec3? aimCell=null)
     {
@@ -232,16 +242,21 @@ public sealed partial class OriginComp
             target??=Caster;
             if(!ValidBuffRecipient(id,target,automatic))return false;
         }
-        bool groundAttack=aimCell.HasValue && target==null && !automatic && !adventurer;
+        bool groundAttack=aimCell.HasValue && target==null && (!automatic || RaidField(id)) &&
+            (!adventurer || id=="meteorSwarm" || RaidField(id) || objectTarget is Building_Turret && StrikeProjectile(id));
         if(ProjectileAttack(id) && !automatic && !adventurer){
             if(objectTarget!=null){if(!ValidAttackObject(id,objectTarget))return false;}
             else if(target!=null){if(!ValidSpellTarget(target))return false;}
             else if(!groundAttack || !ValidAttackCell(id,aimCell.Value))return false;
         }
         if (CastProblem(id,rank,automatic:automatic || adventurer)!=null) return false;
+        var dummy=objectTarget as TrainingDummy;
+        bool practice=dummy!=null && PracticeSpell(id);
+        if(practice && (target!=null || automatic || adventurer || !PracticeTarget(id,dummy) ||
+            !InCastPosition(id,dummy)))return false;
         bool aimedStrike=groundAttack && StrikeGroundCast(id) && StrikePointValid(id,aimCell.Value);
         bool aimedControl=groundAttack && ControlGroundCast(id) && ControlPointValid(id,aimCell.Value);
-        if(DivineIndex(id)>=0 && !aimedStrike && !aimedControl){
+        if(DivineIndex(id)>=0 && !aimedStrike && !aimedControl && !practice){
             // Keep manual downed eligibility through the start of warmup as well as selection and release.
             if(!automatic && !adventurer && target?.Downed==true){
                 if(!ManualTarget(id,target) || !InCastPosition(id,target))return false;
@@ -262,8 +277,8 @@ public sealed partial class OriginComp
         s.destination=aimCell??IntVec3.Invalid;
         s.hostile=target!=null && target.HostileTo(Caster);
         bool quick=target!=null && CanWeave(id);
-        bool weave=target!=null && (automatic || adventurer || TouchCast(id) || id is "magicalSilence" or "rebuke" || quick) && WeaponRecovery;
-        LocalTargetInfo focus=groundAttack?aimCell.Value:target??Caster;
+        bool weave=(target!=null || aimedControl) && (automatic || adventurer || TouchCast(id) || id is "magicalSilence" or "rebuke" || quick) && WeaponRecovery;
+        LocalTargetInfo focus=groundAttack?aimCell.Value:objectTarget??target??Caster;
         StartWarmup(id,rank,focus,id is "bolt" or "ray"?BattleCue.Kindle:BattleCue.Focus,target,automatic,adventurer,weave,quick);
         return true;
     }
@@ -315,6 +330,8 @@ public sealed partial class OriginComp
         Pawn target = spells.target;
         Thing boltTarget=spells.objectTarget??(Thing)target;
         if(spells.aimedAtObject && spells.objectTarget==null){CancelCast();return false;}
+        if(spells.automatic && AutoArea(id) && (!Auto(id,1,CastSlots(id,rank)==0) ||
+            !SafeAutoArea(id,spells.destination))){CancelCast();return false;}
         if(spells.adventurerCast && !AdventurerCastValid(id,target)){CancelCast();return false;}
         if(id=="hand")return ReleaseHand();
         if(GroundSpell(id) || AreaPrayer(id) && target==null && spells.destination.IsValid)return ReleaseGround(id,rank);
@@ -338,8 +355,7 @@ public sealed partial class OriginComp
         {
             case "armor":
                 if(target?.GetComp<OriginComp>() is OriginComp armored){
-                    armored.armorUntil=PowerTick+15000;
-                    armored.Invalidate();
+                    armored.ApplyMageArmor();
                     armored.RaiseProtection(GuardLayer.Plate);
                     armored.MartialLabel("Mage Armor");
                 }
@@ -388,6 +404,6 @@ public sealed partial class OriginComp
         }
         Cue(ray?BattleCue.Ray:BattleCue.Cast);
         if (target is Pawn victim && victim.HostileTo(Caster)) MarkCombat(victim);
-        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get(ray?"Scorching Ray":"Fire Bolt"));
+        MartialLabel(ray?"Scorching Ray":"Fire Bolt");
     }
 }

@@ -18,6 +18,13 @@ public sealed partial class OriginComp
     bool AutoTarget(Pawn target) => ValidSpellTarget(target) && !target.Downed &&
         (target.HostileTo(Caster) || target == OrderedTarget() && target.Faction == null && target.RaceProps.Animal);
 
+    bool AttackingParty(Pawn p){
+        if(FightingUs(p))return true;
+        var foe=p.GetComp<OriginComp>();
+        return foe!=null && (foe.CastingSpell && (Friendly(foe.spells.target) || foe.spells.objectTarget?.Faction==Caster.Faction)
+            || Friendly(foe.held) || Friendly(foe.twinHeld));
+    }
+
     int nextThreatCheck;
     Pawn nearbyAttacker;
     Pawn EngagedTarget()
@@ -32,15 +39,16 @@ public sealed partial class OriginComp
         if(PowerTick>=nextThreatCheck){
             nextThreatCheck=PowerTick+30;
             nearbyAttacker=null;
-            int best=int.MaxValue;
+            int best=int.MaxValue,priority=int.MinValue;
             foreach(var p in Caster.Map.mapPawns.AllPawnsSpawned){
-                if(p==Caster || p.Faction==Caster.Faction || !FightingUs(p))continue;
-                int distance=Caster.Position.DistanceToSquared(p.Position);
-                if(distance>=best || !AutoTarget(p))continue;
-                nearbyAttacker=p;best=distance;
+                if(p==Caster || p.Faction==Caster.Faction || !p.Position.InHorDistOf(Caster.Position,ManualRange("bolt")) ||
+                    !AttackingParty(p))continue;
+                int value=SpellThreat(p,true),distance=Caster.Position.DistanceToSquared(p.Position);
+                if(value<priority || value==priority && distance>=best || !AutoTarget(p))continue;
+                nearbyAttacker=p;best=distance;priority=value;
             }
         }
-        return AutoTarget(nearbyAttacker) && FightingUs(nearbyAttacker)?nearbyAttacker:null;
+        return AutoTarget(nearbyAttacker) && AttackingParty(nearbyAttacker)?nearbyAttacker:null;
     }
 
     // Direct projectiles have no blast radius. Check nearby bystanders for secondary fire.
@@ -75,11 +83,13 @@ public sealed partial class OriginComp
         if(Caster.pather.Moving)return "Waiting for movement to stop";
         var target=EngagedTarget();
         if(target==null)return "Waiting for a visible target or attack order";
-        if(!Caster.Position.InHorDistOf(target.Position,AutoReach(action.Id)))return "Target beyond Auto range";
+        if(!AutoArea(action.Id) && !Caster.Position.InHorDistOf(target.Position,AutoReach(action.Id)))return "Target beyond Auto range";
         if(offense){
             if(action.CanReserve && Reserve(action.Id) && LastCastUse(action.Id,action.Rank))return "Holding the last slot";
             if(!FocusFree && Concentration(action.Id))return "RR_KeepFocus".Translate();
-            if(!DivineTarget(action.Id,target,true))return "Waiting for an eligible target in spell range";
+            if(AutoArea(action.Id)){
+                if(!SafeAutoArea(action.Id,target.Position))return "RR_AutoClusterWait".Translate();
+            }else if(!DivineTarget(action.Id,target,true))return "Waiting for an eligible target in spell range";
             return CastProblem(action.Id,action.Rank,automatic:true)??"Tracking "+target.LabelShortCap;
         }
         if(action.CanReserve && Reserve(action.Id) && LastCastUse("ray",action.Id=="ray"?2:int.Parse(action.Id.Substring(3))))
@@ -100,7 +110,7 @@ public sealed partial class OriginComp
         // The weapon recovered first. Hold only the remaining spell warmup.
         spells.weaving = false;
         if (spells.release > PowerTick)
-            Caster.stances.SetStance(spells.adventurerCast && GroundSpell(spells.cast)
+            Caster.stances.SetStance(spells.destination.IsValid && spells.target==null
                 ?new SpellWarmup(spells.release-PowerTick,Caster){focusTarg=spells.destination}
                 :new SpellWarmup(spells.release-PowerTick,spells.target));
         return true;
@@ -127,8 +137,6 @@ public sealed partial class OriginComp
 
         int danger = enemy.Position.InHorDistOf(Caster.Position,8f) ? 1 :
             enemy.Position.InHorDistOf(Caster.Position,16f) ? 2 : 3;
-        if (Auto("armor",danger) && (!Reserve("armor") || !LastCastUse("armor",1)) && BeginSpell("armor",1,null,true)) return;
-        if (Auto("haste",danger) && FocusFree && AvailablePage(4) && (!Reserve("haste") || !LastCastUse("haste",3)) && BeginSpell("haste",3,null,true)) return;
         if (Caster.WorkTagIsDisabled(WorkTags.Violent)) return;
         if (rays && AvailablePage(3))
             foreach (int rank in RayRanks)
@@ -152,30 +160,28 @@ public sealed partial class OriginComp
             Count=cost+" · "+(Warmup(id)/60f).ToString("0.##")+"s · "+Components(id),
             Disabled=CastProblem(id,rank),
             Description=DisplayText.Get(detail)+" "+RepeatText(id,rank)+" "+range,
-            Policy=buff?"RR_AutoWardPolicy".Translate(ManualRange("bolt")).ToString():
+            Policy=buff?WardPolicy(id):
                 SpellPolicy+" Can cast during weapon recovery. Avoids nearby allies.",
             Use=()=>AimSpell(id,rank)
         };
     }
 
-    // Menu audits can explicitly enumerate the entire book. The live tray
-    // requests prepared spells only, before building labels, costs and targets.
-    internal IEnumerable<CombatAction> SpellActions(bool preparedOnly=false,TrayKind? tray=null)
+    // Follow-ups belong to the effect already in play, even if preparation
+    // changes or the caster can no longer start another spell.
+    IEnumerable<CombatAction> SpellFollowUps()
     {
-        if (!HasBook) yield break;
         if (CastingSpell)
             yield return new CombatAction {
                 Id="cancelCast", Name="Cancel cast", Kind=TrayKind.Spells, Icon=FeatureArt.Book, CanAuto=false,
                 Count=CastName+" · "+Remaining(spells.release), Description="Stop casting and release the reserved slot.", Use=()=>CancelCast()
             };
-        if(tray!=TrayKind.Martial)
-            foreach(var entry in DivineActions(preparedOnly,tray))yield return entry;
         foreach(var action in BoonCommands())yield return action;
         if(ZoneFocused)yield return ZoneDismiss();
-        foreach(var action in StrikeOptions())yield return action;
+        if(Primed)yield return ReleaseWeaponSpell();
         if(StrikeFocused)yield return StrikeDismiss();
         if(ControlFocused)yield return ControlDismiss();
-        if(formFocus!=null)yield return new CombatAction{
+        // A self-transformation already has the Revert command.
+        if(formFocus!=null && !(formFocus==Caster && CanDismissForm))yield return new CombatAction{
             Id="endFormFocus",Name="End "+FormSpellName,Kind=TrayKind.Spells,Icon=Pages[DivineIndex(formSpell)].icon,CanAuto=false,
             Count=formFocus.LabelShort+" · "+Remaining(formDeadline),Description="Release concentration and restore the creature’s original shape.",Use=EndFormFocus
         };
@@ -198,7 +204,17 @@ public sealed partial class OriginComp
                 Id="endHaste", Name="End Haste", Kind=TrayKind.Spells, Icon=FeatureArt.Haste, CanAuto=false,
                 Count=Remaining(spells.hasteUntil), Description="End concentration now, ending Haste on its beneficiary. The spent slot stays spent.", Use=EndConcentration
             };
+    }
+
+    // Menu audits can explicitly enumerate the entire book. The live tray
+    // requests prepared spells only, before building labels, costs and targets.
+    internal IEnumerable<CombatAction> SpellActions(bool preparedOnly=false,TrayKind? tray=null)
+    {
+        if (!HasBook) yield break;
+        if(tray!=TrayKind.Martial)
+            foreach(var entry in DivineActions(preparedOnly,tray))yield return entry;
         bool showSpells=tray==null || tray==TrayKind.Spells;
+        if(showSpells)foreach(var action in StrikeOptions())yield return action;
         if(showSpells && AvailablePage(0) && (!preparedOnly || Prepared("bolt"))){
             bool inherited=LineageSpell("bolt"),featBolt=Initiated("bolt");
             var bolt = SpellCommand("bolt","Fire Bolt",FeatureArt.Bolt,0,

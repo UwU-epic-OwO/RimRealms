@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <RRText_MartialFinish_0>After missing a foe, your next weapon hit against that foe within 6 seconds deals 25% more damage.</RRText_MartialFinish_0>
-  <RRText_MartialFinish_1>Inspect a visible enemy within 16 cells to learn its current health, resistances and immunities.</RRText_MartialFinish_1>
+  <RRText_MartialFinish_1>Inspect a visible enemy within 16 cells to learn its health, resistances and immunities. Reveal its subclass, feats and prepared spells in the Attributes tab.</RRText_MartialFinish_1>
   <RRText_MartialFinish_2>When out of Superiority Dice, use a d6 for Parry or Precision Attack once every 30 seconds.</RRText_MartialFinish_2>
   <RRText_MartialFinish_3>Within 6 seconds after Action Surge, teleport once to a safe, visible cell within 8 cells.</RRText_MartialFinish_3>
   <RRText_MartialFinish_4>Psionic Strike can push its target up to 2 cells away. A Strength save against your Intelligence negates the push.</RRText_MartialFinish_4>

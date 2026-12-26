@@ -35,7 +35,7 @@ public sealed partial class OriginComp
             .Take(Fighter>=15?6:3).ToArray();
         foreach(var p in allies)
             if(surge)p.GetComp<OriginComp>().GrantTemp(Fighter>=18?24:12,"Inspiring Surge",PowerTick+1800);
-            else HealWounds(p,Fighter);
+            else if(HealWounds(p,Fighter))SpellBursts.RestoreAt(p,"rallyingCry",Caster,false);
     }
 
     // Automatic follow-up attacks respect the same concealment as ordinary target searches.

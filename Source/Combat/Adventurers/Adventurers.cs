@@ -40,6 +40,8 @@ public sealed partial class OriginComp
         }
         PrepareAdventurer(path);
         Invalidate();
+        raidArmorPending=PreparedForArrival(path);
+        if(raidArmorPending && Caster.Spawned)PrepareRaidArmor();
         return true;
     }
 

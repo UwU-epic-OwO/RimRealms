@@ -134,7 +134,7 @@ public sealed partial class OriginComp
         countering=true;
         try{
             Cue(BattleCue.Strike);
-            MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("Retaliation"));
+            MartialLabel("Retaliation");
             foe.TakeDamage(new DamageInfo(DamageDefOf.Blunt,18,.35f,-1,Caster));
         }finally{countering=false;}
     }

@@ -46,6 +46,7 @@ The production build compiles the C# files under `Source` recursively in filenam
 - `PersistentFields` and `FieldArt` use the occupied cells and lifetime of existing spells. `PassageSigns` marks successful arrivals, departures and dismissals. Group movement shares one sound. `MartialMotion` handles short exchanges and reserves audio for defensive reactions.
 - `MeteorFlights` owns pending gameplay and saves it. Each actual landing requests its own impact sound. Never schedule the entire barrage as an audio track. Regenerate the local assets with `Tools/AreaSounds.py`, `Tools/MeteorSounds.py`, `Tools/SchoolSounds.py` and `Tools/StatusSounds.py` when changing their synthesis.
 - `ConditionSigns` reads the caster’s focus and the recipient’s actual effect independently. `DefenseMotion` draws armor, wards, timed Shield and temporary HP as separate layers. `SignatureMotion` receives committed support and technique events. Keep all three transient. Use the shared caption stack for fast combat feedback.
+- For colony magic, pass the changed cells to `WorkSigns`, the actual patients to `RestorationSigns` and the recipients of each boon to `SupportSigns`. Give the first visible recipient the group sound. `OracleSigns` distinguishes a search area from the positions of confirmed matches. Keep discovery, resistance and revival decisions in the spell resolver. Regenerate individual cues with `python Tools/StatusSounds.py Sprout RaiseWall Rebirth Oracle`.
 - Leave poses and weapons to the animation provider. `MeleeAppearance` binds optional renderer methods once and disables unavailable adapters. Where another mod draws the swing, shorten the accent, track a small local offset and suppress overlays during a captured execution. Leave attack selection, recovery, damage rolls and job ownership to gameplay.
 - `MotionTrail` checks the movement state in one place. A second gate in the caller can prevent the first sample from ever being taken. A paused capture that advances the simulation must sample the path root in the test harness. Never reset tweeners to force movement in the player build.
 
@@ -60,14 +61,19 @@ Run `Build.ps1` for the player DLL, `Build.ps1 -Smoke` for the isolated probe an
 | Switch alongside `-rimdndclass` | Coverage |
 | --- | --- |
 | `-rrguild` | [Guild save sequence and focused switches](GuildQuests.md#persistence-and-verification) for offers, sites, return, settlement and magic items |
-| `-rrsupport` | Training dummy impacts, practice orders and sleep disturbances from Unseen Servant versus other pawns |
+| `-rrsupport` | Build preset round trips, multiclass choices, spell grants, automatic advancement and invalid-plan handling, training dummy impacts, practice orders and sleep disturbances from Unseen Servant versus other pawns |
+| `-rrsheets -rrplans` | Start from a colony with no plans. Save BuildPlan with one earned level, queued choices, auto-leveling and a named preset. Capture the route, ability points, spell priorities and next-level draft. |
+| `-rrsheets -rrplans -rimdndreload` | Use BuildPlan as the starting save. Check the independent preset, pawn plan, XP and origin. For a cross-language test, change the profile to Simplified Chinese and include `-rrchinese`. |
+| `-rrmigrate` | Use a copy of the older `-rrrecruitpersist -rrslave` fixture, with RecruitCheck.rws as Saves/autostart.rws and its original recruitCheck.txt in the profile root. Check all three characters against that record. Add a named colony preset and save Migration050. |
+| `-rrmigrate -rimdndreload` | Start from Migration050 in a separate profile. Keep the original recruitCheck.txt. Check old identities, XP, abilities, recruitment and magic alongside the newly saved preset. |
+| `-rryears -rimdndreload` | Load a copy of a two-map endurance checkpoint and its original .witness as Saves/autostart.rws and Saves/autostart.rws.witness. Compare the tick and player records without extending the simulation. |
 | `-rrcooldowns` | Automation, shared reactions, Pact slot rank and interleaving attacks with spells. Look for any `FAIL` line across the complete log. |
 | `-rrsheets` | Health list, Mage Armor, movement breakdown, Vanilla and Glacier screenshots. Run again with the profile’s `Prefs.xml` set to `ChineseSimplified (简体中文)` and add `-rrchinese` to assert the actual translations. |
 | `-rrsheets -rrhealthlayout` | Active effects on the Health tab, long injury list, collapse, scrolling and switching pawns. With Nice Health Tab enabled add `-rrnice` for its new, legacy and original layouts. Test either load order and use `-rrchinese` for a Chinese profile. |
 | `-rrgeometry` | Ordered footprints, walls and edges, moving zones, projection cleanup, classless hearing, spell inventory TSV and tray parity |
 | `-rrduel -rrcontact` | Native melee swings with Parry armed, then a Monk with Flurry active. Read the contact log, since a swing alone can miss. |
 | `-rrmartialav` | Controlled sparring, actor poses, alternating SMYH fists, armed guard, grip recovery, crowded feedback, native rifle deflection and melee counter outside CE |
-| `-rrstatus` | 18 defensive, condition, support and movement scenes. Add `-rrsignatures` to start at Action Surge. The probe records cue requests by simulation tick in sound.txt. |
+| `-rrstatus` | 30 defensive, condition, support, movement and signature scenes. Add `-rrsignatures` to start at Action Surge. The probe records cue requests by simulation tick in sound.txt. |
 | `-rrduel` | Two steel longswords. Observe native verb launches, timing and the actual outcome. A miss is legal. |
 | `-rrfocuspair` | Write FocusPair with two pawns, shared Haste, armor, a ward and temporary HP. Use the same probe on the earlier source tree to test an upgrade. |
 | `-rrfocuspair -rimdndreload` | Load a copy of FocusPair as the starting save and verify ownership, payment and ending concentration. |
@@ -78,6 +84,21 @@ Run `Build.ps1` for the player DLL, `Build.ps1 -Smoke` for the isolated probe an
 | `-rrgeosave -rimdndreload` | Load a copy of GeoCheck as the starting save and verify one release and continued pulses |
 | `-rrgeoperf` | Same 20 idle pawns before and after class assignment, plus repeated radius-seven previews |
 | `-rrfixes`, `-rrbalance`, `-rrspellinterface` | Run separately for actual combat, resource and interaction regressions |
+| `-rrpilot -rrrays` | Seven separate casts on the practice target, including a walking touch attack. Check each launch, impact count, sound and recovery. |
+| `-rrpilot -rrinspection` | Select a hostile specialist. Compare the summary, locked tab, global reveal and individual scouting. Repeat with `-rrchinese` in a Chinese profile. |
+| `-rrraidmagic` | Test hostile target choice, step destinations, ally reservations, wall breaches, combatant status and late cancellation. The CE run also places an actual embrasure. |
+| `-rrraidmagic -rrraidresume` | Save RaidResume050 during a legal Power Word Kill warmup. Start a fresh profile with a copy as Saves/autostart.rws and add `-rimdndreload`. Verify the siege role, contact and decision timers, target and single slot payment. |
+| `-rrraids -rrraidseeds` | Exercise 56 small incident seeds. Add `-rrraidbaseline` in a separate profile to disable upgrades. Compare generator points, group counts and actual arrivals by seed. The ordinary `-rrraids` run must still pass at all sizes. |
+| `-rrmagefight -rrlive` | Let the normal game loop advance the turret battle. Never force a hit or reset the visual root in this mode. Compare the trace against the paused `-rrline` probe and a stationary `-rrstatic` target. Add `-rrstaletween` to a paused line trial only to reproduce stale collision bounds as a negative control. |
+| `-rrreview` | Normal-speed 8 vs 8 with three opening orders, then real casts and weapon jobs. The test writes numbered frames and wall-clock and simulation timestamps to frames.tsv. Use a fresh disposable profile for each run. Add `-rrnocapture` for a log-only run. |
+| `-rrreview -rrbox` | Without CE, verify an ordinary nonbreaching wizard can path through the double bend to four shotguns and three turrets. Record first sight, shots, spells, losses and entry. |
+| `-rrreview -rrcorner` | With CE, place a manned KPV at a right angle behind an embrasure. Verify sight to the weapon and solid cover for its operator. Compare a 23-cell start with `-rrclose` at 17 cells. Log belt use, gun health and mage actions. |
+| `-rrreview -rrphase` | Walk a drafted Wizard up to a sealed room, reject a blocked and a distant destination, cross twice with Ethereal Step and check the next movement order. Run with and without CE. |
+| `-rrreview -rrtriage` | Set up a drafted Cleric with automation paused. Run the divine healing checks including simultaneous treatment of two wounds. |
+| `-rrreview -rrcolonychecks` | Exercise healing, failed cures, prosthetics and resurrection, then undraft for fabrication. Check divination, lighting, walls and boons. |
+| `-rrreview` with `-rrworkfilm`, `-rrmercyfilm` or `-rromensfilm` | Use a separate disposable colony per scene. Match the effect count and release sound to real crops, panels, patients or scan results. Arcane Eye opens a report which the test dismisses to resume time. Add `-rrnocapture` for logs only. |
+| `-rrmagefight` | Observe a level 20 Evoker against a pursuing Rogue and then a line of three turrets and riflemen. Add `-rrfortress` for seven turrets and six level 16 Champion snipers. Count shots and read the trace for releases, interrupts and remaining defenses. |
+| `-rrraidperf -rrfixed` | Repeat sight checks and synthetic damage hooks on the same 130 pawns at a fixed tick. Compare the three samples and allocation counts, then run the live tick test separately. |
 | `-rrraidperf` | 30 defenders and 100 attackers. Add `-rrordinary` to remove classes from both armies while keeping Core loaded |
 
 For the separate ColonyLab profile use `-rrbench -rrsteady`. It warms up for 14,400 ticks, then measures eight consecutive batches of 3,000 ticks. Compare independent launches with identical saves. Read `bench.txt` and check the loaded mod count, starting tick, pawns, batch sizes and completion. Treat single-run timing differences as estimates.

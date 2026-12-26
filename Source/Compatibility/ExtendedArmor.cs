@@ -58,7 +58,7 @@ internal static class ExtendedArmor
     internal static Apparel Shell=>shell??=(Apparel)ThingMaker.MakeThing(ThingDef.Named("Apparel_PlateArmor"),ThingDefOf.Steel);
     static bool ProtectShell(Thing __4)=>shell==null || !ReferenceEquals(__4,shell);
     internal static float Skin(Pawn pawn,StatDef stat,BodyPartRecord part)=>
-        Barkskin.Floor(pawn,part,stat,Natural(pawn,stat,part),true);
+        pawn is PracticeTorso torso?torso.Rating(stat):Barkskin.Floor(pawn,part,stat,Natural(pawn,stat,part),true);
     internal static float Coverage(Apparel item,StatDef stat,BodyPartRecord part)=>Partial(item,stat,part);
     internal static List<Apparel> Kit(List<Apparel> worn,Pawn pawn,BodyPartRecord part,StatDef stat,bool ambient){
         if(!Enabled || part==null || stat==null || pawn?.GetComp<OriginComp>()?.PlateProtection!=true ||
@@ -102,9 +102,14 @@ internal static class ExtendedArmor
         bool direct=original.Name=="GetAfterArmorDamage";
         var worn=AccessTools.PropertyGetter(typeof(Pawn_ApparelTracker),nameof(Pawn_ApparelTracker.WornApparel));
         var penetration=AccessTools.PropertyGetter(typeof(DamageInfo),nameof(DamageInfo.ArmorPenetrationInt));
+        var damage=AccessTools.Method(typeof(Thing),nameof(Thing.TakeDamage),new[]{typeof(DamageInfo)});
         int lists=0;
         bool scaled=false;
         foreach(var op in Barkskin.ArmorPass(instructions,direct?2:4,direct?Natural?.Method:null)){
+            if(direct && op.Calls(damage)){
+                op.opcode=OpCodes.Call;
+                op.operand=AccessTools.Method(typeof(PracticeTorso),nameof(PracticeTorso.Secondary));
+            }
             yield return op;
             if(op.Calls(worn)){
                 lists++;

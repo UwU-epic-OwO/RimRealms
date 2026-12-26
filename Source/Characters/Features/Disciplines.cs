@@ -36,9 +36,11 @@ public sealed partial class OriginComp
     bool ShadowStep(IntVec3 cell){
         if(!PathIs(C.Monk,6,"Warrior of Shadow") || !ShadowCell(cell))return false;
         shadowReady=PowerTick+(build.Rank(C.Monk)>=11?180:360);
-        Transport(Caster,cell,!HostileAdventurer);
+        // A master may be hidden on arrival. Always respect the new cloak.
+        SpellBursts.Manifest(Caster,"shadowStep",closing:true);
+        DragonRiding.Teleport(Caster,cell,!HostileAdventurer);
         CloakAfterStep();
-        Cue(BattleCue.Dash);
+        SpellBursts.Manifest(Caster,"shadowStep",audible:false);
         return true;
     }
     bool UseUltimateMercy(Pawn target){
@@ -48,7 +50,7 @@ public sealed partial class OriginComp
         SpendCharge("focus",HandCapacity,5);
         SpendCharge("ultimateMercy",1);
         handHealReady=PowerTick+360;
-        Cue(BattleCue.Heal);
+        SpellBursts.AccentAt(Signature.Hands,target,Caster);
         return true;
     }
     ThingWithComps bondedBlade;
@@ -149,7 +151,8 @@ public sealed partial class OriginComp
         SafeCell(cell) && ShadowDark(cell) && GenSight.LineOfSight(Caster.Position,cell,Caster.Map,true);
     bool BurstTarget(Pawn p)=>ValidMartialUser && !CastingSpell && TrainedElement && build.Rank(C.Monk)>=6 &&
         burstReady<=PowerTick && p!=null && MartialEnemy(p,12) && InSight(Caster,p,12);
-    IEnumerable<Pawn> BurstVictims(IntVec3 center)=>GenRadial.RadialDistinctThingsAround(center,Caster.Map,3,true)
+    const int ElementBurstRadius=3;
+    IEnumerable<Pawn> BurstVictims(IntVec3 center)=>GenRadial.RadialDistinctThingsAround(center,Caster.Map,ElementBurstRadius,true)
         .OfType<Pawn>().Where(x=>x.HostileTo(Caster) && !x.Downed && !x.Dead &&
             (center==x.Position || GenSight.LineOfSight(center,x.Position,Caster.Map,true)));
     bool AutoBurst(){
@@ -168,7 +171,7 @@ public sealed partial class OriginComp
         burstReady=PowerTick+360;
         var center=p.Position;
         int power=12+build.Rank(C.Monk);
-        Cue(BattleCue.Strike);
+        SpellBursts.TechniqueArea(Caster,"elementBurst",center,ElementBurstRadius,elementIndex);
         foreach(var foe in BurstVictims(center).ToArray()){
             int dealt=SaveDamage(foe,Ability.DEX,power,DisciplineSave(foe,Ability.DEX,"Elemental Burst"));
             if(dealt>0)PrayerHit(foe,"elementBurst",ElementWound,dealt);
@@ -187,13 +190,18 @@ public sealed partial class OriginComp
             GenSpawn.Spawn(bondedBlade,source,Caster.Map);
             return false;
         }
-        Cue(BattleCue.Dash);
+        SpellBursts.Cross(Caster.Map,source,bondedBlade.Position,"warBond",true);
         return true;
     }
     internal bool ConcealedAssassin=>disguiseUntil>PowerTick && Caster.LastAttackTargetTick<=disguiseStart &&
         !CastingSpell && Ready && PathIs(C.Rogue,9,"Assassin");
     internal bool FastHandsActive=>Active && !LostTraining && PathIs(C.Rogue,3,"Thief");
 
+    CombatAction RecallAction()=>new(){
+        Id="recallWeapon",Name="Recall Weapon",Icon=FeatureArt.Style,Kind=TrayKind.Martial,CanAuto=false,
+        Description="RR_RecallWeaponAction".Translate().ToString(),Count=bondedBlade.LabelCap.ToString(),
+        Disabled=!ValidMartialUser || CastingSpell?"Unavailable":null,Use=()=>ReturnBond()
+    };
     IEnumerable<CombatAction> Disciplines(){
         CombatAction Button(string id,string name,int icon,string text,string count,string disabled,Action use)=>new(){
             Id=id,Name=name,Icon=icon,Description=text,Count=count,Disabled=disabled,Use=use,Kind=TrayKind.Martial,
@@ -219,14 +227,12 @@ public sealed partial class OriginComp
                 PsychicHidden?Remaining(psychicVeilEnd):left+"/1",unavailable??(left==0?ChargeForecast("psychicVeil"):null),
                 ()=>UsePsychicVeil());
         }
-        if(BondMaster){
+        if(BondMaster && !Recallable){
             var equipped=Caster.equipment?.Primary;
-            bool recall=Recallable;
-            yield return Button("warBond",recall?"Recall Weapon":PactBlade?"Pact of the Blade":"War Bond",FeatureArt.Style,
+            yield return Button("warBond",PactBlade?"Pact of the Blade":"War Bond",FeatureArt.Style,
                 "Bind your equipped weapon. Recall it to the ground beside you if dropped on this map. Held, reserved or burning weapons cannot return.\nBound weapon   ·   "+(bondedBlade?.LabelCap.ToString()??"None"),
-                recall?"Recall":equipped==bondedBlade && equipped!=null?"Bound":"Bind",unavailable??(recall?null:equipped==null?"Equip a weapon first":equipped==bondedBlade?"Already bound":null),()=>{
-                    if(recall){ReturnBond();return;}
-                    if(equipped!=null && Caster.equipment?.Primary==equipped){bondedBlade=equipped;Cue(BattleCue.Focus);}
+                equipped==bondedBlade && equipped!=null?"Bound":"Bind",unavailable??(equipped==null?"Equip a weapon first":equipped==bondedBlade?"Already bound":null),()=>{
+                    if(!Recallable && equipped!=null && Caster.equipment?.Primary==equipped){bondedBlade=equipped;Cue(BattleCue.Focus);}
                 });
         }
         if(build.Rank(C.Rogue)>=3)yield return Button("steadyAim","Steady Aim",FeatureArt.Ray,
@@ -269,7 +275,7 @@ public sealed partial class OriginComp
             yield return Button("quiveringPalm","Quivering Palm",FeatureArt.Attack,
                 "Arm for 6s. Spend 4 Focus on your next melee hit. After 3s the marked foe takes 56 force damage on this map. Constitution halves. Recovers in 6s.",
                 palmArmed>PowerTick?"Armed":palmReady>PowerTick?Remaining(palmReady):Charges("focus",HeroCapacity(C.Monk))+" Focus",
-                unavailable??(palmReady>PowerTick?"Recovering":palmArmed<=PowerTick && Charges("focus",HeroCapacity(C.Monk))<4?"Requires 4 Focus":null),
-                ()=>palmArmed=palmArmed>PowerTick?0:PowerTick+360);
+                unavailable??(palmReady>PowerTick?"Recovering":palmArmed>PowerTick?"Armed.":Charges("focus",HeroCapacity(C.Monk))<4?"Requires 4 Focus":null),
+                ()=>{if(palmArmed<=PowerTick)palmArmed=PowerTick+360;});
     }
 }

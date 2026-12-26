@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_VisitorShow>始终显示访客和敌人的完整职业信息</RR_VisitorShow>
+  <RRHelp_showVisitorBuilds>选中访客、囚犯或敌人时，即可看到其职业和等级。开启后，无需侦察即可在属性页查看子职业、专长和已准备的法术。关闭后，殖民地通过知敌、秘法眼、锐耳术／鹰眼术、通晓传奇或探知术获取的信息仍会保留。</RRHelp_showVisitorBuilds>
+  <RR_VisitorDetails>职业详情</RR_VisitorDetails>
+  <RR_VisitorHint>对视野内的敌人使用知敌，或用秘法眼、锐耳术／鹰眼术、通晓传奇或探知术侦察这名冒险者。殖民地会记住所获得的职业信息。也可在「世界规则」的「世界与生物」中开启完整职业信息显示。</RR_VisitorHint>
+  <RR_VisitorKnown>查看这名冒险者的子职业、专长和已准备的法术。将鼠标悬停在专长或法术上可查看效果。</RR_VisitorKnown>
+  <RR_VisitorClasses>职业与子职业</RR_VisitorClasses>
+  <RR_VisitorFeats>专长与恩惠</RR_VisitorFeats>
+  <RR_VisitorSpells>已准备的法术与戏法</RR_VisitorSpells>
+</LanguageData>

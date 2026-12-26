@@ -17,10 +17,11 @@ public sealed partial class OriginComp
     void Respond(Motion kind,Thing source=null,bool audible=true,bool glancing=false)=>
         SpellBursts.MotionAt(kind,Caster,source,audible,glancing);
     void Contact(Motion kind,Pawn victim)=>SpellBursts.MotionAt(kind,victim,Caster);
-    void MartialLabel(string text,Color? tint=null){
+    void MartialLabel(string text,Color? tint=null,bool priority=false){
         if(!ShowMotion || WorldRendererUtility.WorldRendered ||
            !Find.CameraDriver.CurrentViewRect.ExpandedBy(1).Contains(Caster.Position))return;
-        Caster.Map.GetComponent<SpellBursts>().Caption(Caster,DisplayText.Get(text),tint);
+        // Colored rolls and concentration warnings go before routine hit riders.
+        Caster.Map.GetComponent<SpellBursts>().Caption(Caster,DisplayText.Get(text),tint,priority || tint.HasValue);
     }
 }
 
@@ -29,16 +30,35 @@ public sealed partial class SpellBursts
     // Arrange short combat messages in screen space. World-space motes overlap
     // at low zoom, and their independent drift can cross even at high zoom.
     const int CaptionLimit=24, CaptionTicks=84;
-    readonly record struct Note(Pawn Subject,Vector3 Position,string Text,int Tick,Color? Tint=null);
+    readonly record struct Note(Pawn Subject,Vector3 Position,string Text,int Tick,Color? Tint=null,bool Priority=false);
+    readonly record struct Anchor(int PawnId,Vector2 At);
     readonly List<Note> notes=new();
     Rect[] occupied;
+    Anchor[] anchors;
 
-    internal void Caption(Pawn pawn,string text,Color? tint=null){
+    internal void Caption(Pawn pawn,string text,Color? tint=null,bool priority=false){
         int now=GenTicks.TicksGame;
-        for(int i=notes.Count-1;i>=0 && now-notes[i].Tick<=6;i--)
-            if(notes[i].Subject==pawn && notes[i].Text==text)return;
-        if(notes.Count==CaptionLimit)notes.RemoveAt(0);
-        notes.Add(new(pawn,pawn.DrawPos,text,now,tint));
+        for(int i=notes.Count-1;i>=0 && now-notes[i].Tick<=30;i--)
+            if(notes[i].Subject==pawn && notes[i].Text==text && (notes[i].Priority || !priority))return;
+        if(notes.Count==CaptionLimit){
+            int discard=0;
+            while(discard<notes.Count && notes[discard].Priority)discard++;
+            if(discard==notes.Count && !priority)return;
+            notes.RemoveAt(discard==notes.Count?0:discard);
+        }
+        notes.Add(new(pawn,pawn.DrawPos,text,now,tint,priority));
+    }
+
+    // A single pawn can have several riders on one attack. Keep a second
+    // line for important outcomes and leave space for native combat motes.
+    static bool RoomForCaption(Anchor[] visible,int count,int id,Vector2 point,bool priority){
+        int same=0,near=0;
+        for(int i=0;i<count;i++){
+            if(visible[i].PawnId==id && ++same>=(priority?2:1))return false;
+            var delta=visible[i].At-point;
+            if(Mathf.Abs(delta.x)<90 && Mathf.Abs(delta.y)<58 && ++near>=(priority?4:2))return false;
+        }
+        return true;
     }
 
     static bool PlaceCaption(Rect[] used,int count,ref Rect cell){
@@ -63,21 +83,25 @@ public sealed partial class SpellBursts
             Text.Anchor=TextAnchor.MiddleCenter;
             int count=0;
             occupied??=new Rect[CaptionLimit];
+            anchors??=new Anchor[CaptionLimit];
+            for(int pass=0;pass<2;pass++)
             for(int i=notes.Count-1;i>=0;i--){
                 var n=notes[i];
+                if(n.Priority!=(pass==0))continue;
                 int age=GenTicks.TicksGame-n.Tick;
                 if(age<0 || age>=CaptionTicks || n.Subject.Map!=map || MeleeAppearance.Captured(n.Subject) ||
                     n.Subject.GetComp<OriginComp>()?.ShowMotion!=true || n.Position.ToIntVec3().Fogged(map))continue;
                 var point=UI.MapToUIPosition(n.Position);
                 if(point.x<0 || point.x>UI.screenWidth || point.y<0 || point.y>UI.screenHeight)continue;
+                if(!RoomForCaption(anchors,count,n.Subject.thingIDNumber,point,n.Priority))continue;
                 var size=Text.CalcSize(n.Text);
                 float width=size.x+8,height=size.y+2;
                 // Keep room for the focus diamond and native headgear at high zoom.
-                float top=UI.MapToUIPosition(n.Position+Vector3.forward*1.36f).y;
+                float top=UI.MapToUIPosition(n.Position+Vector3.forward*1.62f).y;
                 var r=new Rect(Mathf.Clamp(point.x-width*.5f,0,UI.screenWidth-width),
-                    Mathf.Min(top,point.y-22)-height-age*.12f,width,height);
+                    Mathf.Min(top,point.y-32)-height-age*.12f,width,height);
                 if(!PlaceCaption(occupied,count,ref r))continue;
-                count++;
+                anchors[count++]=new(n.Subject.thingIDNumber,point);
                 float alpha=Mathf.Clamp01((CaptionTicks-age)/30f);
                 Widgets.DrawBoxSolid(r,new Color(.05f,.04f,.03f,.68f*alpha));
                 var tint=n.Tint??new Color(1,.95f,.82f);

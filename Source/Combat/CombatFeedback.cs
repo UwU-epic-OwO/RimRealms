@@ -21,7 +21,7 @@ public sealed partial class OriginComp
     }
 }
 
-internal enum BattleCue { Focus,Kindle,Cast,Impact,Raise,Block,Break,Guard,Parry,Strike,Dash,Grace,Heal,Fury,Haste,Release,Frost,Storm,Venom,Forge,Creation,Freeze,Resume,Detonate,Curse,Prism,Ray,Refraction,IceDouble,ClockTick,ClockTock,Thunder,Drone,Reap,Vision,Exhale,Gale,FireStorm,Descent,FlameStrike,Dawn,Sunburst,Infall,Bombardment,Slip,Bind,Turn,Ambush,Hammer,Roar,Flurry,Unfold,Glimpse,Undertone,Temper,MeteorShard,Shackle,Drag,Sever,Inspire,Discord,Flare,Recover }
+internal enum BattleCue { Focus,Kindle,Cast,Impact,Raise,Block,Break,Guard,Parry,Strike,Dash,Grace,Heal,Fury,Haste,Release,Frost,Storm,Venom,Forge,Creation,Freeze,Resume,Detonate,Curse,Prism,Ray,Refraction,IceDouble,ClockTick,ClockTock,Thunder,Drone,Reap,Vision,Exhale,Gale,FireStorm,Descent,FlameStrike,Dawn,Sunburst,Infall,Bombardment,Slip,Bind,Turn,Ambush,Hammer,Roar,Flurry,Unfold,Glimpse,Undertone,Temper,MeteorShard,Shackle,Drag,Sever,Inspire,Discord,Flare,Recover,Volley,Rend,Voltage,Knell,Rebirth,Sprout,RaiseWall,Oracle }
 
 // No gameplay timers or charges live here. Each cue uses Core assets, including on a DLC-free install.
 internal static partial class CombatFeedback
@@ -29,6 +29,14 @@ internal static partial class CombatFeedback
     static readonly Color Ice=new(.25f,.84f,1f),Gold=new(1f,.78f,.24f),Ember=new(1f,.29f,.05f),
         Mint=new(.22f,1f,.65f),Violet=new(.71f,.5f,1f);
     internal static (string sound,Color tint,float size,int sparks,float volume,float pitch) Style(BattleCue cue)=>cue switch {
+        BattleCue.Rebirth=>("RimRealms_Rebirth",Gold,0,0,1,1),
+        BattleCue.Sprout=>("RimRealms_Sprout",Mint,0,0,1,1),
+        BattleCue.RaiseWall=>("RimRealms_RaiseWall",Gold,0,0,1,1),
+        BattleCue.Oracle=>("RimRealms_Oracle",Violet,0,0,1,1),
+        BattleCue.Volley=>("RimRealms_Volley",Violet,0,0,1,1),
+        BattleCue.Rend=>("RimRealms_Rend",Mint,0,0,1,1),
+        BattleCue.Voltage=>("RimRealms_Voltage",Ice,0,0,1,1),
+        BattleCue.Knell=>("RimRealms_Knell",Violet,0,0,1,1),
         BattleCue.Shackle=>("RimRealms_Shackle",Ice,0,0,1,1),
         BattleCue.Drag=>("RimRealms_Drag",Violet,0,0,1,1),
         BattleCue.Sever=>("RimRealms_Sever",Violet,0,0,1,1),
@@ -118,7 +126,7 @@ internal static partial class CombatFeedback
     // Without a partial implementation this call is removed by the compiler.
     static partial void TraceCue(BattleCue cue,float volume,float pitch);
     internal static int SoundSequence {get;private set;}
-    internal static void Play(BattleCue cue,Vector3 pos,Map map,bool audible=true,bool particles=true)
+    internal static void Play(BattleCue cue,Vector3 pos,Map map,bool audible=true,bool particles=true,float gain=1f)
     {
         if(map==null || map!=Find.CurrentMap || !pos.ToIntVec3().InBounds(map) || pos.ToIntVec3().Fogged(map))return;
         var s=Style(cue);
@@ -126,7 +134,10 @@ internal static partial class CombatFeedback
         try {
             if(audible && DefDatabase<SoundDef>.GetNamedSilentFail(s.sound) is SoundDef sound){
                 var info=SoundInfo.InMap(new TargetInfo(pos.ToIntVec3(),map));
-                info.volumeFactor=s.volume;
+                // Local pools (for example ray impacts) already attenuate
+                // their own secondary hits. Avoid multiplying two reductions.
+                float mix=map.GetComponent<SpellBursts>().CueGain(cue,pos.ToIntVec3());
+                info.volumeFactor=s.volume*(gain<1f?Mathf.Min(gain,mix):gain*mix);
                 info.pitchFactor=cue==BattleCue.MeteorShard ? .82f+.055f*((pos.ToIntVec3().x*5+pos.ToIntVec3().z*3)%8) : s.pitch;
                 if(cue is not (BattleCue.Focus or BattleCue.Release))SoundSequence++;
                 sound.PlayOneShot(info);
@@ -143,7 +154,10 @@ internal static partial class CombatFeedback
             glow.instanceColor=s.tint;
             map.flecks.CreateFleck(glow);
             bool inward=cue is BattleCue.Focus or BattleCue.Kindle or BattleCue.Guard;
-            if(s.size>=1.5f)FleckMaker.Static(pos,map,FleckDefOf.PsycastAreaEffect,.85f);
+            // Bless and Haste can pulse on a whole group. A lens on every pawn
+            // magnifies faces and hides the individual halos and speed marks.
+            if(s.size>=1.5f && cue is not (BattleCue.Grace or BattleCue.Haste))
+                FleckMaker.Static(pos,map,FleckDefOf.PsycastAreaEffect,.85f);
             if(cue==BattleCue.Parry){
                 Stripe(map,pos,48,.27f,3.2f,Gold);
                 Stripe(map,pos,-48,.27f,3.2f,Color.white);

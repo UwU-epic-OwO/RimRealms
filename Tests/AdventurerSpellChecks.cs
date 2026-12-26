@@ -23,7 +23,7 @@ public sealed partial class OriginComp
             c.DistanceToSquared(Caster.Position)>900 && Enumerable.Range(0,11).All(i=>{
                 var cell=c+IntVec3.East*i;
                 return cell.InBounds(map) && cell.Standable(map) && !cell.Fogged(map) &&
-                    cell.GetEdifice(map)==null && cell.GetFirstPawn(map)==null && cell.GetCover(map)==null;
+                    cell.GetEdifice(map)==null && cell.GetFirstPawn(map)==null && cell.GetCover(map)==null && !cell.Roofed(map);
             }) && !map.mapPawns.AllPawnsSpawned.Any(p=>p.Position.InHorDistOf(c,7)));
         Pawn Spawn(int offset,bool hostile=true){
             var p=PawnGenerator.GeneratePawn(new PawnGenerationRequest(hostile?PawnKindDefOf.Pirate:PawnKindDefOf.Colonist,
@@ -33,13 +33,17 @@ public sealed partial class OriginComp
             spawned.Add(p);
             return p;
         }
-        OriginComp Raider(C path,int level){
+        OriginComp Raider(C path,int level,string branch=null){
             var c=Spawn(10).GetComp<OriginComp>();
-            check(c.MakeAdventurer(path,level) && c.Ready && !c.AvailablePage(SpellLists.Index("pwk")),"Hostile spell list · "+path);
+            check(c.MakeAdventurer(path,level,branch) && c.Ready && !c.AvailablePage(SpellLists.Index("pwk")),"Hostile spell list · "+path);
             return c;
         }
         try{
             var victim=Spawn(0,false);
+            var visitor=Spawn(10).GetComp<OriginComp>();
+            check(visitor.MakeAdventurer(C.Wizard,11,"Evocation"),"Inspection fixture has a class");
+            victim.GetComp<OriginComp>().CheckVisitor(visitor,check);
+            visitor.Caster.Destroy();
             foreach(var path in new[]{C.Bard,C.Warlock,C.Wizard,C.Sorcerer}){
                 var enemy=Spawn(10).GetComp<OriginComp>();
                 int cap=RimDndMod.Settings.enemySpellCap;
@@ -89,7 +93,8 @@ public sealed partial class OriginComp
                 protector.CancelCast();
             }finally{controller.held=null;restrained.Destroy();protector.Caster.Destroy();}
             var other=Spawn(1,false);
-            var mage=Raider(C.Wizard,9);
+            // A random illusionist may legitimately open with Mirror Image.
+            var mage=Raider(C.Wizard,9,"Evocation");
             int before=mage.SlotsLeft(3);
             mage.TryRaidSpell(victim);
             check(mage.spells?.cast=="fireball" && mage.spells.adventurerCast,"Packed enemies justify Fireball");
@@ -104,7 +109,7 @@ public sealed partial class OriginComp
             check(mage.spells?.cast=="fireball" && mage.ReleaseSpell() && mage.SlotsLeft(3)==before-1,"Safe Fireball spends exactly one slot");
             check(mage.spells.nextRaidCast==PowerTick+mage.RaidCastDelay(true),"Area spells use configured pause");
             mage.Caster.Destroy();
-            var healer=Raider(C.Cleric,15);
+            var healer=Raider(C.Cleric,15,"Life");
             var friend=Spawn(9);
             log("Holy Aura eligibility · "+(healer.CastProblem("holyAura",8)??"ready"));
             healer.TryRaidSpell(victim);
@@ -115,6 +120,40 @@ public sealed partial class OriginComp
                 "Enemy can switch spells after the raid pause while the first spell stays on cooldown");
         }finally{
             foreach(var p in spawned)if(!p.Destroyed)p.Destroy();
+        }
+    }
+    internal void CheckVisitor(OriginComp visitor,Action<bool,string> check){
+        var original=build;
+        bool drafted=Caster.Drafted;
+        var rules=RimDndMod.Settings;
+        bool setting=rules.showVisitorBuilds;
+        try{
+            rules.showVisitorBuilds=false;
+            var foe=visitor.Caster;
+            string branch=DisplayText.Get(visitor.Build.Subclass(C.Wizard));
+            string summary=foe.GetInspectString();
+            check(visitor.Visitor && !visitor.RevealBuild && !visitor.ScoutedSpells().Any() &&
+                summary.Contains(visitor.VisitorClass) && !summary.Contains(branch),
+                "Selecting an unscouted hostile shows class and level only · "+summary);
+            string stable=visitor.ClassRecord;
+            rules.showVisitorBuilds=true;
+            check(visitor.RevealBuild && visitor.ScoutedSpells().Any() &&
+                visitor.ScoutedSpells().All(i=>visitor.AvailablePage(i) && visitor.Prepared(Pages[i].id)) &&
+                foe.GetInspectString().Contains(branch),"Global reveal shows specialization and prepared pages");
+            rules.showVisitorBuilds=false;
+            check(!visitor.RevealBuild,"Global override never grants permanent intelligence");
+            build=AdventurerDraft(C.Fighter,6,false,null,"Battle Master");Invalidate();
+            Caster.drafter.Drafted=true;
+            InspectEnemy(foe);
+            check(!visitor.RevealBuild,"Unqualified inspection cannot scout");
+            build=AdventurerDraft(C.Fighter,7,false,null,"Battle Master");Invalidate();
+            InspectEnemy(foe);
+            check(visitor.RevealBuild && visitor.ScoutedSpells().Any() && visitor.ClassRecord==stable &&
+                !visitor.CanAdvance,"Battle Master unlocks a read-only build without changing the enemy");
+        }finally{
+            rules.showVisitorBuilds=setting;
+            build=original;Invalidate();
+            Caster.drafter.Drafted=drafted;
         }
     }
 }

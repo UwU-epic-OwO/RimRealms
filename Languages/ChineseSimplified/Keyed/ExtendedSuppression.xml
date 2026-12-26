@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RRText_CESuppressionWisdom>感知豁免熟练</RRText_CESuppressionWisdom>
+  <RRText_CESuppressionFear>恐慌免疫</RRText_CESuppressionFear>
+  <RR_CESuppressionHelp>仅计算角色等级时，压制值的累积速度在 5 级降至原来的 {0}，20 级降至 {1}。感知和体质的正调整值各最多计入 +{2}。持续火力仍可压制该角色。</RR_CESuppressionHelp>
+</LanguageData>

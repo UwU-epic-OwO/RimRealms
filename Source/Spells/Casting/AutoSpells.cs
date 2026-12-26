@@ -7,33 +7,11 @@ namespace RimDND;
 
 public sealed partial class OriginComp
 {
-    // Try control before damage and leave persistent fields and fire placement to the player.
+    // Interrupt active casting before group control and single-target damage.
     static readonly string[] OffensiveOrder=new string[]{
-        "silence","hold","enfeeble","flare","sun","drain","inflict","guiding","blight","chill","sacred"
+        "silence","fear","slow","entangle","iceStorm","fireball","lightningBolt","shatter","thunderwave",
+        "hold","enfeeble","flare","sun","drain","inflict","guiding","blight","chill","sacred"
     }.Concat(StrikePages.Where(p=>StrikeSingle(p.id)).OrderByDescending(p=>p.rank).Select(p=>p.id)).ToArray();
-    static readonly string[] DefensiveOrder={"mirror","falseLife","spirits","blade","weapon"};
-    static bool AutoDefense(string id)=>Array.IndexOf(DefensiveOrder,id)>=0;
-    static string DefensePolicy(string id)=>id switch{
-        "spirits"=>"Visible hostile within 2 / 3 / 4 cells.",
-        "blade"=>"Visible hostile within 1 / 2 / 3 cells.",
-        "weapon"=>"Visible hostile within 4 / 6 / 8 cells.",
-        _=>"Visible hostile within 6 / 12 / 18 cells."
-    };
-    bool DefensiveThreat(string id,Pawn foe){
-        int mode=(int)Mode(id);
-        int range=id switch{"spirits"=>mode+1,"blade"=>mode,"weapon"=>mode*2+2,_=>mode*6};
-        return mode>0 && foe!=null && foe.HostileTo(Caster) && !foe.Downed && foe.Position.InHorDistOf(Caster.Position,range);
-    }
-    bool AutoDefenseCandidate(string id,Pawn p)=>p==Caster && DefensiveThreat(id,EngagedTarget()) &&
-        (id=="falseLife"?TempHP<=0 && GraveCandidate(id,p):PrayerCandidate(id,p));
-    bool TryAutoDefense(Pawn enemy){
-        foreach(string id in DefensiveOrder){
-            if(!DefensiveThreat(id,enemy) || id=="falseLife" && TempHP>0)continue;
-            int rank=Pages[DivineIndex(id)].rank;
-            if(Auto(id,1,LastCastUse(id,rank)) && BeginSpell(id,rank,Caster,true))return true;
-        }
-        return false;
-    }
     static readonly System.Collections.Generic.HashSet<string> OffensivePolicies=new(OffensiveOrder,StringComparer.Ordinal);
     static bool AutoOffense(string id)=>OffensivePolicies.Contains(id);
 
@@ -54,6 +32,7 @@ public sealed partial class OriginComp
     bool FocusFree=>!ZoneFocused && !StrikeFocused && !BoonFocused && !ControlFocused && formFocus==null && held==null && focusField==null && !HasteConcentrationActive && !MarkActive;
     string OffensePolicy(string id)
     {
+        if(AutoArea(id))return AreaPolicy(id);
         if(id=="sacred")return SpellPolicy;
         string range=ManualRange(id) switch {
             1.5f=>"Adjacent hostile only.",
@@ -75,7 +54,7 @@ public sealed partial class OriginComp
     // Called at both start and release. Reuse manual eligibility for race and effect rules.
     bool AutoOffenseCandidate(string id,Pawn p)
     {
-        if(!OffensiveCandidate(p) || Mode(id)==AutoMode.Off ||
+        if(AutoArea(id) || !OffensiveCandidate(p) || Mode(id)==AutoMode.Off ||
             !p.Position.InHorDistOf(Caster.Position,AutoReach(id)))return false;
         if(StrikeSpell(id))return StrikeSingle(id) && StrikeTarget(id,p) && InCastPosition(id,p);
         if(id=="sacred")return true;
@@ -83,14 +62,14 @@ public sealed partial class OriginComp
             !(GraveSpell(id)?GraveCandidate(id,p):PrayerCandidate(id,p)))return false;
         var foe=p.GetComp<OriginComp>();
         return id switch {
-            "hold"=>FocusFree && foe?.Controlled(Condition.Incapacitated)!=true,
+            "hold"=>FocusFree && CanDisable(p) && !RaidReserved(p,id),
             "silence"=>foe?.CastingSpell==true && !foe.Silenced &&
                 !foe.MentalCast(foe.spells.cast) && NeedsVoice(foe.spells.cast),
             "enfeeble"=>p.Position.AdjacentTo8WayOrInside(Caster.Position) && !p.stances.stunner.Stunned &&
                 p.equipment?.Primary?.def.IsRangedWeapon!=true,
             "flare" or "sun"=>EnoughPrayerEnemies(p,PrayerRadius(id),2),
             "drain"=>WorstWound(Caster)!=null,
-            "guiding"=>foe==null || foe.guideEnd<=PowerTick,
+            "guiding"=>(foe==null || foe.guideEnd<=PowerTick) && !RaidReserved(p,id),
             "chill"=>foe!=null && foe.chillEnd<=PowerTick,
             "inflict" or "blight"=>true,
             _=>false
@@ -100,11 +79,11 @@ public sealed partial class OriginComp
     bool AutoOffensiveSpell(Pawn enemy)
     {
         if(enemy==null)return false;
-        if(TryAutoDefense(enemy))return true;
         foreach(string id in OffensiveOrder){
             if(Mode(id)==AutoMode.Off)continue;
             int rank=Pages[DivineIndex(id)].rank;
-            if(Auto(id,1,rank>0 && LastCastUse(id,rank)) && BeginSpell(id,rank,enemy,true))return true;
+            if(!Auto(id,1,rank>0 && LastCastUse(id,rank)))continue;
+            if(AutoArea(id)?TryPlayerArea(id,rank,enemy):BeginSpell(id,rank,enemy,true))return true;
         }
         return false;
     }

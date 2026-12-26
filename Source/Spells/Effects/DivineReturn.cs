@@ -144,6 +144,11 @@ public sealed partial class OriginComp
     {
         var body=spells.body;
         if(CastProblem(id,rank,true)!=null || !ReturnTarget(id,body)){
+            // The body may have expired or been hauled away during warmup.
+            // CancelCast owns the sound. Never disclose a new corpse location.
+            if(id is not ("repose" or "animate" or "createUndead") &&
+                body?.Spawned==true && body.Map==Caster.Map && InCastPosition(id,body))
+                SpellBursts.RestoreAt(body,"failedReturn",audible:false);
             CancelCast();return false;
         }
         if(id is "repose" or "animate" or "createUndead"){
@@ -157,24 +162,28 @@ public sealed partial class OriginComp
                 }}
             else magic.Preserve(PowerTick);
             StartSpellCooldown(id,id=="animate"?PaySummon(id,rank,magic.Servant):PayCast(id,rank));
-            if(id=="repose")CombatFeedback.Play(BattleCue.Grace,body.DrawPos,body.Map,true);
+            if(id=="repose")SpellBursts.RestoreAt(body,id);
             else SpellBursts.Manifest(magic.Servant,id);
             MoteMaker.ThrowText(body.DrawPos,body.Map,DisplayText.Get(id=="createUndead"?"Create Undead · 3 days":id=="animate"?Sustain(id)?"Animate Dead · Slot held":"Animate Dead · 1 day":"Gentle Repose · 10 days"));
             return true;
         }
         if(!ReturnPlan(body.InnerPawn,rank>=7 || id=="reincarnate",out var restore)){
+            SpellBursts.RestoreAt(body,"failedReturn",audible:false);
             CancelCast();return false;
         }
         Pawn p=body.InnerPawn;
         bool change=id=="reincarnate" && spells.remedy==NewAncestry;
         CancelCast(true);
-        if(!RebuildBody(p,restore))return false;
+        if(!RebuildBody(p,restore)){
+            SpellBursts.RestoreAt(body,"failedReturn");
+            return false;
+        }
         if(change && RebirthOptions(p).TryRandomElement(out var next))p.GetComp<OriginComp>().Rebirth(next);
         PayMaterial(id);
         ApparelCare.ClearTaint(p);
         StartSpellCooldown(id,PayCast(id,rank));
         if(p.Spawned){
-            SpellBursts.Manifest(p,"resurrection");
+            SpellBursts.RestoreAt(p,id);
             MoteMaker.ThrowText(p.DrawPos,p.Map,DisplayText.Get(Pages[DivineIndex(id)].name));
         }
         return true;

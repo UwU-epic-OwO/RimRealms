@@ -244,7 +244,7 @@ public sealed partial class OriginComp
         if (block<=0 || !ShowMotion)return;
         bool broken=remaining<=0;
         ImpactProtection(label=="Shield"?GuardLayer.Shield:GuardLayer.Ward,broken,hit.Instigator);
-        MartialLabel(broken?$"{label} broken · −{block:0.#}":$"Blocked {block:0.#}");
+        MartialLabel(broken?$"{label} broken · −{block:0.#}":$"Blocked {block:0.#}",priority:broken);
     }
 
 }

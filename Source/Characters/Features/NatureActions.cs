@@ -190,8 +190,9 @@ public sealed partial class OriginComp
         float before=hit.Amount;
         if(Active && !LostTraining)CuttingWords(this,ref hit,ref absorbed);
         if(absorbed || hit.Amount<before)return;
-        foreach(var ally in Caster.Map.mapPawns.FreeColonistsSpawned){
-            if(ally==Caster || ally.GetComp<OriginComp>() is not OriginComp bard ||
+        foreach(var bard in ReactionSources.For(Caster.Map).Words){
+            var ally=bard.Caster;
+            if(ally==Caster || ally.Map!=Caster.Map || !ally.IsFreeColonist ||
                 !bard.Active || bard.LostTraining || !bard.BardFeature("Lore",3) || !InSight(ally,Caster,12))continue;
             bard.CuttingWords(this,ref hit,ref absorbed);
             if(absorbed || hit.Amount<before)return;

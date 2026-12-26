@@ -61,9 +61,9 @@ internal static class GuildFirefight
         var utility=AccessTools.TypeByName("CombatExtended.SuppressionUtility");
         var help=AccessTools.DeclaredMethod(utility,"TryRequestHelp");
         var cover=AccessTools.DeclaredMethod(utility,"GetCoverPositionFrom");
-        check(ExtendedSuppression.HasRegion(map,pawn.Position),"Valid cover search cell");
+        check(ExtendedSuppressionGuards.HasRegion(map,pawn.Position),"Valid cover search cell");
         var rock=map.listerThings.AllThings.First(t=>t.def.defName=="MineableComponentsIndustrial");
-        check(!ExtendedSuppression.HasRegion(map,rock.Position),"Solid rock has no passable region");
+        check(!ExtendedSuppressionGuards.HasRegion(map,rock.Position),"Solid rock has no passable region");
         // Remove a real fighter only after the measurements. A stale CE callback
         // must not search for smoke or cover using its former map position.
         var prior=pawn.Position;

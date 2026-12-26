@@ -47,7 +47,14 @@ public sealed partial class OriginComp
         var wound=HediffMaker.MakeHediff(DefDatabase<HediffDef>.GetNamed("Cut"),Caster,Caster.RaceProps.body.corePart);
         wound.Severity=4;
         Caster.health.AddHediff(wound);
+        var stab=HediffMaker.MakeHediff(DefDatabase<HediffDef>.GetNamed("Stab"),Caster,Caster.RaceProps.body.corePart);
+        stab.Severity=3;
+        Caster.health.AddHediff(stab);
+        check(CanStabilize(wound) && CanStabilize(stab),"Two distinct bleeding wounds before Spare the Dying");
         check(BeginSpell("spare",0,Caster) && ReleaseSpell() && wound.Severity==4 && !CanMend("spare",Caster),"Stabilize without erasing cut");
+        check(stab.Severity==3 && wound.TryGetComp<HediffComp_TendDuration>()?.IsTended==true &&
+            stab.TryGetComp<HediffComp_TendDuration>()?.IsTended==true,"One cast tends both wounds and preserves severity");
+        Caster.health.RemoveHediff(stab);
         check(BeginSpell("word",1,Caster) && SlotsLeft(1)==3,"Reserve healing slot");
         CancelCast();
         check(SlotsLeft(1)==4 && BeginSpell("word",1,Caster),"Interrupted heal refund");

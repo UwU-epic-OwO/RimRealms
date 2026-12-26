@@ -195,7 +195,7 @@ Write-GuideLine 'Armor, fighting styles, other class features and temporary powe
 Write-GuideLine
 Write-GuideLine '## Proficiency and expertise'
 Write-GuideLine
-Write-GuideLine 'Choose one proficiency at rank 1 of your first class and rank 3 of each later class. If you already know every proficiency offered, skip the choice. All proficiencies use **total character level**, including those you just learned. Training bonuses to the same stat add together before applying the multiplier.'
+Write-GuideLine 'Choose one proficiency at rank 1 of your first class and rank 3 of each later class. If you already know every proficiency offered, skip the choice. All proficiencies use **total character level**, including those you just learned. Speed bonuses from training add together. Trap avoidance reduces the remaining risk each time. For example, Scouting and Investigation together leave 95% times 97% of the original risk at tier 1. Hover an option for its full bonus. The displayed comparison uses the same tier on both sides and isolates the training choice.'
 Write-GuideLine
 Write-GuideLine '| Character level | Proficient | Expert |'
 Write-GuideLine '|---|---:|---:|'

@@ -190,8 +190,9 @@ public sealed partial class OriginComp
                 GenDraw.DrawRadiusRing(t.Cell,FieldRadius(id),Color.yellow,c=>FieldReaches(t.Cell,c,Caster.Map));
         });
     }
-    bool BeginGround(string id,int rank,IntVec3 cell,Pawn passenger=null,Pawn[] party=null,bool adventurer=false){
-        if(!(GroundSpell(id) || AreaPrayer(id) && !adventurer) || CastProblem(id,rank,automatic:adventurer)!=null || !GroundTarget(id,cell))return false;
+    bool BeginGround(string id,int rank,IntVec3 cell,Pawn passenger=null,Pawn[] party=null,bool adventurer=false,bool automatic=false){
+        if(automatic && !Blast(id))return false;
+        if(!(GroundSpell(id) || AreaPrayer(id) && !adventurer) || CastProblem(id,rank,automatic:automatic || adventurer)!=null || !GroundTarget(id,cell))return false;
         var landing=IntVec3.Invalid;
         if(passenger!=null){
             if(!CanCarryPassenger(id) || !DoorPassenger(passenger))return false;
@@ -203,7 +204,7 @@ public sealed partial class OriginComp
         s.party=party?.ToList();
         s.target=id=="greatGate"?cell.GetFirstPawn(Caster.Map):passenger;s.passengerLanding=landing;
         s.destination=cell;
-        StartWarmup(id,rank,cell,adventurer:adventurer,weave:adventurer && WeaponRecovery);
+        StartWarmup(id,rank,cell,automatic:automatic,adventurer:adventurer,weave:(automatic || adventurer) && WeaponRecovery);
         return true;
     }
     bool ReleaseGround(string id,int rank){

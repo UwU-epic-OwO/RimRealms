@@ -31,6 +31,28 @@ public sealed partial class Progression
     public IEnumerable<string> KnownSkills=>HasFeat("Boon of Skill")?Skills:LearnedSkills;
     IEnumerable<string> LearnedSkills=>trainingByClass.Concat(ExtraTraining.Select(Grant)).Where(s=>s!="").Distinct();
     static readonly string[] ExtraTraining={"Skilled 1","Skilled 2","Skilled 3","Skill Expert","Lore proficiency"};
+    // Unpack replays each class choice before that level's grants. Retraining
+    // must offer the same choices without rebuilding a character for each row.
+    int FeatLevel(string name)=>Origin==name?1:Array.IndexOf(feats,name)+1;
+    int ClassRankLevel(PathClass path,int rank){
+        for(int i=0;i<levels.Count;i++)if(levels[i]==path && --rank==0)return i+1;
+        return 0;
+    }
+    bool TrainedBy(string skill,int level,bool includeGrants){
+        int path=Array.IndexOf(trainingByClass,skill);
+        if(path>=0){
+            int learned=levels[0]==(PathClass)path?1:ClassRankLevel((PathClass)path,3);
+            return learned>0 && learned<=level;
+        }
+        int grant=Grant("Lore proficiency")==skill?ClassRankLevel(Bard,3):
+            Grant("Skill Expert")==skill?FeatLevel("Skill Expert"):FeatLevel("Skilled");
+        return grant>0 && (grant<level || includeGrants && grant==level);
+    }
+    void TransferExpertise(string from,string to){
+        if(from=="" || from==to)return;
+        for(int i=0;i<picks.Count;i++)if(picks[i]==from)picks[i]=to;
+        if(Grant("Expertise")==from)grants["Expertise"]=to;
+    }
     public int FeatIncrease(int i)=>grants.Count(k=>k.Key.StartsWith("Score ") && k.Value==Abilities[i]);
     public bool TrainedSave(int i)=>BaseSave(i)||Grant("Score Resilient")==Abilities[i];
     bool BaseSave(int i){
@@ -94,8 +116,14 @@ public sealed partial class Progression
         if(key=="Initiate")return Styles.Where(x=>x==current || !HasStyle(x)).ToArray();
         if(key==AdeptKey)return energyChoices.ToArray();
         if(key is EnergyA or EnergyB)return energyChoices.Where(x=>x!=Grant(key==EnergyA?EnergyB:EnergyA)).ToArray();
-        if(key=="Expertise")return LearnedSkills.Except(picks).ToArray();
-        if(ExtraTraining.Contains(key))return Skills.Where(x=>x==current||!LearnedSkills.Contains(x)).ToArray();
+        if(key=="Expertise"){
+            int source=FeatLevel("Skill Expert");
+            return LearnedSkills.Except(picks).Where(s=>TrainedBy(s,source,true)).ToArray();
+        }
+        if(ExtraTraining.Contains(key)){
+            bool transfer=IsExpert(current);
+            return Skills.Where(x=>x==current || !LearnedSkills.Contains(x) && !(transfer && IsExpert(x))).ToArray();
+        }
         if(key.StartsWith("Score "))return Related(key.Substring(6)).Where(s=>key!="Score Resilient" ||
             s==current || !BaseSave(Array.IndexOf(Abilities,s))).ToArray();
         string[] options=Array.Empty<string>();
@@ -107,6 +135,7 @@ public sealed partial class Progression
         ChangingSpellGrant(key,value);
         if(key==AdeptKey)legacyAdept=false;
         if(key is EnergyA or EnergyB)legacyEnergy=false;
+        if(ExtraTraining.Contains(key))TransferExpertise(Grant(key),value);
         grants[key]=value;
         foreach(var old in grants.Keys.Except(GrantKeys()).ToArray())grants.Remove(old);
         if(!LearnedSkills.Contains(Grant("Expertise")))grants.Remove("Expertise");
@@ -153,8 +182,7 @@ public sealed partial class Progression
         string old=Training(c);
         if(old==""||!TrainingOptions(c).Contains(value))return;
         trainingByClass[(int)c]=value;
-        for(int i=0;i<picks.Count;i++)if(picks[i]==old)picks[i]=value;
-        if(Grant("Expertise")==old)grants["Expertise"]=value;
+        TransferExpertise(old,value);
         Refresh();
     }
     internal ClassCatalog.DecisionDef DecisionAt(int level){
@@ -163,7 +191,11 @@ public sealed partial class Progression
     }
     internal string[] PickOptions(int level){
         var d=DecisionAt(level);
-        if(d.Expertise)return LearnedSkills.Where(s=>s==Pick(level)||!IsExpert(s)).ToArray();
+        if(d.Expertise){
+            int boon=FeatLevel("Boon of Skill");
+            bool all=boon>0 && boon<level;
+            return (all?Skills:LearnedSkills).Where(s=>s==Pick(level) || !IsExpert(s) && (all || TrainedBy(s,level,false))).ToArray();
+        }
         if(d.Title=="Fighting Style")return Styles.Where(s=>s==Pick(level)||!HasStyle(s)).ToArray();
         return d.Options.Where(EligiblePick).ToArray();
     }

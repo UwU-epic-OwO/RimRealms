@@ -268,7 +268,7 @@ public sealed partial class OriginComp
             settings.enemyAbilityActivity=0;int measured=RaidCastDelay(true);
             settings.enemyAbilityActivity=1;int standard=RaidCastDelay(true);
             settings.enemyAbilityActivity=2;int aggressive=RaidCastDelay(true);
-            check(measured==540 && standard==180 && aggressive==60 && measured>standard && standard>aggressive,
+            check(measured==300 && standard==90 && aggressive==30 && measured>standard && standard>aggressive,
                 "Hostile cast pauses follow activity tier");
             settings.enemySpellCap=3;
             check(EnemySpellAllowed("hold") && EnemySpellAllowed("fireball") && !EnemySpellAllowed("pwk") &&

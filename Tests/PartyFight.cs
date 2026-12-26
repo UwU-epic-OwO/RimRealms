@@ -25,11 +25,7 @@ public sealed partial class OriginComp
         h.Patch(AccessTools.Method(typeof(OriginComp),"ReleaseSpell"),
             prefix:new HarmonyMethod(typeof(OriginComp),nameof(RecordStart)),
             postfix:new HarmonyMethod(typeof(OriginComp),nameof(RecordEnd)));
-        var center=GenRadial.RadialCellsAround(Caster.Position,72,false).First(c=>
-            c.DistanceToSquared(Caster.Position)>2500 && c.x>23 && c.x<map.Size.x-23 && c.z>20 && c.z<map.Size.z-20 &&
-            CellRect.CenteredOn(c,15,7).All(t=>!t.Fogged(map) && t.Standable(map) && t.GetFirstPawn(map)==null && t.GetEdifice(map)==null));
-        foreach(var cell in CellRect.CenteredOn(center,15,7))
-            foreach(var t in cell.GetThingList(map).OfType<Plant>().ToList())t.Destroy();
+        var center=PrepareCombatField(map);
         log("Sparring field "+center);
         var lineups=new[]{
             new[]{C.Fighter,C.Wizard,C.Cleric,C.Ranger},
@@ -66,6 +62,7 @@ public sealed partial class OriginComp
                 foreach(var skill in new[]{SkillDefOf.Shooting,SkillDefOf.Melee})p.skills.GetSkill(skill).Level=12;
                 var spot=center+new IntVec3((enemy!=reverse?1:-1)*(melee?7:10),0,new[]{0,-3,3,0,-5,5,2,-6,6,-1}[j]);
                 GenSpawn.Spawn(p,spot,map);
+                if(!melee)LoadTestMagazine(p.equipment.PrimaryEq.PrimaryVerb);
                 var c=p.GetComp<OriginComp>();
                 var path=paths[j%4];
                 if(enemy){
@@ -109,6 +106,8 @@ public sealed partial class OriginComp
                         p.jobs.TryTakeOrderedJob(job,requestQueueing:false);
                     }
                 }
+                SyncTestPositions(teams[0]);
+                SyncTestPositions(teams[1]);
                 Find.TickManager.DoSingleTick();
             }
             log($"Fight {round+1} L{level} · ticks {GenTicks.TicksGame-start} · first {first} · standing C/R{trace} => {State()}");
