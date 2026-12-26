@@ -69,8 +69,15 @@ internal static class GuildWeaponChecks
             Strike("Disruption",foe);
             Strike("LifeStealing",foe);
             check(Pool(foe)==before,"Specialized runes skip ordinary targets and non-crits");
-            check(GuildWeapons.RangedBonus(100,.4f)==12 && GuildWeapons.RangedBonus(100,.2f)==12 &&
-                GuildWeapons.RangedBonus(1,.2f)==.2f,"Projectile ceiling and fractional damage");
+            foreach(var (id,auto,single,cap) in new[]{
+                ("FlameTongue",20,40,12),("FrostBrand",15,30,10),("DragonSlayer",50,100,30),
+                ("Disruption",30,60,20),("LifeStealing",40,80,20),("Wounding",10,20,8),("Oathbow",30,60,18)}){
+                check(GuildWeapons.RangedBonus(id,1,.2f)==auto/100f && GuildWeapons.RangedBonus(id,1,.4f)==single/100f &&
+                    GuildWeapons.RangedBonus(id,500,.2f)==cap && GuildWeapons.RangedBonus(id,500,.4f)==cap,"Ranged profile "+id);
+            }
+            Strike("DragonSlayer",foe,.4f);
+            Strike("DragonSlayer",foe,.2f);
+            check(Pool(foe)==before,"Ranged Dragon Slayer ignores ordinary humans");
             Strike("FlameTongue",foe,.2f);
             check(Pool(foe)==before-3,"A 15 damage burst hit adds 3 fire damage");
             before=Pool(foe);
@@ -98,10 +105,16 @@ internal static class GuildWeaponChecks
             try{
                 Strike("Wounding",patient);
                 var wound=patient.health.hediffSet.hediffs.OfType<GuildWound>().FirstOrDefault();
-                check(wound!=null && !wound.CanHealNaturally() && wound.TendableNow(),
-                    "Wounding resists natural healing and accepts ordinary care");
-                wound?.Tended(.7f,1,0);
-                check(wound!=null && wound.CanHealNaturally(),"One treatment breaks the curse");
+                check(wound!=null && wound.CanHealNaturally() && wound.TendableNow() && wound.BleedRate>0 && wound.def.injuryProps.bleedRate==.12f,
+                    "Wounding bleeds at 0.12 per severity and can heal naturally");
+                var cut=(Hediff_Injury)HediffMaker.MakeHediff(HediffDef.Named("Cut"),patient,wound.Part);
+                cut.Severity=wound.Severity;
+                patient.health.AddHediff(cut);
+                float normal=cut.BleedRate;
+                check(normal>0 && Math.Abs(wound.BleedRate-2*normal)<.0001f,
+                    $"Same part and severity, bleed rate {wound.BleedRate} vs ordinary cut {normal}");
+                wound.Tended(.7f,1,0);
+                check(wound.BleedRate==0 && cut.BleedRate==normal,"Tending stops only Wounding blood loss");
                 Strike("LifeStealing",patient,crit:true);
                 check(Pool(attacker)>0 && patient.health.hediffSet.hediffs.Any(h=>h.def.defName=="RimRealms_Withering"),
                     "Critical Life Stealing drains a living enemy and grants temporary HP");

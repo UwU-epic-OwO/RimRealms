@@ -18,8 +18,6 @@ internal static class GuildWeapons
         var h=new Harmony("rimrealms.guild.weapons");
         h.Patch(AccessTools.DeclaredMethod(typeof(IncidentWorker_RaidEnemy),"TryExecuteWorker"),
             postfix:new HarmonyMethod(typeof(GuildWeapons),nameof(Alarm)));
-        h.Patch(AccessTools.Method(typeof(HediffUtility),nameof(HediffUtility.CanHealNaturally)),
-            postfix:new HarmonyMethod(typeof(GuildWeapons),nameof(Seal)));
     }
 
     internal static void Alarm(IncidentParms __0,bool __result){
@@ -28,10 +26,6 @@ internal static class GuildWeapons
         foreach(var p in map.mapPawns.FreeColonistsSpawned.ToArray())
             if(!p.Downed && !p.Awake() && (p.CurJobDef==JobDefOf.LayDown || p.CurJobDef==JobDefOf.LayDownResting))
                 RestUtility.WakeUp(p,true);
-    }
-
-    static void Seal(Hediff __0,ref bool __result){
-        if(__0 is GuildWound {treated:false})__result=false;
     }
 
     // At most one attempt per target per second, even on a failed roll.
@@ -46,7 +40,26 @@ internal static class GuildWeapons
         return Rand.Chance(chance);
     }
 
-    internal static float RangedBonus(float dealt,float rate)=>Math.Min(12f,dealt*rate);
+    // The saved launch rate identifies the weapon class, including old shots.
+    // Only the rune changes the final percentage and ceiling.
+    internal static (int percent,int cap) Profile(string effect,float launchRate){
+        bool burst=launchRate==.2f;
+        return effect switch{
+            "FlameTongue"=>(burst?20:40,12),
+            "FrostBrand"=>(burst?15:30,10),
+            "DragonSlayer"=>(burst?50:100,30),
+            "Disruption"=>(burst?30:60,20),
+            "LifeStealing"=>(burst?40:80,20),
+            "Wounding"=>(burst?10:20,8),
+            "Oathbow"=>(burst?30:60,18),
+            _=>(0,0)
+        };
+    }
+
+    internal static float RangedBonus(string effect,float dealt,float rate){
+        var (percent,cap)=Profile(effect,rate);
+        return Math.Min(cap,dealt*percent/100f);
+    }
 
     // The outer weapon hit has already penetrated. These are individual, typed
     // riders like Blessed Strikes. No weapon on the rider means no further procs.
@@ -56,7 +69,7 @@ internal static class GuildWeapons
         float Extra(int amount,DamageDef def){
             // Use the physical damage that got through, once per projectile.
             // Melee keeps its fixed values. Leave fractional damage to RimWorld.
-            float points=rate>0 ? RangedBonus(dealt,rate) : amount;
+            float points=rate>0 ? RangedBonus(gear.effect,dealt,rate) : amount;
             return victim.TakeDamage(new DamageInfo(def,points,.2f,-1,attacker,
                     hit.HitPart!=null && !victim.health.hediffSet.PartIsMissing(hit.HitPart)?hit.HitPart:null)).totalDamageDealt;
         }
@@ -111,20 +124,9 @@ internal static class GuildWeapons
     }
 }
 
-// Treatment breaks the curse permanently, even after the bandage expires.
-// Distinct injuries cannot merge with an already treated wound.
-public sealed class GuildWound : Hediff_Injury
-{
-    internal bool treated;
-    public override void Tended(float quality,float maxQuality,int batchPosition){
-        treated=true;
-        base.Tended(quality,maxQuality,batchPosition);
-    }
-    public override void ExposeData(){
-        base.ExposeData();
-        Scribe_Values.Look(ref treated,"rrWoundTreated");
-    }
-}
+// Keep the saved class and def names. Vanilla injury properties now own
+// bleeding, tending and healing, including for pre-existing wounds.
+public sealed class GuildWound : Hediff_Injury { }
 
 public sealed class GuildWeaponWarning : MapComponent
 {

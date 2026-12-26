@@ -3,19 +3,19 @@
   <RR_RuneFlameTongue.label>焰舌符文</RR_RuneFlameTongue.label>
   <RR_RuneFlameTongue.description>武器。追加火焰伤害（近战为 6 点）。造成火焰伤害时有 15% 的概率点燃目标，每个目标每秒最多判定一次。远程追加伤害按实际伤害计算，连发武器为 20%，单发武器为 40%，每枚弹丸最多追加 12 点。</RR_RuneFlameTongue.description>
   <RR_RuneFrostBrand.label>霜铭符文</RR_RuneFrostBrand.label>
-  <RR_RuneFrostBrand.description>武器。追加寒冷伤害（近战为 4 点）。持有者所受火焰伤害减半，每小时可自动扑灭身上的火焰一次。远程追加伤害按实际伤害计算，连发武器为 20%，单发武器为 40%，每枚弹丸最多追加 12 点。</RR_RuneFrostBrand.description>
+  <RR_RuneFrostBrand.description>武器。追加寒冷伤害（近战为 4 点）。持有者所受火焰伤害减半，每小时可自动扑灭身上的火焰一次。远程追加伤害按实际伤害计算，连发武器为 15%，单发武器为 30%，每枚弹丸最多追加 10 点。</RR_RuneFrostBrand.description>
   <RR_RuneWarning.label>警觉符文</RR_RuneWarning.label>
   <RR_RuneWarning.description>武器。可提前最多 3 小时预警已排定的敌袭。敌人来袭时唤醒熟睡的殖民者。</RR_RuneWarning.description>
   <RR_RuneDragonSlayer.label>屠龙符文</RR_RuneDragonSlayer.label>
-  <RR_RuneDragonSlayer.description>武器。对龙类追加力场伤害（近战为 15 点）。远程追加伤害按实际伤害计算，连发武器为 20%，单发武器为 40%，每枚弹丸最多追加 12 点。</RR_RuneDragonSlayer.description>
+  <RR_RuneDragonSlayer.description>武器。对龙类追加力场伤害（近战为 15 点）。远程追加伤害按实际伤害计算，连发武器为 50%，单发武器为 100%，每枚弹丸最多追加 30 点。</RR_RuneDragonSlayer.description>
   <RR_RuneDisruption.label>破敌符文</RR_RuneDisruption.label>
-  <RR_RuneDisruption.description>武器。对亡灵或邪魔追加光耀伤害（近战为 10 点）。若目标生命值不超过 20%，光耀伤害有 25% 的概率将其直接消灭，每个目标每秒最多判定一次。远程追加伤害按实际伤害计算，连发武器为 20%，单发武器为 40%，每枚弹丸最多追加 12 点。</RR_RuneDisruption.description>
+  <RR_RuneDisruption.description>武器。对亡灵或邪魔追加光耀伤害（近战为 10 点）。若目标生命值不超过 20%，光耀伤害有 25% 的概率将其直接消灭，每个目标每秒最多判定一次。远程追加伤害按实际伤害计算，连发武器为 30%，单发武器为 60%，每枚弹丸最多追加 20 点。</RR_RuneDisruption.description>
   <RR_RuneLifeStealing.label>窃命符文</RR_RuneLifeStealing.label>
-  <RR_RuneLifeStealing.description>武器。对活着的敌人暴击时追加黯蚀伤害（近战为 10 点）。持有者获得等于实际黯蚀伤害的临时生命值，持续 60 秒。远程追加伤害按实际伤害计算，连发武器为 20%，单发武器为 40%，每枚弹丸最多追加 12 点。</RR_RuneLifeStealing.description>
+  <RR_RuneLifeStealing.description>武器。对活着的敌人暴击时追加黯蚀伤害（近战为 10 点）。持有者获得等于实际黯蚀伤害的临时生命值，持续 60 秒。远程追加伤害按实际伤害计算，连发武器为 40%，单发武器为 80%，每枚弹丸最多追加 20 点。</RR_RuneLifeStealing.description>
   <RR_RuneWounding.label>致伤符文</RR_RuneWounding.label>
-  <RR_RuneWounding.description>武器。额外造成一道创伤（近战为 3 点）。未经包扎的魔法创伤无法自然愈合。远程追加伤害按实际伤害计算，连发武器为 20%，单发武器为 40%，每枚弹丸最多追加 12 点。</RR_RuneWounding.description>
+  <RR_RuneWounding.description>武器。额外造成一道创伤（近战为 3 点）。这道创伤的出血速度为同等严重程度普通割伤的两倍，包扎后可止血。远程追加伤害按实际伤害计算，连发武器为 10%，单发武器为 20%，每枚弹丸最多追加 8 点。</RR_RuneWounding.description>
   <RR_RuneOathbow.label>誓仇符文</RR_RuneOathbow.label>
-  <RR_RuneOathbow.description>远程武器。首次命中的敌人将被标记 30 秒。命中该敌人时追加力场伤害。目标死亡或离开地图后标记消失。远程追加伤害按实际伤害计算，连发武器为 20%，单发武器为 40%，每枚弹丸最多追加 12 点。</RR_RuneOathbow.description>
+  <RR_RuneOathbow.description>远程武器。首次命中的敌人将被标记 30 秒。命中该敌人时追加力场伤害。目标死亡或离开地图后标记消失。远程追加伤害按实际伤害计算，连发武器为 30%，单发武器为 60%，每枚弹丸最多追加 18 点。</RR_RuneOathbow.description>
   <RR_RuneAdamantine.label>精金符文</RR_RuneAdamantine.label>
   <RR_RuneAdamantine.description>服装。保护覆盖部位免受武器暴击。若攻击未指定目标部位，则保护穿戴者。</RR_RuneAdamantine.description>
   <RR_RuneResistance.label>火焰抗性符文</RR_RuneResistance.label>

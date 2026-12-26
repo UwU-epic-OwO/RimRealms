@@ -50,7 +50,7 @@
     <hediffClass>RimDND.GuildWound</hediffClass>
     <label>cursed wound</label>
     <labelNoun>a cursed wound</labelNoun>
-    <description>This wound cannot heal on its own. A single treatment breaks the curse and allows the wound to heal normally.</description>
+    <description>This wound bleeds twice as fast as a normal cut of the same severity. It heals naturally and can be bandaged like any other cut.</description>
     <comps>
       <li Class="HediffCompProperties_TendDuration">
         <labelTendedWell>bandaged</labelTendedWell>
@@ -60,7 +60,7 @@
     </comps>
     <injuryProps>
       <painPerSeverity>0.01875</painPerSeverity>
-      <bleedRate>0.015</bleedRate>
+      <bleedRate>0.12</bleedRate>
       <canMerge>false</canMerge>
       <destroyedLabel>Severed</destroyedLabel>
       <destroyedOutLabel>Severed</destroyedOutLabel>

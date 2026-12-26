@@ -39,12 +39,30 @@ The original equipment keeps its identity, damage definitions, quality, durabili
 
 - Each enhancement level grants 5% weapon damage or 5% less injury to covered parts, with only the strongest covering layer applied. Armor effects run after normal wound resolution. Resistance to the same element from several sources halves damage once.
 - Follow the [Core damage contract](MagicalDamage.md). Weapons with either slot filled count as magical against defenses restricted to nonmagical attacks. Native physical damage retains its family. The actual tool or projectile decides whether a hit cuts, pierces or bludgeons. The weapon remains subject to armor. DamageDef authors can specify a DamageFamilyExtension for unusual damage types.
-- Save the launch state even for an unenchanted shot. A later weapon swap, spell expiry or extraction must never alter it. CE and vanilla retain ownership of trajectories, magazine use, penetration and impact. Additional effects require a damaging, undeflected hit. A secondary damage event cannot trigger the rune again. Read the primary verb at launch. A configured burst of two or more rounds uses 20% even when the player selects single fire. Single-shot weapons use 40%. Old in-flight saves recover the rate from the weapon when available.
-- Each qualifying projectile adds up to 12 points of typed damage, calculated from the physical damage actually dealt to the pawn. Keep fractional amounts. Each pellet has already paid for its own spread and armor interaction. Never divide by burst length or pellet count a second time. For example, a minigun round dealing 10 adds 2 cold with Frost Brand. A pump shotgun pellet dealing 5 adds 2, while the same pellet from a burst shotgun adds 1. A single rifle hit dealing 40 adds 12. These are incoming bonuses before defenses against cold.
+- Save the launch state even for an unenchanted shot. A later weapon swap, spell expiry or extraction must never alter it. CE and vanilla retain ownership of trajectories, magazine use, penetration and impact. Additional effects require a damaging, undeflected hit. A secondary damage event cannot trigger the rune again. Read the primary verb at launch. A configured burst of two or more rounds uses the burst column even in CE single fire. Saved shots keep the weapon class and rune they had at launch.
+- Each qualifying projectile adds typed damage based on physical damage actually dealt to the pawn. Keep fractional amounts. Each pellet has already paid for spread and armor interaction. Never divide by burst length or pellet count a second time. A Frost Brand minigun round dealing 10 adds 1.5 cold. A Flame Tongue pellet dealing 5 adds 2 from a pump shotgun or 1 from a burst shotgun. Defenses against the extra damage still apply.
 - The cap covers direct ranged rune damage. Melee retains the rune's listed flat damage. The separate +1 to +3 enhancement affects physical damage first. A killing blow needs no extra wound. Flame Tongue ignition and Disruption execution each get at most one attempt per target every 60 ticks, shared across attackers. The timer starts on the attempt and resets on load. Delayed burning and executions are outside the direct damage cap.
 - Warning can only predict queued enemy raids within three game hours. A successful raid also wakes sleepers. Oathbow automatically marks the first hostile it injures. A different enemy cannot replace a living target on the same map during the 30-second oath.
 - Glamour borrows a stored garment's graphic on the same layer. Losing the model ends the disguise. Cast-Off can shed unlocked gear immediately and does so automatically when burning. Feather Fall reduces crushing injuries. Freedom helps with restraint, snow and passable terrain, without enabling travel through walls.
 - Guild postings offer a selection by contract, and each crypt reserves one chest for the rune pool. Keep ordinary runes class-independent. Artificer production is deferred.
+
+### Balancing weapon runes
+
+A restriction should buy a meaningful advantage when its condition is met. Check whether a player who knows the threat would deliberately bring the specialist weapon. Compare it against the best general option on the same target. For a single rifle hit dealing 20 physical damage to a dragon, Dragon Slayer adds 20 force while Flame Tongue offers 8 fire before resistance. Against a human the same Dragon Slayer adds nothing. Price and reward frequency should reflect both the strength of the payoff and how often it helps in a RimWorld colony.
+
+Use Flame Tongue as the baseline for reliable direct damage. Trade some damage for defense or immediate battlefield effects. Reserve stronger peaks for a scarce target, a committed quarry or a critical hit. Evaluate actual damage after mitigation, healing, executions, temporary HP and crowd consequences such as fire separately. A theoretical drawback that rarely matters before a raid ends is a poor reason to reduce damage. Keep the effects automatic and let existing pawn jobs handle the response.
+
+| Rune | Burst | Single | Maximum per projectile | Trade-off |
+| --- | ---: | ---: | ---: | --- |
+| Flame Tongue | 20% | 40% | 12 | Reliable fire damage and ignition |
+| Frost Brand | 15% | 30% | 10 | Protects the wielder from fire |
+| Dragon Slayer | 50% | 100% | 30 | Force damage against dragons only |
+| Disruption | 30% | 60% | 20 | Radiant damage and possible execution against undead and fiends |
+| Life Stealing | 40% | 80% | 20 | Critical hits against living enemies grant temporary HP |
+| Wounding | 10% | 20% | 8 | Creates a separate bleeding injury |
+| Oathbow | 30% | 60% | 18 | Force damage against the marked enemy only |
+
+Wounding puts pressure on the victim during the fight. Only the extra injury has a bleed coefficient of 0.12 per severity, twice the vanilla cut value of 0.06. Leave the original hit, unrelated injuries, bloodless anatomy and normal tending rules alone. Natural healing works. Old saves keep the same injury class and definition. The same-pawn comparison measured 0.353 versus 0.176 in vanilla and 0.551 versus 0.276 in CE. Tending the extra wound stopped only its bleeding. Actual blood loss depends on the body part and other game modifiers. Do not count delayed blood loss as direct damage.
 
 ### Regression sequence
 
@@ -58,6 +76,7 @@ Use a separate copy of an inhabited player map for every run. Keep Tasty Armory 
 
 | Switch | Ordinary combat | Combat Extended |
 | --- | --- | --- |
+| `-rrdragon` | Dragon Slayer bolt-action and assault rifles | Dragon Slayer bolt-action rifles and AKMs |
 | `-rrsingle` | Flame Tongue bolt-action rifles | Same rifles with .303 British FMJ |
 | `-rrminigun` | Frost Brand miniguns | Same weapons with NATO FMJ |
 | `-rrfight` | Flame Tongue assault rifles and pump shotguns | Flame Tongue AKMs and pump shotguns with buckshot and slugs |
@@ -65,9 +84,20 @@ Use a separate copy of an inhabited player map for every run. Keep Tasty Armory 
 | `-rrusas` | CE only | Flame Tongue USAS-12 automatic shotguns with three shells per burst and nine pellets per shell |
 | `-rrplain` | CE only | USAS-12 control with all equipment unenchanted |
 
-Each side has twelve pawns wearing lamellar armor with a +2 enhancement except in the control. Mixed fights use barricades. The USAS-12 stress tests use open ground away from the starting colonist. Give the game time to refresh the firing lanes, then run normal attack jobs for 1,080 ticks. The observers in Tests/GuildFirefight.cs count distinct launched projectiles, physical impacts, blocked and lethal hits, eligible contacts, physical damage, eligible damage, requested bonus and final bonus. A gun used in melee also carries the enchantment. Record butt strikes separately and exclude their bonus wounds from projectile totals. Inspect the latest block of classes.txt and the game log together. A green assertion alone can miss exceptions in the game's projectile tick loop.
+The dragon hunt pits twelve shooters against twelve 12-year-old wild fire skywyrms. Verify their dragon tag, exclude friendly fire from the measured damage and reject any force bonus on a human. The other fights have two teams of twelve pawns wearing lamellar armor with a +2 enhancement except in the control. Mixed fights use barricades. Do not interrupt CE hunkering or cover jobs to retarget shooters. The USAS-12 stress tests use open ground away from the starting colonist. Give the game time to refresh the firing lanes, then run normal attack jobs for 1,080 ticks. The observers in Tests/GuildFirefight.cs count distinct launched projectiles, physical impacts, blocked and lethal hits, eligible contacts, physical damage, eligible damage, requested bonus and final bonus. A gun used in melee also carries the enchantment. Record butt strikes separately and exclude their bonus wounds from projectile totals. Inspect the latest block of classes.txt and the game log together. A green assertion alone can miss exceptions in the game's projectile tick loop.
 
-Compare CE magazine expenditure times pellet count against launches. Check the rate independently from the configured burst and sum the capped bonus for every eligible impact. For the unconditional runes in these tests, every eligible impact must produce one typed damage event and the requested amount must match the sum. Report final bonus damage divided by all physical damage from the same shots, including killing blows. This measures the direct contribution in one fight. It excludes delayed fire, melee and any change to future shots caused by earlier kills. Do not compare raw damage totals from different fights as a DPS measure.
+Compare CE magazine expenditure times pellet count against launches. Check the rate independently from the rune and configured burst and sum the capped bonus for every eligible impact. For the unconditional runes in these tests, every eligible impact must produce one typed damage event and the requested amount must match the sum. Report final bonus damage divided by all physical damage from the same shots, including killing blows. This measures the direct contribution in one fight. It excludes delayed fire, melee and any change to future shots caused by earlier kills. Do not compare raw damage totals from different fights as a DPS measure.
+
+### Dragon Slayer field check
+
+In the first 1,080-tick hunt with the specialist rates, all 137 eligible ranged hits on wild fire skywyrms produced the expected force damage event. The direct contribution is lower than the listed rate where a hit reached the ceiling, a target died or defenses reduced the extra damage. These results cover the Core skywyrm race. External dragons depend on their creature profiles.
+
+| Combat | Weapon | Eligible impacts | Physical | Extra force dealt | Increase |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Vanilla | Assault rifle | 63 | 959.06 | 462.01 | 48.17% |
+| Vanilla | Bolt-action rifle | 22 | 519.00 | 453.00 | 87.28% |
+| CE | AKM | 38 | 1,031.67 | 511.18 | 49.55% |
+| CE | Bolt-action rifle | 14 | 396.08 | 336.09 | 84.86% |
 
 ### Suppression regression
 
@@ -76,3 +106,5 @@ On RimWorld 1.7.5041 the initial USAS-12 probe checked an 8 by 8 area around (15
 The firing field now includes both lines and every row. Check each position after the preparation ticks and check all pawns again before starting combat. The corrected unenchanted control completed with 1,170 pellets and more than 300 cover searches before enabling the compatibility guards.
 
 In normal play, ExtendedSuppression declines smoke requests for off-map pawns and pawns without the suppression component. It declines cover searches without a valid passable region. The `-rrplain` probe checks a rock cell and invokes both CE methods on a despawned fighter after the battle. The guards leave CE's suppression calculation, target selection and smoke jobs intact.
+
+During the specialist rune tests, CE reported a pawn hunkering without suppression from `CompSuppressable.get_IsHunkering` once in the mixed minigun and chain shotgun fight and twice in the enchanted USAS-12 fight. The probe deferred to non-interruptible jobs. CE attempted its own recovery and the damage checks completed. Keep this separate from the invalid spawn regression. The cause remains unconfirmed.

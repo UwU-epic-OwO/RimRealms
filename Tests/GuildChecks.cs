@@ -54,7 +54,7 @@ public sealed partial class GameProbe
     void GuildChecks(Action<bool,string> check,Action<string> log){
         var g=GuildLedger.CurrentLedger;
         var home=Find.Maps.First(m=>m.IsPlayerHome);
-        if(GenCommandLine.CommandLineArgPassed("rrminigun") || GenCommandLine.CommandLineArgPassed("rrsingle") || GenCommandLine.CommandLineArgPassed("rrfight") || GenCommandLine.CommandLineArgPassed("rrrapid") ||
+        if(GenCommandLine.CommandLineArgPassed("rrdragon") || GenCommandLine.CommandLineArgPassed("rrminigun") || GenCommandLine.CommandLineArgPassed("rrsingle") || GenCommandLine.CommandLineArgPassed("rrfight") || GenCommandLine.CommandLineArgPassed("rrrapid") ||
            GenCommandLine.CommandLineArgPassed("rrusas") || GenCommandLine.CommandLineArgPassed("rrplain")){
             GuildFirefight.Run(home,check,log);
             return;

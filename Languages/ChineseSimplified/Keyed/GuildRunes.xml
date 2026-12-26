@@ -28,7 +28,7 @@
   <RR_Gear_Recover>从{1}提取{0}</RR_Gear_Recover>
   <RR_Gear_Recovered>已从{1}提取{0}。</RR_Gear_Recovered>
   <RR_Gear_Magic>武器攻击在判定物理抗性时视为魔法攻击。</RR_Gear_Magic>
-  <RR_Gear_Burst>这把武器的每枚弹丸最多追加 {0}% 伤害。</RR_Gear_Burst>
+  <RR_Gear_Burst>这把武器追加 {0}% 伤害，每枚弹丸最多追加 {1} 点。</RR_Gear_Burst>
   <RR_Gear_Busy>没有殖民者能到达并预留这两件物品。</RR_Gear_Busy>
   <RR_Gear_Unavailable>请先允许使用物品，等待其空闲。</RR_Gear_Unavailable>
   <RR_Gear_None>没有兼容的装备</RR_Gear_None>

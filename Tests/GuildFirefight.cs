@@ -14,7 +14,7 @@ namespace RimDND;
 internal static class GuildFirefight
 {
     sealed class Group {
-        internal string name;
+        internal string name,effect;
         internal int invalid,melee,burst,pellets,contacts,impacts,stopped,lethal,extras;
         internal float physical,eligible,budget,bonus,dealt;
         internal HashSet<Thing> shots=new();
@@ -26,21 +26,29 @@ internal static class GuildFirefight
     // Rifle butt strikes can occur after a charge. Keep their entire nested
     // damage call separate from ranged totals, including the magical wound.
     static bool ranged;
-    static void StartContact(Pawn __0,DamageInfo __2,float __4,float __6,out bool __state){
+    static void StartContact(Pawn __0,Pawn __1,DamageInfo __2,float __4,float __6,out bool __state){
         __state=ranged;
         ranged=__2.Def.isRanged;
         if(!teams.TryGetValue(__0,out var g))return;
         if(!ranged){g.melee++;return;}
         float rate=g.burst>1 ? .2f : .4f;
         if(__4!=rate)g.invalid++;
+        if(g.effect=="DragonSlayer" && __1.def.defName!="RimRealms_WildSkywyrm")return;
+        var (percent,cap)=g.effect switch{
+            "DragonSlayer"=>(50,30),"FrostBrand"=>(15,10),"Wounding"=>(10,8),_=>(20,12)
+        };
         g.eligible+=__6;
         g.contacts++;
-        g.budget+=Math.Min(12f,__6*rate);
+        g.budget+=Math.Min(cap,__6*percent*(g.burst>1?1:2)/100f);
     }
     static void EndContact(bool __state)=>ranged=__state;
     static void Wound(Thing __instance,DamageInfo __0,DamageWorker.DamageResult __result){
         if(__instance is not Pawn || __0.Instigator is not Pawn p || !teams.TryGetValue(p,out var g) || __result==null)return;
-        if(__0.Def.defName is "RR_RiderFire" or "RR_RiderCold" or "RR_Wounding"){
+        if(g.effect=="DragonSlayer" && __instance.def.defName!="RimRealms_WildSkywyrm"){
+            if(__0.Def.defName=="RR_RiderForce")g.invalid++;
+            return;
+        }
+        if(__0.Def.defName is "RR_RiderForce" or "RR_RiderFire" or "RR_RiderCold" or "RR_Wounding"){
             if(!ranged)return;
             g.extras++;g.bonus+=__0.Amount;g.dealt+=__result.totalDamageDealt;
         }else if(__0.Def.isRanged && __0.Weapon!=null){
@@ -67,6 +75,8 @@ internal static class GuildFirefight
 
     internal static void Run(Map map,Action<bool,string> check,Action<string> log){
         bool ce=ModsConfig.IsActive("CETeam.CombatExtended");
+        bool hunt=GenCommandLine.CommandLineArgPassed("rrdragon");
+        var dragons=new List<Pawn>();
         bool single=GenCommandLine.CommandLineArgPassed("rrsingle");
         bool minigun=GenCommandLine.CommandLineArgPassed("rrminigun");
         bool rapid=minigun || GenCommandLine.CommandLineArgPassed("rrrapid");
@@ -105,39 +115,47 @@ internal static class GuildFirefight
                 foreach(var plant in cell.GetThingList(map).OfType<Plant>().ToList())plant.Destroy();
             // Give both squads cover and allow the map to refresh regions after setup.
             // Run the automatic-shotgun stress case in open ground.
-            if(!usas && !single && !minigun)foreach(int x in new[]{-4,4})for(int z=-6;z<6;z++){
+            if(!hunt && !usas && !single && !minigun)foreach(int x in new[]{-4,4})for(int z=-6;z<6;z++){
                 // Leave open lanes between sections of cover for the slug shooters.
                 if(ce && !rapid && (z+6)%3==2)continue;
                 GenSpawn.Spawn(ThingMaker.MakeThing(ThingDef.Named("Barricade"),ThingDefOf.Steel),center+new IntVec3(x,0,z),map);
             }
             for(int tick=0;tick<120;tick++)Find.TickManager.DoSingleTick();
             for(int side=0;side<2;side++)for(int row=0;row<rows;row++){
-                var p=PawnGenerator.GeneratePawn(new PawnGenerationRequest(side==0?PawnKindDefOf.Colonist:PawnKindDefOf.Pirate,
-                    side==0?Faction.OfPlayer:Faction.OfPirates,tile:map.Tile,forceGenerateNewPawn:true,forceNoGear:true,
-                    canGeneratePawnRelations:false,mustBeCapableOfViolence:true,fixedBiologicalAge:25));
                 var spot=center+new IntVec3(side==0?-offset:offset,0,row-rows/2);
                 if(!Field(center).Contains(spot) || !Clear(spot,map) || spot.GetRegion(map,RegionType.Set_Passable)==null)
                     throw new InvalidOperationException("Invalid firing position "+spot);
+                if(hunt && side==1){
+                    var dragon=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDef.Named("RimRealms_WildSkywyrm"),
+                        tile:map.Tile,forceGenerateNewPawn:true,fixedBiologicalAge:12));
+                    GenSpawn.Spawn(dragon,spot,map);
+                    dragons.Add(dragon);
+                    continue;
+                }
+                var p=PawnGenerator.GeneratePawn(new PawnGenerationRequest(side==0?PawnKindDefOf.Colonist:PawnKindDefOf.Pirate,
+                    side==0?Faction.OfPlayer:Faction.OfPirates,tile:map.Tile,forceGenerateNewPawn:true,forceNoGear:true,
+                    canGeneratePawnRelations:false,mustBeCapableOfViolence:true,fixedBiologicalAge:25));
                 GenSpawn.Spawn(p,spot,map);
                 if(side==0)p.drafter.Drafted=true;
                 p.skills.GetSkill(SkillDefOf.Shooting).Level=17;
-                bool rifle=single || minigun || !usas && row%3==0;
-                string gun=single?"Gun_BoltActionRifle":rifle?(rapid?"Gun_Minigun":ce?"CE_Gun_AKM":"Gun_AssaultRifle"):
+                bool rifle=hunt || single || minigun || !usas && row%3==0;
+                string gun=single || hunt && row%2==0?"Gun_BoltActionRifle":rifle?(rapid?"Gun_Minigun":ce?"CE_Gun_AKM":"Gun_AssaultRifle"):
                     usas?"CE_Gun_USASTwelve":rapid?"Gun_ChainShotgun":"Gun_PumpShotgun";
                 string name=rifle || !ce?gun:usas || row%3==1?"Buck":"Slug";
                 var w=(ThingWithComps)ThingMaker.MakeThing(ThingDef.Named(gun));
                 p.equipment.AddEquipment(w);
-                if(!control)w.TryGetComp<GuildEnchantment>().effect=rapid?(rifle?"FrostBrand":"Wounding"):"FlameTongue";
+                string effect=hunt?"DragonSlayer":rapid?(rifle?"FrostBrand":"Wounding"):"FlameTongue";
+                if(!control)w.TryGetComp<GuildEnchantment>().effect=effect;
                 var armor=ThingDef.Named("TA_LamellarArmor");
                 var a=(Apparel)ThingMaker.MakeThing(armor,armor.MadeFromStuff?GenStuff.DefaultStuffFor(armor):null);
                 if(!control)a.TryGetComp<GuildEnchantment>().level=2;
                 p.apparel.Wear(a,true);
                 var v=p.equipment.PrimaryEq.PrimaryVerb;
-                if(!groups.TryGetValue(name,out var g))groups[name]=g=new Group{name=rifle || !ce?gun:gun+"_"+name,burst=v.verbProps.burstShotCount,pellets=name=="Buck"?9:1};
+                if(!groups.TryGetValue(name,out var g))groups[name]=g=new Group{effect=effect,name=rifle || !ce?gun:gun+"_"+name,burst=v.verbProps.burstShotCount,pellets=name=="Buck"?9:1};
                 teams[p]=g;
                 if(ce){
                     var comp=AccessTools.Property(v.GetType(),"CompAmmo").GetValue(v);
-                    var ammo=ThingDef.Named(single?"Ammo_303British_FMJ":rifle?(rapid?"Ammo_762x51mmNATO_FMJ":"Ammo_762x39mmSoviet_FMJ"):"Ammo_12Gauge_"+name);
+                    var ammo=ThingDef.Named(gun=="Gun_BoltActionRifle"?"Ammo_303British_FMJ":rifle?(rapid?"Ammo_762x51mmNATO_FMJ":"Ammo_762x39mmSoviet_FMJ"):"Ammo_12Gauge_"+name);
                     AccessTools.Method(comp.GetType(),"ResetAmmoCount").Invoke(comp,new object[]{ammo});
                     int Left()=>(int)AccessTools.Property(comp.GetType(),"CurMagCount").GetValue(comp);
                     magazines.Add((g,Left(),Left));
@@ -145,9 +163,11 @@ internal static class GuildFirefight
                         throw new InvalidOperationException("Wrong CE load for "+ammo.defName);
                 }
             }
-            check(teams.Count==2*rows && teams.Keys.All(p=>p.Spawned && p.Position.Walkable(map) &&
+            if(hunt)check(dragons.Count==rows && dragons.All(d=>d is not SummonedPawn && d.GetComp<SkywyrmComp>()!=null &&
+                Creatures.Of(d).Is(CreatureType.Dragon)),"Twelve actual adult wild fire skywyrms");
+            check(teams.Count+dragons.Count==2*rows && teams.Keys.Concat(dragons).All(p=>p.Spawned && p.Position.Walkable(map) &&
                 p.Position.GetRegion(map,RegionType.Set_Passable)!=null),"All shooters spawned on passable ground "+Field(center));
-            LordMaker.MakeNewLord(Faction.OfPirates,new LordJob_AssaultColony(Faction.OfPirates,false,false,false,false,false),map,
+            if(!hunt)LordMaker.MakeNewLord(Faction.OfPirates,new LordJob_AssaultColony(Faction.OfPirates,false,false,false,false,false),map,
                 teams.Keys.Where(p=>p.Faction==Faction.OfPirates).ToList());
             bool Up(Pawn p)=>p.Spawned && !p.Downed && !p.Dead;
             int reserved=0;
@@ -161,7 +181,7 @@ internal static class GuildFirefight
                         reserved++;
                         continue;
                     }
-                    var target=teams.Keys.Where(q=>Up(q) && p.HostileTo(q)).OrderBy(q=>p.Position.DistanceToSquared(q.Position)).FirstOrDefault();
+                    var target=(hunt?dragons.Where(Up):teams.Keys.Where(q=>Up(q) && p.HostileTo(q))).OrderBy(q=>p.Position.DistanceToSquared(q.Position)).FirstOrDefault();
                     if(target==null)continue;
                     var job=JobMaker.MakeJob(JobDefOf.AttackStatic,target);
                     job.verbToUse=v;
@@ -173,7 +193,7 @@ internal static class GuildFirefight
             log($"Live CE={ce} USAS={usas} control={control} rapid={rapid} ticks={GenTicks.TicksGame-start} standing={teams.Keys.Count(Up)} deferred={reserved}");
             foreach(var g in groups.Values){
                 int spent=magazines.Where(x=>x.group==g).Sum(x=>x.loaded-x.remaining());
-                log($"{g.name} burst={g.burst} pellets={g.pellets} spent={spent} launches={g.shots.Count} impacts={g.impacts} stopped={g.stopped} lethal={g.lethal} contacts={g.contacts} melee={g.melee} invalid={g.invalid} riders={g.extras} physical={g.physical:F2} eligible={g.eligible:F2} expected={g.budget:F2} applied={g.bonus:F2} dealt={g.dealt:F2} increase={100*g.dealt/g.physical:F2}%");
+                log($"{g.name} rune={g.effect} burst={g.burst} pellets={g.pellets} spent={spent} launches={g.shots.Count} impacts={g.impacts} stopped={g.stopped} lethal={g.lethal} contacts={g.contacts} melee={g.melee} invalid={g.invalid} riders={g.extras} physical={g.physical:F2} eligible={g.eligible:F2} expected={g.budget:F2} applied={g.bonus:F2} dealt={g.dealt:F2} increase={100*g.dealt/g.physical:F2}%");
             }
             foreach(var g in groups.Values){
                 check(g.shots.Count>=2*g.pellets && g.impacts>0,"Live rounds connected "+g.name);
