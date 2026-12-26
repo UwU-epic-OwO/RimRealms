@@ -50,12 +50,12 @@ public sealed partial class OriginComp
     int warrenEnd,howlEnd,folkEnd;
     string folkForm;
     bool PersonalFolk(string family)=>folkEnd>PowerTick && folkForm==family;
-    void AlliedSummary(List<string> lines){
+    void AlliedSummary(EffectLines lines){
         if(HasForm)return;
-        if(howlEnd>PowerTick)lines.Add(AlliedFolk.Text("Wolfein","Power")+" · "+Remaining(howlEnd));
-        if(warrenEnd>PowerTick && HasHeritage("Ratkin"))lines.Add(AlliedFolk.Text("Ratkin","Power")+" · "+Remaining(warrenEnd));
+        if(howlEnd>PowerTick)lines.Timed(AlliedFolk.Text("Wolfein","Power"),howlEnd," · ");
+        if(warrenEnd>PowerTick && HasHeritage("Ratkin"))lines.Timed(AlliedFolk.Text("Ratkin","Power"),warrenEnd," · ");
         if(folkEnd>PowerTick && folkForm is not ("Miho" or "MoeLotl") && AlliedFolk.Known(folkForm) && HasHeritage(folkForm))
-            lines.Add(AlliedFolk.Text(folkForm,"Power")+" · "+Remaining(folkEnd));
+            lines.Timed(AlliedFolk.Text(folkForm,"Power"),folkEnd," · ");
     }
     void ExpireAllied(){
         if(Expired(ref warrenEnd) | Expired(ref howlEnd) | Expired(ref folkEnd)){

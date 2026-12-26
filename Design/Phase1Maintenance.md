@@ -2,9 +2,16 @@
 
 [Core roadmap](Compatibility.md#core-roadmap) · [Player compatibility tables](../Guides/Compatibility.md)
 
-Keep Core maintenance and the project-wide architecture overhaul on `main` through v0.5.0. Pause Phase 2 until the full overhaul has shipped. Start the maintenance and Phase 2 lines from that same release tag, carrying forward any earlier Phase 2 work selectively. Merge fixes forward before testing expansion content. Shared integration rules stay in Core.
+Keep Core maintenance and the v0.5.0 overhaul on `main`. Phase 2 has a separate worktree and branch (`guild-phase-2`). Keep its content out of the Core release. Merge fixes forward and reconcile with the v0.5.0 tag before testing expansion content. Shared integration rules stay in Core.
 
-The [v0.5.0 architecture guide](CoreArchitecture.md) tracks shared systems and repeatable checks. Before release, repeat the heavy combat profile with fixed numbers of active combatants, and run the compatibility and visual checks against the reorganized build.
+## v0.5.0 release review
+
+The [architecture guide](CoreArchitecture.md) covers the folder migration, cast lifecycle, geometry, idle cost, active effects and test entry points. The remaining work is grouped by the result players should see.
+
+1. **Recognizable spells and abilities.** The [spell ledger](AVSpells.tsv) has 138 priority entries out of 364. The [ability ledger](AVAbilities.tsv) has 54 out of 310. These are review counts. Several entries already have dedicated effects and gameplay checks. Review existing footage and capture missing cases with live sound. Begin with area boundaries, reactions and high-impact spells. Continue through utility, summoning, travel and ordinary variants. Record shared demonstrations by ID and flag failures for rework. Keep formal approval tied to the criteria below.
+2. **Predictable combat cost.** Repeat the [raid profile](CoreArchitecture.md#measurements-during-the-overhaul) with the same active population, targets and controlled damage in both runs. Separate idle, ordinary combat and classed combat. Measure tick time, allocations, retained memory and rendered frame time separately. Profile repeated targeting, ally checks, auras, reaction checks and overlapping effects before changing them. Include the larger colony and multiple maps from [release checks](CoreReleaseChecks.md#outstanding-release-checks).
+3. **Old colonies and optional mods.** Test a copy of a v0.4.7 colony through a level change and a second save. Verify both vitality modes, existing spell debts, pending casts and held summons. Check concentration and overlapping volleys across reload. Repeat with Core and Harmony alone, then add modules and representative providers independently. Include actual CE mitigation, alternate melee renderers, forms and crowded Health panels.
+4. **Candidate build.** Recheck manual targeting at different zoom, cooldown text and spell costs at the rank 3/4 boundary, XP pacing and the new interface in both languages. Run the checks in [the refactor plan](CoreRefactor.md) against the candidate. Build the player DLL, verify ZIP contents and hashes, and keep Workshop submission with the author.
 
 ## Maintenance priorities
 
@@ -68,7 +75,7 @@ Start with the [gameplay checklist](GameplayReview.md). Review [spells](AVSpells
 - The 18-scene status run passed 159 checks per profile with Core and with SQUISHY Ranged + Melee and Show Me Your Hands. The expanded martial run passed 91 checks each with Core, Hands alone, Melee Animation with Hands, and SQUISHY with Hands. The latter moved the draw origin by up to 0.211 cells in the recorded run. Each profile included a native rifle deflection and an equipped longsword counter.
 - The pose follow-up supersedes the earlier animation check. Autostart skipped the main-menu setup for Show Me Your Hands. Initialize its race and weapon settings before testing. All four profiles passed 133 martial checks each. Separate live longsword tests with Melee Animation and SQUISHY each triggered Parry and Flurry. Combine native lunge travel with the Monk pose when checking reach. Inspect both fists on alternating Flurry contacts, the longsword grip through Parry, the return from Quivering Palm while armed, and off-hand materials after SMYH replaces its graphics dictionaries. Continue testing transformed pawns, unusual weapons and execution sequences.
 - Check mouse selection at varied zoom. Test CE presentation separately. The Mage Armor contact flash uses the vanilla mitigation path. Review normal-speed live audio in both languages before marking an entry approved. Review clips with synchronized sound assets cannot validate the in-game mix.
-- Continue through outstanding families before the fixed-population combat profiling pass. Keep Phase 2 paused.
+- Continue through outstanding families before the fixed-population combat profiling pass. Keep expansion work separate.
 
 ## Required audiovisual audit
 
