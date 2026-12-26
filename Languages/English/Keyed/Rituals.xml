@@ -4,7 +4,7 @@
   <RRText_Rites_ScoutHint>Jump to the animal sharing its senses.</RRText_Rites_ScoutHint>
   <RRText_Rites_CastHint>Right-click to cast without a slot. When no fast cast is available, left-click also performs the ritual. Material costs still apply.</RRText_Rites_CastHint>
   <RRText_Rites_beastSense>Beast Sense</RRText_Rites_beastSense>
-  <RRText_Rites_beastSenseHint>Touch a tame Beast to borrow its senses. Every 6 seconds it marks the nearest visible enemy within 16 cells. Use View scout in the spell tray to follow its position. The link breaks if the Beast can no longer see or leaves your faction.</RRText_Rites_beastSenseHint>
+  <RRText_Rites_beastSenseHint>Touch a tame Beast to borrow its senses. Every 6 seconds it marks the nearest visible enemy within 16 cells. Select the caster and use View scout on the command bar to follow its position. The link breaks if the Beast can no longer see or leaves your faction.</RRText_Rites_beastSenseHint>
   <RRText_Rites_feignDeath>Feign Death</RRText_Rites_feignDeath>
   <RRText_Rites_feignDeathHint>Touch a living ally to place them in a deathlike trance. They cannot act and most foes overlook them. They resist all physical and elemental damage, including poison and necrotic damage. Psychic attacks still harm them normally. Bleeding continues.</RRText_Rites_feignDeathHint>
 </LanguageData>

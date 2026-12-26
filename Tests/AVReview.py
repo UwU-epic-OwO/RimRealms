@@ -268,9 +268,11 @@ def commands():
     direct = r'\bId\s*=\s*"(\w+)"\s*,\s*Name\s*=\s*([^,\n]+)'
     helper = r'(?:yield return |var (?:metabolism|song|tune)\s*=\s*)(\w+)\((?:C\.\w+,\s*)?"(\w+)"\s*,\s*([^,\n]+)'
     custom_names = {
-        'haloLight': 'Halo light', 'warBond': 'Weapon Bond / Pact Blade / Recall Weapon',
+        'haloLight': 'Halo light', 'warBond': 'Weapon Bond / Pact Blade',
         'beastAssist': 'Assist', 'beastAttack': 'Attack', 'beastReturn': 'Heel',
-        'oathPower': 'Oath capstone', 'huntersMark': 'Hunter’s Mark / Transfer Mark',
+        'oathPower': 'Oath capstone', 'huntersMark': 'Hunter’s Mark',
+        'cancelParry':'Cancel Parry', 'cancelPalm':'Cancel Quivering Palm',
+        'cancelPrecision':'Cancel Precision Attack', 'cancelSmite':'Cancel Smite',
         'paladinSmite': "Paladin’s Smite", 'gloryAlly': 'Choose ward', 'branches': 'Branches of the Tree',
         'dismissZone':'End active zone', 'endFormFocus':'End current form', 'endField':'End active field',
         'endBoon':'End active boon', 'endControlMagic':'End active control', 'endWeaponSpell':'Release weapon spell',
@@ -286,12 +288,12 @@ def commands():
             yield key, custom_names.get(key, name.strip('"')), stem, match.start(), 'command'
         for match in pairs(stem, r'\bName\s*=\s*"([^"]+)"\s*,\s*Id\s*=\s*"(\w+)"'):
             yield match[2], match[1], stem, match.start(), 'command'
-        if "Characters" not in path.parts and stem != 'StyleEffects':
+        if "Characters" not in path.parts and stem not in ('StyleEffects', 'FollowUpCommands'):
             continue
         for match in pairs(stem, helper):
             method, key, name = match.groups()
             if method not in ('Action Button FieldAction Jump Maneuver NatureCommand Passive Power PsiAction '
-                              'Switch Talent Toggle Trigger Guard Make BlowChoice').split():
+                              'Switch Talent Toggle Trigger Guard Make BlowChoice Disarm').split():
                 raise ValueError(f"Inspect new command helper {method} in {stem}")
             mode = 'trigger' if method in ('Passive', 'Guard', 'Toggle', 'Trigger', 'Switch', 'BlowChoice') else 'command'
             yield key, custom_names.get(key, name.strip('"')), stem, match.start(), mode

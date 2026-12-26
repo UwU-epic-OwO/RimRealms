@@ -36,7 +36,7 @@ public sealed partial class OriginComp
     Command_Action BorrowedFlight(){
         int range=FormFlightRange;
         var cmd=new Command_Action{defaultLabel=DisplayText.Get("Soar"),groupable=false,
-            icon=DivineArt.Icon(Pages[DivineIndex("flight")].icon),
+            icon=FeatureArt.Texture(Pages[DivineIndex("flight")].icon,out var uv),iconTexCoords=uv,
             defaultDesc="RR_FormFlightTip".Translate(range),
             action=()=>Find.Targeter.BeginTargeting(new TargetingParameters{
                 canTargetLocations=true,canTargetPawns=false,canTargetBuildings=false,

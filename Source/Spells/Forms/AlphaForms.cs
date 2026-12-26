@@ -71,7 +71,7 @@ public sealed partial class OriginComp
         var command=new Command_Action{
             defaultLabel=("RR_Alpha"+shot).Translate(),groupable=false,
             defaultDesc=("RR_Alpha"+shot+"Desc").Translate()+"\n"+"RR_AlphaRecharge".Translate(),
-            icon=DivineArt.Icon(Pages[DivineIndex(icon)].icon),
+            icon=FeatureArt.Texture(Pages[DivineIndex(icon)].icon,out var uv),iconTexCoords=uv,
             action=()=>HeritageTarget(p=>AlphaReady(shot) && AlphaTarget(shot,p),p=>AlphaFormAttack(shot,p),AlphaRange)
         };
         if(!AlphaReady(shot))command.Disable(wyrmReady>PowerTick?Remaining(wyrmReady):"RR_AlphaBusy".Translate().ToString());

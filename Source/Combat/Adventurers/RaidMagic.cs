@@ -79,16 +79,7 @@ public sealed partial class OriginComp
 
     bool PartyHaste(){
         if(!FocusFree || !RaidReady("haste"))return false;
-        Pawn best=null;
-        int score=0;
-        foreach(var ally in Caster.Map.mapPawns.SpawnedPawnsInFaction(Caster.Faction)){
-            if(ally==Caster || ally.Downed || !ally.Position.InHorDistOf(Caster.Position,ManualRange("haste")) ||
-                ally.GetComp<OriginComp>() is not {HostileAdventurer:true} partner ||
-                partner.Build.ClassAt(1) is not (C.Barbarian or C.Fighter or C.Monk or C.Ranger or C.Paladin or C.Rogue))continue;
-            int next=partner.Build.Level+(ally.mindState?.enemyTarget!=null?10:0);
-            if(next<=score || !ValidBuffRecipient("haste",ally,false) || RaidReserved(ally,"haste"))continue;
-            score=next;best=ally;
-        }
+        var best=PartyHasteTarget(false);
         return best!=null && RaidCast("haste",best);
     }
 

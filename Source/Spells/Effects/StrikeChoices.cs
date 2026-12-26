@@ -42,13 +42,13 @@ public sealed partial class OriginComp
         MoteMaker.ThrowText(body.DrawPos,body.Map,DisplayText.Get("Bound · one day"));
         return true;
     }
+    CombatAction ReleaseWeaponSpell(){
+        var page=Pages[DivineIndex(primedStrike)];
+        return new CombatAction{Id="endWeaponSpell",Name="Release "+page.name,Icon=page.icon,Kind=TrayKind.Spells,
+            Count="Armed · "+Remaining(primeUntil),Description="Dismiss this weapon blessing. The slot stays spent.",
+            CanAuto=false,Use=()=>primedStrike=null};
+    }
     IEnumerable<CombatAction> StrikeOptions(){
-        if(Primed){
-            var page=Pages[DivineIndex(primedStrike)];
-            yield return new CombatAction{Id="endWeaponSpell",Name="Release "+page.name,Icon=page.icon,Kind=TrayKind.Spells,
-                Count="Armed · "+Remaining(primeUntil),Description="Dismiss this weapon blessing. The slot stays spent.",
-                CanAuto=false,Use=()=>primedStrike=null};
-        }
         if(Caster.Faction==Faction.OfPlayer && (AvailablePage(DivineIndex("negativeFlood")) && Prepared("negativeFlood") ||
            AvailablePage(DivineIndex("fingerDeath")) && Prepared("fingerDeath"))){
             yield return new CombatAction{Id="bindVictims",Name="Bind the fallen",Kind=TrayKind.Spells,Icon=367,

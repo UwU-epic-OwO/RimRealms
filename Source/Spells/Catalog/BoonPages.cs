@@ -135,7 +135,7 @@ public sealed partial class OriginComp
     };
     // Append to the end of Pages so old spell indices remain stable.
     static (string id,string name,int rank,int icon,string school,string detail)[] AdditionalRites=>new (string,string,int,int,string,string)[]{
-        ("beastSense","Beast Sense",2,694,"Divination","Touch a tame Beast to borrow its senses. Every 6 seconds it marks the nearest visible enemy within 16 cells. Use View scout in the spell tray to follow its position. The link breaks if the Beast can no longer see or leaves your faction."),
+        ("beastSense","Beast Sense",2,694,"Divination","Touch a tame Beast to borrow its senses. Every 6 seconds it marks the nearest visible enemy within 16 cells. Select the caster and use View scout on the command bar to follow its position. The link breaks if the Beast can no longer see or leaves your faction."),
         ("feignDeath","Feign Death",3,695,"Necromancy","Touch a living ally to place them in a deathlike trance. They cannot act and most foes overlook them. They resist all physical and elemental damage, including poison and necrotic damage. Psychic attacks still harm them normally. Bleeding continues.")
     };
     static bool BoonSpell(string id)=>BoonClasses(id).Length>0;

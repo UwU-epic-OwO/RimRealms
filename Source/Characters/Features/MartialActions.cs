@@ -473,9 +473,10 @@ public sealed partial class OriginComp
         return new CombatAction {
             Id=id, Name=name, Description=text+" Cost: 1 "+cost+".\n"+ChargeForecast(pool),
             Count=(id is ("parry" or "precision") && RelentlessReady?DisplayText.Get("Relentless · d6"):
-                id is "surge" or "guidedStrike"?ChargeCount(pool,max):$"{Balance(id)}/{max}") + (cancel ? " · Cancel "+Remaining(id=="parry"?parryUntil:preciseUntil) : ""),
+                id is "surge" or "guidedStrike"?ChargeCount(pool,max):$"{Balance(id)}/{max}") + (cancel ? " · "+Remaining(id=="parry"?parryUntil:preciseUntil) : ""),
             Kind=id=="parry"?TrayKind.Reactions:TrayKind.Martial, Icon=icon, Policy=policy,
-            Use=()=>SelectMartial(id), Disabled=Blocked(id), CanReserve=true
+            Use=()=>{if(!(id=="parry" && Guarding || id=="precision" && ArmedPrecision))SelectMartial(id);},
+            Disabled=cancel?"Armed.":Blocked(id), CanReserve=true
         };
     }
 

@@ -182,6 +182,6 @@ public sealed partial class OriginComp
         if(CombatPrayer(id))return !automatic && PrayerCandidate(id,p);
         if(id=="sacred")return OffensiveCandidate(p) && (!automatic || p.Position.InHorDistOf(Caster.Position,8*(int)Mode(id)));
         return (!automatic && Medical(id)?Patient(p):Friendly(p)) && Eligible(id,p) &&
-            (!automatic || MendPriority(p)>=4-(int)Mode(id));
+            (!automatic || MendPriority(p)>=4-(int)Mode(id) && (id!="massWord" || SecondPatient(p,true)));
     }
 }

@@ -36,6 +36,13 @@ Use separate profiles with Core alone, Show Me Your Hands, Melee Animation with 
 
 Keep the controlled hit tests distinct from footage of native melee verbs. A combat overlay must not invent a second sword, move the gameplay position, expose a hidden source or imply a successful hit during windup. Preserve nonverbal feedback when text is disabled. For attack comparisons, report whether sound was recorded from the game or reconstructed from cue files.
 
+## Autocast and temporary commands
+
+- Test the pawn's decision separately from the spell effect. Run `-rrcooldowns` with and without Combat Extended. Start with no policies, then enable one at a time. Check the reservation, interrupt the warmup and verify the slot is available again. Enter a blast or cone with a friendly after aim. Test both a safe release and a veto. Adding a stockpile can paint surrounding Home cells automatically. Verify the full footprint before attributing a refusal to a particular rule.
+- Run `-rrreview -rrfreecrowd` for the matched level 13 parties with weapon orders and ordinary automation. The casters can arrive with paid Mage Armor. There are no scripted opening spells in this variant. Compare the decision and release records for both sides. Give the specialized blast fixture an Evoker so an Illusionist's legitimate defensive opener cannot invalidate a Fireball test.
+- Run `-rrgeometry` and `-rrpilot -rrfollowups` in both languages. Check the actual pawn commands alongside an open tray. One cancel command should exist during casting. Move Daggers and End focus need distinct icons. Exercise cooldowns, stale clicks, free mark transfer with the original deadline and removal after Etherealness expires.
+- Guide handoff for Combat, Focus, Auto and Travel. Select the pawn to move daggers, step through walls, traverse a gate or end focus directly. Configure the original power in its tray. Automatic Haste favors a nearby drafted martial ally. Group attacks require 4, 3 or 2 eligible targets depending on policy. The five direct blasts support opt-in automation and use normal rank cooldowns.
+
 ## Where the code goes
 
 - Put ability eligibility, costs and results in the owning feature or spell. Use shared casting, reaction, targeting and area rules before introducing another path. Keep optional mod hooks in Compatibility.

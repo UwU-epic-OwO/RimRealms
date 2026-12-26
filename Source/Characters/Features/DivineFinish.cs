@@ -227,10 +227,10 @@ public sealed partial class OriginComp
                 Use=()=>AimProtection(true)
             };
         }
-        if(Ordained>=6 && DoubleActive)yield return new CombatAction{
-            Id="swapDouble",Name="Trickster's Transposition",Kind=TrayKind.Martial,Icon=62,CanAuto=false,
-            Description="Swap places with your double within 12 cells. Its position must be clear. Cooldown 6s.",
-            Disabled=CanSwap?null:swapReady>PowerTick?Remaining(swapReady):"Cannot swap here.",Use=SwapDouble
-        };
     }
+    CombatAction SwapDoubleAction()=>new(){
+        Id="swapDouble",Name="Trickster's Transposition",Kind=TrayKind.Martial,Icon=62,CanAuto=false,
+        Count=Remaining(doubleEnd),Description="Swap places with your double within 12 cells. Its position must be clear. Cooldown 6s.",
+        Disabled=CanSwap?null:swapReady>PowerTick?Remaining(swapReady):"Cannot swap here.",Use=SwapDouble
+    };
 }

@@ -197,6 +197,11 @@ public sealed partial class OriginComp
         !CastingSpell && Ready && PathIs(C.Rogue,9,"Assassin");
     internal bool FastHandsActive=>Active && !LostTraining && PathIs(C.Rogue,3,"Thief");
 
+    CombatAction RecallAction()=>new(){
+        Id="recallWeapon",Name="Recall Weapon",Icon=FeatureArt.Style,Kind=TrayKind.Martial,CanAuto=false,
+        Description="RR_RecallWeaponAction".Translate().ToString(),Count=bondedBlade.LabelCap.ToString(),
+        Disabled=!ValidMartialUser || CastingSpell?"Unavailable":null,Use=()=>ReturnBond()
+    };
     IEnumerable<CombatAction> Disciplines(){
         CombatAction Button(string id,string name,int icon,string text,string count,string disabled,Action use)=>new(){
             Id=id,Name=name,Icon=icon,Description=text,Count=count,Disabled=disabled,Use=use,Kind=TrayKind.Martial,
@@ -222,14 +227,12 @@ public sealed partial class OriginComp
                 PsychicHidden?Remaining(psychicVeilEnd):left+"/1",unavailable??(left==0?ChargeForecast("psychicVeil"):null),
                 ()=>UsePsychicVeil());
         }
-        if(BondMaster){
+        if(BondMaster && !Recallable){
             var equipped=Caster.equipment?.Primary;
-            bool recall=Recallable;
-            yield return Button("warBond",recall?"Recall Weapon":PactBlade?"Pact of the Blade":"War Bond",FeatureArt.Style,
+            yield return Button("warBond",PactBlade?"Pact of the Blade":"War Bond",FeatureArt.Style,
                 "Bind your equipped weapon. Recall it to the ground beside you if dropped on this map. Held, reserved or burning weapons cannot return.\nBound weapon   ·   "+(bondedBlade?.LabelCap.ToString()??"None"),
-                recall?"Recall":equipped==bondedBlade && equipped!=null?"Bound":"Bind",unavailable??(recall?null:equipped==null?"Equip a weapon first":equipped==bondedBlade?"Already bound":null),()=>{
-                    if(recall){ReturnBond();return;}
-                    if(equipped!=null && Caster.equipment?.Primary==equipped){bondedBlade=equipped;Cue(BattleCue.Focus);}
+                equipped==bondedBlade && equipped!=null?"Bound":"Bind",unavailable??(equipped==null?"Equip a weapon first":equipped==bondedBlade?"Already bound":null),()=>{
+                    if(!Recallable && equipped!=null && Caster.equipment?.Primary==equipped){bondedBlade=equipped;Cue(BattleCue.Focus);}
                 });
         }
         if(build.Rank(C.Rogue)>=3)yield return Button("steadyAim","Steady Aim",FeatureArt.Ray,
@@ -272,7 +275,7 @@ public sealed partial class OriginComp
             yield return Button("quiveringPalm","Quivering Palm",FeatureArt.Attack,
                 "Arm for 6s. Spend 4 Focus on your next melee hit. After 3s the marked foe takes 56 force damage on this map. Constitution halves. Recovers in 6s.",
                 palmArmed>PowerTick?"Armed":palmReady>PowerTick?Remaining(palmReady):Charges("focus",HeroCapacity(C.Monk))+" Focus",
-                unavailable??(palmReady>PowerTick?"Recovering":palmArmed<=PowerTick && Charges("focus",HeroCapacity(C.Monk))<4?"Requires 4 Focus":null),
-                ()=>palmArmed=palmArmed>PowerTick?0:PowerTick+360);
+                unavailable??(palmReady>PowerTick?"Recovering":palmArmed>PowerTick?"Armed.":Charges("focus",HeroCapacity(C.Monk))<4?"Requires 4 Focus":null),
+                ()=>{if(palmArmed<=PowerTick)palmArmed=PowerTick+360;});
     }
 }

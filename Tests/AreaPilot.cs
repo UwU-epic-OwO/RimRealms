@@ -86,6 +86,12 @@ public sealed partial class GameProbe
                 return;
             }
         }
+        if(GenCommandLine.CommandLineArgPassed("rrfollowups")){
+            Find.ScreenshotModeHandler.Active=false;
+            if(frames==15)Find.Selector.Select(pilotCaster);
+            pilotCaster.GetComp<OriginComp>().ProbeFollowUps(frames,pilotSite,check,report,shot);
+            return;
+        }
         if(GenCommandLine.CommandLineArgPassed("rrinspection")){InspectionFrame(check,report,shot);return;}
         if(frames<26)return;
         int index=(frames-26)/95, frame=(frames-26)%95;

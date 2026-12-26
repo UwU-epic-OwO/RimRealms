@@ -26,6 +26,9 @@ public sealed partial class OriginComp
         var labels=new Dictionary<OriginComp,string>();
         var counts=new Dictionary<OriginComp,int>();
         var casting=new Dictionary<OriginComp,string>();
+        var shields=new Dictionary<OriginComp,int>();
+        bool legacy=GenCommandLine.CommandLineArgPassed("rrlegacycrowd");
+        bool free=GenCommandLine.CommandLineArgPassed("rrfreecrowd");
         var teams=new[]{home,raid};
         var classes=new[]{C.Fighter,C.Monk,C.Paladin,C.Wizard,C.Cleric,C.Sorcerer,C.Ranger,C.Druid};
         var branches=new[]{"Psi Warrior","Warrior of the Elements","Oath of Vengeance","Evocation","Life","Draconic","Hunter","Land"};
@@ -69,11 +72,26 @@ public sealed partial class OriginComp
                         if(block!=null)c.ApplySpent(block);
                         c.Invalidate();
                         p.drafter.Drafted=true;
-                        if(i==3)c.ProbeLoadout("haste");
-                        if(i==4)c.ProbeLoadout("bless");
-                        if(i==5)c.ProbeLoadout("magicMissile");
+                        if(legacy){
+                            if(i==3)c.ProbeLoadout("haste");
+                            if(i==4)c.ProbeLoadout("bless");
+                            if(i==5)c.ProbeLoadout("magicMissile");
+                        }else{
+                            // Mirror only the preparation plan. Keep the player's real
+                            // spellbook, slot costs, materials, reactions and AI policies.
+                            c.PrepareAdventurer(classes[i]);
+                            if(c.PreparedForArrival(classes[i]) && !c.PlateProtection){
+                                int slots=c.SlotsLeft(1);
+                                check(c.BeginSpell("armor",1,p) && c.ReleaseSpell() && c.Armored &&
+                                    c.SlotsLeft(1)==slots-1,"Approach Mage Armor paid once "+label);
+                            }
+                        }
                         foreach(var a in c.Actions().Where(a=>a.CanAuto).ToList())c.SetMode(a.Id,AutoMode.Eager);
                     }
+                    var ready=RaidKit(classes[i]).Where(s=>c.AvailablePage(SpellLists.Index(s)) && c.Prepared(s));
+                    string auto=enemy?"raid":string.Join(",",c.Actions().Where(a=>c.Mode(a.Id)!=AutoMode.Off).Select(a=>a.Id));
+                    log($"Crowd kit {label} prepared={string.Join(",",ready)} auto={auto} armor={c.Armored} R1={c.SlotsLeft(1)}/{c.Capacity(1)}");
+                    shields.Add(c,0);
                     p.Drawer.renderer.SetAllGraphicsDirty();
                     teams[team].Add(p);
                     all.Add(p);
@@ -97,24 +115,34 @@ public sealed partial class OriginComp
             postfix:new HarmonyMethod(typeof(OriginComp),nameof(RecordEnd)));
         LordMaker.MakeNewLord(Faction.OfPirates,new LordJob_AssaultColony(Faction.OfPirates,false,false,false,false,false),map,raid);
         int start=GenTicks.TicksGame,nextOrder=0,nextReport=0;
-        log($"Crowd center={field} CE={ExtendedArmor.Enabled} L{level} start={start} spell cap={EnemyTuning.SpellCap} activity={EnemyTuning.Activity}");
+        log($"Crowd center={field} CE={ExtendedArmor.Enabled} L{level} start={start} spell cap={EnemyTuning.SpellCap} activity={EnemyTuning.Activity} legacy={legacy} free={free}");
         void Order(int i,string id,int rank,Pawn target){
             var c=home[i].GetComp<OriginComp>();
             bool began=c.BeginSpell(id,rank,target);
             log($"Crowd order {labels[c]} {id} started={began} "+(began?"":c.CastProblem(id,rank)));
             check(began,"Opening order "+id);
         }
-        Order(3,"haste",3,home[0]);
-        Order(4,"bless",1,home[4]);
-        Order(5,"magicMissile",1,raid[0]);
+        if(!free){
+            Order(3,"haste",3,home[0]);
+            Order(4,"bless",1,home[4]);
+            Order(5,"magicMissile",1,raid[0]);
+        }
         return ()=>{
             int time=GenTicks.TicksGame-start;
             foreach(var pair in labels){
                 var c=pair.Key;
                 string id=c.spells?.cast;
                 if(id!=casting[c]){
-                    if(!string.IsNullOrEmpty(id))log($"Crowd {time} {pair.Value} aim {id}");
+                    if(!string.IsNullOrEmpty(id)){
+                        string target=c.spells.target?.GetComp<OriginComp>() is OriginComp t && labels.TryGetValue(t,out var name)
+                            ?name:"area";
+                        log($"Crowd {time} {pair.Value} aim {id} target={target} auto={c.spells.automatic} raid={c.spells.adventurerCast}");
+                    }
                     casting[c]=id;
+                }
+                if(c.spells?.shieldReady>shields[c]){
+                    shields[c]=c.spells.shieldReady;
+                    log($"Crowd {time} {pair.Value} Shield active={c.Shielded} R1={c.SlotsLeft(1)}/{c.Capacity(1)}");
                 }
                 var list=records[c];
                 int index=counts[c];

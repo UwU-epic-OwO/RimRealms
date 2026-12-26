@@ -83,7 +83,7 @@ public sealed partial class OriginComp
         if(MarkProblem()!=null || !MartialEnemy(prey,30))return false;
         if(automatic){
             if(!Auto("huntersMark",1,!MarkActive && (FavoredLeft>0?FavoredLeft:SlotsLeft(1))==1) ||
-                !FocusFree || RecentTarget(Caster)!=prey ||
+                (!MarkActive && !FocusFree) || RecentTarget(Caster)!=prey ||
                 PowerTick-Caster.LastAttackTargetTick>100*(int)Mode("huntersMark"))return false;
         }
         if(!PayMark())return false;
@@ -147,6 +147,29 @@ public sealed partial class OriginComp
             target.ApplyControl(Condition.Stunned,120,Caster);
         SpellBursts.AccentAt(victim.stances.stunner.Stunned?Signature.Stun:Signature.Mind,victim);
     }
+    void AimMark(bool transfer){
+        if(MarkActive!=transfer || MarkProblem()!=null)return;
+        // Losing concentration while choosing a free transfer must never
+        // turn it into a paid cast, or replace a newly started spell.
+        int until=markUntil;
+        string priorFocus=FocusName;
+        bool StillValid()=>MarkActive==transfer && markUntil==until && MarkProblem()==null && FocusName==priorFocus;
+        Find.Targeter.BeginTargeting(new TargetingParameters{
+            canTargetPawns=true,canTargetBuildings=false,validator=t=>StillValid() && MartialEnemy(t.Thing as Pawn,30)
+        },t=>{if(StillValid())MarkPrey(t.Thing as Pawn);});
+    }
+    IEnumerable<CombatAction> MarkFollowUps(){
+        if(!MarkActive || RangerLevel==0)yield break;
+        if(!LivePrey)yield return new CombatAction{
+            Id="transferMark",Name="Transfer Mark",Kind=TrayKind.Martial,Icon=FeatureArt.Attack,CanAuto=false,
+            Count=Remaining(markUntil),Description="RR_TransferMarkAction".Translate(MarkBonus).ToString(),
+            Disabled=MarkProblem(),Use=()=>AimMark(true)
+        };
+        yield return new CombatAction{
+            Id="endMark",Name="End Hunter’s Mark",Kind=TrayKind.Martial,Icon=FeatureArt.Attack,CanAuto=false,
+            Count=Remaining(markUntil),Description="Release concentration without refunding the use.",Use=EndMark
+        };
+    }
     IEnumerable<CombatAction> HuntActions(){
         if(RangerLevel>0){
             bool active=MarkActive,live=active && LivePrey;
@@ -158,20 +181,12 @@ public sealed partial class OriginComp
                     (string.IsNullOrEmpty(defense)?"No known resistances.":defense);
             }
             yield return new CombatAction{
-                Id="huntersMark",Name=active && !live?"Transfer Mark":"Hunter’s Mark",Kind=TrayKind.Martial,Icon=FeatureArt.Attack,
+                Id="huntersMark",Name="Hunter’s Mark",Kind=TrayKind.Martial,Icon=FeatureArt.Attack,
                 Description=$"Mark a visible hostile within 30 cells for 60s. Your physical weapon and melee hits deal +{MarkBonus} damage once per {MarkInterval/60f:0.#}s. Replaces concentration. Transfer for free after the target falls. 6s cooldown.\nSpend a Favored Enemy use first, then a rank 1 slot. "+ChargeForecast("huntersMark")+"\n"+status,
                 Count=active?Remaining(markUntil):$"{FavoredLeft}/{FavoredMax} · R1 {SlotsLeft(1)}",
-                Disabled=MarkProblem(),CanReserve=true,Policy="Mark or transfer to your last hostile target within 1.7 / 3.3 / 5s of attacking. Preserve concentration.",
-                Use=()=>{
-                    if(MarkProblem()!=null)return;
-                    Find.Targeter.BeginTargeting(new TargetingParameters{
-                        canTargetPawns=true,canTargetBuildings=false,validator=t=>MartialEnemy(t.Thing as Pawn,30)
-                    },t=>MarkPrey(t.Thing as Pawn));
-                }
-            };
-            if(active)yield return new CombatAction{
-                Id="endMark",Name="End Hunter’s Mark",Kind=TrayKind.Martial,Icon=FeatureArt.Attack,CanAuto=false,
-                Count=Remaining(markUntil),Description="Release concentration without refunding the use.",Use=EndMark
+                Disabled=active && !live?"RR_TransferMarkHint".Translate().ToString():MarkProblem(),CanReserve=true,
+                Policy="Mark or transfer to your last hostile target within 1.7 / 3.3 / 5s of attacking. Preserve concentration.",
+                Use=()=>AimMark(false)
             };
         }
         int monk=Build.Rank(C.Monk);

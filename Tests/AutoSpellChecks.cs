@@ -354,6 +354,242 @@ public sealed partial class OriginComp
         }
     }
 
+    // A separate skirmish avoids borrowing class state or nearby patients from the other
+    // probes. Drive the production decision tick, then interleave orders before release.
+    void ProbePlayerTactics(Action<bool,string> check){
+        var map=Caster.Map;
+        var actors=new System.Collections.Generic.List<Pawn>();
+        static CellRect Field(IntVec3 c)=>CellRect.CenteredOn(c,25,15);
+        var center=GenRadial.RadialCellsAround(Caster.Position,65,false).First(c=>
+            c.DistanceToSquared(Caster.Position)>900 && Field(c).All(t=>
+                t.InBounds(map) && !t.Fogged(map) && !t.Roofed(map) && !map.areaManager.Home[t] &&
+                t.GetFirstPawn(map)==null && t.GetEdifice(map)==null && t.GetZone(map)==null &&
+                !t.GetThingList(map).Any(v=>v.def.category==ThingCategory.Item ||
+                    v.def.GetCompProperties<CompProperties_Explosive>()!=null)) &&
+                CellRect.CenteredOn(c,11,3).All(t=>t.Standable(map)));
+        IntVec3 Cell(int x,int z=0)=>center+new IntVec3(x-3,0,z);
+        void ClearTestHome(){
+            foreach(var t in Field(center))map.areaManager.Home[t]=false;
+        }
+        Pawn Spawn(int x,int z,bool hostile=false){
+            var p=PawnGenerator.GeneratePawn(new PawnGenerationRequest(hostile?PawnKindDefOf.Pirate:PawnKindDefOf.Colonist,
+                hostile?Faction.OfAncientsHostile:Faction.OfPlayer,tile:map.Tile,forceGenerateNewPawn:true,
+                canGeneratePawnRelations:false,allowPregnant:false,mustBeCapableOfViolence:true,fixedBiologicalAge:25));
+            p.equipment.DestroyAllEquipment();
+            p.apparel.DestroyAll();
+            GenSpawn.Spawn(p,Cell(x,z),map);
+            actors.Add(p);
+            return p;
+        }
+        OriginComp Draft(Pawn pawn,PathClass path,string branch){
+            var hero=pawn.GetComp<OriginComp>();
+            hero.build=AdventurerDraft(path,12,path==PathClass.Wizard,Enumerable.Repeat(10,6).ToArray(),branch);
+            if(hero.build==null)throw new Exception("Player tactics draft failed "+path);
+            hero.Invalidate();
+            pawn.drafter.Drafted=true;
+            pawn.drafter.FireAtWill=true;
+            return hero;
+        }
+        bool homeBefore=Find.PlaySettings.autoHomeArea;
+        Find.PlaySettings.autoHomeArea=false;
+        Rand.PushState(8271);
+        try{
+            var wizard=Spawn(0,0);
+            var c=Draft(wizard,PathClass.Wizard,"Evocation");
+            var fighter=Spawn(-2,0);
+            var ally=Draft(fighter,PathClass.Fighter,"Psi Warrior");
+            Pawn FearTarget(int z){
+                // Pirate generation can roll Psychically Deaf or an immune xenotype.
+                for(int i=0;i<8;i++){
+                    var p=Spawn(7,z,true);
+                    if(p.GetComp<OriginComp>().CanInfluence(true))return p;
+                    p.DeSpawn();
+                }
+                throw new Exception("No eligible Fear target generated");
+            }
+            var enemy=FearTarget(0);
+            FearTarget(1);
+            string[] ids={"armor","haste","mirror","blur","greaterInvis","magicMissile","fireball","fear"};
+            c.ProbeLoadout(ids);
+            var available=c.Actions().Where(a=>a.CanAuto).Select(a=>a.Id).ToList();
+            foreach(string id in ids)check(c.Prepared(id) && available.Contains(id),"Prepared with auto controls "+id);
+            bool Poll(string id,AutoMode mode=AutoMode.Eager){
+                // No world ticks elapse between these independent decisions.
+                c.nextSpellCheck=c.nextPlayerGuard=0;
+                c.SetMode(id,mode);
+                c.TickSpells(1);
+                if(!c.CastingSpell)return false;
+                if(c.spells.cast!=id || !c.spells.automatic || c.spells.adventurerCast)
+                    throw new Exception("Unexpected automatic decision "+c.spells.cast+" expected "+id);
+                return true;
+            }
+            string AreaDiagnostic(string id){
+                var aim=enemy.Position;
+                var cells=Blast(id)?c.BlastCells(id,aim):c.ControlCells(id,aim,map);
+                var things=cells.SelectMany(cell=>cell.GetThingList(map)).Where(t=>t is not Plant)
+                    .Select(t=>t.def.defName+(t is Pawn p?" foe="+c.TeamAreaFoe(p,true):""));
+                return $"aim={aim}, slot={c.SlotsLeft(3)}, focus={c.FocusFree}, engaged={c.EngagedTarget()==enemy}, "+
+                    $"problem={c.CastProblem(id,3,automatic:true)}, safe={c.SafeAutoArea(id,aim)}, "+
+                    $"roof={cells.Count(t=>t.Roofed(map))}, home={cells.Count(t=>map.areaManager.Home[t])}, "+
+                    $"stockpile={cells.Count(t=>t.GetZone(map) is Zone_Stockpile)}, occupants={string.Join(",",things)}";
+            }
+            check(!Poll("magicMissile"),"A nearby hostile alone does not engage a player caster");
+            wizard.mindState.enemyTarget=enemy;
+            int first=c.SlotsLeft(1);
+            check(Poll("magicMissile") && c.spells.target==enemy && c.SlotsLeft(1)==first-1,
+                "Single-target auto follows the engaged enemy and reserves a slot during warmup");
+            c.AutoPaused=true;
+            check(!c.CastingSpell && c.SlotsLeft(1)==first && c.Mode("magicMissile")==AutoMode.Eager,
+                "Pause interrupts auto, keeps policy and returns the pending slot");
+            c.AutoPaused=false;
+            check(Poll("magicMissile"),"Unpausing restores the automatic attack");
+            c.SetMode("magicMissile",AutoMode.Off);
+            check(!c.CastingSpell && c.SlotsLeft(1)==first,"Turning off a pending attack cancels it without payment");
+            check(Poll("armor") && c.spells.target==wizard && c.ReleaseSpell() && c.Armored && c.SlotsLeft(1)==first-1,
+                "Player auto Mage Armor spends one slot on self");
+            c.Ledger.armorReady=0;
+            check(!Poll("armor"),"Mage Armor does not renew an intact ward after cooldown");
+            c.SetMode("armor",AutoMode.Off);
+            int third=c.SlotsLeft(3);
+            foreach(string id in new[]{"fireball","fear"}){
+                check(!Poll(id,AutoMode.Balanced),"Balanced declines a two-person group "+id);
+                bool began=Poll(id);
+                check(began,"Eager accepts a safe two-person group "+id+(began?"":" "+AreaDiagnostic(id)));
+                // The new occupant enters both the cone and the blast *after* selection.
+                fighter.Position=Cell(6);
+                check(!c.ReleaseSpell() && !c.CastingSpell && c.SlotsLeft(3)==third,
+                    "Friendly entering the impact area cancels without cost "+id);
+                check(!Poll(id),"Do not start with a friendly in the area "+id);
+                fighter.Position=Cell(-2);
+                c.SetMode(id,AutoMode.Off);
+            }
+            var neutral=PawnGenerator.GeneratePawn(DefDatabase<PawnKindDef>.GetNamed("Muffalo"),null,map.Tile);
+            GenSpawn.Spawn(neutral,Cell(6),map);
+            actors.Add(neutral);
+            check(!neutral.HostileTo(wizard) && !Poll("fireball"),"Neutral animals also prevent automated area fire");
+            neutral.DeSpawn();
+            var goods=GenSpawn.Spawn(ThingDefOf.Steel,Cell(6),map);
+            try{check(!Poll("fireball"),"Player area magic protects loose items");}
+            finally{if(goods.Spawned)goods.Destroy();}
+            map.areaManager.Home[Cell(6)]=true;
+            try{check(!Poll("fireball"),"Ignition veto protects a home tile even without an item");}
+            finally{map.areaManager.Home[Cell(6)]=false;}
+            var stock=new Zone_Stockpile(StorageSettingsPreset.DefaultStockpile,map.zoneManager);
+            map.zoneManager.RegisterZone(stock);
+            try{
+                stock.AddCell(Cell(6));
+                // Stockpiles mark surrounding cells as Home too. Clear the test
+                // area (empty on entry) so this check isolates the zone itself.
+                ClearTestHome();
+                check(Cell(6).GetZone(map)==stock && !c.BlastCells("fireball",enemy.Position).Any(t=>map.areaManager.Home[t]) &&
+                    !Poll("fireball"),"An empty stockpile outside Home also blocks Fireball");
+            }finally{stock.Delete();ClearTestHome();}
+            c.SetMode("fireball",AutoMode.Off);
+            for(int i=1;i<third;i++)c.PaySlot(3);
+            c.SetReserve("haste",true);
+            check(c.SlotsLeft(3)==1 && !Poll("haste"),"Keep the final Haste slot in reserve");
+            c.SetReserve("haste",false);
+            check(Poll("haste") && c.spells.target==fighter,"Reserve released for a martial partner");
+            fighter.drafter.Drafted=false;
+            check(!c.ReleaseSpell() && !c.CastingSpell && c.SlotsLeft(3)==1 && !ally.Hasted && !c.Hasted,
+                "Undrafting Haste's recipient cancels the warmup without spending or redirecting");
+            fighter.drafter.Drafted=true;
+            check(Poll("haste") && c.spells.target==fighter && c.ReleaseSpell() &&
+                ally.Hasted && c.HasteConcentrationActive,"Haste prefers the drafted martial ally and starts concentration");
+            c.SetMode("haste",AutoMode.Off);
+            foreach(string id in new[]{"blur","greaterInvis"}){
+                check(!Poll(id) && ally.Hasted,"Auto protects existing concentration from "+id);
+                c.SetMode(id,AutoMode.Off);
+            }
+            check(Poll("mirror") && c.ReleaseSpell() && c.images>0 && ally.Hasted,
+                "Mirror Image can defend without breaking allied Haste");
+            c.SetMode("mirror",AutoMode.Off);
+            c.EndConcentration();
+            check(!Poll("blur"),"Blur waits while Mirror Image is still active");
+            c.images=0;
+            foreach(string id in new[]{"blur","greaterInvis"}){
+                check(Poll(id) && c.spells.target==wizard,"Auto cover eligible without images or concentration "+id);
+                c.SetMode(id,AutoMode.Off);
+            }
+            var cleric=Spawn(0,1);
+            var support=Draft(cleric,PathClass.Cleric,"Life");
+            support.ProbeLoadout("bless","massWord");
+            cleric.mindState.enemyTarget=enemy;
+            wizard.drafter.Drafted=false;
+            var focus=StockTestMetal(ThingDefOf.Silver,SilverCost("bless"));
+            var storage=focus.Position.GetZone(map);
+            try{support.ProbePartySpells(check,ally,c);}
+            finally{
+                if(focus.Spawned)focus.Destroy();
+                storage?.Delete();
+                ClearTestHome();
+            }
+            cleric.DeSpawn();
+            wizard.drafter.Drafted=true;
+            wizard.mindState.enemyTarget=enemy;
+            // A clean release should still be possible when nobody crosses the cone.
+            c.spells=new SpellState();
+            check(Poll("fear") && c.ReleaseSpell() && c.SlotsLeft(3)==third-1,
+                "Safe Fear cone releases and charges one slot regardless of saves");
+            c.EndConcentration();
+            ClearTestHome();
+            bool ready=Poll("fireball");
+            check(ready,"Fireball is eligible after clearing protected cells"+(ready?"":" "+AreaDiagnostic("fireball")));
+            check(c.ReleaseSpell() && c.SlotsLeft(3)==third-2,"Safe Fireball releases and charges one slot");
+        }finally{
+            Find.PlaySettings.autoHomeArea=homeBefore;
+            foreach(var p in actors){
+                if(p.Spawned)p.DeSpawn();
+                else if(p.Corpse?.Spawned==true)p.Corpse.Destroy();
+            }
+            Rand.PopState();
+        }
+    }
+
+    void ProbePartySpells(Action<bool,string> check,OriginComp fighter,OriginComp wizard){
+        bool Poll(){
+            nextTriage=nextSpellCheck=nextPlayerGuard=0;
+            TickSpells(1);
+            return CastingSpell;
+        }
+        static void Bruise(Pawn p){
+            var hit=HediffMaker.MakeHediff(DefDatabase<HediffDef>.GetNamed("Bruise"),p,p.RaceProps.body.corePart);
+            hit.Severity=4;
+            p.health.AddHediff(hit);
+        }
+        foreach(var id in new[]{"bless","massWord"})
+            check(Prepared(id) && Mode(id)==AutoMode.Off && Actions().Any(a=>a.Id==id && a.CanAuto),
+                "Cleric can opt in to "+id);
+        check(MaterialProblem("bless")==null && !Poll(),"Bless remains manual by default with a reachable focus");
+        int first=SlotsLeft(1);
+        SetMode("bless",AutoMode.Eager);
+        check(Poll() && spells.automatic && spells.cast=="bless" && spells.target==Caster,"Auto Bless centers on the engaged Cleric");
+        fighter.Caster.drafter.Drafted=false;
+        check(!ReleaseSpell() && SlotsLeft(1)==first && BlessBonus==0 && !Poll(),
+            "Undrafting the only partner cancels Bless without payment or retry");
+        fighter.Caster.drafter.Drafted=true;
+        check(Poll() && spells.cast=="bless" && ReleaseSpell() && BlessBonus>0 && fighter.BlessBonus>0 && SlotsLeft(1)==first-1,
+            "Bless applies to the party for one slot");
+        SetMode("bless",AutoMode.Off);
+        wizard.Caster.drafter.Drafted=true;
+        Bruise(fighter.Caster);
+        int third=SlotsLeft(3);
+        SetMode("massWord",AutoMode.Eager);
+        check(!Poll() && SlotsLeft(3)==third,"Mass Healing Word saves its slot for a group");
+        SetMode("massWord",AutoMode.Off);
+        Bruise(wizard.Caster);
+        check(!Poll() && SlotsLeft(3)==third,"Two injured allies do not trigger disabled Mass Healing Word");
+        SetMode("massWord",AutoMode.Eager);
+        check(Poll() && spells.automatic && spells.cast=="massWord","Eager starts a group heal");
+        var other=spells.target==fighter.Caster?wizard.Caster:fighter.Caster;
+        other.health.RemoveHediff(WorstWound(other));
+        check(!ReleaseSpell() && SlotsLeft(3)==third,"Healing the second patient during warmup preserves the group slot");
+        Bruise(other);
+        check(Poll() && spells.automatic && spells.cast=="massWord" && ReleaseSpell() &&
+            SlotsLeft(3)==third-1 && WorstWound(fighter.Caster)==null && WorstWound(wizard.Caster)==null,
+            "Auto Mass Healing Word heals both nearby patients for one slot");
+    }
+
     internal void ProbeAutoSpells(Action<bool,string> check)
     {
         var map=Caster.Map;
@@ -411,5 +647,6 @@ public sealed partial class OriginComp
             if(enemy.Spawned)enemy.DeSpawn();
             else if(enemy.Corpse?.Spawned==true)enemy.Corpse.Destroy();
         }
+        if(GenCommandLine.CommandLineArgPassed("rrcooldowns"))ProbePlayerTactics(check);
     }
 }

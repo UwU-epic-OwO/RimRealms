@@ -13,7 +13,7 @@ public sealed partial class OriginComp
     int handMode,houndAlert;
     Command_Action HandCommand()=>new(){
         defaultLabel=DisplayText.Get("Direct hand"),defaultDesc=DisplayText.Get("Move the hand and choose its next action. This does not extend its duration."),
-        groupable=false,icon=DivineArt.Icon(53),action=()=>{
+        groupable=false,icon=FeatureArt.Texture(Pages[DivineIndex("arcaneHand")].icon,out var uv),iconTexCoords=uv,action=()=>{
             void Aim(int mode)=>AimWithCaster(new TargetingParameters{
                 canTargetLocations=true,canTargetPawns=false,canTargetBuildings=false,
                 validator=t=>Caster.Spawned && t.Map==Caster.Map && zoneId=="arcaneHand" &&

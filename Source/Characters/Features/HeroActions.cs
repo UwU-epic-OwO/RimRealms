@@ -50,6 +50,11 @@ public sealed partial class OriginComp
         C.Barbarian=>"Use in close combat within 1.5 / 3 / 5 cells. Never break concentration automatically.",
         _=>"Use against a current hostile threat within 1.5 / 3 / 5 cells."
     };
+    CombatAction EndRageAction()=>new(){
+        Id="endRage",Name="End Rage",Kind=TrayKind.Martial,Icon=16+(int)C.Barbarian,
+        Count=Remaining(heroUntil[C.Barbarian]),Description="End Rage immediately.",CanAuto=false,
+        Disabled=HeroProblem(C.Barbarian),Use=()=>{if(Raging)ActivateHero(C.Barbarian);}
+    };
     IEnumerable<CombatAction> HeroActions()
     {
         foreach(var action in HuntActions())yield return action;
@@ -62,11 +67,12 @@ public sealed partial class OriginComp
             string count=pool==null?(heroReady?.ContainsKey(c)==true?"0/1":"1/1"):$"{Charges(pool,cap)}/{cap}";
             string variant=HeroVariant(c,Build.Subclass(c));
             yield return new CombatAction{
-                Id=HeroKey(c),Name=stop?"End Rage":c==C.Paladin?"Lay on Hands · 5 points":HeroName(c),Kind=TrayKind.Martial,
-                Description=(stop?"End Rage immediately.":HeroDescription(c,rank))+(variant==""?"":"\n"+variant)
+                Id=HeroKey(c),Name=c==C.Paladin?"Lay on Hands · 5 points":HeroName(c),Kind=TrayKind.Martial,
+                Description=HeroDescription(c,rank)+(variant==""?"":"\n"+variant)
                     +(pool==null?"\n"+RecoveryText:"\n6s cooldown. "+ChargeForecast(pool)),
                 Icon=c switch {C.Paladin=>28,C.Fighter=>29,C.Monk=>30,C.Druid=>31,_=>16+(int)c},
-                Count=stop?Remaining(heroUntil[c]):count,Disabled=HeroProblem(c)??(c==C.Paladin && Charges("hands",cap)<5?"Requires 5 points.":null),Use=()=>ActivateHero(c),
+                Count=stop?Remaining(heroUntil[c]):count,Disabled=stop?"Already active.":HeroProblem(c)??(c==C.Paladin && Charges("hands",cap)<5?"Requires 5 points.":null),
+                Use=()=>{if(c!=C.Barbarian || !Raging)ActivateHero(c);},
                 CanReserve=pool!=null,Policy=HeroPolicy(c)
             };
         }

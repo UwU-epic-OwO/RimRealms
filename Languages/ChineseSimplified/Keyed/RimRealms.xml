@@ -679,7 +679,7 @@
   <RRText_Cancel_77dfd2135>取消</RRText_Cancel_77dfd2135>
   <RRText_Cancel_Parry_first_06b63642d>先取消招架。</RRText_Cancel_Parry_first_06b63642d>
   <RRText_Cancel_Precision_Attack_first_5d92a4101>先取消精准攻击。</RRText_Cancel_Precision_Attack_first_5d92a4101>
-  <RRText_Cancel_Smite_584b228fa>取消至圣斩</RRText_Cancel_Smite_584b228fa>
+  <RRText_Cancel_Smite_584b228fa>取消惩击</RRText_Cancel_Smite_584b228fa>
   <RRText_Cancel_Teleport_50ad6eff5>取消传送术</RRText_Cancel_Teleport_50ad6eff5>
   <RRText_Cancel_all_loading_jobs_539f5812e>取消所有装载工作并释放乘客和货物。</RRText_Cancel_all_loading_jobs_539f5812e>
   <RRText_Cancel_cast_d1d4c8024>取消施法</RRText_Cancel_cast_d1d4c8024>
@@ -2151,7 +2151,7 @@
   <RRText_Manual_4e836fdc2>手动</RRText_Manual_4e836fdc2>
   <RRText_Manual_Watch_for_6_15e0140ff>手动 · 观察6秒。仅在命中符合条件的目标时支付。</RRText_Manual_Watch_for_6_15e0140ff>
   <RRText_Manual_only_92f0fa73d>仅限手动。</RRText_Manual_only_92f0fa73d>
-  <RRText_Manual_only_The_blast_5e0441eb1>仅限手动。爆炸可能命中盟友和中立生物。红色轮廓会警告友军伤害。</RRText_Manual_only_The_blast_5e0441eb1>
+  <RRText_Manual_only_The_blast_5e0441eb1>爆炸可能命中盟友和中立生物。红色轮廓会警告友军伤害。</RRText_Manual_only_The_blast_5e0441eb1>
   <RRText_Manual_player_casting_only_759126621>仅限玩家手动施法</RRText_Manual_player_casting_only_759126621>
   <RRText_Manual_player_casts_only_cb7094d8c>仅限玩家手动施放。瞄准敌人可预览结果。施法完成时，真言会再次检查活力。</RRText_Manual_player_casts_only_cb7094d8c>
   <RRText_Many_heads_893b7c696>多头</RRText_Many_heads_893b7c696>
@@ -4762,6 +4762,16 @@
   <RR_FocusReplace>会中断对「{0}」的专注。</RR_FocusReplace>
   <RR_FocusLost>专注中断 · {0}</RR_FocusLost>
   <RR_FocusStatus>专注中 · {0}</RR_FocusStatus>
+  <RR_EndFocusAction>结束专注</RR_EndFocusAction>
+  <RR_EndWeaponAction>解除祝福</RR_EndWeaponAction>
+  <RR_SwapDoubleAction>与分身换位</RR_SwapDoubleAction>
+  <RR_CancelPalmAction>取消震颤掌</RR_CancelPalmAction>
+  <RR_CancelPrecisionAction>取消精准攻击</RR_CancelPrecisionAction>
+  <RR_CancelParryAction>取消招架</RR_CancelParryAction>
+  <RR_CancelArmedAction>取消已准备的「{0}」，不消耗资源。自动施放设置保持不变。</RR_CancelArmedAction>
+  <RR_TransferMarkAction>免费将猎人印记转移至 30 格内可见的敌人。保留剩余持续时间与 +{0} 点伤害加成。</RR_TransferMarkAction>
+  <RR_TransferMarkHint>点击角色指令栏中的「转移印记」。</RR_TransferMarkHint>
+  <RR_RecallWeaponAction>将掉落的武器召回到身旁的地面上。武器仍与你绑定。</RR_RecallWeaponAction>
   <RR_KeepFocus>保持当前专注</RR_KeepFocus>
   <RR_BodySetting>实验性身体部位生命值（仅限新殖民地）</RR_BodySetting>
   <RRHelp_newColonyHealth>仅对新殖民地生效，选择随存档保留。用身体部位生命值和治疗量加成代替活力减伤，倍率为基础活力除以50。重选职业时会调整伤势，以尽量保持各部位的受伤比例。其他健康模组可能叠加这些倍率。</RRHelp_newColonyHealth>

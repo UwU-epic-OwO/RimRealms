@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_AutoCluster>Aim at the engaged target at base rank. Require {0} / {1} / {2} visible threats. Recheck before release and cancel if bystanders enter.</RR_AutoCluster>
+  <RR_AutoCollateral>Avoid friendly structures and loose items.</RR_AutoCollateral>
+  <RR_AutoFlames>Avoid roofs, stockpiles and the home area. Fire can still spread.</RR_AutoFlames>
+  <RR_AutoClusterWait>Waiting for a safe group of enemies</RR_AutoClusterWait>
+</LanguageData>

@@ -80,21 +80,31 @@ public sealed partial class OriginComp
         !enemy.Controlled(Condition.Incapacitated|Condition.Fleeing|Condition.Stunned) &&
         !pawn.InMentalState && pawn.stances?.stunner?.Stunned!=true;
 
-    bool SafeRaidControl(string id,IntVec3 aim){
+    bool SafeRaidControl(string id,IntVec3 aim)=>SafeTeamControl(id,aim,false);
+    bool SafeTeamControl(string id,IntVec3 aim,bool player){
         if(!aim.IsValid || !ControlPointValid(id,aim))return false;
         int targets=0;
         using var scratch=SpellGeometry.Preview();
         foreach(var cell in ControlCells(id,aim,Caster.Map,scratch.Cells)){
             foreach(var thing in cell.GetThingList(Caster.Map)){
                 if(thing is not Pawn p || p==Caster)continue;
-                if(!VisibleRaidFoe(p))return false;
+                if(!TeamAreaFoe(p,player))return false;
                 if(!CanDisable(p) || !ControlTarget(id,p))continue;
                 var enemy=p.GetComp<OriginComp>();
                 if(id=="slow" && enemy.slowEnd>PowerTick || id=="entangle" && enemy.Controlled(Condition.Restrained))continue;
                 targets++;
             }
         }
-        return targets>=2;
+        return targets>=TeamAreaMinimum(id,player);
+    }
+
+    // Score a visible threat only after each side establishes engagement.
+    // Casting, holding concentration and charging into melee raise urgency.
+    int SpellThreat(Pawn p,bool fighting){
+        var enemy=p.GetComp<OriginComp>();
+        return (enemy?.CastingSpell==true?8:0)+(enemy?.FocusFree==false?4:0)+
+            (p.Position.InHorDistOf(Caster.Position,5)?5:0)+(fighting?3:0)+
+            (p.Drafted && p.equipment?.Primary!=null?2:0);
     }
 
     bool RaidDisrupt(Pawn closest,int distance){
@@ -125,10 +135,7 @@ public sealed partial class OriginComp
         foreach(var p in foes){
             if(!Caster.Position.InHorDistOf(p.Position,ManualRange("hold")) || !VisibleRaidFoe(p) ||
                 !CanDisable(p) || !DivineTarget("hold",p,false))continue;
-            var enemy=p.GetComp<OriginComp>();
-            int value=(p==closest?1:0)+(enemy.CastingSpell?8:0)+(!enemy.FocusFree?4:0)+
-                (p.Position.InHorDistOf(Caster.Position,5)?5:0)+(FightingUs(p)?3:0)+
-                (p.Drafted && p.equipment?.Primary!=null?2:0);
+            int value=(p==closest?1:0)+SpellThreat(p,FightingUs(p));
             if(value<=highest || RaidReserved(p,"hold"))continue;
             highest=value;best=p;
         }

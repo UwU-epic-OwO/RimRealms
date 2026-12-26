@@ -23,7 +23,7 @@ public sealed partial class OriginComp
             c.DistanceToSquared(Caster.Position)>900 && Enumerable.Range(0,11).All(i=>{
                 var cell=c+IntVec3.East*i;
                 return cell.InBounds(map) && cell.Standable(map) && !cell.Fogged(map) &&
-                    cell.GetEdifice(map)==null && cell.GetFirstPawn(map)==null && cell.GetCover(map)==null;
+                    cell.GetEdifice(map)==null && cell.GetFirstPawn(map)==null && cell.GetCover(map)==null && !cell.Roofed(map);
             }) && !map.mapPawns.AllPawnsSpawned.Any(p=>p.Position.InHorDistOf(c,7)));
         Pawn Spawn(int offset,bool hostile=true){
             var p=PawnGenerator.GeneratePawn(new PawnGenerationRequest(hostile?PawnKindDefOf.Pirate:PawnKindDefOf.Colonist,
@@ -33,9 +33,9 @@ public sealed partial class OriginComp
             spawned.Add(p);
             return p;
         }
-        OriginComp Raider(C path,int level){
+        OriginComp Raider(C path,int level,string branch=null){
             var c=Spawn(10).GetComp<OriginComp>();
-            check(c.MakeAdventurer(path,level) && c.Ready && !c.AvailablePage(SpellLists.Index("pwk")),"Hostile spell list · "+path);
+            check(c.MakeAdventurer(path,level,branch) && c.Ready && !c.AvailablePage(SpellLists.Index("pwk")),"Hostile spell list · "+path);
             return c;
         }
         try{
@@ -93,7 +93,8 @@ public sealed partial class OriginComp
                 protector.CancelCast();
             }finally{controller.held=null;restrained.Destroy();protector.Caster.Destroy();}
             var other=Spawn(1,false);
-            var mage=Raider(C.Wizard,9);
+            // A random illusionist may legitimately open with Mirror Image.
+            var mage=Raider(C.Wizard,9,"Evocation");
             int before=mage.SlotsLeft(3);
             mage.TryRaidSpell(victim);
             check(mage.spells?.cast=="fireball" && mage.spells.adventurerCast,"Packed enemies justify Fireball");
@@ -108,7 +109,7 @@ public sealed partial class OriginComp
             check(mage.spells?.cast=="fireball" && mage.ReleaseSpell() && mage.SlotsLeft(3)==before-1,"Safe Fireball spends exactly one slot");
             check(mage.spells.nextRaidCast==PowerTick+mage.RaidCastDelay(true),"Area spells use configured pause");
             mage.Caster.Destroy();
-            var healer=Raider(C.Cleric,15);
+            var healer=Raider(C.Cleric,15,"Life");
             var friend=Spawn(9);
             log("Holy Aura eligibility · "+(healer.CastProblem("holyAura",8)??"ready"));
             healer.TryRaidSpell(victim);

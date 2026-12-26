@@ -2152,7 +2152,7 @@
   <RRText_Manual_4e836fdc2>Manual</RRText_Manual_4e836fdc2>
   <RRText_Manual_Watch_for_6_15e0140ff>Manual  ·  Watch for 6 seconds. Pay only on a qualifying hit.</RRText_Manual_Watch_for_6_15e0140ff>
   <RRText_Manual_only_92f0fa73d>Manual only.</RRText_Manual_only_92f0fa73d>
-  <RRText_Manual_only_The_blast_5e0441eb1>Manual only. The blast can hit allies and neutral creatures. A red outline warns of friendly fire.</RRText_Manual_only_The_blast_5e0441eb1>
+  <RRText_Manual_only_The_blast_5e0441eb1>The blast can hit allies and neutral creatures. A red outline warns of friendly fire.</RRText_Manual_only_The_blast_5e0441eb1>
   <RRText_Manual_player_casting_only_759126621>Manual player casting only</RRText_Manual_player_casting_only_759126621>
   <RRText_Manual_player_casts_only_cb7094d8c>Manual player casts only. Aim at a foe to preview the outcome. The word checks vitality again when you finish casting.</RRText_Manual_player_casts_only_cb7094d8c>
   <RRText_Many_heads_893b7c696>Many heads</RRText_Many_heads_893b7c696>
@@ -4762,6 +4762,16 @@
   <RR_FocusReplace>Replaces concentration on {0}.</RR_FocusReplace>
   <RR_FocusLost>Concentration broken · {0}</RR_FocusLost>
   <RR_FocusStatus>Concentrating · {0}</RR_FocusStatus>
+  <RR_EndFocusAction>End focus</RR_EndFocusAction>
+  <RR_EndWeaponAction>End blessing</RR_EndWeaponAction>
+  <RR_SwapDoubleAction>Swap places</RR_SwapDoubleAction>
+  <RR_CancelPalmAction>Cancel palm</RR_CancelPalmAction>
+  <RR_CancelPrecisionAction>Cancel precision</RR_CancelPrecisionAction>
+  <RR_CancelParryAction>Cancel parry</RR_CancelParryAction>
+  <RR_CancelArmedAction>Cancel {0} before it triggers. This costs nothing and preserves your automation settings.</RR_CancelArmedAction>
+  <RR_TransferMarkAction>Move Hunter’s Mark to a visible enemy within 30 cells for free. Keep the remaining duration and the +{0} damage bonus.</RR_TransferMarkAction>
+  <RR_TransferMarkHint>Use Transfer Mark on the pawn’s command bar.</RR_TransferMarkHint>
+  <RR_RecallWeaponAction>Bring the dropped weapon back to the ground beside you. The bond remains intact.</RR_RecallWeaponAction>
   <RR_KeepFocus>Keeping current concentration</RR_KeepFocus>
   <RR_BodySetting>Experimental body HP for new colonies</RR_BodySetting>
   <RRHelp_newColonyHealth>New colonies only. Replaces vitality damage reduction with body part HP and scaled healing. The choice stays with the save. Each part scales by base vitality divided by 50. Respecs adjust injury severity to keep roughly the same fraction of HP missing. Other health mods may multiply these effects.</RRHelp_newColonyHealth>

@@ -101,7 +101,7 @@ public sealed partial class OriginComp
         foreach(var p in raider?pawns.SpawnedPawnsInFaction(Faction.OfPlayer):pawns.AllPawnsSpawned){
             if(p==Caster || p.GetComp<OriginComp>() is not OriginComp source || !source.CastingSpell ||
                 source.spells.rank<=highest || !p.HostileTo(Caster) || !CounterThreat(source,raider) || !DivineTarget(id,p,true) ||
-                raider && (!AdventurerFoe(p) || RaidReserved(p,id)))continue;
+                raider && !AdventurerFoe(p) || RaidReserved(p,id))continue;
             // A strict improvement preserves the original map-order tie break.
             foe=p;
             highest=source.spells.rank;

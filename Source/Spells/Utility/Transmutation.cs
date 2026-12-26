@@ -114,23 +114,25 @@ public sealed partial class OriginComp
         if(!Caster.Spawned || Caster.Faction!=Faction.OfPlayer || !Caster.Drafted)yield break;
         if(boons!=null)foreach(var (id,label,range) in new[]{("jump","Leap",8),("flight","Fly",18),("spiderClimb","Scale wall",2)}){
             if(!HasBoon(id))continue;
-            var command=new Command_Action{defaultLabel=DisplayText.Get(label),groupable=false,icon=DivineArt.Icon(Pages[DivineIndex(id)].icon),
+            var command=new Command_Action{defaultLabel=DisplayText.Get(label),groupable=false,
+                icon=FeatureArt.Texture(Pages[DivineIndex(id)].icon,out var uv),iconTexCoords=uv,
                 defaultDesc=DisplayText.Get(id=="spiderClimb"?"Cross one unroofed wall straight ahead. Choose the ground beyond it.":"Leap over open terrain up to "+range+" cells. Roofs and solid walls block the flight."),
                 action=()=>AimWithCaster(new TargetingParameters{canTargetLocations=true,canTargetPawns=false,
                     canTargetBuildings=false,validator=t=>t.Map==Caster.Map && LeapSite(id,range,t.Cell)},
                     t=>Leap(id,range,t.Cell),onUpdateAction:t=>{if(Caster.Spawned && Find.CurrentMap==Caster.Map)GenDraw.DrawRadiusRing(Caster.Position,range);})};
-            if(!CanManeuver || leapReady>PowerTick)command.Disable(leapReady>PowerTick?Remaining(leapReady):"Cannot move now");
+            if(!CanManeuver || leapReady>PowerTick)command.Disable(DisplayText.Get(leapReady>PowerTick?Remaining(leapReady):"Cannot move now"));
             yield return command;
         }
         if(breathUntil<=PowerTick)yield break;
-        var breath=new Command_Action{defaultLabel=DisplayText.Get(Elements[breathType]+" breath"),groupable=false,icon=DivineArt.Icon(409),
+        var breath=new Command_Action{defaultLabel=DisplayText.Get(Elements[breathType]+" breath"),groupable=false,
+            icon=FeatureArt.Texture(Pages[DivineIndex("dragonBreath")].icon,out var breathUv),iconTexCoords=breathUv,
             defaultDesc=DisplayText.Get("Exhale in a 6-cell cone toward a visible point. Allies can be hit.")+" "+Remaining(breathUntil),
             action=()=>AimWithCaster(PointTargets(),t=>{
                     if(!CanExhaleAt(t.Cell))return;
                     breathReady=PowerTick+360;
                     StrikePulse("dragonBreath",null,breathRank,breathDC,0,aim:t.Cell);
                 },onUpdateAction:t=>{if(t.IsValid)PreviewStrikePoint("dragonBreath",t.Cell);})};
-        if(!CanManeuver || breathReady>PowerTick)breath.Disable(breathReady>PowerTick?Remaining(breathReady):"Cannot breathe now");
+        if(!CanManeuver || breathReady>PowerTick)breath.Disable(DisplayText.Get(breathReady>PowerTick?Remaining(breathReady):"Cannot breathe now"));
         yield return breath;
     }
     static bool Carvable(Thing t)=>t is Building && (t.def.defName=="Wall" &&

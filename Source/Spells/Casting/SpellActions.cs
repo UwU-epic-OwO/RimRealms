@@ -231,7 +231,7 @@ public sealed partial class OriginComp
     bool ArmorTarget(Pawn p)=>VisiblePawn(p) && RimDndMod.Included(p) && (p==Caster || Friendly(p) && p.RaceProps.Humanlike) &&
         p.GetComp<OriginComp>() is OriginComp target && !target.PlateProtection;
     bool ValidBuffRecipient(string id,Pawn target,bool automatic)=>
-        (id=="haste"?(!automatic || target==Caster) && HasteTarget(target):ArmorTarget(target)) &&
+        (id=="haste"?(!automatic || AutoHasteRecipient(target)) && HasteTarget(target):ArmorTarget(target)) &&
         InCastPosition(id,target);
     bool BeginSpell(string id,int rank,Pawn target=null,bool automatic=false,int remedy=-1,string form=null,bool adventurer=false,Thing objectTarget=null,IntVec3? aimCell=null)
     {
@@ -241,7 +241,7 @@ public sealed partial class OriginComp
             target??=Caster;
             if(!ValidBuffRecipient(id,target,automatic))return false;
         }
-        bool groundAttack=aimCell.HasValue && target==null && !automatic &&
+        bool groundAttack=aimCell.HasValue && target==null && (!automatic || RaidField(id)) &&
             (!adventurer || id=="meteorSwarm" || RaidField(id) || objectTarget is Building_Turret && StrikeProjectile(id));
         if(ProjectileAttack(id) && !automatic && !adventurer){
             if(objectTarget!=null){if(!ValidAttackObject(id,objectTarget))return false;}
@@ -276,7 +276,7 @@ public sealed partial class OriginComp
         s.destination=aimCell??IntVec3.Invalid;
         s.hostile=target!=null && target.HostileTo(Caster);
         bool quick=target!=null && CanWeave(id);
-        bool weave=target!=null && (automatic || adventurer || TouchCast(id) || id is "magicalSilence" or "rebuke" || quick) && WeaponRecovery;
+        bool weave=(target!=null || aimedControl) && (automatic || adventurer || TouchCast(id) || id is "magicalSilence" or "rebuke" || quick) && WeaponRecovery;
         LocalTargetInfo focus=groundAttack?aimCell.Value:objectTarget??target??Caster;
         StartWarmup(id,rank,focus,id is "bolt" or "ray"?BattleCue.Kindle:BattleCue.Focus,target,automatic,adventurer,weave,quick);
         return true;
@@ -329,6 +329,8 @@ public sealed partial class OriginComp
         Pawn target = spells.target;
         Thing boltTarget=spells.objectTarget??(Thing)target;
         if(spells.aimedAtObject && spells.objectTarget==null){CancelCast();return false;}
+        if(spells.automatic && AutoArea(id) && (!Auto(id,1,CastSlots(id,rank)==0) ||
+            !SafeAutoArea(id,spells.destination))){CancelCast();return false;}
         if(spells.adventurerCast && !AdventurerCastValid(id,target)){CancelCast();return false;}
         if(id=="hand")return ReleaseHand();
         if(GroundSpell(id) || AreaPrayer(id) && target==null && spells.destination.IsValid)return ReleaseGround(id,rank);

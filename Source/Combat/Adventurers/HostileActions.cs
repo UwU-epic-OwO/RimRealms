@@ -58,7 +58,8 @@ public sealed partial class OriginComp
     // A healer already committing to a mass spell reserves nearby patients too.
     bool RaidReserved(Pawn p,string id){
         foreach(var ally in Caster.Map.mapPawns.SpawnedPawnsInFaction(Caster.Faction)){
-            if(ally==Caster || ally.GetComp<OriginComp>()?.spells is not {adventurerCast:true,target:{Spawned:true}} s)continue;
+            if(ally==Caster || ally.GetComp<OriginComp>()?.spells is not {cast:not null,target:{Spawned:true}} s)continue;
+            if(!s.adventurerCast && !s.automatic && s.cast!="haste" && !RaidHealing(s.cast))continue;
             if(s.cast!=id && !(RaidHealing(id) && RaidHealing(s.cast)) && !(RaidDebuff(id) && RaidDebuff(s.cast)))continue;
             if(s.target==p)return true;
             int radius=RaidRadius(s.cast);
@@ -135,14 +136,8 @@ public sealed partial class OriginComp
             patient=p;
         }
         if(patient==null)return pending;
-        if(kit.Contains("massWord") && AvailablePage(SpellLists.Index("massWord"))){
-            foreach(var p in allies){
-                if(p==patient || !Friendly(p) || p.IsPrisoner || !InSight(patient,p,6) ||
-                    !(WorstWound(p)?.Severity>=4) || RaidReserved(p,basic))continue;
-                if(RaidCast("massWord",patient))return true;
-                break;
-            }
-        }
+        if(kit.Contains("massWord") && AvailablePage(SpellLists.Index("massWord")) &&
+            SecondPatient(patient,false) && RaidCast("massWord",patient))return true;
         if(kit.Contains("heal") && (patient.Downed || WorstWound(patient).Severity>=16) && RaidCast("heal",patient))return true;
         return RaidCast(basic,patient);
     }
@@ -195,28 +190,32 @@ public sealed partial class OriginComp
         }
         return true;
     }
-    bool SafeRaidBlast(string id,IntVec3 aim){
-        if(!EnemySpellAllowed(id) || !Blast(id) || !aim.IsValid || !GroundTarget(id,aim))return false;
+    bool SafeRaidBlast(string id,IntVec3 aim)=>EnemySpellAllowed(id) && SafeTeamBlast(id,aim,false);
+    bool SafeTeamBlast(string id,IntVec3 aim,bool player){
+        if(!Blast(id) || !aim.IsValid || !GroundTarget(id,aim))return false;
         int count=0;
         // The safety check is synchronous. Release resolves fresh cover and
         // occupants, and never retains this scratch list.
         using var scratch=SpellGeometry.Preview();
         var map=Caster.Map;
         if(id=="fireball" && aim.Roofed(map))return false;
-        var cells=id is "fireball" or "iceStorm" or "shatter"
+        bool ignite=player && SpellBalance.IgnitesGroundCell(id);
+        var cells=!player && id is ("fireball" or "iceStorm" or "shatter")
             ? SpellGeometry.OccupiedDisc(map,aim,FieldRadius(id),scratch.Cells)
             : BlastCells(id,aim,scratch.Cells);
         foreach(var cell in cells){
+            if(ignite && (cell.Roofed(map) || map.areaManager.Home[cell] || cell.GetZone(map) is Zone_Stockpile))return false;
             foreach(var thing in cell.GetThingList(map)){
+                if(player && (thing.def.category==ThingCategory.Item || thing is Blueprint or Frame))return false;
                 if(thing is Pawn p){
-                    if(!VisibleRaidFoe(p))return false;
+                    if(!TeamAreaFoe(p,player))return false;
                     count++;
                 }else if(id=="fireball" && cell.Roofed(map) && (thing is Building || thing.def.category==ThingCategory.Item) ||
                     thing is Building b && b.def.useHitPoints && !b.HostileTo(Caster) ||
                     thing.def.GetCompProperties<CompProperties_Explosive>()!=null)return false;
             }
         }
-        return count>=2;
+        return count>=TeamAreaMinimum(id,player);
     }
 
     enum RaidCandidate : byte { Unknown, NotFoe, Foe, BadAim, ValidAim }

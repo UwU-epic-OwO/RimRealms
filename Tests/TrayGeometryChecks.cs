@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using RimWorld;
 using Verse;
 
 namespace RimDND;
@@ -27,7 +28,7 @@ public sealed partial class OriginComp
                 check(prepared<legacy,$"Prepared list reduces allocations for {path}");
 
                 // Simulate a busy caster without consuming a slot or advancing
-                // the map. The cancel command must appear on every tray.
+                // the map. One cancel command must stay outside all trays.
                 spells.cast=path==PathClass.Cleric?"fireStorm":"armor";
                 spells.rank=path==PathClass.Cleric?7:1;
                 spells.release=PowerTick+60;
@@ -55,13 +56,16 @@ public sealed partial class OriginComp
                     var reference=combined.Take(prefix).Concat(expected).ToArray();
                     foreach(var a in reference)MarkFocusAction(a);
                     foreach(var kind in Enum.GetValues<TrayKind>()){
-                        bool Visible(CombatAction a)=>a.Kind==kind || a.Id is "cancelCast" or "endFormFocus" or "endHaste";
+                        bool Visible(CombatAction a)=>a.Kind==kind;
                         var actual=Actions(kind).Where(Visible).ToArray();
                         foreach(var a in actual)MarkFocusAction(a);
                         check(actual.Select(Row).SequenceEqual(reference.Where(Visible).Select(Row)) &&
-                            actual.Count(a=>a.Id=="cancelCast")==(CastingSpell?1:0),
+                            actual.All(a=>a.Id!="cancelCast"),
                             $"{path} {state} {kind} row order, labels, costs, disabled state and descriptions");
                     }
+                    bool casting=state=="casting";
+                    check(TrayGizmos().OfType<FollowUpCommand>().Count(g=>g.id=="cancelCast")==(casting?1:0)
+                        && CastingSpell==casting,$"{path} {state} has one direct cancel command only during warmup");
                 }
             }
         }finally{
@@ -82,6 +86,92 @@ public sealed partial class OriginComp
             long start=GC.GetAllocatedBytesForCurrentThread();
             for(int n=0;n<passes;n++)_=BuildList();
             return (GC.GetAllocatedBytesForCurrentThread()-start)/passes;
+        }
+    }
+
+    // -rrpilot -rrfollowups, optionally -rrchinese with Chinese preferences.
+    // This is a fresh pawn in a paused disposable colony. Start from a real
+    // prepared cast, then advance just the timers needed for each UI state.
+    internal void ProbeFollowUps(int frame,IntVec3 site,Action<bool,string> check,Action<string> report,Action<string> shot){
+        bool chinese=GenCommandLine.CommandLineArgPassed("rrchinese");
+        FollowUpCommand Direct(string id,string en,string zh){
+            var button=CompGetGizmosExtra().OfType<FollowUpCommand>().Single(g=>g.id==id);
+            check(!button.groupable && button.icon!=null && button.defaultLabel==(chinese?zh:en) &&
+                !string.IsNullOrEmpty(button.defaultDesc) && !Actions().Any(a=>a.Id==id),
+                $"Direct only {id}, {button.defaultLabel}");
+            return button;
+        }
+        switch(frame){
+            case 15:
+                PilotStart("daggers",site,check,report);
+                Direct("cancelCast","Cancel cast","取消施法");
+                check(CastingSpell,"Enumerating the gizmos leaves the cast in progress");
+                break;
+            case 20:shot("FollowUpCast");break;
+            case 23:
+                check(ReleaseSpell() && focusField?.id=="daggers","Release real Cloud of Daggers");
+                var cooling=Direct("moveDaggers","Move Daggers","移动匕首");
+                check(cooling.Disabled,"Move respects cooldown");
+                check(Direct("endField","End focus","结束专注").icon!=cooling.icon,
+                    "Release uses a visibly different icon from the non-destructive action");
+                check(focusField!=null,"Enumerating the gizmos leaves concentration intact");
+                break;
+            case 29:shot("FollowUpCooldown");break;
+            case 31:
+                focusField.nextMove=PowerTick;
+                ShowTray(TrayKind.Spells);
+                break;
+            case 39:shot("FollowUpDaggers");break;
+            case 42:
+                var move=Direct("moveDaggers","Move Daggers","移动匕首");
+                check(!move.Disabled,"Move becomes available without rebuilding the tray");
+                move.action();
+                check(Find.Targeter.IsTargeting,"Move Daggers starts targeting");
+                Find.Targeter.StopTargeting();
+                var stale=Direct("endField","End focus","结束专注");
+                focusField.end++;
+                stale.action();
+                check(focusField!=null,"Stale click cannot release a replacement of the same spell");
+                var left=SlotsLeft(2);
+                Direct("endField","End focus","结束专注").action();
+                check(FocusFree && left==SlotsLeft(2) && !FollowUps().Any(),"Dismiss removes both controls without refund");
+                move.action();
+                check(!Find.Targeter.IsTargeting,"Expired field cannot open targeting");
+                CastBoon("ethereal",Caster,7);
+                ShowTray(TrayKind.Spells,true);
+                break;
+            case 51:shot("FollowUpEthereal");break;
+            case 53:
+                var step=Direct("phaseStep","Ethereal Step","以太步");
+                step.action();
+                check(Find.Targeter.IsTargeting,"Ethereal Step starts targeting with expanded tray");
+                Find.Targeter.StopTargeting();
+                boons.RemoveAll(b=>b.id=="ethereal");
+                step.action();
+                check(!Find.Targeter.IsTargeting && !FollowUps().Any(a=>a.Id=="phaseStep"),"Expired Etherealness removes the command");
+                break;
+            case 55:
+                build=AdventurerDraft(PathClass.Ranger,20,false,GeneratedScores().Scores);
+                Invalidate();ResetPreparation();
+                var prey=PawnGenerator.GeneratePawn(PawnKindDefOf.Pirate,Faction.OfPirates,Caster.Map.Tile);
+                GenSpawn.Spawn(prey,site,Caster.Map);
+                Caster.mindState.lastAttackedTarget=prey;
+                Caster.mindState.lastAttackTargetTick=Math.Max(PowerTick,1);
+                SetMode("huntersMark",AutoMode.Eager);
+                CastBoon("bladeWard",Caster,0);
+                check(!MarkPrey(prey,true) && BoonFocused,"Auto mark preserves unrelated concentration");
+                EndConcentration();
+                check(MarkPrey(prey,true),"Automatic first mark");
+                int expires=markUntil,uses=FavoredLeft;
+                markedPrey=null;
+                markReady=PowerTick;
+                Direct("transferMark","Transfer Mark","转移印记");
+                check(MarkPrey(prey,true) && markUntil==expires && FavoredLeft==uses &&
+                    FollowUps().All(a=>a.Id!="transferMark"),"Automatic transfer costs nothing and keeps the original expiry");
+                Direct("endMark","End focus","结束专注").action();
+                check(FocusFree && markedPrey==null,"Ranger can dismiss the mark directly");
+                break;
+            case 60:report("Follow-ups complete");UnityEngine.Application.Quit();break;
         }
     }
 }
