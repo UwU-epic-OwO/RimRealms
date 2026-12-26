@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_RunePhysicalDamage>物理伤害加成</RR_RunePhysicalDamage>
+  <RR_RuneEmberDamage>余烬</RR_RuneEmberDamage>
+  <RR_RuneShotDamage>+{0}%（上限 {1}）</RR_RuneShotDamage>
+</LanguageData>

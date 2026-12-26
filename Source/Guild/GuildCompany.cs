@@ -46,6 +46,7 @@ internal static class GuildCompany
         var pawn=PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind,faction,tile:map.Tile,
             forceGenerateNewPawn:true,allowPregnant:false,mustBeCapableOfViolence:true,
             canGeneratePawnRelations:false,developmentalStages:DevelopmentalStage.Adult));
+        GuildOutfit.Dress(pawn,path);
         if(equipped){
             if(pawn.equipment.Primary!=null)pawn.equipment.DestroyEquipment(pawn.equipment.Primary);
             var blade=path==PathClass.Paladin?"RR_DawnOath":"RR_Cinder";
@@ -53,7 +54,10 @@ internal static class GuildCompany
             pawn.apparel.Wear((Apparel)ThingMaker.MakeThing(ThingDef.Named("RR_Ward")),true);
         }
         GenSpawn.Spawn(pawn,cell,map);
-        if(pawn.GetComp<OriginComp>()?.MakeAdventurer(path,level,subclass)==true)return pawn;
+        if(pawn.GetComp<OriginComp>()?.MakeAdventurer(path,level,subclass)==true){
+            if(!equipped)GuildUndead.Provision(pawn);
+            return pawn;
+        }
         pawn.Destroy();
         return null;
     }

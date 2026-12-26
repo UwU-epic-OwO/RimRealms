@@ -1,0 +1,35 @@
+<Defs>
+  <HediffDef>
+    <defName>RR_CryptBinding</defName>
+    <label>unliving bones</label>
+    <description>Magic holds these bones together. They feel no pain and need neither food nor rest.</description>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages><li><painFactor>0</painFactor></li></stages>
+  </HediffDef>
+  <MutantDef ParentName="RRBoundMutant">
+    <defName>RR_CryptUndead</defName>
+    <label>skeletal undead</label>
+    <description>A skeleton animated by necromancy. It can stand watch for centuries.</description>
+    <hediff>RR_CryptBinding</hediff>
+    <canBeDrafted>false</canBeDrafted>
+    <useCorpseGraphics>true</useCorpseGraphics>
+    <skinColorOverride>(1,1,1)</skinColorOverride>
+    <thinkTree>RR_GuardCrypt</thinkTree>
+    <thinkTreeConstant>LordDutyConstant</thinkTreeConstant>
+    <whitelistedFloatMenuProviders Inherit="False" />
+  </MutantDef>
+  <ThinkTreeDef>
+    <defName>RR_GuardCrypt</defName>
+    <thinkRoot Class="ThinkNode_ConditionalSpawned">
+      <subNodes>
+        <li Class="ThinkNode_Subtree"><treeDef>Downed</treeDef></li>
+        <li Class="ThinkNode_Subtree"><treeDef>BurningResponse</treeDef></li>
+        <li Class="JobGiver_ReactToCloseMeleeThreat" />
+        <li Class="ThinkNode_Subtree"><treeDef>LordDuty</treeDef></li>
+        <li Class="JobGiver_Idle" />
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+</Defs>

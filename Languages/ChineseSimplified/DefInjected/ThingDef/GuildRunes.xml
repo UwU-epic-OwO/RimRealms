@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <RR_RuneFlameTongue.label>焰舌符文</RR_RuneFlameTongue.label>
-  <RR_RuneFlameTongue.description>武器。追加火焰伤害（近战为 6 点）。造成火焰伤害时有 15% 的概率点燃目标，每个目标每秒最多判定一次。远程追加伤害按实际伤害计算，连发武器为 20%，单发武器为 40%，每枚弹丸最多追加 12 点。</RR_RuneFlameTongue.description>
+  <RR_RuneFlameTongue.description>武器。追加火焰伤害（近战为 6 点）。造成火焰伤害时有 15% 的概率点燃目标，每个目标每秒最多判定一次。命中点的易燃地面和物品也可能着火，每格每秒最多判定一次。远程追加伤害按实际伤害计算，连发武器为 20%，单发武器为 40%，每枚弹丸最多追加 12 点。</RR_RuneFlameTongue.description>
   <RR_RuneFrostBrand.label>霜铭符文</RR_RuneFrostBrand.label>
   <RR_RuneFrostBrand.description>武器。追加寒冷伤害（近战为 4 点）。持有者所受火焰伤害减半，每小时可自动扑灭身上的火焰一次。远程追加伤害按实际伤害计算，连发武器为 15%，单发武器为 30%，每枚弹丸最多追加 10 点。</RR_RuneFrostBrand.description>
   <RR_RuneWarning.label>警觉符文</RR_RuneWarning.label>
@@ -27,7 +27,7 @@
   <RR_RuneDeathWard.label>防死结界符文</RR_RuneDeathWard.label>
   <RR_RuneDeathWard.description>服装。每天可抵挡一次战斗中的致命创伤。</RR_RuneDeathWard.description>
   <RR_RuneGlamoured.label>幻饰符文</RR_RuneGlamoured.label>
-  <RR_RuneGlamoured.description>服装。穿戴后可模仿基地仓储中最外穿戴层相同的衣物外观。防护效果不变。</RR_RuneGlamoured.description>
+  <RR_RuneGlamoured.description>服装。穿戴者美貌 +1，多件不叠加。还可模仿基地仓储中最外穿戴层相同的衣物外观，防护效果不变。</RR_RuneGlamoured.description>
   <RR_RuneSelfRepair.label>自我修复符文</RR_RuneSelfRepair.label>
   <RR_RuneSelfRepair.description>服装。穿戴者未被征召且未处于战斗中时，每小时恢复 1 点耐久度。</RR_RuneSelfRepair.description>
   <RR_RuneCastOff.label>速脱符文</RR_RuneCastOff.label>

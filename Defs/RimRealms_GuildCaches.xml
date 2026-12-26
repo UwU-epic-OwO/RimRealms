@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RR_GuildCache</defName><label>sealed supply crate</label>
+    <description>Select a colonist and right-click to open the crate. Breaking it also spills the contents.</description>
+    <thingClass>RimDND.GuildChest</thingClass>
+    <graphicData><texPath>Things/Building/Ruins/CrateSmall</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(1.4,1.4)</drawSize></graphicData>
+    <rotatable>false</rotatable><passability>PassThroughOnly</passability><fillPercent>0.3</fillPercent>
+    <building><deconstructible>false</deconstructible><claimable>false</claimable></building>
+    <statBases><MaxHitPoints>140</MaxHitPoints><Flammability>0.2</Flammability></statBases>
+  </ThingDef>
+</Defs>

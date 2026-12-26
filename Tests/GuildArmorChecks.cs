@@ -44,7 +44,10 @@ internal static class GuildArmorChecks
         check(coat.HitPoints==old+1,"Worn self-repair");
         var model=(Apparel)ThingMaker.MakeThing(ThingDef.Named("Apparel_Duster"),ThingDefOf.Cloth);
         GenSpawn.Spawn(model,p.Position,home);
+        var beauty=StatDef.Named("PawnBeauty");
+        float beforeBeauty=p.GetStatValue(beauty,true,-1);
         outer.effect="Glamoured";
+        check(p.GetStatValue(beauty,true,-1)==beforeBeauty+1,"Glamoured grants beauty without a model");
         outer.glamourModel=model;
         check(ApparelGraphicRecordGetter.TryGetGraphicApparel(model,p.story.bodyType,false,out var expected) &&
             ApparelGraphicRecordGetter.TryGetGraphicApparel(coat,p.story.bodyType,false,out var actual) &&

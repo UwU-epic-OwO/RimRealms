@@ -48,8 +48,12 @@ public sealed class ImmovableRod : Building
         if(!Spawned)return;
         var map=Map;
         var cell=Position;
+        // A collapsed mountain destroys the inner thing of a minified building
+        // before vanilla reads its label for the collapse letter. Pack clear of it.
+        var falling=Risk();
         DeSpawn();
         var packed=this.MakeMinified();
-        if(!GenPlace.TryPlaceThing(packed,cell,map,ThingPlaceMode.Near))GenSpawn.Spawn(packed,cell,map);
+        bool Safe(IntVec3 c)=>!falling.Contains(c) && !map.roofCollapseBuffer.IsMarkedToCollapse(c);
+        if(!GenPlace.TryPlaceThing(packed,cell,map,ThingPlaceMode.Near,null,Safe))packed.Destroy();
     }
 }

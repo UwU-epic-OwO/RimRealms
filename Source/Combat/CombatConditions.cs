@@ -174,6 +174,7 @@ public sealed partial class OriginComp
     string ConditionSummary(){
         var title=FormTitle;
         if(CompanionOwner!=null)title="Companion of "+handler.LabelShortCap;
+        if(GuildCompany.Member(Caster.Faction))title=(title==null?"":title+"   ·   ")+"RR_Guild".Translate();
         if(!FocusFree)title=(title==null?"":title+"   ·   ")+FocusStatus;
         if(TempHP>0)title=(title==null?"":title+"   ·   ")+TempSummary;
         void Info(string label,int end){

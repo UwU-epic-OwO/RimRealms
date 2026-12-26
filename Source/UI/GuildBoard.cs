@@ -211,7 +211,7 @@ internal sealed class GuildBoard : Window
         }else if(!guild.HostileTo(Faction.OfPlayer) || g.stage==GuildStage.Claim){
             if(offers){
                 foreach(var k in list){
-                    var sub=g.CanTake(k)?"RR_GuildLevel".Translate(Level(k)).ToString()+"   ·   "+"RR_GuildPay".Translate(GuildLedger.PayFor(k)).ToString():
+                    var sub=g.CanTake(k)?"RR_GuildLevel".Translate(Level(k)).ToString()+"   ·   "+"RR_GuildPay".Translate(GuildLedger.PayFor(k,Level(k))).ToString():
                         "RR_JobLocked".Translate(GuildLedger.Required(k)).ToString();
                     if(Card(Next(),T("RR_"+k),sub,selected==k)){selected=k;Route(g);rightScroll=Vector2.zero;}
                 }
@@ -257,8 +257,18 @@ internal sealed class GuildBoard : Window
             float start=Text.CalcSize(text).x+14;
             if(start<w)Fill(new(start,band.center.y,w-start,1),Hall?new Color(.49f,.26f,.09f,.42f):Line);
         }
+        void Collect(string reward){
+            var gate=g.missionGate;
+            if(!g.Pay(board,reward))return;
+            Close();
+            // Never sacrifice left-behind loot or an explorer for convenience.
+            if(gate?.Spawned!=true)return;
+            if(gate.Empty)gate.ConfirmRetire();
+            else Messages.Message("RR_GateAfterPay".Translate(),gate,MessageTypeDefOf.NeutralEvent);
+        }
         void Gear(string[] ids,bool catalogue=false){
-            int cols=w>=460?2:1;
+            bool choosing=!catalogue && page==0 && claim;
+            int cols=w>=(choosing?580:460)?2:1;
             float col=(w-8*(cols-1))/cols;
             for(int i=0;i<ids.Length;i+=cols){
                 float h=50;
@@ -272,12 +282,12 @@ internal sealed class GuildBoard : Window
                     Fill(card,Row);
                     Widgets.DrawHighlightIfMouseover(card);
                     Widgets.DefIcon(new(card.x+8,card.y+6,36,36),d);
-                    Label(new(card.x+52,card.y+2,col-78,43),d.LabelCap,Paper);
+                    Label(new(card.x+52,card.y+2,col-(choosing?143:78),43),d.LabelCap,Paper);
                     if(catalogue)Label(new(card.x+12,card.y+42,col-24,h-47),d.description,Muted,false,TextAnchor.UpperLeft);
                     else TooltipHandler.TipRegion(card,d.description);
-                    if(!catalogue && page==0 && claim){
-                        Label(new(card.xMax-24,card.y,22,45),"›",Gold,true);
-                        if(Widgets.ButtonInvisible(card) && g.Pay(board,d.defName))Close();
+                    if(choosing){
+                        if(Control(new(card.xMax-84,card.y+6,78,38),T("RR_TakeReward"),primary:true) ||
+                           Widgets.ButtonInvisible(new(card.x,card.y,card.width-85,card.height)))Collect(d.defName);
                     }else Widgets.InfoCardButton(card.xMax-25,card.y+12,d);
                 }
             }
@@ -300,8 +310,9 @@ internal sealed class GuildBoard : Window
             }
         }else if(page==1){
             LineText(T(g.exploreGate!=null || !g.HasLead && g.portalMode?"RR_PortalText":"RR_DelveText"),Paper);
-            Section("RR_PayHeading");
-            Gear(items.Skip(2).Where(id=>id!="RR_Ward" && id!="RR_Seal").ToArray());
+            Section("RR_PossibleLoot");
+            LineText(T("RR_LootHint"),Muted);
+            Gear(new[]{"RR_Holding","RR_EmberRune","RR_Rod","RR_Jug"});
         }else if(offered || active){
             if(offered)LineText(g.portalMode?T("RR_PortalOffer"):distance<0?T("RR_NoJobs"):"RR_GuildRoute".Translate(distance).ToString(),Muted);
             else LineText("RR_ReturnDue".Translate(Mathf.Max(0,g.deadline-GuildLedger.Now).ToStringTicksToPeriod()),Gold);
@@ -309,21 +320,22 @@ internal sealed class GuildBoard : Window
                 .Split(new[]{"\n\n"},System.StringSplitOptions.RemoveEmptyEntries);
             LineText(paragraphs[0],Paper);
             Section("RR_Objective");
-            if(g.stage==GuildStage.Return)LineText(T("RR_GuildReturn"),Paper);
+            if(g.stage==GuildStage.Return)LineText(T(g.missionGate!=null?"RR_PortalReturn":"RR_GuildReturn"),Paper);
             else for(int i=1;i<paragraphs.Length;i++)LineText(paragraphs[i],Paper);
             if(g.BladeAvailable(key) && g.stage!=GuildStage.Return)LineText(T("RR_BonusBlade"),Muted);
             if(offered)LineText(T("RR_GuildRules"),Muted);
             Section("RR_PayHeading");
-            LineText("RR_ContractPay".Translate(GuildLedger.PayFor(key),key==GuildJob.Bounty?5:10),Paper);
+            LineText("RR_ContractPay".Translate(offered?GuildLedger.PayFor(key,Level(key)):g.Silver,key==GuildJob.Bounty?5:10),Paper);
+            LineText("RR_GuildXP".Translate(offered?GuildLedger.ContractXP(key,Level(key)):g.XP),Paper);
             if(key!=GuildJob.Bounty){
                 LineText(T("RR_Prizes"),Muted);
-                Gear(g.Rewards(key,g.Bonus).ToArray());
+                Gear(g.Rewards(key,!offered && g.Bonus).ToArray());
             }
         }else if(claim){
-            LineText(T("RR_GuildClaim"),Paper);
+            LineText(T("RR_ChoosePay"),Paper);
             LineText("RR_ContractPay".Translate(g.Silver,g.Renown),Gold);
             if(key==GuildJob.Bounty){
-                if(Control(Take(40),T("RR_GuildClaimNow"),primary:true) && g.Pay(board,"Silver"))Close();
+                if(Control(Take(40),T("RR_GuildClaimNow"),primary:true))Collect("Silver");
             }else{
                 Section("RR_GuildPick");
                 Gear(g.Choices.ToArray());

@@ -59,6 +59,18 @@ public sealed partial class GameProbe
             GuildFirefight.Run(home,check,log);
             return;
         }
+        void ReturnDrafted(GuildStair gate,Pawn pawn){
+            // Use the vanilla accepted transfer and tick the real lord, path and job.
+            pawn.drafter.Drafted=true;
+            var selected=new TransferableOneWay();
+            selected.things.Add(pawn);
+            selected.AdjustTo(1);
+            gate.exit.AddToTheToLoadList(selected,1);
+            EnterPortalUtility.MakeLordsAsAppropriate(new(){pawn},gate.exit);
+            check(!pawn.Drafted,"Confirmed return releases drafted colonists");
+            for(int i=0;i<1200 && pawn.Map!=home;i++)Find.TickManager.DoSingleTick();
+            check(pawn.Map==home && !gate.exit.LoadInProgress,"Native loading lord and exit job return the party");
+        }
         var boardDef=ThingDef.Named("RR_NoticeBoard");
         var board=home.listerThings.ThingsOfDef(boardDef).FirstOrDefault();
         log($"Guild {g.stage} at {g.tile} • {g.reputation}");
@@ -156,9 +168,7 @@ public sealed partial class GameProbe
                 var gate=g.exploreGate;
                 var visitor=gate.PocketMap.mapPawns.FreeColonistsSpawned.Single();
                 check(gate.exit.GetOtherMap()==home && !gate.Empty && gate.PocketMap.IsPocketMap,"Gate link and traveler persist");
-                visitor.DeSpawn();
-                GenSpawn.Spawn(visitor,gate.Position,home);
-                gate.exit.OnEntered(visitor);
+                ReturnDrafted(gate,visitor);
                 check(gate.Empty,"Empty gate after return");
                 gate.Retire();
                 check(!gate.Spawned,"Retired empty gate");
@@ -168,6 +178,7 @@ public sealed partial class GameProbe
             check(g.Locate(home,board) && !g.Locate(home,board) && g.delve==null,"Independent gate without caravan");
             var stair=g.exploreGate;
             var map=stair.GetOtherMap();
+            GuildCryptChecks.Verify(map,check);
             var pawn=home.mapPawns.FreeColonistsSpawned.First();
             pawn.DeSpawn();
             GenSpawn.Spawn(pawn,stair.GetDestinationLocation(),map);
@@ -191,16 +202,46 @@ public sealed partial class GameProbe
             gate.OnEntered(pawn);
             g.Refresh();
             check(g.stage==GuildStage.Assault && g.leader.Map==map && (soul?g.vessel.Map==map:g.captive.IsPrisoner),"Portal opponents and objective");
-            if(soul)g.vessel.Destroy();
-            g.leader.Kill(null);
+            if(soul){
+                var lich=g.leader;
+                check(GuildUndead.IsUndead(lich) && Creatures.Of(lich).Is(CreatureType.Undead) &&
+                    lich.Drawer.renderer.CurRotDrawMode==RotDrawMode.Dessicated &&
+                    lich.needs.food==null && lich.needs.rest==null && lich.needs.comfort==null,
+                    "The lich is skeletal and undead without food, rest or comfort");
+                var sentinels=map.mapPawns.AllPawnsSpawned.Where(p=>p!=lich && GuildUndead.IsUndead(p)).ToList();
+                check(sentinels.Count>=4 && sentinels.All(p=>p.HostileTo(Faction.OfPlayer) && p.equipment.Primary!=null)
+                    && sentinels.Any(p=>p.equipment.Primary.def.IsRangedWeapon),"Four armed skeletal guards, including archers");
+                check(lich.apparel.WornApparel.Any(a=>a.def.defName=="Apparel_Robe") &&
+                    sentinels.Any(p=>p.apparel.WornApparel.Any(a=>a.def.apparel.CoversBodyPartGroup(BodyPartGroupDefOf.Torso)
+                        && !a.def.apparel.layers.Contains(ApparelLayerDefOf.OnSkin) &&
+                        a.def.defName!="Apparel_Duster" && a.GetStatValue(StatDefOf.ArmorRating_Sharp)>0)),
+                    "Robed lich and armored skeletal infantry");
+                var watch=map.mapPawns.AllPawnsSpawned.First(p=>p.HostileTo(Faction.OfPlayer) && p.needs?.food!=null && p.needs.rest!=null);
+                watch.needs.food.CurLevelPercentage=watch.needs.rest.CurLevelPercentage=.12f;
+                map.GetComponent<GuildProvisions>().Resupply();
+                check(watch.needs.food.CurLevelPercentage>=.79f && watch.needs.rest.CurLevelPercentage>=.79f,
+                    "Living sentries have supplies while guarding the crypt");
+                g.vessel.Destroy();
+                g.Refresh();
+                check(lich.Dead,"Breaking the phylactery kills the living lich");
+            }else g.leader.Kill(null);
             g.Refresh();
             check(g.stage==GuildStage.Return,"Portal victory");
-            pawn.DeSpawn();
-            GenSpawn.Spawn(pawn,gate.Position,home);
-            gate.exit.OnEntered(pawn);
+            check(GuildLedger.PayFor(GuildJob.Fallen,3)==300 && GuildLedger.PayFor(GuildJob.Fallen,20)==1575 &&
+                g.Choices.Count()==3,"Scaled pay and three base choices");
+            var hero=pawn.GetComp<OriginComp>();
+            if(!hero.Active)hero.Build.Take(PathClass.Wizard,hero.Build.NeedsTraining(PathClass.Wizard)?
+                hero.Build.AvailableTrainings(PathClass.Wizard).First():"","","");
+            var oldXP=hero.Build.XP;
+            ReturnDrafted(gate,pawn);
             g.Refresh();
+            check(hero.Active && hero.Build.XP==oldXP+g.XP && gate.GetGizmos().OfType<Command_Action>().Any(
+                a=>a.defaultLabel=="RR_GuildClaimNow".Translate()),"XP once and payment command at the home gate");
+            int Money()=>home.listerThings.ThingsOfDef(ThingDefOf.Silver).Sum(t=>t.stackCount);
+            int total=Money()+g.Silver;
             check(g.stage==GuildStage.Claim && g.Pay(board,"RR_Jug") && !g.Pay(board,"RR_Jug") &&
                 home.listerThings.AllThings.OfType<MinifiedThing>().Any(m=>m.InnerThing is AlchemyJug),"Home return and one packed reward");
+            check(Money()==total,"Exactly the displayed silver, including multi-stack payments");
             return;
         }
         if(GenCommandLine.CommandLineArgPassed("rrtools")){
@@ -254,6 +295,9 @@ public sealed partial class GameProbe
             pawn.Notify_Teleported();
             pawn.GetComp<OriginComp>().TestRod(rod,check);
             check(home.roofCollapseBuffer.IsMarkedToCollapse(at),"Rod release marks collapse");
+            new RoofCollapseBufferResolver(home).CollapseRoofsMarkedToCollapse();
+            check(home.listerThings.AllThings.OfType<MinifiedThing>().Any(m=>m.InnerThing==rod && m.Position!=at),
+                "Real mountain collapse leaves a safe, intact packed rod");
             var paints=Place("RR_Pigments",1,3);
             var bp=GenConstruct.PlaceBlueprintForBuild(ThingDefOf.Wall,spot+new IntVec3(0,0,3),home,Rot4.North,Faction.OfPlayer,ThingDefOf.Steel);
             home.designationManager.AddDesignation(new Designation(bp,GuildOrders.Paint));
@@ -301,10 +345,11 @@ public sealed partial class GameProbe
                 g.rebirth=GuildLedger.Now;
                 g.Refresh();
                 check(g.leader?.Map==deep && !g.leader.Dead,"Vessel restores a destroyed body");
+                var risen=g.leader;
+                check(GuildUndead.IsUndead(risen),"A replacement lich remains undead");
                 g.vessel.Destroy();
-                g.leader.Kill(null);
                 g.Refresh();
-                check(g.stage==GuildStage.Return,"Vessel destroyed and lich dead");
+                check(risen.Dead && g.stage==GuildStage.Return,"Vessel destroyed and lich dead");
                 return;
             }
             if(g.delve?.HasMap==true && !lich){
@@ -411,6 +456,8 @@ public sealed partial class GameProbe
             var attackers=home.mapPawns.SpawnedPawnsInFaction(guild).ToList();
             check(attackers.Count==3 && attackers.All(p=>p.GetComp<OriginComp>().HostileAdventurer &&
                 p.equipment.Primary.def.HasModExtension<GuildReward>() && p.apparel.WornApparel.Any(a=>a.def.defName=="RR_Ward")),"Fully classed and armed despite disabled raiders");
+            check(attackers.All(p=>p.GetInspectString().Contains("RR_Guild".Translate().ToString())),
+                "Inspect pane identifies the hidden guild");
             foreach(var p in attackers)p.Destroy();
             guild.TryAffectGoodwillWith(Faction.OfPlayer,200);
             check(guild.PlayerRelationKind==FactionRelationKind.Ally,"Alliance");

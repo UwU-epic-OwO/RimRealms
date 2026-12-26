@@ -10,33 +10,48 @@ On `guild-phase-2`, build a notice board under Misc for 25 wood. It works withou
 
 Opening the board lists the available contracts for seven days. Browse locked jobs to see their requirements. Each posting previews a nearby destination, one to five world tiles from the home board. The repeatable patrol is available alongside named contracts. A posting cycle can expire without penalty. Confirmation creates an ongoing RimWorld quest, selects it in Quests and places a world site. The native quest records the guild as an involved faction and shows the destination and guaranteed silver. Violent quests must be enabled. Ordinary raider frequency does not control these encounters.
 
-| Job | Objective | Silver |
+| Job | Objective | Base silver |
 | --- | --- | --- |
 | The Fallen Champion | Down or kill a Fighter guarded by a Cleric and Ranger. Right-click the prisoner and choose Free prisoner. | 300 |
 | The toll at Greymaw Pass | Defeat a Ranger and evade or fight two accomplices. Win within two hours of arrival for the bonus. | 300 |
 | The Ash Archivist | At 10 reputation, face a Wizard, Paladin and Rogue. Free the clerk before returning home. | 500 |
-| The second funeral | At 20 reputation, enter the crypt, kill the lich and break the phylactery. The entrance clue identifies a side chamber. | 750 |
+| The second funeral | At 20 reputation, enter the crypt and break the phylactery to kill the lich permanently. The entrance clue identifies a side chamber. | 750 |
 | Road patrol | Repeatable. Defeat a Rogue accompanied by a Fighter. | 150 |
 
-A single 18-day countdown starts at acceptance. The vanilla Quests tab displays it through QuestPart_Delay. Complete the objective and bring a survivor home before it expires, including time spent in combat or underground. Avoid a marked strike by leaving the circle, breaking sight or stunning the leader. Withdrawing before victory or losing the party fails the job. The prisoner uses RimWorld’s PrisonerWillingToJoinQuestUtility and Free prisoner action. A rescue before or after victory counts until a participant gets home. The survivor’s return ends the quest. Collect payment at a board at any time afterwards.
+The contract takes its level from the party when accepted. Floors are 3 for ordinary contracts, 7 for Ash and 10 for the lich. Silver scales with the same level as the adversaries. Multiply base silver by (level + 1), divide by four and round down. A level 3 Fallen contract pays 300 silver, a level 10 one pays 825, and level 20 pays 1,575. Show the amount the player will receive, even when it takes several stacks.
+
+Pay experience when the first eligible survivor makes it home. Surviving classed colonists who were there at victory and can still level get the full amount each. Use one day of the contract level’s work XP allowance, half for a patrol, and one and a half for the lich. Use the level 19 allowance at 20. A level 3 rescue pays 400 XP and a level 10 lich pays 2,700 XP. This is a combat award, so working earlier that day does not reduce it. The objective is to make expeditions worthwhile for a party that could otherwise have stayed home and worked. A late claim, a reload and changing boards must never repeat the XP.
+
+A single 18-day countdown starts at acceptance. The vanilla Quests tab displays it through QuestPart_Delay. Complete the objective and bring a survivor home before it expires, including time spent in combat or underground. Avoid a marked strike by leaving the circle, breaking sight or stunning the leader. Withdrawing before victory or losing the party fails the job. The prisoner uses RimWorld’s PrisonerWillingToJoinQuestUtility and Free prisoner action. A rescue before or after victory counts until a participant gets home. The survivor’s return ends the quest. Collect payment at any guild board afterwards, or use Collect payment on the home waygate.
+
+Distinguish guaranteed pay, one choice from the contract shortlist, and possible finds inside an independent dungeon. Dungeon leads offer loot only. The item catalogue describes the entire pool. Named contracts offer three choices each.
+
+| Contract | Choose one |
+| --- | --- |
+| Fallen | Cinderbrand, Bag of Holding, Alchemy Jug |
+| Greymaw | Cinderbrand, Oathbow rune, Marvelous Pigments |
+| Ash | Stoneheart charm, Flame Tongue rune, +2 rune |
+| Lich | +3 rune, Disruption rune, Alchemy Jug |
+
+Previously claimed Cinderbrand is replaced by Wounding on Fallen or Dragon Slayer on Greymaw. Seal of Refuge replaces a claimed Stoneheart. An eligible optional objective adds Dawn Oath as a fourth choice until claimed. This sword is usable by everyone and grants a Paladin 6 extra radiant damage on wounding melee hits.
 
 Named jobs close on success or failure. Success grants 10 reputation and goodwill plus a choice of magic item. Rescue or a timely Greymaw win adds 5 to both and unlocks Dawn Oath for that claim. Patrol pays 5 of each and silver. The board tracks previously claimed blades and Stoneheart even after sale or destruction. Gear carried by guild members can also be looted.
 
 ### Guild relations
 
-First contact registers a hidden RimWorld faction with no settlements. Reputation gates work and reward choices. Native goodwill controls diplomacy. Offer 300 unforbidden silver within five cells of the board for 20 goodwill, or declare a feud while free of obligations. Hostility blocks new work and leads. Expect retaliation after a day and every ten days thereafter while violent quests are enabled. Allied guild parties can answer raids by mutual enemies once every three days. Each dispatched member has a class, a magic blade and a ward.
+First contact registers a hidden RimWorld faction with no settlements. Reputation gates work and reward choices. Native goodwill controls diplomacy. Offer 300 unforbidden silver within five cells of the board for 20 goodwill, or declare a feud while free of obligations. Hostility blocks new work and leads. Expect retaliation after a day and every ten days thereafter while violent quests are enabled. Allied guild parties can answer raids by mutual enemies once every three days. Each dispatched member has a class, a magic blade and a ward. The inspect pane identifies the guild. Its hidden faction still owns the pawn and ordinary prisoner recruitment restrictions apply.
 
 ### Travel choice
 
 Use the travel menu beside the theme selector to choose Caravan or Portal. This preference persists with the colony and affects future contracts and dungeon leads. Caravan remains the default.
 
-Portal mode delivers a gate near the notice board. Select it to assign explorers and supplies. Use the linked stairs to return. Standard contracts use the same classed enemies and prisoner rules in underground rooms. The lich retains its soul vessel and resurrection countdown. No duplicate world site is created. Independent leads and contracts can coexist. Unvisited exploration gates expire after 18 days. Once visited, keep the gate until everyone returns. Closing it abandons any remaining loot. A contract gate stays open until settlement or failure and cannot close on the party.
+Portal mode delivers a gate near the notice board. Select it to assign explorers and supplies. Select the illuminated double arrows in the entry hall and confirm the return party. The native transfer dialog releases the selected colonists from draft when confirmed. A victory letter points to the stairs and the return letter points to the waygate. Select Collect payment on the home gate to open the board directly. Choose one reward. If the gate is empty, payment offers to close it. Decline to fetch more loot. Closing is always a separate confirmation. Standard contracts use the same classed enemies and prisoner rules in underground rooms. The lich retains its soul vessel and resurrection countdown. No duplicate world site is created. Independent leads and contracts can coexist. Unvisited exploration gates expire after 18 days. Once visited, keep the gate until everyone returns. Closing it abandons any remaining loot. A contract gate stays open until settlement or failure and cannot close on the party.
 
 ### Dungeon maps
 
-Request a site one to five world tiles away independently of contracts. Unvisited leads expire after 18 days. Another lead requires the previous site to close and seven days to pass. Travel to the stair and choose explorers. A linked pocket map contains a loop of rooms, guards, chests and a return stair. Each chest pays once. Core supplies classed guards. With monster sites enabled, Bestiary can replace one guard or disguise a mimic as a chest. Without Bestiary, only animals with verified external creature profiles qualify to replace a guard.
+Request a site one to five world tiles away independently of contracts. Unvisited leads expire after 18 days. Another lead requires the previous site to close and seven days to pass. Travel to the stair and choose explorers. Four layouts vary the approach to the north gallery, with different barracks, room sizes, corners, furnishings and trap positions. Use optional medieval furnishings when available. Watch for wooden spike traps, loose supplies, old chests and a sealed crate. A chest releases its item once, whether opened or shot apart. A dormant rogue reveals itself within four cells and line of sight. See Invisibility and Truesight extend detection to sixteen cells. Living defenders have provisions while on guard. Capturing, recruiting or removing a guard ends that support. New equipment and garrisons apply to newly generated encounters. Core supplies classed guards. With monster sites enabled, Bestiary can replace one guard or disguise a mimic as a chest. Without Bestiary, only animals with verified external creature profiles qualify to replace a guard.
 
-The lich has a separate quest site. Break the vessel first to prevent resurrection. Otherwise killing the lich starts a two-hour timer. Save the dead pawn reference and timer so the same necromancer can rise after reload. If the body is destroyed the vessel supplies a replacement.
+The lich has a separate quest site. Stone screens, two extra traps and four permanent armed skeletons defend the phylactery. The skeletal lich and his sentinels count as undead and need no food, sleep or comfort. Breaking the vessel kills the lich immediately and prevents resurrection. Otherwise killing the lich starts a two-hour timer. Save the dead pawn reference and timer so the same necromancer can rise after reload. If the body is destroyed the vessel supplies a replacement.
 
 ### Equipment
 
@@ -57,7 +72,7 @@ Build with `Build.ps1 -Smoke`. In an isolated profile with Harmony and Core, use
 | Offer | `-rrbench` | Research gate and both pigment outcomes on the vanilla fabrication bench |
 | Offer | `-rrtools`, `-rrjobs` | Installation, daily bill priority, item preservation, stockpile repair, roof prediction and collapse, work giver and pawn job execution |
 | Offer, then Waygate | `-rrgate` | Gate without world travel, closure guard, save with explorer inside, return and retire |
-| Offer | `-rrmission` or `-rrsoul` | Native portal quest, objective, return home, packed reward paid once |
+| Offer | `-rrmission` or `-rrsoul` | Native quest, armed skeletons, provisions, drafted return order, XP, payment command, stacked silver and one packed reward |
 | Fresh colony | `-items` | Wish, recipes, attunement, seal consumption, armor and fire injury |
 | Offer or Claim | `-board` or `-rrchinese` | Set the matching language in Prefs first. Check the heading, three board styles, list and details, reward catalogue and native countdown. |
 | Travel | `-expiry` | Unvisited site removed |

@@ -1,3 +1,4 @@
+using HarmonyLib;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -54,6 +55,7 @@ public sealed partial class GuildStair
         var g=GuildLedger.CurrentLedger;
         var name=contractGate?(g.missionGate==this?g.Title:"RR_GateFinished".Translate().ToString()):
             "RR_GuildDelveTitle".Translate().ToString();
+        if(g.missionGate==this && g.stage==GuildStage.Claim)name+=" · "+"RR_GuildClaimNow".Translate();
         return (name+"\n"+base.GetInspectString()).Trim();
     }
     internal bool Empty=>!LoadInProgress && exit?.LoadInProgress!=true && (PocketMap==null ||
@@ -66,20 +68,55 @@ public sealed partial class GuildStair
         exit=null;
         DeSpawn();
     }
+    internal void ConfirmRetire(){
+        var g=GuildLedger.CurrentLedger;
+        if(!Spawned || !Empty || g.missionGate==this)return;
+        Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("RR_GateConfirm".Translate(),()=>{
+            if(!Spawned || !Empty || g.missionGate==this)return;
+            Retire();
+            if(g.exploreGate==this)g.exploreGate=null;
+        },true));
+    }
     public override IEnumerable<Gizmo> GetGizmos(){
         foreach(var cmd in base.GetGizmos())yield return cmd;
         if(!HomeGate)yield break;
         var g=GuildLedger.CurrentLedger;
+        if(g.missionGate==this && g.stage==GuildStage.Claim)
+            yield return new Command_Action{
+                defaultLabel="RR_GuildClaimNow".Translate(),defaultDesc="RR_GateClaim".Translate(),
+                icon=ThingDefOf.Silver.uiIcon,action=g.ClaimAtBoard,groupable=false
+            };
         var close=new Command_Action{
             defaultLabel="RR_GateClose".Translate(),defaultDesc="RR_GateConfirm".Translate(),groupable=false,
             icon=ContentFinder<UnityEngine.Texture2D>.Get("Things/Guild/Waystone"),
-            action=()=>Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("RR_GateConfirm".Translate(),()=>{
-                if(!Empty || g.missionGate==this)return;
-                Retire();
-                if(g.exploreGate==this)g.exploreGate=null;
-            },true))
+            action=ConfirmRetire
         };
-        if(!Empty || g.missionGate==this)close.Disable("RR_GateOccupied".Translate());
+        if(!Empty || g.missionGate==this)close.Disable((g.missionGate==this && g.stage==GuildStage.Claim?
+            "RR_GateClaim":"RR_GateOccupied").Translate());
         yield return close;
+    }
+}
+
+// The vanilla transfer dialog creates a loading lord only on acceptance.
+// Draft orders otherwise outrank that lord and leave the entire party waiting.
+[StaticConstructorOnStartup]
+internal static class GuildPortalOrders
+{
+    static GuildPortalOrders(){
+        var h=new Harmony("rimrealms.guild.return");
+        h.Patch(AccessTools.Method(typeof(EnterPortalUtility),nameof(EnterPortalUtility.MakeLordsAsAppropriate)),
+            prefix:new HarmonyMethod(typeof(GuildPortalOrders),nameof(Depart)));
+        h.Patch(AccessTools.Method(typeof(PocketMapExit),nameof(PocketMapExit.OnEntered)),
+            postfix:new HarmonyMethod(typeof(GuildPortalOrders),nameof(Arrived)));
+    }
+    static void Depart(List<Pawn> pawns,MapPortal portal){
+        if(portal is not PocketMapExit{entrance:GuildStair})return;
+        foreach(var p in pawns)
+            if(p.Drafted && p.Map==portal.Map && p.IsPlayerControlled && !p.Downed)p.drafter.Drafted=false;
+    }
+    static void Arrived(PocketMapExit __instance){
+        if(__instance.entrance is not GuildStair stair)return;
+        var g=GuildLedger.CurrentLedger;
+        if(g.stage==GuildStage.Return && g.missionGate==stair)g.Refresh();
     }
 }

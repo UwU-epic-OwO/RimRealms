@@ -62,8 +62,12 @@ public sealed partial class GuildLedger
     // The soul vessel can be broken first. Killing the lich first starts a two-hour
     // window. The original pawn keeps its identity and spent resources on resurrection.
     bool LichDefeated(Map map){
+        if(vessel==null || vessel.Destroyed){
+            rebirth=0;
+            if(leader is {Dead:false,Destroyed:false})leader.Kill(null);
+            return leader==null || leader.Dead || leader.Destroyed;
+        }
         if(leader!=null && !leader.Dead){rebirth=0;return false;}
-        if(vessel==null || vessel.Destroyed)return true;
         if(rebirth==0){
             rebirth=Now+5000;
             Find.LetterStack.ReceiveLetter(Title,"RR_SoulClock".Translate(),LetterDefOf.ThreatSmall,leader?.Corpse??vessel);
@@ -76,6 +80,7 @@ public sealed partial class GuildLedger
             }else if(leader?.Corpse?.MapHeld==map)
                 ResurrectionUtility.TryResurrect(leader,new ResurrectionParams{restoreMissingParts=true,gettingScarsChance=0f});
             if(leader?.Spawned==true && !leader.Dead){
+                GuildUndead.Prepare(leader);
                 if(leader.GetLord()==null)LordMaker.MakeNewLord(leader.Faction,new LordJob_DefendPoint(leader.Position,6f,14f),map,new[]{leader});
                 Messages.Message("RR_Risen".Translate(),leader,MessageTypeDefOf.ThreatBig);
                 rebirth=0;

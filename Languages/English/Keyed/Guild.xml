@@ -11,7 +11,7 @@
   <RR_Freed>The captive joins your colony. Rescue bonus earned.</RR_Freed>
   <RR_Incoming>Strike in 3 seconds!</RR_Incoming>
   <RR_GuildReturn>Bring a survivor home before the quest deadline. Collect your pay at the board afterwards.</RR_GuildReturn>
-  <RR_GuildClaim>Your party is home. Collect payment at the notice board. You can claim it once.</RR_GuildClaim>
+  <RR_GuildClaim>Your party is home. Collect your payment at a guild notice board.</RR_GuildClaim>
   <RR_Paid>Payment received with {0}.</RR_Paid>
   <RR_Failed>Contract lost. No payment or reputation awarded.</RR_Failed>
   <RR_BreakSeal>Break seal</RR_BreakSeal>
@@ -23,22 +23,22 @@
   <RR_BountyTerms>Two bandits have blocked the road. The next caravan is due soon.\n\nDown or kill their leader, a level {0} Rogue.</RR_BountyTerms>
   <RR_GuildRules>You have 18 days from acceptance to finish the job and bring at least one survivor home. Retreating before victory fails the quest.</RR_GuildRules>
   <RR_ContractPay>{0} silver     •     +{1} reputation and goodwill</RR_ContractPay>
-  <RR_Prizes>You may also choose one magic item at the board.</RR_Prizes>
+  <RR_Prizes>Choose one magic item when you collect your pay.</RR_Prizes>
   <RR_Promoted>You reached rank II. The Ash Archivist is available. At 20 reputation the guild will offer The Second Funeral.</RR_Promoted>
   <RR_OfferDue>Offer expires in {0}</RR_OfferDue>
   <RR_ReturnDue>Quest fails in {0}</RR_ReturnDue>
   <RR_NextDue>New posting in {0}</RR_NextDue>
   <RR_PowerReady>Requires a conscious wearer with fewer than 30 temporary HP.</RR_PowerReady>
   <RR_Lich>The second funeral</RR_Lich>
-  <RR_LichTerms>The guild buried a necromancer last winter. Yesterday he walked back into the village.\n\nEnter the crypt. Kill the level {0} lich and destroy his phylactery. You can break it first. If you kill him first, you have two hours before he rises again.</RR_LichTerms>
-  <RR_BonusBlade>This also unlocks Dawn Oath.</RR_BonusBlade>
+  <RR_LichTerms>The guild buried a necromancer last winter. Yesterday he walked back into the village.\n\nFind and destroy the phylactery in his crypt. Breaking it kills the level {0} lich and prevents him from rising again. If you kill him first, you have two hours before he returns.\n\nWatch for traps and skeletal guards.</RR_LichTerms>
+  <RR_BonusBlade>Complete the optional objective to add Dawn Oath to your choices. Anyone can wield this silvered sword. In a Paladin’s hands it deals 6 extra radiant damage when it wounds an enemy.</RR_BonusBlade>
   <RR_Retaliate>A guild party has come to settle the feud. They carry enchanted weapons and wards.</RR_Retaliate>
   <RR_Reinforce>Guild adventurers have arrived to defend your colony.</RR_Reinforce>
   <RR_Ambush>Down or kill {0}. If a red circle appears, move out or stun the leader within three seconds.</RR_Ambush>
   <RR_StairFound>Select the stone stair to send colonists underground. They can use the stairs below to return with loot.</RR_StairFound>
   <RR_LichName>Veyr the Twice-Buried</RR_LichName>
-  <RR_EastClue>The gravedigger’s notes say the soul vessel is in the northeast chamber. Break it to stop the lich returning.</RR_EastClue>
-  <RR_WestClue>The gravedigger’s notes say the soul vessel is in the northwest chamber. Break it to stop the lich returning.</RR_WestClue>
+  <RR_EastClue>The gravedigger marked the northeast chamber. Break the phylactery there to kill the lich for good.</RR_EastClue>
+  <RR_WestClue>The gravedigger marked the northwest chamber. Break the phylactery there to kill the lich for good.</RR_WestClue>
   <RR_SoulClock>The lich has fallen. Destroy the phylactery within two hours or he will rise again.</RR_SoulClock>
   <RR_Risen>The lich has risen. His phylactery is still intact.</RR_Risen>
   <RR_OpenChest>Open chest</RR_OpenChest>
@@ -59,7 +59,7 @@
   <RR_NeedSilver>Place 300 unforbidden silver within five tiles of the notice board.</RR_NeedSilver>
   <RR_Feud>Declare a feud</RR_Feud>
   <RR_FeudConfirm>Declare war on the guild? Contracts will stop and a guild party will attack your colony.</RR_FeudConfirm>
-  <RR_DelveText>The guild can mark a buried hall on your map. Take a caravan to the stone stair and choose who goes inside. Explore the rooms, open chests and bring home whatever you find.\n\nThis is a lead, not a contract. You can leave at any time. Unvisited entrances disappear after 18 days.</RR_DelveText>
+  <RR_DelveText>Take a caravan to the stone stair and choose who goes down. Watch for traps and ambushes. Use the glowing stairs to return to the surface.\n\nYou can leave at any time. Unvisited entrances disappear after 18 days.</RR_DelveText>
   <RR_Locate>Mark a dungeon on the world map</RR_Locate>
   <RR_NoLead>No reachable dungeon is available.</RR_NoLead>
   <RR_SeeQuest>Open in Quests</RR_SeeQuest>
@@ -74,7 +74,7 @@
   <RR_StyleTitle>Theme</RR_StyleTitle>
   <RR_JobList>Available contracts</RR_JobList>
   <RR_Objective>Objectives</RR_Objective>
-  <RR_PayHeading>Rewards</RR_PayHeading>
+  <RR_PayHeading>Guaranteed pay</RR_PayHeading>
   <RR_JobLocked>Requires {0} reputation</RR_JobLocked>
   <RR_GuildRoute>{0} tiles from home</RR_GuildRoute>
   <RR_GuildLevel>Level {0}</RR_GuildLevel>
@@ -90,4 +90,11 @@
   <RR_GuildGear>Charms and belts</RR_GuildGear>
   <RR_GuildAll>All items</RR_GuildAll>
   <RR_Hall>Guild</RR_Hall>
+  <RR_GuildXP>{0} XP for each surviving adventurer with a class who can still advance</RR_GuildXP>
+  <RR_GuildXPPaid>Adventurers rewarded: {0}. Each received {1} XP.</RR_GuildXPPaid>
+  <RR_PossibleLoot>Possible finds</RR_PossibleLoot>
+  <RR_LootHint>These are examples. Search the rooms, chests and crates to see what’s here. There’s no separate guild payment.</RR_LootHint>
+  <RR_ChoosePay>Your party is home. Collect your pay here. Items and silver will appear beside the board.</RR_ChoosePay>
+  <RR_TakeReward>Choose</RR_TakeReward>
+  <RR_HomeInstructions>Use the glowing stairs to return. Select the waygate at home to collect your pay before closing it.</RR_HomeInstructions>
 </LanguageData>

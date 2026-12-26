@@ -10,6 +10,9 @@ namespace RimDND;
 internal static class GuildArmorCommands
 {
     static GuildArmorCommands(){
+        var beauty=StatDef.Named("PawnBeauty");
+        beauty.parts=beauty.parts==null?new():new(beauty.parts);
+        beauty.parts.Add(new GuildGlamourBeauty{parentStat=beauty});
         var h=new Harmony("rimrealms.guild.armor");
         h.Patch(AccessTools.Method(typeof(Pawn_ApparelTracker),"GetGizmos"),
             postfix:new HarmonyMethod(typeof(GuildArmorCommands),nameof(Commands)));
@@ -72,4 +75,12 @@ internal static class GuildArmorCommands
         if(options.Count==0)options.Add(new FloatMenuOption("RR_NoGlamour".Translate(),null));
         Find.WindowStack.Add(new FloatMenu(options));
     }
+}
+
+internal sealed class GuildGlamourBeauty : StatPart
+{
+    static bool Worn(StatRequest req)=>req.Thing is Pawn p && p.apparel?.WornApparel.Any(
+        a=>a.TryGetComp<GuildEnchantment>()?.effect=="Glamoured")==true;
+    public override void TransformValue(StatRequest req,ref float val){if(Worn(req))val+=1f;}
+    public override string ExplanationPart(StatRequest req)=>Worn(req)?"RR_Gear_Glamoured".Translate()+" +1":null;
 }

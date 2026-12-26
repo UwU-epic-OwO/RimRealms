@@ -53,17 +53,19 @@ public sealed partial class GuildStair : MapPortal
                 Monster(Map.Biome) is PawnKindDef kind && !Bestiary.IsMimic(kind)){
                 var animal=PawnGenerator.GeneratePawn(kind);
                 GenSpawn.Spawn(animal,cell,map);
+                GuildUndead.Provision(animal);
                 animal.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent,forced:true,forceWake:true);
                 continue;
             }
             var path=dx==0?PathClass.Wizard:dx<0?PathClass.Fighter:PathClass.Ranger;
             var guard=GuildCompany.Spawn(map,cell,faction,path,level,false,lich && dx==0?"Necromancer":null);
             if(guard==null)continue;
-            LordMaker.MakeNewLord(faction,new LordJob_DefendPoint(cell,5f,12f),map,new[]{guard});
             if(lich && dx==0){
                 guard.Name=new NameSingle("RR_LichName".Translate());
+                GuildUndead.Prepare(guard);
                 g.leader=guard;
             }
+            LordMaker.MakeNewLord(faction,new LordJob_DefendPoint(cell,5f,12f),map,new[]{guard});
         }
         int side=Rand.Bool?1:-1;
         var loot=new List<string>(GuildGoods.Tools){"RR_Holding","RR_EmberRune"};
@@ -75,68 +77,18 @@ public sealed partial class GuildStair : MapPortal
             if(i==1 && RimDndMod.Settings.monsterSites && Rand.Chance(.35f) &&
                 Bestiary.Entries.FirstOrDefault(e=>e.concept=="Mimic")?.Resolve(RimDndMod.Settings) is PawnKindDef mimic &&
                 BestiaryTrickComp.TryPlaceDisguise(mimic,cell,map))continue;
-            ((GuildChest)GenSpawn.Spawn(ThingDef.Named("RR_GuildChest"),cell,map)).loot=loot[i];
+            ((GuildChest)GenSpawn.Spawn(ThingDef.Named(i==2?"RR_GuildCache":"RR_GuildChest"),cell,map)).loot=loot[i];
         }
+        map.GetComponent<GuildAmbush>().Arm(center+new IntVec3(17*side,0,lich?19:-2),level);
         if(lich){
             g.vessel=GenSpawn.Spawn(ThingDef.Named("RR_Phylactery"),center+new IntVec3(17*side,0,17),map);
+            CryptRooms.Fortify(map,g.vessel.Position,side);
+            GuildUndead.Guard(map,g.vessel.Position,level);
             g.stage=GuildStage.Assault;
             g.rebirth=0;
             Find.LetterStack.ReceiveLetter(g.Title,(side>0?"RR_EastClue":"RR_WestClue").Translate(),LetterDefOf.ThreatSmall,exit);
         }
         return map;
-    }
-}
-
-// Carve a loop with side chambers so the party can reach the reliquary without
-// crossing the throne room. Leave natural rock outside the carved cells.
-public sealed class CryptRooms : GenStep
-{
-    public override int SeedPart=>718428;
-    public override void Generate(Map map,GenStepParams parms){
-        var floor=new HashSet<IntVec3>();
-        IntVec3 At(int x,int z)=>map.Center+new IntVec3(x,0,z);
-        void Room(int x,int z,int width,int height){
-            foreach(var c in CellRect.CenteredOn(At(x,z),width,height))floor.Add(c);
-        }
-        Room(0,-17,11,9);
-        Room(0,-8,3,17);
-        Room(0,0,39,3);
-        Room(0,17,37,3);
-        foreach(int x in new[]{-17,0,17}){
-            Room(x,0,11,11);
-            Room(x,9,3,17);
-            Room(x,17,11,11);
-        }
-        foreach(var c in floor){
-            foreach(var t in c.GetThingList(map).ToArray())t.Destroy();
-            map.terrainGrid.SetTerrain(c,TerrainDefOf.TileSandstone);
-            map.roofGrid.SetRoof(c,RoofDefOf.RoofRockThick);
-        }
-        foreach(var c in floor)
-            foreach(var d in GenAdj.CardinalDirections){
-                var n=c+d;
-                if(!floor.Contains(n) && n.GetEdifice(map)==null)
-                    GenSpawn.Spawn(ThingMaker.MakeThing(ThingDefOf.Wall,ThingDefOf.BlocksGranite),n,map);
-            }
-        void Door(int x,int z,bool horizontal){
-            for(int i=-1;i<=1;i++){
-                var part=ThingMaker.MakeThing(i==0?ThingDefOf.Door:ThingDefOf.Wall,ThingDefOf.WoodLog);
-                GenSpawn.Spawn(part,At(x+(horizontal?i:0),z+(horizontal?0:i)),map);
-            }
-        }
-        Door(0,-11,true);
-        foreach(int x in new[]{-17,0,17}){
-            Door(x,9,true);
-            GenSpawn.Spawn(ThingDefOf.TorchLamp,At(x+4,4),map);
-            GenSpawn.Spawn(ThingDefOf.TorchLamp,At(x-4,20),map);
-        }
-        foreach(int x in new[]{-9,9}){
-            Door(x,0,false);
-            Door(x,17,false);
-        }
-        MapGenerator.PlayerStartSpot=At(0,-17);
-        GenSpawn.Spawn(ThingDef.Named("RR_StairExit"),MapGenerator.PlayerStartSpot,map);
-        GenSpawn.Spawn(ThingDefOf.TorchLamp,At(3,-17),map);
     }
 }
 
@@ -150,8 +102,20 @@ public sealed class GuildChest : Building
     public override IEnumerable<FloatMenuOption> GetFloatMenuOptions(Pawn pawn){
         foreach(var entry in base.GetFloatMenuOptions(pawn))yield return entry;
         if(loot!=null && pawn.IsColonistPlayerControlled && pawn.CanReserveAndReach(this,PathEndMode.Touch,Danger.Deadly))
-            yield return new FloatMenuOption("RR_OpenChest".Translate(),
+            yield return new FloatMenuOption((def.defName=="RR_GuildCache"?"RR_GuildOpenCrate":"RR_OpenChest").Translate(),
                 ()=>pawn.jobs.TryTakeOrderedJob(JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("RR_GuildUse"),this)));
+    }
+    public override void Destroy(DestroyMode mode=DestroyMode.Vanish){
+        // Opening, map retirement and map generation can also destroy the building.
+        // Only lethal damage releases an unopened cache.
+        var contents=Spawned && mode==DestroyMode.KillFinalize?loot:null;
+        var map=Map;
+        var cell=Position;
+        loot=null;
+        base.Destroy(mode);
+        if(contents==null)return;
+        var item=GuildGoods.Create(contents);
+        if(!GenPlace.TryPlaceThing(item,cell,map,ThingPlaceMode.Near))GenSpawn.Spawn(item,cell,map);
     }
     internal bool Open(Pawn pawn){
         if(loot==null || !Spawned || pawn.Map!=Map || pawn.Downed || !pawn.IsColonistPlayerControlled ||

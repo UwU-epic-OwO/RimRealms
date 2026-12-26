@@ -37,6 +37,48 @@ internal static class GuildWeaponChecks
         }
         try{
             var now=GenTicks.TicksGame;
+            var gun=(ThingWithComps)ThingMaker.MakeThing(ThingDef.Named("Gun_AssaultRifle"));
+            var rune=gun.TryGetComp<GuildEnchantment>();
+            rune.effect="FlameTongue";
+            rune.level=2;
+            var card=gun.SpecialDisplayStats().Select(stat=>stat.ValueString).ToArray();
+            check(card.Contains("+10%") && card.Contains("RR_RuneShotDamage".Translate(20,12).ToString()),
+                "Assault rifle info card shows both the enhancement and the per-projectile Flame Tongue limit");
+            rune.effect=null;
+            rune.level=0;
+            check(!gun.SpecialDisplayStats().Any(stat=>stat.ValueString=="RR_RuneShotDamage".Translate(20,12).ToString()),
+                "Removing a rune clears its weapon stat");
+            gun.Destroy();
+
+            // A seeded Fire Bolt roll finds a flammable impact. Clear the first
+            // fire and replay the same roll to exercise the pellet cooldown.
+            var tile=GenRadial.RadialCellsAround(attacker.Position,20,true).First(c=>c.InBounds(home) &&
+                !c.Fogged(home) && c.Standable(home) && c.GetThingList(home).Count==0);
+            var wood=GenSpawn.Spawn(ThingDefOf.WoodLog,tile,home);
+            void ClearFire(){
+                foreach(var fire in tile.GetThingList(home).Where(t=>t.def==ThingDefOf.Fire).ToArray())fire.Destroy();
+            }
+            try{
+                float chance=FireUtility.ChanceToStartFireIn(tile,home)*SpellBalance.IgnitionChance("bolt");
+                check(chance>0,"Flame Tongue probe has flammable wood");
+                int seed=Enumerable.Range(1,10000).First(i=>{
+                    Rand.PushState(i);
+                    try{return Rand.Chance(chance);}finally{Rand.PopState();}
+                });
+                void Impact(){
+                    Rand.PushState(seed);
+                    try{GuildWeapons.Scorch(home,tile,attacker);}finally{Rand.PopState();}
+                }
+                Impact();
+                check(tile.ContainsStaticFire(home),"Flame Tongue kindles wood at the impact cell");
+                ClearFire();
+                Impact();
+                check(!tile.ContainsStaticFire(home),"Another pellet cannot repeat the roll in the same tick");
+            }finally{
+                ClearFire();
+                if(!wood.Destroyed)wood.Destroy();
+            }
+
             var queue=new IncidentQueue();
             queue.Add(IncidentDefOf.TraderCaravanArrival,now+500,new IncidentParms{target=home},0);
             queue.Add(IncidentDefOf.RaidEnemy,now+7501,new IncidentParms{target=home},0);

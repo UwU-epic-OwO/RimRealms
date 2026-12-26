@@ -4,6 +4,7 @@ using System.Runtime.CompilerServices;
 using HarmonyLib;
 using RimWorld;
 using Verse;
+using UnityEngine;
 
 namespace RimDND;
 
@@ -20,6 +21,8 @@ internal sealed class GuildWeaponHit
         internal int level;
         internal bool magic;
         internal float rate;
+        // Cosmetic caches only. The first frame after loading starts a fresh trail.
+        internal Vector3 previous,direction;
         public void ExposeData(){
             Scribe_References.Look(ref weapon,"weapon");
             Scribe_Defs.Look(ref stuff,"stuff");
@@ -54,12 +57,63 @@ internal sealed class GuildWeaponHit
                    args.Any(p=>p.Name=="equipment" && p.ParameterType==typeof(Thing)))
                     h.Patch(m,prefix:Hook(nameof(Capture)));
             }
+            var draw=AccessTools.DeclaredMethod(t,"DrawAt",new[]{typeof(Vector3),typeof(bool)});
+            if(draw!=null)h.Patch(draw,postfix:Hook(nameof(DrawShot)));
             var expose=AccessTools.DeclaredMethod(t,"ExposeData");
             if(expose!=null)h.Patch(expose,postfix:Hook(nameof(Save)));
         }
+        h.Patch(AccessTools.DeclaredMethod(typeof(PawnRenderUtility),"DrawEquipmentAiming"),
+            postfix:Hook(nameof(DrawWeapon)));
+        h.Patch(AccessTools.DeclaredMethod(typeof(Bullet),"Impact",new[]{typeof(Thing),typeof(bool)}),
+            prefix:Hook(nameof(Land)),postfix:Hook(nameof(Landed)));
         Flight(typeof(Projectile));
         if(!ModsConfig.IsActive("CETeam.CombatExtended"))return;
         Flight(AccessTools.TypeByName("CombatExtended.ProjectileCE"));
+        var bullet=AccessTools.TypeByName("CombatExtended.BulletCE");
+        var impact=bullet==null?null:AccessTools.DeclaredMethod(bullet,"Impact",new[]{typeof(Thing)});
+        if(impact!=null)h.Patch(impact,prefix:Hook(nameof(LandExtended)),postfix:Hook(nameof(Landed)));
+    }
+
+    // Only a real impact can kindle a tile. Pawn contacts are handled after
+    // resistance in GuildWeapons.Contact. Never ignite through a shield.
+    readonly record struct Landing(Map Map,IntVec3 Cell,Thing Launcher);
+    static void Land(Bullet __instance,Thing __0,bool __1,out Landing __state)=>
+        __state=__1?default:Ground(__instance,__0,__instance.Launcher);
+    static void LandExtended(Thing __instance,Thing __0,Thing ___launcher,out Landing __state)=>
+        __state=Ground(__instance,__0,___launcher);
+    static Landing Ground(Thing shot,Thing hit,Thing source){
+        if(hit is Pawn || !shot.Spawned || !shots.TryGetValue(shot,out var data) ||
+           data.effect!="FlameTongue" || shot.def.projectile?.explosionRadius>0)return default;
+        return new Landing(shot.Map,shot.Position,source);
+    }
+    static void Landed(Landing __state,bool __runOriginal){
+        if(!__runOriginal || __state.Map==null)return;
+        GuildWeapons.Scorch(__state.Map,__state.Cell,__state.Launcher);
+        __state.Map.GetComponent<SpellBursts>().RuneImpact("FlameTongue",__state.Cell.ToVector3Shifted());
+    }
+
+    static void DrawWeapon(Thing eq,Vector3 drawLoc,float aimAngle,bool __runOriginal){
+        if(!__runOriginal || eq?.ParentHolder is not Pawn_EquipmentTracker holder ||
+           eq.TryGetComp<GuildEnchantment>() is not { } gear || (gear.effect==null && gear.level<=0))return;
+        GuildRuneArt.Weapon(holder.pawn,gear,drawLoc,aimAngle);
+    }
+
+    // Vanilla adds the parabolic offset inside DrawAt. CE supplies its own
+    // drawing location. Read the two vanilla properties once via open delegates.
+    static readonly Func<Projectile,float> height=ArcProperty("ArcHeightFactor"),fraction=ArcProperty("DistanceCoveredFractionArc");
+    static Func<Projectile,float> ArcProperty(string name)=>
+        AccessTools.PropertyGetter(typeof(Projectile),name)?.CreateDelegate(typeof(Func<Projectile,float>)) as Func<Projectile,float>;
+
+    static void DrawShot(Thing __instance,Vector3 __0,bool __runOriginal){
+        if(!__runOriginal || !shots.TryGetValue(__instance,out var shot) || (shot.effect==null && shot.level<=0))return;
+        var point=__0;
+        if(__instance is Projectile p && height!=null && fraction!=null)
+            point.z+=height(p)*GenMath.InverseParabola(fraction(p));
+        var axis=point-shot.previous;
+        axis.y=0;
+        if(shot.previous!=default && axis.sqrMagnitude>.0001f)shot.direction=axis.normalized;
+        shot.previous=point;
+        if(shot.direction.sqrMagnitude>.001f)GuildRuneArt.Trail(__instance,shot.effect,point,shot.direction);
     }
 
     static void Save(Thing __instance){
@@ -75,7 +129,8 @@ internal sealed class GuildWeaponHit
         var gear=w.TryGetComp<GuildEnchantment>();
         bool magic=gear?.level>0 || !string.IsNullOrEmpty(gear?.effect) || MagicalDamage.IsMagicWeapon(p,w);
         shots.Add(__instance,new Shot{weapon=w,stuff=w.Stuff,effect=gear?.effect,level=gear?.level??0,
-            magic=magic,rate=Rate(w)});
+            magic=magic,rate=Rate(w),previous=p.Spawned && (gear?.level>0 || gear?.effect!=null) &&
+                p.GetComp<OriginComp>()?.ShowMotion!=false ? p.Position.ToVector3Shifted() : default});
     }
 
     internal static void RecordCritical(Pawn attacker,Pawn victim){
@@ -115,9 +170,15 @@ internal sealed class GuildWeaponHit
 
     static void Resolve(GuildWeaponHit __state,DamageInfo __0,DamageWorker.DamageResult __result){
         var x=__state;
-        if(x==null || string.IsNullOrEmpty(x.gear?.effect) || x.gear.effect=="Ember" ||
-           __result==null || __result.totalDamageDealt<=0 || __result.deflected ||
+        if(x?.gear==null || __result==null || __result.totalDamageDealt<=0 || __result.deflected ||
            x.victim.Dead || !x.victim.Spawned)return;
+        // Ember's damage is owned by RelicContact. Pure enhancement has no
+        // secondary wound, so its feedback follows the physical hit directly.
+        if(x.gear.effect is null or "Ember" or "Warning"){
+            if((x.gear.level>0 || x.gear.ember) && x.victim.GetComp<OriginComp>()?.ShowMotion!=false)
+                x.victim.Map.GetComponent<SpellBursts>().RuneImpact(x.gear.effect,x.victim.DrawPos);
+            return;
+        }
         GuildWeapons.Contact(x.attacker,x.victim,__0,x.gear,x.rate,x.critical,__result.totalDamageDealt);
     }
     static void End(GuildWeaponHit __state){

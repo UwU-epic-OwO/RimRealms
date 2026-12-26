@@ -90,6 +90,24 @@ public sealed class GuildEnchantment : ThingComp
         if(readyAt>0 && readyAt>GuildLedger.Now)lines.Add("RR_Gear_Cooldown".Translate((readyAt-GuildLedger.Now).ToStringTicksToPeriod()));
         return string.Join("\n",lines);
     }
+    public override IEnumerable<StatDrawEntry> SpecialDisplayStats(){
+        if(parent is Apparel || (level<=0 && effect==null))yield break;
+        var report=Details();
+        if(level>0)yield return new StatDrawEntry(StatCategoryDefOf.BasicsImportant,
+            "RR_RunePhysicalDamage".Translate(),"+"+level*5+"%",report,1102);
+        string value;
+        if(parent.def.IsRangedWeapon){
+            var (percent,cap)=GuildWeapons.Profile(effect,GuildWeaponHit.Rate(parent));
+            if(percent<=0)yield break;
+            value="RR_RuneShotDamage".Translate(percent,cap);
+        }else{
+            int flat=GuildWeapons.MeleeBonus(effect);
+            if(flat<=0)yield break;
+            value="+"+flat;
+        }
+        yield return new StatDrawEntry(StatCategoryDefOf.BasicsImportant,
+            (ember?"RR_RuneEmberDamage":"RR_Gear_"+effect).Translate(),value,report,1101);
+    }
     public override string GetDescriptionPart()=>Details();
     public override string CompInspectStringExtra()=>Details();
     public override IEnumerable<Gizmo> CompGetGizmosExtra()=>GuildRuneOrders.Commands(parent);

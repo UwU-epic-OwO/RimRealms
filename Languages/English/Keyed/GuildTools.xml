@@ -11,7 +11,7 @@
   <RR_PaintFailed>{0} used up the pigments. The {1} blueprint is ready for normal construction.</RR_PaintFailed>
   <RR_Improved>Improved {0}.</RR_Improved>
   <RR_NoGate>Clear a walkable space near the guild board.</RR_NoGate>
-  <RR_GateArrives>A waygate has appeared beside your guild board. Select it to send a party through. Use the stairs inside to return.</RR_GateArrives>
+  <RR_GateArrives>Select the waygate beside the board to send a party through. To come back, select the glowing stairs and confirm who should leave. The selected colonists will stand down and return with their loot.</RR_GateArrives>
   <RR_GateFinished>Expedition ended</RR_GateFinished>
   <RR_GateClose>Close waygate</RR_GateClose>
   <RR_GateConfirm>Close this waygate permanently? Anything left inside will be lost.</RR_GateConfirm>
@@ -19,9 +19,13 @@
   <RR_TravelPortal>Travel · Portal</RR_TravelPortal>
   <RR_TravelCaravan>Travel · Caravan</RR_TravelCaravan>
   <RR_ModeHint>Choose how to reach new expeditions. Existing destinations stay where they are.</RR_ModeHint>
-  <RR_PortalText>The guild can open a waygate beside this board. Select the gate to choose explorers. Return through the stairs and close the gate when you have everything you want. Unused gates expire after 18 days.</RR_PortalText>
+  <RR_PortalText>Select the waygate beside the board to send a party underground. Watch for traps and hidden attackers. Use the glowing stairs to return. Close the gate when you have everything. Unused gates expire after 18 days.</RR_PortalText>
   <RR_PortalOffer>A waygate will open beside this board. Return through the stairs.</RR_PortalOffer>
   <RR_OpenGate>Request a waygate</RR_OpenGate>
   <RR_GuildEnchantments>Enchantments</RR_GuildEnchantments>
   <RR_GuildTools>Guild tools</RR_GuildTools>
+  <RR_PortalReturn>Objective complete. Select the glowing stairs and send at least one survivor home before the deadline. Then select the waygate at home and choose Collect payment.</RR_PortalReturn>
+  <RR_GateClaim>Select the waygate at home and choose Collect payment. You can also use the notice board. Leave the gate open if you still need to bring anyone or anything back.</RR_GateClaim>
+  <RR_RebuildBoard>Build a guild notice board to receive your payment.</RR_RebuildBoard>
+  <RR_GateAfterPay>Payment delivered at the board. Once everyone and their loot are home, select the waygate to close it.</RR_GateAfterPay>
 </LanguageData>

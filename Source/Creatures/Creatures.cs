@@ -94,7 +94,7 @@ internal readonly struct CreatureView
         profile=Creatures.Mapping(body);
         ancestry=ModsConfig.BiotechActive?Creatures.Mapping(p.genes?.Xenotype):null;
         type=profile?.types??(!transformed?ancestry?.types:null)??Creatures.DefaultType(body);
-        if(!transformed && ModsConfig.AnomalyActive && p.mutant?.Def?.defName is "Shambler" or "Ghoul")
+        if(!transformed && (GuildUndead.IsUndead(p) || ModsConfig.AnomalyActive && p.mutant?.Def?.defName is "Shambler" or "Ghoul"))
             type=CreatureType.Undead;
         else if(!transformed && ModsConfig.AnomalyActive && p.health?.hediffSet?.hediffs is { } conditions){
             for(int i=0;i<conditions.Count;i++)

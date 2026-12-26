@@ -68,30 +68,30 @@
   <ThingDef ParentName="RR_GuildBelt">
     <defName>RR_Ward</defName><label>stoneheart charm</label>
     <description>A guild charm of woven stone. Worn in the belt slot, it adds 12 percentage points of sharp and blunt armor.</description>
-    <graphicData><color>(97,201,220)</color></graphicData>
+    <graphicData><texPath>Things/Guild/Ward</texPath></graphicData>
     <equippedStatOffsets><ArmorRating_Sharp>0.12</ArmorRating_Sharp><ArmorRating_Blunt>0.12</ArmorRating_Blunt></equippedStatOffsets>
   </ThingDef>
   <ThingDef ParentName="RR_GuildBelt">
     <defName>RR_Seal</defName><label>seal of refuge</label><thingClass>RimDND.GuildSeal</thingClass>
     <description>A guild talisman. A Cleric wearing it can break it once for 30 temporary HP for 60 seconds. Costs no spell slot. Does not stack.</description>
-    <graphicData><color>(210,126,255)</color></graphicData>
+    <graphicData><texPath>Things/Guild/Seal</texPath></graphicData>
   </ThingDef>
   <ThingDef ParentName="RR_GuildBelt">
     <defName>RR_Holding</defName><label>bag of holding</label>
     <description>Worn on the belt. Adds 35 kg of caravan capacity and 40 units of hand carrying capacity. With Combat Extended it also adds 35 kg of inventory capacity and 25 bulk capacity. Contents remain in the regular inventory.</description>
-    <graphicData><color>(162,111,215)</color></graphicData>
+    <graphicData><texPath>Things/Guild/Holding</texPath></graphicData>
     <equippedStatOffsets><CarryingCapacity>40</CarryingCapacity></equippedStatOffsets>
   </ThingDef>
   <ThingDef ParentName="RR_GuildBelt">
     <defName>RR_Mason</defName><label>mason’s plumb line</label>
     <description>A belt weight that always points straight down, even on a moving scaffold. Adds 30 percentage points to construction speed and 5 to construction success chance.</description>
-    <graphicData><color>(239,167,83)</color></graphicData>
+    <graphicData><texPath>Things/Guild/Mason</texPath></graphicData>
     <equippedStatOffsets><ConstructionSpeed>0.30</ConstructionSpeed><ConstructSuccessChance>0.05</ConstructSuccessChance></equippedStatOffsets>
   </ThingDef>
   <ThingDef ParentName="RR_GuildBelt">
     <defName>RR_Root</defName><label>rootfinder’s sash</label>
     <description>Tugs toward good soil and loose stone. Adds 25 percentage points to plant work speed and mining speed.</description>
-    <graphicData><color>(116,212,100)</color></graphicData>
+    <graphicData><texPath>Things/Guild/Root</texPath></graphicData>
     <equippedStatOffsets><PlantWorkSpeed>0.25</PlantWorkSpeed><MiningSpeed>0.25</MiningSpeed></equippedStatOffsets>
   </ThingDef>
   <ThingDef ParentName="ResourceBase">

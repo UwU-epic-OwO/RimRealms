@@ -11,7 +11,7 @@
   <RR_Freed>俘虏已加入殖民地。已获得解救奖励。</RR_Freed>
   <RR_Incoming>3 秒后重击！</RR_Incoming>
   <RR_GuildReturn>请在任务截止前让一名幸存队员返回基地。之后可在公告板领取报酬。</RR_GuildReturn>
-  <RR_GuildClaim>队员已归来。请在公告板领取报酬，仅可领取一次。</RR_GuildClaim>
+  <RR_GuildClaim>队员已经回家。请到公会公告板领取报酬。</RR_GuildClaim>
   <RR_Paid>已收到报酬及{0}。</RR_Paid>
   <RR_Failed>委托失败。未获得报酬或声望。</RR_Failed>
   <RR_BreakSeal>破印</RR_BreakSeal>
@@ -23,22 +23,22 @@
   <RR_BountyTerms>两名强盗封锁了道路。下一支商队很快就要到了。\n\n击倒或杀死他们的首领，一名 {0} 级游荡者。</RR_BountyTerms>
   <RR_GuildRules>接下委托后，你有 18 天时间完成任务并让至少一名幸存队员返回基地。胜利前撤退视为失败。</RR_GuildRules>
   <RR_ContractPay>{0} 白银     •     声望和好感度各 +{1}</RR_ContractPay>
-  <RR_Prizes>还可在公告板任选一件魔法物品。</RR_Prizes>
+  <RR_Prizes>领取报酬时可任选一件魔法物品。</RR_Prizes>
   <RR_Promoted>公会已升至二阶，解锁灰烬档案官委托。声望达到 20 时可接取「第二场葬礼」。</RR_Promoted>
   <RR_OfferDue>委托将在 {0} 后过期</RR_OfferDue>
   <RR_ReturnDue>任务将在 {0} 后失败</RR_ReturnDue>
   <RR_NextDue>下次发布还需 {0}</RR_NextDue>
   <RR_PowerReady>佩戴者须保持清醒，且临时生命值少于 30。</RR_PowerReady>
   <RR_Lich>第二场葬礼</RR_Lich>
-  <RR_LichTerms>去年冬天，公会下葬了一名死灵法师。昨天他又走回了村子。\n\n请进入墓穴，杀死 {0} 级巫妖并摧毁命匣。可以先摧毁命匣。如果先杀巫妖，他会在两小时后复活。</RR_LichTerms>
-  <RR_BonusBlade>完成可选目标还可解锁黎明誓约。</RR_BonusBlade>
+  <RR_LichTerms>去年冬天，公会埋葬了一名死灵法师。昨天，他又走回了村子。\n\n在墓穴里找到并摧毁命匣。命匣一碎，{0} 级巫妖就会死亡，永远无法复活。如果先杀死巫妖，他会在两小时后复活。\n\n小心陷阱和骷髅守卫。</RR_LichTerms>
+  <RR_BonusBlade>完成可选目标后还可选择黎明誓约。任何人都能使用这把镀银剑。圣武士用它击伤敌人时会额外造成 6 点光耀伤害。</RR_BonusBlade>
   <RR_Retaliate>公会派来一队冒险者报复。他们携带附魔武器和护符。</RR_Retaliate>
   <RR_Reinforce>公会冒险者赶来支援你的殖民地。</RR_Reinforce>
   <RR_Ambush>击倒或击杀{0}。出现红圈后，请在三秒内离开红圈或击晕首领。</RR_Ambush>
   <RR_StairFound>选中石阶，派殖民者前往地下。可从地下的楼梯带着战利品返回地表。</RR_StairFound>
   <RR_LichName>两度下葬的维尔</RR_LichName>
-  <RR_EastClue>据掘墓人记载，命匣藏在东北侧墓室。摧毁它可阻止巫妖复活。</RR_EastClue>
-  <RR_WestClue>据掘墓人记载，命匣藏在西北侧墓室。摧毁它可阻止巫妖复活。</RR_WestClue>
+  <RR_EastClue>掘墓人在东北角的墓室做了标记。摧毁那里的命匣，彻底消灭巫妖。</RR_EastClue>
+  <RR_WestClue>掘墓人在西北角的墓室做了标记。摧毁那里的命匣，彻底消灭巫妖。</RR_WestClue>
   <RR_SoulClock>巫妖已经倒下。请在两小时内摧毁命匣，否则他会复活。</RR_SoulClock>
   <RR_Risen>命匣尚存，巫妖已经复活。</RR_Risen>
   <RR_OpenChest>打开宝箱</RR_OpenChest>
@@ -59,7 +59,7 @@
   <RR_NeedSilver>请将 300 白银放在公告板五格以内，并取消禁用。</RR_NeedSilver>
   <RR_Feud>向公会宣战</RR_Feud>
   <RR_FeudConfirm>确定向公会宣战？公会将停止发布委托，并派冒险者袭击殖民地。</RR_FeudConfirm>
-  <RR_DelveText>公会可以标出一座地下遗迹。派远行队抵达石阶，选择入内的队员。探索墓室、打开宝箱，带回找到的物品。\n\n这条线索不算委托，随时可以离开。若无人前往，入口会在 18 天后消失。</RR_DelveText>
+  <RR_DelveText>派远行队前往石阶，选择下楼的队员。小心陷阱和伏兵。选中发光的楼梯就能返回地表。\n\n随时可以离开。无人造访的入口会在 18 天后消失。</RR_DelveText>
   <RR_Locate>在世界地图上标出地牢</RR_Locate>
   <RR_NoLead>暂无可抵达的地牢。</RR_NoLead>
   <RR_SeeQuest>在任务栏中查看</RR_SeeQuest>
@@ -74,7 +74,7 @@
   <RR_StyleTitle>主题</RR_StyleTitle>
   <RR_JobList>可接委托</RR_JobList>
   <RR_Objective>任务目标</RR_Objective>
-  <RR_PayHeading>报酬</RR_PayHeading>
+  <RR_PayHeading>固定报酬</RR_PayHeading>
   <RR_JobLocked>需要 {0} 点声望</RR_JobLocked>
   <RR_GuildRoute>距基地 {0} 格</RR_GuildRoute>
   <RR_GuildLevel>等级 {0}</RR_GuildLevel>
@@ -90,4 +90,11 @@
   <RR_GuildGear>护符与腰带</RR_GuildGear>
   <RR_GuildAll>全部物品</RR_GuildAll>
   <RR_Hall>公会</RR_Hall>
+  <RR_GuildXP>每名仍可升级的幸存职业队员获得 {0} 经验值</RR_GuildXP>
+  <RR_GuildXPPaid>{0} 名队员各获得了 {1} 经验值。</RR_GuildXPPaid>
+  <RR_PossibleLoot>可能找到的物品</RR_PossibleLoot>
+  <RR_LootHint>下列物品仅为示例。搜查房间、宝箱和货箱，看看里面有什么。公会不会另付报酬。</RR_LootHint>
+  <RR_ChoosePay>队员已回家。请在这里领取报酬。物品和白银会出现在公告板旁。</RR_ChoosePay>
+  <RR_TakeReward>选取</RR_TakeReward>
+  <RR_HomeInstructions>选中发光的楼梯返回。回家后选中传送门领取报酬，再关闭传送门。</RR_HomeInstructions>
 </LanguageData>

@@ -19,8 +19,14 @@
   </ThingDef>
   <ThingDef ParentName="PocketMapExit">
     <defName>RR_StairExit</defName><label>stairs to the surface</label>
-    <description>Return through the entrance.</description>
-    <graphicData><graphicClass>Graphic_Single</graphicClass><texPath>Things/Building/Misc/CaveExit/CaveExit</texPath><drawSize>(3,3)</drawSize></graphicData>
+    <description>Select these stairs to choose who returns. Confirming the order releases selected colonists from draft so they can carry loot out.</description>
+    <graphicData><graphicClass>Graphic_Single</graphicClass><texPath>Things/Guild/Return</texPath><drawSize>(3,3)</drawSize></graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>6</glowRadius>
+        <glowColor>(86,211,220,0)</glowColor>
+      </li>
+    </comps>
   </ThingDef>
   <MapGeneratorDef>
     <defName>RR_BuriedHall</defName><label>buried hall</label>
@@ -33,7 +39,7 @@
   </GenStepDef>
   <ThingDef ParentName="BuildingBase">
     <defName>RR_GuildChest</defName><label>old chest</label>
-    <description>Select a colonist and right-click the chest to open it. Smashing the lock destroys the contents.</description>
+    <description>Select a colonist and right-click to open the chest. Breaking it spills the contents on the floor.</description>
     <thingClass>RimDND.GuildChest</thingClass>
     <graphicData><texPath>Things/RimRealms/GuildChest</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(1.4,1.4)</drawSize></graphicData>
     <rotatable>false</rotatable><passability>PassThroughOnly</passability><fillPercent>0.3</fillPercent>
@@ -42,7 +48,7 @@
   </ThingDef>
   <ThingDef ParentName="BuildingBase">
     <defName>RR_Phylactery</defName><label>lich’s phylactery</label>
-    <description>A piece of the lich’s soul is sealed inside. Destroy this vessel to prevent the lich from returning.</description>
+    <description>Destroy this vessel to kill the lich permanently, even if he is still standing.</description>
     <graphicData><texPath>Things/Item/Artifact/PsychicSoothePulser</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(1.6,1.6)</drawSize><color>(180,119,255)</color></graphicData>
     <rotatable>false</rotatable><passability>PassThroughOnly</passability>
     <building><deconstructible>false</deconstructible><claimable>false</claimable></building>

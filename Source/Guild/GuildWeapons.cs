@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using HarmonyLib;
 using RimWorld;
@@ -61,43 +62,75 @@ internal static class GuildWeapons
         return Math.Min(cap,dealt*percent/100f);
     }
 
+    internal static int MeleeBonus(string effect)=>effect switch{
+        "FlameTongue"=>6, "FrostBrand"=>4, "DragonSlayer"=>15,
+        "Disruption" or "LifeStealing"=>10, "Wounding" or "Ember"=>3, "Oathbow"=>8, _=>0
+    };
+
+    // Flame Tongue shares Fire Bolt's terrain rules. Limit pellets and burst fire
+    // to one roll per cell per second, even when the first roll fails.
+    sealed class ScorchedCells {
+        internal readonly HashSet<IntVec3> cells=new();
+        internal readonly Queue<(IntVec3 cell,int until)> expiry=new();
+    }
+    static readonly ConditionalWeakTable<Map,ScorchedCells> scorched=new();
+    internal static void Scorch(Map map,IntVec3 cell,Thing instigator){
+        if(map==null || !cell.InBounds(map))return;
+        int now=GenTicks.TicksGame;
+        var state=scorched.GetOrCreateValue(map);
+        while(state.expiry.Count>0 && state.expiry.Peek().until<=now)
+            state.cells.Remove(state.expiry.Dequeue().cell);
+        if(!state.cells.Add(cell))return;
+        state.expiry.Enqueue((cell,now+60));
+        SpellIgnition.IgniteArea("bolt",new[]{cell},map,instigator);
+    }
+
     // The outer weapon hit has already penetrated. These are individual, typed
     // riders like Blessed Strikes. No weapon on the rider means no further procs.
     internal static void Contact(Pawn attacker,Pawn victim,DamageInfo hit,GuildEnchantment gear,float rate,bool critical,float dealt){
         if(gear?.effect==null || victim==null || victim.Dead || !victim.Spawned ||
             attacker==null || victim==attacker || dealt<=0 || hit.Amount<=0)return;
-        float Extra(int amount,DamageDef def){
+        float Extra(DamageDef def){
             // Use the physical damage that got through, once per projectile.
             // Melee keeps its fixed values. Leave fractional damage to RimWorld.
-            float points=rate>0 ? RangedBonus(gear.effect,dealt,rate) : amount;
-            return victim.TakeDamage(new DamageInfo(def,points,.2f,-1,attacker,
+            float points=rate>0 ? RangedBonus(gear.effect,dealt,rate) : MeleeBonus(gear.effect);
+            var map=victim.Map;
+            var cell=victim.Position;
+            var pos=victim.DrawPos;
+            bool visible=victim.GetComp<OriginComp>()?.ShowMotion!=false;
+            float damage=victim.TakeDamage(new DamageInfo(def,points,.2f,-1,attacker,
                     hit.HitPart!=null && !victim.health.hediffSet.PartIsMissing(hit.HitPart)?hit.HitPart:null)).totalDamageDealt;
+            if(damage>0){
+                if(gear.effect=="FlameTongue")Scorch(map,cell,attacker);
+                if(visible)map.GetComponent<SpellBursts>().RuneImpact(gear.effect,pos);
+            }
+            return damage;
         }
         switch(gear.effect){
             case "FlameTongue":
-                if(Extra(6,DefDatabase<DamageDef>.GetNamed("RR_RiderFire"))>0 && victim.Spawned && !victim.Dead && Attempt(victim,true,.15f))
+                if(Extra(DefDatabase<DamageDef>.GetNamed("RR_RiderFire"))>0 && victim.Spawned && !victim.Dead && Attempt(victim,true,.15f))
                     FireUtility.TryAttachFire(victim,.35f,attacker);
                 break;
             case "FrostBrand":
-                Extra(4,DefDatabase<DamageDef>.GetNamed("RR_RiderCold"));
+                Extra(DefDatabase<DamageDef>.GetNamed("RR_RiderCold"));
                 break;
             case "DragonSlayer":
-                if(Creatures.Of(victim).Is(CreatureType.Dragon))Extra(15,DefDatabase<DamageDef>.GetNamed("RR_RiderForce"));
+                if(Creatures.Of(victim).Is(CreatureType.Dragon))Extra(DefDatabase<DamageDef>.GetNamed("RR_RiderForce"));
                 break;
             case "Disruption":
                 if(!Creatures.Of(victim).Is(CreatureType.Undead|CreatureType.Fiend))break;
                 var radiant=DefDatabase<DamageDef>.GetNamed("RR_RiderRadiant");
-                if(Extra(10,radiant)>0 && victim.Spawned && !victim.Dead &&
+                if(Extra(radiant)>0 && victim.Spawned && !victim.Dead &&
                     victim.health.summaryHealth.SummaryHealthPercent<=.2f && Attempt(victim,false,.25f))
                     victim.Kill(new DamageInfo(radiant,1,0,-1,attacker));
                 break;
             case "LifeStealing":
                 if(!critical || !attacker.HostileTo(victim) || !Creatures.Of(victim).LivingBody)break;
-                float drained=Extra(10,DefDatabase<DamageDef>.GetNamed("RimRealms_Necrotic"));
+                float drained=Extra(DefDatabase<DamageDef>.GetNamed("RimRealms_Necrotic"));
                 if(drained>0 && !attacker.Dead)attacker.GetComp<OriginComp>()?.StolenLife(drained);
                 break;
             case "Wounding":
-                Extra(3,DefDatabase<DamageDef>.GetNamed("RR_Wounding"));
+                Extra(DefDatabase<DamageDef>.GetNamed("RR_Wounding"));
                 break;
             case "Oathbow":
                 if(!attacker.HostileTo(victim))break;
@@ -105,7 +138,7 @@ internal static class GuildWeapons
                 // the oath, never a different bow equipped after firing.
                 var owner=gear.parent?.TryGetComp<GuildEnchantment>();
                 if(owner?.effect!="Oathbow")owner=gear;
-                if(Marked(owner,victim))Extra(8,DefDatabase<DamageDef>.GetNamed("RR_RiderForce"));
+                if(Marked(owner,victim))Extra(DefDatabase<DamageDef>.GetNamed("RR_RiderForce"));
                 break;
         }
     }

@@ -10,7 +10,7 @@
   </ThingDef>
   <ThingDef ParentName="RR_GuildRuneBase">
     <defName>RR_RuneFlameTongue</defName><label>Flame Tongue rune</label>
-    <description>Weapon. Adds fire damage (6 in melee). Fire damage has a 15% chance to ignite the target, checked once per second. Ranged hits add 20% of damage dealt with burst weapons or 40% with single-shot weapons, up to 12 per projectile.</description>
+    <description>Weapon. Adds fire damage (6 in melee). Fire damage has a 15% chance to ignite the target, checked once per second. Impacts can also set flammable ground and objects alight, with one roll per cell per second. Ranged hits add 20% of damage dealt with burst weapons or 40% with single-shot weapons, up to 12 per projectile.</description>
     <statBases><MarketValue>1250</MarketValue></statBases>
     <graphicData><texPath>Things/RimRealms/Runes/FlameTongue</texPath></graphicData>
   </ThingDef>
@@ -88,7 +88,7 @@
   </ThingDef>
   <ThingDef ParentName="RR_GuildRuneBase">
     <defName>RR_RuneGlamoured</defName><label>Glamoured rune</label>
-    <description>Apparel. While wearing this garment, copy the look of a garment from home storage with the same outermost layer. Protection stays the same.</description>
+    <description>Apparel. Adds 1 to the wearer’s beauty, once per pawn. The wearer can also copy the look of stored apparel on the same outermost layer without changing protection.</description>
     <statBases><MarketValue>800</MarketValue></statBases>
     <graphicData><texPath>Things/RimRealms/Runes/Glamoured</texPath></graphicData>
   </ThingDef>
