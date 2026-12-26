@@ -181,16 +181,14 @@ public sealed partial class OriginComp
                 Contact(Motion.Ambush,victim);
             }
         }
-        if(extra>0){
-            hit.SetAmount(hit.Amount+extra);
-            MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("+"+extra+(melee?" melee":" ranged")));
-        }
+        // Contact already shows the rider. Its pre-armor bonus is not a wound.
+        if(extra>0)hit.SetAmount(hit.Amount+extra);
         if(assassinate && Build.Subclass(C.Rogue)=="Assassin"){
             if(openerReady<=PowerTick){
                 hit.SetAmount(hit.Amount*1.4f);
                 DeathStrike(victim,ref hit);
                 if(before==CombatFeedback.SoundSequence)Cue(BattleCue.Strike);
-                MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("Assassinate"));
+                MartialLabel("Assassinate");
             }
             openerReady=PowerTick+900;
         }

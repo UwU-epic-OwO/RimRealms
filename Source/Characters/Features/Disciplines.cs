@@ -107,7 +107,7 @@ public sealed partial class OriginComp
             palmArmed=0;
             palmEnds=PowerTick+180;
             palmReady=PowerTick+360;
-            MoteMaker.ThrowText(victim.DrawPos,victim.Map,DisplayText.Get("Quivering Palm"));
+            victim.GetComp<OriginComp>()?.MartialLabel("Quivering Palm");
             Contact(Motion.Palm,victim);
         }
         if(attunedHits && elementReady<=PowerTick && TrainedElement){

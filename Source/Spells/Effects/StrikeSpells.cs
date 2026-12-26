@@ -140,11 +140,12 @@ public sealed partial class OriginComp
         beam.rotation=(end-start).AngleFlat();
         beam.exactScale=new Vector3(.16f,1f,(end-start).magnitude);
         map.flecks.CreateFleck(beam);
-        CombatFeedback.Play(type switch{
+        CombatFeedback.Play(StrikeCue(type),end,map,sound);
+    }
+    static BattleCue StrikeCue(D type)=>type switch{
             D.Fire=>BattleCue.Impact,D.Cold=>BattleCue.Frost,D.Lightning or D.Thunder=>BattleCue.Storm,
             D.Acid or D.Poison=>BattleCue.Venom,D.Radiant=>BattleCue.Grace,
-            D.Necrotic or D.Psychic=>BattleCue.Curse,_=>BattleCue.Strike},end,map,sound);
-    }
+            D.Necrotic or D.Psychic=>BattleCue.Curse,_=>BattleCue.Strike};
     static bool CarriedMetal(Pawn p){
         bool Metal(Thing t)=>t?.Stuff?.stuffProps?.categories?.Contains(StuffCategoryDefOf.Metallic)==true;
         return Metal(p.equipment?.Primary) || p.apparel?.WornApparel.Any(Metal)==true;

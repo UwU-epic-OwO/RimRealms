@@ -38,6 +38,13 @@ The production build compiles the C# files under `Source` recursively in filenam
 - Keep mutable decisions local. The tray builds commands for the requested category and defers descriptions until use. Live target validity and costs can change during a single pause. An aura index stores possible sources and checks current eligibility on use.
 - A simulated tick benchmark excludes rendering. Measure actual colony time separately from per-component work, UI allocations and changing raid populations.
 
+## Combat presentation
+
+- Send a resolved event to `SpellBursts` on its actual map. Use `Facing` with `AngleFlat` headings. The two Verse angle helpers disagree by a quarter turn. Keep attacks, saves, damage and gameplay RNG independent of graphics.
+- `SchoolSigns` reads the live warmup and snapshots the visible recipient before release. Give signature spells their own sequence. A school sign alone cannot show the extent of an attack.
+- `PersistentFields` and `FieldArt` use the occupied cells and lifetime of existing spells. `PassageSigns` marks successful arrivals, departures and dismissals. Group movement shares one sound. `MartialMotion` handles short exchanges and reserves audio for defensive reactions.
+- `MeteorFlights` owns pending gameplay and saves it. Each actual landing requests its own impact sound. Never schedule the entire barrage as an audio track. Regenerate the local assets with `Tools/AreaSounds.py`, `Tools/MeteorSounds.py` and `Tools/SchoolSounds.py` when changing their synthesis.
+
 ## Reproducing checks
 
 Run `Build.ps1` for the player DLL, `Build.ps1 -Smoke` for the isolated probe and `Build.ps1 -Benchmark` for the separate ColonyLab harness. Use fresh test profiles and copies of saves only. The probes modify the loaded colony and can exit the game.
@@ -45,6 +52,10 @@ Run `Build.ps1` for the player DLL, `Build.ps1 -Smoke` for the isolated probe an
 | Switch alongside `-rimdndclass` | Coverage |
 | --- | --- |
 | `-rrgeometry` | Ordered footprints, walls and edges, moving zones, projection cleanup, classless hearing, spell inventory TSV and tray parity |
+| `-rrmartialav` | Controlled sparring, visual direction and cleanup, crowded feedback, native rifle deflection and melee counter outside CE |
+| `-rrpilot`, `-rrfields` | Separate runs for large strikes and persistent spells. The latter ends with Meteor Swarm and a checked Misty Step arrival. |
+| `-rrmeteors` | Save InFlight with two volleys, each after the first landing |
+| `-rrmeteors -rimdndreload` | Load a copy of InFlight and check later hits, cover, deduplication, caster transfer and death, audio and cleanup |
 | `-rrgeosave` | Saves GeoCheck with Guardian of Faith active and Fire Storm warming up |
 | `-rrgeosave -rimdndreload` | Load a copy of GeoCheck as the starting save and verify one release and continued pulses |
 | `-rrgeoperf` | Same 20 idle pawns before and after class assignment, plus repeated radius-seven previews |

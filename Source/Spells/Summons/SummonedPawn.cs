@@ -69,6 +69,7 @@ public sealed partial class SummonedPawn : Pawn
     internal static SummonedPawn Conjure(Pawn caster,IntVec3 cell){
         var pawn=Create(caster,Helper);
         GenSpawn.Spawn(pawn,cell,caster.Map);
+        SpellBursts.Manifest(pawn,"unseen");
         return pawn;
     }
 
@@ -76,6 +77,7 @@ public sealed partial class SummonedPawn : Pawn
         var pawn=Create(caster,Briar);
         pawn.expires=GenTicks.TicksGame+60000;
         GenSpawn.Spawn(pawn,cell,caster.Map);
+        SpellBursts.Manifest(pawn,"fey");
         return pawn;
     }
 
@@ -83,6 +85,7 @@ public sealed partial class SummonedPawn : Pawn
         var pawn=Create(caster,Terra);
         pawn.expires=GenTicks.TicksGame+60000;
         GenSpawn.Spawn(pawn,cell,caster.Map);
+        SpellBursts.Manifest(pawn,"earth");
         return pawn;
     }
 
@@ -169,7 +172,7 @@ public sealed partial class SummonedPawn : Pawn
             equipment?.DropAllEquipment(cell,false);
             apparel?.DropAll(cell,false);
             inventory?.DropAllNearPawn(cell,false);
-            if(Spawned)CombatFeedback.Play(BattleCue.Release,DrawPos,Map,false);
+            SpellBursts.Manifest(this,SpiritId??(Peaceful?"unseen":IsEarth?"earth":IsFey?"fey":"animate"),closing:true);
         }
         // Vanishing skips Pawn.Kill, corpse creation and death memories. Clean
         // apparel stays clean and already tainted gear retains its own history.

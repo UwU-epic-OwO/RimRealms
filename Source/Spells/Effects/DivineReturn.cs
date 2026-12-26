@@ -159,7 +159,8 @@ public sealed partial class OriginComp
             if(id=="animate")PaySummon(id,rank,magic.Servant);
             else PayCast(id,rank);
             StartSpellCooldown(id);
-            CombatFeedback.Play(BattleCue.Grace,body.DrawPos,body.Map,true);
+            if(id=="repose")CombatFeedback.Play(BattleCue.Grace,body.DrawPos,body.Map,true);
+            else SpellBursts.Manifest(magic.Servant,id);
             MoteMaker.ThrowText(body.DrawPos,body.Map,DisplayText.Get(id=="createUndead"?"Create Undead · 3 days":id=="animate"?Sustain(id)?"Animate Dead · Slot held":"Animate Dead · 1 day":"Gentle Repose · 10 days"));
             return true;
         }
@@ -176,7 +177,7 @@ public sealed partial class OriginComp
         PayCast(id,rank);
         StartSpellCooldown(id);
         if(p.Spawned){
-            CombatFeedback.Play(BattleCue.Grace,p.DrawPos,p.Map,true);
+            SpellBursts.Manifest(p,"resurrection");
             MoteMaker.ThrowText(p.DrawPos,p.Map,DisplayText.Get(Pages[DivineIndex(id)].name));
         }
         return true;

@@ -122,7 +122,7 @@ public sealed partial class OriginComp
         var cell=GenAdj.CellsAdjacent8Way(first).FirstOrDefault(c=>c.InBounds(map) && !c.Fogged(map) &&
             c.Standable(map) && c.GetFirstPawn(map)==null && !c.ContainsStaticFire(map) && GenSight.LineOfSight(first.Position,c,map,true),IntVec3.Invalid);
         if(!cell.IsValid || !SpendCharge("xwSplit",1))return;
-        var echo=SummonedPawn.BindSpirit(Caster,first.SpiritId,cell);
+        var echo=SummonedPawn.BindSpirit(Caster,first.SpiritId,cell,audible:false);
         echo.ShortEcho(PowerTick+2500);
         spiritsBound.Add(echo);
     }

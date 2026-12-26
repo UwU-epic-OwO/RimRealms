@@ -13,7 +13,7 @@ public sealed partial class OriginComp
     bool bindVictims;
     Corpse strikeBody;
     bool Primed=>WeaponStrike(primedStrike) && primeUntil>PowerTick;
-    static bool WeaponStrike(string id)=>id is "scorchingSmite" or "shiningSmite" or "ensnaringStrike" or "lightningArrow";
+    internal static bool WeaponStrike(string id)=>id is "scorchingSmite" or "shiningSmite" or "ensnaringStrike" or "lightningArrow";
     void ExposeStrikeChoices(){
         Scribe_Values.Look(ref primedStrike,"rrPrimedStrike");
         Scribe_Values.Look(ref primeUntil,"rrPrimeUntil");

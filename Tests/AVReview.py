@@ -78,7 +78,7 @@ SPECIAL = {
     'fireStorm': ('SpellArea', 'Rotating fire front reaches visible cells. Gust opens into a roar.'),
     'strike': ('SpellArea', 'Descending column and expanding rim. Whistle precedes one heavy impact.'),
     'sun': ('SpellArea', 'Charging orb ruptures into rays. Rising tone breaks into a bright ring.'),
-    'meteorSwarm': ('SpellArea', 'Read falling paths and staggered impacts on empty ground and in crowds.'),
+    'meteorSwarm': ('MeteorSwarm', 'Match one sound and flash to each actual landing, including blocked sites and reload. Check gaps and overlapping targets.'),
     'shield': ('SpellActions', 'Separate activation, hit absorption and shattering from a spent reaction.'),
     'haste': ('SpellActions', 'Afterimages follow the actual recipient. Stop on expiry or lost focus.'),
     'armor': ('SpellActions', 'Read an armor application on the recipient without implying expendable HP.'),
@@ -118,6 +118,14 @@ def spells(path):
             goal = 'Compare one impact over bare ground and a crowd. Recheck every pulse and element.'
         if item['family'] == 'Utility' and item['release'] == 'ground' and key not in SPECIAL:
             stem = 'UtilityGround'
+        if item['family']=='Zone' and key!='prismWall' or key in {'grease','web','tentacles','cloudkill','daggers'}:
+            stem='PersistentFields'
+            goal='Follow the occupied cells through placement, pulse, drift or relocation, then dismissal or expiry.'
+        if item['family'] in {'Companion','Spirit','Call'} or key in {
+                'misty','door','teleport','gate','circle','steel','treeStride','viaPlants','recallWord',
+                'greatGate','planarShift','refugePlane','simulacrum','animate','createUndead','telekinesis'}:
+            stem='PassageSigns'
+            goal+=' Verify actual endpoints, group audio and dismissal where applicable.'
         if shape:
             goal += ' Check edge and cover.' if not shape.startswith('group') else ' Identify all recipients.'
         priority = '1' if shape or key in {'shield','rebuke','magicalSilence'} else '2'
@@ -127,7 +135,7 @@ def spells(path):
         yield dict(id=key, name=item['name'], priority=priority, rank=item['rank'], family=item['family'],
                    variants=item['resource'], target=item['target form'], geometry=shape, duration=item['duration'],
                    inspection=FILES[stem].relative_to(ROOT).as_posix(), registered=registered,
-                   candidates=registered or cues(stem), check=goal)
+                   candidates='Infall Bombardment MeteorShard' if key=='meteorSwarm' else registered or cues(stem), check=goal)
 
 
 def pairs(stem, pattern):

@@ -49,7 +49,7 @@ internal static class MeteorPattern
 
 // An already released meteor continues after its caster falls or changes maps.
 // Save only committed gameplay data. Visuals are derived from pending landings.
-public sealed class MeteorFlights : MapComponent
+public sealed partial class MeteorFlights : MapComponent
 {
     internal sealed class Volley : IExposable
     {
@@ -84,7 +84,6 @@ public sealed class MeteorFlights : MapComponent
         if(mask==0)return;
         var v=new Volley{caster=caster,aim=aim,start=GenTicks.TicksGame,mask=mask,dc=dc,damage=damage,sculpt=sculpt};
         (flights??=new()).Add(v);
-        CombatFeedback.Play(AreaRule.MeteorSwarm.Impact,aim.ToVector3Shifted(),map);
         Advance(v,0);
     }
     public override void MapComponentTick(){
@@ -118,7 +117,10 @@ public sealed class MeteorFlights : MapComponent
                 .Where(p=>!p.Dead && !v.struck.Contains(p.thingIDNumber) &&
                     !(v.sculpt && v.caster?.Faction!=null && p.Faction==v.caster.Faction))
                 .OrderBy(p=>p==v.caster).ThenBy(p=>p.Position.DistanceToSquared(site)).ThenBy(p=>p.thingIDNumber).ToArray();
-            area.Impact(map,v.caster,false);
+            // One spatial cue per actual impact. Never bake future hits into
+            // the first sound, since walls can remove sites and game speed varies.
+            if(i!=0)CombatFeedback.Play(BattleCue.MeteorShard,site.ToVector3Shifted(),map);
+            area.Impact(map,v.caster,i==0);
             foreach(var pawn in victims){
                 if(!pawn.Spawned || pawn.Map!=map || pawn.Dead)continue;
                 v.struck.Add(pawn.thingIDNumber);

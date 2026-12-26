@@ -368,7 +368,7 @@ public sealed partial class OriginComp
             C.Cleric or C.Fighter=>BattleCue.Heal,
             C.Rogue or C.Monk=>BattleCue.Dash,_=>BattleCue.Haste
         });
-        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get(HeroName(c)));
+        MartialLabel(HeroName(c));
         return true;
     }
 

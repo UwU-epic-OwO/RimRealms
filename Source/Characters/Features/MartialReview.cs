@@ -71,16 +71,26 @@ public sealed partial class OriginComp
         }
     }
 
+    bool CanReadBlow(Pawn foe){
+        if(foe.Position.Fogged(Caster.Map) || !GenSight.LineOfSight(Caster.Position,foe.Position,Caster.Map,true))return false;
+        // Blind Fighting follows the existing adjacent reach. Even a special
+        // sense cannot perceive someone removed from the battlefield.
+        if(Caster.Position.AdjacentTo8WayOrInside(foe.Position) && Build.HasStyle("Blind Fighting"))
+            return foe.GetComp<OriginComp>() is not ({ControlPhased:true} or {InRopeTrick:true});
+        if(!CanPerceive(foe))return false;
+        if(blindEnd<=PowerTick && Caster.health.capacities.CapableOf(PawnCapacityDefOf.Sight))return true;
+        // See Invisibility alone is not a replacement for lost sight.
+        return FeralSense(foe) || OraclePierces && InSight(Caster,foe,16);
+    }
     void DodgeHit(ref DamageInfo hit){
         if(!dodgeOn || AutoPaused || reactionUntil>PowerTick || build.Rank(C.Rogue)<5 || !Ready ||
            hit.Amount<10 || hit.Def.isExplosive || hit.Def.armorCategory?.defName is not ("Sharp" or "Blunt") ||
            TypedResistance.IsSpellImpact(Caster,hit) || hit.Instigator is not Pawn foe || !foe.Spawned || foe.Map!=Caster.Map ||
-           !foe.HostileTo(Caster) || foe.IsPsychologicallyInvisible() || foe.Position.Fogged(Caster.Map) ||
-           !GenSight.LineOfSight(Caster.Position,foe.Position,Caster.Map,true) || Caster.stances.stunner.Stunned)return;
+           !foe.HostileTo(Caster) || Caster.stances.stunner.Stunned || !CanReadBlow(foe))return;
         reactionUntil=PowerTick+360;
         hit.SetAmount(hit.Amount*.5f);
         Respond(Motion.Slip,foe);
-        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("Uncanny Dodge"));
+        MartialLabel("Uncanny Dodge");
     }
     bool RogueSave(Pawn target,Ability ability,string name)=>target.GetComp<OriginComp>()?.RollSave(
         Caster.thingIDNumber,Caster.LabelShort,ability,8+Proficiency+SaveMod(Ability.DEX),name)!=false;

@@ -11,6 +11,7 @@ namespace RimDND;
 public sealed partial class GameProbe
 {
     Pawn sparring;
+    Stance unstaged;
     readonly string[] exchanges={"Slip","Bind","Turn","Ambush","Flurry","Palm","Hammer","Roar","Guard","Frenzy","Radiant"};
     void MartialFrames(Action<bool,string> check,Action<string> report,Action<string> shot){
         var map=Find.CurrentMap;
@@ -31,6 +32,7 @@ public sealed partial class GameProbe
             pilotCaster.health.Reset();
             pilotCaster.drafter.Drafted=true;
             pilotCaster.drafter.FireAtWill=false;
+            unstaged=pilotCaster.stances.curStance;
             pilotCaster.stances.SetStance(new Stance_Cooldown(1200,LocalTargetInfo.Invalid,null));
             pilotCaster.Rotation=Rot4.East;
             sparring=PawnGenerator.GeneratePawn(PawnKindDefOf.Pirate,Faction.OfPirates,map.Tile);
@@ -44,9 +46,23 @@ public sealed partial class GameProbe
         }
         if(frames<26)return;
         int index=(frames-26)/26, frame=(frames-26)%26;
+        if(index>=exchanges.Length && index<exchanges.Length+2 && !CombatConversions.CEFlight){
+            // Keep native weapon checks separate from the eleven controlled
+            // showcase clips. CE supplies its own combat harness.
+            if(frame==0){
+                var actor=pilotCaster.GetComp<OriginComp>();
+                // A native weapon cooldown survives CancelBusyStanceHard.
+                // Unwind our artificial freeze, not an actual pawn's attack.
+                if(index>exchanges.Length)pilotCaster.stances.curStance=unstaged;
+                actor.Spar(index==exchanges.Length?"Round":"Counter",sparring,check);
+            }
+            for(int i=0;i<3;i++)Find.TickManager.DoSingleTick();
+            return;
+        }
         if(index>=exchanges.Length){
             if(frame==1){
                 check(map.GetComponent<SpellBursts>().LiveExchanges==0,"No retained exchanges");
+                new SpellBursts(map).CheckExchangeLimits(pilotCaster,sparring,check);
                 report("Martial audiovisual complete");
             }
             if(frame==4)UnityEngine.Application.Quit();
@@ -67,7 +83,7 @@ public sealed partial class OriginComp
         check(fx.LiveExchanges==0,"Last motion expired before "+id);
         void Train(C path,string sub){
             build=new Progression{XP=355000};
-            int level=id=="Palm"?17:11;
+            int level=id=="Palm"?17:id=="Counter"?15:11;
             for(int i=1;i<=level;i++)
                 if(!build.Take(path,i==1?Progression.Trainings(path)[0]:"",i==1 && path==C.Fighter?"Defense":"",
                     i==3?sub:"",i==3 && path==C.Fighter?"Parry":null))throw new Exception("Training "+path+i);
@@ -82,26 +98,71 @@ public sealed partial class OriginComp
         switch(id){
             case "Slip":
                 Train(C.Rogue,"Thief");
+                cloakEnd=PowerTick+60;
+                Respond(Motion.Slip,foe);
+                check(fx.LiveExchanges==0 && CombatFeedback.SoundSequence==sounds,"No silhouette or sound on a concealed pawn");
+                cloakEnd=0;
+                dodgeOn=false;
+                DodgeHit(ref hit);
+                dodgeOn=true;
                 pausedAutomation=true;
                 DodgeHit(ref hit);
                 pausedAutomation=false;
                 var small=new DamageInfo(DamageDefOf.Cut,8,.1f,-1,foe);
                 DodgeHit(ref small);
-                check(fx.LiveExchanges==0 && reactionUntil==0 && CombatFeedback.SoundSequence==sounds,"No dodge on pause or light hit");
+                check(fx.LiveExchanges==0 && reactionUntil==0 && hit.Amount==24 && CombatFeedback.SoundSequence==sounds,
+                    "Disabled, paused and light hits consume no dodge or feedback");
+                var attacker=foe.GetComp<OriginComp>();
+                var state=(attacker.build,attacker.cloakEnd,attacker.phaseEnd,blindEnd,utilityEffects);
+                try{
+                    attacker.build=build;
+                    attacker.cloakEnd=PowerTick+60;
+                    DodgeHit(ref hit);
+                    check(attacker.HiddenFromSearch && hit.Amount==24 && reactionUntil==0,"Hidden foe does not trigger a dodge");
+                    utilityEffects=new(){{"seeInvisible",PowerTick+60}};
+                    check(CanReadBlow(foe),"See Invisibility reveals a cloaked foe");
+                    blindEnd=PowerTick+60;
+                    DodgeHit(ref hit);
+                    check(!CanReadBlow(foe) && reactionUntil==0 && fx.LiveExchanges==0,"Blindness prevents ordinary visual reactions");
+                    utilityEffects=new(){{"trueSeeing",PowerTick+60}};
+                    check(CanReadBlow(foe),"Truesight detects a cloaked adjacent attacker");
+                    utilityEffects=null;
+                    check(build.Take(C.Fighter,"","Blind Fighting") && CanReadBlow(foe),"Blind Fighting senses an adjacent attacker");
+                    attacker.phaseEnd=PowerTick+60;
+                    check(!CanReadBlow(foe),"An absent attacker remains beyond blind fighting");
+                }finally{
+                    (attacker.build,attacker.cloakEnd,attacker.phaseEnd,blindEnd,utilityEffects)=state;
+                    Train(C.Rogue,"Thief");
+                }
                 DodgeHit(ref hit);
                 DodgeHit(ref hit);
                 check(hit.Amount==12 && Caster.Position==cell && reactionUntil==PowerTick+360,"Half damage with one shared reaction and no teleport");
                 break;
             case "Bind":
                 Train(C.Fighter,"Battle Master");
-                parryUntil=PowerTick+180;
                 int dice=DiceLeft;
+                SetMode("parry",AutoMode.Off);
+                parryUntil=PowerTick;
+                check(!TryParry(ref hit) && DiceLeft==dice && reactionUntil==0,"An expired guard spends no die");
+                parryUntil=PowerTick+180;
+                var shot=new DamageInfo(DamageDefOf.Bullet,24,.1f,-1,foe);
+                check(!TryParry(ref shot) && Guarding && DiceLeft==dice && fx.LiveExchanges==0 &&
+                    CombatFeedback.SoundSequence==sounds,"An incoming bullet never shows a melee parry");
+                hit.SetAmount(ParryPower+7);
                 check(TryParry(ref hit) && !TryParry(ref hit) && hit.Amount<24 && DiceLeft==dice-1,"One parry die");
+                check(hit.Amount==7 && fx.OnlyMotion(Motion.Bind,true),"Parry shows a glancing blow when damage gets through");
                 break;
             case "Turn":
                 Train(C.Monk,"Warrior of the Open Hand");
+                SetMode("deflect",AutoMode.Off);
+                deflectUntil=PowerTick;
+                check(!Deflect(ref hit) && reactionUntil==0 && fx.LiveExchanges==0 && CombatFeedback.SoundSequence==sounds,
+                    "Expired Deflect does not announce a block");
                 deflectUntil=PowerTick+180;
-                check(Deflect(ref hit) && hit.Amount==0,"Deflected");
+                hit.SetAmount(DeflectPower);
+                check(Deflect(ref hit) && hit.Amount==0 && fx.OnlyMotion(Motion.Turn,false),"Full deflection shows a complete stop");
+                var shotAfterTurn=new DamageInfo(DamageDefOf.Bullet,24,.1f,-1,foe);
+                check(!Deflect(ref shotAfterTurn) && reactionUntil==PowerTick+360,"Immediate follow-up cannot deflect twice");
                 break;
             case "Ambush":
                 Train(C.Rogue,"Thief");
@@ -153,7 +214,92 @@ public sealed partial class OriginComp
                 check(fx.LiveExchanges==0,"No radiant contact on full absorption");
                 RadiantContact(foe,8);
                 break;
+            case "Counter":
+                // Use the same visible adjacent attacker as the shot. Remove
+                // the staging cooldown before asking for a real melee verb.
+                Train(C.Paladin,VengeanceOath);
+                Caster.drafter.Drafted=true;
+                pausedAutomation=false;
+                StartVow(foe);
+                pledgeEnd=PowerTick+1800;
+                check(CanCounterVow(foe),$"Counter ready (automation={CanAutomate}, busy={Caster.stances.FullBodyBusy}, enemy={MartialEnemy(foe,2)}, invisible={foe.IsPsychologicallyInvisible()}, violent={!Caster.WorkTagIsDisabled(WorkTags.Violent)}, sight={Caster.health.capacities.CapableOf(PawnCapacityDefOf.Sight)})");
+                AlertAvengers(foe);
+                check(counterWindow>PowerTick,"Adjacent marked attack queues a counter");
+                TickVengeance(1);
+                check(reactionUntil==PowerTick+360 && fx.CounterSeen(Caster),
+                    "Native melee counter spends the reaction and shows an attack arc on the avenger");
+                Caster.stances.SetStance(new Stance_Cooldown(1200,LocalTargetInfo.Invalid,null));
+                return;
+            case "Round":
+                Train(C.Monk,"Warrior of the Open Hand");
+                deflectReady=deflectUntil=0;
+                SetMode("deflect",AutoMode.Eager);
+                var settings=RimDndMod.Settings;
+                var saved=(settings.evasion,settings.criticals);
+                temporary=null;
+                var round=(Projectile)GenSpawn.Spawn(ThingDef.Named("Bullet_ChargeRifle"),foe.Position,Caster.Map);
+                try{
+                    // Isolate the flight and damage pipeline from the independent
+                    // critical/evasion rolls. Restore both settings in this frame.
+                    settings.evasion=settings.criticals=CombatScope.Off;
+                    round.Launch(foe,foe.DrawPos,Caster,Caster,ProjectileHitFlags.All,false,null,null);
+                    for(int n=0;n<24 && round.Spawned;n++)round.DoTick();
+                    check(!round.Spawned && fx.OnlyMotion(Motion.Turn,false) && reactionUntil==PowerTick+360 &&
+                        !Caster.health.hediffSet.hediffs.OfType<Hediff_Injury>().Any(),
+                        "Native rifle projectile automatically deflected before injury");
+                }finally{
+                    (settings.evasion,settings.criticals)=saved;
+                    if(!round.Destroyed)round.Destroy();
+                }
+                break;
         }
         check(fx.LiveExchanges==1 && CombatFeedback.SoundSequence==sounds+1,"One motion and sound for "+id);
+    }
+}
+
+public sealed partial class SpellBursts
+{
+    internal bool CounterSeen(Pawn pawn)=>exchanges.Any(e=>e.Kind==Motion.Counter && e.Pawn==pawn);
+    internal bool OnlyMotion(Motion kind,bool glancing)=>
+        exchanges.Count==1 && exchanges[0].Kind==kind && exchanges[0].Glancing==glancing;
+
+    internal void CheckExchangeLimits(Pawn subject,Pawn other,Action<bool,string> check){
+        const int now=120;
+        var rows=new UnityEngine.Rect[4];
+        var start=new UnityEngine.Rect(200,200,126,20);
+        for(int i=0;i<4;i++){
+            var next=start;
+            check(PlaceCaption(rows,i,ref next) && next.y==200-21*i,"Combat label occupies distinct row "+i);
+        }
+        check(!PlaceCaption(rows,4,ref start),"Crowded captions cannot cover another label");
+        Caption(subject,"Parry");
+        Caption(subject,"Parry");
+        check(notes.Count==1,"Duplicate martial labels coalesce");
+        for(int i=0;i<30;i++)Caption(subject,i.ToString());
+        check(notes.Count==CaptionLimit && notes[0].Text=="6","Combat label history bounded");
+        notes.Clear();
+        notes.Add(new(subject,subject.DrawPos,"Expired",GenTicks.TicksGame-CaptionTicks));
+        DrawExchanges(false);
+        check(notes.Count==0,"Old combat labels retire off camera");
+        foreach(var offset in GenAdj.AdjacentCells){
+            var direction=offset.ToVector3().normalized;
+            check((Facing(direction.AngleFlat())-direction).sqrMagnitude<.0001f,
+                "Guard faces the incoming attack from "+offset);
+        }
+        bool audible=true;
+        exchanges.Add(new(Motion.Flurry,subject,subject.DrawPos,0,now,23,true,false));
+        check(!AcceptExchange(Motion.Flurry,subject,now+6,ref audible),"A repeated cue is coalesced");
+        check(AcceptExchange(Motion.Radiant,subject,now,ref audible) && !audible,
+            "Two different riders retain their shapes and share one accent");
+        exchanges.Clear();
+        for(int i=0;i<2;i++)exchanges.Add(new(Motion.Frenzy,other,other.DrawPos,0,now,16,true,false));
+        audible=true;
+        check(AcceptExchange(Motion.Hammer,subject,now,ref audible) && !audible,"Crowded melee caps attack noise");
+        audible=true;
+        check(AcceptExchange(Motion.Bind,subject,now,ref audible) && audible,"Crowd leaves room for a defensive response");
+        exchanges.Add(new(Motion.Bind,other,other.DrawPos,0,now,29,true,false));
+        check(AcceptExchange(Motion.Slip,subject,now,ref audible) && !audible,"Crowded reactions still have visible motion");
+        audible=true;
+        check(AcceptExchange(Motion.Fury,subject,now+9,ref audible) && audible,"Audio budget reopens after the short impact window");
     }
 }

@@ -242,13 +242,9 @@ public sealed partial class OriginComp
                 }
                 if(!Caster.Spawned || Caster.Downed || !cell.Standable(Caster.Map) || cell.GetFirstPawn(Caster.Map)!=null)return true;
             }
-            Cue(BattleCue.Haste);
-            DragonRiding.Teleport(Caster,cell);
-            if(party!=null)for(int i=0;i<party.Count;i++)Transport(party[i],arrivals[i]);
-            if(passenger!=null){
-                DragonRiding.Teleport(passenger,landing);
-            }
-            Cue(BattleCue.Dash);
+            TravelBySpell(id,Caster,cell);
+            if(party!=null)for(int i=0;i<party.Count;i++)TravelBySpell(id,party[i],arrivals[i],audible:false);
+            if(passenger!=null)TravelBySpell(id,passenger,landing,audible:false);
             return true;
         }
         int seconds=id switch{"gate"=>60,"daggers"=>8,"tentacles"=>10,"cloudkill"=>12,_=>15};
@@ -257,7 +253,8 @@ public sealed partial class OriginComp
             drift=Math.Abs(dir.x)>Math.Abs(dir.z)?new IntVec3(Math.Sign(dir.x),0,0):new IntVec3(0,0,Math.Sign(dir.z))};
         if(id=="grease")greaseField=field;
         else{EndConcentration();focusField=field;}
-        CombatFeedback.Play(id=="daggers"?BattleCue.Parry:BattleCue.Raise,cell.ToVector3Shifted(),Caster.Map);
+        if(id=="gate")SpellBursts.GatePair(Caster.Map,Caster.Position,cell);
+        else CombatFeedback.Play(FieldCue(id),cell.ToVector3Shifted(),Caster.Map);
         Pulse(field);
         return true;
     }
@@ -285,8 +282,7 @@ public sealed partial class OriginComp
         float radius=FieldRadius(f.id);
         if(PowerTick>=f.nextVisual){
             f.nextVisual=PowerTick+12;
-            if(map==Find.CurrentMap && Find.CameraDriver.CurrentViewRect.ExpandedBy(5).Contains(f.center))
-                DrawField(f,radius,map);
+            map.GetComponent<SpellBursts>().TrackField(this,f);
         }
         if(PowerTick<f.nextHit)return;
         f.nextHit=PowerTick+(f.id is "grease" or "web"?15:60);
@@ -313,26 +309,6 @@ public sealed partial class OriginComp
                     }
                     break;
             }
-        }
-    }
-    static void DrawField(SpellField f,float radius,Map map){
-        Color tint=f.id switch{
-            "grease"=>new(.97f,.64f,.19f,.65f),"web"=>new(.7f,.93f,1f,.85f),
-            "daggers"=>new(1f,.64f,.55f,.95f),"tentacles"=>new(.68f,.27f,1f,.87f),_=>new(.51f,.91f,.17f,.8f)
-        };
-        var origin=f.center.ToVector3Shifted();
-        for(int i=0;i<24;i++){
-            float angle=i*15+(f.id=="web"?0:PowerTick*(f.id=="daggers"?1.2f:.12f));
-            float r=i%3==0?radius*(.5f+.32f*Mathf.Sin(i+PowerTick*.04f)):radius*.92f;
-            var pos=origin+Vector3Utility.FromAngleFlat(angle)*r;
-            if(!SpellGeometry.Reaches(map,f.center,pos.ToIntVec3(),CellPolicy.VisibleField))continue;
-            bool spoke=f.id=="web" && i%3==0;
-            var data=FleckMaker.GetDataStatic(spoke?(origin+pos)*.5f:pos,map,FleckDefOf.LightningGlow,1f);
-            data.instanceColor=tint;
-            data.exactScale=f.id=="cloudkill"?new Vector3(2.7f,1f,3f):
-                new Vector3(f.id=="tentacles"?.5f:.19f,1f,spoke?r*2:1.8f);
-            data.rotation=angle+(spoke?0:f.id=="tentacles"?30:90);
-            map.flecks.CreateFleck(data);
         }
     }
 }

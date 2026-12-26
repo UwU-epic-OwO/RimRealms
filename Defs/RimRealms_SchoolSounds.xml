@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SoundDef>
+    <defName>RimRealms_Gather</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>RimRealms/Gather</clipPath></li></grains>
+        <volumeRange>13~13</volumeRange>
+        <distRange>0~35</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>RimRealms_Unravel</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>RimRealms/Unravel</clipPath></li></grains>
+        <volumeRange>20~20</volumeRange>
+        <distRange>0~35</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>RimRealms_Temper</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>RimRealms/Temper</clipPath></li></grains>
+        <volumeRange>23~23</volumeRange>
+        <distRange>0~35</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>RimRealms_Unfold</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>RimRealms/Unfold</clipPath></li></grains>
+        <volumeRange>23~23</volumeRange>
+        <distRange>0~35</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>RimRealms_Glimpse</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>RimRealms/Glimpse</clipPath></li></grains>
+        <volumeRange>21~21</volumeRange>
+        <distRange>0~35</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>RimRealms_Undertone</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>RimRealms/Undertone</clipPath></li></grains>
+        <volumeRange>23~23</volumeRange>
+        <distRange>0~35</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+</Defs>

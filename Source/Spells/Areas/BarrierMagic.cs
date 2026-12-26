@@ -74,6 +74,7 @@ public sealed partial class OriginComp
                 .Where(q=>q.Spawned && !q.Dead && SpellGeometry.Reaches(map,p.Position,q.Position,CellPolicy.Exposed))
                 .Select(q=>(q,p))).GroupBy(t=>t.q).Select(g=>g.OrderBy(t=>t.q.Position.DistanceToSquared(t.p.Position)).First())
             .OrderBy(t=>t.q==Caster).ToArray();
+        bool audible=zoneSoundAt<=PowerTick;
         foreach(var (q,p) in targets){
             if(!q.Spawned || q.Map!=map || !p.Spawned || zoneId!="prismWall")continue;
             int layer=Layer(p);
@@ -81,7 +82,10 @@ public sealed partial class OriginComp
             var type=layer switch{
                 1=>DefDatabase<DamageDef>.GetNamed("Frostbite"),3=>DefDatabase<DamageDef>.GetNamed("AcidBurn"),
                 4=>DamageDefOf.Blunt,_=>DamageDefOf.Burn};
-            StrikeTrace(p.Position,q,layer==4?DamageFamily.Thunder:StrikeFamily(effect),true);
+            if(q.GetComp<OriginComp>()?.ShowMotion==true){
+                StrikeTrace(p.Position,q,layer==4?DamageFamily.Thunder:StrikeFamily(effect),audible);
+                audible=false;
+            }
             int dealt=SaveDamage(q,Ability.DEX,58,SpellSaved("prismWall",q,false,zoneDC));
             if(dealt>0)SpellHit(q,effect,new DamageInfo(type,dealt,.35f,-1,Caster),"prismWall");
         }

@@ -29,6 +29,8 @@ $src = (Get-ChildItem (Join-Path $PSScriptRoot 'Source') -Recurse -Filter *.cs |
 if ($Smoke) {
     $src += Join-Path $PSScriptRoot 'Tests\GameProbe.cs'
     $src += Join-Path $PSScriptRoot 'Tests\AreaPilot.cs'
+    $src += Join-Path $PSScriptRoot 'Tests\MeteorChecks.cs'
+    $src += Join-Path $PSScriptRoot 'Tests\PassageChecks.cs'
     $src += Join-Path $PSScriptRoot 'Tests\MartialAVChecks.cs'
     $src += (Get-ChildItem (Join-Path $PSScriptRoot 'Tests') -Filter '*GeometryChecks.cs').FullName
     $src += Join-Path $PSScriptRoot 'Tests\GeometryPersistence.cs'

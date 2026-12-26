@@ -63,6 +63,7 @@ public sealed partial class OriginComp
             if(left>=0 && cell.InBounds(Caster.Map) && !cell.Fogged(Caster.Map))
                 SpellBursts.Gather(rule,Caster.Map,cell,left);
         }
+        DrawSchoolSign();
         DrawBlastWarmup();
         DrawTrapMarks();
         if((chillEnd|slowEnd|blindEnd|enfeebleEnd|baneEnd|curseEnd)!=0 && VisibleStatus && !Veiled){

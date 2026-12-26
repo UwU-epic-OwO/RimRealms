@@ -60,7 +60,7 @@ public sealed class TransitCircle : Building,IRenameable
             seal.Hold.massCapacityOverride=10000;
         }
         GenSpawn.Spawn(seal,c,p.Map);
-        CombatFeedback.Play(BattleCue.Raise,seal.DrawPos,p.Map);
+        SpellBursts.CircleAt(p.Map,seal.Position);
         Find.Selector.ClearSelection();
         Find.Selector.Select(seal);
         return seal;
@@ -184,7 +184,7 @@ public sealed class TransitCircle : Building,IRenameable
             TravelArrival.Jump(caravan,target,!gathering);
         }
         Hold.CleanUpLoadingVars(Map);
-        CombatFeedback.Play(BattleCue.Dash,DrawPos,Map);
+        SpellBursts.CircleAt(Map,Position,closing:true);
         charged=false;
         if(!bound)Destroy();
         return true;
@@ -261,7 +261,7 @@ public sealed class InscribeDriver : JobDriver
             c.Inscribe(bind);
             if(bind)seal.bound=true;
             else seal.charged=true;
-            CombatFeedback.Play(BattleCue.Raise,seal.DrawPos,seal.Map);
+            SpellBursts.CircleAt(seal.Map,seal.Position);
         };
         finish.defaultCompleteMode=ToilCompleteMode.Instant;
         yield return finish;

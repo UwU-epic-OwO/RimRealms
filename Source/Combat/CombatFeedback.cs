@@ -21,7 +21,7 @@ public sealed partial class OriginComp
     }
 }
 
-internal enum BattleCue { Focus,Kindle,Cast,Impact,Raise,Block,Break,Guard,Parry,Strike,Dash,Grace,Heal,Fury,Haste,Release,Frost,Storm,Venom,Forge,Creation,Freeze,Resume,Detonate,Curse,Prism,Ray,Refraction,IceDouble,ClockTick,ClockTock,Thunder,Drone,Reap,Vision,Exhale,Gale,FireStorm,Descent,FlameStrike,Dawn,Sunburst,Infall,Bombardment,Slip,Bind,Turn,Ambush,Hammer,Roar,Flurry }
+internal enum BattleCue { Focus,Kindle,Cast,Impact,Raise,Block,Break,Guard,Parry,Strike,Dash,Grace,Heal,Fury,Haste,Release,Frost,Storm,Venom,Forge,Creation,Freeze,Resume,Detonate,Curse,Prism,Ray,Refraction,IceDouble,ClockTick,ClockTock,Thunder,Drone,Reap,Vision,Exhale,Gale,FireStorm,Descent,FlameStrike,Dawn,Sunburst,Infall,Bombardment,Slip,Bind,Turn,Ambush,Hammer,Roar,Flurry,Unfold,Glimpse,Undertone,Temper,MeteorShard }
 
 // No gameplay timers or charges live here. Each cue uses Core assets, including on a DLC-free install.
 internal static class CombatFeedback
@@ -29,6 +29,10 @@ internal static class CombatFeedback
     static readonly Color Ice=new(.25f,.84f,1f),Gold=new(1f,.78f,.24f),Ember=new(1f,.29f,.05f),
         Mint=new(.22f,1f,.65f),Violet=new(.71f,.5f,1f);
     internal static (string sound,Color tint,float size,int sparks,float volume,float pitch) Style(BattleCue cue)=>cue switch {
+        BattleCue.Unfold=>("RimRealms_Unfold",Violet,0,0,1,1),
+        BattleCue.Glimpse=>("RimRealms_Glimpse",Gold,0,0,1,1),
+        BattleCue.Undertone=>("RimRealms_Undertone",Mint,0,0,1,1),
+        BattleCue.Temper=>("RimRealms_Temper",Ice,0,0,1,1),
         BattleCue.Gale=>("RimRealms_Gale",Gold,0,0,1f,1f),
         BattleCue.FireStorm=>("RimRealms_FireStorm",Gold,0,0,1f,1f),
         BattleCue.Descent=>("RimRealms_Descent",Gold,0,0,1f,1f),
@@ -56,6 +60,7 @@ internal static class CombatFeedback
         BattleCue.Roar=>("RimRealms_Roar",Ember,0,0,1f,1f),
         BattleCue.Flurry=>("RimRealms_Flurry",Mint,0,0,1f,1f),
         BattleCue.Infall=>("RimRealms_Infall",Ember,0,0,1f,1f),
+        BattleCue.MeteorShard=>("RimRealms_MeteorShard",Ember,0,0,1f,1f),
         BattleCue.Bombardment=>("RimRealms_Bombardment",Ember,0,0,1f,1f),
         BattleCue.Detonate=>("Explosion_Bomb",Ember,3.6f,23,.88f,.72f),
         BattleCue.Curse=>("Power_OffSmall",new Color(.83f,.27f,.93f),1.25f,8,.56f,.74f),
@@ -64,8 +69,8 @@ internal static class CombatFeedback
         BattleCue.Frost=>("EnergyShield_Reset",Ice,1.15f,10,.57f,1.18f),
         BattleCue.Storm=>("EnergyShield_Broken",Violet,1.35f,13,.65f,1.2f),
         BattleCue.Venom=>("FireSpew_Resolve",new Color(.57f,.95f,.23f),1.12f,9,.54f,.75f),
-        BattleCue.Release=>("Power_OffSmall",Violet,.6f,3,.32f,.83f),
-        BattleCue.Focus=>("Power_OnSmall",Violet,.8f,6,.32f,1.25f),
+        BattleCue.Release=>("RimRealms_Unravel",Violet,.6f,3,1f,1f),
+        BattleCue.Focus=>("RimRealms_Gather",Violet,.6f,3,1f,1f),
         BattleCue.Kindle=>("Power_OnSmall",Ember,.85f,7,.34f,.86f),
         BattleCue.Cast=>("FireSpew_Resolve",Ember,1.55f,8,.69f,1.14f),
         BattleCue.Impact=>("Explosion_Flame",Ember,1.8f,10,.42f,1.32f),
@@ -112,7 +117,7 @@ internal static class CombatFeedback
             if(audible && DefDatabase<SoundDef>.GetNamedSilentFail(s.sound) is SoundDef sound){
                 var info=SoundInfo.InMap(new TargetInfo(pos.ToIntVec3(),map));
                 info.volumeFactor=s.volume;
-                info.pitchFactor=s.pitch;
+                info.pitchFactor=cue==BattleCue.MeteorShard ? .82f+.055f*((pos.ToIntVec3().x*5+pos.ToIntVec3().z*3)%8) : s.pitch;
                 if(cue is not (BattleCue.Focus or BattleCue.Release))SoundSequence++;
                 sound.PlayOneShot(info);
             }

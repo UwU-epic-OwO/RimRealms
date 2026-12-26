@@ -49,5 +49,6 @@ def cue(name, length):
     subprocess.run(['ffmpeg','-loglevel','error','-y','-f','f32le','-ar',str(RATE),'-ac','1','-i','pipe:0',
                     '-c:a','libvorbis','-q:a','5',str(dest)],input=samples.tobytes(),check=True)
 if __name__=='__main__':
-    for n,d in [('Gale',.9),('FireStorm',2.15),('Descent',1.45),('FlameStrike',1.86),('Dawn',1.6),('Sunburst',2.24)]:
+    # At normal speed the 60/120-tick casts finish inside the last 77 ms of fade.
+    for n,d in [('Gale',1.04),('FireStorm',2.15),('Descent',2.04),('FlameStrike',1.86),('Dawn',2.04),('Sunburst',2.24)]:
         cue(n,d)

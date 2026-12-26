@@ -16,7 +16,7 @@ public sealed partial class SummonedPawn
         "RimRealms_Aberration"=>"aberration", _=>null
     };
 
-    internal static SummonedPawn BindSpirit(Pawn caster,string id,IntVec3 cell,bool primal=false){
+    internal static SummonedPawn BindSpirit(Pawn caster,string id,IntVec3 cell,bool primal=false,bool audible=true){
         var pawn=Create(caster,id=="dragon"?Skywyrm:id=="beast"?SpiritWolf:id=="celestial"?Seraph:id=="fiend"?Hound:id=="construct"?BrassBody:"RimRealms_"+id.CapitalizeFirst());
         string title=id switch{"dragon"=>"Drake","simulacrum"=>"Echo","steed"=>"Steed","phantom"=>"Phantom","insect"=>"Scarab","beast"=>"Wolf","construct"=>"Guardian","fiend"=>"Fiend","aberration"=>"Watcher",_=>"Seraph"};
         pawn.Name=new NameSingle(title+" "+(pawn.thingIDNumber%1000));
@@ -31,7 +31,7 @@ public sealed partial class SummonedPawn
         }
         GenSpawn.Spawn(pawn,cell,caster.Map);
         if(id=="simulacrum")pawn.GetComp<OriginComp>().Imprint(caster.GetComp<OriginComp>());
-        CombatFeedback.Play(id=="simulacrum"?BattleCue.IceDouble:BattleCue.Grace,pawn.DrawPos,pawn.Map,true);
+        SpellBursts.Manifest(pawn,id,audible:audible);
         return pawn;
     }
 }

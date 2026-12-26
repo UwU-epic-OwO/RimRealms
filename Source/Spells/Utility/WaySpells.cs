@@ -138,20 +138,21 @@ public sealed partial class OriginComp
         if(id=="refugePlane"){
             foreach(var p in WayGroup(id).Append(Caster)){
                 if(p.GetComp<OriginComp>() is not OriginComp target || p.stances?.stunner==null)continue;
+                bool visible=SpellBursts.VisibleTraveller(p);
                 p.stances.stunner.StunFor(720,Caster,false,false);
                 target.phaseEnd=Math.Max(target.phaseEnd,PowerTick+720);
                 target.CancelEnemyAim();
-                CombatFeedback.Play(BattleCue.Dash,p.DrawPos,map);
+                if(visible)SpellBursts.PhaseOut(map,p.Position,p==Caster);
             }
             return;
         }
         if(id=="greatGate"){
-            Transport(cell.GetFirstPawn(map),Arrivals(Caster.Position,1.5f,false).First());
+            TravelBySpell(id,cell.GetFirstPawn(map),Arrivals(Caster.Position,1.5f,false).First());
             return;
         }
         if(id is "instantSummons" or "telekinesis"){
             if(id=="telekinesis" && cell.GetFirstPawn(map) is Pawn ally){
-                Transport(ally,Arrivals(Caster.Position,1.5f,false).First());
+                TravelBySpell(id,ally,Arrivals(Caster.Position,1.5f,false).First());
                 return;
             }
             var item=WayParcel(id,cell);
@@ -161,7 +162,7 @@ public sealed partial class OriginComp
                 GenSpawn.Spawn(item,cell,map);
                 return;
             }
-            CombatFeedback.Play(BattleCue.Dash,landing.ToVector3Shifted(),map);
+            SpellBursts.Cross(map,cell,landing,id,true);
             return;
         }
         if(id is "viaPlants" or "recallWord" or "planarShift"){
@@ -169,10 +170,10 @@ public sealed partial class OriginComp
             if(group.Length>0){
                 var landings=PartyLandings(group,cell);
                 if(landings==null)return;
-                for(int i=0;i<group.Length;i++)Transport(group[i],landings[i]);
+                for(int i=0;i<group.Length;i++)TravelBySpell(id,group[i],landings[i],audible:false);
             }
         }
-        Transport(Caster,cell);
+        TravelBySpell(id,Caster,cell);
         if(id=="ropeTrick"){
             ropeEnd=PowerTick+1800;
             ropeCell=cell;

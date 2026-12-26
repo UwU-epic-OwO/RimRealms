@@ -53,7 +53,7 @@ public sealed partial class SpellBursts
         for(int i=0;i<12;i++){
             float a=spin+i*30;
             float len=size*(i%3==0?1.16f:.7f);
-            Stamp(p+Vector3Utility.FromAngleFlat(a)*(.53f*len),Radiance.Ray,size*.13f,len,a);
+            Stamp(p+Facing(a)*(.53f*len),Radiance.Ray,size*.13f,len,a);
         }
     }
     internal static void Gather(AreaRule rule,Map map,IntVec3 cell,int remaining){

@@ -24,4 +24,16 @@
       </li>
     </subSounds>
   </SoundDef>
+  <SoundDef>
+    <defName>RimRealms_MeteorShard</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>5</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>RimRealms/MeteorShard</clipPath></li></grains>
+        <volumeRange>23~23</volumeRange>
+        <distRange>0~60</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
 </Defs>

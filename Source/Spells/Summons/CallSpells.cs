@@ -54,8 +54,9 @@ public sealed partial class OriginComp
     void CastCall(string id,IntVec3 cell,int rank){
         if(!CallAim(id,cell))return;
         if(id=="planarBinding"){
-            ((SummonedPawn)cell.GetFirstPawn(Caster.Map)).ExtendCall(300000);
-            CombatFeedback.Play(BattleCue.Grace,cell.ToVector3Shifted(),Caster.Map);
+            var bound=(SummonedPawn)cell.GetFirstPawn(Caster.Map);
+            bound.ExtendCall(300000);
+            SpellBursts.Manifest(bound,id);
             return;
         }
         var steel=id=="animateObjects"?AnimationSteel(cell):null;

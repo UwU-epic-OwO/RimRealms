@@ -47,13 +47,13 @@ public sealed partial class SpellBursts
             Stamp(p,Ink.Halo,2.5f*rise,1.19f*rise,8*fade);
             for(int i=0;i<5;i++){
                 float a=72*i+18*t;
-                Stamp(p+Vector3Utility.FromAngleFlat(a)*(1.4f-t*.87f)*t*2,Ink.Gold,.18f*fade,.93f*fade,a);
+                Stamp(p+Facing(a)*(1.4f-t*.87f)*t*2,Ink.Gold,.18f*fade,.93f*fade,a);
             }
         }else if(part.Type==Kind.Wither){
             // Reverse the motion for a necrotic hit. Three sickles draw inward.
             for(int i=0;i<3;i++){
                 float a=i*120+116*t;
-                Stamp(p+Vector3Utility.FromAngleFlat(a)*(1.32f*fade),Ink.Sickle,.57f*rise,1.02f*rise,a+60);
+                Stamp(p+Facing(a)*(1.32f*fade),Ink.Sickle,.57f*rise,1.02f*rise,a+60);
             }
         }else{
             for(int side=-1;side<=1;side+=2){

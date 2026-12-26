@@ -14,40 +14,124 @@ public sealed partial class OriginComp
 {
     // Never expose an invisible attacker by drawing a line back to them.
     internal bool ShowMotion=>VisibleStatus && !Veiled && !HiddenFromSearch;
-    void Respond(Motion kind,Thing source=null,bool audible=true)=>SpellBursts.MotionAt(kind,Caster,source,audible);
+    void Respond(Motion kind,Thing source=null,bool audible=true,bool glancing=false)=>
+        SpellBursts.MotionAt(kind,Caster,source,audible,glancing);
     void Contact(Motion kind,Pawn victim)=>SpellBursts.MotionAt(kind,victim,Caster);
+    void MartialLabel(string text){
+        if(!ShowMotion || WorldRendererUtility.WorldRendered ||
+           !Find.CameraDriver.CurrentViewRect.ExpandedBy(1).Contains(Caster.Position))return;
+        Caster.Map.GetComponent<SpellBursts>().Caption(Caster,DisplayText.Get(text));
+    }
 }
 
 public sealed partial class SpellBursts
 {
+    // Arrange short combat messages in screen space. World-space motes overlap
+    // at low zoom, and their independent drift can cross even at high zoom.
+    const int CaptionLimit=24, CaptionTicks=84;
+    readonly record struct Note(Pawn Subject,Vector3 Position,string Text,int Tick);
+    readonly List<Note> notes=new();
+    Rect[] occupied;
+
+    internal void Caption(Pawn pawn,string text){
+        int now=GenTicks.TicksGame;
+        for(int i=notes.Count-1;i>=0 && now-notes[i].Tick<=6;i--)
+            if(notes[i].Subject==pawn && notes[i].Text==text)return;
+        if(notes.Count==CaptionLimit)notes.RemoveAt(0);
+        notes.Add(new(pawn,pawn.DrawPos,text,now));
+    }
+
+    static bool PlaceCaption(Rect[] used,int count,ref Rect cell){
+        // Newest beside the pawn. Lift older labels up to three rows.
+        for(int row=0;row<4 && cell.y>=0;row++){
+            int j=0;
+            while(j<count && !used[j].Overlaps(cell))j++;
+            if(j==count){used[count]=cell;return true;}
+            cell.y-=cell.height+1;
+        }
+        return false;
+    }
+
+    public override void MapComponentOnGUI(){
+        if(notes.Count==0 || map!=Find.CurrentMap || WorldRendererUtility.WorldRendered ||
+            Event.current.type!=EventType.Repaint)return;
+        var font=Text.Font;
+        var anchor=Text.Anchor;
+        var color=GUI.color;
+        try{
+            Text.Font=GameFont.Tiny;
+            Text.Anchor=TextAnchor.MiddleCenter;
+            int count=0;
+            occupied??=new Rect[CaptionLimit];
+            for(int i=notes.Count-1;i>=0;i--){
+                var n=notes[i];
+                int age=GenTicks.TicksGame-n.Tick;
+                if(age<0 || age>=CaptionTicks || n.Subject.Map!=map ||
+                    n.Subject.GetComp<OriginComp>()?.ShowMotion!=true || n.Position.ToIntVec3().Fogged(map))continue;
+                var point=UI.MapToUIPosition(n.Position);
+                if(point.x<0 || point.x>UI.screenWidth || point.y<0 || point.y>UI.screenHeight)continue;
+                var size=Text.CalcSize(n.Text);
+                float width=size.x+8,height=size.y+2;
+                var r=new Rect(Mathf.Clamp(point.x-width*.5f,0,UI.screenWidth-width),
+                    point.y-height-22-age*.12f,width,height);
+                if(!PlaceCaption(occupied,count,ref r))continue;
+                count++;
+                float alpha=Mathf.Clamp01((CaptionTicks-age)/30f);
+                Widgets.DrawBoxSolid(r,new Color(.05f,.04f,.03f,.68f*alpha));
+                GUI.color=new Color(1,.95f,.82f,alpha);
+                Widgets.Label(r,n.Text);
+                GUI.color=color;
+            }
+        }finally{Text.Font=font;Text.Anchor=anchor;GUI.color=color;}
+    }
+
     // An event marks an exchange, not a second damage event. It owns no jobs,
     // saved deadlines or pawn offsets. Pause freezes the motion on its current frame.
-    readonly record struct Exchange(Motion Kind,Pawn Pawn,Vector3 Point,float Angle,int Tick,int Life);
+    readonly record struct Exchange(Motion Kind,Pawn Pawn,Vector3 Point,float Angle,int Tick,int Life,bool Audible,bool Glancing);
     readonly List<Exchange> exchanges=new();
     internal int LiveExchanges=>exchanges.Count;
 
-    internal static void MotionAt(Motion kind,Pawn subject,Thing other=null,bool audible=true){
+    // AngleFlat, pawn rotations and Stamp use north as zero yaw. Verse's
+    // FromAngleFlat uses east as zero, so convert before placing accents.
+    internal static Vector3 Facing(float yaw)=>Vector3Utility.FromAngleFlat(yaw-90f);
+
+    // Keep a slot for a defensive response in a crowded melee. Suppressing
+    // an accent never suppresses a different rider's shape on the same hit.
+    bool AcceptExchange(Motion kind,Pawn subject,int now,ref bool audible){
+        if(exchanges.Count>=48)return false;
+        var point=subject.DrawPos;
+        int heard=0,nearby=0;
+        for(int i=exchanges.Count-1;i>=0;i--){
+            var recent=exchanges[i];
+            int age=now-recent.Tick;
+            if(age>8)break;
+            if(age<0)continue;
+            if(recent.Pawn==subject && recent.Kind==kind && age<=6)return false;
+            if(!recent.Audible)continue;
+            if(age==0 && recent.Pawn==subject)audible=false;
+            if((recent.Point-point).sqrMagnitude<=25f)nearby++;
+            heard++;
+        }
+        bool defense=kind is Motion.Bind or Motion.Turn or Motion.Slip;
+        if(heard>=(defense?4:3) || nearby>=(defense?3:2))audible=false;
+        return true;
+    }
+
+    internal static void MotionAt(Motion kind,Pawn subject,Thing other=null,bool audible=true,bool glancing=false){
         if(subject?.Spawned!=true || subject.Map!=Find.CurrentMap || WorldRendererUtility.WorldRendered ||
            subject.GetComp<OriginComp>()?.ShowMotion!=true ||
            !Find.CameraDriver.CurrentViewRect.ExpandedBy(2).Contains(subject.Position))return;
         var map=subject.Map;
         var fx=map.GetComponent<SpellBursts>();
         int now=GenTicks.TicksGame;
-        for(int i=fx.exchanges.Count-1;i>=0;i--){
-            var recent=fx.exchanges[i];
-            if(now-recent.Tick>6)break;
-            if(recent.Pawn==subject && recent.Kind==kind)return;
-            // Multiple riders on one weapon impact share the first accent.
-            if(recent.Tick==now && recent.Pawn==subject)audible=false;
-        }
-        if(fx.exchanges.Count>=48)return;
+        if(!fx.AcceptExchange(kind,subject,now,ref audible))return;
         bool known=other!=null && other.Spawned && other.Map==map && !other.Position.Fogged(map) &&
             (other is not Pawn p || p.GetComp<OriginComp>()?.ShowMotion==true);
         var pos=subject.DrawPos;
         float angle=known && other.Position!=subject.Position?(other.DrawPos-pos).AngleFlat():subject.Rotation.AsAngle;
         int life=kind switch{Motion.Fury=>49,Motion.Palm=>42,Motion.Flurry=>23,
             Motion.Thrust or Motion.Frenzy or Motion.Counter=>16,Motion.Radiant=>21,_=>29};
-        fx.exchanges.Add(new(kind,subject,pos,angle,now,life));
+        fx.exchanges.Add(new(kind,subject,pos,angle,now,life,audible,glancing));
         if(!audible)return;
         var cue=kind switch{
             Motion.Slip or Motion.Thrust=>BattleCue.Slip,
@@ -79,8 +163,12 @@ public sealed partial class SpellBursts
     }
 
     void DrawExchanges(bool visible){
-        if(exchanges.Count==0)return;
+        if(exchanges.Count==0 && notes.Count==0)return;
         int now=GenTicks.TicksGame;
+        for(int i=notes.Count-1;i>=0;i--){
+            int age=now-notes[i].Tick;
+            if(age<0 || age>=CaptionTicks || notes[i].Subject.Map!=map)notes.RemoveAt(i);
+        }
         for(int i=exchanges.Count-1;i>=0;i--){
             var e=exchanges[i];
             int age=now-e.Tick;
@@ -88,11 +176,17 @@ public sealed partial class SpellBursts
                 exchanges.RemoveAt(i);
                 continue;
             }
-            if(!visible || !Find.CameraDriver.CurrentViewRect.ExpandedBy(2).Contains(e.Point.ToIntVec3()) ||
-                e.Point.ToIntVec3().Fogged(map) || e.Pawn.GetComp<OriginComp>() is not OriginComp comp || !comp.ShowMotion)continue;
+            if(!visible)continue;
+            var cell=e.Point.ToIntVec3();
+            if(!cell.InBounds(map) || cell.Fogged(map) || e.Pawn.GetComp<OriginComp>() is not OriginComp comp ||
+                !comp.ShowMotion || (e.Pawn.DrawPos-e.Point).sqrMagnitude>6.25f){
+                exchanges.RemoveAt(i);
+                continue;
+            }
+            if(!Find.CameraDriver.CurrentViewRect.ExpandedBy(2).Contains(cell))continue;
             float t=(float)age/e.Life, fade=1-t, pop=Mathf.Sin(Mathf.PI*Mathf.Pow(t,.67f));
             float a=e.Angle;
-            var axis=Vector3Utility.FromAngleFlat(a);
+            var axis=Facing(a);
             var side=new Vector3(axis.z,0,-axis.x);
             var pt=e.Point;
             pt.y=AltitudeLayer.MoteOverhead.AltitudeFor();
@@ -124,10 +218,15 @@ public sealed partial class SpellBursts
                         Stamp(guard+side*t,Steel.Wind,2.12f*fade,1.09f*fade,a+145+93*t);
                         Stamp(guard+side*t*.8f,Steel.Wind,1.69f*fade,.7f*fade,a+180+93*t);
                     }
-                    Stamp(guard,parry?Ink.Gold:Ink.Speed,1.35f*fade,1.35f*fade);
+                    // A broken arc with an inward streak means some damage
+                    // passed the guard. A full stop fans sparks outwards.
+                    float flash=(e.Glancing?.76f:1.35f)*fade;
+                    Stamp(guard,parry?Ink.Gold:Ink.Speed,flash,flash);
+                    if(e.Glancing)Stamp(guard-axis*(1.3f*t),Steel.EdgeLight,.39f*fade,1.45f*fade,a);
                     for(int k=-3;k<=3;k++){
+                        if(e.Glancing && k>0)continue;
                         float b=a+k*29;
-                        Stamp(guard+Vector3Utility.FromAngleFlat(b)*(1.55f*(1-fade*fade)),parry?Ink.Gold:Ink.Speed,.16f*fade,.65f*fade,b);
+                        Stamp(guard+Facing(b)*(1.55f*(1-fade*fade)),parry?Ink.Gold:Ink.Speed,.16f*fade,.65f*fade,b);
                     }
                     break;
                 case Motion.Fury:
@@ -136,7 +235,7 @@ public sealed partial class SpellBursts
                     float radius=(rage?1.26f:.91f)*(1-fade*fade*fade);
                     for(int k=0;k<8;k++){
                         float b=45*k+13;
-                        var pos=pt+Vector3Utility.FromAngleFlat(b)*radius;
+                        var pos=pt+Facing(b)*radius;
                         if(rage)pos.z+=t*.68f;
                         Stamp(pos,Ink.Rage,.49f*fade,(k%2==0?1.2f:.8f)*fade,rage?15-k*4:b);
                     }
@@ -154,7 +253,7 @@ public sealed partial class SpellBursts
                     bool palm=e.Kind==Motion.Palm;
                     for(int k=0;k<3;k++){
                         float b=120*k+t*130;
-                        Stamp(pt+Vector3Utility.FromAngleFlat(b)*(palm?1.22f*fade:.78f),palm?Steel.Ghost:Steel.Blade,
+                        Stamp(pt+Facing(b)*(palm?1.22f*fade:.78f),palm?Steel.Ghost:Steel.Blade,
                             1.43f*fade,.7f*fade,b+180);
                     }
                     if(palm)Stamp(pt,Ink.Daze,1.26f*pop,1.26f*pop);
@@ -175,7 +274,7 @@ public sealed partial class SpellBursts
                     var contact=pt+axis*.29f;
                     for(int k=0;k<5;k++){
                         float b=holy?72*k+18:a+110+35*k;
-                        var spark=contact+Vector3Utility.FromAngleFlat(b)*(.17f+.64f*(1-fade*fade));
+                        var spark=contact+Facing(b)*(.17f+.64f*(1-fade*fade));
                         Stamp(spark,holy?Ink.Gold:Ink.Rage,.21f*fade,.86f*fade,b);
                     }
                     if(holy)Stamp(contact,Ink.Halo,1.28f*pop,1.28f*pop,a+95*t);

@@ -11,6 +11,8 @@ public sealed partial class OriginComp
         var field=focusField;
         focusField=null;
         if(field?.id!="gate")return;
+        if(Caster.Spawned && field.entrance?.Spawned==true && field.exit?.Spawned==true)
+            SpellBursts.GatePair(Caster.Map,field.entrance.Position,field.exit.Position,closing:true);
         if(field.entrance?.Spawned==true)field.entrance.Destroy();
         if(field.exit?.Spawned==true)field.exit.Destroy();
     }
@@ -40,7 +42,7 @@ public sealed partial class OriginComp
         if(!MayEnter(portal,pawn) || pawn.Position!=portal.Position)return false;
         var destination=GateExit(focusField,pawn);
         if(!destination.IsValid)return false;
-        Transport(pawn,destination,false);
+        TravelBySpell("gate",pawn,destination,endJob:false);
         return true;
     }
 }

@@ -37,6 +37,16 @@ public sealed partial class OriginComp
         DragonRiding.Teleport(p,landing,endJob);
         CombatFeedback.Play(BattleCue.Dash,p.DrawPos,p.Map);
     }
+    // Martial shoves and pulls also use Transport. Only an actual spell crossing
+    // leaves portal marks. A group shares the primary traveller's sound.
+    static void TravelBySpell(string id,Pawn p,IntVec3 landing,bool audible=true,bool endJob=true){
+        var map=p.Map;
+        var from=p.Position;
+        bool visible=SpellBursts.VisibleTraveller(p);
+        DragonRiding.Teleport(p,landing,endJob);
+        if(visible && p.Map==map && SpellBursts.VisibleTraveller(p))
+            SpellBursts.Cross(map,from,p.Position,id,audible);
+    }
     IntVec3 GateExit(SpellField gate,Pawn p){
         if(gate==null || gate!=focusField || gate.id!="gate" || !Ready || PowerTick>=gate.end ||
             !Friendly(p) || p.TryGetComp<OriginComp>()?.CastingSpell==true)return IntVec3.Invalid;
@@ -51,7 +61,7 @@ public sealed partial class OriginComp
     bool Traverse(SpellField gate,Pawn p){
         var exit=GateExit(gate,p);
         if(!exit.IsValid)return false;
-        Transport(p,exit);
+        TravelBySpell("gate",p,exit);
         return true;
     }
     CombatAction GateCommand(SpellField gate)=>new CombatAction{

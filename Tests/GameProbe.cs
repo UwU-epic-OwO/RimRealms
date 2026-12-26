@@ -120,6 +120,18 @@ public sealed partial class GameProbe : GameComponent
         void Check(bool ok,string name){if(!ok) throw new Exception(name);Report("OK "+name);}
         void Shot(string name)=>UnityEngine.ScreenCapture.CaptureScreenshot(Path.Combine(dir,name+".png"));
         bool reload=GenCommandLine.CommandLineArgPassed("rimdndreload");
+        if(GenCommandLine.CommandLineArgPassed("rrmeteors")){
+            Find.TickManager.Pause();
+            if(++frames==15){
+                try{
+                    Find.CurrentMap.GetComponent<MeteorFlights>().ProbeFlight(reload,Check);
+                    if(!reload)GameDataSaveLoader.SaveGame("InFlight");
+                    Report("Meteor "+(reload?"reload":"save")+" complete");
+                }catch(Exception e){Report("METEOR FAIL "+e);}
+            }
+            if(frames==33)UnityEngine.Application.Quit();
+            return;
+        }
         if(GenCommandLine.CommandLineArgPassed("rrmartialav")){
             try{MartialFrames(Check,Report,Shot);}catch(Exception e){Report("MOTION FAIL "+e);UnityEngine.Application.Quit();}
             return;
@@ -149,7 +161,7 @@ public sealed partial class GameProbe : GameComponent
             if(frames==30)UnityEngine.Application.Quit();
             return;
         }
-        if(GenCommandLine.CommandLineArgPassed("rrpilot") || GenCommandLine.CommandLineArgPassed("rrgeometry")){
+        if(GenCommandLine.CommandLineArgPassed("rrpilot") || GenCommandLine.CommandLineArgPassed("rrgeometry") || GenCommandLine.CommandLineArgPassed("rrfields")){
             try{PilotFrame(Check,Report,Shot);}catch(Exception e){Report("PILOT FAIL "+e);UnityEngine.Application.Quit();}
             return;
         }
@@ -184,6 +196,7 @@ public sealed partial class GameProbe : GameComponent
                     c.ProbeTargetingRules(Check);
                     c.ProbeGroundTargetingAndIgnition(Check);
                     c.ProbeSurgeFix(Check);
+                    c.ProbePassages(Check);
                     Report("Polish fixes complete");
                 }catch(Exception e){Report("POLISH FAIL "+e);}
             }

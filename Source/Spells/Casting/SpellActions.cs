@@ -296,19 +296,11 @@ public sealed partial class OriginComp
         var id=spells.cast;
         // A suppressed cue on a concealed target must stay suppressed. Snapshot
         // visibility before release, as a lethal hit can despawn the recipient.
-        var fallback=SpellBursts.PrayerAt(spells.target is {Spawned:true} recipient?recipient:Caster);
-        int sound=CombatFeedback.SoundSequence;
+        var fallback=ReleasePoint();
+        int rank=spells.rank, sound=CombatFeedback.SoundSequence;
         if(!ResolveSpellEffect())return false;
-        // Use one release cue when the effect had only silent flecks or text.
-        if(sound==CombatFeedback.SoundSequence && fallback.Map!=null){
-            var cue=id switch{
-                "unseen" or "familiar" or "earth" or "fey" or "wish"=>BattleCue.Creation,
-                "chill"=>BattleCue.Frost,"magicJar" or "drain" or "blight"=>BattleCue.Curse,
-                "rebuke"=>BattleCue.Ray,_ when WeaponStrike(id)=>BattleCue.Strike,
-                _=>BattleCue.Cast
-            };
-            CombatFeedback.Play(cue,fallback.Position,fallback.Map);
-        }
+        // A school sign confirms release only. A bespoke impact or save owns its cue.
+        if(sound==CombatFeedback.SoundSequence)SpellBursts.FinishSign(id,rank,fallback);
         return true;
     }
     bool ResolveSpellEffect()

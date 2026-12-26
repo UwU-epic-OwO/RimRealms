@@ -61,7 +61,7 @@ public sealed partial class SpellBursts
             var cell=area.Cells[j];
             float d=area.Center.DistanceTo(cell);
             if(d>reach+.64f || d<.1f)continue;
-            float wave=Mathf.Clamp01(1-Mathf.Abs(reach-d)*.87f);
+            float wave=Mathf.Clamp01(1-Mathf.Abs(reach-d)*.87f)*Mathf.Clamp01((38-age)/23f);
             if(wave==0 && (busy || j%3!=0))continue;
             var q=At(cell);
             float angle=(q-center).AngleFlat();
@@ -74,7 +74,7 @@ public sealed partial class SpellBursts
             q.x+=.34f*Mathf.Sin(seed)+.08f*lean;
             q.z+=.39f*Mathf.Cos(seed*1.49f);
             float flicker=.72f+.28f*Mathf.Sin(seed*2.4f+age*.21f);
-            float heat=fade*(.88f+.29f*Mathf.Sin(seed*.79f));
+            float heat=fade*fade*(.88f+.29f*Mathf.Sin(seed*.79f));
             Stamp(q,Art.Flame,1.43f*heat,3.15f*heat*flicker,30*lean);
             Stamp(q+Vector3.forward*(3.2f*(1-fade)*flicker),Ink.Gold,.25f*heat,.75f*heat,angle);
         }

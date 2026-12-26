@@ -9,7 +9,10 @@ public sealed partial class GameProbe
 {
     IntVec3 pilotSite;
     Pawn pilotCaster;
-    readonly string[] pilotIds={"fireStorm","strike","sun","meteorSwarm"};
+    IntVec3 pilotLanding;
+    readonly string[] pilotIds=GenCommandLine.CommandLineArgPassed("rrfields")
+        ?new[]{"daggers","web","tentacles","cloudkill","wallFire","sleetStorm","meteorSwarm","misty"}
+        :new[]{"fireStorm","strike","sun","meteorSwarm"};
     void PilotFrame(Action<bool,string> check,Action<string> report,Action<string> shot){
         var map=Find.CurrentMap;
         Find.TickManager.Pause();
@@ -36,6 +39,7 @@ public sealed partial class GameProbe
             var origin=pilotCaster.GetComp<OriginComp>();
             origin.TestAreas(pilotSite,check);
             if(geometry){
+                map.GetComponent<SpellBursts>().CheckSchoolSigns(check);
                 origin.ProbeBlastGeometry(check);
                 origin.ProbeStrikeGeometry(check);
                 origin.ProbeZoneGeometry(check);
@@ -59,11 +63,19 @@ public sealed partial class GameProbe
         string id=pilotIds[index];
         if(frame==0){
             foreach(var fire in map.listerThings.ThingsOfDef(ThingDefOf.Fire).ToArray())fire.Destroy();
-            comp.PilotStart(id,pilotSite,check,report);
+            // The clearing can be occupied again after seven live casts.
+            pilotLanding=id=="misty"
+                ?GenRadial.RadialCellsAround(pilotSite,3,true).First(c=>c.Standable(map) && c.GetFirstPawn(map)==null &&
+                    !c.ContainsStaticFire(map) && pilotCaster.Position.InHorDistOf(c,12) && GenSight.LineOfSight(pilotCaster.Position,c,map))
+                :pilotSite;
+            comp.PilotStart(id,pilotLanding,check,report);
         }else{
             for(int i=0;i<3;i++)Find.TickManager.DoSingleTick();
         }
-        if(frame==90)check(!comp.CastingSpell && comp.PilotPaid(id),"Released "+id);
+        if(frame==90){
+            check(!comp.CastingSpell && comp.PilotPaid(id),"Released "+id);
+            if(id=="misty")check(pilotCaster.Position==pilotLanding,"Caster arrived on the chosen Misty Step cell");
+        }
         if(GenCommandLine.CommandLineArgPassed("rrclip") || frame%5==0)shot(id+frame.ToString("D3"));
     }
 }
@@ -111,7 +123,8 @@ public sealed partial class OriginComp
     }
     internal bool PilotPaid(string id)=>divineReady?.ContainsKey(id)==true;
     internal void PilotStart(string id,IntVec3 cell,Action<bool,string> check,Action<string> report){
-        build=AdventurerDraft(id=="meteorSwarm"?PathClass.Wizard:PathClass.Cleric,20,false,GeneratedScores().Scores);
+        if(GenCommandLine.CommandLineArgPassed("rrfields"))EndConcentration();
+        build=AdventurerDraft(id is "fireStorm" or "strike" or "sun"?PathClass.Cleric:PathClass.Wizard,20,false,GeneratedScores().Scores);
         usedCharges=null;spells=new SpellState();divineReady=null;toLearn=new();policies=new();
         unprepared=new(Pages.Select(p=>p.id));Invalidate();Caster.stances.SetStance(new Stance_Mobile());ResetPreparation();
         int i=SpellLists.Index(id),rank=Pages[i].rank;
@@ -120,5 +133,27 @@ public sealed partial class OriginComp
         bool started=StrikeGroundCast(id)?BeginSpell(id,rank,aimCell:cell):BeginGround(id,rank,cell);
         check(started,"Begin "+id+(started?"":" "+CastProblem(id,rank)));
         report(id+" warmup "+(spells.release-PowerTick));
+    }
+}
+
+public sealed partial class SpellBursts
+{
+    internal void CheckSchoolSigns(Action<bool,string> check){
+        var schools=OriginComp.Pages.Select(p=>p.school).Distinct().ToArray();
+        check(schools.Length==8 && schools.Select(Seal).Distinct().Count()==8 && schools.All(s=>Seal(s)>=0),
+            "Each school owns a distinct casting sign");
+        foreach(var cue in new[]{BattleCue.Unfold,BattleCue.Temper,BattleCue.Glimpse,BattleCue.Undertone,BattleCue.Focus,BattleCue.Release})
+            check(DefDatabase<SoundDef>.GetNamedSilentFail(CombatFeedback.Style(cue).sound)!=null,"School sound "+cue);
+        int before=CombatFeedback.SoundSequence;
+        FinishSign("invisibility",2,default);
+        check(before==CombatFeedback.SoundSequence && releases.Count==0,"Unseen release has no fallback");
+        foreach(var page in OriginComp.Pages){
+            checkSchool(page.id,page.school);
+        }
+        void checkSchool(string id,string school){
+            if(OriginComp.SchoolOf(id)!=school || ResolutionCue(id,school)==BattleCue.Cast)
+                throw new Exception("Incorrect fire fallback or school for "+id);
+        }
+        check(true,"Every spell resolves to its registered school without the Fire Bolt fallback");
     }
 }

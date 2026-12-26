@@ -59,6 +59,7 @@ internal static class TravelArrival
             if(cells.Count<caravan.PawnsListForReading.Count)continue;
             int next=0;
             CaravanEnterMapUtility.Enter(caravan,map,p=>cells[next++],unload);
+            if(next>0)SpellBursts.CircleAt(map,building.Position);
             return;
         }
         CaravanEnterMapUtility.Enter(caravan,map,CaravanEnterMode.Edge,unload);

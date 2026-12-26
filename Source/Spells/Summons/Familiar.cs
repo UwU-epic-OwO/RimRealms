@@ -46,6 +46,7 @@ public sealed class SpiritCat : ThingWithComps
         wizard=caster;
         GenSpawn.Spawn(this,BesideWizard(),wizard.Map);
         ShareSight();
+        SpellBursts.Manifest(this,"familiar");
     }
     void ShareSight(){
         if(!wizard.health.hediffSet.HasHediff(Sight))wizard.health.AddHediff(Sight);
@@ -74,6 +75,7 @@ public sealed class SpiritCat : ThingWithComps
         ShareSight();
     }
     public override void Destroy(DestroyMode mode=DestroyMode.Vanish){
+        SpellBursts.Manifest(this,"familiar",closing:true);
         wizard?.GetComp<OriginComp>()?.ForgetFamiliar(this);
         base.Destroy(mode);
     }

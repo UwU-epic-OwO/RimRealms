@@ -132,8 +132,8 @@ public sealed partial class OriginComp
         deflectUntil=0;deflectReady=reactionUntil=PowerTick+360;
         float blocked=Math.Min(hit.Amount,DeflectPower);
         hit.SetAmount(hit.Amount-blocked);
-        Respond(Motion.Turn,hit.Instigator);
-        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get($"Deflected {blocked:0.#}"));
+        Respond(Motion.Turn,hit.Instigator,glancing:hit.Amount>0);
+        MartialLabel($"Deflected {blocked:0.#}");
         return true;
     }
 }

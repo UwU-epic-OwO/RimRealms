@@ -173,8 +173,8 @@ public sealed partial class OriginComp
         reactionUntil=PowerTick+360;
         float block=Math.Min(strength,hit.Amount);
         hit.SetAmount(hit.Amount-block);
-        Respond(Motion.Bind,source);
-        MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get(hit.Amount<=0?$"Parried {block:0.#}":$"Parry −{block:0.#} · {hit.Amount:0.#} left"));
+        Respond(Motion.Bind,source,glancing:hit.Amount>0);
+        MartialLabel(hit.Amount<=0?$"Parried {block:0.#}":$"Parry −{block:0.#} · {hit.Amount:0.#} left");
         return true;
     }
 
@@ -409,7 +409,7 @@ public sealed partial class OriginComp
                 ArmArcaneCharge();
                 BannerRally(true);
                 Cue(BattleCue.Haste);
-                if(Caster.Spawned)MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get("Action Surge"));
+                MartialLabel("Action Surge");
                 Invalidate();
                 break;
             case "guidedStrike":

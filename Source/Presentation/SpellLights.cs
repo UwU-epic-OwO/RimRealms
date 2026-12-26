@@ -26,6 +26,7 @@ internal static class SpellLights
             float u=x-.14f*Mathf.Sin(y*4);
             return 1.9f*Mathf.Clamp01(1-u*u*(3.6f+2.9f*y)-y*y);
         },64);
+    internal static Material HandInk=>palm;
     static readonly Material palm=Ink.Bake(new Color(.29f,.76f,1f),(x,y)=>{
         float Oval(float u,float v,float w,float h){
             u=(x-u)/w;v=(y-v)/h;
