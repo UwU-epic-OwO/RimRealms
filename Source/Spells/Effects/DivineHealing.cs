@@ -139,8 +139,10 @@ public sealed partial class OriginComp
         if (!CanMend(id, target)) return false;
         if (id == "spare")
         {
+            // Vanilla shows the treatment and quality only for the first wound in a batch.
+            int batchPosition=0;
             foreach (var wound in target.health.hediffSet.hediffs.Where(CanStabilize).ToArray())
-                wound.Tended(1f, 1f);
+                wound.Tended(1f, 1f, batchPosition++);
             return false;
         }
         if(id is "heal" or "massHeal")ClearRemedies(id,target);

@@ -63,7 +63,7 @@ public sealed partial class OriginComp
         if(studiedEnd<=PowerTick || studiedId!=target.thingIDNumber || Fighter<13 || !Ready)return;
         studiedEnd=0;
         hit.SetAmount(hit.Amount*1.25f);
-        MoteMaker.ThrowText(target.DrawPos,target.Map,DisplayText.Get("Studied Attacks"));
+        target.GetComp<OriginComp>()?.MartialLabel("Studied Attacks");
     }
     bool MartialForceHit(bool melee)=>melee?
         empoweredOn && build?.Rank(C.Monk)>=6 && Caster.equipment?.Primary==null:
