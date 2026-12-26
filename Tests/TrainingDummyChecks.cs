@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using HarmonyLib;
 using RimWorld;
 using Verse;
 
@@ -30,7 +31,14 @@ public sealed partial class OriginComp
             actor.Invalidate();
             user.drafter.Drafted=true;
             user.equipment.DestroyAllEquipment();
-            user.equipment.AddEquipment((ThingWithComps)ThingMaker.MakeThing(ThingDef.Named("Gun_AssaultRifle")));
+            bool ce=ModsConfig.IsActive("CETeam.CombatExtended");
+            user.equipment.AddEquipment((ThingWithComps)ThingMaker.MakeThing(ThingDef.Named(ce?"Gun_PumpShotgun":"Gun_AssaultRifle")));
+            if(ce){
+                check(ExtendedArmor.Enabled,"CE armor integration active");
+                var verb=user.equipment.PrimaryEq.PrimaryVerb;
+                var ammo=AccessTools.Property(verb.GetType(),"CompAmmo").GetValue(verb);
+                AccessTools.Method(ammo.GetType(),"ResetAmmoCount").Invoke(ammo,new object[]{ThingDef.Named("Ammo_12Gauge_Slug")});
+            }
             check(center.GetEdifice(map)==dummy && dummy.GetFloatMenuOptions(user).Count(o=>!o.Disabled)>=2,
                 "Drafted colonist can practice a strike or one burst");
             var defenses=dummy.Defenses;
@@ -45,12 +53,15 @@ public sealed partial class OriginComp
             dummy.TakeDamage(new DamageInfo(DamageDefOf.Blunt,16,.1f,-1,user));
             check(dummy.Impacts==1 && dummy.Total==16 && dummy.HitPoints==damaged,
                 $"Creature practice records one raw blow without structural multipliers ({dummy.Impacts}, {dummy.Total})");
-            defenses.sharp=200;
-            dummy.TakeDamage(new DamageInfo(DamageDefOf.Bullet,24,0,-1,user));
-            check(dummy.Impacts==2 && dummy.Total==16,"200% sharp armor stops zero penetration bullets");
-            dummy.TakeDamage(new DamageInfo(DamageDefOf.Bullet,24,2,-1,user));
-            check(dummy.Total==40,"Penetration bypasses the matching armor layer");
-            defenses.sharp=0;
+            if(ce)actor.ProbePracticeArmor(dummy,check);
+            else{
+                defenses.sharp=200;
+                dummy.TakeDamage(new DamageInfo(DamageDefOf.Bullet,24,0,-1,user));
+                check(dummy.Impacts==2 && dummy.Total==16,"200% sharp armor stops zero penetration bullets");
+                dummy.TakeDamage(new DamageInfo(DamageDefOf.Bullet,24,2,-1,user));
+                check(dummy.Total==40,"Penetration bypasses the matching armor layer");
+                defenses.sharp=0;
+            }
             dummy.ClearReadings();
             actor.build=AdventurerDraft(PathClass.Sorcerer,20,false,Enumerable.Repeat(10,6).ToArray());
             actor.unprepared=new(Pages.Select(p=>p.id));actor.toLearn=new();
@@ -98,5 +109,49 @@ public sealed partial class OriginComp
             if(!dummy.Destroyed)dummy.Destroy();
             user.Destroy();
         }
+    }
+
+    void ProbePracticeArmor(TrainingDummy dummy,Action<bool,string> check){
+        var profile=dummy.Defenses;
+        var body=ThingDefOf.Human.race.body.corePart;
+        var direct=AccessTools.DeclaredMethod(AccessTools.TypeByName("CombatExtended.ArmorUtilityCE"),"GetAfterArmorDamage");
+        var victim=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist,Faction.OfPlayer,
+            tile:Caster.Map.Tile,forceGenerateNewPawn:true,canGeneratePawnRelations:false,fixedBiologicalAge:25));
+        GenSpawn.Spawn(victim,CellFinder.RandomClosewalkCellNear(Caster.Position,Caster.Map,5),Caster.Map);
+        try{
+            victim.apparel.DestroyAll();
+            victim.GetComp<OriginComp>().CastBoon("barkskin",victim,2);
+            profile.ceSharp=Barkskin.Rating(StatDefOf.ArmorRating_Sharp);
+            profile.ceBlunt=Barkskin.Rating(StatDefOf.ArmorRating_Blunt);
+            profile.heat=(int)Math.Round(100*Barkskin.Rating(StatDefOf.ArmorRating_Heat));
+            void Compare(DamageDef def,float ap,string page=null){
+                var hit=new DamageInfo(def,36,ap,-1,Caster,body);
+                DamageInfo reference;
+                using(var tag=page==null?null:TypedResistance.Spell(victim,Caster,def,page))
+                    reference=(DamageInfo)direct.Invoke(null,new object[]{hit,victim,body,false,false,false});
+                float measured;
+                using(var tag=page==null?null:TypedResistance.Spell(dummy,Caster,def,page))
+                    measured=dummy.Measure(Caster,hit);
+                check(Math.Abs(reference.Amount-measured)<.001f,
+                    $"CE {def} AP {ap} {page} matched pawn torso {reference.Amount} vs {measured} ({profile.Summary})");
+            }
+            Compare(DamageDefOf.Blunt,1);
+            Compare(DamageDefOf.Blunt,12);
+            Compare(DamageDefOf.Blunt,.45f,"shatter");
+            Compare(DamageDefOf.Burn,0,"fireball");
+            Compare(DamageDefOf.Cut,.15f,"daggers");
+            var slug=ThingDef.Named("Bullet_12Gauge_Slug");
+            var info=new DamageInfo(slug.projectile.damageDef,30,8,-1,Caster,null,slug);
+            profile.ceSharp=4;profile.ceBlunt=0;
+            float partial=dummy.Measure(Caster,info);
+            profile.ceBlunt=300;
+            float protectedHit=dummy.Measure(Caster,info);
+            check(partial>protectedHit && Math.Abs(protectedHit-15)<.01f,$"CE partial penetration counts blunt trauma once ({partial} vs {protectedHit})");
+            profile.ceSharp=20;
+            float blocked=dummy.Measure(Caster,info);
+            check(blocked<protectedHit,$"CE thick armor stops the slug ({blocked})");
+            info.SetIgnoreArmor(true);
+            check(dummy.Measure(Caster,info)==30,"CE respects ignored armor");
+        }finally{victim.Destroy();profile.Copy(new DummyDefenses());}
     }
 }

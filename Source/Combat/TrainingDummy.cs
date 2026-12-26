@@ -20,6 +20,7 @@ public sealed class TrainingDummy : Building
     DamageDef lastType;
     string overlay;
     string lastSave;
+    PracticeTorso torso;
     int lastSaveTick;
     internal readonly DummyDefenses Defenses=new();
     internal bool Simulates(Pawn source)=>Defenses.creature && Spawned && Faction==Faction.OfPlayer &&
@@ -74,6 +75,11 @@ public sealed class TrainingDummy : Building
         user.GetComp<OriginComp>()?.PracticeModifiers(this,ref hit);
         float amount=hit.Amount;
         var type=hit.Def;
+        if(!hit.IgnoreArmor && amount>0 && type.armorCategory!=null && ExtendedArmor.Enabled){
+            amount=(torso??=new PracticeTorso(Defenses)).Measure(this,hit,ref type);
+            Record(type,amount);
+            return amount;
+        }
         float rating=Defenses.Armor(type.armorCategory?.armorRatingStat);
         // With no apparel, vanilla reads the pawn only for the discarded metal
         // effect flag. It never wears the attacker's gear or rolls their armor.

@@ -29,4 +29,6 @@
   <RR_DummyFail>Failed</RR_DummyFail>
   <RR_DummyApply>Apply and clear</RR_DummyApply>
   <RR_DummyReset>Defaults</RR_DummyReset>
+  <RR_DummyHelpCE>Combat Extended checks penetration against one torso layer. Spells test damage and initial saves without lasting effects or healing. Sharp and blunt ratings are saved separately from vanilla.</RR_DummyHelpCE>
+  <RR_DummyRatingsCE>CE · Sharp {0} mm RHA   Blunt {1} MPa   Heat {2}%</RR_DummyRatingsCE>
 </LanguageData>

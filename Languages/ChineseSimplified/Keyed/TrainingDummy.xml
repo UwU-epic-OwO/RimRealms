@@ -29,4 +29,6 @@
   <RR_DummyFail>豁免失败</RR_DummyFail>
   <RR_DummyApply>应用并清空记录</RR_DummyApply>
   <RR_DummyReset>恢复默认</RR_DummyReset>
+  <RR_DummyHelpCE>战斗扩展（CE）按躯干上的单层护甲计算穿透。法术仅测试伤害和首次豁免，不会施加持续效果或治疗施法者。利器和钝器护甲数值与原版分开保存。</RR_DummyHelpCE>
+  <RR_DummyRatingsCE>CE · 利器 {0} mm RHA   钝器 {1} MPa   热能 {2}%</RR_DummyRatingsCE>
 </LanguageData>

@@ -46,6 +46,7 @@ internal static class Barkskin
     }
 
     static float Read(Thing thing,StatDef stat,bool postProcess,int cacheTicks,BodyPartRecord part){
+        if(thing is PracticeTorso torso)return torso.Rating(stat);
         float value=thing.GetStatValue(stat,postProcess,cacheTicks);
         return thing is Pawn pawn?Floor(pawn,part,stat,value,false):value;
     }
