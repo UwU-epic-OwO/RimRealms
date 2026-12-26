@@ -120,7 +120,7 @@ public sealed partial class OriginComp
             Scribe_Values.Look(ref xpDay,"rimDndDay",-1);
             Scribe_Values.Look(ref xpToday,"rimDndToday");
             Scribe_Values.Look(ref combatToday,"rimDndCombatToday");
-            if(Scribe.mode==LoadSaveMode.LoadingVars && suspendedClass==null && saved!=null && (saved.StartsWith("1|") || saved.StartsWith("2|")))xpToday=Math.Min(Experience.WorkCap,xpToday*10);
+            if(Scribe.mode==LoadSaveMode.LoadingVars && suspendedClass==null && saved!=null && (saved.StartsWith("1|") || saved.StartsWith("2|")))xpToday=Experience.LegacyWorkToday(xpToday);
             Scribe_Values.Look(ref recentCombat,"rimDndCombat",-1000);
             Scribe_Values.Look(ref creditTick,"rrCreditTick",-1000);
             ExposeBook();
@@ -283,7 +283,8 @@ public sealed partial class OriginComp
         var job=Caster.CurJob;
         bool working=job?.workGiverDef?.workType!=null || job?.def==JobDefOf.Rescue ||
             job?.def==JobDefOf.TendPatient || job?.def==JobDefOf.HaulToCell || job?.def==JobDefOf.HaulToContainer;
-        if(working || fighting) Award(tick,fighting?Experience.Combat:Experience.Work,fighting);
+        if(fighting)Award(tick,Experience.Combat,true);
+        else if(working)AwardWork(tick);
         if(fighting) creditTick=recentCombat=-1000;
     }
     // Aura sources may be other pawns. Always consult them, even for an
@@ -298,10 +299,11 @@ public sealed partial class OriginComp
         if(HasForm)factor*=FormFactor(stat);
         return factor;
     }
+    internal void AwardWork(int tick)=>Award(tick,Experience.WorkRate(Build.Level));
     internal void Award(int tick,int amount,bool combat=false)
     {
         if(xpDay!=tick/60000){xpDay=tick/60000;xpToday=combatToday=0;}
-        int delta=combat?amount:Math.Min(amount,Experience.WorkCap-xpToday);
+        int delta=combat?amount:Math.Min(amount,Experience.WorkCap(Build.Level)-xpToday);
         if(delta<=0 || Capped) return;
         bool wasReady=Earned;
         if(combat)combatToday+=delta; else xpToday+=delta;

@@ -54,16 +54,25 @@ public sealed partial class OriginComp
         {
             Prepare(this);
             Prepare(ally);
-            Award(GenTicks.TicksGame,2000);
+            int now=GenTicks.TicksGame;
+            xpDay=now/60000;
+            xpToday=2000;
+            AwardWork(now);
+            check(Today==2000 && Build.XP==0,"Legacy earnings above the new cap cause no grant or deduction");
+            xpToday=0;
+            for(int i=0;i<110;i++)AwardWork(now);
+            check(Build.XP==200 && Today==200,"Work stops after ten qualifying hours at level one");
+            Award(now,Experience.Combat,true);
+            check(Build.XP==250 && Today==200,"Combat checks bypass the work limit");
             int before = Build.XP;
-            check(Today == 2000,"Work allowance exhausted before combat");
+            check(Today == 200,"Work allowance exhausted before combat");
             var enemy = Spawn(true);
             check(enemy.HostileTo(Caster),"Pirate is hostile");
             Hit(enemy,Caster);
             check(Build.XP == before,"Hit alone gives no defeat XP");
             Defeat(enemy);
             int after = Build.XP;
-            check(after > before && after-before == Experience.Defeat(enemy.kindDef.combatPower) && Today == 2000,$"Defeat grants {after-before} XP past work cap");
+            check(after > before && after-before == Experience.Defeat(enemy.kindDef.combatPower) && Today == 200,$"Defeat grants {after-before} XP past work cap");
             Finish(enemy);
             check(Build.XP == after,"No second XP award on death");
 
@@ -93,6 +102,28 @@ public sealed partial class OriginComp
             Defeat(friendly);
             Finish(friendly);
             check(Build.XP == before,"Friendly down and death grant no XP");
+
+            Build.XP=300;
+            check(Build.Take(PathClass.Wizard,"","") && Build.Level==2,"Two classes share one work allowance");
+            for(int i=0;i<40;i++)AwardWork(now);
+            check(Build.XP==100 && Today==300 && XpSummary.Contains("+3 per work check"),
+                "Same-day level-up raises only the remaining allowance, including a partial final check");
+            AwardWork(now+60000);
+            check(Build.XP==103 && xpToday==3 && combatToday==0,"Next day starts with the current rate");
+            check(Experience.LegacyWorkToday(200)==2000 && Experience.LegacyWorkToday(17)==170,
+                "Original save formats retain the old work conversion");
+            build=AdventurerDraft(PathClass.Fighter,19,false,Read().Scores);
+            build.XP=0;
+            xpToday=0;
+            for(int i=0;i<60;i++)AwardWork(now);
+            check(Build.XP==2160 && Today==2160,"Six qualifying hours earn 2160 at level 19");
+            for(int i=0;i<60;i++)AwardWork(now);
+            check(Build.XP==3600 && Today==3600,"Level 19 cap");
+            build=AdventurerDraft(PathClass.Fighter,20,false,Read().Scores);
+            int bank=Build.XP;
+            AwardWork(now);
+            Award(now,500,true);
+            check(Build.XP==bank && Today==3600,"Maximum level cannot earn more XP");
         }
         finally
         {

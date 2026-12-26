@@ -20,7 +20,9 @@ public sealed partial class OriginComp
         foe.GetComp<OriginComp>()?.paidDefeat!=true;
     string lastReward;
     internal string XpSummary =>
-        $"Work today   {Today} / {Experience.WorkCap} XP   ·   +{Experience.Work} per work check\n"+
+        (Capped?"Maximum level\n":
+         $"Work today   {Today} / {Experience.WorkCap(Build.Level)} XP   ·   +{Experience.WorkRate(Build.Level)} per work check\n"+
+         "Work XP and its daily limit rise with total character level.\n")+
         $"Combat today   {(xpDay==GenTicks.TicksGame/60000?combatToday:0)} XP   ·   No daily limit\n"+
         $"+{Experience.Combat} per combat check. Defeat XP is shared by recent opponents.\n"+
         $"Character XP   {(long)Experience.Total(Build.Level)+Build.XP:N0} / 355,000"+

@@ -159,7 +159,7 @@ foreach ($level in 1..20) {
 Write-GuideLine
 Write-GuideLine '## Experience'
 Write-GuideLine
-Write-GuideLine "Qualifying work earns $([RimDND.Experience]::Work) XP per check up to $([RimDND.Experience]::WorkCap) XP a day. Recent combat earns $([RimDND.Experience]::Combat) XP per check without a daily cap. Defeating an enemy also awards shared XP based on the enemy’s combat power and class level."
+Write-GuideLine "Work XP scales with total character level. Each qualifying check earns $([RimDND.Experience]::WorkRate(1)) XP at level 1, $([RimDND.Experience]::WorkRate(11)) at level 11 and $([RimDND.Experience]::WorkRate(19)) at level 19. The daily work limit is worth $([RimDND.Experience]::ChecksToCap) checks at your current level. Recent combat earns $([RimDND.Experience]::Combat) XP per check without a daily cap. Defeating an enemy also awards shared XP based on the enemy’s combat power and class level."
 Write-GuideLine
 Write-GuideLine 'When an enemy goes down or dies, classed colonists below the level cap who exchanged blows with that enemy on the same map in the past in-game hour split the reward. An enemy pays out only once. Prisoners and player pawns give no defeat XP.'
 Write-GuideLine

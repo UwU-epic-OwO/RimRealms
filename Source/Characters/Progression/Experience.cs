@@ -5,7 +5,17 @@ namespace RimDND;
 // 2024 advancement thresholds and monster XP. The combat power anchors are RimDND tuning.
 public static class Experience
 {
-    public const int WorkCap=2000, Work=20, Combat=50;
+    public const int Combat=50;
+    // Ten qualifying hours at the existing 250-tick cadence. Scale the
+    // payment too so a pawn who only works half a day still benefits.
+    public const int ChecksToCap=100;
+    public static int WorkRate(int level)=>level is <1 or >=20?0:Math.Max(level+1,2*(level-1));
+    public static int WorkCap(int level)=>ChecksToCap*WorkRate(level);
+
+    // Old formats counted work in tenths of the current XP units. Preserve
+    // the actual amount earned even when the new daily allowance is lower.
+    internal static int LegacyWorkToday(int value)=>(int)Math.Clamp(10L*value,0,2000);
+
     static readonly int[] thresholds={0,0,300,900,2700,6500,14000,23000,34000,48000,64000,
         85000,100000,120000,140000,165000,195000,225000,265000,305000,355000};
     public static int Cost(int level)=>level>=20?0:thresholds[level+1]-thresholds[level];

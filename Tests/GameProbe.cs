@@ -124,6 +124,18 @@ public sealed partial class GameProbe : GameComponent
             try{StatusFrame(Check,Report,Shot);}catch(Exception e){Report("STATUS FAIL "+e);UnityEngine.Application.Quit();}
             return;
         }
+        if(GenCommandLine.CommandLineArgPassed("rrworkxp")){
+            Find.TickManager.Pause();
+            if(++frames==15){
+                try{
+                    var worker=Find.CurrentMap.mapPawns.FreeColonistsSpawned.First().GetComp<OriginComp>();
+                    worker.ProbeCombat(Check);
+                    Report("Work and combat XP complete");
+                }catch(Exception e){Report("XP FAIL "+e);}
+                UnityEngine.Application.Quit();
+            }
+            return;
+        }
         if(GenCommandLine.CommandLineArgPassed("rrfocuspair")){
             Find.TickManager.Pause();
             if(++frames==15){
@@ -1047,13 +1059,13 @@ public sealed partial class GameProbe : GameComponent
                     planner.Select(PathClass.Fighter);
                     Check(planner.Confirm() && c.Build.Style=="Dueling" && c.Build.FighterTraining=="Athletics","draft retained and confirmed");
                     Check(c.Read().Pack()==scores && subject.GetStatValue(StatDefOf.CarryingCapacity)>before,"unchanged origin and applied training");
-                    c.Award(GenTicks.TicksGame,3000);
-                    Check(c.Build.XP==2000,"work cap");
+                    for(int i=0;i<120;i++)c.AwardWork(GenTicks.TicksGame);
+                    Check(c.Build.XP==200 && c.Today==200,"first level work cap");
                     c.Award(GenTicks.TicksGame,3500,true);
-                    Check(c.Build.XP==5500 && c.Today==2000,"combat bypasses work cap");
-                    c.Award(GenTicks.TicksGame+60000,20);
-                    Check(c.Today==0 && c.Build.XP==5520,"work day reset");
-                    c.Award(GenTicks.TicksGame,20);
+                    Check(c.Build.XP==3700 && c.Today==200,"combat bypasses work cap");
+                    c.AwardWork(GenTicks.TicksGame+60000);
+                    Check(c.Today==0 && c.Build.XP==3702,"work day reset");
+                    c.AwardWork(GenTicks.TicksGame);
                     c.Build.XP=7500;
                     var single=new ClassWindow(c);
                     Check(!single.PickingClass && single.Ready && single.ForecastAt(20)==PathClass.Fighter,"continue single class without picker");

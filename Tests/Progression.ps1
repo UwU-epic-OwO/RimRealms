@@ -66,7 +66,12 @@ foreach ($level in 0..19) {
 }
 Assert-Progression ([RimDND.Experience]::Cost(20) -eq 0) 'XP beyond the level cap'
 Assert-Progression ([RimDND.Experience]::Migrate(1,945) -eq 600) 'Banked full level plus half the next level'
-Assert-Progression ([RimDND.Experience]::Work -eq 20 -and [RimDND.Experience]::WorkCap -eq 2000 -and [RimDND.Experience]::Combat -eq 50) 'XP award rates'
+$rates = 0,2,3,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,0
+foreach ($level in 0..20) {
+    Assert-Progression ([RimDND.Experience]::WorkRate($level) -eq $rates[$level]) "Work payment at level $level"
+    Assert-Progression ([RimDND.Experience]::WorkCap($level) -eq 100*$rates[$level]) "Daily allowance at level $level"
+}
+Assert-Progression ([RimDND.Experience]::Combat -eq 50) 'Combat check XP unchanged'
 Assert-Progression ([RimDND.Experience]::Defeat(39,0) -eq 100 -and [RimDND.Experience]::Defeat(40,0) -eq 200) 'Defeat band boundary'
 Assert-Progression ([RimDND.Experience]::Defeat(40,2) -eq 450 -and [RimDND.Experience]::Rating(40,2) -eq '2') 'Classed defeat rating'
 Assert-Progression ([RimDND.Experience]::Defeat(9000,20) -eq 155000 -and [RimDND.Experience]::RaidCost(10000,20) -eq 10000) 'Top defeat band'
