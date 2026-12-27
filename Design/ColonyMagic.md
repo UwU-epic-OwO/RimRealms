@@ -22,16 +22,16 @@ Keep the shared rules setting-neutral in Core. Put named Realms lore, relic sets
 
 ## Systems to prototype
 
-See [colony magic industry](MagicIndustry.md) for the research tree, actual bills, product effects, trade values and [Guild reward boundaries](MagicIndustry.md#guild-rewards).
+See [colony magic industry](MagicIndustry.md) for the research tree, actual bills, product effects, trade values and [Guild payouts](MagicIndustry.md#guild-rewards).
 
 Use the [Alchemy Jug](MagicItems.md#current-field-tools) as the model. Its products already have uses and storage rules. Start each feature with the existing object and consider a new one only when it offers a distinct choice to an ordinary colony. Keep specialist tuning on its target.
 
 | Colony system | First proposal | Decision for the player |
 | --- | --- | --- |
-| Research | Use existing research prerequisites first. Test discoveries as progress on eligible projects at a normal research bench. | Spend time on research or seek a shortcut on an expedition. |
+| Research | Study an example to unlock a [discovery project](MagicIndustry.md#discovery-projects). Finish it at the normal research bench and add a bill. | Pursue a specific find, buy it from a trader or continue ordinary research. |
 | Weapons and apparel | [Tune an existing weapon](ArtificerTuning.md#weapons) or service a garment at a tailoring bench. Preserve the item's material, quality, condition, creator and enchantments. | Choose handling or impact on a weapon, comfort or durability on a garment. |
 | Power and growing | Compare [generation](ArtificerTuning.md#generators), [battery storage](ArtificerTuning.md#batteries) and [individual basins](ArtificerTuning.md#hydroponics) on a working grid. | Solve a fuel shortage, a short outage or a shortage of lit growing space. |
-| Magic items | Reuse the existing rune slots, equipment jobs and extraction rules. | Choose which item earns a scarce improvement. |
+| Magic items | Keep the real gear, slots and extraction rules. [Produce existing treasures](MagicIndustry.md#production-after-discovery) at ordinary benches. | Stock up on supplies for repeat production or claim an immediately useful finished reward. |
 | Production and medicine | Brew [potions](MagicIndustry.md#potions) at a brewery or drug lab. Make [scrolls](MagicIndustry.md#scrolls) at the art bench and [runes](MagicIndustry.md#enchantments) at a smithy. | Decide which supplies to keep at home, take on a contract or sell. |
 | Food and defense | Test an existing cooler, mini-turret and optional [Anomaly turret pack](Artificer.md#field-deployment-with-anomaly). | Choose cooling, damage, protection or longer operation with the [tuning catalog](Artificer.md#tuning-catalog). |
 | Mechanization | With Biotech, let the Battle Smith tune a controlled mech. | Favor endurance or faster work at higher energy cost. |
@@ -40,6 +40,8 @@ Use the [Alchemy Jug](MagicItems.md#current-field-tools) as the model. Its produ
 ## Proposed playable experiments
 
 **Supply the hospital.** Compare the [same medicine order](Phase3Plan.md#first-playable-review) with ordinary production, a local recipe, general tuning and Alchemist extraction. A different worker runs the lab after the specialist leaves.
+
+**Equip a caravan.** Study one Bag of Holding and outfit five more haulers from normal tailoring bills. Compare this with a +1 rune whose recipe spends one arcane component per copy. The repeatable patrol supplies more parts. Reproduce both routes without violent quests through trade.
 
 **Keep a pantry cold through a heat wave.** Try a cold inscription on an existing passive cooler. Use its normal fuel and room behavior. Compare an insulated room with an open door, an ordinary passive cooler and powered refrigeration. Check whether the same inscription is more useful on a weapon. Use the existing rune application and extraction rules where possible. Preserve the value of the Guild's Frost Brand and account for remaining service through removal, trading, dismantling and reload.
 

@@ -2,15 +2,15 @@
 
 **Phase 3 proposal for playtesting** · [Development plan](Phase3Plan.md) · [Tuning](ArtificerTuning.md) · [Guild contracts](GuildQuests.md#contracts)
 
-A toxic grotto is on the board. The cook prepares night sight for the scout, the artist makes a trap-finding scroll and the smith binds a rescue rune to the doctor's duster. The party can still lose the ledger if they let the book burn. If they succeed, they can bring home a Freedom of Movement rune that the colony cannot manufacture.
+The party claims a Bag of Holding after The Fallen Champion. The caravan puts it to work on its next trip. Back at the colony a researcher studies the bag, then investigates Expanded storage. A tailor sets a bill for five more. The original bag stays in service.
 
-**Industry supplies the expedition. The expedition brings back capabilities the workshop cannot reproduce.** Every recipe below must work with Harmony and Core alone, even with violent quests disabled and no classed pawns. The first review uses just three new products. The full catalog gives us a direction, with recipes and prices to test before adding each group.
+**An expedition can start a new industry.** Some finds teach techniques that use ordinary materials forever. Others supply the scarce parts for each new item. The best contracts still hand over finished treasures that work immediately. An ordinary colony can do all of this without classes, spell slots or DLC.
 
-[Research](#research) · [Potions](#potions) · [Scrolls](#scrolls) · [Enchantments](#enchantments) · [Guild rewards](#guild-rewards) · [Economy](#economy) · [Playable milestones](#playable-milestones)
+[Ordinary research](#research) · [Potions](#potions) · [Scrolls](#scrolls) · [Enchantments](#enchantments) · [Study](#studying-recovered-items) · [Reproduction recipes](#production-after-discovery) · [Guild rewards](#guild-rewards) · [Economy](#economy) · [Playable milestones](#playable-milestones)
 
 ## Research
 
-Choose a project in the normal research window. Add a small **Arcane crafts** branch with the following projects and links to their products. Use ordinary research speed and tech-level rules. Costs are base research points. Keep each vanilla prerequisite visible. A colony can pursue any branch independently after the first project.
+Choose a project in the normal research window. Add a small **Arcane crafts** branch with the following projects and links to their products. Use ordinary research speed and tech-level rules. Costs are base research points. Keep each vanilla prerequisite visible. A colony can pursue any branch independently after the first project. These eight projects make 19 products from ordinary materials. Seven [discovery projects](#discovery-projects) add repeatable recipes for ten existing treasures.
 
 | Project | Cost | Requires | Unlocks |
 | --- | ---: | --- | --- |
@@ -23,9 +23,9 @@ Choose a project in the normal research window. Add a small **Arcane crafts** br
 | Lasting runes | 1,500 | Rune binding, Machining | Quarry, Sure Grip and Snaring runes |
 | Greater alchemy | 1,600 | Medicinal alchemy, Medicine production, high-tech bench | Stoneblood and Invisibility at a drug lab |
 
-A colony can start with Herbal alchemy for early personal effects, then research Drug production and Medicinal alchemy for curatives. To make Healing without buying finished medicine, research Medicine production and manufacture its ingredient at the same lab. Each technology can be reached through research and ordinary trade alone.
+A colony can start with Herbal alchemy for early personal effects, then research Drug production and Medicinal alchemy for curatives. To make Healing without buying finished medicine, research Medicine production and manufacture its ingredient at the same lab. These first eight projects have no study requirement.
 
-The [ordinary medicine experiment](Phase3Plan.md#first-playable-review) stays under Medicine production. Its alternate local recipe still produces ordinary medicine. A new magical method never grants a class spell. An existing caster never has to research a spell they know. No Artificer, spell slot, rare drop, DLC, special fuel or faction standing is required to make or use a product.
+The [ordinary medicine experiment](Phase3Plan.md#first-playable-review) stays under Medicine production. Its alternate local recipe still produces ordinary medicine. A new magical method never grants a class spell. An existing caster never has to research a spell they know. All 19 ordinary products work with Harmony and Core alone, even with violent quests disabled. Trade also provides a peaceful route to advanced discoveries.
 
 ### Running the workshop
 
@@ -33,7 +33,7 @@ The [ordinary medicine experiment](Phase3Plan.md#first-playable-review) stays un
 2. Choose a count, **Do until you have X** or a standing order. Use real ingredient filters, search radius, work priorities, permitted workers and output destinations. Count the actual product, including stack splits. Preserve the normal result of an interrupted job and the same unfinished work across reload.
 3. Haulers take the product to ordinary storage. Include separate filters for potions, scrolls and workshop runes. A player can keep a reserve at home and put the remainder in an existing caravan, portal transfer or trade window. Give each product a stable definition, icon and translated name.
 4. **First suggested bills.** Keep two Healing potions in the hospital, two Rain scrolls by the granary and one Find Traps scroll for the next expedition. Make permanent runes once for a chosen item. Never let a standing bill select a colonist's worn gear for alteration.
-5. Each table row produces one finished item. Work is base recipe work before pawn, building and tuning factors. The named skill is the minimum and the skill trained. Verify the loaded work giver accepts the actual bench and recipe. Retain bench fuel, electricity, skill, incapacity and research checks. Use existing vanilla ingredients directly, including cloth for a scroll and silver for its inscription. No empty bottle, parchment, ink, crystal, dust or intermediate reagent to stock.
+5. Each production bill makes one finished item. Work is base recipe work before pawn, building and tuning factors. The named skill is the minimum and the skill trained. Verify the loaded work giver accepts the actual bench and recipe. Retain bench fuel, electricity, skill, incapacity and research checks. Use existing vanilla ingredients directly, including cloth for a scroll and silver for its inscription. No empty bottle, parchment, ink, crystal, dust or intermediate reagent for these everyday goods.
 
 ## Potions
 
@@ -78,7 +78,7 @@ Use the existing **art bench** and Artistic skill. Cloth is the writing surface.
 
 ## Enchantments
 
-Use a **fueled or electric smithy**, Crafting and a normal production bill to make a loose rune. No permanent charge, mana tank or item replacement. The first three require Rune binding. The others need Lasting runes. One special rune per item. A weapon or garment can also carry a Guild enhancement and one compatible [tuning](ArtificerTuning.md#enchantment-interactions).
+Use a **fueled or electric smithy**, Crafting and a normal production bill to make a loose rune. No permanent charge, mana tank or item replacement. The first three require Rune binding. The others need Lasting runes. One special rune per item. A weapon or garment can also carry a +1 to +3 enhancement and one compatible [tuning](ArtificerTuning.md#enchantment-interactions).
 
 | Rune | Crafting | Ingredients | Work | Value | Binding and effect |
 | --- | ---: | --- | ---: | ---: | --- |
@@ -89,7 +89,7 @@ Use a **fueled or electric smithy**, Crafting and a normal production bill to ma
 | Sure Grip | 8 | 30 steel, 10 plasteel, 5 gold, 35 silver | 4,500 | 280 | Melee weapon. Cancel one ordinary impact stagger while held. Recharge in 60 seconds. No immunity to stun, fear, forced movement or equipment loss. |
 | Snaring | 9 | 25 steel, 12 devilstrand, 8 jade, 6 gold, 40 silver | 5,000 | 305 | Bow or supported direct-fire gun. The first qualifying wound on a fleeing hostile or hunted animal gives move speed factor −20% for 3 seconds. Recharge in 12 seconds. No extra wound. |
 
-**Binding and recovery.** The player selects **Enchant** on the loose rune or gear, chooses the real item or wearer and sends a pawn to fetch the rune. Use the existing 180-tick gear job and native reservations. No change to quality, maker, material, ammo, condition or identity. An occupied special slot needs an explicit decision. Offer **Erase workshop rune** on a crafted effect only, with a warning that destroys the inscription, returns nothing and preserves everything else. To recover the actual rune intact, spend the existing rare Scroll of Disenchantment. The same paid recovery applies to Guild enchantments. No free erasure of a Guild slot, no replacement of its special effect by a standing job and no way to erase a unique relic.
+**Binding and recovery.** The player selects **Enchant** on the loose rune or gear, chooses the real item or wearer and sends a pawn to fetch the rune. Use the existing 180-tick gear job and native reservations. No change to quality, maker, material, ammo, condition or identity. An occupied special slot needs an explicit decision. Offer **Erase workshop rune** only for the six effects above. Warn that erasing destroys the inscription, returns nothing and preserves everything else. To recover the actual rune intact, spend the existing rare Scroll of Disenchantment. A reproduced Guild rune follows the same paid extraction rules as a found one. Never allow free erasure of these effects or a standing order to overwrite them. Unique relics remain ineligible.
 
 **Cooler exception.** Select Rime and a compatible installed passive cooler. Reuse the fetch job and installation checks. Store one binding on the cooler and show remaining fuel and actual burn rate. No cooling while unfueled. Packing transfers the binding. Deconstruction or destruction yields no loose rune. Offer a separate removal order before dismantling with the same erase or paid recovery choice. Moving Rime from the pantry to a sword costs one scroll. The player can also leave the pantry running and forge a second Rime. Exclude any future cooler tuning that discounts the same fuel use.
 
@@ -97,45 +97,103 @@ Use a **fueled or electric smithy**, Crafting and a normal production bill to ma
 
 **Wearable safety.** One application per effect per wearer. Remove movement and lighting benefits on swap, death and map exit. Never move a corpse, use an unrelated carried pawn, or create an invisible mobile lamp after removal. Test a drafted rescue and an ordinary rescue, two headgear providers, darkness penalties and a second worker actually doing a job in the light. Allow the wearer to choose whether the light is worth revealing their position.
 
+## Studying recovered items
+
+The first time a colony brings home a Bag of Holding, it can use the bag immediately. Once a researcher studies the bag and completes the project, every qualified tailor can make more. A caravan can eventually leave with six bags even if the party only ever won one.
+
+### From a find to a standing bill
+
+1. **Inspect the offer.** Show the finished item's effect, the project it opens, whether the colony has already studied it and what each copy will cost. On materials, show the quantity and the bills they supply. The research tree shows locked projects with the missing example and where to get one. For example, “Expanded storage · Study a Bag of Holding · The Fallen Champion, Under the ice, dungeon chests or trade”.
+2. **Study the real item.** Select a loose example or packed building, choose **Study**, then an awake, capable colonist who can research. Start with half a colony hour of uninterrupted analysis at the item. Respect reservations, forbidden status and access. Use the familiar Study icon and progress bar. No bench, Guild standing, mechanitor, spell, class level or Artificer needed for analysis.
+3. **Keep the original.** Successful study records the discovery for the entire colony and returns control of the exact item or stack unchanged. It gives zero research points. The player may equip, install, consume, sell or lose the original afterwards. A component just studied can be spent on the first bill after research. Every other prerequisite still applies.
+4. **Research the technique.** The normal Research window now permits the project once the other prerequisites are met. Pay the full research cost at the indicated bench. Allow studying an example before the colony can undertake its research. Show outstanding requirements in the completion letter.
+5. **Produce as many as needed.** Add the unlocked bill to an existing bench. Each completion pays the listed inputs once. Use normal counts, ingredient filters and work priorities. The technique stays learned. Only the ingredients and work recur. Bills requiring a scarce component start at **Do 1 time**. Let the player explicitly choose a stock target or continuous production.
+
+Use the installed Biotech signal chip as the reference for `requiredAnalyzed`, `CompProperties_CompAnalyzableUnlockResearch`, 0.5 hours and `destroyedOnAnalyzed=false`. Verify the native path with Core alone, including analysis of packed buildings. Use the smallest Core adaptation needed for unsupported targets. Keep the dependency list unchanged. Store discoveries by stable identity across saves, maps and languages. A second copy, interrupted job, two researchers or a second board cannot advance research twice. No new blueprint items.
+
+**Keep a discovery recoverable.** A found, traded or pre-update example is equally valid. Offer study on a matching bound rune through its actual host, including worn gear with the owner's permission. Do not extract it, consume a scroll or reset recharge. Permit installed tools to be studied in place if supported, otherwise show the normal uninstall step. Warn before spending or selling the last unstudied example. Reacquisition must remain possible. A crafted copy teaches nothing extra.
+
+### Discovery projects
+
+These seven projects extend the eight ordinary projects. Each row requires the single example shown and the listed prior research. Use a simple research bench or better unless marked high-tech. The discovery is an actual prerequisite. No amount of routine bench work alone reveals the technique.
+
+| Project | Points | Study one | Other prerequisites | Enables |
+| --- | ---: | --- | --- | --- |
+| Arcane assembly | 600 | Arcane component | Rune binding | +1 rune and cleansing stone |
+| Expanded storage | 900 | Bag of Holding | Arcane notation, Complex clothing | Bag of Holding |
+| Protective weaving | 1,100 | Cold Resistance rune | Rune binding | Cold, Fire and Lightning Resistance runes |
+| Everlasting alchemy | 1,400 | Alchemy Jug | Medicinal alchemy, Arcane assembly | Alchemy Jug |
+| Flame binding | 1,600 | Flame Tongue rune | Lasting runes, Arcane assembly | Flame Tongue rune |
+| Frost binding | 1,600 | Frost Brand rune | Lasting runes, Arcane assembly | Frost Brand rune |
+| Greater enhancement | 2,000 | +2 rune | Lasting runes, Arcane assembly, Microelectronics, high-tech bench | +2 rune |
+
+Cold Resistance is the sample for the common insulating weave. Identify it on all three info cards. This gives a player choosing between Frost Brand and Cold Resistance a reason to take the defensive option even when the colony has plenty of warm clothing. The +1 rune comes from studying the material itself, so a colony can make its first enhancement without already owning one.
+
+### Production after discovery
+
+**One new material for the whole expansion.** An **arcane component** is a physical, reusable research example and a consumable ingredient. Trial value 250 silver, mass 0.2 kg, stack limit 25. Haul, store, reserve and trade it like a component. There is no general magic fuel, exchange counter, fragment tier or separate reagent for each boss. Keep it out of the 19 ordinary products and all Artificer feature costs.
+
+Each recipe makes one item of the existing kind. All use Crafting at the stated minimum. A smithy can be fueled or electric. The Bag uses either tailoring bench. Plain components in the Lightning Resistance recipe are the vanilla industrial component. Check recipe work givers in the loaded game. Pack newly made buildings for installation. Price the original and its copies alike.
+
+| Finished product | Bench and skill | Arcane components | Other ingredients | Work |
+| --- | --- | ---: | --- | ---: |
+| Bag of Holding | Tailoring bench 8 | 0 | 60 cloth, 30 devilstrand, 20 gold, 180 silver | 6,000 |
+| Cold Resistance rune | Smithy 8 | 0 | 30 plasteel, 40 jade, 25 gold, 240 silver | 7,000 |
+| Fire Resistance rune | Smithy 8 | 0 | 30 plasteel, 35 devilstrand, 25 gold, 240 silver | 7,000 |
+| Lightning Resistance rune | Smithy 8 | 0 | 30 plasteel, 6 components, 25 gold, 240 silver | 7,000 |
+| +1 rune | Smithy 6 | 1 | 50 steel, 15 gold, 120 silver | 4,000 |
+| Cleansing stone | Smithy 6 | 1 | 60 jade, 10 gold, 150 silver | 5,000 |
+| +2 rune | Smithy 10 | 2 | 40 plasteel, 15 gold, 175 silver | 8,000 |
+| Flame Tongue rune | Smithy 10 | 2 | 25 plasteel, 40 chemfuel, 15 gold, 90 silver | 8,000 |
+| Frost Brand rune | Smithy 10 | 3 | 40 plasteel, 35 jade, 15 gold, 90 silver | 9,000 |
+| Alchemy Jug | Smithy 10 | 3 | 20 jade, 10 gold, 50 silver | 10,000 |
+
+**Two kinds of scale.** Five additional bags take 300 cloth, 150 devilstrand, 100 gold, 900 silver and 30,000 work. The original bag can stay with the caravan. Two Flame Tongues take four arcane components plus the regular inputs. A colony can have the expertise for both orders while only having enough parts for one sword. A +2 bill makes a loose rune directly. It never consumes an equipped +1 weapon.
+
+**The Jug pays for itself over time.** Each copy retains the existing one-batch-per-day rule. It can supply neutroamine, chemfuel, beer or tea. A Jug cannot produce arcane components. Compare three working Jugs with trading for neutroamine and growing extra herbs. If the colony can immediately finance another Jug by selling the output, raise the material cost or reduce component availability before changing the existing Jug.
+
 ## Guild rewards
 
-### Preserve a reason to take every contract
+### Proposed contracts
 
-Do **not** add a bill for any existing Guild reward, including +1, Ember or the Scroll of Disenchantment. The current [Guild ledger](../Source/Guild/GuildLedger.cs) already gives nine named jobs distinct reward choices. Keep that list, its fallbacks and all existing sources, including dungeon finds and loot. The following are examples of rewards that remain outside colony production.
+Use the existing [reputation requirements and contract keys](GuildQuests.md#contracts). Rank here means the posting's minimum reputation, independent of party level. Keep scaled silver, XP on return, goodwill, reputation, objectives, rescuing the scout and existing travel rules. Only the item part of new offers changes. A row with a single material payout has no choice to make. All other rows give **one** of the three listed options. The existing optional Dawn Oath choice still applies when earned and available.
 
-| Contract | What industry can do for the expedition | What still makes the reward valuable |
-| --- | --- | --- |
-| The Fallen Champion | Pack Healing and put Lifeline on the rescuer. | Cinderbrand, the Bag of Holding or the Alchemy Jug. The Jug supplies real consumables without farming or trade. |
-| The toll at Greymaw Pass | Use Longstrider to get into position before the timed fight. | Oathbow's marked prey or Marvelous Pigments that replace real construction materials. |
-| The hollow howl | Use a temporary Stoneblood buffer against the pack. | Warning, a +1 enhancement rune or the cleansing stone. A craftable special rune can coexist with the +1. |
-| Under the ice | Bring Light and prepare a rescue coat. | Frost Brand's weapon effects, cold resistance or a Bag of Holding. Rime supplies none of those defensive benefits. |
-| The Ash Archivist | Bring Misty Step and a reserve Healing dose for the clerk. | Stoneheart, Flame Tongue or +2. A crafted weapon cannot replicate the fire rider and ignition. |
-| Starve the forge | Keep Rain ready near the squad. | Adamantine, fire resistance or passive repair from the mending stone. A smith's ordinary work still takes time and supplies. |
-| The spore ledger | Carry Antitoxin while one pawn copies the ledger. | Glamoured, Freedom of Movement or the oil of perfection. The workshop cannot buy a quality increase with a cheap bill. |
-| The second funeral | Bring Light and a trap-finding scroll into the crypt. | +3, Disruption or the Jug. No craftable anti-undead execution or enhancement ladder. |
-| The last beacon | Use a timed defensive buffer and protect the crew holding the objective. | Death Ward, Self-Repair or the immovable rod. Prevention of a lethal wound stays scarce. |
+| Contract | Reputation | Item payment | What the colony gets |
+| --- | ---: | --- | --- |
+| Road patrol | 0 | 1 arcane component, repeatable | A reliable first discovery and continuing supply after named jobs close. |
+| The hollow howl | 0 | 2 arcane components | Make two +1 runes or split the haul between a cleansing stone and a rune. |
+| The Fallen Champion | 0 | Cinderbrand, Bag of Holding or Alchemy Jug | Keep the full opening choice. The Bag and Jug can both start an industry. |
+| The toll at Greymaw Pass | 0 | Cinderbrand, Oathbow rune or 2 arcane components | Choose immediate combat power or parts for the smith. |
+| Under the ice | 0 | Frost Brand rune, Cold Resistance rune or Bag of Holding | A strong weapon, a whole family of protective runes or caravan capacity. Each works immediately. |
+| The Ash Archivist | 10 | Stoneheart charm, Flame Tongue rune or +2 rune | Keep a rare ward or bring home one of two advanced techniques. |
+| Starve the forge | 10 | Adamantine rune, mending stone or 3 arcane components | Choose a finished defense, a workshop tool or enough parts for a Jug. |
+| The spore ledger | 10 | Freedom of Movement rune, oil of perfection or 3 arcane components | Equip one pawn, improve a prized item or stock the workshop. |
+| The second funeral | 20 | +3 rune, Disruption rune or Alchemy Jug | All three are ready to use. A second route to the Jug for colonies that took the Bag. |
+| The last beacon | 20 | Death Ward rune, Self-Repair rune or immovable rod | Three finished rewards with no manufacturing bill. |
 
-Keep Dawn Oath as the existing optional-objective choice. The replacements for previously claimed Cinderbrand and Stoneheart, other dungeon runes and equipment remain protected too. Road patrol remains a repeatable silver and XP contract. Never make an expedition pay fewer items, delay its XP, alter rescue credit or grant an extra choice because an industrial project is complete.
+**Keep the promise of the footage.** A new colony can still claim and equip Cinderbrand, take a Bag of Holding or install an Alchemy Jug straight from The Fallen Champion. Neither top-rank contract pays materials in place of its finished choice. Preserve Wounding and Dragon Slayer as the respective Cinderbrand replacements and Seal of Refuge as Stoneheart's replacement. Dawn Oath still occupies its own conditional choice. A craft, trade or study never sets a unique claim flag. Check the exact filmed claim against the final board before release. Flag any mismatch to the trailer and guide owners.
 
-**A late colony still has a reason to go out.** Imagine a miner with a favorite masterwork sword, Quarry and the Balanced Grip tune. Winning +2 improves that same sword while keeping the mining benefit and the tune. Later the player can erase Quarry and bind Frost Brand for a raid on the foundry, or spend a Scroll of Disenchantment to move Quarry to another miner first. A second +2 can outfit a second fighter. A richer workshop gives the colony more good equipment worth enchanting.
+**Keep the displaced items in circulation.** Warning, Marvelous Pigments, Fire Resistance and Glamoured retain their existing dungeon sources. Cleansing stones and +1 runes also gain production. Retain the independent crypt's dedicated rune draw and finished tools. Keep all existing definitions loadable. Do not put the 19 ordinary products into these treasure draws. A colony should still be excited to find an intact tool or a costly rune, even after researching it.
 
-**Watch the first magical weapon.** Even a utility inscription can overcome resistance to nonmagical weapon hits. Compare the cost and timing of equipping six fighters with Rime against the first Guild trip and temporary Magic Weapon. If this trivializes early encounters, adjust the recipe or its research tier. Keep a single meaning of magical damage across all three sources.
+### What remains scarce
 
-### Let discoveries help without making them compulsory
+- **Only the ten products in the discovery table gain bills from the current reward set.** Keep Cinderbrand, Dawn Oath, Stoneheart, Seal of Refuge, +3, Death Ward, Disruption, Oil of Perfection, the Scroll of Disenchantment and other unlisted treasures outside production. Keep all their live effects. Materials never substitute for a disenchantment scroll.
+- **A finished reward saves the entire bill.** A recovered Frost Brand equips a fighter now, teaches Frost binding and saves three components plus other inputs and 9,000 work for that first blade. A subsequent copy still saves a full bill. A bag remains useful on another hauler. The first rare find can matter before electricity or advanced research.
+- **Keep a renewable supply.** Contracts are the reliable route. A player who fails a named job, chooses another reward or has violent quests disabled can still finish every industrial project. Start with 1–2 components per exotic goods shipment and one rotating study example at an eligible friendly trading settlement per restock. Use the existing trade screen and ordinary silver. Buy and sell components. Sell the six finished study examples to players only through this deliberate stock rule, respecting their normal packed or loose form. Review the current sell-only definitions and trader filters together. Keep other rare rewards out of random trader stock.
+- **Avoid a permanent lockout.** Cycle through unstudied examples before repeats at the same settlement. Save the selection until restock. If settlement trade is unavailable, provide the same missing-example rotation through visiting exotic traders. For a colony with all examples studied, offer components instead. Test a world with a single accessible trading partner and a mature save with all contracts closed. Classless workers use the same research and bills regardless of the source.
+- **Watch the first magical weapon.** Even a utility inscription can overcome resistance to nonmagical hits. Compare six Rime weapons, the new +1 bill and temporary Magic Weapon. Keep a single definition of magical damage. If this trivializes early fights, tune cost or timing.
 
-Prototype a **Study** order on a recovered item only after the three basic products work. Example links are an Alchemy Jug to Medicinal alchemy, Frost Brand to Rune binding, and Glamoured to Greater inscriptions. At an ordinary research bench an eligible researcher studies the selected loose item for 1,500 base work. Show the item, current project, credit and return destination. Respect reservations. Return the exact item unchanged. For a placeable tool, accept its packed state only. The player can skip the study and use or sell the treasure immediately.
+### Board, saves and production rules
 
-Grant up to **20% of that project's base cost once per colony per project**, capped by the eligible work still needed. Require the matching active project and normal prerequisites. Store the study flag against a stable project ID at the same moment as the progress. A second copy, sale, rebinding, rename, board change or second map grants no extra progress. A completed or changed project, cancellation or missing item leaves the opportunity intact. Never teach the recipe for the studied item. If this is too cumbersome, remove the shortcut and retain ordinary research. No new research currency, drop table or additional claim step.
-
-### Keep the loot pools separate in code
-
-- [GuildGoods.Runes](../Source/Guild/GuildWorkshops.cs) currently derives from the broad list of all `GuildRune` definitions except Ember. The [crypt](../Source/Creatures/GuildCrypt.cs) draws a reserved rune chest from that pool and the [board](../Source/UI/GuildBoard.cs) uses it for its catalog. Freeze the current eligible IDs in a baseline test. Explicitly filter by source before adding any workshop definitions. Do not lower the chance of finding rare gear by filling the draw with cheap craftables.
-- The [rune commands](../Source/Guild/GuildRuneOrders.cs) still need to find both families. Separate binding eligibility, disenchantment, catalog visibility, loot and production. Give workshop products their own source metadata and inspect the loaded definitions. The [Guild rune base](../Defs/RimRealms_GuildRunes.xml) carries the reward marker and sale restrictions. Never inherit it blindly. Use shared binding behavior, stable effect IDs and a specific target validator for each new effect.
-- Keep [Wish](../Source/Spells/Utility/WishItems.cs) exclusions for all Guild rewards. Exclude finished workshop magic from item generation in the pilot so bulk quantity selection cannot bypass production. Leave ordinary resource wishes and legal research completion intact. Do not let Creation, generic salvage, scroll copying, Spell-Storing Item or dismantling turn one reward into two.
+1. **Persist the promise.** The [ledger](../Source/Guild/GuildLedger.cs) currently reconstructs shortlists and handles Road patrol as silver only. Save the reward version, option IDs, quantities, replacements and conditional bonus eligibility when the posting is generated. Qualify the bonus through the actual objective. Preserve pre-update active postings, accepted jobs, returning parties and pending claims under their original rules, including silver-only patrols. New terms begin at the next refresh. Never reopen a closed job or replace an owned item.
+2. **Pay exactly once.** Show guaranteed silver separately from the item payout in the board, native quest, letter and claim. Make the full option list and quantities visible before acceptance. Road patrol and The hollow howl show **Collect payment** with the fixed stack, even when there is no choice. Do not require a fake selection. Validate the stored option, place the correct stack or packed item and settle once. Failed placement leaves the claim retryable without partial payment. Test cancel, save, claim from another board or waygate and reload. No extra XP, silver, materials, goodwill or claim flags.
+3. **Separate sources from behavior.** [GuildGoods](../Source/Guild/GuildWorkshops.cs) currently lists almost every rune for both the [crypt](../Source/Creatures/GuildCrypt.cs) and [board](../Source/UI/GuildBoard.cs). Keep explicit membership for treasure, trade, study and production. The board's catalog should show how each item is obtained. The [rune orders](../Source/Guild/GuildRuneOrders.cs) use the same binding and extraction rules for a given effect regardless of origin. An existing +2 rune has one definition and one value whether found or made.
+4. **Prevent free copies.** Exclude components, study examples and finished magic from free item generation through [Wish](../Source/Spells/Utility/WishItems.cs) or Creation. A research wish still respects missing analysis. Fabricate may perform an eligible bill only after all prerequisites and with every real ingredient. No component refund from erasing, extraction, dismantling, cancel after completion or generic salvage. Never reset charges by packing or studying. Verify the same stack count through splitting, hauling, interrupted work, transfer, trade and reload.
+5. **Artificers improve throughput.** Apply eligible work speed tuning to the bill, including copies made by an ordinary coworker. Local Extraction applies only to its designated medicine recipe. A tuned bench cannot save an arcane component, skip analysis, waive a skill requirement or multiply the output. Equipping a crafted rune leaves both the original equipment and any compatible tune intact.
 
 ## Economy
 
-**Starting cost model.** Recipe work, material supply, carrying weight, market value and actual consumption all matter. Start near 120% of raw input value for most finished goods, rounded to readable prices. Verify real trader spreads and wealth in game. Guild prices are a useful check, but the main dividing line is what an item does. A short-lived dose can be valuable in one fight. A rare relic can change the way a colony spends every day.
+**Starting cost model.** Recipe work, material supply, carrying weight, market value and actual consumption all matter. For the 19 ordinary goods start near 120% of raw input value, rounded to readable prices. Verify real trader spreads and wealth in game. Guild prices are a useful check, but the main dividing line is what an item does. A short-lived dose can be valuable in one fight. A rare relic can change the way a colony spends every day.
 
 | Example | Input value | Proposed output | Question to answer |
 | --- | ---: | ---: | --- |
@@ -146,14 +204,17 @@ Grant up to **20% of that project's base cost once per colony per project**, cap
 
 **Pack for The spore ledger.** Make two Healing potions, one Antitoxin, one Rain scroll and one Find Traps scroll. Budget 2 industrial medicine, 3 herbal medicine, 3 neutroamine, 7 cloth, 5 steel and 58 silver. That is 4,850 base work, 0.70 kg of supplies and a proposed 200 silver in stock. Scout the approaches, allow the copier three uninterrupted seconds and keep fire away from the original. All five products are optional. Test whether the extra safety was worth the supplies actually spent.
 
-**Trade and wealth.** Let appropriate traders supply ordinary inputs and buy matching finished goods. Start with occasional small lots of basic potions and utility scrolls. Keep advanced supply player-made during the trial. Track the applied rune's value exactly once when loose, installed, worn, sold or recovered. Erasure removes the premium. Never grant both the loose rune's value and the same premium on the host. Verify caravan loading, CE bulk and mass, split stacks, stockpile wealth and multi-map transfers.
+**Trade and wealth.** Let appropriate traders supply ordinary inputs and buy matching finished goods. Start with occasional small lots of basic potions and utility scrolls. Limit advanced trader supply to the [discovery stock](#what-remains-scarce) during the trial. Track the applied rune's value exactly once when loose, installed, worn, sold or recovered. Erasure removes the premium. Never grant both the loose rune's value and the same premium on the host. Verify caravan loading, CE bulk and mass, split stacks, stockpile wealth and multi-map transfers.
+
+**Value a contract against production.** With trial components at 250 silver, a +1 rune uses 615 silver in inputs against its current 750 value. A Bag of Holding costs 635 against 800. A Jug costs 1,000 against 1,100. Use actual trader quotes for buying and selling. Track sale proceeds from patrol materials alongside scaled silver and XP. Compare a full quadrum of patrols with ordinary manufacturing, including injuries and time away. If players take patrols purely to sell components, adjust resale or the material payout before changing the named rewards.
 
 **Artificer contribution.** At level 2, Efficient Work gives **Work speed factor +25%** on six completions of one eligible recipe at a supported bench. For example, six Healing potions still consume six medicine, six neutroamine and 90 silver. At one base work per tick, processing takes 5,760 ticks instead of 7,200 before setup and hauling. A lab can favor the Alchemist's Local Extraction for ordinary local medicine or Continuous Run for eligible potions, giving **Work speed factor +42.9%** from the second consecutive batch through the twelfth. Neither manufactures extra doses or removes minimum costs. The Alchemist's field healing is separate from drinking a bottle. A stored spell is prepaid by a caster and remains limited by the existing item feature. A scroll is paid for by the colony and consumed by the reader. No extra subclass bonus, spell charge, free mastery use or automatic XP from making, reading or selling a stack beyond normal eligible work.
 
 ## Playable milestones
 
 1. **Three products in a classless colony.** After the ordinary medicine baseline, make Healing, Rain and Rime. Keep the planned prerequisites in the internal test. A project whose products are still pending stays out of player builds until it unlocks something useful. Use the real research tree and bill menus with Core and Harmony, violent quests off. Include the prerequisite branches, test useful low-tech access and avoid shipping empty research nodes. Verify consumption on a bleeding patient, a fire extinguished before release, a fueled cooler, a melee wound and lossless transfer on a copied save with a real Guild scroll.
-2. **Supply a real expedition.** Add Night Sight, Longstrider, Antitoxin, Light, Find Traps, Feather Fall, Lamplight and Lifeline. Run a caravan and a portal rescue. Recheck with a fully classless party. Measure time, materials, safe return, doses actually used and jobs saved. Compare a trip with a caster, a trip with supplies and a trip with both.
-3. **Late workshop.** Trial the remaining advanced goods in separate groups. Compare a dozen Fireball readers with an ordinary raid defense, repeated Plant Growth with a hydroponics harvest and Invisibility with actual guards. Verify the workstation, skill, input and output of every row before adding it to the playable catalog. Drop products that only duplicate an existing item or require constant manual maintenance.
-4. **Protect Guild value.** Compare all nine named reward lists, bonus choices, replacements, repeatable patrol and reserved rune chest membership against the untouched baseline. Return through both routes on separate fixtures. Verify XP on return, open the claim, cancel it, reload, select a reward and verify exactly one settlement. Run a mature workshop for a quadrum and ask which contracts remain worth the risk. If a craftable erases a signature reward's use, change that craftable first.
-5. **Finish the player path.** Follow the [shared completion checks](Phase3Plan.md#completion-checks-for-each-change). Test job reservations, interrupted and simultaneous uses, save/reload before and after each payment, full inventory, no allowed ingredients, high skill, original class spell behavior, unsupported gear and optional providers. Review the research tree, bills, product info, carrier orders, gear menus, trade, active effects and guide in English and Simplified Chinese. Include commands outside the sheet in the handoff. Keep public guide and Workshop edits with their owners.
+2. **Prove discovery before expanding the catalog.** Claim the Bag from The Fallen Champion, study it, finish Expanded storage and make five more without another expedition. Complete a patrol, study its single component and use that very unit to make a +1 rune. A second bill waits for another component. Repeat with a peaceful trader in a classless Core-only colony. Keep the old claims working until each new payout has a functioning use.
+3. **Supply a real expedition.** Add Night Sight, Longstrider, Antitoxin, Light, Find Traps, Feather Fall, Lamplight and Lifeline. Run a caravan and a portal rescue. Recheck with a fully classless party. Measure time, materials, safe return, doses actually used and jobs saved. Compare a trip with a caster, a trip with supplies and a trip with both.
+4. **Late workshop.** Add the remaining discovery bills. Verify all seven prerequisites, all ten existing products and repeat production. Trial the remaining advanced goods in separate groups. Compare a dozen Fireball readers with an ordinary raid defense, repeated Plant Growth with a hydroponics harvest and Invisibility with actual guards. Verify the workstation, skill, input and output of every row before adding it to the playable catalog. Drop products that only duplicate an existing item or require constant manual maintenance.
+5. **Migrate and exercise the board.** Compare each legacy claim with the shipped table and each new offer with the proposed table. Exercise all nine named jobs, repeatable patrol, conditional choices, unique replacements and independent dungeon draws. Test both travel routes, peaceful acquisition, blocked payout and save/reload. Run a mature workshop for a quadrum. Record which finished items, samples and materials players choose after completing their research.
+6. **Finish the player path.** Follow the [shared completion checks](Phase3Plan.md#completion-checks-for-each-change). Test job reservations, interrupted and simultaneous uses, save/reload before and after each payment, full inventory, no allowed ingredients, high skill, original class spell behavior, unsupported gear and optional providers. Review offers, study orders, missing examples, research tree, bills, product info, carrier orders, gear menus, trade, active effects and guide in English and Simplified Chinese. Include commands outside the sheet in the handoff. Keep public guide and Workshop edits with their owners.

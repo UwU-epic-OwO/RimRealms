@@ -4,7 +4,7 @@
 
 ## The test for a new item
 
-The [Phase 3 industry proposal](MagicIndustry.md) separates craftable products from [contract and dungeon rewards](MagicIndustry.md#guild-rewards). Keep the current reward pool and the existing Scroll of Disenchantment out of ordinary recipes.
+The [Phase 3 proposal](MagicIndustry.md#studying-recovered-items) gives ten existing treasures repeatable recipes. Study preserves the original. Six recipes consume arcane components and four use ordinary materials alone. [Revised contracts](MagicIndustry.md#proposed-contracts) supply both materials and ready-to-use items. Preserve the original effects, paid extraction and uncraftable Scroll of Disenchantment. The implementation notes below describe the shipped systems.
 
 Ask what the colony can do with the item that a larger workforce still could not do. Then count the extra actions the player will take over a quadrum. An item that saves a pawn an hour by asking the player to repeat a command every day needs another design pass.
 

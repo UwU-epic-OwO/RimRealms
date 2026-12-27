@@ -2,6 +2,8 @@
 
 [Roadmap](Compatibility.md#core-roadmap) · [Phase 1 maintenance](Phase1Maintenance.md) · **Phase 2 · Core**
 
+This is the Phase 2 baseline for existing saves. The [proposed Phase 3 payouts](MagicIndustry.md#proposed-contracts) introduce material rewards and [study unlocks](MagicIndustry.md#studying-recovered-items) on future postings. Retain the terms below for existing postings, accepted contracts and outstanding claims.
+
 ## Development build
 
 Build a notice board under Misc for 25 wood. It works without power or research. The colony shares one contract and one independent dungeon lead across boards. Choose Vanilla, Simple or Adventurers’ Guild from the board header. This preference is independent of the character sheet. The two columns scroll separately. The Magic items tab shows all current rewards with their effects and links to native info cards. Read the [magic item design principles and implementation checklist](MagicItems.md) before adding or changing items.
