@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_RescuePorters>Smoke rescue</RR_RescuePorters>
+  <RR_RescuePortersTerms>Level {0} guards cover the volcanic side chambers. With a colonist capable of manipulation, right-click each downed porter and choose Carry to stairs. Get both to the cyan circle alive. The Guild takes each porter at the exit.</RR_RescuePortersTerms>
+  <RR_Fold>Wolves at the fold</RR_Fold>
+  <RR_FoldTerms>Level {0} expedition. Open either stock gate in the north. Have a capable handler right-click the pen marker by the stairs and choose Call the flock. Stay within the cyan circle. Two wolves strike as the flock crosses the hall. Save at least three of four sheep. No Animals level required.</RR_FoldTerms>
+  <RR_Crossing>The last crossing</RR_Crossing>
+  <RR_CrossingTerms>Level {0} raiders. With a capable handler, right-click the pack mule in the north and choose Lead pack mule. Walk down the exposed aisle or around the outer cloister to the cyan circle. Expect a halfway ambush. The mule waits beyond six cells or if its handler falls. Another handler can take over. Keep it alive. No Animals level required.</RR_CrossingTerms>
+  <RR_Stores>Save the stores</RR_Stores>
+  <RR_StoresTerms>A level {0} Rogue guards the foundry. Bring a firefighter. Right-click the north storeroom seal to open it. The first breach starts two fires. Right-click each flame and choose Beat out fire. Keep at least two of three crates intact and the room free of fire for five consecutive seconds.</RR_StoresTerms>
+  <RR_Siege>Break the siege</RR_Siege>
+  <RR_SiegeTerms>Level {0} crews guard the east and west bolt throwers. Destroy both or right-click each to Cut bowstring with four uninterrupted seconds of manipulation. Entering the yellow five-cell ring around the wagon starts a volley every 15 seconds. Each armed engine removes one of six sections per volley, even without its crew. Save the wagon.</RR_SiegeTerms>
+  <RR_ReliefCarry>Carry to stairs</RR_ReliefCarry>
+  <RR_ReliefCarried>Porters safe {0}/2</RR_ReliefCarried>
+  <RR_ReliefOpen>Open storeroom</RR_ReliefOpen>
+  <RR_ReliefBeat>Beat out fire</RR_ReliefBeat>
+  <RR_ReliefBurning>The storeroom is burning! Right-click each flame to beat out the fire.</RR_ReliefBurning>
+  <RR_ReliefDry>Crates {0}/3 · Fire-free {1}/5 s</RR_ReliefDry>
+  <RR_ReliefCut>Cut bowstring</RR_ReliefCut>
+  <RR_ReliefSiege>Disabled {0}/2 · Wagon {1}/6 · {2}</RR_ReliefSiege>
+  <RR_ReliefNext>Volley in {0} s</RR_ReliefNext>
+  <RR_ReliefIdle>Outside the yard</RR_ReliefIdle>
+  <RR_ReliefFlock>Safe {0}/3 · {1}</RR_ReliefFlock>
+  <RR_ReliefGateOrder>Open stock gate</RR_ReliefGateOrder>
+  <RR_ReliefCall>Call the flock</RR_ReliefCall>
+  <RR_ReliefCalled>Calling the flock</RR_ReliefCalled>
+  <RR_ReliefLead>Lead pack mule</RR_ReliefLead>
+  <RR_ReliefFollowing>Following {0}</RR_ReliefFollowing>
+  <RR_ReliefMule>Guild pack mule</RR_ReliefMule>
+  <RR_ReliefAttack>Ambush at the crossing! Protect the animals.</RR_ReliefAttack>
+  <RR_ReliefSafe>The Guild has taken custody at the stairs.</RR_ReliefSafe>
+  <RR_ReliefNear>Wolves start 12 cells from the crossing, opposite the opened gate.</RR_ReliefNear>
+  <RR_ReliefFar>Wolves start 14 cells from the crossing, opposite the opened gate.</RR_ReliefFar>
+  <RR_ReliefEast>east</RR_ReliefEast>
+  <RR_ReliefWest>west</RR_ReliefWest>
+  <RR_ReliefAmbush>The Rogue attacks from the {0} at the midpoint.</RR_ReliefAmbush>
+  <RR_ReliefRogue>The Rogue guards the {0} wing.</RR_ReliefRogue>
+  <RR_ReliefRanger>The Ranger covers the {0} approach.</RR_ReliefRanger>
+</LanguageData>

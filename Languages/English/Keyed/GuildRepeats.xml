@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_OnlyStanding>+{0} reputation and goodwill · Item payment</RR_OnlyStanding>
+  <RR_Group0>Silver and a component</RR_Group0>
+  <RR_Group1>Two arcane components</RR_Group1>
+  <RR_Group2>Choose a finished item</RR_Group2>
+  <RR_RepeatsReady>Repeatable · 4 jobs</RR_RepeatsReady>
+  <RR_GroupWait>Ready in {0}</RR_GroupWait>
+  <RR_PostingWait>Suggested jobs appear first. All four share a wait of {0} after payment.</RR_PostingWait>
+  <RR_PinnedPayout>Reward</RR_PinnedPayout>
+  <RR_RetryJob>Retry</RR_RetryJob>
+  <RR_CollectGoods>Your party is home. Collect the promised item beside this board.</RR_CollectGoods>
+  <RR_StudyList>Study examples</RR_StudyList>
+  <RR_PaymentBlocked>Clear space for the whole payment within eight cells of the board. You can also collect at another board.</RR_PaymentBlocked>
+</LanguageData>

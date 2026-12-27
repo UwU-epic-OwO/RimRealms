@@ -11,7 +11,7 @@ public sealed partial class GuildLedger
     internal Site delve;
     internal Thing vessel;
     internal int rebirth,exploreAt;
-    int delveExpiry;
+    internal int delveExpiry;
     internal bool Lich=>job==GuildJob.Lich;
     GuildStair entrance;
     internal Map Depths {
@@ -25,6 +25,7 @@ public sealed partial class GuildLedger
     }
     void ExposeDepths(){
         ExposeGates();
+        ExposeFinds();
         Scribe_References.Look(ref delve,"delve");
         Scribe_References.Look(ref vessel,"phylactery");
         Scribe_Values.Look(ref rebirth,"rebirth");
@@ -46,6 +47,7 @@ public sealed partial class GuildLedger
         if(portalMode){
             exploreGate=Deliver(board,false);
             if(exploreGate==null)return false;
+            find=null;
             exploreAt=Now+7*60000;
             delveExpiry=Now+18*60000;
             return true;
@@ -54,6 +56,7 @@ public sealed partial class GuildLedger
             false,false,validator:t=>stage!=GuildStage.Offered || t!=tile))return false;
         delve=SiteMaker.MakeSite(DefDatabase<SitePartDef>.GetNamed("RR_GuildDelve"),where,null);
         Find.WorldObjects.Add(delve);
+        find=null;
         exploreAt=Now+7*60000;
         delveExpiry=Now+18*60000;
         return true;

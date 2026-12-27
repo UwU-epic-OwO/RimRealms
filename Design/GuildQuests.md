@@ -4,7 +4,7 @@
 
 This is the Phase 2 baseline for existing saves. The [proposed Phase 3 payouts](MagicIndustry.md#proposed-contracts) introduce material rewards and [study unlocks](MagicIndustry.md#studying-recovered-items) on future postings. Retain the terms below for existing postings, accepted contracts and outstanding claims.
 
-The [Phase 3 development build](Phase3Status.md) already adds study, revised payouts and peaceful supply orders. The [expedition proposal](GuildRecovery.md) expands Road patrol into a choice of twelve repeatable jobs across three payment groups. It also offers two routes to a chosen find and local loot choices in all nine layouts. The tables below preserve the Phase 2 baseline.
+The [Phase 3 development build](Phase3Status.md) adds study, revised payouts and peaceful supply orders. [Repeatable contracts and targeted loot](GuildRecovery.md) expand Road patrol into a choice of twelve jobs across three payment groups. Choose between two routes to a specific find or explore for a choice of treasures. The tables below preserve the Phase 2 baseline.
 
 ## Development build
 

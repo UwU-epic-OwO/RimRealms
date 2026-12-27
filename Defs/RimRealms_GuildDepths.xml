@@ -39,7 +39,7 @@
   </GenStepDef>
   <ThingDef ParentName="BuildingBase">
     <defName>RR_GuildChest</defName><label>old chest</label>
-    <description>Select a colonist and right-click to open the chest. Breaking it spills the contents on the floor.</description>
+    <description>Select a colonist and right-click to take one prize. If the chest breaks, only the first option falls to the floor.</description>
     <thingClass>RimDND.GuildChest</thingClass>
     <graphicData><texPath>Things/RimRealms/GuildChest</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(1.4,1.4)</drawSize></graphicData>
     <rotatable>false</rotatable><passability>PassThroughOnly</passability><fillPercent>0.3</fillPercent>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_Survey>Survey the pass</RR_Survey>
+  <RR_SurveyTerms>A level {0} Ranger guards one overlook. Survey any two of the three cyan markers in the west, east and north. Keep a standing, awake party member within two cells with clear sight for three continuous seconds per marker. You can split up. Losing two unsurveyed markers fails the job.</RR_SurveyTerms>
+  <RR_Roadblock>Clear the road</RR_Roadblock>
+  <RR_RoadblockTerms>A level {0} Fighter guards one lane. Attack a rockfall in the west or east aisle. Send a scout onto the cleared tile and then to the fragile waypost three cells north. Blast damage can destroy a post. Lose both routes and the job fails.</RR_RoadblockTerms>
+  <RR_Watch>The hungry watch</RR_Watch>
+  <RR_WatchTerms>Bring 4 packaged survival meals or 40 pemmican through the entrance. A level {0} Ranger covers the central post. Try the far post in the north instead. Carry the food or unload it beside a post. Right-click the post to deliver one lot. Requires manipulation. Lose both posts and the job fails.</RR_WatchTerms>
+  <RR_Salvage>Foundry salvage</RR_Salvage>
+  <RR_SalvageTerms>A level {0} Fighter and Ranger guard opposite wings. Right-click each scrap pile and choose Mark for collection. Each takes three uninterrupted seconds and requires manipulation. You may split up. Losing unmarked scrap fails the job.</RR_SalvageTerms>
+  <RR_Dispatch>The missing dispatch</RR_Dispatch>
+  <RR_DispatchTerms>A level {0} Rogue guards the northern route book. Right-click it to copy the route for three uninterrupted seconds. Requires manipulation. This alerts a Fighter and Wizard. Keep a standing, awake party member within four cells of the entrance beacon for ten seconds total. Leaving pauses the signal. Lose the book before copying or the beacon before sending and the job fails.</RR_DispatchTerms>
+  <RR_SealJob>The counterfeit seal</RR_SealJob>
+  <RR_SealTerms>Level {0} guards watch the passages. Right-click two witness plaques in the west, east or central vault. Match the two clues to a seal in the north and right-click to stamp it. Requires manipulation. A wrong stamp triggers an ambush once. Lose the original or too many clues and the job fails.</RR_SealTerms>
+  <RR_ErrandRaid>The alarm sounds. A Fighter and Wizard are closing in.</RR_ErrandRaid>
+  <RR_ErrandBreach>Rockfall cleared. Step through the gap and reach the post to the north.</RR_ErrandBreach>
+  <RR_ErrandCrossed>Gap crossed. Move this scout to the waypost.</RR_ErrandCrossed>
+  <RR_ErrandSeen>Overlooks surveyed · {0}/2</RR_ErrandSeen>
+  <RR_ErrandLanes>West · {0}    East · {1}</RR_ErrandLanes>
+  <RR_ErrandCargo>Deliver 4 packaged survival meals or 40 pemmican at either post.</RR_ErrandCargo>
+  <RR_ErrandMarked>Scrap marked · {0}/2</RR_ErrandMarked>
+  <RR_ErrandSignal>Hold the entrance beacon · {0}/10 s</RR_ErrandSignal>
+  <RR_ErrandCopy>Copy the route in the north.</RR_ErrandCopy>
+  <RR_ErrandClues>Clues {0}/2 · Rim {1} · Sky {2} · Landmark {3}</RR_ErrandClues>
+  <RR_ErrandRuined>Lost</RR_ErrandRuined>
+  <RR_ErrandBlocked>Blocked</RR_ErrandBlocked>
+  <RR_ErrandFar>Reach the post</RR_ErrandFar>
+  <RR_ErrandGap>Cross the gap</RR_ErrandGap>
+  <RR_ErrandRound>round</RR_ErrandRound>
+  <RR_ErrandSquare>square</RR_ErrandSquare>
+  <RR_ErrandSun>sun</RR_ErrandSun>
+  <RR_ErrandMoon>moon</RR_ErrandMoon>
+  <RR_ErrandTower>tower</RR_ErrandTower>
+  <RR_ErrandWave>wave</RR_ErrandWave>
+  <RR_ErrandDelivery>Deliver provisions</RR_ErrandDelivery>
+  <RR_ErrandMark>Mark for collection</RR_ErrandMark>
+  <RR_ErrandCopyRoute>Copy route</RR_ErrandCopyRoute>
+  <RR_ErrandExamine>Examine plaque</RR_ErrandExamine>
+  <RR_ErrandStamp>Stamp seal</RR_ErrandStamp>
+  <RR_ErrandFed>Provisions delivered.</RR_ErrandFed>
+  <RR_ErrandWrong>That seal is a forgery. Check the clues and try again.</RR_ErrandWrong>
+  <RR_ErrandCorrect>Authentic seal stamped.</RR_ErrandCorrect>
+  <RR_ErrandNeedClues>Examine two plaques first.</RR_ErrandNeedClues>
+  <RR_ErrandObserving>Survey · {0}%</RR_ErrandObserving>
+  <RR_ErrandDone>Complete</RR_ErrandDone>
+  <RR_ErrandMeals>Deliver 4 packaged survival meals</RR_ErrandMeals>
+  <RR_ErrandPemmican>Deliver 40 pemmican</RR_ErrandPemmican>
+  <RR_ErrandMissing>Bring the full lot or unload it beside this post</RR_ErrandMissing>
+  <RR_ErrandRouteSurveyA>Ranger at the west overlook</RR_ErrandRouteSurveyA>
+  <RR_ErrandRouteSurveyB>Ranger at the east overlook</RR_ErrandRouteSurveyB>
+  <RR_ErrandRouteRoadA>Fighter in the west</RR_ErrandRouteRoadA>
+  <RR_ErrandRouteRoadB>Fighter in the east</RR_ErrandRouteRoadB>
+  <RR_ErrandRouteWatchA>Central post or sheltered northeast post</RR_ErrandRouteWatchA>
+  <RR_ErrandRouteWatchB>Central post or sheltered northwest post</RR_ErrandRouteWatchB>
+  <RR_ErrandRouteScrapA>Ranger in the west, Fighter in the east</RR_ErrandRouteScrapA>
+  <RR_ErrandRouteScrapB>Fighter in the west, Ranger in the east</RR_ErrandRouteScrapB>
+  <RR_ErrandRouteDispatchA>Fighter from the west, Wizard from the east</RR_ErrandRouteDispatchA>
+  <RR_ErrandRouteDispatchB>Wizard from the west, Fighter from the east</RR_ErrandRouteDispatchB>
+  <RR_ErrandRouteSealA>Rogue in the west, Fighter in the center</RR_ErrandRouteSealA>
+  <RR_ErrandRouteSealB>Rogue in the east, Fighter in the center</RR_ErrandRouteSealB>
+</LanguageData>

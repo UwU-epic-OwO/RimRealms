@@ -37,16 +37,19 @@ public sealed partial class GuildStair : MapPortal
     protected override Map GeneratePocketMapInt(){
         var g=GuildLedger.CurrentLedger;
         bool mission=g.stage==GuildStage.Travel && (g.missionGate==this || g.site==Map.Parent);
+        var manifest=!mission && (g.exploreGate==this || g.delve!=null && g.delve==Map.Parent)?g.find:null;
         Map map;
         var previous=CryptRooms.Requested;
         try{
             if(mission)CryptRooms.Requested=g.job switch{
+                >= GuildJob.Survey => g.RepeatPlan,
                 GuildJob.Sabotage=>CryptPlan.Foundry,
                 GuildJob.Signal=>CryptPlan.Volcanic,
                 GuildJob.Archive=>CryptPlan.Toxic,
                 GuildJob.Rescue=>CryptPlan.Ice,
                 _=>previous
             };
+            else if(manifest!=null)CryptRooms.Requested=manifest.plan;
             map=base.GeneratePocketMapInt();
         }finally{CryptRooms.Requested=previous;}
         if(mission && !g.Lich){
@@ -79,17 +82,7 @@ public sealed partial class GuildStair : MapPortal
             LordMaker.MakeNewLord(faction,new LordJob_DefendPoint(cell,5f,12f),map,new[]{guard});
         }
         int side=Rand.Bool?1:-1;
-        var loot=new List<string>(GuildGoods.Tools){"RR_Holding","RR_EmberRune"};
-        loot.Shuffle();
-        // Keep the existing tool pool intact and reserve one chest for a rune.
-        loot[2]=GuildGoods.Runes.RandomElement();
-        for(int i=0;i<3;i++){
-            var cell=center+new IntVec3(i==2?3:i==0?-19:19,0,i==2?19:3);
-            if(i==1 && RimDndMod.Settings.monsterSites && Rand.Chance(.35f) &&
-                Bestiary.Entries.FirstOrDefault(e=>e.concept=="Mimic")?.Resolve(RimDndMod.Settings) is PawnKindDef mimic &&
-                BestiaryTrickComp.TryPlaceDisguise(mimic,cell,map))continue;
-            ((GuildChest)GenSpawn.Spawn(ThingDef.Named(i==2?"RR_GuildCache":"RR_GuildChest"),cell,map)).loot=loot[i];
-        }
+        PlaceChests(map,manifest);
         map.GetComponent<GuildAmbush>().Arm(center+new IntVec3(17*side,0,lich?19:-2),level);
         if(lich){
             g.vessel=GenSpawn.Spawn(ThingDef.Named("RR_Phylactery"),center+new IntVec3(17*side,0,17),map);
@@ -103,16 +96,21 @@ public sealed partial class GuildStair : MapPortal
     }
 }
 
-public sealed class GuildChest : Building
+public sealed partial class GuildChest : Building
 {
     internal string loot;
     public override void ExposeData(){
         base.ExposeData();
         Scribe_Values.Look(ref loot,"guildContents");
+        ExposeChoices();
     }
     public override IEnumerable<FloatMenuOption> GetFloatMenuOptions(Pawn pawn){
         foreach(var entry in base.GetFloatMenuOptions(pawn))yield return entry;
-        if(loot!=null && pawn.IsColonistPlayerControlled && pawn.CanReserveAndReach(this,PathEndMode.Touch,Danger.Deadly))
+        if(loot==null || !pawn.IsColonistPlayerControlled || !pawn.CanReserveAndReach(this,PathEndMode.Touch,Danger.Deadly))yield break;
+        if(slot!=ChestSlot.Legacy){
+            yield return Order(pawn,false);
+            if(Other!=null)yield return Order(pawn,true);
+        }else
             yield return new FloatMenuOption((def.defName=="RR_GuildCache"?"RR_GuildOpenCrate":"RR_OpenChest").Translate(),
                 ()=>pawn.jobs.TryTakeOrderedJob(JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("RR_GuildUse"),this)));
     }
@@ -126,16 +124,23 @@ public sealed class GuildChest : Building
         base.Destroy(mode);
         if(contents==null)return;
         var item=GuildGoods.Create(contents);
+        item.stackCount=count;
         if(!GenPlace.TryPlaceThing(item,cell,map,ThingPlaceMode.Near))GenSpawn.Spawn(item,cell,map);
+        Remember(contents);
     }
     internal bool Open(Pawn pawn){
         if(loot==null || !Spawned || pawn.Map!=Map || pawn.Downed || !pawn.IsColonistPlayerControlled ||
             !pawn.Position.AdjacentTo8WayOrInside(Position))return false;
-        var item=GuildGoods.Create(loot);
-        if(!GenPlace.TryPlaceThing(item,Position,Map,ThingPlaceMode.Near))return false;
+        var job=pawn.CurJob;
+        var choice=job?.targetA.Thing==this && job.def.defName=="RR_GuildUse"?job.thingDefToCarry?.defName:null;
+        if(choice!=null && choice!=loot && choice!=Other)return false;
+        bool second=choice!=null && choice==Other;
+        if(!Release(second))return false;
+        string label=Prize(second);
+        Remember(second?Other:loot);
         loot=null;
         Destroy();
-        Messages.Message("RR_Found".Translate(item.LabelCap),item,MessageTypeDefOf.PositiveEvent);
+        Messages.Message("RR_Found".Translate(label),pawn,MessageTypeDefOf.PositiveEvent);
         return true;
     }
 }

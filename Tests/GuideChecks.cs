@@ -58,7 +58,7 @@ public sealed class GuideChecks : GameComponent
             if(frame==80) guide.Filter(zh?"知敌":"Know Your Enemy");
             if(frame==86) Shot("Raid");
             if(frame>=90){
-                var chapters=new[]{"Contracts","Dungeons","Caverns","Runes","Tools","Relations","Ancestry","Beasts","Defense","Colony","Industry","Tuning","Service"};
+                var chapters=new[]{"Contracts","Repeats","FieldJobs","Dungeons","Finds","Caverns","Runes","Tools","Relations","Ancestry","Beasts","Defense","Colony","Industry","Tuning","Service"};
                 int index=(frame-90)/10;
                 if(index==chapters.Length){Report("PASS"); Application.Quit();return;}
                 string id=chapters[index];

@@ -6,6 +6,7 @@ Read [Core architecture](CoreArchitecture.md) for ownership and build instructio
 
 | Earlier work | What can go wrong | Check before merging |
 | --- | --- | --- |
+| Partial Guild payouts | A partial merge into a nearby stack could pay some components twice when a blocked claim is retried. | Use [the repeatable and loot checks](GuildRecovery.md#acceptance-checks-for-implementation). Block placement, check that counts and standing stay unchanged, then clear space and claim once. Reload the paid chest and try again. |
 | Shared analysis IDs | A duplicate ID let studying one component satisfy seven research requirements. Without Biotech the study heading also lost its translation. | Run `-rrindustry` with Core alone. Verify that each example stays locked until studied, the original survives and the translated heading appears. Save IndustryCheckpoint and repeat with `-rrindustry -rrindustryload`. |
 | CE natural armor | A skywyrm can report 3.64 sharp armor while every round bypasses it. | Run [`-rrskyarmor`](NaturalArmor.md) with and without CE and Bestiary. Compare actual damage to bypass damage, check internal organs and keep a thrumbo control. |
 | External ancestry on a human | A classless Cinder can reload before its identifying conditions or genes, losing power charges and policies. | Save during Polymer Stride. Use [the Cinder checks](ProviderChecks.md) in a fresh process with the other language. Verify one charge spent, the timer, policy and expiry. |

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_ErrandOverlook.label>测绘标记</RR_ErrandOverlook.label>
+  <RR_ErrandOverlook.description>在两格内保持视线畅通，连续站立三秒。测绘任意两处标记即可。</RR_ErrandOverlook.description>
+  <RR_ErrandRockfall.label>塌方</RR_ErrandRockfall.label>
+  <RR_ErrandRockfall.description>击碎岩石，经缺口前往对应的路标。保护好路标。</RR_ErrandRockfall.description>
+  <RR_ErrandWaypost.label>脆弱的路标</RR_ErrandWaypost.label>
+  <RR_ErrandWaypost.description>清除塌方后，让同一名队员穿过缺口并抵达此处。</RR_ErrandWaypost.description>
+  <RR_ErrandWatch.label>哨所</RR_ErrandWatch.label>
+  <RR_ErrandWatch.description>右键交付通过楼梯或传送门带来的4份包装生存食物或40份干肉饼。可随身携带，也可卸在哨所旁。</RR_ErrandWatch.description>
+  <RR_ErrandScrap.label>废料堆</RR_ErrandScrap.label>
+  <RR_ErrandScrap.description>右键标记废料，供公会回收。标记前必须保持完好。</RR_ErrandScrap.description>
+  <RR_ErrandRoute.label>信使路线簿</RR_ErrandRoute.label>
+  <RR_ErrandRoute.description>右键抄录路线。抄录完成会惊动守卫。将消息送到入口旁的信标。</RR_ErrandRoute.description>
+  <RR_ErrandBeacon.label>信使信标</RR_ErrandBeacon.label>
+  <RR_ErrandBeacon.description>抄录路线后，在四格内累计站立十秒。离开范围会暂停传输。</RR_ErrandBeacon.description>
+  <RR_ErrandPlaque.label>证词石碑</RR_ErrandPlaque.label>
+  <RR_ErrandPlaque.description>右键查验。任意两块石碑上的线索都足以确认真印。</RR_ErrandPlaque.description>
+  <RR_ErrandSunTower.label>圆印 · 太阳与高塔</RR_ErrandSunTower.label>
+  <RR_ErrandSunTower.description>对照两条证词，核实印章的外形、天象和地标。右键盖印。</RR_ErrandSunTower.description>
+  <RR_ErrandMoonWave.label>圆印 · 月亮与海浪</RR_ErrandMoonWave.label>
+  <RR_ErrandMoonWave.description>对照两条证词，核实印章的外形、天象和地标。右键盖印。</RR_ErrandMoonWave.description>
+  <RR_ErrandSunWave.label>方印 · 太阳与海浪</RR_ErrandSunWave.label>
+  <RR_ErrandSunWave.description>对照两条证词，核实印章的外形、天象和地标。右键盖印。</RR_ErrandSunWave.description>
+  <RR_ErrandMoonTower.label>方印 · 月亮与高塔</RR_ErrandMoonTower.label>
+  <RR_ErrandMoonTower.description>对照两条证词，核实印章的外形、天象和地标。右键盖印。</RR_ErrandMoonTower.description>
+</LanguageData>

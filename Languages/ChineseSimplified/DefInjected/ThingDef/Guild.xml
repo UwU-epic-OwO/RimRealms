@@ -22,7 +22,7 @@
   <RR_StairExit.label>通往地表的楼梯</RR_StairExit.label>
   <RR_StairExit.description>选中楼梯，选择返回的队员。确认后，选中的殖民者会解除征召，带着战利品返回。</RR_StairExit.description>
   <RR_GuildChest.label>旧宝箱</RR_GuildChest.label>
-  <RR_GuildChest.description>选中殖民者，右键点击宝箱即可打开。打碎宝箱后，里面的东西会掉在地上。</RR_GuildChest.description>
+  <RR_GuildChest.description>选中殖民者，右键点击宝箱选择一项奖励。打碎宝箱后，只有第一项奖励会掉在地上。</RR_GuildChest.description>
   <RR_Phylactery.label>巫妖的命匣</RR_Phylactery.label>
   <RR_Phylactery.description>摧毁命匣即可彻底消灭巫妖，无须先击倒他。</RR_Phylactery.description>
 </LanguageData>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_ReliefEngine.label>弩炮</RR_ReliefEngine.label>
+  <RR_ReliefEngine.description>摧毁弩炮或割断弓弦。远征队进入车场后，活动弩炮每十五秒射击一次。</RR_ReliefEngine.description>
+  <RR_ReliefWagon.label>公会马车</RR_ReliefWagon.label>
+  <RR_ReliefWagon.description>至少保住一段车体。进入黄色圆圈后攻城开始。</RR_ReliefWagon.description>
+  <RR_ReliefSeal.label>仓库封条</RR_ReliefSeal.label>
+  <RR_ReliefSeal.description>做好灭火准备后再打开封条。破墙也会引发火灾。</RR_ReliefSeal.description>
+  <RR_ReliefStores.label>物资箱</RR_ReliefStores.label>
+  <RR_ReliefStores.description>至少从大火中保住两个物资箱。</RR_ReliefStores.description>
+  <RR_ReliefPen.label>安全羊圈</RR_ReliefPen.label>
+  <RR_ReliefPen.description>打开羊圈门后，让驯兽员在此呼唤羊群，并留在青色圆圈中。</RR_ReliefPen.description>
+  <RR_ReliefExit.label>公会接应点</RR_ReliefExit.label>
+  <RR_ReliefExit.description>将幸存者活着带到此处。公会将在青色圆圈内接应。</RR_ReliefExit.description>
+  <RR_ReliefGate.label>羊圈门</RR_ReliefGate.label>
+  <RR_ReliefGate.description>打开任意一扇羊圈门，然后在安全羊圈呼唤羊群。</RR_ReliefGate.description>
+</LanguageData>

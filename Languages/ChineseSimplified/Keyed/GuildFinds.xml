@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_FindExplore>自由探索</RR_FindExplore>
+  <RR_FindPair>主宝箱内二选一</RR_FindPair>
+  <RR_FindPickExplore>选择路线。在主宝箱的两件宝物中任选一件。</RR_FindPickExplore>
+  <RR_FindPickTarget>两条路线都能找到所选宝物。</RR_FindPickTarget>
+  <RR_FindBusy>请先结束本次探索。搬完物资后关闭已使用的传送门。</RR_FindBusy>
+  <RR_FindCaravan>沿楼梯回到地面，组成远行队离开后才能领取下一张地图。</RR_FindCaravan>
+  <RR_FindNext>{0} 后可再次领取地图。同一时间只能探索一座地牢。</RR_FindNext>
+  <RR_FindExpiry>若无人前往，入口将在 {0} 后消失。</RR_FindExpiry>
+  <RR_FindViolence>启用暴力任务后方可领取地牢地图。</RR_FindViolence>
+  <RR_FindOptions>右键点击主宝箱选择一件宝物。北侧密封补给箱内有一枚符文。</RR_FindOptions>
+  <RR_FindFixed>所选宝物在主宝箱内。北侧密封补给箱内另有一枚符文。</RR_FindFixed>
+  <RR_FindGuards>西侧有战士，北侧有法师。东侧可能有游侠或野兽。小心陷阱和伏击。</RR_FindGuards>
+  <RR_FindSupplies>若东侧宝箱是真的，可选箱中宝物，或改拿这些物资——{0}。</RR_FindSupplies>
+  <RR_FindHint>当地常见宝物有{0}、{1}。</RR_FindHint>
+  <RR_FindCarry>请自行带回战利品。每七天可领取一张地图。</RR_FindCarry>
+  <RR_FindWest>西侧哨所</RR_FindWest>
+  <RR_FindArrival>{1} · 搜索{0}。带上战利品，返回南侧发光的楼梯。打碎宝箱只能取出第一项奖励。</RR_FindArrival>
+  <RR_FindWeight>总重量 {0} 千克</RR_FindWeight>
+  <RR_FindTake>开箱取出{0}</RR_FindTake>
+  <RR_FindEither>可选{0}或{1}。打碎宝箱只能取出第一项。</RR_FindEither>
+  <RR_FindStairs>带上战利品，返回南侧发光的楼梯。</RR_FindStairs>
+  <RR_FindFull>请腾出宝箱旁的地面空间后重试。</RR_FindFull>
+  <RR_FindMapAisles>三廊遗迹</RR_FindMapAisles>
+  <RR_FindPlaceAisles>西侧哨所</RR_FindPlaceAisles>
+  <RR_FindPathAisles>横穿火力覆盖的通道前往西侧哨所，或从北廊折返。</RR_FindPathAisles>
+  <RR_FindMapSplit>双岔密室</RR_FindMapSplit>
+  <RR_FindPlaceSplit>中央盲室</RR_FindPlaceSplit>
+  <RR_FindPathSplit>沿任一外侧通道前往北廊，再向南进入中央盲室。留好退路。</RR_FindPathSplit>
+  <RR_FindMapWinding>曲廊</RR_FindMapWinding>
+  <RR_FindPlaceWinding>营房后门</RR_FindPlaceWinding>
+  <RR_FindPathWinding>搜索营房后门。可穿过铺位抄近路，或从曲廊另一头绕行。</RR_FindPathWinding>
+  <RR_FindMapGatehouse>门楼</RR_FindMapGatehouse>
+  <RR_FindPlaceGatehouse>后方关卡</RR_FindPlaceGatehouse>
+  <RR_FindPathGatehouse>后方关卡在入口侧翼的对面。可横穿岔口或绕行北廊。</RR_FindPathGatehouse>
+  <RR_FindMapCloister>修道院</RR_FindMapCloister>
+  <RR_FindPlaceCloister>西北圣物室</RR_FindPlaceCloister>
+  <RR_FindPathCloister>走开阔的大理石中廊，或绕行有掩护的外廊，前往西北圣物室。</RR_FindPathCloister>
+  <RR_FindMapFoundry>铸造厂</RR_FindMapFoundry>
+  <RR_FindPlaceFoundry>炉渣大厅</RR_FindPlaceFoundry>
+  <RR_FindPathFoundry>从任一侧窑炉进入，在火力线后方向内拐，抵达炉渣大厅。</RR_FindPathFoundry>
+  <RR_FindMapIce>冰洞</RR_FindMapIce>
+  <RR_FindPlaceIce>东北冰台</RR_FindPlaceIce>
+  <RR_FindPathIce>沿外侧弧道或穿过开阔的内侧裂隙前往东北冰台。冰晶可作掩体，但容易破碎。</RR_FindPathIce>
+  <RR_FindMapToxic>毒菌洞窟</RR_FindMapToxic>
+  <RR_FindPlaceToxic>档案室后方壁龛</RR_FindPlaceToxic>
+  <RR_FindPathToxic>从西侧排水道或东侧菌床前往档案室后方壁龛。打碎绿色蘑菇会释放毒气。</RR_FindPathToxic>
+  <RR_FindMapVolcanic>火山洞窟</RR_FindMapVolcanic>
+  <RR_FindPlaceVolcanic>西北弯道</RR_FindPlaceVolcanic>
+  <RR_FindPathVolcanic>前往西北弯道。外道烟雾弥漫，中央平台则有交叉火力。</RR_FindPathVolcanic>
+</LanguageData>

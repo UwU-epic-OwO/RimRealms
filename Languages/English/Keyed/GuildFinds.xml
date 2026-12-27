@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_FindExplore>Explore</RR_FindExplore>
+  <RR_FindPair>Choose one of two finds</RR_FindPair>
+  <RR_FindPickExplore>Choose a route. The main chest offers two prizes. Take one.</RR_FindPickExplore>
+  <RR_FindPickTarget>Both routes lead to your chosen find.</RR_FindPickTarget>
+  <RR_FindBusy>Finish the current trip first. Close a visited gate after unloading.</RR_FindBusy>
+  <RR_FindCaravan>Return up the stairs and leave the site by caravan before requesting another map.</RR_FindCaravan>
+  <RR_FindNext>Next request in {0}. Only one open dungeon at a time.</RR_FindNext>
+  <RR_FindExpiry>Unvisited entrance expires in {0}.</RR_FindExpiry>
+  <RR_FindViolence>Enable violent quests to request a dungeon map.</RR_FindViolence>
+  <RR_FindOptions>Right-click the main chest to choose one prize. A sealed crate in the north holds a rune.</RR_FindOptions>
+  <RR_FindFixed>Your chosen find is in the main chest. A sealed crate in the north holds a different rune.</RR_FindFixed>
+  <RR_FindGuards>A Fighter guards the west and a Wizard the north. Expect a Ranger or beast in the east. Watch for traps and an ambush.</RR_FindGuards>
+  <RR_FindSupplies>If the east chest is real, choose its prize or these supplies — {0}.</RR_FindSupplies>
+  <RR_FindHint>Local finds may include {0} and {1}.</RR_FindHint>
+  <RR_FindCarry>Bring the loot home yourself. One map every seven days.</RR_FindCarry>
+  <RR_FindWest>West sentry post</RR_FindWest>
+  <RR_FindArrival>{1} · Search the {0}. Bring your loot back to the glowing stairs in the south. Breaking a chest releases only its first prize.</RR_FindArrival>
+  <RR_FindWeight>Total mass {0} kg</RR_FindWeight>
+  <RR_FindTake>Open and take {0}</RR_FindTake>
+  <RR_FindEither>Choose {0} or {1}. Breaking the chest releases the first option.</RR_FindEither>
+  <RR_FindStairs>Carry loot to the glowing stairs in the south.</RR_FindStairs>
+  <RR_FindFull>Clear some floor space next to the chest and try again.</RR_FindFull>
+  <RR_FindMapAisles>Three aisles</RR_FindMapAisles>
+  <RR_FindPlaceAisles>west sentry post</RR_FindPlaceAisles>
+  <RR_FindPathAisles>Reach the west sentry post across an exposed firing lane or double back from the north gallery.</RR_FindPathAisles>
+  <RR_FindMapSplit>Split vault</RR_FindMapSplit>
+  <RR_FindPlaceSplit>central dead end</RR_FindPlaceSplit>
+  <RR_FindPathSplit>Follow either outer arm to the north gallery, then turn south into the central dead end. Keep your escape route clear.</RR_FindPathSplit>
+  <RR_FindMapWinding>Winding halls</RR_FindMapWinding>
+  <RR_FindPlaceWinding>far barracks door</RR_FindPlaceWinding>
+  <RR_FindPathWinding>Search the far barracks door. Cut past the bunks or approach from the opposite end of the passage.</RR_FindPathWinding>
+  <RR_FindMapGatehouse>Gatehouse</RR_FindMapGatehouse>
+  <RR_FindPlaceGatehouse>rear checkpoint</RR_FindPlaceGatehouse>
+  <RR_FindPathGatehouse>The rear checkpoint lies opposite the entrance wing. Cross the fork or flank through the north gallery.</RR_FindPathGatehouse>
+  <RR_FindMapCloister>Cloister</RR_FindMapCloister>
+  <RR_FindPlaceCloister>northwest reliquary</RR_FindPlaceCloister>
+  <RR_FindPathCloister>Take the exposed marble aisle or the longer sheltered walk to the northwest reliquary.</RR_FindPathCloister>
+  <RR_FindMapFoundry>Foundry</RR_FindMapFoundry>
+  <RR_FindPlaceFoundry>slag hall</RR_FindPlaceFoundry>
+  <RR_FindPathFoundry>Enter either kiln and turn inward behind the firing line to reach the slag hall.</RR_FindPathFoundry>
+  <RR_FindMapIce>Ice cave</RR_FindMapIce>
+  <RR_FindPlaceIce>northeast ice shelf</RR_FindPlaceIce>
+  <RR_FindPathIce>Follow the outer crescent or cross the exposed inner fissure to the northeast ice shelf. Crystals provide fragile cover.</RR_FindPathIce>
+  <RR_FindMapToxic>Toxic grotto</RR_FindMapToxic>
+  <RR_FindPlaceToxic>rear archive alcove</RR_FindPlaceToxic>
+  <RR_FindPathToxic>Reach the rear archive alcove by the west drain or the eastern fungus beds. Breaking a green mushroom releases poison.</RR_FindPathToxic>
+  <RR_FindMapVolcanic>Volcanic cavern</RR_FindMapVolcanic>
+  <RR_FindPlaceVolcanic>northwest bend</RR_FindPlaceVolcanic>
+  <RR_FindPathVolcanic>Head to the northwest bend through smoke on the outer path or crossfire on the central platform.</RR_FindPathVolcanic>
+</LanguageData>

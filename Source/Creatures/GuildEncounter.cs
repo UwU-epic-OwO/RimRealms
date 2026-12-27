@@ -21,6 +21,7 @@ public sealed class GuildEncounter : SitePartWorker
         Populate(map,g,cells,g.site.Faction??Faction.OfAncientsHostile);
     }
     internal static void Populate(Map map,GuildLedger g,List<IntVec3> cells,Faction faction){
+        if(GuildLedger.NewJob(g.job)){g.StartRepeat(map,faction);return;}
         if(g.job==GuildJob.Warg){Pack(map,g,cells);return;}
         if(g.job==GuildJob.Sabotage){Depots(map,g,cells,faction);return;}
         if(g.job==GuildJob.Signal){g.StartSignal(map,faction);return;}

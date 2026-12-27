@@ -81,6 +81,7 @@ Run `-rrguide` separately in English and with Chinese preferences plus `-rrchine
 | `-rrindustry` | [Phase 3 workshop and Artificer probes](Phase3Status.md). Load IndustryCheckpoint with `-rrindustry -rrindustryload` to check persistence. |
 | `-rrguild` | [Guild save sequence and focused switches](GuildQuests.md#persistence-and-verification) for offers, sites, return, settlement and magic items |
 | `-rrcontracts` | Foundry raid by default. Select `-rrwarg`, `-rrrescue`, `-rrarchive` or `-rrsignal` for the other [contract checks](GuildQuests.md#persistence-and-verification). Add `-rrcaravan` to use surface travel. Reload Halfway and Owed with `-rimdndreload`. |
+| `-rrcontracts -rrrepeats` or `-rrcontracts -rrloot` | [Repeatable jobs and dungeon finds](GuildRecovery.md#acceptance-checks-for-implementation). Check shared waits, blocked payment, individual objectives, route generation and chest choices on disposable saves. |
 | `-rrisekai -rrisekaiburst` | [ISEKAI combat and XP checks](IsekaiChecks.md) with and without CE. Preserve the witness file for the reload. |
 | `-rrsupport` | Build preset round trips, multiclass choices, spell grants, automatic advancement and invalid-plan handling, training dummy impacts, practice orders and sleep disturbances from Unseen Servant versus other pawns |
 | `-rrsheets -rrplans` | Start from a colony with no plans. Save BuildPlan with one earned level, queued choices, auto-leveling and a named preset. Capture the route, ability points, spell priorities and next-level draft. |

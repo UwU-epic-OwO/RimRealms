@@ -1,6 +1,6 @@
 # Guild contracts and dungeon finds
 
-**Phase 3 design · proposed additions to the development build** · [Development status](Phase3Status.md) · [Phase 2 rules](GuildQuests.md#contracts) · [Study and bills](MagicIndustry.md#discovery-projects)
+**Phase 3 development build · maintenance handoff** · [Development status](Phase3Status.md) · [Phase 2 rules](GuildQuests.md#contracts) · [Study and bills](MagicIndustry.md#discovery-projects)
 
 **Choose the prize, then choose the adventure.** A colony that needs two arcane components can mark scrap, rescue porters, fight a fire or protect livestock. A colony that wants Flame Tongue can decipher a seal, escort a mule, break a siege or recover a dispatch. Each choice in the same group earns the same payment. Players can change jobs without giving up the item they came for.
 
@@ -10,11 +10,11 @@
 
 - **Phase 2 saves.** Nine named contracts close on success or failure. Road patrol is the sole repeatable and pays silver. [Legacy terms](GuildQuests.md#contracts) stay with those postings.
 - **Development build b267b04.** [New postings](../Source/Guild/GuildLedger.cs) include material payouts. Road patrol adds one arcane component. Seven examples can be studied. The [supplier](../Source/Industry/SupplyOrder.cs) already takes exact orders. [Independent dungeons](../Source/Creatures/GuildCrypt.cs) still draw two side prizes and a rune, with a possible mimic in the east.
-- **Proposed here.** Keep Road patrol, add eleven other repeatables and expand independent leads. Preserve all named jobs, previously promised rewards and the peaceful route. The times, prices and encounters below are trial values. No new class, DLC, faction standing currency or required spell.
+- **Current development build.** New postings include Road patrol and eleven other repeatables. The next independent lead offers targeted loot. Older offers and leads finish on their original terms. Travel and combat balance still need review. No new class, DLC, currency or required spell.
 
 ## What the player can target
 
-**I took +2 from The Ash Archivist. How do I get Flame Tongue?** Keep the +2. Today, use **Order supplies** for 1,875 silver at the current base value. Under this proposal, also choose **Contracts → Finished item → Flame Tongue rune** at 10 reputation. Pick any of four jobs. Alternatively, at zero reputation choose **Dungeon maps → Choose a find → Flame Tongue rune**. Compare a volcanic cavern with a different layout and bring the rune home yourself.
+**I took +2 from The Ash Archivist. How do I get Flame Tongue?** Keep the +2. Use **Order supplies** for 1,875 silver at the current base value, or choose **Contracts → Choose a finished item → Reward → Flame Tongue rune** at 10 reputation. Pick any of four jobs. Alternatively, at zero reputation choose **Dungeon maps → Flame Tongue rune**. Compare a volcanic cavern with a different layout and bring the rune home yourself.
 
 For another copy, study the first rune loose or on its weapon and study an arcane component. Finish Arcane assembly, Lasting runes and Flame binding with their normal prerequisites. Study preserves the originals. A Crafting 10 smith spends two components in total, 25 plasteel, 40 chemfuel, 15 gold, 90 silver and 8,000 work. One successful two-component contract supplies both parts, including the one studied.
 
@@ -28,7 +28,7 @@ For another copy, study the first rune loose or on its weapon and study an arcan
 | Frost Brand rune | Frost binding | Under the ice | 1 loose rune | 1 loose rune · Ice |
 | +2 rune | Greater runes | Ash Archivist | 1 loose rune | 1 loose rune · Cloister |
 
-Show all seven lots in **Magic items** and link to them from locked research. Show the effect, study status, recipe, open sources and next dates. Closed jobs appear as history. Selecting a source opens a preview. Keep every lot selectable after study, loss, sale or use. The defensive example must be Cold Resistance. It unlocks all three resistance bills. A +1 cannot replace +2. Losing an example during analysis interrupts the order. Losing it afterwards preserves discovery. No free extraction or charge reset.
+Open **Magic items → Study examples** for the seven lots, their study status and links to contracts, dungeon maps and supply orders. Inspect the item for its effects. All seven remain available after study, loss, sale or use. Cold Resistance unlocks the research for all three resistance bills. A +1 rune cannot replace +2. Losing an example during analysis interrupts the order. Losing it afterwards preserves discovery.
 
 ## Repeatable contracts
 
@@ -77,8 +77,8 @@ Keep supply delivery optional. Accept the actual player cargo carried or unloade
 
 ## What the board recommends
 
-1. **Show three payment rows** below named contracts, with the next date or standing needed. Expand a row to see two suggestions and **All four jobs**. Pick a finished reward once, then browse all four briefs with the selection pinned above the list. Selecting a different brief keeps the target. A favorite and an immediate retry remain accessible whenever the row is ready.
-2. **Vary suggestions, keep choices.** Within each row recommend the least recently accepted job first. Unplayed jobs come first in that ordering. Break ties by oldest suggestion, then favor a different action or map, then stable ID. Use the second slot for the least recently suggested remaining job. Track this separately for each group. If an entire posting passes with no contract accepted, show the other pair next cycle, still ordering by oldest attempt first. After a failure show **Retry** separately. Choose each new pair once at posting creation. A preview, language switch, second board or reload never rerolls it. On consecutive runs of a ready group, following its least recently attempted job covers all four before a repeat.
+1. **Show three payment rows** after the available named contracts, with the wait or standing needed. Select a row to see four jobs. The two suggestions appear first. Pick a finished reward once, then browse all four briefs with the selection pinned above the list. Selecting a different brief keeps the target. A favorite and an immediate retry remain accessible whenever the row is ready.
+2. **Vary suggestions, keep choices.** Within each row recommend the least recently accepted job first. Unplayed jobs come first in that ordering. Break ties by oldest suggestion, then stable ID. Use the second slot for the least recently suggested remaining job. Track this separately for each group. If an entire posting passes with no contract accepted, show the other pair next cycle, still ordering by oldest attempt first. After a failure show **Retry** separately. Choose each new pair once at posting creation. A preview, language switch, second board or reload never rerolls it. On consecutive runs of a ready group, following its least recently attempted job covers all four before a repeat.
 3. **Preview the actual field conditions.** Where two routes or guard placements are supported, alternate them on subsequent accepted runs of that job. For example, swap the Ranger's wing in salvage or switch the safe overlook in Survey. Vary the safe approach and cover, keep objective quantities and pay fixed. No hidden modifiers after acceptance. Skip unverified combinations. Always show the normal route if no alternative passes generation checks.
 4. **Protect the clock.** Keep seven-day postings and the one-day pause after collection, failure or posting expiry. Count longer waits from successful payment, concurrent with that day. Failure or expiry spends no longer wait. A due group unlocks inside an existing posting. A blocked payout stays due. Track participation on acceptance and money on collection so a failed encounter can change a suggestion without spending its reward.
 
@@ -106,7 +106,7 @@ Use one saved rotation over the nine [existing layouts](../Source/Creatures/Cryp
 
 ### Where to search
 
-Move the primary chest from its usual west socket to the listed landmark. Reserve one reachable adjacent cell and a path back when furnishing the room. Keep the existing east and north locations clear. These are proposals for new independent maps. The last two columns are local preferences, subject to the draw rules below.
+Move the primary chest from its usual west socket to the listed landmark. Reserve one reachable adjacent cell and a path back when furnishing the room. Keep the existing east and north locations clear. The side prize and rune columns are preferences for new independent maps. The supply bundle is fixed per layout when the east chest is genuine.
 
 | Layout | Primary landmark and route decision | Local side prize | Favored north rune | Optional supplies instead of the east prize |
 | --- | --- | --- | --- | --- |
@@ -152,11 +152,19 @@ Keep ordinary trade alongside this fallback. Eligible settlements and exotic sup
 - **One colony record.** Persist group dates, suggestion pairs, attempts, route sequence, loot history and the pending preview. Default new waits to ready after migration. At acceptance freeze objective parameters, targets, real item IDs and counts, active map or gate, reward version, level, travel and deadline. Preserve prior leads even before first entry. Keep every generated floor, chest and spent state. Old single prizes default to count one.
 - **Record progress at the action.** Save distinct surveyed posts, lane passage, handoff, marks, custody, started fires, remaining crates, gate choice, herd count, copy and signal progress, engine states, next volley, wagon health, guide, ambush, clues and chosen solution. Bind them to that expedition. Never resolve a missing reference as success or restart a triggered attack on load.
 - **Pay once.** Use one stored promise from board to native quest, letter and waygate. Show guaranteed silver only when paid. Keep preview objects out of inventory. Validate the complete payout and placement before changing standing, silver, items, schedule or claim. Preserve return XP separately. Reject concurrent settlement. Bind each loot manifest to its own stair or gate, independent of any simultaneous mission. Save release status and remaining physical stacks.
-- **Guide handoff.** Before implementation ships, review both languages for the three reward groups, suggestions, All four jobs, cargo and pawn requirements, notices, escort controls, clues, chest choices, the return trip and source dates. Include right-click actions outside the sheet. Keep public guide and Workshop changes with their owners.
+- **Guide handoff.** The English and Simplified Chinese in-game guide now covers the payment rows, pinned rewards, field orders and chest choices. Public guide owners should cover **Magic items → Study examples**, right-click orders on the expedition map, the need to bring loot home, and the shared wait within each row. Old postings switch over at the next refresh.
 
 ## Acceptance checks for implementation
 
-1. **First playable slice.** Start with Patrol and Survey, Foundry salvage and Save the stores, Dispatch and Break the siege. Prove two ways to earn each payment and two layouts for one selected lot. Verify normal firefighting on away maps first. If unsupported, provide an explicit adjacent extinguish order using normal fire rules. Keep the unproven encounter out of previews. Then prove delivery, passage, porters and seals. Introduce the herd and mule after safe custody, route interruption and reassignment work. Label the menu by the actual number of available jobs.
+Build with `Build.ps1 -Smoke` and use a separate disposable profile for each launch. Start with `-rimdndclass -rrcontracts`. Keep an untouched copy of each checkpoint and add `-rimdndreload` when reloading it.
+
+- Add `-rrrepeats`, then reload Repeats. Check the example week, a blocked claim, the pinned item, all six equipment payouts and the saved suggestions.
+- Add one of `-rrbounty`, `-rrsurvey`, `-rrroadblock`, `-rrwatch`, `-rrsalvage`, `-rrrescueporters`, `-rrstores`, `-rrfold`, `-rrdispatch`, `-rrsiege`, `-rrcrossing` or `-rrseal`. Reload Halfway and Owed with the same selection. Add `-rrloss` to another copy of Halfway for the new objectives. Add `-rrcaravan` from the start for surface travel.
+- Add `-rrloot -rrlootmatrix` for nine layouts with eight selections. Repeat with `-rrcaravan`. For individual trips use `-rrloot` for Flame Tongue, adding `-rrexplore` or `-rrparts` instead for treasure choices or components. Reload ChestOrder and ChestPaid. Repeat ChestOrder with `-rrbreakchest` to test destruction during an order.
+
+The following checks include longer trials beyond the automated runs. The probes advance time, move pawns and sometimes remove enemies to isolate objective logic. Combat difficulty, a forced Bestiary mimic encounter and the full economy trial remain open.
+
+1. **Field actions.** Check the adjacent extinguish order on the away map. Interrupt delivery, passage, porter rescue and seal reading. Test the flock and pack mule with a change of handler. The mule uses the vanilla donkey.
 2. **Rotation.** From all named jobs closed and zero reputation, run the example week and day 9. Compare four successive accepted objectives per group. Change boards, languages, route and desired reward mid-cycle. Test a failure, manual retry, expiry, a group becoming due mid-posting and a blocked claim. Check all six finished choices on all four jobs. No reward requires completing a particular previous job.
 3. **Objective boundaries.** Save one tick before each handoff, ambush, breach, last fire, volley and victory. Test two workers, reserved stacks, missing meal cargo, carrier downed, returning too early, destroyed targets and deadline. Verify each clue pair against each possible answer. Confirm no double extraction, custody rewards, duplicated waves or extra XP.
 4. **Loot coverage.** Generate every lot on all nine layouts in both travel modes. Check the alternate rotation with the same target eight times, then deliberately repeat the usual layout. Verify clues, two distinct approaches where promised, extraction, a concurrent mission, no repeated alternatives, full inventory, optional mimic, chest destruction, cancellation and reload before and after choice. Verify the legacy random map and lich vault separately.

@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef Name="RR_ErrandPostBase" ParentName="BuildingBase" Abstract="True">
+    <thingClass>RimDND.GuildErrandPost</thingClass>
+    <rotatable>false</rotatable>
+    <drawGUIOverlay>true</drawGUIOverlay>
+    <passability>Standable</passability>
+    <noRightClickDraftAttack>true</noRightClickDraftAttack>
+    <building>
+      <deconstructible>false</deconstructible>
+      <claimable>false</claimable>
+      <expandHomeArea>false</expandHomeArea>
+    </building>
+  </ThingDef>
+  <ThingDef ParentName="RR_ErrandPostBase">
+    <defName>RR_ErrandOverlook</defName>
+    <label>survey marker</label>
+    <description>Stand within two cells with a clear view for three uninterrupted seconds. Survey any two markers.</description>
+    <graphicData>
+      <texPath>Things/Building/Misc/DropBeacon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+      <color>(84,229,253)</color>
+    </graphicData>
+    <statBases><MaxHitPoints>125</MaxHitPoints><Flammability>0</Flammability></statBases>
+  </ThingDef>
+  <ThingDef ParentName="RR_ErrandPostBase">
+    <defName>RR_ErrandRockfall</defName>
+    <label>rockfall</label>
+    <description>Break the rocks and move through the gap to the matching waypost. Keep the post intact.</description>
+    <graphicData>
+      <texPath>Things/Guild/Errands/Rockfall</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <statBases><MaxHitPoints>180</MaxHitPoints><Flammability>0</Flammability></statBases>
+    <passability>Impassable</passability>
+    <noRightClickDraftAttack>false</noRightClickDraftAttack>
+  </ThingDef>
+  <ThingDef ParentName="RR_ErrandPostBase">
+    <defName>RR_ErrandWaypost</defName>
+    <label>fragile waypost</label>
+    <description>After clearing the rockfall, move the same scout through the gap and up to this post.</description>
+    <graphicData>
+      <texPath>Things/Guild/Errands/Waypost</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <statBases><MaxHitPoints>36</MaxHitPoints><Flammability>0</Flammability></statBases>
+  </ThingDef>
+  <ThingDef ParentName="RR_ErrandPostBase">
+    <defName>RR_ErrandWatch</defName>
+    <label>watch post</label>
+    <description>Right-click to deliver four packaged survival meals or 40 pemmican brought through the stairs or portal. Carry them or unload them beside the post.</description>
+    <graphicData>
+      <texPath>Things/Building/Ruins/CrateSmall</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+      <color>(255,185,87)</color>
+    </graphicData>
+    <statBases><MaxHitPoints>125</MaxHitPoints><Flammability>0</Flammability></statBases>
+  </ThingDef>
+  <ThingDef ParentName="RR_ErrandPostBase">
+    <defName>RR_ErrandScrap</defName>
+    <label>salvage pile</label>
+    <description>Right-click to mark the scrap for the Guild. It must remain intact until marked.</description>
+    <graphicData>
+      <texPath>Things/Building/Ruins/CrateSmall</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <statBases><MaxHitPoints>125</MaxHitPoints><Flammability>0</Flammability></statBases>
+  </ThingDef>
+  <ThingDef ParentName="RR_ErrandPostBase">
+    <defName>RR_ErrandRoute</defName>
+    <label>courier’s route book</label>
+    <description>Right-click to copy the route. Copying the book alerts the guards. Carry the message to the beacon near the entrance.</description>
+    <graphicData>
+      <texPath>Things/Item/Book/Textbook/Textbook_Open</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <statBases><MaxHitPoints>125</MaxHitPoints><Flammability>0</Flammability></statBases>
+  </ThingDef>
+  <ThingDef ParentName="RR_ErrandPostBase">
+    <defName>RR_ErrandBeacon</defName>
+    <label>courier’s beacon</label>
+    <description>After copying the route, stand within four cells for ten seconds in total. Leaving the ring pauses transmission.</description>
+    <graphicData>
+      <texPath>Things/Building/Misc/DropBeacon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+      <color>(81,245,233)</color>
+    </graphicData>
+    <statBases><MaxHitPoints>125</MaxHitPoints><Flammability>0</Flammability></statBases>
+  </ThingDef>
+  <ThingDef ParentName="RR_ErrandPostBase">
+    <defName>RR_ErrandPlaque</defName>
+    <label>witness plaque</label>
+    <description>Right-click to examine. Any two plaques reveal enough details to identify the authentic seal.</description>
+    <graphicData>
+      <texPath>Things/Guild/Seal</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <statBases><MaxHitPoints>125</MaxHitPoints><Flammability>0</Flammability></statBases>
+  </ThingDef>
+  <ThingDef ParentName="RR_ErrandPostBase">
+    <defName>RR_ErrandSunTower</defName>
+    <label>round seal · sun and tower</label>
+    <description>Match two witness clues to the rim, sky and landmark. Right-click to stamp this seal.</description>
+    <graphicData>
+      <texPath>Things/Guild/Errands/SunTower</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.9,1.9)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,220,160,0)</glowColor>
+      </li>
+    </comps>
+    <statBases><MaxHitPoints>125</MaxHitPoints><Flammability>0</Flammability></statBases>
+  </ThingDef>
+  <ThingDef ParentName="RR_ErrandPostBase">
+    <defName>RR_ErrandMoonWave</defName>
+    <label>round seal · moon and wave</label>
+    <description>Match two witness clues to the rim, sky and landmark. Right-click to stamp this seal.</description>
+    <graphicData>
+      <texPath>Things/Guild/Errands/MoonWave</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.9,1.9)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,220,160,0)</glowColor>
+      </li>
+    </comps>
+    <statBases><MaxHitPoints>125</MaxHitPoints><Flammability>0</Flammability></statBases>
+  </ThingDef>
+  <ThingDef ParentName="RR_ErrandPostBase">
+    <defName>RR_ErrandSunWave</defName>
+    <label>square seal · sun and wave</label>
+    <description>Match two witness clues to the rim, sky and landmark. Right-click to stamp this seal.</description>
+    <graphicData>
+      <texPath>Things/Guild/Errands/SunWave</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.9,1.9)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,220,160,0)</glowColor>
+      </li>
+    </comps>
+    <statBases><MaxHitPoints>125</MaxHitPoints><Flammability>0</Flammability></statBases>
+  </ThingDef>
+  <ThingDef ParentName="RR_ErrandPostBase">
+    <defName>RR_ErrandMoonTower</defName>
+    <label>square seal · moon and tower</label>
+    <description>Match two witness clues to the rim, sky and landmark. Right-click to stamp this seal.</description>
+    <graphicData>
+      <texPath>Things/Guild/Errands/MoonTower</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.9,1.9)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,220,160,0)</glowColor>
+      </li>
+    </comps>
+    <statBases><MaxHitPoints>125</MaxHitPoints><Flammability>0</Flammability></statBases>
+  </ThingDef>
+  <JobDef>
+    <defName>RR_GuildErrandWork</defName>
+    <driverClass>RimDND.GuildErrandDriver</driverClass>
+    <reportString>Working at TargetA.</reportString>
+    <suspendable>false</suspendable>
+  </JobDef>
+</Defs>

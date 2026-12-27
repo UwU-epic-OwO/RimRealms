@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef Name="RR_ReliefBase" ParentName="BuildingBase" Abstract="True">
+    <thingClass>RimDND.GuildReliefPost</thingClass>
+    <rotatable>false</rotatable>
+    <drawGUIOverlay>true</drawGUIOverlay>
+    <noRightClickDraftAttack>true</noRightClickDraftAttack>
+    <building>
+      <deconstructible>false</deconstructible>
+      <claimable>false</claimable>
+      <expandHomeArea>false</expandHomeArea>
+    </building>
+  </ThingDef>
+  <ThingDef ParentName="RR_ReliefBase">
+    <defName>RR_ReliefEngine</defName>
+    <label>bolt thrower</label>
+    <description>Destroy it or cut its bowstring. An active engine fires every fifteen seconds once the party enters the wagon yard.</description>
+    <graphicData>
+      <texPath>Things/Guild/BoltThrower</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <passability>PassThroughOnly</passability>
+    <statBases><MaxHitPoints>180</MaxHitPoints><Flammability>0.3</Flammability></statBases>
+  </ThingDef>
+  <ThingDef ParentName="RR_ReliefBase">
+    <defName>RR_ReliefWagon</defName>
+    <label>Guild wagon</label>
+    <description>Keep at least one section intact. Entering the yellow ring starts the siege.</description>
+    <graphicData>
+      <texPath>Things/Guild/GuildWagon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <passability>PassThroughOnly</passability>
+    <useHitPoints>false</useHitPoints>
+    <destroyable>false</destroyable>
+  </ThingDef>
+  <ThingDef ParentName="RR_ReliefBase">
+    <defName>RR_ReliefSeal</defName>
+    <label>storeroom seal</label>
+    <description>Open the seal when ready to fight the fires. Breaking a wall also starts the fire.</description>
+    <graphicData>
+      <texPath>Things/Guild/Seal</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <passability>Impassable</passability>
+    <statBases><MaxHitPoints>80</MaxHitPoints><Flammability>0.3</Flammability></statBases>
+  </ThingDef>
+  <ThingDef ParentName="RR_ReliefBase">
+    <defName>RR_ReliefStores</defName>
+    <label>supply crate</label>
+    <description>Save at least two crates from the fire.</description>
+    <graphicData>
+      <texPath>Things/Building/Ruins/CrateSmall</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <passability>PassThroughOnly</passability>
+    <statBases><MaxHitPoints>150</MaxHitPoints><Flammability>1</Flammability></statBases>
+  </ThingDef>
+  <ThingDef ParentName="RR_ReliefBase">
+    <defName>RR_ReliefPen</defName>
+    <label>safe pen</label>
+    <description>After opening a stock gate, use a handler here to call the sheep. Stay inside the cyan circle.</description>
+    <graphicData>
+      <texPath>Things/Building/Misc/DropBeacon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <passability>Standable</passability>
+    <useHitPoints>false</useHitPoints>
+    <destroyable>false</destroyable>
+  </ThingDef>
+  <ThingDef ParentName="RR_ReliefBase">
+    <defName>RR_ReliefExit</defName>
+    <label>Guild rendezvous</label>
+    <description>Bring the survivors here alive. The Guild takes custody in the cyan circle.</description>
+    <graphicData>
+      <texPath>Things/Building/Misc/DropBeacon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <passability>Standable</passability>
+    <useHitPoints>false</useHitPoints>
+    <destroyable>false</destroyable>
+  </ThingDef>
+  <ThingDef ParentName="RR_ReliefBase">
+    <defName>RR_ReliefGate</defName>
+    <label>stock gate</label>
+    <description>Open either gate, then call the sheep at the safe pen.</description>
+    <graphicData>
+      <texPath>Things/Building/Door/FenceGate_Mover</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <passability>Impassable</passability>
+    <useHitPoints>false</useHitPoints>
+    <destroyable>false</destroyable>
+  </ThingDef>
+  <JobDef>
+    <defName>RR_ReliefWork</defName>
+    <driverClass>RimDND.GuildReliefWork</driverClass>
+    <reportString>Assisting the Guild.</reportString>
+    <suspendable>false</suspendable>
+  </JobDef>
+  <HediffDef>
+    <defName>RR_PorterExhaustion</defName>
+    <label>smoke exhaustion</label>
+    <description>Unable to move after breathing volcanic smoke. A rescuer can carry this porter to the stairs.</description>
+    <stages>
+      <li><capMods><li><capacity>Moving</capacity><setMax>0.1</setMax></li></capMods></li>
+    </stages>
+  </HediffDef>
+</Defs>

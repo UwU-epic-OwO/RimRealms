@@ -12,6 +12,8 @@ public sealed partial class GameProbe
     // Reload Halfway or Owed with the same switches plus -rimdndreload.
     static void ContractFrame(int frame,bool reload,Action<bool,string> check,Action<string> report,Action<string> shot){
         if(frame<10)return;
+        if(GenCommandLine.CommandLineArgPassed("rrloot")){GuildLootChecks.Frame(frame,reload,check,report,shot);return;}
+        if(GenCommandLine.CommandLineArgPassed("rrrepeats")){GuildRepeatChecks.Frame(frame,reload,check,report,shot);return;}
         var g=GuildLedger.CurrentLedger;
         var home=Find.Maps.First(m=>m.IsPlayerHome);
         bool hunt=GenCommandLine.CommandLineArgPassed("rrwarg");
@@ -19,6 +21,14 @@ public sealed partial class GameProbe
         var key=hunt?GuildJob.Warg:GenCommandLine.CommandLineArgPassed("rrrescue")?GuildJob.Rescue:
             GenCommandLine.CommandLineArgPassed("rrsignal")?GuildJob.Signal:
             GenCommandLine.CommandLineArgPassed("rrarchive")?GuildJob.Archive:GuildJob.Sabotage;
+        foreach(var candidate in GuildLedger.Groups.SelectMany(group=>group))
+            if(GenCommandLine.CommandLineArgPassed("rr"+candidate.ToString().ToLowerInvariant()))key=candidate;
+        bool repeat=GuildLedger.Group(key)>=0;
+        bool extra=GuildLedger.NewJob(key);
+        void Verify(Pawn p,bool resumed){
+            if(GuildLedger.Relief(key))GuildReliefChecks.Verify(g,p,resumed,check);
+            else GuildErrandChecks.Verify(g,p,resumed,check);
+        }
         var board=g.Board();
         if(frame==10){
             Find.TickManager.Pause();
@@ -41,6 +51,7 @@ public sealed partial class GameProbe
                     check(!g.SelectOffer(home,key),"Contract locked below threshold");
                 }
                 g.reputation=required;
+                if(GuildLedger.Group(key)==2)check(g.PickCommission("RR_RuneFlameTongue"),"Pinned Flame Tongue");
                 check(g.SelectOffer(home,key) && g.level>=GuildLedger.LevelFor(1,key) && !g.BladeAvailable(key),"Selectable job and floor");
             }
             Find.WindowStack.Add(new GuildBoard(board));
@@ -49,7 +60,7 @@ public sealed partial class GameProbe
         if(frame==26){
             Find.WindowStack.WindowOfType<GuildBoard>().Close();
             if(!reload){
-                check(g.Accept(board) && g.quest.State==QuestState.Ongoing && g.quest.description.ToString().Contains(g.Silver.ToString()) &&
+                check(g.Accept(board) && g.quest.State==QuestState.Ongoing && (g.Silver>0?g.quest.description.ToString().Contains(g.Silver.ToString()):g.quest.description.ToString().Contains(g.PrizeNote(key))) &&
                     !g.quest.description.ToString().Contains("{0}"),"Ongoing native quest and formatted pay");
                 report(g.quest.description);
                 var actor=home.mapPawns.FreeColonistsSpawned.First();
@@ -64,7 +75,7 @@ public sealed partial class GameProbe
                     caravan.Tile=g.tile;
                     caravan.Notify_Teleported();
                     CaravanEnterMapUtility.Enter(caravan,camp,CaravanEnterMode.Edge,CaravanDropInventoryMode.DoNotDrop,true);
-                    if(!hunt)stair=camp.listerThings.AllThings.OfType<GuildStair>().Single();
+                    if(!hunt && key!=GuildJob.Bounty)stair=camp.listerThings.AllThings.OfType<GuildStair>().Single();
                 }
                 if(stair!=null){
                     var map=stair.GetOtherMap();
@@ -74,7 +85,8 @@ public sealed partial class GameProbe
                 }
                 g.Refresh();
                 check(g.party.Single()==actor && g.stage==GuildStage.Assault,"Expedition entered combat");
-                if(key==GuildJob.Signal)GuildSignalChecks.Verify(g,actor,false,check);
+                if(extra)Verify(actor,false);
+                else if(key==GuildJob.Signal)GuildSignalChecks.Verify(g,actor,false,check);
                 else if(key==GuildJob.Archive)GuildArchiveChecks.Verify(g,actor,false,check);
                 else if(key==GuildJob.Rescue){
                     GuildCryptChecks.Routes(actor.Map,check);
@@ -84,12 +96,14 @@ public sealed partial class GameProbe
                     actor.Notify_Teleported();
                     g.Refresh();
                     check(!g.rescued && g.stage==GuildStage.Assault,"Reaching the prisoner alone gives no credit");
-                }else GuildEncounterChecks.Verify(g,actor.Map,check);
+                }else if(key==GuildJob.Bounty)check(g.leader?.Spawned==true && g.captive==null,"Patrol leader present");
+                else GuildEncounterChecks.Verify(g,actor.Map,check);
                 if(key==GuildJob.Sabotage){
                     (portal?g.storeA:g.storeB).TakeDamage(new DamageInfo(DamageDefOf.Blunt,9999,2,-1,actor));
                     g.Refresh();
                     check(g.stage==GuildStage.Assault && g.storesBroken==(portal?1:2),"First depot alone cannot win");
                 }
+                check(g.stage==GuildStage.Assault,"Still waiting for completion");
                 GameDataSaveLoader.SaveGame("Halfway");
                 Find.WindowStack.Add(new GuildBoard(board));
             }else if(g.stage==GuildStage.Assault){
@@ -97,7 +111,9 @@ public sealed partial class GameProbe
                 var stair=g.missionGate??g.site.Map.listerThings.AllThings.OfType<GuildStair>().SingleOrDefault();
                 g.Refresh();
                 check(g.stage==GuildStage.Assault && !g.Pay(board,g.Choices.First()),"No early claim on reload");
-                if(key==GuildJob.Signal)GuildSignalChecks.Verify(g,actor,true,check);
+                if(extra)Verify(actor,true);
+                else if(key==GuildJob.Bounty)g.leader.Kill(null);
+                else if(key==GuildJob.Signal)GuildSignalChecks.Verify(g,actor,true,check);
                 else if(key==GuildJob.Archive)GuildArchiveChecks.Verify(g,actor,true,check);
                 else if(key==GuildJob.Rescue){
                     check(g.captive.IsPrisoner && !g.party.Contains(g.captive),"Captive persists outside the XP party");
@@ -136,8 +152,9 @@ public sealed partial class GameProbe
                     }
                     remaining.TakeDamage(new DamageInfo(DamageDefOf.Blunt,9999,2,-1,actor));
                 }
+                if(extra)g.Refresh();
                 if(g.stage==GuildStage.Failed){
-                    check(GenCommandLine.CommandLineArgPassed("rrlostsignal") || GenCommandLine.CommandLineArgPassed("rrlostarchive") ||
+                    check(extra && GenCommandLine.CommandLineArgPassed("rrloss") || GenCommandLine.CommandLineArgPassed("rrlostsignal") || GenCommandLine.CommandLineArgPassed("rrlostarchive") ||
                         GenCommandLine.CommandLineArgPassed("rrlostrescue"),"Expected objective failure");
                     UnityEngine.Application.Quit();
                     return;
@@ -171,12 +188,17 @@ public sealed partial class GameProbe
                 var hero=g.party.Single().GetComp<OriginComp>();
                 int xp=hero.Build.XP;
                 int Money()=>home.listerThings.ThingsOfDef(ThingDefOf.Silver).Sum(t=>t.stackCount);
-                int total=Money()+g.Silver,rep=g.reputation+10;
+                int total=Money()+g.Silver,rep=g.reputation+(repeat?5:10);
                 var reward=g.Choices.First();
                 g.Refresh();
-                check(g.Choices.Distinct().Count()==3 && g.Pay(board,reward) && !g.Pay(board,reward) &&
-                    g.Closed(key) && g.reputation==rep && Money()==total && hero.Build.XP==xp &&
-                    home.listerThings.ThingsOfDef(ThingDef.Named(reward)).Count==1,"Reloaded claim pays once without duplicating XP");
+                int Count()=>home.listerThings.ThingsOfDef(ThingDef.Named(reward)).Sum(t=>t.stackCount);
+                int before=Count();
+                if(GuildLedger.Group(key)==2)check(reward=="RR_RuneFlameTongue" && !g.Pay(board,"RR_Holding"),"Promised commission is immutable");
+                check(g.Choices.Distinct().Count()==(repeat || key==GuildJob.Warg && g.MaterialCount(key)>0?1:3) &&
+                    g.Pay(board,reward) && !g.Pay(board,reward) && g.Closed(key)!=repeat && g.reputation==rep &&
+                    Money()==total && hero.Build.XP==xp && Count()==before+(reward==GuildLedger.Part?g.MaterialCount(key):1),
+                    "Reloaded claim pays once without duplicating XP");
+                if(repeat)check(g.Wait(GuildLedger.Group(key))==GuildLedger.WaitDays[GuildLedger.Group(key)]*60000,"Payment starts group wait");
                 check(g.storeA==null && g.storeB==null && g.storesBroken==0,"Cleared objective state");
             }
         }

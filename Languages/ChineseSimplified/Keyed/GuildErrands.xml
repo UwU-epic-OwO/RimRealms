@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_Survey>勘察山口</RR_Survey>
+  <RR_SurveyTerms>一名{0}级游侠守在一处观测点。西、东、北三处青色标记任选两处。每处须有清醒站立的队员在两格内保持视线畅通，连续观察三秒。可分头行动。若两处尚未勘察的标记被毁，委托失败。</RR_SurveyTerms>
+  <RR_Roadblock>疏通道路</RR_Roadblock>
+  <RR_RoadblockTerms>一名{0}级战士守着一条通道。攻击西侧或东侧通道的塌方，让同一名队员踏上清出的地格，再抵达北面三格外的脆弱路标。爆炸会损毁路标。两条路都失效则委托失败。</RR_RoadblockTerms>
+  <RR_Watch>饥饿的哨兵</RR_Watch>
+  <RR_WatchTerms>经入口带入4份包装生存食物或40份干肉饼。中央哨所有一名{0}级游侠把守，也可绕行至北侧哨所。随身携带食物或卸在哨所旁，右键哨所交付一批。需要操作能力。两座哨所都被毁则委托失败。</RR_WatchTerms>
+  <RR_Salvage>铸造厂回收</RR_Salvage>
+  <RR_SalvageTerms>一名{0}级战士和一名同级游侠分别守着两翼。右键两处废料堆，选择「标记回收」。每处需连续操作三秒，要求具备操作能力。可分头行动。未标记的废料堆被毁则委托失败。</RR_SalvageTerms>
+  <RR_Dispatch>失落的密函</RR_Dispatch>
+  <RR_DispatchTerms>一名{0}级游荡者守着北面的路线簿。右键抄录路线，需连续三秒且具备操作能力。抄完会惊动战士和法师。让清醒站立的队员留在入口信标四格内，累计十秒。离开会暂停传输。抄录前失去路线簿或传输完成前失去信标则委托失败。</RR_DispatchTerms>
+  <RR_SealJob>伪造的印章</RR_SealJob>
+  <RR_SealTerms>通道有{0}级守卫。右键查验西、东或中央密室中的任意两块证词石碑。根据线索在北厅辨认真印，右键盖印。需要操作能力。盖错会触发一次伏击。真印被毁或无法集齐两条线索则委托失败。</RR_SealTerms>
+  <RR_ErrandRaid>警报响起。战士和法师正在逼近。</RR_ErrandRaid>
+  <RR_ErrandBreach>塌方已清除。穿过缺口，前往北面的路标。</RR_ErrandBreach>
+  <RR_ErrandCrossed>已穿过缺口。让该队员前往路标。</RR_ErrandCrossed>
+  <RR_ErrandSeen>已勘察观测点 · {0}/2</RR_ErrandSeen>
+  <RR_ErrandLanes>西侧 · {0}    东侧 · {1}</RR_ErrandLanes>
+  <RR_ErrandCargo>向任一哨所交付4份包装生存食物或40份干肉饼。</RR_ErrandCargo>
+  <RR_ErrandMarked>已标记废料 · {0}/2</RR_ErrandMarked>
+  <RR_ErrandSignal>守住入口信标 · {0}/10秒</RR_ErrandSignal>
+  <RR_ErrandCopy>在北侧抄录路线。</RR_ErrandCopy>
+  <RR_ErrandClues>线索 {0}/2 · 外形 {1} · 天象 {2} · 地标 {3}</RR_ErrandClues>
+  <RR_ErrandRuined>失效</RR_ErrandRuined>
+  <RR_ErrandBlocked>阻塞</RR_ErrandBlocked>
+  <RR_ErrandFar>前往路标</RR_ErrandFar>
+  <RR_ErrandGap>穿过缺口</RR_ErrandGap>
+  <RR_ErrandRound>圆形</RR_ErrandRound>
+  <RR_ErrandSquare>方形</RR_ErrandSquare>
+  <RR_ErrandSun>太阳</RR_ErrandSun>
+  <RR_ErrandMoon>月亮</RR_ErrandMoon>
+  <RR_ErrandTower>高塔</RR_ErrandTower>
+  <RR_ErrandWave>海浪</RR_ErrandWave>
+  <RR_ErrandDelivery>交付补给</RR_ErrandDelivery>
+  <RR_ErrandMark>标记回收</RR_ErrandMark>
+  <RR_ErrandCopyRoute>抄录路线</RR_ErrandCopyRoute>
+  <RR_ErrandExamine>查验证词</RR_ErrandExamine>
+  <RR_ErrandStamp>盖印</RR_ErrandStamp>
+  <RR_ErrandFed>补给已交付。</RR_ErrandFed>
+  <RR_ErrandWrong>这是伪印。请核对线索后重试。</RR_ErrandWrong>
+  <RR_ErrandCorrect>已盖上真印。</RR_ErrandCorrect>
+  <RR_ErrandNeedClues>请先查验两块石碑。</RR_ErrandNeedClues>
+  <RR_ErrandObserving>勘察 · {0}%</RR_ErrandObserving>
+  <RR_ErrandDone>已完成</RR_ErrandDone>
+  <RR_ErrandMeals>交付4份包装生存食物</RR_ErrandMeals>
+  <RR_ErrandPemmican>交付40份干肉饼</RR_ErrandPemmican>
+  <RR_ErrandMissing>请带齐所需食物或卸在哨所旁</RR_ErrandMissing>
+  <RR_ErrandRouteSurveyA>游侠守卫西侧观测点</RR_ErrandRouteSurveyA>
+  <RR_ErrandRouteSurveyB>游侠守卫东侧观测点</RR_ErrandRouteSurveyB>
+  <RR_ErrandRouteRoadA>战士驻守西侧</RR_ErrandRouteRoadA>
+  <RR_ErrandRouteRoadB>战士驻守东侧</RR_ErrandRouteRoadB>
+  <RR_ErrandRouteWatchA>中央哨所或有掩护的东北哨所</RR_ErrandRouteWatchA>
+  <RR_ErrandRouteWatchB>中央哨所或有掩护的西北哨所</RR_ErrandRouteWatchB>
+  <RR_ErrandRouteScrapA>西侧游侠，东侧战士</RR_ErrandRouteScrapA>
+  <RR_ErrandRouteScrapB>西侧战士，东侧游侠</RR_ErrandRouteScrapB>
+  <RR_ErrandRouteDispatchA>战士从西侧来袭，法师从东侧来袭</RR_ErrandRouteDispatchA>
+  <RR_ErrandRouteDispatchB>法师从西侧来袭，战士从东侧来袭</RR_ErrandRouteDispatchB>
+  <RR_ErrandRouteSealA>西侧游荡者，中央战士</RR_ErrandRouteSealA>
+  <RR_ErrandRouteSealB>东侧游荡者，中央战士</RR_ErrandRouteSealB>
+</LanguageData>

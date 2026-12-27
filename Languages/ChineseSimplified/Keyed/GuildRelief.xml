@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_RescuePorters>浓烟救援</RR_RescuePorters>
+  <RR_RescuePortersTerms>火山洞窟两侧有 {0} 级守卫。 选择能操作物品的殖民者，右击倒地的搬运工并选择“搬到楼梯”。 两人都须活着抵达青色圆圈，公会将在出口分别接应。</RR_RescuePortersTerms>
+  <RR_Fold>狼入羊圈</RR_Fold>
+  <RR_FoldTerms>远征等级为 {0}。 打开北面任一羊圈门。 让驯兽员右击楼梯边的羊圈标记，选择“呼唤羊群”并留在青色圆圈内。 羊群穿过大厅时会有两只狼袭击。 四只羊至少救出三只。 无驯兽等级要求。</RR_FoldTerms>
+  <RR_Crossing>最后一程</RR_Crossing>
+  <RR_CrossingTerms>途中有 {0} 级劫匪埋伏。 让驯兽员右击北面的驮骡并选择“引领驮骡”。 穿过开阔的中厅或绕行外廊，抵达青色圆圈。 距离超过六格或领队倒下时驮骡会停下，可换人接手。 驮骡必须存活。 无驯兽等级要求。</RR_CrossingTerms>
+  <RR_Stores>抢救物资</RR_Stores>
+  <RR_StoresTerms>一名 {0} 级游荡者守卫铸造厂。 带上能灭火的队员。 右击北侧仓库封条开门。 首次破门或破墙会引起两处火灾。 右击每处火焰并选择“扑灭火焰”。 三个货箱须至少保住两个，且库内连续五秒无火。</RR_StoresTerms>
+  <RR_Siege>冲破围攻</RR_Siege>
+  <RR_SiegeTerms>东西两台弩炮由 {0} 级敌军守卫。 摧毁两台弩炮，或右击选择“割断弓弦”，每台需连续操作四秒。 进入马车周围五格的黄色圆圈后，弩炮每十五秒齐射一次。 即使守军已死，每台仍能射击的弩炮每轮也会摧毁马车六段车体中的一段。 保住马车。</RR_SiegeTerms>
+  <RR_ReliefCarry>搬到楼梯</RR_ReliefCarry>
+  <RR_ReliefCarried>已救搬运工 {0}/2</RR_ReliefCarried>
+  <RR_ReliefOpen>打开仓库</RR_ReliefOpen>
+  <RR_ReliefBeat>扑灭火焰</RR_ReliefBeat>
+  <RR_ReliefBurning>仓库着火了！右击各处火焰灭火。</RR_ReliefBurning>
+  <RR_ReliefDry>货箱 {0}/3 · 无火 {1}/5 秒</RR_ReliefDry>
+  <RR_ReliefCut>割断弓弦</RR_ReliefCut>
+  <RR_ReliefSiege>已瘫痪 {0}/2 · 马车 {1}/6 · {2}</RR_ReliefSiege>
+  <RR_ReliefNext>{0} 秒后齐射</RR_ReliefNext>
+  <RR_ReliefIdle>尚未进入场地</RR_ReliefIdle>
+  <RR_ReliefFlock>已救 {0}/3 · {1}</RR_ReliefFlock>
+  <RR_ReliefGateOrder>打开羊圈门</RR_ReliefGateOrder>
+  <RR_ReliefCall>呼唤羊群</RR_ReliefCall>
+  <RR_ReliefCalled>正在呼唤羊群</RR_ReliefCalled>
+  <RR_ReliefLead>引领驮骡</RR_ReliefLead>
+  <RR_ReliefFollowing>正在跟随{0}</RR_ReliefFollowing>
+  <RR_ReliefMule>公会驮骡</RR_ReliefMule>
+  <RR_ReliefAttack>路上有伏兵！保护牲畜。</RR_ReliefAttack>
+  <RR_ReliefSafe>公会已在楼梯接应。</RR_ReliefSafe>
+  <RR_ReliefNear>狼从所开羊圈门的对侧出击，距路口十二格。</RR_ReliefNear>
+  <RR_ReliefFar>狼从所开羊圈门的对侧出击，距路口十四格。</RR_ReliefFar>
+  <RR_ReliefEast>东</RR_ReliefEast>
+  <RR_ReliefWest>西</RR_ReliefWest>
+  <RR_ReliefAmbush>走到半途时，游荡者会从{0}侧突袭。</RR_ReliefAmbush>
+  <RR_ReliefRogue>游荡者守卫{0}翼。</RR_ReliefRogue>
+  <RR_ReliefRanger>游侠把守{0}侧通道。</RR_ReliefRanger>
+</LanguageData>

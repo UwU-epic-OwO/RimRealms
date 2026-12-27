@@ -154,7 +154,7 @@ Each recipe makes one item of the existing kind. All use Crafting at the stated 
 
 ## Guild rewards
 
-**Missed a reward?** [Guild contracts and dungeon finds](GuildRecovery.md) covers all seven examples, including the player who took +2 and wants Flame Tongue. The [development build](Phase3Status.md) already includes peaceful orders and the ten payouts below. The proposed expansion offers four ways to earn each payment. Choose silver and one component at 0 reputation, two components at 5 or one specific finished example at 10. Each group shares a wait across its four jobs. A [targeted dungeon lead](GuildRecovery.md#dungeon-maps) offers two routes to any example from zero reputation.
+**Missed a reward?** [Guild contracts and dungeon finds](GuildRecovery.md) covers all seven examples, including the player who took +2 and wants Flame Tongue. The [development build](Phase3Status.md) includes peaceful orders and the ten payouts below. New postings offer four ways to earn each repeatable payment. Choose silver and one component at 0 reputation, two components at 5 or one specific finished example at 10. Each group shares a wait across its four jobs. A [targeted dungeon lead](GuildRecovery.md#dungeon-maps) offers two routes to any example from zero reputation.
 
 ### Proposed contracts
 
