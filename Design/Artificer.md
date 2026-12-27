@@ -6,7 +6,7 @@ A good Artificer makes someone else's next shift easier. An Alchemist can leave 
 
 This is a proposal for the first playable build. Numbers below are starting values for comparison. Nothing here changes the shipped class roster yet.
 
-[Levels 1–20](#levels-1-to-20) · [Tuning](#tuning) · [Field abilities](#field-abilities) · [Spellbook](#spellbook) · [Alchemist](#alchemist) · [Armorer](#armorer) · [Artillerist](#artillerist) · [Battle Smith](#battle-smith) · [Playtests](#playtests)
+[Levels 1–20](#levels-1-to-20) · [Tuning](#tuning) · [Catalog](#tuning-catalog) · [Deployable turrets](#field-deployment-with-anomaly) · [Field abilities](#field-abilities) · [Spellbook](#spellbook) · [Alchemist](#alchemist) · [Armorer](#armorer) · [Artillerist](#artillerist) · [Battle Smith](#battle-smith) · [Playtests](#playtests)
 
 ## Playing an Artificer
 
@@ -72,26 +72,77 @@ The progression uses the [half-caster preparation table](../Source/Spells/Resour
 
 The first build uses a common price of **5 steel and 500 base work** per adjustment. For a garment use **5 cloth** instead. Use the normal crafting work calculation. The worker needs Crafting enabled, Crafting 4 and the appropriate class feature. The ordinary operator still needs whatever the actual job requires. For the first playtest limit bench tuning to single-output medicine bills and eligible single-item tailoring bills. Extend by verified recipe capability.
 
-| Target and mode | Base effect | One paid setup covers |
-| --- | --- | --- |
-| Production bench · Efficient Work | Remove 20% of the active recipe work for one selected eligible recipe. Exclude hauling, setup and quality rolls. | 6 completed one-unit batches |
-| Drug lab · Local Extraction | On the proposed local medicine bill, use 2 herbal medicine instead of 3. Still use 3 cloth. | 6 medicine |
-| Drug lab · Continuous Run | Cut active work by 30% from the second consecutive completion of the same supported recipe. | 12 completions, including the first |
-| Apparel · Heat Fit or Cold Fit | Improve the garment's existing matching insulation by 25%, capped at 6 °C of extra comfort. | 15 days actually worn |
-| Apparel · Reinforced Seams | Reduce routine wear by 30%. Carry fractional wear forward. | 15 days actually worn |
-| Turret · Barrel Care | Reduce native barrel wear by 20%. Carry fractions across real shots. | 120 units of unmodified barrel wear |
-| Turret · Standby | Reduce powered idle draw by 40%. Restore full draw on acquiring a target. | 15 days of powered standby |
-| Controlled mech · Endurance | Reduce operating energy consumption during eligible work by 15%. | 120 colony hours of actual work |
-| Controlled work mech · Overdrive | Increase eligible work rate by 25% at 40% higher active energy consumption. | 120 colony hours of actual work |
+### Tuning catalog
 
-A use is measured in simulation time or actual completed work. Store wear fractions and remaining service on the target. Sleep in storage, charging, an empty bench, a turret searching for a target under Barrel Care and an idle mech consume no applicable service. Use the game's actual powered idle interval for Standby. Do not scan the colony each tick.
+This is an **open catalog**. Show only compatible modes on the selected object. The same capability can qualify modded objects after testing. Start with the existing pilots and turret damage and protection. **Trial** marks additional candidates for a later pass, subject to a real colony comparison. Each row is a choice. Two effects on one row are a trade-off.
+
+**Inspector format.** Show the localized stat, signed modifier, actual before and after values and remaining service. For example, **Work speed factor +25% · 100% → 125% · 6 batches**. A worker at 120% reaches 150%. Apply the factor once to the appropriate recipe speed, leaving work amount, hauling, XP rules and quality rolls intact. Use a native label like Drug synthesis speed where appropriate. Show the tuning source in its explanation. Round only for display. Distinguish factors, percentage points and flat units.
+
+#### General workshop and colony tuning
+
+| Level | Target and mode | Inspector effect | Base service |
+| ---: | --- | --- | --- |
+| 2 | Production bench · Efficient Work | Work speed factor +25% on one eligible recipe | 6 one-unit completions |
+| 2 | Research bench · Fine Instruments · Trial | Research speed factor +15% at this bench | 120 active research hours |
+| 6 | Electric production bench · Economy · Trial | Power consumption −25% | 15 powered days |
+| 6 | Cooler · Compression · Trial | Cooling power +20%, active power consumption +15% | 120 active cooling hours |
+| 6 | Door · Fast Opening · Trial | Door opening speed +25% | 300 openings |
+| 10 | Hospital bed · Sterile Fittings · Trial | Medical tend quality offset +5 percentage points in this bed | 12 actual tends |
+
+Keep existing research, temperature targets, pathing, care policies and medicine caps. In a freezer compare the benefit of a faster door against the extra electricity for stronger cooling. Check fuel-driven passive coolers separately.
+
+#### Alchemist and Armorer
+
+| Level | Target and mode | Inspector effect | Base service |
+| ---: | --- | --- | --- |
+| 3 | Drug lab · Local Extraction | Herbal medicine required −1 per local medicine, 3 → 2. Cloth stays at 3. | 6 medicine |
+| 3 | Apparel · Heat Fit or Cold Fit | Insulation (heat or cold) +25%, up to +6 °C | 15 worn days |
+| 5 | Fermenting barrel · Steady Fermentation · Trial | Fermentation speed +20% inside the normal temperature range | 3 finished batches |
+| 5 | Armor · Reinforced Plates · Trial | Armor rating (sharp or blunt) +10% on the piece's existing rating | 15 worn days |
+| 9 | Drug lab · Continuous Run | Work speed factor +42.9% from the second consecutive batch of one eligible recipe | 12 completions including the first |
+| 9 | Apparel · Reinforced Seams | Apparel wear rate −30% during ordinary wear | 15 worn days |
+| 9 | Armor · Articulated Joints · Trial | Movement speed penalty −25% on this piece only | 15 worn days |
+
+Use ×10/7 for Continuous Run. Fermentation keeps native spoilage. Reinforced Plates uses the provider's units and coverage. A vanilla 60% sharp rating becomes 66%, a gain of 6 percentage points. Articulated Joints changes a −0.40 c/s penalty to −0.30 c/s. Hide it on gear with no penalty. Exclude utility packs from clothing modes.
+
+#### Turret tuning
+
+| Level | Target and mode | Inspector effect | Base service on installed guns |
+| ---: | --- | --- | --- |
+| 3 | Turret · Barrel Care | Barrel wear rate −20% | 120 units of normal barrel wear |
+| 3 | Turret · Reinforced Housing | Incoming damage factor −20% on the turret body | 300 damage before this adjustment |
+| 5 | Turret · Overpressure | Projectile damage factor +15% on direct hits | 120 projectiles launched |
+| 5 | Turret · Fine Sights · Trial | Shooting accuracy (turret) +10%, respecting the provider's cap | 120 projectiles launched |
+| 5 | Tactical turret · Battery Life · Anomaly | Battery life +50% | One physical pack deployment only |
+| 9 | Turret · Standby | Standby power consumption −40% | 15 powered idle days |
+| 9 | Turret · Rapid Cycling · Trial | Burst cooldown −15% | 40 completed bursts |
+
+**Reinforced Housing** lets 100 HP withstand 125 points of eligible damage in isolation. Apply it once to external combat damage after ordinary mitigation. Prorate the final protected hit. No repair on retuning, extra current HP, fuse reset, EMP protection or extension of battery life. Leave scripted destruction and deconstruction alone.
+
+**Overpressure** adjusts the gun's direct projectile damage at launch. A 20-damage round becomes 23 before mitigation. Count every projectile, including misses. Keep the setting on shots in flight. Never add a second hit, change penetration, scale explosions or multiply rune riders. Begin with direct-fire guns. Exclude explosive rounds, mortars, beams and unverified multi-projectile adapters.
+
+**Barrel Care** carries fractional wear across shots and saves. Never discount ammunition. **Standby** ends its discount as soon as the gun engages. **Rapid Cycling** leaves aim, intra-burst spacing and reload time intact. During Covering Fire apply only the stronger cooldown modifier.
+
+#### Mech tuning with Biotech
+
+| Level | Target and mode | Inspector effect | Base service |
+| ---: | --- | --- | --- |
+| 3 | Controlled mech · Endurance | Energy usage multiplier −15% during eligible work | 120 active work hours |
+| 5 | Lifter · Cargo Handling · Trial | Carrying capacity +20% during hauling jobs | 120 active hauling hours |
+| 5 | Controlled combat mech · Impact Bracing · Trial | Incoming damage factor −10% on direct weapon hits | 200 damage before this adjustment |
+| 9 | Controlled work mech · Overdrive | Work speed factor +25%, energy usage multiplier +40% during eligible work | 120 active work hours |
+| 9 | Compatible recharger · Fast Charge · Trial | Charging speed +20%, active power consumption +25% | 120 active charging hours |
+
+Biotech owns mech control, job eligibility, energy limits and waste per energy delivered. Finish an existing hauling job safely if Cargo Handling expires mid-delivery. No bandwidth benefit.
+
+Track service in the units shown. Save fractions and remaining uses. A dormant machine, an idle work mech or a failed job consumes no active-work benefit. Powered idle time does count for Standby. Use actual jobs, hits and power events. Avoid a colony-wide scan.
 
 ### Renewal, replacement and ownership
 
 - **One setup per target.** Two workers can service different labs. Two specialists cannot both improve the same coat. A bench cannot combine Efficient Work and Local Extraction. An Artificer may work on as many targets as labor and materials permit. No colony-wide aura or daily recast.
 - **Level 6.** A fresh setup made by the specialist carries one teaching allowance. A regular crafter with Crafting 4 can renew the same mode once for full materials and work, at the original capacity. The renewal spends the allowance. Only a new specialist setup can teach again. Mech work still respects Biotech permissions.
 - **Levels 10 and 18.** Set capacity to 1.5 or 2 times base at completion, never both. Six medicine become nine, then twelve. Existing objects keep the service they were given. Replacing the maker, leveling or loading a save grants no refill.
-- **Level 14.** Refit takes 250 base work with no new material. Switch between unlocked compatible modes on that same object. Keep the proportion remaining, rounded down for whole units. A half-used six-dose setup becomes six of twelve Continuous Run uses, with the run counter reset. Refit grants no teaching allowance, cannot change a recipe mid-job and cannot create free service by toggling.
+- **Level 14.** Exclude disposable targets and temporary deployments. Refit takes 250 base work with no new material. Switch between unlocked compatible modes on that same object. Keep the proportion remaining, rounded down for whole units. A half-used six-dose setup becomes six of twelve Continuous Run uses, with the run counter reset. Refit grants no teaching allowance, cannot change a recipe mid-job and cannot create free service by toggling.
 - **Level 20.** Designate one personally tuned target as the masterwork. Coworkers can renew it repeatedly at full cost while designated. The feature works across maps. Choosing another target, loss of the class, death or sale ends future special renewals. Already paid service finishes. Use a stable maker ID and one surviving designation across saves.
 - **Keep the real thing.** Preserve material, quality, color, maker, ammunition, hit points, taint and both rune slots. Tuning, a stored spell and existing enchantments are independent. A disenchantment scroll can recover only its normal rune. Preserve service through equipping, minification, caravans and reload. Clear colony orders on transfer. Suspend a control-dependent benefit when control is lost. Reclaiming an object never refreshes it.
 - **No last-use race.** Reserve a discount with the bill ingredients, carry it with unfinished work and release it on proper cancellation. Another worker cannot claim the same use. Do not silently change an existing bill or spawn refunds. A completed Fabricate job uses its applicable material discount once. A skipped work phase gains no extra time saving. Prevent Fabricate from skipping tuning, teaching or inscription jobs.
@@ -152,7 +203,7 @@ The following sections add to the shared level table. On other levels each speci
 | Level | Work and industry | Combat |
 | ---: | --- | --- |
 | 3 | **Local Extraction.** Tune the drug lab for the optional local medicine recipe. Save one herbal medicine per eligible dose. A qualified coworker makes the ordinary product. | **Restorative Mist.** Spend one Ingenuity to heal 4 + I fresh injury damage on one visible ally within 8 cells. No medicine consumed. Does not tend until level 15. Never revives or removes disease. |
-| 5 | **Field Pharmacist.** Take 25% less active time when personally tending with permitted medicine. Preserve walking time, doctor skill, medical policy, quality cap and the actual dose. Exclude surgery, spell healing and Battle Medic. | **Alchemical Savant.** Once per Artificer cast, add I healing to one injured recipient or I base damage to the first eligible acid, poison or fire contact. Resolve the damage through normal scaling, save and resistance. |
+| 5 | **Field Pharmacist.** Medical tend speed factor +33.3% (×4/3) when personally tending with permitted medicine. Preserve walking time, doctor skill, medical policy, quality cap and the actual dose. Exclude surgery, spell healing and Battle Medic. | **Alchemical Savant.** Once per Artificer cast, add I healing to one injured recipient or I base damage to the first eligible acid, poison or fire contact. Resolve the damage through normal scaling, save and resistance. |
 | 9 | **Continuous Run.** Choose the longer same-recipe run instead of ingredient savings. The first batch takes normal work. A different completed recipe breaks the run. A pause or worker swap does not. | **Wider Mist.** Choose a second eligible ally within 3 cells of the patient for half the initial healing, rounded down. Automatic selection favors the most severe recoverable injury, then distance and stable ID. No extra cost. |
 | 15 | **Hospital Priority.** Mark one lab's supported medicine bill and an existing stock threshold. Below it, allow one paid renewal by an ordinary qualified drug maker whenever service runs out. Use the current mode and actual bill counting rules. Stop when its target is met. | **Emergency Treatment.** Mist also tends the primary patient's worst eligible bleeding wound through the existing stabilization path. If the primary patient has no recoverable damage or eligible bleeding, reject the cast. Keep all remaining injury severity after the ordinary heal. |
 
@@ -181,14 +232,37 @@ Use the [temporary HP pool](../Source/Combat/TemporaryHealth.cs). A weaker grant
 
 | Level | Work and industry | Combat |
 | ---: | --- | --- |
-| 3 | **Barrel Care.** Tune an eligible turret's native wear mechanism. Start with the mini-turret. Never treat ammunition as barrel durability. | **Concussive Discharge.** Spend one Ingenuity on a 5-cell cone from the Artificer. Deal 6 + I thunder damage. Constitution save for half. Push a failed target up to 2 cells away. No turret required. |
-| 5 | **Quick Service.** Reduce personal active work on supported turret repairs and barrel servicing by 30%. Pay ordinary materials. Preserve hauling, firing restrictions and danger checks. | **Arcane Firearm.** Once per damaging Artificer spell, add 2 + I base damage to its first eligible direct target. Never amplify every pellet, area cell or later pulse. |
-| 9 | **Standby.** Trade reduced barrel wear for lower idle power consumption. Restore normal draw before firing. | **Focused Discharge.** Instead of the cone, select one visible target within 12 cells. Deal 12 + I thunder damage and push up to 3 cells on a failed save. A success halves damage and prevents movement. |
-| 15 | **Battery Service.** Select several installed compatible turrets and queue a separate paid job per target. Show the projected total and skip invalidated jobs without paying. | **Covering Fire.** After either discharge, one eligible friendly tuned turret within 8 cells of the Artificer can reduce its next positive burst cooldown by 25% within 10 seconds. No valid turret is required for the blast. |
+| 3 | **Barrel Care or Reinforced Housing.** Choose barrel life or protection for the turret body. Start with the mini-turret. Never treat ammunition as barrel durability. | **Concussive Discharge.** Spend one Ingenuity on a 5-cell cone from the Artificer. Deal 6 + I thunder damage. Constitution save for half. Push a failed target up to 2 cells away. No turret required. |
+| 5 | **Quick Service.** Turret service work speed factor +42.9% (×10/7) on personal repairs and barrel servicing. Unlock Overpressure and optional Field Deployment. Pay ordinary materials. Preserve hauling, firing restrictions and danger checks. | **Arcane Firearm.** Once per damaging Artificer spell, add 2 + I base damage to its first eligible direct target. Never amplify every pellet, area cell or later pulse. |
+| 9 | **Standby.** Choose standby power consumption −40% instead of a combat adjustment. Restore normal draw before firing. | **Focused Discharge.** Instead of the cone, select one visible target within 12 cells. Deal 12 + I thunder damage and push up to 3 cells on a failed save. A success halves damage and prevents movement. |
+| 15 | **Battery Service.** Select several installed compatible turrets and queue a separate paid job per target. Show the projected total and skip invalidated jobs without paying. | **Covering Fire.** After either discharge, one eligible friendly tuned turret within 8 cells gains burst cooldown −25% for its next burst within 10 seconds. No valid turret is required for the blast. |
 
 Use the shared cone and forced movement rules. Preview everyone in the cone, including allies. Stop at blocked cells. Never add wall collision damage. No extra damage from Arcane Firearm on either discharge. For Covering Fire select the closest powered, operational candidate, then stable ID. Show it before use. One pending benefit per gun. Never force a target, start a shot, bypass line of sight, reload, power, EMP or player orders. Leave unsupported firing or ammunition providers alone.
 
 **A field decision.** Use the cone in a doorway if the rescue team is clear. Use the focused blast when a prisoner is tangled in the fight. At home, position the Artillerist near an existing gun to help on its next burst.
+
+### Field Deployment with Anomaly
+
+**Proposal for level 5.** Choose a concussion blast for immediate control or deploy a tactical turret for sustained covering fire. Reuse Anomaly's actual turret. Keep the ordinary blast and all supported installed-turret modes available without Anomaly. Resolve the loaded definitions at runtime and respect disabled turrets. No new turret, pack or projectile definition.
+
+The installed 1.7 [turret pack](https://rimworldwiki.com/wiki/Turret_pack) is Anomaly's `Apparel_PackTurret`. Its single use launches `Grenade_TurretPack`, which creates a [tactical turret](https://rimworldwiki.com/wiki/Tactical_turret) (`Turret_TacticalTurret`). The local Anomaly definitions give the gun 100 HP and 12,500 battery ticks, or five colony hours. The installed Combat Extended patch changes the launch verb, projectile and gun. Use the resolved values for previews and actual effects.
+
+| Decision | Crafted turret pack | Artillerist field deployment |
+| --- | --- | --- |
+| Who can use it? | Any normally eligible wearer. An Artillerist can tune it before handing it over. | A drafted Artillerist 5+ capable of violence, with Anomaly and Turret pack research. |
+| Cost | Normal inventory, belt slot and single-use cost. Optional tuning costs 5 steel and 500 base work. | One Ingenuity and one rank 2 shared slot. No pack or belt slot. One live magical turret per Artillerist. |
+| Placement | Use the native Deploy turret command and its actual range, warmup and placement rules. | Manual **Field Deployment** in Martial. One-second warmup. A visible legal cell within 12 cells. Preview the actual firing radius and friendly-fire danger. |
+| Tuning | Choose one supported mode on the pack before launch. Reinforced Housing, Overpressure, Battery Life and later eligible trial modes are alternatives. | Choose Reinforced Housing or Overpressure before release. The magical cost includes that one setting. Hide unsupported options. |
+| Lifetime | Use the actual battery. Battery Life makes five hours into seven and a half on the unmodified gun. | Up to one colony hour or the native battery limit, whichever comes first. Expire even if idle. Never extend with Battery Life. |
+| Afterward | Preserve the game's own spent-pack, battery, wreckage and dismantling behavior. | Remove the temporary gun on expiry or dismissal. No recoverable gear, building materials, ammunition, tradable pack, refunds or salvage. |
+
+**Physical pack.** Tune the loose or worn pack as a single-use object. Lock its adjustment to the real capsule at launch, then bind it once to the gun that actually appears, including an adjacent fallback cell. Do not search for the nearest new turret. Cancellation before launch leaves the pack intact. After launch the provider owns consumption and failed landings. An ordinary untuned pack still works unchanged.
+
+**Magical deployment.** Use the provider's legal placement and gun initialization rules, including faction, terrain and obstruction checks. Commit both resources together only on successful placement. Invalidated cells, loss of eligibility or a blocked release refund both reservations. Use the normal six-second signature cooldown. Save the owner, gun identity and deadline. Block a second cast until the previous gun is gone. Do not allow packing, ownership transfer, deconstruction, ammunition extraction, material recovery or recycling via destruction. Preserve hostile damage and native friendly-fire risk. If a provider cannot support those constraints, disable magical deployment there and retain supported physical packs and the blast.
+
+**Both paths.** The deployed adjustment lasts at most for this deployment and ends earlier if its ordinary wear or shot budget runs out. Battery Life applies once to the initial native charge. No barrel or grid idle bonus on a gun without that system. No renewal, refit, masterwork, spell storage or rune extraction on a disposable pack or temporary gun. A friendly tuned deployment can qualify for Covering Fire. Neither path grants manual turret targeting, free CE ammunition, XP for spawning or a new AI controller.
+
+**Verification.** Test Core alone, Core with CE, Anomaly alone with Core, then Anomaly with CE. Include two simultaneous launches, different wearers, cancellation, a blocked tile, capsule reload in flight, battery expiry, a dead maker, EMP, destruction and map closure. Compare a normal gun, a tuned physical pack and a magical deployment. Prove no duplicate turret, no salvage from a magical copy, correct direct-hit damage and no permanent change to a shared definition.
 
 ## Battle Smith
 
@@ -197,8 +271,8 @@ Use the shared cone and forced movement rules. Preview everyone in the cone, inc
 | Level | Work and industry | Combat |
 | ---: | --- | --- |
 | 3 | **Endurance.** Tune a controlled colony mech to spend less operating energy during eligible work. Use a lifter as the first comparison. | **Arc Jolt.** Arm the next successful personal weapon hit for 12 seconds. On a damaging hit against a hostile, spend one Ingenuity. Choose beforehand between 6 + I extra lightning damage to that enemy and 6 + I temporary HP for one designated nearby ally for 10 seconds. |
-| 5 | **Repair Preparation.** Spend 250 base work adjacent to a damaged controlled mech. Its next authorized repair job within 6 colony hours works 25% faster. Consume the benefit on actual repair work. The normal mechanitor pays all ordinary costs. | **Extra Attack.** Recover twice as quickly between weapon attacks. A faster weapon never grants a second jolt from the same activation. |
-| 9 | **Overdrive.** Trade endurance for faster work at higher energy cost on supported work mechs. Retain normal work types and priorities. | **Relay.** You may arm a controlled allied combat mech within 8 cells instead of yourself. Its next qualifying hit delivers your chosen jolt. No new attack order. The Smith pays the cost and remains responsible for the effect. |
+| 5 | **Repair Preparation.** Spend 250 base work adjacent to a damaged controlled mech. Mech repair speed factor +25% on its next authorized repair job within 6 colony hours. Consume the benefit on actual repair work. The normal mechanitor pays all ordinary costs. | **Extra Attack.** Recover twice as quickly between weapon attacks. A faster weapon never grants a second jolt from the same activation. |
+| 9 | **Overdrive.** Work speed factor +25% and energy usage multiplier +40% during supported work. Retain normal work types and priorities. | **Relay.** You may arm a controlled allied combat mech within 8 cells instead of yourself. Its next qualifying hit delivers your chosen jolt. No new attack order. The Smith pays the cost and remains responsible for the effect. |
 | 15 | **Service at Recharge.** An eligible existing recharger may request a paid renewal on arrival. The Battle Smith does the work. Charging and release continue if the job fails or nobody is available. | **Improved Arc Jolt.** Choose both effects for one charge. Each amount increases to 10 + I. If a selected ally is no longer eligible, the offensive effect can still resolve. |
 
 Choose self or a visible friendly pawn within 8 cells of the Smith for protection. A controlled mech may receive the temporary shield through the standard nonstacking absorption path if supported. The shield never repairs mech injuries. Recheck range, sight, control and recipient eligibility on impact. Protection alone needs a real improvement. Damage alone needs a surviving eligible target. If neither can apply, keep the reservation until another valid hit, cancellation or expiry.

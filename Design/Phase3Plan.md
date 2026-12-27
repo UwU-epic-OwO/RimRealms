@@ -25,7 +25,7 @@ Follow the [Alchemy Jug](MagicItems.md#current-field-tools). Its bills produce c
 | --- | --- | --- | --- |
 | Alchemist | Drug lab and ordinary medicine bills | Save farm space or finish a hospital order sooner | Ingredients, work skills, medical policies, stockpiles and trade |
 | Armorer | Tailoring benches, existing clothing and armor | Prepare the outdoor crew for heat or preserve scarce gear | Quality, material, condition, outfit policy and the actual garment |
-| Artillerist | Installed colony turrets | Save steel on the busy approach or save power on a quiet flank | Construction, targeting, ammunition, firing, repairs and actual hits |
+| Artillerist | Colony turrets and optional Anomaly packs | Choose direct damage, durability, barrel life or power efficiency. Deploy a tuned gun with Anomaly. | Construction, targeting, ammunition, firing, repairs and actual hits |
 | Battle Smith · Biotech | Colony mechs and compatible rechargers | Give the lifter a longer shift or get the damaged work crew back on duty sooner | Mechanitor control, work assignments, bandwidth, energy and waste |
 
 ### When to add content
@@ -40,7 +40,7 @@ Follow the [Alchemy Jug](MagicItems.md#current-field-tools). Its bills produce c
 
 ### Make a lasting improvement
 
-**Tuning** is a paid adjustment to one existing object. The specialist does the setup. Other workers can benefit on later shifts. An ordinary drug lab still runs its original bills and a turret can still defend the colony without a classed pawn.
+The [tuning catalog](Artificer.md#tuning-catalog) is open to additional compatible targets. **Tuning** is a paid adjustment to one existing object. The specialist does the setup. Other workers can benefit on later shifts. An ordinary drug lab still runs its original bills and a turret can still defend the colony without a classed pawn.
 
 1. Select an eligible object and choose **Tune**. Preview the effect, costs, work, eligible specialists, useful life and ordinary fallback. If the target is unsupported, leave its normal controls untouched.
 2. Assign an eligible Artificer through existing work priorities or choose a worker directly. Respect disabled work, reachability, reservations, allowed areas and forbidden supplies. Recheck the specialist, owner, exact target and cost at completion. Pay once. An interruption preserves the old setting and releases unspent materials.
@@ -82,11 +82,11 @@ For the complete feature lists, see [Alchemist](Artificer.md#alchemist), [Armore
 
 ### Artillerist · Which turret is costing us the most to keep online?
 
-- **Ordinary route.** Build and run a vanilla mini-turret. Inspect the selected turret's existing barrel durability, power demand and service cost. Start with that turret alone. Extend by verified capability to other guns.
-- **Level 3.** Tune the barrel to slow wear during actual fire. Test a 20% reduction to native barrel wear on an eligible turret. Carry fractional wear accurately across shots and saves. Measure steel and worker trips per hundred shots. Never discount shells, cartridges or Combat Extended ammunition.
-- **Level 5.** Let the Artillerist shorten personal field servicing on an existing turret. Use the normal repair or barrel replacement job, with its actual costs and safety conditions. A portable mini-turret keeps its paid tuning when reinstalled on an expedition.
-- **Levels 9 and 15.** Offer lower standby power draw as an alternative to slower barrel wear. Restore normal draw when engaging and on expiry. Later allow one selection of several turrets to queue individual paid adjustments. A quiet flank can conserve power while the main approach saves steel.
-- **Prove it.** Compare equal firing runs, an idle night, power failure, EMP, a damaged barrel, moving the turret and a mid-burst reload. Keep vanilla targeting, friendly fire, range, warmup, cooldown, line of sight, explosion risk and projectile ownership. If a provider replaces barrel wear with ammunition, skip barrel tuning there. No new turret, autonomous shooter or projectile.
+- **Ordinary route.** Build a normal mini-turret. With Anomaly, research and craft a turret pack at the machining table. Preserve the native single-use deployment for every eligible wearer.
+- **Level 3.** Compare **Barrel wear rate −20%** with **Incoming damage factor −20%**. Barrel maintenance and chassis survival solve different problems.
+- **Level 5.** Add **Projectile damage factor +15%** and **Turret service work speed factor +42.9%** for the specialist's own service jobs. With Anomaly, test [tuning a physical pack and deploying a temporary tactical turret](Artificer.md#field-deployment-with-anomaly). No additional Core dependency.
+- **Levels 9 and 15.** Test standby power consumption −40%, then individual paid jobs from a group selection. Check the [turret catalog](Artificer.md#turret-tuning) for accuracy and cooldown trials.
+- **Prove it.** Compare matched weapons, steel per hundred shots, idle power, direct damage, survival and battery life separately. Test power loss, EMP, existing projectiles and reinstallation. Preserve provider targeting, friendly fire, reload, ammunition and projectile ownership. Disable unsupported adjustments independently.
 
 ### Battle Smith · Can we finish the harvest before the mechs need charging?
 
@@ -121,7 +121,7 @@ Work through small playable changes. Each milestone ends with a save that can st
 | 2 · Make room for a thirteenth class | Extend save storage, availability, planner, slots and tests. Add a base class and an Alchemist test path. | Old versions load twice without character loss. A new character can work, earn levels, multiclass and follow a preset. A missing DLC never invalidates a class packet. |
 | 3 · Run a second shift | Compare general tuning and Alchemist extraction at one drug lab. | Another pawn finishes the same order after the maker leaves. Account for the final use, interrupted job, cancellation, actual inventory and fallback. Review before widening the scope. |
 | 4 · Outfit a crew | Test Armorer on a real duster and existing tailoring bench. Review equipment bills and the cold inscription separately. | A heat wave demonstrates the benefit. Outfit changes, modded gear, enchantment and reload preserve the item. |
-| 5 · Service the perimeter | Tune a mini-turret and test native wear and standby power separately. | Verify actual fire, steel consumption, power, barrel work, CE ammunition, EMP and reinstallation. No custom gun required. |
+| 5 · Service the perimeter | Test mini-turret damage, durability, wear and power, then optional Anomaly deployments. | Verify actual fire, steel consumption, power, barrel work, CE ammunition, EMP and reinstallation. No custom gun required. |
 | 6 · Support Biotech mechs | Add Battle Smith through optional availability. Test one lifter, constructoid, combat mech and recharger. | Compare shifts and native repair with the same mechanitor. Repeat Core-only class creation, presets, save and guide checks with Biotech absent. |
 | 7 · Complete industry and progression | Review shared enchanting, potions, scrolls, wards, discovery and trade against the content test. Finish class levels, spell access, feedback and economic balance. | Each addition has a use in a classless colony. Each specialist passes an early, mature and late settlement trial and a field test. No unfinished selectable options. |
 | 8 · Candidate | Integrate optional content that passed its own review. Run upgrade, localization, guide, performance and compatibility checks together. | Document actual results and gaps. Follow [release checks](CoreReleaseChecks.md) and [project workflow](../AGENTS.md) when Workshop-ready. |
@@ -130,14 +130,14 @@ Work through small playable changes. Each milestone ends with a save that can st
 
 **One order for ten units of ordinary medicine.** The installed RimWorld 1.7 definition for `MedicineIndustrial` specifies a drug lab, Medicine Production, Crafting 4, Intellectual 4, 700 base work and a bulk recipe. Check the resolved definitions with the actual mod list. Use the vanilla single recipe for the control. The proposed local alternative keeps the same bench, skill and research requirements. Start at double base work and measure the result.
 
-| Route for ten units | Herbal medicine | Neutroamine | Cloth | Work before pawn modifiers |
+| Route for ten units | Herbal medicine | Neutroamine | Cloth | Processing ticks at baseline speed |
 | --- | ---: | ---: | ---: | ---: |
 | Vanilla single bill repeated ten times | 10 | 10 | 30 | 7,000 |
 | Local recipe, ordinary worker | 30 | 0 | 30 | 14,000 |
 | Local recipe, general tuning | 30 | 0 | 30 | 12,320 plus setup |
 | Local recipe, Alchemist extraction | 24 | 0 | 30 | 14,000 plus setup |
 
-For the trial, setup costs 5 steel and 500 ticks. On six one-unit batches general tuning removes 20% of active processing work. Extraction instead saves one herbal medicine per batch. The final four run at full cost. With 24 herbal medicine the tuned colony can fill ten orders while the ordinary local route can fill eight. Keep vanilla medicine production preferable when trading is reliable. If local production undermines neutroamine scarcity or the Jug, adjust the cost or cut that recipe and test tuning on the standard bill.
+For the trial, setup costs 5 steel and 500 base work. Efficient Work gives **Work speed factor +25%** for six one-unit completions. Each still requires 1,400 work. At a baseline of one work per tick, six take 1,120 ticks each and four take 1,400 each, totaling 12,320 processing ticks. Extraction instead saves one herbal medicine per batch. The final four run at full cost. With 24 herbal medicine the tuned colony can fill ten orders while the ordinary local route can fill eight. Keep vanilla medicine production preferable when trading is reliable. If local production undermines neutroamine scarcity or the Jug, adjust the cost or cut that recipe and test tuning on the standard bill.
 
 Use the same worker for all local runs. Record work, trips and materials separately. Interrupt batch six and try a second lab. Verify that two herbal medicine cannot start the seventh batch. Test the native bulk bill separately and count benefit by actual products. Unsupported recipes remain unchanged.
 

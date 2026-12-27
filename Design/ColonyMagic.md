@@ -30,7 +30,7 @@ Use the [Alchemy Jug](MagicItems.md#current-field-tools) as the model. Its produ
 | Weapons and apparel | Service a real garment at a tailoring bench. Preserve its material, quality, condition, creator and enchantments. | Invest in outdoor comfort or reduce replacement costs. |
 | Magic items | Reuse the existing rune slots, equipment jobs and extraction rules. | Choose which item earns a scarce improvement. |
 | Production and medicine | Use a drug lab and real medicine. Review potion and scroll production against existing drugs and scrolls before adding products. | Spend local labor and farmland or rely on imported ingredients. |
-| Food and defense | Test a passive cooler and an existing mini-turret. | Save fuel, barrel steel or standby power where it matters most. |
+| Food and defense | Test an existing cooler, mini-turret and optional [Anomaly turret pack](Artificer.md#field-deployment-with-anomaly). | Choose cooling, damage, protection or longer operation with the [tuning catalog](Artificer.md#tuning-catalog). |
 | Mechanization | With Biotech, let the Battle Smith tune a controlled mech. | Favor endurance or faster work at higher energy cost. |
 | Trade and wealth | Use ordinary materials, finished goods, caravan packing and traders. | Compare sales with the cost of inputs, work and stockpile wealth. |
 
