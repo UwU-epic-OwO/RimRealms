@@ -1,0 +1,92 @@
+<LanguageData>
+  <RR_MakePotionSight.label>制作夜视药水</RR_MakePotionSight.label>
+  <RR_MakePotionSight.description>4 小时内免受黑暗造成的个人惩罚。</RR_MakePotionSight.description>
+  <RR_MakePotionSight.jobString>正在制作夜视药水。</RR_MakePotionSight.jobString>
+  <RR_MakePotionStride.label>制作大步奔行药水</RR_MakePotionStride.label>
+  <RR_MakePotionStride.description>1 小时内移动速度 +30%。</RR_MakePotionStride.description>
+  <RR_MakePotionStride.jobString>正在制作大步奔行药水。</RR_MakePotionStride.jobString>
+  <RR_MakePotionHealing.label>制作治疗药水</RR_MakePotionHealing.label>
+  <RR_MakePotionHealing.description>恢复最多 8 点新伤，不会包扎伤口。每名患者每 6 小时限用一剂。可喂给倒地的友军。</RR_MakePotionHealing.description>
+  <RR_MakePotionHealing.jobString>正在制作治疗药水。</RR_MakePotionHealing.jobString>
+  <RR_MakePotionAntitoxin.label>制作解毒药水</RR_MakePotionAntitoxin.label>
+  <RR_MakePotionAntitoxin.description>降低 20 个百分点的毒素累积，1 小时内后续累积减半。可喂给倒地的友军。</RR_MakePotionAntitoxin.description>
+  <RR_MakePotionAntitoxin.jobString>正在制作解毒药水。</RR_MakePotionAntitoxin.jobString>
+  <RR_MakePotionStoneblood.label>制作石血药水</RR_MakePotionStoneblood.label>
+  <RR_MakePotionStoneblood.description>获得 16 点临时生命值，持续 30 秒。仅最强效果生效。</RR_MakePotionStoneblood.description>
+  <RR_MakePotionStoneblood.jobString>正在制作石血药水。</RR_MakePotionStoneblood.jobString>
+  <RR_MakePotionInvisible.label>制作隐形药水</RR_MakePotionInvisible.label>
+  <RR_MakePotionInvisible.description>隐形 15 秒。攻击或施法会解除隐形。真实视觉可看破隐形。</RR_MakePotionInvisible.description>
+  <RR_MakePotionInvisible.jobString>正在制作隐形药水。</RR_MakePotionInvisible.jobString>
+  <RR_MakeScrollLight.label>制作光亮术卷轴</RR_MakeScrollLight.label>
+  <RR_MakeScrollLight.description>照亮半径 8 格的区域，持续 1 小时。射程 12 格。</RR_MakeScrollLight.description>
+  <RR_MakeScrollLight.jobString>正在制作光亮术卷轴。</RR_MakeScrollLight.jobString>
+  <RR_MakeScrollRain.label>制作降雨卷轴</RR_MakeScrollRain.label>
+  <RR_MakeScrollRain.description>扑灭半径 4 格内的火焰。射程 18 格。不改变天气。</RR_MakeScrollRain.description>
+  <RR_MakeScrollRain.jobString>正在制作降雨卷轴。</RR_MakeScrollRain.jobString>
+  <RR_MakeScrollTraps.label>制作寻找陷阱卷轴</RR_MakeScrollTraps.label>
+  <RR_MakeScrollTraps.description>标记目标点半径 12 格内可见的陷阱，持续 30 秒。射程 18 格。即使未发现陷阱也会消耗卷轴。</RR_MakeScrollTraps.description>
+  <RR_MakeScrollTraps.jobString>正在制作寻找陷阱卷轴。</RR_MakeScrollTraps.jobString>
+  <RR_MakeScrollFeather.label>制作羽落术卷轴</RR_MakeScrollFeather.label>
+  <RR_MakeScrollFeather.description>4 格内最多 5 名友军不会触发陷阱，踉跄时间缩短 75%，持续 20 秒。</RR_MakeScrollFeather.description>
+  <RR_MakeScrollFeather.jobString>正在制作羽落术卷轴。</RR_MakeScrollFeather.jobString>
+  <RR_MakeScrollMisty.label>制作迷踪步卷轴</RR_MakeScrollMisty.label>
+  <RR_MakeScrollMisty.description>将阅读者传送到 12 格内可见的空地。</RR_MakeScrollMisty.description>
+  <RR_MakeScrollMisty.jobString>正在制作迷踪步卷轴。</RR_MakeScrollMisty.jobString>
+  <RR_MakeScrollGrowth.label>制作植物滋长卷轴</RR_MakeScrollGrowth.label>
+  <RR_MakeScrollGrowth.description>半径 6 格内健康植物生长进度增加 30 个百分点。每个生长周期限一次。射程 18 格。</RR_MakeScrollGrowth.description>
+  <RR_MakeScrollGrowth.jobString>正在制作植物滋长卷轴。</RR_MakeScrollGrowth.jobString>
+  <RR_MakeScrollFireball.label>制作火球术卷轴</RR_MakeScrollFireball.label>
+  <RR_MakeScrollFireball.description>三环火球术，敏捷豁免难度 13。射程 24 格，半径 4 格。会误伤友军并引燃火焰。每名阅读者每小时限一次。</RR_MakeScrollFireball.description>
+  <RR_MakeScrollFireball.jobString>正在制作火球术卷轴。</RR_MakeScrollFireball.jobString>
+  <RR_MakeRuneRime.label>制作霜寒符文</RR_MakeRuneRime.label>
+  <RR_MakeRuneRime.description>用于近战武器或被动式冷却器。命中造成伤害时附加 1 点寒冷伤害，或使燃料消耗降低 20%。</RR_MakeRuneRime.description>
+  <RR_MakeRuneRime.jobString>正在制作霜寒符文。</RR_MakeRuneRime.jobString>
+  <RR_MakeMedicineIndustrial.label>使用草药制药</RR_MakeMedicineIndustrial.label>
+  <RR_MakeMedicineIndustrial.description>用草药和布料制成普通医药，无需中性胺。</RR_MakeMedicineIndustrial.description>
+  <RR_MakeMedicineIndustrial.jobString>正在使用草药制药。</RR_MakeMedicineIndustrial.jobString>
+  <RR_MakeHolding.label>制作次元袋</RR_MakeHolding.label>
+  <RR_MakeHolding.description>使用研究出的工艺制作次元袋。</RR_MakeHolding.description>
+  <RR_MakeHolding.jobString>正在制作次元袋。</RR_MakeHolding.jobString>
+  <RR_MakeRuneResistanceCold.label>制作寒冷抗性符文</RR_MakeRuneResistanceCold.label>
+  <RR_MakeRuneResistanceCold.description>使用研究出的工艺制作寒冷抗性符文。</RR_MakeRuneResistanceCold.description>
+  <RR_MakeRuneResistanceCold.jobString>正在制作寒冷抗性符文。</RR_MakeRuneResistanceCold.jobString>
+  <RR_MakeRuneResistance.label>制作火焰抗性符文</RR_MakeRuneResistance.label>
+  <RR_MakeRuneResistance.description>使用研究出的工艺制作火焰抗性符文。</RR_MakeRuneResistance.description>
+  <RR_MakeRuneResistance.jobString>正在制作火焰抗性符文。</RR_MakeRuneResistance.jobString>
+  <RR_MakeRuneResistanceLightning.label>制作闪电抗性符文</RR_MakeRuneResistanceLightning.label>
+  <RR_MakeRuneResistanceLightning.description>使用研究出的工艺制作闪电抗性符文。</RR_MakeRuneResistanceLightning.description>
+  <RR_MakeRuneResistanceLightning.jobString>正在制作闪电抗性符文。</RR_MakeRuneResistanceLightning.jobString>
+  <RR_MakeRunePlusOne.label>制作+1符文</RR_MakeRunePlusOne.label>
+  <RR_MakeRunePlusOne.description>使用研究出的工艺制作+1符文。</RR_MakeRunePlusOne.description>
+  <RR_MakeRunePlusOne.jobString>正在制作+1符文。</RR_MakeRunePlusOne.jobString>
+  <RR_MakeCleansing.label>制作净化石</RR_MakeCleansing.label>
+  <RR_MakeCleansing.description>使用研究出的工艺制作净化石。</RR_MakeCleansing.description>
+  <RR_MakeCleansing.jobString>正在制作净化石。</RR_MakeCleansing.jobString>
+  <RR_MakeRunePlusTwo.label>制作+2符文</RR_MakeRunePlusTwo.label>
+  <RR_MakeRunePlusTwo.description>使用研究出的工艺制作+2符文。</RR_MakeRunePlusTwo.description>
+  <RR_MakeRunePlusTwo.jobString>正在制作+2符文。</RR_MakeRunePlusTwo.jobString>
+  <RR_MakeRuneFlameTongue.label>制作焰舌符文</RR_MakeRuneFlameTongue.label>
+  <RR_MakeRuneFlameTongue.description>使用研究出的工艺制作焰舌符文。</RR_MakeRuneFlameTongue.description>
+  <RR_MakeRuneFlameTongue.jobString>正在制作焰舌符文。</RR_MakeRuneFlameTongue.jobString>
+  <RR_MakeRuneFrostBrand.label>制作霜铭符文</RR_MakeRuneFrostBrand.label>
+  <RR_MakeRuneFrostBrand.description>使用研究出的工艺制作霜铭符文。</RR_MakeRuneFrostBrand.description>
+  <RR_MakeRuneFrostBrand.jobString>正在制作霜铭符文。</RR_MakeRuneFrostBrand.jobString>
+  <RR_MakeJug.label>制作炼金壶</RR_MakeJug.label>
+  <RR_MakeJug.description>使用研究出的工艺制作炼金壶。</RR_MakeJug.description>
+  <RR_MakeJug.jobString>正在制作炼金壶。</RR_MakeJug.jobString>
+  <RR_MakeRuneLamplight.label>制作灯火符文</RR_MakeRuneLamplight.label>
+  <RR_MakeRuneLamplight.description>装配于头部装备。选中穿戴者可开关半径 4 格的照明。</RR_MakeRuneLamplight.description>
+  <RR_MakeRuneLamplight.jobString>正在制作灯火符文。</RR_MakeRuneLamplight.jobString>
+  <RR_MakeRuneLifeline.label>制作救援符文</RR_MakeRuneLifeline.label>
+  <RR_MakeRuneLifeline.description>装配于躯干衣物。救援时搬运倒地友军的移动速度 +15%。</RR_MakeRuneLifeline.description>
+  <RR_MakeRuneLifeline.jobString>正在制作救援符文。</RR_MakeRuneLifeline.jobString>
+  <RR_MakeRuneQuarry.label>制作采石符文</RR_MakeRuneQuarry.label>
+  <RR_MakeRuneQuarry.description>装配于近战武器。开采天然岩石时采矿速度 +20%，短暂照亮凿开的地块。</RR_MakeRuneQuarry.description>
+  <RR_MakeRuneQuarry.jobString>正在制作采石符文。</RR_MakeRuneQuarry.jobString>
+  <RR_MakeRuneSureGrip.label>制作稳握符文</RR_MakeRuneSureGrip.label>
+  <RR_MakeRuneSureGrip.description>装配于近战武器。持握时每 60 秒可抵消一次普通冲击导致的踉跄。</RR_MakeRuneSureGrip.description>
+  <RR_MakeRuneSureGrip.jobString>正在制作稳握符文。</RR_MakeRuneSureGrip.jobString>
+  <RR_MakeRuneSnaring.label>制作缠缚符文</RR_MakeRuneSnaring.label>
+  <RR_MakeRuneSnaring.description>装配于直射武器。击伤逃跑的敌人或正在狩猎的动物，使其移动速度降低 20%，持续 3 秒。冷却 12 秒。</RR_MakeRuneSnaring.description>
+  <RR_MakeRuneSnaring.jobString>正在制作缠缚符文。</RR_MakeRuneSnaring.jobString>
+</LanguageData>

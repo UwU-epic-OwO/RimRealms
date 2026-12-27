@@ -20,7 +20,7 @@ internal sealed class PreparationPlan
             C.Cleric or C.Druid or C.Bard=>full[level],
             C.Sorcerer=>level switch{1=>2,2=>4,_=>full[level]},
             C.Wizard=>wizard[level], C.Warlock=>pact[level],
-            C.Paladin or C.Ranger=>half[level],
+            C.Paladin or C.Ranger or C.Artificer=>half[level],
             C.Fighter when sub=="Eldritch Knight"=>third[level],
             C.Rogue when sub=="Arcane Trickster"=>third[level],
             _=>0
@@ -31,6 +31,7 @@ internal sealed class PreparationPlan
         if(level<1)return 0;
         int gains=(level>=4?1:0)+(level>=10?1:0);
         return path switch{
+            C.Artificer=>1+gains, // Mending is always available and occupies the other cantrip.
             C.Bard or C.Druid or C.Warlock=>2+gains,
             C.Cleric or C.Wizard=>3+gains,
             C.Sorcerer=>4+gains,

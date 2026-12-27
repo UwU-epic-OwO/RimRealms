@@ -6,15 +6,16 @@ using static RimDND.PathClass;
 namespace RimDND
 {
     // Numeric ids are persisted. Append future classes in stable order.
-    public enum PathClass { Fighter, Wizard, Barbarian, Bard, Cleric, Druid, Monk, Paladin, Ranger, Rogue, Sorcerer, Warlock }
+    public enum PathClass { Fighter, Wizard, Barbarian, Bard, Cleric, Druid, Monk, Paladin, Ranger, Rogue, Sorcerer, Warlock, Artificer }
 
     public sealed partial class Progression
     {
         readonly List<PathClass> levels=new();
         readonly List<string> picks=new();
         public string Pick(int level)=>picks[level-1];
-        readonly int[] ranks=new int[12],spent=new int[6];
-        readonly string[] trainingByClass=Enumerable.Repeat("",12).ToArray(), specialties=Enumerable.Repeat("",12).ToArray();
+        public const int ClassCount=(int)Artificer+1;
+        readonly int[] ranks=new int[ClassCount],spent=new int[6];
+        readonly string[] trainingByClass=Enumerable.Repeat("",ClassCount).ToArray(), specialties=Enumerable.Repeat("",ClassCount).ToArray();
         readonly Dictionary<string,double> factors=new();
         public int Level=>levels.Count;
         public int Rank(PathClass path)=>ranks[(int)path];
@@ -39,9 +40,10 @@ namespace RimDND
         static readonly string[] agile={"Scouting","Investigation","Athletics","Field Engineering"};
         public static string[] Trainings(PathClass path)=>path switch{
             PathClass.Fighter or Barbarian=>martial, Monk or Rogue=>agile,
+            Artificer=>new[]{"Arcana","Field Engineering","Medicine","Scholarship"},
             Ranger or Druid=>nature, Bard or Paladin or Cleric=>social, _=>scholarly
         };
-        public bool CanTake(PathClass path)=>Level<20 && (uint)path<12;
+        public bool CanTake(PathClass path)=>Level<20 && (uint)path<ClassCount;
         public string[] AvailableTrainings(PathClass path)=>Trainings(path).Except(KnownSkills).ToArray();
         public bool NeedsTraining(PathClass path)=>CanTake(path) && (Level==0 || Rank(path)==2 && Training(path)=="")
             && AvailableTrainings(path).Length>0;
@@ -87,7 +89,7 @@ namespace RimDND
             int n=Rank(path)+1;
             if(NeedsTraining(path)?!AvailableTrainings(path).Contains(training):training!="")return false;
             if(path==PathClass.Fighter && n==1?!AvailableStyles.Contains(style):style!="")return false;
-            if(n==3?!ClassCatalog.Options(path).Contains(subclass):subclass!="")return false;
+            if(n==3?!ClassCatalog.Allows(path,subclass,restoring):subclass!="")return false;
             var decision=NextDecision(path,subclass,training);
             choice??=decision?.Options[0]??"";
             if(decision==null?choice!="":!decision.Options.Contains(choice))return false;
@@ -140,8 +142,12 @@ namespace RimDND
             return true;
         }
         public string Pack(){
+            // Keep the original 12-column format when no new class is present.
+            bool expanded=Rank(Artificer)>0;
+            int width=expanded?ClassCount:12;
             string data=string.Join("|","3",XP,string.Join(",",levels.Select(v=>(int)v)),Style,
-            string.Join(",",trainingByClass),string.Join(",",specialties),string.Join(",",picks),string.Join(",",spent));
+            string.Join(",",trainingByClass.Take(width)),string.Join(",",specialties.Take(width)),string.Join(",",picks),string.Join(",",spent));
+            if(expanded)return "6"+data.Substring(1)+"|"+string.Join(",",feats.Take(Level))+"|"+GrantData();
             if(grants.Count>0)return "5"+data.Substring(1)+"|"+string.Join(",",feats.Take(Level))+"|"+GrantData();
             return feats.Any(x=>x!="")?"4"+data.Substring(1)+"|"+string.Join(",",feats.Take(Level)):data;
         }
@@ -153,11 +159,12 @@ namespace RimDND
             var f=packed.Split('|');
             bool legacy=f[0]=="1";
             bool migrate=f[0]=="2" || legacy;
-            bool v5=f[0]=="5",v4=f[0]=="4"||v5;
+            bool expanded=f[0]=="6";
+            bool v5=f[0]=="5" || expanded,v4=f[0]=="4"||v5;
             var pending=new Dictionary<string,string>();
             if(v5){
                 if(f.Length!=10)return b;
-                foreach(var item in f[9].Split(',')){
+                foreach(var item in expanded && f[9]==""?Array.Empty<string>():f[9].Split(',')){
                     var kv=item.Split('=');
                     if(kv.Length!=2 || !pending.TryAdd(kv[0],kv[1]))return b;
                 }
@@ -170,7 +177,9 @@ namespace RimDND
             var subs=legacy?new[]{"Champion","Evocation"}:f[5].Split(',');
             var picked=legacy?null:f[6].Split(',');
             if(!legacy && picked.Length!=Math.Max(1,order.Length))return b;
-            if(order.Length>20||(!legacy&&(trainings.Length!=12||subs.Length!=12)))return b;
+            int width=expanded?ClassCount:12;
+            if(order.Length>20||(!legacy&&(trainings.Length!=width||subs.Length!=width)))return b;
+            if(expanded && !order.Contains(((int)Artificer).ToString()))return b;
             foreach(string key in order){
                 if(!int.TryParse(key,out var id)||(uint)id>=trainings.Length)return new Progression();
                 var c=(PathClass)id;

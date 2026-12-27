@@ -51,16 +51,20 @@ public sealed class GuildEnchantment : ThingComp
         if(rune.defName==Scroll)return c.Recover(true)==null && c.Recover(false)==null?"Empty":null;
         var id=Id(rune);
         if(id==null)return "Unsupported";
+        if(gear is Building && (gear.def.defName!="PassiveCooler" || id!="Rime"))return "Unsupported";
         bool bonus=Bonus(id)>0;
         if(bonus?c.level!=0:c.effect!=null)return "Slot";
         if(!bonus){
-            bool armor=id is "Adamantine" or "Resistance" or "ResistanceCold" or "ResistanceLightning" or
+            bool armor=id is "Lamplight" or "Lifeline" or "Adamantine" or "Resistance" or "ResistanceCold" or "ResistanceLightning" or
                 "DeathWard" or "Glamoured" or "SelfRepair" or "CastOff" or "FeatherFall" or "Freedom";
             if(armor!=(gear is Apparel))return armor?"Apparel":"Weapon";
+            if(id=="Lamplight" && !gear.def.apparel.CoversBodyPartGroup(BodyPartGroupDefOf.UpperHead) &&
+                !gear.def.apparel.CoversBodyPartGroup(BodyPartGroupDefOf.FullHead))return "Unsupported";
+            if(id=="Lifeline" && !gear.def.apparel.CoversBodyPartGroup(BodyPartGroupDefOf.Torso))return "Unsupported";
             if(id=="SelfRepair" && !gear.def.useHitPoints)return "Unsupported";
             if(id=="Glamoured" && string.IsNullOrEmpty(((Apparel)gear).WornGraphicPath))return "Graphic";
-            if(id=="Oathbow" && !gear.def.IsRangedWeapon)return "Ranged";
-            if(id=="Ember" && !gear.def.IsMeleeWeapon)return "Melee";
+            if(id is "Oathbow" or "Snaring" && !gear.def.IsRangedWeapon)return "Ranged";
+            if(id is "Ember" or "Rime" or "Quarry" or "SureGrip" && gear is not Building && !gear.def.IsMeleeWeapon)return "Melee";
         }
         if(gear is not Apparel && gear.def.IsRangedWeapon && id!="Warning"){
             var verb=gear.TryGetComp<CompEquippable>()?.PrimaryVerb;
@@ -77,7 +81,7 @@ public sealed class GuildEnchantment : ThingComp
     }
     string Details(){
         if(level==0 && effect==null)return null;
-        bool weapon=parent is not Apparel;
+        bool weapon=parent.def.IsWeapon;
         var lines=new List<string>();
         if(level>0)lines.Add((weapon?"RR_Gear_BonusDamage":"RR_Gear_BonusDefense").Translate(level*5));
         if(ember)lines.Add("RR_EmberEffect".Translate());
@@ -136,7 +140,8 @@ public sealed class GuildEnchantment : ThingComp
     }
     public override string GetDescriptionPart()=>Details();
     public override string CompInspectStringExtra()=>Details();
-    public override IEnumerable<Gizmo> CompGetGizmosExtra()=>GuildRuneOrders.Commands(parent);
+    public override IEnumerable<Gizmo> CompGetGizmosExtra()=>GuildRuneOrders.Commands(parent)
+        .Concat(Discoveries.Commands(parent)).Concat(WorkshopRunes.Erase(this));
 
     internal static bool Equipped(Pawn worker,Thing gear)=>worker.equipment?.Primary==gear ||
         gear is Apparel a && a.Wearer==worker;

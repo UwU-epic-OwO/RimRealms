@@ -385,6 +385,8 @@ def commands():
     for stem, path in FILES.items():
         if 'CombatAction' not in CODE[stem]:
             continue
+        if stem == 'Artificer':  # Translated names and dynamically prefixed action IDs are read below.
+            continue
         for match in pairs(stem, direct):
             key, name = match.groups()
             if key == 'shield':
@@ -412,6 +414,12 @@ def commands():
     names = list(array('MartialActions','TechniqueNames'))
     for (key,pos), (name,_) in zip(array('MartialActions','Techniques'),names,strict=True):
         yield key, name, 'MartialActions', pos, 'command'
+    industry = ET.parse(ROOT/'Languages/English/Keyed/Industry.xml')
+    for match in pairs('Artificer', r'yield return Action\("(\w+)",'):
+        key = match[1]
+        yield 'rr'+key, industry.find('RR_'+key).text, 'Artificer', match.start(), 'command'
+    for key, stem, anchor in [('Flash', 'Artificer', 'Id="rrFlash"'), ('LastReserve', 'SpellStorage', 'void LastReserve(')]:
+        yield 'rr'+key, industry.find('RR_'+key).text, stem, CODE[stem].index(anchor), 'reaction'
     text = ET.parse(ROOT/'Languages/English/Keyed/RimRealmsSheet.xml')
     for match in pairs('AlliedFolk',r'Add\("[^"]+","(\w+)","(\w+)",'):
         yield match[2], text.find('RR_'+match[1]+'Power').text, 'AlliedFolk', match.start(), 'command'

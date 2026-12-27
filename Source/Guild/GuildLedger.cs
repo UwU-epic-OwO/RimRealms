@@ -16,6 +16,17 @@ public sealed partial class GuildLedger : GameComponent
 {
     internal static GuildLedger CurrentLedger=>Current.Game.GetComponent<GuildLedger>();
     internal GuildStage stage;
+    // Only a newly posted board switches payouts. An old offer can still be accepted and claimed.
+    bool industryRewards;
+    internal const string Part="RR_ArcaneComponent";
+    internal int MaterialCount(GuildJob key)=>!industryRewards?0:key switch{
+        GuildJob.Bounty=>1,GuildJob.Warg or GuildJob.Greymaw=>2,
+        GuildJob.Archive or GuildJob.Sabotage=>3,_=>0
+    };
+    internal string PrizeLabel(GuildJob key,string id)=>ThingDef.Named(id).LabelCap.ToString()+
+        (id==Part?" ×"+MaterialCount(key):"");
+    internal string PrizeNote(GuildJob key)=>MaterialCount(key)>0 && key is GuildJob.Warg or GuildJob.Bounty
+        ?PrizeLabel(key,Part):"RR_Prizes".Translate().ToString();
     internal int reputation,deadline,level;
     internal GuildJob job;
     // Stable bits survive sold items and destroyed sites. Append new job IDs only.
@@ -89,19 +100,20 @@ public sealed partial class GuildLedger : GameComponent
         (BladeAvailable(job)?" "+"RR_BonusBlade".Translate().ToString():"")+
         "\n\n"+Rules(job)+
         (missionGate!=null?"\n"+"RR_HomeInstructions".Translate().ToString():"")+"\n\n"+"RR_ContractPay".Translate(Silver,job==GuildJob.Bounty?5:10)+
-        "\n"+"RR_GuildXP".Translate(XP)+(job==GuildJob.Bounty?"":"\n"+"RR_Prizes".Translate().ToString());
+        "\n"+"RR_GuildXP".Translate(XP)+(job==GuildJob.Bounty && !industryRewards?"":"\n"+PrizeNote(job));
     internal IEnumerable<string> Choices=>Rewards(job,Bonus);
     internal IEnumerable<string> Rewards(GuildJob key,bool bonus){
+            if(industryRewards && key is GuildJob.Bounty or GuildJob.Warg){yield return Part;yield break;}
             if(key==GuildJob.Bounty){yield return "Silver";yield break;}
             // Stable shortlists keep the offer, quest and claim consistent across reloads.
             var options=key switch{
                 GuildJob.Fallen=>new[]{(earned&1)==0?"RR_Cinder":"RR_RuneWounding","RR_Holding","RR_Jug"},
-                GuildJob.Greymaw=>new[]{(earned&1)==0?"RR_Cinder":"RR_RuneDragonSlayer","RR_RuneOathbow","RR_Pigments"},
+                GuildJob.Greymaw=>new[]{(earned&1)==0?"RR_Cinder":"RR_RuneDragonSlayer","RR_RuneOathbow",industryRewards?Part:"RR_Pigments"},
                 GuildJob.Ash=>new[]{(earned&2)==0?"RR_Ward":"RR_Seal","RR_RuneFlameTongue","RR_RunePlusTwo"},
                 GuildJob.Warg=>new[]{"RR_RuneWarning","RR_RunePlusOne","RR_Cleansing"},
-                GuildJob.Sabotage=>new[]{"RR_RuneAdamantine","RR_RuneResistance","RR_Mending"},
+                GuildJob.Sabotage=>new[]{"RR_RuneAdamantine",industryRewards?Part:"RR_RuneResistance","RR_Mending"},
                 GuildJob.Rescue=>new[]{"RR_RuneFrostBrand","RR_RuneResistanceCold","RR_Holding"},
-                GuildJob.Archive=>new[]{"RR_RuneGlamoured","RR_RuneFreedom","RR_Oil"},
+                GuildJob.Archive=>new[]{industryRewards?Part:"RR_RuneGlamoured","RR_RuneFreedom","RR_Oil"},
                 GuildJob.Signal=>new[]{"RR_RuneDeathWard","RR_RuneSelfRepair","RR_Rod"},
                 _=>new[]{"RR_RunePlusThree","RR_RuneDisruption","RR_Jug"}
             };
@@ -115,6 +127,7 @@ public sealed partial class GuildLedger : GameComponent
         ExposeSignal();
         ExposeArchive();
         Scribe_Values.Look(ref stage,"guildStage");
+        Scribe_Values.Look(ref industryRewards,"industryRewards");
         Scribe_Values.Look(ref job,"contractType");
         Scribe_Values.Look(ref closed,"closed");
         Scribe_Values.Look(ref earned,"earned");
@@ -168,6 +181,7 @@ public sealed partial class GuildLedger : GameComponent
         rescued=false;
         strike=next=swiftUntil=0;
         prize=null;
+        industryRewards=true;
         stage=GuildStage.Offered;
         deadline=Now+7*60000;
     }
@@ -308,8 +322,9 @@ public sealed partial class GuildLedger : GameComponent
     }
     internal bool Pay(Thing board,string reward){
         if(stage!=GuildStage.Claim || !Choices.Contains(reward) || !GuildAccess.Usable(board))return false;
-        if(job!=GuildJob.Bounty){
+        if(reward!="Silver"){
             var item=GuildGoods.Create(reward);
+            if(reward==Part)item.stackCount=MaterialCount(job);
             item.TryGetComp<CompQuality>()?.SetQuality(QualityCategory.Excellent,ArtGenerationContext.Outsider);
             if(!GenPlace.TryPlaceThing(item,board.Position,board.Map,ThingPlaceMode.Near))return false;
             earned|=reward switch{"RR_Cinder"=>1,"RR_Ward"=>2,"RR_DawnOath"=>4,_=>0};

@@ -83,9 +83,9 @@ internal static class GuildRuneOrders
         var command=new Command_Action{defaultLabel=Text(extract?"Extract":"Enchant"),groupable=false,
             defaultDesc=reagent.def.description+"\n\n"+Text(extract?"ExtractHelp":"Pick"),icon=reagent.def.uiIcon,
             action=()=>Find.Targeter.BeginTargeting(new TargetingParameters{
-                canTargetPawns=true,canTargetItems=true,canTargetBuildings=false,canTargetLocations=false,
+                canTargetPawns=true,canTargetItems=true,canTargetBuildings=true,canTargetLocations=false,
                 mapObjectTargetsMustBeAutoAttackable=false,validator=t=>t.Map==reagent.Map &&
-                    (t.Thing is Pawn p?p.IsColonistPlayerControlled:t.Thing?.def.category==ThingCategory.Item)
+                    (t.Thing is Pawn p?p.IsColonistPlayerControlled:t.Thing?.def.category==ThingCategory.Item || t.Thing?.def.defName=="PassiveCooler" && t.Thing.Faction==Faction.OfPlayer)
             },t=>Pick(reagent,t.Thing))};
         if(!Loose(reagent))command.Disable(Text("Unavailable"));
         return command;
@@ -97,6 +97,7 @@ internal static class GuildRuneOrders
         if(map==null)yield break;
         foreach(var def in GuildEnchantment.Runes){
             if((def.defName==GuildEnchantment.Scroll)!=extract)continue;
+            if(gear is Building && !extract && def.defName!="RR_RuneRime")continue;
             var things=map.listerThings.ThingsOfDef(def);
             if(things.Count==0)continue;
             var reagent=chooseNearest?things.Where(Loose).OrderBy(r=>map.reservationManager.IsReserved(r))

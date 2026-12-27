@@ -1,0 +1,190 @@
+<Defs>
+  <ThingDef ParentName="ResourceBase">
+    <comps><li Class="RimDND.SampleProperties"><analysisID>72731001</analysisID></li></comps>
+    <defName>RR_ArcaneComponent</defName><label>arcane component</label>
+    <description>Study one to unlock arcane assembly, then spend it to make enchanted items. Order more at a notice board.</description>
+    <thingClass>RimDND.ArcanePart</thingClass>
+    <stackLimit>25</stackLimit><generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability>
+    <thingCategories><li>Manufactured</li></thingCategories>
+    <statBases><Mass>0.2</Mass><MarketValue>250</MarketValue></statBases>
+    <graphicData><texPath>Things/RimRealms/Runes/PlusTwo</texPath><graphicClass>Graphic_Single</graphicClass><color>(0.6,0.8,1)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>RR_PotionSight</defName><label>night sight potion</label>
+    <description>Ignore personal darkness penalties for 4 hours.</description>
+    <thingClass>RimDND.MagicSupply</thingClass>
+    <stackLimit>10</stackLimit><generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability>
+    <thingCategories><li>Artifacts</li></thingCategories>
+    <statBases><Mass>0.2</Mass><MarketValue>22</MarketValue></statBases>
+    <graphicData><texPath>Things/Guild/Oil</texPath><graphicClass>Graphic_Single</graphicClass><color>(0.58,0.57,1)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>RR_PotionStride</defName><label>longstrider potion</label>
+    <description>Move speed +30% for 1 hour.</description>
+    <thingClass>RimDND.MagicSupply</thingClass>
+    <stackLimit>10</stackLimit><generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability>
+    <thingCategories><li>Artifacts</li></thingCategories>
+    <statBases><Mass>0.2</Mass><MarketValue>36</MarketValue></statBases>
+    <graphicData><texPath>Things/Guild/Oil</texPath><graphicClass>Graphic_Single</graphicClass><color>(0.44,1,0.62)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>RR_PotionHealing</defName><label>healing potion</label>
+    <description>Heal up to 8 points of fresh injury. Does not tend wounds. One dose per patient every 6 hours. Can be administered to a downed ally.</description>
+    <thingClass>RimDND.MagicSupply</thingClass>
+    <stackLimit>10</stackLimit><generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability>
+    <thingCategories><li>Artifacts</li></thingCategories>
+    <statBases><Mass>0.2</Mass><MarketValue>48</MarketValue></statBases>
+    <graphicData><texPath>Things/Guild/Oil</texPath><graphicClass>Graphic_Single</graphicClass><color>(1,0.30,0.38)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>RR_PotionAntitoxin</defName><label>antitoxin</label>
+    <description>Reduce toxic buildup by 20 percentage points and halve further buildup for 1 hour. Can be administered to a downed ally.</description>
+    <thingClass>RimDND.MagicSupply</thingClass>
+    <stackLimit>10</stackLimit><generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability>
+    <thingCategories><li>Artifacts</li></thingCategories>
+    <statBases><Mass>0.2</Mass><MarketValue>44</MarketValue></statBases>
+    <graphicData><texPath>Things/Guild/Oil</texPath><graphicClass>Graphic_Single</graphicClass><color>(0.54,1,0.28)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>RR_PotionStoneblood</defName><label>stoneblood potion</label>
+    <description>Grant 16 temporary hit points for 30 seconds. The strongest pool applies.</description>
+    <thingClass>RimDND.MagicSupply</thingClass>
+    <stackLimit>10</stackLimit><generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability>
+    <thingCategories><li>Artifacts</li></thingCategories>
+    <statBases><Mass>0.2</Mass><MarketValue>120</MarketValue></statBases>
+    <graphicData><texPath>Things/Guild/Oil</texPath><graphicClass>Graphic_Single</graphicClass><color>(0.87,0.74,0.55)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>RR_PotionInvisible</defName><label>invisibility potion</label>
+    <description>Conceal the drinker for 15 seconds. Attacking or casting breaks the effect. Truesight sees through it.</description>
+    <thingClass>RimDND.MagicSupply</thingClass>
+    <stackLimit>10</stackLimit><generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability>
+    <thingCategories><li>Artifacts</li></thingCategories>
+    <statBases><Mass>0.2</Mass><MarketValue>145</MarketValue></statBases>
+    <graphicData><texPath>Things/Guild/Oil</texPath><graphicClass>Graphic_Single</graphicClass><color>(0.44,0.93,1)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>RR_ScrollLight</defName><label>scroll of light</label>
+    <description>Illuminate an 8-cell radius for 1 hour. Range 12.</description>
+    <thingClass>RimDND.MagicSupply</thingClass>
+    <stackLimit>10</stackLimit><generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability>
+    <thingCategories><li>Artifacts</li></thingCategories>
+    <statBases><Mass>0.05</Mass><MarketValue>8</MarketValue></statBases>
+    <graphicData><texPath>Things/RimRealms/Runes/Disenchant</texPath><graphicClass>Graphic_Single</graphicClass><color>(1,1,0.5)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>RR_ScrollRain</defName><label>scroll of rain</label>
+    <description>Douse fires in a 4-cell radius. Range 18. Does not change the weather.</description>
+    <thingClass>RimDND.MagicSupply</thingClass>
+    <stackLimit>10</stackLimit><generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability>
+    <thingCategories><li>Artifacts</li></thingCategories>
+    <statBases><Mass>0.05</Mass><MarketValue>26</MarketValue></statBases>
+    <graphicData><texPath>Things/RimRealms/Runes/Disenchant</texPath><graphicClass>Graphic_Single</graphicClass><color>(0.3,0.78,1)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>RR_ScrollTraps</defName><label>scroll of find traps</label>
+    <description>Mark visible traps within 12 cells of a point for 30 seconds. Range 18. A search always consumes one scroll.</description>
+    <thingClass>RimDND.MagicSupply</thingClass>
+    <stackLimit>10</stackLimit><generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability>
+    <thingCategories><li>Artifacts</li></thingCategories>
+    <statBases><Mass>0.05</Mass><MarketValue>34</MarketValue></statBases>
+    <graphicData><texPath>Things/RimRealms/Runes/Disenchant</texPath><graphicClass>Graphic_Single</graphicClass><color>(1,0.64,0.32)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>RR_ScrollFeather</defName><label>scroll of feather fall</label>
+    <description>Up to five allies within 4 cells avoid traps and recover from stagger 75% sooner for 20 seconds.</description>
+    <thingClass>RimDND.MagicSupply</thingClass>
+    <stackLimit>10</stackLimit><generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability>
+    <thingCategories><li>Artifacts</li></thingCategories>
+    <statBases><Mass>0.05</Mass><MarketValue>40</MarketValue></statBases>
+    <graphicData><texPath>Things/RimRealms/Runes/Disenchant</texPath><graphicClass>Graphic_Single</graphicClass><color>(0.84,0.65,1)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>RR_ScrollMisty</defName><label>scroll of misty step</label>
+    <description>Teleport the reader to a visible, open cell within 12 cells.</description>
+    <thingClass>RimDND.MagicSupply</thingClass>
+    <stackLimit>10</stackLimit><generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability>
+    <thingCategories><li>Artifacts</li></thingCategories>
+    <statBases><Mass>0.05</Mass><MarketValue>100</MarketValue></statBases>
+    <graphicData><texPath>Things/RimRealms/Runes/Disenchant</texPath><graphicClass>Graphic_Single</graphicClass><color>(0.45,0.55,1)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>RR_ScrollGrowth</defName><label>scroll of plant growth</label>
+    <description>Advance healthy plants by 30 percentage points in a 6-cell radius. Once per growing cycle. Range 18.</description>
+    <thingClass>RimDND.MagicSupply</thingClass>
+    <stackLimit>10</stackLimit><generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability>
+    <thingCategories><li>Artifacts</li></thingCategories>
+    <statBases><Mass>0.05</Mass><MarketValue>130</MarketValue></statBases>
+    <graphicData><texPath>Things/RimRealms/Runes/Disenchant</texPath><graphicClass>Graphic_Single</graphicClass><color>(0.55,1,0.4)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>RR_ScrollFireball</defName><label>scroll of fireball</label>
+    <description>Rank 3 fireball, Dexterity DC 13. Range 24, radius 4. Hits allies and can start fires. Once per reader per hour.</description>
+    <thingClass>RimDND.MagicSupply</thingClass>
+    <stackLimit>10</stackLimit><generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability>
+    <thingCategories><li>Artifacts</li></thingCategories>
+    <statBases><Mass>0.05</Mass><MarketValue>210</MarketValue></statBases>
+    <graphicData><texPath>Things/RimRealms/Runes/Disenchant</texPath><graphicClass>Graphic_Single</graphicClass><color>(1,0.36,0.26)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>RR_RuneRime</defName><label>rime rune</label>
+    <description>Melee weapon or passive cooler. Adds 1 cold damage on a wounding hit or reduces fuel consumption by 20%.</description>
+    <thingClass>RimDND.GuildRune</thingClass>
+    <stackLimit>1</stackLimit><generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability>
+    <thingCategories><li>Artifacts</li></thingCategories>
+    <statBases><Mass>0.15</Mass><MarketValue>135</MarketValue></statBases>
+    <graphicData><texPath>Things/RimRealms/Runes/FrostBrand</texPath><graphicClass>Graphic_Single</graphicClass><color>(0.44,0.98,1)</color></graphicData>
+  </ThingDef>
+  <JobDef><defName>RR_StudyExample</defName><driverClass>RimDND.StudyExampleDriver</driverClass><reportString>Studying TargetA.</reportString><suspendable>false</suspendable></JobDef>
+  <JobDef><defName>RR_UseSupply</defName><driverClass>RimDND.UseSupplyDriver</driverClass><reportString>Using TargetA.</reportString><suspendable>false</suspendable></JobDef>
+  <JobDef><defName>RR_TuneWork</defName><driverClass>RimDND.TuneDriver</driverClass><reportString>Tuning TargetA.</reportString><suspendable>false</suspendable></JobDef>
+  <JobDef><defName>RR_FieldAction</defName><driverClass>RimDND.FieldActionDriver</driverClass><reportString>Preparing field action.</reportString><suspendable>false</suspendable></JobDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>RR_RuneLamplight</defName><label>lamplight rune</label>
+    <description>Headgear. Toggle a light with a 4-cell radius on the wearer.</description>
+    <thingClass>RimDND.GuildRune</thingClass>
+    <stackLimit>1</stackLimit><generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability>
+    <thingCategories><li>Artifacts</li></thingCategories>
+    <statBases><Mass>0.15</Mass><MarketValue>95</MarketValue></statBases>
+    <graphicData><texPath>Things/RimRealms/Runes/Glamoured</texPath><graphicClass>Graphic_Single</graphicClass><color>(1,0.92,0.55)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>RR_RuneLifeline</defName><label>lifeline rune</label>
+    <description>Torso apparel. Move speed +15% while carrying a downed ally on a rescue job.</description>
+    <thingClass>RimDND.GuildRune</thingClass>
+    <stackLimit>1</stackLimit><generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability>
+    <thingCategories><li>Artifacts</li></thingCategories>
+    <statBases><Mass>0.15</Mass><MarketValue>165</MarketValue></statBases>
+    <graphicData><texPath>Things/RimRealms/Runes/FeatherFall</texPath><graphicClass>Graphic_Single</graphicClass><color>(1,0.56,0.55)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>RR_RuneQuarry</defName><label>quarry rune</label>
+    <description>Melee weapon. Mining speed +20% on natural rock. Briefly lights the mined cell.</description>
+    <thingClass>RimDND.GuildRune</thingClass>
+    <stackLimit>1</stackLimit><generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability>
+    <thingCategories><li>Artifacts</li></thingCategories>
+    <statBases><Mass>0.15</Mass><MarketValue>275</MarketValue></statBases>
+    <graphicData><texPath>Things/RimRealms/Runes/Adamantine</texPath><graphicClass>Graphic_Single</graphicClass><color>(1,0.85,0.57)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>RR_RuneSureGrip</defName><label>sure grip rune</label>
+    <description>Melee weapon. Cancels one ordinary impact stagger every 60 seconds while wielded.</description>
+    <thingClass>RimDND.GuildRune</thingClass>
+    <stackLimit>1</stackLimit><generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability>
+    <thingCategories><li>Artifacts</li></thingCategories>
+    <statBases><Mass>0.15</Mass><MarketValue>280</MarketValue></statBases>
+    <graphicData><texPath>Things/RimRealms/Runes/Freedom</texPath><graphicClass>Graphic_Single</graphicClass><color>(0.61,1,0.86)</color></graphicData>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>RR_RuneSnaring</defName><label>snaring rune</label>
+    <description>Direct-fire weapon. Wounding a fleeing enemy or hunted animal reduces move speed by 20% for 3 seconds. Recharges in 12 seconds.</description>
+    <thingClass>RimDND.GuildRune</thingClass>
+    <stackLimit>1</stackLimit><generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability>
+    <thingCategories><li>Artifacts</li></thingCategories>
+    <statBases><Mass>0.15</Mass><MarketValue>305</MarketValue></statBases>
+    <graphicData><texPath>Things/RimRealms/Runes/Oathbow</texPath><graphicClass>Graphic_Single</graphicClass><color>(0.66,0.96,0.44)</color></graphicData>
+  </ThingDef>
+  <JobDef><defName>RR_StoreSpell</defName><driverClass>RimDND.StorageDriver</driverClass><reportString>Storing a spell in TargetA.</reportString><suspendable>false</suspendable></JobDef>
+  <JobDef><defName>RR_ReleaseSpell</defName><driverClass>RimDND.StorageDriver</driverClass><reportString>Releasing a spell from TargetB.</reportString><suspendable>false</suspendable></JobDef>
+  <JobDef><defName>RR_Refit</defName><driverClass>RimDND.TuneDriver</driverClass><reportString>Refitting TargetA.</reportString><suspendable>false</suspendable></JobDef>
+</Defs>

@@ -1,0 +1,117 @@
+<Defs>
+  <ResearchTabDef><defName>RR_Crafts</defName><label>Arcane crafts</label></ResearchTabDef>
+  <ResearchProjectDef>
+    <defName>RR_Notation</defName><label>Arcane notation</label>
+    <description>Inscribe scrolls of light and rain at an art bench.</description>
+    <tab>RR_Crafts</tab><baseCost>300</baseCost><techLevel>Medieval</techLevel>
+    <researchViewX>0</researchViewX><researchViewY>2.8</researchViewY>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>RR_Herbal</defName><label>Herbal alchemy</label>
+    <description>Brew night sight and longstrider potions at a brewery.</description>
+    <tab>RR_Crafts</tab><baseCost>500</baseCost><techLevel>Medieval</techLevel>
+    <researchViewX>1</researchViewX><researchViewY>0</researchViewY>
+    <prerequisites><li>RR_Notation</li><li>Brewing</li></prerequisites>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>RR_Medicinal</defName><label>Medicinal alchemy</label>
+    <description>Prepare healing potions and antitoxins at a drug lab.</description>
+    <tab>RR_Crafts</tab><baseCost>1000</baseCost><techLevel>Industrial</techLevel>
+    <researchViewX>2</researchViewX><researchViewY>0</researchViewY>
+    <prerequisites><li>RR_Herbal</li><li>DrugProduction</li></prerequisites>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>RR_GreaterAlchemy</defName><label>Greater alchemy</label>
+    <description>Prepare stoneblood and invisibility potions at a drug lab.</description>
+    <tab>RR_Crafts</tab><baseCost>1600</baseCost><techLevel>Industrial</techLevel>
+    <researchViewX>3</researchViewX><researchViewY>0</researchViewY>
+    <prerequisites><li>RR_Medicinal</li><li>MedicineProduction</li></prerequisites>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>RR_Field</defName><label>Field scribing</label>
+    <description>Inscribe scrolls of Find Traps and Feather Fall.</description>
+    <tab>RR_Crafts</tab><baseCost>700</baseCost><techLevel>Medieval</techLevel>
+    <researchViewX>1</researchViewX><researchViewY>1.4</researchViewY>
+    <prerequisites><li>RR_Notation</li><li>ComplexClothing</li></prerequisites>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>RR_GreaterScripts</defName><label>Greater inscriptions</label>
+    <description>Inscribe scrolls of Misty Step, Plant Growth and Fireball.</description>
+    <tab>RR_Crafts</tab><baseCost>1400</baseCost><techLevel>Industrial</techLevel>
+    <researchViewX>2</researchViewX><researchViewY>1.4</researchViewY>
+    <prerequisites><li>RR_Field</li><li>MicroelectronicsBasics</li></prerequisites>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>RR_Binding</defName><label>Rune binding</label>
+    <description>Forge Rime, Lamplight and Lifeline runes at a smithy.</description>
+    <tab>RR_Crafts</tab><baseCost>900</baseCost><techLevel>Medieval</techLevel>
+    <researchViewX>1</researchViewX><researchViewY>3.5</researchViewY>
+    <prerequisites><li>RR_Notation</li><li>Smithing</li></prerequisites>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>RR_Assembly</defName><label>Arcane assembly</label>
+    <description>Make +1 runes and cleansing stones using arcane components. Study the indicated example first. The original stays intact. Obtain one from an expedition or order supplies at a notice board.</description>
+    <tab>RR_Crafts</tab><baseCost>600</baseCost><techLevel>Medieval</techLevel>
+    <researchViewX>2</researchViewX><researchViewY>3.5</researchViewY>
+    <prerequisites><li>RR_Binding</li></prerequisites>
+    <requiredAnalyzed><li>RR_ArcaneComponent</li></requiredAnalyzed>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>RR_Storage</defName><label>Expanded storage</label>
+    <description>Sew bags of holding at a tailoring bench. Study the indicated example first. The original stays intact. Obtain one from an expedition or order supplies at a notice board.</description>
+    <tab>RR_Crafts</tab><baseCost>900</baseCost><techLevel>Medieval</techLevel>
+    <researchViewX>1</researchViewX><researchViewY>2.45</researchViewY>
+    <prerequisites><li>RR_Notation</li><li>ComplexClothing</li></prerequisites>
+    <requiredAnalyzed><li>RR_Holding</li></requiredAnalyzed>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>RR_Weaving</defName><label>Protective weaving</label>
+    <description>Forge cold, fire and lightning resistance runes. Study the indicated example first. The original stays intact. Obtain one from an expedition or order supplies at a notice board.</description>
+    <tab>RR_Crafts</tab><baseCost>1100</baseCost><techLevel>Industrial</techLevel>
+    <researchViewX>2</researchViewX><researchViewY>4.55</researchViewY>
+    <prerequisites><li>RR_Binding</li></prerequisites>
+    <requiredAnalyzed><li>RR_RuneResistanceCold</li></requiredAnalyzed>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>RR_Everlasting</defName><label>Everlasting alchemy</label>
+    <description>Make alchemy jugs at a smithy. Study the indicated example first. The original stays intact. Obtain one from an expedition or order supplies at a notice board.</description>
+    <tab>RR_Crafts</tab><baseCost>1400</baseCost><techLevel>Industrial</techLevel>
+    <researchViewX>3</researchViewX><researchViewY>2.45</researchViewY>
+    <prerequisites><li>RR_Medicinal</li><li>RR_Assembly</li></prerequisites>
+    <requiredAnalyzed><li>RR_Jug</li></requiredAnalyzed>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>RR_Lasting</defName><label>Lasting runes</label>
+    <description>Forge Quarry, Sure Grip and Snaring runes at a smithy.</description>
+    <tab>RR_Crafts</tab><baseCost>1500</baseCost><techLevel>Industrial</techLevel>
+    <researchViewX>2</researchViewX><researchViewY>5.6</researchViewY>
+    <prerequisites><li>RR_Binding</li><li>Machining</li></prerequisites>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>RR_Flame</defName><label>Flame binding</label>
+    <description>Forge Flame Tongue runes. Study the indicated example first. The original stays intact. Obtain one from an expedition or order supplies at a notice board.</description>
+    <tab>RR_Crafts</tab><baseCost>1600</baseCost><techLevel>Industrial</techLevel>
+    <researchViewX>3</researchViewX><researchViewY>4.55</researchViewY>
+    <prerequisites><li>RR_Lasting</li><li>RR_Assembly</li></prerequisites>
+    <requiredAnalyzed><li>RR_RuneFlameTongue</li></requiredAnalyzed>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>RR_Frost</defName><label>Frost binding</label>
+    <description>Forge Frost Brand runes. Study the indicated example first. The original stays intact. Obtain one from an expedition or order supplies at a notice board.</description>
+    <tab>RR_Crafts</tab><baseCost>1600</baseCost><techLevel>Industrial</techLevel>
+    <researchViewX>3</researchViewX><researchViewY>5.6</researchViewY>
+    <prerequisites><li>RR_Lasting</li><li>RR_Assembly</li></prerequisites>
+    <requiredAnalyzed><li>RR_RuneFrostBrand</li></requiredAnalyzed>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>RR_Enhancement</defName><label>Greater runes</label>
+    <description>Forge +2 enhancement runes. Study the indicated example first. The original stays intact. Obtain one from an expedition or order supplies at a notice board.</description>
+    <tab>RR_Crafts</tab><baseCost>2000</baseCost><techLevel>Industrial</techLevel>
+    <researchViewX>3</researchViewX><researchViewY>3.5</researchViewY>
+    <prerequisites><li>RR_Lasting</li><li>RR_Assembly</li><li>MicroelectronicsBasics</li></prerequisites>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    <requiredAnalyzed><li>RR_RunePlusTwo</li></requiredAnalyzed>
+  </ResearchProjectDef>
+</Defs>

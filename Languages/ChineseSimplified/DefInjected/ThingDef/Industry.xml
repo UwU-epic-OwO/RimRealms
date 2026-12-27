@@ -1,0 +1,42 @@
+<LanguageData>
+  <RR_ArcaneComponent.label>奥术组件</RR_ArcaneComponent.label>
+  <RR_ArcaneComponent.description>分析一件以解锁奥术装配，之后可用来制作魔法物品。可在公告板订购。</RR_ArcaneComponent.description>
+  <RR_PotionSight.label>夜视药水</RR_PotionSight.label>
+  <RR_PotionSight.description>4 小时内免受黑暗造成的个人惩罚。</RR_PotionSight.description>
+  <RR_PotionStride.label>大步奔行药水</RR_PotionStride.label>
+  <RR_PotionStride.description>1 小时内移动速度 +30%。</RR_PotionStride.description>
+  <RR_PotionHealing.label>治疗药水</RR_PotionHealing.label>
+  <RR_PotionHealing.description>恢复最多 8 点新伤，不会包扎伤口。每名患者每 6 小时限用一剂。可喂给倒地的友军。</RR_PotionHealing.description>
+  <RR_PotionAntitoxin.label>解毒药水</RR_PotionAntitoxin.label>
+  <RR_PotionAntitoxin.description>降低 20 个百分点的毒素累积，1 小时内后续累积减半。可喂给倒地的友军。</RR_PotionAntitoxin.description>
+  <RR_PotionStoneblood.label>石血药水</RR_PotionStoneblood.label>
+  <RR_PotionStoneblood.description>获得 16 点临时生命值，持续 30 秒。仅最强效果生效。</RR_PotionStoneblood.description>
+  <RR_PotionInvisible.label>隐形药水</RR_PotionInvisible.label>
+  <RR_PotionInvisible.description>隐形 15 秒。攻击或施法会解除隐形。真实视觉可看破隐形。</RR_PotionInvisible.description>
+  <RR_ScrollLight.label>光亮术卷轴</RR_ScrollLight.label>
+  <RR_ScrollLight.description>照亮半径 8 格的区域，持续 1 小时。射程 12 格。</RR_ScrollLight.description>
+  <RR_ScrollRain.label>降雨卷轴</RR_ScrollRain.label>
+  <RR_ScrollRain.description>扑灭半径 4 格内的火焰。射程 18 格。不改变天气。</RR_ScrollRain.description>
+  <RR_ScrollTraps.label>寻找陷阱卷轴</RR_ScrollTraps.label>
+  <RR_ScrollTraps.description>标记目标点半径 12 格内可见的陷阱，持续 30 秒。射程 18 格。即使未发现陷阱也会消耗卷轴。</RR_ScrollTraps.description>
+  <RR_ScrollFeather.label>羽落术卷轴</RR_ScrollFeather.label>
+  <RR_ScrollFeather.description>4 格内最多 5 名友军不会触发陷阱，踉跄时间缩短 75%，持续 20 秒。</RR_ScrollFeather.description>
+  <RR_ScrollMisty.label>迷踪步卷轴</RR_ScrollMisty.label>
+  <RR_ScrollMisty.description>将阅读者传送到 12 格内可见的空地。</RR_ScrollMisty.description>
+  <RR_ScrollGrowth.label>植物滋长卷轴</RR_ScrollGrowth.label>
+  <RR_ScrollGrowth.description>半径 6 格内健康植物生长进度增加 30 个百分点。每个生长周期限一次。射程 18 格。</RR_ScrollGrowth.description>
+  <RR_ScrollFireball.label>火球术卷轴</RR_ScrollFireball.label>
+  <RR_ScrollFireball.description>三环火球术，敏捷豁免难度 13。射程 24 格，半径 4 格。会误伤友军并引燃火焰。每名阅读者每小时限一次。</RR_ScrollFireball.description>
+  <RR_RuneRime.label>霜寒符文</RR_RuneRime.label>
+  <RR_RuneRime.description>用于近战武器或被动式冷却器。命中造成伤害时附加 1 点寒冷伤害，或使燃料消耗降低 20%。</RR_RuneRime.description>
+  <RR_RuneLamplight.label>灯火符文</RR_RuneLamplight.label>
+  <RR_RuneLamplight.description>装配于头部装备。选中穿戴者可开关半径 4 格的照明。</RR_RuneLamplight.description>
+  <RR_RuneLifeline.label>救援符文</RR_RuneLifeline.label>
+  <RR_RuneLifeline.description>装配于躯干衣物。救援时搬运倒地友军的移动速度 +15%。</RR_RuneLifeline.description>
+  <RR_RuneQuarry.label>采石符文</RR_RuneQuarry.label>
+  <RR_RuneQuarry.description>装配于近战武器。开采天然岩石时采矿速度 +20%，短暂照亮凿开的地块。</RR_RuneQuarry.description>
+  <RR_RuneSureGrip.label>稳握符文</RR_RuneSureGrip.label>
+  <RR_RuneSureGrip.description>装配于近战武器。持握时每 60 秒可抵消一次普通冲击导致的踉跄。</RR_RuneSureGrip.description>
+  <RR_RuneSnaring.label>缠缚符文</RR_RuneSnaring.label>
+  <RR_RuneSnaring.description>装配于直射武器。击伤逃跑的敌人或正在狩猎的动物，使其移动速度降低 20%，持续 3 秒。冷却 12 秒。</RR_RuneSnaring.description>
+</LanguageData>

@@ -1,0 +1,140 @@
+<LanguageData>
+  <RR_StudySample>Study {0}</RR_StudySample>
+  <RR_StudyHelp>Spend half an hour studying this example to unlock {0}. The example stays intact. Finish the project at a research bench.</RR_StudyHelp>
+  <RR_NoResearcher>No available researcher can reach this item.</RR_NoResearcher>
+  <RR_Studied>Studied · {0}</RR_Studied>
+  <RR_NotStudied>Study unlocks {0}</RR_NotStudied>
+  <RR_StudyDone>{0} studied {1}. The colony can research {2} once its other prerequisites are met. The original item is intact.</RR_StudyDone>
+  <RR_OrderSupplies>Order supplies</RR_OrderSupplies>
+  <RR_OrderQuote>{0} ×{1} · {2} silver</RR_OrderQuote>
+  <RR_OrderReady>Supplies ready</RR_OrderReady>
+  <RR_OrderNotice>{0}\nCollect your order at any home notice board. Payment is due on collection.</RR_OrderNotice>
+  <RR_OrderHelp>One order per colony. Delivery takes 7 days. Pay on collection with accessible, unreserved silver within 5 cells of any home notice board.</RR_OrderHelp>
+  <RR_Collect>Collect {0}</RR_Collect>
+  <RR_OrderBlocked>Check the space near the board and keep enough accessible silver within 5 cells.</RR_OrderBlocked>
+  <RR_CancelSupply>Cancel order</RR_CancelSupply>
+  <RR_LoseWait>Cancel this order? A new order takes another 7 days. No silver will be taken.</RR_LoseWait>
+  <RR_RuneErase>Erase inscription</RR_RuneErase>
+  <RR_RuneEraseHelp>Destroy the workshop rune on {0}? No materials will be returned. A scroll of disenchantment can recover it instead.</RR_RuneEraseHelp>
+  <RR_AdministerDose>Administer {0}</RR_AdministerDose>
+  <RR_ReadScroll>Read {0}</RR_ReadScroll>
+  <RR_DrinkDose>Drink {0}</RR_DrinkDose>
+  <RR_SupplyInvalid>No eligible user or target. Check injuries, active effects, recovery, sight and work restrictions.</RR_SupplyInvalid>
+  <RR_Tune>Tune</RR_Tune>
+  <RR_TuneHelp>An undrafted Artificer with Crafting 4 uses 5 {0} and 500 work. Add a compatible bill first at a workbench. A new adjustment replaces the previous one.</RR_TuneHelp>
+  <RR_Taught>One renewal available</RR_Taught>
+  <RR_Renew>Renew {0}</RR_Renew>
+  <RR_ReplaceTune>Replace {0} with {1}? Remaining service will be lost.</RR_ReplaceTune>
+  <RR_NoTuner>No eligible worker or bill. Check discipline, Crafting 4, draft status and the target.</RR_NoTuner>
+  <RR_TuneMissing>Allow a reachable stack of at least 5 {0}.</RR_TuneMissing>
+  <RR_AdjustEfficient>Efficient Work</RR_AdjustEfficient>
+  <RR_AdjustEfficientHelp>Work speed factor +25% for six completions of this recipe.</RR_AdjustEfficientHelp>
+  <RR_AdjustExtract>Local Extraction</RR_AdjustExtract>
+  <RR_AdjustExtractHelp>Local medicine uses 2 herbal medicine and 3 cloth. Six completions.</RR_AdjustExtractHelp>
+  <RR_AdjustContinuous>Continuous Run</RR_AdjustContinuous>
+  <RR_AdjustContinuousHelp>Work speed factor +42.9% from the second consecutive batch. A different product breaks the run.</RR_AdjustContinuousHelp>
+  <RR_AdjustHeat>Heat fit</RR_AdjustHeat>
+  <RR_AdjustHeatHelp>Heat insulation +25%, up to 6°C for 15 worn days. Only the strongest heat fit applies.</RR_AdjustHeatHelp>
+  <RR_AdjustCold>Cold fit</RR_AdjustCold>
+  <RR_AdjustColdHelp>Cold insulation +25%, up to 6°C for 15 worn days. Only the strongest cold fit applies.</RR_AdjustColdHelp>
+  <RR_AdjustHousing>Reinforced Housing</RR_AdjustHousing>
+  <RR_AdjustHousingHelp>Incoming damage ×80% for the first 300 points of turret damage.</RR_AdjustHousingHelp>
+  <RR_AdjustEndurance>Endurance</RR_AdjustEndurance>
+  <RR_AdjustEnduranceHelp>Mech operating energy use −15% for 120 working hours while controlled.</RR_AdjustEnduranceHelp>
+  <RR_Mist>Restorative Mist</RR_Mist>
+  <RR_MistHelp>Heal 4 + INT modifier injury points on one ally within 8 cells. At level 9 a second nearby ally receives half. Costs one Ingenuity.</RR_MistHelp>
+  <RR_Brace>Brace</RR_Brace>
+  <RR_BraceHelp>Grant 8 + twice your INT modifier in temporary HP for 10 seconds. Requires torso apparel. Range 4. At level 9 you also gain half when protecting another ally. Costs one Ingenuity.</RR_BraceHelp>
+  <RR_Discharge>Concussive Discharge</RR_Discharge>
+  <RR_DischargeHelp>5-cell cone. Deal 6 + INT modifier thunder damage to everyone in the area and push 2 cells. A Constitution save halves damage and prevents the push. Costs one Ingenuity.</RR_DischargeHelp>
+  <RR_FocusedBlast>Focused Discharge</RR_FocusedBlast>
+  <RR_FocusedBlastHelp>One hostile within 12 cells takes 12 + INT modifier thunder damage and is pushed 3 cells. Constitution save for half and no push. Costs one Ingenuity.</RR_FocusedBlastHelp>
+  <RR_Jolt>Arc Jolt</RR_Jolt>
+  <RR_JoltHelp>Your next wounding weapon hit within 12 seconds spends one Ingenuity to deal 6 + INT modifier lightning damage. Base damage rises to 10 at level 15.</RR_JoltHelp>
+  <RR_JoltShield>Arc Jolt · shield</RR_JoltShield>
+  <RR_JoltShieldHelp>On your next hit within 12 seconds, spend one Ingenuity to grant an ally within 8 cells 6 + INT modifier temporary HP for 10 seconds. At level 15 the base rises to 10 and the hit also deals lightning damage.</RR_JoltShieldHelp>
+  <RR_Flash>Flash of Genius</RR_Flash>
+  <RR_FlashHelp>While drafted, add {0} to a failed hostile spell save within 6 cells if it changes the result. Costs one reaction and one Ingenuity.</RR_FlashHelp>
+  <RR_InventionBusy>Requires a drafted Artificer ready to act, with Ingenuity available.</RR_InventionBusy>
+  <RRText_Artificer_0>Artificer</RRText_Artificer_0>
+  <RRText_Artificer_1>Armorer</RRText_Artificer_1>
+  <RRText_Artificer_2>Alchemist</RRText_Artificer_2>
+  <RRText_Artificer_3>Artillerist</RRText_Artificer_3>
+  <RRText_Artificer_4>Battle Smith</RRText_Artificer_4>
+  <RRText_Artificer_5>Arc Jolt</RRText_Artificer_5>
+  <RRText_Artificer_6>Brace</RRText_Artificer_6>
+  <RRText_Artificer_7>Flash of Genius</RRText_Artificer_7>
+  <RRText_Artificer_8>Practical Magic</RRText_Artificer_8>
+  <RRText_Artificer_9>Mending is always available. Choose another cantrip and prepare Artificer spells using Intelligence.</RRText_Artificer_9>
+  <RRText_Artificer_10>Efficient Work</RRText_Artificer_10>
+  <RRText_Artificer_11>Select a production bench and choose Tune. One recipe gains +25% work speed for six completions. Requires Crafting 4, 5 steel and 500 work.</RRText_Artificer_11>
+  <RRText_Artificer_12>Ingenuity</RRText_Artificer_12>
+  <RRText_Artificer_13>Spend charges on field actions. Each charge returns after 6 hours. Gain one more charge at levels 7, 11, 15 and 19.</RRText_Artificer_13>
+  <RRText_Artificer_14>Local Extraction</RRText_Artificer_14>
+  <RRText_Artificer_15>Tune a drug lab to save one herbal medicine on each of six local medicine bills. Restorative Mist heals a nearby ally.</RRText_Artificer_15>
+  <RRText_Artificer_16>Thermal Fit</RRText_Artificer_16>
+  <RRText_Artificer_17>Tune apparel for +25% heat or cold insulation, up to 6 °C. Brace grants temporary hit points to an ally.</RRText_Artificer_17>
+  <RRText_Artificer_18>Reinforced Housing</RRText_Artificer_18>
+  <RRText_Artificer_19>Tune a turret to take 20% less damage. Use a force blast to strike an enemy.</RRText_Artificer_19>
+  <RRText_Artificer_20>Endurance</RRText_Artificer_20>
+  <RRText_Artificer_21>Tune a controlled mech to reduce energy use while working by 15%. Arc Jolt can shield an ally.</RRText_Artificer_21>
+  <RRText_Artificer_22>Teach the Shift</RRText_Artificer_22>
+  <RRText_Artificer_23>A crafter with Crafting 4 can renew each of your new adjustments once at full cost.</RRText_Artificer_23>
+  <RRText_Artificer_24>Continuous Run</RRText_Artificer_24>
+  <RRText_Artificer_25>Tune one drug lab recipe for +42.9% work speed after the first consecutive batch, for up to 12 completions.</RRText_Artificer_25>
+  <RRText_Artificer_26>Lasting Work</RRText_Artificer_26>
+  <RRText_Artificer_27>New adjustments last 50% longer.</RRText_Artificer_27>
+  <RRText_Artificer_28>Enduring Work</RRText_Artificer_28>
+  <RRText_Artificer_29>New adjustments last twice as long as the basic setup.</RRText_Artificer_29>
+  <RR_AdjustShoulder>Quick Shoulder</RR_AdjustShoulder>
+  <RR_AdjustShoulderHelp>Aiming delay factor −15% for 120 firing cycles with this gun.</RR_AdjustShoulderHelp>
+  <RR_AdjustGrip>Balanced Grip</RR_AdjustGrip>
+  <RR_AdjustGripHelp>Melee hit chance factor +10% for 120 swings with this weapon.</RR_AdjustGripHelp>
+  <RR_AdjustLean>Lean Burn</RR_AdjustLean>
+  <RR_AdjustLeanHelp>Fuel consumption rate −20% for 15 generating days.</RR_AdjustLeanHelp>
+  <RR_AdjustDraft>Forced Draft</RR_AdjustDraft>
+  <RR_AdjustDraftHelp>Power output +25%, fuel consumption rate +40% for 15 generating days.</RR_AdjustDraftHelp>
+  <RR_AdjustSolar>Light Collection</RR_AdjustSolar>
+  <RR_AdjustSolarHelp>Power output +15%, capped at 1,700 W, for 15 generating days.</RR_AdjustSolarHelp>
+  <RR_AdjustWind>Low-speed Rotor</RR_AdjustWind>
+  <RR_AdjustWindHelp>Power output +20%, capped at 2,300 W, for 15 generating days.</RR_AdjustWindHelp>
+  <RR_AdjustTurbine>Turbine Alignment</RR_AdjustTurbine>
+  <RR_AdjustTurbineHelp>Power output +10% for 15 generating days.</RR_AdjustTurbineHelp>
+  <RR_AdjustCharging>Efficient Charging</RR_AdjustCharging>
+  <RR_AdjustChargingHelp>Charging efficiency +15 percentage points, up to 100%. Lasts for 12,000 Wd of stored input.</RR_AdjustChargingHelp>
+  <RR_AdjustPumps>Efficient Pumps</RR_AdjustPumps>
+  <RR_AdjustPumpsHelp>Power consumption −20% for 15 powered days.</RR_AdjustPumpsHelp>
+  <RR_AdjustNutrients>Nutrient Circulation</RR_AdjustNutrients>
+  <RR_AdjustNutrientsHelp>Fertility +15%, power consumption +30% for 15 powered days.</RR_AdjustNutrientsHelp>
+  <RR_Gear_Rime>Rime</RR_Gear_Rime>
+  <RR_Gear_Lamplight>Lamplight</RR_Gear_Lamplight>
+  <RR_Gear_Lifeline>Lifeline</RR_Gear_Lifeline>
+  <RR_Gear_Quarry>Quarry</RR_Gear_Quarry>
+  <RR_Gear_SureGrip>Sure Grip</RR_Gear_SureGrip>
+  <RR_Gear_Snaring>Snaring</RR_Gear_Snaring>
+  <RR_AdjustOverpressure>Overpressure</RR_AdjustOverpressure>
+  <RR_AdjustOverpressureHelp>Direct projectile damage factor +15% for 120 launches. Misses count. A tuned turret pack transfers the setting to its deployed gun.</RR_AdjustOverpressureHelp>
+  <RR_StoreSpell>Store spell</RR_StoreSpell>
+  <RR_StoreHelp>An undrafted level 11 Artificer needs Longstrider, False Life or Protection from Poison prepared and an available shared slot of the same rank. Takes 250 work. Equip within 24 hours and release once.</RR_StoreHelp>
+  <RR_RetireSpell>This charge will be lost. {0}</RR_RetireSpell>
+  <RR_StoredSpell>{0} · {1} · {2} left</RR_StoredSpell>
+  <RR_ReleaseSpell>Release {0}</RR_ReleaseSpell>
+  <RR_ReleaseBlocked>The wearer cannot act or already has this protection.</RR_ReleaseBlocked>
+  <RR_LastReserve>Last Reserve</RR_LastReserve>
+  <RR_ReserveHelp>Spend this spell and your reaction to block up to 20 damage from a direct hostile hit of at least 15. {0}</RR_ReserveHelp>
+  <RRText_Artificer_30>Enable the reaction to help a nearby ally pass a hostile spell save at the cost of one Ingenuity.</RRText_Artificer_30>
+  <RRText_Artificer_31>Overpressure</RRText_Artificer_31>
+  <RRText_Artificer_32>Tune a mini-turret for +15% direct projectile damage for 120 launches.</RRText_Artificer_32>
+  <RRText_Artificer_33>Spell-Storing Item</RRText_Artificer_33>
+  <RRText_Artificer_34>Store one prepared spell in a weapon or garment for 24 hours. The wearer can release it once. At level 18 keep two items charged.</RRText_Artificer_34>
+  <RRText_Artificer_35>Last Reserve</RRText_Artificer_35>
+  <RRText_Artificer_36>Sacrifice a stored spell as a reaction to block up to 20 damage from a direct hostile hit of at least 15.</RRText_Artificer_36>
+  <RR_Refit>Refit · {0}</RR_Refit>
+  <RR_RefitHelp>Spend 250 work to change the adjustment and retain its remaining proportion. No material cost.</RR_RefitHelp>
+  <RR_Masterwork>Masterwork</RR_Masterwork>
+  <RR_MasterHelp>Allow repeated renewals at full cost. Replaces the previous designation by {0}.</RR_MasterHelp>
+  <RRText_Artificer_37>Refit</RRText_Artificer_37>
+  <RRText_Artificer_38>Change a compatible adjustment for 250 work. Keep the same proportion of service.</RRText_Artificer_38>
+  <RRText_Artificer_39>Masterwork</RRText_Artificer_39>
+  <RRText_Artificer_40>Designate one new adjustment for repeated renewal at full cost.</RRText_Artificer_40>
+</LanguageData>

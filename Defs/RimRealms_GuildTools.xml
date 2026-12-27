@@ -48,6 +48,7 @@
     <tickerType>Rare</tickerType>
   </ThingDef>
   <ThingDef ParentName="BuildingBase">
+    <comps><li Class="RimDND.SampleProperties"><analysisID>72731004</analysisID></li></comps>
     <defName>RR_Jug</defName><label>alchemy jug</label>
     <description>Install and add bills in priority order. The jug automatically pours one batch per day for the first bill that needs it. No ingredients or labor required. Haulers collect the output.</description>
     <graphicData><texPath>Things/Guild/Jug</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>

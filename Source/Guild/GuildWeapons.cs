@@ -63,7 +63,7 @@ internal static class GuildWeapons
     }
 
     internal static int MeleeBonus(string effect)=>effect switch{
-        "FlameTongue"=>6, "FrostBrand"=>4, "DragonSlayer"=>15,
+        "FlameTongue"=>6, "Rime"=>1, "FrostBrand"=>4, "DragonSlayer"=>15,
         "Disruption" or "LifeStealing"=>10, "Wounding" or "Ember"=>3, "Oathbow"=>8, _=>0
     };
 
@@ -107,10 +107,18 @@ internal static class GuildWeapons
             return damage;
         }
         switch(gear.effect){
+            case "Snaring":
+                if(rate>0 && gear.parent?.GetComp<GuildEnchantment>() is {effect:"Snaring"} bow &&
+                    bow.readyAt<=GuildLedger.Now && (victim.HostileTo(attacker) &&
+                    (victim.CurJobDef==JobDefOf.Flee || victim.MentalStateDef==MentalStateDefOf.PanicFlee) ||
+                    victim.RaceProps.Animal && attacker.CurJobDef==JobDefOf.Hunt && attacker.CurJob.targetA.Thing==victim) &&
+                    victim.stances.stagger.StaggerFor(180,.8f))bow.readyAt=GuildLedger.Now+720;
+                break;
             case "FlameTongue":
                 if(Extra(DefDatabase<DamageDef>.GetNamed("RR_RiderFire"))>0 && victim.Spawned && !victim.Dead && Attempt(victim,true,.15f))
                     FireUtility.TryAttachFire(victim,.35f,attacker);
                 break;
+            case "Rime":
             case "FrostBrand":
                 Extra(DefDatabase<DamageDef>.GetNamed("RR_RiderCold"));
                 break;

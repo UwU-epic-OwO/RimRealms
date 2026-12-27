@@ -15,7 +15,8 @@ function Assert-RejectedStep($state, $path, $training, $style, $subclass, $choic
 
 function Restore-Progression($state) {
     $packed = $state.Pack()
-    Assert-Progression ($packed.StartsWith('3|')) 'Expected save version 3'
+    $prefix=if($state.Rank([RimDND.PathClass]::Artificer)){'6|'}else{'3|'}
+    Assert-Progression ($packed.StartsWith($prefix)) "Expected save version $prefix"
     $copy = [RimDND.Progression]::Unpack($packed)
     Assert-Progression ($copy.Pack() -ceq $packed -and $copy.Points -eq $state.Points) "Round trip failed for $packed"
     Assert-Progression ($copy.HitPoints -eq $state.HitPoints -and $copy.HitResistance -eq $state.HitResistance) "Durability changed for $packed"
@@ -24,7 +25,7 @@ function Restore-Progression($state) {
 
 $dice = @{
     Barbarian=12; Fighter=10; Paladin=10; Ranger=10
-    Bard=8; Cleric=8; Druid=8; Monk=8; Rogue=8; Warlock=8
+    Artificer=8; Bard=8; Cleric=8; Druid=8; Monk=8; Rogue=8; Warlock=8
     Wizard=6; Sorcerer=6
 }
 function Assert-Durability($state, $hp, $context) {
@@ -82,13 +83,14 @@ $wizard = [RimDND.PathClass]::Wizard
 $style = [RimDND.Progression]::Styles[0]
 $stats = @('SmoothingSpeed','WorkSpeedGlobal','HackingStealth')
 $stats += [regex]::Matches((Get-Content "$source/Characters/Attributes/Effects.cs" -Raw), '"(\w+)",\s*new Effect\(') | ForEach-Object { $_.Groups[1].Value }
-Assert-Progression ($paths.Length -eq 12) 'Expected twelve classes'
+Assert-Progression ($paths.Length -eq 13) 'Expected thirteen classes'
 $count = 0
 foreach ($path in $paths) {
     $die = $dice[$path.ToString()]
     Assert-Progression ([RimDND.Progression]::Die($path) -eq $die) "Hit die for $path"
     $options = [RimDND.ClassCatalog]::Options($path)
     $expectedBranches = switch ($path.ToString()) {
+        'Artificer' { 4 }
         'Barbarian' { 4 }
         'Druid' { 4 }
         'Monk' { 5 }
@@ -188,11 +190,11 @@ foreach ($path in $paths) {
     }
 }
 
-# Take every class once, then advance eight of them in reverse order.
+# Take every class once, then advance seven of them in reverse order.
 $state = [RimDND.Progression]::new()
 $state.XP = 355000
 $hp = 0
-foreach ($path in ($paths + $paths[11..4])) {
+foreach ($path in ($paths + $paths[12..6])) {
     $die = $dice[$path.ToString()]
     $hp += if (!$state.Level) { $die } else { $die/2+1 }
     $training = if (!$state.Level) { 'Athletics' } else { '' }
@@ -203,7 +205,7 @@ foreach ($path in ($paths + $paths[11..4])) {
     Assert-Durability $state $hp "multiclass level $($state.Level)"
 }
 $state = Restore-Progression $state
-Assert-Progression (@($state.Classes).Count -eq 12 -and !$state.Points -and $state.Level -eq 20 -and !$state.XP) 'Multiclass counts or total XP'
+Assert-Progression (@($state.Classes).Count -eq 13 -and !$state.Points -and $state.Level -eq 20 -and !$state.XP) 'Multiclass counts or total XP'
 Assert-RejectedStep $state $fighter '' '' ''
 
 # All 20 ways to reach Fighter 3 / Wizard 3, including interrupted class runs.
@@ -436,4 +438,4 @@ Assert-Progression ($oldBoon.UnclaimedBoon -eq 19 -and $oldBoon.ClaimBoon("Boon 
 foreach($name in @([RimDND.ClassCatalog]::Feats)+@([RimDND.ClassCatalog]::Boons)){
     foreach($key in [RimDND.ClassCatalog]::Choice($name).Changes.Keys){Assert-Progression ($key -cin $stats) "Unknown feat stat $key"}
 }
-"PASS: $count subclasses through level 20, 355000 XP, hit dice and damage factors, character proficiency and expertise, ASI spending, 12 classes, $orders interleavings, feats, epic boons, save versions 1–4."
+"PASS: $count subclasses through level 20, 355000 XP, hit dice and damage factors, character proficiency and expertise, ASI spending, 13 classes, $orders interleavings, feats, epic boons, save versions 1–6."

@@ -23,7 +23,7 @@
   <RR_BountyTerms>Two bandits have blocked the road. The next caravan is due soon.\n\nDown or kill their leader, a level {0} Rogue.</RR_BountyTerms>
   <RR_GuildRules>You have 18 days from acceptance to finish the job and bring at least one survivor home. Retreating before victory fails the quest.</RR_GuildRules>
   <RR_ContractPay>{0} silver     •     +{1} reputation and goodwill</RR_ContractPay>
-  <RR_Prizes>Choose one magic item when you collect your pay.</RR_Prizes>
+  <RR_Prizes>Choose one reward when you collect your pay.</RR_Prizes>
   <RR_Promoted>Rank II unlocks The Ash Archivist, Starve the forge and The spore ledger. At 20 reputation, look for The second funeral and The last beacon.</RR_Promoted>
   <RR_Rescue>Under the ice</RR_Rescue>
   <RR_RescueTerms>A guild scout vanished beneath the glacier. A level {0} Fighter and Ranger patrol the ice caves.\n\nFind the scout in the northeast chamber. Right-click the captive and choose Free prisoner. The scout will join your colony. Use the crystals for cover on the way out.</RR_RescueTerms>
@@ -100,7 +100,7 @@
   <RR_GuildPay>{0} silver</RR_GuildPay>
   <RR_GuildActive>Current contract</RR_GuildActive>
   <RR_GuildOfferInfo>Choose one contract at a time.</RR_GuildOfferInfo>
-  <RR_GuildPick>Choose one item</RR_GuildPick>
+  <RR_GuildPick>Collect one reward</RR_GuildPick>
   <RR_GuildClaimNow>Collect payment</RR_GuildClaimNow>
   <RR_GuildDelveTitle>The buried hall</RR_GuildDelveTitle>
   <RR_GuildAid>Alliance and feud</RR_GuildAid>

@@ -9,12 +9,14 @@
     <graphicData><graphicClass>Graphic_Single</graphicClass></graphicData>
   </ThingDef>
   <ThingDef ParentName="RR_GuildRuneBase">
+    <comps><li Class="RimDND.SampleProperties"><analysisID>72731005</analysisID></li></comps>
     <defName>RR_RuneFlameTongue</defName><label>Flame Tongue rune</label>
     <description>Weapon. Adds fire damage (6 in melee). Fire damage has a 15% chance to ignite the target, checked once per second. Impacts can also set flammable ground and objects alight, with one roll per cell per second. Ranged hits add 20% of damage dealt with burst weapons or 40% with single-shot weapons, up to 12 per projectile.</description>
     <statBases><MarketValue>1250</MarketValue></statBases>
     <graphicData><texPath>Things/RimRealms/Runes/FlameTongue</texPath></graphicData>
   </ThingDef>
   <ThingDef ParentName="RR_GuildRuneBase">
+    <comps><li Class="RimDND.SampleProperties"><analysisID>72731006</analysisID></li></comps>
     <defName>RR_RuneFrostBrand</defName><label>Frost Brand rune</label>
     <description>Weapon. Adds cold damage (4 in melee). Halves fire damage to the wielder and puts out flames on them once per hour. Ranged hits add 15% of damage dealt with burst weapons or 30% with single-shot weapons, up to 10 per projectile.</description>
     <statBases><MarketValue>1800</MarketValue></statBases>
@@ -69,6 +71,7 @@
     <graphicData><texPath>Things/RimRealms/Runes/Resistance</texPath></graphicData>
   </ThingDef>
   <ThingDef ParentName="RR_GuildRuneBase">
+    <comps><li Class="RimDND.SampleProperties"><analysisID>72731003</analysisID></li></comps>
     <defName>RR_RuneResistanceCold</defName><label>Cold Resistance rune</label>
     <description>Apparel. Halves cold damage. Multiple sources of cold resistance do not stack.</description>
     <statBases><MarketValue>1200</MarketValue></statBases>
@@ -123,6 +126,7 @@
     <graphicData><texPath>Things/RimRealms/Runes/PlusOne</texPath></graphicData>
   </ThingDef>
   <ThingDef ParentName="RR_GuildRuneBase">
+    <comps><li Class="RimDND.SampleProperties"><analysisID>72731007</analysisID></li></comps>
     <defName>RR_RunePlusTwo</defName><label>+2 rune</label>
     <description>Weapon or apparel. Adds 10% weapon damage or reduces damage to covered body parts by 10%. Only the strongest armor bonus applies. Uses the enhancement slot.</description>
     <statBases><MarketValue>1400</MarketValue></statBases>

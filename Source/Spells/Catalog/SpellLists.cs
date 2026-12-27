@@ -17,10 +17,15 @@ internal static class SpellLists
         [C.Bard]=List("thunderwave shatter hand word cure restore massWord massCure regenerate raise resurrect silence mirror greater unseen daggers door hold teleport circle poly truePoly pwk pws pwh"),
         [C.Sorcerer]=List("thunderwave shatter fireball lightningBolt iceStorm bolt armor shield ray haste chill falseLife blight misty web daggers door cloudkill fog hold hand gate teleport circle mirror sun poly mistForm alterSelf pwk pws"),
         [C.Paladin]=List("celestial cure bless restore deathWard revivify raise food repose antidote"),
+        [C.Artificer]=List("mending acidSplash bolt guidance light hand prestidigitation frostRay shockGrasp spare alarm cure detectMagic faerieFire falseLife featherFall grease identify jump longstrider aid arcaneLock enhance heatMetal invisibility restore magicWeapon antidote seeInvisible web dispel flight glyph haste energyWard revivify waterBreathing arcaneEye fabricate freedom stoneShape stoneskin shadowCreation greater telekinesis wallStone"),
         [C.Ranger]=List("beast cure restore revivify silence greater antidote fog fey steel earth"),
         [C.Warlock]=List("aberration fiend chill hand falseLife unseen enfeeble misty daggers hold mirror drain fey blight door circle gate teleport sun trueReturn truePoly mistForm pwk pws")
     };
     static readonly Dictionary<(C,string),HashSet<string>> bonus=new(){
+        [(C.Artificer,"Alchemist")]=List("word acidArrow massWord vitriolicSphere massCure"),
+        [(C.Artificer,"Armorer")]=List("shield mirror lightningBolt fireShield wallForce"),
+        [(C.Artificer,"Artillerist")]=List("thunderwave shatter fireball wallFire coneCold"),
+        [(C.Artificer,"Battle Smith")]=List("heroism wardBond vitalityAura deathWard steel"),
         [(C.Wizard,"Necromancer")]=List("animate"),
         [(C.Wizard,"Transmuter")]=List("alterSelf poly"),
         [(C.Bard,"College of the Moon")]=List("guiding misty fog"),
@@ -77,7 +82,7 @@ internal static class SpellLists
             return rank switch{1=>3,2=>7,3=>13,4=>19,_=>0};
         }
         if(!common.TryGetValue(c,out var spells))return 0;
-        bool half=c is C.Paladin or C.Ranger;
+        bool half=c is C.Paladin or C.Ranger or C.Artificer;
         if(half && rank>5)return 0;
         int level=1+(rank-1)*(half?4:2);
         if(spells.Contains(id))return level;
@@ -91,6 +96,7 @@ internal static class SpellLists
     }
 
     internal static bool Always(C c,string sub,int level,string id){
+        if(c==C.Artificer && id=="mending")return true;
         if(c==C.Wizard && level<6)return false;
         if(level>=3 && bonus.TryGetValue((c,sub),out var gifts) && gifts.Contains(id))return true;
         if(c==C.Bard && sub=="Lore" && level>=6 && id is "shield" or "spirits")return true;
@@ -98,7 +104,7 @@ internal static class SpellLists
     }
     internal static string Label(C c,string sub)=>c is C.Fighter or C.Rogue?sub:c.ToString();
     internal static Ability Stat(C c)=>c switch{
-        C.Fighter or C.Rogue or C.Wizard=>Ability.INT,
+        C.Fighter or C.Rogue or C.Wizard or C.Artificer=>Ability.INT,
         C.Druid or C.Cleric or C.Ranger=>Ability.WIS,
         _=>Ability.CHA
     };

@@ -172,6 +172,7 @@ public sealed partial class OriginComp
         }
         if(!roll.Passed && !rerolled)FeatRescue(roll);
         if(!roll.Passed && !rerolled)StrokeOfLuck(roll);
+        if(!roll.Passed && !rerolled && spell && !retry)RescueWithGenius(roll);
         if(!roll.Passed && !rerolled)ArcaneRescue(roll);
         if(RimDndMod.Settings.showSaveHistory)SaveHistory.Current?.Record(roll);
         if(!roll.Passed && !rerolled && !AutoPaused && resourceful && HasHeritage("Human") && SpendCharge("resourceful",1))

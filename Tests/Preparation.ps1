@@ -8,7 +8,7 @@ $capacity=$plan.GetMethod('Capacity',[Reflection.BindingFlags]'Static,NonPublic'
 $tables=@(
     @('Cleric','',4,6,9,22),@('Bard','',4,6,9,22),@('Druid','',4,6,9,22),
     @('Wizard','',4,6,9,25),@('Sorcerer','',2,6,9,22),@('Warlock','',2,4,6,15),
-    @('Ranger','',2,4,6,15),@('Paladin','',2,4,6,15),
+    @('Artificer','',2,4,6,15),@('Ranger','',2,4,6,15),@('Paladin','',2,4,6,15),
     @('Fighter','Eldritch Knight',0,3,4,13),@('Rogue','Arcane Trickster',0,3,4,13),
     @('Fighter','Champion',0,0,0,0),@('Rogue','Thief',0,0,0,0)
 )

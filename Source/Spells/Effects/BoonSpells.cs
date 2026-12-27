@@ -12,12 +12,14 @@ public sealed partial class OriginComp
     // Timed benefits live on the beneficiary. The caster owns one concentration link.
     sealed class Benefit:IExposable{
         public string id;
+        public bool fromItem;
         public int end,pulse,attack,foreseen,option;
         public Pawn author;
         public IntVec3 anchor;
         public List<Pawn> friends;
         public void ExposeData(){
             Scribe_Values.Look(ref id,"spell");
+            Scribe_Values.Look(ref fromItem,"fromItem");
             Scribe_Values.Look(ref option,"rrTransmuteOption");
             Scribe_Values.Look(ref end,"end");
             Scribe_Values.Look(ref pulse,"pulse");
@@ -58,7 +60,7 @@ public sealed partial class OriginComp
         if(b.id=="meldStone" && (!Caster.Spawned || b.anchor!=Caster.Position))return false;
         if(b.id=="wardBond" && (b.author==null || b.author.Dead || b.author.Destroyed))return false;
         if(b.id is "invisibility" or "sanctuary" or "windWalk" or "disguiseSelf" or "seeming" or "ethereal" or "meldStone" && (Caster.LastAttackTargetTick>b.attack || CastingSpell))return false;
-        if(!BoonConcentration(b.id))return true;
+        if(b.fromItem || !BoonConcentration(b.id))return true;
         return Caster.Spawned && b.author?.Spawned==true && b.author.Map==Caster.Map &&
             b.author.GetComp<OriginComp>() is OriginComp source && source.boonFocus==b.id && source.boonDeadline==b.end;
     }
@@ -181,14 +183,14 @@ public sealed partial class OriginComp
         "truthZone"=>5,"findPath" or "waterWalk" or "seeming" or "telepathicBond"=>6,"magicCircle"=>4,
         "aid"=>5,"featherFall" or "globe"=>4,"beacon" or "purity" or "crusader" or "passTrace" or "lifeAura" or "windWalk"=>6,"feast"=>8,_=>0
     };
-    void CastBoon(string id,Pawn p,int rank){
+    void CastBoon(string id,Pawn p,int rank,int itemDuration=0){
         if(id=="truthZone" && p.IsPrisonerOfColony){
             if(!SpellSaved(id,p))ReadThoughts(p);
             return;
         }
         if(id=="sending" && p==Caster){SendRemote();return;}
-        bool focus=BoonConcentration(id);
-        int end=PowerTick+BoonTicks(id);
+        bool focus=itemDuration==0 && BoonConcentration(id);
+        int end=PowerTick+(itemDuration>0?itemDuration:BoonTicks(id));
         int radius=BoonRadius(id);
         var targets=radius==0?new[]{p}:Caster.Map.mapPawns.AllPawnsSpawned
             .Where(q=>(id!="truthZone" || !q.IsPrisonerOfColony) && BoonTarget(id,q) && InSight(p,q,radius))
@@ -211,7 +213,7 @@ public sealed partial class OriginComp
             }
             else{
                 (t.boons??=new()).RemoveAll(b=>b?.id==id);
-                var benefit=new Benefit{option=id=="enhance"?enhancePick:id=="enlarge"?sizePick:0,id=id,author=focus || id=="wardBond"?Caster:null,end=end,attack=q.LastAttackTargetTick,anchor=q.Position};
+                var benefit=new Benefit{fromItem=itemDuration>0,option=id=="enhance"?enhancePick:id=="enlarge"?sizePick:0,id=id,author=focus || id=="wardBond"?Caster:null,end=end,attack=q.LastAttackTargetTick,anchor=q.Position};
                 if(id=="telepathicBond" && q==p)benefit.friends=targets.ToList();
                 if(id is "sending" or "dream")ShareJoy(q);
                 if(q.MentalState is CombatMind frightened && (id=="sending" || id=="message" && frightened.Fear))frightened.RecoverFromState();

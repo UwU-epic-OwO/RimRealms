@@ -66,7 +66,7 @@ public sealed partial class ClassWindow
     static readonly int[,] branchArt={
         {2,0,14,1},{4,14,6,11},{10,20,8,30},{13,9,14,10},
         {28,6,25,0},{8,5,11,9},{28,25,12,22},{4,2,21,10},
-        {24,9,25,0},{8,10,14,1},{27,5,12,1},{9,28,12,14}
+        {24,9,25,0},{8,10,14,1},{27,5,12,1},{9,28,12,14},{8,0,25,10}
     };
     static int BranchIcon(PathClass c,string sub)
     {
@@ -223,7 +223,7 @@ public sealed partial class ClassWindow
     }
     static int SpellTier(PathClass c,string sub,int n)
     {
-        if(c is PathClass.Ranger or PathClass.Paladin)return (n-1)%4==0?1+(n-1)/4:0;
+        if(c is PathClass.Ranger or PathClass.Paladin or PathClass.Artificer)return (n-1)%4==0?1+(n-1)/4:0;
         if(c is PathClass.Fighter or PathClass.Rogue)
             return sub is "Arcane Trickster" or "Eldritch Knight" ? n switch {3=>1,7=>2,13=>3,19=>4,_=>0}:0;
         if(c is PathClass.Monk or PathClass.Barbarian)return 0;

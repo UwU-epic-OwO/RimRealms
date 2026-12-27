@@ -23,7 +23,7 @@
   <RR_BountyTerms>两名强盗封锁了道路。下一支商队很快就要到了。\n\n击倒或杀死他们的首领，一名 {0} 级游荡者。</RR_BountyTerms>
   <RR_GuildRules>接下委托后，你有 18 天时间完成任务并让至少一名幸存队员返回基地。胜利前撤退视为失败。</RR_GuildRules>
   <RR_ContractPay>{0} 白银     •     声望和好感度各 +{1}</RR_ContractPay>
-  <RR_Prizes>领取报酬时可任选一件魔法物品。</RR_Prizes>
+  <RR_Prizes>领取报酬时可任选一项奖励。</RR_Prizes>
   <RR_Promoted>公会已升至二阶，解锁「灰烬档案官」「断炉绝饷」和「孢子账簿」。声望达到 20 时可接取「第二场葬礼」和「最后的信标」。</RR_Promoted>
   <RR_Rescue>冰层之下</RR_Rescue>
   <RR_RescueTerms>一名公会斥候在冰川下失踪了。一名战士和一名游侠在冰洞中巡逻，均为 {0} 级。\n\n前往东北洞室找到斥候，右键点击俘虏并选择「释放囚犯」。斥候会加入殖民地。撤离时可利用冰晶作掩护。</RR_RescueTerms>
@@ -100,7 +100,7 @@
   <RR_GuildPay>{0} 白银</RR_GuildPay>
   <RR_GuildActive>当前委托</RR_GuildActive>
   <RR_GuildOfferInfo>一次只能接一份委托。</RR_GuildOfferInfo>
-  <RR_GuildPick>选择一件物品</RR_GuildPick>
+  <RR_GuildPick>领取一项奖励</RR_GuildPick>
   <RR_GuildClaimNow>领取报酬</RR_GuildClaimNow>
   <RR_GuildDelveTitle>地下遗迹</RR_GuildDelveTitle>
   <RR_GuildAid>结盟与敌对</RR_GuildAid>

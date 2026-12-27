@@ -77,6 +77,7 @@
     <graphicData><texPath>Things/Guild/Seal</texPath></graphicData>
   </ThingDef>
   <ThingDef ParentName="RR_GuildBelt">
+    <comps><li Class="RimDND.SampleProperties"><analysisID>72731002</analysisID></li></comps>
     <defName>RR_Holding</defName><label>bag of holding</label>
     <description>Worn on the belt. Adds 35 kg of caravan capacity and 40 units of hand carrying capacity. With Combat Extended it also adds 35 kg of inventory capacity and 25 bulk capacity. Contents remain in the regular inventory.</description>
     <graphicData><texPath>Things/Guild/Holding</texPath></graphicData>

@@ -187,7 +187,7 @@ internal sealed partial class BuildPlanWindow : Window
             Note(new(18,118,w-36,h-126),"RR_PlanStart".Translate());
             return;
         }
-        var ranks=new int[12];
+        var ranks=new int[Progression.ClassCount];
         Widgets.BeginScrollView(new Rect(0,96,w,h-98),ref rightScroll,new Rect(0,0,w-20,Goal.Level*62));
         try{
             for(int i=1;i<=Goal.Level;i++){

@@ -8,7 +8,7 @@ public sealed partial class OriginComp
     bool haloEnabled;
     Map haloMap;
     IntVec3 haloAt;
-    int haloHandle;
+    int haloHandle,haloRadius;
     bool LanternActive=>PersonalFolk("Monolyn") && HasHeritage("Monolyn");
     internal bool HaloLit=>haloMap!=null;
     bool Expresses(string id){
@@ -24,15 +24,17 @@ public sealed partial class OriginComp
         haloMap=null;
     }
     internal void UpdateHalo(){
-        if(!Caster.Spawned || Caster.Dead || !(LanternActive || haloEnabled && HasHalo) ||
+        if(!Caster.Spawned || Caster.Dead || !(LanternActive || haloEnabled && HasHalo || LampActive) ||
             Caster.IsPsychologicallyInvisible() || Controlled(Condition.Veiled)){
             ClearHalo();
             return;
         }
-        if(haloMap==Caster.Map && haloAt==Caster.Position)return;
+        int radius=LanternActive?6:haloEnabled && HasHalo?5:4;
+        if(haloMap==Caster.Map && haloAt==Caster.Position && haloRadius==radius)return;
+        haloRadius=radius;
         ClearHalo();
         haloAt=Caster.Position;
-        haloHandle=Caster.Map.glowGrid.RegisterCustomGlower(haloAt,LanternActive?6f:5f,new ColorInt(220,191,128));
+        haloHandle=Caster.Map.glowGrid.RegisterCustomGlower(haloAt,haloRadius,new ColorInt(220,191,128));
         haloMap=Caster.Map;
     }
     internal int ScaleClimate(bool cold){

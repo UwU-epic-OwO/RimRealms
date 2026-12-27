@@ -1,0 +1,32 @@
+<LanguageData>
+  <RR_Notation.label>奥术符记</RR_Notation.label>
+  <RR_Notation.description>在艺术工作台制作光亮术和降雨卷轴。</RR_Notation.description>
+  <RR_Herbal.label>草药炼金术</RR_Herbal.label>
+  <RR_Herbal.description>在酿酒台制作夜视和大步奔行药水。</RR_Herbal.description>
+  <RR_Medicinal.label>医用炼金术</RR_Medicinal.label>
+  <RR_Medicinal.description>在制药台配制治疗和解毒药水。</RR_Medicinal.description>
+  <RR_GreaterAlchemy.label>高等炼金术</RR_GreaterAlchemy.label>
+  <RR_GreaterAlchemy.description>在制药台配制石血和隐形药水。</RR_GreaterAlchemy.description>
+  <RR_Field.label>野外抄录</RR_Field.label>
+  <RR_Field.description>制作寻找陷阱和羽落术卷轴。</RR_Field.description>
+  <RR_GreaterScripts.label>高等抄录</RR_GreaterScripts.label>
+  <RR_GreaterScripts.description>制作迷踪步、植物滋长和火球术卷轴。</RR_GreaterScripts.description>
+  <RR_Binding.label>符文镌刻</RR_Binding.label>
+  <RR_Binding.description>在锻造台制作霜寒、灯火和救援符文。</RR_Binding.description>
+  <RR_Assembly.label>奥术装配</RR_Assembly.label>
+  <RR_Assembly.description>用奥术组件制作 +1 符文和净化石。先分析指定样品。分析后样品仍可使用。可通过远征或在公告板订购补给获得。</RR_Assembly.description>
+  <RR_Storage.label>空间扩容</RR_Storage.label>
+  <RR_Storage.description>在裁缝台缝制次元袋。先分析指定样品。分析后样品仍可使用。可通过远征或在公告板订购补给获得。</RR_Storage.description>
+  <RR_Weaving.label>防护编织</RR_Weaving.label>
+  <RR_Weaving.description>锻造寒冷、火焰和闪电抗性符文。先分析指定样品。分析后样品仍可使用。可通过远征或在公告板订购补给获得。</RR_Weaving.description>
+  <RR_Everlasting.label>永续炼金术</RR_Everlasting.label>
+  <RR_Everlasting.description>在锻造台制作炼金壶。先分析指定样品。分析后样品仍可使用。可通过远征或在公告板订购补给获得。</RR_Everlasting.description>
+  <RR_Lasting.label>恒久符文</RR_Lasting.label>
+  <RR_Lasting.description>在锻造台制作采石、稳握和缠缚符文。</RR_Lasting.description>
+  <RR_Flame.label>烈焰镌刻</RR_Flame.label>
+  <RR_Flame.description>锻造焰舌符文。先分析指定样品。分析后样品仍可使用。可通过远征或在公告板订购补给获得。</RR_Flame.description>
+  <RR_Frost.label>寒霜镌刻</RR_Frost.label>
+  <RR_Frost.description>锻造霜铭符文。先分析指定样品。分析后样品仍可使用。可通过远征或在公告板订购补给获得。</RR_Frost.description>
+  <RR_Enhancement.label>高等强化</RR_Enhancement.label>
+  <RR_Enhancement.description>锻造 +2 强化符文。先分析指定样品。分析后样品仍可使用。可通过远征或在公告板订购补给获得。</RR_Enhancement.description>
+</LanguageData>

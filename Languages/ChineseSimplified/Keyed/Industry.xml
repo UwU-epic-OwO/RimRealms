@@ -1,0 +1,140 @@
+<LanguageData>
+  <RR_StudySample>分析{0}</RR_StudySample>
+  <RR_StudyHelp>花半小时分析样品以解锁“{0}”。样品会保留。随后在研究台完成该项目。</RR_StudyHelp>
+  <RR_NoResearcher>没有能接触该物品的可用研究员。</RR_NoResearcher>
+  <RR_Studied>已分析 · {0}</RR_Studied>
+  <RR_NotStudied>分析可解锁{0}</RR_NotStudied>
+  <RR_StudyDone>{0}已分析{1}。满足其他前置要求后，殖民地即可研究“{2}”。样品仍然完好。</RR_StudyDone>
+  <RR_OrderSupplies>订购补给</RR_OrderSupplies>
+  <RR_OrderQuote>{0} ×{1} · {2} 白银</RR_OrderQuote>
+  <RR_OrderReady>补给已备妥</RR_OrderReady>
+  <RR_OrderNotice>{0}\n请在任意家园公告板付款并领取补给。</RR_OrderNotice>
+  <RR_OrderHelp>全殖民地同时只能有一笔订单。备货需要 7 天。领取时请在家园公告板 5 格内备好可取用且未被预留的白银。</RR_OrderHelp>
+  <RR_Collect>领取{0}</RR_Collect>
+  <RR_OrderBlocked>检查公告板附近的空间，并在 5 格内备好足量可取用的白银。</RR_OrderBlocked>
+  <RR_CancelSupply>取消订单</RR_CancelSupply>
+  <RR_LoseWait>确认取消订单？重新订购需要再等 7 天。取消不收取白银。</RR_LoseWait>
+  <RR_RuneErase>抹除符文</RR_RuneErase>
+  <RR_RuneEraseHelp>确认销毁{0}上的工坊符文？不会返还任何材料。使用解咒卷轴可回收符文。</RR_RuneEraseHelp>
+  <RR_AdministerDose>喂服{0}</RR_AdministerDose>
+  <RR_ReadScroll>阅读{0}</RR_ReadScroll>
+  <RR_DrinkDose>饮用{0}</RR_DrinkDose>
+  <RR_SupplyInvalid>无可用人员或有效目标。请检查伤势、生效中的效果、冷却时间、视力和工作限制。</RR_SupplyInvalid>
+  <RR_Tune>调校</RR_Tune>
+  <RR_TuneHelp>需要未征召且手工达到 4 级的奇械师，消耗 5 份{0}和 500 工作量。工作台须先添加相应清单。新调校将替换旧调校。</RR_TuneHelp>
+  <RR_Taught>可续期一次</RR_Taught>
+  <RR_Renew>续期{0}</RR_Renew>
+  <RR_ReplaceTune>要将{0}替换为{1}吗？剩余调校效果将会消失。</RR_ReplaceTune>
+  <RR_NoTuner>没有符合条件的工人或清单。请检查专精、手工 4 级、征召状态和目标。</RR_NoTuner>
+  <RR_TuneMissing>需要一堆可取用的{0}，至少 5 份。</RR_TuneMissing>
+  <RR_AdjustEfficient>高效作业</RR_AdjustEfficient>
+  <RR_AdjustEfficientHelp>此配方工作速度 +25%，基础持续 6 次。</RR_AdjustEfficientHelp>
+  <RR_AdjustExtract>本地萃取</RR_AdjustExtract>
+  <RR_AdjustExtractHelp>本地制药仅使用 2 份草药和 3 份布料，基础持续 6 次。</RR_AdjustExtractHelp>
+  <RR_AdjustContinuous>连续生产</RR_AdjustContinuous>
+  <RR_AdjustContinuousHelp>连续生产时从第二批起工作速度 +42.9%。制作其他产品会中断连续生产。</RR_AdjustContinuousHelp>
+  <RR_AdjustHeat>隔热改装</RR_AdjustHeat>
+  <RR_AdjustHeatHelp>耐热 +25%，最多 6°C。基础持续 15 天穿戴时间。仅最强隔热改装生效。</RR_AdjustHeatHelp>
+  <RR_AdjustCold>保暖改装</RR_AdjustCold>
+  <RR_AdjustColdHelp>保暖 +25%，最多 6°C。基础持续 15 天穿戴时间。仅最强保暖改装生效。</RR_AdjustColdHelp>
+  <RR_AdjustHousing>加固外壳</RR_AdjustHousing>
+  <RR_AdjustHousingHelp>炮塔承受的前 300 点伤害 ×80%。</RR_AdjustHousingHelp>
+  <RR_AdjustEndurance>持久运转</RR_AdjustEndurance>
+  <RR_AdjustEnduranceHelp>受控机械体工作能耗 −15%，基础持续 120 个工作小时。</RR_AdjustEnduranceHelp>
+  <RR_Mist>复苏迷雾</RR_Mist>
+  <RR_MistHelp>治疗 8 格内一名友军的 4 + 智力调整值点伤势。9 级后附近另一名友军获得一半治疗。消耗 1 点巧思。</RR_MistHelp>
+  <RR_Brace>防护支援</RR_Brace>
+  <RR_BraceHelp>使穿着躯干衣物的友军获得 8 + 两倍智力调整值的临时生命值，持续 10 秒。射程 4 格。9 级后保护他人时自己也获得一半护盾。消耗 1 点巧思。</RR_BraceHelp>
+  <RR_Discharge>震荡冲击</RR_Discharge>
+  <RR_DischargeHelp>对 5 格锥形范围内所有人造成 6 + 智力调整值点雷鸣伤害，推开 2 格。体质豁免成功则伤害减半且不会被推开。消耗 1 点巧思。</RR_DischargeHelp>
+  <RR_FocusedBlast>聚焦冲击</RR_FocusedBlast>
+  <RR_FocusedBlastHelp>对 12 格内一个敌人造成 12 + 智力调整值点雷鸣伤害，推开 3 格。体质豁免成功则伤害减半且不会被推开。消耗 1 点巧思。</RR_FocusedBlastHelp>
+  <RR_Jolt>电弧脉冲</RR_Jolt>
+  <RR_JoltHelp>12 秒内下一次武器造成伤害时消耗 1 点巧思，追加 6 + 智力调整值点闪电伤害。15 级基础伤害提高到 10。</RR_JoltHelp>
+  <RR_JoltShield>电弧脉冲 · 护盾</RR_JoltShield>
+  <RR_JoltShieldHelp>12 秒内下次命中时消耗 1 点巧思，使 8 格内一名友军获得 6 + 智力调整值的临时生命值，持续 10 秒。15 级基础值提高到 10，并同时造成闪电伤害。</RR_JoltShieldHelp>
+  <RR_Flash>灵光一闪</RR_Flash>
+  <RR_FlashHelp>征召时，若能改变豁免结果，为 6 格内对敌方法术失败的豁免增加 {0}。消耗一次反应和 1 点巧思。</RR_FlashHelp>
+  <RR_InventionBusy>需要已征召、能行动且有剩余巧思的奇械师。</RR_InventionBusy>
+  <RRText_Artificer_0>奇械师</RRText_Artificer_0>
+  <RRText_Artificer_1>装甲师</RRText_Artificer_1>
+  <RRText_Artificer_2>炼金师</RRText_Artificer_2>
+  <RRText_Artificer_3>炮术师</RRText_Artificer_3>
+  <RRText_Artificer_4>战地铁匠</RRText_Artificer_4>
+  <RRText_Artificer_5>电弧脉冲</RRText_Artificer_5>
+  <RRText_Artificer_6>防护支援</RRText_Artificer_6>
+  <RRText_Artificer_7>灵光一闪</RRText_Artificer_7>
+  <RRText_Artificer_8>实用魔法</RRText_Artificer_8>
+  <RRText_Artificer_9>始终可使用修复术。另选一个戏法，使用智力准备奇械师法术。</RRText_Artificer_9>
+  <RRText_Artificer_10>高效作业</RRText_Artificer_10>
+  <RRText_Artificer_11>选中工作台并点击调校。一种配方的工作速度提高 25%，持续 6 次。需要手工 4 级、5 份钢铁和 500 工作量。</RRText_Artificer_11>
+  <RRText_Artificer_12>巧思</RRText_Artificer_12>
+  <RRText_Artificer_13>战地能力会消耗次数。每次使用后 6 小时单独恢复。7、11、15 和 19 级时各增加一次。</RRText_Artificer_13>
+  <RRText_Artificer_14>本地萃取</RRText_Artificer_14>
+  <RRText_Artificer_15>调校制药台，接下来 6 次本地制药各节省一份草药。复苏迷雾能治疗附近的友军。</RRText_Artificer_15>
+  <RRText_Artificer_16>隔热改装</RRText_Artificer_16>
+  <RRText_Artificer_17>调校衣物，耐热或保暖提高 25%，最多 6°C。防护支援为友军提供临时生命值。</RRText_Artificer_17>
+  <RRText_Artificer_18>加固外壳</RRText_Artificer_18>
+  <RRText_Artificer_19>调校炮塔，所受伤害降低 20%。可以用力场轰击攻击敌人。</RRText_Artificer_19>
+  <RRText_Artificer_20>持久运转</RRText_Artificer_20>
+  <RRText_Artificer_21>调校受控机械体，使其工作时的能量消耗降低 15%。电弧脉冲可以保护友军。</RRText_Artificer_21>
+  <RRText_Artificer_22>传授工艺</RRText_Artificer_22>
+  <RRText_Artificer_23>手工 4 级的工人可按原价续期你的每项新调校一次。</RRText_Artificer_23>
+  <RRText_Artificer_24>连续生产</RRText_Artificer_24>
+  <RRText_Artificer_25>调校制药台的一种配方。连续生产时从第二批起工作速度提高 42.9%，调校共持续 12 批。</RRText_Artificer_25>
+  <RRText_Artificer_26>持久工艺</RRText_Artificer_26>
+  <RRText_Artificer_27>新调校的持续时间或次数增加 50%。</RRText_Artificer_27>
+  <RRText_Artificer_28>恒久工艺</RRText_Artificer_28>
+  <RRText_Artificer_29>新调校的持续时间或次数翻倍。</RRText_Artificer_29>
+  <RR_AdjustShoulder>快速抵肩</RR_AdjustShoulder>
+  <RR_AdjustShoulderHelp>这把枪的瞄准延迟系数 −15%，基础持续 120 轮射击。</RR_AdjustShoulderHelp>
+  <RR_AdjustGrip>平衡握柄</RR_AdjustGrip>
+  <RR_AdjustGripHelp>这把武器的近战命中率系数 +10%，基础持续 120 次挥击。</RR_AdjustGripHelp>
+  <RR_AdjustLean>节燃</RR_AdjustLean>
+  <RR_AdjustLeanHelp>燃料消耗速率 −20%，基础持续 15 个发电日。</RR_AdjustLeanHelp>
+  <RR_AdjustDraft>强制通风</RR_AdjustDraft>
+  <RR_AdjustDraftHelp>发电量 +25%，燃料消耗速率 +40%，基础持续 15 个发电日。</RR_AdjustDraftHelp>
+  <RR_AdjustSolar>聚光</RR_AdjustSolar>
+  <RR_AdjustSolarHelp>发电量 +15%，上限 1700 W，基础持续 15 个发电日。</RR_AdjustSolarHelp>
+  <RR_AdjustWind>低速转子</RR_AdjustWind>
+  <RR_AdjustWindHelp>发电量 +20%，上限 2300 W，基础持续 15 个发电日。</RR_AdjustWindHelp>
+  <RR_AdjustTurbine>涡轮校准</RR_AdjustTurbine>
+  <RR_AdjustTurbineHelp>发电量 +10%，基础持续 15 个发电日。</RR_AdjustTurbineHelp>
+  <RR_AdjustCharging>高效充电</RR_AdjustCharging>
+  <RR_AdjustChargingHelp>充电效率提高 15 个百分点，最高 100%。基础累计充入 12000 Wd 后失效。</RR_AdjustChargingHelp>
+  <RR_AdjustPumps>高效水泵</RR_AdjustPumps>
+  <RR_AdjustPumpsHelp>耗电量 −20%，基础持续 15 个通电日。</RR_AdjustPumpsHelp>
+  <RR_AdjustNutrients>营养液循环</RR_AdjustNutrients>
+  <RR_AdjustNutrientsHelp>肥沃度 +15%，耗电量 +30%，基础持续 15 个通电日。</RR_AdjustNutrientsHelp>
+  <RR_Gear_Rime>霜寒</RR_Gear_Rime>
+  <RR_Gear_Lamplight>灯火</RR_Gear_Lamplight>
+  <RR_Gear_Lifeline>救援</RR_Gear_Lifeline>
+  <RR_Gear_Quarry>采石</RR_Gear_Quarry>
+  <RR_Gear_SureGrip>稳握</RR_Gear_SureGrip>
+  <RR_Gear_Snaring>缠缚</RR_Gear_Snaring>
+  <RR_AdjustOverpressure>增压</RR_AdjustOverpressure>
+  <RR_AdjustOverpressureHelp>直射弹伤害系数 +15%，基础持续 120 发，未命中也会消耗。炮塔背包部署时会将调校转移给炮塔。</RR_AdjustOverpressureHelp>
+  <RR_StoreSpell>储存法术</RR_StoreSpell>
+  <RR_StoreHelp>需要未征召的 11 级奇械师，已准备大步奔行、虚假生命或防护毒素，且有对应环阶的共享法术位。耗费 250 工作量。24 小时内可装备并释放一次。</RR_StoreHelp>
+  <RR_RetireSpell>将失去这次充能。{0}</RR_RetireSpell>
+  <RR_StoredSpell>{0} · {1} · 剩余 {2}</RR_StoredSpell>
+  <RR_ReleaseSpell>释放{0}</RR_ReleaseSpell>
+  <RR_ReleaseBlocked>装备者无法行动或已获得此效果。</RR_ReleaseBlocked>
+  <RR_LastReserve>最后储备</RR_LastReserve>
+  <RR_ReserveHelp>敌人直接命中造成至少 15 点伤害时，消耗该法术和反应，最多抵消 20 点伤害。{0}</RR_ReserveHelp>
+  <RRText_Artificer_30>开启反应后，可消耗 1 点巧思帮助附近友军通过敌方法术豁免。</RRText_Artificer_30>
+  <RRText_Artificer_31>增压</RRText_Artificer_31>
+  <RRText_Artificer_32>调校小型炮塔，直射弹伤害 +15%，基础持续 120 发。</RRText_Artificer_32>
+  <RRText_Artificer_33>储法物品</RRText_Artificer_33>
+  <RRText_Artificer_34>可将一个准备好的法术存入武器或衣物，持续 24 小时，装备者可以释放一次。18 级后可同时储存于两件物品。</RRText_Artificer_34>
+  <RRText_Artificer_35>最后储备</RRText_Artificer_35>
+  <RRText_Artificer_36>敌人直接命中造成至少 15 点伤害时，可消耗储存的法术和反应抵消至多 20 点伤害。</RRText_Artificer_36>
+  <RR_Refit>改装 · {0}</RR_Refit>
+  <RR_RefitHelp>消耗 250 工作量更换调校，按比例保留剩余用量。无需材料。</RR_RefitHelp>
+  <RR_Masterwork>杰作</RR_Masterwork>
+  <RR_MasterHelp>允许反复续期，每次仍须支付全部费用。将取代{0}此前指定的杰作。</RR_MasterHelp>
+  <RRText_Artificer_37>改装</RRText_Artificer_37>
+  <RRText_Artificer_38>消耗 250 工作量更换兼容的调校，按比例保留剩余用量。</RRText_Artificer_38>
+  <RRText_Artificer_39>杰作</RRText_Artificer_39>
+  <RRText_Artificer_40>选定一项新调校，允许反复全价续期。</RRText_Artificer_40>
+</LanguageData>

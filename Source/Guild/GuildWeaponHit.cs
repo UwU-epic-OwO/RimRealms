@@ -22,6 +22,8 @@ internal sealed class GuildWeaponHit
         internal string effect;
         internal int level;
         internal bool magic;
+        internal Adjustment turret;
+        internal int remaining;
         internal float rate;
         // Cosmetic caches only. The first frame after loading starts a fresh trail.
         internal Vector3 previous,direction;
@@ -31,6 +33,8 @@ internal sealed class GuildWeaponHit
             Scribe_Values.Look(ref effect,"effect");
             Scribe_Values.Look(ref level,"level");
             Scribe_Values.Look(ref magic,"magic");
+            Scribe_Values.Look(ref turret,"rrTurret");
+            Scribe_Values.Look(ref remaining,"rrTurretUses");
             Scribe_Values.Look(ref rate,"rrRate");
             if(Scribe.mode==LoadSaveMode.PostLoadInit && rate<=0)rate=Rate(weapon);
         }
@@ -71,6 +75,11 @@ internal sealed class GuildWeaponHit
         h.Patch(AccessTools.DeclaredMethod(typeof(Bullet),"Impact",new[]{typeof(Thing),typeof(bool)}),
             prefix:Hook(nameof(Land)),postfix:Hook(nameof(Landed)));
         Flight(typeof(Projectile));
+        if(!ModsConfig.IsActive("CETeam.CombatExtended")){
+            h.Patch(AccessTools.PropertyGetter(typeof(Projectile),"DamageAmount"),postfix:Hook(nameof(TurretDamage)));
+            if(ModsConfig.AnomalyActive)h.Patch(AccessTools.DeclaredMethod(typeof(Projectile_SpawnsThing),"Impact"),
+                prefix:Hook(nameof(Deploy)),finalizer:Hook(nameof(Deployed)));
+        }
         if(!ModsConfig.IsActive("CETeam.CombatExtended"))return;
         Flight(AccessTools.TypeByName("CombatExtended.ProjectileCE"));
         h.Patch(AccessTools.DeclaredMethod(typeof(ThingDef),nameof(ThingDef.SpecialDisplayStats)),
@@ -189,7 +198,39 @@ internal sealed class GuildWeaponHit
         if(Scribe.mode==LoadSaveMode.LoadingVars && shot!=null)shots.Add(__instance,shot);
     }
 
+    // The vanilla capsule owns the one-use adjustment until its own spawn call.
+    [ThreadStatic] static Shot deploying;
+    static void Deploy(Thing __instance,out Shot __state){
+        __state=deploying;
+        shots.TryGetValue(__instance,out deploying);
+    }
+    static void Deployed(Shot __state)=>deploying=__state;
+    internal static void TransferPack(WorkTune target){
+        if(deploying is not {remaining:>0} shot)return;
+        target.mode=shot.turret;
+        target.left=target.capacity=shot.remaining;
+        shot.remaining=0;
+    }
+    static void TurretDamage(Projectile __instance,ref int __result){
+        if(__instance is Bullet && shots.TryGetValue(__instance,out var s) && s.turret==Adjustment.Overpressure)
+            __result=Mathf.RoundToInt(__result*1.15f);
+    }
     static void Capture(Thing __instance,Thing launcher,Thing equipment){
+        if(launcher is Building_TurretGun turret && __instance is Bullet && __instance.def.projectile.explosionRadius<=0 &&
+            turret.GetComp<WorkTune>() is {mode:Adjustment.Overpressure,left:>0} gun && !shots.TryGetValue(__instance,out _)){
+            shots.Add(__instance,new Shot{turret=gun.mode});
+            gun.Spend(1);
+            return;
+        }
+        if(__instance.def.defName=="Grenade_TurretPack" && launcher is Pawn wearer && !shots.TryGetValue(__instance,out _)){
+            var pack=equipment?.def.defName=="Apparel_PackTurret"?equipment:
+                wearer.apparel?.WornApparel.FirstOrDefault(a=>a.def.defName=="Apparel_PackTurret");
+            if(pack?.TryGetComp<WorkTune>() is {mode:Adjustment.Housing or Adjustment.Overpressure,left:>0} setup){
+                shots.Add(__instance,new Shot{turret=setup.mode,remaining=setup.left});
+                setup.Spend(setup.left);
+            }
+            return;
+        }
         if(launcher is not Pawn p || equipment is not ThingWithComps w || !w.def.IsRangedWeapon ||
            __instance is ArcaneBolt || shots.TryGetValue(__instance,out _))return;
         var gear=w.TryGetComp<GuildEnchantment>();
@@ -228,7 +269,7 @@ internal sealed class GuildWeaponHit
             stuff=weapon.Stuff;
         }
         // Even an ordinary, stuffless shot must override buffs gained during flight.
-        if(!magic && stuff==null && !__0.Def.isRanged && !__0.Weapon.IsRangedWeapon)return;
+        if(!magic && stuff==null && !__0.Def.isRanged && !__0.Weapon.IsRangedWeapon && attacker.GetComp<OriginComp>()?.JoltArmed!=true)return;
         if(gear?.level>0)__0.SetAmount(__0.Amount*(1+.05f*gear.level));
         __state=active=new GuildWeaponHit{attacker=attacker,victim=victim,gear=gear,rate=rate,previous=active,
             scope=MagicalDamage.Impact(victim,attacker,__0.Def,magic,stuff)};
@@ -236,8 +277,10 @@ internal sealed class GuildWeaponHit
 
     static void Resolve(GuildWeaponHit __state,DamageInfo __0,DamageWorker.DamageResult __result){
         var x=__state;
-        if(x?.gear==null || __result==null || __result.totalDamageDealt<=0 || __result.deflected ||
+        if(x==null || __result==null || __result.totalDamageDealt<=0 || __result.deflected ||
            x.victim.Dead || !x.victim.Spawned)return;
+        x.attacker.GetComp<OriginComp>()?.JoltHit(x.victim);
+        if(x.gear==null || x.victim.Dead || !x.victim.Spawned)return;
         // Ember's damage is owned by RelicContact. Pure enhancement has no
         // secondary wound, so its feedback follows the physical hit directly.
         if(x.gear.effect is null or "Ember" or "Warning"){

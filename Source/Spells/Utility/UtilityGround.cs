@@ -48,7 +48,7 @@ public sealed partial class OriginComp
         // Avoid revealing a trap or other hidden object through the cursor.
         return UtilityObjects(id,cell).Any();
     }
-    void UtilityRelease(string id,IntVec3 cell){
+    void UtilityRelease(string id,IntVec3 cell,bool scroll=false){
         var map=Caster.Map;
         var signs=map.GetComponent<SpellBursts>();
         if(id=="weather"){
@@ -69,6 +69,10 @@ public sealed partial class OriginComp
             return;
         }
         var things=UtilityObjects(id,cell).Distinct().OrderBy(t=>t.Position.DistanceToSquared(cell)).ToArray();
+        if(scroll && id=="growth"){
+            var marked=Current.Game.GetComponent<GrowthRecord>().plants;
+            things=things.Where(t=>t is Plant plant && marked.Add(plant)).ToArray();
+        }
         if(id=="mending")things=things.OrderBy(t=>(float)t.HitPoints/t.MaxHitPoints).Take(1).ToArray();
         if(id=="druidcraft")things=things.OrderBy(t=>((Plant)t).Growth).Take(1).ToArray();
         if(id=="knock")things=things.Take(1).ToArray();

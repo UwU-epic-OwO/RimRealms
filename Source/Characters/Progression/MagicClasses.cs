@@ -4,6 +4,27 @@ namespace RimDND;
 
 public static partial class ClassCatalog
 {
+    static void ArtificerFeatures()
+    {
+        Subclasses(Artificer,"Alchemist","Armorer","Artillerist","Battle Smith");
+        TypedSub(Artificer,"",1,"Practical Magic","Mending is always available. Choose another cantrip and prepare Artificer spells using Intelligence.");
+        TypedSub(Artificer,"",2,"Efficient Work","Select a production bench and choose Tune. One recipe gains +25% work speed for six completions. Requires Crafting 4, 5 steel and 500 work.");
+        TypedSub(Artificer,"",3,"Ingenuity","Spend charges on field actions. Each charge returns after 6 hours. Gain one more charge at levels 7, 11, 15 and 19.");
+        TypedSub(Artificer,"Alchemist",3,"Local Extraction","Tune a drug lab to save one herbal medicine on each of six local medicine bills. Restorative Mist heals a nearby ally.");
+        TypedSub(Artificer,"Armorer",3,"Thermal Fit","Tune apparel for +25% heat or cold insulation, up to 6 °C. Brace grants temporary hit points to an ally.");
+        TypedSub(Artificer,"Artillerist",3,"Reinforced Housing","Tune a turret to take 20% less damage. Use a force blast to strike an enemy.");
+        TypedSub(Artificer,"Battle Smith",3,"Endurance","Tune a controlled mech to reduce energy use while working by 15%. Arc Jolt can shield an ally.");
+        TypedSub(Artificer,"",6,"Teach the Shift","A crafter with Crafting 4 can renew each of your new adjustments once at full cost.");
+        TypedSub(Artificer,"Alchemist",9,"Continuous Run","Tune one drug lab recipe for +42.9% work speed after the first consecutive batch, for up to 12 completions.");
+        TypedSub(Artificer,"",10,"Lasting Work","New adjustments last 50% longer.");
+        TypedSub(Artificer,"",7,"Flash of Genius","Enable the reaction to help a nearby ally pass a hostile spell save at the cost of one Ingenuity.");
+        TypedSub(Artificer,"Artillerist",5,"Overpressure","Tune a mini-turret for +15% direct projectile damage for 120 launches.");
+        TypedSub(Artificer,"",11,"Spell-Storing Item","Store one prepared spell in a weapon or garment for 24 hours. The wearer can release it once. At level 18 keep two items charged.");
+        TypedSub(Artificer,"",20,"Last Reserve","Sacrifice a stored spell as a reaction to block up to 20 damage from a direct hostile hit of at least 15.");
+        TypedSub(Artificer,"",14,"Refit","Change a compatible adjustment for 250 work. Keep the same proportion of service.");
+        TypedSub(Artificer,"",20,"Masterwork","Designate one new adjustment for repeated renewal at full cost.");
+        TypedSub(Artificer,"",18,"Enduring Work","New adjustments last twice as long as the basic setup.");
+    }
     static void MagicClasses()
     {
         Subclasses(Wizard, "Abjuration", "Divination", "Evocation", "Illusion", "Conjurer", "Enchanter", "Necromancer", "Transmuter", "Bladesinger");

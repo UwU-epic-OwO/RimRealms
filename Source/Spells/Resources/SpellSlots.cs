@@ -129,7 +129,7 @@ public sealed partial class OriginComp
         {
             if (build == null) return 0;
             int full = Wizard + Sorcerer + build.Rank(C.Cleric) + build.Rank(C.Druid) + build.Rank(C.Bard);
-            int half = (build.Rank(C.Paladin)+1)/2 + (build.Rank(C.Ranger)+1)/2;
+            int half = (build.Rank(C.Paladin)+1)/2 + (build.Rank(C.Ranger)+1)/2 + (build.Rank(C.Artificer)+1)/2;
             int a = ArcaneFighter, b = ArcaneRogue;
             if (full+half == 0 && (a == 0 || b == 0)) return (a+b+2)/3;
             return full + half + a/3 + b/3;

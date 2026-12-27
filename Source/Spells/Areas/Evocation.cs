@@ -76,20 +76,21 @@ public sealed partial class OriginComp
             map.flecks.CreateFleck(f);
         }
     }
-    void ReleaseBlast(string id,int rank,IntVec3 aim){
+    void ReleaseBlast(string id,int rank,IntVec3 aim,bool scroll=false){
         var map=Caster.Map;
         var cells=BlastCells(id,aim);
         BlastVisual(id,aim,cells,map);
         // Ignite while plants and other flammable objects still exist. RimWorld burns
         // them over time; fire is not an instant extra damage roll bolted onto this loop.
         SpellIgnition.IgniteArea(id,cells,map,Caster);
-        int power=BlastDamage(id,rank),dc=SpellDC(id);
+        int power=BlastDamage(id,rank),dc=scroll?13:SpellDC(id);
         var victims=cells.SelectMany(c=>c.GetThingList(map)).OfType<Pawn>()
-            .Where(p=>!p.Dead && !Sculpted(p)).Distinct().OrderBy(p=>p==Caster).ToArray();
+            .Where(p=>!p.Dead && (scroll || !Sculpted(p))).Distinct().OrderBy(p=>p==Caster).ToArray();
         var structures=cells.Select(c=>c.GetEdifice(map)).Where(b=>b!=null && b.def.useHitPoints).Distinct().ToArray();
         foreach(var p in victims){
             if(!p.Spawned || p.Map!=map || p.Dead)continue;
-            bool saved=SpellSaved(id,p,false,dc);
+            bool saved=scroll?p.GetComp<OriginComp>()?.RollSave(Caster.thingIDNumber,Caster.LabelShort,
+                Ability.DEX,dc,Pages[DivineIndex(id)].name,spell:true)==true:SpellSaved(id,p,false,dc);
             int damage=SaveDamage(p,SaveAbility(id),power,saved);
             if(damage==0)continue;
             var wound=id switch{

@@ -1,0 +1,473 @@
+<Defs>
+  <RecipeDef>
+    <defName>RR_MakePotionSight</defName><label>make night sight potion</label>
+    <description>Ignore personal darkness penalties for 4 hours.</description><jobString>Making night sight potion.</jobString>
+    <researchPrerequisite>RR_Herbal</researchPrerequisite>
+    <recipeUsers><li>Brewery</li></recipeUsers>
+    <workAmount>600</workAmount><workSpeedStat>CookSpeed</workSpeedStat><workSkill>Cooking</workSkill>
+    <skillRequirements><Cooking>4</Cooking></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>MedicineHerbal</li></thingDefs></filter><count>1</count></li>
+      <li><filter><thingDefs><li>WoodLog</li></thingDefs></filter><count>2</count></li>
+      <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>5</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>MedicineHerbal</li><li>WoodLog</li><li>Silver</li></thingDefs></fixedIngredientFilter>
+    <products><RR_PotionSight>1</RR_PotionSight></products>
+  </RecipeDef>
+  <RecipeDef>
+    <defName>RR_MakePotionStride</defName><label>make longstrider potion</label>
+    <description>Move speed +30% for 1 hour.</description><jobString>Making longstrider potion.</jobString>
+    <researchPrerequisite>RR_Herbal</researchPrerequisite>
+    <recipeUsers><li>Brewery</li></recipeUsers>
+    <workAmount>750</workAmount><workSpeedStat>CookSpeed</workSpeedStat><workSkill>Cooking</workSkill>
+    <skillRequirements><Cooking>5</Cooking></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>MedicineHerbal</li></thingDefs></filter><count>1</count></li>
+      <li><filter><thingDefs><li>Beer</li></thingDefs></filter><count>1</count></li>
+      <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>8</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>MedicineHerbal</li><li>Beer</li><li>Silver</li></thingDefs></fixedIngredientFilter>
+    <products><RR_PotionStride>1</RR_PotionStride></products>
+  </RecipeDef>
+  <RecipeDef>
+    <defName>RR_MakePotionHealing</defName><label>make healing potion</label>
+    <description>Heal up to 8 points of fresh injury. Does not tend wounds. One dose per patient every 6 hours. Can be administered to a downed ally.</description><jobString>Making healing potion.</jobString>
+    <researchPrerequisite>RR_Medicinal</researchPrerequisite>
+    <recipeUsers><li>DrugLab</li></recipeUsers>
+    <workAmount>1200</workAmount><workSpeedStat>DrugSynthesisSpeed</workSpeedStat><workSkill>Intellectual</workSkill>
+    <skillRequirements><Intellectual>6</Intellectual><Crafting>4</Crafting></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>MedicineIndustrial</li></thingDefs></filter><count>1</count></li>
+      <li><filter><thingDefs><li>Neutroamine</li></thingDefs></filter><count>1</count></li>
+      <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>15</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>MedicineIndustrial</li><li>Neutroamine</li><li>Silver</li></thingDefs></fixedIngredientFilter>
+    <products><RR_PotionHealing>1</RR_PotionHealing></products>
+  </RecipeDef>
+  <RecipeDef>
+    <defName>RR_MakePotionAntitoxin</defName><label>make antitoxin</label>
+    <description>Reduce toxic buildup by 20 percentage points and halve further buildup for 1 hour. Can be administered to a downed ally.</description><jobString>Making antitoxin.</jobString>
+    <researchPrerequisite>RR_Medicinal</researchPrerequisite>
+    <recipeUsers><li>DrugLab</li></recipeUsers>
+    <workAmount>1000</workAmount><workSpeedStat>DrugSynthesisSpeed</workSpeedStat><workSkill>Intellectual</workSkill>
+    <skillRequirements><Intellectual>6</Intellectual><Crafting>4</Crafting></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>MedicineHerbal</li></thingDefs></filter><count>2</count></li>
+      <li><filter><thingDefs><li>Neutroamine</li></thingDefs></filter><count>1</count></li>
+      <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>10</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>MedicineHerbal</li><li>Neutroamine</li><li>Silver</li></thingDefs></fixedIngredientFilter>
+    <products><RR_PotionAntitoxin>1</RR_PotionAntitoxin></products>
+  </RecipeDef>
+  <RecipeDef>
+    <defName>RR_MakePotionStoneblood</defName><label>make stoneblood potion</label>
+    <description>Grant 16 temporary hit points for 30 seconds. The strongest pool applies.</description><jobString>Making stoneblood potion.</jobString>
+    <researchPrerequisite>RR_GreaterAlchemy</researchPrerequisite>
+    <recipeUsers><li>DrugLab</li></recipeUsers>
+    <workAmount>2000</workAmount><workSpeedStat>DrugSynthesisSpeed</workSpeedStat><workSkill>Intellectual</workSkill>
+    <skillRequirements><Intellectual>8</Intellectual><Crafting>4</Crafting></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>MedicineIndustrial</li></thingDefs></filter><count>1</count></li>
+      <li><filter><thingDefs><li>Neutroamine</li></thingDefs></filter><count>2</count></li>
+      <li><filter><thingDefs><li>Plasteel</li></thingDefs></filter><count>6</count></li>
+      <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>15</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>MedicineIndustrial</li><li>Neutroamine</li><li>Plasteel</li><li>Silver</li></thingDefs></fixedIngredientFilter>
+    <products><RR_PotionStoneblood>1</RR_PotionStoneblood></products>
+  </RecipeDef>
+  <RecipeDef>
+    <defName>RR_MakePotionInvisible</defName><label>make invisibility potion</label>
+    <description>Conceal the drinker for 15 seconds. Attacking or casting breaks the effect. Truesight sees through it.</description><jobString>Making invisibility potion.</jobString>
+    <researchPrerequisite>RR_GreaterAlchemy</researchPrerequisite>
+    <recipeUsers><li>DrugLab</li></recipeUsers>
+    <workAmount>3000</workAmount><workSpeedStat>DrugSynthesisSpeed</workSpeedStat><workSkill>Intellectual</workSkill>
+    <skillRequirements><Intellectual>10</Intellectual><Crafting>4</Crafting></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>Neutroamine</li></thingDefs></filter><count>2</count></li>
+      <li><filter><thingDefs><li>DevilstrandCloth</li></thingDefs></filter><count>8</count></li>
+      <li><filter><thingDefs><li>Gold</li></thingDefs></filter><count>4</count></li>
+      <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>25</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Neutroamine</li><li>DevilstrandCloth</li><li>Gold</li><li>Silver</li></thingDefs></fixedIngredientFilter>
+    <products><RR_PotionInvisible>1</RR_PotionInvisible></products>
+  </RecipeDef>
+  <RecipeDef>
+    <defName>RR_MakeScrollLight</defName><label>make scroll of light</label>
+    <description>Illuminate an 8-cell radius for 1 hour. Range 12.</description><jobString>Making scroll of light.</jobString>
+    <researchPrerequisite>RR_Notation</researchPrerequisite>
+    <recipeUsers><li>TableSculpting</li></recipeUsers>
+    <workAmount>300</workAmount><workSpeedStat>GeneralLaborSpeed</workSpeedStat><workSkill>Artistic</workSkill>
+    <skillRequirements><Artistic>2</Artistic></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>Cloth</li></thingDefs></filter><count>2</count></li>
+      <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>3</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Cloth</li><li>Silver</li></thingDefs></fixedIngredientFilter>
+    <products><RR_ScrollLight>1</RR_ScrollLight></products>
+  </RecipeDef>
+  <RecipeDef>
+    <defName>RR_MakeScrollRain</defName><label>make scroll of rain</label>
+    <description>Douse fires in a 4-cell radius. Range 18. Does not change the weather.</description><jobString>Making scroll of rain.</jobString>
+    <researchPrerequisite>RR_Notation</researchPrerequisite>
+    <recipeUsers><li>TableSculpting</li></recipeUsers>
+    <workAmount>550</workAmount><workSpeedStat>GeneralLaborSpeed</workSpeedStat><workSkill>Artistic</workSkill>
+    <skillRequirements><Artistic>3</Artistic></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>Cloth</li></thingDefs></filter><count>3</count></li>
+      <li><filter><thingDefs><li>MedicineHerbal</li></thingDefs></filter><count>1</count></li>
+      <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>6</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Cloth</li><li>MedicineHerbal</li><li>Silver</li></thingDefs></fixedIngredientFilter>
+    <products><RR_ScrollRain>1</RR_ScrollRain></products>
+  </RecipeDef>
+  <RecipeDef>
+    <defName>RR_MakeScrollTraps</defName><label>make scroll of find traps</label>
+    <description>Mark visible traps within 12 cells of a point for 30 seconds. Range 18. A search always consumes one scroll.</description><jobString>Making scroll of find traps.</jobString>
+    <researchPrerequisite>RR_Field</researchPrerequisite>
+    <recipeUsers><li>TableSculpting</li></recipeUsers>
+    <workAmount>900</workAmount><workSpeedStat>GeneralLaborSpeed</workSpeedStat><workSkill>Artistic</workSkill>
+    <skillRequirements><Artistic>5</Artistic></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>Cloth</li></thingDefs></filter><count>4</count></li>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>5</count></li>
+      <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>12</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Cloth</li><li>Steel</li><li>Silver</li></thingDefs></fixedIngredientFilter>
+    <products><RR_ScrollTraps>1</RR_ScrollTraps></products>
+  </RecipeDef>
+  <RecipeDef>
+    <defName>RR_MakeScrollFeather</defName><label>make scroll of feather fall</label>
+    <description>Up to five allies within 4 cells avoid traps and recover from stagger 75% sooner for 20 seconds.</description><jobString>Making scroll of feather fall.</jobString>
+    <researchPrerequisite>RR_Field</researchPrerequisite>
+    <recipeUsers><li>TableSculpting</li></recipeUsers>
+    <workAmount>1100</workAmount><workSpeedStat>GeneralLaborSpeed</workSpeedStat><workSkill>Artistic</workSkill>
+    <skillRequirements><Artistic>6</Artistic></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>Cloth</li></thingDefs></filter><count>5</count></li>
+      <li><filter><thingDefs><li>Jade</li></thingDefs></filter><count>2</count></li>
+      <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>15</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Cloth</li><li>Jade</li><li>Silver</li></thingDefs></fixedIngredientFilter>
+    <products><RR_ScrollFeather>1</RR_ScrollFeather></products>
+  </RecipeDef>
+  <RecipeDef>
+    <defName>RR_MakeScrollMisty</defName><label>make scroll of misty step</label>
+    <description>Teleport the reader to a visible, open cell within 12 cells.</description><jobString>Making scroll of misty step.</jobString>
+    <researchPrerequisite>RR_GreaterScripts</researchPrerequisite>
+    <recipeUsers><li>TableSculpting</li></recipeUsers>
+    <workAmount>1800</workAmount><workSpeedStat>GeneralLaborSpeed</workSpeedStat><workSkill>Artistic</workSkill>
+    <skillRequirements><Artistic>8</Artistic></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>Cloth</li></thingDefs></filter><count>6</count></li>
+      <li><filter><thingDefs><li>Jade</li></thingDefs></filter><count>6</count></li>
+      <li><filter><thingDefs><li>Gold</li></thingDefs></filter><count>2</count></li>
+      <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>25</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Cloth</li><li>Jade</li><li>Gold</li><li>Silver</li></thingDefs></fixedIngredientFilter>
+    <products><RR_ScrollMisty>1</RR_ScrollMisty></products>
+  </RecipeDef>
+  <RecipeDef>
+    <defName>RR_MakeScrollGrowth</defName><label>make scroll of plant growth</label>
+    <description>Advance healthy plants by 30 percentage points in a 6-cell radius. Once per growing cycle. Range 18.</description><jobString>Making scroll of plant growth.</jobString>
+    <researchPrerequisite>RR_GreaterScripts</researchPrerequisite>
+    <recipeUsers><li>TableSculpting</li></recipeUsers>
+    <workAmount>2200</workAmount><workSpeedStat>GeneralLaborSpeed</workSpeedStat><workSkill>Artistic</workSkill>
+    <skillRequirements><Artistic>9</Artistic></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>Cloth</li></thingDefs></filter><count>6</count></li>
+      <li><filter><thingDefs><li>MedicineHerbal</li></thingDefs></filter><count>4</count></li>
+      <li><filter><thingDefs><li>Jade</li></thingDefs></filter><count>5</count></li>
+      <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>35</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Cloth</li><li>MedicineHerbal</li><li>Jade</li><li>Silver</li></thingDefs></fixedIngredientFilter>
+    <products><RR_ScrollGrowth>1</RR_ScrollGrowth></products>
+  </RecipeDef>
+  <RecipeDef>
+    <defName>RR_MakeScrollFireball</defName><label>make scroll of fireball</label>
+    <description>Rank 3 fireball, Dexterity DC 13. Range 24, radius 4. Hits allies and can start fires. Once per reader per hour.</description><jobString>Making scroll of fireball.</jobString>
+    <researchPrerequisite>RR_GreaterScripts</researchPrerequisite>
+    <recipeUsers><li>TableSculpting</li></recipeUsers>
+    <workAmount>3000</workAmount><workSpeedStat>GeneralLaborSpeed</workSpeedStat><workSkill>Artistic</workSkill>
+    <skillRequirements><Artistic>10</Artistic></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>Cloth</li></thingDefs></filter><count>8</count></li>
+      <li><filter><thingDefs><li>Chemfuel</li></thingDefs></filter><count>20</count></li>
+      <li><filter><thingDefs><li>Gold</li></thingDefs></filter><count>6</count></li>
+      <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>60</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Cloth</li><li>Chemfuel</li><li>Gold</li><li>Silver</li></thingDefs></fixedIngredientFilter>
+    <products><RR_ScrollFireball>1</RR_ScrollFireball></products>
+  </RecipeDef>
+  <RecipeDef>
+    <defName>RR_MakeRuneRime</defName><label>make rime rune</label>
+    <description>Melee weapon or passive cooler. Adds 1 cold damage on a wounding hit or reduces fuel consumption by 20%.</description><jobString>Making rime rune.</jobString>
+    <researchPrerequisite>RR_Binding</researchPrerequisite>
+    <recipeUsers><li>FueledSmithy</li><li>ElectricSmithy</li></recipeUsers>
+    <workAmount>2400</workAmount><workSpeedStat>GeneralLaborSpeed</workSpeedStat><workSkill>Crafting</workSkill>
+    <skillRequirements><Crafting>5</Crafting></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>25</count></li>
+      <li><filter><thingDefs><li>Jade</li></thingDefs></filter><count>8</count></li>
+      <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>25</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Steel</li><li>Jade</li><li>Silver</li></thingDefs></fixedIngredientFilter>
+    <products><RR_RuneRime>1</RR_RuneRime></products>
+  </RecipeDef>
+  <RecipeDef>
+    <workerClass>RimDND.LocalMedicine</workerClass>
+    <defName>RR_MakeMedicineIndustrial</defName><label>make medicine from herbs</label>
+    <description>Prepare ordinary medicine from herbal medicine and cloth without neutroamine.</description><jobString>Making local medicine.</jobString>
+    <researchPrerequisite>MedicineProduction</researchPrerequisite>
+    <recipeUsers><li>DrugLab</li></recipeUsers>
+    <workAmount>1400</workAmount><workSpeedStat>DrugSynthesisSpeed</workSpeedStat><workSkill>Intellectual</workSkill>
+    <skillRequirements><Intellectual>4</Intellectual><Crafting>4</Crafting></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>MedicineHerbal</li></thingDefs></filter><count>3</count></li>
+      <li><filter><thingDefs><li>Cloth</li></thingDefs></filter><count>3</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>MedicineHerbal</li><li>Cloth</li></thingDefs></fixedIngredientFilter>
+    <products><MedicineIndustrial>1</MedicineIndustrial></products>
+  </RecipeDef>
+  <RecipeDef>
+    <defName>RR_MakeHolding</defName><label>make bag of holding</label>
+    <description>Make one bag of holding using the studied technique.</description><jobString>Making bag of holding.</jobString>
+    <researchPrerequisite>RR_Storage</researchPrerequisite>
+    <recipeUsers><li>HandTailoringBench</li><li>ElectricTailoringBench</li></recipeUsers>
+    <workAmount>6000</workAmount><workSpeedStat>GeneralLaborSpeed</workSpeedStat><workSkill>Crafting</workSkill>
+    <skillRequirements><Crafting>8</Crafting></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>Cloth</li></thingDefs></filter><count>60</count></li>
+      <li><filter><thingDefs><li>DevilstrandCloth</li></thingDefs></filter><count>30</count></li>
+      <li><filter><thingDefs><li>Gold</li></thingDefs></filter><count>20</count></li>
+      <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>180</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Cloth</li><li>DevilstrandCloth</li><li>Gold</li><li>Silver</li></thingDefs></fixedIngredientFilter>
+    <products><RR_Holding>1</RR_Holding></products>
+  </RecipeDef>
+  <RecipeDef>
+    <defName>RR_MakeRuneResistanceCold</defName><label>make cold resistance rune</label>
+    <description>Make one cold resistance rune using the studied technique.</description><jobString>Making cold resistance rune.</jobString>
+    <researchPrerequisite>RR_Weaving</researchPrerequisite>
+    <recipeUsers><li>FueledSmithy</li><li>ElectricSmithy</li></recipeUsers>
+    <workAmount>7000</workAmount><workSpeedStat>GeneralLaborSpeed</workSpeedStat><workSkill>Crafting</workSkill>
+    <skillRequirements><Crafting>8</Crafting></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>Plasteel</li></thingDefs></filter><count>30</count></li>
+      <li><filter><thingDefs><li>Jade</li></thingDefs></filter><count>40</count></li>
+      <li><filter><thingDefs><li>Gold</li></thingDefs></filter><count>25</count></li>
+      <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>240</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Plasteel</li><li>Jade</li><li>Gold</li><li>Silver</li></thingDefs></fixedIngredientFilter>
+    <products><RR_RuneResistanceCold>1</RR_RuneResistanceCold></products>
+  </RecipeDef>
+  <RecipeDef>
+    <defName>RR_MakeRuneResistance</defName><label>make fire resistance rune</label>
+    <description>Make one fire resistance rune using the studied technique.</description><jobString>Making fire resistance rune.</jobString>
+    <researchPrerequisite>RR_Weaving</researchPrerequisite>
+    <recipeUsers><li>FueledSmithy</li><li>ElectricSmithy</li></recipeUsers>
+    <workAmount>7000</workAmount><workSpeedStat>GeneralLaborSpeed</workSpeedStat><workSkill>Crafting</workSkill>
+    <skillRequirements><Crafting>8</Crafting></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>Plasteel</li></thingDefs></filter><count>30</count></li>
+      <li><filter><thingDefs><li>DevilstrandCloth</li></thingDefs></filter><count>35</count></li>
+      <li><filter><thingDefs><li>Gold</li></thingDefs></filter><count>25</count></li>
+      <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>240</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Plasteel</li><li>DevilstrandCloth</li><li>Gold</li><li>Silver</li></thingDefs></fixedIngredientFilter>
+    <products><RR_RuneResistance>1</RR_RuneResistance></products>
+  </RecipeDef>
+  <RecipeDef>
+    <defName>RR_MakeRuneResistanceLightning</defName><label>make lightning resistance rune</label>
+    <description>Make one lightning resistance rune using the studied technique.</description><jobString>Making lightning resistance rune.</jobString>
+    <researchPrerequisite>RR_Weaving</researchPrerequisite>
+    <recipeUsers><li>FueledSmithy</li><li>ElectricSmithy</li></recipeUsers>
+    <workAmount>7000</workAmount><workSpeedStat>GeneralLaborSpeed</workSpeedStat><workSkill>Crafting</workSkill>
+    <skillRequirements><Crafting>8</Crafting></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>Plasteel</li></thingDefs></filter><count>30</count></li>
+      <li><filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter><count>6</count></li>
+      <li><filter><thingDefs><li>Gold</li></thingDefs></filter><count>25</count></li>
+      <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>240</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Plasteel</li><li>ComponentIndustrial</li><li>Gold</li><li>Silver</li></thingDefs></fixedIngredientFilter>
+    <products><RR_RuneResistanceLightning>1</RR_RuneResistanceLightning></products>
+  </RecipeDef>
+  <RecipeDef>
+    <defName>RR_MakeRunePlusOne</defName><label>make +1 rune</label>
+    <description>Make one +1 rune using the studied technique.</description><jobString>Making +1 rune.</jobString>
+    <researchPrerequisite>RR_Assembly</researchPrerequisite>
+    <recipeUsers><li>FueledSmithy</li><li>ElectricSmithy</li></recipeUsers>
+    <workAmount>4000</workAmount><workSpeedStat>GeneralLaborSpeed</workSpeedStat><workSkill>Crafting</workSkill>
+    <skillRequirements><Crafting>6</Crafting></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>RR_ArcaneComponent</li></thingDefs></filter><count>1</count></li>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>50</count></li>
+      <li><filter><thingDefs><li>Gold</li></thingDefs></filter><count>15</count></li>
+      <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>120</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>RR_ArcaneComponent</li><li>Steel</li><li>Gold</li><li>Silver</li></thingDefs></fixedIngredientFilter>
+    <products><RR_RunePlusOne>1</RR_RunePlusOne></products>
+  </RecipeDef>
+  <RecipeDef>
+    <defName>RR_MakeCleansing</defName><label>make cleansing stone</label>
+    <description>Make one cleansing stone using the studied technique.</description><jobString>Making cleansing stone.</jobString>
+    <researchPrerequisite>RR_Assembly</researchPrerequisite>
+    <recipeUsers><li>FueledSmithy</li><li>ElectricSmithy</li></recipeUsers>
+    <workAmount>5000</workAmount><workSpeedStat>GeneralLaborSpeed</workSpeedStat><workSkill>Crafting</workSkill>
+    <skillRequirements><Crafting>6</Crafting></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>RR_ArcaneComponent</li></thingDefs></filter><count>1</count></li>
+      <li><filter><thingDefs><li>Jade</li></thingDefs></filter><count>60</count></li>
+      <li><filter><thingDefs><li>Gold</li></thingDefs></filter><count>10</count></li>
+      <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>150</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>RR_ArcaneComponent</li><li>Jade</li><li>Gold</li><li>Silver</li></thingDefs></fixedIngredientFilter>
+    <products><RR_Cleansing>1</RR_Cleansing></products>
+  </RecipeDef>
+  <RecipeDef>
+    <defName>RR_MakeRunePlusTwo</defName><label>make +2 rune</label>
+    <description>Make one +2 rune using the studied technique.</description><jobString>Making +2 rune.</jobString>
+    <researchPrerequisite>RR_Enhancement</researchPrerequisite>
+    <recipeUsers><li>FueledSmithy</li><li>ElectricSmithy</li></recipeUsers>
+    <workAmount>8000</workAmount><workSpeedStat>GeneralLaborSpeed</workSpeedStat><workSkill>Crafting</workSkill>
+    <skillRequirements><Crafting>10</Crafting></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>RR_ArcaneComponent</li></thingDefs></filter><count>2</count></li>
+      <li><filter><thingDefs><li>Plasteel</li></thingDefs></filter><count>40</count></li>
+      <li><filter><thingDefs><li>Gold</li></thingDefs></filter><count>15</count></li>
+      <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>175</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>RR_ArcaneComponent</li><li>Plasteel</li><li>Gold</li><li>Silver</li></thingDefs></fixedIngredientFilter>
+    <products><RR_RunePlusTwo>1</RR_RunePlusTwo></products>
+  </RecipeDef>
+  <RecipeDef>
+    <defName>RR_MakeRuneFlameTongue</defName><label>make Flame Tongue rune</label>
+    <description>Make one Flame Tongue rune using the studied technique.</description><jobString>Making Flame Tongue rune.</jobString>
+    <researchPrerequisite>RR_Flame</researchPrerequisite>
+    <recipeUsers><li>FueledSmithy</li><li>ElectricSmithy</li></recipeUsers>
+    <workAmount>8000</workAmount><workSpeedStat>GeneralLaborSpeed</workSpeedStat><workSkill>Crafting</workSkill>
+    <skillRequirements><Crafting>10</Crafting></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>RR_ArcaneComponent</li></thingDefs></filter><count>2</count></li>
+      <li><filter><thingDefs><li>Plasteel</li></thingDefs></filter><count>25</count></li>
+      <li><filter><thingDefs><li>Chemfuel</li></thingDefs></filter><count>40</count></li>
+      <li><filter><thingDefs><li>Gold</li></thingDefs></filter><count>15</count></li>
+      <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>90</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>RR_ArcaneComponent</li><li>Plasteel</li><li>Chemfuel</li><li>Gold</li><li>Silver</li></thingDefs></fixedIngredientFilter>
+    <products><RR_RuneFlameTongue>1</RR_RuneFlameTongue></products>
+  </RecipeDef>
+  <RecipeDef>
+    <defName>RR_MakeRuneFrostBrand</defName><label>make Frost Brand rune</label>
+    <description>Make one Frost Brand rune using the studied technique.</description><jobString>Making Frost Brand rune.</jobString>
+    <researchPrerequisite>RR_Frost</researchPrerequisite>
+    <recipeUsers><li>FueledSmithy</li><li>ElectricSmithy</li></recipeUsers>
+    <workAmount>9000</workAmount><workSpeedStat>GeneralLaborSpeed</workSpeedStat><workSkill>Crafting</workSkill>
+    <skillRequirements><Crafting>10</Crafting></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>RR_ArcaneComponent</li></thingDefs></filter><count>3</count></li>
+      <li><filter><thingDefs><li>Plasteel</li></thingDefs></filter><count>40</count></li>
+      <li><filter><thingDefs><li>Jade</li></thingDefs></filter><count>35</count></li>
+      <li><filter><thingDefs><li>Gold</li></thingDefs></filter><count>15</count></li>
+      <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>90</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>RR_ArcaneComponent</li><li>Plasteel</li><li>Jade</li><li>Gold</li><li>Silver</li></thingDefs></fixedIngredientFilter>
+    <products><RR_RuneFrostBrand>1</RR_RuneFrostBrand></products>
+  </RecipeDef>
+  <RecipeDef>
+    <defName>RR_MakeJug</defName><label>make alchemy jug</label>
+    <description>Make one alchemy jug using the studied technique.</description><jobString>Making alchemy jug.</jobString>
+    <researchPrerequisite>RR_Everlasting</researchPrerequisite>
+    <recipeUsers><li>FueledSmithy</li><li>ElectricSmithy</li></recipeUsers>
+    <workAmount>10000</workAmount><workSpeedStat>GeneralLaborSpeed</workSpeedStat><workSkill>Crafting</workSkill>
+    <skillRequirements><Crafting>10</Crafting></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>RR_ArcaneComponent</li></thingDefs></filter><count>3</count></li>
+      <li><filter><thingDefs><li>Jade</li></thingDefs></filter><count>20</count></li>
+      <li><filter><thingDefs><li>Gold</li></thingDefs></filter><count>10</count></li>
+      <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>50</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>RR_ArcaneComponent</li><li>Jade</li><li>Gold</li><li>Silver</li></thingDefs></fixedIngredientFilter>
+    <products><RR_Jug>1</RR_Jug></products>
+  </RecipeDef>
+  <RecipeDef>
+    <defName>RR_MakeRuneLamplight</defName><label>make lamplight rune</label>
+    <description>Headgear. Toggle a light with a 4-cell radius on the wearer.</description><jobString>Making lamplight rune.</jobString>
+    <researchPrerequisite>RR_Binding</researchPrerequisite>
+    <recipeUsers><li>FueledSmithy</li><li>ElectricSmithy</li></recipeUsers>
+    <workAmount>2000</workAmount><workSpeedStat>GeneralLaborSpeed</workSpeedStat><workSkill>Crafting</workSkill>
+    <skillRequirements><Crafting>5</Crafting></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>15</count></li>
+      <li><filter><thingDefs><li>Jade</li></thingDefs></filter><count>6</count></li>
+      <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>20</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Steel</li><li>Jade</li><li>Silver</li></thingDefs></fixedIngredientFilter>
+    <products><RR_RuneLamplight>1</RR_RuneLamplight></products>
+  </RecipeDef>
+  <RecipeDef>
+    <defName>RR_MakeRuneLifeline</defName><label>make lifeline rune</label>
+    <description>Torso apparel. Move speed +15% while carrying a downed ally on a rescue job.</description><jobString>Making lifeline rune.</jobString>
+    <researchPrerequisite>RR_Binding</researchPrerequisite>
+    <recipeUsers><li>FueledSmithy</li><li>ElectricSmithy</li></recipeUsers>
+    <workAmount>2800</workAmount><workSpeedStat>GeneralLaborSpeed</workSpeedStat><workSkill>Crafting</workSkill>
+    <skillRequirements><Crafting>6</Crafting></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>20</count></li>
+      <li><filter><thingDefs><li>Cloth</li></thingDefs></filter><count>12</count></li>
+      <li><filter><thingDefs><li>Jade</li></thingDefs></filter><count>10</count></li>
+      <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>30</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Steel</li><li>Cloth</li><li>Jade</li><li>Silver</li></thingDefs></fixedIngredientFilter>
+    <products><RR_RuneLifeline>1</RR_RuneLifeline></products>
+  </RecipeDef>
+  <RecipeDef>
+    <defName>RR_MakeRuneQuarry</defName><label>make quarry rune</label>
+    <description>Melee weapon. Mining speed +20% on natural rock. Briefly lights the mined cell.</description><jobString>Making quarry rune.</jobString>
+    <researchPrerequisite>RR_Lasting</researchPrerequisite>
+    <recipeUsers><li>FueledSmithy</li><li>ElectricSmithy</li></recipeUsers>
+    <workAmount>4200</workAmount><workSpeedStat>GeneralLaborSpeed</workSpeedStat><workSkill>Crafting</workSkill>
+    <skillRequirements><Crafting>8</Crafting></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>30</count></li>
+      <li><filter><thingDefs><li>Plasteel</li></thingDefs></filter><count>10</count></li>
+      <li><filter><thingDefs><li>Jade</li></thingDefs></filter><count>8</count></li>
+      <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>40</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Steel</li><li>Plasteel</li><li>Jade</li><li>Silver</li></thingDefs></fixedIngredientFilter>
+    <products><RR_RuneQuarry>1</RR_RuneQuarry></products>
+  </RecipeDef>
+  <RecipeDef>
+    <defName>RR_MakeRuneSureGrip</defName><label>make sure grip rune</label>
+    <description>Melee weapon. Cancels one ordinary impact stagger every 60 seconds while wielded.</description><jobString>Making sure grip rune.</jobString>
+    <researchPrerequisite>RR_Lasting</researchPrerequisite>
+    <recipeUsers><li>FueledSmithy</li><li>ElectricSmithy</li></recipeUsers>
+    <workAmount>4500</workAmount><workSpeedStat>GeneralLaborSpeed</workSpeedStat><workSkill>Crafting</workSkill>
+    <skillRequirements><Crafting>8</Crafting></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>30</count></li>
+      <li><filter><thingDefs><li>Plasteel</li></thingDefs></filter><count>10</count></li>
+      <li><filter><thingDefs><li>Gold</li></thingDefs></filter><count>5</count></li>
+      <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>35</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Steel</li><li>Plasteel</li><li>Gold</li><li>Silver</li></thingDefs></fixedIngredientFilter>
+    <products><RR_RuneSureGrip>1</RR_RuneSureGrip></products>
+  </RecipeDef>
+  <RecipeDef>
+    <defName>RR_MakeRuneSnaring</defName><label>make snaring rune</label>
+    <description>Direct-fire weapon. Wounding a fleeing enemy or hunted animal reduces move speed by 20% for 3 seconds. Recharges in 12 seconds.</description><jobString>Making snaring rune.</jobString>
+    <researchPrerequisite>RR_Lasting</researchPrerequisite>
+    <recipeUsers><li>FueledSmithy</li><li>ElectricSmithy</li></recipeUsers>
+    <workAmount>5000</workAmount><workSpeedStat>GeneralLaborSpeed</workSpeedStat><workSkill>Crafting</workSkill>
+    <skillRequirements><Crafting>9</Crafting></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>25</count></li>
+      <li><filter><thingDefs><li>DevilstrandCloth</li></thingDefs></filter><count>12</count></li>
+      <li><filter><thingDefs><li>Jade</li></thingDefs></filter><count>8</count></li>
+      <li><filter><thingDefs><li>Gold</li></thingDefs></filter><count>6</count></li>
+      <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>40</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Steel</li><li>DevilstrandCloth</li><li>Jade</li><li>Gold</li><li>Silver</li></thingDefs></fixedIngredientFilter>
+    <products><RR_RuneSnaring>1</RR_RuneSnaring></products>
+  </RecipeDef>
+</Defs>

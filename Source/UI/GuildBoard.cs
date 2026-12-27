@@ -13,6 +13,7 @@ public sealed class GuildAccess : ThingComp
         board.Faction==Faction.OfPlayer && board.def.defName=="RR_NoticeBoard" && !board.IsBrokenDown();
     public override IEnumerable<Gizmo> CompGetGizmosExtra(){
         if(!Usable(parent))yield break;
+        yield return Current.Game.GetComponent<SupplyOrder>().Command(parent);
         yield return new Command_Action{defaultLabel="RR_Guild".Translate(),defaultDesc="RR_GuildHelp".Translate(),
             icon=parent.def.uiIcon,groupable=false,action=()=>{
                 if(!Usable(parent))return;
@@ -288,7 +289,7 @@ internal sealed class GuildBoard : Window
                     Fill(card,Row);
                     Widgets.DrawHighlightIfMouseover(card);
                     Widgets.DefIcon(new(card.x+8,card.y+6,36,36),d);
-                    Label(new(card.x+52,card.y+2,col-(choosing?143:78),43),d.LabelCap,Paper);
+                    Label(new(card.x+52,card.y+2,col-(choosing?143:78),43),catalogue?d.LabelCap.ToString():g.PrizeLabel(key,ids[j]),Paper);
                     if(catalogue)Label(new(card.x+12,card.y+42,col-24,h-47),d.description,Muted,false,TextAnchor.UpperLeft);
                     else TooltipHandler.TipRegion(card,d.description);
                     if(choosing){
@@ -335,21 +336,21 @@ internal sealed class GuildBoard : Window
             Section("RR_PayHeading");
             LineText("RR_ContractPay".Translate(offered?GuildLedger.PayFor(key,Level(key)):g.Silver,key==GuildJob.Bounty?5:10),Paper);
             LineText("RR_GuildXP".Translate(offered?GuildLedger.ContractXP(key,Level(key)):g.XP),Paper);
-            if(key!=GuildJob.Bounty){
-                LineText(T("RR_Prizes"),Muted);
+            if(key!=GuildJob.Bounty || g.MaterialCount(key)>0){
+                if(g.Rewards(key,false).Skip(1).Any())LineText(T("RR_Prizes"),Muted);
                 Gear(g.Rewards(key,!offered && g.Bonus).ToArray());
             }
         }else if(claim){
             LineText(T("RR_ChoosePay"),Paper);
             LineText("RR_ContractPay".Translate(g.Silver,g.Renown),Gold);
-            if(key==GuildJob.Bounty){
+            if(key==GuildJob.Bounty && g.MaterialCount(key)==0){
                 if(Control(Take(40),T("RR_GuildClaimNow"),primary:true))Collect("Silver");
             }else{
                 Section("RR_GuildPick");
                 Gear(g.Choices.ToArray());
             }
         }else{
-            LineText(g.stage switch{GuildStage.Paid=>"RR_Paid".Translate(ThingDef.Named(g.prize).LabelCap).ToString(),
+            LineText(g.stage switch{GuildStage.Paid=>"RR_Paid".Translate(g.PrizeLabel(g.job,g.prize)).ToString(),
                 GuildStage.Failed=>T("RR_Failed"),_=>T("RR_NoJobs")},Paper);
             if(g.deadline>GuildLedger.Now)LineText("RR_NextDue".Translate((g.deadline-GuildLedger.Now).ToStringTicksToPeriod()),Muted);
         }

@@ -235,13 +235,14 @@ public sealed partial class OriginComp
         }
         FormHit(ref dinfo,ref absorbed);
         if(!absorbed)TypedResistance.RouteImpact(Caster,family,ref dinfo);
+        if(!absorbed && reserveGear!=0)LastReserve(ref dinfo,ref absorbed);
     }
     public override void CompTickInterval(int delta)
     {
         if(HasClassLevels && !RimDndMod.Settings.slaveClasses)CheckSlaveClass();
         if(doubleEnd!=0 && !Active){ForgetDouble(Caster.Map);doubleEnd=0;Invalidate();}
         if((warrenEnd|howlEnd|folkEnd)!=0)ExpireAllied();
-        if(haloEnabled || HaloLit || folkEnd!=0 && LanternActive)UpdateHalo();
+        if(lampEnabled || haloEnabled || HaloLit || folkEnd!=0 && LanternActive)UpdateHalo();
         TickGuildArmor(delta);
         TickConditions();
         // Even wild animals can carry magic. Test each effect's own state in
@@ -343,6 +344,12 @@ public sealed partial class OriginComp
     internal void OpenPlanner() => Find.WindowStack.Add(new ClassWindow(this));
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {
+        if(Caster.IsColonistPlayerControlled && Caster.Spawned){
+            if(WearingRune("Lamplight"))yield return LampCommand();
+            foreach(var release in SpellStorage.CurrentStore.Releases(Caster))yield return release;
+            foreach(var g in Discoveries.Commands(Caster))yield return g;
+            foreach(var g in MagicSupply.Carried(Caster))yield return g;
+        }
         foreach(var trans in TransmutationCommands())yield return trans;
         foreach(var order in Orders())yield return order;
         foreach(var command in AnimalCommands())yield return command;

@@ -1,0 +1,9 @@
+<LanguageData>
+  <RR_StudyExample.reportString>正在分析TargetA。</RR_StudyExample.reportString>
+  <RR_UseSupply.reportString>正在使用TargetA。</RR_UseSupply.reportString>
+  <RR_TuneWork.reportString>正在调校TargetA。</RR_TuneWork.reportString>
+  <RR_FieldAction.reportString>正在准备战地能力。</RR_FieldAction.reportString>
+  <RR_StoreSpell.reportString>正在将法术存入TargetA。</RR_StoreSpell.reportString>
+  <RR_ReleaseSpell.reportString>正在释放TargetB中的法术。</RR_ReleaseSpell.reportString>
+  <RR_Refit.reportString>正在改装TargetA。</RR_Refit.reportString>
+</LanguageData>

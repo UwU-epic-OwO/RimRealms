@@ -60,7 +60,10 @@ public sealed partial class OriginComp : ThingComp
         Scribe_Collections.Look(ref familyOrigins,"rrFamilyOrigins",LookMode.Value);
         Scribe_Values.Look(ref themeOverride,"rdSheetTheme",-1);
         ExposeAncestry();
+        Scribe_Values.Look(ref lampEnabled,"rrLampLit");
         ExposeConditions();
+        Scribe_Values.Look(ref healingReady,"rrHealingDoseReady");
+        Scribe_Values.Look(ref scrollFireReady,"rrFireScrollReady");
         ExposeScoreChoices();
         ExposeClass();
         Scribe_Values.Look(ref recordedBodyPool,"rrBodyVitality",0);

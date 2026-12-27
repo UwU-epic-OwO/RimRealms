@@ -90,6 +90,7 @@ public sealed partial class OriginComp
         foreach(var a in HeroActions())yield return a;
         foreach(var a in TechniqueActions())yield return a;
         foreach(var a in FinishMartialActions())yield return a;
+        foreach(var a in ArtificerActions())yield return a;
         foreach(var a in MartialActions())yield return a;
         foreach(var a in MartialMagicActions())yield return a;
         foreach(var a in SpellActions(true,tray))if(Prepared(a.Id))yield return a;
@@ -116,6 +117,7 @@ public sealed partial class OriginComp
         ExposeStyles();
         ExposeFeatTriggers();
         ExposeBarbarian();
+        ExposeArtificer();
         Scribe_Values.Look(ref reactionUntil,"rdReactionUntil");
         Scribe_Values.Look(ref rageLimit,"rdRageLimit");
         Scribe_Values.Look(ref deflectUntil,"rdDeflectUntil");

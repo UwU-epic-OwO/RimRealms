@@ -62,7 +62,7 @@ public sealed partial class Progression
         return ClassAt(1) switch {
             PathClass.Fighter or Barbarian=>i is 0 or 2, Monk or Ranger=>i is 0 or 1,
             Rogue=>i is 1 or 3, Bard=>i is 1 or 5, Sorcerer=>i is 2 or 5,
-            Druid or PathClass.Wizard=>i is 3 or 4, _=>i is 4 or 5
+            Artificer=>i is 2 or 3, Druid or PathClass.Wizard=>i is 3 or 4, _=>i is 4 or 5
         };
     }
     public static string[] Related(string name){
@@ -90,7 +90,7 @@ public sealed partial class Progression
     partial void ChangingSpellGrant(string key,string value);
     bool CanTakeFeat(string name)=>name=="Magic Initiate"?GrantedFeats.Count(f=>f==name)<3:!HasFeat(name);
     // Recall restores shared slots. Pact slots, innate spells and feat charges have separate ledgers.
-    internal bool HasSharedSlots=>Wizard>0 || Rank(Bard)+Rank(Cleric)+Rank(Druid)+Rank(Paladin)+Rank(Ranger)+Rank(Sorcerer)>0 ||
+    internal bool HasSharedSlots=>Wizard>0 || Rank(Bard)+Rank(Cleric)+Rank(Druid)+Rank(Paladin)+Rank(Ranger)+Rank(Artificer)+Rank(Sorcerer)>0 ||
         Subclass(PathClass.Fighter)=="Eldritch Knight" || Subclass(Rogue)=="Arcane Trickster";
     internal string[] AvailableBoons()=>ClassCatalog.Boons.Where(f=>f!="Boon of Spell Recall" || HasSharedSlots).ToArray();
     public IEnumerable<string> GrantKeys(){

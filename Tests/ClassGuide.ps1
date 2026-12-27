@@ -96,6 +96,7 @@ Write-GuideLine '| Superiority Dice | 4, then 5 at Fighter 7 and 6 at 15 | 6 hou
 Write-GuideLine '| Rage | 2, then 3 / 4 / 5 / 6 at Barbarian 3 / 6 / 12 / 17 | 6 hours |'
 Write-GuideLine '| Focus | Monk rank | 6 hours |'
 Write-GuideLine '| Lay on Hands | 5 per Paladin level | 24 hours per point |'
+Write-GuideLine '| Ingenuity | 2 at Artificer 3, then 3 / 4 / 5 / 6 at Artificer 7 / 11 / 15 / 19 | 6 hours per charge |'
 Write-GuideLine '| Healing Light | 1 + Warlock level | 24 hours per charge |'
 Write-GuideLine '| Warding Flare | WIS modifier, minimum 1 | 24 hours |'
 Write-GuideLine '| Bardic Inspiration | CHA modifier, minimum 1 | 24 hours, then 6 from Bard 5 |'
@@ -148,7 +149,7 @@ Write-GuideLine 'Ordinary spells have independent six-second cooldowns. Cancelin
 Write-GuideLine
 Write-GuideLine 'See [summoned allies](Guides/Companions.md#summoned-allies) for the class lists, ranks, focuses and work specialties of the five bound spirits.'
 Write-GuideLine ''
-Write-GuideLine 'Shared slots recover in 24 colony hours. [Long-term summons](Guides/Companions.md#long-term-summons) hold the slot until the creature leaves, then recovery begins. Due slots wait until the caster is awake, standing, at least 50% conscious and rested. Pawns without a Rest need skip the rest check. Add all Wizard, Sorcerer, Bard, Cleric and Druid ranks. Add half of each Ranger and Paladin rank total rounded up. For Eldritch Knight and Arcane Trickster add one third of each rank total rounded down, or rounded up when it is the only casting class. Warlocks have a separate pool of Pact slots with six-hour returns. Eligible spells use free features first, then Pact slots, then shared slots. Mystic Arcana each return in 24 hours.'
+Write-GuideLine 'Shared slots recover in 24 colony hours. [Long-term summons](Guides/Companions.md#long-term-summons) hold the slot until the creature leaves, then recovery begins. Due slots wait until the caster is awake, standing, at least 50% conscious and rested. Pawns without a Rest need skip the rest check. Add all Wizard, Sorcerer, Bard, Cleric and Druid ranks. Add half the ranks in each of Ranger, Paladin and Artificer, rounding each class up. For Eldritch Knight and Arcane Trickster add one third of each rank total rounded down, or rounded up when it is the only casting class. Warlocks have a separate pool of Pact slots with six-hour returns. Eligible spells use free features first, then Pact slots, then shared slots. Mystic Arcana each return in 24 hours.'
 Write-GuideLine
 Write-GuideLine '| Caster level | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |'
 Write-GuideLine '|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|'
@@ -328,7 +329,7 @@ foreach ($path in $paths) {
 }
 Write-GuideLine
 Write-GuideLine '_Generated from the mod catalog with Tests/ClassGuide.ps1._'
-if ($paths.Count -ne 12 -or $subCount -ne 70 -or !$decisionCount -or $reservedCount) { throw 'Incomplete class guide' }
+if ($paths.Count -ne 13 -or $subCount -ne 74 -or !$decisionCount -or $reservedCount) { throw 'Incomplete class guide' }
 foreach ($path in $paths) {
     $start = $lines.IndexOf("## $path")
     $end = $lines.IndexOf("### $([RimDND.ClassCatalog]::Options($path)[0])",$start)

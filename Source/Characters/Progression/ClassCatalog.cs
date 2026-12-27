@@ -18,7 +18,7 @@ public static partial class ClassCatalog
     static readonly Dictionary<PathClass,List<Feature>> features=new();
     static ClassCatalog()
     {
-        Martial(); MagicClasses(); ExpansionWizard(); ExpansionDivine(); ExpansionMartial(); ExpansionOccult(); Decisions(); RegisterFeats();
+        Martial(); MagicClasses(); ExpansionWizard(); ExpansionDivine(); ExpansionMartial(); ExpansionOccult(); ArtificerFeatures(); Decisions(); RegisterFeats();
     }
     public const string Improvement="Ability improvement";
     public static readonly List<string> Feats=new(), Boons=new();
@@ -155,9 +155,12 @@ public static partial class ClassCatalog
     }
     static void Hold(PathClass c,int rank,string name,string text)=>Add(c,rank,name,text);
     static void HoldSub(PathClass c,string sub,int rank,string name,string text)=>Sub(c,sub,rank,name,text);
-    public static string[] Options(PathClass c)=>options[c];
+    internal static bool BiotechAvailable=true;
+    public static string[] Options(PathClass c)=>c==Artificer && !BiotechAvailable?options[c].Take(3).ToArray():options[c];
+    internal static bool Allows(PathClass c,string name,bool restoring)=>(restoring?options[c]:Options(c)).Contains(name);
     public static IEnumerable<Feature> For(PathClass c,string sub)=>features[c].Where(f=>f.Subclass==""||f.Subclass==sub);
     public static int ExtraAt(PathClass c,string sub)=>c switch{
+        Artificer when sub is "Armorer" or "Battle Smith"=>5,
         Fighter or Monk or Barbarian or Paladin or Ranger=>5,
         Bard when sub=="Valor"=>6,
         Wizard when sub=="Bladesinger"=>6,
