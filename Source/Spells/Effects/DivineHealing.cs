@@ -134,7 +134,7 @@ public sealed partial class OriginComp
 
     internal void Mend(string id, Pawn target)=>MendInjury(id,target);
 
-    bool MendInjury(string id, Pawn target)
+    bool MendInjury(string id, Pawn target,int craft=0)
     {
         if (!CanMend(id, target)) return false;
         if (id == "spare")
@@ -146,7 +146,7 @@ public sealed partial class OriginComp
             return false;
         }
         if(id is "heal" or "massHeal")ClearRemedies(id,target);
-        bool healed = HealWounds(target, MendAmount(id));
+        bool healed = HealWounds(target, MendAmount(id)+craft);
         if (id != "regenerate") return healed;
         bool closedWound=healed;
         if (RegrowthPart(target) is BodyPartRecord part &&

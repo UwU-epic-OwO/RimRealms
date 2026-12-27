@@ -6,4 +6,7 @@
   <RR_StoreSpell.reportString>正在将法术存入TargetA。</RR_StoreSpell.reportString>
   <RR_ReleaseSpell.reportString>正在释放TargetB中的法术。</RR_ReleaseSpell.reportString>
   <RR_Refit.reportString>正在改装TargetA。</RR_Refit.reportString>
+  <RR_Service.reportString>正在维护TargetA。</RR_Service.reportString>
+  <RR_PrepareMech.reportString>正在为TargetA做检修准备。</RR_PrepareMech.reportString>
+  <RR_RepairWorn.reportString>正在修理TargetA穿戴的TargetC。</RR_RepairWorn.reportString>
 </LanguageData>

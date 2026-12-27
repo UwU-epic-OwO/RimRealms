@@ -187,4 +187,12 @@
   <JobDef><defName>RR_StoreSpell</defName><driverClass>RimDND.StorageDriver</driverClass><reportString>Storing a spell in TargetA.</reportString><suspendable>false</suspendable></JobDef>
   <JobDef><defName>RR_ReleaseSpell</defName><driverClass>RimDND.StorageDriver</driverClass><reportString>Releasing a spell from TargetB.</reportString><suspendable>false</suspendable></JobDef>
   <JobDef><defName>RR_Refit</defName><driverClass>RimDND.TuneDriver</driverClass><reportString>Refitting TargetA.</reportString><suspendable>false</suspendable></JobDef>
+  <WorkGiverDef>
+    <defName>RR_ServiceOrder</defName><label>service equipment</label><giverClass>RimDND.WorkGiver_Artifice</giverClass>
+    <workType>Crafting</workType><priorityInType>97</priorityInType><verb>service</verb><gerund>servicing</gerund>
+    <requiredCapacities><li>Manipulation</li></requiredCapacities>
+  </WorkGiverDef>
+  <JobDef><defName>RR_Service</defName><driverClass>RimDND.TuneDriver</driverClass><reportString>Servicing TargetA.</reportString><suspendable>false</suspendable></JobDef>
+  <JobDef><defName>RR_PrepareMech</defName><driverClass>RimDND.ArtificerRepairDriver</driverClass><reportString>Preparing TargetA for repair.</reportString><suspendable>false</suspendable></JobDef>
+  <JobDef><defName>RR_RepairWorn</defName><driverClass>RimDND.ArtificerRepairDriver</driverClass><reportString>Repairing TargetC on TargetA.</reportString><suspendable>false</suspendable></JobDef>
 </Defs>

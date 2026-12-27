@@ -83,6 +83,7 @@ public sealed partial class OriginComp
         // Ignite while plants and other flammable objects still exist. RimWorld burns
         // them over time; fire is not an instant extra damage roll bolted onto this loop.
         SpellIgnition.IgniteArea(id,cells,map,Caster);
+        int bonus=scroll?0:CraftBonus(id);
         int power=BlastDamage(id,rank),dc=scroll?13:SpellDC(id);
         var victims=cells.SelectMany(c=>c.GetThingList(map)).OfType<Pawn>()
             .Where(p=>!p.Dead && (scroll || !Sculpted(p))).Distinct().OrderBy(p=>p==Caster).ToArray();
@@ -91,7 +92,8 @@ public sealed partial class OriginComp
             if(!p.Spawned || p.Map!=map || p.Dead)continue;
             bool saved=scroll?p.GetComp<OriginComp>()?.RollSave(Caster.thingIDNumber,Caster.LabelShort,
                 Ability.DEX,dc,Pages[DivineIndex(id)].name,spell:true)==true:SpellSaved(id,p,false,dc);
-            int damage=SaveDamage(p,SaveAbility(id),power,saved);
+            int damage=SaveDamage(p,SaveAbility(id),power+bonus,saved);
+            if(damage>0)bonus=0;
             if(damage==0)continue;
             var wound=id switch{
                 "fireball" or "lightningBolt"=>DamageDefOf.Burn,

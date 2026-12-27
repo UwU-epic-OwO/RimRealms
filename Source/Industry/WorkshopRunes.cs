@@ -31,7 +31,13 @@ internal static class WorkshopRunes
         if(__instance.parent.def.defName=="PassiveCooler" && __instance.parent.GetComp<GuildEnchantment>()?.effect=="Rime")
             __0*=.8f;
         else if(__instance.parent.GetComp<WorkTune>() is {left:>0} tune)
-            __0*=tune.mode switch{Adjustment.Lean=>.8f,Adjustment.Draft=>1.4f,_=>1};
+        {
+            if(tune.mode==Adjustment.Barrel && __0>0 && tune.InstalledGun){
+                float wear=System.Math.Min(__0,tune.left-tune.fraction);
+                tune.FractionalUse(wear);
+                __0-=wear*.2f;
+            }else __0*=tune.mode switch{Adjustment.Lean=>.8f,Adjustment.Draft=>1.4f,_=>1};
+        }
     }
     static bool Guard(Pawn ___parent,int __0,float __1){
         if(__0<=0 || __1!=.17f || ___parent.equipment?.Primary?.GetComp<GuildEnchantment>() is not {effect:"SureGrip"} gear ||

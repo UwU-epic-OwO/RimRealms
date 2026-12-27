@@ -335,6 +335,7 @@ public sealed partial class OriginComp
             .Where(p=>(p==target || Friendly(p)) && InSight(target,p,Radius(id)) && InSight(Caster,p,Reach(id)+Radius(id)) && Eligible(id,p))
             .OrderByDescending(p=>p==target).ThenByDescending(p=>id=="bless"?0:MendPriority(p))
             .ThenBy(p=>p.Position.DistanceToSquared(target.Position)).Take(Limit(id)).ToArray();
+        int craft=CraftBonus(id,true);
         bool helpedOther=false,heard=false;
         foreach(var p in recipients){
             var c=p.GetComp<OriginComp>();
@@ -354,7 +355,10 @@ public sealed partial class OriginComp
                     MoteMaker.ThrowText(p.DrawPos,p.Map,DisplayText.Get("Treated "+label));
                     break;
                 default:
-                    if(MendInjury(id,p) && p!=Caster)helpedOther=true;
+                    if(MendInjury(id,p,craft)){
+                        craft=0;
+                        if(p!=Caster)helpedOther=true;
+                    }
                     break;
             }
             if(p==Caster)ShareCompanionSpell(id);

@@ -29,6 +29,7 @@ internal static class ExtendedCombat
         Angle=utility?.GetMethod("GetShotAngle",new[]{typeof(float),typeof(float),typeof(float),typeof(bool),typeof(float)});
     }
 
+    internal static bool Enabled=>Gun!=null;
     internal static bool FiresProjectile(Verb v)=>v is Verb_LaunchProjectile || Gun?.IsInstanceOfType(v)==true;
     internal static bool Loaded(Verb v)=>Gun?.IsInstanceOfType(v)!=true ||
         Magazine?.GetValue(v) is not object ammo || Empty?.GetValue(ammo) is not true;

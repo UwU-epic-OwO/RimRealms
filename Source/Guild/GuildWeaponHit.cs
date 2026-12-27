@@ -20,21 +20,23 @@ internal sealed class GuildWeaponHit
         internal ThingWithComps weapon;
         internal ThingDef stuff;
         internal string effect;
-        internal int level;
+        internal int level,jolt;
         internal bool magic;
         internal Adjustment turret;
         internal int remaining;
-        internal float rate;
+        internal float rate,physical;
         // Cosmetic caches only. The first frame after loading starts a fresh trail.
         internal Vector3 previous,direction;
         public void ExposeData(){
             Scribe_References.Look(ref weapon,"weapon");
             Scribe_Defs.Look(ref stuff,"stuff");
             Scribe_Values.Look(ref effect,"effect");
+            Scribe_Values.Look(ref jolt,"rrJoltStamp");
             Scribe_Values.Look(ref level,"level");
             Scribe_Values.Look(ref magic,"magic");
             Scribe_Values.Look(ref turret,"rrTurret");
             Scribe_Values.Look(ref remaining,"rrTurretUses");
+            Scribe_Values.Look(ref physical,"rrPhysical");
             Scribe_Values.Look(ref rate,"rrRate");
             if(Scribe.mode==LoadSaveMode.PostLoadInit && rate<=0)rate=Rate(weapon);
         }
@@ -48,6 +50,7 @@ internal sealed class GuildWeaponHit
     Pawn attacker,victim;
     GuildEnchantment gear;
     bool critical;
+    int stamp;
     float rate;
 
     static GuildWeaponHit(){
@@ -140,7 +143,8 @@ internal sealed class GuildWeaponHit
 
     static void DamageReport(StatDrawEntry __instance,StatRequest __0,ref string __result){
         if(__0.Thing is not ThingWithComps w || !w.def.IsWeapon ||
-           w.TryGetComp<GuildEnchantment>() is not { } gear || (gear.effect==null && gear.level<=0))return;
+           w.TryGetComp<GuildEnchantment>() is not { } gear ||
+           (gear.effect==null && gear.level<=0 && (w.GetComp<WorkTune>()?.Physical??0)==0))return;
         bool ranged=__instance.stat==null && __instance.LabelCap=="Damage".Translate().ToString().CapitalizeFirst();
         if(!ranged && (w.def.IsRangedWeapon || __instance.stat?.defName is not ("MeleeWeapon_AverageDPS" or "MeleeDamage" or "MeleeDamageAverage")))return;
         __result+=gear.DamageExplanation(ranged?__instance.ValueString:null);
@@ -216,6 +220,12 @@ internal sealed class GuildWeaponHit
             __result=Mathf.RoundToInt(__result*1.15f);
     }
     static void Capture(Thing __instance,Thing launcher,Thing equipment){
+        if(launcher is Building_TurretGun sighted && sighted.GetComp<WorkTune>() is {mode:Adjustment.Sights,left:>0} sights &&
+            !shots.TryGetValue(__instance,out _)){
+            shots.Add(__instance,new Shot{turret=sights.mode});
+            sights.Spend(1);
+            return;
+        }
         if(launcher is Building_TurretGun turret && __instance is Bullet && __instance.def.projectile.explosionRadius<=0 &&
             turret.GetComp<WorkTune>() is {mode:Adjustment.Overpressure,left:>0} gun && !shots.TryGetValue(__instance,out _)){
             shots.Add(__instance,new Shot{turret=gun.mode});
@@ -225,7 +235,7 @@ internal sealed class GuildWeaponHit
         if(__instance.def.defName=="Grenade_TurretPack" && launcher is Pawn wearer && !shots.TryGetValue(__instance,out _)){
             var pack=equipment?.def.defName=="Apparel_PackTurret"?equipment:
                 wearer.apparel?.WornApparel.FirstOrDefault(a=>a.def.defName=="Apparel_PackTurret");
-            if(pack?.TryGetComp<WorkTune>() is {mode:Adjustment.Housing or Adjustment.Overpressure,left:>0} setup){
+            if(pack?.TryGetComp<WorkTune>() is {mode:Adjustment.Housing or Adjustment.Overpressure or Adjustment.Sights or Adjustment.Cycle or Adjustment.PackLife,left:>0} setup){
                 shots.Add(__instance,new Shot{turret=setup.mode,remaining=setup.left});
                 setup.Spend(setup.left);
             }
@@ -236,6 +246,8 @@ internal sealed class GuildWeaponHit
         var gear=w.TryGetComp<GuildEnchantment>();
         bool magic=gear?.level>0 || !string.IsNullOrEmpty(gear?.effect) || MagicalDamage.IsMagicWeapon(p,w);
         shots.Add(__instance,new Shot{weapon=w,stuff=w.Stuff,effect=gear?.effect,level=gear?.level??0,
+            jolt=OriginComp.JoltSource(p)?.JoltStamp(w)??0,
+            physical=__instance is Bullet && p.equipment?.Primary==w?w.GetComp<WorkTune>()?.Physical??0:0,
             magic=magic,rate=Rate(w),previous=p.Spawned && (gear?.level>0 || gear?.effect!=null) &&
                 p.GetComp<OriginComp>()?.ShowMotion!=false ? p.Position.ToVector3Shifted() : default});
     }
@@ -252,13 +264,16 @@ internal sealed class GuildWeaponHit
         GuildEnchantment gear;
         bool magic;
         ThingDef stuff;
-        float rate=0;
+        int stamp;
+        float rate=0,physical=0;
         if(CombatConversions.GuildShot(victim,attacker,__0) is Thing projectile){
             if(!shots.TryGetValue(projectile,out var shot))return;
             gear=shot.effect==null && shot.level==0?null:new GuildEnchantment{parent=shot.weapon,effect=shot.effect,level=shot.level};
             stuff=shot.stuff;
             magic=shot.magic;
             rate=shot.rate;
+            physical=shot.physical;
+            stamp=shot.jolt;
         }else{
             var weapon=attacker.equipment?.Primary;
             if(__0.Def.isRanged || weapon?.def!=__0.Weapon || attacker.Map!=victim.Map ||
@@ -267,11 +282,14 @@ internal sealed class GuildWeaponHit
             magic=gear?.level>0 || !string.IsNullOrEmpty(gear?.effect) ||
                 weapon.def.defName is "RR_Cinder" or "RR_DawnOath" || MagicalDamage.IsMagicWeapon(attacker,weapon);
             stuff=weapon.Stuff;
+            stamp=OriginComp.JoltSource(attacker)?.JoltStamp(weapon)??0;
+            if(weapon.def.IsMeleeWeapon)physical=weapon.GetComp<WorkTune>()?.Physical??0;
         }
         // Even an ordinary, stuffless shot must override buffs gained during flight.
-        if(!magic && stuff==null && !__0.Def.isRanged && !__0.Weapon.IsRangedWeapon && attacker.GetComp<OriginComp>()?.JoltArmed!=true)return;
-        if(gear?.level>0)__0.SetAmount(__0.Amount*(1+.05f*gear.level));
-        __state=active=new GuildWeaponHit{attacker=attacker,victim=victim,gear=gear,rate=rate,previous=active,
+        if(physical==0 && !magic && stuff==null && !__0.Def.isRanged && !__0.Weapon.IsRangedWeapon && stamp==0)return;
+        float bonus=physical+.05f*(gear?.level??0);
+        if(bonus!=0)__0.SetAmount(__0.Amount*(1+bonus));
+        __state=active=new GuildWeaponHit{attacker=attacker,victim=victim,stamp=stamp,gear=gear,rate=rate,previous=active,
             scope=MagicalDamage.Impact(victim,attacker,__0.Def,magic,stuff)};
     }
 
@@ -279,7 +297,7 @@ internal sealed class GuildWeaponHit
         var x=__state;
         if(x==null || __result==null || __result.totalDamageDealt<=0 || __result.deflected ||
            x.victim.Dead || !x.victim.Spawned)return;
-        x.attacker.GetComp<OriginComp>()?.JoltHit(x.victim);
+        if(x.stamp>0)OriginComp.JoltSource(x.attacker)?.JoltHit(x.victim,x.stamp);
         if(x.gear==null || x.victim.Dead || !x.victim.Spawned)return;
         // Ember's damage is owned by RelicContact. Pure enhancement has no
         // secondary wound, so its feedback follows the physical hit directly.

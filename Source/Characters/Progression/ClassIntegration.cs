@@ -345,6 +345,7 @@ public sealed partial class OriginComp
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {
         if(Caster.IsColonistPlayerControlled && Caster.Spawned){
+            if(Caster.apparel!=null && FieldRepairs.Repair(Caster) is Gizmo gearRepair)yield return gearRepair;
             if(WearingRune("Lamplight"))yield return LampCommand();
             foreach(var release in SpellStorage.CurrentStore.Releases(Caster))yield return release;
             foreach(var g in Discoveries.Commands(Caster))yield return g;

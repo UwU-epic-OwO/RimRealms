@@ -99,9 +99,14 @@ public sealed class GuildEnchantment : ThingComp
     internal string DamageExplanation(string projectile){
         var lines=new List<string>();
         bool numeric=float.TryParse(projectile,out float amount) && amount>0;
+        float original=amount;
         if(level>0){
             amount*=1+.05f*level;
             lines.Add("RR_Gear_BonusDamage".Translate(level*5)+(numeric?" → "+amount.ToString("0.##"):""));
+        }
+        if(parent?.TryGetComp<WorkTune>() is WorkTune t && t.Physical!=0){
+            amount+=original*t.Physical;
+            lines.Add(WorkTune.Name(t.mode)+"  "+t.Physical.ToString("+0%;-0%")+(numeric?" → "+amount.ToString("0.##"):""));
         }
         if(effect!=null){
             string name=(ember?"RR_RuneEmberDamage":"RR_Gear_"+effect).Translate();

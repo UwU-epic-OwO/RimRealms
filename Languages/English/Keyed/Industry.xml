@@ -42,9 +42,9 @@
   <RR_AdjustEndurance>Endurance</RR_AdjustEndurance>
   <RR_AdjustEnduranceHelp>Mech operating energy use −15% for 120 working hours while controlled.</RR_AdjustEnduranceHelp>
   <RR_Mist>Restorative Mist</RR_Mist>
-  <RR_MistHelp>Heal 4 + INT modifier injury points on one ally within 8 cells. At level 9 a second nearby ally receives half. Costs one Ingenuity.</RR_MistHelp>
+  <RR_MistHelp>Heal 4 + INT modifier injury points on one ally within 8 cells. At level 9 a second nearby ally receives half. Costs one Ingenuity. At level 15 also tend the worst remaining bleed on the first patient.</RR_MistHelp>
   <RR_Brace>Brace</RR_Brace>
-  <RR_BraceHelp>Grant 8 + twice your INT modifier in temporary HP for 10 seconds. Requires torso apparel. Range 4. At level 9 you also gain half when protecting another ally. Costs one Ingenuity.</RR_BraceHelp>
+  <RR_BraceHelp>Grant 8 + twice your INT modifier in temporary HP for 10 seconds. Requires torso apparel. Range 4. At level 9 you also gain half when protecting another ally. Costs one Ingenuity. At level 15 up to three allies share protection, with half for secondary targets.</RR_BraceHelp>
   <RR_Discharge>Concussive Discharge</RR_Discharge>
   <RR_DischargeHelp>5-cell cone. Deal 6 + INT modifier thunder damage to everyone in the area and push 2 cells. A Constitution save halves damage and prevents the push. Costs one Ingenuity.</RR_DischargeHelp>
   <RR_FocusedBlast>Focused Discharge</RR_FocusedBlast>
@@ -124,7 +124,7 @@
   <RR_ReserveHelp>Spend this spell and your reaction to block up to 20 damage from a direct hostile hit of at least 15. {0}</RR_ReserveHelp>
   <RRText_Artificer_30>Enable the reaction to help a nearby ally pass a hostile spell save at the cost of one Ingenuity.</RRText_Artificer_30>
   <RRText_Artificer_31>Overpressure</RRText_Artificer_31>
-  <RRText_Artificer_32>Tune a mini-turret for +15% direct projectile damage for 120 launches.</RRText_Artificer_32>
+  <RRText_Artificer_32>Tune a compatible turret for +15% direct projectile damage for 120 launches.</RRText_Artificer_32>
   <RRText_Artificer_33>Spell-Storing Item</RRText_Artificer_33>
   <RRText_Artificer_34>Store one prepared spell in a weapon or garment for 24 hours. The wearer can release it once. At level 18 keep two items charged.</RRText_Artificer_34>
   <RRText_Artificer_35>Last Reserve</RRText_Artificer_35>
@@ -137,4 +137,142 @@
   <RRText_Artificer_38>Change a compatible adjustment for 250 work. Keep the same proportion of service.</RRText_Artificer_38>
   <RRText_Artificer_39>Masterwork</RRText_Artificer_39>
   <RRText_Artificer_40>Designate one new adjustment for repeated renewal at full cost.</RRText_Artificer_40>
+  <RR_Hospital>Hospital Priority</RR_Hospital>
+  <RR_HospitalHelp>Choose a tuned medicine bill set to Do until you have X. While below target, qualified crafters may renew it for 5 steel and 500 work. Requires an Alchemist 15. Only one lab per Alchemist.</RR_HospitalHelp>
+  <RR_PriorityInfo>Hospital priority · {0} until {1}</RR_PriorityInfo>
+  <RR_Crew>Fit the Crew</RR_Crew>
+  <RR_CrewHelp>Choose a type of clothing in storage. An Armorer 15 with Crafting enabled will fit each available, untuned garment for 5 cloth and 500 work. Worn or reserved pieces are skipped.</RR_CrewHelp>
+  <RR_BatteryService>Battery Service</RR_BatteryService>
+  <RR_BatteryServiceHelp>Select one or more installed turrets. An Artillerist 15 will tune each available gun separately for 5 steel and 500 work. Skips guns with active tuning.</RR_BatteryServiceHelp>
+  <RR_AtCharge>Service at Recharge</RR_AtCharge>
+  <RR_AtChargeHelp>While a controlled mech charges, a Battle Smith 15 may renew its expired tuning for 5 steel and 500 work. Charging never waits for the worker.</RR_AtChargeHelp>
+  <RR_CancelService>Cancel service</RR_CancelService>
+  <RR_CancelServiceHelp>Stop requesting work here. Keep all paid adjustments.</RR_CancelServiceHelp>
+  <RR_PendingService>Waiting for service · {0}</RR_PendingService>
+  <RR_ServiceQuote>{0} ×{1} · {2} {3} · {4} work</RR_ServiceQuote>
+  <RR_NoService>Check the specialist, active bills, permitted materials and unreserved targets.</RR_NoService>
+  <RR_InPlace>In-place Repair</RR_InPlace>
+  <RR_InPlaceHelp>An undrafted Armorer 5 with Crafting 4 repairs a worn piece by up to 20 HP, capped at 80%. Costs 3 cloth or steel and 300 work.</RR_InPlaceHelp>
+  <RR_RepairQuote>{0} · +{1} HP · 3 {2}</RR_RepairQuote>
+  <RR_NoRepairStock>Allow a reachable stack of 3 {0}.</RR_NoRepairStock>
+  <RR_PrepareRepair>Repair Preparation</RR_PrepareRepair>
+  <RR_PrepareRepairHelp>A Battle Smith 5 with Crafting 4 spends 250 work. The next authorized repair within 6 hours gains +25% mech repair speed.</RR_PrepareRepairHelp>
+  <RR_PreparedInfo>Prepared for repair · {0} left</RR_PreparedInfo>
+  <RR_CoverInfo>Covering Fire · {0} left</RR_CoverInfo>
+  <RR_AdjustSeams>Reinforced Seams</RR_AdjustSeams>
+  <RR_AdjustSeamsHelp>Routine apparel wear rate −30% for 15 worn days. Combat and fire damage are unchanged.</RR_AdjustSeamsHelp>
+  <RR_AdjustSharp>Sharp plates</RR_AdjustSharp>
+  <RR_AdjustSharpHelp>Sharp armor rating +10% on this garment for 15 worn days.</RR_AdjustSharpHelp>
+  <RR_AdjustBlunt>Blunt plates</RR_AdjustBlunt>
+  <RR_AdjustBluntHelp>Blunt armor rating +10% on this garment for 15 worn days.</RR_AdjustBluntHelp>
+  <RR_AdjustJoints>Articulated Joints</RR_AdjustJoints>
+  <RR_AdjustJointsHelp>Move speed penalty −25% on this armor for 15 worn days.</RR_AdjustJointsHelp>
+  <RR_AdjustFerment>Steady Fermentation</RR_AdjustFerment>
+  <RR_AdjustFermentHelp>Fermentation speed +20% at viable temperatures for 3 completed batches.</RR_AdjustFermentHelp>
+  <RR_AdjustBarrel>Barrel Care</RR_AdjustBarrel>
+  <RR_AdjustBarrelHelp>Barrel wear rate −20% for 120 normal wear units. No ammunition savings.</RR_AdjustBarrelHelp>
+  <RR_AdjustSights>Fine Sights</RR_AdjustSights>
+  <RR_AdjustSightsHelp>Turret accuracy +10% for 120 launches.</RR_AdjustSightsHelp>
+  <RR_AdjustStandby>Standby</RR_AdjustStandby>
+  <RR_AdjustStandbyHelp>Power consumption −40% while idle for 15 powered idle days.</RR_AdjustStandbyHelp>
+  <RR_AdjustCycle>Rapid Cycling</RR_AdjustCycle>
+  <RR_AdjustCycleHelp>Burst cooldown −15% for 40 bursts. Does not stack with Covering Fire.</RR_AdjustCycleHelp>
+  <RR_AdjustPackLife>Battery Life</RR_AdjustPackLife>
+  <RR_AdjustPackLifeHelp>Native battery life +50% for one turret pack deployment.</RR_AdjustPackLifeHelp>
+  <RR_AdjustCargo>Cargo Handling</RR_AdjustCargo>
+  <RR_AdjustCargoHelp>Carrying capacity +20% for 120 hours of hauling.</RR_AdjustCargoHelp>
+  <RR_AdjustBracing>Impact Bracing</RR_AdjustBracing>
+  <RR_AdjustBracingHelp>Direct weapon damage taken −10% on the first 200 points of incoming damage.</RR_AdjustBracingHelp>
+  <RR_AdjustOverdrive>Overdrive</RR_AdjustOverdrive>
+  <RR_AdjustOverdriveHelp>Work speed +25%, operating energy use +40% for 120 working hours.</RR_AdjustOverdriveHelp>
+  <RR_AdjustFastCharge>Fast Charge</RR_AdjustFastCharge>
+  <RR_AdjustFastChargeHelp>Charging speed +20%, active power consumption +25% for 120 charging hours. Waste scales with charge.</RR_AdjustFastChargeHelp>
+  <RR_AdjustInstruments>Fine Instruments</RR_AdjustInstruments>
+  <RR_AdjustInstrumentsHelp>Research speed +15% at this bench for 120 research hours.</RR_AdjustInstrumentsHelp>
+  <RR_AdjustEconomy>Economy</RR_AdjustEconomy>
+  <RR_AdjustEconomyHelp>Power consumption −25% for 15 powered days.</RR_AdjustEconomyHelp>
+  <RR_AdjustProduction>Production Run</RR_AdjustProduction>
+  <RR_AdjustProductionHelp>Work speed +15% across 20 single-product machining bills. Excludes dismantling and salvage.</RR_AdjustProductionHelp>
+  <RR_AdjustPrecision>Precision Assembly</RR_AdjustPrecision>
+  <RR_AdjustPrecisionHelp>Work speed +20% for 12 completions of a component or artificial body part recipe.</RR_AdjustPrecisionHelp>
+  <RR_AdjustAccess>Easy Access</RR_AdjustAccess>
+  <RR_AdjustAccessHelp>Sowing and harvesting speed +25% in this basin for 15 powered days.</RR_AdjustAccessHelp>
+  <RR_AdjustDeep>Deep Storage</RR_AdjustDeep>
+  <RR_AdjustDeepHelp>Capacity +25% for 12,000 Wd of accepted charge. Existing energy is retained on expiry.</RR_AdjustDeepHelp>
+  <RR_AdjustLeakage>Low Leakage</RR_AdjustLeakage>
+  <RR_AdjustLeakageHelp>Self-discharge rate −60% for 30 days containing charge.</RR_AdjustLeakageHelp>
+  <RR_AdjustDoor>Fast Opening</RR_AdjustDoor>
+  <RR_AdjustDoorHelp>Door opening speed +25% for 300 openings.</RR_AdjustDoorHelp>
+  <RR_AdjustSterile>Sterile Fittings</RR_AdjustSterile>
+  <RR_AdjustSterileHelp>Medical tend quality +5 percentage points for 12 treatments in this bed.</RR_AdjustSterileHelp>
+  <RR_AdjustSurgical>Surgical Setup</RR_AdjustSurgical>
+  <RR_AdjustSurgicalHelp>Medical operation speed +15% for 6 operations in this bed.</RR_AdjustSurgicalHelp>
+  <RR_AdjustAlign>Sight Alignment</RR_AdjustAlign>
+  <RR_AdjustAlignHelp>Medium and long range accuracy +10% for 120 firing cycles.</RR_AdjustAlignHelp>
+  <RR_AdjustSmooth>Smooth Action</RR_AdjustSmooth>
+  <RR_AdjustSmoothHelp>Ranged cooldown −12%, aiming delay +10% for 120 firing cycles.</RR_AdjustSmoothHelp>
+  <RR_AdjustHeavy>Heavy Shot</RR_AdjustHeavy>
+  <RR_AdjustHeavyHelp>Direct physical damage +10%, aiming delay +15% for 120 firing cycles.</RR_AdjustHeavyHelp>
+  <RR_AdjustQuick>Quick Return</RR_AdjustQuick>
+  <RR_AdjustQuickHelp>Melee cooldown −12%, direct physical damage −5% for 120 swings.</RR_AdjustQuickHelp>
+  <RR_AdjustWeighted>Weighted Head</RR_AdjustWeighted>
+  <RR_AdjustWeightedHelp>Direct physical damage +10%, melee cooldown +15% for 120 swings.</RR_AdjustWeightedHelp>
+  <RR_AdjustGuard>Defensive Guard</RR_AdjustGuard>
+  <RR_AdjustGuardHelp>Melee dodge chance +3 percentage points for 120 opposing swings.</RR_AdjustGuardHelp>
+  <RR_QuickService>Quick Service</RR_QuickService>
+  <RR_Pharmacist>Field Pharmacist</RR_Pharmacist>
+  <RR_Deploy>Field Deployment · housing</RR_Deploy>
+  <RR_DeployPower>Field Deployment · overpressure</RR_DeployPower>
+  <RR_DeployHelp>Place one tactical turret within 12 cells for up to one hour. Incoming damage −20%. Keep friendly pawns clear. Costs one Ingenuity and a rank 2 slot on deployment. Leaves no salvage.</RR_DeployHelp>
+  <RR_DeployPowerHelp>Place one tactical turret within 12 cells for up to one hour. Direct projectile damage +15%. Keep friendly pawns clear. Costs one Ingenuity and a rank 2 slot on deployment. Leaves no salvage.</RR_DeployPowerHelp>
+  <RR_DismissField>Dismiss turret</RR_DismissField>
+  <RR_FieldTime>Dismiss without salvage or refund. Time left {0}.</RR_FieldTime>
+  <RR_Relay>Relay · strike</RR_Relay>
+  <RR_RelayShield>Relay · shield</RR_RelayShield>
+  <RR_RelayHelp>Select a controlled combat mech within 8 cells. Stay in sight and range. Within 12 seconds its next damaging weapon hit can trigger your Arc Jolt for one Ingenuity.</RR_RelayHelp>
+  <RR_RelayShieldHelp>Select a controlled combat mech, then an ally, both within 8 cells. Its next damaging weapon hit in 12 seconds can trigger your Arc Jolt shield for one Ingenuity. At level 15 it also deals lightning damage.</RR_RelayShieldHelp>
+  <RR_CoverHelp>At level 15, the nearest active tuned turret within 8 cells gets −25% cooldown on its next burst within 10 seconds.</RR_CoverHelp>
+  <RR_SavantHint>First eligible target receives +{0} base damage or healing.</RR_SavantHint>
+  <RRText_Artificer_41>Field Pharmacist</RRText_Artificer_41>
+  <RRText_Artificer_42>Tend speed +33.3% when using medicine. Alchemical Savant adds your INT modifier to the first healing, acid or fire target of an Artificer spell.</RRText_Artificer_42>
+  <RRText_Artificer_43>In-place Repair</RRText_Artificer_43>
+  <RRText_Artificer_44>Select a wearer to repair a garment up to 80% durability for 3 cloth or steel. Tune sharp or blunt protection. Gain Extra Attack.</RRText_Artificer_44>
+  <RRText_Artificer_45>Quick Service</RRText_Artificer_45>
+  <RRText_Artificer_46>Turret repair and barrel service speed +42.9%. Arcane Firearm adds 2 + INT modifier to the first direct Artificer spell hit. Anomaly unlocks Field Deployment after Turret pack research.</RRText_Artificer_46>
+  <RRText_Artificer_47>Repair Preparation</RRText_Artificer_47>
+  <RRText_Artificer_48>Prepare a controlled mech for its next authorized repair, granting +25% repair speed. Tune hauling capacity or combat protection. Gain Extra Attack.</RRText_Artificer_48>
+  <RRText_Artificer_49>Reinforced Seams</RRText_Artificer_49>
+  <RRText_Artificer_50>Tune routine wear or ease an armor movement penalty. Brace also grants you half the protection when used on another ally.</RRText_Artificer_50>
+  <RRText_Artificer_51>Standby</RRText_Artificer_51>
+  <RRText_Artificer_52>Tune idle power consumption or burst cooldown. Focused Discharge targets one enemy within 12 cells.</RRText_Artificer_52>
+  <RRText_Artificer_53>Overdrive</RRText_Artificer_53>
+  <RRText_Artificer_54>Tune a work mech for +25% work speed and +40% working energy use, or accelerate charging. Relay Arc Jolt through a controlled combat mech within 8 cells.</RRText_Artificer_54>
+  <RRText_Artificer_55>Hospital Priority</RRText_Artificer_55>
+  <RRText_Artificer_56>Set one tuned medicine bill to renew below its stock target. Restorative Mist also tends one bleeding wound on the primary patient.</RRText_Artificer_56>
+  <RRText_Artificer_57>Fit the Crew</RRText_Artificer_57>
+  <RRText_Artificer_58>Select a tailoring bench to queue fittings by garment type. Brace can protect up to three allies.</RRText_Artificer_58>
+  <RRText_Artificer_59>Battery Service</RRText_Artificer_59>
+  <RRText_Artificer_60>Select installed turrets to queue individual adjustments. A discharge grants the nearest active tuned turret within 8 cells −25% cooldown for one burst.</RRText_Artificer_60>
+  <RRText_Artificer_61>Service at Recharge</RRText_Artificer_61>
+  <RRText_Artificer_62>Enable paid renewals on a recharger. Arc Jolt grants 10 + INT modifier temporary HP and deals the same lightning damage with one charge.</RRText_Artificer_62>
+  <RR_AdjustCompression>Compression</RR_AdjustCompression>
+  <RR_AdjustCompressionHelp>Cooling power +20%, active power consumption +15% for 120 active cooling hours.</RR_AdjustCompressionHelp>
+  <RR_AdjustEdge>Hardened Edge</RR_AdjustEdge>
+  <RR_AdjustEdgeHelp>Sharp melee armor penetration +10%, melee cooldown +10% for 120 swings.</RR_AdjustEdgeHelp>
+  <RR_AdjustReserve>Protected Reserve</RR_AdjustReserve>
+  <RR_AdjustReserveHelp>Withhold 20% of capacity from ordinary grid demand for 30 connected days. Toggle Release reserve to use it. Leakage and short circuits still consume energy.</RR_AdjustReserveHelp>
+  <RR_ReleaseReserve>Release reserve</RR_ReleaseReserve>
+  <RR_AdjustEmergency>Emergency Circulation</RR_AdjustEmergency>
+  <RR_AdjustEmergencyHelp>Spend 14 W extra for up to 2 hours of pump backup during grid shortages. A 70 W basin charges in 10 hours. Lasts 15 powered days. No light or solar flare protection.</RR_AdjustEmergencyHelp>
+  <RR_PumpInfo>Pump reserve · {0} h · {1}</RR_PumpInfo>
+  <RR_ChargingPump>charging</RR_ChargingPump>
+  <RR_FullPump>full</RR_FullPump>
+  <RR_UsingPump>supplying pumps</RR_UsingPump>
+  <RR_StoppedPump>inactive</RR_StoppedPump>
+  <RR_AdjustReload>Reload Drill</RR_AdjustReload>
+  <RR_AdjustReloadHelp>Magazine reload speed +20% for 30 completed reloads. Requires a compatible Combat Extended firearm.</RR_AdjustReloadHelp>
+  <RR_StandardTune>Base effect · {0}</RR_StandardTune>
+  <RR_JoltWeapon>Equip a weapon before arming a personal Arc Jolt.</RR_JoltWeapon>
+  <RR_FieldBusy>One deployed gun at a time. Dismiss it or wait for expiry.</RR_FieldBusy>
+  <RR_FieldSlot>Requires a rank 2 spell slot.</RR_FieldSlot>
 </LanguageData>

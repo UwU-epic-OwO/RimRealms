@@ -238,9 +238,10 @@ public sealed partial class OriginComp
     static bool StrikeNegated(string id)=>id is "tollDead" or "disintegrate" or "acidSplash" or "poisonSpray" or "sicknessRay" or "contagion";
     int StrikeCount(string id,int rank)=>id switch{"acidArrow"=>2,"magicMissile"=>rank+2,"eldritch"=>StrikeTier,_=>1};
     static float StrikePenetration(string id)=>id=="disintegrate"?.95f:.35f;
-    int StrikeImpactAmount(string id,int rank,bool saved,Pawn victim,bool secondary){
+    int StrikeImpactAmount(string id,int rank,bool saved,Pawn victim,bool secondary,int craft=0){
         if(saved && StrikeNegated(id))return 0;
         int amount=id=="tollDead" && victim!=null && victim.health.summaryHealth.SummaryHealthPercent<1f?16*StrikeTier:StrikeAmount(id,rank);
+        amount+=craft;
         if(secondary && id is "chromaticOrb" or "lightningArrow")amount/=2;
         if(id=="sorcerousBurst" && Rand.Chance(.125f))amount*=2;
         return StrikeNegated(id)?amount:SaveDamage(victim,StrikeSave(id),amount,saved);
@@ -313,6 +314,7 @@ public sealed partial class OriginComp
                     PracticeStrike(d,id,id=="prismSpray"?OrbType():selected,rank,dc);
             }
         }
+        int craft=pulse==0?CraftBonus(id):0;
         foreach(var q in targets.OrderBy(t=>t==Caster)){
             if(!q.Spawned || q.Map!=map || q.Dead || q.Downed && !hazardous && !manual)continue;
             string effect=id=="prismSpray"?OrbType():selected;
@@ -347,7 +349,8 @@ public sealed partial class OriginComp
                 continue;
             }
             bool weak=id=="divineWord" && c!=null && c.CurrentVitality<=50;
-            int amount=StrikeImpactAmount(id,rank,saved,q,q!=p);
+            int amount=StrikeImpactAmount(id,rank,saved,q,q!=p,craft);
+            if(amount>0)craft=0;
             if(amount==0 && saved)continue;
             int hits=StrikeCount(id,rank);
             for(int i=0;i<hits && q.Spawned && !q.Dead && (hazardous || manual || !q.Downed);i++){

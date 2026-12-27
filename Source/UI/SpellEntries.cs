@@ -79,12 +79,14 @@ public sealed partial class OriginComp
     internal string SpellProse(int index){
         var page=Pages[index];
         string id=page.id;
-        if(StrikeSpell(id))return StrikeProse(id);
+        int bonus=CraftBonus(id,MendAmount(id)>0);
+        var hint=bonus>0 && id!="bolt"?"\n"+"RR_SavantHint".Translate(bonus).ToString():"";
+        if(StrikeSpell(id))return StrikeProse(id)+hint;
         if(id=="mirror" && PathIs(PathClass.Wizard,14,"Illusion"))return "RR_FiveImages".Translate();
         if(id=="hand")return DisplayText.Get(page.detail).Replace("5",HandLimit.ToString());
         if(id=="misty" && CanCarryPassenger(id))return page.detail+" You may bring one adjacent ally.";
         if(id=="regenerate")return DisplayText.Get($"You immediately heal up to {MendAmount(id)} points of injury damage.")+" "+DisplayText.Get(page.detail);
-        string prose=DisplayText.Get(page.detail);
+        string prose=DisplayText.Get(page.detail)+(MendAmount(id)>0 || id is "shatter" or "fireball" or "thunderwave"?hint:"");
         if(MendAmount(id)>0)return prose+" "+(id is "massCure" or "massWord" or "massHeal" or "lifePrayer"?"RR_MendGroup":"RR_MendOne").Translate(MendAmount(id));
         return prose+(id switch{
             "bolt"=>" "+"RR_BoltHit".Translate(SpellDamage(false)),

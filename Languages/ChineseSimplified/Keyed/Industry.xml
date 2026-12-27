@@ -42,9 +42,9 @@
   <RR_AdjustEndurance>持久运转</RR_AdjustEndurance>
   <RR_AdjustEnduranceHelp>受控机械体工作能耗 −15%，基础持续 120 个工作小时。</RR_AdjustEnduranceHelp>
   <RR_Mist>复苏迷雾</RR_Mist>
-  <RR_MistHelp>治疗 8 格内一名友军的 4 + 智力调整值点伤势。9 级后附近另一名友军获得一半治疗。消耗 1 点巧思。</RR_MistHelp>
+  <RR_MistHelp>治疗 8 格内一名友军的 4 + 智力调整值点伤势。9 级后附近另一名友军获得一半治疗。消耗 1 点巧思。15 级后还会包扎主要患者剩余出血最严重的伤口。</RR_MistHelp>
   <RR_Brace>防护支援</RR_Brace>
-  <RR_BraceHelp>使穿着躯干衣物的友军获得 8 + 两倍智力调整值的临时生命值，持续 10 秒。射程 4 格。9 级后保护他人时自己也获得一半护盾。消耗 1 点巧思。</RR_BraceHelp>
+  <RR_BraceHelp>使穿着躯干衣物的友军获得 8 + 两倍智力调整值的临时生命值，持续 10 秒。射程 4 格。9 级后保护他人时自己也获得一半护盾。消耗 1 点巧思。15 级后最多保护三人，次要目标获得一半护盾。</RR_BraceHelp>
   <RR_Discharge>震荡冲击</RR_Discharge>
   <RR_DischargeHelp>对 5 格锥形范围内所有人造成 6 + 智力调整值点雷鸣伤害，推开 2 格。体质豁免成功则伤害减半且不会被推开。消耗 1 点巧思。</RR_DischargeHelp>
   <RR_FocusedBlast>聚焦冲击</RR_FocusedBlast>
@@ -124,7 +124,7 @@
   <RR_ReserveHelp>敌人直接命中造成至少 15 点伤害时，消耗该法术和反应，最多抵消 20 点伤害。{0}</RR_ReserveHelp>
   <RRText_Artificer_30>开启反应后，可消耗 1 点巧思帮助附近友军通过敌方法术豁免。</RRText_Artificer_30>
   <RRText_Artificer_31>增压</RRText_Artificer_31>
-  <RRText_Artificer_32>调校小型炮塔，直射弹伤害 +15%，基础持续 120 发。</RRText_Artificer_32>
+  <RRText_Artificer_32>调校兼容炮塔，直射弹伤害 +15%，基础持续 120 发。</RRText_Artificer_32>
   <RRText_Artificer_33>储法物品</RRText_Artificer_33>
   <RRText_Artificer_34>可将一个准备好的法术存入武器或衣物，持续 24 小时，装备者可以释放一次。18 级后可同时储存于两件物品。</RRText_Artificer_34>
   <RRText_Artificer_35>最后储备</RRText_Artificer_35>
@@ -137,4 +137,142 @@
   <RRText_Artificer_38>消耗 250 工作量更换兼容的调校，按比例保留剩余用量。</RRText_Artificer_38>
   <RRText_Artificer_39>杰作</RRText_Artificer_39>
   <RRText_Artificer_40>选定一项新调校，允许反复全价续期。</RRText_Artificer_40>
+  <RR_Hospital>医疗优先</RR_Hospital>
+  <RR_HospitalHelp>选择已调校且设为「制作至指定数量」的医药清单。库存不足时，合格工匠可用 5 份钢铁和 500 工作量续期。每名 15 级炼金师只能指定一个制药台。</RR_HospitalHelp>
+  <RR_PriorityInfo>医疗优先 · {0}至 {1}</RR_PriorityInfo>
+  <RR_Crew>批量整装</RR_Crew>
+  <RR_CrewHelp>选择库存中的一种衣物。启用手工的 15 级装甲师会逐件调校可用衣物，每件需要 5 份布料和 500 工作量。跳过已穿戴、已调校或已被预留的衣物。</RR_CrewHelp>
+  <RR_BatteryService>炮群维护</RR_BatteryService>
+  <RR_BatteryServiceHelp>选中一座或多座已安装炮塔。15 级炮术师会逐台调校可用炮塔，每台需要 5 份钢铁和 500 工作量。跳过仍有调校效果的炮塔。</RR_BatteryServiceHelp>
+  <RR_AtCharge>充电时维护</RR_AtCharge>
+  <RR_AtChargeHelp>受控机械族充电时，15 级战地铁匠可用 5 份钢铁和 500 工作量为失效的调校续期。充电无需等待工人。</RR_AtChargeHelp>
+  <RR_CancelService>取消维护</RR_CancelService>
+  <RR_CancelServiceHelp>停止此处的维护请求，保留已支付的调校。</RR_CancelServiceHelp>
+  <RR_PendingService>等待维护 · {0}</RR_PendingService>
+  <RR_ServiceQuote>{0} ×{1} · {2} 份{3} · {4} 工作量</RR_ServiceQuote>
+  <RR_NoService>请检查专精、可用清单、允许使用的材料和未被预留的目标。</RR_NoService>
+  <RR_InPlace>就地修理</RR_InPlace>
+  <RR_InPlaceHelp>未征召且手工达到 4 级的 5 级装甲师可修理穿戴中的装备，最多恢复 20 点耐久，最高修至 80%。消耗 3 份布料或钢铁和 300 工作量。</RR_InPlaceHelp>
+  <RR_RepairQuote>{0} · +{1} 耐久 · 3 份{2}</RR_RepairQuote>
+  <RR_NoRepairStock>需要一堆可取用的{0}，至少 3 份。</RR_NoRepairStock>
+  <RR_PrepareRepair>检修准备</RR_PrepareRepair>
+  <RR_PrepareRepairHelp>手工达到 4 级的 5 级战地铁匠花费 250 工作量后，6 小时内下次获准的机械族修理速度 +25%。</RR_PrepareRepairHelp>
+  <RR_PreparedInfo>检修就绪 · 剩余 {0}</RR_PreparedInfo>
+  <RR_CoverInfo>掩护射击 · 剩余 {0}</RR_CoverInfo>
+  <RR_AdjustSeams>加固缝线</RR_AdjustSeams>
+  <RR_AdjustSeamsHelp>日常穿着损耗率 −30%，基础持续 15 个穿戴日。不影响战斗和火焰伤害。</RR_AdjustSeamsHelp>
+  <RR_AdjustSharp>防锐衬板</RR_AdjustSharp>
+  <RR_AdjustSharpHelp>此衣物的利器护甲值 +10%，基础持续 15 个穿戴日。</RR_AdjustSharpHelp>
+  <RR_AdjustBlunt>抗钝衬板</RR_AdjustBlunt>
+  <RR_AdjustBluntHelp>此衣物的钝器护甲值 +10%，基础持续 15 个穿戴日。</RR_AdjustBluntHelp>
+  <RR_AdjustJoints>活动关节</RR_AdjustJoints>
+  <RR_AdjustJointsHelp>此护甲的移动速度惩罚 −25%，基础持续 15 个穿戴日。</RR_AdjustJointsHelp>
+  <RR_AdjustFerment>稳定发酵</RR_AdjustFerment>
+  <RR_AdjustFermentHelp>适温下发酵速度 +20%，基础持续 3 批。</RR_AdjustFermentHelp>
+  <RR_AdjustBarrel>炮管养护</RR_AdjustBarrel>
+  <RR_AdjustBarrelHelp>炮管磨损率 −20%，基础可承受 120 单位的正常磨损。不节省弹药。</RR_AdjustBarrelHelp>
+  <RR_AdjustSights>精密瞄具</RR_AdjustSights>
+  <RR_AdjustSightsHelp>炮塔射击精度 +10%，基础持续 120 发。</RR_AdjustSightsHelp>
+  <RR_AdjustStandby>待机</RR_AdjustStandby>
+  <RR_AdjustStandbyHelp>空闲时耗电量 −40%，基础持续 15 个通电待机日。</RR_AdjustStandbyHelp>
+  <RR_AdjustCycle>快速循环</RR_AdjustCycle>
+  <RR_AdjustCycleHelp>连射冷却时间 −15%，基础持续 40 轮。不与掩护射击叠加。</RR_AdjustCycleHelp>
+  <RR_AdjustPackLife>延长续航</RR_AdjustPackLife>
+  <RR_AdjustPackLifeHelp>炮塔背包部署后电池续航 +50%，限一次部署。</RR_AdjustPackLifeHelp>
+  <RR_AdjustCargo>货物搬运</RR_AdjustCargo>
+  <RR_AdjustCargoHelp>搬运能力 +20%，基础持续 120 个搬运小时。</RR_AdjustCargoHelp>
+  <RR_AdjustBracing>抗冲击支架</RR_AdjustBracing>
+  <RR_AdjustBracingHelp>直接武器伤害承伤系数 −10%，基础作用于前 200 点伤害。</RR_AdjustBracingHelp>
+  <RR_AdjustOverdrive>超频</RR_AdjustOverdrive>
+  <RR_AdjustOverdriveHelp>工作速度 +25%，运转能耗 +40%，基础持续 120 个工作小时。</RR_AdjustOverdriveHelp>
+  <RR_AdjustFastCharge>快速充电</RR_AdjustFastCharge>
+  <RR_AdjustFastChargeHelp>充电速度 +20%，充电时耗电量 +25%，基础持续 120 个充电小时。废料随充电量增长。</RR_AdjustFastChargeHelp>
+  <RR_AdjustInstruments>精密仪器</RR_AdjustInstruments>
+  <RR_AdjustInstrumentsHelp>在此研究台研究速度 +15%，基础持续 120 个研究小时。</RR_AdjustInstrumentsHelp>
+  <RR_AdjustEconomy>节能</RR_AdjustEconomy>
+  <RR_AdjustEconomyHelp>耗电量 −25%，基础持续 15 个通电日。</RR_AdjustEconomyHelp>
+  <RR_AdjustProduction>批量生产</RR_AdjustProduction>
+  <RR_AdjustProductionHelp>机加工单件产品的工作速度 +15%，基础持续 20 次。不含拆解和回收。</RR_AdjustProductionHelp>
+  <RR_AdjustPrecision>精密装配</RR_AdjustPrecision>
+  <RR_AdjustPrecisionHelp>选定零部件或人工身体部件配方的工作速度 +20%，基础持续 12 次。</RR_AdjustPrecisionHelp>
+  <RR_AdjustAccess>便捷作业</RR_AdjustAccess>
+  <RR_AdjustAccessHelp>此水栽培盆内播种与收获速度 +25%，基础持续 15 个通电日。</RR_AdjustAccessHelp>
+  <RR_AdjustDeep>深度储能</RR_AdjustDeep>
+  <RR_AdjustDeepHelp>容量 +25%，基础累计充入 12000 Wd 后失效。失效后保留已有电量。</RR_AdjustDeepHelp>
+  <RR_AdjustLeakage>低漏电</RR_AdjustLeakage>
+  <RR_AdjustLeakageHelp>自放电速率 −60%，基础持续 30 个有电日。</RR_AdjustLeakageHelp>
+  <RR_AdjustDoor>快速开门</RR_AdjustDoor>
+  <RR_AdjustDoorHelp>开门速度 +25%，基础持续 300 次。</RR_AdjustDoorHelp>
+  <RR_AdjustSterile>无菌配件</RR_AdjustSterile>
+  <RR_AdjustSterileHelp>病床治疗质量提高 5 个百分点，基础持续 12 次。</RR_AdjustSterileHelp>
+  <RR_AdjustSurgical>手术准备</RR_AdjustSurgical>
+  <RR_AdjustSurgicalHelp>此病床手术速度 +15%，基础持续 6 次。</RR_AdjustSurgicalHelp>
+  <RR_AdjustAlign>瞄具校准</RR_AdjustAlign>
+  <RR_AdjustAlignHelp>中远距离精度 +10%，基础持续 120 轮射击。</RR_AdjustAlignHelp>
+  <RR_AdjustSmooth>顺畅枪机</RR_AdjustSmooth>
+  <RR_AdjustSmoothHelp>远程冷却 −12%，瞄准延迟 +10%，基础持续 120 轮射击。</RR_AdjustSmoothHelp>
+  <RR_AdjustHeavy>重弹射击</RR_AdjustHeavy>
+  <RR_AdjustHeavyHelp>直接物理伤害 +10%，瞄准延迟 +15%，基础持续 120 轮射击。</RR_AdjustHeavyHelp>
+  <RR_AdjustQuick>快速收势</RR_AdjustQuick>
+  <RR_AdjustQuickHelp>近战冷却 −12%，直接物理伤害 −5%，基础持续 120 次挥击。</RR_AdjustQuickHelp>
+  <RR_AdjustWeighted>加重武器头</RR_AdjustWeighted>
+  <RR_AdjustWeightedHelp>直接物理伤害 +10%，近战冷却 +15%，基础持续 120 次挥击。</RR_AdjustWeightedHelp>
+  <RR_AdjustGuard>防御护手</RR_AdjustGuard>
+  <RR_AdjustGuardHelp>近战闪避率提高 3 个百分点，基础持续 120 次敌方挥击。</RR_AdjustGuardHelp>
+  <RR_QuickService>快速维护</RR_QuickService>
+  <RR_Pharmacist>战地药师</RR_Pharmacist>
+  <RR_Deploy>战地部署 · 加固</RR_Deploy>
+  <RR_DeployPower>战地部署 · 超压</RR_DeployPower>
+  <RR_DeployHelp>在12格内放置一座战术炮塔，最多持续1小时。受到的伤害降低20%。注意友军误伤。部署成功时消耗1次巧思和1个二环法术位。不会留下残骸。</RR_DeployHelp>
+  <RR_DeployPowerHelp>在12格内放置一座战术炮塔，最多持续1小时。直接射击伤害提高15%。注意友军误伤。部署成功时消耗1次巧思和1个二环法术位。不会留下残骸。</RR_DeployPowerHelp>
+  <RR_DismissField>撤除炮塔</RR_DismissField>
+  <RR_FieldTime>撤除炮塔，不返还材料或消耗。剩余时间 {0}。</RR_FieldTime>
+  <RR_Relay>中继 · 打击</RR_Relay>
+  <RR_RelayShield>中继 · 护盾</RR_RelayShield>
+  <RR_RelayHelp>选择8格内受控的战斗机械族，并保持视线和距离。12秒内它下一次造成伤害的武器攻击可消耗你1次巧思，触发电弧脉冲。</RR_RelayHelp>
+  <RR_RelayShieldHelp>先选择受控战斗机械族，再选择友军，均需在8格内。12秒内机械族下一次造成伤害的武器攻击可消耗你1次巧思，触发电弧护盾。15级时还会造成闪电伤害。</RR_RelayShieldHelp>
+  <RR_CoverHelp>15级时，8格内最近的已调校且可工作的炮塔在10秒内下一轮射击的冷却时间缩短25%。</RR_CoverHelp>
+  <RR_SavantHint>首个符合条件的目标额外受到{0}点基础伤害或治疗。</RR_SavantHint>
+  <RRText_Artificer_41>战地药师</RRText_Artificer_41>
+  <RRText_Artificer_42>使用药品时包扎速度提高33.3%。炼金专才使奇械师法术的首个治疗、强酸或火焰目标额外受到等于智力调整值的治疗或伤害。</RRText_Artificer_42>
+  <RRText_Artificer_43>就地修理</RRText_Artificer_43>
+  <RRText_Artificer_44>选择穿戴者，消耗3份布或钢铁将衣物修复至最高80%耐久。可调校锐器或钝器防护，并获得额外攻击。</RRText_Artificer_44>
+  <RRText_Artificer_45>快速维护</RRText_Artificer_45>
+  <RRText_Artificer_46>炮塔维修与炮管维护速度提高42.9%。奥术火器为奇械师法术首次直接命中增加2加智力调整值的伤害。启用异常并完成炮塔背包研究后可战地部署。</RRText_Artificer_46>
+  <RRText_Artificer_47>检修准备</RRText_Artificer_47>
+  <RRText_Artificer_48>为受控机械族的下一次授权维修做准备，使维修速度提高25%。可调校搬运能力或战斗防护，并获得额外攻击。</RRText_Artificer_48>
+  <RRText_Artificer_49>加固缝线</RRText_Artificer_49>
+  <RRText_Artificer_50>调校日常磨损或降低护甲移速惩罚。为其他友军施加防护时，自己也获得一半的防护。</RRText_Artificer_50>
+  <RRText_Artificer_51>待机</RRText_Artificer_51>
+  <RRText_Artificer_52>调校待机耗电或连射冷却。聚焦轰击可瞄准12格内的一个敌人。</RRText_Artificer_52>
+  <RRText_Artificer_53>超频</RRText_Artificer_53>
+  <RRText_Artificer_54>调校工作机械族，使其工作速度提高25%，工作能耗提高40%，也可调校充电速度。8格内的受控战斗机械族可中继电弧脉冲。</RRText_Artificer_54>
+  <RRText_Artificer_55>医疗优先</RRText_Artificer_55>
+  <RRText_Artificer_56>指定一项已调校的药品清单，库存不足时自动安排续调。恢复喷雾还会包扎主要患者的一处出血伤口。</RRText_Artificer_56>
+  <RRText_Artificer_57>批量整装</RRText_Artificer_57>
+  <RRText_Artificer_58>选择裁缝台，按衣物类型安排适配工作。防护最多可保护三名友军。</RRText_Artificer_58>
+  <RRText_Artificer_59>炮群维护</RRText_Artificer_59>
+  <RRText_Artificer_60>选择已安装的炮塔，逐座安排调校。轰击使8格内最近的已调校且可工作的炮塔下一轮射击的冷却缩短25%。</RRText_Artificer_60>
+  <RRText_Artificer_61>充电时维护</RRText_Artificer_61>
+  <RRText_Artificer_62>在充电站启用付费续调。电弧脉冲消耗1次巧思即可同时提供10加智力调整值的临时生命值，并造成等量闪电伤害。</RRText_Artificer_62>
+  <RR_AdjustCompression>压缩制冷</RR_AdjustCompression>
+  <RR_AdjustCompressionHelp>制冷功率提高20%，工作耗电提高15%，持续120个制冷小时。</RR_AdjustCompressionHelp>
+  <RR_AdjustEdge>淬硬锋刃</RR_AdjustEdge>
+  <RR_AdjustEdgeHelp>锐器近战穿甲提高10%，近战冷却时间增加10%，持续120次挥击。</RR_AdjustEdgeHelp>
+  <RR_AdjustReserve>应急储电</RR_AdjustReserve>
+  <RR_AdjustReserveHelp>接入电网的30天内，保留20%容量，不用于日常供电。开启「释放储电」即可动用。自放电与短路仍会消耗电量。</RR_AdjustReserveHelp>
+  <RR_ReleaseReserve>释放储电</RR_ReleaseReserve>
+  <RR_AdjustEmergency>应急循环</RR_AdjustEmergency>
+  <RR_AdjustEmergencyHelp>额外消耗14瓦，为缺电时的水泵提供最多2小时备用电力。70瓦水栽培盆需要10小时充满。持续15个通电日。不提供光照，太阳耀斑期间无效。</RR_AdjustEmergencyHelp>
+  <RR_PumpInfo>水泵备用电力 · {0} 小时 · {1}</RR_PumpInfo>
+  <RR_ChargingPump>充电中</RR_ChargingPump>
+  <RR_FullPump>已充满</RR_FullPump>
+  <RR_UsingPump>水泵供电中</RR_UsingPump>
+  <RR_StoppedPump>未工作</RR_StoppedPump>
+  <RR_AdjustReload>装填训练</RR_AdjustReload>
+  <RR_AdjustReloadHelp>弹匣装填速度提高20%，持续30次成功装填。需要兼容的 Combat Extended 枪械。</RR_AdjustReloadHelp>
+  <RR_StandardTune>基础效果 · {0}</RR_StandardTune>
+  <RR_JoltWeapon>自身使用电弧脉冲前请先装备武器。</RR_JoltWeapon>
+  <RR_FieldBusy>只能同时部署一座炮塔。请先撤除或等待到期。</RR_FieldBusy>
+  <RR_FieldSlot>需要一个二环法术位。</RR_FieldSlot>
 </LanguageData>

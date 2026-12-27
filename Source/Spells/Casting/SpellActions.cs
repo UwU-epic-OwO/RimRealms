@@ -45,7 +45,7 @@ public sealed partial class OriginComp
         int score = Read()?.Scores[UseCharisma ? 5 : 3] ?? 10;
         if(LineageSpell("bolt") || Initiated("bolt"))score=10+2*SpellCastingMod("bolt");
         int dice = Build.Level switch { >=17=>4, >=11=>3, >=5=>2, _=>1 };
-        return Math.Max(1,16 + (int)Math.Floor((score-10)/2d) + 8*(dice-1)) + EvocationBonus;
+        return Math.Max(1,16 + (int)Math.Floor((score-10)/2d) + 8*(dice-1)) + EvocationBonus + CraftBonus("bolt");
     }
 
     internal void EndConcentration()

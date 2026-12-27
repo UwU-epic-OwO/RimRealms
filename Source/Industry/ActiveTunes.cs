@@ -26,9 +26,16 @@ public sealed class ActiveTunes : GameComponent
             var t=active[i];
             var tune=t?.TryGetComp<WorkTune>();
             if(tune==null || t.Destroyed || !tune.Timed || tune.left==0){active.RemoveAt(i);continue;}
-            if(tune.Power && t.Spawned && t.TryGetComp<CompPowerTrader>() is { PowerOn:true } power &&
+            if(tune.mode==Adjustment.Reserve && t.Spawned && t.TryGetComp<CompPowerBattery>()?.PowerNet!=null)tune.Spend(250);
+            else if(tune.mode==Adjustment.Compression && t.Spawned && tune.Compressing &&
+                t.TryGetComp<CompPowerTrader>()?.PowerOn==true)tune.Spend(250);
+            else if(tune.mode==Adjustment.Standby && tune.IdleGun)tune.Spend(250);
+            else if(tune.mode==Adjustment.Instruments && t.Spawned && t.Map.mapPawns.FreeColonistsSpawned.Any(q=>
+                q.CurJobDef==JobDefOf.Research && q.CurJob.targetA.Thing==t && !q.pather.Moving))tune.Spend(250);
+            else if(tune.Power && t.Spawned && t.TryGetComp<CompPowerTrader>() is { PowerOn:true } power &&
                 power.PowerOutput!=0)tune.Spend(250);
-            else if(t is Apparel a && a.Wearer is {Dead:false} || t is Pawn p && Working(p))tune.Spend(250);
+            else if(t is Apparel a && a.Wearer is {Dead:false} || t is Pawn p && Working(p) &&
+                (tune.mode==Adjustment.Cargo?WorkTune.Hauling(p):WorkTune.Productive(p)))tune.Spend(250);
         }
     }
 }
@@ -54,8 +61,8 @@ internal static class TuneHooks
         bench?.TryGetComp<WorkTune>()?.Finish(__instance.recipe);
     }
     static void Drain(Pawn ___pawn,ref float __result){
-        if(__result>0 && ___pawn?.GetComp<WorkTune>() is {mode:Adjustment.Endurance,left:>0} && ActiveTunes.Working(___pawn))
-            __result*=.85f;
+        if(__result>0 && ___pawn?.GetComp<WorkTune>() is {left:>0} tune && WorkTune.Productive(___pawn))
+            __result*=tune.mode switch{Adjustment.Endurance=>.85f,Adjustment.Overdrive=>1.4f,_=>1};
     }
 }
 
@@ -77,7 +84,10 @@ public sealed class TuneStat : StatPart
         }
         if(parentStat==StatDefOf.AimingDelayFactor){
             mode=Adjustment.Shoulder;
-            return p.equipment?.Primary?.GetComp<WorkTune>() is {mode:Adjustment.Shoulder,left:>0}?.85f:0;
+            var item=p.equipment?.Primary?.GetComp<WorkTune>();
+            if(item?.Works!=true)return 0;
+            mode=item.mode;
+            return mode switch{Adjustment.Shoulder=>.85f,Adjustment.Heavy=>1.15f,Adjustment.Smooth=>1.1f,_=>0};
         }
         var bill=p.CurJob?.bill;
         if(bill?.recipe?.workSpeedStat!=parentStat || bill.billStack?.billGiver is not Thing bench)return 0;
