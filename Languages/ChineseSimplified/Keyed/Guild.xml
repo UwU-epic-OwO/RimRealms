@@ -24,7 +24,16 @@
   <RR_GuildRules>接下委托后，你有 18 天时间完成任务并让至少一名幸存队员返回基地。胜利前撤退视为失败。</RR_GuildRules>
   <RR_ContractPay>{0} 白银     •     声望和好感度各 +{1}</RR_ContractPay>
   <RR_Prizes>领取报酬时可任选一件魔法物品。</RR_Prizes>
-  <RR_Promoted>公会已升至二阶，解锁灰烬档案官委托。声望达到 20 时可接取「第二场葬礼」。</RR_Promoted>
+  <RR_Promoted>公会已升至二阶，解锁「灰烬档案官」和「断炉绝饷」。声望达到 20 时可接取「第二场葬礼」。</RR_Promoted>
+  <RR_Warg>空谷狼嚎</RR_Warg>
+  <RR_WargTerms>赶牲口的人说，一声狼嚎竟震落了牦牛身上的挽具。三头座狼正在小道上猎食。公会将这次狩猎评为 {0} 级。\n\n击倒或杀死狼王「空喉」。在嚎叫命中前走出红圈，或击晕狼王。若受到嚎叫伤害，移动速度会降低两秒。</RR_WargTerms>
+  <RR_WargName>空喉</RR_WargName>
+  <RR_WargArrival>「{0}」是狼王。击倒或杀死它即可完成狩猎。赶在嚎叫命中前走出红圈。</RR_WargArrival>
+  <RR_HowlIncoming>狼嚎！</RR_HowlIncoming>
+  <RR_Sabotage>断炉绝饷</RR_Sabotage>
+  <RR_SabotageTerms>掠夺者正在地下铸造厂为下一批袭击者打造武器。守卫补给的是一名战士和一名游侠，均为 {0} 级。\n\n攻击并摧毁东西两翼的敌方补给站，每侧各一座。可以绕过守卫。完成后从发光的楼梯返回。</RR_SabotageTerms>
+  <RR_SabotageArrival>摧毁铸造厂内的两座补给站。中央大厅以西和以东各有一座。无需击杀守卫。</RR_SabotageArrival>
+  <RR_StoreBroken>已摧毁的敌方补给站  {0}/2</RR_StoreBroken>
   <RR_OfferDue>委托将在 {0} 后过期</RR_OfferDue>
   <RR_ReturnDue>任务将在 {0} 后失败</RR_ReturnDue>
   <RR_NextDue>下次发布还需 {0}</RR_NextDue>

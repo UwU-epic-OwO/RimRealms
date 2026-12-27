@@ -24,7 +24,16 @@
   <RR_GuildRules>You have 18 days from acceptance to finish the job and bring at least one survivor home. Retreating before victory fails the quest.</RR_GuildRules>
   <RR_ContractPay>{0} silver     •     +{1} reputation and goodwill</RR_ContractPay>
   <RR_Prizes>Choose one magic item when you collect your pay.</RR_Prizes>
-  <RR_Promoted>You reached rank II. The Ash Archivist is available. At 20 reputation the guild will offer The Second Funeral.</RR_Promoted>
+  <RR_Promoted>Rank II unlocks The Ash Archivist and Starve the forge. At 20 reputation the guild will offer The second funeral.</RR_Promoted>
+  <RR_Warg>The hollow howl</RR_Warg>
+  <RR_WargTerms>Drovers heard a howl that shook the harnesses off their muffalo. Three wargs are hunting along the trail. The guild rates this hunt level {0}.\n\nDown or kill Hollowthroat, the pack leader. Leave the red circle or stun the leader before the howl hits. A damaging hit slows you for two seconds.</RR_WargTerms>
+  <RR_WargName>Hollowthroat</RR_WargName>
+  <RR_WargArrival>{0} leads the pack. Down or kill the leader to finish the hunt. Move out of the red circle before the howl strikes.</RR_WargArrival>
+  <RR_HowlIncoming>Howl!</RR_HowlIncoming>
+  <RR_Sabotage>Starve the forge</RR_Sabotage>
+  <RR_SabotageTerms>Raiders are arming their next war band in an underground foundry. A level {0} Fighter and Ranger guard the supplies.\n\nAttack and destroy both enemy supply depots, one in each wing. You can slip past the guards. Take the glowing stairs back out.</RR_SabotageTerms>
+  <RR_SabotageArrival>Destroy both supply depots in the foundry. One lies west of the center and the other lies east. You can leave the guards alive.</RR_SabotageArrival>
+  <RR_StoreBroken>Enemy supply depots destroyed  {0}/2</RR_StoreBroken>
   <RR_OfferDue>Offer expires in {0}</RR_OfferDue>
   <RR_ReturnDue>Quest fails in {0}</RR_ReturnDue>
   <RR_NextDue>New posting in {0}</RR_NextDue>

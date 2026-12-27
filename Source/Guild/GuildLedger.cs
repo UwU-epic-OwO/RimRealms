@@ -9,7 +9,7 @@ using Verse.Grammar;
 
 namespace RimDND;
 
-internal enum GuildJob { Fallen=0, Greymaw=1, Ash=2, Bounty=3, Lich=4 }
+internal enum GuildJob { Fallen=0, Greymaw=1, Ash=2, Bounty=3, Lich=4, Warg=5, Sabotage=6 }
 internal enum GuildStage { Waiting, Offered, Travel, Assault, Return, Claim, Paid, Failed }
 
 public sealed partial class GuildLedger : GameComponent
@@ -21,7 +21,11 @@ public sealed partial class GuildLedger : GameComponent
     // Stable bits survive sold items and destroyed sites. Append new job IDs only.
     int closed,cursor,earned;
     internal int swiftUntil;
-    internal bool Hunt=>job is GuildJob.Greymaw or GuildJob.Bounty;
+    internal bool Hunt=>job is GuildJob.Greymaw or GuildJob.Bounty or GuildJob.Warg;
+    internal bool Underground=>job is GuildJob.Lich or GuildJob.Sabotage;
+    internal Thing storeA,storeB;
+    internal int storesBroken;
+    internal TaggedString StoreProgress=>"RR_StoreBroken".Translate((storesBroken&1)+((storesBroken>>1)&1));
     internal bool Veteran=>reputation>=10;
     internal int Silver=>PayFor(job,level);
     internal static int PayFor(GuildJob key,int rank)=>PayFor(key)*(Math.Clamp(rank,3,20)+1)/4;
@@ -30,7 +34,7 @@ public sealed partial class GuildLedger : GameComponent
         return key==GuildJob.Bounty?day/2:key==GuildJob.Lich?day*3/2:day;
     }
     internal int XP=>ContractXP(job,level);
-    internal static int PayFor(GuildJob key)=>key switch{GuildJob.Lich=>750,GuildJob.Ash=>500,GuildJob.Bounty=>150,_=>300};
+    internal static int PayFor(GuildJob key)=>key switch{GuildJob.Lich=>750,GuildJob.Ash or GuildJob.Sabotage=>500,GuildJob.Bounty=>150,_=>300};
     internal bool Bonus=>rescued || (Hunt && swiftUntil>0 && stage is GuildStage.Return or GuildStage.Claim);
     internal int Renown=>job==GuildJob.Bounty?5:Bonus?15:10;
     internal bool Closed(GuildJob key)=>(closed & (1<<(int)key))!=0;
@@ -46,11 +50,14 @@ public sealed partial class GuildLedger : GameComponent
     internal static int Now=>Find.TickManager.TicksGame;
     internal string Title=>("RR_"+job).Translate();
     internal const int Duration=18*60000;
-    internal static readonly GuildJob[] Jobs={GuildJob.Fallen,GuildJob.Greymaw,GuildJob.Ash,GuildJob.Lich,GuildJob.Bounty};
-    internal static int Required(GuildJob key)=>key==GuildJob.Lich?20:key==GuildJob.Ash?10:0;
+    // Cursor indexes this rotation. Keep the repeatable fallback last.
+    internal static readonly GuildJob[] Jobs={GuildJob.Fallen,GuildJob.Greymaw,GuildJob.Ash,GuildJob.Lich,
+        GuildJob.Warg,GuildJob.Sabotage,GuildJob.Bounty};
+    internal static int Required(GuildJob key)=>key switch{GuildJob.Lich=>20,GuildJob.Ash or GuildJob.Sabotage=>10,_=>0};
     internal bool CanTake(GuildJob key)=>!Closed(key) && reputation>=Required(key);
-    internal static int LevelFor(Map home,GuildJob key)=>Math.Clamp(RaidLevels.For(home).party,
-        key==GuildJob.Lich?10:key==GuildJob.Ash?7:3,20);
+    internal static int LevelFor(Map home,GuildJob key)=>LevelFor(RaidLevels.For(home).party,key);
+    internal static int LevelFor(int partyLevel,GuildJob key)=>Math.Clamp(partyLevel,
+        key switch{GuildJob.Lich=>10,GuildJob.Ash or GuildJob.Sabotage=>7,_=>3},20);
     internal PlanetTile Destination(Map home,GuildJob key){
         // A posting has a stable nearby destination at the board being used.
         if(key==job && tile.Valid && !Find.WorldObjects.AnyWorldObjectAt(tile) &&
@@ -70,7 +77,7 @@ public sealed partial class GuildLedger : GameComponent
         level=LevelFor(home,key);
         return true;
     }
-    internal bool BladeAvailable(GuildJob key)=>key is not (GuildJob.Bounty or GuildJob.Lich) && (earned&4)==0;
+    internal bool BladeAvailable(GuildJob key)=>key is GuildJob.Fallen or GuildJob.Greymaw or GuildJob.Ash && (earned&4)==0;
     internal string Terms=>("RR_"+job+"Terms").Translate(level)+
         (BladeAvailable(job)?" "+"RR_BonusBlade".Translate().ToString():"")+
         "\n\n"+"RR_GuildRules".Translate()+
@@ -84,6 +91,8 @@ public sealed partial class GuildLedger : GameComponent
                 GuildJob.Fallen=>new[]{(earned&1)==0?"RR_Cinder":"RR_RuneWounding","RR_Holding","RR_Jug"},
                 GuildJob.Greymaw=>new[]{(earned&1)==0?"RR_Cinder":"RR_RuneDragonSlayer","RR_RuneOathbow","RR_Pigments"},
                 GuildJob.Ash=>new[]{(earned&2)==0?"RR_Ward":"RR_Seal","RR_RuneFlameTongue","RR_RunePlusTwo"},
+                GuildJob.Warg=>new[]{"RR_RuneWarning","RR_RunePlusOne","RR_Cleansing"},
+                GuildJob.Sabotage=>new[]{"RR_RuneAdamantine","RR_RuneResistance","RR_Mending"},
                 _=>new[]{"RR_RunePlusThree","RR_RuneDisruption","RR_Jug"}
             };
             foreach(var id in options)yield return id;
@@ -108,6 +117,9 @@ public sealed partial class GuildLedger : GameComponent
         // A dead lich remains the same pawn inside its corpse during the countdown.
         Scribe_References.Look(ref leader,"leader",true);
         Scribe_References.Look(ref captive,"captive");
+        Scribe_References.Look(ref storeA,"depotWest");
+        Scribe_References.Look(ref storeB,"depotEast");
+        Scribe_Values.Look(ref storesBroken,"depotsDestroyed");
         Scribe_Collections.Look(ref party,"party",LookMode.Reference);
         Scribe_Values.Look(ref rescued,"rescued");
         Scribe_Values.Look(ref prize,"prize");
@@ -117,11 +129,11 @@ public sealed partial class GuildLedger : GameComponent
         if(Scribe.mode==LoadSaveMode.PostLoadInit)party??=new();
     }
     internal bool Available=>Find.Storyteller.difficulty.allowViolentQuests && GuildCompany.Existing?.HostileTo(Faction.OfPlayer)!=true;
+    void Advance()=>cursor=job==GuildJob.Bounty?0:(Array.IndexOf(Jobs,job)+1)%(Jobs.Length-1);
     GuildJob Draw(){
-        for(int i=0;i<4;i++){
-            var key=(GuildJob)((cursor+i)%4);
-            if(key==GuildJob.Bounty)key=GuildJob.Lich;
-            if(!Closed(key) && (key!=GuildJob.Ash || Veteran) && (key!=GuildJob.Lich || reputation>=20))return key;
+        for(int i=0;i<Jobs.Length-1;i++){
+            var key=Jobs[(cursor+i)%(Jobs.Length-1)];
+            if(CanTake(key))return key;
         }
         return GuildJob.Bounty;
     }
@@ -149,7 +161,7 @@ public sealed partial class GuildLedger : GameComponent
     }
     internal void Decline(){
         if(stage!=GuildStage.Offered)return;
-        cursor=job==GuildJob.Lich?0:((int)job+1)%4;
+        Advance();
         stage=GuildStage.Waiting;
         deadline=Now+60000;
     }
@@ -202,8 +214,12 @@ public sealed partial class GuildLedger : GameComponent
             return;
         }
         if(stage==GuildStage.Assault){
-            var map=missionGate!=null?missionGate.PocketMap:Lich?Depths:site?.Map;
-            if(map==null || leader==null && (!Lich || rebirth==0) || leader is {Dead:false} && leader.MapHeld!=map){Close(false);return;}
+            var map=missionGate!=null?missionGate.PocketMap:Underground?Depths:site?.Map;
+            // An unresolved reference on reload is never evidence of destruction.
+            bool lost=job==GuildJob.Sabotage
+                ? (storesBroken&1)==0 && storeA?.Map!=map || (storesBroken&2)==0 && storeB?.Map!=map
+                : leader==null && (!Lich || rebirth==0) || leader is {Dead:false} && leader.MapHeld!=map;
+            if(map==null || lost){Close(false);return;}
             var visitors=map.mapPawns.FreeColonistsSpawned;
             foreach(var pawn in visitors)
                 if(pawn!=captive && pawn is not SummonedPawn && !party.Contains(pawn))party.Add(pawn);
@@ -213,7 +229,12 @@ public sealed partial class GuildLedger : GameComponent
                 Close(false);
                 return;
             }
-            if(Lich?LichDefeated(map):leader.Dead || leader.Downed){
+            bool won=job switch{
+                GuildJob.Sabotage=>storesBroken==3,
+                GuildJob.Lich=>LichDefeated(map),
+                _=>leader.Dead || leader.Downed
+            };
+            if(won){
                 // A scout who left before victory cannot settle from the safety of home.
                 if(Now>swiftUntil)swiftUntil=0;
                 party.RemoveAll(p=>p?.MapHeld!=map || p.Dead);
@@ -282,7 +303,7 @@ public sealed partial class GuildLedger : GameComponent
     }
     internal void Close(bool won){
         if(job!=GuildJob.Bounty)closed|=1<<(int)job;
-        cursor=job==GuildJob.Lich?0:((int)job+1)%4;
+        Advance();
         stage=won?GuildStage.Paid:GuildStage.Failed;
         if(site?.Spawned==true && !site.HasMap)Find.WorldObjects.Remove(site);
         site=null;
@@ -291,6 +312,8 @@ public sealed partial class GuildLedger : GameComponent
         if(quest!=null && !quest.Historical)quest.End(won?QuestEndOutcome.Success:QuestEndOutcome.Fail);
         quest=null;
         vessel=null;
+        storeA=storeB=null;
+        storesBroken=0;
         leader=captive=null;
         party.Clear();
         mark=IntVec3.Invalid;
@@ -307,8 +330,8 @@ public sealed class QuestNode_Guild : QuestNode
         QuestGen.AddQuestNameRules(new List<Rule>{new Rule_String("rrTitle",g.Title)});
         QuestGen.AddQuestDescriptionRules(new List<Rule>{new Rule_String("rrTerms",g.Terms)});
         if(g.missionGate==null){
-            g.site=SiteMaker.MakeSite(DefDatabase<SitePartDef>.GetNamed(g.Lich?"RR_GuildDelve":"RR_GuildSite"),
-                g.tile,g.Lich?null:BestiaryGuards.Outlaws??Faction.OfAncientsHostile);
+            g.site=SiteMaker.MakeSite(DefDatabase<SitePartDef>.GetNamed(g.Underground?"RR_GuildDelve":"RR_GuildSite"),
+                g.tile,g.Underground?null:BestiaryGuards.Outlaws??Faction.OfAncientsHostile);
             g.site.customLabel=g.Title;
             Find.WorldObjects.Add(g.site);
         }

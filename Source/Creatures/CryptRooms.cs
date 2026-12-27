@@ -6,13 +6,20 @@ using Verse;
 
 namespace RimDND;
 
+internal enum CryptPlan { Aisles, Split, Winding, Gatehouse, Cloister, Foundry }
+
 // The seven quest anchors stay fixed for GuildEncounter. Vary how they connect,
 // including which side rooms can be reached without crossing the central hall.
 public sealed class CryptRooms : GenStep
 {
     public override int SeedPart=>718428;
 
+    // Map generation is synchronous. The source map alone cannot distinguish
+    // a contract gate from an independent lead on the same home map.
+    [ThreadStatic] internal static CryptPlan? Requested;
+
     public override void Generate(Map map,GenStepParams parms){
+        var plan=Requested??(CryptPlan)Rand.Range(0,6);
         var floor=new Dictionary<IntVec3,TerrainDef>();
         var doors=new List<(IntVec3 cell,IntVec3 across)>();
         var props=new List<(IntVec3 cell,string vanilla,string medieval)>();
@@ -23,6 +30,8 @@ public sealed class CryptRooms : GenStep
 
         void Room(int x,int z,bool barracks=false){
             int w=Rand.RangeInclusive(4,6),h=Rand.RangeInclusive(4,6);
+            if(plan==CryptPlan.Cloister && x!=0)w=Math.Min(w,5);
+            if(plan==CryptPlan.Foundry && z==0)w=h=4;
             bool bevel=Rand.Bool;
             var center=At(x,z);
             foreach(var c in CellRect.CenteredOn(center,w*2+1,h*2+1)){
@@ -66,7 +75,8 @@ public sealed class CryptRooms : GenStep
 
         Room(0,-17);
         foreach(int x in new[]{-17,0,17}){
-            Room(x,0,x!=0 && Rand.Bool);
+            if(x!=0 || plan is not (CryptPlan.Cloister or CryptPlan.Foundry))
+                Room(x,0,x!=0 && Rand.Bool);
             Room(x,17);
         }
         int side=Rand.Bool?1:-1;
@@ -78,34 +88,128 @@ public sealed class CryptRooms : GenStep
         // North gallery joins the two possible reliquaries to the throne.
         Link(-17,17,1,0);
         Link(0,17,1,0);
-        switch(Rand.Range(0,4)){
-            case 0: // Three parallel aisles.
+        switch(plan){
+            case CryptPlan.Aisles: // Three parallel aisles.
                 Link(0,-17,0,1);
                 Link(-17,0,1,0);
                 Link(0,0,1,0);
                 foreach(int x in new[]{-17,0,17})Link(x,0,0,1);
                 break;
-            case 1: // Split entrance, central blind vault.
+            case CryptPlan.Split: // Split entrance, central blind vault.
                 Wing(-1);
                 Wing(1);
                 Link(-17,0,0,1);
                 Link(17,0,0,1);
                 Link(0,0,0,1);
                 break;
-            case 2: // Winding route with a shortcut through one barracks.
+            case CryptPlan.Winding: // Winding route with a shortcut through one barracks.
                 Wing(side);
                 Link(0,-17,0,1);
                 Link(0,0,-side,0);
                 Link(-17,0,0,1);
                 Link(17,0,0,1);
                 break;
-            default: // Off-center approach with a fork at the gatehouse.
+            case CryptPlan.Gatehouse: // Off-center approach with a fork at the gatehouse.
                 Wing(side);
                 Link(-17,0,1,0);
                 Link(0,0,1,0);
                 Link(0,0,0,1);
                 Link(-17*side,0,0,1);
                 break;
+            case CryptPlan.Cloister:
+                Cloister();
+                break;
+            case CryptPlan.Foundry:
+                Foundry();
+                break;
+        }
+
+        void Pave(int x,int z,int halfWidth,int halfHeight,TerrainDef material){
+            foreach(var c in CellRect.CenteredOn(At(x,z),halfWidth*2+1,halfHeight*2+1))
+                floor[c]=material;
+        }
+
+        void Cloister(){
+            // Marble leads straight to the north gallery. Two rows of stone
+            // screens break crossfire while leaving the central aisle exposed.
+            var marble=DefDatabase<TerrainDef>.GetNamed("TileMarble");
+            for(int z=-8;z<=8;z++){
+                int span=Math.Min(7,12-Math.Abs(z));
+                for(int x=-span;x<=span;x++)
+                    floor[At(x,z)]=Math.Abs(x) switch{0 or 1=>marble,2 or 6=>dark,_=>tile};
+            }
+            Link(0,-17,0,1);
+            Link(0,0,0,1);
+            Pave(0,-13,1,4,marble);
+            foreach(int s in new[]{-1,1}){
+                for(int z=-6;z<=6;z+=3){
+                    if(z==0)continue;
+                    props.Add((At(3*s,z),"Column",null));
+                    floor.Remove(At(3*s,z-Math.Sign(z)));
+                }
+                props.Add((At(6*s,3),"TorchLamp",null));
+                props.Add((At(6*s,-3),"Urn","DankPyon_Vase"));
+                Link(0,0,s,0);
+
+                // A longer processional walk reaches the reliquary behind
+                // the sentry room. A side door lets the party turn in for loot.
+                Link(0,-17,s,0);
+                Pave(7*s,-17,5,0,dark);
+                Pave(17*s,-17,5,3,dark);
+                Pave(17*s,-17,4,2,marble);
+                Pave(25*s,0,1,18,dark);
+                Pave(25*s,0,0,17,marble);
+                props.Add((At(26*s,0),"TorchLamp",null));
+                foreach(int z in new[]{-17,0,17}){
+                    Pave(22*s,z,2,1,tile);
+                    doors.Add((At(23*s,z),IntVec3.North));
+                    if(z!=0)props.Add((At(25*s,z-Math.Sign(z)*3),"TorchLamp",null));
+                }
+                foreach(int dx in new[]{-3,0,3}){
+                    props.Add((At(17*s+dx,-19),"Urn","DankPyon_Vase"));
+                    props.Add((At(17*s+dx,-15),dx==0?"TorchLamp":"Column",null));
+                }
+            }
+        }
+
+        void Foundry(){
+            // No straight path from the stair. Choose either kiln, then
+            // take its guarded north door or cut inward through the slag hall.
+            var slate=DefDatabase<TerrainDef>.GetNamed("TileSlate");
+            Pave(0,0,5,4,slate);
+            Pave(0,0,4,3,wood);
+            Link(0,0,0,1);
+            foreach(int s in new[]{-1,1}){
+                Link(0,-17,s,0);
+                Pave(16*s,-16,6,6,dark);
+                Pave(16*s,-16,5,5,slate);
+                Pave(6*s,-17,4,1,slate);
+                Pave(12*s,-18,9,0,wood);
+                Link(17*s,-17,0,1);
+                Link(17*s,0,0,1);
+                // Keep the hearth behind a deep stone jamb. The open
+                // loading apron is a firing lane, barrels supply low cover.
+                int kiln=17*s;
+                for(int i=-2;i<=2;i++)floor.Remove(At(kiln+i,-13));
+                foreach(int dx in new[]{-2,2}){
+                    floor.Remove(At(kiln+dx,-14));
+                    floor.Remove(At(kiln+dx,-15));
+                    props.Add((At(kiln+dx,-20),"AncientBarrel",null));
+                }
+                props.Add((At(kiln,-14),"TorchLamp",null));
+                props.Add((At(kiln+s,-11),"TorchLamp",null));
+                props.Add((At(12*s,-20),"TorchLamp",null));
+                props.Add((At(21*s,-16),"AncientBarrel",null));
+                Pave(11*s,-9,1,3,wood);
+                Pave(8*s,-5,1,3,wood);
+                Pave(9*s,-7,1,1,wood);
+                Pave(6*s,-2,1,1,wood);
+                props.Add((At(7*s,-7),"TorchLamp",null));
+                doors.Add((At(11*s,-9),IntVec3.East));
+                doors.Add((At(6*s,-2),IntVec3.North));
+                props.Add((At(3*s,2),"AncientBarrel",null));
+                props.Add((At(4*s,3),"TorchLamp",null));
+            }
         }
 
         foreach(var pair in floor){

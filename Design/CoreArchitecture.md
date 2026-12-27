@@ -78,6 +78,8 @@ Run `-rrguide` separately in English and with Chinese preferences plus `-rrchine
 | `-rrguild -rrdispatch` | Exercise the gear commands and work jobs, portal menu in both directions, reward collection and allied reinforcements in successive raids. Add `-rrmimic` with Bestiary to trigger a disguised chest on the mission map. |
 | `-rrpersist -rrupgrade` | Write RRIntegrityA with the old gameplay code and a test writer. Preserve rrIntegrity.txt, add `-rimdndreload` in the newer build, then load RRIntegrityB with `-rrfinal`. Run both modes, adding `-rrbodyhp` for the opted-in fixture. |
 | `-rrguild` | [Guild save sequence and focused switches](GuildQuests.md#persistence-and-verification) for offers, sites, return, settlement and magic items |
+| `-rrcontracts` | Two-depot foundry raid or `-rrwarg` pack hunt. Add `-rrcaravan` to use surface travel. Reload Halfway and Owed with `-rimdndreload`. |
+| `-rrisekai -rrisekaiburst` | [ISEKAI combat and XP checks](IsekaiChecks.md) with and without CE. Preserve the witness file for the reload. |
 | `-rrsupport` | Build preset round trips, multiclass choices, spell grants, automatic advancement and invalid-plan handling, training dummy impacts, practice orders and sleep disturbances from Unseen Servant versus other pawns |
 | `-rrsheets -rrplans` | Start from a colony with no plans. Save BuildPlan with one earned level, queued choices, auto-leveling and a named preset. Capture the route, ability points, spell priorities and next-level draft. |
 | `-rrsheets -rrplans -rimdndreload` | Use BuildPlan as the starting save. Check the independent preset, pawn plan, XP and origin. For a cross-language test, change the profile to Simplified Chinese and include `-rrchinese`. |

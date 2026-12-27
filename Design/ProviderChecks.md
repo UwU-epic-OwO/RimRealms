@@ -31,6 +31,8 @@ Use fresh default settings and `-rrproviders` with each RPG mod separately. Star
 - ISEKAI RPG LEVELING 1.2.1 (3657580708) supplies its own stat part. The probe grants three levels through its developer helper and spends three points on Dexterity. It temporarily removes each speed modifier in turn and restores the list before saving. The measured values were 4.6000 without either, 4.5655 with Core, 5.9470 with ISEKAI and 5.9024 combined. Core’s factor of 0.9925 applied once. Reversing mod order and loading the English save in Chinese preserved level 21, Dexterity 14 and all four values.
 - Reeve’s RPG Growth (3622694946) declares support through 1.6. In the 1.7 test, three ranks added 0.06 once both with and without Core’s attribute effect. The ranks survived cross-language reloads.
 
+The [ISEKAI combat and XP checks](IsekaiChecks.md) cover melee damage, incoming damage, aiming delay, split defeat credit, level advancement and saving between hits. The Core integration preserves queued awards. ISEKAI still calculates and applies its own XP.
+
 With ISEKAI, CE and Bestiary together, `-rrskyarmor` passed all 31 locations. Creature ranks changed the armor inputs. The five skywyrms took 7.573–8.545 mean damage in this sample. Compare each against its own bypass control.
 
 Other combat multipliers, joint XP pacing and combinations of multiple progression mods need separate trials. Other collection names in the compatibility FAQ have no confirmed package list or specific conflict report. Chinese Cinders runs and some Giant Creature Framework profiles logged translation warnings. The new commands, traits, dragon names and descriptions passed their own language checks.

@@ -121,6 +121,11 @@ public sealed partial class GameProbe : GameComponent
         void Check(bool ok,string name){if(!ok) throw new Exception(name);Report("OK "+name);}
         void Shot(string name)=>UnityEngine.ScreenCapture.CaptureScreenshot(Path.Combine(dir,name+".png"));
         bool reload=GenCommandLine.CommandLineArgPassed("rimdndreload");
+        if(GenCommandLine.CommandLineArgPassed("rrcontracts")){
+            try{ContractFrame(++frames,reload,Check,Report,Shot);}
+            catch(Exception e){Report("CONTRACT FAIL "+e);UnityEngine.Application.Quit();}
+            return;
+        }
         if(GenCommandLine.CommandLineArgPassed("rrguild")){
             if(++frames==10){
                 Find.TickManager.Pause();
@@ -673,6 +678,15 @@ public sealed partial class GameProbe : GameComponent
                     if(frames==endDemo+12)GameDataSaveLoader.SaveGame("RideCheck");
                     if(frames==endDemo+20)UnityEngine.Application.Quit();
                 }
+                return;
+            }
+            if(GenCommandLine.CommandLineArgPassed("rrisekai")){
+                if(frames==12){
+                    Find.TickManager.Pause();
+                    IsekaiChecks.Run(reload,Check,Report);
+                    if(!reload)GameDataSaveLoader.SaveGame("IsekaiCheck");
+                }
+                if(frames==36){Report("Isekai complete");UnityEngine.Application.Quit();}
                 return;
             }
             if(GenCommandLine.CommandLineArgPassed("rrproviders")){

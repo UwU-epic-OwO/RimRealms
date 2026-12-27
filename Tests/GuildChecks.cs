@@ -98,6 +98,7 @@ public sealed partial class GameProbe
         check(pawn.Map!=null && pawn.Map!=origin && !portal.LoadInProgress,"Native gate lord and job transferred pawn");
     }
     void GuildChecks(Action<bool,string> check,Action<string> log){
+        GuildCryptChecks.Prepare();
         var g=GuildLedger.CurrentLedger;
         var home=Find.Maps.First(m=>m.IsPlayerHome);
         if(GenCommandLine.CommandLineArgPassed("rrdragon") || GenCommandLine.CommandLineArgPassed("rrminigun") || GenCommandLine.CommandLineArgPassed("rrsingle") || GenCommandLine.CommandLineArgPassed("rrfight") || GenCommandLine.CommandLineArgPassed("rrrapid") ||
@@ -495,6 +496,7 @@ public sealed partial class GameProbe
             var stair=camp.listerThings.AllThings.OfType<GuildStair>().Single();
             var map=stair.GetOtherMap();
             check(map.IsPocketMap && stair.exit?.Map==map && stair.exit.entrance==stair,"Real pocket map and return stairs");
+            GuildCryptChecks.Routes(map,check);
             actor.DeSpawn();
             GenSpawn.Spawn(actor,stair.GetDestinationLocation(),map);
             stair.OnEntered(actor);
@@ -646,6 +648,14 @@ public sealed partial class GameProbe
             g.deadline=GuildLedger.Now;
             g.Refresh();
             check(g.stage==GuildStage.Waiting && !g.Closed(GuildJob.Greymaw),"Unaccepted offer expires without failure");
+            g.deadline=0;
+            g.Open(home);
+            check(g.job==GuildJob.Warg && !g.CanTake(GuildJob.Sabotage),"Rotation skips locked jobs and reaches the pack hunt");
+            g.reputation=10;
+            g.Decline();
+            g.deadline=0;
+            g.Open(home);
+            check(g.job==GuildJob.Sabotage && g.level>=7 && !g.CanTake(GuildJob.Lich),"Rank II includes the foundry");
         }else if(g.stage==GuildStage.Offered){
             var tile=g.tile;
             check(g.Accept() && !g.Accept() && g.quest.State==QuestState.Ongoing && g.site.Spawned && g.site.Tile==tile,"Unique live quest and destination");

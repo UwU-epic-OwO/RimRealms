@@ -14,11 +14,13 @@ Opening the board lists the available contracts for seven days. Browse locked jo
 | --- | --- | --- |
 | The Fallen Champion | Down or kill a Fighter guarded by a Cleric and Ranger. Right-click the prisoner and choose Free prisoner. | 300 |
 | The toll at Greymaw Pass | Defeat a Ranger and evade or fight two accomplices. Win within two hours of arrival for the bonus. | 300 |
+| The hollow howl | Down or kill Hollowthroat, the leader of three adult wargs. Leave the marked area, break sight or stun the leader during the three-second warning. A damaging howl slows its victims for two seconds. | 300 |
 | The Ash Archivist | At 10 reputation, face a Wizard, Paladin and Rogue. Free the clerk before returning home. | 500 |
+| Starve the forge | At 10 reputation, enter the foundry and destroy both supply depots in either order. A Fighter and a Ranger guard the wings. Neither guard needs to die. | 500 |
 | The second funeral | At 20 reputation, enter the crypt and break the phylactery to kill the lich permanently. The entrance clue identifies a side chamber. | 750 |
 | Road patrol | Repeatable. Defeat a Rogue accompanied by a Fighter. | 150 |
 
-The contract takes its level from the party when accepted. Floors are 3 for ordinary contracts, 7 for Ash and 10 for the lich. Silver scales with the same level as the adversaries. Multiply base silver by (level + 1), divide by four and round down. A level 3 Fallen contract pays 300 silver, a level 10 one pays 825, and level 20 pays 1,575. Show the amount the player will receive, even when it takes several stacks.
+The contract takes its level from the party when accepted. Floors are 3 for ordinary contracts, 7 for Ash and Sabotage and 10 for the lich. Contract level scales pay and classed opponents. The warg pack uses ordinary adult stats. Multiply base silver by (level + 1), divide by four and round down. A level 3 Fallen contract pays 300 silver, a level 10 one pays 825, and level 20 pays 1,575. Show the amount the player will receive, even when it takes several stacks.
 
 Pay experience when the first eligible survivor makes it home. Surviving classed colonists who were there at victory and can still level get the full amount each. Use one day of the contract level’s work XP allowance, half for a patrol, and one and a half for the lich. Use the level 19 allowance at 20. A level 3 rescue pays 400 XP and a level 10 lich pays 2,700 XP. This is a combat award, so working earlier that day does not reduce it. The objective is to make expeditions worthwhile for a party that could otherwise have stayed home and worked. A late claim, a reload and changing boards must never repeat the XP.
 
@@ -31,6 +33,8 @@ Distinguish guaranteed pay, one choice from the contract shortlist, and possible
 | Fallen | Cinderbrand, Bag of Holding, Alchemy Jug |
 | Greymaw | Cinderbrand, Oathbow rune, Marvelous Pigments |
 | Ash | Stoneheart charm, Flame Tongue rune, +2 rune |
+| Warg | Warning rune, +1 rune, cleansing stone |
+| Sabotage | Adamantine rune, Fire Resistance rune, mending stone |
 | Lich | +3 rune, Disruption rune, Alchemy Jug |
 
 Previously claimed Cinderbrand is replaced by Wounding on Fallen or Dragon Slayer on Greymaw. Seal of Refuge replaces a claimed Stoneheart. An eligible optional objective adds Dawn Oath as a fourth choice until claimed. This sword is usable by everyone and grants a Paladin 6 extra radiant damage on wounding melee hits.
@@ -49,7 +53,7 @@ Portal mode delivers a gate near the notice board. Select it to assign explorers
 
 ### Dungeon maps
 
-Request a site one to five world tiles away independently of contracts. Unvisited leads expire after 18 days. Another lead requires the previous site to close and seven days to pass. Travel to the stair and choose explorers. Four layouts vary the approach to the north gallery, with different barracks, room sizes, corners, furnishings and trap positions. Use optional medieval furnishings when available. Watch for wooden spike traps, loose supplies, old chests and a sealed crate. Spike traps become visible when the room is unfogged. This does not grant the exploring pawns knowledge of the trap for pathfinding. Use the open lanes alongside the traps. A chest releases its item once, whether opened or shot apart. A dormant rogue reveals itself within four cells and line of sight. See Invisibility and Truesight extend detection to sixteen cells. Living defenders have provisions while on guard. Capturing, recruiting or removing a guard ends that support. New equipment and garrisons apply to newly generated encounters. Core supplies classed guards. With monster sites enabled, Bestiary can replace one guard or disguise a mimic as a chest. Without Bestiary, only animals with verified external creature profiles qualify to replace a guard.
+Request a site one to five world tiles away independently of contracts. Unvisited leads expire after 18 days. Another lead requires the previous site to close and seven days to pass. Travel to the stair and choose explorers. Six layouts vary the approach to the north gallery, with different barracks, room sizes, corners, furnishings and trap positions. Use optional medieval furnishings when available. Watch for wooden spike traps, loose supplies, old chests and a sealed crate. Spike traps become visible when the room is unfogged. This does not grant the exploring pawns knowledge of the trap for pathfinding. Use the open lanes alongside the traps. A chest releases its item once, whether opened or shot apart. A dormant rogue reveals itself within four cells and line of sight. See Invisibility and Truesight extend detection to sixteen cells. Living defenders have provisions while on guard. Capturing, recruiting or removing a guard ends that support. New equipment and garrisons apply to newly generated encounters. Core supplies classed guards. With monster sites enabled, Bestiary can replace one guard or disguise a mimic as a chest. Without Bestiary, only animals with verified external creature profiles qualify to replace a guard.
 
 The lich has a separate quest site. Breach a wall of the plasteel vault to reach the phylactery. Stone screens, two extra traps and four permanent armed skeletons defend the outside. A lich restored after the body is lost reappears outside the walls. The skeletal lich and his sentinels count as undead and need no food, sleep or comfort. Breaking the vessel kills the lich immediately and prevents resurrection. Otherwise killing the lich starts a two-hour timer. Save the dead pawn reference and timer so the same necromancer can rise after reload. If the body is destroyed the vessel supplies a replacement.
 
@@ -62,6 +66,12 @@ The lich has a separate quest site. Breach a wall of the plasteel vault to reach
 
 
 ### Persistence and verification
+
+Use `-rimdndclass -rrcontracts` on a fresh colony for the foundry. Add `-rrwarg` for the hunt. Test each with a home portal and repeat with `-rrcaravan`. Reload Halfway and then Owed with the same switches plus `-rimdndreload`. Check that the unbroken depot or named warg persists, one survivor brings the party home, and one XP award and one payment settle the job. Repeat Halfway in the foundry with `-rrlostdepot` to verify that a missing building cannot grant victory. For independent maps and the lich, add `-rrcloister` or `-rrfoundry` to the corresponding dungeon checks below.
+
+The disposable Core runs passed both routes and both depot orders, including a vanished target, saved claims, dodging the howl and interrupting it with a stun. An English portal raid at level 20 with all DLC, ISEKAI, CE and both content modules resumed in Simplified Chinese and settled once for 2,625 silver and one item. Automated checks use simulated travel and controlled damage. They do not measure difficulty or whether an ordinary party can win without casualties.
+
+**Guide maintainer handoff** · The new hunt is available immediately. At 10 reputation the sabotage job always takes the party to the foundry. Caravan parties use the surface stairs and portal parties enter directly. Attack the two red supply depots west and east of center, then take the glowing stairs back. The cloister has sheltered side walks and an exposed marble aisle. The foundry has wood-floored service passages that bypass the guards. These steps are in both in-game guide translations.
 
 `Source/Guild/GuildLedger.cs` owns the charter, deadlines, closed jobs, reward history and active references. Existing saves start with an empty ledger. Keep saved enum names and job bit positions stable. The site generates opponents once. After victory the ledger retains the eligible party, so deleting the site cannot create a second encounter or erase payment. A paid claim cannot reopen.
 

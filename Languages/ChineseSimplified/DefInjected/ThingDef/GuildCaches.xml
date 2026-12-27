@@ -2,4 +2,6 @@
 <LanguageData>
   <RR_GuildCache.label>密封补给箱</RR_GuildCache.label>
   <RR_GuildCache.description>选中殖民者，右键点击即可开箱。打破补给箱也能取出里面的物品。</RR_GuildCache.description>
+  <RR_GuildStore.label>敌方补给站</RR_GuildStore.label>
+  <RR_GuildStore.description>摧毁两座敌方补给站即可完成破坏任务，无需击杀守卫。补给站无法占领、拆除或搜刮。</RR_GuildStore.description>
 </LanguageData>

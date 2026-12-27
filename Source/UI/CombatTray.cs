@@ -539,9 +539,11 @@ internal static class LearningHelperLayout
         var stack=Find.WindowStack;
         var planner=stack.WindowOfType<ClassWindow>();
         var tray=stack.WindowOfType<CombatTray>();
-        if(planner==null && tray==null)return true;
+        var board=stack.WindowOfType<GuildBoard>();
+        if(planner==null && tray==null && board==null)return true;
         var bounds=new Rect(UI.screenWidth-208,8,200,UI.screenHeight*.5f);
         return (planner==null || !bounds.Overlaps(planner.windowRect)) &&
+               (board==null || !bounds.Overlaps(board.windowRect)) &&
                (tray==null || !bounds.Overlaps(tray.windowRect));
     }
 }

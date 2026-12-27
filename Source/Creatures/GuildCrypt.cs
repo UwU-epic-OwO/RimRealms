@@ -35,9 +35,14 @@ public sealed partial class GuildStair : MapPortal
             .RandomElementWithFallback();
     }
     protected override Map GeneratePocketMapInt(){
-        var map=base.GeneratePocketMapInt();
         var g=GuildLedger.CurrentLedger;
         bool mission=g.stage==GuildStage.Travel && (g.missionGate==this || g.site==Map.Parent);
+        Map map;
+        var previous=CryptRooms.Requested;
+        try{
+            if(mission && g.job==GuildJob.Sabotage)CryptRooms.Requested=CryptPlan.Foundry;
+            map=base.GeneratePocketMapInt();
+        }finally{CryptRooms.Requested=previous;}
         if(mission && !g.Lich){
             var rooms=new[]{new IntVec3(0,0,17),new IntVec3(-17,0,0),new IntVec3(17,0,0),new IntVec3(17,0,17)};
             GuildEncounter.Populate(map,g,rooms.Select(offset=>map.Center+offset).ToList(),Faction.OfAncientsHostile);

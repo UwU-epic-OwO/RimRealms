@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RR_GuildStore</defName>
+    <label>enemy supply depot</label>
+    <description>Destroy both enemy supply depots to complete the sabotage. Fighting the guards is optional. These stores cannot be claimed, dismantled or looted.</description>
+    <thingClass>RimDND.GuildStore</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Ruins/CrateLarge</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(255,120,90)</color>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <rotatable>false</rotatable>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.5</fillPercent>
+    <building>
+      <deconstructible>false</deconstructible>
+      <claimable>false</claimable>
+      <draftAttackNonDeconstructable>true</draftAttackNonDeconstructable>
+    </building>
+    <statBases><MaxHitPoints>150</MaxHitPoints><Flammability>0.5</Flammability></statBases>
+  </ThingDef>
+</Defs>

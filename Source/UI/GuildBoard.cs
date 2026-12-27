@@ -165,7 +165,7 @@ internal sealed class GuildBoard : Window
         ink=false;
         GUI.EndGroup();
     }
-    int Level(GuildJob key)=>Mathf.Clamp(partyLevel,key==GuildJob.Lich?10:key==GuildJob.Ash?7:3,20);
+    int Level(GuildJob key)=>GuildLedger.LevelFor(partyLevel,key);
     bool Card(Rect r,string name,string sub,bool current){
         Fill(r,current?Active:Row);
         if(current)Fill(new(r.x,r.y,3,r.height),Gold);
@@ -322,6 +322,7 @@ internal sealed class GuildBoard : Window
             Section("RR_Objective");
             if(g.stage==GuildStage.Return)LineText(T(g.missionGate!=null?"RR_PortalReturn":"RR_GuildReturn"),Paper);
             else for(int i=1;i<paragraphs.Length;i++)LineText(paragraphs[i],Paper);
+            if(g.stage==GuildStage.Assault && key==GuildJob.Sabotage)LineText(g.StoreProgress,Gold);
             if(g.BladeAvailable(key) && g.stage!=GuildStage.Return)LineText(T("RR_BonusBlade"),Muted);
             if(offered)LineText(T("RR_GuildRules"),Muted);
             Section("RR_PayHeading");
