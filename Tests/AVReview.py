@@ -123,7 +123,7 @@ def motion_hooks():
                             'Escape':'xoGhost','Mark':'xoHound','Glory':'xoFlare','Flash':'xoFlare'},
         'ExpansionMartial': {'Intercede':'xmbanner'},
         'ExpansionWizard': {'Stone':'xwStone','Mind':'xwGaze','BladeSong':'xwSong xwDefense','Charm':'xwCharm xwGaze'},
-        'AlliedFolk': {'Escape':'warrenRun','Step':'springStep'},
+        'AlliedFolk': {'Escape':'warrenRun','Step':'springStep','Surge':'polymerStride'},
         'FolkPowers': {'Surge':'adrenalineRush'}, 'JoePowers': {'Step':'joeAgility'}
     }
     for stem, text in CODE.items():

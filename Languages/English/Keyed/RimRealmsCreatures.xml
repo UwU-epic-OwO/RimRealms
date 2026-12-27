@@ -117,4 +117,8 @@
   <RRText_Creature_Menagerie_three_eye_rays>Menagerie · three eye rays</RRText_Creature_Menagerie_three_eye_rays>
   <RRText_Creature_Menagerie_thrown_tools>Menagerie · thrown tools</RRText_Creature_Menagerie_thrown_tools>
   <RRText_Creature_Soar_Healing_or_Interpose>Soar · Healing or Interpose</RRText_Creature_Soar_Healing_or_Interpose>
+  <RR_CreatureName_Valstrax>Valstrax</RR_CreatureName_Valstrax>
+  <RR_CreatureName_Rathalos>Rathalos</RR_CreatureName_Rathalos>
+  <RRText_Creature_Valstrax_Powers>Jet wings and dragon cannon · Unavailable as a form</RRText_Creature_Valstrax_Powers>
+  <RRText_Creature_Rathalos_Powers>Fire breath and talon strikes · Unavailable as a form</RRText_Creature_Rathalos_Powers>
 </LanguageData>

@@ -42,7 +42,7 @@ Keep Humanoid, Dragon, Undead and other game types distinct from vanilla humanli
 
 ### Repeating the mixed test
 
-1. Run `Tests/CreatureDownloads.ps1` to fetch five Workshop fixtures anonymously into the ignored lab. Use `-Offline` to read the cached paths. Keep Dragon’s Descent (`-Experimental`) outside the 1.7 test since the downloaded build declares 1.6.
+1. Run `Tests/CreatureDownloads.ps1` to fetch five Workshop fixtures anonymously into the ignored lab. Use `-Offline` to read the cached paths. The current Dragons Descent download (`-Experimental`) declares 1.7 and loads definitions from its 1.6 folder. Run its [separate dragon checks](ProviderChecks.md) with VEF.
 2. Use a disposable developer profile with Biotech and the other official expansions, Harmony, VEF, Better Prerequisites, Big and Small, Joe’s xenotypes, Alpha Animals, Menagerie and RimRealms. Use a test copy of the mod with the `Build.ps1 -Smoke` assembly and the extra `Tests/Fixtures/Defs/RimRealms_TestDragonborn.xml` under Defs. Never package the fixture or the Workshop content.
 3. Copy the early colony fixture to the test profile as `Saves/autostart.rws`. Launch with `-savedatafolder="<profile>" -rimdndclass -rrmixed`. Look for `Mixed colony complete` in `classes.txt`, inspect the player log and check `Colony.png`.
 4. Copy the generated `CreatureCheck.rws` to the same autostart path and repeat with `-rimdndreload` appended. Check the new log lines and `ColonyReload.png`. The test colony requires its original fixtures.

@@ -1,0 +1,19 @@
+<Patch>
+  <!-- UF Light Industries Furniture 1.7. Keep the scanner, but use Core's
+       glow when Biotech's scanner shader isn't installed. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[@Name="UFLI_Brainwasher_ScannerMoteBase"]/graphicData/shaderType[text()="MoteSoftScannerGlow" and not(/Defs/ShaderTypeDef[defName="MoteSoftScannerGlow"])]</xpath>
+    <value><shaderType>MoteGlow</shaderType></value>
+    <success>Always</success>
+  </Operation>
+  <!-- MayRequire on the provider's buildings is evaluated after patching.
+       Check the corresponding DLC buildings too. Keep unconditional replacements. -->
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/ThingDef[defName="UFLI_Decoration_Big_Holographic"]/descriptionHyperlinks/ThingDef[text()="UFLI_SchoolDesk" and not(/Defs/ThingDef[defName="SchoolDesk" or (defName="UFLI_SchoolDesk" and not(@MayRequire))])]</xpath>
+    <success>Always</success>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/ThingDef[defName="UFLlA0Tome"]/comps/li/linkableFacilities/li[text()="UF_MachineSpiritRitualAltar" and not(/Defs/ThingDef[defName="RitualSpot" or (defName="UF_MachineSpiritRitualAltar" and not(@MayRequire))])]</xpath>
+    <success>Always</success>
+  </Operation>
+</Patch>

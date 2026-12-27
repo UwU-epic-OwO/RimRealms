@@ -1,0 +1,24 @@
+<Defs>
+  <!-- GCF uses custom rigs, crews and abilities. Its adult graphics are icons
+       and neither race provides melee tools for a borrowed body. -->
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_GCF_Valstrax</defName>
+    <packageId>sanguo.giantcreatureframework.valstrax</packageId>
+    <race>GCF_Valstrax</race>
+    <concept>Valstrax</concept>
+    <types>Dragon</types>
+    <useRaceIcon>true</useRaceIcon>
+    <denyForms>true</denyForms>
+    <powers>Jet wings and dragon cannon · Unavailable as a form</powers>
+  </RimDND.CreatureProfileDef>
+  <RimDND.CreatureProfileDef>
+    <defName>RR_Profile_GCF_Rathalos</defName>
+    <packageId>sanguo.giantcreatureframework.rathalos</packageId>
+    <race>GCF_Rathalos</race>
+    <concept>Rathalos</concept>
+    <types>Dragon</types>
+    <useRaceIcon>true</useRaceIcon>
+    <denyForms>true</denyForms>
+    <powers>Fire breath and talon strikes · Unavailable as a form</powers>
+  </RimDND.CreatureProfileDef>
+</Defs>

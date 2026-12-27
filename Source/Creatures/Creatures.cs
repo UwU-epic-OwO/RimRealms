@@ -22,12 +22,13 @@ public sealed class CreatureProfileDef : Def
     public D resistance,immunity,formBreath;
     public int formFlight;
     public string powers,wingPart;
-    public bool denyHealing,denyForms;
+    public bool denyHealing,denyForms,useRaceIcon;
 
     // Leave concept untouched for provider matching. Some names double as
     // spells or Warlock patrons, with a different translation for creatures.
     internal string DisplayConcept=>concept switch{
-        "Fiend" or "Simulacrum" or "Guardian" or "Mimic"=>("RR_CreatureName_"+concept).Translate().ToString(),
+        "Fiend" or "Simulacrum" or "Guardian" or "Mimic" or "Valstrax" or "Rathalos"=>
+            ("RR_CreatureName_"+concept).Translate().ToString(),
         "FrostSkywyrm"=>DisplayText.Get("Frost skywyrm"),
         "StormSkywyrm"=>DisplayText.Get("Storm skywyrm"),
         "VenomSkywyrm"=>DisplayText.Get("Venom skywyrm"),

@@ -1,0 +1,9 @@
+<Patch>
+  <!-- High Medieval's CE patch looks for a TA_Headscarf child instead of
+       defName. Restore its intended layer only on the unmodified scarf. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="TA_Headscarf" and /Defs/ApparelLayerDef[defName="OnHead" and modExtensions/li[@Class="CombatExtended.ApparelLayerExtension"]]]/apparel/layers[count(li)=1]/li[text()="Overhead"]</xpath>
+    <value><li>OnHead</li></value>
+    <success>Always</success>
+  </Operation>
+</Patch>

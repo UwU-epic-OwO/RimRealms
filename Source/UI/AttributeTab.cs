@@ -61,7 +61,10 @@ public sealed partial class AttributeTab : ITab
         OverviewWash(new Rect(-100,-8,w+200,133),new Color(.012f,.022f,.028f,.71f));
         float zoom=p.RaceProps.Humanlike ? 1.48f :
             Math.Clamp(1.25f/MathF.Sqrt(Math.Max(0.1f,p.BodySize)),0.85f,2.45f);
-        GUI.DrawTexture(new Rect(26,16,80,80),PortraitsCache.Get(p,new Vector2(96,96),Rot4.South,cameraZoom:zoom));
+        // Some custom render trees cannot draw into a vanilla portrait.
+        Texture portrait=Creatures.Mapping(p.def)?.useRaceIcon==true && p.def.uiIcon!=null && p.def.uiIcon!=BaseContent.BadTex
+            ? p.def.uiIcon : PortraitsCache.Get(p,new Vector2(96,96),Rot4.South,cameraZoom:zoom);
+        GUI.DrawTexture(new Rect(26,16,80,80),portrait);
         string role=p.story?.Adulthood?.TitleCapFor(p.gender) ?? p.story?.Childhood?.TitleCapFor(p.gender) ?? p.def.LabelCap.ToString();
         int age=p.ageTracker.AgeBiologicalYears;
         string years=age==0 ? DisplayText.Get("Under a year") : age==1 ? DisplayText.Get("1 year") : "RR_PawnYears".Translate(age).ToString();

@@ -133,7 +133,7 @@ public sealed partial class OriginComp
             ExposeCombat();
             if(Scribe.mode==LoadSaveMode.LoadingVars && suspendedClass==null && origin!=null)ApplySpent(origin);
         }
-        else if(Heritage.Enabled && Caster.def==ThingDefOf.Human || AlliedFolk.Family(Caster.def)!=null){
+        else if(Heritage.HumanPowers && Caster.def==ThingDefOf.Human || AlliedFolk.Family(Caster.def)!=null){
             ExposeBook();
             Scribe_Deep.Look(ref spells,"rimDndSpells");
             ExposePolicies();

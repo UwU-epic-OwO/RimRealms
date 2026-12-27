@@ -72,6 +72,7 @@ public sealed partial class AttributeTab
         Label(toggle.x,toggle.y,toggle.width,31,anatomy?"‹   Lineage":"Creature details   ›",Gold,Center);
         if(Widgets.ButtonInvisible(toggle)){anatomy=!anatomy;scroll=Vector2.zero;}
         string titleText=AlliedFolk.Family(p.def)!=null?p.def.LabelCap.ToString():
+            AlliedFolk.ForPawn(p) is string ally?ally:
             Ancestry.Of(p).Concept+"   ·   "+(p.genes?.XenotypeLabelCap.ToString()??"");
         Label(area.x+8,area.y,area.width-175,31,titleText,Gold);
         area.yMin+=37;

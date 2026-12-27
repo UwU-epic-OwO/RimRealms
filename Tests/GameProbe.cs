@@ -675,6 +675,15 @@ public sealed partial class GameProbe : GameComponent
                 }
                 return;
             }
+            if(GenCommandLine.CommandLineArgPassed("rrproviders")){
+                if(frames==12){
+                    Find.TickManager.Pause();
+                    FrameworkChecks.Providers(reload,Check,Report);
+                    if(!reload)GameDataSaveLoader.SaveGame("ProviderCheck");
+                }
+                if(frames==36){Report("Providers complete");UnityEngine.Application.Quit();}
+                return;
+            }
             if(GenCommandLine.CommandLineArgPassed("rrmonsters")){
                 if(frames==12){
                     Find.TickManager.Pause();
@@ -707,6 +716,16 @@ public sealed partial class GameProbe : GameComponent
                 }
                 if(frames==61 && !reload)Shot("LineageChoices");
                 if(frames==67){Report("Heritage complete");UnityEngine.Application.Quit();}
+                return;
+            }
+            if(GenCommandLine.CommandLineArgPassed("rrskyarmor")){
+                if(frames==12){
+                    Find.TickManager.Pause();
+                    Rand.PushState(5041);
+                    try{SkyArmorChecks(Check,Report);}finally{Rand.PopState();}
+                    Report("Sky armor complete");
+                    UnityEngine.Application.Quit();
+                }
                 return;
             }
             if(GenCommandLine.CommandLineArgPassed("rrsky")){

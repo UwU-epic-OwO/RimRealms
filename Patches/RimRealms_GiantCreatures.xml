@@ -1,0 +1,8 @@
+<Patch>
+  <!-- GCF 1.7 puts MayRequire on the list. Even without Biotech the
+       cross-reference loader still tries to resolve its SignalChip. -->
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/ThingDef[defName="GCF_MechScorpion"]/killedLeavingsPlayerHostile/SignalChip[not(/Defs/ThingDef[defName="SignalChip"])]</xpath>
+    <success>Always</success>
+  </Operation>
+</Patch>

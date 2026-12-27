@@ -12,6 +12,77 @@ public sealed partial class OriginComp
 
 public sealed partial class GameProbe
 {
+    static void SkyArmorChecks(Action<bool,string> check,Action<string> log){
+        var map=Find.CurrentMap;
+        var shooter=map.mapPawns.FreeColonistsSpawned.First();
+        bool ce=ModsConfig.IsActive("CETeam.CombatExtended");
+        bool bestiary=ModsConfig.IsActive("rimrealms.bestiary");
+        int samples=ce?12:120;
+        log($"CE={ce} Bestiary={bestiary} samples={samples}");
+        // Force hit location, then let the loaded damage worker resolve penetration and injuries.
+        float Mean(Pawn target,BodyPartRecord part,ThingDef bullet,bool ignore){
+            var shot=bullet.projectile;
+            int raw=shot.GetDamageAmount(null);
+            float ap=ce?(float)shot.GetType().GetField("armorPenetrationSharp").GetValue(shot):shot.GetArmorPenetration(null);
+            Rand.PushState(1741);
+            try{
+                float total=0;
+                for(int i=0;i<samples;i++){
+                    var hit=new DamageInfo(shot.damageDef,raw,ap,-1,shooter,part,bullet);
+                    hit.SetIgnoreArmor(ignore);
+                    total+=target.TakeDamage(hit).totalDamageDealt;
+                    if(target.Dead || target.Destroyed || target.health.hediffSet.PartIsMissing(part))
+                        throw new Exception("Lost target or part "+part.def);
+                    foreach(var injury in target.health.hediffSet.hediffs.OfType<Hediff_Injury>().ToList())
+                        target.health.RemoveHediff(injury);
+                }
+                return total/samples;
+            }finally{Rand.PopState();}
+        }
+        var kinds=new[]{"Thrumbo","dragon",SkywyrmComp.Race,SkywyrmComp.Frost,SkywyrmComp.Storm,SkywyrmComp.Venom,
+            "celestial","earth","construct","fey","fiend"};
+        if(bestiary)kinds=kinds.Concat(new[]{"RimRealms_Hydra","RimRealms_Mimic","RimRealms_GelatinousCube"}).ToArray();
+        bool mitigated=true,coverage=true;
+        foreach(var id in kinds){
+            var cell=CellFinder.RandomClosewalkCellNear(shooter.Position,map,12);
+            var p=id switch{
+                "dragon" or "celestial" or "construct" or "fiend"=>SummonedPawn.BindSpirit(shooter,id,cell),
+                "earth"=>SummonedPawn.CallEarth(shooter,cell),
+                "fey"=>SummonedPawn.CallFey(shooter,cell),
+                _=>PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDef.Named(id),null,tile:map.Tile,
+                    forceGenerateNewPawn:true,fixedBiologicalAge:id=="Thrumbo"?18:5,canGeneratePawnRelations:false))
+            };
+            if(!p.Spawned)GenSpawn.Spawn(p,cell,map);
+            var body=p.RaceProps.body;
+            float sharp=p.GetStatValue(StatDefOf.ArmorRating_Sharp),blunt=p.GetStatValue(StatDefOf.ArmorRating_Blunt);
+            // Vanilla bolt-action AP exceeds the gels' armor, so use a machine pistol for those two.
+            var bullet=ThingDef.Named(ce?"Bullet_303British_FMJ":body.defName=="RR_GelBody"?"Bullet_MachinePistol":"Bullet_BoltActionRifle");
+            log($"{p.def.defName} {body.defName} sharp={sharp} blunt={blunt} incoming={p.GetStatValue(StatDefOf.IncomingDamageFactor)} {bullet.defName}");
+            if(id=="dragon" || SkywyrmComp.IsNative(p)){
+                check(body.defName=="RR_SkywyrmBody" && body.AllParts.Count(r=>r.def.defName=="RR_DrakeWing")==2 &&
+                    sharp>0 && blunt>0 && (ce || Math.Abs(sharp-.45f)<.001f && Math.Abs(blunt-.18f)<.001f),"Skywyrm anatomy and ratings");
+            }
+            foreach(var part in body.AllParts){
+                int count=part.groups.Count(g=>g.defName=="CoveredByNaturalArmor");
+                bool surface=part.depth==BodyPartDepth.Outside && part.def.defName is not ("Eye" or "Ear" or "Nose");
+                if(id!="Thrumbo" && count!=(ce && surface?1:0)){
+                    coverage=false;
+                    log($"Unexpected coverage for {part.Label}: {count}");
+                }
+                if(part!=body.corePart && part.def.defName is not ("RR_DrakeWing" or "RR_SeraphWing" or "RR_HydraHead"))continue;
+                float normal=Mean(p,part,bullet,false),bypass=Mean(p,part,bullet,true);
+                log($"{part.Label} covered={count} normal={normal:F3} bypass={bypass:F3}");
+                mitigated &= normal<bypass && bypass>0;
+            }
+            p.Destroy();
+        }
+        check(mitigated,"Natural armor reduces projectile damage on torsos, wings and hydra heads, with a thrumbo control");
+        check(coverage,"CE covers external surfaces once and leaves internal organs and soft facial features exposed");
+        var parts=DefDatabase<BodyDef>.GetNamed("RR_SkywyrmBody").AllParts;
+        check(new[]{"HeadAttackTool","Teeth","FrontLeftPaw","FrontRightPaw","RR_DrakeTail"}.All(
+            id=>parts.Count(r=>r.groups.Any(g=>g.defName==id))==1),"Skywyrm attack groups preserved");
+    }
+
     void SkyChecks(bool reload,Action<bool,string> check,Action<string> log){
         var map=Find.CurrentMap;
         var handler=map.mapPawns.FreeColonistsSpawned.First(p=>p.Awake());

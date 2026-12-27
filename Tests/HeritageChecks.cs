@@ -67,6 +67,83 @@ public sealed partial class GameProbe
     void AlliedChecks(bool reload,Map map,Func<IntVec3> spot,Action<bool,string> check){
         var errors=LanguageDatabase.activeLanguage.loadErrors;
         if(errors?.Count>0)System.IO.File.WriteAllLines(System.IO.Path.Combine(GenFilePaths.SaveDataFolderPath,"provider-translations.txt"),errors);
+        if(GenCommandLine.CommandLineArgPassed("rrcinder")){
+            // Run with Cinders alone, with HAR, with Biotech, and with both.
+            const string id="polymerStride";
+            var kind=DefDatabase<PawnKindDef>.GetNamed("Cinder_Colonist");
+            var pawn=reload?map.mapPawns.FreeColonistsSpawned.First(p=>AlliedFolk.ForPawn(p)=="Cinder"):
+                PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind,Faction.OfPlayer,tile:map.Tile,forceGenerateNewPawn:true,
+                    canGeneratePawnRelations:false,fixedBiologicalAge:26,allowPregnant:false));
+            if(!reload)GenSpawn.Spawn(pawn,spot(),map);
+            var c=pawn.GetComp<OriginComp>();
+            var ancestry=Ancestry.Of(pawn);
+            check(c.HeritageName=="Cinder" && c.Families.Single()=="Cinder" && c.HeritageLocked &&
+                ancestry.Concept=="Cinder" && string.Equals(ancestry.Provider,"BreadMo.Cinders",StringComparison.OrdinalIgnoreCase),
+                $"Cinder identity {pawn.def.defName} {pawn.genes?.Xenotype?.defName} {ancestry.Provider}");
+            check(Ancestry.Mapped(new XenotypeDef{defName="Cinder_Xenotype"})==null &&
+                AlliedFolk.Family(new ThingDef{defName="Alien_Cinder"})==null &&
+                AlliedFolk.Family(ThingDef.Named("Cinder_Trailer"))==null &&
+                map.mapPawns.FreeColonistsSpawned.Any(p=>p!=pawn && p.def==ThingDefOf.Human &&
+                    AlliedFolk.ForPawn(p)==null && !p.GetComp<OriginComp>().Actions().Any(a=>a.Id==id)),
+                "Cinder excludes lookalikes, trailer animals and ordinary humans");
+            var action=c.Actions().Single(a=>a.Id==id);
+            bool chinese=GenCommandLine.CommandLineArgPassed("rrchinese");
+            check(action.Name==(chinese?"聚合物疾步":"Polymer Stride") && !action.Description.Contains("RR_") &&
+                DisplayText.Get("Cinder")==(chinese?"烟烬":"Cinder"),"Localized "+action.Name);
+            float StatFactor(string name){
+                float value=1;
+                DefDatabase<StatDef>.GetNamed(name).parts.OfType<ClassPart>().Single().TransformValue(StatRequest.For(pawn),ref value);
+                return value;
+            }
+            check(Mathf.Approximately(StatFactor("GeneralLaborSpeed"),1.15f) && StatFactor("WorkSpeedGlobal")==1,
+                "Fleet Mechanic improves general labor only");
+            if(!reload){
+                check(action.Disabled==null && StatFactor("MoveSpeed")==1 && StatFactor("StaggerDurationFactor")==1,
+                    "Ready "+id+" "+action.Disabled);
+                if(GenCommandLine.CommandLineArgPassed("rrcinderauto")){
+                    var cell=GenRadial.RadialCellsAround(pawn.Position,9,false).First(t=>t.InBounds(map) &&
+                        !t.InHorDistOf(pawn.Position,6) && !t.Fogged(map) && t.Standable(map) &&
+                        t.GetFirstPawn(map)==null && GenSight.LineOfSight(pawn.Position,t,map));
+                    var foe=PawnGenerator.GeneratePawn(PawnKindDefOf.Pirate,Faction.OfPirates,map.Tile);
+                    GenSpawn.Spawn(foe,cell,map);
+                    bool drafted=pawn.Drafted;
+                    try{
+                        var auto=HarmonyLib.AccessTools.Method(typeof(OriginComp),"AutoAllied");
+                        pawn.drafter.Drafted=true;
+                        c.SetMode(id,AutoMode.Cautious);
+                        check(c.CanAutomate && foe.HostileTo(pawn) && !foe.Downed,"Drafted Cinder faces a visible pirate");
+                        auto.Invoke(c,new object[]{"Cinder"});
+                        check(c.Charges(id,2)==2 && StatFactor("MoveSpeed")==1,"Cautious waits beyond 6 cells");
+                        c.SetMode(id,AutoMode.Balanced);
+                        auto.Invoke(c,new object[]{"Cinder"});
+                        auto.Invoke(c,new object[]{"Cinder"});
+                        check(c.Charges(id,2)==1 && StatFactor("MoveSpeed")==1.25f,"Balanced triggers once within 9 cells");
+                    }finally{
+                        pawn.drafter.Drafted=drafted;
+                        if(foe.Spawned)foe.Destroy();
+                    }
+                }else action.Use();
+                action.Use();
+                c.SetMode(id,AutoMode.Balanced);
+                CharacterSheet.Open(pawn,SheetPage.Creature);
+                var panel=InspectTabManager.GetSharedInstance(typeof(AttributeTab));
+                HarmonyLib.AccessTools.Field(typeof(AttributeTab),"page").SetValue(panel,3);
+            }
+            check(c.Mode(id)==AutoMode.Balanced && c.Charges(id,2)==1 && c.Actions().Single(a=>a.Id==id).Disabled!=null &&
+                c.PowerLines(true).Any(line=>line.Contains(action.Name)),"Single charge, timer and policy "+id);
+            check(StatFactor("MoveSpeed")==1.25f && StatFactor("StaggerDurationFactor")==.25f,"Polymer Stride stat effects");
+            if(!reload){
+                int start=Find.TickManager.TicksGame;
+                try{
+                    Find.TickManager.DebugSetTicksGame(start+479);
+                    check(StatFactor("MoveSpeed")==1.25f,"Polymer Stride lasts eight seconds");
+                    Find.TickManager.DebugSetTicksGame(start+480);
+                    check(StatFactor("MoveSpeed")==1 && StatFactor("StaggerDurationFactor")==1 &&
+                        c.Charges(id,2)==1 && c.Actions().Single(a=>a.Id==id).Disabled==null,"Stride expires without refund");
+                }finally{Find.TickManager.DebugSetTicksGame(start);}
+            }
+            return;
+        }
         if(GenCommandLine.CommandLineArgPassed("rrrevia")){
             bool bio=GenCommandLine.CommandLineArgPassed("rrbio");
             Pawn Make(string kind,XenotypeDef x=null,IntVec3? center=null){

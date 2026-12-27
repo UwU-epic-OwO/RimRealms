@@ -5,7 +5,7 @@ using Verse;
 
 namespace RimDND;
 
-// Match the provider and its actual race, never a pawn label or a xenotype name.
+// Match provider-owned definitions, never a pawn label or a translated name.
 // No HAR assembly reference, and no changes to a provider's ThingDefs.
 internal static class AlliedFolk
 {
@@ -32,6 +32,7 @@ internal static class AlliedFolk
         Add("HenTaiLoliTeam.Axolotl","MoeLotl","secondSpring",FeatureArt.Recovery,"Axolotl");
         Add("miho.fortifiedoutremer","Miho","spiritBalm",FeatureArt.Boon,"Alien_Miho");
         Add("SpankyH.BunRace.core","Bun","springStep",FeatureArt.Haste,"Alien_BunTribe");
+        Add("BreadMo.Cinders","Cinder","polymerStride",FeatureArt.Haste,"Alien_Cinder");
     }
     internal static string Family(ThingDef race)=>race?.defName is string name && name!="Human" && races.TryGetValue(name,out var e) &&
         e.Owner.Equals(race.modContentPack?.PackageIdPlayerFacing,StringComparison.OrdinalIgnoreCase)?e.Family:null;
@@ -39,8 +40,28 @@ internal static class AlliedFolk
     // are deliberately insufficient to identify the full provider xenotype.
     internal static bool Revian(XenotypeDef x)=>x?.defName=="RevianXenotype" &&
         "FS.ReviaRaceBiotech".Equals(x.modContentPack?.PackageIdPlayerFacing,StringComparison.OrdinalIgnoreCase);
-    internal static string ForPawn(Pawn p)=>p.def==ThingDefOf.Human?
-        (ModsConfig.BiotechActive && Revian(p.genes?.Xenotype)?"Revia":null):Family(p.def);
+    static bool FromCinders(Def def)=>Profiles["Cinder"].Owner.Equals(def?.modContentPack?.PackageIdPlayerFacing,StringComparison.OrdinalIgnoreCase);
+    internal static string HumanFamily(XenotypeDef x)=>Revian(x)?"Revia":
+        x?.defName=="Cinder_Xenotype" && FromCinders(x)?"Cinder":null;
+
+    // With neither HAR nor Biotech, Cinder_BasePawn is Human. Its starting
+    // conditions survive recruitment even if RimWorld changes the pawn kind.
+    static class CinderBody
+    {
+        internal static readonly bool Fallback=ModsConfig.IsActive("BreadMo.Cinders") &&
+            !FromCinders(DefDatabase<ThingDef>.GetNamedSilentFail("Alien_Cinder"));
+        internal static readonly HediffDef Tentacles=Marker("Cinder_UncontrollableTentacles"),Regen=Marker("Cinder_Regen");
+        static HediffDef Marker(string name){
+            if(!Fallback)return null;
+            var def=DefDatabase<HediffDef>.GetNamedSilentFail(name);
+            return FromCinders(def)?def:null;
+        }
+    }
+    internal static HediffDef CinderOrigin(Pawn p)=>!ModsConfig.BiotechActive && p.def==ThingDefOf.Human &&
+        CinderBody.Tentacles!=null && CinderBody.Regen!=null && p.health?.hediffSet is {} set &&
+        set.HasHediff(CinderBody.Tentacles) && set.HasHediff(CinderBody.Regen)?CinderBody.Tentacles:null;
+    internal static string ForPawn(Pawn p)=>p.def!=ThingDefOf.Human?Family(p.def):
+        ModsConfig.BiotechActive?HumanFamily(p.genes?.Xenotype):CinderOrigin(p)!=null?"Cinder":null;
     internal static bool Known(string family)=>family!=null && Profiles.ContainsKey(family);
     internal static string Text(string family,string key)=>("RR_"+family+key).Translate().ToString();
 }
@@ -81,6 +102,9 @@ public sealed partial class OriginComp
             ("Revia","MoveSpeed") when PersonalFolk(family)=>1.25,
             ("Revia","MeleeCooldownFactor") when PersonalFolk(family)=>.7,
             ("Monolyn","SocialImpact")=>1.2,
+            ("Cinder","GeneralLaborSpeed")=>1.15,
+            ("Cinder","MoveSpeed") when PersonalFolk(family)=>1.25,
+            ("Cinder","StaggerDurationFactor") when PersonalFolk(family)=>.25,
             ("Kiiro","PlantWorkSpeed")=>1.2,
             ("Kiiro","MeleeCooldownFactor") when PersonalFolk(family)=>.6,
             ("Kiiro","StaggerDurationFactor") when PersonalFolk(family)=>.25,
@@ -197,6 +221,7 @@ public sealed partial class OriginComp
                 SpellBursts.FolkSense(Caster,AlliedFolk.Profiles[family].Id,9);
                 SenseFoes(9,true,true);
             }else if(family=="Bun")SpellBursts.AccentAt(Signature.Step,Caster);
+            else if(family=="Cinder")SpellBursts.AccentAt(Signature.Surge,Caster);
             else SpellBursts.AncestryAt(Caster,family);
         }
         Invalidate();
@@ -217,6 +242,7 @@ public sealed partial class OriginComp
             "Kurin"=>SenseFoes(mode==1?4:mode==2?6:9,true),
             "Rabbie"=>Caster.equipment?.Primary?.def.IsRangedWeapon==true && VisibleFoe(mode==1?12:mode==2?20:30),
             "Revia"=>VisibleFoe(3+3*mode,true),
+            "Cinder"=>VisibleFoe(3+3*mode),
             "Monolyn"=>TempHP==0 && VisibleFoe(3+3*mode),
             _=>SenseFoes(3+3*mode,false)
         };

@@ -31,7 +31,7 @@ internal readonly struct Ancestry
 
     internal static string Mapped(Def d){
         if(d==null || Creatures.Conflict(d))return null;
-        if(d is XenotypeDef x && AlliedFolk.Revian(x))return "Revia";
+        if(d is XenotypeDef x && AlliedFolk.HumanFamily(x) is string family)return family;
         if(d is ThingDef t && AlliedFolk.Family(t) is string ally)return ally;
         if(Creatures.Mapping(d) is { } profile)return profile.concept;
         return d is XenotypeDef && string.Equals(d.modContentPack?.PackageIdPlayerFacing,Joe,StringComparison.OrdinalIgnoreCase)
@@ -57,10 +57,11 @@ internal readonly struct Ancestry
         // Keep an unrecognized alien body visible even if its gene tracker
         // defaults to Baseliner. Custom and hybrid names are display only.
         bool useXeno=heritage!=null || (p.def==ThingDefOf.Human && x!=null && x!=XenotypeDefOf.Baseliner);
-        source=useXeno?x:p.def;
+        var cinder=AlliedFolk.CinderOrigin(p);
+        source=useXeno?x:(Def)cinder??p.def;
         var family=p.GetComp<OriginComp>()?.familyOrigins;
         Concept=family?.Count>0?string.Join(" / ",family):heritage??Mapped(p.def)??
-            (source==ThingDefOf.Human?"Human":source.LabelCap.ToString());
+            (cinder!=null?"Cinder":source==ThingDefOf.Human?"Human":source.LabelCap.ToString());
         Lineage=genes?.XenotypeLabelCap??Concept;
     }
     internal bool HasAbility(string name){

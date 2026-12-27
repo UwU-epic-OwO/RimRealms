@@ -8,7 +8,7 @@ The review covered 37 visible Bilibili comments and replies, including the autho
 - [Time Stop](https://www.bilibili.com/video/BV1qTSTzsEAd) had 11 entries. Viewers asked about modded dragon forms, spell DCs and saving throws. One had trouble finding the download. Keep a direct Workshop link visible. The dragon around 0:03 was hard to recognize.
 - [Wish](https://www.bilibili.com/video/BV1efUZzZEaP) had two positive entries.
 
-The [bilingual FAQ](../Guides/Compatibility.md#compatibility-faq) distinguishes integrations, partial coverage, experimental CE and unverified combinations. Follow up with package IDs before promising support for a named collection. Prioritize a stacking test with RPG成长系统 and an eligibility check for 天慧龙. No public replies or description changes were posted.
+The [bilingual FAQ](../Guides/Compatibility.md#compatibility-faq) distinguishes integrations, partial coverage, experimental CE and unverified combinations. The [provider checks](ProviderChecks.md) cover ISEKAI RPG LEVELING and Reeve’s RPG Growth separately for the RPG成长系统 question and Sky Render’s 天彗龙 for the 天慧龙 question. Confirm package IDs before extending results to similarly named mods or collections.
 
 ## What AC currently represents
 

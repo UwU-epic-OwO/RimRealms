@@ -22,6 +22,7 @@ internal static class Heritage
     // policy and charge fields before deciding which powers the pawn owns.
     internal static readonly bool Enabled=NativeEnabled || ModsConfig.BiotechActive &&
         (ModsConfig.IsActive("JoeOwnage.5eXenos") || ModsConfig.IsActive("FS.ReviaRaceBiotech"));
+    internal static readonly bool HumanPowers=Enabled || ModsConfig.IsActive("BreadMo.Cinders");
     static readonly Dictionary<GeneDef,Vector3> builds=new();
     static Heritage(){
         if(!ModsConfig.BiotechActive)return;

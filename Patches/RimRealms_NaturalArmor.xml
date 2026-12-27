@@ -1,0 +1,28 @@
+<Patch>
+  <!-- CE reads natural armor only on marked body parts. Follow its quadruped
+       and mechanoid coverage on Core bodies and the two optional Bestiary bodies.
+       Preserve existing attack groups and other providers' coverage. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/BodyPartGroupDef[defName="CoveredByNaturalArmor"]</xpath>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/BodyDef[
+            defName="RR_SkywyrmBody" or defName="RR_SeraphBody" or defName="RR_BriarBody" or defName="RR_HellhoundBody" or
+            defName="RR_TerraBody" or defName="RR_SentinelBody" or defName="RR_HydraBody" or defName="RR_GelBody"
+          ]//*[def and not(depth="Inside" or def="Eye" or def="Ear" or def="Nose") and not(groups)]</xpath>
+          <value><groups><li>CoveredByNaturalArmor</li></groups></value>
+          <success>Always</success>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/BodyDef[
+            defName="RR_SkywyrmBody" or defName="RR_SeraphBody" or defName="RR_BriarBody" or defName="RR_HellhoundBody" or
+            defName="RR_TerraBody" or defName="RR_SentinelBody" or defName="RR_HydraBody" or defName="RR_GelBody"
+          ]//*[def and not(depth="Inside" or def="Eye" or def="Ear" or def="Nose")]/groups[not(li="CoveredByNaturalArmor")]</xpath>
+          <value><li>CoveredByNaturalArmor</li></value>
+          <success>Always</success>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+</Patch>

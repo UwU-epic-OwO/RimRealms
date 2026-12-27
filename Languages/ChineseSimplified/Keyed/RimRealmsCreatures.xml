@@ -117,4 +117,8 @@
   <RRText_Creature_Menagerie_three_eye_rays>Menagerie · 三种眼射线</RRText_Creature_Menagerie_three_eye_rays>
   <RRText_Creature_Menagerie_thrown_tools>Menagerie · 投掷工具</RRText_Creature_Menagerie_thrown_tools>
   <RRText_Creature_Soar_Healing_or_Interpose>翱翔 · 治疗或格挡</RRText_Creature_Soar_Healing_or_Interpose>
+  <RR_CreatureName_Valstrax>天彗龙</RR_CreatureName_Valstrax>
+  <RR_CreatureName_Rathalos>雄火龙</RR_CreatureName_Rathalos>
+  <RRText_Creature_Valstrax_Powers>喷射翼与龙气炮 · 无法变形为此生物</RRText_Creature_Valstrax_Powers>
+  <RRText_Creature_Rathalos_Powers>火焰吐息与利爪攻击 · 无法变形为此生物</RRText_Creature_Rathalos_Powers>
 </LanguageData>

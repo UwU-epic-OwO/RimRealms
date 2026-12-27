@@ -101,6 +101,11 @@
   <RR_MoeLotlEffect>Regenerate 6 points of your own fresh injuries per proficiency bonus. Leaves scars, disease and prosthetics alone. No charge is spent without healing. Cooldown 6 s.</RR_MoeLotlEffect>
   <RR_MoeLotlAuto>While drafted, wait until one of your own fresh wounds reaches 16 / 10 / 5 severity.</RR_MoeLotlAuto>
   <RR_BalmCooldown>Recovering · {0}</RR_BalmCooldown>
+  <RRText_Cinder>Cinder</RRText_Cinder>
+  <RR_CinderTraits>Fleet Mechanic · General labor speed increases by 15%.</RR_CinderTraits>
+  <RR_CinderPower>Polymer Stride</RR_CinderPower>
+  <RR_CinderEffect>For 8 seconds, move 25% faster and reduce stagger duration by 75%.</RR_CinderEffect>
+  <RR_CinderAuto>Trigger when a visible enemy is within 6 / 9 / 12 cells.</RR_CinderAuto>
   <RRText_Revia>Revia</RRText_Revia>
   <RR_ReviaTraits>Foxshade · Hunting stealth increases by 20%.</RR_ReviaTraits>
   <RR_ReviaPower>Blood Hunt</RR_ReviaPower>
