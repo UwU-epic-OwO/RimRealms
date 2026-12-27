@@ -2,11 +2,26 @@
 
 [Core roadmap](Compatibility.md#core-roadmap) · [Player compatibility tables](../Guides/Compatibility.md)
 
-Guild development merged into `main` at `adb83f0`. Test the combined Core candidate before tagging v0.5.0. Shared integration rules stay in Core. Ancestries and Bestiary remain optional.
+**Maintainer handoff after [v0.5.0](https://github.com/UwU-epic-OwO/RimRealms/releases/tag/v0.5.0).** The author uploaded Core to Steam. The release tag points to `899a39d`. The local Workshop upload folder matched the GitHub Core build at packaging. The Ancestries and Bestiary ZIPs match v0.4.7 byte for byte. Guild contracts, portals, dungeons, rune equipment, tools and group build plans shipped in Core. Keep shared integration rules here and both content modules optional.
 
-## v0.5.0 release review
+## Next maintenance pass
 
-The [architecture guide](CoreArchitecture.md) covers the folder migration, cast lifecycle, geometry, idle cost, active effects and test entry points. The remaining work is grouped by the result players should see.
+Treat this as a proposed order. Give reproducible save corruption, lost items or blocked progression priority over the rest.
+
+1. **Reproduce CE natural armor coverage.** Earlier isolated trials on an adult wild fire skywyrm showed a torso rating of 3.64 sharp and 2 blunt. A .303 FMJ hit for 20 with no coverage and averaged 8.80 with only the coverage group enabled. Check `RR_SkywyrmBody` in [the shared body definition](../Defs/RimRealms_Skywyrm.xml) against CE's `CoveredByNaturalArmor` group. Compare actual torso and wing hits on all four wild variants and the summoned body, with a thrumbo control. Preserve the vanilla result and exclude internal organs. Verify current CE behavior before proposing a coverage change. The original diagnostic toggle was confined to a test profile.
+2. **Protect a colony in mid-expedition.** Keep an untouched v0.5.0 save and run on copies. For both caravan and portal travel, reload before returning home, after XP is awarded and again after payment. Check rescue credit, deadline, surviving party, gear, one item choice and exactly one payout. Exercise a cancelled claim and a late return. See [Guild regression checks](GuildQuests.md#persistence-and-verification) and `Tests/GuildChecks.cs`.
+3. **Protect unattended progression.** Use `Tests/BuildPlanChecks.cs` and compare a group assignment with a manual build. Include a partial multiclass match, a recruit awaiting a rebuild and an ineligible pawn. Reload during a pause and after earning enough XP. Confirm existing choices survive, the plan resumes once, and proficiency, feat, attribute points, prepared spells and cantrips obey their limits.
+4. **Measure the reported problem first.** Compare idle and crowded maps with identical populations and providers. Separate simulation time, retained memory after collection, rendered frames and audio. Use player reports to select the next compatibility or visual review. A missing review verdict in a ledger does not establish that an effect is missing.
+
+Before editing, read [Core architecture](CoreArchitecture.md) and the [gameplay checklist](GameplayReview.md). Keep saved identifiers stable. Check the player path, English and Simplified Chinese explanations and affected tests together. Coordinate guide and publishing changes with their owners. The release checklist and division of responsibility live in [AGENTS.md](../AGENTS.md).
+
+## Next design milestone
+
+Once the expedition and equipment loops are reliable, the [industry proposal](ColonyMagic.md) can build on existing enchantments. A small first experiment could let a colony study recovered notes, brew one potion at a drug lab with an ordinary bill and pack it for a caravan. Compare labor, ingredients, trade value, treatment and resale with existing medicine before expanding the catalogue. Keep roster additions, campaigns and optional turn-based combat in their [roadmap phases](Compatibility.md#core-roadmap).
+
+## v0.5.0 release review history
+
+The [architecture guide](CoreArchitecture.md) covers the folder migration, cast lifecycle, geometry, idle cost, active effects and test entry points. These were the review criteria for the shipped build. The evidence below records what was exercised and what remains open.
 
 1. **Recognizable spells and abilities.** The [spell ledger](AVSpells.tsv) has 138 priority entries out of 364. The [ability ledger](AVAbilities.tsv) has 143 out of 317. These are review counts. Several entries already have dedicated effects and gameplay checks. Review existing footage and capture missing cases with live sound. Begin with area boundaries, reactions and high-impact spells. Continue through utility, summoning, travel and ordinary variants. Record shared demonstrations by ID and flag failures for rework. Keep formal approval tied to the criteria below.
 2. **Predictable combat cost.** Repeat the [raid profile](CoreArchitecture.md#measurements-during-the-overhaul) with the same active population, targets and controlled damage in both runs. Separate idle, ordinary combat and classed combat. Measure tick time, allocations, retained memory and rendered frame time separately. Profile repeated targeting, ally checks, auras, reaction checks and overlapping effects before changing them. Include the larger colony and multiple maps from [release checks](CoreReleaseChecks.md#outstanding-release-checks).
@@ -21,7 +36,7 @@ The [architecture guide](CoreArchitecture.md) covers the folder migration, cast 
 - [x] Bedroll protection, the original bed and expiry worked with and without CE. An occupied shelter survived an English-to-Chinese reload. Brain-linked trauma, form overflow, immunity, the training dummy and normal recovery passed in live tests. The vitality planner showed Tough and Boon of Fortitude in both languages. Inspect the guide chapters on defense and work after any future rule changes.
 - [x] Both 8 vs 8 normal-speed autonomous fights finished 1,500 ticks. In the 30 vs 100 live simulation, median tick time with classes was 10.88 ms without CE and 10.89 ms with CE. Ordinary pawns measured 7.18 and 10.20 ms respectively. Survivor counts and combat actions differed, so these are scenario results, not a standalone cost estimate. With all 130 pawns held in place, median pre-damage time over three samples of 1,000 calls was 81 µs with classes and 61 µs without. Under CE these figures were 74 and 55 µs. These comparisons kept Core loaded throughout. Concurrent game processes shared the CPU.
 - [ ] Keep rendered frame time, long-run memory, alternate renderers and mixed-audio review separate from simulation tests. Repeat any player-visible targeting issues at multiple zoom levels. Check physical clicks on the final reward selection.
-- [ ] Publishing handoff. Refresh the generated class guide for Tough, Fortitude and the earlier work XP and proficiency changes. Confirm dependency lists, bilingual Guild copy and release notes, then verify the tag and all three asset hashes. Keep Steam submission with the author.
+- [x] The generated class guide covers Tough, Fortitude, work XP and proficiencies. The bilingual Guild guides and release notes are available. The public tag and three asset hashes were verified. The author confirmed the Workshop upload.
 
 ## Maintenance priorities
 
