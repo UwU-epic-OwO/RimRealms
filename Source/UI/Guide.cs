@@ -13,7 +13,7 @@ public sealed class MainTabWindow_Guide : MainTabWindow
 
     // IDs are independent of translated titles and of the installed modules.
     internal static readonly string[] Chapters = {
-        "Start", "Practice", "Guild", "Contracts", "Dungeons", "Relations", "Runes", "Tools", "Scores", "Classes", "Plan", "Retrain",
+        "Start", "Practice", "Guild", "Contracts", "Dungeons", "Caverns", "Relations", "Runes", "Tools", "Scores", "Classes", "Plan", "Retrain",
         "Combat", "Defense", "Auto", "Book", "Slots", "Aim", "Focus", "Healing",
         "Colony", "Companions", "Travel", "Raid", "Ancestry", "Beasts", "Rules"
     };
@@ -50,6 +50,7 @@ public sealed class MainTabWindow_Guide : MainTabWindow
         {
             if(!guild && id is "Guild" or "Contracts" or "Relations") continue;
             if(id=="Dungeons" && (!guild || DefDatabase<ThingDef>.GetNamedSilentFail("RR_StairExit")==null)) continue;
+            if(id=="Caverns" && (!guild || DefDatabase<ThingDef>.GetNamedSilentFail("RR_IceSpire")==null)) continue;
             if(id=="Runes" && (!guild || DefDatabase<ThingDef>.GetNamedSilentFail("RR_RuneFlameTongue")==null)) continue;
             if(id=="Tools" && (!guild || DefDatabase<ThingDef>.GetNamedSilentFail("RR_Jug")==null)) continue;
             if(id=="Beasts" && !ModsConfig.IsActive("rimrealms.bestiary")) continue;

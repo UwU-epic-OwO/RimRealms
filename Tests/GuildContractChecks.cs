@@ -8,7 +8,7 @@ namespace RimDND;
 
 public sealed partial class GameProbe
 {
-    // -rimdndclass -rrcontracts [-rrwarg] [-rrcaravan]
+    // -rimdndclass -rrcontracts [-rrwarg|-rrrescue|-rrsignal|-rrarchive] [-rrcaravan]
     // Reload Halfway or Owed with the same switches plus -rimdndreload.
     static void ContractFrame(int frame,bool reload,Action<bool,string> check,Action<string> report,Action<string> shot){
         if(frame<10)return;
@@ -16,7 +16,9 @@ public sealed partial class GameProbe
         var home=Find.Maps.First(m=>m.IsPlayerHome);
         bool hunt=GenCommandLine.CommandLineArgPassed("rrwarg");
         bool portal=!GenCommandLine.CommandLineArgPassed("rrcaravan");
-        var key=hunt?GuildJob.Warg:GuildJob.Sabotage;
+        var key=hunt?GuildJob.Warg:GenCommandLine.CommandLineArgPassed("rrrescue")?GuildJob.Rescue:
+            GenCommandLine.CommandLineArgPassed("rrsignal")?GuildJob.Signal:
+            GenCommandLine.CommandLineArgPassed("rrarchive")?GuildJob.Archive:GuildJob.Sabotage;
         var board=g.Board();
         if(frame==10){
             Find.TickManager.Pause();
@@ -33,8 +35,13 @@ public sealed partial class GameProbe
                 g.portalMode=portal;
                 g.Open(home);
                 check(g.CanTake(GuildJob.Warg) && !g.SelectOffer(home,GuildJob.Sabotage),"Fresh guild reputation gate");
-                if(!hunt)g.reputation=10;
-                check(g.SelectOffer(home,key) && g.level>=(hunt?3:7) && !g.BladeAvailable(key),"Selectable job and floor");
+                int required=GuildLedger.Required(key);
+                if(required>0){
+                    g.reputation=required-1;
+                    check(!g.SelectOffer(home,key),"Contract locked below threshold");
+                }
+                g.reputation=required;
+                check(g.SelectOffer(home,key) && g.level>=GuildLedger.LevelFor(1,key) && !g.BladeAvailable(key),"Selectable job and floor");
             }
             Find.WindowStack.Add(new GuildBoard(board));
         }
@@ -67,8 +74,18 @@ public sealed partial class GameProbe
                 }
                 g.Refresh();
                 check(g.party.Single()==actor && g.stage==GuildStage.Assault,"Expedition entered combat");
-                GuildEncounterChecks.Verify(g,actor.Map,check);
-                if(!hunt){
+                if(key==GuildJob.Signal)GuildSignalChecks.Verify(g,actor,false,check);
+                else if(key==GuildJob.Archive)GuildArchiveChecks.Verify(g,actor,false,check);
+                else if(key==GuildJob.Rescue){
+                    GuildCryptChecks.Routes(actor.Map,check);
+                    check(g.captive.IsPrisoner && g.captive.Position==actor.Map.Center+new IntVec3(17,0,17) &&
+                        g.captive.mindState.WillJoinColonyIfRescued,"Captive in the northeast chamber");
+                    actor.Position=GenAdj.CellsAdjacent8Way(g.captive).First(c=>c.Standable(actor.Map));
+                    actor.Notify_Teleported();
+                    g.Refresh();
+                    check(!g.rescued && g.stage==GuildStage.Assault,"Reaching the prisoner alone gives no credit");
+                }else GuildEncounterChecks.Verify(g,actor.Map,check);
+                if(key==GuildJob.Sabotage){
                     (portal?g.storeA:g.storeB).TakeDamage(new DamageInfo(DamageDefOf.Blunt,9999,2,-1,actor));
                     g.Refresh();
                     check(g.stage==GuildStage.Assault && g.storesBroken==(portal?1:2),"First depot alone cannot win");
@@ -80,7 +97,29 @@ public sealed partial class GameProbe
                 var stair=g.missionGate??g.site.Map.listerThings.AllThings.OfType<GuildStair>().SingleOrDefault();
                 g.Refresh();
                 check(g.stage==GuildStage.Assault && !g.Pay(board,g.Choices.First()),"No early claim on reload");
-                if(hunt){
+                if(key==GuildJob.Signal)GuildSignalChecks.Verify(g,actor,true,check);
+                else if(key==GuildJob.Archive)GuildArchiveChecks.Verify(g,actor,true,check);
+                else if(key==GuildJob.Rescue){
+                    check(g.captive.IsPrisoner && !g.party.Contains(g.captive),"Captive persists outside the XP party");
+                    if(GenCommandLine.CommandLineArgPassed("rrlostrescue")){
+                        g.captive.Kill(null);
+                        g.Refresh();
+                        check(g.stage==GuildStage.Failed && !g.Pay(board,g.Choices.First()),"A dead captive fails the rescue");
+                    }else{
+                        var scout=g.captive;
+                        if(scout.Position.Fogged(actor.Map))FloodFillerFog.FloodUnfog(scout.Position,actor.Map);
+                        CameraJumper.TryJumpAndSelect(actor);
+                        actor.drafter.Drafted=false;
+                        var options=FloatMenuMakerMap.GetOptions(new(){actor},scout.DrawPos,out _);
+                        var order=options.FirstOrDefault(o=>!o.Disabled && o.Label.Contains("FreePrisoner".Translate().ToString()));
+                        check(order!=null,"Native rescue command among "+string.Join(", ",options.Select(o=>o.Label)));
+                        order.action();
+                        for(int i=0;i<600 && scout.Faction!=Faction.OfPlayer && g.stage==GuildStage.Assault;i++)
+                            Find.TickManager.DoSingleTick();
+                        g.Refresh();
+                        check(g.rescued && scout.Faction==Faction.OfPlayer,"Freed captive joins without a leader kill");
+                    }
+                }else if(hunt){
                     check(g.leader?.Map==actor.Map && g.leader.MentalStateDef==MentalStateDefOf.ManhunterPermanent,
                         "Same hostile pack leader after reload");
                     g.leader.Kill(null);
@@ -97,17 +136,30 @@ public sealed partial class GameProbe
                     }
                     remaining.TakeDamage(new DamageInfo(DamageDefOf.Blunt,9999,2,-1,actor));
                 }
+                if(g.stage==GuildStage.Failed){
+                    check(GenCommandLine.CommandLineArgPassed("rrlostsignal") || GenCommandLine.CommandLineArgPassed("rrlostarchive") ||
+                        GenCommandLine.CommandLineArgPassed("rrlostrescue"),"Expected objective failure");
+                    UnityEngine.Application.Quit();
+                    return;
+                }
                 g.Refresh();
                 check(g.stage==GuildStage.Return && !g.Bonus,"Only the objective was necessary");
                 var hero=actor.GetComp<OriginComp>();
                 int xp=hero.Build.XP;
-                if(stair!=null){
-                    actor.DeSpawn();
-                    GenSpawn.Spawn(actor,stair.Position,stair.Map);
-                    stair.exit.OnEntered(actor);
+                void Climb(Pawn p){
+                    p.DeSpawn();
+                    GenSpawn.Spawn(p,stair.Position,stair.Map);
+                    stair.exit.OnEntered(p);
+                }
+                if(stair!=null)Climb(actor);
+                if(key==GuildJob.Rescue){
+                    g.Refresh();
+                    check(g.stage==GuildStage.Return && hero.Build.XP==xp,"Survivor alone cannot claim a rescue");
+                    Climb(g.captive);
                 }
                 if(!portal){
-                    var back=CaravanExitMapUtility.ExitMapAndCreateCaravan(new[]{actor},Faction.OfPlayer,actor.Map.Tile,home.Tile,home.Tile,false);
+                    var travelers=key==GuildJob.Rescue?new[]{actor,g.captive}:new[]{actor};
+                    var back=CaravanExitMapUtility.ExitMapAndCreateCaravan(travelers,Faction.OfPlayer,actor.Map.Tile,home.Tile,home.Tile,false);
                     TravelArrival.Move(back,home.Tile);
                 }
                 g.Refresh();

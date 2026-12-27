@@ -40,7 +40,13 @@ public sealed partial class GuildStair : MapPortal
         Map map;
         var previous=CryptRooms.Requested;
         try{
-            if(mission && g.job==GuildJob.Sabotage)CryptRooms.Requested=CryptPlan.Foundry;
+            if(mission)CryptRooms.Requested=g.job switch{
+                GuildJob.Sabotage=>CryptPlan.Foundry,
+                GuildJob.Signal=>CryptPlan.Volcanic,
+                GuildJob.Archive=>CryptPlan.Toxic,
+                GuildJob.Rescue=>CryptPlan.Ice,
+                _=>previous
+            };
             map=base.GeneratePocketMapInt();
         }finally{CryptRooms.Requested=previous;}
         if(mission && !g.Lich){

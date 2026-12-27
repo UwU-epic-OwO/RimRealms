@@ -23,6 +23,18 @@ public sealed class GuildEncounter : SitePartWorker
     internal static void Populate(Map map,GuildLedger g,List<IntVec3> cells,Faction faction){
         if(g.job==GuildJob.Warg){Pack(map,g,cells);return;}
         if(g.job==GuildJob.Sabotage){Depots(map,g,cells,faction);return;}
+        if(g.job==GuildJob.Signal){g.StartSignal(map,faction);return;}
+        if(g.job==GuildJob.Archive){g.StartArchive(map,faction);return;}
+        if(g.job==GuildJob.Rescue){
+            foreach(int i in new[]{0,1}){
+                var guard=GuildCompany.Spawn(map,cells[i],faction,i==0?PathClass.Fighter:PathClass.Ranger,g.level,false);
+                if(guard==null){g.Close(false);return;}
+                LordMaker.MakeNewLord(faction,new LordJob_DefendPoint(guard.Position,6f,13f),map,new[]{guard});
+            }
+            SpawnCaptive(map,g,faction,cells[3]);
+            Find.LetterStack.ReceiveLetter(g.Title,"RR_RescueArrival".Translate(g.captive.LabelShortCap),LetterDefOf.ThreatSmall,g.captive);
+            return;
+        }
         var guards=new List<Pawn>();
         var roles=g.job switch{
             GuildJob.Ash=>new[]{PathClass.Wizard,PathClass.Paladin,PathClass.Rogue},
@@ -43,12 +55,15 @@ public sealed class GuildEncounter : SitePartWorker
             Find.LetterStack.ReceiveLetter(g.Title,"RR_Ambush".Translate(g.leader.LabelShortCap),LetterDefOf.ThreatSmall,g.leader);
             return;
         }
-        g.captive=PrisonerWillingToJoinQuestUtility.GeneratePrisoner(map.Tile,faction);
-        GenSpawn.Spawn(g.captive,cells.Skip(3).OrderByDescending(c=>c.DistanceToSquared(g.leader.Position)).First(),map);
-        g.captive.mindState.WillJoinColonyIfRescued=true;
-        g.stage=GuildStage.Assault;
+        SpawnCaptive(map,g,faction,cells.Skip(3).OrderByDescending(c=>c.DistanceToSquared(g.leader.Position)).First());
         Find.LetterStack.ReceiveLetter(g.Title,"RR_Assault".Translate(),LetterDefOf.ThreatSmall,
             new LookTargets(g.leader,g.captive));
+    }
+    static void SpawnCaptive(Map map,GuildLedger g,Faction faction,IntVec3 cell){
+        g.captive=PrisonerWillingToJoinQuestUtility.GeneratePrisoner(map.Tile,faction);
+        GenSpawn.Spawn(g.captive,cell,map);
+        g.captive.mindState.WillJoinColonyIfRescued=true;
+        g.stage=GuildStage.Assault;
     }
 
     static void Pack(Map map,GuildLedger g,List<IntVec3> cells){

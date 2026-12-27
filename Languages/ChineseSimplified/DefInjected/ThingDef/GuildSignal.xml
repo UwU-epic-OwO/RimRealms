@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_GuildBeacon.label>公会信标</RR_GuildBeacon.label>
+  <RR_GuildBeacon.description>让至少一名清醒且未倒地的远征队员在信标四格内累计坚守 20 秒。所有人离开光圈时，信号传输会暂停。信标不会受到伤害。</RR_GuildBeacon.description>
+</LanguageData>

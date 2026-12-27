@@ -12,6 +12,9 @@ internal static class GuildCryptChecks
     internal static void Prepare(){
         if(GenCommandLine.CommandLineArgPassed("rrcloister"))CryptRooms.Requested=CryptPlan.Cloister;
         if(GenCommandLine.CommandLineArgPassed("rrfoundry"))CryptRooms.Requested=CryptPlan.Foundry;
+        if(GenCommandLine.CommandLineArgPassed("rrvolcanic"))CryptRooms.Requested=CryptPlan.Volcanic;
+        if(GenCommandLine.CommandLineArgPassed("rrtoxic"))CryptRooms.Requested=CryptPlan.Toxic;
+        if(GenCommandLine.CommandLineArgPassed("rrice"))CryptRooms.Requested=CryptPlan.Ice;
     }
 
     // A reachable chest is insufficient if the only approach crosses a spike
@@ -20,7 +23,7 @@ internal static class GuildCryptChecks
         IntVec3 At(int x,int z)=>map.Center+new IntVec3(x,0,z);
         var start=At(0,-17);
         var all=map.listerThings.AllThings;
-        bool Clear(IntVec3 c)=>c.InBounds(map) && c.GetTerrain(map).IsFloor &&
+        bool Clear(IntVec3 c)=>c.InBounds(map) && c.Roofed(map) &&
             (c.Walkable(map) || c.GetEdifice(map) is Building_Door) &&
             !c.GetThingList(map).Any(t=>t is Building_Trap);
         HashSet<IntVec3> Flood(Func<int,int,bool> allowed){
@@ -57,11 +60,55 @@ internal static class GuildCryptChecks
         var traps=all.Where(t=>t.def.defName=="TrapSpike" && t.Faction==Faction.OfAncientsHostile).ToList();
         check(traps.Count==(vessel==null?6:8) && traps.All(t=>t.Position.DistanceTo(start)>7f),
             "Exactly six traps plus two at the phylactery");
+        var geology=At(0,-19).GetTerrain(map).defName;
+        var expected=CryptRooms.Requested;
+        var guild=GuildLedger.CurrentLedger;
+        if(guild.stage==GuildStage.Assault && chests.Count==0)
+            expected=guild.job switch{
+                GuildJob.Sabotage=>CryptPlan.Foundry,
+                GuildJob.Signal=>CryptPlan.Volcanic,
+                GuildJob.Archive=>CryptPlan.Toxic,
+                GuildJob.Rescue=>CryptPlan.Ice,
+                _=>expected
+            };
+        if(expected==CryptPlan.Volcanic)check(geology=="MetalTile","Volcanic cavern generated");
+        if(expected==CryptPlan.Toxic)check(geology=="AncientTile","Toxic grotto generated");
+        if(expected==CryptPlan.Ice)check(geology=="TileLimestone","Ice cave generated");
+        if(geology is "MetalTile" or "AncientTile" or "TileLimestone"){
+            var (surface,light)=geology switch{
+                "MetalTile"=>("RR_CinderCrust","RR_SmokeVent"),
+                "AncientTile"=>("RR_SporeBed","RR_SporeCaps"),
+                _=>("RR_Glacier","RR_IceSpire")
+            };
+            check(reached.Count(c=>c.GetTerrain(map).defName==surface)>=10 &&
+                all.Count(t=>t.def.defName==light && t.TryGetComp<CompGlower>()!=null)>=3,
+                "Lit cavern features and reachable "+surface);
+            if(chests.Count!=0)check(!start.Fogged(map) && anchors.All(c=>c.Fogged(map)),
+                "Arrival room revealed without exposing the cave");
+            if(geology=="MetalTile"){
+                check(GenRadial.RadialCellsAround(map.Center,4,false).All(Clear),"Open defense ring");
+                foreach(var direction in new[]{IntVec3.East,IntVec3.West,IntVec3.North})
+                    check(Enumerable.Range(1,17).All(i=>Clear(map.Center+direction*i) &&
+                        (map.Center+direction*i).GetEdifice(map) is not Building_Door),
+                        "Unbarred approach from wave spawn "+direction);
+            }else if(geology=="AncientTile"){
+                check(reached.Contains(At(0,10)) && reached.Contains(At(0,14)) &&
+                    !GenSight.LineOfSight(At(0,14),At(0,18),map),"Blind spot behind the archive posts");
+                foreach(int s in new[]{-1,1})
+                    check(Flood((x,z)=>x*s>=-1 && (z<6 || z>=18 || x*s>=6)).Contains(At(0,18)),
+                        "Rear path outside both guard posts "+s);
+            }else{
+                check(Flood((x,z)=>x>=-2 && (z<=-12 || x>=14)).Contains(At(17,14)),
+                    "Rescue through the outer ice crescent");
+                check(Flood((x,z)=>x>=-2 && (x<=6 || z>=3) && (z<10 || x>=10)).Contains(At(17,14)),
+                    "Rescue through the inner fissure past the watch");
+            }
+            return;
+        }
         bool cloister=At(0,0).GetTerrain(map).defName=="TileMarble";
         bool foundry=At(17,-17).GetTerrain(map).defName=="TileSlate";
-        if(CryptRooms.Requested==CryptPlan.Cloister)check(cloister,"Cloister generated");
-        if(CryptRooms.Requested==CryptPlan.Foundry || GuildLedger.CurrentLedger.job==GuildJob.Sabotage &&
-            GuildLedger.CurrentLedger.stage==GuildStage.Assault && chests.Count==0)check(foundry,"Foundry generated");
+        if(expected==CryptPlan.Cloister)check(cloister,"Cloister generated");
+        if(expected==CryptPlan.Foundry)check(foundry,"Foundry generated");
         if(!cloister && !foundry)return;
         bool North(Func<int,int,bool> rule)=>Flood(rule).Contains(At(0,17));
         if(cloister)check(North((x,z)=>Math.Abs(x)<=2),"Direct marble aisle");

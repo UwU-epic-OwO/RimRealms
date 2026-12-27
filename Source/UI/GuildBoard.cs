@@ -35,7 +35,7 @@ internal sealed class GuildBoard : Window
     Vector2 leftScroll,rightScroll;
     float height;
     int distance;
-    bool ink;
+    bool ink,showSelection=true;
     void Route(GuildLedger g){
         distance=-1;
         if(g.stage!=GuildStage.Offered)return;
@@ -113,6 +113,7 @@ internal sealed class GuildBoard : Window
     internal void Tools(){filter=3;rightScroll=Vector2.zero;}
     internal void Switch(int i){
         page=i;
+        showSelection=true;
         leftScroll=rightScroll=Vector2.zero;
         height=0;
     }
@@ -193,6 +194,11 @@ internal sealed class GuildBoard : Window
         }
         var list=GuildLedger.Jobs.Where(k=>!g.Closed(k)).OrderByDescending(k=>g.CanTake(k)).ToArray();
         float size=page==0 && offers?list.Length*65:page==3?5*65:148;
+        if(page==0 && offers && showSelection){
+            int index=System.Array.IndexOf(list,selected);
+            leftScroll.y=Mathf.Max(0,(index+1)*65-r.height);
+            showSelection=false;
+        }
         float width=r.width-(size>r.height?18:0);
         Widgets.BeginScrollView(r,ref leftScroll,new Rect(0,0,width,size));
         int n=0;
@@ -316,15 +322,16 @@ internal sealed class GuildBoard : Window
         }else if(offered || active){
             if(offered)LineText(g.portalMode?T("RR_PortalOffer"):distance<0?T("RR_NoJobs"):"RR_GuildRoute".Translate(distance).ToString(),Muted);
             else LineText("RR_ReturnDue".Translate(Mathf.Max(0,g.deadline-GuildLedger.Now).ToStringTicksToPeriod()),Gold);
-            var paragraphs=("RR_"+key+"Terms").Translate(offered?Level(key):g.level).ToString()
+            var paragraphs=GuildLedger.Brief(key,offered?Level(key):g.level)
                 .Split(new[]{"\n\n"},System.StringSplitOptions.RemoveEmptyEntries);
             LineText(paragraphs[0],Paper);
             Section("RR_Objective");
-            if(g.stage==GuildStage.Return)LineText(T(g.missionGate!=null?"RR_PortalReturn":"RR_GuildReturn"),Paper);
+            if(g.stage==GuildStage.Return)LineText(g.ReturnText,Paper);
             else for(int i=1;i<paragraphs.Length;i++)LineText(paragraphs[i],Paper);
             if(g.stage==GuildStage.Assault && key==GuildJob.Sabotage)LineText(g.StoreProgress,Gold);
+            if(g.stage==GuildStage.Assault && key==GuildJob.Signal)LineText(g.SignalProgress,Gold);
             if(g.BladeAvailable(key) && g.stage!=GuildStage.Return)LineText(T("RR_BonusBlade"),Muted);
-            if(offered)LineText(T("RR_GuildRules"),Muted);
+            if(offered)LineText(GuildLedger.Rules(key),Muted);
             Section("RR_PayHeading");
             LineText("RR_ContractPay".Translate(offered?GuildLedger.PayFor(key,Level(key)):g.Silver,key==GuildJob.Bounty?5:10),Paper);
             LineText("RR_GuildXP".Translate(offered?GuildLedger.ContractXP(key,Level(key)):g.XP),Paper);

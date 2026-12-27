@@ -24,7 +24,17 @@
   <RR_GuildRules>You have 18 days from acceptance to finish the job and bring at least one survivor home. Retreating before victory fails the quest.</RR_GuildRules>
   <RR_ContractPay>{0} silver     •     +{1} reputation and goodwill</RR_ContractPay>
   <RR_Prizes>Choose one magic item when you collect your pay.</RR_Prizes>
-  <RR_Promoted>Rank II unlocks The Ash Archivist and Starve the forge. At 20 reputation the guild will offer The second funeral.</RR_Promoted>
+  <RR_Promoted>Rank II unlocks The Ash Archivist, Starve the forge and The spore ledger. At 20 reputation, look for The second funeral and The last beacon.</RR_Promoted>
+  <RR_Rescue>Under the ice</RR_Rescue>
+  <RR_RescueTerms>A guild scout vanished beneath the glacier. A level {0} Fighter and Ranger patrol the ice caves.\n\nFind the scout in the northeast chamber. Right-click the captive and choose Free prisoner. The scout will join your colony. Use the crystals for cover on the way out.</RR_RescueTerms>
+  <RR_RescueRules>Within 18 days of acceptance, bring the scout and at least one rescuer home alive. Losing the scout or retreating before freeing them fails the contract.</RR_RescueRules>
+  <RR_RescueArrival>The missing scout is {0}. Free the prisoner in the northeast chamber and escort them out. You can avoid the guards.</RR_RescueArrival>
+  <RR_RescueReturn>The scout has joined you. Use the glowing stairs and bring both the scout and a rescuer home before the deadline to earn your pay.</RR_RescueReturn>
+  <RR_Archive>The spore ledger</RR_Archive>
+  <RR_Spores>Poison spores!</RR_Spores>
+  <RR_ArchiveTerms>A smuggler hid the guild’s debt records in a toxic grotto. A level {0} Fighter and Rogue guard the north chamber.\n\nSelect a colonist and right-click the archive ledger → Copy ledger. Stay beside it for three seconds. Destroying the original before the copy is complete fails the job. Avoid breaking the green mushrooms nearby.</RR_ArchiveTerms>
+  <RR_Signal>The last beacon</RR_Signal>
+  <RR_SignalTerms>The mountain is stirring. Send a warning from the volcanic cavern before the smoke cuts off the pass. Expect two waves of level {0} attackers.\n\nKeep at least one awake, standing party member within {1} cells of the central cyan beacon for {2} seconds in total. Leaving the ring pauses the signal. The second wave arrives halfway through. Leave once the warning goes out.</RR_SignalTerms>
   <RR_Warg>The hollow howl</RR_Warg>
   <RR_WargTerms>Drovers heard a howl that shook the harnesses off their muffalo. Three wargs are hunting along the trail. The guild rates this hunt level {0}.\n\nDown or kill Hollowthroat, the pack leader. Leave the red circle or stun the leader before the howl hits. A damaging hit slows you for two seconds.</RR_WargTerms>
   <RR_WargName>Hollowthroat</RR_WargName>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_SignalArrival>Find the cyan beacon in the center. Keep at least one standing, awake member of your expedition within {0} cells for a total of {1} seconds. Stepping away pauses the signal. Expect attacks when the signal starts and at the halfway point.</RR_SignalArrival>
+  <RR_SignalHolding>Transmitting  {0}/{1} s</RR_SignalHolding>
+  <RR_SignalWaiting>Signal paused  {0}/{1} s</RR_SignalWaiting>
+  <RR_SignalFlanks>Attackers are closing in from the west and east!</RR_SignalFlanks>
+  <RR_SignalNorth>Halfway there. Reinforcements are coming from the north!</RR_SignalNorth>
+  <RR_SignalSent>Signal sent!</RR_SignalSent>
+</LanguageData>

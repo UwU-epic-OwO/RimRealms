@@ -1,0 +1,47 @@
+<Defs>
+  <ThingDef Name="RR_CavernFeature" ParentName="BuildingBase" Abstract="True">
+    <thingClass>Building</thingClass>
+    <rotatable>false</rotatable>
+    <passability>PassThroughOnly</passability>
+    <building><deconstructible>false</deconstructible><claimable>false</claimable><draftAttackNonDeconstructable>true</draftAttackNonDeconstructable></building>
+    <statBases><MaxHitPoints>85</MaxHitPoints><Flammability>0</Flammability></statBases>
+  </ThingDef>
+  <ThingDef ParentName="RR_CavernFeature">
+    <defName>RR_IceSpire</defName><label>glacial spires</label>
+    <description>Tall, luminous crystals that provide cover. A hard blow can shatter them.</description>
+    <graphicData><graphicClass>Graphic_Single</graphicClass><texPath>Things/Guild/IceSpire</texPath><drawSize>(1.9,1.9)</drawSize></graphicData>
+    <fillPercent>0.65</fillPercent>
+    <comps><li Class="CompProperties_Glower"><glowRadius>8</glowRadius><glowColor>(95,198,255,0)</glowColor></li></comps>
+  </ThingDef>
+  <ThingDef ParentName="RR_CavernFeature">
+    <defName>RR_SporeCaps</defName><label>venom caps</label>
+    <description>These green mushrooms release a burst of poison when broken. Stay more than three cells away or behind a wall.</description>
+    <thingClass>RimDND.GuildSporeCaps</thingClass>
+    <graphicData><graphicClass>Graphic_Single</graphicClass><texPath>Things/Guild/SporeCaps</texPath><drawSize>(1.7,1.7)</drawSize></graphicData>
+    <fillPercent>0.25</fillPercent>
+    <comps><li Class="CompProperties_Glower"><glowRadius>7</glowRadius><glowColor>(149,228,66,0)</glowColor></li></comps>
+  </ThingDef>
+  <ThingDef ParentName="RR_CavernFeature">
+    <defName>RR_SmokeVent</defName><label>volcanic vent</label>
+    <description>Smoke seeps out of the glowing fissures, obscuring targets. Break the crust around the vent to stop the smoke.</description>
+    <thingClass>RimDND.GuildSmokeVent</thingClass><tickerType>Rare</tickerType>
+    <graphicData><graphicClass>Graphic_Single</graphicClass><texPath>Things/Guild/SmokeVent</texPath><drawSize>(1.8,1.8)</drawSize></graphicData>
+    <fillPercent>0.35</fillPercent>
+    <comps><li Class="CompProperties_Glower"><glowRadius>8</glowRadius><glowColor>(255,96,35,0)</glowColor></li></comps>
+  </ThingDef>
+  <TerrainDef ParentName="NaturalTerrainBase">
+    <defName>RR_Glacier</defName><label>fractured glacier</label>
+    <texturePath>Terrain/Guild/Glacier</texturePath>
+    <edgeType>FadeRough</edgeType><fertility>0</fertility><renderPrecedence>365</renderPrecedence><pathCost>10</pathCost>
+  </TerrainDef>
+  <TerrainDef ParentName="NaturalTerrainBase">
+    <defName>RR_SporeBed</defName><label>spongy mycelium</label>
+    <texturePath>Terrain/Guild/SporeBed</texturePath>
+    <edgeType>FadeRough</edgeType><fertility>0</fertility><renderPrecedence>366</renderPrecedence><pathCost>14</pathCost>
+  </TerrainDef>
+  <TerrainDef ParentName="NaturalTerrainBase">
+    <defName>RR_CinderCrust</defName><label>volcanic crust</label>
+    <texturePath>Terrain/Guild/CinderCrust</texturePath>
+    <edgeType>FadeRough</edgeType><fertility>0</fertility><renderPrecedence>367</renderPrecedence><pathCost>8</pathCost>
+  </TerrainDef>
+</Defs>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_CopyLedger>抄录账簿</RR_CopyLedger>
+  <RR_ArchiveArrival>两名守卫把守着通往北侧房间的道路。可以绕过他们。选中一名殖民者，右键点击档案室账簿，命令其在账簿旁连续抄录三秒。抄录完成前若账簿被毁，委托便会失败。</RR_ArchiveArrival>
+  <RR_ArchiveLost>档案室账簿已遗失，未能完成抄录。</RR_ArchiveLost>
+  <RR_ArchiveCopied>抄录完毕。留下原件，返回家园。</RR_ArchiveCopied>
+</LanguageData>

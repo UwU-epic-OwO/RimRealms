@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_SignalArrival>找到中央的青色信标。让至少一名清醒且未倒地的远征队员在信标 {0} 格内累计坚守 {1} 秒。所有人离开光圈时，信号传输会暂停。传输开始时和进度过半时，敌人会发起进攻。</RR_SignalArrival>
+  <RR_SignalHolding>正在传输  {0}/{1} 秒</RR_SignalHolding>
+  <RR_SignalWaiting>传输暂停  {0}/{1} 秒</RR_SignalWaiting>
+  <RR_SignalFlanks>敌人正从东西两侧逼近！</RR_SignalFlanks>
+  <RR_SignalNorth>传输已过半，敌方援军正从北面赶来！</RR_SignalNorth>
+  <RR_SignalSent>信号已发出！</RR_SignalSent>
+</LanguageData>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RR_GuildBeacon</defName>
+    <label>guild signal beacon</label>
+    <description>Keep at least one standing, awake member of the expedition within four cells of the beacon for a total of 20 seconds. Leaving the ring pauses the signal. The beacon cannot be damaged.</description>
+    <thingClass>RimDND.GuildBeacon</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Misc/DropBeacon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(60,230,255)</color>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <drawGUIOverlay>true</drawGUIOverlay>
+    <rotatable>false</rotatable>
+    <passability>Standable</passability>
+    <useHitPoints>false</useHitPoints>
+    <destroyable>false</destroyable>
+    <building>
+      <deconstructible>false</deconstructible>
+      <claimable>false</claimable>
+      <draftAttackNonDeconstructable>false</draftAttackNonDeconstructable>
+      <expandHomeArea>false</expandHomeArea>
+    </building>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>6</glowRadius>
+        <glowColor>(55,220,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

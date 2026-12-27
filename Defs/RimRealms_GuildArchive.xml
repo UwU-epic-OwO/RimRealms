@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RR_GuildArchive</defName>
+    <label>archive ledger</label>
+    <description>Select a colonist and right-click the ledger to copy its entries. The colonist needs three uninterrupted seconds beside the ledger and must be able to manipulate objects. Destroying the original before copying it fails the contract.</description>
+    <thingClass>RimDND.GuildArchive</thingClass>
+    <graphicData>
+      <texPath>Things/Item/Book/Textbook/Textbook_Open</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <rotatable>false</rotatable>
+    <passability>PassThroughOnly</passability>
+    <noRightClickDraftAttack>true</noRightClickDraftAttack>
+    <building>
+      <deconstructible>false</deconstructible>
+      <claimable>false</claimable>
+    </building>
+    <statBases><MaxHitPoints>120</MaxHitPoints><Flammability>1</Flammability></statBases>
+  </ThingDef>
+  <JobDef>
+    <defName>RR_CopyLedger</defName>
+    <driverClass>RimDND.CopyLedgerDriver</driverClass>
+    <reportString>Copying the ledger.</reportString>
+    <suspendable>false</suspendable>
+  </JobDef>
+</Defs>

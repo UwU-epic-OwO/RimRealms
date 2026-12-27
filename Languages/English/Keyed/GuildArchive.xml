@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_CopyLedger>Copy ledger</RR_CopyLedger>
+  <RR_ArchiveArrival>Two guards watch the approach to the north room. You can slip past them. Select one colonist and right-click the archive ledger to copy it. Keep the colonist beside it for three seconds. If the ledger is destroyed before the copy is complete, the contract fails.</RR_ArchiveArrival>
+  <RR_ArchiveLost>The archive ledger was lost before anyone finished copying it.</RR_ArchiveLost>
+  <RR_ArchiveCopied>Ledger copied. Leave the original and return home.</RR_ArchiveCopied>
+</LanguageData>

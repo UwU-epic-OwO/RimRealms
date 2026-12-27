@@ -6,7 +6,7 @@ using Verse;
 
 namespace RimDND;
 
-internal enum CryptPlan { Aisles, Split, Winding, Gatehouse, Cloister, Foundry }
+internal enum CryptPlan { Aisles, Split, Winding, Gatehouse, Cloister, Foundry, Volcanic, Toxic, Ice }
 
 // The seven quest anchors stay fixed for GuildEncounter. Vary how they connect,
 // including which side rooms can be reached without crossing the central hall.
@@ -19,7 +19,13 @@ public sealed class CryptRooms : GenStep
     [ThreadStatic] internal static CryptPlan? Requested;
 
     public override void Generate(Map map,GenStepParams parms){
-        var plan=Requested??(CryptPlan)Rand.Range(0,6);
+        var plan=Requested??(CryptPlan)Rand.Range(0,9);
+        var rock=plan switch{
+            CryptPlan.Volcanic=>ThingDef.Named("Slate"),
+            CryptPlan.Toxic=>ThingDef.Named("Limestone"),
+            CryptPlan.Ice=>ThingDef.Named("Marble"),
+            _=>null
+        };
         var floor=new Dictionary<IntVec3,TerrainDef>();
         var doors=new List<(IntVec3 cell,IntVec3 across)>();
         var props=new List<(IntVec3 cell,string vanilla,string medieval)>();
@@ -73,11 +79,17 @@ public sealed class CryptRooms : GenStep
             doors.Add((At(x+8*dx,z+8*dz),across));
         }
 
-        Room(0,-17);
-        foreach(int x in new[]{-17,0,17}){
-            if(x!=0 || plan is not (CryptPlan.Cloister or CryptPlan.Foundry))
-                Room(x,0,x!=0 && Rand.Bool);
-            Room(x,17);
+        if(rock!=null)Cavern();
+        else{
+            Room(0,-17);
+            foreach(int x in new[]{-17,0,17}){
+                if(x!=0 || plan is not (CryptPlan.Cloister or CryptPlan.Foundry))
+                    Room(x,0,x!=0 && Rand.Bool);
+                Room(x,17);
+            }
+            // North gallery joins the two possible reliquaries to the throne.
+            Link(-17,17,1,0);
+            Link(0,17,1,0);
         }
         int side=Rand.Bool?1:-1;
         void Wing(int sign){
@@ -85,9 +97,6 @@ public sealed class CryptRooms : GenStep
             Link(0,-17,sign,0);
             Link(17*sign,-17,0,1);
         }
-        // North gallery joins the two possible reliquaries to the throne.
-        Link(-17,17,1,0);
-        Link(0,17,1,0);
         switch(plan){
             case CryptPlan.Aisles: // Three parallel aisles.
                 Link(0,-17,0,1);
@@ -212,6 +221,126 @@ public sealed class CryptRooms : GenStep
             }
         }
 
+        void Cavern(){
+            bool lava=plan==CryptPlan.Volcanic, toxic=plan==CryptPlan.Toxic;
+            var ground=DefDatabase<TerrainDef>.GetNamed(lava?"TileSlate":toxic?"MossyTerrain":"TileLimestone");
+            var trail=DefDatabase<TerrainDef>.GetNamed(lava?"MetalTile":toxic?"AncientTile":"TileMarble");
+            void Prop(int x,int z,string id)=>props.Add((At(x,z),id,null));
+
+            // Vary each lobe independently. Its inner apron stays free of
+            // pinches at the chest, guard posts and both possible lich vaults.
+            void Hollow(int x,int z,int rx,int rz){
+                float phase=Rand.Value*6.28f;
+                for(int i=-rx;i<=rx;i++)
+                    for(int j=-rz;j<=rz;j++){
+                        double u=(double)i/rx,v=(double)j/rz,a=Math.Atan2(v,u);
+                        if(u*u+v*v<.91+.23*Math.Sin(3*a+phase)+.15*Math.Cos(7*a-phase) ||
+                            Math.Max(Math.Abs(i),Math.Abs(j))<=3)
+                            floor[At(x+i,z+j)]=ground;
+                    }
+            }
+            // Sweep an uninterrupted three-wide path along the bends, with
+            // paving only on the fast lanes. The necks keep fog between areas.
+            void Cut(bool paved,params (int x,int z)[] points){
+                for(int i=1;i<points.Length;i++){
+                    var (x,z)=points[i-1];
+                    int dx=points[i].x-x,dz=points[i].z-z,n=Math.Max(Math.Abs(dx),Math.Abs(dz));
+                    for(int j=0;j<=n;j++){
+                        int cx=x+dx*j/n,cz=z+dz*j/n;
+                        foreach(var c in CellRect.CenteredOn(At(cx,cz),3,3))
+                            if(!floor.ContainsKey(c))floor.Add(c,ground);
+                        if(paved)floor[At(cx,cz)]=trail;
+                    }
+                }
+            }
+            void Neck(int x,int z,IntVec3 across){
+                var c=At(x,z);
+                for(int i=-4;i<=4;i++)
+                    if(Math.Abs(i)>1)floor.Remove(c+across*i);
+                doors.Add((c,across));
+            }
+            // Distinct silhouettes at the stairs, junction and north objective.
+            Hollow(0,-17,lava?7:toxic?6:5,lava?5:toxic?7:8);
+            Hollow(0,0,lava?10:toxic?7:5,lava?8:toxic?6:8);
+            Hollow(0,17,lava?6:toxic?7:8,lava?7:toxic?6:5);
+            Cut(true,(0,-17),(0,17));
+            Neck(0,-9,IntVec3.East);
+            foreach(int s in new[]{-1,1}){
+                Hollow(17*s,0,lava?7:toxic?8:5,lava?6:toxic?5:8);
+                Hollow(17*s,17,lava?6:toxic?5:7,lava?6:toxic?8:6);
+                if(lava){
+                    // Three unbarred approaches meet on a riveted platform.
+                    // Slag ribs shelter defenders without blocking the waves.
+                    Cut(true,(0,0),(17*s,0));
+                    Cut(false,(0,-17),(10*s,-17),(16*s,-12),(19*s,-7),(17*s,0));
+                    Neck(9*s,-17,IntVec3.North);
+                    Cut(false,(17*s,0),(14*s,7),(20*s,12),(17*s,17));
+                    Cut(false,(17*s,17),(8*s,21),(0,17));
+                    Neck(16*s,9,IntVec3.East);
+                    foreach(int dz in new[]{-1,1}){
+                        floor.Remove(At(5*s,4*dz));
+                        floor.Remove(At(6*s,4*dz));
+                        Prop(4*s,3*dz,"ChunkSlate");
+                    }
+                    Prop(3*s,-19,"TorchLamp");
+                    Prop(3*s,-15,"ChunkSlate");
+                    Prop(19*s,-3,"TorchLamp");
+                    Prop(20*s,19,"ChunkSlate");
+                    Prop(s*3,14,"TorchLamp");
+                }else if(toxic){
+                    // The short paved lane goes past both archive posts.
+                    // A meandering western drain and the eastern fungus beds
+                    // each reach a rear door behind the rock at the lectern.
+                    Cut(false,(17*s,0),((s<0?21:14)*s,7),(17*s,13),(17*s,17));
+                    Cut(false,(17*s,17),(12*s,20),(6*s,20),(0,18));
+                    Neck(9*s,20,IntVec3.North);
+                    Prop(3*s,-19,"AncientBarrel");
+                    Prop(20*s,-2,"AncientBarrel");
+                    Prop(20*s,19,"Glowstool");
+                    Prop(3*s,18,"AncientSmallCrate");
+                }else{
+                    Cut(true,(17*s,17),(10*s,16),(0,17));
+                    Neck(9*s,16,IntVec3.North);
+                    Prop(3*s,-16,"ChunkMarble");
+                    Prop(3*s,2,"ChunkMarble");
+                    Prop(19*s,-3,"ChunkMarble");
+                    Prop(20*s,19,"ChunkMarble");
+                    Prop(3*s,15,"Urn");
+                }
+            }
+            if(lava){
+                Pave(0,-17,2,2,trail);
+                for(int i=-4;i<=4;i++)Pave(0,i,Math.Min(4,6-Math.Abs(i)),0,trail);
+            }else if(toxic){
+                Pave(0,-19,1,1,trail);
+                Cut(false,(0,-17),(-10,-17),(-19,-13),(-22,-6),(-17,0));
+                Neck(-9,-17,IntVec3.North);
+                Cut(false,(0,0),(9,-4),(17,0));
+                Neck(8,-3,IntVec3.North);
+                Neck(0,8,IntVec3.East);
+                // Keep the rear entrance out of the guards' sightline.
+                for(int i=-2;i<=2;i++)floor.Remove(At(i,15));
+                foreach(var (x,z) in new[]{(-3,-14),(3,-15),(-3,2),(3,3),(-15,-2),(-20,2),(15,-3),(20,1)}){
+                    floor[At(x,z)]=ground;
+                    Prop(x,z,"Glowstool");
+                }
+            }else{
+                // The long outside crescent enters the cell from the east.
+                // A second fissure cuts diagonally past the northern watch.
+                Cut(false,(0,-17),(9,-17),(17,-20),(24,-13),(24,-6),(17,0));
+                Neck(9,-17,IntVec3.North);
+                Cut(false,(17,0),(24,4),(26,10),(24,16),(17,17));
+                Cut(false,(0,0),(7,4),(11,6),(13,12),(17,17));
+                Neck(11,7,IntVec3.East);
+                Cut(false,(0,0),(-8,-3),(-13,-5),(-17,0));
+                Cut(true,(-17,0),(-20,8),(-17,17));
+                Neck(0,10,IntVec3.East);
+                foreach(int z in new[]{-4,4,7})floor.Remove(At(-2,z));
+                Prop(-2,-20,"Urn");
+                Prop(2,-20,"Urn");
+            }
+        }
+
         foreach(var pair in floor){
             var c=pair.Key;
             foreach(var t in c.GetThingList(map).ToArray())t.Destroy();
@@ -221,13 +350,25 @@ public sealed class CryptRooms : GenStep
         foreach(var c in floor.Keys)
             foreach(var d in GenAdj.CardinalDirections){
                 var n=c+d;
-                if(!floor.ContainsKey(n) && n.GetEdifice(map)==null)
+                if(floor.ContainsKey(n))continue;
+                var existing=n.GetEdifice(map);
+                if(rock!=null){
+                    if(existing?.def==rock)continue;
+                    existing?.Destroy();
+                    GenSpawn.Spawn(rock,n,map);
+                }else if(existing==null)
                     GenSpawn.Spawn(ThingMaker.MakeThing(ThingDefOf.Wall,ThingDefOf.BlocksGranite),n,map);
             }
+        var doorStuff=plan switch{
+            CryptPlan.Volcanic=>ThingDefOf.Steel,
+            CryptPlan.Toxic=>ThingDef.Named("BlocksLimestone"),
+            CryptPlan.Ice=>ThingDef.Named("BlocksMarble"),
+            _=>ThingDefOf.WoodLog
+        };
         foreach(var (cell,across) in doors){
-            GenSpawn.Spawn(ThingMaker.MakeThing(ThingDefOf.Door,ThingDefOf.WoodLog),cell,map);
+            GenSpawn.Spawn(ThingMaker.MakeThing(ThingDefOf.Door,doorStuff),cell,map);
             foreach(int sign in new[]{-1,1})
-                GenSpawn.Spawn(ThingMaker.MakeThing(ThingDefOf.Wall,ThingDefOf.WoodLog),cell+new IntVec3(across.x*sign,0,across.z*sign),map);
+                GenSpawn.Spawn(ThingMaker.MakeThing(ThingDefOf.Wall,doorStuff),cell+new IntVec3(across.x*sign,0,across.z*sign),map);
         }
         foreach(var (cell,vanilla,medieval) in props){
             var def=medieval==null?null:DefDatabase<ThingDef>.GetNamedSilentFail(medieval);
@@ -238,7 +379,7 @@ public sealed class CryptRooms : GenStep
         // Never trap the arrival chamber, a single-width doorway, or a captive.
         // Alternating offset plates leave a walkable lane around each trap.
         foreach(int sign in new[]{-1,1}){
-            Trap(map,At(17*sign-2*sign,Rand.Bool?1:-1));
+            Trap(map,At(15*sign,plan==CryptPlan.Volcanic?-3:Rand.Bool?1:-1));
             Trap(map,At(4*sign,17+(Rand.Bool?1:-1)));
             Trap(map,At(17*sign+sign,3));
         }
@@ -255,6 +396,7 @@ public sealed class CryptRooms : GenStep
 
         MapGenerator.PlayerStartSpot=At(0,-17);
         GenSpawn.Spawn(ThingDef.Named("RR_StairExit"),MapGenerator.PlayerStartSpot,map);
+        if(rock!=null)GuildCaverns.Dress(map,plan,floor);
     }
 
     static void Trap(Map map,IntVec3 cell){
