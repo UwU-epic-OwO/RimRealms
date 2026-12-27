@@ -22,6 +22,8 @@ Keep the shared rules setting-neutral in Core. Put named Realms lore, relic sets
 
 ## Systems to prototype
 
+See [colony magic industry](MagicIndustry.md) for the research tree, actual bills, product effects, trade values and [Guild reward boundaries](MagicIndustry.md#guild-rewards).
+
 Use the [Alchemy Jug](MagicItems.md#current-field-tools) as the model. Its products already have uses and storage rules. Start each feature with the existing object and consider a new one only when it offers a distinct choice to an ordinary colony. Keep specialist tuning on its target.
 
 | Colony system | First proposal | Decision for the player |
@@ -30,7 +32,7 @@ Use the [Alchemy Jug](MagicItems.md#current-field-tools) as the model. Its produ
 | Weapons and apparel | [Tune an existing weapon](ArtificerTuning.md#weapons) or service a garment at a tailoring bench. Preserve the item's material, quality, condition, creator and enchantments. | Choose handling or impact on a weapon, comfort or durability on a garment. |
 | Power and growing | Compare [generation](ArtificerTuning.md#generators), [battery storage](ArtificerTuning.md#batteries) and [individual basins](ArtificerTuning.md#hydroponics) on a working grid. | Solve a fuel shortage, a short outage or a shortage of lit growing space. |
 | Magic items | Reuse the existing rune slots, equipment jobs and extraction rules. | Choose which item earns a scarce improvement. |
-| Production and medicine | Use a drug lab and real medicine. Review potion and scroll production against existing drugs and scrolls before adding products. | Spend local labor and farmland or rely on imported ingredients. |
+| Production and medicine | Brew [potions](MagicIndustry.md#potions) at a brewery or drug lab. Make [scrolls](MagicIndustry.md#scrolls) at the art bench and [runes](MagicIndustry.md#enchantments) at a smithy. | Decide which supplies to keep at home, take on a contract or sell. |
 | Food and defense | Test an existing cooler, mini-turret and optional [Anomaly turret pack](Artificer.md#field-deployment-with-anomaly). | Choose cooling, damage, protection or longer operation with the [tuning catalog](Artificer.md#tuning-catalog). |
 | Mechanization | With Biotech, let the Battle Smith tune a controlled mech. | Favor endurance or faster work at higher energy cost. |
 | Trade and wealth | Use ordinary materials, finished goods, caravan packing and traders. | Compare sales with the cost of inputs, work and stockpile wealth. |

@@ -4,6 +4,8 @@
 
 ## The test for a new item
 
+The [Phase 3 industry proposal](MagicIndustry.md) separates craftable products from [contract and dungeon rewards](MagicIndustry.md#guild-rewards). Keep the current reward pool and the existing Scroll of Disenchantment out of ordinary recipes.
+
 Ask what the colony can do with the item that a larger workforce still could not do. Then count the extra actions the player will take over a quadrum. An item that saves a pawn an hour by asking the player to repeat a command every day needs another design pass.
 
 Use the tabletop fantasy as a starting point. Translate its effect into the economy, equipment and hazards of a RimWorld colony. A jug produces chemfuel, neutroamine, beer or psychite tea. Introducing a parallel set of ingredients just to service the jug would force players to manage another stockpile and another production chain.
