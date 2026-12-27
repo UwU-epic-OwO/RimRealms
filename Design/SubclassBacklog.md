@@ -25,7 +25,7 @@ This is a second-pass shortlist for 5e conversions. Sources include [Xanathar’
 
 ## Artificer
 
-[Phase 3](Phase3Plan.md#six-specialist-designs-to-prototype) owns the Artificer base class and its specialist designs. Alchemist, Armorer, Artillerist, Battle Smith, Cartographer and Reanimator are candidates for review. Track playtests, third-party material and other classes separately.
+[Phase 3](Phase3Plan.md#four-artificer-specializations) owns Artificer. Alchemist, Armorer and Artillerist use existing colony systems without DLC. Battle Smith is planned for Biotech's mechs and mechanitors only. Keep the stored specialization ID independent of DLC availability. See [optional Biotech behavior](Phase3Plan.md#optional-biotech-behavior).
 
 ## Tasty Armory test notes
 

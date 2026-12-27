@@ -17,7 +17,7 @@ Before editing, read [Core architecture](CoreArchitecture.md) and the [gameplay 
 
 ## Next design milestone
 
-[Phase 3](ColonyMagic.md) combines colony industry with Artificer and the former Phase 4 roster expansion. Verify the expedition and equipment loops before extending them. A small first experiment could let a colony study recovered notes, brew one potion at a drug lab with an ordinary bill and pack it for a caravan. Compare labor, ingredients, trade value, treatment and resale with existing medicine before expanding the catalogue. Campaigns and optional turn-based combat remain in their [later phases](Compatibility.md#core-roadmap).
+[Phase 3](Phase3Plan.md) combines colony industry with Artificer and optional roster expansion. Verify the expedition and equipment loops before extending them. Compare an order for ordinary medicine at an existing drug lab with and without Alchemist tuning. Check labor, ingredients, treatment, packing and resale. Armorer and Artillerist work on existing gear and turrets. Battle Smith is planned for Biotech mechs. Core keeps its current dependencies. Campaigns and optional turn-based combat remain in their [later phases](Compatibility.md#core-roadmap).
 
 ## v0.5.0 release review history
 

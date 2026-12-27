@@ -12,7 +12,7 @@ This page sets development priorities. The linked designs explore how to get the
 | --- | --- | --- |
 | 1 · Ongoing | [Core maintenance](Phase1Maintenance.md) | Protect saves, make costs and outcomes clear in both languages, and balance characters, colonies and encounters together. |
 | 2 · Integrated on main | [Guild contracts and magic rewards](../Guides/Guild.md) | Keep contract outcomes, rescues, travel and reward choices consistent across caravans, portals and reloads. |
-| 3 · Includes former Phase 4 | [Colony magic, industry and roster expansion](Phase3Plan.md) | Develop Artificer and its specializations alongside [production, enchanting and trade](ColonyMagic.md). Every industry works with ordinary colony jobs. Explore new ancestries and [legendary creatures](CreatureDesign.md). |
+| 3 · Includes former Phase 4 | [Colony magic, industry and roster expansion](Phase3Plan.md) | Artificers tune existing labs, apparel and turrets alongside [production, enchanting and trade](ColonyMagic.md). Battle Smith supports Biotech mechs when available. Shared industry works without classes or DLC. Explore new ancestries and [legendary creatures](CreatureDesign.md). |
 | 5 | Campaigns | Connect expeditions through factions, dungeons and planar travel. Explore a storyteller that responds to party strength and a crisis for high-level colonies. |
 | 6 · Deferred | [Optional turn-based combat](#turn-based-combat) | Revisit once Core is stable enough to test a second combat mode. |
 

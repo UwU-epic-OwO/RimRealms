@@ -12,7 +12,7 @@ Every industry should work in an unclassed colony through ordinary research, ski
 
 Compare the same production job with and without an Artificer. If a class feature changes an item, define what happens when the item changes hands, the creator leaves or the colony reloads. Check how the feature interacts with both existing enchantment slots and temporary spells.
 
-Compare [six Artificer specializations](Phase3Plan.md#six-specialist-designs-to-prototype) by the colony problems they solve. Core maintenance owns the [existing-class backlog](SubclassBacklog.md#legacy-candidates). Review new ancestries and [legendary creatures](CreatureDesign.md) in this phase while keeping Ancestries and Bestiary optional.
+Compare [four Artificer specializations](Phase3Plan.md#four-artificer-specializations) on existing drug labs, apparel, turrets and Biotech mechs. Battle Smith is planned as a Biotech-only choice. Core and the other three specializations work without DLC. Core maintenance owns the [existing-class backlog](SubclassBacklog.md#legacy-candidates). Review new ancestries and [legendary creatures](CreatureDesign.md) in this phase while keeping Ancestries and Bestiary optional.
 
 ## How the Realms reach the Rim
 
@@ -22,23 +22,23 @@ Keep the shared rules setting-neutral in Core. Put named Realms lore, relic sets
 
 ## Systems to prototype
 
+Use the [Alchemy Jug](MagicItems.md#current-field-tools) as the model. Its products already have uses and storage rules. Start each feature with the existing object and consider a new one only when it offers a distinct choice to an ordinary colony. Keep specialist tuning on its target.
+
 | Colony system | First proposal | Decision for the player |
-|---|---|---|
-| Research | Add a small arcane branch to normal research. Studying a relic or recovered notes can reveal a method or speed a project. Retain an ordinary research route to essentials. | Keep the relic in service, sell it or take it to the study bench. |
-| Weapons and apparel | Enchant an existing item through a bill. Preserve its quality, material, condition and creator. Start with a frost weapon, a heat-resistant duster and a miner’s pick. | Choose which item is worth improving and who will use it. |
-| Magic items | Simple enchantments work when equipped. Try limited attunement for powerful relics, with clear ownership and safe removal on transfer or death. | Decide who gets the scarce benefit. Keep ordinary clothing easy to swap. |
-| Production and medicine | Start with potions at a drug lab and single-use scrolls at a writing desk. Use normal bill limits, stockpiles, hauling and treatment rules. | Stock the hospital, equip a caravan or sell surplus. |
-| Buildings and rooms | Try an enchanting bench, a study linked to bookshelves and a reusable ward at a doorway. Show range, charges and upkeep on selection. | Choose where skilled labor and reagents are worth spending. |
-| Food, power and defense | Try a cold rune for a small pantry, a soil ward for a vulnerable crop and a warning glyph near an entrance. | Compare the cost of magical upkeep with fuel, electricity, labor and space. |
-| Trade and wealth | Give finished items market value and a visible source. Let traders supply reagents and buy finished goods. | Powerful stockpiles raise wealth. Rare relics can become hooks for later encounters. |
+| --- | --- | --- |
+| Research | Use existing research prerequisites first. Test discoveries as progress on eligible projects at a normal research bench. | Spend time on research or seek a shortcut on an expedition. |
+| Weapons and apparel | Service a real garment at a tailoring bench. Preserve its material, quality, condition, creator and enchantments. | Invest in outdoor comfort or reduce replacement costs. |
+| Magic items | Reuse the existing rune slots, equipment jobs and extraction rules. | Choose which item earns a scarce improvement. |
+| Production and medicine | Use a drug lab and real medicine. Review potion and scroll production against existing drugs and scrolls before adding products. | Spend local labor and farmland or rely on imported ingredients. |
+| Food and defense | Test a passive cooler and an existing mini-turret. | Save fuel, barrel steel or standby power where it matters most. |
+| Mechanization | With Biotech, let the Battle Smith tune a controlled mech. | Favor endurance or faster work at higher energy cost. |
+| Trade and wealth | Use ordinary materials, finished goods, caravan packing and traders. | Compare sales with the cost of inputs, work and stockpile wealth. |
 
 ## Proposed playable experiments
 
-**Stock a caravan with a potion.** The [v0.5.0 handoff](Phase1Maintenance.md#next-design-milestone) suggests studying recovered notes, brewing one potion through a normal drug lab bill and packing it for travel. Compare ingredients, labor, treatment and resale with ordinary medicine.
+**Supply the hospital.** Compare the [same medicine order](Phase3Plan.md#first-playable-review) with ordinary production, a local recipe, general tuning and Alchemist extraction. A different worker runs the lab after the specialist leaves.
 
-**Keep a pantry cold through a heat wave.** A researcher studies a frost inscription. A crafter uses steel and a component to make a reusable rune. Install it in a small insulated room or bind it to a weapon. The room version removes heat up to a visible limit and consumes a rechargeable supply. A caster can replenish it, or a worker can replace its charge using crafted supplies. The weapon version adds cold damage to real hits. Make removal and reassignment explicit. A poor room leaks heat, so construction still matters.
-
-For the frost experiment, start with one rune, two uses and a normal work bill. Test an early colony without power, an established colony with freezers and a caravan carrying the rune. Check ownership, saving, trading and dismantling. If both uses create interesting decisions, expand into more enchantments and buildings.
+**Keep a pantry cold through a heat wave.** Try a cold inscription on an existing passive cooler. Use its normal fuel and room behavior. Compare an insulated room with an open door, an ordinary passive cooler and powered refrigeration. Check whether the same inscription is more useful on a weapon. Use the existing rune application and extraction rules where possible. Preserve the value of the Guild's Frost Brand and account for remaining service through removal, trading, dismantling and reload.
 
 ## Existing systems to reuse
 
