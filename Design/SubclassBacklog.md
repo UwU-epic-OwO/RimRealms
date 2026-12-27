@@ -4,6 +4,8 @@ The [Core roster](../CLASS_GUIDE.md) now covers 70 subclasses. The 48 from the [
 
 ## Legacy candidates
 
+**Owner · Core maintainer.** Plan and deliver additions for the existing classes independently of Phase 3. Coordinate shared progression tables and generated class inventories with the Artificer work.
+
 This is a second-pass shortlist for 5e conversions. Sources include [Xanathar’s Guide](https://www.dndbeyond.com/sources/dnd/xgte), [Tasha’s Cauldron](https://www.dndbeyond.com/sources/dnd/tcoe), the 2014 core books and setting supplements. Merge renamed options with their modern equivalents. Review setting dependencies before committing to each conversion.
 
 | Class | Additional candidates |
@@ -23,7 +25,7 @@ This is a second-pass shortlist for 5e conversions. Sources include [Xanathar’
 
 ## Artificer
 
-[Phase 3](ColonyMagic.md#artificer-and-roster-expansion) adds Artificer to Core alongside colony industry. Design the base class first. Alchemist, Armorer, Artillerist, Battle Smith, Cartographer and Reanimator are candidates for review. Track playtests, third-party material and other classes separately.
+[Phase 3](Phase3Plan.md#six-specialist-designs-to-prototype) owns the Artificer base class and its specialist designs. Alchemist, Armorer, Artillerist, Battle Smith, Cartographer and Reanimator are candidates for review. Track playtests, third-party material and other classes separately.
 
 ## Tasty Armory test notes
 

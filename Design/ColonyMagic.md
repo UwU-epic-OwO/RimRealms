@@ -1,18 +1,18 @@
 # Phase 3 · Colony magic, industry and roster expansion
 
-[Development roadmap](Compatibility.md#core-roadmap) · [Guild expeditions](GuildQuests.md) · [Magic items](MagicItems.md) · [Balance history](BalanceChanges.md)
+[Phase 3 development plan](Phase3Plan.md) · [Roadmap](Compatibility.md#core-roadmap) · [Guild expeditions](GuildQuests.md) · [Magic items](MagicItems.md) · [Balance history](BalanceChanges.md)
 
-Phase 3 now includes the roster expansion formerly planned for Phase 4. Guild expeditions, equipment enchantments and magical tools shipped in Core v0.5.0. Build on those systems as colonies learn to produce, use and trade magical goods.
+Phase 3 brings Artificer, new ancestries and legendary creatures into the industry phase. Guild expeditions, equipment enchantments and magical tools shipped in Core v0.5.0. Build on those systems as colonies learn to produce, use and trade magical goods.
 
 **What does magic change on a quiet day?** A colony should have reasons to build a workshop, employ a skilled tailor, stock a hospital and trade with its neighbors even when its adventurers stay home.
 
 ## Artificer and roster expansion
 
-Add Artificer as a playable Core class. Design its progression, spellcasting and item features alongside colony research and production. Decide what an Artificer brings to a workshop and what the same character can do on an expedition. Keep ordinary rune use open to every class and essential production accessible through normal research.
+Every industry should work in an unclassed colony through ordinary research, skilled work and trade. An Artificer can improve how a particular workshop, device or piece of gear works for other colonists. A tuned drug lab should still help the next shift after its Alchemist leaves on an expedition. See [the class plan](Phase3Plan.md#the-artificers-working-day).
 
 Compare the same production job with and without an Artificer. If a class feature changes an item, define what happens when the item changes hands, the creator leaves or the colony reloads. Check how the feature interacts with both existing enchantment slots and temporary spells.
 
-Choose Artificer specializations after defining the base class. The [subclass backlog](SubclassBacklog.md) also covers candidates for existing classes. Review new ancestries and [legendary creatures](CreatureDesign.md) in this phase while keeping Ancestries and Bestiary optional.
+Compare [six Artificer specializations](Phase3Plan.md#six-specialist-designs-to-prototype) by the colony problems they solve. Core maintenance owns the [existing-class backlog](SubclassBacklog.md#legacy-candidates). Review new ancestries and [legendary creatures](CreatureDesign.md) in this phase while keeping Ancestries and Bestiary optional.
 
 ## How the Realms reach the Rim
 
