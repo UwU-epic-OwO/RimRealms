@@ -54,25 +54,15 @@ Follow the [Alchemy Jug](MagicItems.md#current-field-tools). Its bills produce c
 
 ### Base class progression
 
-Use the existing 20-level framework. Propose an Intelligence-based prepared half-caster, d8 vitality and a choice from Arcana, Field Engineering, Medicine and Scholarship. Test Intelligence and Constitution saves against the current class model. Apply class features by Artificer rank. Keep total-level proficiency, work XP limits, ordinary skill gains, feat choices, epic boon and both vitality settings.
+The [Artificer class design](Artificer.md) defines the [level table](Artificer.md#levels-1-to-20), [tuning costs and service](Artificer.md#tuning), [field actions](Artificer.md#field-abilities) and [spellbook](Artificer.md#spellbook). Use it for proposed values. This plan owns the production experiments and integration order.
 
-| Artificer level | Proposed decision or benefit | Proof in play |
-| --- | --- | --- |
-| 1 | **Practical magic.** Two utility cantrips and a prepared list. Use cloth or steel directly to mend a damaged carried or loose item. | A new arrival can help before research. Repair stays below a temporary field ceiling and never improves quality or removes taint. |
-| 2 | **Workshop tuning.** Reduce actual processing work on an eligible repeated bill. | Another worker can finish it. Other recipes keep their normal costs. |
-| 3 | **Specialization.** Choose an available discipline. Show its targets and prerequisites in advance. | Preview even before a suitable target exists. Avoid directing a new player to an unavailable DLC. |
-| 4, 8, 12, 16, 19 | Existing improvements, feats and epic progression. | Manual and saved builds give identical choices and point totals. |
-| 5 | **Field service.** Apply a discipline benefit on site using existing supplies. | No separate field equipment or companion inventory. |
-| 6–8 | At 6 teach a qualified coworker to renew a current adjustment once with ordinary materials. At 7 test a protective reaction using the existing reaction system. | A regular worker cannot change modes or recursively teach another renewal. |
-| 9–11 | Add an alternative tuning mode at 9. Extend service at 10. At 11 test storing one paid utility effect on eligible existing gear. | Show the cost of changing modes. Any stored effect must expire or discharge once and obey existing equipment rules. |
-| 13–15 | Rank 4 spells at 13. Refit in place at 14. Add the discipline's advanced work order at 15. | Refit preserves condition, contents and prior costs. Group orders still pay for individual jobs. |
-| 17–20 | Rank 5 spells at 17. Longer service at 18. At 20 prototype one master adjustment that ordinary workers can maintain with standard materials. | Track the chosen target by stable identity. Changing it ends future renewals on the old target while honoring paid service. Selling or rebuilding cannot duplicate the entitlement. |
-
-Use the current half-caster preparation and rounded-up shared slot contribution as the first comparison. Test ranks 1–5 at class levels 1, 5, 9, 13 and 17. Start the spell review with utility, repair, protection and control, including Light, Grease, Cure Wounds, Aid, Glyph of Warding, Fabricate and Creation. Check actual catalog access and avoid duplicating benefits of the same name. Use the existing targeting, warmup, payment, concentration and recovery paths. Keep combat viable through equipment, control, rescue and prepared tools. Measure a real raid and a remote expedition before deciding about Extra Attack or damage bonuses.
+Start with an Intelligence-based prepared half-caster using the existing Mending cantrip for precise repairs. Tuning uses ordinary labor and materials. The specialist's field action and Flash of Genius share Ingenuity. Compare Extra Attack for Armorer and Battle Smith with spell improvements for Alchemist and Artillerist on both a home raid and an expedition.
 
 Class XP comes from the existing work and adventure systems. Check that actual tuning and production jobs qualify. A running machine, a subordinate using the setup, a traded item or a cancelled job grants the maker no extra XP.
 
 ## Four Artificer specializations
+
+For the complete feature lists, see [Alchemist](Artificer.md#alchemist), [Armorer](Artificer.md#armorer), [Artillerist](Artificer.md#artillerist) and [Battle Smith](Artificer.md#battle-smith). The scenarios below describe the vanilla systems to preserve in each prototype.
 
 ### Alchemist · Can the hospital survive a trade interruption?
 

@@ -8,7 +8,7 @@ Phase 3 brings Artificer, new ancestries and legendary creatures into the indust
 
 ## Artificer and roster expansion
 
-Every industry should work in an unclassed colony through ordinary research, skilled work and trade. An Artificer can improve how a particular workshop, device or piece of gear works for other colonists. A tuned drug lab should still help the next shift after its Alchemist leaves on an expedition. See [the class plan](Phase3Plan.md#the-artificers-working-day).
+Every industry should work in an unclassed colony through ordinary research, skilled work and trade. An Artificer can improve how a particular workshop, device or piece of gear works for other colonists. A tuned drug lab should still help the next shift after its Alchemist leaves on an expedition. See [Artificer levels, tuning and field actions](Artificer.md).
 
 Compare the same production job with and without an Artificer. If a class feature changes an item, define what happens when the item changes hands, the creator leaves or the colony reloads. Check how the feature interacts with both existing enchantment slots and temporary spells.
 
