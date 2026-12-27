@@ -21,7 +21,9 @@ This is a second-pass shortlist for 5e conversions. Sources include [Xanathar’
 | Warlock | Fathomless, Genie, Hexblade, Undying |
 | Wizard | Chronurgy, Graviturgy, Order of Scribes, War Magic |
 
-Artificer needs its own class design before Alchemist, Armorer, Artillerist, Battle Smith, Cartographer and Reanimator can join the roster. Track playtests, third-party material and other classes separately.
+## Artificer
+
+[Phase 3](ColonyMagic.md#artificer-and-roster-expansion) adds Artificer to Core alongside colony industry. Design the base class first. Alchemist, Armorer, Artillerist, Battle Smith, Cartographer and Reanimator are candidates for review. Track playtests, third-party material and other classes separately.
 
 ## Tasty Armory test notes
 

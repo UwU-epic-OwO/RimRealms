@@ -56,7 +56,7 @@ The lich has a separate quest site. Breach a wall of the plasteel vault to reach
 ### Equipment
 
 - A wounding melee attack keeps the source weapon's actual damage definition, armor interaction and material. Cut, stab and blunt hits can trigger a separate resistance-aware effect. Cinderbrand and an Ember rune add 3 fire damage. Dawn Oath adds 6 radiant for a Paladin. No blanket armor bypass applies.
-- [Enchantments](MagicItems.md#equipment-enchantments) apply to compatible weapons and apparel. Recover a special effect or a +1 to +3 enhancement with a scroll of disenchantment. The other slot stays on the item. Artificer crafting is deferred.
+- [Enchantments](MagicItems.md#equipment-enchantments) apply to compatible weapons and apparel. Recover a special effect or a +1 to +3 enhancement with a scroll of disenchantment. The other slot stays on the item. [Phase 3](ColonyMagic.md#artificer-and-roster-expansion) adds Artificer crafting alongside colony production.
 - Stoneheart adds 12 percentage points of sharp and blunt armor. A Cleric can break a worn Seal of Refuge for 30 temporary HP for 60 seconds. A level 13 Thief meets both class gates.
 - The Bag of Holding adds 35 kg caravan capacity and 40 carrying capacity. Combat Extended adds 35 inventory mass capacity and 25 bulk. The six [guild tools](MagicItems.md#current-field-tools) replace the two work belts in new rewards. Existing belts remain loadable.
 

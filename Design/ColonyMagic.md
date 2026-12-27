@@ -1,10 +1,18 @@
-# Phase 3 · Colony building and magic in daily life
+# Phase 3 · Colony magic, industry and roster expansion
 
-[Development roadmap](Compatibility.md#core-roadmap) · **Deferred behind [adventurer guild and questing](GuildQuests.md).**
+[Development roadmap](Compatibility.md#core-roadmap) · [Guild expeditions](GuildQuests.md) · [Magic items](MagicItems.md) · [Balance history](BalanceChanges.md)
 
-This is the later industry phase, retained for discussion. Magic items first arrive as quest rewards; enchanting, potion and scroll production, trade and industrial supply chains wait until the guild contract loop is dependable. The current enemy, vitality and spell balance work is recorded in [BalanceChanges.md](BalanceChanges.md).
+Phase 3 now includes the roster expansion formerly planned for Phase 4. Guild expeditions, equipment enchantments and magical tools shipped in Core v0.5.0. Build on those systems as colonies learn to produce, use and trade magical goods.
 
 **What does magic change on a quiet day?** A colony should have reasons to build a workshop, employ a skilled tailor, stock a hospital and trade with its neighbors even when its adventurers stay home.
+
+## Artificer and roster expansion
+
+Add Artificer as a playable Core class. Design its progression, spellcasting and item features alongside colony research and production. Decide what an Artificer brings to a workshop and what the same character can do on an expedition. Keep ordinary rune use open to every class and essential production accessible through normal research.
+
+Compare the same production job with and without an Artificer. If a class feature changes an item, define what happens when the item changes hands, the creator leaves or the colony reloads. Check how the feature interacts with both existing enchantment slots and temporary spells.
+
+Choose Artificer specializations after defining the base class. The [subclass backlog](SubclassBacklog.md) also covers candidates for existing classes. Review new ancestries and [legendary creatures](CreatureDesign.md) in this phase while keeping Ancestries and Bestiary optional.
 
 ## How the Realms reach the Rim
 
@@ -24,11 +32,13 @@ Keep the shared rules setting-neutral in Core. Put named Realms lore, relic sets
 | Food, power and defense | Try a cold rune for a small pantry, a soil ward for a vulnerable crop and a warning glyph near an entrance. | Compare the cost of magical upkeep with fuel, electricity, labor and space. |
 | Trade and wealth | Give finished items market value and a visible source. Let traders supply reagents and buy finished goods. | Powerful stockpiles raise wealth. Rare relics can become hooks for later encounters. |
 
-## First playable experiment
+## Proposed playable experiments
+
+**Stock a caravan with a potion.** The [v0.5.0 handoff](Phase1Maintenance.md#next-design-milestone) suggests studying recovered notes, brewing one potion through a normal drug lab bill and packing it for travel. Compare ingredients, labor, treatment and resale with ordinary medicine.
 
 **Keep a pantry cold through a heat wave.** A researcher studies a frost inscription. A crafter uses steel and a component to make a reusable rune. Install it in a small insulated room or bind it to a weapon. The room version removes heat up to a visible limit and consumes a rechargeable supply. A caster can replenish it, or a worker can replace its charge using crafted supplies. The weapon version adds cold damage to real hits. Make removal and reassignment explicit. A poor room leaks heat, so construction still matters.
 
-Start with one rune, two uses and a normal work bill. Test an early colony without power, an established colony with freezers and a caravan carrying the rune. Check ownership, saving, trading and dismantling. If both uses create interesting decisions, expand into more enchantments and buildings.
+For the frost experiment, start with one rune, two uses and a normal work bill. Test an early colony without power, an established colony with freezers and a caravan carrying the rune. Check ownership, saving, trading and dismantling. If both uses create interesting decisions, expand into more enchantments and buildings.
 
 ## Existing systems to reuse
 
