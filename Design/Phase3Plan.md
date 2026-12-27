@@ -157,6 +157,8 @@ Keep creation, inheritance, equipment fit and faction tests in the ancestry revi
 
 ## Balance trials
 
+After milestone 3 proves renewal and service accounting, run the [expanded tuning trials](ArtificerTuning.md#playtests). Work through weapons with milestone 4, then generators, batteries and hydroponics together before the economy review. Test the [greenhouse circuit](ArtificerTuning.md#a-greenhouse-on-one-circuit) under actual loads. Treat machining and prosthetic production as later extensions to the bench and hospital tests.
+
 - **Match the colonies.** Replay one save with a skilled ordinary crew, the same crew with a general Artificer and the same crew with a specialist. Keep headcount, skill, passions, materials, distance, season and research equal. Include one run where the specialist sets up and leaves. Track work hours by role, setup, waiting, fuel, material costs, delivered output, incidents and player orders. Compare a Crafter with Arcana or Field Engineering to expose double counting.
 - **Look for a changed decision.** A specialist should eliminate a real shortage, allow another assignment or save an otherwise risky trip. Start by looking for roughly one saved shift across a busy quadrum or a clear emergency outcome. Reject a setup that only looks good before including its upkeep. Keep a viable reason to choose the ordinary recipe even with a specialist available.
 - **Test extremes.** Compare one bench with ten, several specialists on one target, short multiclass investments, level 20, high skill, injuries, work restrictions, power loss, missing materials, no haulers and an idle crowded map. Check that ordinary work remains competitive. Idle equipment should generate no repeated path searches.

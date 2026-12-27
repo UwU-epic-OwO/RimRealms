@@ -27,7 +27,8 @@ Use the [Alchemy Jug](MagicItems.md#current-field-tools) as the model. Its produ
 | Colony system | First proposal | Decision for the player |
 | --- | --- | --- |
 | Research | Use existing research prerequisites first. Test discoveries as progress on eligible projects at a normal research bench. | Spend time on research or seek a shortcut on an expedition. |
-| Weapons and apparel | Service a real garment at a tailoring bench. Preserve its material, quality, condition, creator and enchantments. | Invest in outdoor comfort or reduce replacement costs. |
+| Weapons and apparel | [Tune an existing weapon](ArtificerTuning.md#weapons) or service a garment at a tailoring bench. Preserve the item's material, quality, condition, creator and enchantments. | Choose handling or impact on a weapon, comfort or durability on a garment. |
+| Power and growing | Compare [generation](ArtificerTuning.md#generators), [battery storage](ArtificerTuning.md#batteries) and [individual basins](ArtificerTuning.md#hydroponics) on a working grid. | Solve a fuel shortage, a short outage or a shortage of lit growing space. |
 | Magic items | Reuse the existing rune slots, equipment jobs and extraction rules. | Choose which item earns a scarce improvement. |
 | Production and medicine | Use a drug lab and real medicine. Review potion and scroll production against existing drugs and scrolls before adding products. | Spend local labor and farmland or rely on imported ingredients. |
 | Food and defense | Test an existing cooler, mini-turret and optional [Anomaly turret pack](Artificer.md#field-deployment-with-anomaly). | Choose cooling, damage, protection or longer operation with the [tuning catalog](Artificer.md#tuning-catalog). |
@@ -43,7 +44,7 @@ Use the [Alchemy Jug](MagicItems.md#current-field-tools) as the model. Its produ
 ## Existing systems to reuse
 
 - [Fabricate and Creation](../Guides/Casting.md) already interact with bills and materials. Fabricate should preserve recipe restrictions and consume real ingredients. Check Creation and salvage together for unlimited rare-resource loops.
-- Keep the temporary Magic Weapon spell distinct from permanent item enchantment. Define stacking explicitly and show both effects on inspection.
+- Follow the proposed [weapon stacking rules](ArtificerTuning.md#enchantment-interactions). Show the tune, both enchantment slots and the wielder's temporary Magic Weapon spell separately.
 - Build wards on the existing Glyph of Warding targeting rules. Use established installation and transport behavior from [Teleportation Circle](../Guides/Travel.md) and Clone where appropriate.
 - Keep class spells available through character progression. Research unlocks colony production and infrastructure. It should not force a Wizard to research a spell twice.
 - Prefer ordinary item and building definitions, with opt-outs for unsupported equipment. Core owns shared mechanics. Additional packs can supply materials, artifacts, recipes and lore.

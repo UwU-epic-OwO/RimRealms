@@ -31,6 +31,8 @@ Guild chests and non-patrol contract rewards use the same item factory. Placeabl
 
 ## Equipment enchantments
 
+**Phase 3 proposal.** See [weapon tuning and enchantments](ArtificerTuning.md#enchantment-interactions) for how a paid adjustment could coexist with the two current slots. The rules below describe existing equipment.
+
 A favorite weapon or piece of apparel can hold one special effect and one enhancement from +1 to +3. Select loose equipment and choose Enchant, or target an item or its wearer with a rune. A pawn retrieves the reagent and spends 180 ticks applying it. A worn item stays on its owner. An occupied slot must be emptied first. Select a scroll of disenchantment and choose the slot to recover. One successful extraction consumes one scroll and returns one reusable rune. A ward's remaining recharge follows its rune.
 
 The original equipment keeps its identity, damage definitions, quality, durability, stuff, magazine and other components. Old Ember bindings load as a special enchantment. Unique guild relics, stacks and disposable weapons are excluded. Test unusual verbs before advertising compatibility. Ranged effects require a supported projectile path. Passive Warning can also work on other weapons.

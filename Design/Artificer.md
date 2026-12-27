@@ -74,6 +74,10 @@ The first build uses a common price of **5 steel and 500 base work** per adjustm
 
 ### Tuning catalog
 
+See [weapon and colony tuning](ArtificerTuning.md) for [melee and ranged weapons](ArtificerTuning.md#weapons), [enchantment interactions](ArtificerTuning.md#enchantment-interactions), [generators](ArtificerTuning.md#generators), [batteries](ArtificerTuning.md#batteries), [hydroponics](ArtificerTuning.md#hydroponics) and [workshops and prosthetics](ArtificerTuning.md#other-workshops). These general options are available to all four disciplines at their listed levels.
+
+**Handheld weapons.** Allow a single tune beside a special rune and a +1 to +3 enhancement. Tuning alone leaves ordinary attacks nonmagical. Add any signed physical damage adjustment to the existing enhancement bonus once. Keep the rune's existing flat melee damage or capped share of the actual ranged wound. Snapshot the real weapon when the shot launches.
+
 This is an **open catalog**. Show only compatible modes on the selected object. The same capability can qualify modded objects after testing. Start with the existing pilots and turret damage and protection. **Trial** marks additional candidates for a later pass, subject to a real colony comparison. Each row is a choice. Two effects on one row are a trade-off.
 
 **Inspector format.** Show the localized stat, signed modifier, actual before and after values and remaining service. For example, **Work speed factor +25% · 100% → 125% · 6 batches**. A worker at 120% reaches 150%. Apply the factor once to the appropriate recipe speed, leaving work amount, hauling, XP rules and quality rolls intact. Use a native label like Drug synthesis speed where appropriate. Show the tuning source in its explanation. Round only for display. Distinguish factors, percentage points and flat units.
