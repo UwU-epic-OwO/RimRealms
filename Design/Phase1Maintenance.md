@@ -15,6 +15,10 @@ Treat this as a proposed order. Give reproducible save corruption, lost items or
 
 Before editing, read [Core architecture](CoreArchitecture.md) and the [gameplay checklist](GameplayReview.md). Keep saved identifiers stable. Check the player path, English and Simplified Chinese explanations and affected tests together. Coordinate guide and publishing changes with their owners. The release checklist and division of responsibility live in [AGENTS.md](../AGENTS.md).
 
+## Backlog · spell components and magic industry
+
+Review verbal, somatic and material requirements against the live spell catalog and colony production. Keep the current Talking and Manipulation thresholds, silence and form exceptions, silver costs and reusable focuses as the starting point. Explore craftable component pouches, reusable focuses and equivalent trade supplies. Preserve a classless, DLC-free route and access for existing saves. Decide which items substitute for silver, which are consumed and where they must be carried. Show requirements and shortages before targeting. Test interruption, lost ingredients, two casters sharing a stack, save and reload, and exactly one payment on release. This is design work for a later pass.
+
 ## Next design milestone
 
 [Phase 3](Phase3Plan.md) combines colony industry with Artificer and optional roster expansion. Verify the expedition and equipment loops before extending them. Compare an order for ordinary medicine at an existing drug lab with and without Alchemist tuning. Check labor, ingredients, treatment, packing and resale. Armorer and Artillerist work on existing gear and turrets. Battle Smith is planned for Biotech mechs. Core keeps its current dependencies. Campaigns and optional turn-based combat remain in their [later phases](Compatibility.md#core-roadmap).

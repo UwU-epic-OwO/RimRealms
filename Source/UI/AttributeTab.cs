@@ -220,7 +220,7 @@ public sealed partial class AttributeTab : ITab
             Label(r.x+137,row.y,62,row.height,changed?$"{b.Scores[i]} → {score}":score.ToString(),
                 changed?Good:Light,Center,changed?GameFont.Small:Large);
             Label(r.x+194,row.y,44,row.height,Signed(Effects.Mod(score)),Gold,Center);
-            TooltipHandler.TipRegion(row,DisplayText.Get(Names[i]+" ("+(Ability)i+")\nModifier = floor((score − 10) / 2)."));
+            TooltipHandler.TipRegion(row,DisplayText.Get(Names[i]+" ("+(Ability)i+")\nModifier = floor((score − 10) / 2).")+"\n\n"+ScoreWindow.AbilityHelp(i));
             if(Widgets.ButtonInvisible(row) || draft?.Controls(new Rect(row.x+248,row.y,72,row.height),i,b.Scores[i])==true){
                 index=i;scroll=Vector2.zero;
             }

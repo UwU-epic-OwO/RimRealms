@@ -713,7 +713,7 @@
   <RRText_Carry_up_to_ten_a541aad0f>承载6格内至多十名同伴越过浅水。他们在可通行的水域格上移动速度提升至三倍。深水仍会阻挡移动。</RRText_Carry_up_to_ten_a541aad0f>
   <RRText_Carve_one_stone_wall_31a55d7fe>凿开一面石墙 · 屋顶可能坍塌</RRText_Carve_one_stone_wall_31a55d7fe>
   <RRText_Cast_Arcane_Gate_once_e9e2e5dd7>选择一道六环邪术师法术。使用独立的秘法奥术，每24小时可施放一次。</RRText_Cast_Arcane_Gate_once_e9e2e5dd7>
-  <RRText_Cast_Fire_Bolt_manually_f077f2b74>可在武器恢复期间手动施放火焰箭。将火焰箭融入恢复过程时，其所需时间减半。</RRText_Cast_Fire_Bolt_manually_f077f2b74>
+  <RRText_Cast_Fire_Bolt_manually_f077f2b74>武器冷却期间，火焰箭的施法时间减半。</RRText_Cast_Fire_Bolt_manually_f077f2b74>
   <RRText_Cast_Haste_and_Animate_8579e4fdb>选择两道三环法师法术。它们始终准备就绪，各自每6小时可免费施放一次。</RRText_Cast_Haste_and_Animate_8579e4fdb>
   <RRText_Cast_Hold_Person_and_6f47371a5>可凭意念施放人类定身术和镜影术。寒冰触、吸血鬼之触和枯萎术造成心灵伤害。</RRText_Cast_Hold_Person_and_6f47371a5>
   <RRText_Cast_Hold_Person_or_834d55ac2>先施放人类定身术或镜影术。</RRText_Cast_Hold_Person_or_834d55ac2>
@@ -4787,4 +4787,10 @@
   <RR_NonmagicResist>来自非魔法攻击的伤害减半（{0}）。</RR_NonmagicResist>
   <RR_NonmagicImmune>免疫非魔法攻击造成的伤害（{0}）。</RR_NonmagicImmune>
   <RR_MaterialException>{0}制武器可穿透此防护。</RR_MaterialException>
+  <RR_ScoreHelp_Strength>提高近战伤害和命中率，增加负重，加快采矿和建造速度。</RR_ScoreHelp_Strength>
+  <RR_ScoreHelp_Dexterity>提高移动速度、近战闪避率和射击精度，也能加快建造和种植工作。</RR_ScoreHelp_Dexterity>
+  <RR_ScoreHelp_Constitution>提高疼痛承受能力，加速伤口愈合和免疫力增长，减缓休息需求的消耗。</RR_ScoreHelp_Constitution>
+  <RR_ScoreHelp_Intelligence>加快技能学习、研究和制药速度。法师和奇械师使用智力施法。</RR_ScoreHelp_Intelligence>
+  <RR_ScoreHelp_Wisdom>提高包扎质量、手术成功率和种植工作速度，降低精神崩溃风险。牧师、德鲁伊和游侠使用感知施法。</RR_ScoreHelp_Wisdom>
+  <RR_ScoreHelp_Charisma>改善交易价格、社交说服力和驯兽成功率。吟游诗人、圣武士、术士和邪术师使用魅力施法。</RR_ScoreHelp_Charisma>
 </LanguageData>

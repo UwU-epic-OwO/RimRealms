@@ -194,12 +194,12 @@ public sealed partial class OriginComp
         if(id=="pwk" && !(HostileAdventurer && EnemySpellAllowed(id)) && (automatic || Caster.Faction!=Faction.OfPlayer))return "Manual player casting only";
         if (ComponentProblem(id) is string problem)return problem;
         if (!SpellReady) return Raging ? "Cannot cast while raging" : "Caster unavailable";
+        if (!releasing && automatic && Caster.stances.FullBodyBusy && !WeaponRecovery)
+            return "Busy with another action";
         if(DivineIndex(id)>=0)return DivineProblem(id,rank,releasing,automatic);
         if (!AvailablePage(SpellLists.Index(id))) return "Class rank too low";
         if (!Prepared(id)) return "Spell is not prepared";
         if (!releasing && CastingSpell) return "Casting " + CastName + " · " + Remaining(spells.release);
-        if (!releasing && Caster.stances.FullBodyBusy &&
-            !((automatic || CanWeave(id)) && id is ("bolt" or "ray") && WeaponRecovery)) return "Busy with another action";
         if (Cooldown(id) > PowerTick) return "Ready in " + Remaining(Cooldown(id));
         if (rank>0 && (rank>9 || GiftCast(id,rank,false)==null && !PactAvailable(id,rank) && Capacity(rank) <= SharedUnavailable(rank))) return $"Requires a rank {rank} slot";
         if (id is "bolt" or "ray" && Caster.WorkTagIsDisabled(WorkTags.Violent)) return "Incapable of violence";
@@ -278,9 +278,8 @@ public sealed partial class OriginComp
         s.destination=aimCell??IntVec3.Invalid;
         s.hostile=target!=null && target.HostileTo(Caster);
         bool quick=target!=null && CanWeave(id);
-        bool weave=(target!=null || aimedControl) && (automatic || adventurer || TouchCast(id) || id is "magicalSilence" or "rebuke" || quick) && WeaponRecovery;
         LocalTargetInfo focus=groundAttack?aimCell.Value:objectTarget??target??Caster;
-        StartWarmup(id,rank,focus,id is "bolt" or "ray"?BattleCue.Kindle:BattleCue.Focus,target,automatic,adventurer,weave,quick);
+        StartWarmup(id,rank,focus,id is "bolt" or "ray"?BattleCue.Kindle:BattleCue.Focus,target,automatic,adventurer,quick);
         return true;
     }
 

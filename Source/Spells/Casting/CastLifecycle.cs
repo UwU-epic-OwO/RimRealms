@@ -7,8 +7,18 @@ public sealed partial class OriginComp
     // Each route owns its payload (corpse, passenger, item, etc). Put the
     // existing ledger under a single clock, including casts woven with weapons.
     void StartWarmup(string id,int rank,LocalTargetInfo focus,BattleCue cue=BattleCue.Focus,
-        Pawn primary=null,bool automatic=false,bool adventurer=false,bool weave=false,bool quickWeave=false)
+        Pawn primary=null,bool automatic=false,bool adventurer=false,bool quickWeave=false)
     {
+        // Only a validated manual order interrupts a shot. A verb can keep
+        // firing between burst shots even after its stance has been replaced.
+        if(!automatic && !adventurer){
+            if(Caster.stances.curStance is Stance_Busy busy && busy.verb?.Bursting==true)
+                busy.verb.Reset();
+            if(Caster.equipment?.PrimaryEq?.PrimaryVerb is { Bursting:true } gun)gun.Reset();
+            if(Caster.stances.curStance is Stance_Warmup)Caster.stances.CancelBusyStanceHard();
+        }
+        // Never erase the outstanding weapon cooldown, even for a ground cast.
+        bool weave=WeaponRecovery;
         var s=Ledger;
         s.cast=id;
         s.rank=rank;

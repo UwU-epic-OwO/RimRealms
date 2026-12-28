@@ -58,7 +58,7 @@ public sealed class GuideChecks : GameComponent
             if(frame==80) guide.Filter(zh?"知敌":"Know Your Enemy");
             if(frame==86) Shot("Raid");
             if(frame>=90){
-                var chapters=new[]{"Contracts","Repeats","FieldJobs","Dungeons","Finds","Caverns","Runes","Tools","Relations","Ancestry","Beasts","Defense","Colony","Industry","Tuning","Service","Auto","Classes"};
+                var chapters=new[]{"Contracts","Repeats","FieldJobs","Dungeons","Finds","Caverns","Runes","Tools","Relations","Ancestry","Beasts","Defense","Colony","Industry","Tuning","Service","Auto","Classes","Scores","Aim"};
                 int index=(frame-90)/10;
                 if(index==chapters.Length){Report("PASS"); Application.Quit();return;}
                 string id=chapters[index];
@@ -66,11 +66,13 @@ public sealed class GuideChecks : GameComponent
                     string name=("RR_Guide_"+id).Translate();
                     // The Chinese Classes title also appears in the first chapter.
                     guide.Filter(id=="Classes"?(zh?"恢复原来的勾选":"regain their checkmarks"):
-                        id=="Auto"?(zh?"指定法术目标":"Choose a spell target"):name);
+                        id=="Auto"?(zh?"指定法术目标":"Choose a spell target"):
+                        id=="Scores"?(zh?"悬停在属性上":"Hover over an ability during"):
+                        id=="Aim"?(zh?"打断瞄准":"interrupt aiming"):name);
                     bool installed=id switch{
                         "Ancestry"=>ModsConfig.IsActive("rimrealms.ancestors"),
                         "Beasts"=>ModsConfig.IsActive("rimrealms.bestiary"),
-                        "Auto" or "Classes"=>true,
+                        "Auto" or "Classes" or "Aim" or "Scores"=>true,
                         _=>DefDatabase<ThingDef>.GetNamedSilentFail("RR_NoticeBoard")!=null
                     };
                     if(installed!=(guide.CurrentTitle==name))throw new Exception(id+" selected "+guide.CurrentTitle);

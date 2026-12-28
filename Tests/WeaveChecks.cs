@@ -42,6 +42,10 @@ public sealed partial class OriginComp
         Caster.equipment.DropAllEquipment(Caster.Position,false);
         var gun=(ThingWithComps)ThingMaker.MakeThing(DefDatabase<ThingDef>.GetNamed("Gun_AssaultRifle"));
         Caster.equipment.AddEquipment(gun);
+        if(ArtificerReload.Magazine(gun) is object ammo){
+            var type=ammo.GetType();
+            type.GetProperty("CurMagCount").SetValue(ammo,type.GetProperty("MagSize").GetValue(ammo));
+        }
         build=new Progression();build.Take(PathClass.Wizard,"Scholarship","");
         spells=new SpellState();pausedAutomation=false;policies=null;nextSpellCheck=0;
         Caster.stances.SetStance(new Stance_Mobile());
@@ -64,6 +68,36 @@ public sealed partial class OriginComp
         }
         check(false,"Find clear range for rifle test");
     }
+    internal void ProbePriority(Action<bool,string> check){
+        StartRanged(check);
+        policies=null;
+        var target=OrderedTarget();
+        var tm=Find.TickManager;
+        for(int i=0;i<600 && Caster.stances.curStance is not Stance_Warmup;i++)tm.DoSingleTick();
+        check(Caster.stances.curStance is Stance_Warmup && !BeginSpell("bolt",0,Caster) &&
+            Caster.stances.curStance is Stance_Warmup,"Invalid spell leaves rifle aim intact "+WeaveStatus);
+        check(BeginSpell("bolt",0,target) && Caster.stances.curStance is SpellWarmup,"Manual cast replaces live rifle aim");
+        CancelCast();
+        for(int i=0;i<600 && !RifleBurst;i++)tm.DoSingleTick();
+        check(RifleBurst && !BeginSpell("bolt",0,target,true) && RifleBurst,"Automation leaves live burst intact "+WeaveStatus);
+        check(RifleBurst && BeginSpell("bolt",0,target) && !RifleBurst,"Manual cast interrupts live burst");
+        for(int i=0;i<180 && CastingSpell;i++)tm.DoSingleTick();
+        check(Released && !CastingSpell && OrderedTarget()==target,"Fire Bolt releases and keeps rifle order");
+
+        var cell=GenAdj.CellsAdjacent8Way(Caster).First(c=>SafeCell(c) && c.GetFirstPawn(Caster.Map)==null);
+        var attacker=PawnGenerator.GeneratePawn(PawnKindDef.Named("Rat"),null,Caster.Map.Tile);
+        GenSpawn.Spawn(attacker,cell,Caster.Map);
+        var attack=JobMaker.MakeJob(JobDefOf.AttackMelee,Caster);
+        attacker.jobs.StartJob(attack,JobCondition.InterruptForced);
+        for(int i=0;i<120 && attacker.stances.curStance is not Stance_Cooldown;i++)tm.DoSingleTick();
+        check(attacker.CurJob==attack && attacker.stances.curStance is Stance_Cooldown &&
+            Caster.equipment.Primary.def==ThingDef.Named("Gun_AssaultRifle"),"Melee attacker swings at rifle wielder");
+        spells.boltReady=0;
+        check(OrderCast("bolt",0,attacker),"Order Fire Bolt against adjacent attacker");
+        for(int i=0;i<180 && CastingSpell;i++)tm.DoSingleTick();
+        check(Released && !CastingSpell,"Rifle wielder releases spell under melee attack");
+    }
+
     internal string WeaveStatus=>$"Rifle: {Caster.CurJobDef} / {Caster.stances.curStance.GetType().Name} · {AutoHint(new CombatAction{Id="bolt"})} · {OrderedTarget()?.LabelShort} · {spells.cast} · {Caster.Drafted}";
     internal bool Woven=>CastingSpell && spells.weaving;
     internal bool Released=>spells?.boltReady>0;
@@ -107,6 +141,8 @@ public sealed partial class OriginComp
             Caster.jobs.StopAll();
             Caster.pather.StopDead();
             Caster.stances.SetStance(new Stance_Mobile());
+            Caster.equipment.DropAllEquipment(Caster.Position,false);
+            Caster.equipment.AddEquipment((ThingWithComps)ThingMaker.MakeThing(ThingDef.Named("Gun_AssaultRifle")));
             GenSpawn.Spawn(animal,cell,Caster.Map);
             check(!AutoTarget(animal),"Eager ignores unordered wildlife");
             Caster.jobs.TryTakeOrderedJob(JobMaker.MakeJob(JobDefOf.AttackMelee,animal),requestQueueing:false);
@@ -117,6 +153,9 @@ public sealed partial class OriginComp
             var recovery = new Stance_Cooldown(120,animal,Caster.meleeVerbs.TryGetMeleeVerb(animal));
             Caster.stances.SetStance(recovery);
             int remaining = recovery.ticksLeft;
+            check(OrderCast("bolt",0,animal) && Woven && Caster.stances.curStance==recovery,
+                "Manual Fire Bolt in melee without War Magic");
+            CancelCast();
             nextSpellCheck = 0;
             TickSpells(1);
             check(spells.cast=="bolt" && spells.target==animal && spells.weaving,"Eager Fire Bolt during melee recovery");
@@ -127,6 +166,9 @@ public sealed partial class OriginComp
                 recovery.ticksLeft==remaining && OrderedTarget()==animal,"Bolt preserves weapon cooldown and order");
             build.XP=355000;
             check(build.Take(PathClass.Cleric,"",""),"Add cleric to wizard");
+            check(BeginSpell("sacred",0,animal) && Woven && Caster.stances.curStance==recovery,
+                "Manual Sacred Flame in melee preserves recovery");
+            CancelCast();
             SetMode("sacred",AutoMode.Eager);
             check(AutoDivine() && spells.cast=="sacred","Auto Sacred Flame on ordered wildlife");
             int wounds=animal.health.hediffSet.hediffs.Count;

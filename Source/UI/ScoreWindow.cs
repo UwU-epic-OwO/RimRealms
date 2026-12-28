@@ -15,6 +15,7 @@ internal sealed class ScoreWindow : Window
     readonly int[] previous;
     readonly int[][] sets=new int[3][];
     internal static readonly string[] Names={"Strength","Dexterity","Constitution","Intelligence","Wisdom","Charisma"};
+    internal static string AbilityHelp(int index)=>("RR_ScoreHelp_"+Names[index]).Translate().ToString();
     static Color Gold=>SheetStyle.Accent(new Color(1,.82f,.53f));
     static readonly Color Paper=new(.95f,.95f,.9f),Good=new(.6f,.95f,.78f),Bad=new(1,.54f,.49f);
     const TextAnchor Center=TextAnchor.MiddleCenter;
@@ -154,7 +155,7 @@ internal sealed class ScoreWindow : Window
                 Label(new(storyX+sw,y,sw,stride),total==old?total.ToString():$"{old} → {total}",
                     blocked?Bad:total>old?Good:total<old?Bad:Paper,false);
                 Label(new(storyX+2*sw,y,sw,stride),Effects.Mod(total).ToString("+0;-0;0"),Paper);
-                TooltipHandler.TipRegion(row,DisplayText.Get($"Current total   {origin.Scores[i]}\nChildhood   +{origin.Child[i]}     Adulthood   +{origin.Adult[i]}\nClass and improvements   +{total-value-bonus}"));
+                TooltipHandler.TipRegion(row,AbilityHelp(i)+"\n\n"+DisplayText.Get($"Current total   {origin.Scores[i]}\nChildhood   +{origin.Child[i]}     Adulthood   +{origin.Adult[i]}\nClass and improvements   +{total-value-bonus}"));
             }
             ClassWindow.OverviewRule(l,h-122,span);
             if(locked){

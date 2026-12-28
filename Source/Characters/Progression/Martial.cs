@@ -32,7 +32,7 @@ public static partial class ClassCatalog
 
         TypedSub(Fighter, "Eldritch Knight", 3, "Spellcasting", "Use Intelligence to cast Wizard spells up to rank 4.");
         MartialFeature(Fighter, 3, "War Bond", "Bind your equipped weapon. Recall it beside you when dropped on this map and unreserved.", "Eldritch Knight");
-        TypedSub(Fighter, "Eldritch Knight", 7, "War Magic", "Cast Fire Bolt manually during weapon recovery. Fire Bolt takes half the usual time when woven into recovery.");
+        TypedSub(Fighter, "Eldritch Knight", 7, "War Magic", "Fire Bolt takes half the usual casting time during weapon recovery.");
         TypedSub(Fighter, "Eldritch Knight", 10, "Eldritch Strike", "Damage a foe with a weapon to raise the DC of your next spell save against it by 3 for 10 seconds. Only the latest foe is marked.");
         TypedSub(Fighter, "Eldritch Knight", 15, "Arcane Charge", "Within 6 seconds after Action Surge, teleport once to a safe, visible cell within 8 cells.");
         TypedSub(Fighter, "Eldritch Knight", 18, "Improved War Magic", "Extend War Magic to Scorching Ray, including higher ranks.");

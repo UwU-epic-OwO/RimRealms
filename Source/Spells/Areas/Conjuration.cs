@@ -204,7 +204,7 @@ public sealed partial class OriginComp
         s.party=party?.ToList();
         s.target=id=="greatGate"?cell.GetFirstPawn(Caster.Map):passenger;s.passengerLanding=landing;
         s.destination=cell;
-        StartWarmup(id,rank,cell,automatic:automatic,adventurer:adventurer,weave:(automatic || adventurer) && WeaponRecovery);
+        StartWarmup(id,rank,cell,automatic:automatic,adventurer:adventurer);
         return true;
     }
     bool ReleaseGround(string id,int rank){

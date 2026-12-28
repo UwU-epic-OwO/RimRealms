@@ -79,7 +79,6 @@ public sealed partial class OriginComp
         if(id=="magicalSilence" && reactionUntil>PowerTick)return "Reactions in "+Remaining(reactionUntil);
         if(id=="rebuke" && !RebukeReady)return "Requires a recent attacker within 18 cells and a free reaction";
         if(!releasing && CastingSpell)return "Already casting";
-        if(!releasing && Caster.stances.FullBodyBusy && !((automatic || TouchCast(id) || id is "magicalSilence" or "rebuke") && WeaponRecovery))return "Busy with another action";
         if(divineReady!=null && divineReady.TryGetValue(id,out int end) && end>PowerTick)return "Ready in "+Remaining(end);
         if(IsSpirit(id) && Spirit(id)!=null)return "This spirit already serves you";
         if(id=="earth" && HasEarth)return "An earth elemental already serves you";

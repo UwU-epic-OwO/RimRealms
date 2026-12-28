@@ -66,6 +66,11 @@ Use separate profiles with Core alone, Show Me Your Hands, Melee Animation with 
 
 Keep the controlled hit tests distinct from footage of native melee verbs. A combat overlay must not invent a second sword, move the gameplay position, expose a hidden source or imply a successful hit during windup. Preserve nonverbal feedback when text is disabled. For attack comparisons, report whether sound was recorded from the game or reconstructed from cue files.
 
+## Manual spell priority and score help
+
+- A rifle verb can keep firing after its stance changes. Run `-rimdndclass -rrcooldowns -rrpriority` on a disposable colony with and without CE. Reject a bad target without breaking aim, then cast during aim and a real burst. Run `-rrcooldowns` without the priority flag to check ordinary and divine manual casts during melee recovery and preserve the original weapon timer.
+- Guide handoff for Scores and Aim. Hover over each starting attribute and the same row in the score editor. Check the explanation and numerical breakdown in both languages with `-rimdndclass -rrscores`. Manual casts can interrupt aim and bursts, while automation waits. Check both chapters with `-rrguide`.
+
 ## Autocast and temporary commands
 
 - Guide handoff for Automatic abilities and Classes. Right-click an enemy with a drafted caster and choose **Target … with spells**. Each selected caster has a faint arrow pointing to their designated enemy, including when several casters share a target. Eligible attack cantrips can fire during that order even if their normal Auto setting is Off. Use **Clear spell target**, right-click the same enemy again or undraft to end it. The work tab restores eligible priorities automatically when a transformation ends.

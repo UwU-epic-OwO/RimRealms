@@ -249,7 +249,8 @@ public sealed partial class GameProbe : GameComponent
                     try{test(Check);Report(test.Method.Name+" complete");}
                     catch(Exception e){Report(test.Method.Name+" FAIL "+e);}
                 }
-                if(GenCommandLine.CommandLineArgPassed("rrhut"))Run(worker.ProbeTinyHut);
+                if(GenCommandLine.CommandLineArgPassed("rrpriority"))Run(worker.ProbePriority);
+                else if(GenCommandLine.CommandLineArgPassed("rrhut"))Run(worker.ProbeTinyHut);
                 else if(GenCommandLine.CommandLineArgPassed("rrpsychic")){
                     Run(worker.ProbePsychic);
                     if(GenCommandLine.CommandLineArgPassed("rrcandidate")){

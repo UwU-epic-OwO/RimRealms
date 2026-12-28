@@ -54,6 +54,12 @@ public sealed partial class GameProbe
         var stack=Find.WindowStack;
         if(frames==22){
             var candidate=CreationStrip.Candidate(roster);
+            for(int i=0;i<6;i++){
+                string hint=ScoreWindow.AbilityHelp(i);
+                check(hint.Length>20 && !hint.Contains("RR_ScoreHelp_") &&
+                    hint.Any(c=>c>='一' && c<='龥')==GenCommandLine.CommandLineArgPassed("rrchinese"),
+                    "Ability hint "+i+" "+hint);
+            }
             check(candidate==subject,"Vanilla page has controls for the selected candidate");
             shot("StartingScores");
             opt.setupAccess=ScoreAccess.Locked;

@@ -108,7 +108,7 @@ internal static class CreationStrip
                 if(Mouse.IsOver(item))Widgets.DrawHighlight(item);
                 AbilityMarks.Draw(i,item.x,6,24,Color.white);
                 Widgets.Label(new Rect(item.x+22,0,step-22,36),DisplayText.Get(block.Scores[i].ToString()));
-                TooltipHandler.TipRegion(item,DisplayText.Get($"{ScoreWindow.Names[i]}   {block.Scores[i]}\nBase   {block.Base[i]}     Backstory   +{block.Scores[i]-block.Base[i]}"));
+                TooltipHandler.TipRegion(item,DisplayText.Get($"{ScoreWindow.Names[i]}   {block.Scores[i]}\nBase   {block.Base[i]}     Backstory   +{block.Scores[i]-block.Base[i]}")+"\n\n"+ScoreWindow.AbilityHelp(i));
                 if(Widgets.ButtonInvisible(item))comp.OpenScores(true);
             }
             Text.Anchor=old;

@@ -713,7 +713,7 @@
   <RRText_Carry_up_to_ten_a541aad0f>Carry up to ten companions within 6 cells over shallow water. Their movement speed triples on passable water tiles. Deep water still blocks movement.</RRText_Carry_up_to_ten_a541aad0f>
   <RRText_Carve_one_stone_wall_31a55d7fe>Carve one stone wall · roofs may collapse</RRText_Carve_one_stone_wall_31a55d7fe>
   <RRText_Cast_Arcane_Gate_once_e9e2e5dd7>Choose one rank 6 Warlock spell. Cast it once every 24 colony hours using its own Arcanum.</RRText_Cast_Arcane_Gate_once_e9e2e5dd7>
-  <RRText_Cast_Fire_Bolt_manually_f077f2b74>Cast Fire Bolt manually during weapon recovery. Fire Bolt takes half the usual time when woven into recovery.</RRText_Cast_Fire_Bolt_manually_f077f2b74>
+  <RRText_Cast_Fire_Bolt_manually_f077f2b74>Fire Bolt takes half the usual casting time during weapon recovery.</RRText_Cast_Fire_Bolt_manually_f077f2b74>
   <RRText_Cast_Haste_and_Animate_8579e4fdb>Choose two rank 3 Wizard spells. Both are always prepared. Each has one free casting that returns after six hours.</RRText_Cast_Haste_and_Animate_8579e4fdb>
   <RRText_Cast_Hold_Person_and_6f47371a5>Cast Hold Person and Mirror Image mentally. Chill Touch, Vampiric Touch and Blight deal psychic damage.</RRText_Cast_Hold_Person_and_6f47371a5>
   <RRText_Cast_Hold_Person_or_834d55ac2>Cast Hold Person or Mirror Image first.</RRText_Cast_Hold_Person_or_834d55ac2>
@@ -4787,4 +4787,10 @@
   <RR_NonmagicResist>Half damage from nonmagical hits ({0}).</RR_NonmagicResist>
   <RR_NonmagicImmune>Immune to nonmagical hits ({0}).</RR_NonmagicImmune>
   <RR_MaterialException>Bypassed by {0}.</RR_MaterialException>
+  <RR_ScoreHelp_Strength>Hit harder and more accurately in melee. Carry more, mine faster and build faster.</RR_ScoreHelp_Strength>
+  <RR_ScoreHelp_Dexterity>Move faster, dodge melee attacks and shoot more accurately. Also helps with construction and plant work.</RR_ScoreHelp_Dexterity>
+  <RR_ScoreHelp_Constitution>Withstand more pain, heal injuries faster and build immunity sooner. Rest lasts longer.</RR_ScoreHelp_Constitution>
+  <RR_ScoreHelp_Intelligence>Learn skills and research faster. Helps with medicine production and powers Wizard and Artificer spells.</RR_ScoreHelp_Intelligence>
+  <RR_ScoreHelp_Wisdom>Improve tending, surgery and plant work. Helps prevent mental breaks and powers Cleric, Druid and Ranger spells.</RR_ScoreHelp_Wisdom>
+  <RR_ScoreHelp_Charisma>Get better trade prices and persuade people more easily. Helps tame animals and powers Bard, Paladin, Sorcerer and Warlock spells.</RR_ScoreHelp_Charisma>
 </LanguageData>
