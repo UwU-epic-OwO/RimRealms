@@ -125,6 +125,11 @@ public sealed partial class GameProbe : GameComponent
             Find.TickManager.Pause();
             try{
                 if(++frames==14)OriginComp.ProbeSpellOrder(reload,Check,Report);
+                if(!reload && GenCommandLine.CommandLineArgPassed("rrspelllines")){
+                    if(frames>=14)OriginComp.ProbeSpellLines(frames,Shot);
+                    if(frames==91){Report("Spell lines PASS");UnityEngine.Application.Quit();}
+                    return;
+                }
                 if(frames==23)Shot("SpellOrder");
                 if(!reload && frames==26)OriginComp.ProbeSecondOrder(Check);
                 if(!reload && frames==32)Shot("TargetEnemy");

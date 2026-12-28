@@ -35,6 +35,9 @@ public sealed partial class OriginComp
 
     public override void PostDrawExtraSelectionOverlays()
     {
+        if(spellOrder!=null && VisibleStatus && CanOrderSpells(spellOrder) &&
+            !MeleeAppearance.Captured(Caster) && !MeleeAppearance.Captured(spellOrder))
+            DrawSpellOrder(Caster.DrawPos,spellOrder.DrawPos);
         if(MarkActive && LivePrey && ShowMotion && markedPrey.GetComp<OriginComp>()?.ShowMotion==true &&
             !MeleeAppearance.Captured(markedPrey) && Find.CameraDriver.CurrentViewRect.Contains(markedPrey.Position))
             SpellBursts.DrawQuarry(markedPrey.DrawPos,.69f,.82f);
@@ -47,6 +50,27 @@ public sealed partial class OriginComp
         }
         if (ProjectsGuidance && VisibleStatus)
             DrawReach(9f);
+    }
+
+    // RimWorld invokes this overlay once per selected pawn, even while paused.
+    // Use the moving pawn positions and keep the stroke narrow at every zoom.
+    static void DrawSpellOrder(Vector3 from,Vector3 to){
+        from.y=to.y=AltitudeLayer.MetaOverlays.AltitudeFor();
+        var delta=to-from;
+        float length=delta.magnitude;
+        if(length<.1f)return;
+        var direction=delta/length;
+        float pixel=1f/Mathf.Max(1f,Find.CameraDriver.CellSizePixels);
+        float inset=Mathf.Min(.47f,length*.24f);
+        var tip=to-direction*inset;
+        void Stroke(Vector3 a,Vector3 b)=>GenDraw.DrawLineBetween(a,b,StatusInk.SpellOrder,3.6f*pixel);
+        Stroke(from+direction*inset,tip);
+        float size=Mathf.Min(length*.19f,6.5f*pixel);
+        if(size<2f*pixel)return;
+        var tail=tip-direction*size;
+        var wing=new Vector3(-direction.z,0,direction.x)*(size*.58f);
+        Stroke(tail+wing,tip);
+        Stroke(tail-wing,tip);
     }
 
     void DrawReach(float radius,bool placed=false)
@@ -209,6 +233,16 @@ public sealed partial class OriginComp
     [StaticConstructorOnStartup]
     internal static class StatusInk
     {
+        internal static readonly Material SpellOrder=OrderLine();
+        static Material OrderLine(){
+            // Dark ink with a low-opacity edge so the line survives on dark floors.
+            var tex=new Texture2D(8,1,TextureFormat.RGBA32,false){wrapMode=TextureWrapMode.Clamp};
+            var ink=new Color(.105f,.075f,.19f,.62f);
+            var edge=new Color(.74f,.68f,.92f,.22f);
+            tex.SetPixels(new[]{Color.clear,edge,ink,ink,ink,ink,edge,Color.clear});
+            tex.Apply(false,true);
+            return MaterialPool.MatFrom(tex,ShaderDatabase.TransparentPostLight,Color.white);
+        }
         internal static readonly Material Vines=Bake(new Color(.33f,1f,.49f),Binding),
             Grip=Bake(new Color(1f,.68f,.28f),Binding),
             Down=Bake(new Color(1f,.85f,.39f),(x,y)=>Glow(y-Mathf.Abs(x)+.35f,.12f)*Mathf.Clamp01((.85f-Mathf.Abs(x))*9),64),

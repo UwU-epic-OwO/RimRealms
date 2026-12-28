@@ -43,7 +43,7 @@ public sealed partial class OriginComp
             }
             mage=Spawn(-5,0,false);
             target=Spawn(2,0,true);
-            var other=Spawn(2,1,true);
+            var other=GenCommandLine.CommandLineArgPassed("rrspelllines")?Spawn(3,2,true):Spawn(2,1,true);
             var ally=Spawn(-6,2,false);
             c=mage.GetComp<OriginComp>();
             c.build=AdventurerDraft(PathClass.Wizard,12,true,Enumerable.Repeat(10,6).ToArray(),"Evocation");
@@ -68,6 +68,41 @@ public sealed partial class OriginComp
             var group=FloatMenuMakerMap.GetOptions(new(){mage,ally},target.DrawPos,out _);
             group.Single(o=>o.Label=="RR_SetSpellTarget".Translate(target.LabelShortCap).ToString()).action();
             check(c.spellOrder==target && partner.spellOrder==target,"One right-click directs both selected casters");
+            if(GenCommandLine.CommandLineArgPassed("rrspelllines")){
+                Find.Selector.ClearSelection();
+                Find.Selector.Select(mage);
+                Find.CameraDriver.SetRootPosAndSize((mage.DrawPos+target.DrawPos)*.5f,9f);
+                ProbeSpellLines=(frame,shot)=>{
+                    switch(frame){
+                        case 21:shot("OneCaster");break;
+                        case 23:
+                            Find.Selector.Select(ally);
+                            check(Find.Selector.IsSelected(ally) && Find.Selector.IsSelected(mage),"Both casters selected");
+                            break;
+                        case 30:shot("SharedTarget");break;
+                        case 32:
+                            partner.OrderSpells(other);
+                            check(c.spellOrder==target && partner.spellOrder==other,"Independent spell targets");
+                            break;
+                        case 39:shot("SplitTargets");break;
+                        case 42:
+                            mage.drafter.Drafted=false;
+                            check(c.spellOrder==null && partner.spellOrder==other,"Only the drafted partner keeps the order");
+                            break;
+                        case 53:shot("OneUndrafted");break;
+                        case 56:partner.OrderSpells(null);break;
+                        case 65:shot("NoOrders");break;
+                        case 68:
+                            mage.drafter.Drafted=true;
+                            c.OrderSpells(target);
+                            partner.OrderSpells(other);
+                            Find.CameraDriver.SetRootSize(19f);
+                            break;
+                        case 85:shot("DistantTargets");break;
+                    }
+                };
+                return;
+            }
             ally.drafter.Drafted=false;
             check(partner.spellOrder==null && c.spellOrder==target,"Independent orders after group selection");
             c.OrderSpells(null);
@@ -118,6 +153,7 @@ public sealed partial class OriginComp
         ShowOrderMenu(menu);
     }
 
+    internal static Action<int,Action<string>> ProbeSpellLines;
     static void ShowOrderMenu(System.Collections.Generic.List<FloatMenuOption> options){
         Find.WindowStack.WindowOfType<FloatMenu>()?.Close(false);
         var window=new FloatMenu(options){vanishIfMouseDistant=false};

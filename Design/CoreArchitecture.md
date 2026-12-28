@@ -92,6 +92,7 @@ Run `-rrguide` separately in English and with Chinese preferences plus `-rrchine
 | `-rrcooldowns` | Automation, shared reactions, Pact slot rank and interleaving attacks with spells. Look for any `FAIL` line across the complete log. |
 | `-rrformwork` | Restore work priorities after Wild Shape. Repeat on WorkingBear with `-rimdndreload`. |
 | `-rrspellorder` | Drafted right-click spell targeting and independent weapon engagement. Reload AimedSpell with `-rimdndreload` to check the saved target and pending attack. |
+| `-rrspellorder -rrspelllines` | Inspect OneCaster, SharedTarget, SplitTargets and DistantTargets. Undrafting one caster should remove just their arrow in OneUndrafted. NoOrders should show neither arrow. |
 | `-rrsheets` | Health list, Mage Armor, movement breakdown, Vanilla and Glacier screenshots. Run again with the profile’s `Prefs.xml` set to `ChineseSimplified (简体中文)` and add `-rrchinese` to assert the actual translations. |
 | `-rrsheets -rrhealthlayout` | Active effects on the Health tab, long injury list, collapse, scrolling and switching pawns. With Nice Health Tab enabled add `-rrnice` for its new, legacy and original layouts. Test either load order and use `-rrchinese` for a Chinese profile. |
 | `-rrgeometry` | Ordered footprints, walls and edges, moving zones, projection cleanup, classless hearing, spell inventory TSV and tray parity |

@@ -5,7 +5,7 @@
   <RR_ClearSpellTarget>停止对{0}自动施法</RR_ClearSpellTarget>
   <RR_StopSpellTarget>清除法术目标</RR_StopSpellTarget>
   <RR_WaitSpellTarget>等待法术目标进入视野和射程</RR_WaitSpellTarget>
-  <RR_SpellTargetHelp>自动施放的攻击法术将瞄准该敌人，武器攻击命令不变。已准备且支持自动施放的攻击戏法也会使用，即使该戏法的自动施放已关闭。暂停自动使用仍然有效。清除法术目标或解除征召即可恢复正常选敌。</RR_SpellTargetHelp>
+  <RR_SpellTargetHelp>自动施放的攻击法术将瞄准该敌人，武器攻击命令不变。每名选中的施法者都有一条淡色箭线指向自己的法术目标。已准备且支持自动施放的攻击戏法也会使用，即使该戏法的自动施放已关闭。暂停自动使用仍然有效。清除法术目标或解除征召即可恢复正常选敌。</RR_SpellTargetHelp>
   <RR_AutoCollateral>避开友方建筑和地上的物品。</RR_AutoCollateral>
   <RR_AutoFlames>避开屋顶、储存区和居住区。火势仍可能蔓延。</RR_AutoFlames>
   <RR_AutoClusterWait>等待敌人聚集且范围内没有误伤风险</RR_AutoClusterWait>
