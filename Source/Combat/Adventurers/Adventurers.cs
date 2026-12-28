@@ -52,7 +52,7 @@ public sealed partial class OriginComp
             C.Barbarian=>"Berserker",C.Fighter=>"Champion",C.Cleric=>"Life",C.Wizard=>"Evocation",
             C.Bard=>"Valor",C.Druid=>"Land",C.Monk=>"Warrior of the Open Hand",
             C.Paladin=>"Oath of Vengeance",C.Ranger=>"Hunter",C.Rogue=>"Assassin",
-            C.Sorcerer=>"Draconic",C.Warlock=>"Fiend",_=>null
+            C.Sorcerer=>"Draconic",C.Warlock=>"Fiend",C.Artificer=>"Alchemist",_=>null
         });
         if(sub==null || level<1 || level>20 || sub=="Beast Master" || !ClassCatalog.Options(path).Contains(sub))return null;
         int main=path switch{

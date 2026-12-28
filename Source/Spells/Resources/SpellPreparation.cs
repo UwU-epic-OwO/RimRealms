@@ -156,7 +156,7 @@ public sealed partial class OriginComp
             }
             // Prefer the player's configured autocasts when upgrading a save
             // that previously had every cantrip (or after losing capacity).
-            if(choices!=null)foreach(int i in choices.OrderByDescending(i=>Mode(Pages[i].id)!=AutoMode.Off)){
+            if(choices!=null)foreach(int i in choices.OrderByDescending(i=>StoredMode(Pages[i].id)!=AutoMode.Off)){
                 if(!cantrips.Fit(i,true))(unprepared??=new()).Add(Pages[i].id);
             }
             return preparation=next;

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_Delegate>Delegate · {0}</RR_Delegate>
+  <RR_Delegate0>Off</RR_Delegate0>
+  <RR_Delegate1>Conservative</RR_Delegate1>
+  <RR_Delegate2>Neutral</RR_Delegate2>
+  <RR_Delegate3>Aggressive</RR_Delegate3>
+  <RR_DelegateMixed>Mixed</RR_DelegateMixed>
+  <RR_DelegateTip>Choose combat decisions for selected drafted characters. They defend their position and use prepared spells and class abilities. Personal Auto rules stay saved. Selecting a stance resumes Auto.</RR_DelegateTip>
+  <RR_DelegateChoice0>Off · Use personal Auto rules</RR_DelegateChoice0>
+  <RR_DelegateChoice1>Conservative · Free spells and limited martial use</RR_DelegateChoice1>
+  <RR_DelegateChoice2>Neutral · Keep the last spell use, ranks 1–3</RR_DelegateChoice2>
+  <RR_DelegateChoice3>Aggressive · Allow higher ranks and last uses</RR_DelegateChoice3>
+</LanguageData>

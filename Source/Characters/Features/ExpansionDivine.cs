@@ -81,8 +81,7 @@ public sealed partial class OriginComp
         bool saved=ReviewPass(p,"Arcane Abjuration",Ability.WIS);
         if(!saved){
             var foe=p.GetComp<OriginComp>();
-            foe.silenceEnd=Math.Max(foe.silenceEnd,PowerTick+360);
-            if(foe.CastingSpell && !foe.MentalCast(foe.spells.cast) && NeedsVoice(foe.spells.cast))foe.CancelCast();
+            foe.ApplySilence(360);
             if(WardedFoe(p,true))foe.ApplyControl(Condition.Stunned,180,Caster);
         }
         SpellBursts.AccentAt(saved?Signature.Mind:Signature.SpellThief,p,Caster);

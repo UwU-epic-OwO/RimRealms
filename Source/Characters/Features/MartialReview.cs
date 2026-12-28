@@ -110,7 +110,12 @@ public sealed partial class OriginComp
     void CunningHit(Pawn victim,ref int extra){
         int rank=Build.Rank(C.Rogue);
         if(rank>=5 && HostileAdventurer){
-            if(victim.RaceProps.IsFlesh)extra+=CunningEffect(victim,"Poison");
+            if(!AdventurerFoe(victim))return;
+            // Aiming enemies can be interrupted now. Poison helps catch a
+            // fleeing victim, but costs damage with no benefit against machines.
+            if(victim.stances?.curStance is Stance_Warmup && victim.GetComp<OriginComp>()?.proneEnd<=PowerTick)
+                extra+=CunningEffect(victim,"Trip");
+            else if(victim.RaceProps.IsFlesh)extra+=CunningEffect(victim,"Poison");
             if(rank>=11 && Caster.pather.Moving)extra+=CunningEffect(victim,"Withdraw");
             return;
         }

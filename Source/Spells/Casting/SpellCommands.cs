@@ -30,6 +30,7 @@ public sealed partial class OriginComp
     Pawn EngagedTarget()
     {
         if (OrderedTarget() is Pawn order) return AutoTarget(order) ? order : null;
+        if(Delegated)return DelegateTarget();
         if (Caster.LastAttackTargetTick > 0 && PowerTick-Caster.LastAttackTargetTick <= 300 &&
             Caster.LastAttackedTarget.Thing is Pawn recent && AutoTarget(recent)) return recent;
         var enemy = Caster.mindState?.enemyTarget as Pawn;
@@ -128,8 +129,9 @@ public sealed partial class OriginComp
             else if (PowerTick >= spells.release) ReleaseSpell();
             return;
         }
-        if (Approaching || PowerTick < nextSpellCheck || spellOrder==null && policies?.Count is not >0 || AutoPaused || !Caster.Drafted) return;
-        nextSpellCheck = PowerTick + 6;
+        if (Approaching || PowerTick < nextSpellCheck || spellOrder==null && !Delegated && policies?.Count is not >0 || AutoPaused || !Caster.Drafted) return;
+        nextSpellCheck = PowerTick + (Delegated?15:6);
+        if(Delegated && (!DelegateStationary || spellOrder==null && DelegateTarget()==null))return;
         if (!SpellReady || (Caster.stances.FullBodyBusy && !WeaponRecovery) || Caster.pather.Moving) return;
         if(!HasBook || AutoDivine(out var enemy,out var rays))return;
 

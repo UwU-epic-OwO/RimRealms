@@ -18,6 +18,7 @@ public sealed partial class OriginComp
     // A drafted pawn may only have a reaction or martial toggle. Inspect the
     // selected policies once before asking for a target or enumerating rays.
     (bool divine,bool basic,bool ray) AutoAttackChoices(){
+        if(Delegated)return (true,true,delegateLevel>=2);
         bool divine=false,basic=false,ray=false;
         if(policies!=null)foreach(var entry in policies){
             if(entry.Value==AutoMode.Off)continue;
@@ -64,7 +65,7 @@ public sealed partial class OriginComp
         return id switch {
             "hold"=>FocusFree && CanDisable(p) && !RaidReserved(p,id),
             "silence"=>foe?.CastingSpell==true && !foe.Silenced &&
-                !foe.MentalCast(foe.spells.cast) && NeedsVoice(foe.spells.cast),
+                foe.SilenceBlocks(foe.spells.cast),
             "enfeeble"=>p.Position.AdjacentTo8WayOrInside(Caster.Position) && !p.stances.stunner.Stunned &&
                 p.equipment?.Primary?.def.IsRangedWeapon!=true,
             "flare" or "sun"=>EnoughPrayerEnemies(p,PrayerRadius(id),2),

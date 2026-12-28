@@ -191,3 +191,69 @@ public sealed partial class OriginComp
         }
     }
 }
+
+// Use real weapon and pawn ticks, including the transition from recovery back to aiming.
+public sealed partial class OriginComp
+{
+    internal void ProbeRifleVoice(Action<bool,string> check){
+        StartRanged(check);
+        var target=OrderedTarget();
+        bool ray=GenCommandLine.CommandLineArgPassed("rrlongweave");
+        if(ray){
+            build=AdventurerDraft(PathClass.Wizard,5,false,Enumerable.Repeat(10,6).ToArray());
+            unprepared=new(Pages.Select(p=>p.id));ResetPreparation();
+            foreach(string id in new[]{"bolt","ray"}){
+                int index=SpellLists.Index(id);
+                if(PlanFor(index).Fit(index,true))unprepared.Remove(id);
+            }
+            Invalidate();
+            SetMode("bolt",AutoMode.Off);
+            SetMode("ray",AutoMode.Eager);
+            check(CastProblem("ray",2,automatic:true)==null && SafeShot(target,true),"Scorching Ray is prepared with a safe target");
+        }
+        bool Done()=>ray?spells.rayReady>0:Released;
+        // Keep the target alive through CE's opening burst so recovery is observable.
+        target.GetComp<OriginComp>().GrantTemp(500,"Range",PowerTick+900);
+        bool burst=false,woven=false;
+        int tick=0;
+        for(;tick<600 && !Done();tick++){
+            Find.TickManager.DoSingleTick();
+            burst|=RifleBurst;
+            woven|=Woven && spells.automatic && spells.target==target;
+            if(CastingSpell && RifleBurst)throw new Exception("Spell interrupted an active rifle burst");
+        }
+        check(burst && woven && Done() && OrderedTarget()==target,"Eager "+(ray?"Scorching Ray":"Fire Bolt")+" released in rifle recovery after "+
+            tick+" ticks, burst="+burst+" woven="+woven+" released="+Done()+" "+WeaveStatus);
+
+        var map=Caster.Map;
+        var cell=GenRadial.RadialCellsAround(Caster.Position,6,false).Reverse()
+            .First(c=>SafeCell(c) && c.GetFirstPawn(map)==null && GenSight.LineOfSight(Caster.Position,c,map,true));
+        var enemy=PawnGenerator.GeneratePawn(PawnKindDefOf.Pirate,Faction.OfPirates,map.Tile);
+        GenSpawn.Spawn(enemy,cell,map);
+        var source=enemy.GetComp<OriginComp>();
+        spells.boltReady=0;
+        check(BeginSpell("bolt",0,enemy),"Verbal spell starts outside Silence");
+        check(source.ResolvePrayerArea("silence",Caster.Position) && !source.Silenced && Silenced &&
+            !CastingSpell && !Released && silenceEnd==PowerTick+720,"Ground Silence interrupts the enemy without cooldown");
+        check(!BeginSpell("bolt",0,enemy) && !BeginSpell("bolt",0,enemy,true) && !OrderCast("bolt",0,enemy) &&
+            ComponentProblem("word")!=null && ComponentProblem("fireball")!=null && ComponentProblem("shield")!=null,
+            "Silence blocks manual, automatic and ordered verbal spells, ground spells and Shield");
+        check(ComponentProblem("iceKnife")==null && ComponentProblem("magicalSilence")==null,
+            "Silence permits somatic-only spells");
+        silenceEnd=PowerTick;
+        check(BeginSpell("bolt",0,enemy),"Casting resumes at expiry");
+        check(source.ResolveCombatPrayer("silence",Caster) && !CastingSpell && Silenced && !Released,
+            "Targeted Silence interrupts the enemy without cooldown");
+        ApplySilence(360);
+        check(silenceEnd==PowerTick+720,"A shorter second silence keeps the longer duration");
+        var near=GenAdj.CellsAdjacent8Way(Caster).First(c=>CallAim("simulacrum",c) && GenSight.LineOfSight(c,cell,map,true));
+        CastCall("simulacrum",near,7);
+        var copy=Spirit("simulacrum");
+        copy.drafter.Drafted=true;
+        var echo=copy.GetComp<OriginComp>();
+        check(echo.StartEcho("bolt",enemy),"Echo begins a verbal spell");
+        source.ResolvePrayerArea("silence",near);
+        check(echo.Silenced && !echo.EchoBusy && echo.echoPool==6 && copy.stances.curStance is Stance_Mobile,
+            "Area Silence immediately cancels a verbal echo without spending its pool");
+    }
+}

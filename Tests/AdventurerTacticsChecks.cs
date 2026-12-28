@@ -40,6 +40,24 @@ public sealed partial class OriginComp
                 "Battle Master parries a heavy blow with a superiority die");
             check(duelist.AdventurerTactics(target,1) && duelist.ArmedPrecision && duelist.DiceLeft==dice-1,
                 "Precision reserves a die for release");
+            var ally=target.GetComp<OriginComp>();
+            ally.build=AdventurerDraft(C.Fighter,5,false,Enumerable.Repeat(10,6).ToArray(),"Champion");
+            ally.Invalidate();
+            check(!ally.DelegateMartial(duelist.Caster,3),"Undrafted pawns cannot be delegated");
+            target.drafter.Drafted=true;
+            var order=target.CurJob;
+            check(!ally.DelegateMartial(target,3) && !ally.DelegateMartial(duelist.Caster,1) &&
+                ally.Balance("surge")==1,"Conservative delegation holds the last Surge and rejects friendly targets");
+            check(ally.DelegateMartial(duelist.Caster,2) && ally.Balance("surge")==0 && ally.surgeUntil>PowerTick &&
+                !ally.DelegateMartial(duelist.Caster,3) && target.CurJob==order && ally.Mode("surge")==AutoMode.Off,
+                "Delegation spends exactly one Surge without rewriting orders or player policies");
+            check(!ally.DelegateReaction("parry",1,true,1) && !ally.DelegateReaction("parry",3,false,2) &&
+                ally.DelegateReaction("parry",3,true,3) && !ally.DelegateReaction("quickToss",1,false,3) &&
+                !ally.DelegateReaction("paladinSmite",1,false,1) && !ally.DelegateReaction("paladinSmite",1,true,2),
+                "Delegated reaction thresholds, reserves and restricted action set");
+            target.drafter.Drafted=false;
+            ally.build=null;
+            ally.Invalidate();
             duelist.Caster.Destroy();
             var zealot=Raider(C.Barbarian,1,12,"Zealot");
             var priest=Raider(C.Cleric,2,10,"War");
@@ -57,6 +75,10 @@ public sealed partial class OriginComp
             var monk=Raider(C.Monk,1);
             check(monk.AdventurerTactics(target,1) && monk.Running(C.Monk) && monk.Charges("focus",14)==13,
                 "Open Hand raider commits one Focus to Flurry in melee");
+            var heavy=new DamageInfo(DamageDefOf.Blunt,24f,instigator:target);
+            check(monk.Deflect(ref heavy) && heavy.Amount<24 && monk.reactionUntil==PowerTick+360 &&
+                !monk.Deflect(ref heavy) && monk.Mode("deflect")==AutoMode.Off,
+                "Hostile monk blocks a heavy attack using shared reaction recovery and no player policy");
             monk.StunningHit(target,12);
             check(monk.Charges("focus",14)==12 && target.GetComp<OriginComp>().raidStunSafeUntil>PowerTick,
                 "Stunning Strike pays on impact and blocks chained attempts");
@@ -75,6 +97,9 @@ public sealed partial class OriginComp
                 "Vow of Enmity spends a Channel charge on a visible foe");
             check(paladin.ProjectsTo(monk.Caster,6) && !paladin.ProjectsTo(target,6),"Hostile aura respects allegiance");
             var fighter=Raider(C.Fighter,5);
+            fighter.Caster.equipment.DropAllEquipment(fighter.Caster.Position,false);
+            check(!fighter.AdventurerTactics(target,25) && fighter.Balance("surge")==1,
+                "A stationary unarmed fighter saves Action Surge outside melee reach");
             check(!fighter.TryIndomitable(10) && fighter.TryIndomitable(3) && !fighter.TryIndomitable(1),
                 "Champion reserves Indomitable for close saves and respects reaction recovery");
             var barbarian=Raider(C.Barbarian,6,17);

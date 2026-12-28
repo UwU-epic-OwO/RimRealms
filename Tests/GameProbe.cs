@@ -121,6 +121,14 @@ public sealed partial class GameProbe : GameComponent
         void Check(bool ok,string name){if(!ok) throw new Exception(name);Report("OK "+name);}
         void Shot(string name)=>UnityEngine.ScreenCapture.CaptureScreenshot(Path.Combine(dir,name+".png"));
         bool reload=GenCommandLine.CommandLineArgPassed("rimdndreload");
+        if(GenCommandLine.CommandLineArgPassed("rrcult")){
+            if(++frames==15){
+                try{OriginComp.CultRaidChecks(Report);}
+                catch(Exception e){Report("CULTIST RAID FAIL "+e);}
+                UnityEngine.Application.Quit();
+            }
+            return;
+        }
         if(GenCommandLine.CommandLineArgPassed("rrspellorder")){
             Find.TickManager.Pause();
             try{
@@ -249,7 +257,8 @@ public sealed partial class GameProbe : GameComponent
                     try{test(Check);Report(test.Method.Name+" complete");}
                     catch(Exception e){Report(test.Method.Name+" FAIL "+e);}
                 }
-                if(GenCommandLine.CommandLineArgPassed("rrpriority"))Run(worker.ProbePriority);
+                if(GenCommandLine.CommandLineArgPassed("rrautovoice"))Run(worker.ProbeRifleVoice);
+                else if(GenCommandLine.CommandLineArgPassed("rrpriority"))Run(worker.ProbePriority);
                 else if(GenCommandLine.CommandLineArgPassed("rrhut"))Run(worker.ProbeTinyHut);
                 else if(GenCommandLine.CommandLineArgPassed("rrpsychic")){
                     Run(worker.ProbePsychic);
@@ -1553,6 +1562,7 @@ public sealed partial class GameProbe : GameComponent
             }catch(Exception ex){Log.Error(ex.ToString());UnityEngine.Application.Quit();}
             return;
         }
+        if(GenCommandLine.CommandLineArgPassed("rrdelegate")){ CheckDelegation();return; }
         if(GenCommandLine.CommandLineArgPassed("rrlanding")){ LandingChecks.Step();return; }
         if (GenCommandLine.CommandLineArgPassed("rimdndclass")) { ClassTest(); return; }
         if (GenCommandLine.CommandLineArgPassed("rimdndscreens")) { Capture(); return; }

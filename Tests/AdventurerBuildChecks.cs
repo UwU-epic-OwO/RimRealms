@@ -44,6 +44,8 @@ public sealed partial class OriginComp
                     "Off-map "+path+" generated once with a valid epic boon");
                 if(path==C.Fighter)check(c.ManeuversToLearn==0 && Enumerable.Range(0,4).All(c.Knows),
                     "Veteran Battle Master knows every maneuver");
+                if(path==C.Artificer)check(c.Build.Subclass(path)=="Alchemist" && AdventurerParty.Role(path)<0,
+                    "An explicit Artificer defaults to Alchemist without joining raid rotation");
                 if(path!=C.Barbarian)continue;
                 GenSpawn.Spawn(p,Arrivals(Caster.Position,15,false).First(cell=>cell.GetFirstPawn(map)==null),map);
                 p.SetFaction(Faction.OfPlayer);
@@ -63,6 +65,6 @@ public sealed partial class OriginComp
         }
         check(AdventurerDraft(C.Ranger,20,false,scores,"Beast Master")==null &&
             AdventurerDraft(C.Fighter,20,false,scores,"Evocation")==null,"Unsupported raid branches rejected");
-        log($"Checked {tested} hostile builds and all twelve capstones");
+        log($"Checked {tested} hostile builds and {Enum.GetValues(typeof(C)).Length} capstones");
     }
 }

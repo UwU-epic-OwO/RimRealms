@@ -49,6 +49,7 @@ public sealed partial class OriginComp
             trayKinds=Actions().Select(a=>a.Kind).Concat(HasBook?new[]{TrayKind.Spells}:Array.Empty<TrayKind>()).Distinct().OrderBy(k=>k).ToArray();
             trayKey=current;
         }
+        if(Active && Caster.Drafted)yield return DelegateButton();
         if(trayKinds.Length==0){
             foreach(var action in FollowUps())yield return FollowUpButton(action);
             yield break;
@@ -366,11 +367,11 @@ internal sealed class CombatTray : Window
                 float x=r.x+icon+8,w=r.xMax-x;
                 Label(new(x,y,w,expanded?24:20),action.Name,ready?Light:Style.Muted);
                 bool meta=CanModify(action);
-                string policy=action.Id is "xmShot" or "xwStone"?"Choose an effect":action.Toggle?"Toggle":action.ChooseRank!=null?"Right-click · Rank":action.RitualCast!=null?"Right-click · Ritual":action.CanAuto?"Auto "+owner.Mode(action.Id):"Manual";
+                string policy=action.Id is "xmShot" or "xwStone"?"Choose an effect":action.Toggle?"Toggle":action.ChooseRank!=null?"Right-click · Rank":action.RitualCast!=null?"Right-click · Ritual":action.CanAuto?"Auto "+owner.StoredMode(action.Id):"Manual";
                 bool summon=OriginComp.CanSustain(action.Id) && action.Count!="Active · Locate";
                 if(!meta && action.CanAuto && (action.ChooseRank!=null || action.RitualCast!=null))policy="Right-click for options";
                 if(summon)policy=owner.Sustain(action.Id)?"Long-term · Hold slot":"Right-click · Duration";
-                if(action.CanReserve && owner.Reserve(action.Id))policy+=" · Reserve";
+                if(action.CanReserve && owner.StoredReserve(action.Id))policy+=" · Reserve";
                 if(meta){
                     Meta once=owner.Requested(action.Id,true),always=owner.Requested(action.Id,false);
                     if((once|always)!=0)policy=once!=0 && always!=0?"Next + Always":(once!=0?"Next · ":"Always · ")+(once|always);
@@ -422,7 +423,7 @@ internal sealed class CombatTray : Window
         Add("Cast ritual",a.RitualCast);
         if(OriginComp.CanSustain(a.Id) && a.Count!="Active · Locate")
             Add(owner.Sustain(a.Id)?"Long-term · Hold slot":"Timed · 24 hours",()=>owner.BondMenu(a.Id));
-        if(a.CanAuto)Add("Auto "+owner.Mode(a.Id),()=>{metamagic=null;EditPolicy(a.Id);});
+        if(a.CanAuto)Add("Auto "+owner.StoredMode(a.Id),()=>{metamagic=null;EditPolicy(a.Id);});
         return options;
     }
     void OpenOptions(CombatAction a){
@@ -489,7 +490,7 @@ internal sealed class CombatTray : Window
         }
     }
     Vector2 metaScroll;
-    string Policy(CombatAction a)=>DisplayText.Get(a.Policy??(owner.Mode(a.Id)==AutoMode.Off?"Manual only.":"Automatic orders use the selected sensitivity."));
+    string Policy(CombatAction a)=>DisplayText.Get(a.Policy??(owner.StoredMode(a.Id)==AutoMode.Off?"Manual only.":"Automatic orders use the selected sensitivity."));
     float SettingsHeight(CombatAction a,float w){
         Text.WordWrap=true;
         float policy=Math.Max(42,Text.CalcHeight(Policy(a),w));
@@ -503,14 +504,14 @@ internal sealed class CombatTray : Window
         if(a.CanReserve)
         {
             var reserve=new Rect(w-180,y+4,145,27);
-            bool keep=owner.Reserve(a.Id);
+            bool keep=owner.StoredReserve(a.Id);
             TooltipHandler.TipRegion(reserve,DisplayText.Get("Keep the last use for manual orders."));
             if(Button(reserve,keep?"Reserve last: on":"Reserve last: off",keep))owner.SetReserve(a.Id,!keep);
         }
         if(Button(new(w-33,y+4,33,27),"×"))editing=null;
         float step=w/Modes.Length;
         for(int i=0;i<Modes.Length;i++)
-            if(Button(new(i*step,y+33,step,28),Modes[i].ToString(),owner.Mode(a.Id)==Modes[i]))owner.SetMode(a.Id,Modes[i]);
+            if(Button(new(i*step,y+33,step,28),Modes[i].ToString(),owner.StoredMode(a.Id)==Modes[i]))owner.SetMode(a.Id,Modes[i]);
         string policy=Policy(a);
         Text.Font=GameFont.Small;Text.WordWrap=true;GUI.color=Style.Muted;
         var hint=new Rect(0,y+64,w,Math.Max(42,Text.CalcHeight(policy,w)));

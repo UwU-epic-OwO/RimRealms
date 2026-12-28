@@ -133,8 +133,14 @@ public sealed partial class OriginComp
         bool energy=(family&(MonkEnergy|DamageFamily.Force))!=0;
         if(energy ? Build.Rank(C.Monk)<13 || hit.Instigator==null :
             hit.Def.armorCategory!=DamageArmorCategoryDefOf.Sharp && hit.Def.armorCategory?.defName!="Blunt")return false;
-        if(deflectUntil<=PowerTick && (hit.Instigator is not Pawn attacker || !attacker.HostileTo(Caster) ||
-            hit.Amount<8 || !Auto("deflect",hit.Amount>=20?1:hit.Amount>=12?2:3)))return false;
+        if(deflectUntil<=PowerTick){
+            if(hit.Instigator is not Pawn attacker || !attacker.HostileTo(Caster) || hit.Amount<8)return false;
+            int threshold=hit.Amount>=20?1:hit.Amount>=12?2:3;
+            if(HostileAdventurer){
+                if(!attacker.Spawned || attacker.Map!=Caster.Map || !AdventurerFoe(attacker) ||
+                    Caster.stances.stunner.Stunned || threshold>EnemyTuning.Activity+1)return false;
+            }else if(!Auto("deflect",threshold))return false;
+        }
         deflectUntil=0;deflectReady=reactionUntil=PowerTick+360;
         float blocked=Math.Min(hit.Amount,DeflectPower);
         hit.SetAmount(hit.Amount-blocked);

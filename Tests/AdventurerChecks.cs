@@ -5,12 +5,63 @@ using System.Linq;
 using HarmonyLib;
 using RimWorld;
 using Verse;
+using Verse.AI.Group;
 using C=RimDND.PathClass;
 
 namespace RimDND;
 
 public sealed partial class OriginComp
 {
+    // -rimdndclass -rrcult on an undefended Anomaly map. Use a fresh copy per
+    // incident. Hate chanters arrive in waves and may be off map at tick zero.
+    internal static void CultRaidChecks(Action<string> report){
+        var map=Find.CurrentMap;
+        var clock=Find.TickManager;
+        clock.Pause();
+        if(!ModsConfig.AnomalyActive || Faction.OfHoraxCult==null)throw new Exception("Use a colony created with Anomaly");
+        bool combat=GenCommandLine.CommandLineArgPassed("rrcultattack");
+        var incident=DefDatabase<IncidentDef>.GetNamed(combat?"RaidEnemy":
+            GenCommandLine.CommandLineArgPassed("rrchant")?"HateChanters":"PsychicRitualSiege");
+        var request=StorytellerUtility.DefaultParmsNow(incident.category,map);
+        request.points=GenCommandLine.CommandLineArgPassed("rrsmallcult")?250:1200;
+        request.faction=Faction.OfHoraxCult;
+        if(combat){
+            request.raidArrivalMode=PawnsArrivalModeDefOf.EdgeWalkIn;
+            request.raidStrategy=RaidStrategyDefOf.ImmediateAttack;
+        }else if(GenCommandLine.CommandLineArgPassed("rrflesh"))
+            request.psychicRitualDef=DefDatabase<PsychicRitualDef>.GetNamed("SummonFleshbeasts");
+        var existing=map.mapPawns.AllPawnsSpawned.ToHashSet();
+        var arrivals=new HashSet<Pawn>();
+        report($"{incident.defName} points={request.points}");
+        Rand.PushState((int)request.points+101);
+        try{
+            if(!incident.Worker.TryExecute(request))throw new Exception("Incident rejected");
+            report($"Ritual={request.psychicRitualDef} group={request.pawnGroupKind}");
+            int start=clock.TicksGame;
+            for(int age=0;age<=1200;age++){
+                if(age>0)clock.DoSingleTick();
+                if(age%10!=0)continue;
+                foreach(var p in map.mapPawns.SpawnedPawnsInFaction(Faction.OfHoraxCult))
+                    if(!existing.Contains(p))arrivals.Add(p);
+                if(age is 0 or 10 or 120 or 600 or 1200)
+                    report($"{age} arrived={arrivals.Count} "+string.Join(", ",arrivals.GroupBy(
+                        p=>p.GetLord()?.CurLordToil?.GetType().Name+"/"+p.mindState?.duty?.def).Select(g=>$"{g.Key} x{g.Count()}")));
+                // A full hate chant can spend several 0.8 s batches in the
+                // deferred spawner before the first duty is assigned.
+                if(age==1200 && arrivals.Count==0)throw new Exception("No cultists arrived");
+                foreach(var p in arrivals){
+                    if(!p.Spawned || p.GetLord()==null || p.GetLord().CurLordToil is LordToil_ExitMap || p.CurJobDef==JobDefOf.Flee)
+                        throw new Exception($"{p} left the raid or fled at {age}");
+                    if(!combat && p.GetComp<OriginComp>()?.Active==true)
+                        throw new Exception($"{p} received an adventurer class in a special incident");
+                }
+            }
+            if(clock.TicksGame-start!=1200)throw new Exception("Simulation stalled");
+        }finally{Rand.PopState();}
+        foreach(var msg in Log.Messages.Where(m=>m.type==LogMessageType.Error))report("Engine error "+msg.text);
+        report("Cultist raid PASS");
+    }
+
     // Observe the native combat group separately from actual map arrivals.
     // TryExecute alone cannot tell a rejected incident from an upgraded pawn.
     static class RaidObservation

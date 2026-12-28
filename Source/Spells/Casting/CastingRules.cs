@@ -24,6 +24,9 @@ public sealed partial class OriginComp
     }
     static float CastingSpeed(string id,float talking,float hands)=>
         Math.Min(1.5f,!NeedsVoice(id)?hands:NeedsHands(id)?Math.Min(talking,hands):talking);
+    // A mental spell needs no speech. Spell Breaker can specifically cast Shield to clear Silence.
+    bool SilenceBlocks(string id)=>NeedsVoice(id) && !MentalCast(id) &&
+        !(id=="shield" && PathIs(PathClass.Wizard,10,"Abjuration"));
     bool BorrowedHands=>FormSuppliesCasting;
     float CapacityForSpell(string id)=>MentalCast(id) || BorrowedHands?1f:CastingSpeed(id,
         Caster.health.capacities.GetLevel(PawnCapacityDefOf.Talking),
@@ -32,7 +35,7 @@ public sealed partial class OriginComp
         if(BlockedByConfusion)return "Befuddled";
         if(FormBlocksCasting)return "This form cannot cast spells.";
         if(MentalCast(id))return null;
-        if(NeedsVoice(id) && Silenced && !(id=="shield" && PathIs(PathClass.Wizard,10,"Abjuration")))return "Silenced · "+Remaining(silenceEnd);
+        if(Silenced && SilenceBlocks(id))return "Silenced · "+Remaining(silenceEnd);
         if(BorrowedHands)return null;
         if(NeedsVoice(id) && Caster.health.capacities.GetLevel(PawnCapacityDefOf.Talking)<ComponentMinimum)
             return "Verbal · requires 25% Talking";

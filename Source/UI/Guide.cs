@@ -14,7 +14,7 @@ public sealed class MainTabWindow_Guide : MainTabWindow
     // IDs are independent of translated titles and of the installed modules.
     internal static readonly string[] Chapters = {
         "Start", "Practice", "Guild", "Contracts", "Repeats", "FieldJobs", "Dungeons", "Finds", "Caverns", "Relations", "Runes", "Tools", "Industry", "Tuning", "Service", "Scores", "Classes", "Plan", "Retrain",
-        "Combat", "Defense", "Auto", "Book", "Slots", "Aim", "Focus", "Healing",
+        "Combat", "Defense", "Auto", "Delegate", "Book", "Slots", "Aim", "Focus", "Healing",
         "Colony", "Companions", "Travel", "Raid", "Ancestry", "Beasts", "Rules"
     };
 

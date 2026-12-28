@@ -12,8 +12,12 @@ public sealed partial class OriginComp
     internal void HostileActionChecks(Action<bool,string> check,Action<string> log){
         var map=Caster.Map;
         var spawned=new List<Pawn>();
+        // The raid decision scans 24 cells from each specialist. A colony
+        // spread across the map can offer a closer legal target than our dummy.
+        var colony=map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer);
         var center=GenRadial.RadialCellsAround(Caster.Position,60,false).First(c=>
-            c.DistanceToSquared(Caster.Position)>900 && Enumerable.Range(0,10).All(i=>{
+            c.DistanceToSquared(Caster.Position)>900 && colony.All(p=>!p.Position.InHorDistOf(c+IntVec3.East*5,29)) &&
+            Enumerable.Range(0,10).All(i=>{
                 var cell=c+IntVec3.East*i;
                 return cell.InBounds(map) && cell.Standable(map) && !cell.Fogged(map) &&
                     cell.GetEdifice(map)==null && cell.GetFirstPawn(map)==null && cell.GetCover(map)==null;
@@ -47,7 +51,7 @@ public sealed partial class OriginComp
             RimDndMod.Settings.enemySpellCap=0;
             mage.nextAdventurerDecision=0;
             mage.TickHostileAdventurer(1);
-            log("Wizard · "+mage.CastProblem("bolt",0,true)+" "+mage.spells?.cast);
+            log($"Wizard · {mage.CastProblem("bolt",0,true)} {mage.spells?.cast} aimed at {mage.spells?.target?.Position}, expected {victim.Position}");
             check(mage.spells?.cast=="bolt" && mage.spells.target==victim && !mage.AdventurerCastValid("pwk",victim),"Wizard begins Fire Bolt only");
             var blocker=Spawn(4);
             check(!mage.ReleaseSpell() && mage.Cooldown("bolt")<=PowerTick,"Moving ally cancels unsafe fire without cost");

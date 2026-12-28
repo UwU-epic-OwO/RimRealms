@@ -42,7 +42,8 @@ public sealed partial class OriginComp
             if(value){CancelAutoSpell();CancelAutoMartial();}
         }
     }
-    internal AutoMode Mode(string id)=>policies!=null && policies.TryGetValue(id,out var m)?m:AutoMode.Off;
+    internal AutoMode Mode(string id)=>Delegated?DelegatePolicy(id):StoredMode(id);
+    internal AutoMode StoredMode(string id)=>policies!=null && policies.TryGetValue(id,out var m)?m:AutoMode.Off;
     internal void SetMode(string id,AutoMode value)
     {
         if(value==AutoMode.Off){
@@ -51,11 +52,13 @@ public sealed partial class OriginComp
             CancelAutoMartial(id);
         }else (policies??=new())[id]=value;
     }
-    internal bool Reserve(string id)=>reserves!=null && reserves.TryGetValue(id,out bool r)?r:id is "shield" or "armor";
+    internal bool Reserve(string id)=>Delegated?delegateLevel<3:StoredReserve(id);
+    internal bool StoredReserve(string id)=>reserves!=null && reserves.TryGetValue(id,out bool r)?r:id is "shield" or "armor";
     internal void SetReserve(string id,bool value)=>(reserves??=new())[id]=value;
     // The player policy gate lives here. A future raider controller can supply its own orders.
     internal bool CanAutomate=>!LostTraining && CanCommandHero && !pausedAutomation && Caster.Drafted && (Ready || !Active && HeritageReady) && Caster.stances?.stunner?.Stunned!=true;
     internal bool Auto(string id,int minimum=1,bool last=false){
+        if(Delegated && DelegateReaction(id,minimum,last,delegateLevel))return CanAutomate;
         var mode=spellOrder!=null && CastingSpell && spells.automatic && spells.cast==id && spells.target==spellOrder?
             AttackMode(id):Mode(id);
         return mode!=AutoMode.Off && (int)mode>=minimum && (!last || !Reserve(id)) && CanAutomate;
@@ -100,6 +103,7 @@ public sealed partial class OriginComp
     internal int ChannelMax=>Build.Rank(PathClass.Cleric) switch {>=18=>4,>=6=>3,>=2=>2,_=>0};
     void ExposePolicies()
     {
+        Scribe_Values.Look(ref delegateLevel,"rrCombatDelegate");
         Scribe_References.Look(ref spellOrder,"rrSpellOrder");
         Scribe_Collections.Look(ref policies,"rdAutoModes",LookMode.Value,LookMode.Value);
         Scribe_Collections.Look(ref reserves,"rdReserves",LookMode.Value,LookMode.Value);
@@ -132,7 +136,7 @@ public sealed partial class OriginComp
         if(orcPending || (rushUntil|stoneUntil)!=0 || policies?.Count>0)TickFolk();
         if((agilityEnd|shiftEnd|scentEnd)!=0 || policies?.Count>0)TickJoe();
     }
-    bool SpellTickPending=>CastingSpell || spells?.hasteUntil>0 || spellOrder!=null || policies?.Count>0 && Caster.Drafted;
+    bool SpellTickPending=>Delegated || CastingSpell || spells?.hasteUntil>0 || spellOrder!=null || policies?.Count>0 && Caster.Drafted;
     void TickCombat(int delta,bool lineageOnly=false)
     {
         // These effects can outlive a class, or end while the caster is off-map.
@@ -156,6 +160,7 @@ public sealed partial class OriginComp
         }
         if(!Caster.Spawned)return;
         if(!Active){if(SpellTickPending)TickSpells(delta);return;}
+        if(Delegated)TickDelegate();
         if((PowerTick+Caster.thingIDNumber)%24==0)StatusParticles();
         if(steedEnd>0 && PowerTick>=steedEnd){steedEnd=0;Invalidate();}
         if(oathEnd!=0)TickOath();

@@ -13,6 +13,11 @@ public sealed partial class OriginComp
     int spiritsLeft, bladesLeft, weaponLeft;
     System.Collections.Generic.Dictionary<int,int> spiritSaves,bladeSaves;
     internal bool Silenced => silenceEnd > PowerTick;
+    void ApplySilence(int ticks){
+        silenceEnd=Math.Max(silenceEnd,PowerTick+ticks);
+        if(CastingSpell && SilenceBlocks(spells.cast))CancelCast();
+        if(echoCast!=null && SilenceBlocks(echoCast))CancelEcho();
+    }
 
     void ExposePrayers()
     {
@@ -203,8 +208,7 @@ public sealed partial class OriginComp
             if(id=="silence"){
                 var c=enemy.GetComp<OriginComp>();
                 if(c==null)continue;
-                c.silenceEnd=PowerTick+720;
-                if(c.CastingSpell && !c.MentalCast(c.spells.cast) && NeedsVoice(c.spells.cast))c.CancelCast();
+                c.ApplySilence(720);
                 MoteMaker.ThrowText(enemy.DrawPos,enemy.Map,DisplayText.Get("Silenced"));
             }else{
                 bool saved=SpellSaved(id,enemy);

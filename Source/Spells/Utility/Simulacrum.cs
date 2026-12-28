@@ -73,6 +73,11 @@ public sealed partial class OriginComp
         Caster.stances.SetStance(new SpellWarmup(ticks,p));
         return true;
     }
+    void CancelEcho(){
+        echoCast=null;
+        echoTarget=null;
+        if(Caster.stances.curStance is SpellWarmup)Caster.stances.SetStance(new Stance_Mobile());
+    }
     internal void TickEcho(){
         if(echoCast==null)return;
         var p=echoTarget;
@@ -81,9 +86,7 @@ public sealed partial class OriginComp
         bool valid=index>=0 && echoPages?.Contains(id)==true && echoOrigin==Caster.Position &&
             Caster.stances.curStance is SpellWarmup && EchoAim(id,p);
         if(valid && PowerTick<echoRelease)return;
-        echoCast=null;
-        echoTarget=null;
-        if(Caster.stances.curStance is SpellWarmup)Caster.stances.SetStance(new Stance_Mobile());
+        CancelEcho();
         if(!valid)return;
         int rank=Pages[index].rank;
         if(rank>echoPool)return;
