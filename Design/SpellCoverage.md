@@ -1,6 +1,6 @@
 # Spell coverage
 
-See the [spell audit](SpellAudit.md) for individual design assessments and outstanding decisions.
+See [map-dependent spells](SpellAudit.md) for deferred features.
 
 RimRealms has **364 spellbook entries** across eight schools. The [2024 API index](https://www.dnd5eapi.co/api/2024/spells) used for this review listed 339 names. 337 have a page in the book. Two are class actions.
 

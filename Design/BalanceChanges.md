@@ -4,7 +4,7 @@ Rules in [Core v0.4.6](https://github.com/UwU-epic-OwO/RimRealms/releases/tag/v0
 
 ## 1. Hostile adventurer builds
 
-**Finding.** Enemies are built through `OriginComp.MakeAdventurer` and `AdventurerDraft` in `Source/Adventurers.cs`. The loop already walks normal advancement: class levels, subclass at rank 3, fighting styles, trained skills, class feature choices, epic boons and `FillSpellChoices`. Ability-score improvements were added as points but were spent only at the end, all toward cap 20 in priority order. That could leave DEX untouched and could silently return an unfinished draft when points remained. A null draft left the raider completely unclassed.
+**Finding.** Enemies are built through `OriginComp.MakeAdventurer` and `AdventurerDraft` in `Source/Combat/Adventurers/Adventurers.cs`. The loop already walks normal advancement: class levels, subclass at rank 3, fighting styles, trained skills, class feature choices, epic boons and `FillSpellChoices`. Ability-score improvements were added as points but were spent only at the end, all toward cap 20 in priority order. That could leave DEX untouched and could silently return an unfinished draft when points remained. A null draft left the raider completely unclassed.
 
 **Change.**
 
@@ -76,11 +76,10 @@ Scale the chosen hit after any save and upcast adjustments using the source page
 | 8 | 1.30× | High level. |
 | 9 | 1.25× | Meteor Swarm 80+80 → 100+100. |
 
-This is a first audited calibration, not a claim that every spell matches probabilistic dice. It aims at relative D&D power: burst spells threaten a large part of a same-level pool, halving on a save matters, area spells reward multiple targets, and martials keep persistent passive output. The percentage table lives only in `Source/SpellBalance.cs`. Future passes should tune that table or explicit base values from measured fights rather than adding another per-spell multiplier.
+This is a first audited calibration, not a claim that every spell matches probabilistic dice. It aims at relative D&D power: burst spells threaten a large part of a same-level pool, halving on a save matters, area spells reward multiple targets, and martials keep persistent passive output. The percentage table lives only in `Source/Spells/Catalog/SpellBalance.cs`. Future passes should tune that table or explicit base values from measured fights rather than adding another per-spell multiplier.
 
 ## 6. Audit limits and next tuning inputs
 
 - SpellHit converts recognized spell pages. Effects using another page as a damage type now pass their real source separately, including both Meteor Swarm hits and Prismatic Wall layers. Arcane projectiles convert their stored base amount on impact. Glyph and Symbol traps convert explicitly. Unrelated class attacks keep their own numbers. Other direct damage, structure damage and environmental fire are outside this general conversion. The English and Simplified Chinese spellbook entries use converted damage before defenses. Rank previews compute per-hit values from the slot used. Structure damage, temporary HP, toxin and healing retain their own units.
 - ProbeBalance checks level-20 drafts, hostile settings, vitality and storyteller wealth. The raid and Rogue probes exercise actual casts and equipment. This is not a statistical combat balance study.
 - Thief 13 can borrow another pawn’s coded or persona weapon without transferring its bond. The separate personal bond and role restrictions still apply. Toggling the daily lance charge does not disable borrowing.
-- Guild contracts, bosses and quest-only magic rewards are planned for Phase 2. Production and industry follow in Phase 3.

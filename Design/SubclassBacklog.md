@@ -1,6 +1,6 @@
 # Core subclass expansion
 
-The [Core roster](../CLASS_GUIDE.md) now covers 70 subclasses. The 48 from the [2024 Player’s Handbook](https://www.dndbeyond.com/sources/dnd/phb-2024) retain their existing save identifiers. See the guide for the full roster and the [roadmap](Compatibility.md#core-roadmap) for expansion priorities.
+The [development roster](../CLASS_GUIDE.md) has 74 subclasses across 13 classes. Preserve existing save identifiers when expanding it.
 
 ## Legacy candidates
 
@@ -25,7 +25,7 @@ This is a second-pass shortlist for 5e conversions. Sources include [Xanathar’
 
 ## Artificer
 
-[Phase 3](Phase3Plan.md#four-artificer-specializations) owns Artificer. Alchemist, Armorer and Artillerist use existing colony systems without DLC. Battle Smith is planned for Biotech's mechs and mechanitors only. Keep the stored specialization ID independent of DLC availability. See [optional Biotech behavior](Phase3Plan.md#optional-biotech-behavior).
+See [development status](Phase3Status.md) and [Biotech safeguards](Phase3Plan.md#optional-biotech-behavior).
 
 ## Tasty Armory test notes
 

@@ -1,6 +1,4 @@
-# Polish pass · duplicate automation, Action Surge and Chinese labels
-
-A bounded polish pass after the v0.4.6 balance review. It changes no enemy scaling, wealth, vitality, spell-power table or Phase 2 scope.
+# v0.4.7 automation and Action Surge
 
 ## Automatic buffs and debuffs
 
@@ -30,16 +28,6 @@ The existing Fighter hooks remain intact: Eldritch Knight Arcane Charge is armed
 
 Enemy fighters use the same self-haste activation through their hostile controller. The former `ExtraSwing("surge", ...)` route rejects calls, so stale AI or code cannot accidentally issue an extra attack.
 
-## Simplified Chinese coverage
-
-- Explicit Extra Attack labels now cover every progression value shown by the class path UI: `额外攻击` for ×2, `额外攻击 ×3`, and `额外攻击 ×4`. The ×2 value has its own English/Chinese key instead of relying only on phrase composition.
-- English and Chinese keyed entries for the Action Surge class feature and Martial command now describe self haste rather than an extra attack.
-- The new automatic-use policy is localized in both languages.
-- The generated CLASS_GUIDE, Guides/Combat and Design/Abilities are updated to the same behavior. Unrelated historical audit documents and marketing drafts are not rewritten.
-
 ## Verification
 
-- `-rimdndclass -rrfixes` on an isolated English test profile: 12 checks pass, covering self-haste usability without drafting or a target, stat profile, expiry, no extra attack, and duplicate suppression for Hold Person and Chill Touch.
-- The same probe in a Simplified Chinese profile verifies all Extra Attack labels and the new Action Surge description/policy. Both English and Chinese language files must be installed together because the localization map is built from English values to active-language replacements.
-- Release build, repository checks and bilingual localization checks are run after the edits; the verified release DLL and both changed language files are installed together.
-- The pre-existing `ProbeSharedReaction` scenario failed during an unrelated legacy Counterspell assertion when invoked alone in this old disposable fixture. The new standalone duplicate-autocast probe was kept separate so that unrelated fixture failure does not mask these fixes. It should be rechecked in the full compatible fixture when auditing older automation tests.
+Run `-rimdndclass -rrfixes` in English and Simplified Chinese. Check Action Surge on the caster, duplicate autocast prevention, and Extra Attack labels at every rank. Verify Counterspell separately with the full reaction fixture. An isolated legacy run failed its shared-reaction assertion.

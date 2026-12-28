@@ -1,6 +1,6 @@
 # Core architecture for v0.5.0
 
-[Audit and migration plan](CoreRefactor.md) · [Maintenance and audiovisual review](Phase1Maintenance.md)
+[Maintenance and audiovisual review](Phase1Maintenance.md)
 
 Review [recurring failures and change checks](GameplayReview.md) before editing gameplay or presentation.
 

@@ -90,7 +90,7 @@ Select a classed colonist and open **Martial**, **Spells** or **Reactions** besi
 
 [Quick spells](../Screenshots/QuickSpells.png) · [Martial](../Screenshots/MartialTray.png) · [Spell details](../Screenshots/SpellTray.png) · [Shield settings](../Screenshots/ReactionTray.png)
 
-See the [weapon comparisons and feedback guide](../Design/CombatFeedback.md) for damage values and how abilities signal a hit. See the [class guide](../CLASS_GUIDE.md) for current mechanics. The [interactive prototype](../Design/AbilityTray.html), [magic design](../Design/Abilities.md) and [class conversions](../Design/ClassActions.md) also cover planned content.
+See the [weapon comparisons and feedback guide](../Design/CombatFeedback.md) for damage values and how abilities signal a hit. See the [class guide](../CLASS_GUIDE.md) for current mechanics.
 
 ## Passives and combat orders
 
@@ -229,6 +229,5 @@ Enemies spend ability points on their class priorities and prefer eligible level
 
 Recruit a specialist to keep the build or open **Class features** to rebuild once before taking another level. Undraft them and let combat subside. Review each level in order and confirm at the end. Canceling leaves the original build intact. The rebuild preserves level, banked XP and base attributes.
 
-See the [earlier combat tests](../Design/AdventurerBalance.md) for four-on-four fights and ten-pirate raids.
 
 The **Bestiary** add-on adds wildlife, passing monsters, guarded treasure sites and caravan ambushes. Other mods still control their own creatures and events.

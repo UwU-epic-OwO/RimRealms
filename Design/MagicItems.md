@@ -50,7 +50,7 @@ The original equipment keeps its identity, damage definitions, quality, durabili
 - The cap covers direct ranged rune damage. Melee retains the rune's listed flat damage. The separate +1 to +3 enhancement affects physical damage first. A killing blow needs no extra wound. Flame Tongue ignition and Disruption execution each get at most one attempt per target every 60 ticks, shared across attackers. The timer starts on the attempt and resets on load. Delayed burning and executions are outside the direct damage cap.
 - Warning can only predict queued enemy raids within three game hours. A successful raid also wakes sleepers. Oathbow automatically marks the first hostile it injures. A different enemy cannot replace a living target on the same map during the 30-second oath.
 - Glamoured adds one point of pawn beauty per wearer, even without a model or with another apparel renderer. Additional pieces do not stack. It can also borrow a stored garment's graphic on the same layer. Losing the model ends the disguise. Cast-Off can shed unlocked gear immediately and does so automatically when burning. Feather Fall reduces crushing injuries. Freedom helps with restraint, snow and passable terrain, without enabling travel through walls.
-- Guild postings offer a selection by contract, and each crypt reserves one chest for the rune pool. Keep ordinary runes class-independent when adding [Artificer crafting in Phase 3](ColonyMagic.md#artificer-and-roster-expansion).
+- Guild postings offer a selection by contract, and each crypt reserves one chest for the rune pool. Keep ordinary runes class-independent when adding [Artificer crafting in Phase 3](Phase3Status.md).
 
 ### Balancing weapon runes
 

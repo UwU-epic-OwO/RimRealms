@@ -6,7 +6,7 @@ The release goal is a complete character and magic game with optional official c
 
 ## First playable slice
 
-Core now resolves type, heritage, form, summon status and selected innate defenses in `Source/Creatures.cs`. See `Defs/RimRealms_Creatures.xml` for exact provider mappings. The Creature tab explains the result. Use the native medical body for health and surgery. Keep a transformed pawn’s original implants and health records intact. The broader encounter and capability plans below remain future work.
+Core now resolves type, heritage, form, summon status and selected innate defenses in `Source/Creatures/Creatures.cs`. See `Defs/RimRealms_Creatures.xml` for exact provider mappings. The Creature tab explains the result. Use the native medical body for health and surgery. Keep a transformed pawn’s original implants and health records intact. The broader encounter and capability plans below remain future work.
 
 New celestial summons are winged lions. Each wing has a hit location, damage, loss and regrowth. Either wing below half health grounds the lion. Missing wings change its outline. Existing celestial summons retain their old anatomy until dismissed. Never migrate a live health record by swapping its race definition.
 
@@ -78,12 +78,3 @@ Build the contract against all of these cases together before making a large ros
 | Unmapped alien and modded animal | Preserve vanilla and provider behavior. Confirm ordinary spell targeting, animal bonding and the attribute compatibility option still work. |
 
 Use an isolated profile with Core alone, official packs individually and together, each adapter with its target, then the mixed set in both supported orders. Record exact versions, DLC, generation conflicts, existing-save results and performance in a large raid. Test a save during transformation, a save with a held summon slot, a provider preference change, and a missing optional adapter. Announce support only for combinations that pass.
-
-## Existing code to connect first
-
-- Route the narrow checks in `Forms.cs` and `DivineReview.Unliving` through the shared questions. Keep the original results as fallbacks and test the differences explicitly.
-- Feed profile defenses into `TypedResistance.cs` alongside `AncestryResistance`. Verify the same Fireball against native, external and transformed targets, including immunity, a successful save and damage from a subsequent ordinary fire.
-- Preserve `SummonedPawn` and `Companions.cs` ownership behavior. Move reusable species facts out of spirit-specific branches as each case is covered. Do not silently replace a provider's pawn subclass.
-- Compare existing encounter power in `CombatExperience.cs` against observed results before applying class or creature adjustments. Count provider-supplied power only once.
-
-The first deliverable is this mixed-colony test and a readable inspector. It should determine the data contract for playable races, monsters, summons and adapters before their individual catalogs expand.

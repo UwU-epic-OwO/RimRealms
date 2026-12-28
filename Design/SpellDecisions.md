@@ -1,10 +1,6 @@
 # Spell redesign decisions
 
-These are design targets from the completed 67-question spell review. The [audit](SpellAudit.md) tracks implementation separately. Numbers correspond to [the questionnaire](SpellQuestions.html).
-
-## Release order
-
-66–67. Lead with production, crafting and weather. Resolve major redesigns and run targeted gameplay tests before the mixed-colony milestone. Keep shared monster, ancestry and compatibility work together.
+Design targets from the original spell review. Numbers refer to the [archived questions](https://github.com/UwU-epic-OwO/RimRealms/blob/fdeece91850579ad85c3a52730924862043ffadd/Design/SpellQuestions.html). Check [map limitations](SpellAudit.md) before planning new effects.
 
 ## Colony magic
 
