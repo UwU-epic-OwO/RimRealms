@@ -17,6 +17,8 @@ static class CombatHooks
         var h=new Harmony("rimdnd.attributes.combat");
         HarmonyMethod Hook(string name)=>new HarmonyMethod(typeof(CombatHooks),name);
         h.Patch(AccessTools.Method(typeof(JobDriver_Wait),"CheckForAutoAttack"),prefix:Hook(nameof(AllowIdleAttack)));
+        h.Patch(AccessTools.PropertySetter(typeof(Pawn_DraftController),nameof(Pawn_DraftController.Drafted)),
+            postfix:Hook(nameof(ClearSpellOrder)));
         h.Patch(AccessTools.Method(typeof(ArmorUtility),nameof(ArmorUtility.GetPostArmorDamage)),
             transpiler:new HarmonyMethod(typeof(MageArmor),nameof(MageArmor.ApparelPass)));
         h.Patch(AccessTools.Method(typeof(DamageWorker_AddInjury),"FinalizeAndAddInjury",
@@ -24,6 +26,11 @@ static class CombatHooks
         h.Patch(AccessTools.Method(typeof(Pawn_HealthTracker),"MakeDowned"),postfix:Hook(nameof(Fell)));
         h.Patch(AccessTools.Method(typeof(Pawn_PathFollower),"TryEnterNextPathCell"),
             prefix:Hook(nameof(From)),postfix:Hook(nameof(Arrived)),transpiler:Hook(nameof(Steps)));
+    }
+
+    // Undrafting and redrafting while paused never reaches a pawn tick.
+    static void ClearSpellOrder(Pawn_DraftController __instance){
+        if(!__instance.Drafted)__instance.pawn?.GetComp<OriginComp>()?.OrderSpells(null);
     }
 
     // Waiting normally attacks adjacent enemies, including a possessed pawn's

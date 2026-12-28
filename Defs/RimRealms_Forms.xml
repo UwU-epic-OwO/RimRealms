@@ -2,7 +2,7 @@
   <HediffDef>
     <defName>RimRealms_ChangedBody</defName>
     <label>transformed</label>
-    <description>The creature has assumed another body. Its original anatomy and implants return intact when the transformation ends.</description>
+    <description>The creature has assumed another body. Its original anatomy and implants return intact when the transformation ends. Work that becomes available again regains its previous priority.</description>
     <hediffClass>RimDND.ChangedBody</hediffClass>
     <isBad>false</isBad>
     <stages>
@@ -14,7 +14,7 @@
   <HediffDef>
     <defName>RimRealms_MistBody</defName>
     <label>transformed</label>
-    <description>The creature has assumed another body. Its original anatomy and implants return intact when the transformation ends.</description>
+    <description>The creature has assumed another body. Its original anatomy and implants return intact when the transformation ends. Work that becomes available again regains its previous priority.</description>
     <hediffClass>RimDND.ChangedBody</hediffClass>
     <isBad>false</isBad>
     <stages>

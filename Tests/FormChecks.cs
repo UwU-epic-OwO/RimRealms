@@ -45,6 +45,64 @@ public sealed partial class OriginComp
         Invalidate();
     }
     internal void CloseDemo(){restoreShapeDemo();restoreShapeDemo=null;}
+    internal static void ProbeFormWork(bool reload,Action<bool,string> check){
+        var grow=WorkTypeDefOf.Growing;
+        var craft=WorkTypeDefOf.Crafting;
+        var colonists=Find.CurrentMap.mapPawns.FreeColonistsSpawned;
+        var p=reload?colonists.Single(x=>x.GetComp<OriginComp>().HasForm):
+            colonists.First(x=>x.drafter!=null && !x.Downed && x.Awake() && !x.InMentalState &&
+                !x.WorkTypeIsDisabled(grow) && !x.WorkTypeIsDisabled(craft));
+        var c=p.GetComp<OriginComp>();
+        var work=p.workSettings;
+        work.EnableAndInitializeIfNotAlreadyInitialized();
+        Find.PlaySettings.useWorkPriorities=true;
+        void Restricted()=>check(p.WorkTypeIsDisabled(grow) && p.WorkTypeIsDisabled(craft) &&
+            !work.WorkIsActive(grow) && !work.WorkIsActive(craft),"Animal cannot grow or craft");
+        void Restored(){
+            int a=work.GetPriority(grow),b=work.GetPriority(craft);
+            check(!p.WorkTypeIsDisabled(grow) && !p.WorkTypeIsDisabled(craft) && a==1 && b==4,
+                $"Growing and crafting restored to 1 and 4, actual {a} and {b}");
+        }
+        if(!reload){
+            c.ShapeDemo();
+            work.SetPriority(grow,1);
+            work.SetPriority(craft,4);
+            p.drafter.Drafted=true;
+            check(c.TryHero(C.Druid,wild:"Bear_Grizzly"),"Druid enters bear form");
+            Restricted();
+            GameDataSaveLoader.SaveGame("WorkingBear");
+        }
+        Restricted();
+        c.DismissForm();
+        Restored();
+        Find.PlaySettings.useWorkPriorities=false;
+        check(c.StartForm("wild","Bear_Grizzly",p,120) && c.StartForm("poly","Hare",p,60),"Polymorph overlays bear in checkbox mode");
+        c.EndForm();
+        Restricted();
+        c.form.until=PowerTick;
+        c.TickForm();
+        check(work.WorkIsActive(grow) && work.WorkIsActive(craft),"Checkboxes restored on expiry");
+        Find.PlaySettings.useWorkPriorities=true;
+        Restored();
+        work.SetPriority(grow,0);
+        work.SetPriority(craft,2);
+        check(c.AssumeInnateForm("Bear_Grizzly",120),"New transformation");
+        bool absorbed=false;
+        var hit=new DamageInfo(DamageDefOf.Blunt,c.CurrentVitality);
+        c.FormHit(ref hit,ref absorbed);
+        check(!c.HasForm && !work.WorkIsActive(grow) && work.GetPriority(craft)==2,"Broken form respects recent edits and disabled work");
+        check(c.ResolveTransformation("shapechange",p,"Bear_Grizzly"),"Shapechange into bear");
+        c.changeReady=0;
+        check(c.ChangeShape("Human") && !work.WorkIsActive(grow) && work.GetPriority(craft)==2,
+            "Work returns in a capable body while Shapechange is maintained");
+        work.SetPriority(grow,4);
+        c.changeReady=0;
+        check(c.ChangeShape("Hare"),"New animal body");
+        Restricted();
+        c.EndConcentration();
+        check(!c.HasForm && work.GetPriority(grow)==4 && work.GetPriority(craft)==2,
+            "Changes made while human survive a second animal shape");
+    }
     internal void ProbeForms(Action<bool,string> check){
         if(ModsConfig.IsActive("sarg.alphaanimals") && ModsConfig.IsActive("mooloh.dndmenagerie"))ProbeProviders(check);
         ShapeDemo();

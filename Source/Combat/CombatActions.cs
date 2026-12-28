@@ -56,7 +56,8 @@ public sealed partial class OriginComp
     // The player policy gate lives here. A future raider controller can supply its own orders.
     internal bool CanAutomate=>!LostTraining && CanCommandHero && !pausedAutomation && Caster.Drafted && (Ready || !Active && HeritageReady) && Caster.stances?.stunner?.Stunned!=true;
     internal bool Auto(string id,int minimum=1,bool last=false){
-        var mode=Mode(id);
+        var mode=spellOrder!=null && CastingSpell && spells.automatic && spells.cast==id && spells.target==spellOrder?
+            AttackMode(id):Mode(id);
         return mode!=AutoMode.Off && (int)mode>=minimum && (!last || !Reserve(id)) && CanAutomate;
     }
 
@@ -99,6 +100,7 @@ public sealed partial class OriginComp
     internal int ChannelMax=>Build.Rank(PathClass.Cleric) switch {>=18=>4,>=6=>3,>=2=>2,_=>0};
     void ExposePolicies()
     {
+        Scribe_References.Look(ref spellOrder,"rrSpellOrder");
         Scribe_Collections.Look(ref policies,"rdAutoModes",LookMode.Value,LookMode.Value);
         Scribe_Collections.Look(ref reserves,"rdReserves",LookMode.Value,LookMode.Value);
         ExposeCharges();
@@ -130,7 +132,7 @@ public sealed partial class OriginComp
         if(orcPending || (rushUntil|stoneUntil)!=0 || policies?.Count>0)TickFolk();
         if((agilityEnd|shiftEnd|scentEnd)!=0 || policies?.Count>0)TickJoe();
     }
-    bool SpellTickPending=>CastingSpell || spells?.hasteUntil>0 || policies?.Count>0 && Caster.Drafted;
+    bool SpellTickPending=>CastingSpell || spells?.hasteUntil>0 || spellOrder!=null || policies?.Count>0 && Caster.Drafted;
     void TickCombat(int delta,bool lineageOnly=false)
     {
         // These effects can outlive a class, or end while the caster is off-map.

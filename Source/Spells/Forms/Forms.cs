@@ -93,6 +93,7 @@ public sealed class ChangedBody : Hediff
 public sealed partial class OriginComp
 {
     BodyForm form,underForm;
+    Dictionary<string,int> formWork;
     string preferredWild;
     int changeReady;
     internal bool ChangingShape=>form?.source=="shapechange" && form.author==Caster && MaintainsForm(Caster);
@@ -135,6 +136,8 @@ public sealed partial class OriginComp
         if(Scribe.mode==LoadSaveMode.Saving && !HasForm && preferredWild==null && foldedWeapon==null && wyrmReady<=PowerTick)return;
         Scribe_Deep.Look(ref form,"rrActiveBody");
         Scribe_Deep.Look(ref underForm,"rrUnderlyingBody");
+        if(Scribe.mode!=LoadSaveMode.Saving || formWork!=null)
+            Scribe_Collections.Look(ref formWork,"rrFormWork",LookMode.Value,LookMode.Value);
         Scribe_Values.Look(ref preferredWild,"rrWildDefault");
         Scribe_Values.Look(ref wyrmReady,"rrShapeBreath");
         Scribe_Values.Look(ref changeReady,"rrChangeReady");
@@ -213,6 +216,32 @@ public sealed partial class OriginComp
         RefreshBody();
         if(!silent && Caster.Spawned && !Caster.Dead)SpellBursts.FormAt(Caster,old,true);
     }
+    // Adding the marker tells vanilla to zero every disabled priority. In
+    // checkbox mode GetPriority reports 3 even for a saved manual priority of 1.
+    // Read the underlying values only on entry, then use the normal setter on exit.
+    void RememberFormWork(HediffDef marker){
+        var settings=Caster.workSettings;
+        if(settings?.Initialized!=true || formWork!=null)return;
+        var priorities=HarmonyLib.AccessTools.Field(typeof(Pawn_WorkSettings),"priorities")
+            ?.GetValue(settings) as DefMap<WorkTypeDef,int>;
+        var tags=marker.stages[0].disabledWorkTags;
+        foreach(var work in DefDatabase<WorkTypeDef>.AllDefsListForReading){
+            if((work.workTags & tags)==0 || Caster.WorkTypeIsDisabled(work))continue;
+            int value=priorities?[work]??settings.GetPriority(work);
+            if(value>0)(formWork??=new())[work.defName]=value;
+        }
+    }
+    void RestoreFormWork(){
+        if(formWork==null)return;
+        var settings=Caster.workSettings;
+        if(settings?.Initialized==true)
+            foreach(var entry in formWork){
+                var work=DefDatabase<WorkTypeDef>.GetNamedSilentFail(entry.Key);
+                if(work!=null && !Caster.WorkTypeIsDisabled(work) && !settings.WorkIsActive(work))
+                    settings.SetPriority(work,entry.Value);
+            }
+        formWork=null;
+    }
     void RefreshBody(){
         Invalidate();
         trayKinds=null;
@@ -221,9 +250,13 @@ public sealed partial class OriginComp
             var other=DefDatabase<HediffDef>.GetNamed(!IsMist?"RimRealms_MistBody":"RimRealms_ChangedBody");
             if(Caster.health.hediffSet.GetFirstHediffOfDef(other) is Hediff obsolete)Caster.health.RemoveHediff(obsolete);
             var marker=Caster.health.hediffSet.GetFirstHediffOfDef(def);
-            if(NeedsFormLimits && marker==null)Caster.health.AddHediff(def);
+            if(NeedsFormLimits && marker==null){
+                RememberFormWork(def);
+                Caster.health.AddHediff(def);
+            }
             else if(!NeedsFormLimits && marker!=null)Caster.health.RemoveHediff(marker);
             Caster.Notify_DisabledWorkTypesChanged();
+            if(!NeedsFormLimits)RestoreFormWork();
         }
         if(NeedsFormLimits && Caster.Spawned && Caster.CurJob?.workGiverDef!=null)
             Caster.jobs.EndCurrentJob(JobCondition.InterruptForced);

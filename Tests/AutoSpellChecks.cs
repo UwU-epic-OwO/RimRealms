@@ -7,6 +7,148 @@ namespace RimDND;
 
 public sealed partial class OriginComp
 {
+    // -rrspellorder. Reload AimedSpell in a fresh process with -rimdndreload.
+    internal static void ProbeSpellOrder(bool reload,Action<bool,string> check,Action<string> report){
+        var map=Find.CurrentMap;
+        bool zh=GenCommandLine.CommandLineArgPassed("rrchinese");
+        check(LanguageDatabase.activeLanguage.folderName.StartsWith(zh?"ChineseSimplified":"English"),"Language "+LanguageDatabase.activeLanguage.folderName);
+        Pawn mage,target;
+        OriginComp c;
+        if(reload){
+            mage=map.mapPawns.FreeColonistsSpawned.Single(p=>p.GetComp<OriginComp>()?.spellOrder!=null);
+            c=mage.GetComp<OriginComp>();
+            target=c.spellOrder;
+            check(c.DirectedCast && c.spells.cast=="magicMissile" && c.spells.target==target && mage.Drafted,"Designation and pending spell share the same saved enemy");
+            int remaining=c.SlotsLeft(1);
+            check(c.ReleaseSpell() && c.SlotsLeft(1)==remaining && !c.CastingSpell,"Reserved missile paid once");
+            if(!target.Spawned || target.Downed){
+                c.CheckSpellOrder();
+                check(c.spellOrder==null,"Incapacitation clears order");
+                return;
+            }
+        }else{
+            var center=GenRadial.RadialCellsAround(map.mapPawns.FreeColonistsSpawned.First().Position,65,true).First(cell=>
+                CellRect.CenteredOn(cell,21,13).All(t=>t.InBounds(map) && !t.Fogged(map) && !t.Roofed(map) &&
+                    !map.areaManager.Home[t] && t.GetFirstPawn(map)==null && t.GetEdifice(map)==null &&
+                    !t.GetThingList(map).Any(v=>v.def.category==ThingCategory.Item)) &&
+                CellRect.CenteredOn(cell+IntVec3.West*2,11,5).All(t=>t.Standable(map)));
+            Pawn Spawn(int x,int z,bool hostile){
+                var p=PawnGenerator.GeneratePawn(new PawnGenerationRequest(hostile?PawnKindDefOf.Pirate:PawnKindDefOf.Colonist,
+                    hostile?Faction.OfAncientsHostile:Faction.OfPlayer,tile:map.Tile,forceGenerateNewPawn:true,
+                    canGeneratePawnRelations:false,allowPregnant:false,mustBeCapableOfViolence:true,fixedBiologicalAge:25));
+                p.equipment.DestroyAllEquipment();
+                p.apparel.DestroyAll();
+                GenSpawn.Spawn(p,center+new IntVec3(x,0,z),map);
+                return p;
+            }
+            mage=Spawn(-5,0,false);
+            target=Spawn(2,0,true);
+            var other=Spawn(2,1,true);
+            var ally=Spawn(-6,2,false);
+            c=mage.GetComp<OriginComp>();
+            c.build=AdventurerDraft(PathClass.Wizard,12,true,Enumerable.Repeat(10,6).ToArray(),"Evocation");
+            c.Invalidate();
+            c.ProbeLoadout("magicMissile","fireball","bolt","ray","frostRay");
+            mage.drafter.Drafted=true;
+            mage.drafter.FireAtWill=false;
+            mage.mindState.enemyTarget=other;
+            var original=mage.CurJob;
+            int slots=c.SlotsLeft(1);
+            void Poll(){c.nextSpellCheck=0;c.TickSpells(1);}
+            FloatMenuOption Option(Pawn p,bool clear=false){
+                var options=FloatMenuMakerMap.GetOptions(new(){mage},p.DrawPos,out _);
+                var label=(clear?"RR_ClearSpellTarget":"RR_SetSpellTarget").Translate(p.LabelShortCap).ToString();
+                return options.SingleOrDefault(o=>o.Label==label);
+            }
+            check(Option(ally)==null && Option(target)!=null,"Real right-click menu offers only hostile spell targets");
+            var partner=ally.GetComp<OriginComp>();
+            partner.build=AdventurerDraft(PathClass.Wizard,12,true,Enumerable.Repeat(10,6).ToArray(),"Evocation");
+            partner.Invalidate();
+            ally.drafter.Drafted=true;
+            var group=FloatMenuMakerMap.GetOptions(new(){mage,ally},target.DrawPos,out _);
+            group.Single(o=>o.Label=="RR_SetSpellTarget".Translate(target.LabelShortCap).ToString()).action();
+            check(c.spellOrder==target && partner.spellOrder==target,"One right-click directs both selected casters");
+            ally.drafter.Drafted=false;
+            check(partner.spellOrder==null && c.spellOrder==target,"Independent orders after group selection");
+            c.OrderSpells(null);
+            Option(target).action();
+            check(c.spellOrder==target && c.EngagedTarget()==other && mage.CurJob==original && !mage.drafter.FireAtWill,"Weapon engagement and job unchanged");
+            Poll();
+            check(c.DirectedCast && c.spells.rank==0 && c.spells.target==target && c.Mode(c.spells.cast)==AutoMode.Off,
+                "Order alone can start a prepared attack cantrip without changing policies");
+            c.AutoPaused=true;
+            Poll();
+            check(!c.CastingSpell && c.spellOrder==target,"Pause holds fire and preserves target");
+            c.AutoPaused=false;
+            foreach(var id in new[]{"bolt","ray","magicMissile","fireball"}){
+                c.SetMode(id,AutoMode.Eager);
+                Poll();
+                check(c.CastingSpell && c.spells.cast==id && (id=="fireball"?c.spells.destination==target.Position:c.spells.target==target),
+                    "Directed "+id+" actual "+c.spells?.cast);
+                if(id=="fireball"){
+                    ally.Position=target.Position+IntVec3.West;
+                    check(!c.ReleaseSpell(),"Friendly entering the blast vetoes directed fire");
+                    ally.Position=center+new IntVec3(-6,0,2);
+                }
+                c.SetMode(id,AutoMode.Off);
+            }
+            c.SetMode("magicMissile",AutoMode.Eager);
+            Poll();
+            var stale=c.TrayGizmos().OfType<FollowUpCommand>().Single(g=>g.id=="clearSpellTarget");
+            Option(other).action();
+            stale.action();
+            check(c.spellOrder==other && !c.CastingSpell && c.SlotsLeft(1)==slots,"Retarget refunds warmup and rejects stale clear");
+            Option(other,true).action();
+            check(c.spellOrder==null && c.Mode("magicMissile")==AutoMode.Eager,"Context menu releases only the order");
+            Option(target).action();
+            mage.drafter.Drafted=false;
+            check(c.spellOrder==null && Option(target)==null,"Undraft clears immediately");
+            mage.drafter.Drafted=true;
+            Option(target).action();
+            Poll();
+            check(c.spells.cast=="magicMissile" && c.spells.target==target && c.SlotsLeft(1)==slots-1,"Saving a reserved cast");
+            GameDataSaveLoader.SaveGame("AimedSpell");
+        }
+        Find.Selector.ClearSelection();
+        Find.Selector.Select(mage);
+        Find.CameraDriver.SetRootPosAndSize(target.DrawPos,9f);
+        var menu=FloatMenuMakerMap.GetOptions(new(){mage},target.DrawPos,out _);
+        report(string.Join(" | ",menu.Select(o=>o.Label)));
+        check(menu.Any(o=>o.Label.Contains(zh?"停止对":"Stop targeting")),"Translated order removal");
+        ShowOrderMenu(menu);
+    }
+
+    static void ShowOrderMenu(System.Collections.Generic.List<FloatMenuOption> options){
+        Find.WindowStack.WindowOfType<FloatMenu>()?.Close(false);
+        var window=new FloatMenu(options){vanishIfMouseDistant=false};
+        Find.WindowStack.Add(window);
+        window.windowRect.position=new UnityEngine.Vector2(UI.screenWidth*.54f,UI.screenHeight*.32f);
+    }
+
+    internal static void ProbeSecondOrder(Action<bool,string> check){
+        var mage=(Pawn)Find.Selector.SingleSelectedThing;
+        var second=mage.mindState.enemyTarget as Pawn;
+        var options=FloatMenuMakerMap.GetOptions(new(){mage},second.DrawPos,out _);
+        check(options.Any(o=>o.Label=="RR_SetSpellTarget".Translate(second.LabelShortCap).ToString()),"Can redirect to a second enemy");
+        ShowOrderMenu(options);
+    }
+
+    internal static void ProbeFreeOrder(Action<bool,string> check){
+        var mage=(Pawn)Find.Selector.SingleSelectedThing;
+        var c=mage.GetComp<OriginComp>();
+        var enemy=c.spellOrder;
+        c.SetMode("magicMissile",AutoMode.Off);
+        int slots=c.SlotsLeft(1);
+        c.nextSpellCheck=0;
+        c.TickSpells(1);
+        string id=c.spells.cast;
+        check(c.DirectedCast && c.spells.target==enemy && c.spells.rank==0 && c.Mode(id)==AutoMode.Off &&
+            c.ReleaseSpell() && c.SlotsLeft(1)==slots && c.Mode(id)==AutoMode.Off,"Free cantrip releases once without slot or policy changes "+id);
+        if(enemy.Spawned)enemy.DeSpawn();
+        c.TickSpells(1);
+        check(c.spellOrder==null && !c.CastingSpell,"Lost target ends temporary cantrip permission");
+    }
+
     void ProbeRaidReactions(Action<bool,string> check,Func<int,int,bool,Pawn> spawn){
         var settings=RimDndMod.Settings;
         int oldActivity=settings.enemyAbilityActivity,oldCap=settings.enemySpellCap;

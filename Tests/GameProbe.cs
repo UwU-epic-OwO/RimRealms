@@ -121,6 +121,27 @@ public sealed partial class GameProbe : GameComponent
         void Check(bool ok,string name){if(!ok) throw new Exception(name);Report("OK "+name);}
         void Shot(string name)=>UnityEngine.ScreenCapture.CaptureScreenshot(Path.Combine(dir,name+".png"));
         bool reload=GenCommandLine.CommandLineArgPassed("rimdndreload");
+        if(GenCommandLine.CommandLineArgPassed("rrspellorder")){
+            Find.TickManager.Pause();
+            try{
+                if(++frames==14)OriginComp.ProbeSpellOrder(reload,Check,Report);
+                if(frames==23)Shot("SpellOrder");
+                if(!reload && frames==26)OriginComp.ProbeSecondOrder(Check);
+                if(!reload && frames==32)Shot("TargetEnemy");
+                if(!reload && frames==35)OriginComp.ProbeFreeOrder(Check);
+                if(frames==39){Report("Spell order PASS");UnityEngine.Application.Quit();}
+            }catch(Exception e){Report("SPELL ORDER FAIL "+e);UnityEngine.Application.Quit();}
+            return;
+        }
+        if(GenCommandLine.CommandLineArgPassed("rrformwork")){
+            Find.TickManager.Pause();
+            if(++frames==15){
+                try{OriginComp.ProbeFormWork(reload,Check);Report("Form work PASS");}
+                catch(Exception e){Report("FORM WORK FAIL "+e);}
+            }
+            if(frames==24)UnityEngine.Application.Quit();
+            return;
+        }
         if(GenCommandLine.CommandLineArgPassed("rrcontracts")){
             try{ContractFrame(++frames,reload,Check,Report,Shot);}
             catch(Exception e){Report("CONTRACT FAIL "+e);UnityEngine.Application.Quit();}

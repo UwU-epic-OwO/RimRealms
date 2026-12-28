@@ -15,9 +15,9 @@
   <RimRealms_FamiliarSight.label>魔宠视觉</RimRealms_FamiliarSight.label>
   <RimRealms_FamiliarSight.description>附近的灵猫与此法师共享感官。</RimRealms_FamiliarSight.description>
   <RimRealms_ChangedBody.label>已变形</RimRealms_ChangedBody.label>
-  <RimRealms_ChangedBody.description>该生物已换用另一具躯体。变形结束时，其原有解剖结构与植入物将完好恢复。</RimRealms_ChangedBody.description>
+  <RimRealms_ChangedBody.description>该生物已换用另一具躯体。变形结束时，其原有解剖结构与植入物将完好恢复，重新可用的工作也会恢复原有优先级。</RimRealms_ChangedBody.description>
   <RimRealms_MistBody.label>已变形</RimRealms_MistBody.label>
-  <RimRealms_MistBody.description>该生物已换用另一具躯体。变形结束时，其原有解剖结构与植入物将完好恢复。</RimRealms_MistBody.description>
+  <RimRealms_MistBody.description>该生物已换用另一具躯体。变形结束时，其原有解剖结构与植入物将完好恢复，重新可用的工作也会恢复原有优先级。</RimRealms_MistBody.description>
   <RimRealms_ReposeWard.label>防复生结界</RimRealms_ReposeWard.label>
   <RimRealms_ReposeWard.description>防止死灵之尘驱动此躯体复生。</RimRealms_ReposeWard.description>
   <RimRealms_Binding.label>奥术束缚</RimRealms_Binding.label>

@@ -54,7 +54,7 @@ public sealed partial class OriginComp
     // Called at both start and release. Reuse manual eligibility for race and effect rules.
     bool AutoOffenseCandidate(string id,Pawn p)
     {
-        if(AutoArea(id) || !OffensiveCandidate(p) || Mode(id)==AutoMode.Off ||
+        if(AutoArea(id) || !OffensiveCandidate(p) || AttackMode(id)==AutoMode.Off ||
             !p.Position.InHorDistOf(Caster.Position,AutoReach(id)))return false;
         if(StrikeSpell(id))return StrikeSingle(id) && StrikeTarget(id,p) && InCastPosition(id,p);
         if(id=="sacred")return true;

@@ -58,16 +58,19 @@ public sealed class GuideChecks : GameComponent
             if(frame==80) guide.Filter(zh?"知敌":"Know Your Enemy");
             if(frame==86) Shot("Raid");
             if(frame>=90){
-                var chapters=new[]{"Contracts","Repeats","FieldJobs","Dungeons","Finds","Caverns","Runes","Tools","Relations","Ancestry","Beasts","Defense","Colony","Industry","Tuning","Service"};
+                var chapters=new[]{"Contracts","Repeats","FieldJobs","Dungeons","Finds","Caverns","Runes","Tools","Relations","Ancestry","Beasts","Defense","Colony","Industry","Tuning","Service","Auto","Classes"};
                 int index=(frame-90)/10;
                 if(index==chapters.Length){Report("PASS"); Application.Quit();return;}
                 string id=chapters[index];
                 if(frame%10==0){
                     string name=("RR_Guide_"+id).Translate();
-                    guide.Filter(name);
+                    // The Chinese Classes title also appears in the first chapter.
+                    guide.Filter(id=="Classes"?(zh?"恢复原来的勾选":"regain their checkmarks"):
+                        id=="Auto"?(zh?"指定法术目标":"Choose a spell target"):name);
                     bool installed=id switch{
                         "Ancestry"=>ModsConfig.IsActive("rimrealms.ancestors"),
                         "Beasts"=>ModsConfig.IsActive("rimrealms.bestiary"),
+                        "Auto" or "Classes"=>true,
                         _=>DefDatabase<ThingDef>.GetNamedSilentFail("RR_NoticeBoard")!=null
                     };
                     if(installed!=(guide.CurrentTitle==name))throw new Exception(id+" selected "+guide.CurrentTitle);

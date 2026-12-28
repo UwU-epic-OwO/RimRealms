@@ -95,7 +95,7 @@ public sealed partial class OriginComp
         float baseRange=BaseSpellRange(id);
         return SniperAttack(id) && FeatOn("Spell Sniper")?baseRange*1.5f:baseRange;
     }
-    float AutoReach(string id)=>Mode(id)==AutoMode.Eager
+    float AutoReach(string id)=>AttackMode(id)==AutoMode.Eager
         ? Math.Max(24f,ManualRange(id.StartsWith("ray",StringComparison.Ordinal)?"ray":id))
         : 8*(int)Mode(id);
     static float BaseSpellRange(string id)=>id switch{

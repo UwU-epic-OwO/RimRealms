@@ -14,6 +14,12 @@ public sealed partial class OriginComp
     }
 
     IEnumerable<CombatAction> FollowUps(){
+        if(spellOrder!=null && CanOrderSpells(spellOrder))
+            yield return new CombatAction{
+                Id="clearSpellTarget",Name="RR_StopSpellTarget".Translate(),Kind=TrayKind.Spells,CanAuto=false,
+                Icon=FeatureArt.Book,Count=spellOrder.LabelShortCap,Description="RR_SpellTargetHelp".Translate(),
+                Use=()=>OrderSpells(null)
+            };
         if(CastingSpell || !FocusFree || Primed || HasBoon("ethereal"))
             foreach(var action in SpellFollowUps())yield return action;
         if(!Active)yield break;
@@ -42,6 +48,7 @@ public sealed partial class OriginComp
     // spell. Compare its original deadline as well as the command identity.
     int FollowUpStamp(string id)=>id switch {
         "cancelCast"=>spells.release,
+        "clearSpellTarget"=>spellOrder.thingIDNumber,
         "phaseStep"=>BenefitFor("ethereal")?.end??0,
         "moveDaggers" or "traverseGate" or "endField"=>focusField.end,
         "viewScout" or "endBoon"=>boonDeadline,

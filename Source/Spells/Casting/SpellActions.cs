@@ -71,6 +71,7 @@ public sealed partial class OriginComp
         ClearHalo();
         // A short airborne transfer stays on this map. It is not a departure.
         if(launchingLeap){base.PostDeSpawn(map,mode);return;}
+        OrderSpells(null);
         ClearConditions();
         ClearForms();
         greaseField=null;
@@ -329,6 +330,7 @@ public sealed partial class OriginComp
         int rank = spells.rank;
         Pawn target = spells.target;
         Thing boltTarget=spells.objectTarget??(Thing)target;
+        if(!OrderedAimValid(id)){CancelCast();return false;}
         if(spells.aimedAtObject && spells.objectTarget==null){CancelCast();return false;}
         if(spells.automatic && AutoArea(id) && (!Auto(id,1,CastSlots(id,rank)==0) ||
             !SafeAutoArea(id,spells.destination))){CancelCast();return false;}

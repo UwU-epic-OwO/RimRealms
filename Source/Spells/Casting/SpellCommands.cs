@@ -76,12 +76,13 @@ public sealed partial class OriginComp
     {
         bool offense=AutoOffense(action.Id);
         if(!offense && action.Id!="bolt" && !action.Id.StartsWith("ray",StringComparison.Ordinal))return null;
-        if(Mode(action.Id)==AutoMode.Off)return null;
+        if(AttackMode(action.Id)==AutoMode.Off)return null;
         if(AutoPaused)return "Auto paused";
         if(!Caster.Drafted)return "Waiting for draft";
         if(CastingSpell)return "Casting "+CastName;
         if(Caster.pather.Moving)return "Waiting for movement to stop";
-        var target=EngagedTarget();
+        var target=SpellAttackTarget();
+        if(target==null && spellOrder!=null)return "RR_WaitSpellTarget".Translate();
         if(target==null)return "Waiting for a visible target or attack order";
         if(!AutoArea(action.Id) && !Caster.Position.InHorDistOf(target.Position,AutoReach(action.Id)))return "Target beyond Auto range";
         if(offense){
@@ -118,6 +119,7 @@ public sealed partial class OriginComp
 
     void TickSpells(int delta)
     {
+        if(spellOrder!=null)CheckSpellOrder();
         if (spells?.hasteUntil > 0 && (!HasteConcentrationActive || !Ready || Raging)) EndConcentration();
         if (CastingSpell)
         {
@@ -126,7 +128,7 @@ public sealed partial class OriginComp
             else if (PowerTick >= spells.release) ReleaseSpell();
             return;
         }
-        if (Approaching || PowerTick < nextSpellCheck || policies?.Count is not >0 || AutoPaused || !Caster.Drafted) return;
+        if (Approaching || PowerTick < nextSpellCheck || spellOrder==null && policies?.Count is not >0 || AutoPaused || !Caster.Drafted) return;
         nextSpellCheck = PowerTick + 6;
         if (!SpellReady || (Caster.stances.FullBodyBusy && !WeaponRecovery) || Caster.pather.Moving) return;
         if(!HasBook || AutoDivine(out var enemy,out var rays))return;
@@ -145,8 +147,9 @@ public sealed partial class OriginComp
                 if (!Auto(id,danger) || Reserve(id) && LastCastUse("ray",rank) || CastProblem("ray",rank,automatic:true)!=null) continue;
                 if (SafeShot(enemy,true) && BeginSpell("ray",rank,enemy,true)) return;
             }
-        if (Auto("bolt",danger) && CastProblem("bolt",0,automatic:true)==null && SafeShot(enemy,false))
-            BeginSpell("bolt",0,enemy,true);
+        if (Auto("bolt",danger) && CastProblem("bolt",0,automatic:true)==null && SafeShot(enemy,false)
+            && BeginSpell("bolt",0,enemy,true))return;
+        if(spellOrder!=null)OrderedCantrip(enemy);
     }
 
     string SpellPolicy=>FeatOn("Spell Sniper")?"Hostile or ordered wildlife within 8 / 16 / 36 cells. Stand still.":"Hostile or ordered wildlife within 8 / 16 / 24 cells. Stand still.";

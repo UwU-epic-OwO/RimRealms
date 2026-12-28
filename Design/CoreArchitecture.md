@@ -90,6 +90,8 @@ Run `-rrguide` separately in English and with Chinese preferences plus `-rrchine
 | `-rrmigrate -rimdndreload` | Start from Migration050 in a separate profile. Keep the original recruitCheck.txt. Check old identities, XP, abilities, recruitment and magic alongside the newly saved preset. |
 | `-rryears -rimdndreload` | Load a copy of a two-map endurance checkpoint and its original .witness as Saves/autostart.rws and Saves/autostart.rws.witness. Compare the tick and player records without extending the simulation. |
 | `-rrcooldowns` | Automation, shared reactions, Pact slot rank and interleaving attacks with spells. Look for any `FAIL` line across the complete log. |
+| `-rrformwork` | Restore work priorities after Wild Shape. Repeat on WorkingBear with `-rimdndreload`. |
+| `-rrspellorder` | Drafted right-click spell targeting and independent weapon engagement. Reload AimedSpell with `-rimdndreload` to check the saved target and pending attack. |
 | `-rrsheets` | Health list, Mage Armor, movement breakdown, Vanilla and Glacier screenshots. Run again with the profile’s `Prefs.xml` set to `ChineseSimplified (简体中文)` and add `-rrchinese` to assert the actual translations. |
 | `-rrsheets -rrhealthlayout` | Active effects on the Health tab, long injury list, collapse, scrolling and switching pawns. With Nice Health Tab enabled add `-rrnice` for its new, legacy and original layouts. Test either load order and use `-rrchinese` for a Chinese profile. |
 | `-rrgeometry` | Ordered footprints, walls and edges, moving zones, projection cleanup, classless hearing, spell inventory TSV and tray parity |

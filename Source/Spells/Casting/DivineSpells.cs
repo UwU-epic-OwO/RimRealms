@@ -240,9 +240,11 @@ public sealed partial class OriginComp
         }
         var choices=AutoAttackChoices();
         rays=choices.ray;
-        if(!choices.divine && !choices.basic && !rays)return false;
-        enemy=EngagedTarget();
-        return enemy!=null && (TryAutoDefense(enemy) || choices.divine && AutoOffensiveSpell(enemy));
+        bool configured=choices.divine || choices.basic || rays;
+        if(!configured && spellOrder==null)return false;
+        var threat=configured?EngagedTarget():null;
+        enemy=spellOrder==null?threat:SpellAttackTarget();
+        return threat!=null && TryAutoDefense(threat) || enemy!=null && choices.divine && AutoOffensiveSpell(enemy);
     }
     bool ReleaseDivine(string id,int rank,Pawn target){
         var previous=manualDownedTarget;
