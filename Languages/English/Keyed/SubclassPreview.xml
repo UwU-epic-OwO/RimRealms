@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_SubView>View subclasses</RR_SubView>
+  <RR_SubTitle>Subclass</RR_SubTitle>
+  <RR_SubLevel>Class level {0}</RR_SubLevel>
+  <RR_SubPin>Pin and compare</RR_SubPin>
+  <RR_SubUnpin>Stop comparing</RR_SubUnpin>
+  <RR_SubPinned>Pinned</RR_SubPinned>
+  <RR_SubUse>Use this subclass</RR_SubUse>
+  <RR_SubGate>Requires Biotech</RR_SubGate>
+  <RR_SubRead>Preview only. No XP spent.</RR_SubRead>
+  <RR_SubBack>Back</RR_SubBack>
+  <RR_SubExtra>Recover twice as fast after melee and ranged attacks. Extra Attack bonuses do not stack.</RR_SubExtra>
+  <RRText_ArtificerClassPreview>Tune gear and workshops. Cast with Intelligence.</RRText_ArtificerClassPreview>
+  <RR_SubOption>{0} (choose one) · {1}</RR_SubOption>
+  <RR_SubDiff>Different features are highlighted.</RR_SubDiff>
+</LanguageData>

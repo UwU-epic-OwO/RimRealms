@@ -191,6 +191,11 @@ public sealed partial class GameProbe : GameComponent
             if(frames==(boardTest?80:32))UnityEngine.Application.Quit();
             return;
         }
+        if(GenCommandLine.CommandLineArgPassed("rrsubclasses")){
+            try{SubclassFrame(Check,Report,Shot);}
+            catch(Exception e){Report("SUBCLASS PREVIEW FAIL "+e);UnityEngine.Application.Quit();}
+            return;
+        }
         if(GenCommandLine.CommandLineArgPassed("rrtrainingpreview")){
             try{TrainingPreviewFrame(Check,Report,Shot);}
             catch(Exception e){Report("TRAINING PREVIEW FAIL "+e);UnityEngine.Application.Quit();}

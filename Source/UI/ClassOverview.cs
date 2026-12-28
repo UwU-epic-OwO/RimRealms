@@ -74,7 +74,11 @@ internal sealed class ClassOverview
         Line(new(area.x+4,area.y,left,30),SetupControls.BodyHealth?"RR_BodyFactor".Translate((comp.InternalVitality/50f).ToString("0.##")).ToString():$"Base resistance   {1-comp.UnifiedIncomingDamageFactor:0.##%}",Gold);
         TooltipHandler.TipRegion(new Rect(area.x,area.y,left,30),comp.VitalityTip);
         ClassWindow.OverviewRule(area.x,area.y+33,left);
-        ClassList(new Rect(area.x,area.y+39,left,area.height-39));
+        var browse=new Rect(area.x,area.y+39,left,34);
+        ClassWindow.OverviewWash(browse,Mouse.IsOver(browse)?Theme.Selected:Theme.Row);
+        Line(browse,ClassWindow.PreviewLabel+"   ›",Gold,false,TextAnchor.MiddleCenter);
+        if(Widgets.ButtonInvisible(browse))ClassWindow.Browse(comp,classes[selected],Build.Subclass(classes[selected]));
+        ClassList(new Rect(area.x,area.y+78,left,area.height-78));
         var details=new Rect(area.x+left+20,area.y,area.width-left-20,area.height);
         if(comp.CanAdvance){
             var button=new Rect(details.x,details.y,details.width,38);

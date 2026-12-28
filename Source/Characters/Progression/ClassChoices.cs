@@ -202,7 +202,7 @@ public sealed partial class ClassWindow
         }
         float foot=selecting ? (hasClass||step==Step.Future ? 49:0) : AtCap?0:NeedsSubclass&&Decision!=null&&Build.NeedsTraining(path)?136:103;
         float height=Math.Max(65,h-y-foot);
-        string[] options=step==Step.Feat?Build.FeatOptions(path):step==Step.Feature?Decision.Options:step==Step.Subclass?ClassCatalog.Options(path):step==Step.Style ? Build.AvailableStyles : step==Step.Training ? Build.AvailableTrainings(path) : Array.Empty<string>();
+        string[] options=step==Step.Feat?Build.FeatOptions(path):step==Step.Feature?Decision.Options:step==Step.Subclass?ClassCatalog.PreviewOptions(path):step==Step.Style ? Build.AvailableStyles : step==Step.Training ? Build.AvailableTrainings(path) : Array.Empty<string>();
         if(step==Step.Feat){
             options=SearchFeats(options,new Rect(12,y,w-24,30),ref featFilter,ref listScroll);
             height-=38;y+=38;
@@ -245,7 +245,10 @@ public sealed partial class ClassWindow
                     string desc=entry==null?"Open the class path for details.":DisplayText.Get(entry.Name)+"\n"+DisplayText.Get(Stats(entry).Split('\n').Last());
                     if(bonus!=null)desc=bonus.Title+"   ·   "+string.Join(" / ",bonus.Options);
                     if(path==PathClass.Wizard && name=="Evocation")desc="Your Fire Bolt and each ray of Scorching Ray deal 2 extra damage.";
-                    if(Item(ref r,BranchIcon(path,name),DisplayText.Specialization(path,name),desc,specialty==name,true)){ChooseSubclass(name);break;}
+                    if(!ClassCatalog.Allows(path,name,false))desc="RR_SubGate".Translate()+"\n"+desc;
+                    if(Item(ref r,BranchIcon(path,name),DisplayText.Specialization(path,name),desc,specialty==name,true)){
+                        Browse(comp,path,name,ChooseSubclass);break;
+                    }
                 }
                 else
                 {
@@ -330,7 +333,7 @@ public sealed partial class ClassWindow
         Text.Anchor=anchor;
         return height;
     }
-    bool Item(ref Rect r,int icon,string name,string text,bool selected,bool enabled)
+    bool Item(ref Rect r,int icon,string name,string text,bool selected,bool enabled,Action preview=null)
     {
         bool draw=r.height>0;
         text=Body(name,text);
@@ -342,8 +345,12 @@ public sealed partial class ClassWindow
         Text.WordWrap=false;
         if(!draw)
         {
-            r.height=Math.Max(74,heading+FeatureParagraphs(text,width)+22);
+            r.height=Math.Max(74,heading+FeatureParagraphs(text,width)+22)+(preview!=null?31:0);
             return false;
+        }
+        if(preview!=null){
+            r.height-=31;
+            if(Pick(new Rect(x,r.yMax,width-4,29),PreviewLabel+"   ›",true))preview();
         }
         bool hover=enabled && Mouse.IsOver(r);
         if(selected||hover) Wash(r,selected?Theme.Selected:Theme.Row);
@@ -375,7 +382,7 @@ public sealed partial class ClassWindow
             string.Join("   ·   ",catalog[j].cells[n].Select(item=>item.title).Take(3));
         if(available)desc=ResistancePreview(future?editing:Next,c)+"\n"+desc;
         if(Item(ref r,ClassIcon(c),RowNames[j]+(available?$"  {n}":""),desc,
-            future?choices[editing]==c:hasClass&&path==c,available))
+            future?choices[editing]==c:hasClass&&path==c,available,j<playable.Length?()=>Browse(comp,c,Branch(c)):null))
         {
             if(future) Plan(editing,c); else Select(c);
         }
@@ -392,7 +399,8 @@ public sealed partial class ClassWindow
         "Tracking, wilderness survival and ranged combat.",
         "Speed, precision and evasive movement.",
         "Choose a bloodline at rank 3. Cast with Charisma.",
-        "Invocations and patron gifts. Pact slots return in six hours."
+        "Invocations and patron gifts. Pact slots return in six hours.",
+        "Tune gear and workshops. Cast with Intelligence."
     };
     void Reward(ref Rect r,int j)
     {

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_SubView>查看子职</RR_SubView>
+  <RR_SubTitle>子职</RR_SubTitle>
+  <RR_SubLevel>职业等级 {0}</RR_SubLevel>
+  <RR_SubPin>固定并比较</RR_SubPin>
+  <RR_SubUnpin>结束比较</RR_SubUnpin>
+  <RR_SubPinned>已固定</RR_SubPinned>
+  <RR_SubUse>选用此子职</RR_SubUse>
+  <RR_SubGate>需要生物科技（Biotech）</RR_SubGate>
+  <RR_SubRead>仅供预览，不消耗经验。</RR_SubRead>
+  <RR_SubBack>返回</RR_SubBack>
+  <RR_SubExtra>近战和远程攻击后的恢复速度翻倍。额外攻击的加成不会叠加。</RR_SubExtra>
+  <RRText_ArtificerClassPreview>调校装备和工作台，使用智力施法。</RRText_ArtificerClassPreview>
+  <RR_SubOption>{0}（任选其一） · {1}</RR_SubOption>
+  <RR_SubDiff>不同的特性会高亮显示。</RR_SubDiff>
+</LanguageData>

@@ -161,7 +161,7 @@ internal sealed partial class BuildPlanWindow : Window
         }
     }
     void Levels(float w,float h){
-        if(Action(new(2,49,w*.57f-4,36),"RR_PlanAdd".Translate(Math.Min(20,Goal.Level+1)),compatible && Goal.Level<20,true,
+        if(Action(new(2,49,w*.4f-4,36),"RR_PlanAdd".Translate(Math.Min(20,Goal.Level+1)),compatible && Goal.Level<20,true,
             "RR_PlanDraft".Translate())){
             var d=Progression.Unpack(Goal.Pack());
             d.XP=d.Cost;
@@ -171,7 +171,11 @@ internal sealed partial class BuildPlanWindow : Window
                 plan=added;Store();rightScroll.y=Math.Max(0,Goal.Level*62-h+100);
             }));
         }
-        if(Action(new(w*.57f,49,w*.43f-3,36),"RR_PlanTrim".Translate(),compatible && Goal.Level>Live.Level)){
+        if(Action(new(w*.4f,49,w*.33f-3,36),ClassWindow.PreviewLabel)){
+            var c=Goal.Level==0?PathClass.Fighter:Goal.ClassAt(Goal.Level);
+            ClassWindow.Browse(owner,c,Goal.Subclass(c));
+        }
+        if(Action(new(w*.73f,49,w*.27f-3,36),"RR_PlanTrim".Translate(),compatible && Goal.Level>Live.Level)){
             var d=Progression.Unpack(Live.Pack());
             while(d!=null && d.Level<Goal.Level-1)d=plan.Next(owner,d,true);
             if(d==null)notice="RR_PlanConflict".Translate();

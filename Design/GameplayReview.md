@@ -67,6 +67,12 @@ Use separate profiles with Core alone, Show Me Your Hands, Melee Animation with 
 
 Keep the controlled hit tests distinct from footage of native melee verbs. A combat overlay must not invent a second sword, move the gameplay position, expose a hidden source or imply a successful hit during windup. Preserve nonverbal feedback when text is disabled. For attack comparisons, report whether sound was recorded from the game or reconstructed from cue files.
 
+## Subclass previews
+
+- Guide handoff for Classes and Plan. Use View subclasses on a class row, the Class features page or the build planner. At the third class level, select a subclass to inspect it and use the explicit choice button to stage it. Closing the preview leaves the previous draft intact.
+- Run `-rimdndclass -rrsubclasses` on an unclassed disposable colony in English without DLC and in Simplified Chinese with Biotech and `-rrchinese`. Inspect the first and last class rows, the long comparison at both ends, the plan, the sheet and Battle Smith. Validate all catalog choices and verify XP, class history and saved route stay unchanged.
+- A valid progression catalog can still break the picker. Adding Artificer left 13 classes and 12 summary rows. Open the initial list, scroll to the last class and reject any window exceptions, even if all preview data checks passed.
+
 ## Delegation and silence
 
 - Guide handoff for Delegate, Aim and Raid. Select drafted classed colonists and use Delegate. Inspect a mixed selection. Choosing a budget resumes Auto. Pause stops automatic decisions. Off restores saved rules. Undrafting suspends delegation. Check the new commands and spell restrictions in both languages.

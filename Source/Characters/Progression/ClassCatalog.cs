@@ -156,6 +156,7 @@ public static partial class ClassCatalog
     static void Hold(PathClass c,int rank,string name,string text)=>Add(c,rank,name,text);
     static void HoldSub(PathClass c,string sub,int rank,string name,string text)=>Sub(c,sub,rank,name,text);
     internal static bool BiotechAvailable=true;
+    internal static string[] PreviewOptions(PathClass c)=>options[c].ToArray();
     public static string[] Options(PathClass c)=>c==Artificer && !BiotechAvailable?options[c].Take(3).ToArray():options[c];
     internal static bool Allows(PathClass c,string name,bool restoring)=>(restoring?options[c]:Options(c)).Contains(name);
     public static IEnumerable<Feature> For(PathClass c,string sub)=>features[c].Where(f=>f.Subclass==""||f.Subclass==sub);
