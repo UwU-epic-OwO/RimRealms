@@ -6,7 +6,18 @@
   <RR_Delegate2>中立</RR_Delegate2>
   <RR_Delegate3>激进</RR_Delegate3>
   <RR_DelegateMixed>混合</RR_DelegateMixed>
-  <RR_DelegateTip>为选中的已征召角色设置托管。他们会守住当前位置，使用已准备的法术和职业能力。个人自动规则会保留。选择托管策略会恢复自动行动。</RR_DelegateTip>
+  <RR_DelegateTip>为已征召的小队选择移动策略和目标优先级，再选择资源消耗策略，开始或恢复托管。手动指令优先。关闭托管会恢复个人自动规则。</RR_DelegateTip>
+  <RR_MovementTitle>移动策略</RR_MovementTitle>
+  <RR_PriorityTitle>目标优先级</RR_PriorityTitle>
+  <RR_MovementMenu>移动策略 · {0}  ›</RR_MovementMenu>
+  <RR_PriorityMenu>目标优先级 · {0}  ›</RR_PriorityMenu>
+  <RR_HoldPost>原地坚守</RR_HoldPost>
+  <RR_FreeEngagement>自由交战 · 不限追击范围</RR_FreeEngagement>
+  <RR_GuardRadius>区域防御 · {0} 格</RR_GuardRadius>
+  <RR_TargetPriority0>自动判断</RR_TargetPriority0>
+  <RR_TargetPriority1>最近敌人</RR_TargetPriority1>
+  <RR_TargetPriority2>最高威胁</RR_TargetPriority2>
+  <RR_TargetPriority3>剩余生命比例最低</RR_TargetPriority3>
   <RR_DelegateChoice0>关闭 · 使用个人自动规则</RR_DelegateChoice0>
   <RR_DelegateChoice1>保守 · 仅用免费法术，节省武技资源</RR_DelegateChoice1>
   <RR_DelegateChoice2>中立 · 最多施放三环法术，保留最后一次</RR_DelegateChoice2>

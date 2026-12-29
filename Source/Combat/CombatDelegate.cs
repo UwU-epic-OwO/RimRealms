@@ -6,7 +6,7 @@ namespace RimDND;
 
 public sealed partial class OriginComp
 {
-    // Save the preference alone. Targets are observations, never forced jobs.
+    // Targets are observations, never forced attack jobs.
     int delegateLevel, nextDelegateScan, nextDelegateAction;
     Pawn delegateThreat;
     bool Delegated=>delegateLevel is >=1 and <=3 && Caster.Drafted && Active && CanCommandHero && !LostTraining;
@@ -17,6 +17,7 @@ public sealed partial class OriginComp
     internal void SetDelegate(int level){
         if(level<0 || level>3 || !CanCommandHero || !Active || LostTraining || !Caster.Drafted)return;
         if(level!=delegateLevel){
+            if(level==0 || delegateLevel==0)ResetDelegatePost();
             CancelAutoSpell();
             CancelAutoMartial();
             delegateLevel=level;
@@ -52,7 +53,7 @@ public sealed partial class OriginComp
             foreach(var p in Caster.Map.mapPawns.AllPawnsSpawned){
                 if(!DelegateEnemy(p))continue;
                 int d=Caster.Position.DistanceToSquared(p.Position);
-                int score=(d<=2?20000:0)+SpellThreat(p,FightingUs(p))*600-d;
+                int score=DelegateScore(p,d);
                 if(score<=best)continue;
                 delegateThreat=p;
                 best=score;
@@ -62,13 +63,16 @@ public sealed partial class OriginComp
     }
 
     void TickDelegate(){
+        if(!DelegateStepReady())return;
         if(PowerTick<nextDelegateAction || CastingSpell || !DelegateStationary)return;
+        if(BusyForStrike || delegateMovement!=0 && Caster.stances.FullBodyBusy)return;
         nextDelegateAction=PowerTick+30;
         var foe=DelegateTarget();
-        if(foe==null || BusyForStrike || Caster.WorkTagIsDisabled(WorkTags.Violent))return;
+        if(delegateMovement!=0 && TryDelegateStep(foe))return;
+        if(foe==null || Caster.WorkTagIsDisabled(WorkTags.Violent))return;
         if(DelegateMartial(foe,delegateLevel))return;
         // Keep native fire-at-will, CE magazines and explicit player orders.
-        // A melee defender can strike from this tile but cannot chase a decoy.
+        // A swing itself never initiates pursuit.
         if(!Caster.stances.FullBodyBusy && OrderedTarget()==null && Caster.Position.AdjacentTo8WayOrInside(foe.Position)
             && Caster.meleeVerbs.TryGetMeleeVerb(foe) is Verb verb)
             Caster.meleeVerbs.TryMeleeAttack(foe,verb,false);

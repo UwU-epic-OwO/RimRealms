@@ -17,6 +17,7 @@ static class CombatHooks
         var h=new Harmony("rimdnd.attributes.combat");
         HarmonyMethod Hook(string name)=>new HarmonyMethod(typeof(CombatHooks),name);
         h.Patch(AccessTools.Method(typeof(JobDriver_Wait),"CheckForAutoAttack"),prefix:Hook(nameof(AllowIdleAttack)));
+        h.Patch(AccessTools.Method(typeof(AttackTargetFinder),"GetShootingTargetScore"),postfix:Hook(nameof(PreferDelegateTarget)));
         h.Patch(AccessTools.PropertySetter(typeof(Pawn_DraftController),nameof(Pawn_DraftController.Drafted)),
             postfix:Hook(nameof(ClearSpellOrder)));
         h.Patch(AccessTools.Method(typeof(ArmorUtility),nameof(ArmorUtility.GetPostArmorDamage)),
@@ -30,12 +31,23 @@ static class CombatHooks
 
     // Undrafting and redrafting while paused never reaches a pawn tick.
     static void ClearSpellOrder(Pawn_DraftController __instance){
-        if(!__instance.Drafted)__instance.pawn?.GetComp<OriginComp>()?.OrderSpells(null);
+        if(!__instance.Drafted && __instance.pawn?.GetComp<OriginComp>() is OriginComp actor){
+            actor.OrderSpells(null);
+            actor.ResetDelegatePost();
+        }
+    }
+
+    // Only weight a legal fire-at-will candidate. Vanilla still owns firing, ammo and forced attacks.
+    static void PreferDelegateTarget(IAttackTarget __0,IAttackTargetSearcher __1,Verb __2,ref float __result){
+        if(__result>0 && __1 is Pawn {Drafted:true} p && p.CurJobDef==JobDefOf.Wait_Combat &&
+            __0 is Pawn target && p.GetComp<OriginComp>() is OriginComp actor && actor.PreferShot(target,__2))
+            __result+=35f;
     }
 
     // Waiting normally attacks adjacent enemies, including a possessed pawn's
     // own controller. Explicit Hunt and Attack orders use dedicated combat jobs.
-    static bool AllowIdleAttack(Pawn ___pawn)=>___pawn.MentalState is not CombatMind;
+    static bool AllowIdleAttack(Pawn ___pawn)=>___pawn.MentalState is not CombatMind &&
+        (!___pawn.Drafted || ___pawn.GetComp<OriginComp>()?.ChoosingDelegateStep!=true);
 
     // Vanilla has applied armor and storyteller protection here. Skip the damage
     // bookkeeping as well as the injury when the final wound was prevented.

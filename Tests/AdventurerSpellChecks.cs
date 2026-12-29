@@ -57,6 +57,15 @@ public sealed partial class OriginComp
             check(rescue.Prepared("revivify") && stock>0,"Rescue cleric prepared Revivify with a rank 3 slot");
             check(rescue.RaidSilver(price,false),"Rescue cleric carries the silver payment");
             check(rescue.RaidBody(casualty.Corpse),"Fresh allied corpse in range and eligible for rescue");
+            // Forming the assault group can put the new medic into a weapon warmup.
+            // Verify that veto before testing reservation with an idle medic.
+            if(rescue.Caster.stances.FullBodyBusy && !rescue.WeaponRecovery){
+                check(rescue.CastProblem("revivify",3,automatic:true)=="Busy with another action",
+                    "Busy medic waits before rescue "+rescue.Caster.stances.curStance.GetType().Name);
+                // JobDriver_Wait immediately aims again when notified of a mobile stance.
+                rescue.Caster.jobs.StopAll();
+                rescue.Caster.stances.CancelBusyStanceHard();
+            }
             var problem=rescue.CastProblem("revivify",3,automatic:true);
             check(problem==null,"Rescue cleric can cast Revivify "+problem);
             check(rescue.RaidSilver(price,false) && rescue.RaidMedicine() && rescue.spells.cast=="revivify" &&

@@ -39,7 +39,7 @@ public sealed partial class OriginComp
         get=>pausedAutomation;
         set{
             pausedAutomation=value;
-            if(value){CancelAutoSpell();CancelAutoMartial();}
+            if(value){CancelAutoSpell();CancelAutoMartial();StopDelegateStep();}
         }
     }
     internal AutoMode Mode(string id)=>Delegated?DelegatePolicy(id):StoredMode(id);
@@ -104,6 +104,7 @@ public sealed partial class OriginComp
     void ExposePolicies()
     {
         Scribe_Values.Look(ref delegateLevel,"rrCombatDelegate");
+        ExposeDelegateTactics();
         Scribe_References.Look(ref spellOrder,"rrSpellOrder");
         Scribe_Collections.Look(ref policies,"rdAutoModes",LookMode.Value,LookMode.Value);
         Scribe_Collections.Look(ref reserves,"rdReserves",LookMode.Value,LookMode.Value);
@@ -160,7 +161,7 @@ public sealed partial class OriginComp
         }
         if(!Caster.Spawned)return;
         if(!Active){if(SpellTickPending)TickSpells(delta);return;}
-        if(Delegated)TickDelegate();
+        if(Delegated || delegateStep!=0)TickDelegate();
         if((PowerTick+Caster.thingIDNumber)%24==0)StatusParticles();
         if(steedEnd>0 && PowerTick>=steedEnd){steedEnd=0;Invalidate();}
         if(oathEnd!=0)TickOath();

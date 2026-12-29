@@ -131,7 +131,7 @@ public sealed partial class OriginComp
         }
         if (Approaching || PowerTick < nextSpellCheck || spellOrder==null && !Delegated && policies?.Count is not >0 || AutoPaused || !Caster.Drafted) return;
         nextSpellCheck = PowerTick + (Delegated?15:6);
-        if(Delegated && (!DelegateStationary || spellOrder==null && DelegateTarget()==null))return;
+        if(Delegated && (!DelegateStationary || spellOrder==null && DelegateTarget()==null && !MobileCleric))return;
         if (!SpellReady || (Caster.stances.FullBodyBusy && !WeaponRecovery) || Caster.pather.Moving) return;
         if(!HasBook || AutoDivine(out var enemy,out var rays))return;
 
