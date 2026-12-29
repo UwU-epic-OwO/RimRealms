@@ -227,11 +227,14 @@ internal sealed partial class GuildBoard : Window
                 foreach(var k in list){
                     int group=GuildLedger.Group(k);
                     if(group>=0 && g.Expanded){
-                        var summary=g.CanTake(k)?T("RR_RepeatsReady"):Unavailable(g,k);
+                        bool ready=g.CanTake(k);
+                        var summary=ready?T("RR_RepeatsReady"):Unavailable(g,k);
+                        int pay=g.PayFor(k,Level(k));
+                        if(ready && pay>0)summary+="   ·   "+"RR_GuildPay".Translate(pay);
                         if(Card(Next(),T("RR_Group"+group),summary,selected==k))SelectJob(g,k);
                         continue;
                     }
-                    var sub=g.CanTake(k)?"RR_GuildLevel".Translate(Level(k)).ToString()+"   ·   "+"RR_GuildPay".Translate(GuildLedger.PayFor(k,Level(k))).ToString():
+                    var sub=g.CanTake(k)?"RR_GuildLevel".Translate(Level(k)).ToString()+"   ·   "+"RR_GuildPay".Translate(g.PayFor(k,Level(k))).ToString():
                         "RR_JobLocked".Translate(GuildLedger.Required(k)).ToString();
                     if(Card(Next(),GuildLedger.JobTitle(k),sub,selected==k))SelectJob(g,k);
                 }
@@ -354,7 +357,7 @@ internal sealed partial class GuildBoard : Window
             if(g.BladeAvailable(key) && g.stage!=GuildStage.Return)LineText(T("RR_BonusBlade"),Muted);
             if(offered)LineText(GuildLedger.Rules(key),Muted);
             Section("RR_PayHeading");
-            LineText(GuildLedger.Payment(offered?GuildLedger.PayFor(key,Level(key)):g.Silver,group>=0?5:10),Paper);
+            LineText(GuildLedger.Payment(offered?g.PayFor(key,Level(key)):g.Silver,group>=0?5:10),Paper);
             LineText("RR_GuildXP".Translate(offered?GuildLedger.ContractXP(key,Level(key)):g.XP),Paper);
             if(key!=GuildJob.Bounty || g.MaterialCount(key)>0){
                 if(g.Rewards(key,false).Skip(1).Any())LineText(T("RR_Prizes"),Muted);

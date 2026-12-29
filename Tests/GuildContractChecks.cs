@@ -63,6 +63,8 @@ public sealed partial class GameProbe
                 check(g.Accept(board) && g.quest.State==QuestState.Ongoing && (g.Silver>0?g.quest.description.ToString().Contains(g.Silver.ToString()):g.quest.description.ToString().Contains(g.PrizeNote(key))) &&
                     !g.quest.description.ToString().Contains("{0}"),"Ongoing native quest and formatted pay");
                 report(g.quest.description);
+                if(repeat)check(g.Silver>0 && g.quest.description.ToString().Contains(g.PrizeNote(key)),
+                    "Repeatable quest lists silver and the promised goods");
                 var actor=home.mapPawns.FreeColonistsSpawned.First();
                 var hero=actor.GetComp<OriginComp>();
                 if(!hero.Active)hero.Build.Take(PathClass.Wizard,hero.Build.NeedsTraining(PathClass.Wizard)?

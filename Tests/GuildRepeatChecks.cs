@@ -23,11 +23,17 @@ internal static class GuildRepeatChecks
                 var cell=CellFinder.RandomClosewalkCellNear(home.mapPawns.FreeColonistsSpawned.First().Position,home,6);
                 GenSpawn.Spawn(board,cell,home);
                 var old=new GuildLedger(Current.Game);
+                check(old.PayFor(GuildJob.Bounty,20)==787,"Legacy patrol keeps scaled silver");
                 check(!old.Expanded && !old.CanTake(GuildJob.Survey) && old.Rewards(GuildJob.Bounty,false).Single()=="Silver" &&
                     old.Rewards(GuildJob.Warg,false).First()=="RR_RuneWarning","Pre-industry postings retain original rewards");
                 g.portalMode=true;
                 g.Open(home);
                 check(GuildLedger.Groups.SelectMany(x=>x).Distinct().Count()==12 && g.Expanded,"12 repeatable jobs");
+                check(GuildLedger.Groups.SelectMany(row=>row).All(k=>
+                    Enumerable.Range(3,18).All(rank=>g.PayFor(k,rank)==150*(rank+1)/4)) &&
+                    GuildLedger.Groups[0].All(k=>g.MaterialCount(k)==1) &&
+                    GuildLedger.Groups[1].All(k=>g.MaterialCount(k)==2) &&
+                    g.PayFor(GuildJob.Fallen,20)==1575,"Scaled silver on all twelve jobs without changing named pay or goods");
                 check(GuildLedger.Groups[0].All(g.CanTake) && !g.CanTake(GuildJob.Salvage) && !g.CanTake(GuildJob.Siege),"Initial gates");
                 check(g.MaterialCount(GuildJob.Warg)==2 && g.MaterialCount(GuildJob.Archive)==3 &&
                     g.Rewards(GuildJob.Ash,false).SequenceEqual(new[]{"RR_Ward","RR_RuneFlameTongue","RR_RunePlusTwo"}),"Industry and named promises");
@@ -40,6 +46,7 @@ internal static class GuildRepeatChecks
                     Find.TickManager.DebugSetTicksGame(tick);
                     g.Open(home);
                     check(g.SelectOffer(home,key),"Day "+day[i]+" "+key);
+                    if(i<3)g.level=20;
                     foreach(var row in GuildLedger.Groups)
                         check(row.Count(g.Suggested)==2 && row.Select(g.CanTake).Distinct().Count()==1,"Two suggestions and one shared availability");
                     string id=group<2?GuildLedger.Part:i==2?"RR_RuneFlameTongue":"RR_RuneFrostBrand";
@@ -50,6 +57,8 @@ internal static class GuildRepeatChecks
                     }
                     int Count(string def)=>home.listerThings.ThingsOfDef(ThingDef.Named(def)).Sum(t=>t.stackCount);
                     int before=Count(id),silver=Count("Silver"),pay=g.Silver,rep=g.reputation;
+                    check((i>=3 || pay==787) && g.Terms.Contains(GuildLedger.Payment(pay,5)) &&
+                        g.Terms.Contains(g.PrizeLabel(key,id)),"Terms show both silver and goods for "+key);
                     g.stage=GuildStage.Claim;
                     if(i==1){
                         var blockers=GenRadial.RadialCellsAround(board.Position,8,false)
@@ -72,6 +81,9 @@ internal static class GuildRepeatChecks
                 g.Commission=="RR_RuneFrostBrand" && !g.CanTake(GuildJob.Dispatch) && g.CanTake(GuildJob.Stores) &&
                 GuildLedger.Jobs.Where(k=>k!=GuildJob.Bounty).All(g.Closed) && GuildLedger.Groups.All(row=>row.Count(g.Suggested)==2),
                 "Closed jobs, pinned item, dates and pairs survived reload");
+            if(reload)check(g.PayFor(GuildJob.Bounty,20)==787 &&
+                g.PayFor(GuildJob.Salvage,20)==(GenCommandLine.CommandLineArgPassed("rrlegacyboard")?0:787),
+                "Posted silver terms survived reload");
             Find.WindowStack.Add(new GuildBoard(g.Board()));
         }
         if(frame==18)shot("TwoParts");
@@ -83,6 +95,7 @@ internal static class GuildRepeatChecks
             g.Decline();
             Find.TickManager.DebugSetTicksGame(Find.TickManager.TicksGame+60000);
             g.Open(home);
+            check(g.PayFor(GuildJob.Salvage,20)==787,"Fresh board adds silver to two components");
             check(old.All(k=>!g.Suggested(k)),"Unused cycle rotates all suggestions");
             foreach(var item in GuildLedger.CommissionItems){
                 Find.TickManager.DebugSetTicksGame(GuildLedger.Now+7*60000);

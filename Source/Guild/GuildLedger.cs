@@ -20,6 +20,8 @@ public sealed partial class GuildLedger : GameComponent
     internal GuildStage stage;
     // Only a newly posted board switches payouts. An old offer can still be accepted and claimed.
     bool industryRewards;
+    // Older boards promised goods alone for the three- and seven-day jobs.
+    bool allRepeatSilver;
     internal const string Part="RR_ArcaneComponent";
     internal int MaterialCount(GuildJob key)=>!industryRewards?0:key switch{
         _ when Group(key)==0=>1,_ when Group(key)==1=>2,GuildJob.Warg or GuildJob.Greymaw=>2,
@@ -42,15 +44,15 @@ public sealed partial class GuildLedger : GameComponent
     internal TaggedString StoreProgress=>"RR_StoreBroken".Translate((storesBroken&1)+((storesBroken>>1)&1));
     internal bool Veteran=>reputation>=10;
     internal int Silver=>PayFor(job,level);
-    internal static int PayFor(GuildJob key,int rank)=>PayFor(key)*(Math.Clamp(rank,3,20)+1)/4;
+    internal int PayFor(GuildJob key,int rank)=>BasePay(key)*(Math.Clamp(rank,3,20)+1)/4;
     internal static int ContractXP(GuildJob key,int rank){
         int day=Experience.WorkCap(Math.Clamp(rank,3,19));
         return Group(key)>=0?day/2:key is GuildJob.Lich or GuildJob.Signal?day*3/2:day;
     }
     internal int XP=>ContractXP(job,level);
-    internal static int PayFor(GuildJob key)=>key switch{
+    int BasePay(GuildJob key)=>key switch{
         GuildJob.Lich or GuildJob.Signal=>750,GuildJob.Ash or GuildJob.Sabotage or GuildJob.Archive=>500,
-        _ when Group(key)==0=>150,_ when Group(key)>0=>0,_=>300};
+        _ when Group(key)>0 && !allRepeatSilver=>0,_ when Group(key)>=0=>150,_=>300};
     internal bool Bonus=>rescued && job!=GuildJob.Rescue || (Hunt && swiftUntil>0 && stage is GuildStage.Return or GuildStage.Claim);
     internal int Renown=>Group(job)>=0?5:Bonus?15:10;
     internal bool Closed(GuildJob key)=>(closed & (1<<(int)key))!=0;
@@ -135,6 +137,7 @@ public sealed partial class GuildLedger : GameComponent
         ExposeArchive();
         Scribe_Values.Look(ref stage,"guildStage");
         Scribe_Values.Look(ref industryRewards,"industryRewards");
+        Scribe_Values.Look(ref allRepeatSilver,"rrAllRepeatSilver");
         Scribe_Values.Look(ref job,"contractType");
         Scribe_Values.Look(ref closed,"closed");
         Scribe_Values.Look(ref earned,"earned");
@@ -189,6 +192,7 @@ public sealed partial class GuildLedger : GameComponent
         strike=next=swiftUntil=0;
         prize=null;
         industryRewards=true;
+        allRepeatSilver=true;
         PostRepeats(unusedCycle);
         unusedCycle=false;
         alternate=false;

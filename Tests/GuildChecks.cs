@@ -308,7 +308,7 @@ public sealed partial class GameProbe
             }else g.leader.Kill(null);
             g.Refresh();
             check(g.stage==GuildStage.Return,"Portal victory");
-            check(GuildLedger.PayFor(GuildJob.Fallen,3)==300 && GuildLedger.PayFor(GuildJob.Fallen,20)==1575 &&
+            check(g.PayFor(GuildJob.Fallen,3)==300 && g.PayFor(GuildJob.Fallen,20)==1575 &&
                 g.Choices.Count()==3,"Scaled pay and three base choices");
             var hero=pawn.GetComp<OriginComp>();
             if(!hero.Active)hero.Build.Take(PathClass.Wizard,hero.Build.NeedsTraining(PathClass.Wizard)?

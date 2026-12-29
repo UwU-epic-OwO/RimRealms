@@ -54,6 +54,11 @@ public sealed partial class OriginComp
             casualty.health.Reset();
             casualty.Kill(null);
             int price=SilverCost("revivify"),stock=rescue.SlotsLeft(3);
+            check(rescue.Prepared("revivify") && stock>0,"Rescue cleric prepared Revivify with a rank 3 slot");
+            check(rescue.RaidSilver(price,false),"Rescue cleric carries the silver payment");
+            check(rescue.RaidBody(casualty.Corpse),"Fresh allied corpse in range and eligible for rescue");
+            var problem=rescue.CastProblem("revivify",3,automatic:true);
+            check(problem==null,"Rescue cleric can cast Revivify "+problem);
             check(rescue.RaidSilver(price,false) && rescue.RaidMedicine() && rescue.spells.cast=="revivify" &&
                 rescue.spells.body==casualty.Corpse && rescue.spells.adventurerCast,"Corpse reserved with real components");
             var otherMedic=Raider(C.Druid,11);
