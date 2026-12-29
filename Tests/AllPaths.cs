@@ -128,13 +128,15 @@ public sealed partial class OriginComp
                     count++;
                 }
             }
-            check(count == 70,"70 subclasses at level 20 with live stats and commands");
+            int expected = ModsConfig.BiotechActive ? 74 : 73;
+            check(count == expected,$"{expected} available subclasses at level 20 with live stats and commands");
 
             build = new Progression { XP = 355000 };
             foreach (var path in paths) TakeRank(path,"",0);
-            foreach (var path in paths.Take(8)) TakeRank(path,"",0);
-            Inspect("12-class build");
-            check(build.Classes.Count() == 12 && build.Points == 0,"12-class commands, stats and class-specific advancement");
+            foreach (var path in paths.Take(20 - paths.Length)) TakeRank(path,"",0);
+            Inspect($"{paths.Length}-class build");
+            check(paths.Length == 13 && build.Classes.Count() == paths.Length && build.Points == 0,
+                "All 13 classes have commands, stats and class-specific advancement");
         }
         finally
         {

@@ -6,7 +6,7 @@
 
 如果殖民地里的小人也是一支《龙与地下城》冒险队，会发生什么？厨师学会了火球术，矿工变成熊守住大门。等你打退袭击才发现，对面的牧师还活着，正好招进来当医生。
 
-## 主分支预览 · 核心 0.5.0
+## 成长规划与公会委托
 
 **一次给整队安排升级。** 选中一人或多人 →「套用预设」→ 选择殖民地预设。第一级免费，之后每一级都得靠经验。[创建预设](Guides/QuickStart.zh-Hans.md#成长规划与套用预设)
 
@@ -18,17 +18,13 @@
 
 以上内容已合入开发版。下载时请核对[发行版本](https://github.com/UwU-epic-OwO/RimRealms/releases/latest)。游戏内可在「RimRealms 游戏指南」搜索指令、法术或委托。
 
-## [GitHub 发行版 v0.4.7](https://github.com/UwU-epic-OwO/RimRealms/releases/tag/v0.4.7)
-
-v0.4.7 让手动法术更自由：可以补刀倒地敌人或治疗倒地友军，对自愿盟友施放法师护甲，向墙、建筑、树木和杂物倾泻爆破法术。动作如潮改为持续 6 秒的自身加速，自动施法与敌方 AI 仍会避开倒地目标。火焰和强力闪电会根据各格的可燃性引发火灾。灼热金属与弱电击不再点燃周围环境。
-
 从旧版回来的玩家可以先看[存档与战斗设置](Guides/QuickStart.zh-Hans.md#旧档与战斗设置)。敌方法师默认能用「律令：死亡」，把敌方法术上限调到 6 环即可排除。关闭奴隶职业会永久清除其职业进度，切换前请备份。
 
 ## 选哪个模组？
 
 | 工坊页面 | 需要什么 | 加入哪些内容 |
 | --- | --- | --- |
-| [核心](https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979) | 环世界 1.7 和 [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077)，无需 DLC | 六项属性、12 个职业、70 个子职、最高 20 级。工作和战斗都能获得经验。 |
+| [核心](https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979) | 环世界 1.7 和 [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077)，无需 DLC | 六项属性、[职业与子职](CLASS_GUIDE.md)、最高 20 级。工作和战斗都能获得经验。 |
 | [族裔](https://steamcommunity.com/sharedfiles/filedetails/?id=3860654172) | 核心和生物科技 | 九种可遗传异种、家族传承与混血后代。[族裔指南](Guides/Ancestries.zh-Hans.md) |
 | [怪物图鉴](https://steamcommunity.com/sharedfiles/filedetails/?id=3860654502) | 核心，无需 DLC | 八种怪物、四种野生天穹龙、远行队遭遇和寻宝任务。[图鉴指南](Guides/Bestiary.zh-Hans.md) |
 
@@ -36,7 +32,7 @@ v0.4.7 让手动法术更自由：可以补刀倒地敌人或治疗倒地友军�
 
 ## 第一次开局
 
-1. 按 Harmony → 游戏本体与已启用的 DLC → RimRealms 核心 → 可选扩展的顺序加载，重启游戏。从 v0.3.2 起，VEF 可选，使用时排在 RimRealms 前。
+1. 按 Harmony → 游戏本体与已启用的 DLC → RimRealms 核心 → 可选扩展的顺序加载，重启游戏。VEF 可选，使用时排在 RimRealms 前。
 2. 在地图上选中小人，点击「选择职业」。第一级免费。升级时可以继续原职业，也能兼职。
 3. 解除征召后打开法术书备法。战斗时在「武技」「法术」「反应」栏下达指令，右键设置自动使用。
 

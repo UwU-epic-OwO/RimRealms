@@ -35,7 +35,7 @@ foreach($dir in "$game/Mods",$workshop){
 $ids=@('brrainz.harmony','ludeon.rimworld')
 if($Profile -in 'Ancestries','Both'){$ids+='ludeon.rimworld.biotech'}
 $vefId='oskarpotocki.vanillafactionsexpanded.core'
-# A previously installed Core (through v0.3.1) still needs its declared dependencies.
+# Honor the installed Core's dependency list when it differs from this checkout.
 if($available.ContainsKey('rimdnd.attributes')){
     $about=Join-Path $available['rimdnd.attributes'] 'About/About.xml'
     $installedDeps=([xml](Get-Content -LiteralPath $about -Raw)).ModMetaData.modDependencies.li.packageId

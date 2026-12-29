@@ -4,7 +4,7 @@
 
 [Project home](../README.md) · [The First Spark](https://youtu.be/KJo929rToOY) · [Report an issue](https://github.com/UwU-epic-OwO/RimRealms/issues)
 
-## Core 0.5.0 preview on main
+## Build plans and expeditions
 
 [Plan and assign builds](Characters.md#build-plans) · [Guild contracts, dungeons and runes](Guild.md) · [Raid healers and psychic trauma](Combat.md#hostile-adventurers) · [Tiny Hut](Travel.md#tiny-hut)
 
@@ -12,7 +12,7 @@
 
 Open **RimRealms guide** in game to search chapters. Ancestries and Bestiary chapters appear with their respective packs.
 
-## [Core v0.4.7](https://github.com/UwU-epic-OwO/RimRealms/releases/tag/v0.4.7)
+## Existing colonies
 
 [Health and save migration](Combat.md#experimental-health) · [Enemy spell limits](Combat.md#adjusting-raid-difficulty) · [Colony slaves and wealth](Characters.md#recruitment-and-colony-wealth) · [Concentration and targeting](Casting.md#casting-and-rituals) · [中文更新要点](QuickStart.zh-Hans.md#旧档与战斗设置)
 

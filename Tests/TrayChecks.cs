@@ -6,7 +6,7 @@ using Verse;
 namespace RimDND;
 public sealed partial class OriginComp
 {
-    // Compatibility hook for the old smoke test; both paths now use Action Surge.
+    // Exercise the same Action Surge activation as the tray command.
     internal bool TrySurge()=>Immediate("surge");
 
     internal void ProbeTray(Action<bool,string> check)

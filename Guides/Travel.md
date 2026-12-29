@@ -8,7 +8,7 @@ Use portals for local rescues, transport a loaded party between settlements or t
 
 ## Tiny Hut
 
-**Core 0.5.0 preview.** Cast on two clear cells. Select an undrafted pawn and right-click the hut to sleep. The starry canopy hides one sleeper and keeps their home bed assigned. Attacks and explosions cannot hurt the sleeper, but psychic damage can.
+Cast on two clear cells. Select an undrafted pawn and right-click the hut to sleep. The starry canopy hides one sleeper and keeps their home bed assigned. Attacks and explosions cannot hurt the sleeper, but psychic damage can.
 
 ![A sleeping pawn under the starry canopy with the original bed still assigned](../Design/Workshop/Gallery/09b-Tiny-Hut.jpg)
 

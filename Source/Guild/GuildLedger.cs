@@ -235,7 +235,7 @@ public sealed partial class GuildLedger : GameComponent
             return;
         }
         if(stage is GuildStage.Travel or GuildStage.Assault or GuildStage.Return){
-            // Older development saves cleared the timer on entering combat.
+            // Restore a missing quest timer from acceptance so combat cannot reset the deadline.
             if(quest!=null && quest.GetFirstPartOfType<QuestPart_Delay>()==null){
                 deadline=Now+Duration-Math.Max(0,quest.TicksSinceAccepted);
                 if(!rescued && captive?.Spawned==true && captive.Faction==null && !captive.IsPrisoner)

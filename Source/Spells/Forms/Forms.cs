@@ -37,7 +37,7 @@ internal sealed class BodyForm : IExposable
     }
 }
 
-// Opt in a future creature without coupling its abilities or AI to the spell catalogue.
+// A race can supply form stats independently of its native abilities and AI.
 public sealed class FormProfile : DefModExtension
 {
     public int vitality;

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- Additional Alpha Animals mappings. The decay drake lives in the original
-       profile set. The frostbound behemoth is an unrelated arthropod. -->
+  <!-- See RimRealms_Creatures.xml for the decay drake. The frostbound behemoth is an unrelated arthropod. -->
   <RimDND.CreatureProfileDef>
     <defName>RR_Profile_AA_Behemoth</defName>
     <packageId>sarg.alphaanimals</packageId>

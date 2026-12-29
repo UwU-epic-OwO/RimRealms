@@ -9,7 +9,7 @@ namespace RimDND;
 internal static class GuildCaverns
 {
     // Keep the marked paths clear. Grow patches out from the cave walls, leaving
-    // the center of each room free for actors, the beacon and future vaults.
+    // room centers clear for encounter spawns and objectives.
     internal static void Dress(Map map,CryptPlan plan,Dictionary<IntVec3,TerrainDef> floor){
         bool ice=plan==CryptPlan.Ice, toxic=plan==CryptPlan.Toxic;
         var terrain=DefDatabase<TerrainDef>.GetNamed(ice?"RR_Glacier":toxic?"RR_SporeBed":"RR_CinderCrust");

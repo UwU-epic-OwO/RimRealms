@@ -13,7 +13,8 @@ public sealed partial class OriginComp
     internal float IndustryTestHealth=>TempHP;
 }
 
-// Only run in a disposable autostart colony. Check actual loaded defs, reservations and driver completion.
+// Run -rrindustry alone in a disposable autostart colony. Load IndustryCheckpoint
+// in a new process with -rrindustry -rrindustryload. Use -rrreload only for CE.
 public sealed class IndustryChecks : GameComponent
 {
     public IndustryChecks(Game game){}

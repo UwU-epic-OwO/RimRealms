@@ -1,6 +1,6 @@
-# Core architecture for v0.5.0
+# Core architecture
 
-[Maintenance and audiovisual review](Phase1Maintenance.md)
+[Maintenance and audiovisual review](CoreMaintenance.md)
 
 Review [recurring failures and change checks](GameplayReview.md) before editing gameplay or presentation.
 
@@ -70,6 +70,8 @@ Keep English and Simplified Chinese entries paired. Labels resolved from English
 
 Run `Build.ps1` for the player DLL, `Build.ps1 -Smoke` for the isolated probe and `Build.ps1 -Benchmark` for the separate ColonyLab harness. Use fresh test profiles and copies of saves only. The probes modify the loaded colony and can exit the game.
 
+Run the standalone [workshop and Artificer probes](IndustryChecks.md) with `-rrindustry`. Reload IndustryCheckpoint with `-rrindustry -rrindustryload`.
+
 Run `-rrguide` separately in English and with Chinese preferences plus `-rrchinese`. Check the guild, contract, dungeon, cavern, relation, rune, tool, Arcane crafts and Artificer tuning pages in Core. Repeat with both optional modules for the ancestry and bestiary chapters.
 
 | Switch alongside `-rimdndclass` | Coverage |
@@ -78,10 +80,10 @@ Run `-rrguide` separately in English and with Chinese preferences plus `-rrchine
 | `-rrhut`, then `-rrhut -rimdndreload` | Save TinyHut050 with an occupant. Restore in a fresh profile. Verify the original bed, remaining shelter lifetime, sleep, immunity and expiry. |
 | `-rrguild -rrdispatch` | Exercise the gear commands and work jobs, portal menu in both directions, reward collection and allied reinforcements in successive raids. Add `-rrmimic` with Bestiary to trigger a disguised chest on the mission map. |
 | `-rrpersist -rrupgrade` | Write RRIntegrityA with the old gameplay code and a test writer. Preserve rrIntegrity.txt, add `-rimdndreload` in the newer build, then load RRIntegrityB with `-rrfinal`. Run both modes, adding `-rrbodyhp` for the opted-in fixture. |
-| `-rrindustry` | [Phase 3 workshop and Artificer probes](Phase3Status.md). Load IndustryCheckpoint with `-rrindustry -rrindustryload` to check persistence. |
+| `-rrfabricatebill` | Cast Fabricate with a level 7 Wizard at a stonecutter’s bench. Skip the suspended bill, consume one hauled chunk and one rank 4 slot and produce 20 granite blocks. |
 | `-rrguild` | [Guild save sequence and focused switches](GuildQuests.md#persistence-and-verification) for offers, sites, return, settlement and magic items |
 | `-rrcontracts` | Foundry raid by default. Select `-rrwarg`, `-rrrescue`, `-rrarchive` or `-rrsignal` for the other [contract checks](GuildQuests.md#persistence-and-verification). Add `-rrcaravan` to use surface travel. Reload Halfway and Owed with `-rimdndreload`. |
-| `-rrcontracts -rrrepeats` or `-rrcontracts -rrloot` | [Repeatable jobs and dungeon finds](GuildRecovery.md#acceptance-checks-for-implementation). Check shared waits, blocked payment, individual objectives, route generation and chest choices on disposable saves. |
+| `-rrcontracts -rrrepeats` or `-rrcontracts -rrloot` | [Repeatable jobs and dungeon finds](GuildQuests.md#repeatable-contracts-and-loot). Check shared waits, blocked payment, individual objectives, route generation and chest choices on disposable saves. |
 | `-rrisekai -rrisekaiburst` | [ISEKAI combat and XP checks](IsekaiChecks.md) with and without CE. Preserve the witness file for the reload. |
 | `-rrsupport` | Build preset round trips, multiclass choices, spell grants, automatic advancement and invalid-plan handling, training dummy impacts, practice orders and sleep disturbances from Unseen Servant versus other pawns |
 | `-rrsheets -rrplans` | Start from a colony with no plans. Save BuildPlan with one earned level, queued choices, auto-leveling and a named preset. Capture the route, ability points, spell priorities and next-level draft. |
@@ -129,28 +131,3 @@ Run `-rrguide` separately in English and with Chinese preferences plus `-rrchine
 | `-rrraidperf` | 30 defenders and 100 attackers. Add `-rrordinary` to remove classes from both armies while keeping Core loaded |
 
 For the separate ColonyLab profile use `-rrbench -rrsteady`. It warms up for 14,400 ticks, then measures eight consecutive batches of 3,000 ticks. Compare independent launches with identical saves. Read `bench.txt` and check the loaded mod count, starting tick, pawns, batch sizes and completion. Treat single-run timing differences as estimates.
-
-## Measurements during the overhaul
-
-Each launch began with a copy of the same vanilla colony at tick 95. It still had 68 map pawns, including three colonists, at the end of warmup. The benchmark harness was active in every launch. These are medians across eight batches covering 24,000 simulation ticks per launch. Allocation counts cover the simulation thread. Rendering and audio costs are outside this test.
-
-| Enabled alongside the benchmark | ms per tick | Managed bytes per tick |
-| --- | ---: | ---: |
-| Vanilla game | 0.163 | 1,512 |
-| Harmony | 0.170 | 1,538 |
-| Harmony and Core pilot c0dabf8 | 0.198 | 1,542 |
-| Harmony and reworked Core, run 1 | 0.159 | 1,528 |
-| Harmony and reworked Core, run 2 | 0.150 | 1,500 |
-
-The quiet-colony runs show no clear penalty for Core at this scale. Timing varies across launches and part of the pilot comparison overlapped a build. Avoid inferring a speedup over vanilla.
-
-In a separate geometry probe, a radius-seven preview went from 1,480 to zero managed bytes per call and from 51.8 to 35.5 microseconds per call over 2,500 measurements per implementation. This measures cell selection before drawing. Building the spell tray used 72 to 81 percent fewer managed bytes across the Cleric, Wizard and Sorcerer probes.
-
-The live raid comparison used Core in both runs. After 180 warmup ticks, seven batches of 180 ticks produced these results.
-
-| Armies | Median ms per tick | Mean ms per tick | Median managed bytes per tick |
-| --- | ---: | ---: | ---: |
-| 30 ordinary defenders, 100 ordinary attackers | 5.136 | 7.532 | 24,449 |
-| 30 level-11 defenders, 20 level-11 and 80 ordinary attackers | 11.126 | 10.004 | 83,093 |
-
-The ordinary defenders were all down or dead by the end of the third measured batch. The classed defenders were still fighting at the end of the seventh. The first two measured batches averaged 12.25 and 11.82 ms per tick respectively. The full-run difference includes the cost of continuing combat. Profile a fixed population with identical targets and controlled damage before assigning that difference to class logic.

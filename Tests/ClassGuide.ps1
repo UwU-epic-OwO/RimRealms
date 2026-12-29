@@ -1,4 +1,4 @@
-# Run with pwsh -File Tests/ClassGuide.ps1 in a fresh process.
+# Run in a fresh pwsh process. Use -VerifyOnly to compare without writing.
 param([switch]$VerifyOnly)
 $ErrorActionPreference = 'Stop'
 $source = Join-Path $PSScriptRoot '../Source'
@@ -76,6 +76,7 @@ Write-GuideLine 'Choose a class for a colonist to start at level 1 for free. The
 Write-GuideLine
 Write-GuideLine 'A **rank** counts levels in one class. Fighter 5 / Wizard 3 is character level 8. Read both class tables to those ranks and add the chosen subclass rows. Choose a subclass at rank 3. For each **choose one** entry, only the selected option applies.'
 Write-GuideLine
+Write-GuideLine '- **Battle Smith** requires Biotech. Artificers can choose Alchemist, Armorer or Artillerist with Core alone.'
 Write-GuideLine '- **Active** powers use colony commands. Ranges show values at unlock and at class rank 20. Reactions trigger automatically.'
 Write-GuideLine '- **Feats** can be retrained in Class features while undrafted after 60 seconds outside combat. You can take each feat once. Choose an epic boon at class rank 19.'
 Write-GuideLine '- The spellbook lists the spells your classes and subclasses can learn. An unlocked class feature may still need a prepared spell, an eligible target or a charge.'
@@ -337,5 +338,14 @@ foreach ($path in $paths) {
     if (($ranks -join ',') -ne (1..20 -join ',')) { throw "Incomplete ranks for $path" }
 }
 $target = Join-Path $PSScriptRoot '../CLASS_GUIDE.md'
-if(!$VerifyOnly){[IO.File]::WriteAllText($target,($lines -join "`n")+"`n")}
-"Generated $($paths.Count) classes, $subCount subclasses, $decisionCount decisions and $featureCount catalog features ($reservedCount reserved)."
+$contents = ($lines -join "`n")+"`n"
+if ($VerifyOnly) {
+    if (![IO.File]::Exists($target) -or ![string]::Equals([IO.File]::ReadAllText($target).ReplaceLineEndings("`n"),$contents,[StringComparison]::Ordinal)) {
+        throw 'CLASS_GUIDE.md is missing or stale. Run pwsh -File Tests/ClassGuide.ps1 to regenerate it.'
+    }
+    $action = 'Verified'
+} else {
+    [IO.File]::WriteAllText($target,$contents)
+    $action = 'Generated'
+}
+"$action $($paths.Count) classes, $subCount subclasses, $decisionCount decisions and $featureCount catalog features ($reservedCount reserved)."

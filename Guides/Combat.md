@@ -74,7 +74,7 @@ Choose **Experimental body HP for new colonies** before starting a colony. The s
 
 Both models use the same [vitality calculation](Characters.md#base-damage-resistance), including Constitution and feats. Power Word thresholds count the bonus once. Transformed bodies keep their separate pools.
 
-**Upgrading to v0.4.6** restores the experimental model for saves that still have the opt-in flag. Saves without it use standard reduction, including colonies resaved while the option was absent. To recover a lost flag, use a backup that still has it.
+Saves with the opt-in flag retain the experimental model. Saves without it use standard reduction, including colonies resaved while the option was absent. To recover a lost flag, use a backup that still has it.
 
 When rebuilding a class or losing levels, wounds scale to preserve the injured fraction of each remaining part, allowing for rounding. A limb at 80% damage stays roughly 80% damaged. Lost limbs stay lost. Back up before changing health mods, which may also adjust healing or maximum HP.
 
@@ -194,7 +194,7 @@ These changes follow existing class levels. Previously spent resources keep thei
 
 ## Hostile adventurers
 
-**Core 0.5.0 preview.** Full casters cost more raid points and take roughly one in three specialist slots. Enemy support casters can heal without a visible foe. Eligible Clerics and Druids can spend a spell slot and 300 carried silver on **Revivify**. They use their own supplies.
+Full casters cost more raid points and take roughly one in three specialist slots. Enemy support casters can heal without a visible foe. Eligible Clerics and Druids can spend a spell slot and 300 carried silver on **Revivify**. They use their own supplies.
 
 Scout with **Know Your Enemy**, **Clairvoyance**, **Arcane Eye**, **Scrying** or **Legend Lore**, then select the target → **Attributes → Class details** to inspect subclasses, feats and prepared spells.
 

@@ -2,7 +2,7 @@
 
 [Class guide and individual effects](../CLASS_GUIDE.md#feats-and-epic-boons) · [Choice tests](../Tests/Choices.ps1)
 
-This pass covers **54 named feats** including the ten origin choices, **12 epic boons** and **10 fighting styles**. The separate two-point improvement remains available. Every catalog entry has an effect. A **Revisit** label in the class guide identifies a working adaptation whose mechanics should change when its supporting system is ready.
+A **Revisit** label in the class guide identifies a working adaptation whose mechanics should change when its supporting system is ready.
 
 ## Making choices
 
@@ -38,8 +38,8 @@ Durable improves natural healing and immunity gain. The field Hit Dice pool is r
 | Equipment | Dual Wielder and Two-Weapon Fighting work with one melee weapon. Crossbow Expert covers guns. Thrown Weapon Fighting recognizes common weapon names and tags. Shield Master and Protection require a usable physical VEF off-hand shield. Interception accepts that shield or a weapon. Armor tiers use mass. | Add offhand, reload, shield and armor integration where mods expose it. Keep other pawns free to equip the same gear. |
 | Control and reach | Grappler prevents walking while the attacker stays adjacent and unarmed. Polearm Master reacts to entry and Sentinel stops movement on damaging opportunity hits. Weapon Master unlocks the shared mastery menu and adds damage. | Add weapon-specific reach and a dedicated benefit for characters who already know mastery. |
 | Outcome changes | Combat Prowess doubles a weapon hit and bypasses armor on a cooldown. Fate can rescue a failed save. | Intercept a genuine miss once a compatible hook exists. |
-| Colony work | Chef improves foraging and cooking safety. | Consider special meals when the colony crafting pass begins. |
+| Colony work | Chef improves foraging and cooking safety. | Evaluate special meals alongside existing crafting and food safety rules. |
 
 ## Verification
 
-The progression suite covers 70 subclass paths. The selection suite replays every feat and boon, all origin choices and a multiclass build with five different styles. The in-game probes cover selected hit, guard, reveal, treatment and save behaviors. The isolated choice save exercises the planner, constrained points, duplicate checks and reload. This is not an exhaustive mod compatibility or combat balance test.
+Run the [progression suite](../Tests/Progression.ps1) against the current subclass catalog. The selection suite replays every feat and boon, all origin choices and a multiclass build with five different styles. The in-game probes cover selected hit, guard, reveal, treatment and save behaviors. The isolated choice save exercises the planner, constrained points, duplicate checks and reload. This is not an exhaustive mod compatibility or combat balance test.

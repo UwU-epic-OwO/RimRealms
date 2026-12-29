@@ -142,7 +142,7 @@ namespace RimDND
             return true;
         }
         public string Pack(){
-            // Keep the original 12-column format when no new class is present.
+            // Only Artificer levels require the wider version 6 packet.
             bool expanded=Rank(Artificer)>0;
             int width=expanded?ClassCount:12;
             string data=string.Join("|","3",XP,string.Join(",",levels.Select(v=>(int)v)),Style,
@@ -303,7 +303,7 @@ namespace RimDND
             },()=>{
                 foreach(var pair in trainingFactors)factors[pair.Key]=Factor(pair.Key)*pair.Value;
             });
-            // Internal vitality is converted to one damage factor in OriginComp.UnifiedIncomingDamageFactor.
+            // OriginComp applies vitality separately through damage reduction or body health.
             foreach(string key in new[]{"MeleeCooldownFactor","RangedCooldownFactor"}) factors[key]=Factor(key)/Attacks;
         }
         // Use the same ordered sources for the cache and the inspection panel.

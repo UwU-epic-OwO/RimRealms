@@ -6,7 +6,8 @@ using Verse;
 
 namespace RimDND;
 
-// Smoke builds only. Use an isolated autostart colony with -rrguide and optionally -rrchinese.
+// Run -rrguide alone on a disposable autostart colony. For Simplified Chinese,
+// set the profile language and add -rrchinese to verify it.
 public sealed class GuideChecks : GameComponent
 {
     public GuideChecks(Game game) {}

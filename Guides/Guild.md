@@ -2,7 +2,7 @@
 
 [简体中文](Guild.zh-Hans.md) · [Player guides](README.md) · [Plan your party](Characters.md#build-plans)
 
-**Core 0.5.0 preview on main.** No Bestiary, Ancestries or DLC required. In game, open **RimRealms guide** and search for “guild”.
+No Bestiary, Ancestries or DLC required. In game, open **RimRealms guide** and search for “guild”.
 
 ## Your first contract
 
@@ -18,7 +18,7 @@
 
 | Job | What to watch for |
 | --- | --- |
-| Road patrol | A repeatable fight against a Rogue and Fighter. Pays silver and XP without an item choice. |
+| Road patrol | A repeatable fight against a Rogue and Fighter. Check the posted rewards before accepting. Older offers keep their original terms. |
 | The toll at Greymaw Pass | Beat the Ranger within two hours of arrival for the bonus. |
 | The Ash Archivist · 10 reputation | A Wizard, Paladin and Rogue guard the site. Rescue the clerk before returning home. |
 | The second funeral · 20 reputation | Read the entrance clue. The lich returns after two hours, even without a corpse. Break through the plasteel wall and destroy the phylactery to finish the fight. |

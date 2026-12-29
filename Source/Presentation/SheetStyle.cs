@@ -32,7 +32,6 @@ internal sealed class SheetStyle
         if(asset!=null) artwork=ContentFinder<Texture2D>.Get("RimDND/"+asset);
     }
 
-    // Future class themes can resolve here without changing how the sheet lays out stats.
     internal static SheetStyle For(SheetTheme theme) => theme switch
     {
         SheetTheme.Moonrise=>Moon, SheetTheme.Ember=>Fire,

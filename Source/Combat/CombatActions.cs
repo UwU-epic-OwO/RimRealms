@@ -55,7 +55,7 @@ public sealed partial class OriginComp
     internal bool Reserve(string id)=>Delegated?delegateLevel<3:StoredReserve(id);
     internal bool StoredReserve(string id)=>reserves!=null && reserves.TryGetValue(id,out bool r)?r:id is "shield" or "armor";
     internal void SetReserve(string id,bool value)=>(reserves??=new())[id]=value;
-    // The player policy gate lives here. A future raider controller can supply its own orders.
+    // Personal policies and Delegate share this check. Raiders decide in TickHostileAdventurer.
     internal bool CanAutomate=>!LostTraining && CanCommandHero && !pausedAutomation && Caster.Drafted && (Ready || !Active && HeritageReady) && Caster.stances?.stunner?.Stunned!=true;
     internal bool Auto(string id,int minimum=1,bool last=false){
         if(Delegated && DelegateReaction(id,minimum,last,delegateLevel))return CanAutomate;

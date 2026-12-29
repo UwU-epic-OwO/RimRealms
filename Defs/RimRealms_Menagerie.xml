@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- The golems, faerie dragon and rust monster live in RimRealms_Creatures.
-       Only spell classification and the sheet are supplied here. -->
+  <!-- RimRealms_Creatures.xml covers the golems, faerie dragon and rust monster.
+       These profiles also control healing and form eligibility. MenagerieForms handles borrowed powers. -->
   <RimDND.CreatureProfileDef>
     <defName>RR_Profile_DND_AnimatedDiningChair</defName>
     <packageId>mooloh.dndmenagerie</packageId>

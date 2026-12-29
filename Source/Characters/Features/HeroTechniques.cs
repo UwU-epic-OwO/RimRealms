@@ -8,7 +8,7 @@ namespace RimDND;
 
 public sealed partial class OriginComp
 {
-    // Each deadline covers 3 seconds of activity and 3 seconds of recovery.
+    // Defense, Step and Shift each run for 3 seconds, then recover for 3 seconds.
     int defenseReady,stepReady,shiftReady,indomitableUntil,sneakReady,frenzyReady;
     bool retreat;
     int lastTechniqueTick;

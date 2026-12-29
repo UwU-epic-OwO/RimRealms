@@ -6,8 +6,6 @@
 
 **RimWorld 1.7** · Core requires Harmony and no DLC. Install only the mods you want with their own dependencies. The integrations below come with Core. Ancestries and Bestiary add content separately.
 
-**[Core v0.4.7](https://github.com/UwU-epic-OwO/RimRealms/releases/tag/v0.4.7)** includes the race powers, Ratkin voices and inventory integration below. Check the version of your own download. Experimental and partial integrations are marked separately.
-
 <a id="optional-mod-support-in-core"></a>
 
 ## Combat and equipment
@@ -15,13 +13,11 @@
 | Mod | What works | Limits and setup |
 | --- | --- | --- |
 | [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077) | Loads Core’s gameplay patches. | **Required.** Load before RimWorld Core. |
-| [Vanilla Expanded Framework (VEF)](https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013) | Detects physical shields and energy bubbles. Shield Master and Protection can use a physical off-hand shield. | Optional since v0.3.2. Load before RimRealms. A bubble does not count as a physical shield. |
-| [Combat Extended (CE)](https://steamcommunity.com/sharedfiles/filedetails/?id=2890901044) | Quick Toss uses CE ballistics. Precision Attack recognizes firearms. War Priest checks ammo. Champion uses CE melee criticals. Mage Armor uses CE plate values. Includes wound infection checks. | **Experimental.** Keep default vitality-based damage reduction. CE handles ammo and projectiles. In 0.5.0, load the gun before checking [rune damage](Guild.md#bring-magic-home). |
-| [Nice Health Tab](https://steamcommunity.com/sharedfiles/filedetails/?id=3328729902) | **0.5.0 preview.** Keeps the Core effects panel visible inside the medical column. | [Checked in both languages](../Design/CoreReleaseChecks.md#v050-health-tab-compatibility) without VEF. |
+| [Vanilla Expanded Framework (VEF)](https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013) | Detects physical shields and energy bubbles. Shield Master and Protection can use a physical off-hand shield. | Optional. Load before RimRealms. A bubble does not count as a physical shield. |
+| [Combat Extended (CE)](https://steamcommunity.com/sharedfiles/filedetails/?id=2890901044) | Quick Toss uses CE ballistics. Precision Attack recognizes firearms. War Priest checks ammo. Champion uses CE melee criticals. Mage Armor uses CE plate values. Includes wound infection checks. | **Experimental.** Keep default vitality-based damage reduction. CE handles ammo and projectiles. Load the gun before checking [rune damage](Guild.md#bring-magic-home). |
+| [Nice Health Tab](https://steamcommunity.com/sharedfiles/filedetails/?id=3328729902) | Keeps the Core effects panel visible inside the medical column. | [Checked in both languages](../Design/CoreReleaseChecks.md#health-tab-compatibility) without VEF. |
 | [RPG Style Inventory Revamped](https://steamcommunity.com/sharedfiles/filedetails/?id=2478833213) | The gear tab includes Mage Armor in its overall armor readout. | Display only. Disabled when CE is active. |
 | [Giddy-Up 2 Continued](https://steamcommunity.com/sharedfiles/filedetails/?id=3674332861) | Ride a summoned Faithful Steed. Eligible mounts follow through Misty Step and Arcane Gate. [Skywyrm controls](#riding-dragons). | Mount eligibility and restricted areas follow Giddy-Up settings. |
-
-**Using Tasty Armory?** Load CE first. The High Medieval arming sword passed the Bladesong check. The pack also logged a separate headscarf patch error. [Test notes](../Design/SubclassBacklog.md)
 
 ![Dragonborn Paladin summoning and riding a Faithful Steed](../Design/Workshop/Compatibility/Faithful-Steed.gif)
 
@@ -136,7 +132,7 @@ Check injuries in **Creature**. A grounded Skywyrm can still carry a rider if Gi
 
 **Can I add Core mid-save?** Yes. Back up first. Load Harmony → RimWorld and active DLC → optional frameworks → Core → optional packs. Restart, check **Attributes**, save under a new name and reload. Existing skills, passions and backstories stay intact. Ability scores can affect stats immediately. Restore the original backup to uninstall.
 
-**Older colony?** v0.4.6 restores [experimental body HP](Combat.md#experimental-health) for saves that retained the option. Saves without the flag use vitality-based damage reduction. Choose the model when starting a new colony. Older saves can opt into combat and illness saves in **World rules**. Spell saves work independently. Updating in place preserves the original RimDND package ID and save keys.
+**Older colony?** Saves that retained the option use [experimental body HP](Combat.md#experimental-health). Saves without the flag use vitality-based damage reduction. Choose the model when starting a new colony. Older saves can opt into combat and illness saves in **World rules**. Spell saves work independently. Updating in place preserves the original RimDND package ID and save keys.
 
 **Which packs do I need?** [Ancestries](Ancestries.md) adds inheritable xenotypes and requires Biotech. [Bestiary](Bestiary.md) adds creatures and encounters without DLC. Keep packs enabled once their content enters the save. Update older Bestiary builds alongside Core.
 

@@ -2,12 +2,11 @@ using System;
 
 namespace RimDND;
 
-// 2024 advancement thresholds and monster XP. The combat power anchors are RimDND tuning.
+// 2024 advancement thresholds and monster XP. RimRealms maps combat power to challenge ratings.
 public static class Experience
 {
     public const int Combat=50;
-    // Ten qualifying hours at the existing 250-tick cadence. Scale the
-    // payment too so a pawn who only works half a day still benefits.
+    // At 250 ticks per check, ten qualifying hours earn the daily work allowance.
     public const int ChecksToCap=100;
     public static int WorkRate(int level)=>level is <1 or >=20?0:Math.Max(level+1,2*(level-1));
     public static int WorkCap(int level)=>ChecksToCap*WorkRate(level);

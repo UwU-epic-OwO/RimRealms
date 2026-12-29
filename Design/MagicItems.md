@@ -4,7 +4,7 @@
 
 ## The test for a new item
 
-The [Phase 3 proposal](MagicIndustry.md#studying-recovered-items) gives ten existing treasures repeatable recipes. Study preserves the original. Six recipes consume arcane components and four use ordinary materials alone. [Revised contracts](MagicIndustry.md#proposed-contracts) supply both materials and ready-to-use items. Preserve the original effects, paid extraction and uncraftable Scroll of Disenchantment. The implementation notes below describe the shipped systems.
+[Study and crafting](IndustryChecks.md) must preserve the original example. Cross-check [Guild rewards](GuildQuests.md) against discovery prerequisites and supply orders. Preserve paid rune extraction and the uncraftable Scroll of Disenchantment.
 
 Ask what the colony can do with the item that a larger workforce still could not do. Then count the extra actions the player will take over a quadrum. An item that saves a pawn an hour by asking the player to repeat a command every day needs another design pass.
 
@@ -33,7 +33,7 @@ Guild chests and non-patrol contract rewards use the same item factory. Placeabl
 
 ## Equipment enchantments
 
-**Phase 3 proposal.** See [weapon tuning and enchantments](ArtificerTuning.md#enchantment-interactions) for how a paid adjustment could coexist with the two current slots. The rules below describe existing equipment.
+Keep [paid tuning](IndustryChecks.md#character-and-equipment-checks) separate from both enchantment slots. Test service expiry, extraction and replacement in either order.
 
 A favorite weapon or piece of apparel can hold one special effect and one enhancement from +1 to +3. Select loose equipment and choose Enchant, or target an item or its wearer with a rune. A pawn retrieves the reagent and spends 180 ticks applying it. A worn item stays on its owner. An occupied slot must be emptied first. Select a scroll of disenchantment and choose the slot to recover. One successful extraction consumes one scroll and returns one reusable rune. A ward's remaining recharge follows its rune.
 
@@ -50,7 +50,7 @@ The original equipment keeps its identity, damage definitions, quality, durabili
 - The cap covers direct ranged rune damage. Melee retains the rune's listed flat damage. The separate +1 to +3 enhancement affects physical damage first. A killing blow needs no extra wound. Flame Tongue ignition and Disruption execution each get at most one attempt per target every 60 ticks, shared across attackers. The timer starts on the attempt and resets on load. Delayed burning and executions are outside the direct damage cap.
 - Warning can only predict queued enemy raids within three game hours. A successful raid also wakes sleepers. Oathbow automatically marks the first hostile it injures. A different enemy cannot replace a living target on the same map during the 30-second oath.
 - Glamoured adds one point of pawn beauty per wearer, even without a model or with another apparel renderer. Additional pieces do not stack. It can also borrow a stored garment's graphic on the same layer. Losing the model ends the disguise. Cast-Off can shed unlocked gear immediately and does so automatically when burning. Feather Fall reduces crushing injuries. Freedom helps with restraint, snow and passable terrain, without enabling travel through walls.
-- Guild postings offer a selection by contract, and each crypt reserves one chest for the rune pool. Keep ordinary runes class-independent when adding [Artificer crafting in Phase 3](Phase3Status.md).
+- Guild postings offer a selection by contract, and each crypt reserves one chest for the rune pool. Keep ordinary runes usable without a class.
 
 ### Balancing weapon runes
 
@@ -68,7 +68,7 @@ Use Flame Tongue as the baseline for reliable direct damage. Trade some damage f
 | Wounding | 10% | 20% | 8 | Creates a separate bleeding injury |
 | Oathbow | 30% | 60% | 18 | Force damage against the marked enemy only |
 
-Wounding puts pressure on the victim during the fight. Only the extra injury has a bleed coefficient of 0.12 per severity, twice the vanilla cut value of 0.06. Leave the original hit, unrelated injuries, bloodless anatomy and normal tending rules alone. Natural healing works. Old saves keep the same injury class and definition. The same-pawn comparison measured 0.353 versus 0.176 in vanilla and 0.551 versus 0.276 in CE. Tending the extra wound stopped only its bleeding. Actual blood loss depends on the body part and other game modifiers. Do not count delayed blood loss as direct damage.
+Wounding puts pressure on the victim during the fight. Only the extra injury has a bleed coefficient of 0.12 per severity, twice the vanilla cut value of 0.06. Leave the original hit, unrelated injuries, bloodless anatomy and normal tending rules alone. Natural healing works. Old saves keep the same injury class and definition. Compare the bleeding on the same pawn under both rulesets. Tending the extra wound should stop only its bleeding. Actual blood loss depends on the body part and other game modifiers. Do not count delayed blood loss as direct damage.
 
 ### Regression sequence
 
@@ -94,29 +94,8 @@ The dragon hunt pits twelve shooters against twelve 12-year-old wild fire skywyr
 
 Compare CE magazine expenditure times pellet count against launches. Check the rate independently from the rune and configured burst and sum the capped bonus for every eligible impact. For the unconditional runes in these tests, every eligible impact must produce one typed damage event and the requested amount must match the sum. Report final bonus damage divided by all physical damage from the same shots, including killing blows. This measures the direct contribution in one fight. It excludes delayed fire, melee and any change to future shots caused by earlier kills. Do not compare raw damage totals from different fights as a DPS measure.
 
-### Dragon Slayer field check
+### Combat Extended suppression checks
 
-In the first 1,080-tick hunt with the specialist rates, all 137 eligible ranged hits on wild fire skywyrms produced the expected force damage event. The direct contribution is lower than the listed rate where a hit reached the ceiling, a target died or defenses reduced the extra damage. These results cover the Core skywyrm race. External dragons depend on their creature profiles.
+Check both firing lines and every occupied cell after setup. A blocked region can break CE cover searches during otherwise normal combat. `ExtendedSuppressionGuards` declines off-map smoke requests and invalid cover searches. The `-rrplain` probe checks a rock cell and invokes both methods on a despawned fighter. Verify the separate Suppressability modifier on a classed pawn.
 
-| Combat | Weapon | Eligible impacts | Physical | Extra force dealt | Increase |
-| --- | --- | ---: | ---: | ---: | ---: |
-| Vanilla | Assault rifle | 63 | 959.06 | 462.01 | 48.17% |
-| Vanilla | Bolt-action rifle | 22 | 519.00 | 453.00 | 87.28% |
-| CE | AKM | 38 | 1,031.67 | 511.18 | 49.55% |
-| CE | Bolt-action rifle | 14 | 396.08 | 336.09 | 84.86% |
-
-### Suppression regression
-
-On RimWorld 1.7.5041 the initial USAS-12 probe checked an 8 by 8 area around (150, 97), then placed its west firing line at x = 145. The last pawn spawned on the industrial component deposit at (145, 102). CE's cover search tried to read neighbors of a missing region. A trace before and immediately after spawning identified the same blocked cell. No movement or spell was required to reproduce it. Discard those earlier stress measurements.
-
-The firing field now includes both lines and every row. Check each position after the preparation ticks and check all pawns again before starting combat. The corrected unenchanted control completed with 1,170 pellets and more than 300 cover searches before enabling the compatibility guards.
-
-In normal play, `ExtendedSuppressionGuards` declines smoke requests for off-map pawns and pawns without the suppression component. It declines cover searches without a valid passable region. The `-rrplain` probe checks a rock cell and invokes both CE methods on a despawned fighter after the battle. The guards leave CE's suppression calculation, target selection and smoke jobs intact.
-
-### CE hunkering diagnostic
-
-The mixed minigun and chain shotgun fight logged one “hunkering without suppression” error and the enchanted USAS-12 fight logged two. The same stack occurred without RimRealms. On RimWorld 1.7.5041 with CE 17.8.0.0, stage two lines of twelve pawns ten cells apart, give them miniguns and chain shotguns with buckshot and issue one attack order per pawn. Let CE run its own tactical jobs. The timing is intermittent. Repeated volleys produced a downed pawn with zero suppression, a false suppression flag and 75 hunker ticks at game tick 1054. Its next rare tick at 1055 triggered the error. The diagnostic observer only read the fields. A replay of that save with just Core, Harmony and CE reproduced the error on the same pawn.
-
-In this CE build, `CompSuppressable.AddSuppression` clears the amount and flag when the pawn cannot react, including while downed. It leaves `ticksHunkered` until the component interval update. The tactical manager can run first. `TryGiveTacticalJobs` reads `IsHunkering` before checking `Downed`. A timer between 1 and 239 with the flag clear triggers CE's own error and recovery. Look for this stack separately from invalid cover cells. The original Guild fights lacked per-pawn traces, so the exact transition in each of those fights is unknown.
-
-The Guild build tested here predates the Phase 1 Suppressability stat part on main (2a9ff17). That modifier changes the amount on the reactive path. CE returns before reading the stat in the downed case. When integrating main, preserve both the Phase 1 stat part and the Guild cover and smoke guards. Both branches currently define `Source/Compatibility/ExtendedSuppression.cs`. Recheck classed pawns after integration. Do not suppress the CE log or reset valid suppression to handle this diagnostic.
+If CE reports “hunkering without suppression”, repeat with just RimWorld, Harmony and CE. Stage opposing lines of twelve pawns ten cells apart using miniguns and chain shotguns with buckshot. Issue one attack order per pawn and let CE manage tactical jobs. Trace downing, the suppression flag and the remaining hunker timer. CE 17.8.0.0 can clear suppression before a downed pawn's hunker timer expires. Keep the diagnostic visible and preserve valid suppression.

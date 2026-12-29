@@ -38,7 +38,7 @@ public sealed partial class OriginComp
         public override bool GroupsWith(Gizmo other)=>other is TrayCommand t && key==t.key;
     }
 
-    // Action readiness changes every tick. The set of tray buttons only changes on learning.
+    // Cache tray categories by build, heritage and form. Resolve action readiness on demand.
     (Progression build,int level,int techniques,string heritage,bool shifted,bool breath) trayKey;
     TrayKind[] trayKinds;
     internal IEnumerable<Gizmo> TrayGizmos()

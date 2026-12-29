@@ -8,8 +8,7 @@ namespace RimDND;
 
 public sealed partial class ClassWindow
 {
-    // This view never writes to Progression. The smoke test supplies additional rows
-    // through the same layout without adding playable classes to the release.
+    // Build the comparison from the class catalog without changing the pawn's progression.
     internal sealed class PathRow
     {
         internal string name;
@@ -62,7 +61,7 @@ public sealed partial class ClassWindow
             (Registry.Affected.FirstOrDefault(s=>s.defName==p.Key)?.LabelCap.ToString()??p.Key)+" "+p.Value.ToString("+0;-0;0")+"%"));
     }
     static int ClassIcon(PathClass c)=>16+(int)c;
-    // The original four emblems follow the catalog, in persisted class order.
+    // Rows follow saved class IDs. Columns cover the first four subclass options in catalog order.
     static readonly int[,] branchArt={
         {2,0,14,1},{4,14,6,11},{10,20,8,30},{13,9,14,10},
         {28,6,25,0},{8,5,11,9},{28,25,12,22},{4,2,21,10},

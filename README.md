@@ -8,7 +8,7 @@
 
 What if your RimWorld colony was also your D&D party? Give your cook a spellbook, send a Druid to hold the door in bear form, and keep an eye out for raiders who brought their own Cleric.
 
-**[GitHub release v0.4.7](https://github.com/UwU-epic-OwO/RimRealms/releases/tag/v0.4.7) · RimWorld 1.7** [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979) · English and Simplified Chinese. Core requires [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077). [Vanilla Expanded Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013) is optional starting with v0.3.2. No DLC required.
+**[Latest GitHub release](https://github.com/UwU-epic-OwO/RimRealms/releases/latest) · RimWorld 1.7** [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979) · English and Simplified Chinese. Core requires [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077). [Vanilla Expanded Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013) is optional. No DLC required.
 
 [![Time Stop suspends spells and rifle fire until the caster finishes circling the raiders](Design/Workshop/Showcase/Time-Stop.gif)](https://github.com/UwU-epic-OwO/RimRealms/releases/latest)
 
@@ -18,7 +18,7 @@ What if your RimWorld colony was also your D&D party? Give your cook a spellbook
 
 **Playing with other mods?** Core infers bonuses from modded backstories and animal stats. The [compatibility tables](Guides/Compatibility.md) list dedicated integrations, including [race powers](Guides/Compatibility.md#race-powers), [creatures](Guides/Compatibility.md#dragons-and-monster-packs) and [combat equipment](Guides/Compatibility.md#combat-and-equipment).
 
-## Core 0.5.0 preview on main
+## Build plans and Guild contracts
 
 **One plan for a whole shift.** Select one or more workers → **Assign build** → choose a saved colony preset. The first level is free. The plan waits for earned XP after that. [Make a preset](Guides/Characters.md#build-plans)
 
@@ -32,10 +32,9 @@ These features are in the development build. Check the [published downloads](htt
 
 ## Returning to a colony?
 
-| What changed in 0.4.x | Where to look |
+| Colony settings and rules | Where to look |
 | --- | --- |
-| v0.4.7 adds manual targeting for downed pawns, scenery and open ground. Spell fires follow local flammability. Action Surge grants six seconds of self haste. | [Targeting rules](Design/TargetingRules.md) · [Polish pass](Design/PolishPass.md) |
-| Constitution now contributes vitality per level. Experimental body HP returned in v0.4.6 for saves with the opt-in flag. | [Read the sheet](Guides/Characters.md#base-damage-resistance) · [Check your save](Guides/Combat.md#experimental-health) |
+| Constitution contributes vitality per level. Experimental body HP requires the opt-in flag. | [Read the sheet](Guides/Characters.md#base-damage-resistance) · [Check your save](Guides/Combat.md#experimental-health) |
 | Enemies can cast Power Word Kill by default. Lower the hostile cap to rank 6 to exclude it. | [Raid settings](Guides/Combat.md#adjusting-raid-difficulty) |
 | Class levels affect pawn value. Disabling classes for colony slaves permanently clears their class progress. | [Recruitment and wealth](Guides/Characters.md#recruitment-and-colony-wealth) |
 | Choose cantrips per class. Automatic casting preserves concentration. | [Spellbook](Guides/Casting.md#spellbook-and-resource-recovery) · [Targeting](Guides/Casting.md#casting-and-rituals) |
@@ -43,7 +42,7 @@ These features are in the development build. Check the [published downloads](htt
 ## Your first colony
 
 1. **Install Core.** Back up your save and follow the [manual installation instructions](Guides/Development.md#manual-installation). Load Harmony, RimWorld Core, then RimRealms. Restart the game.
-2. **Choose a class.** Select a colonist on the map and click **Choose class**. Your first level is free. Work and combat earn XP. Mix 12 classes across 20 levels. Choose from [70 subclasses](CLASS_GUIDE.md).
+2. **Choose a class.** Select a colonist on the map and click **Choose class**. Your first level is free. Work and combat earn XP. Combine [classes and subclasses](CLASS_GUIDE.md) across 20 levels.
 3. **Prepare for a raid.** Choose spells while undrafted. In battle, open **Martial**, **Spells** or **Reactions** beside Draft. Right-click a supported ability to set when it fires automatically.
 
 | Explore Core | What you'll find |

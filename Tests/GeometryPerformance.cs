@@ -95,7 +95,7 @@ public sealed partial class OriginComp
                 c.ResetPreparation();
             }
             check(party.All(c=>Idle(c) && c.Active && c.build.Level==20) &&
-                paths.All(path=>party.Any(c=>c.build.Rank(path)==20)),"Twenty level 20 colonists across all twelve classes");
+                paths.All(path=>party.Any(c=>c.build.Rank(path)==20)),$"{count} level 20 colonists across all {paths.Length} classes");
             Measure("idle-classed",ticks*count,TickBatch);
             check(party.All(Idle) && clock.TicksGame-initial==2*(batches+1)*ticks,"Classed cohort stayed idle through every interval");
             var expected=LegacyDisc(map,center);

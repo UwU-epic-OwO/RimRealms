@@ -21,11 +21,11 @@ The [VEF wiki](https://github.com/Vanilla-Expanded/VanillaExpandedFramework/wiki
 
 1. **Use monster metadata when available.** The installed VEF source includes `MonsterAttributeDef` for traits, ability and weapon grants, as well as `CompProperties_MonsterTelegraph` for attack warnings. Check a dragon pack for existing breath weapons, stat factors and telegraphs before adding equivalents. A monster trait's power level is not a challenge rating. Keep the six ability scores and class levels separate.
 2. **Keep current casting and learn from the targeting tools.** VEF exposes multiple targets, range modifiers, warmup effects and cast jobs. RimRealms already owns preparation, metamagic, rolling resources, saves, approach jobs, reactions and weapon weaving. A second ability manager would need to synchronize all of those. Test VEF-granted abilities on summons with their original cooldowns before deciding on a tray adapter.
-3. **Check non-weapon attacks.** Several RimRealms hit and burst checks rely on `DamageInfo.Weapon` or `PrimaryVerb`. Test actual race, apparel and hediff attacks for missing or duplicate riders. The authors of [MVCF](https://github.com/Vanilla-Expanded/VanillaExpandedFramework/wiki/Multi-Verb-Combat-Framework) recommend native AbilityDefs where possible. MVCF loaded but reported zero patches in this profile.
+3. **Check non-weapon attacks.** Several RimRealms hit and burst checks rely on `DamageInfo.Weapon` or `PrimaryVerb`. Test actual race, apparel and hediff attacks for missing or duplicate riders. The authors of [MVCF](https://github.com/Vanilla-Expanded/VanillaExpandedFramework/wiki/Multi-Verb-Combat-Framework) recommend native AbilityDefs where possible.
 
 ## Repeating the test
 
-Use `Build.ps1 -Smoke` only in an isolated test installation and profile. Enable the four mods above in order. The probe checks assembly versions and logs patch owners.
+Use `Build.ps1 -Smoke` only in an isolated test installation and profile. Test Harmony, RimWorld Core, VEF and RimRealms in that order. Repeat applicable checks without VEF. The probe checks assembly versions and logs patch owners.
 
 - Temporary HP — run `-rimdndclass -rrframeworks -rrbubble`, then load BubbleCheck with the same flags and `-rimdndreload`.
 - Steel plate comparison — `-rimdndclass -rrframeworks -rrplate`.

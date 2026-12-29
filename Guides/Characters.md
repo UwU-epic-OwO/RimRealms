@@ -38,7 +38,7 @@ Open **RimRealms rules** on that page or **Options → Mod settings → RimRealm
 
 ## Build plans
 
-**Core 0.5.0 preview.** To use a saved colony preset, select one or more workers on the map → **Assign build** → pick the preset. Check the eligible count before clicking. This replaces future plans for matching pawns and turns on auto-level. Existing levels and choices stay intact. Incompatible pawns and recruits with an unresolved rebuild are skipped.
+To use a saved colony preset, select one or more workers on the map → **Assign build** → pick the preset. Check the eligible count before clicking. This replaces future plans for matching pawns and turns on auto-level. Existing levels and choices stay intact. Incompatible pawns and recruits with an unresolved rebuild are skipped.
 
 ![The Assign build command and a shared preset](../Design/Workshop/Showcase/Assign-EN.gif)
 
@@ -56,7 +56,7 @@ Open **RimRealms guide → XP and build plans** for a reminder in game. Try your
 
 Select an eligible humanlike colonist or colony slave on a map and use **Choose class**. The first level is free. Choose training and any class-specific options. Confirm to keep the level permanently. Later levels default to the last class. Use **Change class** to multiclass. A new class gains its own training at rank 3.
 
-- All twelve classes share a 20-level limit. Choose a subclass at class level 3. There are 70 across the twelve classes. See the [weapon comparisons and feedback guide](../Design/CombatFeedback.md) for damage values and how abilities signal a hit. See the [class guide](../CLASS_GUIDE.md) for individual benefits and decisions. Native skills, passions and origins stay intact.
+- All classes share a 20-level limit. Choose a subclass at class level 3. See the [weapon comparisons and feedback guide](../Design/CombatFeedback.md) for damage values and how abilities signal a hit. See the [class guide](../CLASS_GUIDE.md) for individual benefits and decisions. Native skills, passions and origins stay intact.
 - Click a named feature to inspect its effects. **Compare classes** shows independent ranks. Click future classes on the timeline to test a different route. Predictions do not spend XP.
 - All learned proficiency bonuses grow together at character levels 5, 9, 13 and 17. Extra Attack divides melee and ranged cooldowns by the best unlocked multiplier. Multiple classes granting Extra Attack do not multiply it again.
 - Choose a [free origin feat](../Screenshots/OriginFeat.png) with your first class. Existing characters can claim it in **Class features**. A character receives only one across all classes.
@@ -64,7 +64,7 @@ Select an eligible humanlike colonist or colony slave on a map and use **Choose 
 - Open **Class features → [Feats, styles & retraining](../Screenshots/Retraining.png)** to change training, styles, individual feature choices, feats and boons for free while undrafted and out of combat for 60 seconds. You can refund ordinary ASI points and reallocate them on the attribute sheet. Class ranks and subclasses stay fixed.
 - Battle Medic tends one fresh injury using one carried dose allowed by the patient's care policy. Durable improves natural healing. Neither uses Hit Dice. No furniture or special rest job is required.
 - See [all feat effects](../CLASS_GUIDE.md#feats-and-epic-boons) and the [revisit list](../Design/FeatReview.md) for adaptations awaiting further work.
-- In the 0.5.0 preview, qualifying work pays every 250 ticks. Each check earns 2 XP at level 1, 20 at level 11 and 36 at level 19. The daily limit equals 100 checks at your current level. Recent hostile combat grants 50 XP instead, without a daily limit. Defeat XP is also uncapped. Hover the level crest for daily totals and the latest split. The [advancement table](../CLASS_GUIDE.md#experience) reaches level 20 at 355,000 XP. In developer mode use **DEV +level XP** for accelerated testing.
+- Qualifying work pays every 250 ticks. Each check earns 2 XP at level 1, 20 at level 11 and 36 at level 19. The daily limit equals 100 checks at your current level. Recent hostile combat grants 50 XP instead, without a daily limit. Defeat XP is also uncapped. Hover the level crest for daily totals and the latest split. The [advancement table](../CLASS_GUIDE.md#experience) reaches level 20 at 355,000 XP. In developer mode use **DEV +level XP** for accelerated testing.
 - Active powers appear as pawn commands. Wild Shape replaces the visible body, portrait, physical scores and attacks. [Transformation rules and available bodies](../Design/Transformations.md). Most passive features translate directly into vanilla stat modifiers. [Hostile adventurers](Combat.md#hostile-adventurers) can use class powers in eligible raids.
 
 [First class](../Screenshots/ChooseClass.png) · [Subclass](../Screenshots/Subclass.png) · [Maneuver](../Screenshots/Maneuver.png) · [Spend points](../Screenshots/SpendPoints.png) · [Overview](../Screenshots/ClassOverview.png) · [Level 20](../Screenshots/Level20.png) · [Compare classes](../Screenshots/ClassPaths.png)

@@ -6,20 +6,16 @@
 
 **环世界 1.7** · 核心只需要 Harmony，无需 DLC。按需安装下表中的模组及其前置即可。联动功能内置于核心，「族裔」和「怪物图鉴」是可选内容包。
 
-**[核心 v0.4.7](https://github.com/UwU-epic-OwO/RimRealms/releases/tag/v0.4.7)** 已包含下列种族能力、鼠族语音联动及装备栏适配。实验性兼容和部分适配均在表中单独标注。
-
 ## 战斗与装备
 
 | 模组 | 联动内容 | 条件与限制 |
 | --- | --- | --- |
 | [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077) | 加载核心的游戏补丁。 | **必需**，排在游戏本体之前。 |
-| [Vanilla Expanded Framework (VEF)](https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013) | 识别实体盾和能量护盾。盾牌大师与防护战斗风格可使用副手实体盾。 | 从 v0.3.2 起可选，排在 RimRealms 前。能量护盾不能代替实体盾。 |
-| [Combat Extended (CE)](https://steamcommunity.com/sharedfiles/filedetails/?id=2890901044) | 快速投掷使用 CE 弹道，精准攻击识别枪械，战争祭司检查弹药。勇士沿用 CE 近战暴击，法师护甲采用 CE 板甲数值，也支持伤口感染检定。 | **实验性**。建议保留默认活力减伤。弹药和弹道由 CE 处理。0.5.0 中先装弹再查看[符文伤害](Guild.zh-Hans.md#把魔法带回家)。 |
-| [Nice Health Tab](https://steamcommunity.com/sharedfiles/filedetails/?id=3328729902) | **0.5.0 预览。** 在医疗栏内为核心的效果面板保留空间。 | [已核对中英文界面](../Design/CoreReleaseChecks.md#v050-health-tab-compatibility)，无需 VEF。 |
+| [Vanilla Expanded Framework (VEF)](https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013) | 识别实体盾和能量护盾。盾牌大师与防护战斗风格可使用副手实体盾。 | 可选，排在 RimRealms 前。能量护盾不能代替实体盾。 |
+| [Combat Extended (CE)](https://steamcommunity.com/sharedfiles/filedetails/?id=2890901044) | 快速投掷使用 CE 弹道，精准攻击识别枪械，战争祭司检查弹药。勇士沿用 CE 近战暴击，法师护甲采用 CE 板甲数值，也支持伤口感染检定。 | **实验性**。建议保留默认活力减伤。弹药和弹道由 CE 处理。先装弹再查看[符文伤害](Guild.zh-Hans.md#把魔法带回家)。 |
+| [Nice Health Tab](https://steamcommunity.com/sharedfiles/filedetails/?id=3328729902) | 在医疗栏内为核心的效果面板保留空间。 | [已核对中英文界面](../Design/CoreReleaseChecks.md#health-tab-compatibility)，无需 VEF。 |
 | [RPG Style Inventory Revamped](https://steamcommunity.com/sharedfiles/filedetails/?id=2478833213) | 装备栏的综合护甲显示计入法师护甲。 | 只改显示。启用 CE 时关闭此项联动。 |
 | [Giddy-Up 2 Continued](https://steamcommunity.com/sharedfiles/filedetails/?id=3674332861) | 可骑乘召唤的忠诚坐骑。符合条件的坐骑可随骑手使用迷踪步和奥术之门。[骑龙操作](#骑龙操作)。 | 能否骑乘以及禁骑区由 Giddy-Up 决定。 |
-
-**还装了 Tasty Armory？** 请将 CE 排在它前面。High Medieval 的武装剑通过了剑咏测试，该模组另有头巾补丁报错。[测试记录](../Design/SubclassBacklog.md)
 
 ![龙裔圣武士召唤并骑上忠诚坐骑](../Design/Workshop/Compatibility/Faithful-Steed.gif)
 
@@ -130,7 +126,7 @@
 
 **老档能加吗？** 可以。先备份，按 Harmony → 游戏本体和已启用的 DLC → 可选框架 → RimRealms 核心 → 可选内容包的顺序加载。重启后检查「属性」，另存新档并重新读取。原有技能、热情和背景保留，属性加值会立即影响部分数值。卸载请恢复安装前的备份。
 
-**旧版存档要改什么？** v0.4.6 恢复了实验性部位生命值。保留启用标记的旧档继续使用该模式，无标记的存档采用活力减伤。[存档说明](QuickStart.zh-Hans.md#旧档与战斗设置)旧档可在「世界规则」中启用战斗和疾病豁免，法术豁免独立生效。原地更新时沿用原有 RimDND 包名和存档键名。
+**旧版存档要改什么？** 保留启用标记的旧档继续使用实验性部位生命值，无标记的存档采用活力减伤。[存档说明](QuickStart.zh-Hans.md#旧档与战斗设置)旧档可在「世界规则」中启用战斗和疾病豁免，法术豁免独立生效。原地更新时沿用原有 RimDND 包名和存档键名。
 
 **需要哪些扩展？** [族裔](Ancestries.zh-Hans.md)加入可遗传异种，需要生物科技。[怪物图鉴](Bestiary.md)增加生物与遭遇，无需 DLC。存档用到扩展内容后请保持启用。旧版怪物图鉴请与核心一同更新。
 

@@ -153,7 +153,7 @@ public sealed partial class OriginComp
         }
     }
 
-    // Only old builds wrote rimDndSpent. Retain the debt, ward and legacy cooldown once.
+    // Convert legacy slot debt and shared cooldowns once when loading the pawn.
     void MigrateCharges(int legacyDue=0,bool oldRecovery=false)
     {
         for (int rank=1; rank<=2 && spent>0; rank++)

@@ -26,7 +26,7 @@ internal static class ProbeStartup
     }
 }
 
-// Only compiled by Build.ps1 -Smoke and explicitly enabled in an isolated quicktest.
+// Build.ps1 -Smoke only. Run in an isolated profile with a disposable colony.
 public sealed partial class GameProbe : GameComponent
 {
     int frames;
@@ -496,7 +496,10 @@ public sealed partial class GameProbe : GameComponent
                         if(!reload)GameDataSaveLoader.SaveGame("SoulCheck");
                     }
                 }
-                if(frames==28){Report("Phase 1 complete");UnityEngine.Application.Quit();}
+                if(frames==28){
+                    Report(GenCommandLine.CommandLineArgPassed("rrraidperf")?"Raid performance complete":"Soul persistence complete");
+                    UnityEngine.Application.Quit();
+                }
                 return;
             }
             if(GenCommandLine.CommandLineArgPassed("rrclock")){
@@ -814,7 +817,7 @@ public sealed partial class GameProbe : GameComponent
                 return;
             }
             if(GenCommandLine.CommandLineArgPassed("rrrepair")){LiveRepair(Check,Report);return;}
-            if(GenCommandLine.CommandLineArgPassed("rrindustry")){
+            if(GenCommandLine.CommandLineArgPassed("rrfabricatebill")){
                 IndustryTrial(Check);return;
             }
             if(GenCommandLine.CommandLineArgPassed("rrtrial")){
@@ -932,7 +935,7 @@ public sealed partial class GameProbe : GameComponent
                         planner.Select(PathClass.Fighter);
                         planner.Choose(ClassWindow.Gift.Style,"Dueling");
                         planner.Choose(ClassWindow.Gift.Training,"Athletics");
-                        Check(Enumerable.Range(200,44).All(i=>DivineArt.Emblem(i)!=null),"All 44 new feat and boon emblems render");
+                        Check(Enumerable.Range(200,44).All(i=>DivineArt.Emblem(i)!=null),"Feat and boon emblems 200 through 243 load");
                         Check(planner.Ready && !planner.ReviewChoices() && owner.Build.Level==0,"Free origin is part of the draft");
                     }
                 }
@@ -1309,10 +1312,10 @@ public sealed partial class GameProbe : GameComponent
                 if(frames==94) Shot("LatePaths");
                 if(frames==96){
                     planner.ScrollPaths(2000);
-                    planner.Highlight(11,20,0);
+                    planner.Highlight(Progression.ClassCount-1,20,0);
                 }
                 if(frames==105){
-                    Check(planner.PathOffset>0,"12 classes scrolled");
+                    Check(planner.PathOffset>0,"Scrolled to the last class");
                     Shot("ManyClasses");
                 }
                 if(frames==107){
@@ -1559,6 +1562,8 @@ public sealed partial class GameProbe : GameComponent
     AppearanceGallery appearanceGallery;
     public override void GameComponentUpdate()
     {
+        // Dedicated GameComponents own these runs, even if -rimdndclass is also present.
+        if(GenCommandLine.CommandLineArgPassed("rrindustry") || GenCommandLine.CommandLineArgPassed("rrguide"))return;
         if(GenCommandLine.CommandLineArgPassed("rrgallery")){
             try{
                 appearanceGallery??=new AppearanceGallery();

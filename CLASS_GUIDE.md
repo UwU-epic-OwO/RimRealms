@@ -1,6 +1,6 @@
 # RimRealms – Dungeons & Drop Pods class guide
 
-[Barbarian](#barbarian) · [Bard](#bard) · [Cleric](#cleric) · [Druid](#druid) · [Fighter](#fighter) · [Monk](#monk) · [Paladin](#paladin) · [Ranger](#ranger) · [Rogue](#rogue) · [Sorcerer](#sorcerer) · [Warlock](#warlock) · [Wizard](#wizard)
+[Artificer](#artificer) · [Barbarian](#barbarian) · [Bard](#bard) · [Cleric](#cleric) · [Druid](#druid) · [Fighter](#fighter) · [Monk](#monk) · [Paladin](#paladin) · [Ranger](#ranger) · [Rogue](#rogue) · [Sorcerer](#sorcerer) · [Warlock](#warlock) · [Wizard](#wizard)
 
 ## Reading the tables
 
@@ -8,6 +8,7 @@ Choose a class for a colonist to start at level 1 for free. The character cap is
 
 A **rank** counts levels in one class. Fighter 5 / Wizard 3 is character level 8. Read both class tables to those ranks and add the chosen subclass rows. Choose a subclass at rank 3. For each **choose one** entry, only the selected option applies.
 
+- **Battle Smith** requires Biotech. Artificers can choose Alchemist, Armorer or Artillerist with Core alone.
 - **Active** powers use colony commands. Ranges show values at unlock and at class rank 20. Reactions trigger automatically.
 - **Feats** can be retrained in Class features while undrafted after 60 seconds outside combat. You can take each feat once. Choose an epic boon at class rank 19.
 - The spellbook lists the spells your classes and subclasses can learn. An unlocked class feature may still need a prepared spell, an eligible target or a charge.
@@ -28,6 +29,7 @@ Each spent charge has its own return time. Short-rest uses return after six colo
 | Rage | 2, then 3 / 4 / 5 / 6 at Barbarian 3 / 6 / 12 / 17 | 6 hours |
 | Focus | Monk rank | 6 hours |
 | Lay on Hands | 5 per Paladin level | 24 hours per point |
+| Ingenuity | 2 at Artificer 3, then 3 / 4 / 5 / 6 at Artificer 7 / 11 / 15 / 19 | 6 hours per charge |
 | Healing Light | 1 + Warlock level | 24 hours per charge |
 | Warding Flare | WIS modifier, minimum 1 | 24 hours |
 | Bardic Inspiration | CHA modifier, minimum 1 | 24 hours, then 6 from Bard 5 |
@@ -137,7 +139,7 @@ Ordinary spells have independent six-second cooldowns. Canceling a warmup releas
 
 See [summoned allies](Guides/Companions.md#summoned-allies) for the class lists, ranks, focuses and work specialties of the five bound spirits.
 
-Shared slots recover in 24 colony hours. [Long-term summons](Guides/Companions.md#long-term-summons) hold the slot until the creature leaves, then recovery begins. Due slots wait until the caster is awake, standing, at least 50% conscious and rested. Pawns without a Rest need skip the rest check. Add all Wizard, Sorcerer, Bard, Cleric and Druid ranks. Add half of each Ranger and Paladin rank total rounded up. For Eldritch Knight and Arcane Trickster add one third of each rank total rounded down, or rounded up when it is the only casting class. Warlocks have a separate pool of Pact slots with six-hour returns. Eligible spells use free features first, then Pact slots, then shared slots. Mystic Arcana each return in 24 hours.
+Shared slots recover in 24 colony hours. [Long-term summons](Guides/Companions.md#long-term-summons) hold the slot until the creature leaves, then recovery begins. Due slots wait until the caster is awake, standing, at least 50% conscious and rested. Pawns without a Rest need skip the rest check. Add all Wizard, Sorcerer, Bard, Cleric and Druid ranks. Add half the ranks in each of Ranger, Paladin and Artificer, rounding each class up. For Eldritch Knight and Arcane Trickster add one third of each rank total rounded down, or rounded up when it is the only casting class. Warlocks have a separate pool of Pact slots with six-hour returns. Eligible spells use free features first, then Pact slots, then shared slots. Mystic Arcana each return in 24 hours.
 
 | Caster level | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -228,6 +230,69 @@ When loading an older save, duplicate training changes to an available proficien
 | Scholarship | Research Speed +4%, Reading Speed +4% |
 | Scouting | Hunting Stealth +5%, Pawn Trap Spring Chance -5% |
 | Survival | Foraged Nutrition Per Day +5%, Plant Work Speed +4% |
+
+## Artificer
+
+**Proficiencies** · Arcana · Field Engineering · Medicine · Scholarship
+
+| Rank | Features and effects |
+|---:|---|
+| 1 | **Practical Magic** · Mending is always available. Choose another cantrip and prepare Artificer spells using Intelligence. |
+| 2 | **Efficient Work** · Select a production bench and choose Tune. One recipe gains +25% work speed for six completions. Requires Crafting 4, 5 steel and 500 work. |
+| 3 | **Choose a subclass** · Alchemist, Armorer, Artillerist, Battle Smith<br>**Ingenuity** · Spend charges on field actions. Each charge returns after 6 hours. Gain one more charge at levels 7, 11, 15 and 19. |
+| 4 | [Feat or two ability points](#feats-and-epic-boons) |
+| 5 | No new base feature. Check your subclass below. |
+| 6 | **Teach the Shift** · A crafter with Crafting 4 can renew each of your new adjustments once at full cost. |
+| 7 | **Flash of Genius** · Enable the reaction to help a nearby ally pass a hostile spell save at the cost of one Ingenuity. |
+| 8 | [Feat or two ability points](#feats-and-epic-boons) |
+| 9 | No new base feature. Check your subclass below. |
+| 10 | **Lasting Work** · New adjustments last 50% longer. |
+| 11 | **Spell-Storing Item** · Store one prepared spell in a weapon or garment for 24 hours. The wearer can release it once. At level 18 keep two items charged. |
+| 12 | [Feat or two ability points](#feats-and-epic-boons) |
+| 13 | No new base feature. Check your subclass below. |
+| 14 | **Refit** · Change a compatible adjustment for 250 work. Keep the same proportion of service. |
+| 15 | No new base feature. Check your subclass below. |
+| 16 | [Feat or two ability points](#feats-and-epic-boons) |
+| 17 | No new base feature. Check your subclass below. |
+| 18 | **Enduring Work** · New adjustments last twice as long as the basic setup. |
+| 19 | [Choose an epic boon](#feats-and-epic-boons) |
+| 20 | **Last Reserve** · Sacrifice a stored spell as a reaction to block up to 20 damage from a direct hostile hit of at least 15.<br>**Masterwork** · Designate one new adjustment for repeated renewal at full cost. |
+
+### Alchemist
+
+| Rank | Features and effects |
+|---:|---|
+| 3 | **Local Extraction** · Tune a drug lab to save one herbal medicine on each of six local medicine bills. Restorative Mist heals a nearby ally. |
+| 5 | **Field Pharmacist** · Tend speed +33.3% when using medicine. Alchemical Savant adds your INT modifier to the first healing, acid or fire target of an Artificer spell. |
+| 9 | **Continuous Run** · Tune one drug lab recipe for +42.9% work speed after the first consecutive batch, for up to 12 completions. |
+| 15 | **Hospital Priority** · Set one tuned medicine bill to renew below its stock target. Restorative Mist also tends one bleeding wound on the primary patient. |
+
+### Armorer
+
+| Rank | Features and effects |
+|---:|---|
+| 3 | **Thermal Fit** · Tune apparel for +25% heat or cold insulation, up to 6 °C. Brace grants temporary hit points to an ally. |
+| 5 | **Extra Attack** · cooldowns ÷2<br>**In-place Repair** · Select a wearer to repair a garment up to 80% durability for 3 cloth or steel. Tune sharp or blunt protection. Gain Extra Attack. |
+| 9 | **Reinforced Seams** · Tune routine wear or ease an armor movement penalty. Brace also grants you half the protection when used on another ally. |
+| 15 | **Fit the Crew** · Select a tailoring bench to queue fittings by garment type. Brace can protect up to three allies. |
+
+### Artillerist
+
+| Rank | Features and effects |
+|---:|---|
+| 3 | **Reinforced Housing** · Tune a turret to take 20% less damage. Use a force blast to strike an enemy. |
+| 5 | **Quick Service** · Turret repair and barrel service speed +42.9%. Arcane Firearm adds 2 + INT modifier to the first direct Artificer spell hit. Anomaly unlocks Field Deployment after Turret pack research.<br>**Overpressure** · Tune a compatible turret for +15% direct projectile damage for 120 launches. |
+| 9 | **Standby** · Tune idle power consumption or burst cooldown. Focused Discharge targets one enemy within 12 cells. |
+| 15 | **Battery Service** · Select installed turrets to queue individual adjustments. A discharge grants the nearest active tuned turret within 8 cells −25% cooldown for one burst. |
+
+### Battle Smith
+
+| Rank | Features and effects |
+|---:|---|
+| 3 | **Endurance** · Tune a controlled mech to reduce energy use while working by 15%. Arc Jolt can shield an ally. |
+| 5 | **Extra Attack** · cooldowns ÷2<br>**Repair Preparation** · Prepare a controlled mech for its next authorized repair, granting +25% repair speed. Tune hauling capacity or combat protection. Gain Extra Attack. |
+| 9 | **Overdrive** · Tune a work mech for +25% work speed and +40% working energy use, or accelerate charging. Relay Arc Jolt through a controlled combat mech within 8 cells. |
+| 15 | **Service at Recharge** · Enable paid renewals on a recharger. Arc Jolt grants 10 + INT modifier temporary HP and deals the same lightning damage with one charge. |
 
 ## Barbarian
 
@@ -565,7 +630,7 @@ When loading an older save, duplicate training changes to an available proficien
 | Rank | Features and effects |
 |---:|---|
 | 3 | [Fire Bolt, Mage Armor and Shield](#spellcasting)<br>**Spellcasting** · Use Intelligence to cast Wizard spells up to rank 4.<br>**War Bond** · Bind your equipped weapon. Recall it beside you when dropped on this map and unreserved. |
-| 7 | [Scorching Ray](#spellcasting)<br>**War Magic** · Cast Fire Bolt manually during weapon recovery. Fire Bolt takes half the usual time when woven into recovery. |
+| 7 | [Scorching Ray](#spellcasting)<br>**War Magic** · Fire Bolt takes half the usual casting time during weapon recovery. |
 | 10 | **Eldritch Strike** · Damage a foe with a weapon to raise the DC of your next spell save against it by 3 for 10 seconds. Only the latest foe is marked. |
 | 13 | [Haste](#spellcasting) |
 | 15 | **Arcane Charge** · Within 6 seconds after Action Surge, teleport once to a safe, visible cell within 8 cells. |

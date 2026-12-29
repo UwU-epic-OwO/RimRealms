@@ -9,8 +9,7 @@ public sealed partial class OriginComp
     static bool NeedsVoice(string id)=>id is not ("magicalSilence" or "minorIllusion" or "mislead" or "sequester" or "steel" or "psychicScream" or "hypnoticPattern" or "iceKnife");
     const float ComponentMinimum=.25f;
     static bool NeedsHands(string id)=>id is not ("wish" or "stopTime" or "speakDead" or "contactPlane" or "communeNature" or "recallWord" or "divineWord" or "faerieFire" or "scorchingSmite" or "ensnaringStrike" or "shiningSmite" or "irresistibleDance" or "mindWhip" or "lightningArrow" or "mockery" or "mindSliver" or "command" or "whispers" or "pwk" or "pws" or "pwh" or "word" or "massWord" or "lifePrayer" or "misty" or "door" or "teleport" or "circle");
-    // Rank zero identifies the slow, slotless path. A regular cast keeps the spell's
-    // printed rank, including both companions formerly available only as rituals.
+    // Rank zero denotes a slotless ritual only for spells in this list.
     internal static bool OptionalRitual(string id)=>DivinationRitual(id) || UtilityRitual(id) || BoonRitual(id) ||
         id is "alarm" or "familiar" or "script" or "purifyFood" or "unseen" or "messenger" or "repose" or
         "magicMouth" or "silence" or "tinyHut" or "phantomSteed" or "waterBreathing" or "forbiddance" or "instantSummons";
@@ -152,10 +151,10 @@ public sealed partial class OriginComp
     bool AnimalAttackingCaster(Pawn p)=>p.Faction==null && p.RaceProps.Animal &&
         (p.mindState?.enemyTarget==Caster || p.CurJobDef==JobDefOf.AttackMelee && p.CurJob.targetA.Thing==Caster);
     bool TouchCast(string id)=>BaseSpellRange(id)>0 && BaseSpellRange(id)<=1.5f;
-    // Spells whose D&D or documented RimRealms form can target an object or structure.
+    // Allow manual targeting of a building on an otherwise unwalkable cell.
     static bool ManualBuildingSpell(string id)=>id is "shatter" or "disintegrate" or "mending" or "knock" or "stoneShape" or "bolt" or "ray" || Blast(id);
     static bool DamagingBuildingSpell(string id)=>id is "shatter" or "disintegrate" or "bolt" or "ray" || Blast(id);
-    // Manual building fire is intentionally unrestricted; no warning popup blocks the fun.
+    // Allow valid manual casts on friendly buildings without a confirmation prompt.
     string FriendlyBuildingWarning(string id,Thing target)=>null;
     // Explicit manual attacks may select wildlife between retaliation jobs. Never
     // expand the pool searched by autocast or hostile adventurers.

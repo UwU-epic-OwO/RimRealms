@@ -9,7 +9,7 @@ Run `pwsh -File Tests/WeaponBaseline.ps1` to read tool power, projectile damage 
 | Spend a slot to survive a burst | Charge rifle 3 × 16 | Shield has 48 capacity across six seconds. Balanced auto starts on a single qualifying 16-point hit after prior wards. |
 | Prepare before a raid | Heavy SMG 3 × 12 | Mage Armor uses steel plate ratings and coverage for six colony hours. Penetration applies to every hit. |
 | Trade a short warmup for a free attack | Charge rifle 16 per bullet | Fire Bolt starts at 16 + casting modifier and gains 8 at levels 5, 11 and 17. |
-| Spend a rank two slot on damage | Assault rifle 3 × 11 | Scorching Ray launches 3 × 18 flame. Each higher slot adds one ray. Evokers add 2 per projectile to both fire spells. |
+| Spend a rank two slot on damage | Assault rifle 3 × 11 | Scorching Ray launches three rays at rank 2 and adds one per higher slot. Each base hit of 18 becomes 41 after [rank conversion](BalanceChanges.md#5-offensive-spells), before defenses and without class bonuses. |
 
 ## Spell sounds
 

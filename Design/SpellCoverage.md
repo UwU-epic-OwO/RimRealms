@@ -2,7 +2,7 @@
 
 See [map-dependent spells](SpellAudit.md) for deferred features.
 
-RimRealms has **364 spellbook entries** across eight schools. The [2024 API index](https://www.dnd5eapi.co/api/2024/spells) used for this review listed 339 names. 337 have a page in the book. Two are class actions.
+RimRealms has **364 spellbook entries** across eight schools. Some familiar names appear as class commands or under different titles.
 
 | Reference name | Where to find it |
 | --- | --- |
@@ -11,7 +11,7 @@ RimRealms has **364 spellbook entries** across eight schools. The [2024 API inde
 | Acid Arrow | Melf’s Acid Arrow |
 | Hideous Laughter | Tasha’s Hideous Laughter |
 
-The index is a named baseline for coverage. It excludes some published spells. The book also contains 27 entries outside that list, including Cloud of Daggers, Arcane Gate and several summon spells. Each entry below names a RimWorld implementation. Range, duration, components, class access and effects can differ from tabletop rules.
+Range, duration, components, class access and effects can differ from tabletop rules.
 
 ## Using a large book
 

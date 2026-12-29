@@ -33,7 +33,7 @@ public sealed partial class OriginComp
         var kit=RaidKit(path);
         if(kit.Length==0 || kit==thirdKit && ArcaneFighter+ArcaneRogue==0)return;
         UnlockPages(new int[Pages.Length]);
-        // Set the loadout once at generation, in tactical priority order.
+        // Prepare in priority order at generation and when the raid kit revision changes.
         for(int i=0;i<Pages.Length;i++)
             if(SpellSources[i]!=0)(unprepared??=new()).Add(Pages[i].id);
         ResetPreparation();

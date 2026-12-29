@@ -245,8 +245,8 @@ public sealed class AttributePart : StatPart
     }
     public override void TransformValue(StatRequest req, ref float val)
     {
-        // Constitution is a component of OriginComp.UnifiedIncomingDamageFactor. Keep it
-        // visible in the attribute table, but never apply it a second time.
+        // Constitution already contributes to vitality under both health models.
+        // Show it in the attribute table without applying it again here.
         if(parentStat.defName=="IncomingDamageFactor")return;
         if (Get(req, out double change)) val = (float)(effect.Offset ? val + change : val * change);
     }

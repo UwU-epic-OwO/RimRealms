@@ -32,7 +32,7 @@ public sealed partial class ClassWindow : Window
             Find.WindowStack.Add(new ClassWindow(comp,following));
     }
     readonly int entered;
-    // Display only. ClassPart applies the same unified vitality conversion in game.
+    // Preview only. Use the colony's health model when comparing vitality gains.
     readonly int conMod;
     readonly bool hasScores;
     internal double BaseResistance=>Progression.Resistance(Build.VitalityBonus(conMod));

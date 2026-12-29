@@ -1,15 +1,15 @@
-# Phase 1 · Core maintenance
+# Core maintenance
 
 [Core roadmap](Compatibility.md#core-roadmap) · [Player compatibility tables](../Guides/Compatibility.md)
 
-**Stable baseline** · [v0.5.0](https://github.com/UwU-epic-OwO/RimRealms/releases/tag/v0.5.0) shipped Guild expeditions and equipment in Core. Keep shared compatibility in Core and both content modules optional. Use [development status](Phase3Status.md) for industry and Artificer coverage and [gameplay checks](GameplayReview.md) for newer changes. The author handles Steam uploads.
+Keep shared compatibility in Core and both content modules optional. See [industry and Artificer checks](IndustryChecks.md) and [gameplay regressions](GameplayReview.md).
 
 ## Maintenance priorities
 
 Prioritize reproducible reports of lost items, damaged saves and blocked progression. Work on disposable copies. Keep stable saves and mod lists intact.
 
 1. **Compatibility.** Repeat [skywyrm armor checks](NaturalArmor.md) after anatomy or CE changes. Check [providers](ProviderChecks.md) and [ISEKAI stacking](IsekaiChecks.md) separately.
-2. **Protect a colony in mid-expedition.** Keep an untouched v0.5.0 save and run on copies. For both caravan and portal travel, reload before returning home, after XP is awarded and again after payment. Check rescue credit, deadline, surviving party, gear, one item choice and exactly one payout. Exercise a cancelled claim and a late return. See [Guild regression checks](GuildQuests.md#persistence-and-verification) and `Tests/GuildChecks.cs`.
+2. **Protect a colony in mid-expedition.** Keep an untouched pre-industry save and run on copies. For both caravan and portal travel, reload before returning home, after XP is awarded and again after payment. Check rescue credit, deadline, surviving party, gear, one item choice and exactly one payout. Exercise a cancelled claim and a late return. See [Guild regression checks](GuildQuests.md#persistence-and-verification) and `Tests/GuildChecks.cs`.
 3. **Protect unattended progression.** Use `Tests/BuildPlanChecks.cs` and compare a group assignment with a manual build. Include a partial multiclass match, a recruit awaiting a rebuild and an ineligible pawn. Reload during a pause and after earning enough XP. Confirm existing choices survive, the plan resumes once, and proficiency, feat, attribute points, prepared spells and cantrips obey their limits.
 4. **Measure the reported problem first.** Compare idle and crowded maps with identical populations and providers. Separate simulation time, retained memory after collection, rendered frames and audio. Use player reports to select the next compatibility or visual review. A missing review verdict in a ledger does not establish that an effect is missing.
 
@@ -27,7 +27,7 @@ Keep a disposable fixture outside the player packages with an injured multiclass
 
 ## Balance review
 
-Use the [v0.4.6 calculations](BalanceChanges.md) as the baseline. Before another global adjustment, reproduce the problem and separate three questions.
+Check the [combat and wealth calculations](BalanceChanges.md) against the current build. Before another global adjustment, reproduce the problem and separate three questions.
 
 - **Character.** At equal levels compare sustained damage, burst, control, survival, automation and the resources spent. Record equipment and subclass choices.
 - **Colony.** Track the wealth added by class levels, work hours saved by magic, treatment time, material costs and recovery after a raid.
@@ -78,7 +78,3 @@ Track individual outcomes in [spells](AVSpells.tsv) and [abilities](AVAbilities.
 - For area spells, compare a valid empty tile, one victim, a crowd, a friendly pawn near the edge and intervening cover. Compare against the actual affected cells in a separate debug view. Empty areas should still show the event. A crowded cast should not multiply the main audio by the number of victims. Preserve visibility of protected and unaffected pawns.
 - Check day and night, zoom changes, pause, accelerated speed, simultaneous casts, fog and off-screen effects. Record frame cost and audio overlap. Preserve the main shape and timing when reducing particle detail. Check that graphics never consume gameplay randomness or reveal hidden targets.
 - Reuse visual and sound families for common buffs, curses, shields, healing and elemental hits. Scale complexity with rank. Give signature spells distinctive motion, silhouettes and sound. Keep the existing high-quality sequences as references and recheck them after migrations.
-
-## Historical evidence
-
-[Pre-cleanup snapshot](https://github.com/UwU-epic-OwO/RimRealms/tree/fdeece91850579ad85c3a52730924862043ffadd/Design) contains the original questionnaires, class and spell assessments, combat data, release measurements and migration studies. Reproduce old findings against the current build before acting on them.

@@ -19,8 +19,7 @@ public sealed partial class OriginComp
 
     void DrawMotionTrail(){
         var p=Caster;
-        // Keep entry and expiry on one predicate. A Haste-only caller used to
-        // prevent the first frame of Step, Shift, retreat and pounce.
+        // Keep entry and expiry on one predicate so every movement effect can start a trail.
         bool moving=Hasted || Surging || StillTime.MovingInTime(p) ||
             stepReady>PowerTick+180 && MonkAgile || shiftReady>PowerTick+180 ||
             withdrawUntil>PowerTick || Running(PathClass.Rogue) || pounceUntil>PowerTick && Raging;
