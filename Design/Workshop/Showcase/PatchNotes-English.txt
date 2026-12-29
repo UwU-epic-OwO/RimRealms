@@ -1,0 +1,40 @@
+RimRealms 0.6.0 · The Artificer, arcane crafts and Guild contracts
+
+Bring home one bag of holding. Your researcher can study it without taking it apart, and your tailor can make one for everyone in the caravan.
+
+[b]Updating from 0.5.0[/b]
+• Update Core only. Ancestries and Bestiary remain separate, optional and unchanged. Core needs Harmony and RimWorld 1.7. No new DLC is required.
+• Back up your save and keep your existing mods and DLC enabled. Existing Guild offers, active jobs and unpaid claims keep their original terms. New rewards appear when the board posts fresh work.
+
+[b]12 repeatable contracts, all with silver on top[/b]
+• Open Contracts at a guild notice board. Compare the silver beside each available group. You can take any of its four jobs. The first two suggestions rotate.
+• Starting at 0 reputation, earn one arcane component plus silver. Survey overlooks, clear a rockfall, deliver food or hunt a patrol leader. The group reopens one day after payment.
+• At 5 reputation, unlock two components plus silver. Mark scrap, rescue injured porters, fight a fire or save a flock. The group reopens after three days.
+• At 10 reputation, choose a finished item before taking a job. Deliver a dispatch, defend a wagon, escort a mule or identify a counterfeit seal. Collect your item and silver, then wait seven days for this group.
+• Silver scales with the contract level. A level 3 patrol pays 150 silver and one component. Level 5 Foundry salvage pays 225 silver and two components. At level 20 every repeatable job pays 787 silver plus its goods. Each wait applies to all four jobs in that group.
+
+[b]Five named contracts and new dungeon routes[/b]
+• Hunt a warg pack in The hollow howl or destroy both supply depots in Starve the forge.
+• Rescue a scout in an ice cave, copy a ledger in a toxic grotto or hold a beacon in a volcanic cavern. The 18-day contract deadline includes the trip home.
+• For an independent expedition, open Dungeon maps. Pick a treasure and choose one of two routes. Both lead to the requested find. Choose Explore for a surprise and pick one of two treasures at the main chest. Breaking the chest only drops the first option. Bring your loot home as cargo.
+
+[b]A new class for the workshop and the battlefield[/b]
+• At Artificer level 2, set a production bill and select Tune on the bench. Choose the recipe and an undrafted Artificer with at least 4 Crafting. Have five steel ready in one stack. Once the work is done, other workers can use the adjustment.
+• At level 3, specialize. Alchemists save herbs when making medicine, Armorers fit clothing for hot or cold weather and Artillerists reinforce turrets. Biotech unlocks Battle Smith for controlled mechs.
+• Tuning a weapon leaves both rune slots intact. At level 11, store a spell on loose gear, then have the wearer release it within a day. At level 15, specialists can prioritize medicine, outfit a crew, service multiple turrets or maintain mechs while they recharge.
+
+[b]Arcane crafts for any colony[/b]
+• Open Research → Arcane crafts. Brew potions, make scrolls and forge runes without taking a class. With Medicine production, a drug lab can also make medicine from three herbal medicine and three cloth.
+• Select a sample or its wearer and choose Study. Complete the unlocked research to make more. Missing an example? Choose Order supplies at the notice board. After seven days, place the quoted silver within five cells of a home board and collect there.
+
+[b]Plan a build and direct a fight[/b]
+• Hover over an ability score for its effects and breakdown. Open View subclasses to pin one path and compare it with another. At class level 3, click “Use this subclass” to add your choice to the draft.
+• Draft a caster and right-click an enemy → Target … with spells. A faint arrow shows each selected caster’s target. Weapon orders stay separate. Eligible prepared attack cantrips can fire even if their individual Auto setting is off. Clear spell target or undraft to end the order.
+• Use Delegate on a drafted group. Conservative uses cantrips and limits martial spending. Neutral allows spells through rank 3 and saves the last use. Aggressive permits higher ranks and last uses. You still direct movement. Off restores personal rules.
+• Manual casts can interrupt aiming and bursts. Automatic spells wait. Silence now blocks verbal echoes. Eligible work priorities return when a transformation ends.
+
+[b]Compatibility[/b]
+• Restored natural armor against Combat Extended projectiles and fixed queued combat XP across saves with ISEKAI RPG LEVELING. Added support for Cinders of the Embergarden.
+
+[b]In-game help[/b]
+Open the RimRealms guide in English or Simplified Chinese and search for “Repeatable contracts”, “Arcane crafts” or “Delegated combat”.

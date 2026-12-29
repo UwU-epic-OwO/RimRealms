@@ -1,4 +1,4 @@
-"""Check both Core descriptions and make an offline, copyable Workshop preview."""
+"""Check bilingual Core descriptions and patch notes and build a copyable preview."""
 from html import escape
 from pathlib import Path
 import os
@@ -34,10 +34,10 @@ def gallery(lang):
     return f'<details><summary>{title} · {len(files)}</summary><div>{"".join(links)}</div></details>'
 
 
-def page(lang, name):
-    raw = (HERE / f"Workshop-{name}.txt").read_text(encoding="utf-8")
+def page(lang, name, kind="Workshop"):
+    raw = (HERE / f"{kind}-{name}.txt").read_text(encoding="utf-8")
     size = len(raw.replace("\n", "\r\n").encode())
-    print(f"{name}   {size} bytes   {len(IMAGE.findall(raw))} images")
+    print(f"{kind}-{name}   {size} bytes   {len(IMAGE.findall(raw))} images")
     if size >= 8000 or "\ufffd" in raw:
         raise ValueError("Check Steam byte budget and UTF-8 encoding")
     stack = []
@@ -54,12 +54,15 @@ def page(lang, name):
     text = re.sub(r"\[(/?)(b|h1|h2|h3)\]", r"<\1\2>", text)
     if "[" in text or "]" in text:
         raise ValueError("Unparsed BBCode")
-    return (f'<article lang="{lang}" data-size="{size}" hidden>{gallery(lang)}{text}'
+    artwork = gallery(lang) if kind == "Workshop" else ""
+    return (f'<article lang="{lang}" data-size="{size}" hidden>{artwork}{text}'
             f'<textarea hidden>{escape(raw)}</textarea></article>', IMAGE.findall(raw))
 
 
 english, en_images = page("en", "English")
 chinese, zh_images = page("zh-Hans", "ChineseSimplified")
+en_notes, _ = page("en", "English", "PatchNotes")
+zh_notes, _ = page("zh-Hans", "ChineseSimplified", "PatchNotes")
 expected_zh = [url.replace("/Ancestries/Gallery/03-Family.png",
                            "/Ancestries/Gallery-ZH/03.png").replace("-EN.gif", "-ZH.gif") for url in en_images]
 if expected_zh != zh_images or len(en_images) != len(set(en_images)):
@@ -81,13 +84,16 @@ h2{font-size:19px}h3{font-size:17px}article:lang(zh-Hans){line-height:1.65}
 details{margin-bottom:15px}summary{cursor:pointer;color:#ffda97}
 details div{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin-top:12px;font-size:12px}
 </style>
-<nav><button onclick="show(0)">English</button><button onclick="show(1)">简体中文</button>
-<button onclick="widthToggle(this)">Mobile</button><button onclick="copyText()">Copy BBCode</button>
-<small></small></nav>""" + english + chinese + """
+<nav><button onclick="show(0)">Description</button><button onclick="show(1)">简体中文简介</button>
+<button onclick="show(2)">Patch notes</button><button onclick="show(3)">简体中文更新日志</button>
+<button id="mobile" onclick="widthToggle(this)">Mobile</button><button onclick="copyText()">Copy BBCode</button>
+<small></small></nav>""" + english + chinese + en_notes + zh_notes + """
 <script>
 const pages=[...document.querySelectorAll('article')], statusLine=document.querySelector('small')
 function show(i){
   pages.forEach((p,n)=>{p.hidden=i!==n;document.querySelectorAll('button')[n].classList.toggle('active',i===n)})
+  document.documentElement.lang=pages[i].lang
+  window.scrollTo(0,0)
   statusLine.textContent='Offline preview · '+pages[i].dataset.size+' / 8000 B'
 }
 function widthToggle(el){el.classList.toggle('active');document.querySelectorAll("nav,article").forEach(p=>p.classList.toggle('narrow'))}
@@ -96,7 +102,7 @@ async function copyText(){
   try{await navigator.clipboard.writeText(raw.value);statusLine.textContent='Copied · 已复制'}
   catch{raw.hidden=false;raw.focus();raw.select();statusLine.textContent='Ctrl+C · 手动复制'}
 }
-show(location.search.includes('zh')?1:0)
-if(location.search.includes('mobile'))widthToggle(document.querySelectorAll('button')[2])
+show((location.search.includes('notes')?2:0)+(location.search.includes('zh')?1:0))
+if(location.search.includes('mobile'))widthToggle(document.getElementById('mobile'))
 </script></html>""", encoding="utf-8")
 print(OUT)

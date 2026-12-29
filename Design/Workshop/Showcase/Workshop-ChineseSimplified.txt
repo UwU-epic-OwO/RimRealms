@@ -3,42 +3,46 @@
 八个袭击者，一把电荷步枪。[b]时间停止[/b]结束的瞬间，所有子弹一起飞向敌人。
 
 [b]RimRealms · 地下城与空投舱[/b]让你在《环世界》里实时玩《龙与地下城》。医生隔着火线救人，矿工变成熊堵门。
-[b]12 个职业 · 70 个子职 · 20 级 · 360 多项法术[/b]
+[b]13 个职业 · 无需 DLC 即可选 73 个子职 · 20 级 · 364 项法术[/b]
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] → RimWorld 1.7 → RimRealms Core · 无需 DLC · 简体中文 / English
 [url=https://youtu.be/KJo929rToOY]预告片[/url] · [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/QuickStart.zh-Hans.md]中文入门[/url] · 交流 QQ 群 177795546
+
+[h2]0.6.0 新职业 · 奇械师[/h2]
+[b]只有一个次元袋，六个人都想要。[/b]让研究员分析一下，原件照用。完成研究后，剩下五个交给裁缝。打开「研究 → 奥术工艺」，还能制作药水、卷轴和符文。只要技能达标，没选职业也能做。
+
+让[b]奇械师[/b]调校工作台，全队都能受益。3 级起，炼金师制药更省草药，装甲师改制冬装，炮术师加固炮塔。启用「生物科技」还可选第 74 个子职[b]战地铁匠[/b]，让机械族工作更久。
 
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/build.png[/img]
 [b]两个矿工，一套战法师预设。[/b]
 选中一人或多人 → [b]套用预设[/b] → 选择保存好的殖民地预设。
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/899a39dfe97adb9b087812a0152899192107a298/Design/Workshop/Showcase/Assign-ZH.gif[/img]
-预设会替换符合条件的小人的后续规划，按预设选职业、选专长、加点、安排备法。已有等级保留，条件不符的新成员自动跳过。
+已有等级保留，条件不符者跳过。
 
-[b]想自己配一套？[/b]
-打开「职业」或「升级」，点选未来的职业特性 → [b]规划至 × 级[/b]。在当前页面填完必选项，再到[b]成长规划[/b]分配属性点、排列法术优先级、保存预设。
+[b]想自己配一套？[/b]点「查看子职」，固定一条路线，对比各级能力。点选未来的职业特性 → [b]规划至 × 级[/b]，再到[b]成长规划[/b]加点、排列法术优先级、保存预设。
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/899a39dfe97adb9b087812a0152899192107a298/Design/Workshop/Showcase/Planner-ZH.gif[/img]
-新规划默认开启自动升级，第一级免费。之后得靠干活、战斗或完成委托赚经验。小人清醒、解除征召、恢复原形且能行动时，规划才会执行。
+第一级免费。干活、战斗、做委托赚经验，自动升级按规划执行。
 
-[h2]冒险者公会 · 核心 0.5.0 新增[/h2]
-[b]堕落的勇士占据了一座废堡。[/b]一名牧师和一名游侠替他守门。打赢这仗，还能把囚犯救出来吗？
+[h2]冒险者公会 · 12 项可重复委托[/h2]
+[b]堕落的勇士占据了一座废堡。[/b]牧师和游侠替他守门。你能救出囚犯吗？
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/899a39dfe97adb9b087812a0152899192107a298/Design/Workshop/Showcase/Guild-ZH.gif[/img]
-在「建筑规划 → 杂项」花 25 木材建造[b]公会公告板[/b]。派远行队或走传送门。从接下委托起，你有 18 天打赢并让至少一名幸存队员回家。领取白银，再挑一件魔法物品。救出囚犯，还能选[b]黎明誓约[/b]。
+在「建筑规划 → 杂项」用 25 木材建造[b]公会公告板[/b]。派远行队或走传送门。18 天内完成委托，至少一名幸存队员要按时回家。救出废堡里的囚犯，领赏时还能选[b]黎明誓约[/b]。
 
-声望达到 20，就能去猎杀巫妖。杀了他，两小时后他又爬起来了。想让他彻底安息，得摧毁命匣。
+[b]锻造台缺材料？[/b]新发布的可重复委托都给白银和实物。起初领一件奥术组件，声望达到 5 可选两件，达到 10 可在接取前自选成品。
 
-想自由探险？在公告板选择[b]地牢地图[/b]，绕开陷阱、搜刮宝箱，走发光的楼梯回家。用符文给步枪附魔，或用奇妙颜料把蓝图画成建筑。[url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/Guild.zh-Hans.md]公会指南[/url]
+想自己寻宝？在[b]地牢地图[/b]指定宝物，两条路线任选其一，记得把战利品带回家。也可以在公告板[b]订购补给[/b]，七天后取货付款。[url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/Guild.zh-Hans.md]公会指南[/url]
 
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/battle.png[/img]
-[b]对面的牧师还活着。[/b]敌方施法者更少，消耗的袭击点数更高。即使看不见你的人，敌方辅助也能治疗队友。备好[b]回生术[/b]的牧师或德鲁伊还能消耗一个法术位和随身携带的 300 白银，复活刚阵亡的同伴。
+[b]枪口对着袭击者，法术留给他身后的牧师。[/b]征召施法者，右击敌人，选择「对…自动施法」。淡色箭线指向法术目标，武器攻击命令保持不变。
 
+选中已征召的小队，用[b]战斗托管[/b]控制法术和武技用量，走位仍由你指挥。手动施法可以打断瞄准和连射。
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/899a39dfe97adb9b087812a0152899192107a298/Design/Workshop/Showcase/Psychic-Scream.gif[/img]
-[b]心灵尖啸[/b]能同时击中一群敌人。心灵伤害会在大脑累积心灵创伤，达到 100% 时可能昏迷。创伤会自然消退。
+[b]心灵尖啸[/b]能同时击中一群敌人。心灵创伤累积到 100% 时可能昏迷，之后会自然消退。
 
-解除征召后打开法术书备法。右键技能设置自动施放，在[b]反应[/b]里选择何时防御。
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Power-Word-Kill.gif[/img]
 [b]律令死亡[/b]看的是当前形态的活力。只剩 100 点或更少？一镰毙命。
 
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/colony.png[/img]
-[b]今晚没床睡？[/b]找两格空地施放[b]微型小屋[/b]。解除征召后右键点击小屋，睡着的小人就藏进了星空帐篷，家里的床位照样保留。
+[b]今晚没床睡？[/b]找两格空地施放[b]微型小屋[/b]。解除征召后右击小屋，睡着的小人就藏进了星空帐篷，家里的床位照样保留。
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/899a39dfe97adb9b087812a0152899192107a298/Design/Workshop/Gallery/09b-Tiny-Hut.jpg[/img]
 
 在工作台下单，允许使用原料。[b]鬼斧神工[/b]会收集原料并完成一个工作阶段。品质还得看工匠的手艺。
@@ -53,25 +57,22 @@
 
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860654502]怪物图鉴[/url] · [b]无需 DLC。[/b]猎杀八种怪物，闯入宝库，或用[b]形体变化[/b]变成天穹龙。
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Shapechange.gif[/img]
-想骑龙？驯服一头成年天穹龙，完成守卫和攻击训练。装上 Giddy-Up，就能骑着它飞上天，指挥它吐息。
+驯服成年天穹龙，完成守卫和攻击训练。装上 Giddy-Up，就能骑着它飞上天，指挥它吐息。
 
 [h2]我装的其他模组呢？[/h2]
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/c753357355f61b5698f62f9d32dd7808f3363ae5/Design/Workshop/Compatibility/Faithful-Steed.gif[/img]
-5 级圣武士召唤[b]忠诚坐骑[/b]。图中的龙裔需要生物科技。
+5 级圣武士召唤[b]忠诚坐骑[/b]。图中的龙裔来自 Joe’s DnD Xenotypes，需要生物科技。
 
-[b]没找到专门的补丁？[/b] 核心启动时会自动读取其他模组的数据，根据背景故事推算属性加值，按动物的体型、速度等计算属性，并把符合条件的动物加入荒野变形。
-
+核心自动读取其他模组的背景故事和动物属性，符合条件的动物会加入荒野变形。
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/7ea1cfd1525ed50f9d2abbc0bf4c989feefdf678/Design/Workshop/Compatibility/Ratkin-Wizard.gif[/img]
-核心会给鼠族、米莉拉、沃芬族等已适配的 [b]HAR 种族[/b]赋予专属能力。施法时，中世纪大修的远古巨魔也算巨人。
+鼠族、米莉拉、沃芬族等已适配的 [b]HAR 种族[/b]有专属能力。施法时，中世纪大修的远古巨魔也算巨人。想变成怪物？在[b]形体变化[/b]里搜 Menagerie 或 Alpha Animals。
+[url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/Compatibility.zh-Hans.md]兼容详情与已知限制[/url]
 
-想自己变成怪物？在[b]形体变化[/b]里搜 Menagerie 或 Alpha Animals。
-[b]以上联动均内置于核心。[/b] [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/Compatibility.zh-Hans.md]兼容详情与已知限制[/url]
-
-[h2]FAQ[/h2]
-[b]CE？支持！[/b]
-[b]从哪儿开始？[/b] 选中小人 → 选择职业。打开「RimRealms 游戏指南」搜索「升级规划」。
-[b]老档？[/b] 能加，先备份。卸载请回档。
-[b]VEF？[/b] 可选，排在核心前面。
-[b]不想让敌人有职业？[/b] 在世界规则 → 世界与生物里关闭。
+[h2]常见问题[/h2]
+[b]从哪儿开始？[/b]选中小人 → 选择职业。打开「RimRealms 游戏指南」搜索「升级规划」。
+[b]老档？[/b]能加，先备份。卸载请回档。
+[b]CE？[/b]支持。部分武器和背包调校选项会隐藏。
+[b]VEF？[/b]可选，排在核心前面。
+[b]不想让敌人有职业？[/b]在「世界规则 → 世界与生物」里关闭。
 
 [url=https://steamcommunity.com/sharedfiles/filedetails/discussions/3860218979]问题反馈[/url] · [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Design/Workshop/Showcase/Credits.md]制作与版权声明[/url]

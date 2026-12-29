@@ -2,7 +2,9 @@
 
 Keep gallery files, preview tools and author uploads outside the player packages. The [Core English](Showcase/Workshop-English.txt) and [Simplified Chinese](Showcase/Workshop-ChineseSimplified.txt) descriptions are source material for the publishing owner. Check version, class counts, screenshots and gameplay claims against the intended build before reuse.
 
-From a source checkout, run `python Design/Workshop/Showcase/preview.py` at the repository root. Open the printed HTML path to preview both languages with local artwork, switch to a narrow layout or copy the BBCode. The preview approximates Steam. The script checks UTF-8 size with Windows newlines, BBCode nesting, local assets and matching image order.
+The [English patch notes](Showcase/PatchNotes-English.txt) and [Simplified Chinese patch notes](Showcase/PatchNotes-ChineseSimplified.txt) go in the Steam change notes field for the same release.
+
+Run `python Design/Workshop/Showcase/preview.py` at the repository root. Open the printed HTML path, select a description or patch notes in either language and use **Copy BBCode** to copy just that field. Append `?notes&zh` to open the Chinese patch notes directly. **Mobile** switches to a narrow layout. The preview approximates Steam. The script checks UTF-8 size with Windows newlines, BBCode nesting, local assets and matching image order.
 
 Use the preview’s gallery links to open the full-size files. [Gallery](Gallery/) contains the English set. For Chinese, substitute all six same-name shots in [Gallery-ZH](Gallery-ZH/). [Extras/Legacy](Extras/Legacy/) contains superseded UI shots. Keep source drafts, preview tools and gallery files outside the player packages.
 
