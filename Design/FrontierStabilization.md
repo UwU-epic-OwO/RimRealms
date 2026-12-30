@@ -25,88 +25,116 @@ Keep four facts separate. The actual faction owns diplomacy. The encounter defin
 | Ordinary enemy raid | Actual faction, original strategy and pawn kinds. Protect mandatory breachers, leaders, loadouts and arrival constraints. | Use the ordinary raid rules below. No change to storyteller frequency. |
 | Scripted raid, fixed quest pawn, children-only raid or explicit roster | Honor the author’s faction, body, role and equipment. | No general reshuffle, extra class roll or automatic equipment pass. Only explicitly authored features apply. |
 | Visitor, caravan, ally, settlement defender | Respect host faction, trade stock and special jobs. Preserve returning world pawns. | No new class roll from the raid slider. Eligible newly generated pawns already given a class may receive a legal kit once within their source allowance. No allowance means keep existing gear. |
-| Bestiary outlaw camp | Use the actual outlaws and site conditions. Keep creature encounters on their own species roster. | Price real classes, lineage and kit against the site budget before advertising opposition. Remove unlimited class planning. Turning off raider classes blocks new classed camps, preserving existing contracts. |
-| Frontier site | A real hostile partner supplies its own troops. Otherwise use a local band with the site culture and tech, distinct from its technical hostility proxy. | Keep advertised level range, objective roles, reinforcement limit and deadlines. Freeze the plan on acceptance. No ordinary raid slider or second upgrade pass. |
+| Bestiary outlaw camp | Use the actual outlaws and site conditions. Keep creature encounters on their own species roster. | Price real classes, lineage and kit against the site budget before advertising opposition. Remove unlimited class planning. Keep new classed camps under an independent encounter setting. Preserve old preferences on migration and retain existing contracts. |
+| Frontier site | A real hostile partner supplies its own troops. Otherwise use a local band with the site culture and tech, distinct from its technical hostility proxy. | Keep advertised level range, objective roles, reinforcement limit and deadlines. Freeze the plan on acceptance. No ordinary composition slider or second upgrade pass. Global hostile spell restrictions still apply. |
 | Guild aid or retaliation | Guild supplies its own members. Preserve signature relics and their ammo. | Keep the authored three roles. Use the same valuation to tune power within the mission. No extra raider seats. |
 | Existing pawn, recruit, return visit, resurrection, level-up or reload | Keep faction changes made through gameplay, genes, injuries, issued gear, class, spell resources and inventory. | No new roll, charge or refill. Keep accepted sites and saved rosters. Migrate legacy pack flags once. |
 
 Frontier pressure continues to use the home map at acceptance. Explain this on the board. Count living, standing, non-summoned adult free colonists present, their worn gear and primary weapons, and the strongest three active class levels. Show threat, objectives and maximum additional enemies. Snapshot the actual partner reference, local culture, provider, costs, roles, count and rewards. Re-entry must not reroll or rescale. If a provider disappears, preserve existing pawns and use a compatible local fallback only for ungenerated roles. No diplomatic reward without a real partner. Respect peaceful settings.
 
-## A2. Factions choose preferences
+## A2. Organizations and population
 
-Keep the four defaults and seven opt-ins in [world creation](Frontier.md#world-creation-and-saves). Use stable faction type IDs for preferences and saved instances for goodwill, names, treaties and rivals. Natural enemies can make peace. Do not silently add world factions to old saves. Omitted communities may have local bands without gaining settlements, trade or strategic raids.
+Start from what players want to meet in the world. A political organization explains who trades, who wages war and whose interests a contract serves. Its members can be of any ancestry. A Goblin in a trading house and a Goblin in a warband can both favor scouting while using different equipment.
 
-| Community | Default | Initial stance | Tech | Preferred roles, subject to legal kinds |
-| --- | --- | --- | --- | --- |
-| Goblin | Yes | Hostile | Neolithic | Skirmishers, short bows, rogues |
-| Orc | Yes | Hostile | Neolithic | Assault infantry, barbarians, fighters |
-| Elf | Yes | Neutral | Medieval | Archers, rangers, druids |
-| Dwarf | Yes | Neutral | Medieval | Armored infantry, crossbows, defensive support |
-| Kobold | No | Neutral | Neolithic | Light ranged troops and ambushers |
-| Halfling | No | Neutral | Neolithic | Mobile scouts and support |
-| Gnome | No | Neutral | Medieval | Ranged specialists and control |
-| Dragonborn | No | Hostile | Medieval | Heavy front line, paladins and sorcerers |
-| Tiefling | No | Neutral | Medieval | Warlocks, disruption and flanking |
-| Goliath | No | Hostile | Neolithic | Heavy melee and shock troops |
-| Aasimar | No | Neutral | Medieval | Protective fighters and healers |
+**Proposed new-world roster for review.** Names are working titles for localized types. Generate individual names and leaders. Keep instance references for diplomacy and contracts. Try one of each where enabled, with the existing Guild as independent broker. Each organization has a distinct purpose even before its longer campaign is built.
 
-These are preferences within legal options. No free class levels, extra population multiplier or universal conversion of a faction's members. Prefer a suitable role twice as often as an equally suitable ordinary role as a first trial. Keep the current twelve ordinary raid classes. Artificer needs separate AI and equipment validation before admission. A faction without a profile keeps native composition and technology. Respect third-party ownership of race generation.
+| Organization | Purpose and initial relations | Supplier tech | Initial weights per 100 eligible members |
+| --- | --- | --- | --- |
+| The Silver Chorus | Informants, travelling musicians, investigations and rescues. Approachable, initially neutral. | Industrial | Human 35, Elf 20, Halfling 15, Gnome 10, Tiefling 10, Goblin 5, Orc 5 |
+| The Verdant Compact | Wilderness wardens, monster disputes and ecological threats. Neutral. | Medieval | Elf 30, Human 20, Halfling 15, Goliath 10, Orc 10, Goblin 5, Kobold 5, Aasimar 5 |
+| The Iron Tusk Warband | A warlord coalition of Orc clans, Goblin bands and recruits. Initially hostile, open to truce. | Industrial, with scavenged equipment and mixed pawn kinds | Orc 45, Goblin 35, Kobold 10, Human 5, Goliath 5 |
+| The Black Ledger | Traders, mercenaries and protection contracts. Neutral and willing to change sides. | Industrial | Human 25, Dwarf 20, Tiefling 15, Gnome 10, Dragonborn 10, Orc 10, Goblin 5, Aasimar 5 |
 
-## A3. Resolve ancestry once
+Use the intelligence network and mercenary house as the starting point for Milestone II. Reserve the Radiant Concord and the Hollow Crown for the undead storyline. The Ivory Collegium can remain a contact until it has distinct play. The Silent Communion belongs to III. Avoid adding a world slot just to represent another species.
 
-1. With Biotech absent, hide genetic options and fantasy world-faction choices. Keep legacy references loadable, HAR support independent and contracts playable with compatible creatures or human roles. With native lineages or faction generation disabled, skip the corresponding rolls. The class slider never forces genes.
-2. Preserve HAR bodies, all existing non-baseliners, hybrids, custom or edited genomes, forced genes and xenotypes, reused world pawns and quest restrictions. Require positive evidence of a fresh eligible human baseliner. An unknown origin stays unchanged. Apply the game's adult growth stage for class access, including nonstandard races. Never use a universal age in years.
-3. Dedicated communities prefer their own enabled provider for eligible residents. Respect explicit Off and external-only. If unavailable, leave the original legal body and report the fallback. Do not send that pawn through another family's lottery.
-4. In supported ordinary factions, keep the 20% default among eligible baseliners. Draw family first, then a compatible provider. Do not duplicate odds already owned by an external provider, ideology or faction. Preserve other mods' restrictions. Combatants need combat-capable providers.
-5. With the extra classed-NPC option enabled, draw once for each remaining eligible new baseliner considered for a class. Give human 5% weight. Keep the proposed result with that candidate through pricing and selection. Only apply it if the candidate actually receives a class. Do not reroll expensive results until a cheaper race appears. If a class package fails, retain the ordinary result. The percentage describes draws, not a quota on arrivals.
-6. Record why a candidate was protected or skipped. Verify final body, skills, manipulation, speech or other actual casting requirements and weapons before committing a role. Do not assign based solely on a body about to be replaced. Normal class access never depends on having a fantasy lineage.
+- Give each organization its own traders, legal combat kinds, source of goods and reasons to negotiate. Its technology determines available tools. No faction-specific class multiplier. Industrial permits guns and modern clothing without guaranteeing them. Higher technology remains available to appropriate future suppliers.
+- Replace the eleven single-ancestry entries in new-world defaults and the normal picker. Keep old definitions, names, settlements, goodwill, saved references and ongoing missions intact. Do not merge two saved factions or silently create successors.
+- Goblin Warrens, Kobold Mine and Orc Stronghold describe places. A warband can own several sites. Other sites can belong to local bands. Bind the real partner, owner and equipment supplier once. A truce affects only that partner. Without a partner keep a non-diplomatic objective. Never infer diplomacy from a guard's species.
+- Proposed DLC behavior: keep these political groups usable with human members without Biotech, hide genetic switches and population editing, and preserve non-genetic missions. Keep the legacy species-only definitions out of new worlds. Confirm this change from the earlier no-Biotech picker policy at review.
 
-## A4. Buy a legal group, then upgrade it
+## A3. Ancestry and individual preferences
 
-**Ordinary hostile raids only.** Use the final combat group points after vanilla incident adjustments. Do not change the storyteller, repeat an incident, generate a second group of pawns or destroy surplus world pawns to balance a bill.
+**One decision per eligible identity.** Protect existing people, unique or returning world pawns, non-human bodies including HAR, non-baseliners, hybrids, edited genomes, provider-managed identities, forced genes, locked roles and explicit quest constraints. Every class requires the actual adult growth stage. A newborn, child or unknown existing character cannot become a new raid adventurer. No fresh generation evidence means no rewrite.
 
-1. Preserve a legal full-budget native option list before discretionary upgrades. Keep the original random outcome available for fallback. Reprice ordinary lineage changes at the option level. Check remaining points, explicit or computed per-unit maximum, strategy, group limits and required roles again after substitution. Never force a single expensive species to fill an otherwise impossible group. An originally empty group follows native handling.
-2. Use the full-budget legal group after ordinary ancestry as the headcount reference. Under 400 points or with class frequency off, stop here. Optional ordinary ancestry remains independent. Keep the existing exemptions for constrained raids.
-3. Choose from complete legal alternatives before spawning. Start from the full group. Replace optional seats with paid improvements only when needed. Keep the strategy's minimums, mandatory roles and the proposed headcount floor below. Retain enough resources to deliver the minimum package for each promised class seat. Compute eligible count and class target on each **final** alternative, with one shared rounding draw. Never recalculate the target repeatedly against a shrinking live group.
-4. Compare feasible alternatives in this order. Minimize the shortfall from the rounded class target without exceeding it. Prefer more filled class seats, then coverage of the faction's preferred roles. For equally complete teams, raise the weakest specialist toward the ordinary ceiling before buying a stronger leader. Once that floor is tied, retain more bodies, then prefer better role equipment and finally a stronger leader. Use a stable seeded draw only for remaining ties. Never remove a pawn for cosmetics or an upgrade that cannot be delivered. Return unused allowance to legal ordinary options where possible without invalidating the plan. Leave unspendable change unused.
-5. Generate the chosen roster once. Validate actual bodies and equipment before applying changes. Reduce an invalid upgrade or keep the original pawn. Record the difference. Never add unpriced extras to compensate. If a strategy or generation mod cannot support safe planning, keep its full native group and use only proven spare points. Phase B must demonstrate the option-level interception is safe before enabling reductions. No early flat deduction as a fallback.
-
-| Player setting | Saved value | Minimum retained headcount | Maximum share of group points for discretionary upgrades |
-| --- | ---: | ---: | ---: |
-| Off | 0 | 100% | 0% |
-| 1 in 10 | 1 | 75% | 30% |
-| 1 in 5 | 2 | 65% | 40% |
-| 1 in 3 | 4 | 60% | 48% |
-| Half | 3 | 55% | 48% |
-
-Round minimum headcount up. Higher native minimums always win. Keep existing saved values and use the same displayed order in both settings screens. The upgrade ceiling is a limit, never a reservation. It covers incremental class, specialist ancestry, equipment and supplies. Voluntary upgrades must also respect the strategy's individual threat ceiling. A hard cap can lower the achieved share. A uniform random rounding draw gives a fractional target its proportional chance of one extra seat. Do not guarantee an elite in a small group.
-
-## A5. Levels and spell access
-
-- Use the same eligible home defenders as A1 on the target map at incident time. Take the highest three positive total class levels. Use their actual mean if fewer than three qualify. With none, both level ceilings are one before scaling. Keep 75%, 100%, 125% and 150% and round halves upward, clamped to 1–20.
-- Ordinary ceiling is the scaled mean. At most one leader may reach the lower of the scaled highest and ordinary ceiling plus two. A leader is optional. A lone specialist uses the ordinary ceiling. Whether a level is affordable is a separate question.
-- Buy level one for the promised seats first. Raise the lowest viable level first, allowing a leader or role priority to break ties. Keep the strongest within two levels of the weakest classed member, even if a cheaper role could advance further. No level-nine exception. If even level one is impossible, reconsider the seat count before generating pawns. Never raise a character by ignoring cost.
-- Limit full casters to one per three specialists, rounded up, including healers. Prefer support before a second offensive caster. For initial trials allow at most one caster with access to ranks 7–9 per ordinary raid. Apply the player's lower spell limit first. Count actual available offensive, recovery and control spells, including subclass access. Respect concentration, reagents, slots and shared reactions. An authored veteran council may exceed this composition only with a visible warning and its own budget.
-- Do not use a class's name alone to judge its role. Validate melee reach, ranged equipment and the ability to use the selected powers. A nonviolent or otherwise ineligible pawn cannot fill an assault seat. Keep required siege and breaching jobs intact. Existing player levels, XP and multiclass progression are unaffected.
-
-## A6. One threat estimate per member
-
-| Component | Rule |
+| Population source | Decision |
 | --- | --- |
-| Base | Use the native option cost including the ordinary xenotype exactly once. Native weapons, apparel, genes and required supplies are already part of the original kind. |
-| Specialist lineage | Charge only a positive difference between the final and ordinary option costs. Use the same valuation for official, Core and external providers. Keep incompatible or unpriced external changes out of automatic substitution. Never claim a discount by stripping an identity. |
-| Training | Initially retain the existing combat-power bands in Experience.RaidCost. Use the greater of ten points per level and the band price minus final base cost. Apply the existing class factors to training only. Wizard, Sorcerer and Warlock ×1.60. Cleric, Druid and Bard ×1.40. Ranger and Paladin ×1.15. Others ×1.00. |
-| Kit | Charge a positive improvement over the starting kit only. Initial comparison buckets for minor, moderate, major, exceptional and extreme delivered gains are 4, 12, 28, 55 and 90 points. A retained or equivalent kit costs zero. Phase C must calibrate thresholds against actual combat. Reject upgrades outside calibrated coverage instead of treating 90 as unlimited buying power. |
-| Extras | Include additional potions, resurrection supplies and encounter-specific powers that the baseline does not provide. Reserve them within the upgrade limit before issue. Price once. If an extra lacks a validated price, omit it from discretionary upgrades during trials and report the missing price. |
+| New RimRealms organization | Draw directly from its weight table, including humans. Apply only legal providers for the requested kind. Renormalize available positive weights once. If none remain, preserve the legal native result. Skip both external-faction sliders and the extra classed roll. A 45% Orc weight stays 45% among unrestricted draws. |
+| Vanilla or third-party group | Check each candidate independently. Allow ordinary fresh human baseliners even in unfamiliar factions. Respect explicit faction, kind, ideology and provider restrictions. A non-human faction name or a human faction name alone decides nothing. Default ordinary chance 20%, adjustable 0–100%. Draw the family before the provider. |
+| Remaining eligible human baseliner in the second row selected for a class | If the existing extra draw is enabled, give humans 5% and compatible D&D families a combined 95%. Apply once, only if assigned. No duplicate weighting of a provider's own rolls. Preserve the distinction between a human explicitly required by the author and a random human option supplied by the group worker. |
 
-Sum member costs and any committed group extras. Total must fit the group points and discretionary spend must fit the setting. Keep fractional costs until comparison. Store the planned and delivered values separately for diagnostics. Validate the native individual cap on the actual option and, for the initial conservative trial, the complete upgraded member. If this prevents high-level units in otherwise suitable raids, review the calibrated ceiling using the strategy data before changing it. Never give additional spending power for lower AI activity, unavailable spells or equipment the pawn already owns.
+Do not use a whitelist of vanilla faction IDs. For a mixed Ratkin warband, preserve every Ratkin, including its leader. Allow an unrestricted, newly generated human mercenary in the same group to participate. A mod adding thousands of ordinary humans needs no manual integration. Provide an advanced per-faction exclusion for ambiguous identity mods. A provider restriction always wins. The external conversion toggle has no effect on authored RimRealms weights. A disabled genetic system or explicit species exclusion still applies everywhere.
+
+Roll once and retain the result, eligibility reason and cost through planning. Check the final body before assigning a role. Never repeatedly draw until an inexpensive species appears. Separate weights at draw time from the realized population after affordability, existing identities and explicit roles. Report both in tests.
+
+**Individual class tendencies, shared across factions.** Start with twice the weight for preferred classes when equally suitable. Apply once, never multiply again by faction. Consider relevant skills, equipment, capabilities and squad needs. All other legal classes keep positive weight. Use a neutral profile for humans and unknown providers unless a compatible profile is supplied. No automatic replacement of HAR bodies to obtain these preferences.
+
+| Ancestry | Preferred classes | Ancestry | Preferred classes |
+| --- | --- | --- | --- |
+| Goblin | Rogue, Ranger | Orc | Barbarian, Fighter |
+| Elf | Ranger, Druid | Dwarf | Fighter, Cleric |
+| Kobold | Rogue, Sorcerer | Halfling | Rogue, Bard |
+| Gnome | Wizard, Ranger | Dragonborn | Paladin, Sorcerer |
+| Tiefling | Warlock, Rogue | Goliath | Barbarian, Fighter |
+| Aasimar | Paladin, Cleric | Human | All legal classes equally weighted before individual fit |
+
+Retain the twelve validated ordinary raid classes for the first trial. Artificer still needs its own combat and equipment checks. A role may use melee weapons, bows or firearms as appropriate to supplier and training. Keep the same ancestry preference when a character moves between organizations. Do not reroll an existing class.
+
+## A4. Two independent raid controls
+
+Ask which experience the player wants. A few strong specialists, an entire trained army and an overwhelming magical assault should all be possible without editing definitions. Put the two sliders together in Quick Start and world rules, with a short estimate based on a representative group. Keep the storyteller in charge of incident frequency and the original point budget.
+
+| Slider | Range and trial default | Meaning |
+| --- | --- | --- |
+| Classed raiders | 0–100%, default 20% | Share of eligible combatants in the final ordinary raid. 0% adds none. 100% classes every eligible member. No mandatory ordinary filler. |
+| Class cost | 0–200%, default 100% | Percentage of incremental class-package threat charged to the raid. 100% pays the estimate once. 200% buys fewer upgraded bodies. 0% leaves the native body price unchanged at every level. |
+
+Retain the separate level target and AI activity controls. They affect actual power. The cost slider only changes what the director pays. Preserve old shares 0, 1/10, 1/5, 1/2, 1/3 by meaning, keeping one-third exact until edited. Treat missing cost as 100%. Never reinterpret saved enum 4 as 4%. Show a custom preset when settings diverge. New settings apply to future groups only.
+
+### Ordinary raids
+
+1. Establish the actual faction, legal native options, final combat points and mandatory strategy roles. Preserve a full native fallback without generating the pawns twice. Apply ordinary population choices with their real base cost. Recheck remaining points and the original explicit or computed individual maximum after every change of body.
+2. Determine each alternative's eligible members after protected roles and species resolution. For N eligible seats allocate the requested share of N, rounding once using a shared seeded fractional draw across alternatives. Zero and full are exact. No silent reduction of the requested ratio to spend leftover points. Existing protected characters, animals and scripted roles are outside the denominator. At 100% every eligible ordinary fighter must be classed, including small raids. Remove the universal 400-point exemption. Fixed quest and restricted groups retain A1 protections.
+3. Plan legal kinds, roles, individual ancestry, target levels and kits together. Start at the requested level target. For positive class cost, reduce optional headcount to pay for the desired team, recomputing the same share for each candidate count. Preserve strategy minimums. If rounding would eliminate the last requested specialist, reject that smaller roster and try lower levels with more seats. Once a group fits, prefer the largest feasible team at that target. Spend spare points only on legal additions that preserve the target share. No universal headcount floor, flat reservation, percentage ceiling on upgrade spend or guaranteed ordinary troops.
+4. If even the smallest legal team cannot fit, remove optional extras and reduce target levels together, then try again. Keep paid class slots ahead of luxuries. No free levels at positive cost. When even minimum-level roles cannot fit, preserve the native incident as an explicit last resort and record why the request was infeasible. Distinguish this from ordinary fractional rounding. Never fail a viable native incident or bypass a mandatory role to hit a slider. Show these limits in help and test them.
+5. Generate once. Retain chosen identities, validate actual bodies and kits, and use an equivalent legal role before giving up a promised class. Record requested and delivered shares, levels, budget, protections and failure reasons. Never replay a letter, spawn duplicates, destroy surplus world pawns or retry until a cheap lineage appears. For unsupported generation hooks retain native numbers and spend only demonstrably available points. Zero cost needs no reduction.
+
+## A5. Actual level and spell access
+
+Use standing, living, non-summoned adult free colonists on the target map. Average the top three positive total class levels or all available if fewer. Use one if none. Apply the existing 75/100/125/150% scale, round halves upward and clamp to 1–20. Ordinarily aim for this level across the team. A leader may use the scaled highest when affordable after ordinary targets. No special level-nine exception or forced two-level spread. An advanced fixed target of 1–20 can override colony scaling for deliberate challenges. Do not reduce an already viable raid because the colony has few or no classed characters.
+
+Prefer balanced roles in standard play. A third of classed members as full casters is a soft guide only. No absolute high-rank caster count limit. For deliberate extremes offer an advanced class pool with relative weights, including a casters-only preset. Disable illegal combinations in the preview. A zero weight excludes the class. An empty pool needs correction before saving. Keep required noncaster workers independent of this preference.
+
+**Enemy spell controls**
+
+- Highest usable rank is an integer slider from 0 to 9 inclusive. Zero allows cantrips only. Keep existing saved ranks exactly. Remove the old 0/3/6/9 normalization at load, copy, Quick Start and advanced settings. Use the actual cast rank, including upcasts.
+- Advanced settings list hostile spells with localized search, school and rank filters, explicit bans, a count of exclusions and a clear-bans action. Preserve stable spell IDs across languages and temporarily missing providers. A ban applies to every rank of that spell and overrides level, class, preset, reaction and encounter preference. Lowering the rank ceiling never erases the list.
+- Apply to hostile RimRealms casters including hostile expeditions, reactions, pre-buffs, resurrection, item casts of the same spell and special openers. Check preparation, target selection, cost reservation and release. On policy or allegiance changes invalidate stale plans and cancel newly forbidden warmups with normal refunds. Leave resolved effects, player casting, Delegate, friendly Guild aid, unrelated mod powers and nonspell racial actions alone. No required objective may rely on an enemy casting a banned spell.
+- Do not key prepared kits solely by highest rank. A ban edit at the same rank must take effect. Avoid handing out reagents exclusively for a banned spell. Give enemies a legal fallback such as normal attacks. A spell ban never entitles the director to buy more levels.
+
+## A6. One price per member
+
+First establish the cost of an ordinary unclassed counterpart with the same body, supplier, required gear and pawn kind. Include its final legal xenotype exactly once. A baseliner priced at 100 becoming an Orc at ×1.65 costs 165 in either class state. A 150-point native individual limit excludes that body. Preserve native constraints even at zero class cost.
+
+**Charged points = ordinary body and loadout + class cost percentage × (training + class equipment improvement + class supplies).**
+
+- Keep the existing training curve for initial comparison. Take the greater of ten points per level and the Experience.RaidCost band price minus final base cost. Apply ×1.60 to Wizard, Sorcerer and Warlock, ×1.40 to Cleric, Druid and Bard, ×1.15 to Ranger and Paladin and ×1.00 to others. No multiplier on equipment or the original body.
+- Charge only a delivered positive improvement over the original kit. Retained or equivalent gear adds zero. Compare the earlier 4/12/28/55/90 buckets in Phase C. Separately value extra class supplies. Restrict unvalidated optional upgrades rather than issue arbitrary equipment. Encounter-specific objectives, beasts and independent reinforcements stay on their own budgets.
+- Apply the slider once to the entire class-derived difference. At zero even a fully equipped level-20 specialist has the price of the same unclassed body. Native race, strategy, legal equipment and ammo constraints still apply. Track undiscounted threat and recoverable wealth separately. Warn about dangerous raids, performance and abundant loot at extreme settings. Do not impose a hidden balancing cap.
+- Only the native body is subject to the game's option cap. The entire charged group must fit its actual points. No separate cap on how much of the group one elite can consume. Keep fractional costs through the final comparison.
 
 ### Worked checks
 
-- **1,250 points, standard, twelve ordinary units costing 100 each.** Assume each is eligible, the effective individual ceiling is at least 270, defender levels cap both fighters at eight, role coverage is equal and the shared rounding draw is 0.5. Keep at least eight. Upgrades may use at most 500 points, but keeping all twelve leaves only 50. Retaining ten allows two level-six fighters. Each costs 120 extra using the 220 band. The total is 1,240. Retaining nine rounds 1.8 seats up to two. Level eight costs 170 extra per fighter using the 270 band. The total is also 1,240. With no other upgrades, prefer nine with two eights because the weakest specialist reaches the target. Eight bodies would buy no further levels, so keep the ninth. Never force a 750-point native search.
-- **A 100-point baseliner becomes an Orc at ×1.65.** The body costs 165. If it was already an Orc in the ordinary roster, the specialist conversion charge is zero. If changed only for a class, charge 65. If the native per-unit cap is 150, reject that substitution even with 1,000 points left. Never change an existing Orc back to human.
-- **Home levels 20, 10 and 6 at 100%.** Ordinary ceiling 12, leader ceiling 14. A funded team of 14, 12 and 12 is possible. A team of 14, 12 and 4 is invalid. With a sole level-20 defender the ceilings are both 20, but 20 and 2 remains invalid. If that defender is down and no other classed adults qualify, the unscaled reference falls to one.
-- **No eligible seats or no lawful kit.** Keep a viable original group when all improvements fail. A valid class can keep the original weapon and armor for zero kit surcharge. Neither case warrants a second incident.
+Assume 6,000 points, all eligible bodies cost 100, level 20 is allowed, no gear or supply change and no strategy minimum. A level-20 wizard has a training increment of (760 − 100) × 1.60 = 1,056.
+
+| Classed share | Class cost | Advanced pool | Example outcome |
+| --- | --- | --- | --- |
+| 0% | Any | Any | 60 ordinary bodies |
+| 20% | 0% | Mixed | 48 ordinary bodies and 12 specialists |
+| 100% | 100% | Wizards | 5 wizards at 1,156 each |
+| 100% | 50% | Wizards | 9 wizards at 628 each |
+| 100% | 0% | Wizards | 60 wizards at 100 each |
+
+These are arithmetic illustrations, not observed battles. In a shared roster a shift to costlier bodies can still reduce numbers. At 100% classed, 0% cost, fixed level 20 and wizards only, preserve all eligible bodies when their identities and required roles are unchanged. With rank 9 allowed and Meteor Swarm banned, no wizard may use it. A rank 5 ceiling permits ranks 0 through 5, subject to individual bans.
 
 ## A7. Equipment rules
 
@@ -121,9 +149,12 @@ Sum member costs and any committed group extras. Total must fit the group points
 Keep [the existing checks](FrontierChecks.md) and add independent generation, kit and spell probes in later phases. Preserve the original failure assertions where they reflect design.
 
 - Compare identical initial saves, random seeds, faction, strategy and arrival mode. Retain the full native result as control. For immediate edge-walking pirate raids at 1,250 points, inspect seeds 75 and 82 and the 750-point control. A legal control must never become an empty raid because of upgrades. A naturally empty control is recorded separately.
-- Exercise 175, 350, 399, 400, 750, 1,250, 3,000 and 6,000 points. Include all frequency settings, no or mixed defenders, a downed leader, specialists with restricted bodies, expensive single units, sieges, drop pods and fixed quest rosters. Check selected and delivered numbers, individual bounds, group totals, resource use and fallback reasons independently of the production cost calculation.
-- Check 0%, 20% and 100% ordinary ancestry with and without the extra class draw. Separate new, reused, restricted, unknown, drawn, selected and actually changed pawns. Audit both dedicated and ordinary factions. No duplicate provider odds or conversion on reload.
-- Compare base game, Biotech, all DLC, CE, Medieval Overhaul, both together, HAR and overlapping providers. Include the legal leather hat, tech-limited local Orc guards, no gear upgrades, old 0.6.2 saves and development saves with active missions. Check the English and Simplified Chinese settings, board, stat reports and guides.
+- Exercise 175, 350, 399, 400, 750, 1,250, 3,000 and 6,000 points. Include class shares 0/1/20/33/50/99/100% crossed with cost 0/50/100/200%, no or mixed defenders, a downed leader, specialists with restricted bodies, expensive single units, sieges, drop pods and fixed quest rosters. Check selected and delivered numbers, individual bounds, group totals, resource use and fallback reasons independently of the production cost calculation.
+- Check 0%, 20% and 100% ordinary ancestry with and without the extra class draw. Separate new, reused, restricted, unknown, drawn, selected and actually changed pawns. Audit both authored organizations and mixed mod factions. No duplicate provider odds or conversion on reload.
+- Compare base game, Biotech, all DLC, CE, Medieval Overhaul, both together, HAR and overlapping providers. Include the legal leather hat, local guards with and without industrial suppliers, no gear upgrades, old 0.6.2 saves and development saves with active missions. Check the English and Simplified Chinese settings, board, stat reports and guides.
 - Run the Eldritch Knight signature opener independently of raid generation. Keep the expected Magic Missile in its original fixture. Test higher-priority threats separately. Verify displayed Hussar aiming bonuses with automatic and semi-automatic weapon scaling. Repeat the war council with player direction and retreat options. Compare casualties, duration, resource use, loot and performance across seeds. Generation tests alone cannot establish parity.
 
-**Review before Phase B.** Decide whether to keep the proposed headcount floors, the two-level spread and the high-rank caster limit. Confirm home-map snapshots for contracts and supplier-based tech for local forces. Phase C owns the numerical calibration of equipment and consumables. Keep settings internal to tuning unless the player needs a meaningful new choice.
+- Verify that every population table sums to 100. Compare its draws at both extremes of the external-faction slider. Test a Ratkin leader with human mercenaries, mixed world pawns and a locked human quest target. Check migration of an existing Orc truce and two different Goblin settlements.
+- Test all ten rank limits, per-spell bans without changing rank, a reaction, a pre-buff, resurrection, an upcast, an interrupted warmup, allegiance changes and save reload. Compare a paid elite team with the zero-cost all-wizard scenario. Check both real-time performance and loot inflation before tuning presets.
+
+**Review before Phase B.** Confirm the organization roster and technology, non-Biotech political groups, new-world defaults, cost range and the optional fixed-level and caster-pool overrides. Keep the requested independent sliders, exact endpoints and spell controls. Phase C calibrates intermediate prices.

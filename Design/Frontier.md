@@ -4,7 +4,7 @@ Development roadmap. The milestone order is agreed. The detailed 1.5 rules are u
 
 ## Milestones
 
-- **I · Frontier** brings Ancestries and Bestiary into Core, builds the faction and expedition framework and addresses feedback from 0.6.2. The original three frontier communities grew into eleven configurable faction types. See [world creation and saves](#world-creation-and-saves).
+- **I · Frontier** brings Ancestries and Bestiary into Core, builds the faction and expedition framework and addresses feedback from 0.6.2. New-world planning now groups multiple ancestries into political organizations. Preserve the eleven earlier faction types for existing worlds. See [world creation and saves](#world-creation-and-saves).
 - **1.5 · Stabilization for 0.7.0** resolves inherited maintenance work from both expansions and aligns the systems that now share one NPC. See the [Phase A proposal](FrontierStabilization.md). Complete integration and balance checks before opening Milestone II.
 - **II · Faction conflicts and the dead** combines diplomacy, rival contracts and the necropolis. Test an intelligence network, mercenary company and undead hunters against a recurring lich whose phylactery can survive the expedition.
 - **III · Deep expeditions** combines underground societies, illithid colonies, legendary encounters and branching campaigns. An investigation can lead from a familiar frontier site to a colony with psychic relays, captives and an elder brain.
@@ -17,12 +17,12 @@ These are the original Milestone I design targets. Use [Frontier checks](Frontie
 
 ### A. Equipment that reflects the adventurer
 
-Extend the equipment checks in `Source/Guild/GuildOutfit.cs` into a shared selector. The ordinary raid hook in `Source/Combat/Adventurers/AdventurerRaid.cs` currently assigns classes after pawn generation. Fit new adventurers after class assignment and before deployment. Use the same selector for new Guild parties, frontier defenders, eligible visitors, allies and settlement defenders that already have classes. Keep existing eligibility and raid frequency rules. Never reroll an existing pawn on load, recruitment, level-up or re-entry.
+Extend the equipment checks in `Source/Guild/GuildOutfit.cs` into a shared selector. The ordinary raid hook in `Source/Combat/Adventurers/AdventurerRaid.cs` currently assigns classes after pawn generation. Fit new adventurers after class assignment and before deployment. Use the same selector for new Guild parties, frontier defenders, eligible visitors, allies and settlement defenders that already have classes. Keep native incident timing. Follow Phase A for proposed composition and cost controls. Never reroll an existing pawn on load, recruitment, level-up or re-entry.
 
 - Build a catalogue from active definitions. Add no ordinary weapon or armor definitions. Filter by pawn kind, faction technology, body parts, clothing layers, age, species, apparel restrictions, climate, material compatibility and actual weapon verbs. Apply exclusions and explicit compatibility overrides before heuristics. Keep required clothing, special roles, unique gear and quest items intact.
 - Rank valid combinations by class role, protection, mobility, range, material and quality. Keep existing superior gear. Plan a complete wearable outfit before replacing any piece. Preserve CE weapons and ammunition together unless a complete compatible loadout is available. Check magazine, reserves, bulk, shield usability and movement after fitting. Reuse existing equipment when the catalogue has no safe improvement.
 - Target ordinary gear at levels 1–4, good at 5–8, excellent at 9–12, excellent to masterwork at 13–16 and masterwork at 17–20. Reserve legendary rolls for named elites. At level 20 an advanced wizard should have a complete masterwork hyperweave outfit wherever the slots accept it. A medieval wizard gets the best legal textiles available. Fighters prioritize armor, while scouts prioritize mobility. Keep recovered equipment lootable.
-- Budget the improvement alongside class levels in `RaidLevels`. Preserve the native group's base cost. Spend the incremental threat once. Prefer fewer properly equipped elites when the budget is tight. Record raid strength and recoverable wealth across repeated seeds.
+- Budget the improvement alongside class levels in `RaidLevels`. Preserve the native group's base cost. Spend the incremental threat once. Let the player choose the classed share and how much upgrades count against the raid. Record raid strength and recoverable wealth across repeated seeds.
 
 Acceptance covers low and high levels of all classes, same-seed comparisons, incompatible bodies, missing materials, CE and Medieval Overhaul alone and together, and a recruited pawn kept through a reload. Verify that ordinary non-classed pawns keep their gear.
 
@@ -33,7 +33,7 @@ Start with one playable rescue contract, from accepting it on the Guild board to
 - Generate a connected entrance, guard post, branching tunnels, prison, alarm station, optional cache, leader room and exit. Validate walkability, keys and switches, rescue paths and a retreat route. Provide a known safe layout on generation failure.
 - Let players silence the alarm, negotiate a release, steal a key, break the gate or fight. Skills and spells open shortcuts. Every mandatory step has a route available without a particular class, ancestry or DLC.
 - Save the layout seed, chosen providers, site and faction references, difficulty, alarm state, objective progress, captives, opened caches and reward manifest. Preserve actual room changes while the site remains active. Test retreat, re-entry, blocked reward placement and save/load using [Guild regression checks](GuildQuests.md).
-- Add the goblin ancestry and a selectable goblin community. Use existing Bestiary providers for suitable guardians. The entry-level version should be viable for a first adventurer with ordinary colonist support.
+- Add the goblin ancestry and support a local band or a mixed warband as the site owner. Use existing Bestiary providers for suitable guardians. The entry-level version should be viable for a first adventurer with ordinary colonist support.
 
 ### C. Expand the frontier and test high-level play
 
@@ -49,9 +49,9 @@ Reuse Core Orc. Add Kobold alongside Goblin using the existing provider and line
 
 ## World creation and saves
 
-- With Biotech, start with one Goblin community, Orc clan, Elven court and Dwarven hold. Offer Kobold, Halfling, Gnome, Dragonborn, Tiefling, Goliath and Aasimar at zero. Without Biotech hide all community options and keep the original three definitions for saves. Goblins, Orcs, Dragonborn and Goliaths are natural enemies open to peace. Keep the rest neutral with trading and defensive groups. Allow the player to add individual instances. Do not replace vanilla factions, populate existing worlds on load or require an extra setup screen.
+- Proposed for 0.7.0: offer a small roster of mixed organizations. See [Phase A](FrontierStabilization.md#a2-organizations-and-population) for the Silver Chorus, Verdant Compact, Iron Tusk Warband and Black Ledger. Keep the Guild independent. Ancestry affects personal class preferences across organizations. Technology follows the actual equipment supplier. Retain saved single-ancestry faction instances and their relationships. Never replace vanilla factions or populate existing worlds on load.
 - A player who omits a faction can still encounter a local band through an enabled expedition. Such a band cannot found settlements, send caravans or trigger independent raids. Contracts that require a diplomatic partner need an actual world faction. Respect disabled content and peaceful storytellers. Provide nonviolent contracts.
-- Test zero, one and multiple instances, generated names in both languages, no duplicated faction on reload, and older saves with active Guild quests. Keep new settings limited to useful controls for equipment upgrades, technology limits, exclusions and expedition frequency or challenge.
+- Test zero, one and multiple instances, generated names in both languages, no duplicated faction on reload, and older saves with active Guild quests. Separate class share and class cost from level targets. Offer rank 0–9 and individual enemy spell exclusions.
 - Update English and Simplified Chinese in-game guidance, inspect both guide runs and flag public documentation changes for its maintainer.
 
 ## Next round art review
