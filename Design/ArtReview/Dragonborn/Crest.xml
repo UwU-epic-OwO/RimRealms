@@ -5,7 +5,11 @@
   </Operation>
   <Operation Class="PatchOperationAdd">
     <xpath>Defs/GeneDef[defName="RR_Crest"]</xpath>
-    <value><forcedHeadTypes><li>RR_PilotDragon</li></forcedHeadTypes></value>
+    <value>
+      <forcedHeadTypes><li>RR_PilotDragon</li></forcedHeadTypes>
+      <hairTagFilter><whitelist>true</whitelist><tags><li>Bald</li></tags></hairTagFilter>
+      <beardTagFilter><whitelist>true</whitelist><tags><li>NoBeard</li></tags></beardTagFilter>
+    </value>
   </Operation>
   <Operation Class="PatchOperationAdd">
     <xpath>Defs/GeneDef[defName="FacialRidges"]/renderNodeProperties/li</xpath>
@@ -29,5 +33,9 @@
   <Operation Class="PatchOperationReplace">
     <xpath>Defs/GeneDef[defName="RR_Crest"]/renderNodeProperties/li[texPath="StudyDragon/Crest"]/color</xpath>
     <value><colorType>Skin</colorType></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/PawnRenderTreeDef//li[nodeClass="PawnRenderNode_Hair" or nodeClass="PawnRenderNode_Beard"]</xpath>
+    <value><subworkerClasses><li>DragonHair</li></subworkerClasses></value>
   </Operation>
 </Patch>

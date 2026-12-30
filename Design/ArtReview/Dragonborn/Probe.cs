@@ -26,6 +26,12 @@ public sealed class DragonVisor : PawnRenderSubWorker
     public override bool CanDrawNowSub(PawnRenderNode node, PawnDrawParms parms) => PawnRenderNodeWorker_Apparel_Head.HeadgearVisible(parms) && parms.pawn.apparel.WornApparel.Any(a => a.def.defName == "Apparel_PowerArmorHelmet");
 }
 
+// Respect an existing save's style data while suppressing both human render nodes.
+public sealed class DragonHair : PawnRenderSubWorker
+{
+    public override bool CanDrawNowSub(PawnRenderNode node, PawnDrawParms parms) => parms.pawn.story?.headType?.defName != "RR_PilotDragon";
+}
+
 public sealed class DragonRidges : PawnRenderSubWorker
 {
     public override bool CanDrawNowSub(PawnRenderNode node, PawnDrawParms parms) => parms.pawn.story?.headType?.defName != "RR_PilotDragon";
@@ -39,6 +45,7 @@ public sealed class DragonStudy : GameComponent
 
     int f;
     Pawn p, h;
+    IntVec3 pivot;
     string path => GenFilePaths.SaveDataFolderPath;
 
     void Note(string s) => File.AppendAllText(path + "/study.txt", s + "\n");
@@ -49,8 +56,46 @@ public sealed class DragonStudy : GameComponent
         Rot4.North,
         Rot4.West
     };
+    readonly string[] paths =
+    {
+        "Red",
+        "Blue",
+        "White",
+        "Green",
+        "Black",
+        "Gold",
+        "Silver",
+        "Bronze",
+        "Copper",
+        "Brass"
+    };
+    readonly Pawn[] samples = new Pawn[10];
+    void Choose(Pawn pawn, string pathName)
+    {
+        var origin = pawn.AllComps.Single(c => c.GetType().FullName == "RimDND.OriginComp");
+        var choose = AccessTools.Method(origin.GetType(), "ChoosePath");
+        if (!(bool)choose.Invoke(origin, new object[] { "Dragonborn", pathName }))
+            throw new Exception("Lineage unavailable for " + pawn + " " + pathName);
+        Note(pathName + " " + pawn.story.SkinColor + " " + pawn.story.headType + " " + pawn.story.hairDef + " " + pawn.style.beardDef);
+    }
+
     public override void GameComponentOnGUI()
     {
+        if (f >= 400 && f < 455 && samples.All(s => s != null))
+        {
+            Widgets.DrawBoxSolid(new Rect(0, 80, 950, 466), new Color(.22f, .26f, .30f));
+            for (int i = 0; i < 10; i++)
+            {
+                int x = i % 5 * 190, y = i / 5 * 233 + 80;
+                GUI.DrawTexture(new Rect(x, y, 190, 190), PortraitsCache.Get(samples[i], new Vector2(190, 190), Rot4.South, new Vector3(0, 0, .32f), 1.88f, true, false, true, true));
+                Text.Anchor = TextAnchor.MiddleCenter;
+                Widgets.Label(new Rect(x, y + 190, 190, 39), paths[i]);
+                Text.Anchor = TextAnchor.UpperLeft;
+            }
+
+            return;
+        }
+
         if (p == null || f < 50 || f >= 300)
             return;
         Widgets.DrawBoxSolid(new Rect(0, 80, 1020, 506), new Color(0.22f, 0.26f, 0.30f));
@@ -119,6 +164,7 @@ public sealed class DragonStudy : GameComponent
             {
                 Find.Selector.ClearSelection();
                 map.weatherManager.TransitionTo(WeatherDefOf.Clear);
+                Find.TickManager.DebugSetTicksGame(Find.TickManager.TicksGame + (int)((1.49f - GenLocalDate.DayPercent(map)) * 60000) % 60000);
                 Find.TickManager.Pause();
             }
 
@@ -159,7 +205,7 @@ public sealed class DragonStudy : GameComponent
                 ScreenCapture.CaptureScreenshot(path + "/frame" + f + ".png");
             if (f == 94)
             {
-                p.story.skinColorOverride = new Color(.80f, .78f, .82f);
+                Choose(p, "White");
                 Refresh();
             }
 
@@ -194,8 +240,6 @@ public sealed class DragonStudy : GameComponent
             {
                 foreach (var item in p.apparel.WornApparel.Where(a => a.def.defName != "Apparel_CollarShirt").ToList())
                     item.Destroy();
-                p.story.hairDef = HairDefOf.Bald;
-                p.style.beardDef = BeardDefOf.NoBeard;
                 Find.ScreenshotModeHandler.Active = true;
                 Refresh();
             }
@@ -209,10 +253,62 @@ public sealed class DragonStudy : GameComponent
 
             if (f == 380)
             {
+                pivot = GenRadial.RadialCellsAround(map.Center, 45, true).First(c => CellRect.CenteredOn(c, 6, 3).All(v => v.Standable(map) && !v.Fogged(map) && !v.Roofed(map) && v.GetThingList(map).All(item => item is Plant || item is Filth)));
+                foreach (var v in CellRect.CenteredOn(pivot, 6, 3))
+                {
+                    foreach (var plant in v.GetThingList(map).OfType<Plant>().ToList())
+                        plant.DeSpawn();
+                    map.terrainGrid.SetTerrain(v, TerrainDefOf.Soil);
+                }
+
+                for (int i = 0; i < paths.Length; i++)
+                {
+                    if (paths[i] == "White")
+                    {
+                        samples[i] = p;
+                        continue;
+                    }
+
+                    var a = PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist, Faction.OfPlayer, fixedGender: i % 2 == 0 ? Gender.Male : Gender.Female, fixedBiologicalAge: 28, forcedXenotype: DefDatabase<XenotypeDef>.GetNamed("RR_Dragonborn")));
+                    GenSpawn.Spawn(a, CellFinder.RandomClosewalkCellNear(p.Position, map, 6), map, Rot4.South);
+                    a.apparel.DestroyAll();
+                    Choose(a, paths[i]);
+                    samples[i] = a;
+                }
+            }
+
+            if (f >= 380 && f < 455)
+                Find.CameraDriver.SetRootPosAndSize(p.DrawPos + Vector3.left * 27, 6);
+            if (f == 444)
+                ScreenCapture.CaptureScreenshot(path + "/lineage.png");
+            if (f == 455)
+            {
+                for (int i = 0; i < samples.Length; i++)
+                {
+                    var a = samples[i];
+                    a.DeSpawn();
+                    GenSpawn.Spawn(a, pivot + IntVec3.East * (i % 5 * 2 - 4) + IntVec3.North * (1 - i / 5 * 2), map, Rot4.South);
+                    a.Drawer.tweener.ResetTweenedPosToRoot();
+                    a.Rotation = Rot4.South;
+                }
+            }
+
+            if (f >= 455 && f < 515)
+            {
+                Find.CameraDriver.SetRootPosAndSize(pivot.ToVector3Shifted(), 14);
+                if (f == 485)
+                    foreach (var a in samples)
+                        a.Rotation = Rot4.East;
+                if (f == 480 || f == 510)
+                    ScreenCapture.CaptureScreenshot(path + "/far" + f + ".png");
+            }
+
+            if (f == 515)
+            {
                 Find.TickManager.CurTimeSpeed = TimeSpeed.Fast;
             }
 
-            if (f >= 380 && f % 4 == 0)
+            if (f >= 515 && f % 4 == 0)
                 Note(f + " " + string.Join(" ", p.AllComps.Where(c => c.GetType().Namespace == "FacialAnimation").Select(c => AccessTools.Field(c.GetType(), "Shape")?.GetValue(c))));
             if (f == 845)
                 Application.Quit();
