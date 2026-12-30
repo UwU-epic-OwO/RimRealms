@@ -200,11 +200,15 @@ public sealed partial class OriginComp
             check(arrivals.Count>0 && arrivals.All(p=>p.Faction==pirates && p.RaceProps.Humanlike && p is not SummonedPawn),
                 "Ordinary pirate raid brings no monsters or summons");
             int specialists=arrivals.Count(p=>p.GetComp<OriginComp>()?.HostileAdventurer==true);
-            float spent=arrivals.Where(p=>p.GetComp<OriginComp>()?.HostileAdventurer==true).Sum(p=>{
-                int rank=p.GetComp<OriginComp>().Build.Level;
-                float power=p.kindDef.combatPower;
-                return RaidLevels.Cost(power,rank,p.GetComp<OriginComp>().Build.ClassAt(1));
-            });
+            float Bill(OriginComp promote=null){
+                var bill=new RaidPremium();
+                foreach(var p in arrivals){
+                    var c=p.GetComp<OriginComp>();
+                    if(c?.HostileAdventurer==true)bill.Add(p.kindDef.combatPower,c==promote?16:c.Build.Level,c.Build.ClassAt(1));
+                }
+                return bill.Total(1);
+            }
+            float spent=Bill();
             check(spent>0 && spent<=parms.points-arrivals.Sum(p=>p.kindDef.combatPower)+.01f,"Bodies and training fit the real budget");
             var crew=arrivals.Select(p=>p.GetComp<OriginComp>()).Where(p=>p?.HostileAdventurer==true).ToList();
             log("Roster · "+string.Join(", ",crew.Select(c=>c.ClassLabel)));
@@ -221,9 +225,7 @@ public sealed partial class OriginComp
             check(AdventurerParty.Plan(arrivals,5,limits,9).Count==0,"Cannot overspend on a single elite");
             float spare=parms.points-arrivals.Sum(p=>p.kindDef.combatPower)-spent;
             bool affordable=crew.Any(c=>{
-                float power=c.Caster.kindDef.combatPower;
-                var path=c.Build.ClassAt(1);
-                return RaidLevels.Cost(power,16,path)-RaidLevels.Cost(power,c.Build.Level,path)<=spare+.001f;
+                return Bill(c)-spent<=spare+.001f;
             });
             check(crew.Max(c=>c.Build.Level)<=16 && crew.Count(c=>c.Build.Level>limits.party)<=1 &&
                 (!affordable || crew.Max(c=>c.Build.Level)==16),"Veteran leader when affordable and allies respect local levels");

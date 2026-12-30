@@ -84,3 +84,36 @@ At 1,500 points the restricted caster draw went from five at level 5 to three at
 Keep base costs, equipment, ancestry and the two player controls unchanged. Compare current prices with a 10% and 20% surcharge on the training component of each additional Fireball-capable enemy after the first. Use the same legal raid kit, spell restrictions and rank for reservation and final pricing. Scale the surcharge with the existing class cost slider. No extra charge at zero or when the spell is unavailable. This isolates a testable hypothesis about overlapping bursts. Other spells and the bard may explain some of the observed effect.
 
 Track when a small change drops an entire attacker. Compare retaining the roster by reducing the extra caster's rank in adaptive mode against simply losing a seat. Respect fixed level and forced class-share settings. Vary game tick, incident seed, supplier and defender placement, and include a Fireball ban control. Record the first 600 ticks of casualties and actual retreats alongside the final result. No live balance changes in this round.
+
+## Third round · Burst pricing and numbers
+
+[RaidPricingResults.csv](RaidPricingResults.csv) contains the composition tests and matched skirmishes. Use the same template as the second round. Parallel runs are suitable for checking the actual roster and point limits. Small differences in generated kit and timing remained between fresh processes even with the same incident seed. Compare delivered levels and budget first. A change in casualties without a change in roster does not establish a causal effect of the price.
+
+```powershell
+$common = @{Game=$gameCopy; Profile=$template; Ticks=3600}
+./Tests/RaidTrials.ps1 @common -Formation party -Modes casters -Seeds 79,82 -Policy auto -Rates 0,10,15,20
+./Tests/RaidTrials.ps1 @common -Formation party -Modes casters -Seeds 82 -Points 1450 -Policy auto -Rates 0,10,15,20
+./Tests/RaidTrials.ps1 @common -Formation party -Modes casters -Seeds 82 -Points 1450 -Policy fixed,auto-ban
+./Tests/RaidTrials.ps1 @common -Formation party -Modes casters -Seeds 79 -Delays 37 -Policy auto,auto-ban
+./Tests/RaidTrials.ps1 @common -Formation many,few -Modes rifles,melee,wizards -Seeds 79,82,93 -Levels 15,17
+```
+
+For incidents, `rate` varies only the additional Fireball training charge. The slider for the whole class package stays at 100%. Auto derives its target from the eight level-10 defenders. Fixed requests level 10 without a downgrade. The price preview and final ledger both exempt the most expensive qualifying attacker. Class, level, spell access and the raid kit establish eligibility before combat. A character can be priced for a spell without getting a turn to cast it. No surcharge applies to the weapon, armor, body or ancestry. `earlyA` and `earlyD` report standing attackers and defenders after 600 ticks or at an earlier cutoff. Blank retreat counts predate instrumentation. A retreat count records standing attackers in exit or flee behavior at cutoff.
+
+At 1,500 points both draws retained a bard and two level-10 wizards at all four rates. At 15%, prices moved from 1,265 to 1,302.2 and from 1,426 to 1,478.8. Delaying seed 79 by 37 ticks changed the draw to sorcerer, druid and warlock. Both the allowed and banned versions cost 1,269. They released one and zero Fireballs respectively.
+
+The 1,450-point seed 82 case sits between price bands. With the surcharge off the three level-10 attackers cost 1,426. At 10%, 15% and 20% the automatic allocator retained two tens and one eight for 1,339.6, 1,352.4 and 1,365.2 points. Rank 9 costs as much as rank 10 for this member. Fixed 10 at 15% instead sent two attackers for 936 points. Banning Fireball restored all three tens at 1,426 and no hostile Fireball was released. Other spells still threatened the line. The observations support the budget behavior but cannot distinguish an optimal rate among 10%, 15% and 20%. Keep the provisional 15% for further tests.
+
+### Matched skirmishes
+
+These are constructed fights outside the incident generator. The large side has six level-5 fighters with rifles, six level-5 barbarians with swords or seven level-5 wizards with rifles. The small side has two of the same class at the requested elite level. Both start in lines 18 cells apart with normal equipment, flak vests and combat skills of 12. The weapons are held constant by class. Pawn traits, class resources and generated spells can differ. The large side attacks in `many` and defends in `few`. The raider uses the hostile controller, the colonist uses full delegation. Each seed is played both ways. The roles rotate across newly generated groups, not cloned individuals.
+
+For this comparison normalize the body to 100 points, disable the equipment upgrade and include the same training and combination prices on both sides. Ignore the incident budget in duel mode. The first series against level 15 costs 1,320 vs 1,120 for martials and 2,216.8 vs 1,782.4 for wizards. The larger side won 15/18 but also had more points. The second series uses level 17 for equal martial costs and a 4.25% advantage for the larger wizard team (2,216.8 vs 2,126.4).
+
+| Larger team against level 17 | Attacking W/L/unresolved | Defending W/L/unresolved |
+| --- | --- | --- |
+| Fighters with rifles | 3/0/0 | 2/1/0 |
+| Barbarians with swords | 2/0/1 | 1/2/0 |
+| Wizards with rifles | 3/0/0 | 0/3/0 |
+
+The attackers won every wizard battle in the second series. For martial classes combined, the larger side won eight of twelve, lost three and had one timeout. Keep linear body cost for now. Three mirrored seeds are too few to estimate a universal headcount multiplier. Test a small increase to ranged martial training separately from existing Fireball pricing, varying distance, cover and target selection before changing live costs. No CE or Medieval Overhaul in these 52 battles.

@@ -8,11 +8,14 @@ param(
     [int[]]$Points=@(1500),
     [ValidateRange(1,20)][int[]]$Levels=@(10),
     [int[]]$Seeds=@(79),
-    [ValidateSet('ordinary','mixed','full','casters','wizards')][string[]]$Modes=@('ordinary','mixed','full','casters'),
-    [ValidateSet('line','spread','open','cover','bows','marine','party')][string[]]$Formation=@('line'),
+    [ValidateSet('ordinary','mixed','full','casters','wizards','melee','rifles')][string[]]$Modes=@('ordinary','mixed','full','casters'),
+    [ValidateSet('line','spread','open','cover','bows','marine','party','many','few')][string[]]$Formation=@('line'),
     [ValidateSet('native','fantasy')][string]$Population='native',
     [ValidatePattern('^[a-zA-Z0-9_]+$')][string]$Faction='Pirate',
     [ValidateRange(60,18000)][int]$Ticks=1800,
+    [ValidateRange(0,100)][int[]]$Rates=@(15),
+    [ValidateSet('auto','fixed','auto-ban','fixed-ban')][string[]]$Policy=@('fixed'),
+    [ValidateRange(0,600)][int[]]$Delays=@(0),
     [ValidateRange(1,6)][int]$Parallel=1
 )
 $ErrorActionPreference='Stop'
@@ -29,7 +32,15 @@ $cases=foreach($budget in $Points){
     foreach($seed in $Seeds){
         foreach($level in $Levels){
             foreach($mode in $Modes){
-                foreach($layout in $Formation){"$budget,$level,$seed,$mode,$Population,$Faction,$Ticks,$layout"}
+                foreach($layout in $Formation){
+                    if($layout -in 'many','few' -and $level -le 5){throw 'Duel elite level must exceed 5'}
+                    if($layout -in 'many','few' -and $mode -notin 'melee','wizards','rifles'){throw 'Choose a duel class'}
+                    foreach($rate in $Rates){
+                        foreach($rule in $Policy){
+                            foreach($delay in $Delays){"$budget,$level,$seed,$mode,$Population,$Faction,$Ticks,$layout,$rate,$rule,$delay"}
+                        }
+                    }
+                }
             }
         }
     }

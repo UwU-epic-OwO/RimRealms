@@ -153,6 +153,26 @@ public sealed partial class FrontierChecks : GameComponent
     void RaidComposition(){
         var map=Find.CurrentMap;
         var rules=RimDndMod.Settings;
+        rules.enemySpellCap=9;
+        rules.bannedSpells.Clear();
+        rules.adventurerGear=true;
+        var pair=new RaidPremium();
+        pair.Add(100,10,C.Wizard);
+        float one=RaidLevels.Cost(100,10,C.Wizard);
+        Check(pair.Total(1)==one,"Single caster unchanged");
+        pair.Add(100,10,C.Sorcerer);
+        Check(Math.Abs(pair.Total(1)-2*one-(one-RaidLevels.GearCost(10))*.15f)<.001f &&
+            pair.Total(0)==0 && pair.Total(.5f)==pair.Total(1)/2,"Only extra training scales");
+        Check(!OriginComp.RaidFireball(C.Wizard,4) && OriginComp.RaidFireball(C.Wizard,5) &&
+            !OriginComp.RaidFireball(C.Warlock,10),"Raid kit and minimum rank");
+        rules.enemySpellCap=2;
+        Check(!OriginComp.RaidFireball(C.Wizard,20),"Low cap removes burst premium");
+        rules.enemySpellCap=9;
+        rules.bannedSpells.Add("fireball");
+        Check(!OriginComp.RaidFireball(C.Sorcerer,10),"Ban removes burst premium");
+        rules.bannedSpells.Clear();
+        Check(RaidPremium.Fits(1520,1450,1500,true) && !RaidPremium.Fits(1520,1450,1500,false) &&
+            !RaidPremium.Fits(1660,1450,1500,true) && !RaidPremium.Fits(1520,1510,1500,true),"Near miss bounds");
         rules.fixedRaidLevel=20;
         rules.adventurerAncestries=false;
         rules.bannedSpells.Add("meteorSwarm");

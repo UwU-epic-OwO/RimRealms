@@ -41,6 +41,29 @@ internal readonly struct RaidLevels
     });
 }
 
+// The most expensive eligible caster pays the normal price. This keeps
+// the total independent of pawn order, including after a leader promotion.
+internal partial struct RaidPremium
+{
+    float baseCost,burst,largest;
+    static partial void TrialRate(ref float rate);
+    internal static float Rate{
+        get{float rate=.15f;TrialRate(ref rate);return rate;}
+    }
+    internal void Add(float power,int rank,C path){
+        float price=RaidLevels.Cost(power,rank,path);
+        baseCost+=price;
+        if(!OriginComp.RaidFireball(path,rank))return;
+        float training=price-RaidLevels.GearCost(rank);
+        burst+=training;
+        largest=Math.Max(largest,training);
+    }
+    internal float Total(float scale)=>scale*(baseCost+(burst-largest)*Rate);
+    internal static int Floor(int target,bool adaptive)=>adaptive?Math.Max(1,target-2):target;
+    internal static bool Fits(float target,float floor,float budget,bool adaptive)=>
+        target<=budget+.001f || adaptive && target<=budget*1.1f+.001f && floor<=budget+.001f;
+}
+
 internal static class AdventurerParty
 {
     static readonly C[][] roles={
@@ -133,10 +156,23 @@ internal static class AdventurerParty
             picks.Add((pick,path));
             available.Remove(pick);
         }
-        float Price(Candidate body,C path,int rank)=>body.ancestryCost+scale*RaidLevels.Cost(body.power,rank,path);
+        var ranks=new int[picks.Count];
+        float Price(){
+            var premium=new RaidPremium();
+            float ancestry=0;
+            for(int i=0;i<picks.Count;i++){
+                var (body,path)=picks[i];
+                ancestry+=body.ancestryCost;
+                premium.Add(body.power,ranks[i],path);
+            }
+            return ancestry+premium.Total(scale);
+        }
+        bool adaptive=rules?.fixedRaidLevel==0;
+        int minimum=rules?.fixedRaidLevel>0?levels.party:1;
+        Array.Fill(ranks,minimum);
         // The optional second ancestry draw is subordinate to paid class seats.
         // Keep the original legal body if its replacement would break the budget.
-        bool keepBody=picks.Sum(x=>Price(x.body,x.path,1))>budget+.001f;
+        bool keepBody=Price()>budget+.001f;
         if(keepBody){
             for(int i=0;i<picks.Count;i++){
                 var (body,path)=picks[i];
@@ -145,15 +181,28 @@ internal static class AdventurerParty
             }
         }
         var result=new List<(Pawn,C,int,bool)>();
-        for(int rank=levels.party;rank>=1;rank--){
-            float cost=picks.Sum(x=>Price(x.body,x.path,rank));
-            if(cost>budget+.001f)continue;
-            // Once the team target is paid, offer the promotion to the first
-            // affordable member. A costly first pick must not block a cheaper leader.
-            int leader=picks.FindIndex(x=>cost+Price(x.body,x.path,levels.leader)-Price(x.body,x.path,rank)<=budget+.001f);
-            if(leader>0)(picks[0],picks[leader])=(picks[leader],picks[0]);
-            foreach(var (body,path) in picks)
-                result.Add((body.pawn,path,result.Count==0 && leader>=0?levels.leader:rank,keepBody));
+        for(int rank=levels.party;rank>=minimum;rank--){
+            Array.Fill(ranks,rank);
+            if(Price()>budget+.001f)continue;
+            // Buy back individual ranks, including free steps across price bands.
+            if(adaptive)for(int next=rank+1;next<=levels.party;next++){
+                for(int i=0;i<ranks.Length;i++){
+                    if(ranks[i]!=next-1)continue;
+                    ranks[i]=next;
+                    if(Price()>budget+.001f)ranks[i]--;
+                }
+            }
+            for(int i=0;i<ranks.Length && levels.leader>ranks.Max();i++){
+                int old=ranks[i];
+                ranks[i]=levels.leader;
+                if(Price()<=budget+.001f){
+                    (picks[0],picks[i])=(picks[i],picks[0]);
+                    (ranks[0],ranks[i])=(ranks[i],ranks[0]);
+                    break;
+                }
+                ranks[i]=old;
+            }
+            for(int i=0;i<picks.Count;i++)result.Add((picks[i].body.pawn,picks[i].path,ranks[i],keepBody));
             break;
         }
         return result;

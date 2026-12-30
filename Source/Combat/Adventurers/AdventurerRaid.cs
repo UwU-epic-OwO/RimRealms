@@ -87,15 +87,26 @@ static class AdventurerRaid
             bodies[0]=native.Where(x=>!Ordinary(x.Option.kind)).Sum(x=>x.Cost);
             for(int i=0;i<seats.Count;i++)bodies[i+1]=bodies[i]+seats[i].Cost;
             var premiums=new float[wanted+1];
+            bool adaptive=rules.fixedRaidLevel==0;
+            var lower=new float[wanted+1];
+            float scale=rules.classCostPercent/100f;
             for(int level=current.levels.party;level>0;level--){
-                for(int i=0;i<wanted;i++)premiums[i+1]=premiums[i]+
-                    RaidLevels.Cost(seats[i].Cost,level,current.orders[i])*rules.classCostPercent/100f;
+                var target=new RaidPremium();
+                var floor=new RaidPremium();
+                for(int i=0;i<wanted;i++){
+                    target.Add(seats[i].Cost,level,current.orders[i]);
+                    floor.Add(seats[i].Cost,RaidPremium.Floor(level,adaptive),current.orders[i]);
+                    premiums[i+1]=target.Total(scale);
+                    lower[i+1]=floor.Total(scale);
+                }
                 for(int count=seats.Count;count>0 && Wanted(count)>0;count--){
-                    if(bodies[count]+premiums[Wanted(count)]>__0)continue;
+                    int n=Wanted(count);
+                    if(!RaidPremium.Fits(bodies[count]+premiums[n],bodies[count]+lower[n],__0,adaptive))continue;
                     int left=count;
                     __result=native.Where(x=>!Ordinary(x.Option.kind) || left-- > 0).ToList();
                     return;
                 }
+                if(!adaptive)break;
             }
         }finally{Rand.PopState();}
     }

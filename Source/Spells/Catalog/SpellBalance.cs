@@ -50,7 +50,10 @@ public sealed partial class OriginComp
 {
     internal bool EnemySpellAllowed(string id){
         int i=SpellLists.Index(id);
-        return i>=0 && (GuildAlly || (Pages[i].rank<=EnemyTuning.SpellCap && !RimDndMod.Settings.bannedSpells.Contains(id)));
+        return i>=0 && (GuildAlly || RaidSpellAllowed(i));
+    }
+    static bool RaidSpellAllowed(int i){
+        return Pages[i].rank<=EnemyTuning.SpellCap && !RimDndMod.Settings.bannedSpells.Contains(Pages[i].id);
     }
     // Only the hostile controller reads these. Player automation never uses them.
     int RaidDecisionDelay()=>EnemyTuning.Activity switch{0=>30+Caster.thingIDNumber%9,2=>6+Caster.thingIDNumber%4,_=>12+Caster.thingIDNumber%7};

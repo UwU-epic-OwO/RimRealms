@@ -31,6 +31,11 @@ public sealed partial class OriginComp
         C.Sorcerer=>sorceryKit,C.Warlock=>pactKit,C.Paladin=>knightKit,C.Ranger=>rangerKit,C.Fighter or C.Rogue=>thirdKit,
         _=>Array.Empty<string>()
     };
+    internal static bool RaidFireball(C path,int level){
+        if(!RaidKit(path).Contains("fireball"))return false;
+        int i=SpellLists.Index("fireball");
+        return i>=0 && level>=2*Pages[i].rank-1 && RaidSpellAllowed(i);
+    }
     internal static bool InRaidKit(string id)=>AdventurerParty.Paths.Any(path=>RaidKit(path).Contains(id));
     internal void PrepareAdventurer(C path){
         preparedRaidCap=RaidKitCap;

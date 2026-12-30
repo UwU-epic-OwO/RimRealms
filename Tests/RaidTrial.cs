@@ -6,9 +6,16 @@ using HarmonyLib;
 using RimWorld;
 using Verse;
 using Verse.AI;
+using Verse.AI.Group;
 using C=RimDND.PathClass;
 
 namespace RimDND;
+
+internal partial struct RaidPremium
+{
+    internal static int TestPercent=15;
+    static partial void TrialRate(ref float rate)=>rate=TestPercent/100f;
+}
 
 // One disposable colony per battle. Let the incident choose the roster,
 // equipment and Lord, then stage both sides on the same open range.
@@ -35,21 +42,33 @@ public sealed partial class OriginComp
         string mode=args[3],population=args[4],factionId=args[5];
         int ticks=int.Parse(args[6]);
         string formation=args.Length>7?args[7]:"line";
+        if(args.Length>8)RaidPremium.TestPercent=int.Parse(args[8]);
+        string policy=args.Length>9?args[9]:"fixed";
+        int delay=args.Length>10?int.Parse(args[10]):0;
+        bool duel=formation is "many" or "few";
+        bool many=formation=="many";
+        C duelPath=mode=="wizards"?C.Wizard:mode=="melee"?C.Barbarian:C.Fighter;
+        int lowCount=duelPath==C.Wizard?7:6;
+        int guardLevel=duel?(many?level:5):10;
+        if(duel && many)level=5;
+        if(delay>0)for(int tick=0;tick<delay;tick++)Find.TickManager.DoSingleTick();
         var faction=Find.FactionManager.AllFactionsListForReading.FirstOrDefault(f=>f.def.defName==factionId && !f.defeated);
         if(faction==null)throw new InvalidOperationException("Missing supplier "+factionId);
         if(!faction.HostileTo(Faction.OfPlayer))faction.TryAffectGoodwillWith(Faction.OfPlayer,-200,false,false);
         var rules=RimDndMod.Settings;
-        rules.raidShare=mode switch{"ordinary"=>0,"mixed"=>20,"full" or "casters" or "wizards"=>100,
+        rules.raidShare=mode switch{"ordinary"=>0,"mixed"=>20,"full" or "casters" or "wizards" or "melee" or "rifles"=>100,
             _=>throw new ArgumentException(mode)};
         rules.raidWeights.Clear();
-        if(mode is "casters" or "wizards")foreach(var path in AdventurerParty.Paths)
-            rules.raidWeights[path.ToString()]=(mode=="casters"?AdventurerParty.Role(path) is 1 or 2:path==C.Wizard)?1:0;
-        rules.fixedRaidLevel=level;
+        if(mode is "casters" or "wizards" or "melee" or "rifles")foreach(var path in AdventurerParty.Paths)
+            rules.raidWeights[path.ToString()]=(mode=="casters"?AdventurerParty.Role(path) is 1 or 2:path==duelPath)?1:0;
+        rules.fixedRaidLevel=policy.StartsWith("auto")?0:level;
+        rules.enemyLevelPercent=100;
         rules.classCostPercent=100;
-        rules.adventurerGear=true;
+        rules.adventurerGear=!duel;
         rules.limitGearTech=true;
         rules.enemySpellCap=9;
         rules.bannedSpells.Clear();
+        if(policy.EndsWith("ban"))rules.bannedSpells.Add("fireball");
         rules.adventurerAncestries=false;
         rules.ancestryPercent=population=="fantasy"?100:0;
         Current.Game.GetComponent<SetupControls>().nativeLineages=population=="fantasy";
@@ -57,18 +76,19 @@ public sealed partial class OriginComp
         var center=PrepareCombatField(map);
         Caster.DeSpawn();
         var defenders=new List<Pawn>();
-        Rand.PushState(731);
+        Rand.PushState(duel?seed^731:731);
         try{
             bool squad=formation is "open" or "cover" or "bows" or "marine" or "party";
             var roles=new[]{C.Fighter,C.Ranger,C.Cleric,C.Wizard};
-            for(int i=0;i<(squad?8:4);i++){
+            int count=duel?(many?2:lowCount):squad?8:4;
+            for(int i=0;i<count;i++){
                 var p=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist,Faction.OfPlayer,
                     tile:map.Tile,forceGenerateNewPawn:true,canGeneratePawnRelations:false,allowPregnant:false,
                     mustBeCapableOfViolence:true,fixedBiologicalAge:25,
                     forcedXenotype:ModsConfig.BiotechActive?XenotypeDefOf.Baseliner:null));
                 p.apparel.DestroyAll();
                 p.equipment.DestroyAllEquipment();
-                bool melee=formation=="party" && i%4==0;
+                bool melee=duel?mode=="melee":formation=="party" && i%4==0;
                 string armor=formation switch{"bows"=>"Apparel_PlateArmor","marine"=>"Apparel_PowerArmor",_=>"Apparel_FlakVest"};
                 string weapon=melee?"MeleeWeapon_LongSword":formation switch{"bows"=>"Bow_Great","marine"=>"Gun_ChargeRifle",_=>"Gun_AssaultRifle"};
                 var gun=(ThingWithComps)TrialItem(weapon);
@@ -80,6 +100,7 @@ public sealed partial class OriginComp
                 p.equipment.AddEquipment(gun);
                 foreach(var skill in new[]{SkillDefOf.Shooting,SkillDefOf.Melee})p.skills.GetSkill(skill).Level=12;
                 var position=formation switch{
+                    _ when duel=>new IntVec3(-9,0,2*i-count+1),
                     _ when squad=>new IntVec3(i%2==0?-7:-12,0,i*2-7),
                     "line"=>new IntVec3(-9,0,i*3-5),
                     "spread"=>new IntVec3(i%2==0?-12:-6,0,i*4-6),
@@ -93,11 +114,11 @@ public sealed partial class OriginComp
                 }
                 if(!melee)LoadTestMagazine(p.equipment.PrimaryEq.PrimaryVerb);
                 p.drafter.Drafted=true;
-                if(formation=="party"){
+                if(formation=="party" || duel){
                     var c=p.GetComp<OriginComp>();
-                    var path=roles[i%4];
+                    var path=duel?duelPath:roles[i%4];
                     var block=c.GeneratedScores();
-                    c.build=AdventurerDraft(path,10,!melee,block?.Scores);
+                    c.build=AdventurerDraft(path,guardLevel,!melee,block?.Scores);
                     if(block!=null)c.ApplySpent(block);
                     c.PrepareAdventurer(path);
                     c.Invalidate();
@@ -118,7 +139,28 @@ public sealed partial class OriginComp
                 raidStrategy=RaidStrategyDefOf.ImmediateAttack,raidArrivalMode=PawnsArrivalModeDefOf.EdgeWalkIn};
             Rand.PushState(seed);
             bool success;
-            try{success=IncidentDefOf.RaidEnemy.Worker.TryExecute(incident);}
+            try{
+                if(!duel)success=IncidentDefOf.RaidEnemy.Worker.TryExecute(incident);
+                else{
+                    var force=new List<Pawn>();
+                    int n=many?lowCount:2;
+                    for(int i=0;i<n;i++){
+                        var p=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Pirate,faction,
+                            tile:map.Tile,forceGenerateNewPawn:true,canGeneratePawnRelations:false,
+                            allowPregnant:false,mustBeCapableOfViolence:true,fixedBiologicalAge:25));
+                        p.apparel.DestroyAll();
+                        p.equipment.DestroyAllEquipment();
+                        p.apparel.Wear((Apparel)TrialItem("Apparel_FlakVest"));
+                        p.equipment.AddEquipment((ThingWithComps)TrialItem(mode=="melee"?"MeleeWeapon_LongSword":"Gun_AssaultRifle"));
+                        foreach(var skill in new[]{SkillDefOf.Shooting,SkillDefOf.Melee})p.skills.GetSkill(skill).Level=12;
+                        GenSpawn.Spawn(p,center+new IntVec3(9,0,2*i-n+1),map);
+                        if(!p.GetComp<OriginComp>().MakeAdventurer(duelPath,level))throw new InvalidOperationException("Missing duelist");
+                        force.Add(p);
+                    }
+                    LordMaker.MakeNewLord(faction,new LordJob_AssaultColony(faction,false,false,false,false,false),map,force);
+                    success=true;
+                }
+            }
             finally{Rand.PopState();}
             var attackers=map.mapPawns.SpawnedPawnsInFaction(faction).ToList();
             if(!success || attackers.Count==0)throw new InvalidOperationException("No raid generated for "+string.Join(",",args));
@@ -128,7 +170,7 @@ public sealed partial class OriginComp
             float before=0;
             for(int i=0;i<attackers.Count;i++){
                 var p=attackers[i];
-                p.Position=cells[i];
+                if(!duel)p.Position=cells[i];
                 p.Notify_Teleported();
                 kits[p]=TrialGear(p).ToList();
                 before+=originalKit.TryGetValue(p,out float value)?value:kits[p].Sum(TrialValue);
@@ -142,12 +184,28 @@ public sealed partial class OriginComp
             int slots=Slots(),first=-1;
             float issued=kits.Values.SelectMany(k=>k).Sum(TrialValue);
             bool Up(Pawn p)=>p.Spawned && !p.Dead && !p.Downed && !p.IsPrisoner;
+            float Spend(List<Pawn> side){
+                var premium=new RaidPremium();
+                float total=0;
+                foreach(var p in side){
+                    float power=duel?100:p.kindDef.combatPower*(p.genes?.Xenotype?.combatPowerFactor??1f);
+                    total+=power;
+                    var c=p.GetComp<OriginComp>();
+                    if(c.Active)premium.Add(power,c.Build.Level,c.Build.ClassAt(1));
+                }
+                return total+premium.Total(1);
+            }
+            float spent=Spend(attackers),guardCost=duel?Spend(defenders):0;
+            if(!duel && spent>incident.points+.01f && team.Length>0)throw new InvalidOperationException("Above budget "+spent);
+            if(duel && (team.Length!=attackers.Count || team.Any(c=>c.Build.Level!=level)))
+                throw new InvalidOperationException("Unexpected attacker level");
+            int earlyA=-1,earlyD=-1;
             int start=GenTicks.TicksGame;
             var timer=System.Diagnostics.Stopwatch.StartNew();
             Rand.PushState(seed^731);
             try{
                 for(int t=0;t<ticks && attackers.Any(Up) && defenders.Any(Up);t++){
-                    if(formation!="party" && t%60==0)foreach(var p in defenders.Where(Up)){
+                    if(!duel && formation!="party" && t%60==0)foreach(var p in defenders.Where(Up)){
                         if(p.stances.FullBodyBusy || p.equipment.Primary==null ||
                             p.CurJobDef==JobDefOf.AttackStatic && p.CurJob.targetA.Thing is Pawn current && Up(current))continue;
                         var target=attackers.Where(Up).OrderBy(a=>p.Position.DistanceToSquared(a.Position)).First();
@@ -158,6 +216,7 @@ public sealed partial class OriginComp
                     SyncTestPositions(attackers);
                     SyncTestPositions(defenders);
                     Find.TickManager.DoSingleTick();
+                    if(t==599){earlyA=attackers.Count(Up);earlyD=defenders.Count(Up);}
                     if(first<0 && (attackers.Any(p=>!Up(p)) || defenders.Any(p=>!Up(p))))first=t+1;
                 }
             }finally{Rand.PopState();timer.Stop();}
@@ -181,6 +240,12 @@ public sealed partial class OriginComp
                 ["attackersDead"]=attackers.Count(p=>p.Dead),["defendersDead"]=defenders.Count(p=>p.Dead),
                 ["ticks"]=elapsed,["firstLoss"]=first,["msPerTick"]=timer.Elapsed.TotalMilliseconds/elapsed,
                 ["casts"]=spells.Count,["netSlots"]=slots-Slots(),["initialKit"]=before,["issuedKit"]=issued,["looseGear"]=loose,
+                ["guardLevel"]=duel || formation=="party"?guardLevel:0,
+                ["retreating"]=attackers.Count(p=>Up(p) && (p.GetLord()?.CurLordToil is LordToil_ExitMap || p.CurJobDef==JobDefOf.Flee)),
+                ["policy"]=policy,["rate"]=RaidPremium.TestPercent,["delay"]=delay,["spent"]=spent,["guardCost"]=guardCost,
+                ["earlyA"]=earlyA<0?attackers.Count(Up):earlyA,["earlyD"]=earlyD<0?defenders.Count(Up):earlyD,
+                ["ranks"]=string.Join("-",team.Select(c=>c.Build.Level)),
+                ["fireballs"]=spells.Count(id=>id=="fireball"),
                 ["outcome"]=outcome,["guardCasts"]=guards.Count,["downedGear"]=Held(false),["corpseGear"]=Held(true)
             };
             File.WriteAllLines(Path.Combine(dir,"trial.csv"),new[]{string.Join(",",result.Keys),
