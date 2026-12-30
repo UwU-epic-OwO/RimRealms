@@ -16,10 +16,10 @@ function Plate($name,[scriptblock]$draw){
     SaveSprite $v 512 512 $path
 }
 function Ear {
-    # A soft inner fold. Leave the base open where it meets the cheek.
-    Shape 'FFFDF9/DFB7BE' 'M98 127 C84 126 63 127 48 118 C54 130 69 138 81 141 Q90 150 98 140' $ink 4.2
-    Shape 'BB797F' 'M92 132 Q78 129 58 125 Q72 133 83 135 Q88 143 93 138 Q88 135 92 132'
-    Shape 'FFF7EF' 'M56 123 Q72 126 86 126 L94 130 Q66 127 56 123'
+    # End the upper rim short of the brow and taper the fold into the cheek.
+    Shape 'FFFDF9/E7C2C1' 'M93 133 C80 129 66 133 49 124 C55 135 70 143 81 146 Q89 153 95 145' $ink 3.9
+    Shape 'BA777C' 'M91 137 Q81 132 61 130 Q73 137 81 139 Q86 146 91 143 Q86 139 91 137'
+    Shape 'FFF7EF' 'M57 129 Q72 132 84 132 L90 135 Q69 133 57 129'
 }
 function Spade {
     # A double-curved, split barb with the point aimed away from the hip.
@@ -60,7 +60,7 @@ foreach($dir in 'south','east','north'){
     $back=$dir -eq 'north'
     Plate 'Elf' {
         if($side){
-            $ctx.PushTransform([Windows.Media.TranslateTransform]::new(28,0))
+            $ctx.PushTransform([Windows.Media.TranslateTransform]::new(29,-2))
             Ear
             $ctx.Pop()
         }else{Both {Ear}}

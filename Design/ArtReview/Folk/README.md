@@ -1,10 +1,12 @@
 # Ancestry appearance study
 
-[Orc and Goliath pairs](FacesPair.png) · [Elf ear fit](ElfFit.png) · [UNAGI expressions and helmets](GraceMotion.png) · [Map rotations](GraceStack.png)
+[Orc and Goliath pairs](FacesPair.png) · [Elf ears by mod set](ElfFit.png) · [Profile](ElfProfile.png) · [Fallback placement](ElfRoots.png) · [UNAGI expressions and helmets](GraceMotion.png) · [Map rotations](GraceStack.png)
 
 These pilot captures use a fresh group with a bald female Goliath in slot 4 in place of the previous adult Baseliner. The same save runs without Facial Animation, with NL and with the UNAGI stack. Male and female Orcs and Goliaths now share the same eyes, mouths and facial planes within each ancestry. Female heads have slightly narrower jaws, lighter brows and a small change to the upper lid. Female Orc tusks are a little shorter. The head textures follow NL's Male and Female folders. The static portraits use separate head definitions.
 
-Elves retain their ordinary heads and facial features in all three setups. Only the pointed ear artwork changes, with the open root overlapping the temple and hair. The first two rows of ElfFit show the same three UNAGI pawns before and after switching the attachment. The Gnome control also shares Ears_Pointed. No facial animation selection depends on an Elf gene. Hair and head shapes vary, so check for exposed ear lobes with additional hairstyles before adoption.
+Elves keep their existing heads and expressions. With UNAGI Facial Animation.biotech (UNAGIFacialAnimation.biotech) active, the pilot leaves the original Ears_Pointed attachment visible so the add-on supplies its own art. No Workshop assets are bundled. With base UNAGI alone, NL alone or Facial Animation disabled, the study uses its own pointed ears. The upper rim ends lower and farther from the brow. The side view has a separate offset. Gnomes still use their shorter ear shape in all four setups.
+
+ElfFit and ElfProfile use the same save in four profiles. Random face styles can change between loads. ElfRoots compares the same static heads from the previous and current pilots. The earlier expression and map sheets predate this ear change. Check the four lines beginning with "ears " in study.txt after the probe enables the pilot. Expect three original entries with the add-on or three Elf entries without it, followed by one Gnome entry.
 
 The Beautiful gene change lives in the Biotech ancestry definitions. The extra two points of metabolic cost are covered by ancestral metabolism IV in place of II. Two fresh groups each generated High, Drow and Wood Elves with beauty +2 and neutral metabolism. The probe checks active genes and metabolism before saving. No existing pawn genomes are rewritten. Use a freshly generated study group for this revision.
 
