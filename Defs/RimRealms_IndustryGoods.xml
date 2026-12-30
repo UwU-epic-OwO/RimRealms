@@ -1,4 +1,22 @@
 <Defs>
+  <OrderedTakeGroupDef><defName>RR_CombatSupplies</defName><label>combat items</label><max>30</max></OrderedTakeGroupDef>
+  <ThingDef ParentName="PlantFoodRawBase">
+    <defName>RR_Goodberry</defName><label>goodberry</label>
+    <description>A conjured berry. Eating one raw provides 0.8 nutrition and heals up to 1 point of fresh injury. Cooking removes the healing effect. A doctor can feed it to a downed ally.</description>
+    <thingClass>RimDND.MagicSupply</thingClass>
+    <orderedTakeGroup>RR_CombatSupplies</orderedTakeGroup>
+    <stackLimit>10</stackLimit><generateCommonality>0</generateCommonality><tradeability>None</tradeability>
+    <graphicData><texPath>Things/Item/Resource/PlantFoodRaw/Berries</texPath><color>(0.75,0.58,1)</color></graphicData>
+    <statBases><MarketValue>1.2</MarketValue><Nutrition>0.8</Nutrition><FoodPoisonChanceFixedHuman>0</FoodPoisonChanceFixedHuman></statBases>
+    <comps>
+      <li Class="CompProperties_Rottable"><daysToRotStart>1</daysToRotStart><rotDestroys>true</rotDestroys></li>
+    </comps>
+    <ingestible>
+      <preferability>RawTasty</preferability><tasteThought></tasteThought><foodType>VegetableOrFruit</foodType>
+      <maxNumToIngestAtOnce>1</maxNumToIngestAtOnce>
+      <outcomeDoers><li Class="RimDND.GoodberryHealing" /></outcomeDoers>
+    </ingestible>
+  </ThingDef>
   <ThingDef ParentName="ResourceBase">
     <comps><li Class="RimDND.SampleProperties"><analysisID>72731001</analysisID></li></comps>
     <defName>RR_ArcaneComponent</defName><label>arcane component</label>
@@ -13,6 +31,7 @@
     <defName>RR_PotionSight</defName><label>night sight potion</label>
     <description>Ignore personal darkness penalties for 4 hours.</description>
     <thingClass>RimDND.MagicSupply</thingClass>
+    <orderedTakeGroup>RR_CombatSupplies</orderedTakeGroup>
     <stackLimit>10</stackLimit><generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability>
     <thingCategories><li>Artifacts</li></thingCategories>
     <statBases><Mass>0.2</Mass><MarketValue>22</MarketValue></statBases>
@@ -22,6 +41,7 @@
     <defName>RR_PotionStride</defName><label>longstrider potion</label>
     <description>Move speed +30% for 1 hour.</description>
     <thingClass>RimDND.MagicSupply</thingClass>
+    <orderedTakeGroup>RR_CombatSupplies</orderedTakeGroup>
     <stackLimit>10</stackLimit><generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability>
     <thingCategories><li>Artifacts</li></thingCategories>
     <statBases><Mass>0.2</Mass><MarketValue>36</MarketValue></statBases>
@@ -31,6 +51,7 @@
     <defName>RR_PotionHealing</defName><label>healing potion</label>
     <description>Heal up to 8 points of fresh injury. Does not tend wounds. One dose per patient every 6 hours. Can be administered to a downed ally.</description>
     <thingClass>RimDND.MagicSupply</thingClass>
+    <orderedTakeGroup>RR_CombatSupplies</orderedTakeGroup>
     <stackLimit>10</stackLimit><generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability>
     <thingCategories><li>Artifacts</li></thingCategories>
     <statBases><Mass>0.2</Mass><MarketValue>48</MarketValue></statBases>
@@ -40,6 +61,7 @@
     <defName>RR_PotionAntitoxin</defName><label>antitoxin</label>
     <description>Reduce toxic buildup by 20 percentage points and halve further buildup for 1 hour. Can be administered to a downed ally.</description>
     <thingClass>RimDND.MagicSupply</thingClass>
+    <orderedTakeGroup>RR_CombatSupplies</orderedTakeGroup>
     <stackLimit>10</stackLimit><generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability>
     <thingCategories><li>Artifacts</li></thingCategories>
     <statBases><Mass>0.2</Mass><MarketValue>44</MarketValue></statBases>
@@ -49,6 +71,7 @@
     <defName>RR_PotionStoneblood</defName><label>stoneblood potion</label>
     <description>Grant 16 temporary hit points for 30 seconds. The strongest pool applies.</description>
     <thingClass>RimDND.MagicSupply</thingClass>
+    <orderedTakeGroup>RR_CombatSupplies</orderedTakeGroup>
     <stackLimit>10</stackLimit><generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability>
     <thingCategories><li>Artifacts</li></thingCategories>
     <statBases><Mass>0.2</Mass><MarketValue>120</MarketValue></statBases>
@@ -58,6 +81,7 @@
     <defName>RR_PotionInvisible</defName><label>invisibility potion</label>
     <description>Conceal the drinker for 15 seconds. Attacking or casting breaks the effect. Truesight sees through it.</description>
     <thingClass>RimDND.MagicSupply</thingClass>
+    <orderedTakeGroup>RR_CombatSupplies</orderedTakeGroup>
     <stackLimit>10</stackLimit><generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability>
     <thingCategories><li>Artifacts</li></thingCategories>
     <statBases><Mass>0.2</Mass><MarketValue>145</MarketValue></statBases>
@@ -67,6 +91,7 @@
     <defName>RR_ScrollLight</defName><label>scroll of light</label>
     <description>Illuminate an 8-cell radius for 1 hour. Range 12.</description>
     <thingClass>RimDND.MagicSupply</thingClass>
+    <orderedTakeGroup>RR_CombatSupplies</orderedTakeGroup>
     <stackLimit>10</stackLimit><generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability>
     <thingCategories><li>Artifacts</li></thingCategories>
     <statBases><Mass>0.05</Mass><MarketValue>8</MarketValue></statBases>
@@ -76,6 +101,7 @@
     <defName>RR_ScrollRain</defName><label>scroll of rain</label>
     <description>Douse fires in a 4-cell radius. Range 18. Does not change the weather.</description>
     <thingClass>RimDND.MagicSupply</thingClass>
+    <orderedTakeGroup>RR_CombatSupplies</orderedTakeGroup>
     <stackLimit>10</stackLimit><generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability>
     <thingCategories><li>Artifacts</li></thingCategories>
     <statBases><Mass>0.05</Mass><MarketValue>26</MarketValue></statBases>
@@ -85,6 +111,7 @@
     <defName>RR_ScrollTraps</defName><label>scroll of find traps</label>
     <description>Mark visible traps within 12 cells of a point for 30 seconds. Range 18. A search always consumes one scroll.</description>
     <thingClass>RimDND.MagicSupply</thingClass>
+    <orderedTakeGroup>RR_CombatSupplies</orderedTakeGroup>
     <stackLimit>10</stackLimit><generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability>
     <thingCategories><li>Artifacts</li></thingCategories>
     <statBases><Mass>0.05</Mass><MarketValue>34</MarketValue></statBases>
@@ -94,6 +121,7 @@
     <defName>RR_ScrollFeather</defName><label>scroll of feather fall</label>
     <description>Up to five allies within 4 cells avoid traps and recover from stagger 75% sooner for 20 seconds.</description>
     <thingClass>RimDND.MagicSupply</thingClass>
+    <orderedTakeGroup>RR_CombatSupplies</orderedTakeGroup>
     <stackLimit>10</stackLimit><generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability>
     <thingCategories><li>Artifacts</li></thingCategories>
     <statBases><Mass>0.05</Mass><MarketValue>40</MarketValue></statBases>
@@ -103,6 +131,7 @@
     <defName>RR_ScrollMisty</defName><label>scroll of misty step</label>
     <description>Teleport the reader to a visible, open cell within 12 cells.</description>
     <thingClass>RimDND.MagicSupply</thingClass>
+    <orderedTakeGroup>RR_CombatSupplies</orderedTakeGroup>
     <stackLimit>10</stackLimit><generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability>
     <thingCategories><li>Artifacts</li></thingCategories>
     <statBases><Mass>0.05</Mass><MarketValue>100</MarketValue></statBases>
@@ -112,6 +141,7 @@
     <defName>RR_ScrollGrowth</defName><label>scroll of plant growth</label>
     <description>Advance healthy plants by 30 percentage points in a 6-cell radius. Once per growing cycle. Range 18.</description>
     <thingClass>RimDND.MagicSupply</thingClass>
+    <orderedTakeGroup>RR_CombatSupplies</orderedTakeGroup>
     <stackLimit>10</stackLimit><generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability>
     <thingCategories><li>Artifacts</li></thingCategories>
     <statBases><Mass>0.05</Mass><MarketValue>130</MarketValue></statBases>
@@ -121,6 +151,7 @@
     <defName>RR_ScrollFireball</defName><label>scroll of fireball</label>
     <description>Rank 3 fireball, Dexterity DC 13. Range 24, radius 4. Hits allies and can start fires. Once per reader per hour.</description>
     <thingClass>RimDND.MagicSupply</thingClass>
+    <orderedTakeGroup>RR_CombatSupplies</orderedTakeGroup>
     <stackLimit>10</stackLimit><generateCommonality>0</generateCommonality><tradeability>Sellable</tradeability>
     <thingCategories><li>Artifacts</li></thingCategories>
     <statBases><Mass>0.05</Mass><MarketValue>210</MarketValue></statBases>

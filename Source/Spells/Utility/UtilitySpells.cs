@@ -32,7 +32,7 @@ public sealed partial class OriginComp
             ["prestidigitation"]=("Prestidigitation",0,"Transmutation","Bard Sorcerer Warlock Wizard",2,"A flourish sweeps away ordinary dirt, blood and other filth. Toxic pollution is unaffected."),
             ["druidcraft"]=("Druidcraft",0,"Transmutation","Druid",1,"Encourage one healthy plant to grow by 5 percentage points. The youngest plant receives the magic."),
             ["water"]=("Create or Destroy Water",1,"Transmutation","Cleric Druid",4,"Rain drenches the area and puts out exposed fires."),
-            ["goodberry"]=("Goodberry",1,"Conjuration","Druid Ranger",0,"Gather ten fresh berries in a single stack at the chosen point. They can be eaten, cooked or stored like other berries."),
+            ["goodberry"]=("Goodberry",1,"Conjuration","Druid Ranger",0,"Conjure 10 goodberries at the chosen point. Eat one raw for 0.8 nutrition and up to 1 point of healing. They spoil in a day at room temperature."),
             ["growth"]=("Plant Growth",3,"Transmutation","Bard Druid Ranger",6,"Living plants in the area advance 30 percentage points toward maturity. Blighted plants cannot benefit."),
             ["stoneShape"]=("Stone Shape",4,"Transmutation","Cleric Druid Wizard",3,"Repair up to 250 durability on nearby colony stonework, or carve an opening in a single stone wall or barren rock. Removing a roof support can cause a collapse."),
             ["knock"]=("Knock",2,"Transmutation","Bard Sorcerer Wizard",1,"Break Arcane Lock and open a nearby door, even one belonging to another faction. The door can close again normally."),

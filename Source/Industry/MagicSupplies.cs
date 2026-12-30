@@ -8,11 +8,20 @@ using Verse.AI;
 
 namespace RimDND;
 
-public sealed class MagicSupply : ThingWithComps
+// Both ordinary eating and ordered supply jobs go through Thing.Ingested.
+public sealed class GoodberryHealing : IngestionOutcomeDoer
+{
+    protected override void DoIngestionOutcomeSpecial(Pawn pawn,Thing ingested,int ingestedCount){
+        if(ingestedCount>0 && !pawn.Dead)OriginComp.HealWounds(pawn,ingestedCount);
+    }
+}
+
+public sealed partial class MagicSupply : ThingWithComps
 {
     internal string Id=>def.defName;
     internal bool Scroll=>Id.StartsWith("RR_Scroll",StringComparison.Ordinal);
-    internal bool Medical=>Id is "RR_PotionHealing" or "RR_PotionAntitoxin";
+    internal bool Berry=>Id=="RR_Goodberry";
+    internal bool Medical=>Berry || Id is "RR_PotionHealing" or "RR_PotionAntitoxin";
     internal bool Aimed=>Scroll && Id!="RR_ScrollFeather";
     internal int Duration=>Id switch{"RR_ScrollMisty"=>30,"RR_ScrollFireball"=>90,"RR_ScrollGrowth"=>180,_=>60};
     internal bool InBag(Pawn p)=>p.inventory?.innerContainer.Contains(this)==true;
@@ -21,14 +30,14 @@ public sealed class MagicSupply : ThingWithComps
             p.GetComp<OriginComp>()==null || !p.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation) ||
             Scroll && !p.health.capacities.CapableOf(PawnCapacityDefOf.Sight) ||
             Id=="RR_ScrollFireball" && p.WorkTagIsDisabled(WorkTags.Violent))return false;
-        return !Destroyed && stackCount>0 && (InBag(p) || p.carryTracker?.CarriedThing==this ||
+        return !Destroyed && stackCount>0 && (!Berry || IngestibleNow) && (InBag(p) || p.carryTracker?.CarriedThing==this ||
             Spawned && Map==p.Map && !IsForbiddenFor(p) && !this.IsBurning());
     }
     bool IsForbiddenFor(Pawn p)=>this.IsForbidden(p);
     internal bool Patient(Pawn p,Pawn patient)=>Medical && patient!=null && patient!=p && patient.Spawned &&
         patient.Map==p.Map && patient.Faction==Faction.OfPlayer && !patient.Dead &&
         !p.WorkTypeIsDisabled(WorkTypeDefOf.Doctor) && patient.GetComp<OriginComp>()!=null &&
-        (patient.playerSettings==null || MedicalCareUtility.AllowsMedicine(patient.playerSettings.medCare,ThingDefOf.MedicineIndustrial));
+        (Berry || patient.playerSettings==null || MedicalCareUtility.AllowsMedicine(patient.playerSettings.medCare,ThingDefOf.MedicineIndustrial));
 
     public override IEnumerable<Gizmo> GetGizmos(){
         foreach(var g in base.GetGizmos())yield return g;
@@ -38,16 +47,18 @@ public sealed class MagicSupply : ThingWithComps
     }
     internal static IEnumerable<Gizmo> Carried(Pawn pawn){
         if(pawn.inventory==null)yield break;
-        foreach(var item in pawn.inventory.innerContainer.OfType<MagicSupply>().GroupBy(s=>s.def).Select(g=>g.First())){
-            yield return item.UseCommand(pawn,false);
-            if(item.Medical)yield return item.UseCommand(pawn,true);
+        if(pawn.Drafted){
+            if(pawn.inventory.innerContainer.Any(t=>t is MagicSupply))yield return CombatItems(pawn);
+            yield break;
         }
+        foreach(var entry in SupplyCommands(pawn))yield return entry.command;
     }
     Command_Action UseCommand(Pawn user,bool administer){
         var cmd=new Command_Action{groupable=false,icon=def.uiIcon,defaultDesc=def.description,
-            defaultLabel=(administer?"RR_AdministerDose":Scroll?"RR_ReadScroll":"RR_DrinkDose").Translate(def.LabelCap),
+            defaultLabel=(Berry?(administer?"RR_FeedGoodberry":"RR_EatGoodberry"):
+                administer?"RR_AdministerDose":Scroll?"RR_ReadScroll":"RR_DrinkDose").Translate(def.LabelCap),
             action=()=>{
-                if(user!=null){SelectTarget(user,administer);return;}
+                if(user!=null){if(InBag(user))SelectTarget(user,administer);else Reject();return;}
                 if(!Spawned)return;
                 var opts=Map.mapPawns.FreeColonistsSpawned.Where(p=>CanUse(p) &&
                     p.CanReserveAndReach(this,PathEndMode.Touch,Danger.Some) &&
@@ -55,7 +66,8 @@ public sealed class MagicSupply : ThingWithComps
                     .Select(p=>new FloatMenuOption(p.LabelShortCap,()=>SelectTarget(p,administer))).ToList();
                 if(opts.Count==0)Reject();else Find.WindowStack.Add(new FloatMenu(opts));
             }};
-        if(user!=null && (!CanUse(user) || !administer && !Aimed && !user.GetComp<OriginComp>().CanSupply(Id,user.Position)))
+        if(user!=null && (!CanUse(user) || (administer?user.WorkTypeIsDisabled(WorkTypeDefOf.Doctor):
+            !Aimed && !user.GetComp<OriginComp>().CanSupply(Id,user.Position))))
             cmd.Disable("RR_SupplyInvalid".Translate());
         return cmd;
     }
@@ -110,6 +122,12 @@ public sealed class UseSupplyDriver : JobDriver
                 EndJobWith(JobCondition.Incompletable);
                 return;
             }
+            if(item.Berry){
+                float nutrition=item.Ingested(patient,FoodUtility.NutritionForEater(patient,item));
+                patient.needs.food.CurLevel+=nutrition;
+                patient.records?.AddTo(RecordDefOf.NutritionEaten,nutrition);
+                return;
+            }
             string id=item.Id;
             item.SplitOff(1).Destroy();
             comp.UseSupply(id,cell);
@@ -123,6 +141,10 @@ public sealed partial class OriginComp
     internal bool CanSupply(string id,IntVec3 cell){
         if(!Caster.Spawned || Caster.Dead || CastingSpell)return false;
         return id switch{
+            // Match manual eating. Saved automatic food policies can predate this item.
+            "RR_Goodberry"=>Caster.needs?.food is Need_Food food && Caster.FoodIsSuitable(ThingDef.Named(id)) &&
+                !FoodUtility.InappropriateForTitle(ThingDef.Named(id),Caster,allowIfStarving:true) &&
+                (food.CurLevel<food.MaxLevel || WorstWound(Caster)!=null),
             "RR_PotionHealing"=>PowerTick>=healingReady && WorstWound(Caster)!=null,
             "RR_PotionAntitoxin"=>!PoisonWard && Caster.RaceProps.IsFlesh,
             "RR_PotionStoneblood"=>TempHP<16,

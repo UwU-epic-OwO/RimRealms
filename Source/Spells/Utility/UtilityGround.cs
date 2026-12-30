@@ -48,6 +48,22 @@ public sealed partial class OriginComp
         // Avoid revealing a trap or other hidden object through the cursor.
         return UtilityObjects(id,cell).Any();
     }
+    bool ConjureGoodberries(IntVec3 cell){
+        var map=Caster.Map;
+        var berries=ThingMaker.MakeThing(ThingDef.Named("RR_Goodberry"));
+        berries.stackCount=10;
+        // Place the whole cast together. A partial merge must never leave a free dose on failure.
+        bool Empty(IntVec3 c)=>c.GetFirstItem(map)==null;
+        if(!GenPlace.TryPlaceThing(berries,cell,map,ThingPlaceMode.Near,out var placed,extraValidator:Empty) &&
+           !GenPlace.TryPlaceThing(berries,Caster.Position,map,ThingPlaceMode.Near,out placed,extraValidator:Empty)){
+            berries.Destroy();
+            return false;
+        }
+        var signs=map.GetComponent<SpellBursts>();
+        signs.WorkAt("goodberry",placed.Position,placed.Position);
+        signs.WorkSound("goodberry",placed.Position);
+        return true;
+    }
     void UtilityRelease(string id,IntVec3 cell,bool scroll=false){
         var map=Caster.Map;
         var signs=map.GetComponent<SpellBursts>();
@@ -55,17 +71,6 @@ public sealed partial class OriginComp
             map.GetComponent<SkyWard>().Apply(WeatherDef.Named(chosenWeather));
             signs.WorkAt(id,cell,cell);
             signs.WorkSound(id,cell);
-            return;
-        }
-        if(id=="goodberry"){
-            var berries=ThingMaker.MakeThing(ThingDef.Named("RawBerries"));
-            berries.stackCount=10;
-            if(!GenPlace.TryPlaceThing(berries,cell,map,ThingPlaceMode.Near,out var placed))
-                GenPlace.TryPlaceThing(berries,Caster.Position,map,ThingPlaceMode.Near,out placed);
-            if(placed?.Spawned==true){
-                signs.WorkAt(id,placed.Position,placed.Position);
-                signs.WorkSound(id,placed.Position);
-            }
             return;
         }
         var things=UtilityObjects(id,cell).Distinct().OrderBy(t=>t.Position.DistanceToSquared(cell)).ToArray();

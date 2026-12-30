@@ -19,6 +19,10 @@
   <RR_AdministerDose>喂服{0}</RR_AdministerDose>
   <RR_ReadScroll>阅读{0}</RR_ReadScroll>
   <RR_DrinkDose>饮用{0}</RR_DrinkDose>
+  <RR_EatGoodberry>吃掉{0}</RR_EatGoodberry>
+  <RR_FeedGoodberry>给友军喂食{0}</RR_FeedGoodberry>
+  <RR_CombatItems>战斗物品</RR_CombatItems>
+  <RR_CombatItemsDesc>使用{0}随身携带的药水、卷轴或神莓。</RR_CombatItemsDesc>
   <RR_SupplyInvalid>无可用人员或有效目标。请检查伤势、生效中的效果、冷却时间、视力和工作限制。</RR_SupplyInvalid>
   <RR_Tune>调校</RR_Tune>
   <RR_TuneHelp>需要未征召且手工达到 4 级的奇械师，消耗 5 份{0}和 500 工作量。工作台须先添加相应清单。新调校将替换旧调校。</RR_TuneHelp>

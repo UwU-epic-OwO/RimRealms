@@ -226,7 +226,7 @@ public sealed partial class OriginComp
                 worst = wound;
         return worst;
     }
-    static bool HealWounds(Pawn p,int amount)=>RestoreInjuries(p,amount,false);
+    internal static bool HealWounds(Pawn p,int amount)=>RestoreInjuries(p,amount,false);
     static bool RestoreInjuries(Pawn p,int amount,bool negative)
     {
         if(!negative && p?.GetComp<OriginComp>()?.HopeBoon==true)amount+=amount/2;

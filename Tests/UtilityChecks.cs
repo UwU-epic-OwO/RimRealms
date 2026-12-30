@@ -43,9 +43,10 @@ public sealed partial class OriginComp
             UtilityRelease("mending",cell);
             check(item.HitPoints==21,"Mending restores durability");
             item.Destroy();
-            UtilityRelease("goodberry",cell);
-            item=cell.GetThingList(map).FirstOrDefault(t=>t.def.defName=="RawBerries");
-            check(item?.stackCount==10,"Goodberry creates ten edible berries");
+            check(ConjureGoodberries(cell),"Goodberry places a whole stack");
+            item=cell.GetThingList(map).FirstOrDefault(t=>t.def.defName=="RR_Goodberry");
+            check(item is MagicSupply && item.stackCount==10 && item.IngestibleNow &&
+                Math.Abs(item.GetStatValue(StatDefOf.Nutrition)-.8f)<.001f,"Goodberry creates ten edible healing supplies");
         }finally{
             if(item?.Spawned==true)item.Destroy();
             utilityEffects=saved;

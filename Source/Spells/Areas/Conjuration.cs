@@ -218,10 +218,11 @@ public sealed partial class OriginComp
             (id=="greatGate"?passenger!=null && passenger==cell.GetFirstPawn(Caster.Map):landing.IsValid?CanCarryPassenger(id) && DoorPassenger(passenger) && DoorLanding(cell,landing):passenger==null);
         CancelCast(valid);
         if(!valid || Inscription(id) && !CanStore(runePayload) || !ValidIndustry(id,rank,cell))return false;
+        if(id=="goodberry" && !ConjureGoodberries(cell))return false;
         rank=CommitSpell(id,rank);
         if(AreaPrayer(id))return ResolvePrayerArea(id,cell);
         if(CallSpell(id)){CastCall(id,cell,rank);return true;}
-        if(id=="fabricate")return true;
+        if(id is "fabricate" or "goodberry")return true;
         if(CraftSpell(id)){CastCraft(id,cell,rank);return true;}
         if(DivinationSpell(id)){CastDivination(id,cell,rank);return true;}
         if(WaySpell(id)){CastWay(id,cell,rank);return true;}

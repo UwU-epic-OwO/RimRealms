@@ -19,6 +19,10 @@
   <RR_AdministerDose>Administer {0}</RR_AdministerDose>
   <RR_ReadScroll>Read {0}</RR_ReadScroll>
   <RR_DrinkDose>Drink {0}</RR_DrinkDose>
+  <RR_EatGoodberry>Eat {0}</RR_EatGoodberry>
+  <RR_FeedGoodberry>Feed {0} to an ally</RR_FeedGoodberry>
+  <RR_CombatItems>Combat items</RR_CombatItems>
+  <RR_CombatItemsDesc>Use a potion, scroll or goodberry carried by {0}.</RR_CombatItemsDesc>
   <RR_SupplyInvalid>No eligible user or target. Check injuries, active effects, recovery, sight and work restrictions.</RR_SupplyInvalid>
   <RR_Tune>Tune</RR_Tune>
   <RR_TuneHelp>An undrafted Artificer with Crafting 4 uses 5 {0} and 500 work. Add a compatible bill first at a workbench. A new adjustment replaces the previous one.</RR_TuneHelp>

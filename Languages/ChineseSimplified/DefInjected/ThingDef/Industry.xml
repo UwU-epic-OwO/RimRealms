@@ -1,4 +1,6 @@
 <LanguageData>
+  <RR_Goodberry.label>神莓</RR_Goodberry.label>
+  <RR_Goodberry.description>由法术召唤的浆果。每颗生吃可提供 0.8 营养并恢复最多 1 点新伤。烹饪后失去治疗效果。医生可喂给倒地的友军。</RR_Goodberry.description>
   <RR_ArcaneComponent.label>奥术组件</RR_ArcaneComponent.label>
   <RR_ArcaneComponent.description>分析一件以解锁奥术装配，之后可用来制作魔法物品。可在公告板订购。</RR_ArcaneComponent.description>
   <RR_PotionSight.label>夜视药水</RR_PotionSight.label>
