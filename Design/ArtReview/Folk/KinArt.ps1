@@ -39,16 +39,7 @@ function SmallHead {
 }
 function SmallEyes {
     if($side){$ctx.PushTransform([Windows.Media.TranslateTransform]::new(42,0))}
-    Both {
-        if($gnome){
-            Shape $ink 'M101 128 Q107 130 117 128 Q118 141 110 141 Q104 141 104 133Z'
-            Shape '668F88' 'M107 136 Q110 138 114 135 Q114 139 110 139 Q108 139 107 136'
-        }else{
-            Oval $ink 111 134 5.8 6.5
-            Shape 'B17541' 'M108 136 Q111 138 115 135 Q114 139 111 139 Q109 139 108 136'
-        }
-        Oval 'FFF7DF' 109 131 1.6 1.6
-    } $true (!$side)
+    Both {DotEye 111 135} $true (!$side)
     if($side){$ctx.Pop()}
 }
 foreach($dir in 'south','east','north'){

@@ -104,7 +104,7 @@ function Mouth($open){
 foreach($dir in 'east','north','south'){
     $side=$dir -eq 'east'
     $back=$dir -eq 'north'
-    Plate 'Face' {Skull;if(!$back){Eyes;Lids $false;Brows 'normal';Mouth $false}}
+    Plate 'Face' {Skull;if(!$back){Sockets {DotEye 107 122};Mouth $false}}
     Plate 'Crest' {
         $ctx.PushTransform([Windows.Media.TranslateTransform]::new(0,-7))
         Crown

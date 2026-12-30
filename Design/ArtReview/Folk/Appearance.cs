@@ -158,6 +158,14 @@ public sealed class TailRoot : PawnRenderSubWorker
     public override bool CanDrawNowSub(PawnRenderNode node, PawnDrawParms parms) => OriginalFolkArt.Part(parms.pawn, node.gene?.def.defName) == "Tail";
 }
 
+// Reveal the core head's own eyes under the gray gene in the static Aasimar preview.
+public sealed class GrayEyeOverlay : PawnRenderSubWorker
+{
+    static readonly bool animated = ModsConfig.IsActive("Nals.FacialAnimation");
+    public override bool CanDrawNowSub(PawnRenderNode node, PawnDrawParms parms) =>
+        !FolkStudy.Preview || animated || parms.pawn.genes?.Xenotype?.defName != "RR_Aasimar";
+}
+
 public sealed class NoAnimationEyes : PawnRenderSubWorker
 {
     static readonly bool animated = ModsConfig.IsActive("Nals.FacialAnimation");

@@ -1,5 +1,11 @@
 # Ancestry appearance study
 
+## Static eyes
+
+[Humanoid heads](DotKin.png) · [Dwarves, Orc and Goliath](DotHeads.png) · [Goblin, Kobold and Dragonborn](DotScales.png)
+
+These Biotech captures without Facial Animation supersede the static eye treatment in the older sheets. Keep the native eyes on the original human heads. Hide the gray eye gene overlay only for the static Aasimar preview. The other custom heads use one dark oval per socket in the face and matching static overlay where applicable. Keep NL and UNAGI eye plates separate. Compare poses 2 and 3 from the standard and forge galleries and frame 151 from the Dragonborn gallery.
+
 ## Gnome, Halfling, Aasimar and Tiefling
 
 [Face and profile](KinLight.png) compares the starting UNAGI gallery (pose 0) with the staged heads (poses 2–3), NL and static. [Stature and expressions](KinSize.png) adds the human child control in row three. The Gnome uses a standard adult body in the gallery. The Halfling keeps the saved fuller body. Only the head controller changes on the two small adults. The Aasimar keeps Eyes_Gray with a silver tint on the animated iris and small gold accents under the eyes.

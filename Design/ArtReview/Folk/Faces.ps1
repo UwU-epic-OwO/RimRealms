@@ -115,10 +115,10 @@ foreach($species in 'Orc','Goliath'){
         foreach($dir in 'south','north','east'){
             $side=$dir -eq 'east'
             $back=$dir -eq 'north'
-            Plate "$model/Face" {BigHead;if(!$back){Pupils;Lashes $false;Ridge 'normal';Lips 'normal'}}
+            Plate "$model/Face" {BigHead;if(!$back){EyePair {DotEye 111 133};Ridge 'normal';Lips 'normal'}}
             foreach($shape in 'normal','blush'){Plate "$species/Head/$sex/$shape" {BigHead}}
             if($back){continue}
-            Plate "$model/StaticEyes" {Pupils;Lashes $false}
+            Plate "$model/StaticEyes" {EyePair {DotEye 111 133}}
             Plate "$species/Eyeball/$sex/normal" {Pupils}
             Plate "$species/Lid/$sex/normal" {Lashes $false}
             Plate "$species/Lid/$sex/close" {Lashes $true}

@@ -2,6 +2,11 @@
 . "$PSScriptRoot/../../Tools/CreaturePaint.ps1"
 $outline=$false
 
+# Static portraits only. One solid oval at each socket, even on tinted heads.
+function DotEye($x,$y){
+    Oval '100D10' $x $y 5.2 6.1
+}
+
 # Use curved shadow boundaries and control contrast separately from softness.
 function Plane($tone,$path,$opacity){
     $ctx.PushOpacity($opacity)

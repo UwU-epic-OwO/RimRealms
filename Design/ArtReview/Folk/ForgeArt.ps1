@@ -123,6 +123,11 @@ function DrakeHorns {
     } $true (!$side)
     if($side){$ctx.Pop()}
 }
+function ForgeDots {
+    if($side){$ctx.PushTransform([Windows.Media.TranslateTransform]::new($shift,0))}
+    Both {DotEye 109 132} $true (!$side)
+    if($side){$ctx.Pop()}
+}
 function ForgeEyes {
     if($side){$ctx.PushTransform([Windows.Media.TranslateTransform]::new($shift,0))}
     Both {
@@ -196,9 +201,9 @@ foreach($kind in 'Dwarf','Duergar','Goblin','Kobold'){
     foreach($dir in 'east','south','north'){
         $back=$dir -eq 'north'
         $side=$dir -eq 'east'
-        Plate "$kind/Face" {ForgeFace;if(!$back){ForgeEyes;ForgeBrow 'normal';ForgeLid $false;ForgeMouth 'normal'}}
+        Plate "$kind/Face" {ForgeFace;if(!$back){ForgeDots;ForgeBrow 'normal';ForgeMouth 'normal'}}
         Plate "$kind/Trim" {if($stone){BeardPlate}elseif($drake){DrakeHorns}else{CaveEars}}
-        Plate "$kind/StaticEyes" {if(!$back){ForgeEyes;ForgeLid $false;ForgeBrow 'normal';ForgeMouth 'normal'}}
+        Plate "$kind/StaticEyes" {if(!$back){ForgeDots;ForgeBrow 'normal';ForgeMouth 'normal'}}
         foreach($shape in 'normal','blush'){Plate "$kind/Head/Unisex/$shape" {ForgeFace}}
         if($back){continue}
         Plate "$kind/Eyeball/Unisex/normal" {ForgeEyes}
