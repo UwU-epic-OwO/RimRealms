@@ -1,8 +1,12 @@
 # Ancestry appearance study
 
+[Curved shadows and beard sections](EdgeStudy.png) · [Orcs, Goliaths, Goblins and Kobolds](EdgeFolk.png) · [Animation profiles](EdgeAnimation.png)
+
+Read the first two sheets from left to right as early hard edges, diffuse shading, revised front and revised profile. Use curved edges to describe the turn of the jaw. Keep the shadow under the nose compact and separate the beard locks with tapered dark strokes. Reserve soft color for local accents. These are Biotech portrait captures from poses 2 and 3 and Dragonborn frame 151. The animation sheet uses the current art in static, NL and UNAGI profiles. Expressions can differ between runs.
+
 [Dwarf, Duergar, Goblin and Kobold revisions](BrushDwarf.png) · [Orc and Goliath revisions](BrushLarge.png) · [Staged expressions](BrushMotion.png)
 
-The latest heads use the creature brush helpers through PortraitPaint.ps1. Feather the cheek and jaw shadows inside the silhouette before adding ink. Keep tusks, horns and eyelids distinct. The Kobold has horns only. The old forked fins read as Goblin ears. Compare poses 2 and 3 from the same save, then check poses 12 and 13 for blinking and mouth movement. The earlier sheets below preserve the previous designs. The new pilot ran with Biotech in static, NL and NL with UNAGI profiles.
+The previous diffuse study used the creature brush helpers through PortraitPaint.ps1 to feather cheek and jaw shadows. The Kobold has horns only. The old forked fins read as Goblin ears. Compare poses 2 and 3 from the same save, then check poses 12 and 13 for blinking and mouth movement.
 
 [Dwarves and Duergar](Dwarves.png) · [Goblins and Kobolds](Caverns.png) · [Expressions and helmets](DeepMotion.png) · [Map](DeepMap.png)
 

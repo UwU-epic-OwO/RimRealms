@@ -1,5 +1,7 @@
 # Dragonborn head study
 
+The bottom row of [the edge comparison](../Folk/EdgeStudy.png) shows the White lineage across three revisions. The current cheek scales overlap along curved edges. Keep the approved long jaw and eye placement. The [animation profiles](../Folk/EdgeAnimation.png) still show faint warm flecks near the UNAGI mouth.
+
 [Painted long jaw](BrushDragon.png) compares the earlier and current static White lineage with NL and NL plus UNAGI. The same pawn appears in frame 151 in each run. The long muzzle and corrected eye placement remain. The new study softens the transition from the socket to the cheek and curves the jaw. Small warm flecks are visible near the mouth in the UNAGI capture. Their source is unverified. The expression was not synchronized across profiles.
 
 [Short and long jaws with corrected eyes](JawOptions.png) · [Long jaw with and without animation](LongJaw.png)

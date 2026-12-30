@@ -4,11 +4,8 @@ function StoneHead {
     if($side){
         $face='M84 119 C80 66 162 66 168 113 Q172 122 166 129 C168 135 180 137 176 143 Q174 147 167 147 C169 164 166 171 146 171 Q129 170 116 154 Q84 151 84 119Z'
         ModelHead $face 'FFFFFF/ECDEDB' $ink $shade {
-            Feather 4 {
-                Shape 'BDA39D' 'M82 116 Q100 148 145 143 Q128 149 142 160 Q151 166 169 158 L164 174 L82 161Z'
-            }
             ProfileLight 151 141 $shade
-            Airbrush $shade 165 145 15 6 .95
+            Plane $shade 'M155 144 Q164 145 178 140 L177 149 Q162 149 155 144Z' .62
             Airbrush 'FFF6E9' 168 138 8 6 .98
             Shape '89585B' 'M158 144 Q169 146 174 142 Q171 150 158 144'
         }
@@ -17,9 +14,7 @@ function StoneHead {
     }else{
         $face='M84 122 C80 88 99 78 128 78 C157 78 176 88 172 122 L171 148 Q170 169 148 172 Q128 174 108 172 Q86 169 85 148Z'
         ModelHead $face 'FFFFFF/EFDEDA' $ink $shade {
-            Feather 4 {
-                Both {Shape 'C1A09A' 'M82 108 Q92 139 109 141 Q91 150 109 162 Q114 168 128 169 L128 176 L82 169Z'}
-            }
+            Both {Plane $shade 'M83 122 Q89 139 106 143 Q98 147 95 154 L85 143Z' .35}
             if(!$back){
                 Both {CheekLight 108 140 $shade}
                 NoseLight 14 $shade
@@ -41,22 +36,24 @@ function BeardPlate {
     if($side){
         $lock='M127 133 Q136 143 151 146 Q166 145 173 152 Q161 149 151 159 Q161 162 170 159 Q174 184 155 200 Q147 196 144 185 L139 190 Q119 168 127 133Z'
         Shape $light $lock $ink 4
-        Glaze $lock $dark 135 165 21 31 .84
+        Glaze $lock $dark 135 165 21 31 .46
+        Shape $dark 'M129 149 Q129 170 140 184 L145 176 Q137 171 129 149Z'
+        Shape $gleam 'M147 166 Q156 168 168 162 Q162 171 153 173Z'
         Shape $dark 'M132 147 Q142 168 165 163 Q150 168 154 183 Q141 174 132 147Z'
         Shape $metal 'M141 182 Q153 182 165 176 L162 185 Q157 189 147 190Z' $ink 2.5
     }elseif(!$back){
         $lock='M88 138 Q101 155 113 149 Q128 173 143 149 Q155 155 168 138 Q174 166 157 180 L156 175 Q146 196 128 202 Q110 196 100 175 L99 180 Q82 166 88 138Z'
         Shape $light $lock $ink 4.5
         $ctx.PushClip([Windows.Media.Geometry]::Parse($lock))
-        Feather 4 {
-            Both {Shape $dark 'M85 138 Q98 166 120 162 Q109 167 128 177 L128 191 Q96 187 85 138Z'}
-        }
         Both {
-            Airbrush $gleam 102 162 11 16 .64
-            Shape $dark 'M92 151 Q100 168 116 166 Q111 171 128 177 Q101 175 92 151Z'
-            Shape $gleam 'M111 169 Q119 174 128 174 L128 178 Q117 176 111 169Z'
+            Airbrush $gleam 100 161 11 16 .5
+            Shape $dark 'M86 147 Q93 165 101 170 L104 163 Q106 177 128 183 L128 202 L88 187Z'
+            Shape $dark 'M92 151 Q102 165 115 161 Q114 165 128 170 L128 175 Q104 171 92 151Z'
+            Shape $gleam 'M108 168 Q117 174 128 174 L128 179 Q117 177 108 168Z'
+            Shape $gleam 'M117 159 Q122 163 128 162 L128 166 Q121 166 117 159Z'
+            Seam $ink 'M106 171 Q108 177 116 182' 2
         }
-        Airbrush $dark 128 188 20 13 .9
+        Shape $dark 'M111 163 Q128 177 145 163 Q142 170 128 175 Q114 170 111 163Z'
         $ctx.Pop()
         Both {
             Shape $light 'M128 145 C114 139 111 155 98 158 C111 162 122 153 128 148' $ink 2.8
@@ -101,10 +98,7 @@ function DrakeHead {
         $face='M86 117 C83 68 151 70 161 118 C164 132 176 132 190 136 Q197 145 185 155 Q184 169 161 168 C137 169 133 156 120 151 Q88 152 86 117Z'
         ModelHead $face 'FFFCF7/E9CCC1' $ink '965F58' {
             ProfileLight 144 141 '99605A'
-            Feather 3 {
-                Shape 'BD8B7C' 'M96 127 Q125 143 151 148 Q129 148 153 169 L122 152Z'
-                Shape 'FFE6BC' 'M139 148 Q162 154 192 146 L180 167 L151 167Z'
-            }
+            Shape 'FFE6BC' 'M139 148 Q162 154 192 146 L180 167 L151 167Z'
             Airbrush 'FFF7E2' 172 139 20 8 .95
             Shape $ink 'M178 139 Q184 137 188 141 Q183 149 178 139'
         }
@@ -116,8 +110,7 @@ function DrakeHead {
                     CheekLight 107 139 '935249'
                     Airbrush 'FFFFFF' 108 117 16 6 .96
                 }
-                Feather 3 {Shape 'FFE9C6' 'M102 147 Q128 121 154 147 Q147 172 128 168 Q109 172 102 147'}
-                NoseLight 16 'A66959'
+                Shape 'FFE9C6' 'M102 147 Q128 125 154 147 Q147 172 128 168 Q109 172 102 147'
                 Both {Shape $ink 'M115 141 Q121 140 123 146 Q116 147 115 141'}
             }
         }

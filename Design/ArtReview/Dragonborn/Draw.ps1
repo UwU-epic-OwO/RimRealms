@@ -19,29 +19,33 @@ function Plate($name,[scriptblock]$draw){
 function Skull {
     if($side){
         $face='M86 104 C95 70 147 65 167 116 Q173 128 190 140 Q198 148 184 155 C144 178 152 156 118 151 Q108 149 93 151 Q101 146 103 140 Q92 144 75 143 Q87 134 86 104Z'
-        ModelHead $face 'FFFFFF/E5DFE8' $ink '88798F' {
-            Feather 3 {
-                Shape 'A199A9' 'M89 110 Q98 131 129 132 Q153 153 190 151 L157 173 Q124 155 96 152 L112 136 L79 142Z'
-            }
+        ModelHead $face 'FFFFFF/E5DFE8' $ink $null {
+            Shape 'AAA0AE' 'M80 112 Q103 132 128 130 Q153 152 196 150 L163 174 L80 154Z'
+            Shape 'D9D2DC' 'M81 142 Q102 128 108 114 Q113 123 134 130 Q120 138 104 138 L112 132 Q99 140 81 142Z'
+            Shape 'F7F4F8' 'M97 132 Q109 125 113 119 L128 128 Q116 133 97 132Z'
+            Shape 'C5BCCB' 'M104 149 Q113 145 120 137 Q126 143 141 146 Q125 150 104 149Z'
             ProfileLight 146 133 '73657D'
             Airbrush 'FFFFFF' 165 134 18 9 .95
             Shape '302433' 'M174 137 Q181 136 184 143 Q177 144 174 137Z'
         }
     } elseif($back){
         $face='M86 123 C79 63 177 63 170 123 L179 125 Q173 137 157 144 L164 146 Q128 181 92 146 L99 144 Q83 137 77 125Z'
-        ModelHead $face 'FAF7FA/D6CED9' $ink '83778C' {
-            Feather 4 {Shape 'ABA2B2' 'M80 125 Q128 153 176 125 Q128 178 80 125'}
+        ModelHead $face 'FAF7FA/D6CED9' $ink $null {
+            Both {
+                Shape 'ABA2B2' 'M77 125 Q105 139 128 146 L128 168 L83 149Z'
+                Shape 'DAD5E0' 'M102 143 Q119 140 128 132 L128 154 Q115 146 102 143Z'
+            }
         }
     } else {
         $face='M85 108 C88 68 168 68 171 108 L168 124 L179 122 Q174 136 157 142 L162 144 Q128 193 94 144 L99 142 Q82 136 77 122 L88 124Z'
-        ModelHead $face 'FFFFFF/EAE4EB' $ink '857992' {
+        ModelHead $face 'FFFFFF/EAE4EB' $ink $null {
             Both {
-                Feather 3 {
-                    Shape 'ADA2B3' 'M93 112 Q109 124 118 126 Q105 144 128 158 L128 170 Q113 167 98 144 L108 143 Q90 139 80 124 L94 130Z'
-                }
-                CheekLight 107 134 '786980'
+                Shape 'ADA2B3' 'M88 111 Q104 120 119 121 Q103 143 128 159 L128 172 Q94 155 79 121 L93 128Z'
+                Shape 'E1DAE5' 'M82 125 Q99 133 114 132 Q109 137 99 139 Q90 135 82 125Z'
+                Shape 'D3CCD7' 'M99 143 Q109 142 113 138 Q114 144 122 149 Q109 149 99 143Z'
+                Airbrush '92849B' 107 123 16 9 .48
             }
-            NoseLight 18 '84768D'
+            Shape 'CBC1CF' 'M113 139 Q128 145 143 139 Q137 146 128 149 Q119 146 113 139Z'
             Both { Shape '251B29' 'M113 139 Q120 138 121 145 Q115 145 113 139Z' }
         }
     }

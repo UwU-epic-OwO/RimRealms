@@ -2,22 +2,24 @@
 . "$PSScriptRoot/../../Tools/CreaturePaint.ps1"
 $outline=$false
 
-# Soften the interior paint before inking. Never diffuse the final silhouette,
-# an expression plate, or the boundary between a moving part and the face.
+# Use curved shadow boundaries and control contrast separately from softness.
+function Plane($tone,$path,$opacity){
+    $ctx.PushOpacity($opacity)
+    Shape $tone $path
+    $ctx.Pop()
+}
 function ModelHead($path,$base,$edge,$shadow,[scriptblock]$paint){
     Shape $base $path
     $ctx.PushClip([Windows.Media.Geometry]::Parse($path))
-    Airbrush 'FFFFFF' 120 104 49 51 .82
-    if($side){
-        Airbrush $shadow 99 144 45 39 .72
-        Airbrush $shadow 134 166 54 24 .72
-        Airbrush 'FFFDFC' 149 108 32 40 .8
-    }else{
+    # Dragonborn use separate cheek plates in place of the shared shadows.
+    if($shadow -and $side){
+        Plane $shadow 'M75 102 Q95 142 137 144 Q127 148 143 162 Q157 168 176 158 L175 180 L74 176Z' .38
+        Airbrush $shadow 103 144 33 21 .32
+    }elseif($shadow){
         Both {
-            Airbrush $shadow 87 142 23 50 .76
-            Airbrush $shadow 106 166 33 17 .7
+            Plane $shadow 'M79 104 C90 146 101 162 128 166 L128 181 L73 176Z' .42
+            Airbrush $shadow 88 145 20 29 .27
         }
-        Airbrush 'FFFDFC' 128 125 23 49 .78
     }
     & $paint
     $ctx.Pop()
@@ -25,20 +27,24 @@ function ModelHead($path,$base,$edge,$shadow,[scriptblock]$paint){
 }
 
 function CheekLight($x,$y,$shade){
-    Airbrush $shade $x ($y-9) 19 11 .81
-    Airbrush 'FFFEF9' ($x-4) ($y+2) 15 7 .94
-    Airbrush $shade ($x-6) ($y+10) 15 6 .38
+    $ctx.PushTransform([Windows.Media.TranslateTransform]::new($x,$y))
+    Plane $shade 'M-15 -12 Q-2 -6 10 -10 Q5 1 -9 0 L-4 3 Q-14 0 -15 -12Z' .42
+    Airbrush 'FFFEF9' -4 4 15 6 .52
+    $ctx.Pop()
 }
 
 function NoseLight($width,$shade){
-    Both { Airbrush $shade (128-$width*.73) 138 ($width*.52) 13 .6 }
-    Airbrush $shade 128 146 ($width+4) 6 .98
-    Airbrush 'FFFEF3' 128 137 $width 9 1
-    Airbrush 'FFFFFF' 127 132 ($width*.46) 14 .85
+    $ctx.PushTransform([Windows.Media.TranslateTransform]::new(128,143))
+    $ctx.PushTransform([Windows.Media.ScaleTransform]::new(($width/14),1))
+    Plane $shade 'M-14 0 Q-9 -1 -6 -6 Q2 -3 10 -5 L14 0 Q2 9 -14 0Z' .61
+    Airbrush 'FFF9EF' -2 -6 12 5 .66
+    $ctx.Pop()
+    $ctx.Pop()
 }
 
 function ProfileLight($x,$y,$shade){
-    Airbrush $shade $x ($y-10) 18 12 .87
-    Airbrush 'FFFFFF' ($x-7) $y 17 9 .87
-    Airbrush $shade ($x-10) ($y+7) 17 8 .49
+    $ctx.PushTransform([Windows.Media.TranslateTransform]::new($x,$y))
+    Plane $shade 'M-15 -13 Q-2 -7 11 -12 Q8 -3 -8 -2 L-4 0 Q-14 -1 -15 -13Z' .46
+    Airbrush 'FFFFFF' -8 2 14 6 .5
+    $ctx.Pop()
 }
