@@ -1,16 +1,19 @@
 # Frontier expansion
 
-Design agreement for development. No runtime changes accompany this plan.
+Development roadmap. The milestone order is agreed. The detailed 1.5 rules are under review and do not change the running game.
 
 ## Milestones
 
-1. **Frontier** combines equipment progression, the expedition framework and three frontier communities. Deliver the playable increments below. Start with the [art audit](#next-round-art-review) before drawing new creatures or ancestry assets.
-2. **Faction conflicts and the dead** combines diplomacy, rival contracts and the necropolis. Test an intelligence network, mercenary company and undead hunters against a recurring lich whose phylactery can survive the expedition.
-3. **Deep expeditions** combines underground societies, illithid colonies, legendary encounters and branching campaigns. An investigation can lead from a familiar frontier site to a colony with psychic relays, captives and an elder brain.
+- **I · Frontier** brings Ancestries and Bestiary into Core, builds the faction and expedition framework and addresses feedback from 0.6.2. The original three frontier communities grew into eleven configurable faction types. See [world creation and saves](#world-creation-and-saves).
+- **1.5 · Stabilization for 0.7.0** resolves inherited maintenance work from both expansions and aligns the systems that now share one NPC. See the [Phase A proposal](FrontierStabilization.md). Complete integration and balance checks before opening Milestone II.
+- **II · Faction conflicts and the dead** combines diplomacy, rival contracts and the necropolis. Test an intelligence network, mercenary company and undead hunters against a recurring lich whose phylactery can survive the expedition.
+- **III · Deep expeditions** combines underground societies, illithid colonies, legendary encounters and branching campaigns. An investigation can lead from a familiar frontier site to a colony with psychic relays, captives and an elder brain.
 
 The existing Guild remains a contract broker. A faction's gameplay type is stable and localized. RimWorld generates the proper name of each instance using a faction-specific name maker. Save faction references and stable IDs, never display strings. A type such as a secret society of travelling musicians and informants can have different names and leaders in different worlds.
 
 ## Frontier increments
+
+These are the original Milestone I design targets. Use [Frontier checks](FrontierChecks.md) for observed results. Decisions accepted during 1.5 replace the corresponding targets here. Until review, the Phase A draft describes proposed behavior only.
 
 ### A. Equipment that reflects the adventurer
 
