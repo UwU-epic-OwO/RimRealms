@@ -1,6 +1,8 @@
 # Dragonborn head study
 
-[Jaw comparison](Jaw.png) · [Four directions](Portraits.png) · [Expressions](poses.png) · [Map](Map.png) · [Hair and helmets](Gear.png) · [Additional comparisons](Stack.png)
+[Eye correction](Eyes.png) · [Jaw comparison](Jaw.png) · [Four directions](Portraits.png) · [Expressions](poses.png) · [Map](Map.png) · [Hair and helmets](Gear.png) · [Additional comparisons](Stack.png)
+
+Check the inner eye corner against the bridge of the snout. The upper lid should fall toward the muzzle in both profiles. The east texture uses the same eye slope as the left half of the front drawing. The game mirrors it for west. Eyes.png shows the same White Dragonborn in both passes with [NL] active. Jaw.png records the preceding jaw pass before the eye correction.
 
 The reference called for a broad brow narrowing into a long wedge, with horns swept back along the head. The eye line rose from 137 to 121 on the 256-unit drawing grid. In profile the jaw now turns down below the cheek and runs forward along a nearly flat lower edge. The shorter snout still projects beyond the jaw. The front and rear artwork are unchanged from the simplification pass. Production genes and art are unchanged.
 

@@ -57,7 +57,9 @@ function Iris {
 }
 function Sockets([scriptblock]$draw){
     if($side){
-        $ctx.PushTransform([Windows.Media.ScaleTransform]::new(-1,1,127,128))
+        # The inner corner of the left-hand drawing already points toward the east muzzle.
+        # Move every eye layer together. RimWorld mirrors the whole head for west.
+        $ctx.PushTransform([Windows.Media.TranslateTransform]::new(41,0))
         & $draw
         $ctx.Pop()
     }else{Both $draw}
