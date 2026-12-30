@@ -533,8 +533,13 @@ public sealed partial class GameProbe
             actor.apparel.Wear((Apparel)ThingMaker.MakeThing(ThingDef.Named("RR_Holding")),true);
             check(MassUtility.Capacity(actor)>=before+34.99f,"Bag increases caravan capacity");
             if(ce){
-                check(actor.GetStatValue(StatDef.Named("CarryWeight"))>=weight+34.99f &&
-                    actor.GetStatValue(StatDef.Named("CarryBulk"))>=bulk+24.99f,"CE wearer mass and bulk");
+                // CE scales carry weight by Moving. A colonist at 94% gains 32.9 kg.
+                float moving=actor.health.capacities.GetLevel(PawnCapacityDefOf.Moving);
+                float addedWeight=actor.GetStatValue(StatDef.Named("CarryWeight"))-weight;
+                float addedBulk=actor.GetStatValue(StatDef.Named("CarryBulk"))-bulk;
+                log($"CE Moving {moving}, bag adds {addedWeight} kg and {addedBulk} bulk");
+                check(moving>0 && addedWeight>=35*Math.Min(moving,1f)-0.01f &&
+                    addedBulk>=24.99f,"CE wearer mass and bulk");
                 var bag=ThingDef.Named("RR_Holding").equippedStatOffsets;
                 check(bag.Any(m=>m.stat.defName=="CarryWeight" && m.value==35) &&
                     bag.Any(m=>m.stat.defName=="CarryBulk" && m.value==25),"CE mass and bulk offsets");

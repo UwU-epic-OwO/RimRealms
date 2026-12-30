@@ -19,7 +19,7 @@ public sealed partial class OriginComp
             }));
         Pawn Spawn(PawnKindDef kind,Faction faction,int offset){
             var p=PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind,faction,tile:map.Tile,
-                forceGenerateNewPawn:true,canGeneratePawnRelations:false,allowPregnant:false,
+                forceGenerateNewPawn:true,canGeneratePawnRelations:false,allowPregnant:false,mustBeCapableOfViolence:kind==PawnKindDefOf.Colonist,
                 developmentalStages:DevelopmentalStage.Adult));
             GenSpawn.Spawn(p,pos+IntVec3.East*offset,map);
             return p;
@@ -29,6 +29,7 @@ public sealed partial class OriginComp
         Thing missile=null;
         try{
             fighter.equipment.DestroyAllEquipment();
+            fighter.apparel.DestroyAll();
             var gun=(ThingWithComps)ThingMaker.MakeThing(ThingDef.Named("Gun_AssaultRifle"));
             fighter.equipment.AddEquipment(gun);
             var verb=fighter.equipment.PrimaryEq.PrimaryVerb;
@@ -76,7 +77,8 @@ public sealed partial class OriginComp
                     "CE spends exactly one shell per volley "+shell);
                 foreach(var shot in shots){
                     var advance=AccessTools.Method(shot.GetType(),"Tick",Type.EmptyTypes);
-                    for(int j=0;j<90 && shot.Spawned;j++)advance.Invoke(shot,null);
+                    // Missed pellets can cross the map before despawning. Allow ten seconds of flight.
+                    for(int i=0;i<600 && shot.Spawned;i++)advance.Invoke(shot,null);
                 }
                 check(shots.All(s=>!s.Spawned),"CE volley resolves "+shell);
                 if(foe.Spawned)foe.Destroy();

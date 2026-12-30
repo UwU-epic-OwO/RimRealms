@@ -52,6 +52,9 @@ public sealed partial class OriginComp
         bool enabled=colony.bestiaryEncounters;
         if(GenCommandLine.CommandLineArgPassed("rrnewbeasts"))
             check(SetupControls.BestiaryEncounters,"New colonies default to Bestiary encounters");
+        check(Creatures.Mapping(ThingDef.Named("RimRealms_Seraph"))?.types==CreatureType.Celestial &&
+            Creatures.Mapping(ThingDef.Named("RimRealms_Owlbear"))?.types==CreatureType.Monstrosity,
+            "Core and Bestiary creature profiles load together");
         var forest=DefDatabase<BiomeDef>.GetNamed("TemperateForest");
         var desert=DefDatabase<BiomeDef>.GetNamed("Desert");
         var tundra=DefDatabase<BiomeDef>.GetNamed("Tundra");
@@ -81,6 +84,12 @@ public sealed partial class OriginComp
                 "Displacer beast uses one provider");
             var mimic=Bestiary.Entries.Single(e=>e.concept=="Mimic");
             if(ModsConfig.IsActive("DankPyon.Medieval.Overhaul")){
+                foreach(var (race,type) in new[]{("DankPyon_AncientTroll",CreatureType.Giant),
+                    ("DankPyon_RusticMimic",CreatureType.Monstrosity),("DankPyon_RoyalMimic",CreatureType.Monstrosity)}){
+                    var body=ThingDef.Named(race);
+                    check(Creatures.Mapping(body)?.types==type && !Forms.Bodies.ContainsKey(race),
+                        race+" uses its mapped type and stays out of transformations");
+                }
                 var troll=Bestiary.Entries.Single(e=>e.concept=="Troll").Resolve(rules);
                 var other=mimic.Resolve(rules);
                 foreach(var k in DefDatabase<PawnKindDef>.AllDefsListForReading.Where(p=>p.defName.Contains("Mimic")))
