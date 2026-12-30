@@ -29,9 +29,9 @@ function Ear {
         Shape 'FFF8EF' 'M62 131 L91 135 L92 137Z'
     }else{
         # Close the rim along the temple so the fill cannot mask the head contour.
-        Shape 'FFFDF9/E9C8C3' 'M94 132 C83 130 73 135 56 125 C65 142 82 153 100 153 Q95 142 94 132Z' $ink 4.3
-        Shape 'BB7D80' 'M93 140 C86 134 76 136 65 132 Q78 144 92 147 Q86 141 93 140'
-        Shape 'FFF7EF' 'M64 131 Q74 134 86 134 L91 137 Q76 135 64 131'
+        Shape 'FFFDF9/E9C8C3' 'M90 132 C80 130 73 135 56 125 C65 142 79 153.5 96.5 153.5 Q91 142 90 132Z' $ink 4.3
+        Shape 'BB7D80' 'M89 140 C82 134 76 136 65 132 Q77 144 88 147 Q82 141 89 140'
+        Shape 'FFF7EF' 'M64 131 Q74 134 82 134 L87 137 Q76 135 64 131'
     }
 }
 # Neutral underlay for NL's own expression layers when it has no earless head.

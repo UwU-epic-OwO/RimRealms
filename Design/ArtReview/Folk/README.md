@@ -1,14 +1,14 @@
 # Ancestry appearance study
 
-[Front ear outline](ElfJoin.png) · [Wood Elf close-up, revised on right](ElfJoinDetail.png)
+[Front ear outline](ElfJoin.png) · [Wood Elf close-up, previous, two pixels and about four pixels](ElfJoinDetail.png)
 
 [UNAGI ear comparison](ElfRoots.png) · [Base NL comparison](ElfFit.png) · [All profiles](ElfProfile.png) · [Static width and rotations](ElfAngles.png) · [Expressions and helmet](ElfMotion.png)
 
-All Elves in the pilot use the same original pointed ears. The roots follow the existing UNAGI Biotech attachment. A closed stroke joins the front rim to the cheek. The previous fill covered part of the head outline. The tip is shorter than the previous RimRealms ear. Gnomes retain their own shorter ears. No Workshop textures are bundled.
+All Elves in the pilot use the same original pointed ears. The front rim follows the cheek about four portrait pixels farther out than the previous closed outline. The lower corner moves a little less to stay on the jaw. The tip and other rotations are unchanged. ElfJoin compares three placements using the same static heads. The tip is shorter than the previous RimRealms ear. Gnomes retain their own shorter ears. No Workshop textures are bundled.
 
 UNAGI supplies HeadNormal_NoEar. The installed 1.7 versions of NL and Experimentals provide Normal, Pointy and Square with human ears, so the study supplies StudyElfEarless as a neutral base when NL runs without UNAGI. Both choices use one head contour for the Elves in that setup. The texture loader restores the saved head choice immediately afterwards. Eyes, brows and mouths stay with the active face pack. Without NL the ordinary static head stays in use.
 
-Run CheckEars.ps1 with the same -GameDir after building to compare both sides of the generated textures against the installed add-on. Every reference pixel with alpha at least 180 must have study alpha at least 128. On the front texture the check also looks for dark ink along both roots, since skin-colored gaps pass the alpha test. Inspect portraits separately for seams, hair and brow overlap. West mirrors east.
+Run CheckEars.ps1 with the same -GameDir after building to compare both sides of the generated textures against the installed add-on. Every reference pixel with alpha at least 180 must have study alpha at least 128 at the corresponding location. For the front roots, the test samples eight texture pixels outward to reflect the intended cheek clearance. It also checks the inner edge at three heights to catch inward drift. On the front texture the check also looks for dark ink along both roots, since skin-colored gaps pass the alpha test. Inspect portraits separately for seams, hair and brow overlap. West mirrors east.
 
 [Orc and Goliath pairs](FacesPair.png) · [Earlier UNAGI head comparison](Earless.png) · [Earlier expressions](GraceMotion.png) · [Earlier map rotations](GraceStack.png)
 
