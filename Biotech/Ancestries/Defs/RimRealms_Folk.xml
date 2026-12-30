@@ -3,11 +3,12 @@
   <XenotypeDef>
     <defName>RR_Dwarf</defName>
     <label>dwarf (RimRealms)</label>
-    <description>A dwarf's broad frame and heavy brow are easy to recognize even beneath a miner's helmet. Many dwarf men grow beards long enough to tuck into a belt.\n\nDwarves see well in the dark. Their bodies filter out half the toxins they would otherwise absorb, even during toxic fallout.</description>
-    <descriptionShort>Dwarves see in darkness and accumulate toxic buildup at half the usual rate.</descriptionShort>
+    <description>A dwarf's broad frame and heavy brow are easy to recognize even beneath a miner's helmet. Many dwarf men grow beards long enough to tuck into a belt.\n\nDwarves see well in the dark. Their bodies filter out half the toxins they would otherwise absorb, even during toxic fallout. Sturdy miners and smiths, dwarves tolerate heat and cold and resist alcohol addiction. They move slowly.</description>
+    <descriptionShort>Sturdy miners and smiths, dwarves tolerate heat and cold and resist alcohol addiction. They move slowly.</descriptionShort>
     <iconPath>UI/RimRealms/Xenotypes/Dwarf</iconPath>
     <inheritable>true</inheritable>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
+    <combatPowerFactor>1.5</combatPowerFactor>
     <genes>
       <li>RR_Stocky</li>
       <li>Body_Standard</li>
@@ -15,50 +16,75 @@
       <li>Beard_BushyOnly</li>
       <li>DarkVision</li>
       <li>ToxResist_Partial</li>
-      <li>RR_MetabolicAdaptation3</li>
+      <li>Robust</li>
+      <li>MinTemp_SmallDecrease</li>
+      <li>MaxTemp_SmallIncrease</li>
+      <li>AddictionResistant_Alcohol</li>
+      <li>MoveSpeed_Slow</li>
+      <li>AptitudeRemarkable_Mining</li>
+      <li>AptitudeRemarkable_Crafting</li>
+      <li>AptitudeStrong_Construction</li>
+      <li>AptitudePoor_Plants</li>
+      <li>AptitudePoor_Animals</li>
+      <li>RR_MetabolicAdaptation9</li>
     </genes>
   </XenotypeDef>
   <XenotypeDef>
     <defName>RR_Halfling</defName>
     <label>halfling (RimRealms)</label>
-    <description>Halflings stand well below human height and seldom grow so much as a whisker. A halfling's knack for finding a silver lining can carry them through a lean winter.\n\nHalflings enjoy a natural lift to their mood. Even a meal prepared by the most hapless cook cannot give them food poisoning.</description>
-    <descriptionShort>Halflings have a sunny disposition and are immune to food poisoning.</descriptionShort>
+    <description>Halflings stand well below human height and seldom grow so much as a whisker. A halfling's knack for finding a silver lining can carry them through a lean winter.\n\nHalflings are cheerful cooks and farmers. Even a meal prepared by the most hapless cook cannot give them food poisoning. Their light frames limit hauling, and their melee blows are weaker.</description>
+    <descriptionShort>Cheerful cooks and farmers, halflings resist food poisoning but carry less and deal less melee damage.</descriptionShort>
     <iconPath>UI/RimRealms/Xenotypes/Halfling</iconPath>
     <inheritable>true</inheritable>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
+    <combatPowerFactor>1.05</combatPowerFactor>
     <genes>
       <li>RR_Small</li>
       <li>Beard_NoBeardOnly</li>
       <li>Mood_Optimist</li>
       <li>StrongStomach</li>
-      <li>RR_MetabolicAdaptation2</li>
+      <li>RR_LightFrame</li>
+      <li>MeleeDamage_Weak</li>
+      <li>AptitudeRemarkable_Cooking</li>
+      <li>AptitudeStrong_Plants</li>
+      <li>AptitudeStrong_Animals</li>
+      <li>AptitudeStrong_Social</li>
+      <li>RR_MetabolicAdaptation6</li>
     </genes>
   </XenotypeDef>
   <XenotypeDef>
     <defName>RR_Gnome</defName>
     <label>gnome (RimRealms)</label>
-    <description>A gnome's pointed ears and long fingers give away their ancestry. In a dark workshop, a gnome can often thread a needle by the last glimmer of a dying lamp.\n\nGnomes see well in darkness and excel at delicate work. Their minds are less sensitive to psychic influence, for good or ill.</description>
-    <descriptionShort>Gnomes have deft fingers, dark vision and reduced psychic sensitivity.</descriptionShort>
+    <description>A gnome's pointed ears and long fingers give away their ancestry. In a dark workshop, a gnome can often thread a needle by the last glimmer of a dying lamp.\n\nGnomes see well in darkness and excel at research and fine crafting. Their minds are less sensitive to psychic influence, for good or ill. Their light frames limit hauling, and they struggle in melee.</description>
+    <descriptionShort>Gnomes excel at research and fine crafting. Their light frames limit hauling, and they struggle in melee.</descriptionShort>
     <iconPath>UI/RimRealms/Xenotypes/Gnome</iconPath>
     <inheritable>true</inheritable>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
+    <combatPowerFactor>1.1</combatPowerFactor>
     <genes>
       <li>RR_Small</li>
       <li>Ears_Pointed</li>
       <li>ElongatedFingers</li>
       <li>DarkVision</li>
       <li>PsychicAbility_Dull</li>
-      <li>RR_MetabolicAdaptation1</li>
+      <li>RR_LightFrame</li>
+      <li>AptitudeRemarkable_Intellectual</li>
+      <li>AptitudeRemarkable_Crafting</li>
+      <li>AptitudeStrong_Medicine</li>
+      <li>AptitudePoor_Melee</li>
+      <li>AptitudePoor_Mining</li>
+      <li>RR_MetabolicAdaptation5</li>
     </genes>
   </XenotypeDef>
   <XenotypeDef>
     <defName>RR_Orc</defName>
     <label>orc (RimRealms)</label>
-    <description>Orcs have green skin, powerful jaws and a broad, muscular build. An orc in full stride can weather a hail of gunfire without missing a step.\n\nOrcs see well in darkness. A hit cannot stagger them, though a wounded leg can still bring them down.</description>
-    <descriptionShort>Orcs see in darkness and keep their footing when struck.</descriptionShort>
+    <description>Orcs have green skin, powerful jaws and a broad, muscular build. An orc in full stride can weather a hail of gunfire without missing a step.\n\nOrcs see well in darkness. A hit cannot stagger them, though a wounded leg can still bring them down. Orcs hit hard, heal quickly and push through pain. They eat more and readily pick fights.</description>
+    <descriptionShort>Orcs hit hard, heal quickly and push through pain. They eat more and readily pick fights.</descriptionShort>
     <iconPath>UI/RimRealms/Xenotypes/Orc</iconPath>
     <inheritable>true</inheritable>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
+    <combatPowerFactor>1.65</combatPowerFactor>
     <genes>
       <li>RR_Burly</li>
       <li>Skin_Green</li>
@@ -67,7 +93,16 @@
       <li>Body_Hulk</li>
       <li>DarkVision</li>
       <li>Unstoppable</li>
-      <li>RR_MetabolicAdaptation2</li>
+      <li>MeleeDamage_Strong</li>
+      <li>WoundHealing_Fast</li>
+      <li>Pain_Reduced</li>
+      <li>Aggression_Aggressive</li>
+      <li>AptitudeRemarkable_Melee</li>
+      <li>AptitudeStrong_Construction</li>
+      <li>AptitudePoor_Intellectual</li>
+      <li>AptitudePoor_Social</li>
+      <li>AptitudePoor_Artistic</li>
+      <li>RR_MetabolicAdaptation5</li>
     </genes>
   </XenotypeDef>
 

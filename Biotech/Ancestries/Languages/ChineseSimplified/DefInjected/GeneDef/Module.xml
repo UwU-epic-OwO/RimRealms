@@ -26,4 +26,24 @@
   <RR_Crest.description>两鬓长出向后弯曲、带有棱纹的琥珀色角。</RR_Crest.description>
   <RR_Marks.label>岩石斑纹</RR_Marks.label>
   <RR_Marks.description>深色矿石纹路沿颧骨延伸。</RR_Marks.description>
+  <RR_KeenSenses.label>敏锐感官</RR_KeenSenses.label>
+  <RR_KeenSenses.description>视觉与听觉各提高10%。</RR_KeenSenses.description>
+  <RR_LightFrame.label>轻骨架</RR_LightFrame.label>
+  <RR_LightFrame.description>骨架纤细，搬运能力降低15%。</RR_LightFrame.description>
+  <RR_Burrower.label>地下适应</RR_Burrower.label>
+  <RR_Burrower.description>站在山顶厚岩下时，采矿与建造速度提高20%。</RR_Burrower.description>
+  <RR_MetabolicAdaptation5.label>血脉代谢 +5</RR_MetabolicAdaptation5.label>
+  <RR_MetabolicAdaptation5.description>抵消遗传天赋带来的额外食物消耗。同时只能有一种血脉代谢基因生效。</RR_MetabolicAdaptation5.description>
+  <RR_MetabolicAdaptation6.label>血脉代谢 +6</RR_MetabolicAdaptation6.label>
+  <RR_MetabolicAdaptation6.description>抵消遗传天赋带来的额外食物消耗。同时只能有一种血脉代谢基因生效。</RR_MetabolicAdaptation6.description>
+  <RR_MetabolicAdaptation7.label>血脉代谢 +7</RR_MetabolicAdaptation7.label>
+  <RR_MetabolicAdaptation7.description>抵消遗传天赋带来的额外食物消耗。同时只能有一种血脉代谢基因生效。</RR_MetabolicAdaptation7.description>
+  <RR_MetabolicAdaptation8.label>血脉代谢 +8</RR_MetabolicAdaptation8.label>
+  <RR_MetabolicAdaptation8.description>抵消遗传天赋带来的额外食物消耗。同时只能有一种血脉代谢基因生效。</RR_MetabolicAdaptation8.description>
+  <RR_MetabolicAdaptation9.label>血脉代谢 +9</RR_MetabolicAdaptation9.label>
+  <RR_MetabolicAdaptation9.description>抵消遗传天赋带来的额外食物消耗。同时只能有一种血脉代谢基因生效。</RR_MetabolicAdaptation9.description>
+  <RR_MetabolicAdaptation11.label>血脉代谢 +11</RR_MetabolicAdaptation11.label>
+  <RR_MetabolicAdaptation11.description>抵消遗传天赋带来的额外食物消耗。同时只能有一种血脉代谢基因生效。</RR_MetabolicAdaptation11.description>
+  <RR_MetabolicAdaptation14.label>血脉代谢 +14</RR_MetabolicAdaptation14.label>
+  <RR_MetabolicAdaptation14.description>抵消遗传天赋带来的额外食物消耗。同时只能有一种血脉代谢基因生效。</RR_MetabolicAdaptation14.description>
 </LanguageData>

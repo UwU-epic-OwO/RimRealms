@@ -26,6 +26,10 @@ internal static class Heritage
             stat.parts=stat.parts==null?new():new(stat.parts);
             stat.parts.Add(new ScaleClimatePart{parentStat=stat});
         }
+        foreach(var stat in new[]{StatDefOf.MiningSpeed,StatDefOf.ConstructionSpeed}){
+            stat.parts=stat.parts==null?new():new(stat.parts);
+            stat.parts.Add(new BurrowerPart{parentStat=stat});
+        }
         void Build(string name,float width,float height){
             if(DefDatabase<GeneDef>.GetNamedSilentFail(name) is GeneDef g)builds[g]=new Vector3(width,1,height);
         }

@@ -112,4 +112,30 @@
       </li>
     </renderNodeProperties>
   </GeneDef>
+  <GeneDef ParentName="RR_Outline">
+    <defName>RR_KeenSenses</defName>
+    <label>keen senses</label>
+    <description>Sight and hearing are 10% sharper.</description>
+    <displayCategory>Miscellaneous</displayCategory>
+    <iconPath>UI/RimRealms/Genes/KeenSenses</iconPath>
+    <biostatMet>-1</biostatMet>
+    <capMods><li><capacity>Sight</capacity><postFactor>1.1</postFactor></li><li><capacity>Hearing</capacity><postFactor>1.1</postFactor></li></capMods>
+  </GeneDef>
+  <GeneDef ParentName="RR_Outline">
+    <defName>RR_LightFrame</defName>
+    <label>light frame</label>
+    <description>A slender frame reduces carrying capacity by 15%.</description>
+    <displayCategory>Miscellaneous</displayCategory>
+    <iconPath>UI/RimRealms/Genes/LightFrame</iconPath>
+    <biostatMet>1</biostatMet>
+    <statFactors><CarryingCapacity>0.85</CarryingCapacity></statFactors>
+  </GeneDef>
+  <GeneDef ParentName="RR_Outline">
+    <defName>RR_Burrower</defName>
+    <label>underground adaptation</label>
+    <description>Mining and construction are 20% faster while standing under thick mountain roof.</description>
+    <displayCategory>Miscellaneous</displayCategory>
+    <iconPath>UI/RimRealms/Genes/Burrower</iconPath>
+    <biostatMet>-1</biostatMet>
+  </GeneDef>
 </Defs>

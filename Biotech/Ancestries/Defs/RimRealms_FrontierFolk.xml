@@ -2,16 +2,25 @@
   <XenotypeDef>
     <defName>RR_Goblin</defName>
     <label>goblin (RimRealms)</label>
-    <description>Goblins are small and see well in the dark. They open caches and steal the jailer’s key in half the usual time.</description>
-    <descriptionShort>Goblins are small and see well in the dark. They open caches and steal the jailer’s key in half the usual time.</descriptionShort>
+    <description>Quick, thrifty goblin skirmishers can open caches and steal the jailer’s key in half the usual time.</description>
+    <descriptionShort>Quick, thrifty goblin skirmishers can open caches and steal the jailer’s key in half the usual time.</descriptionShort>
     <iconPath>UI/RimRealms/Xenotypes/Goblin</iconPath>
     <inheritable>true</inheritable>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
+    <combatPowerFactor>1.25</combatPowerFactor>
     <genes>
       <li>RR_Small</li>
       <li>Skin_Green</li>
       <li>DarkVision</li>
-      <li>RR_MetabolicAdaptation1</li>
+      <li>MoveSpeed_Quick</li>
+      <li>StrongStomach</li>
+      <li>Beauty_Ugly</li>
+      <li>AptitudeStrong_Shooting</li>
+      <li>AptitudeStrong_Crafting</li>
+      <li>AptitudeStrong_Construction</li>
+      <li>AptitudePoor_Social</li>
+      <li>AptitudePoor_Medicine</li>
+      <li>RR_MetabolicAdaptation7</li>
     </genes>
   </XenotypeDef>
   <RimDND.CreatureProfileDef>
@@ -24,16 +33,26 @@
   <XenotypeDef>
     <defName>RR_Kobold</defName>
     <label>kobold (RimRealms)</label>
-    <description>Kobolds are small and see well in the dark. They reroute mine traps and copy surveys in half the usual time.</description>
-    <descriptionShort>Kobolds are small and see well in the dark. They reroute mine traps and copy surveys in half the usual time.</descriptionShort>
+    <description>Kobolds are small and see well in the dark. They reroute mine traps and copy surveys in half the usual time. Kobolds excel at mining and construction under mountains but struggle in sunlight and cold.</description>
+    <descriptionShort>Kobolds excel at mining and construction under mountains but struggle in sunlight and cold.</descriptionShort>
     <iconPath>UI/RimRealms/Xenotypes/Kobold</iconPath>
     <inheritable>true</inheritable>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
+    <combatPowerFactor>1.1</combatPowerFactor>
     <genes>
       <li>RR_Small</li>
       <li>Skin_Orange</li>
       <li>DarkVision</li>
-      <li>RR_MetabolicAdaptation1</li>
+      <li>RR_Burrower</li>
+      <li>UVSensitivity_Mild</li>
+      <li>MaxTemp_SmallIncrease</li>
+      <li>MinTemp_SmallIncrease</li>
+      <li>AptitudeRemarkable_Construction</li>
+      <li>AptitudeRemarkable_Mining</li>
+      <li>AptitudeStrong_Crafting</li>
+      <li>AptitudePoor_Plants</li>
+      <li>AptitudePoor_Social</li>
+      <li>RR_MetabolicAdaptation6</li>
     </genes>
   </XenotypeDef>
   <RimDND.CreatureProfileDef>

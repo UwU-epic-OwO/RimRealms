@@ -37,4 +37,53 @@
     <description>Archites help the body draw more energy from food, offsetting the demands of inherited traits. Only one form of ancestral metabolism can be active at a time.</description>
     <biostatMet>4</biostatMet>
   </GeneDef>
+  <GeneDef ParentName="RR_MetabolicBase">
+    <defName>RR_MetabolicAdaptation5</defName>
+    <iconPath>UI/RimRealms/Genes/AncestralReserve</iconPath>
+    <label>ancestral reserve +5</label>
+    <description>Offsets the dietary cost of inherited gifts. Only one ancestral metabolism gene can be active at a time.</description>
+    <biostatMet>5</biostatMet>
+  </GeneDef>
+  <GeneDef ParentName="RR_MetabolicBase">
+    <defName>RR_MetabolicAdaptation6</defName>
+    <iconPath>UI/RimRealms/Genes/AncestralReserve</iconPath>
+    <label>ancestral reserve +6</label>
+    <description>Offsets the dietary cost of inherited gifts. Only one ancestral metabolism gene can be active at a time.</description>
+    <biostatMet>6</biostatMet>
+  </GeneDef>
+  <GeneDef ParentName="RR_MetabolicBase">
+    <defName>RR_MetabolicAdaptation7</defName>
+    <iconPath>UI/RimRealms/Genes/AncestralReserve</iconPath>
+    <label>ancestral reserve +7</label>
+    <description>Offsets the dietary cost of inherited gifts. Only one ancestral metabolism gene can be active at a time.</description>
+    <biostatMet>7</biostatMet>
+  </GeneDef>
+  <GeneDef ParentName="RR_MetabolicBase">
+    <defName>RR_MetabolicAdaptation8</defName>
+    <iconPath>UI/RimRealms/Genes/AncestralReserve</iconPath>
+    <label>ancestral reserve +8</label>
+    <description>Offsets the dietary cost of inherited gifts. Only one ancestral metabolism gene can be active at a time.</description>
+    <biostatMet>8</biostatMet>
+  </GeneDef>
+  <GeneDef ParentName="RR_MetabolicBase">
+    <defName>RR_MetabolicAdaptation9</defName>
+    <iconPath>UI/RimRealms/Genes/AncestralReserve</iconPath>
+    <label>ancestral reserve +9</label>
+    <description>Offsets the dietary cost of inherited gifts. Only one ancestral metabolism gene can be active at a time.</description>
+    <biostatMet>9</biostatMet>
+  </GeneDef>
+  <GeneDef ParentName="RR_MetabolicBase">
+    <defName>RR_MetabolicAdaptation11</defName>
+    <iconPath>UI/RimRealms/Genes/AncestralReserve</iconPath>
+    <label>ancestral reserve +11</label>
+    <description>Offsets the dietary cost of inherited gifts. Only one ancestral metabolism gene can be active at a time.</description>
+    <biostatMet>11</biostatMet>
+  </GeneDef>
+  <GeneDef ParentName="RR_MetabolicBase">
+    <defName>RR_MetabolicAdaptation14</defName>
+    <iconPath>UI/RimRealms/Genes/AncestralReserve</iconPath>
+    <label>ancestral reserve +14</label>
+    <description>Offsets the dietary cost of inherited gifts. Only one ancestral metabolism gene can be active at a time.</description>
+    <biostatMet>14</biostatMet>
+  </GeneDef>
 </Defs>

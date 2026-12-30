@@ -68,11 +68,16 @@ internal static class AdventurerParty
     internal readonly struct Candidate
     {
         internal readonly Pawn pawn;
-        internal readonly float power;
+        internal readonly float power,ancestryCost;
+        internal float Cost(int rank,C path)=>ancestryCost+RaidLevels.Cost(power,rank,path);
         readonly bool ranged,canCast;
         internal Candidate(Pawn p){
             pawn=p;
-            power=p.kindDef.combatPower;
+            var upgrade=AncestryGeneration.SpecialistFor(p,raidArrival:true);
+            var type=upgrade??p.genes?.Xenotype;
+            float factor=upgrade!=null || Ancestry.Native(type)?Math.Max(1f,type.combatPowerFactor):1f;
+            power=p.kindDef.combatPower*factor;
+            ancestryCost=upgrade==null?0:power-p.kindDef.combatPower;
             ranged=p.equipment?.Primary?.def.IsRangedWeapon==true;
             canCast=p.health.capacities.GetLevel(PawnCapacityDefOf.Talking)>=.25f &&
                 p.health.capacities.GetLevel(PawnCapacityDefOf.Manipulation)>=.25f;
@@ -121,7 +126,7 @@ internal static class AdventurerParty
                 int best=-1;
                 for(int i=0;i<available.Count;i++){
                     var c=available[i];
-                    if(RaidLevels.Cost(c.power,1,path)>allowance)continue;
+                    if(c.Cost(1,path)>allowance)continue;
                     int score=c.Fit(path,role);
                     if(score<=best)continue;
                     best=score;
@@ -134,11 +139,11 @@ internal static class AdventurerParty
                 continue;
             }
             var pick=available[selected];
-            if(captain && cap>=9 && wanted>1 && budget>=RaidLevels.Cost(pick.power,cap,path))
-                allowance=Math.Max(allowance,RaidLevels.Cost(pick.power,cap,path));
+            if(captain && cap>=9 && wanted>1 && budget>=pick.Cost(cap,path))
+                allowance=Math.Max(allowance,pick.Cost(cap,path));
             int rank=cap;
-            while(rank>1 && RaidLevels.Cost(pick.power,rank,path)>allowance)rank--;
-            budget-=RaidLevels.Cost(pick.power,rank,path);
+            while(rank>1 && pick.Cost(rank,path)>allowance)rank--;
+            budget-=pick.Cost(rank,path);
             if(role is 1 or 2)casterSeats--;
             result.Add((pick.pawn,path,rank));
             available.RemoveAt(selected);

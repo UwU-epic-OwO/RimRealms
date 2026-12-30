@@ -86,6 +86,8 @@ Keep the controlled hit tests distinct from footage of native melee verbs. A com
 
 ## Faction ancestry checks
 
+A late gene swap can turn a full band of ordinary fighters into giants without paying their higher combat cost. Run `-rrfrontier -rrcommunities -rrenablelineages` with Biotech. Compare the same seeds and sum the final group’s pawn-kind power times its xenotype multiplier. At 1,450 points each group should stay within budget even when the race roll succeeds for every member.
+
 A successful direct pawn roll can hide an all-baseliner raid. RimWorld passes the group’s random xenotype through the same field as a fixed quest choice. Run `-rrfrontier -rrcommunities -rrenablelineages` with Biotech and inspect actual combatants. Run `-rrfrontier -rrfolk` at zero ordinary share with the specialist roll enabled. Check that standalone forced baseliners, nonhuman races and existing xenotypes stay unchanged. Add `-rrhar` with HAR and Cinders.
 
 ## Subclass previews

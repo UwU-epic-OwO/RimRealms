@@ -47,6 +47,17 @@ public sealed partial class OriginComp
     }
 }
 
+public sealed class BurrowerPart : StatPart
+{
+    readonly GeneDef gene=DefDatabase<GeneDef>.GetNamed("RR_Burrower");
+    bool Applies(StatRequest req)=>req.Thing is Pawn p && p.Spawned && p.genes?.HasActiveGene(gene)==true &&
+        p.Position.GetRoof(p.Map)?.isThickRoof==true;
+    public override void TransformValue(StatRequest req,ref float val){
+        if(Applies(req))val*=1.2f;
+    }
+    public override string ExplanationPart(StatRequest req)=>Applies(req)?gene.LabelCap+"  +20%":null;
+}
+
 public sealed class ScaleClimatePart : StatPart
 {
     int Adjustment(StatRequest req)=>req.Thing is Pawn p && p.def==ThingDefOf.Human &&

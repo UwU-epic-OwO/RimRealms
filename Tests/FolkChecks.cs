@@ -17,6 +17,28 @@ public sealed partial class FrontierChecks
         Check(f.def.pawnGroupMakers.Any(g=>g.kindDef==PawnGroupKindDefOf.Trader) &&
             f.def.pawnGroupMakers.Any(g=>g.kindDef==PawnGroupKindDefOf.Combat && g.commonality==440),
             "Trading and themed combat "+f.def.techLevel);
+        if(SetupControls.NativeLineages){
+            var options=f.def.pawnGroupMakers.First(g=>g.kindDef==PawnGroupKindDefOf.Combat && g.commonality==440).options;
+            var colony=Current.Game.GetComponent<SetupControls>();
+            foreach(int budget in new[]{150,450,1450,3000}){
+                int before=0,after=0;
+                for(int seed=0;seed<12;seed++){
+                    var parms=new PawnGroupMakerParms{groupKind=PawnGroupKindDefOf.Combat,points=budget,
+                        faction=f,tile=Find.CurrentMap.Tile,raidStrategy=RaidStrategyDefOf.ImmediateAttack,seed=seed};
+                    int count;
+                    try{
+                        colony.nativeLineages=false;
+                        count=PawnGroupMakerUtility.ChoosePawnGenOptionsByPoints(budget,options,parms).Count();
+                    }finally{colony.nativeLineages=true;}
+                    var priced=PawnGroupMakerUtility.ChoosePawnGenOptionsByPoints(budget,options,parms).ToList();
+                    if(priced.Sum(e=>e.Cost)>budget+.01f || count>0 && priced.Count==0 ||
+                        budget>=1450 && !priced.Any(e=>Ancestry.Mapped(e.Xenotype)==people))
+                        throw new Exception($"Budget {people} {budget} seed {seed} count {count} to {priced.Count}");
+                    before+=count;after+=priced.Count;
+                }
+                Check(budget<1450 || after<before,$"Budget {people} {budget} per 12 groups {before} to {after}");
+            }
+        }
         var group=PawnGroupMakerUtility.GeneratePawns(new PawnGroupMakerParms{
             groupKind=PawnGroupKindDefOf.Combat,tile=Find.CurrentMap.Tile,points=1450,faction=f,
             raidStrategy=RaidStrategyDefOf.ImmediateAttack
@@ -25,6 +47,10 @@ public sealed partial class FrontierChecks
         LogLine(string.Join(" ",group.Select(p=>p.kindDef.defName+"/"+p.genes?.Xenotype?.defName+"/"+p.equipment?.Primary?.def.defName)));
         if(SetupControls.NativeLineages)
             Check(group.Any(p=>Ancestry.Mapped(p.genes.Xenotype)==people),"Native "+people);
+        if(SetupControls.NativeLineages){
+            float spent=group.Sum(p=>p.kindDef.combatPower*(p.genes?.Xenotype?.combatPowerFactor??1f));
+            Check(spent<=1450.01f,$"Spawned {people} {spent}/1450");
+        }
         foreach(var p in group)p.Destroy();
         if(people=="Dragonborn" && ModsConfig.IsActive("dankpyon.medieval.overhaul")){
             int weapons=0,armor=0;
@@ -88,8 +114,44 @@ public sealed partial class FrontierChecks
         }
     }
 
+    Dialog_ViewGenes geneDialog;
+    void GeneViews(int tick){
+        if(tick==6 || tick==16){
+            geneDialog?.Close();
+            var map=Find.CurrentMap;
+            string id=tick==6?"RR_Elf":"RR_Kobold";
+            var pawn=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist,Faction.OfPlayer,
+                tile:map.Tile,forcedXenotype:DefDatabase<XenotypeDef>.GetNamed(id),forceGenerateNewPawn:true,
+                fixedBiologicalAge:25,canGeneratePawnRelations:false));
+            GenSpawn.Spawn(pawn,map.Center,map);
+            Check(!pawn.genes.GenesListForReading.Any(g=>g.def.defName=="Delicate"),"No forced delicate");
+            if(tick==16){
+                var req=StatRequest.For(pawn);
+                foreach(var stat in new[]{StatDefOf.MiningSpeed,StatDefOf.ConstructionSpeed}){
+                    var part=stat.parts.OfType<BurrowerPart>().Single();
+                    var old=map.roofGrid.RoofAt(pawn.Position);
+                    try{
+                        float value=1;
+                        map.roofGrid.SetRoof(pawn.Position,null);
+                        part.TransformValue(req,ref value);
+                        Check(value==1,"No surface bonus");
+                        map.roofGrid.SetRoof(pawn.Position,RoofDefOf.RoofRockThick);
+                        part.TransformValue(req,ref value);
+                        Check(value==1.2f,stat.defName+" under rock "+part.ExplanationPart(req));
+                    }finally{map.roofGrid.SetRoof(pawn.Position,old);}
+                }
+            }
+            Find.WindowStack.Add(geneDialog=new Dialog_ViewGenes(pawn));
+        }
+        if(tick==12 || tick==22)ScreenCapture.CaptureScreenshot(Path.Combine(Dir,tick==12?"Elf.png":"Kobold.png"));
+        if(tick==27){
+            foreach(var msg in Log.Messages.Where(m=>m.type==LogMessageType.Error))throw new Exception(msg.text);
+            LogLine("PASS");Application.Quit();
+        }
+    }
     RulesWindow folkWindow;
     void FolkChecks(int tick){
+        if(GenCommandLine.CommandLineArgPassed("rrgeneviews")){GeneViews(tick);return;}
         var map=Find.CurrentMap;
         var settings=RimDndMod.Settings;
         void Shot(string id)=>ScreenCapture.CaptureScreenshot(Path.Combine(Dir,id+".png"));

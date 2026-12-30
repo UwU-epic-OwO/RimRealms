@@ -1,8 +1,8 @@
 <LanguageData>
   <RR_Goblin.label>地精（RimRealms）</RR_Goblin.label>
-  <RR_Goblin.description>地精身材矮小，善于夜视。打开藏箱和窃取狱卒钥匙的耗时减半。</RR_Goblin.description>
-  <RR_Goblin.descriptionShort>地精身材矮小，善于夜视。打开藏箱和窃取狱卒钥匙的耗时减半。</RR_Goblin.descriptionShort>
+  <RR_Goblin.description>地精跑得快，食量小，擅长射击。打开藏箱和窃取狱卒钥匙的耗时减半。</RR_Goblin.description>
+  <RR_Goblin.descriptionShort>地精跑得快，食量小，擅长射击。打开藏箱和窃取狱卒钥匙的耗时减半。</RR_Goblin.descriptionShort>
   <RR_Kobold.label>狗头人（RimRealms）</RR_Kobold.label>
-  <RR_Kobold.description>狗头人身材矮小，善于夜视。改接矿井陷阱和抄录勘测记录的耗时减半。</RR_Kobold.description>
-  <RR_Kobold.descriptionShort>狗头人身材矮小，善于夜视。改接矿井陷阱和抄录勘测记录的耗时减半。</RR_Kobold.descriptionShort>
+  <RR_Kobold.description>狗头人身材矮小，善于夜视。改接矿井陷阱和抄录勘测记录的耗时减半。狗头人擅长采矿和建造，在山顶厚岩下效率更高，但畏光怕冷。</RR_Kobold.description>
+  <RR_Kobold.descriptionShort>狗头人擅长采矿和建造，在山顶厚岩下效率更高，但畏光怕冷。</RR_Kobold.descriptionShort>
 </LanguageData>

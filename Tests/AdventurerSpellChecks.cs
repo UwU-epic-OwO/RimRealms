@@ -144,6 +144,7 @@ public sealed partial class OriginComp
             var mage=Raider(C.Wizard,9,"Evocation");
             int before=mage.SlotsLeft(3);
             mage.TryRaidSpell(victim);
+            log($"Fireball probe: choice={mage.spells?.cast} health={mage.Caster.health.summaryHealth.SummaryHealthPercent} safe={mage.SafeRaidBlast("fireball",center)} slots={before} cap={RimDndMod.Settings.enemySpellCap} prepared={mage.Prepared("fireball")} targets={mage.RaidTargets().Count}");
             check(mage.spells?.cast=="fireball" && mage.spells.adventurerCast,"Packed enemies justify Fireball");
             var ally=Spawn(2);
             check(!mage.SafeRaidBlast("fireball",center) && !mage.SafeRaidBlast("iceStorm",center) && !mage.SafeRaidBlast("shatter",center),"Friendly pawn vetoes either blast");

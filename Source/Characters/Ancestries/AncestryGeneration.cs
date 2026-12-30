@@ -67,6 +67,8 @@ internal static class AncestryGeneration
         Refresh();
         if(Families.Length==0)return;
         var h=new Harmony("rimrealms.ancestries");
+        h.Patch(AccessTools.Method(typeof(PawnGroupMakerUtility),nameof(PawnGroupMakerUtility.GetOptions)),
+            postfix:new HarmonyMethod(typeof(AncestryGeneration),nameof(PriceCombatOptions)));
         h.Patch(AccessTools.Method(typeof(PawnGroupMakerUtility),nameof(PawnGroupMakerUtility.ChoosePawnGenOptionsByPoints)),
             postfix:new HarmonyMethod(typeof(AncestryGeneration),nameof(GroupChoices)));
         h.Patch(AccessTools.Method(typeof(PawnGenerator),"GenerateGenes"),
@@ -90,20 +92,42 @@ internal static class AncestryGeneration
             .Where(x=>x.canGenerateAsCombatant).RandomElementWithFallback();
     }
     internal static string Community(Faction f)=>f?.def.GetModExtension<FolkCommunity>()?.people;
+    // Resolve combat candidates before vanilla reads Cost. A later gene swap
+    // would let a whole band of giants through at the price of baseliners.
+    static void PriceCombatOptions(PawnGroupMakerParms __0,float __4,List<PawnGenOptionWithXenotype> __6,
+        List<PawnGenOptionWithXenotype> __result){
+        if(__6==null || __0?.groupKind!=PawnGroupKindDefOf.Combat || __0.raidAgeRestriction!=null ||
+            __0.faction is not {IsPlayer:false} faction || !SetupControls.NativeLineages ||
+            !RimDndMod.Settings.ancestryFactions)return;
+        for(int i=__result.Count-1;i>=0;i--){
+            var entry=__result[i];
+            var kind=entry.Option.kind;
+            if(entry.Xenotype!=XenotypeDefOf.Baseliner ||
+                (kind.pawnGroupDevelopmentStage??DevelopmentalStage.Adult)!=DevelopmentalStage.Adult)continue;
+            var request=new PawnGenerationRequest(kind,faction,mustBeCapableOfViolence:true);
+            if(!Eligible(request,entry.Xenotype))continue;
+            var chosen=Pick(request,entry.Xenotype,Rand.Value);
+            if(chosen==entry.Xenotype)continue;
+            var priced=new PawnGenOptionWithXenotype(entry.Option,chosen,entry.SelectionWeight);
+            if(priced.Cost<=__4)__result[i]=priced;
+            // A minimum-size raid must still be able to field one ordinary pawn.
+            else if(__6.Count>0 || __result.Count>1)__result.RemoveAt(i);
+        }
+    }
     // Vanilla passes the group's random draw as a forced xenotype. Allow it
     // only while the worker consumes that exact baseliner entry, never for
     // a standalone request (e.g. a quest that explicitly requires a human).
-    [ThreadStatic] static (Faction faction,PawnKindDef kind) groupDraw;
+    [ThreadStatic] static (Faction faction,PawnKindDef kind,bool priced) groupDraw;
     static void GroupChoices(PawnGroupMakerParms __2,ref IEnumerable<PawnGenOptionWithXenotype> __result){
         if(__result!=null && __2?.faction is {IsPlayer:false} && __2.raidAgeRestriction==null &&
             SetupControls.NativeLineages && RimDndMod.Settings.ancestryFactions)
-            __result=ScopedDraws(__2.faction,__result);
+            __result=ScopedDraws(__2.faction,__result,__2.groupKind==PawnGroupKindDefOf.Combat);
     }
-    static IEnumerable<PawnGenOptionWithXenotype> ScopedDraws(Faction faction,IEnumerable<PawnGenOptionWithXenotype> draws){
+    static IEnumerable<PawnGenOptionWithXenotype> ScopedDraws(Faction faction,IEnumerable<PawnGenOptionWithXenotype> draws,bool priced){
         foreach(var entry in draws){
             var previous=groupDraw;
             try{
-                groupDraw=entry.Xenotype==XenotypeDefOf.Baseliner?(faction,entry.Option.kind):default;
+                groupDraw=entry.Xenotype==XenotypeDefOf.Baseliner?(faction,entry.Option.kind,priced):default;
                 yield return entry;
             }finally{groupDraw=previous;}
         }
@@ -152,26 +176,33 @@ internal static class AncestryGeneration
         c.ancestryRollTick=GenTicks.TicksGame;
     }
     internal static XenotypeDef Specialist(float roll)=>Draw(fighters,roll,AdventurerShare);
+    // Quote and apply the same seeded draw. Only the additional cost of
+    // converting a remaining baseliner belongs to the adventurer reserve.
+    internal static XenotypeDef SpecialistFor(Pawn p,bool raidArrival){
+        if(p.GetComp<OriginComp>() is not {} c || c.ancestryRollTick!=GenTicks.TicksGame ||
+            !SetupControls.NativeLineages || RimDndMod.Settings is not {ancestryFactions:true,adventurerAncestries:true} ||
+            p.def!=ThingDefOf.Human || (p.Spawned && !raidArrival) || p.IsWorldPawn() || p.Faction==null || p.Faction.IsPlayer ||
+            p.DevelopmentalStage!=DevelopmentalStage.Adult || !p.questTags.NullOrEmpty() || p.genes==null ||
+            p.genes.Xenotype!=XenotypeDefOf.Baseliner || p.genes.UniqueXenotype || p.genes.hybrid ||
+            p.genes.Xenogenes.Count!=0 || c.familyOrigins?.Count>0)return null;
+        Rand.PushState(Gen.HashCombineInt(p.thingIDNumber,463267));
+        try{return Specialist(Rand.Value);}
+        finally{Rand.PopState();}
+    }
     internal static void Specialize(OriginComp c,Pawn p,bool raidArrival){
         if(c.ancestryRollTick!=GenTicks.TicksGame)return;
+        var x=SpecialistFor(p,raidArrival);
         c.ancestryRollTick=-1;
-        if(!SetupControls.NativeLineages || RimDndMod.Settings is not {ancestryFactions:true,adventurerAncestries:true} ||
-            p.def!=ThingDefOf.Human || (p.Spawned && !raidArrival) || p.IsWorldPawn() || p.Faction==null || p.Faction.IsPlayer || p.DevelopmentalStage!=DevelopmentalStage.Adult ||
-            !p.questTags.NullOrEmpty() || p.genes==null || p.genes.Xenotype!=XenotypeDefOf.Baseliner ||
-            p.genes.UniqueXenotype || p.genes.hybrid || p.genes.Xenogenes.Count!=0 || c.familyOrigins?.Count>0)return;
-        Rand.PushState(Gen.HashCombineInt(p.thingIDNumber,463267));
-        try{
-            if(Specialist(Rand.Value) is {} x){
-                p.genes.SetXenotype(x);
-                if(p.Spawned)p.Drawer.renderer.SetAllGraphicsDirty();
-                c.Invalidate();
-            }
-        }finally{Rand.PopState();}
+        if(x==null)return;
+        p.genes.SetXenotype(x);
+        if(p.Spawned)p.Drawer.renderer.SetAllGraphicsDirty();
+        c.Invalidate();
     }
     internal static XenotypeDef Choose(PawnGenerationRequest request,XenotypeDef original,float roll)=>
         Eligible(request,original)?Pick(request,original,roll):original;
 
     static void AfterChoice(PawnGenerationRequest __0,ref XenotypeDef __result){
+        if(groupDraw.priced && groupDraw.faction==__0.Faction && groupDraw.kind==__0.KindDef && __0.ForcedXenotype!=null)return;
         if(Eligible(__0,__result))__result=Pick(__0,__result,Rand.Value);
     }
 }
