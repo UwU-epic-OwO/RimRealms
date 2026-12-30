@@ -10,7 +10,7 @@
         <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
         <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
         <parentTagDef>Head</parentTagDef>
-        <drawData><defaultData><layer>68</layer></defaultData><dataSouth><layer>48</layer></dataSouth><dataNorth><layer>10</layer></dataNorth></drawData>
+        <drawData><defaultData><layer>68</layer></defaultData><dataNorth><layer>10</layer></dataNorth></drawData>
         <texPath>FolkStudy/Elf</texPath>
         <subworkerClasses><li>NewFolkArt</li></subworkerClasses>
         <colorType>Skin</colorType><useSkinShader>true</useSkinShader><useRottenColor>true</useRottenColor>
@@ -83,6 +83,16 @@
         <color>(255,255,255)</color>
         <rotDrawMode>Fresh, Rotting</rotDrawMode>
       </li>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <parentTagDef>Head</parentTagDef>
+        <baseLayer>57</baseLayer>
+        <texPath>FolkStudy/MarksF</texPath>
+        <subworkerClasses><li>NewFolkArt</li></subworkerClasses>
+        <color>(255,255,255)</color>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
     </value>
   </Operation>
   <Operation Class="PatchOperationAdd">
@@ -117,6 +127,16 @@
         <parentTagDef>Head</parentTagDef>
         <baseLayer>64</baseLayer>
         <texPath>FolkStudy/Tusks</texPath>
+        <subworkerClasses><li>NewFolkArt</li></subworkerClasses>
+        <color>(255,255,255)</color>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <parentTagDef>Head</parentTagDef>
+        <baseLayer>64</baseLayer>
+        <texPath>FolkStudy/TusksF</texPath>
         <subworkerClasses><li>NewFolkArt</li></subworkerClasses>
         <color>(255,255,255)</color>
         <rotDrawMode>Fresh, Rotting</rotDrawMode>

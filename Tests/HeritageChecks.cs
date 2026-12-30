@@ -56,6 +56,7 @@ public sealed partial class GameProbe
         check(Math.Abs(elapsed-ticks)<=1.01f,$"{label} biological ticks {elapsed} of expected {ticks}");
     }
     static void CheckNativeBiology(Pawn p,string id,Action<bool,string> check){
+        if(id=="Elf")check(p.genes.Endogenes.Any(g=>g.def.defName=="Beauty_Beautiful" && !g.Overridden),"Elf inherits active Beautiful gene");
         int metabolism=p.genes.Endogenes.Where(g=>!g.Overridden).Sum(g=>g.def.biostatMet);
         check(metabolism==(id is "Orc" or "Goliath"?-1:0),$"{id} endogene metabolism {metabolism}");
         float factor=id switch{

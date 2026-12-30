@@ -28,4 +28,10 @@
     <description>Archites help the body draw more energy from food, offsetting the demands of inherited traits. Only one form of ancestral metabolism can be active at a time.</description>
     <biostatMet>3</biostatMet>
   </GeneDef>
+  <GeneDef ParentName="RR_MetabolicBase">
+    <defName>RR_MetabolicAdaptation4</defName>
+    <label>ancestral metabolism IV</label>
+    <description>Archites help the body draw more energy from food, offsetting the demands of inherited traits. Only one form of ancestral metabolism can be active at a time.</description>
+    <biostatMet>4</biostatMet>
+  </GeneDef>
 </Defs>

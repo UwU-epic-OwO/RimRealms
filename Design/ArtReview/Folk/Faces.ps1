@@ -1,5 +1,45 @@
+# Keep the Elf head free of human ear lobes. The pointed ear bridges the open temple.
+function SoftHead {
+    if($elf){
+        if($side){
+            Shape 'FFFFFF/F5E8E7' 'M90 118 Q88 78 127 78 Q165 78 165 116 L163 134 L166 141 L162 145 Q164 172 153 173 Q135 170 118 150 Q90 148 90 118Z' $ink 5
+            Shape 'DDC6C9' 'M97 122 Q111 148 153 170 Q144 171 121 148 Q98 144 97 122'
+        }else{
+            Shape 'FFFFFF/F5E8E7' 'M91 120 Q88 77 128 77 Q168 77 165 120 L163 141 C161 157 138 175 128 175 C118 175 95 157 93 141Z' $ink 5
+            Both {Shape 'E2CBCC' 'M94 123 Q99 157 128 173 Q115 170 101 153 Q94 142 94 123'}
+        }
+        return
+    }
+    if($side){
+        Shape 'FFFFFF/EAE2E4' 'M88 119 Q85 78 127 78 Q162 78 165 114 L163 132 L168 142 L163 146 Q166 161 156 167 Q141 167 118 150 Q90 148 88 119Z' $ink 5.5
+        Shape 'C6B9BE' 'M92 115 Q105 142 134 145 L128 149 Q137 159 156 164 Q142 165 119 148 Q95 145 92 115'
+        Shape '9D878F' 'M158 143 L167 142 L163 146Z'
+        if($orc){
+            Shape 'FFFAF7/CAB3B4' 'M125 133 Q110 130 89 116 Q97 139 116 144 Q123 145 124 141' $ink 3.5
+            Shape 'A4787D' 'M116 135 L100 126 L113 139Z'
+        }else{Shape 'F6F2EF' 'M122 131 Q108 124 109 138 Q113 148 123 146' '584F55' 3}
+    }else{
+        Shape 'FFFFFF/EEE4E6' 'M89 121 Q86 78 128 78 Q170 78 167 121 L165 141 Q163 155 141 166 Q128 172 115 166 Q93 155 91 141Z' $ink 5.5
+        Both {
+            Shape 'CFC0C5' 'M92 116 Q97 137 106 143 L100 145 Q106 158 125 167 Q109 162 96 147Z'
+            if($orc){
+                Shape 'FFFDF9/C5B5B4' 'M96 130 Q86 127 74 116 Q78 138 93 144 L97 141' $ink 3.6
+                if(!$back){Shape 'A37D81' 'M91 134 L81 127 L90 140Z'}
+            }
+            if(!$back){Shape 'D0C1C6' 'M99 123 L121 127 L115 136 L101 137Z'}
+        }
+        if(!$back){
+            if($orc){
+                Shape 'FFFBF2' 'M126 136 L130 136 L137 144 L128 148 L119 144Z'
+                Shape '97777A' 'M119 144 Q128 142 137 144 L132 148 L124 148Z'
+                Both {Shape '523D45' 'M120 144 L125 145 L125 147Z'}
+            }else{Shape 'A9949D' 'M127 138 L125 144 L133 144 L129 147 L124 145Z'}
+        }
+    }
+}
 # Both paths use the same head, eyes and mouth coordinates.
 function BigHead {
+    if($female -or $elf){SoftHead;return}
     if($orc){
         if($side){
             Shape 'FFFEFD/E1DBDA' 'M87 123 C80 93 101 78 128 79 Q159 78 165 112 L169 125 L166 130 L174 144 L169 149 Q176 168 160 172 L135 171 L118 154 L98 148Z' '100E12' 6
@@ -53,6 +93,17 @@ function EyePair([scriptblock]$stroke){
 }
 function Pupils {
     EyePair {
+        if($female -or $elf){
+            Shape '211624' 'M100 128 Q108 122 119 130 Q118 141 110 141 Q101 140 100 128'
+            Shape 'FFFAF5' 'M102 130 Q110 125 118 131 Q115 142 105 137Z'
+            $tone=if($orc){'EFA245'}elseif($elf){'57B39D'}else{'85C5E5'}
+            Oval '231728' 110.5 133 6 7
+            Oval $tone 110.5 135 4.6 4.5
+            Oval '312038' 110.5 132 3.5 5
+            Oval 'FFFFFC' 113 130 1.9 1.9
+            Oval 'FFFFFC' 108 136 0.8 0.8
+            return
+        }
         Shape '1A131C' 'M101 126 L119 129 Q118 139 110 139 Q102 138 101 126'
         Shape 'FFF0DD' 'M103 129 L117 131 Q114 139 106 136Z'
         Oval '1B1520' 111 132 5 6
@@ -65,11 +116,22 @@ function Pupils {
 function Lashes($closed){
     EyePair {
         if($closed){Shape $ink 'M99 128 Q108 135 119 132 Q109 141 99 128'}
+        elseif($elf -and !$female){Shape $ink 'M99 126 Q110 122 120 130 Q110 127 101 131Z'}
+        elseif($female -or $elf){Shape $ink 'M96 124 Q99 127 103 126 Q113 123 120 131 Q110 126 103 131 L103 135 Q99 132 96 124'}
         else{Shape $ink 'M98 125 Q108 124 120 130 L117 132 Q104 128 98 125'}
     }
 }
 function Ridge($mood){
     EyePair {
+        if($female -or $elf){
+            switch($mood){
+                'angled' {Shape $ink 'M98 115 Q105 112 121 122 L119 125 Q106 117 98 115'}
+                's-shaped' {Shape $ink 'M98 122 Q112 119 119 114 L118 119Z'}
+                'flat' {Shape $ink 'M98 119 Q110 117 119 118 L119 121Z'}
+                default {Shape $ink 'M98 120 Q103 114 110 116 L120 119 L119 122 Q106 116 98 120'}
+            }
+            return
+        }
         switch($mood){
             'angled' {Shape $ink 'M96 112 L122 122 L120 128 L104 121Z'}
             's-shaped' {Shape $ink 'M97 122 L116 113 L119 118 L111 121Z'}
@@ -83,11 +145,15 @@ function Ridge($mood){
 }
 function Lips($mood){
     if($side){
-        $dx=if($orc){32}else{29}
+        $dx=if($orc -and !$female){32}else{29}
         $ctx.PushTransform([Windows.Media.TranslateTransform]::new($dx,0))
     }
-    if(!$orc){$ctx.PushTransform([Windows.Media.ScaleTransform]::new(.8,.9,128,147))}
-    switch($mood){
+    if(!$orc -or $female){$ctx.PushTransform([Windows.Media.ScaleTransform]::new(.8,.9,128,147))}
+    if($elf -and !$female -and $mood -eq 'normal'){
+        Shape $ink 'M120 153 Q128 155 136 153 Q129 158 120 153'
+    }elseif(($female -or $elf) -and $mood -eq 'normal'){
+        Shape '532934' 'M118 152 Q125 153 128 151 Q134 153 138 152 Q129 158 118 152'
+    }else{switch($mood){
         'open' {
             Shape '341923' 'M117 152 Q128 150 139 152 Q139 163 128 164 Q117 163 117 152'
             Shape 'D97271' 'M121 160 Q128 156 135 160 Q128 164 121 160'
@@ -96,23 +162,29 @@ function Lips($mood){
         'smile' {Shape $ink 'M116 151 Q128 157 140 151 Q128 164 116 151'}
         'sad' {Shape $ink 'M117 158 Q128 147 139 158 Q128 154 117 158'}
         default {Shape $ink 'M116 155 Q127 152 140 154 Q135 157 116 155'}
-    }
-    if(!$orc){$ctx.Pop()}
+    }}
+    if(!$orc -or $female){$ctx.Pop()}
     if($side){$ctx.Pop()}
 }
-foreach($species in 'Orc','Goliath'){
+foreach($species in 'Orc','Goliath','Elf'){
     $orc=$species -eq 'Orc'
-    foreach($dir in 'south','north','east'){
-        $side=$dir -eq 'east'
-        $back=$dir -eq 'north'
-        Plate "$species/Face" {BigHead;if(!$back){Pupils;Lashes $false;Ridge 'normal';Lips 'normal'}}
-        foreach($shape in 'normal','blush'){Plate "$species/Head/Unisex/$shape" {BigHead}}
-        if($back){continue}
-        Plate "$species/StaticEyes" {Pupils;Lashes $false}
-        Plate "$species/Eyeball/Unisex/normal" {Pupils}
-        Plate "$species/Lid/Unisex/normal" {Lashes $false}
-        Plate "$species/Lid/Unisex/close" {Lashes $true}
-        foreach($shape in 'normal','angled','flat','s-shaped'){Plate "$species/Brow/Unisex/$shape" {Ridge $shape}}
-        foreach($shape in 'normal','open','smile','sad'){Plate "$species/Mouth/Unisex/$shape" {Lips $shape}}
+    $elf=$species -eq 'Elf'
+    foreach($sex in 'Male','Female'){
+        $female=$sex -eq 'Female'
+        $model=if($female){"${species}F"}else{$species}
+        foreach($dir in 'south','north','east'){
+            $side=$dir -eq 'east'
+            $back=$dir -eq 'north'
+            Plate "$model/Face" {BigHead;if(!$back){Pupils;Lashes $false;Ridge 'normal';Lips 'normal'}}
+            foreach($shape in 'normal','blush'){Plate "$species/Head/$sex/$shape" {BigHead}}
+            if($back){continue}
+            Plate "$model/StaticEyes" {Pupils;Lashes $false}
+            if($elf){continue}
+            Plate "$species/Eyeball/$sex/normal" {Pupils}
+            Plate "$species/Lid/$sex/normal" {Lashes $false}
+            Plate "$species/Lid/$sex/close" {Lashes $true}
+            foreach($shape in 'normal','angled','flat','s-shaped'){Plate "$species/Brow/$sex/$shape" {Ridge $shape}}
+            foreach($shape in 'normal','open','smile','sad'){Plate "$species/Mouth/$sex/$shape" {Lips $shape}}
+        }
     }
 }

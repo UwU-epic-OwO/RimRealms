@@ -20,7 +20,7 @@ public static class FolkAppearance
 
     static void Brim(PawnRenderNode __0, PawnDrawParms __1, ref Vector3 __result)
     {
-        if (__0.apparel?.def.defName == "Apparel_SimpleHelmet" && __1.pawn.story?.headType?.defName is "Study_RR_Orc" or "Study_RR_Goliath")
+        if (__0.apparel?.def.defName == "Apparel_SimpleHelmet" && __1.pawn.story?.headType?.defName is "Study_RR_Orc" or "Study_RR_Goliath" or "Study_RR_OrcF" or "Study_RR_GoliathF")
             __result.z += .10f;
     }
 
@@ -55,8 +55,8 @@ public static class FolkAppearance
         string race = pawn.genes.Xenotype?.defName;
         var body = Allowed(race, pawn.story.bodyType, pawn.gender);
         var head = pawn.story.headType;
-        if (race == "RR_Orc" || race == "RR_Goliath")
-            head = DefDatabase<HeadTypeDef>.GetNamed("Study_" + race);
+        if (race is "RR_Orc" or "RR_Goliath" or "RR_Elf")
+            head = DefDatabase<HeadTypeDef>.GetNamed("Study_" + race + (pawn.gender == Gender.Female ? "F" : ""));
         if (pawn.story.headType == head && pawn.story.bodyType == body)
             return;
         pawn.story.bodyType = body;
@@ -99,7 +99,7 @@ public class SpadeMotion : PawnRenderNodeWorker_AttachmentBody
 
 public sealed class SkipDuplicateJaw : PawnRenderSubWorker
 {
-    public override bool CanDrawNowSub(PawnRenderNode node, PawnDrawParms parms) => parms.pawn.story?.headType?.defName != "Study_RR_Orc";
+    public override bool CanDrawNowSub(PawnRenderNode node, PawnDrawParms parms) => parms.pawn.story?.headType?.defName is not ("Study_RR_Orc" or "Study_RR_OrcF");
 }
 
 public sealed class TailRoot : PawnRenderSubWorker
@@ -109,5 +109,11 @@ public sealed class TailRoot : PawnRenderSubWorker
 
 public sealed class NoAnimationEyes : PawnRenderSubWorker
 {
-    public override bool CanDrawNowSub(PawnRenderNode node, PawnDrawParms parms) => FolkStudy.Preview && parms.pawn.story?.headType?.defName is "Study_RR_Orc" or "Study_RR_Goliath";
+    static readonly bool animated = ModsConfig.IsActive("Nals.FacialAnimation");
+    public override bool CanDrawNowSub(PawnRenderNode node, PawnDrawParms parms)
+    {
+        var head = parms.pawn.story?.headType?.defName;
+        return !animated && FolkStudy.Preview && head?.StartsWith("Study_RR_") == true &&
+            node.Props.texPath == "FolkStudy/" + head.Substring("Study_RR_".Length) + "/StaticEyes";
+    }
 }

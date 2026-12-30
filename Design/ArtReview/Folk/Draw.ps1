@@ -17,8 +17,8 @@ function Plate($name,[scriptblock]$draw){
 }
 function Ear {
     # A soft inner fold. Leave the base open where it meets the cheek.
-    Shape 'FFFDF9/DFB7BE' 'M105 126 C88 124 64 128 46 119 C50 127 66 136 79 140 Q91 153 104 139' $ink 4.2
-    Shape 'BB797F' 'M96 132 Q78 128 59 125 Q72 132 83 135 Q88 143 95 138 Q89 134 96 132'
+    Shape 'FFFDF9/DFB7BE' 'M96 130 C84 126 60 127 44 117 C50 129 67 137 81 141 Q89 149 96 138' $ink 4.2
+    Shape 'BB797F' 'M92 132 Q78 129 58 125 Q72 133 83 135 Q88 143 93 138 Q88 135 92 132'
     Shape 'FFF7EF' 'M56 123 Q72 126 86 126 L94 130 Q66 127 56 123'
 }
 function Spade {
@@ -98,6 +98,21 @@ foreach($dir in 'south','east','north'){
             Shape 'FFFEE6/DFBE92' 'M146 158 Q153 156 155 146 Q162 154 157 161 Q151 163 146 158Z' $ink 2.5
         }elseif(!$back){
             Both {Shape 'FFFEE8/DDBD92' 'M111 159 Q106 154 110 143 Q113 151 120 156 Q118 162 111 159Z' $ink 2.5}
+        }
+    }
+    Plate 'TusksF' {
+        if($side){
+            Shape 'FFFEE6/DFBE92' 'M147 155 Q152 153 154 147 Q158 153 154 157 Q150 158 147 155Z' $ink 2
+        }elseif(!$back){
+            Both {Shape 'FFFEE8/DDBD92' 'M113 156 Q110 153 113 146 Q115 152 120 154 Q118 158 113 156Z' $ink 2}
+        }
+    }
+    Plate 'MarksF' {
+        if($side){
+            Shape '392C42' 'M147 97 L152 95 L160 109 L156 113Z M125 114 L135 126 L139 141 L153 147 L147 151 L134 145Z'
+        }elseif(!$back){
+            Shape '392C42' 'M121 100 L128 88 L135 100 L128 113Z'
+            Both {Shape '38283F' 'M96 119 L101 132 L101 141 L115 149 L109 152 L98 145Z'}
         }
     }
     Plate 'Marks' {

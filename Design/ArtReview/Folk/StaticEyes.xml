@@ -10,7 +10,17 @@
         <subworkerClasses><li>NoAnimationEyes</li></subworkerClasses>
         <visibleFacing><li>South</li><li>East</li><li>West</li></visibleFacing>
         <color>(255,255,255)</color><rotDrawMode>Fresh</rotDrawMode>
-        <baseLayer>54</baseLayer>
+        <baseLayer>60</baseLayer>
+      </li>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <parentTagDef>Head</parentTagDef>
+        <texPath>FolkStudy/OrcF/StaticEyes</texPath>
+        <subworkerClasses><li>NoAnimationEyes</li></subworkerClasses>
+        <visibleFacing><li>South</li><li>East</li><li>West</li></visibleFacing>
+        <color>(255,255,255)</color><rotDrawMode>Fresh</rotDrawMode>
+        <baseLayer>60</baseLayer>
       </li>
     </value>
   </Operation>
@@ -25,7 +35,42 @@
         <subworkerClasses><li>NoAnimationEyes</li></subworkerClasses>
         <visibleFacing><li>South</li><li>East</li><li>West</li></visibleFacing>
         <color>(255,255,255)</color><rotDrawMode>Fresh</rotDrawMode>
-        <baseLayer>54</baseLayer>
+        <baseLayer>60</baseLayer>
+      </li>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <parentTagDef>Head</parentTagDef>
+        <texPath>FolkStudy/GoliathF/StaticEyes</texPath>
+        <subworkerClasses><li>NoAnimationEyes</li></subworkerClasses>
+        <visibleFacing><li>South</li><li>East</li><li>West</li></visibleFacing>
+        <color>(255,255,255)</color><rotDrawMode>Fresh</rotDrawMode>
+        <baseLayer>60</baseLayer>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/GeneDef[defName="Ears_Pointed"]/renderNodeProperties</xpath>
+    <value>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <parentTagDef>Head</parentTagDef>
+        <texPath>FolkStudy/Elf/StaticEyes</texPath>
+        <subworkerClasses><li>NoAnimationEyes</li></subworkerClasses>
+        <visibleFacing><li>South</li><li>East</li><li>West</li></visibleFacing>
+        <color>(255,255,255)</color><rotDrawMode>Fresh</rotDrawMode>
+        <baseLayer>60</baseLayer>
+      </li>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <parentTagDef>Head</parentTagDef>
+        <texPath>FolkStudy/ElfF/StaticEyes</texPath>
+        <subworkerClasses><li>NoAnimationEyes</li></subworkerClasses>
+        <visibleFacing><li>South</li><li>East</li><li>West</li></visibleFacing>
+        <color>(255,255,255)</color><rotDrawMode>Fresh</rotDrawMode>
+        <baseLayer>60</baseLayer>
       </li>
     </value>
   </Operation>

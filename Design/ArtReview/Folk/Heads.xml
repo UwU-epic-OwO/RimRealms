@@ -6,9 +6,33 @@
     <requiredGenes><li>RR_Tusks</li></requiredGenes>
   </HeadTypeDef>
   <HeadTypeDef ParentName="AverageBase">
+    <defName>Study_RR_OrcF</defName>
+    <graphicPath>FolkStudy/OrcF/Face</graphicPath>
+    <randomChosen>false</randomChosen>
+    <requiredGenes><li>RR_Tusks</li></requiredGenes>
+  </HeadTypeDef>
+  <HeadTypeDef ParentName="AverageBase">
     <defName>Study_RR_Goliath</defName>
     <graphicPath>FolkStudy/Goliath/Face</graphicPath>
     <randomChosen>false</randomChosen>
     <requiredGenes><li>RR_Marks</li></requiredGenes>
+  </HeadTypeDef>
+  <HeadTypeDef ParentName="AverageBase">
+    <defName>Study_RR_GoliathF</defName>
+    <graphicPath>FolkStudy/GoliathF/Face</graphicPath>
+    <randomChosen>false</randomChosen>
+    <requiredGenes><li>RR_Marks</li></requiredGenes>
+  </HeadTypeDef>
+  <HeadTypeDef ParentName="AverageBase">
+    <defName>Study_RR_Elf</defName>
+    <graphicPath>FolkStudy/Elf/Face</graphicPath>
+    <randomChosen>false</randomChosen>
+    <requiredGenes><li>Ears_Pointed</li></requiredGenes>
+  </HeadTypeDef>
+  <HeadTypeDef ParentName="AverageBase">
+    <defName>Study_RR_ElfF</defName>
+    <graphicPath>FolkStudy/ElfF/Face</graphicPath>
+    <randomChosen>false</randomChosen>
+    <requiredGenes><li>Ears_Pointed</li></requiredGenes>
   </HeadTypeDef>
 </Defs>

@@ -7,8 +7,8 @@
   <RR_Tiefling.description>弯角、绯红的皮肤和一刻也闲不住的尾巴，都是炼狱血统的印记。哪怕家里几代人都没见过，这些特征也可能突然出现。\n\n提夫林能在黑暗中视物。血脉赋予他们法术，并使鳞片抵抗火焰、毒素或黯蚀伤害。灵活的尾巴还能帮他们完成精细工作。</RR_Tiefling.description>
   <RR_Tiefling.descriptionShort>天生会施法，能在黑暗中视物，灵活的尾巴有助于精细操作。</RR_Tiefling.descriptionShort>
   <RR_Elf.label>精灵（RimRealms）</RR_Elf.label>
-  <RR_Elf.description>一家人都睡下后，精灵还能长久地守夜。尖耳和经年不褪的发色透露出他们的妖精血统。\n\n精灵有夜视能力，只需少量睡眠，但纤细的体格使他们更容易受伤。</RR_Elf.description>
-  <RR_Elf.descriptionShort>能在黑暗中视物，需要的睡眠较少，但受伤更重。</RR_Elf.descriptionShort>
+  <RR_Elf.description>一家人都睡下后，精灵还能长久地守夜。尖耳和经年不褪的发色透露出他们的妖精血统。\n\n精灵以美貌著称，有夜视能力，只需少量睡眠，但纤细的体格使他们更容易受伤。</RR_Elf.description>
+  <RR_Elf.descriptionShort>容貌出众，能在黑暗中视物，需要的睡眠较少，但受伤更重。</RR_Elf.descriptionShort>
   <RR_Dwarf.label>矮人（RimRealms）</RR_Dwarf.label>
   <RR_Dwarf.description>即使戴着矿工帽，矮人宽厚的身板和浓眉也很显眼。许多矮人的胡子长到能塞进腰带。\n\n矮人善于夜视。即使身处毒尘之中，他们的身体也能滤掉一半原本会吸收的毒素。</RR_Dwarf.description>
   <RR_Dwarf.descriptionShort>能在黑暗中视物，毒素累积速度减半。</RR_Dwarf.descriptionShort>

@@ -19,8 +19,8 @@ public class OriginalFolkArt : PawnRenderSubWorker
             ("RR_Gnome", "Ears_Pointed") => "Gnome",
             ("RR_Tiefling", "Headbone_MiniHorns") => "Horns",
             ("RR_Tiefling", "Tail_Smooth") => "Tail",
-            ("RR_Orc", "RR_Tusks") => "Tusks",
-            ("RR_Goliath", "RR_Marks") => "Marks",
+            ("RR_Orc", "RR_Tusks") => pawn.gender == Gender.Female ? "TusksF" : "Tusks",
+            ("RR_Goliath", "RR_Marks") => pawn.gender == Gender.Female ? "MarksF" : "Marks",
             ("RR_Aasimar", "RR_Halo") => "Halo",
             _ => null
         };
@@ -47,7 +47,7 @@ public sealed class FolkStudy : GameComponent
         "Elf",
         "Elf",
         "Gnome",
-        "Baseliner",
+        "Goliath",
         "Tiefling",
         "Tiefling",
         "Tiefling",
@@ -65,7 +65,7 @@ public sealed class FolkStudy : GameComponent
         "Long",
         "BriefPonytail",
         "Bob",
-        "Flowy",
+        "Bald",
         "Wavy",
         "BriefPonytail",
         "Long",
@@ -158,6 +158,14 @@ public sealed class FolkStudy : GameComponent
             Note($"{i} {actors[i].ThingID} {actors[i].genes.Xenotype} {actors[i].story.SkinColor} {actors[i].story.headType} {actors[i].story.bodyType}");
         }
 
+        foreach (var elf in actors.Take(3))
+        {
+            var active = elf.genes.Endogenes.Where(g => !g.Overridden).ToList();
+            int met = active.Sum(g => g.def.biostatMet);
+            Note($"{elf.ThingID} metabolism {met} beauty {elf.GetStatValue(StatDefOf.PawnBeauty)}");
+            if (met != 0 || !active.Any(g => g.def.defName == "Beauty_Beautiful"))
+                throw new Exception("Check Elf genes");
+        }
         if (saved == null)
             GameDataSaveLoader.SaveGame("folk");
     }
@@ -244,7 +252,7 @@ public sealed class FolkStudy : GameComponent
             {
                 Preview = true;
                 Refresh();
-                foreach (var a in actors.Where(a => a.genes.Xenotype.defName == "RR_Orc" || a.genes.Xenotype.defName == "RR_Goliath"))
+                foreach (var a in actors.Where(a => a.genes.Xenotype.defName is "RR_Orc" or "RR_Goliath" or "RR_Elf" or "RR_Gnome"))
                     foreach (var c in a.AllComps.Where(c => c.GetType().Namespace == "FacialAnimation"))
                         Note(a.ThingID + " " + c.GetType().Name + " " + AccessTools.Property(c.GetType(), "FaceType")?.GetValue(c));
             }

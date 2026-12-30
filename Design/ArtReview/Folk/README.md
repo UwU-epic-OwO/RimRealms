@@ -1,8 +1,18 @@
 # Ancestry appearance study
 
+[Orc and Goliath pairs](FacesPair.png) · [Elf ear fit](ElfFit.png) · [UNAGI expressions and helmets](GraceMotion.png) · [Map rotations](GraceStack.png)
+
+These pilot captures use a fresh group with a bald female Goliath in slot 4 in place of the previous adult Baseliner. The same save runs without Facial Animation, with NL and with the UNAGI stack. Female Orcs have smaller tusks, and both female heads have rounder jaws, curved brows and softer eyelids. The head textures follow NL's Male and Female folders. The static portraits use separate head definitions.
+
+The Elf head has no human ears. The pointed ears overlap hair at the temples in front and profile. With NL, only the head outline changes. The active face pack supplies eyes, brows, lids and mouths. The Gnome control shares Ears_Pointed, so the pilot uses the new Elf metabolism gene to select the animated head. This shortcut needs a dedicated ancestry check before shipping, particularly for older saves and inherited genes.
+
+The Beautiful gene change lives in the Biotech ancestry definitions. The extra two points of metabolic cost are covered by ancestral metabolism IV in place of II. Two fresh groups each generated High, Drow and Wood Elves with beauty +2 and neutral metabolism. The probe checks active genes and metabolism before saving. No existing pawn genomes are rewritten. Use a freshly generated study group for this revision.
+
+## Earlier comparison at 0fcbd43
+
 [Custom heads](HeadStudy.png) · [Expressions](Expression.png) · [Adult builds](Build.png) · [Elf and Gnome ears](Ears.png) · [Tail movement](Tail.gif) · [Tiefling lineages](Tiefling.png) · [Overview](Overview.png)
 
-The comparison sheets use local game captures. The previous pilot is the study at 16a5ece. This revision only runs in the disposable study mod. It changes pawn data during generation and on spawn, including when loading the test save.
+The comparison sheets use local game captures. The previous pilot is the study at 16a5ece. The visual study only runs in the disposable study mod. It changes pawn data during generation and on spawn, including when loading the test save.
 
 * High, Wood and Drow Elf ears are shorter. The front roots now sit behind the face and hair. A full hairstyle may leave only the tips visible. The profile keeps a visible ear over the hair with an open inner edge. Gnomes keep their smaller rounded ears.
 * The Tiefling tail curls across the front and swings from the base of the spine in back. The map renderer selects among 13 poses over 180 ticks with a different phase per pawn. Portraits, dead pawns and side views use the middle pose. The loop shows two stationary pawns at camera size 6, sampled by advancing the simulation clock.
@@ -36,8 +46,8 @@ Each profile produced 24 stills and 25 tail samples including the cycle endpoint
 
 Still unverified are walking and distant cached tail movement, independent head turns, natural dialogue and eating, other hair and beard combinations, full helmets, equipment reloads, mixed inheritance, changing ancestry or aging into adulthood, and operation without Biotech.
 
-## Reproduce in isolation
+## Reproduce the current study in isolation
 
-Use PowerShell 7 in STA mode. Run BuildStudy.ps1 with -GameDir pointing to a disposable game copy under Tests/Profile. The local.folk probe changes pawns, clears a test area, saves the initial group and exits automatically. Never load it with a player save.
+Use PowerShell 7 in STA mode with the isolated RimRealms copy in Mods/RimRealms. The builder refreshes the Elf and metabolism definitions there. Run BuildStudy.ps1 with -GameDir pointing to a disposable game copy under Tests/Profile. The local.folk probe changes pawns, clears a test area, saves the initial group and exits automatically. Never load it with a player save.
 
 Run -quicktest with a dedicated -savedatafolder and local.folk last in the load order. Copy the resulting Saves/folk.rws to Saves/autostart.rws in each disposable profile and launch separately. Use study.txt to check IDs. Poses 0 and 1 are the baseline front views in the current study. Poses 2–5 are the new heads facing south, east, north and west. Poses 6–8 are full bodies and 9–11 add helmets. Poses 12–14 exercise animation and 15 restores the original profile. Map frames 0–3 and 4–7 show the four directions at camera sizes 6 and 14. Compare the same pawn IDs against the prior revision for the previous-pilot rows. Frames sway0 through sway24 sample the tail cycle.

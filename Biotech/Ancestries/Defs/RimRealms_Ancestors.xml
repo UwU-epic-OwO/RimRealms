@@ -54,18 +54,19 @@
   <XenotypeDef>
     <defName>RR_Elf</defName>
     <label>elf (RimRealms)</label>
-    <description>Elves often keep watch long after the rest of the household has gone to bed. Their pointed ears and the enduring color of their hair hint at their fey ancestry.\n\nElves see in the dark and need little sleep. Their slight frames leave them more vulnerable to injury.</description>
-    <descriptionShort>Elves see in darkness and need less sleep, but suffer more severe injuries.</descriptionShort>
+    <description>Elves often keep watch long after the rest of the household has gone to bed. Their pointed ears and the enduring color of their hair hint at their fey ancestry.\n\nElves are renowned for their beauty. They see in the dark and need little sleep. Their slight frames leave them more vulnerable to injury.</description>
+    <descriptionShort>Beautiful elves see in darkness and need less sleep, but suffer more severe injuries.</descriptionShort>
     <iconPath>UI/Icons/Genes/Gene_EarPointed</iconPath>
     <inheritable>true</inheritable>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
     <genes>
       <li>Ears_Pointed</li>
+      <li>Beauty_Beautiful</li>
       <li>Hair_Grayless</li>
       <li>DarkVision</li>
       <li>LowSleep</li>
       <li>Delicate</li>
-      <li>RR_MetabolicAdaptation2</li>
+      <li>RR_MetabolicAdaptation4</li>
     </genes>
   </XenotypeDef>
 
