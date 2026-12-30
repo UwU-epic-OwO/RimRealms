@@ -1,5 +1,7 @@
 # Dragonborn head study
 
+[Painted long jaw](BrushDragon.png) compares the earlier and current static White lineage with NL and NL plus UNAGI. The same pawn appears in frame 151 in each run. The long muzzle and corrected eye placement remain. The new study softens the transition from the socket to the cheek and curves the jaw. Small warm flecks are visible near the mouth in the UNAGI capture. Their source is unverified. The expression was not synchronized across profiles.
+
 [Short and long jaws with corrected eyes](JawOptions.png) · [Long jaw with and without animation](LongJaw.png)
 
 Both columns in JawOptions use the same pawn with [NL] and the same corrected eye layers. The left column shows the earlier short-jaw test. The right uses the profile from ab280ab with the socket translation from f76ff0f. Rows show the White lineage, the original skin before selection, a staged open mouth and a map crop. The approved default is the long jaw with corrected eyes on the right. Draw.ps1 generates it.

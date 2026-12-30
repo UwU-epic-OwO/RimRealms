@@ -1,5 +1,9 @@
 # Ancestry appearance study
 
+[Dwarf, Duergar, Goblin and Kobold revisions](BrushDwarf.png) · [Orc and Goliath revisions](BrushLarge.png) · [Staged expressions](BrushMotion.png)
+
+The latest heads use the creature brush helpers through PortraitPaint.ps1. Feather the cheek and jaw shadows inside the silhouette before adding ink. Keep tusks, horns and eyelids distinct. The Kobold has horns only. The old forked fins read as Goblin ears. Compare poses 2 and 3 from the same save, then check poses 12 and 13 for blinking and mouth movement. The earlier sheets below preserve the previous designs. The new pilot ran with Biotech in static, NL and NL with UNAGI profiles.
+
 [Dwarves and Duergar](Dwarves.png) · [Goblins and Kobolds](Caverns.png) · [Expressions and helmets](DeepMotion.png) · [Map](DeepMap.png)
 
 ## Dwarf, Goblin and Kobold study

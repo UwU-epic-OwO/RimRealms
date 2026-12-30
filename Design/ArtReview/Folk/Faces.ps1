@@ -2,50 +2,53 @@
 function BigHead {
     if($orc){
         if($side){
-            $jawPath=if($female){'M87 123 C80 93 101 78 128 79 Q159 78 165 112 L169 125 L166 130 L172 144 L167 149 Q172 166 157 170 L138 169 L118 154 L98 148Z'}else{'M87 123 C80 93 101 78 128 79 Q159 78 165 112 L169 125 L166 130 L174 144 L169 149 Q176 168 160 172 L135 171 L118 154 L98 148Z'}
-            Shape 'FFFEFD/E1DBDA' $jawPath '100E12' 6
-            Shape 'AE9FA3' 'M91 113 Q97 139 129 136 L141 146 L162 149 L139 150 L127 146 L136 162 L161 169 L135 168 L119 151 L100 146Z'
-            Shape 'B7A9AB' 'M133 121 L166 124 L160 139 L145 142Z'
-            Shape 'FBF9F5' 'M166 130 L173 144 L157 144 L160 137Z'
-            Shape '78636A' 'M156 143 L171 143 L166 147 L159 147Z'
-            Shape 'FFFAF7/BFB4B4' 'M125 133 Q111 129 89 114 Q94 136 113 144 Q121 147 124 142' $ink 3.7
-            Shape '9E787C' 'M116 135 L99 125 L112 139Z'
+            $jawPath=if($female){'M87 123 C80 93 101 78 128 79 Q159 78 165 112 Q171 123 166 130 Q177 143 167 149 C172 169 161 173 138 169 Q126 164 118 154 Q89 151 87 123Z'}else{'M87 123 C80 93 101 78 128 79 Q159 78 165 112 Q171 123 166 130 Q179 144 169 149 C175 170 165 174 135 171 Q125 165 118 154 Q89 151 87 123Z'}
+            ModelHead $jawPath 'FFFEFD/E4DDDC' $ink '91818A' {
+                ProfileLight 153 141 '897581'
+                Feather 3 {
+                    Shape 'B7A3A7' 'M92 116 Q110 143 140 140 Q119 146 139 161 Q154 170 172 157 L166 175 L114 171Z'
+                }
+                Airbrush 'A17979' 165 145 13 6 .95
+                Airbrush 'FFFEED' 165 139 9 7 .95
+                Shape '6C515A' 'M157 143 Q164 145 171 142 Q167 149 157 143'
+            }
+            Shape 'FFFAF7/BFB4B4' 'M125 133 Q107 127 89 114 Q94 136 113 144 Q121 147 124 142' $ink 3.7
+            Shape '9E787C' 'M116 135 Q107 132 99 125 Q106 138 112 139Z'
         }else{
-            $jawPath=if($female){'M88 126 Q81 78 128 78 Q175 78 168 126 L164 148 Q161 161 141 170 Q128 174 115 170 Q95 161 92 148Z'}else{'M88 126 Q81 78 128 78 Q175 78 168 126 L166 152 Q165 162 145 172 Q128 175 111 172 Q91 162 90 152Z'}
-            Shape 'FFFEFC/E9DFE0' $jawPath '101012' 6
-            Both {
-                Shape 'BCAEB0' 'M91 109 L100 137 L113 145 L100 148 L111 164 L128 171 L111 169 L94 155Z'
-                Shape 'FFFDF9/C5B5B4' 'M95 129 L73 116 Q76 139 91 144 L96 141' $ink 3.8
+            $jawPath=if($female){'M88 126 Q81 78 128 78 Q175 78 168 126 C166 155 161 161 141 170 Q128 174 115 170 C95 161 90 155 88 126Z'}else{'M88 126 Q81 78 128 78 Q175 78 168 126 C168 154 166 164 145 172 Q128 175 111 172 C90 164 88 154 88 126Z'}
+            ModelHead $jawPath 'FFFEFC/E9DFE0' $ink '968386' {
                 if(!$back){
-                    Shape 'A37D81' 'M90 133 L81 127 L89 140Z'
-                    Shape 'B7A8A5' 'M93 119 L123 125 L116 140 L101 141Z'
-                    Shape 'FFFCF8' 'M100 147 L115 142 L109 149Z'
+                    Both {CheekLight 110 142 '937576'}
+                    NoseLight 13 '906D6B'
+                    Shape 'A88480' 'M116 144 Q128 147 140 144 Q129 154 116 144'
+                    Both {Shape '513A42' 'M117 145 Q123 143 125 148 Q120 148 117 145'}
+                    Airbrush 'A69297' 128 160 13 4 .63
+                    Airbrush 'FFF9F6' 128 165 14 6 .82
                 }
             }
-            if(!$back){
-                Shape 'FFFBF2' 'M124 133 L132 133 L140 145 L128 149 L116 145Z'
-                Shape '8D7478' 'M116 144 Q128 142 140 144 L134 149 L122 149Z'
-                Both {Shape '4D3C44' 'M118 145 L124 145 L125 148Z'}
-                Shape 'D0BFBE' 'M116 163 Q128 166 140 163 L136 167 L120 167Z'
+            Both {
+                Shape 'FFFDF9/C5B5B4' 'M95 129 Q81 124 73 116 Q77 138 91 144 Q95 144 96 141' $ink 3.8
+                if(!$back){Shape 'A37D81' 'M92 134 Q86 132 81 127 Q83 135 89 140Z'}
             }
         }
     }elseif($side){
-        $jawPath=if($female){'M87 118 Q84 78 126 77 Q162 77 165 114 L163 131 L168 142 L163 146 L163 160 Q161 168 154 169 L138 166 L118 151 Q88 149 87 118Z'}else{'M87 118 Q84 78 126 77 Q162 77 165 114 L163 131 L168 142 L163 146 L164 162 L155 170 L135 167 L118 151 Q88 149 87 118Z'}
-        Shape 'FFFFFF/E9E5E4' $jawPath '0E0F16' 6
-        Shape 'C2BDC1' 'M92 112 L123 137 L141 148 L130 149 L137 161 L156 167 L136 165 L118 148 Q94 146 92 112Z'
+        $jawPath=if($female){'M87 118 Q84 78 126 77 Q162 77 165 114 Q165 127 163 131 Q172 142 163 146 Q165 171 154 169 Q130 167 118 151 Q88 149 87 118Z'}else{'M87 118 Q84 78 126 77 Q162 77 165 114 Q165 127 163 131 Q172 142 163 146 Q167 162 155 170 Q130 169 118 151 Q88 149 87 118Z'}
+        ModelHead $jawPath 'FFFFFF/EBE7E6' '0E0F16' '887C93' {
+            ProfileLight 151 140 '746778'
+            Airbrush '968892' 163 144 9 5
+            Shape '867583' 'M159 141 Q164 142 167 140 Q165 147 159 141'
+        }
         Shape 'F6F2EF' 'M122 131 Q108 124 109 138 Q113 148 123 146' '584F55' 3
-        Shape 'A6979B' 'M143 127 L161 123 L156 139 L145 138Z M160 140 L167 142 L163 146Z'
     }else{
-        $jawPath=if($female){'M88 120 Q87 78 128 77 Q169 78 168 120 L164 143 L153 158 L135 170 L121 170 L103 158 L92 143Z'}else{'M88 120 Q87 78 128 77 Q169 78 168 120 L165 144 L153 160 L138 170 L118 170 L103 160 L91 144Z'}
-        Shape 'FFFFFF/E6E3E5' $jawPath '0E0F16' 6
-        Both {
-            Shape 'B9B2BD' 'M92 112 L102 145 L122 168 L104 157 L94 143Z'
+        $jawPath=if($female){'M88 120 Q87 78 128 77 Q169 78 168 120 Q166 153 135 170 Q128 172 121 170 Q90 153 88 120Z'}else{'M88 120 Q87 78 128 77 Q169 78 168 120 Q168 149 150 162 Q143 169 138 170 Q128 172 118 170 Q113 169 106 162 Q88 149 88 120Z'}
+        ModelHead $jawPath 'FFFFFF/EBE8E9' '0E0F16' '8F8197' {
             if(!$back){
-                Shape 'B9AFB7' 'M98 124 L120 127 L116 137 L105 140Z'
-                Shape 'FAF6F3' 'M104 142 L119 137 L111 146Z'
+                Both {CheekLight 110 141 '796879'}
+                NoseLight 8 '8E737B'
+                Shape '927F89' 'M122 145 Q128 146 134 144 Q129 150 122 145'
+                Airbrush 'FFFFFF' 128 161 14 6 .85
             }
         }
-        if(!$back){Shape '93858E' 'M126 136 L124 144 L134 144 L129 148 L123 146Z'}
     }
 }
 function EyePair([scriptblock]$stroke){
@@ -77,12 +80,12 @@ function Ridge($mood){
     EyePair {
         if($female){$ctx.PushTransform([Windows.Media.ScaleTransform]::new(.96,.80,110,119))}
         switch($mood){
-            'angled' {Shape $ink 'M96 112 L122 122 L120 128 L104 121Z'}
+            'angled' {Shape $ink 'M96 112 Q106 113 122 122 L120 128 Q104 122 96 112Z'}
             's-shaped' {Shape $ink 'M97 122 L116 113 L119 118 L111 121Z'}
             'flat' {Shape $ink 'M97 118 L119 118 L119 123 L103 122Z'}
             default {
-                if($orc){Shape $ink 'M96 116 L105 115 L122 121 L120 126 L105 120Z'}
-                else{Shape $ink 'M98 118 L106 116 L120 120 L118 124Z'}
+                if($orc){Shape $ink 'M96 117 Q104 111 122 121 L120 126 Q104 118 96 117Z'}
+                else{Shape $ink 'M98 118 Q106 113 120 120 L118 124 Q106 118 98 118Z'}
             }
         }
         if($female){$ctx.Pop()}

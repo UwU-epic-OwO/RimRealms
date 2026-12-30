@@ -3,6 +3,7 @@ param([Parameter(Mandatory)][string]$Destination)
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName PresentationCore,WindowsBase
 . "$PSScriptRoot/../../../Tools/SpriteDrawing.ps1"
+. "$PSScriptRoot/../PortraitPaint.ps1"
 $ink='170F15'
 function Plate($name,[scriptblock]$draw){
     $v=[Windows.Media.DrawingVisual]::new()
@@ -17,22 +18,31 @@ function Plate($name,[scriptblock]$draw){
 }
 function Skull {
     if($side){
-        Shape 'FFFFFF' 'M86 104 Q92 78 121 78 Q152 76 167 116 L191 141 Q196 149 184 155 L162 165 Q152 168 143 163 L117 151 L93 151 L102 141 L75 143 Q86 131 85 113Z' '100F16' 6
-        Shape 'A198A4' 'M91 110 Q100 130 128 132 Q151 152 184 151 L161 162 Q154 165 143 160 L116 148 L100 148 L111 137 L82 140Z'
-        Shape 'EEE9EC' 'M85 138 L109 117 L133 129Z'
-        Shape 'C1B8BF' 'M129 116 Q150 115 169 124 L145 135Z'
-        Shape '302433' 'M174 137 Q181 136 184 143 Q177 144 174 137Z'
+        $face='M86 104 C95 70 147 65 167 116 Q173 128 190 140 Q198 148 184 155 C144 178 152 156 118 151 Q108 149 93 151 Q101 146 103 140 Q92 144 75 143 Q87 134 86 104Z'
+        ModelHead $face 'FFFFFF/E5DFE8' $ink '88798F' {
+            Feather 3 {
+                Shape 'A199A9' 'M89 110 Q98 131 129 132 Q153 153 190 151 L157 173 Q124 155 96 152 L112 136 L79 142Z'
+            }
+            ProfileLight 146 133 '73657D'
+            Airbrush 'FFFFFF' 165 134 18 9 .95
+            Shape '302433' 'M174 137 Q181 136 184 143 Q177 144 174 137Z'
+        }
     } elseif($back){
-        Shape 'E4DDE2' 'M86 123 Q82 80 128 78 Q174 80 170 123 L179 126 L158 145 L163 147 L128 164 L93 147 L98 145 L77 126Z' '110D16' 6
-        Shape 'A79FAB' 'M84 127 Q128 147 172 127 L152 145 L157 147 L128 161 L99 147 L104 145Z'
+        $face='M86 123 C79 63 177 63 170 123 L179 125 Q173 137 157 144 L164 146 Q128 181 92 146 L99 144 Q83 137 77 125Z'
+        ModelHead $face 'FAF7FA/D6CED9' $ink '83778C' {
+            Feather 4 {Shape 'ABA2B2' 'M80 125 Q128 153 176 125 Q128 178 80 125'}
+        }
     } else {
-        Shape 'FFFFFF' 'M85 108 Q87 79 128 78 Q169 79 171 108 L168 124 L179 122 Q173 135 158 142 L162 144 L138 166 Q128 172 118 166 L94 144 L98 142 Q83 135 77 122 L88 124Z' '100E16' 6
-        Both {
-            Shape 'A89EAA' 'M90 108 L117 128 L111 141 L128 159 L128 166 L119 163 L99 145 L107 143 L84 127 L93 130Z'
-            Shape 'E1DADD' 'M88 129 L113 134 L110 141Z'
-            Shape 'BFB4BD' 'M93 114 L118 119 L115 134 L101 130Z'
-            Shape 'B0A5B0' 'M119 127 L116 140 L128 149 L128 155 L109 143Z'
-            Shape '251B29' 'M113 139 Q120 138 121 145 Q115 145 113 139Z'
+        $face='M85 108 C88 68 168 68 171 108 L168 124 L179 122 Q174 136 157 142 L162 144 Q128 193 94 144 L99 142 Q82 136 77 122 L88 124Z'
+        ModelHead $face 'FFFFFF/EAE4EB' $ink '857992' {
+            Both {
+                Feather 3 {
+                    Shape 'ADA2B3' 'M93 112 Q109 124 118 126 Q105 144 128 158 L128 170 Q113 167 98 144 L108 143 Q90 139 80 124 L94 130Z'
+                }
+                CheekLight 107 134 '786980'
+            }
+            NoseLight 18 '84768D'
+            Both { Shape '251B29' 'M113 139 Q120 138 121 145 Q115 145 113 139Z' }
         }
     }
 }
@@ -40,12 +50,12 @@ function Crown {
     if($side){
         Shape 'F3EFF3' 'M148 99 Q129 90 101 66 Q106 90 126 101Z' $ink 4.5
         Shape 'FAF8F8/B6ACB8' 'M158 119 C135 108 95 121 61 70 Q87 91 114 94 Q140 97 158 119Z' $ink 5
-        Shape '968B9B' 'M79 87 Q99 103 132 106 L149 114 Q103 111 79 87'
+        Feather 1.6 { Shape '968B9B' 'M79 87 Q99 103 132 106 L149 114 Q103 111 79 87' }
     } else {
         Both {
             Shape 'F8F5F6' 'M121 97 Q108 85 102 68 Q99 87 110 99' $ink 4
             Shape 'FFFDFC/B5AAB7' 'M118 116 Q67 105 64 69 Q77 88 94 93 Q108 97 118 116Z' $ink 5
-            Shape '928797' 'M73 87 Q91 101 104 102 L113 112 Q84 104 73 87'
+            Feather 1.6 { Shape '928797' 'M73 87 Q91 101 104 102 L113 112 Q84 104 73 87' }
         }
     }
 }

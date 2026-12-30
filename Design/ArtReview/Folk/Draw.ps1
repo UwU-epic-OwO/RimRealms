@@ -3,6 +3,7 @@ param([Parameter(Mandatory)][string]$Destination)
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName PresentationCore,WindowsBase
 . "$PSScriptRoot/../../../Tools/SpriteDrawing.ps1"
+. "$PSScriptRoot/../PortraitPaint.ps1"
 $ink='17101B'
 function Plate($name,[scriptblock]$draw){
     $v=[Windows.Media.DrawingVisual]::new()
@@ -130,22 +131,22 @@ foreach($dir in 'south','east','north'){
     }
     Plate 'MarksF' {
         if($side){
-            Shape '392C42' 'M147 97 L152 95 L160 109 L156 113Z M125 114 L135 126 L139 141 L153 147 L147 151 L134 145Z'
+            Shape '392C42' 'M147 97 L152 95 L160 109 L156 113Z M125 114 Q134 120 136 129 Q138 143 153 147 L147 151 Q134 148 132 138Z'
         }elseif(!$back){
             Shape '392C42' 'M121 100 L128 88 L135 100 L128 113Z'
-            Both {Shape '38283F' 'M96 119 L101 132 L101 141 L115 149 L109 152 L98 145Z'}
+            Both {Shape '38283F' 'M96 119 Q102 129 101 139 Q104 145 115 149 L109 152 Q95 146 97 139Z'}
         }
     }
     Plate 'Marks' {
         if($side){
             Shape '31273A' 'M146 96 L152 92 L161 110 L156 114Z'
-            Shape '2C2135' 'M121 112 L134 124 L138 142 L154 149 L148 153 L131 146Z'
-            Shape '51415C' 'M116 132 L131 146 L141 151 L134 154 L121 145Z'
+            Shape '2C2135' 'M121 112 Q133 119 135 130 Q137 143 154 149 L148 153 Q132 149 129 139Z'
+            Shape '51415C' 'M116 132 Q123 144 141 151 L134 154 Q119 149 116 132Z'
         }elseif(!$back){
             Shape '31273A' 'M119 99 L128 86 L137 99 L128 115Z'
             Both {
-                Shape '2C2135' 'M95 117 L100 131 L99 141 L116 151 L110 155 L96 147Z'
-                Shape '52405A' 'M101 153 L110 158 L106 161 L102 158Z'
+                Shape '2C2135' 'M95 117 Q101 127 100 138 Q102 145 116 151 L110 155 Q94 148 96 140Z'
+                Shape '52405A' 'M101 153 Q106 157 110 158 L106 161Z'
             }
         }
     }

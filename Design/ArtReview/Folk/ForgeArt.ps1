@@ -1,58 +1,88 @@
 # Original 256-unit drawings. The face, eyes and expression plates share anchors.
 function StoneHead {
+    $shade=if($grey){'8D8094'}else{'A37873'}
     if($side){
-        Shape 'FFFFFF/EADAD5' 'M84 119 Q81 81 124 80 Q165 77 168 114 L171 125 L166 130 L177 140 Q179 146 167 147 L168 163 Q159 174 133 169 L116 153 Q84 152 84 119Z' $ink 6
-        Shape 'B39492' 'M89 119 L116 140 L145 145 L132 148 L140 162 L163 164 L157 168 L134 166 L117 150 Q94 149 89 119'
-        Shape 'FFF0E5' 'M124 130 Q106 122 109 138 Q113 151 124 144' '704955' 3
-        Shape 'A47B79' 'M159 142 L177 141 Q172 150 161 146Z'
-        Shape 'FFF6E8' 'M163 136 L168 135 L173 140 L166 139Z'
+        $face='M84 119 C80 66 162 66 168 113 Q172 122 166 129 C168 135 180 137 176 143 Q174 147 167 147 C169 164 166 171 146 171 Q129 170 116 154 Q84 151 84 119Z'
+        ModelHead $face 'FFFFFF/ECDEDB' $ink $shade {
+            Feather 4 {
+                Shape 'BDA39D' 'M82 116 Q100 148 145 143 Q128 149 142 160 Q151 166 169 158 L164 174 L82 161Z'
+            }
+            ProfileLight 151 141 $shade
+            Airbrush $shade 165 145 15 6 .95
+            Airbrush 'FFF6E9' 168 138 8 6 .98
+            Shape '89585B' 'M158 144 Q169 146 174 142 Q171 150 158 144'
+        }
+        Shape 'FFF0E5/D8B3AD' 'M124 130 C103 119 106 154 124 144' '654451' 3
+        Shape 'A16A68' 'M114 139 Q112 129 121 135 Q114 134 114 139'
     }else{
-        Shape 'FFFFFF/EBDAD6' 'M84 122 Q79 78 128 78 Q177 78 172 122 L171 153 Q169 166 148 172 L108 172 Q87 166 85 153Z' $ink 6
-        Both {
-            Shape 'C1A5A1' 'M87 113 L98 139 L111 143 L97 146 L104 161 L124 169 L109 169 L89 155Z'
+        $face='M84 122 C80 88 99 78 128 78 C157 78 176 88 172 122 L171 148 Q170 169 148 172 Q128 174 108 172 Q86 169 85 148Z'
+        ModelHead $face 'FFFFFF/EFDEDA' $ink $shade {
+            Feather 4 {
+                Both {Shape 'C1A09A' 'M82 108 Q92 139 109 141 Q91 150 109 162 Q114 168 128 169 L128 176 L82 169Z'}
+            }
             if(!$back){
-                Shape 'FFF1E5/D4A79B' 'M89 128 Q76 121 79 136 Q81 147 91 144' $ink 3.4
-                Shape 'B29796' 'M92 119 L122 124 L114 137 L101 139Z'
-                Shape 'FFF7ED' 'M94 140 L112 138 L103 143Z'
+                Both {CheekLight 108 140 $shade}
+                NoseLight 14 $shade
+                Shape 'AC7470' 'M114 142 C121 146 135 146 142 142 C138 149 118 149 114 142'
+                Both {Shape '5A3537' 'M116 143 Q120 141 123 146 Q118 146 116 143'}
+                Airbrush 'FFF7EA' 128 161 15 6 .85
             }
         }
         if(!$back){
-            Shape 'DFAFA0' 'M120 129 L136 129 L142 142 Q128 154 114 142Z'
-            Shape 'FFF1DB' 'M122 130 L133 130 L138 139 Q128 136 118 139Z'
-            Shape '8C5755' 'M114 141 Q128 144 142 141 L135 148 L121 148Z'
-            Both {Shape '452D33' 'M116 142 L123 143 L124 146Z'}
+            Both {Shape 'FFF1E5/D4A79B' 'M88 129 C73 119 77 149 90 144' $ink 3.6}
         }
     }
 }
 function BeardPlate {
-    $dark=if($grey){'544E69'}else{'502020'}
-    $light=if($grey){'F5F2FF/A6A0BF'}else{'B76035/773524'}
+    $dark=if($grey){'5C516F'}else{'56201B'}
+    $light=if($grey){'FAF7FF/B1A9C7'}else{'B86239/74301F'}
+    $gleam=if($grey){'FFFCFF'}else{'DE8852'}
     $metal=if($grey){'CCDCEC/617089'}else{'FFE398/D48832'}
     if($side){
-        Shape $light 'M127 133 L140 145 L166 147 L171 151 L155 151 L151 161 L170 160 Q175 188 155 200 L144 187 L139 190 L126 165Z' $ink 4
-        Shape $dark 'M132 147 L146 165 L161 157 L163 164 L148 172 L154 189 L138 170Z'
-        Shape $metal 'M141 182 L164 176 L162 185 L147 190Z' $ink 2.5
+        $lock='M127 133 Q136 143 151 146 Q166 145 173 152 Q161 149 151 159 Q161 162 170 159 Q174 184 155 200 Q147 196 144 185 L139 190 Q119 168 127 133Z'
+        Shape $light $lock $ink 4
+        Glaze $lock $dark 135 165 21 31 .84
+        Shape $dark 'M132 147 Q142 168 165 163 Q150 168 154 183 Q141 174 132 147Z'
+        Shape $metal 'M141 182 Q153 182 165 176 L162 185 Q157 189 147 190Z' $ink 2.5
     }elseif(!$back){
-        Shape $light 'M88 138 L102 151 L113 149 Q128 173 143 149 L154 151 L168 138 L166 165 L158 179 L154 175 L143 193 L128 202 L113 193 L102 175 L98 179 L90 165Z' $ink 4.5
-        Both {
-            Shape $dark 'M94 151 L109 162 L108 171 L117 168 L128 175 L115 180 L103 172Z'
-            Shape $light 'M128 145 Q115 142 109 149 L99 159 Q113 159 128 148' $ink 2.8
+        $lock='M88 138 Q101 155 113 149 Q128 173 143 149 Q155 155 168 138 Q174 166 157 180 L156 175 Q146 196 128 202 Q110 196 100 175 L99 180 Q82 166 88 138Z'
+        Shape $light $lock $ink 4.5
+        $ctx.PushClip([Windows.Media.Geometry]::Parse($lock))
+        Feather 4 {
+            Both {Shape $dark 'M85 138 Q98 166 120 162 Q109 167 128 177 L128 191 Q96 187 85 138Z'}
         }
-        Shape $dark 'M114 184 L128 178 L142 184 L128 193Z'
+        Both {
+            Airbrush $gleam 102 162 11 16 .64
+            Shape $dark 'M92 151 Q100 168 116 166 Q111 171 128 177 Q101 175 92 151Z'
+            Shape $gleam 'M111 169 Q119 174 128 174 L128 178 Q117 176 111 169Z'
+        }
+        Airbrush $dark 128 188 20 13 .9
+        $ctx.Pop()
+        Both {
+            Shape $light 'M128 145 C114 139 111 155 98 158 C111 162 122 153 128 148' $ink 2.8
+            Shape $gleam 'M125 146 Q118 146 111 154 Q118 148 125 146'
+        }
         Shape $metal 'M112 181 Q128 186 144 181 L142 191 Q128 196 114 191Z' $ink 2.8
         Shape 'FFF8D5' 'M123 187 L132 187 L127 191Z'
     }
 }
 function CaveHead {
     if($side){
-        Shape 'FFFFFF/E3DDD0' 'M88 119 Q84 84 126 82 Q165 82 166 119 L163 131 L177 144 L163 143 Q167 164 151 169 L124 156 Q87 157 88 119Z' $ink 6
-        Shape 'B5A59A' 'M118 137 L147 146 L134 148 L149 163 L125 152Z M159 140 L174 143 L160 145Z'
+        $face='M88 119 C84 72 165 68 166 119 Q160 129 177 143 Q172 146 163 143 Q166 167 151 169 Q143 169 124 156 Q87 155 88 119Z'
+        ModelHead $face 'FFFFFF/E5DFD1' $ink '968474' {
+            ProfileLight 150 142 '908076'
+            Airbrush '796055' 163 145 13 6 .85
+            Shape '836657' 'M159 142 Q166 144 176 142 Q167 148 159 142'
+        }
     }else{
-        Shape 'FFFFFF/E7E0CF' 'M89 121 Q84 81 128 81 Q172 81 167 121 L165 140 L141 164 Q128 174 115 164 L91 140Z' $ink 6
-        if(!$back){
-            Both {Shape 'BCAB9E' 'M92 122 L124 125 L114 140 L99 143 L113 158 L94 139Z'}
-            Shape '958875' 'M128 129 L138 145 L128 149 L118 145Z'
-            Shape 'FFF2D7' 'M128 132 L133 143 L124 144Z'
+        $face='M89 121 C83 68 173 68 167 121 Q169 144 143 163 Q128 176 113 163 Q87 144 89 121Z'
+        ModelHead $face 'FFFFFF/E9E2D1' $ink '91846E' {
+            if(!$back){
+                Both {CheekLight 109 140 '917762'}
+                NoseLight 10 '786453'
+                Shape '806650' 'M118 145 Q129 147 138 144 Q131 151 118 145'
+                Airbrush 'FFF7DD' 128 141 6 7 .9
+            }
         }
     }
 }
@@ -60,27 +90,36 @@ function CaveEars {
     if($side){$ctx.PushTransform([Windows.Media.TranslateTransform]::new(36,0))}
     Both {
         Shape 'B9CB76/849344' 'M95 121 Q77 118 50 99 Q53 129 71 141 L78 139 Q86 155 97 141' $ink 4.8
-        Shape '865246' 'M91 127 Q77 124 60 111 Q71 133 82 132 L87 140Z'
+        Airbrush '713635' 81 128 14 10 .64
+        Shape '905042' 'M92 128 Q78 126 60 111 Q70 130 81 131 Q84 137 88 138 Q83 131 92 128'
         Shape 'F4BF59' 'M69 137 Q68 151 78 145 L76 138' $ink 2
     } $true (!$side)
     if($side){$ctx.Pop()}
 }
 function DrakeHead {
     if($side){
-        Shape 'FFFCF7/E2C8B9' 'M86 117 Q82 79 123 81 Q154 82 161 119 L171 131 L191 137 Q196 147 184 155 L179 166 L143 167 L120 151 Q88 152 86 117Z' $ink 6
-        Shape 'B28982' 'M94 127 L123 133 L147 148 L136 148 L150 163 L121 148Z'
-        Shape 'FFE2B9' 'M144 151 L187 148 L178 163 L150 164Z'
-        Shape $ink 'M178 139 L188 141 L181 145Z'
-    }else{
-        Shape 'FFFEFB/E3C8B6' 'M86 117 Q89 82 128 82 Q167 82 170 117 L162 144 L146 166 Q128 172 110 166 L94 144Z' $ink 6
-        Both {
-            Shape 'AE8377' 'M91 112 L119 128 L106 141 L115 158 L98 144Z'
-            if(!$back){Shape 'FFF4E0' 'M93 114 L115 121 L121 131 L104 124Z'}
+        $face='M86 117 C83 68 151 70 161 118 C164 132 176 132 190 136 Q197 145 185 155 Q184 169 161 168 C137 169 133 156 120 151 Q88 152 86 117Z'
+        ModelHead $face 'FFFCF7/E9CCC1' $ink '965F58' {
+            ProfileLight 144 141 '99605A'
+            Feather 3 {
+                Shape 'BD8B7C' 'M96 127 Q125 143 151 148 Q129 148 153 169 L122 152Z'
+                Shape 'FFE6BC' 'M139 148 Q162 154 192 146 L180 167 L151 167Z'
+            }
+            Airbrush 'FFF7E2' 172 139 20 8 .95
+            Shape $ink 'M178 139 Q184 137 188 141 Q183 149 178 139'
         }
-        if(!$back){
-            Shape 'FFE3C0' 'M103 145 L128 132 L153 145 L145 163 Q128 170 111 163Z'
-            Shape 'DFB59D' 'M111 145 L122 131 L134 131 L145 145 Q128 154 111 145'
-            Both {Shape $ink 'M115 140 L123 144 L121 147 L115 145Z'}
+    }else{
+        $face='M86 117 C88 70 168 70 170 117 Q167 142 149 163 Q142 169 128 169 Q114 169 107 163 Q89 142 86 117Z'
+        ModelHead $face 'FFFEFB/E6CABA' $ink '97584C' {
+            if(!$back){
+                Both {
+                    CheekLight 107 139 '935249'
+                    Airbrush 'FFFFFF' 108 117 16 6 .96
+                }
+                Feather 3 {Shape 'FFE9C6' 'M102 147 Q128 121 154 147 Q147 172 128 168 Q109 172 102 147'}
+                NoseLight 16 'A66959'
+                Both {Shape $ink 'M115 141 Q121 140 123 146 Q116 147 115 141'}
+            }
         }
     }
 }
@@ -88,8 +127,6 @@ function DrakeHorns {
     if($side){$ctx.PushTransform([Windows.Media.TranslateTransform]::new(15,0))}
     Both {
         Shape 'FFDFAB/A87552' 'M94 109 Q79 98 74 68 Q86 84 109 90 Q114 102 94 109Z' $ink 4.5
-        Shape 'DE8341/963F26' 'M99 121 L64 109 L72 128 L64 133 L86 145 L97 138' $ink 4.5
-        Shape '823226' 'M91 126 L72 116 L81 130 L76 133 L90 137Z'
     } $true (!$side)
     if($side){$ctx.Pop()}
 }
@@ -126,8 +163,9 @@ function ForgeBrow($mood){
         $ctx.PushTransform([Windows.Media.RotateTransform]::new($angle,109,119))
         if($stone){
             $tone=if($grey){'E7E3F4'}else{'643221'}
-            Shape $tone 'M94 119 Q99 111 106 113 L121 117 L119 124 L103 119 L95 121Z' $ink 2
-        }else{Shape $ink 'M95 116 L103 113 L119 121 L116 123 L102 118Z'}
+            Shape $tone 'M93 121 C99 110 107 111 121 117 Q122 123 117 123 C107 120 104 117 93 121Z' $ink 1.8
+            Shape $ink 'M95 119 Q98 114 106 113 Q99 116 95 119'
+        }else{Shape $ink 'M95 116 Q102 109 119 121 L116 123 Q105 116 95 116'}
         $ctx.Pop()
     } $true (!$side)
     if($side){$ctx.Pop()}
