@@ -8,6 +8,8 @@ namespace RimDND;
 
 public sealed partial class OriginComp
 {
+    // Only fresh, unrestricted pawns can roll a lineage when the group is finalized.
+    internal int ancestryRollTick=-1;
     int adventurerLevel;
     internal bool HostileAdventurer=>adventurerLevel>0 && Active && !Caster.Dead &&
         !Caster.IsPrisoner && (GuildCompany.Member(Caster.Faction) || Caster.Faction?.HostileTo(Faction.OfPlayer)==true);
@@ -22,13 +24,14 @@ public sealed partial class OriginComp
 
     internal bool MakeAdventurer(C path,int level)=>MakeAdventurer(path,level,null);
 
-    internal bool MakeAdventurer(C path,int level,string subclass){
-        if(level<1 || level>20 || suspendedClass!=null || Build.Level!=0 || HasForm || !RimDndMod.Included(Caster) ||
+    internal bool MakeAdventurer(C path,int level,string subclass,bool raidArrival=false){
+        if(level<1 || level>20 || !ClassAge || suspendedClass!=null || Build.Level!=0 || HasForm || !RimDndMod.Included(Caster) ||
             !Caster.RaceProps.Humanlike || !GuildCompany.Member(Caster.Faction) && Caster.Faction?.HostileTo(Faction.OfPlayer)!=true)return false;
         bool ranged=Caster.equipment?.Primary?.def.IsRangedWeapon==true;
         var scores=RimDndMod.Settings.mode==WorldMode.Neutral?null:GeneratedScores();
         var draft=AdventurerDraft(path,level,ranged,scores?.Scores,subclass);
         if(draft==null)return false;
+        AncestryGeneration.Specialize(this,Caster,raidArrival);
         build=draft;
         adventurerLevel=level;
         if(scores!=null)ApplySpent(scores);

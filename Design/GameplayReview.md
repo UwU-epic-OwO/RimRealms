@@ -84,6 +84,10 @@ Use separate profiles with Core alone, Show Me Your Hands, Melee Animation with 
 
 Keep the controlled hit tests distinct from footage of native melee verbs. A combat overlay must not invent a second sword, move the gameplay position, expose a hidden source or imply a successful hit during windup. Preserve nonverbal feedback when text is disabled. For attack comparisons, report whether sound was recorded from the game or reconstructed from cue files.
 
+## Faction ancestry checks
+
+A successful direct pawn roll can hide an all-baseliner raid. RimWorld passes the group’s random xenotype through the same field as a fixed quest choice. Run `-rrfrontier -rrcommunities -rrenablelineages` with Biotech and inspect actual combatants. Run `-rrfrontier -rrfolk` at zero ordinary share with the specialist roll enabled. Check that standalone forced baseliners, nonhuman races and existing xenotypes stay unchanged. Add `-rrhar` with HAR and Cinders.
+
 ## Subclass previews
 
 - Check the in-game guide chapters for Classes and Plan. Use View subclasses on a class row, the Class features page or the build planner. At the third class level, select a subclass to inspect it and use the explicit choice button to stage it. Closing the preview leaves the previous draft intact.

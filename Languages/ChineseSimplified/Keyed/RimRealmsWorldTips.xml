@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <RRHelp_mode>“全体生物”让所有符合条件的角色和动物都受到属性影响。“中立”将六项属性都显示为10，暂停编辑和属性效果，并保留已掷出的数值。“仅限有职业者”让属性在角色获得职业等级后才生效，你仍可提前为新成员分配属性。</RRHelp_mode>
-  <RRHelp_ancestryFactions>启用血统的殖民地中，海盗、外来者或部落派系生成符合条件的成年基准人时，RimRealms 有20%的概率尝试从已启用的族裔中抽取一种。已有角色和指定异种类型的角色不受影响。关闭后，其他模组的派系生成规则仍然生效。</RRHelp_ancestryFactions>
+  <RRHelp_ancestryFactions>启用血统后，滑块调整海盗、外来者和部落中成年基准人的额外抽取概率。职业者开关只对剩余基准人再抽一次。已有异种、指定基因、混血、其他种族及现有角色不受影响。</RRHelp_ancestryFactions>
   <RRHelp_ancestrySources>展开列表，可为派系成员的每种族裔选择来源模组。RimRealms 先抽取族裔，再从中抽取具体变种，因此增加变种不会提高该族裔的出现率。</RRHelp_ancestrySources>
   <RRHelp_ancestryChoice>“自动”将已有兼容模组提供的族裔交给该模组的派系规则处理，其余族裔使用 RimRealms 版本。“RimRealms”只用本模组版本，“仅外部”只用其他模组的兼容变种，找不到时跳过该族裔。“两者”会从所有可用版本中抽取。“关闭”仅将该族裔移出 RimRealms 的派系抽取范围。</RRHelp_ancestryChoice>
   <RRSlaveClasses>允许殖民地奴隶拥有职业</RRSlaveClasses>

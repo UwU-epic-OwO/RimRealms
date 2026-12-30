@@ -31,7 +31,9 @@ public sealed partial class OriginComp
     public int Fighter => build?.Fighter ?? 0;
     public int Wizard => build?.Wizard ?? 0;
     internal bool HasClassLevels => build?.Level > 0;
-    public bool Active => HasClassLevels && RimDndMod.Included(Caster);
+    // Match the apparel stage, including races whose childhood ends at a different age.
+    internal bool ClassAge => Caster.DevelopmentalStage==DevelopmentalStage.Adult;
+    public bool Active => HasClassLevels && ClassAge && RimDndMod.Included(Caster);
     internal static void ApplySlaveRule(){
         if(RimDndMod.Settings?.slaveClasses!=false)return;
         foreach(var p in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive.ToArray())
@@ -56,7 +58,7 @@ public sealed partial class OriginComp
     }
 
     // RimWorld includes secure colony slaves here and excludes prisoners, guests and rebels.
-    public bool CanAdvance => CanCommandHero && (!Caster.IsSlave || RimDndMod.Settings.slaveClasses);
+    public bool CanAdvance => CanCommandHero && ClassAge && (!Caster.IsSlave || RimDndMod.Settings.slaveClasses);
     internal bool CanCommandHero => suspendedClass==null && Caster.Spawned && Caster.IsFreeColonist &&
         Caster.RaceProps.Humanlike && !Caster.Dead && RimDndMod.Included(Caster);
     internal bool Capped => build?.Level>=20;
@@ -338,7 +340,7 @@ public sealed partial class OriginComp
     internal void Award(int tick,int amount,bool combat=false,bool guild=false)
     {
         if(xpDay!=tick/60000){xpDay=tick/60000;xpToday=combatToday=0;}
-        if(!HasClassLevels)return;
+        if(!HasClassLevels || !ClassAge)return;
         var rules=AdventureRules.Now;
         int rate=guild?rules.jobs:combat?rules.fight:rules.work;
         if(rate<=0 || amount<=0 || Capped)return;

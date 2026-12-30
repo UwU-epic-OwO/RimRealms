@@ -19,6 +19,7 @@ public sealed partial class FrontierChecks : GameComponent
         if(!GenCommandLine.CommandLineArgPassed("rrfrontier") || Current.ProgramState!=ProgramState.Playing)return;
         Find.TickManager.Pause();
         try{
+            if(GenCommandLine.CommandLineArgPassed("rrfolk")){FolkChecks(++frame);return;}
             if(GenCommandLine.CommandLineArgPassed("rrlevels")){PreviewLevels(++frame);return;}
             if(GenCommandLine.CommandLineArgPassed("rrexpedition"))Expedition(frame+1);
             else if(frame==11)Gear();
@@ -88,17 +89,25 @@ public sealed partial class FrontierChecks : GameComponent
         bool reload=GenCommandLine.CommandLineArgPassed("rimdndreload");
         bool zh=GenCommandLine.CommandLineArgPassed("rrchinese");
         if(GenCommandLine.CommandLineArgPassed("rrenablelineages"))Current.Game.GetComponent<SetupControls>().nativeLineages=true;
+        var rules=RimDndMod.Settings;
+        if(reload)Check(rules.ancestryPercent==63 && rules.adventurerAncestries,"Colony ancestry options restored");
+        else{rules.ancestryPercent=63;rules.adventurerAncestries=true;}
         var lines=new System.Collections.Generic.List<string>();
-        foreach(var (people,suffix) in new[]{("Goblin","社"),("Kobold","矿团"),("Orc","氏族")}){
+        var groups=new[]{("Goblin","社"),("Kobold","矿团"),("Orc","氏族"),("Elf","王庭"),("Dwarf","山堡"),
+            ("Halfling","乡"),("Gnome","工联"),("Dragonborn","战团"),("Tiefling","商盟"),("Goliath","战帮"),("Aasimar","教团")};
+        foreach(var (people,suffix) in groups.Take(ModsConfig.BiotechActive?11:3)){
             var def=DefDatabase<FactionDef>.GetNamed("RR_"+people+"Faction");
             var manager=Find.FactionManager;
             Faction[] Instances()=>manager.AllFactionsListForReading.Where(f=>f.def==def).OrderBy(f=>f.loadID).ToArray();
-            Check(def.requiredCountAtGameStart==0 && def.startingCountAtWorldCreation==0 && def.maxConfigurableAtWorldCreation>1 &&
+            int expected=ModsConfig.BiotechActive && people is ("Goblin" or "Orc" or "Elf" or "Dwarf")?1:0;
+            Check(def.requiredCountAtGameStart==0 && def.startingCountAtWorldCreation==expected && (ModsConfig.BiotechActive?def.maxConfigurableAtWorldCreation>1:def.maxConfigurableAtWorldCreation==0) &&
+                FactionGenerator.ConfigurableFactions.Contains(def)==ModsConfig.BiotechActive &&
                 Instances().Length==(reload?2:0),"Optional community "+people);
             if(!reload)for(int n=1;n<=2;n++){
                 manager.Add(FactionGenerator.NewGeneratedFaction(new FactionGeneratorParms(def)));
                 Check(Instances().Length==n,"Added "+n);
             }
+            if(!reload)CheckCommunity(Instances()[0],people);
             Check(Instances().Select(f=>f.Name).Distinct().Count()==2,"Independent names");
             foreach(var f in Instances()){
                 string text=f.loadID+" "+f.Name;

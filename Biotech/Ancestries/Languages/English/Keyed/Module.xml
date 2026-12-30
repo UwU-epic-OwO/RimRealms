@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <RR_Module_AncestrySources>Choose a source for each ancestry</RR_Module_AncestrySources>
-  <RR_Module_AncestryHelp>One in five eligible new Baseliners gets a faction roll. Auto leaves covered families to their own mods. Other choices control only this extra roll. Existing pawns, starting choices and other mods’ rolls are unchanged.</RR_Module_AncestryHelp>
+  <RR_Module_AncestryHelp>Auto leaves ordinary rolls for covered families to other mods. Dedicated factions use a matching provider regardless of the slider. Off removes a family from RimRealms rolls.</RR_Module_AncestryHelp>
   <RR_Module_External>External</RR_Module_External>
   <RR_Module_Both>Both</RR_Module_Both>
   <RR_Module_ProviderOwns>Handled by another mod. No extra roll.</RR_Module_ProviderOwns>

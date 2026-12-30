@@ -8,6 +8,15 @@ namespace RimDND;
 internal sealed partial class RulesPanel
 {
     static string T(string id)=>("RR_"+id).Translate();
+    static void AncestryControls(Options o,float w,ref float y){
+        float left=Math.Max(190,w*.35f);
+        Widgets.Label(new Rect(10,y+4,left-10,28),T("AncestryShare"));
+        o.ancestryPercent=Mathf.RoundToInt(Widgets.HorizontalSlider(new Rect(left,y+7,w-left-84,24),o.ancestryPercent,0,100));
+        Widgets.Label(new Rect(w-70,y+4,68,30),o.ancestryPercent+"%");
+        y+=36;
+        Widgets.CheckboxLabeled(new Rect(10,y,w-24,32),T("AdventurerAncestries"),ref o.adventurerAncestries);
+        y+=36;
+    }
     float Quick(Options o,float w,SheetStyle style,bool advanced){
         float y=0,left=w*.36f;
         var world=Current.ProgramState==ProgramState.Playing?Current.Game.GetComponent<SetupControls>():null;
@@ -97,6 +106,13 @@ internal sealed partial class RulesPanel
         }else{
             Toggle("BeastsOn",ref world.bestiaryEncounters);
             if(Heritage.NativeEnabled)Toggle("FolkOn",ref world.nativeLineages);
+        }
+        if(Heritage.NativeEnabled && (world?.nativeLineages??o.newColonyLineages)){
+            Toggle("FolkFactions",ref o.ancestryFactions);
+            if(o.ancestryFactions){
+                AncestryControls(o,w,ref y);
+                Note("FolkTip");
+            }
         }
         bool all=o.blastSaves && o.trapSaves && o.lanceSaves && o.foodSaves && o.woundSaves && o.outbreakSaves && o.forceSaves;
         if(!all && (o.blastSaves || o.trapSaves || o.lanceSaves || o.foodSaves || o.woundSaves || o.outbreakSaves || o.forceSaves))Note("MixedRule");

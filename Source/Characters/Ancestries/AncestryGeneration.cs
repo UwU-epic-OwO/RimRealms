@@ -1,17 +1,24 @@
 using System;
 using System.Linq;
+using System.Collections.Generic;
 using HarmonyLib;
 using RimWorld;
+using RimWorld.Planet;
 using Verse;
 
 namespace RimDND;
 
-// Leave faction, ideology and pawn-kind distributions intact. Only a genuine
-// baseliner result can be exchanged, before the game creates the pawn's genes.
+// Ordinary and community rolls run before gene generation. Raid specialists
+// are selected later, after RimWorld has assembled the combat group.
+public sealed class FolkCommunity : DefModExtension
+{
+    public string people;
+}
+
 [StaticConstructorOnStartup]
 internal static class AncestryGeneration
 {
-    const float Share=.20f;
+    internal const float AdventurerShare=.95f;
     internal enum Policy { Auto, Native, External, Both, Off }
     internal sealed class Family
     {
@@ -35,6 +42,10 @@ internal static class AncestryGeneration
             Policy.Auto when covered=>Array.Empty<XenotypeDef>(),
             _=>new[]{native}
         };
+        // A dedicated community needs a provider even when Auto leaves ordinary
+        // faction rolls to another mod. Respect explicit Off and external-only.
+        internal XenotypeDef[] Residents(Options o)=>Mode(o)==Policy.Auto && covered
+            ? (external.Length>0?external:new[]{native}):Choices(o);
         internal string Summary(Options o){
             if(Mode(o)==Policy.Auto && covered)return "RR_Module_ProviderOwns".Translate();
             var choices=Choices(o);
@@ -54,7 +65,13 @@ internal static class AncestryGeneration
                 && Ancestry.Mapped(x) is string name && name!="Human")
             .OrderBy(x=>x.defName,StringComparer.Ordinal).Select(x=>new Family(x)).ToArray();
         Refresh();
-        if(Families.Length!=0)new Harmony("rimrealms.ancestries").Patch(
+        if(Families.Length==0)return;
+        var h=new Harmony("rimrealms.ancestries");
+        h.Patch(AccessTools.Method(typeof(PawnGroupMakerUtility),nameof(PawnGroupMakerUtility.ChoosePawnGenOptionsByPoints)),
+            postfix:new HarmonyMethod(typeof(AncestryGeneration),nameof(GroupChoices)));
+        h.Patch(AccessTools.Method(typeof(PawnGenerator),"GenerateGenes"),
+            postfix:new HarmonyMethod(typeof(AncestryGeneration),nameof(TrackNewPawn)));
+        h.Patch(
             AccessTools.Method(typeof(PawnGenerator),nameof(PawnGenerator.GetXenotypeForGeneratedPawn)),
             postfix:new HarmonyMethod(typeof(AncestryGeneration),nameof(AfterChoice)){priority=Priority.Last});
     }
@@ -69,37 +86,87 @@ internal static class AncestryGeneration
 
     internal static XenotypeDef Frontier(string people){
         if(!ModsConfig.BiotechActive || !SetupControls.NativeLineages || !RimDndMod.Settings.ancestryFactions)return null;
-        return Families.FirstOrDefault(f=>f.native.defName=="RR_"+people)?.Choices(RimDndMod.Settings)
+        return Families.FirstOrDefault(f=>f.native.defName=="RR_"+people)?.Residents(RimDndMod.Settings)
             .Where(x=>x.canGenerateAsCombatant).RandomElementWithFallback();
     }
-    static string Community(Faction f)=>f?.def.defName switch{
-        "RR_GoblinFaction"=>"Goblin","RR_KoboldFaction"=>"Kobold","RR_OrcFaction"=>"Orc",_=>null};
-    static bool Eligible(PawnGenerationRequest request,XenotypeDef original){
-        if(!SetupControls.NativeLineages || all.Length==0 || original!=XenotypeDefOf.Baseliner || RimDndMod.Settings?.ancestryFactions!=true ||
+    internal static string Community(Faction f)=>f?.def.GetModExtension<FolkCommunity>()?.people;
+    // Vanilla passes the group's random draw as a forced xenotype. Allow it
+    // only while the worker consumes that exact baseliner entry, never for
+    // a standalone request (e.g. a quest that explicitly requires a human).
+    [ThreadStatic] static (Faction faction,PawnKindDef kind) groupDraw;
+    static void GroupChoices(PawnGroupMakerParms __2,ref IEnumerable<PawnGenOptionWithXenotype> __result){
+        if(__result!=null && __2?.faction is {IsPlayer:false} && __2.raidAgeRestriction==null &&
+            SetupControls.NativeLineages && RimDndMod.Settings.ancestryFactions)
+            __result=ScopedDraws(__2.faction,__result);
+    }
+    static IEnumerable<PawnGenOptionWithXenotype> ScopedDraws(Faction faction,IEnumerable<PawnGenOptionWithXenotype> draws){
+        foreach(var entry in draws){
+            var previous=groupDraw;
+            try{
+                groupDraw=entry.Xenotype==XenotypeDefOf.Baseliner?(faction,entry.Option.kind):default;
+                yield return entry;
+            }finally{groupDraw=previous;}
+        }
+    }
+    static bool Unrestricted(PawnGenerationRequest request,XenotypeDef original){
+        if(!SetupControls.NativeLineages || original!=XenotypeDefOf.Baseliner || RimDndMod.Settings?.ancestryFactions!=true ||
             request.Context!=PawnGenerationContext.NonPlayer || request.Faction==null || request.Faction.IsPlayer ||
             request.KindDef?.race!=ThingDefOf.Human || !request.KindDef.useFactionXenotypes ||
-            request.KindDef.xenotypeSet!=null || request.ForcedXenotype!=null || request.ForcedCustomXenotype!=null ||
+            request.KindDef.xenotypeSet!=null || request.ForcedCustomXenotype!=null ||
+            request.ForcedXenotype!=null && (request.ForcedXenotype!=XenotypeDefOf.Baseliner ||
+                groupDraw.faction!=request.Faction || groupDraw.kind!=request.KindDef || request.ForceGenerateNewPawn) ||
             request.ForceBaselinerChance>0 || request.AllowedXenotypes!=null || request.ForcedMutant!=null ||
             request.ForcedEndogenes!=null || request.ForcedXenogenes!=null || request.PawnKindDefGetter!=null ||
             request.AllowedDevelopmentalStages!=DevelopmentalStage.Adult || request.FixedBiologicalAge<13)return false;
+        return true;
+    }
+    static bool Eligible(PawnGenerationRequest request,XenotypeDef original){
+        if(!Unrestricted(request,original))return false;
         return Community(request.Faction)!=null || request.Faction.def.defName is "Pirate" or "OutlanderCivil" or "OutlanderRough" or
             "TribeCivil" or "TribeRough" or "TribeSavage";
     }
 
     static XenotypeDef Pick(PawnGenerationRequest request,XenotypeDef original,float roll){
         if(Community(request.Faction) is string familyName)return Frontier(familyName)??original;
-        var pool=Groups(request);
-        if(!(roll>=0 && roll<Share) || pool.Length==0)return original;
-        // Split a single draw by family, then provider. Adding two elf variants
-        // must not triple the chance of meeting an elf or alter the RNG stream.
-        float position=roll/Share*pool.Length;
-        int index=Math.Min((int)position,pool.Length-1);
-        var family=pool[index];
-        var choice=family[Math.Min((int)((position-index)*family.Length),family.Length-1)];
+        float share=RimDndMod.Settings.ancestryPercent/100f;
+        var choice=Draw(Groups(request),roll,share);
+        if(choice==null)return original;
         // An XML patch might already add this xenotype. Never boost its odds.
         if(request.Faction.def.xenotypeSet?.Contains(choice)==true ||
             request.Faction.ideos?.PrimaryIdeo?.memes?.Any(m=>m.xenotypeSet?.Contains(choice)==true)==true)return original;
         return choice;
+    }
+    static XenotypeDef Draw(XenotypeDef[][] pool,float roll,float share){
+        if(!(roll>=0 && roll<share) || pool.Length==0)return null;
+        // Split a single draw by family, then provider. Adding two elf variants
+        // must not triple the chance of meeting an elf or alter the RNG stream.
+        float position=roll/share*pool.Length;
+        int index=Math.Min((int)position,pool.Length-1);
+        var family=pool[index];
+        return family[Math.Min((int)((position-index)*family.Length),family.Length-1)];
+    }
+
+    static void TrackNewPawn(Pawn __0,XenotypeDef __1,PawnGenerationRequest __2){
+        if(RimDndMod.Settings?.adventurerAncestries!=true || !Unrestricted(__2,__1) ||
+            Community(__2.Faction)!=null || __0.GetComp<OriginComp>() is not {} c)return;
+        c.ancestryRollTick=GenTicks.TicksGame;
+    }
+    internal static XenotypeDef Specialist(float roll)=>Draw(fighters,roll,AdventurerShare);
+    internal static void Specialize(OriginComp c,Pawn p,bool raidArrival){
+        if(c.ancestryRollTick!=GenTicks.TicksGame)return;
+        c.ancestryRollTick=-1;
+        if(!SetupControls.NativeLineages || RimDndMod.Settings is not {ancestryFactions:true,adventurerAncestries:true} ||
+            p.def!=ThingDefOf.Human || (p.Spawned && !raidArrival) || p.IsWorldPawn() || p.Faction==null || p.Faction.IsPlayer || p.DevelopmentalStage!=DevelopmentalStage.Adult ||
+            !p.questTags.NullOrEmpty() || p.genes==null || p.genes.Xenotype!=XenotypeDefOf.Baseliner ||
+            p.genes.UniqueXenotype || p.genes.hybrid || p.genes.Xenogenes.Count!=0 || c.familyOrigins?.Count>0)return;
+        Rand.PushState(Gen.HashCombineInt(p.thingIDNumber,463267));
+        try{
+            if(Specialist(Rand.Value) is {} x){
+                p.genes.SetXenotype(x);
+                if(p.Spawned)p.Drawer.renderer.SetAllGraphicsDirty();
+                c.Invalidate();
+            }
+        }finally{Rand.PopState();}
     }
     internal static XenotypeDef Choose(PawnGenerationRequest request,XenotypeDef original,float roll)=>
         Eligible(request,original)?Pick(request,original,roll):original;

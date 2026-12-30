@@ -34,6 +34,8 @@ public sealed partial class OriginComp
         _=>null
     };
     internal double FolkFactor(string stat){
+        if(!HasForm && VanillaLineages.For(Caster.genes?.Xenotype?.defName) is {} gift &&
+            gift.statName==stat && HasHeritage(gift.paths[0]))return 1+gift.bonus/100d;
         if(stat=="RestRateMultiplier" && HasHeritage("Elf"))return 2;
         if(stat=="TameAnimalChance" && HasHeritage("Gnome") && Lineage("Gnome")=="Forest")return 1.25;
         if(stat=="ConstructionSpeed" && HasHeritage("Gnome") && Lineage("Gnome")=="Rock")return 1.25;

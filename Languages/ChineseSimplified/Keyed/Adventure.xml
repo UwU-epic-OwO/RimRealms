@@ -72,4 +72,10 @@
   <RR_HitPlus>伤害加值</RR_HitPlus>
   <RR_DamageTotal>武器修正 {0} → 护甲结算前伤害 {1}。</RR_DamageTotal>
   <RR_StrikeDps>该攻击预计每秒伤害 · {0}</RR_StrikeDps>
+  <RR_AncestryShare>D&amp;D 族裔概率</RR_AncestryShare>
+  <RR_AdventurerAncestries>为新生成的职业者强制抽取 D&amp;D 族裔（5% 保留人类）</RR_AdventurerAncestries>
+  <RR_FolkFactions>为派系生成族裔</RR_FolkFactions>
+  <RR_FolkTip>滑块影响普通派系中符合条件的成年基准人。职业者选项对剩余基准人另行抽取。奇幻派系优先使用本族。</RR_FolkTip>
+  <RR_VanillaGift>此异种自带被动加成，无需职业即可生效。加成与原属性相乘，不改变基因或原有技能。</RR_VanillaGift>
+  <RR_PassiveGift>被动血统已生效</RR_PassiveGift>
 </LanguageData>

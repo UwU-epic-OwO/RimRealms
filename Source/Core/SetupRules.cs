@@ -326,6 +326,7 @@ internal sealed partial class RulesPanel
                         Toggle("RRHelp_nativeLineages","RR_ColonyLineages".Translate(),ref world.nativeLineages);
                     else Toggle("RRHelp_nativeLineages","RR_NewLineages".Translate(),ref o.newColonyLineages);
                     Toggle("RRHelp_ancestryFactions","Include ancestries in factions",ref o.ancestryFactions);
+                    if(o.ancestryFactions)AncestryControls(o,w,ref y);
                     Note("RR_Module_AncestryHelp".Translate());
                     if(o.ancestryFactions && Sources("RRHelp_ancestrySources","RR_Module_AncestrySources",ref showAncestries)){
                         foreach(var family in AncestryGeneration.Families){

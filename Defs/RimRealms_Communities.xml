@@ -19,12 +19,26 @@
   </RulePackDef>
   <FactionDef ParentName="TribeBase">
     <defName>RR_GoblinFaction</defName>
+    <modExtensions><li Class="RimDND.FolkCommunity"><people>Goblin</people></li></modExtensions>
+    <naturalEnemy>true</naturalEnemy>
+    <techLevel>Neolithic</techLevel>
+    <pawnGroupMakers>
+      <li>
+        <kindDef>Combat</kindDef><commonality>440</commonality>
+        <options>
+          <Tribal_Archer>10</Tribal_Archer>
+          <Tribal_Hunter>10</Tribal_Hunter>
+          <Tribal_Warrior>3</Tribal_Warrior>
+          <Tribal_Berserker>1</Tribal_Berserker>
+        </options>
+      </li>
+    </pawnGroupMakers>
     <label>goblin community</label>
     <description>Families of cave dwellers who guard their trading paths with alarm bells.</description>
     <factionNameMaker>RR_NamerGoblin</factionNameMaker>
     <requiredCountAtGameStart>0</requiredCountAtGameStart>
     <startingCountAtWorldCreation>0</startingCountAtWorldCreation>
-    <maxConfigurableAtWorldCreation>9999</maxConfigurableAtWorldCreation>
+    <maxConfigurableAtWorldCreation>0</maxConfigurableAtWorldCreation>
     <configurationListOrderPriority>32</configurationListOrderPriority>
     <colorSpectrum><li>(0.34,0.64,0.25)</li><li>(0.75,0.65,0.45)</li></colorSpectrum>
   </FactionDef>
@@ -48,12 +62,26 @@
   </RulePackDef>
   <FactionDef ParentName="TribeBase">
     <defName>RR_KoboldFaction</defName>
+    <modExtensions><li Class="RimDND.FolkCommunity"><people>Kobold</people></li></modExtensions>
+    <naturalEnemy>false</naturalEnemy>
+    <techLevel>Neolithic</techLevel>
+    <pawnGroupMakers>
+      <li>
+        <kindDef>Combat</kindDef><commonality>440</commonality>
+        <options>
+          <Tribal_Archer>10</Tribal_Archer>
+          <Tribal_Hunter>10</Tribal_Hunter>
+          <Tribal_Warrior>3</Tribal_Warrior>
+          <Tribal_Berserker>1</Tribal_Berserker>
+        </options>
+      </li>
+    </pawnGroupMakers>
     <label>kobold enclave</label>
     <description>Miners who mark the safest paths through their galleries with survey books.</description>
     <factionNameMaker>RR_NamerKobold</factionNameMaker>
     <requiredCountAtGameStart>0</requiredCountAtGameStart>
     <startingCountAtWorldCreation>0</startingCountAtWorldCreation>
-    <maxConfigurableAtWorldCreation>9999</maxConfigurableAtWorldCreation>
+    <maxConfigurableAtWorldCreation>0</maxConfigurableAtWorldCreation>
     <configurationListOrderPriority>32</configurationListOrderPriority>
     <colorSpectrum><li>(0.72,0.35,0.15)</li><li>(0.75,0.65,0.45)</li></colorSpectrum>
   </FactionDef>
@@ -77,12 +105,26 @@
   </RulePackDef>
   <FactionDef ParentName="TribeBase">
     <defName>RR_OrcFaction</defName>
+    <modExtensions><li Class="RimDND.FolkCommunity"><people>Orc</people></li></modExtensions>
+    <naturalEnemy>true</naturalEnemy>
+    <techLevel>Neolithic</techLevel>
+    <pawnGroupMakers>
+      <li>
+        <kindDef>Combat</kindDef><commonality>440</commonality>
+        <options>
+          <Tribal_Archer>2</Tribal_Archer>
+          <Tribal_Hunter>1</Tribal_Hunter>
+          <Tribal_Warrior>10</Tribal_Warrior>
+          <Tribal_Berserker>11</Tribal_Berserker>
+        </options>
+      </li>
+    </pawnGroupMakers>
     <label>orc clan</label>
     <description>A council of warriors and village elders who settle border disputes through challenges and truces.</description>
     <factionNameMaker>RR_NamerOrc</factionNameMaker>
     <requiredCountAtGameStart>0</requiredCountAtGameStart>
     <startingCountAtWorldCreation>0</startingCountAtWorldCreation>
-    <maxConfigurableAtWorldCreation>9999</maxConfigurableAtWorldCreation>
+    <maxConfigurableAtWorldCreation>0</maxConfigurableAtWorldCreation>
     <configurationListOrderPriority>32</configurationListOrderPriority>
     <colorSpectrum><li>(0.62,0.19,0.23)</li><li>(0.75,0.65,0.45)</li></colorSpectrum>
   </FactionDef>

@@ -1,0 +1,10 @@
+<Patch>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/FactionDef[defName="RR_GoblinFaction" or defName="RR_OrcFaction"]/startingCountAtWorldCreation</xpath>
+    <value><startingCountAtWorldCreation>1</startingCountAtWorldCreation></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/FactionDef[defName="RR_GoblinFaction" or defName="RR_OrcFaction" or defName="RR_KoboldFaction"]/maxConfigurableAtWorldCreation</xpath>
+    <value><maxConfigurableAtWorldCreation>9999</maxConfigurableAtWorldCreation></value>
+  </Operation>
+</Patch>

@@ -1,0 +1,203 @@
+using System;
+using System.IO;
+using System.Linq;
+using HarmonyLib;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace RimDND;
+
+public sealed partial class FrontierChecks
+{
+    void CheckCommunity(Faction f,string people){
+        bool foe=people is "Orc" or "Goblin" or "Dragonborn" or "Goliath";
+        Check(f.HostileTo(Faction.OfPlayer)==foe && !f.def.permanentEnemy && f.def.canStageAttacks,
+            people+" diplomacy "+f.PlayerGoodwill);
+        Check(f.def.pawnGroupMakers.Any(g=>g.kindDef==PawnGroupKindDefOf.Trader) &&
+            f.def.pawnGroupMakers.Any(g=>g.kindDef==PawnGroupKindDefOf.Combat && g.commonality==440),
+            "Trading and themed combat "+f.def.techLevel);
+        var group=PawnGroupMakerUtility.GeneratePawns(new PawnGroupMakerParms{
+            groupKind=PawnGroupKindDefOf.Combat,tile=Find.CurrentMap.Tile,points=1450,faction=f,
+            raidStrategy=RaidStrategyDefOf.ImmediateAttack
+        }).ToArray();
+        Check(group.Length>0 && group.Any(p=>p.equipment?.Primary!=null),people+" combat group "+group.Length);
+        LogLine(string.Join(" ",group.Select(p=>p.kindDef.defName+"/"+p.genes?.Xenotype?.defName+"/"+p.equipment?.Primary?.def.defName)));
+        if(SetupControls.NativeLineages)
+            Check(group.Any(p=>Ancestry.Mapped(p.genes.Xenotype)==people),"Native "+people);
+        foreach(var p in group)p.Destroy();
+        if(people=="Dragonborn" && ModsConfig.IsActive("dankpyon.medieval.overhaul")){
+            int weapons=0,armor=0;
+            for(int i=0;i<20;i++){
+                var guard=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDef.Named("RR_HoldGuard"),
+                    f,tile:Find.CurrentMap.Tile,forceGenerateNewPawn:true,mustBeCapableOfViolence:true));
+                var c=guard.GetComp<OriginComp>();
+                var primary=guard.equipment.Primary;
+                Check(c.MakeAdventurer(PathClass.Fighter,12),"Guard fighter");
+                c.FitNewAdventurer();
+                var weapon=guard.equipment.Primary;
+                if(ExtendedCombat.Enabled)Check(weapon==primary,"CE primary retained");
+                if(weapon?.def.defName.StartsWith("DankPyon_")==true && weapon.def.IsMeleeWeapon &&
+                    guard.meleeVerbs.GetUpdatedAvailableVerbsList(false).Any(v=>v.verb.EquipmentSource==weapon))weapons++;
+                if(guard.apparel.WornApparel.Any(t=>t.def.defName.StartsWith("DankPyon_")))armor++;
+                LogLine("Guard "+Kit(guard));
+                guard.Destroy();
+            }
+            Check(weapons>0 && armor>0,$"Overhaul weapons {weapons}/20 apparel {armor}/20");
+        }
+        if(ModsConfig.BiotechActive && people is ("Dwarf" or "Elf")){
+            var soldier=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDef.Named(people=="Dwarf"?"RR_HoldGuard":"RR_MarchBow"),
+                f,tile:Find.CurrentMap.Tile,forceGenerateNewPawn:true,mustBeCapableOfViolence:true));
+            Check(people=="Dwarf"?soldier.apparel.WornApparel.Any(t=>t.def.defName=="Apparel_PlateArmor") &&
+                soldier.equipment.Primary.def.IsMeleeWeapon:soldier.equipment.Primary.def.IsRangedWeapon,
+                "Equipped "+people+" "+soldier.equipment.Primary?.def.defName);
+            soldier.Destroy();
+        }
+    }
+
+    void CheckClassAge(Map map){
+        var shirt=ThingDef.Named("Apparel_KidShirt").apparel;
+        foreach(int years in new[]{1,3,12,13,18}){
+            var stage=years<3?DevelopmentalStage.Baby:years<13?DevelopmentalStage.Child:DevelopmentalStage.Adult;
+            bool allowed=years>=13;
+            Pawn Generate(Faction faction)=>PawnGenerator.GeneratePawn(new PawnGenerationRequest(
+                PawnKindDefOf.Colonist,faction,tile:map.Tile,forceGenerateNewPawn:true,canGeneratePawnRelations:false,
+                allowDowned:stage==DevelopmentalStage.Baby,fixedBiologicalAge:years,developmentalStages:stage,forcedXenotype:XenotypeDefOf.Baseliner));
+            var p=Generate(Faction.OfPlayer);
+            GenSpawn.Spawn(p,map.Center,map);
+            var c=p.GetComp<OriginComp>();
+            Check(p.ageTracker.AgeBiologicalYears==years && p.DevelopmentalStage==stage &&
+                shirt.developmentalStageFilter.Has(p.DevelopmentalStage)==(stage==DevelopmentalStage.Child) &&
+                c.CanAdvance==allowed,$"Age {years} {p.DevelopmentalStage} class={c.CanAdvance}");
+            bool badges=AdventureRules.Now.badges;
+            try{
+                AdventureRules.Now.badges=false;
+                Check(c.Advance(PathClass.Fighter,"Athletics","Dueling")==allowed && c.HasClassLevels==allowed &&
+                    (allowed || !c.PlanAvailable),"First class age "+years);
+            }finally{AdventureRules.Now.badges=badges;}
+            if(years==12){
+                c.FeatFixture(3);
+                string record=c.ClassRecord;
+                c.RestoreClassRecord(record);
+                Check(!c.Active && c.HasClassLevels && c.ClassRecord==record,"Preserve underage save");
+            }
+            p.Destroy();
+            var enemy=Generate(Faction.OfPirates);
+            Check(enemy.GetComp<OriginComp>().MakeAdventurer(PathClass.Fighter,3)==allowed,"NPC age "+years);
+            enemy.Destroy();
+        }
+    }
+
+    RulesWindow folkWindow;
+    void FolkChecks(int tick){
+        var map=Find.CurrentMap;
+        var settings=RimDndMod.Settings;
+        void Shot(string id)=>ScreenCapture.CaptureScreenshot(Path.Combine(Dir,id+".png"));
+        if(tick==6 && !ModsConfig.BiotechActive){
+            bool chinese=GenCommandLine.CommandLineArgPassed("rrchinese");
+            Check("RR_AncestryShare".Translate().ToString()==(chinese?"D&D 族裔概率":"D&D ancestry chance"),"Language");
+            Check(!Heritage.NativeEnabled && !SetupControls.NativeLineages &&
+                !FactionGenerator.ConfigurableFactions.Any(f=>f.GetModExtension<FolkCommunity>()!=null),
+                "No ancestry options or configurable fantasy factions");
+        }
+        if(tick==6 && ModsConfig.BiotechActive){
+            Current.Game.GetComponent<SetupControls>().nativeLineages=true;
+            bool zh=GenCommandLine.CommandLineArgPassed("rrchinese");
+            Check("RR_AncestryShare".Translate().ToString()==(zh?"D&D 族裔概率":"D&D ancestry chance"),"Language");
+            CheckClassAge(map);
+            var faction=Faction.OfPirates;
+            var human=XenotypeDefOf.Baseliner;
+            var req=new PawnGenerationRequest(PawnKindDefOf.Pirate,faction,tile:map.Tile,forceGenerateNewPawn:true,
+                canGeneratePawnRelations:false,developmentalStages:DevelopmentalStage.Adult);
+            if(GenCommandLine.CommandLineArgPassed("rrhar")){
+                var race=ThingDef.Named("Alien_Cinder");
+                var kind=DefDatabase<PawnKindDef>.AllDefs.First(k=>k.race==race);
+                var request=new PawnGenerationRequest(kind,faction,tile:map.Tile,forceGenerateNewPawn:true);
+                settings.adventurerAncestries=true;
+                settings.ancestryPercent=100;
+                var candidate=PawnGenerator.GeneratePawn(request);
+                var resident=candidate.GetComp<OriginComp>();
+                var before=candidate.genes?.Xenotype;
+                Check(AncestryGeneration.Choose(request,human,0)==human && resident.MakeAdventurer(PathClass.Fighter,3) &&
+                    candidate.def==race && candidate.genes?.Xenotype==before,"HAR "+race.defName);
+                candidate.Destroy();
+                settings.adventurerAncestries=false;settings.ancestryPercent=20;
+            }
+            var original=settings.Copy();
+            Check(original.ancestryPercent==20 && !original.adventurerAncestries,"Legacy defaults");
+            foreach(int percent in new[]{0,20,63,100}){
+                settings.ancestryPercent=percent;
+                int n=Enumerable.Range(0,100).Count(i=>AncestryGeneration.Choose(req,human,i/100f)!=human);
+                Check(n==percent,"Share "+percent+" actual "+n);
+            }
+            var forced=new PawnGenerationRequest(PawnKindDefOf.Pirate,faction,forcedXenotype:human);
+            Check(AncestryGeneration.Choose(forced,human,0)==human,"Forced human");
+            var alien=new PawnGenerationRequest(PawnKindDefOf.Muffalo,faction);
+            Check(AncestryGeneration.Choose(alien,human,0)==human,"Non-human race");
+            settings.adventurerAncestries=true;
+            foreach(var x in DefDatabase<XenotypeDef>.AllDefsListForReading.Where(x=>x!=human)){
+                if(AncestryGeneration.Choose(req,x,0)!=x)throw new Exception("Replaced "+x.defName);
+            }
+            var vanilla=DefDatabase<XenotypeDef>.AllDefsListForReading.Where(x=>x!=human && x.modContentPack.IsOfficialMod).ToArray();
+            Check(vanilla.Length==(ModsConfig.OdysseyActive?11:10),"Official xenotypes "+vanilla.Length);
+            foreach(var x in vanilla){
+                var p=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist,Faction.OfPlayer,
+                    tile:map.Tile,forcedXenotype:x,forceGenerateNewPawn:true,canGeneratePawnRelations:false));
+                var c=p.GetComp<OriginComp>();
+                var gift=VanillaLineages.For(x.defName);
+                Check(p.genes.Xenotype==x && c.HeritageName==x.defName && c.HeritageLocked &&
+                    Math.Abs(c.FolkFactor(gift.statName)-1-gift.bonus/100d)<.0001 && Registry.Affected.Any(s=>s.defName==gift.statName),
+                    x.defName+" "+gift?.Description);
+                if(x.defName=="Dirtmole"){
+                    c.FeatFixture(3);
+                    GenSpawn.Spawn(p,map.Center,map);
+                    CharacterSheet.Open(p,SheetPage.Creature);
+                }else p.Destroy();
+            }
+            settings.ancestryPercent=0;
+            Check(AncestryGeneration.Specialist(.95f)==null && AncestryGeneration.Specialist(.949f)!=null,"Human weight");
+            int assigned=0,eligible=0;
+            for(int i=0;i<16;i++){
+                var p=PawnGenerator.GeneratePawn(req);
+                var c=p.GetComp<OriginComp>();
+                var prior=p.genes.Xenotype;
+                if(c.MakeAdventurer(PathClass.Fighter,3)){
+                    if(prior==human){eligible++;if(Ancestry.Native(p.genes.Xenotype))assigned++;}
+                    else if(p.genes.Xenotype!=prior)throw new Exception("Changed existing xenotype");
+                }
+                p.Destroy();
+            }
+            Check(assigned>0,"Specialists "+assigned+"/"+eligible);
+            var beforeRaid=map.mapPawns.AllPawnsSpawned.ToHashSet();
+            settings.raiderFrequency=3;
+            var incident=new IncidentParms{target=map,faction=faction,points=2400,forced=true,
+                raidStrategy=RaidStrategyDefOf.ImmediateAttack,raidArrivalMode=PawnsArrivalModeDefOf.EdgeWalkIn};
+            Check(IncidentDefOf.RaidEnemy.Worker.TryExecute(incident),"Enemy raid");
+            var arrivals=map.mapPawns.AllPawnsSpawned.Where(p=>!beforeRaid.Contains(p) && p.Faction==faction).ToList();
+            var specialists=arrivals.Where(p=>p.GetComp<OriginComp>()?.Active==true).ToList();
+            LogLine(string.Join(" ",specialists.Select(p=>p.genes?.Xenotype?.defName)));
+            Check(specialists.Any(p=>Ancestry.Native(p.genes?.Xenotype)) &&
+                !arrivals.Except(specialists).Any(p=>Ancestry.Native(p.genes?.Xenotype)),"Only raid specialists at 0%");
+            foreach(var p in arrivals)p.Destroy();
+            settings.ancestryPercent=63;
+        }
+        if(tick==10 && ModsConfig.BiotechActive)CharacterSheet.Open(map.mapPawns.FreeColonistsSpawned.First(p=>p.genes?.Xenotype?.defName=="Dirtmole"),SheetPage.Creature);
+        if(tick==14 && ModsConfig.BiotechActive)Shot("Vanilla");
+        if(tick==18){
+            Find.Selector.ClearSelection();
+            Find.WindowStack.Add(folkWindow=new RulesWindow());
+        }
+        if(tick==22 || tick==34){
+            var panel=AccessTools.Field(typeof(RulesWindow),"panel").GetValue(folkWindow);
+            AccessTools.Field(typeof(RulesPanel),"tab").SetValue(panel,tick==22?4:1);
+            AccessTools.Field(typeof(RulesPanel),"scroll").SetValue(panel,new Vector2(0,tick==22?445:90));
+        }
+        if(tick==28)Shot("Quick");
+        if(tick==40)Shot("World");
+        if(tick==44){
+            folkWindow.Close();
+            foreach(var msg in Log.Messages.Where(m=>m.type==LogMessageType.Error))throw new Exception(msg.text);
+            LogLine("PASS");Application.Quit();
+        }
+    }
+}

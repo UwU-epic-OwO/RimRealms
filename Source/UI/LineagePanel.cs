@@ -38,6 +38,7 @@ public sealed partial class AttributeTab
             "Cloud"=>FeatureArt.Haste,"Fire"=>FeatureArt.Fireball,"Frost"=>FeatureArt.Ray,
             "Stone"=>FeatureArt.Armor,"Storm"=>FeatureArt.Bolt,_=>FeatureArt.Surge},
         "Aasimar"=>path=="Heavenly Wings"?FeatureArt.Haste:path=="Inner Radiance"?FeatureArt.Boon:FeatureArt.Evocation,
+        _ when VanillaLineages.For(family) is {} gift=>gift.icon,
         _ when AlliedFolk.Profiles.TryGetValue(family,out var entry)=>entry.Art,
         "Tabaxi"=>FeatureArt.Haste,"Loxodon"=>48,"Shifter"=>FeatureArt.Surge,
         "Goblin" or "Kobold"=>FeatureArt.Book,
@@ -73,9 +74,9 @@ public sealed partial class AttributeTab
         OverviewWash(toggle,Mouse.IsOver(toggle)?Selected:Panel);
         Label(toggle.x,toggle.y,toggle.width,31,anatomy?"‹   Lineage":"Creature details   ›",Gold,Center);
         if(Widgets.ButtonInvisible(toggle)){anatomy=!anatomy;scroll=Vector2.zero;}
-        string titleText=AlliedFolk.Family(p.def)!=null?p.def.LabelCap.ToString():
+        string titleText=VanillaLineages.For(c.HeritageName)?.Label??(AlliedFolk.Family(p.def)!=null?p.def.LabelCap.ToString():
             AlliedFolk.ForPawn(p) is string ally?ally:
-            Ancestry.Of(p).Concept+"   ·   "+(p.genes?.XenotypeLabelCap.ToString()??"");
+            Ancestry.Of(p).Concept+"   ·   "+(p.genes?.XenotypeLabelCap.ToString()??""));
         Label(area.x+8,area.y,area.width-175,31,titleText,Gold);
         area.yMin+=37;
         if(anatomy){CreaturePanel(area,c);return;}
@@ -96,7 +97,7 @@ public sealed partial class AttributeTab
                 bool current=family==c.HeritageName && path==c.Lineage(family);
                 if(selected || Mouse.IsOver(r))OverviewWash(r,selected?Selected:Panel);
                 if(current)Widgets.DrawBoxSolid(new Rect(0,r.y+4,3,32),Gold);
-                string title=families.Length>1 && path!=family?family+" · "+path:path;
+                string title=VanillaLineages.For(family)?.Label??(families.Length>1 && path!=family?family+" · "+path:path);
                 FeatureArt.Draw(Mark(family,path),7,r.y+4,32);
                 Label(44,r.y,width-47,40,title,selected?Gold:locked&&!current?Muted:Light);
                 TooltipHandler.TipRegion(r,DisplayText.Get(title+(current?" · Active":"")));
@@ -106,7 +107,8 @@ public sealed partial class AttributeTab
         float x=area.x+left+15,w=area.width-left-25,y=area.y;
         bool live=c.HeritageName==previewFamily && previewPath==c.Lineage(previewFamily);
         FeatureArt.Draw(Mark(previewFamily,previewPath),x,y+2,53);
-        Label(x+63,y,w-63,34,previewPath,Gold,TextAnchor.MiddleLeft,Large);
+        var vanilla=VanillaLineages.For(previewFamily);
+        Label(x+63,y,w-63,34,vanilla?.Label??previewPath,Gold,TextAnchor.MiddleLeft,Large);
         Label(x+64,y+33,w-64,22,live?locked?"Active lineage":"Current default":"Preview",live?Good:Muted);
         OverviewRule(x,y+61,w);
         string detail=OriginComp.HeritageText(previewFamily,previewPath);
@@ -120,7 +122,8 @@ public sealed partial class AttributeTab
         if(live && c.ScaleClimate(false)>0)detail+="\n\n"+"RR_WarmScales".Translate(c.ScaleClimate(false));
         if(previewFamily=="Elf")detail+="\n\n"+"RR_ElfTrance".Translate();
         if(previewFamily=="Gnome")detail+="\n\n"+("RR_Gnome"+previewPath).Translate();
-        if(AlliedFolk.Known(previewFamily))
+        if(vanilla!=null)detail+="\n\n"+"RR_VanillaGift".Translate();
+        else if(AlliedFolk.Known(previewFamily))
             detail+="\n\n<b>"+AlliedFolk.Text(previewFamily,"Power")+"</b>\n"+AlliedFolk.Text(previewFamily,"Effect")+"\n"+"RR_AlliedUses".Translate();
         else detail+="\n\n"+Milestones(previewFamily,previewPath);
         if(families.Length>1)detail+="\n\nChoose one tradition. Inherited genes from both parents remain in effect.";
@@ -143,6 +146,6 @@ public sealed partial class AttributeTab
             OverviewWash(colors,Mouse.IsOver(colors)?Selected:Panel);
             Label(x,bottom,w,38,(c.naturalColors?"RR_RestorePalette":"RR_OriginalColors").Translate(),Gold,Center);
             if(Widgets.ButtonInvisible(colors)){c.naturalColors=!c.naturalColors;c.RefreshPalette();}
-        }else Label(x,bottom,w,38,live?"Active   ·   See ability trays for powers":"Preview only",Muted,Center);
+        }else Label(x,bottom,w,38,live?vanilla!=null?"RR_PassiveGift".Translate().ToString():"Active   ·   See ability trays for powers":"Preview only",Muted,Center);
     }
 }

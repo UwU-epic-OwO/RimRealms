@@ -35,6 +35,8 @@ public sealed partial class OriginComp
             var genes=Caster.genes;
             if(genes.Xenotype==XenotypeDefOf.Baseliner)
                 return !genes.UniqueXenotype && !genes.hybrid?"Human":null;
+            if(!genes.UniqueXenotype && !genes.hybrid && VanillaLineages.For(genes.Xenotype?.defName) is {} gift)
+                return gift.paths[0];
             if(!ExternalHeritage && !Ancestry.Native(genes.Xenotype))return null;
             return Ancestry.Mapped(genes.Xenotype);
         }
@@ -45,7 +47,7 @@ public sealed partial class OriginComp
             if(AlliedFolk.ForPawn(Caster) is string ally){yield return ally;yield break;}
             if(familyOrigins?.Count>0){
                 foreach(var name in familyOrigins)if(paths.ContainsKey(name) && !AlliedFolk.Known(name))yield return name;
-            }else if(NativeFamily is string name && paths.ContainsKey(name))yield return name;
+            }else if(NativeFamily is string name && (paths.ContainsKey(name) || VanillaLineages.For(name)!=null))yield return name;
         }
     }
     internal string HeritageName{
@@ -55,7 +57,7 @@ public sealed partial class OriginComp
             if(familyOrigins?.Count==1)return paths.ContainsKey(familyOrigins[0]) && !AlliedFolk.Known(familyOrigins[0])?familyOrigins[0]:null;
             if(familyOrigins?.Count>1)return chosenFamily!=null && familyOrigins.Contains(chosenFamily)?chosenFamily:null;
             var name=NativeFamily;
-            return name!=null && paths.ContainsKey(name)?name:null;
+            return name!=null && (paths.ContainsKey(name) || VanillaLineages.For(name)!=null)?name:null;
         }
     }
     internal bool HasHeritage(string name)=>!HasForm && HeritageName==name;
@@ -64,6 +66,7 @@ public sealed partial class OriginComp
     static readonly string[] tordune={"Tordune"};
     static readonly string[] joeWood={"Wood"},joeDark={"Drow"},joeRed={"Red"};
     internal string[] OptionsForFamily(string family){
+        if(VanillaLineages.For(family) is {} gift)return gift.paths;
         if(ExternalHeritage){
             if(family=="Loxodon" && Caster.genes.Xenotype.defName=="Joe_TorduneLoxo_Xeno")return tordune;
             if(family=="Elf")return Caster.genes.Xenotype.defName=="Joe_DarkElf_Xeno"?joeDark:joeWood;
@@ -95,6 +98,7 @@ public sealed partial class OriginComp
         "Goliath" or "Aasimar" or "Dragonborn"=>GiantDescription(family,path),
         "Elf" or "Tiefling" or "Gnome"=>LineageMagicDescription(family,path),
         "Loxodon" or "Tabaxi" or "Shifter"=>JoeDescription(family,path),
+        _ when VanillaLineages.For(family) is {} gift=>gift.Description,
         _ when AlliedFolk.Known(family)=>AlliedFolk.Text(family,"Traits"),
         _=>FolkDescription(family,path)
     };

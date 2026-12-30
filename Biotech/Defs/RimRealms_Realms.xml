@@ -1,0 +1,382 @@
+<Defs>
+  <PawnKindDef ParentName="TribalBase" Name="RR_MarchSoldier" Abstract="True">
+    <requiredWorkTags><li>Violent</li></requiredWorkTags>
+    <apparelTags><li>MedievalMilitaryBasic</li><li>MedievalMilitaryDecent</li></apparelTags>
+    <apparelMoney>200~480</apparelMoney>
+    <initialWillRange>2~4</initialWillRange>
+    <initialResistanceRange>12~20</initialResistanceRange>
+  </PawnKindDef>
+  <PawnKindDef ParentName="RR_MarchSoldier">
+    <defName>RR_MarchBow</defName>
+    <label>march archer</label>
+    <combatPower>80</combatPower>
+    <weaponMoney>250~420</weaponMoney>
+    <weaponTags><li>NeolithicRangedDecent</li><li>NeolithicRangedChief</li></weaponTags>
+    <disallowedTraits><li>Brawler</li></disallowedTraits>
+  </PawnKindDef>
+  <PawnKindDef ParentName="RR_MarchSoldier">
+    <defName>RR_HoldGuard</defName>
+    <label>hold guard</label>
+    <combatPower>125</combatPower>
+    <apparelMoney>650~1050</apparelMoney>
+    <apparelRequired><li>Apparel_PlateArmor</li></apparelRequired>
+    <weaponMoney>280~520</weaponMoney>
+    <weaponTags><li>MedievalMeleeDecent</li><li>MedievalMeleeAdvanced</li></weaponTags>
+  </PawnKindDef>
+  <RulePackDef>
+    <defName>RR_NamerElf</defName>
+    <rulePack><rulesStrings>
+      <li>r_name->[root][end] Court</li>
+      <li>root->Moon</li>
+      <li>root->Silver</li>
+      <li>root->Star</li>
+      <li>root->Willow</li>
+      <li>root->Dawn</li>
+      <li>root->Mist</li>
+      <li>end->leaf</li>
+      <li>end->bough</li>
+      <li>end->glade</li>
+      <li>end->brook</li>
+      <li>end->vale</li>
+      <li>end->song</li>
+    </rulesStrings></rulePack>
+  </RulePackDef>
+  <FactionDef ParentName="TribeBase">
+    <defName>RR_ElfFaction</defName>
+    <label>elven court</label>
+    <description>Woodland archers protect the court’s trade roads with long volleys. Their envoys seek peaceful trade.</description>
+    <factionNameMaker>RR_NamerElf</factionNameMaker>
+    <requiredCountAtGameStart>0</requiredCountAtGameStart>
+    <startingCountAtWorldCreation>1</startingCountAtWorldCreation>
+    <maxConfigurableAtWorldCreation>9999</maxConfigurableAtWorldCreation>
+    <configurationListOrderPriority>32</configurationListOrderPriority>
+    <colorSpectrum><li>(0.24,0.7,0.56)</li><li>(0.18,0.53,0.43)</li></colorSpectrum>
+    <modExtensions><li Class="RimDND.FolkCommunity"><people>Elf</people></li></modExtensions>
+    <naturalEnemy>false</naturalEnemy>
+    <techLevel>Medieval</techLevel>
+    <pawnGroupMakers>
+      <li>
+        <kindDef>Combat</kindDef><commonality>440</commonality>
+        <options>
+          <Tribal_Archer>4</Tribal_Archer>
+          <Tribal_Hunter>7</Tribal_Hunter>
+          <Tribal_Warrior>1</Tribal_Warrior>
+          <Tribal_Berserker>1</Tribal_Berserker>
+          <RR_MarchBow>12</RR_MarchBow>
+          <RR_HoldGuard>2</RR_HoldGuard>
+        </options>
+      </li>
+    </pawnGroupMakers>
+  </FactionDef>
+  <RulePackDef>
+    <defName>RR_NamerDwarf</defName>
+    <rulePack><rulesStrings>
+      <li>r_name->[root][end] Hold</li>
+      <li>root->Iron</li>
+      <li>root->Copper</li>
+      <li>root->Hammer</li>
+      <li>root->Stone</li>
+      <li>root->Ember</li>
+      <li>root->Deep</li>
+      <li>end->gate</li>
+      <li>end->anvil</li>
+      <li>end->hearth</li>
+      <li>end->peak</li>
+      <li>end->forge</li>
+      <li>end->vault</li>
+    </rulesStrings></rulePack>
+  </RulePackDef>
+  <FactionDef ParentName="TribeBase">
+    <defName>RR_DwarfFaction</defName>
+    <label>dwarven hold</label>
+    <description>Smiths welcome traders inside their mountain halls. Armored guards hold the tunnels in close combat.</description>
+    <factionNameMaker>RR_NamerDwarf</factionNameMaker>
+    <requiredCountAtGameStart>0</requiredCountAtGameStart>
+    <startingCountAtWorldCreation>1</startingCountAtWorldCreation>
+    <maxConfigurableAtWorldCreation>9999</maxConfigurableAtWorldCreation>
+    <configurationListOrderPriority>32</configurationListOrderPriority>
+    <colorSpectrum><li>(0.63,0.39,0.18)</li><li>(0.48,0.30,0.14)</li></colorSpectrum>
+    <modExtensions><li Class="RimDND.FolkCommunity"><people>Dwarf</people></li></modExtensions>
+    <naturalEnemy>false</naturalEnemy>
+    <techLevel>Medieval</techLevel>
+    <pawnGroupMakers>
+      <li>
+        <kindDef>Combat</kindDef><commonality>440</commonality>
+        <options>
+          <Tribal_Archer>2</Tribal_Archer>
+          <Tribal_Hunter>2</Tribal_Hunter>
+          <Tribal_Warrior>5</Tribal_Warrior>
+          <Tribal_Berserker>3</Tribal_Berserker>
+          <RR_MarchBow>2</RR_MarchBow>
+          <RR_HoldGuard>13</RR_HoldGuard>
+        </options>
+      </li>
+    </pawnGroupMakers>
+  </FactionDef>
+  <RulePackDef>
+    <defName>RR_NamerHalfling</defName>
+    <rulePack><rulesStrings>
+      <li>r_name->[root][end] Shire</li>
+      <li>root->Apple</li>
+      <li>root->Gold</li>
+      <li>root->Spring</li>
+      <li>root->Sunny</li>
+      <li>root->Berry</li>
+      <li>root->Wheat</li>
+      <li>end->hill</li>
+      <li>end->bank</li>
+      <li>end->mill</li>
+      <li>end->wood</li>
+      <li>end->ford</li>
+      <li>end->field</li>
+    </rulesStrings></rulePack>
+  </RulePackDef>
+  <FactionDef ParentName="TribeBase">
+    <defName>RR_HalflingFaction</defName>
+    <label>halfling shire</label>
+    <description>Farmers trade along the river. Hunters keep watch over the fords with light bows.</description>
+    <factionNameMaker>RR_NamerHalfling</factionNameMaker>
+    <requiredCountAtGameStart>0</requiredCountAtGameStart>
+    <startingCountAtWorldCreation>0</startingCountAtWorldCreation>
+    <maxConfigurableAtWorldCreation>9999</maxConfigurableAtWorldCreation>
+    <configurationListOrderPriority>32</configurationListOrderPriority>
+    <colorSpectrum><li>(0.78,0.73,0.36)</li><li>(0.59,0.55,0.27)</li></colorSpectrum>
+    <modExtensions><li Class="RimDND.FolkCommunity"><people>Halfling</people></li></modExtensions>
+    <naturalEnemy>false</naturalEnemy>
+    <techLevel>Neolithic</techLevel>
+    <pawnGroupMakers>
+      <li>
+        <kindDef>Combat</kindDef><commonality>440</commonality>
+        <options>
+          <Tribal_Archer>10</Tribal_Archer>
+          <Tribal_Hunter>10</Tribal_Hunter>
+          <Tribal_Warrior>3</Tribal_Warrior>
+          <Tribal_Berserker>1</Tribal_Berserker>
+        </options>
+      </li>
+    </pawnGroupMakers>
+  </FactionDef>
+  <RulePackDef>
+    <defName>RR_NamerGnome</defName>
+    <rulePack><rulesStrings>
+      <li>r_name->[root][end] League</li>
+      <li>root->Brass</li>
+      <li>root->Flint</li>
+      <li>root->Gear</li>
+      <li>root->Amber</li>
+      <li>root->Clock</li>
+      <li>root->Quick</li>
+      <li>end->spring</li>
+      <li>end->wheel</li>
+      <li>end->spark</li>
+      <li>end->bell</li>
+      <li>end->wick</li>
+      <li>end->lens</li>
+    </rulesStrings></rulePack>
+  </RulePackDef>
+  <FactionDef ParentName="TribeBase">
+    <defName>RR_GnomeFaction</defName>
+    <label>gnome league</label>
+    <description>A league of workshops protected by archers and a small guard. Their caravans visit friendly neighbors.</description>
+    <factionNameMaker>RR_NamerGnome</factionNameMaker>
+    <requiredCountAtGameStart>0</requiredCountAtGameStart>
+    <startingCountAtWorldCreation>0</startingCountAtWorldCreation>
+    <maxConfigurableAtWorldCreation>9999</maxConfigurableAtWorldCreation>
+    <configurationListOrderPriority>32</configurationListOrderPriority>
+    <colorSpectrum><li>(0.32,0.65,0.84)</li><li>(0.24,0.49,0.64)</li></colorSpectrum>
+    <modExtensions><li Class="RimDND.FolkCommunity"><people>Gnome</people></li></modExtensions>
+    <naturalEnemy>false</naturalEnemy>
+    <techLevel>Medieval</techLevel>
+    <pawnGroupMakers>
+      <li>
+        <kindDef>Combat</kindDef><commonality>440</commonality>
+        <options>
+          <Tribal_Archer>4</Tribal_Archer>
+          <Tribal_Hunter>7</Tribal_Hunter>
+          <Tribal_Warrior>1</Tribal_Warrior>
+          <Tribal_Berserker>1</Tribal_Berserker>
+          <RR_MarchBow>12</RR_MarchBow>
+          <RR_HoldGuard>2</RR_HoldGuard>
+        </options>
+      </li>
+    </pawnGroupMakers>
+  </FactionDef>
+  <RulePackDef>
+    <defName>RR_NamerDragonborn</defName>
+    <rulePack><rulesStrings>
+      <li>r_name->[root][end] Banner</li>
+      <li>root->Ruby</li>
+      <li>root->Scale</li>
+      <li>root->Flame</li>
+      <li>root->Sun</li>
+      <li>root->Bronze</li>
+      <li>root->Azure</li>
+      <li>end->crest</li>
+      <li>end->horn</li>
+      <li>end->wing</li>
+      <li>end->claw</li>
+      <li>end->crown</li>
+      <li>end->shield</li>
+    </rulesStrings></rulePack>
+  </RulePackDef>
+  <FactionDef ParentName="TribeBase">
+    <defName>RR_DragonbornFaction</defName>
+    <label>dragonborn banner</label>
+    <description>Heavily armed warriors demand tribute at the border. Their captains will negotiate peace.</description>
+    <factionNameMaker>RR_NamerDragonborn</factionNameMaker>
+    <requiredCountAtGameStart>0</requiredCountAtGameStart>
+    <startingCountAtWorldCreation>0</startingCountAtWorldCreation>
+    <maxConfigurableAtWorldCreation>9999</maxConfigurableAtWorldCreation>
+    <configurationListOrderPriority>32</configurationListOrderPriority>
+    <colorSpectrum><li>(0.89,0.41,0.16)</li><li>(0.68,0.31,0.12)</li></colorSpectrum>
+    <modExtensions><li Class="RimDND.FolkCommunity"><people>Dragonborn</people></li></modExtensions>
+    <naturalEnemy>true</naturalEnemy>
+    <techLevel>Medieval</techLevel>
+    <pawnGroupMakers>
+      <li>
+        <kindDef>Combat</kindDef><commonality>440</commonality>
+        <options>
+          <Tribal_Archer>2</Tribal_Archer>
+          <Tribal_Hunter>2</Tribal_Hunter>
+          <Tribal_Warrior>5</Tribal_Warrior>
+          <Tribal_Berserker>3</Tribal_Berserker>
+          <RR_MarchBow>2</RR_MarchBow>
+          <RR_HoldGuard>13</RR_HoldGuard>
+        </options>
+      </li>
+    </pawnGroupMakers>
+  </FactionDef>
+  <RulePackDef>
+    <defName>RR_NamerTiefling</defName>
+    <rulePack><rulesStrings>
+      <li>r_name->[root][end] Compact</li>
+      <li>root->Night</li>
+      <li>root->Violet</li>
+      <li>root->Ash</li>
+      <li>root->Dusk</li>
+      <li>root->Raven</li>
+      <li>root->Black</li>
+      <li>end->lantern</li>
+      <li>end->rose</li>
+      <li>end->veil</li>
+      <li>end->haven</li>
+      <li>end->flame</li>
+      <li>end->thorn</li>
+    </rulesStrings></rulePack>
+  </RulePackDef>
+  <FactionDef ParentName="TribeBase">
+    <defName>RR_TieflingFaction</defName>
+    <label>tiefling compact</label>
+    <description>Merchants travel under the protection of swords and bows. The compact trades with its neighbors.</description>
+    <factionNameMaker>RR_NamerTiefling</factionNameMaker>
+    <requiredCountAtGameStart>0</requiredCountAtGameStart>
+    <startingCountAtWorldCreation>0</startingCountAtWorldCreation>
+    <maxConfigurableAtWorldCreation>9999</maxConfigurableAtWorldCreation>
+    <configurationListOrderPriority>32</configurationListOrderPriority>
+    <colorSpectrum><li>(0.62,0.26,0.61)</li><li>(0.47,0.20,0.46)</li></colorSpectrum>
+    <modExtensions><li Class="RimDND.FolkCommunity"><people>Tiefling</people></li></modExtensions>
+    <naturalEnemy>false</naturalEnemy>
+    <techLevel>Medieval</techLevel>
+    <pawnGroupMakers>
+      <li>
+        <kindDef>Combat</kindDef><commonality>440</commonality>
+        <options>
+          <Tribal_Archer>4</Tribal_Archer>
+          <Tribal_Hunter>4</Tribal_Hunter>
+          <Tribal_Warrior>2</Tribal_Warrior>
+          <Tribal_Berserker>3</Tribal_Berserker>
+          <RR_MarchBow>7</RR_MarchBow>
+          <RR_HoldGuard>7</RR_HoldGuard>
+        </options>
+      </li>
+    </pawnGroupMakers>
+  </FactionDef>
+  <RulePackDef>
+    <defName>RR_NamerGoliath</defName>
+    <rulePack><rulesStrings>
+      <li>r_name->[root][end] Warband</li>
+      <li>root->Storm</li>
+      <li>root->Ice</li>
+      <li>root->Grey</li>
+      <li>root->Frost</li>
+      <li>root->Sky</li>
+      <li>root->Cloud</li>
+      <li>end->peak</li>
+      <li>end->cliff</li>
+      <li>end->breaker</li>
+      <li>end->fist</li>
+      <li>end->fall</li>
+      <li>end->crag</li>
+    </rulesStrings></rulePack>
+  </RulePackDef>
+  <FactionDef ParentName="TribeBase">
+    <defName>RR_GoliathFaction</defName>
+    <label>goliath warband</label>
+    <description>Mountain fighters raid the lowlands in close formation. A lasting peace can be earned.</description>
+    <factionNameMaker>RR_NamerGoliath</factionNameMaker>
+    <requiredCountAtGameStart>0</requiredCountAtGameStart>
+    <startingCountAtWorldCreation>0</startingCountAtWorldCreation>
+    <maxConfigurableAtWorldCreation>9999</maxConfigurableAtWorldCreation>
+    <configurationListOrderPriority>32</configurationListOrderPriority>
+    <colorSpectrum><li>(0.43,0.52,0.68)</li><li>(0.33,0.40,0.52)</li></colorSpectrum>
+    <modExtensions><li Class="RimDND.FolkCommunity"><people>Goliath</people></li></modExtensions>
+    <naturalEnemy>true</naturalEnemy>
+    <techLevel>Neolithic</techLevel>
+    <pawnGroupMakers>
+      <li>
+        <kindDef>Combat</kindDef><commonality>440</commonality>
+        <options>
+          <Tribal_Archer>2</Tribal_Archer>
+          <Tribal_Hunter>1</Tribal_Hunter>
+          <Tribal_Warrior>10</Tribal_Warrior>
+          <Tribal_Berserker>11</Tribal_Berserker>
+        </options>
+      </li>
+    </pawnGroupMakers>
+  </FactionDef>
+  <RulePackDef>
+    <defName>RR_NamerAasimar</defName>
+    <rulePack><rulesStrings>
+      <li>r_name->[root][end] Order</li>
+      <li>root->Dawn</li>
+      <li>root->Halo</li>
+      <li>root->Light</li>
+      <li>root->Star</li>
+      <li>root->Pale</li>
+      <li>root->Bright</li>
+      <li>end->watch</li>
+      <li>end->blade</li>
+      <li>end->heart</li>
+      <li>end->ward</li>
+      <li>end->song</li>
+      <li>end->tower</li>
+    </rulesStrings></rulePack>
+  </RulePackDef>
+  <FactionDef ParentName="TribeBase">
+    <defName>RR_AasimarFaction</defName>
+    <label>aasimar order</label>
+    <description>This order guards pilgrimage routes with armored escorts and bowmen. Its gates are open to peaceful visitors.</description>
+    <factionNameMaker>RR_NamerAasimar</factionNameMaker>
+    <requiredCountAtGameStart>0</requiredCountAtGameStart>
+    <startingCountAtWorldCreation>0</startingCountAtWorldCreation>
+    <maxConfigurableAtWorldCreation>9999</maxConfigurableAtWorldCreation>
+    <configurationListOrderPriority>32</configurationListOrderPriority>
+    <colorSpectrum><li>(0.92,0.79,0.46)</li><li>(0.70,0.60,0.35)</li></colorSpectrum>
+    <modExtensions><li Class="RimDND.FolkCommunity"><people>Aasimar</people></li></modExtensions>
+    <naturalEnemy>false</naturalEnemy>
+    <techLevel>Medieval</techLevel>
+    <pawnGroupMakers>
+      <li>
+        <kindDef>Combat</kindDef><commonality>440</commonality>
+        <options>
+          <Tribal_Archer>4</Tribal_Archer>
+          <Tribal_Hunter>4</Tribal_Hunter>
+          <Tribal_Warrior>2</Tribal_Warrior>
+          <Tribal_Berserker>3</Tribal_Berserker>
+          <RR_MarchBow>7</RR_MarchBow>
+          <RR_HoldGuard>7</RR_HoldGuard>
+        </options>
+      </li>
+    </pawnGroupMakers>
+  </FactionDef>
+</Defs>

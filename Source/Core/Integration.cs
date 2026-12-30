@@ -21,6 +21,8 @@ public sealed partial class Options : ModSettings
     public bool blastSaves=true,trapSaves=true,lanceSaves=true,forceSaves=true,legacySaves;
     public bool newColonyLineages=true,newColonyBestiary=true;
     public bool overlapDragons=false,wildDragons=true,ancestryFactions=true;
+    public int ancestryPercent=20;
+    public bool adventurerAncestries;
     public bool monsterSites=true,caravanMonsters=true,monsterVisitors=true,monsterWildlife=true;
     public Dictionary<string,int> monsterChoices=new();
     public Dictionary<string,int> ancestryChoices=new();
@@ -71,6 +73,8 @@ public sealed partial class Options : ModSettings
         newColonyBestiary=source.newColonyBestiary;
         newColonyLineages=source.newColonyLineages;
         ancestryFactions=source.ancestryFactions;
+        ancestryPercent=source.ancestryPercent;
+        adventurerAncestries=source.adventurerAncestries;
         heroicRolls=source.heroicRolls;rollSpecies=source.rollSpecies;
         setupAccess=source.setupAccess;joinAccess=source.joinAccess;
         pointBuy=source.pointBuy;buyBudget=source.buyBudget;
@@ -114,6 +118,9 @@ public sealed partial class Options : ModSettings
         Scribe_Values.Look(ref newColonyBestiary,"rrNewColonyBestiary",true);
         Scribe_Values.Look(ref newColonyLineages,"rrNewColonyLineages",true);
         Scribe_Values.Look(ref ancestryFactions,"rrAncestryFactions",true);
+        Scribe_Values.Look(ref ancestryPercent,"rrAncestryPercent",20);
+        ancestryPercent=Math.Clamp(ancestryPercent,0,100);
+        Scribe_Values.Look(ref adventurerAncestries,"rrAdventurerAncestries",false);
         Scribe_Collections.Look(ref ancestryChoices,"rrAncestryChoices",LookMode.Value,LookMode.Value);
         ancestryChoices??=new();
         Scribe_Values.Look(ref overlapDragons,"rrOverlapDragons",false);

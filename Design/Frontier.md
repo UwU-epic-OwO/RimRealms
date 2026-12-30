@@ -46,7 +46,7 @@ Reuse Core Orc. Add Kobold alongside Goblin using the existing provider and line
 
 ## World creation and saves
 
-- Offer Goblin community, Kobold enclave and Orc clan through the vanilla faction picker. Start all three at zero by default. Allow the player to add individual instances. Do not replace vanilla factions, populate existing worlds on load or require an extra setup screen.
+- With Biotech, start with one Goblin community, Orc clan, Elven court and Dwarven hold. Offer Kobold, Halfling, Gnome, Dragonborn, Tiefling, Goliath and Aasimar at zero. Without Biotech hide all community options and keep the original three definitions for saves. Goblins, Orcs, Dragonborn and Goliaths are natural enemies open to peace. Keep the rest neutral with trading and defensive groups. Allow the player to add individual instances. Do not replace vanilla factions, populate existing worlds on load or require an extra setup screen.
 - A player who omits a faction can still encounter a local band through an enabled expedition. Such a band cannot found settlements, send caravans or trigger independent raids. Contracts that require a diplomatic partner need an actual world faction. Respect disabled content and peaceful storytellers. Provide nonviolent contracts.
 - Test zero, one and multiple instances, generated names in both languages, no duplicated faction on reload, and older saves with active Guild quests. Keep new settings limited to useful controls for equipment upgrades, technology limits, exclusions and expedition frequency or challenge.
 - Update English and Simplified Chinese in-game guidance, inspect both guide runs and flag public documentation changes for its maintainer.
