@@ -34,6 +34,8 @@ The Stronghold truce probe caught a defender still owned by a map Lord after wit
 
 ## Colony rules and ordinary raids
 
+See [Phase C combat trials](RaidTrials.md) for the isolated battle runner, sample findings and limits.
+
 - Load disposable copies of the 0.6.2 Core and both-pack ColonyRoundTrip fixtures with their original test-only ColonyLab component. Run `-rrfrontier -rrbaseline`, then run against Updated with `-rimdndreload`. Verify legacy pack flags, no added factions, new costs, weights, rank and exclusions.
 - Run `-rrlanding -rrsetupOnly` in each language. Inspect FirstRules. Check Quick, Team and Bans with `-rrfrontier -rrfolk`. Public guide handoff covers the new opening choices, four organizations, separate camp switch, advanced weight controls and enemy bans.
 - Run `-rrfrontier -rrcomposition` for immediate pirates. Compare zero, half, normal and double costs with the original roster at each seed. Count existing world pawns separately. Add `-rrraidseeds` to the class raid probe to check native empty groups and arrivals.

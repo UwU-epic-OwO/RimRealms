@@ -44,9 +44,16 @@ internal sealed partial class FrontierRun : IExposable
         return new FrontierRun{job=job,level=level,peaceful=peaceful,scale=difficulty.threatScale,
             crew=adults.Length,top=top,gear=gear,count=peaceful?0:minimum+Math.Clamp((int)pressure,0,Veteran(job)?3:1)};
     }
-    internal static string Preview(Map home,GuildJob job,int level)=>Budget(home,job,level).Summary;
-    internal string Summary=>peaceful?"RR_FrontierQuiet".Translate().ToString():
-        "RR_FrontierThreat".Translate(level,count,Rescue(job)?1:0).ToString();
+    internal static string Preview(Map home,GuildJob job,int level)=>Budget(home,job,level).Description(true);
+    internal string Summary=>Description(false);
+    internal Faction HostilePartner=>partner?.HostileTo(Faction.OfPlayer)==true?partner:null;
+    string Description(bool preview){
+        if(peaceful)return "RR_FrontierQuiet".Translate();
+        string sides=preview?"RR_FrontierRelations".Translate().ToString():
+            HostilePartner is {} enemy?"RR_FrontierEnemy".Translate(enemy.Name).ToString():
+            "RR_FrontierLocal".Translate().ToString();
+        return sides+"\n"+"RR_FrontierThreat".Translate(level,count,Rescue(job)?1:0);
+    }
 
     internal static FrontierRun Commit(GuildLedger g,Map home){
         var r=Budget(home,g.job,g.level);

@@ -189,6 +189,10 @@ public sealed partial class FrontierChecks : GameComponent
     }
     void Gear(){
         var map=Find.CurrentMap;
+        if(GenCommandLine.CommandLineArgPassed("rrphasec")){
+            map.mapPawns.FreeColonistsSpawned.First(p=>p.Awake()).GetComp<OriginComp>().RaidTrial(map,LogLine);
+            return;
+        }
         if(GenCommandLine.CommandLineArgPassed("rrbaseline")){ReleaseSave();return;}
         if(GenCommandLine.CommandLineArgPassed("rrcomposition")){RaidComposition();return;}
         if(GenCommandLine.CommandLineArgPassed("rrcommunities")){Communities();return;}

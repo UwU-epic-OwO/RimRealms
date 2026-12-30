@@ -16,7 +16,7 @@ internal sealed partial class FrontierRun
     bool Partner=>partner!=null && !partner.defeated && !partner.def.permanentEnemy;
     internal string HoldStatus=>!defended?"RR_FrontierHold".Translate(Math.Max(0,600-holdTicks).ToStringTicksToPeriod()).ToString():
         defeated || Done("Truce")?"RR_FrontierSecure".Translate().ToString():
-        Partner?"RR_FrontierTalk".Translate(partner.Name).ToString():"RR_FrontierDuel".Translate().ToString();
+        Partner?(HostilePartner!=null?"RR_FrontierTalk":"RR_FrontierMediator").Translate(partner.Name).ToString():"RR_FrontierDuel".Translate().ToString();
     void ExposeObjectives(){
         Scribe_References.Look(ref competitor,"rival");
         Scribe_References.Look(ref chief,"chief");

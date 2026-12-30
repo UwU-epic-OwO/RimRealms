@@ -19,6 +19,6 @@
   <RR_FrontierStandard.description>先守住村庄，再击败军阀或达成停战协议。</RR_FrontierStandard.description>
   <RR_FrontierChallenge.label>决斗石</RR_FrontierChallenge.label>
   <RR_FrontierChallenge.description>守住村庄后，向军阀挑战，让其离开议事厅。</RR_FrontierChallenge.description>
-  <RR_FrontierTruce.label>氏族使者旗帜</RR_FrontierTruce.label>
-  <RR_FrontierTruce.description>守住村庄后，与氏族谈判。社交技能可缩短谈判时间。</RR_FrontierTruce.description>
+  <RR_FrontierTruce.label>使者旗帜</RR_FrontierTruce.label>
+  <RR_FrontierTruce.description>守住村庄后，可请使者促成停战。中立或友方使者只负责调停。社交技能可缩短谈判时间。</RR_FrontierTruce.description>
 </LanguageData>

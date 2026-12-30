@@ -9,6 +9,10 @@
   <RRHelp_FrontierJobs>Show separate entry and veteran contracts on the Guild board. Existing contracts continue. Peaceful storytellers offer rescue and survey work without enemies.</RRHelp_FrontierJobs>
   <RR_FrontierRules>Enter through the Guild gate. You may withdraw and return. Complete the job and bring a survivor home within 18 days. Rescues also require the scout home alive.</RR_FrontierRules>
   <RR_FrontierQuiet>Peaceful expedition · no defenders or traps</RR_FrontierQuiet>
+  <RR_FrontierRelations>This expedition uses a separate map. Fighting its guards costs no goodwill with neutral or allied factions.</RR_FrontierRelations>
+  <RR_FrontierEnemy>Enemy forces from {0} defend this site. Your factions are already at war.</RR_FrontierEnemy>
+  <RR_FrontierLocal>Local fighters defend this site. Defeating them costs no goodwill with neutral or allied factions.</RR_FrontierLocal>
+  <RR_FrontierMediator>Defeat the local warlord or ask the envoy from {0} to mediate.</RR_FrontierMediator>
   <RR_FrontierThreat>Level {0} · Defenders {1} · Reinforcement limit {2}\nBased on standing adult free colonists at home, their gear and the three highest class levels at acceptance.</RR_FrontierThreat>
   <RR_FrontierClock>Time left  {0}</RR_FrontierClock>
   <RR_FrontierAlarm>The alarm is ringing! Silence it within 10 seconds to stop a reinforcement.</RR_FrontierAlarm>
@@ -26,8 +30,8 @@
   <RR_MineTerms>Level {0}. Follow the parallel tunnels. If traps are armed, use the controls near the entrance or skirt the spikes.\n\nRight-click the surveyor’s book to copy it and the escape shaft to evacuate the miners. Both must survive until used.</RR_MineTerms>
   <RR_MineCollapseTerms>Level {0}. Saboteurs guard both routes. The mine collapses three minutes after entry, even if you withdraw. The middle gallery falls first.\n\nCopy the survey and evacuate the miners at the escape shaft before the collapse. Use the trap controls near the entrance or avoid the spikes.</RR_MineCollapseTerms>
   <RR_WarrensRaceTerms>Level {0}. A rival rogue takes the scout in two minutes. Stop the rogue by the jailer’s desk or free the scout first. The clock keeps running during withdrawal.\n\nSilence the alarm to prevent reinforcements. Negotiate at the entrance, steal the key or breach the gate. Free the prisoner and bring the scout home.</RR_WarrensRaceTerms>
-  <RR_StrongholdTerms>Level {0}. Ring the village bell, stay within five cells for 10 seconds and clear nearby attackers.\n\nDefeat the warlord or negotiate at a clan envoy’s flag if present. The dueling stone calls the warlord out. Then secure the council standard.</RR_StrongholdTerms>
-  <RR_WarCouncilTerms>Level {0}. Guards, a healer and a wizard protect the war council. Ring the village bell and defend it within five cells for 10 seconds. Clear the attackers.\n\nChallenge the warlord at the dueling stone or fight in the hall. An envoy can arrange a truce with an Iron Tusk warband. Finally secure the standard.</RR_WarCouncilTerms>
+  <RR_StrongholdTerms>Level {0}. Ring the village bell, stay within five cells for 10 seconds and clear nearby attackers.\n\nChallenge the warlord at the dueling stone or ask an envoy to arrange a truce if a flag is present. Then secure the council standard.</RR_StrongholdTerms>
+  <RR_WarCouncilTerms>Level {0}. Guards, a healer and a wizard protect the war council. Ring the village bell and defend it within five cells for 10 seconds. Clear the attackers.\n\nChallenge the warlord at the dueling stone or fight in the hall. If an envoy’s flag is present, you can seek a truce instead. Finally secure the standard.</RR_WarCouncilTerms>
   <RR_FrontierBuried>The mine collapsed before the evacuation and survey were complete.</RR_FrontierBuried>
   <RR_FrontierTooLate>The rival adventurers reached the scout first.</RR_FrontierTooLate>
   <RR_FrontierFall>The central passage will cave in in 10 seconds. Use the side tunnels. One minute remains.</RR_FrontierFall>

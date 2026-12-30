@@ -1,0 +1,161 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using HarmonyLib;
+using RimWorld;
+using Verse;
+using Verse.AI;
+using C=RimDND.PathClass;
+
+namespace RimDND;
+
+// One disposable colony per battle. Let the incident choose the roster,
+// equipment and Lord, then stage both sides on the same open range.
+public sealed partial class OriginComp
+{
+    static Dictionary<Pawn,float> originalKit;
+    static IEnumerable<Thing> TrialGear(Pawn p)=>p.apparel.WornApparel.Cast<Thing>()
+        .Concat(p.equipment.AllEquipmentListForReading).Concat(p.inventory.innerContainer);
+    static Thing TrialItem(string id){
+        var def=ThingDef.Named(id);
+        return ThingMaker.MakeThing(def,def.MadeFromStuff?GenStuff.DefaultStuffFor(def):null);
+    }
+    static float TrialValue(Thing t)=>t.MarketValue*t.stackCount;
+    static void BeforeTrialKit(OriginComp __instance){
+        var p=__instance.Caster;
+        if(p.Faction!=Faction.OfPlayer && p.RaceProps.Humanlike && !originalKit.ContainsKey(p))
+            originalKit.Add(p,TrialGear(p).Sum(TrialValue));
+    }
+    internal void RaidTrial(Map map,Action<string> log){
+        var dir=GenFilePaths.SaveDataFolderPath;
+        string input=Path.Combine(dir,"trial.in");
+        string[] args=File.ReadAllText(input).Trim().Split(',');
+        int points=int.Parse(args[0]),level=int.Parse(args[1]),seed=int.Parse(args[2]);
+        string mode=args[3],population=args[4],factionId=args[5];
+        int ticks=int.Parse(args[6]);
+        string formation=args.Length>7?args[7]:"line";
+        var faction=Find.FactionManager.AllFactionsListForReading.FirstOrDefault(f=>f.def.defName==factionId && !f.defeated);
+        if(faction==null)throw new InvalidOperationException("Missing supplier "+factionId);
+        if(!faction.HostileTo(Faction.OfPlayer))faction.TryAffectGoodwillWith(Faction.OfPlayer,-200,false,false);
+        var rules=RimDndMod.Settings;
+        rules.raidShare=mode switch{"ordinary"=>0,"mixed"=>20,"full" or "casters" or "wizards"=>100,
+            _=>throw new ArgumentException(mode)};
+        rules.raidWeights.Clear();
+        if(mode is "casters" or "wizards")foreach(var path in AdventurerParty.Paths)
+            rules.raidWeights[path.ToString()]=(mode=="casters"?AdventurerParty.Role(path) is 1 or 2:path==C.Wizard)?1:0;
+        rules.fixedRaidLevel=level;
+        rules.classCostPercent=100;
+        rules.adventurerGear=true;
+        rules.limitGearTech=true;
+        rules.enemySpellCap=9;
+        rules.bannedSpells.Clear();
+        rules.adventurerAncestries=false;
+        rules.ancestryPercent=population=="fantasy"?100:0;
+        Current.Game.GetComponent<SetupControls>().nativeLineages=population=="fantasy";
+        if(population=="fantasy" && !SetupControls.NativeLineages)throw new InvalidOperationException("Missing ancestry content");
+        var center=PrepareCombatField(map);
+        Caster.DeSpawn();
+        var defenders=new List<Pawn>();
+        Rand.PushState(731);
+        try{
+            for(int i=0;i<4;i++){
+                var p=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist,Faction.OfPlayer,
+                    tile:map.Tile,forceGenerateNewPawn:true,canGeneratePawnRelations:false,allowPregnant:false,
+                    mustBeCapableOfViolence:true,fixedBiologicalAge:25,
+                    forcedXenotype:ModsConfig.BiotechActive?XenotypeDefOf.Baseliner:null));
+                p.apparel.DestroyAll();
+                p.equipment.DestroyAllEquipment();
+                p.apparel.Wear((Apparel)TrialItem("Apparel_FlakVest"));
+                p.equipment.AddEquipment((ThingWithComps)TrialItem("Gun_AssaultRifle"));
+                foreach(var skill in new[]{SkillDefOf.Shooting,SkillDefOf.Melee})p.skills.GetSkill(skill).Level=12;
+                var position=formation switch{
+                    "line"=>new IntVec3(-9,0,i*3-5),
+                    "spread"=>new IntVec3(i%2==0?-12:-6,0,i*4-6),
+                    _=>throw new ArgumentException(formation)
+                };
+                GenSpawn.Spawn(p,center+position,map);
+                LoadTestMagazine(p.equipment.PrimaryEq.PrimaryVerb);
+                p.drafter.Drafted=true;
+                defenders.Add(p);
+            }
+        }finally{Rand.PopState();}
+        var h=new Harmony("rimrealms.trial");
+        originalKit=new();
+        records=new();
+        h.Patch(AccessTools.Method(typeof(OriginComp),nameof(FitNewAdventurer)),prefix:new HarmonyMethod(typeof(OriginComp),nameof(BeforeTrialKit)));
+        h.Patch(AccessTools.Method(typeof(OriginComp),"ReleaseSpell"),prefix:new HarmonyMethod(typeof(OriginComp),nameof(RecordStart)),
+            postfix:new HarmonyMethod(typeof(OriginComp),nameof(RecordEnd)));
+        try{
+            var incident=new IncidentParms{target=map,faction=faction,points=points,forced=true,
+                raidStrategy=RaidStrategyDefOf.ImmediateAttack,raidArrivalMode=PawnsArrivalModeDefOf.EdgeWalkIn};
+            Rand.PushState(seed);
+            bool success;
+            try{success=IncidentDefOf.RaidEnemy.Worker.TryExecute(incident);}
+            finally{Rand.PopState();}
+            var attackers=map.mapPawns.SpawnedPawnsInFaction(faction).ToList();
+            if(!success || attackers.Count==0)throw new InvalidOperationException("No raid generated for "+string.Join(",",args));
+            var cells=CellRect.CenteredOn(center+IntVec3.East*9,13,15).OrderBy(c=>c.DistanceToSquared(center+IntVec3.East*9)).ToArray();
+            if(attackers.Count>cells.Length)throw new InvalidOperationException("Trial field too small");
+            var kits=new Dictionary<Pawn,List<Thing>>();
+            float before=0;
+            for(int i=0;i<attackers.Count;i++){
+                var p=attackers[i];
+                p.Position=cells[i];
+                p.Notify_Teleported();
+                kits[p]=TrialGear(p).ToList();
+                before+=originalKit.TryGetValue(p,out float value)?value:kits[p].Sum(TrialValue);
+                var comp=p.GetComp<OriginComp>();
+                records.Add(comp,new());
+                log($"Raider {p.kindDef.defName} {p.genes?.Xenotype?.defName} {comp.ClassLabel} {p.equipment.Primary?.def.defName}");
+            }
+            var team=records.Keys.Where(c=>c.Active).ToArray();
+            int Slots()=>team.Sum(c=>Enumerable.Range(1,9).Sum(c.SlotsLeft));
+            int slots=Slots(),first=-1;
+            float issued=kits.Values.SelectMany(k=>k).Sum(TrialValue);
+            bool Up(Pawn p)=>p.Spawned && !p.Dead && !p.Downed && !p.IsPrisoner;
+            int start=GenTicks.TicksGame;
+            var timer=System.Diagnostics.Stopwatch.StartNew();
+            Rand.PushState(seed^731);
+            try{
+                for(int t=0;t<ticks && attackers.Any(Up) && defenders.Any(Up);t++){
+                    if(t%60==0)foreach(var p in defenders.Where(Up)){
+                        if(p.stances.FullBodyBusy || p.equipment.Primary==null ||
+                            p.CurJobDef==JobDefOf.AttackStatic && p.CurJob.targetA.Thing is Pawn current && Up(current))continue;
+                        var target=attackers.Where(Up).OrderBy(a=>p.Position.DistanceToSquared(a.Position)).First();
+                        var job=JobMaker.MakeJob(JobDefOf.AttackStatic,target);
+                        job.verbToUse=p.equipment.PrimaryEq.PrimaryVerb;
+                        p.jobs.TryTakeOrderedJob(job,requestQueueing:false);
+                    }
+                    SyncTestPositions(attackers);
+                    SyncTestPositions(defenders);
+                    Find.TickManager.DoSingleTick();
+                    if(first<0 && (attackers.Any(p=>!Up(p)) || defenders.Any(p=>!Up(p))))first=t+1;
+                }
+            }finally{Rand.PopState();timer.Stop();}
+            int elapsed=GenTicks.TicksGame-start;
+            if(elapsed==0)throw new InvalidOperationException("No battle ticks");
+            var spells=records.Values.SelectMany(x=>x).Where(id=>!id.StartsWith("!")).ToList();
+            log("Spells "+string.Join(" ",spells.GroupBy(x=>x).Select(g=>g.Key+"="+g.Count())));
+            var equipment=kits.Values.SelectMany(k=>k).Distinct().Where(t=>!t.Destroyed).ToList();
+            float loose=equipment.Where(t=>t.Spawned && t.Map==map).Sum(TrialValue);
+            var result=new Dictionary<string,object>{
+                ["points"]=points,["resolved"]=incident.points,["level"]=level,["seed"]=seed,["mode"]=mode,
+                ["formation"]=formation,["population"]=population,["faction"]=factionId,["tech"]=faction.def.techLevel,["ce"]=ExtendedCombat.Enabled,
+                ["mo"]=ModsConfig.IsActive("dankpyon.medieval.overhaul"),["attackers"]=attackers.Count,["classed"]=team.Length,
+                ["levels"]=team.Sum(c=>c.Build.Level),["defenders"]=defenders.Count,
+                ["attackersStanding"]=attackers.Count(Up),["defendersStanding"]=defenders.Count(Up),
+                ["attackersDead"]=attackers.Count(p=>p.Dead),["defendersDead"]=defenders.Count(p=>p.Dead),
+                ["ticks"]=elapsed,["firstLoss"]=first,["msPerTick"]=timer.Elapsed.TotalMilliseconds/elapsed,
+                ["casts"]=spells.Count,["netSlots"]=slots-Slots(),["initialKit"]=before,["issuedKit"]=issued,["looseGear"]=loose
+            };
+            File.WriteAllLines(Path.Combine(dir,"trial.csv"),new[]{string.Join(",",result.Keys),
+                string.Join(",",result.Values.Select(v=>Convert.ToString(v,System.Globalization.CultureInfo.InvariantCulture)))});
+            log($"Battle ticks={elapsed} defenders={defenders.Count(Up)} attackers={attackers.Count(Up)}");
+        }finally{
+            h.UnpatchAll(h.Id);
+            records=null;
+            originalKit=null;
+        }
+    }
+}

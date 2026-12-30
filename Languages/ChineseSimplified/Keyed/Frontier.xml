@@ -9,6 +9,10 @@
   <RRHelp_FrontierJobs>在公会告示板上分别提供入门与高阶委托。已接委托不受影响。和平模式下仅提供没有敌人的救援和勘测任务。</RRHelp_FrontierJobs>
   <RR_FrontierRules>通过公会传送门进入，可撤退再返回。18天内完成委托并让至少一名幸存者回家。救援还须带回斥候。</RR_FrontierRules>
   <RR_FrontierQuiet>和平远征 · 无守卫或陷阱</RR_FrontierQuiet>
+  <RR_FrontierRelations>远征在独立地图进行。与守卫交战不会降低中立或友好派系的好感。</RR_FrontierRelations>
+  <RR_FrontierEnemy>守军来自已与你敌对的{0}。</RR_FrontierEnemy>
+  <RR_FrontierLocal>守卫是当地武装。击败他们不会降低中立或友好派系的好感。</RR_FrontierLocal>
+  <RR_FrontierMediator>击败当地军阀，或请{0}的使者调停。</RR_FrontierMediator>
   <RR_FrontierThreat>等级 {0} · 守卫 {1} 名 · 最多增援 {2} 名\n按接取时家园中可战斗的成年自由殖民者、随身装备和最高三人的职业等级估算。</RR_FrontierThreat>
   <RR_FrontierClock>剩余时间  {0}</RR_FrontierClock>
   <RR_FrontierAlarm>警钟响了！10秒内解除警报可阻止一名援兵。</RR_FrontierAlarm>
@@ -26,8 +30,8 @@
   <RR_MineTerms>等级 {0}。沿平行矿道前进。若有陷阱，可在入口附近的控制台解除或绕开尖刺。\n\n右键勘测记录进行抄录，右键逃生井疏散矿工。两个目标使用前都不能被毁。</RR_MineTerms>
   <RR_MineCollapseTerms>等级 {0}。破坏者守住两条路线。进入后3分钟矿井将坍塌，撤退也不会暂停倒计时。中央矿道会先坍塌。\n\n在坍塌前抄录勘测记录并从逃生井疏散矿工。可使用入口附近的控制台解除陷阱，或绕开尖刺。</RR_MineCollapseTerms>
   <RR_WarrensRaceTerms>等级 {0}。竞争对手将在两分钟后带走斥候。阻止狱卒书桌附近的游荡者，或抢先营救。撤退不会暂停倒计时。\n\n解除警报可阻止增援。在入口谈判、偷取钥匙或破门。释放囚犯并将斥候带回家。</RR_WarrensRaceTerms>
-  <RR_StrongholdTerms>等级 {0}。敲响村庄警钟，在五格内坚守10秒并消灭附近敌人。\n\n用决斗石引出并击败军阀。若有氏族使者，也可到旗帜处谈判。最后夺取战旗。</RR_StrongholdTerms>
-  <RR_WarCouncilTerms>等级 {0}。守卫、治疗者和法师保护战争议会。敲响村庄警钟后在五格内坚守10秒，清除附近敌人。\n\n在决斗石挑战军阀或直接进入大厅战斗。若世界上有铁牙战团，可与使者谈判停战。最后夺取战旗。</RR_WarCouncilTerms>
+  <RR_StrongholdTerms>等级 {0}。敲响村庄警钟，在五格内坚守10秒并消灭附近敌人。\n\n用决斗石引出并击败军阀。若有使者旗帜，也可请使者促成停战。最后夺取战旗。</RR_StrongholdTerms>
+  <RR_WarCouncilTerms>等级 {0}。守卫、治疗者和法师保护战争议会。敲响村庄警钟后在五格内坚守10秒，清除附近敌人。\n\n在决斗石挑战军阀或直接进入大厅战斗。若有使者旗帜，也可请使者促成停战。最后夺取战旗。</RR_WarCouncilTerms>
   <RR_FrontierBuried>矿井已坍塌，疏散和勘测任务未能完成。</RR_FrontierBuried>
   <RR_FrontierTooLate>竞争对手抢先救走了斥候。</RR_FrontierTooLate>
   <RR_FrontierFall>中央通道将在10秒后坍塌。请走侧面矿道。还剩一分钟。</RR_FrontierFall>

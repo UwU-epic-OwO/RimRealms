@@ -87,6 +87,12 @@ Keep the controlled hit tests distinct from footage of native melee verbs. A com
 
 ## Faction ancestry checks
 
+A CE-only 3,000-point ordinary trial (seed 79) logged a destroyed triple rocket launcher being dropped on incapacitation and a hunkering error. Repeat the unclassed control and inspect both the actual engine log and the trial status. Do not hide these errors or count failed runs as victories.
+
+Combat Extended can make the standard flak vest require material. Run the [battle trial](RaidTrials.md) with CE and reject any MakeThing error even when the engine supplies a default and the battle finishes.
+
+An envoy can represent a neutral faction even when local fighters defend the site. On Community, compare the board preview, quest and village objective with `-rrfrontier -rrexpedition -rrstronghold -rrcomplete`, then add `-rrneutral` or `-rrally`. Check that only an actual enemy is named as the defending faction. Verify goodwill after combat and reward collection. The public guide should describe the neutral envoy as a mediator.
+
 A ranged fallback can repeat a previously selected class even when the main draw avoids duplicates. Repeat `-rimdndclass -rrraids` on the same colony, including the four-person party check. Verify unused legal roles before repeating a class and preserve explicit single-class pools.
 
 A negotiated withdrawal can leave a world pawn in its map defense group. Run `-rrfrontier -rrexpedition -rrstronghold -rrcomplete` on Community. Check the warlord has left the defending Lord and tick through the standard interaction without engine errors.

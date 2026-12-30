@@ -83,6 +83,10 @@ public sealed partial class FrontierChecks
         if(friendly)Check(r.partner?.PlayerGoodwill==goodwill && !r.partner.HostileTo(Faction.OfPlayer) &&
             r.partner.RelationKindWith(Faction.OfPlayer)==(allied?FactionRelationKind.Ally:FactionRelationKind.Neutral),
             "Accepted without changing relations "+goodwill);
+        if(!reload && !r.peaceful){
+            string sides=r.HostilePartner is {} enemy?"RR_FrontierEnemy".Translate(enemy.Name).ToString():"RR_FrontierLocal".Translate().ToString();
+            Check(g.quest.description.ToString().Contains(sides) && g.Terms.Contains(sides),"Guard affiliation "+sides);
+        }
         var stair=g.missionGate;
         string State()=>$"{r.seed} {r.lineage} {r.beast} {r.count} {g.Silver} {g.XP} {r.level} {r.completed} {r.partner?.loadID}";
         var path=Path.Combine(Dir,"expedition.txt");
@@ -188,6 +192,7 @@ public sealed partial class FrontierChecks
                     Walk(r.At(map,0,-9));
                     for(int i=0;i<601;i++)Find.TickManager.DoSingleTick();
                     LogLine($"Village {r.HoldStatus}, chief downed={r.guards.First().Downed}, actor={actor.Position}");
+                    if(friendly)Check(r.HoldStatus=="RR_FrontierMediator".Translate(r.partner.Name).ToString(),"Envoy mediates");
                     if(r.partner!=null && !friendly){
                         var lord=r.guards.First().GetLord();
                         Use("Truce");

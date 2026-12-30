@@ -81,8 +81,8 @@
   </ThingDef>
   <ThingDef ParentName="RR_ErrandPostBase">
     <defName>RR_FrontierTruce</defName>
-    <label>clan envoy’s flag</label>
-    <description>After defending the village, negotiate with the clan. Social skill speeds up talks.</description>
+    <label>envoy’s flag</label>
+    <description>After defending the village, ask the envoy to arrange a truce. Neutral and allied envoys act as mediators. Social skill speeds up talks.</description>
     <thingClass>RimDND.FrontierPost</thingClass>
     <graphicData><texPath>Things/Guild/Errands/MoonWave</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(1.45,1.45)</drawSize></graphicData>
     <statBases><MaxHitPoints>280</MaxHitPoints><Flammability>0</Flammability></statBases>

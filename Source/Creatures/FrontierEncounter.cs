@@ -79,7 +79,7 @@ internal sealed partial class FrontierRun
 
     Pawn Guard(Map map,int x,int z,PathClass path,bool guardian=false,bool assault=false){
         var cell=At(map,x,z);
-        var faction=partner?.HostileTo(Faction.OfPlayer)==true?partner:Faction.OfAncientsHostile;
+        var faction=HostilePartner??Faction.OfAncientsHostile;
         if(guardian && beast!=null && SetupControls.BestiaryEncounters && RimDndMod.Settings.monsterSites &&
             DefDatabase<PawnKindDef>.GetNamedSilentFail(beast) is PawnKindDef kind){
             var animal=PawnGenerator.GeneratePawn(kind);
