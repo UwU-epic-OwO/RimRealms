@@ -10,7 +10,7 @@
         <subworkerClasses><li>NoAnimationEyes</li></subworkerClasses>
         <visibleFacing><li>South</li><li>East</li><li>West</li></visibleFacing>
         <color>(255,255,255)</color><rotDrawMode>Fresh</rotDrawMode>
-        <baseLayer>60</baseLayer>
+        <baseLayer>53</baseLayer>
       </li>
       <li>
         <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
@@ -20,7 +20,7 @@
         <subworkerClasses><li>NoAnimationEyes</li></subworkerClasses>
         <visibleFacing><li>South</li><li>East</li><li>West</li></visibleFacing>
         <color>(255,255,255)</color><rotDrawMode>Fresh</rotDrawMode>
-        <baseLayer>60</baseLayer>
+        <baseLayer>53</baseLayer>
       </li>
     </value>
   </Operation>
@@ -35,7 +35,7 @@
         <subworkerClasses><li>NoAnimationEyes</li></subworkerClasses>
         <visibleFacing><li>South</li><li>East</li><li>West</li></visibleFacing>
         <color>(255,255,255)</color><rotDrawMode>Fresh</rotDrawMode>
-        <baseLayer>60</baseLayer>
+        <baseLayer>53</baseLayer>
       </li>
       <li>
         <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
@@ -45,7 +45,7 @@
         <subworkerClasses><li>NoAnimationEyes</li></subworkerClasses>
         <visibleFacing><li>South</li><li>East</li><li>West</li></visibleFacing>
         <color>(255,255,255)</color><rotDrawMode>Fresh</rotDrawMode>
-        <baseLayer>60</baseLayer>
+        <baseLayer>53</baseLayer>
       </li>
     </value>
   </Operation>

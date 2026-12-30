@@ -272,15 +272,16 @@ public sealed class FolkStudy : GameComponent
 
     public override void GameComponentOnGUI()
     {
-        if (frame < 60 || (frame >= 420 && frame < 620) || frame >= 740 || actors[14] == null)
+        bool fitted = frame >= 840 && frame < 930 && !ModsConfig.IsActive("Nals.FacialAnimation");
+        if (frame < 60 || (frame >= 420 && frame < 620) || (frame >= 740 && !fitted) || actors[14] == null)
             return;
-        int stage = frame < 420 ? (frame - 60) / 30 : 12 + (frame - 620) / 30;
+        int stage = fitted ? 16 + (frame - 840) / 30 : frame < 420 ? (frame - 60) / 30 : 12 + (frame - 620) / 30;
         bool full = stage == 15 || stage >= 6 && stage <= 8;
         var dir = stage switch
         {
-            1 or 3 or 7 or 10 or 15 => Rot4.East,
+            1 or 3 or 7 or 10 or 15 or 17 => Rot4.East,
             4 or 8 or 11 => Rot4.North,
-            5 => Rot4.West,
+            5 or 18 => Rot4.West,
             _ => Rot4.South
         };
         Widgets.DrawBoxSolid(new Rect(0, 70, 1280, 705), new Color(.22f, .26f, .30f));
@@ -394,8 +395,16 @@ public sealed class FolkStudy : GameComponent
 
             if (frame == 840)
             {
+                if (!ModsConfig.IsActive("Nals.FacialAnimation"))
+                {
+                    foreach (var a in actors.Where(a => a.DevelopmentalStage == DevelopmentalStage.Adult))
+                        a.health.AddHediff(HediffDef.Named("BionicEye"), a.RaceProps.body.AllParts.First(x => x.def.defName == "Eye"));
+                    Refresh();
+                }
                 Find.TickManager.CurTimeSpeed = TimeSpeed.Fast;
             }
+            if (frame >= 840 && frame < 930 && frame % 30 == 24 && !ModsConfig.IsActive("Nals.FacialAnimation"))
+                ScreenCapture.CaptureScreenshot(Folder + "/implant" + ((frame - 840) / 30) + ".png");
 
             if (frame > 840 && frame % 5 == 0)
                 foreach (var a in actors)

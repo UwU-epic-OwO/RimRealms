@@ -2,9 +2,13 @@
 
 ## Static eyes
 
-[Humanoid heads](DotKin.png) · [Dwarves, Orc and Goliath](DotHeads.png) · [Goblin, Kobold and Dragonborn](DotScales.png)
+[Native and custom lashes](LashReference.png) · [Gray eyes and single-eye implants](SpecialEyes.png)
 
-These Biotech captures without Facial Animation supersede the static eye treatment in the older sheets. Keep the native eyes on the original human heads. Hide the gray eye gene overlay only for the static Aasimar preview. The other custom heads use one dark oval per socket in the face and matching static overlay where applicable. Keep NL and UNAGI eye plates separate. Compare poses 2 and 3 from the standard and forge galleries and frame 151 from the Dragonborn gallery.
+The first two columns in the lash sheet use the native male and female eye shapes on Tieflings. Match the short outer lashes in front and profile. Native gray eyes remain visible on the Aasimar. Custom static overlays sit at 53 below gene eyes at 54 and bionics at 56. The separate NL and UNAGI textures are unchanged.
+
+Run the standard, forge and Dragonborn galleries with Biotech and without Facial Animation. After the usual captures the probes fit one BionicEye to the adults in memory. Compare poses 2 and 3 with implant0 through implant2 (south, east, west), and Dragonborn frame 151 with implant.png. Check the near eye covers the dot and the far eye disappears in profile. The custom offsets in StudyEyeFit.cs are for these adult static heads. Other implants and animated prosthetics need separate checks.
+
+Earlier plain-dot studies for comparison include [humanoids](DotKin.png), [Dwarves, Orc and Goliath](DotHeads.png) and [Goblin, Kobold and Dragonborn](DotScales.png).
 
 ## Gnome, Halfling, Aasimar and Tiefling
 

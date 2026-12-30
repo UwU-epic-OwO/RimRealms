@@ -36,7 +36,8 @@ foreach($kind in 'Dwarf','Duergar','Goblin','Kobold','Gnome','Halfling'){
     foreach($part in 'Trim','StaticEyes'){
         if($smallHead -and $part -eq 'Trim'){continue}
         $worker=if($part -eq 'Trim'){'ForgeTrim'}else{'NoAnimationEyes'}
-        $layer=if($part -eq 'Trim'){68}else{59}
+        # Below Core's gene eyes (54) and artificial eyes (56).
+        $layer=if($part -eq 'Trim'){68}else{53}
         $patches+=@"
   <Operation Class="PatchOperationAdd">
     <xpath>Defs/GeneDef[defName="$gene"]/renderNodeProperties</xpath>

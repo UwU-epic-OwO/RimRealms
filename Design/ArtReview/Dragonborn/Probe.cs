@@ -16,6 +16,7 @@ public static class DragonHelmetFit
 
     static void RaiseBrim(PawnRenderNode __0, PawnDrawParms __1, ref Vector3 __result)
     {
+        StudyEyeFit.Align(__0, __1, ref __result);
         if (__0.apparel?.def.defName == "Apparel_SimpleHelmet" && __1.pawn.story?.headType?.defName == "RR_PilotDragon")
             __result.z += .13f;
     }
@@ -96,7 +97,7 @@ public sealed class DragonStudy : GameComponent
             return;
         }
 
-        if (p == null || f < 50 || f >= 300)
+        if (p == null || f < 50 || (f >= 300 && (f < 515 || f >= 545 || ModsConfig.IsActive("Nals.FacialAnimation"))))
             return;
         Widgets.DrawBoxSolid(new Rect(0, 80, 1020, 506), new Color(0.22f, 0.26f, 0.30f));
         for (int y = 0; y < 2; y++)
@@ -305,8 +306,16 @@ public sealed class DragonStudy : GameComponent
 
             if (f == 515)
             {
+                if (!ModsConfig.IsActive("Nals.FacialAnimation"))
+                {
+                    p.health.AddHediff(HediffDef.Named("BionicEye"), p.RaceProps.body.AllParts.First(x => x.def.defName == "Eye"));
+                    p.Drawer.renderer.SetAllGraphicsDirty();
+                    PortraitsCache.SetDirty(p);
+                }
                 Find.TickManager.CurTimeSpeed = TimeSpeed.Fast;
             }
+            if (f == 539 && !ModsConfig.IsActive("Nals.FacialAnimation"))
+                ScreenCapture.CaptureScreenshot(path + "/implant.png");
 
             if (f >= 515 && f % 4 == 0)
                 Note(f + " " + string.Join(" ", p.AllComps.Where(c => c.GetType().Namespace == "FacialAnimation").Select(c => AccessTools.Field(c.GetType(), "Shape")?.GetValue(c))));

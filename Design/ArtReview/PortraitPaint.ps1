@@ -2,9 +2,16 @@
 . "$PSScriptRoot/../../Tools/CreaturePaint.ps1"
 $outline=$false
 
-# Static portraits only. One solid oval at each socket, even on tinted heads.
-function DotEye($x,$y){
-    Oval '100D10' $x $y 5.2 6.1
+# One tapered lash touches the outside of the dot. Both mirrors it on the far eye.
+function DotEye($x,$y,$lift=$false){
+    $ctx.PushTransform([Windows.Media.TranslateTransform]::new($x,$y))
+    Oval '100D10' 0 0 5.35 5.65
+    if($lift){
+        Shape '100D10' 'M3 -4 Q-7 -5 -12 -9 Q-10 -3 -3 -2Z'
+    }else{
+        Shape '100D10' 'M3 -4 C-1 -7 -9 -6 -11 -1 Q-7 -4 -2 -2Z'
+    }
+    $ctx.Pop()
 }
 
 # Use curved shadow boundaries and control contrast separately from softness.

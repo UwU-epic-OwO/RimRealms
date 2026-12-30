@@ -1,9 +1,5 @@
 <Patch>
   <Operation Class="PatchOperationAdd">
-    <xpath>Defs/GeneDef[defName="Eyes_Gray"]/renderNodeProperties/li</xpath>
-    <value><subworkerClasses><li>GrayEyeOverlay</li></subworkerClasses></value>
-  </Operation>
-  <Operation Class="PatchOperationAdd">
     <xpath>Defs/GeneDef[defName="Ears_Pointed"]/renderNodeProperties/li</xpath>
     <value><subworkerClasses><li>OriginalFolkArt</li></subworkerClasses></value>
   </Operation>

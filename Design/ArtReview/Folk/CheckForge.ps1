@@ -7,6 +7,11 @@ $models=@{3='Dwarf';4='Duergar';8='Kobold';9='Goblin';10='Goblin';11='Dwarf';12=
 $ids=@{}
 foreach($folder in $Static,$NL,$Unagi){
     $notes=Get-Content "$folder/study.txt"
+    if($folder -eq $Static){
+        foreach($view in 0..2){
+            if(!(Test-Path "$folder/implant$view.png")){throw "Missing bionic eye view $view in $folder"}
+        }
+    }
     if(Select-String -Path "$folder/log.txt" -Pattern ' ERROR | ERR |Exception:|XML error' -Quiet){
         throw "Inspect game errors in $folder"
     }

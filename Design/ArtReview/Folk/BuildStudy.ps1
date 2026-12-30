@@ -24,5 +24,5 @@ $null=$sdk -match '^(\S+) \[(.+)\]'
 $csc=Join-Path $Matches[2] "$($Matches[1])/Roslyn/bincore/csc.dll"
 $refs=foreach($name in 'System.Private.CoreLib','System.Runtime','System.Collections','System.Linq','System.Threading','System.Collections.Concurrent','System.ObjectModel','netstandard','UnityStubs','Assembly-CSharp','System.Runtime.Extensions','System.Memory','System.Private.Uri','System.Text.RegularExpressions','System.Reflection.Primitives','System.Reflection.Emit.ILGeneration'){"/reference:$GameDir/$name.dll"}
 $refs+="/reference:$WorkshopDir/2009463077/1.7/Assemblies/0Harmony.dll"
- dotnet $csc /noconfig /nostdlib /langversion:latest /target:library /nologo "/out:$out/Assemblies/FolkStudy.dll" @refs "$PSScriptRoot/Probe.cs" "$PSScriptRoot/Appearance.cs" "$PSScriptRoot/Forge.cs"
+ dotnet $csc /noconfig /nostdlib /langversion:latest /target:library /nologo "/out:$out/Assemblies/FolkStudy.dll" @refs "$PSScriptRoot/../StudyEyeFit.cs" "$PSScriptRoot/Probe.cs" "$PSScriptRoot/Appearance.cs" "$PSScriptRoot/Forge.cs"
 if($LASTEXITCODE){throw "compile" }

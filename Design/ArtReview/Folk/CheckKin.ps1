@@ -26,6 +26,9 @@ foreach($folder in $Static,$NL,$Unagi){
     if($notes -match "^silhouette $($ids[14]) "){throw 'Child control changed'}
     if($folder -eq $Static){
         if($notes -match '^portrait '){throw 'Unexpected controller in static run'}
+        foreach($view in 0..2){
+            if(!(Test-Path "$folder/implant$view.png")){throw "Missing bionic eye view $view in $folder"}
+        }
     }elseif(!($notes -match "^portrait $($ids[10]) RGBA\(0\.780, 0\.870, 0\.940,")){throw 'Missing silver eye tint'}
     foreach($frame in (0..15|ForEach-Object {"pose$_"}) + (0..7|ForEach-Object {"map$_"})){
         if(!(Test-Path "$folder/$frame.png")){throw "Missing $frame in $folder"}
