@@ -338,6 +338,7 @@ public sealed partial class GameProbe
         IntVec3 Spot()=>GenRadial.RadialCellsAround(map.mapPawns.FreeColonistsSpawned.First().Position,40,true)
             .First(c=>c.InBounds(map)&&c.Standable(map)&&!c.Fogged(map)&&c.GetFirstPawn(map)==null);
         if(GenCommandLine.CommandLineArgPassed("rrallied")){AlliedChecks(reload,map,Spot,check);return;}
+        check(SetupControls.NativeLineages && AncestryGeneration.Families.Length==9,"Nine native families enabled");
         if(!reload){
             var people=new List<Pawn>();
             foreach(string id in ancestries){
@@ -379,6 +380,14 @@ public sealed partial class GameProbe
             var o=RimDndMod.Settings;
             bool before=o.ancestryFactions;
             try{
+                var colony=Current.Game.GetComponent<SetupControls>();
+                colony.nativeLineages=false;
+                try{
+                    check(AncestryGeneration.Choose(request,baseline,0)==baseline &&
+                        !people[0].GetComp<OriginComp>().HasHeritage("Human") &&
+                        !people[1].GetComp<OriginComp>().HasHeritage("Dwarf") &&
+                        people[1].genes.Xenotype==Def("Dwarf"),"Colony opt-out retains genes without native powers or extra rolls");
+                }finally{colony.nativeLineages=true;}
                 var draft=o.Copy();
                 var elf=AncestryGeneration.Families.Single(f=>f.native==Def("Elf"));
                 var original=o.Copy();

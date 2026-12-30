@@ -46,7 +46,7 @@ foreach($id in $chapters){
 "PASS $($chapters.Count) bilingual guide chapters"
 $known=[Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
 foreach($key in $english.Keys){[void]$known.Add($key)}
-foreach($module in Get-ChildItem "$root/Addons" -Directory){
+foreach($module in @((Get-Item "$root/Biotech/Ancestries")) + @(Get-ChildItem "$root/Addons" -Directory)){
     $folder=Join-Path $module.FullName 'Languages'
     if(!(Test-Path "$folder/English/Keyed")){continue}
     $en=Read-LanguageMap "$folder/English/Keyed"

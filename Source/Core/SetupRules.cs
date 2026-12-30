@@ -13,6 +13,12 @@ public sealed class SetupControls : GameComponent
 {
     public SetupControls(Game game){}
     bool hazardEra,bodyHealth;
+    internal bool nativeLineages;
+    bool lineageRuleLoaded;
+    static bool HadAncestries=>ScribeMetaHeaderUtility.loadedModIdsList?.Contains(Ancestry.LegacyPackage,StringComparer.OrdinalIgnoreCase)==true;
+    internal static bool NativeLineages=>Heritage.NativeEnabled &&
+        (Current.Game?.GetComponent<SetupControls>() is {lineageRuleLoaded:true} colony
+            ? colony.nativeLineages : RimDndMod.Settings?.newColonyLineages!=false);
     internal static bool BodyHealth=>Current.Game?.GetComponent<SetupControls>()?.bodyHealth==true;
     internal void SyncBodies(){
         if(!bodyHealth)return;
@@ -21,13 +27,24 @@ public sealed class SetupControls : GameComponent
     }
     internal static bool HazardsEnabled=>RimDndMod.Settings?.legacySaves==true ||
         Current.Game?.GetComponent<SetupControls>()?.hazardEra==true;
-    public override void LoadedGame(){SyncBodies();OriginComp.ApplySlaveRule();}
+    public override void LoadedGame(){
+        // Colonies from before SetupControls have no component node to deserialize.
+        if(!lineageRuleLoaded)nativeLineages=HadAncestries;
+        lineageRuleLoaded=true;
+        SyncBodies();
+        OriginComp.ApplySlaveRule();
+    }
     public override void StartedNewGame(){
+        lineageRuleLoaded=true;
+        nativeLineages=RimDndMod.Settings.newColonyLineages;
         hazardEra=true;
         bodyHealth=RimDndMod.Settings?.newColonyHealth==true;
         SyncBodies();
     }
     public override void ExposeData(){
+        // Always write the choice. After the first upgrade the old package ID can disappear.
+        if(Scribe.mode==LoadSaveMode.LoadingVars)lineageRuleLoaded=true;
+        Scribe_Values.Look(ref nativeLineages,"rrNativeLineages",HadAncestries,forceSave:true);
         Scribe_Values.Look(ref hazardEra,"rrHazardEra",false);
         Scribe_Values.Look(ref bodyHealth,"rrBodyHealth",false);
     }
@@ -180,7 +197,8 @@ internal sealed class RulesPanel
         GUI.color=Gold;
         Widgets.Label(new Rect(rect.x,rect.y,rect.width,36),DisplayText.Get("RimRealms   ·   World rules"));
         GUI.color=style.Muted;Text.Font=GameFont.Small;
-        Widgets.Label(new Rect(rect.x,rect.y+36,rect.width,27),DisplayText.Get(tab==2?"Combat options are global. The health model is fixed when a colony starts.":"Applies to all colonies. Existing scores and confirmed choices are preserved."));
+        Widgets.Label(new Rect(rect.x,rect.y+36,rect.width,27),tab==1 && Heritage.NativeEnabled && Current.ProgramState==ProgramState.Playing ?
+            "RR_ColonyScope".Translate().ToString():DisplayText.Get(tab==2?"Combat options are global. The health model is fixed when a colony starts.":"Applies to all colonies. Existing scores and confirmed choices are preserved."));
         GUI.color=Color.white;
         ClassWindow.OverviewRule(rect.x,rect.y+70,rect.width);
         float col=rect.width/Tabs.Length;
@@ -253,7 +271,11 @@ internal sealed class RulesPanel
                     WorldMode.Neutral=>"Display six 10s and suspend score editing and attribute effects. Stored rolls are preserved.",
                     WorldMode.ClassesOnly=>"Only classed pawns use attribute effects. You can still prepare a recruit’s scores before choosing a class.",
                     _=>"All eligible pawns use six attributes. Humanlike pawns also gain backstory bonuses."});
-                if(ModsConfig.BiotechActive && ModsConfig.IsActive("rimrealms.ancestors")){
+                if(Translator.TryTranslate("RR_AncestriesMigration",out var migration))Note(migration);
+                if(Heritage.NativeEnabled){
+                    if(Current.ProgramState==ProgramState.Playing && o==RimDndMod.Settings && Current.Game.GetComponent<SetupControls>() is {} colony)
+                        Toggle("RRHelp_nativeLineages","RR_ColonyLineages".Translate(),ref colony.nativeLineages);
+                    Toggle("RRHelp_nativeLineages","RR_NewLineages".Translate(),ref o.newColonyLineages);
                     Toggle("RRHelp_ancestryFactions","Include ancestries in factions",ref o.ancestryFactions);
                     Note("RR_Module_AncestryHelp".Translate());
                     if(o.ancestryFactions && Sources("RRHelp_ancestrySources","RR_Module_AncestrySources",ref showAncestries)){

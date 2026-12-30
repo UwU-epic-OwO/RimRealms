@@ -4,5 +4,6 @@
     <li>/</li>
     <li IfModNotActive="ludeon.rimworld.biotech">WithoutBiotech</li>
     <li IfModActive="ludeon.rimworld.biotech">Biotech</li>
+    <li IfModActive="ludeon.rimworld.biotech">Biotech/Ancestries</li>
   </v1.7>
 </loadFolders>

@@ -1,7 +1,7 @@
 # Original directional head attachments. Coordinates use a 128-unit head canvas.
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Drawing
-$root=Join-Path $PSScriptRoot '../Addons/RimRealmsAncestors/Textures/RimRealms/Ancestries'
+$root=Join-Path $PSScriptRoot '../Biotech/Ancestries/Textures/RimRealms/Ancestries'
 New-Item -ItemType Directory -Force -Path $root | Out-Null
 function Draw-CrestShape([string]$color,[double[]]$coords,[float]$edge=0) {
     $points=for($i=0;$i -lt $coords.Length;$i+=2){

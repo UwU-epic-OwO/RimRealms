@@ -1899,7 +1899,7 @@
   <RRText_Incapable_of_violence_328d67bd7>无法使用暴力。</RRText_Incapable_of_violence_328d67bd7>
   <RRText_Incendiary_Cloud_e80657072>焚云术</RRText_Incendiary_Cloud_e80657072>
   <RRText_Include_a_mobile_colonist_2ffa41e18>包含一名可移动的殖民者来带领远行队。</RRText_Include_a_mobile_colonist_2ffa41e18>
-  <RRText_Include_ancestries_in_factions_69ae1b423>在派系中包含血统</RRText_Include_ancestries_in_factions_69ae1b423>
+  <RRText_Include_ancestries_in_factions_69ae1b423>为启用血统的殖民地生成派系族裔</RRText_Include_ancestries_in_factions_69ae1b423>
   <RRText_Include_the_caster_in_2975d3ebd>载荷中须包含施法者。</RRText_Include_the_caster_in_2975d3ebd>
   <RRText_Includes_ability_and_any_7f72bccd3>包含属性值和任何专长加值。</RRText_Includes_ability_and_any_7f72bccd3>
   <RRText_Includes_the_proficiency_bonus_ac1fd1b5a>包含熟练项加值。</RRText_Includes_the_proficiency_bonus_ac1fd1b5a>
@@ -2982,7 +2982,7 @@
   <RRText_Retry_a_save_missed_4231132a2>重试一次差至多3 / 6 / 任意点数而未通过的豁免检定。</RRText_Retry_a_save_missed_4231132a2>
   <RRText_Retry_interval_0_s_bc02a28c0>重试间隔   {0} 秒</RRText_Retry_interval_0_s_bc02a28c0>
   <RRText_Return_all_freely_allocated_326265b01>确认后，将所有自由分配的点数返还至属性面板。</RRText_Return_all_freely_allocated_326265b01>
-  <RRText_Return_an_ally_who_ee9b72bcc>令十天内死亡的友方角色复生，保留植入物并重建缺失的天然部位。记忆和人际关系不变。启用血统模块后，未经改造的基准人和本模组原生族裔可以选择随机转生为其他族裔。其他角色保留基因。</RRText_Return_an_ally_who_ee9b72bcc>
+  <RRText_Return_an_ally_who_ee9b72bcc>令十天内死亡的友方角色复生，保留植入物并重建缺失的天然部位。记忆和人际关系不变。启用生物科技和本殖民地的血统能力后，未经改造的基准人和本模组原生族裔可以选择随机转生为其他族裔。其他角色保留基因。</RRText_Return_an_ally_who_ee9b72bcc>
   <RRText_Return_fire_after_20_0b232432a>受到20 / 10 / 任意伤害后还击。</RRText_Return_fire_after_20_0b232432a>
   <RRText_Return_to_the_same_23d26de3b>请先返回同一地图</RRText_Return_to_the_same_23d26de3b>
   <RRText_Return_to_your_own_d3a896432>返回自己的身体。已消耗的资源不会恢复。</RRText_Return_to_your_own_d3a896432>

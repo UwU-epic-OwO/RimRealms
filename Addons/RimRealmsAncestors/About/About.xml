@@ -6,25 +6,15 @@
   <supportedVersions><li>1.7</li></supportedVersions>
   <modDependencies>
     <li>
-      <packageId>ludeon.rimworld.biotech</packageId>
-      <displayName>Biotech</displayName>
-      <downloadUrl>https://store.steampowered.com/app/1826140/</downloadUrl>
-    </li>
-    <li>
       <packageId>rimdnd.attributes</packageId>
       <displayName>RimRealms – Dungeons &amp; Drop Pods</displayName>
       <downloadUrl>https://github.com/UwU-epic-OwO/RimRealms</downloadUrl>
     </li>
   </modDependencies>
   <loadAfter>
-    <li>ludeon.rimworld.biotech</li>
     <li>rimdnd.attributes</li>
   </loadAfter>
-  <description>Choose from nine inheritable xenotypes alongside vanilla human Baseliners. Meet aasimar, dragonborn, dwarves, elves, gnomes, goliaths, halflings, orcs and tieflings in the starting colonist menu and among pirates, outlanders and tribes. You can disable faction generation under World rules.
+  <description>Compatibility only. Update RimRealms Core before loading your colony. Core now includes Ancestries when Biotech is active. This item keeps the old package ID for existing mod lists. Keep Biotech enabled for saves with these genes.
 
-Choose a lineage under Attributes → Ancestry. Mixed families can follow one tradition while retaining the genes inherited from both parents. Use the ability trays for active powers.
-
-Load after RimRealms. By default, Joe’s DnD Xenotypes handles the families it supplies. World rules let you choose a source for each family in RimRealms faction rolls. Keep this add-on active for saves that use its genes.
-
-Original RimRealms contributions are licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). RimWorld and Biotech belong to Ludeon Studios. This unofficial mod is not endorsed by Ludeon Studios.</description>
+仅用于兼容旧模组列表。请先更新 RimRealms 核心再读取存档。启用生物科技后，核心已包含族裔。使用这些基因的存档仍需启用生物科技。</description>
 </ModMetaData>

@@ -58,7 +58,9 @@ These features are in the development build. Check the [published downloads](htt
 
 Combat Extended support is experimental. The [appearance mods in the trailer](Design/Trailer/Credits.md) are optional.
 
-The [latest GitHub release](https://github.com/UwU-epic-OwO/RimRealms/releases/latest) includes Core and two optional downloads. [Ancestries](Guides/Ancestries.md) adds playable lineages and mixed heritage with Biotech. [Bestiary](Guides/Bestiary.md) adds monsters, dragons and expeditions.
+In the development build, Core includes [Ancestries](Guides/Ancestries.md) with Biotech. Keep Biotech enabled for saves with ancestry genes. Back up your colony, update Core and disable the old Ancestries download. Keep the current mod list if RimWorld offers to restore the old one. Colonies that used the add-on keep lineages enabled. Other existing colonies can opt in under **Mod settings → RimRealms → World & creatures**.
+
+The two downloads are Core and optional Bestiary. [Bestiary](Guides/Bestiary.md) adds monsters, dragons and expeditions.
 
 [Guild contracts and magic items](Guides/Guild.md) · [Raid casters and field medicine](Guides/Combat.md#hostile-adventurers) · [Tiny Hut](Guides/Travel.md#tiny-hut)
 

@@ -430,7 +430,7 @@ public sealed class ClassPart : StatPart
             c.guidanceUntil>GenTicks.TicksGame && RimDndMod.Included(pawn)?1.25:1;
         notes?.Multiply("Guidance",guidance);
         guidance=c.PersonalStatFactor(stat,guidance,notes);
-        if(Heritage.Enabled && pawn.def==ThingDefOf.Human){
+        if(Heritage.NativeEnabled && pawn.def==ThingDefOf.Human){
             double folk=c.FolkFactor(stat),giant=c.GiantFactor(stat),joe=c.JoeFactor(stat);
             guidance*=folk*giant*joe;
             notes?.Multiply("Ancestry",folk);

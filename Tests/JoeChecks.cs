@@ -8,12 +8,10 @@ public sealed partial class OriginComp
 {
     internal void JoeChecks(bool reload,Action<bool,string> check,Action<string> log){
         var map=Caster.Map;
-        if(!ModsConfig.IsActive("rimrealms.ancestors")){
-            check(Heritage.Enabled && !Heritage.NativeEnabled && DefDatabase<GeneDef>.GetNamedSilentFail("RR_Stocky")==null,
-                "Core enables Joe's powers without installing native ancestry genes");
-            if(Caster.genes?.Xenotype==XenotypeDefOf.Baseliner && familyOrigins?.Count is not >0)
-                check(!HasHeritage("Human"),"Provider compatibility leaves vanilla baseliners unchanged");
-        }
+        check(Heritage.NativeEnabled && Ancestry.Native(DefDatabase<GeneDef>.GetNamed("RR_Stocky")),
+            "Core supplies native genes alongside Joe's xenotypes");
+        if(!SetupControls.NativeLineages && Caster.genes?.Xenotype==XenotypeDefOf.Baseliner && familyOrigins?.Count is not >0)
+            check(!HasHeritage("Human"),"Provider compatibility leaves vanilla baseliners unchanged");
         if(!ModsConfig.IsActive("rimrealms.bestiary") && ModsConfig.IsActive("DankPyon.Medieval.Overhaul")){
             foreach(var (id,tag) in new[]{("AncientTroll",CreatureType.Giant),("RusticMimic",CreatureType.Monstrosity),("RoyalMimic",CreatureType.Monstrosity)}){
                 var def=ThingDef.Named("DankPyon_"+id);
@@ -26,7 +24,7 @@ public sealed partial class OriginComp
             var x=DefDatabase<XenotypeDef>.GetNamed("Joe_"+kind+"_Xeno");
             if(reload)return map.mapPawns.FreeColonistsSpawned.First(p=>p.genes?.Xenotype==x);
             var p=PawnGenerator.GeneratePawn(new PawnGenerationRequest(hostile?PawnKindDefOf.Pirate:PawnKindDefOf.Colonist,
-                hostile?Faction.OfPirates:Faction.OfPlayer,tile:map.Tile,forceGenerateNewPawn:true,canGeneratePawnRelations:false,
+                hostile?(Faction.OfPirates??Find.FactionManager.AllFactions.First(f=>f.def.humanlikeFaction && f.HostileTo(Faction.OfPlayer))):Faction.OfPlayer,tile:map.Tile,forceGenerateNewPawn:true,canGeneratePawnRelations:false,
                 fixedBiologicalAge:26,allowPregnant:false,forcedXenotype:x));
             var spot=GenRadial.RadialCellsAround(Caster.Position,7,false).First(c=>c.InBounds(map)&&c.Standable(map)&&!c.Fogged(map)&&c.GetFirstPawn(map)==null&&GenSight.LineOfSight(Caster.Position,c,map,true));
             GenSpawn.Spawn(p,spot,map);
@@ -80,6 +78,7 @@ public sealed partial class OriginComp
         Make("Warforged",true);
         check(!ReviewArea("turnDead").Any() && !ReviewUse("turnDead"),"Turning excludes allied undead and enemy Warforged");
         var enemy=Make("Undead",true);
+        check(enemy.HostileTo(Caster) && !enemy.Downed && InSight(Caster,enemy,8),"Hostile undead in sight and in range");
         check(ReviewArea("turnDead").SequenceEqual(new[]{enemy}),"Turn targets hostile undead");
         for(int i=0;i<32 && !enemy.GetComp<OriginComp>().Controlled(Condition.Stunned);i++){
             devotionLock=0;

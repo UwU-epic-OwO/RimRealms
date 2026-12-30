@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <RRHelp_mode>“全体生物”让所有符合条件的角色和动物都受到属性影响。“中立”将六项属性都显示为10，暂停编辑和属性效果，并保留已掷出的数值。“仅限有职业者”让属性在角色获得职业等级后才生效，你仍可提前为新成员分配属性。</RRHelp_mode>
-  <RRHelp_ancestryFactions>海盗、外来者或部落派系生成符合条件的成年基准人时，RimRealms 有20%的概率尝试从已启用的族裔中抽取一种。已有角色和指定异种类型的角色不受影响。关闭后，其他模组的派系生成规则仍然生效。</RRHelp_ancestryFactions>
+  <RRHelp_ancestryFactions>启用血统的殖民地中，海盗、外来者或部落派系生成符合条件的成年基准人时，RimRealms 有20%的概率尝试从已启用的族裔中抽取一种。已有角色和指定异种类型的角色不受影响。关闭后，其他模组的派系生成规则仍然生效。</RRHelp_ancestryFactions>
   <RRHelp_ancestrySources>展开列表，可为派系成员的每种族裔选择来源模组。RimRealms 先抽取族裔，再从中抽取具体变种，因此增加变种不会提高该族裔的出现率。</RRHelp_ancestrySources>
   <RRHelp_ancestryChoice>“自动”将已有兼容模组提供的族裔交给该模组的派系规则处理，其余族裔使用 RimRealms 版本。“RimRealms”只用本模组版本，“仅外部”只用其他模组的兼容变种，找不到时跳过该族裔。“两者”会从所有可用版本中抽取。“关闭”仅将该族裔移出 RimRealms 的派系抽取范围。</RRHelp_ancestryChoice>
   <RRSlaveClasses>允许殖民地奴隶拥有职业</RRSlaveClasses>
@@ -28,4 +28,8 @@
   <RRHelp_excluded>输入要排除在属性效果之外的种族内部名称（ThingDef），用英文逗号分隔。例如，输入 Human, Bear_Grizzly 可排除人类和灰熊。名称不区分大小写，逗号两侧的空格会被忽略。</RRHelp_excluded>
   <RR_ClassWealth>职业身价 ×</RR_ClassWealth>
   <RR_HostileRankBlocked>此法术超出敌方可用的最高环阶。</RR_HostileRankBlocked>
+  <RR_ColonyLineages>在当前殖民地启用 RimRealms 血统能力</RR_ColonyLineages>
+  <RR_NewLineages>在新殖民地默认启用 RimRealms 血统能力</RR_NewLineages>
+  <RR_ColonyScope>血统开关随存档保存。派系设置适用于所有已启用血统的殖民地。</RR_ColonyScope>
+  <RRHelp_nativeLineages>控制基准人和 RimRealms 异种的血统能力、随机转生与额外派系抽取。关闭后保留异种、基因、已选血统以及混血和其他模组的传承。旧版未启用族裔扩展的殖民地默认关闭。</RRHelp_nativeLineages>
 </LanguageData>

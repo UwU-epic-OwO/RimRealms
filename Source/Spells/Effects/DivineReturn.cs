@@ -93,7 +93,7 @@ public sealed partial class OriginComp
     // Negative values are never hediff IDs. The existing approach job and warmup both save remedy.
     const int NewAncestry=-2;
     internal static IEnumerable<XenotypeDef> RebirthOptions(Pawn p){
-        if(!Heritage.NativeEnabled || p?.def!=ThingDefOf.Human || p.genes is not { } g ||
+        if(!SetupControls.NativeLineages || p?.def!=ThingDefOf.Human || p.genes is not { } g ||
             g.hybrid || g.UniqueXenotype || g.Xenogenes.Count!=0 || p.GetComp<OriginComp>() is not OriginComp c ||
             c.familyOrigins?.Count>0 || c.HasForm)yield break;
         var old=g.Xenotype;

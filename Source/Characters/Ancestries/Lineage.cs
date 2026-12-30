@@ -26,16 +26,15 @@ public sealed partial class OriginComp
     internal bool ExternalHeritage=>Caster.genes?.Xenotype?.modContentPack?.PackageIdPlayerFacing
         ?.Equals("JoeOwnage.5eXenos",StringComparison.OrdinalIgnoreCase)==true;
     bool HeritageBody=>RimDndMod.Included(Caster) && (AlliedFolk.ForPawn(Caster)!=null ||
-        ModsConfig.BiotechActive && Heritage.Enabled && Caster.def==ThingDefOf.Human &&
-        Caster.genes!=null && (Heritage.NativeEnabled || familyOrigins?.Count>0 || ExternalHeritage));
+        Heritage.NativeEnabled && Caster.def==ThingDefOf.Human &&
+        Caster.genes!=null && (SetupControls.NativeLineages || familyOrigins?.Count>0 || ExternalHeritage));
     string NativeFamily{
         get{
             if(!HeritageBody)return null;
             var genes=Caster.genes;
             if(genes.Xenotype==XenotypeDefOf.Baseliner)
                 return !genes.UniqueXenotype && !genes.hybrid?"Human":null;
-            if(!ExternalHeritage && !string.Equals(genes.Xenotype?.modContentPack?.PackageIdPlayerFacing,
-                "rimrealms.ancestors",StringComparison.OrdinalIgnoreCase))return null;
+            if(!ExternalHeritage && !Ancestry.Native(genes.Xenotype))return null;
             return Ancestry.Mapped(genes.Xenotype);
         }
     }

@@ -6,7 +6,7 @@ Run on RimWorld 1.7.5041 with Harmony and a disposable copy of Core built with `
 
 Use `-rrheritage -rrallied -rrcinder` with 3421959154. Repeat with neither, either and both of HAR (839005762) and Biotech. Reload HeritageCheck across languages. Core matches BreadMo.Cinders by the Alien_Cinder race, Cinder_Xenotype or, on a Human without Biotech, both provider-owned tentacles and regeneration. A trailer animal, isolated genes and copied labels give no powers.
 
-The Attributes → Ancestry and Martial paths apply with Core and Cinders alone. Fleet Mechanic adds 15% general labor speed. Polymer Stride gives 25% more movement speed and 75% shorter staggers for eight seconds. Each use recharges separately after 24 colony hours. The provider keeps healing, revival and body management. The Ancestries guide chapter still requires the optional RimRealms module.
+The Attributes → Ancestry and Martial paths apply with Core and Cinders alone. Fleet Mechanic adds 15% general labor speed. Polymer Stride gives 25% more movement speed and 75% shorter staggers for eight seconds. Each use recharges separately after 24 colony hours. The provider keeps healing, revival and body management. The Ancestries chapter appears with Biotech. Cinders powers remain independent of the native lineage switch.
 
 For automatic activation, run `-rrcinderauto` on creation. Against a visible pirate between six and nine cells, Cautious waited and Balanced triggered once. The probe calls the automatic decision directly. It checks effect expiry at tick 480, duplicate activation and the saved policy. The periodic scan and mixed-parent inheritance remain outside this test.
 

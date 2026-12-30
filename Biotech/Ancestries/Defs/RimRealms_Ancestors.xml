@@ -71,21 +71,21 @@
 
   <RimDND.CreatureProfileDef>
     <defName>RR_Profile_RR_Dragonborn</defName>
-    <packageId>rimrealms.ancestors</packageId>
+    <packageId>rimdnd.attributes</packageId>
     <xenotype>RR_Dragonborn</xenotype>
     <concept>Dragonborn</concept>
     <types>Humanoid</types>
   </RimDND.CreatureProfileDef>
   <RimDND.CreatureProfileDef>
     <defName>RR_Profile_RR_Tiefling</defName>
-    <packageId>rimrealms.ancestors</packageId>
+    <packageId>rimdnd.attributes</packageId>
     <xenotype>RR_Tiefling</xenotype>
     <concept>Tiefling</concept>
     <types>Humanoid</types>
   </RimDND.CreatureProfileDef>
   <RimDND.CreatureProfileDef>
     <defName>RR_Profile_RR_Elf</defName>
-    <packageId>rimrealms.ancestors</packageId>
+    <packageId>rimdnd.attributes</packageId>
     <xenotype>RR_Elf</xenotype>
     <concept>Elf</concept>
     <types>Humanoid</types>

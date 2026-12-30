@@ -41,14 +41,14 @@
 
   <RimDND.CreatureProfileDef>
     <defName>RR_Profile_RR_Aasimar</defName>
-    <packageId>rimrealms.ancestors</packageId>
+    <packageId>rimdnd.attributes</packageId>
     <xenotype>RR_Aasimar</xenotype>
     <concept>Aasimar</concept>
     <types>Humanoid</types>
   </RimDND.CreatureProfileDef>
   <RimDND.CreatureProfileDef>
     <defName>RR_Profile_RR_Goliath</defName>
-    <packageId>rimrealms.ancestors</packageId>
+    <packageId>rimdnd.attributes</packageId>
     <xenotype>RR_Goliath</xenotype>
     <concept>Goliath</concept>
     <types>Humanoid</types>

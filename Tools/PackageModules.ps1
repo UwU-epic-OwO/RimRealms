@@ -7,7 +7,7 @@ $root=Split-Path $PSScriptRoot
 & "$root/Tests/Localization.ps1"
 & "$root/Tests/Modules.ps1"
 New-Item -ItemType Directory -Path $Destination -Force | Out-Null
-foreach($module in 'RimRealms','RimRealmsAncestors','RimRealmsBestiary'){
+foreach($module in 'RimRealms','RimRealmsBestiary'){
     $core=$module -eq 'RimRealms'
     $source=if($core){$root}else{Join-Path $root "Addons/$module"}
     $paths=@('About/About.xml','About/Preview.png','Defs','Textures','Languages')

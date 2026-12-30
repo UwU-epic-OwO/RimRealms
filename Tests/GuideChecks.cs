@@ -12,6 +12,12 @@ public sealed class GuideChecks : GameComponent
 {
     public GuideChecks(Game game) {}
     int frame;
+    sealed class WorldRules : Window {
+        readonly RulesPanel panel=new();
+        public override Vector2 InitialSize=>new(830,560);
+        public WorldRules()=>HarmonyLib.AccessTools.Field(typeof(RulesPanel),"tab").SetValue(panel,1);
+        public override void DoWindowContents(Rect rect)=>panel.Draw(rect,RimDndMod.Settings);
+    }
     public override void GameComponentUpdate()
     {
         if(!GenCommandLine.CommandLineArgPassed("rrguide") || Current.ProgramState!=ProgramState.Playing) return;
@@ -35,6 +41,8 @@ public sealed class GuideChecks : GameComponent
                     if(body.Split('\n').Length!=6 || body.StartsWith("RR_")) throw new Exception(id);
                 }
                 Report(def.label);
+                if(LanguageDatabase.activeLanguage.loadErrors is {Count:>0} errors)
+                    File.WriteAllLines(Path.Combine(dir,"guide-translations.txt"),errors);
                 Find.MainTabsRoot.SetCurrentTab(def);
             }
             if(frame==16) Shot("Guide");
@@ -61,7 +69,26 @@ public sealed class GuideChecks : GameComponent
             if(frame>=90){
                 var chapters=new[]{"Contracts","Repeats","FieldJobs","Dungeons","Finds","Caverns","Runes","Tools","Relations","Ancestry","Beasts","Defense","Colony","Industry","Tuning","Service","Auto","Classes","Scores","Aim","Delegate","Combat"};
                 int index=(frame-90)/10;
-                if(index==chapters.Length){Report("PASS"); Application.Quit();return;}
+                if(index>=chapters.Length){
+                    if(frame==90+10*chapters.Length){
+                        if(GenCommandLine.CommandLineArgPassed("rrbridge") &&
+                            (!Translator.TryTranslate("RR_AncestriesMigration",out var notice) ||
+                            !notice.ToString().Contains(zh?"旧版族裔扩展":"old Ancestries add-on")))
+                            throw new Exception("Missing migration notice");
+                        Find.MainTabsRoot.EscapeCurrentTab();
+                        Find.WindowStack.Add(new WorldRules());
+                        Report("Native lineages="+SetupControls.NativeLineages+" families="+AncestryGeneration.Families.Length);
+                        if(GenCommandLine.CommandLineArgPassed("rrlegacycore") && SetupControls.NativeLineages)
+                            throw new Exception("Unexpected extra rolls in a legacy colony");
+                        if(AncestryGeneration.Families.Length!=(ModsConfig.BiotechActive?9:0) ||
+                           (DefDatabase<GeneDef>.GetNamedSilentFail("RR_Stocky")!=null)!=ModsConfig.BiotechActive)
+                            throw new Exception("Unexpected ancestry content");
+                        if(GenCommandLine.CommandLineArgPassed("rrsaveguide"))GameDataSaveLoader.SaveGame("GuideMigration");
+                    }
+                    if(frame==96+10*chapters.Length)Shot("WorldRules");
+                    if(frame==99+10*chapters.Length){Report("PASS"); Application.Quit();}
+                    return;
+                }
                 string id=chapters[index];
                 if(frame%10==0){
                     string name=("RR_Guide_"+id).Translate();
@@ -71,7 +98,7 @@ public sealed class GuideChecks : GameComponent
                         id=="Scores"?(zh?"悬停在属性上":"Hover over an ability during"):
                         id=="Aim"?(zh?"打断瞄准":"interrupt aiming"):name);
                     bool installed=id switch{
-                        "Ancestry"=>ModsConfig.IsActive("rimrealms.ancestors"),
+                        "Ancestry"=>ModsConfig.BiotechActive,
                         "Beasts"=>ModsConfig.IsActive("rimrealms.bestiary"),
                         "Auto" or "Classes" or "Aim" or "Scores" or "Delegate" or "Combat"=>true,
                         _=>DefDatabase<ThingDef>.GetNamedSilentFail("RR_NoticeBoard")!=null

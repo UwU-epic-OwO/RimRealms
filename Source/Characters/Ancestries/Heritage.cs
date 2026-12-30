@@ -16,31 +16,25 @@ public sealed partial class OriginComp
 [StaticConstructorOnStartup]
 internal static class Heritage
 {
-    // A provider can supply a playable lineage without installing our xenotypes.
-    internal static readonly bool NativeEnabled=ModsConfig.BiotechActive && ModsConfig.IsActive("rimrealms.ancestors");
-    // During LoadingVars the gene tracker may not yet exist. Read the saved
-    // policy and charge fields before deciding which powers the pawn owns.
-    internal static readonly bool Enabled=NativeEnabled || ModsConfig.BiotechActive &&
-        (ModsConfig.IsActive("JoeOwnage.5eXenos") || ModsConfig.IsActive("FS.ReviaRaceBiotech"));
-    internal static readonly bool HumanPowers=Enabled || ModsConfig.IsActive("BreadMo.Cinders");
+    // Keep biology and serialization available even when lineage powers are disabled.
+    internal static readonly bool NativeEnabled=ModsConfig.BiotechActive;
+    internal static readonly bool HumanPowers=NativeEnabled || ModsConfig.IsActive("BreadMo.Cinders");
     static readonly Dictionary<GeneDef,Vector3> builds=new();
     static Heritage(){
-        if(!ModsConfig.BiotechActive)return;
-        if(NativeEnabled){
-            foreach(var stat in new[]{StatDefOf.ComfyTemperatureMin,StatDefOf.ComfyTemperatureMax}){
-                stat.parts=stat.parts==null?new():new(stat.parts);
-                stat.parts.Add(new ScaleClimatePart{parentStat=stat});
-            }
-            void Build(string name,float width,float height){
-                if(DefDatabase<GeneDef>.GetNamedSilentFail(name) is GeneDef g)builds[g]=new Vector3(width,1,height);
-            }
-            Build("RR_Small",.79f,.73f);
-            Build("RR_Stocky",1.02f,.85f);
-            Build("RR_Burly",1.06f,1.06f);
-            Build("RR_Tall",1.16f,1.22f);
+        if(!NativeEnabled)return;
+        foreach(var stat in new[]{StatDefOf.ComfyTemperatureMin,StatDefOf.ComfyTemperatureMax}){
+            stat.parts=stat.parts==null?new():new(stat.parts);
+            stat.parts.Add(new ScaleClimatePart{parentStat=stat});
         }
+        void Build(string name,float width,float height){
+            if(DefDatabase<GeneDef>.GetNamedSilentFail(name) is GeneDef g)builds[g]=new Vector3(width,1,height);
+        }
+        Build("RR_Small",.79f,.73f);
+        Build("RR_Stocky",1.02f,.85f);
+        Build("RR_Burly",1.06f,1.06f);
+        Build("RR_Tall",1.16f,1.22f);
         var h=new Harmony("rimrealms.heritage");
-        if(NativeEnabled)Longevity.Install(h);
+        Longevity.Install(h);
         h.Patch(AccessTools.Method(typeof(PregnancyUtility),"ApplyBirthOutcome"),
             postfix:new HarmonyMethod(typeof(Heritage),nameof(Born)));
     }

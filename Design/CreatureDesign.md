@@ -48,7 +48,7 @@ Keep Humanoid, Dragon, Undead and other game types distinct from vanilla humanli
 ## Provider contracts
 
 - **Core** provides a data definition, runtime resolver, spell and combat queries, and an inspection panel showing the source of each answer. It ships fallbacks for vanilla creatures and consumes existing form, summon and resistance data.
-- **Ancestries** supplies playable populations, genes where Biotech is available and any unusual anatomy. Keep powers and inherited traits distinct. A supported external ancestry can supply the body and genes while Core supplies class rules.
+- **Core with Biotech** supplies playable populations, genes where Biotech is available and any unusual anatomy. Keep powers and inherited traits distinct. A supported external ancestry can supply the body and genes while Core supplies class rules.
 - **Bestiary** supplies creatures, art, ecology and innate powers. A creature can appear without a faction, quest or class. Ownership of an animal, its training and its AI remain independent of species.
 - **Future encounters** should request a creature by role and capabilities from installed providers. Encounters must declare a fallback or stay out of the pool when required content is absent.
 - **Adapters** attach optional metadata to existing definitions. Prefer conditional XML keyed by package ID and exact definition names. Use code only for behavior XML cannot express. Do not clone external pawns, redistribute assets or require an external pack for Core startup.

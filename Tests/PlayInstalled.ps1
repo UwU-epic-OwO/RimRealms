@@ -42,7 +42,6 @@ if($available.ContainsKey('rimdnd.attributes')){
 }
 if($WithVEF -or $installedDeps -contains $vefId){$ids+=$vefId}
 $ids+='rimdnd.attributes'
-if($Profile -in 'Ancestries','Both'){$ids+='rimrealms.ancestors'}
 if($Profile -in 'Bestiary','Both'){$ids+='rimrealms.bestiary'}
 foreach($id in $ids){
     if(!$id.StartsWith('ludeon.') -and !$available.ContainsKey($id)){throw "Missing installed mod: $id. No game files were changed."}

@@ -11,7 +11,6 @@ namespace RimDND;
 [StaticConstructorOnStartup]
 internal static class AncestryGeneration
 {
-    const string Module="rimrealms.ancestors";
     const float Share=.20f;
     internal enum Policy { Auto, Native, External, Both, Off }
     internal sealed class Family
@@ -47,11 +46,11 @@ internal static class AncestryGeneration
     static XenotypeDef[][] all=Array.Empty<XenotypeDef[]>(),fighters=Array.Empty<XenotypeDef[]>();
 
     static AncestryGeneration(){
-        if(!ModsConfig.BiotechActive || !ModsConfig.IsActive(Module))return;
+        if(!Heritage.NativeEnabled)return;
         // Joe's supplies its own faction weights. Leave each covered concept
         // to its provider even when several external lineages share a name.
         Families=DefDatabase<XenotypeDef>.AllDefsListForReading
-            .Where(x=>string.Equals(x.modContentPack?.PackageIdPlayerFacing,Module,StringComparison.OrdinalIgnoreCase)
+            .Where(x=>Ancestry.Native(x)
                 && Ancestry.Mapped(x) is string name && name!="Human")
             .OrderBy(x=>x.defName,StringComparer.Ordinal).Select(x=>new Family(x)).ToArray();
         Refresh();
@@ -69,7 +68,7 @@ internal static class AncestryGeneration
     internal static XenotypeDef[] Pool(PawnGenerationRequest request)=>Groups(request).SelectMany(x=>x).ToArray();
 
     static bool Eligible(PawnGenerationRequest request,XenotypeDef original){
-        if(all.Length==0 || original!=XenotypeDefOf.Baseliner || RimDndMod.Settings?.ancestryFactions!=true ||
+        if(!SetupControls.NativeLineages || all.Length==0 || original!=XenotypeDefOf.Baseliner || RimDndMod.Settings?.ancestryFactions!=true ||
             request.Context!=PawnGenerationContext.NonPlayer || request.Faction==null || request.Faction.IsPlayer ||
             request.KindDef?.race!=ThingDefOf.Human || !request.KindDef.useFactionXenotypes ||
             request.KindDef.xenotypeSet!=null || request.ForcedXenotype!=null || request.ForcedCustomXenotype!=null ||

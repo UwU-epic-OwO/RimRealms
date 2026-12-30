@@ -72,7 +72,7 @@ Run `Build.ps1` for the player DLL, `Build.ps1 -Smoke` for the isolated probe an
 
 Run the standalone [workshop and Artificer probes](IndustryChecks.md) with `-rrindustry`. Reload IndustryCheckpoint with `-rrindustry -rrindustryload`.
 
-Run `-rrguide` separately in English and with Chinese preferences plus `-rrchinese`. Check the guild, contract, dungeon, cavern, relation, rune, tool, Arcane crafts and Artificer tuning pages in Core. Repeat with both optional modules for the ancestry and bestiary chapters.
+Run `-rrguide` separately in English and with Chinese preferences plus `-rrchinese`. Check the guild, contract, dungeon, cavern, relation, rune, tool, Arcane crafts and Artificer tuning pages in Core. Repeat with Biotech and Bestiary separately and together for the ancestry and bestiary chapters.
 
 | Switch alongside `-rimdndclass` | Coverage |
 | --- | --- |
@@ -123,7 +123,7 @@ Run `-rrguide` separately in English and with Chinese preferences plus `-rrchine
 | `-rrreview -rrphase` | Walk a drafted Wizard up to a sealed room, reject a blocked and a distant destination, cross twice with Ethereal Step and check the next movement order. Run with and without CE. |
 | `-rrreview -rrtriage` | Set up a drafted Cleric with automation paused. Run the divine healing checks including simultaneous treatment of two wounds. |
 | `-rrreview` with `-rrmindfilm`, `-rrsealfilm`, `-rrriftfilm` or `-rrsoulfilm` | Use a disposable colony for each. Check `Arcana review complete`, sound counts and engine errors. Confirm that a wall stays intact, four lights share a sound, saves change the psychic contact, and the marked colonist returns after death. Add `-rrnocapture` for logs only. |
-| `-rrreview` with `-rrheroclip`, `-rrsummonclip`, `-rrfolkclip` or `-rrshapeclip` | Run each in a separate disposable colony, with and without CE. Enable Biotech and Ancestries for folk, Bestiary for forms. Use `-rrnocapture` for logs only. Check one primary cue, the resolved marks and their retirement. The weapon fixtures inject successful hit callbacks. The last Wild Shape step applies an exact form-depleting hit. |
+| `-rrreview` with `-rrheroclip`, `-rrsummonclip`, `-rrfolkclip` or `-rrshapeclip` | Run each in a separate disposable colony, with and without CE. Enable Biotech and colony lineages for folk, Bestiary for forms. Use `-rrnocapture` for logs only. Check one primary cue, the resolved marks and their retirement. The weapon fixtures inject successful hit callbacks. The last Wild Shape step applies an exact form-depleting hit. |
 | `-rrreview -rrcolonychecks` | Exercise healing, failed cures, prosthetics and resurrection, then undraft for fabrication. Check divination, lighting, walls and boons. |
 | `-rrreview` with `-rrworkfilm`, `-rrmercyfilm` or `-rromensfilm` | Use a separate disposable colony per scene. Match the effect count and release sound to real crops, panels, patients or scan results. Arcane Eye opens a report which the test dismisses to resume time. Add `-rrnocapture` for logs only. |
 | `-rrmagefight` | Observe a level 20 Evoker against a pursuing Rogue and then a line of three turrets and riflemen. Add `-rrfortress` for seven turrets and six level 16 Champion snipers. Count shots and read the trace for releases, interrupts and remaining defenses. |

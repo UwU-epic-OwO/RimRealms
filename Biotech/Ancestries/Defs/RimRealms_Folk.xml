@@ -73,28 +73,28 @@
 
   <RimDND.CreatureProfileDef>
     <defName>RR_Profile_RR_Dwarf</defName>
-    <packageId>rimrealms.ancestors</packageId>
+    <packageId>rimdnd.attributes</packageId>
     <xenotype>RR_Dwarf</xenotype>
     <concept>Dwarf</concept>
     <types>Humanoid</types>
   </RimDND.CreatureProfileDef>
   <RimDND.CreatureProfileDef>
     <defName>RR_Profile_RR_Halfling</defName>
-    <packageId>rimrealms.ancestors</packageId>
+    <packageId>rimdnd.attributes</packageId>
     <xenotype>RR_Halfling</xenotype>
     <concept>Halfling</concept>
     <types>Humanoid</types>
   </RimDND.CreatureProfileDef>
   <RimDND.CreatureProfileDef>
     <defName>RR_Profile_RR_Gnome</defName>
-    <packageId>rimrealms.ancestors</packageId>
+    <packageId>rimdnd.attributes</packageId>
     <xenotype>RR_Gnome</xenotype>
     <concept>Gnome</concept>
     <types>Humanoid</types>
   </RimDND.CreatureProfileDef>
   <RimDND.CreatureProfileDef>
     <defName>RR_Profile_RR_Orc</defName>
-    <packageId>rimrealms.ancestors</packageId>
+    <packageId>rimdnd.attributes</packageId>
     <xenotype>RR_Orc</xenotype>
     <concept>Orc</concept>
     <types>Humanoid</types>

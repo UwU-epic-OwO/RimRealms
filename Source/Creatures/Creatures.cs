@@ -144,7 +144,7 @@ public sealed partial class OriginComp
         yield return heritage.Concept!=null?("Ancestry",heritage.Concept):
             ("Identity",identity?.DisplayConcept??p.def.LabelCap.ToString());
         if(familyOrigins?.Count>0 && p.genes!=null){
-            var traits=p.genes.Endogenes.Where(g=>g.Active && g.def.modContentPack?.PackageIdPlayerFacing=="rimrealms.ancestors")
+            var traits=p.genes.Endogenes.Where(g=>g.Active && Ancestry.Native(g.def) && g.def.defName.StartsWith("RR_",StringComparison.Ordinal))
                 .Select(g=>g.def.label).ToArray();
             if(traits.Length>0)yield return ("Inherited traits",string.Join(", ",traits));
         }

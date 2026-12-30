@@ -37,7 +37,7 @@ public sealed partial class OriginComp
             Spawn(SkywyrmComp.Race,Faction.OfPlayer,null,6);
             Spawn("Colonist",Faction.OfPlayer,"RR_TestDragonborn",28);
             Spawn("Colonist",Faction.OfPlayer,"Joe_WoodElf_Xeno",28);
-            if(ModsConfig.IsActive("rimrealms.ancestors"))
+            if(ModsConfig.BiotechActive)
                 foreach(var id in new[]{"RR_Dragonborn","RR_Tiefling","RR_Elf"})Spawn("Colonist",Faction.OfPlayer,id,28);
             var joe=Spawn("Colonist",Faction.OfPlayer,"Joe_Dragonborn_Xeno",26);
             check(joe.GetComp<OriginComp>().AssumeInnateForm("Wolf_Timber",6000),"External Dragonborn assumes a wolf form");
@@ -67,7 +67,7 @@ public sealed partial class OriginComp
         var elf=pawns.First(p=>p.genes?.Xenotype?.defName=="Joe_WoodElf_Xeno");
         check(Ancestry.Of(elf) is {Concept:"Elf",External:true} && Ancestry.HasExternal("Elf") &&
             !Ancestry.Of(elf).HasAbility("FireSpew"),"Joe wood elf retains its own lineage");
-        if(ModsConfig.IsActive("rimrealms.ancestors")){
+        if(ModsConfig.BiotechActive){
             foreach(var concept in new[]{"Dragonborn","Tiefling","Elf"}){
                 var person=pawns.First(p=>p.genes?.Xenotype?.defName=="RR_"+concept);
                 var ancestry=Ancestry.Of(person);

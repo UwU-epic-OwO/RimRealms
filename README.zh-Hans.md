@@ -25,10 +25,12 @@
 | 工坊页面 | 需要什么 | 加入哪些内容 |
 | --- | --- | --- |
 | [核心](https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979) | 环世界 1.7 和 [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077)，无需 DLC | 六项属性、[职业与子职](CLASS_GUIDE.md)、最高 20 级。工作和战斗都能获得经验。 |
-| [族裔](https://steamcommunity.com/sharedfiles/filedetails/?id=3860654172) | 核心和生物科技 | 九种可遗传异种、家族传承与混血后代。[族裔指南](Guides/Ancestries.zh-Hans.md) |
+| 族裔（开发版已并入核心） | 生物科技 | 九种可遗传异种、家族传承与混血后代。[族裔指南](Guides/Ancestries.zh-Hans.md) |
 | [怪物图鉴](https://steamcommunity.com/sharedfiles/filedetails/?id=3860654502) | 核心，无需 DLC | 八种怪物、四种野生天穹龙、远行队遭遇和寻宝任务。[图鉴指南](Guides/Bestiary.zh-Hans.md) |
 
-两个扩展可以分别安装。GitHub 发布页提供三个独立压缩包，下载所需的包，解压到游戏的 Mods 目录。每个模组文件夹下都应能直接找到 `About/About.xml`。同一个模组只启用一份。
+开发版提供核心和可选的怪物图鉴两个压缩包。升级前请备份存档，更新核心并停用旧族裔扩展。若游戏提示恢复旧模组列表，请保留当前列表。使用族裔基因的存档仍需启用生物科技。原来使用族裔扩展的殖民地会保留血统能力，其他旧存档可在「模组设置 → RimRealms → 世界与生物」开启。
+
+将所需压缩包解压到游戏的 Mods 目录。每个模组文件夹下都应能直接找到 `About/About.xml`。同一个模组只启用一份。
 
 ## 第一次开局
 

@@ -19,6 +19,7 @@ public sealed class Options : ModSettings
     public bool newColonyHealth,mappedFormsOnly;
     public bool foodSaves=true,woundSaves=true,outbreakSaves=true;
     public bool blastSaves=true,trapSaves=true,lanceSaves=true,forceSaves=true,legacySaves;
+    public bool newColonyLineages=true;
     public bool overlapDragons=false,wildDragons=true,ancestryFactions=true;
     public bool monsterSites=true,caravanMonsters=true,monsterVisitors=true,monsterWildlife=true;
     public Dictionary<string,int> monsterChoices=new();
@@ -62,6 +63,7 @@ public sealed class Options : ModSettings
         ancestryChoices=new(source.ancestryChoices);
         wildDragons=source.wildDragons;
         overlapDragons=source.overlapDragons;
+        newColonyLineages=source.newColonyLineages;
         ancestryFactions=source.ancestryFactions;
         heroicRolls=source.heroicRolls;rollSpecies=source.rollSpecies;
         setupAccess=source.setupAccess;joinAccess=source.joinAccess;
@@ -97,6 +99,7 @@ public sealed class Options : ModSettings
         Scribe_Values.Look(ref enemyAbilityActivity,"rrEnemyAbilityActivity",1);
         Scribe_Values.Look(ref enemySpellCap,"rrEnemySpellCap",9);
         NormalizeEnemyOptions();
+        Scribe_Values.Look(ref newColonyLineages,"rrNewColonyLineages",true);
         Scribe_Values.Look(ref ancestryFactions,"rrAncestryFactions",true);
         Scribe_Collections.Look(ref ancestryChoices,"rrAncestryChoices",LookMode.Value,LookMode.Value);
         ancestryChoices??=new();
@@ -137,6 +140,7 @@ public sealed class RimDndMod : Mod
         p.GetComp<OriginComp>()?.HasClassLevels == true);
     public RimDndMod(ModContentPack content) : base(content)
     {
+        Ancestry.ConfigureFolders(content);
         Instance=this;
         Settings = GetSettings<Options>();
         Refresh();
@@ -152,7 +156,7 @@ public sealed class RimDndMod : Mod
         base.WriteSettings();
         if(Current.ProgramState==ProgramState.Playing)OriginComp.ApplySlaveRule();
         if(ModsConfig.IsActive("rimrealms.bestiary"))Bestiary.SyncWildlife();
-        if(ModsConfig.BiotechActive && ModsConfig.IsActive("rimrealms.ancestors"))AncestryGeneration.Refresh();
+        if(Heritage.NativeEnabled)AncestryGeneration.Refresh();
         Refresh();
         if(SetupControls.BodyHealth)Current.Game.GetComponent<SetupControls>().SyncBodies();
         foreach (var stat in Registry.Affected) stat.Worker.TryClearCache();

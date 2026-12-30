@@ -46,7 +46,7 @@ internal static class Longevity
         "Tiefling" or "RR_Tiefling"=>1.25f,
         "Halfling" or "RR_Halfling" or "Aasimar" or "RR_Aasimar"=>1.75f,_=>1f
     };
-    internal static bool Native(XenotypeDef x)=>x?.modContentPack?.PackageIdPlayerFacing=="rimrealms.ancestors";
+    internal static bool Native(XenotypeDef x)=>Ancestry.Native(x);
     static float Profile(Pawn p,int depth=0){
         if(p?.def!=ThingDefOf.Human || p.genes==null || depth>12)return 1;
         var c=p.GetComp<OriginComp>();
