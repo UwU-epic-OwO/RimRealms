@@ -1,0 +1,89 @@
+<Defs>
+  <RulePackDef>
+    <defName>RR_NamerGoblin</defName>
+    <rulePack><rulesStrings>
+      <li>r_name->[root][end] Fellowship</li>
+      <li>root->Green</li>
+      <li>root->Reed</li>
+      <li>root->Copper</li>
+      <li>root->Briar</li>
+      <li>root->Moss</li>
+      <li>root->Ash</li>
+      <li>end->Bell</li>
+      <li>end->Burrow</li>
+      <li>end->Hollow</li>
+      <li>end->Wick</li>
+      <li>end->Cap</li>
+      <li>end->Hook</li>
+    </rulesStrings></rulePack>
+  </RulePackDef>
+  <FactionDef ParentName="TribeBase">
+    <defName>RR_GoblinFaction</defName>
+    <label>goblin community</label>
+    <description>Families of cave dwellers who guard their trading paths with alarm bells.</description>
+    <factionNameMaker>RR_NamerGoblin</factionNameMaker>
+    <requiredCountAtGameStart>0</requiredCountAtGameStart>
+    <startingCountAtWorldCreation>0</startingCountAtWorldCreation>
+    <maxConfigurableAtWorldCreation>9999</maxConfigurableAtWorldCreation>
+    <configurationListOrderPriority>32</configurationListOrderPriority>
+    <colorSpectrum><li>(0.34,0.64,0.25)</li><li>(0.75,0.65,0.45)</li></colorSpectrum>
+  </FactionDef>
+  <RulePackDef>
+    <defName>RR_NamerKobold</defName>
+    <rulePack><rulesStrings>
+      <li>r_name->[root][end] Delvers</li>
+      <li>root->Rust</li>
+      <li>root->Amber</li>
+      <li>root->Flint</li>
+      <li>root->Deep</li>
+      <li>root->Brass</li>
+      <li>root->Cinder</li>
+      <li>end->Vein</li>
+      <li>end->Shaft</li>
+      <li>end->Torch</li>
+      <li>end->Coal</li>
+      <li>end->Stone</li>
+      <li>end->Seam</li>
+    </rulesStrings></rulePack>
+  </RulePackDef>
+  <FactionDef ParentName="TribeBase">
+    <defName>RR_KoboldFaction</defName>
+    <label>kobold enclave</label>
+    <description>Miners who mark the safest paths through their galleries with survey books.</description>
+    <factionNameMaker>RR_NamerKobold</factionNameMaker>
+    <requiredCountAtGameStart>0</requiredCountAtGameStart>
+    <startingCountAtWorldCreation>0</startingCountAtWorldCreation>
+    <maxConfigurableAtWorldCreation>9999</maxConfigurableAtWorldCreation>
+    <configurationListOrderPriority>32</configurationListOrderPriority>
+    <colorSpectrum><li>(0.72,0.35,0.15)</li><li>(0.75,0.65,0.45)</li></colorSpectrum>
+  </FactionDef>
+  <RulePackDef>
+    <defName>RR_NamerOrc</defName>
+    <rulePack><rulesStrings>
+      <li>r_name->[root][end] Clan</li>
+      <li>root->Iron</li>
+      <li>root->Thorn</li>
+      <li>root->Storm</li>
+      <li>root->Red</li>
+      <li>root->Grey</li>
+      <li>root->Oak</li>
+      <li>end->Fang</li>
+      <li>end->Shield</li>
+      <li>end->Hand</li>
+      <li>end->Drum</li>
+      <li>end->Banner</li>
+      <li>end->Hill</li>
+    </rulesStrings></rulePack>
+  </RulePackDef>
+  <FactionDef ParentName="TribeBase">
+    <defName>RR_OrcFaction</defName>
+    <label>orc clan</label>
+    <description>A council of warriors and village elders who settle border disputes through challenges and truces.</description>
+    <factionNameMaker>RR_NamerOrc</factionNameMaker>
+    <requiredCountAtGameStart>0</requiredCountAtGameStart>
+    <startingCountAtWorldCreation>0</startingCountAtWorldCreation>
+    <maxConfigurableAtWorldCreation>9999</maxConfigurableAtWorldCreation>
+    <configurationListOrderPriority>32</configurationListOrderPriority>
+    <colorSpectrum><li>(0.62,0.19,0.23)</li><li>(0.75,0.65,0.45)</li></colorSpectrum>
+  </FactionDef>
+</Defs>

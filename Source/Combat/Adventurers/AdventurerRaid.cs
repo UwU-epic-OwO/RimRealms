@@ -72,8 +72,10 @@ static class AdventurerRaid
                 var branch=OriginComp.RaidSubclass(member.path,draw);
                 draws[member.path]=draw+1;
                 var c=member.pawn.GetComp<OriginComp>();
-                if(c.MakeAdventurer(member.path,member.rank,branch))
+                if(c.MakeAdventurer(member.path,member.rank,branch)){
+                    c.FitNewAdventurer(destination:current.raid.target as Map);
                     c.raidSiege=current.raid.raidStrategy?.defName is "ImmediateAttackBreaching" or "ImmediateAttackBreachingSmart" or "ImmediateAttackSappers" or "Siege";
+                }
             }
         }finally{Rand.PopState();}
     }

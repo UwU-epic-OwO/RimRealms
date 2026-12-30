@@ -56,6 +56,7 @@ public sealed partial class OriginComp : ThingComp
     Block origin;
     public override void PostExposeData()
     {
+        if(Scribe.mode==LoadSaveMode.LoadingVars)initialKit=false;
         string packed = Scribe.mode == LoadSaveMode.Saving ? origin?.Pack() : null;
         Scribe_Values.Look(ref packed, "rimDndOrigin");
         if (Scribe.mode == LoadSaveMode.LoadingVars) origin = Block.Unpack(packed);

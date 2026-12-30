@@ -40,6 +40,7 @@ public sealed partial class AttributeTab
         "Aasimar"=>path=="Heavenly Wings"?FeatureArt.Haste:path=="Inner Radiance"?FeatureArt.Boon:FeatureArt.Evocation,
         _ when AlliedFolk.Profiles.TryGetValue(family,out var entry)=>entry.Art,
         "Tabaxi"=>FeatureArt.Haste,"Loxodon"=>48,"Shifter"=>FeatureArt.Surge,
+        "Goblin" or "Kobold"=>FeatureArt.Book,
         "Dwarf"=>FeatureArt.Armor,"Orc"=>FeatureArt.Surge,"Halfling"=>48,
         "Human"=>path=="Scholar"?FeatureArt.Book:path=="Scout"?FeatureArt.Haste:FeatureArt.Training,
         "Elf"=>path=="Wood"?FeatureArt.Recovery:path=="Drow"?FeatureArt.Evocation:FeatureArt.Book,
@@ -56,6 +57,7 @@ public sealed partial class AttributeTab
         "Aasimar"=>"<b>Healing Hands</b>   ·   Martial\nTouch an adjacent ally or yourself to heal fresh injuries. Each use returns after 24 colony hours.",
         "Tabaxi" or "Loxodon" or "Shifter"=>"<b>Martial tray</b>\nSelect the ability to use it. Right-click to configure automatic use.",
         "Dwarf"=>"<b>Stonecunning</b>   ·   Martial\nSense hidden enemies within 12 cells. Each use returns after 24 colony hours.",
+        "Goblin" or "Kobold"=>"RR_FrontierWork".Translate().ToString(),
         "Orc"=>"<b>Adrenaline Rush</b>   ·   Martial\nGain temporary hit points equal to four times your proficiency bonus for 6 seconds. Uses return after 6 colony hours.",
         "Human" or "Halfling"=>"<b>Automatic rerolls</b>\nUse the ability tray to toggle the reroll. Saving throw results are recorded on the character sheet.",
         _=>"<b>Innate magic</b>   ·   Spells\nYour highest mental ability sets spell strength. Free casts are spent before class slots."

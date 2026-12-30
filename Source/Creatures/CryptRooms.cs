@@ -20,6 +20,7 @@ public sealed class CryptRooms : GenStep
 
     public override void Generate(Map map,GenStepParams parms){
         var plan=Requested??(CryptPlan)Rand.Range(0,9);
+        if(FrontierLayout.Request!=null){FrontierLayout.Build(map,FrontierLayout.Request);return;}
         var rock=plan switch{
             CryptPlan.Volcanic=>ThingDef.Named("Slate"),
             CryptPlan.Toxic=>ThingDef.Named("Limestone"),

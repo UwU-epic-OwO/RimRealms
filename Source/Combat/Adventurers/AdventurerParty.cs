@@ -29,8 +29,13 @@ internal readonly struct RaidLevels
     }
 
     internal static int Divisor(int frequency)=>frequency switch{1=>10,2=>5,4=>3,_=>2};
-    internal static float Cost(float power,int rank)=>Math.Max(10*rank,Experience.RaidCost(power,rank)-power);
-    internal static float Cost(float power,int rank,C path)=>Cost(power,rank)*(path switch{
+    // Only the incremental class and equipment cost comes out of the reserve.
+    internal static float GearCost(int rank)=>RimDndMod.Settings?.adventurerGear==false?0:rank switch{
+        <=4=>4,<=8=>12,<=12=>28,<=16=>55,_=>90
+    };
+    static float TrainingCost(float power,int rank)=>Math.Max(10*rank,Experience.RaidCost(power,rank)-power);
+    internal static float Cost(float power,int rank)=>TrainingCost(power,rank)+GearCost(rank);
+    internal static float Cost(float power,int rank,C path)=>GearCost(rank)+TrainingCost(power,rank)*(path switch{
         C.Wizard or C.Sorcerer or C.Warlock=>1.60f,
         C.Cleric or C.Druid or C.Bard=>1.40f,
         C.Ranger or C.Paladin=>1.15f,
@@ -51,7 +56,7 @@ internal readonly struct RaidLevels
 internal static class AdventurerParty
 {
     // Each six-seat cycle has two frontliners, two skirmishers and two casters. Use every suitable
-    // class in the role before drawing a duplicate. Equipment stays untouched.
+    // class in the role before drawing a duplicate.
     static readonly C[][] roles={
         new[]{C.Barbarian,C.Paladin,C.Monk},
         new[]{C.Bard,C.Cleric,C.Druid},
@@ -129,6 +134,8 @@ internal static class AdventurerParty
                 continue;
             }
             var pick=available[selected];
+            if(captain && cap>=9 && wanted>1 && budget>=RaidLevels.Cost(pick.power,cap,path))
+                allowance=Math.Max(allowance,RaidLevels.Cost(pick.power,cap,path));
             int rank=cap;
             while(rank>1 && RaidLevels.Cost(pick.power,rank,path)>allowance)rank--;
             budget-=RaidLevels.Cost(pick.power,rank,path);

@@ -12,7 +12,7 @@ public sealed partial class GameProbe
     static int voiceCalls,voiceSounds;
     static void CountVoice()=>voiceCalls++;
     static void CountSound()=>voiceSounds++;
-    static readonly string[] ancestries={"Human","Dwarf","Halfling","Gnome","Elf","Goliath","Orc","Dragonborn","Tiefling","Aasimar"};
+    static readonly string[] ancestries={"Human","Dwarf","Halfling","Gnome","Elf","Goliath","Orc","Dragonborn","Tiefling","Aasimar","Goblin","Kobold"};
     sealed class Gallery : Window{
         internal Pawn[] pawns;
         internal Rot4 facing=Rot4.South;
@@ -24,9 +24,9 @@ public sealed partial class GameProbe
             Widgets.Label(new Rect(0,0,rect.width,55),"RimRealms   ·   Ancestries");
             GUI.color=Color.white;
             Text.Font=GameFont.Small;
-            float w=rect.width/5;
-            for(int i=0;i<10;i++){
-                float x=w*(i%5),y=55+277*(i/5);
+            float w=rect.width/6;
+            for(int i=0;i<ancestries.Length;i++){
+                float x=w*(i%6),y=55+277*(i/6);
                 GUI.DrawTexture(new Rect(x,y,w,w),PortraitsCache.Get(pawns[i],new Vector2(280,280),facing,cameraZoom:1.08f,renderHeadgear:false));
                 Widgets.Label(new Rect(x,y+w,w,32),ancestries[i]);
             }
@@ -338,7 +338,8 @@ public sealed partial class GameProbe
         IntVec3 Spot()=>GenRadial.RadialCellsAround(map.mapPawns.FreeColonistsSpawned.First().Position,40,true)
             .First(c=>c.InBounds(map)&&c.Standable(map)&&!c.Fogged(map)&&c.GetFirstPawn(map)==null);
         if(GenCommandLine.CommandLineArgPassed("rrallied")){AlliedChecks(reload,map,Spot,check);return;}
-        check(SetupControls.NativeLineages && AncestryGeneration.Families.Length==9,"Nine native families enabled");
+        if(GenCommandLine.CommandLineArgPassed("rrenablelineages"))Current.Game.GetComponent<SetupControls>().nativeLineages=true;
+        check(SetupControls.NativeLineages && AncestryGeneration.Families.Length==11,"Eleven native families enabled");
         if(!reload){
             var people=new List<Pawn>();
             foreach(string id in ancestries){
@@ -376,7 +377,7 @@ public sealed partial class GameProbe
             var pool=AncestryGeneration.Pool(request);
             var baseline=XenotypeDefOf.Baseliner;
             log("Pool "+string.Join(" ",pool.Select(d=>d.defName))+" · "+request.Faction.def.defName+" "+request.AllowedDevelopmentalStages);
-            check(pool.Length==(Ancestry.HasExternal("Elf")?5:9),"Per-provider faction pool");
+            check(pool.Length==(Ancestry.HasExternal("Elf")?7:11),"Per-provider faction pool");
             var o=RimDndMod.Settings;
             bool before=o.ancestryFactions;
             try{

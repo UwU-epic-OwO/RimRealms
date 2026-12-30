@@ -36,11 +36,13 @@ internal sealed partial class GuildBoard : Window
     Vector2 leftScroll,rightScroll;
     float height;
     int distance;
+    string threat;
     bool ink,showSelection=true;
     void Route(GuildLedger g){
         distance=-1;
+        threat=null;
         if(g.stage!=GuildStage.Offered)return;
-        if(g.portalMode){distance=0;return;}
+        if(g.portalMode || FrontierRun.Is(selected)){distance=0;return;}
         var t=g.Destination(board.Map,selected);
         if(t.Valid)distance=Find.WorldGrid.TraversalDistanceBetween(board.Map.Tile,t);
     }
@@ -129,7 +131,9 @@ internal sealed partial class GuildBoard : Window
         Label(new(224,0,w-625,40),"RR_Standing".Translate(g.reputation,g.Veteran?"II":"I",
             ("RR_"+guild.PlayerRelationKind).Translate(),guild.PlayerGoodwill),Muted);
         var travel=new Rect(w-390,3,156,33);
-        if(Control(travel,T(g.portalMode?"RR_TravelPortal":"RR_TravelCaravan")+"   ▾")){
+        if(page==0 && FrontierRun.Is(selected) && g.stage is GuildStage.Offered or GuildStage.Travel or GuildStage.Assault or GuildStage.Return)
+            Label(travel,T("RR_TravelPortal"),Gold,false,TextAnchor.MiddleCenter);
+        else if(Control(travel,T(g.portalMode?"RR_TravelPortal":"RR_TravelCaravan")+"   ▾")){
             void Mode(bool portal){
                 g.portalMode=portal;
                 if(g.stage==GuildStage.Offered && !portal){
@@ -201,6 +205,8 @@ internal sealed partial class GuildBoard : Window
             foreach(var row in GuildLedger.Groups)
                 list.Insert(at++,row.Contains(selected)?selected:g.FirstChoice(GuildLedger.Group(row[0])));
         }
+        if(!Find.Storyteller.difficulty.allowViolentQuests)list.Clear();
+        if(offers)list.InsertRange(0,FrontierRun.Jobs.Where(FrontierRun.Offered));
         float size=page==0 && offers?list.Count*65:page==3?6*65:148;
         if(page==0 && offers && showSelection){
             int index=list.IndexOf(selected);
@@ -342,15 +348,17 @@ internal sealed partial class GuildBoard : Window
                 JobPicker(Take(84),g,group);
                 LineText("RR_PostingWait".Translate((GuildLedger.WaitDays[group]*60000).ToStringTicksToPeriod()),Muted);
             }
-            if(offered)LineText(g.portalMode?T("RR_PortalOffer"):distance<0?T("RR_NoJobs"):"RR_GuildRoute".Translate(distance).ToString(),Muted);
+            if(offered)LineText(g.portalMode || FrontierRun.Is(key)?T("RR_PortalOffer"):distance<0?T("RR_NoJobs"):"RR_GuildRoute".Translate(distance).ToString(),Muted);
             else LineText("RR_ReturnDue".Translate(Mathf.Max(0,g.deadline-GuildLedger.Now).ToStringTicksToPeriod()),Gold);
             var paragraphs=GuildLedger.Brief(key,offered?Level(key):g.level)
                 .Split(new[]{"\n\n"},System.StringSplitOptions.RemoveEmptyEntries);
+            if(FrontierRun.Is(key))LineText(g.frontier?.Summary??(threat??=FrontierRun.Preview(board.Map,key,Level(key))),Gold);
             if(GuildLedger.NewJob(key))LineText(g.RouteHint(key),Gold);
             else LineText(paragraphs[0],Paper);
             Section("RR_Objective");
             if(g.stage==GuildStage.Return)LineText(g.ReturnText,Paper);
             else for(int i=GuildLedger.NewJob(key)?0:1;i<paragraphs.Length;i++)LineText(paragraphs[i],Paper);
+            if(g.stage==GuildStage.Assault && g.frontier!=null)LineText(g.frontier.Progress,Gold);
             if(g.stage==GuildStage.Assault && GuildLedger.NewJob(key))LineText(g.RepeatProgress,Gold);
             if(g.stage==GuildStage.Assault && key==GuildJob.Sabotage)LineText(g.StoreProgress,Gold);
             if(g.stage==GuildStage.Assault && key==GuildJob.Signal)LineText(g.SignalProgress,Gold);
@@ -360,14 +368,14 @@ internal sealed partial class GuildBoard : Window
             LineText(GuildLedger.Payment(offered?g.PayFor(key,Level(key)):g.Silver,group>=0?5:10),Paper);
             LineText("RR_GuildXP".Translate((offered?GuildLedger.ContractXP(key,Level(key)):g.XP)*AdventureRules.Now.jobs/100),Paper);
             if(g.OffersBadge(key))LineText(T("RR_BadgeExtra"),Paper);
-            if(key!=GuildJob.Bounty || g.MaterialCount(key)>0){
+            if(!FrontierRun.Is(key) && (key!=GuildJob.Bounty || g.MaterialCount(key)>0)){
                 if(g.Rewards(key,false).Skip(1).Any())LineText(T("RR_Prizes"),Muted);
                 Gear(g.Rewards(key,!offered && g.Bonus).ToArray());
             }
         }else if(claim){
             LineText(T(g.Silver==0?"RR_CollectGoods":"RR_ChoosePay"),Paper);
             LineText(GuildLedger.Payment(g.Silver,g.Renown),Gold);
-            if(key==GuildJob.Bounty && g.MaterialCount(key)==0){
+            if(FrontierRun.Is(key) || key==GuildJob.Bounty && g.MaterialCount(key)==0){
                 if(Control(Take(40),T("RR_GuildClaimNow"),primary:true))Collect("Silver");
             }else if(!g.Choices.Skip(1).Any()){
                 var id=g.Choices.Single();

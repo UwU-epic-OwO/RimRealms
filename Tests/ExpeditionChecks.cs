@@ -1,0 +1,250 @@
+using System;
+using System.IO;
+using System.Linq;
+using RimWorld;
+using Verse;
+using Verse.AI;
+
+namespace RimDND;
+
+// -rrfrontier -rrexpedition, then reload Expedition or Owed with -rimdndreload.
+public sealed partial class FrontierChecks
+{
+    // An isolated combat slice. Measure actual combat separately from scripted objective checks.
+    void Battle(GuildLedger g,Map map,Pawn scout){
+        var r=g.frontier;
+        bool magic=GenCommandLine.CommandLineArgPassed("rrmagic");
+        int seed=GenCommandLine.CommandLineArgPassed("rrsecond")?217:215;
+        Rand.PushState(seed);
+        try{
+            var team=new System.Collections.Generic.List<Pawn>();
+            foreach(var role in new[]{PathClass.Fighter,PathClass.Cleric,PathClass.Wizard,PathClass.Wizard}){
+                var ally=GuildCompany.Spawn(map,r.At(map,team.Count-2,10),GuildCompany.Register(),role,r.level,false);
+                ally.SetFaction(Faction.OfPlayer);
+                ally.drafter.Drafted=true;
+                team.Add(ally);
+            }
+            scout.drafter.Drafted=true;
+            g.Refresh();
+            int Charges(Pawn p)=>Enumerable.Range(1,9).Sum(p.GetComp<OriginComp>().SlotsLeft);
+            int Slots()=>team.Sum(Charges);
+            foreach(var p in team)p.GetComp<OriginComp>().PrepareFrontierTrial(magic);
+            int before=Slots();
+            if(magic){
+                team[2].GetComp<OriginComp>().OpenFrontierTrial("flight",team[1],r.At(map,0,13),Check);
+                team[3].GetComp<OriginComp>().OpenFrontierTrial("web",team[1],r.At(map,0,13),Check);
+            }
+            int Enemies()=>r.guards.Count(p=>p.Spawned && !p.Dead && !p.Downed);
+            int elapsed=0;
+            for(;elapsed<1800 && Enemies()>0 && team.Any(p=>!p.Dead && !p.Downed);elapsed++)Find.TickManager.DoSingleTick();
+            int loot=(int)map.listerThings.AllThings.Where(t=>t.def.category==ThingCategory.Item).Sum(t=>t.MarketValue*t.stackCount);
+            LogLine($"Battle seed={seed} magic={magic} ticks={elapsed} defenders={Enemies()} fallen={team.Count(p=>p.Dead)} down={team.Count(p=>p.Downed && !p.Dead)} spent={before-Slots()} looseLoot={loot}");
+        }finally{Rand.PopState();}
+    }
+    void Expedition(int tick){
+        var home=Find.Maps.First(m=>m.IsPlayerHome);
+        var g=GuildLedger.CurrentLedger;
+        var board=g.Board();
+        bool reload=GenCommandLine.CommandLineArgPassed("rimdndreload");
+        bool quiet=GenCommandLine.CommandLineArgPassed("rrquiet");
+        var key=FrontierRun.Jobs.FirstOrDefault(k=>GenCommandLine.CommandLineArgPassed("rr"+k.ToString().ToLowerInvariant()));
+        if(!FrontierRun.Is(key))key=GuildJob.Warrens;
+        if(tick==4){
+            LogLine($"{key} language={LanguageDatabase.activeLanguage.folderName} stage={g.stage}");
+            if(!reload){
+                Find.Storyteller.difficulty.allowViolentQuests=!quiet;
+                if(GenCommandLine.CommandLineArgPassed("rrenablelineages")){
+                    var settings=Current.Game.GetComponent<SetupControls>();
+                    settings.nativeLineages=settings.bestiaryEncounters=true;
+                }
+                board=ThingMaker.MakeThing(ThingDef.Named("RR_NoticeBoard"));
+                board.SetFaction(Faction.OfPlayer);
+                GenSpawn.Spawn(board,CellFinder.RandomClosewalkCellNear(home.mapPawns.FreeColonistsSpawned.First().Position,home,5),home);
+                g.portalMode=false;
+                g.Open(home);
+                Check(!quiet || FrontierRun.Jobs.Count(FrontierRun.Offered)==2,"Peaceful contracts");
+                Check(g.SelectOffer(home,key),"Board offer");
+            }else Check(g.frontier!=null && g.job==key,"Contract restored");
+            Find.WindowStack.Add(new GuildBoard(board));
+        }
+        if(tick==10)UnityEngine.ScreenCapture.CaptureScreenshot(Path.Combine(Dir,"board.png"));
+        if(tick!=15)return;
+        Find.WindowStack.WindowOfType<GuildBoard>().Close();
+        if(!reload)Check(g.Accept(board) && g.missionGate!=null && g.quest.description.ToString().Contains(g.Silver.ToString()),"Gate and reward");
+        var r=g.frontier;
+        var stair=g.missionGate;
+        string State()=>$"{r.seed} {r.lineage} {r.beast} {r.count} {g.Silver} {g.XP} {r.level} {r.completed} {r.partner?.loadID}";
+        var path=Path.Combine(Dir,"expedition.txt");
+        if(reload)Check(File.ReadAllText(path)==State(),"Frozen manifest "+State());
+        if(g.stage==GuildStage.Claim){
+            int Money()=>home.listerThings.ThingsOfDef(ThingDefOf.Silver).Sum(t=>t.stackCount);
+            int total=Money()+g.Silver;
+            var cells=GenRadial.RadialCellsAround(board.Position,8,false).Where(c=>c.InBounds(home) && c.Standable(home) &&
+                c.GetThingList(home).Count==0).ToArray();
+            var blocks=cells.Select(c=>GenSpawn.Spawn(ThingDefOf.WoodLog,c,home)).ToArray();
+            Check(!g.Pay(board,"Silver") && g.stage==GuildStage.Claim && Money()+g.Silver==total,"Blocked payout retained");
+            foreach(var t in blocks)t.Destroy();
+            Check(g.Pay(board,"Silver") && !g.Pay(board,"Silver") && Money()==total && !g.Closed(key),"Paid exactly once");
+            return;
+        }
+        var map=stair.GetOtherMap();
+        var actor=reload?g.party.Single():home.mapPawns.FreeColonistsSpawned.First();
+        void Move(Pawn p,Map to,IntVec3 cell){
+            p.DeSpawn();
+            GenSpawn.Spawn(p,cell,to);
+            if(to==home)stair.exit.OnEntered(p);else stair.OnEntered(p);
+        }
+        void Walk(IntVec3 cell){
+            actor.Position=cell;
+            actor.Notify_Teleported();
+            if(cell.Fogged(map))FloodFillerFog.FloodUnfog(cell,map);
+            CameraJumper.TryJumpAndSelect(actor);
+        }
+        void Use(string id){
+            var t=r.posts.Single(q=>q.def.defName=="RR_Frontier"+id);
+            Walk(t.Position);
+            var order=t.GetFloatMenuOptions(actor).LastOrDefault(o=>!o.Disabled);
+            Check(order!=null,"Right click "+id);
+            order.action();
+            for(int n=0;n<1500 && !r.Finished(t) && g.stage==GuildStage.Assault;n++)Find.TickManager.DoSingleTick();
+            Check(r.Finished(t) && !r.Can(t,actor),"Single completion "+id);
+        }
+        if(!reload){
+            var hero=actor.GetComp<OriginComp>();
+            if(!hero.Active)hero.Build.Take(PathClass.Wizard,hero.Build.NeedsTraining(PathClass.Wizard)?
+                hero.Build.AvailableTrainings(PathClass.Wizard).First():"","","");
+            Move(actor,map,stair.GetDestinationLocation());
+            g.Refresh();
+            Check(g.stage==GuildStage.Assault && r.guards.Count==r.count,"Generated defenders "+State());
+            for(int i=0;i<30;i++){
+                int seed=r.seed;r.seed=i;
+                Check(FrontierLayout.Safe(map,r,FrontierLayout.Plan(map,r,false)) && FrontierLayout.Safe(map,r,FrontierLayout.Plan(map,r,true)),"Layout "+i);
+                r.seed=seed;
+            }
+            var broken=FrontierLayout.Plan(map,r,false);
+            broken.Remove(r.At(map,0,-17));
+            Check(!FrontierLayout.Safe(map,r,broken),"Reject disconnected entrance");
+            Check(r.posts.All(p=>actor.CanReach(p,PathEndMode.Touch,Danger.Deadly)),"Station paths");
+            if(GenCommandLine.CommandLineArgPassed("rralarm")){
+                int before=r.guards.Count;
+                Check(r.gate?.Spawned==true,"Prison gate present");
+                r.gate.TakeDamage(new DamageInfo(DamageDefOf.Blunt,9999,2,-1,actor));
+                g.Refresh();
+                Check(r.alerted && !r.reinforced && r.alarmAt==GuildLedger.Now+600,"Warn before reinforcements");
+                r.alarmAt=GuildLedger.Now;
+                g.Refresh();g.Refresh();
+                Check(r.reinforced && r.guards.Count==before+1,"One wave after breach");
+                return;
+            }
+            if(GenCommandLine.CommandLineArgPassed("rrbattle")){
+                Battle(g,map,actor);
+                return;
+            }
+            if(GenCommandLine.CommandLineArgPassed("rrloss")){
+                Check(r.limit>0,"Timed variant");
+                r.limit=GuildLedger.Now;
+                g.Refresh();
+                Check(g.stage==GuildStage.Failed && !g.Pay(board,"Silver"),"Expired without payout");
+                return;
+            }
+            if(GenCommandLine.CommandLineArgPassed("rrcomplete")){
+                LogLine("Guard loot "+r.guards.Where(p=>p.apparel!=null).Sum(p=>Wealth(p)));
+                if(key==GuildJob.WarCouncil)Check(new[]{PathClass.Fighter,PathClass.Wizard,PathClass.Cleric}.All(c=>
+                    r.guards.Any(p=>p.GetComp<OriginComp>()?.Build.Rank(c)>=17)),"Council roles");
+                if(r.Mine){
+                    if(!quiet){
+                        Use("Switch");
+                        Check(!map.listerThings.ThingsOfDef(ThingDef.Named("TrapSpike")).Any(),"Disarmed");
+                    }
+                    if(key==GuildJob.MineCollapse){
+                        r.limit=GuildLedger.Now+3500;
+                        g.Refresh();
+                        r.limit=GuildLedger.Now+3000;
+                        g.Refresh();
+                        Check(!r.At(map,0,6).Standable(map) && r.posts.All(p=>actor.CanReach(p,PathEndMode.Touch,Danger.Deadly)),"Two escape routes");
+                    }
+                    foreach(var guard in r.guards)guard.Kill(null);
+                    Use("Survey");Use("Refuge");
+                }else if(r.Hold){
+                    Use("Village");
+                    foreach(var guard in r.guards.Skip(1))guard.Kill(null);
+                    for(int i=0;i<601;i++)Find.TickManager.DoSingleTick();
+                    if(r.partner!=null)Use("Truce");
+                    else{
+                        Use("Challenge");
+                        r.guards.First().Kill(null);
+                        g.Refresh();
+                    }
+                    Use("Standard");
+                }else{
+                    foreach(var guard in r.guards)guard.Kill(null);
+                    g.Refresh();
+                    Check(r.limit==0,"Stopped rival");
+                }
+                if(!FrontierRun.Rescue(key)){
+                    g.Refresh();
+                    Check(g.stage==GuildStage.Return,"Objective complete");
+                    Move(actor,home,stair.Position);
+                    g.Refresh();
+                    Check(g.stage==GuildStage.Claim && g.Pay(board,"Silver") && !g.Pay(board,"Silver"),"Paid once");
+                    return;
+                }
+            }
+            if(!quiet)Use("Signal");
+            Use("Cache");
+            Move(actor,home,stair.Position);
+            g.Refresh();
+            Check(g.stage==GuildStage.Assault && stair.GetOtherMap()==map && !g.Pay(board,"Silver"),"Withdraw and return");
+            Move(actor,map,stair.GetDestinationLocation());
+            g.Refresh();
+            if(!GenCommandLine.CommandLineArgPassed("rrcomplete")){
+                File.WriteAllText(path,State());
+                GameDataSaveLoader.SaveGame("Expedition");
+                return;
+            }
+        }
+        Check(r.Done("Cache") && !g.Pay(board,"Silver"),"No repeat cache or early claim");
+        Use(quiet?"Parley":"Key");
+        var scout=g.captive;
+        Check(scout.IsPrisoner && actor.CanReach(scout,PathEndMode.Touch,Danger.Deadly),"Prison path");
+        Walk(GenAdj.CellsAdjacent8Way(scout).First(c=>c.Standable(map)));
+        actor.drafter.Drafted=false;
+        var options=FloatMenuMakerMap.GetOptions(new(){actor},scout.DrawPos,out _);
+        var free=options.First(o=>!o.Disabled && o.Label.Contains("FreePrisoner".Translate().ToString()));
+        free.action();
+        for(int n=0;n<600 && !g.rescued;n++)Find.TickManager.DoSingleTick();
+        g.Refresh();
+        Check(g.stage==GuildStage.Return && g.rescued,"Native prisoner rescue");
+        Move(actor,home,stair.Position);
+        g.Refresh();
+        Check(g.stage==GuildStage.Return,"Scout also required");
+        Move(scout,home,stair.Position);
+        g.Refresh();
+        Check(g.stage==GuildStage.Claim,"Returned");
+        File.WriteAllText(path,State());
+        GameDataSaveLoader.SaveGame("Owed");
+    }
+}
+
+public sealed partial class OriginComp
+{
+    internal void PrepareFrontierTrial(bool magic){
+        if(Build.Rank(PathClass.Wizard)>0){
+            toLearn=null;
+            divineReady=null;
+            spells=new SpellState();
+            unprepared=new(Pages.Where(page=>page.id is not ("bolt" or "shield" or "ray") &&
+                (!magic || page.id is not ("web" or "magicalSilence" or "flight"))).Select(page=>page.id));
+            ResetPreparation();
+            SetMode("magicalSilence",magic?AutoMode.Balanced:AutoMode.Off);
+        }
+        SetDelegate(3);
+        SetMovement(8);
+    }
+    internal void OpenFrontierTrial(string spell,Pawn ally,IntVec3 target,Action<bool,string> check){
+        check(Prepared("magicalSilence") && Prepared(spell),"Prepared "+spell+" and Counterspell");
+        if(spell=="flight")check(ally.Position.InHorDistOf(Caster.Position,BoonRange(spell)),"Fly in touch range");
+        bool started=spell=="web"?BeginGround(spell,2,target):BeginSpell(spell,3,ally);
+        check(started && ReleaseSpell(),"Cast "+spell+" started="+started+" "+(started?"":CastProblem(spell,spell=="web"?2:3)));
+    }
+}

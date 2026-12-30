@@ -655,7 +655,7 @@ public sealed partial class GameProbe : GameComponent
             if(GenCommandLine.CommandLineArgPassed("rrraids")){
                 if(frames==14){
                     Find.TickManager.Pause();
-                    var handler=Find.CurrentMap.mapPawns.FreeColonistsSpawned.First(p=>p.Awake() && !p.WorkTagIsDisabled(WorkTags.Violent));
+                    var handler=Find.CurrentMap.mapPawns.FreeColonistsSpawned.First(p=>p.DevelopmentalStage==DevelopmentalStage.Adult && p.Awake() && !p.WorkTagIsDisabled(WorkTags.Violent));
                     var test=handler.GetComp<OriginComp>();
                     if(!reload){
                         test.AdventurerBuildChecks(Check,Report);

@@ -67,7 +67,7 @@ public sealed class GuideChecks : GameComponent
             if(frame==80) guide.Filter(zh?"知敌":"Know Your Enemy");
             if(frame==86) Shot("Raid");
             if(frame>=90){
-                var chapters=new[]{"Contracts","Repeats","FieldJobs","Dungeons","Finds","Caverns","Runes","Tools","Relations","Ancestry","Beasts","Defense","Colony","Industry","Tuning","Service","Auto","Classes","Scores","Aim","Delegate","Combat"};
+                var chapters=new[]{"Contracts","Frontier","Repeats","FieldJobs","Dungeons","Finds","Caverns","Runes","Tools","Relations","Ancestry","Beasts","Defense","Colony","Industry","Tuning","Service","Auto","Classes","Scores","Aim","Delegate","Combat"};
                 int index=(frame-90)/10;
                 if(index>=chapters.Length){
                     if(frame==90+10*chapters.Length){
@@ -88,7 +88,7 @@ public sealed class GuideChecks : GameComponent
                         Report("Native lineages="+SetupControls.NativeLineages+" families="+AncestryGeneration.Families.Length);
                         if(GenCommandLine.CommandLineArgPassed("rrlegacycore") && SetupControls.NativeLineages)
                             throw new Exception("Unexpected extra rolls in a legacy colony");
-                        if(AncestryGeneration.Families.Length!=(ModsConfig.BiotechActive?9:0) ||
+                        if(AncestryGeneration.Families.Length!=(ModsConfig.BiotechActive?11:0) ||
                            (DefDatabase<GeneDef>.GetNamedSilentFail("RR_Stocky")!=null)!=ModsConfig.BiotechActive)
                             throw new Exception("Unexpected ancestry content");
                         if(GenCommandLine.CommandLineArgPassed("rrsaveguide"))GameDataSaveLoader.SaveGame("GuideMigration");

@@ -1,0 +1,53 @@
+<LanguageData>
+  <RR_Gear>升级新冒险者的装备</RR_Gear>
+  <RRHelp_Gear>仅在有职业的非玩家角色首次登场时配装。装备和职业等级共用袭击预算。1–4 级以普通品质为主，5–8 级良好，9–14 级优秀，15–20 级大师。保留更好的装备，不改动已有角色。启用 CE 时保留原有武器和弹药。</RRHelp_Gear>
+  <RR_GearTech>遵守派系科技水平</RR_GearTech>
+  <RRHelp_GearTech>按派系科技水平限制新装备和材料。公会外勤队使用中世纪装备。保留角色的必需装备。</RRHelp_GearTech>
+  <RR_GearNative>升级时排除模组装备</RR_GearNative>
+  <RRHelp_GearNative>只选用游戏本体和官方扩展的装备及材料。保留其他模组生成的原有物品。</RRHelp_GearNative>
+  <RR_FrontierJobs>开放边境远征</RR_FrontierJobs>
+  <RRHelp_FrontierJobs>在公会告示板上分别提供入门与高阶委托。已接委托不受影响。和平模式下仅提供没有敌人的救援和勘测任务。</RRHelp_FrontierJobs>
+  <RR_FrontierRules>通过公会传送门进入，可撤退再返回。18天内完成委托并让至少一名幸存者回家。救援还须带回斥候。</RR_FrontierRules>
+  <RR_FrontierQuiet>和平远征 · 无守卫或陷阱</RR_FrontierQuiet>
+  <RR_FrontierThreat>等级 {0} · 守卫 {1} 名 · 最多增援 {2} 名</RR_FrontierThreat>
+  <RR_FrontierClock>剩余时间  {0}</RR_FrontierClock>
+  <RR_FrontierAlarm>警钟响了！10秒内解除警报可阻止一名援兵。</RR_FrontierAlarm>
+  <RR_FrontierDone>已完成  {0}</RR_FrontierDone>
+  <RR_Warrens>地精洞窟</RR_Warrens>
+  <RR_WarrensTerms>等级 {0}。失踪斥候被关在深处的牢房。右键入口附近的标记进行谈判，也可从书桌偷取钥匙、施放敲击术或打破牢门。\n\n释放囚犯并将斥候带回家。若有守卫，进入岗哨或开启牢门前先解除警报。谈判可避开警报。</RR_WarrensTerms>
+  <RR_GoblinTrick>窃取狱卒钥匙和打开边境藏箱的耗时减半。</RR_GoblinTrick>
+  <RR_KoboldTrick>改接矿井陷阱和抄录勘测记录的耗时减半。</RR_KoboldTrick>
+  <RR_FrontierWork>远征时选中此人并右键点击目标。显示的时间已计入血脉加成。</RR_FrontierWork>
+  <RR_WarrensRace>高阶 · 营救竞赛</RR_WarrensRace>
+  <RR_Mine>狗头人矿井</RR_Mine>
+  <RR_MineCollapse>高阶 · 矿井坍塌</RR_MineCollapse>
+  <RR_Stronghold>兽人要塞</RR_Stronghold>
+  <RR_WarCouncil>高阶 · 战争议会</RR_WarCouncil>
+  <RR_MineTerms>等级 {0}。沿平行矿道前进。若有陷阱，可在入口附近的控制台解除或绕开尖刺。\n\n右键勘测记录进行抄录，右键逃生井疏散矿工。两个目标使用前都不能被毁。</RR_MineTerms>
+  <RR_MineCollapseTerms>等级 {0}。破坏者守住两条路线。进入后3分钟矿井将坍塌，撤退也不会暂停倒计时。中央矿道会先坍塌。\n\n在坍塌前抄录勘测记录并从逃生井疏散矿工。可使用入口附近的控制台解除陷阱，或绕开尖刺。</RR_MineCollapseTerms>
+  <RR_WarrensRaceTerms>等级 {0}。竞争对手将在两分钟后带走斥候。阻止狱卒书桌附近的游荡者，或抢先营救。撤退不会暂停倒计时。\n\n解除警报可阻止增援。在入口谈判、偷取钥匙或破门。释放囚犯并将斥候带回家。</RR_WarrensRaceTerms>
+  <RR_StrongholdTerms>等级 {0}。敲响村庄警钟，在五格内坚守10秒并消灭附近敌人。\n\n用决斗石引出并击败军阀。若有氏族使者，也可到旗帜处谈判。最后夺取战旗。</RR_StrongholdTerms>
+  <RR_WarCouncilTerms>等级 {0}。守卫、治疗者和法师保护战争议会。敲响村庄警钟后在五格内坚守10秒，清除附近敌人。\n\n在决斗石挑战军阀或直接进入大厅战斗。若世界上有兽人氏族，可与使者谈判停战。最后夺取战旗。</RR_WarCouncilTerms>
+  <RR_FrontierBuried>矿井已坍塌，疏散和勘测任务未能完成。</RR_FrontierBuried>
+  <RR_FrontierTooLate>竞争对手抢先救走了斥候。</RR_FrontierTooLate>
+  <RR_FrontierFall>中央通道将在10秒后坍塌。请走侧面矿道。还剩一分钟。</RR_FrontierFall>
+  <RR_FrontierHold>在警钟旁坚守 {0}，并清除七格内的敌人。</RR_FrontierHold>
+  <RR_FrontierStand>保卫村庄！在警钟五格内坚守10秒。</RR_FrontierStand>
+  <RR_FrontierDuel>击败军阀。可用决斗石引出军阀。</RR_FrontierDuel>
+  <RR_FrontierTalk>击败军阀，或与{0}达成停战协议。</RR_FrontierTalk>
+  <RR_FrontierSecure>夺取议事厅的战旗。</RR_FrontierSecure>
+  <RR_FrontierCacheAction>打开藏箱（{0}）</RR_FrontierCacheAction>
+  <RR_FrontierSignalAction>解除警报（{0}）</RR_FrontierSignalAction>
+  <RR_FrontierParleyAction>谈判解救斥候（{0}）</RR_FrontierParleyAction>
+  <RR_FrontierKeyAction>偷取钥匙并开启牢门（{0}）</RR_FrontierKeyAction>
+  <RR_FrontierSwitchAction>改接陷阱（{0}）</RR_FrontierSwitchAction>
+  <RR_FrontierSurveyAction>抄录勘测记录（{0}）</RR_FrontierSurveyAction>
+  <RR_FrontierRefugeAction>清理竖井并疏散矿工（{0}）</RR_FrontierRefugeAction>
+  <RR_FrontierVillageAction>召集村民（{0}）</RR_FrontierVillageAction>
+  <RR_FrontierStandardAction>夺取战旗（{0}）</RR_FrontierStandardAction>
+  <RR_FrontierChallengeAction>挑战军阀（{0}）</RR_FrontierChallengeAction>
+  <RR_FrontierTruceAction>谈判停战（{0}）</RR_FrontierTruceAction>
+  <RR_FrontierWarning>援兵将在 {0} 后到达</RR_FrontierWarning>
+  <RRText_Goblin>地精</RRText_Goblin>
+  <RRText_Kobold>狗头人</RRText_Kobold>
+</LanguageData>

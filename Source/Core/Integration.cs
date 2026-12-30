@@ -27,6 +27,7 @@ public sealed partial class Options : ModSettings
     public bool pointBuy=true;
     public bool slaveClasses=true;
     public int raiderFrequency=2;
+    public bool adventurerGear=true,limitGearTech=true,nativeGearOnly,frontierJobs=true;
     public bool showVisitorBuilds;
     public int enemyLevelPercent=100,enemyAbilityActivity=1,enemySpellCap=9;
     public int buyBudget=27;
@@ -53,6 +54,8 @@ public sealed partial class Options : ModSettings
         forceSaves=source.forceSaves;lanceSaves=source.lanceSaves;legacySaves=source.legacySaves;
         slaveClasses=source.slaveClasses;
         raiderFrequency=source.raiderFrequency;
+        frontierJobs=source.frontierJobs;
+        adventurerGear=source.adventurerGear;limitGearTech=source.limitGearTech;nativeGearOnly=source.nativeGearOnly;
         showVisitorBuilds=source.showVisitorBuilds;
         enemyLevelPercent=source.enemyLevelPercent;enemyAbilityActivity=source.enemyAbilityActivity;
         enemySpellCap=source.enemySpellCap;
@@ -98,6 +101,10 @@ public sealed partial class Options : ModSettings
         Scribe_Values.Look(ref mappedFormsOnly,"rrMappedFormsOnly",false);
         Scribe_Values.Look(ref slaveClasses,"rrSlaveClasses",true);
         Scribe_Values.Look(ref raiderFrequency,"rrRaiderFrequency",2);
+        Scribe_Values.Look(ref frontierJobs,"rrFrontierJobs",true);
+        Scribe_Values.Look(ref adventurerGear,"rrAdventurerGear",true);
+        Scribe_Values.Look(ref limitGearTech,"rrLimitGearTech",true);
+        Scribe_Values.Look(ref nativeGearOnly,"rrNativeGearOnly");
         Scribe_Values.Look(ref showVisitorBuilds,"rrShowVisitorBuilds");
         raiderFrequency=Math.Clamp(raiderFrequency,0,4);
         Scribe_Values.Look(ref enemyLevelPercent,"rrEnemyLevelPercent",100);

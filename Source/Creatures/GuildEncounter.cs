@@ -60,7 +60,7 @@ public sealed class GuildEncounter : SitePartWorker
         Find.LetterStack.ReceiveLetter(g.Title,"RR_Assault".Translate(),LetterDefOf.ThreatSmall,
             new LookTargets(g.leader,g.captive));
     }
-    static void SpawnCaptive(Map map,GuildLedger g,Faction faction,IntVec3 cell){
+    internal static void SpawnCaptive(Map map,GuildLedger g,Faction faction,IntVec3 cell){
         g.captive=PrisonerWillingToJoinQuestUtility.GeneratePrisoner(map.Tile,faction);
         GenSpawn.Spawn(g.captive,cell,map);
         g.captive.mindState.WillJoinColonyIfRescued=true;

@@ -41,20 +41,21 @@ internal static class GuildCompany
             GuildLedger.CurrentLedger?.Assist(map,__0.faction);
     }
 
-    internal static Pawn Spawn(Map map,IntVec3 cell,Faction faction,PathClass path,int level,bool equipped,string subclass=null){
+    internal static Pawn Spawn(Map map,IntVec3 cell,Faction faction,PathClass path,int level,bool equipped,string subclass=null,XenotypeDef lineage=null){
         var kind=PawnKindDef.Named(path==PathClass.Ranger?"Tribal_Archer":"Tribal_Warrior");
         var pawn=PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind,faction,tile:map.Tile,
-            forceGenerateNewPawn:true,allowPregnant:false,mustBeCapableOfViolence:true,
+            forcedXenotype:lineage,forceGenerateNewPawn:true,allowPregnant:false,mustBeCapableOfViolence:true,
             canGeneratePawnRelations:false,developmentalStages:DevelopmentalStage.Adult));
-        GuildOutfit.Dress(pawn,path);
+
         if(equipped){
             if(pawn.equipment.Primary!=null)pawn.equipment.DestroyEquipment(pawn.equipment.Primary);
             var blade=path==PathClass.Paladin?"RR_DawnOath":"RR_Cinder";
             pawn.equipment.AddEquipment((ThingWithComps)ThingMaker.MakeThing(ThingDef.Named(blade)));
             pawn.apparel.Wear((Apparel)ThingMaker.MakeThing(ThingDef.Named("RR_Ward")),true);
         }
-        GenSpawn.Spawn(pawn,cell,map);
         if(pawn.GetComp<OriginComp>()?.MakeAdventurer(path,level,subclass)==true){
+            GuildOutfit.Dress(pawn,map);
+            GenSpawn.Spawn(pawn,cell,map);
             if(!equipped)GuildUndead.Provision(pawn);
             return pawn;
         }

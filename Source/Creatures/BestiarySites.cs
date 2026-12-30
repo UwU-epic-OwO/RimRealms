@@ -100,11 +100,11 @@ public sealed class BestiaryGuards : SitePartWorker
             var guard=PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind??PawnKindDefOf.Pirate,faction,
                 tile:map.Tile,forceGenerateNewPawn:true,allowPregnant:false,mustBeCapableOfViolence:true,
                 canGeneratePawnRelations:false,developmentalStages:DevelopmentalStage.Adult));
-            GenSpawn.Spawn(guard,cell,map);
             if(kind!=null){
+                GenSpawn.Spawn(guard,cell,map);
                 guard.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent,
                     forced:true,forceWake:true,transitionSilently:true);
-            }else guards.Add(guard);
+            }else{guard.Position=cell;guards.Add(guard);}
         }
         if(guards.Count==0)return;
         int rank=Math.Clamp(part.parms.randomValue,1,20);
@@ -112,6 +112,7 @@ public sealed class BestiaryGuards : SitePartWorker
         foreach(var member in AdventurerParty.Plan(guards,guards.Count,levels,float.MaxValue))
             member.pawn.GetComp<OriginComp>()?.MakeAdventurer(member.path,member.rank,
                 OriginComp.RaidSubclass(member.path,Rand.Range(0,OriginComp.RaidBranchCount(member.path))));
+        foreach(var p in guards)GenSpawn.Spawn(p,p.Position,map);
         LordMaker.MakeNewLord(faction,new LordJob_DefendPoint(guards[0].Position,8f,26f),map,guards);
     }
 }

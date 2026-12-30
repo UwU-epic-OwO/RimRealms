@@ -67,6 +67,13 @@ internal static class AncestryGeneration
         request.MustBeCapableOfViolence || request.KindDef?.isFighter==true ? fighters : all;
     internal static XenotypeDef[] Pool(PawnGenerationRequest request)=>Groups(request).SelectMany(x=>x).ToArray();
 
+    internal static XenotypeDef Frontier(string people){
+        if(!ModsConfig.BiotechActive || !SetupControls.NativeLineages || !RimDndMod.Settings.ancestryFactions)return null;
+        return Families.FirstOrDefault(f=>f.native.defName=="RR_"+people)?.Choices(RimDndMod.Settings)
+            .Where(x=>x.canGenerateAsCombatant).RandomElementWithFallback();
+    }
+    static string Community(Faction f)=>f?.def.defName switch{
+        "RR_GoblinFaction"=>"Goblin","RR_KoboldFaction"=>"Kobold","RR_OrcFaction"=>"Orc",_=>null};
     static bool Eligible(PawnGenerationRequest request,XenotypeDef original){
         if(!SetupControls.NativeLineages || all.Length==0 || original!=XenotypeDefOf.Baseliner || RimDndMod.Settings?.ancestryFactions!=true ||
             request.Context!=PawnGenerationContext.NonPlayer || request.Faction==null || request.Faction.IsPlayer ||
@@ -75,11 +82,12 @@ internal static class AncestryGeneration
             request.ForceBaselinerChance>0 || request.AllowedXenotypes!=null || request.ForcedMutant!=null ||
             request.ForcedEndogenes!=null || request.ForcedXenogenes!=null || request.PawnKindDefGetter!=null ||
             request.AllowedDevelopmentalStages!=DevelopmentalStage.Adult || request.FixedBiologicalAge<13)return false;
-        return request.Faction.def.defName is "Pirate" or "OutlanderCivil" or "OutlanderRough" or
+        return Community(request.Faction)!=null || request.Faction.def.defName is "Pirate" or "OutlanderCivil" or "OutlanderRough" or
             "TribeCivil" or "TribeRough" or "TribeSavage";
     }
 
     static XenotypeDef Pick(PawnGenerationRequest request,XenotypeDef original,float roll){
+        if(Community(request.Faction) is string familyName)return Frontier(familyName)??original;
         var pool=Groups(request);
         if(!(roll>=0 && roll<Share) || pool.Length==0)return original;
         // Split a single draw by family, then provider. Adding two elf variants

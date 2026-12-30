@@ -187,6 +187,7 @@ public sealed partial class OriginComp
             var oldBuild=build;
             build=AdventurerDraft(C.Fighter,16,true,null);
             var limits=RaidLevels.For(map);
+            log($"Raid fixture level={limits.leader} multiplier={EnemyTuning.LevelPercent} adult={Caster.DevelopmentalStage} active={Active} map={Caster.Map==map}");
             check(limits.leader==16,"Colony veteran sets the leader ceiling");
             var previous=map.mapPawns.AllPawnsSpawned.Select(p=>p.thingIDNumber).ToArray();
             var parms=new IncidentParms{

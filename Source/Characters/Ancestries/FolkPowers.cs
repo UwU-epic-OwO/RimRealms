@@ -28,6 +28,8 @@ public sealed partial class OriginComp
         })+" Resourceful lets you reroll a failed save once per 24 hours.",
         "Dwarf"=>"Dwarven Toughness reduces incoming damage by 10%. Stonecunning doubles mining speed and reveals nearby hidden enemies for 30 seconds.",
         "Halfling"=>"Brave grants advantage on saving throws against fear. Halfling Luck lets you reroll a natural 1 once per saving throw. Nimbleness halves trap spring chance.",
+        "Goblin"=>"RR_GoblinTrick".Translate().ToString(),
+        "Kobold"=>"RR_KoboldTrick".Translate().ToString(),
         "Orc"=>"Adrenaline Rush doubles movement speed and grants temporary hit points. Relentless Endurance mends fresh injuries when downed once per 24 hours.",
         _=>null
     };

@@ -351,6 +351,12 @@ internal sealed partial class RulesPanel
                 Toggle("RRHelp_showVisitorBuilds","RR_VisitorShow".Translate(),ref o.showVisitorBuilds);
                 o.raiderFrequency=Select("RRHelp_raiderFrequency","Adventurers among eligible raiders",o.raiderFrequency,"Off","1 in 10","1 in 5","Half","RR_Third".Translate());
                 Note("Small raids are exempt. Adventurers scale with the strongest classed adults on the map, within the raid budget.");
+                Toggle("RRHelp_FrontierJobs","RR_FrontierJobs".Translate(),ref o.frontierJobs);
+                Toggle("RRHelp_Gear","RR_Gear".Translate(),ref o.adventurerGear);
+                if(o.adventurerGear){
+                    Toggle("RRHelp_GearTech","RR_GearTech".Translate(),ref o.limitGearTech);
+                    Toggle("RRHelp_GearNative","RR_GearNative".Translate(),ref o.nativeGearOnly);
+                }
                 int levels=o.enemyLevelPercent switch{75=>0,125=>2,150=>3,_=>1};
                 levels=Select("RRHelp_enemyLevelPercent","Adventurer level relative to the party",levels,
                     "75% · Lower","100% · Matched","125% · Veteran","150% · Elite");

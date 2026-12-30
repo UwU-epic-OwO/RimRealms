@@ -8,6 +8,7 @@ Run each smoke probe on a separate disposable colony. Use `-rimdndclass` for the
 
 | Area | What can go wrong | Check before merging |
 | --- | --- | --- |
+| Tech limits for gear | Some manufactured materials have an undefined tech level. A medieval wizard could receive masterwork hyperweave. | Run `-rrfrontier` with Core, CE, Medieval Overhaul and both. Check the advanced wizard, the medieval outfit, locked clothing and an empty stuff filter. Reload Gear with `-rimdndreload`. |
 | Conflicting test flags | The Fabricate and Artificer probes shared a flag and could modify the same colony concurrently. | Run `-rimdndclass -rrfabricatebill` and check one slot and 20 granite blocks in `classes.txt`. Use a fresh copy for [`-rrindustry`](IndustryChecks.md) and check `industry.txt` for PASS. |
 | Class roster changes | Adding Artificer made a mixed build attempt a 21st level. A guide generator can also pass its internal counts while the checked-in guide is stale. | Run `Tests/Progression.ps1` and `Tests/ClassGuide.ps1 -VerifyOnly` separately. Run `-rimdndclass` on a fresh colony with and without Biotech. Verify all available subclasses reach level 20 and the combined build includes every class within 20 levels. |
 | Temporary work bans | The animal hediff zeros disabled work. Checkbox mode can hide a saved priority of 1 behind a displayed 3. | Run `-rrformwork`, then reload WorkingBear. Check Growing 1 and Crafting 4, overlapping forms, manual reversion, expiry, broken vitality and a previously unchecked job. |

@@ -15,6 +15,7 @@ public sealed partial class OriginComp
         ["Loxodon"]=new[]{"Loxodon"},["Tabaxi"]=new[]{"Tabaxi"},["Shifter"]=new[]{"Shifter"},
         ["Human"]=new[]{"Artisan","Scholar","Scout"},
         ["Dwarf"]=new[]{"Dwarf"},["Halfling"]=new[]{"Halfling"},["Orc"]=new[]{"Orc"},
+        ["Goblin"]=new[]{"Goblin"},["Kobold"]=new[]{"Kobold"},
         ["Goliath"]=new[]{"Cloud","Fire","Frost","Hill","Stone","Storm"},
         ["Aasimar"]=new[]{"Heavenly Wings","Inner Radiance","Necrotic Shroud"},
         ["Dragonborn"]=new[]{"Red","Blue","White","Green","Black","Gold","Silver","Bronze","Copper","Brass"},

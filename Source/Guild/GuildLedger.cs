@@ -11,7 +11,8 @@ namespace RimDND;
 
 internal enum GuildJob { Fallen=0, Greymaw=1, Ash=2, Bounty=3, Lich=4, Warg=5, Sabotage=6, Rescue=7, Archive=8, Signal=9,
     Survey=10, Roadblock=11, Watch=12, Salvage=13, RescuePorters=14, Stores=15, Fold=16,
-    Dispatch=17, Siege=18, Crossing=19, Seal=20 }
+    Dispatch=17, Siege=18, Crossing=19, Seal=20,
+    Warrens=21, WarrensRace=22, Mine=23, MineCollapse=24, Stronghold=25, WarCouncil=26 }
 internal enum GuildStage { Waiting, Offered, Travel, Assault, Return, Claim, Paid, Failed }
 
 public sealed partial class GuildLedger : GameComponent
@@ -46,22 +47,23 @@ public sealed partial class GuildLedger : GameComponent
     int closed,cursor,earned;
     internal int swiftUntil;
     internal bool Hunt=>job is GuildJob.Greymaw or GuildJob.Bounty or GuildJob.Warg;
-    internal bool Underground=>NewJob(job) || job is GuildJob.Lich or GuildJob.Sabotage or GuildJob.Rescue or GuildJob.Archive or GuildJob.Signal;
+    internal bool Underground=>FrontierRun.Is(job) || NewJob(job) || job is GuildJob.Lich or GuildJob.Sabotage or GuildJob.Rescue or GuildJob.Archive or GuildJob.Signal;
     internal Thing storeA,storeB;
     internal int storesBroken;
     internal TaggedString StoreProgress=>"RR_StoreBroken".Translate((storesBroken&1)+((storesBroken>>1)&1));
     internal bool Veteran=>reputation>=10;
-    internal int Silver=>PayFor(job,level);
+    internal int Silver=>frontier?.silver??PayFor(job,level);
     internal int PayFor(GuildJob key,int rank)=>BasePay(key)*(Math.Clamp(rank,3,20)+1)/4;
     internal static int ContractXP(GuildJob key,int rank){
         int day=Experience.WorkCap(Math.Clamp(rank,3,19));
         return Group(key)>=0?day/2:key is GuildJob.Lich or GuildJob.Signal?day*3/2:day;
     }
-    internal int XP=>ContractXP(job,level);
+    internal int XP=>frontier?.xp??ContractXP(job,level);
     int BasePay(GuildJob key)=>key switch{
+        _ when FrontierRun.Is(key)=>FrontierRun.Veteran(key)?560:240,
         GuildJob.Lich or GuildJob.Signal=>750,GuildJob.Ash or GuildJob.Sabotage or GuildJob.Archive=>500,
         _ when Group(key)>0 && !allRepeatSilver=>0,_ when Group(key)>=0=>150,_=>300};
-    internal bool Bonus=>rescued && job!=GuildJob.Rescue || (Hunt && swiftUntil>0 && stage is GuildStage.Return or GuildStage.Claim);
+    internal bool Bonus=>rescued && !FrontierRun.Is(job) && job!=GuildJob.Rescue || (Hunt && swiftUntil>0 && stage is GuildStage.Return or GuildStage.Claim);
     internal int Renown=>Group(job)>=0?5:Bonus?15:10;
     internal bool Closed(GuildJob key)=>(closed & (1<<(int)key))!=0;
     internal PlanetTile tile=PlanetTile.Invalid;
@@ -81,9 +83,10 @@ public sealed partial class GuildLedger : GameComponent
         GuildJob.Warg,GuildJob.Sabotage,GuildJob.Rescue,GuildJob.Archive,GuildJob.Signal,GuildJob.Bounty};
     internal static int Required(GuildJob key)=>key switch{
         GuildJob.Lich or GuildJob.Signal=>20,GuildJob.Ash or GuildJob.Sabotage or GuildJob.Archive=>10,_ when Group(key)>0=>5*Group(key),_=>0};
-    internal bool CanTake(GuildJob key)=>!Closed(key) && reputation>=Required(key) && (!NewJob(key) || Expanded) && Wait(Group(key))==0;
+    internal bool CanTake(GuildJob key)=>FrontierRun.Is(key)?FrontierRun.Offered(key):
+        Find.Storyteller.difficulty.allowViolentQuests && !Closed(key) && reputation>=Required(key) && (!NewJob(key) || Expanded) && Wait(Group(key))==0;
     internal static int LevelFor(Map home,GuildJob key)=>LevelFor(RaidLevels.For(home).party,key);
-    internal static int LevelFor(int partyLevel,GuildJob key)=>Math.Clamp(partyLevel,
+    internal static int LevelFor(int partyLevel,GuildJob key)=>FrontierRun.Is(key)?FrontierRun.Rank(key,partyLevel):Math.Clamp(partyLevel,
         Required(key) switch{20=>10,10=>7,5=>5,_=>3},20);
     internal PlanetTile Destination(Map home,GuildJob key){
         // A posting has a stable nearby destination at the board being used.
@@ -97,7 +100,7 @@ public sealed partial class GuildLedger : GameComponent
     }
     internal bool SelectOffer(Map home,GuildJob key){
         if(stage!=GuildStage.Offered || !CanTake(key))return false;
-        var target=portalMode?home.Tile:Destination(home,key);
+        var target=portalMode || FrontierRun.Is(key)?home.Tile:Destination(home,key);
         if(!target.Valid)return false;
         tile=target;
         job=key;
@@ -107,18 +110,19 @@ public sealed partial class GuildLedger : GameComponent
         return true;
     }
     internal bool BladeAvailable(GuildJob key)=>key is GuildJob.Fallen or GuildJob.Greymaw or GuildJob.Ash && (earned&4)==0;
-    internal static string Rules(GuildJob key)=>(key==GuildJob.Rescue?"RR_RescueRules":"RR_GuildRules").Translate();
-    internal string ReturnText=>(job==GuildJob.Rescue?"RR_RescueReturn":missionGate!=null?"RR_PortalReturn":"RR_GuildReturn").Translate();
+    internal static string Rules(GuildJob key)=>(FrontierRun.Is(key)?"RR_FrontierRules":key==GuildJob.Rescue?"RR_RescueRules":"RR_GuildRules").Translate();
+    internal string ReturnText=>(FrontierRun.Rescue(job) || job==GuildJob.Rescue?"RR_RescueReturn":missionGate!=null?"RR_PortalReturn":"RR_GuildReturn").Translate();
     internal static string Brief(GuildJob key,int rank)=>key==GuildJob.Signal?
         "RR_SignalTerms".Translate(rank,SignalRadius,SignalSeconds):("RR_"+key+"Terms").Translate(rank);
-    internal string Terms=>Brief(job,level)+
+    internal string Terms=>Brief(job,level)+(frontier!=null?"\n"+frontier.Summary:"")+
         (NewJob(job)?"\n"+RouteHint(job):"")+
         (BladeAvailable(job)?" "+"RR_BonusBlade".Translate().ToString():"")+
         "\n\n"+Rules(job)+
         (missionGate!=null?"\n"+"RR_HomeInstructions".Translate().ToString():"")+"\n\n"+Payment(Silver,Group(job)>=0?5:10)+
-        (badgeReward?"\n"+"RR_BadgeExtra".Translate():"")+"\n"+"RR_GuildXP".Translate(XP*AdventureRules.Now.jobs/100)+(job==GuildJob.Bounty && !industryRewards?"":"\n"+PrizeNote(job));
+        (badgeReward?"\n"+"RR_BadgeExtra".Translate():"")+"\n"+"RR_GuildXP".Translate(XP*AdventureRules.Now.jobs/100)+(FrontierRun.Is(job) || job==GuildJob.Bounty && !industryRewards?"":"\n"+PrizeNote(job));
     internal IEnumerable<string> Choices=>Rewards(job,Bonus);
     internal IEnumerable<string> Rewards(GuildJob key,bool bonus){
+            if(FrontierRun.Is(key)){yield return "Silver";yield break;}
             if(Group(key)==2){yield return Commission;yield break;}
             if(industryRewards && (key==GuildJob.Warg || Group(key)>=0)){yield return Part;yield break;}
             if(key==GuildJob.Bounty){yield return "Silver";yield break;}
@@ -139,6 +143,7 @@ public sealed partial class GuildLedger : GameComponent
     }
     public GuildLedger(Game game){}
     public override void ExposeData(){
+        Scribe_Deep.Look(ref frontier,"rrFrontier");
         ExposeDiplomacy();
         ExposeDepths();
         ExposeRepeats();
@@ -175,8 +180,10 @@ public sealed partial class GuildLedger : GameComponent
         Scribe_Values.Look(ref next,"next");
         if(Scribe.mode==LoadSaveMode.PostLoadInit)party??=new();
     }
-    internal bool Available=>Find.Storyteller.difficulty.allowViolentQuests && GuildCompany.Existing?.HostileTo(Faction.OfPlayer)!=true;
-    void Advance()=>cursor=Group(job)>=0?0:(Array.IndexOf(Jobs,job)+1)%(Jobs.Length-1);
+    internal FrontierRun frontier;
+    internal bool Available=>(Find.Storyteller.difficulty.allowViolentQuests || FrontierRun.Is(job) &&
+        (frontier?.peaceful??FrontierRun.Offered(job))) && GuildCompany.Existing?.HostileTo(Faction.OfPlayer)!=true;
+    void Advance()=>cursor=FrontierRun.Is(job)?cursor:Group(job)>=0?0:(Array.IndexOf(Jobs,job)+1)%(Jobs.Length-1);
     GuildJob Draw(){
         for(int i=0;i<Jobs.Length-1;i++){
             var key=Jobs[(cursor+i)%(Jobs.Length-1)];
@@ -188,12 +195,12 @@ public sealed partial class GuildLedger : GameComponent
         if(GuildCompany.Register().HostileTo(Faction.OfPlayer))return;
         Refresh();
         if((stage is GuildStage.Paid or GuildStage.Failed) && Now>=deadline)stage=GuildStage.Waiting;
-        if(stage!=GuildStage.Waiting || Now<deadline || !Find.Storyteller.difficulty.allowViolentQuests ||
+        if(stage!=GuildStage.Waiting || Now<deadline || !Find.Storyteller.difficulty.allowViolentQuests && !FrontierRun.Offered(GuildJob.Warrens) ||
             !home.IsPlayerHome || home.Tile.LayerDef.isSpace)return;
-        job=Draw();
+        job=Find.Storyteller.difficulty.allowViolentQuests?Draw():GuildJob.Warrens;
         Rand.PushState(Gen.HashCombineInt(home.uniqueID,Now/60000));
         try{
-            if(portalMode)tile=home.Tile;
+            if(portalMode || FrontierRun.Is(job))tile=home.Tile;
             else if(!TileFinder.TryFindNewSiteTile(out tile,home.Tile,1,5,false,null,0,false,TileFinderMode.Near,false,false)){
                 deadline=Now+60000;
                 return;
@@ -223,16 +230,18 @@ public sealed partial class GuildLedger : GameComponent
     internal bool Accept(Thing board=null){
         Refresh();
         if(stage!=GuildStage.Offered || !Available || !CanTake(job))return false;
-        if(portalMode){
+        if(portalMode || FrontierRun.Is(job)){
             missionGate=Deliver(board,true);
             if(missionGate==null)return false;
         }
         badgeReward=OffersBadge(job);
+        if(FrontierRun.Is(job))frontier=FrontierRun.Commit(this,board.Map);
         var slate=new Slate();
         slate.Set("points",500f);
         slate.Set("siteTile",tile);
         quest=QuestUtility.GenerateQuestAndMakeAvailable(DefDatabase<QuestScriptDef>.GetNamed("RR_GuildContract"),slate);
         if(quest==null){
+            frontier=null;
             missionGate?.Retire();
             missionGate=null;
             return false;
@@ -250,7 +259,7 @@ public sealed partial class GuildLedger : GameComponent
     }
     internal void Refresh(){
         if(stage==GuildStage.Offered){
-            if(Now>=deadline || !Available || !portalMode && Find.WorldObjects.AnyWorldObjectAt(tile))Decline();
+            if(Now>=deadline || !Available || !portalMode && !FrontierRun.Is(job) && Find.WorldObjects.AnyWorldObjectAt(tile))Decline();
             return;
         }
         if(stage is GuildStage.Travel or GuildStage.Assault or GuildStage.Return){
@@ -261,7 +270,7 @@ public sealed partial class GuildLedger : GameComponent
                     captive.mindState.WillJoinColonyIfRescued=true;
             }
             if(Now>=deadline || quest?.Historical==true){Close(false);return;}
-            if(job==GuildJob.Rescue && stage!=GuildStage.Travel &&
+            if((job==GuildJob.Rescue || FrontierRun.Rescue(job)) && stage!=GuildStage.Travel &&
                 (captive==null || captive.Dead || captive.Destroyed ||
                 rescued && (captive.Faction!=Faction.OfPlayer || captive.IsPrisoner))){
                 Close(false);
@@ -269,7 +278,7 @@ public sealed partial class GuildLedger : GameComponent
             }
             if(!rescued && captive?.Faction==Faction.OfPlayer && !captive.IsPrisoner && !captive.Dead){
                 rescued=true;
-                if(job!=GuildJob.Rescue)Messages.Message("RR_Freed".Translate(),captive,MessageTypeDefOf.PositiveEvent);
+                if(job!=GuildJob.Rescue && !FrontierRun.Rescue(job))Messages.Message("RR_Freed".Translate(),captive,MessageTypeDefOf.PositiveEvent);
             }
         }
         if(stage==GuildStage.Travel){
@@ -281,6 +290,7 @@ public sealed partial class GuildLedger : GameComponent
             // An unresolved reference on reload is never evidence of destruction.
             if(map==null){Close(false);return;}
             bool lost=job switch{
+                _ when FrontierRun.Is(job)=>frontier==null || frontier.Lost(map),
                 GuildJob.Sabotage=>(storesBroken&1)==0 && storeA?.Map!=map || (storesBroken&2)==0 && storeB?.Map!=map,
                 GuildJob.Rescue=>captive.MapHeld!=map && !rescued,
                 GuildJob.Signal=>SignalLost(map),
@@ -294,11 +304,16 @@ public sealed partial class GuildLedger : GameComponent
                 if(pawn!=captive && pawn is not SummonedPawn && !party.Contains(pawn))party.Add(pawn);
             // Map generation precedes the caravan entering at the edge.
             if(party.Count==0)return;
+            if(frontier!=null && !visitors.Any(p=>party.Contains(p))){
+                if(!party.Any(p=>p!=null && !p.Dead && !p.Destroyed))Close(false);
+                return;
+            }
             if(!visitors.Any(p=>party.Contains(p) && !p.Downed)){
                 Close(false);
                 return;
             }
             bool won=job switch{
+                _ when FrontierRun.Is(job)=>frontier.Update(this,map),
                 GuildJob.Sabotage=>storesBroken==3,
                 GuildJob.Rescue=>rescued,
                 GuildJob.Signal=>SignalWon(map),
@@ -323,13 +338,13 @@ public sealed partial class GuildLedger : GameComponent
                 if(missionGate?.exit?.Spawned==true)
                     Find.LetterStack.ReceiveLetter(Title,ReturnText,LetterDefOf.PositiveEvent,missionGate.exit);
                 else Messages.Message(ReturnText,MessageTypeDefOf.PositiveEvent);
-            }else if(leader!=null)GuildEncounter.Strike(this,map);
+            }else if(frontier==null && leader!=null)GuildEncounter.Strike(this,map);
         }
         if(stage!=GuildStage.Return)return;
         if(site?.Spawned!=true)site=null;
         bool Alive(Pawn p)=>p!=null && !p.Dead && !p.Destroyed && p.Faction==Faction.OfPlayer;
         if(!party.Any(Alive) || Now>=deadline){Close(false);return;}
-        if(job==GuildJob.Rescue && captive.MapHeld?.IsPlayerHome!=true)return;
+        if((job==GuildJob.Rescue || FrontierRun.Rescue(job)) && captive.MapHeld?.IsPlayerHome!=true)return;
         if(!party.Any(p=>Alive(p) && p.MapHeld?.IsPlayerHome==true))return;
         stage=GuildStage.Claim;
         captive=null;
@@ -403,7 +418,8 @@ public sealed partial class GuildLedger : GameComponent
         return true;
     }
     internal void Close(bool won){
-        RecordOutcome(won);
+        if(frontier==null)RecordOutcome(won);
+        frontier=null;
         Advance();
         stage=won?GuildStage.Paid:GuildStage.Failed;
         if(site?.Spawned==true && !site.HasMap)Find.WorldObjects.Remove(site);
@@ -464,7 +480,9 @@ public sealed class GuildTarget : QuestPart
     public override string DescriptionPart {
         get {
             var g=GuildLedger.CurrentLedger;
-            if(g.quest!=quest || !GuildLedger.NewJob(g.job))return null;
+            if(g.quest!=quest)return null;
+            if(g.frontier!=null)return g.stage==GuildStage.Assault?g.frontier.Progress:g.stage==GuildStage.Return?g.ReturnText:null;
+            if(!GuildLedger.NewJob(g.job))return null;
             return g.stage==GuildStage.Assault?g.RepeatProgress:g.stage==GuildStage.Return?g.ReturnText:null;
         }
     }

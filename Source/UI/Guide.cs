@@ -13,7 +13,7 @@ public sealed class MainTabWindow_Guide : MainTabWindow
 
     // IDs are independent of translated titles and of the installed modules.
     internal static readonly string[] Chapters = {
-        "Start", "Practice", "Guild", "Contracts", "Repeats", "FieldJobs", "Dungeons", "Finds", "Caverns", "Relations", "Runes", "Tools", "Industry", "Tuning", "Service", "Scores", "Classes", "Plan", "Retrain",
+        "Start", "Practice", "Guild", "Contracts", "Frontier", "Repeats", "FieldJobs", "Dungeons", "Finds", "Caverns", "Relations", "Runes", "Tools", "Industry", "Tuning", "Service", "Scores", "Classes", "Plan", "Retrain",
         "Combat", "Defense", "Auto", "Delegate", "Book", "Slots", "Aim", "Focus", "Healing",
         "Colony", "Companions", "Travel", "Raid", "Ancestry", "Beasts", "Rules"
     };
@@ -48,7 +48,7 @@ public sealed class MainTabWindow_Guide : MainTabWindow
         bool guild = DefDatabase<ThingDef>.GetNamedSilentFail("RR_NoticeBoard")!=null;
         foreach(string id in Chapters)
         {
-            if(!guild && id is "Guild" or "Contracts" or "Relations" or "Repeats" or "FieldJobs" or "Finds") continue;
+            if(!guild && id is "Guild" or "Contracts" or "Frontier" or "Relations" or "Repeats" or "FieldJobs" or "Finds") continue;
             if(id=="Dungeons" && (!guild || DefDatabase<ThingDef>.GetNamedSilentFail("RR_StairExit")==null)) continue;
             if(id=="Caverns" && (!guild || DefDatabase<ThingDef>.GetNamedSilentFail("RR_IceSpire")==null)) continue;
             if(id=="Runes" && (!guild || DefDatabase<ThingDef>.GetNamedSilentFail("RR_RuneFlameTongue")==null)) continue;

@@ -41,7 +41,8 @@ public sealed partial class GuildStair : MapPortal
         Map map;
         var previous=CryptRooms.Requested;
         try{
-            if(mission)CryptRooms.Requested=g.job switch{
+            if(mission && g.frontier!=null)FrontierLayout.Request=g.frontier;
+            else if(mission)CryptRooms.Requested=g.job switch{
                 >= GuildJob.Survey => g.RepeatPlan,
                 GuildJob.Sabotage=>CryptPlan.Foundry,
                 GuildJob.Signal=>CryptPlan.Volcanic,
@@ -51,7 +52,8 @@ public sealed partial class GuildStair : MapPortal
             };
             else if(manifest!=null)CryptRooms.Requested=manifest.plan;
             map=base.GeneratePocketMapInt();
-        }finally{CryptRooms.Requested=previous;}
+        }finally{CryptRooms.Requested=previous;FrontierLayout.Request=null;}
+        if(mission && g.frontier!=null){g.frontier.Start(g,map);return map;}
         if(mission && !g.Lich){
             var rooms=new[]{new IntVec3(0,0,17),new IntVec3(-17,0,0),new IntVec3(17,0,0),new IntVec3(17,0,17)};
             GuildEncounter.Populate(map,g,rooms.Select(offset=>map.Center+offset).ToList(),Faction.OfAncientsHostile);
