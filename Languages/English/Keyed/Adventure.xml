@@ -1,0 +1,75 @@
+<LanguageData>
+  <RR_Quick>Quick start</RR_Quick>
+  <RR_FineBalance>Fine tuning</RR_FineBalance>
+  <RR_ScopeDefaults>Defaults for future colonies. Saved colonies keep their own rules.</RR_ScopeDefaults>
+  <RR_ScopeLocal>These rules belong to this colony. Other saves keep their own settings.</RR_ScopeLocal>
+  <RR_ConfirmColony>Apply to this colony</RR_ConfirmColony>
+  <RR_Third>1 in 3</RR_Third>
+  <RR_Preset>Adventure preset</RR_Preset>
+  <RR_StoryMode>Story</RR_StoryMode>
+  <RR_NormalMode>Standard</RR_NormalMode>
+  <RR_HardMode>Veteran</RR_HardMode>
+  <RR_CustomMode>Custom</RR_CustomMode>
+  <RR_Entry>First class</RR_Entry>
+  <RR_FreeEntry>Free</RR_FreeEntry>
+  <RR_BadgeEntry>Guild Badge</RR_BadgeEntry>
+  <RR_StartBadges>Starting badges</RR_StartBadges>
+  <RR_Supply>Badge availability</RR_Supply>
+  <RR_Scarce>Scarce</RR_Scarce>
+  <RR_Abundant>Abundant</RR_Abundant>
+  <RR_EarnXP>Experience gain</RR_EarnXP>
+  <RR_TradeRate>Trader badges</RR_TradeRate>
+  <RR_LootRate>Dungeon and ancient loot</RR_LootRate>
+  <RR_QuestRate>Quest badges</RR_QuestRate>
+  <RR_RecoveryOffer>Emergency supply contract</RR_RecoveryOffer>
+  <RR_WorkRate>Work XP</RR_WorkRate>
+  <RR_FightRate>Combat XP</RR_FightRate>
+  <RR_JobRate>Guild XP</RR_JobRate>
+  <RR_DamageRate>Attribute damage</RR_DamageRate>
+  <RR_AimRate>Attribute accuracy</RR_AimRate>
+  <RR_DodgeRate>Attribute dodge</RR_DodgeRate>
+  <RR_AutoRate>Automatic and burst fire</RR_AutoRate>
+  <RR_SemiRate>Semi-automatic</RR_SemiRate>
+  <RR_OtherRate>Other ranged weapons</RR_OtherRate>
+  <RR_SpeedNote>Share of aim and recovery time reductions applied to each weapon type.</RR_SpeedNote>
+  <RR_WorldMode>Attribute effects</RR_WorldMode>
+  <RR_Enemies>Adventurer raiders</RR_Enemies>
+  <RR_Power>Enemy level</RR_Power>
+  <RR_Aggression>Enemy ability use</RR_Aggression>
+  <RR_SpellLimit>Enemy spell limit</RR_SpellLimit>
+  <RR_BeastsOn>Bestiary encounters</RR_BeastsOn>
+  <RR_FolkOn>Native ancestries</RR_FolkOn>
+  <RR_VitalModel>Vitality model</RR_VitalModel>
+  <RR_ResistModel>Resistance</RR_ResistModel>
+  <RR_BodyModel>Body health</RR_BodyModel>
+  <RR_SavesOn>Environmental saves</RR_SavesOn>
+  <RR_MixedRule>Mixed</RR_MixedRule>
+  <RR_ResetBalance>Reset to standard</RR_ResetBalance>
+  <RR_BadgeTip>Spend one accessible badge when confirming a first class. Buy one for about 1,000 silver or find one in quests and ruins.</RR_BadgeTip>
+  <RR_FreeTip>Choose a first class at no cost. Badges and emergency contracts are disabled.</RR_FreeTip>
+  <RR_TuneTip>Rates scale the standard chances and XP awards. Zero disables a source. Recovery can still provide a badge if your faction has no adventurers or usable badges.</RR_TuneTip>
+  <RR_DamageMelee>Melee and unarmed</RR_DamageMelee>
+  <RR_DamageThrown>Thrown weapons</RR_DamageThrown>
+  <RR_DamageBow>Bows</RR_DamageBow>
+  <RR_DamageCrossbow>Crossbows</RR_DamageCrossbow>
+  <RR_DamageGun>Firearms</RR_DamageGun>
+  <RR_WeaponBonus>Attribute damage</RR_WeaponBonus>
+  <RR_WeaponRule>{0} modifier × {1} above baseline. Negative modifiers subtract one per point. Current scaling {2}%. Applied once before armor.</RR_WeaponRule>
+  <RR_GunRule>Firearms gain accuracy from attributes and no flat damage.</RR_GunRule>
+  <RR_SpeedShare>Aim and recovery bonus effectiveness</RR_SpeedShare>
+  <RR_DamagePreview>{0} base + ({1}) attribute = {2} before armor and other effects.</RR_DamagePreview>
+  <RR_WeaponDps>Flat bonus per hit, before armor. The weapon’s own DPS excludes the wielder’s bonus.</RR_WeaponDps>
+  <RR_DamageWielder>Wielder</RR_DamageWielder>
+  <RR_BadgeCost>First class · 1 Guild Badge</RR_BadgeCost>
+  <RR_MissingBadge>Carry a Guild Badge or allow one within reach on this map. Your class choice has not been spent.</RR_MissingBadge>
+  <RR_ReliefTitle>The Guild’s first commission</RR_ReliefTitle>
+  <RR_ReliefTerms>Your faction has no adventurers or spare Guild Badges. Gather 50 wood or 25 steel on a home map. Select an unclassed colonist there and use Deliver supplies to exchange the materials for one Guild Badge. This offer ends if you obtain a badge or recruit an adventurer.</RR_ReliefTerms>
+  <RR_ReliefAction>Deliver supplies</RR_ReliefAction>
+  <RR_NeedGoods>Gather 50 accessible wood or 25 steel first.</RR_NeedGoods>
+  <RR_SupplyConfirm>Exchange {0} × {1} for one Guild Badge?</RR_SupplyConfirm>
+  <RR_XPNotice>Work today {0}/{1} XP · Combat and Guild today {2} XP\nWork {3}% · Combat {4}% · Guild {5}%</RR_XPNotice>
+  <RR_BadgeExtra>Additional reward · Guild Badge</RR_BadgeExtra>
+  <RR_HitPlus>Damage</RR_HitPlus>
+  <RR_DamageTotal>Weapon adjustments {0} → {1} damage before armor.</RR_DamageTotal>
+  <RR_StrikeDps>Estimated damage per second for this attack · {0}</RR_StrikeDps>
+</LanguageData>

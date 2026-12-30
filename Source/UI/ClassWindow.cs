@@ -175,7 +175,7 @@ public sealed partial class ClassWindow : Window
     internal enum Gift { Style, Surge, Champion, Bolt, Armor, Recovery, Evocation, Ray, Training }
     static readonly (int icon,string name,string text)[] cards={
         (FeatureArt.Style,"Fighting Style","Choose a permanent weapon or defense bonus. Archery also applies to firearms."),
-        (FeatureArt.Surge,"Action Surge","Gain self haste for 6 seconds: move and work twice as fast, aim faster and recover from melee and ranged attacks twice as fast. Does not interrupt an action already in progress.\nOnce per short rest, twice at Fighter level 17. Allow 6 seconds between uses."),
+        (FeatureArt.Surge,"Action Surge","For 6 seconds, move and work twice as fast. Halve melee recovery. Aim and ranged recovery take up to 50% less time depending on weapon type. Does not interrupt an action already in progress.\nOnce per short rest, twice at Fighter level 17. Allow 6 seconds between uses."),
         (FeatureArt.Champion,"Champion","10% chance to double physical attack damage, rising to 15% at Fighter 15."),
         (FeatureArt.Bolt,"Fire Bolt","You hurl a mote of flame. Its damage increases with your casting ability and character level.\nCantrip   ·   24 cells   ·   3-second cooldown"),
         (FeatureArt.Armor,"Mage Armor","Spend 1 slot to conjure steel plate protection for 6 colony hours. Stronger worn armor takes precedence."),

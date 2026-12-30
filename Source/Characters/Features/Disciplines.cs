@@ -236,7 +236,7 @@ public sealed partial class OriginComp
                 });
         }
         if(build.Rank(C.Rogue)>=3)yield return Button("steadyAim","Steady Aim",FeatureArt.Ray,
-            "While drafted, gain 35% shooting accuracy and spend 30% less time aiming. Move at half speed.",steadyStance?"On":"Off",null,()=>{steadyStance=!steadyStance;Invalidate();});
+            "While drafted, gain 35% shooting accuracy and spend up to 30% less time aiming depending on weapon type. Move at half speed.",steadyStance?"On":"Off",null,()=>{steadyStance=!steadyStance;Invalidate();});
         if(PathIs(C.Rogue,9,"Assassin")){
             bool hidden=ConcealedAssassin;
             yield return Button("disguise","Infiltration",49,"Hide from hostile target searches for up to 60s. An attack or spell ends the disguise. Existing pursuers retain their orders. Recovers after 24 colony hours.",

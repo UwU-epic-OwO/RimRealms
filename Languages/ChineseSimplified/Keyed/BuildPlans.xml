@@ -12,7 +12,7 @@
   <RR_PlanHelp>点击未来特性或载入预设。新规划默认自动升级。</RR_PlanHelp>
   <RR_PlanOn>自动升级   ·   开启</RR_PlanOn>
   <RR_PlanOff>自动升级   ·   关闭</RR_PlanOff>
-  <RR_PlanAutoHelp>按规划自动升级，包括免费的第一级。角色须清醒、未征召且能行动。选项失效时暂停规划，保留经验。</RR_PlanAutoHelp>
+  <RR_PlanAutoHelp>按规划自动升级。徽章模式下需手动确认第一级。角色须清醒、未征召且能行动。选项失效时暂停规划，保留经验。</RR_PlanAutoHelp>
   <RR_PlanLevels>等级</RR_PlanLevels>
   <RR_PlanPoints>属性点</RR_PlanPoints>
   <RR_PlanBook>法术优先级</RR_PlanBook>
@@ -36,9 +36,9 @@
   <RR_PlanXP>再获得 {0} 经验即可按计划升至下一级。</RR_PlanXP>
   <RR_PlanAdvance>升至第 {0} 级</RR_PlanAdvance>
   <RR_PlanAdvanceEmpty>尚无下一级</RR_PlanAdvanceEmpty>
-  <RR_PlanAdvanceHelp>消耗已获得的经验升一级，同时应用规划的属性点和法术优先级。第一级免费。</RR_PlanAdvanceHelp>
+  <RR_PlanAdvanceHelp>消耗已获得的经验升一级，同时应用规划的属性点和法术优先级。徽章模式下第一级需要一枚徽章。</RR_PlanAdvanceHelp>
   <RR_PlanTrim>撤销最后一级规划</RR_PlanTrim>
-  <RR_PlanStart>在职业表中选择未来特性，载入殖民地预设，或在此逐级规划。自动升级包含免费的第一级。</RR_PlanStart>
+  <RR_PlanStart>在职业表中选择未来特性，载入殖民地预设，或在此逐级规划。徽章模式下需手动确认第一级。</RR_PlanStart>
   <RR_PlanTaken>已获得</RR_PlanTaken>
   <RR_PlanFuture>已规划</RR_PlanFuture>
   <RR_PlanNoChoice>职业成长</RR_PlanNoChoice>
@@ -59,7 +59,7 @@
   <RR_PlanTo>正在规划至 {0} 级</RR_PlanTo>
   <RR_QueuedHelp>点击已规划的特性可修改规划。选择更高等级的特性可延长规划。在成长规划中管理法术、属性点及预设。</RR_QueuedHelp>
   <RR_AssignBuild>套用预设</RR_AssignBuild>
-  <RR_AssignHelp>为选中的角色套用殖民地预设，替换相符角色的后续规划并开启自动升级，包括免费的第一级。保留已有选择。</RR_AssignHelp>
+  <RR_AssignHelp>为选中的角色套用殖民地预设，替换相符角色的后续规划并开启自动升级。徽章模式下需手动确认第一级。保留已有选择。</RR_AssignHelp>
   <RR_NoFit>无相符角色</RR_NoFit>
   <RR_GroupFit>可用 {0}/{1}  ·  至 {2} 级</RR_GroupFit>
   <RR_Assigned>{0}   ·   已套用 {1} 人，跳过 {2} 人。</RR_Assigned>

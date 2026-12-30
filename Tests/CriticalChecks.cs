@@ -32,7 +32,10 @@ public sealed partial class OriginComp
                 check(Math.Abs(enhanced-Math.Min(1f,original+(i==3?.05f:.10f)))<.0001f,
                     "CE native comparative chance widens at Fighter "+i);
             }
-            var verb=Caster.meleeVerbs.TryGetMeleeVerb(foe);
+            // Choose a CE weapon explicitly. An ancestry may also grant non-CE natural attacks.
+            Caster.equipment.DestroyAllEquipment();
+            Caster.equipment.AddEquipment((ThingWithComps)ThingMaker.MakeThing(ThingDef.Named("MeleeWeapon_LongSword"),ThingDefOf.Steel));
+            var verb=Caster.equipment.PrimaryEq.AllVerbs.FirstOrDefault(v=>type.IsInstanceOfType(v));
             check(type.IsInstanceOfType(verb),"Uses CE melee verb");
             var crit=AccessTools.Field(type,"isCrit");
             var last=AccessTools.PropertySetter(type,"LastAttackVerb");

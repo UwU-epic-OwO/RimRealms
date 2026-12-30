@@ -976,7 +976,7 @@
   <RRText_Concentration_4cc39d23f>专注 ·</RRText_Concentration_4cc39d23f>
   <RRText_Concentration_Hunter_s_Mark_91ed88a8b>专注 · 猎人印记</RRText_Concentration_Hunter_s_Mark_91ed88a8b>
   <RRText_Concentration_up_to_4e5337fd3>专注，至多</RRText_Concentration_up_to_4e5337fd3>
-  <RRText_Concentration_up_to_20_3c5b98c21>专注，最长 20 秒。你的移动和工作速度翻倍。瞄准和攻击恢复时间减半。</RRText_Concentration_up_to_20_3c5b98c21>
+  <RRText_Concentration_up_to_20_3c5b98c21>专注，最长 20 秒。你的移动和工作速度翻倍。近战攻击间隔减半，瞄准时间和远程攻击间隔按武器类型最多缩短50%。</RRText_Concentration_up_to_20_3c5b98c21>
   <RRText_Cone_of_Cold_db795d0bd>寒冰锥</RRText_Cone_of_Cold_db795d0bd>
   <RRText_Confirmed_impact_after_wards_51edd489f>结界后确认命中：至少 24 / 16 / 12 点伤害。格挡触发此次效果的命中。无视持续伤害。</RRText_Confirmed_impact_after_wards_51edd489f>
   <RRText_Conflicting_mappings_using_native_1a16c5fa9>映射冲突 · 使用原生规则</RRText_Conflicting_mappings_using_native_1a16c5fa9>
@@ -1500,7 +1500,7 @@
   <RRText_First_foe_f4c60774c>首个敌人</RRText_First_foe_f4c60774c>
   <RRText_First_hostile_creature_997581aa5>首个敌方生物</RRText_First_hostile_creature_997581aa5>
   <RRText_First_level_is_free_f5631214b>首级免费</RRText_First_level_is_free_f5631214b>
-  <RRText_First_level_is_free_9631c2b5e>第一级免费。保留现有属性值、技能与热情。</RRText_First_level_is_free_9631c2b5e>
+  <RRText_First_level_is_free_9631c2b5e>徽章模式下第一级需要一枚徽章。保留现有属性值、技能与热情。</RRText_First_level_is_free_9631c2b5e>
   <RRText_First_maneuver_learn_two_cf05a2049>首个战技 · 在武技中再学习两项。</RRText_First_maneuver_learn_two_cf05a2049>
   <RRText_Five_steel_mend_up_f1dd7bdd9>五份钢铁可修复至多25点新伤。缺失部位、植入物与疤痕不予处理。</RRText_Five_steel_mend_up_f1dd7bdd9>
   <RRText_Flame_245eb6d90>火焰</RRText_Flame_245eb6d90>
@@ -3849,7 +3849,7 @@
   <RRText_While_drafted_and_free_e9cbbfb7d>在征召且可自由攻击时，当可见敌人离开你的触及范围，进行一次近战攻击。共享你 6 秒的反应。</RRText_While_drafted_and_free_e9cbbfb7d>
   <RRText_While_drafted_breathe_fire_3849a471b>征召状态下，每 6 秒朝最近的可见敌人喷吐火焰。9 格锥形范围内的敌人受到 24 点火焰伤害。</RRText_While_drafted_breathe_fire_3849a471b>
   <RRText_While_drafted_deal_12_677689329>征召状态下，每 6 秒对 14 格内最近的可见敌人造成 12 点心灵伤害。难度 15 的感知豁免检定失败则震慑其 2 秒。</RRText_While_drafted_deal_12_677689329>
-  <RRText_While_drafted_gain_35_eada17bf9>征召时，射击精度提高35%，瞄准时间减少30%。移动速度减半。</RRText_While_drafted_gain_35_eada17bf9>
+  <RRText_While_drafted_gain_35_eada17bf9>征召时，射击精度提高35%，瞄准时间按武器类型最多缩短30%。移动速度减半。</RRText_While_drafted_gain_35_eada17bf9>
   <RRText_While_empty_handed_deal_10d758ae7>空手时，近战命中额外造成8加一半游荡者等级的心灵伤害，每秒一次。可在武艺中切换。</RRText_While_empty_handed_deal_10d758ae7>
   <RRText_While_empty_handed_your_0945de4bf>空手时，你的近战命中每秒可额外造成 {0} 点心灵伤害。需具备心灵敏感。无消耗。</RRText_While_empty_handed_your_0945de4bf>
   <RRText_While_enabled_Hold_Person_ec76842cb>启用时，定身术和镜影术能让你魅惑一名与你交战的类人生物，持续2秒。感知豁免可抵消。</RRText_While_enabled_Hold_Person_ec76842cb>
@@ -3987,7 +3987,7 @@
   <RRText_You_call_up_a_e71fd6065>你唤起一圈荆棘。每2秒，其外缘上的生物受到36点挥砍伤害。豁免检定失败还会短暂缠住它们。</RRText_You_call_up_a_e71fd6065>
   <RRText_You_can_cast_Shield_59911afca>你可以在魔法沉默中施放护盾术，但这会结束你身上的沉默。</RRText_You_can_cast_Shield_59911afca>
   <RRText_You_can_confirm_once_ab396099a>只能确认一次。取消会保留你的属性值和已看到的掷骰结果。</RRText_You_can_confirm_once_ab396099a>
-  <RRText_You_can_make_an_5ef85b72b>获得持续6秒的自身加速：移动和工作速度翻倍，瞄准更快，近战与远程攻击的恢复速度翻倍。不会打断正在进行的动作。</RRText_You_can_make_an_5ef85b72b>
+  <RRText_You_can_make_an_5ef85b72b>6秒内移动与工作速度翻倍，近战攻击间隔减半。瞄准时间和远程攻击间隔按武器类型最多缩短50%。不会打断正在进行的动作。</RRText_You_can_make_an_5ef85b72b>
   <RRText_You_cannot_assume_that_87aa276d5>你现在无法变成该形态。</RRText_You_cannot_assume_that_87aa276d5>
   <RRText_You_catch_your_breath_ebcbde94d>你稍作喘息，恢复 {0}% 休息值。</RRText_You_catch_your_breath_ebcbde94d>
   <RRText_You_close_the_distance_a539b409a>你逼近3格内的一名敌人，并进行一次近战攻击。</RRText_You_close_the_distance_a539b409a>
@@ -4026,7 +4026,7 @@
   <RRText_You_link_the_ground_6aef0d48d>你将脚下地面与超过 3 格的一处可见位置相连。右键点击传送门可携带负重穿过。使用穿越门可移动一名倒地盟友。</RRText_You_link_the_ground_6aef0d48d>
   <RRText_You_loose_three_rays_a320cff6c>你向一个生物射出三道火焰射线。法术位每比2环高1环，就增加一道射线。</RRText_You_loose_three_rays_a320cff6c>
   <RRText_You_loose_three_rays_dc5d24806>你向一个生物射出三道火焰射线。火焰可蔓延至附近的盟友和建筑。</RRText_You_loose_three_rays_dc5d24806>
-  <RRText_You_make_an_extra_bb7b7e1e8>获得持续6秒的自身加速：移动和工作速度翻倍，瞄准更快，近战与远程攻击的恢复速度翻倍。不会打断正在进行的动作。</RRText_You_make_an_extra_bb7b7e1e8>
+  <RRText_You_make_an_extra_bb7b7e1e8>6秒内移动与工作速度翻倍，近战攻击间隔减半。瞄准时间和远程攻击间隔按武器类型最多缩短50%。不会打断正在进行的动作。</RRText_You_make_an_extra_bb7b7e1e8>
   <RRText_You_may_aid_a_b55ff75c4>你可以援助任何派系的生物。自动护理和额外治疗仅限你的派系。</RRText_You_may_aid_a_b55ff75c4>
   <RRText_You_may_bring_one_ca88372ee>你可以带上一名相邻盟友。</RRText_You_may_bring_one_ca88372ee>
   <RRText_You_may_have_one_469497782>同时只能拥有一只此类精魂。征召它以战斗，或解散它以解除束缚。</RRText_You_may_have_one_469497782>
@@ -4034,7 +4034,7 @@
   <RRText_You_offer_a_prayer_aacc60f10>你为一个受伤生物及其6格内的至多五名受伤盟友献上祈祷。</RRText_You_offer_a_prayer_aacc60f10>
   <RRText_You_open_a_passage_eae674409>你开启一条通往已探索空格的通道，即使隔着墙也可以。你可以带一名相邻盟友同行，包括倒地盟友。你们两人都需要有空位抵达。</RRText_You_open_a_passage_eae674409>
   <RRText_You_raise_a_ring_786c956fd>你升起一圈火焰。火环最外圈格每2秒对生物造成25点火焰伤害，并可引燃。</RRText_You_raise_a_ring_786c956fd>
-  <RRText_You_recover_between_melee_fb1f0399a>你在近战与远程攻击之间的恢复速度是原来的 {0} 倍。\n若多个职业赋予额外攻击，采用最高加值。</RRText_You_recover_between_melee_fb1f0399a>
+  <RRText_You_recover_between_melee_fb1f0399a>近战恢复速度变为 {0} 倍。远程攻击间隔按武器类型享受相应的缩减。\n若多个职业赋予额外攻击，采用最高加值。</RRText_You_recover_between_melee_fb1f0399a>
   <RRText_You_reshape_your_flesh_870baee01>你将自身血肉重塑为人类外形。新形态允许你说话和做手势。</RRText_You_reshape_your_flesh_870baee01>
   <RRText_You_reshape_yourself_an_48362b2c5>你将自身、一名盟友或一名敌人重塑为你选择的生物。新形态提供全部六项属性值，包括智力、感知和魅力。处于人类形态时，受术者保留其训练并可施放法术。敌对生物可以抵抗此变化。</RRText_You_reshape_yourself_an_48362b2c5>
   <RRText_You_restore_life_to_534522c07>你使一名在过去10个游戏日内死亡的盟友复生。遗体必须新鲜，且重要器官完整。</RRText_You_restore_life_to_534522c07>
@@ -4081,7 +4081,7 @@
   <RRText_Your_foe_s_metal_7dcc620ce>敌人的金属武器或衣物烧得通红。其现在受到28点火焰伤害，且只要携带金属，每3秒再次受到伤害。</RRText_Your_foe_s_metal_7dcc620ce>
   <RRText_Your_gesture_drives_a_c2c3541f3>你的手势驱动负能量洪流穿过敌人，造成118点暗蚀伤害。启用束缚亡者可唤起一个符合条件的阵亡敌人，持续一天。此上限与负能量洪流共享。</RRText_Your_gesture_drives_a_c2c3541f3>
   <RRText_Your_initial_spell_save_1f4ac31ef>对最近5秒内未发动攻击的敌人，你的初始法术豁免难度提高2。</RRText_Your_initial_spell_save_1f4ac31ef>
-  <RRText_Your_movements_quicken_You_49d4e4f0b>移动和工作速度翻倍，瞄准和攻击间隔减半。近战闪避提高 5 点，远程闪避提高 10 个百分点。</RRText_Your_movements_quicken_You_49d4e4f0b>
+  <RRText_Your_movements_quicken_You_49d4e4f0b>移动和工作速度翻倍，近战攻击间隔减半，瞄准时间和远程攻击间隔按武器类型最多缩短50%。近战闪避提高 5 点，远程闪避提高 10 个百分点。</RRText_Your_movements_quicken_You_49d4e4f0b>
   <RRText_Your_next_Cleric_spell_228c7c57e>你的下一个不超过 {0} 环的牧师法术不消耗法术位。仍需材料。再次按下取消。</RRText_Your_next_Cleric_spell_228c7c57e>
   <RRText_Your_next_damaging_melee_fb0a71ad1>你下一次对敌人造成伤害的近战武器命中会额外造成50点火焰伤害，并点燃易燃目标。同时只能蓄势一次打击。</RRText_Your_next_damaging_melee_fb0a71ad1>
   <RRText_Your_next_damaging_melee_6294efe22>你下一次对敌人造成伤害的近战武器命中会额外造成58点光耀伤害，并破除魔法隐蔽。同时只能蓄势一次打击。</RRText_Your_next_damaging_melee_6294efe22>
@@ -4758,9 +4758,9 @@
   <RR_HasteRange>{0}格 · 自己或自愿接受法术且拥有职业的类人友方</RR_HasteRange>
   <RR_MageArmorRange>{0}格 · 自己或自愿接受法术的类人友方</RR_MageArmorRange>
   <RR_AutoWardPolicy>敌人或指定攻击的动物进入8 / 16 / {0}格范围时，自动对自己施法。需要保持静止。</RR_AutoWardPolicy>
-  <RR_HasteCommand>专注，至多{0}秒。目标的移动和工作速度翻倍，瞄准时间和攻击后摇减半。</RR_HasteCommand>
+  <RR_HasteCommand>专注，至多{0}秒。目标的移动和工作速度翻倍，近战攻击间隔减半，瞄准时间和远程攻击间隔按武器类型最多缩短50%。</RR_HasteCommand>
   <RRText_EndHasteCommand>立即结束专注，解除目标身上的加速术。已消耗的法术位不会返还。</RRText_EndHasteCommand>
-  <RRText_HasteRecipient>选择自己或自愿接受法术的友方，倒地者也可成为目标。目标的移动和工作速度翻倍，瞄准时间和攻击后摇减半。近战闪避值提高5点，远程闪避率提高10个百分点。</RRText_HasteRecipient>
+  <RRText_HasteRecipient>选择自己或自愿接受法术的友方，倒地者也可成为目标。目标的移动和工作速度翻倍，近战攻击间隔减半，瞄准时间和远程攻击间隔按武器类型最多缩短50%。近战闪避值提高5点，远程闪避率提高10个百分点。</RRText_HasteRecipient>
   <RRText_MageArmorRecipient>选择自己或自愿接受法术的类人友方。微光闪烁的力场甲片为目标的躯干、颈部、肩部和四肢提供相当于钢制板甲的防护。每次受击时，取该部位穿戴的护甲和法术防护中较强的一项。盾牌照常生效。</RRText_MageArmorRecipient>
   <RR_FocusConfirm>此操作会结束「{0}」。请在5秒内再次选择同一操作以继续。</RR_FocusConfirm>
   <RR_FocusReplace>会中断对「{0}」的专注。</RR_FocusReplace>
@@ -4787,8 +4787,8 @@
   <RR_NonmagicResist>来自非魔法攻击的伤害减半（{0}）。</RR_NonmagicResist>
   <RR_NonmagicImmune>免疫非魔法攻击造成的伤害（{0}）。</RR_NonmagicImmune>
   <RR_MaterialException>{0}制武器可穿透此防护。</RR_MaterialException>
-  <RR_ScoreHelp_Strength>提高近战伤害和命中率，增加负重，加快采矿和建造速度。</RR_ScoreHelp_Strength>
-  <RR_ScoreHelp_Dexterity>提高移动速度、近战闪避率和射击精度，也能加快建造和种植工作。</RR_ScoreHelp_Dexterity>
+  <RR_ScoreHelp_Strength>提高近战和投掷伤害、近战命中率，增加负重，加快采矿和建造速度。</RR_ScoreHelp_Strength>
+  <RR_ScoreHelp_Dexterity>提高弓弩伤害、移动速度、闪避率和射击精度，也能加快建造和种植工作。</RR_ScoreHelp_Dexterity>
   <RR_ScoreHelp_Constitution>提高疼痛承受能力，加速伤口愈合和免疫力增长，减缓休息需求的消耗。</RR_ScoreHelp_Constitution>
   <RR_ScoreHelp_Intelligence>加快技能学习、研究和制药速度。法师和奇械师使用智力施法。</RR_ScoreHelp_Intelligence>
   <RR_ScoreHelp_Wisdom>提高包扎质量、手术成功率和种植工作速度，降低精神崩溃风险。牧师、德鲁伊和游侠使用感知施法。</RR_ScoreHelp_Wisdom>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="ResourceBase">
+    <defName>RR_GuildBadge</defName>
+    <label>adventurer's guild badge</label>
+    <description>Spend one when confirming a first class. Leave it accessible or carry it in inventory. Later levels and multiclassing cost no badges. Traders, quests and ancient ruins can provide more.</description>
+    <graphicData><texPath>Things/Guild/Badge</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <statBases><MarketValue>1000</MarketValue><Mass>0.1</Mass><MaxHitPoints>120</MaxHitPoints></statBases>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <stackLimit>10</stackLimit>
+    <tradeability>All</tradeability>
+    <generateCommonality>0</generateCommonality>
+  </ThingDef>
+  <QuestScriptDef>
+    <defName>RR_BadgeRelief</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <autoAccept>true</autoAccept>
+    <root Class="RimDND.QuestNode_Badge"/>
+    <questNameRules><rulesStrings><li>questName->[rrTitle]</li></rulesStrings></questNameRules>
+    <questDescriptionRules><rulesStrings><li>questDescription->[rrTerms]</li></rulesStrings></questDescriptionRules>
+  </QuestScriptDef>
+</Defs>

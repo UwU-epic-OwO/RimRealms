@@ -37,6 +37,8 @@ public sealed partial class OriginComp
                 case "Power of the Wilds": deepSpirit=null; break;
             }
         }
+        if(!GuildBadge.Check(this,out var badge))return false;
+        GuildBadge.Spend(badge);
         build=check;
         EnsurePsylink();
         if(origin!=null)ApplySpent(origin);
@@ -167,6 +169,11 @@ public sealed partial class ClassWindow
         var after=(int[])prior.Clone();
         after[index]++;
         var changes=new List<string>();
+        if(index is 0 or 1){
+            var family=index==0?WeaponFamily.Melee:WeaponFamily.Bow;
+            int from=WeaponBonuses.Flat(block,family,prior),to=WeaponBonuses.Flat(block,family,after);
+            if(from!=to)changes.Add(WeaponBonuses.Label(family)+"   "+WeaponBonuses.Signed(from)+" → "+WeaponBonuses.Signed(to));
+        }
         foreach(var pair in Effects.All.OrderByDescending(k=>k.Value.Major)){
             var e=pair.Value;
             if(!e.Uses((Ability)index) || !Registry.Stats.TryGetValue(pair.Key,out var stat))continue;

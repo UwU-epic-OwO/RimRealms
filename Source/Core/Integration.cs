@@ -11,7 +11,7 @@ public enum WorldMode { Living, Neutral, ClassesOnly }
 
 public enum ScoreAccess { Once, Unlimited, Locked }
 
-public sealed class Options : ModSettings
+public sealed partial class Options : ModSettings
 {
     public WorldMode mode;
     public bool heroicRolls,rollSpecies;
@@ -38,11 +38,13 @@ public sealed class Options : ModSettings
     }
     internal Options Copy(){
         var copy=(Options)MemberwiseClone();
+        copy.balance=balance.Copy();
         copy.monsterChoices=new(monsterChoices);
         copy.ancestryChoices=new(ancestryChoices);
         return copy;
     }
     internal void Use(Options source){
+        balance=source.balance.Copy();
         newColonyHealth=source.newColonyHealth;
         mappedFormsOnly=source.mappedFormsOnly;
         criticals=source.criticals;evasion=source.evasion;
@@ -80,6 +82,8 @@ public sealed class Options : ModSettings
     public string excluded = "";
     public override void ExposeData()
     {
+        Scribe_Deep.Look(ref balance,"rrBalance");
+        balance??=new();
         Scribe_Values.Look(ref criticals,"rrCriticals",CombatScope.All);
         Scribe_Values.Look(ref evasion,"rrEvasion",CombatScope.All);
         Scribe_Values.Look(ref foodSaves,"rrFoodSaves",true);
@@ -95,7 +99,7 @@ public sealed class Options : ModSettings
         Scribe_Values.Look(ref slaveClasses,"rrSlaveClasses",true);
         Scribe_Values.Look(ref raiderFrequency,"rrRaiderFrequency",2);
         Scribe_Values.Look(ref showVisitorBuilds,"rrShowVisitorBuilds");
-        raiderFrequency=Math.Clamp(raiderFrequency,0,3);
+        raiderFrequency=Math.Clamp(raiderFrequency,0,4);
         Scribe_Values.Look(ref enemyLevelPercent,"rrEnemyLevelPercent",100);
         Scribe_Values.Look(ref enemyAbilityActivity,"rrEnemyAbilityActivity",1);
         Scribe_Values.Look(ref enemySpellCap,"rrEnemySpellCap",9);
@@ -133,7 +137,8 @@ public sealed class Options : ModSettings
 
 public sealed class RimDndMod : Mod
 {
-    internal static Options Settings;
+    internal static Options Defaults;
+    internal static Options Settings=>SetupControls.CurrentOptions??Defaults;
     internal static RimDndMod Instance;
     static readonly HashSet<string> Exclusions = new(StringComparer.OrdinalIgnoreCase);
     internal static bool ExcludedRace(string name)=>Exclusions.Contains(name);
@@ -152,10 +157,10 @@ public sealed class RimDndMod : Mod
         if(ModsConfig.BiotechActive)SkipDuplicate(Ancestry.LegacyPackage,"RimRealms_Ancestors.xml","Biotech/Ancestries");
         SkipDuplicate(Bestiary.LegacyPackage,"RimRealms_Creatures.xml","Bestiary");
         Instance=this;
-        Settings = GetSettings<Options>();
+        Defaults = GetSettings<Options>();
         Refresh();
     }
-    static void Refresh()
+    internal static void Refresh()
     {
         Exclusions.Clear();
         foreach (string id in (Settings.excluded ?? "").Split(',')) Exclusions.Add(id.Trim());
@@ -234,7 +239,7 @@ internal static class Registry
         }
         // Class-only stats do not have an attribute rule or an AttributePart.
         var trainingStats=Progression.Skills.SelectMany(Progression.TrainingStats).Select(pair=>pair.Key);
-        foreach(string id in trainingStats.Append("WorkSpeedGlobal").Except(Stats.Keys))
+        foreach(string id in trainingStats.Concat(new[]{"WorkSpeedGlobal","MeleeDamageFactor","AimingDelayFactor","MeleeCooldownFactor","RangedCooldownFactor"}).Except(Stats.Keys))
         {
             var stat=DefDatabase<StatDef>.GetNamed(id);
             stat.parts=stat.parts==null ? new() : new(stat.parts);

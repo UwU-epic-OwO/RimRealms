@@ -1,0 +1,75 @@
+<LanguageData>
+  <RR_Quick>快速开始</RR_Quick>
+  <RR_FineBalance>详细调整</RR_FineBalance>
+  <RR_ScopeDefaults>新殖民地默认设置。已有存档保留各自的规则。</RR_ScopeDefaults>
+  <RR_ScopeLocal>这些规则只适用于本殖民地，不影响其他存档。</RR_ScopeLocal>
+  <RR_ConfirmColony>应用至本殖民地</RR_ConfirmColony>
+  <RR_Third>三分之一</RR_Third>
+  <RR_Preset>冒险预设</RR_Preset>
+  <RR_StoryMode>剧情</RR_StoryMode>
+  <RR_NormalMode>标准</RR_NormalMode>
+  <RR_HardMode>老练</RR_HardMode>
+  <RR_CustomMode>自定义</RR_CustomMode>
+  <RR_Entry>首次就职</RR_Entry>
+  <RR_FreeEntry>免费</RR_FreeEntry>
+  <RR_BadgeEntry>公会徽章</RR_BadgeEntry>
+  <RR_StartBadges>初始徽章数</RR_StartBadges>
+  <RR_Supply>徽章出现频率</RR_Supply>
+  <RR_Scarce>稀少</RR_Scarce>
+  <RR_Abundant>丰富</RR_Abundant>
+  <RR_EarnXP>经验获取</RR_EarnXP>
+  <RR_TradeRate>商人徽章</RR_TradeRate>
+  <RR_LootRate>地牢与远古战利品</RR_LootRate>
+  <RR_QuestRate>任务徽章</RR_QuestRate>
+  <RR_RecoveryOffer>应急物资委托</RR_RecoveryOffer>
+  <RR_WorkRate>工作经验</RR_WorkRate>
+  <RR_FightRate>战斗经验</RR_FightRate>
+  <RR_JobRate>公会经验</RR_JobRate>
+  <RR_DamageRate>属性伤害</RR_DamageRate>
+  <RR_AimRate>属性命中</RR_AimRate>
+  <RR_DodgeRate>属性闪避</RR_DodgeRate>
+  <RR_AutoRate>自动与点射</RR_AutoRate>
+  <RR_SemiRate>半自动</RR_SemiRate>
+  <RR_OtherRate>其他远程武器</RR_OtherRate>
+  <RR_SpeedNote>各类武器享受瞄准与攻击间隔缩减的比例。</RR_SpeedNote>
+  <RR_WorldMode>属性效果</RR_WorldMode>
+  <RR_Enemies>冒险者袭击者</RR_Enemies>
+  <RR_Power>敌人等级</RR_Power>
+  <RR_Aggression>敌人技能使用</RR_Aggression>
+  <RR_SpellLimit>敌人法术上限</RR_SpellLimit>
+  <RR_BeastsOn>怪物图鉴遭遇</RR_BeastsOn>
+  <RR_FolkOn>内置族裔</RR_FolkOn>
+  <RR_VitalModel>生命值模式</RR_VitalModel>
+  <RR_ResistModel>减伤</RR_ResistModel>
+  <RR_BodyModel>部位生命</RR_BodyModel>
+  <RR_SavesOn>环境豁免</RR_SavesOn>
+  <RR_MixedRule>混合</RR_MixedRule>
+  <RR_ResetBalance>恢复标准</RR_ResetBalance>
+  <RR_BadgeTip>首次确认职业时消耗一枚可用徽章。可花约1000白银购买，也可从任务与遗迹获取。</RR_BadgeTip>
+  <RR_FreeTip>免费选择首个职业。停用徽章生成与应急委托。</RR_FreeTip>
+  <RR_TuneTip>比例调整标准出现概率与经验，零为关闭。阵营没有冒险者和可用徽章时，仍可通过应急委托获取一枚徽章。</RR_TuneTip>
+  <RR_DamageMelee>近战与徒手</RR_DamageMelee>
+  <RR_DamageThrown>投掷武器</RR_DamageThrown>
+  <RR_DamageBow>弓</RR_DamageBow>
+  <RR_DamageCrossbow>弩</RR_DamageCrossbow>
+  <RR_DamageGun>枪械</RR_DamageGun>
+  <RR_WeaponBonus>属性伤害加值</RR_WeaponBonus>
+  <RR_WeaponRule>高于基准的{0}调整值 × {1}，负调整值每点减1。当前倍率为{2}%。在护甲结算前应用一次。</RR_WeaponRule>
+  <RR_GunRule>属性提高枪械命中，不增加固定伤害。</RR_GunRule>
+  <RR_SpeedShare>瞄准与攻击间隔增益效率</RR_SpeedShare>
+  <RR_DamagePreview>基础{0} + 属性（{1}）= {2}。未计算护甲与其他效果。</RR_DamagePreview>
+  <RR_WeaponDps>每次命中在结算护甲前增加固定伤害。武器本身的秒伤不含使用者的属性加值。</RR_WeaponDps>
+  <RR_DamageWielder>使用者</RR_DamageWielder>
+  <RR_BadgeCost>首次就职 · 一枚公会徽章</RR_BadgeCost>
+  <RR_MissingBadge>请携带一枚公会徽章，或允许使用地图上可到达的徽章。本次未就职。</RR_MissingBadge>
+  <RR_ReliefTitle>公会的第一份委托</RR_ReliefTitle>
+  <RR_ReliefTerms>阵营内没有冒险者或可用的公会徽章。在基地收集50木材或25钢铁，选中当地未就职的殖民者，点击「交付物资」，即可换取一枚公会徽章。获得徽章或招募冒险者后委托结束。</RR_ReliefTerms>
+  <RR_ReliefAction>交付物资</RR_ReliefAction>
+  <RR_NeedGoods>请先收集可取用的50木材或25钢铁。</RR_NeedGoods>
+  <RR_SupplyConfirm>消耗{0} × {1}换取一枚公会徽章？</RR_SupplyConfirm>
+  <RR_XPNotice>今日工作经验 {0}/{1} · 今日战斗与公会经验 {2}\n工作 {3}% · 战斗 {4}% · 公会 {5}%</RR_XPNotice>
+  <RR_BadgeExtra>额外奖励 · 公会徽章</RR_BadgeExtra>
+  <RR_HitPlus>伤害加值</RR_HitPlus>
+  <RR_DamageTotal>武器修正 {0} → 护甲结算前伤害 {1}。</RR_DamageTotal>
+  <RR_StrikeDps>该攻击预计每秒伤害 · {0}</RR_StrikeDps>
+</LanguageData>

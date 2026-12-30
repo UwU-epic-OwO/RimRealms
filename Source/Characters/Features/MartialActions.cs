@@ -484,7 +484,7 @@ public sealed partial class OriginComp
     {
         const string attackPolicy="Engaged target only. Cautious below half health, Balanced in recovery, Eager whenever legal.";
         if(Fighter>=2) yield return Maneuver("surge","Action Surge",
-            "Gain self haste for 6 seconds: move and work twice as fast, aim faster and recover from melee and ranged attacks twice as fast. Does not interrupt an action already in progress.\nCooldown   ·   6 seconds","Engaged hostile in combat. Use whenever available.",FeatureArt.Surge);
+            "For 6 seconds, move and work twice as fast. Halve melee recovery. Aim and ranged recovery take up to 50% less time depending on weapon type. Does not interrupt an action already in progress.\nCooldown   ·   6 seconds","Engaged hostile in combat. Use whenever available.",FeatureArt.Surge);
         if(WarCleric)
         {
             yield return Maneuver("warpriest","War Priest","Make a bonus attack with your equipped weapon or strike in melee. Ranged weapons use their normal aiming and burst rules.\nCooldown   ·   6 seconds",attackPolicy,FeatureArt.Attack);

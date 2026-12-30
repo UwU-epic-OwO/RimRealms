@@ -81,7 +81,7 @@ $paths = [Enum]::GetValues([RimDND.PathClass])
 $fighter = [RimDND.PathClass]::Fighter
 $wizard = [RimDND.PathClass]::Wizard
 $style = [RimDND.Progression]::Styles[0]
-$stats = @('SmoothingSpeed','WorkSpeedGlobal','HackingStealth')
+$stats = @('MeleeDamageFactor','MeleeCooldownFactor','RangedCooldownFactor','AimingDelayFactor','SmoothingSpeed','WorkSpeedGlobal','HackingStealth')
 $stats += [regex]::Matches((Get-Content "$source/Characters/Attributes/Effects.cs" -Raw), '"(\w+)",\s*new Effect\(') | ForEach-Object { $_.Groups[1].Value }
 Assert-Progression ($paths.Length -eq 13) 'Expected thirteen classes'
 $count = 0

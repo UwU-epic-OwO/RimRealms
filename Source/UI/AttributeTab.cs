@@ -12,15 +12,14 @@ public sealed partial class AttributeTab : ITab
 {
     internal static readonly string[] Names = {"Strength","Dexterity","Constitution","Intelligence","Wisdom","Charisma"};
     static readonly string[] Pages = {"Abilities","Origins","All effects","Creature"};
-    static readonly string[] Signature = {"MeleeDamageFactor","ShootingAccuracyPawn","IncomingDamageFactor",
+    static readonly string[] Signature = {"MeleeHitChance","ShootingAccuracyPawn","IncomingDamageFactor",
         "GlobalLearningFactor","MentalBreakThreshold","SocialImpact"};
     static Color Gold=>SheetStyle.Accent(new Color(0.99f,0.82f,0.51f));
     static readonly Color  Light = new(0.94f,0.93f,0.88f),
         Good = new(0.51f,0.88f,0.65f), Bad = new(1f,0.58f,0.50f);
     static readonly HashSet<string> LowerBetter = new() {
-        "AimingDelayFactor","IncomingDamageFactor","StaggerDurationFactor","PawnTrapSpringChance",
-        "FilthRate","RestFallRateFactor","MentalBreakThreshold","FoodPoisonChance",
-        "MeleeCooldownFactor","RangedCooldownFactor"
+        "IncomingDamageFactor","StaggerDurationFactor","PawnTrapSpringChance",
+        "FilthRate","RestFallRateFactor","MentalBreakThreshold","FoodPoisonChance"
     };
     const TextAnchor Center=TextAnchor.MiddleCenter, Right=TextAnchor.MiddleRight;
     const GameFont Large=GameFont.Medium;
@@ -78,7 +77,7 @@ public sealed partial class AttributeTab : ITab
         var action=new Rect(start,18,span-136,34);
         if(comp.CanAdvance){
             OverviewWash(action,Mouse.IsOver(action)?Selected:Panel);
-            Label(start,18,action.width,34,"Choose first class   ·   Free",Gold,Center);
+            Label(start,18,action.width,34,AdventureRules.Now.badges?"RR_BadgeCost".Translate().ToString():"Choose first class   ·   Free",Gold,Center);
             if(Widgets.ButtonInvisible(action))comp.OpenPlanner();
         }
         else if(comp.Visitor)VisitorHeader(action,comp);
@@ -261,8 +260,10 @@ public sealed partial class AttributeTab : ITab
         var defender=pawn.GetComp<OriginComp>();
         bool showDodge=(all || a==Ability.DEX) && defender?.UsesEvasion==true;
         var active=all?defender.PowerLines(true):null;
+        var damage=new[]{WeaponFamily.Melee,WeaponFamily.Thrown,WeaponFamily.Bow,WeaponFamily.Crossbow}
+            .Where(f=>all || (f is WeaponFamily.Melee or WeaponFamily.Thrown?a==Ability.STR:a==Ability.DEX)).ToArray();
         int rows=active?.Count>0?active.Count+1:0;
-        Widgets.BeginScrollView(view,ref scroll,new Rect(0,0,width,64+(list.Count+rows+(showDodge?1:0))*step));
+        Widgets.BeginScrollView(view,ref scroll,new Rect(0,0,width,64+(list.Count+damage.Length+rows+(showDodge?1:0))*step));
         try
         {
             float y=0;
@@ -274,6 +275,14 @@ public sealed partial class AttributeTab : ITab
                     Label(12,y,width-24,step,effect,Light);
                     y+=step;
                 }
+            }
+            foreach(var f in damage){
+                Label(8,y,source-10,step,WeaponBonuses.Label(f),Light);
+                Label(source,y,106,step,f is WeaponFamily.Melee or WeaponFamily.Thrown?"STR":"DEX",Muted,Center);
+                Label(change,y,94,step,WeaponBonuses.Signed(WeaponBonuses.Flat(b,f)),Gold,Right);
+                Label(current,y,86,step,WeaponBonuses.Signed(WeaponBonuses.Flat(b,f,preview)),Light,Right);
+                TooltipHandler.TipRegion(new Rect(0,y,width,step),WeaponBonuses.Rule(f));
+                y+=step;
             }
             for(int track=0;track<2;track++)
             {

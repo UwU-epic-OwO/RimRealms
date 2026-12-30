@@ -5,7 +5,7 @@ using static RimDND.EffectUnit;
 namespace RimDND
 {
     public enum Ability { STR, DEX, CON, INT, WIS, CHA }
-    internal enum EffectUnit { Percent, Points, Rating, Recovery, SquaredRecovery }
+    internal enum EffectUnit { Percent, Points, Rating }
     public sealed class Effect
     {
         public bool Major => modifierBased || stepped;
@@ -71,19 +71,15 @@ namespace RimDND
             double amount = m * (m < 0 ? penalty : coefficient);
             if (unit == Rating) return amount;
             if (Offset) return amount / 100;
-            if (unit == SquaredRecovery && m > 0) amount *= m;
-            double factor = Math.Max(0.25, 1 + amount / 100);
-            return unit == Recovery || unit == SquaredRecovery ? 1 / factor : factor;
+            return Math.Max(0.25, 1 + amount / 100);
         }
         public string Describe(Ability a)
         {
             if (!Uses(a)) return string.Empty;
             string suffix = unit == Rating ? " rating" : unit == Points ? " pp" : "%";
-            if (unit == Recovery || unit == SquaredRecovery) suffix += " recovery rate";
             double rate = a == first ? coefficient : secondary;
             string formula = rate.ToString("+0.##;-0.##;0") + suffix + (modifierBased ? " × modifier" : linear ? " × points" : stepped ? " × even-score weight" : " × point weight");
-            if (unit == SquaredRecovery) formula += "²";
-            if (modifierBased && (penalty != coefficient || unit == SquaredRecovery))
+            if (modifierBased && penalty != coefficient)
                 formula += " (negative M: " + penalty + suffix + " × M)";
             return formula;
         }
@@ -100,10 +96,8 @@ namespace RimDND
         public static readonly Dictionary<string, Effect> All = new Dictionary<string, Effect>
         {
             { "CarryingCapacity", new Effect(STR, 6) },
-            { "MeleeDamageFactor", new Effect(STR, 5, stepped: true) },
             { "MeleeHitChance", new Effect(STR, 0.6, DEX, 0.25, Rating, stepped: true) },
             { "ShootingAccuracyPawn", new Effect(WIS, 0.2, DEX, 0.6, Rating, stepped: true) },
-            { "AimingDelayFactor", new Effect(DEX, -1, WIS, -1) },
             { "IncomingDamageFactor", new Effect(CON, 1, unit: Rating, modifierBased: true) },
             { "StaggerDurationFactor", new Effect(CON, -1, STR, -1) },
             { "MoveSpeed", new Effect(DEX, 1.5, stepped: true) },
@@ -133,9 +127,7 @@ namespace RimDND
             { "SocialImpact", new Effect(CHA, 4, stepped: true) },
             { "ArrestSuccessChance", new Effect(CHA, 4) },
             { "TradePriceImprovement", new Effect(CHA, 0.4, unit: Points, stepped: true) },
-            { "MeleeCooldownFactor", new Effect(STR, 4, unit: SquaredRecovery, modifierBased: true) },
             { "MeleeDodgeChance", new Effect(DEX, 2, unit: Rating, modifierBased: true, penalty: 1) },
-            { "RangedCooldownFactor", new Effect(DEX, 15, unit: Recovery, modifierBased: true, penalty: 5) },
             { "PainShockThreshold", new Effect(CON, 3, unit: Points, modifierBased: true, penalty: 2) },
             { "RestRateMultiplier", new Effect(CON, 7.5, linear: true) },
             { "GlobalLearningFactor", new Effect(INT, 20, modifierBased: true) },

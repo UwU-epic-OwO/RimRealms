@@ -87,7 +87,7 @@ public sealed class TuneStat : StatPart
             var item=p.equipment?.Primary?.GetComp<WorkTune>();
             if(item?.Works!=true)return 0;
             mode=item.mode;
-            return mode switch{Adjustment.Shoulder=>.85f,Adjustment.Heavy=>1.15f,Adjustment.Smooth=>1.1f,_=>0};
+            return mode switch{Adjustment.Shoulder=>(float)WeaponBonuses.Delay(p,.85),Adjustment.Heavy=>1.15f,Adjustment.Smooth=>1.1f,_=>0};
         }
         var bill=p.CurJob?.bill;
         if(bill?.recipe?.workSpeedStat!=parentStat || bill.billStack?.billGiver is not Thing bench)return 0;

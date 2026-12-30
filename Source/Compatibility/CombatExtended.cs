@@ -41,6 +41,7 @@ internal static class ExtendedCombat
         if(typeof(Verse.Projectile).IsAssignableFrom(def.thingClass)){
             var bolt=(Verse.Projectile)GenSpawn.Spawn(def,caster.Position,caster.Map);
             bolt.Launch(caster,target,target,ProjectileHitFlags.All,false,null);
+            GuildWeaponHit.CapturePilum(bolt,caster);
             return bolt;
         }
         // Check the entire CE contract before spawning anything or spending a die.
@@ -53,7 +54,9 @@ internal static class ExtendedCombat
         const float height=.8f;
         float angle=(float)Angle.Invoke(null,new object[]{speed,delta.magnitude,0f,false,gravity});
         if(!float.IsFinite(angle))return null;
-        return Launch.Invoke(null,new object[]{def,new Vector2(origin.x,origin.z),(LocalTargetInfo)target,
+        var missile=Launch.Invoke(null,new object[]{def,new Vector2(origin.x,origin.z),(LocalTargetInfo)target,
             caster,angle,rotation,height,speed}) as Thing;
+        GuildWeaponHit.CapturePilum(missile,caster);
+        return missile;
     }
 }

@@ -77,7 +77,7 @@ internal static class GuildLoot
         try{
             lot.primary=target??Draw(options,sides,local.side);
             if(target==null)lot.alternative=Draw(options,sides,local.side);
-            lot.east=Draw(options,sides,local.side);
+            lot.east=GuildBadge.Roll(target==null?20:35,AdventureRules.Now.loot)?"RR_GuildBadge":Draw(options,sides,local.side);
             lot.north=Draw(north,runes,local.rune);
             return lot;
         }finally{Rand.PopState();}

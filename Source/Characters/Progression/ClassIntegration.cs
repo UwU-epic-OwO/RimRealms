@@ -79,6 +79,7 @@ public sealed partial class OriginComp
             if(build.ChampionAbility(i))data.Scores[i]+=Math.Clamp(25-data.Scores[i],0,4);
         }
     }
+    int workFraction,combatFraction;
     int xpDay=-1, xpToday, recentCombat=-1000, elapsed;
     internal int Today => GenTicks.TicksGame/60000==xpDay ? xpToday : 0;
     void ExposeClass()
@@ -119,6 +120,8 @@ public sealed partial class OriginComp
         if(Scribe.mode==LoadSaveMode.LoadingVars) RestoreClassRecord(saved);
         if(build?.Level>0 || suspendedClass!=null)
         {
+            Scribe_Values.Look(ref workFraction,"rrWorkFraction");
+            Scribe_Values.Look(ref combatFraction,"rrCombatFraction");
             Scribe_Values.Look(ref xpDay,"rimDndDay",-1);
             Scribe_Values.Look(ref xpToday,"rimDndToday");
             Scribe_Values.Look(ref combatToday,"rimDndCombatToday");
@@ -151,7 +154,9 @@ public sealed partial class OriginComp
     internal bool Advance(PathClass path,string training,string style,string subclass="",string choice="",string feat="")
     {
         var prior=SpellSources;
-        if(!CanAdvance || !Build.Take(path,training,style,subclass,choice,feat)) return false;
+        if(!CanAdvance || !GuildBadge.Check(this,out var badge))return false;
+        if(!Build.Take(path,training,style,subclass,choice,feat))return false;
+        GuildBadge.Spend(badge);
         if((BarbarianRank==20 || build.Rank(PathClass.Monk)==20) && origin!=null)ApplySpent(origin);
         EnsurePsylink();
         UnlockPages(prior);
@@ -322,7 +327,7 @@ public sealed partial class OriginComp
             }
             factor*=value;
         }
-        if((deafUntil|slowEnd|blindEnd)!=0)factor*=Add(stat switch{
+        if(stat is not ("AimingDelayFactor" or "RangedCooldownFactor") && (deafUntil|slowEnd|blindEnd)!=0)factor*=Add(stat switch{
             "MeleeDodgeChance"=>"Deafened","MeleeHitChance" or "ShootingAccuracyPawn"=>"Blindness",_=>"Slow"
         },ControlFactor(stat));
         if(boons!=null)factor*=BoonFactor(stat,notes);
@@ -330,10 +335,18 @@ public sealed partial class OriginComp
         return factor;
     }
     internal void AwardWork(int tick)=>Award(tick,Experience.WorkRate(Build.Level));
-    internal void Award(int tick,int amount,bool combat=false)
+    internal void Award(int tick,int amount,bool combat=false,bool guild=false)
     {
         if(xpDay!=tick/60000){xpDay=tick/60000;xpToday=combatToday=0;}
-        int delta=combat?amount:Math.Min(amount,Experience.WorkCap(Build.Level)-xpToday);
+        if(!HasClassLevels)return;
+        var rules=AdventureRules.Now;
+        int rate=guild?rules.jobs:combat?rules.fight:rules.work;
+        if(rate<=0 || amount<=0 || Capped)return;
+        ref int remainder=ref (combat?ref combatFraction:ref workFraction);
+        long scaled=(long)amount*rate+(guild?0:remainder);
+        if(!guild)remainder=(int)(scaled%100);
+        amount=(int)Math.Min(int.MaxValue,scaled/100);
+        int delta=combat?amount:Math.Min(amount,Experience.WorkCap(Build.Level)*rate/100-xpToday);
         if(delta<=0 || Capped) return;
         bool wasReady=Earned;
         if(combat)combatToday+=delta; else xpToday+=delta;
@@ -346,6 +359,7 @@ public sealed partial class OriginComp
     {
         if(Caster.IsColonistPlayerControlled && Caster.Spawned){
             if(Caster.apparel!=null && FieldRepairs.Repair(Caster) is Gizmo gearRepair)yield return gearRepair;
+            if(!HasClassLevels && CanAdvance && Current.Game.GetComponent<SetupControls>().Delivery(Caster) is Gizmo offer)yield return offer;
             if(WearingRune("Lamplight"))yield return LampCommand();
             foreach(var release in SpellStorage.CurrentStore.Releases(Caster))yield return release;
             foreach(var g in Discoveries.Commands(Caster))yield return g;
@@ -411,7 +425,7 @@ public sealed partial class OriginComp
             yield return new Command_Action {
                 defaultLabel=DisplayText.Get(!Active ? "Choose class" : Earned ? "Level up" : "Classes"),
                 defaultDesc=DisplayText.Get(Active ? "Open the class planner. Review features and plan your next level." :
-                    "First level is free. Keep existing attributes, skills and passions."),
+                    AdventureRules.Now.badges?"RR_BadgeTip".Translate().ToString():"First level is free. Keep existing attributes, skills and passions."),
                 icon=FeatureArt.Atlas,iconTexCoords=FeatureArt.UV(Earned?FeatureArt.ASI:FeatureArt.Champion),groupable=false,action=OpenPlanner
             };
         if(Active || HeritageName!=null){
@@ -423,7 +437,15 @@ public sealed partial class OriginComp
 // Separate stat part also works in Neutral mode and respects disabled races.
 public sealed class ClassPart : StatPart
 {
-    double Factor(Pawn pawn,OriginComp c,StatNotes notes=null)
+    double Factor(Pawn pawn,OriginComp c,StatNotes notes=null){
+        double raw=Unscaled(pawn,c,notes);
+        string stat=parentStat.defName;
+        if(stat is not ("AimingDelayFactor" or "RangedCooldownFactor"))return raw;
+        double penalty=c.ControlFactor(stat);
+        notes?.Multiply("Slow",penalty);
+        return penalty*WeaponBonuses.Delay(pawn,raw,notes);
+    }
+    double Unscaled(Pawn pawn,OriginComp c,StatNotes notes)
     {
         var stat=parentStat.defName;
         double guidance=stat=="WorkSpeedGlobal" && c.guidanceUntil>0 &&

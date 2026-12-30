@@ -155,7 +155,15 @@ internal sealed class ScoreWindow : Window
                 Label(new(storyX+sw,y,sw,stride),total==old?total.ToString():$"{old} → {total}",
                     blocked?Bad:total>old?Good:total<old?Bad:Paper,false);
                 Label(new(storyX+2*sw,y,sw,stride),Effects.Mod(total).ToString("+0;-0;0"),Paper);
-                TooltipHandler.TipRegion(row,AbilityHelp(i)+"\n\n"+DisplayText.Get($"Current total   {origin.Scores[i]}\nChildhood   +{origin.Child[i]}     Adulthood   +{origin.Adult[i]}\nClass and improvements   +{total-value-bonus}"));
+                string damage="";
+                if(i is 0 or 1){
+                    var scores=(int[])origin.Scores.Clone();
+                    scores[i]=total;
+                    var family=i==0?WeaponFamily.Melee:WeaponFamily.Bow;
+                    damage="\n"+WeaponBonuses.Label(family)+"   "+WeaponBonuses.Signed(WeaponBonuses.Flat(origin,family,scores));
+                    if(i==1)damage+="\n"+WeaponBonuses.Label(WeaponFamily.Crossbow)+"   "+WeaponBonuses.Signed(WeaponBonuses.Flat(origin,WeaponFamily.Crossbow,scores));
+                }
+                TooltipHandler.TipRegion(row,AbilityHelp(i)+damage+"\n\n"+DisplayText.Get($"Current total   {origin.Scores[i]}\nChildhood   +{origin.Child[i]}     Adulthood   +{origin.Adult[i]}\nClass and improvements   +{total-value-bonus}"));
             }
             ClassWindow.OverviewRule(l,h-122,span);
             if(locked){

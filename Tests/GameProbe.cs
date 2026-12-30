@@ -542,6 +542,10 @@ public sealed partial class GameProbe : GameComponent
                 if(frames==24){Report("Clock complete");UnityEngine.Application.Quit();}
                 return;
             }
+            if(GenCommandLine.CommandLineArgPassed("rradventure")){
+                AdventureProbe(frames,Check,Report);
+                return;
+            }
             if(GenCommandLine.CommandLineArgPassed("rrappearance") || GenCommandLine.CommandLineArgPassed("rrce") || GenCommandLine.CommandLineArgPassed("rrformpowers")){
                 if(frames==14){
                     Find.TickManager.Pause();

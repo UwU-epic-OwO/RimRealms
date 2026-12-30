@@ -20,7 +20,7 @@ internal sealed class GuildWeaponHit
         internal ThingWithComps weapon;
         internal ThingDef stuff;
         internal string effect;
-        internal int level,jolt;
+        internal int level,jolt,attribute;
         internal bool magic;
         internal Adjustment turret;
         internal int remaining;
@@ -31,6 +31,7 @@ internal sealed class GuildWeaponHit
             Scribe_References.Look(ref weapon,"weapon");
             Scribe_Defs.Look(ref stuff,"stuff");
             Scribe_Values.Look(ref effect,"effect");
+            Scribe_Values.Look(ref attribute,"rrFlat");
             Scribe_Values.Look(ref jolt,"rrJoltStamp");
             Scribe_Values.Look(ref level,"level");
             Scribe_Values.Look(ref magic,"magic");
@@ -142,12 +143,16 @@ internal sealed class GuildWeaponHit
     }
 
     static void DamageReport(StatDrawEntry __instance,StatRequest __0,ref string __result){
-        if(__0.Thing is not ThingWithComps w || !w.def.IsWeapon ||
-           w.TryGetComp<GuildEnchantment>() is not { } gear ||
-           (gear.effect==null && gear.level<=0 && (w.GetComp<WorkTune>()?.Physical??0)==0))return;
+        if(__0.Thing is not ThingWithComps w || !w.def.IsWeapon)return;
+        var gear=w.TryGetComp<GuildEnchantment>();
         bool ranged=__instance.stat==null && __instance.LabelCap=="Damage".Translate().ToString().CapitalizeFirst();
         if(!ranged && (w.def.IsRangedWeapon || __instance.stat?.defName is not ("MeleeWeapon_AverageDPS" or "MeleeDamage" or "MeleeDamageAverage")))return;
-        __result+=gear.DamageExplanation(ranged?__instance.ValueString:null);
+        if(w.ParentHolder is Pawn_EquipmentTracker eq && eq.pawn is Pawn p){
+            int bonus=WeaponBonuses.Flat(p.GetComp<OriginComp>()?.Read(),WeaponBonuses.Family(w.def));
+            __result+="\n\n"+"RR_WeaponBonus".Translate()+"  "+WeaponBonuses.Signed(bonus)+WeaponBonuses.DamageDetails(w,p,bonus);
+        }
+        if(gear!=null && (gear.effect!=null || gear.level>0 || (w.GetComp<WorkTune>()?.Physical??0)!=0))
+            __result+=gear.DamageExplanation(ranged?__instance.ValueString:null);
     }
 
     // Leave recoil, pose, flip and scale to the active renderer. Modify only
@@ -246,11 +251,18 @@ internal sealed class GuildWeaponHit
         var gear=w.TryGetComp<GuildEnchantment>();
         bool magic=gear?.level>0 || !string.IsNullOrEmpty(gear?.effect) || MagicalDamage.IsMagicWeapon(p,w);
         shots.Add(__instance,new Shot{weapon=w,stuff=w.Stuff,effect=gear?.effect,level=gear?.level??0,
+            attribute=WeaponBonuses.Ranged(p,w.def,__instance.def),
             jolt=OriginComp.JoltSource(p)?.JoltStamp(w)??0,
             physical=__instance is Bullet && p.equipment?.Primary==w?w.GetComp<WorkTune>()?.Physical??0:0,
             magic=magic,rate=Rate(w),previous=p.Spawned && (gear?.level>0 || gear?.effect!=null) &&
                 p.GetComp<OriginComp>()?.ShowMotion!=false ? p.Position.ToVector3Shifted() : default});
     }
+
+    internal static void CapturePilum(Thing shot,Pawn caster){
+        if(shot==null || shots.TryGetValue(shot,out _))return;
+        shots.Add(shot,new Shot{attribute=WeaponBonuses.Flat(caster.GetComp<OriginComp>()?.Read(),WeaponFamily.Thrown)});
+    }
+    internal static bool IsPilum(Thing shot)=>shot.def.defName=="Pilum_Thrown" && shots.TryGetValue(shot,out _);
 
     internal static void RecordCritical(Pawn attacker,Pawn victim){
         if(active!=null && active.attacker==attacker && active.victim==victim)active.critical=true;
@@ -259,7 +271,7 @@ internal sealed class GuildWeaponHit
     static void Begin(Thing __instance,ref DamageInfo __0,out GuildWeaponHit __state){
         __state=null;
         if(__instance is not Pawn victim || __0.Instigator is not Pawn attacker || attacker==victim ||
-           __0.Amount<=0 || __0.Weapon==null || __0.Def.isExplosive || TypedResistance.IsSpellImpact(victim,__0) ||
+           __0.Amount<=0 || __0.Def.isExplosive || TypedResistance.IsSpellImpact(victim,__0) ||
            __0.Def.armorCategory?.defName is not ("Sharp" or "Blunt"))return;
         GuildEnchantment gear;
         bool magic;
@@ -272,11 +284,12 @@ internal sealed class GuildWeaponHit
             stuff=shot.stuff;
             magic=shot.magic;
             rate=shot.rate;
+            if(shot.attribute!=0)__0.SetAmount(Math.Max(1,__0.Amount+shot.attribute));
             physical=shot.physical;
             stamp=shot.jolt;
         }else{
             var weapon=attacker.equipment?.Primary;
-            if(__0.Def.isRanged || weapon?.def!=__0.Weapon || attacker.Map!=victim.Map ||
+            if(__0.Weapon==null || __0.Def.isRanged || weapon?.def!=__0.Weapon || attacker.Map!=victim.Map ||
                 !attacker.Position.AdjacentTo8WayOrInside(victim.Position))return;
             gear=weapon.TryGetComp<GuildEnchantment>();
             magic=gear?.level>0 || !string.IsNullOrEmpty(gear?.effect) ||
@@ -286,7 +299,7 @@ internal sealed class GuildWeaponHit
             if(weapon.def.IsMeleeWeapon)physical=weapon.GetComp<WorkTune>()?.Physical??0;
         }
         // Even an ordinary, stuffless shot must override buffs gained during flight.
-        if(physical==0 && !magic && stuff==null && !__0.Def.isRanged && !__0.Weapon.IsRangedWeapon && stamp==0)return;
+        if(physical==0 && !magic && stuff==null && !__0.Def.isRanged && __0.Weapon?.IsRangedWeapon!=true && stamp==0)return;
         float bonus=physical+.05f*(gear?.level??0);
         if(bonus!=0)__0.SetAmount(__0.Amount*(1+bonus));
         __state=active=new GuildWeaponHit{attacker=attacker,victim=victim,stamp=stamp,gear=gear,rate=rate,previous=active,

@@ -16,6 +16,7 @@ internal sealed class StatNotes
         rows.Append("\n  ").Append(name).Append("    ").Append(value);
         count++;
     }
+    internal void Share(int percent)=>Row("RR_SpeedShare".Translate(),percent+"%");
     internal void Multiply(string name,double value){
         if(Math.Abs(value-1)<.000001)return;
         Row(DisplayText.Get(name??"Form"),Change(100*(value-1)));

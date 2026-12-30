@@ -358,7 +358,8 @@ internal sealed partial class GuildBoard : Window
             if(offered)LineText(GuildLedger.Rules(key),Muted);
             Section("RR_PayHeading");
             LineText(GuildLedger.Payment(offered?g.PayFor(key,Level(key)):g.Silver,group>=0?5:10),Paper);
-            LineText("RR_GuildXP".Translate(offered?GuildLedger.ContractXP(key,Level(key)):g.XP),Paper);
+            LineText("RR_GuildXP".Translate((offered?GuildLedger.ContractXP(key,Level(key)):g.XP)*AdventureRules.Now.jobs/100),Paper);
+            if(g.OffersBadge(key))LineText(T("RR_BadgeExtra"),Paper);
             if(key!=GuildJob.Bounty || g.MaterialCount(key)>0){
                 if(g.Rewards(key,false).Skip(1).Any())LineText(T("RR_Prizes"),Muted);
                 Gear(g.Rewards(key,!offered && g.Bonus).ToArray());

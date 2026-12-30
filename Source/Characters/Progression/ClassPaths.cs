@@ -195,7 +195,7 @@ public sealed partial class ClassWindow
             {
                 int speed=n==20?4:n==11?3:2;
                 string name=speed switch{2=>"Extra Attack",3=>"Extra Attack ×3",4=>"Extra Attack ×4",_=>"Extra Attack ×"+speed};
-                Add(FeatureArt.Attack,name,$"You recover between melee and ranged attacks {speed} times as fast.\nIf more than one class grants Extra Attack, use the highest bonus.");
+                Add(FeatureArt.Attack,name,$"Melee recovery is {speed}× as fast. Ranged recovery gets the same time reduction scaled by weapon type.\nIf more than one class grants Extra Attack, use the highest bonus.");
             }
             if(n==OriginComp.HeroUnlock(c) && OriginComp.HeroAvailable(c,sub))
                 Add(ClassIcon(c),OriginComp.HeroName(c),OriginComp.HeroDescription(c,Math.Max(n,Build.Rank(c)))+" "+OriginComp.HeroVariant(c,sub));

@@ -19,7 +19,15 @@ public sealed partial class GuildLedger : GameComponent
     internal static GuildLedger CurrentLedger=>Current.Game.GetComponent<GuildLedger>();
     internal GuildStage stage;
     // Only a newly posted board switches payouts. An old offer can still be accepted and claimed.
-    bool industryRewards;
+    bool industryRewards,firstPromotionPaid;
+    int badgeRoll=-1;
+    internal bool badgeReward;
+    internal bool OffersBadge(GuildJob key){
+        if(stage!=GuildStage.Offered)return key==job && badgeReward;
+        if(badgeRoll<0 || !AdventureRules.Now.badges || AdventureRules.Now.quest<=0)return false;
+        int chance=Group(key)>=0 || key==GuildJob.Bounty?10:30;
+        return badgeRoll<chance*AdventureRules.Now.quest || (!firstPromotionPaid && !Veteran && reputation+(Group(key)>=0?5:10)>=10);
+    }
     // Older boards promised goods alone for the three- and seven-day jobs.
     bool allRepeatSilver;
     internal const string Part="RR_ArcaneComponent";
@@ -93,6 +101,7 @@ public sealed partial class GuildLedger : GameComponent
         if(!target.Valid)return false;
         tile=target;
         job=key;
+        badgeReward=OffersBadge(key);
         alternate=NextRoute(key);
         level=LevelFor(home,key);
         return true;
@@ -107,7 +116,7 @@ public sealed partial class GuildLedger : GameComponent
         (BladeAvailable(job)?" "+"RR_BonusBlade".Translate().ToString():"")+
         "\n\n"+Rules(job)+
         (missionGate!=null?"\n"+"RR_HomeInstructions".Translate().ToString():"")+"\n\n"+Payment(Silver,Group(job)>=0?5:10)+
-        "\n"+"RR_GuildXP".Translate(XP)+(job==GuildJob.Bounty && !industryRewards?"":"\n"+PrizeNote(job));
+        (badgeReward?"\n"+"RR_BadgeExtra".Translate():"")+"\n"+"RR_GuildXP".Translate(XP*AdventureRules.Now.jobs/100)+(job==GuildJob.Bounty && !industryRewards?"":"\n"+PrizeNote(job));
     internal IEnumerable<string> Choices=>Rewards(job,Bonus);
     internal IEnumerable<string> Rewards(GuildJob key,bool bonus){
             if(Group(key)==2){yield return Commission;yield break;}
@@ -136,6 +145,9 @@ public sealed partial class GuildLedger : GameComponent
         ExposeSignal();
         ExposeArchive();
         Scribe_Values.Look(ref stage,"guildStage");
+        Scribe_Values.Look(ref badgeRoll,"rrBadgeRoll",-1);
+        Scribe_Values.Look(ref badgeReward,"rrBadgeReward");
+        Scribe_Values.Look(ref firstPromotionPaid,"rrFirstPromotionPaid");
         Scribe_Values.Look(ref industryRewards,"industryRewards");
         Scribe_Values.Look(ref allRepeatSilver,"rrAllRepeatSilver");
         Scribe_Values.Look(ref job,"contractType");
@@ -192,11 +204,13 @@ public sealed partial class GuildLedger : GameComponent
         strike=next=swiftUntil=0;
         prize=null;
         industryRewards=true;
+        badgeRoll=Rand.Range(0,10000);
         allRepeatSilver=true;
         PostRepeats(unusedCycle);
         unusedCycle=false;
         alternate=false;
         stage=GuildStage.Offered;
+        badgeReward=OffersBadge(job);
         deadline=Now+7*60000;
     }
     internal void Decline(){
@@ -213,6 +227,7 @@ public sealed partial class GuildLedger : GameComponent
             missionGate=Deliver(board,true);
             if(missionGate==null)return false;
         }
+        badgeReward=OffersBadge(job);
         var slate=new Slate();
         slate.Set("points",500f);
         slate.Set("siteTile",tile);
@@ -324,13 +339,13 @@ public sealed partial class GuildLedger : GameComponent
         int trained=0;
         foreach(var p in party.Where(Alive).Distinct())
             if(p.IsFreeColonist && p.GetComp<OriginComp>() is {Active:true,ClassSuspended:false,Capped:false} hero){
-                hero.Award(Now,XP,true);
+                hero.Award(Now,XP,true,true);
                 trained++;
             }
         var target=missionGate?.Spawned==true ? (Thing)missionGate : Board();
         string note=(missionGate!=null?"RR_GateClaim":"RR_GuildClaim").Translate();
         if(NewJob(job) || job==GuildJob.Bounty && industryRewards)note+="\n"+PrizeNote(job);
-        if(trained>0)note+="\n\n"+"RR_GuildXPPaid".Translate(trained,XP);
+        if(trained>0)note+="\n\n"+"RR_GuildXPPaid".Translate(trained,XP*AdventureRules.Now.jobs/100);
         Find.LetterStack.ReceiveLetter(Title,note,LetterDefOf.PositiveEvent,target);
     }
     internal Thing Board()=>Find.Maps.Where(m=>m.IsPlayerHome).OrderByDescending(m=>m==missionGate?.Map)
@@ -350,6 +365,7 @@ public sealed partial class GuildLedger : GameComponent
         earned|=reward switch{"RR_Cinder"=>1,"RR_Ward"=>2,"RR_DawnOath"=>4,_=>0};
         prize=reward;
         bool promoted=!Veteran && reputation+Renown>=10;
+        if(promoted && badgeReward)firstPromotionPaid=true;
         reputation+=Renown;
         GuildCompany.Register().TryAffectGoodwillWith(Faction.OfPlayer,Renown);
         if(promoted)Messages.Message("RR_Promoted".Translate(),MessageTypeDefOf.PositiveEvent);
@@ -360,6 +376,7 @@ public sealed partial class GuildLedger : GameComponent
     // a placement failure would make the same components collectible again.
     bool PlacePayment(Thing board,string reward){
         var drops=new List<Thing>();
+        if(badgeReward)drops.Add(GuildBadge.Create());
         if(reward!="Silver"){
             var item=GuildGoods.Create(reward);
             if(reward==Part)item.stackCount=MaterialCount(job);

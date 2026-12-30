@@ -9,13 +9,16 @@ using Verse;
 namespace RimDND;
 
 // Missing keys in existing colonies retain the hazard rules of their era.
-public sealed class SetupControls : GameComponent
+public sealed partial class SetupControls : GameComponent
 {
+    Options local;
+    internal static Options CurrentOptions=>Current.Game?.GetComponent<SetupControls>()?.local;
     public SetupControls(Game game){
+        local=RimDndMod.Defaults?.Copy();
         // Biome definitions outlive a colony. Restore the default before generating
         // the starting map, even if the last colony opted out of encounters.
         if(Scribe.mode==LoadSaveMode.Inactive && RimDndMod.Settings is {} settings)
-            Bestiary.SyncWildlife(settings.newColonyBestiary);
+            Bestiary.SyncWildlife(local.newColonyBestiary);
     }
     bool hazardEra,bodyHealth;
     internal bool nativeLineages,bestiaryEncounters;
@@ -35,8 +38,10 @@ public sealed class SetupControls : GameComponent
     internal static bool HazardsEnabled=>RimDndMod.Settings?.legacySaves==true ||
         Current.Game?.GetComponent<SetupControls>()?.hazardEra==true;
     public override void LoadedGame(){
+        RimDndMod.Refresh();
         // Colonies from before SetupControls have no component node to deserialize.
         if(!colonyRulesLoaded){
+            local.balance.badges=false;
             nativeLineages=HadPack(Ancestry.LegacyPackage);
             bestiaryEncounters=HadPack(Bestiary.LegacyPackage);
         }
@@ -46,6 +51,7 @@ public sealed class SetupControls : GameComponent
         OriginComp.ApplySlaveRule();
     }
     public override void StartedNewGame(){
+        RimDndMod.Refresh();
         colonyRulesLoaded=true;
         nativeLineages=RimDndMod.Settings.newColonyLineages;
         bestiaryEncounters=RimDndMod.Settings.newColonyBestiary;
@@ -53,8 +59,15 @@ public sealed class SetupControls : GameComponent
         hazardEra=true;
         bodyHealth=RimDndMod.Settings?.newColonyHealth==true;
         SyncBodies();
+        StartBadges();
     }
     public override void ExposeData(){
+        Scribe_Deep.Look(ref local,"rrColonyOptions");
+        if(local==null){
+            local=RimDndMod.Defaults.Copy();
+            local.balance.badges=false;
+        }
+        BadgeData();
         // Always write both choices. After the first upgrade the old package IDs can disappear.
         if(Scribe.mode==LoadSaveMode.LoadingVars)colonyRulesLoaded=true;
         Scribe_Values.Look(ref nativeLineages,"rrNativeLineages",HadPack(Ancestry.LegacyPackage),forceSave:true);
@@ -70,12 +83,25 @@ internal static class CreationStrip
     static readonly FieldInfo Index=AccessTools.Field(typeof(Page_ConfigureStartingPawns),"curPawnIndex");
     static CreationStrip(){
         var patch=new Harmony("rimrealms.character");
+        patch.Patch(AccessTools.DeclaredMethod(typeof(Page_SelectStoryteller),"DoWindowContents"),
+            postfix:new HarmonyMethod(typeof(CreationStrip),nameof(StoryRules)));
         patch.Patch(AccessTools.Method(typeof(Pawn_GuestTracker),nameof(Pawn_GuestTracker.SetGuestStatus)),
             postfix:new HarmonyMethod(typeof(CreationStrip),nameof(AfterGuestStatus)));
         patch.Patch(AccessTools.Method(typeof(Page_ConfigureStartingPawns),"DoWindowContents"),
             postfix:new HarmonyMethod(typeof(CreationStrip),nameof(AfterPage)));
         patch.Patch(AccessTools.Method(typeof(BackstoryDef),nameof(BackstoryDef.FullDescriptionFor)),
             postfix:new HarmonyMethod(typeof(CreationStrip),nameof(AfterStory)));
+    }
+
+    static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Game,object> prompted=new();
+    static void StoryRules(Page_SelectStoryteller __instance,Rect __0){
+        if(Current.Game?.InitData==null || !__instance.IsOpen || Current.ProgramState==ProgramState.Playing)return;
+        bool open=Widgets.ButtonText(new Rect(__0.width-222,112,194,34),DisplayText.Get("RimRealms rules"));
+        if(!prompted.TryGetValue(Current.Game,out _)){
+            prompted.Add(Current.Game,new object());
+            open=true;
+        }
+        if(open && !Find.WindowStack.IsOpen<RulesWindow>())Find.WindowStack.Add(new RulesWindow());
     }
 
     static void AfterGuestStatus(Pawn ___pawn){
@@ -174,7 +200,7 @@ internal sealed class RulesWindow : Window
         TooltipHandler.TipRegion(new Rect(54,rect.height-77,134,38),"RRHelp_cancel".Translate());
         TooltipHandler.TipRegion(new Rect(rect.width-255,rect.height-77,198,38),"RRHelp_apply".Translate());
         if(RulesPanel.Choice(new Rect(54,rect.height-77,134,38),"Cancel",style,false))Close();
-        if(RulesPanel.Choice(new Rect(rect.width-255,rect.height-77,198,38),"Apply global rules",style,true)){
+        if(RulesPanel.Choice(new Rect(rect.width-255,rect.height-77,198,38),"RR_ConfirmColony".Translate(),style,true)){
             bool changed=RimDndMod.Settings.heroicRolls!=draft.heroicRolls;
             RimDndMod.Settings.Use(draft);
             RimDndMod.Instance.WriteSettings();
@@ -185,13 +211,13 @@ internal sealed class RulesWindow : Window
     }
 }
 
-internal sealed class RulesPanel
+internal sealed partial class RulesPanel
 {
     Vector2 scroll;
     bool showAncestries,showMonsters;
-    int tab;
+    int tab=4;
     float height;
-    static readonly string[] Tabs={"Ability scores","World & creatures","Combat","Display"};
+    static readonly string[] Tabs={"Ability scores","World & creatures","Combat","Display","RR_Quick","RR_FineBalance"};
     static Color Gold=>SheetStyle.Accent(new Color(1f,.82f,.51f));
     internal static bool Choice(Rect r,string title,SheetStyle style,bool chosen){
         var anchor=Text.Anchor;
@@ -211,15 +237,17 @@ internal sealed class RulesPanel
         GUI.color=Gold;
         Widgets.Label(new Rect(rect.x,rect.y,rect.width,36),DisplayText.Get("RimRealms   ·   World rules"));
         GUI.color=style.Muted;Text.Font=GameFont.Small;
-        Widgets.Label(new Rect(rect.x,rect.y+36,rect.width,27),tab==1 && Current.ProgramState==ProgramState.Playing ?
-            "RR_ColonyScope".Translate().ToString():DisplayText.Get(tab==2?"Combat options are global. The health model is fixed when a colony starts.":"Applies to all colonies. Existing scores and confirmed choices are preserved."));
+        Widgets.Label(new Rect(rect.x,rect.y+36,rect.width,27),
+            (SetupControls.CurrentOptions==null?"RR_ScopeDefaults":"RR_ScopeLocal").Translate());
         GUI.color=Color.white;
         ClassWindow.OverviewRule(rect.x,rect.y+70,rect.width);
         float col=rect.width/Tabs.Length;
-        for(int i=0;i<Tabs.Length;i++)
-            if(Choice(new Rect(rect.x+i*col,rect.y+78,col-2,38),Tabs[i],style,tab==i)){
-                tab=i;scroll=Vector2.zero;height=0;
+        for(int i=0;i<Tabs.Length;i++){
+            int id=i==0?4:i==5?5:i-1;
+            if(Choice(new Rect(rect.x+i*col,rect.y+78,col-2,38),id>=4?Tabs[id].Translate().ToString():Tabs[id],style,tab==id)){
+                tab=id;scroll=Vector2.zero;height=0;
             }
+        }
         rect.yMin+=128;
         float w=rect.width-20,y=2;
         // Guard the viewport before entering scroll coordinates so hidden rows cannot cover the tabs.
@@ -263,7 +291,8 @@ internal sealed class RulesPanel
                 y+=42;
                 return active;
             }
-            if(tab==0){
+            if(tab>=4){y=Quick(o,w,style,tab==5);}
+            else if(tab==0){
                 o.heroicRolls=Select("RRHelp_heroicRolls","Base scores before backstories",o.heroicRolls?1:0,"Average   ·   8–12","4d6   ·   drop lowest")==1;
                 Note(o.heroicRolls?"Roll four six-sided dice for each ability and drop the lowest. Scores range from 3 to 18.":"Each ability has an equal chance of being 8, 9, 10, 11 or 12.");
                 o.setupAccess=(ScoreAccess)Select("RRHelp_setupAccess","Before landing",(int)o.setupAccess,"Once","Unlimited","Locked");
@@ -290,12 +319,12 @@ internal sealed class RulesPanel
                     ? Current.Game.GetComponent<SetupControls>() : null;
                 if(world!=null)
                     Toggle("RRHelp_bestiaryEncounters","RR_ColonyBestiary".Translate(),ref world.bestiaryEncounters);
-                Toggle("RRHelp_bestiaryEncounters","RR_NewBestiary".Translate(),ref o.newColonyBestiary);
+                else Toggle("RRHelp_bestiaryEncounters","RR_NewBestiary".Translate(),ref o.newColonyBestiary);
                 if(Translator.TryTranslate("RR_AncestriesMigration",out var migration))Note(migration);
                 if(Heritage.NativeEnabled){
                     if(world!=null)
                         Toggle("RRHelp_nativeLineages","RR_ColonyLineages".Translate(),ref world.nativeLineages);
-                    Toggle("RRHelp_nativeLineages","RR_NewLineages".Translate(),ref o.newColonyLineages);
+                    else Toggle("RRHelp_nativeLineages","RR_NewLineages".Translate(),ref o.newColonyLineages);
                     Toggle("RRHelp_ancestryFactions","Include ancestries in factions",ref o.ancestryFactions);
                     Note("RR_Module_AncestryHelp".Translate());
                     if(o.ancestryFactions && Sources("RRHelp_ancestrySources","RR_Module_AncestrySources",ref showAncestries)){
@@ -320,7 +349,7 @@ internal sealed class RulesPanel
                         },true));
                 }
                 Toggle("RRHelp_showVisitorBuilds","RR_VisitorShow".Translate(),ref o.showVisitorBuilds);
-                o.raiderFrequency=Select("RRHelp_raiderFrequency","Adventurers among eligible raiders",o.raiderFrequency,"Off","1 in 10","1 in 5","Half");
+                o.raiderFrequency=Select("RRHelp_raiderFrequency","Adventurers among eligible raiders",o.raiderFrequency,"Off","1 in 10","1 in 5","Half","RR_Third".Translate());
                 Note("Small raids are exempt. Adventurers scale with the strongest classed adults on the map, within the raid budget.");
                 int levels=o.enemyLevelPercent switch{75=>0,125=>2,150=>3,_=>1};
                 levels=Select("RRHelp_enemyLevelPercent","Adventurer level relative to the party",levels,
@@ -382,7 +411,7 @@ internal sealed class RulesPanel
                 Note("After exposure, resist food poisoning at DC 12, wound infection at DC 14 or an outbreak at DC 16. Treatment and immunity still matter.");
                 Toggle("RRHelp_legacySaves","Also apply these saves to older colonies",ref o.legacySaves);
                 Note("Colonies started before this update keep their original rules unless this option is enabled.");
-                Toggle("RRHelp_newColonyHealth","RR_BodySetting".Translate().ToString(),ref o.newColonyHealth);
+                if(Current.ProgramState!=ProgramState.Playing)Toggle("RRHelp_newColonyHealth","RR_BodySetting".Translate().ToString(),ref o.newColonyHealth);
                 Note("RR_BodyWarning".Translate().ToString());
                 if(Current.ProgramState==ProgramState.Playing)Note((SetupControls.BodyHealth?"RR_BodyOn":"RR_BodyOff").Translate().ToString());
                 if(!SetupControls.BodyHealth)Note("Start with 50 vitality. Class levels add hit points and your Constitution modifier per level. Unclassed pawns count once. Base vitality reduces incoming damage after wards and armor. Injuries reduce current vitality for spell checks.");

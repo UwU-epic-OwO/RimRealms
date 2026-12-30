@@ -104,7 +104,7 @@ public sealed partial class ClassWindow
         FeatureArt.Draw(FeatureArt.Level,right-24,25,76);
         TextAt(right-24,44,76,38,Build.Level.ToString(),Light,Mid,true);
         TextAt(right+60,30,250,34,Planning?"RR_PlanPreview".Translate().ToString():"Character level",Gold,TextAnchor.MiddleLeft,true);
-        TextAt(right+60,63,248,25,Planning?"RR_PlanAdd".Translate(Next).ToString():Rebuilding?$"Choose level {Next} of {original.Level}":AtCap?"Available ranks complete":entered==0?"First level is free":$"{Build.XP:N0} / {Build.Cost:N0} XP",Light);
+        TextAt(right+60,63,248,25,Planning?"RR_PlanAdd".Translate(Next).ToString():Rebuilding?$"Choose level {Next} of {original.Level}":AtCap?"Available ranks complete":entered==0?(AdventureRules.Now.badges?"RR_BadgeCost".Translate().ToString():"First level is free"):$"{Build.XP:N0} / {Build.Cost:N0} XP",Light);
         TooltipHandler.TipRegion(new Rect(right-24,25,320,76),DisplayText.Get(Planning?"RR_PlanHelp".Translate().ToString():Rebuilding?"Rebuild one level at a time. Closing the planner discards the entire draft and keeps your free rebuild.":comp.XpSummary+"\n"+comp.PowerSummary));
         bool plans=!Planning && !revising && !Rebuilding && choiceDraft==null;
         comp.ThemeButton(new Rect(rect.width/2-84,plans?20:40,168,34));

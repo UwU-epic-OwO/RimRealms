@@ -49,6 +49,17 @@ internal static class LandingChecks
             if(frame>1800)throw new Exception("Stuck "+stage+" "+string.Join(",",stack.Windows.Select(w=>w.GetType().Name)));
             if(frame<12)return;
             if(stage==0 && page is Page_SelectStoryteller story){
+                if(frame==12){
+                    Check(stack.WindowOfType<RulesWindow>()!=null,"Storyteller opens Quick start");
+                    Check(SetupControls.CurrentOptions!=null && RimDndMod.Settings!=RimDndMod.Defaults,"Setup edits a colony draft");
+                    Check("RR_Quick".Translate().ToString()==(GenCommandLine.CommandLineArgPassed("rrchinese")?"快速开始":"Quick start"),"Setup language");
+                    Shot("FirstRules");
+                }
+                if(frame==18)stack.WindowOfType<RulesWindow>().Close(false);
+                if(frame==24)Shot("Story");
+                if(frame<28)return;
+                Check(!stack.IsOpen<RulesWindow>(),"Popup stays closed");
+                if(GenCommandLine.CommandLineArgPassed("rrsetupOnly")){done=true;Report("Setup complete");UnityEngine.Application.Quit();return;}
                 Field(story,"difficulty",DifficultyDefOf.Easy);
                 Field(story,"difficultyValues",new Difficulty(DifficultyDefOf.Easy));
                 Find.GameInitData.permadeathChosen=true;

@@ -6,8 +6,8 @@
   <RRHelp_ancestryChoice>“自动”将已有兼容模组提供的族裔交给该模组的派系规则处理，其余族裔使用 RimRealms 版本。“RimRealms”只用本模组版本，“仅外部”只用其他模组的兼容变种，找不到时跳过该族裔。“两者”会从所有可用版本中抽取。“关闭”仅将该族裔移出 RimRealms 的派系抽取范围。</RRHelp_ancestryChoice>
   <RRSlaveClasses>允许殖民地奴隶拥有职业</RRSlaveClasses>
   <RRHelp_slaveClasses>殖民地奴隶可保留或选择职业并获得经验。关闭后，现有奴隶、读档时的奴隶和新收的奴隶都会永久失去职业。囚犯和招募为自由殖民者的角色不受影响。</RRHelp_slaveClasses>
-  <RRSlaveClassRemoval>确定移除殖民地奴隶的职业吗？这项全局设置会清除他们的等级、经验、职业选择及职业带来的属性提升。关闭期间载入其他存档时也会生效。重新开启后可以重新选择职业，但无法恢复已失去的进度。</RRSlaveClassRemoval>
-  <RRHelp_raiderFrequency>“关闭”会停用普通敌袭中的冒险者，并停止生成新的冒险者营地任务。其余选项分别以符合条件的袭击者中有十分之一、五分之一或一半拥有职业为目标。袭击点数不足时人数可能更少，任务引发的袭击不受影响。</RRHelp_raiderFrequency>
+  <RRSlaveClassRemoval>确定移除殖民地奴隶的职业吗？他们将失去等级、经验、职业选择及职业带来的属性提升。重新开启后可以重新选择职业，但无法恢复已失去的进度。</RRSlaveClassRemoval>
+  <RRHelp_raiderFrequency>关闭会禁用普通袭击中的冒险者，并阻止新冒险者营地任务。袭击点数可能降低符合条件的袭击者中的冒险者比例。任务袭击不受影响。</RRHelp_raiderFrequency>
   <RRHelp_enemyLevelPercent>在读取殖民地有职业成年人后，调整敌方冒险者瞄准的等级。“较低”“同级”“老练”“精英”分别将该目标调整为75%、100%、125%、150%，四舍五入到最近等级并限制在1–20级。袭击预算仍要支付每个等级的费用，因此点数紧张时更高目标可能意味着人数更少或实际等级更低。</RRHelp_enemyLevelPercent>
   <RRHelp_enemyAbilityActivity>从容、标准（默认）、激进影响敌方冒险者的决策频率和使用反应的时机。普通施法后分别等待 1.5 / 0.25 / 0.1 秒，大范围攻击后分别等待 5 / 1.5 / 0.5 秒。反应另有共享冷却。已准备法师护甲的敌人可以在抵达前按正常消耗施放。此设置不改变殖民者的自动施法、法术位、施法时间或冷却时间。</RRHelp_enemyAbilityActivity>
   <RRHelp_enemySpellCap>限制敌方冒险者准备和施放的法术，可选仅戏法、最高3环、最高6环或全部环阶。开放9环后，敌人可在交战一段时间后施放律令：死亡、流星爆和时间停止。法术生效前会再次检查环阶限制。玩家的施法者不受影响。</RRHelp_enemySpellCap>
@@ -30,7 +30,7 @@
   <RR_HostileRankBlocked>此法术超出敌方可用的最高环阶。</RR_HostileRankBlocked>
   <RR_ColonyLineages>在当前殖民地启用 RimRealms 血统能力</RR_ColonyLineages>
   <RR_NewLineages>在新殖民地默认启用 RimRealms 血统能力</RR_NewLineages>
-  <RR_ColonyScope>当前殖民地的开关随存档保存。各类遭遇和物种来源设置全局生效。</RR_ColonyScope>
+  <RR_ColonyScope>规则与生物来源随本殖民地存档保存。</RR_ColonyScope>
   <RR_ColonyBestiary>在当前殖民地启用怪物图鉴遭遇</RR_ColonyBestiary>
   <RR_NewBestiary>在新殖民地默认启用怪物图鉴遭遇</RR_NewBestiary>
   <RRHelp_bestiaryEncounters>控制图鉴新增的野生动物、过境怪物、天穹龙来访、远行队伏击和守卫任务。关闭后保留已有生物、任务和图鉴记录。其他模组仍可生成生物。未使用旧版图鉴的存档默认关闭。</RRHelp_bestiaryEncounters>

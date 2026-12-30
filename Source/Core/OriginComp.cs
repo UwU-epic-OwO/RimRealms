@@ -15,9 +15,11 @@ public sealed class Block
     public double Value(Effect effect, int[] scores = null)
     {
         scores ??= Scores;
-        return Kind == "Species" && RimDndMod.Settings?.normalizeAnimals == true
+        double scale=effect==Effects.All["MeleeDodgeChance"]?AdventureRules.Now.dodge/100d:
+            effect==Effects.All["MeleeHitChance"] || effect==Effects.All["ShootingAccuracyPawn"]?AdventureRules.Now.accuracy/100d:1;
+        return scale*(Kind == "Species" && RimDndMod.Settings?.normalizeAnimals == true
             ? effect.Normalized(scores, Baseline)
-            : effect.Value(scores, Baseline);
+            : effect.Value(scores, Baseline));
     }
     public void Combine()
     {

@@ -28,7 +28,7 @@ internal readonly struct RaidLevels
         return new RaidLevels(ScaledLevel(baseLevels.leader,percent),ScaledLevel(baseLevels.party,percent));
     }
 
-    internal static int Divisor(int frequency)=>frequency switch{1=>10,2=>5,_=>2};
+    internal static int Divisor(int frequency)=>frequency switch{1=>10,2=>5,4=>3,_=>2};
     internal static float Cost(float power,int rank)=>Math.Max(10*rank,Experience.RaidCost(power,rank)-power);
     internal static float Cost(float power,int rank,C path)=>Cost(power,rank)*(path switch{
         C.Wizard or C.Sorcerer or C.Warlock=>1.60f,

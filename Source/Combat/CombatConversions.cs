@@ -32,7 +32,7 @@ public sealed partial class OriginComp
         return speed+song+monk;
     }
     internal bool UsesEvasion=>Applies(RimDndMod.Settings.evasion);
-    internal static int DexDodge(int score,int baseline)=>5*Math.Max(0,Effects.Mod(score)-Effects.Mod(baseline));
+    internal static int DexDodge(int score,int baseline)=> (int)Math.Round(5*Math.Max(0,Effects.Mod(score)-Effects.Mod(baseline))*AdventureRules.Now.dodge/100d);
     internal int MagicAvoidance=>(HasBoon("blur") || DisplacingForm?25:0)+(HasBoon("foresight")?35:0);
     internal int RangedDodge(int dex,int baseline)=>Math.Min(EvasionCap,
         DexDodge(dex,baseline)+2*AgileDefense+MagicAvoidance);
@@ -151,7 +151,7 @@ internal static class CombatConversions
     }
     static void EndImpact(Flight __state)=>current=__state;
     static Flight Context(Thing shot,Thing target,Thing launcher,ThingDef weapon)=>
-        target is Pawn p && launcher is Pawn a && weapon?.IsRangedWeapon==true && Physical(shot)?
+        target is Pawn p && launcher is Pawn a && (weapon?.IsRangedWeapon==true || GuildWeaponHit.IsPilum(shot)) && Physical(shot)?
         new Flight{attacker=a,target=p,shot=shot,weapon=weapon}:default;
     internal static bool FromWeapon(Pawn target,Pawn attacker,DamageInfo hit,ThingDef weapon)=>
         current.target==target && current.attacker==attacker && current.weapon==weapon && current.shot?.def==hit.Weapon;

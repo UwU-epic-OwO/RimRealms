@@ -20,11 +20,8 @@ public sealed partial class OriginComp
         foe.GetComp<OriginComp>()?.paidDefeat!=true;
     string lastReward;
     internal string XpSummary =>
-        (Capped?"Maximum level\n":
-         $"Work today   {Today} / {Experience.WorkCap(Build.Level)} XP   ·   +{Experience.WorkRate(Build.Level)} per work check\n"+
-         "Work XP and its daily limit rise with total character level.\n")+
-        $"Combat today   {(xpDay==GenTicks.TicksGame/60000?combatToday:0)} XP   ·   No daily limit\n"+
-        $"+{Experience.Combat} per combat check. Defeat XP is shared by recent opponents.\n"+
+        (Capped?"Maximum level\n":"RR_XPNotice".Translate(Today,Experience.WorkCap(Build.Level)*AdventureRules.Now.work/100,
+            xpDay==GenTicks.TicksGame/60000?combatToday:0,AdventureRules.Now.work,AdventureRules.Now.fight,AdventureRules.Now.jobs)+"\n")+
         $"Character XP   {(long)Experience.Total(Build.Level)+Build.XP:N0} / 355,000"+
         (lastReward==null?"":"\nLast defeat   "+lastReward);
 
@@ -102,8 +99,9 @@ public sealed partial class OriginComp
         for(int i=0;i<party.Count;i++)
         {
             int share=pool/party.Count+(i<pool%party.Count?1:0);
+            int before=party[i].Build.XP;
             party[i].Award(tick,share,true);
-            party[i].lastReward=info+"   (+"+share+")";
+            party[i].lastReward=info+"   (+"+(party[i].Build.XP-before)+")";
         }
     }
 }

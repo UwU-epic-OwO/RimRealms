@@ -12,7 +12,7 @@
   <RR_PlanHelp>Choose a future feature on the timeline or load a preset. New plans level automatically.</RR_PlanHelp>
   <RR_PlanOn>Auto-level   ·   On</RR_PlanOn>
   <RR_PlanOff>Auto-level   ·   Off</RR_PlanOff>
-  <RR_PlanAutoHelp>Follow this plan automatically, including the free first level. The pawn must be awake, undrafted and able to act. Invalid choices pause the plan without spending XP.</RR_PlanAutoHelp>
+  <RR_PlanAutoHelp>Follow this plan automatically. In badge mode, confirm level one manually. The pawn must be awake, undrafted and able to act. Invalid choices pause the plan without spending XP.</RR_PlanAutoHelp>
   <RR_PlanLevels>Levels</RR_PlanLevels>
   <RR_PlanPoints>Ability points</RR_PlanPoints>
   <RR_PlanBook>Spell priorities</RR_PlanBook>
@@ -36,9 +36,9 @@
   <RR_PlanXP>Earn {0} more XP to take the next planned level.</RR_PlanXP>
   <RR_PlanAdvance>Take level {0}</RR_PlanAdvance>
   <RR_PlanAdvanceEmpty>No next level</RR_PlanAdvanceEmpty>
-  <RR_PlanAdvanceHelp>Commit one planned level with earned XP. Applies planned ability points and spell priorities. The first level is free.</RR_PlanAdvanceHelp>
+  <RR_PlanAdvanceHelp>Commit one planned level with earned XP. Applies planned ability points and spell priorities. Level one costs one badge in Guild Badge mode.</RR_PlanAdvanceHelp>
   <RR_PlanTrim>Undo last level</RR_PlanTrim>
-  <RR_PlanStart>Choose a future feature in the class table, load a colony preset, or plan one level at a time here. Automatic leveling includes the free first level.</RR_PlanStart>
+  <RR_PlanStart>Choose a future feature in the class table, load a colony preset, or plan one level at a time here. In badge mode, confirm level one manually.</RR_PlanStart>
   <RR_PlanTaken>Taken</RR_PlanTaken>
   <RR_PlanFuture>Planned</RR_PlanFuture>
   <RR_PlanNoChoice>Class progression</RR_PlanNoChoice>
@@ -59,7 +59,7 @@
   <RR_PlanTo>Planning through level {0}</RR_PlanTo>
   <RR_QueuedHelp>Click a planned feature to revise it. Choose a later feature to extend your plan. Manage spells, points and presets in Build plans.</RR_QueuedHelp>
   <RR_AssignBuild>Assign build</RR_AssignBuild>
-  <RR_AssignHelp>Pick a colony preset for the selected pawns. Replaces compatible future plans and enables auto-leveling, including the free first level. Earned choices stay intact.</RR_AssignHelp>
+  <RR_AssignHelp>Pick a colony preset for the selected pawns. Replaces compatible future plans and enables auto-leveling. In badge mode, confirm level one manually. Earned choices stay intact.</RR_AssignHelp>
   <RR_NoFit>No compatible pawns</RR_NoFit>
   <RR_GroupFit>{0}/{1} eligible  ·  level {2}</RR_GroupFit>
   <RR_Assigned>{0}   ·   Assigned to {1}. Skipped {2}.</RR_Assigned>

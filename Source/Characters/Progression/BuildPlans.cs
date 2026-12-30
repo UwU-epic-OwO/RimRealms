@@ -147,7 +147,7 @@ public sealed partial class OriginComp
         return true;
     }
     void AutoPlan(){
-        if(!PlanAvailable)return;
+        if(!PlanAvailable || (!HasClassLevels && AdventureRules.Now.badges))return;
         bool advanced=TakePlannedLevel();
         if(!advanced)FollowPlan=false;
         if(advanced && FollowPlan)return;
