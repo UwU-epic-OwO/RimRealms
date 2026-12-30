@@ -1,0 +1,14 @@
+<Defs>
+  <HeadTypeDef ParentName="AverageBase">
+    <defName>Study_RR_Orc</defName>
+    <graphicPath>FolkStudy/Orc/Face</graphicPath>
+    <randomChosen>false</randomChosen>
+    <requiredGenes><li>RR_Tusks</li></requiredGenes>
+  </HeadTypeDef>
+  <HeadTypeDef ParentName="AverageBase">
+    <defName>Study_RR_Goliath</defName>
+    <graphicPath>FolkStudy/Goliath/Face</graphicPath>
+    <randomChosen>false</randomChosen>
+    <requiredGenes><li>RR_Marks</li></requiredGenes>
+  </HeadTypeDef>
+</Defs>

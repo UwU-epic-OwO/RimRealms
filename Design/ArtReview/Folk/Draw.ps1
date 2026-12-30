@@ -17,35 +17,50 @@ function Plate($name,[scriptblock]$draw){
 }
 function Ear {
     # A soft inner fold. Leave the base open where it meets the cheek.
-    Shape 'FFFDF9/DFB7BE' 'M94 129 C81 123 62 126 39 118 C42 124 60 135 76 139 Q86 151 94 141' $ink 4.2
-    Shape 'BB797F' 'M88 132 Q76 128 54 124 Q66 131 78 134 Q82 142 88 138 Q82 135 88 132'
-    Shape 'FFF7EF' 'M51 123 Q68 126 80 127 L87 130 Q63 127 51 123'
+    Shape 'FFFDF9/DFB7BE' 'M105 126 C88 124 64 128 46 119 C50 127 66 136 79 140 Q91 153 104 139' $ink 4.2
+    Shape 'BB797F' 'M96 132 Q78 128 59 125 Q72 132 83 135 Q88 143 95 138 Q89 134 96 132'
+    Shape 'FFF7EF' 'M56 123 Q72 126 86 126 L94 130 Q66 127 56 123'
 }
 function Spade {
     # A double-curved, split barb with the point aimed away from the hip.
     Shape 'FAF5F5/B5A3B3' 'M42 112 Q49 95 27 78 Q26 92 11 102 Q23 99 28 115 L33 105Z' $ink 6
     Shape 'A48D9B' 'M29 89 L36 105 L31 101 L23 101Z'
 }
-function Tail {
+function Tail($wave) {
     if($side){
         $stem='M162 159 C134 185 58 199 52 159 C47 126 89 127 78 93'
+        $x=78;$y=93;$angle=0
+    }elseif($back){
+        $x=128+61*$wave
+        $y=206-33*$wave*$wave
+        $u=$x-22*$wave
+        $v=113+15*$wave
+        $j=$y-21+26*$wave*$wave
+        $stem="M128 147 C$v 167 $u $j $x $y"
+        $angle=185-80*$wave
     }else{
-        $stem='M129 154 C102 180 26 184 20 150 C15 127 42 127 32 101'
+        $x=143+34*$wave
+        $y=145+9*$wave
+        $a=$x+21
+        $b=$x-23
+        $stem="M79 168 C78 197 104 197 $b 188 Q$a 174 $x $y"
+        $angle=-14
     }
-    Seam $ink $stem 19
-    Seam 'DCD2D7' $stem 9
-    if($side){
-        $ctx.PushTransform([Windows.Media.TranslateTransform]::new(46,-8))
-        Spade
-        $ctx.Pop()
-    }else{Spade}
+    Seam $ink $stem 17
+    Seam 'E3D9DE' $stem 8.5
+    if(!$side -and !$back){Seam 'E3D9DE' 'M80 161 Q78 168 80 174' 8.5}
+    $ctx.PushTransform([Windows.Media.TranslateTransform]::new(($x-32),($y-101)))
+    $ctx.PushTransform([Windows.Media.RotateTransform]::new($angle,32,101))
+    Spade
+    $ctx.Pop()
+    $ctx.Pop()
 }
 foreach($dir in 'south','east','north'){
     $side=$dir -eq 'east'
     $back=$dir -eq 'north'
     Plate 'Elf' {
         if($side){
-            $ctx.PushTransform([Windows.Media.TranslateTransform]::new(33,0))
+            $ctx.PushTransform([Windows.Media.TranslateTransform]::new(23,0))
             Ear
             $ctx.Pop()
         }else{Both {Ear}}
@@ -71,12 +86,18 @@ foreach($dir in 'south','east','north'){
             }
         }
     }
-    Plate 'Tail' {Tail}
+    if(!$side -and !$back){
+        Plate 'TailRoot' {
+            Seam $ink 'M132 136 Q77 130 79 168' 17
+            Seam 'E3D9DE' 'M132 136 Q77 130 79 168' 8.5
+        }
+    }
+    for($i=0;$i -le 12;$i++){Plate "Tail$i" {Tail (($i-6)/6.0)}}
     Plate 'Tusks' {
         if($side){
-            Shape 'FFFEE6/DFBE92' 'M151 164 Q158 158 159 152 Q164 161 160 166 Q154 168 151 164Z' $ink 2.5
+            Shape 'FFFEE6/DFBE92' 'M146 158 Q153 156 155 146 Q162 154 157 161 Q151 163 146 158Z' $ink 2.5
         }elseif(!$back){
-            Both {Shape 'FFFEE8/DDBD92' 'M115 166 Q111 162 114 153 Q116 159 122 164 Q121 168 115 166Z' $ink 2.5}
+            Both {Shape 'FFFEE8/DDBD92' 'M111 159 Q106 154 110 143 Q113 151 120 156 Q118 162 111 159Z' $ink 2.5}
         }
     }
     Plate 'Marks' {
@@ -99,3 +120,4 @@ foreach($dir in 'south','east','north'){
         Shape 'FFF9C5' 'M155 42 Q155 50 163 51 Q155 52 155 60 Q154 52 147 51 Q154 50 155 42Z'
     }
 }
+. "$PSScriptRoot/Faces.ps1"

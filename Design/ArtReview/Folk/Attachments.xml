@@ -10,7 +10,7 @@
         <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
         <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
         <parentTagDef>Head</parentTagDef>
-        <drawData><defaultData><layer>68</layer></defaultData><dataNorth><layer>10</layer></dataNorth></drawData>
+        <drawData><defaultData><layer>68</layer></defaultData><dataSouth><layer>48</layer></dataSouth><dataNorth><layer>10</layer></dataNorth></drawData>
         <texPath>FolkStudy/Elf</texPath>
         <subworkerClasses><li>NewFolkArt</li></subworkerClasses>
         <colorType>Skin</colorType><useSkinShader>true</useSkinShader><useRottenColor>true</useRottenColor>
@@ -39,11 +39,23 @@
         <workerClass>PawnRenderNodeWorker_AttachmentBody</workerClass>
         <parentTagDef>Body</parentTagDef>
         <overrideMeshSize>(1.65,1.65)</overrideMeshSize>
+        <drawData><scaleOffsetByBodySize>true</scaleOffsetByBodySize><dataSouth><offset>(0,0,-0.15)</offset><layer>-2</layer></dataSouth></drawData>
+        <texPath>FolkStudy/TailRoot</texPath>
+        <visibleFacing><li>South</li></visibleFacing>
+        <subworkerClasses><li>TailRoot</li></subworkerClasses>
+        <colorType>Skin</colorType><useSkinShader>true</useSkinShader><useRottenColor>true</useRottenColor>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
+      <li>
+        <nodeClass>SpadeTail</nodeClass>
+        <workerClass>SpadeMotion</workerClass>
+        <parentTagDef>Body</parentTagDef>
+        <overrideMeshSize>(1.65,1.65)</overrideMeshSize>
         <drawData>
           <scaleOffsetByBodySize>true</scaleOffsetByBodySize>
           <defaultData><layer>-2</layer></defaultData>
           <dataNorth><offset>(0,0,-0.15)</offset><layer>90</layer></dataNorth>
-          <dataSouth><offset>(0,0,-0.15)</offset></dataSouth>
+          <dataSouth><offset>(0,0,-0.15)</offset><layer>89</layer></dataSouth>
           <dataEast><offset>(-0.32,0,-0.15)</offset></dataEast>
           <dataWest><offset>(0.32,0,-0.15)</offset></dataWest>
         </drawData>
@@ -65,7 +77,7 @@
         <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
         <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
         <parentTagDef>Head</parentTagDef>
-        <baseLayer>54</baseLayer>
+        <baseLayer>57</baseLayer>
         <texPath>FolkStudy/Marks</texPath>
         <subworkerClasses><li>NewFolkArt</li></subworkerClasses>
         <color>(255,255,255)</color>
@@ -131,5 +143,20 @@
         </drawData>
       </li>
     </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/XenotypeDef[defName="RR_Elf" or defName="RR_Gnome" or defName="RR_Halfling"]/genes</xpath>
+    <value><li>Body_Thin</li><li>Body_Standard</li></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/XenotypeDef[defName="RR_Gnome" or defName="RR_Halfling"]/genes</xpath>
+    <value><li>Body_Fat</li></value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/GeneDef[defName="Jaw_Heavy"]/renderNodeProperties/li[texPath="Things/Pawn/Humanlike/HeavyJaw/HeavyJaw"]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/GeneDef[defName="Jaw_Heavy"]/renderNodeProperties/li[texPath="Things/Pawn/Humanlike/HeavyJaw/HeavyJaw"]</xpath>
+      <value><subworkerClasses><li>SkipDuplicateJaw</li></subworkerClasses></value>
+    </match>
   </Operation>
 </Patch>

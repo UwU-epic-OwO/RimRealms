@@ -100,6 +100,7 @@ public sealed class FolkStudy : GameComponent
 
     void Note(string s) => File.AppendAllText(Folder + "/study.txt", s + "\n");
     int frame;
+    int startTick;
     IntVec3 center;
     void Prepare(Map map)
     {
@@ -154,7 +155,7 @@ public sealed class FolkStudy : GameComponent
                 a.Drawer.tweener.ResetTweenedPosToRoot();
             }
 
-            Note($"{i} {actors[i].ThingID} {actors[i].genes.Xenotype} {actors[i].story.SkinColor}");
+            Note($"{i} {actors[i].ThingID} {actors[i].genes.Xenotype} {actors[i].story.SkinColor} {actors[i].story.headType} {actors[i].story.bodyType}");
         }
 
         if (saved == null)
@@ -243,6 +244,9 @@ public sealed class FolkStudy : GameComponent
             {
                 Preview = true;
                 Refresh();
+                foreach (var a in actors.Where(a => a.genes.Xenotype.defName == "RR_Orc" || a.genes.Xenotype.defName == "RR_Goliath"))
+                    foreach (var c in a.AllComps.Where(c => c.GetType().Namespace == "FacialAnimation"))
+                        Note(a.ThingID + " " + c.GetType().Name + " " + AccessTools.Property(c.GetType(), "FaceType")?.GetValue(c));
             }
 
             if (frame == 330)
@@ -285,10 +289,27 @@ public sealed class FolkStudy : GameComponent
             {
                 Preview = true;
                 Refresh();
+                startTick = Find.TickManager.TicksGame;
+                actors[5].Rotation = Rot4.South;
+                actors[6].Rotation = Rot4.North;
+            }
+
+            if (frame >= 740 && frame < 840)
+            {
+                Find.CameraDriver.SetRootPosAndSize(actors[5].DrawPos + Vector3.right * 1.5f, 6);
+                int n = frame - 740;
+                if (n % 4 == 0)
+                    Find.TickManager.DebugSetTicksGame(startTick + (int)Math.Round(n * 180.0 / 96));
+                if (n % 4 == 3)
+                    ScreenCapture.CaptureScreenshot(Folder + "/sway" + (n / 4) + ".png");
+            }
+
+            if (frame == 840)
+            {
                 Find.TickManager.CurTimeSpeed = TimeSpeed.Fast;
             }
 
-            if (frame > 740 && frame % 5 == 0)
+            if (frame > 840 && frame % 5 == 0)
                 foreach (var a in actors)
                 {
                     var lid = a.AllComps.FirstOrDefault(x => x.GetType().Name == "LidControllerComp");

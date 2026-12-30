@@ -1,13 +1,24 @@
-# Ancestry attachment study
+# Ancestry appearance study
 
-[Before and after](Overview.png) · [Elf and Gnome ears](Ears.png) · [Tiefling tails and horns](Tiefling.png) · [Orc, Goliath and Aasimar](Faces.png) · [Adult stature and child control](Stature.png)
+[Custom heads](HeadStudy.png) · [Expressions](Expression.png) · [Adult builds](Build.png) · [Elf and Gnome ears](Ears.png) · [Tail movement](Tail.gif) · [Tiefling lineages](Tiefling.png) · [Overview](Overview.png)
 
-These are in-game crops from the local test mod. The live mod and the shared build are unchanged. Each alternate attachment is selected by RimRealms xenotype and gene. The original genes still provide their normal effects. Other carriers keep their usual art. Mixed ancestry inheritance needs a separate check before adoption.
+The comparison sheets use local game captures. The previous pilot is the study at 16a5ece. This revision only runs in the disposable study mod. It changes pawn data during generation and on spawn, including when loading the test save.
 
-* High, Wood and Drow Elves share long, gently lifted ears. Gnomes have shorter, rounded points. Both take their color from the skin. The rear roots pass behind hair.
-* Tieflings have curved horns and a skin-tinted tail ending in a notched spade. Compare the three lineages and the long coat in the rear view. The original curl used hair color.
-* The two Orcs have smaller ivory tusks beside the lower lip. Goliath cheek bands leave room for the eyes and the forehead has one central mark. The Aasimar ring sits higher with a smaller glint.
-* Dwarf and Halfling retain their existing proportions. The last row of each map includes a child for scale. The adult Gnome and Halfling in this sample have different builds.
+* High, Wood and Drow Elf ears are shorter. The front roots now sit behind the face and hair. A full hairstyle may leave only the tips visible. The profile keeps a visible ear over the hair with an open inner edge. Gnomes keep their smaller rounded ears.
+* The Tiefling tail curls across the front and swings from the base of the spine in back. The map renderer selects among 13 poses over 180 ticks with a different phase per pawn. Portraits, dead pawns and side views use the middle pose. The loop shows two stationary pawns at camera size 6, sampled by advancing the simulation clock.
+* Orcs have broad jaws, pointed ears and tusks framing the mouth. Goliaths have angular heads and cheek markings. Both use custom static art and separate head, eye, lid, brow and mouth definitions for NL. The study hides the redundant UNAGI Biotech jaw on the custom Orc head. The simple helmet sits higher to clear the eyes.
+* [Adult stature and child control](Stature.png) and [face details](Faces.png) show the rest of the group.
+
+## Adult body choices
+
+| Ancestry | Allowed vanilla adult builds |
+| --- | --- |
+| All Elves | Thin or standard |
+| Orc and Goliath | Hulk |
+| Gnome and Halfling | All except Hulk |
+| Dwarf | All except Thin |
+
+The study leaves juveniles, other xenotypes and nonstandard meshes alone. On reload the Drow changed from Fat to standard, and the Wood Elf and Gnome changed from Hulk to standard. Both Orcs and the Goliath used Hulk. The child retained the Child body. A fresh generation run without NL also passed the shape checks.
 
 ## Live checks
 
@@ -21,10 +32,12 @@ RimWorld 1.7.5041 ran with Harmony, Biotech, RimRealms and the study in three di
 | 5–9 | Infernal, Abyssal, Chthonic, male Orc, Goliath |
 | 10–14 | Aasimar, Dwarf, Halfling, female Orc, eight-year-old Baseliner |
 
-The unanimated heavy jaw leaves more space below the tusks. Full hair and helmets can hide Gnome ear tips and most of the rear horns. Some fringes cover the eyebrows. No claim of full compatibility yet. Independent head turns, both brow settings, natural talking and eating, full helmets, additional hair and beard styles, equipment reloads, other races with the shared genes, and operation without Biotech remain untested here. All three launches logged a Steam IPC file mapping warning and allocation warnings at shutdown. Each produced the 24 planned captures.
+Each profile produced 24 stills and 25 tail samples including the cycle endpoint. The GIF uses the first 24. Both animation profiles logged all five custom controller choices on each of the three custom heads. The static Goliath eyes are darker than the animated eyes. Some hair hides brows and some helmets obscure ear tips or horns. The logs include Steam IPC and shutdown allocation warnings.
+
+Still unverified are walking and distant cached tail movement, independent head turns, natural dialogue and eating, other hair and beard combinations, full helmets, equipment reloads, mixed inheritance, changing ancestry or aging into adulthood, and operation without Biotech.
 
 ## Reproduce in isolation
 
 Use PowerShell 7 in STA mode. Run BuildStudy.ps1 with -GameDir pointing to a disposable game copy under Tests/Profile. The local.folk probe changes pawns, clears a test area, saves the initial group and exits automatically. Never load it with a player save.
 
-Run -quicktest with a dedicated -savedatafolder and local.folk last in the load order. Copy the resulting Saves/folk.rws to Saves/autostart.rws in each disposable profile and launch separately. Use study.txt to check IDs. Poses 0 and 1 are the original front views. Poses 2–5 are the new heads facing south, east, north and west. Poses 6–8 are full bodies and 9–11 add helmets. Poses 12–14 exercise animation and 15 restores the original profile. Map frames 0–3 and 4–7 show the four directions at camera sizes 6 and 14.
+Run -quicktest with a dedicated -savedatafolder and local.folk last in the load order. Copy the resulting Saves/folk.rws to Saves/autostart.rws in each disposable profile and launch separately. Use study.txt to check IDs. Poses 0 and 1 are the baseline front views in the current study. Poses 2–5 are the new heads facing south, east, north and west. Poses 6–8 are full bodies and 9–11 add helmets. Poses 12–14 exercise animation and 15 restores the original profile. Map frames 0–3 and 4–7 show the four directions at camera sizes 6 and 14. Compare the same pawn IDs against the prior revision for the previous-pilot rows. Frames sway0 through sway24 sample the tail cycle.

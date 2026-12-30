@@ -1,0 +1,113 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using HarmonyLib;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+// Study only. Keep juvenile bodies, foreign xenotypes and nonstandard meshes intact.
+[StaticConstructorOnStartup]
+public static class FolkAppearance
+{
+    static FolkAppearance()
+    {
+        var harmony = new Harmony("local.folk.appearance");
+        harmony.Patch(AccessTools.Method(typeof(PawnRenderNodeWorker), "OffsetFor"), postfix: new HarmonyMethod(typeof(FolkAppearance), nameof(Brim)));
+        harmony.Patch(AccessTools.Method(typeof(PawnGenerator), "GenerateBodyType"), postfix: new HarmonyMethod(typeof(FolkAppearance), nameof(Generated)));
+        harmony.Patch(AccessTools.Method(typeof(Pawn), "SpawnSetup"), postfix: new HarmonyMethod(typeof(FolkAppearance), nameof(Spawned)));
+    }
+
+    static void Brim(PawnRenderNode __0, PawnDrawParms __1, ref Vector3 __result)
+    {
+        if (__0.apparel?.def.defName == "Apparel_SimpleHelmet" && __1.pawn.story?.headType?.defName is "Study_RR_Orc" or "Study_RR_Goliath")
+            __result.z += .10f;
+    }
+
+    public static BodyTypeDef Allowed(string race, BodyTypeDef current, Gender gender)
+    {
+        if (current != BodyTypeDefOf.Female && current != BodyTypeDefOf.Male && current != BodyTypeDefOf.Thin && current != BodyTypeDefOf.Fat && current != BodyTypeDefOf.Hulk)
+            return current;
+        var standard = gender == Gender.Female ? BodyTypeDefOf.Female : BodyTypeDefOf.Male;
+        switch (race)
+        {
+            case "RR_Elf":
+                return current == BodyTypeDefOf.Hulk || current == BodyTypeDefOf.Fat ? standard : current;
+            case "RR_Gnome":
+            case "RR_Halfling":
+                return current == BodyTypeDefOf.Hulk ? standard : current;
+            case "RR_Dwarf":
+                return current == BodyTypeDefOf.Thin ? standard : current;
+            case "RR_Goliath":
+            case "RR_Orc":
+                return BodyTypeDefOf.Hulk;
+            default:
+                return current;
+        }
+    }
+
+    static void Generated(Pawn __0) => Apply(__0, false);
+    static void Spawned(Pawn __instance) => Apply(__instance, true);
+    public static void Apply(Pawn pawn, bool refresh)
+    {
+        if (pawn.def != ThingDefOf.Human || pawn.story == null || pawn.genes == null || pawn.DevelopmentalStage != DevelopmentalStage.Adult)
+            return;
+        string race = pawn.genes.Xenotype?.defName;
+        var body = Allowed(race, pawn.story.bodyType, pawn.gender);
+        var head = pawn.story.headType;
+        if (race == "RR_Orc" || race == "RR_Goliath")
+            head = DefDatabase<HeadTypeDef>.GetNamed("Study_" + race);
+        if (pawn.story.headType == head && pawn.story.bodyType == body)
+            return;
+        pawn.story.bodyType = body;
+        pawn.story.headType = head;
+        if (refresh)
+        {
+            pawn.Drawer.renderer.SetAllGraphicsDirty();
+            PortraitsCache.SetDirty(pawn);
+        }
+    }
+}
+
+public class SpadeTail : PawnRenderNode
+{
+    public SpadeTail(Pawn pawn, PawnRenderNodeProperties props, PawnRenderTree tree) : base(pawn, props, tree)
+    {
+    }
+
+    protected override IEnumerable<Graphic> GraphicsFor(Pawn pawn)
+    {
+        for (int i = 0; i <= 12; i++)
+            yield return GraphicDatabase.Get<Graphic_Multi>("FolkStudy/Tail" + i, ShaderFor(pawn), Vector2.one, ColorFor(pawn));
+    }
+}
+
+public class SpadeMotion : PawnRenderNodeWorker_AttachmentBody
+{
+    protected override Graphic GetGraphic(PawnRenderNode node, PawnDrawParms parms)
+    {
+        if (node.Graphics.Count < 13)
+            return base.GetGraphic(node, parms);
+        var pawn = parms.pawn;
+        if (parms.Portrait || parms.dead || parms.facing.IsHorizontal)
+            return node.Graphics[6];
+        int tick = Find.TickManager.TicksGame;
+        var frame = (int)Math.Round(6 + 6 * Math.Sin((tick + pawn.thingIDNumber * 13L) * Math.PI / 90));
+        return node.Graphics[frame];
+    }
+}
+
+public sealed class SkipDuplicateJaw : PawnRenderSubWorker
+{
+    public override bool CanDrawNowSub(PawnRenderNode node, PawnDrawParms parms) => parms.pawn.story?.headType?.defName != "Study_RR_Orc";
+}
+
+public sealed class TailRoot : PawnRenderSubWorker
+{
+    public override bool CanDrawNowSub(PawnRenderNode node, PawnDrawParms parms) => OriginalFolkArt.Part(parms.pawn, node.gene?.def.defName) == "Tail";
+}
+
+public sealed class NoAnimationEyes : PawnRenderSubWorker
+{
+    public override bool CanDrawNowSub(PawnRenderNode node, PawnDrawParms parms) => FolkStudy.Preview && parms.pawn.story?.headType?.defName is "Study_RR_Orc" or "Study_RR_Goliath";
+}
