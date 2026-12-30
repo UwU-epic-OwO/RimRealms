@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <RRHelp_mode>“全体生物”让所有符合条件的角色和动物都受到属性影响。“中立”将六项属性都显示为10，暂停编辑和属性效果，并保留已掷出的数值。“仅限有职业者”让属性在角色获得职业等级后才生效，你仍可提前为新成员分配属性。</RRHelp_mode>
-  <RRHelp_ancestryFactions>启用血统后，滑块调整海盗、外来者和部落中成年基准人的额外抽取概率。职业者开关只对剩余基准人再抽一次。已有异种、指定基因、混血、其他种族及现有角色不受影响。</RRHelp_ancestryFactions>
+  <RRHelp_ancestryFactions>原版和其他模组中无限制的成年基准人可以获得族裔。已有异种、固定基因、混血、其他种族及现有角色不变。内置组织有独立权重。</RRHelp_ancestryFactions>
   <RRHelp_ancestrySources>展开列表，可为派系成员的每种族裔选择来源模组。RimRealms 先抽取族裔，再从中抽取具体变种，因此增加变种不会提高该族裔的出现率。</RRHelp_ancestrySources>
   <RRHelp_ancestryChoice>“自动”将已有兼容模组提供的族裔交给该模组的派系规则处理，其余族裔使用 RimRealms 版本。“RimRealms”只用本模组版本，“仅外部”只用其他模组的兼容变种，找不到时跳过该族裔。“两者”会从所有可用版本中抽取。“关闭”仅将该族裔移出 RimRealms 的派系抽取范围。</RRHelp_ancestryChoice>
   <RRSlaveClasses>允许殖民地奴隶拥有职业</RRSlaveClasses>
   <RRHelp_slaveClasses>殖民地奴隶可保留或选择职业并获得经验。关闭后，现有奴隶、读档时的奴隶和新收的奴隶都会永久失去职业。囚犯和招募为自由殖民者的角色不受影响。</RRHelp_slaveClasses>
   <RRSlaveClassRemoval>确定移除殖民地奴隶的职业吗？他们将失去等级、经验、职业选择及职业带来的属性提升。重新开启后可以重新选择职业，但无法恢复已失去的进度。</RRSlaveClassRemoval>
-  <RRHelp_raiderFrequency>关闭会禁用普通袭击中的冒险者，并阻止新冒险者营地任务。袭击点数可能降低符合条件的袭击者中的冒险者比例。任务袭击不受影响。</RRHelp_raiderFrequency>
+  <RRHelp_raidShare>仅影响普通袭击中符合条件的新兵。人数取整，预算不足时先减少人数、再降低等级。无法负担最低等级时保留原队伍。任务和匪徒营地不受影响。</RRHelp_raidShare>
   <RRHelp_enemyLevelPercent>在读取殖民地有职业成年人后，调整敌方冒险者瞄准的等级。“较低”“同级”“老练”“精英”分别将该目标调整为75%、100%、125%、150%，四舍五入到最近等级并限制在1–20级。袭击预算仍要支付每个等级的费用，因此点数紧张时更高目标可能意味着人数更少或实际等级更低。</RRHelp_enemyLevelPercent>
   <RRHelp_enemyAbilityActivity>从容、标准（默认）、激进影响敌方冒险者的决策频率和使用反应的时机。普通施法后分别等待 1.5 / 0.25 / 0.1 秒，大范围攻击后分别等待 5 / 1.5 / 0.5 秒。反应另有共享冷却。已准备法师护甲的敌人可以在抵达前按正常消耗施放。此设置不改变殖民者的自动施法、法术位、施法时间或冷却时间。</RRHelp_enemyAbilityActivity>
-  <RRHelp_enemySpellCap>限制敌方冒险者准备和施放的法术，可选仅戏法、最高3环、最高6环或全部环阶。开放9环后，敌人可在交战一段时间后施放律令：死亡、流星爆和时间停止。法术生效前会再次检查环阶限制。玩家的施法者不受影响。</RRHelp_enemySpellCap>
+  <RRHelp_enemySpellCap>上限为 0 至 9 环。0 环仅允许戏法。禁用法术在任何环级都不可用。玩家和友方公会成员不受影响。</RRHelp_enemySpellCap>
   <RR_EnemyActivityMeasured>从容</RR_EnemyActivityMeasured>
   <RR_EnemyActivityStandard>标准</RR_EnemyActivityStandard>
   <RR_EnemyActivityAggressive>激进</RR_EnemyActivityAggressive>

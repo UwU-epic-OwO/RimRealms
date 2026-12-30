@@ -40,7 +40,7 @@ public sealed class BestiaryGuards : SitePartWorker
                 f.def.defName is "PirateYttakin" or "PirateWaster" && Active(f));
         }
     }
-    internal static bool CanCamp=>RimDndMod.Settings.raiderFrequency>0 && Outlaws!=null;
+    internal static bool CanCamp=>RimDndMod.Settings.outlawCamps && Outlaws!=null;
     internal static string Opposition(SitePart part){
         var p=part.parms;
         if(part.expectedEnemyCount==0)return "RR_Module_Tracks".Translate();
@@ -63,9 +63,9 @@ public sealed class BestiaryGuards : SitePartWorker
             var home=slate.Get<Map>("map");
             int rank=home==null?1:RaidLevels.For(home).party;
             float power=PawnKindDefOf.Pirate.combatPower;
-            while(rank>1 && power+RaidLevels.Cost(power,rank)>points)rank--;
+            while(rank>1 && power+RaidLevels.Cost(power,rank,PathClass.Wizard)>points)rank--;
             p.randomValue=rank;
-            part.expectedEnemyCount=Math.Clamp((int)(points/(power+RaidLevels.Cost(power,rank))),1,5);
+            part.expectedEnemyCount=Math.Clamp((int)(points/(power+RaidLevels.Cost(power,rank,PathClass.Wizard))),1,5);
         }else part.expectedEnemyCount=0; // Never override a disabled roster if the generated tile changed.
         QuestGen.AddQuestDescriptionRules(new List<Rule>{new Rule_String("rrWatch",Opposition(part))});
         string title=(p.animalKind==null?"RR_Module_Cache":"RR_Module_Hoard").Translate();
@@ -109,9 +109,11 @@ public sealed class BestiaryGuards : SitePartWorker
         if(guards.Count==0)return;
         int rank=Math.Clamp(part.parms.randomValue,1,20);
         var levels=new RaidLevels(new[]{rank});
-        foreach(var member in AdventurerParty.Plan(guards,guards.Count,levels,float.MaxValue))
+        float bodies=guards.Sum(p=>p.kindDef.combatPower*(p.genes?.Xenotype?.combatPowerFactor??1f));
+        float available=Math.Max(0,Math.Max(100,part.parms.threatPoints)-bodies);
+        foreach(var member in AdventurerParty.Plan(guards,guards.Count,levels,available))
             member.pawn.GetComp<OriginComp>()?.MakeAdventurer(member.path,member.rank,
-                OriginComp.RaidSubclass(member.path,Rand.Range(0,OriginComp.RaidBranchCount(member.path))));
+                OriginComp.RaidSubclass(member.path,Rand.Range(0,OriginComp.RaidBranchCount(member.path))),keepBody:member.keepBody);
         foreach(var p in guards)GenSpawn.Spawn(p,p.Position,map);
         LordMaker.MakeNewLord(faction,new LordJob_DefendPoint(guards[0].Position,8f,26f),map,guards);
     }

@@ -57,7 +57,7 @@ internal sealed partial class FrontierRun : IExposable
         try{
             string people=People(g.job);
             r.partner=Find.FactionManager.AllFactionsListForReading.Where(f=>!f.defeated &&
-                f.def.defName=="RR_"+people+"Faction").RandomElementWithFallback();
+                AncestryGeneration.Community(f)?.sites.Contains(people)==true).RandomElementWithFallback();
             if(!r.peaceful){
                 r.lineage=AncestryGeneration.Frontier(people)?.defName;
                 if(SetupControls.BestiaryEncounters && RimDndMod.Settings.monsterSites && r.count>1 && !r.Hold){

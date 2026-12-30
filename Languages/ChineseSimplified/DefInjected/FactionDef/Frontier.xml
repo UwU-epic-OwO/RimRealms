@@ -1,8 +1,10 @@
 <LanguageData>
-  <RR_GoblinFaction.label>地精聚落</RR_GoblinFaction.label>
-  <RR_GoblinFaction.description>依靠警钟守卫商路的洞穴居民。</RR_GoblinFaction.description>
-  <RR_KoboldFaction.label>狗头人飞地</RR_KoboldFaction.label>
-  <RR_KoboldFaction.description>用勘测记录标注矿道安全路线的矿工。</RR_KoboldFaction.description>
-  <RR_OrcFaction.label>兽人氏族</RR_OrcFaction.label>
-  <RR_OrcFaction.description>由战士和村庄长老共同议事，通过决斗与停战协议解决边境争端。</RR_OrcFaction.description>
+  <RR_SilverChorus.label>银弦会</RR_SilverChorus.label>
+  <RR_SilverChorus.description>巡演的乐师传递消息，庇护逃亡者，也在聚落间交换情报。</RR_SilverChorus.description>
+  <RR_VerdantCompact.label>翠野盟约</RR_VerdantCompact.label>
+  <RR_VerdantCompact.description>巡林人守护林间道路，防止猎手惊扰危险的巢穴。</RR_VerdantCompact.description>
+  <RR_IronTusk.label>铁牙战团</RR_IronTusk.label>
+  <RR_IronTusk.description>军阀用缴获的枪械武装各个氏族，迫使宿敌并肩作战。他们索要贡品，也愿意谈判停战。</RR_IronTusk.description>
+  <RR_BlackLedger.label>黑账商会</RR_BlackLedger.label>
+  <RR_BlackLedger.description>商行出租护卫，收取保护费。一份竞争对手的合约就能让生意伙伴倒戈。</RR_BlackLedger.description>
 </LanguageData>

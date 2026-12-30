@@ -87,6 +87,12 @@ Keep the controlled hit tests distinct from footage of native melee verbs. A com
 
 ## Faction ancestry checks
 
+A ranged fallback can repeat a previously selected class even when the main draw avoids duplicates. Repeat `-rimdndclass -rrraids` on the same colony, including the four-person party check. Verify unused legal roles before repeating a class and preserve explicit single-class pools.
+
+A negotiated withdrawal can leave a world pawn in its map defense group. Run `-rrfrontier -rrexpedition -rrstronghold -rrcomplete` on Community. Check the warlord has left the defending Lord and tick through the standard interaction without engine errors.
+
+Reserving points before a group exists can erase an otherwise viable raid. Run `-rrfrontier -rrcomposition` and check seeds 75 and 82 at 1,250 points against disabled upgrades. Track returning world pawns separately when checking 100% new recruits. Test a ban during a Magic Missile warmup at unchanged rank with `-rimdndclass -rrraids`.
+
 A late gene swap can turn a full band of ordinary fighters into giants without paying their higher combat cost. Run `-rrfrontier -rrcommunities -rrenablelineages` with Biotech. Compare the same seeds and sum the final group’s pawn-kind power times its xenotype multiplier. At 1,450 points each group should stay within budget even when the race roll succeeds for every member.
 
 A successful direct pawn roll can hide an all-baseliner raid. RimWorld passes the group’s random xenotype through the same field as a fixed quest choice. Run `-rrfrontier -rrcommunities -rrenablelineages` with Biotech and inspect actual combatants. Run `-rrfrontier -rrfolk` at zero ordinary share with the specialist roll enabled. Check that standalone forced baseliners, nonhuman races and existing xenotypes stay unchanged. Add `-rrhar` with HAR and Cinders.

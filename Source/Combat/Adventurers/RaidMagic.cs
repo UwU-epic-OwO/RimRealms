@@ -17,7 +17,6 @@ public sealed partial class OriginComp
         Scribe_Values.Look(ref raidGunUntil,"rrObservedGunUntil");
         Scribe_Values.Look(ref raidRecoverUntil,"rrRecoverUntil");
         Scribe_Values.Look(ref nextRaidGuard,"rrGuardDecision");
-        Scribe_Values.Look(ref preparedRaidCap,"rrPreparedRaidCap",-1);
         // The contact clock participates in release validation. Resetting it
         // during a warmup would silently cancel a legal ninth-rank cast.
         Scribe_Values.Look(ref raidContact,"rrRaidContact",-1);
@@ -105,7 +104,7 @@ public sealed partial class OriginComp
         return threats>=3;
     }
     bool Archmage(Pawn closest,int distance){
-        if(!RaidEscalated || distance<81 || EnemyTuning.SpellCap<9 || StillTime.MovingInTime(Caster))return false;
+        if(!RaidEscalated || distance<81 || !GuildAlly && EnemyTuning.SpellCap<9 || StillTime.MovingInTime(Caster))return false;
         bool meteor=RaidReady("meteorSwarm"), stop=RaidReady("stopTime");
         if(!meteor && !stop)return false;
         int threats=0,checkedAims=0;

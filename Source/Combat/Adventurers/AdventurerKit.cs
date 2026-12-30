@@ -26,7 +26,7 @@ public sealed partial class OriginComp
         if(!loaded && Active && !HasForm)FitNewAdventurer();
         initialKit=false;
     }
-    internal void FitNewAdventurer(bool company=false,Map destination=null){
+    internal void FitNewAdventurer(bool company=false,Map destination=null,TechLevel? supplier=null){
         if(!initialKit || !Active)return;
         initialKit=false;
         var p=Caster;
@@ -38,7 +38,7 @@ public sealed partial class OriginComp
         Rand.PushState(Gen.HashCombineInt(p.thingIDNumber,71719));
         try{
             int level=RimDndMod.Settings?.adventurerGear==false?1:Build.Level;
-            AdventurerKit.Fit(p,Build.ClassAt(1),level,company,destination??p.MapHeld);
+            AdventurerKit.Fit(p,Build.ClassAt(1),level,company,destination??p.MapHeld,supplier);
             if(!company && level>=5 && HostileAdventurer && !GuildAlly && p.inventory!=null &&
                 p.thingIDNumber%3==0 && !p.inventory.innerContainer.Any(t=>t.def.defName=="RR_PotionHealing")){
                 var dose=ThingMaker.MakeThing(ThingDef.Named("RR_PotionHealing"));
@@ -127,8 +127,8 @@ internal static class AdventurerKit
             (basics.Contains(a.def.defName) || Clothing(a.def));
     }
 
-    internal static void Fit(Pawn p,C path,int rank,bool company,Map destination){
-        var tech=RimDndMod.Settings?.limitGearTech==false?TechLevel.Spacer:p.Faction.def.techLevel;
+    internal static void Fit(Pawn p,C path,int rank,bool company,Map destination,TechLevel? supplier=null){
+        var tech=RimDndMod.Settings?.limitGearTech==false?TechLevel.Spacer:supplier??p.Faction.def.techLevel;
         if(company)tech=GuildOutfit.Tech;
         bool heavy=path is C.Paladin or C.Fighter or C.Cleric;
         bool light=path is C.Ranger or C.Rogue or C.Monk or C.Barbarian;

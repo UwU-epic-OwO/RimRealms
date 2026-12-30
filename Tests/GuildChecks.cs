@@ -342,7 +342,7 @@ public sealed partial class GameProbe
                 // Verify the actual raid hook independently of the direct Assist test.
                 var guild=GuildCompany.Register();
                 guild.TryAffectGoodwillWith(Faction.OfPlayer,100);
-                RimDndMod.Settings.raiderFrequency=0;
+                RimDndMod.Settings.raidShare=0;
                 check(guild.PlayerRelationKind==FactionRelationKind.Ally && Faction.OfPirates.HostileTo(guild),
                     "Guild alliance and hostile pirate faction");
                 for(int i=0;i<2;i++){
@@ -568,7 +568,7 @@ public sealed partial class GameProbe
             var guild=GuildCompany.Register();
             check(guild.Hidden && guild.HasGoodwill && guild.PlayerGoodwill==0 &&
                 Find.WorldObjects.Settlements.All(s=>s.Faction!=guild),"Hidden guild has goodwill and no bases");
-            RimDndMod.Settings.raiderFrequency=0;
+            RimDndMod.Settings.raidShare=0;
             check(g.Denounce() && guild.HostileTo(Faction.OfPlayer),"Guild hostility");
             check(GuildCompany.Dispatch(home,guild,true),"Retaliation party");
             var attackers=home.mapPawns.SpawnedPawnsInFaction(guild).ToList();
@@ -629,7 +629,7 @@ public sealed partial class GameProbe
             GenSpawn.Spawn(board,CellFinder.RandomClosewalkCellNear(home.mapPawns.FreeColonistsSpawned.First().Position,home,6),home);
             check(GuildAccess.Usable(board) && !ThingDef.Named("CommsConsole").comps.Any(c=>c.compClass==typeof(GuildAccess)),"Notice board only");
             Find.Storyteller.difficulty.allowViolentQuests=true;
-            RimDndMod.Settings.raiderFrequency=2;
+            RimDndMod.Settings.raidShare=20;
             Rand.PushState(801);
             int expected=Rand.Int;
             Rand.PopState();

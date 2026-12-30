@@ -59,6 +59,7 @@ internal sealed partial class RulesPanel
         var b=o.balance;
         if(advanced){
             Note("TuneTip");
+            RaidControls(o,w,ref y);
             if(b.badges){
                 Range("TradeRate",ref b.trade);
                 Range("LootRate",ref b.loot);
@@ -71,14 +72,24 @@ internal sealed partial class RulesPanel
             Range("AutoRate",ref b.auto,100,5);Range("SemiRate",ref b.semi,100,5);Range("OtherRate",ref b.other,100,5);
             return y;
         }
+        if(world==null){
+            Note("BeforeLanding");
+            o.newColonyHealth=Pick("VitalModel",o.newColonyHealth?1:0,T("ResistModel"),T("BodyModel"))==1;
+            Note(o.newColonyHealth?"BodyHint":"ResistHint");
+            o.heroicRolls=Pick("BaseRoll",o.heroicRolls?1:0,"8–12",T("DropLowest"))==1;
+            o.setupAccess=(ScoreAccess)Pick("SetupEdit",(int)o.setupAccess,"Once","Unlimited","Locked");
+        }else{
+            Label("VitalModel");
+            Widgets.Label(new Rect(left,y+5,w-left,30),T(SetupControls.BodyHealth?"BodyModel":"ResistModel")+"  ·  "+T("LockedRule"));
+            y+=36;
+        }
+        o.mode=(WorldMode)Pick("WorldMode",(int)o.mode,"Living world","Neutral","Classes only");
         int preset=AdventureRules.Match(o);
-        if(world!=null && (!world.bestiaryEncounters || (Heritage.NativeEnabled && !world.nativeLineages) || SetupControls.BodyHealth))preset=3;
         int choice=Pick("Preset",preset,T("StoryMode"),T("NormalMode"),T("HardMode"),T("CustomMode"));
         if(choice==3 && choice!=preset){tab=5;scroll=Vector2.zero;}
         if(choice!=preset && choice<3){
             AdventureRules.Preset(o,choice);
             b=o.balance;
-            if(world!=null)world.nativeLineages=world.bestiaryEncounters=true;
         }
         b.badges=Pick("Entry",b.badges?1:0,T("FreeEntry"),T("BadgeEntry"))==1;
         Note(b.badges?"BadgeTip":"FreeTip");
@@ -89,20 +100,17 @@ internal sealed partial class RulesPanel
             if(selected!=supply)b.trade=b.loot=b.quest=new[]{0,50,100,200}[selected];
             else if(supply<0)Note("MixedRule");
         }
+        Note("AdjustLater");
         int xp=b.work;
         Range("EarnXP",ref xp);
         if(xp!=b.work)b.work=b.fight=b.jobs=xp;
         if(b.work!=b.fight || b.work!=b.jobs)Note("MixedRule");
-        o.mode=(WorldMode)Pick("WorldMode",(int)o.mode,"Living world","Neutral","Classes only");
-        int[] freq={0,1,2,4,3};
-        o.raiderFrequency=freq[Pick("Enemies",Array.IndexOf(freq,o.raiderFrequency),"Off","1/10","1/5","1/3","1/2")];
+        RaidControls(o,w,ref y);
         o.enemyLevelPercent=75+25*Pick("Power",(o.enemyLevelPercent-75)/25,"75%","100%","125%","150%");
         o.enemyAbilityActivity=Pick("Aggression",o.enemyAbilityActivity,T("EnemyActivityMeasured"),T("EnemyActivityStandard"),T("EnemyActivityAggressive"));
-        o.enemySpellCap=3*Pick("SpellLimit",o.enemySpellCap/3,"0","3","6","9");
         if(world==null){
             Toggle("BeastsOn",ref o.newColonyBestiary);
             if(Heritage.NativeEnabled)Toggle("FolkOn",ref o.newColonyLineages);
-            o.newColonyHealth=Pick("VitalModel",o.newColonyHealth?1:0,T("ResistModel"),T("BodyModel"))==1;
         }else{
             Toggle("BeastsOn",ref world.bestiaryEncounters);
             if(Heritage.NativeEnabled)Toggle("FolkOn",ref world.nativeLineages);
@@ -123,7 +131,6 @@ internal sealed partial class RulesPanel
         y+=42;
         if(Choice(new Rect(10,y,w-24,34),T("ResetBalance"),style,false)){
             AdventureRules.Preset(o,1);
-            if(world!=null)world.bestiaryEncounters=world.nativeLineages=true;
         }
         return y+42;
     }

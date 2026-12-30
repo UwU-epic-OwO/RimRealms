@@ -95,15 +95,15 @@ public sealed partial class FrontierChecks : GameComponent
         if(reload)Check(rules.ancestryPercent==63 && rules.adventurerAncestries,"Colony ancestry options restored");
         else{rules.ancestryPercent=63;rules.adventurerAncestries=true;}
         var lines=new System.Collections.Generic.List<string>();
-        var groups=new[]{("Goblin","社"),("Kobold","矿团"),("Orc","氏族"),("Elf","王庭"),("Dwarf","山堡"),
-            ("Halfling","乡"),("Gnome","工联"),("Dragonborn","战团"),("Tiefling","商盟"),("Goliath","战帮"),("Aasimar","教团")};
-        foreach(var (people,suffix) in groups.Take(ModsConfig.BiotechActive?11:3)){
-            var def=DefDatabase<FactionDef>.GetNamed("RR_"+people+"Faction");
+        var groups=new[]{("SilverChorus","会"),("VerdantCompact","盟"),("IronTusk","战团"),("BlackLedger","商行")};
+        foreach(var (people,suffix) in groups){
+            var def=DefDatabase<FactionDef>.GetNamed("RR_"+people);
+            var population=def.GetModExtension<FolkCommunity>().population;
+            Check(population.Sum(p=>p.weight)==100,"Population "+people);
             var manager=Find.FactionManager;
             Faction[] Instances()=>manager.AllFactionsListForReading.Where(f=>f.def==def).OrderBy(f=>f.loadID).ToArray();
-            int expected=ModsConfig.BiotechActive && people is ("Goblin" or "Orc" or "Elf" or "Dwarf")?1:0;
-            Check(def.requiredCountAtGameStart==0 && def.startingCountAtWorldCreation==expected && (ModsConfig.BiotechActive?def.maxConfigurableAtWorldCreation>1:def.maxConfigurableAtWorldCreation==0) &&
-                FactionGenerator.ConfigurableFactions.Contains(def)==ModsConfig.BiotechActive &&
+            Check(def.requiredCountAtGameStart==0 && def.startingCountAtWorldCreation==1 &&
+                def.maxConfigurableAtWorldCreation>1 && FactionGenerator.ConfigurableFactions.Contains(def) &&
                 Instances().Length==(reload?2:0),"Optional community "+people);
             if(!reload)for(int n=1;n<=2;n++){
                 manager.Add(FactionGenerator.NewGeneratedFaction(new FactionGeneratorParms(def)));
@@ -119,7 +119,13 @@ public sealed partial class FrontierChecks : GameComponent
                     canGeneratePawnRelations:false,developmentalStages:DevelopmentalStage.Adult);
                 if(ModsConfig.BiotechActive){
                     var x=AncestryGeneration.Choose(req,XenotypeDefOf.Baseliner,.99f);
-                    Check(SetupControls.NativeLineages?x.defName=="RR_"+people:x==XenotypeDefOf.Baseliner,"Selected provider "+x.defName);
+                    Check(SetupControls.NativeLineages?x.defName=="RR_"+population.Last().family:x==XenotypeDefOf.Baseliner,"Selected provider "+x.defName);
+                    if(SetupControls.NativeLineages)foreach(int percent in new[]{0,100}){
+                        rules.ancestryPercent=percent;
+                        var draws=Enumerable.Range(0,100).Select(i=>AncestryGeneration.Choose(req,XenotypeDefOf.Baseliner,(i+.5f)/100f)).ToList();
+                        Check(population.All(p=>draws.Count(d=>p.family=="Human"?d==XenotypeDefOf.Baseliner:d.defName=="RR_"+p.family)==p.weight),"Exact distribution "+percent);
+                    }
+                    rules.ancestryPercent=63;
                 }
             }
         }
@@ -127,8 +133,64 @@ public sealed partial class FrontierChecks : GameComponent
         if(reload)Check(File.ReadAllLines(file).SequenceEqual(lines),"No duplicated or renamed communities");
         else{File.WriteAllLines(file,lines);GameDataSaveLoader.SaveGame("Community");}
     }
+    void ReleaseSave(){
+        bool packs=ModsConfig.BiotechActive;
+        var rules=RimDndMod.Settings;
+        Check(SetupControls.NativeLineages==packs && SetupControls.BestiaryEncounters==packs,"Released pack flags");
+        Check(!rules.balance.badges && !SetupControls.BodyHealth && !SetupControls.HazardsEnabled,"Released colony rules");
+        Check(!Find.FactionManager.AllFactionsListForReading.Any(f=>AncestryGeneration.Community(f)!=null),"No factions injected");
+        if(GenCommandLine.CommandLineArgPassed("rimdndreload")){
+            Check(rules.raidShare==97 && rules.classCostPercent==0 && rules.fixedRaidLevel==20 &&
+                rules.bannedSpells.SetEquals(new[]{"meteorSwarm"}) && rules.enemySpellCap==5 &&
+                rules.excludedFactions.Contains("Pirate") && rules.Weight(C.Cleric)==0,"Colony policy round trip");
+            return;
+        }
+        rules.raidShare=97;rules.classCostPercent=0;rules.fixedRaidLevel=20;
+        rules.bannedSpells.Add("meteorSwarm");rules.enemySpellCap=5;
+        rules.raidWeights["Cleric"]=0;rules.excludedFactions.Add("Pirate");
+        GameDataSaveLoader.SaveGame("Updated");
+    }
+    void RaidComposition(){
+        var map=Find.CurrentMap;
+        var rules=RimDndMod.Settings;
+        rules.fixedRaidLevel=20;
+        rules.adventurerAncestries=false;
+        rules.bannedSpells.Add("meteorSwarm");
+        foreach(var path in AdventurerParty.Paths)rules.raidWeights[path.ToString()]=path==C.Wizard?1:0;
+        foreach(var (seed,points) in new[]{(75,1250),(82,1250),(75,750),(50500,175),(79,6000)}){
+            int baseline=0;
+            foreach(int price in new[]{-1,0,50,100,200}){
+                rules.raidShare=price<0?0:100;rules.classCostPercent=Math.Max(0,price);
+                var faction=Faction.OfPirates;
+                var incident=new IncidentParms{target=map,faction=faction,points=points,forced=true,
+                    raidStrategy=RaidStrategyDefOf.ImmediateAttack,raidArrivalMode=PawnsArrivalModeDefOf.EdgeWalkIn};
+                var existing=Find.WorldPawns.AllPawnsAlive.ToHashSet();
+                Rand.PushState(seed);
+                bool success;
+                try{success=IncidentDefOf.RaidEnemy.Worker.TryExecute(incident);}
+                finally{Rand.PopState();}
+                var arrivals=map.mapPawns.SpawnedPawnsInFaction(faction).ToArray();
+                var team=arrivals.Select(p=>p.GetComp<OriginComp>()).Where(c=>c?.Active==true).ToArray();
+                foreach(var p in arrivals.Where(p=>p.GetComp<OriginComp>()?.Active!=true && price==0))
+                    LogLine($"Unclassed {p.kindDef} returning={existing.Contains(p)} stage={p.DevelopmentalStage} leader={p.kindDef.factionLeader} speech={p.health.capacities.GetLevel(PawnCapacityDefOf.Talking)}");
+                Check(!arrivals.Where(existing.Contains).Any(p=>p.GetComp<OriginComp>()?.Active==true),"No returning pawn changed");
+                var eligible=arrivals.Where(p=>!existing.Contains(p) && p.DevelopmentalStage==DevelopmentalStage.Adult && !p.kindDef.factionLeader && !p.Downed && !p.WorkTagIsDisabled(WorkTags.Violent)).ToArray();
+                LogLine($"Seed {seed} points {points} price {price} total {arrivals.Length} eligible {eligible.Length} classed {team.Length} levels {string.Join(",",team.Select(c=>c.Build.Level))}");
+                if(price==-1)baseline=arrivals.Length;
+                if(baseline>0)Check(success && arrivals.Length>0,"Preserved incident");
+                if(price==-1)Check(team.Length==0,"No classes");
+                if(price==0)Check(arrivals.Length==baseline && team.Length==eligible.Length &&
+                    team.All(c=>c.Build.Level==20),"Free training keeps bodies");
+                Check(team.All(c=>c.Build.ClassAt(1)==C.Wizard && !c.EnemySpellAllowed("meteorSwarm")),"Wizard pool and spell ban");
+                if(points==6000 && price>0)Check(team.Length>0 && team.Length<baseline && team.All(c=>c.Build.Level==20),"Paid elites");
+                foreach(var p in arrivals)p.Destroy();
+            }
+        }
+    }
     void Gear(){
         var map=Find.CurrentMap;
+        if(GenCommandLine.CommandLineArgPassed("rrbaseline")){ReleaseSave();return;}
+        if(GenCommandLine.CommandLineArgPassed("rrcomposition")){RaidComposition();return;}
         if(GenCommandLine.CommandLineArgPassed("rrcommunities")){Communities();return;}
         if(GenCommandLine.CommandLineArgPassed("rimdndreload")){
             var p=map.mapPawns.FreeColonistsSpawned.Single(q=>q.GetComp<OriginComp>()?.Build.Rank(C.Wizard)==20);
@@ -208,7 +270,7 @@ public sealed partial class FrontierChecks : GameComponent
             c.FitNewAdventurer();
             LogLine("Wizard "+Kit(test));
             Check(test.apparel.WornApparel.Count>=3 && test.apparel.WornApparel.Any(a=>a.def.defName=="Apparel_Pants") && test.apparel.WornApparel.All(a=>a.TryGetQuality(out var q) &&
-                q==QualityCategory.Masterwork && (!a.def.MadeFromStuff || a.Stuff.defName=="Hyperweave")),"Masterwork hyperweave");
+                q==QualityCategory.Masterwork && (!a.def.MadeFromStuff || !GenStuff.AllowedStuffsFor(a.def).Any(s=>s.defName=="Hyperweave") || a.Stuff.defName=="Hyperweave")),"Masterwork hyperweave");
         }finally{fac.def.techLevel=prev;kind.apparelTags=tags;fac.def.apparelStuffFilter=filter;}
         var wizard=GuildCompany.Spawn(map,CellFinder.RandomClosewalkCellNear(post,map,8),fac,C.Wizard,20,false);
         LogLine("Medieval "+Kit(wizard));

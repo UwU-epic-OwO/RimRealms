@@ -47,7 +47,13 @@ public sealed partial class OriginComp
             var mage=Raider(C.Wizard,8);
             mage.TickHostileAdventurer(1);
             check(mage.spells?.cast=="magicMissile","Wizard prefers a prepared leveled attack");
-            mage.CancelCast();
+            var policy=RimDndMod.Settings.Copy();
+            policy.bannedSpells.Add("magicMissile");
+            RimDndMod.Settings.Use(policy);
+            check(!mage.EnemySpellAllowed("magicMissile") && !mage.ReleaseSpell(),"Ban at unchanged cap stops a warmup");
+            policy.bannedSpells.Clear();
+            RimDndMod.Settings.Use(policy);
+            check(mage.EnemySpellAllowed("magicMissile"),"Cleared ban without changing rank");
             RimDndMod.Settings.enemySpellCap=0;
             mage.nextAdventurerDecision=0;
             mage.TickHostileAdventurer(1);

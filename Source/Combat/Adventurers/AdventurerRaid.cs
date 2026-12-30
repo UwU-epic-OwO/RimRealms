@@ -16,9 +16,12 @@ static class AdventurerRaid
     sealed class Scope
     {
         internal IncidentParms raid;
-        internal float reserve;
+        internal PawnGroupMakerParms group;
+        internal readonly HashSet<Pawn> fresh=new();
+        internal float rounding;
+        internal List<PathClass> orders;
         internal RaidLevels levels;
-        internal int frequency;
+        internal int share;
     }
     [ThreadStatic] static Scope current;
 
@@ -28,51 +31,98 @@ static class AdventurerRaid
         h.Patch(AccessTools.Method(typeof(IncidentWorker_Raid),"TryGenerateRaidInfo"),
             prefix:Hook(nameof(Begin)),postfix:Hook(nameof(Finish)),finalizer:Hook(nameof(Restore)));
         h.Patch(AccessTools.Method(typeof(IncidentParmsUtility),"GetDefaultPawnGroupMakerParms"),
-            postfix:Hook(nameof(Reserve)));
+            postfix:Hook(nameof(Observe)));
+        h.Patch(AccessTools.Method(typeof(PawnGenerator),"GenerateNewPawnInternal"),postfix:Hook(nameof(Generated)));
+        h.Patch(AccessTools.Method(typeof(PawnGroupMakerUtility),nameof(PawnGroupMakerUtility.ChoosePawnGenOptionsByPoints)),
+            postfix:new HarmonyMethod(typeof(AdventurerRaid),nameof(Compose)){priority=Priority.First});
         h.Patch(AccessTools.Method(typeof(IncidentWorker_RaidEnemy),"GetLetterText"),postfix:Hook(nameof(Roster)));
     }
 
     static void Begin(IncidentWorker_Raid __instance,IncidentParms __0,bool __2,out Scope __state){
         __state=current;
-        int frequency=RimDndMod.Settings?.raiderFrequency??0;
-        current=!__2 && __instance is IncidentWorker_RaidEnemy && frequency>0 &&
+        int share=RimDndMod.Settings?.raidShare??0;
+        current=!__2 && __instance is IncidentWorker_RaidEnemy && share>0 &&
             __0.quest==null && __0.questScriptDef==null && __0.questTag.NullOrEmpty() &&
             __0.pawnKind==null && !__0.raidForceOneDowned
-            ?new Scope{raid=__0,frequency=frequency}:null;
+            ?new Scope{raid=__0,share=share}:null;
     }
     static void Restore(Scope __state)=>current=__state;
 
-    static void Reserve(IncidentParms __1,PawnGroupMakerParms __result){
-        if(current==null || current.raid!=__1 || current.reserve>0 || __result==null ||
-            __result.groupKind!=PawnGroupKindDefOf.Combat || __result.forceOneDowned ||
-            __result.points<400 || __1.raidAgeRestriction!=null ||
+    static void Generated(Pawn __result){
+        if(current?.group!=null && __result!=null)current.fresh.Add(__result);
+    }
+    static void Observe(IncidentParms __1,PawnGroupMakerParms __result){
+        if(current==null || current.raid!=__1 || __result?.groupKind!=PawnGroupKindDefOf.Combat ||
+            __result.forceOneDowned || __1.raidAgeRestriction!=null || __1.target is not Map map ||
             __result.faction?.def.humanlikeFaction!=true || !__result.faction.HostileTo(Faction.OfPlayer))return;
-        if(__1.target is not Map map)return;
-        current.levels=RaidLevels.For(map);
-        current.reserve=current.levels.Reserve(__result.points,current.frequency);
-        __result.points-=current.reserve;
+        current.group=__result;
+        int level=RimDndMod.Settings.fixedRaidLevel;
+        current.levels=level==0?RaidLevels.For(map):new RaidLevels(new[]{level});
+    }
+    static int Wanted(int seats)=>(int)Math.Floor(seats*current.share/100d+current.rounding);
+    static bool Ordinary(PawnKindDef kind)=>!kind.factionLeader && kind.race.race.Humanlike &&
+        (kind.pawnGroupDevelopmentStage??DevelopmentalStage.Adult)==DevelopmentalStage.Adult;
+
+    // Only shorten an unconstrained combat list. A strategy with its own
+    // mandatory roles keeps its complete roster and can spend spare points.
+    static void Compose(float __0,PawnGroupMakerParms __2,ref IEnumerable<PawnGenOptionWithXenotype> __result){
+        if(current?.group==null || current.group!=__2 || current.orders!=null || __result==null)return;
+        var native=__result.ToList();
+        __result=native;
+        var rules=RimDndMod.Settings;
+        current.orders=new();
+        if(native.Count==0 || !AdventurerParty.Paths.Any(p=>rules.Weight(p)>0))return;
+        Rand.PushState(Gen.HashCombineInt(GenTicks.TicksGame,__2.faction.loadID));
+        try{
+            current.rounding=Math.Min(.99999994f,Rand.Value);
+            var seats=native.Where(x=>Ordinary(x.Option.kind)).ToList();
+            int wanted=Wanted(seats.Count);
+            if(wanted==0)return;
+            for(int i=0;i<wanted;i++){
+                var type=seats[i].Xenotype;
+                current.orders.Add(AdventurerParty.Draw(i,rules,type==null?null:Ancestry.Mapped(type),AdventurerParty.Paths));
+            }
+            if(rules.classCostPercent==0 || __2.raidStrategy!=RaidStrategyDefOf.ImmediateAttack)return;
+            var bodies=new float[seats.Count+1];
+            bodies[0]=native.Where(x=>!Ordinary(x.Option.kind)).Sum(x=>x.Cost);
+            for(int i=0;i<seats.Count;i++)bodies[i+1]=bodies[i]+seats[i].Cost;
+            var premiums=new float[wanted+1];
+            for(int level=current.levels.party;level>0;level--){
+                for(int i=0;i<wanted;i++)premiums[i+1]=premiums[i]+
+                    RaidLevels.Cost(seats[i].Cost,level,current.orders[i])*rules.classCostPercent/100f;
+                for(int count=seats.Count;count>0 && Wanted(count)>0;count--){
+                    if(bodies[count]+premiums[Wanted(count)]>__0)continue;
+                    int left=count;
+                    __result=native.Where(x=>!Ordinary(x.Option.kind) || left-- > 0).ToList();
+                    return;
+                }
+            }
+        }finally{Rand.PopState();}
     }
 
-    static bool Eligible(Pawn p)=>p!=null && !p.Dead && !p.Downed && !p.IsPrisoner &&
+    static bool Eligible(Pawn p)=>p!=null && current.fresh.Contains(p) && Ordinary(p.kindDef) && p.questTags.NullOrEmpty() && !p.Dead && !p.Downed && !p.IsPrisoner &&
         p.Faction==current.raid.faction && p.RaceProps.Humanlike && !p.IsMutant &&
         p.DevelopmentalStage==DevelopmentalStage.Adult && !p.WorkTagIsDisabled(WorkTags.Violent) &&
         RimDndMod.Included(p) && p.GetComp<OriginComp>() is { Active:false, HasForm:false };
 
     static void Finish(bool __result,List<Pawn> __1){
-        if(!__result || current==null || current.reserve<=0 || __1==null || __1.Count==0)return;
+        if(!__result || current?.orders==null || current.orders.Count==0 || __1==null || __1.Count==0)return;
         Rand.PushState(Gen.HashCombineInt(__1[0].thingIDNumber,GenTicks.TicksGame));
         try{
             var pool=__1.Where(Eligible).ToList();
             pool.Shuffle();
-            int wanted=GenMath.RoundRandom(pool.Count/(float)RaidLevels.Divisor(current.frequency));
+            int wanted=Wanted(pool.Count);
+            var rules=RimDndMod.Settings;
+            float budget=current.group.points-__1.Sum(p=>p.kindDef.combatPower*(p.genes?.Xenotype?.combatPowerFactor??1f));
+            if(rules.classCostPercent==0)budget=Math.Max(0,budget);
             var draws=new Dictionary<PathClass,int>();
-            foreach(var member in AdventurerParty.Plan(pool,wanted,current.levels,current.reserve)){
+            foreach(var member in AdventurerParty.Plan(pool,wanted,current.levels,budget,rules,current.orders)){
                 // Cycle siblings before repeating a subclass in the same party.
                 if(!draws.TryGetValue(member.path,out int draw))draw=Rand.Range(0,OriginComp.RaidBranchCount(member.path));
                 var branch=OriginComp.RaidSubclass(member.path,draw);
                 draws[member.path]=draw+1;
                 var c=member.pawn.GetComp<OriginComp>();
-                if(c.MakeAdventurer(member.path,member.rank,branch,raidArrival:true)){
+                if(c.MakeAdventurer(member.path,member.rank,branch,raidArrival:true,keepBody:member.keepBody)){
                     c.FitNewAdventurer(destination:current.raid.target as Map);
                     c.raidSiege=current.raid.raidStrategy?.defName is "ImmediateAttackBreaching" or "ImmediateAttackBreachingSmart" or "ImmediateAttackSappers" or "Siege";
                 }

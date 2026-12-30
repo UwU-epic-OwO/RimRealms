@@ -24,14 +24,15 @@ public sealed partial class OriginComp
 
     internal bool MakeAdventurer(C path,int level)=>MakeAdventurer(path,level,null);
 
-    internal bool MakeAdventurer(C path,int level,string subclass,bool raidArrival=false){
+    internal bool MakeAdventurer(C path,int level,string subclass,bool raidArrival=false,bool keepBody=false){
         if(level<1 || level>20 || !ClassAge || suspendedClass!=null || Build.Level!=0 || HasForm || !RimDndMod.Included(Caster) ||
             !Caster.RaceProps.Humanlike || !GuildCompany.Member(Caster.Faction) && Caster.Faction?.HostileTo(Faction.OfPlayer)!=true)return false;
         bool ranged=Caster.equipment?.Primary?.def.IsRangedWeapon==true;
         var scores=RimDndMod.Settings.mode==WorldMode.Neutral?null:GeneratedScores();
         var draft=AdventurerDraft(path,level,ranged,scores?.Scores,subclass);
         if(draft==null)return false;
-        AncestryGeneration.Specialize(this,Caster,raidArrival);
+        if(keepBody)ancestryRollTick=-1;
+        else AncestryGeneration.Specialize(this,Caster,raidArrival);
         build=draft;
         adventurerLevel=level;
         if(scores!=null)ApplySpent(scores);

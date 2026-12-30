@@ -90,7 +90,8 @@ internal sealed partial class FrontierRun
             return animal;
         }
         var ancestry=lineage!=null && SetupControls.NativeLineages?DefDatabase<XenotypeDef>.GetNamedSilentFail(lineage):null;
-        var guard=GuildCompany.Spawn(map,cell,faction,path,level,false,lineage:ancestry);
+        var guard=GuildCompany.Spawn(map,cell,faction,path,level,false,lineage:ancestry,
+            supplier:faction==partner?partner.def.techLevel:TechLevel.Medieval);
         if(guard==null)return null;
         guards.Add(guard);
         LordJob order=assault?new LordJob_AssaultColony(faction,canKidnap:false,canSteal:false):
@@ -158,6 +159,7 @@ internal sealed partial class FrontierRun
             case "RR_FrontierTruce":
                 partner.TryAffectGoodwillWith(Faction.OfPlayer,15);
                 foreach(var guard in guards.Where(q=>Fighting(q,p.Map))){
+                    guard.GetLord()?.RemovePawn(guard);
                     guard.DeSpawn();
                     Find.WorldPawns.PassToWorld(guard);
                 }

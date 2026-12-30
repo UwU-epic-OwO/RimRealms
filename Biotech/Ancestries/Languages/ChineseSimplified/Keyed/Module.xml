@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <RR_Module_AncestrySources>按族裔选择来源</RR_Module_AncestrySources>
-  <RR_Module_AncestryHelp>普通派系按设定概率抽取，自动模式不会重复抽取其他模组提供的族裔。专属派系优先选用对应族裔的可用来源。关闭某个族裔后，本模组不再抽取该族裔。</RR_Module_AncestryHelp>
+  <RR_Module_AncestryHelp>普通派系按设定概率抽取，自动模式不会重复抽取其他模组提供的族裔。四个内置组织使用独立的族裔权重，不受滑块影响。关闭某个族裔后，本模组不再抽取该族裔。</RR_Module_AncestryHelp>
   <RR_Module_External>仅外部</RR_Module_External>
   <RR_Module_Both>两者</RR_Module_Both>
   <RR_Module_ProviderOwns>由其他模组生成，不再额外抽取。</RR_Module_ProviderOwns>

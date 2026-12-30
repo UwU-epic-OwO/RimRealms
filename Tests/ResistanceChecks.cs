@@ -238,7 +238,7 @@ public sealed partial class OriginComp
             check(applied.enemyLevelPercent==125 && applied.enemyAbilityActivity==2 && applied.enemySpellCap==3,"Hostile settings survive Apply and XML reload");
             loaded.enemyLevelPercent=0;loaded.enemyAbilityActivity=-1;loaded.enemySpellCap=4;
             applied.Use(loaded);
-            check(applied.enemyLevelPercent==100 && applied.enemyAbilityActivity==0 && applied.enemySpellCap==3,"Invalid options cannot silently enable killing words");
+            check(applied.enemyLevelPercent==100 && applied.enemyAbilityActivity==0 && applied.enemySpellCap==4,"Invalid options cannot silently enable killing words");
             settings.enemyLevelPercent=100;settings.enemyAbilityActivity=1;settings.enemySpellCap=9;
             foreach(var (id,raw) in new[]{("fireball",34),("shatter",22),("meteorSwarm",80),("daggers",14),
                 ("prismWall",58),("magicMissile",7),("symbol",48),("wallFire",14),("disintegrate",88)}){

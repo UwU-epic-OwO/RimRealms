@@ -293,7 +293,7 @@ internal sealed partial class RulesPanel
             }
             if(tab>=4){y=Quick(o,w,style,tab==5);}
             else if(tab==0){
-                o.heroicRolls=Select("RRHelp_heroicRolls","Base scores before backstories",o.heroicRolls?1:0,"Average   ·   8–12","4d6   ·   drop lowest")==1;
+                if(Current.ProgramState!=ProgramState.Playing)o.heroicRolls=Select("RRHelp_heroicRolls","Base scores before backstories",o.heroicRolls?1:0,"Average   ·   8–12","4d6   ·   drop lowest")==1;
                 Note(o.heroicRolls?"Roll four six-sided dice for each ability and drop the lowest. Scores range from 3 to 18.":"Each ability has an equal chance of being 8, 9, 10, 11 or 12.");
                 o.setupAccess=(ScoreAccess)Select("RRHelp_setupAccess","Before landing",(int)o.setupAccess,"Once","Unlimited","Locked");
                 o.joinAccess=(ScoreAccess)Select("RRHelp_joinAccess","After joining the colony",(int)o.joinAccess,"Once","Unlimited","Locked");
@@ -325,7 +325,7 @@ internal sealed partial class RulesPanel
                     if(world!=null)
                         Toggle("RRHelp_nativeLineages","RR_ColonyLineages".Translate(),ref world.nativeLineages);
                     else Toggle("RRHelp_nativeLineages","RR_NewLineages".Translate(),ref o.newColonyLineages);
-                    Toggle("RRHelp_ancestryFactions","Include ancestries in factions",ref o.ancestryFactions);
+                    Toggle("RRHelp_ancestryFactions",T("FolkFactions"),ref o.ancestryFactions);
                     if(o.ancestryFactions)AncestryControls(o,w,ref y);
                     Note("RR_Module_AncestryHelp".Translate());
                     if(o.ancestryFactions && Sources("RRHelp_ancestrySources","RR_Module_AncestrySources",ref showAncestries)){
@@ -350,8 +350,7 @@ internal sealed partial class RulesPanel
                         },true));
                 }
                 Toggle("RRHelp_showVisitorBuilds","RR_VisitorShow".Translate(),ref o.showVisitorBuilds);
-                o.raiderFrequency=Select("RRHelp_raiderFrequency","Adventurers among eligible raiders",o.raiderFrequency,"Off","1 in 10","1 in 5","Half","RR_Third".Translate());
-                Note("Small raids are exempt. Adventurers scale with the strongest classed adults on the map, within the raid budget.");
+                RaidControls(o,w,ref y);
                 Toggle("RRHelp_FrontierJobs","RR_FrontierJobs".Translate(),ref o.frontierJobs);
                 Toggle("RRHelp_Gear","RR_Gear".Translate(),ref o.adventurerGear);
                 if(o.adventurerGear){
@@ -367,11 +366,6 @@ internal sealed partial class RulesPanel
                     "RR_EnemyActivityMeasured".Translate().ToString(),"RR_EnemyActivityStandard".Translate().ToString(),
                     "RR_EnemyActivityAggressive".Translate().ToString());
                 Note("Controls how often hostile adventurers reconsider abilities and how long they pause between releases. Real warmups, cooldowns, slots and targeting still apply.");
-                int cap=o.enemySpellCap switch{0=>0,3=>1,6=>2,_=>3};
-                cap=Select("RRHelp_enemySpellCap","Highest spell rank hostile adventurers may use",cap,
-                    "Cantrips only","Ranks 1–3","Ranks 1–6","All ranks");
-                o.enemySpellCap=new[]{0,3,6,9}[cap];
-                Note("Limits hostile prepared spells and validates casts again at release. Higher tiers enable control spells and Power Word Kill. This does not change player spells or raise hostile attributes.");
                 Toggle("RRHelp_monsterWildlife","Bestiary wildlife in local biomes",ref o.monsterWildlife);
                 Toggle("RRHelp_monsterVisitors","Passing monster groups",ref o.monsterVisitors);
                 Toggle("RRHelp_caravanMonsters","Monster encounters on caravan journeys",ref o.caravanMonsters);

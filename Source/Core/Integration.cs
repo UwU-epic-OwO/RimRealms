@@ -28,7 +28,11 @@ public sealed partial class Options : ModSettings
     public Dictionary<string,int> ancestryChoices=new();
     public bool pointBuy=true;
     public bool slaveClasses=true;
-    public int raiderFrequency=2;
+    public int raidShare=20,classCostPercent=100,fixedRaidLevel;
+    public bool outlawCamps=true;
+    public Dictionary<string,int> raidWeights=new();
+    public HashSet<string> bannedSpells=new(),excludedFactions=new();
+    internal int Weight(PathClass path)=>raidWeights.TryGetValue(path.ToString(),out int w)?Math.Clamp(w,0,5):1;
     public bool adventurerGear=true,limitGearTech=true,nativeGearOnly,frontierJobs=true;
     public bool showVisitorBuilds;
     public int enemyLevelPercent=100,enemyAbilityActivity=1,enemySpellCap=9;
@@ -37,12 +41,18 @@ public sealed partial class Options : ModSettings
     void NormalizeEnemyOptions(){
         enemyLevelPercent=enemyLevelPercent is 75 or 125 or 150?enemyLevelPercent:100;
         enemyAbilityActivity=Math.Clamp(enemyAbilityActivity,0,2);
-        enemySpellCap=enemySpellCap switch{<3=>0,<6=>3,<9=>6,_=>9};
+        enemySpellCap=Math.Clamp(enemySpellCap,0,9);
+        raidShare=Math.Clamp(raidShare,0,100);
+        classCostPercent=Math.Clamp(classCostPercent,0,200);
+        fixedRaidLevel=Math.Clamp(fixedRaidLevel,0,20);
     }
     internal Options Copy(){
         var copy=(Options)MemberwiseClone();
         copy.balance=balance.Copy();
         copy.monsterChoices=new(monsterChoices);
+        copy.raidWeights=new(raidWeights);
+        copy.bannedSpells=new(bannedSpells);
+        copy.excludedFactions=new(excludedFactions);
         copy.ancestryChoices=new(ancestryChoices);
         return copy;
     }
@@ -55,7 +65,13 @@ public sealed partial class Options : ModSettings
         blastSaves=source.blastSaves;trapSaves=source.trapSaves;
         forceSaves=source.forceSaves;lanceSaves=source.lanceSaves;legacySaves=source.legacySaves;
         slaveClasses=source.slaveClasses;
-        raiderFrequency=source.raiderFrequency;
+        raidShare=source.raidShare;
+        classCostPercent=source.classCostPercent;
+        fixedRaidLevel=source.fixedRaidLevel;
+        outlawCamps=source.outlawCamps;
+        raidWeights=new(source.raidWeights);
+        bannedSpells=new(source.bannedSpells);
+        excludedFactions=new(source.excludedFactions);
         frontierJobs=source.frontierJobs;
         adventurerGear=source.adventurerGear;limitGearTech=source.limitGearTech;nativeGearOnly=source.nativeGearOnly;
         showVisitorBuilds=source.showVisitorBuilds;
@@ -104,13 +120,21 @@ public sealed partial class Options : ModSettings
         Scribe_Values.Look(ref newColonyHealth,"rrNewColonyHealth",false);
         Scribe_Values.Look(ref mappedFormsOnly,"rrMappedFormsOnly",false);
         Scribe_Values.Look(ref slaveClasses,"rrSlaveClasses",true);
-        Scribe_Values.Look(ref raiderFrequency,"rrRaiderFrequency",2);
+        Scribe_Values.Look(ref raidShare,"rrRaidShare",20);
+        Scribe_Values.Look(ref classCostPercent,"rrClassCost",100);
+        Scribe_Values.Look(ref fixedRaidLevel,"rrFixedRaidLevel");
+        Scribe_Values.Look(ref outlawCamps,"rrOutlawCamps",true);
+        Scribe_Collections.Look(ref raidWeights,"rrRaidWeights",LookMode.Value,LookMode.Value);
+        Scribe_Collections.Look(ref bannedSpells,"rrBannedSpells",LookMode.Value);
+        Scribe_Collections.Look(ref excludedFactions,"rrExcludedFactions",LookMode.Value);
+        raidWeights??=new();
+        bannedSpells??=new();
+        excludedFactions??=new();
         Scribe_Values.Look(ref frontierJobs,"rrFrontierJobs",true);
         Scribe_Values.Look(ref adventurerGear,"rrAdventurerGear",true);
         Scribe_Values.Look(ref limitGearTech,"rrLimitGearTech",true);
         Scribe_Values.Look(ref nativeGearOnly,"rrNativeGearOnly");
         Scribe_Values.Look(ref showVisitorBuilds,"rrShowVisitorBuilds");
-        raiderFrequency=Math.Clamp(raiderFrequency,0,4);
         Scribe_Values.Look(ref enemyLevelPercent,"rrEnemyLevelPercent",100);
         Scribe_Values.Look(ref enemyAbilityActivity,"rrEnemyAbilityActivity",1);
         Scribe_Values.Look(ref enemySpellCap,"rrEnemySpellCap",9);

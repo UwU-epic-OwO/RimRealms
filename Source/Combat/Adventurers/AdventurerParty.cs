@@ -22,14 +22,12 @@ internal readonly struct RaidLevels
         Math.Clamp((int)Math.Round(level*percent/100d,MidpointRounding.AwayFromZero),1,20);
     internal static RaidLevels For(Map map){
         var baseLevels=new RaidLevels(map.mapPawns.FreeColonistsSpawned
-            .Where(p=>p.DevelopmentalStage==DevelopmentalStage.Adult && p is not SummonedPawn)
+            .Where(p=>!p.Dead && !p.Downed && p.DevelopmentalStage==DevelopmentalStage.Adult && p is not SummonedPawn)
             .Select(p=>p.GetComp<OriginComp>()).Where(c=>c?.Active==true).Select(c=>c.Build.Level));
         int percent=EnemyTuning.LevelPercent;
         return new RaidLevels(ScaledLevel(baseLevels.leader,percent),ScaledLevel(baseLevels.party,percent));
     }
 
-    internal static int Divisor(int frequency)=>frequency switch{1=>10,2=>5,4=>3,_=>2};
-    // Only the incremental class and equipment cost comes out of the reserve.
     internal static float GearCost(int rank)=>RimDndMod.Settings?.adventurerGear==false?0:rank switch{
         <=4=>4,<=8=>12,<=12=>28,<=16=>55,_=>90
     };
@@ -41,22 +39,10 @@ internal readonly struct RaidLevels
         C.Ranger or C.Paladin=>1.15f,
         _=>1f
     });
-    internal float Reserve(float points,int frequency){
-        if(frequency<=0 || points<400)return 0;
-        // Estimate the mix before pawn kinds are known. Leave at least 350 points
-        // and a majority of every raid for the vanilla group generator.
-        const float typical=85;
-        float extra=Cost(typical,party)/Divisor(frequency);
-        float budget=points*extra/(typical+extra)+Cost(typical,leader)-Cost(typical,party);
-        float limit=frequency switch{1=>.30f,2=>.40f,_=>.48f};
-        return Math.Min(points-350,Math.Min(limit*points,budget));
-    }
 }
 
 internal static class AdventurerParty
 {
-    // Each six-seat cycle has two frontliners, two skirmishers and two casters. Use every suitable
-    // class in the role before drawing a duplicate.
     static readonly C[][] roles={
         new[]{C.Barbarian,C.Paladin,C.Monk},
         new[]{C.Bard,C.Cleric,C.Druid},
@@ -65,17 +51,42 @@ internal static class AdventurerParty
     };
     internal static int Role(C path)=>Array.FindIndex(roles,r=>Array.IndexOf(r,path)>=0);
 
+    internal static readonly C[] Paths=roles.SelectMany(r=>r).ToArray();
+    internal static int Tendency(string family,C path)=>family switch{
+        "Goblin" when path is C.Rogue or C.Ranger=>2,
+        "Orc" or "Goliath" when path is C.Barbarian or C.Fighter=>2,
+        "Elf" when path is C.Ranger or C.Druid=>2,
+        "Dwarf" when path is C.Fighter or C.Cleric=>2,
+        "Kobold" when path is C.Rogue or C.Sorcerer=>2,
+        "Halfling" when path is C.Rogue or C.Bard=>2,
+        "Gnome" when path is C.Wizard or C.Ranger=>2,
+        "Dragonborn" when path is C.Paladin or C.Sorcerer=>2,
+        "Tiefling" when path is C.Warlock or C.Rogue=>2,
+        "Aasimar" when path is C.Paladin or C.Cleric=>2,
+        _=>1
+    };
+    internal static C Draw(int index,Options rules,string family,IEnumerable<C> pool){
+        int role=(index%6) switch{0 or 3=>3,1=>1,5=>2,_=>0};
+        var choices=pool.Where(p=>rules==null || rules.Weight(p)>0).ToList();
+        if(rules==null || rules.raidWeights.Count==0){
+            var preferred=choices.Where(p=>Role(p)==role).ToList();
+            if(preferred.Count>0)choices=preferred;
+        }
+        return choices.RandomElementByWeight(p=>(rules?.Weight(p)??1)*Tendency(family,p));
+    }
+
     internal readonly struct Candidate
     {
         internal readonly Pawn pawn;
         internal readonly float power,ancestryCost;
-        internal float Cost(int rank,C path)=>ancestryCost+RaidLevels.Cost(power,rank,path);
+        internal readonly string family;
         readonly bool ranged,canCast;
-        internal Candidate(Pawn p){
+        internal Candidate(Pawn p,bool includeLineage=true){
             pawn=p;
-            var upgrade=AncestryGeneration.SpecialistFor(p,raidArrival:true);
+            var upgrade=includeLineage?AncestryGeneration.SpecialistFor(p,raidArrival:true):null;
             var type=upgrade??p.genes?.Xenotype;
-            float factor=upgrade!=null || Ancestry.Native(type)?Math.Max(1f,type.combatPowerFactor):1f;
+            family=type==null?null:Ancestry.Mapped(type);
+            float factor=type?.combatPowerFactor??1f;
             power=p.kindDef.combatPower*factor;
             ancestryCost=upgrade==null?0:power-p.kindDef.combatPower;
             ranged=p.equipment?.Primary?.def.IsRangedWeapon==true;
@@ -84,7 +95,8 @@ internal static class AdventurerParty
         }
 
         internal int Fit(C path,int role){
-            if(role==0 && ranged || (role==1 || role==2) && !canCast)return -1;
+            if((role==1 || role==2) && !canCast)return -1;
+            if(role==0 && ranged)return 0;
             var skill=path switch{
                 C.Bard=>SkillDefOf.Social,C.Druid=>SkillDefOf.Animals,C.Cleric=>SkillDefOf.Medicine,
                 C.Wizard or C.Sorcerer or C.Warlock=>SkillDefOf.Intellectual,
@@ -94,62 +106,55 @@ internal static class AdventurerParty
         }
     }
 
-    internal static List<(Pawn pawn,C path,int rank)> Plan(List<Pawn> pool,int wanted,RaidLevels levels,float budget){
-        var result=new List<(Pawn,C,int)>();
+    // Choose identities once. Try the same party at successively lower targets.
+    internal static List<(Pawn pawn,C path,int rank,bool keepBody)> Plan(List<Pawn> pool,int wanted,RaidLevels levels,float budget,
+        Options rules=null,List<C> orders=null){
         var available=pool.Select(p=>new Candidate(p)).ToList();
-        var decks=roles.Select(r=>r.ToList()).ToArray();
-        foreach(var deck in decks)deck.Shuffle();
-        var order=new List<int>{0,3,0,3,1,2};
-        order.Shuffle();
-        // A large party gets support without making a lone specialist a guaranteed healer.
-        if(wanted>=4){
-            // Lead with a weapon specialist and guarantee a support draw before an arcanist.
-            order=new List<int>{3,1,0,3,0,2};
-            if(Rand.Bool)(order[2],order[5])=(order[5],order[2]);
-            if(Rand.Bool)(order[0],order[4])=(order[4],order[0]);
+        var picks=new List<(Candidate body,C path)>();
+        float scale=(rules?.classCostPercent??100)/100f;
+        for(int i=0;i<wanted && available.Count>0;i++){
+            var legal=Paths.Where(p=>(rules==null || rules.Weight(p)>0) && available.Any(a=>a.Fit(p,Role(p))>=0)).ToList();
+            if(legal.Count==0)break;
+            // Keep variety when a gun-heavy group needs to substitute a martial class.
+            // Custom weights can intentionally repeat a single class.
+            C Fallback(List<C> options){
+                var unused=options.Where(p=>picks.All(x=>x.path!=p)).ToList();
+                return Draw(i,rules,available[0].family,
+                    unused.Count>0 && (rules==null || rules.raidWeights.Count==0)?unused:options);
+            }
+            C path=orders!=null && i<orders.Count && legal.Contains(orders[i])?orders[i]:Fallback(legal);
+            if(Role(path)==0 && !available.Any(a=>a.Fit(path,0)>0)){
+                var backup=legal.Where(p=>Role(p)==3).ToList();
+                if(backup.Count>0)path=Fallback(backup);
+            }
+            int role=Role(path);
+            var pick=available.Where(a=>a.Fit(path,role)>=0)
+                .OrderByDescending(a=>(1+a.Fit(path,role))*(orders==null?1:Tendency(a.family,path))).First();
+            picks.Add((pick,path));
+            available.Remove(pick);
         }
-        // Skipping frontliners in gun-heavy factions must not promote extra casters.
-        int casterSeats=(Math.Min(wanted,available.Count)+2)/3;
-        int turn=0;
-        while(wanted>0 && available.Count>0 && budget>=10){
-            bool captain=result.Count==0;
-            int cap=captain?levels.leader:levels.party;
-            float share=budget/Math.Min(available.Count,wanted);
-            float allowance=captain && wanted>1?Math.Max(share,budget*.40f):share;
-            int selected=-1,role=0;
-            C path=default;
-            for(int attempt=0;attempt<order.Count && selected<0;attempt++){
-                role=order[turn++%order.Count];
-                if(role is 1 or 2 && casterSeats<=0)continue;
-                if(role==0 && !available.Any(p=>p.Fit(decks[0][0],0)>=0))role=3;
-                path=decks[role][0];
-                int best=-1;
-                for(int i=0;i<available.Count;i++){
-                    var c=available[i];
-                    if(c.Cost(1,path)>allowance)continue;
-                    int score=c.Fit(path,role);
-                    if(score<=best)continue;
-                    best=score;
-                    selected=i;
-                }
+        float Price(Candidate body,C path,int rank)=>body.ancestryCost+scale*RaidLevels.Cost(body.power,rank,path);
+        // The optional second ancestry draw is subordinate to paid class seats.
+        // Keep the original legal body if its replacement would break the budget.
+        bool keepBody=picks.Sum(x=>Price(x.body,x.path,1))>budget+.001f;
+        if(keepBody){
+            for(int i=0;i<picks.Count;i++){
+                var (body,path)=picks[i];
+                if(body.ancestryCost<=0)continue;
+                picks[i]=(new Candidate(body.pawn,false),path);
             }
-            if(selected<0){
-                // A costly faction may only be able to field a smaller party.
-                wanted--;
-                continue;
-            }
-            var pick=available[selected];
-            if(captain && cap>=9 && wanted>1 && budget>=pick.Cost(cap,path))
-                allowance=Math.Max(allowance,pick.Cost(cap,path));
-            int rank=cap;
-            while(rank>1 && pick.Cost(rank,path)>allowance)rank--;
-            budget-=pick.Cost(rank,path);
-            if(role is 1 or 2)casterSeats--;
-            result.Add((pick.pawn,path,rank));
-            available.RemoveAt(selected);
-            decks[role].RemoveAt(0);
-            decks[role].Add(path);
-            wanted--;
+        }
+        var result=new List<(Pawn,C,int,bool)>();
+        for(int rank=levels.party;rank>=1;rank--){
+            float cost=picks.Sum(x=>Price(x.body,x.path,rank));
+            if(cost>budget+.001f)continue;
+            // Once the team target is paid, offer the promotion to the first
+            // affordable member. A costly first pick must not block a cheaper leader.
+            int leader=picks.FindIndex(x=>cost+Price(x.body,x.path,levels.leader)-Price(x.body,x.path,rank)<=budget+.001f);
+            if(leader>0)(picks[0],picks[leader])=(picks[leader],picks[0]);
+            foreach(var (body,path) in picks)
+                result.Add((body.pawn,path,result.Count==0 && leader>=0?levels.leader:rank,keepBody));
+            break;
         }
         return result;
     }

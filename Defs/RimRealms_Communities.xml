@@ -1,131 +1,229 @@
 <Defs>
+  <PawnKindDef ParentName="TribalBase">
+    <defName>RR_ThornGuard</defName>
+    <label>thorn guard</label>
+    <combatPower>125</combatPower>
+    <requiredWorkTags><li>Violent</li></requiredWorkTags>
+    <apparelTags><li>MedievalMilitaryBasic</li><li>MedievalMilitaryDecent</li></apparelTags>
+    <apparelMoney>650~1050</apparelMoney>
+    <apparelRequired><li>Apparel_PlateArmor</li></apparelRequired>
+    <weaponMoney>280~520</weaponMoney>
+    <weaponTags><li>MedievalMeleeDecent</li><li>MedievalMeleeAdvanced</li></weaponTags>
+    <initialWillRange>2~4</initialWillRange>
+    <initialResistanceRange>12~20</initialResistanceRange>
+  </PawnKindDef>
   <RulePackDef>
-    <defName>RR_NamerGoblin</defName>
+    <defName>RR_NamerSilverChorus</defName>
     <rulePack><rulesStrings>
-      <li>r_name->[root][end] Fellowship</li>
-      <li>root->Green</li>
+      <li>r_name->[root][end] Chorus</li>
+      <li>root->Lark</li>
+      <li>root->Dawn</li>
+      <li>root->Moon</li>
+      <li>root->Glass</li>
+      <li>root->Star</li>
+      <li>end->Song</li>
+      <li>end->Bell</li>
+      <li>end->Voice</li>
+      <li>end->Chord</li>
+      <li>end->Wing</li>
+    </rulesStrings></rulePack>
+  </RulePackDef>
+  <FactionDef ParentName="OutlanderFactionBase">
+    <defName>RR_SilverChorus</defName>
+    <label>Silver Chorus</label>
+    <description>Travelling performers carry news, shelter fugitives and trade information between settlements.</description>
+    <factionNameMaker>RR_NamerSilverChorus</factionNameMaker>
+    <naturalEnemy>false</naturalEnemy>
+    <techLevel>Industrial</techLevel>
+    <modExtensions>
+      <li Class="RimDND.FolkCommunity">
+        <population>
+          <li><family>Human</family><weight>35</weight></li>
+          <li><family>Elf</family><weight>20</weight></li>
+          <li><family>Halfling</family><weight>15</weight></li>
+          <li><family>Gnome</family><weight>10</weight></li>
+          <li><family>Tiefling</family><weight>10</weight></li>
+          <li><family>Goblin</family><weight>5</weight></li>
+          <li><family>Orc</family><weight>5</weight></li>
+        </population>
+      </li>
+    </modExtensions>
+    <pawnGroupMakers>
+      <li>
+        <kindDef>Combat</kindDef>
+        <commonality>440</commonality>
+        <options>
+          <Town_Guard>10</Town_Guard>
+          <Villager>7</Villager>
+          <Mercenary_Gunner>4</Mercenary_Gunner>
+        </options>
+      </li>
+    </pawnGroupMakers>
+    <requiredCountAtGameStart>0</requiredCountAtGameStart>
+    <startingCountAtWorldCreation>1</startingCountAtWorldCreation>
+    <maxConfigurableAtWorldCreation>2</maxConfigurableAtWorldCreation>
+    <configurationListOrderPriority>32</configurationListOrderPriority>
+    <colorSpectrum><li>(0.55,0.70,0.93)</li><li>(0.75,0.65,0.45)</li></colorSpectrum>
+  </FactionDef>
+  <RulePackDef>
+    <defName>RR_NamerVerdantCompact</defName>
+    <rulePack><rulesStrings>
+      <li>r_name->[root][end] Compact</li>
       <li>root->Reed</li>
-      <li>root->Copper</li>
+      <li>root->Ash</li>
+      <li>root->Oak</li>
       <li>root->Briar</li>
       <li>root->Moss</li>
-      <li>root->Ash</li>
-      <li>end->Bell</li>
-      <li>end->Burrow</li>
-      <li>end->Hollow</li>
-      <li>end->Wick</li>
-      <li>end->Cap</li>
-      <li>end->Hook</li>
+      <li>end->Brook</li>
+      <li>end->Root</li>
+      <li>end->Glen</li>
+      <li>end->Grove</li>
+      <li>end->Thorn</li>
     </rulesStrings></rulePack>
   </RulePackDef>
   <FactionDef ParentName="TribeBase">
-    <defName>RR_GoblinFaction</defName>
-    <modExtensions><li Class="RimDND.FolkCommunity"><people>Goblin</people></li></modExtensions>
-    <naturalEnemy>true</naturalEnemy>
-    <techLevel>Neolithic</techLevel>
-    <pawnGroupMakers>
-      <li>
-        <kindDef>Combat</kindDef><commonality>440</commonality>
-        <options>
-          <Tribal_Archer>10</Tribal_Archer>
-          <Tribal_Hunter>10</Tribal_Hunter>
-          <Tribal_Warrior>3</Tribal_Warrior>
-          <Tribal_Berserker>1</Tribal_Berserker>
-        </options>
-      </li>
-    </pawnGroupMakers>
-    <label>goblin community</label>
-    <description>Families of cave dwellers who guard their trading paths with alarm bells.</description>
-    <factionNameMaker>RR_NamerGoblin</factionNameMaker>
-    <requiredCountAtGameStart>0</requiredCountAtGameStart>
-    <startingCountAtWorldCreation>0</startingCountAtWorldCreation>
-    <maxConfigurableAtWorldCreation>0</maxConfigurableAtWorldCreation>
-    <configurationListOrderPriority>32</configurationListOrderPriority>
-    <colorSpectrum><li>(0.34,0.64,0.25)</li><li>(0.75,0.65,0.45)</li></colorSpectrum>
-  </FactionDef>
-  <RulePackDef>
-    <defName>RR_NamerKobold</defName>
-    <rulePack><rulesStrings>
-      <li>r_name->[root][end] Delvers</li>
-      <li>root->Rust</li>
-      <li>root->Amber</li>
-      <li>root->Flint</li>
-      <li>root->Deep</li>
-      <li>root->Brass</li>
-      <li>root->Cinder</li>
-      <li>end->Vein</li>
-      <li>end->Shaft</li>
-      <li>end->Torch</li>
-      <li>end->Coal</li>
-      <li>end->Stone</li>
-      <li>end->Seam</li>
-    </rulesStrings></rulePack>
-  </RulePackDef>
-  <FactionDef ParentName="TribeBase">
-    <defName>RR_KoboldFaction</defName>
-    <modExtensions><li Class="RimDND.FolkCommunity"><people>Kobold</people></li></modExtensions>
+    <defName>RR_VerdantCompact</defName>
+    <label>Verdant Compact</label>
+    <description>Wardens patrol the forest roads and keep hunters from disturbing dangerous nesting grounds.</description>
+    <factionNameMaker>RR_NamerVerdantCompact</factionNameMaker>
     <naturalEnemy>false</naturalEnemy>
-    <techLevel>Neolithic</techLevel>
+    <techLevel>Medieval</techLevel>
+    <modExtensions>
+      <li Class="RimDND.FolkCommunity">
+        <population>
+          <li><family>Elf</family><weight>30</weight></li>
+          <li><family>Human</family><weight>20</weight></li>
+          <li><family>Halfling</family><weight>15</weight></li>
+          <li><family>Goliath</family><weight>10</weight></li>
+          <li><family>Orc</family><weight>10</weight></li>
+          <li><family>Goblin</family><weight>5</weight></li>
+          <li><family>Kobold</family><weight>5</weight></li>
+          <li><family>Aasimar</family><weight>5</weight></li>
+        </population>
+      </li>
+    </modExtensions>
     <pawnGroupMakers>
       <li>
-        <kindDef>Combat</kindDef><commonality>440</commonality>
+        <kindDef>Combat</kindDef>
+        <commonality>440</commonality>
         <options>
           <Tribal_Archer>10</Tribal_Archer>
-          <Tribal_Hunter>10</Tribal_Hunter>
-          <Tribal_Warrior>3</Tribal_Warrior>
-          <Tribal_Berserker>1</Tribal_Berserker>
+          <Tribal_Hunter>7</Tribal_Hunter>
+          <Tribal_Warrior>4</Tribal_Warrior>
+          <RR_ThornGuard>5</RR_ThornGuard>
         </options>
       </li>
     </pawnGroupMakers>
-    <label>kobold enclave</label>
-    <description>Miners who mark the safest paths through their galleries with survey books.</description>
-    <factionNameMaker>RR_NamerKobold</factionNameMaker>
     <requiredCountAtGameStart>0</requiredCountAtGameStart>
-    <startingCountAtWorldCreation>0</startingCountAtWorldCreation>
-    <maxConfigurableAtWorldCreation>0</maxConfigurableAtWorldCreation>
-    <configurationListOrderPriority>32</configurationListOrderPriority>
-    <colorSpectrum><li>(0.72,0.35,0.15)</li><li>(0.75,0.65,0.45)</li></colorSpectrum>
+    <startingCountAtWorldCreation>1</startingCountAtWorldCreation>
+    <maxConfigurableAtWorldCreation>2</maxConfigurableAtWorldCreation>
+    <configurationListOrderPriority>33</configurationListOrderPriority>
+    <colorSpectrum><li>(0.26,0.65,0.35)</li><li>(0.75,0.65,0.45)</li></colorSpectrum>
   </FactionDef>
   <RulePackDef>
-    <defName>RR_NamerOrc</defName>
+    <defName>RR_NamerIronTusk</defName>
     <rulePack><rulesStrings>
-      <li>r_name->[root][end] Clan</li>
+      <li>r_name->[root][end] Warband</li>
       <li>root->Iron</li>
-      <li>root->Thorn</li>
-      <li>root->Storm</li>
+      <li>root->Blood</li>
       <li>root->Red</li>
-      <li>root->Grey</li>
-      <li>root->Oak</li>
+      <li>root->Bone</li>
+      <li>root->Ash</li>
       <li>end->Fang</li>
-      <li>end->Shield</li>
-      <li>end->Hand</li>
-      <li>end->Drum</li>
-      <li>end->Banner</li>
-      <li>end->Hill</li>
+      <li>end->Pike</li>
+      <li>end->Tusk</li>
+      <li>end->Jaw</li>
+      <li>end->Axe</li>
     </rulesStrings></rulePack>
   </RulePackDef>
-  <FactionDef ParentName="TribeBase">
-    <defName>RR_OrcFaction</defName>
-    <modExtensions><li Class="RimDND.FolkCommunity"><people>Orc</people></li></modExtensions>
+  <FactionDef ParentName="OutlanderFactionBase">
+    <defName>RR_IronTusk</defName>
+    <label>Iron Tusk Warband</label>
+    <description>Warlords weld rival clans into a single army with scavenged firearms. They take tribute, but will bargain for a truce.</description>
+    <factionNameMaker>RR_NamerIronTusk</factionNameMaker>
     <naturalEnemy>true</naturalEnemy>
-    <techLevel>Neolithic</techLevel>
+    <techLevel>Industrial</techLevel>
+    <modExtensions>
+      <li Class="RimDND.FolkCommunity">
+        <population>
+          <li><family>Orc</family><weight>45</weight></li>
+          <li><family>Goblin</family><weight>35</weight></li>
+          <li><family>Kobold</family><weight>10</weight></li>
+          <li><family>Human</family><weight>5</weight></li>
+          <li><family>Goliath</family><weight>5</weight></li>
+        </population>
+        <sites><li>Goblin</li><li>Kobold</li><li>Orc</li></sites>
+      </li>
+    </modExtensions>
     <pawnGroupMakers>
       <li>
-        <kindDef>Combat</kindDef><commonality>440</commonality>
+        <kindDef>Combat</kindDef>
+        <commonality>440</commonality>
         <options>
-          <Tribal_Archer>2</Tribal_Archer>
-          <Tribal_Hunter>1</Tribal_Hunter>
-          <Tribal_Warrior>10</Tribal_Warrior>
-          <Tribal_Berserker>11</Tribal_Berserker>
+          <Mercenary_Slasher>10</Mercenary_Slasher>
+          <Mercenary_Gunner>7</Mercenary_Gunner>
+          <Tribal_Berserker>4</Tribal_Berserker>
         </options>
       </li>
     </pawnGroupMakers>
-    <label>orc clan</label>
-    <description>A council of warriors and village elders who settle border disputes through challenges and truces.</description>
-    <factionNameMaker>RR_NamerOrc</factionNameMaker>
     <requiredCountAtGameStart>0</requiredCountAtGameStart>
-    <startingCountAtWorldCreation>0</startingCountAtWorldCreation>
-    <maxConfigurableAtWorldCreation>0</maxConfigurableAtWorldCreation>
-    <configurationListOrderPriority>32</configurationListOrderPriority>
-    <colorSpectrum><li>(0.62,0.19,0.23)</li><li>(0.75,0.65,0.45)</li></colorSpectrum>
+    <startingCountAtWorldCreation>1</startingCountAtWorldCreation>
+    <maxConfigurableAtWorldCreation>2</maxConfigurableAtWorldCreation>
+    <configurationListOrderPriority>34</configurationListOrderPriority>
+    <colorSpectrum><li>(0.78,0.30,0.17)</li><li>(0.75,0.65,0.45)</li></colorSpectrum>
+  </FactionDef>
+  <RulePackDef>
+    <defName>RR_NamerBlackLedger</defName>
+    <rulePack><rulesStrings>
+      <li>r_name->[root][end] Company</li>
+      <li>root->Gold</li>
+      <li>root->Black</li>
+      <li>root->Red</li>
+      <li>root->Copper</li>
+      <li>root->Salt</li>
+      <li>end->Seal</li>
+      <li>end->Coin</li>
+      <li>end->Gate</li>
+      <li>end->Road</li>
+      <li>end->Vault</li>
+    </rulesStrings></rulePack>
+  </RulePackDef>
+  <FactionDef ParentName="OutlanderFactionBase">
+    <defName>RR_BlackLedger</defName>
+    <label>Black Ledger</label>
+    <description>Merchant houses hire out escorts and sell protection. A rival contract can turn a trading partner into an enemy.</description>
+    <factionNameMaker>RR_NamerBlackLedger</factionNameMaker>
+    <naturalEnemy>false</naturalEnemy>
+    <techLevel>Industrial</techLevel>
+    <modExtensions>
+      <li Class="RimDND.FolkCommunity">
+        <population>
+          <li><family>Human</family><weight>25</weight></li>
+          <li><family>Dwarf</family><weight>20</weight></li>
+          <li><family>Tiefling</family><weight>15</weight></li>
+          <li><family>Gnome</family><weight>10</weight></li>
+          <li><family>Dragonborn</family><weight>10</weight></li>
+          <li><family>Orc</family><weight>10</weight></li>
+          <li><family>Goblin</family><weight>5</weight></li>
+          <li><family>Aasimar</family><weight>5</weight></li>
+        </population>
+      </li>
+    </modExtensions>
+    <pawnGroupMakers>
+      <li>
+        <kindDef>Combat</kindDef>
+        <commonality>440</commonality>
+        <options>
+          <Mercenary_Gunner>10</Mercenary_Gunner>
+          <Town_Guard>7</Town_Guard>
+          <Mercenary_Elite>4</Mercenary_Elite>
+        </options>
+      </li>
+    </pawnGroupMakers>
+    <requiredCountAtGameStart>0</requiredCountAtGameStart>
+    <startingCountAtWorldCreation>1</startingCountAtWorldCreation>
+    <maxConfigurableAtWorldCreation>2</maxConfigurableAtWorldCreation>
+    <configurationListOrderPriority>35</configurationListOrderPriority>
+    <colorSpectrum><li>(0.64,0.48,0.25)</li><li>(0.75,0.65,0.45)</li></colorSpectrum>
   </FactionDef>
 </Defs>

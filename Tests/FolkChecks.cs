@@ -11,7 +11,7 @@ namespace RimDND;
 public sealed partial class FrontierChecks
 {
     void CheckCommunity(Faction f,string people){
-        bool foe=people is "Orc" or "Goblin" or "Dragonborn" or "Goliath";
+        bool foe=people=="IronTusk";
         Check(f.HostileTo(Faction.OfPlayer)==foe && !f.def.permanentEnemy && f.def.canStageAttacks,
             people+" diplomacy "+f.PlayerGoodwill);
         Check(f.def.pawnGroupMakers.Any(g=>g.kindDef==PawnGroupKindDefOf.Trader) &&
@@ -32,7 +32,7 @@ public sealed partial class FrontierChecks
                     }finally{colony.nativeLineages=true;}
                     var priced=PawnGroupMakerUtility.ChoosePawnGenOptionsByPoints(budget,options,parms).ToList();
                     if(priced.Sum(e=>e.Cost)>budget+.01f || count>0 && priced.Count==0 ||
-                        budget>=1450 && !priced.Any(e=>Ancestry.Mapped(e.Xenotype)==people))
+                        budget>=1450 && !priced.Any(e=>Ancestry.Native(e.Xenotype)))
                         throw new Exception($"Budget {people} {budget} seed {seed} count {count} to {priced.Count}");
                     before+=count;after+=priced.Count;
                 }
@@ -46,22 +46,27 @@ public sealed partial class FrontierChecks
         Check(group.Length>0 && group.Any(p=>p.equipment?.Primary!=null),people+" combat group "+group.Length);
         LogLine(string.Join(" ",group.Select(p=>p.kindDef.defName+"/"+p.genes?.Xenotype?.defName+"/"+p.equipment?.Primary?.def.defName)));
         if(SetupControls.NativeLineages)
-            Check(group.Any(p=>Ancestry.Mapped(p.genes.Xenotype)==people),"Native "+people);
+            Check(group.Any(p=>Ancestry.Native(p.genes.Xenotype)),"Native "+people);
         if(SetupControls.NativeLineages){
             float spent=group.Sum(p=>p.kindDef.combatPower*(p.genes?.Xenotype?.combatPowerFactor??1f));
             Check(spent<=1450.01f,$"Spawned {people} {spent}/1450");
         }
         foreach(var p in group)p.Destroy();
-        if(people=="Dragonborn" && ModsConfig.IsActive("dankpyon.medieval.overhaul")){
+        if(people=="VerdantCompact"){
+            bool overhaul=ModsConfig.IsActive("dankpyon.medieval.overhaul");
+            int goodwill=f.PlayerGoodwill;
+            f.TryAffectGoodwillWith(Faction.OfPlayer,-200,false,false);
+            Check(f.HostileTo(Faction.OfPlayer),"Guard fixture is hostile");
             int weapons=0,armor=0;
-            for(int i=0;i<20;i++){
-                var guard=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDef.Named("RR_HoldGuard"),
+            for(int i=0;i<(overhaul?20:1);i++){
+                var guard=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDef.Named("RR_ThornGuard"),
                     f,tile:Find.CurrentMap.Tile,forceGenerateNewPawn:true,mustBeCapableOfViolence:true));
                 var c=guard.GetComp<OriginComp>();
                 var primary=guard.equipment.Primary;
                 Check(c.MakeAdventurer(PathClass.Fighter,12),"Guard fighter");
                 c.FitNewAdventurer();
                 var weapon=guard.equipment.Primary;
+                Check(guard.apparel.WornApparel.Any(a=>a.def.defName=="Apparel_PlateArmor") && weapon.def.IsMeleeWeapon,"Armed medieval guard");
                 if(ExtendedCombat.Enabled)Check(weapon==primary,"CE primary retained");
                 if(weapon?.def.defName.StartsWith("DankPyon_")==true && weapon.def.IsMeleeWeapon &&
                     guard.meleeVerbs.GetUpdatedAvailableVerbsList(false).Any(v=>v.verb.EquipmentSource==weapon))weapons++;
@@ -69,16 +74,10 @@ public sealed partial class FrontierChecks
                 LogLine("Guard "+Kit(guard));
                 guard.Destroy();
             }
-            Check(weapons>0 && armor>0,$"Overhaul weapons {weapons}/20 apparel {armor}/20");
+            f.TryAffectGoodwillWith(Faction.OfPlayer,goodwill-f.PlayerGoodwill,false,false);
+            if(overhaul)Check(weapons>0 && armor>0,$"Overhaul weapons {weapons}/20 apparel {armor}/20");
         }
-        if(ModsConfig.BiotechActive && people is ("Dwarf" or "Elf")){
-            var soldier=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDef.Named(people=="Dwarf"?"RR_HoldGuard":"RR_MarchBow"),
-                f,tile:Find.CurrentMap.Tile,forceGenerateNewPawn:true,mustBeCapableOfViolence:true));
-            Check(people=="Dwarf"?soldier.apparel.WornApparel.Any(t=>t.def.defName=="Apparel_PlateArmor") &&
-                soldier.equipment.Primary.def.IsMeleeWeapon:soldier.equipment.Primary.def.IsRangedWeapon,
-                "Equipped "+people+" "+soldier.equipment.Primary?.def.defName);
-            soldier.Destroy();
-        }
+
     }
 
     void CheckClassAge(Map map){
@@ -150,6 +149,7 @@ public sealed partial class FrontierChecks
         }
     }
     RulesWindow folkWindow;
+    RaidSettings raidWindow;
     void FolkChecks(int tick){
         if(GenCommandLine.CommandLineArgPassed("rrgeneviews")){GeneViews(tick);return;}
         var map=Find.CurrentMap;
@@ -159,8 +159,8 @@ public sealed partial class FrontierChecks
             bool chinese=GenCommandLine.CommandLineArgPassed("rrchinese");
             Check("RR_AncestryShare".Translate().ToString()==(chinese?"D&D 族裔概率":"D&D ancestry chance"),"Language");
             Check(!Heritage.NativeEnabled && !SetupControls.NativeLineages &&
-                !FactionGenerator.ConfigurableFactions.Any(f=>f.GetModExtension<FolkCommunity>()!=null),
-                "No ancestry options or configurable fantasy factions");
+                FactionGenerator.ConfigurableFactions.Count(f=>f.GetModExtension<FolkCommunity>()!=null)==4,
+                "Organizations without genetics");
         }
         if(tick==6 && ModsConfig.BiotechActive){
             Current.Game.GetComponent<SetupControls>().nativeLineages=true;
@@ -231,7 +231,7 @@ public sealed partial class FrontierChecks
             }
             Check(assigned>0,"Specialists "+assigned+"/"+eligible);
             var beforeRaid=map.mapPawns.AllPawnsSpawned.ToHashSet();
-            settings.raiderFrequency=3;
+            settings.raidShare=50;
             var incident=new IncidentParms{target=map,faction=faction,points=2400,forced=true,
                 raidStrategy=RaidStrategyDefOf.ImmediateAttack,raidArrivalMode=PawnsArrivalModeDefOf.EdgeWalkIn};
             Check(IncidentDefOf.RaidEnemy.Worker.TryExecute(incident),"Enemy raid");
@@ -256,7 +256,12 @@ public sealed partial class FrontierChecks
         }
         if(tick==28)Shot("Quick");
         if(tick==40)Shot("World");
-        if(tick==44){
+        if(tick==44)Find.WindowStack.Add(raidWindow=new RaidSettings(settings.Copy()));
+        if(tick==49)Shot("Team");
+        if(tick==51)AccessTools.Field(typeof(RaidSettings),"tab").SetValue(raidWindow,1);
+        if(tick==56)Shot("Bans");
+        if(tick==60){
+            raidWindow.Close();
             folkWindow.Close();
             foreach(var msg in Log.Messages.Where(m=>m.type==LogMessageType.Error))throw new Exception(msg.text);
             LogLine("PASS");Application.Quit();

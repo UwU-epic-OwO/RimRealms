@@ -190,7 +190,7 @@ public sealed partial class OriginComp
         if((automatic || releasing && (spells?.automatic==true || spells?.adventurerCast==true)) &&
             !FocusFree && Concentration(id))return "RR_KeepFocus".Translate();
         if(InAntimagic)return "Inside an antimagic field";
-        if(HostileAdventurer && (rank>EnemyTuning.SpellCap || !EnemySpellAllowed(id)))return "RR_HostileRankBlocked".Translate();
+        if(HostileAdventurer && !GuildAlly && (rank>EnemyTuning.SpellCap || !EnemySpellAllowed(id)))return "RR_HostileRankBlocked".Translate();
         if(id=="pwk" && !(HostileAdventurer && EnemySpellAllowed(id)) && (automatic || Caster.Faction!=Faction.OfPlayer))return "Manual player casting only";
         if (ComponentProblem(id) is string problem)return problem;
         if (!SpellReady) return Raging ? "Cannot cast while raging" : "Caster unavailable";

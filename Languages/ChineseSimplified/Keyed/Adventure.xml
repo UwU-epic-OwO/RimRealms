@@ -33,10 +33,10 @@
   <RR_OtherRate>其他远程武器</RR_OtherRate>
   <RR_SpeedNote>各类武器享受瞄准与攻击间隔缩减的比例。</RR_SpeedNote>
   <RR_WorldMode>属性效果</RR_WorldMode>
-  <RR_Enemies>冒险者袭击者</RR_Enemies>
+  <RR_Enemies>袭击者中的职业者比例</RR_Enemies>
   <RR_Power>敌人等级</RR_Power>
   <RR_Aggression>敌人技能使用</RR_Aggression>
-  <RR_SpellLimit>敌人法术上限</RR_SpellLimit>
+  <RR_SpellLimit>敌方法术环级上限</RR_SpellLimit>
   <RR_BeastsOn>怪物图鉴遭遇</RR_BeastsOn>
   <RR_FolkOn>内置族裔</RR_FolkOn>
   <RR_VitalModel>生命值模式</RR_VitalModel>
@@ -74,8 +74,8 @@
   <RR_StrikeDps>该攻击预计每秒伤害 · {0}</RR_StrikeDps>
   <RR_AncestryShare>D&amp;D 族裔概率</RR_AncestryShare>
   <RR_AdventurerAncestries>为新生成的职业者强制抽取 D&amp;D 族裔（5% 保留人类）</RR_AdventurerAncestries>
-  <RR_FolkFactions>为派系生成族裔</RR_FolkFactions>
-  <RR_FolkTip>滑块影响普通派系中符合条件的成年基准人。职业者选项对剩余基准人另行抽取。奇幻派系优先使用本族。</RR_FolkTip>
+  <RR_FolkFactions>为原版与其他模组派系生成族裔</RR_FolkFactions>
+  <RR_FolkTip>只影响原版和其他模组的成年基准人。职业者可另抽一次。四个内置组织各自使用固定的族裔权重。</RR_FolkTip>
   <RR_VanillaGift>被动与原属性相乘。被动和武技都无需职业。</RR_VanillaGift>
   <RR_PassiveGift>血统已生效 · 主动能力见武技栏</RR_PassiveGift>
   <RR_XenoAuto>根据威胁、伤势或移动状态发动。通常在6 / 9 / 12格内触发，骠骑种为14 / 20 / 26格。</RR_XenoAuto>
@@ -101,4 +101,31 @@
   <RR_XenoHighmateEffect>为自身和6格内可见的友军提供8点临时生命，持续10秒。不会造成伤害。</RR_XenoHighmateEffect>
   <RR_XenoStarjackPower>惯性推进</RR_XenoStarjackPower>
   <RR_XenoStarjackEffect>移动速度提高60%，获得8点临时生命，持续6秒。</RR_XenoStarjackEffect>
+  <RR_BeforeLanding>开局确认后，生命模型和基础属性生成方式将随存档锁定。初始徽章只在落地时发放一次。</RR_BeforeLanding>
+  <RR_BodyHint>活力提高身体部位的生命值。受伤和肢体缺失仍会影响行动。</RR_BodyHint>
+  <RR_ResistHint>保留原版部位生命值。活力降低受到的伤害。</RR_ResistHint>
+  <RR_BaseRoll>基础属性生成</RR_BaseRoll>
+  <RR_DropLowest>4d6 去最低</RR_DropLowest>
+  <RR_SetupEdit>开局属性调整</RR_SetupEdit>
+  <RR_LockedRule>开局已锁定</RR_LockedRule>
+  <RR_AdjustLater>经验、袭击难度和敌方法术限制可在游戏中调整。</RR_AdjustLater>
+  <RR_ClassPrice>职业额外点数系数</RR_ClassPrice>
+  <RR_RaidExample>每 20 名合格新兵中约有 {0} 名职业者。</RR_RaidExample>
+  <RR_RaidHint>系数越高，同样预算能派出的职业者越少。系数为 0% 时只计身体和族裔点数。0 环仅允许戏法。极端设置会增加战利品和性能负担。</RR_RaidHint>
+  <RR_AdvancedRaid>高级袭击设置与法术禁用   ·   已禁用 {0} 项</RR_AdvancedRaid>
+  <RR_RaidSearch>搜索</RR_RaidSearch>
+  <RR_RaidTeam>袭击构成</RR_RaidTeam>
+  <RR_BanSpells>禁用敌方法术</RR_BanSpells>
+  <RR_SkipFactions>排除派系</RR_SkipFactions>
+  <RR_FixedRaid>目标等级</RR_FixedRaid>
+  <RR_ScaledRaid>随防守方等级调整</RR_ScaledRaid>
+  <RR_MixedPool>均衡队伍</RR_MixedPool>
+  <RR_MagicPool>仅全施法职业</RR_MagicPool>
+  <RR_Camps>允许职业者匪徒营地</RR_Camps>
+  <RR_PoolHint>职业相对权重，0 表示排除，至少保留一个职业。预算不足时可能降低等级，或保留原版袭击队伍。</RR_PoolHint>
+  <RR_AnySchool>全部学派</RR_AnySchool>
+  <RR_AnyRank>全部环级</RR_AnyRank>
+  <RR_OnlyBans>只显示已禁用</RR_OnlyBans>
+  <RR_ClearBan>清空禁用列表</RR_ClearBan>
+  <RR_SkipHint>勾选的派系保留原有种族构成。其他派系也只会替换新生成且没有特殊限制的成年基准人。</RR_SkipHint>
 </LanguageData>

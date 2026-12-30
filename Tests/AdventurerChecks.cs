@@ -87,7 +87,7 @@ public sealed partial class OriginComp
             var group=AccessTools.Method(typeof(IncidentParmsUtility),"GetDefaultPawnGroupMakerParms");
             var generate=AccessTools.Method(typeof(IncidentWorker_Raid),"TryGenerateRaidInfo");
             var rules=RimDndMod.Settings;
-            int saved=rules.raiderFrequency;
+            int saved=rules.raidShare;
             int rejected=0,unexpected=0,ordinary=0,total=0,errors=0;
             bool control=GenCommandLine.CommandLineArgPassed("rrraidbaseline");
             try{
@@ -95,7 +95,7 @@ public sealed partial class OriginComp
                 observer.Patch(generate,postfix:new HarmonyMethod(typeof(RaidObservation),nameof(Result)){priority=Priority.Last});
                 log($"Small raid sweep CE={ExtendedArmor.Enabled} control={control} faction={pirates.def.defName}");
                 (bool passed,bool nativeEmpty,int count) Attempt(int seed,int points,int frequency){
-                    rules.raiderFrequency=frequency;
+                    rules.raidShare=frequency;
                     var old=map.mapPawns.AllPawnsSpawned.Select(p=>p.thingIDNumber).ToHashSet();
                     budget=-1;generated=-2;generatedClasses=0;
                     incident=new IncidentParms{
@@ -106,13 +106,13 @@ public sealed partial class OriginComp
                     var arrivals=map.mapPawns.AllPawnsSpawned.Where(p=>!old.Contains(p.thingIDNumber)).ToList();
                     var added=arrivals.Where(p=>p.Faction==pirates).ToList();
                     var special=added.Where(p=>p.GetComp<OriginComp>()?.Active==true).ToList();
-                    log($"Raid seed={seed} request={points} frequency={rules.raiderFrequency} resolved={incident.points} " +
+                    log($"Raid seed={seed} request={points} frequency={rules.raidShare} resolved={incident.points} " +
                         $"budget={budget} generated={generated} classified={generatedClasses} success={success} " +
                         $"arrivals={arrivals.Count} pirates={added.Count} specialists={special.Count} " +
                         $"faction={incident.faction?.def.defName} mode={incident.raidArrivalMode?.defName} " +
                         $"age={incident.raidAgeRestriction?.defName} " +
                         string.Join(",",special.Select(p=>p.thingIDNumber+"/"+p.GetComp<OriginComp>().ClassLabel)));
-                    if(special.Count!=0 || generatedClasses>0)unexpected++;
+                    if(frequency==0 && (special.Count!=0 || generatedClasses>0))unexpected++;
                     bool full=incident.faction==pirates && incident.points==points && budget==points;
                     foreach(var p in arrivals)if(p.Spawned)p.Destroy();
                     return (full && success && generated>0 && added.Count==generated,
@@ -120,7 +120,7 @@ public sealed partial class OriginComp
                 }
                 for(int i=0;i<56;i++){
                     int seed=50500+i, points=i<48?175:i<52?350:1250;
-                    var trial=Attempt(seed,points,control || points==1250?0:3);
+                    var trial=Attempt(seed,points,control?0:100);
                     total+=trial.count;
                     if(trial.passed){ordinary++;continue;}
                     // Some native 175-point rolls produce an empty combat group.
@@ -136,12 +136,12 @@ public sealed partial class OriginComp
                     }
                 }
                 log($"Small raid totals ordinary={ordinary} matchedNativeRejections={rejected} errors={errors} classified={unexpected} pirates={total}");
-                check(unexpected==0,"No generated specialist in a small or disabled raid");
+                check(unexpected==0,"No generated specialist when disabled");
                 check(errors==0 && ordinary+rejected==56,"Every group arrived intact or matched a native empty control");
             }finally{
                 observer.Unpatch(group,HarmonyPatchType.Postfix,observer.Id);
                 observer.Unpatch(generate,HarmonyPatchType.Postfix,observer.Id);
-                rules.raiderFrequency=saved;
+                rules.raidShare=saved;
                 incident=null;
             }
         }
@@ -175,13 +175,13 @@ public sealed partial class OriginComp
                 return success && added.Count>0 && added.All(p=>p.GetComp<OriginComp>()?.Active!=true);
             }
             var rules=RimDndMod.Settings;
-            int saved=rules.raiderFrequency;
+            int saved=rules.raidShare;
             try{
-                rules.raiderFrequency=3;
-                check(OrdinaryRaid(175,50500),"First small pirate raid stays ordinary at maximum frequency");
-                rules.raiderFrequency=0;
+                rules.raidShare=0;
+                check(OrdinaryRaid(175,50500),"Off leaves first small pirate raid ordinary");
+                rules.raidShare=0;
                 check(OrdinaryRaid(1250,50552),"Off leaves a large pirate raid ordinary");
-            }finally{rules.raiderFrequency=saved;}
+            }finally{rules.raidShare=saved;}
             check(new RaidLevels(Array.Empty<int>()).leader==1 &&
                 new RaidLevels(new[]{20,10,6,2,0}).party==12,"Unclassed baseline and strongest three");
             var oldBuild=build;
@@ -205,7 +205,7 @@ public sealed partial class OriginComp
                 float power=p.kindDef.combatPower;
                 return RaidLevels.Cost(power,rank,p.GetComp<OriginComp>().Build.ClassAt(1));
             });
-            check(spent>0 && spent<=limits.Reserve(parms.points,saved)+.01f,"Class upgrades fit the standard raid reserve");
+            check(spent>0 && spent<=parms.points-arrivals.Sum(p=>p.kindDef.combatPower)+.01f,"Bodies and training fit the real budget");
             var crew=arrivals.Select(p=>p.GetComp<OriginComp>()).Where(p=>p?.HostileAdventurer==true).ToList();
             log("Roster · "+string.Join(", ",crew.Select(c=>c.ClassLabel)));
             check(Find.LetterStack.LettersListForReading.OfType<ChoiceLetter>().Any(l=>
@@ -219,8 +219,14 @@ public sealed partial class OriginComp
                 epic.Select(n=>n.pawn).Distinct().Count()==4 && epic.Select(n=>n.path).Distinct().Count()==4,
                 "Same raiders scale with the colony and fill distinct roles");
             check(AdventurerParty.Plan(arrivals,5,limits,9).Count==0,"Cannot overspend on a single elite");
-            check(crew.Max(c=>c.Build.Level)==16 && crew.Count(c=>c.Build.Level>limits.party)<=1,
-                "Veteran leader and allies respect local levels");
+            float spare=parms.points-arrivals.Sum(p=>p.kindDef.combatPower)-spent;
+            bool affordable=crew.Any(c=>{
+                float power=c.Caster.kindDef.combatPower;
+                var path=c.Build.ClassAt(1);
+                return RaidLevels.Cost(power,16,path)-RaidLevels.Cost(power,c.Build.Level,path)<=spare+.001f;
+            });
+            check(crew.Max(c=>c.Build.Level)<=16 && crew.Count(c=>c.Build.Level>limits.party)<=1 &&
+                (!affordable || crew.Max(c=>c.Build.Level)==16),"Veteran leader when affordable and allies respect local levels");
             check(crew.Select(c=>AdventurerParty.Role(c.Build.ClassAt(1))).Distinct().Count()>=3 &&
                 crew.Any(c=>AdventurerParty.Role(c.Build.ClassAt(1))==1),"Large raid mixes roles and support");
             check(crew.Where(c=>AdventurerParty.Role(c.Build.ClassAt(1))==0)

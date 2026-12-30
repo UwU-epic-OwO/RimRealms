@@ -12,7 +12,32 @@ namespace RimDND;
 // are selected later, after RimWorld has assembled the combat group.
 public sealed class FolkCommunity : DefModExtension
 {
-    public string people;
+    public sealed class Resident {
+        public string family;
+        public int weight;
+    }
+    public List<Resident> population=new();
+    public List<string> sites=new();
+
+    internal XenotypeDef Draw(bool combat,float roll,XenotypeDef fallback){
+        var legal=new List<(int weight,XenotypeDef[] choices)>();
+        int total=0;
+        foreach(var entry in population){
+            if(entry.weight<=0)continue;
+            var choices=entry.family=="Human"?new[]{fallback}:AncestryGeneration.Families
+                .FirstOrDefault(f=>f.native.defName=="RR_"+entry.family)?.Residents(RimDndMod.Settings)
+                .Where(x=>!combat || x.canGenerateAsCombatant).ToArray();
+            if(choices==null || choices.Length==0)continue;
+            legal.Add((entry.weight,choices));
+            total+=entry.weight;
+        }
+        float position=roll*total;
+        foreach(var (weight,choices) in legal){
+            if(position<weight)return choices[Math.Min(choices.Length-1,(int)(position/weight*choices.Length))];
+            position-=weight;
+        }
+        return fallback;
+    }
 }
 
 [StaticConstructorOnStartup]
@@ -87,31 +112,32 @@ internal static class AncestryGeneration
     internal static XenotypeDef[] Pool(PawnGenerationRequest request)=>Groups(request).SelectMany(x=>x).ToArray();
 
     internal static XenotypeDef Frontier(string people){
-        if(!ModsConfig.BiotechActive || !SetupControls.NativeLineages || !RimDndMod.Settings.ancestryFactions)return null;
+        if(!ModsConfig.BiotechActive || !SetupControls.NativeLineages)return null;
         return Families.FirstOrDefault(f=>f.native.defName=="RR_"+people)?.Residents(RimDndMod.Settings)
             .Where(x=>x.canGenerateAsCombatant).RandomElementWithFallback();
     }
-    internal static string Community(Faction f)=>f?.def.GetModExtension<FolkCommunity>()?.people;
+    internal static FolkCommunity Community(Faction f)=>f?.def.GetModExtension<FolkCommunity>();
+    static bool Participates(Faction f)=>f!=null && (Community(f)!=null ||
+        RimDndMod.Settings.ancestryFactions && !RimDndMod.Settings.excludedFactions.Contains(f.def.defName));
     // Resolve combat candidates before vanilla reads Cost. A later gene swap
     // would let a whole band of giants through at the price of baseliners.
-    static void PriceCombatOptions(PawnGroupMakerParms __0,float __4,List<PawnGenOptionWithXenotype> __6,
+    static void PriceCombatOptions(PawnGroupMakerParms __0,float __3,float __4,float? __5,List<PawnGenOptionWithXenotype> __6,
         List<PawnGenOptionWithXenotype> __result){
         if(__6==null || __0?.groupKind!=PawnGroupKindDefOf.Combat || __0.raidAgeRestriction!=null ||
             __0.faction is not {IsPlayer:false} faction || !SetupControls.NativeLineages ||
-            !RimDndMod.Settings.ancestryFactions)return;
+            !Participates(faction))return;
+        float cap=__5??PawnGroupMakerUtility.MaxPawnCost(faction,__3,__0.raidStrategy,__0.groupKind);
         for(int i=__result.Count-1;i>=0;i--){
             var entry=__result[i];
             var kind=entry.Option.kind;
             if(entry.Xenotype!=XenotypeDefOf.Baseliner ||
                 (kind.pawnGroupDevelopmentStage??DevelopmentalStage.Adult)!=DevelopmentalStage.Adult)continue;
             var request=new PawnGenerationRequest(kind,faction,mustBeCapableOfViolence:true);
-            if(!Eligible(request,entry.Xenotype))continue;
+            if(!Unrestricted(request,entry.Xenotype))continue;
             var chosen=Pick(request,entry.Xenotype,Rand.Value);
             if(chosen==entry.Xenotype)continue;
             var priced=new PawnGenOptionWithXenotype(entry.Option,chosen,entry.SelectionWeight);
-            if(priced.Cost<=__4)__result[i]=priced;
-            // A minimum-size raid must still be able to field one ordinary pawn.
-            else if(__6.Count>0 || __result.Count>1)__result.RemoveAt(i);
+            if(priced.Cost<=__4 && priced.Cost<=cap)__result[i]=priced;
         }
     }
     // Vanilla passes the group's random draw as a forced xenotype. Allow it
@@ -120,7 +146,7 @@ internal static class AncestryGeneration
     [ThreadStatic] static (Faction faction,PawnKindDef kind,bool priced) groupDraw;
     static void GroupChoices(PawnGroupMakerParms __2,ref IEnumerable<PawnGenOptionWithXenotype> __result){
         if(__result!=null && __2?.faction is {IsPlayer:false} && __2.raidAgeRestriction==null &&
-            SetupControls.NativeLineages && RimDndMod.Settings.ancestryFactions)
+            SetupControls.NativeLineages && Participates(__2.faction))
             __result=ScopedDraws(__2.faction,__result,__2.groupKind==PawnGroupKindDefOf.Combat);
     }
     static IEnumerable<PawnGenOptionWithXenotype> ScopedDraws(Faction faction,IEnumerable<PawnGenOptionWithXenotype> draws,bool priced){
@@ -133,7 +159,7 @@ internal static class AncestryGeneration
         }
     }
     static bool Unrestricted(PawnGenerationRequest request,XenotypeDef original){
-        if(!SetupControls.NativeLineages || original!=XenotypeDefOf.Baseliner || RimDndMod.Settings?.ancestryFactions!=true ||
+        if(!SetupControls.NativeLineages || original!=XenotypeDefOf.Baseliner || !Participates(request.Faction) ||
             request.Context!=PawnGenerationContext.NonPlayer || request.Faction==null || request.Faction.IsPlayer ||
             request.KindDef?.race!=ThingDefOf.Human || !request.KindDef.useFactionXenotypes ||
             request.KindDef.xenotypeSet!=null || request.ForcedCustomXenotype!=null ||
@@ -144,14 +170,10 @@ internal static class AncestryGeneration
             request.AllowedDevelopmentalStages!=DevelopmentalStage.Adult || request.FixedBiologicalAge<13)return false;
         return true;
     }
-    static bool Eligible(PawnGenerationRequest request,XenotypeDef original){
-        if(!Unrestricted(request,original))return false;
-        return Community(request.Faction)!=null || request.Faction.def.defName is "Pirate" or "OutlanderCivil" or "OutlanderRough" or
-            "TribeCivil" or "TribeRough" or "TribeSavage";
-    }
 
     static XenotypeDef Pick(PawnGenerationRequest request,XenotypeDef original,float roll){
-        if(Community(request.Faction) is string familyName)return Frontier(familyName)??original;
+        if(Community(request.Faction) is {} org)
+            return org.Draw(request.MustBeCapableOfViolence || request.KindDef.isFighter,roll,original);
         float share=RimDndMod.Settings.ancestryPercent/100f;
         var choice=Draw(Groups(request),roll,share);
         if(choice==null)return original;
@@ -186,7 +208,11 @@ internal static class AncestryGeneration
             p.genes.Xenotype!=XenotypeDefOf.Baseliner || p.genes.UniqueXenotype || p.genes.hybrid ||
             p.genes.Xenogenes.Count!=0 || c.familyOrigins?.Count>0)return null;
         Rand.PushState(Gen.HashCombineInt(p.thingIDNumber,463267));
-        try{return Specialist(Rand.Value);}
+        try{
+            var choice=Specialist(Rand.Value);
+            return choice==null || p.Faction.def.xenotypeSet?.Contains(choice)==true ||
+                p.Faction.ideos?.PrimaryIdeo?.memes?.Any(m=>m.xenotypeSet?.Contains(choice)==true)==true?null:choice;
+        }
         finally{Rand.PopState();}
     }
     internal static void Specialize(OriginComp c,Pawn p,bool raidArrival){
@@ -199,10 +225,10 @@ internal static class AncestryGeneration
         c.Invalidate();
     }
     internal static XenotypeDef Choose(PawnGenerationRequest request,XenotypeDef original,float roll)=>
-        Eligible(request,original)?Pick(request,original,roll):original;
+        Unrestricted(request,original)?Pick(request,original,roll):original;
 
     static void AfterChoice(PawnGenerationRequest __0,ref XenotypeDef __result){
         if(groupDraw.priced && groupDraw.faction==__0.Faction && groupDraw.kind==__0.KindDef && __0.ForcedXenotype!=null)return;
-        if(Eligible(__0,__result))__result=Pick(__0,__result,Rand.Value);
+        if(Unrestricted(__0,__result))__result=Pick(__0,__result,Rand.Value);
     }
 }

@@ -67,6 +67,7 @@ foreach($file in Get-ChildItem "$root/Source" -Recurse -Filter '*.cs'){
 }
 "PASS $($direct.Count) literal translation references"
 $rules=Get-Content "$root/Source/Core/SetupRules.cs" -Raw -Encoding utf8
+$rules+="`n"+(Get-Content "$root/Source/UI/RaidSettings.cs" -Raw -Encoding utf8)
 $helpKeys=[regex]::Matches($rules,'RRHelp_\w+').Value | Sort-Object -Unique
 foreach($key in $helpKeys){
     if(!$english.ContainsKey("Keyed.$key")){throw "Missing settings help for $key"}

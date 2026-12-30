@@ -1,3 +1,7 @@
+## Save and setup policy
+
+For 0.7 development, support saves from the released 0.6.2 build. Do not preserve or migrate unpublished development formats, definitions or settings. Put colony-wide choices that matter from the start at the front of Quick Start and identify what locks at landing.
+
 ## Core edits
 
 Before changing Core, read [Core architecture](Design/CoreArchitecture.md) and the [gameplay regression checklist](Design/GameplayReview.md). Follow the folder ownership, shared rules and relevant checks. Record remaining gaps honestly.

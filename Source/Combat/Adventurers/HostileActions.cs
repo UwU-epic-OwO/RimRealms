@@ -10,7 +10,10 @@ public sealed partial class OriginComp
 {
     int nextAdventurerDecision,preparedRaidCap=-1;
     // A new kit must also reach already spawned hostile specialists after load.
-    static int RaidKitRevision=>70+EnemyTuning.SpellCap;
+    // Rebuild after load, allegiance changes and policy edits even at the same rank.
+    System.Collections.Generic.HashSet<string> preparedBans;
+    int RaidKitCap=>GuildAlly?9:EnemyTuning.SpellCap;
+    System.Collections.Generic.HashSet<string> RaidBans=>GuildAlly?null:RimDndMod.Settings.bannedSpells;
 
     // Explicit lists only. Unlocking a page, including through an ancestry or
     // Magical Secrets, never grants the combat AI permission to use it.
@@ -28,8 +31,10 @@ public sealed partial class OriginComp
         C.Sorcerer=>sorceryKit,C.Warlock=>pactKit,C.Paladin=>knightKit,C.Ranger=>rangerKit,C.Fighter or C.Rogue=>thirdKit,
         _=>Array.Empty<string>()
     };
+    internal static bool InRaidKit(string id)=>AdventurerParty.Paths.Any(path=>RaidKit(path).Contains(id));
     internal void PrepareAdventurer(C path){
-        preparedRaidCap=RaidKitRevision;
+        preparedRaidCap=RaidKitCap;
+        preparedBans=RaidBans;
         var kit=RaidKit(path);
         if(kit.Length==0 || kit==thirdKit && ArcaneFighter+ArcaneRogue==0)return;
         UnlockPages(new int[Pages.Length]);
@@ -153,6 +158,8 @@ public sealed partial class OriginComp
         // Vary legal attacks across encounters. A repeatable cantrip at the
         // head of the list must not make every later control spell unreachable.
         int start=(Caster.thingIDNumber+PowerTick/180)%kit.Length;
+        if(kit==thirdKit || kit==mageKit && Build.Level<=2)start=0;
+        if(kit==druidKit && Build.Subclass(C.Druid)=="Stars")start=Array.IndexOf(kit,"guiding");
         for(int n=0;n<kit.Length;n++){
             string id=kit[(start+n)%kit.Length];
             if(id is "revivify" or "shield" or "magicalSilence" or "rebuke" or "hold" || RaidField(id) || RaidHealing(id) || RaidBuff(id) || Blast(id) || RaidSelf(id) || id is "misty" or "haste" or "meteorSwarm")continue;
@@ -169,7 +176,7 @@ public sealed partial class OriginComp
             if(spells?.adventurerCast==true)CancelCast();
             return;
         }
-        if(!CastingSpell && preparedRaidCap!=RaidKitRevision && build.Classes.Count()==1)
+        if(!CastingSpell && (preparedRaidCap!=RaidKitCap || preparedBans!=RaidBans) && build.Classes.Count()==1)
             PrepareAdventurer(build.ClassAt(1));
         if(raidArmorPending && Caster.Spawned)PrepareRaidArmor();
         if(Drinking || CastingSpell || PowerTick<nextAdventurerDecision || !Ready || Caster.stances.stunner.Stunned)return;

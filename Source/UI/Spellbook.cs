@@ -102,14 +102,14 @@ public sealed partial class OriginComp
     internal int NewPages { get{if(toLearn==null)return 0; _=Preparation;return toLearn.Count(id=>!PactPage(id));} }
     internal string BookLabel=>NewPages==0?"Spellbook":$"Spellbook +{NewPages}";
     internal bool AvailablePage(int i)=>(uint)i<Pages.Length && (Initiated(Pages[i].id) || LineageSpell(Pages[i].id) || Active && SpellSources[i]!=0) &&
-        (!HostileAdventurer || Pages[i].rank<=EnemyTuning.SpellCap) && (Pages[i].id!="pwk" || PowerWordAllowed);
+        (!HostileAdventurer || EnemySpellAllowed(Pages[i].id)) && (Pages[i].id!="pwk" || PowerWordAllowed);
     internal bool Learned(int i)=>AvailablePage(i) && (Pages[i].rank==0?Prepared(Pages[i].id):AlwaysReady(i) || toLearn?.Contains(Pages[i].id)!=true);
     internal bool Prepared(string id)
     {
         if(id.Length==4 && id.StartsWith("ray",StringComparison.Ordinal) && char.IsDigit(id[3]))id="ray";
         int index=SpellLists.Index(id);
         if(index<0)return true; // Dismissal, recovery and other non-spell commands.
-        if(HostileAdventurer && Pages[index].rank>EnemyTuning.SpellCap)return false;
+        if(HostileAdventurer && !EnemySpellAllowed(Pages[index].id))return false;
         if(Preparation.Free.Contains(index))return true;
         return Initiated(id) || LineageSpell(id) || PactPage(id) || toLearn?.Contains(id)!=true && unprepared?.Contains(id)!=true;
     }

@@ -4,6 +4,7 @@ using System.Linq;
 using RimWorld;
 using Verse;
 using Verse.AI;
+using Verse.AI.Group;
 
 namespace RimDND;
 
@@ -70,8 +71,18 @@ public sealed partial class FrontierChecks
         if(tick==10)UnityEngine.ScreenCapture.CaptureScreenshot(Path.Combine(Dir,"board.png"));
         if(tick!=15)return;
         Find.WindowStack.WindowOfType<GuildBoard>().Close();
+        bool allied=GenCommandLine.CommandLineArgPassed("rrally");
+        bool friendly=allied || GenCommandLine.CommandLineArgPassed("rrneutral");
+        int goodwill=allied?90:0;
+        if(friendly){
+            foreach(var faction in Find.FactionManager.AllFactionsListForReading.Where(f=>f.def.defName=="RR_IronTusk"))
+                faction.TryAffectGoodwillWith(Faction.OfPlayer,goodwill-faction.PlayerGoodwill,false,false);
+        }
         if(!reload)Check(g.Accept(board) && g.missionGate!=null && g.quest.description.ToString().Contains(g.Silver.ToString()),"Gate and reward");
         var r=g.frontier;
+        if(friendly)Check(r.partner?.PlayerGoodwill==goodwill && !r.partner.HostileTo(Faction.OfPlayer) &&
+            r.partner.RelationKindWith(Faction.OfPlayer)==(allied?FactionRelationKind.Ally:FactionRelationKind.Neutral),
+            "Accepted without changing relations "+goodwill);
         var stair=g.missionGate;
         string State()=>$"{r.seed} {r.lineage} {r.beast} {r.count} {g.Silver} {g.XP} {r.level} {r.completed} {r.partner?.loadID}";
         var path=Path.Combine(Dir,"expedition.txt");
@@ -116,6 +127,9 @@ public sealed partial class FrontierChecks
             Move(actor,map,stair.GetDestinationLocation());
             g.Refresh();
             Check(g.stage==GuildStage.Assault && r.guards.Count==r.count,"Generated defenders "+State());
+            if(friendly)Check(g.site==null && map.Parent.Faction!=r.partner &&
+                r.guards.All(p=>p.Faction==Faction.OfAncientsHostile) && r.partner.PlayerGoodwill==goodwill,
+                "Independent pocket map and local defenders");
             for(int i=0;i<30;i++){
                 int seed=r.seed;r.seed=i;
                 Check(FrontierLayout.Safe(map,r,FrontierLayout.Plan(map,r,false)) && FrontierLayout.Safe(map,r,FrontierLayout.Plan(map,r,true)),"Layout "+i);
@@ -168,11 +182,21 @@ public sealed partial class FrontierChecks
                 }else if(r.Hold){
                     Use("Village");
                     foreach(var guard in r.guards.Skip(1))guard.Kill(null);
+                    // An undrafted actor may wander outside the five-cell hold zone.
+                    actor.drafter.Drafted=true;
+                    actor.drafter.FireAtWill=false;
+                    Walk(r.At(map,0,-9));
                     for(int i=0;i<601;i++)Find.TickManager.DoSingleTick();
-                    if(r.partner!=null)Use("Truce");
+                    LogLine($"Village {r.HoldStatus}, chief downed={r.guards.First().Downed}, actor={actor.Position}");
+                    if(r.partner!=null && !friendly){
+                        var lord=r.guards.First().GetLord();
+                        Use("Truce");
+                        Check(!r.guards.First().Spawned && lord?.ownedPawns.Contains(r.guards.First())!=true,
+                            "Truce releases the warlord from map defense");
+                    }
                     else{
                         Use("Challenge");
-                        r.guards.First().Kill(null);
+                        r.guards.First().Kill(new DamageInfo(DamageDefOf.Blunt,999,2,-1,actor));
                         g.Refresh();
                     }
                     Use("Standard");
@@ -187,6 +211,7 @@ public sealed partial class FrontierChecks
                     Move(actor,home,stair.Position);
                     g.Refresh();
                     Check(g.stage==GuildStage.Claim && g.Pay(board,"Silver") && !g.Pay(board,"Silver"),"Paid once");
+                    if(friendly)Check(r.partner.PlayerGoodwill==goodwill,"Goodwill after combat and payment "+r.partner.PlayerGoodwill);
                     return;
                 }
             }

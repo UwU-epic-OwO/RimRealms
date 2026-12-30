@@ -19,7 +19,7 @@ public sealed partial class OriginComp
         bool encounters=colony.bestiaryEncounters;
         bool violence=difficulty.allowViolentQuests,enabled=rules.monsterSites;
         var choices=rules.monsterChoices;
-        int frequency=rules.raiderFrequency;
+        bool camps=rules.outlawCamps;
         bool pirates=GenCommandLine.CommandLineArgPassed("rrcamp");
         Slate Fresh(){
             var test=new Slate();
@@ -30,7 +30,7 @@ public sealed partial class OriginComp
         try{
             var slate=Fresh();
             rules.monsterChoices=Bestiary.Entries.ToDictionary(e=>e.defName,e=>pirates || dungeon && e.concept!="Mimic"?2:1);
-            rules.raiderFrequency=pirates?2:0;
+            rules.outlawCamps=pirates;
             difficulty.allowViolentQuests=true;
             rules.monsterSites=true;
             colony.bestiaryEncounters=false;
@@ -86,7 +86,7 @@ public sealed partial class OriginComp
             check(timer.State!=QuestPartState.Enabled,"Map generation cancels expiry");
         }finally{
             rules.monsterChoices=choices;
-            rules.raiderFrequency=frequency;
+            rules.outlawCamps=camps;
             rules.monsterSites=enabled;
             colony.bestiaryEncounters=encounters;
             difficulty.allowViolentQuests=violence;

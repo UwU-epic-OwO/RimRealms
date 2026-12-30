@@ -33,10 +33,10 @@
   <RR_OtherRate>Other ranged weapons</RR_OtherRate>
   <RR_SpeedNote>Share of aim and recovery time reductions applied to each weapon type.</RR_SpeedNote>
   <RR_WorldMode>Attribute effects</RR_WorldMode>
-  <RR_Enemies>Adventurer raiders</RR_Enemies>
+  <RR_Enemies>Classed raider share</RR_Enemies>
   <RR_Power>Enemy level</RR_Power>
   <RR_Aggression>Enemy ability use</RR_Aggression>
-  <RR_SpellLimit>Enemy spell limit</RR_SpellLimit>
+  <RR_SpellLimit>Enemy spell rank limit</RR_SpellLimit>
   <RR_BeastsOn>Bestiary encounters</RR_BeastsOn>
   <RR_FolkOn>Native ancestries</RR_FolkOn>
   <RR_VitalModel>Vitality model</RR_VitalModel>
@@ -74,8 +74,8 @@
   <RR_StrikeDps>Estimated damage per second for this attack · {0}</RR_StrikeDps>
   <RR_AncestryShare>D&amp;D ancestry chance</RR_AncestryShare>
   <RR_AdventurerAncestries>Roll D&amp;D ancestry for new classed NPCs (5% stay human)</RR_AdventurerAncestries>
-  <RR_FolkFactions>Include ancestries in factions</RR_FolkFactions>
-  <RR_FolkTip>The slider applies to eligible adult baseliners in ordinary factions. The class roll applies separately to remaining baseliners. Fantasy factions favor their own people.</RR_FolkTip>
+  <RR_FolkFactions>Add ancestries to vanilla and mod factions</RR_FolkFactions>
+  <RR_FolkTip>Only unrestricted adult baseliners in vanilla and other mods are eligible. Classed humans may get a second draw. The four RimRealms organizations use their own population tables.</RR_FolkTip>
   <RR_VanillaGift>The passive multiplies the existing stat. Neither gift requires a class.</RR_VanillaGift>
   <RR_PassiveGift>Active lineage · See martial tray</RR_PassiveGift>
   <RR_XenoAuto>Trigger on threats, injury or movement. Usual range 6 / 9 / 12 cells, or 14 / 20 / 26 for hussars.</RR_XenoAuto>
@@ -101,4 +101,31 @@
   <RR_XenoHighmateEffect>Shield visible allies within 6 cells, including yourself, with 8 temporary HP for 10s. Deals no damage.</RR_XenoHighmateEffect>
   <RR_XenoStarjackPower>Inertial burst</RR_XenoStarjackPower>
   <RR_XenoStarjackEffect>Move 60% faster and gain 8 temporary HP for 6s.</RR_XenoStarjackEffect>
+  <RR_BeforeLanding>Choose before landing. Vitality and base rolls are fixed for this colony. Starting badges are issued once.</RR_BeforeLanding>
+  <RR_BodyHint>Vitality increases body part health. Injuries and missing parts still matter.</RR_BodyHint>
+  <RR_ResistHint>Keep normal body part health. Vitality reduces incoming damage.</RR_ResistHint>
+  <RR_BaseRoll>Base ability scores</RR_BaseRoll>
+  <RR_DropLowest>4d6, drop lowest</RR_DropLowest>
+  <RR_SetupEdit>Pre-landing edits</RR_SetupEdit>
+  <RR_LockedRule>Locked at landing</RR_LockedRule>
+  <RR_AdjustLater>You can adjust XP, raids and spell access during play.</RR_AdjustLater>
+  <RR_ClassPrice>Class point cost</RR_ClassPrice>
+  <RR_RaidExample>About {0} of 20 eligible fighters get classes.</RR_RaidExample>
+  <RR_RaidHint>Higher costs buy fewer specialists. At 0% cost, levels are free and bodies still cost points. Rank 0 allows cantrips. Extreme settings can increase loot and slow the game.</RR_RaidHint>
+  <RR_AdvancedRaid>Advanced raids and spell bans   ·   {0} banned</RR_AdvancedRaid>
+  <RR_RaidSearch>Search</RR_RaidSearch>
+  <RR_RaidTeam>Raid composition</RR_RaidTeam>
+  <RR_BanSpells>Ban enemy spells</RR_BanSpells>
+  <RR_SkipFactions>Ancestry exclusions</RR_SkipFactions>
+  <RR_FixedRaid>Target level</RR_FixedRaid>
+  <RR_ScaledRaid>Scale with defenders</RR_ScaledRaid>
+  <RR_MixedPool>Balanced party</RR_MixedPool>
+  <RR_MagicPool>Full casters only</RR_MagicPool>
+  <RR_Camps>Allow classed outlaw camps</RR_Camps>
+  <RR_PoolHint>Relative class weights. Zero excludes a class. Keep at least one. If points run short, levels may fall or the original raid may arrive.</RR_PoolHint>
+  <RR_AnySchool>All schools</RR_AnySchool>
+  <RR_AnyRank>All ranks</RR_AnyRank>
+  <RR_OnlyBans>Show banned only</RR_OnlyBans>
+  <RR_ClearBan>Clear bans</RR_ClearBan>
+  <RR_SkipHint>Checked factions keep their own population. Only newly generated human baseliners in other factions can change ancestry.</RR_SkipHint>
 </LanguageData>

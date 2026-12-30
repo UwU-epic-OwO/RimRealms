@@ -1,6 +1,12 @@
 # Milestone 1.5 · Stabilization for 0.7.0
 
-**Phase A proposal for review.** The milestone is on the [roadmap](Frontier.md). No gameplay, settings, saves or release numbers change with this document. Numerical limits below are initial tuning proposals unless marked as existing behavior.
+**Phase A approved. Generation and settings implementation in progress.** See the [roadmap](Frontier.md) and [checks](FrontierChecks.md). Balance targets below are subject to playtesting.
+
+**Save boundary.** Keep 0.6.2 saves usable, including the released expansion flags, vitality and hazard rules. No compatibility work for intermediate development builds. Delete obsolete definitions and temporary formats. Do not populate existing saves with new political groups.
+
+**First launch.** Open Quick Start with the storyteller. Lead with vitality, base rolls, pre-landing editing, global attribute effects and class entry. Vitality and base roll rules lock at landing. Starting badges are issued once. Difficulty, future raid composition and bans remain adjustable per colony. Presets preserve the selected vitality model, ability rolls, world mode, content switches and individual bans.
+
+**Current boundary.** The ordinary direct-assault planner keeps protected entries and chooses an affordable prefix of optional native seats before spawning. Other strategies retain native numbers and may spend spare points. The planner uses trial gear bands. Full item-by-item valuation, optimization across alternative native rosters, performance and multi-seed battle calibration remain Phase C work. The controls and organization changes are development work, not a release.
 
 ## Why this belongs in 0.7
 
@@ -36,7 +42,7 @@ Frontier pressure continues to use the home map at acceptance. Explain this on t
 
 Start from what players want to meet in the world. A political organization explains who trades, who wages war and whose interests a contract serves. Its members can be of any ancestry. A Goblin in a trading house and a Goblin in a warband can both favor scouting while using different equipment.
 
-**Proposed new-world roster for review.** Names are working titles for localized types. Generate individual names and leaders. Keep instance references for diplomacy and contracts. Try one of each where enabled, with the existing Guild as independent broker. Each organization has a distinct purpose even before its longer campaign is built.
+**New-world roster.** Generate individual names and leaders. Keep instance references for diplomacy and contracts. Try one of each where enabled, with the existing Guild as independent broker. Each organization has a distinct purpose even before its longer campaign is built.
 
 | Organization | Purpose and initial relations | Supplier tech | Initial weights per 100 eligible members |
 | --- | --- | --- | --- |
@@ -48,9 +54,9 @@ Start from what players want to meet in the world. A political organization expl
 Use the intelligence network and mercenary house as the starting point for Milestone II. Reserve the Radiant Concord and the Hollow Crown for the undead storyline. The Ivory Collegium can remain a contact until it has distinct play. The Silent Communion belongs to III. Avoid adding a world slot just to represent another species.
 
 - Give each organization its own traders, legal combat kinds, source of goods and reasons to negotiate. Its technology determines available tools. No faction-specific class multiplier. Industrial permits guns and modern clothing without guaranteeing them. Higher technology remains available to appropriate future suppliers.
-- Replace the eleven single-ancestry entries in new-world defaults and the normal picker. Keep old definitions, names, settlements, goodwill, saved references and ongoing missions intact. Do not merge two saved factions or silently create successors.
+- Replace the eleven single-ancestry entries in new-world defaults and the normal picker. Remove the unpublished definitions. Keep released faction references and goodwill intact.
 - Goblin Warrens, Kobold Mine and Orc Stronghold describe places. A warband can own several sites. Other sites can belong to local bands. Bind the real partner, owner and equipment supplier once. A truce affects only that partner. Without a partner keep a non-diplomatic objective. Never infer diplomacy from a guard's species.
-- Proposed DLC behavior: keep these political groups usable with human members without Biotech, hide genetic switches and population editing, and preserve non-genetic missions. Keep the legacy species-only definitions out of new worlds. Confirm this change from the earlier no-Biotech picker policy at review.
+- Keep these political groups usable with human members without Biotech, hide genetic switches and population editing, and preserve non-genetic missions. Hide genetics controls without Biotech.
 
 ## A3. Ancestry and individual preferences
 
@@ -88,7 +94,7 @@ Ask which experience the player wants. A few strong specialists, an entire train
 | Classed raiders | 0–100%, default 20% | Share of eligible combatants in the final ordinary raid. 0% adds none. 100% classes every eligible member. No mandatory ordinary filler. |
 | Class cost | 0–200%, default 100% | Percentage of incremental class-package threat charged to the raid. 100% pays the estimate once. 200% buys fewer upgraded bodies. 0% leaves the native body price unchanged at every level. |
 
-Retain the separate level target and AI activity controls. They affect actual power. The cost slider only changes what the director pays. Preserve old shares 0, 1/10, 1/5, 1/2, 1/3 by meaning, keeping one-third exact until edited. Treat missing cost as 100%. Never reinterpret saved enum 4 as 4%. Show a custom preset when settings diverge. New settings apply to future groups only.
+Retain the separate level target and AI activity controls. They affect actual power. The cost slider only changes what the director pays. Use a new percentage key and default to 20% share and 100% cost. Show a custom preset when settings diverge. New settings apply to future groups only.
 
 ### Ordinary raids
 
@@ -151,10 +157,10 @@ Keep [the existing checks](FrontierChecks.md) and add independent generation, ki
 - Compare identical initial saves, random seeds, faction, strategy and arrival mode. Retain the full native result as control. For immediate edge-walking pirate raids at 1,250 points, inspect seeds 75 and 82 and the 750-point control. A legal control must never become an empty raid because of upgrades. A naturally empty control is recorded separately.
 - Exercise 175, 350, 399, 400, 750, 1,250, 3,000 and 6,000 points. Include class shares 0/1/20/33/50/99/100% crossed with cost 0/50/100/200%, no or mixed defenders, a downed leader, specialists with restricted bodies, expensive single units, sieges, drop pods and fixed quest rosters. Check selected and delivered numbers, individual bounds, group totals, resource use and fallback reasons independently of the production cost calculation.
 - Check 0%, 20% and 100% ordinary ancestry with and without the extra class draw. Separate new, reused, restricted, unknown, drawn, selected and actually changed pawns. Audit both authored organizations and mixed mod factions. No duplicate provider odds or conversion on reload.
-- Compare base game, Biotech, all DLC, CE, Medieval Overhaul, both together, HAR and overlapping providers. Include the legal leather hat, local guards with and without industrial suppliers, no gear upgrades, old 0.6.2 saves and development saves with active missions. Check the English and Simplified Chinese settings, board, stat reports and guides.
+- Compare base game, Biotech, all DLC, CE, Medieval Overhaul, both together, HAR and overlapping providers. Include the legal leather hat, local guards with and without industrial suppliers, no gear upgrades, old 0.6.2 saves and round trips of current saves with active missions. Check the English and Simplified Chinese settings, board, stat reports and guides.
 - Run the Eldritch Knight signature opener independently of raid generation. Keep the expected Magic Missile in its original fixture. Test higher-priority threats separately. Verify displayed Hussar aiming bonuses with automatic and semi-automatic weapon scaling. Repeat the war council with player direction and retreat options. Compare casualties, duration, resource use, loot and performance across seeds. Generation tests alone cannot establish parity.
 
-- Verify that every population table sums to 100. Compare its draws at both extremes of the external-faction slider. Test a Ratkin leader with human mercenaries, mixed world pawns and a locked human quest target. Check migration of an existing Orc truce and two different Goblin settlements.
+- Verify that every population table sums to 100. Compare its draws at both extremes of the external-faction slider. Test a Ratkin leader with human mercenaries, mixed world pawns and a locked human quest target. Check that a truce changes only the actual Iron Tusk partner.
 - Test all ten rank limits, per-spell bans without changing rank, a reaction, a pre-buff, resurrection, an upcast, an interrupted warmup, allegiance changes and save reload. Compare a paid elite team with the zero-cost all-wizard scenario. Check both real-time performance and loot inflation before tuning presets.
 
-**Review before Phase B.** Confirm the organization roster and technology, non-Biotech political groups, new-world defaults, cost range and the optional fixed-level and caster-pool overrides. Keep the requested independent sliders, exact endpoints and spell controls. Phase C calibrates intermediate prices.
+**Phase C** calibrates intermediate prices against delivered equipment, loot and actual fights.
