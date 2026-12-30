@@ -8,6 +8,16 @@
        SkywyrmProperties gives the wild race its own behavior. -->
   <ThingDef Name="RRWildBase" ParentName="AnimalThingBase">
     <defName>RimRealms_WildSkywyrm</defName>
+    <!-- Giddy-Up derives one height from the raised wing in the east sprite.
+         Seat the rider between the wings, behind the neck in each view. -->
+    <modExtensions>
+      <li MayRequire="MemeGoddess.GiddyUp" Class="GiddyUp.DrawingOffset">
+        <northOffset>(0, 0, -1.02)</northOffset>
+        <southOffset>(0, 0, -0.53)</southOffset>
+        <eastOffset>(-0.12, 0, -0.35)</eastOffset>
+        <westOffset>(0.12, 0, -0.35)</westOffset>
+      </li>
+    </modExtensions>
     <label>skywyrm</label>
     <description>A sapphire-scaled dragon with swept golden horns. Its wings fold tightly against its back as it stalks prey. Behind its breastbone, a breath sac stores the fuel for its fiery breath.\n\nSkywyrms bear live young. A calf becomes a juvenile at one year and reaches maturity at three. An experienced handler can tame a skywyrm and train it to work alongside the colony.</description>
     <statBases>

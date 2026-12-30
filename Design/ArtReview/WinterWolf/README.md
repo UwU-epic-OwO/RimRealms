@@ -12,7 +12,7 @@ RimWorld 1.7.5041, isolated Core quicktest with a local art test mod. These are 
 
 Revision 3 joins a tapered upper lid to the pupil and sweeps the cheek and mane into curved tips. Paired contours vary the ink width. A separate Gaussian blur softens the lower mane stroke and its shadow. Clipped radial washes give the hind leg a warm ivory patch against the cool underside. The detail panel above uses cropped texture pixels. Judge the result on the map first.
 
-Run `pwsh -STA -File Design/ArtReview/WinterWolf/Draw.ps1` from the repository root to regenerate only the three original [pilot textures](Pilot). Production art and definitions remain unchanged.
+Run `pwsh -STA -File Design/ArtReview/WinterWolf/Draw.ps1` from the repository root to regenerate only the three [pilot textures](Pilot). These boards predate production integration. The [creature redraw](../Redraw/README.md) uses revision 3 and its three proposed living draw sizes.
 
 ![First pilot and revised proportions at the same zoom in separate colonies](Revision.png)
 

@@ -1,4 +1,5 @@
 # Shared drawing primitives for RimRealms pawn textures.
+$creatureRim=8
 function ColorValue($hex){[Windows.Media.ColorConverter]::ConvertFromString("#$hex")}
 function Paint($tone){
     if(!$tone){return}
@@ -9,7 +10,7 @@ function Paint($tone){
 function Shape($tone,$path,$line='',$weight=2){
     if($outline -and !$tone){return}
     $fill=Paint $tone
-    if($outline){$line=$ink;$weight=8}
+    if($outline){$line=$ink;$weight=$creatureRim}
     $pen=if($line){
         $p=[Windows.Media.Pen]::new((Paint $line),$weight)
         $p.LineJoin='Round';$p.StartLineCap='Round';$p.EndLineCap='Round';$p
@@ -18,7 +19,7 @@ function Shape($tone,$path,$line='',$weight=2){
 }
 function Seam($color,$path,$w=1.8){Shape '' $path $color $w}
 function Oval($tone,$x,$y,$rx,$ry){
-    $pen=if($outline){[Windows.Media.Pen]::new((Paint $ink),8)}
+    $pen=if($outline){[Windows.Media.Pen]::new((Paint $ink),$creatureRim)}
     $ctx.DrawEllipse((Paint $tone),$pen,[Windows.Point]::new($x,$y),$rx,$ry)
 }
 function Ring($x,$y,$w){

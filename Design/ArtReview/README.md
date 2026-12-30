@@ -1,6 +1,6 @@
 # Creature and ancestry art review
 
-**Pilot proposal · awaiting art direction approval.** First redraw the winter wolf to set creature style. Then test skywyrm and displacer beast recognition separately. Start ancestry work with expressive Dragonborn, followed by Elf ears and the Tiefling tail. Review each pilot before expanding production. Keep sketches, assets and captures local to the project. No external AI sharing.
+**Creature redraw complete for review.** See the [new field captures and remaining checks](Redraw/README.md). The [winter wolf study](WinterWolf/README.md) established the rendering direction. The original audit and proposed tests below preserve the starting point. Ancestry work remains separate. Keep sketches, assets and captures local to the project. No external AI sharing.
 
 The sheets below document the old build. The original rankings are visual judgments from two specialist reviews and a coordinator pass. No blind scores exist. The new direction below takes precedence over the old ratings.
 
@@ -97,7 +97,7 @@ From left — Goliath, Orc, Dragonborn, Tiefling and Aasimar. In the full 1280×
 
 ## Asset ownership and reproduction
 
-Paths relative to project root. These 154 PNGs cover the owned directional families and chest. Use vanilla and third-party art only as in-game references.
+Paths relative to project root. These 154 PNGs cover the owned directional families and chest. Use vanilla and third-party art only as in-game references. The following inventory records the original audit. The redraw adds an aberration generator, and the winter wolf's live draw sizes are now 1.15, 1.725 and 2.30.
 
 - [Spirits](../../Textures/Things/RimRealms/Spirits) — 117 files. [SpiritSprites](../../Tools/SpiritSprites.ps1) and [shared drawing](../../Tools/SpriteDrawing.ps1) generate 24 four-way states. Briar and hellhound have bare variants. Seraph, skywyrm and constructnew have leftgone, rightgone and grounded. Earthnew combines l, r and c for fists and core. All 18 legacy views matched their native counterparts by hash, respectively fey, fiend, celestial, dragon, construct and earth. The remaining three aberration views have no generator located. Preserve them separately.
 - Native pawn graphics come from the corresponding [Defs](../../Defs) and [Celestial.cs](../../Source/Spells/Summons/Celestial.cs) handles missing parts and colonist bar framing. Skywyrm also appears in wild, mounted, borrowed and summoned contexts. Check frost and storm tints and 1.3 / 1.95 / 2.6 sizes. Check the rider anchor in [DragonRiding](../../Source/Compatibility/DragonRiding.cs). [FormVisual](../../Source/Spells/Forms/FormVisual.cs) uses adult race graphics, existing vanilla human, wolf and mist parts or spirit aliases. [ImagePaths](../../Source/Spells/Effects/ImagePaths.cs) also resolves spirit art. Preserve simulacrum likeness and provider-owned textures. No need to redraw vanilla horse or megaspider bodies.

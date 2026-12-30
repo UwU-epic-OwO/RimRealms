@@ -142,15 +142,15 @@
     <combatPower>150</combatPower>
     <lifeStages>
       <li>
-        <bodyGraphicData><texPath>Things/RimRealms/Bestiary/WinterWolf</texPath><drawSize>0.90</drawSize></bodyGraphicData>
+        <bodyGraphicData><texPath>Things/RimRealms/Bestiary/WinterWolf</texPath><drawSize>1.15</drawSize></bodyGraphicData>
         <dessicatedBodyGraphicData><texPath>Things/Pawn/Animal/Wolf_Timber/Dessicated_Wolf_Timber</texPath><drawSize>0.90</drawSize></dessicatedBodyGraphicData>
       </li>
       <li>
-        <bodyGraphicData><texPath>Things/RimRealms/Bestiary/WinterWolf</texPath><drawSize>1.35</drawSize></bodyGraphicData>
+        <bodyGraphicData><texPath>Things/RimRealms/Bestiary/WinterWolf</texPath><drawSize>1.725</drawSize></bodyGraphicData>
         <dessicatedBodyGraphicData><texPath>Things/Pawn/Animal/Wolf_Timber/Dessicated_Wolf_Timber</texPath><drawSize>1.35</drawSize></dessicatedBodyGraphicData>
       </li>
       <li>
-        <bodyGraphicData><texPath>Things/RimRealms/Bestiary/WinterWolf</texPath><drawSize>1.80</drawSize></bodyGraphicData>
+        <bodyGraphicData><texPath>Things/RimRealms/Bestiary/WinterWolf</texPath><drawSize>2.30</drawSize></bodyGraphicData>
         <dessicatedBodyGraphicData><texPath>Things/Pawn/Animal/Wolf_Timber/Dessicated_Wolf_Timber</texPath><drawSize>1.80</drawSize></dessicatedBodyGraphicData>
       </li>
     </lifeStages>
