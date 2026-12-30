@@ -59,24 +59,51 @@ public sealed partial class OriginComp
         var defenders=new List<Pawn>();
         Rand.PushState(731);
         try{
-            for(int i=0;i<4;i++){
+            bool squad=formation is "open" or "cover" or "bows" or "marine" or "party";
+            var roles=new[]{C.Fighter,C.Ranger,C.Cleric,C.Wizard};
+            for(int i=0;i<(squad?8:4);i++){
                 var p=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist,Faction.OfPlayer,
                     tile:map.Tile,forceGenerateNewPawn:true,canGeneratePawnRelations:false,allowPregnant:false,
                     mustBeCapableOfViolence:true,fixedBiologicalAge:25,
                     forcedXenotype:ModsConfig.BiotechActive?XenotypeDefOf.Baseliner:null));
                 p.apparel.DestroyAll();
                 p.equipment.DestroyAllEquipment();
-                p.apparel.Wear((Apparel)TrialItem("Apparel_FlakVest"));
-                p.equipment.AddEquipment((ThingWithComps)TrialItem("Gun_AssaultRifle"));
+                bool melee=formation=="party" && i%4==0;
+                string armor=formation switch{"bows"=>"Apparel_PlateArmor","marine"=>"Apparel_PowerArmor",_=>"Apparel_FlakVest"};
+                string weapon=melee?"MeleeWeapon_LongSword":formation switch{"bows"=>"Bow_Great","marine"=>"Gun_ChargeRifle",_=>"Gun_AssaultRifle"};
+                var gun=(ThingWithComps)TrialItem(weapon);
+                var suit=(Apparel)TrialItem(armor);
+                if(formation=="marine"){
+                    foreach(var item in new Thing[]{gun,suit})item.TryGetComp<CompQuality>()?.SetQuality(QualityCategory.Excellent,ArtGenerationContext.Colony);
+                }
+                p.apparel.Wear(suit);
+                p.equipment.AddEquipment(gun);
                 foreach(var skill in new[]{SkillDefOf.Shooting,SkillDefOf.Melee})p.skills.GetSkill(skill).Level=12;
                 var position=formation switch{
+                    _ when squad=>new IntVec3(i%2==0?-7:-12,0,i*2-7),
                     "line"=>new IntVec3(-9,0,i*3-5),
                     "spread"=>new IntVec3(i%2==0?-12:-6,0,i*4-6),
                     _=>throw new ArgumentException(formation)
                 };
                 GenSpawn.Spawn(p,center+position,map);
-                LoadTestMagazine(p.equipment.PrimaryEq.PrimaryVerb);
+                if(squad && formation!="open"){
+                    var bag=TrialItem("Sandbags");
+                    bag.SetFaction(Faction.OfPlayer);
+                    GenSpawn.Spawn(bag,p.Position+IntVec3.East,map);
+                }
+                if(!melee)LoadTestMagazine(p.equipment.PrimaryEq.PrimaryVerb);
                 p.drafter.Drafted=true;
+                if(formation=="party"){
+                    var c=p.GetComp<OriginComp>();
+                    var path=roles[i%4];
+                    var block=c.GeneratedScores();
+                    c.build=AdventurerDraft(path,10,!melee,block?.Scores);
+                    if(block!=null)c.ApplySpent(block);
+                    c.PrepareAdventurer(path);
+                    c.Invalidate();
+                    c.SetDelegate(3);
+                    if(!c.Delegated)throw new InvalidOperationException("Inactive defender "+path);
+                }
                 defenders.Add(p);
             }
         }finally{Rand.PopState();}
@@ -110,6 +137,7 @@ public sealed partial class OriginComp
                 log($"Raider {p.kindDef.defName} {p.genes?.Xenotype?.defName} {comp.ClassLabel} {p.equipment.Primary?.def.defName}");
             }
             var team=records.Keys.Where(c=>c.Active).ToArray();
+            foreach(var p in defenders)records.Add(p.GetComp<OriginComp>(),new());
             int Slots()=>team.Sum(c=>Enumerable.Range(1,9).Sum(c.SlotsLeft));
             int slots=Slots(),first=-1;
             float issued=kits.Values.SelectMany(k=>k).Sum(TrialValue);
@@ -119,7 +147,7 @@ public sealed partial class OriginComp
             Rand.PushState(seed^731);
             try{
                 for(int t=0;t<ticks && attackers.Any(Up) && defenders.Any(Up);t++){
-                    if(t%60==0)foreach(var p in defenders.Where(Up)){
+                    if(formation!="party" && t%60==0)foreach(var p in defenders.Where(Up)){
                         if(p.stances.FullBodyBusy || p.equipment.Primary==null ||
                             p.CurJobDef==JobDefOf.AttackStatic && p.CurJob.targetA.Thing is Pawn current && Up(current))continue;
                         var target=attackers.Where(Up).OrderBy(a=>p.Position.DistanceToSquared(a.Position)).First();
@@ -135,10 +163,15 @@ public sealed partial class OriginComp
             }finally{Rand.PopState();timer.Stop();}
             int elapsed=GenTicks.TicksGame-start;
             if(elapsed==0)throw new InvalidOperationException("No battle ticks");
-            var spells=records.Values.SelectMany(x=>x).Where(id=>!id.StartsWith("!")).ToList();
+            var guards=defenders.SelectMany(p=>records[p.GetComp<OriginComp>()]).Where(id=>!id.StartsWith("!")).ToList();
+            log("Defender spells "+string.Join(" ",guards.GroupBy(x=>x).Select(g=>g.Key+"="+g.Count())));
+            var spells=attackers.SelectMany(p=>records[p.GetComp<OriginComp>()]).Where(id=>!id.StartsWith("!")).ToList();
             log("Spells "+string.Join(" ",spells.GroupBy(x=>x).Select(g=>g.Key+"="+g.Count())));
             var equipment=kits.Values.SelectMany(k=>k).Distinct().Where(t=>!t.Destroyed).ToList();
             float loose=equipment.Where(t=>t.Spawned && t.Map==map).Sum(TrialValue);
+            float Held(bool dead)=>attackers.Where(p=>dead?p.Dead && p.Corpse?.Map==map:p.Downed && !p.Dead && p.Map==map)
+                .SelectMany(TrialGear).Distinct().Where(t=>equipment.Contains(t) && !t.Spawned).Sum(TrialValue);
+            string outcome=attackers.Any(Up)?defenders.Any(Up)?"timeout":"raid":defenders.Any(Up)?"defense":"draw";
             var result=new Dictionary<string,object>{
                 ["points"]=points,["resolved"]=incident.points,["level"]=level,["seed"]=seed,["mode"]=mode,
                 ["formation"]=formation,["population"]=population,["faction"]=factionId,["tech"]=faction.def.techLevel,["ce"]=ExtendedCombat.Enabled,
@@ -147,7 +180,8 @@ public sealed partial class OriginComp
                 ["attackersStanding"]=attackers.Count(Up),["defendersStanding"]=defenders.Count(Up),
                 ["attackersDead"]=attackers.Count(p=>p.Dead),["defendersDead"]=defenders.Count(p=>p.Dead),
                 ["ticks"]=elapsed,["firstLoss"]=first,["msPerTick"]=timer.Elapsed.TotalMilliseconds/elapsed,
-                ["casts"]=spells.Count,["netSlots"]=slots-Slots(),["initialKit"]=before,["issuedKit"]=issued,["looseGear"]=loose
+                ["casts"]=spells.Count,["netSlots"]=slots-Slots(),["initialKit"]=before,["issuedKit"]=issued,["looseGear"]=loose,
+                ["outcome"]=outcome,["guardCasts"]=guards.Count,["downedGear"]=Held(false),["corpseGear"]=Held(true)
             };
             File.WriteAllLines(Path.Combine(dir,"trial.csv"),new[]{string.Join(",",result.Keys),
                 string.Join(",",result.Values.Select(v=>Convert.ToString(v,System.Globalization.CultureInfo.InvariantCulture)))});

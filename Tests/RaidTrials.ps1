@@ -9,7 +9,7 @@ param(
     [ValidateRange(1,20)][int[]]$Levels=@(10),
     [int[]]$Seeds=@(79),
     [ValidateSet('ordinary','mixed','full','casters','wizards')][string[]]$Modes=@('ordinary','mixed','full','casters'),
-    [ValidateSet('line','spread')][string[]]$Formation=@('line'),
+    [ValidateSet('line','spread','open','cover','bows','marine','party')][string[]]$Formation=@('line'),
     [ValidateSet('native','fantasy')][string]$Population='native',
     [ValidatePattern('^[a-zA-Z0-9_]+$')][string]$Faction='Pirate',
     [ValidateRange(60,18000)][int]$Ticks=1800,
