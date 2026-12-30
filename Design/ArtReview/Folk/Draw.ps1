@@ -28,10 +28,9 @@ function Ear {
         Shape 'FFF8F3/D4ABAC' 'M97 135 Q83 131 55 128 Q72 153 101 154' $ink 4
         Shape 'FFF8EF' 'M62 131 L91 135 L92 137Z'
     }else{
-        # Front from (93,132) to (99,153), mirrored about x=128.
-        Shape 'FFFDF9/E9C8C3' 'M96 131 Q90 129 82 132 L56 126 C63 140 80 154 101 155 Q101 147 96 131'
-        Shape $ink 'M95 134 C88 128 74 135 56 124 Q52 122 54 128 C65 146 81 155 97 155 L100 152 C80 150 67 140 60 129 Q71 134 86 134Z'
-        Shape 'BB7D80' 'M94 140 C88 134 76 136 65 132 Q78 144 92 147 Q86 141 94 140'
+        # Close the rim along the temple so the fill cannot mask the head contour.
+        Shape 'FFFDF9/E9C8C3' 'M94 132 C83 130 73 135 56 125 C65 142 82 153 100 153 Q95 142 94 132Z' $ink 4.3
+        Shape 'BB7D80' 'M93 140 C86 134 76 136 65 132 Q78 144 92 147 Q86 141 93 140'
         Shape 'FFF7EF' 'M64 131 Q74 134 86 134 L91 137 Q76 135 64 131'
     }
 }

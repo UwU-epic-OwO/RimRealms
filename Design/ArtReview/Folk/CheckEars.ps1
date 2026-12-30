@@ -9,6 +9,19 @@ foreach($dir in 'south','east','north'){
     $study=[Drawing.Bitmap]::FromFile("$GameDir/Mods/FolkStudy/Textures/FolkStudy/Elf_$dir.png")
     try {
         if($study.Size -ne $reference.Size){throw "Different canvas sizes for $dir"}
+        # Opaque skin alone passes coverage. Check the dark temple edge on both roots.
+        if($dir -eq 'south'){
+            foreach($y in 266..305){
+                foreach($start in 180,306){
+                    $ink=0
+                    for($x=$start;$x -lt $start+26;$x++){
+                        $pixel=$study.GetPixel($x,$y)
+                        if($pixel.A -ge 180 -and $pixel.R -lt 65){$ink++}
+                    }
+                    if($ink -lt 4){throw "Missing front ear outline near x=$start y=$y"}
+                }
+            }
+        }
         $miss=0
         $count=0
         for($x=0;$x -lt $study.Width;$x++){
