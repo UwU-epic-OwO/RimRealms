@@ -67,7 +67,11 @@ public static class FolkAppearance
 
     static void Brim(PawnRenderNode __0, PawnDrawParms __1, ref Vector3 __result)
     {
-        if (__0.apparel?.def.defName == "Apparel_SimpleHelmet" && __1.pawn.story?.headType?.defName is "Study_RR_Orc" or "Study_RR_Goliath" or "Study_RR_OrcF" or "Study_RR_GoliathF")
+        if (__0.apparel?.def.defName != "Apparel_SimpleHelmet")
+            return;
+        if (ForgeLook.Trim.ContainsKey(__1.pawn))
+            __result.z += .115f;
+        else if (__1.pawn.story?.headType?.defName is "Study_RR_Orc" or "Study_RR_Goliath" or "Study_RR_OrcF" or "Study_RR_GoliathF")
             __result.z += .10f;
     }
 

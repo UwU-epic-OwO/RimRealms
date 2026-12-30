@@ -103,8 +103,22 @@ public sealed class FolkStudy : GameComponent
     int frame;
     int startTick;
     IntVec3 center;
+    bool forge;
     void Prepare(Map map)
     {
+        forge = File.Exists(Folder + "/forge.txt");
+        if (forge)
+        {
+            foreach (int i in new[] { 3, 4, 11, 12, 14 }) race[i] = "Dwarf";
+            race[8] = race[13] = "Kobold";
+            race[9] = race[10] = "Goblin";
+            hair[3] = "BriefPonytail";
+            hair[4] = "BriefPonytail";
+            hair[8] = hair[13] = hair[14] = "Bald";
+            hair[9] = "Topdog";
+            hair[10] = "BriefPonytail";
+            hair[12] = "Messy";
+        }
         Find.TickManager.Pause();
         Find.Selector.ClearSelection();
         map.weatherManager.TransitionTo(WeatherDefOf.Clear);
@@ -126,14 +140,14 @@ public sealed class FolkStudy : GameComponent
             else
             {
                 var kind = DefDatabase<XenotypeDef>.GetNamed(race[i] == "Baseliner" ? race[i] : "RR_" + race[i]);
-                var sex = i is 2 or 6 or 8 or 9 or 11 ? Gender.Male : Gender.Female;
-                var a = actors[i] = PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist, Faction.OfPlayer, fixedGender: sex, fixedBiologicalAge: i == 14 ? 8 : 27, forcedXenotype: kind));
+                var sex = (i is 2 or 6 or 8 or 9 or 11 || (forge && i is 12 or 14)) ? Gender.Male : Gender.Female;
+                var a = actors[i] = PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist, Faction.OfPlayer, fixedGender: sex, fixedBiologicalAge: !forge && i == 14 ? 8 : 27, forcedXenotype: kind));
                 a.Name = new NameTriple("Folk", tag, "Study");
                 GenSpawn.Spawn(a, center + IntVec3.East * (i % 5 * 3 - 6) + IntVec3.North * (3 - i / 5 * 3), map, Rot4.South);
                 a.story.hairDef = DefDatabase<HairDef>.GetNamed(hair[i]);
-                a.style.beardDef = i == 11 ? DefDatabase<BeardDef>.GetNamed("Bushy") : BeardDefOf.NoBeard;
+                a.style.beardDef = i == 11 || (forge && i == 14) ? DefDatabase<BeardDef>.GetNamed("Bushy") : BeardDefOf.NoBeard;
                 a.apparel.DestroyAll();
-                if (i != 14)
+                if (forge || i != 14)
                 {
                     a.apparel.Wear((Apparel)ThingMaker.MakeThing(ThingDef.Named("Apparel_CollarShirt"), ThingDefOf.Cloth));
                     if (i == 7)
@@ -156,6 +170,13 @@ public sealed class FolkStudy : GameComponent
                 a.Drawer.tweener.ResetTweenedPosToRoot();
             }
 
+            if (forge && i is 3 or 4 or 11 or 12 or 14)
+            {
+                bool grey = i is 4 or 14;
+                actors[i].story.hairDef = DefDatabase<HairDef>.GetNamed(hair[i]);
+                actors[i].story.skinColorOverride = grey ? new Color(.46f,.43f,.53f) : new Color(.89f,.66f,.49f);
+                actors[i].story.HairColor = grey ? new Color(.85f,.85f,.90f) : new Color(.47f,.23f,.13f);
+            }
             Note($"{i} {actors[i].ThingID} {actors[i].genes.Xenotype} {actors[i].story.SkinColor} {actors[i].story.headType} {actors[i].story.bodyType}");
         }
 
@@ -253,10 +274,13 @@ public sealed class FolkStudy : GameComponent
             if (frame == 120)
             {
                 Preview = true;
+                if (forge)
+                    for (int i = 0; i < actors.Length; ++i)
+                        ForgeLook.Show(actors[i], i is 4 or 14, i is 11 or 14);
                 foreach (var pawn in actors.Take(4))
                     Note($"ears {pawn.ThingID} {OriginalFolkArt.Part(pawn, "Ears_Pointed") ?? "original"}");
                 Refresh();
-                foreach (var a in actors.Where(a => a.genes.Xenotype.defName is "RR_Orc" or "RR_Goliath" or "RR_Elf" or "RR_Gnome"))
+                foreach (var a in actors.Where(a => a.genes.Xenotype.defName is "RR_Orc" or "RR_Goliath" or "RR_Elf" or "RR_Gnome" or "RR_Dwarf" or "RR_Goblin" or "RR_Kobold"))
                     foreach (var c in a.AllComps.Where(c => c.GetType().Namespace == "FacialAnimation"))
                         Note(a.ThingID + " " + c.GetType().Name + " " + AccessTools.Property(c.GetType(), "FaceType")?.GetValue(c));
             }
@@ -267,7 +291,7 @@ public sealed class FolkStudy : GameComponent
 
             if (frame == 330)
             {
-                foreach (var a in actors.Take(14))
+                foreach (var a in actors.Take(forge ? 15 : 14))
                     a.apparel.Wear((Apparel)ThingMaker.MakeThing(ThingDef.Named("Apparel_SimpleHelmet"), ThingDefOf.Steel));
                 Refresh();
             }
@@ -293,7 +317,7 @@ public sealed class FolkStudy : GameComponent
 
             if (frame >= 620 && frame < 740)
             {
-                if (frame == 710)
+                if (!forge && frame == 710)
                     Preview = false;
                 if ((frame - 620) % 30 == 0)
                     Refresh();

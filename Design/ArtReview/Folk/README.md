@@ -1,5 +1,15 @@
 # Ancestry appearance study
 
+[Dwarves and Duergar](Dwarves.png) · [Goblins and Kobolds](Caverns.png) · [Expressions and helmets](DeepMotion.png) · [Map](DeepMap.png)
+
+## Dwarf, Goblin and Kobold study
+
+Build the disposable mod as below. Create an empty forge.txt in a fresh test save-data folder before quicktest and in every comparison folder before loading the resulting folk.rws. Keep the standard and forge groups in separate profiles. Run CheckForge.ps1 with -Static, -NL and -Unagi pointing to the three profile folders to compare pawn IDs, capture sets, errors and controller choices. Inspect the pictures for alignment and tint as well. The preview sets the eye controller tint to white because each iris already has its own color. The static and animated heads need different XML filenames in their respective Def folders. Poses 0 and 1 show the starting heads with staged hair and skin colors. At frame 120 the probe assigns the trial heads to the nine subjects, suppresses Brow_Heavy only for those preview subjects and switches the five NL controllers where present. The probe does not save those choices. A duplicate relative path across load folders previously hid the static heads when NL was active.
+
+Slots 3, 11 and 12 are Dwarves. Slots 4 and 14 are Dwarves with a staged Duergar palette, without a new xenotype or origin choice. Slots 9 and 10 are Goblins, 8 and 13 Kobolds. Metal bands and beards are drawn attachments for the male samples in slots 11 and 14. Other beard styles, automatic appearance selection, children, mixed ancestry, natural speech, full helmets and saves after adoption need separate testing. All sexes currently share their ancestry's facial drawing. The gallery uses the original genes and the installed Biotech expansion.
+
+## Earlier Elf study
+
 [Front ear outline](ElfJoin.png) · [Wood Elf close-up, previous, two pixels and about four pixels](ElfJoinDetail.png)
 
 [UNAGI ear comparison](ElfRoots.png) · [Base NL comparison](ElfFit.png) · [All profiles](ElfProfile.png) · [Static width and rotations](ElfAngles.png) · [Expressions and helmet](ElfMotion.png)

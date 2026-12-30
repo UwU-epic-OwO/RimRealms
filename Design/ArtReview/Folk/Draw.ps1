@@ -157,3 +157,4 @@ foreach($dir in 'south','east','north'){
     }
 }
 . "$PSScriptRoot/Faces.ps1"
+. "$PSScriptRoot/ForgeArt.ps1"
