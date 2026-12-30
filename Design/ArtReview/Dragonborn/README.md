@@ -1,12 +1,12 @@
 # Dragonborn head study
 
-[Four directions](Portraits.png) · [Expressions](poses.png) · [Map](Map.png) · [Hair and helmets](Gear.png) · [Additional comparisons](Stack.png)
+[Jaw comparison](Jaw.png) · [Four directions](Portraits.png) · [Expressions](poses.png) · [Map](Map.png) · [Hair and helmets](Gear.png) · [Additional comparisons](Stack.png)
 
-The reference called for a broad brow narrowing into a long wedge, with horns swept back along the head. The eye line rose from 137 to 121 on the 256-unit drawing grid. The jaw tapers to a pointed chin. Production genes and art are unchanged.
+The reference called for a broad brow narrowing into a long wedge, with horns swept back along the head. The eye line rose from 137 to 121 on the 256-unit drawing grid. In profile the jaw now turns down below the cheek and runs forward along a nearly flat lower edge. The shorter snout still projects beyond the jaw. The front and rear artwork are unchanged from the simplification pass. Production genes and art are unchanged.
 
 [Matching skin before and after](Detail.png) · [Distance comparison](Distance.png) · [Ten lineages](Lineages.png) · [Wider map view](Far.png)
 
-The simplified head keeps one large cheek plane, the shadow below the jaw, two swept horns with secondary points and slit eyes. The older distance row used a pearl preview tint. The new row uses White. Detail.png holds the original unselected skin constant.
+The simplified head keeps one large cheek plane, the shadow below the jaw, two swept horns with secondary points and slit eyes. Detail and Distance record the earlier simplification pass before the profile adjustment. The older distance row used a pearl preview tint. The new row uses White. Detail.png holds the original unselected skin constant.
 
 The pilot adds Bald and NoBeard filters to RR_Crest. A render subworker skips the human hair and beard nodes on the pilot head, preserving saved styles. We deliberately assigned BriefPonytail and Boxed to Flint before the gear and map shots. The checks cover the ordinary human render tree, not custom third-party hair nodes.
 
