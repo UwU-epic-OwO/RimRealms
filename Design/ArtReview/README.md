@@ -1,6 +1,8 @@
 # Creature and ancestry art review
 
-**Decision requested before drawing** — start with the skywyrm, displacer beast and Dragonborn. Keep the winter wolf as a control. Reviewers agreed on several likely misreads. These are visual judgments from two independent specialist reviews and a coordinator pass, with no player survey or blind recognition scores yet.
+**Pilot proposal · awaiting art direction approval.** First redraw the winter wolf to set creature style. Then test skywyrm and displacer beast recognition separately. Start ancestry work with expressive Dragonborn, followed by Elf ears and the Tiefling tail. Review each pilot before expanding production. Keep sketches, assets and captures local to the project. No external AI sharing.
+
+The sheets below document the old build. The original rankings are visual judgments from two specialist reviews and a coordinator pass. No blind scores exist. The new direction below takes precedence over the old ratings.
 
 ## First ask what it is. Then ask where it belongs.
 
@@ -22,7 +24,9 @@ Look at the belly tuck and haunch of the cougar, the timber wolf's break between
 
 ## Ranked inventory
 
-Style describes fit alongside vanilla at play size. Identity describes the risk of naming the wrong subject without a label. A high identity risk blocks approval even if the style fits. Redraw means rebuild the indicated shapes only. Adjust means preserve the main construction.
+The style column records the earlier audit. Every creature still needs the heavier contour and shadow review below, including those rated close. Identity risk measures how easily a viewer could name the wrong subject. Redraw means rebuild the indicated shapes. Adjust means preserve the main construction.
+
+**Calibration first.** In Field the winter wolf looks smaller and flatter than the timber wolf beside it. Its pale ruff merges with its chest and its brush lies along its back. Draw an original larger, whiter relative of the timber wolf. Match the long muzzle, upright ear, lifted shoulder, belly tuck and low detached sweep of the brush. Enlarge the occupied silhouette within the existing frame without clipping. Try a modestly fuller ruff and a cool shadow under the jaw and along the flank. Stop there for fantasy detail. Check that the face survives against snow and that the brush separates from dark ground.
 
 | Priority and family | Style / identity risk | What to check and change |
 |---|---|---|
@@ -40,11 +44,13 @@ Style describes fit alongside vanilla at play size. Identity describes the risk 
 | 3 Adjust mimic | Mixed / low | Keep chest disguise, teeth and tongue. Lose tiny hardware first. Compare rear closed chest to the separate lure. |
 | 3 Adjust brass sentinel | Close / low | Separate arm joints from shell by value. Keep visor visible with both arms gone, where it resembles furniture. |
 | 3 Adjust earth elemental | Close / low | Fists and moss work. Keep a visible face and empty core socket after losing both fists. Test against stone. |
-| Keep winter wolf | Close / low | Muzzle, ruff and brush survive reduction. Compare with timber wolf. Remove inner zigzags only if they shimmer in motion. |
+| 0 Redraw winter wolf | Reassess / low | First style proof against timber wolf. Check adult size, white coat, weight and taper before carrying the treatment to other species. |
 
 ![Source sheet ordered south, east, north within each group. Canvas normalized, not world size.](Families.png)
 
 ## Ancestries in context
+
+Prioritize beauty and faithfulness to D&D over strict vanilla resemblance. Judge appeal, expression and recognizable ancestry separately. Dragonborn is the highest identity risk. Prototype the head without horns first. Give it a short wedge snout with side nostrils, a distinct lower jaw and swept cheek planes framing expressive eyes. Add the crest last. A human face with gold horns still fails.
 
 ![South, east, north and west on the map](Equipped.png)
 
@@ -56,7 +62,8 @@ Upper line in each panel — Baseliner, Dragonborn, Orc, Tiefling, Elf, Goliath,
 | 2 Adjust Orc | Close / medium | Tusks sit on the cheeks head-on. Join their bases to the lower jaw and check beards. Preserve blank rear frame. |
 | 2 Adjust Goliath | Close / medium | Tall build survives. Small dark shards vanish against slate skin and under helmets. Broaden one cheek band, then tune contrast under actual tint. |
 | 3 Adjust Aasimar | Mixed / low | The ring reads well. Spark crowds hair and ring touches helmet. Check vertical offset and glint size before redrawing. |
-| Keep Elf and Tiefling | Close / low | Pointed ears and curled tail work in profile. Check hairstyles concealing the ears, and horn visibility under hats. Drow stays an Elf lineage. |
+| 1 Redraw Elf ears | Reassess / low | Aim for cute Japanese isekai elves. Extend long ears almost horizontally beyond the hair, with a soft rise, shallow curved lower edge and gently tapered tip. Avoid steep grimdark spikes. Check Drow as an Elf lineage. |
+| 1 Redraw Tiefling tail | Reassess / low | Replace the round vanilla curl with an original tapering S sweep ending in a small swept, notched spade. Keep daylight between tip and hip. Check rear attachment, profile, robes and horn balance. |
 | Keep Dwarf | Close / medium | Width and short stature work together. Check beardless adults beside ordinary stocky pawns. |
 | Keep Halfling and Gnome | Close / medium | A short adult alone can read as a child. Compare adult Halfling with a child and Gnome with Elf. Preserve pointed ears and shared equipment fit. |
 
@@ -66,13 +73,23 @@ Upper line in each panel — Baseliner, Dragonborn, Orc, Tiefling, Elf, Goliath,
 
 From left — Goliath, Orc, Dragonborn, Tiefling and Aasimar. In the full 1280×800 lineup, near-black cores across the human hairstyle were about 7 px on a 93 px hairstyle, pointed ear and mini-horn edges about 5 px. Crest and tusk borders were roughly 1–2 px brown. Thicken exposed silhouette edges selectively. A hair-width outline around every tiny tusk would swallow the ivory.
 
+### Facial Animation acceptance plan
+
+**Installed, inspected offline.** The local Workshop copy of [NL] Facial Animation - WIP (`Nals.FacialAnimation`, 1635901197) has a RimWorld 1.7 build. Experimentals (2581693737), UNAGI Facial Animation (3268178647) and its Biotech pack (3287187828) are installed too. The checked preferences list Biotech with Facial Animation absent. Installation and prior transformation tests do not establish ancestry compatibility.
+
+- **Native path.** [LoadFolders.xml](../../LoadFolders.xml) selects Biotech/Ancestries only with Biotech. Its Human xenotypes use gene render nodes. [Stature](../../Biotech/Ancestries/Defs/RimRealms_Stature.xml) attaches `RR_Crest` to Head at 81. [Ancestors](../../Biotech/Ancestries/Defs/RimRealms_Ancestors.xml) uses `Ears_Pointed` and `Tail_Smooth`. Scope replacements to the ancestry so Gnome ears and unrelated pawns stay intact. Anchor ears to head turns and tail to body turns. Preserve gene effects and existing saves.
+- **Animated path.** In `1.7/Assemblies/FacialAnimation.dll`, `DrawFaceGraphicsComp.CompRenderNodes` registers master and part nodes under Head. The master worker derives `overrideHeadRot` from facing and flipHead. The part worker uses that rotation. Head, lids and eyes start at 50, skin at 55, mouth at 56, head covers at 57, emotion at 58 and brows at 60 or 100 with DrawBrowsAboveHat. FA also adjusts beard offsets. Inspect actual draw order in both views. A solid muzzle on the crest layer risks covering the moving face.
+- **Dragonborn proof.** Separate outer jaw and cheek silhouette from crest and facial features. Leave room for eyelids, pupils and brows across their full travel. Align the animated mouth to the snout in front and profile. If the standard face cannot fit, prototype ancestry-specific positioning or original FA face parts driven by the same controllers. Avoid a global Human adjustment. Reject frozen features, double mouths, drifting eyes or a static mask. Compare with a Baseliner under identical animation settings.
+- **Fallback.** Keep FA integration conditional. With FA absent or drawing disabled, retain a complete native head and ancestry silhouette. Without Biotech, load the existing WithoutBiotech path and verify ordinary pawns and forms with FA off and on. No missing definitions or required FA assembly. [AppearanceCompatibility](../../Source/Compatibility/AppearanceCompatibility.cs) filters `CheckEnableDrawing` for body replacements. Use [AppearanceChecks](../../Tests/AppearanceChecks.cs) for form suppression and reversion, then inspect the restored face separately.
+- **Live matrix required.** In isolated saves with Biotech, run FA absent, base FA alone with its prerequisites, then the installed Experimentals and UNAGI stack. Cover Dragonborn, Elf, Tiefling, Orc, Goliath, Aasimar, Dwarf, Halfling and Gnome. Record loaded packages, settings and logs. Capture blinks, gaze shifts, talking or eating, moving brows and neutral, happy and angry expressions. Turn the head independently of the body and through both profiles. Compare moving map sequences and refreshed portraits with the control in each view. Check bald, short and long hair, beards, open helmets and full cover on the same pawn, including both brow settings. Confirm intentional occlusion, no rear face leaks and stable alignment after gear swaps and reload. Record unsupported or unobserved states explicitly. All these live checks remain open.
+
 ## Production rules
 
 1. **Write the recognition test first.** Name the nearest wrong answer, two anatomical cues that rule it out, and what can be hidden by equipment, a rider or injury. Block out black shapes front and side at actual target size. Cover wings, horns or magic one at a time. If the species disappears, change the underlying anatomy. For hybrids, require both halves in profile.
 2. **Show weight without feet.** Sketch shoulder, pelvis, spine, jaw hinge and tail root before smoothing. Remove visible leg detail last. Leave an undercut at the throat, belly or brush and a break in the back. Avoid one shared oval template. Match the camera from above, with a higher rump behind the face when facing south. Keep the head end obvious from the rear.
-3. **Measure at play size.** In the first Field panel the pig, timber wolf and cougar span approximately 89, 109 and 120 px. Their dark outer strokes run roughly 1–3 px on clean edges, about 1–3% of length. Samples across the pig back, wolf outline and cougar back at original screen x=234, 248, 568 show near-black cores. Our skywyrm at x=350 has a thin dark core, while the hellhound at x=468 fades into the terrain. Start near 2% of visible length, compare several edges and reduce to the wider camera. For a 200 px occupied shape try a 4 px visible rim. The shared 8-unit under-stroke hides its inner half under fills. Check the result before changing the shared tool. Do not apply animal ratios to humanoid heads.
-4. **Group values.** Start with a dominant local color, one shadow family and a small identifying accent. Treat the old 60/30/10 idea as a sketch aid. Reserve near-black for contour, eye and critical gaps. Use a broad darker underside or far limb, a single soft transition if useful and sparse tinted seams. Avoid a highlight on every plate, rim glow and baked ground shadows. Vanilla boomalope sacs show how one large bright accent can work. Check dark-on-dark contact and pale-on-pale contrast in grayscale.
-5. **Spend detail on recognition.** Neutral eye dots by default. Use a larger eye only when it defines the subject. Keep a few large tufts, plates or feather groups. Remove every small mark that disappears at the wider view unless needed in a portrait. Avoid multiple equal-strength outlines inside the body.
+3. **Compare side by side at gameplay zoom.** Before drawing, name the closest vanilla animal and match its proportions, stance, value grouping, silhouette and rendering in an original drawing. Compare in the same light, facing and camera at ordinary and close zoom. Use substantially thicker near-black contours than our current sprites. Vary the weight around masses and taper into tips and turns as on the pig and elephant. Give overlapping anatomy a full-weight boundary like the boomalope head against its body. Reserve fine lines for surface detail. Judge the visible result after fills and reduction. No fixed stroke ratio or shared pen setting determines approval.
+4. **Group values.** Block broad connected shadows like the megasloth and cougar. Cut crisp hard boundaries like the thrumbo's ruff. Keep a dominant local color, a shadow family and a small identifying accent. Check in grayscale against light and dark terrain. Avoid plate-by-plate highlights, rim glow and baked ground shadows.
+5. **Spend detail on recognition.** Neutral eye dots by default. Use a larger eye only when it defines the subject. Keep a few large tufts, plates or feather groups. Remove every small mark that disappears at the wider view unless needed in a portrait. Keep surface marks subordinate to anatomical overlaps.
 6. **Register and export.** Maintain one origin, canvas, body center and ground contact per family across all facings and injuries. Rotate features around the body, never swap anatomical left and right. Preserve existing named paths, transparent RGBA PNGs and 256-square generator outputs. Keep alpha edges clean. Do not auto-trim. Check mirrored west for three-view sets and explicit west for damaged spirits. Keep tintable planes readable with a neutral base and test actual shader, tint and existing masks before adding new masks. Check empty rear overlays remain transparent.
 7. **Isolate rendering faults.** Compare source sheet, neutral pawn, tinted pawn, portrait, then dressed pawn. If only the dressed view breaks, inspect layer, head offset and occlusion. If only the portrait crops, adjust framing. If every facing is oversized, check draw size and transparent padding. If the shape fails everywhere, redraw. Keep VFX in a separate pass.
 
@@ -91,13 +108,16 @@ Paths relative to project root. These 154 PNGs cover the owned directional famil
 
 ## Pilot sign-off
 
-Use the same colony and an unlabelled shuffled lineup. Record the first noun before revealing the brief. Ask separately which pawn seems out of place beside vanilla and why. Proposed gate for five independent viewers — at least four identify the intended family from each primary view, and fewer than two repeat the same wrong reading or style complaint. Accept “tentacled big cat” and “dragon person.” A repeated “pig,” “worm” or “human with horns” sends that view back to construction. These are future acceptance criteria.
+**First review board.** Place timber wolf, current winter wolf and proposed winter wolf in the same scene, adult profile and front first, then rear and mirrored west. Show ordinary and close zoom at 1:1, color and grayscale. Include the smallest stage. Decide whether the new wolf reads larger, whiter and equally grounded, with similar contour weight and shadow structure. Hold the other families until this comparison passes.
+
+**Recognition review.** Shuffle unlabelled views and record each first noun before revealing the brief. Score each primary view separately. Proposed gate for five independent viewers — at least four identify the intended family per view. Accept “tentacled big cat” and “dragon person.” Two “pig,” “worm” or “human with horns” answers on a view send it back to construction. Ask about creature style or ancestry appeal in a second pass. Record repeated concerns separately. Strong style cannot compensate for mistaken identity.
 
 | Pilot | Required comparisons |
 |---|---|
-| Skywyrm | Pig, iguana and thrumbo. All views, with and without rider, each wing loss, both wings gone, all sizes and elemental tints. Include bar portrait and a landing. |
-| Displacer beast | Cougar and timber wolf. Hide tentacles for the cat test, restore them for the monster test. Check low light, smallest stage and moving through trees. |
+| Skywyrm | Use iguana for the reptilian profile and thrumbo for head carriage. Include pig as a distractor. Score grounded wingless, intact and ridden dragon separately, especially front and profile. Check all views, each wing loss, all sizes and elemental tints, bar portrait and landing. |
+| Displacer beast | Use cougar as the body reference and cobra as a distractor. Test cat versus worm in profile with tentacles hidden, then restore both and check distinct tips against the tail. Check low light, smallest stage and moving through trees. |
 | Dragonborn | Baseliner, Tiefling and Pigskin. Same hair and gear, then beard, bald, long hair, helmet and full face cover. Include child and adult, portrait and map, front, rear and both profiles. |
+| Elf and Tiefling | Compare Elf with Gnome and Tiefling with the old smooth tail. Check ear curvature and tail silhouette in all directions, then hair, gear and movement in the FA matrix above. |
 
 For each, save 1:1 crops at close and ordinary zoom, color and grayscale, still and mid-stride. Include light paving, dense woods and an enclosed dark room. Record facing, age, equipment, injuries, game version and camera size. Compare after reload. Approve one pilot at a time before expanding to other families.
 
