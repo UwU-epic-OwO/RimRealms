@@ -56,7 +56,9 @@ public sealed partial class OriginComp
     internal bool StoredReserve(string id)=>reserves!=null && reserves.TryGetValue(id,out bool r)?r:id is "shield" or "armor";
     internal void SetReserve(string id,bool value)=>(reserves??=new())[id]=value;
     // Personal policies and Delegate share this check. Raiders decide in TickHostileAdventurer.
-    internal bool CanAutomate=>!LostTraining && CanCommandHero && !pausedAutomation && Caster.Drafted && (Ready || !Active && HeritageReady) && Caster.stances?.stunner?.Stunned!=true;
+    internal bool CanAutomate=>!Drinking && AutomationReady && (!Delegated ||
+        Caster.jobs.jobQueue.Count==0 && Caster.CurJob?.playerForced!=true);
+    bool AutomationReady=>!LostTraining && CanCommandHero && !pausedAutomation && Caster.Drafted && (Ready || !Active && HeritageReady) && Caster.stances?.stunner?.Stunned!=true;
     internal bool Auto(string id,int minimum=1,bool last=false){
         if(Delegated && DelegateReaction(id,minimum,last,delegateLevel))return CanAutomate;
         var mode=spellOrder!=null && CastingSpell && spells.automatic && spells.cast==id && spells.target==spellOrder?
@@ -134,8 +136,8 @@ public sealed partial class OriginComp
     // An active scan still runs undrafted, even when no personal buff is up.
     void TickFolkPowers()
     {
-        if(orcPending || (rushUntil|stoneUntil)!=0 || policies?.Count>0)TickFolk();
-        if((agilityEnd|shiftEnd|scentEnd)!=0 || policies?.Count>0)TickJoe();
+        if(orcPending || (rushUntil|stoneUntil)!=0 || Delegated || policies?.Count>0)TickFolk();
+        if((agilityEnd|shiftEnd|scentEnd)!=0 || Delegated || policies?.Count>0)TickJoe();
     }
     bool SpellTickPending=>Delegated || CastingSpell || spells?.hasteUntil>0 || spellOrder!=null || policies?.Count>0 && Caster.Drafted;
     void TickCombat(int delta,bool lineageOnly=false)
@@ -180,7 +182,7 @@ public sealed partial class OriginComp
         if(PowerTick>=nextHeroCheck && Caster.Drafted){
             nextHeroCheck=PowerTick+30;
             BardFollowUp();
-            if(policies?.Count>0 && CanAutomate && !AutoBulwark() && !AutoGiants() && !AutoRecoveryFeats() && !AutoDivineReview() && !AutoTalents() && !AutoPath() && !AutoReview() && !AutoTechnique())AutoHero();
+            if((Delegated || policies?.Count>0) && CanAutomate && !AutoBulwark() && !AutoGiants() && !AutoRecoveryFeats() && !AutoDivineReview() && !AutoTalents() && !AutoPath() && !AutoReview() && !AutoTechnique())AutoHero();
         }
     }
 }

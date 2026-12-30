@@ -76,6 +76,29 @@
   <RR_AdventurerAncestries>Roll D&amp;D ancestry for new classed NPCs (5% stay human)</RR_AdventurerAncestries>
   <RR_FolkFactions>Include ancestries in factions</RR_FolkFactions>
   <RR_FolkTip>The slider applies to eligible adult baseliners in ordinary factions. The class roll applies separately to remaining baseliners. Fantasy factions favor their own people.</RR_FolkTip>
-  <RR_VanillaGift>Your xenotype grants this passive bonus without a class. It stacks multiplicatively with the existing stat. Your genes and abilities stay unchanged.</RR_VanillaGift>
-  <RR_PassiveGift>Passive lineage active</RR_PassiveGift>
+  <RR_VanillaGift>The passive multiplies the existing stat. Neither gift requires a class.</RR_VanillaGift>
+  <RR_PassiveGift>Active lineage · See martial tray</RR_PassiveGift>
+  <RR_XenoAuto>Trigger on threats, injury or movement. Usual range 6 / 9 / 12 cells, or 14 / 20 / 26 for hussars.</RR_XenoAuto>
+  <RR_XenoDirtmolePower>Tremorsense</RR_XenoDirtmolePower>
+  <RR_XenoDirtmoleEffect>Reveal hidden enemies within 8 cells and move 35% faster for 6s.</RR_XenoDirtmoleEffect>
+  <RR_XenoGeniePower>Emergency screen</RR_XenoGeniePower>
+  <RR_XenoGenieEffect>Grant 12 temporary HP for 12s to the most injured visible ally within 6 cells, including yourself.</RR_XenoGenieEffect>
+  <RR_XenoHussarPower>Combat drill</RR_XenoHussarPower>
+  <RR_XenoHussarEffect>Reduce aiming time by a further 25% and ranged cooldown by 20% for 6s.</RR_XenoHussarEffect>
+  <RR_XenoSanguophagePower>Crimson mist</RR_XenoSanguophagePower>
+  <RR_XenoSanguophageEffect>When wounded, move 50% faster and take 20% less damage for 4s. Fire weakness still applies.</RR_XenoSanguophageEffect>
+  <RR_XenoNeanderthalPower>Hunting rush</RR_XenoNeanderthalPower>
+  <RR_XenoNeanderthalEffect>Move 45% faster and reduce melee cooldown by 15% for 6s.</RR_XenoNeanderthalEffect>
+  <RR_XenoPigskinPower>Dig in</RR_XenoPigskinPower>
+  <RR_XenoPigskinEffect>Gain 16 temporary HP for 10s and resist staggering while braced.</RR_XenoPigskinEffect>
+  <RR_XenoImpidPower>Ember step</RR_XenoImpidPower>
+  <RR_XenoImpidEffect>Move 75% faster and ignore stagger for 5s. Leaves no fire behind.</RR_XenoImpidEffect>
+  <RR_XenoWasterPower>Wasteland rush</RR_XenoWasterPower>
+  <RR_XenoWasterEffect>Reduce melee and ranged cooldowns by 20% for 6s, or 10s on polluted ground.</RR_XenoWasterEffect>
+  <RR_XenoYttakinPower>Pack howl</RR_XenoYttakinPower>
+  <RR_XenoYttakinEffect>Give yourself and visible allied animals within 8 cells 10 temporary HP for 12s.</RR_XenoYttakinEffect>
+  <RR_XenoHighmatePower>Protective bond</RR_XenoHighmatePower>
+  <RR_XenoHighmateEffect>Shield visible allies within 6 cells, including yourself, with 8 temporary HP for 10s. Deals no damage.</RR_XenoHighmateEffect>
+  <RR_XenoStarjackPower>Inertial burst</RR_XenoStarjackPower>
+  <RR_XenoStarjackEffect>Move 60% faster and gain 8 temporary HP for 6s.</RR_XenoStarjackEffect>
 </LanguageData>

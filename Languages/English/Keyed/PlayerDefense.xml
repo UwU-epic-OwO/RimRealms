@@ -5,4 +5,7 @@
   <RR_AutoFalseLifePolicy>Visible hostile within 6 / 12 / 18 cells. Wait while you have temporary HP, invisibility, Blur or Mirror Image.</RR_AutoFalseLifePolicy>
   <RR_AutoPartyWard>With a visible hostile within 6 / 12 / 18 cells, cast on yourself if a drafted ally within {0} cells also needs the ward.</RR_AutoPartyWard>
   <RR_GroupTriage>At least two allies within {0} cells of each other must need healing. Critical or downed / also bleeding or below 70% health / any eligible injury.</RR_GroupTriage>
+  <RR_AutoSelfBoon>Cast on yourself if missing this effect and a visible enemy is within 6 / 12 / 18 cells. Keeps existing concentration.</RR_AutoSelfBoon>
+  <RR_AutoBlind>Only against enemies with ranged weapons who can still see, within {0} / {1} / {2} cells. Keeps existing concentration.</RR_AutoBlind>
+  <RR_AutoControl>Cast on an eligible combat target within {0} / {1} / {2} cells. Keeps existing concentration.</RR_AutoControl>
 </LanguageData>

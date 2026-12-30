@@ -122,7 +122,7 @@ public sealed partial class AttributeTab
         if(live && c.ScaleClimate(false)>0)detail+="\n\n"+"RR_WarmScales".Translate(c.ScaleClimate(false));
         if(previewFamily=="Elf")detail+="\n\n"+"RR_ElfTrance".Translate();
         if(previewFamily=="Gnome")detail+="\n\n"+("RR_Gnome"+previewPath).Translate();
-        if(vanilla!=null)detail+="\n\n"+"RR_VanillaGift".Translate();
+        if(vanilla!=null)detail+="\n"+"RR_VanillaGift".Translate()+"\n\n<b>"+vanilla.Power+"</b>\n"+vanilla.Effect+"\n"+"RR_AlliedUses".Translate();
         else if(AlliedFolk.Known(previewFamily))
             detail+="\n\n<b>"+AlliedFolk.Text(previewFamily,"Power")+"</b>\n"+AlliedFolk.Text(previewFamily,"Effect")+"\n"+"RR_AlliedUses".Translate();
         else detail+="\n\n"+Milestones(previewFamily,previewPath);

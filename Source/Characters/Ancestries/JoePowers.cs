@@ -92,7 +92,7 @@ public sealed partial class OriginComp
         }
         if(shiftEnd>0 && PowerTick>=shiftEnd){shiftEnd=0;Invalidate();}
         if(scentEnd>0 && PowerTick>=scentEnd)scentEnd=0;
-        if(nextJoeScan>PowerTick || !Caster.Spawned || scentEnd==0 && policies?.Count is not >0)return;
+        if(nextJoeScan>PowerTick || !Caster.Spawned || scentEnd==0 && !Delegated && policies?.Count is not >0)return;
         nextJoeScan=PowerTick+30;
         if(!HeritageReady)return;
         if(scentEnd>0 && LoxodonTrunk)SenseFoes(ScentRange(Lineage("Loxodon")),true,true);

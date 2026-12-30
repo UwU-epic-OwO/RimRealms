@@ -30,7 +30,13 @@ public sealed partial class OriginComp
     // Use only spells with player automation and their normal safety checks.
     // No upcasting or spending material components on the player's behalf.
     AutoMode DelegatePolicy(string id){
-        if(id==null || !(id is "bolt" or "ray" or "armor" or "haste" or "shield" || AutomaticPrayer(id)))
+        if(id==null || id=="firstAid" && delegateLevel==1)return AutoMode.Off;
+        // Non-spell decisions are made by the same per-feature Auto handlers.
+        // Ranked rays and reactions with separate spending gates stay explicit.
+        if(SpellLists.Index(id)<0 && !id.StartsWith("ray",StringComparison.Ordinal) &&
+            id is not ("paladinSmite" or "precision" or "over" or "contactPatron"))
+            return (AutoMode)delegateLevel;
+        if(!(id is "bolt" or "ray" or "armor" or "haste" or "shield" || AutomaticPrayer(id)))
             return AutoMode.Off;
         int i=SpellLists.Index(id);
         if(i<0 || SilverCost(id)>0 || !AvailablePage(i))return AutoMode.Off;
@@ -68,6 +74,7 @@ public sealed partial class OriginComp
         if(BusyForStrike || delegateMovement!=0 && Caster.stances.FullBodyBusy)return;
         nextDelegateAction=PowerTick+30;
         var foe=DelegateTarget();
+        if(TryDrink(foe!=null))return;
         if(delegateMovement!=0 && TryDelegateStep(foe))return;
         if(foe==null || Caster.WorkTagIsDisabled(WorkTags.Violent))return;
         if(DelegateMartial(foe,delegateLevel))return;

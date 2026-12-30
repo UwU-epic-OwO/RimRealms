@@ -8,7 +8,7 @@ namespace RimDND;
 public sealed partial class OriginComp
 {
     // Armor and Haste are basic casts and have their own target validator.
-    static readonly string[] CoverSpells={"mirror","greaterInvis","blur","falseLife","bless","holyAura"};
+    static readonly string[] CoverSpells={"mirror","greaterInvis","blur","falseLife","bless","holyAura","bladeWard","faithShield","barkskin","heroism","fireShield","divineFavor","magicWeapon","freedom","aid"};
     static readonly string[] CloseSpells={"spirits","blade","weapon"};
     static bool AutoDefense(string id)=>Array.IndexOf(CoverSpells,id)>=0 || Array.IndexOf(CloseSpells,id)>=0;
     string WardPolicy(string id)=>id=="haste"?"RR_AutoPartyHastePolicy".Translate(ManualRange("bolt")).ToString():
@@ -19,7 +19,8 @@ public sealed partial class OriginComp
         "weapon"=>"Visible hostile within 4 / 6 / 8 cells.",
         "bless" or "holyAura"=>"RR_AutoPartyWard".Translate(Radius(id)).ToString(),
         "falseLife"=>"RR_AutoFalseLifePolicy".Translate().ToString(),
-        _=>"RR_AutoCoverPolicy".Translate().ToString()
+        "blur" or "mirror" or "greaterInvis"=>"RR_AutoCoverPolicy".Translate().ToString(),
+        _=>"RR_AutoSelfBoon".Translate().ToString()
     };
     bool DefensiveThreat(string id,Pawn foe){
         int mode=(int)Mode(id);
@@ -33,6 +34,8 @@ public sealed partial class OriginComp
         "falseLife"=>TempHP<=0 && !ShelteredByMagic && GraveCandidate(id,p),
         "mirror"=>!ShelteredByMagic && PrayerCandidate(id,p),
         "blur" or "greaterInvis"=>!ShelteredByMagic && FocusFree && BoonTarget(id,p),
+        _ when BoonSpell(id)=>!HasBoon(id) && (!BoonConcentration(id) || FocusFree) && BoonTarget(id,p) &&
+            (id is not ("magicWeapon" or "divineFavor") || p.equipment?.Primary!=null),
         _=>PrayerCandidate(id,p)
     };
     bool AutoDefenseCandidate(string id,Pawn p)=>p==Caster && DefensiveThreat(id,EngagedTarget()) && NeedsDefense(id,p);

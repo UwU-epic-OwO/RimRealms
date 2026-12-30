@@ -19,7 +19,7 @@
   <RR_TargetPriority2>最高威胁</RR_TargetPriority2>
   <RR_TargetPriority3>剩余生命比例最低</RR_TargetPriority3>
   <RR_DelegateChoice0>关闭 · 使用个人自动规则</RR_DelegateChoice0>
-  <RR_DelegateChoice1>保守 · 仅用免费法术，节省武技资源</RR_DelegateChoice1>
-  <RR_DelegateChoice2>中立 · 最多施放三环法术，保留最后一次</RR_DelegateChoice2>
-  <RR_DelegateChoice3>激进 · 允许高环法术和最后一次使用</RR_DelegateChoice3>
+  <RR_DelegateChoice1>保守 · 仅用戏法，节省武技，不用物品</RR_DelegateChoice1>
+  <RR_DelegateChoice2>中立 · 最高三环，保留最后一次及每种物品最后一份</RR_DelegateChoice2>
+  <RR_DelegateChoice3>激进 · 可用高环法术、最后一次及最后一份物品</RR_DelegateChoice3>
 </LanguageData>

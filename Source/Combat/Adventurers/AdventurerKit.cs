@@ -39,6 +39,11 @@ public sealed partial class OriginComp
         try{
             int level=RimDndMod.Settings?.adventurerGear==false?1:Build.Level;
             AdventurerKit.Fit(p,Build.ClassAt(1),level,company,destination??p.MapHeld);
+            if(!company && level>=5 && HostileAdventurer && !GuildAlly && p.inventory!=null &&
+                p.thingIDNumber%3==0 && !p.inventory.innerContainer.Any(t=>t.def.defName=="RR_PotionHealing")){
+                var dose=ThingMaker.MakeThing(ThingDef.Named("RR_PotionHealing"));
+                if(!p.inventory.innerContainer.TryAdd(dose))dose.Destroy();
+            }
         }finally{Rand.PopState();}
     }
 }

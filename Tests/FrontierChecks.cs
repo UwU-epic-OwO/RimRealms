@@ -19,9 +19,11 @@ public sealed partial class FrontierChecks : GameComponent
         if(!GenCommandLine.CommandLineArgPassed("rrfrontier") || Current.ProgramState!=ProgramState.Playing)return;
         Find.TickManager.Pause();
         try{
-            if(GenCommandLine.CommandLineArgPassed("rrfolk")){FolkChecks(++frame);return;}
-            if(GenCommandLine.CommandLineArgPassed("rrlevels")){PreviewLevels(++frame);return;}
-            if(GenCommandLine.CommandLineArgPassed("rrexpedition"))Expedition(frame+1);
+            if(GenCommandLine.CommandLineArgPassed("rrbrains")){
+                if(frame==11)OriginComp.CheckCombatBrains(Check,LogLine);
+            }else if(GenCommandLine.CommandLineArgPassed("rrfolk")){FolkChecks(++frame);return;}
+            else if(GenCommandLine.CommandLineArgPassed("rrlevels")){PreviewLevels(++frame);return;}
+            else if(GenCommandLine.CommandLineArgPassed("rrexpedition"))Expedition(frame+1);
             else if(frame==11)Gear();
             frame++;
             if(frame==22){

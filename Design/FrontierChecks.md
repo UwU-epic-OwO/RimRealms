@@ -19,6 +19,11 @@ Core smoke observations across 13 pirate builds per row, one per class. Values s
 
 The small-raid sweep returned 52 groups and four matched native rejections in both branches. A separate large raid yielded 11 specialists among 55 arrivals in Core and 9 among 44 with CE. Keep watching the sale value of intact high-end textiles.
 
+## Combat automation
+
+- Run `-rrfrontier -rrbrains` with Biotech and again with all DLC. Verify 10 or 11 official non-baseliners respectively on both sides. Compare passive factors, tray names, charge use, double activation, rationing, pause, healing and berries. The subclass inventory counts policies for Auto-capable actions. It excludes Beast Master, manual commands and higher-rank rays. It does not demonstrate every cast.
+- Run the class probes `-rrraids`, `-rrraidmagic` and `-rrcooldowns` separately. Inspect Delegate and Ancestry with `-rrguide` in both languages and with Biotech disabled. Public guide maintainer should cover the Martial button, daily uses and Delegate item budgets. New hostile specialists with gear enabled can carry one healing potion from level 5 (one in three by pawn ID).
+
 ## Guild and community checks
 
 - Run `-rrfrontier -rrexpedition` for the Warrens. Repeat with `-rrquiet` in Simplified Chinese. Reload Expedition, then Owed, each with `-rimdndreload`, the same language and the matching `expedition.txt`. The first run withdraws once, opens a single cache and re-enters. The second uses the native prisoner command and checks both travelers. The third blocks all payment positions, retries and checks one payout.

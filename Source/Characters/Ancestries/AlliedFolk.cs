@@ -73,6 +73,8 @@ public sealed partial class OriginComp
     bool PersonalFolk(string family)=>folkEnd>PowerTick && folkForm==family;
     void AlliedSummary(EffectLines lines){
         if(HasForm)return;
+        if(folkEnd>PowerTick && VanillaLineages.For(folkForm) is {} gift && HasHeritage(folkForm))
+            lines.Timed(gift.Power,folkEnd," · ");
         if(howlEnd>PowerTick)lines.Timed(AlliedFolk.Text("Wolfein","Power"),howlEnd," · ");
         if(warrenEnd>PowerTick && HasHeritage("Ratkin"))lines.Timed(AlliedFolk.Text("Ratkin","Power"),warrenEnd," · ");
         if(folkEnd>PowerTick && folkForm is not ("Miho" or "MoeLotl") && AlliedFolk.Known(folkForm) && HasHeritage(folkForm))

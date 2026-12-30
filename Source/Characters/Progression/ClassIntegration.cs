@@ -269,6 +269,7 @@ public sealed partial class OriginComp
         if(adventurerLevel>0)TickHostileAdventurer(delta);
         if(HasClassLevels)TickCombat(delta);
         else if(HeritageBody){
+            TickUnclassedGift();
             TickFolkPowers();
             if(Caster.Spawned){
                 TickCombat(delta,lineageOnly:true);

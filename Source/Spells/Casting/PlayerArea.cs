@@ -25,7 +25,7 @@ public sealed partial class OriginComp
         RaidField(id) && SafeTeamControl(id,cell,true);
 
     bool TryPlayerArea(string id,int rank,Pawn enemy){
-        if(!enemy.HostileTo(Caster) || CastProblem(id,rank,automatic:true)!=null ||
+        if(ControlConcentration(id) && !FocusFree || !enemy.HostileTo(Caster) || CastProblem(id,rank,automatic:true)!=null ||
             !SafeAutoArea(id,enemy.Position))return false;
         return Blast(id)?BeginGround(id,rank,enemy.Position,automatic:true):
             BeginSpell(id,rank,automatic:true,aimCell:enemy.Position);

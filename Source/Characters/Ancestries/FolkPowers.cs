@@ -34,8 +34,8 @@ public sealed partial class OriginComp
         _=>null
     };
     internal double FolkFactor(string stat){
-        if(!HasForm && VanillaLineages.For(Caster.genes?.Xenotype?.defName) is {} gift &&
-            gift.statName==stat && HasHeritage(gift.paths[0]))return 1+gift.bonus/100d;
+        if(!HasForm && VanillaLineages.For(Caster.genes?.Xenotype?.defName) is {} gift && HasHeritage(gift.family))
+            return (gift.statName==stat?1+gift.bonus/100d:1)*XenotypeFactor(stat);
         if(stat=="RestRateMultiplier" && HasHeritage("Elf"))return 2;
         if(stat=="TameAnimalChance" && HasHeritage("Gnome") && Lineage("Gnome")=="Forest")return 1.25;
         if(stat=="ConstructionSpeed" && HasHeritage("Gnome") && Lineage("Gnome")=="Rock")return 1.25;
@@ -59,6 +59,7 @@ public sealed partial class OriginComp
             Kind=daily?TrayKind.Reactions:TrayKind.Martial,Toggle=true,CanAuto=false
         };
         if(AlliedFolk.ForPawn(Caster) is string ally){yield return AlliedAction(ally);yield break;}
+        if(VanillaLineages.For(HeritageName) is {} gift){yield return XenotypeAction(gift);yield break;}
         if(HasHalo)yield return Toggle("haloLight","RR_HaloLight".Translate(),FeatureArt.Boon,
             "RR_HaloEffect".Translate(),haloEnabled,()=>{haloEnabled=!haloEnabled;UpdateHalo();},false);
         if(HasHeritage("Human"))yield return Toggle("resourceful","Resourceful",FeatureArt.Feat,
@@ -129,12 +130,13 @@ public sealed partial class OriginComp
         }
         ExpireStatEffect(ref rushUntil);
         ExpireStatEffect(ref stoneUntil);
-        if(nextFolkScan>PowerTick || !Caster.Spawned || stoneUntil==0 && policies?.Count is not >0)return;
+        if(nextFolkScan>PowerTick || !Caster.Spawned || stoneUntil==0 && !Delegated && policies?.Count is not >0)return;
         nextFolkScan=PowerTick+30;
         if(!HeritageReady)return;
         if(stoneUntil>PowerTick && HasHeritage("Dwarf"))SenseFoes(12,true,true);
         if(!CanAutomate)return;
         if(AlliedFolk.ForPawn(Caster) is string ally){AutoAllied(ally);return;}
+        if(VanillaLineages.For(HeritageName) is {} gift){TryXenotype(gift,false);return;}
         for(int i=0;i<2;i++){
             bool stone=i==0;
             string id=stone?StoneId:RushId;

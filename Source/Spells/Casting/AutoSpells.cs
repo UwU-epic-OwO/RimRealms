@@ -10,8 +10,9 @@ public sealed partial class OriginComp
     // Interrupt active casting before group control and single-target damage.
     static readonly string[] OffensiveOrder=new string[]{
         "silence","fear","slow","entangle","iceStorm","fireball","lightningBolt","shatter","thunderwave",
+        "hypnoticPattern","synapticStatic","confusion","colorSpray","sleep","holdMonster","blindness","laughter",
         "hold","enfeeble","flare","sun","drain","inflict","guiding","blight","chill","sacred"
-    }.Concat(StrikePages.Where(p=>StrikeSingle(p.id)).OrderByDescending(p=>p.rank).Select(p=>p.id)).ToArray();
+    }.Concat(StrikePages.Where(p=>StrikeSingle(p.id)).OrderByDescending(p=>p.rank).Select(p=>p.id)).Concat(new[]{"mindSliver","mockery","whispers"}).ToArray();
     static readonly System.Collections.Generic.HashSet<string> OffensivePolicies=new(OffensiveOrder,StringComparer.Ordinal);
     static bool AutoOffense(string id)=>OffensivePolicies.Contains(id);
 
@@ -35,6 +36,11 @@ public sealed partial class OriginComp
     {
         if(AutoArea(id))return AreaPolicy(id);
         if(id=="sacred")return SpellPolicy;
+        if(ControlSpell(id)){
+            float reach=Math.Min(ManualRange(id),24f);
+            return (id=="blindness"?"RR_AutoBlind":"RR_AutoControl").Translate(
+                Math.Min(8f,reach),Math.Min(16f,reach),ManualRange(id)).ToString();
+        }
         string range=ManualRange(id) switch {
             1.5f=>"Adjacent hostile only.",
             18f=>"Hostile within 8 / 16 / 18 cells.",
@@ -59,6 +65,18 @@ public sealed partial class OriginComp
             !p.Position.InHorDistOf(Caster.Position,AutoReach(id)))return false;
         if(StrikeSpell(id))return StrikeSingle(id) && StrikeTarget(id,p) && InCastPosition(id,p);
         if(id=="sacred")return true;
+        if(ControlSpell(id)){
+            if(!p.HostileTo(Caster) || !InCastPosition(id,p) || !ControlTarget(id,p) || RaidReserved(p,id))return false;
+            if(ControlConcentration(id) && !FocusFree)return false;
+            var target=p.GetComp<OriginComp>();
+            return id switch{
+                "blindness"=>target.blindEnd<=PowerTick && p.equipment?.Primary?.def.IsRangedWeapon==true,
+                "holdMonster" or "laughter"=>CanDisable(p),
+                "mockery"=>target.mockeryEnd<=PowerTick,
+                "mindSliver" or "whispers"=>true,
+                _=>false
+            };
+        }
         if(!p.HostileTo(Caster) || !InCastPosition(id,p) ||
             !(GraveSpell(id)?GraveCandidate(id,p):PrayerCandidate(id,p)))return false;
         var foe=p.GetComp<OriginComp>();

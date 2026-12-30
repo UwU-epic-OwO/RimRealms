@@ -5,4 +5,7 @@
   <RR_AutoFalseLifePolicy>可见敌人进入6 / 12 / 18格范围时施放。已有临时生命值、隐形或受「朦胧术」「镜影术」保护时跳过。</RR_AutoFalseLifePolicy>
   <RR_AutoPartyWard>6 / 12 / 18 格内有可见敌人时，若自身及周围 {0} 格内至少一名已征召的友军都需要此增益，则以自身为中心施法。</RR_AutoPartyWard>
   <RR_GroupTriage>至少两名相距不超过 {0} 格的友军需要治疗。濒危或倒地 / 也包括流血或健康低于 70% / 任何可治疗的伤势。</RR_GroupTriage>
+  <RR_AutoSelfBoon>可见敌人进入6 / 12 / 18格时，若自身没有此效果，则为自己施放。保留现有专注。</RR_AutoSelfBoon>
+  <RR_AutoBlind>仅对{0} / {1} / {2}格内尚未失明的远程武器使用者施放。保留现有专注。</RR_AutoBlind>
+  <RR_AutoControl>对{0} / {1} / {2}格内符合条件的交战目标施放，保留现有专注。</RR_AutoControl>
 </LanguageData>

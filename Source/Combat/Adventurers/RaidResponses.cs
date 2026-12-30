@@ -75,7 +75,7 @@ public sealed partial class OriginComp
         return true;
     }
 
-    static bool RaidField(string id)=>id is "fear" or "slow" or "entangle";
+    static bool RaidField(string id)=>id is "fear" or "slow" or "entangle" or "colorSpray" or "hypnoticPattern" or "sleep" or "synapticStatic" or "confusion";
     static bool CanDisable(Pawn pawn)=>pawn.GetComp<OriginComp>() is OriginComp enemy &&
         !enemy.Controlled(Condition.Incapacitated|Condition.Fleeing|Condition.Stunned) &&
         !pawn.InMentalState && pawn.stances?.stunner?.Stunned!=true;
@@ -124,7 +124,8 @@ public sealed partial class OriginComp
                 }
                 return false;
             }
-            if(distance<=144 && Field("fear") || Field("slow") || Field("entangle"))return true;
+            if(distance<=144 && Field("fear") || Field("slow") || Field("entangle") || Field("hypnoticPattern") ||
+                Field("synapticStatic") || Field("confusion") || Field("colorSpray") || Field("sleep"))return true;
         }
         if(!CanUse("hold"))return false;
         // Do not spend a control slot on every lone bystander just because

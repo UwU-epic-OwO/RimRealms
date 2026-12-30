@@ -587,7 +587,7 @@ public sealed partial class OriginComp
             }
             var enemy=FearTarget(0);
             FearTarget(1);
-            string[] ids={"armor","haste","mirror","blur","greaterInvis","magicMissile","fireball","fear"};
+            string[] ids={"armor","haste","mirror","blur","greaterInvis","magicMissile","fireball","fear","hypnoticPattern","laughter","fireShield"};
             c.ProbeLoadout(ids);
             var available=c.Actions().Where(a=>a.CanAuto).Select(a=>a.Id).ToList();
             foreach(string id in ids)check(c.Prepared(id) && available.Contains(id),"Prepared with auto controls "+id);
@@ -614,6 +614,10 @@ public sealed partial class OriginComp
             check(!Poll("magicMissile"),"A nearby hostile alone does not engage a player caster");
             wizard.mindState.enemyTarget=enemy;
             int first=c.SlotsLeft(1);
+            check(Poll("laughter") && c.spells.target==enemy,"Auto chooses control against an engaged enemy");
+            c.SetMode("laughter",AutoMode.Off);
+            check(Poll("fireShield") && c.spells.target==wizard,"Auto protects self against an engaged enemy");
+            c.SetMode("fireShield",AutoMode.Off);
             check(Poll("magicMissile") && c.spells.target==enemy && c.SlotsLeft(1)==first-1,
                 "Single-target auto follows the engaged enemy and reserves a slot during warmup");
             c.AutoPaused=true;
@@ -629,7 +633,7 @@ public sealed partial class OriginComp
             check(!Poll("armor"),"Mage Armor does not renew an intact ward after cooldown");
             c.SetMode("armor",AutoMode.Off);
             int third=c.SlotsLeft(3);
-            foreach(string id in new[]{"fireball","fear"}){
+            foreach(string id in new[]{"fireball","fear","hypnoticPattern"}){
                 check(!Poll(id,AutoMode.Balanced),"Balanced declines a two-person group "+id);
                 bool began=Poll(id);
                 check(began,"Eager accepts a safe two-person group "+id+(began?"":" "+AreaDiagnostic(id)));

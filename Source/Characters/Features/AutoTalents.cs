@@ -30,7 +30,7 @@ public sealed partial class OriginComp
     }
 
     bool AutoTalents(){
-        if(!CanAutomate || CastingSpell || policies==null || policies.Count==0)return false;
+        if(!CanAutomate || CastingSpell || !Delegated && policies?.Count is not >0)return false;
         // Only invoke instant actions. Never dispatch targeting or toggle commands here.
         bool Talent(string id){
             var a=TalentActions().FirstOrDefault(x=>x.Id==id);

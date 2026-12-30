@@ -25,8 +25,8 @@ public sealed partial class MagicSupply : ThingWithComps
     internal bool Aimed=>Scroll && Id!="RR_ScrollFeather";
     internal int Duration=>Id switch{"RR_ScrollMisty"=>30,"RR_ScrollFireball"=>90,"RR_ScrollGrowth"=>180,_=>60};
     internal bool InBag(Pawn p)=>p.inventory?.innerContainer.Contains(this)==true;
-    internal bool CanUse(Pawn p){
-        if(p?.Spawned!=true || !p.IsColonistPlayerControlled || p.Downed || !p.Awake() || p.InMentalState ||
+    internal bool CanUse(Pawn p,bool automatic=false){
+        if(p?.Spawned!=true || (!p.IsColonistPlayerControlled && !(automatic && !Scroll && InBag(p) && p.GetComp<OriginComp>()?.HostileAdventurer==true)) || p.Downed || !p.Awake() || p.InMentalState ||
             p.GetComp<OriginComp>()==null || !p.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation) ||
             Scroll && !p.health.capacities.CapableOf(PawnCapacityDefOf.Sight) ||
             Id=="RR_ScrollFireball" && p.WorkTagIsDisabled(WorkTags.Violent))return false;
@@ -95,6 +95,8 @@ public sealed class UseSupplyDriver : JobDriver
 {
     MagicSupply Item=>job.targetA.Thing as MagicSupply;
     Pawn Patient=>job.targetB.Pawn;
+    bool Automatic=>job.targetC.Pawn==pawn && Patient==pawn;
+    bool Allowed(MagicSupply item)=>item!=null && item.CanUse(pawn,Automatic) && (!Automatic || pawn.GetComp<OriginComp>().KeepDrinking(item));
     bool Administer=>Patient!=null && Patient!=pawn;
     public override bool TryMakePreToilReservations(bool errorOnFailed)=>Item!=null &&
         (Item.InBag(pawn) || pawn.Reserve(Item,job,1,1,null,errorOnFailed)) &&
@@ -103,7 +105,7 @@ public sealed class UseSupplyDriver : JobDriver
         // Preserve the toil sequence when the game reconstructs a job after pickup.
         var prepare=Toils_General.Wait(1);
         var wait=Toils_General.Wait(Administer?120:Item.Duration).WithProgressBarToilDelay(TargetIndex.B);
-        this.FailOn(()=>Item==null || !Item.CanUse(pawn) || Administer && !Item.Patient(pawn,Patient));
+        this.FailOn(()=>!Allowed(Item) || Administer && !Item.Patient(pawn,Patient));
         yield return Toils_Jump.JumpIf(prepare,()=>Item.InBag(pawn));
         yield return Toils_Goto.GotoThing(TargetIndex.A,PathEndMode.Touch).FailOnDespawnedNullOrForbidden(TargetIndex.A);
         if(Administer)yield return Toils_Haul.StartCarryThing(TargetIndex.A);
@@ -115,7 +117,7 @@ public sealed class UseSupplyDriver : JobDriver
             var patient=Patient??pawn;
             var comp=patient.GetComp<OriginComp>();
             var cell=job.targetB.Cell;
-            if(!item.CanUse(pawn) || !item.InBag(pawn) && pawn.carryTracker.CarriedThing!=item &&
+            if(!Allowed(item) || !item.InBag(pawn) && pawn.carryTracker.CarriedThing!=item &&
                 (Administer || !pawn.Position.AdjacentTo8WayOrInside(item.Position)) ||
                 Administer && (!item.Patient(pawn,patient) || !pawn.Position.AdjacentTo8WayOrInside(patient.Position)) ||
                 comp==null || !comp.CanSupply(item.Id,cell)){

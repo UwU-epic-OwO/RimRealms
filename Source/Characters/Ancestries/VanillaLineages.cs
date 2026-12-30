@@ -10,6 +10,9 @@ internal static class VanillaLineages
 {
     internal sealed class Gift(string id,string stat,int percent,int art){
         internal readonly string[] paths={id};
+        internal readonly string family=id,actionId="rrXeno"+id;
+        internal string Power=>("RR_Xeno"+family+"Power").Translate();
+        internal string Effect=>("RR_Xeno"+family+"Effect").Translate();
         internal readonly string statName=stat;
         internal readonly int bonus=percent,icon=art;
         internal string Label=>DefDatabase<XenotypeDef>.GetNamed(paths[0]).LabelCap.ToString();
@@ -24,7 +27,7 @@ internal static class VanillaLineages
         }
         Add("Dirtmole","MiningSpeed",15,43);
         Add("Genie","ResearchSpeed",12,47);
-        Add("Hussar","StaggerDurationFactor",-15,FeatureArt.Armor);
+        Add("Hussar","AimingDelayFactor",-10,FeatureArt.Armor);
         Add("Sanguophage","InjuryHealingFactor",15,FeatureArt.Recovery);
         Add("Neanderthal","CarryingCapacity",15,41);
         Add("Pigskin","ImmunityGainSpeed",12,44);
