@@ -2,9 +2,17 @@
 
 ## Head size across turns
 
+[Before and after at 8.1](TurnFix.png) · [Four directions at 14](TurnField.png) · [Skywyrm, rider, injuries and juveniles](TurnMount.png)
+
+The displacer beast and basilisk have narrower frontal silhouettes and deeper profiles. The owlbear has a fuller side disk and lower beak. The troll's hair and lower jaw now frame the face more consistently. The skywyrm keeps more depth under the eye in profile. The hellhound and briar fox share a narrower cheek and shoulder transition. The winter wolf, hydra, mimic and cube retain their prior art.
+
+These are native pixel crops from paused RimWorld captures. The revised gallery used Giddy-Up and turned the same pawns south, east, north and west at both camera sizes. The rider faced with the skywyrm in each view. The gallery also includes each single-wing loss, both wings missing, a young skywyrm and a young displacer beast. Continuous movement and the bare canine variants remain untested in game. Run Tests/CreatureArt.ps1 to check the texture sets.
+
+## Original review at c268ac1
+
 [All eight Bestiary creatures](HeadTurns.png) · [Vanilla references and Core summons](HeadControls.png)
 
-Run CompareHeads.ps1 to regroup the original paused captures from c268ac1. Each row uses the original pixels at camera size 14 on the left and 8.1 on the right. Crop windows vary to fit the hydra and avoid neighboring animals. Compare the animal itself within a camera group. The Bestiary textures and definitions are unchanged from those captures. The three life stages of each species use one living draw size per stage across facings. No new movement footage was captured.
+Run CompareHeads.ps1 to regroup the original paused captures from c268ac1. Each row uses the original pixels at camera size 14 on the left and 8.1 on the right. Crop windows vary to fit the hydra and avoid neighboring animals. Compare the animal itself within a camera group. The three life stages of each species use one living draw size per stage across facings.
 
 The following landmarks are approximate vertical spans on the 256-unit source drawings, before outer ink. They locate visible differences. A long muzzle projects down in front and forward in profile, so these spans are unsuitable as uniform resizing factors.
 
