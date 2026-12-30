@@ -22,6 +22,9 @@ internal partial struct RaidPremium
 public sealed partial class OriginComp
 {
     static Dictionary<Pawn,float> originalKit;
+    static HashSet<Thing> originalItems;
+    static int fitCalls,alreadyClosed,spawnedOnFit;
+    static void TrialFit()=>fitCalls++;
     static IEnumerable<Thing> TrialGear(Pawn p)=>p.apparel.WornApparel.Cast<Thing>()
         .Concat(p.equipment.AllEquipmentListForReading).Concat(p.inventory.innerContainer);
     static Thing TrialItem(string id){
@@ -29,10 +32,21 @@ public sealed partial class OriginComp
         return ThingMaker.MakeThing(def,def.MadeFromStuff?GenStuff.DefaultStuffFor(def):null);
     }
     static float TrialValue(Thing t)=>t.MarketValue*t.stackCount;
-    static void BeforeTrialKit(OriginComp __instance){
+    // Leave the reservation intact so the stock control buys the same team.
+    static bool stockControl,refitControl;
+    static bool BeforeTrialKit(OriginComp __instance){
         var p=__instance.Caster;
-        if(p.Faction!=Faction.OfPlayer && p.RaceProps.Humanlike && !originalKit.ContainsKey(p))
+        if(p.Faction!=Faction.OfPlayer && p.RaceProps.Humanlike && !originalKit.ContainsKey(p)){
             originalKit.Add(p,TrialGear(p).Sum(TrialValue));
+            originalItems.UnionWith(TrialGear(p));
+            if(!__instance.initialKit)alreadyClosed++;
+            if(p.Spawned)spawnedOnFit++;
+            // Smoke-only counterfactual for fresh pirates in the isolated
+            // incident. Never reset this flag globally in a real colony.
+            if(refitControl && p.Spawned && __instance.adventurerLevel>0 && p.Faction.HostileTo(Faction.OfPlayer))
+                __instance.initialKit=true;
+        }
+        return !stockControl || p.Faction==Faction.OfPlayer;
     }
     // Probe the priority of the ordinary offensive pass without changing
     // its prepared spells, collateral checks, targeting or resource policy.
@@ -57,6 +71,10 @@ public sealed partial class OriginComp
         string opening=args.Length>11?args[11]:"hold";
         bool duel=formation is "many" or "few";
         bool many=formation=="many";
+        // Mirror both lines across the field. Separate adjacent fighters
+        // without changing equipment, spacing along z or the hold order.
+        IntVec3 DuelPost(int side,int i,int count)=>
+            new(side*(9+(opening=="stagger"?(i%2==0?3:-3):0)),0,2*i-count+1);
         C duelPath=mode=="wizards"?C.Wizard:mode=="melee"?C.Barbarian:C.Fighter;
         int lowCount=duelPath==C.Wizard?7:6;
         int guardLevel=duel?(many?level:5):level;
@@ -110,7 +128,7 @@ public sealed partial class OriginComp
                 p.equipment.AddEquipment(gun);
                 foreach(var skill in new[]{SkillDefOf.Shooting,SkillDefOf.Melee})p.skills.GetSkill(skill).Level=12;
                 var position=formation switch{
-                    _ when duel=>new IntVec3(-9,0,2*i-count+1),
+                    _ when duel=>DuelPost(-1,i,count),
                     _ when squad=>new IntVec3(i%2==0?-7:-12,0,i*2-7),
                     "line"=>new IntVec3(-9,0,i*3-5),
                     "spread"=>new IntVec3(i%2==0?-12:-6,0,i*4-6),
@@ -142,6 +160,12 @@ public sealed partial class OriginComp
         }finally{Rand.PopState();}
         var h=new Harmony("rimrealms.trial");
         originalKit=new();
+        originalItems=new();
+        stockControl=opening=="stock";
+        refitControl=opening=="refit";
+        fitCalls=alreadyClosed=spawnedOnFit=0;
+        h.Patch(AccessTools.Method(typeof(AdventurerKit),nameof(AdventurerKit.Fit)),
+            prefix:new HarmonyMethod(typeof(OriginComp),nameof(TrialFit)));
         records=new();
         h.Patch(AccessTools.Method(typeof(OriginComp),nameof(FitNewAdventurer)),prefix:new HarmonyMethod(typeof(OriginComp),nameof(BeforeTrialKit)));
         h.Patch(AccessTools.Method(typeof(OriginComp),"ReleaseSpell"),prefix:new HarmonyMethod(typeof(OriginComp),nameof(RecordStart)),
@@ -165,7 +189,7 @@ public sealed partial class OriginComp
                         p.apparel.Wear((Apparel)TrialItem("Apparel_FlakVest"));
                         p.equipment.AddEquipment((ThingWithComps)TrialItem(mode=="melee"?"MeleeWeapon_LongSword":"Gun_AssaultRifle"));
                         foreach(var skill in new[]{SkillDefOf.Shooting,SkillDefOf.Melee})p.skills.GetSkill(skill).Level=12;
-                        GenSpawn.Spawn(p,center+new IntVec3(9,0,2*i-n+1),map);
+                        GenSpawn.Spawn(p,center+DuelPost(1,i,n),map);
                         if(!p.GetComp<OriginComp>().MakeAdventurer(duelPath,level))throw new InvalidOperationException("Missing duelist");
                         force.Add(p);
                     }
@@ -179,13 +203,18 @@ public sealed partial class OriginComp
             var cells=CellRect.CenteredOn(center+IntVec3.East*9,13,15).OrderBy(c=>c.DistanceToSquared(center+IntVec3.East*9)).ToArray();
             if(attackers.Count>cells.Length)throw new InvalidOperationException("Trial field too small");
             var kits=new Dictionary<Pawn,List<Thing>>();
+            int replaced=0;
             float before=0;
             for(int i=0;i<attackers.Count;i++){
                 var p=attackers[i];
                 if(!duel)p.Position=cells[i];
                 p.Notify_Teleported();
                 kits[p]=TrialGear(p).ToList();
-                before+=originalKit.TryGetValue(p,out float value)?value:kits[p].Sum(TrialValue);
+                float currentValue=kits[p].Sum(TrialValue);
+                if(originalKit.TryGetValue(p,out float value)){
+                    before+=value;
+                    if(kits[p].Any(t=>(t.def.IsWeapon || t is Apparel) && !originalItems.Contains(t)))replaced++;
+                }else before+=currentValue;
                 var comp=p.GetComp<OriginComp>();
                 records.Add(comp,new());
                 log($"Raider {p.kindDef.defName} {p.genes?.Xenotype?.defName} {comp.ClassLabel} {p.equipment.Primary?.def.defName}");
@@ -209,8 +238,11 @@ public sealed partial class OriginComp
                 }
                 if(c.armorUntil>PowerTick)preD++;
             }
+            if(refitControl && (team.Length==0 || fitCalls!=team.Length))throw new InvalidOperationException("Missing fresh equipment control");
             int Slots()=>team.Sum(c=>Enumerable.Range(1,9).Sum(c.SlotsLeft));
             int slots=Slots(),first=-1;
+            log($"Fitting requested={originalKit.Count} spawned={spawnedOnFit} closed={alreadyClosed} executed={fitCalls} changed={replaced}");
+            float gearPoints=team.Sum(c=>RaidLevels.GearCost(c.Build.Level));
             float issued=kits.Values.SelectMany(k=>k).Sum(TrialValue);
             bool Up(Pawn p)=>p.Spawned && !p.Dead && !p.Downed && !p.IsPrisoner;
             float Spend(List<Pawn> side){
@@ -288,6 +320,8 @@ public sealed partial class OriginComp
                 ["attackersDead"]=attackers.Count(p=>p.Dead),["defendersDead"]=defenders.Count(p=>p.Dead),
                 ["ticks"]=elapsed,["firstLoss"]=first,["msPerTick"]=timer.Elapsed.TotalMilliseconds/elapsed,
                 ["casts"]=spells.Count,["netSlots"]=slots-Slots(),["initialKit"]=before,["issuedKit"]=issued,["looseGear"]=loose,
+                ["gearPoints"]=gearPoints,["requested"]=originalKit.Count,["spawnedOnFit"]=spawnedOnFit,
+                ["alreadyClosed"]=alreadyClosed,["fitCalls"]=fitCalls,["replaced"]=replaced,
                 ["opening"]=opening,["preA"]=preA,["preD"]=preD,["movedD"]=moved.Count,
                 ["firstA"]=string.Join(" ",team.Where(starts.ContainsKey).Select(c=>starts[c])),
                 ["firstD"]=string.Join(" ",defenders.Select(p=>p.GetComp<OriginComp>()).Where(starts.ContainsKey).Select(c=>starts[c])),
@@ -306,6 +340,8 @@ public sealed partial class OriginComp
             h.UnpatchAll(h.Id);
             records=null;
             originalKit=null;
+            originalItems=null;
+            stockControl=refitControl=false;
         }
     }
 }

@@ -16,7 +16,7 @@ param(
     [ValidateRange(0,100)][int[]]$Rates=@(15),
     [ValidateSet('auto','fixed','auto-ban','fixed-ban')][string[]]$Policy=@('fixed'),
     [ValidateRange(0,600)][int[]]$Delays=@(0),
-    [ValidateSet('hold','move','armor','both','offense')][string[]]$Opening=@('hold'),
+    [ValidateSet('hold','move','armor','both','offense','stagger','stock','refit')][string[]]$Opening=@('hold'),
     [ValidateRange(1,6)][int]$Parallel=1
 )
 $ErrorActionPreference='Stop'
@@ -40,7 +40,9 @@ $cases=foreach($budget in $Points){
                         foreach($rule in $Policy){
                             foreach($delay in $Delays){
                                 foreach($start in $Opening){
-                                    if($start -ne 'hold' -and ($layout -notin 'many','few' -or $mode -ne 'wizards')){throw 'Use wizard duels for opening controls'}
+                                    if($start -eq 'stagger' -and $layout -notin 'many','few'){throw 'Use duels for staggered starts'}
+                                    if($start -in 'stock','refit' -and $layout -ne 'party'){throw 'Use party for gear controls'}
+                                    if($start -notin 'hold','stagger','stock','refit' -and ($layout -notin 'many','few' -or $mode -ne 'wizards')){throw 'Use wizard duels for opening controls'}
                                     "$budget,$level,$seed,$mode,$Population,$Faction,$Ticks,$layout,$rate,$rule,$delay,$start"
                                 }
                             }
