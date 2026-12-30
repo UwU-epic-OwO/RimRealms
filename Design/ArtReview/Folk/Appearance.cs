@@ -55,7 +55,7 @@ public static class FolkAppearance
         string race = pawn.genes.Xenotype?.defName;
         var body = Allowed(race, pawn.story.bodyType, pawn.gender);
         var head = pawn.story.headType;
-        if (race is "RR_Orc" or "RR_Goliath" or "RR_Elf")
+        if (race is "RR_Orc" or "RR_Goliath")
             head = DefDatabase<HeadTypeDef>.GetNamed("Study_" + race + (pawn.gender == Gender.Female ? "F" : ""));
         if (pawn.story.headType == head && pawn.story.bodyType == body)
             return;

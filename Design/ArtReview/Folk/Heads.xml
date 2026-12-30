@@ -23,16 +23,4 @@
     <randomChosen>false</randomChosen>
     <requiredGenes><li>RR_Marks</li></requiredGenes>
   </HeadTypeDef>
-  <HeadTypeDef ParentName="AverageBase">
-    <defName>Study_RR_Elf</defName>
-    <graphicPath>FolkStudy/Elf/Face</graphicPath>
-    <randomChosen>false</randomChosen>
-    <requiredGenes><li>Ears_Pointed</li></requiredGenes>
-  </HeadTypeDef>
-  <HeadTypeDef ParentName="AverageBase">
-    <defName>Study_RR_ElfF</defName>
-    <graphicPath>FolkStudy/ElfF/Face</graphicPath>
-    <randomChosen>false</randomChosen>
-    <requiredGenes><li>Ears_Pointed</li></requiredGenes>
-  </HeadTypeDef>
 </Defs>

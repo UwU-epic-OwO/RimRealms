@@ -63,10 +63,4 @@
     <targetGeneDefs><li>RR_Marks</li></targetGeneDefs>
     <shader>Map/Transparent</shader>
   </FacialAnimation.EyeballTypeDef>
-  <FacialAnimation.HeadTypeDef>
-    <defName>StudyElfHead</defName>
-    <texPath>FolkStudy/Elf/Head</texPath>
-    <targetGeneDefs><li>RR_MetabolicAdaptation4</li></targetGeneDefs>
-    <shader>Map/CutoutSkin</shader><shaderColorOverride>Map/CutoutSkinOverride</shaderColorOverride>
-  </FacialAnimation.HeadTypeDef>
 </Defs>

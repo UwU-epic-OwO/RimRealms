@@ -17,7 +17,7 @@ function Plate($name,[scriptblock]$draw){
 }
 function Ear {
     # A soft inner fold. Leave the base open where it meets the cheek.
-    Shape 'FFFDF9/DFB7BE' 'M96 130 C84 126 60 127 44 117 C50 129 67 137 81 141 Q89 149 96 138' $ink 4.2
+    Shape 'FFFDF9/DFB7BE' 'M98 127 C84 126 63 127 48 118 C54 130 69 138 81 141 Q90 150 98 140' $ink 4.2
     Shape 'BB797F' 'M92 132 Q78 129 58 125 Q72 133 83 135 Q88 143 93 138 Q88 135 92 132'
     Shape 'FFF7EF' 'M56 123 Q72 126 86 126 L94 130 Q66 127 56 123'
 }
@@ -60,7 +60,7 @@ foreach($dir in 'south','east','north'){
     $back=$dir -eq 'north'
     Plate 'Elf' {
         if($side){
-            $ctx.PushTransform([Windows.Media.TranslateTransform]::new(23,0))
+            $ctx.PushTransform([Windows.Media.TranslateTransform]::new(28,0))
             Ear
             $ctx.Pop()
         }else{Both {Ear}}
@@ -102,9 +102,9 @@ foreach($dir in 'south','east','north'){
     }
     Plate 'TusksF' {
         if($side){
-            Shape 'FFFEE6/DFBE92' 'M147 155 Q152 153 154 147 Q158 153 154 157 Q150 158 147 155Z' $ink 2
+            Shape 'FFFEE6/DFBE92' 'M146 158 Q152 156 154 148 Q160 155 156 160 Q151 162 146 158Z' $ink 2
         }elseif(!$back){
-            Both {Shape 'FFFEE8/DDBD92' 'M113 156 Q110 153 113 146 Q115 152 120 154 Q118 158 113 156Z' $ink 2}
+            Both {Shape 'FFFEE8/DDBD92' 'M112 159 Q108 155 111 146 Q114 153 120 156 Q118 161 112 159Z' $ink 2}
         }
     }
     Plate 'MarksF' {
