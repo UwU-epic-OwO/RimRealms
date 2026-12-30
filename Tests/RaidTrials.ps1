@@ -16,6 +16,7 @@ param(
     [ValidateRange(0,100)][int[]]$Rates=@(15),
     [ValidateSet('auto','fixed','auto-ban','fixed-ban')][string[]]$Policy=@('fixed'),
     [ValidateRange(0,600)][int[]]$Delays=@(0),
+    [ValidateSet('hold','move','armor','both','offense')][string[]]$Opening=@('hold'),
     [ValidateRange(1,6)][int]$Parallel=1
 )
 $ErrorActionPreference='Stop'
@@ -37,7 +38,12 @@ $cases=foreach($budget in $Points){
                     if($layout -in 'many','few' -and $mode -notin 'melee','wizards','rifles'){throw 'Choose a duel class'}
                     foreach($rate in $Rates){
                         foreach($rule in $Policy){
-                            foreach($delay in $Delays){"$budget,$level,$seed,$mode,$Population,$Faction,$Ticks,$layout,$rate,$rule,$delay"}
+                            foreach($delay in $Delays){
+                                foreach($start in $Opening){
+                                    if($start -ne 'hold' -and ($layout -notin 'many','few' -or $mode -ne 'wizards')){throw 'Use wizard duels for opening controls'}
+                                    "$budget,$level,$seed,$mode,$Population,$Faction,$Ticks,$layout,$rate,$rule,$delay,$start"
+                                }
+                            }
                         }
                     }
                 }

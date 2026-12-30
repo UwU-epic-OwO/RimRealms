@@ -34,6 +34,15 @@ public sealed partial class OriginComp
         if(p.Faction!=Faction.OfPlayer && p.RaceProps.Humanlike && !originalKit.ContainsKey(p))
             originalKit.Add(p,TrialGear(p).Sum(TrialValue));
     }
+    // Probe the priority of the ordinary offensive pass without changing
+    // its prepared spells, collateral checks, targeting or resource policy.
+    static int offensiveUntil;
+    static bool TrialOffense(OriginComp __instance,Pawn __0,ref bool __result){
+        if(PowerTick>=offensiveUntil || !__instance.Delegated || __0==null ||
+            !__instance.AutoOffensiveSpell(__0))return true;
+        __result=true;
+        return false;
+    }
     internal void RaidTrial(Map map,Action<string> log){
         var dir=GenFilePaths.SaveDataFolderPath;
         string input=Path.Combine(dir,"trial.in");
@@ -45,6 +54,7 @@ public sealed partial class OriginComp
         if(args.Length>8)RaidPremium.TestPercent=int.Parse(args[8]);
         string policy=args.Length>9?args[9]:"fixed";
         int delay=args.Length>10?int.Parse(args[10]):0;
+        string opening=args.Length>11?args[11]:"hold";
         bool duel=formation is "many" or "few";
         bool many=formation=="many";
         C duelPath=mode=="wizards"?C.Wizard:mode=="melee"?C.Barbarian:C.Fighter;
@@ -180,6 +190,23 @@ public sealed partial class OriginComp
             }
             var team=records.Keys.Where(c=>c.Active).ToArray();
             foreach(var p in defenders)records.Add(p.GetComp<OriginComp>(),new());
+            var posts=defenders.ToDictionary(p=>p,p=>p.Position);
+            var moved=new HashSet<Pawn>();
+            var starts=new Dictionary<OriginComp,string>();
+            var counts=records.Keys.ToDictionary(c=>c,c=>0);
+            int preA=team.Count(c=>c.armorUntil>PowerTick),preD=0;
+            foreach(var pawn in defenders){
+                var c=pawn.GetComp<OriginComp>();
+                if(opening is "both" or "move")c.SetMovement(-1);
+                if(opening is "both" or "armor"){
+                    int left=c.SlotsLeft(1);
+                    if(c.PlateProtection || !c.RaidReady("armor"))throw new InvalidOperationException("Defender cannot prepare armor");
+                    c.StartSpellCooldown("armor",c.PayCast("armor",1));
+                    c.ApplyMageArmor();
+                    if(c.SlotsLeft(1)!=left-1)throw new InvalidOperationException("Armor not paid");
+                }
+                if(c.armorUntil>PowerTick)preD++;
+            }
             int Slots()=>team.Sum(c=>Enumerable.Range(1,9).Sum(c.SlotsLeft));
             int slots=Slots(),first=-1;
             float issued=kits.Values.SelectMany(k=>k).Sum(TrialValue);
@@ -199,6 +226,11 @@ public sealed partial class OriginComp
             if(!duel && spent>incident.points+.01f && team.Length>0)throw new InvalidOperationException("Above budget "+spent);
             if(duel && (team.Length!=attackers.Count || team.Any(c=>c.Build.Level!=level)))
                 throw new InvalidOperationException("Unexpected attacker level");
+            if(opening=="offense"){
+                offensiveUntil=PowerTick+180;
+                h.Patch(AccessTools.Method(typeof(OriginComp),nameof(TryAutoDefense)),
+                    prefix:new HarmonyMethod(typeof(OriginComp),nameof(TrialOffense)));
+            }
             int earlyA=-1,earlyD=-1;
             int start=GenTicks.TicksGame;
             var timer=System.Diagnostics.Stopwatch.StartNew();
@@ -216,6 +248,16 @@ public sealed partial class OriginComp
                     SyncTestPositions(attackers);
                     SyncTestPositions(defenders);
                     Find.TickManager.DoSingleTick();
+                    if(duel && mode=="wizards"){
+                        foreach(var p in defenders)if(Up(p) && posts[p]!=p.Position)moved.Add(p);
+                        foreach(var pair in records){
+                            var c=pair.Key;
+                            while(counts[c]<pair.Value.Count){
+                                var id=pair.Value[counts[c]++];
+                                if(!id.StartsWith("!") && !starts.ContainsKey(c))starts.Add(c,id+"@"+(t+1));
+                            }
+                        }
+                    }
                     if(t==599){earlyA=attackers.Count(Up);earlyD=defenders.Count(Up);}
                     if(first<0 && (attackers.Any(p=>!Up(p)) || defenders.Any(p=>!Up(p))))first=t+1;
                 }
@@ -240,6 +282,9 @@ public sealed partial class OriginComp
                 ["attackersDead"]=attackers.Count(p=>p.Dead),["defendersDead"]=defenders.Count(p=>p.Dead),
                 ["ticks"]=elapsed,["firstLoss"]=first,["msPerTick"]=timer.Elapsed.TotalMilliseconds/elapsed,
                 ["casts"]=spells.Count,["netSlots"]=slots-Slots(),["initialKit"]=before,["issuedKit"]=issued,["looseGear"]=loose,
+                ["opening"]=opening,["preA"]=preA,["preD"]=preD,["movedD"]=moved.Count,
+                ["firstA"]=string.Join(" ",team.Where(starts.ContainsKey).Select(c=>starts[c])),
+                ["firstD"]=string.Join(" ",defenders.Select(p=>p.GetComp<OriginComp>()).Where(starts.ContainsKey).Select(c=>starts[c])),
                 ["guardLevel"]=duel || formation=="party"?guardLevel:0,
                 ["retreating"]=attackers.Count(p=>Up(p) && (p.GetLord()?.CurLordToil is LordToil_ExitMap || p.CurJobDef==JobDefOf.Flee)),
                 ["policy"]=policy,["rate"]=RaidPremium.TestPercent,["delay"]=delay,["spent"]=spent,["guardCost"]=guardCost,

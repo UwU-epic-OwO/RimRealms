@@ -21,7 +21,7 @@ Use the following cases with the base game, Harmony and Core on the same templat
 
 - `open` and `cover` use normal flak vests and assault rifles without and with sandbags respectively.
 - `bows` uses greatbows and plate armor behind sandbags. `marine` uses excellent charge rifles and excellent marine armor there. Both change the whole loadout, so these rows cannot isolate quality from technology.
-- `party` uses the covered rifle setup with two level-10 fighters wielding longswords in place of rifles, two rangers, two clerics and two wizards. All eight use the highest delegation setting, including movement. Only the non-party fixtures receive scripted attack orders. Check defender spell releases separately from raider spells.
+- `party` uses the covered rifle setup with two level-10 fighters wielding longswords in place of rifles, two rangers, two clerics and two wizards. All eight use the highest resource setting. Movement is a separate control and remained at its default of holding position. Only the non-party fixtures receive scripted attack orders. Check defender spell releases separately from raider spells.
 
 ```powershell
 ./Tests/RaidTrials.ps1 -Game $gameCopy -Profile $template -Ticks 3600 -Formation cover,party -Modes ordinary,mixed,full,casters -Seeds 79,82
@@ -106,7 +106,7 @@ The 1,450-point seed 82 case sits between price bands. With the surcharge off th
 
 ### Matched skirmishes
 
-These are constructed fights outside the incident generator. The large side has six level-5 fighters with rifles, six level-5 barbarians with swords or seven level-5 wizards with rifles. The small side has two of the same class at the requested elite level. Both start in lines 18 cells apart with normal equipment, flak vests and combat skills of 12. The weapons are held constant by class. Pawn traits, class resources and generated spells can differ. The large side attacks in `many` and defends in `few`. The raider uses the hostile controller, the colonist uses full delegation. Each seed is played both ways. The roles rotate across newly generated groups, not cloned individuals.
+These are constructed fights outside the incident generator. The large side has six level-5 fighters with rifles, six level-5 barbarians with swords or seven level-5 wizards with rifles. The small side has two of the same class at the requested elite level. Both start in lines 18 cells apart with normal equipment, flak vests and combat skills of 12. The weapons are held constant by class. Pawn traits, class resources and generated spells can differ. The large side attacks in `many` and defends in `few`. The raider uses the hostile controller, the colonist uses the highest delegation resource setting with the default hold order. Each seed is played both ways. The roles rotate across newly generated groups, not cloned individuals.
 
 For this comparison normalize the body to 100 points, disable the equipment upgrade and include the same training and combination prices on both sides. Ignore the incident budget in duel mode. The first series against level 15 costs 1,320 vs 1,120 for martials and 2,216.8 vs 1,782.4 for wizards. The larger side won 15/18 but also had more points. The second series uses level 17 for equal martial costs and a 4.25% advantage for the larger wizard team (2,216.8 vs 2,126.4).
 
@@ -117,3 +117,19 @@ For this comparison normalize the body to 100 points, disable the equipment upgr
 | Wizards with rifles | 3/0/0 | 0/3/0 |
 
 The attackers won every wizard battle in the second series. For martial classes combined, the larger side won eight of twelve, lost three and had one timeout. Keep linear body cost for now. Three mirrored seeds are too few to estimate a universal headcount multiplier. Test a small increase to ranged martial training separately from existing Fireball pricing, varying distance, cover and target selection before changing live costs. No CE or Medieval Overhaul in these 52 battles.
+
+## Fourth round · Wizard openings
+
+[Opening data](WizardOpenings.csv) uses the level-17 duel setup above. The role, budget and equipment are held constant within each seed and direction. Compare seven level-5 wizards attacking two level-17 wizards and the reverse. The hostile NPCs always attack. The player side always defends on maximum spending. The test isolates decisions in this lane. It does not separate faction, spawn order, unit generation, movement AI and deployment geometry completely.
+
+```powershell
+./Tests/RaidTrials.ps1 -Game $gameCopy -Profile $template -Levels 17 -Modes wizards -Formation few,many -Seeds 79,82,93 -Ticks 3600 -Opening hold,move,armor,both,offense
+```
+
+- Hold uses the default movement policy. Move permits unrestricted pursuit. Armor prepares the same paid Mage Armor as a raider before tick one and checks expenditure of a level-one slot. Both combines pursuit with paid preparation.
+- Offense starts without a defender ward, holds position and lets the normal delegated offensive pass act on its existing threat before the normal defensive pass for the first 180 ticks. The smoke-only hook leaves counterspells, triage, spell availability, collateral and spending checks in place. There is no new player setting.
+- PreA and preD count active Mage Armor effects at staging. FirstA and firstD list each caster's first successful release and its elapsed tick. Omit casters who never completed a release. MovedD counts distinct defenders observed away from their starting cell, including involuntary movement. It cannot identify who ordered a move. A timeout leaves both sides standing.
+
+All attackers in the four control arms entered with paid Mage Armor. The hostile controller can search multiple enemy positions for a safe area spell. Player automation checks the current enemy position and additionally protects items, construction, stockpiles and home cells where relevant. It normally runs defense before offense. In these short-range fights, all 54 defenders without a prior ward first released Mage Armor. All 54 with a prior ward opened with Haste instead. Raiders won 6/6 in each control. Enabling movement or equalizing the initial ward alone did not eliminate the disparity.
+
+In the six offense-first tests, the seven level-5 wizards won in both directions on all three seeds. As defenders they released 4, 4 and 3 opening Fireballs. In the reverse fights only one of the two level-17 defenders finished an opening spell in each run, always Ice Storm. All six fights ended by tick 200. This suggests a decision-order problem in the original tests and a separate opening burst problem when both sides attack immediately. The seven wizards also have a 4.25% cost advantage. Do not fit a universal headcount multiplier from these fights. Check a shared threat-aware opening against dispersed and mixed targets before pricing the [proposed level distribution](RaidLevelProposal.md). No production decision logic changed.
