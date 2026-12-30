@@ -2,7 +2,7 @@
 param([string]$Preview,[switch]$Dungeon)
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName PresentationCore,PresentationFramework,WindowsBase
-$folder=Join-Path $PSScriptRoot '../Addons/RimRealmsBestiary/Textures/Things/RimRealms/Bestiary'
+$folder=Join-Path $PSScriptRoot '../Bestiary/Textures/Things/RimRealms/Bestiary'
 New-Item -ItemType Directory -Force -Path $folder | Out-Null
 $ink='211F1E'
 . (Join-Path $PSScriptRoot 'SpriteDrawing.ps1')

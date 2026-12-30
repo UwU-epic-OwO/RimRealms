@@ -53,11 +53,11 @@ public sealed class BestiaryEntryDef : Def
 [StaticConstructorOnStartup]
 internal static class Bestiary
 {
+    internal const string LegacyPackage="rimrealms.bestiary";
     internal static readonly BestiaryEntryDef[] Entries;
     static Bestiary(){
-        Entries=ModsConfig.IsActive("rimrealms.bestiary")?DefDatabase<BestiaryEntryDef>.AllDefsListForReading
-            .Where(e=>e.native?.RaceProps?.Animal==true && e.native.combatPower>0 && !e.concept.NullOrEmpty()).ToArray()
-            :Array.Empty<BestiaryEntryDef>();
+        Entries=DefDatabase<BestiaryEntryDef>.AllDefsListForReading
+            .Where(e=>e.native?.RaceProps?.Animal==true && e.native.combatPower>0 && !e.concept.NullOrEmpty()).ToArray();
         foreach(var entry in Entries)entry.FindProvider();
         SyncWildlife();
     }
@@ -65,7 +65,8 @@ internal static class Bestiary
     // Use the native biome list and population budget. Only our own records
     // can be removed, including when settings change in a running colony.
     static readonly Dictionary<BestiaryEntryDef,List<AnimalBiomeRecord>> added=new();
-    internal static void SyncWildlife(){
+    internal static void SyncWildlife(bool? encounters=null){
+        bool enabled=(encounters??SetupControls.BestiaryEncounters) && RimDndMod.Settings.monsterWildlife;
         var changed=new HashSet<BiomeDef>();
         var cache=AccessTools.Field(typeof(BiomeDef),"cachedAnimalCommonalities");
         foreach(var entry in Entries){
@@ -78,7 +79,7 @@ internal static class Bestiary
             foreach(var rec in records)
                 if(race.wildBiomes?.Remove(rec)==true)cache?.SetValue(rec.biome,null);
             records.Clear();
-            if(!RimDndMod.Settings.monsterWildlife || entry.Resolve(RimDndMod.Settings)!=entry.native)continue;
+            if(!enabled || entry.Resolve(RimDndMod.Settings)!=entry.native)continue;
             race.wildBiomes??=new();
             foreach(var b in DefDatabase<BiomeDef>.AllDefsListForReading){
                 if(!entry.Habitat(b) || b.animalDensity<=0 || race.wildBiomes.Any(x=>x.biome==b) ||
@@ -122,7 +123,7 @@ internal static class Bestiary
 public sealed class BestiaryPassage : IncidentWorker
 {
     static IEnumerable<BestiaryEntryDef> Visitors(Map map){
-        if(!RimDndMod.Settings.monsterVisitors || map==null || !map.IsPlayerHome || map.IsPocketMap ||
+        if(!SetupControls.BestiaryEncounters || !RimDndMod.Settings.monsterVisitors || map==null || !map.IsPlayerHome || map.IsPocketMap ||
             !map.Tile.Valid || map.Tile.LayerDef!=PlanetLayerDefOf.Surface ||
             GenHostility.AnyHostileActiveThreatToPlayer(map))yield break;
         foreach(var entry in Bestiary.Entries){

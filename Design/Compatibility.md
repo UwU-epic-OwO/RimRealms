@@ -1,6 +1,6 @@
 # RimRealms development roadmap
 
-Keep real-time play viable with Core alone. Core owns shared rules and compatibility. Core loads ancestry content with Biotech. Bestiary remains optional. Let players keep their preferred race and creature mods without doubling powers, spawns or rewards.
+Keep real-time play viable with Core alone. Core owns shared rules and compatibility. Core loads ancestry content with Biotech. Core includes the Bestiary and saves the encounter switch per colony. Let players keep their preferred race and creature mods without doubling powers, spawns or rewards.
 
 ## Core roadmap
 
@@ -9,7 +9,7 @@ The next update combines Core polish with Ancestries and Bestiary work to prepar
 | Work | Next decision |
 | --- | --- |
 | Core | Test [Guild rewards and travel](GuildQuests.md) alongside [industry and Artificer](IndustryChecks.md). Compare quest, crafting and trade costs in actual colonies. Check old saves, interrupted jobs and repeat claims before changing the balance. |
-| Optional packs | Review [creature and ancestry coverage](CreatureDesign.md) against [existing providers](../Guides/Compatibility.md). Look for a daily-life trait and a legendary encounter with a visible countermeasure. Test Bestiary with and without Biotech. |
+| Creature providers | Review [creature and ancestry coverage](CreatureDesign.md) against [existing providers](../Guides/Compatibility.md). Look for a daily-life trait and a legendary encounter with a visible countermeasure. Test Bestiary with and without Biotech. |
 | Campaigns | Explore linked expeditions, factions, dungeons and [planar travel](SpellAudit.md#future-map-support). Decide how persistent consequences work across travel, failure and reloads. |
 | Deferred | Revisit [turn-based combat](#turn-based-combat) once Core can support testing a second combat mode. |
 

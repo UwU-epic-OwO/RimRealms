@@ -103,7 +103,7 @@
     </lifeStages>
   </PawnKindDef>
   <RimDND.CreatureProfileDef>
-    <defName>RR_Profile_RimRealms_Mimic</defName><packageId>rimrealms.bestiary</packageId>
+    <defName>RR_Profile_RimRealms_Mimic</defName><packageId>rimdnd.attributes</packageId>
     <race>RimRealms_Mimic</race><concept>Mimic</concept>
     <types>Monstrosity</types><denyForms>true</denyForms><immunity>Acid</immunity>
   </RimDND.CreatureProfileDef>
@@ -136,7 +136,7 @@
     </lifeStages>
   </PawnKindDef>
   <RimDND.CreatureProfileDef>
-    <defName>RR_Profile_RimRealms_GelatinousCube</defName><packageId>rimrealms.bestiary</packageId>
+    <defName>RR_Profile_RimRealms_GelatinousCube</defName><packageId>rimdnd.attributes</packageId>
     <race>RimRealms_GelatinousCube</race><concept>Gelatinous cube</concept>
     <types>Ooze</types><denyForms>true</denyForms><immunity>Acid</immunity>
   </RimDND.CreatureProfileDef>
@@ -169,7 +169,7 @@
     </lifeStages>
   </PawnKindDef>
   <RimDND.CreatureProfileDef>
-    <defName>RR_Profile_RimRealms_DisplacerBeast</defName><packageId>rimrealms.bestiary</packageId>
+    <defName>RR_Profile_RimRealms_DisplacerBeast</defName><packageId>rimdnd.attributes</packageId>
     <race>RimRealms_DisplacerBeast</race><concept>Displacer beast</concept>
     <types>Monstrosity</types><denyForms>true</denyForms>
   </RimDND.CreatureProfileDef>

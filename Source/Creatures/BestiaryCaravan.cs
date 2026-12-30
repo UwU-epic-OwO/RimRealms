@@ -15,7 +15,7 @@ static class BestiaryRoutes
 {
     static BestiaryRoutes(){
         var def=DefDatabase<IncidentDef>.GetNamedSilentFail("RimRealms_MonsterAmbush");
-        if(def==null || !ModsConfig.IsActive("rimrealms.bestiary"))return;
+        if(def==null)return;
         var rates=def.mtbDaysByBiome;
         foreach(var biome in DefDatabase<BiomeDef>.AllDefsListForReading)
             if(biome.implemented && !biome.inVacuum && !rates.Any(r=>r.biome==biome))
@@ -28,7 +28,7 @@ public sealed class BestiaryCaravan : IncidentWorker_Ambush
     // Match the caravan manhunter discount. Vanilla's count helper always
     // generates at least two, which would overspend on a solitary large beast.
     internal static float Budget(float points)=>points*.75f;
-    internal static bool Suitable(IncidentParms parms)=>ModsConfig.IsActive("rimrealms.bestiary") &&
+    internal static bool Suitable(IncidentParms parms)=>SetupControls.BestiaryEncounters &&
         RimDndMod.Settings.caravanMonsters && parms.target is Caravan c && c.Spawned &&
         c.IsPlayerControlled && c.Tile.Valid && c.Tile.LayerDef==PlanetLayerDefOf.Surface &&
         !c.Tile.Tile.PrimaryBiome.inVacuum && parms.points>0 &&

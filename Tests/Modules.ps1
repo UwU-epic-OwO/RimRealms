@@ -1,22 +1,22 @@
-# The old package supplies a migration notice only. Core loads the same assets through Biotech.
+# Legacy packages carry notices only. Both sets of gameplay assets ship in Core.
 $ErrorActionPreference='Stop'
 $root=Split-Path $PSScriptRoot
-$bridge="$root/Addons/RimRealmsAncestors"
-$meta=([xml](Get-Content "$bridge/About/About.xml" -Raw)).ModMetaData
-if($meta.packageId -ne 'rimrealms.ancestors' -or $meta.modDependencies.li.packageId -notcontains 'rimdnd.attributes' -or
-   (Get-ChildItem $bridge -Directory | Where-Object Name -notin 'About','Languages')){throw 'Unexpected legacy module content'}
-foreach($lang in 'English','ChineseSimplified'){
-    $notice=[xml](Get-Content "$bridge/Languages/$lang/Keyed/Migration.xml" -Raw)
-    if(!$notice.LanguageData.RR_AncestriesMigration){throw "Missing $lang migration notice"}
+foreach($id in 'Ancestors','Bestiary'){
+    $bridge="$root/Addons/RimRealms$id"
+    $meta=([xml](Get-Content "$bridge/About/About.xml" -Raw)).ModMetaData
+    if($meta.packageId -cne "rimrealms.$($id.ToLowerInvariant())" -or $meta.modDependencies.li.packageId -notcontains 'rimdnd.attributes' -or
+       (Get-ChildItem $bridge -Directory | Where-Object Name -notin 'About','Languages')){throw "Unexpected legacy module content in $id"}
+    $key=if($id -eq 'Ancestors'){'RR_AncestriesMigration'}else{'RR_BestiaryMigration'}
+    foreach($lang in 'English','ChineseSimplified'){
+        $notice=[xml](Get-Content "$bridge/Languages/$lang/Keyed/Migration.xml" -Raw)
+        if(!$notice.LanguageData.$key){throw "Missing $lang migration notice for $id"}
+    }
 }
 $folders=[xml](Get-Content "$root/LoadFolders.xml" -Raw)
 if(!$folders.SelectSingleNode('//li[@IfModActive="ludeon.rimworld.biotech" and text()="Biotech/Ancestries"]')){throw 'Unconditional ancestry assets'}
-foreach($pack in 'Biotech/Ancestries','Addons/RimRealmsBestiary'){
+if(!$folders.SelectSingleNode('//li[not(@*) and text()="Bestiary"]')){throw 'Bestiary must load without DLC'}
+foreach($pack in 'Biotech/Ancestries','Bestiary'){
     $path=Join-Path $root $pack
-    if($pack -like 'Addons/*'){
-        $deps=([xml](Get-Content "$path/About/About.xml" -Raw)).ModMetaData.modDependencies.li.packageId
-        if($deps -notcontains 'rimdnd.attributes' -or $deps -contains 'ludeon.rimworld.biotech'){throw "$pack prerequisites"}
-    }
     if(Test-Path "$path/Assemblies"){throw "$pack duplicates the Core assembly"}
     $en=@{};$zh=@{};$injected=@{}
     foreach($set in 'English/Keyed','ChineseSimplified/Keyed','ChineseSimplified/DefInjected'){
@@ -44,7 +44,7 @@ foreach($pack in 'Biotech/Ancestries','Addons/RimRealmsBestiary'){
     $fields=0
     foreach($xmlFile in Get-ChildItem "$path/Defs" -Recurse -Filter *.xml){
         $defs=[xml](Get-Content $xmlFile.FullName -Raw -Encoding utf8)
-        if($pack -eq 'Biotech/Ancestries' -and $defs.SelectSingleNode('/Defs/RimDND.CreatureProfileDef[packageId!="rimdnd.attributes"]')){
+        if($defs.SelectSingleNode('/Defs/RimDND.CreatureProfileDef[not(packageId="rimdnd.attributes")]')){
             throw "Stale profile owner in $xmlFile"
         }
         foreach($def in $defs.SelectNodes('/Defs/*[defName]')){

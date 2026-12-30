@@ -3,7 +3,7 @@
 [CmdletBinding(SupportsShouldProcess)]
 param(
     [string]$GameDir='D:\Steam\steamapps\common\RimWorld',
-    [ValidateSet('Core','Ancestries','Bestiary','Both')][string]$Profile='Core',
+    [ValidateSet('Core','Biotech')][string]$Profile='Core',
     [switch]$QuickTest,
     [switch]$WithVEF,
     [switch]$Interactive
@@ -13,8 +13,8 @@ $game=(Resolve-Path -LiteralPath $GameDir).Path
 $exe=Join-Path $game 'RimWorld.exe'
 $version=(Get-Content -LiteralPath "$game/Version.txt" -First 1).Trim()
 if(!(Test-Path -LiteralPath $exe -PathType Leaf) -or $version -notlike '1.7.*'){throw 'Select a RimWorld 1.7 installation.'}
-$path=Join-Path $PSScriptRoot "Profile/Installed/$Profile"
-foreach($dir in 'Profile','Profile/Installed',"Profile/Installed/$Profile","Profile/Installed/$Profile/Config"){
+$path=Join-Path $PSScriptRoot "Profile/Installed/Integrated-$Profile"
+foreach($dir in 'Profile','Profile/Installed',"Profile/Installed/Integrated-$Profile","Profile/Installed/Integrated-$Profile/Config"){
     $folder=Join-Path $PSScriptRoot $dir
     if((Test-Path -LiteralPath $folder) -and ((Get-Item -LiteralPath $folder).Attributes -band [IO.FileAttributes]::ReparsePoint)){
         throw "The test profile cannot point to another folder: $folder"
@@ -33,7 +33,7 @@ foreach($dir in "$game/Mods",$workshop){
     }
 }
 $ids=@('brrainz.harmony','ludeon.rimworld')
-if($Profile -in 'Ancestries','Both'){$ids+='ludeon.rimworld.biotech'}
+if($Profile -eq 'Biotech'){$ids+='ludeon.rimworld.biotech'}
 $vefId='oskarpotocki.vanillafactionsexpanded.core'
 # Honor the installed Core's dependency list when it differs from this checkout.
 if($available.ContainsKey('rimdnd.attributes')){
@@ -42,7 +42,6 @@ if($available.ContainsKey('rimdnd.attributes')){
 }
 if($WithVEF -or $installedDeps -contains $vefId){$ids+=$vefId}
 $ids+='rimdnd.attributes'
-if($Profile -in 'Bestiary','Both'){$ids+='rimrealms.bestiary'}
 foreach($id in $ids){
     if(!$id.StartsWith('ludeon.') -and !$available.ContainsKey($id)){throw "Missing installed mod: $id. No game files were changed."}
 }

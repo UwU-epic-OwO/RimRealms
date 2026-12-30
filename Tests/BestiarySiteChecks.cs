@@ -15,6 +15,8 @@ public sealed partial class OriginComp
         var home=Caster.Map;
         var rules=RimDndMod.Settings;
         var difficulty=Find.Storyteller.difficulty;
+        var colony=Current.Game.GetComponent<SetupControls>();
+        bool encounters=colony.bestiaryEncounters;
         bool violence=difficulty.allowViolentQuests,enabled=rules.monsterSites;
         var choices=rules.monsterChoices;
         int frequency=rules.raiderFrequency;
@@ -30,6 +32,10 @@ public sealed partial class OriginComp
             rules.monsterChoices=Bestiary.Entries.ToDictionary(e=>e.defName,e=>pirates || dungeon && e.concept!="Mimic"?2:1);
             rules.raiderFrequency=pirates?2:0;
             difficulty.allowViolentQuests=true;
+            rules.monsterSites=true;
+            colony.bestiaryEncounters=false;
+            check(!script.root.TestRun(Fresh()),"Colony opt-out blocks guarded sites with the global switch on");
+            colony.bestiaryEncounters=true;
             rules.monsterSites=false;
             check(!script.root.TestRun(slate),"Disabled guarded hoards stay out of quest pool");
             rules.monsterSites=true;
@@ -82,6 +88,7 @@ public sealed partial class OriginComp
             rules.monsterChoices=choices;
             rules.raiderFrequency=frequency;
             rules.monsterSites=enabled;
+            colony.bestiaryEncounters=encounters;
             difficulty.allowViolentQuests=violence;
         }
     }

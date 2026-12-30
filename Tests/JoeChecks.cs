@@ -12,13 +12,13 @@ public sealed partial class OriginComp
             "Core supplies native genes alongside Joe's xenotypes");
         if(!SetupControls.NativeLineages && Caster.genes?.Xenotype==XenotypeDefOf.Baseliner && familyOrigins?.Count is not >0)
             check(!HasHeritage("Human"),"Provider compatibility leaves vanilla baseliners unchanged");
-        if(!ModsConfig.IsActive("rimrealms.bestiary") && ModsConfig.IsActive("DankPyon.Medieval.Overhaul")){
+        if(ModsConfig.IsActive("DankPyon.Medieval.Overhaul")){
             foreach(var (id,tag) in new[]{("AncientTroll",CreatureType.Giant),("RusticMimic",CreatureType.Monstrosity),("RoyalMimic",CreatureType.Monstrosity)}){
                 var def=ThingDef.Named("DankPyon_"+id);
-                check(Creatures.Mapping(def)?.types==tag && !Creatures.BeastForm(def),id+" classified without Bestiary");
+                check(Creatures.Mapping(def)?.types==tag && !Creatures.BeastForm(def),id+" classified alongside native creatures");
             }
-            check(Bestiary.Entries.Length==0 && DefDatabase<QuestScriptDef>.GetNamedSilentFail("RR_TheLostVault")==null,
-                "External monster profiles do not enable native encounters");
+            check(Bestiary.Entries.Single(e=>e.concept=="Troll").alternative?.race.defName=="DankPyon_AncientTroll",
+                "Bestiary recognizes the provider without duplicating trolls");
         }
         Pawn Make(string kind,bool hostile=false){
             var x=DefDatabase<XenotypeDef>.GetNamed("Joe_"+kind+"_Xeno");

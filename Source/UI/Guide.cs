@@ -53,7 +53,6 @@ public sealed class MainTabWindow_Guide : MainTabWindow
             if(id=="Caverns" && (!guild || DefDatabase<ThingDef>.GetNamedSilentFail("RR_IceSpire")==null)) continue;
             if(id=="Runes" && (!guild || DefDatabase<ThingDef>.GetNamedSilentFail("RR_RuneFlameTongue")==null)) continue;
             if(id=="Tools" && (!guild || DefDatabase<ThingDef>.GetNamedSilentFail("RR_Jug")==null)) continue;
-            if(id=="Beasts" && !ModsConfig.IsActive("rimrealms.bestiary")) continue;
             if(id=="Ancestry" && !ModsConfig.BiotechActive) continue;
             all.Add(new Chapter(id));
         }

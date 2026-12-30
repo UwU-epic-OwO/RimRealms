@@ -9,6 +9,9 @@ public sealed partial class OriginComp
 {
     internal void JournalChecks(bool reload,Action<bool,string> check,Action<string> log){
         var book=FieldJournal.CurrentBook;
+        if(GenCommandLine.CommandLineArgPassed("rrbeastupgrade"))
+            check(SetupControls.BestiaryEncounters && book.Known(ThingDef.Named("RimRealms_Basilisk")),
+                "Old Bestiary colony retains encounter settings and corpse discovery");
         var rules=RimDndMod.Settings;
         var entry=Bestiary.Entries.Single(e=>e.concept=="WinterWolf");
         var kind=entry.native;
@@ -45,6 +48,10 @@ public sealed partial class OriginComp
     internal void BestiaryChecks(Action<bool,string> check,Action<string> log){
         var rules=RimDndMod.Settings;
         var before=rules.Copy();
+        var colony=Current.Game.GetComponent<SetupControls>();
+        bool enabled=colony.bestiaryEncounters;
+        if(GenCommandLine.CommandLineArgPassed("rrnewbeasts"))
+            check(SetupControls.BestiaryEncounters,"New colonies default to Bestiary encounters");
         var forest=DefDatabase<BiomeDef>.GetNamed("TemperateForest");
         var desert=DefDatabase<BiomeDef>.GetNamed("Desert");
         var tundra=DefDatabase<BiomeDef>.GetNamed("Tundra");
@@ -56,6 +63,14 @@ public sealed partial class OriginComp
         try{
             rules.monsterChoices.Clear();
             rules.monsterWildlife=true;
+            colony.bestiaryEncounters=false;
+            Bestiary.SyncWildlife();
+            var blocked=new IncidentParms{target=map,forced=true};
+            check(!forest.AllWildAnimals.Contains(owl.native) &&
+                !DefDatabase<IncidentDef>.GetNamed("RimRealms_MonsterPassage").Worker.TryExecute(blocked) &&
+                !DefDatabase<IncidentDef>.GetNamed("RimRealms_SkywyrmArrival").Worker.TryExecute(blocked),
+                "Colony opt-out suppresses native wildlife and visitors");
+            colony.bestiaryEncounters=true;
             Bestiary.SyncWildlife();
             foreach(var e in Bestiary.Entries)log(e.defName+" · "+e.Description(rules));
             check(owl.Resolve(rules)?.defName==(external?"DND_Owlbear":"RimRealms_Owlbear") &&
@@ -151,6 +166,7 @@ public sealed partial class OriginComp
             check(!incident.Worker.TryExecute(parms),"No duplicate wild pack");
             foreach(var p in pack)p.Destroy();
         }finally{
+            colony.bestiaryEncounters=enabled;
             rules.Use(before);
             Bestiary.SyncWildlife();
         }

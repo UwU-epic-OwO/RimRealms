@@ -57,9 +57,8 @@ internal static partial class Forms
         ["Human"]=(0,36),["Mist"]=(0,20)
     };
     static Forms(){
-        if(ModsConfig.IsActive("rimrealms.bestiary"))
-            foreach(var id in new[]{SkywyrmComp.Race,SkywyrmComp.Frost,SkywyrmComp.Storm,SkywyrmComp.Venom})
-                if(Race(id)?.race?.AnyPawnKind!=null)Bodies[id]=(0,165);
+        foreach(var id in new[]{SkywyrmComp.Race,SkywyrmComp.Frost,SkywyrmComp.Storm,SkywyrmComp.Venom})
+            if(Race(id)?.race?.AnyPawnKind!=null)Bodies[id]=(0,165);
         DiscoverBodies();
     }
     internal static int[] Scores(ThingDef def)=>def.GetModExtension<FormProfile>()?.scores?.ToArray()??OriginTemplates.Species(def)??Block.Tens;

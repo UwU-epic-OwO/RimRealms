@@ -32,8 +32,13 @@ public sealed partial class OriginComp
         caravan.Notify_Teleported();
         var parms=new IncidentParms{target=caravan,points=EncounterPoints,forced=true};
         var options=RimDndMod.Settings;
-        bool saved=options.caravanMonsters;
+        var colony=Current.Game.GetComponent<SetupControls>();
+        bool saved=options.caravanMonsters,encounters=colony.bestiaryEncounters;
         try{
+            options.caravanMonsters=true;
+            colony.bestiaryEncounters=false;
+            check(!BestiaryCaravan.Suitable(parms),"Colony opt-out blocks ambushes with the global switch on");
+            colony.bestiaryEncounters=true;
             options.caravanMonsters=false;
             // Vanilla caches CanFireNow for a whole tick, so probe the changing filters directly.
             check(!BestiaryCaravan.Suitable(parms),"Monster ambush opt-out protects caravans");
@@ -44,7 +49,7 @@ public sealed partial class OriginComp
             log("Ambush route · "+testEncounterTile.Tile.PrimaryBiome.defName+" · "+testEncounterTile);
             check(incident.Worker.CanFireNow(parms) && incident.Worker.TryExecute(parms),
                 "Vanilla ambush queues an encounter map");
-        }finally{options.caravanMonsters=saved;}
+        }finally{options.caravanMonsters=saved;colony.bestiaryEncounters=encounters;}
     }
 
     internal void FinishBestiaryCaravanChecks(Action<bool,string> check,Action<string> log){

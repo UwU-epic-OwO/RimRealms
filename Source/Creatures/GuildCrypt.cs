@@ -26,11 +26,11 @@ public sealed partial class GuildStair : MapPortal
 {
     public override bool AutoDraftOnEnter=>true;
     static PawnKindDef Monster(BiomeDef biome){
-        // An installed Bestiary owns opt-outs and provider selection. Without it
+        // When Bestiary encounters are off, preserve the old Core behavior and
         // only use animals covered by a verified, external Core profile.
-        if(Bestiary.Entries.Length>0)return Bestiary.PickDungeon(biome,400);
+        if(SetupControls.BestiaryEncounters)return Bestiary.PickDungeon(biome,400);
         return DefDatabase<PawnKindDef>.AllDefsListForReading.Where(k=>
-            k.RaceProps?.Animal==true && k.combatPower>0 && k.combatPower<=400 &&
+            k.RaceProps?.Animal==true && k.race.modContentPack?.PackageIdPlayerFacing!=Bestiary.LegacyPackage && k.combatPower>0 && k.combatPower<=400 &&
             Creatures.Mapping(k.race) is {packageId:not "rimdnd.attributes",concept:not "Mimic"})
             .RandomElementWithFallback();
     }

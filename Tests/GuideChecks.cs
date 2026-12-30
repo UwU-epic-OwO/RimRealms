@@ -75,6 +75,14 @@ public sealed class GuideChecks : GameComponent
                             (!Translator.TryTranslate("RR_AncestriesMigration",out var notice) ||
                             !notice.ToString().Contains(zh?"旧版族裔扩展":"old Ancestries add-on")))
                             throw new Exception("Missing migration notice");
+                        Report("Bestiary encounters="+SetupControls.BestiaryEncounters+" species="+Bestiary.Entries.Length);
+                        if(Bestiary.Entries.Length!=8 || DefDatabase<MainButtonDef>.GetNamedSilentFail("RR_FieldJournal")==null ||
+                            GenCommandLine.CommandLineArgPassed("rrlegacycore") && SetupControls.BestiaryEncounters)
+                            throw new Exception("Unexpected Bestiary content or migration default");
+                        if(GenCommandLine.CommandLineArgPassed("rrbeastbridge") &&
+                            (!Translator.TryTranslate("RR_BestiaryMigration",out var message) ||
+                            !message.ToString().Contains(zh?"旧版怪物图鉴":"old Bestiary")))
+                            throw new Exception("Missing Bestiary migration notice");
                         Find.MainTabsRoot.EscapeCurrentTab();
                         Find.WindowStack.Add(new WorldRules());
                         Report("Native lineages="+SetupControls.NativeLineages+" families="+AncestryGeneration.Families.Length);
@@ -99,7 +107,7 @@ public sealed class GuideChecks : GameComponent
                         id=="Aim"?(zh?"打断瞄准":"interrupt aiming"):name);
                     bool installed=id switch{
                         "Ancestry"=>ModsConfig.BiotechActive,
-                        "Beasts"=>ModsConfig.IsActive("rimrealms.bestiary"),
+                        "Beasts"=>true,
                         "Auto" or "Classes" or "Aim" or "Scores" or "Delegate" or "Combat"=>true,
                         _=>DefDatabase<ThingDef>.GetNamedSilentFail("RR_NoticeBoard")!=null
                     };

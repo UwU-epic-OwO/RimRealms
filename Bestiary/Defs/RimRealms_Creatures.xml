@@ -90,7 +90,7 @@
   </PawnKindDef>
   <RimDND.CreatureProfileDef>
     <defName>RR_Profile_RimRealms_Owlbear</defName>
-    <packageId>rimrealms.bestiary</packageId>
+    <packageId>rimdnd.attributes</packageId>
     <race>RimRealms_Owlbear</race>
     <concept>Owlbear</concept>
     <types>Monstrosity</types>
@@ -157,7 +157,7 @@
   </PawnKindDef>
   <RimDND.CreatureProfileDef>
     <defName>RR_Profile_RimRealms_WinterWolf</defName>
-    <packageId>rimrealms.bestiary</packageId>
+    <packageId>rimdnd.attributes</packageId>
     <race>RimRealms_WinterWolf</race>
     <concept>WinterWolf</concept>
     <types>Monstrosity</types>
@@ -225,7 +225,7 @@
   </PawnKindDef>
   <RimDND.CreatureProfileDef>
     <defName>RR_Profile_RimRealms_Basilisk</defName>
-    <packageId>rimrealms.bestiary</packageId>
+    <packageId>rimdnd.attributes</packageId>
     <race>RimRealms_Basilisk</race>
     <concept>Basilisk</concept>
     <types>Monstrosity</types>

@@ -31,7 +31,7 @@ Build with `Build.ps1 -Smoke`. In an isolated profile with Harmony and Core, use
 | Fresh colony, then Runed | `-rrgear`, then `-rrbound` | Bag capacity, CE wearer stats if enabled, one rune, steel mace after reload |
 | Fresh colony with Medieval Overhaul | `-rrmedieval` | Apply the rune to a provider weapon and retain material and identity |
 
-Add one of `-rrcloister`, `-rrfoundry`, `-rrice`, `-rrtoxic` or `-rrvolcanic` to the crypt or lich check to force the layout. Run `-rrdispatch` with the Guild probe for equipment jobs, the portal and allied aid. Add `-rrmimic` with Bestiary to exercise the disguised chest.
+Add one of `-rrcloister`, `-rrfoundry`, `-rrice`, `-rrtoxic` or `-rrvolcanic` to the crypt or lich check to force the layout. Run `-rrdispatch` with the Guild probe for equipment jobs, the portal and allied aid. Add `-rrmimic` with Bestiary encounters enabled to exercise the disguised chest.
 
 For [contract objectives](../Tests/GuildContractChecks.cs), run `-rimdndclass -rrcontracts` on a fresh colony. Use no extra switch for the foundry or one of `-rrwarg`, `-rrrescue`, `-rrarchive`, `-rrsignal`. Repeat with `-rrcaravan`. Reload Halfway and Owed with the same flags plus `-rimdndreload`. On separate Halfway copies test failure with `-rrlostdepot`, `-rrlostrescue`, `-rrlostarchive` or `-rrlostsignal` for the matching objective.
 

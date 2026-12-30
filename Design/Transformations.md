@@ -49,7 +49,7 @@ Wounds, diseases and other health effects on the original pawn continue to exist
 
 ## Modded forms
 
-Search the picker by translated name, race ID, mod title or package ID. The list shows the source mod, ability scores, speed, vitality and any required Druid level. Core reads installed animal definitions once. Compatible ordinary modded animals can appear without Bestiary or a patch. Turn on **Limit modded forms to mapped creatures** under world creature settings for built-in choices, creature mappings and explicit form profiles only.
+Search the picker by translated name, race ID, mod title or package ID. The list shows the source mod, ability scores, speed, vitality and any required Druid level. Core reads installed animal definitions once. Compatible ordinary modded animals can appear without a patch. Turn on **Limit modded forms to mapped creatures** under world creature settings for built-in choices, creature mappings and explicit form profiles only.
 
 Wild Shape, Animal Shapes and Polymorph require beasts. Shapechange and True Polymorph can also use compatible mapped monsters, including dragons. For example, the Alpha Animals Forsaken Behemoth gains fire breath with a six-second shared cooldown. The Menagerie Faerie Dragon grants no fire attack. Borrowing a form never runs the original animal’s AI, reproduction, loot or training components. The sheet identifies the borrowed anatomy, while wounds and implants remain on the original body. Borrowed limbs have no independent injury records.
 

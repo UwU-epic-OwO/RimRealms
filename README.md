@@ -24,7 +24,7 @@ What if your RimWorld colony was also your D&D party? Give your cook a spellbook
 
 ![Two eligible workers sharing the Battlemage preset](Design/Workshop/Showcase/Assign-EN.gif)
 
-**Take a contract.** Spend 25 wood on a guild notice board, raid a ruined keep and bring a survivor home. [The Adventurers’ Guild](Guides/Guild.md) is part of Core. [Bestiary expeditions](Guides/Bestiary.md#caravan-expeditions) are separate.
+**Take a contract.** Spend 25 wood on a guild notice board, raid a ruined keep and bring a survivor home. Core includes both [the Adventurers’ Guild](Guides/Guild.md) and [Bestiary expeditions](Guides/Bestiary.md#caravan-expeditions).
 
 ![The Fallen Champion contract at the guild board](Design/Workshop/Gallery/05b-Guild.jpg)
 
@@ -54,13 +54,15 @@ These features are in the development build. Check the [published downloads](htt
 | [Companions](Guides/Companions.md) | Beast Master, spirit workers and long-term summons |
 | [Travel](Guides/Travel.md) | Gates, teleportation circles and moving supplies |
 
-## Optional packs and development
+## One Core download
+
+The development build includes the [Bestiary](Guides/Bestiary.md) with eight monsters, four skywyrms and a field journal. No DLC is required. Biotech adds [Ancestries](Guides/Ancestries.md).
+
+Back up your colony, update Core and disable the old Bestiary and Ancestries downloads. Keep the current mod list if RimWorld offers to restore the old one. Keep Biotech enabled for saves with ancestry genes.
+
+Each colony keeps the features it previously used. Enable new encounters or lineages for an older colony under **Mod settings → RimRealms → World & creatures**. These switches preserve existing creatures, field notes, quests and genes. New colonies default to both features when available.
 
 Combat Extended support is experimental. The [appearance mods in the trailer](Design/Trailer/Credits.md) are optional.
-
-In the development build, Core includes [Ancestries](Guides/Ancestries.md) with Biotech. Keep Biotech enabled for saves with ancestry genes. Back up your colony, update Core and disable the old Ancestries download. Keep the current mod list if RimWorld offers to restore the old one. Colonies that used the add-on keep lineages enabled. Other existing colonies can opt in under **Mod settings → RimRealms → World & creatures**.
-
-The two downloads are Core and optional Bestiary. [Bestiary](Guides/Bestiary.md) adds monsters, dragons and expeditions.
 
 [Guild contracts and magic items](Guides/Guild.md) · [Raid casters and field medicine](Guides/Combat.md#hostile-adventurers) · [Tiny Hut](Guides/Travel.md#tiny-hut)
 

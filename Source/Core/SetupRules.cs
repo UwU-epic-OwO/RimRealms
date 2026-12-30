@@ -11,13 +11,20 @@ namespace RimDND;
 // Missing keys in existing colonies retain the hazard rules of their era.
 public sealed class SetupControls : GameComponent
 {
-    public SetupControls(Game game){}
+    public SetupControls(Game game){
+        // Biome definitions outlive a colony. Restore the default before generating
+        // the starting map, even if the last colony opted out of encounters.
+        if(Scribe.mode==LoadSaveMode.Inactive && RimDndMod.Settings is {} settings)
+            Bestiary.SyncWildlife(settings.newColonyBestiary);
+    }
     bool hazardEra,bodyHealth;
-    internal bool nativeLineages;
-    bool lineageRuleLoaded;
-    static bool HadAncestries=>ScribeMetaHeaderUtility.loadedModIdsList?.Contains(Ancestry.LegacyPackage,StringComparer.OrdinalIgnoreCase)==true;
+    internal bool nativeLineages,bestiaryEncounters;
+    bool colonyRulesLoaded;
+    static bool HadPack(string id)=>ScribeMetaHeaderUtility.loadedModIdsList?.Contains(id,StringComparer.OrdinalIgnoreCase)==true;
+    internal static bool BestiaryEncounters=>Current.Game?.GetComponent<SetupControls>() is {colonyRulesLoaded:true} colony
+        ? colony.bestiaryEncounters : RimDndMod.Settings?.newColonyBestiary!=false;
     internal static bool NativeLineages=>Heritage.NativeEnabled &&
-        (Current.Game?.GetComponent<SetupControls>() is {lineageRuleLoaded:true} colony
+        (Current.Game?.GetComponent<SetupControls>() is {colonyRulesLoaded:true} colony
             ? colony.nativeLineages : RimDndMod.Settings?.newColonyLineages!=false);
     internal static bool BodyHealth=>Current.Game?.GetComponent<SetupControls>()?.bodyHealth==true;
     internal void SyncBodies(){
@@ -29,22 +36,29 @@ public sealed class SetupControls : GameComponent
         Current.Game?.GetComponent<SetupControls>()?.hazardEra==true;
     public override void LoadedGame(){
         // Colonies from before SetupControls have no component node to deserialize.
-        if(!lineageRuleLoaded)nativeLineages=HadAncestries;
-        lineageRuleLoaded=true;
+        if(!colonyRulesLoaded){
+            nativeLineages=HadPack(Ancestry.LegacyPackage);
+            bestiaryEncounters=HadPack(Bestiary.LegacyPackage);
+        }
+        colonyRulesLoaded=true;
+        Bestiary.SyncWildlife();
         SyncBodies();
         OriginComp.ApplySlaveRule();
     }
     public override void StartedNewGame(){
-        lineageRuleLoaded=true;
+        colonyRulesLoaded=true;
         nativeLineages=RimDndMod.Settings.newColonyLineages;
+        bestiaryEncounters=RimDndMod.Settings.newColonyBestiary;
+        Bestiary.SyncWildlife();
         hazardEra=true;
         bodyHealth=RimDndMod.Settings?.newColonyHealth==true;
         SyncBodies();
     }
     public override void ExposeData(){
-        // Always write the choice. After the first upgrade the old package ID can disappear.
-        if(Scribe.mode==LoadSaveMode.LoadingVars)lineageRuleLoaded=true;
-        Scribe_Values.Look(ref nativeLineages,"rrNativeLineages",HadAncestries,forceSave:true);
+        // Always write both choices. After the first upgrade the old package IDs can disappear.
+        if(Scribe.mode==LoadSaveMode.LoadingVars)colonyRulesLoaded=true;
+        Scribe_Values.Look(ref nativeLineages,"rrNativeLineages",HadPack(Ancestry.LegacyPackage),forceSave:true);
+        Scribe_Values.Look(ref bestiaryEncounters,"rrBestiaryEncounters",HadPack(Bestiary.LegacyPackage),forceSave:true);
         Scribe_Values.Look(ref hazardEra,"rrHazardEra",false);
         Scribe_Values.Look(ref bodyHealth,"rrBodyHealth",false);
     }
@@ -197,7 +211,7 @@ internal sealed class RulesPanel
         GUI.color=Gold;
         Widgets.Label(new Rect(rect.x,rect.y,rect.width,36),DisplayText.Get("RimRealms   ·   World rules"));
         GUI.color=style.Muted;Text.Font=GameFont.Small;
-        Widgets.Label(new Rect(rect.x,rect.y+36,rect.width,27),tab==1 && Heritage.NativeEnabled && Current.ProgramState==ProgramState.Playing ?
+        Widgets.Label(new Rect(rect.x,rect.y+36,rect.width,27),tab==1 && Current.ProgramState==ProgramState.Playing ?
             "RR_ColonyScope".Translate().ToString():DisplayText.Get(tab==2?"Combat options are global. The health model is fixed when a colony starts.":"Applies to all colonies. Existing scores and confirmed choices are preserved."));
         GUI.color=Color.white;
         ClassWindow.OverviewRule(rect.x,rect.y+70,rect.width);
@@ -271,10 +285,16 @@ internal sealed class RulesPanel
                     WorldMode.Neutral=>"Display six 10s and suspend score editing and attribute effects. Stored rolls are preserved.",
                     WorldMode.ClassesOnly=>"Only classed pawns use attribute effects. You can still prepare a recruit’s scores before choosing a class.",
                     _=>"All eligible pawns use six attributes. Humanlike pawns also gain backstory bonuses."});
+                if(Translator.TryTranslate("RR_BestiaryMigration",out var beastNotice))Note(beastNotice);
+                var world=Current.ProgramState==ProgramState.Playing && o==RimDndMod.Settings
+                    ? Current.Game.GetComponent<SetupControls>() : null;
+                if(world!=null)
+                    Toggle("RRHelp_bestiaryEncounters","RR_ColonyBestiary".Translate(),ref world.bestiaryEncounters);
+                Toggle("RRHelp_bestiaryEncounters","RR_NewBestiary".Translate(),ref o.newColonyBestiary);
                 if(Translator.TryTranslate("RR_AncestriesMigration",out var migration))Note(migration);
                 if(Heritage.NativeEnabled){
-                    if(Current.ProgramState==ProgramState.Playing && o==RimDndMod.Settings && Current.Game.GetComponent<SetupControls>() is {} colony)
-                        Toggle("RRHelp_nativeLineages","RR_ColonyLineages".Translate(),ref colony.nativeLineages);
+                    if(world!=null)
+                        Toggle("RRHelp_nativeLineages","RR_ColonyLineages".Translate(),ref world.nativeLineages);
                     Toggle("RRHelp_nativeLineages","RR_NewLineages".Translate(),ref o.newColonyLineages);
                     Toggle("RRHelp_ancestryFactions","Include ancestries in factions",ref o.ancestryFactions);
                     Note("RR_Module_AncestryHelp".Translate());
@@ -316,26 +336,24 @@ internal sealed class RulesPanel
                     "Cantrips only","Ranks 1–3","Ranks 1–6","All ranks");
                 o.enemySpellCap=new[]{0,3,6,9}[cap];
                 Note("Limits hostile prepared spells and validates casts again at release. Higher tiers enable control spells and Power Word Kill. This does not change player spells or raise hostile attributes.");
-                if(ModsConfig.IsActive("rimrealms.bestiary")){
-                    Toggle("RRHelp_monsterWildlife","Bestiary wildlife in local biomes",ref o.monsterWildlife);
-                    Toggle("RRHelp_monsterVisitors","Passing monster groups",ref o.monsterVisitors);
-                    Toggle("RRHelp_caravanMonsters","Monster encounters on caravan journeys",ref o.caravanMonsters);
-                    Toggle("RRHelp_monsterSites","Quests at monster lairs and adventurer camps",ref o.monsterSites);
-                    Note("Auto uses a compatible creature from another mod when available. Off stops new Bestiary encounters for that species. These options leave existing animals and other mods’ spawns alone.");
-                    if(Sources("RRHelp_beastSources","RR_Module_BeastSources",ref showMonsters)){
-                        foreach(var entry in Bestiary.Entries){
-                            int mode=Select("RRHelp_monsterChoice",entry.LabelCap,entry.Mode(o),"Auto","RimRealms","Off");
-                            if(mode==0)o.monsterChoices.Remove(entry.defName);
-                            else o.monsterChoices[entry.defName]=mode;
-                            Note(entry.Description(o));
-                        }
+                Toggle("RRHelp_monsterWildlife","Bestiary wildlife in local biomes",ref o.monsterWildlife);
+                Toggle("RRHelp_monsterVisitors","Passing monster groups",ref o.monsterVisitors);
+                Toggle("RRHelp_caravanMonsters","Monster encounters on caravan journeys",ref o.caravanMonsters);
+                Toggle("RRHelp_monsterSites","Quests at monster lairs and adventurer camps",ref o.monsterSites);
+                Note("Auto uses a compatible creature from another mod when available. Off stops new Bestiary encounters for that species. These options leave existing animals and other mods’ spawns alone.");
+                if(Sources("RRHelp_beastSources","RR_Module_BeastSources",ref showMonsters)){
+                    foreach(var entry in Bestiary.Entries){
+                        int mode=Select("RRHelp_monsterChoice",entry.LabelCap,entry.Mode(o),"Auto","RimRealms","Off");
+                        if(mode==0)o.monsterChoices.Remove(entry.defName);
+                        else o.monsterChoices[entry.defName]=mode;
+                        Note(entry.Description(o));
                     }
-                    Toggle("RRHelp_wildDragons","Allow rare visits from wild skywyrms",ref o.wildDragons);
-                    Note("Visitors can be tamed and trained. Turning this off only stops future visits.");
-                    if(o.wildDragons){
-                        Toggle("RRHelp_overlapDragons","Allow visits alongside other wild dragons",ref o.overlapDragons);
-                        Note("When off, a wild dragon from a supported mod pauses new skywyrm visits on its map. Tamed dragons can always share the map.");
-                    }
+                }
+                Toggle("RRHelp_wildDragons","Allow rare visits from wild skywyrms",ref o.wildDragons);
+                Note("Visitors can be tamed and trained. Turning this off only stops future visits.");
+                if(o.wildDragons){
+                    Toggle("RRHelp_overlapDragons","Allow visits alongside other wild dragons",ref o.overlapDragons);
+                    Note("When off, a wild dragon from a supported mod pauses new skywyrm visits on its map. Tamed dragons can always share the map.");
                 }
                 Toggle("RRHelp_mappedFormsOnly","Limit modded forms to mapped creatures",ref o.mappedFormsOnly);
                 Toggle("RRHelp_rollSpecies","Apply the world roll method to animal variation",ref o.rollSpecies);

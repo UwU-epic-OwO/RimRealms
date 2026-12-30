@@ -72,13 +72,13 @@ Run `Build.ps1` for the player DLL, `Build.ps1 -Smoke` for the isolated probe an
 
 Run the standalone [workshop and Artificer probes](IndustryChecks.md) with `-rrindustry`. Reload IndustryCheckpoint with `-rrindustry -rrindustryload`.
 
-Run `-rrguide` separately in English and with Chinese preferences plus `-rrchinese`. Check the guild, contract, dungeon, cavern, relation, rune, tool, Arcane crafts and Artificer tuning pages in Core. Repeat with Biotech and Bestiary separately and together for the ancestry and bestiary chapters.
+Run `-rrguide` separately in English and with Chinese preferences plus `-rrchinese`. Check the guild, contract, dungeon, cavern, relation, rune, tool, Arcane crafts and Artificer tuning pages in Core. Check the Bestiary chapter with and without Biotech. Only the ancestry chapter needs Biotech.
 
 | Switch alongside `-rimdndclass` | Coverage |
 | --- | --- |
 | `-rrpsychic -rrcandidate` | Damage families, borrowed body overflow, recovery, mind protection, physical brain health, practice and structure definitions. Repeat with CE. Use `-rrpsychic` alone on a body-health colony. |
 | `-rrhut`, then `-rrhut -rimdndreload` | Save TinyHut050 with an occupant. Restore in a fresh profile. Verify the original bed, remaining shelter lifetime, sleep, immunity and expiry. |
-| `-rrguild -rrdispatch` | Exercise the gear commands and work jobs, portal menu in both directions, reward collection and allied reinforcements in successive raids. Add `-rrmimic` with Bestiary to trigger a disguised chest on the mission map. |
+| `-rrguild -rrdispatch` | Exercise the gear commands and work jobs, portal menu in both directions, reward collection and allied reinforcements in successive raids. Add `-rrmimic` with Bestiary encounters enabled to trigger a disguised chest on the mission map. |
 | `-rrpersist -rrupgrade` | Write RRIntegrityA with the old gameplay code and a test writer. Preserve rrIntegrity.txt, add `-rimdndreload` in the newer build, then load RRIntegrityB with `-rrfinal`. Run both modes, adding `-rrbodyhp` for the opted-in fixture. |
 | `-rrfabricatebill` | Cast Fabricate with a level 7 Wizard at a stonecutter’s bench. Skip the suspended bill, consume one hauled chunk and one rank 4 slot and produce 20 granite blocks. |
 | `-rrguild` | [Guild save sequence and focused switches](GuildQuests.md#persistence-and-verification) for offers, sites, return, settlement and magic items |
@@ -123,7 +123,7 @@ Run `-rrguide` separately in English and with Chinese preferences plus `-rrchine
 | `-rrreview -rrphase` | Walk a drafted Wizard up to a sealed room, reject a blocked and a distant destination, cross twice with Ethereal Step and check the next movement order. Run with and without CE. |
 | `-rrreview -rrtriage` | Set up a drafted Cleric with automation paused. Run the divine healing checks including simultaneous treatment of two wounds. |
 | `-rrreview` with `-rrmindfilm`, `-rrsealfilm`, `-rrriftfilm` or `-rrsoulfilm` | Use a disposable colony for each. Check `Arcana review complete`, sound counts and engine errors. Confirm that a wall stays intact, four lights share a sound, saves change the psychic contact, and the marked colonist returns after death. Add `-rrnocapture` for logs only. |
-| `-rrreview` with `-rrheroclip`, `-rrsummonclip`, `-rrfolkclip` or `-rrshapeclip` | Run each in a separate disposable colony, with and without CE. Enable Biotech and colony lineages for folk, Bestiary for forms. Use `-rrnocapture` for logs only. Check one primary cue, the resolved marks and their retirement. The weapon fixtures inject successful hit callbacks. The last Wild Shape step applies an exact form-depleting hit. |
+| `-rrreview` with `-rrheroclip`, `-rrsummonclip`, `-rrfolkclip` or `-rrshapeclip` | Run each in a separate disposable colony, with and without CE. Enable Biotech and colony lineages for folk. Core supplies the Bestiary forms. Use `-rrnocapture` for logs only. Check one primary cue, the resolved marks and their retirement. The weapon fixtures inject successful hit callbacks. The last Wild Shape step applies an exact form-depleting hit. |
 | `-rrreview -rrcolonychecks` | Exercise healing, failed cures, prosthetics and resurrection, then undraft for fabrication. Check divination, lighting, walls and boons. |
 | `-rrreview` with `-rrworkfilm`, `-rrmercyfilm` or `-rromensfilm` | Use a separate disposable colony per scene. Match the effect count and release sound to real crops, panels, patients or scan results. Arcane Eye opens a report which the test dismisses to resume time. Add `-rrnocapture` for logs only. |
 | `-rrmagefight` | Observe a level 20 Evoker against a pursuing Rogue and then a line of three turrets and riflemen. Add `-rrfortress` for seven turrets and six level 16 Champion snipers. Count shots and read the trace for releases, interrupts and remaining defenses. |

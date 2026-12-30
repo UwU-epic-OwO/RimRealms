@@ -30,6 +30,9 @@
   <RR_HostileRankBlocked>This spell exceeds the hostile spell rank limit.</RR_HostileRankBlocked>
   <RR_ColonyLineages>Enable RimRealms lineages in this colony</RR_ColonyLineages>
   <RR_NewLineages>Enable RimRealms lineages in new colonies</RR_NewLineages>
-  <RR_ColonyScope>Lineages are saved per colony. Faction settings apply to all colonies with lineages enabled.</RR_ColonyScope>
+  <RR_ColonyScope>Each colony saves its switches. Encounter types and species sources are global.</RR_ColonyScope>
+  <RR_ColonyBestiary>Enable Bestiary encounters in this colony</RR_ColonyBestiary>
+  <RR_NewBestiary>Enable Bestiary encounters in new colonies</RR_NewBestiary>
+  <RRHelp_bestiaryEncounters>Controls new Bestiary wildlife, visiting monsters and skywyrms, caravan ambushes and guarded quests. Turning this off keeps existing creatures, quests and journal entries. Other mods still control their own spawns. Older saves without Bestiary start with this off.</RRHelp_bestiaryEncounters>
   <RRHelp_nativeLineages>Controls Baseliner and native lineage powers, random ancestry on reincarnation and extra faction rolls. Xenotypes, genes, saved choices, mixed heritage and other mods’ lineages remain available. Older colonies without the Ancestries add-on start with this off.</RRHelp_nativeLineages>
 </LanguageData>

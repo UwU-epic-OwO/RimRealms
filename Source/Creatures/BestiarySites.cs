@@ -16,7 +16,7 @@ public sealed class QuestNode_BestiarySite : QuestNode
 {
     public bool dungeon;
     protected override bool TestRunInt(Slate slate){
-        if(!ModsConfig.IsActive("rimrealms.bestiary") || !RimDndMod.Settings.monsterSites ||
+        if(!SetupControls.BestiaryEncounters || !RimDndMod.Settings.monsterSites ||
             !Find.Storyteller.difficulty.allowViolentQuests)return false;
         var tile=slate.Get<PlanetTile>("siteTile",PlanetTile.Invalid);
         return tile.Valid && tile.LayerDef==PlanetLayerDefOf.Surface &&

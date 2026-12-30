@@ -16,7 +16,8 @@ public sealed partial class GameProbe
         var map=Find.CurrentMap;
         var shooter=map.mapPawns.FreeColonistsSpawned.First();
         bool ce=ModsConfig.IsActive("CETeam.CombatExtended");
-        bool bestiary=ModsConfig.IsActive("rimrealms.bestiary");
+        bool bestiary=Bestiary.Entries.Length==8;
+        check(bestiary,"Core includes the Bestiary armor fixtures");
         int samples=ce?12:120;
         log($"CE={ce} Bestiary={bestiary} samples={samples}");
         // Force hit location, then let the loaded damage worker resolve penetration and injuries.
@@ -126,8 +127,10 @@ public sealed partial class GameProbe
             var flyer=(site+IntVec3.East).GetThingList(map).OfType<PawnFlyer>().First(f=>f.FlyingPawn==dragon);
             for(int tick=0;tick<240 && flyer.Spawned;tick++)flyer.DoTick();
             check(dragon.Spawned && dragon.Position==site+IntVec3.East && d.FlightBlock!=null,"Land with flight cooldown");
-            var foe=PawnGenerator.GeneratePawn(PawnKindDefOf.Pirate,Faction.OfPirates,map.Tile);
+            var hostile=BestiaryGuards.Outlaws??Find.FactionManager.AllFactions.First(f=>f.def.humanlikeFaction && f.HostileTo(Faction.OfPlayer));
+            var foe=PawnGenerator.GeneratePawn(PawnKindDefOf.Pirate,hostile,map.Tile);
             GenSpawn.Spawn(foe,site+new IntVec3(4,0,0),map);
+            check(foe.HostileTo(dragon) && !foe.Downed,"Hostile breath target");
             d.manualOnly=true;
             dragon.mindState.enemyTarget=foe;
             d.CompTickInterval(40);
@@ -156,9 +159,15 @@ public sealed partial class GameProbe
                     grown.kindDef.lifeStages.Count==3 && grown.AllComps.OfType<SkywyrmComp>().Count()==1,"Element and anatomy "+k.label);
                 check(grown.GetComp<OriginComp>().BreathDefense(family)==.5f &&
                     grown.GetComp<OriginComp>().BreathDefense(DamageFamily.Force)==1f,"Half damage only for matching element "+k.label);
-                var victim=PawnGenerator.GeneratePawn(PawnKindDefOf.Pirate,Faction.OfPirates,map.Tile);
+                // Test the impact on an unarmored adult without faction xenotype rolls.
+                // A random pirate can have elemental defenses or poison immunity.
+                var victim=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist,Faction.OfPlayer,
+                    tile:map.Tile,forceGenerateNewPawn:true,canGeneratePawnRelations:false,fixedBiologicalAge:26,
+                    allowPregnant:false,forcedXenotype:ModsConfig.BiotechActive?XenotypeDefOf.Baseliner:null));
                 GenSpawn.Spawn(victim,origin+IntVec3.North,map);
                 victim.apparel.DestroyAll();
+                check(!victim.Downed && victim.GetComp<OriginComp>().BreathDefense(family)==1f &&
+                    (i!=3 || victim.GetStatValue(StatDefOf.ToxicResistance)<1f),"Unprotected breath target "+k.label);
                 float before=victim.health.hediffSet.hediffs.OfType<Hediff_Injury>().Sum(h=>h.Severity);
                 DragonBody.Exhale(grown,victim,new[]{victim},24,comp.Element);
                 check(i==3?victim.health.hediffSet.HasHediff(HediffDefOf.ToxicBuildup):

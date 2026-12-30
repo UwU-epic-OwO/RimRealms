@@ -158,7 +158,7 @@
   </PawnKindDef>
   <RimDND.CreatureProfileDef>
     <defName>RR_Profile_RimRealms_Troll</defName>
-    <packageId>rimrealms.bestiary</packageId>
+    <packageId>rimdnd.attributes</packageId>
     <race>RimRealms_Troll</race>
     <concept>Troll</concept>
     <types>Giant</types>
@@ -239,7 +239,7 @@
   </PawnKindDef>
   <RimDND.CreatureProfileDef>
     <defName>RR_Profile_RimRealms_Hydra</defName>
-    <packageId>rimrealms.bestiary</packageId>
+    <packageId>rimdnd.attributes</packageId>
     <race>RimRealms_Hydra</race>
     <concept>Hydra</concept>
     <types>Monstrosity</types>

@@ -30,6 +30,9 @@
   <RR_HostileRankBlocked>此法术超出敌方可用的最高环阶。</RR_HostileRankBlocked>
   <RR_ColonyLineages>在当前殖民地启用 RimRealms 血统能力</RR_ColonyLineages>
   <RR_NewLineages>在新殖民地默认启用 RimRealms 血统能力</RR_NewLineages>
-  <RR_ColonyScope>血统开关随存档保存。派系设置适用于所有已启用血统的殖民地。</RR_ColonyScope>
+  <RR_ColonyScope>当前殖民地的开关随存档保存。各类遭遇和物种来源设置全局生效。</RR_ColonyScope>
+  <RR_ColonyBestiary>在当前殖民地启用怪物图鉴遭遇</RR_ColonyBestiary>
+  <RR_NewBestiary>在新殖民地默认启用怪物图鉴遭遇</RR_NewBestiary>
+  <RRHelp_bestiaryEncounters>控制图鉴新增的野生动物、过境怪物、天穹龙来访、远行队伏击和守卫任务。关闭后保留已有生物、任务和图鉴记录。其他模组仍可生成生物。未使用旧版图鉴的存档默认关闭。</RRHelp_bestiaryEncounters>
   <RRHelp_nativeLineages>控制基准人和 RimRealms 异种的血统能力、随机转生与额外派系抽取。关闭后保留异种、基因、已选血统以及混血和其他模组的传承。旧版未启用族裔扩展的殖民地默认关闭。</RRHelp_nativeLineages>
 </LanguageData>

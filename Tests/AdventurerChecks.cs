@@ -155,14 +155,14 @@ public sealed partial class OriginComp
         }
         var snapshot=Path.Combine(GenFilePaths.SaveDataFolderPath,"adventurers.txt");
         if(!reload){
-            check(DefDatabase<IncidentDef>.GetNamedSilentFail("RimRealms_SkywyrmArrival")==null,"Core has no skywyrm incident");
-            check(Bestiary.Entries.Length==0 &&
-                DefDatabase<IncidentDef>.GetNamedSilentFail("RimRealms_MonsterPassage")==null &&
-                DefDatabase<IncidentDef>.GetNamedSilentFail("RimRealms_MonsterAmbush")==null &&
-                DefDatabase<QuestScriptDef>.GetNamedSilentFail("RR_TheGuardedHoard")==null &&
-                DefDatabase<QuestScriptDef>.GetNamedSilentFail("RR_TheLostVault")==null &&
-                DefDatabase<PawnKindDef>.GetNamedSilentFail("RimRealms_Hydra")==null,
-                "Core alone has no Bestiary wildlife, encounters or guarded quests");
+            check(Bestiary.Entries.Length==8 &&
+                DefDatabase<IncidentDef>.GetNamedSilentFail("RimRealms_SkywyrmArrival")!=null &&
+                DefDatabase<IncidentDef>.GetNamedSilentFail("RimRealms_MonsterPassage")!=null &&
+                DefDatabase<IncidentDef>.GetNamedSilentFail("RimRealms_MonsterAmbush")!=null &&
+                DefDatabase<QuestScriptDef>.GetNamedSilentFail("RR_TheGuardedHoard")!=null &&
+                DefDatabase<QuestScriptDef>.GetNamedSilentFail("RR_TheLostVault")!=null &&
+                DefDatabase<PawnKindDef>.GetNamedSilentFail("RimRealms_Hydra")!=null,
+                "Core includes Bestiary definitions independently of encounter settings");
             bool OrdinaryRaid(float points,int seed){
                 var old=map.mapPawns.AllPawnsSpawned.Select(p=>p.thingIDNumber).ToHashSet();
                 var incident=new IncidentParms{

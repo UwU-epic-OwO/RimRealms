@@ -19,7 +19,7 @@ public sealed class Options : ModSettings
     public bool newColonyHealth,mappedFormsOnly;
     public bool foodSaves=true,woundSaves=true,outbreakSaves=true;
     public bool blastSaves=true,trapSaves=true,lanceSaves=true,forceSaves=true,legacySaves;
-    public bool newColonyLineages=true;
+    public bool newColonyLineages=true,newColonyBestiary=true;
     public bool overlapDragons=false,wildDragons=true,ancestryFactions=true;
     public bool monsterSites=true,caravanMonsters=true,monsterVisitors=true,monsterWildlife=true;
     public Dictionary<string,int> monsterChoices=new();
@@ -63,6 +63,7 @@ public sealed class Options : ModSettings
         ancestryChoices=new(source.ancestryChoices);
         wildDragons=source.wildDragons;
         overlapDragons=source.overlapDragons;
+        newColonyBestiary=source.newColonyBestiary;
         newColonyLineages=source.newColonyLineages;
         ancestryFactions=source.ancestryFactions;
         heroicRolls=source.heroicRolls;rollSpecies=source.rollSpecies;
@@ -99,6 +100,7 @@ public sealed class Options : ModSettings
         Scribe_Values.Look(ref enemyAbilityActivity,"rrEnemyAbilityActivity",1);
         Scribe_Values.Look(ref enemySpellCap,"rrEnemySpellCap",9);
         NormalizeEnemyOptions();
+        Scribe_Values.Look(ref newColonyBestiary,"rrNewColonyBestiary",true);
         Scribe_Values.Look(ref newColonyLineages,"rrNewColonyLineages",true);
         Scribe_Values.Look(ref ancestryFactions,"rrAncestryFactions",true);
         Scribe_Collections.Look(ref ancestryChoices,"rrAncestryChoices",LookMode.Value,LookMode.Value);
@@ -140,7 +142,15 @@ public sealed class RimDndMod : Mod
         p.GetComp<OriginComp>()?.HasClassLevels == true);
     public RimDndMod(ModContentPack content) : base(content)
     {
-        Ancestry.ConfigureFolders(content);
+        // Legacy content packs still supply their own defs, textures and translations.
+        // The notice-only replacements share the IDs, so check for the original XML.
+        void SkipDuplicate(string id,string file,string folder){
+            var legacy=ModLister.GetActiveModWithIdentifier(id);
+            if(legacy==null || !System.IO.File.Exists(System.IO.Path.Combine(legacy.RootDir.FullName,"Defs",file)))return;
+            content.foldersToLoadDescendingOrder.RemoveAll(path=>("/"+path.Replace('\\','/').TrimEnd('/')).EndsWith("/"+folder,StringComparison.OrdinalIgnoreCase));
+        }
+        if(ModsConfig.BiotechActive)SkipDuplicate(Ancestry.LegacyPackage,"RimRealms_Ancestors.xml","Biotech/Ancestries");
+        SkipDuplicate(Bestiary.LegacyPackage,"RimRealms_Creatures.xml","Bestiary");
         Instance=this;
         Settings = GetSettings<Options>();
         Refresh();
@@ -155,7 +165,7 @@ public sealed class RimDndMod : Mod
     {
         base.WriteSettings();
         if(Current.ProgramState==ProgramState.Playing)OriginComp.ApplySlaveRule();
-        if(ModsConfig.IsActive("rimrealms.bestiary"))Bestiary.SyncWildlife();
+        Bestiary.SyncWildlife();
         if(Heritage.NativeEnabled)AncestryGeneration.Refresh();
         Refresh();
         if(SetupControls.BodyHealth)Current.Game.GetComponent<SetupControls>().SyncBodies();

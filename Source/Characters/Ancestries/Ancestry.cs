@@ -16,14 +16,6 @@ internal readonly struct Ancestry
     internal static bool Native(Def def)=>def?.modContentPack?.PackageIdPlayerFacing is string id &&
         (id.Equals(OurPackage,StringComparison.OrdinalIgnoreCase) || id.Equals(LegacyPackage,StringComparison.OrdinalIgnoreCase));
 
-    // A stale manual install still supplies its own XML, translations and textures.
-    // The notice-only Workshop bridge has the same ID but no content.
-    internal static void ConfigureFolders(ModContentPack core){
-        if(!ModsConfig.BiotechActive)return;
-        var legacy=ModLister.GetActiveModWithIdentifier(LegacyPackage);
-        if(legacy!=null && System.IO.File.Exists(System.IO.Path.Combine(legacy.RootDir.FullName,"Defs","RimRealms_Ancestors.xml")))
-            core.foldersToLoadDescendingOrder.RemoveAll(path=>path.Replace('\\','/').TrimEnd('/').EndsWith("Biotech/Ancestries",StringComparison.OrdinalIgnoreCase));
-    }
     static readonly Dictionary<string,string> joeLineages=new(){
         ["Joe_DarkElf_Xeno"]="Elf", ["Joe_WoodElf_Xeno"]="Elf",
         ["Joe_HillDwarf_Xeno"]="Dwarf", ["Joe_MountainDwarf_Xeno"]="Dwarf",

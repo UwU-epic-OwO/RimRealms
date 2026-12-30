@@ -11,14 +11,12 @@ namespace RimDND;
 // colony about that animal, not a different mod's attacks or vulnerabilities.
 public sealed class FieldJournal : GameComponent
 {
-    readonly bool enabled=ModsConfig.IsActive("rimrealms.bestiary");
     HashSet<string> seen=new();
     internal static FieldJournal CurrentBook=>Current.Game.GetComponent<FieldJournal>();
     internal bool Known(ThingDef race)=>seen.Contains(race.defName);
     internal int Count=>seen.Count;
     public FieldJournal(Game game){}
     public override void ExposeData(){
-        if(!enabled && seen.Count==0 && Scribe.mode==LoadSaveMode.Saving)return;
         Scribe_Collections.Look(ref seen,"rrFieldNotes",LookMode.Value);
         seen??=new();
     }
@@ -33,7 +31,7 @@ public sealed class FieldJournal : GameComponent
     }
     HashSet<ThingDef> roster;
     internal bool Observe(Pawn creature){
-        if(!enabled || creature==null || creature is SummonedPawn || Known(creature.def) ||
+        if(creature==null || creature is SummonedPawn || Known(creature.def) ||
             !(roster??=new HashSet<ThingDef>(Races())).Contains(creature.def))return false;
         Thing subject=creature.Dead?(Thing)creature.Corpse:creature;
         if(subject?.Spawned!=true || subject.Position.Fogged(subject.Map))return false;
@@ -49,7 +47,6 @@ public sealed class FieldJournal : GameComponent
         return false;
     }
     internal void Survey(){
-        if(!enabled)return;
         foreach(var map in Find.Maps){
             if(map.mapPawns.FreeColonistsSpawnedCount==0)continue;
             foreach(var p in map.mapPawns.AllPawnsSpawned)Observe(p);
@@ -58,7 +55,7 @@ public sealed class FieldJournal : GameComponent
         }
     }
     public override void GameComponentTick(){
-        if(enabled && Find.TickManager.TicksGame%300==0)Survey();
+        if(Find.TickManager.TicksGame%300==0)Survey();
     }
 }
 
@@ -117,7 +114,7 @@ public sealed class MainTabWindow_FieldJournal : MainTabWindow
                 foreach(var race in group){
                     var pack=race.modContentPack;
                     string provider=pack.PackageIdPlayerFacing.ToLowerInvariant() switch{
-                        "rimrealms.bestiary"=>"RimRealms",
+                        "rimdnd.attributes" or Bestiary.LegacyPackage=>"RimRealms",
                         "mooloh.dndmenagerie"=>"Menagerie",
                         _=>pack.Name
                     };

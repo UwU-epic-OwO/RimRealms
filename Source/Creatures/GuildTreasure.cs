@@ -37,7 +37,7 @@ public sealed partial class GuildStair
             return chest;
         }
         Spawn(legacy?west:Landmark(map,manifest,west),0);
-        bool mimic=RimDndMod.Settings.monsterSites && Rand.Chance(.35f) &&
+        bool mimic=SetupControls.BestiaryEncounters && RimDndMod.Settings.monsterSites && Rand.Chance(.35f) &&
             Bestiary.Entries.FirstOrDefault(e=>e.concept=="Mimic")?.Resolve(RimDndMod.Settings) is PawnKindDef kind &&
             BestiaryTrickComp.TryPlaceDisguise(kind,east,map);
         if(!mimic)Spawn(east,1);
