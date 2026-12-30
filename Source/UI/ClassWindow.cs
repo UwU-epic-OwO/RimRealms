@@ -137,7 +137,12 @@ public sealed partial class ClassWindow : Window
             Forecast();
         }
     }
-    void SetStep(Step value){ if(step!=value)featFilter="";step=value; listScroll=Vector2.zero; }
+    void SetStep(Step value){
+        browser=null;
+        if(value==Step.Feat && HasFeatStep){OpenFeats(null);value=Step.Review;}
+        step=value;
+        listScroll=Vector2.zero;
+    }
     internal void Select(PathClass proposed)
     {
         if(!Build.CanTake(proposed)) return;
@@ -268,6 +273,7 @@ public sealed partial class ClassWindow : Window
             using var palette=Theme.Enter();
             Theme.Paint(rect.size);
             float w=rect.width-68;
+            if(browser!=null){DrawFeatPage(rect);return;}
             Header(rect);
             if(choiceDraft!=null){DrawGrants(rect);return;}
             var box=new Rect(34,109,w,rect.height-189);

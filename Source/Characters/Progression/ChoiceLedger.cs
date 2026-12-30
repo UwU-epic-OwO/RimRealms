@@ -224,10 +224,20 @@ public sealed partial class ClassWindow
             Rule(split+10,66,rw);
             float listTop=74;
             bool spell=Progression.IsSpellChoice(row.id);
-            if((spell || row.id.StartsWith("Feat ")) && row.options.Length>10){
-                row.options=SearchFeats(row.options,new Rect(split+20,listTop,rw-8,30),ref grantFilter,ref optionScroll,spell);
+            if(row.id is "Origin" or "Boon" || row.id.StartsWith("Feat ")){
+                if(Pick(new Rect(split+22,listTop,rw-22,44),"RR_FB_Browse".Translate()+"   ›",true))
+                    OpenFeats(row);
+                if(row.current!=""){
+                    FeatureArt.Draw(FeatureArt.FeatIcon(row.current),split+24,listTop+62,56);
+                    TextAt(split+94,listTop+62,rw-88,56,row.current,Gold,TextAnchor.MiddleLeft,true);
+                    Paragraph(new Rect(split+24,listTop+125,rw-24,h-listTop-130),FeatDescription(row.current),Light);
+                }
+                row.options=Array.Empty<string>();
+            }
+            if(spell && row.options.Length>10){
+                row.options=SearchSpells(row.options,new Rect(split+20,listTop,rw-8,30),ref grantFilter,ref optionScroll);
                 listTop+=39;
-                if(row.options.Length==0)TextAt(split+20,listTop,rw-12,34,spell?"No matching spells":"No matching feats",Theme.Muted);
+                if(row.options.Length==0)TextAt(split+20,listTop,rw-12,34,"No matching spells",Theme.Muted);
             }
             var entries=new Rect[row.options.Length];
             void List(bool draw){
@@ -266,21 +276,17 @@ public sealed partial class ClassWindow
                     if(!draw)entries[j]=new Rect(0,y,rw-20,0);
                     if(skill?TrainingItem(ref entries[j],d,v,row.expertise,row.current==v,row.current):
                         Item(ref entries[j],icon,title,description,row.current==v,enabled)){
-                        error="";
-                        row.apply(v);
-                        trainingRows.Clear();
-                        if(error==""){
-                            var next=GrantRows().FirstOrDefault(x=>x.current=="");
-                            if(next!=null){grantFilter="";selectedKey=next.id;optionScroll=Vector2.zero;}
-                        }
+                        ApplyGrant(row,v);
                         break;
                     }
                     y+=entries[j].height+3;
                 }
             }
-            List(false);
-            Widgets.BeginScrollView(new Rect(split+20,listTop,rw,h-listTop-2),ref optionScroll,new Rect(0,0,rw-18,entries.LastOrDefault().yMax));
-            try{List(true);}finally{Widgets.EndScrollView();}
+            if(entries.Length>0){
+                List(false);
+                Widgets.BeginScrollView(new Rect(split+20,listTop,rw,h-listTop-2),ref optionScroll,new Rect(0,0,rw-18,entries.Last().yMax));
+                try{List(true);}finally{Widgets.EndScrollView();}
+            }
         }finally{Widgets.EndGroup();}
         float fy=rect.height-70;
         Rule(43,fy-8,w);

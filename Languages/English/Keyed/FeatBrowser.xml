@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_FB_Title>Choose a feat</RR_FB_Title>
+  <RR_FB_Boon>Choose an epic boon</RR_FB_Boon>
+  <RR_FB_Origin>Choose an origin feat</RR_FB_Origin>
+  <RR_FB_Improve>Ability improvement  +2</RR_FB_Improve>
+  <RR_FB_ImproveTip>Spend two ability points instead of taking a feat.</RR_FB_ImproveTip>
+  <RR_FB_Only>Available only</RR_FB_Only>
+  <RR_FB_All>All</RR_FB_All>
+  <RR_FB_Combat>Combat</RR_FB_Combat>
+  <RR_FB_Defense>Defense</RR_FB_Defense>
+  <RR_FB_Magic>Magic</RR_FB_Magic>
+  <RR_FB_Utility>Utility</RR_FB_Utility>
+  <RR_FB_Scores>Any score</RR_FB_Scores>
+  <RR_FB_Any>+1 any ability</RR_FB_Any>
+  <RR_FB_Select>Select feat</RR_FB_Select>
+  <RR_FB_SelectBoon>Select boon</RR_FB_SelectBoon>
+  <RR_FB_UsePoints>Choose ability points</RR_FB_UsePoints>
+  <RR_FB_Ready>Available</RR_FB_Ready>
+  <RR_FB_Locked>Unavailable</RR_FB_Locked>
+  <RR_FB_Owned>Already taken the maximum number of times.</RR_FB_Owned>
+  <RR_FB_Slots>Requires shared spell slots. Pact slots do not count.</RR_FB_Slots>
+  <RR_FB_Three>Requires three untrained proficiencies.</RR_FB_Three>
+  <RR_FB_One>Requires one untrained proficiency.</RR_FB_One>
+  <RR_FB_Saves>Requires an untrained saving throw.</RR_FB_Saves>
+  <RR_FB_Refund>Go back and use Refund ASI to free two points before replacing this improvement.</RR_FB_Refund>
+  <RR_FB_Cap>All eligible abilities are at their limit.</RR_FB_Cap>
+  <RR_FB_Browse>Browse choices</RR_FB_Browse>
+  <RR_FB_Count>Showing {0} of {1}</RR_FB_Count>
+</LanguageData>

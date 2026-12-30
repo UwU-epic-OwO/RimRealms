@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_FB_Title>选择专长</RR_FB_Title>
+  <RR_FB_Boon>选择史诗恩惠</RR_FB_Boon>
+  <RR_FB_Origin>选择起源专长</RR_FB_Origin>
+  <RR_FB_Improve>属性提升  +2</RR_FB_Improve>
+  <RR_FB_ImproveTip>放弃本次专长，获得两点可分配的属性点。</RR_FB_ImproveTip>
+  <RR_FB_Only>仅显示可选项</RR_FB_Only>
+  <RR_FB_All>全部</RR_FB_All>
+  <RR_FB_Combat>战斗</RR_FB_Combat>
+  <RR_FB_Defense>防御</RR_FB_Defense>
+  <RR_FB_Magic>魔法</RR_FB_Magic>
+  <RR_FB_Utility>实用</RR_FB_Utility>
+  <RR_FB_Scores>不限属性</RR_FB_Scores>
+  <RR_FB_Any>任意属性 +1</RR_FB_Any>
+  <RR_FB_Select>选用专长</RR_FB_Select>
+  <RR_FB_SelectBoon>选用恩惠</RR_FB_SelectBoon>
+  <RR_FB_UsePoints>选择属性点</RR_FB_UsePoints>
+  <RR_FB_Ready>可选</RR_FB_Ready>
+  <RR_FB_Locked>不可选</RR_FB_Locked>
+  <RR_FB_Owned>已达到选取次数上限。</RR_FB_Owned>
+  <RR_FB_Slots>需要共享法术位，契约法术位不计入。</RR_FB_Slots>
+  <RR_FB_Three>需要三项尚未受训的熟练项。</RR_FB_Three>
+  <RR_FB_One>需要一项尚未受训的熟练项。</RR_FB_One>
+  <RR_FB_Saves>需要一项尚未熟练的豁免。</RR_FB_Saves>
+  <RR_FB_Refund>请先返回并退还已分配的属性点，腾出两点后再替换这次属性提升。</RR_FB_Refund>
+  <RR_FB_Cap>所有符合条件的属性均已达到上限。</RR_FB_Cap>
+  <RR_FB_Browse>浏览选项</RR_FB_Browse>
+  <RR_FB_Count>显示 {0} / {1} 项</RR_FB_Count>
+</LanguageData>
