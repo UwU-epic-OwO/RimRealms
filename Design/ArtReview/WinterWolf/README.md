@@ -10,4 +10,6 @@ RimWorld 1.7.5041, isolated Core quicktest with a local art test mod. These are 
 
 Run `pwsh -STA -File Design/ArtReview/WinterWolf/Draw.ps1` from the repository root to regenerate only the three original [pilot textures](Pilot). Production art and definitions remain unchanged.
 
-The darker rim holds against grass and the belly tuck separates the chest from the haunch. The shoulder ruff still looks more angular than the timber wolf's. Trees sit behind the pilot in the north and pup rows. Motion, snow, night, juvenile scale, dense packs and blind recognition remain untested.
+![First pilot and revised proportions at the same zoom in separate colonies](Revision.png)
+
+Revision 2 narrows the skull and ruff in front and rear views, draws in the waist between ribs and hips and adds a shallow dip to the back in profile. Both pilots use the same draw size. These are original vector paths rasterized locally with WPF. The shoulder ruff remains more angular than the timber wolf's. A tree sits behind the revised pup. Motion, snow, night, juvenile scale, dense packs and blind recognition remain untested.
