@@ -7,7 +7,7 @@
     <label>aasimar (RimRealms)</label>
     <description>A faint halo crowns an aasimar's head. In the dark, even the smallest glimmer of light catches in their pale eyes. Many aasimar first learn of their celestial heritage when a stranger asks what lights their way.\n\nAasimar see in darkness and take half damage from radiant and necrotic attacks.</description>
     <descriptionShort>Aasimar see in darkness and resist radiant and necrotic damage.</descriptionShort>
-    <iconPath>UI/Icons/Genes/Gene_GrayEyes</iconPath>
+    <iconPath>UI/RimRealms/Xenotypes/Aasimar</iconPath>
     <inheritable>true</inheritable>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
     <genes>
@@ -23,7 +23,7 @@
     <label>goliath (RimRealms)</label>
     <description>Goliaths trace their ancestry to giants. Broad shoulders and slate-gray skin give these towering folk the look of figures carved from a mountainside.\n\nA goliath's sturdy frame softens the force of a blow. Goliaths thrive in the cold but find the summer heat difficult to bear.</description>
     <descriptionShort>Goliaths withstand injury and cold, but struggle in hot weather.</descriptionShort>
-    <iconPath>UI/Icons/Genes/Gene_BodyHulk</iconPath>
+    <iconPath>UI/RimRealms/Xenotypes/Goliath</iconPath>
     <inheritable>true</inheritable>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
     <genes>

@@ -6,7 +6,7 @@
     <label>ember scales</label>
     <description>These scales halve fire damage by default. A Dragonborn or Tiefling lineage can attune them to another damage type instead. Matching resistances only apply once.</description>
     <displayCategory>ResistanceAndWeakness</displayCategory>
-    <iconPath>UI/Icons/Genes/Gene_FireResistant</iconPath>
+    <iconPath>UI/RimRealms/Genes/EmberScales</iconPath>
     <selectionWeight>0</selectionWeight>
     <canGenerateInGeneSet>false</canGenerateInGeneSet>
     <biostatCpx>2</biostatCpx>
@@ -21,7 +21,7 @@
     <label>dragonborn (RimRealms)</label>
     <description>Dragonborn trace their ancestry to great wyrms. Bands of scales frame their faces, and sparks sometimes escape their lips when they laugh.\n\nDragonborn start with fire breath and fire resistance. Their chosen lineage determines the element of both gifts. Cold weather calls for an extra layer of clothing.</description>
     <descriptionShort>Dragonborn breathe and resist the element of their lineage. They feel the cold keenly.</descriptionShort>
-    <iconPath>UI/Icons/Genes/Gene_Firespew</iconPath>
+    <iconPath>UI/RimRealms/Xenotypes/Dragonborn</iconPath>
     <inheritable>true</inheritable>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
     <genes>
@@ -39,7 +39,7 @@
     <label>tiefling (RimRealms)</label>
     <description>A pair of horns, crimson skin and a restless tail mark a tiefling's infernal ancestry. Among families with no memory of such a heritage, these traits can come as quite a surprise.\n\nTieflings see in the dark. Their lineage grants spells and attunes their scales to fire, poison or necrotic damage. A deft tail helps with delicate work.</description>
     <descriptionShort>Tieflings inherit magic, see in darkness and use their tails to help with fine work.</descriptionShort>
-    <iconPath>UI/Icons/Genes/Gene_HeadboneMinihorns</iconPath>
+    <iconPath>UI/RimRealms/Xenotypes/Tiefling</iconPath>
     <inheritable>true</inheritable>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
     <genes>
@@ -56,7 +56,7 @@
     <label>elf (RimRealms)</label>
     <description>Elves often keep watch long after the rest of the household has gone to bed. Their pointed ears and the enduring color of their hair hint at their fey ancestry.\n\nElves are renowned for their beauty. They see in the dark and need little sleep. Their slight frames leave them more vulnerable to injury.</description>
     <descriptionShort>Beautiful elves see in darkness and need less sleep, but suffer more severe injuries.</descriptionShort>
-    <iconPath>UI/Icons/Genes/Gene_EarPointed</iconPath>
+    <iconPath>UI/RimRealms/Xenotypes/Elf</iconPath>
     <inheritable>true</inheritable>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
     <genes>

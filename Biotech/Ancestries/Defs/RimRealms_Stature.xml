@@ -10,7 +10,7 @@
     <label>small stature</label>
     <description>A light frame and short stature make it easier to duck under a blow.</description>
     <statOffsets><MeleeDodgeChance>2</MeleeDodgeChance></statOffsets>
-    <iconPath>UI/Icons/Genes/Gene_BodyThin</iconPath>
+    <iconPath>UI/RimRealms/Genes/Small</iconPath>
     <exclusionTags><li>RR_Frame</li></exclusionTags>
   </GeneDef>
   <GeneDef ParentName="RR_Outline">
@@ -19,7 +19,7 @@
     <label>stocky stature</label>
     <description>A broad frame and low center of gravity help carriers regain their footing after a hit.</description>
     <statFactors><StaggerDurationFactor>0.75</StaggerDurationFactor></statFactors>
-    <iconPath>UI/Icons/Genes/Gene_BodyFat</iconPath>
+    <iconPath>UI/RimRealms/Genes/Stocky</iconPath>
     <exclusionTags><li>RR_Frame</li></exclusionTags>
   </GeneDef>
   <GeneDef ParentName="RR_Outline">
@@ -28,7 +28,7 @@
     <label>burly stature</label>
     <description>Broad shoulders and powerful arms let carriers haul more in a single trip.</description>
     <statFactors><CarryingCapacity>1.15</CarryingCapacity></statFactors>
-    <iconPath>UI/Icons/Genes/Gene_BodyHulk</iconPath>
+    <iconPath>UI/RimRealms/Genes/Burly</iconPath>
     <exclusionTags><li>RR_Frame</li></exclusionTags>
   </GeneDef>
   <GeneDef ParentName="RR_Outline">
@@ -37,14 +37,14 @@
     <label>giant stature</label>
     <description>Carriers tower over other humans. Their great reach and strength help them haul heavy loads.</description>
     <statFactors><CarryingCapacity>1.25</CarryingCapacity></statFactors>
-    <iconPath>UI/Icons/Genes/Gene_BodyHulk</iconPath>
+    <iconPath>UI/RimRealms/Genes/Tall</iconPath>
     <exclusionTags><li>RR_Frame</li></exclusionTags>
   </GeneDef>
   <GeneDef ParentName="RR_Outline">
     <defName>RR_Halo</defName>
     <label>celestial halo</label>
     <description>A thin ring of gold hangs in the air above the head.</description>
-    <iconPath>UI/Icons/Genes/Gene_GrayEyes</iconPath>
+    <iconPath>UI/RimRealms/Genes/Halo</iconPath>
     <renderNodeProperties>
       <li>
         <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
@@ -63,7 +63,7 @@
     <label>ivory tusks</label>
     <description>Two lower canines curve up above the lip, making quick work of tough food.</description>
     <statFactors><EatingSpeed>1.1</EatingSpeed></statFactors>
-    <iconPath>UI/Icons/Genes/Gene_BodyHulk</iconPath>
+    <iconPath>UI/RimRealms/Genes/Tusks</iconPath>
     <renderNodeProperties>
       <li>
         <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
@@ -81,7 +81,7 @@
     <defName>RR_Crest</defName>
     <label>draconic crest</label>
     <description>Swept horns of ridged amber grow from the temples.</description>
-    <iconPath>UI/Icons/Genes/Gene_Firespew</iconPath>
+    <iconPath>UI/RimRealms/Genes/Crest</iconPath>
     <renderNodeProperties>
       <li>
         <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
@@ -98,7 +98,7 @@
     <defName>RR_Marks</defName>
     <label>stone markings</label>
     <description>Dark mineral bands trace the cheekbones.</description>
-    <iconPath>UI/Icons/Genes/Gene_SkinColorOverride</iconPath>
+    <iconPath>UI/RimRealms/Genes/Marks</iconPath>
     <renderNodeProperties>
       <li>
         <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>

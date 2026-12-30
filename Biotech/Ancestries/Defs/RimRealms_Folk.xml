@@ -5,7 +5,7 @@
     <label>dwarf (RimRealms)</label>
     <description>A dwarf's broad frame and heavy brow are easy to recognize even beneath a miner's helmet. Many dwarf men grow beards long enough to tuck into a belt.\n\nDwarves see well in the dark. Their bodies filter out half the toxins they would otherwise absorb, even during toxic fallout.</description>
     <descriptionShort>Dwarves see in darkness and accumulate toxic buildup at half the usual rate.</descriptionShort>
-    <iconPath>UI/Icons/Genes/Gene_BeardStyleBushyOnly</iconPath>
+    <iconPath>UI/RimRealms/Xenotypes/Dwarf</iconPath>
     <inheritable>true</inheritable>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
     <genes>
@@ -23,7 +23,7 @@
     <label>halfling (RimRealms)</label>
     <description>Halflings stand well below human height and seldom grow so much as a whisker. A halfling's knack for finding a silver lining can carry them through a lean winter.\n\nHalflings enjoy a natural lift to their mood. Even a meal prepared by the most hapless cook cannot give them food poisoning.</description>
     <descriptionShort>Halflings have a sunny disposition and are immune to food poisoning.</descriptionShort>
-    <iconPath>UI/Icons/Genes/Gene_Optimist</iconPath>
+    <iconPath>UI/RimRealms/Xenotypes/Halfling</iconPath>
     <inheritable>true</inheritable>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
     <genes>
@@ -39,7 +39,7 @@
     <label>gnome (RimRealms)</label>
     <description>A gnome's pointed ears and long fingers give away their ancestry. In a dark workshop, a gnome can often thread a needle by the last glimmer of a dying lamp.\n\nGnomes see well in darkness and excel at delicate work. Their minds are less sensitive to psychic influence, for good or ill.</description>
     <descriptionShort>Gnomes have deft fingers, dark vision and reduced psychic sensitivity.</descriptionShort>
-    <iconPath>UI/Icons/Genes/Gene_ElongatedFingers</iconPath>
+    <iconPath>UI/RimRealms/Xenotypes/Gnome</iconPath>
     <inheritable>true</inheritable>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
     <genes>
@@ -56,7 +56,7 @@
     <label>orc (RimRealms)</label>
     <description>Orcs have green skin, powerful jaws and a broad, muscular build. An orc in full stride can weather a hail of gunfire without missing a step.\n\nOrcs see well in darkness. A hit cannot stagger them, though a wounded leg can still bring them down.</description>
     <descriptionShort>Orcs see in darkness and keep their footing when struck.</descriptionShort>
-    <iconPath>UI/Icons/Genes/Gene_JawHeavy</iconPath>
+    <iconPath>UI/RimRealms/Xenotypes/Orc</iconPath>
     <inheritable>true</inheritable>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
     <genes>

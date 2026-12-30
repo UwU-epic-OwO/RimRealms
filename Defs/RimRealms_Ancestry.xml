@@ -4,7 +4,7 @@
     <label>infernal blood</label>
     <description>Carriers take half damage from fire attacks. Other resistances to the same damage type do not reduce it further.</description>
     <displayCategory>ResistanceAndWeakness</displayCategory>
-    <iconPath>Things/RimRealms/Spirits/fiend_south</iconPath>
+    <iconPath>UI/RimRealms/Genes/fiendBlood</iconPath>
     <iconColor>(1,1,1)</iconColor>
     <biostatCpx>2</biostatCpx>
     <biostatMet>-1</biostatMet>
@@ -19,7 +19,7 @@
     <label>celestial blood</label>
     <description>Carriers take half damage from radiant and necrotic attacks. Other resistances to the same damage type do not reduce it further.</description>
     <displayCategory>ResistanceAndWeakness</displayCategory>
-    <iconPath>Things/RimRealms/Spirits/celestial_south</iconPath>
+    <iconPath>UI/RimRealms/Genes/celestialBlood</iconPath>
     <iconColor>(1,1,1)</iconColor>
     <biostatCpx>2</biostatCpx>
     <biostatMet>-2</biostatMet>
@@ -34,7 +34,7 @@
     <label>far realm mind</label>
     <description>Carriers take half damage from psychic attacks. Other resistances to the same damage type do not reduce it further.</description>
     <displayCategory>ResistanceAndWeakness</displayCategory>
-    <iconPath>Things/RimRealms/Spirits/aberration_south</iconPath>
+    <iconPath>UI/RimRealms/Genes/aberrationBlood</iconPath>
     <iconColor>(1,1,1)</iconColor>
     <biostatCpx>2</biostatCpx>
     <biostatMet>-1</biostatMet>

@@ -4,7 +4,7 @@
     <label>goblin (RimRealms)</label>
     <description>Goblins are small and see well in the dark. They open caches and steal the jailer’s key in half the usual time.</description>
     <descriptionShort>Goblins are small and see well in the dark. They open caches and steal the jailer’s key in half the usual time.</descriptionShort>
-    <iconPath>UI/Icons/Genes/Gene_Darkvision</iconPath>
+    <iconPath>UI/RimRealms/Xenotypes/Goblin</iconPath>
     <inheritable>true</inheritable>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
     <genes>
@@ -26,7 +26,7 @@
     <label>kobold (RimRealms)</label>
     <description>Kobolds are small and see well in the dark. They reroute mine traps and copy surveys in half the usual time.</description>
     <descriptionShort>Kobolds are small and see well in the dark. They reroute mine traps and copy surveys in half the usual time.</descriptionShort>
-    <iconPath>UI/Icons/Genes/Gene_BodyThin</iconPath>
+    <iconPath>UI/RimRealms/Xenotypes/Kobold</iconPath>
     <inheritable>true</inheritable>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
     <genes>
