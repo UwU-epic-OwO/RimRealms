@@ -32,11 +32,49 @@ public sealed partial class OriginComp
             var chest=center.GetEdifice(map);
             created.Add(chest);
             chest.GetComp<BestiaryTrickComp>().Watch();
+            check(chest.Spawned,"Proximity alone preserves the disguise");
+            var open=chest.GetFloatMenuOptions(explorer).Single(o=>o.Label=="RR_OpenChest".Translate().ToString());
+            check(!open.Disabled,"Open chest option");
+            open.action();
+            for(int i=0;i<600 && chest.Spawned;i++)Find.TickManager.DoSingleTick();
             var mimic=center.GetFirstPawn(map);
-            check(chest.Destroyed && mimic?.kindDef==kind && mimic.HostileTo(explorer),"A nearby explorer wakes the concealed mimic");
+            check(chest.Destroyed && mimic?.kindDef==kind && mimic.HostileTo(explorer),"Completing Open wakes the concealed mimic");
             created.Add(mimic);
             var glue=mimic.GetComp<BestiaryTrickComp>();
             check(glue.Grasp(explorer) && !glue.Grasp(explorer),"Mimic tests Strength once before recovery");
+            mimic.Destroy();
+            var real=(GuildChest)GenSpawn.Spawn(ThingDef.Named("RR_GuildChest"),center+IntVec3.East*2,map);
+            created.Add(real);
+            real.slot=ChestSlot.East;
+            real.plan=CryptPlan.Aisles;
+            real.loot="RR_Holding";
+            var offer=new GuildFind{plan=real.plan,east=real.loot};
+            string[] Options(Thing t)=>t.GetFloatMenuOptions(explorer).Select(o=>o.Label).ToArray();
+            bool saved=false,attacked=false;
+            bool previous=RimDndMod.Settings.showSaveHistory;
+            try{
+                RimDndMod.Settings.showSaveHistory=true;
+                for(int n=0;n<30 && !(saved && attacked);n++){
+                    BestiaryTrickComp.TryPlaceDisguise(kind,center,map,offer);
+                    var decoy=center.GetEdifice(map);
+                    created.Add(decoy);
+                    var trap=decoy.GetComp<BestiaryTrickComp>();
+                    if(n==0)check(Options(real).Length>=2 && Options(real).SequenceEqual(Options(decoy)) &&
+                        real.GetInspectString().Trim()==decoy.GetInspectString().Trim(),"Same east chest choices and inspection");
+                    check(trap.Open(explorer) && !trap.Open(explorer),"Opener triggers once");
+                    var beast=center.GetFirstPawn(map);
+                    created.Add(beast);
+                    var roll=SaveHistory.Current.Rows.Last(r=>r.actorId==beast.thingIDNumber && r.ability==Ability.WIS);
+                    check(roll.targetId==explorer.thingIDNumber && roll.dc==14,"DC 14 WIS targets opener");
+                    bool swung=beast.stances.FullBodyBusy || beast.LastAttackedTarget.Thing==explorer;
+                    check(swung!=roll.Passed,"Attack matches save "+roll.Passed+" swing="+swung);
+                    saved|=roll.Passed;
+                    attacked|=swung;
+                    beast.Destroy();
+                }
+                check(saved && attacked,"Both ambush outcomes");
+            }finally{RimDndMod.Settings.showSaveHistory=previous;}
+            real.Destroy();
             var far=center+IntVec3.East*5;
             BestiaryTrickComp.TryPlaceDisguise(kind,far,map);
             var hidden=far.GetEdifice(map);

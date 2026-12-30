@@ -108,13 +108,7 @@ public sealed partial class GuildChest : Building
     }
     public override IEnumerable<FloatMenuOption> GetFloatMenuOptions(Pawn pawn){
         foreach(var entry in base.GetFloatMenuOptions(pawn))yield return entry;
-        if(loot==null || !pawn.IsColonistPlayerControlled || !pawn.CanReserveAndReach(this,PathEndMode.Touch,Danger.Deadly))yield break;
-        if(slot!=ChestSlot.Legacy){
-            yield return Order(pawn,false);
-            if(Other!=null)yield return Order(pawn,true);
-        }else
-            yield return new FloatMenuOption((def.defName=="RR_GuildCache"?"RR_GuildOpenCrate":"RR_OpenChest").Translate(),
-                ()=>pawn.jobs.TryTakeOrderedJob(JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("RR_GuildUse"),this)));
+        if(loot!=null)foreach(var option in Offer.Options(pawn))yield return option;
     }
     public override void Destroy(DestroyMode mode=DestroyMode.Vanish){
         // Opening, map retirement and map generation can also destroy the building.
@@ -138,7 +132,7 @@ public sealed partial class GuildChest : Building
         if(choice!=null && choice!=loot && choice!=Other)return false;
         bool second=choice!=null && choice==Other;
         if(!Release(second))return false;
-        string label=Prize(second);
+        string label=Offer.Prize(second);
         Remember(second?Other:loot);
         loot=null;
         Destroy();

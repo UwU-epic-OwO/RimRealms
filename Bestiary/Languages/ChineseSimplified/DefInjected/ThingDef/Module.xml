@@ -11,11 +11,11 @@
   <RimRealms_Hydra.label>多头蛇</RimRealms_Hydra.label>
   <RimRealms_Hydra.description>五条长颈共用深藏在胸腔中的神经中枢，每个头都能独自捕猎。\n\n&lt;b&gt;多头撕咬&lt;/b&gt;　近战中，每多一个能正常咬合的下颌，每6秒就能额外撕咬一次，造成9点伤害。驯服的成年多头蛇需先学会攻击。\n\n&lt;b&gt;再生&lt;/b&gt;　每12秒再生一个失去的头或面部器官。火焰会重置再生进度并使其延迟10秒。五个头全部失去时，多头蛇死亡。</RimRealms_Hydra.description>
   <RimRealms_Mimic.label>拟形怪</RimRealms_Mimic.label>
-  <RimRealms_Mimic.description>在被遗忘的宝库里，拟形怪会伪装成一口旧箱子。遭受攻击或有人靠近到2.5格内时，它就会现身。真视能在16格外识破伪装。\n\n&lt;b&gt;黏舌&lt;/b&gt;　成年拟形怪每6秒可尝试擒抱一个相邻的敌人。目标若未通过难度14的力量豁免，将被困住4秒。\n\n需要完好的触须。脱离接触即可挣脱。驯服的成年个体需先学会攻击。</RimRealms_Mimic.description>
+  <RimRealms_Mimic.description>在被遗忘的宝库里，拟形怪会伪装成一口旧箱子。受击或被打开时，它会现身。开箱者若未通过难度14的感知豁免，拟形怪会立即对其发动一次近战攻击。真知术和识破隐形可在16格内揭穿伪装。\n\n&lt;b&gt;黏舌&lt;/b&gt;　成年拟形怪每6秒可尝试擒抱一个相邻的敌人。目标若未通过难度14的力量豁免，将被困住4秒。\n\n需要完好的触须。脱离接触即可挣脱。驯服的成年个体需先学会攻击。</RimRealms_Mimic.description>
   <RimRealms_GelatinousCube.label>凝胶怪</RimRealms_GelatinousCube.label>
   <RimRealms_GelatinousCube.description>如果前方走廊干净得连灰尘和骨头都不剩，这或许是探险者得到的最后一次警告。\n\n&lt;b&gt;吞没&lt;/b&gt;　成年凝胶怪每8秒可尝试擒抱一名相邻的敌人。目标若未通过难度14的敏捷豁免，将被困住3秒。接触期间每秒造成7点强酸伤害，并腐蚀一件装备，使其损失至多4点耐久，但至少保留1点。\n\n需要完好的触须。脱离接触即可挣脱。驯服的成年个体需先学会攻击。</RimRealms_GelatinousCube.description>
   <RimRealms_DisplacerBeast.label>移位兽</RimRealms_DisplacerBeast.label>
   <RimRealms_DisplacerBeast.description>月夜出猎的猛兽，闪烁的幻影总与真身相距一步。\n\n&lt;b&gt;移位&lt;/b&gt;　保持警觉的成年移位兽每6秒可避开一次来自敌人的直接攻击。爆炸和能看破幻象的攻击者可以绕过此效果。</RimRealms_DisplacerBeast.description>
-  <RR_MimicChest.label>旧箱子</RR_MimicChest.label>
-  <RR_MimicChest.description>一口盖子沉重的旧箱子。缝隙在黑暗中泛着微光。</RR_MimicChest.description>
+  <RR_MimicChest.label>旧宝箱</RR_MimicChest.label>
+  <RR_MimicChest.description>选中殖民者，右键点击宝箱选择一项奖励。打碎宝箱后，只有第一项奖励会掉在地上。</RR_MimicChest.description>
 </LanguageData>

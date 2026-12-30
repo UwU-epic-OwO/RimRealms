@@ -60,6 +60,7 @@
   <RR_WestClue>The gravedigger marked the northwest chamber. Break the phylactery there to kill the lich for good.</RR_WestClue>
   <RR_SoulClock>The lich has fallen. Destroy the phylactery within two hours or he will rise again.</RR_SoulClock>
   <RR_Risen>The lich has risen. His phylactery is still intact.</RR_Risen>
+  <RR_MimicAmbush>Mimic ambush</RR_MimicAmbush>
   <RR_OpenChest>Open chest</RR_OpenChest>
   <RR_Found>Found {0}.</RR_Found>
   <RR_EmberLabel>Emberbound {0}</RR_EmberLabel>

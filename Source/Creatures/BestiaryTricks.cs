@@ -1,4 +1,6 @@
 using System.Linq;
+using System.Collections.Generic;
+using Verse.AI;
 using RimWorld;
 using Verse;
 
@@ -17,6 +19,8 @@ public sealed class BestiaryTrickComp : ThingComp
     int readyAt,scan,digestAt;
     Pawn engulfed;
     internal PawnKindDef sleeper;
+    string bait;
+    CryptPlan layout;
     internal string PowerName=>Cat?"Displacement":Cube?"Engulf":"Adhesive tongue";
     internal string Status=>!Active?"Unavailable":readyAt>GenTicks.TicksGame?$"Ready in {(readyAt-GenTicks.TicksGame+59)/60}s":
         Cat?"Evade one direct attack":Cube?"DC 14 DEX · 3 acid pulses":"DC 14 STR · grapple for 4s";
@@ -28,14 +32,47 @@ public sealed class BestiaryTrickComp : ThingComp
 
     public override void PostExposeData(){
         Scribe_Defs.Look(ref sleeper,"rrSleeper");
+        if(Beast==null){
+            Scribe_Values.Look(ref bait,"rrBait");
+            Scribe_Values.Look(ref layout,"rrBaitLayout");
+        }
         Scribe_Values.Look(ref readyAt,"rrTrickReady");
         Scribe_Values.Look(ref digestAt,"rrDigestAt");
         Scribe_References.Look(ref engulfed,"rrEngulfed");
     }
 
-    internal static bool TryPlaceDisguise(PawnKindDef kind,IntVec3 cell,Map map){
+    internal static bool TryPlaceDisguise(PawnKindDef kind,IntVec3 cell,Map map,GuildFind manifest=null){
         if(!Bestiary.IsMimic(kind) || cell.GetEdifice(map)!=null)return false;
-        ((ThingWithComps)GenSpawn.Spawn(ThingDef.Named("RR_MimicChest"),cell,map)).GetComp<BestiaryTrickComp>().sleeper=kind;
+        var trap=GenSpawn.Spawn(ThingDef.Named("RR_MimicChest"),cell,map).TryGetComp<BestiaryTrickComp>();
+        trap.sleeper=kind;
+        trap.Disguise(manifest);
+        return true;
+    }
+
+    void Disguise(GuildFind manifest){
+        if(manifest==null)return;
+        bait=manifest.east;
+        layout=manifest.plan;
+    }
+    ChestOffer Offer(){
+        // Older saves only stored the sleeping creature. Recover the east offer from its own expedition.
+        if(bait==null && GuildLedger.CurrentLedger is {find:{generated:true} find} g &&
+            (g.exploreGate?.PocketMap==parent.Map || g.delve?.Map?.listerThings.AllThings.OfType<GuildStair>()
+                .Any(s=>s.PocketMap==parent.Map)==true))Disguise(find);
+        return bait==null?new ChestOffer(parent,ChestSlot.Legacy,default,null,null):
+            new ChestOffer(parent,ChestSlot.East,layout,bait,GuildLoot.Local(layout).a);
+    }
+    public override string CompInspectStringExtra()=>Beast==null && parent.Spawned?Offer().Inspect():null;
+    public override IEnumerable<FloatMenuOption> CompFloatMenuOptions(Pawn pawn){
+        if(Beast!=null || !parent.Spawned)yield break;
+        foreach(var option in Offer().Options(pawn))yield return option;
+    }
+    internal bool Open(Pawn pawn){
+        if(Beast!=null || !parent.Spawned || pawn.Map!=parent.Map || pawn.Downed || !pawn.IsColonistPlayerControlled ||
+            !pawn.CanReachImmediate(parent,PathEndMode.Touch))return false;
+        var attacker=Reveal();
+        if(pawn.GetComp<OriginComp>()?.SpotAmbush(attacker)!=true)
+            attacker.meleeVerbs.TryMeleeAttack(pawn,null,false);
         return true;
     }
 
@@ -110,7 +147,7 @@ public sealed class BestiaryTrickComp : ThingComp
     internal void Watch(){
         foreach(var pawn in parent.Map.mapPawns.FreeColonistsSpawned){
             if(pawn.Downed || !pawn.Awake() || !pawn.Position.InHorDistOf(parent.Position,16))continue;
-            if((pawn.Position.InHorDistOf(parent.Position,2.5f) || pawn.GetComp<OriginComp>()?.DetectChest==true) && GenSight.LineOfSight(pawn.Position,parent.Position,parent.Map)){
+            if(pawn.GetComp<OriginComp>()?.DetectChest==true && GenSight.LineOfSight(pawn.Position,parent.Position,parent.Map)){
                 Reveal();
                 return;
             }
@@ -137,5 +174,6 @@ public sealed partial class OriginComp
         return HeldByMonster(source);
     }
     internal bool HeldByMonster(Pawn source)=>grappler==source && Controlled(Condition.Grappled);
+    internal bool SpotAmbush(Pawn source)=>RollSave(source.thingIDNumber,source.LabelShort,Ability.WIS,14,"RR_MimicAmbush".Translate());
     internal bool DetectChest=>OraclePierces || UtilityActive("seeInvisible");
 }

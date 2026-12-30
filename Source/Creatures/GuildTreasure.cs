@@ -39,7 +39,7 @@ public sealed partial class GuildStair
         Spawn(legacy?west:Landmark(map,manifest,west),0);
         bool mimic=SetupControls.BestiaryEncounters && RimDndMod.Settings.monsterSites && Rand.Chance(.35f) &&
             Bestiary.Entries.FirstOrDefault(e=>e.concept=="Mimic")?.Resolve(RimDndMod.Settings) is PawnKindDef kind &&
-            BestiaryTrickComp.TryPlaceDisguise(kind,east,map);
+            BestiaryTrickComp.TryPlaceDisguise(kind,east,map,manifest);
         if(!mimic)Spawn(east,1);
         Spawn(north,2);
         if(!legacy){
@@ -119,44 +119,8 @@ public sealed partial class GuildChest
         if(slot is ChestSlot.Legacy or ChestSlot.Target || slot==ChestSlot.East && id==Other)return;
         GuildLedger.CurrentLedger.RecordLoot(id,slot==ChestSlot.North);
     }
-    string Prize(bool second)=>second && slot==ChestSlot.East?GuildLoot.Materials(plan):
-        GuildLoot.Label(second?Other:loot,second?1:count);
-    string Describe(bool second){
-        var def=ThingDef.Named(second?Other:loot);
-        float mass=def.GetStatValueAbstract(StatDefOf.Mass)*(second?1:count);
-        string text=def.description;
-        if(second && slot==ChestSlot.East){
-            var local=GuildLoot.Local(plan);
-            var other=ThingDef.Named(local.b);
-            mass=mass*local.n+other.GetStatValueAbstract(StatDefOf.Mass)*local.m;
-            text=Bills(def)+"\n"+Bills(other);
-        }else if(def.GetCompProperties<SampleProperties>()!=null){
-            text+="\n"+(Discoveries.Known(def)?"RR_Studied":"RR_NotStudied").Translate(Discoveries.Project(def).LabelCap);
-            if(def.defName==GuildLedger.Part)text+="\n"+Bills(def);
-        }
-        return "RR_FindWeight".Translate(mass.ToString("0.##"))+"\n"+text;
-    }
-    static string Bills(ThingDef def){
-        var bills=DefDatabase<RecipeDef>.AllDefsListForReading.Where(r=>r.defName.StartsWith("RR_Make",StringComparison.Ordinal) &&
-            r.ingredients?.Any(i=>i.filter.Allows(def))==true).Select(r=>r.LabelCap.ToString()).ToList();
-        return def.LabelCap+" · "+(bills.Count>0?string.Join(", ",bills):def.description);
-    }
-    FloatMenuOption Order(Pawn pawn,bool second){
-        var id=second?Other:loot;
-        return new FloatMenuOption("RR_FindTake".Translate(Prize(second)),()=>{
-            if(!Spawned || pawn.Map!=Map || loot==null || id!=(second?Other:loot) || !pawn.IsColonistPlayerControlled ||
-                !pawn.CanReserveAndReach(this,PathEndMode.Touch,Danger.Deadly))return;
-            var job=JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("RR_GuildUse"),this);
-            job.thingDefToCarry=ThingDef.Named(id);
-            pawn.jobs.TryTakeOrderedJob(job);
-        }){tooltip=new TipSignal(Describe(second))};
-    }
-    public override string GetInspectString(){
-        string text=base.GetInspectString();
-        if(slot==ChestSlot.Legacy || !Spawned || Position.Fogged(Map) || loot==null)return text;
-        var choice=Other==null?Prize(false):"RR_FindEither".Translate(Prize(false),Prize(true)).ToString();
-        return (text+"\n"+choice+"\n"+"RR_FindStairs".Translate()).Trim();
-    }
+    internal ChestOffer Offer=>new(this,slot,plan,loot,Other,count);
+    public override string GetInspectString()=> (base.GetInspectString()+"\n"+Offer.Inspect()).Trim();
     bool Release(bool second){
         bool supplies=second && slot==ChestSlot.East;
         if(!supplies && count==1){
@@ -193,5 +157,69 @@ public sealed partial class GuildChest
         foreach(var item in drops)if(item.Spawned)item.Destroy();
         Messages.Message("RR_FindFull".Translate(),this,MessageTypeDefOf.RejectInput,false);
         return false;
+    }
+}
+
+// Only the visible offer is shared. A decoy never owns loot or runs the payout code.
+internal sealed class ChestOffer
+{
+    readonly Thing chest;
+    readonly ChestSlot slot;
+    readonly CryptPlan plan;
+    readonly string loot,Other;
+    readonly int count;
+    internal ChestOffer(Thing chest,ChestSlot slot,CryptPlan plan,string loot,string other,int count=1){
+        this.chest=chest;
+        this.slot=slot;
+        this.plan=plan;
+        this.loot=loot;
+        Other=other;
+        this.count=count;
+    }
+    internal string Inspect(){
+        if(slot==ChestSlot.Legacy || !chest.Spawned || chest.Position.Fogged(chest.Map) || loot==null)return null;
+        var choice=Other==null?Prize(false):"RR_FindEither".Translate(Prize(false),Prize(true)).ToString();
+        return choice+"\n"+"RR_FindStairs".Translate();
+    }
+    internal IEnumerable<FloatMenuOption> Options(Pawn pawn){
+        bool Ready()=>chest.Spawned && pawn.Map==chest.Map && pawn.IsColonistPlayerControlled &&
+            pawn.CanReserveAndReach(chest,PathEndMode.Touch,Danger.Deadly);
+        if(!Ready())yield break;
+        void Queue(string id){
+            if(!Ready())return;
+            var job=JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("RR_GuildUse"),chest);
+            if(id!=null)job.thingDefToCarry=ThingDef.Named(id);
+            pawn.jobs.TryTakeOrderedJob(job);
+        }
+        if(slot==ChestSlot.Legacy){
+            yield return new FloatMenuOption((chest.def.defName=="RR_GuildCache"?"RR_GuildOpenCrate":"RR_OpenChest").Translate(),()=>Queue(null));
+            yield break;
+        }
+        FloatMenuOption Order(bool second)=>new("RR_FindTake".Translate(Prize(second)),()=>Queue(second?Other:loot)){
+            tooltip=new TipSignal(Describe(second))};
+        yield return Order(false);
+        if(Other!=null)yield return Order(true);
+    }
+    internal string Prize(bool second)=>second && slot==ChestSlot.East?GuildLoot.Materials(plan):
+        GuildLoot.Label(second?Other:loot,second?1:count);
+    string Describe(bool second){
+        var def=ThingDef.Named(second?Other:loot);
+        float mass=def.GetStatValueAbstract(StatDefOf.Mass)*(second?1:count);
+        string text=def.description;
+        if(second && slot==ChestSlot.East){
+            var local=GuildLoot.Local(plan);
+            var other=ThingDef.Named(local.b);
+            mass=mass*local.n+other.GetStatValueAbstract(StatDefOf.Mass)*local.m;
+            text=Bills(def)+"\n"+Bills(other);
+        }else if(def.GetCompProperties<SampleProperties>()!=null){
+            text+="\n"+(Discoveries.Known(def)?"RR_Studied":"RR_NotStudied").Translate(Discoveries.Project(def).LabelCap);
+            if(def.defName==GuildLedger.Part)text+="\n"+Bills(def);
+        }
+        return "RR_FindWeight".Translate(mass.ToString("0.##"))+"\n"+text;
+    }
+    static string Bills(ThingDef def){
+        var bills=DefDatabase<RecipeDef>.AllDefsListForReading.Where(r=>r.defName.StartsWith("RR_Make",StringComparison.Ordinal) &&
+            r.ingredients?.Any(i=>i.filter.Allows(def))==true).Select(r=>r.LabelCap.ToString()).ToList();
+        return def.LabelCap+" · "+(bills.Count>0?string.Join(", ",bills):def.description);
     }
 }

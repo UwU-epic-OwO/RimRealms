@@ -60,6 +60,7 @@
   <RR_WestClue>掘墓人在西北角的墓室做了标记。摧毁那里的命匣，彻底消灭巫妖。</RR_WestClue>
   <RR_SoulClock>巫妖已经倒下。请在两小时内摧毁命匣，否则他会复活。</RR_SoulClock>
   <RR_Risen>命匣尚存，巫妖已经复活。</RR_Risen>
+  <RR_MimicAmbush>拟形怪伏击</RR_MimicAmbush>
   <RR_OpenChest>打开宝箱</RR_OpenChest>
   <RR_Found>找到了{0}。</RR_Found>
   <RR_EmberLabel>余烬附魔·{0}</RR_EmberLabel>

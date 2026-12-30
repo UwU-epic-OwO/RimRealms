@@ -260,6 +260,9 @@ public sealed class GuildUseDriver : JobDriver
         yield return Toils_General.Do(()=>{
             var target=job.targetA.Thing;
             if(target is GuildChest chest)chest.Open(pawn);
+            else if(target.TryGetComp<BestiaryTrickComp>() is { } trap){
+                if(!trap.Open(pawn))EndJobWith(JobCondition.Incompletable);
+            }
             else if(!GuildEnchantment.Bind(pawn,target,job.targetB.Thing))EndJobWith(JobCondition.Incompletable);
         });
     }

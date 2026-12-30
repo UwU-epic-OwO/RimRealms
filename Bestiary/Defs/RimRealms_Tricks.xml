@@ -2,9 +2,9 @@
   <ThingDef ParentName="BuildingBase">
     <defName>RR_MimicChest</defName>
     <label>old chest</label>
-    <description>An old chest with a heavy lid. The seams glisten in the dark.</description>
+    <description>Select a colonist and right-click to take one prize. If the chest breaks, only the first option falls to the floor.</description>
     <graphicData>
-      <texPath>Things/RimRealms/Bestiary/Chest</texPath><graphicClass>Graphic_Single</graphicClass>
+      <texPath>Things/RimRealms/GuildChest</texPath><graphicClass>Graphic_Single</graphicClass>
       <drawSize>(1.4,1.4)</drawSize>
     </graphicData>
     <rotatable>false</rotatable><tickerType>Normal</tickerType>
@@ -76,7 +76,7 @@
   </ThingDef>
   <ThingDef ParentName="RRTrickAnimal">
     <defName>RimRealms_Mimic</defName><label>mimic</label>
-    <description>In a forgotten vault a mimic takes the shape of an old chest. It springs to life when struck or approached within 2.5 cells. Truesight can expose it from 16 cells away.\n\n&lt;b&gt;Adhesive tongue.&lt;/b&gt; Once every 6 seconds the mimic can grapple an adjacent enemy for 4 seconds on a failed DC 14 Strength save.\n\nRequires an adult with an intact tendril. Breaking contact frees the victim. Tamed adults need Attack training.</description>
+    <description>In a forgotten vault a mimic takes the shape of an old chest. It reveals itself when struck or opened. The opener must pass a DC 14 Wisdom save or face one immediate melee attack. True Seeing and See Invisibility can expose it within 16 cells.\n\n&lt;b&gt;Adhesive tongue.&lt;/b&gt; Once every 6 seconds the mimic can grapple an adjacent enemy for 4 seconds on a failed DC 14 Strength save.\n\nRequires an adult with an intact tendril. Breaking contact frees the victim. Tamed adults need Attack training.</description>
     <statBases>
       <MarketValue>800</MarketValue><MoveSpeed>4</MoveSpeed>
       <ArmorRating_Sharp>0.2</ArmorRating_Sharp><ArmorRating_Blunt>0.1</ArmorRating_Blunt>
