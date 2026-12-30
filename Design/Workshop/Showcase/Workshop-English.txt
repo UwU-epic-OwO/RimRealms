@@ -7,7 +7,10 @@ Eight raiders. One charge rifle. When [b]Time Stop[/b] ends, every shot takes fl
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] → RimWorld 1.7 → RimRealms Core · No DLC required · English / 简体中文
 [url=https://youtu.be/KJo929rToOY]Watch the trailer[/url] · [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/README.md]Player guides[/url]
 
-[h2]New in 0.6.0 · The Artificer[/h2]
+[h2]0.6.2 · Combat items[/h2]
+Draft a pawn carrying potions, scrolls or goodberries. Open [b]Combat items[/b] to use them. Goodberry creates 10 berries. Each heals up to 1 point and gives 0.8 nutrition when eaten raw.
+
+[h2]The Artificer[/h2]
 [b]Six colonists want the same bag of holding.[/b] Study the bag, keep the original and finish the research. Your tailor can make the rest. Open [b]Research → Arcane crafts[/b] for potions, scrolls and runes. Anyone with the right skills can craft.
 
 Train an [b]Artificer[/b] to tune a workbench for the whole crew. At level 3, choose Alchemist to stretch your herbs, Armorer to fit clothing for winter or Artillerist to reinforce turrets. Biotech adds a 74th subclass, [b]Battle Smith[/b], to keep your mechs working longer.
@@ -34,7 +37,7 @@ In [b]Dungeon maps[/b], choose a treasure and one of two routes. Carry your loot
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/battle.png[/img]
 [b]Shoot the raider. Cast at the healer.[/b] Draft a caster, right-click an enemy and choose [b]Target … with spells[/b]. A faint arrow marks the spell target. Your weapon order stays in place.
 
-Select a drafted squad and use [b]Delegate[/b] to decide how freely they spend spells and abilities. You still direct movement. Manual casts can interrupt aim and bursts.
+Draft a squad. Set movement, targeting and resource use in [b]Delegate[/b]. Manual casts can interrupt aim and bursts.
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/899a39dfe97adb9b087812a0152899192107a298/Design/Workshop/Showcase/Psychic-Scream.gif[/img]
 [b]Psychic Scream[/b] hits a crowd. Psychic trauma can knock someone out at 100% and fades naturally.
 

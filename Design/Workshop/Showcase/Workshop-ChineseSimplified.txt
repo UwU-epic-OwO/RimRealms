@@ -7,7 +7,10 @@
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] → RimWorld 1.7 → RimRealms Core · 无需 DLC · 简体中文 / English
 [url=https://youtu.be/KJo929rToOY]预告片[/url] · [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/QuickStart.zh-Hans.md]中文入门[/url] · 交流 QQ 群 177795546
 
-[h2]0.6.0 新职业 · 奇械师[/h2]
+[h2]0.6.2 · 战斗物品[/h2]
+征召后打开[b]战斗物品[/b]，使用随身的药水、卷轴或神莓。神莓术每次召唤 10 颗，每颗生吃可补充 0.8 营养，治疗最多 1 点新伤。
+
+[h2]奇械师[/h2]
 [b]只有一个次元袋，六个人都想要。[/b]让研究员分析一下，原件照用。完成研究后，剩下五个交给裁缝。打开「研究 → 奥术工艺」，还能制作药水、卷轴和符文。只要技能达标，没选职业也能做。
 
 让[b]奇械师[/b]调校工作台，全队都能受益。3 级起，炼金师制药更省草药，装甲师改制冬装，炮术师加固炮塔。启用「生物科技」还可选第 74 个子职[b]战地铁匠[/b]，让机械族工作更久。
@@ -34,7 +37,7 @@
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/battle.png[/img]
 [b]枪口对着袭击者，法术留给他身后的牧师。[/b]征召施法者，右击敌人，选择「对…自动施法」。淡色箭线指向法术目标，武器攻击命令保持不变。
 
-选中已征召的小队，用[b]战斗托管[/b]控制法术和武技用量，走位仍由你指挥。手动施法可以打断瞄准和连射。
+用[b]战斗托管[/b]设置走位、选敌和资源用量。手动施法可以打断瞄准和连射。
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/899a39dfe97adb9b087812a0152899192107a298/Design/Workshop/Showcase/Psychic-Scream.gif[/img]
 [b]心灵尖啸[/b]能同时击中一群敌人。心灵创伤累积到 100% 时可能昏迷，之后会自然消退。
 
