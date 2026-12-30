@@ -162,6 +162,24 @@
           <dataNorth><layer>10</layer></dataNorth>
         </drawData>
       </li>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <parentTagDef>Head</parentTagDef>
+        <texPath>FolkStudy/Ram</texPath>
+        <color>(255,255,255)</color>
+        <subworkerClasses><li>NewFolkArt</li></subworkerClasses>
+        <drawData><defaultData><layer>80</layer></defaultData><dataNorth><layer>80</layer></dataNorth></drawData>
+      </li>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <parentTagDef>Head</parentTagDef>
+        <texPath>FolkStudy/Sweep</texPath>
+        <color>(255,255,255)</color>
+        <subworkerClasses><li>NewFolkArt</li></subworkerClasses>
+        <drawData><defaultData><layer>80</layer></defaultData><dataNorth><layer>10</layer></dataNorth></drawData>
+      </li>
     </value>
   </Operation>
   <Operation Class="PatchOperationAdd">

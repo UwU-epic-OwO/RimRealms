@@ -18,7 +18,7 @@ public class OriginalFolkArt : PawnRenderSubWorker
         {
             ("RR_Elf", "Ears_Pointed") => "Elf",
             ("RR_Gnome", "Ears_Pointed") => "Gnome",
-            ("RR_Tiefling", "Headbone_MiniHorns") => "Horns",
+            ("RR_Tiefling", "Headbone_MiniHorns") => FolkStudy.Horns.GetValueOrDefault(pawn, "Horns"),
             ("RR_Tiefling", "Tail_Smooth") => "Tail",
             ("RR_Orc", "RR_Tusks") => pawn.gender == Gender.Female ? "TusksF" : "Tusks",
             ("RR_Goliath", "RR_Marks") => pawn.gender == Gender.Female ? "MarksF" : "Marks",
@@ -37,6 +37,49 @@ public sealed class NewFolkArt : PawnRenderSubWorker
 
 public sealed class FolkStudy : GameComponent
 {
+    public static readonly Dictionary<Pawn,string> Horns = new();
+    readonly List<Action> restore = new();
+    // Only the gallery changes. Keep NL's selected lids, brows, gaze and mouth.
+    void Portraits(bool show)
+    {
+        if (!show)
+        {
+            foreach (var undo in restore) undo();
+            restore.Clear();
+            return;
+        }
+        Horns[actors[5]] = "Horns";
+        Horns[actors[6]] = "Ram";
+        Horns[actors[7]] = "Sweep";
+        foreach (var pawn in actors)
+        {
+            var race = pawn.genes.Xenotype.defName;
+            if (race is not ("RR_Gnome" or "RR_Halfling" or "RR_Aasimar")) continue;
+            var celestial = race == "RR_Aasimar";
+            if (!celestial)
+            {
+                var old = pawn.story.headType;
+                var body = pawn.story.bodyType;
+                restore.Add(() => { pawn.story.headType = old; pawn.story.bodyType = body; });
+                pawn.story.headType = DefDatabase<HeadTypeDef>.GetNamed("Study_" + race);
+                if (race == "RR_Gnome")
+                    pawn.story.bodyType = pawn.gender == Gender.Female ? BodyTypeDefOf.Female : BodyTypeDefOf.Male;
+            }
+            Note($"silhouette {pawn.ThingID} {pawn.story.headType} {pawn.story.bodyType}");
+            foreach (var comp in pawn.AllComps)
+            {
+                var t = comp.GetType();
+                if (t.FullName != (celestial ? "FacialAnimation.EyeballControllerComp" : "FacialAnimation.HeadControllerComp")) continue;
+                var prop = AccessTools.Property(t, celestial ? "FaceColor" : "FaceTypeDefName");
+                var old = prop.GetValue(comp);
+                var dirty = AccessTools.Method(t, "SetDirty");
+                restore.Add(() => { prop.SetValue(comp, old); dirty.Invoke(comp, null); });
+                prop.SetValue(comp, celestial ? (object)new Color(.78f,.87f,.94f) : "Study" + race.Substring(3) + "Head");
+                dirty.Invoke(comp, null);
+                Note($"portrait {pawn.ThingID} {prop.GetValue(comp)}");
+            }
+        }
+    }
     public FolkStudy(Game game)
     {
     }
@@ -274,6 +317,7 @@ public sealed class FolkStudy : GameComponent
             if (frame == 120)
             {
                 Preview = true;
+                if (!forge) Portraits(true);
                 if (forge)
                     for (int i = 0; i < actors.Length; ++i)
                         ForgeLook.Show(actors[i], i is 4 or 14, i is 11 or 14);
@@ -318,7 +362,10 @@ public sealed class FolkStudy : GameComponent
             if (frame >= 620 && frame < 740)
             {
                 if (!forge && frame == 710)
+                {
                     Preview = false;
+                    Portraits(false);
+                }
                 if ((frame - 620) % 30 == 0)
                     Refresh();
                 if ((frame - 620) % 30 == 24)
@@ -328,6 +375,7 @@ public sealed class FolkStudy : GameComponent
             if (frame == 740)
             {
                 Preview = true;
+                if (!forge) Portraits(true);
                 Refresh();
                 startTick = Find.TickManager.TicksGame;
                 actors[5].Rotation = Rot4.South;

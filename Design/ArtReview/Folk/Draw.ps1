@@ -90,20 +90,21 @@ foreach($dir in 'south','east','north'){
     Plate 'Gnome' {
         if($side){$ctx.PushTransform([Windows.Media.TranslateTransform]::new(27,0))}
         Both {
-            Shape 'FFF9ED/E2B9BA' 'M98 130 Q88 128 72 116 Q70 129 84 140 Q93 147 98 140' $ink 4
-            Shape 'B17576' 'M92 133 L80 126 Q84 135 91 138Z'
+            Shape 'FFF9ED/E2B9BA' 'M97 130 C87 129 80 122 74 108 C66 123 76 147 89 148 Q96 149 98 142' $ink 4
+            Shape 'AB6868' 'M93 134 Q80 131 75 119 Q76 134 85 138 Q82 143 91 143 Q87 139 93 134'
+            Shape 'FFE6CD' 'M75 116 Q78 124 86 130 Q76 127 75 116'
         } $true (!$side)
         if($side){$ctx.Pop()}
     }
     Plate 'Horns' {
         if($side){
-            Shape 'A47B75/423341' 'M156 111 Q132 100 135 83 Q136 73 148 61 Q144 84 165 93 Q170 103 156 111Z' $ink 4
-            Shape 'E8B190' 'M142 74 Q137 93 155 101 Q142 97 139 88Z'
+            Shape 'B37960/423341' 'M156 111 C121 95 128 74 146 49 Q138 78 165 93 Q170 103 156 111Z' $ink 4
+            Shape 'E8B190' 'M139 66 Q133 88 155 101 Q129 90 139 66Z'
             Seam '322330' 'M146 103 Q156 102 160 92' 2.7
         }else{
             Both {
-                Shape '9E796F/423341' 'M105 111 C85 106 77 87 90 60 Q92 82 112 91 Q118 103 105 111Z' $ink 4
-                Shape 'E8B190' 'M88 74 Q87 94 102 103 Q85 95 88 74Z'
+                Shape 'B37960/423341' 'M105 111 C80 105 76 78 93 49 Q87 78 112 91 Q118 103 105 111Z' $ink 4
+                Shape 'E8B190' 'M87 68 Q84 92 102 103 Q81 95 87 68Z'
                 Seam '35242B' 'M95 104 Q105 101 109 91' 2.6
             }
         }
@@ -151,6 +152,14 @@ foreach($dir in 'south','east','north'){
         }
     }
     Plate 'Halo' {
+        if(!$back){
+            if($side){$ctx.PushTransform([Windows.Media.TranslateTransform]::new(41,0))}
+            Both {
+                Shape 'B4782A' 'M101 146 Q106 149 115 148 Q109 151 108 156 Q107 151 101 146Z'
+                Shape 'FFF2B1' 'M103 147 L107 149 L114 149 L109 150 L108 154 L107 150Z'
+            } $true (!$side)
+            if($side){$ctx.Pop()}
+        }
         $ctx.DrawEllipse($null,[Windows.Media.Pen]::new((Paint '674222'),7),[Windows.Point]::new(128,50),36,7)
         $ctx.DrawEllipse($null,[Windows.Media.Pen]::new((Paint 'FFCF53'),4),[Windows.Point]::new(128,50),36,7)
         Seam 'FFF9BD' 'M96 52 Q125 60 151 55' 1.8
@@ -159,3 +168,4 @@ foreach($dir in 'south','east','north'){
 }
 . "$PSScriptRoot/Faces.ps1"
 . "$PSScriptRoot/ForgeArt.ps1"
+. "$PSScriptRoot/KinArt.ps1"

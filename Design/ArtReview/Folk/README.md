@@ -1,5 +1,13 @@
 # Ancestry appearance study
 
+## Gnome, Halfling, Aasimar and Tiefling
+
+[Face and profile](KinLight.png) compares the starting UNAGI gallery (pose 0) with the staged heads (poses 2–3), NL and static. [Stature and expressions](KinSize.png) adds the human child control in row three. The Gnome uses a standard adult body in the gallery. The Halfling keeps the saved fuller body. Only the head controller changes on the two small adults. The Aasimar keeps Eyes_Gray with a silver tint on the animated iris and small gold accents under the eyes.
+
+[Horn studies](KinHorns.png) shows the prior pilot followed by the new front, side, rear and helmet views. Slots 5–7 model the upright, curled and swept designs. This assignment is only for comparison. The earlier run can have different face choices. Horns are drawn over the steel helmet in front. Closed helmets, additional hairs, natural dialogue and a player selection mechanism remain untested.
+
+Run CheckKin.ps1 with -Static, -NL and -Unagi pointing at the three standard gallery profiles after the game exits. Use the same save. Check ear roots, gaze, cheek accents and the horn silhouette visually as well. See [painting notes](../Painting.md).
+
 [Curved shadows and beard sections](EdgeStudy.png) · [Orcs, Goliaths, Goblins and Kobolds](EdgeFolk.png) · [Animation profiles](EdgeAnimation.png)
 
 Read the first two sheets from left to right as early hard edges, diffuse shading, revised front and revised profile. Use curved edges to describe the turn of the jaw. Keep the shadow under the nose compact and separate the beard locks with tapered dark strokes. Reserve soft color for local accents. These are Biotech portrait captures from poses 2 and 3 and Dragonborn frame 151. The animation sheet uses the current art in static, NL and UNAGI profiles. Expressions can differ between runs.

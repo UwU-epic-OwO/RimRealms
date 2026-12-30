@@ -3,7 +3,8 @@ param([string]$Destination)
 $heads=@()
 $faces=@()
 $patches=@()
-foreach($kind in 'Dwarf','Duergar','Goblin','Kobold'){
+foreach($kind in 'Dwarf','Duergar','Goblin','Kobold','Gnome','Halfling'){
+    $smallHead=$kind -in 'Gnome','Halfling'
     $gene=if($kind -in 'Dwarf','Duergar'){'RR_Stocky'}else{'RR_Small'}
     if($kind -in 'Dwarf','Goblin'){
         $patches+='<Operation Class="PatchOperationAdd"><xpath>Defs/GeneDef[defName="'+$gene+'"]</xpath><value><renderNodeProperties/></value></Operation>'
@@ -17,6 +18,7 @@ foreach($kind in 'Dwarf','Duergar','Goblin','Kobold'){
   </HeadTypeDef>
 "@
     foreach($part in 'Head','Brow','Lid','Eyeball','Mouth'){
+        if($smallHead -and $part -ne 'Head'){continue}
         $shader=switch($part){
             Head {'<shader>Map/CutoutSkin</shader><shaderColorOverride>Map/CutoutSkinOverride</shaderColorOverride>'}
             Eyeball {'<shader>Map/Transparent</shader><colorMode>whiteColor</colorMode><minColor>RGB(1,1,1)</minColor><maxColor>RGB(1,1,1)</maxColor>'}
@@ -32,6 +34,7 @@ foreach($kind in 'Dwarf','Duergar','Goblin','Kobold'){
 "@
     }
     foreach($part in 'Trim','StaticEyes'){
+        if($smallHead -and $part -eq 'Trim'){continue}
         $worker=if($part -eq 'Trim'){'ForgeTrim'}else{'NoAnimationEyes'}
         $layer=if($part -eq 'Trim'){68}else{59}
         $patches+=@"

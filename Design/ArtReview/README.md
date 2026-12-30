@@ -1,5 +1,7 @@
 # Creature and ancestry art review
 
+[绘画手记 · 曲线、分面与游戏缩放](Painting.md) records the current drawing and review method for both creatures and portraits.
+
 **Creature redraw complete for review.** See the [new field captures and remaining checks](Redraw/README.md). The [winter wolf study](WinterWolf/README.md) established the rendering direction. The original audit and proposed tests below preserve the starting point. Ancestry work remains separate. Keep sketches, assets and captures local to the project. No external AI sharing.
 
 The sheets below document the old build. The original rankings are visual judgments from two specialist reviews and a coordinator pass. No blind scores exist. The new direction below takes precedence over the old ratings.
