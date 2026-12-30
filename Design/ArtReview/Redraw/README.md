@@ -1,5 +1,27 @@
 # Creature redraw
 
+## Head size across turns
+
+[All eight Bestiary creatures](HeadTurns.png) · [Vanilla references and Core summons](HeadControls.png)
+
+Run CompareHeads.ps1 to regroup the original paused captures from c268ac1. Each row uses the original pixels at camera size 14 on the left and 8.1 on the right. Crop windows vary to fit the hydra and avoid neighboring animals. Compare the animal itself within a camera group. The Bestiary textures and definitions are unchanged from those captures. The three life stages of each species use one living draw size per stage across facings. No new movement footage was captured.
+
+The following landmarks are approximate vertical spans on the 256-unit source drawings, before outer ink. They locate visible differences. A long muzzle projects down in front and forward in profile, so these spans are unsuitable as uniform resizing factors.
+
+| Priority | Subject | Finding and first adjustment to test |
+| --- | --- | --- |
+| First | Displacer beast | Ear tip to lower cheek spans about 106 units facing south and 71 facing east. The broad cheeks and ears cover nearly the entire shoulder width in front and behind. The profile has a tiny skull between the shoulder and muzzle. Narrow the front and rear cheeks together and give the profile more depth under the eye. Preserve the separation from both paddles. Compare with the cougar. |
+| First | Basilisk | Highest head frill to lower jaw spans about 120 units in front and 73 in profile. The eye stays nearly the same size. The forehead and jaw collapse around it. Deepen the side skull and recover the rear frill edge before trimming the front. Keep the low reptile stance and distinct neck spines. |
+| Second | Owlbear | The pale facial disk is roughly 90 units high in front and 78 in profile. The swept side ruff blends into the shoulder. Bring the side disk and beak down slightly, preserving the heavy front feathers and the grizzly-like body. |
+| Second | Troll | Front hair and chin together read larger. The eye-to-chin gap changes only from about 77 to 66 units. Check the hairline and the way the jaw sits against the raised shoulder before resizing the skull. |
+| Keep | Winter wolf | The muzzle points down in front. A similar change occurs on the timber wolf. Keep the current head unless moving footage shows a jump. |
+| Keep | Hydra | The five necks fan out differently. Individual heads keep a similar length along their own axes. Compare one head at a time. |
+| Keep | Mimic and gelatinous cube | No separate skull. The open lid changes angle and the cube mirrors its contents. Neither shows a comparable change in volume. |
+
+On the control sheet, the skywyrm's broad frontal head becomes a thin profile in all three states. Check the lower jaw against the neck before changing any wings or rider offsets. The hellhound and briar fox share a canine drawing and show a milder change around the cheek fur. These are Core assets. The grounded sample has both wing parts missing.
+
+For the next art pass, turn the same adult south, east, north, west and back at both zooms. Follow the eye, jaw hinge and neck root through the turn. Keep body size, camera, age and equipment fixed. Verify juveniles separately and repeat the skywyrm test with the rider.
+
 [Before and after](Comparison.png) compares equal canvases from 7f7f442 and the redraw. Each pair shows the old texture first. The lure uses a single texture. Use the field images below to judge scale.
 
 ![Gameplay zoom in south, east, north and west order](Gameplay.png)
