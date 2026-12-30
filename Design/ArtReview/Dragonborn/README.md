@@ -1,5 +1,9 @@
 # Dragonborn head study
 
+[Short and long jaws with corrected eyes](JawOptions.png) · [Long jaw with and without animation](LongJaw.png)
+
+Both columns in JawOptions use the same pawn with [NL] and the same corrected eye layers. The left column uses the current drawing. The right uses the profile from ab280ab with the socket translation from f76ff0f. Rows show the White lineage, the original skin before selection, a staged open mouth and a map crop. The alternative was rendered in a separate test mod. Draw.ps1 still produces the short jaw.
+
 [Eye correction](Eyes.png) · [Jaw comparison](Jaw.png) · [Four directions](Portraits.png) · [Expressions](poses.png) · [Map](Map.png) · [Hair and helmets](Gear.png) · [Additional comparisons](Stack.png)
 
 Check the inner eye corner against the bridge of the snout. The upper lid should fall toward the muzzle in both profiles. The east texture uses the same eye slope as the left half of the front drawing. The game mirrors it for west. Eyes.png shows the same White Dragonborn in both passes with [NL] active. Jaw.png records the preceding jaw pass before the eye correction.
