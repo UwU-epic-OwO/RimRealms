@@ -75,6 +75,8 @@ From left — Goliath, Orc, Dragonborn, Tiefling and Aasimar. In the full 1280×
 
 ### Facial Animation acceptance plan
 
+**[Other ancestry pilots](Folk/README.md)** compare the same 15 pawns with animation off, base [NL] and the installed UNAGI stack. The [Dragonborn default](Dragonborn/README.md) is now the approved long jaw with corrected eyes. The original audit above is retained for comparison.
+
 **[Dragonborn pilot and in-game captures](Dragonborn/README.md)** cover the same adult in three configurations. Use the study for current evidence and open fit issues. The checklist below describes the wider production target.
 
 **Installed, inspected offline.** The local Workshop copy of [NL] Facial Animation - WIP (`Nals.FacialAnimation`, 1635901197) has a RimWorld 1.7 build. Experimentals (2581693737), UNAGI Facial Animation (3268178647) and its Biotech pack (3287187828) are installed too. The checked preferences list Biotech with Facial Animation absent. Installation and prior transformation tests do not establish ancestry compatibility.

@@ -1,0 +1,309 @@
+using System;
+using System.IO;
+using System.Linq;
+using Verse;
+using RimWorld;
+using UnityEngine;
+using HarmonyLib;
+
+// Keep all underlying genes and abilities. Switch only the visuals for this test.
+public class OriginalFolkArt : PawnRenderSubWorker
+{
+    public static string Part(Pawn pawn, string gene)
+    {
+        if (!FolkStudy.Preview)
+            return null;
+        return (pawn.genes?.Xenotype?.defName, gene) switch
+        {
+            ("RR_Elf", "Ears_Pointed") => "Elf",
+            ("RR_Gnome", "Ears_Pointed") => "Gnome",
+            ("RR_Tiefling", "Headbone_MiniHorns") => "Horns",
+            ("RR_Tiefling", "Tail_Smooth") => "Tail",
+            ("RR_Orc", "RR_Tusks") => "Tusks",
+            ("RR_Goliath", "RR_Marks") => "Marks",
+            ("RR_Aasimar", "RR_Halo") => "Halo",
+            _ => null
+        };
+    }
+
+    public override bool CanDrawNowSub(PawnRenderNode node, PawnDrawParms parms) => Part(parms.pawn, node.gene?.def.defName) == null;
+}
+
+public sealed class NewFolkArt : PawnRenderSubWorker
+{
+    public override bool CanDrawNowSub(PawnRenderNode node, PawnDrawParms parms) => OriginalFolkArt.Part(parms.pawn, node.gene?.def.defName)is string part && node.Props.texPath == "FolkStudy/" + part;
+}
+
+public sealed class FolkStudy : GameComponent
+{
+    public FolkStudy(Game game)
+    {
+    }
+
+    public static bool Preview;
+    readonly string[] race =
+    {
+        "Elf",
+        "Elf",
+        "Elf",
+        "Gnome",
+        "Baseliner",
+        "Tiefling",
+        "Tiefling",
+        "Tiefling",
+        "Orc",
+        "Goliath",
+        "Aasimar",
+        "Dwarf",
+        "Halfling",
+        "Orc",
+        "Baseliner"
+    };
+    readonly string[] hair =
+    {
+        "Flowy",
+        "Long",
+        "BriefPonytail",
+        "Bob",
+        "Flowy",
+        "Wavy",
+        "BriefPonytail",
+        "Long",
+        "Topdog",
+        "Bald",
+        "Long",
+        "Messy",
+        "Bob",
+        "BriefPonytail",
+        "Bob"
+    };
+    readonly string[] paths =
+    {
+        "High",
+        "Drow",
+        "Wood",
+        null,
+        null,
+        "Infernal",
+        "Abyssal",
+        "Chthonic"
+    };
+    readonly Rot4[] dirs =
+    {
+        Rot4.South,
+        Rot4.East,
+        Rot4.North,
+        Rot4.West
+    };
+    readonly Pawn[] actors = new Pawn[15];
+    string Folder => GenFilePaths.SaveDataFolderPath;
+
+    void Note(string s) => File.AppendAllText(Folder + "/study.txt", s + "\n");
+    int frame;
+    IntVec3 center;
+    void Prepare(Map map)
+    {
+        Find.TickManager.Pause();
+        Find.Selector.ClearSelection();
+        map.weatherManager.TransitionTo(WeatherDefOf.Clear);
+        Find.TickManager.DebugSetTicksGame(Find.TickManager.TicksGame + (int)((1.49f - GenLocalDate.DayPercent(map)) * 60000) % 60000);
+        var saved = map.mapPawns.FreeColonistsSpawned.FirstOrDefault(a => a.Name.ToStringShort == "Study0");
+        center = GenRadial.RadialCellsAround(map.Center, 62, true).First(c => c.DistanceTo(map.Center) > 32 && CellRect.CenteredOn(c, 9, 6).All(v => v.Standable(map) && !v.Fogged(map) && !v.Roofed(map) && v.GetThingList(map).All(t => t is Plant || t is Filth)));
+        foreach (var v in CellRect.CenteredOn(center, 9, 6))
+        {
+            foreach (var plant in v.GetThingList(map).OfType<Plant>().ToList())
+                plant.DeSpawn();
+            map.terrainGrid.SetTerrain(v, TerrainDefOf.Soil);
+        }
+
+        for (int i = 0; i < actors.Length; i++)
+        {
+            string tag = "Study" + i;
+            if (saved != null)
+                actors[i] = map.mapPawns.FreeColonistsSpawned.First(a => a.Name.ToStringShort == tag);
+            else
+            {
+                var kind = DefDatabase<XenotypeDef>.GetNamed(race[i] == "Baseliner" ? race[i] : "RR_" + race[i]);
+                var sex = i is 2 or 6 or 8 or 9 or 11 ? Gender.Male : Gender.Female;
+                var a = actors[i] = PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist, Faction.OfPlayer, fixedGender: sex, fixedBiologicalAge: i == 14 ? 8 : 27, forcedXenotype: kind));
+                a.Name = new NameTriple("Folk", tag, "Study");
+                GenSpawn.Spawn(a, center + IntVec3.East * (i % 5 * 3 - 6) + IntVec3.North * (3 - i / 5 * 3), map, Rot4.South);
+                a.story.hairDef = DefDatabase<HairDef>.GetNamed(hair[i]);
+                a.style.beardDef = i == 11 ? DefDatabase<BeardDef>.GetNamed("Bushy") : BeardDefOf.NoBeard;
+                a.apparel.DestroyAll();
+                if (i != 14)
+                {
+                    a.apparel.Wear((Apparel)ThingMaker.MakeThing(ThingDef.Named("Apparel_CollarShirt"), ThingDefOf.Cloth));
+                    if (i == 7)
+                        a.apparel.Wear((Apparel)ThingMaker.MakeThing(ThingDef.Named("Apparel_Duster"), ThingDefOf.Cloth));
+                }
+
+                if (i < paths.Length && paths[i] != null)
+                {
+                    var origin = a.AllComps.Single(c => c.GetType().FullName == "RimDND.OriginComp");
+                    if (!(bool)AccessTools.Method(origin.GetType(), "ChoosePath").Invoke(origin, new object[] { race[i], paths[i] }))
+                        throw new Exception("Missing " + paths[i]);
+                }
+            }
+
+            if (saved != null)
+            {
+                var a = actors[i];
+                a.DeSpawn();
+                GenSpawn.Spawn(a, center + IntVec3.East * (i % 5 * 3 - 6) + IntVec3.North * (3 - i / 5 * 3), map, Rot4.South);
+                a.Drawer.tweener.ResetTweenedPosToRoot();
+            }
+
+            Note($"{i} {actors[i].ThingID} {actors[i].genes.Xenotype} {actors[i].story.SkinColor}");
+        }
+
+        if (saved == null)
+            GameDataSaveLoader.SaveGame("folk");
+    }
+
+    void Refresh()
+    {
+        foreach (var a in actors)
+        {
+            a.Drawer.renderer.SetAllGraphicsDirty();
+            PortraitsCache.SetDirty(a);
+        }
+    }
+
+    void Pose(Pawn p, string brow, string lid, string mouth, float gaze)
+    {
+        var c = p.AllComps.FirstOrDefault(o => o.GetType().Name == "FacialAnimationControllerComp");
+        if (c == null)
+            return;
+        var asm = c.GetType().Assembly;
+        var t = asm.GetType("FacialAnimation.FaceAnimationDef+AnimationFrame");
+        var frame = Activator.CreateInstance(t);
+        var mapper = AccessTools.Field(c.GetType(), "mapper").GetValue(c) ?? Activator.CreateInstance(asm.GetType("FacialAnimation.AnimationFrameMapper"), p);
+        foreach (var field in t.GetFields(AccessTools.all).Where(o => o.Name.EndsWith("ShapeDef")))
+        {
+            var def = field.Name == "browShapeDef" ? brow : field.Name == "lidShapeDef" ? lid : field.Name == "mouthShapeDef" ? mouth : "normal";
+            var val = GenDefDatabase.GetDefSilentFail(field.FieldType, def);
+            if (val == null)
+                val = GenDefDatabase.GetDefSilentFail(field.FieldType, "normal");
+            if (val != null)
+                field.SetValue(frame, val);
+        }
+
+        foreach (var field in t.GetFields(AccessTools.all).Where(o => o.FieldType == typeof(Vector3)))
+            field.SetValue(frame, Vector3.zero);
+        AccessTools.Field(t, "eyeballOffset").SetValue(frame, new Vector3(gaze, 0, 0));
+        AccessTools.Method(mapper.GetType(), "ApplyFrame").Invoke(mapper, new object[] { frame, true });
+    }
+
+    public override void GameComponentOnGUI()
+    {
+        if (frame < 60 || (frame >= 420 && frame < 620) || frame >= 740 || actors[14] == null)
+            return;
+        int stage = frame < 420 ? (frame - 60) / 30 : 12 + (frame - 620) / 30;
+        bool full = stage == 15 || stage == 1 || stage >= 6 && stage <= 8;
+        var dir = stage switch
+        {
+            3 or 7 or 10 or 15 => Rot4.East,
+            4 or 8 or 11 => Rot4.North,
+            5 => Rot4.West,
+            _ => Rot4.South
+        };
+        Widgets.DrawBoxSolid(new Rect(0, 70, 1280, 705), new Color(.22f, .26f, .30f));
+        for (int i = 0; i < actors.Length; i++)
+        {
+            if (stage == 12)
+                Pose(actors[i], "normal", "close", "normal", 0);
+            if (stage == 13)
+                Pose(actors[i], "angled", "normal", "open", .005f);
+            if (stage == 14)
+                Pose(actors[i], "s-shaped", "normal", "normal", -.005f);
+            var portrait = PortraitsCache.Get(actors[i], new Vector2(256, 235), dir, new Vector3(0, 0, full ? 0 : .34f), full ? 1.03f : 1.75f, true, false, true, true);
+            GUI.DrawTexture(new Rect((i % 5) * 256, 70 + (i / 5) * 235, 256, 235), portrait);
+        }
+    }
+
+    public override void GameComponentUpdate()
+    {
+        if (Find.CurrentMap == null || LongEventHandler.AnyEventNowOrWaiting || frame > 1200)
+            return;
+        try
+        {
+            frame++;
+            if (frame == 30)
+            {
+                Prepare(Find.CurrentMap);
+                Refresh();
+                Find.ScreenshotModeHandler.Active = true;
+            }
+
+            if (frame < 30)
+                return;
+            Find.CameraDriver.SetRootPosAndSize(center.ToVector3Shifted() + ((frame < 420 || frame >= 620) ? Vector3.left * 23 : Vector3.zero), frame < 520 || frame >= 620 ? 6 : 14);
+            if (frame == 120)
+            {
+                Preview = true;
+                Refresh();
+            }
+
+            if (frame == 330)
+            {
+                foreach (var a in actors.Take(14))
+                    a.apparel.Wear((Apparel)ThingMaker.MakeThing(ThingDef.Named("Apparel_SimpleHelmet"), ThingDefOf.Steel));
+                Refresh();
+            }
+
+            if (frame >= 60 && frame < 420 && frame % 30 == 24)
+                ScreenCapture.CaptureScreenshot(Folder + "/pose" + ((frame - 60) / 30) + ".png");
+            if (frame == 420)
+            {
+                foreach (var a in actors)
+                    foreach (var hat in a.apparel.WornApparel.Where(x => x.def.defName == "Apparel_SimpleHelmet").ToList())
+                        hat.Destroy();
+                Refresh();
+            }
+
+            if (frame >= 420 && frame < 620)
+            {
+                int k = (frame - 420) / 25;
+                foreach (var a in actors)
+                    a.Rotation = dirs[k % 4];
+                if (frame % 25 == 14)
+                    ScreenCapture.CaptureScreenshot(Folder + "/map" + k + ".png");
+            }
+
+            if (frame >= 620 && frame < 740)
+            {
+                if (frame == 710)
+                    Preview = false;
+                if ((frame - 620) % 30 == 0)
+                    Refresh();
+                if ((frame - 620) % 30 == 24)
+                    ScreenCapture.CaptureScreenshot(Folder + "/pose" + (12 + (frame - 620) / 30) + ".png");
+            }
+
+            if (frame == 740)
+            {
+                Preview = true;
+                Refresh();
+                Find.TickManager.CurTimeSpeed = TimeSpeed.Fast;
+            }
+
+            if (frame > 740 && frame % 5 == 0)
+                foreach (var a in actors)
+                {
+                    var lid = a.AllComps.FirstOrDefault(x => x.GetType().Name == "LidControllerComp");
+                    if (lid != null && AccessTools.Field(lid.GetType(), "Shape")?.GetValue(lid)?.ToString() == "close")
+                        Note("blink " + a.ThingID);
+                }
+
+            if (frame == 1195)
+                Application.Quit();
+        }
+        catch (Exception e)
+        {
+            Note(e.ToString());
+            frame = 1201;
+            Application.Quit();
+        }
+    }
+}

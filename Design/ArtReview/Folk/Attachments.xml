@@ -1,0 +1,135 @@
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/GeneDef[defName="Ears_Pointed"]/renderNodeProperties/li</xpath>
+    <value><subworkerClasses><li>OriginalFolkArt</li></subworkerClasses></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/GeneDef[defName="Ears_Pointed"]/renderNodeProperties</xpath>
+    <value>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <parentTagDef>Head</parentTagDef>
+        <drawData><defaultData><layer>68</layer></defaultData><dataNorth><layer>10</layer></dataNorth></drawData>
+        <texPath>FolkStudy/Elf</texPath>
+        <subworkerClasses><li>NewFolkArt</li></subworkerClasses>
+        <colorType>Skin</colorType><useSkinShader>true</useSkinShader><useRottenColor>true</useRottenColor>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <parentTagDef>Head</parentTagDef>
+        <drawData><defaultData><layer>68</layer></defaultData><dataNorth><layer>10</layer></dataNorth></drawData>
+        <texPath>FolkStudy/Gnome</texPath>
+        <subworkerClasses><li>NewFolkArt</li></subworkerClasses>
+        <colorType>Skin</colorType><useSkinShader>true</useSkinShader><useRottenColor>true</useRottenColor>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/GeneDef[defName="Tail_Smooth"]/renderNodeProperties/li</xpath>
+    <value><subworkerClasses><li>OriginalFolkArt</li></subworkerClasses></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/GeneDef[defName="Tail_Smooth"]/renderNodeProperties</xpath>
+    <value>
+      <li>
+        <workerClass>PawnRenderNodeWorker_AttachmentBody</workerClass>
+        <parentTagDef>Body</parentTagDef>
+        <overrideMeshSize>(1.65,1.65)</overrideMeshSize>
+        <drawData>
+          <scaleOffsetByBodySize>true</scaleOffsetByBodySize>
+          <defaultData><layer>-2</layer></defaultData>
+          <dataNorth><offset>(0,0,-0.15)</offset><layer>90</layer></dataNorth>
+          <dataSouth><offset>(0,0,-0.15)</offset></dataSouth>
+          <dataEast><offset>(-0.32,0,-0.15)</offset></dataEast>
+          <dataWest><offset>(0.32,0,-0.15)</offset></dataWest>
+        </drawData>
+        <texPath>FolkStudy/Tail</texPath>
+        <subworkerClasses><li>NewFolkArt</li></subworkerClasses>
+        <colorType>Skin</colorType><useSkinShader>true</useSkinShader><useRottenColor>true</useRottenColor>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/GeneDef[defName="RR_Marks"]/renderNodeProperties/li</xpath>
+    <value><subworkerClasses><li>OriginalFolkArt</li></subworkerClasses></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/GeneDef[defName="RR_Marks"]/renderNodeProperties</xpath>
+    <value>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <parentTagDef>Head</parentTagDef>
+        <baseLayer>54</baseLayer>
+        <texPath>FolkStudy/Marks</texPath>
+        <subworkerClasses><li>NewFolkArt</li></subworkerClasses>
+        <color>(255,255,255)</color>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/GeneDef[defName="RR_Halo"]/renderNodeProperties/li</xpath>
+    <value><subworkerClasses><li>OriginalFolkArt</li></subworkerClasses></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/GeneDef[defName="RR_Halo"]/renderNodeProperties</xpath>
+    <value>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <parentTagDef>Head</parentTagDef>
+        <baseLayer>81</baseLayer>
+        <texPath>FolkStudy/Halo</texPath>
+        <subworkerClasses><li>NewFolkArt</li></subworkerClasses>
+        <color>(255,255,255)</color>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/GeneDef[defName="RR_Tusks"]/renderNodeProperties/li</xpath>
+    <value><subworkerClasses><li>OriginalFolkArt</li></subworkerClasses></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/GeneDef[defName="RR_Tusks"]/renderNodeProperties</xpath>
+    <value>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <parentTagDef>Head</parentTagDef>
+        <baseLayer>64</baseLayer>
+        <texPath>FolkStudy/Tusks</texPath>
+        <subworkerClasses><li>NewFolkArt</li></subworkerClasses>
+        <color>(255,255,255)</color>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/GeneDef[defName="Headbone_MiniHorns"]/renderNodeProperties/li</xpath>
+    <value><subworkerClasses><li>OriginalFolkArt</li></subworkerClasses></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/GeneDef[defName="Headbone_MiniHorns"]/renderNodeProperties</xpath>
+    <value>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <parentTagDef>Head</parentTagDef>
+        <texPath>FolkStudy/Horns</texPath>
+        <color>(255,255,255)</color>
+        <subworkerClasses><li>NewFolkArt</li></subworkerClasses>
+        <drawData>
+          <defaultData><layer>80</layer></defaultData>
+          <dataNorth><layer>10</layer></dataNorth>
+        </drawData>
+      </li>
+    </value>
+  </Operation>
+</Patch>

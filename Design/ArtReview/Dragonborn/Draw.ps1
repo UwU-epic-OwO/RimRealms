@@ -17,12 +17,11 @@ function Plate($name,[scriptblock]$draw){
 }
 function Skull {
     if($side){
-        Shape 'FFFFFF' 'M86 104 Q92 78 121 78 Q154 76 164 117 L178 134 Q183 139 180 146 L173 151 L164 162 Q161 166 154 166 L127 162 Q120 161 116 155 L109 143 L91 148 L99 141 L75 143 Q86 131 85 113Z' '100F16' 6
-        Shape 'A198A4' 'M91 110 Q100 130 127 129 L137 145 L176 146 L162 161 Q158 165 151 162 L126 159 Q121 158 118 153 L110 139 L97 144 L107 137 L80 140Z'
-        Shape 'EEE9EC' 'M85 138 L109 117 L133 128Z'
-        Shape 'E9E2E7' 'M122 134 Q135 144 174 147 L161 158 L139 155 Q128 151 122 134Z'
-        Shape 'C1B8BF' 'M129 116 Q150 115 165 123 L145 135Z'
-        Shape '302433' 'M165 132 Q172 131 174 138 Q167 139 165 132Z'
+        Shape 'FFFFFF' 'M86 104 Q92 78 121 78 Q152 76 167 116 L191 141 Q196 149 184 155 L162 165 Q152 168 143 163 L117 151 L93 151 L102 141 L75 143 Q86 131 85 113Z' '100F16' 6
+        Shape 'A198A4' 'M91 110 Q100 130 128 132 Q151 152 184 151 L161 162 Q154 165 143 160 L116 148 L100 148 L111 137 L82 140Z'
+        Shape 'EEE9EC' 'M85 138 L109 117 L133 129Z'
+        Shape 'C1B8BF' 'M129 116 Q150 115 169 124 L145 135Z'
+        Shape '302433' 'M174 137 Q181 136 184 143 Q177 144 174 137Z'
     } elseif($back){
         Shape 'E4DDE2' 'M86 123 Q82 80 128 78 Q174 80 170 123 L179 126 L158 145 L163 147 L128 164 L93 147 L98 145 L77 126Z' '110D16' 6
         Shape 'A79FAB' 'M84 127 Q128 147 172 127 L152 145 L157 147 L128 161 L99 147 L104 145Z'
@@ -57,8 +56,6 @@ function Iris {
 }
 function Sockets([scriptblock]$draw){
     if($side){
-        # The inner corner of the left-hand drawing already points toward the east muzzle.
-        # Move every eye layer together. RimWorld mirrors the whole head for west.
         $ctx.PushTransform([Windows.Media.TranslateTransform]::new(41,0))
         & $draw
         $ctx.Pop()
@@ -83,8 +80,8 @@ function Brows($style){
 }
 function Mouth($open){
     if($side){
-        if($open){Shape '301427' 'M129 136 Q148 143 179 141 L168 154 Q154 161 142 153Z';Shape 'DD7471' 'M144 152 Q155 148 166 153 Q155 159 144 152';Shape 'FFF2C7' 'M162 142 L170 142 L166 149Z M148 141 L154 142 L152 146Z'}
-        else{Shape $ink 'M129 137 Q148 143 180 141 L178 145 Q148 148 129 137Z'}
+        if($open){Shape '301427' 'M123 135 Q152 148 192 147 Q166 169 144 157Z';Shape 'DD7471' 'M144 153 Q166 149 177 155 Q160 163 144 153';Shape 'FFF2C7' 'M166 148 L174 148 L171 154Z M148 144 L154 146 L153 150Z'}
+        else{Shape $ink 'M125 138 Q158 148 192 147 L188 151 Q152 153 125 138Z'}
     }else{
         if($open){Shape '351425' 'M106 141 Q128 159 150 141 Q142 161 128 163 Q114 160 106 141';Shape 'E6817B' 'M117 156 Q128 153 139 156 Q128 165 117 156';Both {Shape 'FFF3CE' 'M112 146 L118 149 L117 154Z'}}
         else {Shape $ink 'M106 144 L119 148 L128 150 L137 148 L150 144 Q144 151 128 154 Q112 151 106 144'}
@@ -125,11 +122,11 @@ foreach($dir in 'east','north','south'){
     Plate 'Mouth/Unisex/normal' {Mouth $false}
     Plate 'Mouth/Unisex/open' {Mouth $true}
     Plate 'Mouth/Unisex/smile' {
-        if($side){Shape $ink 'M128 132 Q151 144 180 141 Q157 154 128 132';Shape 'FFF0BF' 'M159 144 L167 144 L163 150Z'}
+        if($side){Shape $ink 'M126 130 Q154 148 191 147 Q162 159 126 130';Shape 'FFF0BF' 'M164 148 L172 148 L168 153Z'}
         else{Shape $ink 'M104 136 Q128 157 152 136 Q144 153 128 154 Q112 153 104 136';Both {Shape 'FFF0BF' 'M112 143 L118 146 L117 151Z'}}
     }
     Plate 'Mouth/Unisex/sad' {
-        if($side){Shape $ink 'M128 144 Q137 136 152 140 L180 142 Q173 146 152 144 Q138 141 128 144'}
+        if($side){Shape $ink 'M125 146 Q138 138 154 144 L190 148 Q181 152 154 147 Q137 142 125 146'}
         else{Shape $ink 'M108 153 Q128 143 148 153 Q128 150 108 153'}
     }
 }
