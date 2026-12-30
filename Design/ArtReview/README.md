@@ -75,6 +75,8 @@ From left — Goliath, Orc, Dragonborn, Tiefling and Aasimar. In the full 1280×
 
 ### Facial Animation acceptance plan
 
+**[Dragonborn pilot and in-game captures](Dragonborn/README.md)** cover the same adult in three configurations. Use the study for current evidence and open fit issues. The checklist below describes the wider production target.
+
 **Installed, inspected offline.** The local Workshop copy of [NL] Facial Animation - WIP (`Nals.FacialAnimation`, 1635901197) has a RimWorld 1.7 build. Experimentals (2581693737), UNAGI Facial Animation (3268178647) and its Biotech pack (3287187828) are installed too. The checked preferences list Biotech with Facial Animation absent. Installation and prior transformation tests do not establish ancestry compatibility.
 
 - **Native path.** [LoadFolders.xml](../../LoadFolders.xml) selects Biotech/Ancestries only with Biotech. Its Human xenotypes use gene render nodes. [Stature](../../Biotech/Ancestries/Defs/RimRealms_Stature.xml) attaches `RR_Crest` to Head at 81. [Ancestors](../../Biotech/Ancestries/Defs/RimRealms_Ancestors.xml) uses `Ears_Pointed` and `Tail_Smooth`. Scope replacements to the ancestry so Gnome ears and unrelated pawns stay intact. Anchor ears to head turns and tail to body turns. Preserve gene effects and existing saves.

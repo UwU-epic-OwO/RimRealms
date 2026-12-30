@@ -1,0 +1,33 @@
+<Patch>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/GeneDef[defName="RR_Crest"]/renderNodeProperties/li/texPath</xpath>
+    <value><texPath>StudyDragon/Crest</texPath></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/GeneDef[defName="RR_Crest"]</xpath>
+    <value><forcedHeadTypes><li>RR_PilotDragon</li></forcedHeadTypes></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/GeneDef[defName="FacialRidges"]/renderNodeProperties/li</xpath>
+    <value><subworkerClasses><li>DragonRidges</li></subworkerClasses></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/GeneDef[defName="RR_Crest"]/renderNodeProperties</xpath>
+    <value>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <subworkerClasses><li>DragonVisor</li></subworkerClasses>
+        <parentTagDef>Head</parentTagDef>
+        <texPath>StudyDragon/Visor</texPath>
+        <baseLayer>83</baseLayer>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+        <color>(255,255,255)</color>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/GeneDef[defName="RR_Crest"]/renderNodeProperties/li[texPath="StudyDragon/Crest"]/color</xpath>
+    <value><colorType>Skin</colorType></value>
+  </Operation>
+</Patch>

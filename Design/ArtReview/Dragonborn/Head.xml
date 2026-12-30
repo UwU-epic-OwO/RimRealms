@@ -1,0 +1,8 @@
+<Defs>
+  <HeadTypeDef ParentName="AverageBase">
+    <defName>RR_PilotDragon</defName>
+    <graphicPath>StudyDragon/Face</graphicPath>
+    <randomChosen>false</randomChosen>
+    <requiredGenes><li>RR_Crest</li></requiredGenes>
+  </HeadTypeDef>
+</Defs>
