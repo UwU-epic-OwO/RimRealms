@@ -50,4 +50,7 @@
   <RR_FrontierWarning>援兵将在 {0} 后到达</RR_FrontierWarning>
   <RRText_Goblin>地精</RRText_Goblin>
   <RRText_Kobold>狗头人</RRText_Kobold>
+  <RR_MapLevel>{0}级</RR_MapLevel>
+  <RR_ShowLevels>在角色头顶显示职业等级</RR_ShowLevels>
+  <RRHelp_ShowLevels>显示可见冒险者的职业总等级。己方角色仅在征召时显示。1–4级白色，5–8级绿色，9–12级蓝色，13–16级紫色，17–19级橙色，20级为金边绯红色。</RRHelp_ShowLevels>
 </LanguageData>

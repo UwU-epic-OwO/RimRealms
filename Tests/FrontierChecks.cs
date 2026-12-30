@@ -19,6 +19,7 @@ public sealed partial class FrontierChecks : GameComponent
         if(!GenCommandLine.CommandLineArgPassed("rrfrontier") || Current.ProgramState!=ProgramState.Playing)return;
         Find.TickManager.Pause();
         try{
+            if(GenCommandLine.CommandLineArgPassed("rrlevels")){PreviewLevels(++frame);return;}
             if(GenCommandLine.CommandLineArgPassed("rrexpedition"))Expedition(frame+1);
             else if(frame==11)Gear();
             frame++;
@@ -29,6 +30,56 @@ public sealed partial class FrontierChecks : GameComponent
                 LogLine("PASS");Application.Quit();
             }
         }catch(Exception e){LogLine("FAIL "+e);Application.Quit();}
+    }
+    readonly Pawn[] sample=new Pawn[6];
+    void PreviewLevels(int tick){
+        var map=Find.CurrentMap;
+        if(tick==8){
+            var home=map.mapPawns.FreeColonistsSpawned.First();
+            var center=GenRadial.RadialCellsAround(home.Position,50,true).Where(c=>c.DistanceTo(home.Position)>12 &&
+                CellRect.CenteredOn(c,16,8).All(x=>x.InBounds(map) && !x.Fogged(map) && !x.Roofed(map) && x.Standable(map) &&
+                    x.GetFirstPawn(map)==null && x.GetEdifice(map)==null)).OrderBy(c=>CellRect.CenteredOn(c,16,6).Count(x=>x.GetPlant(map)?.def.plant.IsTree==true)).First();
+            Find.Selector.ClearSelection();
+            map.weatherManager.TransitionTo(WeatherDefOf.Clear);
+            Find.TickManager.DebugSetTicksGame(Find.TickManager.TicksGame+(int)((1.48f-GenLocalDate.DayPercent(map))*60000)%60000);
+            for(int level=1;level<=20;level++)
+                Check(LevelIndicators.Tier(level)==(level==20?5:(level-1)/4),"Tier "+level);
+            var levels=new[]{3,7,11,15,18,20};
+            var paths=new[]{C.Ranger,C.Fighter,C.Wizard,C.Paladin,C.Rogue,C.Barbarian};
+            for(int i=0;i<6;i++){
+                var pos=center+new IntVec3(i*3-8,0,i%2);
+                var pawn=sample[i]=GuildCompany.Spawn(map,pos,i<4?GuildCompany.Register():Faction.OfPirates,paths[i],levels[i],false);
+                if(i<2){pawn.SetFaction(Faction.OfPlayer);pawn.drafter.Drafted=true;}
+                pawn.Rotation=Rot4.South;
+                Check(LevelIndicators.Tier(levels[i])==i && pawn.GetComp<OriginComp>().ShowLevel,"Visible "+LevelIndicators.Label(levels[i]));
+            }
+            Check(!home.GetComp<OriginComp>().ShowLevel,"Unclassed hidden");
+            var o=RimDndMod.Settings;
+            o.showLevels=false;
+            Check(sample.All(p=>!p.GetComp<OriginComp>().ShowLevel),"Toggle hides all");
+            o.showLevels=true;
+            Find.CameraDriver.SetRootPosAndSize(center.ToVector3Shifted()+new Vector3(4.5f,0,-2),7.5f);
+            Check(LevelIndicators.Label(20)==(GenCommandLine.CommandLineArgPassed("rrchinese")?"20级":"Lv. 20"),"Language");
+        }
+        if(tick==35)ScreenCapture.CaptureScreenshot(Path.Combine(Dir,"Levels.png"));
+        if(tick==40){
+            sample[0].drafter.Drafted=false;
+            Check(!sample[0].GetComp<OriginComp>().ShowLevel && sample[1].GetComp<OriginComp>().ShowLevel,"Undraft hides only one");
+        }
+        if(tick==48)ScreenCapture.CaptureScreenshot(Path.Combine(Dir,"Undrafted.png"));
+        if(tick==52)Find.CameraDriver.SetRootSize(16f);
+        if(tick==72)ScreenCapture.CaptureScreenshot(Path.Combine(Dir,"Zoom.png"));
+        if(tick==78){
+            var hidden=sample[2].GetComp<OriginComp>();
+            hidden.GalleryEffect("disguiseSelf");
+            Check(!hidden.ShowLevel,"Disguised hidden");
+            hidden.GalleryEffect("greaterInvis");
+            Check(!hidden.ShowLevel,"Invisible hidden");
+            sample[5].Kill(null);
+            Check(!sample[5].GetComp<OriginComp>().ShowLevel,"Dead hidden");
+            foreach(var msg in Log.Messages.Where(m=>m.type==LogMessageType.Error))LogLine("Error "+msg.text);
+            LogLine("PASS");Application.Quit();
+        }
     }
     static string Kit(Pawn p)=>string.Join(",",p.apparel.WornApparel.Cast<Thing>().Append(p.equipment.Primary).Where(t=>t!=null)
         .Select(t=>t.ThingID+"/"+t.Stuff?.defName+"/"+(t.TryGetQuality(out var q)?q.ToString():"")).OrderBy(s=>s));

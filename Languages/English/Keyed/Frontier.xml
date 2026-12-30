@@ -50,4 +50,7 @@
   <RR_FrontierWarning>Reinforcement in {0}</RR_FrontierWarning>
   <RRText_Goblin>Goblin</RRText_Goblin>
   <RRText_Kobold>Kobold</RRText_Kobold>
+  <RR_MapLevel>Lv. {0}</RR_MapLevel>
+  <RR_ShowLevels>Show class levels above pawns</RR_ShowLevels>
+  <RRHelp_ShowLevels>Visible adventurers show their total class level. Your pawns only show it while drafted. White 1–4, green 5–8, blue 9–12, purple 13–16, orange 17–19, crimson with a gold outline at 20.</RRHelp_ShowLevels>
 </LanguageData>

@@ -423,6 +423,7 @@ internal sealed partial class RulesPanel
                 if(!SetupControls.BodyHealth)Note("Start with 50 vitality. Class levels add hit points and your Constitution modifier per level. Unclassed pawns count once. Base vitality reduces incoming damage after wards and armor. Injuries reduce current vitality for spell checks.");
             }else{
                 o.theme=(SheetTheme)Select("RRHelp_theme","Default theme",(int)o.theme,System.Enum.GetNames<SheetTheme>());
+                Toggle("RRHelp_ShowLevels","RR_ShowLevels".Translate(),ref o.showLevels);
                 Toggle("RRHelp_showSaveText","Show saving throw results above pawns",ref o.showSaveText);
                 Toggle("RRHelp_showSaveHistory","Keep and display saving throw history",ref o.showSaveHistory);
                 Note("Stores the last 200 rolls per colony. Disabling history pauses recording and hides saved rolls without changing outcomes.");

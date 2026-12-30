@@ -76,12 +76,12 @@ public sealed partial class Options : ModSettings
         pointBuy=source.pointBuy;buyBudget=source.buyBudget;
         theme=source.theme;guildStyle=source.guildStyle;mode=source.mode;
         autoTemplates=source.autoTemplates;normalizeAnimals=source.normalizeAnimals;
-        showSaveHistory=source.showSaveHistory;showSaveText=source.showSaveText;excluded=source.excluded;
+        showLevels=source.showLevels;showSaveHistory=source.showSaveHistory;showSaveText=source.showSaveText;excluded=source.excluded;
     }
     public SheetTheme theme;
     public GuildStyle guildStyle=GuildStyle.Guild;
     public bool autoTemplates=true,normalizeAnimals;
-    public bool showSaveHistory=true,showSaveText=true;
+    public bool showLevels=true,showSaveHistory=true,showSaveText=true;
     public string excluded = "";
     public override void ExposeData()
     {
@@ -131,6 +131,7 @@ public sealed partial class Options : ModSettings
         buyBudget=Math.Clamp(buyBudget,15,42);
         Scribe_Values.Look(ref setupAccess,"rrSetupScores",ScoreAccess.Unlimited);
         Scribe_Values.Look(ref joinAccess,"rrJoinScores",ScoreAccess.Once);
+        Scribe_Values.Look(ref showLevels,"rrShowLevels",true);
         Scribe_Values.Look(ref showSaveHistory,"rrSaveHistory",true);
         Scribe_Values.Look(ref showSaveText,"rrSaveText",true);
         Scribe_Values.Look(ref mode, "mode", WorldMode.Living);
