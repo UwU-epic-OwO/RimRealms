@@ -177,6 +177,7 @@ public sealed class FolkStudy : GameComponent
     {
         foreach (var a in actors)
         {
+            FolkAppearance.RefreshElf(a);
             a.Drawer.renderer.SetAllGraphicsDirty();
             PortraitsCache.SetDirty(a);
         }
@@ -212,10 +213,10 @@ public sealed class FolkStudy : GameComponent
         if (frame < 60 || (frame >= 420 && frame < 620) || frame >= 740 || actors[14] == null)
             return;
         int stage = frame < 420 ? (frame - 60) / 30 : 12 + (frame - 620) / 30;
-        bool full = stage == 15 || stage == 1 || stage >= 6 && stage <= 8;
+        bool full = stage == 15 || stage >= 6 && stage <= 8;
         var dir = stage switch
         {
-            3 or 7 or 10 or 15 => Rot4.East,
+            1 or 3 or 7 or 10 or 15 => Rot4.East,
             4 or 8 or 11 => Rot4.North,
             5 => Rot4.West,
             _ => Rot4.South
@@ -261,6 +262,10 @@ public sealed class FolkStudy : GameComponent
                     foreach (var c in a.AllComps.Where(c => c.GetType().Namespace == "FacialAnimation"))
                         Note(a.ThingID + " " + c.GetType().Name + " " + AccessTools.Property(c.GetType(), "FaceType")?.GetValue(c));
             }
+
+            if (frame == 320)
+                foreach (var pawn in actors.Take(4))
+                    Note($"earless {pawn.ThingID} {FolkAppearance.EarlessLoads.Contains(pawn.thingIDNumber)}");
 
             if (frame == 330)
             {

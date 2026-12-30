@@ -13,9 +13,52 @@ public static class FolkAppearance
     static FolkAppearance()
     {
         var harmony = new Harmony("local.folk.appearance");
+        if (ModsConfig.IsActive("UNAGI.FacialAnimation") && ModsConfig.IsActive("Nals.FacialAnimation"))
+        {
+            var controller = AccessTools.TypeByName("FacialAnimation.HeadControllerComp");
+            headChoice = controller == null ? null : AccessTools.Property(controller, "FaceType");
+            if (headChoice?.CanWrite == true)
+                earless = GenDefDatabase.GetDefSilentFail(headChoice.PropertyType, "HeadNormal_NoEar");
+            if (earless != null)
+                harmony.Patch(AccessTools.DeclaredMethod(controller, "LoadTextures"),
+                    prefix: new HarmonyMethod(typeof(FolkAppearance), nameof(UseEarless)),
+                    finalizer: new HarmonyMethod(typeof(FolkAppearance), nameof(RestoreChoice)));
+        }
         harmony.Patch(AccessTools.Method(typeof(PawnRenderNodeWorker), "OffsetFor"), postfix: new HarmonyMethod(typeof(FolkAppearance), nameof(Brim)));
         harmony.Patch(AccessTools.Method(typeof(PawnGenerator), "GenerateBodyType"), postfix: new HarmonyMethod(typeof(FolkAppearance), nameof(Generated)));
         harmony.Patch(AccessTools.Method(typeof(Pawn), "SpawnSetup"), postfix: new HarmonyMethod(typeof(FolkAppearance), nameof(Spawned)));
+    }
+
+    // Substitute the texture source only during NL's load. Preserve the pawn's saved head.
+    static readonly System.Reflection.PropertyInfo headChoice;
+    static readonly Def earless;
+    public static readonly HashSet<int> EarlessLoads = new();
+
+    static void UseEarless(ThingComp __instance, out Def __state)
+    {
+        __state = null;
+        if (!FolkStudy.Preview || __instance.parent is not Pawn pawn || pawn.genes?.Xenotype?.defName != "RR_Elf")
+            return;
+        __state = headChoice.GetValue(__instance) as Def;
+        if (__state == null)
+            return;
+        headChoice.SetValue(__instance, earless);
+        EarlessLoads.Add(pawn.thingIDNumber);
+    }
+
+    static void RestoreChoice(ThingComp __instance, Def __state)
+    {
+        if (__state != null)
+            headChoice.SetValue(__instance, __state);
+    }
+
+    public static void RefreshElf(Pawn pawn)
+    {
+        if (earless == null || pawn.genes?.Xenotype?.defName != "RR_Elf")
+            return;
+        var controller = pawn.AllComps.FirstOrDefault(c => c.GetType().FullName == "FacialAnimation.HeadControllerComp");
+        if (controller != null)
+            AccessTools.Method(controller.GetType(), "SetDirty").Invoke(controller, null);
     }
 
     static void Brim(PawnRenderNode __0, PawnDrawParms __1, ref Vector3 __result)
