@@ -243,7 +243,14 @@ public sealed partial class OriginComp
         if(!configured && spellOrder==null)return false;
         var threat=configured?EngagedTarget():null;
         enemy=spellOrder==null?threat:SpellAttackTarget();
-        return threat!=null && TryAutoDefense(threat) || enemy!=null && choices.divine && AutoOffensiveSpell(enemy);
+        // Keep counterspells and triage ahead of burst damage. At close
+        // range or after a hit, allow defensive reactions to go first.
+        bool tactics=Delegated && enemy!=null && delegateLevel>=2 && !Caster.WorkTagIsDisabled(WorkTags.Violent);
+        bool pressure=tactics && UnderPressure(Caster.Position.DistanceToSquared(enemy.Position));
+        if(tactics && !pressure && TryTeamBlast(OffensiveOrder,enemy))return true;
+        if(threat!=null && TryAutoDefense(threat))return true;
+        if(pressure && TryTeamBlast(OffensiveOrder,enemy))return true;
+        return enemy!=null && choices.divine && AutoOffensiveSpell(enemy);
     }
     bool ReleaseDivine(string id,int rank,Pawn target){
         var previous=manualDownedTarget;

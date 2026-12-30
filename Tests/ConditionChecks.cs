@@ -119,9 +119,9 @@ public sealed partial class OriginComp
             if(!build.Take(C.Ranger,build.NeedsTraining(C.Ranger)?build.AvailableTrainings(C.Ranger)[0]:"","",i==3?"Fey Wanderer":""))
                 throw new Exception("Ranger "+i);
         Caster.drafter.Drafted=true;
-        AutoPaused=true;
+        PersonalPaused=true;
         check(!a.AffectMind(Caster,false,180,-100,"Twist paused") && reactionUntil<=PowerTick,"Twist respects pause");
-        AutoPaused=false;
+        PersonalPaused=false;
         check(!a.AffectMind(Caster,false,180,-100,"Twist test") && reactionUntil>PowerTick,"Resisted charm spends one Fey reaction");
         b.ClearConditions();
         build=new Progression{XP=355000};

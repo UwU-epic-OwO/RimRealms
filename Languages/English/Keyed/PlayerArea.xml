@@ -5,7 +5,7 @@
   <RR_ClearSpellTarget>Stop targeting {0} with spells</RR_ClearSpellTarget>
   <RR_StopSpellTarget>Clear spell target</RR_StopSpellTarget>
   <RR_WaitSpellTarget>Waiting for the spell target to be in sight and range</RR_WaitSpellTarget>
-  <RR_SpellTargetHelp>Direct automatic attacks at this enemy without changing weapon orders. A faint arrow points from each selected caster to their spell target. The caster may also use prepared attack cantrips that support Auto, even with Auto off for that cantrip. Pausing automation still works. Clear the target or undraft to resume normal targeting.</RR_SpellTargetHelp>
+  <RR_SpellTargetHelp>Direct automatic attacks at this enemy without changing weapon orders. A faint arrow points from each selected caster to their spell target. The caster may also use prepared attack cantrips that support Auto, even with Auto off for that cantrip. Personal Auto pause only applies outside Delegate. Clear the target or undraft to resume normal targeting.</RR_SpellTargetHelp>
   <RR_AutoCollateral>Avoid friendly structures and loose items.</RR_AutoCollateral>
   <RR_AutoFlames>Avoid roofs, stockpiles and the home area. Fire can still spread.</RR_AutoFlames>
   <RR_AutoClusterWait>Waiting for a safe group of enemies</RR_AutoClusterWait>

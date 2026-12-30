@@ -156,6 +156,12 @@ public sealed partial class FrontierChecks : GameComponent
         rules.enemySpellCap=9;
         rules.bannedSpells.Clear();
         rules.adventurerGear=true;
+        for(int cap=1;cap<=20;cap++){
+            var profile=new RaidLevels(new[]{cap,1,1});
+            var ranks=Enumerable.Range(0,profile.Tickets).Select(profile.RankAt).ToArray();
+            Check(ranks.All(n=>n>=1 && n<=cap) && Enumerable.Range(1,cap).All(n=>
+                ranks.Count(x=>x==n)==(n<=4?75:n<=10?35:n<=16?13:3)),"Truncated rank weights through "+cap);
+        }
         var pair=new RaidPremium();
         pair.Add(100,10,C.Wizard);
         float one=RaidLevels.Cost(100,10,C.Wizard);

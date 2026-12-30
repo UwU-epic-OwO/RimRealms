@@ -6,7 +6,7 @@
   <RR_Delegate2>中立</RR_Delegate2>
   <RR_Delegate3>激进</RR_Delegate3>
   <RR_DelegateMixed>混合</RR_DelegateMixed>
-  <RR_DelegateTip>为已征召的小队选择移动策略和目标优先级，再选择资源消耗策略，开始或恢复托管。手动指令优先。关闭托管会恢复个人自动规则。</RR_DelegateTip>
+  <RR_DelegateTip>为已征召的小队选择移动策略和目标优先级，再选择资源消耗策略开启托管。托管不受个人自动规则和暂停状态影响。手动指令优先。关闭托管后使用个人设置。</RR_DelegateTip>
   <RR_MovementTitle>移动策略</RR_MovementTitle>
   <RR_PriorityTitle>目标优先级</RR_PriorityTitle>
   <RR_MovementMenu>移动策略 · {0}  ›</RR_MovementMenu>

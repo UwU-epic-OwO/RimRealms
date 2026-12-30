@@ -361,7 +361,7 @@ internal sealed partial class RulesPanel
                 levels=Select("RRHelp_enemyLevelPercent","Adventurer level relative to the party",levels,
                     "75% · Lower","100% · Matched","125% · Veteran","150% · Elite");
                 o.enemyLevelPercent=new[]{75,100,125,150}[levels];
-                Note("Scales the level target derived from your classed adults before raid-budget costs are paid. Levels stay within 1–20; no raw attributes or combat stats are changed.");
+                Note("Scales the highest eligible adult level to set the automatic raid ceiling (1–20). Lower levels are more common. Fixed levels ignore this scale.");
                 o.enemyAbilityActivity=Select("RRHelp_enemyAbilityActivity","Hostile ability activity",o.enemyAbilityActivity,
                     "RR_EnemyActivityMeasured".Translate().ToString(),"RR_EnemyActivityStandard".Translate().ToString(),
                     "RR_EnemyActivityAggressive".Translate().ToString());

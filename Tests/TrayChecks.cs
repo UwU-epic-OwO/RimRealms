@@ -27,10 +27,10 @@ public sealed partial class OriginComp
                 PostPreApplyDamage(ref hit,out bool blocked);
                 check(Math.Abs((blocked?0:hit.Amount)-expected)<.01,"Impact "+amount+" leaves "+expected);
             }
-            AutoPaused=true;
+            PersonalPaused=true;
             Impact(20,20);
             check(Mode("shield")==AutoMode.Balanced && SlotsLeft(1)==4,"Auto pause preserves policy");
-            AutoPaused=false;
+            PersonalPaused=false;
             Impact(5,5);Impact(16,0);Impact(16,0);Impact(16,0);Impact(2,2);
             check(SlotsLeft(1)==3,"Shield pays once and absorbs follow-up");
             spells=new SpellState();reactionUntil=0;
@@ -41,7 +41,7 @@ public sealed partial class OriginComp
             spells=new SpellState();reactionUntil=0;
             SetMode("armor",AutoMode.Eager);
             check(BeginSpell("armor",1,null,true),"Begin automatic ward");
-            AutoPaused=true;
+            PersonalPaused=true;
             check(!CastingSpell && SlotsLeft(1)==4 && TryArmor() && ReleaseSpell(),"Pause refunds warmup, manual cast works");
             build=new Progression{XP=355000};
             build.Take(PathClass.Barbarian,"Athletics","");
@@ -89,7 +89,7 @@ public sealed partial class OriginComp
                     path==PathClass.Fighter&&n==3?"Parry":null),"Tray preview "+path+" "+n);
             }
         }
-        AutoPaused=false;
+        PersonalPaused=false;
         heroReady=heroUntil=null;usedCharges=null;spells=new SpellState();
         surgeUntil=surgeReady=armorUntil=0;
         SetReserve("shield",true);SetMode("lunge",AutoMode.Balanced);

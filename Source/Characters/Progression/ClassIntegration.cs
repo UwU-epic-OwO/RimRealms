@@ -275,7 +275,7 @@ public sealed partial class OriginComp
                 TickCombat(delta,lineageOnly:true);
                 if(Caster.Drafted && PowerTick>=nextHeroCheck){
                     nextHeroCheck=PowerTick+30;
-                    if(policies?.Count>0 && CanAutomate)AutoGiants();
+                    if((Delegated || policies?.Count>0) && CanAutomate)AutoGiants();
                 }
             }
             if(usedCharges?.Count>0 && HasDueCharge(PowerTick))CheckRest();

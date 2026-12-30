@@ -34,12 +34,14 @@ public sealed partial class OriginComp
     bool pausedAutomation;
     int reactionUntil;
     int nextHeroCheck;
-    internal bool AutoPaused
+    // The tray edits the saved profile even while Delegate owns decisions.
+    internal bool AutoPaused=>pausedAutomation && !Delegated;
+    internal bool PersonalPaused
     {
         get=>pausedAutomation;
         set{
             pausedAutomation=value;
-            if(value){CancelAutoSpell();CancelAutoMartial();StopDelegateStep();}
+            if(value && !Delegated){CancelAutoSpell();CancelAutoMartial();}
         }
     }
     internal AutoMode Mode(string id)=>Delegated?DelegatePolicy(id):StoredMode(id);
@@ -48,6 +50,7 @@ public sealed partial class OriginComp
     {
         if(value==AutoMode.Off){
             policies?.Remove(id);
+            if(Delegated)return;
             CancelAutoSpell(id);
             CancelAutoMartial(id);
         }else (policies??=new())[id]=value;
@@ -58,7 +61,7 @@ public sealed partial class OriginComp
     // Personal policies and Delegate share this check. Raiders decide in TickHostileAdventurer.
     internal bool CanAutomate=>!Drinking && AutomationReady && (!Delegated ||
         Caster.jobs.jobQueue.Count==0 && Caster.CurJob?.playerForced!=true);
-    bool AutomationReady=>!LostTraining && CanCommandHero && !pausedAutomation && Caster.Drafted && (Ready || !Active && HeritageReady) && Caster.stances?.stunner?.Stunned!=true;
+    bool AutomationReady=>!LostTraining && CanCommandHero && !AutoPaused && Caster.Drafted && (Ready || !Active && HeritageReady) && Caster.stances?.stunner?.Stunned!=true;
     internal bool Auto(string id,int minimum=1,bool last=false){
         if(Delegated && DelegateReaction(id,minimum,last,delegateLevel))return CanAutomate;
         var mode=spellOrder!=null && CastingSpell && spells.automatic && spells.cast==id && spells.target==spellOrder?
@@ -169,7 +172,7 @@ public sealed partial class OriginComp
         if(oathEnd!=0)TickOath();
         if(SpellTickPending)TickSpells(delta);
         if((guidedUntil|preciseUntil|parryUntil|approachJob|pursueUntil)!=0 ||
-            preciseVolley!=null || policies?.Count>0 && Caster.Drafted)TickMartial(delta);
+            preciseVolley!=null || (Delegated || policies?.Count>0) && Caster.Drafted)TickMartial(delta);
         if(hunterWindows!=null || (markUntil|stepReady|shiftReady|defenseReady)!=0)TickTechniques();
         TickFeatTriggers();
         if((feralOpening|pounceUntil|brutalReady|relentlessReset)!=0 || relentlessPending)TickBarbarian();

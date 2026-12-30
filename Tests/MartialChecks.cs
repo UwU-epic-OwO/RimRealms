@@ -169,7 +169,7 @@ public sealed partial class OriginComp
             defender.Contact(Caster);
             defender.PayDefeat(Caster.Map);
             check(Capped && pursueUntil>PowerTick,"Level 20 melee defeat schedules automatic lunge without XP");
-            AutoPaused=true;
+            PersonalPaused=true;
             check(pursueUntil==0 && Mode("lunge")==AutoMode.Balanced,"Pause cancels pursuit and retains lunge preference");
         }
         finally

@@ -111,18 +111,18 @@
   <RR_AdjustLater>经验、袭击难度和敌方法术限制可在游戏中调整。</RR_AdjustLater>
   <RR_ClassPrice>职业额外点数系数</RR_ClassPrice>
   <RR_RaidExample>每 20 名合格新兵中约有 {0} 名职业者。</RR_RaidExample>
-  <RR_RaidHint>系数越高，同样预算能派出的职业者越少。能用火球术的职业者从第二人起加价。系数为 0% 时只计身体和族裔点数。0 环仅允许戏法。极端设置会增加战利品和性能负担。</RR_RaidHint>
+  <RR_RaidHint>自动分配时低等级居多。费用越高，职业者越少。能用火球术的职业者从第二人起加价。系数为 0% 时只计身体和族裔点数。0 环仅允许戏法。极端设置会增加战利品和性能负担。</RR_RaidHint>
   <RR_AdvancedRaid>高级袭击设置与法术禁用   ·   已禁用 {0} 项</RR_AdvancedRaid>
   <RR_RaidSearch>搜索</RR_RaidSearch>
   <RR_RaidTeam>袭击构成</RR_RaidTeam>
   <RR_BanSpells>禁用敌方法术</RR_BanSpells>
   <RR_SkipFactions>排除派系</RR_SkipFactions>
   <RR_FixedRaid>目标等级</RR_FixedRaid>
-  <RR_ScaledRaid>随防守方等级调整</RR_ScaledRaid>
+  <RR_ScaledRaid>自动分布 · 低等级居多</RR_ScaledRaid>
   <RR_MixedPool>均衡队伍</RR_MixedPool>
   <RR_MagicPool>仅全施法职业</RR_MagicPool>
   <RR_Camps>允许职业者匪徒营地</RR_Camps>
-  <RR_PoolHint>职业相对权重，0 表示排除，至少保留一个职业。自动模式可降级。固定等级超出预算时可能保留原版袭击队伍。</RR_PoolHint>
+  <RR_PoolHint>职业相对权重，0 表示排除，至少保留一个职业。自动模式以守方最高等级按比例设限，逐人抽取等级。固定等级超出预算时可能保留原版袭击队伍。</RR_PoolHint>
   <RR_AnySchool>全部学派</RR_AnySchool>
   <RR_AnyRank>全部环级</RR_AnyRank>
   <RR_OnlyBans>只显示已禁用</RR_OnlyBans>

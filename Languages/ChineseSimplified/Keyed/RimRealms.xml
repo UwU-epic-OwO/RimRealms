@@ -2563,9 +2563,9 @@
   <RRText_Patron_unavailable_259a93cd1>宗主不可用</RRText_Patron_unavailable_259a93cd1>
   <RRText_Patron_s_Counsel_5e8586947>宗主忠告</RRText_Patron_s_Counsel_5e8586947>
   <RRText_Pause_all_6f6099a3d>全部暂停</RRText_Pause_all_6f6099a3d>
-  <RRText_Pause_or_resume_automatic_a5d26ed1b>暂停或恢复所选对象的自动动作。手动命令和单独策略均会保留。</RRText_Pause_or_resume_automatic_a5d26ed1b>
+  <RRText_Pause_or_resume_automatic_a5d26ed1b>仅暂停或恢复个人自动行动。战斗托管独立运行，关闭托管后使用个人设置。</RRText_Pause_or_resume_automatic_a5d26ed1b>
   <RRText_Paused_c7dfb6f1d>已暂停</RRText_Paused_c7dfb6f1d>
-  <RRText_Pauses_with_Auto_13a43dcb7>随自动暂停。</RRText_Pauses_with_Auto_13a43dcb7>
+  <RRText_Pauses_with_Auto_13a43dcb7>未托管时随个人自动行动暂停。</RRText_Pauses_with_Auto_13a43dcb7>
   <RRText_Peerless_Athlete_5eee9b9ad>无双运动员</RRText_Peerless_Athlete_5eee9b9ad>
   <RRText_Peerless_Skill_a844a91df>无双技能</RRText_Peerless_Skill_a844a91df>
   <RRText_Pending_96f608c16>待确认</RRText_Pending_96f608c16>
@@ -4716,7 +4716,7 @@
   <RRText_Balance2>100% · 同级</RRText_Balance2>
   <RRText_Balance3>125% · 老练</RRText_Balance3>
   <RRText_Balance4>150% · 精英</RRText_Balance4>
-  <RRText_Balance5>根据己方成年职业角色的等级调整敌方目标等级，再按袭击点数分配。等级限制在 1–20 级，不直接修改属性或战斗数值。</RRText_Balance5>
+  <RRText_Balance5>按己方符合条件的成年角色最高等级乘以此比例，确定自动袭击等级上限（1–20 级）。低等级更常见。固定等级不受此比例影响。</RRText_Balance5>
   <RRText_Balance6>敌方能力使用频率</RRText_Balance6>
   <RRText_Balance7>调整敌方冒险者选择能力的频率及施法后的停顿。施法时间、冷却、法术位和目标限制照常生效。</RRText_Balance7>
   <RRText_Balance8>敌方冒险者可用的最高法术环阶</RRText_Balance8>

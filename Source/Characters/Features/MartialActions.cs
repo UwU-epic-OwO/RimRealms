@@ -569,7 +569,7 @@ public sealed partial class OriginComp
         if (parryUntil!=0 && (!Guarding || !ValidMartialUser)) parryUntil=0;
         if (approachJob!=0) { ContinueLunge(); return; }
         if (pursueUntil!=0) { Pursue(); return; }
-        if (PowerTick<nextMartialCheck || policies?.Count is not >0 || AutoPaused || !Caster.Drafted ||
+        if (PowerTick<nextMartialCheck || !Delegated && policies?.Count is not >0 || AutoPaused || !Caster.Drafted ||
             CastingSpell || !ValidMartialUser || BusyForStrike || Caster.jobs.jobQueue.Count>0) return;
         nextMartialCheck=PowerTick+15;
         Pawn foe=Caster.CurJob?.targetA.Thing as Pawn;

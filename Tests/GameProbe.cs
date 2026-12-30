@@ -1163,8 +1163,8 @@ public sealed partial class GameProbe : GameComponent
                     comp.CheckLoadedSlot(Check);
                     Check(comp.themeOverride==1 && !comp.Prepared("shield") && comp.Prepared("ray") && comp.ChangePage(2),"Saved theme, learned and prepared spells");
                     Check(comp.Fighter==2 && comp.Wizard==3 && comp.Slots==5 && comp.Surging,"saved levels and powers");
-                    Check(comp.AutoPaused && comp.Mode("shield")==AutoMode.Balanced && !comp.Reserve("shield"),"saved Auto pause, policy and reserve");
-                    comp.AutoPaused=false;
+                    Check(comp.PersonalPaused && comp.Mode("shield")==AutoMode.Balanced && !comp.Reserve("shield"),"saved Auto pause, policy and reserve");
+                    comp.PersonalPaused=false;
                     subject.drafter.Drafted=true;
                     Check(comp.Build.FighterTraining=="Athletics" && comp.Build.WizardTraining=="Scholarship","saved training");
                     var shot=new DamageInfo(DamageDefOf.Bullet,80);
@@ -1351,7 +1351,7 @@ public sealed partial class GameProbe : GameComponent
                     c.ProbeSpells(Check);
                     c.ProbeTray(Check);
                     Check(c.ProbeArmor() && !c.TryArmor() && c.Slots==5,"armor cost");
-                    c.SetMode("shield",AutoMode.Balanced);c.SetReserve("shield",false);c.AutoPaused=true;
+                    c.SetMode("shield",AutoMode.Balanced);c.SetReserve("shield",false);c.PersonalPaused=true;
                     float labor=subject.GetStatValue(StatDefOf.WorkSpeedGlobal);
                     Check(c.TrySurge() && !c.TrySurge() && subject.GetStatValue(StatDefOf.WorkSpeedGlobal)>labor,"surge cooldown and work");
                     Report(c.Build.Pack()+" "+c.PowerSummary);

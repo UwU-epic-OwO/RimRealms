@@ -34,7 +34,7 @@ public sealed partial class OriginComp
         var c=hero.GetComp<OriginComp>();
         c.build=AdventurerDraft(PathClass.Wizard,18,true,c.GeneratedScores()?.Scores);
         c.Invalidate();
-        c.AutoPaused=true;
+        c.PersonalPaused=true;
         FundTestMagic();
         Pawn Enemy(int x,int z){
             // Pirate backgrounds and genes can generate psychically deaf opponents.

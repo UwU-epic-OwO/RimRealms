@@ -1,12 +1,12 @@
-# Raid level distribution · proposal for review
+# Raid level distribution · C2
 
-This is an alternative to the live automatic planner in [Milestone 1.5](FrontierStabilization.md). The current build still targets the scaled average of the best three eligible colonists and can promote one member. See the [opening tests](RaidTrials.md) before using caster outcomes to set level prices.
+Implemented for ordinary [Milestone 1.5](FrontierStabilization.md) raids. The arithmetic below models draws before actual body matching. See [live trials](RaidTrials.md) for observed ranks and limits.
 
-## Rules to test
+## Rules
 
 1. Use the highest eligible defending class level on the target map as the automatic ceiling, falling back to 1. Apply the existing level percentage only to that ceiling and clamp to 1–20. At the 100% default, a team at 20, 6 and 4 unlocks levels through 20. It sets neither a level-10 target nor a guaranteed level-20 leader. Check separately whether temporary absences should influence this ceiling.
 2. Keep the requested class share, class price, restricted roster handling, xenotype protections and spell rules. A deliberate fixed level still overrides automatic generation. A 100% share, fixed 20 and zero class premium still permits a full-strength crowd.
-3. For ordinary automatic raids draw ranks from a world-wide distribution. One possible starting point is below. Discard ranks above the ceiling and normalize the remaining weights. Never clamp a rejected draw to the maximum. That piles probability onto the strongest eligible rank.
+3. For ordinary automatic raids draw ranks from a world-wide distribution. Use the weights below. Discard ranks above the ceiling and normalize the remaining weights. Never clamp a rejected draw to the maximum. That piles probability onto the strongest eligible rank.
 4. Give each candidate a stable roll independent of list length. Try smaller legal rosters against the same rolls. Price actual body, class, rank, repeat spells and kit through the same ledger at reservation and final validation. Avoid selecting the cheapest subset of ranks, which would quietly remove veteran encounters. Allow the existing small near-miss adjustment only downward from sampled ranks. Do not spend spare points by promoting to the ceiling. Use another affordable legal member where the selected class share permits.
 5. Start without special leader promotion or faction level bonuses. Distinguish leadership roles from class level. Ordinary troops, specialist encounters and authored bosses can later use different distributions if field data justifies it.
 
@@ -37,6 +37,6 @@ Reproduce by propagating probability over points spent, starting with mass 1 at 
 
 For each state distribute its probability over the next rank at the weights above, or the single ceiling rank for the uniform comparison. Stop a branch when the next price would exceed the budget. Sum accepted probability at every step to obtain expected headcount. At cap 20 and 20% class share the new model buys an expected 0.16 level-17+ characters per raid, including 0.04 level-20 characters. The nominal unclassed baseline is 60 bodies.
 
-## Decision before changing live balance
+## Follow-up before changing prices
 
 Test the opening AI separately first. Compare the same native incidents at both distributions, retaining the ordinary control. Record headcount, class share, rank histogram, populated spell tiers, first 600 ticks, retreats, recoverable wealth and time per tick. Check 0% and 100% share, zero price, one defender, mixed levels and a full level-20 colony. Include constrained approaches as well as open firing lanes. Establish baseline performance and loot before considering any numerical group modifier. Reprice only if the delivered groups show a persistent advantage across roles and positions.

@@ -24,10 +24,9 @@ public sealed partial class OriginComp
             delegateThreat=null;
             nextDelegateScan=nextDelegateAction=nextSpellCheck=0;
         }
-        if(level!=0)AutoPaused=false;
     }
 
-    // Use only spells with player automation and their normal safety checks.
+    // Only the spell's supported actions and the delegation budget matter.
     // No upcasting or spending material components on the player's behalf.
     AutoMode DelegatePolicy(string id){
         if(id==null || id=="firstAid" && delegateLevel==1)return AutoMode.Off;

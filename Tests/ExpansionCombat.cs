@@ -195,9 +195,9 @@ public sealed partial class OriginComp
             check(form.CanAuto && form.CanReserve && !defender.AutoTalents(),"Form of Dread defaults to manual");
             defender.SetMode("xoDread",AutoMode.Eager);
             defender.SetReserve("xoDread",true);
-            defender.AutoPaused=true;
+            defender.PersonalPaused=true;
             check(!defender.AutoTalents(),"Pause blocks automatic Form of Dread");
-            defender.AutoPaused=false;
+            defender.PersonalPaused=false;
             check(defender.AutoTalents() && defender.Charges("xoDread",2)==1,"Engaged warlock activates Form of Dread once");
             defender.xoDreadEnd=0;
             check(!defender.AutoTalents() && defender.Charges("xoDread",2)==1,"Reserve preserves the last Form of Dread");

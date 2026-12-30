@@ -64,8 +64,8 @@ public sealed partial class OriginComp
         bruise.Severity=4;
         Caster.health.AddHediff(bruise);
         SetMode("word",AutoMode.Eager);
-        check(AutoPaused && !AutoDivine(),"Pause prevents healing");
-        AutoPaused=false;nextTriage=0;
+        check(PersonalPaused && !AutoDivine(),"Pause prevents healing");
+        PersonalPaused=false;nextTriage=0;
         check(AutoDivine() && spells.cast=="word" && ReleaseSpell() && SlotsLeft(1)==3 && WorstWound(Caster)==null,"Automatic healing spends one slot");
         SetMode("word",AutoMode.Off);
         foreach(string id in new[]{"cure","massWord","massCure","heal","regenerate","massHeal"}){

@@ -10,13 +10,27 @@ namespace RimDND;
 // The colony sets the ceiling. Threat points pay for the actual ranks.
 internal readonly struct RaidLevels
 {
-    internal readonly int leader, party;
-    RaidLevels(int leader,int party){this.leader=leader;this.party=party;}
+    internal readonly int ceiling, party;
+    RaidLevels(int ceiling,int party){this.ceiling=ceiling;this.party=party;}
     internal RaidLevels(IEnumerable<int> levels){
         var highest=levels.Where(n=>n>0).OrderByDescending(n=>n).Take(3).ToArray();
-        leader=highest.Length==0?1:highest[0];
+        ceiling=highest.Length==0?1:highest[0];
         party=highest.Length==0?1:(int)Math.Round(highest.Average(),MidpointRounding.AwayFromZero);
     }
+
+    // Only raids roll ranks. Guild jobs and authored sites still use party.
+    internal static int Weight(int rank)=>rank switch{<=4=>75,<=10=>35,<=16=>13,_=>3};
+    internal int Tickets{
+        get{int total=0;for(int i=1;i<=ceiling;i++)total+=Weight(i);return total;}
+    }
+    internal int RankAt(int ticket){
+        for(int i=1;i<=ceiling;i++){
+            ticket-=Weight(i);
+            if(ticket<0)return i;
+        }
+        throw new ArgumentOutOfRangeException(nameof(ticket));
+    }
+    internal int Draw()=>RankAt(Rand.Range(0,Tickets));
 
     internal static int ScaledLevel(int level,int percent)=>
         Math.Clamp((int)Math.Round(level*percent/100d,MidpointRounding.AwayFromZero),1,20);
@@ -25,7 +39,7 @@ internal readonly struct RaidLevels
             .Where(p=>!p.Dead && !p.Downed && p.DevelopmentalStage==DevelopmentalStage.Adult && p is not SummonedPawn)
             .Select(p=>p.GetComp<OriginComp>()).Where(c=>c?.Active==true).Select(c=>c.Build.Level));
         int percent=EnemyTuning.LevelPercent;
-        return new RaidLevels(ScaledLevel(baseLevels.leader,percent),ScaledLevel(baseLevels.party,percent));
+        return new RaidLevels(ScaledLevel(baseLevels.ceiling,percent),ScaledLevel(baseLevels.party,percent));
     }
 
     internal static float GearCost(int rank)=>RimDndMod.Settings?.adventurerGear==false?0:rank switch{
@@ -42,7 +56,7 @@ internal readonly struct RaidLevels
 }
 
 // The most expensive eligible caster pays the normal price. This keeps
-// the total independent of pawn order, including after a leader promotion.
+// the total independent of pawn order, including after a rank adjustment.
 internal partial struct RaidPremium
 {
     float baseCost,burst,largest;
@@ -102,9 +116,11 @@ internal static class AdventurerParty
     {
         internal readonly Pawn pawn;
         internal readonly float power,ancestryCost;
+        internal readonly bool keepBody;
         internal readonly string family;
         readonly bool ranged,canCast;
         internal Candidate(Pawn p,bool includeLineage=true){
+            keepBody=!includeLineage;
             pawn=p;
             var upgrade=includeLineage?AncestryGeneration.SpecialistFor(p,raidArrival:true):null;
             var type=upgrade??p.genes?.Xenotype;
@@ -129,9 +145,9 @@ internal static class AdventurerParty
         }
     }
 
-    // Choose identities once. Try the same party at successively lower targets.
+    // Match classes to bodies, then settle individual levels within the remaining budget.
     internal static List<(Pawn pawn,C path,int rank,bool keepBody)> Plan(List<Pawn> pool,int wanted,RaidLevels levels,float budget,
-        Options rules=null,List<C> orders=null){
+        Options rules=null,List<(C path,int rank)> orders=null){
         var available=pool.Select(p=>new Candidate(p)).ToList();
         var picks=new List<(Candidate body,C path)>();
         float scale=(rules?.classCostPercent??100)/100f;
@@ -145,7 +161,7 @@ internal static class AdventurerParty
                 return Draw(i,rules,available[0].family,
                     unused.Count>0 && (rules==null || rules.raidWeights.Count==0)?unused:options);
             }
-            C path=orders!=null && i<orders.Count && legal.Contains(orders[i])?orders[i]:Fallback(legal);
+            C path=orders!=null && i<orders.Count && legal.Contains(orders[i].path)?orders[i].path:Fallback(legal);
             if(Role(path)==0 && !available.Any(a=>a.Fit(path,0)>0)){
                 var backup=legal.Where(p=>Role(p)==3).ToList();
                 if(backup.Count>0)path=Fallback(backup);
@@ -156,6 +172,9 @@ internal static class AdventurerParty
             picks.Add((pick,path));
             available.Remove(pick);
         }
+        var targets=new int[picks.Count];
+        for(int i=0;i<targets.Length;i++)
+            targets[i]=orders!=null && i<orders.Count?orders[i].rank:levels.party;
         var ranks=new int[picks.Count];
         float Price(){
             var premium=new RaidPremium();
@@ -168,41 +187,62 @@ internal static class AdventurerParty
             return ancestry+premium.Total(scale);
         }
         bool adaptive=rules?.fixedRaidLevel==0;
-        int minimum=rules?.fixedRaidLevel>0?levels.party:1;
-        Array.Fill(ranks,minimum);
+        bool fixedRank=rules?.fixedRaidLevel>0;
+        if(fixedRank)targets.CopyTo(ranks,0);
+        else Array.Fill(ranks,1);
         // The optional second ancestry draw is subordinate to paid class seats.
         // Keep the original legal body if its replacement would break the budget.
-        bool keepBody=Price()>budget+.001f;
-        if(keepBody){
-            for(int i=0;i<picks.Count;i++){
+        if(Price()>budget+.001f){
+            foreach(int i in Enumerable.Range(0,picks.Count).OrderByDescending(i=>picks[i].body.ancestryCost)){
                 var (body,path)=picks[i];
-                if(body.ancestryCost<=0)continue;
+                if(body.ancestryCost<=0)break;
                 picks[i]=(new Candidate(body.pawn,false),path);
+                if(Price()<=budget+.001f)break;
+            }
+        }
+        // Skill-based matching can put an expensive specialist on a much
+        // costlier body than its reserved seat. Preserve the fixed ranks and
+        // role mix by assigning the most costly roles first on a tight bill.
+        if(rules!=null && Price()>budget+.001f){
+            int rank=fixedRank?levels.ceiling:1;
+            var remaining=pool.Select(p=>new Candidate(p,false)).ToList();
+            var matched=picks.ToArray();
+            foreach(int index in Enumerable.Range(0,picks.Count).OrderByDescending(i=>RaidLevels.Cost(100,rank,picks[i].path))){
+                var path=picks[index].path;
+                int role=Role(path);
+                var legal=remaining.Where(a=>a.Fit(path,role)>=0 && (role!=0 || a.Fit(path,role)>0))
+                    .OrderBy(a=>RaidLevels.Cost(a.power,rank,path)).ThenByDescending(a=>a.Fit(path,role));
+                var body=legal.FirstOrDefault();
+                if(body.pawn==null){matched=null;break;}
+                matched[index]=(body,path);
+                remaining.Remove(body);
+            }
+            if(matched!=null)picks=matched.ToList();
+            // Within the same role a cheaper permitted class can keep every
+            // seat. Never re-enable a class that the player has excluded.
+            for(int i=picks.Count-1;i>=0 && Price()>budget+.001f;i--){
+                var (body,path)=picks[i];
+                var replacement=Paths.Where(p=>rules.Weight(p)>0 && Role(p)==Role(path))
+                    .OrderBy(p=>RaidLevels.Cost(body.power,rank,p)).First();
+                if(RaidLevels.Cost(body.power,rank,replacement)<RaidLevels.Cost(body.power,rank,path))
+                    picks[i]=(body,replacement);
             }
         }
         var result=new List<(Pawn,C,int,bool)>();
-        for(int rank=levels.party;rank>=minimum;rank--){
-            Array.Fill(ranks,rank);
+        // Reprice the actual bodies without rerolling ranks. Only buy back
+        // ranks up to each member's own draw. Fixed raids never downgrade.
+        for(int drop=0;drop<(fixedRank?1:levels.ceiling);drop++){
+            for(int i=0;i<ranks.Length;i++)ranks[i]=Math.Max(1,targets[i]-drop);
             if(Price()>budget+.001f)continue;
-            // Buy back individual ranks, including free steps across price bands.
-            if(adaptive)for(int next=rank+1;next<=levels.party;next++){
+            if(adaptive)for(int step=drop-1;step>=0;step--){
                 for(int i=0;i<ranks.Length;i++){
-                    if(ranks[i]!=next-1)continue;
+                    int next=targets[i]-step;
+                    if(next!=ranks[i]+1)continue;
                     ranks[i]=next;
                     if(Price()>budget+.001f)ranks[i]--;
                 }
             }
-            for(int i=0;i<ranks.Length && levels.leader>ranks.Max();i++){
-                int old=ranks[i];
-                ranks[i]=levels.leader;
-                if(Price()<=budget+.001f){
-                    (picks[0],picks[i])=(picks[i],picks[0]);
-                    (ranks[0],ranks[i])=(ranks[i],ranks[0]);
-                    break;
-                }
-                ranks[i]=old;
-            }
-            for(int i=0;i<picks.Count;i++)result.Add((picks[i].body.pawn,picks[i].path,ranks[i],keepBody));
+            for(int i=0;i<picks.Count;i++)result.Add((picks[i].body.pawn,picks[i].path,ranks[i],picks[i].body.keepBody));
             break;
         }
         return result;

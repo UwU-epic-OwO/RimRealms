@@ -85,9 +85,9 @@ public sealed partial class OriginComp
         check(!TryField(pawn,ref low),"Balanced ignores trivial hits");
         var high=new DamageInfo(DamageDefOf.Cut,24,0,-1,foe);
         Heat?.RemoveAllEntropy();
-        AutoPaused=true;
+        PersonalPaused=true;
         check(!TryField(pawn,ref high),"Pause preserves field without spending");
-        AutoPaused=false;
+        PersonalPaused=false;
         check(TryField(pawn,ref high),"Resumed field protects against a heavy hit");
         build=new Progression();
         Take(C.Fighter,"Psi Warrior",10);

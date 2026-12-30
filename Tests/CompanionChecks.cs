@@ -116,11 +116,11 @@ public sealed partial class OriginComp
         Caster.jobs.StopAll();
         Caster.jobs.TryTakeOrderedJob(JobMaker.MakeJob(JobDefOf.AttackMelee,foe),requestQueueing:false);
         wolf.jobs.StopAll();
-        AutoPaused=true;
+        PersonalPaused=true;
         nextOrder=0;
         TickCompanion();
         check(wolf.CurJobDef!=JobDefOf.AttackMelee,"Pause suppresses companion AI");
-        AutoPaused=false;
+        PersonalPaused=false;
         nextOrder=0;
         TickCompanion();
         check(wolf.CurJobDef==JobDefOf.AttackMelee && wolf.CurJob.targetA.Thing==foe,"Assist targets the Ranger's foe");

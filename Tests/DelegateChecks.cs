@@ -49,13 +49,18 @@ public sealed partial class OriginComp
             if(GenCommandLine.CommandLineArgPassed("rrstep")){
                 check(Delegated && delegateMovement==4 && delegatePriority==1 && OwnStep &&
                     delegateMap==Caster.Map.uniqueID && InsidePost(Caster.CurJob.targetA.Cell),"Reload in-flight step and post");
-                AutoPaused=true;
-                check(!OwnStep && Caster.CurJobDef!=JobDefOf.Goto,"Pause still owns the restored step");
+                PersonalPaused=true;
+                check(OwnStep && !AutoPaused,"Personal pause leaves the restored step intact");
+                SetDelegate(0);
+                check(!OwnStep && Caster.CurJobDef!=JobDefOf.Goto,"Off cancels the restored step");
+                SetDelegate(2);
                 Find.Selector.ClearSelection();
                 Find.Selector.Select(Caster);
                 DelegateButton().action();
                 return;
             }
+            if(!GenCommandLine.CommandLineArgPassed("rrlegacydelegate"))
+                check(PersonalPaused && !AutoPaused,"Personal pause survives reload without pausing Delegate");
             check(Delegated && delegateLevel==2 && StoredMode("bolt")==AutoMode.Off &&
                 StoredMode("armor")==AutoMode.Cautious && !StoredReserve("armor"),"Reload restores budget and separate personal settings");
             bool legacy=GenCommandLine.CommandLineArgPassed("rrlegacydelegate");
@@ -105,12 +110,25 @@ public sealed partial class OriginComp
         foe.GetComp<OriginComp>().GrantTemp(500,"Range",PowerTick+900);
         nextDelegateScan=0;
         check(DelegateTarget()==foe && SafeShot(foe,false),"Acquire visible raider without prior attack");
-        AutoPaused=true;
+        PersonalPaused=true;
+        check(PersonalPaused && !AutoPaused && CanAutomate,"Delegate ignores personal pause");
+        SetDelegate(0);
         TickSpells(1);
-        check(!CastingSpell,"Pause stops automation");
+        check(!CastingSpell && AutoPaused,"Personal pause still stops ordinary Auto");
         SetDelegate(1);
+        check(PersonalPaused && !AutoPaused,"Starting Delegate preserves pause");
         var start=p.Position;
-        for(int t=0;t<600 && !Released;t++)Find.TickManager.DoSingleTick();
+        bool changed=false;
+        for(int t=0;t<600 && !Released;t++){
+            Find.TickManager.DoSingleTick();
+            if(changed || !CastingSpell)continue;
+            changed=true;
+            PersonalPaused=false;
+            PersonalPaused=true;
+            SetMode(spells.cast,AutoMode.Off);
+            check(CastingSpell && !AutoPaused,"Auto edits leave delegated warmup intact");
+        }
+        check(changed,"Observed delegated warmup");
         check(Released && p.Position==start && policies==null,"Fire at raider without any policy and hold position "+WeaveStatus);
         // A live projectile and combat log still refer to the target at save time.
         foe.Position=GenRadial.RadialCellsAround(p.Position,32,false).Reverse()
@@ -122,7 +140,7 @@ public sealed partial class OriginComp
         SetDelegate(2);
         check(Mode("armor")==AutoMode.Balanced && Reserve("armor"),"Temporary settings override personal preferences");
         SetDelegate(0);
-        check(Mode("armor")==AutoMode.Cautious && !Reserve("armor") && Mode("bolt")==AutoMode.Off,"Off restores personal rules");
+        check(AutoPaused && Mode("armor")==AutoMode.Cautious && !Reserve("armor") && Mode("bolt")==AutoMode.Off,"Off restores personal rules");
         SetDelegate(2);
         p.drafter.Drafted=false;
         check(!Delegated && Mode("bolt")==AutoMode.Off,"Undraft suspends");
@@ -171,7 +189,8 @@ public sealed partial class OriginComp
             }
         }
         Place(p,post);
-        wizard.AutoPaused=true;
+        wizard.SetDelegate(0);
+        wizard.PersonalPaused=true;
         wizard.Caster.drafter.FireAtWill=false;
         Place(foe,post+east*10);
         foe.stances.stunner.StunFor(2000,p);
@@ -200,16 +219,18 @@ public sealed partial class OriginComp
         SetPriority(1);
         for(int t=0;t<60 && !OwnStep;t++)Run(1);
         check(OwnStep,"Free engagement starts a native move");
-        AutoPaused=true;
-        check(!OwnStep && p.CurJobDef!=JobDefOf.Goto,"Pause cancels only the delegate step");
+        PersonalPaused=true;
+        check(OwnStep && !AutoPaused,"Personal pause cannot interrupt delegated movement");
+        SetDelegate(0);
+        check(!OwnStep && p.CurJobDef!=JobDefOf.Goto,"Off cancels only the delegate step");
         SetDelegate(2);
         for(int t=0;t<60 && !OwnStep;t++)Run(1);
         check(OwnStep,"Resume moving");
         var manual=JobMaker.MakeJob(JobDefOf.Goto,post-east*2);
         check(p.jobs.TryTakeOrderedJob(manual,requestQueueing:false),"Player can take over");
-        AutoPaused=true;
+        PersonalPaused=true;
         check(p.CurJob==manual,"Pause preserves player move");
-        AutoPaused=false;
+        PersonalPaused=false;
         Run(80);
         check(p.Position==post-east*2 || delegatePost==post-east*2,"Player move resets post");
         Run(280);
@@ -236,7 +257,8 @@ public sealed partial class OriginComp
         if(GenCommandLine.CommandLineArgPassed("rrstep"))GameDataSaveLoader.SaveGame("DelegateStep");
         wizard.SetMovement(0);
         check(!wizard.OwnStep,"Hold cancels movement");
-        wizard.AutoPaused=true;
+        wizard.SetDelegate(0);
+        wizard.PersonalPaused=true;
         wizard.Caster.drafter.FireAtWill=false;
         Place(wizard.Caster,foe.Position+IntVec3.North);
         Place(p,post);

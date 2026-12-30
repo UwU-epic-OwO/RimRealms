@@ -27,7 +27,7 @@ public sealed partial class OriginComp
     bool MixedAutomation(){
         foreach(var p in Find.Selector.SelectedPawns){
             var c=p.GetComp<OriginComp>();
-            if(c!=null && c.AutoPaused!=AutoPaused && TrayActor(c))return true;
+            if(c!=null && c.PersonalPaused!=PersonalPaused && TrayActor(c))return true;
         }
         return false;
     }
@@ -65,15 +65,15 @@ public sealed partial class OriginComp
         }
         bool mixed=MixedAutomation();
         yield return new TrayCommand {
-            key=-1,defaultLabel=DisplayText.Get(mixed?"Auto: mixed":AutoPaused?"Auto: paused":"Auto: on"),
-            defaultDesc=DisplayText.Get("Pause or resume automatic actions for the selection. Manual orders and individual policies are preserved."),
+            key=-1,defaultLabel=DisplayText.Get(mixed?"Auto: mixed":PersonalPaused?"Auto: paused":"Auto: on"),
+            defaultDesc=DisplayText.Get("Pause personal Auto only. Delegate keeps its own settings. Turn Delegate off to use personal rules."),
             icon=FeatureArt.Atlas,iconTexCoords=FeatureArt.UV(FeatureArt.Recovery),
             alsoClickIfOtherInGroupClicked=false,action=()=>{
                 var actors=TraySelection();
                 if(actors.Length==0)return;
-                bool pause=!actors[0].AutoPaused;
-                if(actors.Any(c=>c.AutoPaused==pause))CombatTray.GroupControls(this,trayKinds[0]);
-                else foreach(var actor in actors)actor.AutoPaused=pause;
+                bool pause=!actors[0].PersonalPaused;
+                if(actors.Any(c=>c.PersonalPaused==pause))CombatTray.GroupControls(this,trayKinds[0]);
+                else foreach(var actor in actors)actor.PersonalPaused=pause;
             }
         };
         foreach(var action in FollowUps())yield return FollowUpButton(action);
@@ -237,17 +237,17 @@ internal sealed class CombatTray : Window
                 return;
             }
         }
-        if(Button(new(w-193,0,83,30),owner.AutoPaused?"Paused":"Auto on",owner.AutoPaused))owner.AutoPaused=!owner.AutoPaused;
+        if(Button(new(w-193,0,83,30),owner.PersonalPaused?"Paused":"Auto on",owner.PersonalPaused))owner.PersonalPaused=!owner.PersonalPaused;
         if(Button(new(w-109,0,78,30),expanded?"Compact":"Details")){preferDetails=expanded=!expanded;return;}
         if(Button(new(w-31,0,31,30),"×")){Close();return;}
         float y=31;
         if(actors.Count>1)
         {
             bool mixed=false;
-            foreach(var c in actors)if(c.AutoPaused!=actors[0].AutoPaused){mixed=true;break;}
-            Label(new(0,y,w-203,27),actors.Count+" pawns   ·   "+(mixed?"Mixed":actors[0].AutoPaused?"Paused":"Auto on"),Style.Muted);
-            if(Button(new(w-202,y,98,27),"Pause all"))foreach(var c in actors)c.AutoPaused=true;
-            if(Button(new(w-103,y,103,27),"Resume all"))foreach(var c in actors)c.AutoPaused=false;
+            foreach(var c in actors)if(c.PersonalPaused!=actors[0].PersonalPaused){mixed=true;break;}
+            Label(new(0,y,w-203,27),actors.Count+" pawns   ·   "+(mixed?"Mixed":actors[0].PersonalPaused?"Paused":"Auto on"),Style.Muted);
+            if(Button(new(w-202,y,98,27),"Pause all"))foreach(var c in actors)c.PersonalPaused=true;
+            if(Button(new(w-103,y,103,27),"Resume all"))foreach(var c in actors)c.PersonalPaused=false;
             y+=29;
         }
         if(metamagic!=null){
@@ -396,7 +396,7 @@ internal sealed class CombatTray : Window
                     }
                     if(summon)tip+="\n"+owner.BondHint(action.Id);
                     if(action.Description?.Contains("h per use")==true)tip+="\n"+OriginComp.RecoveryText;
-                    if(action.Toggle)tip=action.Name+"   ·   "+action.Count+"\n"+action.Description+"\nClick to toggle."+(action.Kind==TrayKind.Reactions || action.Id=="xwSplit"?" Pauses with Auto.":" Independent of Auto pause.");
+                    if(action.Toggle)tip=action.Name+"   ·   "+action.Count+"\n"+action.Description+"\nClick to toggle."+(action.Kind==TrayKind.Reactions || action.Id=="xwSplit"?" Pauses with personal Auto outside Delegate.":" Independent of Auto pause.");
                     if(owner.AutoHint(action) is string reason)tip+="\n"+reason;
                     TooltipHandler.TipRegion(r,DisplayText.Get(tip));
                 }

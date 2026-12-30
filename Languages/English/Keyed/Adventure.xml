@@ -111,18 +111,18 @@
   <RR_AdjustLater>You can adjust XP, raids and spell access during play.</RR_AdjustLater>
   <RR_ClassPrice>Class point cost</RR_ClassPrice>
   <RR_RaidExample>About {0} of 20 eligible fighters get classes.</RR_RaidExample>
-  <RR_RaidHint>Higher costs buy fewer specialists. Extra Fireball casters cost more. At 0% cost, levels are free and bodies still cost points. Rank 0 allows cantrips. Extreme settings can increase loot and slow the game.</RR_RaidHint>
+  <RR_RaidHint>Auto favors low levels. Higher costs buy fewer specialists. Extra Fireball casters cost more. At 0% cost, levels are free and bodies still cost points. Rank 0 allows cantrips. Extreme settings can increase loot and slow the game.</RR_RaidHint>
   <RR_AdvancedRaid>Advanced raids and spell bans   ·   {0} banned</RR_AdvancedRaid>
   <RR_RaidSearch>Search</RR_RaidSearch>
   <RR_RaidTeam>Raid composition</RR_RaidTeam>
   <RR_BanSpells>Ban enemy spells</RR_BanSpells>
   <RR_SkipFactions>Ancestry exclusions</RR_SkipFactions>
   <RR_FixedRaid>Target level</RR_FixedRaid>
-  <RR_ScaledRaid>Scale with defenders</RR_ScaledRaid>
+  <RR_ScaledRaid>Automatic · more low levels</RR_ScaledRaid>
   <RR_MixedPool>Balanced party</RR_MixedPool>
   <RR_MagicPool>Full casters only</RR_MagicPool>
   <RR_Camps>Allow classed outlaw camps</RR_Camps>
-  <RR_PoolHint>Relative class weights. Zero excludes a class. Keep at least one. Auto can lower levels. An unaffordable fixed target can leave the original raid intact.</RR_PoolHint>
+  <RR_PoolHint>Relative class weights. Zero excludes a class. Keep at least one. Auto draws each level up to the scaled defender maximum. Fixed levels may leave an ordinary raid.</RR_PoolHint>
   <RR_AnySchool>All schools</RR_AnySchool>
   <RR_AnyRank>All ranks</RR_AnyRank>
   <RR_OnlyBans>Show banned only</RR_OnlyBans>

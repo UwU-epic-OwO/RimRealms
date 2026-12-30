@@ -106,10 +106,13 @@ public sealed partial class OriginComp
                 c.SetDelegate(3);
                 c.nextDrink=0;
                 check(c.TryDrink(true),"Delegate starts drinking");
-                c.AutoPaused=true;
+                c.PersonalPaused=true;
                 for(int i=0;i<4;i++)Find.TickManager.DoSingleTick();
-                check(!c.Drinking && dose.InBag(p),"Pause cancels without cost");
-                c.AutoPaused=false;
+                check(c.Drinking && dose.InBag(p),"Personal pause leaves delegated drink intact");
+                c.SetDelegate(0);
+                for(int i=0;i<4;i++)Find.TickManager.DoSingleTick();
+                check(!c.Drinking && dose.InBag(p),"Delegate off cancels without cost");
+                c.SetDelegate(3);
                 p.jobs.StopAll();
                 c.nextDelegateAction=c.nextDrink=0;
                 c.TickDelegate();

@@ -234,7 +234,9 @@ public sealed partial class FrontierChecks
             settings.raidShare=50;
             var incident=new IncidentParms{target=map,faction=faction,points=2400,forced=true,
                 raidStrategy=RaidStrategyDefOf.ImmediateAttack,raidArrivalMode=PawnsArrivalModeDefOf.EdgeWalkIn};
-            Check(IncidentDefOf.RaidEnemy.Worker.TryExecute(incident),"Enemy raid");
+            Rand.PushState(82);
+            try{Check(IncidentDefOf.RaidEnemy.Worker.TryExecute(incident),"Enemy raid");}
+            finally{Rand.PopState();}
             var arrivals=map.mapPawns.AllPawnsSpawned.Where(p=>!beforeRaid.Contains(p) && p.Faction==faction).ToList();
             var specialists=arrivals.Where(p=>p.GetComp<OriginComp>()?.Active==true).ToList();
             LogLine(string.Join(" ",specialists.Select(p=>p.genes?.Xenotype?.defName)));

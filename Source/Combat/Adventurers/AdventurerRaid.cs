@@ -19,7 +19,7 @@ static class AdventurerRaid
         internal PawnGroupMakerParms group;
         internal readonly HashSet<Pawn> fresh=new();
         internal float rounding;
-        internal List<PathClass> orders;
+        internal List<(PathClass path,int rank)> orders;
         internal RaidLevels levels;
         internal int share;
     }
@@ -80,7 +80,9 @@ static class AdventurerRaid
             if(wanted==0)return;
             for(int i=0;i<wanted;i++){
                 var type=seats[i].Xenotype;
-                current.orders.Add(AdventurerParty.Draw(i,rules,type==null?null:Ancestry.Mapped(type),AdventurerParty.Paths));
+                var path=AdventurerParty.Draw(i,rules,type==null?null:Ancestry.Mapped(type),AdventurerParty.Paths);
+                int rank=rules.fixedRaidLevel>0?rules.fixedRaidLevel:current.levels.Draw();
+                current.orders.Add((path,rank));
             }
             if(rules.classCostPercent==0 || __2.raidStrategy!=RaidStrategyDefOf.ImmediateAttack)return;
             var bodies=new float[seats.Count+1];
@@ -90,12 +92,16 @@ static class AdventurerRaid
             bool adaptive=rules.fixedRaidLevel==0;
             var lower=new float[wanted+1];
             float scale=rules.classCostPercent/100f;
-            for(int level=current.levels.party;level>0;level--){
+            // A smaller roster keeps the same prefix. Only try a lower
+            // distribution if even the smallest legal group did not fit.
+            for(int drop=0;drop<current.levels.ceiling;drop++){
                 var target=new RaidPremium();
                 var floor=new RaidPremium();
                 for(int i=0;i<wanted;i++){
-                    target.Add(seats[i].Cost,level,current.orders[i]);
-                    floor.Add(seats[i].Cost,RaidPremium.Floor(level,adaptive),current.orders[i]);
+                    var (path,rank)=current.orders[i];
+                    int level=Math.Max(1,rank-drop);
+                    target.Add(seats[i].Cost,level,path);
+                    floor.Add(seats[i].Cost,RaidPremium.Floor(level,adaptive),path);
                     premiums[i+1]=target.Total(scale);
                     lower[i+1]=floor.Total(scale);
                 }

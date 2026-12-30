@@ -42,7 +42,7 @@ public sealed partial class GameProbe {
                 (!colonyChecks || !p.WorkTypeIsDisabled(WorkTypeDefOf.Crafting))).GetComp<OriginComp>();
             if(colonyChecks || GenCommandLine.CommandLineArgPassed("rrtriage")){
                 director.FundTestMagic();
-                director.AutoPaused=true;
+                director.PersonalPaused=true;
                 ((Pawn)director.parent).drafter.Drafted=true;
                 director.ProbeDivine(check);
                 if(colonyChecks){
@@ -142,7 +142,7 @@ public sealed partial class OriginComp {
         c.Invalidate();
         c.ProbeLoadout("ethereal");
         p.drafter.Drafted=true;
-        c.AutoPaused=true;
+        c.PersonalPaused=true;
         int step=0,started=GenTicks.TicksGame;
         bool Reached(int x)=>p.Position==At(x) && !p.pather.Moving;
         void Walk(int x)=>p.jobs.TryTakeOrderedJob(JobMaker.MakeJob(JobDefOf.Goto,At(x)));

@@ -400,9 +400,9 @@ public sealed partial class OriginComp
         var next=p.Position+dir;
         p.pather.StartPath(next,PathEndMode.OnCell);
         p.pather.nextCell=next;
-        AutoPaused=true;
+        PersonalPaused=true;
         check(!CrossReach(p,next,false) && reactionUntil<=PowerTick,"Paused reactions preserve cooldown");
-        AutoPaused=false;
+        PersonalPaused=false;
         Caster.stances.SetStance(new Stance_Cooldown(60,p,null));
         check(!CrossReach(p,next,false) && reactionUntil<=PowerTick,"Busy defender preserves existing stance");
         Caster.jobs.StopAll();

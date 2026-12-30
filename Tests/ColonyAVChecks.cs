@@ -65,7 +65,7 @@ public sealed partial class OriginComp
         var pathClass=work?PathClass.Druid:mercy?PathClass.Cleric:PathClass.Wizard;
         c.build=AdventurerDraft(pathClass,18,true,c.GeneratedScores()?.Scores);
         c.Invalidate();
-        c.AutoPaused=true;
+        c.PersonalPaused=true;
         Pawn ally=null;
         Building bench=null;
         string[] ids;

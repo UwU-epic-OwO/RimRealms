@@ -2564,9 +2564,9 @@
   <RRText_Patron_unavailable_259a93cd1>Patron unavailable</RRText_Patron_unavailable_259a93cd1>
   <RRText_Patron_s_Counsel_5e8586947>Patron's Counsel</RRText_Patron_s_Counsel_5e8586947>
   <RRText_Pause_all_6f6099a3d>Pause all</RRText_Pause_all_6f6099a3d>
-  <RRText_Pause_or_resume_automatic_a5d26ed1b>Pause or resume automatic actions for the selection. Manual orders and individual policies are preserved.</RRText_Pause_or_resume_automatic_a5d26ed1b>
+  <RRText_Pause_or_resume_automatic_a5d26ed1b>Pause personal Auto only. Delegate keeps its own settings. Turn Delegate off to use personal rules.</RRText_Pause_or_resume_automatic_a5d26ed1b>
   <RRText_Paused_c7dfb6f1d>Paused</RRText_Paused_c7dfb6f1d>
-  <RRText_Pauses_with_Auto_13a43dcb7>Pauses with Auto.</RRText_Pauses_with_Auto_13a43dcb7>
+  <RRText_Pauses_with_Auto_13a43dcb7>Pauses with personal Auto outside Delegate.</RRText_Pauses_with_Auto_13a43dcb7>
   <RRText_Peerless_Athlete_5eee9b9ad>Peerless Athlete</RRText_Peerless_Athlete_5eee9b9ad>
   <RRText_Peerless_Skill_a844a91df>Peerless Skill</RRText_Peerless_Skill_a844a91df>
   <RRText_Pending_96f608c16>Pending</RRText_Pending_96f608c16>
@@ -4717,7 +4717,7 @@
   <RRText_Balance2>100% · Matched</RRText_Balance2>
   <RRText_Balance3>125% · Veteran</RRText_Balance3>
   <RRText_Balance4>150% · Elite</RRText_Balance4>
-  <RRText_Balance5>Scales the level target derived from your classed adults before raid-budget costs are paid. Levels stay within 1–20; no raw attributes or combat stats are changed.</RRText_Balance5>
+  <RRText_Balance5>Scales the highest eligible adult level to set the automatic raid ceiling (1–20). Lower levels are more common. Fixed levels ignore this scale.</RRText_Balance5>
   <RRText_Balance6>Hostile ability activity</RRText_Balance6>
   <RRText_Balance7>Controls how often hostile adventurers reconsider abilities and how long they pause between releases. Real warmups, cooldowns, slots and targeting still apply.</RRText_Balance7>
   <RRText_Balance8>Highest spell rank hostile adventurers may use</RRText_Balance8>

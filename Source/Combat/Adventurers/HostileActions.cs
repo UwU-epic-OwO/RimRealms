@@ -243,9 +243,14 @@ public sealed partial class OriginComp
     }
 
     enum RaidCandidate : byte { Unknown, NotFoe, Foe, BadAim, ValidAim }
-    bool RaidArea(string[] kit){
+    bool UnderPressure(int squaredDistance)=>squaredDistance<=49 || recentCombat>=0 && PowerTick-recentCombat<180;
+
+    // A shared search over legal aim cells. The two controllers retain
+    // separate spending limits, targeting orders and collateral checks.
+    bool TryTeamBlast(string[] kit,Pawn preferred=null){
         if(Caster.stances.FullBodyBusy && !WeaponRecovery)return false;
-        var foes=RaidTargets();
+        bool player=preferred!=null;
+        var foes=player?Caster.Map.mapPawns.AllPawnsSpawned:RaidTargets();
         if(foes.Count<2)return false;
         // Only cache within one synchronous decision. Multiple blast choices
         // share the same observer and target requirements. Secondary foes need
@@ -256,17 +261,21 @@ public sealed partial class OriginComp
             if(!Blast(id))continue;
             int i=SpellLists.Index(id);
             int rank=Pages[i].rank;
-            if(!EnemySpellAllowed(id) || !AvailablePage(i) || CastProblem(id,rank,automatic:true)!=null)continue;
+            if(player?!Auto(id,1,LastCastUse(id,rank)):!EnemySpellAllowed(id))continue;
+            if(!AvailablePage(i) || CastProblem(id,rank,automatic:true)!=null)continue;
+            if(player && TryPlayerArea(id,rank,preferred))return true;
+            if(player && spellOrder!=null)continue;
             float radius=FieldRadius(id);
             int range=GroundRange(id);
             for(int n=0;n<foes.Count;n++){
                 var p=foes[n];
+                if(p==preferred)continue;
                 var aim=p.Position;
                 if(!Caster.Position.InHorDistOf(aim,range))continue;
                 if(candidates[n]==RaidCandidate.Unknown)
-                    candidates[n]=AdventurerFoe(p)?RaidCandidate.Foe:RaidCandidate.NotFoe;
+                    candidates[n]=(player?DelegateEnemy(p):AdventurerFoe(p))?RaidCandidate.Foe:RaidCandidate.NotFoe;
                 if(candidates[n]==RaidCandidate.Foe)
-                    candidates[n]=InRaidSight(p)?RaidCandidate.ValidAim:RaidCandidate.BadAim;
+                    candidates[n]=player || InRaidSight(p)?RaidCandidate.ValidAim:RaidCandidate.BadAim;
                 if(candidates[n]!=RaidCandidate.ValidAim)continue;
                 if(id!="lightningBolt"){
                     bool pair=false;
@@ -274,12 +283,12 @@ public sealed partial class OriginComp
                         var q=foes[j];
                         if(q==p || !q.Position.InHorDistOf(aim,radius))continue;
                         if(candidates[j]==RaidCandidate.Unknown)
-                            candidates[j]=AdventurerFoe(q)?RaidCandidate.Foe:RaidCandidate.NotFoe;
+                            candidates[j]=(player?DelegateEnemy(q):AdventurerFoe(q))?RaidCandidate.Foe:RaidCandidate.NotFoe;
                         if(candidates[j]!=RaidCandidate.NotFoe){pair=true;break;}
                     }
                     if(!pair)continue;
                 }
-                if(!SafeRaidBlast(id,aim) || !BeginGround(id,rank,aim,adventurer:true))continue;
+                if(!SafeTeamBlast(id,aim,player) || !BeginGround(id,rank,aim,adventurer:!player,automatic:player))continue;
                 return true;
             }
         }
@@ -338,9 +347,8 @@ public sealed partial class OriginComp
         }
         if(kit==rangerKit){RaidDisrupt(closest,distance);return;}
         // Favor blasts against an exposed group. Under pressure, create space first.
-        bool disruptFirst=distance<=49 || branch is "Enchantment" or "Illusion" ||
-            recentCombat>=0 && PowerTick-recentCombat<180;
-        if(disruptFirst && RaidDisrupt(closest,distance) || RaidArea(kit) ||
+        bool disruptFirst=UnderPressure(distance) || branch is "Enchantment" or "Illusion";
+        if(disruptFirst && RaidDisrupt(closest,distance) || TryTeamBlast(kit) ||
             !disruptFirst && RaidDisrupt(closest,distance))return;
         var foes=RaidTargets();
         var preferred=Caster.mindState?.enemyTarget as Pawn;

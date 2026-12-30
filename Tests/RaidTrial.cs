@@ -59,7 +59,7 @@ public sealed partial class OriginComp
         bool many=formation=="many";
         C duelPath=mode=="wizards"?C.Wizard:mode=="melee"?C.Barbarian:C.Fighter;
         int lowCount=duelPath==C.Wizard?7:6;
-        int guardLevel=duel?(many?level:5):10;
+        int guardLevel=duel?(many?level:5):level;
         if(duel && many)level=5;
         if(delay>0)for(int tick=0;tick<delay;tick++)Find.TickManager.DoSingleTick();
         var faction=Find.FactionManager.AllFactionsListForReading.FirstOrDefault(f=>f.def.defName==factionId && !f.defeated);
@@ -132,7 +132,9 @@ public sealed partial class OriginComp
                     if(block!=null)c.ApplySpent(block);
                     c.PrepareAdventurer(path);
                     c.Invalidate();
+                    c.PersonalPaused=true;
                     c.SetDelegate(3);
+                    if(c.AutoPaused || !c.PersonalPaused)throw new InvalidOperationException("Personal Auto leaked into Delegate");
                     if(!c.Delegated)throw new InvalidOperationException("Inactive defender "+path);
                 }
                 defenders.Add(p);
@@ -223,6 +225,10 @@ public sealed partial class OriginComp
                 return total+premium.Total(1);
             }
             float spent=Spend(attackers),guardCost=duel?Spend(defenders):0;
+            if(!duel && points>=6000 && rules.raidShare==100 && factionId=="Pirate" && team.Length==0)
+                throw new InvalidOperationException("Paid roster lost every specialist");
+            if(!duel && policy.StartsWith("auto") && team.Any(c=>c.Build.Level>RaidLevels.For(map).ceiling))
+                throw new InvalidOperationException("Above defender ceiling");
             if(!duel && spent>incident.points+.01f && team.Length>0)throw new InvalidOperationException("Above budget "+spent);
             if(duel && (team.Length!=attackers.Count || team.Any(c=>c.Build.Level!=level)))
                 throw new InvalidOperationException("Unexpected attacker level");

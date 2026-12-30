@@ -182,13 +182,13 @@ public sealed partial class OriginComp
                 rules.raidShare=0;
                 check(OrdinaryRaid(1250,50552),"Off leaves a large pirate raid ordinary");
             }finally{rules.raidShare=saved;}
-            check(new RaidLevels(Array.Empty<int>()).leader==1 &&
+            check(new RaidLevels(Array.Empty<int>()).ceiling==1 &&
                 new RaidLevels(new[]{20,10,6,2,0}).party==12,"Unclassed baseline and strongest three");
             var oldBuild=build;
             build=AdventurerDraft(C.Fighter,16,true,null);
             var limits=RaidLevels.For(map);
-            log($"Raid fixture level={limits.leader} multiplier={EnemyTuning.LevelPercent} adult={Caster.DevelopmentalStage} active={Active} map={Caster.Map==map}");
-            check(limits.leader==16,"Colony veteran sets the leader ceiling");
+            log($"Raid fixture level={limits.ceiling} multiplier={EnemyTuning.LevelPercent} adult={Caster.DevelopmentalStage} active={Active} map={Caster.Map==map}");
+            check(limits.ceiling==16,"Colony veteran sets the raid ceiling");
             var previous=map.mapPawns.AllPawnsSpawned.Select(p=>p.thingIDNumber).ToArray();
             var parms=new IncidentParms{
                 target=map,faction=pirates,points=8500f,forced=true,
@@ -200,11 +200,11 @@ public sealed partial class OriginComp
             check(arrivals.Count>0 && arrivals.All(p=>p.Faction==pirates && p.RaceProps.Humanlike && p is not SummonedPawn),
                 "Ordinary pirate raid brings no monsters or summons");
             int specialists=arrivals.Count(p=>p.GetComp<OriginComp>()?.HostileAdventurer==true);
-            float Bill(OriginComp promote=null){
+            float Bill(){
                 var bill=new RaidPremium();
                 foreach(var p in arrivals){
                     var c=p.GetComp<OriginComp>();
-                    if(c?.HostileAdventurer==true)bill.Add(p.kindDef.combatPower,c==promote?16:c.Build.Level,c.Build.ClassAt(1));
+                    if(c?.HostileAdventurer==true)bill.Add(p.kindDef.combatPower,c.Build.Level,c.Build.ClassAt(1));
                 }
                 return bill.Total(1);
             }
@@ -218,17 +218,14 @@ public sealed partial class OriginComp
                 RaidLevels.Cost(85,10,PathClass.Cleric)>RaidLevels.Cost(85,10,PathClass.Fighter),"Caster premiums apply before selection");
             var novices=AdventurerParty.Plan(arrivals,5,new RaidLevels(new[]{0,0}),5000);
             check(novices.Count==5 && novices.All(n=>n.rank==1),"Wealth cannot overlevel an unclassed colony");
-            var epic=AdventurerParty.Plan(arrivals,4,new RaidLevels(new[]{20,12,10,1}),5000);
-            check(epic.Count==4 && epic.First().rank==20 && epic.Skip(1).All(n=>n.rank==14) &&
+            var orders=new System.Collections.Generic.List<(C path,int rank)>{(C.Ranger,3),(C.Cleric,11),(C.Wizard,7),(C.Rogue,2)};
+            var epic=AdventurerParty.Plan(arrivals,4,new RaidLevels(new[]{20,12,10,1}),5000,null,orders);
+            check(epic.Select(n=>n.rank).SequenceEqual(orders.Select(o=>o.rank)) &&
                 epic.Select(n=>n.pawn).Distinct().Count()==4 && epic.Select(n=>n.path).Distinct().Count()==4,
-                "Same raiders scale with the colony and fill distinct roles");
+                "Spare budget preserves distinct sampled ranks and roles");
             check(AdventurerParty.Plan(arrivals,5,limits,9).Count==0,"Cannot overspend on a single elite");
-            float spare=parms.points-arrivals.Sum(p=>p.kindDef.combatPower)-spent;
-            bool affordable=crew.Any(c=>{
-                return Bill(c)-spent<=spare+.001f;
-            });
-            check(crew.Max(c=>c.Build.Level)<=16 && crew.Count(c=>c.Build.Level>limits.party)<=1 &&
-                (!affordable || crew.Max(c=>c.Build.Level)==16),"Veteran leader when affordable and allies respect local levels");
+            check(crew.All(c=>c.Build.Level>=1 && c.Build.Level<=limits.ceiling),
+                "Every sampled rank fits the colony ceiling");
             check(crew.Select(c=>AdventurerParty.Role(c.Build.ClassAt(1))).Distinct().Count()>=3 &&
                 crew.Any(c=>AdventurerParty.Role(c.Build.ClassAt(1))==1),"Large raid mixes roles and support");
             check(crew.Where(c=>AdventurerParty.Role(c.Build.ClassAt(1))==0)

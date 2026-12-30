@@ -6,7 +6,7 @@
   <RR_Delegate2>Neutral</RR_Delegate2>
   <RR_Delegate3>Aggressive</RR_Delegate3>
   <RR_DelegateMixed>Mixed</RR_DelegateMixed>
-  <RR_DelegateTip>Choose movement and target priority for the drafted group. Pick a resource budget to start or resume Delegate. Direct orders take priority. Off restores personal Auto rules.</RR_DelegateTip>
+  <RR_DelegateTip>Choose movement and target priority for the drafted group. Select a resource budget to start. Delegate ignores personal Auto settings and pause. Direct orders take priority. Off returns to personal Auto.</RR_DelegateTip>
   <RR_MovementTitle>Movement</RR_MovementTitle>
   <RR_PriorityTitle>Target priority</RR_PriorityTitle>
   <RR_MovementMenu>Movement · {0}  ›</RR_MovementMenu>

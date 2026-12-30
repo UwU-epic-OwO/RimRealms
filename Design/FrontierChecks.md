@@ -21,6 +21,9 @@ The small-raid sweep returned 52 groups and four matched native rejections in bo
 
 ## Combat automation
 
+- Guide maintainer handoff for C1–C2. To stop a delegated pawn use Delegate → Off. The personal Auto pause button and per-action settings edit the saved profile and take effect outside delegation. In Quick Start, enemy level scales the maximum automatic draw. In advanced raid settings, a fixed rank bypasses the draw.
+- Run `-rrdelegate -rrtactics -rrstep` with the class probe, then reload its save with `-rrdelegate -rrdelegateload -rrstep`. Check that personal pause survives switching delegation on and off, including during movement. See [round five](RaidTrials.md) for paired opening and rank checks.
+
 - Run `-rrfrontier -rrbrains` with Biotech and again with all DLC. Verify 10 or 11 official non-baseliners respectively on both sides. Compare passive factors, tray names, charge use, double activation, rationing, pause, healing and berries. The subclass inventory counts policies for Auto-capable actions. It excludes Beast Master, manual commands and higher-rank rays. It does not demonstrate every cast.
 - Run the class probes `-rrraids`, `-rrraidmagic` and `-rrcooldowns` separately. Inspect Delegate and Ancestry with `-rrguide` in both languages and with Biotech disabled. Public guide maintainer should cover the Martial button, daily uses and Delegate item budgets. New hostile specialists with gear enabled can carry one healing potion from level 5 (one in three by pawn ID).
 

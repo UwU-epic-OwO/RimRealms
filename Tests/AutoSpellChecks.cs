@@ -111,10 +111,10 @@ public sealed partial class OriginComp
             Poll();
             check(c.DirectedCast && c.spells.rank==0 && c.spells.target==target && c.Mode(c.spells.cast)==AutoMode.Off,
                 "Order alone can start a prepared attack cantrip without changing policies");
-            c.AutoPaused=true;
+            c.PersonalPaused=true;
             Poll();
             check(!c.CastingSpell && c.spellOrder==target,"Pause holds fire and preserves target");
-            c.AutoPaused=false;
+            c.PersonalPaused=false;
             foreach(var id in new[]{"bolt","ray","magicMissile","fireball"}){
                 c.SetMode(id,AutoMode.Eager);
                 Poll();
@@ -620,10 +620,10 @@ public sealed partial class OriginComp
             c.SetMode("fireShield",AutoMode.Off);
             check(Poll("magicMissile") && c.spells.target==enemy && c.SlotsLeft(1)==first-1,
                 "Single-target auto follows the engaged enemy and reserves a slot during warmup");
-            c.AutoPaused=true;
+            c.PersonalPaused=true;
             check(!c.CastingSpell && c.SlotsLeft(1)==first && c.Mode("magicMissile")==AutoMode.Eager,
                 "Pause interrupts auto, keeps policy and returns the pending slot");
-            c.AutoPaused=false;
+            c.PersonalPaused=false;
             check(Poll("magicMissile"),"Unpausing restores the automatic attack");
             c.SetMode("magicMissile",AutoMode.Off);
             check(!c.CastingSpell && c.SlotsLeft(1)==first,"Turning off a pending attack cancels it without payment");

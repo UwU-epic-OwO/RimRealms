@@ -1,5 +1,7 @@
 # Phase C · Combat trials
 
+Rounds one through four describe the previous planner and AI. For current behavior see round five. For party tests the requested level now sets all eight defenders' levels in both fixed and automatic modes. Automatic uses the live colony ceiling. Keep guardLevel identical across controls.
+
 ## What one row means
 
 One row is one real immediate pirate attack, or the specified supplier's attack, on a fresh copy of a colony. The ordinary control uses the same loaded mods and disables extra classes. It keeps RimRealms combat rules. Changing a faction, load order, save, lineage setting, weapon system or seed defines a separate comparison. Use the same seed and defender setup within a comparison.
@@ -21,7 +23,7 @@ Use the following cases with the base game, Harmony and Core on the same templat
 
 - `open` and `cover` use normal flak vests and assault rifles without and with sandbags respectively.
 - `bows` uses greatbows and plate armor behind sandbags. `marine` uses excellent charge rifles and excellent marine armor there. Both change the whole loadout, so these rows cannot isolate quality from technology.
-- `party` uses the covered rifle setup with two level-10 fighters wielding longswords in place of rifles, two rangers, two clerics and two wizards. All eight use the highest resource setting. Movement is a separate control and remained at its default of holding position. Only the non-party fixtures receive scripted attack orders. Check defender spell releases separately from raider spells.
+- `party` uses the covered rifle setup with two fighters wielding longswords in place of rifles, two rangers, two clerics and two wizards. All eight use the highest resource setting. Movement is a separate control and remained at its default of holding position. Only the non-party fixtures receive scripted attack orders. Check defender spell releases separately from raider spells.
 
 ```powershell
 ./Tests/RaidTrials.ps1 -Game $gameCopy -Profile $template -Ticks 3600 -Formation cover,party -Modes ordinary,mixed,full,casters -Seeds 79,82
@@ -133,3 +135,17 @@ The attackers won every wizard battle in the second series. For martial classes 
 All attackers in the four control arms entered with paid Mage Armor. The hostile controller can search multiple enemy positions for a safe area spell. Player automation checks the current enemy position and additionally protects items, construction, stockpiles and home cells where relevant. It normally runs defense before offense. In these short-range fights, all 54 defenders without a prior ward first released Mage Armor. All 54 with a prior ward opened with Haste instead. Raiders won 6/6 in each control. Enabling movement or equalizing the initial ward alone did not eliminate the disparity.
 
 In the six offense-first tests, the seven level-5 wizards won in both directions on all three seeds. As defenders they released 4, 4 and 3 opening Fireballs. In the reverse fights only one of the two level-17 defenders finished an opening spell in each run, always Ice Storm. All six fights ended by tick 200. This suggests a decision-order problem in the original tests and a separate opening burst problem when both sides attack immediately. The seven wizards also have a 4.25% cost advantage. Do not fit a universal headcount multiplier from these fights. Check a shared threat-aware opening against dispersed and mixed targets before pricing the [proposed level distribution](RaidLevelProposal.md). No production decision logic changed.
+
+## Fifth round · Delegate and individual raid levels
+
+[Fourteen live runs](CombatAndRaidResults.csv) with personal Auto paused, aggressive delegation and default hold. The staged wizard fights bypass incident generation, so use spent and guardCost instead of the nominal points field. Repeat the fourth-round hold control at seeds 79, 82 and 93. For the native pirate raids use the following settings.
+
+```powershell
+./Tests/RaidTrials.ps1 -Game $gameCopy -Profile $template -Ticks 2400 -Formation party -Modes mixed,full -Levels 20 -Points 6000 -Policy auto,fixed -Seeds 79,82
+```
+
+**C1.** Seven level-5 wizards beat two level-17 wizards in both directions on all three seeds. Attackers won three of six, down from six of six under the original hold control. Defenders opened with Fireball or Ice Storm even with personal Auto paused. The larger team paid 4.25% more. These packed formations favor early area damage. The result cannot establish a general price per extra fighter.
+
+**C2.** Against eight level-20 defenders the automatic mixed raids sent 50 and 45 attackers with 10 and 9 specialists. Fixed 20 sent 24 and 23 with four specialists each. Full share sent 21 and 17 automatically versus seven and six fixed. Seed 79 retained a protected pirate boss outside the share. All eight bills fit. Among 56 automatic specialists there were 26 at ranks 1–4, 19 at 5–10, 11 at 11–16 and none above. The mean was 6.18. The sampling weights apply before matching and budget reductions.
+
+Only one fight finished within 2,400 ticks (a defense against fixed full share on seed 79). Do not score timeouts as wins. Higher headcount and dropped gear warrant longer trials over more seeds and varied terrain before tuning prices or introducing a numbers multiplier. These runs used neither CE nor Medieval Overhaul.

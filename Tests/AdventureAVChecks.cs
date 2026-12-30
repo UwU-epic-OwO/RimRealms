@@ -71,7 +71,7 @@ public sealed partial class OriginComp
             c.chosenFamily=race;
             c.chosenPath=lineage;
             c.Invalidate();
-            c.AutoPaused=true;
+            c.PersonalPaused=true;
             return c;
         }
         if(ArcanaScene!=null)return SetupArcanaReview(check,log,origin,Actor,out finish);
