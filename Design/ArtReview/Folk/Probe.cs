@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Collections.Generic;
 using System.Linq;
 using Verse;
 using RimWorld;
@@ -9,16 +10,13 @@ using HarmonyLib;
 // Keep all underlying genes and abilities. Switch only the visuals for this test.
 public class OriginalFolkArt : PawnRenderSubWorker
 {
-    // The Biotech add-on replaces the original pointed-ear texture in place.
-    static readonly bool unagiEars = ModsConfig.IsActive("UNAGIFacialAnimation.biotech");
-
     public static string Part(Pawn pawn, string gene)
     {
         if (!FolkStudy.Preview)
             return null;
         return (pawn.genes?.Xenotype?.defName, gene) switch
         {
-            ("RR_Elf", "Ears_Pointed") when !unagiEars => "Elf",
+            ("RR_Elf", "Ears_Pointed") => "Elf",
             ("RR_Gnome", "Ears_Pointed") => "Gnome",
             ("RR_Tiefling", "Headbone_MiniHorns") => "Horns",
             ("RR_Tiefling", "Tail_Smooth") => "Tail",
@@ -265,7 +263,7 @@ public sealed class FolkStudy : GameComponent
 
             if (frame == 320)
                 foreach (var pawn in actors.Take(4))
-                    Note($"earless {pawn.ThingID} {FolkAppearance.EarlessLoads.Contains(pawn.thingIDNumber)}");
+                    Note($"earless {pawn.ThingID} {FolkAppearance.EarlessLoads.GetValueOrDefault(pawn.thingIDNumber, "unchanged")}");
 
             if (frame == 330)
             {

@@ -1,5 +1,12 @@
 <Defs>
   <FacialAnimation.HeadTypeDef>
+    <defName>StudyElfEarless</defName>
+    <texPath>FolkStudy/ElfHead</texPath>
+    <probability>0</probability>
+    <enableUnisexTexPath>true</enableUnisexTexPath>
+    <shader>Map/CutoutSkin</shader><shaderColorOverride>Map/CutoutSkinOverride</shaderColorOverride>
+  </FacialAnimation.HeadTypeDef>
+  <FacialAnimation.HeadTypeDef>
     <defName>StudyOrcHead</defName>
     <texPath>FolkStudy/Orc/Head</texPath>
     <targetGeneDefs><li>RR_Tusks</li></targetGeneDefs>

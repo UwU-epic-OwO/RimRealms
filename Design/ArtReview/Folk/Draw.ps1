@@ -16,10 +16,35 @@ function Plate($name,[scriptblock]$draw){
     SaveSprite $v 512 512 $path
 }
 function Ear {
-    # End the upper rim short of the brow and taper the fold into the cheek.
-    Shape 'FFFDF9/E7C2C1' 'M93 133 C80 129 66 133 49 124 C55 135 70 143 81 146 Q89 153 95 145' $ink 3.9
-    Shape 'BA777C' 'M91 137 Q81 132 61 130 Q73 137 81 139 Q86 146 91 143 Q86 139 91 137'
-    Shape 'FFF7EF' 'M57 129 Q72 132 84 132 L90 135 Q69 133 57 129'
+    # Root landmarks in the 256-unit drawing space. Keep them independent
+    # of the tip so the ear covers the original lobe in every rotation.
+    if($side){
+        # Profile from (124,134) to (124,152).
+        Shape 'FFFDF9/EACCC6' 'M127 134 Q122 129 110 132 L81 127 Q99 153 127 153Z'
+        Shape $ink 'M125 135 C117 129 99 135 82 125 Q77 123 80 129 Q96 154 122 154 L126 151 C104 150 92 139 85 130 Q95 135 113 134Z'
+        Shape 'BD8183' 'M123 145 Q117 136 94 135 Q104 144 119 147 Q116 143 123 145'
+        Shape 'FFF7EC' 'M91 133 Q105 135 117 135 L120 138 Q101 136 91 133'
+    }elseif($back){
+        Shape 'FFF8F3/D4ABAC' 'M97 135 Q83 131 55 128 Q72 153 101 154' $ink 4
+        Shape 'FFF8EF' 'M62 131 L91 135 L92 137Z'
+    }else{
+        # Front from (93,132) to (99,153), mirrored about x=128.
+        Shape 'FFFDF9/E9C8C3' 'M96 131 Q90 129 82 132 L56 126 C63 140 80 154 101 155 Q101 147 96 131'
+        Shape $ink 'M95 134 C88 128 74 135 56 124 Q52 122 54 128 C65 146 81 155 97 155 L100 152 C80 150 67 140 60 129 Q71 134 86 134Z'
+        Shape 'BB7D80' 'M94 140 C88 134 76 136 65 132 Q78 144 92 147 Q86 141 94 140'
+        Shape 'FFF7EF' 'M64 131 Q74 134 86 134 L91 137 Q76 135 64 131'
+    }
+}
+# Neutral underlay for NL's own expression layers when it has no earless head.
+function ElfHead {
+    if($side){
+        Shape 'FFFFFF/F5E8E6' 'M87 123 Q85 82 127 82 C156 82 171 101 165 129 L162 144 L166 149 Q164 161 150 169 Q133 169 118 154 Q90 152 87 123Z' $ink 5.5
+        Shape 'DECCCE' 'M91 116 Q99 142 120 146 Q132 162 150 166 Q134 165 120 151 Q93 148 91 116'
+    }else{
+        Shape 'FFFFFF/F7EDEA' 'M91 120 C90 92 105 81 128 81 C151 81 166 92 165 120 L159 147 C156 159 134 169 128 169 C122 169 100 159 97 147Z' $ink 5.5
+        Both {Shape 'E7D5D4' 'M94 117 Q100 155 128 166 Q105 159 100 146Z'}
+        if(!$back){Shape 'CEACAB' 'M126 150 L128 148 L130 150 L128 152Z'}
+    }
 }
 function Spade {
     # A double-curved, split barb with the point aimed away from the hip.
@@ -58,12 +83,9 @@ function Tail($wave) {
 foreach($dir in 'south','east','north'){
     $side=$dir -eq 'east'
     $back=$dir -eq 'north'
+    foreach($shape in 'normal','blush'){Plate "ElfHead/Unisex/$shape" {ElfHead}}
     Plate 'Elf' {
-        if($side){
-            $ctx.PushTransform([Windows.Media.TranslateTransform]::new(29,-2))
-            Ear
-            $ctx.Pop()
-        }else{Both {Ear}}
+        if($side){Ear}else{Both {Ear}}
     }
     Plate 'Gnome' {
         if($side){$ctx.PushTransform([Windows.Media.TranslateTransform]::new(27,0))}

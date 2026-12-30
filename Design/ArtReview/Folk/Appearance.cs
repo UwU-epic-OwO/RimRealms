@@ -13,12 +13,16 @@ public static class FolkAppearance
     static FolkAppearance()
     {
         var harmony = new Harmony("local.folk.appearance");
-        if (ModsConfig.IsActive("UNAGI.FacialAnimation") && ModsConfig.IsActive("Nals.FacialAnimation"))
+        if (ModsConfig.IsActive("Nals.FacialAnimation"))
         {
             var controller = AccessTools.TypeByName("FacialAnimation.HeadControllerComp");
             headChoice = controller == null ? null : AccessTools.Property(controller, "FaceType");
             if (headChoice?.CanWrite == true)
-                earless = GenDefDatabase.GetDefSilentFail(headChoice.PropertyType, "HeadNormal_NoEar");
+            {
+                if (ModsConfig.IsActive("UNAGI.FacialAnimation"))
+                    earless = GenDefDatabase.GetDefSilentFail(headChoice.PropertyType, "HeadNormal_NoEar");
+                earless ??= GenDefDatabase.GetDefSilentFail(headChoice.PropertyType, "StudyElfEarless");
+            }
             if (earless != null)
                 harmony.Patch(AccessTools.DeclaredMethod(controller, "LoadTextures"),
                     prefix: new HarmonyMethod(typeof(FolkAppearance), nameof(UseEarless)),
@@ -32,7 +36,7 @@ public static class FolkAppearance
     // Substitute the texture source only during NL's load. Preserve the pawn's saved head.
     static readonly System.Reflection.PropertyInfo headChoice;
     static readonly Def earless;
-    public static readonly HashSet<int> EarlessLoads = new();
+    public static readonly Dictionary<int, string> EarlessLoads = new();
 
     static void UseEarless(ThingComp __instance, out Def __state)
     {
@@ -43,7 +47,7 @@ public static class FolkAppearance
         if (__state == null)
             return;
         headChoice.SetValue(__instance, earless);
-        EarlessLoads.Add(pawn.thingIDNumber);
+        EarlessLoads[pawn.thingIDNumber] = earless.defName;
     }
 
     static void RestoreChoice(ThingComp __instance, Def __state)
