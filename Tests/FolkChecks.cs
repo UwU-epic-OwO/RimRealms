@@ -230,6 +230,7 @@ public sealed partial class FrontierChecks
                 p.Destroy();
             }
             Check(assigned>0,"Specialists "+assigned+"/"+eligible);
+            foreach(var guard in OriginComp.TrialParty(map,map.mapPawns.FreeColonistsSpawned.First()))guard.GetComp<OriginComp>().SetTrialLevel(20);
             var beforeRaid=map.mapPawns.AllPawnsSpawned.ToHashSet();
             settings.raidShare=50;
             var incident=new IncidentParms{target=map,faction=faction,points=2400,forced=true,

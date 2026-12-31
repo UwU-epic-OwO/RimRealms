@@ -19,14 +19,13 @@ internal sealed partial class RulesPanel
                 (key=="SpellLimit"?"RRHelp_enemySpellCap":"RRHelp_raidShare").Translate());
             row+=36;
         }
-        Widgets.CheckboxLabeled(new Rect(10,row,w-24,32),T("RisingPyramid"),ref o.risingPyramid);
+        Widgets.CheckboxLabeled(new Rect(10,row,w-24,32),T("OnlyRimRealmsRaids"),ref o.onlyRimRealmsRaids);
         row+=36;
-        Slider(o.risingPyramid?"RaidLimit":"Enemies",ref o.raidShare,100);
+        Slider("RaidLimit",ref o.raidShare,100);
         Slider("ClassPrice",ref o.classCostPercent,200);
         Slider("SpellLimit",ref o.enemySpellCap,9);
         int Percent(int level)=>(int)Math.Round(o.raidShare*RaidDistribution.Growth(level),MidpointRounding.AwayFromZero);
-        string example=o.risingPyramid?"RR_RisingExample".Translate(Percent(1),Percent(10),Percent(20)):
-            "RR_RaidExample".Translate((o.raidShare*20+50)/100);
+        string example="RR_RisingExample".Translate(Percent(1),Percent(10),Percent(20));
         string hint=example+"  "+T("RaidHint");
         float h=Text.CalcHeight(hint,w-24)+6;
         Widgets.Label(new Rect(10,row,w-24,h),hint);

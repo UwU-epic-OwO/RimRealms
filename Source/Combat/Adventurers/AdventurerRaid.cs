@@ -22,8 +22,8 @@ internal readonly struct RaidDistribution
         levels=rules.fixedRaidLevel==0?defenders:new RaidLevels(new[]{rules.fixedRaidLevel});
         scale=rules.classCostPercent/100f;
         adaptive=rules.fixedRaidLevel==0;
-        share=rules.raidShare/100d*(rules.risingPyramid?Growth(defenders.party):1);
-        width=rules.risingPyramid?Width(defenders.defenders):1;
+        share=rules.raidShare/100d*Growth(defenders.party);
+        width=Width(defenders.defenders);
         offset=Math.Min(.99999994f,roll);
     }
     internal int Reserved(int seats)=>(int)Math.Floor(seats*share+offset);
@@ -65,6 +65,7 @@ static class AdventurerRaid
     sealed class Scope
     {
         internal IncidentParms raid;
+        internal bool ordinary;
         internal PawnGroupMakerParms group;
         internal readonly HashSet<Pawn> fresh=new();
         internal readonly HashSet<OriginComp> deferred=new();
@@ -89,10 +90,20 @@ static class AdventurerRaid
 
     static void Begin(IncidentWorker_Raid __instance,IncidentParms __0,bool __2,out Scope __state){
         __state=current;
-        current=!__2 && __instance is IncidentWorker_RaidEnemy && RimDndMod.Settings?.raidShare>0 &&
-            __0.quest==null && __0.questScriptDef==null && __0.questTag.NullOrEmpty() &&
-            __0.pawnKind==null && !__0.raidForceOneDowned
-            ?new Scope{raid=__0}:null;
+        current=__instance is IncidentWorker_RaidEnemy ? new Scope{
+            raid=__0,
+            ordinary=!__2 && __0.quest==null && __0.questScriptDef==null && __0.questTag.NullOrEmpty() &&
+                __0.pawnKind==null && !__0.raidForceOneDowned
+        }:null;
+    }
+    // Vanilla may resolve the faction after Begin. Use the actual definition
+    // owner, including for ancestry draws before the first pawn exists.
+    static bool Protected(Faction faction)=>RimDndMod.Settings?.onlyRimRealmsRaids==true &&
+        faction?.def.modContentPack!=RimDndMod.Instance.Content;
+    internal static bool SkipAncestry(Faction faction)=>current!=null && Protected(faction);
+
+    static bool CanTrain(Faction faction){
+        return current.ordinary && RimDndMod.Settings?.raidShare>0 && !Protected(faction);
     }
     // Edge arrivals can spawn before TryGenerateRaidInfo returns its roster.
     // Only that incident owns the first fit of its newly generated pawns.
@@ -113,7 +124,8 @@ static class AdventurerRaid
     static void Observe(IncidentParms __1,PawnGroupMakerParms __result){
         if(current==null || current.raid!=__1 || __result?.groupKind!=PawnGroupKindDefOf.Combat ||
             __result.forceOneDowned || __1.raidAgeRestriction!=null || __1.target is not Map map ||
-            __result.faction?.def.humanlikeFaction!=true || !__result.faction.HostileTo(Faction.OfPlayer))return;
+            __result.faction?.def.humanlikeFaction!=true || !__result.faction.HostileTo(Faction.OfPlayer) ||
+            !CanTrain(__result.faction))return;
         current.group=__result;
         current.defenders=RaidLevels.For(map);
     }
@@ -182,7 +194,7 @@ static class AdventurerRaid
 
     // Append to the vanilla warning rather than interrupting play with another letter.
     static void Roster(List<Pawn> __1,ref string __result){
-        if(__1==null)return;
+        if(__1==null || Protected(__1.FirstOrDefault()?.Faction))return;
         var team=__1.Select(p=>p?.GetComp<OriginComp>()).Where(c=>c?.HostileAdventurer==true)
             .OrderByDescending(c=>c.Build.Level).ToArray();
         if(team.Length==0)return;

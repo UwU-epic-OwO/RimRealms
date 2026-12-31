@@ -55,7 +55,6 @@ public sealed class AdventureRules : IExposable
         var b=o.balance=new AdventureRules{badges=!story};
         b.trade=b.loot=b.quest=hard?50:100;
         b.work=b.fight=b.jobs=story?150:hard?75:100;
-        o.risingPyramid=true;
         o.raidShare=story?50:100;
         o.classCostPercent=100;
         o.fixedRaidLevel=0;
@@ -74,7 +73,7 @@ public sealed class AdventureRules : IExposable
         return o.blastSaves && o.trapSaves && o.forceSaves && o.lanceSaves && o.foodSaves && o.woundSaves && o.outbreakSaves &&
             b.badges==(i!=0) && b.start==1 && b.recovery && b.damage==100 && b.accuracy==100 && b.dodge==100 &&
             b.auto==50 && b.semi==75 && b.other==100 && b.work==xp && b.fight==xp && b.jobs==xp &&
-            b.trade==supply && b.loot==supply && b.quest==supply && o.risingPyramid && o.raidShare==(i==0?50:100) &&
+            b.trade==supply && b.loot==supply && b.quest==supply && o.raidShare==(i==0?50:100) &&
             o.classCostPercent==100 && o.fixedRaidLevel==0 && o.raidWeights.Count==0 && o.bannedSpells.Count==0 &&
             o.enemyLevelPercent==75+i*25 && o.enemySpellCap==(i==0?3:9)?i:3;
     }

@@ -5,12 +5,12 @@ The ordinary incident has a single distribution. Level zero represents an eligib
 - Height uses the strongest eligible classed adult on the target map. Growth uses the rounded mean of the three strongest present, or all if fewer. The enemy level multiplier applies to each. Empty groups use level one before scaling. A fixed rank changes only height.
 - At scaled party level L the standard share is the configured limit times (0.1 + 0.9 × (L − 1) / 19). A level 20, 6, 4 team at default settings unlocks level 20 with level 10 growth. Membership counts living, standing, non-summoned adult free colonists with active classes on that map.
 - Reserve at standard width. On delivery multiply the share by 1/2 for zero or one classed defender, 2/3 for two, 5/6 for three and 1 for four or more. Use the same offset. The army keeps its body count. No extra shooters are bought with the relief. Returning characters and other protected bodies cannot receive a new class.
-- Disable Rising Pyramid for fixed shares, independent of strength and size. Deliberate fixed level 20, fixed 100% and free training remain available. The toggle and both sliders affect future raids. Story limits the share to 50%. Standard and hard allow 100%.
+- Rising Pyramid always governs participating ordinary raids. Quick Start can leave all vanilla and third-party raids unchanged. This option is off by default and independent of difficulty presets. Check the actual faction definition owner during generation, before ancestry pricing and before reserving training. Visitors, caravans and separate guild assistance remain independent. This scope and both sliders affect future raids. Story limits the share to 50%. Standard and hard allow 100%.
 - Guild jobs, authored expeditions and outlaws keep their own rules. No save conversion is needed for the released 0.6.2 format.
 
-## C2 fixed-share reference
+## Historical C2 fixed-share reference
 
-Implemented for ordinary [Milestone 1.5](FrontierStabilization.md) raids. The arithmetic below models draws before actual body matching. See [live trials](RaidTrials.md) for observed ranks and limits.
+Previously used for ordinary [Milestone 1.5](FrontierStabilization.md) raids. The arithmetic below models draws before actual body matching. See [live trials](RaidTrials.md) for observed ranks and limits.
 
 ### Rules for the fixed-share reference
 
@@ -63,9 +63,9 @@ Using the same prices and probability propagation above, compare each ceiling fr
 
 At 6,000 points and 20% share the means for ceilings 16 through 20 are 45.24, 45.08, 44.91, 44.72 and 44.53. Uniform targets give 29, 26.4, 26.4, 22.6 and 22.6. The pyramid smooths large roster changes. Individual purchases remain discrete and these means cannot establish a monotonic increase in combat strength.
 
-## Rising Pyramid verification
+## Rising Pyramid verification before the scope option
 
-The [incident log](RisingPyramidTrials.csv) has 270 live vanilla Pirate raids, immediate edge arrivals. Use a fresh disposable Core and Harmony colony per combination of budget and seed. Run the smoke build with -rrfrontier -rrpyramid. Add -rrsmall for 1,500, no size flag for 3,000 or -rrlarge for 6,000. Seeds 79 (default), -rrseed82 and -rrseed93 vary both incident randomness and incident tick. At every level run four same-level defenders. At levels 1, 5, 10, 15 and 20 also run fixed 20% (mixed) and one defender (solo). All 45 solo pairs retained the standard headcount. The mean number trained is measured after eligibility and budget checks.
+The [incident log](RisingPyramidTrials.csv) has 270 live vanilla Pirate raids, immediate edge arrivals. The fixed-share control was recorded at 5bd6ab8. The current harness replaces that control with exempt vanilla raids (scoped). Use a fresh disposable Core and Harmony colony per combination of budget and seed. Run the smoke build with -rrfrontier -rrpyramid. Add -rrsmall for 1,500, no size flag for 3,000 or -rrlarge for 6,000. Seeds 79 (default), -rrseed82 and -rrseed93 vary both incident randomness and incident tick. At every level run four same-level defenders. At levels 1, 5, 10, 15 and 20 also run fixed 20% (mixed) and one defender (solo). All 45 solo pairs retained the standard headcount. The mean number trained is measured after eligibility and budget checks.
 
 | Budget | Party levels | Mean bodies | Mean classed | Mean classed solo | Mean bodies fixed 20% |
 | --- | --- | --- | --- | --- | --- |

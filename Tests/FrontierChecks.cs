@@ -21,7 +21,8 @@ public sealed partial class FrontierChecks : GameComponent
         try{
             if(GenCommandLine.CommandLineArgPassed("rrpyramid")){
                 if(frame==11){
-                    if(GenCommandLine.CommandLineArgPassed("rrcurve"))PyramidCurve();
+                    if(GenCommandLine.CommandLineArgPassed("rrscope"))RaidScope();
+                    else if(GenCommandLine.CommandLineArgPassed("rrcurve"))PyramidCurve();
                     else Pyramid();
                 }
             }else if(GenCommandLine.CommandLineArgPassed("rrbrains")){
@@ -145,12 +146,12 @@ public sealed partial class FrontierChecks : GameComponent
         Check(!rules.balance.badges && !SetupControls.BodyHealth && !SetupControls.HazardsEnabled,"Released colony rules");
         Check(!Find.FactionManager.AllFactionsListForReading.Any(f=>AncestryGeneration.Community(f)!=null),"No factions injected");
         if(GenCommandLine.CommandLineArgPassed("rimdndreload")){
-            Check(!rules.risingPyramid && rules.raidShare==97 && rules.classCostPercent==0 && rules.fixedRaidLevel==20 &&
+            Check(rules.onlyRimRealmsRaids && rules.raidShare==97 && rules.classCostPercent==0 && rules.fixedRaidLevel==20 &&
                 rules.bannedSpells.SetEquals(new[]{"meteorSwarm"}) && rules.enemySpellCap==5 &&
                 rules.excludedFactions.Contains("Pirate") && rules.Weight(C.Cleric)==0,"Colony policy round trip");
             return;
         }
-        rules.risingPyramid=false;rules.raidShare=97;rules.classCostPercent=0;rules.fixedRaidLevel=20;
+        rules.onlyRimRealmsRaids=true;rules.raidShare=97;rules.classCostPercent=0;rules.fixedRaidLevel=20;
         rules.bannedSpells.Add("meteorSwarm");rules.enemySpellCap=5;
         rules.raidWeights["Cleric"]=0;rules.excludedFactions.Add("Pirate");
         GameDataSaveLoader.SaveGame("Updated");
@@ -207,7 +208,8 @@ public sealed partial class FrontierChecks : GameComponent
         rules.bannedSpells.Clear();
         Check(RaidPremium.Fits(1520,1450,1500,true) && !RaidPremium.Fits(1520,1450,1500,false) &&
             !RaidPremium.Fits(1660,1450,1500,true) && !RaidPremium.Fits(1520,1510,1500,true),"Near miss bounds");
-        rules.risingPyramid=false;
+        rules.onlyRimRealmsRaids=false;
+        foreach(var guard in OriginComp.TrialParty(map,map.mapPawns.FreeColonistsSpawned.First()))guard.GetComp<OriginComp>().SetTrialLevel(20);
         rules.fixedRaidLevel=20;
         rules.adventurerAncestries=false;
         rules.bannedSpells.Add("meteorSwarm");

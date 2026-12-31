@@ -37,6 +37,7 @@ public sealed partial class FrontierChecks
             GenCommandLine.CommandLineArgPassed("rrlarge")?6000:3000;
         var rules=RimDndMod.Settings;
         AdventureRules.Preset(rules,1);
+        rules.onlyRimRealmsRaids=false;
         rules.adventurerGear=true;
         rules.adventurerAncestries=false;
         rules.ancestryPercent=0;
@@ -56,10 +57,9 @@ public sealed partial class FrontierChecks
             foreach(var p in guards)p.GetComp<OriginComp>().SetTrialLevel(level);
             var profile=RaidLevels.For(map);
             if(profile.defenders!=4 || profile.party!=level || profile.ceiling!=level)throw new Exception("Unexpected defenders "+profile.party);
-            foreach(string mode in new[]{"rising","mixed","solo"}){
+            foreach(string mode in new[]{"rising","scoped","solo"}){
                 if(mode!="rising" && level!=1 && level%5!=0)continue;
-                rules.risingPyramid=mode!="mixed";
-                rules.raidShare=rules.risingPyramid?100:20;
+                rules.onlyRimRealmsRaids=mode=="scoped";
                 if(mode=="solo")foreach(var other in guards.Skip(1))other.DeSpawn();
                 if(RaidLevels.For(map).defenders!=(mode=="solo"?1:4))throw new Exception("Wrong width");
                 var prior=level==20?Find.WorldPawns.AllPawnsAlive.ToHashSet():null;
@@ -82,12 +82,50 @@ public sealed partial class FrontierChecks
                 float spent=OriginComp.TrialSpend(pawns);
                 string ranks=string.Join("-",team.Select(c=>c.Build.Level));
                 File.AppendAllText(file,FormattableString.Invariant($"{points},{seed},{level},{mode},{raid.points},{pawns.Length},{team.Length},{spent:F1},{ranks}\n"));
+                if(mode=="scoped" && team.Length!=0)throw new Exception("Protected pirate upgraded");
                 if(pawns.Length==0 || team.Any(c=>c.Build.Level>level) || team.Length>0 && spent>raid.points+.01f)
                     throw new Exception("Invalid roster "+seed+" "+level+" "+spent);
                 foreach(var p in pawns)p.Destroy();
             }
         }
         LogLine("Completed "+seed);
+    }
+
+    void RaidScope(){
+        var rules=RimDndMod.Settings;
+        rules.onlyRimRealmsRaids=true;
+        AdventureRules.Preset(rules,1);
+        Check(rules.onlyRimRealmsRaids && rules.Copy().onlyRimRealmsRaids,"Presets and copies retain scope");
+        var map=Find.CurrentMap;
+        foreach(var guard in OriginComp.TrialParty(map,map.mapPawns.FreeColonistsSpawned.First()))
+            guard.GetComp<OriginComp>().SetTrialLevel(20);
+        rules.ancestryPercent=100;
+        rules.ancestryFactions=rules.adventurerAncestries=true;
+        rules.classCostPercent=0;
+        Current.Game.GetComponent<SetupControls>().nativeLineages=ModsConfig.BiotechActive;
+        void Run(Faction faction,bool protectedGroup){
+            var incident=new IncidentParms{target=map,faction=faction,points=2400,forced=true,
+                raidStrategy=RaidStrategyDefOf.ImmediateAttack,raidArrivalMode=PawnsArrivalModeDefOf.EdgeWalkIn};
+            Rand.PushState(82);
+            try{Check(IncidentDefOf.RaidEnemy.Worker.TryExecute(incident),"Raid "+faction.def.defName);}
+            finally{Rand.PopState();}
+            var pawns=map.mapPawns.SpawnedPawnsInFaction(faction).ToArray();
+            int classes=pawns.Count(p=>p.GetComp<OriginComp>().Active);
+            int native=pawns.Count(p=>Ancestry.Native(p.genes?.Xenotype));
+            LogLine($"Size {pawns.Length} classed {classes} native {native}");
+            Check(pawns.Length>0 && (protectedGroup?classes==0 && native==0:classes>0),"Scope "+faction.def.defName);
+            Check(!AdventurerRaid.SkipAncestry(faction),"No leak after incident");
+            foreach(var p in pawns)p.Destroy();
+        }
+        Run(Faction.OfPirates,true);
+        var def=DefDatabase<FactionDef>.GetNamedSilentFail("RR_IronTusk");
+        if(def!=null){
+            var tusk=FactionGenerator.NewGeneratedFaction(new FactionGeneratorParms(def));
+            Find.FactionManager.Add(tusk);
+            Run(tusk,false);
+        }
+        rules.onlyRimRealmsRaids=false;
+        Run(Faction.OfPirates,false);
     }
 
     void PyramidCurve(){
@@ -101,9 +139,9 @@ public sealed partial class FrontierChecks
             var levels=new RaidLevels(Enumerable.Repeat(20,n));
             var distribution=new RaidDistribution(levels,rules,0);
             Check(distribution.Delivered(60)==new[]{3,30,40,50,60,60}[n],"Party size "+n);
-            rules.risingPyramid=false;
-            Check(new RaidDistribution(levels,rules,0).Delivered(60)==60,"Fixed share "+n);
-            rules.risingPyramid=true;
+            rules.onlyRimRealmsRaids=true;
+            Check(new RaidDistribution(levels,rules,0).Delivered(60)==distribution.Delivered(60),"Scope preserves width "+n);
+            rules.onlyRimRealmsRaids=false;
         }
         Check(new RaidLevels(new[]{20,6,4,1,1}).party==10,"Top three only");
         foreach(int points in new[]{1500,3000,6000}){

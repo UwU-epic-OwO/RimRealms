@@ -117,7 +117,7 @@ internal static class AncestryGeneration
             .Where(x=>x.canGenerateAsCombatant).RandomElementWithFallback();
     }
     internal static FolkCommunity Community(Faction f)=>f?.def.GetModExtension<FolkCommunity>();
-    static bool Participates(Faction f)=>f!=null && (Community(f)!=null ||
+    static bool Participates(Faction f)=>f!=null && !AdventurerRaid.SkipAncestry(f) && (Community(f)!=null ||
         RimDndMod.Settings.ancestryFactions && !RimDndMod.Settings.excludedFactions.Contains(f.def.defName));
     // Resolve combat candidates before vanilla reads Cost. A later gene swap
     // would let a whole band of giants through at the price of baseliners.

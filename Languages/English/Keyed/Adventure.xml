@@ -33,10 +33,9 @@
   <RR_OtherRate>Other ranged weapons</RR_OtherRate>
   <RR_SpeedNote>Share of aim and recovery time reductions applied to each weapon type.</RR_SpeedNote>
   <RR_WorldMode>Attribute effects</RR_WorldMode>
-  <RR_RisingPyramid>Rising Pyramid</RR_RisingPyramid>
+  <RR_OnlyRimRealmsRaids>Leave vanilla and other mods’ raids unchanged</RR_OnlyRimRealmsRaids>
   <RR_RaidLimit>Maximum classed share</RR_RaidLimit>
-  <RR_RisingExample>At party levels 1 / 10 / 20 after scaling, target {0}% / {1}% / {2}% classed raiders. With 1 / 2 / 3 classed defenders, use 50% / 67% / 83% of that share. Turn off for a fixed share.</RR_RisingExample>
-  <RR_Enemies>Classed raider share</RR_Enemies>
+  <RR_RisingExample>Rising Pyramid applies only to RimRealms factions when checked. At party levels 1 / 10 / 20 after scaling, target {0}% / {1}% / {2}% classed raiders. With 1 / 2 / 3 classed defenders, use 50% / 67% / 83% of that share.</RR_RisingExample>
   <RR_Power>Enemy level</RR_Power>
   <RR_Aggression>Enemy ability use</RR_Aggression>
   <RR_SpellLimit>Enemy spell rank limit</RR_SpellLimit>
@@ -113,7 +112,6 @@
   <RR_LockedRule>Locked at landing</RR_LockedRule>
   <RR_AdjustLater>You can adjust XP, raids and spell access during play.</RR_AdjustLater>
   <RR_ClassPrice>Class point cost</RR_ClassPrice>
-  <RR_RaidExample>About {0} of 20 eligible fighters get classes.</RR_RaidExample>
   <RR_RaidHint>Auto favors low levels. Higher costs buy fewer specialists. Extra Fireball casters cost more. At 0% cost, levels are free and bodies still cost points. Rank 0 allows cantrips. Extreme settings can increase loot and slow the game.</RR_RaidHint>
   <RR_AdvancedRaid>Advanced raids and spell bans   ·   {0} banned</RR_AdvancedRaid>
   <RR_RaidSearch>Search</RR_RaidSearch>

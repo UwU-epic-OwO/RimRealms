@@ -116,7 +116,7 @@ public sealed partial class OriginComp
         if(faction==null)throw new InvalidOperationException("Missing supplier "+factionId);
         if(!faction.HostileTo(Faction.OfPlayer))faction.TryAffectGoodwillWith(Faction.OfPlayer,-200,false,false);
         var rules=RimDndMod.Settings;
-        rules.risingPyramid=mode=="rising";
+        rules.onlyRimRealmsRaids=false;
         rules.raidShare=mode switch{"rising"=>100,"ordinary"=>0,"mixed"=>20,"full" or "casters" or "wizards" or "melee" or "rifles"=>100,
             _=>throw new ArgumentException(mode)};
         rules.raidWeights.Clear();
@@ -250,8 +250,8 @@ public sealed partial class OriginComp
             finally{Rand.PopState();}
             var attackers=map.mapPawns.SpawnedPawnsInFaction(faction).ToList();
             if(!success || attackers.Count==0)throw new InvalidOperationException("No raid generated for "+string.Join(",",args));
+            var profile=RaidLevels.For(map);
             if(benchmark){
-                var profile=RaidLevels.For(map);
                 if(profile.party!=level || profile.defenders!=4)throw new Exception("Unexpected party");
                 foreach(var guard in trialParty)guard.DeSpawn();
             }
@@ -307,9 +307,9 @@ public sealed partial class OriginComp
             float issued=kits.Values.SelectMany(k=>k).Sum(TrialValue);
             bool Up(Pawn p)=>p.Spawned && !p.Dead && !p.Downed && !p.IsPrisoner;
             float spent=TrialSpend(attackers,duel),guardCost=duel?TrialSpend(defenders,true):0;
-            if(!duel && points>=6000 && !rules.risingPyramid && rules.raidShare==100 && factionId=="Pirate" && team.Length==0)
+            if(!duel && points>=6000 && profile.party==20 && rules.raidShare==100 && factionId=="Pirate" && team.Length==0)
                 throw new InvalidOperationException("Paid roster lost every specialist");
-            if(!duel && policy.StartsWith("auto") && team.Any(c=>c.Build.Level>(benchmark?level:RaidLevels.For(map).ceiling)))
+            if(!duel && policy.StartsWith("auto") && team.Any(c=>c.Build.Level>profile.ceiling))
                 throw new InvalidOperationException("Above defender ceiling");
             if(!duel && spent>incident.points+.01f && team.Length>0)throw new InvalidOperationException("Above budget "+spent);
             if(duel && (team.Length!=attackers.Count || team.Any(c=>c.Build.Level!=level)))
