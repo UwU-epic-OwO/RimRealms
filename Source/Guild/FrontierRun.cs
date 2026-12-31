@@ -55,16 +55,35 @@ internal sealed partial class FrontierRun : IExposable
         }finally{Rand.PopState();}
         return run;
     }
-    internal static string Preview(Map home,GuildJob job,int level)=>Budget(home,job,level).Description(true);
-    internal string Summary=>Description(false);
+    internal static Briefing Preview(Map home,GuildJob job,int level)=>Budget(home,job,level).Intel;
+    internal string Summary=>Intel.Text;
     internal Faction HostilePartner=>partner?.HostileTo(Faction.OfPlayer)==true?partner:null;
-    string Description(bool preview){
-        if(peaceful)return "RR_FrontierQuiet".Translate();
-        string sides=preview?"RR_FrontierRelations".Translate().ToString():
-            HostilePartner is {} enemy?"RR_FrontierEnemy".Translate(enemy.Name).ToString():
-            "RR_FrontierLocal".Translate().ToString();
-        return sides+"\n"+"RR_FrontierThreat".Translate(count,("RR_Force"+force.company).Translate(),
+    internal readonly record struct Briefing(string Header,string Ranks,string People,string Tactics,string Sides){
+        internal string Text=>string.Join("\n",new[]{Header,Ranks,People,Tactics,Sides}.Where(s=>!s.NullOrEmpty()));
+    }
+    Briefing? intel;
+    internal Briefing Intel=>intel??=Describe();
+    Briefing Describe(){
+        if(peaceful)return new("RR_FrontierQuiet".Translate(),null,null,null,null);
+        var members=force.members;
+        string sides=HostilePartner is {} enemy?"RR_FrontierEnemy".Translate(enemy.Name).ToString():"RR_FrontierLocal".Translate().ToString();
+        string header="RR_FrontierThreat".Translate(count,("RR_Force"+force.company).Translate(),
             ("RR_FieldTier"+Terms(job).tier).Translate(),force.budget);
+        var trained=members.Where(m=>m.rank>0).OrderByDescending(m=>m.rank).ToList();
+        var casters=trained.Where(m=>m.Caster).ToList();
+        string Top(EncounterMember m)=>"RR_ForceRank".Translate(DisplayText.Get(m.role.ToString()),m.rank);
+        var ranks=new List<string>();
+        if(trained.Count>0)ranks.Add("RR_ForceTrained".Translate(trained.Count,Top(trained[0])));
+        if(casters.Count>0){
+            var leads=casters.GroupBy(m=>m.role).Select(g=>Top(g.First()));
+            ranks.Add("RR_ForceCasters".Translate(casters.Count,string.Join(" / ",leads)));
+        }
+        var species=members.Where(m=>m.skeleton || m.kind.RaceProps.Animal || m.family!=null)
+            .GroupBy(m=>m.skeleton?"RR_ForceDead".Translate().ToString():
+                m.kind.RaceProps.Animal?m.kind.LabelCap.ToString():m.family.LabelCap.ToString().Replace("（RimRealms）","").Replace(" (RimRealms)",""))
+            .OrderByDescending(g=>g.Count()).Select(g=>g.Key+" ×"+g.Count()).ToList();
+        return new(header,string.Join("\n",ranks),string.Join("   ",species),
+            count>1?("RR_Deploy"+force.company).Translate().ToString():null,sides);
     }
 
     internal static FrontierRun Commit(GuildLedger g,Map home){

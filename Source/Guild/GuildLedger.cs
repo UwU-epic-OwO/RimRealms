@@ -317,6 +317,7 @@ public sealed partial class GuildLedger : GameComponent
                 Close(false);
                 return;
             }
+            frontier?.Rally(this,map);
             bool won=CombatOrder?TargetsDefeated():job switch{
                 _ when FrontierRun.Is(job)=>frontier.Update(this,map),
                 GuildJob.Sabotage=>storesBroken==3,

@@ -104,3 +104,22 @@ The last four scenarios use seeds 705–707 with individual defense lords (`-rrg
 Removing Fireball or Magic Missile reduced opening damage in all six pairs. Both interventions won only seed 706. Six observations per arm cannot separate a general balance issue from this party's particular weaknesses. The single-wizard formation reduced opening damage by 29% while preserving a similar total bill. Keep that as a candidate for a local roster change. Do not infer a global spell multiplier from this sample.
 
 With the corrected field, a single ordered opener reduced mean incoming damage through ten seconds by 41%. In two of the four losses only one opponent remained standing. Delegation alone released Silence in five runs, first at 12.63–22.88 seconds, and missed the opening in every run. Dual simultaneous orders did not improve the outcome in this formation. Try an earlier safe ground aim against clustered casters and a staggered follow-up before increasing the budget or reducing spell power. Check allied coverage and preserve existing concentration. No automatic opening rule is enabled by this experiment.
+
+## F4-D deployment and F4-E intelligence
+
+The board and Quest use a single briefing derived from the committed members. Counts describe the opening roster. Specialist casters are wizards, sorcerers, warlocks, clerics, druids and bards. The report shows the highest trained member in each of those classes. Ranks are character levels, never inferred spell access. Skeletons and creatures have dedicated counts. Ordinary humanoids without a selected xenotype do not get a fabricated ancestry. See [FrontierRun](../Source/Guild/FrontierRun.cs) and [deployment](../Source/Creatures/FrontierObjectives.cs).
+
+For reproducible captures use a fresh autostart colony, `-rrfrontier -rrexpedition -rrdeploy -rrenablelineages` and one row below. The probe sets the posting only in the disposable colony. It records the current language, checks the offered and accepted briefing and committed kinds, checks reachability and duties, and unmasks the floor for layout.png and formation.png. board.png is the unaccepted offer. These headcounts are samples under 100% threat. A different world or supplier can produce different numbers.
+
+| Flags | Group | Enemies | Formation |
+| --- | --- | ---: | --- |
+| -rrmine | Cave | 6 | Central and side chokepoints, overseer at vault |
+| -rrwarrensrace | Greenskins | 15 | Dispersed rooms, shared alarm on nearby line of sight |
+| -rrstronghold | Mercenaries | 5 | Sandbags facing entrance, steel barricades before second line |
+| -rrstronghold -rrsecondposting | Hunters | 3 | Flanking timber cover in the two side rooms |
+| -rrstronghold -rrthirdposting | Undead | 14 | Central mass and tomb guards |
+| -rrminecollapse | Dragon | 13 | Northern skywyrm with close guard, scattered sentries |
+| -rrwarcouncil | Adventurers | 4 | One group centered on the commander |
+| -rrwarcouncil -rrsecondposting | Cult | 23 | Central screen, northern ritual table and side casters |
+
+Run without `-rrdeploy` for completion and withdrawal. Include `-rrcomplete` for settlement or save Expedition and then reload it with `-rimdndreload -rrcomplete`. Use `-rrquiet -rrmine` to check the unguarded survey. This is an initial deployment check. The vanilla lords may leave their stations in combat. Tactical positions are not a guarantee of sustained cover use, and no automatic balancing changes depend on these samples.

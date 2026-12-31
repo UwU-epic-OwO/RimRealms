@@ -9,8 +9,27 @@ using Verse.AI.Group;
 namespace RimDND;
 
 // -rrfrontier -rrexpedition, then reload Expedition or Owed with -rimdndreload.
+public sealed partial class GuildLedger
+{
+    internal void TrialPosting(int n)=>posting=n;
+}
+
 public sealed partial class FrontierChecks
 {
+    FrontierRun.Briefing? offeredIntel;
+    void ShowDeployment(FrontierRun run,Map map,bool close){
+        var focus=run.force.company switch{
+            CompanyKind.Mercenaries or CompanyKind.Undead or CompanyKind.Greenskins=>run.At(map,0,0),
+            CompanyKind.Hunters=>run.At(map,-14,0),
+            _=>run.guards[0].Position
+        };
+        if(Find.CurrentMap!=map)CameraJumper.TryJump(focus,map);
+        Find.Selector.ClearSelection();
+        foreach(var cell in FrontierLayout.Plan(map,run,false))
+            if(cell.Fogged(map))FloodFillerFog.FloodUnfog(cell,map);
+        Find.CameraDriver.SetRootPosAndSize((close?focus:map.Center).ToVector3Shifted()+new UnityEngine.Vector3(close?2f:0,0,close?-1f:0),close?7f:26f);
+    }
+
     // An isolated combat slice. Measure actual combat separately from scripted objective checks.
     void Battle(GuildLedger g,Map map,Pawn scout){
         var r=g.frontier;
@@ -130,11 +149,21 @@ public sealed partial class FrontierChecks
                 g.portalMode=false;
                 g.Open(home);
                 Check(!quiet || FrontierRun.Jobs.Count(FrontierRun.Offered)==2,"Peaceful contracts");
+                if(GenCommandLine.CommandLineArgPassed("rrsecondposting"))g.TrialPosting(2);
+                if(GenCommandLine.CommandLineArgPassed("rrthirdposting"))g.TrialPosting(3);
                 Check(g.SelectOffer(home,key),"Board offer");
+                if(!quiet)offeredIntel=FrontierRun.Preview(home,key,GuildLedger.LevelFor(1,key));
             }else Check(g.frontier!=null && g.job==key,"Contract restored");
             Find.WindowStack.Add(new GuildBoard(board));
         }
         if(tick==10)UnityEngine.ScreenCapture.CaptureScreenshot(Path.Combine(Dir,"board.png"));
+        bool deploy=GenCommandLine.CommandLineArgPassed("rrdeploy");
+        if(deploy && tick>15){
+            if(tick==25)UnityEngine.ScreenCapture.CaptureScreenshot(Path.Combine(Dir,"layout.png"));
+            if(tick>=28 && tick<=38)ShowDeployment(g.frontier,g.missionGate.GetOtherMap(),true);
+            if(tick==38)UnityEngine.ScreenCapture.CaptureScreenshot(Path.Combine(Dir,"formation.png"));
+            return;
+        }
         if(tick!=15)return;
         Find.WindowStack.WindowOfType<GuildBoard>().Close();
         bool allied=GenCommandLine.CommandLineArgPassed("rrally");
@@ -151,6 +180,8 @@ public sealed partial class FrontierChecks
             "Accepted without changing relations "+goodwill);
         if(!reload && !r.peaceful){
             string sides=r.HostilePartner is {} enemy?"RR_FrontierEnemy".Translate(enemy.Name).ToString():"RR_FrontierLocal".Translate().ToString();
+            if(!friendly)Check(offeredIntel==r.Intel,"Preview matches acceptance");
+            LogLine("INTEL "+r.Summary);
             Check(g.quest.description.ToString().Contains(sides) && g.Terms.Contains(sides),"Guard affiliation "+sides);
         }
         var stair=g.missionGate;
@@ -203,6 +234,18 @@ public sealed partial class FrontierChecks
                 Check(bill.Total<=r.force.reserved+.05f && r.force.reserved<=r.force.budget+.01f,
                     $"Issued {bill.Total} reserved {r.force.reserved} budget {r.force.budget}");
                 Check(r.guards.Select(p=>p.kindDef).SequenceEqual(r.force.members.Select(m=>m.kind)),"Spawned the committed kinds");
+                Check(r.guards.Select(p=>p.Position).Distinct().Count()==r.count &&
+                    r.guards.All(p=>p.GetLord()!=null && actor.CanReach(p,PathEndMode.Touch,Danger.Deadly)),"Reachable guard posts with lords");
+                foreach(var p in r.guards)LogLine($"POST {p.Position-map.Center} {p.kindDef} {p.genes?.Xenotype} {p.GetComp<OriginComp>()?.Build?.Level} {p.equipment?.Primary?.def}");
+                if(deploy){
+                    ShowDeployment(r,map,false);
+                    return;
+                }
+                if(key==GuildJob.WarrensRace){
+                    Walk(r.At(map,0,-2));
+                    g.Refresh();
+                    Check(r.guards.All(p=>p.GetLord()?.LordJob is LordJob_AssaultColony),"Warband rallies on sight");
+                }
                 Check(GuildLedger.LevelFor(1,key)==GuildLedger.LevelFor(20,key),"Fixed contract level");
             }
             if(friendly)Check(g.site==null && map.Parent.Faction!=r.partner &&

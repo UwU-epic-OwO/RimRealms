@@ -21,7 +21,7 @@ public sealed partial class FrontierChecks : GameComponent
         try{
             bool portraitsMode=GenCommandLine.CommandLineArgPassed("rrportraits");
             bool strikes=GenCommandLine.CommandLineArgPassed("rrstrikes");
-            if(GenCommandLine.CommandLineArgPassed("rrquiet")){
+            if(GenCommandLine.CommandLineArgPassed("rrquiet") && !GenCommandLine.CommandLineArgPassed("rrexpedition")){
                 if(frame==6)Find.CurrentMap.mapPawns.FreeColonistsSpawned.First().GetComp<OriginComp>()
                     .CheckSilenceArea(GenCommandLine.CommandLineArgPassed("rrquietload"),Check);
                 if(frame==14)ScreenCapture.CaptureScreenshot(Path.Combine(Dir,"sphere.png"));
@@ -45,7 +45,7 @@ public sealed partial class FrontierChecks : GameComponent
             else if(GenCommandLine.CommandLineArgPassed("rrexpedition"))Expedition(frame+1);
             else if(frame==11)Gear();
             frame++;
-            if(frame==(strikes?120:portraitsMode && ModsConfig.BiotechActive?103:22)){
+            if(frame==(GenCommandLine.CommandLineArgPassed("rrdeploy")?45:strikes?120:portraitsMode && ModsConfig.BiotechActive?103:22)){
                 var errors=Log.Messages.Where(m=>m.type==LogMessageType.Error).ToList();
                 foreach(var msg in errors)LogLine("Engine error "+msg.text);
                 Check(errors.Count==0,"No engine errors");

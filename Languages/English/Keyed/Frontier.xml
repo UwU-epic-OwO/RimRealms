@@ -9,7 +9,6 @@
   <RRHelp_FrontierJobs>Show separate entry and veteran contracts on the Guild board. Existing contracts continue. Peaceful storytellers offer rescue and survey work without enemies.</RRHelp_FrontierJobs>
   <RR_FrontierRules>Use the Guild gate. You may retreat and return. Complete the objective and bring a surviving participant home within 18 days.</RR_FrontierRules>
   <RR_FrontierQuiet>Peaceful expedition · no defenders or traps</RR_FrontierQuiet>
-  <RR_FrontierRelations>This expedition uses a separate map. Fighting its guards costs no goodwill with neutral or allied factions.</RR_FrontierRelations>
   <RR_FrontierEnemy>Enemy forces from {0} defend this site. Your factions are already at war.</RR_FrontierEnemy>
   <RR_FrontierLocal>Local fighters defend this site. Defeating them costs no goodwill with neutral or allied factions.</RR_FrontierLocal>
   <RR_FrontierDone>Completed  {0}</RR_FrontierDone>
@@ -77,4 +76,17 @@
   <RR_FieldTier3>Elite</RR_FieldTier3>
   <RR_FieldTier4>Heroic</RR_FieldTier4>
   <RR_FieldTier5>Legendary</RR_FieldTier5>
+  <RR_ForceReport>Enemy intelligence</RR_ForceReport>
+  <RR_ForceRank>Lv. {1} {0}</RR_ForceRank>
+  <RR_ForceTrained>Classed ×{0} · highest {1}</RR_ForceTrained>
+  <RR_ForceCasters>Specialist casters ×{0} · highest by class   {1}</RR_ForceCasters>
+  <RR_ForceDead>Skeletons</RR_ForceDead>
+  <RR_DeployCave>Guards hold the narrow passages into the inner rooms.</RR_DeployCave>
+  <RR_DeployGreenskins>Scattered packs charge together once they spot your party.</RR_DeployGreenskins>
+  <RR_DeployDragon>The skywyrm holds the north chamber. Watch for guards on the approaches.</RR_DeployDragon>
+  <RR_DeployHunters>Hunters lie in wait behind timber cover on the flanks.</RR_DeployHunters>
+  <RR_DeployMercenaries>Sandbags cover the central approach. Barricades guard the north hall.</RR_DeployMercenaries>
+  <RR_DeployCult>Guards screen the ritual table. Check the rear and the side galleries for casters.</RR_DeployCult>
+  <RR_DeployUndead>The dead mass along the central passage, with guards at the tombs beyond.</RR_DeployUndead>
+  <RR_DeployAdventurers>A compact party defends the commander in the north hall.</RR_DeployAdventurers>
 </LanguageData>

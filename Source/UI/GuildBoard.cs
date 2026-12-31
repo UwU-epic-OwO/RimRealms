@@ -36,7 +36,7 @@ internal sealed partial class GuildBoard : Window
     Vector2 leftScroll,rightScroll;
     float height;
     int distance;
-    string threat;
+    FrontierRun.Briefing? threat;
     bool ink,showSelection=true;
     void Route(GuildLedger g){
         distance=-1;
@@ -352,13 +352,29 @@ internal sealed partial class GuildBoard : Window
             else LineText("RR_ReturnDue".Translate(Mathf.Max(0,g.deadline-GuildLedger.Now).ToStringTicksToPeriod()),Gold);
             var paragraphs=g.Brief(key,offered?Level(key):g.level)
                 .Split(new[]{"\n\n"},System.StringSplitOptions.RemoveEmptyEntries);
-            if(FrontierRun.Is(key))LineText(g.frontier?.Summary??(threat??=FrontierRun.Preview(board.Map,key,Level(key))),Gold);
             if(GuildLedger.NewJob(key))LineText(g.RouteHint(key),Gold);
             else LineText(paragraphs[0],Paper);
             Section("RR_Objective");
             if(g.stage==GuildStage.Return)LineText(g.ReturnText,Paper);
             else for(int i=GuildLedger.NewJob(key)?0:1;i<paragraphs.Length;i++)LineText(paragraphs[i],Paper);
             if(g.stage==GuildStage.Assault && g.frontier!=null)LineText(g.frontier.Progress,Gold);
+            if(FrontierRun.Is(key)){
+                var info=g.frontier?.Intel??(threat??=FrontierRun.Preview(board.Map,key,Level(key)));
+                if(info.Sides==null)LineText(info.Header,Gold);
+                else{
+                    Section("RR_ForceReport");
+                    var facts=string.Join("\n",new[]{info.Ranks,info.People}.Where(t=>!t.NullOrEmpty()));
+                    float titleH=Text.CalcHeight(info.Header,w-24)+3;
+                    float factsH=facts.Length==0?0:Text.CalcHeight(facts,w-24)+3;
+                    var box=Take(titleH+factsH+16);
+                    Fill(box,Row);
+                    Fill(new Rect(box.x,box.y,3,box.height),Gold);
+                    Label(new Rect(12,box.y+7,w-24,titleH),info.Header,Gold);
+                    if(factsH>0)Label(new Rect(12,box.y+8+titleH,w-24,factsH),facts,Paper);
+                    if(info.Tactics!=null)LineText(info.Tactics,Paper);
+                    LineText(info.Sides,Muted);
+                }
+            }
             if(g.stage==GuildStage.Assault && g.frontier==null && g.CombatOrder)LineText(g.TargetProgress,Gold);
             else if(g.stage==GuildStage.Assault && GuildLedger.NewJob(key))LineText(g.RepeatProgress,Gold);
             if(g.stage==GuildStage.Assault && key==GuildJob.Sabotage)LineText(g.StoreProgress,Gold);

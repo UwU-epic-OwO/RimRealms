@@ -15,6 +15,7 @@ internal sealed class EncounterMember : IExposable
     internal int rank;
     internal C role;
     internal bool skeleton;
+    internal bool Caster=>rank>0 && role is C.Wizard or C.Sorcerer or C.Warlock or C.Druid or C.Cleric or C.Bard;
     internal float Power=>kind.combatPower*(family?.combatPowerFactor??1f);
     public void ExposeData(){
         Scribe_Defs.Look(ref kind,"kind");

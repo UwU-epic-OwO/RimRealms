@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using Verse;
-using Verse.AI.Group;
 
 namespace RimDND;
 
@@ -52,13 +51,10 @@ internal sealed partial class FrontierRun
                         traps.Add(GenSpawn.Spawn(trap,At(map,x,z),map));
                     }
             }
-            for(int i=0;i<count;i++){
-                var faction=HostilePartner??Faction.OfAncientsHostile;
-                var pawn=force.Spawn(force.members[i],map,GuardCell(map,i),faction);
-                if(pawn==null){g.Close(false);return;}
-                guards.Add(pawn);
-                LordMaker.MakeNewLord(faction,new LordJob_DefendPoint(pawn.Position,3f,9f),map,new[]{pawn});
-            }
+            var faction=HostilePartner??Faction.OfAncientsHostile;
+            Furnish(map,faction);
+            Deploy(map,faction);
+            if(guards.Count!=count){g.Close(false);return;}
             g.MarkTargets(guards,job==GuildJob.WarrensRace);
         }finally{Rand.PopState();}
     }

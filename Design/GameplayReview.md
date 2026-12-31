@@ -206,3 +206,7 @@ A level-one leader on an expensive industrial body could exceed 250 points. Run 
 ### A persistent spell can look like a field but behave like a timed debuff
 
 Silence used to stamp twelve seconds on the enemies present at release. Use `-rrfrontier -rrquiet` on a disposable autostart colony. Verify friendly and hostile speech checks, immediate interruption, thunder immunity, entering and leaving, overlap, expiration and lost concentration. Reload Quiet as autostart with `-rrfrontier -rrquiet -rrquietload` and compare sphere.png while paused. A timed personal silence survives dropping the field. Check the Abjuration and Arcana descriptions when changing either source. Guide owners should show players the stationary circle and how to step outside it.
+
+### A new lord job can have no active toil
+
+After changing a defending group's job, enter the new graph's starting toil before any member can be lost. A job type assertion alone missed a NullReferenceException when the first greenskin died. In a disposable autostart colony run `-rrfrontier -rrexpedition -rrwarrensrace -rrcomplete`. Check the alarm, all casualties, final settlement and absence of engine errors. Guide owners should point to the opening intelligence card on the Guild board.
