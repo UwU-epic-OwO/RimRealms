@@ -1,5 +1,7 @@
 # Creature and ancestry art review
 
+Run `./Design/ArtReview/InstallPortraits.ps1` to rebuild the 380 Folk and 37 Dragonborn PNGs under Biotech/Ancestries/Textures/RimRealms. Add `-Check` to compare a fresh render to the shipped files without overwriting them. The drawings include the reserved Duergar variant. Keep gallery DLLs, probes and saves in disposable profiles.
+
 [绘画手记 · 曲线、分面与游戏缩放](Painting.md) records the current drawing and review method for both creatures and portraits.
 
 [Xenotype and gene icons](Icons/README.md) includes the Biotech reference comparison and checks for the shipped texture paths.

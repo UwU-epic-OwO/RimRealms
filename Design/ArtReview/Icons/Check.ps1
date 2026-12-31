@@ -13,12 +13,13 @@ foreach($file in @(Get-Item "$root/Defs/RimRealms_Ancestry.xml")+@(Get-ChildItem
         $size=if($xeno){64}else{128}
         $category=if($xeno){'Xenotypes'}else{'Genes'}
         $key=$def.defName -replace '^(RR_|RimRealms_)',''
-        $path="UI/RimRealms/$category/$key"
+        $reserve=$key -match '^MetabolicAdaptation(5|6|7|8|9|11|14)$'
+        $path=if($reserve){'UI/RimRealms/Genes/AncestralReserve'}else{"UI/RimRealms/$category/$key"}
         if($def.iconPath -cne $path){throw "Wrong icon path for $key"}
         $png="$owner/Textures/$path.png"
         $hash=(Get-FileHash $png).Hash
-        if($hashes[$hash]){throw "$key repeats $($hashes[$hash])"}
-        $hashes[$hash]=$key
+        if($hashes[$hash] -and (!$reserve -or $hashes[$hash] -cne $path)){throw "$key repeats $($hashes[$hash])"}
+        $hashes[$hash]=$path
         $image=[Drawing.Bitmap]::FromFile($png)
         try{
             if($image.Width -ne $size -or $image.Height -ne $size){throw "Wrong resolution for $key"}
@@ -37,10 +38,14 @@ foreach($file in @(Get-Item "$root/Defs/RimRealms_Ancestry.xml")+@(Get-ChildItem
         $expected[$def.defName]="$($def.defName) $size $path"
     }
 }
-if($expected.Count -ne 27){throw 'Check gallery coverage against current definition count'}
-"PASS $($expected.Count) distinct icons, dimensions, margins and tint masks"
-foreach($profile in $Profiles){
+if($expected.Count -ne 37 -or $hashes.Count -ne 31){throw 'Check gallery coverage against current definition count'}
+"PASS $($expected.Count) definitions, $($hashes.Count) distinct icons, dimensions, margins and tint masks"
+if($Profiles.Count -and $Profiles.Count -ne 2){throw 'Supply English and Chinese profiles in that order'}
+for($i=0;$i -lt $Profiles.Count;$i++){
+    $profile=$Profiles[$i]
     $actual=Get-Content "$profile/icons.txt"
+    $language=@('English','ChineseSimplified')[$i]
+    if(($actual[0] -split ' ')[0] -cne $language){throw "Expected $language in $profile, got $($actual[0])"}
     foreach($line in $expected.Values){
         if($actual -cnotcontains $line){throw "Missing live texture $line in $profile"}
     }
