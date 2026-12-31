@@ -271,6 +271,16 @@ public sealed partial class OriginComp
             SetPriority(1);
             p.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Wait_Combat),JobCondition.InterruptForced);
         }
+        Place(wizard.Caster,post+east);
+        Role(PathClass.Fighter);
+        TickDelegate();
+        check(OwnStep && p.CurJob.targetA.Cell.DistanceTo(foe.Position)>post.DistanceTo(foe.Position),
+            "Melee can step away to pass a blocking ally");
+        for(int i=0;i<180 && !p.Position.AdjacentTo8WayOrInside(foe.Position);i++)Run(1);
+        check(p.Position.AdjacentTo8WayOrInside(foe.Position),"Melee reached an open attack cell");
+        SetDelegate(0);
+        Place(p,post);
+        Place(wizard.Caster,foe.Position+IntVec3.North);
         Role(PathClass.Rogue);
         TickDelegate();
         check(OwnStep && p.CurJob.targetA.Cell==post+east+IntVec3.South,"Rogue approaches the opposite flank");

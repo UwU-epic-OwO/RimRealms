@@ -28,6 +28,8 @@ internal static class WeaponBonuses
         // Leave the tool-only overloads used for equipment comparisons alone.
         h.Patch(AccessTools.Method(typeof(VerbProperties),"AdjustedMeleeDamageAmount",new[]{typeof(Verb),typeof(Pawn)}),
             postfix:new HarmonyMethod(typeof(WeaponBonuses),nameof(Primary)));
+        if(NativeArmor)h.Patch(AccessTools.Method(typeof(VerbProperties),"AdjustedArmorPenetration",new[]{typeof(Verb),typeof(Pawn)}),
+            postfix:new HarmonyMethod(typeof(WeaponBonuses),nameof(Pierce)){priority=Priority.Last});
         h.Patch(AccessTools.PropertyGetter(typeof(StatDrawEntry),"LabelCap"),
             postfix:new HarmonyMethod(typeof(WeaponBonuses),nameof(WeaponLabel)));
         h.Patch(AccessTools.Method(typeof(StatWorker_MeleeDPS),"GetExplanationUnfinalized"),
@@ -68,14 +70,34 @@ internal static class WeaponBonuses
         notes?.Share(pct);
         return 1-(1-factor)*pct/100d;
     }
-    static int Index(WeaponFamily family)=>family is WeaponFamily.Bow or WeaponFamily.Crossbow?1:0;
+    static int Index(WeaponFamily family)=>family is WeaponFamily.Melee or WeaponFamily.Thrown?0:1;
+    internal static readonly bool NativeArmor=!ModsConfig.IsActive("CETeam.CombatExtended");
+    internal const int PenPoints=10;
+    static int Modifier(Block data,WeaponFamily family,int[] scores){
+        if(data==null)return 0;
+        int Delta(int i)=>Effects.Mod((scores??data.Scores)[i])-Effects.Mod(data.Baseline[i]);
+        return family==WeaponFamily.Finesse?Math.Max(Delta(0),Delta(1)):Delta(Index(family));
+    }
+    internal static float Penetration(Block data,WeaponFamily family,int[] scores=null)=>
+        NativeArmor?Math.Max(0,Modifier(data,family,scores))*PenPoints/100f:0;
+    internal static float ShotPen(Pawn p,ThingDef weapon,ThingDef ammo)=>
+        ammo?.projectile is {explosionRadius:<=0} shot && shot.damageDef?.armorCategory?.defName is "Sharp" or "Blunt"
+            ?Penetration(p.GetComp<OriginComp>()?.Read(),Family(weapon)):0;
+    static WeaponFamily StrikeFamily(Pawn p,Verb v)=>
+        Family(v.EquipmentSource?.def)==WeaponFamily.Finesse || (v.EquipmentSource==null && p.equipment?.Primary==null &&
+        p.GetComp<OriginComp>()?.AgileFists==true)?WeaponFamily.Finesse:WeaponFamily.Melee;
+    static void Pierce(VerbProperties __instance,Verb __0,Pawn __1,ref float __result){
+        if(selecting!=0 || __1==null || __0==null || __instance.meleeDamageDef?.armorCategory?.defName is not ("Sharp" or "Blunt"))return;
+        __result+=Penetration(__1.GetComp<OriginComp>()?.Read(),StrikeFamily(__1,__0));
+    }
+    internal static string PenLine(float total,float bonus)=>
+        "RR_AttributePen".Translate(total.ToString("0.#%"),bonus.ToString("+0.#%;-0.#%;0%"));
     internal const int FullScale=4;
     static int Scale(WeaponFamily family)=>family switch{
         WeaponFamily.Melee or WeaponFamily.Thrown or WeaponFamily.Bow or WeaponFamily.Finesse=>FullScale,WeaponFamily.Crossbow=>FullScale/2,_=>0};
     internal static int Flat(Block data,WeaponFamily family,int[] scores=null){
         if(data==null || Scale(family)==0)return 0;
-        int Delta(int i)=>Effects.Mod((scores??data.Scores)[i])-Effects.Mod(data.Baseline[i]);
-        int mod=family==WeaponFamily.Finesse?Math.Max(Delta(0),Delta(1)):Delta(Index(family));
+        int mod=Modifier(data,family,scores);
         return (int)Math.Round(mod*(mod<0?1:Scale(family))*AdventureRules.Now.damage/100d,MidpointRounding.AwayFromZero);
     }
     internal static int Ranged(Pawn pawn,ThingDef weapon,ThingDef projectile){
@@ -106,10 +128,12 @@ internal static class WeaponBonuses
     internal static Hit Strike(Pawn p,Verb v,List<string> lines=null){
         var w=v.EquipmentSource;
         var c=p.GetComp<OriginComp>();
-        var family=Family(w?.def)==WeaponFamily.Finesse || (w==null && p.equipment?.Primary==null && c?.AgileFists==true)
-            ?WeaponFamily.Finesse:WeaponFamily.Melee;
+        var family=StrikeFamily(p,v);
         int bonus=Flat(c?.Read(),family);
-        if(lines!=null)lines.Add(Label(family)+"  "+Signed(bonus));
+        if(lines!=null){
+            lines.Add(Label(family)+"  "+Signed(bonus));
+            if(NativeArmor)lines.Add(PenLine(v.verbProps.AdjustedArmorPenetration(v,p),Penetration(c?.Read(),family)));
+        }
         float gear=1;
         if(w?.def.IsMeleeWeapon==true){
             var level=w.TryGetComp<GuildEnchantment>()?.level??0;
@@ -131,8 +155,9 @@ internal static class WeaponBonuses
     internal static string Signed(int value)=>value.ToString("+0;-0;0");
     internal static string Label(WeaponFamily family)=>("RR_Damage"+(Scale(family)==0?"Gun":family.ToString())).Translate();
     internal static string AbilityLabel(WeaponFamily f)=>f==WeaponFamily.Finesse?"RR_FinesseStat".Translate().ToString():DisplayText.Get(Index(f)==0?"STR":"DEX");
-    internal static string Rule(WeaponFamily family)=>Scale(family)==0?"RR_GunRule".Translate():
-        "RR_WeaponRule".Translate(AbilityLabel(family),Scale(family),AdventureRules.Now.damage);
+    internal static string Rule(WeaponFamily family)=>(Scale(family)==0?"RR_GunRule".Translate():
+        "RR_WeaponRule".Translate(AbilityLabel(family),Scale(family),AdventureRules.Now.damage)).ToString()+
+        (NativeArmor?"\n"+"RR_PenRule".Translate(AbilityLabel(family),PenPoints):"");
     internal static string DamageDetails(ThingWithComps w,Pawn holder){
         if(w.def.IsMeleeWeapon)return CombatReadout.Melee(holder).details;
         return CombatReadout.Ranged(holder,w).details;

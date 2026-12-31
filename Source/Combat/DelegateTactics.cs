@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
 using Verse;
 using Verse.AI;
@@ -142,6 +144,38 @@ public sealed partial class OriginComp
             PathClass.Warlock or PathClass.Bard or PathClass.Druid?12:0;
     }
 
+    bool PatrolEdge(IntVec3 from,IntVec3 delta){
+        var to=from+delta;
+        return InsidePost(to) && PatrolCell(to) &&
+            (delta.x==0 || delta.z==0 || PatrolCell(from+new IntVec3(delta.x,0,0)) &&
+                PatrolCell(from+new IntVec3(0,0,delta.z)));
+    }
+
+    // A packed front can require moving sideways or away first. Search only
+    // the local scrum and commit one step, since the target may move next tick.
+    IntVec3 AroundFront(IntVec3 target){
+        var here=Caster.Position;
+        var map=Caster.Map;
+        var seen=new HashSet<IntVec3>{here};
+        var open=new Queue<(IntVec3 cell,IntVec3 first,int depth)>();
+        open.Enqueue((here,here,0));
+        while(open.Count>0){
+            var (from,first,depth)=open.Dequeue();
+            foreach(var delta in GenAdj.AdjacentCells){
+                var cell=from+delta;
+                if(seen.Contains(cell) || !PatrolEdge(from,delta) ||
+                    !map.pawnDestinationReservationManager.CanReserve(cell,Caster,false) ||
+                    !GenSight.LineOfSight(cell,target,map,true))continue;
+                if(depth==0 && !Caster.CanReserveAndReach(cell,PathEndMode.OnCell,PatrolDanger))continue;
+                seen.Add(cell);
+                var step=depth==0?cell:first;
+                if(cell.AdjacentTo8WayOrInside(target))return step;
+                if(depth<5)open.Enqueue((cell,step,depth+1));
+            }
+        }
+        return here;
+    }
+
     bool TryDelegateStep(Pawn foe){
         if(Caster.CurJob?.playerForced==true || Caster.CurJobDef!=JobDefOf.Wait_Combat ||
             Caster.stances.FullBodyBusy || Approaching || Caster.IsCarryingPawn() || Caster.InMentalState ||
@@ -182,14 +216,18 @@ public sealed partial class OriginComp
         float best=Score(here)+.05f;
         foreach(var delta in GenAdj.AdjacentCells){
             var cell=here+delta;
-            if(!InsidePost(cell) || !PatrolCell(cell))continue;
-            if(delta.x!=0 && delta.z!=0 && (!PatrolCell(here+new IntVec3(delta.x,0,0)) ||
-                !PatrolCell(here+new IntVec3(0,0,delta.z))))continue;
+            if(!PatrolEdge(here,delta) || melee && !map.pawnDestinationReservationManager.CanReserve(cell,Caster,false))continue;
             float score=Score(cell);
             if(score<=best || foe!=null && !GenSight.LineOfSight(cell,foe.Position,map,true) ||
                 !Caster.CanReserveAndReach(cell,PathEndMode.OnCell,PatrolDanger))continue;
             best=score;
             goal=cell;
+        }
+        if(melee && here.InHorDistOf(foe.Position,5) && !goal.AdjacentTo8WayOrInside(foe.Position) &&
+            (goal==here || !flank.IsValid && GenAdj.AdjacentCells.Any(d=>
+                (foe.Position+d).InBounds(map) && (foe.Position+d).GetFirstPawn(map) is Pawn other && Friendly(other)))){
+            var detour=AroundFront(foe.Position);
+            if(detour!=here)goal=detour;
         }
         if(goal==here)return false;
         var step=JobMaker.MakeJob(JobDefOf.Goto,goal);

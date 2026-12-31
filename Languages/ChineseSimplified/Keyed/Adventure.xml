@@ -56,6 +56,8 @@
   <RR_DamageCrossbow>弩</RR_DamageCrossbow>
   <RR_DamageGun>枪械</RR_DamageGun>
   <RR_WeaponBonus>属性伤害加值</RR_WeaponBonus>
+  <RR_PenRule>{0}调整值每高于基准1点，物理攻击的护甲穿透增加{1}个百分点。爆炸和法术除外。</RR_PenRule>
+  <RR_AttributePen>护甲穿透 {0}（属性 {1}）</RR_AttributePen>
   <RR_WeaponRule>高于基准的{0}调整值 × {1}，负调整值每点减1。当前倍率为{2}%。在护甲结算前应用一次。</RR_WeaponRule>
   <RR_GunRule>属性提高枪械命中，不增加固定伤害。</RR_GunRule>
   <RR_SpeedShare>瞄准与攻击间隔增益效率</RR_SpeedShare>

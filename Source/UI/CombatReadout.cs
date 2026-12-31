@@ -74,6 +74,10 @@ internal readonly struct CombatReadout
         float per=Math.Max(1,basis+(attr+rune)*power)*(1+tune);
         string text=ammo.LabelCap+"\n"+"RR_RangedMath".Translate(N(power>0?basis/power:basis),WeaponBonuses.Signed(attr),WeaponBonuses.Signed(rune),N(power*(1+tune)),N(per))+
             "\n"+"RR_RangedCycle".Translate(shots,pellets,N(seconds))+"\n"+"RR_RangedScope".Translate();
+        if(WeaponBonuses.NativeArmor){
+            float pen=WeaponBonuses.ShotPen(p,w.def,ammo);
+            text+="\n"+WeaponBonuses.PenLine(proj.GetArmorPenetration(w)+pen,pen);
+        }
         return new CombatReadout("RR_RangedDps".Translate(),text,per*shots*pellets,seconds,1);
     }
 }

@@ -56,6 +56,8 @@
   <RR_DamageCrossbow>Crossbows</RR_DamageCrossbow>
   <RR_DamageGun>Firearms</RR_DamageGun>
   <RR_WeaponBonus>Attribute damage</RR_WeaponBonus>
+  <RR_PenRule>Each {0} modifier point above baseline adds {1} percentage points of armor penetration to physical hits. Explosions and spells are excluded.</RR_PenRule>
+  <RR_AttributePen>Armor penetration {0} (attribute {1})</RR_AttributePen>
   <RR_WeaponRule>{0} modifier × {1} above baseline. Negative modifiers subtract one per point. Current scaling {2}%. Applied once before armor.</RR_WeaponRule>
   <RR_GunRule>Firearms gain accuracy from attributes and no flat damage.</RR_GunRule>
   <RR_SpeedShare>Aim and recovery bonus effectiveness</RR_SpeedShare>

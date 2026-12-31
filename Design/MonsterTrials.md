@@ -102,3 +102,27 @@ The film uses a live random stream after seeded generation. Frame logs contain f
 Across these 300 fights the audit counted 1,376 primary attacks and 2,424 follow-ups with 3,800 lunge notifications. It detected no overlap at attack starts or facing changes during active breath at sampled updates. Delegated movement began in 16–30 ticks under manual stepping and 2–3 ticks through the game loop. Direct orders change both movement and ability use. Treat these runs as regression coverage. Estimate balance separately with a larger live sample.
 
 In a separate normal-speed recording (V5Film, WildSkywyrm 801 15 4 elite) all four fighters started moving at tick 3. The dragon downed the last fighter at tick 2155. Across 143 sampled Goto cell changes no fighter moved against its preceding facing. Keep the camera size at least 10 for capture. At size 6 the overhead effects could disappear despite the attack still being active. Verify the warning, impact and recoil in actual frames alongside the log. The isolated Chinese recording profile still reports a translation warning. Both guide profiles passed.
+
+## Attribute penetration and melee approach
+
+Use three builds in order. PenBefore is 876b647. PenAfter adds attribute penetration only. PenWrap retains penetration and enables short detours around allies. All three use the corrected accelerated fighter harness above, same four seeds 801–804, and fresh profiles. For each seed run these blocks in sequence.
+
+* Test one level 1 fighter, one level 3 fighter, four level 1 fighters, then four level 5 fighters. In each block use stock Owlbear, WinterWolf, Basilisk, Troll, Hydra, Mimic, GelatinousCube and DisplacerBeast in that order.
+* Follow with all twelve dragon rows in the previous section. Keep the 90 second limit and the same equipment throughout.
+* Run python Tests/MonsterPenAudit.py for the three 176-row manifests. Separately run python Tests/MonsterPenAudit.py V3Real PenLive PenWrapLive for the twelve dragon rows at seed 801 per build using the game loop at accelerated speed. The second comparison uses the already recorded V3Real control. The two sets must stay separate.
+
+A physical attack gains 10 percentage points of penetration per positive modifier above its baseline. With vanilla armor, a strength 20 fighter gets 50 points and a strength 22 dragon gets 60. A spell, breath or explosion gets none. Check using the actual melee packet and a launched projectile with -rimdndclass -rradventure (include -rrlegacy on the disposable older colony). Penetration changes the result against armor, not the attack’s damage before armor.
+
+For movement, compare time to first adjacency separately from the first step. The fourth starting position is four cells north of the lead fighter. Dragon wing strikes and takeoff can push that fighter away before contact. Counts of missing contact include early victories, defeats and targets outside the defense radius. A separate blocked-ally check isolates the previous movement failure.
+
+| Accelerated comparison | Before | Penetration | Penetration and detours |
+|---|---:|---:|---:|
+| Monster wins vs one L1 | 27/32 | 30/32 | 27/32 |
+| Monster wins vs one L3 | 19/32 | 18/32 | 21/32 |
+| Monster wins vs four L1 | 6/32 | 6/32 | 5/32 |
+| Monster wins vs four L5 | 0/32 | 0/32 | 0/32 |
+| Dragon wins across target tiers | 1/48 | 0/48 | 0/48 |
+| Median dragon fight in seconds | 16.6 | 9.5 | 9.8 |
+| All four fighters made contact at some point | 72/112 | 73/112 | 97/112 |
+
+The separate game-loop samples gave 3/12, 0/12 and 0/12 dragon victories, with median durations of 27.2, 11.5 and 10.7 seconds. All four reached adjacency in 11, 7 and 10 fights respectively. No fighter fell in the last twelve. This is one roster per element and tier, with independent live rolls. Use it as a check on direction, not a precise win rate. A single hydra defeated four L1 fighters in all four final accelerated runs. A troll did so once. No other non-dragon won against four. The mimic starts revealed. None of these tests represents a surprise attack, pack, mixed party or CE encounter.

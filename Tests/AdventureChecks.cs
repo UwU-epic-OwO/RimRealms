@@ -74,6 +74,12 @@ public sealed partial class GameProbe
             var d=new Block{Scores=new[]{18,16,10,10,10,10}};
             check(WeaponBonuses.Flat(d,WeaponFamily.Melee)==16 && WeaponBonuses.Flat(d,WeaponFamily.Bow)==12 &&
                 WeaponBonuses.Flat(d,WeaponFamily.Crossbow)==6 && WeaponBonuses.Flat(d,WeaponFamily.Automatic)==0,"Flat damage by family");
+            if(WeaponBonuses.NativeArmor){
+                check(WeaponBonuses.Penetration(d,WeaponFamily.Melee)==.4f &&
+                    WeaponBonuses.Penetration(d,WeaponFamily.Automatic)==.3f &&
+                    WeaponBonuses.Penetration(d,WeaponFamily.Finesse,new[]{8,16})==.3f &&
+                    WeaponBonuses.Penetration(d,WeaponFamily.Thrown,new[]{8,16})==0,"Physical penetration by modifier");
+            }
             check(WeaponBonuses.Share(ThingDef.Named("Gun_AssaultRifle"))==50 &&
                 WeaponBonuses.Share(ThingDef.Named("Gun_Autopistol"))==75 && WeaponBonuses.Share(ThingDef.Named("Bow_Short"))==100,"Weapon speed shares");
             check(WeaponBonuses.Family(ThingDef.Named("Pila"))==WeaponFamily.Thrown &&
@@ -114,15 +120,23 @@ public sealed partial class GameProbe
                 var verb=candidateHero.equipment.PrimaryEq.AllVerbs.First(v=>v.verbProps.IsMeleeAttack && v.tool!=null);
                 var method=AccessTools.Method(verb.GetType(),"DamageInfosToApply");
                 var foe=Find.CurrentMap.mapPawns.FreeColonistsSpawned.First(p=>p!=candidateHero);
-                float Sample(int rate){
+                DamageInfo Sample(int rate){
                     b.damage=rate;
                     Rand.PushState(123);
                     try{
                         object[] args=method.GetParameters().Length==2?new object[]{new LocalTargetInfo(foe),false}:new object[]{new LocalTargetInfo(foe)};
-                        return ((System.Collections.Generic.IEnumerable<DamageInfo>)method.Invoke(verb,args)).First().Amount;
+                        return ((System.Collections.Generic.IEnumerable<DamageInfo>)method.Invoke(verb,args)).First();
                     }finally{Rand.PopState();}
                 }
-                float before=Sample(0),after=Sample(100);
+                float before=Sample(0).Amount,after=Sample(100).Amount;
+                if(WeaponBonuses.NativeArmor){
+                    float high=Sample(100).ArmorPenetrationInt;
+                    stats.Scores[0]=stats.Baseline[0];
+                    float low=Sample(100).ArmorPenetrationInt;
+                    stats.Scores[0]=18;
+                    log($"Steel sword AP {low} -> {high}");
+                    check(Math.Abs(high-low-WeaponBonuses.Penetration(stats,WeaponFamily.Melee))<.001 && high>low,"Single AP bonus on actual hit");
+                }
                 log($"Melee {verb.GetType().Name} {before} -> {after}");
                 float factor=verb.verbProps.GetDamageFactorFor(verb,candidateHero);
                 check(after>before && Math.Abs(WeaponBonuses.Flat(stats,WeaponFamily.Melee)*factor-
@@ -153,6 +167,18 @@ public sealed partial class GameProbe
             weapon=(ThingWithComps)ThingMaker.MakeThing(ThingDef.Named("Gun_AssaultRifle"));
             candidateHero.equipment.AddEquipment(weapon);
             check(Math.Abs(WeaponBonuses.Delay(candidateHero,.5)-.75)<.001,"Half automatic reduction");
+            if(WeaponBonuses.NativeArmor){
+                var data=candidateHero.GetComp<OriginComp>().Read();
+                int original=data.Scores[1];
+                var ammo=weapon.GetComp<CompEquippable>().PrimaryVerb.verbProps.defaultProjectile;
+                var bullet=(Projectile)GenSpawn.Spawn(ammo,candidateHero.Position,candidateHero.Map);
+                try{
+                    data.Scores[1]=data.Baseline[1]+6;
+                    bullet.Launch(candidateHero,candidateHero.Position+IntVec3.East,candidateHero.Position+IntVec3.East,ProjectileHitFlags.All,false,weapon);
+                    data.Scores[1]=data.Baseline[1];
+                    check(Math.Abs(bullet.ArmorPenetration-ammo.projectile.GetArmorPenetration(weapon)-.3f)<.001,"Rifle retains launch Dexterity");
+                }finally{data.Scores[1]=original;bullet.Destroy();}
+            }
             Show(new Dialog_InfoCard(weapon));
         }
         if(frame==85)Shot("Rifle");

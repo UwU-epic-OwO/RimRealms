@@ -134,8 +134,9 @@ public sealed partial class MonsterCombat : ThingComp
             foreach(var p in victims){
                 if(!Ready)break;
                 if(!Enemy(p,Radius))continue;
-                int bonus=WeaponBonuses.Flat(Actor.GetComp<OriginComp>().Read(),WeaponFamily.Melee);
-                var hit=new DamageInfo(DamageDefOf.Blunt,(wing?10:18)+bonus/2,.22f,-1,Actor);
+                var stats=Actor.GetComp<OriginComp>().Read();
+                int bonus=WeaponBonuses.Flat(stats,WeaponFamily.Melee);
+                var hit=new DamageInfo(DamageDefOf.Blunt,(wing?10:18)+bonus/2,.22f+WeaponBonuses.Penetration(stats,WeaponFamily.Melee),-1,Actor);
                 ExtendedCritical.BorrowedStrike(Actor,p,hit);
                 if(p.Spawned && !p.Dead && !p.Downed && Ready){
                     Push(p,wing?3:2);

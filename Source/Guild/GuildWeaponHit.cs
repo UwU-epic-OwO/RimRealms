@@ -24,7 +24,7 @@ internal sealed class GuildWeaponHit
         internal bool magic;
         internal Adjustment turret;
         internal int remaining;
-        internal float rate,physical,power=1;
+        internal float rate,physical,penetration,power=1;
         // Cosmetic caches only. The first frame after loading starts a fresh trail.
         internal Vector3 previous,direction;
         public void ExposeData(){
@@ -39,6 +39,7 @@ internal sealed class GuildWeaponHit
             Scribe_Values.Look(ref turret,"rrTurret");
             Scribe_Values.Look(ref remaining,"rrTurretUses");
             Scribe_Values.Look(ref physical,"rrPhysical");
+            Scribe_Values.Look(ref penetration,"rrPenetration");
             Scribe_Values.Look(ref rate,"rrRate");
             if(Scribe.mode==LoadSaveMode.PostLoadInit && rate<=0)rate=Rate(weapon);
         }
@@ -55,9 +56,13 @@ internal sealed class GuildWeaponHit
     int stamp;
     float rate;
 
+    static void FlightPen(Projectile __instance,ref float __result){
+        if(shots.TryGetValue(__instance,out var shot))__result+=shot.penetration;
+    }
     static GuildWeaponHit(){
         var h=new Harmony("rimrealms.guild.weapon");
         HarmonyMethod Hook(string name)=>new(typeof(GuildWeaponHit),name);
+        if(WeaponBonuses.NativeArmor)h.Patch(AccessTools.PropertyGetter(typeof(Projectile),"ArmorPenetration"),postfix:Hook(nameof(FlightPen)));
         h.Patch(AccessTools.DeclaredMethod(typeof(Thing),nameof(Thing.TakeDamage)),prefix:Hook(nameof(Begin)),
             postfix:Hook(nameof(Resolve)),finalizer:Hook(nameof(End)));
         void Flight(Type t){
@@ -252,6 +257,7 @@ internal sealed class GuildWeaponHit
         var gear=w.TryGetComp<GuildEnchantment>();
         bool magic=gear?.level>0 || !string.IsNullOrEmpty(gear?.effect) || MagicalDamage.IsMagicWeapon(p,w);
         shots.Add(__instance,new Shot{weapon=w,stuff=w.Stuff,effect=gear?.effect,level=gear?.level??0,
+            penetration=WeaponBonuses.ShotPen(p,w.def,__instance.def),
             attribute=WeaponBonuses.Ranged(p,w.def,__instance.def),power=WeaponBonuses.ProjectileFactor(w),
             jolt=OriginComp.JoltSource(p)?.JoltStamp(w)??0,
             physical=__instance is Bullet && p.equipment?.Primary==w?w.GetComp<WorkTune>()?.Physical??0:0,
@@ -261,7 +267,8 @@ internal sealed class GuildWeaponHit
 
     internal static void CapturePilum(Thing shot,Pawn caster){
         if(shot==null || shots.TryGetValue(shot,out _))return;
-        shots.Add(shot,new Shot{attribute=WeaponBonuses.Ranged(caster,ThingDef.Named("Pila"),shot.def)});
+        shots.Add(shot,new Shot{attribute=WeaponBonuses.Ranged(caster,ThingDef.Named("Pila"),shot.def),
+            penetration=WeaponBonuses.ShotPen(caster,ThingDef.Named("Pila"),shot.def)});
     }
     internal static bool IsPilum(Thing shot)=>shot.def.defName=="Pilum_Thrown" && shots.TryGetValue(shot,out _);
 
