@@ -1,86 +1,60 @@
-[h1]一个法师，十二秒。[/h1]
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Time-Stop.gif[/img]
-八个袭击者，一把电荷步枪。[b]时间停止[/b]结束的瞬间，所有子弹一起飞向敌人。
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/37d94d97e5a3ee08be49faf7c5929f179bad7ec5/Design/Workshop/Frontier/Welcome-ZH.gif[/img]
+战士倒在河对岸，血快流干了。牧师还能施放一次治疗，法师能为救援队开一道门。或者，你可以让法师拿起电荷步枪，施放[b]时间停止[/b]。
 
-[b]RimRealms · 地下城与空投舱[/b]让你在《环世界》里实时玩《龙与地下城》。医生隔着火线救人，矿工变成熊堵门。
-[b]13 个职业 · 无需 DLC 即可选 73 个子职 · 20 级 · 364 项法术[/b]
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] → RimWorld 1.7 → RimRealms Core · 无需 DLC · 简体中文 / English
-[url=https://youtu.be/KJo929rToOY]预告片[/url] · [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/QuickStart.zh-Hans.md]中文入门[/url] · 交流 QQ 群 177795546
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/37d94d97e5a3ee08be49faf7c5929f179bad7ec5/Design/Workshop/Showcase/Time-Stop.gif[/img]
+[b]RimRealms[/b] 把 D&D 风格的冒险带进了环世界。你不必去酒馆招募勇者，家里挖矿、做饭、种地的小人就能组成一支冒险队。打完仗，他们还得吃饭睡觉，还得有人把战利品搬回来。
 
-[h2]0.7.0 · 边境[/h2]
-从公会传送门直达战场。出发前先看敌军情报，遇到巨魔记得带火。进了金库，想好让谁开箱。箱子可能会咬人。
+[b]环世界 1.7  •  需要 Harmony  •  无需 DLC  •  简体中文 / English[/b]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]安装 Harmony[/url]  ·  [url=https://youtu.be/KJo929rToOY]预告片[/url]  ·  [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/QuickStart.zh-Hans.md]中文入门[/url]
 
-[b]从 0.6.2 升级？[/b]先备份存档，更新核心，停用旧版「族裔」和「怪物图鉴」扩展。保持原有 DLC 和 CE 配置。若游戏询问是否恢复旧列表，请保留当前列表。老存档可在「模组设置 → RimRealms → 世界与生物」开启新功能。
+[h1]第一枚公会徽章给谁？[/h1]
+给矿工，让他转职战士。给医生，让她成为能在火线上救人的牧师。也可以交给厨师，等敌人冲进菜地，他就变成一头熊。
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/37d94d97e5a3ee08be49faf7c5929f179bad7ec5/Design/Workshop/Media/bear.gif[/img]
+[b]13 个职业，73 个子职[/b]，生物科技还会解锁战地铁匠。专精一门，或把 20 个等级分配给不同职业。工作、战斗、做委托都能获得经验。固定一条子职路线查看未来能力，保存成长规划，下次招募新人就能直接套用。
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/37d94d97e5a3ee08be49faf7c5929f179bad7ec5/Design/Workshop/Showcase/Planner-ZH.gif[/img]
+[b]专长太多，怎么挑？[/b]打开独立的专长选择页，按用途筛选，查看前置条件和效果，想好再确认升级。
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/37d94d97e5a3ee08be49faf7c5929f179bad7ec5/Design/Workshop/Frontier/Feats-ZH.gif[/img]
 
-[b]上升金字塔[/b]让敌军中的职业者随队伍成长逐渐增多。己方职业者少，敌方职业者比例也会降低。快速开始可调整袭击人数，高级设置可限制敌方法术环阶或单独禁用法术。
+[h1]这场仗，想亲自指挥到哪一步？[/h1]
+一发火球可以解决一群敌人，也能把堵门的自家战士一起点着。你可以手动瞄准，逐项设置自动施放，也可以开启[b]战斗托管[/b]，决定小人能否自行走位、选敌和消耗资源。
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/37d94d97e5a3ee08be49faf7c5929f179bad7ec5/Design/Workshop/Media/fireball.gif[/img]
+看敌人头顶的等级，打开属性页检查己方秒伤和穿甲。让近战小人包抄，法师留好反应，准备打断对方的关键法术。
 
-[h2]战斗操作[/h2]
-在属性页查看秒伤和穿甲，在独立页面挑选专长，敌人头顶会显示职业等级。
-征召后打开[b]战斗物品[/b]，使用随身的药水、卷轴或神莓。
+[h1]走出围墙，接一份委托[/h1]
+在「建筑规划 → 杂项」建造[b]公会公告板[/b]。先看敌情和报酬，再从旁边的传送门出发。普通委托也可以派远行队。
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/37d94d97e5a3ee08be49faf7c5929f179bad7ec5/Design/Workshop/Frontier/Gallery-ZH/04-Contracts.jpg[/img]
+[b]巨魔过路费[/b]记得带强酸，刚倒下的巨魔可能还会爬起来。[b]双哨火线[/b]先想好怎么穿过射界。若接下[b]绿潮压境[/b]，你只有一小时布防，这次敌人会直接打到家门口。
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/37d94d97e5a3ee08be49faf7c5929f179bad7ec5/Design/Workshop/Frontier/Gallery-ZH/07-Mimic.jpg[/img]
+[b]会吃人的金库[/b]只要求击倒盗首。三个宝箱都不开，照样能回去领赏。你舍得吗？
 
-[h2]奇械师[/h2]
-[b]只有一个次元袋，六个人都想要。[/b]让研究员分析一下，原件照用。完成研究后，剩下五个交给裁缝。打开「研究 → 奥术工艺」，还能制作药水、卷轴和符文。只要技能达标，没选职业也能做。
+[h1]野外生活着什么？[/h1]
+打开「野生动物」旁的[b]怪物图鉴[/b]，查找栖息地，记录目击情况。冬狼成群出没，多头蛇的几个脑袋能分别发动攻击。
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/37d94d97e5a3ee08be49faf7c5929f179bad7ec5/Design/Workshop/Frontier/Creatures-ZH.gif[/img]
+[b]四种野生天穹龙[/b]分别喷吐火焰、寒霜、闪电或毒雾。散开站位。龙一振翅，前排可就不一定还在原地了。
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/37d94d97e5a3ee08be49faf7c5929f179bad7ec5/Design/Workshop/Frontier/Skywyrm.gif[/img]
+绕到背后？小心尾巴。
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/37d94d97e5a3ee08be49faf7c5929f179bad7ec5/Design/Workshop/Frontier/Tail.gif[/img]
+驯服天穹龙后，守卫训练解锁征召，成年后可露天飞行。攻击训练解锁吐息。点击空地指定方向，红色轮廓提示可能误伤。安装 [b]Giddy-Up[/b] 后还能在龙背上指挥。
 
-奇械师能调校工作台、服装和炮塔。生物科技解锁第 74 个子职。
+[h1]这孩子长得像谁？  •  生物科技[/h1]
+除了基准人，还有[b]十一种可遗传异种[/b]，从地精、狗头人到龙裔。着陆前先看看他们的技能特长、弱点和天赋。
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/37d94d97e5a3ee08be49faf7c5929f179bad7ec5/Design/Workshop/Frontier/Kin-ZH.gif[/img]
+开场和家族相册中的角色使用了 [b]Nals 的 Facial Animation[/b]、它的 Experimentals 扩展及 [b]UNAGI Facial Animation[/b]。这三个外观模组均为选装。
 
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/build.png[/img]
-[b]两个矿工，一套战法师预设。[/b]
-选中一人或多人 → [b]套用预设[/b] → 选择保存好的殖民地预设。
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/899a39dfe97adb9b087812a0152899192107a298/Design/Workshop/Showcase/Assign-ZH.gif[/img]
+孩子继承了父亲的鳞片，未必会喷火。混血后代能从父母双方继承基因，也能选择自己要追随的血统传统。
 
-打开[b]查看子职[/b]，点选未来特性 → [b]规划至 × 级[/b]。
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/899a39dfe97adb9b087812a0152899192107a298/Design/Workshop/Showcase/Planner-ZH.gif[/img]
-第一级免费。干活、战斗、做委托赚经验，自动升级按规划执行。
+[h1]明天还得上班[/h1]
+法术书收录了 364 项法术。治疗伤员，变出神莓，为野外过夜的人搭个小屋，或是问问路过的野兽看见了什么。
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/37d94d97e5a3ee08be49faf7c5929f179bad7ec5/Design/Workshop/Showcase/Fabricate.gif[/img]
+在工作台下单，备齐原料，施放[b]鬼斧神工[/b]。成品质量仍然取决于工匠的手艺。奇械师还可以调校工作台，让全殖民地受益。
+[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/37d94d97e5a3ee08be49faf7c5929f179bad7ec5/Design/Workshop/Media/gate.gif[/img]
+或者，给搬运工开一道[b]奥术之门[/b]，让他们少走几趟远路。
 
-[h2]冒险者公会[/h2]
-[b]堕落的勇士占据了一座废堡。[/b]牧师和游侠替他守门。你能救出囚犯吗？
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/899a39dfe97adb9b087812a0152899192107a298/Design/Workshop/Showcase/Guild-ZH.gif[/img]
-在「建筑规划 → 杂项」用 25 木材建造[b]公会公告板[/b]。普通委托默认使用传送门，也可改派远行队。留意期限，记得让幸存者按时回家。
+[h2]第一次玩？[/h2]
+• Harmony 排在核心之前。选中符合条件的殖民者，点击[b]选择职业[/b]。标准开局有一枚徽章，快速开始也可以选免费模式。
+• [b]上升金字塔[/b]让敌军中的职业者随冒险队成长逐渐增多。己方职业者少时，敌方比例也会降低。可调整袭击人数、限制法术环阶、禁用指定法术，或保留其他派系的袭击规则。
+• CE 沿用自身穿甲机制。[url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/Compatibility.zh-Hans.md]查看种族、生物与模组兼容表[/url]。
 
-在[b]地牢地图[/b]中选择宝物和路线，再把战利品带回家。
+[b]从 0.6.2 回来？[/b]怪物图鉴和族裔现已并入核心。先备份存档，更新核心，停用旧扩展，保留原有 DLC 和 CE 配置。
 
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/battle.png[/img]
-[b]枪口对着袭击者，法术留给他身后的牧师。[/b]征召施法者，右击敌人，选择「对…自动施法」。淡色箭线指向法术目标，武器攻击命令保持不变。
-
-用[b]战斗托管[/b]设置走位、选敌和资源用量。手动施法可以打断瞄准和连射。
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/899a39dfe97adb9b087812a0152899192107a298/Design/Workshop/Showcase/Psychic-Scream.gif[/img]
-[b]心灵尖啸[/b]能同时击中一群敌人。心灵创伤累积到 100% 时可能昏迷，之后会自然消退。
-
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Power-Word-Kill.gif[/img]
-[b]律令死亡[/b]看的是当前形态的活力。只剩 100 点或更少？一镰毙命。
-
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/colony.png[/img]
-[b]今晚没床睡？[/b]找两格空地施放[b]微型小屋[/b]。解除征召后右击小屋，睡着的小人就藏进了星空帐篷，家里的床位照样保留。
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/899a39dfe97adb9b087812a0152899192107a298/Design/Workshop/Gallery/09b-Tiny-Hut.jpg[/img]
-
-在工作台下单，允许使用原料。[b]鬼斧神工[/b]会收集原料并完成一个工作阶段。品质还得看工匠的手艺。
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Fabricate.gif[/img]
-
-[b]河对岸有人倒下了。[/b]打开「奥术之门」，让救援者穿过去，把伤员背回来。
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/81e9273613b5e7f27415c627b509e5d58b68e089/Design/Workshop/Media/gate.gif[/img]
-
-[h2]核心已包含[/h2]
-[b]族裔 · 需要生物科技。[/b]十一种可遗传异种，包括地精和狗头人。孩子继承了鳞片，未必会喷火。
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/81e9273613b5e7f27415c627b509e5d58b68e089/Design/Workshop/Modules/Ancestries/Gallery-ZH/03.png[/img]
-
-[b]怪物图鉴 · 无需 DLC。[/b]猎杀八种怪物，闯入宝库，或用[b]形体变化[/b]变成天穹龙。
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Shapechange.gif[/img]
-守卫训练解锁征召和成年后的飞行。攻击训练解锁吐息，点击任意方向即可瞄准，红色轮廓提示可能误伤。装有 Giddy-Up 时请通过骑手指挥坐骑。变形的殖民者不能充当坐骑。
-
-[h2]我装的其他模组呢？[/h2]
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/c753357355f61b5698f62f9d32dd7808f3363ae5/Design/Workshop/Compatibility/Faithful-Steed.gif[/img]
-5 级圣武士召唤[b]忠诚坐骑[/b]。图中的龙裔来自 Joe’s DnD Xenotypes，需要生物科技。
-
-核心自动读取其他模组的背景故事和动物属性，符合条件的动物会加入荒野变形。
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/7ea1cfd1525ed50f9d2abbc0bf4c989feefdf678/Design/Workshop/Compatibility/Ratkin-Wizard.gif[/img]
-鼠族、米莉拉、沃芬族等已适配的 [b]HAR 种族[/b]有专属能力。施法时，中世纪大修的远古巨魔也算巨人。想变成怪物？在[b]形体变化[/b]里搜 Menagerie 或 Alpha Animals。
-[url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/Compatibility.zh-Hans.md]兼容详情与已知限制[/url]
-
-[h2]常见问题[/h2]
-[b]从哪儿开始？[/b]选中小人 → 选择职业。打开「RimRealms 游戏指南」搜索「升级规划」。
-
-[b]CE？[/b]沿用 CE 的穿甲机制，隐藏部分武器和背包调校选项。
-[b]VEF？[/b]可选，排在核心前面。
-[b]想保留其他派系的袭击规则？[/b]在快速开始中选择不改动原版和其他模组的袭击。
-
-[url=https://steamcommunity.com/sharedfiles/filedetails/discussions/3860218979]问题反馈[/url] · [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Design/Workshop/Showcase/Credits.md]制作与版权声明[/url]
+[url=https://github.com/UwU-epic-OwO/RimRealms/releases/tag/v0.7.0]完整更新日志[/url]  ·  [url=https://steamcommunity.com/sharedfiles/filedetails/discussions/3860218979]反馈问题[/url]  ·  [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Design/Workshop/Showcase/Credits.md]制作与实机演示说明[/url]

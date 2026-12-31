@@ -1,22 +1,67 @@
-RimRealms 0.7.0 · The Frontier
+[h1]RimRealms 0.7.0 · The Frontier[/h1]
 
-Upgrade from 0.6.2
-• Back up your colony. Update Core and disable the old Ancestries and Bestiary gameplay packs before loading. Keep the current mod list if RimWorld offers to restore the old one. Keep the same DLC and Combat Extended setup.
-• New installs need only Harmony and RimRealms Core on RimWorld 1.7. The two former add-ons now contain compatibility notices only. All three downloads have changed.
-• Existing colonies retain their feature choices. To enable new encounters or ancestry powers, open Mod settings → RimRealms → World & creatures. In a new colony, review Quick Start before landing.
+Build a party, read the guild’s scouting report and take a portal to your first hunt. This release brings the Bestiary and Ancestries into Core, adds new factions and changes how adventurers fight on both sides of a raid.
 
-Beyond the colony
-• Take a guild portal straight to a fight. Search a vault for mimics, fight a troll at a bridge or assault an outdoor camp. Inspect the enemy roster and objective before accepting. Regular contracts default to Portal. You can still choose Caravan.
-• New factions field mixed parties with equipment suited to their roles. Rising Pyramid gradually introduces classed raiders and keeps high-level opponents rare. Smaller adventuring parties get a lower classed share.
-• Adjust Raid size, limit enemy spells from cantrips through rank 9 or ban individual spells. You can leave vanilla and other mods’ raids unchanged.
+[h2]Installation and existing colonies[/h2]
 
-Creatures and ancestry
-• Core includes the Bestiary, eight monsters and four wild skywyrm variants without DLC. Elite and boss encounters have visible ranks. Trolls recover from otherwise fatal wounds unless fire, acid or brain destruction finishes them.
-• Train Guard to draft a skywyrm and fly as an adult. Train Attack for breath and nearby defense. Aim at any tile to set direction. Red warns of friendly fire. With Giddy-Up, give orders through the rider. Transformed colonists cannot be ridden.
-• Biotech adds eleven inheritable xenotypes, including goblins and kobolds. New art, lineage powers and ancestry settings broaden the range of allies and enemies. Existing xenotypes and custom races keep their identities.
+• [b]New players[/b] need Harmony and RimRealms Core for RimWorld 1.7. The Bestiary works without DLC. Biotech unlocks eleven inheritable xenotypes and the Battle Smith subclass.
+• [b]Upgrading from 0.6.2[/b] — Back up first. Update Core and disable both old gameplay packs. Keep the current mod list if asked to restore the old one. Preserve the colony’s DLC and Combat Extended configuration.
+• [b]Existing worlds[/b] retain their feature choices. Enable new encounters or lineage powers in Mod settings → RimRealms → World & creatures. New factions are not inserted into established worlds.
+• All three downloads changed. The Ancestries and Bestiary ZIPs now preserve legacy package IDs and migration messages only. A fresh install needs just the Core ZIP.
 
-Combat and fixes
-• Inspect melee DPS, penetration and individual weapon bonuses in Attributes. Flat damage is added before multipliers. Combat Extended keeps its own penetration model.
-• Delegation uses its own movement, targeting and resource settings. Melee fighters seek open positions around a target. Counterspell can interrupt an enemy while its user is casting.
-• Browse feats on a dedicated page. Class levels appear above opponents and drafted colonists.
-• Animal Friendship and Speak with Animals can select eligible wild beasts by tile. After casting Speak with Animals, use Ask an animal. Creature attacks have Simplified Chinese labels.
+[h2]Adventures beyond the colony[/h2]
+
+[h3]The notice board[/h3]
+
+• Read the objective, enemy composition, deployment and strongest specialist caster before accepting. Acceptance locks the initial roster. Storyteller threat affects the encounter budget. Upgrading the party’s equipment does not raise that budget.
+• Regular contracts start on Portal. Choose Caravan before accepting for an overland trip. Your choice survives a reload. Frontier sites use portals, while Green Tide comes to your home map.
+• Fighting local defenders at expedition sites costs no goodwill with neutral or friendly factions. Check the return notice before leaving. Optional rescues, loot and trap controls are separate from the main objective.
+
+[h3]Where the portal leads[/h3]
+
+• [b]Goblin nest, Kobold vault and Warlord’s fort[/b] — Clear a path to the objective. Veteran variants include a greenskin muster with wargs, a dragon cult and a war council. At the council, downing the commander is enough.
+• [b]Splintered Apiary[/b] — Track an owlbear at an outdoor apiary. [b]Bridge Toll[/b] puts one elite troll between you and the far bank.
+• [b]Two Gunposts[/b] — Approach a defended firing line across open ground. Look for cover before closing in.
+• [b]The Hungry Vault[/b] — Defeat the thieves’ leader. The three chests are optional. One is a mimic that offers the same Open command as a real chest.
+• [b]Green Tide[/b] — Prepare your colony before accepting. A warband arrives one in-game hour later.
+
+[h2]Factions and raids[/h2]
+
+[h3]Rising Pyramid[/h3]
+
+• Four RimRealms organizations have their own ancestry weights. New opponents draw equipment from suitable weapons and apparel available to their faction and role. Supported modded equipment can enter the selection.
+• As your party grows, eligible raids contain more classed fighters. Most are low level. High-level specialists remain rare, with no guaranteed leader. The average of up to three highest eligible classed defenders present guides progression.
+• With zero or one eligible classed defender, the target share is halved. Two get two thirds, three get five sixths and four or more get the full share.
+• [b]Raid size[/b] trades numbers for training. Move left for fewer enemies as levels rise. At the far right, only bodies and ancestry consume points.
+• [b]Advanced raids[/b] lets you weight classes, set the enemy spell ceiling from 0 to 9 and ban individual spells. Zero allows only cantrips. Restrictions cover upcasts.
+• Choose [b]Leave vanilla and other mods’ raids unchanged[/b] in Quick Start to keep these raid adjustments exclusive to RimRealms factions. Visitors and traders have separate rules.
+
+[h2]Creatures and family lines[/h2]
+
+[h3]The Bestiary[/h3]
+
+• The journal records owlbears, winter wolves, basilisks, trolls, hydras, mimics, gelatinous cubes and displacer beasts. Find habitat hints beside Wildlife. Elite and boss ranks have visible markers.
+• Hydras strike with individual heads. Trolls can recover after apparently lethal injuries. Fire, acid or destruction of the brain can finish them.
+• Four wild skywyrm variants breathe fire, frost, lightning or poison. Adult scales provide natural armor. Dragons resist their own element and can use wing beats, tail sweeps and short flights to escape a surround.
+
+[h3]Training a skywyrm[/h3]
+
+• Guard unlocks drafting and outdoor flight for adults. Attack unlocks breath and nearby defense. Check wing, jaw and breath sac injuries if commands are unavailable.
+• Aim at a tile to set direction. Manual breath can hit allies and neutral creatures. A red outline warns of possible friendly fire. Automatic breath avoids unsafe directions.
+• With Giddy-Up, draft the rider and issue orders through them. Allow delegated movement for automatic pursuit flights. A transformed colonist cannot be ridden.
+
+[h3]Biotech ancestry and art[/h3]
+
+• Goblins and kobolds join the nine existing RimRealms xenotypes. Revised genes give families distinct skills, weaknesses and metabolic needs. Vanilla non-Baseliner xenotypes keep their genes and gain a passive trait and an active ability.
+• Updated heads, ears, horns, tails, hair and beards distinguish families and dragon lineages. Artwork includes creature and gene icons plus layers for supported facial animation setups.
+• Adjust ancestry frequency in Quick Start. Outside RimRealms factions, eligible new adult Baseliners can change. Existing xenotypes and custom races keep their identities. The classed-pawn ancestry option retains a small human chance.
+
+[h2]Character building and combat[/h2]
+
+• [b]Starting a class[/b] — Standard starts with one Guild Badge. Choose Free in Quick Start to waive the cost. Characters become eligible at the adult clothing stage, normally age 13 for humans.
+• [b]Feat browser[/b] — Search and filter feats on a dedicated page, inspect requirements and preview the selection before confirming a level.
+• [b]Read the battlefield[/b] — Color-coded levels appear above classed opponents and visitors. Player colonists show theirs while drafted. The Attributes page shows melee DPS, armor penetration and applicable weapon bonuses, including natural attacks.
+• [b]Damage and armor[/b] — Flat bonuses apply before multipliers. Each relevant modifier point above baseline grants 10 percentage points of physical penetration. Guns use Dexterity. Spells and explosions are excluded. CE retains its own sharp and blunt penetration values.
+• [b]Delegation[/b] — Movement, targeting and resource policies operate independently of automatic casting. Melee fighters seek open positions around a target. Delegated pawns and enemies can use Counterspell during their own casts.
+• [b]Animal spells[/b] — Select eligible wild animals directly or by tile for Animal Friendship and Speak with Animals. After casting the latter, use Ask an animal. Tame animals remain valid conversation partners.
+• [b]Simplified Chinese[/b] — Updated attack names, including inherited skywyrm and spirit wolf attacks. Both in-game guides now explain travel defaults, penetration and breath targeting.

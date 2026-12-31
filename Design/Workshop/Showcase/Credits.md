@@ -1,10 +1,16 @@
 # RimRealms credits · 制作与致谢
 
+The Frontier gallery uses the 0.7 game renderer, RimRealms creature sprites and illustrated layouts. The opening cast and family album use [NL] Facial Animation, Experimentals and UNAGI Facial Animation. The twelve portraits show a Baseliner and eleven Biotech xenotypes with hand-picked hairstyles, builds and clothing. The creature poses and rank comparisons are staged. The skywyrm clips show an actual test fight against four level 10 Fighters. Earlier spell and colony clips are retained to demonstrate those abilities. The gallery headings and decorative frames are presentation graphics.
+
+边境图库使用 0.7 游戏内渲染、RimRealms 生物贴图和插图排版。开场和家族相册使用了 [NL] Facial Animation、Experimentals 和 UNAGI Facial Animation。基准人和十一种生物科技异种的发型、体型及服饰均为手工搭配。生物姿势与阶级对比采用摆拍，天穹龙动图来自四名 10 级战士的实机测试。部分法术与殖民地演示沿用早期录制的片段。图库标题和装饰边框仅用于展示。
+
 The trailer and showcase feature gameplay staged in a RimWorld test colony. These appearance mods are optional.
 
 预告片和动图来自测试殖民地的实机录制。以下外观模组均为选装。
 
 - [Facial Animation](https://steamcommunity.com/sharedfiles/filedetails/?id=1635901197) by Nals
+- [Facial Animation – Experimentals](https://steamcommunity.com/sharedfiles/filedetails/?id=2581693737) by Nals
+- [UNAGI Facial Animation](https://steamcommunity.com/sharedfiles/filedetails/?id=3268178647) by UNAGI
 - [Pumpkin Hairstyles](https://steamcommunity.com/sharedfiles/filedetails/?id=3783859385) by Pumpkinlass
 - [Show Me Your Hands](https://steamcommunity.com/sharedfiles/filedetails/?id=2475965842) by Mlie
 

@@ -6,9 +6,11 @@ The [English patch notes](Showcase/PatchNotes-English.txt) and [Simplified Chine
 
 Run `python Design/Workshop/Showcase/preview.py` at the repository root. Open the printed HTML path, select a description or patch notes in either language and use **Copy BBCode** to copy just that field. Append `?notes&zh` to open the Chinese patch notes directly. **Mobile** switches to a narrow layout. The preview approximates Steam. The script checks UTF-8 size with Windows newlines, BBCode nesting, local assets and matching image order.
 
-Use the preview’s gallery links to open the full-size files. [Gallery](Gallery/) contains the English set. For Chinese, substitute all six same-name shots in [Gallery-ZH](Gallery-ZH/). [Extras/Legacy](Extras/Legacy/) contains superseded UI shots. Keep source drafts, preview tools and gallery files outside the player packages.
+For 0.7 run `python Design/Workshop/Showcase/preview.py --kit`. Extract `Tests/Profile/WorkshopReview/RimRealms-Workshop-0.7.0.zip` and open Preview.html. The two galleries each contain 22 numbered images in the recommended order. Use one set, or pick individual images for a shared Steam gallery. The new [Frontier artwork](Frontier/) uses current portraits, creatures and gameplay. The older Gallery and Gallery-ZH directories supply selected spell, planner and colony scenes. Keep the animated Workshop item thumbnail separate from the in-page Welcome GIF.
 
-Open the [module preview](Modules/index.html) locally for Ancestries and Bestiary. See the [module asset notes](Modules/README.md) for gallery order and credits.
+Edit the Markdown notes in [English](Showcase/PatchNotes-English.md) and [Simplified Chinese](Showcase/PatchNotes-ChineseSimplified.md) alongside the matching Steam BBCode files. The preview checks that headings, bold text and bullet content agree.
+
+[Former module listings](Modules/README.md) now carry short migration notices. Their older galleries are historical references.
 
 ## Artwork
 
