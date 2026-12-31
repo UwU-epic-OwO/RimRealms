@@ -29,7 +29,7 @@ public sealed partial class OriginComp
         lastWound=__0.Def.defName;
         if((TypedResistance.Family(__0.Def)&DamageFamily.Fire)!=0)fireHits++;
     }
-    static void CheckBreath(Pawn __0,Pawn __1){
+    static void CheckBreath(Pawn __0){
         if(__0!=trackedDragon)return;
         NoteMotion(__0.def.defName==SkywyrmComp.Race?54:50);
         breathEnd=poseEnd;
@@ -166,14 +166,16 @@ public sealed partial class OriginComp
                 var beast=PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind,forceGenerateNewPawn:true,
                     fixedBiologicalAge:kind.RaceProps.lifeStageAges.Last().minAge+1));
                 if(beast is SummonedPawn)throw new Exception("Bound summon requires an owner "+row);
-                beast.SetFactionDirect(faction);
+                bool wildlife=record && GenCommandLine.CommandLineArgPassed("rrwildfilm");
+                if(!wildlife)beast.SetFactionDirect(faction);
                 GenSpawn.Spawn(beast,center+new IntVec3(6,0,0),map);
                 var monster=beast.GetComp<MonsterCombat>();
                 monster.rank=variant=="boss"?MonsterRank.Boss:variant=="elite"?MonsterRank.Elite:MonsterRank.Ordinary;
                 GuildUndead.Provision(beast);
                 if(GenCommandLine.CommandLineArgPassed("rrdragon") && seed==801 && a[0]=="WildSkywyrm")
                     log($"Dragon {variant} {beast.GetStatValue(StatDefOf.ArmorRating_Sharp):F4} {beast.GetStatValue(StatDefOf.ArmorRating_Blunt):F4} {beast.GetStatValue(StatDefOf.ArmorRating_Heat):F4}");
-                LordMaker.MakeNewLord(faction,new LordJob_AssaultColony(faction,false,false,false,false,false),map,new[]{beast});
+                if(wildlife)beast.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent,forceWake:true);
+                else LordMaker.MakeNewLord(faction,new LordJob_AssaultColony(faction,false,false,false,false,false),map,new[]{beast});
                 var c=beast.GetComp<OriginComp>();
                 var b=c?.Read();
                 if(!Up(beast) || !beast.HostileTo(team[0]))throw new Exception("Bad spawn "+row);
