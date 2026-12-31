@@ -155,3 +155,7 @@ Gear probes can accidentally change the starting loadout of later fixtures. Isol
 ### Reactions during a cast
 
 Run -rimdndclass -rrcooldowns and -rimdndclass -rrraidmagic. Keep the primary stance, target, release time and last reserved slot intact. Recheck Shield, changed incoming casts, hostile tier limits and delegated policy at release. A line 18 cells away is already at Counterspell range, so even one cell of lateral offset can hide a working reaction. Mirror at 14 cells and reverse initiative before diagnosing a controller difference. Guide maintainers should cover the shared reaction during warmup in Delegate. No extra command is required.
+
+### Rising Pyramid
+
+Run -rrfrontier -rrpyramid -rrcurve for share endpoints, party width and adjacent roster changes. Run -rrfrontier -rrpyramid -rrsmall -rrseed93 with and without -rrpeak. Continuous incident sweeps can reuse protected world pawns. Compare fresh arrivals and log exclusions before treating underspend as a pricing bug. Repeat -rrfrontier -rrcomposition to protect fixed-share, fixed-level and zero-cost behavior. Guide maintainers should show the Quick Start toggle, party-size relief and independent fixed-level control.

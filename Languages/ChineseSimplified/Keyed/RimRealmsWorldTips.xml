@@ -7,8 +7,8 @@
   <RRSlaveClasses>允许殖民地奴隶拥有职业</RRSlaveClasses>
   <RRHelp_slaveClasses>殖民地奴隶可保留或选择职业并获得经验。关闭后，现有奴隶、读档时的奴隶和新收的奴隶都会永久失去职业。囚犯和招募为自由殖民者的角色不受影响。</RRHelp_slaveClasses>
   <RRSlaveClassRemoval>确定移除殖民地奴隶的职业吗？他们将失去等级、经验、职业选择及职业带来的属性提升。重新开启后可以重新选择职业，但无法恢复已失去的进度。</RRSlaveClassRemoval>
-  <RRHelp_raidShare>仅影响普通袭击中符合条件的新兵。人数取整，自动等级允许小幅降级以保留人数。固定等级时优先减少人数。仍无法负担时可保留原队伍。任务和匪徒营地不受影响。</RRHelp_raidShare>
-  <RRHelp_enemyLevelPercent>在读取殖民地有职业成年人后，调整敌方冒险者瞄准的等级。“较低”“同级”“老练”“精英”分别将该目标调整为75%、100%、125%、150%，四舍五入到最近等级并限制在1–20级。袭击预算仍要支付每个等级的费用，因此点数紧张时更高目标可能意味着人数更少或实际等级更低。</RRHelp_enemyLevelPercent>
+  <RRHelp_raidShare>上升金字塔取可参战的职业者中等级最高的三人（不足三人取现有人数），按平均等级折算。职业者比例从上限的十分之一逐渐升至上限。关闭后使用固定比例。只统计普通袭击中的合格新兵，预算不足时可能减员。任务与营地另算。</RRHelp_raidShare>
+  <RRHelp_enemyLevelPercent>最高等级决定自动等级上限，主力前三人的平均等级决定上升金字塔的职业者比例。两者分别按此系数折算，四舍五入并限制在 1 至 20 级。固定等级和固定比例分别覆盖对应规则。</RRHelp_enemyLevelPercent>
   <RRHelp_enemyAbilityActivity>从容、标准（默认）、激进影响敌方冒险者的决策频率和使用反应的时机。普通施法后分别等待 1.5 / 0.25 / 0.1 秒，大范围攻击后分别等待 5 / 1.5 / 0.5 秒。反应另有共享冷却。已准备法师护甲的敌人可以在抵达前按正常消耗施放。此设置不改变殖民者的自动施法、法术位、施法时间或冷却时间。</RRHelp_enemyAbilityActivity>
   <RRHelp_enemySpellCap>上限为 0 至 9 环。0 环仅允许戏法。禁用法术在任何环级都不可用。玩家和友方公会成员不受影响。</RRHelp_enemySpellCap>
   <RR_EnemyActivityMeasured>从容</RR_EnemyActivityMeasured>

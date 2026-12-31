@@ -16,14 +16,18 @@ internal sealed partial class RulesPanel
             value=Mathf.RoundToInt(Widgets.HorizontalSlider(new Rect(x,row+6,w-x-88,24),value,0,max));
             Widgets.Label(new Rect(w-72,row+4,68,30),value+(max==9?"":"%"));
             if(key!="ClassPrice")TooltipHandler.TipRegion(new Rect(10,row,x-14,30),
-                (key=="Enemies"?"RRHelp_raidShare":"RRHelp_enemySpellCap").Translate());
+                (key=="SpellLimit"?"RRHelp_enemySpellCap":"RRHelp_raidShare").Translate());
             row+=36;
         }
-        Slider("Enemies",ref o.raidShare,100);
+        Widgets.CheckboxLabeled(new Rect(10,row,w-24,32),T("RisingPyramid"),ref o.risingPyramid);
+        row+=36;
+        Slider(o.risingPyramid?"RaidLimit":"Enemies",ref o.raidShare,100);
         Slider("ClassPrice",ref o.classCostPercent,200);
         Slider("SpellLimit",ref o.enemySpellCap,9);
-        int example=(o.raidShare*20+50)/100;
-        string hint="RR_RaidExample".Translate(example)+"  "+T("RaidHint");
+        int Percent(int level)=>(int)Math.Round(o.raidShare*RaidDistribution.Growth(level),MidpointRounding.AwayFromZero);
+        string example=o.risingPyramid?"RR_RisingExample".Translate(Percent(1),Percent(10),Percent(20)):
+            "RR_RaidExample".Translate((o.raidShare*20+50)/100);
+        string hint=example+"  "+T("RaidHint");
         float h=Text.CalcHeight(hint,w-24)+6;
         Widgets.Label(new Rect(10,row,w-24,h),hint);
         row+=h;

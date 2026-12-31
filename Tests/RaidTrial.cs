@@ -21,6 +21,17 @@ internal partial struct RaidPremium
 // equipment and Lord, then stage both sides on the same open range.
 public sealed partial class OriginComp
 {
+    internal static float TrialSpend(IEnumerable<Pawn> side,bool duel=false){
+        var premium=new RaidPremium();
+        float total=0;
+        foreach(var p in side){
+            float power=duel?100:p.kindDef.combatPower*(p.genes?.Xenotype?.combatPowerFactor??1f);
+            total+=power;
+            var c=p.GetComp<OriginComp>();
+            if(c.Active)premium.Add(power,c.Build.Level,c.Build.ClassAt(1),c.IssuedGearPoints);
+        }
+        return total+premium.Total(1);
+    }
     static Dictionary<Pawn,float> originalKit;
     static HashSet<Thing> originalItems;
     static int fitCalls,alreadyClosed,spawnedOnFit;
@@ -105,7 +116,8 @@ public sealed partial class OriginComp
         if(faction==null)throw new InvalidOperationException("Missing supplier "+factionId);
         if(!faction.HostileTo(Faction.OfPlayer))faction.TryAffectGoodwillWith(Faction.OfPlayer,-200,false,false);
         var rules=RimDndMod.Settings;
-        rules.raidShare=mode switch{"ordinary"=>0,"mixed"=>20,"full" or "casters" or "wizards" or "melee" or "rifles"=>100,
+        rules.risingPyramid=mode=="rising";
+        rules.raidShare=mode switch{"rising"=>100,"ordinary"=>0,"mixed"=>20,"full" or "casters" or "wizards" or "melee" or "rifles"=>100,
             _=>throw new ArgumentException(mode)};
         rules.raidWeights.Clear();
         if(mode is "casters" or "wizards" or "melee" or "rifles")foreach(var path in AdventurerParty.Paths)
@@ -123,11 +135,16 @@ public sealed partial class OriginComp
         Current.Game.GetComponent<SetupControls>().nativeLineages=population=="fantasy";
         if(population=="fantasy" && !SetupControls.NativeLineages)throw new InvalidOperationException("Missing ancestry content");
         var center=PrepareCombatField(map);
-        Caster.DeSpawn();
+        bool benchmark=formation=="benchmark";
+        var trialParty=benchmark?TrialParty(map,Caster):null;
+        if(benchmark){
+            foreach(var guard in trialParty)guard.GetComp<OriginComp>().SetTrialLevel(level);
+            Find.TickManager.DebugSetTicksGame(GenTicks.TicksGame+seed);
+        }else Caster.DeSpawn();
         var defenders=new List<Pawn>();
         Rand.PushState(duel?seed^731:731);
         try{
-            bool squad=formation is "open" or "cover" or "bows" or "marine" or "party";
+            bool squad=benchmark || formation is "open" or "cover" or "bows" or "marine" or "party";
             var roles=new[]{C.Fighter,C.Ranger,C.Cleric,C.Wizard};
             int count=duel?(many?2:lowCount):squad?8:4;
             for(int i=0;i<count;i++){
@@ -233,6 +250,11 @@ public sealed partial class OriginComp
             finally{Rand.PopState();}
             var attackers=map.mapPawns.SpawnedPawnsInFaction(faction).ToList();
             if(!success || attackers.Count==0)throw new InvalidOperationException("No raid generated for "+string.Join(",",args));
+            if(benchmark){
+                var profile=RaidLevels.For(map);
+                if(profile.party!=level || profile.defenders!=4)throw new Exception("Unexpected party");
+                foreach(var guard in trialParty)guard.DeSpawn();
+            }
             var cells=CellRect.CenteredOn(center+IntVec3.East*9,13,15).OrderBy(c=>c.DistanceToSquared(center+IntVec3.East*9)).ToArray();
             if(attackers.Count>cells.Length)throw new InvalidOperationException("Trial field too small");
             var kits=new Dictionary<Pawn,List<Thing>>();
@@ -284,21 +306,10 @@ public sealed partial class OriginComp
             float gearPoints=team.Sum(c=>RaidLevels.GearCost(c.Build.Level));
             float issued=kits.Values.SelectMany(k=>k).Sum(TrialValue);
             bool Up(Pawn p)=>p.Spawned && !p.Dead && !p.Downed && !p.IsPrisoner;
-            float Spend(List<Pawn> side){
-                var premium=new RaidPremium();
-                float total=0;
-                foreach(var p in side){
-                    float power=duel?100:p.kindDef.combatPower*(p.genes?.Xenotype?.combatPowerFactor??1f);
-                    total+=power;
-                    var c=p.GetComp<OriginComp>();
-                    if(c.Active)premium.Add(power,c.Build.Level,c.Build.ClassAt(1),c.IssuedGearPoints);
-                }
-                return total+premium.Total(1);
-            }
-            float spent=Spend(attackers),guardCost=duel?Spend(defenders):0;
-            if(!duel && points>=6000 && rules.raidShare==100 && factionId=="Pirate" && team.Length==0)
+            float spent=TrialSpend(attackers,duel),guardCost=duel?TrialSpend(defenders,true):0;
+            if(!duel && points>=6000 && !rules.risingPyramid && rules.raidShare==100 && factionId=="Pirate" && team.Length==0)
                 throw new InvalidOperationException("Paid roster lost every specialist");
-            if(!duel && policy.StartsWith("auto") && team.Any(c=>c.Build.Level>RaidLevels.For(map).ceiling))
+            if(!duel && policy.StartsWith("auto") && team.Any(c=>c.Build.Level>(benchmark?level:RaidLevels.For(map).ceiling)))
                 throw new InvalidOperationException("Above defender ceiling");
             if(!duel && spent>incident.points+.01f && team.Length>0)throw new InvalidOperationException("Above budget "+spent);
             if(duel && (team.Length!=attackers.Count || team.Any(c=>c.Build.Level!=level)))

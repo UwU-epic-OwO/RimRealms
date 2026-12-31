@@ -19,7 +19,12 @@ public sealed partial class FrontierChecks : GameComponent
         if(!GenCommandLine.CommandLineArgPassed("rrfrontier") || Current.ProgramState!=ProgramState.Playing)return;
         Find.TickManager.Pause();
         try{
-            if(GenCommandLine.CommandLineArgPassed("rrbrains")){
+            if(GenCommandLine.CommandLineArgPassed("rrpyramid")){
+                if(frame==11){
+                    if(GenCommandLine.CommandLineArgPassed("rrcurve"))PyramidCurve();
+                    else Pyramid();
+                }
+            }else if(GenCommandLine.CommandLineArgPassed("rrbrains")){
                 if(frame==11)OriginComp.CheckCombatBrains(Check,LogLine);
             }else if(GenCommandLine.CommandLineArgPassed("rrfolk")){FolkChecks(++frame);return;}
             else if(GenCommandLine.CommandLineArgPassed("rrlevels")){PreviewLevels(++frame);return;}
@@ -140,12 +145,12 @@ public sealed partial class FrontierChecks : GameComponent
         Check(!rules.balance.badges && !SetupControls.BodyHealth && !SetupControls.HazardsEnabled,"Released colony rules");
         Check(!Find.FactionManager.AllFactionsListForReading.Any(f=>AncestryGeneration.Community(f)!=null),"No factions injected");
         if(GenCommandLine.CommandLineArgPassed("rimdndreload")){
-            Check(rules.raidShare==97 && rules.classCostPercent==0 && rules.fixedRaidLevel==20 &&
+            Check(!rules.risingPyramid && rules.raidShare==97 && rules.classCostPercent==0 && rules.fixedRaidLevel==20 &&
                 rules.bannedSpells.SetEquals(new[]{"meteorSwarm"}) && rules.enemySpellCap==5 &&
                 rules.excludedFactions.Contains("Pirate") && rules.Weight(C.Cleric)==0,"Colony policy round trip");
             return;
         }
-        rules.raidShare=97;rules.classCostPercent=0;rules.fixedRaidLevel=20;
+        rules.risingPyramid=false;rules.raidShare=97;rules.classCostPercent=0;rules.fixedRaidLevel=20;
         rules.bannedSpells.Add("meteorSwarm");rules.enemySpellCap=5;
         rules.raidWeights["Cleric"]=0;rules.excludedFactions.Add("Pirate");
         GameDataSaveLoader.SaveGame("Updated");
@@ -202,6 +207,7 @@ public sealed partial class FrontierChecks : GameComponent
         rules.bannedSpells.Clear();
         Check(RaidPremium.Fits(1520,1450,1500,true) && !RaidPremium.Fits(1520,1450,1500,false) &&
             !RaidPremium.Fits(1660,1450,1500,true) && !RaidPremium.Fits(1520,1510,1500,true),"Near miss bounds");
+        rules.risingPyramid=false;
         rules.fixedRaidLevel=20;
         rules.adventurerAncestries=false;
         rules.bannedSpells.Add("meteorSwarm");

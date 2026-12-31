@@ -33,6 +33,9 @@
   <RR_OtherRate>其他远程武器</RR_OtherRate>
   <RR_SpeedNote>各类武器享受瞄准与攻击间隔缩减的比例。</RR_SpeedNote>
   <RR_WorldMode>属性效果</RR_WorldMode>
+  <RR_RisingPyramid>上升金字塔</RR_RisingPyramid>
+  <RR_RaidLimit>职业者比例上限</RR_RaidLimit>
+  <RR_RisingExample>主力折算等级为 1、10、20 时，职业者目标比例为 {0}%、{1}%、{2}%。己方职业者只有 1、2、3 人时，再乘以 50%、67%、83%。关闭后改用固定比例。</RR_RisingExample>
   <RR_Enemies>袭击者中的职业者比例</RR_Enemies>
   <RR_Power>敌人等级</RR_Power>
   <RR_Aggression>敌人技能使用</RR_Aggression>

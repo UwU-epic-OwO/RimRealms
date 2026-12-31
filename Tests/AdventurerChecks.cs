@@ -88,6 +88,8 @@ public sealed partial class OriginComp
             var generate=AccessTools.Method(typeof(IncidentWorker_Raid),"TryGenerateRaidInfo");
             var rules=RimDndMod.Settings;
             int saved=rules.raidShare;
+            bool rising=rules.risingPyramid;
+            rules.risingPyramid=false;
             int rejected=0,unexpected=0,ordinary=0,total=0,errors=0;
             bool control=GenCommandLine.CommandLineArgPassed("rrraidbaseline");
             try{
@@ -141,7 +143,7 @@ public sealed partial class OriginComp
             }finally{
                 observer.Unpatch(group,HarmonyPatchType.Postfix,observer.Id);
                 observer.Unpatch(generate,HarmonyPatchType.Postfix,observer.Id);
-                rules.raidShare=saved;
+                rules.raidShare=saved;rules.risingPyramid=rising;
                 incident=null;
             }
         }

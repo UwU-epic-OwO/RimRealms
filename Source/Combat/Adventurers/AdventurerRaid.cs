@@ -8,6 +8,55 @@ using Verse;
 
 namespace RimDND;
 
+// Reserve a standard roster before applying small-party relief. Otherwise
+// points saved on training buy extra shooters against the smallest parties.
+internal readonly struct RaidDistribution
+{
+    internal readonly RaidLevels levels;
+    readonly double share,width,offset;
+    readonly float scale;
+    readonly bool adaptive;
+    internal static double Growth(int level)=>.1+.9*(level-1)/19;
+    internal static double Width(int count)=>(Math.Clamp(count,1,4)+2)/6d;
+    internal RaidDistribution(RaidLevels defenders,Options rules,float roll){
+        levels=rules.fixedRaidLevel==0?defenders:new RaidLevels(new[]{rules.fixedRaidLevel});
+        scale=rules.classCostPercent/100f;
+        adaptive=rules.fixedRaidLevel==0;
+        share=rules.raidShare/100d*(rules.risingPyramid?Growth(defenders.party):1);
+        width=rules.risingPyramid?Width(defenders.defenders):1;
+        offset=Math.Min(.99999994f,roll);
+    }
+    internal int Reserved(int seats)=>(int)Math.Floor(seats*share+offset);
+    internal int Delivered(int seats)=>(int)Math.Floor(seats*share*width+offset);
+
+    // Both the native body cost and training bill grow with the prefix.
+    // Stop at the first overflow. Only lower draws if no legal prefix fits.
+    internal int Fit(float[] costs,float protectedCost,List<(PathClass path,int rank)> orders,float budget){
+        for(int drop=0;drop<(adaptive?levels.ceiling:1);drop++){
+            float bodies=protectedCost;
+            var target=new RaidPremium();
+            var floor=new RaidPremium();
+            int best=0,charged=0;
+            for(int count=1;count<=costs.Length;count++){
+                bodies+=costs[count-1];
+                int wanted=Reserved(count);
+                if(wanted==0)continue;
+                if(charged<wanted){
+                    var (path,rank)=orders[charged];
+                    int level=Math.Max(1,rank-drop);
+                    target.Add(costs[charged],level,path);
+                    floor.Add(costs[charged],RaidPremium.Floor(level,adaptive),path);
+                    charged++;
+                }
+                if(!RaidPremium.Fits(bodies+target.Total(scale),bodies+floor.Total(scale),budget,adaptive))break;
+                best=count;
+            }
+            if(best>0)return best;
+        }
+        return costs.Length;
+    }
+}
+
 // Only the vanilla enemy incident's combat group is eligible. Never modify the
 // global pawn generator, quest pawns, allied reinforcements or faction rosters.
 [StaticConstructorOnStartup]
@@ -19,10 +68,9 @@ static class AdventurerRaid
         internal PawnGroupMakerParms group;
         internal readonly HashSet<Pawn> fresh=new();
         internal readonly HashSet<OriginComp> deferred=new();
-        internal float rounding;
+        internal RaidDistribution distribution;
         internal List<(PathClass path,int rank)> orders;
-        internal RaidLevels levels;
-        internal int share;
+        internal RaidLevels defenders;
     }
     [ThreadStatic] static Scope current;
 
@@ -41,11 +89,10 @@ static class AdventurerRaid
 
     static void Begin(IncidentWorker_Raid __instance,IncidentParms __0,bool __2,out Scope __state){
         __state=current;
-        int share=RimDndMod.Settings?.raidShare??0;
-        current=!__2 && __instance is IncidentWorker_RaidEnemy && share>0 &&
+        current=!__2 && __instance is IncidentWorker_RaidEnemy && RimDndMod.Settings?.raidShare>0 &&
             __0.quest==null && __0.questScriptDef==null && __0.questTag.NullOrEmpty() &&
             __0.pawnKind==null && !__0.raidForceOneDowned
-            ?new Scope{raid=__0,share=share}:null;
+            ?new Scope{raid=__0}:null;
     }
     // Edge arrivals can spawn before TryGenerateRaidInfo returns its roster.
     // Only that incident owns the first fit of its newly generated pawns.
@@ -68,10 +115,8 @@ static class AdventurerRaid
             __result.forceOneDowned || __1.raidAgeRestriction!=null || __1.target is not Map map ||
             __result.faction?.def.humanlikeFaction!=true || !__result.faction.HostileTo(Faction.OfPlayer))return;
         current.group=__result;
-        int level=RimDndMod.Settings.fixedRaidLevel;
-        current.levels=level==0?RaidLevels.For(map):new RaidLevels(new[]{level});
+        current.defenders=RaidLevels.For(map);
     }
-    static int Wanted(int seats)=>(int)Math.Floor(seats*current.share/100d+current.rounding);
     static bool Ordinary(PawnKindDef kind)=>!kind.factionLeader && kind.race.race.Humanlike &&
         (kind.pawnGroupDevelopmentStage??DevelopmentalStage.Adult)==DevelopmentalStage.Adult;
 
@@ -86,46 +131,20 @@ static class AdventurerRaid
         if(native.Count==0 || !AdventurerParty.Paths.Any(p=>rules.Weight(p)>0))return;
         Rand.PushState(Gen.HashCombineInt(GenTicks.TicksGame,__2.faction.loadID));
         try{
-            current.rounding=Math.Min(.99999994f,Rand.Value);
+            var distribution=current.distribution=new RaidDistribution(current.defenders,rules,Rand.Value);
             var seats=native.Where(x=>Ordinary(x.Option.kind)).ToList();
-            int wanted=Wanted(seats.Count);
+            int wanted=distribution.Reserved(seats.Count);
             if(wanted==0)return;
             for(int i=0;i<wanted;i++){
                 var type=seats[i].Xenotype;
                 var path=AdventurerParty.Draw(i,rules,type==null?null:Ancestry.Mapped(type),AdventurerParty.Paths);
-                int rank=rules.fixedRaidLevel>0?rules.fixedRaidLevel:current.levels.Draw();
+                int rank=rules.fixedRaidLevel>0?rules.fixedRaidLevel:distribution.levels.Draw();
                 current.orders.Add((path,rank));
             }
             if(rules.classCostPercent==0 || __2.raidStrategy!=RaidStrategyDefOf.ImmediateAttack)return;
-            var bodies=new float[seats.Count+1];
-            bodies[0]=native.Where(x=>!Ordinary(x.Option.kind)).Sum(x=>x.Cost);
-            for(int i=0;i<seats.Count;i++)bodies[i+1]=bodies[i]+seats[i].Cost;
-            var premiums=new float[wanted+1];
-            bool adaptive=rules.fixedRaidLevel==0;
-            var lower=new float[wanted+1];
-            float scale=rules.classCostPercent/100f;
-            // A smaller roster keeps the same prefix. Only try a lower
-            // distribution if even the smallest legal group did not fit.
-            for(int drop=0;drop<current.levels.ceiling;drop++){
-                var target=new RaidPremium();
-                var floor=new RaidPremium();
-                for(int i=0;i<wanted;i++){
-                    var (path,rank)=current.orders[i];
-                    int level=Math.Max(1,rank-drop);
-                    target.Add(seats[i].Cost,level,path);
-                    floor.Add(seats[i].Cost,RaidPremium.Floor(level,adaptive),path);
-                    premiums[i+1]=target.Total(scale);
-                    lower[i+1]=floor.Total(scale);
-                }
-                for(int count=seats.Count;count>0 && Wanted(count)>0;count--){
-                    int n=Wanted(count);
-                    if(!RaidPremium.Fits(bodies[count]+premiums[n],bodies[count]+lower[n],__0,adaptive))continue;
-                    int left=count;
-                    __result=native.Where(x=>!Ordinary(x.Option.kind) || left-- > 0).ToList();
-                    return;
-                }
-                if(!adaptive)break;
-            }
+            float protectedCost=native.Where(x=>!Ordinary(x.Option.kind)).Sum(x=>x.Cost);
+            int left=distribution.Fit(seats.Select(x=>x.Cost).ToArray(),protectedCost,current.orders,__0);
+            if(left<seats.Count)__result=native.Where(x=>!Ordinary(x.Option.kind) || left-- > 0).ToList();
         }finally{Rand.PopState();}
     }
 
@@ -140,7 +159,7 @@ static class AdventurerRaid
         try{
             var pool=__1.Where(Eligible).ToList();
             pool.Shuffle();
-            int wanted=Wanted(pool.Count);
+            int wanted=current.distribution.Delivered(pool.Count);
             var rules=RimDndMod.Settings;
             float budget=current.group.points-__1.Sum(p=>p.kindDef.combatPower*(p.genes?.Xenotype?.combatPowerFactor??1f));
             if(rules.classCostPercent==0)budget=Math.Max(0,budget);
@@ -157,7 +176,7 @@ static class AdventurerRaid
                 }
                 return c.IssuedGearPoints;
             }
-            AdventurerParty.Plan(pool,wanted,current.levels,budget,rules,current.orders,Deliver);
+            AdventurerParty.Plan(pool,wanted,current.distribution.levels,budget,rules,current.orders,Deliver);
         }finally{Rand.PopState();}
     }
 

@@ -10,12 +10,13 @@ namespace RimDND;
 // The colony sets the ceiling. Threat points pay for the actual ranks.
 internal readonly struct RaidLevels
 {
-    internal readonly int ceiling, party;
-    RaidLevels(int ceiling,int party){this.ceiling=ceiling;this.party=party;}
-    internal RaidLevels(IEnumerable<int> levels){
-        var highest=levels.Where(n=>n>0).OrderByDescending(n=>n).Take(3).ToArray();
-        ceiling=highest.Length==0?1:highest[0];
-        party=highest.Length==0?1:(int)Math.Round(highest.Average(),MidpointRounding.AwayFromZero);
+    internal readonly int ceiling, party, defenders;
+    internal RaidLevels(IEnumerable<int> levels,int percent=100){
+        var highest=levels.Where(n=>n>0).OrderByDescending(n=>n).Take(4).ToArray();
+        defenders=highest.Length;
+        ceiling=ScaledLevel(defenders==0?1:highest[0],percent);
+        int average=defenders==0?1:(int)Math.Round(highest.Take(3).Average(),MidpointRounding.AwayFromZero);
+        party=ScaledLevel(average,percent);
     }
 
     // Only raids roll ranks. Guild jobs and authored sites still use party.
@@ -30,16 +31,19 @@ internal readonly struct RaidLevels
         }
         throw new ArgumentOutOfRangeException(nameof(ticket));
     }
-    internal int Draw()=>RankAt(Rand.Range(0,Tickets));
+    // Reuse the same percentile when a ceiling changes. Integer modulo
+    // against a larger ticket pool can turn an elite into a novice.
+    internal int Draw(){
+        int total=Tickets;
+        return RankAt(Math.Min(total-1,(int)(Rand.Value*total)));
+    }
 
     internal static int ScaledLevel(int level,int percent)=>
         Math.Clamp((int)Math.Round(level*percent/100d,MidpointRounding.AwayFromZero),1,20);
     internal static RaidLevels For(Map map){
-        var baseLevels=new RaidLevels(map.mapPawns.FreeColonistsSpawned
+        return new RaidLevels(map.mapPawns.FreeColonistsSpawned
             .Where(p=>!p.Dead && !p.Downed && p.DevelopmentalStage==DevelopmentalStage.Adult && p is not SummonedPawn)
-            .Select(p=>p.GetComp<OriginComp>()).Where(c=>c?.Active==true).Select(c=>c.Build.Level));
-        int percent=EnemyTuning.LevelPercent;
-        return new RaidLevels(ScaledLevel(baseLevels.ceiling,percent),ScaledLevel(baseLevels.party,percent));
+            .Select(p=>p.GetComp<OriginComp>()).Where(c=>c?.Active==true).Select(c=>c.Build.Level),EnemyTuning.LevelPercent);
     }
 
     internal static float GearCost(int rank)=>RimDndMod.Settings?.adventurerGear==false?0:rank switch{

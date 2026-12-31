@@ -28,7 +28,8 @@ public sealed partial class Options : ModSettings
     public Dictionary<string,int> ancestryChoices=new();
     public bool pointBuy=true;
     public bool slaveClasses=true;
-    public int raidShare=20,classCostPercent=100,fixedRaidLevel;
+    public bool risingPyramid=true;
+    public int raidShare=100,classCostPercent=100,fixedRaidLevel;
     public bool outlawCamps=true;
     public Dictionary<string,int> raidWeights=new();
     public HashSet<string> bannedSpells=new(),excludedFactions=new();
@@ -65,6 +66,7 @@ public sealed partial class Options : ModSettings
         blastSaves=source.blastSaves;trapSaves=source.trapSaves;
         forceSaves=source.forceSaves;lanceSaves=source.lanceSaves;legacySaves=source.legacySaves;
         slaveClasses=source.slaveClasses;
+        risingPyramid=source.risingPyramid;
         raidShare=source.raidShare;
         classCostPercent=source.classCostPercent;
         fixedRaidLevel=source.fixedRaidLevel;
@@ -120,7 +122,8 @@ public sealed partial class Options : ModSettings
         Scribe_Values.Look(ref newColonyHealth,"rrNewColonyHealth",false);
         Scribe_Values.Look(ref mappedFormsOnly,"rrMappedFormsOnly",false);
         Scribe_Values.Look(ref slaveClasses,"rrSlaveClasses",true);
-        Scribe_Values.Look(ref raidShare,"rrRaidShare",20);
+        Scribe_Values.Look(ref risingPyramid,"rrRisingPyramid",true);
+        Scribe_Values.Look(ref raidShare,"rrRaidShare",100);
         Scribe_Values.Look(ref classCostPercent,"rrClassCost",100);
         Scribe_Values.Look(ref fixedRaidLevel,"rrFixedRaidLevel");
         Scribe_Values.Look(ref outlawCamps,"rrOutlawCamps",true);

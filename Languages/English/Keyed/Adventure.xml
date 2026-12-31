@@ -33,6 +33,9 @@
   <RR_OtherRate>Other ranged weapons</RR_OtherRate>
   <RR_SpeedNote>Share of aim and recovery time reductions applied to each weapon type.</RR_SpeedNote>
   <RR_WorldMode>Attribute effects</RR_WorldMode>
+  <RR_RisingPyramid>Rising Pyramid</RR_RisingPyramid>
+  <RR_RaidLimit>Maximum classed share</RR_RaidLimit>
+  <RR_RisingExample>At party levels 1 / 10 / 20 after scaling, target {0}% / {1}% / {2}% classed raiders. With 1 / 2 / 3 classed defenders, use 50% / 67% / 83% of that share. Turn off for a fixed share.</RR_RisingExample>
   <RR_Enemies>Classed raider share</RR_Enemies>
   <RR_Power>Enemy level</RR_Power>
   <RR_Aggression>Enemy ability use</RR_Aggression>

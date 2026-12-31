@@ -15,6 +15,10 @@ public sealed class GuideChecks : GameComponent
     sealed class WorldRules : Window {
         readonly RulesPanel panel=new();
         public override Vector2 InitialSize=>new(830,560);
+        public void Quick(){
+            HarmonyLib.AccessTools.Field(typeof(RulesPanel),"tab").SetValue(panel,4);
+            HarmonyLib.AccessTools.Field(typeof(RulesPanel),"scroll").SetValue(panel,new Vector2(0,200));
+        }
         public WorldRules()=>HarmonyLib.AccessTools.Field(typeof(RulesPanel),"tab").SetValue(panel,1);
         public override void DoWindowContents(Rect rect)=>panel.Draw(rect,RimDndMod.Settings);
     }
@@ -94,7 +98,9 @@ public sealed class GuideChecks : GameComponent
                         if(GenCommandLine.CommandLineArgPassed("rrsaveguide"))GameDataSaveLoader.SaveGame("GuideMigration");
                     }
                     if(frame==96+10*chapters.Length)Shot("WorldRules");
-                    if(frame==99+10*chapters.Length){Report("PASS"); Application.Quit();}
+                    if(frame==99+10*chapters.Length)Find.WindowStack.WindowOfType<WorldRules>().Quick();
+                    if(frame==104+10*chapters.Length)Shot("Pyramid");
+                    if(frame==106+10*chapters.Length){Report("PASS"); Application.Quit();}
                     return;
                 }
                 string id=chapters[index];
