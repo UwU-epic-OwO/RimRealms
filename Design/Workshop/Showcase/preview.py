@@ -31,7 +31,7 @@ ORDER = [
 ]
 
 
-def gallery_files(zh):
+def gallery_stills(zh):
     for name in ORDER:
         for base in (HERE.parent / "Frontier", HERE.parent):
             image = base / "Gallery" / (name + ".jpg")
@@ -45,14 +45,31 @@ def gallery_files(zh):
             raise ValueError("Missing gallery image " + name)
 
 
+def gallery_files(zh):
+    frontier = HERE.parent / "Frontier"
+    bilingual = {"02-Lineages": "Kin", "03-Bestiary": "Creatures"}
+    clips = {"08-Fireball", "10-Breath", "07-Wild-Shape", "09-Healing", "06-Arcane-Gate"}
+    for still in gallery_stills(zh):
+        name = still.stem
+        if name in bilingual:
+            pic = frontier / (bilingual[name] + ("-ZH.gif" if zh else "-EN.gif"))
+        elif name in clips:
+            pic = frontier / "Loops" / (name + ".gif")
+        else:
+            pic = still
+        if pic.stat().st_size >= 950000:
+            raise ValueError("Oversize gallery item " + str(pic))
+        yield pic
+
+
 def gallery(lang):
     zh = lang == "zh-Hans"
     files = list(gallery_files(zh))
     title = "工坊图库 · 按上传顺序" if zh else "Workshop gallery · upload order"
     links = []
-    for index, pic in enumerate(files, 1):
+    for index, (name, pic) in enumerate(zip(ORDER, files), 1):
         src = escape(Path(os.path.relpath(pic, OUT.parent)).as_posix())
-        links.append(f'<a href="{src}" target="_blank"><img loading="lazy" src="{src}" alt="{pic.stem}">{index:02} · {pic.stem.split("-", 1)[1]}</a>')
+        links.append(f'<a href="{src}" target="_blank"><img loading="lazy" src="{src}" alt="{pic.stem}">{index:02} · {name.split("-", 1)[1]}</a>')
     return f'<details><summary>{title} · {len(files)}</summary><div>{"".join(links)}</div></details>'
 
 
@@ -145,8 +162,11 @@ if __name__ == "__main__" and "--kit" in sys.argv:
     with ZipFile(kit, "w", ZIP_DEFLATED, compresslevel=2) as package:
         # Each upload directory is usable on its own.
         for zh, code, name in [(False, "EN", "English"), (True, "ZH", "ChineseSimplified")]:
-            for n, path in enumerate(gallery_files(zh), 1):
-                dest = f"Gallery-{code}/{n:02}-{path.name.split('-', 1)[1]}"
+            for n, (still, path) in enumerate(zip(gallery_stills(zh), gallery_files(zh)), 1):
+                label = f"{n:02}-{still.stem.split('-', 1)[1]}"
+                dest = f"Gallery-{code}/{label}{path.suffix}"
+                if path != still:
+                    package.write(still, f"Fallback-{code}/{label}.jpg")
                 package.write(path, dest)
                 html = html.replace(Path(os.path.relpath(path, OUT.parent)).as_posix(), dest)
             for stem in ("Workshop", "PatchNotes"):
