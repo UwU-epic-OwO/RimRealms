@@ -18,6 +18,7 @@ static class AdventurerRaid
         internal IncidentParms raid;
         internal PawnGroupMakerParms group;
         internal readonly HashSet<Pawn> fresh=new();
+        internal readonly HashSet<OriginComp> deferred=new();
         internal float rounding;
         internal List<(PathClass path,int rank)> orders;
         internal RaidLevels levels;
@@ -46,7 +47,18 @@ static class AdventurerRaid
             __0.pawnKind==null && !__0.raidForceOneDowned
             ?new Scope{raid=__0,share=share}:null;
     }
-    static void Restore(Scope __state)=>current=__state;
+    // Edge arrivals can spawn before TryGenerateRaidInfo returns its roster.
+    // Only that incident owns the first fit of its newly generated pawns.
+    internal static bool DeferFit(OriginComp c){
+        if(current?.group==null || !current.fresh.Contains(c.parent as Pawn))return false;
+        current.deferred.Add(c);
+        return true;
+    }
+    static void Restore(Scope __state){
+        if(current!=null && current!=__state)
+            foreach(var c in current.deferred)c.CloseFirstFit();
+        current=__state;
+    }
 
     static void Generated(Pawn __result){
         if(current?.group!=null && __result!=null)current.fresh.Add(__result);
@@ -133,17 +145,19 @@ static class AdventurerRaid
             float budget=current.group.points-__1.Sum(p=>p.kindDef.combatPower*(p.genes?.Xenotype?.combatPowerFactor??1f));
             if(rules.classCostPercent==0)budget=Math.Max(0,budget);
             var draws=new Dictionary<PathClass,int>();
-            foreach(var member in AdventurerParty.Plan(pool,wanted,current.levels,budget,rules,current.orders)){
+            float Deliver(Pawn pawn,PathClass path,int rank,bool keepBody){
                 // Cycle siblings before repeating a subclass in the same party.
-                if(!draws.TryGetValue(member.path,out int draw))draw=Rand.Range(0,OriginComp.RaidBranchCount(member.path));
-                var branch=OriginComp.RaidSubclass(member.path,draw);
-                draws[member.path]=draw+1;
-                var c=member.pawn.GetComp<OriginComp>();
-                if(c.MakeAdventurer(member.path,member.rank,branch,raidArrival:true,keepBody:member.keepBody)){
+                if(!draws.TryGetValue(path,out int draw))draw=Rand.Range(0,OriginComp.RaidBranchCount(path));
+                var branch=OriginComp.RaidSubclass(path,draw);
+                draws[path]=draw+1;
+                var c=pawn.GetComp<OriginComp>();
+                if(c.MakeAdventurer(path,rank,branch,raidArrival:true,keepBody:keepBody)){
                     c.FitNewAdventurer(destination:current.raid.target as Map);
                     c.raidSiege=current.raid.raidStrategy?.defName is "ImmediateAttackBreaching" or "ImmediateAttackBreachingSmart" or "ImmediateAttackSappers" or "Siege";
                 }
+                return c.IssuedGearPoints;
             }
+            AdventurerParty.Plan(pool,wanted,current.levels,budget,rules,current.orders,Deliver);
         }finally{Rand.PopState();}
     }
 

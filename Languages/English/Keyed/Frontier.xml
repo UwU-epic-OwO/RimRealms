@@ -1,6 +1,6 @@
 <LanguageData>
   <RR_Gear>Upgrade new adventurers’ equipment</RR_Gear>
-  <RRHelp_Gear>Fit new classed NPCs once. Gear and class levels share the raid budget. Aim for normal quality at levels 1–4, good at 5–8, excellent at 9–14 and masterwork at 15–20. Keep better gear and existing pawns. Combat Extended retains weapons and ammunition.</RRHelp_Gear>
+  <RRHelp_Gear>Fit new classed NPCs once. Raids reserve points for gear. Small combat upgrades cost half the allowance, clear upgrades cost all of it and unchanged combat power costs nothing. Aim for normal quality at levels 1–4, good at 5–8, excellent at 9–14 and masterwork at 15–20. Keep better gear and existing pawns. Combat Extended retains weapons and ammunition.</RRHelp_Gear>
   <RR_GearTech>Respect faction technology</RR_GearTech>
   <RRHelp_GearTech>Limit new gear and materials to faction technology. Guild field parties use medieval gear. Required equipment stays in place.</RRHelp_GearTech>
   <RR_GearNative>Exclude modded equipment from upgrades</RR_GearNative>

@@ -150,6 +150,26 @@ public sealed partial class FrontierChecks : GameComponent
         rules.raidWeights["Cleric"]=0;rules.excludedFactions.Add("Pirate");
         GameDataSaveLoader.SaveGame("Updated");
     }
+    void LauncherDrop(){
+        var map=Find.CurrentMap;
+        var p=PawnGenerator.GeneratePawn(PawnKindDefOf.Colonist,Faction.OfPlayer);
+        GenSpawn.Spawn(p,map.mapPawns.FreeColonistsSpawned.First().Position,map);
+        p.equipment.DestroyAllEquipment();
+        try{
+            foreach(int fired in new[]{0,1,2}){
+                var weapon=(ThingWithComps)ThingMaker.MakeThing(ThingDef.Named("Gun_TripleRocket"));
+                p.equipment.AddEquipment(weapon);
+                var verb=p.equipment.PrimaryEq.PrimaryVerb;
+                Check(verb is Verb_ShootOneUse && verb.BurstShotCount==3,"Vanilla triple launcher");
+                HarmonyLib.AccessTools.Field(typeof(Verb),"state").SetValue(verb,VerbState.Bursting);
+                HarmonyLib.AccessTools.Field(typeof(Verb),"burstShotsLeft").SetValue(verb,3-fired);
+                p.equipment.DropAllEquipment(p.Position);
+                Check(p.equipment.Primary==null && (fired==0?weapon.Spawned && weapon.stackCount==1:weapon.Destroyed && !weapon.Spawned),
+                    "Launcher drop after "+fired+" shots");
+                if(weapon.Spawned)weapon.Destroy();
+            }
+        }finally{p.Destroy();}
+    }
     void RaidComposition(){
         var map=Find.CurrentMap;
         var rules=RimDndMod.Settings;
@@ -162,6 +182,9 @@ public sealed partial class FrontierChecks : GameComponent
             Check(ranks.All(n=>n>=1 && n<=cap) && Enumerable.Range(1,cap).All(n=>
                 ranks.Count(x=>x==n)==(n<=4?75:n<=10?35:n<=16?13:3)),"Truncated rank weights through "+cap);
         }
+        Check(AdventurerKit.Charge(0,0)==0 && AdventurerKit.Charge(.05f,0)==.5f &&
+            AdventurerKit.Charge(0,.04f)==.5f && AdventurerKit.Charge(.2f,0)==1 &&
+            AdventurerKit.Charge(.06f,.05f)==1 && AdventurerKit.Charge(0,.15f)==1,"Equipment bands");
         var pair=new RaidPremium();
         pair.Add(100,10,C.Wizard);
         float one=RaidLevels.Cost(100,10,C.Wizard);
@@ -215,6 +238,7 @@ public sealed partial class FrontierChecks : GameComponent
     }
     void Gear(){
         var map=Find.CurrentMap;
+        if(GenCommandLine.CommandLineArgPassed("rrlauncher")){LauncherDrop();return;}
         if(GenCommandLine.CommandLineArgPassed("rrphasec")){
             map.mapPawns.FreeColonistsSpawned.First(p=>p.Awake()).GetComp<OriginComp>().RaidTrial(map,LogLine);
             return;
@@ -256,6 +280,31 @@ public sealed partial class FrontierChecks : GameComponent
                 }
             }
         }
+        // Fit before spawn and on spawn, then retry explicitly. Item IDs and
+        // the original charge must both survive without rerolling the kit.
+        var config=RimDndMod.Settings;
+        bool enabled=config.adventurerGear;
+        Rand.PushState(3105);
+        try{
+            foreach(var (on,early) in new[]{(true,true),(true,false),(false,false)}){
+                config.adventurerGear=on;
+                var p=Make();
+                var c=p.GetComp<OriginComp>();
+                Check(c.MakeAdventurer(C.Fighter,20),"Fresh arrival");
+                string original=Kit(p);
+                if(early)c.FitNewAdventurer(destination:map);
+                string staged=Kit(p);
+                GenSpawn.Spawn(p,CellFinder.RandomClosewalkCellNear(post,map,8),map);
+                string fitted=Kit(p);
+                float charge=c.IssuedGearPoints;
+                Check(!early || fitted==staged,"Pre-spawn gear retained");
+                Check(on || fitted==original && charge==0,"Disabled gear is free");
+                config.adventurerGear=true;
+                c.FitNewAdventurer(destination:map);
+                Check(Kit(p)==fitted && charge==c.IssuedGearPoints,"No second fit or charge");
+                p.Destroy();
+            }
+        }finally{config.adventurerGear=enabled;Rand.PopState();}
         var injured=Make();
         var arm=injured.health.hediffSet.GetNotMissingParts().First(p=>p.def.defName=="Arm");
         injured.health.AddHediff(HediffDefOf.MissingBodyPart,arm);
@@ -265,11 +314,17 @@ public sealed partial class FrontierChecks : GameComponent
         Check(injured.apparel.WornApparel.All(a=>ApparelUtility.HasPartsToWear(injured,a.def)),"Partial body keeps compatible clothing");
         injured.Destroy();
         var protectedPawn=Make();
+        // Some supplier rolls have no clothing. Exercise a real locked
+        // item in that case too, and retain every generated item otherwise.
+        if(protectedPawn.apparel.WornApparel.Count==0)
+            protectedPawn.apparel.Wear((Apparel)ThingMaker.MakeThing(ThingDef.Named("Apparel_Pants"),ThingDefOf.Cloth));
         var existing=protectedPawn.apparel.WornApparel.ToArray();
+        LogLine("Before locking "+Kit(protectedPawn));
         protectedPawn.apparel.LockAll();
         var ward=protectedPawn.GetComp<OriginComp>();
         Check(ward.MakeAdventurer(C.Fighter,20),"Locked gear fixture");
         ward.FitNewAdventurer();
+        LogLine("After locking "+Kit(protectedPawn));
         Check(existing.Length>0 && existing.All(a=>a.Wearer==protectedPawn && protectedPawn.apparel.IsLocked(a)),"Locked gear never removed");
         protectedPawn.Destroy();
         var test=Make();
@@ -302,7 +357,10 @@ public sealed partial class FrontierChecks : GameComponent
             Check(test.apparel.WornApparel.Count>=3 && test.apparel.WornApparel.Any(a=>a.def.defName=="Apparel_Pants") && test.apparel.WornApparel.All(a=>a.TryGetQuality(out var q) &&
                 q==QualityCategory.Masterwork && (!a.def.MadeFromStuff || !GenStuff.AllowedStuffsFor(a.def).Any(s=>s.defName=="Hyperweave") || a.Stuff.defName=="Hyperweave")),"Masterwork hyperweave");
         }finally{fac.def.techLevel=prev;kind.apparelTags=tags;fac.def.apparelStuffFilter=filter;}
-        var wizard=GuildCompany.Spawn(map,CellFinder.RandomClosewalkCellNear(post,map,8),fac,C.Wizard,20,false);
+        Pawn wizard;
+        Rand.PushState(3106);
+        try{wizard=GuildCompany.Spawn(map,CellFinder.RandomClosewalkCellNear(post,map,8),fac,C.Wizard,20,false);}
+        finally{Rand.PopState();}
         LogLine("Medieval "+Kit(wizard));
         Check(wizard.apparel.WornApparel.Any(a=>a.def.defName is "Apparel_Robe" or "Apparel_Parka" && a.TryGetQuality(out var quality) && quality==QualityCategory.Masterwork) &&
             wizard.apparel.WornApparel.All(a=>a.def.techLevel<=TechLevel.Medieval && !(a.Stuff?.techLevel>TechLevel.Medieval) && a.Stuff?.defName is not ("Hyperweave" or "Synthread" or "Plasteel")),"Medieval masterwork outerwear and legal textiles");

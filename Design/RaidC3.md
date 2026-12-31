@@ -1,6 +1,6 @@
 # Phase C3 · Numbers and battlefield equipment
 
-[Observed battles](RaidC3.csv) on the C1/C2 production rules with smoke instrumentation. This is a review of balance options. The live planner, equipment and price bands are unchanged.
+The [original battles](RaidC3.csv) used the C1/C2 rules. For the implemented C3-A/B changes and the C3-C decision see [the follow-up](#follow-up). Historical refit controls require the smoke build at a2e8988.
 
 ## Method
 
@@ -66,7 +66,7 @@ Across 18 additional instrumented runs, every group retained the planned ranks, 
 
 The effect changed direction between automatic and fixed. The stock controls also show how widely results vary without an actual change in outfit. A refit is no guarantee of a combat upgrade. Item identities, ongoing AI and individual rolls can differ. Check protection, movement, usable weapon range and actual readiness before drawing pricing conclusions.
 
-## Recommendation for review
+## Original recommendation for review
 
 1. Fix the arrival order first. Let the raid generation scope own one explicit fitting opportunity for its newly generated eligible classed members. Preserve the ordinary one-time spawn path for other contexts, including delayed arrivals. Never reset a general world or loaded pawn's flag. Keep protections, tech and mod legality. Check both spawn orders, returners, disabled gear, save loads and consumables.
 2. Keep current bands as provisional reservations. Set the final equipment charge to zero for no usable improvement. During initial calibration test half a band for a modest improvement and a full band for a clear weapon or protection upgrade. The current bands are 4 / 12 / 28 / 55 / 90. Never count market price, loot or a sidegrade as combat power. Record unused reservation separately. Do not raise ranks above their draws to spend it.
@@ -77,3 +77,44 @@ The effect changed direction between automatic and fixed. The stock controls als
 ## Data quality
 
 The 94 rows comprise 40 incident controls, 36 staged duels and 18 equipment checks. Blank gear counters mean uninstrumented. Ignore four startup failures with a missing data junction and use the completed reruns. The first 3,000-point full seed 93 fight logged a destroyed Gun_TripleRocket being spawned during a pawn death. It failed engine validation and is excluded. The same-seed rerun passed. The cause remains open. No combat timing benchmarks from parallel runs.
+
+## Follow-up
+
+### C3-A and C3-B implemented
+
+The active incident defers first fit only for its own fresh, unclassed arrivals. The specialist assignment then uses the ordinary one-time fitter. The incident finalizer closes unused opportunities. Existing pawns, disabled upgrades and equipment protected by the original eligibility rules retain their safeguards. The pre-spawn path consumes the same one-time flag. Smoke-only refit was removed.
+
+Reserve the rank band before spawning. The realized bill uses the actual issue. Estimate short and medium range damage per attack cycle with burst spacing and weapon cooldown, and disallow loss of range. Melee uses the weapon DPS stat. Protection compares sharp and half-weighted blunt armor on torso, legs and head with movement offsets. The thresholds are tuning choices, not a calibrated prediction of win probability.
+
+| Estimated improvement | Charge |
+| --- | ---: |
+| Weapon below 5% and protection below 0.04 | Zero |
+| Weapon at least 5% or protection at least 0.04 | Half |
+| Weapon at least 20%, protection at least 0.15, or both modest improvements | Full |
+
+The highest matching band applies. Armor uses a weighted score, not percentage points of damage reduction. A better market price never qualifies an item. Stock weapons in CE are unchanged. Charge the training premium separately, including any repeated caster surcharge. Savings may restore later automatic members towards their own draws, without adding extra bodies, changing the share or exceeding an individual roll. Fixed ranks remain fixed. Unused credit can remain.
+
+[Seven fresh incidents](EquipmentTrials.csv) used the same settings as the original full-share controls, 6,000 points with 20th-level defenders at seeds 79, 82 and 93 in both policies, and 3,000 points with level 10 automatic at 93. In the six late-game incidents, 74/74 reached the fitter once and 72 changed wearable or weapon. Equipment charged 2,479 of 2,567. Automatic seeds 79 and 93 each recovered one level. All seven stayed within budget. The seed 93 midgame repeat completed without the launcher error.
+
+The vanilla one-use launcher consumes itself on equipment loss during a partially fired burst. Dropping equipment as part of death tries to place the destroyed launcher. The guard removes only a partially fired primary using the exact vanilla one-use verb. The unfired case still drops. Verify with -rrfrontier -rrlauncher after zero, one and two shots. This does not change the CE firing implementation.
+
+### C3-C measurements only
+
+[48 comparisons and 24 additional counterspell observations](CounterTrials.csv). These staged wizard fights exclude outfit changes. Use the same three seeds, both directions and both formations. Run with the following arguments. For the separate reaction sample, repeat with only fixed. Instrumentation was added for that repeat, so empty reaction fields in the first series represent no measurement.
+
+```powershell
+./Tests/RaidTrials.ps1 @common -Formation many,few -Modes wizards -Levels 17 -Seeds 79,82,93 -Opening hold,stagger -Policy fixed,fixed-ban -WizardCount 5,6
+```
+
+| Level-5 group vs two level-17 wizards | Line | Staggered | Total wins |
+| --- | ---: | ---: | ---: |
+| Five, Fireball available | 6/6 | 4/6 | 10/12 |
+| Five, banned | 3/6 | 3/6 | 6/12 |
+| Six, Fireball available | 6/6 | 4/6 | 10/12 |
+| Six, banned | 3/6 | 5/6 | 8/12 |
+
+Both sides prepare from the raid list in this fixture. Neither side released a banned Fireball. In regular play the enemy ban does not restrict the player. Stagger changes starting distances. These are paired trials and three seeds only. They do not demonstrate a general multiplier or that changing the price from six to five solves the burst problem.
+
+All 48 high-level and 132 low-level participants in the extra 24 runs prepared Counterspell. Count a start when the incoming-cast decision begins the spell, a release at utility resolution and an interruption when the target's active cast is canceled. The high pair started 16, resolved 15 and interrupted 14 casts, including five Fireballs. The low group started 15, resolved 14 and interrupted four, including two Fireballs. In the twelve line fights the elite pair started only six reactions and stopped five Fireballs. Counterspell takes a reaction and must land before release. Simultaneous openings leave little opportunity while the countering pawn is casting. A high success rate on resolved spells alone does not establish coverage.
+
+Keep the 15% rule pending a separate counterplay trial. At the two-elite price of 2,126.4 the six-wizard team costs 1,896 now, 2,049.6 under a hypothetical extra 20% of training after the second qualifying caster, or 2,164.8 at 35%. The latter reduces headcount to five, which won just as often here. Compare a short reaction opportunity for one prepared caster against ordinary openings before changing prices. Test both controllers and retain normal saves, slot limits, reaction costs, player resource policy and spell bans.

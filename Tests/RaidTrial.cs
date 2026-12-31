@@ -33,7 +33,7 @@ public sealed partial class OriginComp
     }
     static float TrialValue(Thing t)=>t.MarketValue*t.stackCount;
     // Leave the reservation intact so the stock control buys the same team.
-    static bool stockControl,refitControl;
+    static bool stockControl;
     static bool BeforeTrialKit(OriginComp __instance){
         var p=__instance.Caster;
         if(p.Faction!=Faction.OfPlayer && p.RaceProps.Humanlike && !originalKit.ContainsKey(p)){
@@ -41,15 +41,29 @@ public sealed partial class OriginComp
             originalItems.UnionWith(TrialGear(p));
             if(!__instance.initialKit)alreadyClosed++;
             if(p.Spawned)spawnedOnFit++;
-            // Smoke-only counterfactual for fresh pirates in the isolated
-            // incident. Never reset this flag globally in a real colony.
-            if(refitControl && p.Spawned && __instance.adventurerLevel>0 && p.Faction.HostileTo(Faction.OfPlayer))
-                __instance.initialKit=true;
         }
         return !stockControl || p.Faction==Faction.OfPlayer;
     }
     // Probe the priority of the ordinary offensive pass without changing
     // its prepared spells, collateral checks, targeting or resource policy.
+    sealed class TrialCounters {
+        internal int prepared,started,released,interrupted,fireballs;
+    }
+    static TrialCounters counterA,counterD;
+    static TrialCounters Counters(OriginComp c)=>c.Caster.Faction==Faction.OfPlayer?counterD:counterA;
+    static void TrialCounterStart(OriginComp __instance,bool __result){
+        if(__result)Counters(__instance).started++;
+    }
+    static void TrialCounterBefore(string __0,Pawn __1,out string __state)=>
+        __state=__0=="magicalSilence"?__1?.GetComp<OriginComp>()?.spells?.cast:null;
+    static void TrialCounterAfter(OriginComp __instance,Pawn __1,string __state){
+        if(__state==null)return;
+        var stats=Counters(__instance);
+        stats.released++;
+        if(__1.GetComp<OriginComp>().CastingSpell)return;
+        stats.interrupted++;
+        if(__state=="fireball")stats.fireballs++;
+    }
     static int offensiveUntil;
     static bool TrialOffense(OriginComp __instance,Pawn __0,ref bool __result){
         if(PowerTick>=offensiveUntil || !__instance.Delegated || __0==null ||
@@ -77,6 +91,7 @@ public sealed partial class OriginComp
             new(side*(9+(opening=="stagger"?(i%2==0?3:-3):0)),0,2*i-count+1);
         C duelPath=mode=="wizards"?C.Wizard:mode=="melee"?C.Barbarian:C.Fighter;
         int lowCount=duelPath==C.Wizard?7:6;
+        if(duel && duelPath==C.Wizard && args.Length>12 && args[12]!="0")lowCount=int.Parse(args[12]);
         int guardLevel=duel?(many?level:5):level;
         if(duel && many)level=5;
         if(delay>0)for(int tick=0;tick<delay;tick++)Find.TickManager.DoSingleTick();
@@ -159,10 +174,17 @@ public sealed partial class OriginComp
             }
         }finally{Rand.PopState();}
         var h=new Harmony("rimrealms.trial");
+        counterA=new();counterD=new();
+        if(duel && mode=="wizards"){
+            h.Patch(AccessTools.Method(typeof(OriginComp),nameof(CounterIncoming)),
+                postfix:new HarmonyMethod(typeof(OriginComp),nameof(TrialCounterStart)));
+            h.Patch(AccessTools.Method(typeof(OriginComp),nameof(CastUtility)),
+                prefix:new HarmonyMethod(typeof(OriginComp),nameof(TrialCounterBefore)),
+                postfix:new HarmonyMethod(typeof(OriginComp),nameof(TrialCounterAfter)));
+        }
         originalKit=new();
         originalItems=new();
         stockControl=opening=="stock";
-        refitControl=opening=="refit";
         fitCalls=alreadyClosed=spawnedOnFit=0;
         h.Patch(AccessTools.Method(typeof(AdventurerKit),nameof(AdventurerKit.Fit)),
             prefix:new HarmonyMethod(typeof(OriginComp),nameof(TrialFit)));
@@ -238,7 +260,13 @@ public sealed partial class OriginComp
                 }
                 if(c.armorUntil>PowerTick)preD++;
             }
-            if(refitControl && (team.Length==0 || fitCalls!=team.Length))throw new InvalidOperationException("Missing fresh equipment control");
+            if(!duel && !stockControl && (alreadyClosed!=0 || originalKit.Count!=team.Length || fitCalls>team.Length))
+                throw new InvalidOperationException("Unexpected first fit");
+            if(!duel && !stockControl && !ExtendedCombat.Enabled && factionId=="Pirate" && team.Length>0 && fitCalls==0)
+                throw new InvalidOperationException("No specialist reached equipment selection");
+            if(duel && mode=="wizards")
+                foreach(var c in records.Keys)
+                    if(c.AvailablePage(SpellLists.Index("magicalSilence")) && c.Prepared("magicalSilence"))Counters(c).prepared++;
             int Slots()=>team.Sum(c=>Enumerable.Range(1,9).Sum(c.SlotsLeft));
             int slots=Slots(),first=-1;
             log($"Fitting requested={originalKit.Count} spawned={spawnedOnFit} closed={alreadyClosed} executed={fitCalls} changed={replaced}");
@@ -252,7 +280,7 @@ public sealed partial class OriginComp
                     float power=duel?100:p.kindDef.combatPower*(p.genes?.Xenotype?.combatPowerFactor??1f);
                     total+=power;
                     var c=p.GetComp<OriginComp>();
-                    if(c.Active)premium.Add(power,c.Build.Level,c.Build.ClassAt(1));
+                    if(c.Active)premium.Add(power,c.Build.Level,c.Build.ClassAt(1),c.IssuedGearPoints);
                 }
                 return total+premium.Total(1);
             }
@@ -305,6 +333,8 @@ public sealed partial class OriginComp
             var guards=defenders.SelectMany(p=>records[p.GetComp<OriginComp>()]).Where(id=>!id.StartsWith("!")).ToList();
             log("Defender spells "+string.Join(" ",guards.GroupBy(x=>x).Select(g=>g.Key+"="+g.Count())));
             var spells=attackers.SelectMany(p=>records[p.GetComp<OriginComp>()]).Where(id=>!id.StartsWith("!")).ToList();
+            if(duel && policy.EndsWith("ban") && (guards.Contains("fireball") || spells.Contains("fireball")))
+                throw new InvalidOperationException("Banned Fireball released in wizard duel");
             log("Spells "+string.Join(" ",spells.GroupBy(x=>x).Select(g=>g.Key+"="+g.Count())));
             var equipment=kits.Values.SelectMany(k=>k).Distinct().Where(t=>!t.Destroyed).ToList();
             float loose=equipment.Where(t=>t.Spawned && t.Map==map).Sum(TrialValue);
@@ -320,7 +350,7 @@ public sealed partial class OriginComp
                 ["attackersDead"]=attackers.Count(p=>p.Dead),["defendersDead"]=defenders.Count(p=>p.Dead),
                 ["ticks"]=elapsed,["firstLoss"]=first,["msPerTick"]=timer.Elapsed.TotalMilliseconds/elapsed,
                 ["casts"]=spells.Count,["netSlots"]=slots-Slots(),["initialKit"]=before,["issuedKit"]=issued,["looseGear"]=loose,
-                ["gearPoints"]=gearPoints,["requested"]=originalKit.Count,["spawnedOnFit"]=spawnedOnFit,
+                ["gearPoints"]=gearPoints,["chargedGear"]=team.Sum(c=>c.IssuedGearPoints),["requested"]=originalKit.Count,["spawnedOnFit"]=spawnedOnFit,
                 ["alreadyClosed"]=alreadyClosed,["fitCalls"]=fitCalls,["replaced"]=replaced,
                 ["opening"]=opening,["preA"]=preA,["preD"]=preD,["movedD"]=moved.Count,
                 ["firstA"]=string.Join(" ",team.Where(starts.ContainsKey).Select(c=>starts[c])),
@@ -330,9 +360,21 @@ public sealed partial class OriginComp
                 ["policy"]=policy,["rate"]=RaidPremium.TestPercent,["delay"]=delay,["spent"]=spent,["guardCost"]=guardCost,
                 ["earlyA"]=earlyA<0?attackers.Count(Up):earlyA,["earlyD"]=earlyD<0?defenders.Count(Up):earlyD,
                 ["ranks"]=string.Join("-",team.Select(c=>c.Build.Level)),
-                ["fireballs"]=spells.Count(id=>id=="fireball"),
+                ["guardFireballs"]=guards.Count(id=>id=="fireball"),["fireballs"]=spells.Count(id=>id=="fireball"),
                 ["outcome"]=outcome,["guardCasts"]=guards.Count,["downedGear"]=Held(false),["corpseGear"]=Held(true)
             };
+            if(duel && mode=="wizards"){
+                foreach(string side in new[]{"A","D"}){
+                    var stats=side=="A"?counterA:counterD;
+                    if(stats.released!=(side=="A"?spells:guards).Count(id=>id=="magicalSilence"))
+                        throw new InvalidOperationException("Counter mismatch "+side);
+                    result["prepared"+side]=stats.prepared;
+                    result["started"+side]=stats.started;
+                    result["released"+side]=stats.released;
+                    result["interrupted"+side]=stats.interrupted;
+                    result["stoppedFireball"+side]=stats.fireballs;
+                }
+            }
             File.WriteAllLines(Path.Combine(dir,"trial.csv"),new[]{string.Join(",",result.Keys),
                 string.Join(",",result.Values.Select(v=>Convert.ToString(v,System.Globalization.CultureInfo.InvariantCulture)))});
             log($"Battle ticks={elapsed} defenders={defenders.Count(Up)} attackers={attackers.Count(Up)}");
@@ -341,7 +383,7 @@ public sealed partial class OriginComp
             records=null;
             originalKit=null;
             originalItems=null;
-            stockControl=refitControl=false;
+            stockControl=false;
         }
     }
 }

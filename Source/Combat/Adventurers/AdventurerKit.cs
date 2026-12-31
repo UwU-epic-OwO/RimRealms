@@ -21,8 +21,12 @@ public sealed partial class OriginComp
 {
     // A loaded pawn (including an unspawned world pawn from an old save) is never a new arrival.
     bool initialKit=true;
+    // Generation-only settlement. Loaded pawns are never billed or fitted again.
+    internal float IssuedGearPoints{get;private set;}
+    internal void CloseFirstFit()=>initialKit=false;
     internal void FitOnArrival(bool loaded){
         if(!initialKit)return;
+        if(!loaded && !Active && AdventurerRaid.DeferFit(this))return;
         if(!loaded && Active && !HasForm)FitNewAdventurer();
         initialKit=false;
     }
@@ -38,7 +42,9 @@ public sealed partial class OriginComp
         Rand.PushState(Gen.HashCombineInt(p.thingIDNumber,71719));
         try{
             int level=RimDndMod.Settings?.adventurerGear==false?1:Build.Level;
-            AdventurerKit.Fit(p,Build.ClassAt(1),level,company,destination??p.MapHeld,supplier);
+            var before=AdventurerKit.Defense(p);
+            float weapon=AdventurerKit.Fit(p,Build.ClassAt(1),level,company,destination??p.MapHeld,supplier);
+            if(!company)IssuedGearPoints=RaidLevels.GearCost(level)*AdventurerKit.Charge(weapon,AdventurerKit.Defense(p)-before);
             if(!company && level>=5 && HostileAdventurer && !GuildAlly && p.inventory!=null &&
                 p.thingIDNumber%3==0 && !p.inventory.innerContainer.Any(t=>t.def.defName=="RR_PotionHealing")){
                 var dose=ThingMaker.MakeThing(ThingDef.Named("RR_PotionHealing"));
@@ -127,7 +133,38 @@ internal static class AdventurerKit
             (basics.Contains(a.def.defName) || Clothing(a.def));
     }
 
-    internal static void Fit(Pawn p,C path,int rank,bool company,Map destination,TechLevel? supplier=null){
+    // Approximate the protection of commonly hit regions. Use actual
+    // quality and condition, and penalize a loss of movement speed.
+    internal static float Defense(Pawn p){
+        float value=0;
+        foreach(var a in p.apparel.WornApparel){
+            var gear=a.def.apparel;
+            float coverage=(gear.CoversBodyPartGroup(BodyPartGroupDefOf.Torso)?.55f:0)
+                +(gear.CoversBodyPartGroup(BodyPartGroupDefOf.Legs)?.25f:0)
+                +(gear.CoversBodyPartGroup(BodyPartGroupDefOf.FullHead) || gear.CoversBodyPartGroup(BodyPartGroupDefOf.UpperHead)?.2f:0);
+            value+=coverage*(a.GetStatValue(StatDefOf.ArmorRating_Sharp)+.5f*a.GetStatValue(StatDefOf.ArmorRating_Blunt))
+                +Move(a.def)*.2f;
+        }
+        return value;
+    }
+    // Zero for a sidegrade, half a band for a small gain, one band for
+    // either a clear improvement or two independent modest gains.
+    internal static float Charge(float weapon,float armor){
+        if(weapon>=.2f || armor>=.15f || weapon>=.05f && armor>=.04f)return 1;
+        return weapon>=.05f || armor>=.04f?.5f:0;
+    }
+
+    static float Performance(ThingWithComps item){
+        if(item.def.IsMeleeWeapon)return item.GetStatValue(StatDefOf.MeleeWeapon_AverageDPS);
+        var v=item.TryGetComp<CompEquippable>()?.PrimaryVerb?.verbProps;
+        if(v?.defaultProjectile?.projectile==null || v.range<=0)return 0;
+        int shots=Math.Max(1,v.burstShotCount);
+        float cycle=v.warmupTime+item.GetStatValue(StatDefOf.RangedWeapon_Cooldown)+(shots-1)*v.ticksBetweenBurstShots/60f;
+        float accuracy=(item.GetStatValue(StatDefOf.AccuracyShort)+item.GetStatValue(StatDefOf.AccuracyMedium))*.5f;
+        return shots*v.defaultProjectile.projectile.GetDamageAmount(item)*accuracy/Math.Max(.25f,cycle);
+    }
+
+    internal static float Fit(Pawn p,C path,int rank,bool company,Map destination,TechLevel? supplier=null){
         var tech=RimDndMod.Settings?.limitGearTech==false?TechLevel.Spacer:supplier??p.Faction.def.techLevel;
         if(company)tech=GuildOutfit.Tech;
         bool heavy=path is C.Paladin or C.Fighter or C.Cleric;
@@ -184,7 +221,7 @@ internal static class AdventurerKit
             cold && worn.Sum(a=>a.GetStatValue(StatDefOf.Insulation_Cold))+.1f<original.Sum(a=>a.GetStatValue(StatDefOf.Insulation_Cold))){
             foreach(var a in created)a.Destroy();
         }else if(created.Count>0)CommitClothes(p,removed,created);
-        UpgradeWeapon(p,path,rank,tech,quality);
+        return UpgradeWeapon(p,path,rank,tech,quality);
     }
 
     static void CommitClothes(Pawn p,List<Apparel> removed,List<Apparel> added){
@@ -204,11 +241,13 @@ internal static class AdventurerKit
         }
     }
 
-    static void UpgradeWeapon(Pawn p,C path,int rank,TechLevel tech,Q quality){
+    static float UpgradeWeapon(Pawn p,C path,int rank,TechLevel tech,Q quality){
         var old=p.equipment?.Primary;
         if(old==null || ExtendedCombat.Enabled || !Weapon(old.def) || Protected(old) || Grade(old)>quality ||
             p.kindDef.forceWeaponQuality!=null || p.kindDef.weaponStyleDef!=null || p.kindDef.weaponTags.NullOrEmpty() ||
-            p.apparel.WornApparel.Any(a=>OptionalShields.IsPhysical(a)))return;
+            p.apparel.WornApparel.Any(a=>OptionalShields.IsPhysical(a)))return 0;
+        float baseline=Performance(old);
+        if(baseline<=0)return 0;
         bool ranged=old.def.IsRangedWeapon;
         float Score(ThingDef d){
             var verb=d.Verbs.FirstOrDefault(v=>v.defaultProjectile!=null);
@@ -222,17 +261,22 @@ internal static class AdventurerKit
             d.GetStatValueAbstract(StatDefOf.Mass)<=old.GetStatValue(StatDefOf.Mass)+(path==C.Fighter?3:1) && Score(d)>=Score(old.def)).OrderByDescending(Score).ThenBy(d=>d.defName,StringComparer.Ordinal)){
             var stuff=Material(p,d,rank,tech);
             if(d.MadeFromStuff && stuff==null)continue;
-            if(d==old.def && stuff==old.Stuff && quality<=Grade(old))return;
+            if(d==old.def && stuff==old.Stuff && quality<=Grade(old))return 0;
             var item=Create(d,stuff,quality);
             var verb=item.TryGetComp<CompEquippable>()?.PrimaryVerb;
-            if(!EquipmentUtility.CanEquip(item,p) || item.MarketValue<old.MarketValue ||
+            if(!EquipmentUtility.CanEquip(item,p) ||
                 ranged && (verb==null || !ExtendedCombat.FiresProjectile(verb) || ExtendedCombat.Ammunition(verb)==null)){
+                item.Destroy();continue;
+            }
+            float gain=Performance(item)/baseline-1;
+            if(gain<.05f || ranged && verb.verbProps.range<old.TryGetComp<CompEquippable>().PrimaryVerb.verbProps.range){
                 item.Destroy();continue;
             }
             p.equipment.Remove(old);
             p.equipment.AddEquipment(item);
             old.Destroy();
-            return;
+            return gain;
         }
+        return 0;
     }
 }

@@ -204,7 +204,7 @@ public sealed partial class OriginComp
                 var bill=new RaidPremium();
                 foreach(var p in arrivals){
                     var c=p.GetComp<OriginComp>();
-                    if(c?.HostileAdventurer==true)bill.Add(p.kindDef.combatPower,c.Build.Level,c.Build.ClassAt(1));
+                    if(c?.HostileAdventurer==true)bill.Add(p.kindDef.combatPower,c.Build.Level,c.Build.ClassAt(1),c.IssuedGearPoints);
                 }
                 return bill.Total(1);
             }

@@ -1,6 +1,6 @@
 # Phase C · Combat trials
 
-See [C3 longer battles and equipment delivery](RaidC3.md) for the current tests. In particular, a charged gear allowance does not prove that the outfitter ran.
+See [C3 longer battles and equipment delivery](RaidC3.md) for the current tests. In particular, a reserved gear allowance does not prove that the outfitter ran. See [the fix and counterspell measurements](RaidC3.md#follow-up).
 
 Rounds one through four describe the previous planner and AI. For current behavior see round five. For party tests the requested level now sets all eight defenders' levels in both fixed and automatic modes. Automatic uses the live colony ceiling. Keep guardLevel identical across controls.
 

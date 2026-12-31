@@ -37,6 +37,9 @@ The Stronghold truce probe caught a defender still owned by a map Lord after wit
 
 ## Colony rules and ordinary raids
 
+- Guide maintainer handoff for C3. Only combat improvements consume the reserved equipment points. Small gains cost half, clear gains cost the full band. No new player steps. Verify the English and Chinese Raid chapter and gear setting.
+- Run the standard Frontier gear probe before and after recruitment. Compare early fits, first spawn fits, disabled equipment, locked clothing, CE weapon retention and the saved inventory on reload. Use the [incident matrix](RaidC3.md#follow-up) to catch late class assignment.
+
 See [Phase C combat trials](RaidTrials.md) for the isolated battle runner, sample findings and limits.
 
 - Load disposable copies of the 0.6.2 Core and both-pack ColonyRoundTrip fixtures with their original test-only ColonyLab component. Run `-rrfrontier -rrbaseline`, then run against Updated with `-rimdndreload`. Verify legacy pack flags, no added factions, new costs, weights, rank and exclusions.

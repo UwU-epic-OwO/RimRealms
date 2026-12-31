@@ -64,9 +64,9 @@ internal partial struct RaidPremium
     internal static float Rate{
         get{float rate=.15f;TrialRate(ref rate);return rate;}
     }
-    internal void Add(float power,int rank,C path){
+    internal void Add(float power,int rank,C path,float? gear=null){
         float price=RaidLevels.Cost(power,rank,path);
-        baseCost+=price;
+        baseCost+=gear.HasValue?price-RaidLevels.GearCost(rank)+gear.Value:price;
         if(!OriginComp.RaidFireball(path,rank))return;
         float training=price-RaidLevels.GearCost(rank);
         burst+=training;
@@ -147,7 +147,7 @@ internal static class AdventurerParty
 
     // Match classes to bodies, then settle individual levels within the remaining budget.
     internal static List<(Pawn pawn,C path,int rank,bool keepBody)> Plan(List<Pawn> pool,int wanted,RaidLevels levels,float budget,
-        Options rules=null,List<(C path,int rank)> orders=null){
+        Options rules=null,List<(C path,int rank)> orders=null,Func<Pawn,C,int,bool,float> deliver=null){
         var available=pool.Select(p=>new Candidate(p)).ToList();
         var picks=new List<(Candidate body,C path)>();
         float scale=(rules?.classCostPercent??100)/100f;
@@ -176,13 +176,14 @@ internal static class AdventurerParty
         for(int i=0;i<targets.Length;i++)
             targets[i]=orders!=null && i<orders.Count?orders[i].rank:levels.party;
         var ranks=new int[picks.Count];
+        var issued=new float?[picks.Count];
         float Price(){
             var premium=new RaidPremium();
             float ancestry=0;
             for(int i=0;i<picks.Count;i++){
                 var (body,path)=picks[i];
                 ancestry+=body.ancestryCost;
-                premium.Add(body.power,ranks[i],path);
+                premium.Add(body.power,ranks[i],path,issued[i]);
             }
             return ancestry+premium.Total(scale);
         }
@@ -242,7 +243,19 @@ internal static class AdventurerParty
                     if(Price()>budget+.001f)ranks[i]--;
                 }
             }
-            for(int i=0;i<picks.Count;i++)result.Add((picks[i].body.pawn,picks[i].path,ranks[i],picks[i].body.keepBody));
+            // Settle each delivered outfit. Later seats may recover a lost
+            // step from the savings, never above the original roll.
+            for(int i=0;i<picks.Count;i++){
+                var (body,path)=picks[i];
+                if(deliver!=null && adaptive && drop>0){
+                    while(ranks[i]<targets[i]){
+                        ranks[i]++;
+                        if(Price()>budget+.001f){ranks[i]--;break;}
+                    }
+                }
+                result.Add((body.pawn,path,ranks[i],body.keepBody));
+                issued[i]=deliver?.Invoke(body.pawn,path,ranks[i],body.keepBody);
+            }
             break;
         }
         return result;
