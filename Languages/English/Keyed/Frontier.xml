@@ -128,6 +128,9 @@
   <RR_ChainLashes>Two lashes</RR_ChainLashes>
   <RR_ChainWyrm>Bite and two claws</RR_ChainWyrm>
   <RR_BeastSweep>Wing strike / tail sweep</RR_BeastSweep>
-  <RR_SweepDetails>Hostile adults warn before striking within 4 / 3 cells.</RR_SweepDetails>
+  <RR_DragonScales>Dragon scales · masterwork steel plate · {0}</RR_DragonScales>
+  <RR_DragonElement>Elemental immunity · {0}</RR_DragonElement>
+  <RR_DragonAge>Young resist, adults are immune</RR_DragonAge>
+  <RR_SweepDetails>Hostile adults warn before wing strikes (4 cells) and sweeping tails (3 cells). Both push enemies back. If surrounded, a dragon with healthy wings can fly 5–6 cells under open sky once every 8 seconds. A badly hurt boss can ready an extra strike once.</RR_SweepDetails>
   <RR_PrimaryOnly>Primary attack only. Follow-ups and special abilities are excluded.</RR_PrimaryOnly>
 </LanguageData>

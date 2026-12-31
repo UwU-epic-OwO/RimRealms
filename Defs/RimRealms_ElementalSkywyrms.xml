@@ -27,7 +27,7 @@
   <ThingDef ParentName="RRWildBase">
     <defName>RimRealms_FrostSkywyrm</defName>
     <label>frost skywyrm</label>
-    <description>A frost skywyrm can lie motionless on a snowfield for hours. The first sign of its presence is often a plume of ice crystals drifting against the wind. Its pale scales resist cold, but it struggles in the heat.\n\nA calf learns to breathe frost at one year and can fly at three. An experienced handler can tame and train it.</description>
+    <description>A frost skywyrm can lie motionless on a snowfield for hours. The first sign of its presence is often a plume of ice crystals drifting against the wind. Its pale scales resist cold, but it struggles in the heat.\n\nA calf learns to breathe frost at one year and can fly at three. An experienced handler can tame and train it.\n\nYoung skywyrms take half damage from cold. At age three they become immune to cold and their scales protect like masterwork steel plate.</description>
     <statBases>
       <ComfyTemperatureMin>-65</ComfyTemperatureMin>
       <ComfyTemperatureMax>25</ComfyTemperatureMax>
@@ -88,7 +88,7 @@
   <ThingDef ParentName="RRWildBase">
     <defName>RimRealms_StormSkywyrm</defName>
     <label>storm skywyrm</label>
-    <description>Storm skywyrms ride the updrafts above open country. When one folds its wings to strike, sparks leap between its horns. Its violet scales resist lightning, and a single breath can send a crackling discharge through a pack of attackers.\n\nA calf learns to breathe lightning at one year and can fly at three. An experienced handler can tame and train it.</description>
+    <description>Storm skywyrms ride the updrafts above open country. When one folds its wings to strike, sparks leap between its horns. Its violet scales resist lightning, and a single breath can send a crackling discharge through a pack of attackers.\n\nA calf learns to breathe lightning at one year and can fly at three. An experienced handler can tame and train it.\n\nYoung skywyrms take half damage from lightning. At age three they become immune to lightning and their scales protect like masterwork steel plate.</description>
     <statBases>
       <ComfyTemperatureMin>-25</ComfyTemperatureMin>
       <ComfyTemperatureMax>45</ComfyTemperatureMax>
@@ -149,7 +149,7 @@
   <ThingDef ParentName="RRWildBase">
     <defName>RimRealms_VenomSkywyrm</defName>
     <label>venom skywyrm</label>
-    <description>A venom skywyrm hunts among the reeds and undergrowth of warm, wet country. It opens its jaws and exhales a poisonous mist into the brush, then waits for its prey to stumble into the open. Its own scales resist poison.\n\nA calf learns to breathe poison at one year and can fly at three. An experienced handler can tame and train it.</description>
+    <description>A venom skywyrm hunts among the reeds and undergrowth of warm, wet country. It opens its jaws and exhales a poisonous mist into the brush, then waits for its prey to stumble into the open. Its own scales resist poison.\n\nA calf learns to breathe poison at one year and can fly at three. An experienced handler can tame and train it.\n\nYoung skywyrms take half damage from poison. At age three they become immune to poison and their scales protect like masterwork steel plate.</description>
     <statBases>
       <ComfyTemperatureMin>5</ComfyTemperatureMin>
       <ComfyTemperatureMax>55</ComfyTemperatureMax>

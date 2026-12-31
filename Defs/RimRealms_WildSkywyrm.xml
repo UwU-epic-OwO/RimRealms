@@ -19,7 +19,7 @@
       </li>
     </modExtensions>
     <label>skywyrm</label>
-    <description>A sapphire-scaled dragon with swept golden horns. Its wings fold tightly against its back as it stalks prey. Behind its breastbone, a breath sac stores the fuel for its fiery breath.\n\nSkywyrms bear live young. A calf becomes a juvenile at one year and reaches maturity at three. An experienced handler can tame a skywyrm and train it to work alongside the colony.</description>
+    <description>A sapphire-scaled dragon with swept golden horns. Its wings fold tightly against its back as it stalks prey. Behind its breastbone, a breath sac stores the fuel for its fiery breath.\n\nSkywyrms bear live young. A calf becomes a juvenile at one year and reaches maturity at three. An experienced handler can tame a skywyrm and train it to work alongside the colony.\n\nYoung skywyrms take half damage from fire. At age three they become immune to fire and their scales protect like masterwork steel plate.</description>
     <statBases>
       <MarketValue>2600</MarketValue>
       <Wildness>0.94</Wildness>

@@ -273,6 +273,7 @@ internal static class Registry
         var toxic=StatDefOf.ToxicResistance;
         toxic.parts=toxic.parts==null?new():new(toxic.parts);
         toxic.parts.Add(new PoisonWardPart());
+        DragonScales.Register();
         var market=StatDefOf.MarketValue;
         market.parts=market.parts==null?new():new(market.parts);
         market.parts.Add(new ClassWealthPart{parentStat=market});

@@ -18,18 +18,25 @@ internal static class HydraMotion
     static HydraMotion(){
         var h=new Harmony("rimrealms.monster.motion");
         h.Patch(AccessTools.Method(typeof(PawnRenderNodeWorker),"ScaleFor"),postfix:new HarmonyMethod(typeof(HydraMotion),nameof(Scale)));
+        h.Patch(AccessTools.Method(typeof(PawnRenderNodeWorker),"RotationFor"),postfix:new HarmonyMethod(typeof(HydraMotion),nameof(Turn)));
         h.Patch(AccessTools.Method(typeof(PawnRenderNode),"GetMesh"),postfix:new HarmonyMethod(typeof(HydraMotion),nameof(Pose)));
         h.Patch(AccessTools.DeclaredMethod(typeof(PawnRenderer),"ParallelGetPreRenderResults"),prefix:new HarmonyMethod(typeof(HydraMotion),nameof(Live)));
     }
     static void Live(PawnRenderer __instance,Pawn ___pawn,ref bool disableCache){
         if(___pawn.GetComp<MonsterCombat>() is not {} c)return;
         bool active=c.headTick>GenTicks.TicksGame;
-        if(c.rank!=MonsterRank.Ordinary || active)disableCache=true;
+        if(c.rank!=MonsterRank.Ordinary || active || c.spinUntil>GenTicks.TicksGame)disableCache=true;
         // Draw requests retain their meshes. Refresh once more to restore the resting plane.
         if((active || c.posed) && __instance.renderTree?.rootNode is {} node){
             node.requestRecache=true;
             c.posed=active;
         }
+    }
+    static void Turn(PawnRenderNode __0,PawnDrawParms __1,ref Quaternion __result){
+        if(__0 is not PawnRenderNode_AnimalPart_Body || (__1.flags&(PawnRenderFlags.Portrait|PawnRenderFlags.Cache|PawnRenderFlags.Statue))!=0 ||
+           __1.pawn.GetComp<MonsterCombat>() is not {} c)return;
+        int left=c.spinUntil-GenTicks.TicksGame;
+        if(left>0 && left<=18)__result=Quaternion.AngleAxis(360f*(1f-left/18f),Vector3.up)*__result;
     }
     static void Scale(PawnRenderNode __0,PawnDrawParms __1,ref Vector3 __result){
         if(__0 is PawnRenderNode_AnimalPart_Body && __1.pawn.GetComp<MonsterCombat>() is {rank:not MonsterRank.Ordinary} c)

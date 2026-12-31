@@ -128,6 +128,9 @@
   <RR_ChainLashes>两次触手攻击</RR_ChainLashes>
   <RR_ChainWyrm>一次撕咬与两次爪击</RR_ChainWyrm>
   <RR_BeastSweep>飞翅打击 / 神龙摆尾</RR_BeastSweep>
-  <RR_SweepDetails>敌对成龙出招前会预警，翼击半径 4 格，扫尾半径 3 格。</RR_SweepDetails>
+  <RR_DragonScales>龙鳞 · 大师级钢制板甲 · {0}</RR_DragonScales>
+  <RR_DragonElement>元素免疫 · {0}</RR_DragonElement>
+  <RR_DragonAge>幼年减半，成年免疫</RR_DragonAge>
+  <RR_SweepDetails>敌对成龙会预警后击退周围敌人，翼击半径 4 格，扫尾半径 3 格。被围攻时，双翼健全的龙可在露天飞离约 5–6 格，冷却 8 秒。首领重伤后可额外准备一次攻击。</RR_SweepDetails>
   <RR_PrimaryOnly>仅统计主攻击，未计入追加攻击和特殊能力。</RR_PrimaryOnly>
 </LanguageData>

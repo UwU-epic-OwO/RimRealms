@@ -13,14 +13,28 @@ public sealed partial class OriginComp
 {
     internal IntVec3 BeastArena(Map map)=>PrepareCombatField(map);
     // Smoke only. Each file is a shard of paired fights, one fresh roster per row.
+    static Pawn trackedDragon;
+    static string terminal;
+    static void BeforeDragonDeath(Pawn __instance,Hediff __1){
+        if(__instance!=trackedDragon)return;
+        var h=__instance.health;
+        terminal=$"{h.ShouldBeDeadFromRequiredCapacity()?.defName??"none"}|{h.InPainShock}|{h.ShouldBeDeadFromLethalDamageThreshold()}|{__1?.Part?.def.defName}|{h.hediffSet.GetPartHealth(__instance.RaceProps.body.corePart)}";
+    }
     void MonsterTrials(Map map,Action<string> log){
+        foreach(var _ in DragonTrialFrames(map,log,false)){}
+    }
+    internal IEnumerable<int> DragonTrialFrames(Map map,Action<string> log,bool record){
+        int frame=0;
+        if(GenCommandLine.CommandLineArgPassed("rrdragon"))
+            new HarmonyLib.Harmony("rimrealms.trials").Patch(HarmonyLib.AccessTools.Method(typeof(Pawn),"Kill"),
+                prefix:new HarmonyLib.HarmonyMethod(typeof(OriginComp),nameof(BeforeDragonDeath)));
         var dir=GenFilePaths.SaveDataFolderPath;
         var center=PrepareCombatField(map);
         Caster.DeSpawn();
         var field=CellRect.CenteredOn(center,31,15);
         foreach(var cell in field)map.terrainGrid.SetTerrain(cell,TerrainDefOf.Soil);
         var output=Path.Combine(dir,"duels.csv");
-        File.WriteAllText(output,"species,seed,level,size,ticks,result,out,deaths,damage,hp,flat,base,scores,firstHit,party,variant,followups,wings,tails,breaths\n");
+        File.WriteAllText(output,"species,seed,level,size,ticks,result,out,deaths,damage,hp,flat,base,scores,firstHit,party,variant,followups,wings,tails,breaths,end,shock,capacity,threshold,core,pain,lost,scale,armor,terminal,flights,pushes\n");
         log($"mode={RimDndMod.Settings.mode} normalized={RimDndMod.Settings.normalizeAnimals}");
         var roles=new[]{C.Fighter,C.Cleric,C.Wizard,C.Warlock};
         var stats=new[]{new[]{16,12,14,10,12,10},new[]{14,10,14,10,16,10},new[]{10,14,14,16,12,8},new[]{10,14,14,10,10,16}};
@@ -28,12 +42,18 @@ public sealed partial class OriginComp
             for(int i=1;i<4;i++){roles[i]=C.Fighter;stats[i]=stats[0];}
         }
         var original=map.mapPawns.AllPawnsSpawned.ToHashSet();
-        bool Up(Pawn p)=>!p.Dead && !p.Downed && p.Spawned && p.Map==map;
+        bool Up(Pawn p)=>!p.Dead && !p.Downed && (p.Spawned && p.Map==map || p.ParentHolder is PawnFlyer && p.MapHeld==map);
         ThingWithComps Item(string id){
             var def=ThingDef.Named(id);
             var item=(ThingWithComps)ThingMaker.MakeThing(def,def.MadeFromStuff?ThingDefOf.Steel:null);
             item.TryGetComp<CompQuality>()?.SetQuality(QualityCategory.Normal,ArtGenerationContext.Outsider);
             return item;
+        }
+        if(GenCommandLine.CommandLineArgPassed("rrdragon")){
+            var plate=Item("Apparel_PlateArmor");
+            plate.GetComp<CompQuality>().SetQuality(QualityCategory.Masterwork,ArtGenerationContext.Outsider);
+            foreach(var stat in new[]{StatDefOf.ArmorRating_Sharp,StatDefOf.ArmorRating_Blunt,StatDefOf.ArmorRating_Heat})
+                log($"Steel plate {stat.defName} {plate.GetStatValue(stat):F4}");
         }
         foreach(var row in File.ReadAllLines(Path.Combine(dir,"trial.txt"))){
             var a=row.Trim().Split(' ');
@@ -80,6 +100,7 @@ public sealed partial class OriginComp
             var faction=Faction.OfAncientsHostile;
             var kind=PawnKindDef.Named("RimRealms_"+a[0]);
             Rand.PushState(seed);
+            bool scoped=true;
             try{
                 var beast=PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind,forceGenerateNewPawn:true,
                     fixedBiologicalAge:kind.RaceProps.lifeStageAges.Last().minAge+1));
@@ -89,6 +110,8 @@ public sealed partial class OriginComp
                 var monster=beast.GetComp<MonsterCombat>();
                 monster.rank=variant=="boss"?MonsterRank.Boss:variant=="elite"?MonsterRank.Elite:MonsterRank.Ordinary;
                 GuildUndead.Provision(beast);
+                if(GenCommandLine.CommandLineArgPassed("rrdragon") && seed==801 && a[0]=="WildSkywyrm")
+                    log($"Dragon {variant} {beast.GetStatValue(StatDefOf.ArmorRating_Sharp):F4} {beast.GetStatValue(StatDefOf.ArmorRating_Blunt):F4} {beast.GetStatValue(StatDefOf.ArmorRating_Heat):F4}");
                 LordMaker.MakeNewLord(faction,new LordJob_AssaultColony(faction,false,false,false,false,false),map,new[]{beast});
                 var c=beast.GetComp<OriginComp>();
                 var b=c?.Read();
@@ -107,16 +130,51 @@ public sealed partial class OriginComp
                 string profile=flat+","+Vector(b?.Baseline)+","+Vector(b?.Scores);
                 string party=string.Join("|",team.Select(p=>Vector(p.GetComp<OriginComp>().Read().Scores)));
                 var actors=team.Append(beast).ToList();
+                trackedDragon=beast;
+                terminal="";
+                var camera=center.ToVector3Shifted();
+                float zoom=8f;
+                void Follow(){
+                    var points=actors.Where(x=>x.Spawned && !x.Dead && !x.Downed).Select(p=>p.DrawPos).ToList();
+                    if(beast.ParentHolder is PawnFlyer flyer)points.Add(flyer.DrawPos);
+                    if(points.Count<2)return;
+                    float x=points.Min(v=>v.x),z=points.Min(v=>v.z),right=points.Max(v=>v.x),top=points.Max(v=>v.z);
+                    camera=UnityEngine.Vector3.Lerp(camera,new UnityEngine.Vector3((x+right)/2,0,(z+top)/2),.16f);
+                    float extent=Math.Max((right-x)*.41f,(top-z)*.7f);
+                    zoom=UnityEngine.Mathf.Lerp(zoom,Math.Max(6f,4f+extent),.15f);
+                    Find.CameraDriver.SetRootPosAndSize(camera,zoom);
+                }
+                // The game clears random scopes between rendered frames.
+                // Seed generation only for films, then use the live game stream.
+                if(record){
+                    Rand.PopState();
+                    scoped=false;
+                    Find.Selector.ClearSelection();
+                    for(int i=0;i<18;i++){Follow();yield return i<6?-1:frame++;}
+                }
                 int t=0,first=-1;
-                while(t<1800 && Up(beast) && team.Any(Up)){
+                int limit=GenCommandLine.CommandLineArgPassed("rrdragon")?5400:1800;
+                while(t<limit && Up(beast) && team.Any(Up)){
                     SyncTestPositions(actors);
                     Find.TickManager.DoSingleTick();
                     t++;
+                    if(record && t%3==0){
+                        Follow();
+                        log($"Frame {frame} {t} {monster.breaths} {monster.wings} {monster.tails} {monster.flights} {team.Count(Up)}");
+                        yield return frame++;
+                    }
                     if(first<0 && beast.records.GetValue(RecordDefOf.DamageDealt)>0)first=t;
                 }
                 string result=Up(beast)?team.Any(Up)?"timeout":"monster":team.Any(Up)?"party":"mutual";
+                if(record)for(int i=0;i<24;i++)yield return frame++;
+                var health=beast.health;
+                var set=health.hediffSet;
+                var lost=string.Join("|",set.GetMissingPartsCommonAncestors().Select(h=>h.Part.def.defName));
+                string diagnostic=FormattableString.Invariant($"{(beast.Dead?"dead":beast.Downed?"down":beast.Spawned?"up":"away")},{health.InPainShock},{health.ShouldBeDeadFromRequiredCapacity()?.defName},{health.ShouldBeDeadFromLethalDamageThreshold()},{set.GetPartHealth(beast.RaceProps.body.corePart)},{set.PainTotal:F3},{lost},{beast.HealthScale:F2},{beast.GetStatValue(StatDefOf.ArmorRating_Sharp):F2}");
                 File.AppendAllText(output,FormattableString.Invariant(
-                    $"{a[0]},{seed},{level},{size},{t},{result},{team.Count(p=>!Up(p))},{team.Count(p=>p.Dead)},{beast.records.GetValue(RecordDefOf.DamageDealt):F1},{beast.health.summaryHealth.SummaryHealthPercent:F3},{profile},{first},{party},{variant},{monster.swings},{monster.wings},{monster.tails},{monster.breaths}\n"));
+                    $"{a[0]},{seed},{level},{size},{t},{result},{team.Count(p=>!Up(p))},{team.Count(p=>p.Dead)},{beast.records.GetValue(RecordDefOf.DamageDealt):F1},{beast.health.summaryHealth.SummaryHealthPercent:F3},{profile},{first},{party},{variant},{monster.swings},{monster.wings},{monster.tails},{monster.breaths},{diagnostic},{terminal},{monster.flights},{monster.pushes}\n"));
+                while(beast.ParentHolder is PawnFlyer && t++<limit+360)Find.TickManager.DoSingleTick();
+                if(beast.ParentHolder is PawnFlyer)throw new Exception("Stranded dragon");
                 foreach(var p in actors.Concat(map.mapPawns.AllPawnsSpawned.Where(p=>!original.Contains(p))).Distinct().ToList()){
                     if(p.Corpse?.Spawned==true)p.Corpse.Destroy();
                     else if(p.Spawned)p.DeSpawn();
@@ -124,7 +182,7 @@ public sealed partial class OriginComp
                 foreach(var cell in field)
                     foreach(var thing in cell.GetThingList(map).ToList())
                         if(thing is Fire or Projectile or Filth || thing.def.category==ThingCategory.Item)thing.Destroy();
-            }finally{Rand.PopState();}
+            }finally{if(scoped)Rand.PopState();}
         }
         log("Monster matrix complete");
     }
@@ -132,6 +190,15 @@ public sealed partial class OriginComp
 
 public sealed partial class FrontierChecks
 {
+    IEnumerator<int> film;
+    bool RecordFight(){
+        if(frame++<10)return true;
+        var map=Find.CurrentMap;
+        film??=map.mapPawns.FreeColonistsSpawned.First().GetComp<OriginComp>().DragonTrialFrames(map,LogLine,true).GetEnumerator();
+        if(!film.MoveNext()){film.Dispose();return false;}
+        if(film.Current>=0)UnityEngine.ScreenCapture.CaptureScreenshot(Path.Combine(Dir,$"shot{film.Current:D5}.png"));
+        return true;
+    }
     readonly Pawn[] exhibits=new Pawn[6];
     IntVec3 arena;
     void BeastShow(int tick){

@@ -200,7 +200,9 @@ public sealed partial class OriginComp
         }
         void Apply(CreatureProfileDef profile,ref Protections effects){
             if(profile==null)return;
-            if(profile.resistance!=0)effects.Grant(profile.resistance,profile.concept);
+            if(profile.resistance!=0)effects.Grant(profile.resistance,profile.concept,
+                profile==creature.profile && !creature.transformed && DragonScales.Adult(Caster) &&
+                profile.resistance==SkywyrmComp.ElementOf(Caster.def.defName));
             if(profile.immunity!=0)effects.Grant(profile.immunity,profile.concept,true);
         }
         Apply(creature.profile,ref result);

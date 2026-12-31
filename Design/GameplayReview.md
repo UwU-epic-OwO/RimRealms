@@ -218,3 +218,9 @@ A captain issued a cloth coat could appear in full flak because the arrival hook
 ### Cached animal poses
 
 A changed head index can still draw the previous body mesh when draw requests are cached. Run -rrfrontier -rrbeastshow -rrdeploy on a disposable autostart profile. Compare ranks.png and bite0 through bite4. Check each neck moves separately, labels follow scale, wing and tail marks appear and hidden monsters stay hidden in play. Use -rrfrontier -rrregrowtest separately for training, missing jaws, fire and regrowth. Guide maintainers should mention monster labels and leaving the warning circle.
+
+### Wyrm survival and flight
+
+Read lethal capacity and pain in the prefix to Pawn.Kill. A dead pawn can report missing Consciousness even when it went down from pain. Run -rrfrontier -rrforces -rrmonsters -rrfighters -rrdragon on a disposable map. Check that the beast remains in the fight while held by PawnFlyer and that the trial waits for landing before cleanup. In a recording, release Rand.PushState before yielding to the renderer. The game clears that stack between frames. Confirm the final standing count against duels.csv if the last tick falls between captures.
+
+Run -rimdndclass -rrskyarmor with and without CE and -rimdndclass -rrsky in an isolated home colony. Enable Bestiary encounters on the test map before checking the wild dragon setting. Confirm young resistance, adult immunity, steel plate ratings and wing coverage. The guide now covers knockback, outdoor escape and adult immunity.

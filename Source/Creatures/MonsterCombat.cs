@@ -8,7 +8,7 @@ using Verse;
 namespace RimDND;
 
 [StaticConstructorOnStartup]
-public sealed class MonsterCombat : ThingComp
+public sealed partial class MonsterCombat : ThingComp
 {
     static MonsterCombat(){
         var h=new Harmony("rimrealms.monsters");
@@ -31,6 +31,10 @@ public sealed class MonsterCombat : ThingComp
     int pending,next,lockUntil,specialDue,impact,scan;
     bool wing;
     Pawn focus;
+    int launchAt,flightReady;
+    bool rallied;
+    internal int flights,pushes;
+    internal int spinUntil;
     const string Bite="Teeth", Left="FrontLeftPaw", Right="FrontRightPaw", Hands="Hands", Tail="RR_DrakeTail";
     static readonly string[] groups={Bite,Bite,Bite,Bite,Bite,Left,Right,Hands,Hands,Tail};
 
@@ -41,6 +45,9 @@ public sealed class MonsterCombat : ThingComp
         Scribe_Values.Look(ref lockUntil,"rrStrikeLock");
         Scribe_Values.Look(ref specialDue,"rrDragonReady");
         Scribe_Values.Look(ref impact,"rrSweepTick");
+        Scribe_Values.Look(ref flightReady,"rrWyrmFlightReady");
+        Scribe_Values.Look(ref launchAt,"rrWingLeap");
+        Scribe_Values.Look(ref rallied,"rrWyrmRally");
         Scribe_Values.Look(ref wing,"rrWing");
         Scribe_References.Look(ref focus,"rrPrey");
     }
@@ -97,6 +104,13 @@ public sealed class MonsterCombat : ThingComp
     int Radius=>wing?4:3;
     void Sweep(int now){
         if(Actor.Faction==Faction.OfPlayer || !Actor.HostileTo(Faction.OfPlayer))return;
+        if(launchAt>0 && now>=launchAt){
+            launchAt=0;
+            if(Leap()){
+                flightReady=now+480;
+                return;
+            }
+        }
         if(impact>0){
             if(now<impact)return;
             impact=0;
@@ -110,12 +124,22 @@ public sealed class MonsterCombat : ThingComp
                 int bonus=WeaponBonuses.Flat(Actor.GetComp<OriginComp>().Read(),WeaponFamily.Melee);
                 var hit=new DamageInfo(DamageDefOf.Blunt,(wing?10:18)+bonus/2,.22f,-1,Actor);
                 ExtendedCritical.BorrowedStrike(Actor,p,hit);
-                if(wing && p.Spawned && !p.Downed)p.stances.stagger.StaggerFor(45,.45f);
+                if(p.Spawned && !p.Dead && !p.Downed && Ready){
+                    Push(p,wing?3:2);
+                    p.stances.stagger.StaggerFor(wing?45:24,.45f);
+                }
             }
+            if(wing && victims.Length>=2 && now>=flightReady)launchAt=now+16;
             return;
         }
-        if(now<specialDue || now<scan)return;
+        if(now<scan)return;
         scan=now+12;
+        if(!rallied && rank==MonsterRank.Boss && Actor.health.hediffSet.PainTotal>=.45f){
+            rallied=true;
+            specialDue=now;
+            wing=false;
+        }
+        if(now<specialDue)return;
         int close=0,near=0;
         foreach(var p in Actor.Map.mapPawns.AllPawnsSpawned)if(Enemy(p,4)){
             near++;
@@ -133,9 +157,9 @@ public sealed class MonsterCombat : ThingComp
     public override void CompTickInterval(int delta){
         if(pending==0 && Body!=Anatomy.Wyrm)return;
         int now=GenTicks.TicksGame;
-        if(!Ready){pending=impact=0;focus=null;return;}
+        if(!Ready){pending=impact=launchAt=0;focus=null;return;}
         if(Body==Anatomy.Wyrm)Sweep(now);
-        if(pending==0 || now<next)return;
+        if(!Actor.Spawned || pending==0 || now<next)return;
         int slot=First(pending);
         if(slot<0){pending=0;return;}
         pending&=~(1<<slot);

@@ -196,7 +196,8 @@ public sealed class SkywyrmComp : ThingComp
         if(BreathBlock!=null || !Valid(t))return false;
         var combat=Wyrm.GetComp<MonsterCombat>();
         if(combat!=null)combat.breaths++;
-        int delay=!Tame && Stage>=2?combat?.rank switch{MonsterRank.Boss=>180,MonsterRank.Elite=>240,_=>360}:360;
+        // Toxic buildup persists across breaths. Keep its ordinary cadence at every rank.
+        int delay=!Tame && Stage>=2 && Element!=D.Poison?combat?.rank switch{MonsterRank.Boss=>180,MonsterRank.Elite=>240,_=>360}:360;
         breathDue=GenTicks.TicksGame+delay;
         var targets=Wyrm.Map.mapPawns.AllPawnsSpawned.Where(Valid).ToArray();
         DragonBody.Exhale(Wyrm,t,targets,Damage,Element,reach:Range);

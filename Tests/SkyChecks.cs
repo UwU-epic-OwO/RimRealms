@@ -56,12 +56,18 @@ public sealed partial class GameProbe
             if(!p.Spawned)GenSpawn.Spawn(p,cell,map);
             var body=p.RaceProps.body;
             float sharp=p.GetStatValue(StatDefOf.ArmorRating_Sharp),blunt=p.GetStatValue(StatDefOf.ArmorRating_Blunt);
+            if(DragonScales.Adult(p)){
+                var armor=ThingMaker.MakeThing(ThingDef.Named("Apparel_PlateArmor"),ThingDefOf.Steel);
+                armor.TryGetComp<CompQuality>().SetQuality(QualityCategory.Masterwork,ArtGenerationContext.Outsider);
+                foreach(var stat in new[]{StatDefOf.ArmorRating_Sharp,StatDefOf.ArmorRating_Blunt,StatDefOf.ArmorRating_Heat})
+                    check(p.GetStatValue(stat)+.001f>=armor.GetStatValue(stat),"Masterwork steel scale floor "+stat.defName);
+            }
             // Vanilla bolt-action AP exceeds the gels' armor, so use a machine pistol for those two.
             var bullet=ThingDef.Named(ce?"Bullet_303British_FMJ":body.defName=="RR_GelBody"?"Bullet_MachinePistol":"Bullet_BoltActionRifle");
             log($"{p.def.defName} {body.defName} sharp={sharp} blunt={blunt} incoming={p.GetStatValue(StatDefOf.IncomingDamageFactor)} {bullet.defName}");
             if(id=="dragon" || SkywyrmComp.IsNative(p)){
                 check(body.defName=="RR_SkywyrmBody" && body.AllParts.Count(r=>r.def.defName=="RR_DrakeWing")==2 &&
-                    sharp>0 && blunt>0 && (ce || Math.Abs(sharp-.45f)<.001f && Math.Abs(blunt-.18f)<.001f),"Skywyrm anatomy and ratings");
+                    sharp>0 && blunt>0 && (DragonScales.Adult(p) || ce || Math.Abs(sharp-.45f)<.001f && Math.Abs(blunt-.18f)<.001f),"Skywyrm anatomy and ratings");
             }
             foreach(var part in body.AllParts){
                 int count=part.groups.Count(g=>g.defName=="CoveredByNaturalArmor");
@@ -103,6 +109,7 @@ public sealed partial class GameProbe
         }));
         Pawn dragon;
         if(!reload){
+            Current.Game.GetComponent<SetupControls>().bestiaryEncounters=true;
             RimDndMod.Settings.wildDragons=false;
             check(!entry.Worker.TryExecute(parms),"World rule blocks visits");
             RimDndMod.Settings.wildDragons=true;
@@ -141,6 +148,7 @@ public sealed partial class GameProbe
                 var child=PawnGenerator.GeneratePawn(new PawnGenerationRequest(dragon.kindDef,null,tile:map.Tile,
                     forceGenerateNewPawn:true,fixedBiologicalAge:age,canGeneratePawnRelations:false));
                 GenSpawn.Spawn(child,site+new IntVec3(age<1?-4:-2,0,0),map);
+                check(child.GetComp<OriginComp>().BreathDefense(SkywyrmComp.ElementOf(child.def.defName))==.5f,"Immature resistance");
                 check(child.ageTracker.CurLifeStageIndex==(int)age && child.GetComp<SkywyrmComp>().FlightBlock!=null &&
                     Creatures.Of(child).CombatPower<Creatures.Of(dragon).CombatPower,"Life stage "+age);
                 child.Rotation=Rot4.East;
@@ -157,8 +165,10 @@ public sealed partial class GameProbe
                 var family=new[]{DamageFamily.Fire,DamageFamily.Cold,DamageFamily.Lightning,DamageFamily.Poison}[i];
                 check(comp.Element==family && Creatures.Of(grown).profile?.resistance==family && comp.BreathBlock==null &&
                     grown.kindDef.lifeStages.Count==3 && grown.AllComps.OfType<SkywyrmComp>().Count()==1,"Element and anatomy "+k.label);
-                check(grown.GetComp<OriginComp>().BreathDefense(family)==.5f &&
-                    grown.GetComp<OriginComp>().BreathDefense(DamageFamily.Force)==1f,"Half damage only for matching element "+k.label);
+                check(grown.GetComp<OriginComp>().BreathDefense(family)==0f &&
+                    grown.GetComp<OriginComp>().BreathDefense(DamageFamily.Force)==1f,"Immunity only for matching element "+k.label);
+                if(i==0)check(grown.GetStatValue(StatDefOf.Flammability)==0 && !FireUtility.CanEverAttachFire(grown),"Fireproof scales");
+                if(i==3)check(grown.GetStatValue(StatDefOf.ToxicResistance)>=1 && grown.GetComp<OriginComp>().VenomFactor==0,"Venom immunity");
                 // Test the impact on an unarmored adult without faction xenotype rolls.
                 // A random pirate can have elemental defenses or poison immunity.
                 var victim=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist,Faction.OfPlayer,

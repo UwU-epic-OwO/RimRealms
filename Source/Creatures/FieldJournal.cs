@@ -97,7 +97,7 @@ public sealed class MainTabWindow_FieldJournal : MainTabWindow
         var mapping=Creatures.Mapping(race);
         string text=hint+"\n\n"+race.description;
         if(mapping!=null){
-            if(mapping.resistance!=0)text+="\n\n"+T("Resist")+"   "+DisplayText.Get(mapping.resistance.ToString());
+            if(mapping.resistance!=0)text+="\n\n"+(MonsterProfile.For(race)?.Body==Anatomy.Wyrm?"RR_DragonAge".Translate().ToString():T("Resist"))+"   "+DisplayText.Get(mapping.resistance.ToString());
             if(mapping.immunity!=0)text+="\n\n"+T("Immune")+"   "+DisplayText.Get(mapping.immunity.ToString());
         }
         return text;

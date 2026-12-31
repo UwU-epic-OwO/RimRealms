@@ -24,11 +24,11 @@
   <RimRealms_Earth.label>土元素</RimRealms_Earth.label>
   <RimRealms_Earth.description>被召唤来采矿、建造并保卫殖民地 24 小时的岩石精魂。</RimRealms_Earth.description>
   <RimRealms_FrostSkywyrm.label>寒霜天穹龙</RimRealms_FrostSkywyrm.label>
-  <RimRealms_FrostSkywyrm.description>寒霜天穹龙可在雪原上一动不动地伏卧数小时。其存在的最初迹象往往是一缕逆风飘散的冰晶。苍白的鳞片能抵御寒冷，但在酷热中难以支撑。\n\n幼崽一岁时学会冰冻吐息，三岁时便能飞行。经验丰富的驯兽师可驯服并训练它。</RimRealms_FrostSkywyrm.description>
+  <RimRealms_FrostSkywyrm.description>寒霜天穹龙可在雪原上一动不动地伏卧数小时。其存在的最初迹象往往是一缕逆风飘散的冰晶。苍白的鳞片能抵御寒冷，但在酷热中难以支撑。\n\n幼崽一岁时学会冰冻吐息，三岁时便能飞行。经验丰富的驯兽师可驯服并训练它。\n\n幼龙受到的寒冷伤害减半。三岁成年后免疫寒冷，龙鳞的防护相当于大师级钢制板甲。</RimRealms_FrostSkywyrm.description>
   <RimRealms_StormSkywyrm.label>风暴天穹龙</RimRealms_StormSkywyrm.label>
-  <RimRealms_StormSkywyrm.description>风暴天穹龙乘着开阔乡野上空的上升气流翱翔。当它收拢双翼发动攻击时，犄角间会迸出火花。它紫色的鳞片能抵御闪电，一次吐息便能向成群攻击者释放噼啪作响的电弧。\n\n幼崽一岁时学会闪电吐息，三岁时便能飞行。经验丰富的驯兽师可驯服并训练它。</RimRealms_StormSkywyrm.description>
+  <RimRealms_StormSkywyrm.description>风暴天穹龙乘着开阔乡野上空的上升气流翱翔。当它收拢双翼发动攻击时，犄角间会迸出火花。它紫色的鳞片能抵御闪电，一次吐息便能向成群攻击者释放噼啪作响的电弧。\n\n幼崽一岁时学会闪电吐息，三岁时便能飞行。经验丰富的驯兽师可驯服并训练它。\n\n幼龙受到的闪电伤害减半。三岁成年后免疫闪电，龙鳞的防护相当于大师级钢制板甲。</RimRealms_StormSkywyrm.description>
   <RimRealms_VenomSkywyrm.label>剧毒天穹龙</RimRealms_VenomSkywyrm.label>
-  <RimRealms_VenomSkywyrm.description>剧毒天穹龙在温暖潮湿地区的芦苇与灌木丛中捕猎。它张开双颚，向灌木丛呼出毒雾，然后等待猎物跌跌撞撞地闯入开阔地。它自身的鳞片能抵御毒素。\n\n幼崽一岁时学会毒素吐息，三岁时便能飞行。经验丰富的驯兽师可驯服并训练它。</RimRealms_VenomSkywyrm.description>
+  <RimRealms_VenomSkywyrm.description>剧毒天穹龙在温暖潮湿地区的芦苇与灌木丛中捕猎。它张开双颚，向灌木丛呼出毒雾，然后等待猎物跌跌撞撞地闯入开阔地。它自身的鳞片能抵御毒素。\n\n幼崽一岁时学会毒素吐息，三岁时便能飞行。经验丰富的驯兽师可驯服并训练它。\n\n幼龙受到的毒素伤害减半。三岁成年后免疫毒素，龙鳞的防护相当于大师级钢制板甲。</RimRealms_VenomSkywyrm.description>
   <RimRealms_Terra.label>土元素</RimRealms_Terra.label>
   <RimRealms_Terra.description>来自大地深处、身披玄武岩甲壳的精魂。石拳使其能够搬运。正常运作的共鸣核心还使其能够开采指定岩石，并以打击震慑敌人。每个部件都需保持至少一半生命值。</RimRealms_Terra.description>
   <RimRealms_Familiar.label>灵猫</RimRealms_Familiar.label>
@@ -76,7 +76,7 @@
   <RimRealms_UnseenServant.label>隐形仆役</RimRealms_UnseenServant.label>
   <RimRealms_UnseenServant.description>一道由魔法力构成的微弱轮廓，为施法者灭火、执行基础任务、搬运和清洁。</RimRealms_UnseenServant.description>
   <RimRealms_WildSkywyrm.label>天穹龙</RimRealms_WildSkywyrm.label>
-  <RimRealms_WildSkywyrm.description>长有蓝宝石鳞片与后掠金角的龙。潜行捕猎时，双翼紧贴背部收拢。胸骨后方的吐息囊储存着火焰吐息的燃料。\n\n天穹龙为胎生。幼崽一岁时成为亚成体，三岁时成年。经验丰富的驯兽师能驯服天穹龙，并训练它与殖民地一同工作。</RimRealms_WildSkywyrm.description>
+  <RimRealms_WildSkywyrm.description>长有蓝宝石鳞片与后掠金角的龙。潜行捕猎时，双翼紧贴背部收拢。胸骨后方的吐息囊储存着火焰吐息的燃料。\n\n天穹龙为胎生。幼崽一岁时成为亚成体，三岁时成年。经验丰富的驯兽师能驯服天穹龙，并训练它与殖民地一同工作。\n\n幼龙受到的火焰伤害减半。三岁成年后免疫火焰，龙鳞的防护相当于大师级钢制板甲。</RimRealms_WildSkywyrm.description>
   <RimRealms_Briar.label>荆棘狐</RimRealms_Briar.label>
   <RimRealms_Briar.description>一只以活枝为冠的狐狸。这顶冠冕让它能播种、收获和砍伐植物，并将荆棘刺入敌人体内。它用嘴叼运货物。</RimRealms_Briar.description>
   <RimRealms_Hellhound.label>地狱犬</RimRealms_Hellhound.label>

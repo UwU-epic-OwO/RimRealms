@@ -54,3 +54,32 @@ The hydra scored the only L5 sweep. Four dragon elements together defeated 31/32
 ### B3 proposal, pending review
 
 Test dragon survival first. Record the downing cause, destroyed organs, time to contact and time to second breath. Compare current dragons against a stronger torso and vital organs, then test a short wing disengagement against concentrated melee. Keep the first breath and shared stat rules fixed. Target ordinary, elite and boss dragons at four L10, L15 and L20 fighters respectively. Check for excessive low-level encounters before changing quest costs or spawn bands. Keep hydras separate and use packs or ambush tests for smaller threats.
+
+## F6-B3 · Adult skywyrms
+
+Replay a candidate with -rrfrontier -rrforces -rrmonsters -rrfighters -rrdragon using the F6-B fighter setup. The cap is 5,400 ticks. For each seed iterate stock 10, elite 15 and boss 20. Within each tier use WildSkywyrm, FrostSkywyrm, StormSkywyrm and VenomSkywyrm in order. Each trial.txt line contains species, seed, level, 4 and tier separated by spaces. In Tests/Profile/Frontier the B3PickA and B3PickB profiles use seeds 801–804 and 805–808. B3Extra0 through B3Extra3 each take two fresh seeds starting at 901, 903, 905 and 907. Tests/DragonReport.py checks these and the archived experiments, then emits summary and per-fight CSVs in Tests/Profile/F6B3. Films use -rrfrontier -rrfilm -rrfighters -rrdragon with a single line, a live game random stream after generation and three ticks per captured frame. Exclude films from the paired results.
+
+B3Before captured the state immediately before death. 49/96 fell from pain and survived, 44 were in pain shock at the kill call, two lost breathing and one lost three paws. No lethal damage threshold or zero trunk health explained the early collapse. B3Cause was an earlier postmortem diagnostic on the same seeds, excluded from comparisons.
+
+Adult scales use a masterwork steel plate StatRequest as a floor for natural armor. Ordinary unmodified plate gave 117.45% sharp, 58.725% blunt and 78.30% heat. CE uses its own units. Young dragons retain half damage. At maturity native dragons gain immunity to their own element. Fire dragons cannot ignite and venom dragons gain toxic resistance. This does not confer universal environmental temperature immunity. The summoned form retains separate defenses.
+
+| Experiment | Health multipliers | Wing escape | Wins vs L10 / L15 / L20 |
+|---|---|---|---|
+| B3Before | 1 / 1 / 1 | none | 0 / 0 / 0 of 32 |
+| B3Plate | 2.5 / 4 / 6 | none | 4 / 0 / 0 of 16 |
+| B3Moves | 2.5 / 7 / 12 | after qualifying wing impacts | 9 / 16 / 15 of 16, one boss timeout |
+| B3Cool | 2.5 / 5 / 8 | 8 seconds | 10 / 14 / 12 of 16 |
+| B3Final | 2.5 / 4 / 6 | 8 seconds | 22 / 17 / 11 of 32 |
+| B3Pick | 2.25 / 4 / 6.75 | 8 seconds | 12 / 17 / 15 of 32 |
+
+The multipliers apply to the native adult health scale of 3.8, including pain scaling. The sweep remains independent of ordinary attacks. At 45% pain a boss refreshes the special action once. During a wing escape the dragon needs two functioning wings, open sky and a clear landing in breath range. A roof can substantially change this matchup. The combat comparison does not cover a roofed mine, ranged parties, spellcasters or geared endgame parties.
+
+The fresh B3Extra profiles produced 13, 19 and 18 wins out of 32 each. Boss venom won 15 of the combined 16 trials, compared with 5–7 per other element. Keep the ordinary six-second cooldown on venom even at higher ranks because toxic buildup persists. B3Venom0 through B3Venom3 rerun only VenomSkywyrm elite and boss rows for seeds 801–804, 805–808, 901–904 and 905–908. Replace only those 32 results for final comparisons. The archived report counts 560 fights across iterations and excludes recordings and the duplicate postmortem diagnostic.
+
+| Final dragon vs four fighters | Wins / 64 | Median seconds | Fire / frost / storm / venom wins out of 16 |
+|---|---:|---:|---|
+| Ordinary vs L10 | 25 | 20.6 | 10 / 5 / 5 / 5 |
+| Elite vs L15 | 34 | 29.6 | 9 / 6 / 8 / 11 |
+| Boss vs L20 | 25 | 39.5 | 5 / 7 / 6 / 7 |
+
+All final fights resolved within 90 seconds. Treat these as estimates for this specific melee kit. Both book profiles passed, including native lineages enabled and disabled. The isolated Chinese no-DLC film emitted a translation count warning also present in the earlier film setup. The complete Chinese guide profile and static localization checks passed. Direct play from a 0.6.2 save, sustained indoor dragon combat, mounted interactions and CE balance remain untested here.

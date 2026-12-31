@@ -108,6 +108,7 @@ internal static class CombatConversions
         }catch(Exception e){Log.Warning("[RimRealms] CE ranged evasion unavailable. "+e.Message);}
     }
     static void Health(Pawn __instance,ref float __result){
+        __result*=DragonScales.Health(__instance);
         if(SetupControls.BodyHealth)__result*=OriginComp.BodyMultiplierFor(__instance);
     }
     static void Vanilla(Projectile __instance,Thing __0,ref bool __result){
