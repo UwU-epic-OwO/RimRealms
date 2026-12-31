@@ -43,7 +43,11 @@ public sealed partial class GameProbe
             check(b.badges && !ReferenceEquals(RimDndMod.Defaults.balance,b),"Independent colony settings");
             for(int i=0;i<3;i++){
                 var copy=RimDndMod.Settings.Copy();
+                copy.bannedSpells.Add("meteorSwarm");
                 AdventureRules.Preset(copy,i);
+                check(copy.bannedSpells.Contains("meteorSwarm") && AdventureRules.Match(copy)==3,
+                    "Preset preserves custom spell bans "+i);
+                copy.bannedSpells.Clear();
                 check(AdventureRules.Match(copy)==i && copy.balance.badges==(i!=0),"Preset "+i);
             }
             var control=Current.Game.GetComponent<SetupControls>();

@@ -220,6 +220,7 @@ public sealed class SkywyrmComp : ThingComp
         if(rider!=null){
             var target=rider.TargetCurrentlyAimingAt.Thing as Pawn ??
                 ((rider.CurJobDef==JobDefOf.AttackMelee || rider.CurJobDef==JobDefOf.AttackStatic)?rider.CurJob.targetA.Thing as Pawn:null);
+            if(target==null && BreathBlock==null)target=rider.GetComp<OriginComp>()?.DelegatedMountTarget;
             if(target!=null && Fire(target))return;
         }
         if(!Tame && Stage>=2 && Wyrm.HostileTo(Faction.OfPlayer) && BreathBlock==null){

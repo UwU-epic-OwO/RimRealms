@@ -18,6 +18,11 @@ public sealed partial class GameProbe
         bool ce=ModsConfig.IsActive("CETeam.CombatExtended");
         bool bestiary=Bestiary.Entries.Length==8;
         check(bestiary,"Core includes the Bestiary armor fixtures");
+        if(ce){
+            var stats=new Block{Scores=new[]{18,16,10,10,10,10}};
+            check(!WeaponBonuses.NativeArmor && WeaponBonuses.Penetration(stats,WeaponFamily.Melee)==0 &&
+                WeaponBonuses.Penetration(stats,WeaponFamily.Automatic)==0,"CE keeps native melee and projectile penetration units");
+        }
         int samples=ce?12:120;
         log($"CE={ce} Bestiary={bestiary} samples={samples}");
         // Force hit location, then let the loaded damage worker resolve penetration and injuries.
@@ -178,10 +183,13 @@ public sealed partial class GameProbe
                 victim.apparel.DestroyAll();
                 check(!victim.Downed && victim.GetComp<OriginComp>().BreathDefense(family)==1f &&
                     (i!=3 || victim.GetStatValue(StatDefOf.ToxicResistance)<1f),"Unprotected breath target "+k.label);
-                float before=victim.health.hediffSet.hediffs.OfType<Hediff_Injury>().Sum(h=>h.Severity);
+                var injuries=victim.health.hediffSet.hediffs;
+                float before=injuries.OfType<Hediff_Injury>().Sum(h=>h.Severity);
+                int missing=injuries.OfType<Hediff_MissingPart>().Count();
                 DragonBody.Exhale(grown,victim,new[]{victim},24,comp.Element);
                 check(i==3?victim.health.hediffSet.HasHediff(HediffDefOf.ToxicBuildup):
-                    victim.Dead || victim.health.hediffSet.hediffs.OfType<Hediff_Injury>().Sum(h=>h.Severity)>before,"Impact "+k.label);
+                    victim.Dead || injuries.OfType<Hediff_Injury>().Sum(h=>h.Severity)>before ||
+                    injuries.OfType<Hediff_MissingPart>().Count()>missing,"Impact "+k.label);
                 if(i==1 && !victim.Dead){
                     int duration=UnityEngine.Mathf.RoundToInt(120*victim.GetStatValue(StatDefOf.StaggerDurationFactor));
                     check(victim.stances.stagger.StaggerTicksLeft>=duration,"Frost slow · "+victim.stances.stagger.StaggerTicksLeft+" ticks, expected "+duration);
@@ -194,6 +202,9 @@ public sealed partial class GameProbe
         }else{
             dragon=map.mapPawns.AllPawnsSpawned.Single(p=>SkywyrmComp.IsNative(p) && p.Faction==Faction.OfPlayer);
             var d=dragon.GetComp<SkywyrmComp>();
+            log($"Reload flight {d.FlightBlock} breath {d.BreathBlock} stance {dragon.stances.curStance}");
+            // Flight displays the saved breath stance before its own longer cooldown.
+            for(int i=0;i<54 && dragon.stances.FullBodyBusy;i++)Find.TickManager.DoSingleTick();
             check(d.manualOnly && d.BreathBlock?.StartsWith("Ready")==true && d.FlightBlock?.StartsWith("Ready")==true &&
                 dragon.training.HasLearned(TrainableDefOf.Release),"Taming, training, manual breath and cooldowns persist");
             var wing=dragon.RaceProps.body.AllParts.First(part=>part.def.defName=="RR_DrakeWing");

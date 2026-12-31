@@ -240,3 +240,9 @@ Run -rrfrontier -rrregrowtest with and without Biotech. A missing heart should d
 Keep recovery separate from healing eligibility. A magical healing block makes the wound selector return nothing while the injury is still present. In the troll probe, impose the ordinary healing block while a missing heart regenerates. Only the injury should remain. Check the troll stays down until the block expires and the wound heals. No spell-specific execution rule is needed.
 
 A lethal hydra chain can leave five MissingBodyPart entries and no Hediff_Injury on the target. Compare the hediff list before and after the original 55-tick window. Require an actual follow-up and either a new injury or a newly missing part, and retain the independent same-tick cooldown assertion. Death alone does not establish the follow-up hit.
+
+### Mounted action recovery
+
+A rider can dismount during a breath pose. Check that the controls disappear immediately, then allow the mounted job to finish its existing recovery and verify release. In a Giddy-Up colony run -rimdndclass -rrfight, then reload RideCheck with -rimdndreload. Check the pair and breath cooldown immediately, and check flight readiness after the saved stance expires. For delegated breath, verify the rider has a live target while manual breath stays ready, then enable automatic breath and require a cooldown with the pair still mounted.
+
+Run badge recovery on an unclassed colony. The CE armor fixture already has a level-20 colonist and correctly blocks recovery. Run -rrskyarmor there to check CE penetration independently. Presets retain individual spell bans and read as Custom until the bans are cleared on the test copy.

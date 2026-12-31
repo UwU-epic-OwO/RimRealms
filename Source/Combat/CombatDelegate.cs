@@ -49,6 +49,9 @@ public sealed partial class OriginComp
         !p.Dead && !p.Downed && !p.IsPrisoner && p.Position.InHorDistOf(Caster.Position,24) &&
         OrderEnemy(p) && GenSight.LineOfSight(Caster.Position,p.Position,Caster.Map,true);
 
+    internal Pawn DelegatedMountTarget=>Delegated && CanAutomate && Caster.jobs.jobQueue.Count==0 &&
+        (OwnStep || DelegateStationary && Caster.CurJob?.playerForced!=true)?DelegateTarget():null;
+
     Pawn DelegateTarget(){
         if(OrderedTarget() is Pawn order)return DelegateEnemy(order)?order:null;
         if(PowerTick>=nextDelegateScan){

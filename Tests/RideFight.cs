@@ -77,15 +77,29 @@ public sealed partial class OriginComp
             Damage(ally)==before.Item3 && !d.Fire(target),"Mounted fire breath damages enemy, spares rider and ally, respects cooldown");
         if(target.Spawned)target.Destroy();
         mount.GetMethod("Dismount").Invoke(null,new object[]{rider,dragon,null,true,default(IntVec3),false,false});
-        for(int i=0;i<12;i++)Find.TickManager.DoSingleTick();
+        check(!DragonRiding.Riding(rider) && DragonRiding.Mount(rider)==null,"Dismount immediately removes rider controls");
+        int elapsed=0;
+        while(DragonRiding.Occupied(dragon) && elapsed<90){
+            Find.TickManager.DoSingleTick();
+            elapsed++;
+        }
+        log($"Mount job released after {elapsed} ticks, job {dragon.CurJobDef}");
         check(!DragonRiding.Riding(rider) && DragonRiding.Mount(rider)==null && !DragonRiding.Occupied(dragon),"Dismount releases controls and mount");
         check(!Eligible(Train(SkywyrmComp.Frost,1.5f)),"Juveniles cannot be ridden");
         foreach(string kind in new[]{SkywyrmComp.Frost,SkywyrmComp.Storm,SkywyrmComp.Venom,"AA_Behemoth","AA_DecayDrake","DND_FaerieDragon"}){
+            if((kind is "AA_Behemoth" or "AA_DecayDrake" or "DND_FaerieDragon") &&
+                DefDatabase<PawnKindDef>.GetNamedSilentFail(kind)==null)continue;
             var animal=Train(kind);
             bool allowed=Eligible(animal);
             if(SkywyrmComp.IsNative(animal))check(allowed,"Adult mount "+kind);
             animal.Destroy();
         }
+        var friend=Spawn(PawnKindDefOf.Colonist,Faction.OfPlayer,1,28);
+        var body=friend.GetComp<OriginComp>();
+        check(body.StartForm("truePoly",SkywyrmComp.Race,rider,30) && body.HasForm && !Eligible(friend),
+            "A dragon-shaped colonist is not a mount");
+        for(int i=0;i<40;i++)Find.TickManager.DoSingleTick();
+        check(!body.HasForm && !DragonRiding.Occupied(friend),"Reversion leaves no mounted job");
         var storm=Train(SkywyrmComp.Storm);
         var comp=storm.GetComp<SkywyrmComp>();
         comp.manualOnly=true;
@@ -114,6 +128,28 @@ public sealed partial class OriginComp
         check(!comp.Wings && comp.Fire(enemy) && (enemy.Dead || Damage(enemy)>damage),"Grounded storm dragon hits with lightning");
         Eligible(storm);
         if(enemy.Spawned)enemy.Destroy();
+        var green=Train(SkywyrmComp.Venom);
+        var venom=green.GetComp<SkywyrmComp>();
+        var hero=friend.GetComp<OriginComp>();
+        var stats=hero.GeneratedScores();
+        hero.build=AdventurerDraft(PathClass.Fighter,3,false,stats.Scores);
+        hero.ApplySpent(stats);
+        hero.Invalidate();
+        friend.drafter.Drafted=true;
+        go.Invoke(null,new object[]{friend,green,Enum.Parse(go.GetParameters()[2].ParameterType,"Instant"),null,null});
+        var threat=Spawn(PawnKindDefOf.Pirate,Faction.OfPirates,7,30);
+        threat.stances.stunner.StunFor(300,friend);
+        hero.SetDelegate(2);
+        hero.SetMovement(0);
+        venom.manualOnly=true;
+        for(int i=0;i<35;i++)Find.TickManager.DoSingleTick();
+        check(hero.DelegatedMountTarget==threat && venom.BreathBlock==null,"Delegation respects manual breath");
+        venom.manualOnly=false;
+        for(int i=0;i<35 && venom.BreathBlock==null;i++)Find.TickManager.DoSingleTick();
+        check(venom.BreathBlock?.StartsWith("Ready")==true && DragonRiding.Rider(green)==friend,
+            "Delegated rider shares a target with automatic breath");
+        hero.SetDelegate(0);
+        if(threat.Spawned)threat.Destroy();
         var frost=Train(SkywyrmComp.Frost);
         var ice=frost.GetComp<SkywyrmComp>();
         var knight=Spawn(PawnKindDefOf.Colonist,Faction.OfPlayer,0,25);
@@ -145,7 +181,12 @@ public sealed partial class OriginComp
         Find.Selector.ClearSelection();
         Find.Selector.Select(rider);
         Find.CameraDriver.SetRootPosAndSize(rider.DrawPos,7f);
-        log($"Reload {rider} {frost.CurJobDef} {ice.BreathBlock}");
+        log($"Reload {rider} {frost.CurJobDef} {ice.BreathBlock} flight {ice.FlightBlock} stance {frost.stances.curStance}");
+        check(rider!=null && DragonRiding.Mount(rider)==ice && ice.BreathBlock?.StartsWith("Ready")==true,
+            "Reload immediately restores mounted controls and breath cooldown");
+        // The save is made four ticks into a 50-tick frost breath.
+        for(int i=0;i<50 && frost.stances.FullBodyBusy;i++)Find.TickManager.DoSingleTick();
+        log($"After breath pose {ice.FlightBlock} stance {frost.stances.curStance}");
         check(rider!=null && DragonRiding.Mount(rider)==ice && ice.FlightBlock==null &&
             ice.BreathBlock?.StartsWith("Ready")==true,"Reload restores pairing, flight guard and breath cooldown");
     }
