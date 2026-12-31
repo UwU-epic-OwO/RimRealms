@@ -224,3 +224,9 @@ A changed head index can still draw the previous body mesh when draw requests ar
 Read lethal capacity and pain in the prefix to Pawn.Kill. A dead pawn can report missing Consciousness even when it went down from pain. Run -rrfrontier -rrforces -rrmonsters -rrfighters -rrdragon on a disposable map. Check that the beast remains in the fight while held by PawnFlyer and that the trial waits for landing before cleanup. In a recording, release Rand.PushState before yielding to the renderer. The game clears that stack between frames. Confirm the final standing count against duels.csv if the last tick falls between captures.
 
 Run -rimdndclass -rrskyarmor with and without CE and -rimdndclass -rrsky in an isolated home colony. Enable Bestiary encounters on the test map before checking the wild dragon setting. Confirm young resistance, adult immunity, steel plate ratings and wing coverage. The guide now covers knockback, outdoor escape and adult immunity.
+
+### Movement, animation and combat trials
+
+An opening at 4.4°C made drafted defenders wait about 1,200 ticks. Probe the actor's own danger and neighboring cells, job, target, first movement and contact. A mildly cold fighter may take another equally cold step. Preserve the stricter terrain check for voluntary martial approaches. Check traps, fire and worse danger remain blocked.
+
+DoSingleTick on a paused colony omits the normal post-tick drawing and facing pass. Never film that loop. Record through normal Game updates and use actual tick stamps to time frames. Check an on-screen walk, a normal melee lunge, the full breath facing, the knockback slide and the last impact before takeoff. Compare against direct melee orders separately. Turning delegation off changes martial decisions too. Count calls to Notify_MeleeAttackOn separately from attack attempts and inspect the clip. No call count proves the sprite moved.

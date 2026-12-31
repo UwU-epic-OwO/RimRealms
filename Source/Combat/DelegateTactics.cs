@@ -82,7 +82,7 @@ public sealed partial class OriginComp
         }
         if(OwnStep){
             var to=Caster.CurJob.targetA.Cell;
-            if(!InsidePost(to) || !SafeCell(to) || !Caster.Position.AdjacentTo8WayOrInside(to) ||
+            if(!InsidePost(to) || !PatrolCell(to) || !Caster.Position.AdjacentTo8WayOrInside(to) ||
                 CastingSpell || Approaching)StopDelegateStep();
             return false;
         }
@@ -94,6 +94,11 @@ public sealed partial class OriginComp
         }
         return true;
     }
+
+    // A drafted fighter already outside in mild cold can cross equally cold
+    // ground. Never enter greater danger or allow a deadly step.
+    Danger PatrolDanger=>Caster.Position.GetDangerFor(Caster,Caster.Map)==Danger.None?Danger.None:Danger.Some;
+    bool PatrolCell(IntVec3 cell)=>SafeCell(cell,PatrolDanger);
 
     bool InsidePost(IntVec3 cell)=>delegateMovement<0 ||
         delegatePost.IsValid && cell.InHorDistOf(delegatePost,delegateMovement);
@@ -177,12 +182,12 @@ public sealed partial class OriginComp
         float best=Score(here)+.05f;
         foreach(var delta in GenAdj.AdjacentCells){
             var cell=here+delta;
-            if(!InsidePost(cell) || !SafeCell(cell))continue;
-            if(delta.x!=0 && delta.z!=0 && (!SafeCell(here+new IntVec3(delta.x,0,0)) ||
-                !SafeCell(here+new IntVec3(0,0,delta.z))))continue;
+            if(!InsidePost(cell) || !PatrolCell(cell))continue;
+            if(delta.x!=0 && delta.z!=0 && (!PatrolCell(here+new IntVec3(delta.x,0,0)) ||
+                !PatrolCell(here+new IntVec3(0,0,delta.z))))continue;
             float score=Score(cell);
             if(score<=best || foe!=null && !GenSight.LineOfSight(cell,foe.Position,map,true) ||
-                !Caster.CanReserveAndReach(cell,PathEndMode.OnCell,Danger.None))continue;
+                !Caster.CanReserveAndReach(cell,PathEndMode.OnCell,PatrolDanger))continue;
             best=score;
             goal=cell;
         }

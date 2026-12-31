@@ -17,7 +17,7 @@ public sealed partial class FrontierChecks : GameComponent
     void Check(bool ok,string s){if(!ok)throw new Exception(s);LogLine("OK "+s);}
     public override void GameComponentUpdate(){
         if(!GenCommandLine.CommandLineArgPassed("rrfrontier") || Current.ProgramState!=ProgramState.Playing)return;
-        Find.TickManager.Pause();
+        if(film==null)Find.TickManager.Pause();
         try{
             bool portraitsMode=GenCommandLine.CommandLineArgPassed("rrportraits");
             bool strikes=GenCommandLine.CommandLineArgPassed("rrstrikes");

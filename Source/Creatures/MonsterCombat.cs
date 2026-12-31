@@ -31,7 +31,17 @@ public sealed partial class MonsterCombat : ThingComp
     int pending,next,lockUntil,specialDue,impact,scan;
     bool wing;
     Pawn focus;
-    int launchAt,flightReady;
+    int launchAt,flightReady,motionEnd;
+    internal const int StrikeTicks=18;
+    internal bool InMotion=>GenTicks.TicksGame<motionEnd || impact!=0 || launchAt!=0 || pending!=0;
+    internal void HoldPose(IntVec3 cell,int ticks){
+        motionEnd=GenTicks.TicksGame+ticks;
+        var p=Actor;
+        p.rotationTracker.FaceCell(cell);
+        // Preserve a longer ordinary attack recovery, including a CE cooldown.
+        int wait=Math.Max(ticks,(p.stances.curStance as Stance_Cooldown)?.ticksLeft??0);
+        p.stances.SetStance(new Stance_Cooldown(wait,cell,null));
+    }
     bool rallied;
     internal int flights,pushes;
     internal int spinUntil;
@@ -46,6 +56,7 @@ public sealed partial class MonsterCombat : ThingComp
         Scribe_Values.Look(ref specialDue,"rrDragonReady");
         Scribe_Values.Look(ref impact,"rrSweepTick");
         Scribe_Values.Look(ref flightReady,"rrWyrmFlightReady");
+        Scribe_Values.Look(ref motionEnd,"rrMonsterMotion");
         Scribe_Values.Look(ref launchAt,"rrWingLeap");
         Scribe_Values.Look(ref rallied,"rrWyrmRally");
         Scribe_Values.Look(ref wing,"rrWing");
@@ -95,10 +106,11 @@ public sealed partial class MonsterCombat : ThingComp
         if(used<0)used=First(mask);
         if(used>=0)mask&=~(1<<used);
         lockUntil=now+36;
+        if(Body==Anatomy.Wyrm)motionEnd=now+StrikeTicks;
         MonsterSigns.Swing(Actor,prey,primary,Body==Anatomy.Heads?used:-1);
         pending=mask;
         focus=mask==0?null:prey;
-        next=now+10;
+        next=now+(Body==Anatomy.Wyrm?StrikeTicks:10);
         return mask!=0;
     }
     int Radius=>wing?4:3;
@@ -116,6 +128,7 @@ public sealed partial class MonsterCombat : ThingComp
             impact=0;
             if(wing?!Actor.GetComp<SkywyrmComp>().Wings:!Working(9))return;
             var victims=Actor.Map.mapPawns.AllPawnsSpawned.Where(p=>Enemy(p,Radius)).ToArray();
+            HoldPose(Actor.Position+Actor.Rotation.FacingCell,StrikeTicks);
             MonsterSigns.Sweep(Actor,wing,Radius,false);
             if(wing)wings++;else tails++;
             foreach(var p in victims){
@@ -129,10 +142,10 @@ public sealed partial class MonsterCombat : ThingComp
                     p.stances.stagger.StaggerFor(wing?45:24,.45f);
                 }
             }
-            if(wing && victims.Length>=2 && now>=flightReady)launchAt=now+16;
+            if(wing && victims.Length>=2 && now>=flightReady)launchAt=now+StrikeTicks;
             return;
         }
-        if(now<scan)return;
+        if(now<scan || InMotion || Actor.stances.curStance is Stance_Busy and not Stance_Cooldown)return;
         scan=now+12;
         if(!rallied && rank==MonsterRank.Boss && Actor.health.hediffSet.PainTotal>=.45f){
             rallied=true;
@@ -150,6 +163,7 @@ public sealed partial class MonsterCombat : ThingComp
         wing=canWing && (close==0 || near>close || !Working(9) || close>1 && !wing);
         if(!wing && (close==0 || !Working(9)))return;
         impact=now+24;
+        HoldPose(Actor.Position+Actor.Rotation.FacingCell,24+StrikeTicks);
         specialDue=now+(rank switch{MonsterRank.Elite=>180,MonsterRank.Boss=>120,_=>240});
         MonsterSigns.Sweep(Actor,wing,Radius,true);
     }
@@ -163,7 +177,7 @@ public sealed partial class MonsterCombat : ThingComp
         int slot=First(pending);
         if(slot<0){pending=0;return;}
         pending&=~(1<<slot);
-        next=now+10;
+        next=now+(Body==Anatomy.Wyrm?StrikeTicks:10);
         var victim=focus;
         if(pending==0)focus=null;
         if(!Working(slot))return;
@@ -175,6 +189,9 @@ public sealed partial class MonsterCombat : ThingComp
         var verb=Actor.verbTracker.AllVerbs.FirstOrDefault(v=>v.tool?.linkedBodyPartsGroup?.defName==groups[slot] && v.verbProps.meleeDamageDef!=null);
         if(verb==null)return;
         swings++;
+        Actor.rotationTracker.FaceTarget(victim);
+        Actor.Drawer.Notify_MeleeAttackOn(victim);
+        if(Body==Anatomy.Wyrm)HoldPose(victim.Position,StrikeTicks);
         MonsterSigns.Swing(Actor,victim,groups[slot],Body==Anatomy.Heads?slot:-1);
         if(!Rand.Chance(Actor.GetStatValue(StatDefOf.MeleeHitChance)) ||
             victim.Awake() && !victim.stances.stunner.Stunned && Rand.Chance(victim.GetStatValue(StatDefOf.MeleeDodgeChance)))return;

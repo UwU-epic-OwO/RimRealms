@@ -252,11 +252,12 @@ public sealed partial class OriginComp
         }
     }
 
-    bool SafeCell(IntVec3 cell)
+    bool SafeCell(IntVec3 cell)=>SafeCell(cell,Danger.None);
+    bool SafeCell(IntVec3 cell,Danger maxDanger)
     {
         var map=Caster.Map;
         return cell.InBounds(map) && cell.Standable(map) && cell.GetEdifice(map)==null &&
-            !cell.IsForbidden(Caster) && !cell.Fogged(map) && cell.GetDangerFor(Caster,map)==Danger.None &&
+            !cell.IsForbidden(Caster) && !cell.Fogged(map) && cell.GetDangerFor(Caster,map)<=maxDanger &&
             !cell.ContainsStaticFire(map) && (cell==Caster.Position || cell.GetFirstPawn(map)==null) &&
             !cell.GetThingList(map).Exists(t=>t is Building_Trap);
     }

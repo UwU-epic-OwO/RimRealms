@@ -83,3 +83,22 @@ The fresh B3Extra profiles produced 13, 19 and 18 wins out of 32 each. Boss veno
 | Boss vs L20 | 25 | 39.5 | 5 / 7 / 6 / 7 |
 
 All final fights resolved within 90 seconds. Treat these as estimates for this specific melee kit. Both book profiles passed, including native lineages enabled and disabled. The isolated Chinese no-DLC film emitted a translation count warning also present in the earlier film setup. The complete Chinese guide profile and static localization checks passed. Direct play from a 0.6.2 save, sustained indoor dragon combat, mounted interactions and CE balance remain untested here.
+
+## F6-B3 animation and trial audit
+
+Treat the preceding numbers as historical. The opening of the original save had mild cold in every cell and delegation rejected all steps until the outdoor temperature crossed 5°C. This affected the first fights, including the films. The paused recorder also reset tween positions and skipped the ordinary visual update. The recordings and original win rates cannot establish normal play balance.
+
+Use the same four-fighter loadout and dragon levels as above. For each seed in order generate twelve rows in tier order then fire, frost, storm, venom order. Use -rrfrontier -rrforces -rrmonsters -rrfighters -rrdragon for the accelerated screen. V3Auto and V3Order cover 801–802 and the B suffix covers 803–808. Add -rrcharge to the Order pair to issue direct melee orders with automation off and renew after flights. V3Pursue adds -rrpursue for all eight seeds. V3Real uses the 801 rows with -rrfrontier -rrfilm -rrdragon -rrfighters -rrlive, which yields to the game loop at the game's accelerated speed instead of directly calling DoSingleTick. Leave out -rrlive to capture a normal-speed film, one row per profile. Add -rrdecisions to trace the terrain and command checks. Run python Tests/DragonAudit.py to verify rows and save the combined CSV.
+
+The film uses a live random stream after seeded generation. Frame logs contain frame index, game tick, cumulative breaths, wings, tails, flights and remaining standing fighters. Render at 60 game ticks per second, using the recorded tick for each sample. Do not assume a fixed number of ticks per rendered frame. A pending melee chain blocks specials. Breath holds its original aim, and a sweep reserves both its warning and impact window. The victim slides through individually checked cells on a busy stance.
+
+| Dragon wins | Ordinary vs L10 | Elite vs L15 | Boss vs L20 |
+|---|---:|---:|---:|
+| Defend within eight cells | 6/32 | 1/32 | 0/32 |
+| Pursuit | 5/32 | 1/32 | 2/32 |
+| Direct melee, delegation off | 27/32 | 18/32 | 6/32 |
+| Game loop, accelerated speed, defend | 1/4 | 1/4 | 1/4 |
+
+Across these 300 fights the audit counted 1,376 primary attacks and 2,424 follow-ups with 3,800 lunge notifications. It detected no overlap at attack starts or facing changes during active breath at sampled updates. Delegated movement began in 16–30 ticks under manual stepping and 2–3 ticks through the game loop. Direct orders change both movement and ability use. Treat these runs as regression coverage. Estimate balance separately with a larger live sample.
+
+In a separate normal-speed recording (V5Film, WildSkywyrm 801 15 4 elite) all four fighters started moving at tick 3. The dragon downed the last fighter at tick 2155. Across 143 sampled Goto cell changes no fighter moved against its preceding facing. Keep the camera size at least 10 for capture. At size 6 the overhead effects could disappear despite the attack still being active. Verify the warning, impact and recoil in actual frames alongside the log. The isolated Chinese recording profile still reports a translation warning. Both guide profiles passed.

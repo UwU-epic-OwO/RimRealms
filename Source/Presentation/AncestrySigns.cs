@@ -12,7 +12,7 @@ namespace RimDND;
 public sealed partial class SpellBursts
 {
     readonly record struct Inheritance(string Name,Pawn Subject,Vector3 Origin,int Start,int Life,int Radius);
-    readonly record struct Exhalation(Vector3 From,float Angle,float[] Lengths,D Element,int Start);
+    readonly record struct Exhalation(Vector3 From,Vector3 Mouth,float Angle,float[] Lengths,D Element,int Start);
     readonly List<Inheritance> ancestrySigns=new();
     readonly List<Exhalation> exhalations=new();
 
@@ -66,7 +66,7 @@ public sealed partial class SpellBursts
         }
         var list=map.GetComponent<SpellBursts>().exhalations;
         if(list.Count>=16)list.RemoveAt(0);
-        list.Add(new(origin,angle,lengths,element,GenTicks.TicksGame));
+        list.Add(new(origin,origin+Muzzle(source),angle,lengths,element,GenTicks.TicksGame));
     }
 
     // DragonBody.InBreath allows a slope of .58 on either side of the axis.
@@ -188,9 +188,9 @@ public sealed partial class SpellBursts
                 float yaw=e.Angle+LaneAngle(lane,line);
                 var axis=Facing(yaw);
                 var cross=Facing(yaw+90);
-                var last=e.From;
+                var last=e.Mouth;
                 for(int i=1;i<=steps;i++){
-                    var q=e.From+axis*(reach*i/steps)+cross*(.23f*Mathf.Sin(i*71+jitter*28+lane));
+                    var q=Vector3.Lerp(e.Mouth,e.From+axis*reach,(float)i/steps)+cross*(.23f*Mathf.Sin(i*71+jitter*28+lane));
                     Segment(last,q,(1-t)*(line?1.2f:.76f));
                     if(i%3==0)Stamp(q,Ink.Wisp,1.8f*(1-t),1.1f*(1-t),yaw);
                     last=q;
@@ -209,7 +209,7 @@ public sealed partial class SpellBursts
                 if(u<=0 || u>=1)continue;
                 float progress=1-(1-u)*(1-u),scale=Mathf.Sin(u*Mathf.PI);
                 float width=(line?1.12f:.48f+2.3f*progress)*scale;
-                var q=e.From+axis*(length*progress);
+                var q=Vector3.Lerp(e.Mouth,e.From+axis*length,progress);
                 Stamp(q,mist,width,Mathf.Min(length,3.8f)*scale,angle);
                 Stamp(q,tip,.37f*scale,1.24f*scale,angle+17*Mathf.Sin(13*i+4*j));
             }

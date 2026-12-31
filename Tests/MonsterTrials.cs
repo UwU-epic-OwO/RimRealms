@@ -5,6 +5,7 @@ using System.Linq;
 using RimWorld;
 using Verse;
 using Verse.AI.Group;
+using Verse.AI;
 using C=RimDND.PathClass;
 
 namespace RimDND;
@@ -15,6 +16,30 @@ public sealed partial class OriginComp
     // Smoke only. Each file is a shard of paired fights, one fresh roster per row.
     static Pawn trackedDragon;
     static string terminal;
+    static int poseEnd,overlaps,breathEnd,faces,primary,lunges;
+    static Rot4 breathFacing;
+    static void NoteMotion(int length){
+        if(GenTicks.TicksGame<poseEnd)overlaps++;
+        poseEnd=GenTicks.TicksGame+length;
+    }
+    static void CheckBreath(Pawn __0,Pawn __1){
+        if(__0!=trackedDragon)return;
+        NoteMotion(__0.def.defName==SkywyrmComp.Race?54:50);
+        breathEnd=poseEnd;
+        breathFacing=__0.Rotation;
+    }
+    static void CheckStrike(Pawn __0){
+        if(__0==trackedDragon && SkywyrmComp.IsNative(__0))NoteMotion(MonsterCombat.StrikeTicks);
+    }
+    static void CheckSweep(Pawn __0,bool __3){
+        if(__0==trackedDragon)NoteMotion(__3?24:MonsterCombat.StrikeTicks);
+    }
+    static void CheckLunge(Pawn ___pawn){
+        if(___pawn==trackedDragon)lunges++;
+    }
+    static void CheckPrimary(Verb __instance){
+        if(__instance.CasterPawn==trackedDragon)primary++;
+    }
     static void BeforeDragonDeath(Pawn __instance,Hediff __1){
         if(__instance!=trackedDragon)return;
         var h=__instance.health;
@@ -26,11 +51,23 @@ public sealed partial class OriginComp
     internal IEnumerable<int> DragonTrialFrames(Map map,Action<string> log,bool record){
         int frame=0;
         if(GenCommandLine.CommandLineArgPassed("rrdragon"))
-            new HarmonyLib.Harmony("rimrealms.trials").Patch(HarmonyLib.AccessTools.Method(typeof(Pawn),"Kill"),
+        {
+            var h=new HarmonyLib.Harmony("rimrealms.trials");
+            void Watch(Type type,string method,string check)=>h.Patch(HarmonyLib.AccessTools.Method(type,method),
+                prefix:new HarmonyLib.HarmonyMethod(typeof(OriginComp),check));
+            Watch(typeof(DragonBody),"Exhale",nameof(CheckBreath));
+            Watch(typeof(MonsterSigns),"Swing",nameof(CheckStrike));
+            Watch(typeof(MonsterSigns),"Sweep",nameof(CheckSweep));
+            Watch(typeof(Pawn_DrawTracker),"Notify_MeleeAttackOn",nameof(CheckLunge));
+            Watch(typeof(Verb_MeleeAttack),"TryCastShot",nameof(CheckPrimary));
+            h.Patch(HarmonyLib.AccessTools.Method(typeof(Pawn),"Kill"),
                 prefix:new HarmonyLib.HarmonyMethod(typeof(OriginComp),nameof(BeforeDragonDeath)));
+        }
         var dir=GenFilePaths.SaveDataFolderPath;
         var center=PrepareCombatField(map);
         Caster.DeSpawn();
+        if(GenCommandLine.CommandLineArgPassed("rrsettle"))
+            for(int tick=0;tick<1500;tick++)Find.TickManager.DoSingleTick();
         var field=CellRect.CenteredOn(center,31,15);
         foreach(var cell in field)map.terrainGrid.SetTerrain(cell,TerrainDefOf.Soil);
         var output=Path.Combine(dir,"duels.csv");
@@ -90,7 +127,7 @@ public sealed partial class OriginComp
                     p.drafter.Drafted=true;
                     c.PersonalPaused=true;
                     c.SetDelegate(3);
-                    c.SetMovement(8);
+                    c.SetMovement(GenCommandLine.CommandLineArgPassed("rrpursue")?-1:8);
                     if(!c.Delegated || c.Build.Level!=level || p.equipment.Primary.Stuff!=ThingDefOf.Steel ||
                         !p.equipment.Primary.TryGetQuality(out var q) || q!=QualityCategory.Normal ||
                         p.apparel.WornApparel.Count!=(variant=="cloth"?0:1) || !Up(p))throw new Exception("Roster "+row);
@@ -130,10 +167,18 @@ public sealed partial class OriginComp
                 string profile=flat+","+Vector(b?.Baseline)+","+Vector(b?.Scores);
                 string party=string.Join("|",team.Select(p=>Vector(p.GetComp<OriginComp>().Read().Scores)));
                 var actors=team.Append(beast).ToList();
+                var moves=new int[size];
+                var contacts=new int[size];
+                bool orders=GenCommandLine.CommandLineArgPassed("rrcharge");
+                if(orders)foreach(var fighter in team){
+                    fighter.GetComp<OriginComp>().SetDelegate(0);
+                    fighter.jobs.TryTakeOrderedJob(JobMaker.MakeJob(JobDefOf.AttackMelee,beast),requestQueueing:false);
+                }
                 trackedDragon=beast;
+                poseEnd=overlaps=breathEnd=faces=primary=lunges=0;
                 terminal="";
                 var camera=center.ToVector3Shifted();
-                float zoom=8f;
+                float zoom=10f;
                 void Follow(){
                     var points=actors.Where(x=>x.Spawned && !x.Dead && !x.Downed).Select(p=>p.DrawPos).ToList();
                     if(beast.ParentHolder is PawnFlyer flyer)points.Add(flyer.DrawPos);
@@ -141,7 +186,7 @@ public sealed partial class OriginComp
                     float x=points.Min(v=>v.x),z=points.Min(v=>v.z),right=points.Max(v=>v.x),top=points.Max(v=>v.z);
                     camera=UnityEngine.Vector3.Lerp(camera,new UnityEngine.Vector3((x+right)/2,0,(z+top)/2),.16f);
                     float extent=Math.Max((right-x)*.41f,(top-z)*.7f);
-                    zoom=UnityEngine.Mathf.Lerp(zoom,Math.Max(6f,4f+extent),.15f);
+                    zoom=UnityEngine.Mathf.Lerp(zoom,Math.Max(10f,4f+extent),.15f);
                     Find.CameraDriver.SetRootPosAndSize(camera,zoom);
                 }
                 // The game clears random scopes between rendered frames.
@@ -150,23 +195,61 @@ public sealed partial class OriginComp
                     Rand.PopState();
                     scoped=false;
                     Find.Selector.ClearSelection();
-                    for(int i=0;i<18;i++){Follow();yield return i<6?-1:frame++;}
+                    for(int i=0;i<8;i++){Follow();yield return -1;}
                 }
                 int t=0,first=-1;
                 int limit=GenCommandLine.CommandLineArgPassed("rrdragon")?5400:1800;
+                int start=GenTicks.TicksGame,shot=-3,orderTick=30;
+                bool live=GenCommandLine.CommandLineArgPassed("rrlive");
                 while(t<limit && Up(beast) && team.Any(Up)){
-                    SyncTestPositions(actors);
-                    Find.TickManager.DoSingleTick();
-                    t++;
-                    if(record && t%3==0){
+                    if(record){
+                        Find.TickManager.CurTimeSpeed=live?TimeSpeed.Superfast:TimeSpeed.Normal;
                         Follow();
-                        log($"Frame {frame} {t} {monster.breaths} {monster.wings} {monster.tails} {monster.flights} {team.Count(Up)}");
-                        yield return frame++;
+                        int grab=-1;
+                        if(!live && t>=shot+3){
+                            shot=t;
+                            log($"Frame {frame} {t} {monster.breaths} {monster.wings} {monster.tails} {monster.flights} {team.Count(Up)}");
+                            log(map.GetComponent<SpellBursts>().TrialMarks(t));
+                            log("Pose "+t+" "+string.Join(" ",actors.Select(p=>!p.Spawned?"off":$"{p.Position.x}/{p.Position.z}/{p.Rotation.AsInt}/{p.CurJobDef?.defName}/{p.stances.curStance.GetType().Name}")));
+                            grab=frame++;
+                        }
+                        yield return grab;
+                        t=GenTicks.TicksGame-start;
+                    }else{
+                        SyncTestPositions(actors);
+                        Find.TickManager.DoSingleTick();
+                        t++;
+                        if(GenCommandLine.CommandLineArgPassed("rrdragon"))
+                            foreach(var actor in actors)if(actor.Spawned)actor.ProcessPostTickVisuals(1,field);
                     }
+                    if(GenCommandLine.CommandLineArgPassed("rrdecisions") && (t is 15 or 45 or 90 or 120 or 600 or 1185 or 1245) && team[1].Spawned){
+                        var probe=team[1].GetComp<OriginComp>();
+                        var testCell=team[1].Position+IntVec3.East;
+                        log($"Decision {t} temp={map.mapTemperature.OutdoorTemp} danger={testCell.GetDangerFor(team[1],map)} safe={probe.PatrolCell(testCell)} ready={probe.CanAutomate} busy={probe.BusyForStrike} job={team[1].CurJobDef?.defName} threat={probe.delegateThreat!=null} enemy={probe.DelegateEnemy(beast)} next={probe.nextDelegateAction-GenTicks.TicksGame} step={probe.delegateStep} post={probe.delegatePost}");
+                    }
+                    for(int i=0;i<size;i++){
+                        var p=team[i];
+                        if(moves[i]==0 && p.pather.Moving)moves[i]=t;
+                        if(contacts[i]==0 && p.Spawned && beast.Spawned && p.Position.AdjacentTo8WayOrInside(beast.Position))contacts[i]=t;
+                        if(orders && t>=orderTick && Up(p) && beast.Spawned && p.CurJobDef!=JobDefOf.AttackMelee &&
+                            !p.stances.FullBodyBusy && p.Drafted)
+                            p.jobs.TryTakeOrderedJob(JobMaker.MakeJob(JobDefOf.AttackMelee,beast),requestQueueing:false);
+                    }
+                    if(t>=orderTick)orderTick=t+30;
+                    if(GenTicks.TicksGame<breathEnd && beast.Spawned && !beast.Downed && beast.Rotation!=breathFacing)faces++;
                     if(first<0 && beast.records.GetValue(RecordDefOf.DamageDealt)>0)first=t;
                 }
                 string result=Up(beast)?team.Any(Up)?"timeout":"monster":team.Any(Up)?"party":"mutual";
-                if(record)for(int i=0;i<24;i++)yield return frame++;
+                if(record){
+                    Find.TickManager.Pause();
+                    if(!live){
+                        log($"Frame {frame} {t} {monster.breaths} {monster.wings} {monster.tails} {monster.flights} {team.Count(Up)}");
+                        yield return frame++;
+                        for(int i=0;i<3;i++)yield return -1;
+                    }
+                }
+                log($"Motion overlap={overlaps} turned={faces} primary={primary} lunge={lunges}");
+                log($"Opening {row} move={string.Join("/",moves)} contact={string.Join("/",contacts)}");
                 var health=beast.health;
                 var set=health.hediffSet;
                 var lost=string.Join("|",set.GetMissingPartsCommonAncestors().Select(h=>h.Part.def.defName));
@@ -239,4 +322,9 @@ public sealed partial class FrontierChecks
             if(tick%5==4)Shot("bite"+head);
         }
     }
+}
+
+public sealed partial class SpellBursts
+{
+    internal string TrialMarks(int t)=>"Marks "+t+" "+string.Join(" ",beastMarks.Select(e=>$"{e.Kind}/{GenTicks.TicksGame-e.Start}/{VisibleFolk(e.Pawn)}/{e.Origin}"));
 }

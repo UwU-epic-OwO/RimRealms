@@ -71,6 +71,9 @@ public sealed partial class OriginComp
         if(!DelegateStepReady())return;
         if(PowerTick<nextDelegateAction || CastingSpell || !DelegateStationary)return;
         if(BusyForStrike || delegateMovement!=0 && Caster.stances.FullBodyBusy)return;
+        // Drafting can precede assignment of Wait_Combat by one tick.
+        // Do not spend a full decision interval before movement is possible.
+        if(delegateMovement!=0 && Caster.CurJob==null)return;
         nextDelegateAction=PowerTick+30;
         var foe=DelegateTarget();
         if(TryDrink(foe!=null))return;

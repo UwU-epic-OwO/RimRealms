@@ -46,7 +46,18 @@ public sealed partial class OriginComp
 public sealed partial class SpellBursts
 {
     internal void Cut(Vector3 p)=>Add(Kind.Slash,p,32);
-    internal void Breathe(Vector3 p,Vector3 target,int range){
+    // Locate the jaw on the directional sprite. Keep the far edge fixed
+    // to the same world cells used by the damage cone.
+    static Vector3 Muzzle(Pawn source){
+        if(source.GetComp<MonsterCombat>() is not {} c || !SkywyrmComp.IsNative(source))return Vector3.zero;
+        float scale=MonsterProfile.Scale(c.rank)*(source.ageTracker.CurLifeStageIndex<2?.75f:1f);
+        return source.Rotation.AsInt switch{
+            0=>new Vector3(0,0,.73f)*scale,
+            2=>new Vector3(0,0,-.72f)*scale,
+            _=>new Vector3(source.Rotation==Rot4.East?.79f:-.79f,0,.28f)*scale};
+    }
+    internal void Breathe(Pawn source,Vector3 target,int range){
+        var p=source.Position.ToVector3Shifted();
         CombatFeedback.Play(BattleCue.Exhale,p,map);
         target.y=p.y;
         var dir=(target-p).normalized;
@@ -55,7 +66,7 @@ public sealed partial class SpellBursts
             var c=(p+dir*i).ToIntVec3();
             if(!c.InBounds(map) || !GenSight.LineOfSight(p.ToIntVec3(),c,map,true)){reach=i-1;break;}
         }
-        if(reach>0)Add(Kind.Plume,p,54,0,p+dir*reach);
+        if(reach>0)Add(Kind.Plume,p+Muzzle(source),54,0,p+dir*reach);
     }
     [StaticConstructorOnStartup]
     static class Embers

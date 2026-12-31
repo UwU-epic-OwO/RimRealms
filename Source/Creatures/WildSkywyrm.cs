@@ -56,7 +56,7 @@ internal static class DragonBody
         var from=p.Position;
         var axis=target.Position-from;
         if(!line.HasValue){
-            if(element==D.Fire)map.GetComponent<SpellBursts>().Breathe(p.DrawPos,target.DrawPos,reach);
+            if(element==D.Fire)map.GetComponent<SpellBursts>().Breathe(p,target.Position.ToVector3Shifted(),reach);
             else SpellBursts.BreathAt(p,target,element,element==D.Lightning,reach);
         }
         foreach(var foe in foes){
@@ -195,7 +195,11 @@ public sealed class SkywyrmComp : ThingComp
     internal bool Fire(Pawn t){
         if(BreathBlock!=null || !Valid(t))return false;
         var combat=Wyrm.GetComp<MonsterCombat>();
-        if(combat!=null)combat.breaths++;
+        if(combat!=null){
+            if(combat.InMotion || Wyrm.stances.curStance is Stance_Busy and not Stance_Cooldown)return false;
+            combat.HoldPose(t.Position,Element==D.Fire?54:50);
+            combat.breaths++;
+        }
         // Toxic buildup persists across breaths. Keep its ordinary cadence at every rank.
         int delay=!Tame && Stage>=2 && Element!=D.Poison?combat?.rank switch{MonsterRank.Boss=>180,MonsterRank.Elite=>240,_=>360}:360;
         breathDue=GenTicks.TicksGame+delay;
