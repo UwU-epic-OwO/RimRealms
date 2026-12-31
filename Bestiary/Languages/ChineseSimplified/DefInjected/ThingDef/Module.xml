@@ -7,7 +7,7 @@
   <RimRealms_Basilisk.label>蛇蜥</RimRealms_Basilisk.label>
   <RimRealms_Basilisk.description>这种身形低矮、体格厚重的爬行动物能用目光让血肉僵硬如石。\n\n&lt;b&gt;石化凝视&lt;/b&gt;　成年蛇蜥每10秒可凝视9格内一名活着的敌人。目标若未通过难度14的体质豁免，将被定身4秒。双方都必须具有视觉。\n\n驯服的成年个体学会攻击后才能使用此能力。</RimRealms_Basilisk.description>
   <RimRealms_Troll.label>巨魔</RimRealms_Troll.label>
-  <RimRealms_Troll.description>刀锋刚刚划开皮肤，伤口就已开始愈合。猎人在野外遇上巨魔时，最好手里有根火把。\n\n&lt;b&gt;再生&lt;/b&gt;　活着的巨魔每秒恢复5点新伤，每12秒再生一处缺失的天然肢体或指趾。火焰和强酸会重置再生进度，并使其停止愈合10秒。</RimRealms_Troll.description>
+  <RimRealms_Troll.description>刀锋刚刚划开皮肤，伤口就已开始愈合。猎人在野外遇上巨魔时，最好手里有根火把。\n\n&lt;b&gt;再生&lt;/b&gt;　巨魔每秒治愈24点新伤并恢复失血，每12秒再生一处缺失的天然身体部位。只要大脑完好，致命伤也能恢复。倒地后会先治愈新伤、再生缺失部位，之后才会起身。火焰和强酸会重置再生进度，阻止愈合10秒，并杀死倒地的巨魔。</RimRealms_Troll.description>
   <RimRealms_Hydra.label>多头蛇</RimRealms_Hydra.label>
   <RimRealms_Hydra.description>五条长颈共用深藏在胸腔中的神经中枢，每个头都能独自捕猎。\n\n&lt;b&gt;多头撕咬&lt;/b&gt;　近战时，其余完好下颌会依次尝试撕咬，可分别攻击相邻的敌人。驯服的成年多头蛇需先学会攻击。\n\n&lt;b&gt;再生&lt;/b&gt;　每12秒再生一个失去的头或面部器官。火焰会重置再生进度并使其延迟10秒。五个头全部失去时，多头蛇死亡。</RimRealms_Hydra.description>
   <RimRealms_Mimic.label>拟形怪</RimRealms_Mimic.label>

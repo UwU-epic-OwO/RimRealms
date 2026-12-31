@@ -126,3 +126,33 @@ For movement, compare time to first adjacency separately from the first step. Th
 | All four fighters made contact at some point | 72/112 | 73/112 | 97/112 |
 
 The separate game-loop samples gave 3/12, 0/12 and 0/12 dragon victories, with median durations of 27.2, 11.5 and 10.7 seconds. All four reached adjacency in 11, 7 and 10 fights respectively. No fighter fell in the last twelve. This is one roster per element and tier, with independent live rolls. Use it as a check on direction, not a precise win rate. A single hydra defeated four L1 fighters in all four final accelerated runs. A troll did so once. No other non-dragon won against four. The mimic starts revealed. None of these tests represents a surprise attack, pack, mixed party or CE encounter.
+
+## Durability rerun
+
+Keep the attribute penetration and melee approach from dcaff00. Adult skywyrm health uses 5, 9 and 15 times the base 3.8 for ordinary, elite and boss respectively. Armor, attacks and the fighter loadout remain unchanged. Run DurBulk with the dragon rows from the penetration comparison, seeds 801–804. DurLive repeats seed 801 through the accelerated game loop. Run python Tests/MonsterPenAudit.py DurBulk and python Tests/MonsterPenAudit.py PenWrapLive DurLive. All rows resolved before the time limit.
+
+| Tier and four fighters | Bulk wins | Median seconds | Game-loop wins | Median seconds |
+|---|---:|---:|---:|---:|
+| Ordinary vs L10 | 2/16 | 18.6 | 1/4 | 13.7 |
+| Elite vs L15 | 0/16 | 22.2 | 1/4 | 22.1 |
+| Boss vs L20 | 0/16 | 28.5 | 0/4 | 27.5 |
+
+All four fighters reached adjacency at least once in 48/48 bulk fights and 10/12 game-loop fights. Overall median duration went from 9.8 to 23.4 seconds in bulk and 10.7 to 20.7 seconds through the game loop. Two live dragon victories were venom at L10 and frost at L15. The four live matches per tier sample different elements. Neither series establishes the exact probability of winning.
+
+For TrollSword2 use the same accelerated harness with -rrfighters -rrdragon. For each seed in 801–804 generate Troll rows at L1 solo, L3 solo, L1 four, L3 four and L5 four, all stock. Keep the field running through the first collapse and stop when the troll either wins, dies, rises or reaches 90 seconds. A rise only establishes recovery, not a monster victory. For TrollFire2 add -rrtrollfire and restrict rows to L3 and L5 groups of four. Two fighters delegate as before. Two wizards start three cells farther back with manual Scorching Ray and Fire Bolt orders. For TrollBolt2 add -rrtrollbolt to restrict orders to Fire Bolt. Wizard orders are scripted and can target the downed troll. Fire hits can include secondary ignition. Check python Tests/RegrowthAudit.py TrollSword2 TrollFire2 TrollBolt2.
+
+| Troll opponent | Troll wins | Down then rose | Confirmed dead | Median seconds to endpoint |
+|---|---:|---:|---:|---:|
+| One L1 fighter | 4 | 0 | 0 | 3.3 |
+| One L3 fighter | 4 | 0 | 0 | 4.4 |
+| Four L1 fighters | 4 | 0 | 0 | 12.0 |
+| Four L3 fighters | 2 | 2 | 0 | 19.0 |
+| Four L5 fighters | 0 | 4 | 0 | 20.5 |
+| Two L3 fighters and two L3 wizards, Fire Bolt | 0 | 0 | 4 | 22.4 |
+| Two L5 fighters and two L5 wizards, Fire Bolt | 0 | 0 | 4 | 4.7 |
+| L3 mixed team, Scorching Ray and Fire Bolt | 0 | 0 | 4 | 1.8 |
+| L5 mixed team, Scorching Ray and Fire Bolt | 0 | 0 | 4 | 1.8 |
+
+All six revivals reached full displayed health. Four L1 fighters left victorious trolls with a median health fraction of 0.87. All 16 caster runs had a final Flame wound. A Fire Bolt-only team still has two swords and may set secondary fires. Compare the two caster loadouts with each other rather than attributing all differences from the four fighters to one aspect of the troll.
+
+Separate 1× recordings use seed 801. DurFilm and DurPursuit are four L15 fighters against an elite fire dragon. With an eight-cell defense radius the last slot reached the dragon at tick 976, against 345 with unrestricted pursuit. These are single examples with independent combat rolls. TrollFilm uses four L3 fighters with pursuit. It shows the troll down at tick 460 and up again at full health at tick 1390. BoltFilm uses the L3 mixed Fire Bolt team with default defense. The troll fell at tick 326 and died of Flame at 357. The recordings and group runs predate a recovery predicate fix for temporary magical healing blocks, which none of the teams used.

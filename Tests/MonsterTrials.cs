@@ -22,6 +22,13 @@ public sealed partial class OriginComp
         if(GenTicks.TicksGame<poseEnd)overlaps++;
         poseEnd=GenTicks.TicksGame+length;
     }
+    static int fireHits;
+    static string lastWound;
+    static void TrialWound(RegrowthComp __instance,DamageInfo __0,float __1){
+        if(__instance.parent!=trackedDragon || __1<=0)return;
+        lastWound=__0.Def.defName;
+        if((TypedResistance.Family(__0.Def)&DamageFamily.Fire)!=0)fireHits++;
+    }
     static void CheckBreath(Pawn __0,Pawn __1){
         if(__0!=trackedDragon)return;
         NoteMotion(__0.def.defName==SkywyrmComp.Race?54:50);
@@ -55,6 +62,7 @@ public sealed partial class OriginComp
             var h=new HarmonyLib.Harmony("rimrealms.trials");
             void Watch(Type type,string method,string check)=>h.Patch(HarmonyLib.AccessTools.Method(type,method),
                 prefix:new HarmonyLib.HarmonyMethod(typeof(OriginComp),check));
+            Watch(typeof(RegrowthComp),"PostPostApplyDamage",nameof(TrialWound));
             Watch(typeof(DragonBody),"Exhale",nameof(CheckBreath));
             Watch(typeof(MonsterSigns),"Swing",nameof(CheckStrike));
             Watch(typeof(MonsterSigns),"Sweep",nameof(CheckSweep));
@@ -77,6 +85,12 @@ public sealed partial class OriginComp
         var stats=new[]{new[]{16,12,14,10,12,10},new[]{14,10,14,10,16,10},new[]{10,14,14,16,12,8},new[]{10,14,14,10,10,16}};
         if(GenCommandLine.CommandLineArgPassed("rrfighters")){
             for(int i=1;i<4;i++){roles[i]=C.Fighter;stats[i]=stats[0];}
+        }
+        bool fireTeam=GenCommandLine.CommandLineArgPassed("rrtrollfire");
+        bool cantrip=GenCommandLine.CommandLineArgPassed("rrtrollbolt");
+        if(fireTeam)for(int i=2;i<4;i++){
+            roles[i]=C.Wizard;
+            stats[i]=new[]{10,14,14,16,12,8};
         }
         var original=map.mapPawns.AllPawnsSpawned.ToHashSet();
         bool Up(Pawn p)=>!p.Dead && !p.Downed && (p.Spawned && p.Map==map || p.ParentHolder is PawnFlyer && p.MapHeld==map);
@@ -114,7 +128,7 @@ public sealed partial class OriginComp
                     if(variant!="cloth")p.apparel.Wear((Apparel)Item("Apparel_FlakVest"));
                     p.equipment.AddEquipment(Item("MeleeWeapon_LongSword"));
                     foreach(var skill in new[]{SkillDefOf.Shooting,SkillDefOf.Melee})p.skills.GetSkill(skill).Level=10;
-                    GenSpawn.Spawn(p,center+new IntVec3(-6,0,new[]{0,2,-2,4}[i]),map);
+                    GenSpawn.Spawn(p,center+new IntVec3(roles[i]==C.Wizard && fireTeam?-9:-6,0,new[]{0,2,-2,4}[i]),map);
                     var c=p.GetComp<OriginComp>();
                     var b=c.GeneratedScores();
                     b.Base=stats[i].ToArray();
@@ -131,6 +145,16 @@ public sealed partial class OriginComp
                     if(!c.Delegated || c.Build.Level!=level || p.equipment.Primary.Stuff!=ThingDefOf.Steel ||
                         !p.equipment.Primary.TryGetQuality(out var q) || q!=QualityCategory.Normal ||
                         p.apparel.WornApparel.Count!=(variant=="cloth"?0:1) || !Up(p))throw new Exception("Roster "+row);
+                    if(fireTeam && i>=2){
+                        c.SetDelegate(0);
+                        foreach(var id in cantrip?new[]{"bolt"}:new[]{"bolt","ray"}){
+                            int page=SpellLists.Index(id);
+                            if(!c.AvailablePage(page))throw new Exception("Unavailable "+id);
+                            c.toLearn?.Remove(id);
+                            c.unprepared?.Remove(id);
+                            if(!c.Prepared(id))throw new Exception("Not prepared "+id);
+                        }
+                    }
                     team.Add(p);
                 }finally{Rand.PopState();}
             }
@@ -174,6 +198,11 @@ public sealed partial class OriginComp
                     fighter.GetComp<OriginComp>().SetDelegate(0);
                     fighter.jobs.TryTakeOrderedJob(JobMaker.MakeJob(JobDefOf.AttackMelee,beast),requestQueueing:false);
                 }
+                bool troll=beast.GetComp<RegrowthComp>()?.Troll==true;
+                if(fireTeam && (!troll || size!=4))throw new Exception("Troll fire roster");
+                fireHits=0;
+                lastWound="none";
+                int bolts=0,rays=0,collapsed=-1,rose=-1,nextCast=0;
                 trackedDragon=beast;
                 poseEnd=overlaps=breathEnd=faces=primary=lunges=0;
                 terminal="";
@@ -182,6 +211,7 @@ public sealed partial class OriginComp
                 void Follow(){
                     var points=actors.Where(x=>x.Spawned && !x.Dead && !x.Downed).Select(p=>p.DrawPos).ToList();
                     if(beast.ParentHolder is PawnFlyer flyer)points.Add(flyer.DrawPos);
+                    if(troll && beast.Spawned && beast.Downed)points.Add(beast.DrawPos);
                     if(points.Count<2)return;
                     float x=points.Min(v=>v.x),z=points.Min(v=>v.z),right=points.Max(v=>v.x),top=points.Max(v=>v.z);
                     camera=UnityEngine.Vector3.Lerp(camera,new UnityEngine.Vector3((x+right)/2,0,(z+top)/2),.16f);
@@ -201,7 +231,27 @@ public sealed partial class OriginComp
                 int limit=GenCommandLine.CommandLineArgPassed("rrdragon")?5400:1800;
                 int start=GenTicks.TicksGame,shot=-3,orderTick=30;
                 bool live=GenCommandLine.CommandLineArgPassed("rrlive");
-                while(t<limit && Up(beast) && team.Any(Up)){
+                while(t<limit && (Up(beast) || troll && beast.Spawned && !beast.Dead) && team.Any(Up)){
+                    if(troll){
+                        if(beast.Downed && collapsed<0){
+                            collapsed=t;
+                            log($"Troll down {t}");
+                        }
+                        if(!beast.Downed && collapsed>=0 && rose<0){
+                            rose=t;
+                            log($"Troll rose {t}");
+                            if(!fireTeam)break;
+                        }
+                        if(fireTeam && t>=nextCast){
+                            nextCast=t+10;
+                            foreach(var pawn in team.Skip(2).Where(Up)){
+                                var wizard=pawn.GetComp<OriginComp>();
+                                if(wizard.CastingSpell)continue;
+                                if(!cantrip && wizard.BeginSpell("ray",2,beast)){rays++;log($"Cast ray {t}");}
+                                else if(wizard.BeginSpell("bolt",0,beast)){bolts++;log($"Cast bolt {t}");}
+                            }
+                        }
+                    }
                     if(record){
                         Find.TickManager.CurTimeSpeed=live?TimeSpeed.Superfast:TimeSpeed.Normal;
                         Follow();
@@ -240,6 +290,11 @@ public sealed partial class OriginComp
                     if(first<0 && beast.records.GetValue(RecordDefOf.DamageDealt)>0)first=t;
                 }
                 string result=Up(beast)?team.Any(Up)?"timeout":"monster":team.Any(Up)?"party":"mutual";
+                if(troll){
+                    if(rose>=0 && !fireTeam)result="revived";
+                    else if(beast.Downed && !beast.Dead)result="incapacitated";
+                    log($"Troll end {t} result={result} down={collapsed} rose={rose} rays={rays} bolts={bolts} fireHits={fireHits} last={lastWound} dead={beast.Dead}");
+                }
                 if(record){
                     Find.TickManager.Pause();
                     if(!live){

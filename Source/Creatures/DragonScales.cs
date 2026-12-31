@@ -12,7 +12,7 @@ internal sealed class DragonScales : StatPart
     float? rating;
     internal static bool Adult(Pawn p)=>p?.def!=null && SkywyrmComp.IsNative(p) && p.ageTracker?.CurLifeStageIndex>=2;
     internal static float Health(Pawn p)=>Adult(p)?p.GetComp<MonsterCombat>()?.rank switch{
-        MonsterRank.Boss=>6.75f,MonsterRank.Elite=>4f,_=>2.25f}:1f;
+        MonsterRank.Boss=>15f,MonsterRank.Elite=>9f,_=>5f}:1f;
     internal static void Register(){
         foreach(var stat in new[]{StatDefOf.ArmorRating_Sharp,StatDefOf.ArmorRating_Blunt,StatDefOf.ArmorRating_Heat,StatDefOf.Flammability,StatDefOf.ToxicResistance}){
             stat.parts=stat.parts==null?new():new(stat.parts);

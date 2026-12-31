@@ -85,7 +85,7 @@
   <ThingDef ParentName="AnimalThingBase">
     <defName>RimRealms_Troll</defName>
     <label>troll</label>
-    <description>The troll’s skin knits together almost as fast as a blade can open it. A hunter who meets one in the wild would do well to carry a torch.\n\n&lt;b&gt;Regeneration.&lt;/b&gt; A living troll heals 5 points of fresh injury every second and regrows one missing natural limb or digit every 12 seconds. Fire and acid reset regrowth and halt healing for 10 seconds.</description>
+    <description>The troll’s skin knits together almost as fast as a blade can open it. A hunter who meets one in the wild would do well to carry a torch.\n\n&lt;b&gt;Regeneration.&lt;/b&gt; A troll heals 24 injury points per second, replenishes blood and regrows a missing natural body part every 12 seconds. Unless its brain is destroyed, it stays down to mend fresh wounds and regrow missing parts, even after fatal injuries. Fire and acid reset regrowth, stop healing for 10 seconds and kill a downed troll.</description>
     <comps><li Class="RimDND.RegrowthProperties"/></comps>
     <statBases>
       <Wildness>0.97</Wildness>
@@ -114,7 +114,7 @@
       <soundMeleeHitBuilding>Pawn_Melee_BigBash_HitBuilding</soundMeleeHitBuilding>
       <soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
       <baseBodySize>2.4</baseBodySize>
-      <baseHealthScale>3</baseHealthScale>
+      <baseHealthScale>4.5</baseHealthScale>
       <baseHungerRate>0.49</baseHungerRate>
       <foodType>CarnivoreAnimal</foodType>
       <leatherDef>Leather_Bear</leatherDef>

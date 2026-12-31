@@ -29,7 +29,7 @@ public sealed partial class OriginComp
             var troll=Spawn("RimRealms_Troll",0);
             var regen=troll.GetComp<RegrowthComp>();
             var cut=HediffMaker.MakeHediff(HediffDefOf.Cut,troll,troll.RaceProps.body.corePart);
-            cut.Severity=12;
+            cut.Severity=31;
             troll.health.AddHediff(cut);
             regen.CompTickInterval(60);
             check(cut.Severity==7 && Creatures.Of(troll).Is(CreatureType.Giant),"Troll knits fresh injuries");
@@ -40,6 +40,37 @@ public sealed partial class OriginComp
             check(cut.Severity==7 && troll.health.hediffSet.PartIsMissing(arm),"Acid suppresses troll regeneration");
             regen.CompTickInterval(720);
             check(!troll.health.hediffSet.PartIsMissing(arm),"Troll regrows natural arm");
+            void Heart(Pawn p){
+                var heart=p.RaceProps.body.AllParts.First(part=>part.def.defName=="Heart");
+                p.health.AddHediff(HediffDefOf.MissingBodyPart,heart);
+                check(!p.Dead && p.Downed && p.health.ShouldBeDead(),"Loss of heart incapacitates troll");
+            }
+            Heart(troll);
+            var wound=HediffMaker.MakeHediff(HediffDefOf.Cut,troll,troll.RaceProps.body.corePart);
+            wound.Severity=50;
+            troll.health.AddHediff(wound);
+            regen.CompTickInterval(60);
+            check(troll.Downed && wound.Severity==26,"Troll stays down while mending");
+            var origin=troll.GetComp<OriginComp>();
+            origin.chillEnd=PowerTick+360;
+            regen.CompTickInterval(660);
+            troll.health.CheckForStateChange(null,null);
+            check(!troll.Dead && troll.Downed && wound.Severity==26 && !troll.health.ShouldBeDead(),
+                "Healing block leaves fresh injuries and prevents premature recovery");
+            origin.chillEnd=0;
+            regen.CompTickInterval(120);
+            troll.health.CheckForStateChange(null,null);
+            check(!troll.Dead && !troll.Downed && !troll.health.ShouldBeDead(),"Vital organ regrows and troll rises");
+            troll.health.AddHediff(HediffDefOf.MissingBodyPart,troll.health.hediffSet.GetBrain());
+            check(troll.Dead,"Brain destruction kills troll");
+            troll.Corpse?.Destroy();
+            foreach(var def in new[]{DamageDefOf.Flame,DefDatabase<DamageDef>.GetNamed("AcidBurn")}){
+                var victim=Spawn("RimRealms_Troll",0);
+                Heart(victim);
+                victim.TakeDamage(new DamageInfo(def,7,2f,-1,Caster,victim.RaceProps.body.corePart));
+                check(victim.Dead,def.defName+" kills downed troll");
+                victim.Corpse?.Destroy();
+            }
             var hydra=Spawn("RimRealms_Hydra",1);
             var many=hydra.GetComp<RegrowthComp>();
             var heads=hydra.RaceProps.body.AllParts.Where(x=>x.def.defName=="RR_HydraHead").ToArray();
@@ -57,8 +88,16 @@ public sealed partial class OriginComp
             hydra.training.Train(TrainableDefOf.Obedience,Caster,true);
             hydra.training.Train(TrainableDefOf.Release,Caster,true);
             check(attack.Begin(enemy,"Teeth") && !attack.Begin(enemy,"Teeth"),"Single hydra chain");
-            for(int tick=0;tick<55 && !enemy.Dead;tick++)Find.TickManager.DoSingleTick();
-            check(attack.swings>0 && enemy.health.hediffSet.hediffs.Any(h=>h is Hediff_Injury),
+            // A lethal bite can leave only missing parts, with no remaining injury.
+            var before=enemy.health.hediffSet.hediffs.ToHashSet();
+            enemy.stances.stunner.StunFor(60,hydra);
+            Rand.PushState(801);
+            try{
+                for(int tick=0;tick<55 && !enemy.Dead;tick++)Find.TickManager.DoSingleTick();
+            }finally{Rand.PopState();}
+            var wounds=enemy.health.hediffSet.hediffs.Where(h=>!before.Contains(h)).ToList();
+            log($"Hydra follow-ups={attack.swings}, dead={enemy.Dead}, wounds={string.Join(",",wounds.Select(h=>h.def.defName))}");
+            check(attack.swings>0 && wounds.Any(h=>h is Hediff_Injury or Hediff_MissingPart),
                 "Many heads wounds the enemy and respects cooldown");
             foreach(var head in heads)if(!hydra.Dead)hydra.health.AddHediff(HediffDefOf.MissingBodyPart,head);
             many.CompTickInterval(1);
