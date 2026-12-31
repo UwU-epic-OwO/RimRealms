@@ -24,13 +24,13 @@ foreach($lang in 'en','zh'){
   $page=if($local){"$src/WPfeatZH"}else{"$src/WPfeat"}
   $prefix="$out/$lang"
   Write-Sequence "Kin$suffix" "scale=840:-2:flags=lanczos" @(
-     @("${prefix}02-Lineages.png",2.2),@("${prefix}face45.png",1.2),@("${prefix}face53.png",0.72),@("${prefix}face18.png",1.2),@("${prefix}02-Lineages.png",1.2),@("${prefix}face80.png",1.6),@("${prefix}face96.png",1.2),@("${prefix}face80.png",1.2))
+     @("${prefix}02-Lineages.png",2.2),@("${prefix}face45.png",1.2),@("${prefix}02-Lineages.png",1.8),@("${prefix}face18.png",1.2))
   Write-Sequence "Creatures$suffix" "scale=820:-2:flags=lanczos" @(
      @("${prefix}beast1.png",2.2),@("${prefix}03-Bestiary.png",2.1),@("${prefix}beast2.png",1.3),@("${prefix}03-Bestiary.png",1.6))
   Write-Sequence "Feats$suffix" "crop=1410:950:256:19,scale=900:-2:flags=lanczos" @(
      @("$page/Review.png",1.3),@("$page/Grid.png",2.2),@("$page/Filter.png",2.6),@("$page/Staged.png",2.1))
   Write-Sequence "Welcome$suffix" "scale=800:-2:flags=lanczos" @(
-     @("${prefix}00-Frontier.png",2.4),@("${prefix}cover45.png",1.2),@("${prefix}cover96.png",1.3),@("${prefix}cover80.png",1.9))
+     @("${prefix}00-Frontier.png",2.4),@("${prefix}cover45.png",1.2),@("${prefix}00-Frontier.png",1.8),@("${prefix}cover18.png",1.2))
 }
 Write-FolioGif -Live "Skywyrm" "trim=end_frame=91,fps=12.5,crop=1060:544:430:238,scale=568:-2:flags=bicubic,hqdn3d=6:4:6:4" @('-framerate',20,'-start_number',5,'-i',"$src/WPSky/shot%05d.png")
 Write-FolioGif -Live "Tail" "trim=end_frame=41,fps=12.5,crop=842:448:539:282,scale=524:-2:flags=bicubic,hqdn3d=6:4:6:4" @('-framerate',18,'-start_number',256,'-i',"$src/WPSky/shot%05d.png")

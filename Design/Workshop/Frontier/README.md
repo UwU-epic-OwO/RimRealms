@@ -6,7 +6,7 @@ Folio.cs composes the bilingual gallery from the project's own sprites, gameplay
 
 Use RimWorld 1.7.5041 with a smoke DLL in disposable profiles under Tests/Profile/Frontier. Capture at 1920 × 991 with the 1536 × 793 logical viewport. Never use a campaign save for these fixtures. Staged encounters and portrait poses can vary between runs.
 
-- WPArt2 uses Biotech and -rrfrontier -rrportraits -rrfolio. The portraits come from the game's portrait renderer. Frames 80 and 96 include the gear and eye checks.
+- WPCast uses all official expansions through Odyssey, [NL] Facial Animation, its Experimentals add-on and UNAGI Facial Animation with -quicktest -rrfrontier -rrportraits -rrfolio -rranimated. Use portrait frames 32, 45 and 18. The cast has hand-picked builds, hair and dyed clothing. Leave the separate gear and eye regression checks out of the gallery.
 - WPBeast uses -rrfrontier -rrbeastshow. The three rank examples are placed side by side for comparison.
 - WPfeat and WPfeatZH use -rrfeatpage. Use Chinese preferences and -rrchinese for the second.
 - WPBridgeB, WPEVault and WPGun use -rrfrontier -rrexpedition -rrdeploy -rrenablelineages -rrfieldbattle -rrkit with -rrbridgetoll, -rrhungryvault or -rrgunposts. Their Chinese counterparts are WPZBridge, WPVaultB and WPZGun.

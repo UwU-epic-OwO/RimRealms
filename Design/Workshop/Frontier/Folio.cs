@@ -110,9 +110,9 @@ public class Folio {
     g.Restore(state);
  }
  void People(int phase){
-    Start(T("FAMILY ALBUM     /     BIOTECH","家族相册     /     生物科技"),T("Who steps out of the pod?","走出空投舱的会是谁？"),T("A Baseliner and eleven inheritable xenotypes. Choose a lineage and see what the children inherit.","基准人与十一种可遗传异种。选择血统，看看孩子会继承谁的模样。"));
+    Start(T("FAMILY ALBUM     /     BIOTECH","家族相册     /     生物科技"),T("Who steps out of the pod?","走出空投舱的会是谁？"),T("A Baseliner and eleven inheritable xenotypes. Portraits use [NL] Facial Animation and UNAGI.","基准人与十一种可遗传异种。肖像使用了 [NL] Facial Animation 和 UNAGI。"));
     var names=zh?new[]{"基准人","精灵","矮人","半身人","侏儒","兽人","地精","狗头人","龙裔","提夫林","阿斯莫","歌利亚"}:new[]{"Baseliner","Elf","Dwarf","Halfling","Gnome","Orc","Goblin","Kobold","Dragonborn","Tiefling","Aasimar","Goliath"};
-    using var atlas=new Bitmap(captures+"WPArt2/Faces"+phase+".png");
+    using var atlas=new Bitmap(captures+"WPCast/Faces"+phase+".png");
     for(int i=0;i<12;i++){
         int x=193+i%6*243,y=400+i/6*272;
         Badge(x,y,96,i<6?gold:teal);
@@ -193,7 +193,7 @@ public class Folio {
     Text("D U N G E O N S   &   D R O P   P O D S",500,58,600,74,24,gold,false,true);
     Text("RimRealms",70,117,1460,202,163,light,true,true);
     Text(T("Your colony is an adventuring party.","让整个殖民地成为你的冒险队。"),70,318,1460,74,46,light,false,true);
-    using var faces=new Bitmap(captures+"WPArt2/Faces"+phase+".png");
+    using var faces=new Bitmap(captures+"WPCast/Faces"+phase+".png");
     var party=new[]{5,4,1,8,2,9,6};
     for(int i=0;i<7;i++){
       int x=800+(i-3)*197;
@@ -218,9 +218,9 @@ public class Folio {
     Directory.CreateDirectory(tmp);
     foreach(bool z in new[]{false,true}){
       var f=new Folio{zh=z};
-      foreach(int p in new[]{32,45,80,96})f.Cover(p);f.Vault();f.Hero();f.Sites();f.Ranks();f.Feats();
+      foreach(int p in new[]{32,45,18})f.Cover(p);f.Vault();f.Hero();f.Sites();f.Ranks();f.Feats();
       for(int i=0;i<3;i++)f.Beasts(i);
-      foreach(int p in new[]{32,18,45,53,80,96})f.People(p);
+      foreach(int p in new[]{32,18,45})f.People(p);
     }
  }
 }
