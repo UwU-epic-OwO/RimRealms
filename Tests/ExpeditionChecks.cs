@@ -154,7 +154,7 @@ public sealed partial class FrontierChecks
             Check(g.quest.description.ToString().Contains(sides) && g.Terms.Contains(sides),"Guard affiliation "+sides);
         }
         var stair=g.missionGate;
-        string State()=>$"{r.seed} {r.lineage} {r.beast} {r.count} {g.Silver} {g.XP} {r.level} {r.completed} {r.partner?.loadID}";
+        string State()=>$"{r.seed} {r.force?.company} {r.force?.reserved} {r.count} {g.Silver} {g.XP} {r.level} {r.completed} {r.partner?.loadID}";
         var path=Path.Combine(Dir,"expedition.txt");
         if(reload)Check(File.ReadAllText(path)==State(),"Frozen manifest "+State());
         if(g.stage==GuildStage.Claim){
@@ -197,6 +197,14 @@ public sealed partial class FrontierChecks
             Move(actor,map,stair.GetDestinationLocation());
             g.Refresh();
             Check(g.stage==GuildStage.Assault && r.guards.Count==r.count,"Generated defenders "+State());
+            if(!quiet){
+                var bill=new EncounterBill();
+                foreach(var guard in r.guards)bill.Add(guard);
+                Check(bill.Total<=r.force.reserved+.05f && r.force.reserved<=r.force.budget+.01f,
+                    $"Issued {bill.Total} reserved {r.force.reserved} budget {r.force.budget}");
+                Check(r.guards.Select(p=>p.kindDef).SequenceEqual(r.force.members.Select(m=>m.kind)),"Spawned the committed kinds");
+                Check(GuildLedger.LevelFor(1,key)==GuildLedger.LevelFor(20,key),"Fixed contract level");
+            }
             if(friendly)Check(g.site==null && map.Parent.Faction!=r.partner &&
                 r.guards.All(p=>p.Faction==Faction.OfAncientsHostile) && r.partner.PlayerGoodwill==goodwill,
                 "Independent pocket map and local defenders");
@@ -235,7 +243,7 @@ public sealed partial class FrontierChecks
         Check(!g.Pay(board,"Silver"),"No early claim");
         if(!quiet){
             Check(g.targets.Count==(key==GuildJob.WarrensRace?r.count:1),"Marked targets");
-            if(key==GuildJob.MineCollapse)Check(g.targets.Single().kindDef.defName==r.beast,"Dragon objective");
+            if(key==GuildJob.MineCollapse)Check(g.targets.Single().kindDef.defName==r.force.members[0].kind.defName,"Dragon objective");
             foreach(var t in g.targets.ToList()){
                 t.Kill(null);
                 g.Refresh();

@@ -41,11 +41,12 @@ internal static class GuildCompany
             GuildLedger.CurrentLedger?.Assist(map,__0.faction);
     }
 
-    internal static Pawn Spawn(Map map,IntVec3 cell,Faction faction,PathClass path,int level,bool equipped,string subclass=null,XenotypeDef lineage=null,TechLevel? supplier=null){
-        bool ranged=path==PathClass.Ranger;
-        var kind=PawnKindDef.Named(supplier>=TechLevel.Industrial
-            ?(ranged?"Mercenary_Gunner":"Mercenary_Slasher")
-            :(ranged?"Tribal_Archer":"Tribal_Warrior"));
+    internal static PawnKindDef Kind(PathClass role,TechLevel? supplier)=>PawnKindDef.Named(supplier>=TechLevel.Industrial
+        ?(role==PathClass.Ranger?"Mercenary_Gunner":"Mercenary_Slasher")
+        :(role==PathClass.Ranger?"Tribal_Archer":"Tribal_Warrior"));
+
+    internal static Pawn Spawn(Map map,IntVec3 cell,Faction faction,PathClass path,int level,bool equipped,string subclass=null,XenotypeDef lineage=null,TechLevel? supplier=null,PawnKindDef plannedKind=null){
+        var kind=plannedKind??Kind(path,supplier);
         var pawn=PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind,faction,tile:map.Tile,
             forcedXenotype:lineage,forceGenerateNewPawn:true,allowPregnant:false,mustBeCapableOfViolence:true,
             canGeneratePawnRelations:false,developmentalStages:DevelopmentalStage.Adult));
@@ -56,7 +57,12 @@ internal static class GuildCompany
             pawn.equipment.AddEquipment((ThingWithComps)ThingMaker.MakeThing(ThingDef.Named(blade)));
             pawn.apparel.Wear((Apparel)ThingMaker.MakeThing(ThingDef.Named("RR_Ward")),true);
         }
-        if(pawn.GetComp<OriginComp>()?.MakeAdventurer(path,level,subclass)==true){
+        if(plannedKind!=null && level==0){
+            GenSpawn.Spawn(pawn,cell,map);
+            GuildUndead.Provision(pawn);
+            return pawn;
+        }
+        if(pawn.GetComp<OriginComp>()?.MakeAdventurer(path,level,subclass,keepBody:plannedKind!=null)==true){
             if(supplier.HasValue)pawn.GetComp<OriginComp>().FitNewAdventurer(destination:map,supplier:supplier);
             else GuildOutfit.Dress(pawn,map);
             GenSpawn.Spawn(pawn,cell,map);

@@ -198,3 +198,7 @@ In a disposable autostart colony run the smoke build with `-rrfrontier -rrstrike
 ## Contract versions and retreat
 
 A fresh siege must have two destructible targets and no wagon timer. A 0.6.2 siege saved while cutting the bowstring must continue the old job. Test both with the same -rrcontracts -rrsiege reload. Check the actual Quest text, group size and guide as well as the board. Add -rrcaravan on a fresh run and empty the entire surface map before re-entry. A missing site or missing target must never result in payment. Check optional loot in Return as well as Assault. A test loop restricted to Assault used to stop before the first tick of the post-victory cache order.
+
+## Expedition pricing
+
+A level-one leader on an expensive industrial body could exceed 250 points. Run -rrfrontier -rrforces -rrmatrix. Check the advertised budget as well as reserved and issued points. A plan that silently raises its own cap does not pass. In a live expedition, verify target identity and ranks before and after a retreat. Never charge a skeleton twice or rebuy bodies with a refund from an unused gear allowance.

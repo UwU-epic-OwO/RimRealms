@@ -32,6 +32,7 @@ public sealed partial class GuildLedger
     internal bool Alternate=>alternate;
     bool alternate;
     int posting,failedJob=-1;
+    internal int Posting=>posting;
     string commission;
     List<int> dueByGroup=new(),lastTaken=new(),lastShown=new(),pair=new(),runs=new();
     internal string Commission=>commission??CommissionItems[0];

@@ -53,24 +53,11 @@ internal sealed partial class FrontierRun
                     }
             }
             for(int i=0;i<count;i++){
-                var slot=Defender(i);
                 var faction=HostilePartner??Faction.OfAncientsHostile;
-                var cell=At(map,slot.x,slot.z);
-                Pawn pawn;
-                if(slot.animal && beast!=null){
-                    pawn=PawnGenerator.GeneratePawn(PawnKindDef.Named(beast));
-                    pawn.SetFactionDirect(faction);
-                    GenSpawn.Spawn(pawn,cell,map);
-                    GuildUndead.Provision(pawn);
-                }else{
-                    var family=slot.people==null?lineage:AncestryGeneration.Frontier(slot.people)?.defName;
-                    var ancestry=family!=null && SetupControls.NativeLineages?DefDatabase<XenotypeDef>.GetNamedSilentFail(family):null;
-                    pawn=GuildCompany.Spawn(map,cell,faction,slot.role,slot.rank,false,lineage:ancestry,
-                        supplier:faction==partner?partner.def.techLevel:TechLevel.Medieval);
-                }
+                var pawn=force.Spawn(force.members[i],map,GuardCell(map,i),faction);
                 if(pawn==null){g.Close(false);return;}
                 guards.Add(pawn);
-                LordMaker.MakeNewLord(faction,new LordJob_DefendPoint(cell,3f,9f),map,new[]{pawn});
+                LordMaker.MakeNewLord(faction,new LordJob_DefendPoint(pawn.Position,3f,9f),map,new[]{pawn});
             }
             g.MarkTargets(guards,job==GuildJob.WarrensRace);
         }finally{Rand.PopState();}

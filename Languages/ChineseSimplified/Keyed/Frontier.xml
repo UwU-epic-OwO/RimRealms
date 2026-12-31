@@ -12,7 +12,6 @@
   <RR_FrontierRelations>远征在独立地图进行。与守卫交战不会降低中立或友好派系的好感。</RR_FrontierRelations>
   <RR_FrontierEnemy>守军来自已与你敌对的{0}。</RR_FrontierEnemy>
   <RR_FrontierLocal>守卫是当地武装。击败他们不会降低中立或友好派系的好感。</RR_FrontierLocal>
-  <RR_FrontierThreat>敌人共 {0} 名</RR_FrontierThreat>
   <RR_FrontierDone>已完成  {0}</RR_FrontierDone>
   <RR_Warrens>地精巢穴</RR_Warrens>
   <RR_WarrensTerms>等级 {0}。头目盘踞在北厅。\n\n击倒或杀死地精头目。可选奖励：回家前打破牢门并释放囚犯，额外获得 5 点声望和好感度。</RR_WarrensTerms>
@@ -28,7 +27,7 @@
   <RR_MineCollapseTerms>等级 {0}。信徒们守护着一头元素飞龙。\n\n击倒或杀死北厅的飞龙，无须清剿信徒。</RR_MineCollapseTerms>
   <RR_WarrensRaceTerms>等级 {0}。绿皮军队带着座狼在洞中集结。\n\n击倒或杀死全部敌军，包括座狼。</RR_WarrensRaceTerms>
   <RR_StrongholdTerms>等级 {0}。兽人军阀坐镇北厅。\n\n击倒或杀死军阀，无须清剿亲卫。</RR_StrongholdTerms>
-  <RR_WarCouncilTerms>等级 {0}。牧师和法师在北厅保护统帅。\n\n击倒或杀死敌方统帅，随后即可撤离。</RR_WarCouncilTerms>
+  <RR_WarCouncilTerms>等级 {0}。统帅在北厅召集亲卫。\n\n击倒或杀死敌方统帅，随后即可撤离。</RR_WarCouncilTerms>
   <RR_FrontierCacheAction>打开藏箱（{0}）</RR_FrontierCacheAction>
   <RR_FrontierSwitchAction>改接陷阱（{0}）</RR_FrontierSwitchAction>
   <RR_FrontierSurveyAction>抄录勘测记录（{0}）</RR_FrontierSurveyAction>
@@ -64,4 +63,18 @@
   <RR_FieldSiegeTerms>摧毁东西两翼的两台弩炮。可以绕开 {0} 级守卫。</RR_FieldSiegeTerms>
   <RR_FieldSeal>诅咒祭坛</RR_FieldSeal>
   <RR_FieldSealTerms>摧毁北厅的诅咒祭坛。可以绕开 {0} 级守卫。</RR_FieldSealTerms>
+  <RR_FrontierThreat>{2} · {3} 点 · {1} · 敌人 {0} 名</RR_FrontierThreat>
+  <RR_ForceGreenskins>绿皮战帮</RR_ForceGreenskins>
+  <RR_ForceCave>洞窟部族</RR_ForceCave>
+  <RR_ForceDragon>龙之教团</RR_ForceDragon>
+  <RR_ForceHunters>森林猎团</RR_ForceHunters>
+  <RR_ForceMercenaries>地下佣兵</RR_ForceMercenaries>
+  <RR_ForceCult>黑暗教团</RR_ForceCult>
+  <RR_ForceUndead>亡灵军团</RR_ForceUndead>
+  <RR_ForceAdventurers>叛逃冒险团</RR_ForceAdventurers>
+  <RR_FieldTier1>普通</RR_FieldTier1>
+  <RR_FieldTier2>困难</RR_FieldTier2>
+  <RR_FieldTier3>精英</RR_FieldTier3>
+  <RR_FieldTier4>英雄</RR_FieldTier4>
+  <RR_FieldTier5>传奇</RR_FieldTier5>
 </LanguageData>

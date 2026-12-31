@@ -34,13 +34,13 @@ Validate the route from the entrance to the objective and provide a connected fa
 
 ### C. Veteran encounters after Phase F3
 
-| Site | Starting level range | Objective | Veteran variant |
+| Site | Contract level | Objective | Veteran variant |
 | --- | --- | --- | --- |
-| Goblin nest | 1–5 | Defeat the chief | Greenskin muster, levels 11–15. Defeat the entire force including wargs |
-| Kobold vault | 2–6 | Defeat the overseer | Dragon cult, levels 13–17. Defeat the elemental skywyrm |
-| Warlord’s fort | 4–10 | Defeat the warlord | War council, levels 17–20. Defeat the commander protected by a healer and a caster |
+| Goblin nest | 3 | Defeat the chief | Greenskin muster, level 12. Defeat the entire force including wargs |
+| Kobold vault | 5 | Defeat the overseer | Dragon cult, level 14. Defeat the elemental skywyrm |
+| Warlord’s fort | 9 | Defeat the warlord | War council, level 18. Defeat the commander |
 
-Offer veteran contracts separately, with visible threat and rewards. Snapshot the budget when the expedition is committed, using party count, top levels, equipment and difficulty. Do not rescale enemies when players change gear. Test with and without counterspells, flight and area control. Measure completions, withdrawals, casualties, resources spent and loot using comparable parties.
+Offer veteran contracts separately, with visible threat and rewards. Use [the F4 encounter budget](FrontierForces.md). Freeze the roster on acceptance. Party size, training, wealth and gear have no effect on the price of a contract. Do not rescale enemies when players change gear. Test with and without counterspells, flight and area control. Measure completions, withdrawals, casualties, resources spent and loot using comparable parties.
 
 Reuse Core Orc. Add Kobold alongside Goblin using the existing provider and lineage infrastructure. Keep Hobgoblin and Bugbear as later candidates. Drow already belongs to Elf in `Source/Characters/Ancestries/Lineage.cs`. Core currently has only the Dwarf path. Reserve Duergar as a potential Dwarf lineage. Neither gets a separate race, xenotype or world faction on that basis. Preserve third-party choices. Without Biotech keep contracts and local opponents usable through compatible creatures or ordinary humanoid roles. Do not silently add genes or require another mod.
 

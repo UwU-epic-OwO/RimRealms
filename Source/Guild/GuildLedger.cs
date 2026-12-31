@@ -86,7 +86,7 @@ public sealed partial class GuildLedger : GameComponent
     internal bool CanTake(GuildJob key)=>FrontierRun.Is(key)?FrontierRun.Offered(key):
         Find.Storyteller.difficulty.allowViolentQuests && (!fieldOrders || !Retired(key)) && !Closed(key) && reputation>=Required(key) && (!NewJob(key) || Expanded) && Wait(Group(key))==0;
     internal static int LevelFor(Map home,GuildJob key)=>LevelFor(RaidLevels.For(home).party,key);
-    internal static int LevelFor(int partyLevel,GuildJob key)=>FrontierRun.Is(key)?FrontierRun.Rank(key,partyLevel):Math.Clamp(partyLevel,
+    internal static int LevelFor(int partyLevel,GuildJob key)=>FrontierRun.Is(key)?FrontierRun.Rank(key):Math.Clamp(partyLevel,
         Required(key) switch{20=>10,10=>7,5=>5,_=>3},20);
     internal PlanetTile Destination(Map home,GuildJob key){
         // A posting has a stable nearby destination at the board being used.

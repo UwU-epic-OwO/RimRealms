@@ -12,7 +12,6 @@
   <RR_FrontierRelations>This expedition uses a separate map. Fighting its guards costs no goodwill with neutral or allied factions.</RR_FrontierRelations>
   <RR_FrontierEnemy>Enemy forces from {0} defend this site. Your factions are already at war.</RR_FrontierEnemy>
   <RR_FrontierLocal>Local fighters defend this site. Defeating them costs no goodwill with neutral or allied factions.</RR_FrontierLocal>
-  <RR_FrontierThreat>{0} enemies in total</RR_FrontierThreat>
   <RR_FrontierDone>Completed  {0}</RR_FrontierDone>
   <RR_Warrens>Goblin nest</RR_Warrens>
   <RR_WarrensTerms>Level {0}. The chief holds the north chamber.\n\nDown or kill the chief. Optional before returning home — break the cell door and free the prisoner for 5 extra reputation and goodwill.</RR_WarrensTerms>
@@ -28,7 +27,7 @@
   <RR_MineCollapseTerms>Level {0}. Cultists guard an elemental skywyrm.\n\nDown or kill the skywyrm in the north chamber. You can bypass the cultists.</RR_MineCollapseTerms>
   <RR_WarrensRaceTerms>Level {0}. A warband has gathered with its wargs.\n\nDown or kill the entire warband, including the wargs.</RR_WarrensRaceTerms>
   <RR_StrongholdTerms>Level {0}. The warlord is in the north hall.\n\nDown or kill the warlord. You can bypass the guards.</RR_StrongholdTerms>
-  <RR_WarCouncilTerms>Level {0}. A priest and a wizard protect the commander in the north hall.\n\nDown or kill the commander. You may withdraw immediately afterward.</RR_WarCouncilTerms>
+  <RR_WarCouncilTerms>Level {0}. The commander has gathered a guard in the north hall.\n\nDown or kill the commander. You may withdraw immediately afterward.</RR_WarCouncilTerms>
   <RR_FrontierCacheAction>Open the cache ({0})</RR_FrontierCacheAction>
   <RR_FrontierSwitchAction>Reroute the traps ({0})</RR_FrontierSwitchAction>
   <RR_FrontierSurveyAction>Copy the survey ({0})</RR_FrontierSurveyAction>
@@ -64,4 +63,18 @@
   <RR_FieldSiegeTerms>Destroy both bolt throwers, one in each wing. You may bypass the level {0} guards.</RR_FieldSiegeTerms>
   <RR_FieldSeal>Cursed altar</RR_FieldSeal>
   <RR_FieldSealTerms>Destroy the altar in the north hall. You may bypass the level {0} guards.</RR_FieldSealTerms>
+  <RR_FrontierThreat>{2} · {3} points · {1} · {0} enemies</RR_FrontierThreat>
+  <RR_ForceGreenskins>Greenskin warband</RR_ForceGreenskins>
+  <RR_ForceCave>Cave tribe</RR_ForceCave>
+  <RR_ForceDragon>Dragon cult</RR_ForceDragon>
+  <RR_ForceHunters>Forest hunters</RR_ForceHunters>
+  <RR_ForceMercenaries>Underground mercenaries</RR_ForceMercenaries>
+  <RR_ForceCult>Dark cult</RR_ForceCult>
+  <RR_ForceUndead>Undead host</RR_ForceUndead>
+  <RR_ForceAdventurers>Renegade adventurers</RR_ForceAdventurers>
+  <RR_FieldTier1>Normal</RR_FieldTier1>
+  <RR_FieldTier2>Hard</RR_FieldTier2>
+  <RR_FieldTier3>Elite</RR_FieldTier3>
+  <RR_FieldTier4>Heroic</RR_FieldTier4>
+  <RR_FieldTier5>Legendary</RR_FieldTier5>
 </LanguageData>

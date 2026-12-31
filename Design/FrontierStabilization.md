@@ -193,6 +193,8 @@ All 54 cells across English Core, Chinese Biotech and CE matched pawn DPS within
 
 **F4.** Share encounter composition across sites. Combine terrain, objective, faction themes, equipment, classes and monster budgets. Give independent hostile bands explicit diplomatic status. Avoid surprise goodwill losses.
 
+**F4-A through C.** [Force planning and trials](FrontierForces.md) replace the adult-count, party-level and market-value pressure formula on the six frontier offers. Keep home raids independent. Legacy Guild contracts keep their encounter logic. The board and the in-game guide now show the tier and group and explain roster locking. F4-D deployment and F4-E detailed intelligence remain separate work.
+
 **F5.** Fill the pools with existing ancestries and monsters before adding species. Start with hunts, hostile camps, mixed encounters and home defense. Examples include a troll toll bridge, a kobold dragon cult and a mercenary firing line. Optional loot must never block completion.
 
 **F6.** Recheck campaign balance, 0.6.2 loading, optional providers and release packages. Keep Rising Pyramid unless comparisons identify a concrete regression. No new classes, ancestry packs, monsters or stealth subsystem in this pass.

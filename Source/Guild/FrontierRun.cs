@@ -16,33 +16,44 @@ internal sealed partial class FrontierRun : IExposable
     internal static bool Veteran(GuildJob k)=>k is GuildJob.WarrensRace or GuildJob.MineCollapse or GuildJob.WarCouncil;
     internal static bool Offered(GuildJob k)=>Is(k) && RimDndMod.Settings.frontierJobs &&
         (Find.Storyteller.difficulty.allowViolentQuests || k is GuildJob.Warrens or GuildJob.Mine);
-    internal static int Rank(GuildJob k,int level)=>k switch{
-        GuildJob.Warrens=>Math.Clamp(level,1,5),GuildJob.Mine=>Math.Clamp(level,2,6),
-        GuildJob.Stronghold=>Math.Clamp(level,4,10),GuildJob.WarrensRace=>Math.Clamp(level,11,15),
-        GuildJob.MineCollapse=>Math.Clamp(level,13,17),_=>Math.Clamp(level,17,20)};
+    // Contract ceilings and budgets are authored independently of colony progress.
+    static (int level,int budget,int tier) Terms(GuildJob k)=>k switch{
+        GuildJob.Warrens=>(3,250,1), GuildJob.Mine=>(5,500,2),
+        GuildJob.Stronghold=>(9,1100,3), GuildJob.WarrensRace=>(12,2000,4),
+        GuildJob.MineCollapse=>(14,2400,4), GuildJob.WarCouncil=>(18,4200,5),
+        _=>throw new ArgumentOutOfRangeException(nameof(k))};
+    internal static int Rank(GuildJob k)=>Terms(k).level;
     internal static string People(GuildJob k)=>Warren(k)?"Goblin":k is GuildJob.Mine or GuildJob.MineCollapse?"Kobold":"Orc";
     internal GuildJob job;
-    internal int seed,silver,xp,count,level,crew,top,gear;
+    internal int seed,silver,xp,level;
     internal bool peaceful;
-    float scale;
+    internal EncounterForce force;
+    internal int count=>force?.members.Count??0;
     internal Faction partner;
-    internal string lineage,beast;
     internal bool Mine=>job is GuildJob.Mine or GuildJob.MineCollapse;
     internal bool Hold=>job is GuildJob.Stronghold or GuildJob.WarCouncil;
 
     static FrontierRun Budget(Map home,GuildJob job,int level){
-        var adults=home.mapPawns.FreeColonistsSpawned.Where(p=>p.DevelopmentalStage==DevelopmentalStage.Adult &&
-            p is not SummonedPawn && !p.Downed).ToArray();
-        int top=adults.Select(p=>p.GetComp<OriginComp>()).Where(c=>c?.Active==true)
-            .Select(c=>c.Build.Level).OrderByDescending(n=>n).Take(3).Sum();
-        float Value(Pawn p)=>(p.equipment?.Primary?.MarketValue??0f)+(p.apparel?.WornApparel.Sum(a=>a.MarketValue)??0f);
-        int gear=(int)adults.Sum(Value);
         var difficulty=Find.Storyteller.difficulty;
-        bool peaceful=!difficulty.allowViolentQuests;
-        int minimum=job==GuildJob.WarrensRace?7:Veteran(job)?4:job==GuildJob.Stronghold?2:1;
-        float pressure=(adults.Length/6f+top/35f+gear/18000f)*difficulty.threatScale;
-        return new FrontierRun{job=job,level=level,peaceful=peaceful,scale=difficulty.threatScale,
-            crew=adults.Length,top=top,gear=gear,count=peaceful?0:minimum+Math.Clamp((int)pressure,0,Veteran(job)?3:1)};
+        int posting=GuildLedger.CurrentLedger.Posting;
+        int seed=Gen.HashCombineInt(home.uniqueID,Gen.HashCombineInt(posting,(int)job));
+        var run=new FrontierRun{job=job,level=level,seed=seed,peaceful=!difficulty.allowViolentQuests};
+        if(run.peaceful)return run;
+        var company=job switch{
+            GuildJob.WarrensRace=>CompanyKind.Greenskins,
+            GuildJob.MineCollapse=>CompanyKind.Dragon,
+            GuildJob.Stronghold=>(posting%3) switch{1=>CompanyKind.Mercenaries,2=>CompanyKind.Hunters,_=>CompanyKind.Undead},
+            GuildJob.WarCouncil=>posting%2==1?CompanyKind.Adventurers:CompanyKind.Cult,
+            _=>CompanyKind.Cave};
+        Rand.PushState(seed);
+        try{
+            string people=People(job);
+            run.partner=Find.FactionManager.AllFactionsListForReading.Where(f=>!f.defeated &&
+                AncestryGeneration.Community(f)?.sites.Contains(people)==true).RandomElementWithFallback();
+            int points=(int)Math.Round(Terms(job).budget*difficulty.threatScale);
+            run.force=EncounterForce.Plan(company,points,level,seed,job,run.HostilePartner?.def.techLevel);
+        }finally{Rand.PopState();}
+        return run;
     }
     internal static string Preview(Map home,GuildJob job,int level)=>Budget(home,job,level).Description(true);
     internal string Summary=>Description(false);
@@ -52,30 +63,14 @@ internal sealed partial class FrontierRun : IExposable
         string sides=preview?"RR_FrontierRelations".Translate().ToString():
             HostilePartner is {} enemy?"RR_FrontierEnemy".Translate(enemy.Name).ToString():
             "RR_FrontierLocal".Translate().ToString();
-        return sides+"\n"+"RR_FrontierThreat".Translate(count);
+        return sides+"\n"+"RR_FrontierThreat".Translate(count,("RR_Force"+force.company).Translate(),
+            ("RR_FieldTier"+Terms(job).tier).Translate(),force.budget);
     }
 
     internal static FrontierRun Commit(GuildLedger g,Map home){
         var r=Budget(home,g.job,g.level);
-        r.seed=Gen.HashCombineInt(home.uniqueID,GuildLedger.Now+(int)g.job);
         r.silver=g.PayFor(g.job,g.level);
         r.xp=GuildLedger.ContractXP(g.job,g.level);
-        Rand.PushState(r.seed);
-        try{
-            string people=People(g.job);
-            r.partner=Find.FactionManager.AllFactionsListForReading.Where(f=>!f.defeated &&
-                AncestryGeneration.Community(f)?.sites.Contains(people)==true).RandomElementWithFallback();
-            if(!r.peaceful){
-                r.lineage=AncestryGeneration.Frontier(people)?.defName;
-                if(g.job==GuildJob.MineCollapse)
-                    r.beast=new[]{"RimRealms_WildSkywyrm","RimRealms_FrostSkywyrm","RimRealms_StormSkywyrm","RimRealms_VenomSkywyrm"}.RandomElement();
-                else if(g.job==GuildJob.WarrensRace)r.beast="Warg";
-                else if(SetupControls.BestiaryEncounters && RimDndMod.Settings.monsterSites && r.count>1 && !r.Hold){
-                    var kind=Bestiary.PickDungeon(home.Biome,Veteran(g.job)?330:90);
-                    if(kind!=null && !Bestiary.IsMimic(kind))r.beast=kind.defName;
-                }
-            }
-        }finally{Rand.PopState();}
         return r;
     }
 
@@ -83,16 +78,10 @@ internal sealed partial class FrontierRun : IExposable
         Scribe_Values.Look(ref job,"job");
         Scribe_Values.Look(ref seed,"seed");
         Scribe_Values.Look(ref level,"level");
-        Scribe_Values.Look(ref crew,"crew");
-        Scribe_Values.Look(ref top,"top");
-        Scribe_Values.Look(ref gear,"gear");
-        Scribe_Values.Look(ref scale,"scale");
+        Scribe_Deep.Look(ref force,"force");
         Scribe_Values.Look(ref peaceful,"peaceful");
-        Scribe_Values.Look(ref count,"count");
         Scribe_Values.Look(ref silver,"silver");
         Scribe_Values.Look(ref xp,"xp");
-        Scribe_Values.Look(ref lineage,"lineage");
-        Scribe_Values.Look(ref beast,"beast");
         Scribe_References.Look(ref partner,"partner");
         ExposeEncounter();
     }
