@@ -1,28 +1,6 @@
-[h1]The baby got the horns. Did she get the fire?[/h1]
-Dad’s scales. Mum’s tail. No fire breath. The chemfuel stockpile is safe for another generation.
+[h1]Ancestries is included in RimRealms Core 0.7.0[/h1]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979]Update RimRealms Core[/url] before loading your colony. Keep Biotech enabled for saves with ancestry genes.
 
-[b]RimRealms – Ancestries[/b] adds nine inheritable D&D xenotypes. Pick one marked [b](RimRealms)[/b] and open [b]Attributes → Ancestry[/b].
-[b]RimWorld 1.7   •   Requires Biotech   •   English / 简体中文[/b]
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] → RimWorld Core + Biotech → [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979]RimRealms Core[/url] → Ancestries
+Back up your save. Disable this legacy item and keep your current mod list when prompted. This item preserves the original package ID for older lists. It contains no gameplay definitions. New players need only Harmony and Core.
 
-A Cloud Goliath can blink across a 12-cell gap. A Stone Goliath can shrug off a heavy hit.
-A Dragonborn can clear a corridor with lightning or sweep a room with fire.
-
-[b]What does the baby inherit?[/b]
-Biotech rolls the genes. You pick one family tradition, permanently. Choosing a Tiefling tradition won’t grow scales the child never inherited.
-
-Pirates, outlanders and tribes can roll these ancestries too. Pick which ones appear in [b]World rules → World & creatures[/b].
-
-[b]Joe’s DnD Xenotypes?[/b] Auto leaves shared families to Joe’s.
-[b]HAR?[/b] Core already supports Ratkin, Milira and Wolfein. You can skip this pack for those three.
-[b]Existing save?[/b] Back up first. Keep Ancestries enabled once a save uses its genes. Bestiary is optional.
-
-[url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/Ancestries.md]Player guide[/url]  •  [url=https://github.com/UwU-epic-OwO/RimRealms/issues]Report a bug[/url]  •  [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/NOTICE.md]Credits and licensing[/url]
-
-AI tools assisted with code and writing. Cover illustration generated with OpenAI. The portraits are in-game test captures. Breath ranges are illustrated diagrams.
-
-This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
-
-Ancestries and lineage powers adapted for RimWorld. Original contributions licensed under CC BY-NC-SA 4.0.
-
-Portions of the materials used to create this content/mod are trademarks and/or copyrighted works of Ludeon Studios Inc. All rights reserved by Ludeon. This content/mod is not official and is not endorsed by Ludeon.
+For an existing colony, check Mod settings → RimRealms → World & creatures.

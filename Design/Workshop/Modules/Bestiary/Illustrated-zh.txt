@@ -1,36 +1,6 @@
-[h1]远行队的医生说，那个箱子在跟着他走。[/h1]
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/e7f0c8bed30770e6840be580d2818f197ed410d2/Design/Workshop/Modules/Bestiary/Media/mimic.gif[/img]
-真视能在 16 格外识破拟形怪。往箱子上开一枪也行。
+[h1]RimRealms 核心 0.7.0 已包含怪物图鉴[/h1]
+读档前请先[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979]更新 RimRealms 核心[/url]。无需 DLC。
 
-[b]RimRealms · 怪物图鉴[/b]新增八种 D&D 怪物、四种野生天穹龙、远行队遭遇和有守卫的宝藏。
-[b]RimWorld 1.7   •   无需 DLC   •   English / 简体中文[/b]
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] → RimWorld Core → [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979]RimRealms Core[/url] → Bestiary
+请先备份存档，停用此旧扩展。若游戏询问是否恢复旧模组列表，请保留当前列表。此项目仅保留旧模组标识，已移除游戏内容。新玩家只需安装 Harmony 和核心。
 
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/e7f0c8bed30770e6840be580d2818f197ed410d2/Design/Workshop/Modules/Bestiary/Media/zh01.png[/img]
-打开[b]野生动物[/b]旁的[b]怪物图鉴[/b]。按栖息地线索寻找目标，在 24 格内看清它，或走到尸体两格内，就能解锁记录。
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/81e9273613b5e7f27415c627b509e5d58b68e089/Design/Workshop/Modules/Bestiary/Gallery-ZH/02.png[/img]
-驯服冬狼，让下一批袭击者尝尝寒冰吐息。对付巨魔记得带火或酸。
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/81e9273613b5e7f27415c627b509e5d58b68e089/Design/Workshop/Modules/Bestiary/Gallery-ZH/04.png[/img]
-
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/e7f0c8bed30770e6840be580d2818f197ed410d2/Design/Workshop/Modules/Bestiary/Media/zh02.png[/img]
-寻宝任务限时 18 天。潜入[b]灯火宝库[/b]寻宝，或顶着火力攻入[b]残破要塞[/b]。
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/81e9273613b5e7f27415c627b509e5d58b68e089/Design/Workshop/Modules/Bestiary/Gallery-ZH/03.png[/img]
-
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/e7f0c8bed30770e6840be580d2818f197ed410d2/Design/Workshop/Modules/Bestiary/Media/zh03.png[/img]
-训练天穹龙攻击敌人。翅膀重伤就得走路，吐息囊受损则能飞却喷不了火。
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/e7f0c8bed30770e6840be580d2818f197ed410d2/Design/Workshop/Modules/Bestiary/Media/flight.gif[/img]
-[i]联动实拍。骑乘用的是 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3674332861]Giddy-Up 2 Continued[/url]，骑手是 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3568994651]Joe’s DnD Xenotypes[/url] 的龙裔。[/i]
-
-[b]骑龙？[/b] 装上 Giddy-Up 就能骑龙飞行、指挥吐息。
-[b]装了 Menagerie 或中世纪大修？[/b] 在世界规则 → 世界与生物中逐个选择物种来源。
-[b]老档？[/b] 先备份。存档里还有相关生物或任务时请保留本扩展。族裔可选。
-
-[url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/Bestiary.zh-Hans.md]中文指南[/url]  •  [url=https://github.com/UwU-epic-OwO/RimRealms/issues]反馈问题[/url]  •  [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/NOTICE.md]许可与署名[/url]
-
-本模组的代码和文字使用了 AI 辅助，封面插画由 OpenAI 生成。 拟形怪动图使用模组原画演示。骑龙片段在测试地图拍摄，另启用了 Royalty、Biotech、Big and Small – Framework、Genes & More、Pumpkin Hairstyles 和 Show Me Your Hands。
-
-This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
-
-Creatures and encounters adapted for RimWorld. Original contributions licensed under CC BY-NC-SA 4.0.
-
-Portions of the materials used to create this content/mod are trademarks and/or copyrighted works of Ludeon Studios Inc. All rights reserved by Ludeon. This content/mod is not official and is not endorsed by Ludeon.
+老存档可在「模组设置 → RimRealms → 世界与生物」检查功能开关。

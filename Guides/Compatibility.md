@@ -4,7 +4,7 @@
 
 [Combat and equipment](#combat-and-equipment) · [Races](#races-and-xenotypes) · [Creatures](#dragons-and-monster-packs) · [Appearance](#appearance-and-animation) · [Automatic support](#automatic-support) · [FAQ](#compatibility-faq)
 
-**RimWorld 1.7** · Core requires Harmony and no DLC. Install only the mods you want with their own dependencies. The integrations below come with Core. Ancestries and Bestiary add content separately.
+**RimWorld 1.7** · Core requires Harmony and no DLC. Install only the mods you want with their own dependencies. The integrations below come with Core. Both Ancestries and Bestiary are included.
 
 <a id="optional-mod-support-in-core"></a>
 
@@ -119,7 +119,7 @@ With [Bestiary](Bestiary.md#wild-skywyrms) and Giddy-Up, tame an adult Skywyrm a
 | Action | Check first |
 | --- | --- |
 | **Soar** | Draft the rider. Pick an empty outdoor cell within 15 cells along a clear route. Both wings need at least half health. Avoid forbidden riding areas. |
-| **Breath** | Select the rider to aim. The jaw and breath sac each need at least half health. Rider and mount share the cooldown and Auto breath toggle. Auto prioritizes the rider’s target and skips allies. |
+| **Breath** | Select the rider to aim. The jaw and breath sac each need at least half health. Rider and mount share the cooldown and Auto breath toggle. Manual aim can hit allies. Auto prioritizes the rider’s target and avoids unsafe shots. |
 | **Teleport** | If the destination forbids riding, the rider dismounts first. Downed riders lose control. Dismount to use the rider’s own wings. |
 
 Check injuries in **Creature**. A grounded Skywyrm can still carry a rider if Giddy-Up permits it. With default settings the Forsaken Behemoth is mountable, the decay drake and faerie dragon are not.
@@ -130,11 +130,11 @@ Check injuries in **Creature**. A grounded Skywyrm can still carry a rider if Gi
 
 [简体中文常见问题](Compatibility.zh-Hans.md#常见问题)
 
-**Can I add Core mid-save?** Yes. Back up first. Load Harmony → RimWorld and active DLC → optional frameworks → Core → optional packs. Restart, check **Attributes**, save under a new name and reload. Existing skills, passions and backstories stay intact. Ability scores can affect stats immediately. Restore the original backup to uninstall.
+**Can I add Core mid-save?** Yes. Back up first. Load Harmony → RimWorld and active DLC → optional frameworks → Core. Restart, check **Attributes**, save under a new name and reload. Existing skills, passions and backstories stay intact. Ability scores can affect stats immediately. Restore the original backup to uninstall.
 
 **Older colony?** Saves that retained the option use [experimental body HP](Combat.md#experimental-health). Saves without the flag use vitality-based damage reduction. Choose the model when starting a new colony. Older saves can opt into combat and illness saves in **World rules**. Spell saves work independently. Updating in place preserves the original RimDND package ID and save keys.
 
-**Which packs do I need?** [Ancestries](Ancestries.md) adds inheritable xenotypes and requires Biotech. [Bestiary](Bestiary.md) adds creatures and encounters without DLC. Keep packs enabled once their content enters the save. Update older Bestiary builds alongside Core.
+**Which packs do I need?** Core includes [Ancestries](Ancestries.md) with Biotech and [Bestiary](Bestiary.md) without DLC. Disable the older gameplay packs.
 
 **Does combat roll twice?** RimWorld handles accuracy, cover and armor. Spells can call for a separate d20 save. Check **Saving throws** for the result. [Combat guide](Combat.md)
 

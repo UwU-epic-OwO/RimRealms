@@ -28,7 +28,7 @@ What if your RimWorld colony was also your D&D party? Give your cook a spellbook
 
 ![The Fallen Champion contract at the guild board](Design/Workshop/Gallery/05b-Guild.jpg)
 
-These features are in the development build. Check the [published downloads](https://github.com/UwU-epic-OwO/RimRealms/releases/latest) for the version you have. In game, search **RimRealms guide** for a spell, command or quest.
+These features ship in 0.7.0. Check the [published downloads](https://github.com/UwU-epic-OwO/RimRealms/releases/latest) for the version you have. In game, search **RimRealms guide** for a spell, command or quest.
 
 ## Returning to a colony?
 
@@ -56,7 +56,7 @@ These features are in the development build. Check the [published downloads](htt
 
 ## One Core download
 
-The development build includes the [Bestiary](Guides/Bestiary.md) with eight monsters, four skywyrms and a field journal. No DLC is required. Biotech adds [Ancestries](Guides/Ancestries.md).
+Core 0.7.0 includes the [Bestiary](Guides/Bestiary.md) with eight monsters, four skywyrms and a field journal. No DLC is required. Biotech unlocks [eleven inheritable xenotypes](Guides/Ancestries.md). Both older add-on downloads now carry compatibility notices only.
 
 Back up your colony, update Core and disable the old Bestiary and Ancestries downloads. Keep the current mod list if RimWorld offers to restore the old one. Keep Biotech enabled for saves with ancestry genes.
 

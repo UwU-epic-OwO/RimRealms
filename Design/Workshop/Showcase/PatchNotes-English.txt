@@ -1,9 +1,22 @@
-RimRealms 0.6.2 · Goodberries and combat items
+RimRealms 0.7.0 · The Frontier
 
-• Cast Goodberry to conjure 10 goodberries. Each one provides 0.8 nutrition and heals up to 1 point of fresh injury when eaten raw. A doctor can feed one to a downed ally.
-• Goodberries spoil after one day at room temperature. Keep them cold to make them last longer. Cooking removes the healing effect.
-• Select a colonist and right-click a stack to pick it up. On home maps, the pickup limit is 30 items per colonist across goodberries, potions and scrolls.
-• Draft the carrier and open Combat items to see quantities, use a supply or treat an ally. Undrafted colonists keep their individual item commands.
-• Goodberries do not trigger the healing potion cooldown. If you interrupt the order before the pawn eats, you keep the berry.
+Upgrade from 0.6.2
+• Back up your colony. Update Core and disable the old Ancestries and Bestiary gameplay packs before loading. Keep the current mod list if RimWorld offers to restore the old one. Keep the same DLC and Combat Extended setup.
+• New installs need only Harmony and RimRealms Core on RimWorld 1.7. The two former add-ons now contain compatibility notices only. All three downloads have changed.
+• Existing colonies retain their feature choices. To enable new encounters or ancestry powers, open Mod settings → RimRealms → World & creatures. In a new colony, review Quick Start before landing.
 
-Only Core changed. Ancestries and Bestiary are identical to 0.6.1. Back up your save before updating.
+Beyond the colony
+• Take a guild portal straight to a fight. Search a vault for mimics, fight a troll at a bridge or assault an outdoor camp. Inspect the enemy roster and objective before accepting. Regular contracts default to Portal. You can still choose Caravan.
+• New factions field mixed parties with equipment suited to their roles. Rising Pyramid gradually introduces classed raiders and keeps high-level opponents rare. Smaller adventuring parties get a lower classed share.
+• Adjust Raid size, limit enemy spells from cantrips through rank 9 or ban individual spells. You can leave vanilla and other mods’ raids unchanged.
+
+Creatures and ancestry
+• Core includes the Bestiary, eight monsters and four wild skywyrm variants without DLC. Elite and boss encounters have visible ranks. Trolls recover from otherwise fatal wounds unless fire, acid or brain destruction finishes them.
+• Train Guard to draft a skywyrm and fly as an adult. Train Attack for breath and nearby defense. Aim at any tile to set direction. Red warns of friendly fire. With Giddy-Up, give orders through the rider. Transformed colonists cannot be ridden.
+• Biotech adds eleven inheritable xenotypes, including goblins and kobolds. New art, lineage powers and ancestry settings broaden the range of allies and enemies. Existing xenotypes and custom races keep their identities.
+
+Combat and fixes
+• Inspect melee DPS, penetration and individual weapon bonuses in Attributes. Flat damage is added before multipliers. Combat Extended keeps its own penetration model.
+• Delegation uses its own movement, targeting and resource settings. Melee fighters seek open positions around a target. Counterspell can interrupt an enemy while its user is casting.
+• Browse feats on a dedicated page. Class levels appear above opponents and drafted colonists.
+• Animal Friendship and Speak with Animals can select eligible wild beasts by tile. After casting Speak with Animals, use Ask an animal. Creature attacks have Simplified Chinese labels.

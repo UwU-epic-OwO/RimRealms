@@ -7,32 +7,37 @@
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] → RimWorld 1.7 → RimRealms Core · 无需 DLC · 简体中文 / English
 [url=https://youtu.be/KJo929rToOY]预告片[/url] · [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/QuickStart.zh-Hans.md]中文入门[/url] · 交流 QQ 群 177795546
 
-[h2]0.6.2 · 战斗物品[/h2]
-征召后打开[b]战斗物品[/b]，使用随身的药水、卷轴或神莓。神莓术每次召唤 10 颗，每颗生吃可补充 0.8 营养，治疗最多 1 点新伤。
+[h2]0.7.0 · 边境[/h2]
+从公会传送门直达战场。出发前先看敌军情报，遇到巨魔记得带火。进了金库，想好让谁开箱。箱子可能会咬人。
+
+[b]从 0.6.2 升级？[/b]先备份存档，更新核心，停用旧版「族裔」和「怪物图鉴」扩展。保持原有 DLC 和 CE 配置。若游戏询问是否恢复旧列表，请保留当前列表。老存档可在「模组设置 → RimRealms → 世界与生物」开启新功能。
+
+[b]上升金字塔[/b]让敌军中的职业者随队伍成长逐渐增多。己方职业者少，敌方职业者比例也会降低。快速开始可调整袭击人数，高级设置可限制敌方法术环阶或单独禁用法术。
+
+[h2]战斗操作[/h2]
+在属性页查看秒伤和穿甲，在独立页面挑选专长，敌人头顶会显示职业等级。
+征召后打开[b]战斗物品[/b]，使用随身的药水、卷轴或神莓。
 
 [h2]奇械师[/h2]
 [b]只有一个次元袋，六个人都想要。[/b]让研究员分析一下，原件照用。完成研究后，剩下五个交给裁缝。打开「研究 → 奥术工艺」，还能制作药水、卷轴和符文。只要技能达标，没选职业也能做。
 
-让[b]奇械师[/b]调校工作台，全队都能受益。3 级起，炼金师制药更省草药，装甲师改制冬装，炮术师加固炮塔。启用「生物科技」还可选第 74 个子职[b]战地铁匠[/b]，让机械族工作更久。
+奇械师能调校工作台、服装和炮塔。生物科技解锁第 74 个子职。
 
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/build.png[/img]
 [b]两个矿工，一套战法师预设。[/b]
 选中一人或多人 → [b]套用预设[/b] → 选择保存好的殖民地预设。
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/899a39dfe97adb9b087812a0152899192107a298/Design/Workshop/Showcase/Assign-ZH.gif[/img]
-已有等级保留，条件不符者跳过。
 
-[b]想自己配一套？[/b]点「查看子职」，固定一条路线，对比各级能力。点选未来的职业特性 → [b]规划至 × 级[/b]，再到[b]成长规划[/b]加点、排列法术优先级、保存预设。
+打开[b]查看子职[/b]，点选未来特性 → [b]规划至 × 级[/b]。
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/899a39dfe97adb9b087812a0152899192107a298/Design/Workshop/Showcase/Planner-ZH.gif[/img]
 第一级免费。干活、战斗、做委托赚经验，自动升级按规划执行。
 
-[h2]冒险者公会 · 12 项可重复委托[/h2]
+[h2]冒险者公会[/h2]
 [b]堕落的勇士占据了一座废堡。[/b]牧师和游侠替他守门。你能救出囚犯吗？
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/899a39dfe97adb9b087812a0152899192107a298/Design/Workshop/Showcase/Guild-ZH.gif[/img]
-在「建筑规划 → 杂项」用 25 木材建造[b]公会公告板[/b]。派远行队或走传送门。18 天内完成委托，至少一名幸存队员要按时回家。救出废堡里的囚犯，领赏时还能选[b]黎明誓约[/b]。
+在「建筑规划 → 杂项」用 25 木材建造[b]公会公告板[/b]。普通委托默认使用传送门，也可改派远行队。留意期限，记得让幸存者按时回家。
 
-[b]锻造台缺材料？[/b]新发布的可重复委托都给白银和实物。起初领一件奥术组件，声望达到 5 可选两件，达到 10 可在接取前自选成品。
-
-想自己寻宝？在[b]地牢地图[/b]指定宝物，两条路线任选其一，记得把战利品带回家。也可以在公告板[b]订购补给[/b]，七天后取货付款。[url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/Guild.zh-Hans.md]公会指南[/url]
+在[b]地牢地图[/b]中选择宝物和路线，再把战利品带回家。
 
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Media/battle.png[/img]
 [b]枪口对着袭击者，法术留给他身后的牧师。[/b]征召施法者，右击敌人，选择「对…自动施法」。淡色箭线指向法术目标，武器攻击命令保持不变。
@@ -54,13 +59,13 @@
 [b]河对岸有人倒下了。[/b]打开「奥术之门」，让救援者穿过去，把伤员背回来。
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/81e9273613b5e7f27415c627b509e5d58b68e089/Design/Workshop/Media/gate.gif[/img]
 
-[h2]可选扩展[/h2]
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860654172]族裔[/url] · [b]需要生物科技。[/b]九种可遗传异种。孩子继承了鳞片，未必会喷火。
+[h2]核心已包含[/h2]
+[b]族裔 · 需要生物科技。[/b]十一种可遗传异种，包括地精和狗头人。孩子继承了鳞片，未必会喷火。
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/81e9273613b5e7f27415c627b509e5d58b68e089/Design/Workshop/Modules/Ancestries/Gallery-ZH/03.png[/img]
 
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860654502]怪物图鉴[/url] · [b]无需 DLC。[/b]猎杀八种怪物，闯入宝库，或用[b]形体变化[/b]变成天穹龙。
+[b]怪物图鉴 · 无需 DLC。[/b]猎杀八种怪物，闯入宝库，或用[b]形体变化[/b]变成天穹龙。
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/bc4553be4ca1c51bec2c1e629b705178ebde5328/Design/Workshop/Showcase/Shapechange.gif[/img]
-驯服成年天穹龙，完成守卫和攻击训练。装上 Giddy-Up，就能骑着它飞上天，指挥它吐息。
+守卫训练解锁征召和成年后的飞行。攻击训练解锁吐息，点击任意方向即可瞄准，红色轮廓提示可能误伤。装有 Giddy-Up 时请通过骑手指挥坐骑。变形的殖民者不能充当坐骑。
 
 [h2]我装的其他模组呢？[/h2]
 [img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/c753357355f61b5698f62f9d32dd7808f3363ae5/Design/Workshop/Compatibility/Faithful-Steed.gif[/img]
@@ -73,9 +78,9 @@
 
 [h2]常见问题[/h2]
 [b]从哪儿开始？[/b]选中小人 → 选择职业。打开「RimRealms 游戏指南」搜索「升级规划」。
-[b]老档？[/b]能加，先备份。卸载请回档。
-[b]CE？[/b]支持。部分武器和背包调校选项会隐藏。
+
+[b]CE？[/b]沿用 CE 的穿甲机制，隐藏部分武器和背包调校选项。
 [b]VEF？[/b]可选，排在核心前面。
-[b]不想让敌人有职业？[/b]在「世界规则 → 世界与生物」里关闭。
+[b]想保留其他派系的袭击规则？[/b]在快速开始中选择不改动原版和其他模组的袭击。
 
 [url=https://steamcommunity.com/sharedfiles/filedetails/discussions/3860218979]问题反馈[/url] · [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Design/Workshop/Showcase/Credits.md]制作与版权声明[/url]

@@ -1,34 +1,6 @@
-[h1]孩子的角随了妈。等等，会喷火吗？[/h1]
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/e7f0c8bed30770e6840be580d2818f197ed410d2/Design/Workshop/Modules/Ancestries/Media/roster-zh.gif[/img]
-鳞片随爸，尾巴随妈。不会喷火。化合燃料仓库又安全了一代。
+[h1]RimRealms 核心 0.7.0 已包含族裔[/h1]
+读档前请先[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979]更新 RimRealms 核心[/url]。使用族裔基因的存档仍需启用生物科技。
 
-[b]RimRealms · 族裔[/b]新增九种可遗传的 D&D 异种。开局选带[b]（RimRealms）[/b]的异种，打开[b]属性 → 血统[/b]查看能力。
-[b]RimWorld 1.7   •   需要 Biotech（生物科技）   •   English / 简体中文[/b]
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] → RimWorld Core + Biotech → [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979]RimRealms Core[/url] → Ancestries
+请先备份存档，停用此旧扩展。若游戏询问是否恢复旧模组列表，请保留当前列表。此项目仅保留旧模组标识，已移除游戏内容。新玩家只需安装 Harmony 和核心。
 
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/e7f0c8bed30770e6840be580d2818f197ed410d2/Design/Workshop/Modules/Ancestries/Media/zh02.png[/img]
-云巨人血统能让歌利亚瞬移 12 格，石巨人血统能扛下一记重击。
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/81e9273613b5e7f27415c627b509e5d58b68e089/Design/Workshop/Modules/Ancestries/Gallery-ZH/02.png[/img]
-龙裔能用闪电贯穿走廊，也能用火焰横扫房间。
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/81e9273613b5e7f27415c627b509e5d58b68e089/Design/Workshop/Modules/Ancestries/Gallery-ZH/06.png[/img]
-
-[b]孩子随谁？[/b]
-基因由生物科技决定，家族传承由你选，选定后不能改。没遗传到鳞片，选了提夫林传承也长不出来。
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/81e9273613b5e7f27415c627b509e5d58b68e089/Design/Workshop/Modules/Ancestries/Gallery-ZH/03.png[/img]
-
-[img]https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/e7f0c8bed30770e6840be580d2818f197ed410d2/Design/Workshop/Modules/Ancestries/Media/zh03.png[/img]
-海盗、外乡人和部落里也能遇到这些族裔。在[b]世界规则 → 世界与生物[/b]里选择族裔来源。
-
-[b]装了 Joe’s DnD Xenotypes？[/b] 自动模式下，重叠族裔交给 Joe 的模组生成。
-[b]HAR？[/b] 鼠族、米莉拉和沃芬族由核心直接支持，玩这三个种族无需本扩展。
-[b]老档？[/b] 先备份。存档用到这些基因后请保留本扩展。怪物图鉴可选。
-
-[url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/Guides/Ancestries.zh-Hans.md]中文指南[/url]  •  [url=https://github.com/UwU-epic-OwO/RimRealms/issues]反馈问题[/url]  •  [url=https://github.com/UwU-epic-OwO/RimRealms/blob/main/NOTICE.md]许可与署名[/url]
-
-本模组的代码和文字使用了 AI 辅助，封面插画由 OpenAI 生成。 角色图来自游戏内测试，吐息范围为示意图。
-
-This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
-
-Ancestries and lineage powers adapted for RimWorld. Original contributions licensed under CC BY-NC-SA 4.0.
-
-Portions of the materials used to create this content/mod are trademarks and/or copyrighted works of Ludeon Studios Inc. All rights reserved by Ludeon. This content/mod is not official and is not endorsed by Ludeon.
+老存档可在「模组设置 → RimRealms → 世界与生物」检查功能开关。

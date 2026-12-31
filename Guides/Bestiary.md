@@ -10,7 +10,7 @@ Optional content pack for wild monsters, encounters and expeditions. For mounts,
 
 ![Owlbear, winter wolf and basilisk](../Screenshots/Bestiary.png)
 
-Load [Bestiary](../Addons/RimRealmsBestiary) after Core. Keep it enabled in saves with its animals or active quests.
+The Bestiary is included in Core 0.7.0 without DLC. Disable older standalone packs before loading a colony.
 
 ### Field journal
 
@@ -50,7 +50,7 @@ Under **World rules**, toggle wildlife, visitors, quest sites and caravan encoun
 
 ## Wild skywyrms
 
-Install **RimRealms – Bestiary** as a separate mod after Core to enable wild visits. From a checkout, use the folder [Addons/RimRealmsBestiary](../Addons/RimRealmsBestiary). When upgrading, replace the old Core folder so no obsolete incident XML remains. Core retains the bodies and graphics for existing saves, tamed dragons and magic.
+For colonies started without Bestiary encounters, enable them under **Mod settings → RimRealms → World & creatures**. Existing creatures and field notes are preserved.
 
 ![Adult skywyrms from left to right — sapphire, frost, storm and venom. The lower row shows storm skywyrms at three ages.](../Screenshots/ElementalSkywyrms.png)
 
@@ -73,4 +73,4 @@ Taming stops the migration. Skywyrms eat meat and eggs, bear live young and lear
 | 1 to 3 | A juvenile breathes at half strength over 6 cells (8 for storm). Train **Attack** to unlock the command and **Auto breath**. |
 | 3 and up | Adult breath reaches full strength. Train **Guard** to unlock **Soar** for outdoor flights up to 15 cells. |
 
-Auto breath follows the dragon’s current enemy. Breath only affects visible hostiles. Flight and breath each recharge in six seconds. Both wings need at least half health for flight. Breath requires the same of the jaw and breath sac.
+Train **Guard** to draft a skywyrm. Aim at any tile to set breath direction. A red outline warns of possible friendly fire. Auto breath avoids allies and neutral creatures. Flight and breath each recharge in six seconds. Both wings need at least half health for flight. Breath requires the same of the jaw and breath sac.

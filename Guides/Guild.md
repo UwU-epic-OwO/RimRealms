@@ -7,7 +7,7 @@ No Bestiary, Ancestries or DLC required. In game, open **RimRealms guide** and s
 ## Your first contract
 
 1. At a surface base, open **Architect → Misc** and spend **25 wood** on a guild notice board. Select it and click **Adventurers’ Guild**. Violent quests must be enabled. If the board is empty, check again tomorrow.
-2. Pick **The Fallen Champion**. Before accepting, select **Travel · Caravan** to see the destination or **Travel · Portal** to send a party through the waygate beside the board.
+2. Pick **The Fallen Champion**. Regular contracts default to **Travel · Portal**. Send the party through the portal beside the board or switch to **Travel · Caravan** before accepting.
 3. Down or kill the Fighter in the ruined keep. Watch for the Cleric and Ranger. For the rescue bonus, right-click the captive and choose **Free prisoner** before anyone returns home. The captive joins you and Dawn Oath becomes a reward option if still available.
 4. Get at least one survivor who was present at victory back to a player base within **18 days of acceptance**. Check **Quests** for time remaining. Retreat before victory fails the job. Leave the gate open until everyone and everything you want is out.
 5. Eligible surviving adventurers earn XP on return. Use **Collect payment** at the home waygate or the notice board for silver and a choice of one item on named contracts. Look beside the board for the goods.

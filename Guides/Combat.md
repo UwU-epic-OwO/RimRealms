@@ -2,6 +2,8 @@
 
 [RimRealms](../README.md) / [All guides](README.md)
 
+Open **Attributes → Abilities** to check melee DPS and armor penetration. Hover for the weighted attack mix. Ranged DPS assumes all shots connect. Flat damage is added before multipliers. Each modifier point above baseline adds 10 percentage points of penetration to physical hits. Guns use Dexterity. Explosions and spells are excluded. Combat Extended uses its own sharp and blunt values.
+
 Use the commands beside Draft to control powers in real time. This guide covers automatic reactions, defenses and conditions.
 
 [Combat trays](#combat-trays) · [Passives and combat orders](#passives-and-combat-orders) · [Combat reactions](#combat-reactions) · [Temporary HP and wards](#temporary-hp-and-wards) · [Combat conditions](#combat-conditions) · [Weapon Mastery and Barbarian paths](#weapon-mastery-and-barbarian-paths) · [Psionic combat](#psionic-combat) · [Hostile adventurers](#hostile-adventurers)
@@ -200,11 +202,11 @@ Scout with **Know Your Enemy**, **Clairvoyance**, **Arcane Eye**, **Scrying** or
 
 **Psychic damage** builds up as brain trauma. At 100% it can knock a pawn unconscious. The trauma fades naturally. Check the Health tab after a psychic attack.
 
-Under **World rules → World & creatures**, choose the share of eligible raiders who gain classes. The default is **1 in 5**. You can also choose Off, 1 in 10 or Half. Small attacks below 400 adjusted points, quest raids and age-restricted groups are exempt. The standard raid letter identifies the strongest specialist and lists the other classes.
+Rising Pyramid introduces more classed raiders as your party gains levels. In Quick Start you can leave vanilla and other mods’ raids unchanged. Only RimRealms factions then use these adjustments.
 
-At the default level setting, the leader can match the highest level among free classed adult colonists present on the map. The other adventurers can reach the rounded average of the top three, or all classed adults if fewer are present. For example, levels 16, 9 and 5 allow a level 16 leader and companions up to level 10. At this setting, a colony with no eligible classed adults faces level 1 specialists. RimWorld’s raid budget can reduce either levels or numbers. An elite group may bring fewer ordinary troops.
+The target share rises with the average of up to three highest-level eligible defenders present. With zero or one classed defender, the share is halved. Two get two thirds, three get five sixths, and four or more get the full share. Most enemies are low level. No leader is guaranteed.
 
-The party draws from four roles, rotating through classes and matching equipment and skills. Raiders keep their original faction, weapons and orders. From level 3, members of the same class cycle through different subclasses before repeating. All player subclasses except Beast Master are available to raiders. A companion needs its own raid cost and departure rules first.
+Equipment reflects the role and available weapons. Classed raiders keep their faction and orders.
 
 | Role | Classes | Examples |
 | --- | --- | --- |
@@ -217,17 +219,17 @@ A Battle Master can parry a heavy blow, a War Cleric can guide an ally’s attac
 
 ### Adjusting raid difficulty
 
-The following **World & creatures** settings are independent. For example, keep matched opponents and cap their spells at rank 6 to exclude Power Word Kill.
+Move Raid size left for fewer attackers as more gain levels. Move right to keep more fighters. At the far right, levels cost no raid points. Use advanced settings to weight classes and ban individual spells.
 
 | Setting | Choices | Effect |
 | --- | --- | --- |
-| Adventurer level relative to the party | 75%, **100%**, 125%, 150% | Scales the leader and party level targets before costs. The result stays within levels 1–20. Bestiary camps use the scaled party target. |
+| Enemy level | Automatic or fixed | Levels influence raid cost. The classed share still scales with the party. |
 | Hostile ability activity | Measured, **Standard**, Aggressive | Changes how often enemies reconsider abilities and pause after a cast. Warmups, cooldowns and slots still apply. |
-| Highest spell rank hostile adventurers may use | Cantrips only, 1–3, 1–6, **All ranks** | Limits preparation and checks the spell and slot again at release. The default permits rank 9, including Power Word Kill. |
+| Enemy spell rank | 0–9 | Zero permits only cantrips. Restrictions include upcasts. |
 
 Enemies spend ability points on their class priorities and prefer eligible leveled attacks over fallback cantrips. They keep their generated equipment. They recheck blast areas before release and cancel unsafe attacks. Spreading fire can still cause collateral damage. Hostile priests supply their own reusable holy symbol. They cannot spend colony silver. These settings do not limit player spellbooks or automatic casting.
 
 Recruit a specialist to keep the build or open **Class features** to rebuild once before taking another level. Undraft them and let combat subside. Review each level in order and confirm at the end. Canceling leaves the original build intact. The rebuild preserves level, banked XP and base attributes.
 
 
-The **Bestiary** add-on adds wildlife, passing monsters, guarded treasure sites and caravan ambushes. Other mods still control their own creatures and events.
+The built-in **Bestiary** adds wildlife, passing monsters, guarded treasure sites and caravan ambushes. Other mods still control their own creatures and events.

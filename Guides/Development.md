@@ -11,8 +11,8 @@ Use a separate test profile and disposable saves for the developer tools and smo
 The repository includes the compiled Core mod for RimWorld 1.7. You can try it without a development environment.
 
 1. Back up your colony. Install [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077). [Vanilla Expanded Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013) is optional.
-2. [Download the current source archive](https://github.com/UwU-epic-OwO/RimRealms/archive/refs/heads/main.zip) and extract it outside RimWorld. Create a folder named `RimRealms` inside the game's `Mods` folder.
-3. Copy the **About**, **Assemblies**, **Defs**, **Patches**, **Biotech**, **WithoutBiotech**, **LoadFolders.xml**, **Languages**, **Sounds** and **Textures** items along with **LICENSE** and **NOTICE.md** into that folder. Check that `Mods/RimRealms/About/About.xml` exists. Keep the optional packs and development files outside this folder.
+2. Download the Core ZIP from the [latest release](https://github.com/UwU-epic-OwO/RimRealms/releases/latest). Extract it outside RimWorld. Move your old RimRealms folders outside Mods and copy the new RimRealms folder into Mods.
+3. Check that `Mods/RimRealms/About/About.xml` and `Mods/RimRealms/Bestiary` exist. The Ancestries and Bestiary ZIPs only preserve old package IDs. Skip both for a new installation. For existing saves, keep the same DLC and Combat Extended configuration.
 4. Enable Harmony, RimWorld Core and RimRealms in that order. Restart the game. Select a colonist and open **Attributes**.
 
 Upgrading from RimDND? Replace the previous installation in place to avoid loading the same package twice.

@@ -42,7 +42,7 @@ Open **Attributes → Ancestry** to inspect your tradition. Use the **Martial** 
 
 ## Playable ancestries
 
-**RimRealms – Ancestries** is an optional Biotech add-on. Install the [RimRealmsAncestors folder](../Addons/RimRealmsAncestors) beside the main mod in the game's Mods directory and enable it after RimRealms. Select a xenotype marked **(RimRealms)** while choosing starting colonists. Keep the module enabled for saves using it. Humans use the standard **Baseliner** option.
+With Biotech enabled, Core supplies eleven inheritable xenotypes. Select one marked **(RimRealms)** when choosing starting colonists. Humans use **Baseliner**. Keep Biotech enabled for colonies using these genes. Disable the old standalone gameplay pack before loading.
 
 ![RimRealms ancestry portraits](../Screenshots/Ancestries.png)
 
@@ -61,7 +61,7 @@ Open **Attributes → Ancestry** to inspect your tradition. Use the **Martial** 
 
 ## Faction generation
 
-Open **World rules → World & creatures → Include ancestries in factions**. Each eligible new adult Baseliner has a 20% chance of an extra ancestry roll. This applies to ordinary pirate, outlander and tribal factions. A family gets one share regardless of how many variants it has.
+Adjust ancestry chance in Quick Start or **World & creatures**. Only eligible new adult Baseliners can change. The class option rerolls remaining eligible classed Baseliners with a 5% chance of staying human. The four RimRealms organizations have their own weights. Advanced raid settings let you exclude outside factions.
 
 | Source | What the extra roll can choose |
 | --- | --- |
@@ -88,6 +88,8 @@ Adult aging slows from biological age 18. One adult biological year takes 6 norm
 | Human | Choose Artisan, Scholar or Scout for work bonuses. Resourceful retries one failed save per day. |
 | Dwarf | Dwarven Toughness reduces incoming damage. Stonecunning doubles mining speed and reveals nearby hidden threats. |
 | Halfling | Luck rerolls a natural 1 on saves. Brave helps with fear. Nimbleness halves trap spring chance. |
+| Goblin | Fast, light eaters who excel at shooting and can open caches quickly. |
+| Kobold | Small underground miners and builders with dark vision. Sunlight and cold are drawbacks. |
 | Orc | Adrenaline Rush grants speed and temporary protection. Relentless Endurance can mend fresh wounds on collapse. It cannot undo instant death. |
 | Aasimar | Light and Healing Hands. Toggle an inherited halo in the Martial tray for a moving 5-cell light that dims during invisibility. At level 3, reveal Heavenly Wings, Inner Radiance or Necrotic Shroud. |
 | Goliath | Choose Cloud, Fire, Frost, Hill, Stone or Storm. Large Form unlocks at level 5. |
@@ -96,7 +98,7 @@ Adult aging slows from biological age 18. One adult biological year takes 6 norm
 | Gnome | Forest or Rock magic and advantage on Intelligence, Wisdom and Charisma saves. Forest increases taming chance by 25%. Rock increases construction speed by 25%. |
 | Tiefling | Infernal, Abyssal or Chthonic magic, with fire, poison or necrotic resistance respectively when ember scales are active. |
 
-**Dragonborn breath** requires the active breath gene. Blue, Black, Silver and Brass breathe in a 12-cell line. Bronze, Copper, White, Green and Gold breathe in a 9-cell cone. Each foe caught in these lines and cones makes a Dexterity save against 8 + your proficiency bonus + your Constitution modifier. Success halves damage or poison buildup. Evasion applies. Red uses Biotech’s own Fire Spew rules. The line favors enemies in a corridor. The cone reaches groups spread across a room. Automatic targeting uses the same shape as a manual attack. Joe’s Dragonborn keep their own abilities.
+**Dragonborn breath** requires the active breath gene. Blue, Black, Silver and Brass breathe in a 12-cell line. Bronze, Copper, White, Green and Gold breathe in a 9-cell cone. Each creature caught in these lines and cones, including allies, makes a Dexterity save against 8 + your proficiency bonus + your Constitution modifier. Success halves damage or poison buildup. Evasion applies. Red uses Biotech’s own Fire Spew rules. The line favors enemies in a corridor. The cone reaches groups spread across a room. Auto avoids allies and neutral creatures. Red warns of friendly fire when aiming manually. Joe’s Dragonborn keep their own abilities.
 
 Use the regular **Martial**, **Reactions** and **Spells** trays. Right-click supported powers to configure automatic use. Innate spells stay prepared and draw on their free casts before class slots. Most charges recover individually after 24 colony hours. Adrenaline Rush uses six hours. Recovery waits for the usual rest and consciousness checks.
 
@@ -106,11 +108,11 @@ Biotech normally excludes implanted genes from inheritance. If you use Better Ge
 
 A mixed family chooses **one** tradition from its recognized origins. Before that choice the child has inherited biology but no bonus tradition. A breath weapon still requires the active breath gene. A lineage can change the element of inherited ember scales but cannot grant absent scales. Recognition does not copy spells, defenses or abilities from either parent.
 
-Core recognizes Joe’s xenotypes without Ancestries. Joe’s Wood Elf and Dark Elf use Wood and Drow magic respectively. Joe’s Dragonborn keep their provider’s own breath and defenses. Recognized dwarves and orcs use the corresponding RimRealms powers. Other xenotypes do not acquire a tradition through a similar name or an implanted gene.
+Core recognizes Joe’s xenotypes through Core. Joe’s Wood Elf and Dark Elf use Wood and Drow magic respectively. Joe’s Dragonborn keep their provider’s own breath and defenses. Recognized dwarves and orcs use the corresponding RimRealms powers. Other xenotypes do not acquire a tradition through a similar name or an implanted gene.
 
 Joe’s Loxodons gain 25% carrying capacity while their trunk gene is active. Keen Smell reveals hidden foes within 12 cells, or 16 for Tordune. Tabaxi can sprint at double speed for six seconds and recharge by standing still for six seconds. Shifters gain temporary HP and 25% shorter melee recovery for a minute. Joe’s original gene abilities remain available.
 
-**Warforged and Undead** use the following rules in Core even without Ancestries.
+**Warforged and Undead** use the following rules in Core even through Core.
 
 | Interaction | Joe’s Warforged | Joe’s Undead |
 | --- | --- | --- |
@@ -121,10 +123,10 @@ Joe’s Loxodons gain 25% carrying capacity while their trunk gene is active. Ke
 
 Select an undrafted Warforged and choose **Repair** to assign a crafter or allow automatic repairs under Crafting. Five steel mend up to 25 points of fresh injuries. Repairs leave missing limbs, prosthetics, scars, diseases and chronic conditions alone. These rules follow the pawn’s current body. A shared gene or hybrid family name alone never makes a pawn a construct or undead.
 
-**Faction generation** is on by default. Under **World rules → World & creatures**, turn off **Include ancestries in factions** to stop new RimRealms arrivals. For ordinary adult pirates, outlanders and tribal pawns, each eligible Baseliner roll has a 20% chance of drawing from the new roster. Forced xenotypes, player selections and existing pawns are preserved. Other factions keep their own rules. Where Joe’s supplies an ancestry, RimRealms leaves its faction odds to Joe’s. Players can still select either version.
+**Existing colonies** retain their original feature choices. Enable lineage powers in **Mod settings → RimRealms → World & creatures**. Existing xenotypes and custom races keep their identities.
 
 **Families** use Biotech's own gene inheritance, including its metabolic limits. Only one frame size is expressed at a time, even if a child inherits two competing genes. Height changes the appearance of the pawn and clothing without changing body-part health or hit chance. The sheet records recognized genetic origins at birth, so a child can carry both family names even if it inherits few of one parent’s traits. Implanted xenogenes do not count as inherited powers. Birth records are prospective and do not reconstruct older family trees.
 
 The creature sheet distinguishes ancestry from current form. Powers and defenses belong to active genes. A hybrid can inherit the scales without the breath, and a new class never rewrites a colonist’s genes.
 
-Core recognizes Joe’s DnD Xenotypes without requiring this add-on. With both installed you can choose either provider’s xenotypes. Recognition adds no duplicate powers or resistances. Unrecognized humanlike races keep their own bodies and game labels.
+With Joe’s DnD Xenotypes installed, you can choose either provider’s xenotypes.

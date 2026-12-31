@@ -16,7 +16,7 @@
 
 ![公告板上的堕落勇士委托](Design/Workshop/Gallery-ZH/05b-Guild.jpg)
 
-以上内容已合入开发版。下载时请核对[发行版本](https://github.com/UwU-epic-OwO/RimRealms/releases/latest)。游戏内可在「RimRealms 游戏指南」搜索指令、法术或委托。
+以上内容已随 0.7.0 发布。下载时请核对[发行版本](https://github.com/UwU-epic-OwO/RimRealms/releases/latest)。游戏内可在「RimRealms 游戏指南」搜索指令、法术或委托。
 
 从旧版回来的玩家可以先看[存档与战斗设置](Guides/QuickStart.zh-Hans.md#旧档与战斗设置)。敌方法师默认能用「律令：死亡」，把敌方法术上限调到 6 环即可排除。关闭奴隶职业会永久清除其职业进度，切换前请备份。
 
@@ -25,10 +25,10 @@
 | 内容 | 需要什么 | 加入哪些内容 |
 | --- | --- | --- |
 | [核心](https://steamcommunity.com/sharedfiles/filedetails/?id=3860218979) | 环世界 1.7 和 [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077)，无需 DLC | 六项属性、[职业与子职](CLASS_GUIDE.md)、最高 20 级。工作和战斗都能获得经验。 |
-| 族裔（开发版已并入核心） | 生物科技 | 九种可遗传异种、家族传承与混血后代。[族裔指南](Guides/Ancestries.zh-Hans.md) |
-| 怪物图鉴（开发版已并入核心） | 无需 DLC | 八种怪物、四种野生天穹龙、远行队遭遇和寻宝任务。[图鉴指南](Guides/Bestiary.zh-Hans.md) |
+| 族裔（已并入核心） | 生物科技 | 十一种可遗传异种、家族传承与混血后代。[族裔指南](Guides/Ancestries.zh-Hans.md) |
+| 怪物图鉴（已并入核心） | 无需 DLC | 八种怪物、四种野生天穹龙、远行队遭遇和寻宝任务。[图鉴指南](Guides/Bestiary.zh-Hans.md) |
 
-开发版只需下载核心一个压缩包。升级前请备份存档，更新核心并停用旧版族裔和怪物图鉴扩展。若游戏提示恢复旧模组列表，请保留当前列表。使用族裔基因的存档仍需启用生物科技。
+0.7.0 只需下载核心一个压缩包。旧扩展现仅保留兼容提示。升级前请备份存档，更新核心并停用旧版族裔和怪物图鉴扩展。若游戏提示恢复旧模组列表，请保留当前列表。使用族裔基因的存档仍需启用生物科技。
 
 旧存档保留原来已启用的功能。可在「模组设置 → RimRealms → 世界与生物」为当前殖民地开启怪物图鉴遭遇或血统能力。关闭开关会保留已有生物、图鉴记录、任务和基因。新殖民地默认启用可用的功能。
 
