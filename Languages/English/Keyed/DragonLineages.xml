@@ -1,8 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <RR_BreathSpew>Red dragons keep Biotech’s Fire Spew.</RR_BreathSpew>
-  <RR_BreathLine>Breathe in a 12-cell line.</RR_BreathLine>
-  <RR_BreathCone>Breathe in a 9-cell cone.</RR_BreathCone>
+  <RR_BreathLine>Aim in any direction. Breathe in a 12-cell line.</RR_BreathLine>
+  <RR_BreathCone>Aim in any direction. Breathe in a 9-cell cone.</RR_BreathCone>
   <RR_BreathTray>Use your draconic breath in the Martial tray.</RR_BreathTray>
   <RR_BreathName>{0} Breath</RR_BreathName>
   <RR_BreathDamage>Visible enemies take {0} {1} damage. A DC {2} Dexterity save halves the damage. Recharges in 6 seconds.</RR_BreathDamage>

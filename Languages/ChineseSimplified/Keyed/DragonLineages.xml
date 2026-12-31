@@ -1,8 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <RR_BreathSpew>红龙血脉保留生物科技的喷火能力。</RR_BreathSpew>
-  <RR_BreathLine>吐息沿直线延伸12格。</RR_BreathLine>
-  <RR_BreathCone>吐息覆盖前方9格的锥形区域。</RR_BreathCone>
+  <RR_BreathLine>可向任意方向瞄准。吐息沿直线延伸12格。</RR_BreathLine>
+  <RR_BreathCone>可向任意方向瞄准。吐息覆盖前方9格的锥形区域。</RR_BreathCone>
   <RR_BreathTray>请在武技栏中使用龙息。</RR_BreathTray>
   <RR_BreathName>{0}吐息</RR_BreathName>
   <RR_BreathDamage>范围内可见的敌人受到{0}点{1}伤害。通过敏捷豁免（难度{2}）则伤害减半。冷却6秒。</RR_BreathDamage>

@@ -4,6 +4,7 @@ using System.Linq;
 using HarmonyLib;
 using RimWorld;
 using Verse;
+using Verse.AI;
 
 namespace RimDND;
 
@@ -66,10 +67,38 @@ public sealed partial class MonsterCombat : ThingComp
         Actor.ageTracker.Adult && !Actor.stances.stunner.Stunned && Actor.GetComp<OriginComp>()?.HasForm!=true &&
         (Actor.Faction!=Faction.OfPlayer || Actor.training?.HasLearned(TrainableDefOf.Release)==true);
 
-    bool Enemy(Pawn p,float range)=>p!=null && p!=Actor && p.Spawned && p.Map==Actor.Map && !p.Dead && !p.Downed &&
-        !p.IsPrisoner && p.Position.InHorDistOf(Actor.Position,range) && Actor.HostileTo(p) &&
-        !p.IsPsychologicallyInvisible() && p.GetComp<OriginComp>()?.Controlled(Condition.Veiled)!=true &&
-        GenSight.LineOfSight(Actor.Position,p.Position,Actor.Map,true);
+    internal static bool VisibleEnemy(Pawn actor,Pawn p,float range)=>p!=null && p!=actor && p.Spawned &&
+        p.Map==actor.Map && !p.Dead && !p.Downed && !p.IsPrisoner && p.Position.InHorDistOf(actor.Position,range) &&
+        actor.HostileTo(p) && !p.IsPsychologicallyInvisible() && p.GetComp<OriginComp>()?.Controlled(Condition.Veiled)!=true &&
+        GenSight.LineOfSight(actor.Position,p.Position,actor.Map,true);
+
+    bool Enemy(Pawn p,float range)=>VisibleEnemy(Actor,p,range);
+    internal static Pawn AttackTarget(Pawn p)=>p.TargetCurrentlyAimingAt.Thing as Pawn ??
+        ((p.CurJobDef==JobDefOf.AttackMelee || p.CurJobDef==JobDefOf.AttackStatic)?p.CurJob.targetA.Thing as Pawn:null) ??
+        p.mindState?.enemyTarget as Pawn;
+
+    // Only idle, trained companions. Leave riders, handlers, queued orders and wild behavior alone.
+    int nextDefense;
+    void Defend(int now){
+        if(now<nextDefense || Actor.Faction!=Faction.OfPlayer)return;
+        nextDefense=now+30;
+        if(!Ready || Actor.Drafted || Actor.InMentalState || Actor.stances.FullBodyBusy || Actor.jobs.jobQueue.Count!=0 ||
+            Actor.CurJob?.playerForced==true || (Actor.CurJobDef!=JobDefOf.GotoWander && Actor.CurJobDef!=JobDefOf.Wait_Wander) ||
+            Actor.carryTracker?.CarriedThing!=null || Find.Targeter.IsTargeting && Find.Selector.IsSelected(Actor))return;
+        Pawn nearest=null;
+        int distance=int.MaxValue;
+        foreach(var foe in Actor.Map.mapPawns.AllPawnsSpawned){
+            int d=Actor.Position.DistanceToSquared(foe.Position);
+            if(d>=distance || !Enemy(foe,9) || foe.Position.IsForbidden(Actor) ||
+                !Actor.CanReach(foe,PathEndMode.Touch,Danger.Some))continue;
+            nearest=foe;
+            distance=d;
+        }
+        if(nearest==null)return;
+        var attack=JobMaker.MakeJob(JobDefOf.AttackMelee,nearest);
+        attack.expiryInterval=120;
+        Actor.jobs.StartJob(attack,JobCondition.InterruptForced);
+    }
 
     bool Working(int slot){
         int index=0;
@@ -170,8 +199,10 @@ public sealed partial class MonsterCombat : ThingComp
     }
 
     public override void CompTickInterval(int delta){
-        if(pending==0 && Body!=Anatomy.Wyrm)return;
+        if(!Actor.Spawned)return;
         int now=GenTicks.TicksGame;
+        Defend(now);
+        if(pending==0 && Body!=Anatomy.Wyrm)return;
         if(!Ready){pending=impact=launchAt=0;focus=null;return;}
         if(Body==Anatomy.Wyrm)Sweep(now);
         if(!Actor.Spawned || pending==0 || now<next)return;

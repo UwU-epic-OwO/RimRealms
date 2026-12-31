@@ -15,14 +15,13 @@ public sealed partial class OriginComp
     D ShapeElement=>BreathFor(FormRace);
     bool HasShapeBreath=>BorrowedPowers && ShapeElement is D.Fire or D.Cold or D.Lightning or D.Poison;
     int ShapeRange=>ShapeElement==D.Lightning?12:9;
-    bool ShapeBreathTarget(Pawn p)=>p!=null && p.Spawned && !p.Dead && !p.Downed && p.Map==Caster.Map &&
-        p.HostileTo(Caster) && p.Position!=Caster.Position && p.Position.InHorDistOf(Caster.Position,ShapeRange) &&
-        GenSight.LineOfSight(Caster.Position,p.Position,Caster.Map,true) &&
+    bool ShapeBreathTarget(Pawn p)=>MonsterCombat.VisibleEnemy(Caster,p,ShapeRange) && p.Position!=Caster.Position &&
         (ShapeElement!=D.Poison || p.RaceProps.IsFlesh && p.GetStatValue(StatDefOf.ToxicResistance)<1f && p.GetComp<OriginComp>()?.VenomFactor!=0);
     bool CanExhaleShape=>HasShapeBreath && BorrowedReady &&
         !Caster.WorkTagIsDisabled(WorkTags.Violent);
-    internal bool ShapeBreath(Pawn target){
-        if(!CanExhaleShape || !ShapeBreathTarget(target))return false;
+    internal bool ShapeBreath(Pawn target)=>ShapeBreathTarget(target) && ShapeBreath(target.Position);
+    bool ShapeBreath(IntVec3 target){
+        if(!CanExhaleShape || target==Caster.Position || !target.InBounds(Caster.Map))return false;
         wyrmReady=PowerTick+360;
         Caster.rotationTracker.FaceTarget(target);
         Caster.stances.SetStance(new Stance_Cooldown(42,target,null));
@@ -35,9 +34,8 @@ public sealed partial class OriginComp
     Command_Action ShapeBreathCommand(){
         var command=new Command_Action{defaultLabel=DisplayText.Get(ShapeBreathName),groupable=false,
             defaultDesc="RR_ShapeBreath".Translate(ShapeRange),icon=DivineArt.BreathIcon(ShapeElement),
-            action=()=>Find.Targeter.BeginTargeting(new TargetingParameters{canTargetPawns=true,canTargetBuildings=false,
-                validator=t=>CanExhaleShape && ShapeBreathTarget(t.Thing as Pawn)},t=>ShapeBreath(t.Pawn),
-                t=>{if(Caster.Spawned)GenDraw.DrawRadiusRing(Caster.Position,ShapeRange);})};
+            action=()=>DragonBody.Aim(Caster,Caster,ShapeRange,ShapeElement==D.Lightning,
+                ()=>CanExhaleShape,cell=>ShapeBreath(cell))};
         if(!CanExhaleShape)command.Disable(wyrmReady>PowerTick?Remaining(wyrmReady):DisplayText.Get("Cannot breathe now"));
         return command;
     }

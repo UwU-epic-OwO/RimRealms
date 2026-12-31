@@ -48,15 +48,36 @@ internal static class DragonBody
         if(dot<=0)return false;
         int cross=axis.x*to.z-axis.z*to.x;
         // Storm travels straight through the target, within half a cell of its axis.
-        return line ? 4*cross*cross<=axis.LengthHorizontalSquared : System.Math.Abs(cross)<=dot*.58f;
+        return line ? 4L*cross*cross<=axis.LengthHorizontalSquared : System.Math.Abs(cross)<=dot*.58f;
     }
-    internal static void Exhale(Pawn p,Pawn target,Pawn[] foes,int damage,D element=D.Fire,bool? line=null,
+    internal static void Aim(Pawn owner,Pawn source,int range,bool line,System.Func<bool> ready,System.Action<IntVec3> use){
+        var map=source.Map;
+        var cells=new List<IntVec3>();
+        bool Valid(IntVec3 cell)=>source.Spawned && source.Map==map && cell.InBounds(map) && cell!=source.Position && ready();
+        var point=OriginComp.PointTargets();
+        point.validator=t=>Valid(t.Cell);
+        OriginComp.AimWithOwner(owner,point,t=>{
+            if(Valid(t.Cell))use(t.Cell);
+        },onUpdateAction:t=>{
+            if(!source.Spawned || source.Map!=map || !ready()){Find.Targeter.StopTargeting();return;}
+            var from=source.Position;
+            var axis=UI.MouseCell()-from;
+            GenDraw.DrawRadiusRing(from,range);
+            cells.Clear();
+            foreach(var c in GenRadial.RadialCellsAround(from,range,false))
+                if(c.InBounds(map) && InBreath(axis,c-from,line) && GenSight.LineOfSight(from,c,map,true))cells.Add(c);
+            if(cells.Count>0)GenDraw.DrawFieldEdges(cells,UnityEngine.Color.yellow);
+        });
+    }
+    internal static void Exhale(Pawn p,Pawn target,Pawn[] foes,int damage,D element=D.Fire,int reach=9)=>
+        Exhale(p,target.Position,foes,damage,element,reach:reach);
+    internal static void Exhale(Pawn p,IntVec3 target,Pawn[] foes,int damage,D element=D.Fire,bool? line=null,
         System.Func<Pawn,int,int> resolveDamage=null,int reach=9){
         var map=p.Map;
         var from=p.Position;
-        var axis=target.Position-from;
+        var axis=target-from;
         if(!line.HasValue){
-            if(element==D.Fire)map.GetComponent<SpellBursts>().Breathe(p,target.Position.ToVector3Shifted(),reach);
+            if(element==D.Fire)map.GetComponent<SpellBursts>().Breathe(p,target.ToVector3Shifted(),reach);
             else SpellBursts.BreathAt(p,target,element,element==D.Lightning,reach);
         }
         foreach(var foe in foes){
@@ -170,7 +191,7 @@ public sealed class SkywyrmComp : ThingComp
         yield return (BreathName,BreathBlock??(Effect+" · "+Range+"-cell "+Shape+" · "+(Tame && manualOnly?"Manual":"Combat")));
         yield return ("Maturity",Stage switch{0=>"Breath at age 1 · Flight at age 3",1=>"Full breath and flight at age 3",_=>"Adult"});
     }
-    bool CanLand(IntVec3 c,Pawn requested){
+    internal bool CanLand(IntVec3 c,Pawn requested){
         var rider=DragonRiding.Rider(Wyrm);
         if(requested!=null && requested!=rider)return false;
         return DragonBody.Landing(Wyrm,c) && !c.IsForbidden(Wyrm) &&
@@ -187,24 +208,25 @@ public sealed class SkywyrmComp : ThingComp
         DragonBody.Launch(Wyrm,c);
         return true;
     }
-    bool Valid(Pawn t)=>t!=null && t!=Wyrm && t.Spawned && t.Map==Wyrm.Map && !t.Downed && !t.Dead &&
-        t.HostileTo(Wyrm) && t.Position.InHorDistOf(Wyrm.Position,Range) && t.Position!=Wyrm.Position &&
-        GenSight.LineOfSight(Wyrm.Position,t.Position,Wyrm.Map,true) &&
+    internal bool CanDraft=>Tame && Wyrm.Spawned && !Wyrm.Dead && !Wyrm.Downed && !Wyrm.InMentalState &&
+        Trained(TrainableDefOf.Obedience) && !DragonRiding.Occupied(Wyrm) && Wyrm.GetComp<OriginComp>()?.HasForm!=true;
+    bool Valid(Pawn t)=>MonsterCombat.VisibleEnemy(Wyrm,t,Range) && t.Position!=Wyrm.Position &&
         (Element!=D.Poison || t.RaceProps.IsFlesh && t.GetStatValue(StatDefOf.ToxicResistance)<1f &&
             t.GetComp<OriginComp>()?.VenomFactor!=0);
-    internal bool Fire(Pawn t){
-        if(BreathBlock!=null || !Valid(t))return false;
+    internal bool Fire(Pawn t)=>Valid(t) && Fire(t.Position);
+    internal bool Fire(IntVec3 cell){
+        if(BreathBlock!=null || !cell.InBounds(Wyrm.Map) || cell==Wyrm.Position)return false;
         var combat=Wyrm.GetComp<MonsterCombat>();
         if(combat!=null){
             if(combat.InMotion || Wyrm.stances.curStance is Stance_Busy and not Stance_Cooldown)return false;
-            combat.HoldPose(t.Position,Element==D.Fire?54:50);
+            combat.HoldPose(cell,Element==D.Fire?54:50);
             combat.breaths++;
         }
         // Toxic buildup persists across breaths. Keep its ordinary cadence at every rank.
         int delay=!Tame && Stage>=2 && Element!=D.Poison?combat?.rank switch{MonsterRank.Boss=>180,MonsterRank.Elite=>240,_=>360}:360;
         breathDue=GenTicks.TicksGame+delay;
         var targets=Wyrm.Map.mapPawns.AllPawnsSpawned.Where(Valid).ToArray();
-        DragonBody.Exhale(Wyrm,t,targets,Damage,Element,reach:Range);
+        DragonBody.Exhale(Wyrm,cell,targets,Damage,Element,reach:Range);
         return true;
     }
     public override void CompTickInterval(int delta){
@@ -215,26 +237,40 @@ public sealed class SkywyrmComp : ThingComp
             lastWings=now;
             Wyrm.Drawer.renderer.SetAllGraphicsDirty();
         }
-        if(Tame && manualOnly)return;
+        if(Tame && Wyrm.Drafted && !CanDraft && !DragonRiding.Occupied(Wyrm))Wyrm.drafter.Drafted=false;
+        if(BreathBlock!=null || Tame && manualOnly)return;
         var rider=DragonRiding.Rider(Wyrm);
-        if(rider!=null){
-            var target=rider.TargetCurrentlyAimingAt.Thing as Pawn ??
-                ((rider.CurJobDef==JobDefOf.AttackMelee || rider.CurJobDef==JobDefOf.AttackStatic)?rider.CurJob.targetA.Thing as Pawn:null);
-            if(target==null && BreathBlock==null)target=rider.GetComp<OriginComp>()?.DelegatedMountTarget;
-            if(target!=null && Fire(target))return;
+        if(Tame && (Wyrm.InMentalState || rider==null && DragonRiding.Occupied(Wyrm) ||
+            Find.Targeter.IsTargeting && Find.Selector.IsSelected(rider??Wyrm)))return;
+        if(rider!=null && (Fire(MonsterCombat.AttackTarget(rider)) ||
+            Fire(rider.GetComp<OriginComp>()?.DelegatedMountTarget)))return;
+        if(!Tame && (Stage<2 || !Wyrm.HostileTo(Faction.OfPlayer))){
+            Fire(MonsterCombat.AttackTarget(Wyrm));
+            return;
         }
-        if(!Tame && Stage>=2 && Wyrm.HostileTo(Faction.OfPlayer) && BreathBlock==null){
-            var pool=Wyrm.Map.mapPawns.AllPawnsSpawned.Where(p=>Valid(p) && !p.IsPsychologicallyInvisible() &&
-                p.GetComp<OriginComp>()?.Controlled(Condition.Veiled)!=true).ToList();
-            if(pool.Count>0){
-                var best=pool.OrderByDescending(p=>pool.Count(q=>DragonBody.InBreath(p.Position-Wyrm.Position,
-                    q.Position-Wyrm.Position,Element))).ThenByDescending(p=>p.Position.DistanceToSquared(Wyrm.Position)).First();
-                Fire(best);
-            }
-        }else if(Wyrm.mindState?.enemyTarget is Pawn foe)Fire(foe);
+        if(Tame && Fire(MonsterCombat.AttackTarget(Wyrm)))return;
+        var pool=Wyrm.Map.mapPawns.AllPawnsSpawned.Where(Valid).ToList();
+        if(pool.Count==0)return;
+        var best=pool.OrderByDescending(p=>pool.Count(q=>DragonBody.InBreath(p.Position-Wyrm.Position,
+            q.Position-Wyrm.Position,Element))).ThenByDescending(p=>p.Position.DistanceToSquared(Wyrm.Position)).First();
+        Fire(best);
     }
     public override IEnumerable<Gizmo> CompGetGizmosExtra(){
         if(!Tame || !Wyrm.Spawned || Wyrm.GetComp<OriginComp>()?.HasForm==true)yield break;
+        if(DragonRiding.Occupied(Wyrm))yield break;
+        if(CanDraft){
+            yield return new Command_Toggle{
+                defaultLabel=DisplayText.Get(Wyrm.Drafted?"Undraft":"Draft"),defaultDesc="RR_DragonDraft".Translate(),
+                icon=FeatureArt.Atlas,iconTexCoords=FeatureArt.UV(FeatureArt.Attack),
+                hotKey=KeyBindingDefOf.Command_ColonistDraft,isActive=()=>Wyrm.Drafted,
+                toggleAction=()=>{
+                    if(!CanDraft)return;
+                    Wyrm.drafter??=new Pawn_DraftController(Wyrm);
+                    Wyrm.drafter.Drafted=!Wyrm.Drafted;
+                }
+            };
+            if(Wyrm.Drafted)foreach(var command in PawnAttackGizmoUtility.GetAttackGizmos(Wyrm))yield return command;
+        }
         yield return FlightCommand(null);
         foreach(var command in BreathCommands())yield return command;
     }
@@ -242,10 +278,8 @@ public sealed class SkywyrmComp : ThingComp
         var flight=new Command_Action{
             defaultLabel=DisplayText.Get("Soar"),defaultDesc=DisplayText.Get("Direct an adult skywyrm with Guard training to fly up to 15 cells outdoors. Each wing needs at least half health. Draft a mounted rider to fly together. Recharges in 6 seconds."),
             icon=DivineArt.Icon(67),groupable=false,
-            action=()=>Find.Targeter.BeginTargeting(new TargetingParameters{
-                canTargetLocations=true,canTargetPawns=false,canTargetBuildings=false,
-                validator=t=>Wyrm.Spawned && t.Map==Wyrm.Map && CanLand(t.Cell,rider)
-            },t=>Fly(t.Cell,rider),t=>{if(Wyrm.Spawned)GenDraw.DrawRadiusRing(Wyrm.Position,15);})
+            action=()=>OriginComp.AimWithOwner(rider??Wyrm,OriginComp.PointTargets(),t=>Fly(t.Cell,rider),
+                onUpdateAction:t=>{if(Wyrm.Spawned)GenDraw.DrawRadiusRing(Wyrm.Position,15);})
         };
         if(FlightBlock is string f)flight.Disable(f);
         return flight;
@@ -254,16 +288,15 @@ public sealed class SkywyrmComp : ThingComp
         bool Linked()=>rider==null || !rider.Downed && DragonRiding.Rider(Wyrm)==rider;
         if(!Tame || !Wyrm.Spawned || Wyrm.GetComp<OriginComp>()?.HasForm==true || !Linked())yield break;
         var breath=new Command_Action{
-            defaultLabel=DisplayText.Get(BreathName),defaultDesc=DisplayText.Get($"Aim at a hostile pawn. Visible enemies in a {Range}-cell {Shape} take {Effect}. Requires Attack training, a working jaw and a breath sac. Recharges in 6 seconds."),
+            defaultLabel=DisplayText.Get(BreathName),defaultDesc=DisplayText.Get($"Aim in any direction, including empty ground. Visible enemies in a {Range}-cell {Shape} take {Effect}. Requires Attack training, a working jaw and a breath sac. Recharges in 6 seconds."),
             icon=DivineArt.BreathIcon(Element),groupable=false,
-            action=()=>Find.Targeter.BeginTargeting(new TargetingParameters{
-                canTargetPawns=true,canTargetBuildings=false,validator=t=>Linked() && Wyrm.Spawned && Valid(t.Thing as Pawn)
-            },t=>{if(Tame && Linked())Fire(t.Pawn);},t=>{if(Wyrm.Spawned)GenDraw.DrawRadiusRing(Wyrm.Position,Range);})
+            action=()=>DragonBody.Aim(rider??Wyrm,Wyrm,Range,Element==D.Lightning,
+                ()=>Tame && Linked() && BreathBlock==null,cell=>Fire(cell))
         };
         if(BreathBlock is string b)breath.Disable(b);
         yield return breath;
         if(Stage>0 && Trained(TrainableDefOf.Release))yield return new Command_Toggle{
-            defaultLabel=DisplayText.Get("Auto breath"),defaultDesc=DisplayText.Get("Use breath against the rider’s target or the skywyrm’s current enemy. Turn off to aim every breath yourself."),
+            defaultLabel=DisplayText.Get("Auto breath"),defaultDesc=DisplayText.Get("Breathe at visible hostiles in range, favoring the rider’s target. Turn off for manual breath only."),
             icon=DivineArt.BreathIcon(Element,true),isActive=()=>!manualOnly,toggleAction=()=>{if(Linked())manualOnly=!manualOnly;}
         };
     }

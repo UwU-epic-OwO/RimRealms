@@ -44,8 +44,8 @@ public sealed partial class SpellBursts
 
     // A breath is an instantaneous attack. Freeze its origin and axis, even if
     // the target moves or dies. Sample clear lanes once, never during repaint.
-    internal static void BreathAt(Pawn source,Pawn target,D element,bool line,int reach){
-        if(!VisibleFolk(source) || target?.Map!=source.Map || target.Position==source.Position)return;
+    internal static void BreathAt(Pawn source,IntVec3 target,D element,bool line,int reach){
+        if(!VisibleFolk(source) || !target.InBounds(source.Map) || target==source.Position)return;
         var map=source.Map;
         var cue=element switch{D.Lightning=>BattleCue.Voltage,D.Cold=>BattleCue.Gale,
             D.Acid or D.Poison=>BattleCue.Venom,_=>BattleCue.Exhale};
@@ -53,7 +53,7 @@ public sealed partial class SpellBursts
         if(!Find.CameraDriver.CurrentViewRect.ExpandedBy(reach+1).Contains(source.Position))return;
         var origin=source.Position.ToVector3Shifted();
         origin.y=AltitudeLayer.MoteOverhead.AltitudeFor();
-        float angle=(target.Position.ToVector3Shifted()-origin).AngleFlat();
+        float angle=(target.ToVector3Shifted()-origin).AngleFlat();
         var lengths=new float[line?1:9];
         for(int i=0;i<lengths.Length;i++){
             var dir=Facing(angle+LaneAngle(i,line));

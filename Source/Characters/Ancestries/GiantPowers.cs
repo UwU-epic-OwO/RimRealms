@@ -136,8 +136,8 @@ public sealed partial class OriginComp
     bool BreathAim(Pawn p)=>GiantEnemy(p,BreathReach) && p.Position!=Caster.Position &&
         (GiantResistance!=D.Poison || p.RaceProps.IsFlesh && p.GetStatValue(StatDefOf.ToxicResistance)<1 &&
             p.GetComp<OriginComp>()?.VenomFactor!=0);
-    bool UnleashBreath(Pawn p){
-        if(!NativeBreath || GiantProblem(BreathWeapon,HeritageBonus,breathReadyAt,true)!=null || !BreathAim(p) ||
+    bool UnleashBreath(IntVec3 p){
+        if(!NativeBreath || GiantProblem(BreathWeapon,HeritageBonus,breathReadyAt,true)!=null || p==Caster.Position || !p.InBounds(Caster.Map) ||
             !SpendCharge(BreathWeapon,HeritageBonus))return false;
         breathReadyAt=PowerTick+360;
         var element=GiantResistance;
@@ -152,7 +152,7 @@ public sealed partial class OriginComp
         }
         if(element!=D.Acid)DragonBody.Exhale(Caster,p,foes,BreathPower,element,line,Resolve);
         else{
-            var axis=p.Position-Caster.Position;
+            var axis=p-Caster.Position;
             foreach(var foe in foes)if(foe.Spawned && !foe.Dead && foe.Map==Caster.Map &&
                 DragonBody.InBreath(axis,foe.Position-Caster.Position,line)){
                 CombatFeedback.Play(BattleCue.Venom,foe.DrawPos,foe.Map,false);
@@ -258,7 +258,8 @@ public sealed partial class OriginComp
                 "RR_BreathDamage".Translate(BreathPower,DisplayText.Get(element.ToString()),BreathDC);
             yield return RacialAction(BreathWeapon,BreathName(element),shape+" "+effect,
                 FeatureArt.Fireball,HeritageBonus,GiantProblem(BreathWeapon,HeritageBonus,breathReadyAt,true),
-                ()=>HeritageTarget(BreathAim,p=>UnleashBreath(p),BreathReach),"Aim at the group with the most enemies. Requires 3 / 2 / 1 targets.");
+                ()=>DragonBody.Aim(Caster,Caster,BreathReach,BreathReach==12,
+                    ()=>NativeBreath && GiantProblem(BreathWeapon,HeritageBonus,breathReadyAt,true)==null,p=>UnleashBreath(p)),"Aim at the group with the most enemies. Requires 3 / 2 / 1 targets.");
         }
         if(!HasHeritage("Goliath"))yield break;
         string gift=Lineage("Goliath");
@@ -300,6 +301,6 @@ public sealed partial class OriginComp
             int count=candidates.Count(p=>DragonBody.InBreath(aim.Position-Caster.Position,p.Position-Caster.Position,line));
             if(count>best){target=aim;best=count;}
         }
-        return target!=null && UnleashBreath(target);
+        return target!=null && UnleashBreath(target.Position);
     }
 }

@@ -128,6 +128,14 @@ public sealed partial class OriginComp
         if(id=="hand"){AimHand();return;}
         if(id=="scrying"){if(!BeginGround(id,rank,Caster.Position))RejectSpell(id,rank);return;}
         if(id=="messenger"){AimMessenger(rank);return;}
+        if(id=="friendship"){
+            bool Allowed(Pawn animal)=>ManualTarget(id,animal);
+            TargetSpell(id,AnimalTargets(Allowed),t=>{
+                if(PickAnimal(t.Thing,t.Cell,Allowed) is Pawn animal)OrderCast(id,rank,animal);
+                else RejectSpell(id,rank);
+            });
+            return;
+        }
         if(GroundSpell(id)){AimGround(id,rank);return;}
         if(ReturnSpell(id)){AimReturn(id,rank);return;}
         if(id is "restore" or "greater"){AimRemedy(id,rank);return;}

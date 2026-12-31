@@ -263,7 +263,7 @@
   <RRText_After_retrieving_an_item_b9334e90b>After retrieving an item with Mage Hand, gain +2 DC on your next initial spell save within 10 seconds.</RRText_After_retrieving_an_item_b9334e90b>
   <RRText_Aid_99785ac4a>Aid</RRText_Aid_99785ac4a>
   <RRText_Aim_and_reload_ranged_5d5a7e30f>Aim and reload ranged weapons faster. Use any ranged weapon at close range for 25% more damage within five cells.</RRText_Aim_and_reload_ranged_5d5a7e30f>
-  <RRText_Aim_at_a_hostile_abcc9587a>Aim at a hostile pawn. Visible enemies in a {0}-cell {1} take {2}. Requires Attack training, a working jaw and a breath sac. Recharges in 6 seconds.</RRText_Aim_at_a_hostile_abcc9587a>
+  <RRText_Aim_at_a_hostile_abcc9587a>Aim in any direction, including empty ground. Visible enemies in a {0}-cell {1} take {2}. Requires Attack training, a working jaw and a breath sac. Recharges in 6 seconds.</RRText_Aim_at_a_hostile_abcc9587a>
   <RRText_Aim_at_the_group_7fb52f3e5>Aim at the group with the most enemies. Requires 3 / 2 / 1 targets.</RRText_Aim_at_the_group_7fb52f3e5>
   <RRText_Aim_faster_and_take_a97ab1ed8>Aim faster and take 25% less direct damage from the linked foe.</RRText_Aim_faster_and_take_a97ab1ed8>
   <RRText_Aim_faster_and_take_69d3156b8>Aim faster and take less damage.</RRText_Aim_faster_and_take_69d3156b8>
@@ -3720,7 +3720,7 @@
   <RRText_Use_all_Wild_Shape_13040184f>Use all Wild Shape charges first.</RRText_Use_all_Wild_Shape_13040184f>
   <RRText_Use_arcane_gate_2d5243669>Use arcane gate</RRText_Use_arcane_gate_2d5243669>
   <RRText_Use_arcane_gate_no_9a0d39d02>Use arcane gate (no path)</RRText_Use_arcane_gate_no_9a0d39d02>
-  <RRText_Use_breath_against_the_adcfb6128>Use breath against the rider’s target or the skywyrm’s current enemy. Turn off to aim every breath yourself.</RRText_Use_breath_against_the_adcfb6128>
+  <RRText_Use_breath_against_the_adcfb6128>Breathe at visible hostiles in range, favoring the rider’s target. Turn off for manual breath only.</RRText_Use_breath_against_the_adcfb6128>
   <RRText_Use_in_close_combat_759fc9a29>Use in close combat within 1.5 / 3 / 5 cells. Never break concentration automatically.</RRText_Use_in_close_combat_759fc9a29>
   <RRText_Use_the_Reactions_tray_5fce5ccb5>Use the Reactions tray to raise the barrier or set an automatic trigger.</RRText_Use_the_Reactions_tray_5fce5ccb5>
   <RRText_Use_your_draconic_breath_6ad417569>Use your draconic breath in the Martial tray.</RRText_Use_your_draconic_breath_6ad417569>
@@ -4342,7 +4342,8 @@
   <RRText_Spells_8b0bad414>‹  Spells</RRText_Spells_8b0bad414>
   <RRText_50_speed_3s_7c78f24c6>−50% speed · 3s</RRText_50_speed_3s_7c78f24c6>
   <RRText_50_speed_6s_a10ae6321>−50% speed · 6s</RRText_50_speed_6s_a10ae6321>
-  <RR_ShapeBreath>Strike visible foes within {0} cells. Storm breath follows a line. Other elements spread in a cone. All forms share a 6-second recharge.</RR_ShapeBreath>
+  <RR_DragonDraft>Draft a Guard-trained skywyrm to hold position or give orders. While mounted, command the rider instead.</RR_DragonDraft>
+  <RR_ShapeBreath>Aim in any direction. Strike visible foes within {0} cells. Storm breath follows a line. Other elements spread in a cone. All forms share a 6-second recharge.</RR_ShapeBreath>
   <RR_Execution>Execution in 0.9 s</RR_Execution>
   <RRText_GrantChoice0>Spell Mastery I</RRText_GrantChoice0>
   <RRText_GrantChoice1>Spell Mastery II</RRText_GrantChoice1>

@@ -46,11 +46,7 @@ public sealed class BestiaryPowerComp : ThingComp
 
     bool Enemy(Pawn t){
         var p=Beast;
-        if(t==null || t==p || !t.Spawned || t.Map!=p.Map || t.Downed || t.Dead || t.IsPrisoner ||
-            !p.HostileTo(t) || t.IsPsychologicallyInvisible() || t.GetComp<OriginComp>()?.Controlled(Condition.Veiled)==true)return false;
-        if(Wolf || Lizard)return t.Position!=p.Position && p.Position.InHorDistOf(t.Position,Wolf?7:9) &&
-            GenSight.LineOfSight(p.Position,t.Position,p.Map,true);
-        return p.Position.AdjacentTo8WayOrInside(t.Position);
+        return MonsterCombat.VisibleEnemy(p,t,Wolf?7:Lizard?9:1.5f) && (!(Wolf || Lizard) || t.Position!=p.Position);
     }
 
     internal bool UsePower(Pawn target){
@@ -74,9 +70,8 @@ public sealed class BestiaryPowerComp : ThingComp
     public override void CompTickInterval(int delta){
         if(!Beast.Spawned || readyAt>GenTicks.TicksGame || (scan-=delta)>0)return;
         scan=25;
-        // Only join fights the animal has already chosen. Never provoke nearby wildlife.
-        var foe=Beast.CurJobDef==JobDefOf.AttackMelee?Beast.CurJob.targetA.Thing as Pawn:null;
-        foe??=Beast.mindState?.enemyTarget as Pawn;
+        // Follow the existing attack job. MonsterCombat owns idle defense.
+        var foe=MonsterCombat.AttackTarget(Beast);
         if(foe!=null)UsePower(foe);
     }
 }

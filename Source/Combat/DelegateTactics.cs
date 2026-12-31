@@ -212,6 +212,20 @@ public sealed partial class OriginComp
                 score+=cover.def.fillPercent;
             return score;
         }
+        if(foe!=null && DragonRiding.Mount(Caster) is {} dragon && dragon.FlightBlock==null){
+            // Fly only for a meaningful gain over walking, within the rider's patrol.
+            float gain=Score(here)+(melee?4f:12f);
+            var landing=IntVec3.Invalid;
+            foreach(var cell in GenRadial.RadialCellsAround(here,15,false)){
+                if(!cell.InBounds(map) || !InsidePost(cell) || cell.InHorDistOf(here,4))continue;
+                float score=Score(cell);
+                if(score<=gain || !PatrolCell(cell) || !map.pawnDestinationReservationManager.CanReserve(cell,Caster,false) ||
+                    !GenSight.LineOfSight(cell,foe.Position,map,true) || !dragon.CanLand(cell,Caster))continue;
+                landing=cell;
+                gain=score;
+            }
+            if(landing.IsValid && dragon.Fly(landing,Caster))return true;
+        }
         IntVec3 goal=here;
         float best=Score(here)+.05f;
         foreach(var delta in GenAdj.AdjacentCells){

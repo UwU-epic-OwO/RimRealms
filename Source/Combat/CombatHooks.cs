@@ -18,6 +18,7 @@ static class CombatHooks
         HarmonyMethod Hook(string name)=>new HarmonyMethod(typeof(CombatHooks),name);
         h.Patch(AccessTools.Method(typeof(JobDriver_Wait),"CheckForAutoAttack"),prefix:Hook(nameof(AllowIdleAttack)));
         h.Patch(AccessTools.Method(typeof(AttackTargetFinder),"GetShootingTargetScore"),postfix:Hook(nameof(PreferDelegateTarget)));
+        h.Patch(AccessTools.PropertyGetter(typeof(Pawn),nameof(Pawn.CanTakeOrder)),postfix:Hook(nameof(DragonOrders)));
         h.Patch(AccessTools.PropertySetter(typeof(Pawn_DraftController),nameof(Pawn_DraftController.Drafted)),
             postfix:Hook(nameof(ClearSpellOrder)));
         h.Patch(AccessTools.Method(typeof(ArmorUtility),nameof(ArmorUtility.GetPostArmorDamage)),
@@ -27,6 +28,11 @@ static class CombatHooks
         h.Patch(AccessTools.Method(typeof(Pawn_HealthTracker),"MakeDowned"),postfix:Hook(nameof(Fell)));
         h.Patch(AccessTools.Method(typeof(Pawn_PathFollower),"TryEnterNextPathCell"),
             prefix:Hook(nameof(From)),postfix:Hook(nameof(Arrived)),transpiler:Hook(nameof(Steps)));
+    }
+
+    static void DragonOrders(Pawn __instance,ref bool __result){
+        if(!__result && __instance.Drafted && SkywyrmComp.IsNative(__instance))
+            __result=__instance.GetComp<SkywyrmComp>()?.CanDraft==true;
     }
 
     // Undrafting and redrafting while paused never reaches a pawn tick.

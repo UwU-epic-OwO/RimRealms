@@ -246,3 +246,9 @@ A lethal hydra chain can leave five MissingBodyPart entries and no Hediff_Injury
 A rider can dismount during a breath pose. Check that the controls disappear immediately, then allow the mounted job to finish its existing recovery and verify release. In a Giddy-Up colony run -rimdndclass -rrfight, then reload RideCheck with -rimdndreload. Check the pair and breath cooldown immediately, and check flight readiness after the saved stance expires. For delegated breath, verify the rider has a live target while manual breath stays ready, then enable automatic breath and require a cooldown with the pair still mounted.
 
 Run badge recovery on an unclassed colony. The CE armor fixture already has a level-20 colonist and correctly blocks recovery. Run -rrskyarmor there to check CE penetration independently. Presets retain individual spell bans and read as Custom until the bans are cleared on the test copy.
+
+### Creature commands and wildlife selection
+
+A Draft toggle can succeed while the animal immediately drops every move order. Keep queued jobs ahead of JobGiver_Orders. Invoke the actual right-click move option, check arrival and Wait_Combat, then reload the drafted save. Never expose a second command path on a ridden mount. A Giddy-Up ranger with no attack job and a wandering trained animal both need coverage.
+
+Draw map targeting previews from onUpdateAction. A breath uses the mouse direction and the damage footprint stops at its own range, even if the selected tile is farther away. Check an empty tile beyond range, the source cell, friendly fire and line of sight. For animal spells test both the pawn and the tile it occupies before and after taming. Retain Beast restrictions and test a wild animal that is awake, calm, tamable and in sight.

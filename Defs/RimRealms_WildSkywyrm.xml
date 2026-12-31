@@ -4,6 +4,19 @@
     <driverClass>RimDND.MountedFlight</driverClass>
     <reportString>soaring to TargetA.</reportString>
   </JobDef>
+  <ThinkTreeDef>
+    <defName>RR_SkywyrmOrders</defName>
+    <thinkRoot Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="ThinkNode_QueuedJob"/>
+        <li Class="ThinkNode_Tagger">
+          <tagToGive>DraftedOrder</tagToGive>
+          <subNodes><li Class="JobGiver_Orders"/></subNodes>
+        </li>
+        <li Class="ThinkNode_Subtree"><treeDef>Animal</treeDef></li>
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
   <!-- Wild and summoned dragons share RR_SkywyrmBody and DragonBody helpers.
        SkywyrmProperties gives the wild race its own behavior. -->
   <ThingDef Name="RRWildBase" ParentName="AnimalThingBase">
@@ -36,6 +49,7 @@
       <li Class="RimDND.SkywyrmProperties"/>
     </comps>
     <race>
+      <thinkTreeMain>RR_SkywyrmOrders</thinkTreeMain>
       <body>RR_SkywyrmBody</body>
       <baseBodySize>2.3</baseBodySize>
       <baseHealthScale>3.8</baseHealthScale>

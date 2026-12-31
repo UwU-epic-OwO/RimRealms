@@ -53,14 +53,17 @@ public sealed partial class OriginComp
     // Bind every targeting stage to the pawn and its command state, including paused frames.
     void AimWithCaster(TargetingParameters targets,Action<LocalTargetInfo> cast,
         Action<LocalTargetInfo> onGuiAction=null,Action<LocalTargetInfo> onUpdateAction=null){
-        var owner=Caster;
+        AimWithOwner(Caster,targets,cast,onGuiAction,onUpdateAction,()=>RejectSpell());
+    }
+    internal static void AimWithOwner(Pawn owner,TargetingParameters targets,Action<LocalTargetInfo> cast,
+        Action<LocalTargetInfo> onGuiAction=null,Action<LocalTargetInfo> onUpdateAction=null,Action reject=null){
         bool drafted=owner.Drafted;
         var map=owner.Map;
         bool Valid()=>owner.Spawned && !owner.Dead && !owner.Downed && !owner.InMentalState &&
             owner.Map==map && Find.CurrentMap==map && owner.Drafted==drafted && Find.Selector.IsSelected(owner);
         Find.Targeter.BeginTargeting(targets,t=>{
             if(Valid())cast(t);
-            else RejectSpell();
+            else reject?.Invoke();
         },highlightAction:null,targetValidator:null,caster:owner,onGuiAction:onGuiAction,onUpdateAction:t=>{
             if(!Valid()){Find.Targeter.StopTargeting();return;}
             onUpdateAction?.Invoke(t);

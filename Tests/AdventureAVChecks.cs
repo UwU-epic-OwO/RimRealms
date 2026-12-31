@@ -150,7 +150,7 @@ public sealed partial class OriginComp
                         break;
                     case "wings":ok=a.RevealAngel();break;
                     case "giant":ok=b.EnlargeGiant();break;
-                    case "lightning":ok=caster.UnleashBreath(one);break;
+                    case "lightning":ok=caster.UnleashBreath(one.Position);break;
                     case "summonDragon":pending=a;ok=a.BeginGround(id,5,At(2,1));break;
                     case "celestial":pending=b;ok=b.BeginSpell(id,5,b.Caster);break;
                     case "dismiss":a.Spirit("dragon").Dissolve();break;

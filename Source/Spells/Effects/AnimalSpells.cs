@@ -26,6 +26,20 @@ public sealed partial class OriginComp
     static string AnimalRule(string id)=>"The animal remains wild";
     string animalForm="Bear_Grizzly";
     Pawn animalRecipient,deliveryTarget;
+    // Wildlife can be filtered out of object picking. Accept its cell too, but
+    // re-evaluate the same spell predicate and pass the animal to the cast.
+    Pawn PickAnimal(Thing thing,IntVec3 cell,Func<Pawn,bool> allowed){
+        if(thing is Pawn p)return allowed(p)?p:null;
+        if(!Caster.Spawned || !cell.InBounds(Caster.Map))return null;
+        foreach(var item in cell.GetThingList(Caster.Map))
+            if(item is Pawn animal && allowed(animal))return animal;
+        return null;
+    }
+    TargetingParameters AnimalTargets(Func<Pawn,bool> allowed)=>new(){
+        canTargetPawns=true,canTargetAnimals=true,canTargetHumans=false,canTargetBuildings=false,
+        canTargetLocations=true,mapObjectTargetsMustBeAutoAttackable=false,
+        validator=t=>PickAnimal(t.Thing,t.Cell,allowed)!=null
+    };
     void AimMessenger(int rank){
         TargetSpell("messenger",new TargetingParameters{
             canTargetPawns=true,canTargetBuildings=false,validator=t=>ManualTarget("messenger",t.Thing)

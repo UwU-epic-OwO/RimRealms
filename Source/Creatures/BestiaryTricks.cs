@@ -160,8 +160,7 @@ public sealed class BestiaryTrickComp : ThingComp
         if(engulfed!=null && GenTicks.TicksGame>=digestAt)Digest();
         if(readyAt>GenTicks.TicksGame || (scan-=delta)>0)return;
         scan=20;
-        var foe=Beast.CurJobDef==JobDefOf.AttackMelee?Beast.CurJob.targetA.Thing as Pawn:null;
-        foe??=Beast.mindState?.enemyTarget as Pawn;
+        var foe=MonsterCombat.AttackTarget(Beast);
         if(foe!=null)Grasp(foe);
     }
 }
