@@ -83,16 +83,19 @@ public sealed partial class GameProbe
                 key+" consumed one supply and preserved the original weapon");
         }
     }
-    static void GuildTransfer(MapPortal portal,Pawn pawn,Action<bool,string> check){
-        var origin=pawn.Map;
+    internal static void AcceptGate(MapPortal portal,System.Collections.Generic.IEnumerable<Pawn> pawns,Action<bool,string> check){
         var dialog=new Dialog_EnterPortal(portal);
         Find.WindowStack.Add(dialog);
         var rows=(System.Collections.Generic.List<TransferableOneWay>)HarmonyLib.AccessTools.Field(
             typeof(Dialog_EnterPortal),"transferables").GetValue(dialog);
-        rows.Single(r=>r.things.Contains(pawn)).AdjustTo(1);
+        foreach(var pawn in pawns)rows.Single(r=>r.things.Contains(pawn)).AdjustTo(1);
         check((bool)HarmonyLib.AccessTools.Method(typeof(Dialog_EnterPortal),"TryAccept").Invoke(dialog,null),
             "Accepted native gate transfer");
         dialog.Close();
+    }
+    static void GuildTransfer(MapPortal portal,Pawn pawn,Action<bool,string> check){
+        var origin=pawn.Map;
+        AcceptGate(portal,new[]{pawn},check);
         check(!pawn.Drafted,"Portal departure can proceed");
         for(int i=0;i<2500 && pawn.Map==origin;i++)Find.TickManager.DoSingleTick();
         check(pawn.Map!=null && pawn.Map!=origin && !portal.LoadInProgress,"Native gate lord and job transferred pawn");

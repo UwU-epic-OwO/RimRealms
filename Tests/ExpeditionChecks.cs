@@ -14,22 +14,37 @@ public sealed partial class FrontierChecks
     // An isolated combat slice. Measure actual combat separately from scripted objective checks.
     void Battle(GuildLedger g,Map map,Pawn scout){
         var r=g.frontier;
+        bool negotiate=GenCommandLine.CommandLineArgPassed("rrnegotiate");
+        bool finish=negotiate || GenCommandLine.CommandLineArgPassed("rrfinish");
+        bool village=finish || GenCommandLine.CommandLineArgPassed("rrvillage");
+        bool loss=GenCommandLine.CommandLineArgPassed("rrportalloss");
+        bool transfer=finish || loss || GenCommandLine.CommandLineArgPassed("rrtransfer");
         bool magic=GenCommandLine.CommandLineArgPassed("rrmagic");
         int seed=GenCommandLine.CommandLineArgPassed("rrsecond")?217:215;
         Rand.PushState(seed);
         try{
             var team=new System.Collections.Generic.List<Pawn>();
             foreach(var role in new[]{PathClass.Fighter,PathClass.Cleric,PathClass.Wizard,PathClass.Wizard}){
-                var ally=GuildCompany.Spawn(map,r.At(map,team.Count-2,10),GuildCompany.Register(),role,r.level,false);
+                var ally=GuildCompany.Spawn(map,village?r.At(map,team.Count%2==0?-1:1,-9-team.Count/2):r.At(map,team.Count-2,10),GuildCompany.Register(),role,r.level,false);
                 ally.SetFaction(Faction.OfPlayer);
                 ally.drafter.Drafted=true;
                 team.Add(ally);
             }
             scout.drafter.Drafted=true;
             g.Refresh();
+            bool Order(FrontierPost post,Pawn pawn){
+                if(!pawn.Spawned || pawn.Downed || !r.Can(post,pawn))return false;
+                var option=post.GetFloatMenuOptions(pawn).LastOrDefault(o=>!o.Disabled);
+                if(option==null)return false;
+                option.action();
+                return pawn.CurJobDef?.defName=="RR_FrontierUse";
+            }
+            var bell=r.posts.FirstOrDefault(t=>t.def.defName=="RR_FrontierVillage");
+            if(village)Check(Order(bell,team[0]),"Village interaction available");
             int Charges(Pawn p)=>Enumerable.Range(1,9).Sum(p.GetComp<OriginComp>().SlotsLeft);
             int Slots()=>team.Sum(Charges);
             foreach(var p in team)p.GetComp<OriginComp>().PrepareFrontierTrial(magic);
+            LogLine("Wizard preparation "+team[2].GetComp<OriginComp>().TrialBook);
             int before=Slots();
             if(magic){
                 team[2].GetComp<OriginComp>().OpenFrontierTrial("flight",team[1],r.At(map,0,13),Check);
@@ -38,10 +53,44 @@ public sealed partial class FrontierChecks
             int Enemies()=>r.guards.Count(p=>p.Spawned && !p.Dead && !p.Downed);
             bool withdraw=GenCommandLine.CommandLineArgPassed("rrwithdraw");
             int elapsed=0,orders=0;
+            var standard=r.posts.FirstOrDefault(t=>t.def.defName=="RR_FrontierStandard");
+            var truce=r.posts.FirstOrDefault(t=>t.def.defName=="RR_FrontierTruce");
+            if(negotiate)Check(truce!=null,"Truce available on this map");
+            var chief=r.guards.First();
+            bool requested=false;
+            var party=team.Append(scout).ToList();
+            var gate=g.missionGate.exit;
+            var home=g.missionGate.Map;
             var exit=g.missionGate.exit.Position;
             var arrived=new System.Collections.Generic.HashSet<Pawn>();
             var timer=System.Diagnostics.Stopwatch.StartNew();
-            for(;elapsed<1800 && Enemies()>0 && team.Any(p=>!p.Dead && !p.Downed);elapsed++){
+            int duration=finish?9000:transfer||village?4200:1800;
+            for(;elapsed<duration;elapsed++){
+                if(g.stage==GuildStage.Failed)break;
+                if(transfer){
+                    if(!party.Any(p=>p.MapHeld==map && !p.Dead) && !gate.LoadInProgress)break;
+                }else if(!team.Any(p=>!p.Dead && !p.Downed) || Enemies()==0)break;
+                if(finish && g.stage==GuildStage.Assault && elapsed%60==0 &&
+                    !party.Any(p=>p.CurJobDef?.defName=="RR_FrontierUse")){
+                    if(!r.Finished(bell))team.Any(p=>Order(bell,p));
+                    else if(negotiate && Order(truce,scout))LogLine($"Parley ordered at {elapsed}");
+                    else if((elapsed>=3600 || negotiate && r.Finished(truce)) && elapsed%300==0 &&
+                        team.Any(p=>Order(standard,p)))LogLine($"Flag ordered at {elapsed}");
+                }
+                if(transfer && !requested && (finish?g.stage==GuildStage.Return:elapsed==120)){
+                    requested=true;
+                    var leaving=party.Where(p=>p.MapHeld==map && !p.Dead).ToList();
+                    if(GenCommandLine.CommandLineArgPassed("rrstretcher")){
+                        team[1].health.AddHediff(HediffDefOf.Anesthetic);
+                        Check(team[1].Downed,"Carry a downed party member");
+                    }
+                    LogLine($"Portal party includes {leaving.Count(p=>p.Downed)} downed");
+                    GameProbe.AcceptGate(gate,leaving,Check);
+                    Check(leaving.Count>0 && leaving.All(p=>!p.Drafted),"Transfer releases draft");
+                    orders=leaving.Count;
+                    if(loss)team[1].Kill(null);
+                }
+                if(elapsed%600==0)LogLine($"At {elapsed} {r.HoldStatus} defenders={Enemies()} party="+string.Join(" ",party.Select(p=>p.Dead?"dead":p.Downed?"down":p.Map==home?"home":p.Position+"/"+p.CurJobDef?.defName)));
                 if(withdraw && elapsed==120){
                     var cells=GenRadial.RadialCellsAround(exit,4,false).Where(cell=>cell.InBounds(map) &&
                         cell.Standable(map) && cell.GetFirstPawn(map)==null).ToList();
@@ -56,10 +105,18 @@ public sealed partial class FrontierChecks
                 }
                 Find.TickManager.DoSingleTick();
                 if(withdraw && elapsed>=120)foreach(var p in team)
-                    if(p.Spawned && !p.Downed && p.Position.InHorDistOf(exit,5))arrived.Add(p);
+                    if(p.Map==map && !p.Downed && p.Position.InHorDistOf(exit,5))arrived.Add(p);
             }
             timer.Stop();
-            int near=team.Count(p=>p.Spawned && !p.Downed && p.Position.InHorDistOf(exit,5));
+            if(negotiate)LogLine($"Truce completed={r.Finished(truce)}");
+            if(transfer){
+                LogLine($"Transfer orders={orders} home={party.Count(p=>p.MapHeld==home)} loading={gate.LoadInProgress} stage={g.stage}");
+                bool returned=party.All(p=>p.Map==home || p.Dead);
+                if(village && !finish)Check(returned && party.Count(p=>p.Dead)==(loss?1:0),"All expected survivors withdrew from the bell");
+                if(returned)Check(!gate.LoadInProgress && g.stage==(finish?GuildStage.Claim:GuildStage.Assault),"Return stage and loading cleared");
+            }
+            LogLine($"Chief standing={!chief.Dead && !chief.Downed} status={r.HoldStatus}");
+            int near=team.Count(p=>p.Map==map && !p.Downed && p.Position.InHorDistOf(exit,5));
             LogLine($"Directed={withdraw} orders={orders} everNear={arrived.Count} endNear={near} msPerTick={timer.Elapsed.TotalMilliseconds/Math.Max(1,elapsed):F2}");
             if(withdraw)Check(orders>0,"Player movement accepted during delegation");
             int loot=(int)map.listerThings.AllThings.Where(t=>t.def.category==ThingCategory.Item).Sum(t=>t.MarketValue*t.stackCount);
@@ -282,8 +339,9 @@ public sealed partial class FrontierChecks
 
 public sealed partial class OriginComp
 {
+    internal string TrialBook=>string.Join(" ",RaidKit(PathClass.Wizard).Where(id=>AvailablePage(SpellLists.Index(id)) && Prepared(id)));
     internal void PrepareFrontierTrial(bool magic){
-        if(Build.Rank(PathClass.Wizard)>0){
+        if(Build.Rank(PathClass.Wizard)>0 && !GenCommandLine.CommandLineArgPassed("rrkit")){
             toLearn=null;
             divineReady=null;
             spells=new SpellState();

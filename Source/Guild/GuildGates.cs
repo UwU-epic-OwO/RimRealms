@@ -34,7 +34,20 @@ public sealed partial class GuildLedger
             LetterDefOf.NeutralEvent,gate);
         return gate;
     }
+    // A pawn killed after accepting the transfer can remain on the native
+    // passenger list forever. A downed pawn is still a valid rescue target.
+    static void ClearDeadPassengers(MapPortal portal){
+        if(portal?.Spawned!=true || !portal.LoadInProgress)return;
+        var rows=portal.leftToLoad;
+        for(int i=rows.Count-1;i>=0;i--){
+            var row=rows[i];
+            if(row.things.Count==1 && row.things[0] is Pawn {Dead:true} pawn)
+                portal.SubtractFromToLoadList(pawn,1);
+        }
+    }
     internal void CheckGates(){
+        ClearDeadPassengers(missionGate?.exit);
+        ClearDeadPassengers(exploreGate?.exit);
         if(exploreGate!=null && (!exploreGate.Spawned || (!exploreGate.PocketMapExists && Now>=delveExpiry))){
             if(exploreGate.Spawned && !exploreGate.LoadInProgress)exploreGate.Retire();
             if(!exploreGate.Spawned)exploreGate=null;

@@ -92,3 +92,20 @@ Run -rrfrontier -rrexpedition -rrwarcouncil -rrbattle with a level 17 fighter, c
 | 217 | Magic and withdraw | 1800 | 0 | 2 | 2 | 1044 | 2.95 |
 
 Four defenders remained standing in every run. Both withdrawal runs accepted four orders. Two pawns came within five cells of the stairs during each run and one stood there at the end. This checks movement only. Crossing the map boundary under fire remains untested. Loose items include party drops. Concurrent game processes limit timing comparisons. Keep pricing unchanged pending longer player-directed trials.
+
+### Phase D follow-up · Readiness and real portal orders
+
+The intermittent Blood Mist result reproduced on Biotech sample 24. The pawn was down, undrafted and unable to automate after the cut. The original failing log did not record posture. Keep the 25-point injury, select actors with adequate pain tolerance and assert readiness after injury. With -rrfrontier -rrbrains -rrmist -rrchinese, Biotech and all DLC each passed 40 delegated and 40 hostile triggers plus the downed non-spending control. No trigger threshold changed.
+
+Use the war council command above without -rrmagic. The four generated heroes start at the selected encounter position. A separate scout starts at the entrance. Return orders use the native portal load list and lord. No pawn is teleported home. Seeds 215 and 217 select party generation, not a deterministic replay of combat.
+
+- With -rrvillage -rrtransfer, order departure at tick 120. All five returned at ticks 330 and 338 respectively. Loading cleared and the contract stayed in Assault for re-entry.
+- With -rrtransfer alone, start in the hall. At 4,200 ticks on seed 215 only the scout was home. Survivors alternated between fleeing and hauling to the portal. One hero died and another was down. Treat this as an interrupted evacuation.
+- With -rrfinish, defend the bell, attempt the standard from tick 3,600 and request departure on Return. Both initial limited-book trials unlocked the standard but neither retrieved it by 9,000 ticks. One hero died and three were down in each. A chief can recover after the objective registers defeat. Clearing every defender is not required.
+- Add -rrkit to keep the generated wizard preparations. Confirm the printed list includes Counterspell and offensive options. One base-game party on seed 215 lost two and had two down. Seed 217 secured the flag twice, with different casualties. An early driver selected walkers only and left one casualty behind. The current driver selects all living members through the vanilla dialog.
+- On a Biotech map with the Iron Tusk faction, use -rrnegotiate -rrneutral -rrkit for the envoy branch. The scout attempts mediation while the team defends the bell. One run reached Claim with all five home in 4,788 ticks, another failed to retrieve the flag. The first run did not record whether the chief fell before mediation finished. Count only an explicit completed truce as a diplomatic win.
+
+### Exit loading after a casualty
+
+Use -rrvillage -rrtransfer with the battle command. The shared test helper selects all living party members in the native portal dialog, including downed pawns. Add -rrportalloss to kill one selected passenger immediately after acceptance. Before the fix the four survivors were home at tick 600 but loading was still active at 4,200. The existing guild gate check now subtracts only individual dead pawn rows on the way out. In the repeat, four survivors were home and loading cleared at tick 505. With -rrstretcher instead, all five including an anesthetized cleric returned at tick 647. The uninjured seed 217 control took 338 ticks. All three remained in Assault. Timing depends on the 600-tick maintenance cycle. Loose cargo, corpse items and downed pawns are outside the cleanup rule. No separate exploration-gate casualty or mixed cargo test yet.
+The base game -rimdndclass -rrguild -rrdispatch regression also passed portal entry, return, single payment and allied backup cooldown checks.

@@ -24,7 +24,10 @@ public sealed partial class OriginComp
         OriginComp Spawn(bool raid,XenotypeDef type,int offset){
             var p=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist,raid?Faction.OfPirates:Faction.OfPlayer,
                 tile:map.Tile,forceGenerateNewPawn:true,fixedBiologicalAge:25,allowPregnant:false,
-                canGeneratePawnRelations:false,forcedXenotype:type));
+                canGeneratePawnRelations:false,forcedXenotype:type,
+                // The torso cut below causes 31.25% pain before modifiers.
+                validatorPostGear:q=>type.defName!="Sanguophage" ||
+                    q.GetStatValue(StatDef.Named("PainShockThreshold"))>.5f));
             p.health.Reset();
             p.equipment.DestroyAllEquipment();
             GenSpawn.Spawn(p,pos+IntVec3.East*offset,map);
@@ -71,6 +74,19 @@ public sealed partial class OriginComp
         }
         foreach(var type in DefDatabase<XenotypeDef>.AllDefs.Where(t=>VanillaLineages.For(t.defName)!=null)){
             var gift=VanillaLineages.For(type.defName);
+            if(type.defName=="Sanguophage"){
+                var patient=Spawn(false,type,0);
+                var foe=Spawn(true,XenotypeDefOf.Baseliner,1);
+                Hurt(patient.Caster);
+                int left=patient.Charges(gift.actionId,patient.FolkUses);
+                patient.Caster.health.AddHediff(HediffDefOf.Anesthetic);
+                patient.TickFolkPowers();
+                check(patient.Caster.Downed && !patient.PersonalFolk(type.defName) &&
+                    patient.Charges(gift.actionId,patient.FolkUses)==left,"Downed pawn saves Blood Mist");
+                patient.Caster.Destroy();foe.Caster.Destroy();
+            }
+            int samples=type.defName=="Sanguophage" && GenCommandLine.CommandLineArgPassed("rrmist")?40:1;
+            for(int sample=0;sample<samples;sample++)
             foreach(bool raid in new[]{false,true}){
                 var c=Spawn(raid,type,0);
                 var opponent=Spawn(!raid,XenotypeDefOf.Baseliner,1);
@@ -80,7 +96,11 @@ public sealed partial class OriginComp
                 if(type.defName is "Dirtmole" or "Impid" or "Starjack")p.pather.StartPath(pos+IntVec3.West*3,PathEndMode.OnCell);
                 check(Math.Abs(c.FolkFactor(gift.statName)-(1+gift.bonus/100d))<.0001,"Passive "+type.defName);
                 int before=c.Charges(gift.actionId,c.FolkUses);
-                if(type.defName=="Sanguophage")log($"Blood mist drafted={p.Drafted} down={p.Downed} awake={p.Awake()} delegated={c.Delegated} canAuto={c.CanAutomate} visible={c.VisibleFoe(9)} wound={WorstWound(p)!=null} ready={c.HeritageReady}");
+                if(type.defName=="Sanguophage"){
+                    check(!p.Downed && p.Awake() && WorstWound(p)!=null && (raid?c.RaiderGiftReady:
+                        p.Drafted && c.Delegated && c.CanAutomate && c.VisibleFoe(9) && c.HeritageReady),
+                        $"Blood mist sample={sample} raid={raid} down={p.Downed} pain={p.health.hediffSet.PainTotal} drafted={p.Drafted}");
+                }
                 if(raid)c.TickHostileAdventurer(1);
                 else{
                     check(c.Actions().Any(a=>a.Id==gift.actionId && a.CanAuto && a.Name==gift.Power),"Tray "+gift.Power);

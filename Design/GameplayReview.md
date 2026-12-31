@@ -167,3 +167,9 @@ Run -rrfrontier -rrpyramid -rrcurve for share endpoints, party width and adjacen
 ### Attack priority and immunity
 
 Run -rimdndclass -rrraids. Reverse the direct attack pool, leave the original Eldritch Knight opener intact, then enable Shield on the same target. Check both controllers select another legal attack without consuming the missile slot. A reserved or banned spell must never become legal because of its priority. Personal Auto keeps its configured order. Repeat -rrfrontier -rrbrains with Biotech and all DLC. For Hussar compare the class stat part before equipping a gun, the actual equipped factor and its rendered explanation at 50% and 75% weapon scaling. Guide maintainers should include the Shield example in delegated combat.
+
+### Injured actors and expedition outcomes
+
+Run -rrfrontier -rrbrains -rrmist with Biotech. A 25-point torso cut can down a generated Sanguophage and cancel drafting at 66.7% health. Verify readiness after injury, preserve the positive charge assertion and check a downed pawn separately. For council runs distinguish a defeated chief, a secured standard, an individual return and a full withdrawal. A successful probe only establishes the assertions in its log.
+
+For a death during loading, repeat the council battle with -rrvillage -rrtransfer -rrportalloss. Verify survivors reach home, the contract remains open and LoadInProgress clears. Substitute -rrstretcher to ensure the portal still transports a living casualty.
