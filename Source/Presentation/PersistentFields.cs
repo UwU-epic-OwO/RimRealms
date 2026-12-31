@@ -89,6 +89,17 @@ public sealed partial class SpellBursts
     [StaticConstructorOnStartup]
     static class GroundInk
     {
+        // The moving highlights never change the actual radius.
+        internal static readonly Material QuietDome=Ink.Bake(new Color(.37f,.72f,.98f),(x,y)=>{
+            float r=Mathf.Sqrt(x*x+y*y);
+            if(r>1)return 0;
+            float edge=Mathf.Clamp01((r-.84f)*6.25f);
+            float rim=Mathf.Clamp01(1-Mathf.Abs(r-.984f)*74f);
+            float band=Mathf.Clamp01(1-Mathf.Abs(r-.928f)*118f);
+            float light=Mathf.Clamp01((-x+y)*.9f-.25f);
+            float gleam=Mathf.Clamp01(1-Mathf.Abs(r-.86f)*21f)*light*light;
+            return .085f+.29f*edge*edge+.59f*rim+.34f*band+.47f*gleam;
+        },384);
         static float Haze(float x,float y)=>.43f*Mathf.Pow(Mathf.Max(0,1-x*x-y*y),2);
         internal static readonly Material Fume=Ink.Bake(new Color(.76f,.96f,.13f),Haze,64),
             Void=Ink.Bake(new Color(.14f,.08f,.26f),Haze,64),
@@ -122,6 +133,18 @@ public sealed partial class SpellBursts
         bool rim=id is "wallFire" or "wallThorns";
         var color=Boundary(id);
         var cells=visual.cells;
+        if(id=="silence"){
+            float diameter=2*frame.Radius+.4f;
+            Stamp(pos,GroundInk.QuietDome,diameter,diameter);
+            foreach(var cell in cells){
+                if(cell.Fogged(map) || cell.InHorDistOf(center,inner))continue;
+                var dot=cell.ToVector3Shifted();
+                dot.y=pos.y;
+                float size=.10f+.055f*Mathf.Sin(phase+cell.x+cell.z);
+                Stamp(dot,Ink.Wisp,size,size);
+            }
+            return;
+        }
         int stride=Mathf.Max(1,cells.Count/(crowded?10:23));
         for(int i=0;i<cells.Count;i++){
             var cell=cells[i];

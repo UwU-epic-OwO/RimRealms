@@ -202,3 +202,7 @@ A fresh siege must have two destructible targets and no wagon timer. A 0.6.2 sie
 ## Expedition pricing
 
 A level-one leader on an expensive industrial body could exceed 250 points. Run -rrfrontier -rrforces -rrmatrix. Check the advertised budget as well as reserved and issued points. A plan that silently raises its own cap does not pass. In a live expedition, verify target identity and ranks before and after a retreat. Never charge a skeleton twice or rebuy bodies with a refund from an unused gear allowance.
+
+### A persistent spell can look like a field but behave like a timed debuff
+
+Silence used to stamp twelve seconds on the enemies present at release. Use `-rrfrontier -rrquiet` on a disposable autostart colony. Verify friendly and hostile speech checks, immediate interruption, thunder immunity, entering and leaving, overlap, expiration and lost concentration. Reload Quiet as autostart with `-rrfrontier -rrquiet -rrquietload` and compare sphere.png while paused. A timed personal silence survives dropping the field. Check the Abjuration and Arcana descriptions when changing either source. Guide owners should show players the stationary circle and how to step outside it.

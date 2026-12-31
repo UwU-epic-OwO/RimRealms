@@ -221,6 +221,8 @@ public sealed partial class OriginComp
                 }
         }
         int shelter=SanctuaryUntil();
+        int quiet=FieldSilenceEnd;
+        if(quiet>PowerTick)result.Grant(D.Thunder,"Silence",true,lines==null?null:Remaining(quiet));
         if(shelter>PowerTick)result.Grant(D.Piercing|BiomeWard(),"Nature's Sanctuary",false,lines==null?null:Remaining(shelter));
         if(AncientsWard)result.Grant(D.Necrotic|D.Psychic|D.Radiant,"Aura of Warding");
         if(HasAura(7,GenieOath))result.Grant(D.Lightning|D.Thunder,"Aura of the Djinni");

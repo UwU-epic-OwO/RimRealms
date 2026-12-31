@@ -2500,7 +2500,7 @@
   <RRText_Only_the_strongest_eligible_f0cefb38b>Only the strongest eligible guard responds. Uses the shared 6-second reaction.</RRText_Only_the_strongest_eligible_f0cefb38b>
   <RRText_Only_this_level_is_42d447286>Only this level is permanent</RRText_Only_this_level_is_42d447286>
   <RRText_Only_while_moving_82b9d66ba>Only while moving.</RRText_Only_while_moving_82b9d66ba>
-  <RRText_Only_while_the_target_65a754d71>Only while the target casts a verbal spell.</RRText_Only_while_the_target_65a754d71>
+  <RRText_Only_while_the_target_65a754d71>Only against verbal casting while free to concentrate and outside the sphere.</RRText_Only_while_the_target_65a754d71>
   <RRText_Only_while_wounded_ecc980b8d>Only while wounded.</RRText_Only_while_wounded_ecc980b8d>
   <RRText_Open_cf9b77061>Open</RRText_Open_cf9b77061>
   <RRText_Open_Hand_Technique_41bc9628a>Open Hand Technique</RRText_Open_Hand_Technique_41bc9628a>
@@ -3985,7 +3985,7 @@
   <RRText_You_call_an_ally_3835f475e>You call an ally back to life, however long ago they died. Even a skeleton suffices. Missing natural parts regrow without disturbing implants.</RRText_You_call_an_ally_3835f475e>
   <RRText_You_call_forth_a_86a90fe34>You call forth a spectral weapon. Each second it strikes the nearest enemy within 8 cells of you for 16 force damage.</RRText_You_call_forth_a_86a90fe34>
   <RRText_You_call_up_a_e71fd6065>You call up a ring of thorns. Every 2 seconds, creatures on its outer rim take 36 slashing damage. A failed save also briefly roots them.</RRText_You_call_up_a_e71fd6065>
-  <RRText_You_can_cast_Shield_59911afca>You can cast Shield in magical silence. Doing so ends the silence on you.</RRText_You_can_cast_Shield_59911afca>
+  <RRText_You_can_cast_Shield_59911afca>You can cast Shield while silenced. It clears personal silence but leaves silence spheres intact.</RRText_You_can_cast_Shield_59911afca>
   <RRText_You_can_confirm_once_ab396099a>You can confirm once. Cancel keeps your scores and any roll you’ve seen.</RRText_You_can_confirm_once_ab396099a>
   <RRText_You_can_make_an_5ef85b72b>For 6 seconds, move and work twice as fast. Halve melee recovery. Aim and ranged recovery take up to 50% less time depending on weapon type. Does not interrupt an action already in progress.</RRText_You_can_make_an_5ef85b72b>
   <RRText_You_cannot_assume_that_87aa276d5>You cannot assume that form now.</RRText_You_cannot_assume_that_87aa276d5>
@@ -4048,7 +4048,7 @@
   <RRText_You_shape_ice_into_54a7297dc>You shape ice into an apprentice with your current skill levels. It can cook, build, craft, research and tend wounds. While drafted, it lashes a foe within 14 cells every 6 seconds for 12 psychic damage. On a failed DC 15 Wisdom save, the foe is stunned for 2 seconds. It copies your prepared single-target attack spells through rank 3 that need no concentration or materials, along with enabled Sneak Attack and Radiant Strike. It has six spell points for its lifetime. Each cast costs its rank. Cantrips are free.</RRText_You_shape_ice_into_54a7297dc>
   <RRText_You_staunch_the_bleeding_2ee2808e3>You staunch the bleeding of a creature you can see. Each bleeding wound receives care, but the wounds still need time to heal.</RRText_You_staunch_the_bleeding_2ee2808e3>
   <RRText_You_steady_your_next_8dfba466c>Your next weapon attack within 10 seconds gains +8 accuracy, rising to +10 at Fighter level 10 and +12 at level 18. Relentless grants +6 instead.</RRText_You_steady_your_next_8dfba466c>
-  <RRText_You_steal_the_voices_6737bbb52>Choose a creature or a point on the ground. The chosen creature and enemies within 4 cells are silenced. Spells that require speech are interrupted and cannot be cast while the silence lasts.</RRText_You_steal_the_voices_6737bbb52>
+  <RRText_You_steal_the_voices_6737bbb52>Maintain a fixed sphere for 12 seconds with concentration. Within 4 cells of the impact point, everyone including allies and the caster is immune to thunder damage and cannot start or finish verbal spells. Leave the sphere to escape its effect.</RRText_You_steal_the_voices_6737bbb52>
   <RRText_You_still_a_humanlike_998dc3dbf>You still a humanlike foe’s hostility. It stands idle until it takes damage or the charm ends. Its allegiance remains unchanged.</RRText_You_still_a_humanlike_998dc3dbf>
   <RRText_You_summon_a_whirlwind_dd634b960>You summon a whirlwind of blades at a point you can see. Each creature in the area takes 32 cutting damage when the blades appear and every second thereafter.</RRText_You_summon_a_whirlwind_dd634b960>
   <RRText_You_surround_allies_within_f1edfcfb4>You surround allies within 9 cells of your chosen ally with holy light. Each takes half damage from external attacks, even after leaving the area.</RRText_You_surround_allies_within_f1edfcfb4>
@@ -4406,7 +4406,7 @@
   <RRText_Arcane_Abjuration_6d0ebc4d2>Arcane Abjuration</RRText_Arcane_Abjuration_6d0ebc4d2>
   <RRText_Spend_1_Channel_Divinity_401347428>Spend 1 Channel Divinity to silence a visible enemy within 12 cells for 6s. Summons and otherworldly creatures are also stunned for 3s. Wisdom negates both effects.</RRText_Spend_1_Channel_Divinity_401347428>
   <RRText_Unbinding_Word_40eea8c9a>Unbinding Word</RRText_Unbinding_Word_40eea8c9a>
-  <RRText_Arcane_Abjuration_works__1c591ce1a>Arcane Abjuration works while silenced and clears silence from you and visible classed allies within 6 cells, even on a successful save.</RRText_Arcane_Abjuration_works__1c591ce1a>
+  <RRText_Arcane_Abjuration_works__1c591ce1a>Arcane Abjuration works while silenced. Even on a successful save it clears personal silence from you and visible classed allies within 6 cells. Silence spheres remain.</RRText_Arcane_Abjuration_works__1c591ce1a>
   <RRText_Arcane_Mastery_b9cc3fc8e>Arcane Mastery</RRText_Arcane_Mastery_b9cc3fc8e>
   <RRText_Choose_one_Wizard_spell__eb67f63ae>Choose one Wizard spell of each rank from 6 through 9. They are always prepared as Cleric spells. Arcane Abjuration also deals 24 radiant damage, halved on a successful save.</RRText_Choose_one_Wizard_spell__eb67f63ae>
   <RRText_Lunar_Repertoire_5b5fd0184>Lunar Repertoire</RRText_Lunar_Repertoire_5b5fd0184>

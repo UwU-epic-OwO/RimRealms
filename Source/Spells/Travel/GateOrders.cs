@@ -9,6 +9,7 @@ public sealed partial class OriginComp
 {
     void ClearFocusField(){
         var field=focusField;
+        if(field?.id=="silence")Caster.Map?.GetComponent<SilenceFields>().Forget(this);
         focusField=null;
         if(field?.id!="gate")return;
         if(Caster.Spawned && field.entrance?.Spawned==true && field.exit?.Spawned==true)

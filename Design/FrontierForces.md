@@ -50,3 +50,57 @@ The controlled test uses eight level-ten colonists with Delegate enabled, ordina
 The dark cult and dragon cult won all three open-field fights. Mercenaries lost all three without taking a single hero out of action at the end. Test cover, engagement distance, caster concentration and a commander's survival separately before changing general prices. The 250-point fallback was added after the open-field runs and cannot trigger at 2,400 points in these rosters. The final matrix includes that fix.
 
 Actual contract checks included a 4,200 point council with four defenders and unchanged neutral goodwill, a 2,400 point dragon cult without Biotech with fifteen defenders, and a 2,000 point greenskin muster with fifteen defenders and a withdrawal, save and return. The actual mission may force a specific leader or supplier. The comparison uses the unmodified organization templates, so its ranges do not bind every world or technology.
+
+## F4-D diagnostics
+
+All formation and ban experiments run only in the smoke assembly. Production pricing, formation and offensive spell damage remain unchanged. The separate Silence correction affects both sides. Use a fresh copy of the same disposable colony per run with `-rrfrontier -rrforces -rrtrace -rrcult`. Put the seed, optionally followed by space-separated enemy spell IDs, in `trial.txt` under the save-data root. Use directories named `D4base705`, `D4fireball705` etc. Run `python Tests/ForceReport.py Tests/Profile/Frontier` to check the pairs and write Trials, Effects and Roles CSVs.
+
+Use seeds 705–710 and the same party and field as above. The five single-spell exclusions apply **after** issuing equipment. Matching UNIT and ROSTER records check that each exclusion retains the same unit types, roles, levels, xenotypes, primary weapons and points. Check the observed releases for forbidden spells. Other choices and the random stream can diverge after the intervention. The enemy can substitute another attack. The one-wizard variant (`-rronewizard`) keeps the opening three specialists, fills later wizard slots with fighters and runs the regular planner again.
+
+Count positive damage results from original enemies to original heroes. This measures damage dealt before subtracting any later healing. It excludes friendly fire and unassigned sources. Track direct spell effects inside ApplySpellDamage. Keep other hits under their damage type, including projectiles and continuing flame damage that cannot reliably be linked to a single spell. Successful ResolveSpell calls include releases that miss, meet protection or lose to a save. Individual projectiles and multiple targets can yield several hits per release. A DOWN followed by UP records a recovery. The 20-second column uses the final count if combat ended early.
+
+### Six baseline fights
+
+| Effect | Releases | Damage | First 10 seconds |
+| --- | ---: | ---: | ---: |
+| Magic Missile | 36 | 834.3 | 588.6 |
+| Eldritch Blast | 93 | 700.3 | 183.0 |
+| Ray of Frost | 62 | 672.3 | 110.0 |
+| Fireball | 11 | 644.9 | 552.4 |
+| Acid Arrow | 18 | 356.6 | 232.8 |
+
+Three wizards account for 3,134.9 of 5,030.3 attributed damage, including 1,620.3 of 2,191.3 in the opening ten seconds. The two junior wizards contribute 591.5 of the 834.3 Magic Missile damage. The senior wizard alone casts Fireball. Wizard training already costs 1.6 times the normal rate. The additional 15% premium for overlapping Fireball-capable casters does not apply when only one wizard qualifies. Adjusting that premium alone would leave these six forces unchanged.
+
+
+### Player counterplay
+
+Prepare Silence on both clerics before drafting with `-rrsilence`. Test Delegate alone, then add `-rropening` for one manual ground order and `-rrboth` for two. Both clerics stay delegated after the opening and may cast again. The party pays slots and uses normal range, warmup and reactions. Aim at (6, −3) and (6, 4) relative to the field center. These reachable, fixed points do not guarantee coverage of every wizard.
+
+The old spell applied a personal 720-tick timer only to targets at release. Reproduce that control only on the old build. The current spell anchors the sphere at impact, includes friends, requires concentration and grants thunder immunity to occupants. The cap stays at 720 ticks to isolate the change in mechanics. The trace counts occupants at each release and immediate interrupted casts. It does not count subsequent entries as new applications.
+
+| Scenario | Party wins / losses / timeouts | Mean size | Mean issued | Seconds | Party up at 20s | Incoming by 10s | Party up at end |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Base | 0 / 6 / 0 | 15.7 | 2353.7 | 31.5 | 4.2 | 365.2 | 0.0 |
+| No Fireball | 1 / 5 / 0 | 15.7 | 2353.7 | 50.8 | 5.2 | 318.1 | 0.3 |
+| No Magic Missile | 1 / 5 / 0 | 15.7 | 2353.7 | 32.4 | 4.7 | 314.3 | 1.2 |
+| No Ray of Frost | 1 / 5 / 0 | 15.7 | 2353.7 | 37.7 | 4.7 | 359.7 | 1.0 |
+| No Eldritch Blast | 0 / 6 / 0 | 15.7 | 2353.7 | 38.5 | 4.8 | 352.4 | 0.0 |
+| No Hold Person | 0 / 6 / 0 | 15.7 | 2353.7 | 27.8 | 3.3 | 385.0 | 0.0 |
+| One wizard | 2 / 4 / 0 | 16.2 | 2357.3 | 44.8 | 5.5 | 260.3 | 1.8 |
+| Old delegated | 0 / 6 / 0 | 15.7 | 2353.7 | 32.8 | 4.7 | 365.2 | 0.0 |
+| Old single opener | 5 / 1 / 0 | 15.7 | 2353.7 | 44.5 | 8.0 | 212.7 | 5.7 |
+| Old two openers | 6 / 0 / 0 | 15.7 | 2353.7 | 34.3 | 7.8 | 157.8 | 6.7 |
+| Sphere delegated | 0 / 6 / 0 | 15.7 | 2353.7 | 30.9 | 4.7 | 365.2 | 0.0 |
+| Sphere single opener | 2 / 4 / 0 | 15.7 | 2353.7 | 49.2 | 6.7 | 213.9 | 1.7 |
+| Sphere two openers | 0 / 5 / 1 | 15.7 | 2353.7 | 49.4 | 6.0 | 231.9 | 0.3 |
+| Council guards | 0 / 2 / 1 | 23.7 | 4037.3 | 51.0 | 1.7 | 338.8 | 0.3 |
+| Dragon guards | 3 / 0 / 0 | 12.3 | 2292.9 | 55.1 | 6.7 | 110.4 | 6.0 |
+| Hunters at cover | 1 / 0 / 2 | 9.3 | 2317.6 | 96.7 | 8.0 | 41.4 | 5.0 |
+| Mercenaries at cover | 2 / 0 / 1 | 8.7 | 2337.2 | 93.2 | 8.0 | 11.5 | 7.0 |
+
+The last four scenarios use seeds 705–707 with individual defense lords (`-rrguard`). Council uses `-rrcouncil` to select an orc commander and ceiling 18 at 4,200 points. The other three use 2,400 points. Hunters and mercenaries also use `-rrfar -rrcover` for an eight-cell setback and steel barricades. These scenarios group deployment changes, so they cannot isolate the effect of cover. The commander stayed up in all three council trials. The skywyrm fell at 69.15, 22.22 and 55.45 seconds. These are flat-field trials without manual focus fire or terrain from the actual sites. One additional unmodified seed 705 replay confirmed the party setup after adding spell preparation controls and is excluded from the table.
+### Interpretation
+
+Removing Fireball or Magic Missile reduced opening damage in all six pairs. Both interventions won only seed 706. Six observations per arm cannot separate a general balance issue from this party's particular weaknesses. The single-wizard formation reduced opening damage by 29% while preserving a similar total bill. Keep that as a candidate for a local roster change. Do not infer a global spell multiplier from this sample.
+
+With the corrected field, a single ordered opener reduced mean incoming damage through ten seconds by 41%. In two of the four losses only one opponent remained standing. Delegation alone released Silence in five runs, first at 12.63–22.88 seconds, and missed the opening in every run. Dual simultaneous orders did not improve the outcome in this formation. Try an earlier safe ground aim against clustered casters and a staggered follow-up before increasing the budget or reducing spell power. Check allied coverage and preserve existing concentration. No automatic opening rule is enabled by this experiment.

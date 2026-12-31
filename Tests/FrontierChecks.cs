@@ -21,7 +21,11 @@ public sealed partial class FrontierChecks : GameComponent
         try{
             bool portraitsMode=GenCommandLine.CommandLineArgPassed("rrportraits");
             bool strikes=GenCommandLine.CommandLineArgPassed("rrstrikes");
-            if(GenCommandLine.CommandLineArgPassed("rrforces")){
+            if(GenCommandLine.CommandLineArgPassed("rrquiet")){
+                if(frame==6)Find.CurrentMap.mapPawns.FreeColonistsSpawned.First().GetComp<OriginComp>()
+                    .CheckSilenceArea(GenCommandLine.CommandLineArgPassed("rrquietload"),Check);
+                if(frame==14)ScreenCapture.CaptureScreenshot(Path.Combine(Dir,"sphere.png"));
+            }else if(GenCommandLine.CommandLineArgPassed("rrforces")){
                 if(frame==10)Find.CurrentMap.mapPawns.FreeColonistsSpawned.First().GetComp<OriginComp>().ForceChecks(LogLine);
             }else if(strikes)StrikeTest();
             else if(portraitsMode)PortraitCheck();

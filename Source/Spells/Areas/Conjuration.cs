@@ -46,7 +46,7 @@ public sealed partial class OriginComp
         "controlWater"=>9,"waterBreathing"=>6,"moveEarth" or "purifyFood"=>3,
         _ when ZoneSpell(id)=>ZoneRadius(id),
         _ when UtilityGround(id)=>UtilityData.Book[id].radius,
-        "thunderwave" or "fireball"=>4f,"iceStorm"=>5f,"shatter"=>2.5f,_=>ConjuredFieldRadius(id)
+        "silence"=>PrayerRadius(id),"thunderwave" or "fireball"=>4f,"iceStorm"=>5f,"shatter"=>2.5f,_=>ConjuredFieldRadius(id)
     };
     static float ConjuredFieldRadius(string id)=>id switch{
         "fog"=>3.5f,"grease"=>2.5f,"web" or "tentacles"=>3.5f,"daggers"=>1.5f,"cloudkill"=>4.5f,_=>0
@@ -272,6 +272,7 @@ public sealed partial class OriginComp
         }
     }
     void Pulse(SpellField f){
+        if(f.id=="silence")return;
         var map=Caster.Map;
         if(f.id=="gate"){EnsurePortals(f,map);return;}
         if(f.id=="cloudkill" && PowerTick>=f.nextMove){

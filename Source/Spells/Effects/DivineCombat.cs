@@ -12,9 +12,12 @@ public sealed partial class OriginComp
     int spiritDC,bladeDC;
     int spiritsLeft, bladesLeft, weaponLeft;
     System.Collections.Generic.Dictionary<int,int> spiritSaves,bladeSaves;
-    internal bool Silenced => silenceEnd > PowerTick;
+    internal bool Silenced => SilenceUntil > PowerTick;
     void ApplySilence(int ticks){
         silenceEnd=Math.Max(silenceEnd,PowerTick+ticks);
+        InterruptSpeech();
+    }
+    void InterruptSpeech(){
         if(CastingSpell && SilenceBlocks(spells.cast))CancelCast();
         if(echoCast!=null && SilenceBlocks(echoCast))CancelEcho();
     }
@@ -192,7 +195,8 @@ public sealed partial class OriginComp
         var area=AreaRule.For(id)?.Resolve(map,center);
         if(area!=null)area.Impact(map,Caster);
         else if(selected==null)CombatFeedback.Play(BattleCue.Grace,center.ToVector3Shifted(),map,true);
-        if(id!="silence" && TrainingDummy.OnRange(Caster,map)){
+        if(id=="silence")return StartSilence(center);
+        if(TrainingDummy.OnRange(Caster,map)){
             foreach(var cell in area?.Cells??SpellGeometry.Disc(map,center,radius,policy:CellPolicy.VisibleField)){
                 if(cell.GetEdifice(map) is not TrainingDummy d || !d.Simulates(Caster))continue;
                 int amount=AreaPrayerPower(id);
@@ -205,18 +209,11 @@ public sealed partial class OriginComp
             (area?.Contains(p.Position) ?? (center.InHorDistOf(p.Position,radius) && FieldReaches(center,p.Position,map))))
             .OrderBy(p=>p.Position.DistanceToSquared(center)).ToArray();
         foreach(var enemy in victims){
-            if(id=="silence"){
-                var c=enemy.GetComp<OriginComp>();
-                if(c==null)continue;
-                c.ApplySilence(720);
-                MoteMaker.ThrowText(enemy.DrawPos,enemy.Map,DisplayText.Get("Silenced"));
-            }else{
-                bool saved=SpellSaved(id,enemy);
-                if(id=="sun" && !saved && !enemy.Downed)enemy.stances.stunner.StunFor(180,Caster);
-                int amount=AreaPrayerPower(id);
-                int dealt=SaveDamage(enemy,SaveAbility(id),amount,saved);
-                if(dealt>0)PrayerHit(enemy,id,id=="strike"?DamageDefOf.Burn:RadiantDamage,dealt,allowDowned:ManualAllowsDowned(enemy));
-            }
+            bool saved=SpellSaved(id,enemy);
+            if(id=="sun" && !saved && !enemy.Downed)enemy.stances.stunner.StunFor(180,Caster);
+            int amount=AreaPrayerPower(id);
+            int dealt=SaveDamage(enemy,SaveAbility(id),amount,saved);
+            if(dealt>0)PrayerHit(enemy,id,id=="strike"?DamageDefOf.Burn:RadiantDamage,dealt,allowDowned:ManualAllowsDowned(enemy));
         }
         return true;
     }

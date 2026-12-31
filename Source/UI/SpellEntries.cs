@@ -19,7 +19,7 @@ public sealed partial class OriginComp
         return "RR_SpellDamageRanks".Translate().ToString()+"\n"+string.Join("   ·   ",values);
     }
 
-    static bool Concentration(string id)=>ZoneConcentration(id) || StrikeSpell(id) && StrikeConcentration(id) || BoonSpell(id) && BoonConcentration(id) || ControlSpell(id) && ControlConcentration(id) || FormSpell(id) || id is "magicJar" or "fog" or "gate" or "hold" or "haste" or "web" or "daggers" or "tentacles" or "cloudkill";
+    static bool Concentration(string id)=>ZoneConcentration(id) || StrikeSpell(id) && StrikeConcentration(id) || BoonSpell(id) && BoonConcentration(id) || ControlSpell(id) && ControlConcentration(id) || FormSpell(id) || id is "silence" or "magicJar" or "fog" or "gate" or "hold" or "haste" or "web" or "daggers" or "tentacles" or "cloudkill";
     string Duration(string id)=>Sustain(id)?"Until dismissed or lost":id switch{
         "weather"=>"8 colony hours","fabricate"=>"One bill within a day",
         "createUndead"=>"3 colony days","stopTime"=>"12 seconds",

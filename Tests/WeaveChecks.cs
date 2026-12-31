@@ -234,18 +234,21 @@ public sealed partial class OriginComp
         spells.boltReady=0;
         check(BeginSpell("bolt",0,enemy),"Verbal spell starts outside Silence");
         check(source.ResolvePrayerArea("silence",Caster.Position) && !source.Silenced && Silenced &&
-            !CastingSpell && !Released && silenceEnd==PowerTick+720,"Ground Silence interrupts the enemy without cooldown");
+            !CastingSpell && !Released && SilenceUntil==PowerTick+720,"Ground Silence interrupts the enemy without cooldown");
         check(!BeginSpell("bolt",0,enemy) && !BeginSpell("bolt",0,enemy,true) && !OrderCast("bolt",0,enemy) &&
             ComponentProblem("word")!=null && ComponentProblem("fireball")!=null && ComponentProblem("shield")!=null,
             "Silence blocks manual, automatic and ordered verbal spells, ground spells and Shield");
         check(ComponentProblem("iceKnife")==null && ComponentProblem("magicalSilence")==null,
             "Silence permits somatic-only spells");
-        silenceEnd=PowerTick;
+        source.focusField.end=PowerTick;
         check(BeginSpell("bolt",0,enemy),"Casting resumes at expiry");
         check(source.ResolveCombatPrayer("silence",Caster) && !CastingSpell && Silenced && !Released,
             "Targeted Silence interrupts the enemy without cooldown");
         ApplySilence(360);
-        check(silenceEnd==PowerTick+720,"A shorter second silence keeps the longer duration");
+        check(SilenceUntil==PowerTick+720,"A shorter second silence keeps the longer duration");
+        source.EndConcentration();
+        check(Silenced && SilenceUntil==PowerTick+360,"Independent timed silence remains");
+        silenceEnd=0;
         var near=GenAdj.CellsAdjacent8Way(Caster).First(c=>CallAim("simulacrum",c) && GenSight.LineOfSight(c,cell,map,true));
         CastCall("simulacrum",near,7);
         var copy=Spirit("simulacrum");

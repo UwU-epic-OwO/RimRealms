@@ -34,7 +34,7 @@ public sealed partial class OriginComp
         if(BlockedByConfusion)return "Befuddled";
         if(FormBlocksCasting)return "This form cannot cast spells.";
         if(MentalCast(id))return null;
-        if(Silenced && SilenceBlocks(id))return "Silenced · "+Remaining(silenceEnd);
+        if(Silenced && SilenceBlocks(id))return "Silenced · "+Remaining(SilenceUntil);
         if(BorrowedHands)return null;
         if(NeedsVoice(id) && Caster.health.capacities.GetLevel(PawnCapacityDefOf.Talking)<ComponentMinimum)
             return "Verbal · requires 25% Talking";

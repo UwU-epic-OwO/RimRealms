@@ -70,6 +70,7 @@ public sealed partial class OriginComp
         if(lockedDoor!=null)map.GetComponent<DoorSeals>().Forget(this);
         ClearHalo();
         // A short airborne transfer stays on this map. It is not a departure.
+        if(focusField?.id=="silence")map.GetComponent<SilenceFields>().Forget(this);
         if(launchingLeap){base.PostDeSpawn(map,mode);return;}
         OrderSpells(null);
         ClearConditions();

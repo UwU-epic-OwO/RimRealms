@@ -266,6 +266,7 @@ public sealed partial class OriginComp
         base.PostSpawnSetup(respawningAfterLoad);
         FitOnArrival(respawningAfterLoad);
         TrackDouble();
+        RegisterSilence();
         if(!respawningAfterLoad && SetupControls.BodyHealth)SyncBody();
         if(lockedDoor!=null)Caster.Map.GetComponent<DoorSeals>().Track(this);
         RegisterShelter();

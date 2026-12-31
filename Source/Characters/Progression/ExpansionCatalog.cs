@@ -49,7 +49,7 @@ public static partial class ClassCatalog
         TypedSub(C.Cleric, "Grave", 17, "Keeper of Souls", "Path to the Grave also heals up to 17 injury points on the most severely wounded visible ally within 12 cells.");
         TypedSub(C.Cleric, "Arcana", 3, "Arcana Domain Spells", "Your Cleric spellbook adds Mage Hand, Shield, Mirror Image, Haste, Dimension Door and Steel Wind Strike as their ranks unlock.");
         TypedSub(C.Cleric, "Arcana", 3, "Arcane Abjuration", "Spend 1 Channel Divinity to silence a visible enemy within 12 cells for 6s. Summons and otherworldly creatures are also stunned for 3s. Wisdom negates both effects.");
-        TypedSub(C.Cleric, "Arcana", 6, "Unbinding Word", "Arcane Abjuration works while silenced and clears silence from you and visible classed allies within 6 cells, even on a successful save.");
+        TypedSub(C.Cleric, "Arcana", 6, "Unbinding Word", "Arcane Abjuration works while silenced. Even on a successful save it clears personal silence from you and visible classed allies within 6 cells. Silence spheres remain.");
         TypedSub(C.Cleric, "Arcana", 17, "Arcane Mastery", "Choose one Wizard spell of each rank from 6 through 9. They are always prepared as Cleric spells. Arcane Abjuration also deals 24 radiant damage, halved on a successful save.");
     }
     static void ExpansionMartial(){

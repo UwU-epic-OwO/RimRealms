@@ -110,7 +110,7 @@ public sealed partial class OriginComp
         if(freeStepEnd>PowerTick)parts.Timed("Free Misty Step",freeStepEnd);
         if(hexEnd>PowerTick && mindLink!=null)parts.Timed("Awakened Mind · "+mindLink.LabelShort,hexEnd);
         if(PoisonWard)parts.Timed("Protection from Poison",poisonWardEnd);
-        if(Silenced)parts.Timed("Silence",silenceEnd);
+        if(Silenced)parts.Timed("Silence",SilenceUntil);
         if(imagesEnd>PowerTick)parts.Timed($"Mirror Image ×{images}",imagesEnd);
         if(spiritsLeft>0)parts.Timed("Spirit Guardians",PowerTick+spiritsLeft);
         if(bladesLeft>0)parts.Timed("Blade Barrier",PowerTick+bladesLeft);

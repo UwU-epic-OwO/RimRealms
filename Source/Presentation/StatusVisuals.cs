@@ -109,7 +109,7 @@ public sealed partial class OriginComp
                 Stamp(pos,StatusInk.Wisp,1.22f,.85f,20f*Mathf.Sin(a));
             }
         }
-        if((imagesEnd|guideEnd|silenceEnd|spiritsLeft|bladesLeft|weaponLeft|deathEnd|holyEnd|regenerationTicks)!=0 ||
+        if((imagesEnd|guideEnd|SilenceUntil|spiritsLeft|bladesLeft|weaponLeft|deathEnd|holyEnd|regenerationTicks)!=0 ||
             spells?.body!=null)DrawPrayers();
         if(((rootEnd|gripEnd|proneEnd)!=0 || Caster.MentalState is CombatMind) && ShowMotion)
             DrawControl();

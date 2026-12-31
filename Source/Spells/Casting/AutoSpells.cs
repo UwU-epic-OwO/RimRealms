@@ -49,7 +49,7 @@ public sealed partial class OriginComp
         };
         return range+" "+(id switch {
             "hold"=>"Unstunned humanoid. Keeps existing concentration.",
-            "silence"=>"Only while the target casts a verbal spell.",
+            "silence"=>"Only against verbal casting while free to concentrate and outside the sphere.",
             "enfeeble"=>"Only against adjacent melee threats.",
             "flare" or "sun"=>"Requires at least two enemies in the area.",
             "drain"=>"Only while wounded.",
@@ -82,7 +82,7 @@ public sealed partial class OriginComp
         var foe=p.GetComp<OriginComp>();
         return id switch {
             "hold"=>FocusFree && CanDisable(p) && !RaidReserved(p,id),
-            "silence"=>foe?.CastingSpell==true && !foe.Silenced &&
+            "silence"=>FocusFree && !InSilence(Caster.Map,p.Position,Caster.Position) && foe?.CastingSpell==true && !foe.Silenced &&
                 foe.SilenceBlocks(foe.spells.cast),
             "enfeeble"=>p.Position.AdjacentTo8WayOrInside(Caster.Position) && !p.stances.stunner.Stunned &&
                 p.equipment?.Primary?.def.IsRangedWeapon!=true,

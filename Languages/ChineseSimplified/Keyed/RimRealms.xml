@@ -2499,7 +2499,7 @@
   <RRText_Only_the_strongest_eligible_f0cefb38b>只有最强的合格守卫会响应。使用共享的 6 秒反应。</RRText_Only_the_strongest_eligible_f0cefb38b>
   <RRText_Only_this_level_is_42d447286>仅确认本级选择</RRText_Only_this_level_is_42d447286>
   <RRText_Only_while_moving_82b9d66ba>仅移动时可用。</RRText_Only_while_moving_82b9d66ba>
-  <RRText_Only_while_the_target_65a754d71>仅在目标施放带言语成分的法术时。</RRText_Only_while_the_target_65a754d71>
+  <RRText_Only_while_the_target_65a754d71>仅在目标进行言语施法、自己未维持专注且位于范围外时使用。</RRText_Only_while_the_target_65a754d71>
   <RRText_Only_while_wounded_ecc980b8d>仅受伤时。</RRText_Only_while_wounded_ecc980b8d>
   <RRText_Open_cf9b77061>打开</RRText_Open_cf9b77061>
   <RRText_Open_Hand_Technique_41bc9628a>开掌技巧</RRText_Open_Hand_Technique_41bc9628a>
@@ -3984,7 +3984,7 @@
   <RRText_You_call_an_ally_3835f475e>无论盟友死去多久，你都能将其唤回人世。即使只剩一具骷髅也可以。缺失的天然部位会再生，且不会干扰植入物。</RRText_You_call_an_ally_3835f475e>
   <RRText_You_call_forth_a_86a90fe34>你唤出一把灵体武器。它每秒攻击你8格内最近的敌人，造成16点力场伤害。</RRText_You_call_forth_a_86a90fe34>
   <RRText_You_call_up_a_e71fd6065>你唤起一圈荆棘。每2秒，其外缘上的生物受到36点挥砍伤害。豁免检定失败还会短暂缠住它们。</RRText_You_call_up_a_e71fd6065>
-  <RRText_You_can_cast_Shield_59911afca>你可以在魔法沉默中施放护盾术，但这会结束你身上的沉默。</RRText_You_can_cast_Shield_59911afca>
+  <RRText_You_can_cast_Shield_59911afca>沉默时也能施放护盾术，并解除自身的限时沉默。沉默球内的区域效果仍然有效。</RRText_You_can_cast_Shield_59911afca>
   <RRText_You_can_confirm_once_ab396099a>只能确认一次。取消会保留你的属性值和已看到的掷骰结果。</RRText_You_can_confirm_once_ab396099a>
   <RRText_You_can_make_an_5ef85b72b>6秒内移动与工作速度翻倍，近战攻击间隔减半。瞄准时间和远程攻击间隔按武器类型最多缩短50%。不会打断正在进行的动作。</RRText_You_can_make_an_5ef85b72b>
   <RRText_You_cannot_assume_that_87aa276d5>你现在无法变成该形态。</RRText_You_cannot_assume_that_87aa276d5>
@@ -4047,7 +4047,7 @@
   <RRText_You_shape_ice_into_54a7297dc>你以当前技能等级将冰塑造成一名学徒。它能烹饪、建造、制作、研究和治疗伤口。被征召时，它每6秒鞭笞14格内的一个敌人，造成12点心灵伤害。若目标DC 15感知豁免检定失败，则被震慑2秒。它复制你已准备的3环及以下、无需专注或材料成分的单体攻击法术，以及已启用的偷袭和光耀打击。它在存续期间拥有6点法术点。每次施法消耗等同于其环阶的法术点。戏法免费。</RRText_You_shape_ice_into_54a7297dc>
   <RRText_You_staunch_the_bleeding_2ee2808e3>你止住你能看见的一个生物的流血。每处流血伤口都得到处理，但伤口仍需时间愈合。</RRText_You_staunch_the_bleeding_2ee2808e3>
   <RRText_You_steady_your_next_8dfba466c>你在10秒内的下一次武器攻击获得+8精准度，战士10级时升至+10，18级时升至+12。若使用“无情”，则改为+6。</RRText_You_steady_your_next_8dfba466c>
-  <RRText_You_steal_the_voices_6737bbb52>选择一个生物或一处地面。选中的生物和4格内的敌人陷入沉默。需要言语的法术会被打断，且在沉默期间无法施放。</RRText_You_steal_the_voices_6737bbb52>
+  <RRText_You_steal_the_voices_6737bbb52>在目标落点形成半径4格的固定沉默球，专注维持12秒。区域内所有人（包括友军和施法者）免疫雷鸣伤害，言语施法会被打断且无法开始。走出范围即可摆脱此效果。</RRText_You_steal_the_voices_6737bbb52>
   <RRText_You_still_a_humanlike_998dc3dbf>你平息一名类人敌人的敌意。它原地待命，直到受到伤害或魅惑结束。其阵营归属不变。</RRText_You_still_a_humanlike_998dc3dbf>
   <RRText_You_summon_a_whirlwind_dd634b960>你在一个可见位置召出刀刃旋风。区域内的每个生物在刀刃出现时及其后每秒受到 32 点挥砍伤害。</RRText_You_summon_a_whirlwind_dd634b960>
   <RRText_You_surround_allies_within_f1edfcfb4>你以圣光环绕所选盟友9格内的盟友。每名盟友受到的外部攻击伤害减半，即使离开该区域也是如此。</RRText_You_surround_allies_within_f1edfcfb4>
@@ -4405,7 +4405,7 @@
   <RRText_Arcane_Abjuration_6d0ebc4d2>奥术驱逐</RRText_Arcane_Abjuration_6d0ebc4d2>
   <RRText_Spend_1_Channel_Divinity_401347428>消耗1次引导神力，使12格内可见的敌人沉默6秒。召唤物和异界生物还会眩晕3秒。感知豁免成功则免受两种效果。</RRText_Spend_1_Channel_Divinity_401347428>
   <RRText_Unbinding_Word_40eea8c9a>解缚圣言</RRText_Unbinding_Word_40eea8c9a>
-  <RRText_Arcane_Abjuration_works__1c591ce1a>沉默时也能使用奥术驱逐。无论敌人是否豁免成功，都会解除自身和6格内可见的有职业友军的沉默。</RRText_Arcane_Abjuration_works__1c591ce1a>
+  <RRText_Arcane_Abjuration_works__1c591ce1a>沉默时也能使用奥术驱逐。无论敌人是否豁免成功，都会解除自身和6格内可见的有职业友军的限时沉默。沉默球内的区域效果仍然有效。</RRText_Arcane_Abjuration_works__1c591ce1a>
   <RRText_Arcane_Mastery_b9cc3fc8e>奥术精通</RRText_Arcane_Mastery_b9cc3fc8e>
   <RRText_Choose_one_Wizard_spell__eb67f63ae>从六至九环各选一个法师法术。这些法术作为牧师法术始终处于准备状态。奥术驱逐额外造成24点光耀伤害，豁免成功则伤害减半。</RRText_Choose_one_Wizard_spell__eb67f63ae>
   <RRText_Lunar_Repertoire_5b5fd0184>月之曲目</RRText_Lunar_Repertoire_5b5fd0184>

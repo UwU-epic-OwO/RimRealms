@@ -49,7 +49,7 @@ public static partial class ClassCatalog
         TypedSub(Wizard, "Abjuration", 3, "Abjuration Savant", "Abjuration spells take 25% less time to cast.");
         TypedSub(Wizard, "Abjuration", 3, "Arcane Ward", "Each rank of an Abjuration spell adds 12 points to your ward against direct hits. The ward holds up to four times your Wizard level plus twice your Intelligence modifier (minimum modifier +1).");
         TypedSub(Wizard, "Abjuration", 6, "Projected Ward", "Your ward also shields members of your faction within four cells. Pause automation to keep it for yourself.");
-        TypedSub(Wizard, "Abjuration", 10, "Spell Breaker", "You can cast Shield in magical silence. Doing so ends the silence on you.");
+        TypedSub(Wizard, "Abjuration", 10, "Spell Breaker", "You can cast Shield while silenced. It clears personal silence but leaves silence spheres intact.");
         TypedSub(Wizard, "Abjuration", 14, "Spell Resistance", "Halve spell damage. Roll twice on saving throws against spells and use the higher die.");
 
         TypedSub(Wizard, "Divination", 3, "Divination Savant", "Spells that require a saving throw take 25% less time to cast.");

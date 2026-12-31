@@ -863,7 +863,9 @@ public sealed partial class OriginComp
             utilityEffects.Remove("trueSeeing");
             foe.EndBoonFocus();
             foe.spells=new SpellState{cast="ray",target=Caster};
-            check(DivineTarget("silence",enemy,true),"Silence verbal casting");
+            check(!DivineTarget("silence",enemy,true),"Preserve focus before Silence");
+            markUntil=0;
+            check(DivineTarget("silence",enemy,true)==!InSilence(Caster.Map,enemy.Position,Caster.Position),"Silence verbal casting from outside the sphere");
             foe.guideEnd=PowerTick+600;
             check(!DivineTarget("guiding",enemy,true),"Preserve unconsumed guiding mark");
             foe.guideEnd=0;
