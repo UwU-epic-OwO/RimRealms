@@ -19,7 +19,9 @@ public sealed partial class FrontierChecks : GameComponent
         if(!GenCommandLine.CommandLineArgPassed("rrfrontier") || Current.ProgramState!=ProgramState.Playing)return;
         Find.TickManager.Pause();
         try{
-            if(GenCommandLine.CommandLineArgPassed("rrpicker"))FactionPicker(frame);
+            bool portraitsMode=GenCommandLine.CommandLineArgPassed("rrportraits");
+            if(portraitsMode)PortraitCheck();
+            else if(GenCommandLine.CommandLineArgPassed("rrpicker"))FactionPicker(frame);
             else if(GenCommandLine.CommandLineArgPassed("rrplayraid")){
                 if(frame==11)PlayRaid();
             }else if(GenCommandLine.CommandLineArgPassed("rrpyramid")){
@@ -35,7 +37,7 @@ public sealed partial class FrontierChecks : GameComponent
             else if(GenCommandLine.CommandLineArgPassed("rrexpedition"))Expedition(frame+1);
             else if(frame==11)Gear();
             frame++;
-            if(frame==22){
+            if(frame==(portraitsMode && ModsConfig.BiotechActive?103:22)){
                 var errors=Log.Messages.Where(m=>m.type==LogMessageType.Error).ToList();
                 foreach(var msg in errors)LogLine("Engine error "+msg.text);
                 Check(errors.Count==0,"No engine errors");

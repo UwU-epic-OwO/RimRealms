@@ -12,6 +12,68 @@
     <statOffsets><MeleeDodgeChance>2</MeleeDodgeChance></statOffsets>
     <iconPath>UI/RimRealms/Genes/Small</iconPath>
     <exclusionTags><li>RR_Frame</li></exclusionTags>
+    <renderNodeProperties>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <parentTagDef>Head</parentTagDef>
+        <texPath>RimRealms/Folk/Goblin/Trim</texPath>
+        <subworkerClasses><li>RimDND.ForgeTrim</li></subworkerClasses>
+        <color>(255,255,255)</color>
+        <rotDrawMode>Fresh</rotDrawMode>
+        <baseLayer>68</baseLayer>
+      </li>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <parentTagDef>Head</parentTagDef>
+        <texPath>RimRealms/Folk/Goblin/StaticEyes</texPath>
+        <subworkerClasses><li>RimDND.NoAnimationEyes</li></subworkerClasses>
+        <color>(255,255,255)</color>
+        <rotDrawMode>Fresh</rotDrawMode>
+        <baseLayer>53</baseLayer>
+      </li>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <parentTagDef>Head</parentTagDef>
+        <texPath>RimRealms/Folk/Kobold/Trim</texPath>
+        <subworkerClasses><li>RimDND.ForgeTrim</li></subworkerClasses>
+        <color>(255,255,255)</color>
+        <rotDrawMode>Fresh</rotDrawMode>
+        <baseLayer>68</baseLayer>
+      </li>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <parentTagDef>Head</parentTagDef>
+        <texPath>RimRealms/Folk/Kobold/StaticEyes</texPath>
+        <subworkerClasses><li>RimDND.NoAnimationEyes</li></subworkerClasses>
+        <color>(255,255,255)</color>
+        <rotDrawMode>Fresh</rotDrawMode>
+        <baseLayer>53</baseLayer>
+      </li>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <parentTagDef>Head</parentTagDef>
+        <texPath>RimRealms/Folk/Gnome/StaticEyes</texPath>
+        <subworkerClasses><li>RimDND.NoAnimationEyes</li></subworkerClasses>
+        <color>(255,255,255)</color>
+        <rotDrawMode>Fresh</rotDrawMode>
+        <baseLayer>53</baseLayer>
+      </li>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <parentTagDef>Head</parentTagDef>
+        <texPath>RimRealms/Folk/Halfling/StaticEyes</texPath>
+        <subworkerClasses><li>RimDND.NoAnimationEyes</li></subworkerClasses>
+        <color>(255,255,255)</color>
+        <rotDrawMode>Fresh</rotDrawMode>
+        <baseLayer>53</baseLayer>
+      </li>
+    </renderNodeProperties>
   </GeneDef>
   <GeneDef ParentName="RR_Outline">
     <defName>RR_Stocky</defName>
@@ -21,6 +83,28 @@
     <statFactors><StaggerDurationFactor>0.75</StaggerDurationFactor></statFactors>
     <iconPath>UI/RimRealms/Genes/Stocky</iconPath>
     <exclusionTags><li>RR_Frame</li></exclusionTags>
+    <renderNodeProperties>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <parentTagDef>Head</parentTagDef>
+        <texPath>RimRealms/Folk/Dwarf/Trim</texPath>
+        <subworkerClasses><li>RimDND.ForgeTrim</li></subworkerClasses>
+        <color>(255,255,255)</color>
+        <rotDrawMode>Fresh</rotDrawMode>
+        <baseLayer>68</baseLayer>
+      </li>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <parentTagDef>Head</parentTagDef>
+        <texPath>RimRealms/Folk/Dwarf/StaticEyes</texPath>
+        <subworkerClasses><li>RimDND.NoAnimationEyes</li></subworkerClasses>
+        <color>(255,255,255)</color>
+        <rotDrawMode>Fresh</rotDrawMode>
+        <baseLayer>53</baseLayer>
+      </li>
+    </renderNodeProperties>
   </GeneDef>
   <GeneDef ParentName="RR_Outline">
     <defName>RR_Burly</defName>
@@ -54,6 +138,17 @@
         <color>(255,255,255)</color>
         <rotDrawMode>Fresh, Rotting</rotDrawMode>
         <baseLayer>81</baseLayer>
+        <subworkerClasses><li>RimDND.OriginalFolkArt</li></subworkerClasses>
+      </li>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <parentTagDef>Head</parentTagDef>
+        <baseLayer>81</baseLayer>
+        <texPath>RimRealms/Folk/Halo</texPath>
+        <subworkerClasses><li>RimDND.NewFolkArt</li></subworkerClasses>
+        <color>(255,255,255)</color>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
       </li>
     </renderNodeProperties>
   </GeneDef>
@@ -74,6 +169,57 @@
         <rotDrawMode>Fresh, Rotting</rotDrawMode>
         <baseLayer>81</baseLayer>
         <visibleFacing><li>South</li><li>East</li><li>West</li></visibleFacing>
+        <subworkerClasses><li>RimDND.OriginalFolkArt</li></subworkerClasses>
+      </li>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <parentTagDef>Head</parentTagDef>
+        <baseLayer>64</baseLayer>
+        <texPath>RimRealms/Folk/Tusks</texPath>
+        <subworkerClasses><li>RimDND.NewFolkArt</li></subworkerClasses>
+        <color>(255,255,255)</color>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <parentTagDef>Head</parentTagDef>
+        <baseLayer>64</baseLayer>
+        <texPath>RimRealms/Folk/TusksF</texPath>
+        <subworkerClasses><li>RimDND.NewFolkArt</li></subworkerClasses>
+        <color>(255,255,255)</color>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <parentTagDef>Head</parentTagDef>
+        <texPath>RimRealms/Folk/Orc/StaticEyes</texPath>
+        <subworkerClasses><li>RimDND.NoAnimationEyes</li></subworkerClasses>
+        <visibleFacing>
+          <li>South</li>
+          <li>East</li>
+          <li>West</li>
+        </visibleFacing>
+        <color>(255,255,255)</color>
+        <rotDrawMode>Fresh</rotDrawMode>
+        <baseLayer>53</baseLayer>
+      </li>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <parentTagDef>Head</parentTagDef>
+        <texPath>RimRealms/Folk/OrcF/StaticEyes</texPath>
+        <subworkerClasses><li>RimDND.NoAnimationEyes</li></subworkerClasses>
+        <visibleFacing>
+          <li>South</li>
+          <li>East</li>
+          <li>West</li>
+        </visibleFacing>
+        <color>(255,255,255)</color>
+        <rotDrawMode>Fresh</rotDrawMode>
+        <baseLayer>53</baseLayer>
       </li>
     </renderNodeProperties>
   </GeneDef>
@@ -86,11 +232,21 @@
       <li>
         <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
         <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
-        <texPath>RimRealms/Ancestries/Crest</texPath>
+        <texPath>RimRealms/Dragonborn/Crest</texPath>
         <parentTagDef>Head</parentTagDef>
-        <color>(255,255,255)</color>
+        <colorType>Skin</colorType>
         <rotDrawMode>Fresh, Rotting</rotDrawMode>
         <baseLayer>81</baseLayer>
+      </li>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <subworkerClasses><li>RimDND.DragonVisor</li></subworkerClasses>
+        <parentTagDef>Head</parentTagDef>
+        <texPath>RimRealms/Dragonborn/Visor</texPath>
+        <baseLayer>83</baseLayer>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+        <color>(255,255,255)</color>
       </li>
     </renderNodeProperties>
   </GeneDef>
@@ -109,6 +265,57 @@
         <rotDrawMode>Fresh, Rotting</rotDrawMode>
         <baseLayer>52</baseLayer>
         <visibleFacing><li>South</li><li>East</li><li>West</li></visibleFacing>
+        <subworkerClasses><li>RimDND.OriginalFolkArt</li></subworkerClasses>
+      </li>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <parentTagDef>Head</parentTagDef>
+        <baseLayer>57</baseLayer>
+        <texPath>RimRealms/Folk/Marks</texPath>
+        <subworkerClasses><li>RimDND.NewFolkArt</li></subworkerClasses>
+        <color>(255,255,255)</color>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <parentTagDef>Head</parentTagDef>
+        <baseLayer>57</baseLayer>
+        <texPath>RimRealms/Folk/MarksF</texPath>
+        <subworkerClasses><li>RimDND.NewFolkArt</li></subworkerClasses>
+        <color>(255,255,255)</color>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <parentTagDef>Head</parentTagDef>
+        <texPath>RimRealms/Folk/Goliath/StaticEyes</texPath>
+        <subworkerClasses><li>RimDND.NoAnimationEyes</li></subworkerClasses>
+        <visibleFacing>
+          <li>South</li>
+          <li>East</li>
+          <li>West</li>
+        </visibleFacing>
+        <color>(255,255,255)</color>
+        <rotDrawMode>Fresh</rotDrawMode>
+        <baseLayer>53</baseLayer>
+      </li>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <parentTagDef>Head</parentTagDef>
+        <texPath>RimRealms/Folk/GoliathF/StaticEyes</texPath>
+        <subworkerClasses><li>RimDND.NoAnimationEyes</li></subworkerClasses>
+        <visibleFacing>
+          <li>South</li>
+          <li>East</li>
+          <li>West</li>
+        </visibleFacing>
+        <color>(255,255,255)</color>
+        <rotDrawMode>Fresh</rotDrawMode>
+        <baseLayer>53</baseLayer>
       </li>
     </renderNodeProperties>
   </GeneDef>

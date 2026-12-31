@@ -1,0 +1,62 @@
+<Defs>
+  <HeadTypeDef ParentName="AverageBase">
+    <defName>RR_HeadOrc</defName>
+    <graphicPath>RimRealms/Folk/Orc/Face</graphicPath>
+    <randomChosen>false</randomChosen>
+    <requiredGenes><li>RR_Tusks</li></requiredGenes>
+  </HeadTypeDef>
+  <HeadTypeDef ParentName="AverageBase">
+    <defName>RR_HeadOrcF</defName>
+    <graphicPath>RimRealms/Folk/OrcF/Face</graphicPath>
+    <randomChosen>false</randomChosen>
+    <requiredGenes><li>RR_Tusks</li></requiredGenes>
+  </HeadTypeDef>
+  <HeadTypeDef ParentName="AverageBase">
+    <defName>RR_HeadGoliath</defName>
+    <graphicPath>RimRealms/Folk/Goliath/Face</graphicPath>
+    <randomChosen>false</randomChosen>
+    <requiredGenes><li>RR_Marks</li></requiredGenes>
+  </HeadTypeDef>
+  <HeadTypeDef ParentName="AverageBase">
+    <defName>RR_HeadGoliathF</defName>
+    <graphicPath>RimRealms/Folk/GoliathF/Face</graphicPath>
+    <randomChosen>false</randomChosen>
+    <requiredGenes><li>RR_Marks</li></requiredGenes>
+  </HeadTypeDef>
+  <HeadTypeDef ParentName="AverageBase">
+    <defName>RR_HeadDragonborn</defName>
+    <graphicPath>RimRealms/Dragonborn/Face</graphicPath>
+    <randomChosen>false</randomChosen>
+    <requiredGenes><li>RR_Crest</li></requiredGenes>
+  </HeadTypeDef>
+  <HeadTypeDef ParentName="AverageBase">
+    <defName>RR_HeadDwarf</defName>
+    <graphicPath>RimRealms/Folk/Dwarf/Face</graphicPath>
+    <randomChosen>false</randomChosen>
+    <requiredGenes><li>RR_Stocky</li></requiredGenes>
+  </HeadTypeDef>
+  <HeadTypeDef ParentName="AverageBase">
+    <defName>RR_HeadGoblin</defName>
+    <graphicPath>RimRealms/Folk/Goblin/Face</graphicPath>
+    <randomChosen>false</randomChosen>
+    <requiredGenes><li>RR_Small</li></requiredGenes>
+  </HeadTypeDef>
+  <HeadTypeDef ParentName="AverageBase">
+    <defName>RR_HeadKobold</defName>
+    <graphicPath>RimRealms/Folk/Kobold/Face</graphicPath>
+    <randomChosen>false</randomChosen>
+    <requiredGenes><li>RR_Small</li></requiredGenes>
+  </HeadTypeDef>
+  <HeadTypeDef ParentName="AverageBase">
+    <defName>RR_HeadGnome</defName>
+    <graphicPath>RimRealms/Folk/Gnome/Face</graphicPath>
+    <randomChosen>false</randomChosen>
+    <requiredGenes><li>RR_Small</li></requiredGenes>
+  </HeadTypeDef>
+  <HeadTypeDef ParentName="AverageBase">
+    <defName>RR_HeadHalfling</defName>
+    <graphicPath>RimRealms/Folk/Halfling/Face</graphicPath>
+    <randomChosen>false</randomChosen>
+    <requiredGenes><li>RR_Small</li></requiredGenes>
+  </HeadTypeDef>
+</Defs>

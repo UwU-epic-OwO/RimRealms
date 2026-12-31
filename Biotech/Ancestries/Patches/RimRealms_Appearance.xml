@@ -1,0 +1,167 @@
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/GeneDef[defName="Ears_Pointed"]/renderNodeProperties/li</xpath>
+    <value>
+      <subworkerClasses><li>RimDND.OriginalFolkArt</li></subworkerClasses>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/GeneDef[defName="Ears_Pointed"]/renderNodeProperties</xpath>
+    <value>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <parentTagDef>Head</parentTagDef>
+        <drawData>
+          <defaultData><layer>68</layer></defaultData>
+          <dataNorth><layer>10</layer></dataNorth>
+        </drawData>
+        <texPath>RimRealms/Folk/Elf</texPath>
+        <subworkerClasses><li>RimDND.NewFolkArt</li></subworkerClasses>
+        <colorType>Skin</colorType>
+        <useSkinShader>true</useSkinShader>
+        <useRottenColor>true</useRottenColor>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <parentTagDef>Head</parentTagDef>
+        <drawData>
+          <defaultData><layer>68</layer></defaultData>
+          <dataNorth><layer>10</layer></dataNorth>
+        </drawData>
+        <texPath>RimRealms/Folk/Gnome</texPath>
+        <subworkerClasses><li>RimDND.NewFolkArt</li></subworkerClasses>
+        <colorType>Skin</colorType>
+        <useSkinShader>true</useSkinShader>
+        <useRottenColor>true</useRottenColor>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/GeneDef[defName="Tail_Smooth"]/renderNodeProperties/li</xpath>
+    <value>
+      <subworkerClasses><li>RimDND.OriginalFolkArt</li></subworkerClasses>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/GeneDef[defName="Tail_Smooth"]/renderNodeProperties</xpath>
+    <value>
+      <li>
+        <workerClass>PawnRenderNodeWorker_AttachmentBody</workerClass>
+        <parentTagDef>Body</parentTagDef>
+        <overrideMeshSize>(1.65,1.65)</overrideMeshSize>
+        <drawData>
+          <scaleOffsetByBodySize>true</scaleOffsetByBodySize>
+          <dataSouth><offset>(0,0,-0.15)</offset><layer>-2</layer></dataSouth>
+        </drawData>
+        <texPath>RimRealms/Folk/TailRoot</texPath>
+        <visibleFacing><li>South</li></visibleFacing>
+        <subworkerClasses><li>RimDND.TailRoot</li></subworkerClasses>
+        <colorType>Skin</colorType>
+        <useSkinShader>true</useSkinShader>
+        <useRottenColor>true</useRottenColor>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
+      <li>
+        <nodeClass>RimDND.SpadeTail</nodeClass>
+        <workerClass>RimDND.SpadeMotion</workerClass>
+        <parentTagDef>Body</parentTagDef>
+        <overrideMeshSize>(1.65,1.65)</overrideMeshSize>
+        <drawData>
+          <scaleOffsetByBodySize>true</scaleOffsetByBodySize>
+          <defaultData><layer>-2</layer></defaultData>
+          <dataNorth><offset>(0,0,-0.15)</offset><layer>90</layer></dataNorth>
+          <dataSouth><offset>(0,0,-0.15)</offset><layer>89</layer></dataSouth>
+          <dataEast><offset>(-0.32,0,-0.15)</offset></dataEast>
+          <dataWest><offset>(0.32,0,-0.15)</offset></dataWest>
+        </drawData>
+        <texPath>RimRealms/Folk/Tail</texPath>
+        <subworkerClasses><li>RimDND.NewFolkArt</li></subworkerClasses>
+        <colorType>Skin</colorType>
+        <useSkinShader>true</useSkinShader>
+        <useRottenColor>true</useRottenColor>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/GeneDef[defName="Headbone_MiniHorns"]/renderNodeProperties/li</xpath>
+    <value>
+      <subworkerClasses><li>RimDND.OriginalFolkArt</li></subworkerClasses>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/GeneDef[defName="Headbone_MiniHorns"]/renderNodeProperties</xpath>
+    <value>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <parentTagDef>Head</parentTagDef>
+        <texPath>RimRealms/Folk/Horns</texPath>
+        <color>(255,255,255)</color>
+        <subworkerClasses><li>RimDND.NewFolkArt</li></subworkerClasses>
+        <drawData>
+          <defaultData><layer>80</layer></defaultData>
+          <dataNorth><layer>10</layer></dataNorth>
+        </drawData>
+      </li>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <parentTagDef>Head</parentTagDef>
+        <texPath>RimRealms/Folk/Ram</texPath>
+        <color>(255,255,255)</color>
+        <subworkerClasses><li>RimDND.NewFolkArt</li></subworkerClasses>
+        <drawData>
+          <defaultData><layer>80</layer></defaultData>
+          <dataNorth><layer>80</layer></dataNorth>
+        </drawData>
+      </li>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <parentTagDef>Head</parentTagDef>
+        <texPath>RimRealms/Folk/Sweep</texPath>
+        <color>(255,255,255)</color>
+        <subworkerClasses><li>RimDND.NewFolkArt</li></subworkerClasses>
+        <drawData>
+          <defaultData><layer>80</layer></defaultData>
+          <dataNorth><layer>10</layer></dataNorth>
+        </drawData>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/GeneDef[defName="Jaw_Heavy"]/renderNodeProperties/li[texPath="Things/Pawn/Humanlike/HeavyJaw/HeavyJaw"]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/GeneDef[defName="Jaw_Heavy"]/renderNodeProperties/li[texPath="Things/Pawn/Humanlike/HeavyJaw/HeavyJaw"]</xpath>
+      <value>
+        <subworkerClasses><li>RimDND.SkipDuplicateJaw</li></subworkerClasses>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/GeneDef[defName="Brow_Heavy"]/renderNodeProperties/li</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/GeneDef[defName="Brow_Heavy"]/renderNodeProperties/li</xpath>
+      <value>
+        <subworkerClasses><li>RimDND.OriginalBrow</li></subworkerClasses>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/GeneDef[defName="FacialRidges"]/renderNodeProperties/li</xpath>
+    <value>
+      <subworkerClasses><li>RimDND.DragonRidges</li></subworkerClasses>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/PawnRenderTreeDef//li[nodeClass="PawnRenderNode_Hair" or nodeClass="PawnRenderNode_Beard"]</xpath>
+    <value>
+      <subworkerClasses><li>RimDND.FolkHair</li></subworkerClasses>
+    </value>
+  </Operation>
+</Patch>

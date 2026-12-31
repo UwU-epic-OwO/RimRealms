@@ -1,0 +1,247 @@
+<Defs>
+  <FacialAnimation.HeadTypeDef MayRequire="Nals.FacialAnimation">
+    <defName>RR_ElfEarless</defName>
+    <texPath>RimRealms/Folk/ElfHead</texPath>
+    <probability>0</probability>
+    <enableUnisexTexPath>true</enableUnisexTexPath>
+    <shader>Map/CutoutSkin</shader>
+    <shaderColorOverride>Map/CutoutSkinOverride</shaderColorOverride>
+  </FacialAnimation.HeadTypeDef>
+  <FacialAnimation.HeadTypeDef MayRequire="Nals.FacialAnimation">
+    <defName>RR_OrcHead</defName>
+    <texPath>RimRealms/Folk/Orc/Head</texPath>
+    <shader>Map/CutoutSkin</shader>
+    <shaderColorOverride>Map/CutoutSkinOverride</shaderColorOverride>
+    <probability>0</probability>
+  </FacialAnimation.HeadTypeDef>
+  <FacialAnimation.LidTypeDef MayRequire="Nals.FacialAnimation">
+    <defName>RR_OrcLid</defName>
+    <texPath>RimRealms/Folk/Orc/Lid</texPath>
+    <shader>Map/Transparent</shader>
+    <probability>0</probability>
+  </FacialAnimation.LidTypeDef>
+  <FacialAnimation.BrowTypeDef MayRequire="Nals.FacialAnimation">
+    <defName>RR_OrcBrow</defName>
+    <texPath>RimRealms/Folk/Orc/Brow</texPath>
+    <shader>Map/Transparent</shader>
+    <probability>0</probability>
+  </FacialAnimation.BrowTypeDef>
+  <FacialAnimation.MouthTypeDef MayRequire="Nals.FacialAnimation">
+    <defName>RR_OrcMouth</defName>
+    <texPath>RimRealms/Folk/Orc/Mouth</texPath>
+    <shader>Map/Transparent</shader>
+    <probability>0</probability>
+  </FacialAnimation.MouthTypeDef>
+  <FacialAnimation.EyeballTypeDef MayRequire="Nals.FacialAnimation">
+    <defName>RR_OrcEyeball</defName>
+    <minColor>RGB(1,1,1)</minColor>
+    <maxColor>RGB(1,1,1)</maxColor>
+    <texPath>RimRealms/Folk/Orc/Eyeball</texPath>
+    <shader>Map/Transparent</shader>
+    <probability>0</probability>
+  </FacialAnimation.EyeballTypeDef>
+  <FacialAnimation.HeadTypeDef MayRequire="Nals.FacialAnimation">
+    <defName>RR_GoliathHead</defName>
+    <texPath>RimRealms/Folk/Goliath/Head</texPath>
+    <shader>Map/CutoutSkin</shader>
+    <shaderColorOverride>Map/CutoutSkinOverride</shaderColorOverride>
+    <probability>0</probability>
+  </FacialAnimation.HeadTypeDef>
+  <FacialAnimation.LidTypeDef MayRequire="Nals.FacialAnimation">
+    <defName>RR_GoliathLid</defName>
+    <texPath>RimRealms/Folk/Goliath/Lid</texPath>
+    <shader>Map/Transparent</shader>
+    <probability>0</probability>
+  </FacialAnimation.LidTypeDef>
+  <FacialAnimation.BrowTypeDef MayRequire="Nals.FacialAnimation">
+    <defName>RR_GoliathBrow</defName>
+    <texPath>RimRealms/Folk/Goliath/Brow</texPath>
+    <shader>Map/Transparent</shader>
+    <probability>0</probability>
+  </FacialAnimation.BrowTypeDef>
+  <FacialAnimation.MouthTypeDef MayRequire="Nals.FacialAnimation">
+    <defName>RR_GoliathMouth</defName>
+    <texPath>RimRealms/Folk/Goliath/Mouth</texPath>
+    <shader>Map/Transparent</shader>
+    <probability>0</probability>
+  </FacialAnimation.MouthTypeDef>
+  <FacialAnimation.EyeballTypeDef MayRequire="Nals.FacialAnimation">
+    <defName>RR_GoliathEyeball</defName>
+    <minColor>RGB(1,1,1)</minColor>
+    <maxColor>RGB(1,1,1)</maxColor>
+    <texPath>RimRealms/Folk/Goliath/Eyeball</texPath>
+    <shader>Map/Transparent</shader>
+    <probability>0</probability>
+  </FacialAnimation.EyeballTypeDef>
+  <FacialAnimation.HeadTypeDef MayRequire="Nals.FacialAnimation">
+    <defName>RR_DragonHead</defName>
+    <texPath>RimRealms/Dragonborn/Head</texPath>
+    <enableUnisexTexPath>true</enableUnisexTexPath>
+    <shader>Map/CutoutSkin</shader>
+    <shaderColorOverride>Map/CutoutSkinOverride</shaderColorOverride>
+    <probability>0</probability>
+  </FacialAnimation.HeadTypeDef>
+  <FacialAnimation.LidTypeDef MayRequire="Nals.FacialAnimation">
+    <defName>RR_DragonLid</defName>
+    <texPath>RimRealms/Dragonborn/Lid</texPath>
+    <enableUnisexTexPath>true</enableUnisexTexPath>
+    <shader>Map/Transparent</shader>
+    <probability>0</probability>
+  </FacialAnimation.LidTypeDef>
+  <FacialAnimation.BrowTypeDef MayRequire="Nals.FacialAnimation">
+    <defName>RR_DragonBrow</defName>
+    <texPath>RimRealms/Dragonborn/Brow</texPath>
+    <enableUnisexTexPath>true</enableUnisexTexPath>
+    <shader>Map/Transparent</shader>
+    <probability>0</probability>
+  </FacialAnimation.BrowTypeDef>
+  <FacialAnimation.MouthTypeDef MayRequire="Nals.FacialAnimation">
+    <defName>RR_DragonMouth</defName>
+    <texPath>RimRealms/Dragonborn/Mouth</texPath>
+    <enableUnisexTexPath>true</enableUnisexTexPath>
+    <shader>Map/Transparent</shader>
+    <probability>0</probability>
+  </FacialAnimation.MouthTypeDef>
+  <FacialAnimation.EyeballTypeDef MayRequire="Nals.FacialAnimation">
+    <defName>RR_DragonEyeball</defName>
+    <minColor>RGB(1,1,1)</minColor>
+    <maxColor>RGB(1,1,1)</maxColor>
+    <texPath>RimRealms/Dragonborn/Eyeball</texPath>
+    <enableUnisexTexPath>true</enableUnisexTexPath>
+    <shader>Map/Transparent</shader>
+    <probability>0</probability>
+  </FacialAnimation.EyeballTypeDef>
+  <FacialAnimation.HeadTypeDef MayRequire="Nals.FacialAnimation">
+    <defName>RR_DwarfHead</defName>
+    <texPath>RimRealms/Folk/Dwarf/Head</texPath>
+    <probability>0</probability>
+    <enableUnisexTexPath>true</enableUnisexTexPath>
+    <shader>Map/CutoutSkin</shader>
+    <shaderColorOverride>Map/CutoutSkinOverride</shaderColorOverride>
+  </FacialAnimation.HeadTypeDef>
+  <FacialAnimation.BrowTypeDef MayRequire="Nals.FacialAnimation">
+    <defName>RR_DwarfBrow</defName>
+    <texPath>RimRealms/Folk/Dwarf/Brow</texPath>
+    <probability>0</probability>
+    <enableUnisexTexPath>true</enableUnisexTexPath>
+    <shader>Map/Transparent</shader>
+  </FacialAnimation.BrowTypeDef>
+  <FacialAnimation.LidTypeDef MayRequire="Nals.FacialAnimation">
+    <defName>RR_DwarfLid</defName>
+    <texPath>RimRealms/Folk/Dwarf/Lid</texPath>
+    <probability>0</probability>
+    <enableUnisexTexPath>true</enableUnisexTexPath>
+    <shader>Map/Transparent</shader>
+  </FacialAnimation.LidTypeDef>
+  <FacialAnimation.EyeballTypeDef MayRequire="Nals.FacialAnimation">
+    <defName>RR_DwarfEyeball</defName>
+    <texPath>RimRealms/Folk/Dwarf/Eyeball</texPath>
+    <probability>0</probability>
+    <enableUnisexTexPath>true</enableUnisexTexPath>
+    <shader>Map/Transparent</shader>
+    <colorMode>whiteColor</colorMode>
+    <minColor>RGB(1,1,1)</minColor>
+    <maxColor>RGB(1,1,1)</maxColor>
+  </FacialAnimation.EyeballTypeDef>
+  <FacialAnimation.MouthTypeDef MayRequire="Nals.FacialAnimation">
+    <defName>RR_DwarfMouth</defName>
+    <texPath>RimRealms/Folk/Dwarf/Mouth</texPath>
+    <probability>0</probability>
+    <enableUnisexTexPath>true</enableUnisexTexPath>
+    <shader>Map/Transparent</shader>
+  </FacialAnimation.MouthTypeDef>
+  <FacialAnimation.HeadTypeDef MayRequire="Nals.FacialAnimation">
+    <defName>RR_GoblinHead</defName>
+    <texPath>RimRealms/Folk/Goblin/Head</texPath>
+    <probability>0</probability>
+    <enableUnisexTexPath>true</enableUnisexTexPath>
+    <shader>Map/CutoutSkin</shader>
+    <shaderColorOverride>Map/CutoutSkinOverride</shaderColorOverride>
+  </FacialAnimation.HeadTypeDef>
+  <FacialAnimation.BrowTypeDef MayRequire="Nals.FacialAnimation">
+    <defName>RR_GoblinBrow</defName>
+    <texPath>RimRealms/Folk/Goblin/Brow</texPath>
+    <probability>0</probability>
+    <enableUnisexTexPath>true</enableUnisexTexPath>
+    <shader>Map/Transparent</shader>
+  </FacialAnimation.BrowTypeDef>
+  <FacialAnimation.LidTypeDef MayRequire="Nals.FacialAnimation">
+    <defName>RR_GoblinLid</defName>
+    <texPath>RimRealms/Folk/Goblin/Lid</texPath>
+    <probability>0</probability>
+    <enableUnisexTexPath>true</enableUnisexTexPath>
+    <shader>Map/Transparent</shader>
+  </FacialAnimation.LidTypeDef>
+  <FacialAnimation.EyeballTypeDef MayRequire="Nals.FacialAnimation">
+    <defName>RR_GoblinEyeball</defName>
+    <texPath>RimRealms/Folk/Goblin/Eyeball</texPath>
+    <probability>0</probability>
+    <enableUnisexTexPath>true</enableUnisexTexPath>
+    <shader>Map/Transparent</shader>
+    <colorMode>whiteColor</colorMode>
+    <minColor>RGB(1,1,1)</minColor>
+    <maxColor>RGB(1,1,1)</maxColor>
+  </FacialAnimation.EyeballTypeDef>
+  <FacialAnimation.MouthTypeDef MayRequire="Nals.FacialAnimation">
+    <defName>RR_GoblinMouth</defName>
+    <texPath>RimRealms/Folk/Goblin/Mouth</texPath>
+    <probability>0</probability>
+    <enableUnisexTexPath>true</enableUnisexTexPath>
+    <shader>Map/Transparent</shader>
+  </FacialAnimation.MouthTypeDef>
+  <FacialAnimation.HeadTypeDef MayRequire="Nals.FacialAnimation">
+    <defName>RR_KoboldHead</defName>
+    <texPath>RimRealms/Folk/Kobold/Head</texPath>
+    <probability>0</probability>
+    <enableUnisexTexPath>true</enableUnisexTexPath>
+    <shader>Map/CutoutSkin</shader>
+    <shaderColorOverride>Map/CutoutSkinOverride</shaderColorOverride>
+  </FacialAnimation.HeadTypeDef>
+  <FacialAnimation.BrowTypeDef MayRequire="Nals.FacialAnimation">
+    <defName>RR_KoboldBrow</defName>
+    <texPath>RimRealms/Folk/Kobold/Brow</texPath>
+    <probability>0</probability>
+    <enableUnisexTexPath>true</enableUnisexTexPath>
+    <shader>Map/Transparent</shader>
+  </FacialAnimation.BrowTypeDef>
+  <FacialAnimation.LidTypeDef MayRequire="Nals.FacialAnimation">
+    <defName>RR_KoboldLid</defName>
+    <texPath>RimRealms/Folk/Kobold/Lid</texPath>
+    <probability>0</probability>
+    <enableUnisexTexPath>true</enableUnisexTexPath>
+    <shader>Map/Transparent</shader>
+  </FacialAnimation.LidTypeDef>
+  <FacialAnimation.EyeballTypeDef MayRequire="Nals.FacialAnimation">
+    <defName>RR_KoboldEyeball</defName>
+    <texPath>RimRealms/Folk/Kobold/Eyeball</texPath>
+    <probability>0</probability>
+    <enableUnisexTexPath>true</enableUnisexTexPath>
+    <shader>Map/Transparent</shader>
+    <colorMode>whiteColor</colorMode>
+    <minColor>RGB(1,1,1)</minColor>
+    <maxColor>RGB(1,1,1)</maxColor>
+  </FacialAnimation.EyeballTypeDef>
+  <FacialAnimation.MouthTypeDef MayRequire="Nals.FacialAnimation">
+    <defName>RR_KoboldMouth</defName>
+    <texPath>RimRealms/Folk/Kobold/Mouth</texPath>
+    <probability>0</probability>
+    <enableUnisexTexPath>true</enableUnisexTexPath>
+    <shader>Map/Transparent</shader>
+  </FacialAnimation.MouthTypeDef>
+  <FacialAnimation.HeadTypeDef MayRequire="Nals.FacialAnimation">
+    <defName>RR_GnomeHead</defName>
+    <texPath>RimRealms/Folk/Gnome/Head</texPath>
+    <probability>0</probability>
+    <enableUnisexTexPath>true</enableUnisexTexPath>
+    <shader>Map/CutoutSkin</shader>
+    <shaderColorOverride>Map/CutoutSkinOverride</shaderColorOverride>
+  </FacialAnimation.HeadTypeDef>
+  <FacialAnimation.HeadTypeDef MayRequire="Nals.FacialAnimation">
+    <defName>RR_HalflingHead</defName>
+    <texPath>RimRealms/Folk/Halfling/Head</texPath>
+    <probability>0</probability>
+    <enableUnisexTexPath>true</enableUnisexTexPath>
+    <shader>Map/CutoutSkin</shader>
+    <shaderColorOverride>Map/CutoutSkinOverride</shaderColorOverride>
+  </FacialAnimation.HeadTypeDef>
+</Defs>

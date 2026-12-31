@@ -182,3 +182,11 @@ For a death during loading, repeat the council battle with -rrvillage -rrtransfe
 - A victim alone in a seven-cell circle does not guarantee a single target. A bard can choose Shatter against a different group in range. Check the raider's own range before the targeted-spell assertion. Use baseliners to test class openings and -rrfrontier -rrbrains separately for ancestry powers with higher priority.
 - Run -rrfrontier -rrcommunities -rrenablelineages with an overlapping xenotype provider. Count families across all variants and verify the provider identity. Auto must not add another ordinary population roll for the same family.
 - Check the resolved FactionDef as well as the direct population draw. OutlanderFactionBase and TribeBase can supply an earlier roll, including entries from other mods. Run the four communities with Joe's 5e Xenos. Iron Tusk at 1,450 points and seed 5 previously had no members from its nonhuman population.
+
+### Native ancestry portraits
+
+Run the smoke build on copies of a disposable colony with `-rrfrontier -rrportraits`. Check Core alone, Biotech alone, Biotech with NL Facial Animation, and Biotech with NL, its experimental module and UNAGI. Use lowercase mod IDs in ModsConfig and add `-rranimated` to both animation runs. The expectation is independent of provider detection. Check the actual loaded mods in the log. A failed Harmony patch on an inherited brow loader once left the animation adapter inactive.
+
+Inspect Faces32 and Faces60 for adult faces and profiles, the three horn shapes, dwarf beard, a baseliner and two children. Check Faces80 and Faces96 for the simple helmet, power helmet and bionic eyes. NL moves organic eyes but leaves the bionic plate on a Core anchor. Skipping that adjustment put the lens on the dragon's cheek. Inspect the lens separately from the casing. Export 06-Portraits from the static run with Tests/ExportPlaySave.ps1 and load it in a clean package.
+
+The runtime resolves adult heads at drawing time and keeps the underlying story and style choices. Do not add body genes from the gallery or assign the reserved Duergar art to a dwarf. External xenotypes and hybrids keep their own heads. Provider-specific faces have zero random weight. NL borrows a face while loading textures and restores the selection afterward. No new player steps or guide text are required.
