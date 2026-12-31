@@ -10,7 +10,7 @@ namespace RimDND;
 
 public sealed partial class FrontierChecks
 {
-    void CheckCommunity(Faction f,string people){
+    void CheckCommunity(Faction f,string people,Func<XenotypeDef,bool> resident){
         bool foe=people=="IronTusk";
         Check(f.HostileTo(Faction.OfPlayer)==foe && !f.def.permanentEnemy && f.def.canStageAttacks,
             people+" diplomacy "+f.PlayerGoodwill);
@@ -32,8 +32,9 @@ public sealed partial class FrontierChecks
                     }finally{colony.nativeLineages=true;}
                     var priced=PawnGroupMakerUtility.ChoosePawnGenOptionsByPoints(budget,options,parms).ToList();
                     if(priced.Sum(e=>e.Cost)>budget+.01f || count>0 && priced.Count==0 ||
-                        budget>=1450 && !priced.Any(e=>Ancestry.Native(e.Xenotype)))
-                        throw new Exception($"Budget {people} {budget} seed {seed} count {count} to {priced.Count}");
+                        budget>=1450 && !priced.Any(e=>resident(e.Xenotype)))
+                        throw new Exception($"Budget {people} {budget} seed {seed} count {count} to {priced.Count} spent {priced.Sum(e=>e.Cost)} "+
+                            string.Join(" ",priced.Select(e=>e.Xenotype?.defName)));
                     before+=count;after+=priced.Count;
                 }
                 Check(budget<1450 || after<before,$"Budget {people} {budget} per 12 groups {before} to {after}");
@@ -45,9 +46,8 @@ public sealed partial class FrontierChecks
         }).ToArray();
         Check(group.Length>0 && group.Any(p=>p.equipment?.Primary!=null),people+" combat group "+group.Length);
         LogLine(string.Join(" ",group.Select(p=>p.kindDef.defName+"/"+p.genes?.Xenotype?.defName+"/"+p.equipment?.Primary?.def.defName)));
-        if(SetupControls.NativeLineages)
-            Check(group.Any(p=>Ancestry.Native(p.genes.Xenotype)),"Native "+people);
         if(SetupControls.NativeLineages){
+            Check(group.Any(p=>resident(p.genes?.Xenotype)),"Community ancestry "+people);
             float spent=group.Sum(p=>p.kindDef.combatPower*(p.genes?.Xenotype?.combatPowerFactor??1f));
             Check(spent<=1450.01f,$"Spawned {people} {spent}/1450");
         }

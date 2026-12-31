@@ -109,3 +109,37 @@ Use the war council command above without -rrmagic. The four generated heroes st
 
 Use -rrvillage -rrtransfer with the battle command. The shared test helper selects all living party members in the native portal dialog, including downed pawns. Add -rrportalloss to kill one selected passenger immediately after acceptance. Before the fix the four survivors were home at tick 600 but loading was still active at 4,200. The existing guild gate check now subtracts only individual dead pawn rows on the way out. In the repeat, four survivors were home and loading cleared at tick 505. With -rrstretcher instead, all five including an anesthetized cleric returned at tick 647. The uninjured seed 217 control took 338 ticks. All three remained in Assault. Timing depends on the 600-tick maintenance cycle. Loose cargo, corpse items and downed pawns are outside the cleanup rule. No separate exploration-gate casualty or mixed cargo test yet.
 The base game -rimdndclass -rrguild -rrdispatch regression also passed portal entry, return, single payment and allied backup cooldown checks.
+
+## Milestone 1.5 E · First compatibility pass
+
+Core gameplay baseline 50bf8e7, RimWorld 1.7.5041 rev1065. Changes in this pass concern the probes and records. Use new copies for each branch and carry the saved manifest into the reload process.
+
+| Scenario | Observed result |
+| --- | --- |
+| Released 0.6.2 colony round trips | Core only, both legacy packs with all DLC, and both packs with all DLC and CE passed -rrfrontier -rrbaseline and Updated reload. Keep the test-only ColonyLab component in all three fixtures. Remove the old gameplay packs. The first Core and CE attempts omitted ColonyLab and logged a missing component. Corrected runs passed the engine error check. |
+| Colony policy | Preserved original colony and pack flags. No new organizations appeared. Saved and restored scope, 97% maximum share, free class premium, fixed level 20, spell rank 5, Meteor Swarm ban, Pirate exclusion and zero Cleric weight. |
+| Other old saves | The 0.6.2 development IndustryCheckpoint with three level 15 builds restored the Alchemist, discoveries, turret tuning, priority, work index, contract table and pending order. The separate pre-Frontier bounty resumed in Assault and paid XP once. The three release-package fixtures have no active class records. |
+| Factions | Core and CE plus Medieval Overhaul with all DLC passed population, names, diplomacy, supplier technology, trade, combat groups and reload of two instances per organization. The population check covers the external slider at 0% and 100% when native lineages are enabled. |
+| Species | Without Biotech, four organizations remain selectable and ancestry controls are hidden. Biotech checks covered age 12 versus 13, existing xenotypes, conversion shares and raid specialists. A HAR Cinder retained its race and xenotype after class assignment. |
+| Equipment | Core, CE, Medieval Overhaul and CE plus Medieval Overhaul passed generation and reload. The combined save contained multiple level 20 wizards. The corrected round trip identified the exact recruit and retained every item. |
+| Raid scope | Base and all DLC passed -rrfrontier -rrpyramid -rrscope. External pirates stayed ordinary with protection enabled. Iron Tusk retained its progression. Disabling protection restored pirate upgrades. |
+| Contracts | Warrens retained its manifest across Expedition and Owed reloads and paid once. The mine completed with CE plus Medieval Overhaul. The Chinese neutral Stronghold completed with unchanged goodwill. |
+| UI | Checked English and Simplified Chinese screenshots of Quick Start, World, raid composition, bans, point buy, contracts and the raid and expedition guide entries. Guide logs confirmed ancestry hidden without Biotech and 11 families in the enabled all-DLC run. |
+| Static checks | Check, Choices, Progression, Preparation, Localization and Modules passed. Localization compared 6,409 Core keys and 36 guide chapters. |
+| Enemy spell policy | Checked all 73 registered hostile spells at each cap from 0 through 9. The filter check does not imply 730 actual casts. The raid probe separately exercised a cap change during a cast, a ban without a cap change, a blocked release, signature openers and rescue. |
+| Raid composition | -rrfrontier -rrcomposition passed. Seed 79 at 6,000 points with fixed level 20 wizards delivered 61 ordinary bodies and 61, 8, 5 and 3 bodies at 0%, 50%, 100% and 200% training cost respectively. These counts are examples from a controlled test, not expected player outcomes. |
+| CE raid checks | The older CE colony had a level 20 defender. A second CE colony had a separate nearby group within spell range. With the revised fixtures both passed the 8,500-point raid check. A random pirate failed the first-decision Rage assertion once. The original trace lacked ancestry and stance data. Baseliners passed, and ancestry spending is checked separately. |
+
+### Population inheritance
+
+With Joe's 5e Xenos enabled, the parent Outlander and Tribe faction tables could select a xenotype before a RimRealms organization rolled for a baseliner. Iron Tusk at 1,450 points, seed 5, selected 12 pawns worth 1,440 points without an orc or goblin. Budget alone could not identify the issue.
+
+The four organizations now opt out of parent xenotype tables. Their population definitions and the existing provider selector supply the choices. This changes future generation for these organizations. No pawn conversion or save migration is involved. The normal protections for restricted requests, other factions and established xenotypes still apply.
+
+Run -rrfrontier -rrcommunities -rrenablelineages with Joe's 5e Xenos and its prerequisites. Repeat with CE plus Medieval Overhaul and all DLC. Verify no inherited entries, 100 evenly spaced draws per organization with the external slider at each extreme, and 12 priced groups per organization at 150, 450, 1,450 and 3,000 points. Validate the cost of actual spawned fighters separately. One post-fix Joe's example had six external orcs, one goblin, two kobolds and three baseliners at 1,393.75 of 1,450 points. The CE and Medieval Overhaul sample used 1,441.25 of 1,450. Real formations vary with legal combat choices and remaining budget.
+
+Both provider combinations passed the new checks and the Community reload without renaming or duplicating factions. Base-game creation, neutral Biotech Stronghold payout and the all-DLC raid-scope check also passed after this change. In the latter run, protection left 19 pirates ordinary and still allowed 17 Iron Tusk specialists.
+
+### Remaining release work
+
+Retest the faction picker, mixed HAR groups with a restricted leader and a human mercenary, live sieges and drop pods, and an extended player-directed council evacuation. Check individual stat-report hovers in both languages and run a clean packaged build before signing off. The guide maintainer should explain that authored communities use one population table, including external variants, while the external ancestry slider affects eligible outsiders. No additional player action is required. No Workshop upload or versioned release in this pass.

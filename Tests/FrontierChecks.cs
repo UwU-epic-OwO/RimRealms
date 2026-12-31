@@ -101,11 +101,21 @@ public sealed partial class FrontierChecks : GameComponent
         if(reload)Check(rules.ancestryPercent==63 && rules.adventurerAncestries,"Colony ancestry options restored");
         else{rules.ancestryPercent=63;rules.adventurerAncestries=true;}
         var lines=new System.Collections.Generic.List<string>();
+        // Count the ancestry once even when several external xenotypes represent it.
+        var external=DefDatabase<XenotypeDef>.AllDefsListForReading.Where(Ancestry.IsExternal)
+            .Where(d=>Ancestry.Mapped(d)!=null).ToLookup(Ancestry.Mapped);
+        bool Matches(XenotypeDef d,string family)=>family=="Human"?d==XenotypeDefOf.Baseliner:
+            external.Contains(family)?external[family].Contains(d):d.defName=="RR_"+family;
+        foreach(var family in AncestryGeneration.Families.Where(f=>external.Contains(Ancestry.Mapped(f.native))))
+            Check(family.Choices(rules).Length==0,"Auto leaves ordinary rolls to provider "+family.native.defName);
         var groups=new[]{("SilverChorus","会"),("VerdantCompact","盟"),("IronTusk","战团"),("BlackLedger","商行")};
         foreach(var (people,suffix) in groups){
             var def=DefDatabase<FactionDef>.GetNamed("RR_"+people);
             var population=def.GetModExtension<FolkCommunity>().population;
             Check(population.Sum(p=>p.weight)==100,"Population "+people);
+            if(ModsConfig.BiotechActive)
+                Check(!DefDatabase<XenotypeDef>.AllDefsListForReading.Any(x=>x!=XenotypeDefOf.Baseliner &&
+                    def.xenotypeSet?.Contains(x)==true),"No inherited population roll "+people);
             var manager=Find.FactionManager;
             Faction[] Instances()=>manager.AllFactionsListForReading.Where(f=>f.def==def).OrderBy(f=>f.loadID).ToArray();
             Check(def.requiredCountAtGameStart==0 && def.startingCountAtWorldCreation==1 &&
@@ -115,7 +125,8 @@ public sealed partial class FrontierChecks : GameComponent
                 manager.Add(FactionGenerator.NewGeneratedFaction(new FactionGeneratorParms(def)));
                 Check(Instances().Length==n,"Added "+n);
             }
-            if(!reload)CheckCommunity(Instances()[0],people);
+            if(!reload)CheckCommunity(Instances()[0],people,
+                d=>d!=null && population.Any(p=>p.family!="Human" && Matches(d,p.family)));
             Check(Instances().Select(f=>f.Name).Distinct().Count()==2,"Independent names");
             foreach(var f in Instances()){
                 string text=f.loadID+" "+f.Name;
@@ -125,11 +136,11 @@ public sealed partial class FrontierChecks : GameComponent
                     canGeneratePawnRelations:false,developmentalStages:DevelopmentalStage.Adult);
                 if(ModsConfig.BiotechActive){
                     var x=AncestryGeneration.Choose(req,XenotypeDefOf.Baseliner,.99f);
-                    Check(SetupControls.NativeLineages?x.defName=="RR_"+population.Last().family:x==XenotypeDefOf.Baseliner,"Selected provider "+x.defName);
+                    Check(SetupControls.NativeLineages?Matches(x,population.Last().family):x==XenotypeDefOf.Baseliner,"Selected provider "+x.defName);
                     if(SetupControls.NativeLineages)foreach(int percent in new[]{0,100}){
                         rules.ancestryPercent=percent;
                         var draws=Enumerable.Range(0,100).Select(i=>AncestryGeneration.Choose(req,XenotypeDefOf.Baseliner,(i+.5f)/100f)).ToList();
-                        Check(population.All(p=>draws.Count(d=>p.family=="Human"?d==XenotypeDefOf.Baseliner:d.defName=="RR_"+p.family)==p.weight),"Exact distribution "+percent);
+                        Check(population.All(p=>draws.Count(d=>Matches(d,p.family))==p.weight),"Exact distribution "+percent);
                     }
                     rules.ancestryPercent=63;
                 }
@@ -265,9 +276,11 @@ public sealed partial class FrontierChecks : GameComponent
         if(GenCommandLine.CommandLineArgPassed("rrcomposition")){RaidComposition();return;}
         if(GenCommandLine.CommandLineArgPassed("rrcommunities")){Communities();return;}
         if(GenCommandLine.CommandLineArgPassed("rimdndreload")){
-            var p=map.mapPawns.FreeColonistsSpawned.Single(q=>q.GetComp<OriginComp>()?.Build.Rank(C.Wizard)==20);
+            var saved=File.ReadAllLines(Path.Combine(Dir,"kit.txt"));
+            var p=map.mapPawns.FreeColonistsSpawned.Single(q=>q.ThingID==saved[0]);
+            Check(p.GetComp<OriginComp>().Build.Rank(C.Wizard)==20,"Recruit retained wizard levels");
             p.GetComp<OriginComp>().FitNewAdventurer();
-            Check(Kit(p)==File.ReadAllText(Path.Combine(Dir,"kit.txt")),"Recruit retained every item");
+            Check(Kit(p)==saved[1],"Recruit retained every item");
             return;
         }
         var fac=Faction.OfPirates;
@@ -387,7 +400,7 @@ public sealed partial class FrontierChecks : GameComponent
         var id=Kit(test);
         test.SetFaction(Faction.OfPlayer);
         Check(Kit(test)==id,"Recruit keeps gear");
-        File.WriteAllText(Path.Combine(Dir,"kit.txt"),id);
+        File.WriteAllLines(Path.Combine(Dir,"kit.txt"),new[]{test.ThingID,id});
         GameDataSaveLoader.SaveGame("Gear");
     }
 }

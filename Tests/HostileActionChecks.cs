@@ -25,6 +25,9 @@ public sealed partial class OriginComp
         Pawn Spawn(int i,bool enemy=true){
             var p=PawnGenerator.GeneratePawn(new PawnGenerationRequest(enemy?PawnKindDefOf.Pirate:PawnKindDefOf.Colonist,
                 enemy?Faction.OfPirates:Faction.OfPlayer,tile:map.Tile,forceGenerateNewPawn:true,canGeneratePawnRelations:false,
+                // An ancestry activation can legitimately consume the first decision.
+                // Exercise those openings separately in CheckCombatBrains.
+                forcedXenotype:ModsConfig.BiotechActive?XenotypeDefOf.Baseliner:null,
                 allowPregnant:false,mustBeCapableOfViolence:true,fixedBiologicalAge:25));
             GenSpawn.Spawn(p,center+IntVec3.East*i,map);
             spawned.Add(p);
@@ -69,6 +72,7 @@ public sealed partial class OriginComp
             foreach(var shot in mage.Caster.Position.GetThingList(map).OfType<ArcaneBolt>().ToList())shot.Destroy();
             mage.Caster.Destroy();
             var barbarian=Raider(C.Barbarian,6);
+            log($"Rage opener ancestry={barbarian.HeritageName} visible={barbarian.VisibleRaidFoe(victim)} ready={barbarian.HeroProblem(C.Barbarian)}");
             barbarian.TickHostileAdventurer(1);
             check(barbarian.Raging && barbarian.Charges("rage",2)==1,"Enemy Rage consumes a real charge");
             var fighter=Raider(C.Fighter,1);

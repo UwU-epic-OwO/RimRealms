@@ -20,7 +20,12 @@ public sealed partial class OriginComp
         check(legal.Count==allowed.Count && legal.Contains("pwk") && legal.All(id=>SilverCost(id)==0 || ReusableFocus(id) || id=="revivify"),
             "Raid spell choices have legal class sources and only the carried Revivify consumable");
         var spawned=new List<Pawn>();
+        // Team blasts can target a cluster anywhere in range of the raider,
+        // even when the intended victim stands alone.
+        var locals=map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer);
+        int reach=allowed.Where(Blast).Max(GroundRange);
         var center=GenRadial.RadialCellsAround(Caster.Position,64,false).First(c=>
+            !locals.Any(p=>p.Position.InHorDistOf(c+IntVec3.East*10,reach)) &&
             c.DistanceToSquared(Caster.Position)>900 && Enumerable.Range(0,11).All(i=>{
                 var cell=c+IntVec3.East*i;
                 return cell.InBounds(map) && cell.Standable(map) && !cell.Fogged(map) &&
@@ -90,6 +95,16 @@ public sealed partial class OriginComp
             var visitor=Spawn(10).GetComp<OriginComp>();
             check(visitor.MakeAdventurer(C.Wizard,11,"Evocation"),"Inspection fixture has a class");
             victim.GetComp<OriginComp>().CheckVisitor(visitor,check);
+            var settings=RimDndMod.Settings;
+            int priorCap=settings.enemySpellCap;
+            try{
+                for(int limit=0;limit<=9;limit++){
+                    settings.enemySpellCap=limit;
+                    check(legal.All(id=>visitor.EnemySpellAllowed(id)==
+                        (Pages[SpellLists.Index(id)].rank<=limit && !settings.bannedSpells.Contains(id))),
+                        $"Hostile spell filter at rank {limit} across {legal.Count} spells");
+                }
+            }finally{settings.enemySpellCap=priorCap;}
             visitor.Caster.Destroy();
             foreach(var path in new[]{C.Bard,C.Warlock,C.Wizard,C.Sorcerer}){
                 var enemy=Spawn(10).GetComp<OriginComp>();
@@ -109,6 +124,8 @@ public sealed partial class OriginComp
             }
             foreach(var path in new[]{C.Bard,C.Sorcerer,C.Druid,C.Warlock,C.Wizard,C.Cleric}){
                 var c=Raider(path,9);
+                check(c.RaidTargets().Count(p=>p.Position.InHorDistOf(c.Caster.Position,reach) && c.AdventurerFoe(p))==1,
+                    "One visible foe in blast range · "+path);
                 c.TryRaidSpell(victim);
                 log($"{path} chooses {c.spells?.cast}");
                 check(c.CastingSpell && c.spells.adventurerCast && c.spells.target==victim && !Blast(c.spells.cast) &&

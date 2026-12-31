@@ -186,18 +186,26 @@ public sealed partial class OriginComp
             }finally{rules.raidShare=saved;}
             check(new RaidLevels(Array.Empty<int>()).ceiling==1 &&
                 new RaidLevels(new[]{20,10,6,2,0}).party==12,"Unclassed baseline and strongest three");
-            var oldBuild=build;
-            build=AdventurerDraft(C.Fighter,16,true,null);
-            var limits=RaidLevels.For(map);
-            log($"Raid fixture level={limits.ceiling} multiplier={EnemyTuning.LevelPercent} adult={Caster.DevelopmentalStage} active={Active} map={Caster.Map==map}");
-            check(limits.ceiling==16,"Colony veteran sets the raid ceiling");
+            // Some CE fixtures already have a veteran. Use the strongest adult
+            // for the temporary build so another colonist cannot mask the ceiling.
+            var veteran=map.mapPawns.FreeColonistsSpawned
+                .Where(p=>p.DevelopmentalStage==DevelopmentalStage.Adult && !p.Downed && p is not SummonedPawn)
+                .Select(p=>p.GetComp<OriginComp>()).Where(c=>c!=null)
+                .OrderByDescending(c=>c.Active?c.Build.Level:0).First();
+            var oldBuild=veteran.build;
             var previous=map.mapPawns.AllPawnsSpawned.Select(p=>p.thingIDNumber).ToArray();
             var parms=new IncidentParms{
                 target=map,faction=pirates,points=8500f,forced=true,
                 raidStrategy=RaidStrategyDefOf.ImmediateAttack,raidArrivalMode=PawnsArrivalModeDefOf.EdgeWalkIn
             };
-            check(IncidentDefOf.RaidEnemy.Worker.TryExecute(parms),"8500-point pirate raid walks in");
-            build=oldBuild;
+            RaidLevels limits;
+            try{
+                veteran.build=AdventurerDraft(C.Fighter,16,true,null);
+                limits=RaidLevels.For(map);
+                log($"Raid fixture level={limits.ceiling} multiplier={EnemyTuning.LevelPercent} prior={oldBuild?.Level}");
+                check(limits.ceiling==16,"Colony veteran sets the raid ceiling");
+                check(IncidentDefOf.RaidEnemy.Worker.TryExecute(parms),"8500-point pirate raid walks in");
+            }finally{veteran.build=oldBuild;}
             var arrivals=map.mapPawns.AllPawnsSpawned.Where(p=>!previous.Contains(p.thingIDNumber)).ToList();
             check(arrivals.Count>0 && arrivals.All(p=>p.Faction==pirates && p.RaceProps.Humanlike && p is not SummonedPawn),
                 "Ordinary pirate raid brings no monsters or summons");

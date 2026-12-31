@@ -173,3 +173,11 @@ Run -rimdndclass -rrraids. Reverse the direct attack pool, leave the original El
 Run -rrfrontier -rrbrains -rrmist with Biotech. A 25-point torso cut can down a generated Sanguophage and cancel drafting at 66.7% health. Verify readiness after injury, preserve the positive charge assertion and check a downed pawn separately. For council runs distinguish a defeated chief, a secured standard, an individual return and a full withdrawal. A successful probe only establishes the assertions in its log.
 
 For a death during loading, repeat the council battle with -rrvillage -rrtransfer -rrportalloss. Verify survivors reach home, the contract remains open and LoadInProgress clears. Substitute -rrstretcher to ensure the portal still transports a living casualty.
+
+### Identity and isolation in populated colonies
+
+- Run the Frontier gear round trip in a CE and Medieval Overhaul colony that already has a level 20 wizard. Match the new recruit by ThingID, then verify class, level and the complete item manifest independently.
+- For -rimdndclass -rrraids, the temporary level 16 defender must set the actual ceiling. A pre-existing level 20 colonist masked this check in a CE save. Restore the build even if the incident fails. Use a colony with at most one defender above 16.
+- A victim alone in a seven-cell circle does not guarantee a single target. A bard can choose Shatter against a different group in range. Check the raider's own range before the targeted-spell assertion. Use baseliners to test class openings and -rrfrontier -rrbrains separately for ancestry powers with higher priority.
+- Run -rrfrontier -rrcommunities -rrenablelineages with an overlapping xenotype provider. Count families across all variants and verify the provider identity. Auto must not add another ordinary population roll for the same family.
+- Check the resolved FactionDef as well as the direct population draw. OutlanderFactionBase and TribeBase can supply an earlier roll, including entries from other mods. Run the four communities with Joe's 5e Xenos. Iron Tusk at 1,450 points and seed 5 previously had no members from its nonhuman population.
