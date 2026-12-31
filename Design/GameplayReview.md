@@ -8,6 +8,7 @@ Run each smoke probe on a separate disposable colony. Use `-rimdndclass` for the
 
 | Area | What can go wrong | Check before merging |
 | --- | --- | --- |
+| Special raid arrivals | Counting pawns at tick 450 missed sealed drop pods. A siege can spend its remaining budget before any class upgrades fit. | Run `-rrfrontier -rrplayraid` through tick 780. Compare `-rrsiege` with and without `-rrfree` and verify the siege lord, arrival mode and specialist levels. |
 | Missing automatic actions | Delegate with no personal rules could skip ancestry scans. A registered spell can still be unreachable in combat. | Run `-rrfrontier -rrbrains` with Biotech. Verify charges, both sides drinking, interruption and item counts. Run `-rimdndclass -rrcooldowns` for a friendly entering Hypnotic Pattern during warmup. |
 | West-facing animal textures | The west pawn mesh already mirrors its texture. Mirroring a skywyrm PNG too made the mount face east while its rider travelled west. | Run `Tests/CreatureArt.ps1`. Give the same mounted pair four normal-speed travel orders. Check the visible muzzle and rider against travel direction, then check left and right wing losses. Rotation values alone missed the error. |
 | Disguise leaks | A mimic lacked the ordinary chest menu and woke before the opening job finished. | Run `-rimdndclass -rrbeasts` in both languages. Compare the east chest choices and inspection, verify both Wisdom outcomes, then test damage and True Seeing. Public guide maintainers should replace the proximity warning with the DC 14 Wisdom save on opening. |

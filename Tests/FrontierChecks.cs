@@ -19,7 +19,10 @@ public sealed partial class FrontierChecks : GameComponent
         if(!GenCommandLine.CommandLineArgPassed("rrfrontier") || Current.ProgramState!=ProgramState.Playing)return;
         Find.TickManager.Pause();
         try{
-            if(GenCommandLine.CommandLineArgPassed("rrpyramid")){
+            if(GenCommandLine.CommandLineArgPassed("rrpicker"))FactionPicker(frame);
+            else if(GenCommandLine.CommandLineArgPassed("rrplayraid")){
+                if(frame==11)PlayRaid();
+            }else if(GenCommandLine.CommandLineArgPassed("rrpyramid")){
                 if(frame==11){
                     if(GenCommandLine.CommandLineArgPassed("rrscope"))RaidScope();
                     else if(GenCommandLine.CommandLineArgPassed("rrcurve"))PyramidCurve();

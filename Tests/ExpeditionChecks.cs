@@ -40,11 +40,17 @@ public sealed partial class FrontierChecks
                 return pawn.CurJobDef?.defName=="RR_FrontierUse";
             }
             var bell=r.posts.FirstOrDefault(t=>t.def.defName=="RR_FrontierVillage");
-            if(village)Check(Order(bell,team[0]),"Village interaction available");
+            if(village && !GenCommandLine.CommandLineArgPassed("rrplay"))Check(Order(bell,team[0]),"Village interaction available");
             int Charges(Pawn p)=>Enumerable.Range(1,9).Sum(p.GetComp<OriginComp>().SlotsLeft);
             int Slots()=>team.Sum(Charges);
             foreach(var p in team)p.GetComp<OriginComp>().PrepareFrontierTrial(magic);
             LogLine("Wizard preparation "+team[2].GetComp<OriginComp>().TrialBook);
+            if(GenCommandLine.CommandLineArgPassed("rrplay")){
+                foreach(var p in team)PackSupplies(p);
+                CameraJumper.TryJumpAndSelect(team[0]);
+                GameDataSaveLoader.SaveGame("03-Council");
+                return;
+            }
             int before=Slots();
             if(magic){
                 team[2].GetComp<OriginComp>().OpenFrontierTrial("flight",team[1],r.At(map,0,13),Check);
@@ -64,7 +70,7 @@ public sealed partial class FrontierChecks
             var exit=g.missionGate.exit.Position;
             var arrived=new System.Collections.Generic.HashSet<Pawn>();
             var timer=System.Diagnostics.Stopwatch.StartNew();
-            int duration=finish?9000:transfer||village?4200:1800;
+            int duration=finish?(GenCommandLine.CommandLineArgPassed("rrlong")?18000:9000):transfer||village?4200:1800;
             for(;elapsed<duration;elapsed++){
                 if(g.stage==GuildStage.Failed)break;
                 if(transfer){
@@ -233,6 +239,13 @@ public sealed partial class FrontierChecks
                 r.alarmAt=GuildLedger.Now;
                 g.Refresh();g.Refresh();
                 Check(r.reinforced && r.guards.Count==before+1,"One wave after breach");
+                return;
+            }
+            if(GenCommandLine.CommandLineArgPassed("rrplay") && !GenCommandLine.CommandLineArgPassed("rrbattle")){
+                actor.drafter.Drafted=true;
+                PackSupplies(actor);
+                CameraJumper.TryJumpAndSelect(actor);
+                GameDataSaveLoader.SaveGame("04-Warrens");
                 return;
             }
             if(GenCommandLine.CommandLineArgPassed("rrbattle")){

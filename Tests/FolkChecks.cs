@@ -182,7 +182,31 @@ public sealed partial class FrontierChecks
                 var before=candidate.genes?.Xenotype;
                 Check(AncestryGeneration.Choose(request,human,0)==human && resident.MakeAdventurer(PathClass.Fighter,3) &&
                     candidate.def==race && candidate.genes?.Xenotype==before,"HAR "+race.defName);
-                candidate.Destroy();
+                var leaderKind=DefDatabase<PawnKindDef>.AllDefs.First(k=>k.race==race && k.factionLeader);
+                var leaderRequest=new PawnGenerationRequest(leaderKind,faction,tile:map.Tile,forceGenerateNewPawn:true);
+                var leader=PawnGenerator.GeneratePawn(leaderRequest);
+                var escort=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Pirate,faction,tile:map.Tile,
+                    forcedXenotype:human,forceGenerateNewPawn:true,developmentalStages:DevelopmentalStage.Adult));
+                // Use the same faction for the HAR leader, restricted escort and
+                // an actual human hire. Existing non-baseliners remain legal draws.
+                Pawn hire=null;
+                for(int attempt=0;attempt<20;attempt++){
+                    var p=PawnGenerator.GeneratePawn(req);
+                    if(Ancestry.Native(p.genes?.Xenotype)){hire=p;break;}
+                    p.Destroy();
+                }
+                Check(hire!=null,"Generated an unrestricted human hire");
+                var roster=new[]{leader,candidate,escort,hire};
+                var anchor=map.mapPawns.FreeColonistsSpawned.First().Position;
+                foreach(var p in roster)GenSpawn.Spawn(p,CellFinder.RandomClosewalkCellNear(anchor,map,8),map);
+                var lord=Verse.AI.Group.LordMaker.MakeNewLord(faction,
+                    new LordJob_AssaultColony(faction,canKidnap:false,canSteal:false),map,roster);
+                var mercenary=hire.genes.Xenotype;
+                Check(leader.def==race && leader.kindDef.factionLeader &&
+                    AncestryGeneration.Choose(leaderRequest,human,0)==human && escort.genes.Xenotype==human &&
+                    Ancestry.Native(mercenary) && roster.All(p=>p.Faction==faction && lord.ownedPawns.Contains(p)),
+                    $"Mixed roster {leader.kindDef} locked {escort.genes.Xenotype} unrestricted {mercenary}");
+                foreach(var p in roster)p.Destroy();
                 settings.adventurerAncestries=false;settings.ancestryPercent=20;
             }
             var original=settings.Copy();

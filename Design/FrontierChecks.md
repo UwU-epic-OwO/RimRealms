@@ -143,3 +143,16 @@ Both provider combinations passed the new checks and the Community reload withou
 ### Remaining release work
 
 Retest the faction picker, mixed HAR groups with a restricted leader and a human mercenary, live sieges and drop pods, and an extended player-directed council evacuation. Check individual stat-report hovers in both languages and run a clean packaged build before signing off. The guide maintainer should explain that authored communities use one population table, including external variants, while the external ancestry slider affects eligible outsiders. No additional player action is required. No Workshop upload or versioned release in this pass.
+
+## Milestone 1.5 Phase E, second pass
+
+Use a fresh disposable Biotech autostart colony per run with the smoke build and `-rrfrontier`. These switches generate fixtures, never player defaults.
+
+- `-rrpicker` opened the world creation faction picker with four starting organizations. Checked the Simplified Chinese capture. Two `-rrfolk -rrhar` runs formed a single assault group with a Cinder leader, another HAR pawn, a forced baseliner and a dynamically generated human hire. The first hire rolled RR_Dwarf.
+- `-rrplayraid` retained CenterDrop and ImmediateAttack. Six pirates emerged including four specialists. Add `-rrsiege` for a 2,400 point EdgeWalkIn siege. With the same seed and 100% requested share, standard pricing produced 15 ordinary pirates. Adding `-rrfree` removed the class surcharge and produced 10 specialists among 15. Both retained the siege lord. This measures a specific siege roster with protected roles and limited spare points. It does not estimate general raid frequency.
+- `-rrexpedition -rrwarcouncil -rrbattle -rrvillage -rrkit -rrneutral -rrplay` saves before ordering the bell interaction. Use `-rrexpedition -rrwarrens -rrquiet -rrplay` for a lone scout on a peaceful rescue.
+- Add `-rrlong` to a finish trial for an 18,000 tick limit. Seed 215 returned five by tick 7,870 and cleared loading. Seed 217 reached Claim but only one went home. A hauler fled and went down, leaving nobody standing on site and loading still active at timeout. Neither trial completed a truce. The engine checks passed in both runs. Claim alone does not establish successful evacuation.
+
+Use `Tests/ExportPlaySave.ps1 -Source <fixture.rws> -SaveFolder <empty-directory>` on each generated save. It removes six empty smoke components and refuses to overwrite a file. Verified 565 packaged files against the extracted build. Reloaded all five exports with that build and ColonyLab for eight batches of 180 ticks each without engine errors. The separate interactive profile uses Harmony, Core, Biotech and RimRealms alone.
+
+Before release, check the council with manual intervention, a successful truce, evacuation with a conscious carrier, recovery when the last carrier falls, rescue text and stat report hovers in both languages. The Chinese startup log still reports seven translation issues of unconfirmed origin despite the passing localization check. No new player commands or guide steps in this pass.
