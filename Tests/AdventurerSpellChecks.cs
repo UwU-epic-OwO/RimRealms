@@ -130,6 +130,55 @@ public sealed partial class OriginComp
                 else c.CancelCast();
                 c.Caster.Destroy();
             }
+            // Deliberately reverse kit order. A free attack must not mask the
+            // signature, and a visible Shield must not waste a missile slot.
+            foreach(bool raid in new[]{true,false}){
+                var c=Spawn(10,raid).GetComp<OriginComp>();
+                var target=Spawn(2,!raid);
+                // Level ten grants the third cantrip. At nine the kit only
+                // prepares Shocking Grasp and Ray of Frost, leaving Fire Bolt out.
+                if(raid)check(c.MakeAdventurer(C.Fighter,10,"Eldritch Knight"),"Hostile knight");
+                else{
+                    c.Caster.drafter.Drafted=true;
+                    c.build=AdventurerDraft(C.Fighter,10,true,null,"Eldritch Knight");
+                    c.PrepareAdventurer(C.Fighter);
+                    c.Invalidate();
+                    c.PersonalPaused=true;
+                    c.SetDelegate(3);
+                }
+                c.Caster.jobs.StopAll();
+                c.Caster.stances.SetStance(new Stance_Mobile());
+                string[] pool={"bolt","frostRay","magicMissile"};
+                bool Attack()=>raid?c.RaidOffense(pool,target):c.AutoOffensiveSpell(target);
+                log($"Knight raid={raid} prepared={c.Prepared("magicMissile")} slots={c.SlotsLeft(1)} ready={c.SpellReady}");
+                check(Attack() && c.spells.cast=="magicMissile","Signature before filler raid="+raid+" choice="+c.spells?.cast);
+                c.CancelCast();
+                var ward=target.GetComp<OriginComp>().Ledger;
+                ward.shield=30;ward.shieldUntil=PowerTick+360;
+                int beforeMissile=c.SlotsLeft(1);
+                check(Attack() && c.spells.cast!="magicMissile" && c.SlotsLeft(1)==beforeMissile,
+                    "Shield prompts another attack raid="+raid+" choice="+c.spells?.cast);
+                c.CancelCast();
+                ward.shieldUntil=0;
+                if(!raid){
+                    c.SetDelegate(1);
+                    check(Attack() && c.spells.rank==0,"Conservative skips ranked signature despite personal profile");
+                    c.CancelCast();
+                }else{
+                    var peers=new[]{"bolt","frostRay"};
+                    check(peers.All(id=>c.RaidReady(id) && c.AdventurerCastValid(id,target)),"Both cantrips prepared, safe and in range");
+                    int tick=GenTicks.TicksGame;
+                    try{
+                        check(c.RaidOffense(peers,target),"First cantrip");
+                        string first=c.spells.cast;
+                        c.CancelCast();
+                        Find.TickManager.DebugSetTicksGame(tick+180);
+                        check(c.RaidOffense(peers,target) && c.spells.cast!=first,"Equal-priority attacks rotate");
+                        c.CancelCast();
+                    }finally{Find.TickManager.DebugSetTicksGame(tick);}
+                }
+                c.Caster.Destroy();target.Destroy();
+            }
             var restrained=Spawn(7);
             var protector=Raider(C.Wizard,9);
             var controller=victim.GetComp<OriginComp>();

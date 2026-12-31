@@ -98,12 +98,16 @@ public sealed partial class OriginComp
     bool AutoOffensiveSpell(Pawn enemy)
     {
         if(enemy==null)return false;
+        if(Delegated)return RankedOffense(OffensiveOrder,enemy,raid:false);
         foreach(string id in OffensiveOrder){
-            if(Mode(id)==AutoMode.Off)continue;
-            int rank=Pages[DivineIndex(id)].rank;
-            if(!Auto(id,1,rank>0 && LastCastUse(id,rank)))continue;
-            if(AutoArea(id)?TryPlayerArea(id,rank,enemy):BeginSpell(id,rank,enemy,true))return true;
+            if(Mode(id)!=AutoMode.Off && TryAutoAttack(id,enemy))return true;
         }
         return false;
+    }
+
+    bool TryAutoAttack(string id,Pawn enemy){
+        int rank=Pages[DivineIndex(id)].rank;
+        if(!Auto(id,1,rank>0 && LastCastUse(id,rank)))return false;
+        return AutoArea(id)?TryPlayerArea(id,rank,enemy):BeginSpell(id,rank,enemy,true);
     }
 }

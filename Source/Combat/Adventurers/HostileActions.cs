@@ -161,21 +161,18 @@ public sealed partial class OriginComp
 
     bool FinisherTarget(Pawn p)=>p.GetComp<OriginComp>() is {CurrentVitality:<=100} &&
         (p.Drafted || FightingUs(p));
-    bool RaidOffense(string[] kit,Pawn target){
-        // Vary legal attacks across encounters. A repeatable cantrip at the
-        // head of the list must not make every later control spell unreachable.
-        int start=(Caster.thingIDNumber+PowerTick/180)%kit.Length;
-        if(kit==thirdKit || kit==mageKit && Build.Level<=2)start=0;
-        if(kit==druidKit && Build.Subclass(C.Druid)=="Stars")start=Array.IndexOf(kit,"guiding");
-        for(int n=0;n<kit.Length;n++){
-            string id=kit[(start+n)%kit.Length];
-            if(id is "revivify" or "shield" or "magicalSilence" or "rebuke" or "hold" || RaidField(id) || RaidHealing(id) || RaidBuff(id) || Blast(id) || RaidSelf(id) || id is "misty" or "haste" or "meteorSwarm")continue;
-            if(id=="pwk" && (!RaidEscalated || !FinisherTarget(target) || RaidReserved(target,id)))continue;
-            if(id=="hex" && Caster.equipment?.Primary==null)continue;
-            if((RaidDebuff(id) || id=="guiding") && RaidReserved(target,id))continue;
-            if(RaidCast(id,target))return true;
-        }
-        return false;
+    // The kit grants access. Reactions, rescue, area and self spells have
+    // their own decision paths and must never fall through to direct fire.
+    static bool DirectRaidSpell(string id)=>!RaidField(id) && !RaidHealing(id) && !RaidBuff(id) &&
+        !Blast(id) && !RaidSelf(id) && id is not ("revivify" or "shield" or "magicalSilence" or "rebuke" or "hold" or "misty" or "haste" or "meteorSwarm");
+
+    bool RaidOffense(string[] kit,Pawn target)=>RankedOffense(kit,target,raid:true);
+
+    bool TryRaidAttack(string id,Pawn target){
+        if(id=="pwk" && (!RaidEscalated || !FinisherTarget(target) || RaidReserved(target,id)))return false;
+        if(id=="hex" && Caster.equipment?.Primary==null)return false;
+        if((RaidDebuff(id) || id=="guiding") && RaidReserved(target,id))return false;
+        return RaidCast(id,target);
     }
 
     internal void TickHostileAdventurer(int delta){
@@ -306,7 +303,7 @@ public sealed partial class OriginComp
             if(enemy==null || enemy.held==null && enemy.twinHeld==null)continue;
             if(!AdventurerFoe(p) || !ValidSpellTarget(p) ||
                 !Friendly(enemy.held) && !Friendly(enemy.twinHeld))continue;
-            if(kit.Contains("magicMissile") && RaidCast("magicMissile",p) ||
+            if(!enemy.Shielded && kit.Contains("magicMissile") && RaidCast("magicMissile",p) ||
                 kit.Contains("guiding") && !RaidReserved(p,"guiding") && RaidCast("guiding",p) ||
                 RaidOffense(kit,p))return true;
         }

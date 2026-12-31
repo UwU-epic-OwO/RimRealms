@@ -71,3 +71,24 @@ Use `-rrfrontier -rrexpedition -rrwarcouncil -rrbattle`. Compare with `-rrmagic`
 No team cleared the hall within 30 seconds. These are short, direct engagements with combat delegation, with no retreat order or attempt to use the truce. Loose item value includes party drops. Repeat with player-directed approaches before tuning the council or estimating a completion rate.
 
 All six objective scenarios reached the return phase in scripted checks. The two deadline failures denied payment. Peaceful rescue and survey runs passed. Both Warrens payment branches survived withdrawal, re-entry and two reloads. An older pre-Frontier bounty save resumed in Assault and paid XP once. The mine evacuation is a timed escape-shaft interaction. The miners do not travel as individual followers. The faction picker UI, extended player-led combat and third-party ancestry combinations still need hands-on coverage.
+
+## Milestone 1.5 D · Attack selection and directed combat
+
+Hostile kits and delegated prepared attacks share threat ranking. Each controller checks its own permissions, resources and target safety. Personal Auto retains its order. The original level 9 Eldritch Knight opener passed before and after. With a reordered hostile kit and a separate delegated caster, both started Magic Missile against an exposed target and switched under Shield without spending a first-level slot. Conservative delegation used a cantrip. Use level 10 for rotation at eight cells. At level 9 one of the two prepared cantrips requires contact. Check both ranged options before advancing 180 ticks.
+
+Raid, raid magic, cooldown and delegation probes passed. Combat brain checks counted 77 player spell policies, 73 hostile and 60 shared. Registry coverage does not imply every action was cast. Potion and goodberry checks passed. Hussar aiming factors matched their stat explanations at both weapon scales (0.8375 and 0.75625, displayed to four decimals). One delegated Sanguophage check failed at 0.667 health. Two all-DLC reruns and one Biotech rerun passed with added diagnostics. Cause unresolved. Checked the delegated chapter in English and Simplified Chinese. CE and Medieval Overhaul were not repeated in this pass.
+
+### War council
+
+Run -rrfrontier -rrexpedition -rrwarcouncil -rrbattle with a level 17 fighter, cleric and two wizards. Add -rrsecond for seed 217. Add -rrmagic for Fly and Web with Counterspell prepared, then -rrwithdraw for movement toward the stairs after 120 ticks.
+
+| Seed | Orders | Ticks | Party dead | Other down | Slots spent | Loose value | ms/tick |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 215 | Direct | 1800 | 1 | 1 | 1 | 1254 | 3.38 |
+| 217 | Direct | 1800 | 0 | 2 | 1 | 999 | 3.43 |
+| 215 | Magic | 1800 | 0 | 3 | 2 | 1200 | 1.98 |
+| 217 | Magic | 744 | 0 | 4 | 2 | 1510 | 2.65 |
+| 215 | Magic and withdraw | 1800 | 1 | 1 | 2 | 804 | 2.77 |
+| 217 | Magic and withdraw | 1800 | 0 | 2 | 2 | 1044 | 2.95 |
+
+Four defenders remained standing in every run. Both withdrawal runs accepted four orders. Two pawns came within five cells of the stairs during each run and one stood there at the end. This checks movement only. Crossing the map boundary under fire remains untested. Loose items include party drops. Concurrent game processes limit timing comparisons. Keep pricing unchanged pending longer player-directed trials.

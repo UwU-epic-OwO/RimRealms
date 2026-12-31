@@ -80,6 +80,7 @@ public sealed partial class OriginComp
                 if(type.defName is "Dirtmole" or "Impid" or "Starjack")p.pather.StartPath(pos+IntVec3.West*3,PathEndMode.OnCell);
                 check(Math.Abs(c.FolkFactor(gift.statName)-(1+gift.bonus/100d))<.0001,"Passive "+type.defName);
                 int before=c.Charges(gift.actionId,c.FolkUses);
+                if(type.defName=="Sanguophage")log($"Blood mist drafted={p.Drafted} down={p.Downed} awake={p.Awake()} delegated={c.Delegated} canAuto={c.CanAutomate} visible={c.VisibleFoe(9)} wound={WorstWound(p)!=null} ready={c.HeritageReady}");
                 if(raid)c.TickHostileAdventurer(1);
                 else{
                     check(c.Actions().Any(a=>a.Id==gift.actionId && a.CanAuto && a.Name==gift.Power),"Tray "+gift.Power);
@@ -87,6 +88,23 @@ public sealed partial class OriginComp
                 }
                 check(c.Charges(gift.actionId,c.FolkUses)==before-1 && c.PersonalFolk(type.defName),
                     $"{type.defName} raid={raid} health={p.health.summaryHealth.SummaryHealthPercent} moving={p.pather.Moving} triggered");
+                if(type.defName=="Hussar"){
+                    var aim=StatDefOf.AimingDelayFactor.parts.OfType<ClassPart>().Single();
+                    var req=StatRequest.For(p);
+                    float Aim(){float factor=1;aim.TransformValue(req,ref factor);return factor;}
+                    p.equipment.DestroyAllEquipment();
+                    float raw=Aim();
+                    check(raw<1 && Math.Abs(c.FolkFactor("AimingDelayFactor")-.9*.75)<.0001,"Hussar passive and active stack");
+                    foreach(var (gun,share) in new[]{("Gun_AssaultRifle",50),("Gun_Autopistol",75)}){
+                        p.equipment.AddEquipment((ThingWithComps)ThingMaker.MakeThing(ThingDef.Named(gun)));
+                        double expected=1-(1-raw)*share/100d;
+                        string report=aim.ExplanationPart(req);
+                        log($"{gun} aim {Aim()} expected {expected} report {report}");
+                        check(Math.Abs(Aim()-expected)<.0001 && report.Contains(share+"%") &&
+                            report.Contains("×"+expected.ToString("0.####")),"Hussar aim report "+gun);
+                        p.equipment.DestroyAllEquipment();
+                    }
+                }
                 check(!c.UseXenotype(gift,raid),"No double spending");
                 p.Destroy();opponent.Caster.Destroy();
             }

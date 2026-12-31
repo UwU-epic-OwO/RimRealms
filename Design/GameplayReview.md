@@ -163,3 +163,7 @@ Quick Start and Fine tuning use the same left-to-right Raid size control. Run -r
 ### Rising Pyramid
 
 Run -rrfrontier -rrpyramid -rrcurve for share endpoints, party width and adjacent roster changes. Run -rrfrontier -rrpyramid -rrsmall -rrseed93 with and without -rrpeak. Continuous incident sweeps can reuse protected world pawns. Compare fresh arrivals and log exclusions before treating underspend as a pricing bug. Repeat -rrfrontier -rrcomposition for a full-strength party, fixed ranks and zero cost. Run -rrfrontier -rrpyramid -rrscope with and without Biotech. A class-only filter can still change an outside raid through earlier xenotype pricing. At 100% ancestry verify vanilla pirates retain their roster while Iron Tusk can still train. Guide maintainers should show the Quick Start faction scope, party-size relief and independent fixed-level control.
+
+### Attack priority and immunity
+
+Run -rimdndclass -rrraids. Reverse the direct attack pool, leave the original Eldritch Knight opener intact, then enable Shield on the same target. Check both controllers select another legal attack without consuming the missile slot. A reserved or banned spell must never become legal because of its priority. Personal Auto keeps its configured order. Repeat -rrfrontier -rrbrains with Biotech and all DLC. For Hussar compare the class stat part before equipping a gun, the actual equipped factor and its rendered explanation at 50% and 75% weapon scaling. Guide maintainers should include the Shield example in delegated combat.

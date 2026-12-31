@@ -36,8 +36,32 @@ public sealed partial class FrontierChecks
                 team[3].GetComp<OriginComp>().OpenFrontierTrial("web",team[1],r.At(map,0,13),Check);
             }
             int Enemies()=>r.guards.Count(p=>p.Spawned && !p.Dead && !p.Downed);
-            int elapsed=0;
-            for(;elapsed<1800 && Enemies()>0 && team.Any(p=>!p.Dead && !p.Downed);elapsed++)Find.TickManager.DoSingleTick();
+            bool withdraw=GenCommandLine.CommandLineArgPassed("rrwithdraw");
+            int elapsed=0,orders=0;
+            var exit=g.missionGate.exit.Position;
+            var arrived=new System.Collections.Generic.HashSet<Pawn>();
+            var timer=System.Diagnostics.Stopwatch.StartNew();
+            for(;elapsed<1800 && Enemies()>0 && team.Any(p=>!p.Dead && !p.Downed);elapsed++){
+                if(withdraw && elapsed==120){
+                    var cells=GenRadial.RadialCellsAround(exit,4,false).Where(cell=>cell.InBounds(map) &&
+                        cell.Standable(map) && cell.GetFirstPawn(map)==null).ToList();
+                    foreach(var p in team.Where(p=>p.Spawned && !p.Dead && !p.Downed)){
+                        int index=cells.FindIndex(cell=>p.CanReach(cell,PathEndMode.OnCell,Danger.Deadly));
+                        if(index<0)continue;
+                        var job=JobMaker.MakeJob(JobDefOf.Goto,cells[index]);
+                        if(!p.jobs.TryTakeOrderedJob(job,requestQueueing:false))continue;
+                        cells.RemoveAt(index);
+                        orders++;
+                    }
+                }
+                Find.TickManager.DoSingleTick();
+                if(withdraw && elapsed>=120)foreach(var p in team)
+                    if(p.Spawned && !p.Downed && p.Position.InHorDistOf(exit,5))arrived.Add(p);
+            }
+            timer.Stop();
+            int near=team.Count(p=>p.Spawned && !p.Downed && p.Position.InHorDistOf(exit,5));
+            LogLine($"Directed={withdraw} orders={orders} everNear={arrived.Count} endNear={near} msPerTick={timer.Elapsed.TotalMilliseconds/Math.Max(1,elapsed):F2}");
+            if(withdraw)Check(orders>0,"Player movement accepted during delegation");
             int loot=(int)map.listerThings.AllThings.Where(t=>t.def.category==ThingCategory.Item).Sum(t=>t.MarketValue*t.stackCount);
             LogLine($"Battle seed={seed} magic={magic} ticks={elapsed} defenders={Enemies()} fallen={team.Count(p=>p.Dead)} down={team.Count(p=>p.Downed && !p.Dead)} spent={before-Slots()} looseLoot={loot}");
         }finally{Rand.PopState();}
