@@ -1,0 +1,125 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using RimWorld;
+using Verse;
+using Verse.AI.Group;
+using C=RimDND.PathClass;
+
+namespace RimDND;
+
+public sealed partial class OriginComp
+{
+    // Smoke only. Each file is a shard of paired fights, one fresh roster per row.
+    void MonsterTrials(Map map,Action<string> log){
+        var dir=GenFilePaths.SaveDataFolderPath;
+        var center=PrepareCombatField(map);
+        Caster.DeSpawn();
+        var field=CellRect.CenteredOn(center,31,15);
+        foreach(var cell in field)map.terrainGrid.SetTerrain(cell,TerrainDefOf.Soil);
+        var output=Path.Combine(dir,"duels.csv");
+        File.WriteAllText(output,"species,seed,level,size,ticks,result,out,deaths,damage,hp,flat,base,scores,firstHit,party,variant\n");
+        log($"mode={RimDndMod.Settings.mode} normalized={RimDndMod.Settings.normalizeAnimals}");
+        var roles=new[]{C.Fighter,C.Cleric,C.Wizard,C.Warlock};
+        var stats=new[]{new[]{16,12,14,10,12,10},new[]{14,10,14,10,16,10},new[]{10,14,14,16,12,8},new[]{10,14,14,10,10,16}};
+        var original=map.mapPawns.AllPawnsSpawned.ToHashSet();
+        bool Up(Pawn p)=>!p.Dead && !p.Downed && p.Spawned && p.Map==map;
+        ThingWithComps Item(string id){
+            var def=ThingDef.Named(id);
+            var item=(ThingWithComps)ThingMaker.MakeThing(def,def.MadeFromStuff?ThingDefOf.Steel:null);
+            item.TryGetComp<CompQuality>()?.SetQuality(QualityCategory.Normal,ArtGenerationContext.Outsider);
+            return item;
+        }
+        foreach(var row in File.ReadAllLines(Path.Combine(dir,"trial.txt"))){
+            var a=row.Trim().Split(' ');
+            if(a.Length<4)continue;
+            int seed=int.Parse(a[1]),level=int.Parse(a[2]),size=int.Parse(a[3]);
+            string variant=a.Length>4?a[4]:"stock";
+            if(variant is not ("stock" or "ten" or "cloth"))throw new Exception(row);
+            var team=new List<Pawn>();
+            map.weatherManager.TransitionTo(WeatherDefOf.Clear);
+            for(int i=0;i<size;i++){
+                Rand.PushState(seed*100+i);
+                try{
+                    var p=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist,Faction.OfPlayer,
+                        tile:map.Tile,forceGenerateNewPawn:true,canGeneratePawnRelations:false,allowPregnant:false,
+                        mustBeCapableOfViolence:true,fixedBiologicalAge:25,allowAddictions:false,
+                        forcedXenotype:ModsConfig.BiotechActive?XenotypeDefOf.Baseliner:null));
+                    foreach(var trait in p.story.traits.allTraits.ToList())p.story.traits.RemoveTrait(trait);
+                    p.apparel.DestroyAll();
+                    p.equipment.DestroyAllEquipment();
+                    p.inventory.innerContainer.ClearAndDestroyContents();
+                    if(variant!="cloth")p.apparel.Wear((Apparel)Item("Apparel_FlakVest"));
+                    p.equipment.AddEquipment(Item("MeleeWeapon_LongSword"));
+                    foreach(var skill in new[]{SkillDefOf.Shooting,SkillDefOf.Melee})p.skills.GetSkill(skill).Level=10;
+                    GenSpawn.Spawn(p,center+new IntVec3(-6,0,new[]{0,2,-2,4}[i]),map);
+                    var c=p.GetComp<OriginComp>();
+                    var b=c.GeneratedScores();
+                    b.Base=stats[i].ToArray();
+                    b.Child=b.Adult=new int[6];
+                    c.ApplySpent(b);
+                    c.build=AdventurerDraft(roles[i],level,false,b.Scores);
+                    c.ApplySpent(b);
+                    c.PrepareAdventurer(roles[i]);
+                    c.Invalidate();
+                    p.drafter.Drafted=true;
+                    c.PersonalPaused=true;
+                    c.SetDelegate(3);
+                    c.SetMovement(8);
+                    if(!c.Delegated || c.Build.Level!=level || p.equipment.Primary.Stuff!=ThingDefOf.Steel ||
+                        !p.equipment.Primary.TryGetQuality(out var q) || q!=QualityCategory.Normal ||
+                        p.apparel.WornApparel.Count!=(variant=="cloth"?0:1) || !Up(p))throw new Exception("Roster "+row);
+                    team.Add(p);
+                }finally{Rand.PopState();}
+            }
+            var faction=Faction.OfAncientsHostile;
+            var kind=PawnKindDef.Named("RimRealms_"+a[0]);
+            Rand.PushState(seed);
+            try{
+                var beast=PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind,forceGenerateNewPawn:true,
+                    fixedBiologicalAge:kind.RaceProps.lifeStageAges.Last().minAge+1));
+                if(beast is SummonedPawn)throw new Exception("Bound summon requires an owner "+row);
+                beast.SetFactionDirect(faction);
+                GenSpawn.Spawn(beast,center+new IntVec3(6,0,0),map);
+                GuildUndead.Provision(beast);
+                LordMaker.MakeNewLord(faction,new LordJob_AssaultColony(faction,false,false,false,false,false),map,new[]{beast});
+                var c=beast.GetComp<OriginComp>();
+                var b=c?.Read();
+                if(!Up(beast) || !beast.HostileTo(team[0]))throw new Exception("Bad spawn "+row);
+                if(b!=null && b.Kind=="Species"){
+                    // Remove individual variation. Preserve each actual species baseline.
+                    b.Base=b.Baseline.ToArray();
+                    if(variant=="ten")b.Baseline=Block.Tens;
+                    c.ApplySpent(b);
+                    c.Invalidate();
+                    b=c.Read();
+                }
+                string Vector(int[] v)=>v==null?"none":string.Join("/",v);
+                if(b?.Kind!="Species")throw new Exception("No species profile "+row);
+                int flat=WeaponBonuses.Flat(b,WeaponFamily.Melee);
+                string profile=flat+","+Vector(b?.Baseline)+","+Vector(b?.Scores);
+                string party=string.Join("|",team.Select(p=>Vector(p.GetComp<OriginComp>().Read().Scores)));
+                var actors=team.Append(beast).ToList();
+                int t=0,first=-1;
+                while(t<1800 && Up(beast) && team.Any(Up)){
+                    SyncTestPositions(actors);
+                    Find.TickManager.DoSingleTick();
+                    t++;
+                    if(first<0 && beast.records.GetValue(RecordDefOf.DamageDealt)>0)first=t;
+                }
+                string result=Up(beast)?team.Any(Up)?"timeout":"monster":team.Any(Up)?"party":"mutual";
+                File.AppendAllText(output,FormattableString.Invariant(
+                    $"{a[0]},{seed},{level},{size},{t},{result},{team.Count(p=>!Up(p))},{team.Count(p=>p.Dead)},{beast.records.GetValue(RecordDefOf.DamageDealt):F1},{beast.health.summaryHealth.SummaryHealthPercent:F3},{profile},{first},{party},{variant}\n"));
+                foreach(var p in actors.Concat(map.mapPawns.AllPawnsSpawned.Where(p=>!original.Contains(p))).Distinct().ToList()){
+                    if(p.Corpse?.Spawned==true)p.Corpse.Destroy();
+                    else if(p.Spawned)p.DeSpawn();
+                }
+                foreach(var cell in field)
+                    foreach(var thing in cell.GetThingList(map).ToList())
+                        if(thing is Fire or Projectile or Filth || thing.def.category==ThingCategory.Item)thing.Destroy();
+            }finally{Rand.PopState();}
+        }
+        log("Monster matrix complete");
+    }
+}

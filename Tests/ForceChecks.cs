@@ -68,6 +68,7 @@ public sealed partial class OriginComp
         bool Flag(string s)=>GenCommandLine.CommandLineArgPassed("rr"+s);
         var map=Caster.Map;
         Current.Game.GetComponent<SetupControls>().nativeLineages=ModsConfig.BiotechActive;
+        if(Flag("monsters")){MonsterTrials(map,log);return;}
         // Single quarry contracts have no point-scaled company.
         var kinds=Enum.GetValues<CompanyKind>().Where(k=>k!=CompanyKind.Quarry);
         if(Flag("matrix")){
