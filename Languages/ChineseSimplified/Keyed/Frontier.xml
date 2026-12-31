@@ -89,4 +89,32 @@
   <RR_DeployCult>护卫守住前排，祭台和侧厅可能有施法者。</RR_DeployCult>
   <RR_DeployUndead>亡灵集结在中央通道，深处的石棺旁还有亲卫。</RR_DeployUndead>
   <RR_DeployAdventurers>冒险者在北厅结阵，协同保护统帅。</RR_DeployAdventurers>
+  <RR_Apiary>蜂场失守</RR_Apiary>
+  <RR_ApiaryTerms>建议等级 {0}。一只枭熊撞破了木栅。蜂箱之间留有射界。\n\n击倒枭熊。</RR_ApiaryTerms>
+  <RR_BridgeToll>巨魔过路费</RR_BridgeToll>
+  <RR_BridgeTollTerms>建议等级 {0}。巨魔拦住了桥面，两侧浅滩可绕行。\n\n击倒巨魔。</RR_BridgeTollTerms>
+  <RR_Gunposts>双哨火线</RR_Gunposts>
+  <RR_GunpostsTerms>建议等级 {0}。步枪手和工兵在公路两侧交错设防。\n\n击倒后方哨位的队长。</RR_GunpostsTerms>
+  <RR_HungryVault>会吃人的金库</RR_HungryVault>
+  <RR_HungryVaultTerms>建议等级 {0}。北面金库有一个宝箱是拟形怪。\n\n击倒盗首。无需开箱。</RR_HungryVaultTerms>
+  <RR_GreenTide>绿潮压境</RR_GreenTide>
+  <RR_GreenTideTerms>建议等级 {0}。接取后 1 小时，战帮将袭击这座基地。\n\n击退整支战帮。</RR_GreenTideTerms>
+  <RR_Defense>本地防御</RR_Defense>
+  <RR_DefenseRules>留在基地迎战。击倒或赶走全部来敌后，到公告板领取报酬。</RR_DefenseRules>
+  <RR_NoEntry>来袭方向没有可通行的入口。</RR_NoEntry>
+  <RR_TideIncoming>从{0}来袭，留意座狼。</RR_TideIncoming>
+  <RR_Edge0>北侧</RR_Edge0>
+  <RR_Edge1>东侧</RR_Edge1>
+  <RR_Edge2>南侧</RR_Edge2>
+  <RR_Edge3>西侧</RR_Edge3>
+  <RR_LoneBeast>{0} ×1 · {1} · 单体狩猎</RR_LoneBeast>
+  <RR_ForceGunners>双哨佣兵</RR_ForceGunners>
+  <RR_ForceThieves>金库盗匪</RR_ForceThieves>
+  <RR_ForceTide>绿皮战帮</RR_ForceTide>
+  <RR_DeployGunners>前哨配冲锋枪，后哨步枪手掩护。</RR_DeployGunners>
+  <RR_DeployThieves>盗匪在北面金库集结。</RR_DeployThieves>
+  <RR_WildTarget>野生猎物，不涉及派系关系。</RR_WildTarget>
+  <RR_TideEnemy>来袭者来自已与你敌对的{0}。</RR_TideEnemy>
+  <RR_TideLocal>独立战帮，击退他们不会损害派系关系。</RR_TideLocal>
+  <RR_GunnerCrossfire>枪手依托沙袋封锁道路。</RR_GunnerCrossfire>
 </LanguageData>

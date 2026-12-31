@@ -32,6 +32,8 @@
        the parent faction's xenotype table, including third-party additions. -->
   <FactionDef ParentName="OutlanderFactionBase">
     <defName>RR_SilverChorus</defName>
+    <allowedCultures Inherit="False"><li>Rustican</li></allowedCultures>
+    <requiredMemes Inherit="False"><li MayRequire="Ludeon.RimWorld.Ideology">Individualist</li></requiredMemes>
     <label>Silver Chorus</label>
     <description>Travelling performers carry news, shelter fugitives and trade information between settlements.</description>
     <xenotypeSet Inherit="False"><xenotypeChances /></xenotypeSet>
@@ -86,6 +88,8 @@
   </RulePackDef>
   <FactionDef ParentName="TribeBase">
     <defName>RR_VerdantCompact</defName>
+    <allowedCultures Inherit="False"><li>Corunan</li></allowedCultures>
+    <requiredMemes Inherit="False"><li MayRequire="Ludeon.RimWorld.Ideology">NaturePrimacy</li></requiredMemes>
     <label>Verdant Compact</label>
     <description>Wardens patrol the forest roads and keep hunters from disturbing dangerous nesting grounds.</description>
     <xenotypeSet Inherit="False"><xenotypeChances /></xenotypeSet>
@@ -142,6 +146,8 @@
   </RulePackDef>
   <FactionDef ParentName="OutlanderFactionBase">
     <defName>RR_IronTusk</defName>
+    <allowedCultures Inherit="False"><li>Kriminul</li></allowedCultures>
+    <requiredMemes Inherit="False"><li MayRequire="Ludeon.RimWorld.Ideology">Supremacist</li></requiredMemes>
     <label>Iron Tusk Warband</label>
     <description>Warlords weld rival clans into a single army with scavenged firearms. They take tribute, but will bargain for a truce.</description>
     <xenotypeSet Inherit="False"><xenotypeChances /></xenotypeSet>
@@ -195,6 +201,8 @@
   </RulePackDef>
   <FactionDef ParentName="OutlanderFactionBase">
     <defName>RR_BlackLedger</defName>
+    <allowedCultures Inherit="False"><li>Rustican</li></allowedCultures>
+    <requiredMemes Inherit="False"><li MayRequire="Ludeon.RimWorld.Ideology">Collectivist</li></requiredMemes>
     <label>Black Ledger</label>
     <description>Merchant houses hire out escorts and sell protection. A rival contract can turn a trading partner into an enemy.</description>
     <xenotypeSet Inherit="False"><xenotypeChances /></xenotypeSet>

@@ -210,3 +210,7 @@ Silence used to stamp twelve seconds on the enemies present at release. Use `-rr
 ### A new lord job can have no active toil
 
 After changing a defending group's job, enter the new graph's starting toil before any member can be lost. A job type assertion alone missed a NullReferenceException when the first greenskin died. In a disposable autostart colony run `-rrfrontier -rrexpedition -rrwarrensrace -rrcomplete`. Check the alarm, all casualties, final settlement and absence of engine errors. Guide owners should point to the opening intelligence card on the Guild board.
+
+### Contract uniforms and outdoor pockets
+
+A captain issued a cloth coat could appear in full flak because the arrival hook upgraded the kit again. Close the first fit before spawning. Run the F5 gunpost probe in [Frontier contracts](FrontierContracts.md) and check actual post-spawn garments, material, quality and CE ammunition. Test an outdoor hunt through the gate. Vanilla pasture simulation looks up a world tile for grazing plants, which a pocket lacks. Keep vegetation in the field generator and check map finalization and live ticks. Guide maintainers should show the home defense exception, its approach warning and board payout.

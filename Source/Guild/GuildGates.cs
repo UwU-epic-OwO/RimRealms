@@ -28,7 +28,7 @@ public sealed partial class GuildLedger
             Messages.Message("RR_NoGate".Translate(),MessageTypeDefOf.RejectInput);
             return null;
         }
-        var gate=(GuildStair)GenSpawn.Spawn(ThingDef.Named("RR_Waygate"),cell,map);
+        var gate=(GuildStair)GenSpawn.Spawn(ThingDef.Named(contract && FrontierRun.Outdoors(job)?"RR_FieldGate":"RR_Waygate"),cell,map);
         gate.contractGate=contract;
         FleckMaker.ThrowDustPuff(cell.ToVector3Shifted(),map,2f);
         Find.LetterStack.ReceiveLetter(contract?Title:"RR_GuildDelveTitle".Translate(),"RR_GateArrives".Translate(),
@@ -59,7 +59,7 @@ public sealed partial class GuildLedger
 public sealed partial class GuildStair
 {
     internal bool contractGate;
-    bool HomeGate=>def.defName=="RR_Waygate";
+    bool HomeGate=>def.defName is "RR_Waygate" or "RR_FieldGate";
     public override void ExposeData(){
         base.ExposeData();
         Scribe_Values.Look(ref contractGate,"rrContractGate");

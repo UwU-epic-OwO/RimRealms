@@ -15,6 +15,10 @@ internal sealed partial class FrontierRun
     internal IntVec3 At(Map map,int x,int z)=>map.Center+new IntVec3((seed&1)==0?x:-x,0,z);
     internal bool Finished(FrontierPost post)=>posts.Contains(post) && (completed&(1<<posts.IndexOf(post)))!=0;
     void ExposeEncounter(){
+        Scribe_References.Look(ref settlement,"settlement");
+        Scribe_Values.Look(ref direction,"direction");
+        Scribe_Values.Look(ref arrival,"arrival");
+        Scribe_Values.Look(ref entry,"entry");
         Scribe_Collections.Look(ref posts,"posts",LookMode.Reference);
         Scribe_Collections.Look(ref traps,"traps",LookMode.Reference);
         Scribe_Values.Look(ref completed,"completed");
@@ -27,7 +31,7 @@ internal sealed partial class FrontierRun
         Rand.PushState(seed);
         try{
             g.stage=GuildStage.Assault;
-            Post(map,"Cache",-14,14);
+            if(job<GuildJob.Apiary)Post(map,"Cache",-14,14);
             if(job==GuildJob.Warrens){
                 if(!peaceful){
                     var gate=ThingMaker.MakeThing(ThingDefOf.Door,ThingDefOf.WoodLog);

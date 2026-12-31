@@ -25,7 +25,7 @@ public sealed partial class FrontierChecks
         };
         if(Find.CurrentMap!=map)CameraJumper.TryJump(focus,map);
         Find.Selector.ClearSelection();
-        foreach(var cell in FrontierLayout.Plan(map,run,false))
+        if(run.job!=GuildJob.GreenTide)foreach(var cell in FrontierLayout.Plan(map,run,false))
             if(cell.Fogged(map))FloodFillerFog.FloodUnfog(cell,map);
         Find.CameraDriver.SetRootPosAndSize((close?focus:map.Center).ToVector3Shifted()+new UnityEngine.Vector3(close?2f:0,0,close?-1f:0),close?7f:26f);
     }
@@ -127,6 +127,39 @@ public sealed partial class FrontierChecks
             LogLine($"Battle seed={seed} magic={magic} ticks={elapsed} defenders={Enemies()} fallen={team.Count(p=>p.Dead)} down={team.Count(p=>p.Downed && !p.Dead)} spent={before-Slots()} looseLoot={loot}");
         }finally{Rand.PopState();}
     }
+    void FieldBattle(GuildLedger g,Map map,int frame){
+        var run=g.frontier;
+        var target=run.guards[0];
+        bool home=g.job==GuildJob.GreenTide;
+        if(frame==39){
+            var start=home?UnityEngine.Vector3.Lerp(target.DrawPos,map.Center.ToVector3Shifted(),.12f).ToIntVec3():run.At(map,0,g.job==GuildJob.HungryVault?7:-9);
+            var roles=new[]{PathClass.Fighter,PathClass.Cleric,PathClass.Wizard,PathClass.Warlock};
+            foreach(var role in roles.Take(GenCommandLine.CommandLineArgPassed("rrsolo")?1:4)){
+                var cell=CellFinder.RandomClosewalkCellNear(start,map,3);
+                var p=GuildCompany.Spawn(map,cell,GuildCompany.Register(),role,run.level,false);
+                p.SetFaction(Faction.OfPlayer);
+                p.drafter.Drafted=true;
+                p.GetComp<OriginComp>().PrepareFrontierTrial(false);
+                testers.Add(p);
+                LogLine($"ALLY {role} {p.Position} {p.equipment.Primary?.def}");
+            }
+        }
+        int limit=frame==39?(home?240:120):2400;
+        for(;clock<limit && (home?g.stage==GuildStage.Assault:!target.Dead && !target.Downed) && testers.Any(p=>!p.Dead && !p.Downed);clock++){
+            Find.TickManager.DoSingleTick();
+            if(contact<0 && testers.Any(p=>p.Dead || p.health.summaryHealth.SummaryHealthPercent<.9999f))contact=clock;
+            if(adjacent<0 && target.Spawned && testers.Any(p=>p.Spawned && target.Position.AdjacentTo8WayOrInside(p.Position)))adjacent=clock;
+        }
+        if(frame==39){
+            var centre=UnityEngine.Vector3.Lerp(testers[0].DrawPos,target.PositionHeld.ToVector3Shifted(),.5f).ToIntVec3();
+            Find.CameraDriver.SetRootPosAndSize(centre.ToVector3Shifted(),12f);
+        }
+        LogLine($"FIELD ticks={clock} firstWound={contact} adjacent={adjacent} stage={g.stage} left={g.targets.Count} dealt={target.records?.GetValue(RecordDefOf.DamageDealt)} target={target.health.summaryHealth.SummaryHealthPercent:F3} defeated={target.Dead||target.Downed} party="+
+            string.Join(" ",testers.Select(p=>p.Dead?"dead":p.Downed?"down":p.health.summaryHealth.SummaryHealthPercent.ToString("F3"))));
+    }
+    int clock,contact=-1,adjacent=-1;
+    readonly System.Collections.Generic.List<Pawn> testers=new();
+
     void Expedition(int tick){
         var home=Find.Maps.First(m=>m.IsPlayerHome);
         var g=GuildLedger.CurrentLedger;
@@ -160,7 +193,12 @@ public sealed partial class FrontierChecks
         bool deploy=GenCommandLine.CommandLineArgPassed("rrdeploy");
         if(deploy && tick>15){
             if(tick==25)UnityEngine.ScreenCapture.CaptureScreenshot(Path.Combine(Dir,"layout.png"));
-            if(tick>=28 && tick<=38)ShowDeployment(g.frontier,g.missionGate.GetOtherMap(),true);
+            var scene=g.missionGate?.GetOtherMap()??home;
+            if(tick>=28 && tick<=38)ShowDeployment(g.frontier,scene,true);
+            if(GenCommandLine.CommandLineArgPassed("rrfieldbattle")){
+                if(tick is 39 or 44)FieldBattle(g,scene,tick);
+                if(tick==42)UnityEngine.ScreenCapture.CaptureScreenshot(Path.Combine(Dir,"battle.png"));
+            }
             if(tick==38)UnityEngine.ScreenCapture.CaptureScreenshot(Path.Combine(Dir,"formation.png"));
             return;
         }
@@ -173,13 +211,14 @@ public sealed partial class FrontierChecks
             foreach(var faction in Find.FactionManager.AllFactionsListForReading.Where(f=>f.def.defName=="RR_IronTusk"))
                 faction.TryAffectGoodwillWith(Faction.OfPlayer,goodwill-faction.PlayerGoodwill,false,false);
         }
-        if(!reload)Check(g.Accept(board) && g.missionGate!=null && g.quest.description.ToString().Contains(g.Silver.ToString()),"Gate and reward");
+        if(!reload)Check(g.Accept(board) && (key==GuildJob.GreenTide?g.missionGate==null && g.site==null:g.missionGate!=null) && g.quest.description.ToString().Contains(g.Silver.ToString()),"Gate and reward");
         var r=g.frontier;
         if(friendly)Check(r.partner?.PlayerGoodwill==goodwill && !r.partner.HostileTo(Faction.OfPlayer) &&
             r.partner.RelationKindWith(Faction.OfPlayer)==(allied?FactionRelationKind.Ally:FactionRelationKind.Neutral),
             "Accepted without changing relations "+goodwill);
         if(!reload && !r.peaceful){
-            string sides=r.HostilePartner is {} enemy?"RR_FrontierEnemy".Translate(enemy.Name).ToString():"RR_FrontierLocal".Translate().ToString();
+            string sides=key==GuildJob.GreenTide?r.Intel.Sides:r.force.company==CompanyKind.Quarry?"RR_WildTarget".Translate().ToString():
+                r.HostilePartner is {} enemy?"RR_FrontierEnemy".Translate(enemy.Name).ToString():"RR_FrontierLocal".Translate().ToString();
             if(!friendly)Check(offeredIntel==r.Intel,"Preview matches acceptance");
             LogLine("INTEL "+r.Summary);
             Check(g.quest.description.ToString().Contains(sides) && g.Terms.Contains(sides),"Guard affiliation "+sides);
@@ -197,6 +236,15 @@ public sealed partial class FrontierChecks
             Check(!g.Pay(board,"Silver") && g.stage==GuildStage.Claim && Money()+g.Silver==total,"Blocked payout retained");
             foreach(var t in blocks)t.Destroy();
             Check(g.Pay(board,"Silver") && !g.Pay(board,"Silver") && Money()==total && !g.Closed(key),"Paid exactly once");
+            return;
+        }
+        if(key==GuildJob.GreenTide){
+            Check(g.stage==GuildStage.Travel && g.targets.Count==0,"Warning first");
+            for(int i=0;i<2750 && g.stage==GuildStage.Travel;i++)Find.TickManager.DoSingleTick();
+            Check(g.stage==GuildStage.Assault && g.targets.Count==r.count,"Home attack");
+            foreach(var p in r.guards)LogLine($"HOME {p.Position} {p.genes?.Xenotype} {p.equipment?.Primary?.def} {p.apparel?.WornApparel.ToStringSafeEnumerable()}");
+            Check(r.guards.All(p=>p.GetLord()?.LordJob is LordJob_AssaultColony),"Attack lord");
+            ShowDeployment(r,home,true);
             return;
         }
         var map=stair.GetOtherMap();
@@ -236,7 +284,20 @@ public sealed partial class FrontierChecks
                 Check(r.guards.Select(p=>p.kindDef).SequenceEqual(r.force.members.Select(m=>m.kind)),"Spawned the committed kinds");
                 Check(r.guards.Select(p=>p.Position).Distinct().Count()==r.count &&
                     r.guards.All(p=>p.GetLord()!=null && actor.CanReach(p,PathEndMode.Touch,Danger.Deadly)),"Reachable guard posts with lords");
-                foreach(var p in r.guards)LogLine($"POST {p.Position-map.Center} {p.kindDef} {p.genes?.Xenotype} {p.GetComp<OriginComp>()?.Build?.Level} {p.equipment?.Primary?.def}");
+                foreach(var p in r.guards)LogLine($"POST {p.Position-map.Center} {p.kindDef} {p.genes?.Xenotype} {p.GetComp<OriginComp>()?.Build?.Level} {p.equipment?.Primary?.def} {p.apparel?.WornApparel.ToStringSafeEnumerable()}");
+                if(key==GuildJob.HungryVault)
+                    Check(map.listerThings.ThingsOfDef(ThingDef.Named("RR_MimicChest")).Count==1 &&
+                        map.listerThings.ThingsOfDef(ThingDef.Named("RR_GuildChest")).Count==2,"Two real chests and one disguise");
+                if(FrontierRun.Outdoors(key))Check(!map.Center.Roofed(map) && map.Biome.defName=="RR_FieldCountry","Open sky");
+                if(key==GuildJob.Gunposts && ExtendedCombat.Enabled)
+                    foreach(var pawn in r.guards){
+                        var gun=pawn.equipment.Primary.GetComp<CompEquippable>().PrimaryVerb;
+                        Check(ExtendedCombat.FiresProjectile(gun) && ExtendedCombat.Loaded(gun) &&
+                            ExtendedCombat.Ammunition(gun)!=null,"CE gun ready "+pawn.equipment.Primary.def+" "+ExtendedCombat.Ammunition(gun));
+                    }
+                if(key==GuildJob.Gunposts && !ExtendedCombat.Enabled)Check(r.guards.Select((p,i)=>
+                    p.equipment.Primary.def.defName==(r.force.members[i].role==PathClass.Fighter?"Gun_BoltActionRifle":"Gun_HeavySMG") &&
+                    p.apparel.WornApparel.All(a=>a.Stuff?.defName!="Hyperweave" && (!a.TryGetQuality(out var q) || q<=QualityCategory.Good))).All(b=>b),"Issued weapons and uniforms survive spawning");
                 if(deploy){
                     ShowDeployment(r,map,false);
                     return;

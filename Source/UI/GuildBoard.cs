@@ -132,7 +132,7 @@ internal sealed partial class GuildBoard : Window
             ("RR_"+guild.PlayerRelationKind).Translate(),guild.PlayerGoodwill),Muted);
         var travel=new Rect(w-390,3,156,33);
         if(page==0 && FrontierRun.Is(selected) && g.stage is GuildStage.Offered or GuildStage.Travel or GuildStage.Assault or GuildStage.Return)
-            Label(travel,T("RR_TravelPortal"),Gold,false,TextAnchor.MiddleCenter);
+            Label(travel,T(selected==GuildJob.GreenTide?"RR_Defense":"RR_TravelPortal"),Gold,false,TextAnchor.MiddleCenter);
         else if(Control(travel,T(g.portalMode?"RR_TravelPortal":"RR_TravelCaravan")+"   ▾")){
             void Mode(bool portal){
                 g.portalMode=portal;
@@ -348,7 +348,7 @@ internal sealed partial class GuildBoard : Window
                 JobPicker(Take(84),g,group);
                 LineText("RR_PostingWait".Translate((GuildLedger.WaitDays[group]*60000).ToStringTicksToPeriod()),Muted);
             }
-            if(offered)LineText(g.portalMode || FrontierRun.Is(key)?T("RR_PortalOffer"):distance<0?T("RR_NoJobs"):"RR_GuildRoute".Translate(distance).ToString(),Muted);
+            if(offered)LineText(key==GuildJob.GreenTide?T("RR_Defense"):g.portalMode || FrontierRun.Is(key)?T("RR_PortalOffer"):distance<0?T("RR_NoJobs"):"RR_GuildRoute".Translate(distance).ToString(),Muted);
             else LineText("RR_ReturnDue".Translate(Mathf.Max(0,g.deadline-GuildLedger.Now).ToStringTicksToPeriod()),Gold);
             var paragraphs=g.Brief(key,offered?Level(key):g.level)
                 .Split(new[]{"\n\n"},System.StringSplitOptions.RemoveEmptyEntries);

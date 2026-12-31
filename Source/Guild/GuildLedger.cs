@@ -12,7 +12,8 @@ namespace RimDND;
 internal enum GuildJob { Fallen=0, Greymaw=1, Ash=2, Bounty=3, Lich=4, Warg=5, Sabotage=6, Rescue=7, Archive=8, Signal=9,
     Survey=10, Roadblock=11, Watch=12, Salvage=13, RescuePorters=14, Stores=15, Fold=16,
     Dispatch=17, Siege=18, Crossing=19, Seal=20,
-    Warrens=21, WarrensRace=22, Mine=23, MineCollapse=24, Stronghold=25, WarCouncil=26 }
+    Warrens=21, WarrensRace=22, Mine=23, MineCollapse=24, Stronghold=25, WarCouncil=26,
+    Apiary=27, BridgeToll=28, Gunposts=29, HungryVault=30, GreenTide=31 }
 internal enum GuildStage { Waiting, Offered, Travel, Assault, Return, Claim, Paid, Failed }
 
 public sealed partial class GuildLedger : GameComponent
@@ -110,7 +111,7 @@ public sealed partial class GuildLedger : GameComponent
         return true;
     }
     internal bool BladeAvailable(GuildJob key)=>key is GuildJob.Fallen or GuildJob.Greymaw or GuildJob.Ash && (earned&4)==0;
-    internal string Rules(GuildJob key)=>(FrontierRun.Is(key)?"RR_FrontierRules":fieldOrders?"RR_FieldRules":key==GuildJob.Rescue?"RR_RescueRules":"RR_GuildRules").Translate();
+    internal string Rules(GuildJob key)=>(key==GuildJob.GreenTide?"RR_DefenseRules":FrontierRun.Is(key)?"RR_FrontierRules":fieldOrders?"RR_FieldRules":key==GuildJob.Rescue?"RR_RescueRules":"RR_GuildRules").Translate();
     internal string ReturnText=>(Escort?"RR_RescueReturn":missionGate!=null?"RR_PortalReturn":"RR_GuildReturn").Translate();
     internal string Brief(GuildJob key,int rank)=>Quiet(key)?("RR_Quiet"+key+"Terms").Translate():
         Field(key)?("RR_Field"+key+"Terms").Translate(rank):key==GuildJob.Signal?
@@ -235,12 +236,19 @@ public sealed partial class GuildLedger : GameComponent
     internal bool Accept(Thing board=null){
         Refresh();
         if(stage!=GuildStage.Offered || !Available || !CanTake(job))return false;
-        if(portalMode || FrontierRun.Is(job)){
+        if(job==GuildJob.GreenTide){
+            if(!GuildAccess.Usable(board) || !board.Map.IsPlayerHome || board.Map.Tile.LayerDef.isSpace)return false;
+        }else if(portalMode || FrontierRun.Is(job)){
             missionGate=Deliver(board,true);
             if(missionGate==null)return false;
         }
         badgeReward=OffersBadge(job);
         if(FrontierRun.Is(job))frontier=FrontierRun.Commit(this,board.Map);
+        if(job==GuildJob.GreenTide && !frontier.PrepareRaid(board.Map)){
+            frontier=null;
+            Messages.Message("RR_NoEntry".Translate(),MessageTypeDefOf.RejectInput);
+            return false;
+        }
         var slate=new Slate();
         slate.Set("points",500f);
         slate.Set("siteTile",tile);
@@ -259,7 +267,8 @@ public sealed partial class GuildLedger : GameComponent
     }
     public override void GameComponentTick(){
         if(Now%600==0){DiplomacyTick();DelveTick();}
-        if(stage==GuildStage.Assault || (stage is GuildStage.Travel or GuildStage.Offered or GuildStage.Return) && Now%120==0)
+        if(stage==GuildStage.Travel && job==GuildJob.GreenTide && frontier?.Due==true ||
+            stage==GuildStage.Assault || (stage is GuildStage.Travel or GuildStage.Offered or GuildStage.Return) && Now%120==0)
             Refresh();
     }
     internal void Refresh(){
@@ -285,6 +294,10 @@ public sealed partial class GuildLedger : GameComponent
                 rescued=true;
                 if(!Escort)Messages.Message("RR_Freed".Translate(),captive,MessageTypeDefOf.PositiveEvent);
             }
+        }
+        if(job==GuildJob.GreenTide && stage is GuildStage.Travel or GuildStage.Assault){
+            if(frontier==null || !frontier.Defend(this)){Close(false);return;}
+            if(stage!=GuildStage.Return)return;
         }
         if(stage==GuildStage.Travel){
             if(site?.Spawned!=true && missionGate?.Spawned!=true || !Available)Close(false);
@@ -457,7 +470,7 @@ public sealed class QuestNode_Guild : QuestNode
         var g=GuildLedger.CurrentLedger;
         QuestGen.AddQuestNameRules(new List<Rule>{new Rule_String("rrTitle",g.Title)});
         QuestGen.AddQuestDescriptionRules(new List<Rule>{new Rule_String("rrTerms",g.Terms)});
-        if(g.missionGate==null){
+        if(g.missionGate==null && g.job!=GuildJob.GreenTide){
             g.site=SiteMaker.MakeSite(DefDatabase<SitePartDef>.GetNamed(g.Underground?"RR_GuildDelve":"RR_GuildSite"),
                 g.tile,g.Underground?null:BestiaryGuards.Outlaws??Faction.OfAncientsHostile);
             g.site.customLabel=g.Title;

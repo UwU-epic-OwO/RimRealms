@@ -89,4 +89,32 @@
   <RR_DeployCult>Guards screen the ritual table. Check the rear and the side galleries for casters.</RR_DeployCult>
   <RR_DeployUndead>The dead mass along the central passage, with guards at the tombs beyond.</RR_DeployUndead>
   <RR_DeployAdventurers>A compact party defends the commander in the north hall.</RR_DeployAdventurers>
+  <RR_Apiary>Splintered Apiary</RR_Apiary>
+  <RR_ApiaryTerms>Level {0}. A lone owlbear has broken through the fence. Fire down the lanes between the hives.\n\nDown the owlbear.</RR_ApiaryTerms>
+  <RR_BridgeToll>Bridge Toll</RR_BridgeToll>
+  <RR_BridgeTollTerms>Level {0}. A troll guards the bridge. Wade across either ford to flank it.\n\nDown the troll.</RR_BridgeTollTerms>
+  <RR_Gunposts>Two Gunposts</RR_Gunposts>
+  <RR_GunpostsTerms>Level {0}. Riflemen and engineers cover the road from staggered gunposts.\n\nDown the captain at the rear post.</RR_GunpostsTerms>
+  <RR_HungryVault>The Hungry Vault</RR_HungryVault>
+  <RR_HungryVaultTerms>Level {0}. One chest in the north vault is a mimic.\n\nDown the bandit chief. Opening chests is optional.</RR_HungryVaultTerms>
+  <RR_GreenTide>Green Tide</RR_GreenTide>
+  <RR_GreenTideTerms>Level {0}. Accepting calls a warband to this colony in one hour.\n\nDrive off the entire warband.</RR_GreenTideTerms>
+  <RR_Defense>Home defense</RR_Defense>
+  <RR_DefenseRules>Defend this colony. The guild pays when all attackers are down or gone. Claim your pay at the board.</RR_DefenseRules>
+  <RR_NoEntry>No safe approach from this side of the map.</RR_NoEntry>
+  <RR_TideIncoming>Approach from the {0}. Watch for wargs.</RR_TideIncoming>
+  <RR_Edge0>north</RR_Edge0>
+  <RR_Edge1>east</RR_Edge1>
+  <RR_Edge2>south</RR_Edge2>
+  <RR_Edge3>west</RR_Edge3>
+  <RR_LoneBeast>{0} ×1 · {1} · solitary hunt</RR_LoneBeast>
+  <RR_ForceGunners>Gunpost mercenaries</RR_ForceGunners>
+  <RR_ForceThieves>Vault bandits</RR_ForceThieves>
+  <RR_ForceTide>Raiding warband</RR_ForceTide>
+  <RR_DeployGunners>Front post carries submachine guns. Riflemen hold the rear.</RR_DeployGunners>
+  <RR_DeployThieves>The bandits guard the north vault.</RR_DeployThieves>
+  <RR_WildTarget>Wild quarry. No faction is involved.</RR_WildTarget>
+  <RR_TideEnemy>Attackers belong to {0}, already at war with you.</RR_TideEnemy>
+  <RR_TideLocal>Independent raiders. No goodwill loss with other factions.</RR_TideLocal>
+  <RR_GunnerCrossfire>Gunners cover the road from behind sandbags.</RR_GunnerCrossfire>
 </LanguageData>

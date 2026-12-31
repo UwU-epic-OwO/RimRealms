@@ -1,10 +1,22 @@
 # F5 · Frontier contract proposals / 远征委托候选
 
-Design review only. These are proposed encounters, not additional live contracts. Keep a single visible win condition per offer. The board can rotate encounters through existing difficulty bands. All enemies including escorts draw from the same total. Raise the minimum tier if the featured creature and essential guards do not fit. Do not add an unpriced boss or silently swap a required target. Reuse the [current opposition planner](FrontierForces.md), habitat and compatible creature provider. Skip unavailable encounters before posting. A world without Biotech keeps the professions, ordinary human opponents and eligible animals. Omit disabled monster content.
+The five starred encounters are playable in the 0.7 development build. Unstarred entries are proposals. Keep a single visible win condition per offer. The board can rotate encounters through existing difficulty bands. All enemies including escorts draw from the same total. Raise the minimum tier if the featured creature and essential guards do not fit. Do not add an unpriced boss or silently swap a required target. Reuse the [current opposition planner](FrontierForces.md), habitat and compatible creature provider. Skip unavailable encounters before posting. A world without Biotech keeps the professions, ordinary human opponents and eligible animals. Omit disabled monster content.
 
 探险一律允许撤回。击倒指定目标即可离开，非指定敌人和宝箱均可跳过。整队讨伐则按接取时列出的敌人结算。守家委托须主动接取，预告来袭方向和时间，只追踪这次来袭的部队，击退或击倒即可结算。关闭暴力任务时不投放。奖励沿用公会现有结算，不要求收集尸体或掉落物。
 
-★ First playable batch / 建议第一批
+★ First playable batch / 已实装首批
+
+H1, H4 and C1 use 61 × 61 outdoor pockets with a return gate. These temporary sites have open sky, weather and local cover. They do not occupy permanent world tiles. H1 and H4 lock a single creature from the selected provider. Their suggested level sets rewards. Threat scaling applies to groups. M1 locks the mimic provider and offers two genuine chests. The optional trap stays outside the mandatory roster. D1 uses the board's home map, warns for one game hour and tracks only its own attack group. Surviving free colonists on this map qualify at victory. Check the board to claim.
+
+| Contract | Kit by role | Visual identity |
+| --- | --- | --- |
+| C1 | Rifle fighters wear a flak vest under the jacket. Engineers use a heavy SMG. Both wear simple helmets. | Blue-grey cloth |
+| M1 | Short bow, spear or knife. The chief wears a coat and helmet. | Muted violet |
+| D1 | Bow or ikwa. The warlord has a gladius, coat and helmet. | Rust-red tribal wear |
+
+Use ordinary cloth and steel at normal quality with a good weapon for the leader. CE keeps its own weapon and ammunition. Contract uniforms apply once before first spawn. Ordinary raids and traders keep existing generation. New communities use the vanilla culture and one required meme with Ideology. Silver Chorus uses Rustican and Individualist, Verdant Compact uses Corunan and NaturePrimacy, Iron Tusk uses Kriminul and Supremacist, Black Ledger uses Rustican and Collectivist. Existing beliefs stay intact.
+
+实机复查用独立开局，参数为 `-rrfrontier -rrexpedition -rrdeploy -rrenablelineages -rrfieldbattle -rrkit`，另选 -rrapiary、-rrbridgetoll、-rrgunposts、-rrhungryvault、-rrgreentide。加 -rrsolo 只派战士。战斗从测试队入场开始记录，60 刻为一秒。固定目标倒地即可结束，绿潮须持续到整队被击退。记录目标伤害和全队健康度，限时 2400 刻。队伍生成与战斗随机性会影响结果，不能用单次战报估算胜率。
 
 | ID | Contract / 委托 | Band / 难度 | Opposition and terrain / 敌军与地形 | Sole objective / 唯一目标 |
 | --- | --- | --- | --- | --- |

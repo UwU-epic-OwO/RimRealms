@@ -13,4 +13,8 @@
   <RR_Jug.description>安装后按优先顺序添加清单。炼金壶每天自动完成首个有需求的清单一次。无需原料或人工，产物由搬运工收取。</RR_Jug.description>
   <RR_Waygate.label>公会传送门</RR_Waygate.label>
   <RR_Waygate.description>选择队员进入探险地点。关闭前请让所有人返回，遗留的战利品将会丢失。</RR_Waygate.description>
+  <RR_FieldGate.label>公会野外传送门</RR_FieldGate.label>
+  <RR_FieldGate.description>前往野外据点。关闭前请让所有人返回。</RR_FieldGate.description>
+  <RR_ApiaryBox.label>废弃蜂箱</RR_ApiaryBox.label>
+  <RR_ApiaryBox.description>饱经风雨的木蜂箱。栅栏倒塌时，蜂群逃走了。</RR_ApiaryBox.description>
 </LanguageData>

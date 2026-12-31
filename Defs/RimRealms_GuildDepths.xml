@@ -54,7 +54,7 @@
     <building><deconstructible>false</deconstructible><claimable>false</claimable></building>
     <statBases><MaxHitPoints>80</MaxHitPoints><Flammability>0</Flammability></statBases>
   </ThingDef>
-  <ThingDef ParentName="BuildingBase">
+  <ThingDef Name="RR_GateBase" ParentName="BuildingBase">
     <defName>RR_Waygate</defName><label>guild waygate</label>
     <description>Select a party to enter the guild expedition. Bring everyone home before closing the gate. Closing it abandons all remaining loot.</description>
     <thingClass>RimDND.GuildStair</thingClass><tickerType>Normal</tickerType>
@@ -63,4 +63,32 @@
     <building><deconstructible>false</deconstructible><claimable>false</claimable><expandHomeArea>false</expandHomeArea></building>
     <portal><pocketMapGenerator>RR_BuriedHall</pocketMapGenerator><exitDef>RR_StairExit</exitDef><pocketMapSize>61</pocketMapSize></portal>
   </ThingDef>
+  <ThingDef ParentName="RR_GateBase">
+    <defName>RR_FieldGate</defName><label>guild field gate</label>
+    <description>Travel to an outdoor outpost. Bring everyone home before closing the gate.</description>
+    <portal Inherit="False"><pocketMapGenerator>RR_FieldCamp</pocketMapGenerator><exitDef>RR_StairExit</exitDef><pocketMapSize>61</pocketMapSize></portal>
+  </ThingDef>
+  <MapGeneratorDef>
+    <defName>RR_FieldCamp</defName><label>frontier countryside</label>
+    <disableCallAid>true</disableCallAid>
+    <pocketMapProperties><biome>RR_FieldCountry</biome><temperature>19</temperature><canBeCleaned>true</canBeCleaned></pocketMapProperties>
+    <genSteps><li>ElevationFertility</li><li>RR_CryptRooms</li></genSteps>
+  </MapGeneratorDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RR_ApiaryBox</defName><label>abandoned hive box</label>
+    <description>A weathered wooden hive. The bees fled when the fence came down.</description>
+    <graphicData><texPath>Things/RimRealms/GuildChest</texPath><graphicClass>Graphic_Single</graphicClass><color>(235,183,88)</color></graphicData>
+    <rotatable>false</rotatable><passability>PassThroughOnly</passability><fillPercent>0.4</fillPercent>
+    <building><deconstructible>false</deconstructible><claimable>false</claimable></building>
+    <statBases><MaxHitPoints>55</MaxHitPoints><Flammability>1</Flammability></statBases>
+  </ThingDef>
+  <!-- Pocket maps have no world tile for the grazing simulator. Plant the site in Landscape. -->
+  <BiomeDef>
+    <defName>RR_FieldCountry</defName><label>frontier woodland</label>
+    <description>Cleared woodland beside an old trade road.</description>
+    <generatesNaturally>false</generatesNaturally>
+    <animalDensity>0</animalDensity><plantDensity>0</plantDensity>
+    <wildAnimalsCanWanderInto>false</wildAnimalsCanWanderInto>
+    <baseWeatherCommonalities><Clear>1</Clear><Rain>0.1</Rain></baseWeatherCommonalities>
+  </BiomeDef>
 </Defs>

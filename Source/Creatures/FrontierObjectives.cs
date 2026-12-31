@@ -11,6 +11,10 @@ internal sealed partial class FrontierRun
     // All points are inside the authored rooms. Mirror once with the floor plan.
     // Index zero is the marked target even when the actual leader is an override.
     (int x,int z) Station(int i){
+        if(job==GuildJob.BridgeToll)return (0,0);
+        if(job==GuildJob.Apiary)return (0,3);
+        if(job==GuildJob.Gunposts)return force.members[i].role==PathClass.Fighter?(7+i/2%3,10):(-7-i/2%3,1);
+        if(job==GuildJob.HungryVault)return i==0?(0,14):(i%2==0?3:-3,11+i%3);
         if(i==0)return job==GuildJob.Mine?(14,14):(0,14);
         int side=i%2==0?1:-1;
         int lane=side*(1+(i-1)/2%4);
@@ -48,6 +52,8 @@ internal sealed partial class FrontierRun
             if(thing.def.CanHaveFaction)thing.SetFactionDirect(faction);
             GenSpawn.Spawn(thing,cell,map);
         }
+        if(Outdoors(job)){FieldWorks(map,faction);return;}
+        if(job==GuildJob.HungryVault)Vault(map);
         Place("TorchLamp",4,3);
         Place("TorchLamp",4,12);
         Place("TorchLamp",-4,12);

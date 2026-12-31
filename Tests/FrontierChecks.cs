@@ -137,6 +137,11 @@ public sealed partial class FrontierChecks : GameComponent
             if(!reload)for(int n=1;n<=2;n++){
                 manager.Add(FactionGenerator.NewGeneratedFaction(new FactionGeneratorParms(def)));
                 Check(Instances().Length==n,"Added "+n);
+                if(ModsConfig.IdeologyActive){
+                    var belief=Instances().Last().ideos.PrimaryIdeo;
+                    Check(def.allowedCultures.Contains(belief.culture) && def.requiredMemes.Count==1 &&
+                        def.requiredMemes.All(m=>belief.memes.Contains(m)),"Culture "+people+" "+belief.culture+" "+string.Join(",",belief.memes));
+                }
             }
             if(!reload)CheckCommunity(Instances()[0],people,
                 d=>d!=null && population.Any(p=>p.family!="Human" && Matches(d,p.family)));

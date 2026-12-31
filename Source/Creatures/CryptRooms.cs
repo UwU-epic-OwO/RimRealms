@@ -19,6 +19,7 @@ public sealed class CryptRooms : GenStep
     [ThreadStatic] internal static CryptPlan? Requested;
 
     public override void Generate(Map map,GenStepParams parms){
+        if(FrontierLayout.Request is {} run && FrontierRun.Outdoors(run.job)){run.Landscape(map);return;}
         var plan=Requested??(CryptPlan)Rand.Range(0,9);
         if(FrontierLayout.Request!=null){FrontierLayout.Build(map,FrontierLayout.Request);return;}
         var rock=plan switch{

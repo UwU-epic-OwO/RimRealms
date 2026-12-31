@@ -6,7 +6,7 @@ using C=RimDND.PathClass;
 
 namespace RimDND;
 
-internal enum CompanyKind { Greenskins, Cave, Dragon, Hunters, Mercenaries, Cult, Undead, Adventurers }
+internal enum CompanyKind { Greenskins, Cave, Dragon, Hunters, Mercenaries, Cult, Undead, Adventurers, Quarry, Gunners, Thieves, Tide }
 
 internal sealed class EncounterMember : IExposable
 {
@@ -62,6 +62,9 @@ internal sealed class EncounterForce : IExposable
 
     // Repeated entries are weights. The opening roles establish the identity of each force.
     static (string[] peoples,C[] roles,TechLevel tech) Pattern(CompanyKind group)=>group switch{
+        CompanyKind.Gunners=>(new[]{"Dwarf","Gnome"},new[]{C.Fighter,C.Artificer},TechLevel.Industrial),
+        CompanyKind.Thieves=>(new[]{"Goblin"},new[]{C.Rogue,C.Ranger,C.Fighter},TechLevel.Medieval),
+        CompanyKind.Tide=>(new[]{"Orc","Goblin","Orc","Goblin"},new[]{C.Barbarian,C.Ranger,C.Fighter,C.Rogue},TechLevel.Medieval),
         CompanyKind.Greenskins=>(new[]{"Goblin","Goblin","Orc","Goliath"},new[]{C.Barbarian,C.Fighter,C.Ranger,C.Rogue,C.Sorcerer},TechLevel.Medieval),
         CompanyKind.Cave=>(new[]{"Kobold","Kobold","Goblin"},new[]{C.Rogue,C.Ranger,C.Sorcerer,C.Ranger},TechLevel.Neolithic),
         CompanyKind.Dragon=>(new[]{"Kobold","Kobold","Dragonborn"},new[]{C.Fighter,C.Paladin,C.Sorcerer,C.Ranger,C.Rogue},TechLevel.Medieval),
@@ -80,12 +83,18 @@ internal sealed class EncounterForce : IExposable
             CompanyKind.Cave=>i%3==0?0:Rand.Range(20,50),
             CompanyKind.Dragon=>i switch{1=>90,2=>80,3=>70,4=>65,_=>i%3==0?0:45},
             CompanyKind.Hunters=>i%4==0?0:Rand.Range(30,65),
-            CompanyKind.Mercenaries=>i%3==0?0:Rand.Range(25,55),
+            CompanyKind.Gunners or CompanyKind.Thieves or CompanyKind.Tide or CompanyKind.Mercenaries=>i%3==0?0:Rand.Range(25,55),
             CompanyKind.Cult=>i<=2?65:i%3==0?0:25,
             CompanyKind.Undead=>i%3==1?45:0,
             _=>Math.Max(45,95-i*7)
         };
         return pct==0?0:Math.Max(1,(level*pct+50)/100);
+    }
+
+    internal static EncounterForce Hunt(PawnKindDef kind){
+        var beast=new EncounterMember{kind=kind};
+        return new EncounterForce{company=CompanyKind.Quarry,members={beast},
+            reserved=beast.Power,budget=(int)Math.Ceiling(beast.Power)};
     }
 
     internal static EncounterForce Plan(CompanyKind group,int points,int level,int seed,GuildJob? job=null,TechLevel? supplier=null){
@@ -97,12 +106,12 @@ internal sealed class EncounterForce : IExposable
             int misses=0;
             for(int i=0;i<48;i++){
                 var role=pattern.roles[i%pattern.roles.Length];
-                var family=pattern.peoples.RandomElement();
+                var family=group is CompanyKind.Gunners or CompanyKind.Tide?pattern.peoples[i%pattern.peoples.Length]:pattern.peoples.RandomElement();
                 int rank=Rank(group,i,level);
                 string creature=null;
                 if(group==CompanyKind.Dragon && i==0)
                     creature=new[]{"RimRealms_WildSkywyrm","RimRealms_FrostSkywyrm","RimRealms_StormSkywyrm","RimRealms_VenomSkywyrm"}.RandomElement();
-                if(group==CompanyKind.Greenskins && i%8==3)creature="Warg";
+                if(group==CompanyKind.Tide && i%4==2 || group==CompanyKind.Greenskins && i%8==3)creature="Warg";
                 if(group==CompanyKind.Hunters && i%6==3)creature="Wolf_Timber";
                 if(group==CompanyKind.Dragon && i==1)family="Dragonborn";
                 if(group==CompanyKind.Undead && i>0)role=i%3==2?C.Ranger:C.Fighter;
@@ -115,7 +124,7 @@ internal sealed class EncounterForce : IExposable
                     skeleton=group==CompanyKind.Undead && i>0};
                 if(creature!=null)next.kind=PawnKindDef.Named(creature);
                 else{
-                    next.kind=GuildCompany.Kind(role,force.tech);
+                    next.kind=GuildCompany.Kind(group==CompanyKind.Gunners?C.Ranger:role,force.tech);
                     if(ModsConfig.BiotechActive)
                         next.family=AncestryGeneration.Frontier(family)??XenotypeDefOf.Baseliner;
                     // Preserve the leader and lineage. If even rank one would not fit,
@@ -155,7 +164,7 @@ internal sealed class EncounterForce : IExposable
             return animal;
         }
         var p=GuildCompany.Spawn(map,cell,faction,slot.role,slot.rank,false,
-            lineage:slot.family,supplier:tech,plannedKind:slot.kind);
+            lineage:slot.family,supplier:tech,plannedKind:slot.kind,kit:company,captain:slot==members[0]);
         if(p!=null && slot.skeleton)GuildUndead.Prepare(p);
         return p;
     }
