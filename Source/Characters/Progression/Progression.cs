@@ -231,7 +231,6 @@ namespace RimDND
             { "Medicine", new Dictionary<string, int> { { "MedicalTendQuality", 3 }, { "MedicalOperationSpeed", 3 } } },
             { "Investigation", new() { { "ResearchSpeed", 4 }, { "HackingStealth", 4 }, { "PawnTrapSpringChance", -3 } } },
             { "Archery", new Dictionary<string, int> { { "AimingDelayFactor", -10 } } },
-            { "Dueling", new Dictionary<string, int> { { "MeleeDamageFactor", 10 } } },
             { "Survival", new() { {"ForagedNutritionPerDay", 5}, {"PlantWorkSpeed", 4} } },
             { "Diplomacy", new() { {"NegotiationAbility", 6}, {"TradePriceImprovement", 3} } },
             { "Performance", new() { {"SocialImpact", 6}, {"GlobalLearningFactor", 3} } }
@@ -297,26 +296,31 @@ namespace RimDND
             HitPoints+=ToughVitality+FortitudeVitality;
             void Apply(string stat,int pct)=>factors[stat]=Factor(stat)*(1+pct/100d);
             trainingFactors.Clear();
+            MeleeFlat=0;
             VisitModifiers((stat,pct,group,name,skill)=>{
                 if(skill)trainingFactors[stat]=CombineTraining(stat,TrainingFactor(stat),pct);
                 else Apply(stat,pct);
             },()=>{
                 foreach(var pair in trainingFactors)factors[pair.Key]=Factor(pair.Key)*pair.Value;
-            });
+            },(_,value)=>MeleeFlat+=value);
             // OriginComp applies vitality separately through damage reduction or body health.
             foreach(string key in new[]{"MeleeCooldownFactor","RangedCooldownFactor"}) factors[key]=Factor(key)/Attacks;
         }
         // Use the same ordered sources for the cache and the inspection panel.
         // Resolve training as a group before multiplying later choices.
-        internal void VisitModifiers(Action<string,int,string,string,bool> visit,Action endTraining){
+        internal void VisitModifiers(Action<string,int,string,string,bool> visit,Action endTraining,Action<string,int> addDamage=null){
             void Choice(string label,string group){
-                foreach(var pair in ClassCatalog.Choice(label).Changes)visit(pair.Key,pair.Value,group,label,false);
+                Feature(ClassCatalog.Choice(label),group);
+            }
+            void Feature(ClassCatalog.Feature f,string group){
+                if(f.MeleeFlat!=0)addDamage?.Invoke(f.Name,f.MeleeFlat);
+                foreach(var pair in f.Changes)visit(pair.Key,pair.Value,group,f.Name,false);
             }
             foreach(string feat in GrantedFeats)Choice(feat,"Feat");
             foreach(var c in Classes){
                 int n=Rank(c);
                 foreach(var f in ClassCatalog.For(c,Subclass(c)))if(f.Rank<=n)
-                    foreach(var pair in f.Changes)visit(pair.Key,pair.Value,f.Subclass??c.ToString(),f.Name,false);
+                    Feature(f,f.Subclass??c.ToString());
             }
             foreach(var name in KnownSkills){
                 bool expert=IsExpert(name);
@@ -328,6 +332,7 @@ namespace RimDND
             foreach(var pick in picks)if(pick!="" && !Skills.Contains(pick))Choice(pick,"Level choice");
             foreach(var style in new[]{Style,Grant("Initiate")})if(style!="")Choice(style,"Fighting Style");
         }
+        internal int MeleeFlat {get;private set;}
         public double Factor(string stat)=>factors.TryGetValue(stat,out double value)?value:1;
     }
 }

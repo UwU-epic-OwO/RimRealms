@@ -56,8 +56,10 @@ public sealed partial class ClassWindow
     internal static string Stats(ClassCatalog.Feature f)
     {
         if(f.Reserved)return "Reserved for spellcasting. "+f.Description;
-        if(f.Changes.Count==0)return f.Description;
-        return f.Description+"\n"+string.Join("   ·   ",f.Changes.Select(p=>
+        string text=f.Description;
+        if(f.MeleeFlat!=0)text+="\n"+"RR_ClassDamage".Translate()+" +"+f.MeleeFlat;
+        if(f.Changes.Count==0)return text;
+        return text+"\n"+string.Join("   ·   ",f.Changes.Select(p=>
             (Registry.Affected.FirstOrDefault(s=>s.defName==p.Key)?.LabelCap.ToString()??p.Key)+" "+p.Value.ToString("+0;-0;0")+"%"));
     }
     static int ClassIcon(PathClass c)=>16+(int)c;
@@ -100,9 +102,10 @@ public sealed partial class ClassWindow
         if(f.Reserved)return FeatureArt.Book;
         if(c==PathClass.Cleric && f.Rank==3)
             foreach(var p in OriginComp.Pages)if(p.name==f.Name)return p.icon;
+        if(f.MeleeFlat!=0)return FeatureArt.Attack;
         var stat=f.Changes.Keys.FirstOrDefault();
         return stat switch {
-            "MeleeDamageFactor"=>FeatureArt.Attack,"IncomingDamageFactor"=>FeatureArt.Armor,
+            "IncomingDamageFactor"=>FeatureArt.Armor,
             "InjuryHealingFactor" or "MedicalTendQuality"=>28,"MoveSpeed"=>FeatureArt.Haste,
             "MeleeCooldownFactor" or "RangedCooldownFactor"=>FeatureArt.Surge,
             "ResearchSpeed" or "ReadingSpeed" or "GlobalLearningFactor"=>FeatureArt.Book,

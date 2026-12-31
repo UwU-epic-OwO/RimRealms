@@ -40,7 +40,7 @@ public static partial class ClassCatalog
         Decision(Ranger, 2, "", "", "Fighting Style", Progression.Styles);
         Decision(Fighter, 7, "Champion", "", "Fighting Style", Progression.Styles);
 
-        Option("Colossus Slayer", "Hunter’s Mark adds 3 extra damage to wounded prey, rising to 6 at Ranger 11.", "MeleeDamageFactor", 10, "RangedCooldownFactor", -6);
+        Option("Colossus Slayer", "Hunter’s Mark adds 3 extra damage to wounded prey, rising to 6 at Ranger 11.", "MeleeFlat", 4, "RangedCooldownFactor", -6);
         Option("Horde Breaker", "Hunter’s Mark deals 3 psychic damage to a second enemy within 3 cells, rising to 6 at Ranger 11.", "MeleeCooldownFactor", -10, "AimingDelayFactor", -10);
         Decision(Ranger, 3, "Hunter", "Hunter's Prey", "Hunter's Prey", "Colossus Slayer", "Horde Breaker");
 
@@ -50,11 +50,11 @@ public static partial class ClassCatalog
 
         Expertise(Ranger, 9);
 
-        Option("Dueling", "Hit harder with any melee weapon.", "MeleeDamageFactor", 10);
+        Option("Dueling", "Melee weapon hits deal 8 extra damage.");
         Decision(Paladin, 2, "", "", "Fighting Style", Progression.Styles);
 
         Option("Thaumaturge", "Learn an extra Cleric cantrip. Improve treatment quality and social influence.", "MedicalTendQuality", 12, "SocialImpact", 10);
-        Option("Protector", "While wearing torso armor, block physical attack damage equal to your proficiency bonus. Does not stack with Warden.", "MeleeDamageFactor", 10);
+        Option("Protector", "While wearing torso armor, block physical attack damage equal to your proficiency bonus. Does not stack with Warden.", "MeleeFlat", 4);
         Decision(Cleric, 1, "", "Divine Order", "Divine Order", "Thaumaturge", "Protector");
 
         Option("Magician", "Learn an extra Druid cantrip. Work plants faster and train animals more effectively.", "PlantWorkSpeed", 15, "TrainAnimalChance", 15);
@@ -91,7 +91,7 @@ public static partial class ClassCatalog
         Option("Fiendish Vigor", "Gain 12 temporary HP for 30 seconds on entering combat after a quiet minute. Tolerate more pain and heal wounds faster.", "PainShockThreshold", 8, "InjuryHealingFactor", 15);
         Decision(Warlock, 2, "", "Field Invocations", "Field Invocations", "Devil's Sight", "Eldritch Mind", "Fiendish Vigor");
 
-        Option("Eldritch Might", "Carry heavier loads and strike harder.", "CarryingCapacity", 15, "MeleeDamageFactor", 12);
+        Option("Eldritch Might", "Carry heavier loads and strike harder.", "CarryingCapacity", 15, "MeleeFlat", 4);
         Option("Otherworldly Leap", "While drafted, leap up to 8 cells across open ground. Roofs and walls block the jump. Shares a 6-second cooldown with other leaps.");
         Option("Gaze of Two Minds", "Link to an ally in sight within 10 cells. For 30 seconds, reveal hidden creatures within 16 cells of the ally every 6 seconds, even if the ally moves out of your sight.");
         Decision(Warlock, 5, "", "Further Invocations", "Further Invocations", "Eldritch Might", "Otherworldly Leap", "Gaze of Two Minds");
@@ -114,7 +114,7 @@ public static partial class ClassCatalog
         Decision(Warlock, 15, "", "Protective Invocations", "Protective Invocations", "Eldritch Armor", "Deathless Flesh");
 
         Option("Unyielding Will", "Tolerate more pain and recover quickly from stagger.", "PainShockThreshold", 18, "StaggerDurationFactor", -30);
-        Option("Devouring Blade", "Increase melee damage and shorten melee cooldown.", "MeleeDamageFactor", 22, "MeleeCooldownFactor", -14);
+        Option("Devouring Blade", "Increase melee damage and shorten melee cooldown.", "MeleeFlat", 6, "MeleeCooldownFactor", -14);
         Option("Eternal Vigil", "Recover rest faster and lower the mental break threshold.", "RestRateMultiplier", 35, "MentalBreakThreshold", -18);
         Decision(Warlock, 18, "", "Final Invocation", "Final Invocation", "Unyielding Will", "Devouring Blade", "Eternal Vigil");
     }

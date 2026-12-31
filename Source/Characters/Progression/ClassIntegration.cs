@@ -152,6 +152,7 @@ public sealed partial class OriginComp
         if(SetupControls.BodyHealth)SyncBody();
         foreach(var stat in Registry.Affected) stat.Worker.ClearCacheForThing(parent);
         StatDefOf.MarketValue.Worker.ClearCacheForThing(parent);
+        StatDefOf.MeleeDPS.Worker.ClearCacheForThing(parent);
     }
     internal bool Advance(PathClass path,string training,string style,string subclass="",string choice="",string feat="")
     {

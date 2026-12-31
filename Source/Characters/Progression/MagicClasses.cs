@@ -75,7 +75,7 @@ public static partial class ClassCatalog
         Add(Warlock, 1, "Eldritch Invocations", "Read faster and exert more social influence.", "ReadingSpeed", 15, "SocialImpact", 10);
         Add(Warlock, 2, "Field Invocations", "Stalk prey more quietly and spring fewer traps.", "HuntingStealth", 15, "PawnTrapSpringChance", -10);
         TypedSub(Warlock, "", 2, "Magical Cunning", "Restore half your Pact capacity, rounded up, once per 24 colony hours.");
-        Add(Warlock, 5, "Further Invocations", "Carry heavier loads and strike harder.", "CarryingCapacity", 15, "MeleeDamageFactor", 12);
+        Add(Warlock, 5, "Further Invocations", "Carry heavier loads and strike harder.", "CarryingCapacity", 15, "MeleeFlat", 4);
         Add(Warlock, 7, "Eldritch Insight", "Learn faster from experience.", "GlobalLearningFactor", 12);
         Add(Warlock, 9, "Invocations of Insight", "Gain insight at the bench and bargaining table.", "ResearchSpeed", 18, "NegotiationAbility", 15);
         TypedSub(Warlock, "", 9, "Contact Patron", "Raise your spell save DC by 2 for 30 seconds once per day.");
@@ -174,7 +174,7 @@ public static partial class ClassCatalog
         TypedSub(Bard, "Lore", 14, "Peerless Skill", "Spend a reaction and a Bardic Inspiration die to improve your own failed save if the die could cover the difference.");
 
         TypedSub(Bard, "Valor", 3, "Combat Inspiration", "Your Bardic Inspiration adds 1d6 damage to each weapon hit before it expires. The die grows to d8 at Bard 5, d10 at 10 and d12 at 15.");
-        Sub(Bard, "Valor", 3, "Martial Training", "Increase melee damage and shorten aim time.", "MeleeDamageFactor", 12, "AimingDelayFactor", -10);
+        Sub(Bard, "Valor", 3, "Martial Training", "Increase melee damage and shorten aim time.", "MeleeFlat", 4, "AimingDelayFactor", -10);
         TypedSub(Bard, "Valor", 14, "Battle Magic", "While enabled, make one extra melee attack against an engaged foe within 6 seconds of casting a ranked spell.");
 
         Subclasses(Cleric, "Life", "Light", "Trickery", "War", "Knowledge", "Grave", "Arcana");

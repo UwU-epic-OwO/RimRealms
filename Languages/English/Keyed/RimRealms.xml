@@ -790,7 +790,7 @@
   <RRText_Choose_9382c2215>Choose   ›</RRText_Choose_9382c2215>
   <RRText_Choose_Slow_Topple_Push_71c257225>Choose Slow, Topple, Push or Vex in the Martial tray. Any weapon can trigger your chosen effect once every 6 seconds. All classes share this mastery.</RRText_Choose_Slow_Topple_Push_71c257225>
   <RRText_Choose_Stagger_to_hinder_7123aac1d>Choose Stagger to hinder the next save or Sunder to empower another attacker’s next hit.</RRText_Choose_Stagger_to_hinder_7123aac1d>
-  <RRText_Choose_a_Weapon_Mastery_e85c25de1>Choose a Weapon Mastery effect in Martial with any weapon. Your weapon hits deal 20% more damage.</RRText_Choose_a_Weapon_Mastery_e85c25de1>
+  <RRText_Choose_a_Weapon_Mastery_e85c25de1>Choose a Weapon Mastery effect in Martial with any weapon. Your direct weapon hits deal 4 extra damage.</RRText_Choose_a_Weapon_Mastery_e85c25de1>
   <RRText_Choose_a_beast_and_0af2cb519>Choose a beast and transform yourself, an ally or a foe into that beast. The beast’s six ability scores replace the creature’s own, and it cannot cast spells. A hostile creature can resist the change.</RRText_Choose_a_beast_and_0af2cb519>
   <RRText_Choose_a_beast_Gain_f879b44f6>Choose a beast. Gain its body, natural attacks and vitality for up to one colony hour. Keep your mental scores. Beast Spells allows casting from Druid 18. Auto uses your last choice.</RRText_Choose_a_beast_Gain_f879b44f6>
   <RRText_Choose_a_bloodline_at_c5afc3a6a>Choose a bloodline at rank 3. Cast with Charisma.</RRText_Choose_a_bloodline_at_c5afc3a6a>
@@ -1791,7 +1791,7 @@
   <RRText_History_90ccd6497>History</RRText_History_90ccd6497>
   <RRText_Hit_harder_and_recover_def9452cf>Hit harder and recover balance sooner.</RRText_Hit_harder_and_recover_def9452cf>
   <RRText_Hit_harder_and_withstand_4933cc67e>Hit harder and withstand incoming damage.</RRText_Hit_harder_and_withstand_4933cc67e>
-  <RRText_Hit_harder_with_any_9c388aadd>Hit harder with any melee weapon.</RRText_Hit_harder_with_any_9c388aadd>
+  <RRText_Hit_harder_with_any_9c388aadd>Melee weapon hits deal 8 extra damage.</RRText_Hit_harder_with_any_9c388aadd>
   <RRText_Hold_Monster_ce33ec2b3>Hold Monster</RRText_Hold_Monster_ce33ec2b3>
   <RRText_Hold_Person_784bf4712>Hold Person</RRText_Hold_Person_784bf4712>
   <RRText_Hold_Person_or_Mirror_2480555dd>Hold Person or Mirror Image grants one free Misty Step within 10 seconds.</RRText_Hold_Person_or_Mirror_2480555dd>
@@ -3505,7 +3505,7 @@
   <RRText_The_barrier_follows_you_3e38c5b51>The barrier follows you and spares allies.</RRText_The_barrier_follows_you_3e38c5b51>
   <RRText_The_caravan_is_over_5d9e3c84e>The caravan is over capacity.</RRText_The_caravan_is_over_5d9e3c84e>
   <RRText_The_caster_is_no_a12f6303a>The caster is no longer ready.</RRText_The_caster_is_no_a12f6303a>
-  <RRText_The_chosen_creature_and_6ab84fe2b>The chosen creature and visible allies within 6 cells of it strike with renewed zeal. Their melee hits deal 25% more damage and ranged cooldowns shorten by 20%.</RRText_The_chosen_creature_and_6ab84fe2b>
+  <RRText_The_chosen_creature_and_6ab84fe2b>The chosen creature and visible allies within 6 cells of it strike with renewed zeal. Their melee hits deal 8 extra damage and ranged cooldowns shorten by 20%.</RRText_The_chosen_creature_and_6ab84fe2b>
   <RRText_The_chosen_creature_and_54493b863>The chosen creature and visible allies within 6 cells of it take half poison damage, gain immunity to disease twice as quickly and cannot be charmed.</RRText_The_chosen_creature_and_54493b863>
   <RRText_The_circle_is_unavailable_09ff1e470>The circle is unavailable.</RRText_The_circle_is_unavailable_09ff1e470>
   <RRText_The_creature_heals_352799a2a>The creature heals</RRText_The_creature_heals_352799a2a>
@@ -3585,7 +3585,7 @@
   <RRText_Total_b25928c69>Total</RRText_Total_b25928c69>
   <RRText_Touch_e3f139abb>Touch</RRText_Touch_e3f139abb>
   <RRText_Touch_a_creature_to_72ee3a4f0>Touch a creature to turn aside harmful magic. It takes half damage from spells.</RRText_Touch_a_creature_to_72ee3a4f0>
-  <RRText_Touch_an_armed_creature_d4c44bc8f>Touch an armed creature. Its weapon attacks count as magical against defenses that stop ordinary weapons. Its melee hits deal 30% more damage and its aim time falls by 25% while armed.</RRText_Touch_an_armed_creature_d4c44bc8f>
+  <RRText_Touch_an_armed_creature_d4c44bc8f>Touch an armed creature. Its weapon attacks count as magical against defenses that stop ordinary weapons. Its melee weapon hits deal 4 extra damage and its aim time falls by 25% while armed.</RRText_Touch_an_armed_creature_d4c44bc8f>
   <RRText_Touch_yourself_or_an_9de9aea77>Touch yourself or an adjacent ally to heal up to {0} wound severity.</RRText_Touch_yourself_or_an_9de9aea77>
   <RRText_Tough_698873766>Tough</RRText_Tough_698873766>
   <RRText_Trace_a_luminous_seal_8bb6e8ba7>Trace a luminous seal on clear ground. Select the seal to write, revise or erase a message for your colony. Its words appear only on inspection.</RRText_Trace_a_luminous_seal_8bb6e8ba7>
@@ -3875,7 +3875,7 @@
   <RRText_While_raging_pull_a_e0f67e6ab>While raging, pull a visible foe within 10 cells to your side and restrain it for 1.5 seconds. Strength negates. Recharges in 6 seconds.</RRText_While_raging_pull_a_e0f67e6ab>
   <RRText_While_raging_teleport_to_688fed022>While raging, teleport to an open space you can see within 12 cells. Recharges in 6 seconds.</RRText_While_raging_teleport_to_688fed022>
   <RRText_While_raging_teleport_to_8f4921e84>While raging, teleport to an open visible cell up to 12 cells away. Recharges in 6s.</RRText_While_raging_teleport_to_8f4921e84>
-  <RRText_While_raging_you_deal_bf08ee5bb>While raging, you deal 30% more melee damage, roll twice on Strength saves and keep the higher roll, and halve bludgeoning, piercing and slashing damage.</RRText_While_raging_you_deal_bf08ee5bb>
+  <RRText_While_raging_you_deal_bf08ee5bb>While raging, add 8 melee damage per hit (12 at Barbarian 9, 16 at 16), roll twice on Strength saves and keep the higher roll, and halve bludgeoning, piercing and slashing damage.</RRText_While_raging_you_deal_bf08ee5bb>
   <RRText_While_raging_your_melee_e7d0337ed>While raging, your melee hit can knock a foe prone for 2 seconds. Strength negates. Recharges in 6 seconds.</RRText_While_raging_your_melee_e7d0337ed>
   <RRText_While_raging_your_melee_6e5e1aaf1>While raging, your melee hits stun foes for 2 seconds on a failed Strength save. Once every 6 seconds.</RRText_While_raging_your_melee_6e5e1aaf1>
   <RRText_While_undrafted_learn_every_a86e2bf8e>While undrafted, learn every new spell shown by the current filters. Preparing them still uses your class allowance.</RRText_While_undrafted_learn_every_a86e2bf8e>
@@ -4102,7 +4102,7 @@
   <RRText_Your_touch_banishes_fear_57c3f61e2>Your touch banishes fear. The creature cannot be frightened and gains 8 temporary HP now and every 6 seconds. A stronger grant takes precedence.</RRText_Your_touch_banishes_fear_57c3f61e2>
   <RRText_Your_touch_can_restore_59f1da418>Your touch can restore one missing natural limb or digit. Wounds continue to close at 1 point per second. Installed prosthetics remain in place.</RRText_Your_touch_can_restore_59f1da418>
   <RRText_Your_touch_deals_8_09da83d9a>Your touch deals 8 necrotic damage and prevents magical wound healing. The creature can still receive medical care and heal naturally.</RRText_Your_touch_deals_8_09da83d9a>
-  <RRText_Your_touch_empowers_a_350bc31d2>Your touch empowers a creature’s melee weapon. Its blows deal 25% more damage and gain 20% accuracy.</RRText_Your_touch_empowers_a_350bc31d2>
+  <RRText_Your_touch_empowers_a_350bc31d2>Your touch empowers a creature’s melee weapon. Its blows deal 6 extra damage and gain 20% accuracy.</RRText_Your_touch_empowers_a_350bc31d2>
   <RRText_Your_touch_ends_one_bfae8e74a>Your touch ends one common disease, infection, poisoning or ailment affecting sight or hearing.</RRText_Your_touch_ends_one_bfae8e74a>
   <RRText_Your_touch_guards_a_6c6d5fb32>Your touch guards a creature against death. The ward fades when it prevents a fatal combat wound or the killing word.</RRText_Your_touch_guards_a_6c6d5fb32>
   <RRText_Your_touch_purges_food_6c4bb2791>Your touch purges food poisoning and toxic buildup. The creature suffers half the usual exposure to toxins for the duration.</RRText_Your_touch_purges_food_6c4bb2791>

@@ -7,7 +7,7 @@ using Verse;
 
 namespace RimDND;
 
-public enum WeaponFamily { Melee, Thrown, Bow, Crossbow, Gun, Semi, Automatic, Single }
+public enum WeaponFamily { Melee, Thrown, Bow, Crossbow, Gun, Semi, Automatic, Single, Finesse }
 public sealed class WeaponScaling : DefModExtension
 {
     public WeaponFamily family;
@@ -19,12 +19,19 @@ internal static class WeaponBonuses
     static readonly Dictionary<ThingDef,WeaponFamily> families=new();
     static WeaponBonuses(){
         var h=new Harmony("rimrealms.weapon.bonus");
-        void Melee(Type type){
-            if(type!=null && AccessTools.DeclaredMethod(type,"DamageInfosToApply") is {} method)
-                h.Patch(method,postfix:new HarmonyMethod(typeof(WeaponBonuses),nameof(Primary)));
-        }
-        Melee(typeof(Verb_MeleeAttackDamage));
-        if(ModsConfig.IsActive("CETeam.CombatExtended"))Melee(AccessTools.TypeByName("CombatExtended.Verb_MeleeAttackCE"));
+        // Ranking must stay on the original scale. Otherwise a large per-hit
+        // bonus can admit weak fists into the weapon's top selection band.
+        h.Patch(AccessTools.Method(typeof(VerbUtility),"InitialVerbWeight"),
+            prefix:new HarmonyMethod(typeof(WeaponBonuses),nameof(EnterSelection)),
+            finalizer:new HarmonyMethod(typeof(WeaponBonuses),nameof(LeaveSelection)));
+        // The live verb is shared by the pawn DPS worker, vanilla swings and CE.
+        // Leave the tool-only overloads used for equipment comparisons alone.
+        h.Patch(AccessTools.Method(typeof(VerbProperties),"AdjustedMeleeDamageAmount",new[]{typeof(Verb),typeof(Pawn)}),
+            postfix:new HarmonyMethod(typeof(WeaponBonuses),nameof(Primary)));
+        h.Patch(AccessTools.PropertyGetter(typeof(StatDrawEntry),"LabelCap"),
+            postfix:new HarmonyMethod(typeof(WeaponBonuses),nameof(WeaponLabel)));
+        h.Patch(AccessTools.Method(typeof(StatWorker_MeleeDPS),"GetExplanationUnfinalized"),
+            postfix:new HarmonyMethod(typeof(WeaponBonuses),nameof(Explain)));
         h.Patch(AccessTools.DeclaredMethod(typeof(ThingDef),nameof(ThingDef.SpecialDisplayStats)),
             postfix:new HarmonyMethod(typeof(WeaponBonuses),nameof(Cards)));
     }
@@ -35,7 +42,9 @@ internal static class WeaponBonuses
     }
     static WeaponFamily Identify(ThingDef def){
         if(def.GetModExtension<WeaponScaling>() is {} rule)return rule.family;
-        if(!def.IsRangedWeapon)return WeaponFamily.Melee;
+        if(!def.IsRangedWeapon)return def.defName is "MeleeWeapon_Knife" or "MeleeWeapon_Gladius" ||
+            def.defName.EndsWith("_Rapier",StringComparison.OrdinalIgnoreCase) ||
+            def.defName.EndsWith("_Dagger",StringComparison.OrdinalIgnoreCase)?WeaponFamily.Finesse:WeaponFamily.Melee;
         string id=def.defName.ToLowerInvariant();
         var verb=def.Verbs?.FirstOrDefault(v=>v.isPrimary)??def.Verbs?.FirstOrDefault();
         var projectile=verb?.defaultProjectile?.defName?.ToLowerInvariant()??"";
@@ -60,70 +69,81 @@ internal static class WeaponBonuses
         return 1-(1-factor)*pct/100d;
     }
     static int Index(WeaponFamily family)=>family is WeaponFamily.Bow or WeaponFamily.Crossbow?1:0;
+    internal const int FullScale=4;
     static int Scale(WeaponFamily family)=>family switch{
-        WeaponFamily.Melee or WeaponFamily.Thrown or WeaponFamily.Bow=>2,WeaponFamily.Crossbow=>1,_=>0};
+        WeaponFamily.Melee or WeaponFamily.Thrown or WeaponFamily.Bow or WeaponFamily.Finesse=>FullScale,WeaponFamily.Crossbow=>FullScale/2,_=>0};
     internal static int Flat(Block data,WeaponFamily family,int[] scores=null){
         if(data==null || Scale(family)==0)return 0;
-        int i=Index(family);
-        int mod=Effects.Mod((scores??data.Scores)[i])-Effects.Mod(data.Baseline[i]);
+        int Delta(int i)=>Effects.Mod((scores??data.Scores)[i])-Effects.Mod(data.Baseline[i]);
+        int mod=family==WeaponFamily.Finesse?Math.Max(Delta(0),Delta(1)):Delta(Index(family));
         return (int)Math.Round(mod*(mod<0?1:Scale(family))*AdventureRules.Now.damage/100d,MidpointRounding.AwayFromZero);
     }
     internal static int Ranged(Pawn pawn,ThingDef weapon,ThingDef projectile){
-        if(projectile?.projectile is not {explosionRadius:<=0} || Scale(Family(weapon))==0)return 0;
-        return Flat(pawn.GetComp<OriginComp>()?.Read(),Family(weapon));
+        if(projectile?.projectile is not {explosionRadius:<=0})return 0;
+        var c=pawn.GetComp<OriginComp>();
+        return Flat(c?.Read(),Family(weapon))+(c?.WeaponTraining(weapon)??0);
     }
-    // Only the first injury comes from the swing. Poison, elemental riders and tool extras stay unchanged.
-    static IEnumerable<DamageInfo> Primary(IEnumerable<DamageInfo> __result,Verb __instance){
-        bool first=true;
-        foreach(var original in __result){
-            var hit=original;
-            if(first && hit.Amount>0 && __instance.Caster is Pawn pawn && hit.Def.armorCategory?.defName is "Sharp" or "Blunt"){
-                int bonus=Flat(pawn.GetComp<OriginComp>()?.Read(),WeaponFamily.Melee);
-                if(bonus!=0)hit.SetAmount(Math.Max(1,hit.Amount+bonus));
-            }
-            first=false;
-            yield return hit;
+    internal static float ProjectileFactor(ThingWithComps w)=>w?.GetStatValue(StatDefOf.RangedWeapon_DamageMultiplier)??1;
+    internal static int Enhancement(ThingDef weapon,int level)=>level*(Scale(Family(weapon))==0?1:FullScale);
+
+    [ThreadStatic] static int selecting;
+    static void EnterSelection()=>selecting++;
+    static void LeaveSelection()=>selecting--;
+    static void Primary(VerbProperties __instance,Verb __0,Pawn __1,ref float __result){
+        if(selecting!=0 || __1==null || __0==null || __result<=0 || __instance.meleeDamageDef?.armorCategory?.defName is not ("Sharp" or "Blunt"))return;
+        var strike=Strike(__1,__0);
+        if(strike.flat==0 && strike.gearFactor==1)return;
+        __result=strike.Apply(__result,__instance.GetDamageFactorFor(__0,__1));
+    }
+    internal readonly struct Hit
+    {
+        internal readonly int flat;
+        internal readonly float gearFactor;
+        internal Hit(int flat,float gearFactor){this.flat=flat;this.gearFactor=gearFactor;}
+        // Native damage already contains the pawn and linked body part factors.
+        internal float Apply(float native,float factor)=>Math.Max(1,(native+flat*factor)*gearFactor);
+    }
+    internal static Hit Strike(Pawn p,Verb v,List<string> lines=null){
+        var w=v.EquipmentSource;
+        var c=p.GetComp<OriginComp>();
+        var family=Family(w?.def)==WeaponFamily.Finesse || (w==null && p.equipment?.Primary==null && c?.AgileFists==true)
+            ?WeaponFamily.Finesse:WeaponFamily.Melee;
+        int bonus=Flat(c?.Read(),family);
+        if(lines!=null)lines.Add(Label(family)+"  "+Signed(bonus));
+        float gear=1;
+        if(w?.def.IsMeleeWeapon==true){
+            var level=w.TryGetComp<GuildEnchantment>()?.level??0;
+            int rune=Enhancement(w.def,level);
+            if(lines!=null && rune>0)lines.Add("RR_RunePhysicalDamage".Translate()+"  "+Signed(rune));
+            bonus+=rune;
+            gear+=w.TryGetComp<WorkTune>()?.Physical??0;
         }
+        if(c!=null)bonus+=c.MeleePoints(w?.def,ref gear,lines);
+        return new Hit(bonus,gear);
+    }
+    static void WeaponLabel(StatDrawEntry __instance,ref string __result){
+        if(__instance.stat==StatDefOf.MeleeWeapon_AverageDPS)__result="RR_WeaponOnly".Translate();
+    }
+    static void Explain(StatRequest __0,ref string __result){
+        if(__0.Thing is Pawn p && p.GetComp<OriginComp>()?.Read()!=null)
+            __result=CombatReadout.Melee(p).details+"\n\n"+__result;
     }
     internal static string Signed(int value)=>value.ToString("+0;-0;0");
     internal static string Label(WeaponFamily family)=>("RR_Damage"+(Scale(family)==0?"Gun":family.ToString())).Translate();
+    internal static string AbilityLabel(WeaponFamily f)=>f==WeaponFamily.Finesse?"RR_FinesseStat".Translate().ToString():DisplayText.Get(Index(f)==0?"STR":"DEX");
     internal static string Rule(WeaponFamily family)=>Scale(family)==0?"RR_GunRule".Translate():
-        "RR_WeaponRule".Translate(DisplayText.Get(Index(family)==0?"STR":"DEX"),Scale(family),AdventureRules.Now.damage);
-    internal static string DamageDetails(ThingWithComps w,Pawn holder,int flat){
-        string report="";
-        string Preview(float amount,float cooldown=0){
-            float adjusted=Math.Max(1,amount+flat);
-            float enchant=.05f*(w.GetComp<GuildEnchantment>()?.level??0);
-            float tune=(!w.def.IsRangedWeapon || !ExtendedCombat.Enabled)?w.GetComp<WorkTune>()?.Physical??0:0;
-            float total=adjusted*(1+enchant+tune);
-            string text="RR_DamagePreview".Translate(amount.ToString("0.##"),Signed(flat),adjusted.ToString("0.##"));
-            if(enchant!=0 || tune!=0)text+="\n"+"RR_DamageTotal".Translate((enchant+tune).ToString("+0%;-0%"),total.ToString("0.##"));
-            if(cooldown>0)text+="\n"+"RR_StrikeDps".Translate((total/cooldown).ToString("0.##"));
-            return text;
-        }
-        var eq=w.TryGetComp<CompEquippable>();
-        if(w.def.IsMeleeWeapon && eq!=null){
-            foreach(var v in eq.AllVerbs.Where(v=>v.tool!=null && v.verbProps.IsMeleeAttack).GroupBy(v=>v.tool).Select(group=>group.First())){
-                float amount=v.verbProps.AdjustedMeleeDamageAmount(v,holder);
-                if(amount>0)report+="\n"+v.tool.label+" · "+Preview(amount,v.verbProps.AdjustedCooldown(v,holder));
-            }
-            report+="\n"+"RR_WeaponDps".Translate();
-        }else if(eq?.PrimaryVerb is {} verb && ExtendedCombat.Loaded(verb) &&
-            ExtendedCombat.Ammunition(verb) is {projectile:{} proj} ammo && proj.explosionRadius<=0){
-            int amount=proj.GetDamageAmount(w);
-            report+="\n"+ammo.LabelCap+" · "+Preview(amount);
-            if(proj.GetType().GetField("pelletCount")?.GetValue(proj) is int count && count>1)
-                report+="\n"+"RR_PerPellet".Translate(count);
-        }
-        return report;
+        "RR_WeaponRule".Translate(AbilityLabel(family),Scale(family),AdventureRules.Now.damage);
+    internal static string DamageDetails(ThingWithComps w,Pawn holder){
+        if(w.def.IsMeleeWeapon)return CombatReadout.Melee(holder).details;
+        return CombatReadout.Ranged(holder,w).details;
     }
     static IEnumerable<StatDrawEntry> Cards(IEnumerable<StatDrawEntry> __result,ThingDef __instance,StatRequest req){
         foreach(var row in __result)yield return row;
         if(req.Thing is Pawn pawn && pawn.GetComp<OriginComp>()?.Read() is {} data){
-            foreach(var f in new[]{WeaponFamily.Melee,WeaponFamily.Thrown,WeaponFamily.Bow,WeaponFamily.Crossbow,WeaponFamily.Gun}){
+            foreach(var f in new[]{WeaponFamily.Melee,WeaponFamily.Finesse,WeaponFamily.Thrown,WeaponFamily.Bow,WeaponFamily.Crossbow,WeaponFamily.Gun}){
                 int i=Index(f);
                 yield return new StatDrawEntry(StatCategoryDefOf.BasicsPawn,"RR_HitPlus".Translate()+" · "+Label(f),
-                    Signed(Flat(data,f)),Rule(f)+(Scale(f)==0?"":"\n"+DisplayText.Get(i==0?"STR":"DEX")+" "+data.Scores[i]+
+                    Signed(Flat(data,f)),Rule(f)+(Scale(f)==0 || f==WeaponFamily.Finesse?"":"\n"+DisplayText.Get(i==0?"STR":"DEX")+" "+data.Scores[i]+
                     " ("+Signed(Effects.Mod(data.Scores[i]))+")"),1120-(int)f);
             }
         }
@@ -134,13 +154,17 @@ internal static class WeaponBonuses
         var stats=holder?.GetComp<OriginComp>()?.Read();
         int flat=Flat(stats,family);
         string report=Rule(family);
-        string value=stats==null && Scale(family)>0?DisplayText.Get(Index(family)==0?"STR":"DEX")+" ×"+Scale(family):Signed(flat);
+        string value=stats==null && Scale(family)>0?AbilityLabel(family)+" ×"+Scale(family):Signed(flat);
+        var current=holder==null?default:w.def.IsMeleeWeapon?CombatReadout.Melee(holder):CombatReadout.Ranged(holder,w);
         if(holder!=null){
             report+="\n"+"RR_DamageWielder".Translate()+" · "+holder.LabelShortCap+"   "+Signed(flat);
-            report+=DamageDetails(w,holder,flat);
+            report+="\n\n"+current.details;
         }
         var category=__instance.IsRangedWeapon?StatCategoryDefOf.Weapon_Ranged:StatCategoryDefOf.Weapon_Melee;
         yield return new StatDrawEntry(category,"RR_WeaponBonus".Translate(),value,report,5510);
+        if(holder!=null){
+            if(current.dps>0)yield return new StatDrawEntry(category,current.title,current.dps.ToString("0.00"),current.details,5550);
+        }
         if(__instance.IsRangedWeapon)yield return new StatDrawEntry(category,"RR_SpeedShare".Translate(),Share(__instance)+"%","RR_SpeedNote".Translate(),5509);
     }
 }

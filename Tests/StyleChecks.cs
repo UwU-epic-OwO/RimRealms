@@ -27,24 +27,24 @@ public sealed partial class OriginComp
             check(Math.Abs(build.Factor("MeleeCooldownFactor")-.85)<.0001,"Two-Weapon Fighting shortens melee recovery");
             Train("Blind Fighting");
             var blindHit=new DamageInfo(DamageDefOf.Blunt,8);
-            ResolveStyleStrike(ref blindHit,true,true,true);
+            ResolveStyleStrike(ref blindHit,true);
             check(blindHit.Amount==10,"Blind Fighting improves strikes in darkness");
             Train("Great Weapon Fighting");
-            var hit=new DamageInfo(DamageDefOf.Cut,20,weapon:ThingDef.Named("MeleeWeapon_LongSword"));
-            ResolveStyleStrike(ref hit,true,false,false);
-            check(hit.Amount==25,"Great Weapon Fighting empowers a longsword");
-            hit=new DamageInfo(DamageDefOf.Cut,20,weapon:ThingDef.Named("MeleeWeapon_Gladius"));
-            ResolveStyleStrike(ref hit,true,false,false);
-            check(hit.Amount==20,"Great Weapon Fighting excludes a gladius");
+            float TestHit(float amount,ThingDef weapon){
+                float factor=1;
+                int flat=MeleePoints(weapon,ref factor);
+                return (amount+flat)*factor;
+            }
+            check(TestHit(20,ThingDef.Named("MeleeWeapon_LongSword"))==25,"Great Weapon Fighting empowers a longsword");
+            check(TestHit(20,ThingDef.Named("MeleeWeapon_Gladius"))==20,"Great Weapon Fighting excludes a gladius");
             Train("Thrown Weapon Fighting");
-            hit=new DamageInfo(DamageDefOf.Bullet,20,weapon:ThingDef.Named("Pila"));
-            ResolveStyleStrike(ref hit,false,false,false);
-            check(hit.Amount==28 && !StyleThrown(ThingDef.Named("Gun_AssaultRifle")),"Thrown Weapon Fighting recognizes pila and excludes rifles");
+            check(WeaponTraining(ThingDef.Named("Pila"))==8 && !StyleThrown(ThingDef.Named("Gun_AssaultRifle")),"Thrown Weapon Fighting recognizes pila and excludes rifles");
             Train("Unarmed Fighting");
-            hit=new DamageInfo(DamageDefOf.Blunt,6);
-            ResolveStyleStrike(ref hit,true,false,false);
-            ResolveStyleStrike(ref hit,true,true,false);
-            check(hit.Amount==12,"Unarmed Fighting requires empty hands");
+            var held=Caster.equipment.Primary;
+            if(held!=null)Caster.equipment.Remove(held);
+            try{
+                check(TestHit(6,ThingDef.Named("MeleeWeapon_Gladius"))==6 && TestHit(6,null)==12,"Unarmed Fighting requires empty hands");
+            }finally{if(held!=null)Caster.equipment.AddEquipment(held);}
             Train("Interception");
             for(int n=2;n<7;n++)
                 if(!build.Take(C.Fighter,"","",n==3?"Champion":""))throw new Exception("Champion "+n);

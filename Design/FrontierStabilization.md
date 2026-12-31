@@ -165,3 +165,32 @@ Keep [the existing checks](FrontierChecks.md) and add independent generation, ki
 - Test all ten rank limits, per-spell bans without changing rank, a reaction, a pre-buff, resurrection, an upcast, an interrupted warmup, allegiance changes and save reload. Compare a paid elite team with the zero-cost all-wizard scenario. Check both real-time performance and loot inflation before tuning presets.
 
 **Phase C** calibrates intermediate prices against delivered equipment, loot and actual fights.
+
+## Phase F — Combat and adventures
+
+**F1.** Show the current wielder's expected sustained physical damage on the character sheet and item card. Use vanilla swing probabilities and actual recovery ticks, separate weapon-only stats from the pawn estimate, and disclose assumptions about range, armor, criticals and triggered effects.
+
+**F2.** Compare ×2, ×3 and ×4 on identical builds and weapons. Award the full modifier on each qualifying primary hit, including Extra Attack. Keep class, spell and enhancement additions in damage units. Distinguish body or equipment multipliers, conditional attacks and post-armor riders. Check both languages, Combat Extended, saves and damage reports.
+
+**F1–F2 decision and evidence (1.7).** Use ×4 per positive modifier gained over baseline for melee, thrown weapons and bows. Finesse and monk fists use the better increase. Crossbows get ×2, guns zero, negative modifiers stay at one per point. Resolve material and quality in weapon base, then add persistent per-hit damage, then apply native damage factors and equipment multipliers. Preserve native attack eligibility. Each extra attack gets its own full addition. One-use damage, criticals, target defenses and secondary effects stay outside sustained DPS. Ranged assumes all projectiles hit and excludes reload. Guide owners should mention the sheet summary and the separate wielder and weapon rows.
+
+The smoke probe uses one age-25 pawn with melee 12 per environment. Only the attribute setting changes (50%, 75%, 100%). Fighter uses Dueling. All other damage sources stay at F2 values, so ×2 does not reproduce the old release. Paired seed 1267, 1,200 primary damage rolls per cell, weighted by native attack selection, with actual recovery and the same hit probability. Chinese Biotech run, expected DPS followed by sample-based DPS in parentheses:
+
+| Build | ×2 | ×3 | ×4 |
+| --- | ---: | ---: | ---: |
+| Fighter 1, STR 16 longsword | 11.86 (11.72) | 12.97 (12.82) | 14.08 (13.93) |
+| Fighter 5, STR 18 longsword | 25.44 (25.15) | 28.43 (28.12) | 31.42 (31.10) |
+| Rogue 5, DEX 18 knife | 10.15 (9.96) | 12.08 (11.84) | 14.01 (13.72) |
+| Barbarian 9, STR 20 longsword, Rage and Reckless | 48.91 (48.53) | 54.82 (54.41) | 60.73 (60.30) |
+| Fighter 14, STR 19 spear | 38.07 (37.67) | 42.43 (42.02) | 46.80 (46.37) |
+| Same, +3 spear | 49.52 (48.88) | 53.89 (53.23) | 58.25 (57.59) |
+
+All 54 cells across English Core, Chinese Biotech and CE matched pawn DPS within 0.02. Maximum sample deviation was 2.1% without CE and 4.6% with CE (rounded up). Compare within each environment. These measurements cover pre-armor damage only. Recheck fast weapons against armored targets in F6, especially the knife which gained about 16% over ×3.
+
+**F3.** Return to single-objective contracts. Reuse the cave, mine and fort maps. Defer mandatory rescue and infiltration until stealth can support them. Preserve released 0.6.2 contracts and let parties retreat.
+
+**F4.** Share encounter composition across sites. Combine terrain, objective, faction themes, equipment, classes and monster budgets. Give independent hostile bands explicit diplomatic status. Avoid surprise goodwill losses.
+
+**F5.** Fill the pools with existing ancestries and monsters before adding species. Start with hunts, hostile camps, mixed encounters and home defense. Examples include a troll toll bridge, a kobold dragon cult and a mercenary firing line. Optional loot must never block completion.
+
+**F6.** Recheck campaign balance, 0.6.2 loading, optional providers and release packages. Keep Rising Pyramid unless comparisons identify a concrete regression. No new classes, ancestry packs, monsters or stealth subsystem in this pass.

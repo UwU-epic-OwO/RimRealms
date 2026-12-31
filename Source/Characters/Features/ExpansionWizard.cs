@@ -51,10 +51,9 @@ public sealed partial class OriginComp
         return 1f;
     }
     void SongStrike(ref DamageInfo hit){
-        if(!Singing)return;
-        int bonus=Wizard>=14?2*Math.Max(1,SaveMod(Ability.INT)):0;
-        if(weaveUntil>PowerTick){bonus+=10;weaveUntil=0;}
-        if(bonus>0)hit.SetAmount(hit.Amount+bonus);
+        if(weaveUntil<=PowerTick || !Singing)return;
+        weaveUntil=0;
+        hit.SetAmount(hit.Amount+10);
     }
     void WizardReaction(ref DamageInfo hit,ref bool absorbed){
         if(!Ready || AutoPaused || reactionUntil>PowerTick || !DirectImpact(hit) || hit.Instigator is not Pawn enemy ||

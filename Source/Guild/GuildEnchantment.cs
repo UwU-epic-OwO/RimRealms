@@ -79,11 +79,12 @@ public sealed class GuildEnchantment : ThingComp
             "RR_Gear_Label".Translate(label,("RR_Gear_"+effect).Translate()).ToString();
         return level>0?"+"+level+" "+label:label;
     }
+    int DamagePoints=>WeaponBonuses.Enhancement(parent.def,level);
     string Details(){
         if(level==0 && effect==null)return null;
         bool weapon=parent.def.IsWeapon;
         var lines=new List<string>();
-        if(level>0)lines.Add((weapon?"RR_Gear_BonusDamage":"RR_Gear_BonusDefense").Translate(level*5));
+        if(level>0)lines.Add((weapon?"RR_Gear_BonusDamage":"RR_Gear_BonusDefense").Translate(weapon?DamagePoints:level*5));
         if(ember)lines.Add("RR_EmberEffect".Translate());
         else if(Recover(false) is ThingDef rune)lines.Add(rune.description);
         if(weapon)lines.Add("RR_Gear_Magic".Translate());
@@ -96,21 +97,20 @@ public sealed class GuildEnchantment : ThingComp
     }
     // The native final value is the projectile's own damage. A rider depends
     // on the actual wound and cannot be folded into that number unconditionally.
-    internal string DamageExplanation(string projectile){
+    internal string DamageExplanation(string projectile,bool detailed=false){
         var lines=new List<string>();
         bool numeric=float.TryParse(projectile,out float amount) && amount>0;
-        float original=amount;
-        if(level>0){
-            amount*=1+.05f*level;
-            lines.Add("RR_Gear_BonusDamage".Translate(level*5)+(numeric?" → "+amount.ToString("0.##"):""));
+        if(!detailed && level>0){
+            amount+=DamagePoints*WeaponBonuses.ProjectileFactor(parent as ThingWithComps);
+            lines.Add("RR_Gear_BonusDamage".Translate(DamagePoints)+(numeric?" → "+amount.ToString("0.##"):""));
         }
-        if(parent?.TryGetComp<WorkTune>() is WorkTune t && t.Physical!=0){
-            amount+=original*t.Physical;
+        if(!detailed && parent?.TryGetComp<WorkTune>() is WorkTune t && t.Physical!=0){
+            amount*=1+t.Physical;
             lines.Add(WorkTune.Name(t.mode)+"  "+t.Physical.ToString("+0%;-0%")+(numeric?" → "+amount.ToString("0.##"):""));
         }
         if(effect!=null){
             string name=(ember?"RR_RuneEmberDamage":"RR_Gear_"+effect).Translate();
-            if(projectile!=null){
+            if(parent.def.IsRangedWeapon){
                 float rate=GuildWeaponHit.Rate((ThingWithComps)parent);
                 var (percent,cap)=GuildWeapons.Profile(effect,rate);
                 if(percent>0){
@@ -129,7 +129,7 @@ public sealed class GuildEnchantment : ThingComp
         if(parent is Apparel || (level<=0 && effect==null))yield break;
         var report=Details();
         if(level>0)yield return new StatDrawEntry(StatCategoryDefOf.BasicsImportant,
-            "RR_RunePhysicalDamage".Translate(),"+"+level*5+"%",report,1102);
+            "RR_RunePhysicalDamage".Translate(),"+"+DamagePoints,report,1102);
         string value;
         if(parent.def.IsRangedWeapon){
             var (percent,cap)=GuildWeapons.Profile(effect,GuildWeaponHit.Rate(parent));

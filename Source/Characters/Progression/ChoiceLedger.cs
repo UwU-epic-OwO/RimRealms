@@ -170,18 +170,21 @@ public sealed partial class ClassWindow
         after[index]++;
         var changes=new List<string>();
         if(index is 0 or 1){
-            var family=index==0?WeaponFamily.Melee:WeaponFamily.Bow;
-            int from=WeaponBonuses.Flat(block,family,prior),to=WeaponBonuses.Flat(block,family,after);
-            if(from!=to)changes.Add(WeaponBonuses.Label(family)+"   "+WeaponBonuses.Signed(from)+" → "+WeaponBonuses.Signed(to));
+            var families=index==0?new[]{WeaponFamily.Melee,WeaponFamily.Thrown,WeaponFamily.Finesse}
+                :new[]{WeaponFamily.Bow,WeaponFamily.Crossbow,WeaponFamily.Finesse};
+            foreach(var family in families){
+                int from=WeaponBonuses.Flat(block,family,prior),to=WeaponBonuses.Flat(block,family,after);
+                if(from!=to)changes.Add(WeaponBonuses.Label(family)+"   "+WeaponBonuses.Signed(from)+" → "+WeaponBonuses.Signed(to));
+            }
         }
         foreach(var pair in Effects.All.OrderByDescending(k=>k.Value.Major)){
+            if(changes.Count>=3)break;
             var e=pair.Value;
             if(!e.Uses((Ability)index) || !Registry.Stats.TryGetValue(pair.Key,out var stat))continue;
             var old=e.Format(block.Value(e,prior));
             var next=e.Format(block.Value(e,after));
             if(old==next)continue;
             changes.Add(stat.LabelCap+"   "+old+" → "+next);
-            if(changes.Count==3)break;
         }
         return save+"Modifier   "+Effects.Mod(before).ToString("+0;-0;0")+" → "+Effects.Mod(before+1).ToString("+0;-0;0")+"\n"+string.Join("\n",changes);
     }

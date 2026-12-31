@@ -118,7 +118,6 @@ public sealed partial class OriginComp
         var type=TypedResistance.Family(hit.Def);
         var enemy=victim.GetComp<OriginComp>();
         if(weapon){
-            if(Build.HasFeat("Weapon Master"))hit.SetAmount(hit.Amount*1.2f);
             if(TriggerFeat("Boon of Combat Prowess")){
                 hit.SetIgnoreArmor(true);
                 hit.SetAmount(hit.Amount*2);
@@ -146,7 +145,7 @@ public sealed partial class OriginComp
         if(TriggerFeat("Savage Attacker"))hit.SetAmount(hit.Amount*Rand.Range(1.25f,1.75f));
         bool push=type==D.Bludgeoning && TriggerFeat("Crusher");
         if(Caster.equipment?.Primary==null){
-            if(TriggerFeat("Tavern Brawler")){hit.SetAmount(hit.Amount+8);push=true;}
+            if(TriggerFeat("Tavern Brawler"))push=true;
             if(TriggerFeat("Grappler"))victim.GetComp<OriginComp>()?.ApplyControl(Condition.Grappled,180,Caster);
         }
         if(runTick>0 && PowerTick-runTick<=120 && (runStart-Caster.Position).LengthHorizontalSquared>=9 && TriggerFeat("Charger")){

@@ -43,6 +43,6 @@
   <RR_Gear_Cooldown>Recharges in {0}.</RR_Gear_Cooldown>
   <RR_Gear_PickWorker>{0} — {1}</RR_Gear_PickWorker>
   <RR_Gear_Apply>Use {0} on {1}</RR_Gear_Apply>
-  <RR_Gear_BonusDamage>+{0}% weapon damage.</RR_Gear_BonusDamage>
+  <RR_Gear_BonusDamage>+{0} damage per direct weapon hit.</RR_Gear_BonusDamage>
   <RR_Gear_BonusDefense>Reduces damage to covered parts by {0}%. Only the strongest layer applies.</RR_Gear_BonusDefense>
 </LanguageData>

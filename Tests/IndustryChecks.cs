@@ -199,7 +199,7 @@ public sealed class IndustryChecks : GameComponent
         glyph.level=2;
         var setup=rifle.GetComp<WorkTune>();
         setup.Install(Adjustment.Heavy,null,6,false);
-        Check(Math.Abs(setup.Physical-.10f)<.001 && glyph.DamageExplanation("10").Contains("12"),"additive physical and enchantment damage report");
+        Check(Math.Abs(setup.Physical-.10f)<.001 && glyph.DamageExplanation("10").Contains(13.2f.ToString("0.##")),"flat enhancement before physical tuning");
         setup.Install(Adjustment.Shoulder,null,2,false);
         setup.Spend(120);
         Check(!setup.Works && glyph.effect=="FlameTongue" && glyph.level==2,"handling expires independently of both enchantments");

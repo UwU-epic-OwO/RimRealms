@@ -121,20 +121,20 @@
   </ThingDef>
   <ThingDef ParentName="RR_GuildRuneBase">
     <defName>RR_RunePlusOne</defName><label>+1 rune</label>
-    <description>Weapon or apparel. Adds 5% weapon damage or reduces damage to covered body parts by 5%. Only the strongest armor bonus applies. Uses the enhancement slot.</description>
+    <description>Weapon or apparel. Adds 4 damage per direct melee, thrown, bow or crossbow hit and 1 per firearm projectile or reduces damage to covered body parts by 5%. Only the strongest armor bonus applies. Uses the enhancement slot.</description>
     <statBases><MarketValue>750</MarketValue></statBases>
     <graphicData><texPath>Things/RimRealms/Runes/PlusOne</texPath></graphicData>
   </ThingDef>
   <ThingDef ParentName="RR_GuildRuneBase">
     <comps><li Class="RimDND.SampleProperties"><analysisID>72731007</analysisID></li></comps>
     <defName>RR_RunePlusTwo</defName><label>+2 rune</label>
-    <description>Weapon or apparel. Adds 10% weapon damage or reduces damage to covered body parts by 10%. Only the strongest armor bonus applies. Uses the enhancement slot.</description>
+    <description>Weapon or apparel. Adds 8 damage per direct melee, thrown, bow or crossbow hit and 2 per firearm projectile or reduces damage to covered body parts by 10%. Only the strongest armor bonus applies. Uses the enhancement slot.</description>
     <statBases><MarketValue>1400</MarketValue></statBases>
     <graphicData><texPath>Things/RimRealms/Runes/PlusTwo</texPath></graphicData>
   </ThingDef>
   <ThingDef ParentName="RR_GuildRuneBase">
     <defName>RR_RunePlusThree</defName><label>+3 rune</label>
-    <description>Weapon or apparel. Adds 15% weapon damage or reduces damage to covered body parts by 15%. Only the strongest armor bonus applies. Uses the enhancement slot.</description>
+    <description>Weapon or apparel. Adds 12 damage per direct melee, thrown, bow or crossbow hit and 3 per firearm projectile or reduces damage to covered body parts by 15%. Only the strongest armor bonus applies. Uses the enhancement slot.</description>
     <statBases><MarketValue>2400</MarketValue></statBases>
     <graphicData><texPath>Things/RimRealms/Runes/PlusThree</texPath></graphicData>
   </ThingDef>

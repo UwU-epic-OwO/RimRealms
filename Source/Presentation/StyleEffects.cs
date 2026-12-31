@@ -43,17 +43,9 @@ public sealed partial class OriginComp
     // Called once for a hostile, physical weapon impact before class riders.
     void StyleStrike(Pawn victim,ref DamageInfo hit,bool melee){
         if(!Ready || victim.Dead || victim.Downed || hit.Amount<=0)return;
-        ResolveStyleStrike(ref hit,melee,Caster.equipment?.Primary==null,melee && BlindStyleActive());
+        ResolveStyleStrike(ref hit,melee && BlindStyleActive());
     }
-    void ResolveStyleStrike(ref DamageInfo hit,bool melee,bool empty,bool blind){
-        if(!melee){
-            if(Build.HasStyle("Thrown Weapon Fighting") && StyleThrown(hit.Weapon))hit.SetAmount(hit.Amount+8);
-            return;
-        }
-        if(hit.Weapon?.IsMeleeWeapon==true){
-            if(Build.HasStyle("Great Weapon Fighting") && hit.Weapon.GetStatValueAbstract(StatDefOf.Mass)>=2f)
-                hit.SetAmount(hit.Amount*1.25f);
-        }else if(empty && Build.HasStyle("Unarmed Fighting"))hit.SetAmount(hit.Amount+6);
+    void ResolveStyleStrike(ref DamageInfo hit,bool blind){
         if(blind)hit.SetAmount(hit.Amount*1.25f);
     }
 

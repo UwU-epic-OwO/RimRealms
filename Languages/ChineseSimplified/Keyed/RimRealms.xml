@@ -790,7 +790,7 @@
   <RRText_Choose_9382c2215>选择   ›</RRText_Choose_9382c2215>
   <RRText_Choose_Slow_Topple_Push_71c257225>在武技栏中选择缓速、击倒、推离或烦扰。任意武器每6秒可触发一次你所选的效果。所有职业共享此精通。</RRText_Choose_Slow_Topple_Push_71c257225>
   <RRText_Choose_Stagger_to_hinder_7123aac1d>选择“踉跄”以妨碍目标的下一次豁免，或选择“破甲”以强化另一名攻击者的下一次命中。</RRText_Choose_Stagger_to_hinder_7123aac1d>
-  <RRText_Choose_a_Weapon_Mastery_e85c25de1>在武技栏中为任意武器选择一项武器精通效果。你的武器命中伤害提高20%。</RRText_Choose_a_Weapon_Mastery_e85c25de1>
+  <RRText_Choose_a_Weapon_Mastery_e85c25de1>在武技栏中为任意武器选择一项武器精通效果。武器直接命中时额外造成4点伤害。</RRText_Choose_a_Weapon_Mastery_e85c25de1>
   <RRText_Choose_a_beast_and_0af2cb519>选择一种野兽，将你自己、一名盟友或一名敌人变成该野兽。该野兽的六项属性值会取代该生物原有的属性值，且它无法施放法术。敌对生物可以抵抗此变化。</RRText_Choose_a_beast_and_0af2cb519>
   <RRText_Choose_a_beast_Gain_f879b44f6>选择一只野兽。获得其躯体、天生攻击和生命力，最多持续一个游戏小时。保留你的心智属性值。野兽法术允许从德鲁伊18级起施法。自动模式使用你上次的选择。</RRText_Choose_a_beast_Gain_f879b44f6>
   <RRText_Choose_a_bloodline_at_c5afc3a6a>在3环选择血脉。以魅力施法。</RRText_Choose_a_bloodline_at_c5afc3a6a>
@@ -1790,7 +1790,7 @@
   <RRText_History_90ccd6497>历史</RRText_History_90ccd6497>
   <RRText_Hit_harder_and_recover_def9452cf>打击更重，并更快恢复平衡。</RRText_Hit_harder_and_recover_def9452cf>
   <RRText_Hit_harder_and_withstand_4933cc67e>造成更高伤害，并更能承受来袭伤害。</RRText_Hit_harder_and_withstand_4933cc67e>
-  <RRText_Hit_harder_with_any_9c388aadd>使用任意近战武器都能造成更高伤害。</RRText_Hit_harder_with_any_9c388aadd>
+  <RRText_Hit_harder_with_any_9c388aadd>近战武器命中额外造成8点伤害。</RRText_Hit_harder_with_any_9c388aadd>
   <RRText_Hold_Monster_ce33ec2b3>怪物定身术</RRText_Hold_Monster_ce33ec2b3>
   <RRText_Hold_Person_784bf4712>人类定身术</RRText_Hold_Person_784bf4712>
   <RRText_Hold_Person_or_Mirror_2480555dd>定身术或镜影术后10秒内可免费施放一次迷踪步。</RRText_Hold_Person_or_Mirror_2480555dd>
@@ -3504,7 +3504,7 @@
   <RRText_The_barrier_follows_you_3e38c5b51>屏障跟随你，且不会伤害盟友。</RRText_The_barrier_follows_you_3e38c5b51>
   <RRText_The_caravan_is_over_5d9e3c84e>商队超载。</RRText_The_caravan_is_over_5d9e3c84e>
   <RRText_The_caster_is_no_a12f6303a>施法者已不再就绪。</RRText_The_caster_is_no_a12f6303a>
-  <RRText_The_chosen_creature_and_6ab84fe2b>所选生物及其6格内可见盟友满怀热忱地攻击。其近战命中伤害提高25%，远程冷却缩短20%。</RRText_The_chosen_creature_and_6ab84fe2b>
+  <RRText_The_chosen_creature_and_6ab84fe2b>所选生物及其6格内可见盟友每次近战命中额外造成8点伤害，远程冷却缩短20%。</RRText_The_chosen_creature_and_6ab84fe2b>
   <RRText_The_chosen_creature_and_54493b863>所选生物及其6格内可见盟友受到的毒素伤害减半，获得疾病免疫的速度加倍，且无法被魅惑。</RRText_The_chosen_creature_and_54493b863>
   <RRText_The_circle_is_unavailable_09ff1e470>法阵不可用。</RRText_The_circle_is_unavailable_09ff1e470>
   <RRText_The_creature_heals_352799a2a>该生物恢复</RRText_The_creature_heals_352799a2a>
@@ -3584,7 +3584,7 @@
   <RRText_Total_b25928c69>总计</RRText_Total_b25928c69>
   <RRText_Touch_e3f139abb>触碰</RRText_Touch_e3f139abb>
   <RRText_Touch_a_creature_to_72ee3a4f0>触碰一个生物以挡开有害魔法。它受到的法术伤害减半。</RRText_Touch_a_creature_to_72ee3a4f0>
-  <RRText_Touch_an_armed_creature_d4c44bc8f>触碰一名持械生物。其武器攻击视为魔法攻击，可穿透仅针对非魔法伤害的抗性与免疫。持械时，近战命中造成的伤害提高30%，瞄准时间缩短25%。</RRText_Touch_an_armed_creature_d4c44bc8f>
+  <RRText_Touch_an_armed_creature_d4c44bc8f>触碰一名持械生物。其武器攻击视为魔法攻击，可穿透仅针对非魔法伤害的抗性与免疫。近战武器命中额外造成4点伤害，持械时瞄准时间缩短25%。</RRText_Touch_an_armed_creature_d4c44bc8f>
   <RRText_Touch_yourself_or_an_9de9aea77>触碰自己或相邻盟友，最多治愈 {0} 点伤口严重度。</RRText_Touch_yourself_or_an_9de9aea77>
   <RRText_Tough_698873766>强健</RRText_Tough_698873766>
   <RRText_Trace_a_luminous_seal_8bb6e8ba7>在空地上描绘一个发光印记。选择该印记可为你的殖民地书写、修改或擦除讯息。其文字仅在查看时显现。</RRText_Trace_a_luminous_seal_8bb6e8ba7>
@@ -3874,7 +3874,7 @@
   <RRText_While_raging_pull_a_e0f67e6ab>狂暴期间，将10格内一名可见敌人拉至身边并束缚1.5秒。力量豁免可抵消。每6秒充能一次。</RRText_While_raging_pull_a_e0f67e6ab>
   <RRText_While_raging_teleport_to_688fed022>狂暴时，传送到12格内你可见的一处空地。6秒后充能。</RRText_While_raging_teleport_to_688fed022>
   <RRText_While_raging_teleport_to_8f4921e84>狂暴期间，传送至最远12格内一处可见的空格。冷却6秒。</RRText_While_raging_teleport_to_8f4921e84>
-  <RRText_While_raging_you_deal_bf08ee5bb>狂暴时，近战伤害提高30%，力量豁免检定掷两次取高，并使钝击、穿刺和挥砍伤害减半。</RRText_While_raging_you_deal_bf08ee5bb>
+  <RRText_While_raging_you_deal_bf08ee5bb>狂暴时，每次近战命中额外造成8点伤害（野蛮人9级为12点，16级为16点），力量豁免检定掷两次取高，并使钝击、穿刺和挥砍伤害减半。</RRText_While_raging_you_deal_bf08ee5bb>
   <RRText_While_raging_your_melee_e7d0337ed>狂暴期间，你的近战命中可使敌人倒地2秒。力量豁免可抵消。每6秒充能一次。</RRText_While_raging_your_melee_e7d0337ed>
   <RRText_While_raging_your_melee_6e5e1aaf1>狂暴时，近战命中使力量豁免失败的敌人震慑2秒。每6秒一次。</RRText_While_raging_your_melee_6e5e1aaf1>
   <RRText_While_undrafted_learn_every_a86e2bf8e>未征召时可一次学会筛选出的全部新法术。准备法术仍受职业名额限制。</RRText_While_undrafted_learn_every_a86e2bf8e>
@@ -4101,7 +4101,7 @@
   <RRText_Your_touch_banishes_fear_57c3f61e2>你的触碰驱散恐惧。该生物不会陷入恐惧，并立即及每6秒获得8点临时生命值。更强的给予效果优先。</RRText_Your_touch_banishes_fear_57c3f61e2>
   <RRText_Your_touch_can_restore_59f1da418>你的触碰可恢复一条缺失的天然肢体或一个指（趾）。伤口继续以每秒1点的速度愈合。已安装的义肢保持原位。</RRText_Your_touch_can_restore_59f1da418>
   <RRText_Your_touch_deals_8_09da83d9a>你的触碰造成8点黯蚀伤害，并阻止魔法伤口愈合。该生物仍可接受医疗护理并自然愈合。</RRText_Your_touch_deals_8_09da83d9a>
-  <RRText_Your_touch_empowers_a_350bc31d2>你的触碰强化一个生物的近战武器。其打击伤害提高25%，命中率提高20%。</RRText_Your_touch_empowers_a_350bc31d2>
+  <RRText_Your_touch_empowers_a_350bc31d2>你的触碰强化一个生物的近战武器。其打击额外造成6点伤害，命中率提高20%。</RRText_Your_touch_empowers_a_350bc31d2>
   <RRText_Your_touch_ends_one_bfae8e74a>你的触碰解除一种常见疾病、感染、中毒或影响视觉或听觉的疾患。</RRText_Your_touch_ends_one_bfae8e74a>
   <RRText_Your_touch_guards_a_6c6d5fb32>你的触碰保护一个生物免于死亡。守护效果在阻止一次致命战斗创伤或致死真言后消散。</RRText_Your_touch_guards_a_6c6d5fb32>
   <RRText_Your_touch_purges_food_6c4bb2791>你的触碰清除食物中毒和毒素积聚。持续时间内，该生物受到的毒素暴露量减半。</RRText_Your_touch_purges_food_6c4bb2791>

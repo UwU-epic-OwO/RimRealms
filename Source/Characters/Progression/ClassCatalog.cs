@@ -12,6 +12,15 @@ public static partial class ClassCatalog
         public int Rank;
         public string Name, Description, Subclass;
         public bool Reserved;
+        internal int MeleeFlat;
+        internal void SetChanges(object[] changes){
+            for(int i=0;i<changes.Length;i+=2){
+                string key=(string)changes[i];
+                int value=(int)changes[i+1];
+                if(key=="MeleeFlat")MeleeFlat=value;
+                else Changes.Add(key,value);
+            }
+        }
         public readonly Dictionary<string,int> Changes=new();
     }
     static readonly Dictionary<PathClass,string[]> options=new();
@@ -94,7 +103,7 @@ public static partial class ClassCatalog
         Grant("Spell Sniper","Your ranged single-target spell attacks reach 50% farther. Your direct spell damage bypasses armor and increases by 30%.");
         Grant("Telekinetic","Push a visible foe within 10 cells up to three cells away every 6 seconds.");
         Grant("Telepathic","Sense intentions and remain composed during negotiations.","NegotiationAbility",30,"TradePriceImprovement",15,"MentalBreakThreshold",-15);
-        Grant("Weapon Master","Choose a Weapon Mastery effect in Martial with any weapon. Your weapon hits deal 20% more damage.");
+        Grant("Weapon Master","Choose a Weapon Mastery effect in Martial with any weapon. Your direct weapon hits deal 4 extra damage.");
         Grant("Boon of Dimensional Travel","Teleport to an open cell in sight up to 12 cells away every 6 seconds.");
         Grant("Boon of Energy Resistance","Choose two elements from acid, cold, fire, lightning and thunder. Take half damage from both.");
         Grant("Boon of Irresistible Offense","Your weapon hits ignore armor and overcome physical resistance. Immunity still applies.");
@@ -129,7 +138,7 @@ public static partial class ClassCatalog
     static void Option(string name,string text,params object[] changes)
     {
         var f=new Feature{Name=name,Description=text};
-        for(int i=0;i<changes.Length;i+=2)f.Changes.Add((string)changes[i],(int)changes[i+1]);
+        f.SetChanges(changes);
         choices.Add(name,f);
     }
     public static DecisionDef PickAt(PathClass c,int rank,string sub)=>
@@ -145,7 +154,7 @@ public static partial class ClassCatalog
     static void Sub(PathClass c,string sub,int rank,string name,string text,params object[] changes)
     {
         var f=new Feature{Rank=rank,Subclass=sub,Name=name,Description=text,Reserved=changes.Length==0};
-        for(int i=0;i<changes.Length;i+=2)f.Changes.Add((string)changes[i],(int)changes[i+1]);
+        f.SetChanges(changes);
         features[c].Add(f);
     }
     static void TypedSub(PathClass c,string sub,int rank,string name,string text)

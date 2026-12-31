@@ -72,8 +72,8 @@ public sealed partial class GameProbe
             check(c.Build.XP-xp==3*Experience.WorkRate(c.Build.Level),"Fractional work XP preserved");
             b.work=100;
             var d=new Block{Scores=new[]{18,16,10,10,10,10}};
-            check(WeaponBonuses.Flat(d,WeaponFamily.Melee)==8 && WeaponBonuses.Flat(d,WeaponFamily.Bow)==6 &&
-                WeaponBonuses.Flat(d,WeaponFamily.Crossbow)==3 && WeaponBonuses.Flat(d,WeaponFamily.Automatic)==0,"Flat damage by family");
+            check(WeaponBonuses.Flat(d,WeaponFamily.Melee)==16 && WeaponBonuses.Flat(d,WeaponFamily.Bow)==12 &&
+                WeaponBonuses.Flat(d,WeaponFamily.Crossbow)==6 && WeaponBonuses.Flat(d,WeaponFamily.Automatic)==0,"Flat damage by family");
             check(WeaponBonuses.Share(ThingDef.Named("Gun_AssaultRifle"))==50 &&
                 WeaponBonuses.Share(ThingDef.Named("Gun_Autopistol"))==75 && WeaponBonuses.Share(ThingDef.Named("Bow_Short"))==100,"Weapon speed shares");
             check(WeaponBonuses.Family(ThingDef.Named("Pila"))==WeaponFamily.Thrown &&
@@ -124,8 +124,15 @@ public sealed partial class GameProbe
                 }
                 float before=Sample(0),after=Sample(100);
                 log($"Melee {verb.GetType().Name} {before} -> {after}");
-                check(Math.Abs(after-before-8)<.01,"One +8 primary damage bonus");
-                log(WeaponBonuses.DamageDetails(weapon,candidateHero,8));
+                float factor=verb.verbProps.GetDamageFactorFor(verb,candidateHero);
+                check(after>before && Math.Abs(WeaponBonuses.Flat(stats,WeaponFamily.Melee)*factor-
+                    (verb.verbProps.AdjustedMeleeDamageAmount(verb,candidateHero)-Base()))<.01,"One primary damage bonus before factors");
+                float Base(){
+                    b.damage=0;
+                    try{return verb.verbProps.AdjustedMeleeDamageAmount(verb,candidateHero);}
+                    finally{b.damage=100;}
+                }
+                log(WeaponBonuses.DamageDetails(weapon,candidateHero));
             }finally{stats.Scores[0]=saved;b.damage=100;}
             if(ModsConfig.IsActive("DankPyon.Medieval.Overhaul"))
                 check(WeaponBonuses.Family(ThingDef.Named("DankPyon_Crossbow"))==WeaponFamily.Crossbow &&

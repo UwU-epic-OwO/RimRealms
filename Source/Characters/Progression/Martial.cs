@@ -28,7 +28,7 @@ public static partial class ClassCatalog
         TypedSub(Fighter, "Battle Master", 7, "Know Your Enemy", "Inspect a visible enemy within 16 cells to learn its health, resistances and immunities. Reveal its subclass, feats and prepared spells in the Attributes tab.");
         Sub(Fighter, "Battle Master", 10, "Improved Superiority", "Your superiority die grows from d8 to d10 for Parry and Precision Attack. Melee recovery is 8% faster.", "MeleeCooldownFactor", -8);
         TypedSub(Fighter, "Battle Master", 15, "Relentless", "When out of Superiority Dice, use a d6 for Parry or Precision Attack once every 30 seconds.");
-        Sub(Fighter, "Battle Master", 18, "Master of Maneuvers", "Land heavier blows and shorten the pause between bursts.", "MeleeDamageFactor", 22, "RangedCooldownFactor", -15);
+        Sub(Fighter, "Battle Master", 18, "Master of Maneuvers", "Land heavier blows and shorten the pause between bursts.", "MeleeFlat", 6, "RangedCooldownFactor", -15);
 
         TypedSub(Fighter, "Eldritch Knight", 3, "Spellcasting", "Use Intelligence to cast Wizard spells up to rank 4.");
         MartialFeature(Fighter, 3, "War Bond", "Bind your equipped weapon. Recall it beside you when dropped on this map and unreserved.", "Eldritch Knight");
@@ -85,7 +85,7 @@ public static partial class ClassCatalog
 
 
         Subclasses(Monk, "Warrior of Mercy", "Warrior of Shadow", "Warrior of the Elements", "Warrior of the Open Hand", "Warrior of the Mystic Arts");
-        Add(Monk, 1, "Martial Arts", "Strike faster and harder with any melee weapon.", "MeleeCooldownFactor", -8, "MeleeDamageFactor", 6);
+        Add(Monk, 1, "Martial Arts", "Strike faster and harder with any melee weapon.", "MeleeCooldownFactor", -8, "MeleeFlat", 2);
         MartialFeature(Monk, 1, "Unarmored Defense", "Without torso armor, add 2 plus your positive Wisdom modifier to melee dodge and twice that many points to ranged evasion. With Barbarian training, use this defense only when Wisdom exceeds Constitution.");
         MartialFeature(Monk, 2, "Patient Defense", "Spend 1 Focus to take 35% less attack damage for 3 seconds.");
         MartialFeature(Monk, 2, "Step of the Wind", "With no torso armor, spend 1 Focus to move 75% faster for 3 seconds.");
@@ -118,7 +118,7 @@ public static partial class ClassCatalog
         MartialFeature(Monk, 3, "Elemental Attunement", "Choose fire, cold or acid out of combat. A melee hit adds 6 damage once per second, rising to 12 at rank 17.", "Warrior of the Elements");
         MartialFeature(Monk, 6, "Elemental Burst", "Spend 2 Focus to deal 12 plus Monk rank in elemental damage to enemies within 3 cells of a foe. Dexterity halves.", "Warrior of the Elements");
         Sub(Monk, "Warrior of the Elements", 11, "Stride of the Elements", "Move 20% faster without torso armor and spring fewer traps.", "PawnTrapSpringChance", -20);
-        Sub(Monk, "Warrior of the Elements", 17, "Elemental Epitome", "Hit harder and take half damage from your chosen element while Elemental Attunement is on.", "MeleeDamageFactor", 30);
+        Sub(Monk, "Warrior of the Elements", 17, "Elemental Epitome", "Hit harder and take half damage from your chosen element while Elemental Attunement is on.", "MeleeFlat", 8);
 
         TypedSub(Monk, "Warrior of the Open Hand", 3, "Open Hand Technique", "Choose a push or stagger on your first melee hit during each Flurry of Blows. A Strength save negates the push.");
         MartialFeature(Monk, 6, "Wholeness of Body", "Heal your own injuries for 8 + your Wisdom modifier. Each use returns in 24 hours. Your Wisdom modifier sets the number of uses, minimum 1.", "Warrior of the Open Hand");

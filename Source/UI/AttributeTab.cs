@@ -228,6 +228,19 @@ public sealed partial class AttributeTab : ITab
 
     void EffectsPanel(Rect r,Pawn pawn,Block b,bool all,int[] preview=null)
     {
+        if(pawn.RaceProps.Humanlike && pawn.Spawned){
+            var melee=CombatReadout.Melee(pawn,false);
+            var gun=pawn.equipment?.Primary;
+            var ranged=gun?.def.IsRangedWeapon==true?CombatReadout.Ranged(pawn,gun):default;
+            var bar=new Rect(r.x,r.y,r.width,40);
+            OverviewWash(bar,Panel);
+            Label(bar.x+10,bar.y,bar.width*.43f,40,"RR_DpsBar".Translate(melee.dps.ToString("0.00")),Gold,raw:true);
+            string extra=ranged.dps>0?"RR_DpsGun".Translate(ranged.dps.ToString("0.00")):
+                "RR_DpsSwing".Translate(melee.accuracy.ToString("0.#%"),melee.interval.ToString("0.00"));
+            Label(bar.x+bar.width*.43f,bar.y,bar.width*.57f-10,40,extra,Light,Right,raw:true);
+            TooltipHandler.TipRegion(bar,()=>CombatReadout.Melee(pawn).details+(ranged.dps>0?"\n\n"+ranged.details:""),pawn.thingIDNumber+591);
+            r.yMin+=44;
+        }
         var a=(Ability)index;
         int score=b.Scores[index], baseline=b.Baseline[index];
         string summary=b.Kind switch {
@@ -260,8 +273,8 @@ public sealed partial class AttributeTab : ITab
         var defender=pawn.GetComp<OriginComp>();
         bool showDodge=(all || a==Ability.DEX) && defender?.UsesEvasion==true;
         var active=all?defender.PowerLines(true):null;
-        var damage=new[]{WeaponFamily.Melee,WeaponFamily.Thrown,WeaponFamily.Bow,WeaponFamily.Crossbow}
-            .Where(f=>all || (f is WeaponFamily.Melee or WeaponFamily.Thrown?a==Ability.STR:a==Ability.DEX)).ToArray();
+        var damage=new[]{WeaponFamily.Melee,WeaponFamily.Finesse,WeaponFamily.Thrown,WeaponFamily.Bow,WeaponFamily.Crossbow}
+            .Where(f=>all || (f==WeaponFamily.Finesse && a is Ability.STR or Ability.DEX) || (f is WeaponFamily.Melee or WeaponFamily.Thrown?a==Ability.STR:a==Ability.DEX)).ToArray();
         int rows=active?.Count>0?active.Count+1:0;
         Widgets.BeginScrollView(view,ref scroll,new Rect(0,0,width,64+(list.Count+damage.Length+rows+(showDodge?1:0))*step));
         try
@@ -278,7 +291,7 @@ public sealed partial class AttributeTab : ITab
             }
             foreach(var f in damage){
                 Label(8,y,source-10,step,WeaponBonuses.Label(f),Light);
-                Label(source,y,106,step,f is WeaponFamily.Melee or WeaponFamily.Thrown?"STR":"DEX",Muted,Center);
+                Label(source,y,106,step,WeaponBonuses.AbilityLabel(f),Muted,Center);
                 Label(change,y,94,step,WeaponBonuses.Signed(WeaponBonuses.Flat(b,f)),Gold,Right);
                 Label(current,y,86,step,WeaponBonuses.Signed(WeaponBonuses.Flat(b,f,preview)),Light,Right);
                 TooltipHandler.TipRegion(new Rect(0,y,width,step),WeaponBonuses.Rule(f));

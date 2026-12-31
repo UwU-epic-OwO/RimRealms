@@ -49,7 +49,7 @@ public sealed partial class OriginComp
         string detail = c switch
         {
             C.Fighter => $"You draw on a reserve of stamina to heal up to {5+r} points of injury damage.",
-            C.Barbarian => "While raging, you deal 30% more melee damage, roll twice on Strength saves and keep the higher roll, and halve bludgeoning, piercing and slashing damage.",
+            C.Barbarian => "While raging, add 8 melee damage per hit (12 at Barbarian 9, 16 at 16), roll twice on Strength saves and keep the higher roll, and halve bludgeoning, piercing and slashing damage.",
             C.Monk when r>=10 => "Reduce melee cooldown by 55% and increase melee hit chance by 15%.",
             C.Monk => "Reduce melee cooldown by 45% and increase melee hit chance by 15%.",
             C.Rogue => "Dash to move 50% faster and take 25% less ranged damage. Evasive Retreat instead grants 25% movement speed and 30% protection from all attacks.",
@@ -131,9 +131,6 @@ public sealed partial class OriginComp
         {
             case "WorkSpeedGlobal":
                 if (Running(C.Rogue) && Build.Subclass(C.Rogue) == "Thief") f *= Term("Fast Hands",1.30);
-                break;
-            case "MeleeDamageFactor":
-                if (Running(C.Barbarian)) f *= Term("Rage",1.30);
                 break;
             case "MoveSpeed":
                 if (Running(C.Rogue)) f *= Term("Cunning Action",retreat?1.25:1.50);

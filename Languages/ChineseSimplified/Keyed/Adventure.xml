@@ -59,8 +59,6 @@
   <RR_WeaponRule>高于基准的{0}调整值 × {1}，负调整值每点减1。当前倍率为{2}%。在护甲结算前应用一次。</RR_WeaponRule>
   <RR_GunRule>属性提高枪械命中，不增加固定伤害。</RR_GunRule>
   <RR_SpeedShare>瞄准与攻击间隔增益效率</RR_SpeedShare>
-  <RR_DamagePreview>基础{0} + 属性（{1}）= {2}。未计算护甲与其他效果。</RR_DamagePreview>
-  <RR_WeaponDps>每次命中在结算护甲前增加固定伤害。武器本身的秒伤不含使用者的属性加值。</RR_WeaponDps>
   <RR_DamageWielder>使用者</RR_DamageWielder>
   <RR_BadgeCost>首次就职 · 一枚公会徽章</RR_BadgeCost>
   <RR_MissingBadge>请携带一枚公会徽章，或允许使用地图上可到达的徽章。本次未就职。</RR_MissingBadge>
@@ -72,8 +70,6 @@
   <RR_XPNotice>今日工作经验 {0}/{1} · 今日战斗与公会经验 {2}\n工作 {3}% · 战斗 {4}% · 公会 {5}%</RR_XPNotice>
   <RR_BadgeExtra>额外奖励 · 公会徽章</RR_BadgeExtra>
   <RR_HitPlus>伤害加值</RR_HitPlus>
-  <RR_DamageTotal>武器修正 {0} → 护甲结算前伤害 {1}。</RR_DamageTotal>
-  <RR_StrikeDps>该攻击预计每秒伤害 · {0}</RR_StrikeDps>
   <RR_AncestryShare>D&amp;D 族裔概率</RR_AncestryShare>
   <RR_AdventurerAncestries>为新生成的职业者强制抽取 D&amp;D 族裔（5% 保留人类）</RR_AdventurerAncestries>
   <RR_FolkFactions>为原版与其他模组派系生成族裔</RR_FolkFactions>
@@ -132,4 +128,19 @@
   <RR_OnlyBans>只显示已禁用</RR_OnlyBans>
   <RR_ClearBan>清空禁用列表</RR_ClearBan>
   <RR_SkipHint>勾选的派系保留原有种族构成。其他派系也只会替换新生成且没有特殊限制的成年基准人。</RR_SkipHint>
+  <RR_DamageFinesse>灵巧武器</RR_DamageFinesse>
+  <RR_FinesseStat>力 / 敏</RR_FinesseStat>
+  <RR_ClassDamage>每击近战伤害</RR_ClassDamage>
+  <RR_WielderDps>持有者近战秒伤</RR_WielderDps>
+  <RR_RangedDps>远程秒伤 · 全中</RR_RangedDps>
+  <RR_DpsBar>近战秒伤   {0}</RR_DpsBar>
+  <RR_DpsGun>远程全中秒伤   {0}</RR_DpsGun>
+  <RR_DpsSwing>命中 {0}   ·   每击 {1} 秒</RR_DpsSwing>
+  <RR_DpsMath>平均伤害 {0} × 命中 {1} / {2} 秒 = 秒伤 {3}</RR_DpsMath>
+  <RR_HitMath>{0}   ({1} {2}) × {3} = {4}  ·  {5} 秒</RR_HitMath>
+  <RR_DpsScope>按招式选取权重估算。每击先加固定伤害，再乘倍率。不含目标闪避、护甲、暴击和条件触发效果。</RR_DpsScope>
+  <RR_RangedMath>（基础 {0}  属性与训练 {1}  符文 {2}）× {3} = 每枚弹丸 {4}</RR_RangedMath>
+  <RR_RangedCycle>每轮 {0} 发 × 每发 {1} 枚弹丸  ·  周期 {2} 秒</RR_RangedCycle>
+  <RR_RangedScope>假设弹丸全部命中，计入瞄准、连射间隔和冷却。不含换弹、护甲和触发效果。</RR_RangedScope>
+  <RR_WeaponOnly>武器自身秒伤</RR_WeaponOnly>
 </LanguageData>
