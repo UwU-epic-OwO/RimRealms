@@ -11,6 +11,7 @@ namespace RimDND;
 
 public sealed partial class OriginComp
 {
+    internal IntVec3 BeastArena(Map map)=>PrepareCombatField(map);
     // Smoke only. Each file is a shard of paired fights, one fresh roster per row.
     void MonsterTrials(Map map,Action<string> log){
         var dir=GenFilePaths.SaveDataFolderPath;
@@ -19,10 +20,13 @@ public sealed partial class OriginComp
         var field=CellRect.CenteredOn(center,31,15);
         foreach(var cell in field)map.terrainGrid.SetTerrain(cell,TerrainDefOf.Soil);
         var output=Path.Combine(dir,"duels.csv");
-        File.WriteAllText(output,"species,seed,level,size,ticks,result,out,deaths,damage,hp,flat,base,scores,firstHit,party,variant\n");
+        File.WriteAllText(output,"species,seed,level,size,ticks,result,out,deaths,damage,hp,flat,base,scores,firstHit,party,variant,followups,wings,tails,breaths\n");
         log($"mode={RimDndMod.Settings.mode} normalized={RimDndMod.Settings.normalizeAnimals}");
         var roles=new[]{C.Fighter,C.Cleric,C.Wizard,C.Warlock};
         var stats=new[]{new[]{16,12,14,10,12,10},new[]{14,10,14,10,16,10},new[]{10,14,14,16,12,8},new[]{10,14,14,10,10,16}};
+        if(GenCommandLine.CommandLineArgPassed("rrfighters")){
+            for(int i=1;i<4;i++){roles[i]=C.Fighter;stats[i]=stats[0];}
+        }
         var original=map.mapPawns.AllPawnsSpawned.ToHashSet();
         bool Up(Pawn p)=>!p.Dead && !p.Downed && p.Spawned && p.Map==map;
         ThingWithComps Item(string id){
@@ -36,7 +40,7 @@ public sealed partial class OriginComp
             if(a.Length<4)continue;
             int seed=int.Parse(a[1]),level=int.Parse(a[2]),size=int.Parse(a[3]);
             string variant=a.Length>4?a[4]:"stock";
-            if(variant is not ("stock" or "ten" or "cloth"))throw new Exception(row);
+            if(variant is not ("stock" or "ten" or "cloth" or "elite" or "boss"))throw new Exception(row);
             var team=new List<Pawn>();
             map.weatherManager.TransitionTo(WeatherDefOf.Clear);
             for(int i=0;i<size;i++){
@@ -82,6 +86,8 @@ public sealed partial class OriginComp
                 if(beast is SummonedPawn)throw new Exception("Bound summon requires an owner "+row);
                 beast.SetFactionDirect(faction);
                 GenSpawn.Spawn(beast,center+new IntVec3(6,0,0),map);
+                var monster=beast.GetComp<MonsterCombat>();
+                monster.rank=variant=="boss"?MonsterRank.Boss:variant=="elite"?MonsterRank.Elite:MonsterRank.Ordinary;
                 GuildUndead.Provision(beast);
                 LordMaker.MakeNewLord(faction,new LordJob_AssaultColony(faction,false,false,false,false,false),map,new[]{beast});
                 var c=beast.GetComp<OriginComp>();
@@ -89,7 +95,7 @@ public sealed partial class OriginComp
                 if(!Up(beast) || !beast.HostileTo(team[0]))throw new Exception("Bad spawn "+row);
                 if(b!=null && b.Kind=="Species"){
                     // Remove individual variation. Preserve each actual species baseline.
-                    b.Base=b.Baseline.ToArray();
+                    b.Base=OriginTemplates.Species(beast.def);
                     if(variant=="ten")b.Baseline=Block.Tens;
                     c.ApplySpent(b);
                     c.Invalidate();
@@ -110,7 +116,7 @@ public sealed partial class OriginComp
                 }
                 string result=Up(beast)?team.Any(Up)?"timeout":"monster":team.Any(Up)?"party":"mutual";
                 File.AppendAllText(output,FormattableString.Invariant(
-                    $"{a[0]},{seed},{level},{size},{t},{result},{team.Count(p=>!Up(p))},{team.Count(p=>p.Dead)},{beast.records.GetValue(RecordDefOf.DamageDealt):F1},{beast.health.summaryHealth.SummaryHealthPercent:F3},{profile},{first},{party},{variant}\n"));
+                    $"{a[0]},{seed},{level},{size},{t},{result},{team.Count(p=>!Up(p))},{team.Count(p=>p.Dead)},{beast.records.GetValue(RecordDefOf.DamageDealt):F1},{beast.health.summaryHealth.SummaryHealthPercent:F3},{profile},{first},{party},{variant},{monster.swings},{monster.wings},{monster.tails},{monster.breaths}\n"));
                 foreach(var p in actors.Concat(map.mapPawns.AllPawnsSpawned.Where(p=>!original.Contains(p))).Distinct().ToList()){
                     if(p.Corpse?.Spawned==true)p.Corpse.Destroy();
                     else if(p.Spawned)p.DeSpawn();
@@ -121,5 +127,49 @@ public sealed partial class OriginComp
             }finally{Rand.PopState();}
         }
         log("Monster matrix complete");
+    }
+}
+
+public sealed partial class FrontierChecks
+{
+    readonly Pawn[] exhibits=new Pawn[6];
+    IntVec3 arena;
+    void BeastShow(int tick){
+        if(tick<5)return;
+        var map=Find.CurrentMap;
+        if(tick==5){
+            var host=map.mapPawns.FreeColonistsSpawned.First();
+            arena=host.GetComp<OriginComp>().BeastArena(map);
+            host.DeSpawn();
+            Find.Selector.ClearSelection();
+            for(int i=0;i<6;i++){
+                var k=PawnKindDef.Named(i<3?"RimRealms_Hydra":"RimRealms_WildSkywyrm");
+                var p=exhibits[i]=PawnGenerator.GeneratePawn(new PawnGenerationRequest(k,forceGenerateNewPawn:true,
+                    fixedBiologicalAge:k.RaceProps.lifeStageAges.Last().minAge+1));
+                GenSpawn.Spawn(p,arena+new IntVec3(6*(i%3-1),0,i<3?3:-3),map);
+                p.Rotation=Rot4.South;
+                p.GetComp<MonsterCombat>().rank=(MonsterRank)(i%3);
+            }
+        }
+        Find.CameraDriver.SetRootPosAndSize(arena.ToVector3Shifted(),7f);
+        void Shot(string id)=>UnityEngine.ScreenCapture.CaptureScreenshot(Path.Combine(Dir,id+".png"));
+        if(tick==13)Shot("ranks");
+        if(tick==15){
+            MonsterSigns.Sweep(exhibits[3],true,4,true);
+            MonsterSigns.Sweep(exhibits[4],true,4,false);
+            MonsterSigns.Sweep(exhibits[5],false,3,false);
+            for(int i=0;i<9;i++)Find.TickManager.DoSingleTick();
+        }
+        if(tick>=16 && tick<41){
+            int head=(tick-16)/5;
+            if(tick%5==1){
+                for(int j=0;j<3;j++){
+                    var p=exhibits[j];
+                    HydraMotion.Bite(p,head);
+                    p.GetComp<MonsterCombat>().headTick-=5;
+                }
+            }
+            if(tick%5==4)Shot("bite"+head);
+        }
     }
 }

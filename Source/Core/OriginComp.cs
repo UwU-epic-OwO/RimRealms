@@ -99,8 +99,14 @@ public sealed partial class OriginComp : ThingComp
             if (pawn.RaceProps.Humanlike)
                 origin = new Block { Kind = "Natural", Base = Origins.Generate(seed,RimDndMod.Settings.heroicRolls) };
             else if (template != null)
-                origin = new Block { Kind = "Species", Base = SpeciesScores(seed,template), Baseline = template };
+                origin = new Block { Kind = "Species", Base = SpeciesScores(seed,template), Baseline = MonsterProfile.For(pawn.def)!=null?Block.Tens:template };
             else origin = new Block { Kind = "Unmapped species" };
+            ApplySpent(origin);
+        }
+        // Released animals store the previous species template. Keep individual variation.
+        if(origin.Kind=="Species" && Array.Exists(origin.Baseline,x=>x!=10) && MonsterProfile.For(pawn.def) is {} native){
+            for(int i=0;i<6;i++)origin.Base[i]=Math.Clamp(native.Scores[i]+origin.Base[i]-origin.Baseline[i],1,100);
+            origin.Baseline=Block.Tens;
             ApplySpent(origin);
         }
         if (origin.Kind == "Natural" &&

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
 using Verse;
 
@@ -33,7 +34,7 @@ internal static class OriginTemplates
 
     internal static bool HasSpecies(ThingDef def) => animals.ContainsKey(def);
 
-    internal static int[] Species(ThingDef def) => Origins.Species(def.defName) ??
+    internal static int[] Species(ThingDef def) => MonsterProfile.For(def)?.Scores.ToArray() ?? Origins.Species(def.defName) ??
         (RimDndMod.Settings.autoTemplates && animals.TryGetValue(def, out var scores)
             ? (int[])scores.Clone() : null);
 

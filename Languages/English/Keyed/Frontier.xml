@@ -117,4 +117,17 @@
   <RR_TideEnemy>Attackers belong to {0}, already at war with you.</RR_TideEnemy>
   <RR_TideLocal>Independent raiders. No goodwill loss with other factions.</RR_TideLocal>
   <RR_GunnerCrossfire>Gunners cover the road from behind sandbags.</RR_GunnerCrossfire>
+  <RR_BeastElite>Elite</RR_BeastElite>
+  <RR_BeastBoss>Boss</RR_BeastBoss>
+  <RR_BeastRank>Monster rank</RR_BeastRank>
+  <RR_MonsterBase>Monster scores use a baseline of 10. Origins shows variation within the species.</RR_MonsterBase>
+  <RR_BeastChain>Adult multiattack</RR_BeastChain>
+  <RR_ChainBeak>Claw and beak</RR_ChainBeak>
+  <RR_ChainHands>Two claws and a bite</RR_ChainHands>
+  <RR_ChainHeads>One attack per working jaw</RR_ChainHeads>
+  <RR_ChainLashes>Two lashes</RR_ChainLashes>
+  <RR_ChainWyrm>Bite and two claws</RR_ChainWyrm>
+  <RR_BeastSweep>Wing strike / tail sweep</RR_BeastSweep>
+  <RR_SweepDetails>Hostile adults warn before striking within 4 / 3 cells.</RR_SweepDetails>
+  <RR_PrimaryOnly>Primary attack only. Follow-ups and special abilities are excluded.</RR_PrimaryOnly>
 </LanguageData>

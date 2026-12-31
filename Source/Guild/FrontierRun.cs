@@ -69,7 +69,7 @@ internal sealed partial class FrontierRun : IExposable
                 AncestryGeneration.Community(f)?.sites.Contains(people)==true).RandomElementWithFallback();
             int points=(int)Math.Round(Terms(job).budget*difficulty.threatScale);
             if(job==GuildJob.HungryVault)run.ambusher=Beast(job);
-            run.force=company==CompanyKind.Quarry?EncounterForce.Hunt(Beast(job)):
+            run.force=company==CompanyKind.Quarry?EncounterForce.Hunt(Beast(job),job):
                 EncounterForce.Plan(company,points,level,seed,job,job>=GuildJob.Apiary?null:run.HostilePartner?.def.techLevel);
         }finally{Rand.PopState();}
         return run;
@@ -91,6 +91,7 @@ internal sealed partial class FrontierRun : IExposable
             (defense?"RR_TideLocal":"RR_FrontierLocal").Translate().ToString();
         string header=force.company==CompanyKind.Quarry?"RR_LoneBeast".Translate(members[0].kind.LabelCap,("RR_FieldTier"+Terms(job).tier).Translate()):"RR_FrontierThreat".Translate(count,("RR_Force"+force.company).Translate(),
             ("RR_FieldTier"+Terms(job).tier).Translate(),force.budget);
+        if(members[0].grade!=MonsterRank.Ordinary)header+=" · "+MonsterProfile.Name(members[0].grade);
         var trained=members.Where(m=>m.rank>0).OrderByDescending(m=>m.rank).ToList();
         var casters=trained.Where(m=>m.Caster).ToList();
         string Top(EncounterMember m)=>"RR_ForceRank".Translate(DisplayText.Get(m.role.ToString()),m.rank);

@@ -263,6 +263,7 @@ internal static class Registry
             // Copy lists so inherited or shared race definitions cannot mutate each other.
             race.comps = race.comps == null ? new() : new(race.comps);
             race.comps.Add(new CompProperties(typeof(OriginComp)));
+            if(MonsterProfile.For(race)!=null)race.comps.Add(new CompProperties(typeof(MonsterCombat)));
             // Some UI mods rebuild the resolved tabs from the definition after startup.
             race.inspectorTabs = race.inspectorTabs == null ? new() : new(race.inspectorTabs);
             if(!race.inspectorTabs.Contains(typeof(AttributeTab)))race.inspectorTabs.Add(typeof(AttributeTab));

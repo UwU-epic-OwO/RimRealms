@@ -128,6 +128,7 @@ public sealed partial class SpellBursts : MapComponent
     {
         bool visible=Find.CurrentMap==map && !WorldRendererUtility.WorldRendered;
         if(visible){DrawGates();DrawPrisms();}
+        DrawMonsterMarks(visible);
         DrawAreas(visible);
         DrawRays(visible);
         DrawSpreads(visible);

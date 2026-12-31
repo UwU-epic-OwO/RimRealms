@@ -61,7 +61,7 @@ internal static partial class Forms
             if(Race(id)?.race?.AnyPawnKind!=null)Bodies[id]=(0,165);
         DiscoverBodies();
     }
-    internal static int[] Scores(ThingDef def)=>def.GetModExtension<FormProfile>()?.scores?.ToArray()??OriginTemplates.Species(def)??Block.Tens;
+    internal static int[] Scores(ThingDef def)=>MonsterProfile.For(def)?.Scores.ToArray()??def.GetModExtension<FormProfile>()?.scores?.ToArray()??OriginTemplates.Species(def)??Block.Tens;
     internal static ThingDef Race(string id)=>id==null || id=="Mist"?null:DefDatabase<ThingDef>.GetNamedSilentFail(id);
     internal static string Label(string id)=>id=="Mist"?"Mist":Race(id)?.LabelCap.ToString()??id;
     internal static float Speed(ThingDef race)=>race?.statBases?.Find(v=>v.stat==StatDefOf.MoveSpeed)?.value??4.6f;

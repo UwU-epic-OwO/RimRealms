@@ -52,10 +52,13 @@ public sealed partial class OriginComp
             check(many.Heads==5 && many.Jaws==5,"Hydra regrows the severed head and jaw");
             var enemy=Spawn("Muffalo",2);
             check(hydra.HostileTo(enemy),"Hostile test faction · "+enemy.Faction?.def.defName);
-            check(!many.Strike(enemy),"Tamed hydra needs Attack training");
+            var attack=hydra.GetComp<MonsterCombat>();
+            check(!attack.Begin(enemy,"Teeth"),"Tamed hydra needs Attack training");
             hydra.training.Train(TrainableDefOf.Obedience,Caster,true);
             hydra.training.Train(TrainableDefOf.Release,Caster,true);
-            check(many.Strike(enemy) && !many.Strike(enemy) && enemy.health.hediffSet.hediffs.Any(h=>h is Hediff_Injury),
+            check(attack.Begin(enemy,"Teeth") && !attack.Begin(enemy,"Teeth"),"Single hydra chain");
+            for(int tick=0;tick<55 && !enemy.Dead;tick++)Find.TickManager.DoSingleTick();
+            check(attack.swings>0 && enemy.health.hediffSet.hediffs.Any(h=>h is Hediff_Injury),
                 "Many heads wounds the enemy and respects cooldown");
             foreach(var head in heads)if(!hydra.Dead)hydra.health.AddHediff(HediffDefOf.MissingBodyPart,head);
             many.CompTickInterval(1);

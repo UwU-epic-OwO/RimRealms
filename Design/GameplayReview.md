@@ -214,3 +214,7 @@ After changing a defending group's job, enter the new graph's starting toil befo
 ### Contract uniforms and outdoor pockets
 
 A captain issued a cloth coat could appear in full flak because the arrival hook upgraded the kit again. Close the first fit before spawning. Run the F5 gunpost probe in [Frontier contracts](FrontierContracts.md) and check actual post-spawn garments, material, quality and CE ammunition. Test an outdoor hunt through the gate. Vanilla pasture simulation looks up a world tile for grazing plants, which a pocket lacks. Keep vegetation in the field generator and check map finalization and live ticks. Guide maintainers should show the home defense exception, its approach warning and board payout.
+
+### Cached animal poses
+
+A changed head index can still draw the previous body mesh when draw requests are cached. Run -rrfrontier -rrbeastshow -rrdeploy on a disposable autostart profile. Compare ranks.png and bite0 through bite4. Check each neck moves separately, labels follow scale, wing and tail marks appear and hidden monsters stay hidden in play. Use -rrfrontier -rrregrowtest separately for training, missing jaws, fire and regrowth. Guide maintainers should mention monster labels and leaving the warning circle.

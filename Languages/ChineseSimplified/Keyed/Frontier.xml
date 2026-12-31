@@ -117,4 +117,17 @@
   <RR_TideEnemy>来袭者来自已与你敌对的{0}。</RR_TideEnemy>
   <RR_TideLocal>独立战帮，击退他们不会损害派系关系。</RR_TideLocal>
   <RR_GunnerCrossfire>枪手依托沙袋封锁道路。</RR_GunnerCrossfire>
+  <RR_BeastElite>精英</RR_BeastElite>
+  <RR_BeastBoss>首领</RR_BeastBoss>
+  <RR_BeastRank>怪物位阶</RR_BeastRank>
+  <RR_MonsterBase>怪物属性以 10 点为加成基准。「出身」列出物种数值和个体差异。</RR_MonsterBase>
+  <RR_BeastChain>成年多重攻击</RR_BeastChain>
+  <RR_ChainBeak>爪击与啄击</RR_ChainBeak>
+  <RR_ChainHands>两次爪击与一次撕咬</RR_ChainHands>
+  <RR_ChainHeads>每个完好下颌攻击一次</RR_ChainHeads>
+  <RR_ChainLashes>两次触手攻击</RR_ChainLashes>
+  <RR_ChainWyrm>一次撕咬与两次爪击</RR_ChainWyrm>
+  <RR_BeastSweep>飞翅打击 / 神龙摆尾</RR_BeastSweep>
+  <RR_SweepDetails>敌对成龙出招前会预警，翼击半径 4 格，扫尾半径 3 格。</RR_SweepDetails>
+  <RR_PrimaryOnly>仅统计主攻击，未计入追加攻击和特殊能力。</RR_PrimaryOnly>
 </LanguageData>

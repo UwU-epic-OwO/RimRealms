@@ -194,7 +194,10 @@ public sealed class SkywyrmComp : ThingComp
             t.GetComp<OriginComp>()?.VenomFactor!=0);
     internal bool Fire(Pawn t){
         if(BreathBlock!=null || !Valid(t))return false;
-        breathDue=GenTicks.TicksGame+360;
+        var combat=Wyrm.GetComp<MonsterCombat>();
+        if(combat!=null)combat.breaths++;
+        int delay=!Tame && Stage>=2?combat?.rank switch{MonsterRank.Boss=>180,MonsterRank.Elite=>240,_=>360}:360;
+        breathDue=GenTicks.TicksGame+delay;
         var targets=Wyrm.Map.mapPawns.AllPawnsSpawned.Where(Valid).ToArray();
         DragonBody.Exhale(Wyrm,t,targets,Damage,Element,reach:Range);
         return true;
@@ -214,7 +217,15 @@ public sealed class SkywyrmComp : ThingComp
                 ((rider.CurJobDef==JobDefOf.AttackMelee || rider.CurJobDef==JobDefOf.AttackStatic)?rider.CurJob.targetA.Thing as Pawn:null);
             if(target!=null && Fire(target))return;
         }
-        if(Wyrm.mindState?.enemyTarget is Pawn foe)Fire(foe);
+        if(!Tame && Stage>=2 && Wyrm.HostileTo(Faction.OfPlayer) && BreathBlock==null){
+            var pool=Wyrm.Map.mapPawns.AllPawnsSpawned.Where(p=>Valid(p) && !p.IsPsychologicallyInvisible() &&
+                p.GetComp<OriginComp>()?.Controlled(Condition.Veiled)!=true).ToList();
+            if(pool.Count>0){
+                var best=pool.OrderByDescending(p=>pool.Count(q=>DragonBody.InBreath(p.Position-Wyrm.Position,
+                    q.Position-Wyrm.Position,Element))).ThenByDescending(p=>p.Position.DistanceToSquared(Wyrm.Position)).First();
+                Fire(best);
+            }
+        }else if(Wyrm.mindState?.enemyTarget is Pawn foe)Fire(foe);
     }
     public override IEnumerable<Gizmo> CompGetGizmosExtra(){
         if(!Tame || !Wyrm.Spawned || Wyrm.GetComp<OriginComp>()?.HasForm==true)yield break;

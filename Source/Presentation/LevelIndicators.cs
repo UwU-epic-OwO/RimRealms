@@ -13,7 +13,11 @@ public sealed partial class OriginComp
         !(Caster.IsMutant && Caster.mutant.Def.hideLabel) && !WorldComponent_GravshipController.CutsceneInProgress;
 
     public override void DrawGUIOverlay(){
-        if(Event.current.type==EventType.Repaint && ShowLevel)LevelIndicators.Draw(Caster,build.Level);
+        if(Event.current.type!=EventType.Repaint)return;
+        if(ShowLevel)LevelIndicators.Draw(Caster,build.Level);
+        else if(RimDndMod.Settings.showLevels && Caster.GetComp<MonsterCombat>() is {rank:not MonsterRank.Ordinary} monster &&
+            ShowMotion && !Caster.ShouldShowQuestionMark() && !WorldComponent_GravshipController.CutsceneInProgress)
+            LevelIndicators.Draw(Caster,0,monster.rank);
     }
 }
 
@@ -34,16 +38,18 @@ internal static class LevelIndicators
         }
         return labels[level]??="RR_MapLevel".Translate(level).ToString();
     }
-    internal static void Draw(Pawn pawn,int level){
+    internal static void Draw(Pawn pawn,int level,MonsterRank rank=MonsterRank.Ordinary){
+        bool marked=rank!=MonsterRank.Ordinary;
+        if(marked)level=rank==MonsterRank.Boss?20:18;
         if(level<1 || level>20)return;
         float cell=UI.CurUICellSize();
         int size=Mathf.Clamp(Mathf.RoundToInt(10+cell*.12f),11,17);
         style??=new GUIStyle(Text.fontStyles[(int)GameFont.Small]){
             alignment=TextAnchor.MiddleCenter,fontStyle=FontStyle.Bold,wordWrap=false,richText=false};
         style.fontSize=size;
-        var point=GenMapUI.LabelDrawPosFor(pawn,.72f);
+        var point=GenMapUI.LabelDrawPosFor(pawn,marked?1.45f*MonsterProfile.Scale(rank):.72f);
         var rect=new Rect(Mathf.Round(point.x)-40,Mathf.Round(point.y)-size-7,80,size+8);
-        var text=Label(level);
+        var text=marked?MonsterProfile.Name(rank):Label(level);
         var old=GUI.color;
         void Print(float x,float y){
             var r=rect;

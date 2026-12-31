@@ -167,7 +167,7 @@
   <ThingDef ParentName="AnimalThingBase">
     <defName>RimRealms_Hydra</defName>
     <label>hydra</label>
-    <description>Five long necks rise from a single knot of nerves buried deep in the chest. Each jaw hunts independently.\n\n&lt;b&gt;Many heads.&lt;/b&gt; Every 6 seconds in melee, each working jaw beyond the first can deal an extra bite for 9 damage. Tamed adults must learn Attack first.\n\n&lt;b&gt;Regrowth.&lt;/b&gt; A severed head or missing facial part grows back every 12 seconds. Fire resets regrowth and delays it for 10 seconds. Lose all five heads and the hydra dies.</description>
+    <description>Five long necks rise from a single knot of nerves buried deep in the chest. Each jaw hunts independently.\n\n&lt;b&gt;Many heads.&lt;/b&gt; In melee, each working jaw beyond the first attempts a separate bite in sequence. Nearby enemies can be targeted separately. Tamed adults must learn Attack first.\n\n&lt;b&gt;Regrowth.&lt;/b&gt; A severed head or missing facial part grows back every 12 seconds. Fire resets regrowth and delays it for 10 seconds. Lose all five heads and the hydra dies.</description>
     <comps><li Class="RimDND.RegrowthProperties"/></comps>
     <statBases>
       <Wildness>0.97</Wildness>

@@ -33,3 +33,24 @@ The 12 smoke shards completed 3,456 fights. Each cell below contains the number 
 | Four level 1 | 0 | 0 | 5 |
 
 The median duration of a current solo fight fell from 11.4 seconds at level 4 to 6.2 at 5. In the current four-person level-one bracket, the four wyrms and hydra accounted for all 26 incapacitated party members, including two deaths. Against four level-nine characters the troll lasted a median 2.49 seconds. Full tens shifted early threats substantially while leaving most high-level gaps intact. Revisit roles, attack opportunities and encounter composition before changing shared stat math. No F6-B rule changes are approved by this test run.
+
+## F6-B1 and B2 · Paired fighter trials
+
+F6-A above describes the historical build only. Use revision 1c8bb51 as the control. In its smoke harness copy only the four-line rrfighters override immediately after the stats array from Tests/MonsterTrials.cs. Build each version separately and use the same game, seed, no-DLC profile and kit as above. Use python Tests/MonsterComparison.py --plan to write eight manifests under Tests/Profile/F6BReport. Each F6oldF manifest runs on the control and each F6newF manifest runs on the candidate. Copy each to trial.txt in its own profile under Tests/Profile/Frontier named after the manifest stem. Add -rrfighters to the F6-A launch flags. Run python Tests/MonsterComparison.py to validate the roster, manifest and seed pairs and write HTML and CSV. Do not pool these trials with the earlier mixed classes.
+
+Four identical fighters are the main comparison. Solo and duo trials only locate the lower end. Eight seeds per species per condition give 1,152 fights per build plus 256 additional ranked dragon fights on the candidate. The damage record can miss indirect damage. The first two columns below count battles out of 96. The last is the median time to resolution across all outcomes.
+
+| Fighters | Monster wins, before → after | At least one fighter down | Mean damage recorded | Seconds |
+|---|---:|---:|---:|---:|
+| 4 × L1 | 0 → 39 | 6 → 50 | 33.3 → 179.3 | 5.99 → 7.72 |
+| 4 × L3 | 0 → 11 | 1 → 33 | 14.0 → 121.8 | 4.38 → 5.58 |
+| 4 × L5 | 0 → 1 | 0 → 15 | 10.4 → 58.4 | 3.24 → 3.74 |
+| 4 × L10 | 0 → 0 | 0 → 0 | 6.1 → 30.0 | 3.00 → 3.12 |
+| 4 × L15 | 0 → 0 | 0 → 0 | 4.4 → 19.6 | 2.62 → 2.88 |
+| 4 × L20 | 0 → 0 | 0 → 0 | 2.6 → 12.9 | 2.42 → 2.46 |
+
+The hydra scored the only L5 sweep. Four dragon elements together defeated 31/32 L1 parties, 7/32 L3 and no L5 parties. At L10, ordinary, elite and boss dragons breathed twice in 0, 1 and 10 of 32 battles. Against L20 just one boss reached its second breath. Markers and size are visual. Dragon rank also changes action cooldowns. The 24-tick warning precedes a 4-cell wing strike or 3-cell sweep. Preserve the option to leave the circle or disable the relevant body part.
+
+### B3 proposal, pending review
+
+Test dragon survival first. Record the downing cause, destroyed organs, time to contact and time to second breath. Compare current dragons against a stronger torso and vital organs, then test a short wing disengagement against concentrated melee. Keep the first breath and shared stat rules fixed. Target ordinary, elite and boss dragons at four L10, L15 and L20 fighters respectively. Check for excessive low-level encounters before changing quest costs or spawn bands. Keep hydras separate and use packs or ambush tests for smaller threats.

@@ -150,12 +150,19 @@ public sealed partial class OriginComp
         }
         yield return ("Current form",v.transformed?Forms.Label(form.id):"Natural body");
         yield return ("Creature type",v.TypeLabel);
+        if(p.GetComp<MonsterCombat>() is {} monster){
+            if(monster.rank!=MonsterRank.Ordinary)yield return ("RR_BeastRank".Translate(),MonsterProfile.Name(monster.rank));
+            var anatomy=MonsterProfile.For(p.def).Body;
+            if(anatomy!=Anatomy.Single)yield return ("RR_BeastChain".Translate(),("RR_Chain"+anatomy).Translate());
+            if(anatomy==Anatomy.Wyrm && p.Faction!=Faction.OfPlayer)
+                yield return ("RR_BeastSweep".Translate(),"RR_SweepDetails".Translate());
+        }
         if(Caster.GetComp<RegrowthComp>() is RegrowthComp regrowth)yield return (regrowth.PowerName,regrowth.Status);
         if(Caster.GetComp<BestiaryTrickComp>() is BestiaryTrickComp trick)yield return (trick.PowerName,trick.Status);
         if(Caster.GetComp<BestiaryPowerComp>() is BestiaryPowerComp beast)yield return (beast.PowerName,beast.Status);
         yield return ("Life stage",p.ageTracker?.CurLifeStage?.LabelCap.ToString()??"Unknown");
-        var anatomy=v.body??p.def;
-        yield return ("Anatomy",anatomy.race.body.LabelCap+"   ·   "+anatomy.modContentPack?.Name);
+        var bodyDef=v.body??p.def;
+        yield return ("Anatomy",bodyDef.race.body.LabelCap+"   ·   "+bodyDef.modContentPack?.Name);
         yield return ("Role",p is SummonedPawn spirit?spirit.ContractSummary:
             CompanionOwner is OriginComp ranger?"Companion of "+ranger.Caster.LabelShort:p.Faction?.Name??"Independent");
         if(ModsConfig.BiotechActive && p.genes?.Xenotype is XenotypeDef xeno)

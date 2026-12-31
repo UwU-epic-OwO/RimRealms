@@ -55,6 +55,7 @@ internal readonly struct CombatReadout
         float avg=total/weight,seconds=ticks/weight/60f,chance=p.GetStatValue(StatDefOf.MeleeHitChance);
         string text=detail?"RR_DpsMath".Translate(N(avg),chance.ToString("0.#%"),seconds.ToString("0.000"),(avg*chance/seconds).ToString("0.00"))
             +"\n"+report+"\n"+"RR_DpsScope".Translate():null;
+        if(detail && MonsterProfile.For(p.def)!=null)text+="\n"+"RR_PrimaryOnly".Translate();
         return new CombatReadout("RR_WielderDps".Translate(),text,avg,seconds,chance);
     }
     internal static CombatReadout Ranged(Pawn p,ThingWithComps w){

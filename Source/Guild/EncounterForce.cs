@@ -14,6 +14,7 @@ internal sealed class EncounterMember : IExposable
     internal XenotypeDef family;
     internal int rank;
     internal C role;
+    internal MonsterRank grade;
     internal bool skeleton;
     internal bool Caster=>rank>0 && role is C.Wizard or C.Sorcerer or C.Warlock or C.Druid or C.Cleric or C.Bard;
     internal float Power=>kind.combatPower*(family?.combatPowerFactor??1f);
@@ -22,6 +23,7 @@ internal sealed class EncounterMember : IExposable
         Scribe_Defs.Look(ref family,"family");
         Scribe_Values.Look(ref rank,"rank");
         Scribe_Values.Look(ref role,"role");
+        Scribe_Values.Look(ref grade,"grade");
         Scribe_Values.Look(ref skeleton,"skeleton");
     }
 }
@@ -91,8 +93,8 @@ internal sealed class EncounterForce : IExposable
         return pct==0?0:Math.Max(1,(level*pct+50)/100);
     }
 
-    internal static EncounterForce Hunt(PawnKindDef kind){
-        var beast=new EncounterMember{kind=kind};
+    internal static EncounterForce Hunt(PawnKindDef kind,GuildJob job){
+        var beast=new EncounterMember{kind=kind,grade=job==GuildJob.BridgeToll && MonsterProfile.For(kind.race)!=null?MonsterRank.Elite:MonsterRank.Ordinary};
         return new EncounterForce{company=CompanyKind.Quarry,members={beast},
             reserved=beast.Power,budget=(int)Math.Ceiling(beast.Power)};
     }
@@ -122,7 +124,11 @@ internal sealed class EncounterForce : IExposable
                 }
                 var next=new EncounterMember{role=role,rank=creature==null?rank:0,
                     skeleton=group==CompanyKind.Undead && i>0};
-                if(creature!=null)next.kind=PawnKindDef.Named(creature);
+                if(creature!=null){
+                    next.kind=PawnKindDef.Named(creature);
+                    if(group==CompanyKind.Dragon && i==0 && job==GuildJob.MineCollapse)
+                        next.grade=MonsterRank.Boss;
+                }
                 else{
                     next.kind=GuildCompany.Kind(group==CompanyKind.Gunners?C.Ranger:role,force.tech);
                     if(ModsConfig.BiotechActive)
@@ -158,6 +164,7 @@ internal sealed class EncounterForce : IExposable
     internal Pawn Spawn(EncounterMember slot,Map map,IntVec3 cell,Faction faction){
         if(slot.kind.RaceProps.Animal){
             var animal=PawnGenerator.GeneratePawn(slot.kind);
+            if(animal.GetComp<MonsterCombat>() is {} monster)monster.rank=slot.grade;
             animal.SetFactionDirect(faction);
             GenSpawn.Spawn(animal,cell,map);
             GuildUndead.Provision(animal);

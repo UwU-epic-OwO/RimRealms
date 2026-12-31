@@ -41,10 +41,17 @@ public sealed class BestiaryGuards : SitePartWorker
         }
     }
     internal static bool CanCamp=>RimDndMod.Settings.outlawCamps && Outlaws!=null;
+    static MonsterRank Grade(SitePart part){
+        var p=part.parms;
+        if(p.animalKind==null || MonsterProfile.For(p.animalKind.race)==null || Bestiary.IsMimic(p.animalKind))
+            return MonsterRank.Ordinary;
+        return p.threatPoints>=2400?MonsterRank.Boss:p.threatPoints>=1100?MonsterRank.Elite:MonsterRank.Ordinary;
+    }
     internal static string Opposition(SitePart part){
         var p=part.parms;
         if(part.expectedEnemyCount==0)return "RR_Module_Tracks".Translate();
-        if(p.animalKind!=null)return $"{part.expectedEnemyCount} × {p.animalKind.label}";
+        if(p.animalKind!=null)return $"{part.expectedEnemyCount} × {p.animalKind.label}"+
+            (Grade(part)==MonsterRank.Ordinary?"":" · "+MonsterProfile.Name(Grade(part))+" ×1");
         return part.expectedEnemyCount==1?"RR_Module_Pirate".Translate(p.randomValue):
             "RR_Module_Pirates".Translate(part.expectedEnemyCount,p.randomValue);
     }
@@ -95,12 +102,15 @@ public sealed class BestiaryGuards : SitePartWorker
         }
         if(kind==null && faction==null)return;
         var guards=new List<Pawn>();
+        bool leader=true;
         foreach(var cell in cells.Take(part.expectedEnemyCount)){
             if(kind!=null && Bestiary.IsMimic(kind) && BestiaryTrickComp.TryPlaceDisguise(kind,cell,map))continue;
             var guard=PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind??PawnKindDefOf.Pirate,faction,
                 tile:map.Tile,forceGenerateNewPawn:true,allowPregnant:false,mustBeCapableOfViolence:true,
                 canGeneratePawnRelations:false,developmentalStages:DevelopmentalStage.Adult));
             if(kind!=null){
+                if(leader && guard.GetComp<MonsterCombat>() is {} monster)monster.rank=Grade(part);
+                leader=false;
                 GenSpawn.Spawn(guard,cell,map);
                 guard.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent,
                     forced:true,forceWake:true,transitionSilently:true);

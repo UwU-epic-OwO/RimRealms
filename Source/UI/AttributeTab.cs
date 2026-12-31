@@ -147,7 +147,7 @@ public sealed partial class AttributeTab : ITab
             }
             if(b.Kind=="Species" && section!=1){
                 var note=new Rect(area.x,area.yMax-28,area.width,27);
-                Label(note.x,note.y,note.width,27,RimDndMod.Settings.normalizeAnimals?
+                Label(note.x,note.y,note.width,27,MonsterProfile.For(pawn.def)!=null?"RR_MonsterBase".Translate().ToString():RimDndMod.Settings.normalizeAnimals?
                     "Human curve   ·   Species bonuses are factored out. A typical animal keeps its original stats.":
                     "Species baseline   ·   Only differences from a typical "+pawn.def.label+" change its stats. See Origins for scores.",Muted,Center);
                 area.height-=30;
@@ -242,7 +242,7 @@ public sealed partial class AttributeTab : ITab
             r.yMin+=44;
         }
         var a=(Ability)index;
-        int score=b.Scores[index], baseline=b.Baseline[index];
+        int score=b.Scores[index], baseline=MonsterProfile.For(pawn.def)?.Scores[index]??b.Baseline[index];
         string summary=b.Kind switch {
             "Natural"=>"Base "+b.Base[index]+"   /   Background "+Signed(Math.Min(3,b.Child[index]+b.Adult[index]))+
                 (pawn.GetComp<OriginComp>().Active ? (pawn.GetComp<OriginComp>().Build.ChampionAbility(index)?"   /   ASI + class ":"   /   ASI ")+
@@ -355,7 +355,7 @@ public sealed partial class AttributeTab : ITab
                     if(Mouse.IsOver(row))
                     {
                         string tip=stat.LabelCap+"\n"+stat.description+"\n";
-                        if(b.Kind=="Species" && RimDndMod.Settings.normalizeAnimals){
+                        if(b.Kind=="Species" && MonsterProfile.For(pawn.def)==null && RimDndMod.Settings.normalizeAnimals){
                             tip+="\nHuman baseline   "+e.Format(e.Value(b.Scores,null))+
                                 "\nTypical "+pawn.def.label+"   "+e.Format(e.Value(b.Baseline,null))+
                                 "\nAfter normalization   "+e.Format(value)+"\n";
@@ -379,6 +379,7 @@ public sealed partial class AttributeTab : ITab
     void OriginsPanel(Rect r,Pawn pawn,Block b)
     {
         bool human=b.Kind=="Natural";
+        var template=MonsterProfile.For(pawn.def)?.Scores??b.Baseline;
         string[] heads=human ? new[]{"Base","Childhood","Adulthood",(pawn.GetComp<OriginComp>().Build.ChampionAbility(0) || pawn.GetComp<OriginComp>().Build.ChampionAbility(1))?"ASI + class":"ASI","Score","Modifier"} :
             new[]{"Baseline","Variation","Score","Modifier"};
         float step=(r.width-187)/heads.Length;
@@ -395,7 +396,7 @@ public sealed partial class AttributeTab : ITab
             Label(row.x+(SheetStyle.Vanilla?10:54),row.y,130,row.height,Names[i],Light);
             if(Widgets.ButtonInvisible(row)){index=i;page=0;scroll=Vector2.zero;CharacterSheet.ReturnToScores(pawn);}
             int[] values=human ? new[]{b.Base[i],b.Child[i],b.Adult[i],b.Scores[i]-b.Base[i]-Math.Min(3,b.Child[i]+b.Adult[i]),b.Scores[i],Effects.Mod(b.Scores[i])} :
-                new[]{b.Baseline[i],b.Scores[i]-b.Baseline[i],b.Scores[i],Effects.Mod(b.Scores[i])};
+                new[]{template[i],b.Scores[i]-template[i],b.Scores[i],Effects.Mod(b.Scores[i])};
             for(int j=0;j<values.Length;j++)
             {
                 bool total=j==values.Length-2;
