@@ -40,3 +40,15 @@ For each state distribute its probability over the next rank at the weights abov
 ## Follow-up before changing prices
 
 Test the opening AI separately first. Compare the same native incidents at both distributions, retaining the ordinary control. Record headcount, class share, rank histogram, populated spell tiers, first 600 ticks, retreats, recoverable wealth and time per tick. Check 0% and 100% share, zero price, one defender, mixed levels and a full level-20 colony. Include constrained approaches as well as open firing lanes. Establish baseline performance and loot before considering any numerical group modifier. Reprice only if the delivered groups show a persistent advantage across roles and positions.
+
+## Adjacent ceiling check
+
+Using the same prices and probability propagation above, compare each ceiling from 2 through 20 with the preceding ceiling. The table gives the largest percentage decline in expected headcount relative to the preceding mean. Stop at the first purchase that would exceed budget, before any near-miss adjustment.
+
+| Budget | 20% uniform | 20% pyramid | 100% uniform | 100% pyramid |
+| --- | ---: | ---: | ---: | ---: |
+| 1,500 | 16.67% | 2.02% | 50.00% | 9.38% |
+| 3,000 | 14.29% | 2.16% | 28.57% | 7.05% |
+| 6,000 | 14.39% | 3.14% | 23.81% | 8.13% |
+
+At 6,000 points and 20% share the means for ceilings 16 through 20 are 45.24, 45.08, 44.91, 44.72 and 44.53. Uniform targets give 29, 26.4, 26.4, 22.6 and 22.6. The pyramid smooths large roster changes. Individual purchases remain discrete and these means cannot establish a monotonic increase in combat strength.

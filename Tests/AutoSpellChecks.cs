@@ -223,6 +223,29 @@ public sealed partial class OriginComp
                 "Counterspell leaves the attack timer and concentration intact, even on a save");
             check(enemy.Mode("shield")==AutoMode.Off && enemy.Mode("magicalSilence")==AutoMode.Off,
                 "Hostile spell reactions leave recruitable player settings untouched");
+            enemy.reactionUntil=0;
+            enemy.divineReady.Remove("magicalSilence");
+            player.spells=new SpellState{cast="fireball",rank=3,release=PowerTick+90};
+            enemy.spells.cast="fireball";
+            enemy.spells.rank=3;
+            enemy.spells.release=PowerTick+100;
+            enemy.spells.adventurerCast=true;
+            enemy.nextCounterScan=0;
+            int left=enemy.SlotsLeft(3);
+            enemy.TickCastingCounter();
+            check(enemy.spells.counterTarget==attacker,"Hostile counter during own Fireball");
+            enemy.spells.counterDue=PowerTick;
+            settings.enemySpellCap=2;
+            enemy.TickCastingCounter();
+            check(enemy.spells.counterTarget==null && enemy.SlotsLeft(3)==left && player.CastingSpell,"Recheck hostile counter cap");
+            settings.enemySpellCap=9;
+            enemy.nextCounterScan=0;
+            enemy.TickCastingCounter();
+            enemy.spells.counterDue=PowerTick;
+            enemy.TickCastingCounter();
+            check(enemy.SlotsLeft(3)==left-1 && enemy.spells.cast=="fireball" &&
+                enemy.spells.release==PowerTick+100 && enemy.reactionUntil==PowerTick+360,"Hostile counter preserves own cast");
+            enemy.CancelCast();
             player.CancelCast();
             var warlock=spawn(0,2,true).GetComp<OriginComp>();
             check(warlock.MakeAdventurer(PathClass.Warlock,11,"Fiend") && warlock.Prepared("rebuke"),"Warlock has Hellish Rebuke");
@@ -235,6 +258,42 @@ public sealed partial class OriginComp
         }finally{
             settings.enemyAbilityActivity=oldActivity;
             settings.enemySpellCap=oldCap;
+        }
+    }
+
+    void ProbeCastingCounter(Action<bool,string> check,Pawn enemy,OriginComp foe){
+        var saved=(spells,divineReady,reactionUntil,nextCounterScan,delegateLevel,foe.spells);
+        var stance=Caster.stances.curStance;
+        try{
+            const string id="magicalSilence";
+            foe.spells=new SpellState{cast="ray",target=Caster,rank=2,release=PowerTick+180};
+            spells=new SpellState{cast="fireball",rank=3,target=enemy,release=PowerTick+90,origin=Caster.Position};
+            check(!CounterIncoming(),"Ordinary Auto cannot overlap a cast");
+            delegateLevel=3;
+            check(Delegated && CounterIncoming() && spells.counterTarget==enemy,"Delegate can counter during a cast");
+            int due=spells.release;
+            spells.counterDue=PowerTick;
+            reactionUntil=PowerTick+360;
+            TickCastingCounter();
+            check(spells.Used(3)==0 && spells.counterTarget==null,"Lost reaction cancels only the counter");
+            reactionUntil=0;
+            check(CounterIncoming(),"Counter rearmed");
+            spells.counterDue=PowerTick;
+            foe.spells.release++;
+            TickCastingCounter();
+            check(spells.Used(3)==0 && spells.counterTarget==null,"Do not redirect to a replacement spell");
+            check(CounterIncoming(),"Track the new spell");
+            spells.counterDue=PowerTick;
+            TickCastingCounter();
+            check(spells.Used(3)==1 && reactionUntil==PowerTick+360 && divineReady[id]==reactionUntil &&
+                spells.release==due && spells.cast=="fireball" && spells.target==enemy && spells.rank==3 &&
+                Caster.stances.curStance==stance,"Counter pays once and preserves original cast");
+            reactionUntil=0;divineReady=null;
+            foe.spells=new SpellState{cast="ray",target=Caster,rank=2,release=PowerTick+180};
+            while(SlotsLeft(3)>0)spells.Spend(3,PowerTick+360);
+            check(!CounterIncoming() && spells.Used(3)==Capacity(3)-1,"Protect the main spell slot");
+        }finally{
+            (spells,divineReady,reactionUntil,nextCounterScan,delegateLevel,foe.spells)=saved;
         }
     }
 
@@ -273,6 +332,7 @@ public sealed partial class OriginComp
             foe.spells=new SpellState{cast="ray",target=Caster,rank=2,release=PowerTick+180};
             check(CanAutomate && Prepared(counter) && Prepared("shockGrasp"),
                 "Drafted reaction caster has Counterspell and Shocking Grasp ready");
+            ProbeCastingCounter(check,enemy,foe);
             check(CounterIncoming(),"Counterspell starts automatically against an incoming spell");
             check(RaiseShield() && !ReleaseSpell() && spells.Used(3)==0 && foe.CastingSpell,
                 "Shield during Counterspell consumes the reaction without losing the counter slot");

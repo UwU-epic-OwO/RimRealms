@@ -16,7 +16,7 @@ param(
     [ValidateRange(0,100)][int[]]$Rates=@(15),
     [ValidateSet('auto','fixed','auto-ban','fixed-ban')][string[]]$Policy=@('fixed'),
     [ValidateRange(0,600)][int[]]$Delays=@(0),
-    [ValidateSet('hold','move','armor','both','offense','stagger','stock')][string[]]$Opening=@('hold'),
+    [ValidateSet('hold','move','armor','both','offense','stagger','stock','near','nearIdle','nearLate')][string[]]$Opening=@('hold'),
     [ValidateSet(0,5,6,7)][int[]]$WizardCount=@(0),
     [ValidateRange(1,6)][int]$Parallel=1
 )

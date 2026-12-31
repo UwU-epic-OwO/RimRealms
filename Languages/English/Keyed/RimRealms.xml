@@ -1970,7 +1970,7 @@
   <RRText_Interpose_c0894e411>Interpose</RRText_Interpose_c0894e411>
   <RRText_Interpose_for_adjacent_allies_a327c0c10>Interpose for adjacent allies</RRText_Interpose_for_adjacent_allies_a327c0c10>
   <RRText_Interpose_requires_a_ward_a398b4fa9>Interpose requires a ward crystal and one arm. Hauling requires both arms.</RRText_Interpose_requires_a_ward_a398b4fa9>
-  <RRText_Interrupt_a_foe_casting_dbc8ac860>Spend your reaction to interrupt a visible foe casting a spell. A successful Constitution save lets the foe continue. An interrupted spell keeps its slot.</RRText_Interrupt_a_foe_casting_dbc8ac860>
+  <RRText_Interrupt_a_foe_casting_dbc8ac860>Interrupt a visible caster as a reaction. A Constitution save lets the spell continue. An interrupted spell keeps its slot. Enemies and delegated casters can counter during their own cast with a spare use.</RRText_Interrupt_a_foe_casting_dbc8ac860>
   <RRText_Interrupt_foes_aiming_at_4fa58d4fb>Interrupt foes aiming at you. For 6 seconds, gain 60% hunting stealth and reduce direct ranged damage from foes by 75%. Wisdom modifier uses per day, minimum one.</RRText_Interrupt_foes_aiming_at_4fa58d4fb>
   <RRText_Interrupt_foes_aiming_at_078fe072f>Interrupt foes aiming at you. For 6s gain 60% hunting stealth and take 75% less direct ranged damage from foes. Uses equal Wisdom modifier, minimum one.</RRText_Interrupt_foes_aiming_at_078fe072f>
   <RRText_Intimidating_Presence_5a380fd63>Intimidating Presence</RRText_Intimidating_Presence_5a380fd63>

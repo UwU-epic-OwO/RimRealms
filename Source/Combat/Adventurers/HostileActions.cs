@@ -72,7 +72,9 @@ public sealed partial class OriginComp
     // A healer already committing to a mass spell reserves nearby patients too.
     bool RaidReserved(Pawn p,string id){
         foreach(var ally in Caster.Map.mapPawns.SpawnedPawnsInFaction(Caster.Faction)){
-            if(ally==Caster || ally.GetComp<OriginComp>()?.spells is not {cast:not null,target:{Spawned:true}} s)continue;
+            if(ally==Caster || ally.GetComp<OriginComp>()?.spells is not {cast:not null} s)continue;
+            if(id=="magicalSilence" && s.counterTarget==p)return true;
+            if(s.target?.Spawned!=true)continue;
             if(!s.adventurerCast && !s.automatic && s.cast!="haste" && !RaidHealing(s.cast))continue;
             if(s.cast!=id && !(RaidHealing(id) && RaidHealing(s.cast)) && !(RaidDebuff(id) && RaidDebuff(s.cast)))continue;
             if(s.target==p)return true;

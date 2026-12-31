@@ -127,6 +127,7 @@ public sealed partial class OriginComp
             if (!SpellReady || ComponentProblem(spells.cast)!=null || Caster.Position != spells.origin || !ContinueWarmup() ||
                 spells.automatic && !Auto(CastId(spells.cast,spells.rank))) CancelCast();
             else if (PowerTick >= spells.release) ReleaseSpell();
+            else TickCastingCounter();
             return;
         }
         if (Approaching || PowerTick < nextSpellCheck || spellOrder==null && !Delegated && policies?.Count is not >0 || AutoPaused || !Caster.Drafted) return;

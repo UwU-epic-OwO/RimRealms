@@ -295,6 +295,7 @@ public sealed partial class OriginComp
         if(!released && Caster.Spawned)Cue(BattleCue.Release);
         spells.meta=spells.metaPrice=0;
         spells.twin=null;
+        spells.counterTarget=null;
         spells.cast = null;
         spells.target = null;
         spells.objectTarget = null;

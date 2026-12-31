@@ -52,7 +52,7 @@ public sealed partial class OriginComp
             ["calm"]=("Calm Emotions",2,"Enchantment","Bard Cleric",6,"End magical fear and charm on nearby allies. For 30 seconds, their mental break thresholds fall by 30%."),
             ["curseRemoval"]=("Remove Curse",3,"Abjuration","Cleric Paladin Warlock Wizard",0,"Lift Geas, Hex, Bane and Bestow Curse. Break hostile control spells maintained on the chosen creature and end magical fear or charm."),
             ["dispel"]=("Dispel Magic",3,"Abjuration","Bard Cleric Druid Paladin Ranger Sorcerer Warlock Wizard",0,"Lift Geas, Hex, Bane and Bestow Curse. Break the target’s concentration and end control spells currently maintained on it. This does not remove implants or ordinary illnesses."),
-            ["magicalSilence"]=("Counterspell",3,"Abjuration","Sorcerer Warlock Wizard",0,"Spend your reaction to interrupt a visible foe casting a spell. A successful Constitution save lets the foe continue. An interrupted spell keeps its slot.")
+            ["magicalSilence"]=("Counterspell",3,"Abjuration","Sorcerer Warlock Wizard",0,"Interrupt a visible caster as a reaction. A Constitution save lets the spell continue. An interrupted spell keeps its slot. Enemies and delegated casters can counter during their own cast with a spare use.")
         };
     }
     static (string id,string name,int rank,int icon,string school,string detail)[] UtilityPages=>UtilityData.Book.Select((e,i)=>

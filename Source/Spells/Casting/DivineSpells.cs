@@ -295,7 +295,8 @@ public sealed partial class OriginComp
         if(id=="fey" && !SummonFey())return false;
         // Recheck on release before spending. Shield can claim the reaction
         // during warmup. A successful enemy save still costs the reaction.
-        if(id is "magicalSilence" or "rebuke")reactionUntil=PowerTick+360;
+        if(id=="magicalSilence"){ResolveCounter(target);return true;}
+        if(id=="rebuke")reactionUntil=PowerTick+360;
         if(StolenBy(target,rank)){
             if(id=="wish")wishPatient=null;
             releasingMeta&=~Meta.Twinned;

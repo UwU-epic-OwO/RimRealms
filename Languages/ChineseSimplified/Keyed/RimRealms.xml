@@ -1969,7 +1969,7 @@
   <RRText_Interpose_c0894e411>格挡</RRText_Interpose_c0894e411>
   <RRText_Interpose_for_adjacent_allies_a327c0c10>为相邻盟友格挡</RRText_Interpose_for_adjacent_allies_a327c0c10>
   <RRText_Interpose_requires_a_ward_a398b4fa9>掩护需要一枚结界水晶和一条手臂。搬运需要双臂。</RRText_Interpose_requires_a_ward_a398b4fa9>
-  <RRText_Interrupt_a_foe_casting_dbc8ac860>消耗反应，打断一名视野内正在施法的敌人。若目标体质豁免成功，便能继续施法。被打断的法术保留其法术位。</RRText_Interrupt_a_foe_casting_dbc8ac860>
+  <RRText_Interrupt_a_foe_casting_dbc8ac860>消耗反应打断视野内敌人的施法。目标体质豁免成功则继续施法，被打断也保留法术位。敌人和托管施法者有额外可用次数时，可在自身施法期间反制。</RRText_Interrupt_a_foe_casting_dbc8ac860>
   <RRText_Interrupt_foes_aiming_at_4fa58d4fb>打断正在瞄准你的敌人。在6秒内获得60%狩猎潜行，并使敌人对你造成的直接远程伤害降低75%。每日可使用次数等于感知调整值，至少一次。</RRText_Interrupt_foes_aiming_at_4fa58d4fb>
   <RRText_Interrupt_foes_aiming_at_078fe072f>打断正在瞄准你的敌人。在6秒内狩猎潜行提高60%，受到的敌方直接远程伤害降低75%。使用次数等于感知调整值，最少一次。</RRText_Interrupt_foes_aiming_at_078fe072f>
   <RRText_Intimidating_Presence_5a380fd63>威吓气场</RRText_Intimidating_Presence_5a380fd63>

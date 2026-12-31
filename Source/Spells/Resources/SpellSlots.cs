@@ -28,6 +28,8 @@ public sealed class SpellState : IExposable
     internal List<Pawn> party;
     internal IntVec3 origin, destination=IntVec3.Invalid;
     internal Pawn target,twin;
+    internal Pawn counterTarget;
+    internal int counterDue,counterCastEnd;
     internal Thing objectTarget;
     // A missing cross-reference after a load must not redirect a projectile to
     // the ground cell that supplied its original preview.
@@ -92,6 +94,9 @@ public sealed class SpellState : IExposable
         Scribe_Collections.Look(ref party,"rrParty",LookMode.Reference);
         Scribe_Values.Look(ref destination,"rrDestination",IntVec3.Invalid);
         Scribe_References.Look(ref target,"target");
+        Scribe_References.Look(ref counterTarget,"counterTarget");
+        Scribe_Values.Look(ref counterDue,"counterDue");
+        Scribe_Values.Look(ref counterCastEnd,"counterCastEnd");
         Scribe_References.Look(ref objectTarget,"rrSpellObjectTarget");
         if(Scribe.mode==LoadSaveMode.Saving && objectTarget!=null)aimedAtObject=true;
         Scribe_Values.Look(ref aimedAtObject,"rrAimedAtObject");

@@ -93,10 +93,48 @@ public sealed partial class OriginComp
             AutoMode.Eager=>true,_=>false
         };
     }
+    // A reaction runs alongside a controller's warmup without replacing
+    // its stance, target, release tick, metamagic or reserved spell slot.
+    int nextCounterScan;
+    bool CastingCounterReady(bool raider){
+        const string id="magicalSilence";
+        if(raider?!RaidReactionAvailable(id):!Delegated || !Auto(id,1,LastCastUse(id,3)))return false;
+        if(CastProblem(id,3,releasing:true,automatic:true)!=null)return false;
+        if(GiftCast(id,3,false)!=null)return true;
+        // PayCast prefers Pact slots. Never take a slot owed to the primary.
+        return PactAvailable(id,3)?PactLeft(3)>0:SlotsLeft(3)>0;
+    }
+    void TickCastingCounter(){
+        var s=spells;
+        if(s.counterTarget is Pawn foe){
+            if(PowerTick<s.counterDue)return;
+            s.counterTarget=null;
+            if(foe.GetComp<OriginComp>() is not {CastingSpell:true} enemy ||
+                enemy.spells.release!=s.counterCastEnd || enemy.spells.release<=PowerTick ||
+                !CastingCounterReady(s.adventurerCast) || !DivineTarget("magicalSilence",foe,true) ||
+                s.adventurerCast && !AdventurerFoe(foe))return;
+            ResolveCounter(foe);
+            return;
+        }
+        if(!s.adventurerCast && !Delegated || s.cast is "magicalSilence" or "rebuke" ||
+            reactionUntil>PowerTick || PowerTick<nextCounterScan)return;
+        nextCounterScan=PowerTick+5;
+        if(s.release>PowerTick+Warmup("magicalSilence",3))CounterIncoming(s.adventurerCast);
+    }
+    void ResolveCounter(Pawn target){
+        reactionUntil=PowerTick+360;
+        bool stolen=StolenBy(target,3);
+        int effective=CommitSpell("magicalSilence",3);
+        if(!stolen)CastUtility("magicalSilence",target,effective);
+    }
     bool CounterIncoming(bool raider=false){
         const string id="magicalSilence";
-        if(!raider && (Mode(id)==AutoMode.Off || !Auto(id,1,LastCastUse(id,3))))return false;
-        if(CastProblem(id,3,automatic:true)!=null)return false;
+        if(CastingSpell){
+            if(!CastingCounterReady(raider))return false;
+        }else{
+            if(!raider && (Mode(id)==AutoMode.Off || !Auto(id,1,LastCastUse(id,3))))return false;
+            if(CastProblem(id,3,automatic:true)!=null)return false;
+        }
         Pawn foe=null;
         int highest=int.MinValue;
         var pawns=Caster.Map.mapPawns;
@@ -108,7 +146,12 @@ public sealed partial class OriginComp
             foe=p;
             highest=source.spells.rank;
         }
-        return foe!=null && (raider?RaidCast(id,foe):BeginSpell(id,3,foe,true));
+        if(foe==null)return false;
+        if(!CastingSpell)return raider?RaidCast(id,foe):BeginSpell(id,3,foe,true);
+        spells.counterTarget=foe;
+        spells.counterDue=PowerTick+Warmup(id,3);
+        spells.counterCastEnd=foe.GetComp<OriginComp>().spells.release;
+        return true;
     }
     static bool SealedArrival(Map map,IntVec3 cell)=>map.listerThings.ThingsOfDef(StructureDef("forbiddance"))
         .Any(t=>t is SpellStructure {ward:"forbiddance"} s && s.expires>PowerTick && s.Position.InHorDistOf(cell,8f));

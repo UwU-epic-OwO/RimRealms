@@ -118,3 +118,20 @@ Both sides prepare from the raid list in this fixture. Neither side released a b
 All 48 high-level and 132 low-level participants in the extra 24 runs prepared Counterspell. Count a start when the incoming-cast decision begins the spell, a release at utility resolution and an interruption when the target's active cast is canceled. The high pair started 16, resolved 15 and interrupted 14 casts, including five Fireballs. The low group started 15, resolved 14 and interrupted four, including two Fireballs. In the twelve line fights the elite pair started only six reactions and stopped five Fireballs. Counterspell takes a reaction and must land before release. Simultaneous openings leave little opportunity while the countering pawn is casting. A high success rate on resolved spells alone does not establish coverage.
 
 Keep the 15% rule pending a separate counterplay trial. At the two-elite price of 2,126.4 the six-wizard team costs 1,896 now, 2,049.6 under a hypothetical extra 20% of training after the second qualifying caster, or 2,164.8 at 35%. The latter reduces headcount to five, which won just as often here. Compare a short reaction opportunity for one prepared caster against ordinary openings before changing prices. Test both controllers and retain normal saves, slot limits, reaction costs, player resource policy and spell bans.
+
+## Counterspell during warmup
+
+Keep the existing 15% rule. A prepared hostile or delegated caster can now spend a free reaction and a spare use during a primary cast. The primary retains its target, slot and stance. Ordinary personal Auto is unchanged.
+
+See [CastingCounterTrials.csv](CastingCounterTrials.csv). C4Counter repeats the 48 wizard fights above with the same seeds, both orientations and a 12,000 tick limit. A is hostile and D is delegated. Parallel counts Counterspell resolutions during another cast, regardless of the save.
+
+| Larger side | Earlier wins | Current wins |
+| --- | ---: | ---: |
+| Five, Fireball allowed | 10/12 | 11/12 |
+| Six, Fireball allowed | 10/12 | 9/12 |
+| Five, banned on both sides | 6/12 | 8/12 |
+| Six, banned on both sides | 8/12 | 10/12 |
+
+In the 24 allowed fights the high pair resolved 17 counters and interrupted 15 casts including seven Fireballs. The low group resolved 22 and interrupted seven including five Fireballs. Combined interruptions of Fireball rose from seven in the earlier instrumented runs to twelve. The larger side still won 20/24. Three seeds and fixed lines give little reason to chase equal wins or add a caster surcharge.
+
+Across all 48 fights one hostile and 25 delegated counters resolved during another cast. The 18-cell lines put offset targets outside counter range. C4Near uses 14 cells and seed 79 with five against two. Both mirrors favored numbers with parallel reactions enabled (four delegated) and disabled (nearIdle). Delaying the first delegated check by 36 ticks (C4Late, nearLate) gave the attackers both wins with no counters. Initiative changes exposure. The separate raid magic probe verifies hostile Fireball plus Counterspell with a cap recheck. Shared eligibility does not imply equal frequency. Revisit timing in mixed raids if hostile casters consistently miss valid opportunities.

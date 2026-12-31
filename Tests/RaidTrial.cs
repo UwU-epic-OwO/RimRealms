@@ -47,7 +47,7 @@ public sealed partial class OriginComp
     // Probe the priority of the ordinary offensive pass without changing
     // its prepared spells, collateral checks, targeting or resource policy.
     sealed class TrialCounters {
-        internal int prepared,started,released,interrupted,fireballs;
+        internal int prepared,started,released,interrupted,fireballs,parallel;
     }
     static TrialCounters counterA,counterD;
     static TrialCounters Counters(OriginComp c)=>c.Caster.Faction==Faction.OfPlayer?counterD:counterA;
@@ -60,10 +60,15 @@ public sealed partial class OriginComp
         if(__state==null)return;
         var stats=Counters(__instance);
         stats.released++;
+        if(__instance.CastingSpell){
+            stats.parallel++;
+            records[__instance].Add("magicalSilence");
+        }
         if(__1.GetComp<OriginComp>().CastingSpell)return;
         stats.interrupted++;
         if(__state=="fireball")stats.fireballs++;
     }
+    static bool BlockParallelCounter()=>false;
     static int offensiveUntil;
     static bool TrialOffense(OriginComp __instance,Pawn __0,ref bool __result){
         if(PowerTick>=offensiveUntil || !__instance.Delegated || __0==null ||
@@ -87,8 +92,9 @@ public sealed partial class OriginComp
         bool many=formation=="many";
         // Mirror both lines across the field. Separate adjacent fighters
         // without changing equipment, spacing along z or the hold order.
+        int distance=opening is "near" or "nearIdle" or "nearLate"?7:9;
         IntVec3 DuelPost(int side,int i,int count)=>
-            new(side*(9+(opening=="stagger"?(i%2==0?3:-3):0)),0,2*i-count+1);
+            new(side*(distance+(opening=="stagger"?(i%2==0?3:-3):0)),0,2*i-count+1);
         C duelPath=mode=="wizards"?C.Wizard:mode=="melee"?C.Barbarian:C.Fighter;
         int lowCount=duelPath==C.Wizard?7:6;
         if(duel && duelPath==C.Wizard && args.Length>12 && args[12]!="0")lowCount=int.Parse(args[12]);
@@ -167,6 +173,9 @@ public sealed partial class OriginComp
                     c.Invalidate();
                     c.PersonalPaused=true;
                     c.SetDelegate(3);
+                    // Force the raiders to start their warmups first in the
+                    // short-range check, without touching the reaction itself.
+                    if(opening=="nearLate")c.nextSpellCheck=PowerTick+36;
                     if(c.AutoPaused || !c.PersonalPaused)throw new InvalidOperationException("Personal Auto leaked into Delegate");
                     if(!c.Delegated)throw new InvalidOperationException("Inactive defender "+path);
                 }
@@ -176,6 +185,8 @@ public sealed partial class OriginComp
         var h=new Harmony("rimrealms.trial");
         counterA=new();counterD=new();
         if(duel && mode=="wizards"){
+            if(opening=="nearIdle")h.Patch(AccessTools.Method(typeof(OriginComp),nameof(TickCastingCounter)),
+                prefix:new HarmonyMethod(typeof(OriginComp),nameof(BlockParallelCounter)));
             h.Patch(AccessTools.Method(typeof(OriginComp),nameof(CounterIncoming)),
                 postfix:new HarmonyMethod(typeof(OriginComp),nameof(TrialCounterStart)));
             h.Patch(AccessTools.Method(typeof(OriginComp),nameof(CastUtility)),
@@ -371,6 +382,7 @@ public sealed partial class OriginComp
                     result["prepared"+side]=stats.prepared;
                     result["started"+side]=stats.started;
                     result["released"+side]=stats.released;
+                    result["parallel"+side]=stats.parallel;
                     result["interrupted"+side]=stats.interrupted;
                     result["stoppedFireball"+side]=stats.fireballs;
                 }
