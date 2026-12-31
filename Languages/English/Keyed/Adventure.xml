@@ -111,8 +111,11 @@
   <RR_SetupEdit>Pre-landing edits</RR_SetupEdit>
   <RR_LockedRule>Locked at landing</RR_LockedRule>
   <RR_AdjustLater>You can adjust XP, raids and spell access during play.</RR_AdjustLater>
-  <RR_ClassPrice>Class point cost</RR_ClassPrice>
-  <RR_RaidHint>Auto favors low levels. Higher costs buy fewer specialists. Extra Fireball casters cost more. At 0% cost, levels are free and bodies still cost points. Rank 0 allows cantrips. Extreme settings can increase loot and slow the game.</RR_RaidHint>
+  <RR_RaidSize>Raid size</RR_RaidSize>
+  <RR_SmallerRaid>Smaller</RR_SmallerRaid>
+  <RR_LargerRaid>Larger</RR_LargerRaid>
+  <RR_RaidSizeTip>Moving left doubles the cost of class training and upgrades at the far end. The center uses standard costs. At the far right, only bodies and ancestry cost points. Actual numbers depend on the raid budget and available fighters.</RR_RaidSizeTip>
+  <RR_RaidHint>Move Raid size left for fewer enemies as more gain classes, or right for larger groups. At the far right, classes no longer reduce headcount. Spell rank 0 allows only cantrips. Large raids can slow the game.</RR_RaidHint>
   <RR_AdvancedRaid>Advanced raids and spell bans   ·   {0} banned</RR_AdvancedRaid>
   <RR_RaidSearch>Search</RR_RaidSearch>
   <RR_RaidTeam>Raid composition</RR_RaidTeam>

@@ -30,6 +30,11 @@ public sealed partial class Options : ModSettings
     public bool slaveClasses=true;
     public bool onlyRimRealmsRaids;
     public int raidShare=100,classCostPercent=100,fixedRaidLevel;
+    // Signed slider position, not a multiplier on the final headcount.
+    internal int RaidSize {
+        get=>100-classCostPercent;
+        set=>classCostPercent=100-Math.Clamp(value,-100,100);
+    }
     public bool outlawCamps=true;
     public Dictionary<string,int> raidWeights=new();
     public HashSet<string> bannedSpells=new(),excludedFactions=new();

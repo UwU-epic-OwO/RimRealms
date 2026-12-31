@@ -10,20 +10,25 @@ internal sealed partial class RulesPanel
 {
     static void RaidControls(Options o,float w,ref float y){
         float row=y;
-        void Slider(string key,ref int value,int max){
+        int Slider(string key,int value,int max,string tip,int min=0){
             float x=w*.38f;
             Widgets.Label(new Rect(10,row+4,x-14,30),T(key));
-            value=Mathf.RoundToInt(Widgets.HorizontalSlider(new Rect(x,row+6,w-x-88,24),value,0,max));
-            Widgets.Label(new Rect(w-72,row+4,68,30),value+(max==9?"":"%"));
-            if(key!="ClassPrice")TooltipHandler.TipRegion(new Rect(10,row,x-14,30),
-                (key=="SpellLimit"?"RRHelp_enemySpellCap":"RRHelp_raidShare").Translate());
+            value=Mathf.RoundToInt(Widgets.HorizontalSlider(new Rect(x,row+6,w-x-88,24),value,min,max));
+            string label=key switch{
+                "RaidSize"=>T(value<0?"SmallerRaid":value>0?"LargerRaid":"NormalMode"),
+                "SpellLimit"=>value.ToString(),
+                _=>value+"%"
+            };
+            Widgets.Label(new Rect(w-72,row+4,68,30),label);
+            TooltipHandler.TipRegion(new Rect(10,row,x-14,30),tip.Translate());
             row+=36;
+            return value;
         }
         Widgets.CheckboxLabeled(new Rect(10,row,w-24,32),T("OnlyRimRealmsRaids"),ref o.onlyRimRealmsRaids);
         row+=36;
-        Slider("RaidLimit",ref o.raidShare,100);
-        Slider("ClassPrice",ref o.classCostPercent,200);
-        Slider("SpellLimit",ref o.enemySpellCap,9);
+        o.raidShare=Slider("RaidLimit",o.raidShare,100,"RRHelp_raidShare");
+        o.RaidSize=Slider("RaidSize",o.RaidSize,100,"RR_RaidSizeTip",-100);
+        o.enemySpellCap=Slider("SpellLimit",o.enemySpellCap,9,"RRHelp_enemySpellCap");
         int Percent(int level)=>(int)Math.Round(o.raidShare*RaidDistribution.Growth(level),MidpointRounding.AwayFromZero);
         string example="RR_RisingExample".Translate(Percent(1),Percent(10),Percent(20));
         string hint=example+"  "+T("RaidHint");

@@ -111,8 +111,11 @@
   <RR_SetupEdit>开局属性调整</RR_SetupEdit>
   <RR_LockedRule>开局已锁定</RR_LockedRule>
   <RR_AdjustLater>经验、袭击难度和敌方法术限制可在游戏中调整。</RR_AdjustLater>
-  <RR_ClassPrice>职业额外点数系数</RR_ClassPrice>
-  <RR_RaidHint>自动分配时低等级居多。费用越高，职业者越少。能用火球术的职业者从第二人起加价。系数为 0% 时只计身体和族裔点数。0 环仅允许戏法。极端设置会增加战利品和性能负担。</RR_RaidHint>
+  <RR_RaidSize>袭击人数</RR_RaidSize>
+  <RR_SmallerRaid>较少</RR_SmallerRaid>
+  <RR_LargerRaid>较多</RR_LargerRaid>
+  <RR_RaidSizeTip>最左端按双倍点数计算职业训练和装备提升，中间使用标准点数，最右端只计算身体和族裔。实际人数取决于袭击预算和可用兵种。</RR_RaidSizeTip>
+  <RR_RaidHint>「袭击人数」越靠左，职业者增多时减员越明显。越靠右，保留的敌人越多。最右端不再因职业减员。法术上限为 0 环时仅允许戏法。大型袭击可能影响性能。</RR_RaidHint>
   <RR_AdvancedRaid>高级袭击设置与法术禁用   ·   已禁用 {0} 项</RR_AdvancedRaid>
   <RR_RaidSearch>搜索</RR_RaidSearch>
   <RR_RaidTeam>袭击构成</RR_RaidTeam>

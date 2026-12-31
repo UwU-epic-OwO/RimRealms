@@ -92,9 +92,9 @@ Ask which experience the player wants. A few strong specialists, an entire train
 | Slider | Range and trial default | Meaning |
 | --- | --- | --- |
 | Classed raiders | 0–100%, default 100% | Rising Pyramid uses this limit in all participating raids. Zero adds none. At full growth and width, 100% targets every eligible member. The separate scope checkbox exempts vanilla and third-party raids from composition and ancestry changes. |
-| Class cost | 0–200%, default 100% | Percentage of incremental class-package threat charged to the raid. 100% pays the estimate once. 200% buys fewer upgraded bodies. 0% leaves the native body price unchanged at every level. |
+| Raid size | Smaller to larger, centered by default | Left charges twice the class premium, center charges it once, and right removes it. Bodies and ancestry still cost points. The slider expresses a tendency, not a guaranteed number of attackers. |
 
-Retain the separate level target and AI activity controls. They affect actual power. The cost slider only changes what the director pays. Default to Rising Pyramid and 100% cost. Story uses a 50% limit. Standard and hard use 100%. Show a custom preset when settings diverge. New settings apply to future groups only.
+Retain the separate level target and AI activity controls. They affect actual power. Raid size only changes what the director pays. All three presets center this slider at 100% cost. The following pricing examples use internal costs. Story uses a 50% limit. Standard and hard use 100%. Show a custom preset when settings diverge. New settings apply to future groups only.
 
 ### Ordinary raids
 

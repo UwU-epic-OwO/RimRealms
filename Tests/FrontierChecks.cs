@@ -208,6 +208,16 @@ public sealed partial class FrontierChecks : GameComponent
         rules.bannedSpells.Clear();
         Check(RaidPremium.Fits(1520,1450,1500,true) && !RaidPremium.Fits(1520,1450,1500,false) &&
             !RaidPremium.Fits(1660,1450,1500,true) && !RaidPremium.Fits(1520,1510,1500,true),"Near miss bounds");
+        var preset=rules.Copy();
+        for(int i=0;i<3;i++){
+            preset.RaidSize=100;
+            AdventureRules.Preset(preset,i);
+            Check(preset.RaidSize==0 && preset.classCostPercent==100 && AdventureRules.Match(preset)==i,"Centered raid size for preset "+i);
+            preset.RaidSize=-100;
+            Check(preset.classCostPercent==200 && AdventureRules.Match(preset)==3,"Smaller raids are custom");
+            preset.RaidSize=100;
+            Check(preset.classCostPercent==0 && AdventureRules.Match(preset)==3,"Larger raids are custom");
+        }
         rules.onlyRimRealmsRaids=false;
         foreach(var guard in OriginComp.TrialParty(map,map.mapPawns.FreeColonistsSpawned.First()))guard.GetComp<OriginComp>().SetTrialLevel(20);
         rules.fixedRaidLevel=20;
@@ -217,7 +227,7 @@ public sealed partial class FrontierChecks : GameComponent
         foreach(var (seed,points) in new[]{(75,1250),(82,1250),(75,750),(50500,175),(79,6000)}){
             int baseline=0;
             foreach(int price in new[]{-1,0,50,100,200}){
-                rules.raidShare=price<0?0:100;rules.classCostPercent=Math.Max(0,price);
+                rules.raidShare=price<0?0:100;rules.RaidSize=100-Math.Max(0,price);
                 var faction=Faction.OfPirates;
                 var incident=new IncidentParms{target=map,faction=faction,points=points,forced=true,
                     raidStrategy=RaidStrategyDefOf.ImmediateAttack,raidArrivalMode=PawnsArrivalModeDefOf.EdgeWalkIn};

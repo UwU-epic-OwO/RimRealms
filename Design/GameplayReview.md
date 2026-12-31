@@ -156,6 +156,10 @@ Gear probes can accidentally change the starting loadout of later fixtures. Isol
 
 Run -rimdndclass -rrcooldowns and -rimdndclass -rrraidmagic. Keep the primary stance, target, release time and last reserved slot intact. Recheck Shield, changed incoming casts, hostile tier limits and delegated policy at release. A line 18 cells away is already at Counterspell range, so even one cell of lateral offset can hide a working reaction. Mirror at 14 cells and reverse initiative before diagnosing a controller difference. Guide maintainers should cover the shared reaction during warmup in Delegate. No extra command is required.
 
+### Raid size
+
+Quick Start and Fine tuning use the same left-to-right Raid size control. Run -rrfrontier -rrcomposition. A larger setting must lower the class premium. Verify the far right keeps the native headcount and every preset selects the center. Check SmallerRaid, Pyramid and LargerRaid in both guide runs. Guide maintainers should describe the direction and avoid promising a fixed headcount.
+
 ### Rising Pyramid
 
 Run -rrfrontier -rrpyramid -rrcurve for share endpoints, party width and adjacent roster changes. Run -rrfrontier -rrpyramid -rrsmall -rrseed93 with and without -rrpeak. Continuous incident sweeps can reuse protected world pawns. Compare fresh arrivals and log exclusions before treating underspend as a pricing bug. Repeat -rrfrontier -rrcomposition for a full-strength party, fixed ranks and zero cost. Run -rrfrontier -rrpyramid -rrscope with and without Biotech. A class-only filter can still change an outside raid through earlier xenotype pricing. At 100% ancestry verify vanilla pirates retain their roster while Iron Tusk can still train. Guide maintainers should show the Quick Start faction scope, party-size relief and independent fixed-level control.

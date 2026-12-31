@@ -100,7 +100,11 @@ public sealed class GuideChecks : GameComponent
                     if(frame==96+10*chapters.Length)Shot("WorldRules");
                     if(frame==99+10*chapters.Length)Find.WindowStack.WindowOfType<WorldRules>().Quick();
                     if(frame==104+10*chapters.Length)Shot("Pyramid");
-                    if(frame==106+10*chapters.Length){Report("PASS"); Application.Quit();}
+                    if(frame==106+10*chapters.Length)RimDndMod.Settings.RaidSize=-100;
+                    if(frame==110+10*chapters.Length)Shot("SmallerRaid");
+                    if(frame==112+10*chapters.Length)RimDndMod.Settings.RaidSize=100;
+                    if(frame==116+10*chapters.Length)Shot("LargerRaid");
+                    if(frame==118+10*chapters.Length){Report("PASS"); Application.Quit();}
                     return;
                 }
                 string id=chapters[index];
