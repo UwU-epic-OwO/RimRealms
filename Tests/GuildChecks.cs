@@ -240,7 +240,7 @@ public sealed partial class GameProbe
         }
         bool dispatch=GenCommandLine.CommandLineArgPassed("rrdispatch");
         if(dispatch || GenCommandLine.CommandLineArgPassed("rrmission") || GenCommandLine.CommandLineArgPassed("rrsoul")){
-            g.portalMode=true;
+            check(g.portalMode,"Portal selected by default");
             bool soul=GenCommandLine.CommandLineArgPassed("rrsoul");
             var pawn=home.mapPawns.FreeColonistsSpawned.First();
             if(dispatch){
@@ -424,6 +424,19 @@ public sealed partial class GameProbe
         }
         if(GenCommandLine.CommandLineArgPassed("board") || GenCommandLine.CommandLineArgPassed("rrchinese")){
             bool chinese=GenCommandLine.CommandLineArgPassed("rrchinese");
+            if(GenCommandLine.CommandLineArgPassed("rrtravel")){
+                bool reload=GenCommandLine.CommandLineArgPassed("rimdndreload");
+                check(g.portalMode!=reload,reload?"Explicit caravan persisted":"Default portal");
+                if(!reload){
+                    g.portalMode=false;
+                    GameDataSaveLoader.SaveGame("CaravanChoice");
+                    g.portalMode=true;
+                }
+                board=ThingMaker.MakeThing(boardDef);
+                board.SetFaction(Faction.OfPlayer);
+                GenSpawn.Spawn(board,CellFinder.RandomClosewalkCellNear(home.mapPawns.FreeColonistsSpawned.First().Position,home,6),home);
+                g.Open(home);
+            }
             check("RR_Guild".Translate().ToString()==(chinese?"冒险者公会":"Adventurers’ Guild"),"Board language "+LanguageDatabase.activeLanguage.folderName);
             foreach(var w in Find.WindowStack.Windows.Where(w=>w.layer==WindowLayer.Dialog).ToArray())w.Close(false);
             RimDndMod.Settings.guildStyle=GuildStyle.Guild;
@@ -627,6 +640,7 @@ public sealed partial class GameProbe
             return;
         }
         if(g.stage==GuildStage.Waiting){
+            g.portalMode=false; // This branch exercises caravan travel.
             board=ThingMaker.MakeThing(boardDef);
             board.SetFaction(Faction.OfPlayer);
             GenSpawn.Spawn(board,CellFinder.RandomClosewalkCellNear(home.mapPawns.FreeColonistsSpawned.First().Position,home,6),home);

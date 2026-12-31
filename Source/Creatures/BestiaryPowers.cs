@@ -53,9 +53,9 @@ public sealed class BestiaryPowerComp : ThingComp
         if(readyAt>GenTicks.TicksGame || Block!=null || !Enemy(target))return false;
         var p=Beast;
         if(Wolf){
+            if(!DragonBody.Safe(p,target.Position,7,false))return false;
             readyAt=GenTicks.TicksGame+480;
-            var foes=GenRadial.RadialDistinctThingsAround(p.Position,p.Map,7,false).OfType<Pawn>().Where(Enemy).ToArray();
-            DragonBody.Exhale(p,target,foes,14,DamageFamily.Cold,reach:7);
+            DragonBody.Exhale(p,target.Position,14,DamageFamily.Cold,reach:7);
             return true;
         }
         var victim=target.GetComp<OriginComp>();

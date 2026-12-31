@@ -228,18 +228,21 @@ public sealed partial class AttributeTab : ITab
 
     void EffectsPanel(Rect r,Pawn pawn,Block b,bool all,int[] preview=null)
     {
-        if(pawn.RaceProps.Humanlike && pawn.Spawned){
+        if((pawn.RaceProps.Humanlike || pawn.RaceProps.Animal) && pawn.Spawned){
             var melee=CombatReadout.Melee(pawn,false);
             var gun=pawn.equipment?.Primary;
             var ranged=gun?.def.IsRangedWeapon==true?CombatReadout.Ranged(pawn,gun):default;
-            var bar=new Rect(r.x,r.y,r.width,40);
+            var bar=new Rect(r.x,r.y,r.width,55);
             OverviewWash(bar,Panel);
-            Label(bar.x+10,bar.y,bar.width*.43f,40,"RR_DpsBar".Translate(melee.dps.ToString("0.00")),Gold,raw:true);
+            Label(bar.x+10,bar.y,bar.width*.43f,28,"RR_DpsBar".Translate(melee.dps.ToString("0.00")),Gold,raw:true);
             string extra=ranged.dps>0?"RR_DpsGun".Translate(ranged.dps.ToString("0.00")):
                 "RR_DpsSwing".Translate(melee.accuracy.ToString("0.#%"),melee.interval.ToString("0.00"));
-            Label(bar.x+bar.width*.43f,bar.y,bar.width*.57f-10,40,extra,Light,Right,raw:true);
+            Label(bar.x+bar.width*.43f,bar.y,bar.width*.57f-10,28,extra,Light,Right,raw:true);
+            var font=ExtendedCombat.Enabled?GameFont.Tiny:GameFont.Small;
+            Label(bar.x+10,bar.y+26,bar.width/2-10,25,"RR_MeleePenValue".Translate(melee.penetration??"—"),Light,font:font,raw:true);
+            if(ranged.penetration!=null)Label(bar.center.x,bar.y+26,bar.width/2-10,25,"RR_RangedPenValue".Translate(ranged.penetration),Light,Right,font,raw:true);
             TooltipHandler.TipRegion(bar,()=>CombatReadout.Melee(pawn).details+(ranged.dps>0?"\n\n"+ranged.details:""),pawn.thingIDNumber+591);
-            r.yMin+=44;
+            r.yMin+=59;
         }
         var a=(Ability)index;
         int score=b.Scores[index], baseline=MonsterProfile.For(pawn.def)?.Scores[index]??b.Baseline[index];
@@ -247,7 +250,7 @@ public sealed partial class AttributeTab : ITab
             "Natural"=>"Base "+b.Base[index]+"   /   Background "+Signed(Math.Min(3,b.Child[index]+b.Adult[index]))+
                 (pawn.GetComp<OriginComp>().Active ? (pawn.GetComp<OriginComp>().Build.ChampionAbility(index)?"   /   ASI + class ":"   /   ASI ")+
                     Signed(score-b.Base[index]-Math.Min(3,b.Child[index]+b.Adult[index])) : ""),
-            "Species"=>"Species "+baseline+"   /   Individual "+Signed(score-baseline),
+            "Species"=>"RR_SpeciesScore".Translate(baseline,Signed(score-baseline)).ToString(),
             _=>b.Kind
         };
         Label(r.x+5,r.y,180,31,all?"All effects":Names[index],Gold,TextAnchor.MiddleLeft,Large);
@@ -276,7 +279,8 @@ public sealed partial class AttributeTab : ITab
         var damage=new[]{WeaponFamily.Melee,WeaponFamily.Finesse,WeaponFamily.Thrown,WeaponFamily.Bow,WeaponFamily.Crossbow}
             .Where(f=>all || (f==WeaponFamily.Finesse && a is Ability.STR or Ability.DEX) || (f is WeaponFamily.Melee or WeaponFamily.Thrown?a==Ability.STR:a==Ability.DEX)).ToArray();
         int rows=active?.Count>0?active.Count+1:0;
-        Widgets.BeginScrollView(view,ref scroll,new Rect(0,0,width,64+(list.Count+damage.Length+rows+(showDodge?1:0))*step));
+        bool gunPen=WeaponBonuses.NativeArmor && (all || a==Ability.DEX);
+        Widgets.BeginScrollView(view,ref scroll,new Rect(0,0,width,64+(list.Count+damage.Length*(WeaponBonuses.NativeArmor?2:1)+(gunPen?1:0)+rows+(showDodge?1:0))*step));
         try
         {
             float y=0;
@@ -295,6 +299,16 @@ public sealed partial class AttributeTab : ITab
                 Label(change,y,94,step,WeaponBonuses.Signed(WeaponBonuses.Flat(b,f)),Gold,Right);
                 Label(current,y,86,step,WeaponBonuses.Signed(WeaponBonuses.Flat(b,f,preview)),Light,Right);
                 TooltipHandler.TipRegion(new Rect(0,y,width,step),WeaponBonuses.Rule(f));
+                y+=step;
+                if(WeaponBonuses.NativeArmor)PenRow(f);
+            }
+            if(gunPen)PenRow(WeaponFamily.Gun);
+            void PenRow(WeaponFamily f){
+                Label(8,y,source-10,step,"RR_BonusPen".Translate(WeaponBonuses.Label(f)),Light,raw:true);
+                Label(source,y,106,step,WeaponBonuses.AbilityLabel(f),Muted,Center);
+                Label(change,y,94,step,"+"+WeaponBonuses.Penetration(b,f).ToString("0%"),Gold,Right);
+                Label(current,y,86,step,"+"+WeaponBonuses.Penetration(b,f,preview).ToString("0%"),Light,Right);
+                TooltipHandler.TipRegion(new Rect(0,y,width,step),"RR_PenRule".Translate(WeaponBonuses.AbilityLabel(f),WeaponBonuses.PenPoints));
                 y+=step;
             }
             for(int track=0;track<2;track++)

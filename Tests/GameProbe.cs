@@ -686,6 +686,39 @@ public sealed partial class GameProbe : GameComponent
                 }
                 return;
             }
+            if(GenCommandLine.CommandLineArgPassed("rranimalplay")){
+                if(frames==12){
+                    Find.TickManager.Pause();
+                    subject=Find.CurrentMap.mapPawns.FreeColonistsSpawned.First(p=>p.Awake() && !p.Downed);
+                    if(!reload){
+                        subject=subject.GetComp<OriginComp>().AnimalPlay(Check,Report);
+                        GameDataSaveLoader.SaveGame("AnimalPractice");
+                    }
+                    if(reload && !ExtendedCombat.Enabled)subject=Find.CurrentMap.mapPawns.FreeColonistsSpawned.First(p=>p.GetComp<OriginComp>()?.Build?.Rank(PathClass.Druid)==11);
+                    if(ExtendedCombat.Enabled)subject=Find.CurrentMap.mapPawns.FreeColonistsSpawned.FirstOrDefault(p=>
+                        p.equipment?.Primary?.def.IsRangedWeapon==true && CombatReadout.Ranged(p,p.equipment.Primary).dps>0)??subject;
+                    else subject.GetComp<OriginComp>().CheckAnimalPractice(Check);
+                    if(LanguageDatabase.activeLanguage.folderName.StartsWith("ChineseSimplified"))
+                        foreach(var def in DefDatabase<ThingDef>.AllDefsListForReading.Where(d=>d.race?.Animal==true &&
+                            d.modContentPack==ThingDef.Named(SkywyrmComp.Race).modContentPack && d.tools!=null))
+                            Check(!def.tools.Any(tool=>tool.label?.Any(ch=>ch>='a' && ch<='z')==true),
+                                def.defName+" tools "+string.Join(", ",def.tools.Select(tool=>tool.label)));
+                    Check(GuildLedger.CurrentLedger.portalMode,"Portal default");
+                    Report("Melee AP "+CombatReadout.Melee(subject).penetration+" ranged "+CombatReadout.Ranged(subject,subject.equipment?.Primary).penetration);
+                    CameraJumper.TryJumpAndSelect(subject);
+                }
+                if(frames==19)InspectPaneUtility.OpenTab(typeof(AttributeTab));
+                if(frames==30)Shot("AnimalPanel");
+                if(frames==38 && !ExtendedCombat.Enabled){
+                    subject=Find.CurrentMap.mapPawns.AllPawnsSpawned.First(p=>SkywyrmComp.IsNative(p));
+                    CameraJumper.TryJumpAndSelect(subject);
+                    InspectPaneUtility.OpenTab(typeof(AttributeTab));
+                    Report(CombatReadout.Melee(subject).details);
+                }
+                if(frames==49)Shot("DragonPanel");
+                if(frames==55){Report("Animal practice complete");UnityEngine.Application.Quit();}
+                return;
+            }
             if(GenCommandLine.CommandLineArgPassed("rrdragonorders")){
                 if(frames==12){
                     Find.TickManager.Pause();

@@ -12,7 +12,19 @@ namespace RimDND;
 internal static class ExtendedCombat
 {
     const BindingFlags Members=BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic;
-    static readonly Type Gun,Missile;
+    static readonly Type Gun,Missile,Strike,Round;
+    static readonly PropertyInfo Sharp,Blunt;
+    static readonly FieldInfo SharpRound,BluntRound;
+    internal static bool TryPenetration(object source,out float sharp,out float blunt){
+        sharp=blunt=0;
+        if(Strike?.IsInstanceOfType(source)==true && Sharp?.GetValue(source) is float s && Blunt?.GetValue(source) is float b){
+            sharp=s;blunt=b;return true;
+        }
+        if(Round?.IsInstanceOfType(source)==true && SharpRound?.GetValue(source) is float rs && BluntRound?.GetValue(source) is float rb){
+            sharp=rs;blunt=rb;return true;
+        }
+        return false;
+    }
     static readonly PropertyInfo Magazine,Empty,Projectile,Gravity;
     static readonly MethodInfo Launch,Angle;
     static ExtendedCombat(){
@@ -22,7 +34,13 @@ internal static class ExtendedCombat
         Magazine=Gun?.GetProperty("CompAmmo",Members);
         Empty=Magazine?.PropertyType.GetProperty("EmptyMagazine",Members);
         Projectile=Gun?.GetProperty("Projectile",Members);
-        Gravity=AccessTools.TypeByName("CombatExtended.ProjectilePropertiesCE")?.GetProperty("Gravity",Members);
+        Strike=AccessTools.TypeByName("CombatExtended.Verb_MeleeAttackCE");
+        Sharp=Strike?.GetProperty("ArmorPenetrationSharp",Members);
+        Blunt=Strike?.GetProperty("ArmorPenetrationBlunt",Members);
+        Round=AccessTools.TypeByName("CombatExtended.ProjectilePropertiesCE");
+        SharpRound=Round?.GetField("armorPenetrationSharp",Members);
+        BluntRound=Round?.GetField("armorPenetrationBlunt",Members);
+        Gravity=Round?.GetProperty("Gravity",Members);
         var utility=AccessTools.TypeByName("CombatExtended.CE_Utility");
         Launch=utility?.GetMethod("LaunchProjectileCE",new[]{typeof(ThingDef),typeof(Vector2),typeof(LocalTargetInfo),
             typeof(Thing),typeof(float),typeof(float),typeof(float),typeof(float)});

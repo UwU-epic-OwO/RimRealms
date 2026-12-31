@@ -144,7 +144,7 @@ internal sealed partial class GuildBoard : Window
                 Route(g);
             }
             Find.WindowStack.Add(new FloatMenu(new List<FloatMenuOption>{
-                new(T("RR_TravelCaravan"),()=>Mode(false)),new(T("RR_TravelPortal"),()=>Mode(true))}));
+                new(T("RR_TravelPortal"),()=>Mode(true)),new(T("RR_TravelCaravan"),()=>Mode(false))}));
         }
         TooltipHandler.TipRegion(travel,T("RR_ModeHint"));
         var theme=new Rect(w-227,3,177,33);

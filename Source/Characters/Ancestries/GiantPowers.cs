@@ -141,7 +141,6 @@ public sealed partial class OriginComp
             !SpendCharge(BreathWeapon,HeritageBonus))return false;
         breathReadyAt=PowerTick+360;
         var element=GiantResistance;
-        var foes=PrayerEnemies(Caster,BreathReach).Where(BreathAim).ToArray();
         bool line=BreathReach==12;
         SpellBursts.BreathAt(Caster,p,element,line,BreathReach);
         int dc=BreathDC;
@@ -150,16 +149,7 @@ public sealed partial class OriginComp
             bool saved=foe.GetComp<OriginComp>()?.RollSave(Caster.thingIDNumber,Caster.LabelShort,Ability.DEX,dc,name)==true;
             return SaveDamage(foe,Ability.DEX,power,saved);
         }
-        if(element!=D.Acid)DragonBody.Exhale(Caster,p,foes,BreathPower,element,line,Resolve);
-        else{
-            var axis=p-Caster.Position;
-            foreach(var foe in foes)if(foe.Spawned && !foe.Dead && foe.Map==Caster.Map &&
-                DragonBody.InBreath(axis,foe.Position-Caster.Position,line)){
-                CombatFeedback.Play(BattleCue.Venom,foe.DrawPos,foe.Map,false);
-                int amount=Resolve(foe,BreathPower);
-                if(amount>0)foe.TakeDamage(new DamageInfo(DefDatabase<DamageDef>.GetNamed("AcidBurn"),amount,.35f,-1,Caster));
-            }
-        }
+        DragonBody.Exhale(Caster,p,BreathPower,element,line,Resolve,BreathReach);
         return true;
     }
     bool GiftEnabled(string lineage,int sensitivity){
@@ -299,7 +289,7 @@ public sealed partial class OriginComp
         bool line=BreathReach==12;
         foreach(var aim in candidates){
             int count=candidates.Count(p=>DragonBody.InBreath(aim.Position-Caster.Position,p.Position-Caster.Position,line));
-            if(count>best){target=aim;best=count;}
+            if(count>best && DragonBody.Safe(Caster,aim.Position,BreathReach,line)){target=aim;best=count;}
         }
         return target!=null && UnleashBreath(target.Position);
     }

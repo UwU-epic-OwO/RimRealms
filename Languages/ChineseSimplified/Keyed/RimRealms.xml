@@ -263,7 +263,7 @@
   <RRText_After_retrieving_an_item_b9334e90b>用法师之手取回物品后，10秒内你下一个法术的初始豁免检定难度+2。</RRText_After_retrieving_an_item_b9334e90b>
   <RRText_Aid_99785ac4a>援助术</RRText_Aid_99785ac4a>
   <RRText_Aim_and_reload_ranged_5d5a7e30f>更快瞄准和装填远程武器。在五格内使用任意远程武器进行近距离攻击时，伤害提高 25%。</RRText_Aim_and_reload_ranged_5d5a7e30f>
-  <RRText_Aim_at_a_hostile_abcc9587a>点击任意方向，包括空地。{0} 格 {1} 内的可见敌人受到 {2}。需要攻击训练、完好的下颌和一个喷息囊。6 秒后充能。</RRText_Aim_at_a_hostile_abcc9587a>
+  <RRText_Aim_at_a_hostile_abcc9587a>点击任意方向，包括空地。{0} 格 {1} 内所有可见生物受到 {2}，包括友军。需要攻击训练、完好的下颌和一个喷息囊。6 秒后充能。</RRText_Aim_at_a_hostile_abcc9587a>
   <RRText_Aim_at_the_group_7fb52f3e5>瞄准敌人最多的群体。需要3 / 2 / 1个目标。</RRText_Aim_at_the_group_7fb52f3e5>
   <RRText_Aim_faster_and_take_a97ab1ed8>瞄准更快，受到的关联敌人直接伤害减少 25%。</RRText_Aim_faster_and_take_a97ab1ed8>
   <RRText_Aim_faster_and_take_69d3156b8>瞄准更快，受到的伤害更少。</RRText_Aim_faster_and_take_69d3156b8>
@@ -3719,7 +3719,7 @@
   <RRText_Use_all_Wild_Shape_13040184f>先使用所有荒野形态次数。</RRText_Use_all_Wild_Shape_13040184f>
   <RRText_Use_arcane_gate_2d5243669>使用奥术门</RRText_Use_arcane_gate_2d5243669>
   <RRText_Use_arcane_gate_no_9a0d39d02>使用奥术门（无路径）</RRText_Use_arcane_gate_no_9a0d39d02>
-  <RRText_Use_breath_against_the_adcfb6128>自动向范围内可见的敌人吐息，优先攻击骑手的目标。关闭后只手动吐息。</RRText_Use_breath_against_the_adcfb6128>
+  <RRText_Use_breath_against_the_adcfb6128>优先攻击骑手的目标，避开友军和中立生物。关闭后只手动吐息。</RRText_Use_breath_against_the_adcfb6128>
   <RRText_Use_in_close_combat_759fc9a29>在1.5 / 3 / 5格内的近战中使用。绝不自动打断专注。</RRText_Use_in_close_combat_759fc9a29>
   <RRText_Use_the_Reactions_tray_5fce5ccb5>使用反应托盘升起屏障或设置自动触发。</RRText_Use_the_Reactions_tray_5fce5ccb5>
   <RRText_Use_your_draconic_breath_6ad417569>在武技栏中使用你的龙息。</RRText_Use_your_draconic_breath_6ad417569>
@@ -4342,7 +4342,7 @@
   <RRText_50_speed_3s_7c78f24c6>减速50% · 3秒</RRText_50_speed_3s_7c78f24c6>
   <RRText_50_speed_6s_a10ae6321>减速50% · 6秒</RRText_50_speed_6s_a10ae6321>
   <RR_DragonDraft>守卫训练完成后可征召天穹龙，让它原地待命或执行指令。骑乘时请指挥骑手。</RR_DragonDraft>
-  <RR_ShapeBreath>可向任意方向瞄准。攻击 {0} 格内可见的敌人。风暴吐息沿直线释放，其他吐息呈锥形。所有形态共用 6 秒冷却时间。</RR_ShapeBreath>
+  <RR_ShapeBreath>可向任意方向瞄准。攻击 {0} 格内所有可见生物，包括友军。风暴吐息沿直线释放，其他吐息呈锥形。所有形态共用 6 秒冷却时间。</RR_ShapeBreath>
   <RR_Execution>0.9 秒后处决</RR_Execution>
   <RRText_GrantChoice0>法术掌握 I</RRText_GrantChoice0>
   <RRText_GrantChoice1>法术掌握 II</RRText_GrantChoice1>

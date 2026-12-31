@@ -146,7 +146,7 @@ public sealed partial class GameProbe
             d.manualOnly=true;
             dragon.mindState.enemyTarget=foe;
             d.CompTickInterval(40);
-            check(d.BreathBlock==null && !d.Fire(handler) && d.Fire(foe) && !d.Fire(foe),"Manual aim ignores allies and respects cooldown");
+            check(d.BreathBlock==null && !d.Fire(handler) && d.Fire(foe.Position) && !d.Fire(foe.Position),"Manual direction fires and respects cooldown");
             dragon.mindState.enemyTarget=null;
             if(foe.Spawned)foe.Destroy();
             foreach(float age in new[]{.5f,1.5f}){
@@ -186,7 +186,7 @@ public sealed partial class GameProbe
                 var injuries=victim.health.hediffSet.hediffs;
                 float before=injuries.OfType<Hediff_Injury>().Sum(h=>h.Severity);
                 int missing=injuries.OfType<Hediff_MissingPart>().Count();
-                DragonBody.Exhale(grown,victim,new[]{victim},24,comp.Element);
+                DragonBody.Exhale(grown,victim.Position,24,comp.Element);
                 check(i==3?victim.health.hediffSet.HasHediff(HediffDefOf.ToxicBuildup):
                     victim.Dead || injuries.OfType<Hediff_Injury>().Sum(h=>h.Severity)>before ||
                     injuries.OfType<Hediff_MissingPart>().Count()>missing,"Impact "+k.label);

@@ -11,12 +11,15 @@ public sealed partial class OriginComp
     internal void RideFight(Action<bool,string> check,Action<string> log){
         RideEdges(check,log);
         var map=Caster.Map;
-        var origin=GenRadial.RadialCellsAround(Caster.Position,45,false).First(c=>c.DistanceToSquared(Caster.Position)>144 &&
+        // A previous rider in the next cone correctly blocks automatic fire.
+        IntVec3 ClearLane()=>GenRadial.RadialCellsAround(Caster.Position,65,false).First(c=>c.DistanceToSquared(Caster.Position)>144 &&
+            !map.mapPawns.AllPawnsSpawned.Any(p=>p.Position.InHorDistOf(c,14)) &&
             Enumerable.Range(0,10).All(i=>{
                 var cell=c+IntVec3.East*i;
                 return cell.InBounds(map) && cell.Standable(map) && !cell.Roofed(map) && !cell.Fogged(map) &&
                     cell.GetEdifice(map)==null && cell.GetFirstPawn(map)==null && cell.GetCover(map)==null && !cell.ContainsStaticFire(map);
             }));
+        var origin=ClearLane();
         Pawn Spawn(PawnKindDef k,Faction faction,int offset,float age=6f){
             var p=PawnGenerator.GeneratePawn(new PawnGenerationRequest(k,faction,tile:map.Tile,forceGenerateNewPawn:true,
                 canGeneratePawnRelations:false,allowPregnant:false,fixedBiologicalAge:age));
@@ -73,8 +76,8 @@ public sealed partial class OriginComp
         float Damage(Pawn p)=>p.health.hediffSet.hediffs.Sum(h=>h is Hediff_Injury?h.Severity:
             h is Hediff_MissingPart && h.Part!=null?h.Part.def.GetMaxHealth(p):0f);
         var before=(Damage(target),Damage(rider),Damage(ally));
-        check(d.Fire(target) && (target.Dead || Damage(target)>before.Item1) && Damage(rider)==before.Item2 &&
-            Damage(ally)==before.Item3 && !d.Fire(target),"Mounted fire breath damages enemy, spares rider and ally, respects cooldown");
+        check(!d.Fire(target) && d.Fire(target.Position) && (target.Dead || Damage(target)>before.Item1) && Damage(rider)==before.Item2 &&
+            (ally.Dead || Damage(ally)>before.Item3) && !d.Fire(target.Position),"Mounted fire breath damages enemy, hits ally but spares rider, respects cooldown");
         if(target.Spawned)target.Destroy();
         mount.GetMethod("Dismount").Invoke(null,new object[]{rider,dragon,null,true,default(IntVec3),false,false});
         check(!DragonRiding.Riding(rider) && DragonRiding.Mount(rider)==null,"Dismount immediately removes rider controls");
@@ -94,7 +97,8 @@ public sealed partial class OriginComp
             if(SkywyrmComp.IsNative(animal))check(allowed,"Adult mount "+kind);
             animal.Destroy();
         }
-        var friend=Spawn(PawnKindDefOf.Colonist,Faction.OfPlayer,1,28);
+        origin=ClearLane();
+        var friend=Spawn(PawnKindDefOf.Colonist,Faction.OfPlayer,0,28);
         var body=friend.GetComp<OriginComp>();
         check(body.StartForm("truePoly",SkywyrmComp.Race,rider,30) && body.HasForm && !Eligible(friend),
             "A dragon-shaped colonist is not a mount");
@@ -125,9 +129,10 @@ public sealed partial class OriginComp
         var enemy=Spawn(PawnKindDefOf.Pirate,Faction.OfPirates,5,30);
         enemy.apparel.DestroyAll();
         float damage=Damage(enemy);
-        check(!comp.Wings && comp.Fire(enemy) && (enemy.Dead || Damage(enemy)>damage),"Grounded storm dragon hits with lightning");
+        check(!comp.Wings && comp.Fire(enemy.Position) && (enemy.Dead || Damage(enemy)>damage),"Grounded storm dragon hits with lightning");
         Eligible(storm);
         if(enemy.Spawned)enemy.Destroy();
+        storm.Destroy();
         var green=Train(SkywyrmComp.Venom);
         var venom=green.GetComp<SkywyrmComp>();
         var hero=friend.GetComp<OriginComp>();
@@ -150,6 +155,7 @@ public sealed partial class OriginComp
             "Delegated rider shares a target with automatic breath");
         hero.SetDelegate(0);
         if(threat.Spawned)threat.Destroy();
+        origin=ClearLane();
         var frost=Train(SkywyrmComp.Frost);
         var ice=frost.GetComp<SkywyrmComp>();
         var knight=Spawn(PawnKindDefOf.Colonist,Faction.OfPlayer,0,25);

@@ -9,17 +9,19 @@ namespace RimDND;
 // A sustained, target-independent estimate. No simulated hits or random rolls in UI.
 internal readonly struct CombatReadout
 {
-    internal readonly string title,details;
+    internal readonly string title,details,penetration;
     internal readonly float dps,damage,interval,accuracy;
-    CombatReadout(string title,string details,float damage,float interval,float accuracy){
+    CombatReadout(string title,string details,float damage,float interval,float accuracy,string penetration){
+        this.penetration=penetration;
         this.title=title;this.details=details;this.damage=damage;this.interval=interval;this.accuracy=accuracy;
         dps=interval>0?damage*accuracy/interval:0;
     }
     static string N(float n)=>n.ToString("0.##");
+    static string Pair(float s,float b)=>N(s)+" mm / "+N(b)+" MPa";
     internal static CombatReadout Melee(Pawn p,bool detail=true){
         if(p?.meleeVerbs==null)return default;
         var verbs=p.meleeVerbs.GetUpdatedAvailableVerbsList(false);
-        float weight=0,total=0,ticks=0;
+        float weight=0,total=0,ticks=0,sharp=0,blunt=0,ceWeight=0;
         var report=detail?new StringBuilder():null;
         var lines=detail?new List<string>():null;
         string previous=null;
@@ -34,6 +36,10 @@ internal readonly struct CombatReadout
             float amount=props.AdjustedMeleeDamageAmount(v,p);
             int delay=props.AdjustedCooldownTicks(v,p);
             total+=amount*w;ticks+=delay*w;weight+=w;
+            if(WeaponBonuses.NativeArmor)sharp+=props.AdjustedArmorPenetration(v,p)*w;
+            else if(ExtendedCombat.TryPenetration(v,out float s,out float b)){
+                sharp+=s*w;blunt+=b*w;ceWeight+=w;
+            }
             if(!detail)continue;
             lines.Clear();
             var hit=WeaponBonuses.Strike(p,v,lines);
@@ -56,7 +62,8 @@ internal readonly struct CombatReadout
         string text=detail?"RR_DpsMath".Translate(N(avg),chance.ToString("0.#%"),seconds.ToString("0.000"),(avg*chance/seconds).ToString("0.00"))
             +"\n"+report+"\n"+"RR_DpsScope".Translate():null;
         if(detail && MonsterProfile.For(p.def)!=null)text+="\n"+"RR_PrimaryOnly".Translate();
-        return new CombatReadout("RR_WielderDps".Translate(),text,avg,seconds,chance);
+        return new CombatReadout("RR_WielderDps".Translate(),text,avg,seconds,chance,
+            WeaponBonuses.NativeArmor?(sharp/weight).ToString("0.#%"):ceWeight>0?Pair(sharp/ceWeight,blunt/ceWeight):"—");
     }
     internal static CombatReadout Ranged(Pawn p,ThingWithComps w){
         var v=w?.TryGetComp<CompEquippable>()?.PrimaryVerb;
@@ -74,10 +81,13 @@ internal readonly struct CombatReadout
         float per=Math.Max(1,basis+(attr+rune)*power)*(1+tune);
         string text=ammo.LabelCap+"\n"+"RR_RangedMath".Translate(N(power>0?basis/power:basis),WeaponBonuses.Signed(attr),WeaponBonuses.Signed(rune),N(power*(1+tune)),N(per))+
             "\n"+"RR_RangedCycle".Translate(shots,pellets,N(seconds))+"\n"+"RR_RangedScope".Translate();
+        string ap;
         if(WeaponBonuses.NativeArmor){
             float pen=WeaponBonuses.ShotPen(p,w.def,ammo);
-            text+="\n"+WeaponBonuses.PenLine(proj.GetArmorPenetration(w)+pen,pen);
-        }
-        return new CombatReadout("RR_RangedDps".Translate(),text,per*shots*pellets,seconds,1);
+            float totalPen=proj.GetArmorPenetration(w)+pen;
+            ap=totalPen.ToString("0.#%");
+            text+="\n"+WeaponBonuses.PenLine(totalPen,pen);
+        }else ap=ExtendedCombat.TryPenetration(proj,out float s,out float b)?Pair(s,b):"—";
+        return new CombatReadout("RR_RangedDps".Translate(),text,per*shots*pellets,seconds,1,ap);
     }
 }

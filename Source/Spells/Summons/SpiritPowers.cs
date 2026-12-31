@@ -64,8 +64,10 @@ public sealed partial class SummonedPawn
                 }
                 return;
             }
+            var aim=foes.FirstOrDefault(p=>p.Position!=from && DragonBody.Safe(this,p.Position,9,false));
+            if(aim==null)return;
             SpendGift(360);
-            DragonBody.Exhale(this,foes[0],foes,24);
+            DragonBody.Exhale(this,aim.Position,24);
             return;
         }
         if(champion || Aspect!="celestial" || !CanUseGift || (nextScan-=delta)>0)return;

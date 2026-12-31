@@ -25,8 +25,7 @@ public sealed partial class OriginComp
         wyrmReady=PowerTick+360;
         Caster.rotationTracker.FaceTarget(target);
         Caster.stances.SetStance(new Stance_Cooldown(42,target,null));
-        var targets=Caster.Map.mapPawns.AllPawnsSpawned.Where(ShapeBreathTarget).ToArray();
-        DragonBody.Exhale(Caster,target,targets,24,ShapeElement,reach:ShapeRange);
+        DragonBody.Exhale(Caster,target,24,ShapeElement,reach:ShapeRange);
         return true;
     }
     string ShapeBreathName=>BreathLabel(ShapeElement);

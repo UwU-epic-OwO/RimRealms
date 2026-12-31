@@ -150,11 +150,11 @@ public sealed partial class GuildLedger : GameComponent
         Scribe_Collections.Look(ref targets,"rrFieldTargets",LookMode.Reference);
         if(Scribe.mode==LoadSaveMode.PostLoadInit)targets??=new();
         ExposeDiplomacy();
+        Scribe_Values.Look(ref stage,"guildStage");
         ExposeDepths();
         ExposeRepeats();
         ExposeSignal();
         ExposeArchive();
-        Scribe_Values.Look(ref stage,"guildStage");
         Scribe_Values.Look(ref badgeRoll,"rrBadgeRoll",-1);
         Scribe_Values.Look(ref badgeReward,"rrBadgeReward");
         Scribe_Values.Look(ref firstPromotionPaid,"rrFirstPromotionPaid");

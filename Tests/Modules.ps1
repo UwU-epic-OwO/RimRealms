@@ -66,11 +66,12 @@ foreach($pack in 'Biotech/Ancestries','Bestiary'){
         }
         foreach($def in $defs.SelectNodes('/Defs/*[defName]')){
             $prefix=$def.LocalName+'.'+$def.defName+'.'
-            foreach($node in $def.SelectNodes('label|description|descriptionShort|arrivedLetter|letterLabel|letterText|questDescriptionRules/rulesStrings|.//customLabel')){
+            foreach($node in $def.SelectNodes('label|description|descriptionShort|arrivedLetter|letterLabel|letterText|tools/li/label|questDescriptionRules/rulesStrings|.//customLabel')){
                 $parts=@()
                 for($current=$node;$current -ne $def;$current=$current.ParentNode){
                     $name=$current.LocalName
-                    if($name -eq 'li'){$name=[string]([array]::IndexOf(@($current.ParentNode.SelectNodes('li')),$current))}
+                    if($name -eq 'li' -and $current.ParentNode.LocalName -eq 'tools'){$name=$current.label.Replace(' ','_')}
+                    elseif($name -eq 'li'){$name=[string]([array]::IndexOf(@($current.ParentNode.SelectNodes('li')),$current))}
                     $parts=@($name)+$parts
                 }
                 $key=$prefix+($parts -join '.')

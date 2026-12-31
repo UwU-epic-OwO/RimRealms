@@ -5,6 +5,41 @@ using Verse;
 namespace RimDND;
 public sealed partial class OriginComp
 {
+    static readonly string[] PracticeSpells={"friendship","animals","messenger","awaken","beastSense"};
+    internal void CheckAnimalPractice(Action<bool,string> check){
+        foreach(var id in PracticeSpells){
+            string problem=CastProblem(id,Pages[SpellLists.Index(id)].rank);
+            check(Prepared(id) && problem==null,"Ready "+id+" "+problem);
+        }
+    }
+    internal Pawn AnimalPlay(Action<bool,string> check,Action<string> log){
+        var map=Caster.Map;
+        var spot=GenRadial.RadialCellsAround(Caster.Position,45,false).First(c=>
+            c.DistanceToSquared(Caster.Position)>100 && GenRadial.RadialCellsAround(c,4,true).All(x=>
+            x.InBounds(map) && x.Standable(map) && !x.Fogged(map) && !x.Roofed(map) && x.GetEdifice(map)==null &&
+            x.GetFirstPawn(map)==null && !x.ContainsStaticFire(map)));
+        var hero=GuildCompany.Spawn(map,spot,GuildCompany.Register(),PathClass.Druid,11,false);
+        hero.SetFaction(Faction.OfPlayer);
+        var c=hero.GetComp<OriginComp>();
+        hero.drafter.Drafted=true;
+        c.StockTestMetal(ThingDefOf.Gold,200);
+        c.ProbeLoadout(PracticeSpells);
+        void Animal(string id,IntVec3 offset,bool wild){
+            var p=PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDef.Named(id),wild?null:Faction.OfPlayer,
+                tile:map.Tile,forceGenerateNewPawn:true,fixedBiologicalAge:4,allowPregnant:false));
+            GenSpawn.Spawn(p,spot+offset,map);
+            check(CanAsk(hero,p) && c.ManualTarget("friendship",p)==wild && (wild || c.AnimalTarget("awaken",p)),id+" wild="+wild);
+        }
+        Animal("Muffalo",IntVec3.North*3,true);
+        Animal("Alpaca",IntVec3.West*3,true);
+        Animal("Alpaca",IntVec3.East*3,true);
+        Animal("Wolf_Timber",IntVec3.South*3,false);
+        log("Druid "+hero.LabelShort+" at "+spot);
+        CameraJumper.TryJumpAndSelect(hero);
+        Find.CameraDriver.SetRootPosAndSize(hero.DrawPos,12f);
+        return hero;
+    }
+
     internal void ProbeAnimals(Action<bool,string> check){
         foreach(var page in AnimalPages){
             int i=DivineIndex(page.id);

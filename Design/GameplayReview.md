@@ -252,3 +252,9 @@ Run badge recovery on an unclassed colony. The CE armor fixture already has a le
 A Draft toggle can succeed while the animal immediately drops every move order. Keep queued jobs ahead of JobGiver_Orders. Invoke the actual right-click move option, check arrival and Wait_Combat, then reload the drafted save. Never expose a second command path on a ridden mount. A Giddy-Up ranger with no attack job and a wandering trained animal both need coverage.
 
 Draw map targeting previews from onUpdateAction. A breath uses the mouse direction and the damage footprint stops at its own range, even if the selected tile is farther away. Check an empty tile beyond range, the source cell, friendly fire and line of sight. For animal spells test both the pawn and the tile it occupies before and after taming. Retain Beast restrictions and test a wild animal that is awake, calm, tamable and in sight.
+
+### Shared attacks and saved travel choices
+
+- Put a tame muffalo between a mounted dragon and a pirate. Automatic breath must hold without spending recovery. Aim manually through both, check the red warning, both injuries, rider safety and cooldown. Move the next positive control to a clear lane. A previous rider or a wandering animal can block the next attack.
+- Inspect resolved tool labels after Chinese loading, including inherited tools on elemental skywyrms and the spirit wolf. Identical relative paths in two load folders let the later file hide the first. Run Modules.ps1 and the animal practice probe.
+- Load a ledger with no travel choice, then save a deliberate caravan choice and reload. Missing false on a 0.6.2 active caravan must preserve its route. Read the quest stage before choosing the fallback and write explicit false even while idle.

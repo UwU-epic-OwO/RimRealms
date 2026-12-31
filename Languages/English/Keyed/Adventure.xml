@@ -135,6 +135,10 @@
   <RR_ClassDamage>Melee damage per hit</RR_ClassDamage>
   <RR_WielderDps>Wielder melee DPS</RR_WielderDps>
   <RR_RangedDps>Ranged DPS · all hits</RR_RangedDps>
+  <RR_MeleePenValue>Melee AP   {0}</RR_MeleePenValue>
+  <RR_RangedPenValue>Ranged AP   {0}</RR_RangedPenValue>
+  <RR_SpeciesScore>Species {0}   /   Individual {1}</RR_SpeciesScore>
+  <RR_BonusPen>{0} AP</RR_BonusPen>
   <RR_DpsBar>Melee DPS   {0}</RR_DpsBar>
   <RR_DpsGun>Ranged (all hits)   {0}</RR_DpsGun>
   <RR_DpsSwing>Hit {0}   ·   {1} s / attack</RR_DpsSwing>

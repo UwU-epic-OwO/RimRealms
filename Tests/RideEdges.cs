@@ -71,17 +71,30 @@ public sealed partial class OriginComp
         var tiles=(TargetingParameters)HarmonyLib.AccessTools.Field(typeof(Targeter),"targetParams").GetValue(aim);
         check(tiles.CanTarget(new TargetInfo(start+IntVec3.East*12,map)) && !tiles.CanTarget(new TargetInfo(dest,map)),
             "Direction accepts empty ground and rejects the source");
+        var ally=Spawn(PawnKindDef.Named("Muffalo"),Faction.OfPlayer,dest+IntVec3.East*2,5);
+        var hostile=Spawn(PawnKindDefOf.Pirate,Faction.OfPirates,dest+IntVec3.East*5,28);
+        check(!d.Fire(hostile) && d.BreathBlock==null,"Automatic breath holds for friendly in cone");
+        float Wounds()=>ally.health.hediffSet.hediffs.OfType<Hediff_Injury>().Sum(h=>h.Severity);
+        float before=Wounds();
         click(start+IntVec3.East*12);
+        check(ally.Dead || Wounds()>before,"Manual breath can injure friendly in cone");
+        if(ally.Spawned)ally.Destroy();
+        if(hostile.Spawned)hostile.Destroy();
         aim.StopTargeting();
         check(d.BreathBlock!=null,"Empty tile beyond reach sets direction");
         Draft();
         Tick(370);
         check(!p.Drafted && d.BreathBlock==null,"Undraft and recharge");
-        var enemy=Spawn(PawnKindDefOf.Pirate,Faction.OfPirates,p.Position+IntVec3.East*3,27);
+        // During recharge animals roam. Pick an unobstructed lane for the positive control.
+        var open=GenRadial.RadialCellsAround(p.Position,4,false).First(x=>x.InBounds(map) &&
+            x.DistanceToSquared(p.Position)>=9 && x.Standable(map) && x.GetFirstPawn(map)==null &&
+            GenSight.LineOfSight(p.Position,x,map,true) && DragonBody.Safe(p,x,9,false));
+        var enemy=Spawn(PawnKindDefOf.Pirate,Faction.OfPirates,open,27);
+        check(MonsterCombat.VisibleEnemy(p,enemy,9),"Clear hostile target after recharge");
         enemy.stances.stunner.StunFor(300,p);
         p.mindState.enemyTarget=null;
         Tick(32);
-        log($"Idle defense {p.CurJobDef} breath {d.BreathBlock}");
+        log($"Idle defense {p.CurJobDef} breath {d.BreathBlock} safe {DragonBody.Safe(p,open,9,false)} from {p.Position} to {open}");
         check(d.BreathBlock!=null,"Auto breath independently finds nearby attacker");
         if(enemy.Spawned)enemy.Destroy();
         p.Destroy();

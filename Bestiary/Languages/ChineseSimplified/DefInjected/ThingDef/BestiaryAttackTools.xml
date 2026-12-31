@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RimRealms_Owlbear.tools.beak.label>喙</RimRealms_Owlbear.tools.beak.label>
+  <RimRealms_Owlbear.tools.left_claw.label>左爪</RimRealms_Owlbear.tools.left_claw.label>
+  <RimRealms_Owlbear.tools.right_claw.label>右爪</RimRealms_Owlbear.tools.right_claw.label>
+  <RimRealms_Owlbear.tools.head.label>头部</RimRealms_Owlbear.tools.head.label>
+  <RimRealms_WinterWolf.tools.fangs.label>尖牙</RimRealms_WinterWolf.tools.fangs.label>
+  <RimRealms_WinterWolf.tools.left_claw.label>左爪</RimRealms_WinterWolf.tools.left_claw.label>
+  <RimRealms_WinterWolf.tools.right_claw.label>右爪</RimRealms_WinterWolf.tools.right_claw.label>
+  <RimRealms_WinterWolf.tools.head.label>头部</RimRealms_WinterWolf.tools.head.label>
+  <RimRealms_Basilisk.tools.fangs.label>尖牙</RimRealms_Basilisk.tools.fangs.label>
+  <RimRealms_Basilisk.tools.left_claw.label>左爪</RimRealms_Basilisk.tools.left_claw.label>
+  <RimRealms_Basilisk.tools.right_claw.label>右爪</RimRealms_Basilisk.tools.right_claw.label>
+  <RimRealms_Basilisk.tools.head.label>头部</RimRealms_Basilisk.tools.head.label>
+  <RimRealms_Troll.tools.bite.label>撕咬</RimRealms_Troll.tools.bite.label>
+  <RimRealms_Troll.tools.claw.label>利爪</RimRealms_Troll.tools.claw.label>
+  <RimRealms_Troll.tools.body.label>躯干</RimRealms_Troll.tools.body.label>
+  <RimRealms_Hydra.tools.bite.label>撕咬</RimRealms_Hydra.tools.bite.label>
+  <RimRealms_Hydra.tools.body.label>躯干</RimRealms_Hydra.tools.body.label>
+  <RimRealms_Mimic.tools.bite.label>撕咬</RimRealms_Mimic.tools.bite.label>
+  <RimRealms_Mimic.tools.left_lash.label>左触须</RimRealms_Mimic.tools.left_lash.label>
+  <RimRealms_Mimic.tools.right_lash.label>右触须</RimRealms_Mimic.tools.right_lash.label>
+  <RimRealms_Mimic.tools.body.label>躯干</RimRealms_Mimic.tools.body.label>
+  <RimRealms_GelatinousCube.tools.body_slam.label>撞击</RimRealms_GelatinousCube.tools.body_slam.label>
+  <RimRealms_GelatinousCube.tools.left_lash.label>左触须</RimRealms_GelatinousCube.tools.left_lash.label>
+  <RimRealms_GelatinousCube.tools.right_lash.label>右触须</RimRealms_GelatinousCube.tools.right_lash.label>
+  <RimRealms_GelatinousCube.tools.body.label>躯干</RimRealms_GelatinousCube.tools.body.label>
+  <RimRealms_DisplacerBeast.tools.bite.label>撕咬</RimRealms_DisplacerBeast.tools.bite.label>
+  <RimRealms_DisplacerBeast.tools.left_lash.label>左触须</RimRealms_DisplacerBeast.tools.left_lash.label>
+  <RimRealms_DisplacerBeast.tools.right_lash.label>右触须</RimRealms_DisplacerBeast.tools.right_lash.label>
+  <RimRealms_DisplacerBeast.tools.body.label>躯干</RimRealms_DisplacerBeast.tools.body.label>
+</LanguageData>

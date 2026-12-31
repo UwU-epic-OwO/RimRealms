@@ -9,11 +9,13 @@ namespace RimDND;
 
 public sealed partial class GuildLedger
 {
-    internal bool portalMode;
+    internal bool portalMode=true;
     internal GuildStair missionGate,exploreGate;
     internal bool HasLead=>delve?.Spawned==true || exploreGate?.Spawned==true;
     void ExposeGates(){
-        Scribe_Values.Look(ref portalMode,"rrPortalMode");
+        // A 0.6.2 caravan offer or active contract can omit its false flag.
+        bool idle=stage is GuildStage.Waiting or GuildStage.Failed or GuildStage.Paid;
+        Scribe_Values.Look(ref portalMode,"rrPortalMode",idle,forceSave:true);
         Scribe_References.Look(ref missionGate,"rrMissionGate");
         Scribe_References.Look(ref exploreGate,"rrExploreGate");
     }
