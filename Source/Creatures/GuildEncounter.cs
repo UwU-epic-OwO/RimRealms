@@ -21,6 +21,7 @@ public sealed class GuildEncounter : SitePartWorker
         Populate(map,g,cells,g.site.Faction??Faction.OfAncientsHostile);
     }
     internal static void Populate(Map map,GuildLedger g,List<IntVec3> cells,Faction faction){
+        if(g.Field(g.job)){g.StartField(map,faction);return;}
         if(GuildLedger.NewJob(g.job)){g.StartRepeat(map,faction);return;}
         if(g.job==GuildJob.Warg){Pack(map,g,cells);return;}
         if(g.job==GuildJob.Sabotage){Depots(map,g,cells,faction);return;}
@@ -148,10 +149,10 @@ public sealed class GuildStore : Building
         // Despawning a map or losing a reference on load must never count as a kill.
         var g=Spawned && mode==DestroyMode.KillFinalize?GuildLedger.CurrentLedger:null;
         base.Destroy(mode);
-        if(g?.job!=GuildJob.Sabotage || g.stage!=GuildStage.Assault)return;
+        if(g?.Demolition!=true || g.stage!=GuildStage.Assault)return;
         if(g.storeA==this){g.storeA=null;g.storesBroken|=1;}
         else if(g.storeB==this){g.storeB=null;g.storesBroken|=2;}
         else return;
-        Messages.Message(g.StoreProgress,MessageTypeDefOf.PositiveEvent);
+        Messages.Message(g.job==GuildJob.Sabotage?g.StoreProgress:g.TargetProgress,MessageTypeDefOf.PositiveEvent);
     }
 }

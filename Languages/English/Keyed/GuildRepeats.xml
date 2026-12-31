@@ -4,9 +4,8 @@
   <RR_Group0>One arcane component</RR_Group0>
   <RR_Group1>Two arcane components</RR_Group1>
   <RR_Group2>Choose a finished item</RR_Group2>
-  <RR_RepeatsReady>Repeatable · 4 jobs</RR_RepeatsReady>
   <RR_GroupWait>Ready in {0}</RR_GroupWait>
-  <RR_PostingWait>Suggested jobs appear first. All four share a wait of {0} after payment.</RR_PostingWait>
+  <RR_PostingWait>Suggested jobs appear first. Jobs in this group share a wait of {0} after payment.</RR_PostingWait>
   <RR_PinnedPayout>Reward</RR_PinnedPayout>
   <RR_RetryJob>Retry</RR_RetryJob>
   <RR_CollectGoods>Your party is home. Collect the promised item beside this board.</RR_CollectGoods>

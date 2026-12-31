@@ -25,10 +25,10 @@ internal sealed partial class GuildBoard
         float col=(r.width-6)/2;
         foreach(var k in g.ByPreference(group)){
             var b=new Rect(r.x+i%2*(col+6),r.y+i/2*43,col,40);
-            string name=GuildLedger.JobTitle(k);
+            string name=g.JobTitle(k);
             if(g.Retry(k))name=T("RR_RetryJob")+" · "+name;
             if(Control(b,name,selected==k))SelectJob(g,k);
-            TooltipHandler.TipRegion(b,GuildLedger.Brief(k,Level(k)));
+            TooltipHandler.TipRegion(b,g.Brief(k,Level(k)));
             i++;
         }
     }

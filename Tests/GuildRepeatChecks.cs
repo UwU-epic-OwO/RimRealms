@@ -34,7 +34,7 @@ internal static class GuildRepeatChecks
                     GuildLedger.Groups[0].All(k=>g.MaterialCount(k)==1) &&
                     GuildLedger.Groups[1].All(k=>g.MaterialCount(k)==2) &&
                     g.PayFor(GuildJob.Fallen,20)==1575,"Scaled silver on all twelve jobs without changing named pay or goods");
-                check(GuildLedger.Groups[0].All(g.CanTake) && !g.CanTake(GuildJob.Salvage) && !g.CanTake(GuildJob.Siege),"Initial gates");
+                check(g.ByPreference(0).All(g.CanTake) && GuildLedger.Groups.SelectMany(row=>row).Where(GuildLedger.Retired).All(k=>!g.CanTake(k)) && !g.CanTake(GuildJob.Salvage) && !g.CanTake(GuildJob.Siege),"Initial gates");
                 check(g.MaterialCount(GuildJob.Warg)==2 && g.MaterialCount(GuildJob.Archive)==3 &&
                     g.Rewards(GuildJob.Ash,false).SequenceEqual(new[]{"RR_Ward","RR_RuneFlameTongue","RR_RunePlusTwo"}),"Industry and named promises");
                 foreach(var k in GuildLedger.Jobs.Where(k=>k!=GuildJob.Bounty)){g.job=k;g.Close(false);}
@@ -48,7 +48,7 @@ internal static class GuildRepeatChecks
                     check(g.SelectOffer(home,key),"Day "+day[i]+" "+key);
                     if(i<3)g.level=20;
                     foreach(var row in GuildLedger.Groups)
-                        check(row.Count(g.Suggested)==2 && row.Select(g.CanTake).Distinct().Count()==1,"Two suggestions and one shared availability");
+                        check(row.Count(g.Suggested)==2 && row.Where(k=>!GuildLedger.Retired(k)).Select(g.CanTake).Distinct().Count()==1,"Two suggestions and one shared availability");
                     string id=group<2?GuildLedger.Part:i==2?"RR_RuneFlameTongue":"RR_RuneFrostBrand";
                     if(group==2){
                         foreach(var target in GuildLedger.CommissionItems)
@@ -96,7 +96,7 @@ internal static class GuildRepeatChecks
             Find.TickManager.DebugSetTicksGame(Find.TickManager.TicksGame+60000);
             g.Open(home);
             check(g.PayFor(GuildJob.Salvage,20)==787,"Fresh board adds silver to two components");
-            check(old.All(k=>!g.Suggested(k)),"Unused cycle rotates all suggestions");
+            check(GuildLedger.Groups.All(row=>row.Count(k=>g.Suggested(k) && old.Contains(k))<=1 && row.Where(g.Suggested).All(k=>!GuildLedger.Retired(k))),"Each three-job row rotates in the unused choice");
             foreach(var item in GuildLedger.CommissionItems){
                 Find.TickManager.DebugSetTicksGame(GuildLedger.Now+7*60000);
                 g.Refresh();

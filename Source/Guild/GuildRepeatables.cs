@@ -27,7 +27,7 @@ public sealed partial class GuildLedger
     };
     internal static bool NewJob(GuildJob key)=>key is >=GuildJob.Survey and <=GuildJob.Seal;
     internal static bool Relief(GuildJob key)=>key is GuildJob.RescuePorters or GuildJob.Stores or GuildJob.Fold or GuildJob.Crossing or GuildJob.Siege;
-    internal static string JobTitle(GuildJob key)=>(key==GuildJob.Seal?"RR_SealJob":"RR_"+key).Translate();
+    internal string JobTitle(GuildJob key)=>Quiet(key)?("RR_Quiet"+key).Translate():Field(key)?("RR_Field"+key).Translate():(key==GuildJob.Seal?"RR_SealJob":"RR_"+key).Translate();
     internal bool Expanded {get;private set;}
     internal bool Alternate=>alternate;
     bool alternate;
@@ -44,7 +44,7 @@ public sealed partial class GuildLedger
     internal bool Retry(GuildJob key)=>failedJob==(int)key;
     internal bool Suggested(GuildJob key)=>pair.Contains((int)key);
     internal GuildJob FirstChoice(int group)=>(GuildJob)pair[2*group];
-    internal IEnumerable<GuildJob> ByPreference(int group)=>Groups[group]
+    internal IEnumerable<GuildJob> ByPreference(int group)=>Groups[group].Where(k=>!fieldOrders || !Retired(k))
         .OrderBy(k=>Suggested(k)?pair.IndexOf((int)k):Retry(k)?10:11);
     static void EnsureSize(ref List<int> list,int n){
         list??=new();
@@ -65,8 +65,8 @@ public sealed partial class GuildLedger
         var previous=pair;
         pair=new();
         foreach(var row in Groups){
-            var choices=row.Where(k=>!expired || !previous.Contains((int)k))
-                .OrderBy(k=>lastTaken[(int)k]).ThenBy(k=>lastShown[(int)k]).ThenBy(k=>k).ToArray();
+            var choices=row.Where(k=>!fieldOrders || !Retired(k))
+                .OrderBy(k=>expired && previous.Contains((int)k)).ThenBy(k=>lastTaken[(int)k]).ThenBy(k=>lastShown[(int)k]).ThenBy(k=>k).ToArray();
             var first=choices[0];
             var second=choices.Skip(1).OrderBy(k=>lastShown[(int)k]).First();
             pair.Add((int)first);
@@ -110,6 +110,7 @@ public sealed partial class GuildLedger
     internal bool NextRoute(GuildJob key)=>Expanded && (int)key<runs.Count && (runs[(int)key]&1)!=0;
     internal string RouteHint(GuildJob key){
         bool alt=stage==GuildStage.Offered?NextRoute(key):Alternate;
+        if(Field(key))return ("RR_FindMap"+PlanFor(key,alt)).Translate();
         return Relief(key)?("RR_FindMap"+PlanFor(key,alt)).Translate()+" · "+GuildRelief.RouteHint(key,alt):
             GuildErrand.RouteHint(key,alt);
     }
@@ -128,7 +129,7 @@ public sealed partial class GuildLedger
         if(Relief(job))StartRelief(map,faction);
         else StartErrand(map,faction);
     }
-    internal string RepeatProgress=>Relief(job)?ReliefProgress:ErrandProgress;
+    internal string RepeatProgress=>Field(job)?TargetProgress:Relief(job)?ReliefProgress:ErrandProgress;
     internal static string Payment(int silver,int standing)=>silver>0?
         "RR_ContractPay".Translate(silver,standing):"RR_OnlyStanding".Translate(standing);
 }

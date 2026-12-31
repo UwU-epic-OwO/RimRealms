@@ -21,4 +21,67 @@
     </building>
     <statBases><MaxHitPoints>150</MaxHitPoints><Flammability>0.5</Flammability></statBases>
   </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RR_FieldSiege</defName>
+    <label>bolt thrower</label>
+    <description>Destroy both bolt throwers.</description>
+    <thingClass>RimDND.GuildStore</thingClass>
+    <graphicData>
+      <texPath>Things/Guild/BoltThrower</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(255,120,90)</color>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <rotatable>false</rotatable>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.5</fillPercent>
+    <building>
+      <deconstructible>false</deconstructible>
+      <claimable>false</claimable>
+      <draftAttackNonDeconstructable>true</draftAttackNonDeconstructable>
+    </building>
+    <statBases><MaxHitPoints>150</MaxHitPoints><Flammability>0.5</Flammability></statBases>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RR_FieldRoadblock</defName>
+    <label>rockfall</label>
+    <description>Break through either rockfall.</description>
+    <thingClass>RimDND.GuildStore</thingClass>
+    <graphicData>
+      <texPath>Things/Guild/Errands/Rockfall</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(255,120,90)</color>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <rotatable>false</rotatable>
+    <passability>Impassable</passability>
+    <fillPercent>0.5</fillPercent>
+    <building>
+      <deconstructible>false</deconstructible>
+      <claimable>false</claimable>
+      <draftAttackNonDeconstructable>true</draftAttackNonDeconstructable>
+    </building>
+    <statBases><MaxHitPoints>150</MaxHitPoints><Flammability>0.5</Flammability></statBases>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RR_FieldSeal</defName>
+    <label>cursed altar</label>
+    <description>Destroy the altar in the north hall.</description>
+    <thingClass>RimDND.GuildStore</thingClass>
+    <graphicData>
+      <texPath>Things/Guild/Seal</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(255,120,90)</color>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <rotatable>false</rotatable>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.5</fillPercent>
+    <building>
+      <deconstructible>false</deconstructible>
+      <claimable>false</claimable>
+      <draftAttackNonDeconstructable>true</draftAttackNonDeconstructable>
+    </building>
+    <statBases><MaxHitPoints>150</MaxHitPoints><Flammability>0.5</Flammability></statBases>
+  </ThingDef>
 </Defs>

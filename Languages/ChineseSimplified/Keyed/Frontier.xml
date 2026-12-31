@@ -7,54 +7,61 @@
   <RRHelp_GearNative>只选用游戏本体和官方扩展的装备及材料。保留其他模组生成的原有物品。</RRHelp_GearNative>
   <RR_FrontierJobs>开放边境远征</RR_FrontierJobs>
   <RRHelp_FrontierJobs>在公会告示板上分别提供入门与高阶委托。已接委托不受影响。和平模式下仅提供没有敌人的救援和勘测任务。</RRHelp_FrontierJobs>
-  <RR_FrontierRules>通过公会传送门进入，可撤退再返回。18天内完成委托并让至少一名幸存者回家。救援还须带回斥候。</RR_FrontierRules>
+  <RR_FrontierRules>通过公会传送门进入，可撤退再返回。18 天内完成目标，至少一名获胜时在场的队员须活着回家。</RR_FrontierRules>
   <RR_FrontierQuiet>和平远征 · 无守卫或陷阱</RR_FrontierQuiet>
   <RR_FrontierRelations>远征在独立地图进行。与守卫交战不会降低中立或友好派系的好感。</RR_FrontierRelations>
   <RR_FrontierEnemy>守军来自已与你敌对的{0}。</RR_FrontierEnemy>
   <RR_FrontierLocal>守卫是当地武装。击败他们不会降低中立或友好派系的好感。</RR_FrontierLocal>
-  <RR_FrontierMediator>击败当地军阀，或请{0}的使者调停。</RR_FrontierMediator>
-  <RR_FrontierThreat>等级 {0} · 守卫 {1} 名 · 最多增援 {2} 名\n按接取时家园中可战斗的成年自由殖民者、随身装备和最高三人的职业等级估算。</RR_FrontierThreat>
-  <RR_FrontierClock>剩余时间  {0}</RR_FrontierClock>
-  <RR_FrontierAlarm>警钟响了！10秒内解除警报可阻止一名援兵。</RR_FrontierAlarm>
+  <RR_FrontierThreat>敌人共 {0} 名</RR_FrontierThreat>
   <RR_FrontierDone>已完成  {0}</RR_FrontierDone>
-  <RR_Warrens>地精洞窟</RR_Warrens>
-  <RR_WarrensTerms>等级 {0}。失踪斥候被关在深处的牢房。右键入口附近的标记进行谈判，也可从书桌偷取钥匙、施放敲击术或打破牢门。\n\n释放囚犯并将斥候带回家。若有守卫，进入岗哨或开启牢门前先解除警报。谈判可避开警报。</RR_WarrensTerms>
-  <RR_GoblinTrick>窃取狱卒钥匙和打开边境藏箱的耗时减半。</RR_GoblinTrick>
+  <RR_Warrens>地精巢穴</RR_Warrens>
+  <RR_WarrensTerms>等级 {0}。头目盘踞在北厅。\n\n击倒或杀死地精头目。可选奖励：回家前打破牢门并释放囚犯，额外获得 5 点声望和好感度。</RR_WarrensTerms>
+  <RR_GoblinTrick>打开边境藏箱的耗时减半。</RR_GoblinTrick>
   <RR_KoboldTrick>改接矿井陷阱和抄录勘测记录的耗时减半。</RR_KoboldTrick>
   <RR_FrontierWork>远征时选中此人并右键点击目标。显示的时间已计入血脉加成。</RR_FrontierWork>
-  <RR_WarrensRace>高阶 · 营救竞赛</RR_WarrensRace>
-  <RR_Mine>狗头人矿井</RR_Mine>
-  <RR_MineCollapse>高阶 · 矿井坍塌</RR_MineCollapse>
-  <RR_Stronghold>兽人要塞</RR_Stronghold>
+  <RR_WarrensRace>高阶 · 绿皮大军</RR_WarrensRace>
+  <RR_Mine>狗头人的金库</RR_Mine>
+  <RR_MineCollapse>高阶 · 龙之信徒</RR_MineCollapse>
+  <RR_Stronghold>军阀堡垒</RR_Stronghold>
   <RR_WarCouncil>高阶 · 战争议会</RR_WarCouncil>
-  <RR_MineTerms>等级 {0}。沿平行矿道前进。若有陷阱，可在入口附近的控制台解除或绕开尖刺。\n\n右键勘测记录进行抄录，右键逃生井疏散矿工。两个目标使用前都不能被毁。</RR_MineTerms>
-  <RR_MineCollapseTerms>等级 {0}。破坏者守住两条路线。进入后3分钟矿井将坍塌，撤退也不会暂停倒计时。中央矿道会先坍塌。\n\n在坍塌前抄录勘测记录并从逃生井疏散矿工。可使用入口附近的控制台解除陷阱，或绕开尖刺。</RR_MineCollapseTerms>
-  <RR_WarrensRaceTerms>等级 {0}。竞争对手将在两分钟后带走斥候。阻止狱卒书桌附近的游荡者，或抢先营救。撤退不会暂停倒计时。\n\n解除警报可阻止增援。在入口谈判、偷取钥匙或破门。释放囚犯并将斥候带回家。</RR_WarrensRaceTerms>
-  <RR_StrongholdTerms>等级 {0}。敲响村庄警钟，在五格内坚守10秒并消灭附近敌人。\n\n用决斗石引出并击败军阀。若有使者旗帜，也可请使者促成停战。最后夺取战旗。</RR_StrongholdTerms>
-  <RR_WarCouncilTerms>等级 {0}。守卫、治疗者和法师保护战争议会。敲响村庄警钟后在五格内坚守10秒，清除附近敌人。\n\n在决斗石挑战军阀或直接进入大厅战斗。若有使者旗帜，也可请使者促成停战。最后夺取战旗。</RR_WarCouncilTerms>
-  <RR_FrontierBuried>矿井已坍塌，疏散和勘测任务未能完成。</RR_FrontierBuried>
-  <RR_FrontierTooLate>竞争对手抢先救走了斥候。</RR_FrontierTooLate>
-  <RR_FrontierFall>中央通道将在10秒后坍塌。请走侧面矿道。还剩一分钟。</RR_FrontierFall>
-  <RR_FrontierHold>在警钟旁坚守 {0}，并清除七格内的敌人。</RR_FrontierHold>
-  <RR_FrontierStand>保卫村庄！在警钟五格内坚守10秒。</RR_FrontierStand>
-  <RR_FrontierDuel>击败军阀。可用决斗石引出军阀。</RR_FrontierDuel>
-  <RR_FrontierTalk>击败军阀，或与{0}达成停战协议。</RR_FrontierTalk>
-  <RR_FrontierSecure>夺取议事厅的战旗。</RR_FrontierSecure>
+  <RR_MineTerms>等级 {0}。两侧矿道有尖刺陷阱。\n\n击倒或杀死深处金库的监工。可自行决定是否解除陷阱、搜刮藏箱。</RR_MineTerms>
+  <RR_MineCollapseTerms>等级 {0}。信徒们守护着一头元素飞龙。\n\n击倒或杀死北厅的飞龙，无须清剿信徒。</RR_MineCollapseTerms>
+  <RR_WarrensRaceTerms>等级 {0}。绿皮军队带着座狼在洞中集结。\n\n击倒或杀死全部敌军，包括座狼。</RR_WarrensRaceTerms>
+  <RR_StrongholdTerms>等级 {0}。兽人军阀坐镇北厅。\n\n击倒或杀死军阀，无须清剿亲卫。</RR_StrongholdTerms>
+  <RR_WarCouncilTerms>等级 {0}。牧师和法师在北厅保护统帅。\n\n击倒或杀死敌方统帅，随后即可撤离。</RR_WarCouncilTerms>
   <RR_FrontierCacheAction>打开藏箱（{0}）</RR_FrontierCacheAction>
-  <RR_FrontierSignalAction>解除警报（{0}）</RR_FrontierSignalAction>
-  <RR_FrontierParleyAction>谈判解救斥候（{0}）</RR_FrontierParleyAction>
-  <RR_FrontierKeyAction>偷取钥匙并开启牢门（{0}）</RR_FrontierKeyAction>
   <RR_FrontierSwitchAction>改接陷阱（{0}）</RR_FrontierSwitchAction>
   <RR_FrontierSurveyAction>抄录勘测记录（{0}）</RR_FrontierSurveyAction>
-  <RR_FrontierRefugeAction>清理竖井并疏散矿工（{0}）</RR_FrontierRefugeAction>
-  <RR_FrontierVillageAction>召集村民（{0}）</RR_FrontierVillageAction>
-  <RR_FrontierStandardAction>夺取战旗（{0}）</RR_FrontierStandardAction>
-  <RR_FrontierChallengeAction>挑战军阀（{0}）</RR_FrontierChallengeAction>
-  <RR_FrontierTruceAction>谈判停战（{0}）</RR_FrontierTruceAction>
-  <RR_FrontierWarning>援兵将在 {0} 后到达</RR_FrontierWarning>
   <RRText_Goblin>地精</RRText_Goblin>
   <RRText_Kobold>狗头人</RRText_Kobold>
   <RR_MapLevel>{0}级</RR_MapLevel>
   <RR_ShowLevels>在角色头顶显示职业等级</RR_ShowLevels>
   <RRHelp_ShowLevels>显示可见冒险者的职业总等级。己方角色仅在征召时显示。1–4级白色，5–8级绿色，9–12级蓝色，13–16级紫色，17–19级橙色，20级为金边绯红色。</RRHelp_ShowLevels>
+  <RR_FieldReady>可重复 · {0} 种任务</RR_FieldReady>
+  <RR_FieldRules>18 天内完成目标并让至少一名获胜时在场的队员活着回家。可撤退再返回。</RR_FieldRules>
+  <RR_FieldCount>剩余目标 {0} 名</RR_FieldCount>
+  <RR_FieldBroken>已摧毁 {0}/{1}</RR_FieldBroken>
+  <RR_FieldMark>目标 · {0}</RR_FieldMark>
+  <RR_QuietWarrens>失踪的斥候</RR_QuietWarrens>
+  <RR_QuietMine>矿井勘测</RR_QuietMine>
+  <RR_QuietWarrensTerms>斥候在深处的牢房里。\n\n右键斥候，选择「释放囚犯」。斥候和至少一名队员都须活着回家。</RR_QuietWarrensTerms>
+  <RR_QuietMineTerms>沿侧面矿道前进。\n\n右键勘测记录并抄录。</RR_QuietMineTerms>
+  <RR_FieldRescue>冰窟看守</RR_FieldRescue>
+  <RR_FieldRescueTerms>等级 {0}。两名看守驻扎在冰窟。\n\n击倒或杀死两名看守。可选奖励：回家前释放斥候，额外获得 5 点声望和好感度。</RR_FieldRescueTerms>
+  <RR_FieldSurvey>山口斥候</RR_FieldSurvey>
+  <RR_FieldSurveyTerms>击倒或杀死侧厅的 {0} 级斥候。</RR_FieldSurveyTerms>
+  <RR_FieldRoadblock>疏通道路</RR_FieldRoadblock>
+  <RR_FieldRoadblockTerms>摧毁东西任一处塌方。可以绕开 {0} 级守卫。</RR_FieldRoadblockTerms>
+  <RR_FieldSalvage>铸造厂回收</RR_FieldSalvage>
+  <RR_FieldSalvageTerms>击倒或杀死两名 {0} 级守卫。废料可自行搬走。</RR_FieldSalvageTerms>
+  <RR_FieldRescuePorters>商队劫匪</RR_FieldRescuePorters>
+  <RR_FieldRescuePortersTerms>击倒或杀死两名袭击商队的 {0} 级劫匪。</RR_FieldRescuePortersTerms>
+  <RR_FieldStores>纵火者</RR_FieldStores>
+  <RR_FieldStoresTerms>击倒或杀死两名 {0} 级纵火者。剩余物资可自行带走。</RR_FieldStoresTerms>
+  <RR_FieldDispatch>截击信使</RR_FieldDispatch>
+  <RR_FieldDispatchTerms>击倒或杀死北厅的 {0} 级信使。公会将自动取得路线。</RR_FieldDispatchTerms>
+  <RR_FieldSiege>解除围攻</RR_FieldSiege>
+  <RR_FieldSiegeTerms>摧毁东西两翼的两台弩炮。可以绕开 {0} 级守卫。</RR_FieldSiegeTerms>
+  <RR_FieldSeal>诅咒祭坛</RR_FieldSeal>
+  <RR_FieldSealTerms>摧毁北厅的诅咒祭坛。可以绕开 {0} 级守卫。</RR_FieldSealTerms>
 </LanguageData>

@@ -234,7 +234,7 @@ internal sealed partial class GuildBoard : Window
                     int group=GuildLedger.Group(k);
                     if(group>=0 && g.Expanded){
                         bool ready=g.CanTake(k);
-                        var summary=ready?T("RR_RepeatsReady"):Unavailable(g,k);
+                        var summary=ready?"RR_FieldReady".Translate(g.ByPreference(group).Count()).ToString():Unavailable(g,k);
                         int pay=g.PayFor(k,Level(k));
                         if(ready && pay>0)summary+="   ·   "+"RR_GuildPay".Translate(pay);
                         if(Card(Next(),T("RR_Group"+group),summary,selected==k))SelectJob(g,k);
@@ -242,7 +242,7 @@ internal sealed partial class GuildBoard : Window
                     }
                     var sub=g.CanTake(k)?"RR_GuildLevel".Translate(Level(k)).ToString()+"   ·   "+"RR_GuildPay".Translate(g.PayFor(k,Level(k))).ToString():
                         "RR_JobLocked".Translate(GuildLedger.Required(k)).ToString();
-                    if(Card(Next(),GuildLedger.JobTitle(k),sub,selected==k))SelectJob(g,k);
+                    if(Card(Next(),g.JobTitle(k),sub,selected==k))SelectJob(g,k);
                 }
             }else if(g.stage!=GuildStage.Waiting)Card(Next(),g.Title,g.Silver>0?"RR_GuildPay".Translate(g.Silver).ToString():g.PrizeNote(g.job),true);
         }
@@ -262,7 +262,7 @@ internal sealed partial class GuildBoard : Window
         var key=offered?selected:g.job;
         int group=GuildLedger.Group(key);
         string title=page switch{1=>T("RR_GuildDelveTitle"),2=>guild.Name,3=>T("RR_Catalogue"),
-            _=>blocked || g.stage==GuildStage.Waiting?T("RR_WorkTab"):GuildLedger.JobTitle(key)};
+            _=>blocked || g.stage==GuildStage.Waiting?T("RR_WorkTab"):g.JobTitle(key)};
         Label(new(r.x,r.y,r.width,35),title,Paper,true);
         r.yMin+=43;
         Fill(new(r.x,r.y,r.width,1),Line);
@@ -350,7 +350,7 @@ internal sealed partial class GuildBoard : Window
             }
             if(offered)LineText(g.portalMode || FrontierRun.Is(key)?T("RR_PortalOffer"):distance<0?T("RR_NoJobs"):"RR_GuildRoute".Translate(distance).ToString(),Muted);
             else LineText("RR_ReturnDue".Translate(Mathf.Max(0,g.deadline-GuildLedger.Now).ToStringTicksToPeriod()),Gold);
-            var paragraphs=GuildLedger.Brief(key,offered?Level(key):g.level)
+            var paragraphs=g.Brief(key,offered?Level(key):g.level)
                 .Split(new[]{"\n\n"},System.StringSplitOptions.RemoveEmptyEntries);
             if(FrontierRun.Is(key))LineText(g.frontier?.Summary??(threat??=FrontierRun.Preview(board.Map,key,Level(key))),Gold);
             if(GuildLedger.NewJob(key))LineText(g.RouteHint(key),Gold);
@@ -359,11 +359,12 @@ internal sealed partial class GuildBoard : Window
             if(g.stage==GuildStage.Return)LineText(g.ReturnText,Paper);
             else for(int i=GuildLedger.NewJob(key)?0:1;i<paragraphs.Length;i++)LineText(paragraphs[i],Paper);
             if(g.stage==GuildStage.Assault && g.frontier!=null)LineText(g.frontier.Progress,Gold);
-            if(g.stage==GuildStage.Assault && GuildLedger.NewJob(key))LineText(g.RepeatProgress,Gold);
+            if(g.stage==GuildStage.Assault && g.frontier==null && g.CombatOrder)LineText(g.TargetProgress,Gold);
+            else if(g.stage==GuildStage.Assault && GuildLedger.NewJob(key))LineText(g.RepeatProgress,Gold);
             if(g.stage==GuildStage.Assault && key==GuildJob.Sabotage)LineText(g.StoreProgress,Gold);
             if(g.stage==GuildStage.Assault && key==GuildJob.Signal)LineText(g.SignalProgress,Gold);
             if(g.BladeAvailable(key) && g.stage!=GuildStage.Return)LineText(T("RR_BonusBlade"),Muted);
-            if(offered)LineText(GuildLedger.Rules(key),Muted);
+            if(offered)LineText(g.Rules(key),Muted);
             Section("RR_PayHeading");
             LineText(GuildLedger.Payment(offered?g.PayFor(key,Level(key)):g.Silver,group>=0?5:10),Paper);
             LineText("RR_GuildXP".Translate((offered?GuildLedger.ContractXP(key,Level(key)):g.XP)*AdventureRules.Now.jobs/100),Paper);

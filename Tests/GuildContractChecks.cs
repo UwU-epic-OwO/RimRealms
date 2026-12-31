@@ -8,10 +8,66 @@ namespace RimDND;
 
 public sealed partial class GameProbe
 {
+    static void FieldSuite(Action<bool,string> check,Action<string> report){
+        var home=Find.Maps.First(m=>m.IsPlayerHome);
+        var g=GuildLedger.CurrentLedger;
+        Find.Storyteller.difficulty.allowViolentQuests=true;
+        var actor=home.mapPawns.FreeColonistsSpawned.First();
+        var board=ThingMaker.MakeThing(ThingDef.Named("RR_NoticeBoard"));
+        board.SetFaction(Faction.OfPlayer);
+        GenSpawn.Spawn(board,CellFinder.RandomClosewalkCellNear(actor.Position,home,4),home);
+        g.portalMode=true;
+        g.reputation=20;
+        foreach(var key in GuildLedger.Groups.SelectMany(row=>row).Where(k=>GuildLedger.NewJob(k) && !GuildLedger.Retired(k)).Append(GuildJob.Rescue)){
+            Find.TickManager.DebugSetTicksGame(GuildLedger.Now+8*60000);
+            g.Open(home);
+            check(g.fieldOrders && g.SelectOffer(home,key) && g.Accept(board),"Field order "+key);
+            var stair=g.missionGate;
+            var map=stair.GetOtherMap();
+            void Move(Map to,IntVec3 pos){
+                actor.DeSpawn();
+                GenSpawn.Spawn(actor,pos,to);
+                if(to==home)stair.exit.OnEntered(actor);else stair.OnEntered(actor);
+                g.Refresh();
+            }
+            Move(map,stair.GetDestinationLocation());
+            Move(home,stair.Position);
+            check(g.stage==GuildStage.Assault && !g.Pay(board,g.Choices.First()) && stair.GetOtherMap()==map,"Retreat keeps "+key);
+            Move(map,stair.GetDestinationLocation());
+            if(g.Demolition){
+                g.storeA.TakeDamage(new DamageInfo(DamageDefOf.Blunt,9999,2,-1,actor));
+                g.Refresh();
+                if(key==GuildJob.Siege){
+                    check(g.stage==GuildStage.Assault && g.storesBroken==1,"Both engines required");
+                    g.storeB.TakeDamage(new DamageInfo(DamageDefOf.Blunt,9999,2,-1,actor));
+                }
+            }else{
+                if(key==GuildJob.Rescue){g.captive.Kill(null);g.Refresh();}
+                foreach(var p in g.targets.ToList()){
+                    check(g.stage==GuildStage.Assault,"Remaining defenders");
+                    p.Kill(null);g.Refresh();
+                }
+            }
+            g.Refresh();
+            check(g.stage==GuildStage.Return,"Single objective "+key);
+            Move(home,stair.Position);
+            var reward=g.Choices.First();
+            check(g.stage==GuildStage.Claim && g.Pay(board,reward) && !g.Pay(board,reward),"Single payout "+key);
+            stair.Retire();
+        }
+        foreach(var error in Log.Messages.Where(m=>m.type==LogMessageType.Error))report(error.text);
+        check(!Log.Messages.Any(m=>m.type==LogMessageType.Error),"No engine errors");
+        report("Fields PASS");
+        UnityEngine.Application.Quit();
+    }
     // -rimdndclass -rrcontracts [-rrwarg|-rrrescue|-rrsignal|-rrarchive] [-rrcaravan]
     // Reload Halfway or Owed with the same switches plus -rimdndreload.
     static void ContractFrame(int frame,bool reload,Action<bool,string> check,Action<string> report,Action<string> shot){
         if(frame<10)return;
+        if(GenCommandLine.CommandLineArgPassed("rrfields")){
+            if(frame==10)FieldSuite(check,report);
+            return;
+        }
         if(GenCommandLine.CommandLineArgPassed("rrloot")){GuildLootChecks.Frame(frame,reload,check,report,shot);return;}
         if(GenCommandLine.CommandLineArgPassed("rrrepeats")){GuildRepeatChecks.Frame(frame,reload,check,report,shot);return;}
         var g=GuildLedger.CurrentLedger;
@@ -44,6 +100,7 @@ public sealed partial class GameProbe
                 GenSpawn.Spawn(board,cell,home);
                 g.portalMode=portal;
                 g.Open(home);
+                if(GenCommandLine.CommandLineArgPassed("rrlegacyterms"))g.fieldOrders=false;
                 check(g.CanTake(GuildJob.Warg) && !g.SelectOffer(home,GuildJob.Sabotage),"Fresh guild reputation gate");
                 int required=GuildLedger.Required(key);
                 if(required>0){
@@ -87,7 +144,30 @@ public sealed partial class GameProbe
                 }
                 g.Refresh();
                 check(g.party.Single()==actor && g.stage==GuildStage.Assault,"Expedition entered combat");
-                if(extra)Verify(actor,false);
+                if(!portal && g.Field(key) && stair!=null){
+                    var inside=actor.Map;
+                    var surface=stair.Map;
+                    actor.DeSpawn();
+                    GenSpawn.Spawn(actor,stair.Position,surface);
+                    stair.exit.OnEntered(actor);
+                    var group=CaravanExitMapUtility.ExitMapAndCreateCaravan(new[]{actor},Faction.OfPlayer,g.tile,g.tile,home.Tile,false);
+                    g.Refresh();
+                    check(g.stage==GuildStage.Assault && !g.site.ShouldRemoveMapNow(out var remove) && !remove,"Empty caravan site retained");
+                    group.Tile=g.tile;
+                    group.Notify_Teleported();
+                    CaravanEnterMapUtility.Enter(group,surface,CaravanEnterMode.Edge,CaravanDropInventoryMode.DoNotDrop,true);
+                    actor.DeSpawn();
+                    GenSpawn.Spawn(actor,stair.GetDestinationLocation(),stair.GetOtherMap());
+                    stair.OnEntered(actor);
+                    g.Refresh();
+                    check(actor.Map==inside && g.stage==GuildStage.Assault,"Caravan returns to original battle");
+                }
+                if(g.Field(key)){
+                    if(key==GuildJob.Siege)g.storeA.TakeDamage(new DamageInfo(DamageDefOf.Blunt,9999,2,-1,actor));
+                    else if(g.targets.Count>1)g.targets[0].Kill(null);
+                    g.Refresh();
+                    check(g.errand==null && g.relief==null,"No second objective");
+                }else if(extra)Verify(actor,false);
                 else if(key==GuildJob.Signal)GuildSignalChecks.Verify(g,actor,false,check);
                 else if(key==GuildJob.Archive)GuildArchiveChecks.Verify(g,actor,false,check);
                 else if(key==GuildJob.Rescue){
@@ -113,7 +193,11 @@ public sealed partial class GameProbe
                 var stair=g.missionGate??g.site.Map.listerThings.AllThings.OfType<GuildStair>().SingleOrDefault();
                 g.Refresh();
                 check(g.stage==GuildStage.Assault && !g.Pay(board,g.Choices.First()),"No early claim on reload");
-                if(extra)Verify(actor,true);
+                if(g.Field(key)){
+                    if(key==GuildJob.Siege)check(g.storeA==null && g.storesBroken==1,"First engine stays destroyed");
+                    if(g.Demolition)(g.storeA??g.storeB).TakeDamage(new DamageInfo(DamageDefOf.Blunt,9999,2,-1,actor));
+                    else foreach(var p in g.targets.ToList())p.Kill(null);
+                }else if(extra)Verify(actor,true);
                 else if(key==GuildJob.Bounty)g.leader.Kill(null);
                 else if(key==GuildJob.Signal)GuildSignalChecks.Verify(g,actor,true,check);
                 else if(key==GuildJob.Archive)GuildArchiveChecks.Verify(g,actor,true,check);
@@ -171,13 +255,13 @@ public sealed partial class GameProbe
                     stair.exit.OnEntered(p);
                 }
                 if(stair!=null)Climb(actor);
-                if(key==GuildJob.Rescue){
+                if(key==GuildJob.Rescue && !g.fieldOrders){
                     g.Refresh();
                     check(g.stage==GuildStage.Return && hero.Build.XP==xp,"Survivor alone cannot claim a rescue");
                     Climb(g.captive);
                 }
                 if(!portal){
-                    var travelers=key==GuildJob.Rescue?new[]{actor,g.captive}:new[]{actor};
+                    var travelers=key==GuildJob.Rescue && !g.fieldOrders?new[]{actor,g.captive}:new[]{actor};
                     var back=CaravanExitMapUtility.ExitMapAndCreateCaravan(travelers,Faction.OfPlayer,actor.Map.Tile,home.Tile,home.Tile,false);
                     TravelArrival.Move(back,home.Tile);
                 }

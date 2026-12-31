@@ -12,7 +12,7 @@ internal sealed partial class FrontierRun : IExposable
     internal static readonly GuildJob[] Jobs={GuildJob.Warrens,GuildJob.Mine,GuildJob.Stronghold,
         GuildJob.WarrensRace,GuildJob.MineCollapse,GuildJob.WarCouncil};
     internal static bool Is(GuildJob k)=>k is >=GuildJob.Warrens and <=GuildJob.WarCouncil;
-    internal static bool Rescue(GuildJob k)=>k is GuildJob.Warrens or GuildJob.WarrensRace;
+    internal static bool Warren(GuildJob k)=>k is GuildJob.Warrens or GuildJob.WarrensRace;
     internal static bool Veteran(GuildJob k)=>k is GuildJob.WarrensRace or GuildJob.MineCollapse or GuildJob.WarCouncil;
     internal static bool Offered(GuildJob k)=>Is(k) && RimDndMod.Settings.frontierJobs &&
         (Find.Storyteller.difficulty.allowViolentQuests || k is GuildJob.Warrens or GuildJob.Mine);
@@ -20,7 +20,7 @@ internal sealed partial class FrontierRun : IExposable
         GuildJob.Warrens=>Math.Clamp(level,1,5),GuildJob.Mine=>Math.Clamp(level,2,6),
         GuildJob.Stronghold=>Math.Clamp(level,4,10),GuildJob.WarrensRace=>Math.Clamp(level,11,15),
         GuildJob.MineCollapse=>Math.Clamp(level,13,17),_=>Math.Clamp(level,17,20)};
-    internal static string People(GuildJob k)=>Rescue(k)?"Goblin":k is GuildJob.Mine or GuildJob.MineCollapse?"Kobold":"Orc";
+    internal static string People(GuildJob k)=>Warren(k)?"Goblin":k is GuildJob.Mine or GuildJob.MineCollapse?"Kobold":"Orc";
     internal GuildJob job;
     internal int seed,silver,xp,count,level,crew,top,gear;
     internal bool peaceful;
@@ -39,7 +39,7 @@ internal sealed partial class FrontierRun : IExposable
         int gear=(int)adults.Sum(Value);
         var difficulty=Find.Storyteller.difficulty;
         bool peaceful=!difficulty.allowViolentQuests;
-        int minimum=Veteran(job)?4:job==GuildJob.Stronghold?2:1;
+        int minimum=job==GuildJob.WarrensRace?7:Veteran(job)?4:job==GuildJob.Stronghold?2:1;
         float pressure=(adults.Length/6f+top/35f+gear/18000f)*difficulty.threatScale;
         return new FrontierRun{job=job,level=level,peaceful=peaceful,scale=difficulty.threatScale,
             crew=adults.Length,top=top,gear=gear,count=peaceful?0:minimum+Math.Clamp((int)pressure,0,Veteran(job)?3:1)};
@@ -52,7 +52,7 @@ internal sealed partial class FrontierRun : IExposable
         string sides=preview?"RR_FrontierRelations".Translate().ToString():
             HostilePartner is {} enemy?"RR_FrontierEnemy".Translate(enemy.Name).ToString():
             "RR_FrontierLocal".Translate().ToString();
-        return sides+"\n"+"RR_FrontierThreat".Translate(level,count,Rescue(job)?1:0);
+        return sides+"\n"+"RR_FrontierThreat".Translate(count);
     }
 
     internal static FrontierRun Commit(GuildLedger g,Map home){
@@ -67,7 +67,10 @@ internal sealed partial class FrontierRun : IExposable
                 AncestryGeneration.Community(f)?.sites.Contains(people)==true).RandomElementWithFallback();
             if(!r.peaceful){
                 r.lineage=AncestryGeneration.Frontier(people)?.defName;
-                if(SetupControls.BestiaryEncounters && RimDndMod.Settings.monsterSites && r.count>1 && !r.Hold){
+                if(g.job==GuildJob.MineCollapse)
+                    r.beast=new[]{"RimRealms_WildSkywyrm","RimRealms_FrostSkywyrm","RimRealms_StormSkywyrm","RimRealms_VenomSkywyrm"}.RandomElement();
+                else if(g.job==GuildJob.WarrensRace)r.beast="Warg";
+                else if(SetupControls.BestiaryEncounters && RimDndMod.Settings.monsterSites && r.count>1 && !r.Hold){
                     var kind=Bestiary.PickDungeon(home.Biome,Veteran(g.job)?330:90);
                     if(kind!=null && !Bestiary.IsMimic(kind))r.beast=kind.defName;
                 }

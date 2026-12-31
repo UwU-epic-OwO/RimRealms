@@ -55,7 +55,7 @@ Use the intelligence network and mercenary house as the starting point for Miles
 
 - Give each organization its own traders, legal combat kinds, source of goods and reasons to negotiate. Its technology determines available tools. No faction-specific class multiplier. Industrial permits guns and modern clothing without guaranteeing them. Higher technology remains available to appropriate future suppliers.
 - Replace the eleven single-ancestry entries in new-world defaults and the normal picker. Remove the unpublished definitions. Keep released faction references and goodwill intact.
-- Goblin Warrens, Kobold Mine and Orc Stronghold describe places. A warband can own several sites. Other sites can belong to local bands. Bind the real partner, owner and equipment supplier once. A truce affects only that partner. Without a partner keep a non-diplomatic objective. Never infer diplomacy from a guard's species.
+- Goblin Warrens, Kobold Mine and Orc Stronghold describe places. A warband can own several sites. Other sites can belong to local bands. Bind the real partner, owner and equipment supplier once. Only an already hostile partner may supply enemies. Otherwise use local defenders. Never infer diplomacy from a guard's species.
 - Keep these political groups usable with human members without Biotech, hide genetic switches and population editing, and preserve non-genetic missions. Hide genetics controls without Biotech.
 
 ## A3. Ancestry and individual preferences
@@ -188,6 +188,8 @@ The smoke probe uses one age-25 pawn with melee 12 per environment. Only the att
 All 54 cells across English Core, Chinese Biotech and CE matched pawn DPS within 0.02. Maximum sample deviation was 2.1% without CE and 4.6% with CE (rounded up). Compare within each environment. These measurements cover pre-armor damage only. Recheck fast weapons against armored targets in F6, especially the knife which gained about 16% over ×3.
 
 **F3.** Return to single-objective contracts. Reuse the cave, mine and fort maps. Defer mandatory rescue and infiltration until stealth can support them. Preserve released 0.6.2 contracts and let parties retreat.
+
+**F3-A through C implemented.** Goblin nest, kobold vault, warlord’s fort and council mark leaders. Dragon cult marks one elemental skywyrm. Greenskin muster marks the whole force. Peaceful play keeps rescue and survey. The six slots share the same announcement, retreat, return and payment flow. See [Guild contracts](GuildQuests.md) for the nine revised legacy themes and the 0.6.2 checks. Guide owners should replace the former bell, flag, race, collapse and wagon walkthroughs. Roster samples are provisional until F4. No new monster or ancestry definition is needed.
 
 **F4.** Share encounter composition across sites. Combine terrain, objective, faction themes, equipment, classes and monster budgets. Give independent hostile bands explicit diplomatic status. Avoid surprise goodwill losses.
 

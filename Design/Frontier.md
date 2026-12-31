@@ -26,24 +26,21 @@ Extend the equipment checks in `Source/Guild/GuildOutfit.cs` into a shared selec
 
 Acceptance covers low and high levels of all classes, same-seed comparisons, incompatible bodies, missing materials, CE and Medieval Overhaul alone and together, and a recruited pawn kept through a reload. Verify that ordinary non-classed pawns keep their gear.
 
-### B. Goblin Warrens as the first complete expedition
+### B. Goblin nest and the shared expedition loop
 
-Start with one playable rescue contract, from accepting it on the Guild board to returning home and collecting one payout. Build the shared systems this encounter needs before generalizing them.
+Use a single marked objective. The prison and cache are optional in combat. Break the door and free the prisoner before returning home for a bonus. No mandatory class, ancestry, alarm, dialogue or spell. In peaceful mode offer only the missing scout and mine survey.
 
-- Generate a connected entrance, guard post, branching tunnels, prison, alarm station, optional cache, leader room and exit. Validate walkability, keys and switches, rescue paths and a retreat route. Provide a known safe layout on generation failure.
-- Let players silence the alarm, negotiate a release, steal a key, break the gate or fight. Skills and spells open shortcuts. Every mandatory step has a route available without a particular class, ancestry or DLC.
-- Save the layout seed, chosen providers, site and faction references, difficulty, alarm state, objective progress, captives, opened caches and reward manifest. Preserve actual room changes while the site remains active. Test retreat, re-entry, blocked reward placement and save/load using [Guild regression checks](GuildQuests.md).
-- Add the goblin ancestry and support a local band or a mixed warband as the site owner. Use existing Bestiary providers for suitable guardians. The entry-level version should be viable for a first adventurer with ordinary colonist support.
+Validate the route from the entrance to the objective and provide a connected fallback. Keep the layout seed, actual targets, cache progress, equipment and payment across withdrawal and reload. Test [Guild settlement](GuildQuests.md) before adding encounters.
 
-### C. Expand the frontier and test high-level play
+### C. Veteran encounters after Phase F3
 
-| Site | Starting level range | Distinct objectives | Veteran variant |
+| Site | Starting level range | Objective | Veteran variant |
 | --- | --- | --- | --- |
-| Goblin Warrens | 1–5 | Rescue, theft, disable alarms | Rival adventurers race for captives while scouts signal reinforcements |
-| Kobold Mine | 2–6 | Recover a survey, reroute traps, evacuate miners | Saboteurs control parallel routes and a timed cave-in |
-| Orc Stronghold | 4–10 | Defend a village, duel a warlord, broker a truce | A level 17–20 war council with guards, healer and caster protects two objectives |
+| Goblin nest | 1–5 | Defeat the chief | Greenskin muster, levels 11–15. Defeat the entire force including wargs |
+| Kobold vault | 2–6 | Defeat the overseer | Dragon cult, levels 13–17. Defeat the elemental skywyrm |
+| Warlord’s fort | 4–10 | Defeat the warlord | War council, levels 17–20. Defeat the commander protected by a healer and a caster |
 
-Offer veteran contracts separately, with visible threat and rewards. Snapshot the budget when the expedition is committed, using party count, top levels, equipment and difficulty. Do not rescale enemies when players change gear. Limit reinforcements and telegraph disruption. Test with and without counterspells, flight and area control. Measure completions, withdrawals, casualties, resources spent and loot using comparable parties.
+Offer veteran contracts separately, with visible threat and rewards. Snapshot the budget when the expedition is committed, using party count, top levels, equipment and difficulty. Do not rescale enemies when players change gear. Test with and without counterspells, flight and area control. Measure completions, withdrawals, casualties, resources spent and loot using comparable parties.
 
 Reuse Core Orc. Add Kobold alongside Goblin using the existing provider and lineage infrastructure. Keep Hobgoblin and Bugbear as later candidates. Drow already belongs to Elf in `Source/Characters/Ancestries/Lineage.cs`. Core currently has only the Dwarf path. Reserve Duergar as a potential Dwarf lineage. Neither gets a separate race, xenotype or world faction on that basis. Preserve third-party choices. Without Biotech keep contracts and local opponents usable through compatible creatures or ordinary humanoid roles. Do not silently add genes or require another mod.
 

@@ -2,33 +2,9 @@
   <ThingDef ParentName="RR_ErrandPostBase">
     <defName>RR_FrontierCache</defName>
     <label>smugglers’ cache</label>
-    <description>Optional. Recover silver once before the main objective is complete.</description>
+    <description>Optional. Recover precious metal once before going home.</description>
     <thingClass>RimDND.FrontierPost</thingClass>
     <graphicData><texPath>Things/Building/Ruins/CrateSmall</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(1.45,1.45)</drawSize></graphicData>
-    <statBases><MaxHitPoints>280</MaxHitPoints><Flammability>0</Flammability></statBases>
-  </ThingDef>
-  <ThingDef ParentName="RR_ErrandPostBase">
-    <defName>RR_FrontierSignal</defName>
-    <label>alarm bell</label>
-    <description>Disable the alarm before the scout calls for help. Construction speeds up the work.</description>
-    <thingClass>RimDND.FrontierPost</thingClass>
-    <graphicData><texPath>Things/Building/Misc/DropBeacon</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(1.45,1.45)</drawSize></graphicData>
-    <statBases><MaxHitPoints>280</MaxHitPoints><Flammability>0</Flammability></statBases>
-  </ThingDef>
-  <ThingDef ParentName="RR_ErrandPostBase">
-    <defName>RR_FrontierParley</defName>
-    <label>parley marker</label>
-    <description>Open the prison quietly. Social skill shortens the negotiation. Guards still defend their posts.</description>
-    <thingClass>RimDND.FrontierPost</thingClass>
-    <graphicData><texPath>Things/Guild/Errands/Waypost</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(1.45,1.45)</drawSize></graphicData>
-    <statBases><MaxHitPoints>280</MaxHitPoints><Flammability>0</Flammability></statBases>
-  </ThingDef>
-  <ThingDef ParentName="RR_ErrandPostBase">
-    <defName>RR_FrontierKey</defName>
-    <label>jailer’s desk</label>
-    <description>Unlock the cell from here. Intellectual skill speeds up the search.</description>
-    <thingClass>RimDND.FrontierPost</thingClass>
-    <graphicData><texPath>Things/Item/Book/Textbook/Textbook_Open</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>(1.45,1.45)</drawSize></graphicData>
     <statBases><MaxHitPoints>280</MaxHitPoints><Flammability>0</Flammability></statBases>
   </ThingDef>
   <ThingDef ParentName="RR_ErrandPostBase">
@@ -45,46 +21,6 @@
     <description>Recover the mine survey. Intellectual skill speeds this up.</description>
     <thingClass>RimDND.FrontierPost</thingClass>
     <graphicData><texPath>Things/Item/Book/Textbook/Textbook_Open</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>(1.45,1.45)</drawSize></graphicData>
-    <statBases><MaxHitPoints>280</MaxHitPoints><Flammability>0</Flammability></statBases>
-  </ThingDef>
-  <ThingDef ParentName="RR_ErrandPostBase">
-    <defName>RR_FrontierRefuge</defName>
-    <label>miners’ escape shaft</label>
-    <description>Clear the escape shaft to send the trapped miners to safety. Mining speeds this up.</description>
-    <thingClass>RimDND.FrontierPost</thingClass>
-    <graphicData><texPath>Things/Guild/Errands/Rockfall</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(1.45,1.45)</drawSize></graphicData>
-    <statBases><MaxHitPoints>280</MaxHitPoints><Flammability>0</Flammability></statBases>
-  </ThingDef>
-  <ThingDef ParentName="RR_ErrandPostBase">
-    <defName>RR_FrontierVillage</defName>
-    <label>village bell</label>
-    <description>Ring the bell, stay within five cells for 10 seconds and clear the nearby attackers.</description>
-    <thingClass>RimDND.FrontierPost</thingClass>
-    <graphicData><texPath>Things/Guild/Errands/SunTower</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(1.45,1.45)</drawSize></graphicData>
-    <statBases><MaxHitPoints>280</MaxHitPoints><Flammability>0</Flammability></statBases>
-  </ThingDef>
-  <ThingDef ParentName="RR_ErrandPostBase">
-    <defName>RR_FrontierStandard</defName>
-    <label>council standard</label>
-    <description>Defend the village and defeat the warlord or broker a truce first.</description>
-    <thingClass>RimDND.FrontierPost</thingClass>
-    <graphicData><texPath>Things/Guild/Errands/SunWave</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(1.45,1.45)</drawSize></graphicData>
-    <statBases><MaxHitPoints>280</MaxHitPoints><Flammability>0</Flammability></statBases>
-  </ThingDef>
-  <ThingDef ParentName="RR_ErrandPostBase">
-    <defName>RR_FrontierChallenge</defName>
-    <label>dueling stone</label>
-    <description>After defending the village, call the warlord out of the council hall.</description>
-    <thingClass>RimDND.FrontierPost</thingClass>
-    <graphicData><texPath>Things/Guild/Seal</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(1.45,1.45)</drawSize></graphicData>
-    <statBases><MaxHitPoints>280</MaxHitPoints><Flammability>0</Flammability></statBases>
-  </ThingDef>
-  <ThingDef ParentName="RR_ErrandPostBase">
-    <defName>RR_FrontierTruce</defName>
-    <label>envoy’s flag</label>
-    <description>After defending the village, ask the envoy to arrange a truce. Neutral and allied envoys act as mediators. Social skill speeds up talks.</description>
-    <thingClass>RimDND.FrontierPost</thingClass>
-    <graphicData><texPath>Things/Guild/Errands/MoonWave</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(1.45,1.45)</drawSize></graphicData>
     <statBases><MaxHitPoints>280</MaxHitPoints><Flammability>0</Flammability></statBases>
   </ThingDef>
   <JobDef>

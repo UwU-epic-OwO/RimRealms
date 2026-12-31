@@ -2,6 +2,7 @@ using HarmonyLib;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
+using RimWorld.Planet;
 using Verse;
 
 namespace RimDND;
@@ -117,10 +118,22 @@ internal static class GuildPortalOrders
 {
     static GuildPortalOrders(){
         var h=new Harmony("rimrealms.guild.return");
+        h.Patch(AccessTools.Method(typeof(Site),nameof(Site.ShouldRemoveMapNow)),
+            prefix:new HarmonyMethod(typeof(GuildPortalOrders),nameof(KeepBattlefield)));
         h.Patch(AccessTools.Method(typeof(EnterPortalUtility),nameof(EnterPortalUtility.MakeLordsAsAppropriate)),
             prefix:new HarmonyMethod(typeof(GuildPortalOrders),nameof(Depart)));
         h.Patch(AccessTools.Method(typeof(PocketMapExit),nameof(PocketMapExit.OnEntered)),
             postfix:new HarmonyMethod(typeof(GuildPortalOrders),nameof(Arrived)));
+    }
+    // A caravan can regroup away from its site. Keep this one map and its
+    // pocket dungeon until victory, failure or expiry releases the contract.
+    static bool KeepBattlefield(MapParent __instance,ref bool __result,ref bool __0){
+        if(__instance is not Site site || !site.Spawned || !site.HasMap)return true;
+        var g=GuildLedger.CurrentLedger;
+        if(g?.site!=site || !g.fieldOrders || g.stage!=GuildStage.Assault)return true;
+        __0=false;
+        __result=false;
+        return false;
     }
     static void Depart(List<Pawn> pawns,MapPortal portal){
         if(portal is not PocketMapExit{entrance:GuildStair})return;

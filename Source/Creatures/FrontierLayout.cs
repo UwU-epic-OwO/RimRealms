@@ -56,7 +56,7 @@ internal static class FrontierLayout
         return open.Count==floor.Count && open.Contains(gate) && open.Contains(At(14,14)) &&
             shut.Contains(At(14,0)) && shut.Contains(At(-14,0)) && shut.Contains(At(0,14)) &&
             shut.Contains(At(-14,14)) && shut.Contains(At(14,5)) &&
-            (!FrontierRun.Rescue(run.job) || !shut.Contains(At(14,14)));
+            (!FrontierRun.Warren(run.job) || !shut.Contains(At(14,14)));
     }
     internal static void Build(Map map,FrontierRun run){
         var floor=Plan(map,run,false);

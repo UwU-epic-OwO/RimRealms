@@ -4,9 +4,8 @@
   <RR_Group0>一件奥术组件</RR_Group0>
   <RR_Group1>两件奥术组件</RR_Group1>
   <RR_Group2>自选一件成品</RR_Group2>
-  <RR_RepeatsReady>可重复 · 4 种任务</RR_RepeatsReady>
   <RR_GroupWait>{0}后可接取</RR_GroupWait>
-  <RR_PostingWait>推荐任务排在前面。四项任务共用冷却时间，领赏后需等待{0}。</RR_PostingWait>
+  <RR_PostingWait>推荐任务排在前面。同组任务共用冷却时间，领赏后需等待{0}。</RR_PostingWait>
   <RR_PinnedPayout>报酬</RR_PinnedPayout>
   <RR_RetryJob>重试</RR_RetryJob>
   <RR_CollectGoods>队伍已回家。请在公告板旁领取约定的物品。</RR_CollectGoods>

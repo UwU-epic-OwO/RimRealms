@@ -194,3 +194,7 @@ The runtime resolves adult heads at drawing time and keeps the underlying story 
 ## Wielder damage and attack selection
 
 In a disposable autostart colony run the smoke build with `-rrfrontier -rrstrikes`. Repeat with Simplified Chinese preferences and `-rrchinese`, and with Combat Extended. Inspect frontier.txt and DPS25/53/82 (plus DPS110 without CE). An earlier CE spear gained damage but fell from 105 to 95.88 DPS because a flat bonus made weak unarmed attacks eligible. Keep native initial selection weights, then apply bonuses to each chosen primary attack. Require increasing DPS at all three scales, agreement with the pawn stat, and the separate sampled damage report. Check a non-unit factor and repeated strikes. Do not compare a weapon-only all-hit stat with the pawn estimate as if they had the same assumptions.
+
+## Contract versions and retreat
+
+A fresh siege must have two destructible targets and no wagon timer. A 0.6.2 siege saved while cutting the bowstring must continue the old job. Test both with the same -rrcontracts -rrsiege reload. Check the actual Quest text, group size and guide as well as the board. Add -rrcaravan on a fresh run and empty the entire surface map before re-entry. A missing site or missing target must never result in payment. Check optional loot in Return as well as Assault. A test loop restricted to Assault used to stop before the first tick of the post-victory cache order.

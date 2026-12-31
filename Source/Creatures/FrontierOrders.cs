@@ -10,14 +10,11 @@ public sealed class FrontierPost : Building
 {
     internal int Duration(Pawn p){
         var skill=def.defName switch{
-            "RR_FrontierParley" or "RR_FrontierTruce"=>SkillDefOf.Social,
             "RR_FrontierSurvey"=>SkillDefOf.Intellectual,
-            "RR_FrontierRefuge"=>SkillDefOf.Mining,
-            "RR_FrontierKey"=>SkillDefOf.Intellectual,
             _=>SkillDefOf.Construction};
-        int basis=skill==SkillDefOf.Social?1200:360;
+        int basis=360;
         var c=p.GetComp<OriginComp>();
-        if(def.defName is "RR_FrontierKey" or "RR_FrontierCache" && c?.HasHeritage("Goblin")==true ||
+        if(def.defName=="RR_FrontierCache" && c?.HasHeritage("Goblin")==true ||
             def.defName is "RR_FrontierSwitch" or "RR_FrontierSurvey" && c?.HasHeritage("Kobold")==true)basis/=2;
         return basis*10/(10+(p.skills?.GetSkill(skill)?.Level??0));
     }

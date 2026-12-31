@@ -1,24 +1,14 @@
 <LanguageData>
   <RR_FrontierCache.label>走私藏箱</RR_FrontierCache.label>
-  <RR_FrontierCache.description>可选。在完成主要目标前取出白银，仅限一次。</RR_FrontierCache.description>
-  <RR_FrontierSignal.label>警钟</RR_FrontierSignal.label>
-  <RR_FrontierSignal.description>在斥候叫来援兵前解除警报。建造技能可加快操作。</RR_FrontierSignal.description>
-  <RR_FrontierParley.label>谈判标记</RR_FrontierParley.label>
-  <RR_FrontierParley.description>悄悄打开牢门。社交技能可缩短谈判时间。守卫仍会守住岗位。</RR_FrontierParley.description>
-  <RR_FrontierKey.label>狱卒书桌</RR_FrontierKey.label>
-  <RR_FrontierKey.description>在这里开启牢门。智识技能可加快搜索。</RR_FrontierKey.description>
+  <RR_FrontierCache.description>可选。在回家前取出贵金属，仅限一次。</RR_FrontierCache.description>
   <RR_FrontierSwitch.label>陷阱控制台</RR_FrontierSwitch.label>
   <RR_FrontierSwitch.description>解除两侧通道的尖刺陷阱。建造技能可加快操作。</RR_FrontierSwitch.description>
   <RR_FrontierSurvey.label>勘测记录</RR_FrontierSurvey.label>
   <RR_FrontierSurvey.description>取回矿井勘测记录。智识技能可加快操作。</RR_FrontierSurvey.description>
-  <RR_FrontierRefuge.label>矿工逃生井</RR_FrontierRefuge.label>
-  <RR_FrontierRefuge.description>清理竖井，让被困矿工撤离。采矿技能可加快操作。</RR_FrontierRefuge.description>
-  <RR_FrontierVillage.label>村庄警钟</RR_FrontierVillage.label>
-  <RR_FrontierVillage.description>敲钟后，在五格内坚守10秒并清除附近的敌人。</RR_FrontierVillage.description>
-  <RR_FrontierStandard.label>议会战旗</RR_FrontierStandard.label>
-  <RR_FrontierStandard.description>先守住村庄，再击败军阀或达成停战协议。</RR_FrontierStandard.description>
-  <RR_FrontierChallenge.label>决斗石</RR_FrontierChallenge.label>
-  <RR_FrontierChallenge.description>守住村庄后，向军阀挑战，让其离开议事厅。</RR_FrontierChallenge.description>
-  <RR_FrontierTruce.label>使者旗帜</RR_FrontierTruce.label>
-  <RR_FrontierTruce.description>守住村庄后，可请使者促成停战。中立或友方使者只负责调停。社交技能可缩短谈判时间。</RR_FrontierTruce.description>
+  <RR_FieldSiege.label>弩炮</RR_FieldSiege.label>
+  <RR_FieldSiege.description>摧毁两台弩炮。</RR_FieldSiege.description>
+  <RR_FieldRoadblock.label>塌方</RR_FieldRoadblock.label>
+  <RR_FieldRoadblock.description>摧毁任一处塌方。</RR_FieldRoadblock.description>
+  <RR_FieldSeal.label>诅咒祭坛</RR_FieldSeal.label>
+  <RR_FieldSeal.description>摧毁北厅的祭坛。</RR_FieldSeal.description>
 </LanguageData>

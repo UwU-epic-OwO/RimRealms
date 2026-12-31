@@ -128,7 +128,7 @@ internal sealed partial class GuildRelief : IExposable
                 Guard(map,0,3,PathClass.Ranger);
                 break;
         }
-        Find.LetterStack.ReceiveLetter(ledger.Title,GuildLedger.Brief(ledger.job,ledger.level)+"\n\n"+Progress,
+        Find.LetterStack.ReceiveLetter(ledger.Title,ledger.Brief(ledger.job,ledger.level)+"\n\n"+Progress,
             LetterDefOf.NeutralEvent,post);
     }
     void Guard(Map map,int x,int z,PathClass role,bool raid=false){
