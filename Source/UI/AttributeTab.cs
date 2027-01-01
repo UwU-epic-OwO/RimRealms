@@ -83,7 +83,7 @@ public sealed partial class AttributeTab : ITab
         else if(comp.Visitor)VisitorHeader(action,comp);
         else if(comp.Active){
             Label(start,18,action.width,34,comp.ClassLabel,Gold,Center);
-            TooltipHandler.TipRegion(action,DisplayText.Get(string.Join("\n",comp.Build.Classes.Select(c=>$"{c} {comp.Build.Rank(c)}   {comp.Build.Subclass(c)}"))));
+            TooltipHandler.TipRegion(action,DisplayText.Get(string.Join("\n",comp.Build.Classes.Select(c=>$"{c} {comp.Build.Rank(c)}   {DisplayText.Specialization(c,comp.Build.Subclass(c))}"))));
         }
         comp.ThemeButton(new Rect(w-161,18,130,34));
         if(p is SummonedPawn)page=3;

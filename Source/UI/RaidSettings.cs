@@ -81,7 +81,7 @@ internal sealed class RaidSettings : Window
             Widgets.Label(new Rect(0,51,104,32),T("RaidSearch"));
             query=Widgets.TextField(new Rect(108,48,w-108,32),query);
             if(tab==1){
-                if(Widgets.ButtonText(new Rect(0,90,w/2-4,32),school==0?T("AnySchool"):DisplayText.Get(schools[school-1])))
+                if(Widgets.ButtonText(new Rect(0,90,w/2-4,32),school==0?T("AnySchool"):DisplayText.School(schools[school-1])))
                     school=(school+1)%(schools.Length+1);
                 if(Widgets.ButtonText(new Rect(w/2,90,w/2,32),rank<0?T("AnyRank"):T("SpellLimit")+"  "+rank))
                     rank=rank==9?-1:rank+1;
@@ -96,7 +96,7 @@ internal sealed class RaidSettings : Window
         var rows=tab==0?AdventurerParty.Paths.Select(p=>(key:p.ToString(),label:DisplayText.Get(p.ToString()))).ToList():
             tab==1?OriginComp.Pages.Where(p=>OriginComp.InRaidKit(p.id) && (rank<0 || rank==p.rank) &&
                 (school==0 || schools[school-1]==p.school) && (!bannedOnly || rules.bannedSpells.Contains(p.id)))
-                .Select(p=>(key:p.id,label:p.rank+"    "+DisplayText.Get(p.name)+"   ·   "+DisplayText.Get(p.school)))
+                .Select(p=>(key:p.id,label:p.rank+"    "+DisplayText.Get(p.name)+"   ·   "+DisplayText.School(p.school)))
                 .Where(p=>Matches(p.label)||Matches(p.key)).OrderBy(p=>p.label).ToList():
             DefDatabase<FactionDef>.AllDefsListForReading.Where(f=>f.humanlikeFaction && !f.isPlayer &&
                 f.GetModExtension<FolkCommunity>()==null && (Matches(f.LabelCap.ToString())||Matches(f.defName)))

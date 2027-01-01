@@ -3277,7 +3277,7 @@
   <RRText_Spellcasting_7a00a5ebf>Spellcasting</RRText_Spellcasting_7a00a5ebf>
   <RRText_Spells_6b99d4032>Spells</RRText_Spells_6b99d4032>
   <RRText_Spells_97c85f9f1>Spells +</RRText_Spells_97c85f9f1>
-  <RRText_Spells_that_require_a_f74cd948f>Spells that require a saving throw take 25% less time to cast.</RRText_Spells_that_require_a_f74cd948f>
+  <RRText_Spells_that_require_a_f74cd948f>Divination spells and spells that require a saving throw take 25% less time to cast. This reduction applies only once.</RRText_Spells_that_require_a_f74cd948f>
   <RRText_Spelopede_4ddbc7952>Spelopede</RRText_Spelopede_4ddbc7952>
   <RRText_Spend_1_Bardic_Inspiration_c1e8dcc40>Spend 1 Bardic Inspiration. Classed friendly colonists in sight within 5 cells gain {0} temporary HP and move 40% faster for 6s.</RRText_Spend_1_Bardic_Inspiration_c1e8dcc40>
   <RRText_Spend_1_Focus_to_ea34f2ec0>Spend 1 Focus to heal yourself or an adjacent ally for 8 + your Wisdom modifier in fresh injuries. Recharges in 6 seconds.</RRText_Spend_1_Focus_to_ea34f2ec0>
@@ -4193,6 +4193,7 @@
   <RRText_owns_attacks_and_movement_6ddf927ec>owns attacks and movement</RRText_owns_attacks_and_movement_6ddf927ec>
   <RRText_pawns_47144a10a>pawns   ·</RRText_pawns_47144a10a>
   <RRText_points_of_fresh_injury_fb1395d73>points of fresh injury. Each attempt raises the DC by 5 until rested after 6 colony hours. Cannot undo instant death or replace missing parts.</RRText_points_of_fresh_injury_fb1395d73>
+  <RRText_PercentagePointUnit>pp</RRText_PercentagePointUnit>
   <RRText_pp_percentage_points_Ratings_f02749b53>pp = percentage points. Ratings apply before the vanilla curve.</RRText_pp_percentage_points_Ratings_f02749b53>
   <RRText_psychic_damage_to_a_8c66320b3>psychic damage to a weapon hit.</RRText_psychic_damage_to_a_8c66320b3>
   <RRText_radiant_damage_to_a_895b7774d>radiant damage to a weapon hit.</RRText_radiant_damage_to_a_895b7774d>

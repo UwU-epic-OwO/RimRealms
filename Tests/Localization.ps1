@@ -16,12 +16,27 @@ $english=Read-LanguageMap "$root/Languages/English/Keyed"
 $chinese=Read-LanguageMap "$root/Languages/ChineseSimplified/Keyed"
 function Assert-TranslationPairs($module,$english,$chinese) {
     if($english.Count -ne $chinese.Count){throw "Keyed language counts differ in $module"}
+    $fragments=[Collections.Generic.Dictionary[string,string]]::new([StringComparer]::Ordinal)
     foreach($id in $english.Keys){
         if(!$chinese.ContainsKey($id)){throw "Missing translation of $id"}
         $pattern='\{[0-9]+(?:,[^}:]+)?(?::[^}]+)?\}'
         $en=[regex]::Matches($english[$id],$pattern).Value | Sort-Object
         $cn=[regex]::Matches($chinese[$id],$pattern).Value | Sort-Object
         if(($en -join ' ') -cne ($cn -join ' ')){throw "Substitution mismatch for $id"}
+        # Compare values as a multiset. Chinese often reverses "from" and "to".
+        $percent='(?:[0-9]+(?:\.[0-9]+)?|\{[0-9]+\})?%'
+        $enRates=[regex]::Matches($english[$id],$percent).Value | Sort-Object
+        $cnRates=[regex]::Matches($chinese[$id],$percent).Value | Sort-Object
+        if(($enRates -join ' ') -cne ($cnRates -join ' ')){throw "Percentage mismatch for $id"}
+        # Only RRText_ uses English as its lookup key. Direct keys may
+        # intentionally distinguish a spell from a school with the same name.
+        if($id.StartsWith('Keyed.RRText_')){
+            $phrase=$english[$id]
+            if($fragments.ContainsKey($phrase) -and $fragments[$phrase] -cne $chinese[$id]){
+                throw "Conflicting fragment translations for $id ($phrase)"
+            }
+            $fragments[$phrase]=$chinese[$id]
+        }
     }
     "PASS $module bilingual keys and arguments ($($english.Count))"
 }
@@ -46,7 +61,7 @@ foreach($id in $chapters){
 "PASS $($chapters.Count) bilingual guide chapters"
 $known=[Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
 foreach($key in $english.Keys){[void]$known.Add($key)}
-foreach($module in @(Get-Item "$root/Biotech/Ancestries","$root/Bestiary") + @(Get-ChildItem "$root/Addons" -Directory)){
+foreach($module in @(Get-Item "$root/Biotech/Ancestries","$root/Bestiary","$root/WithoutBiotech") + @(Get-ChildItem "$root/Addons" -Directory)){
     $folder=Join-Path $module.FullName 'Languages'
     if(!(Test-Path "$folder/English/Keyed")){continue}
     $en=Read-LanguageMap "$folder/English/Keyed"

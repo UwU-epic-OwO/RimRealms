@@ -275,7 +275,7 @@ public sealed partial class ClassWindow
             if(Widgets.ButtonInvisible(r)) SetStep(target);
             line+=42;
         }
-        if(NeedsSubclass) Edit(Step.Subclass,"Subclass",specialty);
+        if(NeedsSubclass) Edit(Step.Subclass,"Subclass",DisplayText.Specialization(path,specialty));
         if(Decision!=null) Edit(Step.Feature,Decision.Title,pick);
         if(StyleNeeded) Edit(Step.Style,"Style",style);
         if(Build.NeedsTraining(path)) Edit(Step.Training,"Training",training);
@@ -393,7 +393,7 @@ public sealed partial class ClassWindow
         if(AtCap)
         {
             var c=Build.Classes.ElementAt(j);
-            Item(ref r,ClassIcon(c),c.ToString(),"Level "+Build.Rank(c)+"   "+Build.Subclass(c),false,false);
+            Item(ref r,ClassIcon(c),c.ToString(),"Level "+Build.Rank(c)+"   "+DisplayText.Specialization(c,Build.Subclass(c)),false,false);
             return;
         }
         var data=catalog[(int)path].cells[Rank][j];

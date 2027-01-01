@@ -82,7 +82,7 @@
   <RR_XenoDirtmolePower>震动感知</RR_XenoDirtmolePower>
   <RR_XenoDirtmoleEffect>揭露8格内的隐藏敌人，移动速度提高35%，持续6秒。</RR_XenoDirtmoleEffect>
   <RR_XenoGeniePower>应急屏障</RR_XenoGeniePower>
-  <RR_XenoGenieEffect>为6格内伤势最重的可见友军（含自身）提供12点临时生命，持续12秒。</RR_XenoGenieEffect>
+  <RR_XenoGenieEffect>为6格内伤势最重的可见友军（含自身）提供12点临时生命值，持续12秒。</RR_XenoGenieEffect>
   <RR_XenoHussarPower>战斗协议</RR_XenoHussarPower>
   <RR_XenoHussarEffect>瞄准时间额外缩短25%，远程攻击冷却缩短20%，持续6秒。</RR_XenoHussarEffect>
   <RR_XenoSanguophagePower>血雾脱身</RR_XenoSanguophagePower>
@@ -90,17 +90,17 @@
   <RR_XenoNeanderthalPower>狩猎冲刺</RR_XenoNeanderthalPower>
   <RR_XenoNeanderthalEffect>移动速度提高45%，近战冷却缩短15%，持续6秒。</RR_XenoNeanderthalEffect>
   <RR_XenoPigskinPower>硬扛</RR_XenoPigskinPower>
-  <RR_XenoPigskinEffect>获得16点临时生命，受击踉跄时间减半，持续10秒。</RR_XenoPigskinEffect>
+  <RR_XenoPigskinEffect>获得16点临时生命值，受击踉跄时间减半，持续10秒。</RR_XenoPigskinEffect>
   <RR_XenoImpidPower>余烬步</RR_XenoImpidPower>
   <RR_XenoImpidEffect>移动速度提高75%，免疫受击踉跄，持续5秒。不会点燃地面。</RR_XenoImpidEffect>
   <RR_XenoWasterPower>废土狂热</RR_XenoWasterPower>
   <RR_XenoWasterEffect>近战和远程攻击冷却缩短20%，持续6秒。在污染地面发动时持续10秒。</RR_XenoWasterEffect>
   <RR_XenoYttakinPower>兽群战嚎</RR_XenoYttakinPower>
-  <RR_XenoYttakinEffect>自身与8格内可见的友方动物获得10点临时生命，持续12秒。</RR_XenoYttakinEffect>
+  <RR_XenoYttakinEffect>自身与8格内可见的友方动物获得10点临时生命值，持续12秒。</RR_XenoYttakinEffect>
   <RR_XenoHighmatePower>心灵庇护</RR_XenoHighmatePower>
-  <RR_XenoHighmateEffect>为自身和6格内可见的友军提供8点临时生命，持续10秒。不会造成伤害。</RR_XenoHighmateEffect>
+  <RR_XenoHighmateEffect>为自身和6格内可见的友军提供8点临时生命值，持续10秒。不会造成伤害。</RR_XenoHighmateEffect>
   <RR_XenoStarjackPower>惯性推进</RR_XenoStarjackPower>
-  <RR_XenoStarjackEffect>移动速度提高60%，获得8点临时生命，持续6秒。</RR_XenoStarjackEffect>
+  <RR_XenoStarjackEffect>移动速度提高60%，获得8点临时生命值，持续6秒。</RR_XenoStarjackEffect>
   <RR_BeforeLanding>开局确认后，生命模型和基础属性生成方式将随存档锁定。初始徽章只在落地时发放一次。</RR_BeforeLanding>
   <RR_BodyHint>活力提高身体部位的生命值。受伤和肢体缺失仍会影响行动。</RR_BodyHint>
   <RR_ResistHint>保留原版部位生命值。活力降低受到的伤害。</RR_ResistHint>

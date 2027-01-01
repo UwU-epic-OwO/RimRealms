@@ -52,7 +52,7 @@ public static partial class ClassCatalog
         TypedSub(Wizard, "Abjuration", 10, "Spell Breaker", "You can cast Shield while silenced. It clears personal silence but leaves silence spheres intact.");
         TypedSub(Wizard, "Abjuration", 14, "Spell Resistance", "Halve spell damage. Roll twice on saving throws against spells and use the higher die.");
 
-        TypedSub(Wizard, "Divination", 3, "Divination Savant", "Spells that require a saving throw take 25% less time to cast.");
+        TypedSub(Wizard, "Divination", 3, "Divination Savant", "Divination spells and spells that require a saving throw take 25% less time to cast. This reduction applies only once.");
         TypedSub(Wizard, "Divination", 3, "Portent", "Automatically reroll a failed saving throw. Each of your two uses returns after 24 hours.");
         TypedSub(Wizard, "Divination", 6, "Expert Divination", "Foresee the moment to bind your opponent. Cast Hold Person without a slot once every six hours.");
         TypedSub(Wizard, "Divination", 10, "Third Eye", "For 60 seconds, see through disguises and reveal hidden creatures in sight within 16 cells every 6 seconds. Once per day.");

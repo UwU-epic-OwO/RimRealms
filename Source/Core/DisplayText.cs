@@ -143,7 +143,15 @@ internal static class DisplayText
     internal static string School(string school)=>school=="Divination"?"RimRealms_DivinationSchool".Translate().ToString():Get(school);
     internal static string Specialization(PathClass path,string name)=>
         path==PathClass.Cleric && name=="Light"?"RimRealms_LightDomain".Translate().ToString():
-        path==PathClass.Wizard?School(name):Get(name);
+        path!=PathClass.Wizard?Get(name):name switch{
+            // These IDs name practitioners in English. Chinese lists the school
+            // alongside the other four schools without changing NPC titles.
+            "Conjurer"=>"RR_WizardConjurer".Translate().ToString(),
+            "Enchanter"=>"RR_WizardEnchanter".Translate().ToString(),
+            "Necromancer"=>"RR_WizardNecromancer".Translate().ToString(),
+            "Transmuter"=>"RR_WizardTransmuter".Translate().ToString(),
+            _=>School(name)
+        };
     public static string Get(string text){
         if(string.IsNullOrEmpty(text))return text;
         var current=LanguageDatabase.activeLanguage;

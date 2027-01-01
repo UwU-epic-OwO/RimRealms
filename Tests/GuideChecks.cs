@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -21,6 +22,31 @@ public sealed class GuideChecks : GameComponent
         }
         public WorldRules()=>HarmonyLib.AccessTools.Field(typeof(RulesPanel),"tab").SetValue(panel,1);
         public override void DoWindowContents(Rect rect)=>panel.Draw(rect,RimDndMod.Settings);
+    }
+    static void CheckTerms(bool zh,Action<string> report){
+        void Expect(string actual,string expected){
+            if(actual!=expected)throw new Exception("Expected "+expected+" got "+actual);
+        }
+        foreach(var (id,school,cn) in new[]{
+            ("Abjuration","Abjuration","防护"),("Conjurer","Conjuration","咒法"),
+            ("Divination","Divination","预言"),("Enchanter","Enchantment","惑控"),
+            ("Evocation","Evocation","塑能"),("Illusion","Illusion","幻术"),
+            ("Necromancer","Necromancy","死灵"),("Transmuter","Transmutation","变化")}){
+            Expect(DisplayText.Specialization(PathClass.Wizard,id),zh?cn+"系":id);
+            Expect(DisplayText.School(school),zh?cn+"系":school);
+            Expect(DisplayText.Get(school+" Savant"),zh?cn+"学者":school+" Savant");
+            var page=new ClassWindow.SubclassPreview.Page(PathClass.Wizard,id);
+            if(!page.entries.Exists(e=>e.title==DisplayText.Get(school+" Savant") && e.body.Contains("25%")))
+                throw new Exception("Missing Savant percentage "+id);
+        }
+        Expect(DisplayText.Get("Divination"),zh?"预言术":"Divination");
+        Expect(DisplayText.Get("Light"),zh?"光亮术":"Light");
+        Expect(DisplayText.Specialization(PathClass.Cleric,"Light"),zh?"光明领域":"Light");
+        Expect(DisplayText.Get("Necromancer"),zh?"死灵法师":"Necromancer");
+        Expect(DisplayText.Get(Effects.All["MentalBreakThreshold"].Format(-.05)),zh?"-5 百分点":"-5 pp");
+        Expect(DisplayText.Get(Effects.All["CarryingCapacity"].Format(1.25)),"+25%");
+        Expect(DisplayText.Get(Effects.All["MeleeHitChance"].Format(4)),zh?"+4 点":"+4 rating");
+        report("OK eight schools, Savant percentages, spell and class names, stat units");
     }
     public override void GameComponentUpdate()
     {
@@ -45,8 +71,10 @@ public sealed class GuideChecks : GameComponent
                     if(body.Split('\n').Length!=6 || body.StartsWith("RR_")) throw new Exception(id);
                 }
                 Report(def.label);
-                if(LanguageDatabase.activeLanguage.loadErrors is {Count:>0} errors)
-                    File.WriteAllLines(Path.Combine(dir,"guide-translations.txt"),errors);
+                CheckTerms(zh,Report);
+                var lang=LanguageDatabase.activeLanguage;
+                var errors=lang.loadErrors.Concat(lang.defInjections.SelectMany(d=>d.loadErrors)).ToArray();
+                if(errors.Length!=0)File.WriteAllLines(Path.Combine(dir,"guide-translations.txt"),errors);
                 Find.MainTabsRoot.SetCurrentTab(def);
             }
             if(frame==16) Shot("Guide");
@@ -104,7 +132,23 @@ public sealed class GuideChecks : GameComponent
                     if(frame==110+10*chapters.Length)Shot("SmallerRaid");
                     if(frame==112+10*chapters.Length)RimDndMod.Settings.RaidSize=100;
                     if(frame==116+10*chapters.Length)Shot("LargerRaid");
-                    if(frame==118+10*chapters.Length){Report("PASS"); Application.Quit();}
+                    int stage=frame-10*chapters.Length;
+                    if(stage==118){
+                        Find.WindowStack.WindowOfType<WorldRules>().Close();
+                        var owner=Find.CurrentMap.mapPawns.FreeColonistsSpawned[0].GetComp<OriginComp>();
+                        ClassWindow.Browse(owner,PathClass.Wizard,"Divination");
+                    }
+                    if(stage==125)Shot("WizardSchools");
+                    if(stage==128){
+                        Find.WindowStack.WindowOfType<ClassWindow.SubclassPreview>().Close();
+                        var raid=new RaidSettings(RimDndMod.Settings);
+                        HarmonyLib.AccessTools.Field(typeof(RaidSettings),"tab").SetValue(raid,1);
+                        var schools=(string[])HarmonyLib.AccessTools.Field(typeof(RaidSettings),"schools").GetValue(raid);
+                        HarmonyLib.AccessTools.Field(typeof(RaidSettings),"school").SetValue(raid,Array.IndexOf(schools,"Divination")+1);
+                        Find.WindowStack.Add(raid);
+                    }
+                    if(stage==135)Shot("RaidSchools");
+                    if(stage==138){Report("PASS"); Application.Quit();}
                     return;
                 }
                 string id=chapters[index];

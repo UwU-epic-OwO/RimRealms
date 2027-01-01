@@ -101,7 +101,7 @@ Choose one free origin feat at your first character level. An improvement gives 
 - **Spell Sniper** · Your ranged single-target spell attacks reach 50% farther. Your direct spell damage bypasses armor and increases by 30%. · +1 to INT / WIS / CHA
 - **Telekinetic** · Push a visible foe within 10 cells up to three cells away every 6 seconds. · +1 to INT / WIS / CHA
 - **Telepathic** · Sense intentions and remain composed during negotiations. · +1 to INT / WIS / CHA · Negotiation Ability +30%, Trade Price Improvement +15%, Mental Break Threshold -15% · [Revisit](Design/FeatReview.md)
-- **Weapon Master** · Choose a Weapon Mastery effect in Martial with any weapon. Your weapon hits deal 20% more damage. · +1 to STR / DEX · [Revisit](Design/FeatReview.md)
+- **Weapon Master** · Choose a Weapon Mastery effect in Martial with any weapon. Your direct weapon hits deal 4 extra damage. · +1 to STR / DEX · [Revisit](Design/FeatReview.md)
 - **Boon of Dimensional Travel** · Teleport to an open cell in sight up to 12 cells away every 6 seconds. · +1 to STR / DEX / CON / INT / WIS / CHA
 - **Boon of Energy Resistance** · Choose two elements from acid, cold, fire, lightning and thunder. Take half damage from both. · +1 to STR / DEX / CON / INT / WIS / CHA
 - **Boon of Irresistible Offense** · Your weapon hits ignore armor and overcome physical resistance. Immunity still applies. · +1 to STR / DEX / CON / INT / WIS / CHA
@@ -300,7 +300,7 @@ When loading an older save, duplicate training changes to an available proficien
 
 | Rank | Features and effects |
 |---:|---|
-| 1 | **Rage** (active). While raging, you deal 30% more melee damage, roll twice on Strength saves and keep the higher roll, and halve bludgeoning, piercing and slashing damage.<br>Duration   ·   30–60 seconds   ·   Ends concentration and blocks spells. Activate again to end early. Fighting can extend Rage up to 60s. From rank 15 it lasts 60s immediately.<br>**Unarmored Defense** · Without torso armor, reduce sharp and blunt physical damage by 10% plus 5 percentage points per positive Constitution modifier, up to 45%. Dexterity improves dodge separately.<br>**Weapon Mastery** · Choose Slow, Topple, Push or Vex in the Martial tray. Any weapon can trigger your chosen effect once every 6 seconds. All classes share this mastery. |
+| 1 | **Rage** (active). While raging, add 8 melee damage per hit (12 at Barbarian 9, 16 at 16), roll twice on Strength saves and keep the higher roll, and halve bludgeoning, piercing and slashing damage.<br>Duration   ·   30–60 seconds   ·   Ends concentration and blocks spells. Activate again to end early. Fighting can extend Rage up to 60s. From rank 15 it lasts 60s immediately.<br>**Unarmored Defense** · Without torso armor, reduce sharp and blunt physical damage by 10% plus 5 percentage points per positive Constitution modifier, up to 45%. Dexterity improves dodge separately.<br>**Weapon Mastery** · Choose Slow, Topple, Push or Vex in the Martial tray. Any weapon can trigger your chosen effect once every 6 seconds. All classes share this mastery. |
 | 2 | **Danger Sense** · While conscious and able to act, roll twice on Dexterity saves and keep the higher roll. Pawn Trap Spring Chance -20%, Stagger Duration Factor -10%<br>**Reckless Attack** · While enabled, deal 35% more melee damage and take 20% more attack damage. |
 | 3 | **Choose a subclass** · Berserker, Wild Heart, World Tree, Zealot<br>**Primal Knowledge** · Mine faster and forage more food on the road. Mining Speed +20%, Foraged Nutrition Per Day +25% |
 | 4 | [Feat or two ability points](#feats-and-epic-boons) |
@@ -412,7 +412,7 @@ When loading an older save, duplicate training changes to an available proficien
 
 | Rank | Features and effects |
 |---:|---|
-| 3 | Inspiration lasts 15 seconds longer. Combat Inspiration adds a damage die to every weapon hit throughout.<br>**Combat Inspiration** · Your Bardic Inspiration adds 1d6 damage to each weapon hit before it expires. The die grows to d8 at Bard 5, d10 at 10 and d12 at 15.<br>**Martial Training** · Increase melee damage and shorten aim time. Melee Damage Factor +12%, Aiming Delay Factor -10% |
+| 3 | Inspiration lasts 15 seconds longer. Combat Inspiration adds a damage die to every weapon hit throughout.<br>**Combat Inspiration** · Your Bardic Inspiration adds 1d6 damage to each weapon hit before it expires. The die grows to d8 at Bard 5, d10 at 10 and d12 at 15.<br>**Martial Training** · Increase melee damage and shorten aim time. Aiming Delay Factor -10% |
 | 6 | **Extra Attack** · cooldowns ÷2 |
 | 14 | **Battle Magic** · While enabled, make one extra melee attack against an engaged foe within 6 seconds of casting a ranked spell. |
 
@@ -438,7 +438,7 @@ When loading an older save, duplicate training changes to an available proficien
 
 | Rank | Features and effects |
 |---:|---|
-| 1 | **Divine Order** · choose one<br>• Thaumaturge · Medical Tend Quality +12%, Social Impact +10%<br>• Protector · While wearing torso armor, block physical attack damage equal to your proficiency bonus. Does not stack with Warden. Melee Damage Factor +10% |
+| 1 | **Divine Order** · choose one<br>• Thaumaturge · Medical Tend Quality +12%, Social Impact +10%<br>• Protector · While wearing torso armor, block physical attack damage equal to your proficiency bonus. Does not stack with Warden.  |
 | 2 | **Channel Divinity** (active). You and each ally you can see within 5 cells heal up to 4–13 points of injury damage.<br>Shares Channel Divinity with Guided Strike.<br>**Divine Spark** · Spend Channel Divinity to mend an ally or sear a foe within 12 cells. The effect grows at levels 7, 13 and 18.<br>**Turn Undead** · Spend Channel Divinity to stun hostile shamblers, ghouls and bound dead within 8 cells for 6 seconds. Wisdom negates. |
 | 3 | **Choose a subclass** · Life, Light, Trickery, War, Knowledge, Grave, Arcana<br>[Hold Person](Guides/Casting.md#saving-throws) |
 | 4 | [Feat or two ability points](#feats-and-epic-boons) |
@@ -512,7 +512,7 @@ When loading an older save, duplicate training changes to an available proficien
 | Rank | Features and effects |
 |---:|---|
 | 3 | **Arcana Domain Spells** · Your Cleric spellbook adds Mage Hand, Shield, Mirror Image, Haste, Dimension Door and Steel Wind Strike as their ranks unlock.<br>**Arcane Abjuration** · Spend 1 Channel Divinity to silence a visible enemy within 12 cells for 6s. Summons and otherworldly creatures are also stunned for 3s. Wisdom negates both effects. |
-| 6 | **Unbinding Word** · Arcane Abjuration works while silenced and clears silence from you and visible classed allies within 6 cells, even on a successful save. |
+| 6 | **Unbinding Word** · Arcane Abjuration works while silenced. Even on a successful save it clears personal silence from you and visible classed allies within 6 cells. Silence spheres remain. |
 | 17 | **Arcane Mastery** · Choose one Wizard spell of each rank from 6 through 9. They are always prepared as Cleric spells. Arcane Abjuration also deals 24 radiant damage, halved on a successful save. |
 
 ## Druid
@@ -584,7 +584,7 @@ When loading an older save, duplicate training changes to an available proficien
 
 | Rank | Features and effects |
 |---:|---|
-| 1 | **Fighting Style** · choose one<br>Archery · Aim ranged weapons faster, including firearms.<br>Dueling · Hit harder with any melee weapon.<br>Defense · While wearing torso armor, take 5% less damage from physical hits.<br>Two-Weapon Fighting · Chain melee attacks faster, even with only one weapon equipped.<br>Great Weapon Fighting · A melee weapon weighing at least 2 kg deals 25% more damage on a direct hit.<br>Thrown Weapon Fighting · Pila and other thrown weapons deal 8 extra damage on a direct hit. Explosions are unaffected.<br>Unarmed Fighting · With empty hands, add 6 damage to each melee hit.<br>Blind Fighting · In darkness or below 50% Sight, deal 25% more melee damage and take 25% less from adjacent attacks.<br>Interception · With a weapon or physical shield, use your reaction to block 10 + proficiency damage from an adjacent ally’s weapon hit of 8 or more.<br>Protection · With a physical shield, use your reaction to halve a weapon hit of 8 or more against an adjacent ally.<br>**Second Wind** (active). You draw on a reserve of stamina to heal up to 6–25 points of injury damage.<br><br>**Weapon Mastery** · Choose Slow, Topple, Push or Vex in the Martial tray. Any weapon can trigger your chosen effect once every 6 seconds. All classes share this mastery. |
+| 1 | **Fighting Style** · choose one<br>Archery · Aim ranged weapons faster, including firearms.<br>Dueling · Melee weapon hits deal 8 extra damage.<br>Defense · While wearing torso armor, take 5% less damage from physical hits.<br>Two-Weapon Fighting · Chain melee attacks faster, even with only one weapon equipped.<br>Great Weapon Fighting · A melee weapon weighing at least 2 kg deals 25% more damage on a direct hit.<br>Thrown Weapon Fighting · Pila and other thrown weapons deal 8 extra damage on a direct hit. Explosions are unaffected.<br>Unarmed Fighting · With empty hands, add 6 damage to each melee hit.<br>Blind Fighting · In darkness or below 50% Sight, deal 25% more melee damage and take 25% less from adjacent attacks.<br>Interception · With a weapon or physical shield, use your reaction to block 10 + proficiency damage from an adjacent ally’s weapon hit of 8 or more.<br>Protection · With a physical shield, use your reaction to halve a weapon hit of 8 or more against an adjacent ally.<br>**Second Wind** (active). You draw on a reserve of stamina to heal up to 6–25 points of injury damage.<br><br>**Weapon Mastery** · Choose Slow, Topple, Push or Vex in the Martial tray. Any weapon can trigger your chosen effect once every 6 seconds. All classes share this mastery. |
 | 2 | **Action Surge** (active). Gain self haste for 6 s: move and work twice as fast, aim faster and recover from weapon attacks twice as fast. Cooldown 6 s.<br>**Tactical Mind** · Learn drills faster and put them to work on the production line. Global Learning Factor +10%, General Labor Speed +10% |
 | 3 | **Choose a subclass** · Champion, Battle Master, Eldritch Knight, Psi Warrior, Banneret, Arcane Archer |
 | 4 | [Feat or two ability points](#feats-and-epic-boons) |
@@ -610,7 +610,7 @@ When loading an older save, duplicate training changes to an available proficien
 | Rank | Features and effects |
 |---:|---|
 | 3 | Second Wind heals 5 more damage.<br>**Improved Critical** · Your physical attacks have a 10% chance to deal double damage.<br>**Remarkable Athlete** · Move 6% faster and carry 15% more. After a critical hit, move another 50% faster for 3 seconds. Move Speed +6%, Carrying Capacity +15% |
-| 7 | **Fighting Style** · choose one<br>• Archery · Aiming Delay Factor -10%<br>• Dueling · Melee Damage Factor +10%<br>• Defense · While wearing torso armor, take 5% less damage from physical hits.<br>• Two-Weapon Fighting · Melee Cooldown Factor -15%<br>• Great Weapon Fighting · A melee weapon weighing at least 2 kg deals 25% more damage on a direct hit.<br>• Thrown Weapon Fighting · Pila and other thrown weapons deal 8 extra damage on a direct hit. Explosions are unaffected.<br>• Unarmed Fighting · With empty hands, add 6 damage to each melee hit.<br>• Blind Fighting · In darkness or below 50% Sight, deal 25% more melee damage and take 25% less from adjacent attacks.<br>• Interception · With a weapon or physical shield, use your reaction to block 10 + proficiency damage from an adjacent ally’s weapon hit of 8 or more.<br>• Protection · With a physical shield, use your reaction to halve a weapon hit of 8 or more against an adjacent ally. |
+| 7 | **Fighting Style** · choose one<br>• Archery · Aiming Delay Factor -10%<br>• Dueling · Melee weapon hits deal 8 extra damage.<br>• Defense · While wearing torso armor, take 5% less damage from physical hits.<br>• Two-Weapon Fighting · Melee Cooldown Factor -15%<br>• Great Weapon Fighting · A melee weapon weighing at least 2 kg deals 25% more damage on a direct hit.<br>• Thrown Weapon Fighting · Pila and other thrown weapons deal 8 extra damage on a direct hit. Explosions are unaffected.<br>• Unarmed Fighting · With empty hands, add 6 damage to each melee hit.<br>• Blind Fighting · In darkness or below 50% Sight, deal 25% more melee damage and take 25% less from adjacent attacks.<br>• Interception · With a weapon or physical shield, use your reaction to block 10 + proficiency damage from an adjacent ally’s weapon hit of 8 or more.<br>• Protection · With a physical shield, use your reaction to halve a weapon hit of 8 or more against an adjacent ally. |
 | 10 | **Heroic Warrior** · After a critical hit, gain 30% melee and ranged accuracy for 6 seconds. |
 | 15 | **Superior Critical** · Your critical hit chance increases to 15%. |
 | 18 | **Survivor** · While awake and at half health or below, heal up to 5 + your Constitution modifier in fresh injuries every 6 seconds. Minimum 1. |
@@ -623,7 +623,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 7 | Learn the remaining maneuver. Superiority Dice increase to 5.<br>**Know Your Enemy** · Inspect a visible enemy within 16 cells to learn its health, resistances and immunities. Reveal its subclass, feats and prepared spells in the Attributes tab. |
 | 10 | Parry now blocks 30 plus its DEX bonus. Precision Attack adds +10 accuracy.<br>**Improved Superiority** · Your superiority die grows from d8 to d10 for Parry and Precision Attack. Melee recovery is 8% faster. Melee Cooldown Factor -8% |
 | 15 | Superiority Dice increase to 6.<br>**Relentless** · When out of Superiority Dice, use a d6 for Parry or Precision Attack once every 30 seconds. |
-| 18 | Parry now blocks 36 plus its DEX bonus. Precision Attack adds +12 accuracy.<br>**Master of Maneuvers** · Land heavier blows and shorten the pause between bursts. Melee Damage Factor +22%, Ranged Cooldown Factor -15% |
+| 18 | Parry now blocks 36 plus its DEX bonus. Precision Attack adds +12 accuracy.<br>**Master of Maneuvers** · Land heavier blows and shorten the pause between bursts. Ranged Cooldown Factor -15% |
 
 ### Eldritch Knight
 
@@ -672,7 +672,7 @@ When loading an older save, duplicate training changes to an available proficien
 
 | Rank | Features and effects |
 |---:|---|
-| 1 | **Martial Arts** · Strike faster and harder with any melee weapon. Melee Cooldown Factor -8%, Melee Damage Factor +6%<br>**Unarmored Defense** · Without torso armor, add 2 plus your positive Wisdom modifier to melee dodge and twice that many points to ranged evasion. With Barbarian training, use this defense only when Wisdom exceeds Constitution. |
+| 1 | **Martial Arts** · Strike faster and harder with any melee weapon. Melee Cooldown Factor -8%<br>**Unarmored Defense** · Without torso armor, add 2 plus your positive Wisdom modifier to melee dodge and twice that many points to ranged evasion. With Barbarian training, use this defense only when Wisdom exceeds Constitution. |
 | 2 | **Flurry of Blows** (active). Reduce melee cooldown by 45–55% and increase melee hit chance by 15%.<br>Duration   ·   5–11 seconds   ·   Costs 1 Focus.<br>**Patient Defense** · Spend 1 Focus to take 35% less attack damage for 3 seconds.<br>**Step of the Wind** · With no torso armor, spend 1 Focus to move 75% faster for 3 seconds.<br>**Unarmored Movement** · Move 10% faster without torso armor.<br>**Uncanny Metabolism** · Once per day, recover all spent Focus. |
 | 3 | **Choose a subclass** · Warrior of Mercy, Warrior of Shadow, Warrior of the Elements, Warrior of the Open Hand, Warrior of the Mystic Arts<br>**Deflect Attacks** · Arm for 3 s or enable automation. Block up to 15 + Monk rank + positive DEX modifier in physical damage. Uses the shared 6 s reaction lock. |
 | 4 | [Feat or two ability points](#feats-and-epic-boons)<br>**Slow Fall** · Find footing sooner after a staggering hit. Stagger Duration Factor -25% |
@@ -718,7 +718,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 3 | **Elemental Attunement** · Choose fire, cold or acid out of combat. A melee hit adds 6 damage once per second, rising to 12 at rank 17. |
 | 6 | **Elemental Burst** · Spend 2 Focus to deal 12 plus Monk rank in elemental damage to enemies within 3 cells of a foe. Dexterity halves. |
 | 11 | **Stride of the Elements** · Move 20% faster without torso armor and spring fewer traps. Pawn Trap Spring Chance -20% |
-| 17 | **Elemental Epitome** · Hit harder and take half damage from your chosen element while Elemental Attunement is on. Melee Damage Factor +30% |
+| 17 | **Elemental Epitome** · Hit harder and take half damage from your chosen element while Elemental Attunement is on. |
 
 ### Warrior of the Open Hand
 
@@ -745,7 +745,7 @@ When loading an older save, duplicate training changes to an available proficien
 | Rank | Features and effects |
 |---:|---|
 | 1 | **Lay on Hands** (active). Spend 1 or 5 points to mend that many fresh injury points on yourself or an adjacent ally, or spend 5 points to clear poison. Your pool holds 5–100 points.<br><br>**Weapon Mastery** · Choose Slow, Topple, Push or Vex in the Martial tray. Any weapon can trigger your chosen effect once every 6 seconds. All classes share this mastery. |
-| 2 | **Fighting Style** · choose one<br>• Archery · Aiming Delay Factor -10%<br>• Dueling · Melee Damage Factor +10%<br>• Defense · While wearing torso armor, take 5% less damage from physical hits.<br>• Two-Weapon Fighting · Melee Cooldown Factor -15%<br>• Great Weapon Fighting · A melee weapon weighing at least 2 kg deals 25% more damage on a direct hit.<br>• Thrown Weapon Fighting · Pila and other thrown weapons deal 8 extra damage on a direct hit. Explosions are unaffected.<br>• Unarmed Fighting · With empty hands, add 6 damage to each melee hit.<br>• Blind Fighting · In darkness or below 50% Sight, deal 25% more melee damage and take 25% less from adjacent attacks.<br>• Interception · With a weapon or physical shield, use your reaction to block 10 + proficiency damage from an adjacent ally’s weapon hit of 8 or more.<br>• Protection · With a physical shield, use your reaction to halve a weapon hit of 8 or more against an adjacent ally.<br>**Paladin's Smite** · Arm Smite for 30 seconds. Your next damaging melee weapon hit on a foe spends one rank 1 slot to deal 18 extra radiant damage, or 27 against Fiends and Undead. |
+| 2 | **Fighting Style** · choose one<br>• Archery · Aiming Delay Factor -10%<br>• Dueling · Melee weapon hits deal 8 extra damage.<br>• Defense · While wearing torso armor, take 5% less damage from physical hits.<br>• Two-Weapon Fighting · Melee Cooldown Factor -15%<br>• Great Weapon Fighting · A melee weapon weighing at least 2 kg deals 25% more damage on a direct hit.<br>• Thrown Weapon Fighting · Pila and other thrown weapons deal 8 extra damage on a direct hit. Explosions are unaffected.<br>• Unarmed Fighting · With empty hands, add 6 damage to each melee hit.<br>• Blind Fighting · In darkness or below 50% Sight, deal 25% more melee damage and take 25% less from adjacent attacks.<br>• Interception · With a weapon or physical shield, use your reaction to block 10 + proficiency damage from an adjacent ally’s weapon hit of 8 or more.<br>• Protection · With a physical shield, use your reaction to halve a weapon hit of 8 or more against an adjacent ally.<br>**Paladin's Smite** · Arm Smite for 30 seconds. Your next damaging melee weapon hit on a foe spends one rank 1 slot to deal 18 extra radiant damage, or 27 against Fiends and Undead. |
 | 3 | **Choose a subclass** · Oath of Devotion, Oath of Glory, Oath of the Ancients, Oath of Vengeance, Oath of the Noble Genies<br>**Channel Divinity** · Spend a use to invoke your oath. Two uses, rising to three at level 11. Each returns after 6 colony hours. |
 | 4 | [Feat or two ability points](#feats-and-epic-boons) |
 | 5 | **Extra Attack** · cooldowns ÷2<br>**Faithful Steed** · Once per colony day, call a spirit mount for free. With Giddy-Up, summon your Find Steed companion until dismissed or lost. Otherwise gain 35% movement speed and 50% carrying capacity for 24 hours. |
@@ -817,7 +817,7 @@ When loading an older save, duplicate training changes to an available proficien
 | Rank | Features and effects |
 |---:|---|
 | 1 | **Favored Enemy** · Hunter’s Mark deals 4 extra damage once per second for 60 seconds. Transfer it when prey falls. Gain 2 free uses every 24 hours, plus one at ranks 5, 9, 13 and 17. Further casts use a rank 1 slot.<br>**Weapon Mastery** · Choose Slow, Topple, Push or Vex in the Martial tray. Any weapon can trigger your chosen effect once every 6 seconds. All classes share this mastery. |
-| 2 | **Fighting Style** · choose one<br>• Archery · Aiming Delay Factor -10%<br>• Dueling · Melee Damage Factor +10%<br>• Defense · While wearing torso armor, take 5% less damage from physical hits.<br>• Two-Weapon Fighting · Melee Cooldown Factor -15%<br>• Great Weapon Fighting · A melee weapon weighing at least 2 kg deals 25% more damage on a direct hit.<br>• Thrown Weapon Fighting · Pila and other thrown weapons deal 8 extra damage on a direct hit. Explosions are unaffected.<br>• Unarmed Fighting · With empty hands, add 6 damage to each melee hit.<br>• Blind Fighting · In darkness or below 50% Sight, deal 25% more melee damage and take 25% less from adjacent attacks.<br>• Interception · With a weapon or physical shield, use your reaction to block 10 + proficiency damage from an adjacent ally’s weapon hit of 8 or more.<br>• Protection · With a physical shield, use your reaction to halve a weapon hit of 8 or more against an adjacent ally.<br>**Deft Explorer** · Forage more on the road and spring fewer traps. Foraged Nutrition Per Day +25%, Pawn Trap Spring Chance -12% |
+| 2 | **Fighting Style** · choose one<br>• Archery · Aiming Delay Factor -10%<br>• Dueling · Melee weapon hits deal 8 extra damage.<br>• Defense · While wearing torso armor, take 5% less damage from physical hits.<br>• Two-Weapon Fighting · Melee Cooldown Factor -15%<br>• Great Weapon Fighting · A melee weapon weighing at least 2 kg deals 25% more damage on a direct hit.<br>• Thrown Weapon Fighting · Pila and other thrown weapons deal 8 extra damage on a direct hit. Explosions are unaffected.<br>• Unarmed Fighting · With empty hands, add 6 damage to each melee hit.<br>• Blind Fighting · In darkness or below 50% Sight, deal 25% more melee damage and take 25% less from adjacent attacks.<br>• Interception · With a weapon or physical shield, use your reaction to block 10 + proficiency damage from an adjacent ally’s weapon hit of 8 or more.<br>• Protection · With a physical shield, use your reaction to halve a weapon hit of 8 or more against an adjacent ally.<br>**Deft Explorer** · Forage more on the road and spring fewer traps. Foraged Nutrition Per Day +25%, Pawn Trap Spring Chance -12% |
 | 3 | **Choose a subclass** · Beast Master, Fey Wanderer, Gloom Stalker, Hunter, Winter Walker, Hollow Warden |
 | 4 | [Feat or two ability points](#feats-and-epic-boons) |
 | 5 | **Extra Attack** · cooldowns ÷2 |
@@ -868,7 +868,7 @@ When loading an older save, duplicate training changes to an available proficien
 
 | Rank | Features and effects |
 |---:|---|
-| 3 | **Hunter's Prey** · choose one<br>• Colossus Slayer · Melee Damage Factor +10%, Ranged Cooldown Factor -6%<br>• Horde Breaker · Melee Cooldown Factor -10%, Aiming Delay Factor -10%<br>**Hunter's Lore** · Inspect the health and known resistances of visible marked prey in the Hunter’s Mark tooltip. |
+| 3 | **Hunter's Prey** · choose one<br>• Colossus Slayer · Ranged Cooldown Factor -6%<br>• Horde Breaker · Melee Cooldown Factor -10%, Aiming Delay Factor -10%<br>**Hunter's Lore** · Inspect the health and known resistances of visible marked prey in the Hunter’s Mark tooltip. |
 | 7 | **Defensive Tactics** · choose one<br>• Multiattack Defense · Take 40% less weapon damage from the same attacker until 3 seconds pass between hits.<br>• Escape the Horde · Move Speed +12%, Stagger Duration Factor -25% |
 | 10 | Tireless restores an additional 10% rest. |
 | 11 | **Superior Hunter's Prey** · Increase the bonus damage of either Hunter’s Prey choice from 3 to 6. |
@@ -1065,7 +1065,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 2 | **Field Invocations** · choose one<br>• Devil's Sight · Hunting Stealth +15%, Pawn Trap Spring Chance -10%<br>• Eldritch Mind · Mental Break Threshold -10%, Global Learning Factor +8%<br>• Fiendish Vigor · Pain Shock Threshold +8%, Injury Healing Factor +15%<br>**Magical Cunning** · Restore half your Pact capacity, rounded up, once per 24 colony hours. |
 | 3 | **Choose a subclass** · Archfey, Celestial, Fiend, Great Old One, Undead, Vestige |
 | 4 | [Feat or two ability points](#feats-and-epic-boons) |
-| 5 | **Further Invocations** · choose one<br>• Eldritch Might · Carrying Capacity +15%, Melee Damage Factor +12%<br>• Otherworldly Leap · While drafted, leap up to 8 cells across open ground. Roofs and walls block the jump. Shares a 6-second cooldown with other leaps.<br>• Gaze of Two Minds · Link to an ally in sight within 10 cells. For 30 seconds, reveal hidden creatures within 16 cells of the ally every 6 seconds, even if the ally moves out of your sight. |
+| 5 | **Further Invocations** · choose one<br>• Eldritch Might · Carrying Capacity +15%<br>• Otherworldly Leap · While drafted, leap up to 8 cells across open ground. Roofs and walls block the jump. Shares a 6-second cooldown with other leaps.<br>• Gaze of Two Minds · Link to an ally in sight within 10 cells. For 30 seconds, reveal hidden creatures within 16 cells of the ally every 6 seconds, even if the ally moves out of your sight. |
 | 6 | No new base feature. Check your subclass below. |
 | 7 | **Eldritch Insight** · choose one<br>• Lessons of the First Ones · Global Learning Factor +12%<br>• Anatomical Insight · Medical Tend Quality +12%, Medical Surgery Success Chance +6% |
 | 8 | [Feat or two ability points](#feats-and-epic-boons) |
@@ -1078,7 +1078,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 15 | **Protective Invocations** · choose one<br>• Eldritch Armor · Gain permanent Mage Armor. Only the stronger of steel plate and worn armor applies at each hit location. Rest Fall Rate Factor -12%<br>• Deathless Flesh · Immunity Gain Speed +30%, Injury Healing Factor +35%<br>**Mystic Arcanum VIII** · Choose one rank 8 Warlock spell. Cast it once every 24 colony hours using its own Arcanum. |
 | 16 | [Feat or two ability points](#feats-and-epic-boons) |
 | 17 | **Mystic Arcanum IX** · Choose one rank 9 Warlock spell. Cast it once every 24 colony hours using its own Arcanum. |
-| 18 | **Final Invocation** · choose one<br>• Unyielding Will · Pain Shock Threshold +18%, Stagger Duration Factor -30%<br>• Devouring Blade · Melee Damage Factor +22%, Melee Cooldown Factor -14%<br>• Eternal Vigil · Rest Rate Multiplier +35%, Mental Break Threshold -18% |
+| 18 | **Final Invocation** · choose one<br>• Unyielding Will · Pain Shock Threshold +18%, Stagger Duration Factor -30%<br>• Devouring Blade · Melee Cooldown Factor -14%<br>• Eternal Vigil · Rest Rate Multiplier +35%, Mental Break Threshold -18% |
 | 19 | [Choose an epic boon](#feats-and-epic-boons) |
 | 20 | **Eldritch Master** · Magical Cunning restores every spent Pact slot. |
 
@@ -1169,14 +1169,14 @@ When loading an older save, duplicate training changes to an available proficien
 |---:|---|
 | 3 | **Abjuration Savant** · Abjuration spells take 25% less time to cast.<br>**Arcane Ward** · Each rank of an Abjuration spell adds 12 points to your ward against direct hits. The ward holds up to four times your Wizard level plus twice your Intelligence modifier (minimum modifier +1). |
 | 6 | **Projected Ward** · Your ward also shields members of your faction within four cells. Pause automation to keep it for yourself. |
-| 10 | **Spell Breaker** · You can cast Shield in magical silence. Doing so ends the silence on you. |
+| 10 | **Spell Breaker** · You can cast Shield while silenced. It clears personal silence but leaves silence spheres intact. |
 | 14 | **Spell Resistance** · Halve spell damage. Roll twice on saving throws against spells and use the higher die. |
 
 ### Divination
 
 | Rank | Features and effects |
 |---:|---|
-| 3 | **Divination Savant** · Spells that require a saving throw take 25% less time to cast.<br>**Portent** · Automatically reroll a failed saving throw. Each of your two uses returns after 24 hours. |
+| 3 | **Divination Savant** · Divination spells and spells that require a saving throw take 25% less time to cast. This reduction applies only once.<br>**Portent** · Automatically reroll a failed saving throw. Each of your two uses returns after 24 hours. |
 | 6 | **Expert Divination** · Foresee the moment to bind your opponent. Cast Hold Person without a slot once every six hours. |
 | 10 | **Third Eye** · For 60 seconds, see through disguises and reveal hidden creatures in sight within 16 cells every 6 seconds. Once per day. |
 | 14 | **Greater Portent** · Gain a third use of Portent. |

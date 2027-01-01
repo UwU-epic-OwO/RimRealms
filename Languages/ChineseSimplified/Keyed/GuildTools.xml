@@ -3,7 +3,7 @@
   <RR_MendTo>修复至 {0}%</RR_MendTo>
   <RR_RodDanger>释放定身棒可能使屋顶坍塌并砸中 {0}。仍要释放吗？</RR_RodDanger>
   <RR_ReleaseRod>释放定身棒</RR_ReleaseRod>
-  <RR_CancelMagic>取消魔法作业</RR_CancelMagic>
+  <RR_CancelMagic>取消附魔作业</RR_CancelMagic>
   <RR_PaintOrder>绘制成真</RR_PaintOrder>
   <RR_ImproveOrder>涂抹完美之油</RR_ImproveOrder>
   <RR_ArtistOdds>{0}   ·   成功率 {1}</RR_ArtistOdds>

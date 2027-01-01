@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <RimDND_Attributes>Attributes</RimDND_Attributes>
+  <RR_WizardConjurer>Conjurer</RR_WizardConjurer>
+  <RR_WizardEnchanter>Enchanter</RR_WizardEnchanter>
+  <RR_WizardNecromancer>Necromancer</RR_WizardNecromancer>
+  <RR_WizardTransmuter>Transmuter</RR_WizardTransmuter>
   <RimRealms_DivinationSchool>Divination</RimRealms_DivinationSchool>
   <RimRealms_LightDomain>Light</RimRealms_LightDomain>
   <RimRealms_SlowMastery>Slow</RimRealms_SlowMastery>
