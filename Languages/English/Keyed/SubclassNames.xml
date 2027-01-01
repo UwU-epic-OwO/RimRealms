@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_Sub_Wizard_Abjuration>Abjurer</RR_Sub_Wizard_Abjuration>
+  <RR_Sub_Wizard_Conjurer>Conjurer</RR_Sub_Wizard_Conjurer>
+  <RR_Sub_Wizard_Divination>Diviner</RR_Sub_Wizard_Divination>
+  <RR_Sub_Wizard_Enchanter>Enchanter</RR_Sub_Wizard_Enchanter>
+  <RR_Sub_Wizard_Evocation>Evoker</RR_Sub_Wizard_Evocation>
+  <RR_Sub_Wizard_Illusion>Illusionist</RR_Sub_Wizard_Illusion>
+  <RR_Sub_Wizard_Necromancer>Necromancer</RR_Sub_Wizard_Necromancer>
+  <RR_Sub_Wizard_Transmuter>Transmuter</RR_Sub_Wizard_Transmuter>
+  <RR_Sub_Cleric_Life>Life Domain</RR_Sub_Cleric_Life>
+  <RR_Sub_Cleric_Light>Light Domain</RR_Sub_Cleric_Light>
+  <RR_Sub_Cleric_Trickery>Trickery Domain</RR_Sub_Cleric_Trickery>
+  <RR_Sub_Cleric_War>War Domain</RR_Sub_Cleric_War>
+  <RR_Sub_Cleric_Knowledge>Knowledge Domain</RR_Sub_Cleric_Knowledge>
+  <RR_Sub_Cleric_Grave>Grave Domain</RR_Sub_Cleric_Grave>
+  <RR_Sub_Cleric_Arcana>Arcana Domain</RR_Sub_Cleric_Arcana>
+  <RR_Sub_Bard_Dance>College of Dance</RR_Sub_Bard_Dance>
+  <RR_Sub_Bard_Glamour>College of Glamour</RR_Sub_Bard_Glamour>
+  <RR_Sub_Bard_Lore>College of Lore</RR_Sub_Bard_Lore>
+  <RR_Sub_Bard_Valor>College of Valor</RR_Sub_Bard_Valor>
+  <RR_Sub_Druid_Land>Circle of the Land</RR_Sub_Druid_Land>
+  <RR_Sub_Druid_Moon>Circle of the Moon</RR_Sub_Druid_Moon>
+  <RR_Sub_Druid_Sea>Circle of the Sea</RR_Sub_Druid_Sea>
+  <RR_Sub_Druid_Stars>Circle of the Stars</RR_Sub_Druid_Stars>
+  <RR_Sub_Barbarian_Berserker>Path of the Berserker</RR_Sub_Barbarian_Berserker>
+  <RR_Sub_Barbarian_Wild_Heart>Path of the Wild Heart</RR_Sub_Barbarian_Wild_Heart>
+  <RR_Sub_Barbarian_World_Tree>Path of the World Tree</RR_Sub_Barbarian_World_Tree>
+  <RR_Sub_Barbarian_Zealot>Path of the Zealot</RR_Sub_Barbarian_Zealot>
+  <RR_Sub_Warlock_Archfey>Archfey Patron</RR_Sub_Warlock_Archfey>
+  <RR_Sub_Warlock_Celestial>Celestial Patron</RR_Sub_Warlock_Celestial>
+  <RR_Sub_Warlock_Fiend>Fiend Patron</RR_Sub_Warlock_Fiend>
+  <RR_Sub_Warlock_Great_Old_One>Great Old One Patron</RR_Sub_Warlock_Great_Old_One>
+  <RR_Sub_Warlock_Undead>Undead Patron</RR_Sub_Warlock_Undead>
+  <RR_Sub_Sorcerer_Aberrant>Aberrant Sorcery</RR_Sub_Sorcerer_Aberrant>
+  <RR_Sub_Sorcerer_Clockwork>Clockwork Sorcery</RR_Sub_Sorcerer_Clockwork>
+  <RR_Sub_Sorcerer_Draconic>Draconic Sorcery</RR_Sub_Sorcerer_Draconic>
+  <RR_Sub_Sorcerer_Wild_Magic>Wild Magic Sorcery</RR_Sub_Sorcerer_Wild_Magic>
+  <RR_Sub_Sorcerer_Spellfire>Spellfire Sorcery</RR_Sub_Sorcerer_Spellfire>
+  <RR_Sub_Sorcerer_Shadow>Shadow Magic</RR_Sub_Sorcerer_Shadow>
+</LanguageData>

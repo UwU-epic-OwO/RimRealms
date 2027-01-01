@@ -98,6 +98,7 @@ public sealed class FeatBrowserChecks : GameComponent
     public FeatBrowserChecks(Game game){}
     int frame;
     ClassWindow editor;
+    ClassWindow.TipSamples tips;
     void Report(string line)=>File.AppendAllText(Path.Combine(GenFilePaths.SaveDataFolderPath,"feat.txt"),line+"\n");
     void Check(bool ok,string label){if(!ok)throw new Exception(label);Report("OK "+label);}
     public override void GameComponentUpdate(){
@@ -117,7 +118,15 @@ public sealed class FeatBrowserChecks : GameComponent
                 string name=new[]{"Review","Grid","Filter","Locked","Staged","Origin","Ledger","Retrained","Boon"}[frame/10-1];
                 ScreenCapture.CaptureScreenshot(Path.Combine(GenFilePaths.SaveDataFolderPath,name+".png"));
             }
-            if(frame==99){
+            if(GenCommandLine.CommandLineArgPassed("rrtips")){
+                if(frame==19){tips=new ClassWindow.TipSamples();editor.PreviewAthlete();}
+                if(frame is 19 or 62 or 89)editor.AuditTips(tips,Report);
+                if(frame==97)editor.InspectPath();
+                if(frame==102)ScreenCapture.CaptureScreenshot(Path.Combine(GenFilePaths.SaveDataFolderPath,"Path.png"));
+                if(frame==103)Find.WindowStack.Add(tips);
+                if(frame==108)ScreenCapture.CaptureScreenshot(Path.Combine(GenFilePaths.SaveDataFolderPath,"Tips.png"));
+            }
+            if(frame==110){
                 foreach(var m in Log.Messages.Where(m=>m.type==LogMessageType.Error))throw new Exception(m.text);
                 Report("PASS");Application.Quit();
             }

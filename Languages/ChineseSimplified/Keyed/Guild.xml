@@ -9,7 +9,7 @@
   <RR_ShowSite>显示目的地</RR_ShowSite>
   <RR_Assault>击败首领。走出红圈或击晕首领即可躲避攻击。右键点击囚犯并选择「释放囚犯」。</RR_Assault>
   <RR_Freed>俘虏已加入殖民地。已获得解救奖励。</RR_Freed>
-  <RR_Incoming>3 秒后重击！</RR_Incoming>
+  <RR_Incoming>3 秒后发动猛击！</RR_Incoming>
   <RR_GuildReturn>请在任务截止前让一名幸存队员返回基地。之后可在公告板领取报酬。</RR_GuildReturn>
   <RR_GuildClaim>队员已经回家。请到公会公告板领取报酬。</RR_GuildClaim>
   <RR_Paid>已收到报酬及{0}。</RR_Paid>

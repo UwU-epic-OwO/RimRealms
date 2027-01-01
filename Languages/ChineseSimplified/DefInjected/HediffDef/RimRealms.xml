@@ -9,9 +9,9 @@
   <RR_PsychicTrauma.stages.overwhelmed.label>心神崩溃</RR_PsychicTrauma.stages.overwhelmed.label>
   <RR_PsychicTrauma.stages.blackout.label>昏迷</RR_PsychicTrauma.stages.blackout.label>
   <RR_Contagion.description>一种不会传染他人的魔法疾病。每次体质豁免检定失败都会加重高热。三次豁免检定成功即可痊愈。三次失败后，除非以魔法治愈，否则疾病会自然走完病程。</RR_Contagion.description>
-  <RimRealms_Withering.label>黯蚀创伤</RimRealms_Withering.label>
-  <RimRealms_Withering.description>黯蚀魔法使该部位变得脆弱且变色。创伤可随时间与护理愈合。</RimRealms_Withering.description>
-  <RimRealms_Withering.labelNoun>一处黯蚀创伤</RimRealms_Withering.labelNoun>
+  <RimRealms_Withering.label>暗蚀创伤</RimRealms_Withering.label>
+  <RimRealms_Withering.description>暗蚀魔法使该部位变得脆弱且变色。创伤可随时间与护理愈合。</RimRealms_Withering.description>
+  <RimRealms_Withering.labelNoun>一处暗蚀创伤</RimRealms_Withering.labelNoun>
   <RimRealms_FamiliarSight.label>魔宠视觉</RimRealms_FamiliarSight.label>
   <RimRealms_FamiliarSight.description>附近的灵猫与此法师共享感官。</RimRealms_FamiliarSight.description>
   <RimRealms_ChangedBody.label>已变形</RimRealms_ChangedBody.label>

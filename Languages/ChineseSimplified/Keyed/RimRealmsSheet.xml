@@ -4,7 +4,7 @@
   <RRText_SheetPatch_Mental>智力、感知和魅力中最高的一项决定施法强度。优先使用免费施法次数，用完后再消耗职业法术位。</RRText_SheetPatch_Mental>
   <RRText_SheetPatch_Fire>余烬鳞片赋予火焰抗性。</RRText_SheetPatch_Fire>
   <RRText_SheetPatch_Poison>余烬鳞片赋予毒素抗性。</RRText_SheetPatch_Poison>
-  <RRText_SheetPatch_Necrotic>余烬鳞片赋予黯蚀抗性。</RRText_SheetPatch_Necrotic>
+  <RRText_SheetPatch_Necrotic>余烬鳞片赋予暗蚀抗性。</RRText_SheetPatch_Necrotic>
   <RRText_SheetPatch_Giant>巨人血统</RRText_SheetPatch_Giant>
   <RRText_SheetPatch_Grow>&lt;b&gt;5 级 · 巨型化&lt;/b&gt;</RRText_SheetPatch_Grow>
   <RRText_SheetPatch_GrowEffect>每日一次，变大 60 秒。近战伤害提高 40%，移动速度提高 25%，负重能力提高 50%。</RRText_SheetPatch_GrowEffect>
@@ -126,7 +126,7 @@
   <RR_Aim_secretChest>请选择视线内货物所在的格子。</RR_Aim_secretChest>
   <RR_TreatCondition>治疗 {0}</RR_TreatCondition>
   <RR_StunLimit>震慑至多 {0} 秒</RR_StunLimit>
-  <RR_WordDamage>{0} 点黯蚀伤害</RR_WordDamage>
+  <RR_WordDamage>{0} 点暗蚀伤害</RR_WordDamage>
   <RR_WordPreview>生命力 {0}  ·  {1}</RR_WordPreview>
   <RR_ApproachCast>先移动至施法范围内再施法</RR_ApproachCast>
   <RR_HandHint>选择散落物品或定身棒 · 每次最多 {0} 千克 · 射程 12 格</RR_HandHint>

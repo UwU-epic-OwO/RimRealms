@@ -31,6 +31,7 @@ public sealed partial class ClassWindow
         internal string id,title,body,reason,bonus;
         internal string[] scores;
         internal bool Available=>reason=="";
+        internal string Tooltip=>title+"\n"+body+(Available?"":"\n"+reason);
         internal bool Matches(string query,Role role,string score,bool available)=>
             (!available || Available) && (role==0 || (Roles(id)&role)!=0) && (score=="" || scores.Contains(score)) &&
             (query=="" || new[]{id,title,body,bonus}.Any(s=>s.Contains(query,StringComparison.OrdinalIgnoreCase)));
@@ -71,7 +72,7 @@ public sealed partial class ClassWindow
                 return comp.ChoiceScore(d,i)-returned<d.AllocationCap(i);
             })))reason=FB("Cap");
             string bonus=scores.Length==0?"":scores.Length==6?FB("Any"):"+1 "+string.Join("/",scores.Select(DisplayText.Get));
-            return new FeatEntry{id=id,title=DisplayText.Get(id),body=DisplayText.Get(FeatDescription(id)),
+            return new FeatEntry{id=id,title=id==ClassCatalog.Improvement?FB("ASI"):DisplayText.Get(id),body=DisplayText.Get(FeatDescription(id,bonus==""?null:bonus)),
                 reason=reason,scores=scores,bonus=bonus};
         }
         page.entries=pool.Where(id=>id!=ClassCatalog.Improvement).Select(Entry).OrderBy(e=>e.title).ToArray();
@@ -169,7 +170,7 @@ public sealed partial class ClassWindow
                         TextAt(x+46,y,tw,sub==""?rh-4:rh/2,e.title,color);
                         if(sub!="")TextAt(x+46,y+rh/2-3,tw,rh/2,sub,e.Available?Green:Dim);
                     }
-                    TooltipHandler.TipRegion(r,e.title+(e.bonus==""?"":"\n"+e.bonus)+(e.reason==""?"":"\n"+e.reason));
+                    if(Mouse.IsOver(r))TooltipHandler.TipRegion(r,e.Tooltip);
                     if(Widgets.ButtonInvisible(r))p.Preview(e);
                 }
             }finally{Widgets.EndScrollView();}

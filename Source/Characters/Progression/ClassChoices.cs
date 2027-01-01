@@ -77,10 +77,12 @@ public sealed partial class ClassWindow
                 DisplayText.Get(p.detail).Contains(term,StringComparison.OrdinalIgnoreCase);
         }).ToArray();
     }
-    static string FeatDescription(string name){
+    static string FeatDescription(string name,string bonus=null){
         string desc=Stats(ClassCatalog.Choice(name));
-        if(ClassCatalog.PointsFor(name)==1 && !name.StartsWith("Boon of "))
-            desc=desc.Replace("+1 to a related ability","+1   ·   "+string.Join(" / ",Progression.Related(name)));
+        if(ClassCatalog.PointsFor(name)==1){
+            var scores=Progression.Related(name);
+            desc=desc.Replace("+1 to a related ability",bonus??(scores.Length==6?FB("Any"):"+1   ·   "+string.Join(" / ",scores)));
+        }
         return desc;
     }
     bool FeatFits(string name){
@@ -227,10 +229,9 @@ public sealed partial class ClassWindow
                     // Lead with the ability the player will use rather than the shared school or spell-list entry.
                     var entry=unlocks.FirstOrDefault(f=>f.Rank==3 && !f.Reserved && !f.Name.EndsWith(" Savant",StringComparison.Ordinal) &&
                         !f.Name.EndsWith(" Spells",StringComparison.Ordinal) && f.Name is not ("Lunar Repertoire" or "Guiding Whispers"))
-                        ??unlocks.FirstOrDefault(f=>!f.Reserved);
-                    string desc=entry==null?"Open the class path for details.":DisplayText.Get(entry.Name)+"\n"+DisplayText.Get(Stats(entry).Split('\n').Last());
-                    if(bonus!=null)desc=bonus.Title+"   ·   "+string.Join(" / ",bonus.Options);
-                    if(path==PathClass.Wizard && name=="Evocation")desc="Your Fire Bolt and each ray of Scorching Ray deal 2 extra damage.";
+                        ??unlocks.FirstOrDefault(f=>!f.Reserved && (bonus==null || f.Rank==3));
+                    string desc=entry==null?"Open the class path for details.":DisplayText.Get(entry.Name)+"\n"+DisplayText.Get(Stats(entry));
+                    if(bonus!=null)desc=(entry==null?"":desc+"\n")+bonus.Title+"   ·   "+string.Join(" / ",bonus.Options);
                     if(!ClassCatalog.Allows(path,name,false))desc="RR_SubGate".Translate()+"\n"+desc;
                     if(Item(ref r,BranchIcon(path,name),DisplayText.Specialization(path,name),desc,specialty==name,true)){
                         Browse(comp,path,name,ChooseSubclass);break;

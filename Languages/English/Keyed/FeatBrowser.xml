@@ -3,8 +3,9 @@
   <RR_FB_Title>Choose a feat</RR_FB_Title>
   <RR_FB_Boon>Choose an epic boon</RR_FB_Boon>
   <RR_FB_Origin>Choose an origin feat</RR_FB_Origin>
-  <RR_FB_Improve>Ability improvement  +2</RR_FB_Improve>
-  <RR_FB_ImproveTip>Spend two ability points instead of taking a feat.</RR_FB_ImproveTip>
+  <RR_FB_ASI>Ability Score Improvement</RR_FB_ASI>
+  <RR_FB_Improve>ASI  +2</RR_FB_Improve>
+  <RR_FB_ImproveTip>Ability Score Improvement — distribute two points among your ability scores.</RR_FB_ImproveTip>
   <RR_FB_Only>Available only</RR_FB_Only>
   <RR_FB_All>All</RR_FB_All>
   <RR_FB_Combat>Combat</RR_FB_Combat>

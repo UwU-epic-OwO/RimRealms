@@ -2,6 +2,14 @@
 param([switch]$VerifyOnly)
 $ErrorActionPreference = 'Stop'
 $source = Join-Path $PSScriptRoot '../Source'
+$keyed=Join-Path $PSScriptRoot '../Languages/English/Keyed'
+$titles=([xml](Get-Content "$keyed/SubclassNames.xml" -Raw)).LanguageData
+$asi=([xml](Get-Content "$keyed/FeatBrowser.xml" -Raw)).LanguageData.RR_FB_ASI
+function Get-SubclassTitle($path,$sub) {
+    $key="RR_Sub_"+$path+"_"+$sub.Replace(' ','_')
+    if($titles.$key){ return $titles.$key }
+    return $sub
+}
 $guidePaths = @{}
 foreach($entry in Get-ChildItem $source -Filter '*.cs' -File -Recurse){
     if($guidePaths.ContainsKey($entry.BaseName)){throw "Ambiguous guide source $($entry.Name)"}
@@ -123,7 +131,8 @@ foreach($name in @([RimDND.ClassCatalog]::Feats)+@([RimDND.ClassCatalog]::Boons)
     }
     if([RimDND.ClassCatalog]::Origins -contains $name){$details += "Origin option"}
     if([RimDND.ClassCatalog]::Revisit($name)){$details += "[Revisit](Design/FeatReview.md)"}
-    Write-GuideLine ("- **$name** · " + (($details | Where-Object { $_ }) -join ' · '))
+    $featTitle=if($name -eq [RimDND.ClassCatalog]::Improvement){$asi}else{$name}
+    Write-GuideLine ("- **$featTitle** · " + (($details | Where-Object { $_ }) -join ' · '))
 }
 Write-GuideLine
 Write-GuideLine '## Spellcasting'
@@ -230,7 +239,7 @@ foreach ($path in $paths) {
         if ($sub) {
             $subCount++
             Write-GuideLine
-            Write-GuideLine "### $sub"
+            Write-GuideLine "### $(Get-SubclassTitle $path $sub)"
         }
         Write-GuideLine
         Write-GuideLine '| Rank | Features and effects |'
@@ -239,7 +248,7 @@ foreach ($path in $paths) {
         foreach ($rank in 1..20) {
             $row = [Collections.Generic.List[string]]::new()
             if (!$sub) {
-                if ($rank -eq 3) { $row.Add("**Choose a subclass** · $($options -join ', ')") }
+                if ($rank -eq 3) { $row.Add("**Choose a subclass** · $(($options | ForEach-Object { Get-SubclassTitle $path $_ }) -join ', ')") }
                 if ([RimDND.Progression]::ASI($path,$rank)) { $row.Add('[Feat or two ability points](#feats-and-epic-boons)') }
                 if ($rank -eq 19) { $row.Add('[Choose an epic boon](#feats-and-epic-boons)') }
                 if ($path -eq 'Fighter') {
@@ -333,7 +342,8 @@ Write-GuideLine '_Generated from the mod catalog with Tests/ClassGuide.ps1._'
 if ($paths.Count -ne 13 -or $subCount -ne 74 -or !$decisionCount -or $reservedCount) { throw 'Incomplete class guide' }
 foreach ($path in $paths) {
     $start = $lines.IndexOf("## $path")
-    $end = $lines.IndexOf("### $([RimDND.ClassCatalog]::Options($path)[0])",$start)
+    $firstTitle = Get-SubclassTitle $path ([RimDND.ClassCatalog]::Options($path)[0])
+    $end = $lines.IndexOf("### $firstTitle",$start)
     $ranks = foreach ($line in $lines[$start..$end]) { if ($line -match '^\| (\d+) \|') { $Matches[1] } }
     if (($ranks -join ',') -ne (1..20 -join ',')) { throw "Incomplete ranks for $path" }
 }

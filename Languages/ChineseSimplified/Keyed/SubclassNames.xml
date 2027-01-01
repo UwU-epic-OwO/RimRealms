@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_Sub_Wizard_Abjuration>防护师</RR_Sub_Wizard_Abjuration>
+  <RR_Sub_Wizard_Conjurer>咒法师</RR_Sub_Wizard_Conjurer>
+  <RR_Sub_Wizard_Divination>预言师</RR_Sub_Wizard_Divination>
+  <RR_Sub_Wizard_Enchanter>惑控师</RR_Sub_Wizard_Enchanter>
+  <RR_Sub_Wizard_Evocation>塑能师</RR_Sub_Wizard_Evocation>
+  <RR_Sub_Wizard_Illusion>幻术师</RR_Sub_Wizard_Illusion>
+  <RR_Sub_Wizard_Necromancer>死灵法师</RR_Sub_Wizard_Necromancer>
+  <RR_Sub_Wizard_Transmuter>变化师</RR_Sub_Wizard_Transmuter>
+  <RR_Sub_Cleric_Life>生命领域</RR_Sub_Cleric_Life>
+  <RR_Sub_Cleric_Light>光明领域</RR_Sub_Cleric_Light>
+  <RR_Sub_Cleric_Trickery>诡术领域</RR_Sub_Cleric_Trickery>
+  <RR_Sub_Cleric_War>战争领域</RR_Sub_Cleric_War>
+  <RR_Sub_Cleric_Knowledge>知识领域</RR_Sub_Cleric_Knowledge>
+  <RR_Sub_Cleric_Grave>坟墓领域</RR_Sub_Cleric_Grave>
+  <RR_Sub_Cleric_Arcana>奥秘领域</RR_Sub_Cleric_Arcana>
+  <RR_Sub_Bard_Dance>舞蹈学院</RR_Sub_Bard_Dance>
+  <RR_Sub_Bard_Glamour>魅力学院</RR_Sub_Bard_Glamour>
+  <RR_Sub_Bard_Lore>逸闻学院</RR_Sub_Bard_Lore>
+  <RR_Sub_Bard_Valor>勇气学院</RR_Sub_Bard_Valor>
+  <RR_Sub_Druid_Land>大地结社</RR_Sub_Druid_Land>
+  <RR_Sub_Druid_Moon>月亮结社</RR_Sub_Druid_Moon>
+  <RR_Sub_Druid_Sea>海洋结社</RR_Sub_Druid_Sea>
+  <RR_Sub_Druid_Stars>星辰结社</RR_Sub_Druid_Stars>
+  <RR_Sub_Barbarian_Berserker>狂战士道途</RR_Sub_Barbarian_Berserker>
+  <RR_Sub_Barbarian_Wild_Heart>狂野之心道途</RR_Sub_Barbarian_Wild_Heart>
+  <RR_Sub_Barbarian_World_Tree>世界树道途</RR_Sub_Barbarian_World_Tree>
+  <RR_Sub_Barbarian_Zealot>狂热者道途</RR_Sub_Barbarian_Zealot>
+  <RR_Sub_Warlock_Archfey>至高妖精宗主</RR_Sub_Warlock_Archfey>
+  <RR_Sub_Warlock_Celestial>天界宗主</RR_Sub_Warlock_Celestial>
+  <RR_Sub_Warlock_Fiend>邪魔宗主</RR_Sub_Warlock_Fiend>
+  <RR_Sub_Warlock_Great_Old_One>旧日支配者宗主</RR_Sub_Warlock_Great_Old_One>
+  <RR_Sub_Warlock_Undead>亡灵宗主</RR_Sub_Warlock_Undead>
+  <RR_Sub_Sorcerer_Aberrant>异怪术法</RR_Sub_Sorcerer_Aberrant>
+  <RR_Sub_Sorcerer_Clockwork>时械术法</RR_Sub_Sorcerer_Clockwork>
+  <RR_Sub_Sorcerer_Draconic>龙族术法</RR_Sub_Sorcerer_Draconic>
+  <RR_Sub_Sorcerer_Wild_Magic>狂野术法</RR_Sub_Sorcerer_Wild_Magic>
+  <RR_Sub_Sorcerer_Spellfire>咒火术法</RR_Sub_Sorcerer_Spellfire>
+  <RR_Sub_Sorcerer_Shadow>暗影魔法</RR_Sub_Sorcerer_Shadow>
+</LanguageData>

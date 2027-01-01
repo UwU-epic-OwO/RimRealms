@@ -54,6 +54,7 @@ if ($Smoke) {
     $src += Join-Path $PSScriptRoot 'Tests\FolkChecks.cs'
     $src += Join-Path $PSScriptRoot 'Tests\CombatBrainChecks.cs'
     $src += Join-Path $PSScriptRoot 'Tests\FeatBrowserChecks.cs'
+    $src += Join-Path $PSScriptRoot 'Tests\FeatureTooltipChecks.cs'
     $src += Join-Path $PSScriptRoot 'Tests\ExpeditionChecks.cs'
     $src += Join-Path $PSScriptRoot 'Tests\DelegateChecks.cs'
     $src += Join-Path $PSScriptRoot 'Tests\IndustryChecks.cs'

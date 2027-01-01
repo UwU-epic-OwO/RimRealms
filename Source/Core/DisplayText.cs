@@ -141,17 +141,12 @@ internal static class DisplayText
     }
     // Light and Divination each name both a spell and a specialization.
     internal static string School(string school)=>school=="Divination"?"RimRealms_DivinationSchool".Translate().ToString():Get(school);
-    internal static string Specialization(PathClass path,string name)=>
-        path==PathClass.Cleric && name=="Light"?"RimRealms_LightDomain".Translate().ToString():
-        path!=PathClass.Wizard?Get(name):name switch{
-            // These IDs name practitioners in English. Chinese lists the school
-            // alongside the other four schools without changing NPC titles.
-            "Conjurer"=>"RR_WizardConjurer".Translate().ToString(),
-            "Enchanter"=>"RR_WizardEnchanter".Translate().ToString(),
-            "Necromancer"=>"RR_WizardNecromancer".Translate().ToString(),
-            "Transmuter"=>"RR_WizardTransmuter".Translate().ToString(),
-            _=>School(name)
-        };
+    internal static string Specialization(PathClass path,string name){
+        if(string.IsNullOrEmpty(name))return name;
+        // Subclass IDs are saved in builds. Render full titles only in this context.
+        string key="RR_Sub_"+path+"_"+name.Replace(' ','_');
+        return Translator.TryTranslate(key,out var title)?title.ToString():Get(name);
+    }
     public static string Get(string text){
         if(string.IsNullOrEmpty(text))return text;
         var current=LanguageDatabase.activeLanguage;

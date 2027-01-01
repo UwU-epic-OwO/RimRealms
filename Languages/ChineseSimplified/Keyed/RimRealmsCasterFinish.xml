@@ -10,6 +10,6 @@
   <RRText_CasterFinish8>征召时可在开阔地跳跃最多 8 格。屋顶和墙壁会阻挡跳跃。与其他跳跃共用 6 秒冷却。</RRText_CasterFinish8>
   <RRText_CasterFinish9>与视野内 10 格范围的一名友军连接心灵。持续 30 秒，每 6 秒揭露友军视野内 16 格范围的隐藏生物。友军离开你的视野后连接仍会维持。</RRText_CasterFinish9>
   <RRText_CasterFinish10>未征召时，可再选择一个不高于三环的仪式。两个仪式始终准备且不占准备名额。</RRText_CasterFinish10>
-  <RRText_CasterFinish11>每 6 秒，绑定武器造成近战伤害时追加 6 点黯蚀伤害，并治愈相当于魅力调整值的新伤，至少为 1 点。</RRText_CasterFinish11>
+  <RRText_CasterFinish11>每 6 秒，绑定武器造成近战伤害时追加 6 点暗蚀伤害，并治愈相当于魅力调整值的新伤，至少为 1 点。</RRText_CasterFinish11>
   <RRText_CasterDraft>请先征召</RRText_CasterDraft>
 </LanguageData>

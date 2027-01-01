@@ -47,7 +47,7 @@ Each spent charge has its own return time. Short-rest uses return after six colo
 
 Choose one free origin feat at your first character level. An improvement gives two free points or one feat. Select any restricted increase within its feat. Spend points beside the six scores in Attributes. An epic boon replaces the usual improvement at class rank 19. Previously earned ranks keep their existing choices. Claim an unfilled rank 19 at the top of Class features.
 
-- **Ability improvement** · Spend two points on your attributes, up to 20 in each score.
+- **Ability Score Improvement** · Spend two points on your attributes, up to 20 in each score.
 - **Alert** · Ready your weapon in a heartbeat. · Aiming Delay Factor -35% · Origin option
 - **Athlete** · Carry heavier loads and recover your footing. · +1 to STR / DEX · Carrying Capacity +45%, Stagger Duration Factor -40%
 - **Crafter** · Work faster at the bench and on the building site. · General Labor Speed +25%, Construction Speed +30% · Origin option
@@ -302,7 +302,7 @@ When loading an older save, duplicate training changes to an available proficien
 |---:|---|
 | 1 | **Rage** (active). While raging, add 8 melee damage per hit (12 at Barbarian 9, 16 at 16), roll twice on Strength saves and keep the higher roll, and halve bludgeoning, piercing and slashing damage.<br>Duration   ·   30–60 seconds   ·   Ends concentration and blocks spells. Activate again to end early. Fighting can extend Rage up to 60s. From rank 15 it lasts 60s immediately.<br>**Unarmored Defense** · Without torso armor, reduce sharp and blunt physical damage by 10% plus 5 percentage points per positive Constitution modifier, up to 45%. Dexterity improves dodge separately.<br>**Weapon Mastery** · Choose Slow, Topple, Push or Vex in the Martial tray. Any weapon can trigger your chosen effect once every 6 seconds. All classes share this mastery. |
 | 2 | **Danger Sense** · While conscious and able to act, roll twice on Dexterity saves and keep the higher roll. Pawn Trap Spring Chance -20%, Stagger Duration Factor -10%<br>**Reckless Attack** · While enabled, deal 35% more melee damage and take 20% more attack damage. |
-| 3 | **Choose a subclass** · Berserker, Wild Heart, World Tree, Zealot<br>**Primal Knowledge** · Mine faster and forage more food on the road. Mining Speed +20%, Foraged Nutrition Per Day +25% |
+| 3 | **Choose a subclass** · Path of the Berserker, Path of the Wild Heart, Path of the World Tree, Path of the Zealot<br>**Primal Knowledge** · Mine faster and forage more food on the road. Mining Speed +20%, Foraged Nutrition Per Day +25% |
 | 4 | [Feat or two ability points](#feats-and-epic-boons) |
 | 5 | **Extra Attack** · cooldowns ÷2<br>**Fast Movement** · Cross open ground faster. Move Speed +12% |
 | 6 | No new base feature. Check your subclass below. |
@@ -321,7 +321,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 19 | [Choose an epic boon](#feats-and-epic-boons) |
 | 20 | **Primal Champion** · Increase Strength and Constitution by 4 each, to a maximum of 25. |
 
-### Berserker
+### Path of the Berserker
 
 | Rank | Features and effects |
 |---:|---|
@@ -330,7 +330,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 10 | **Retaliation** · When an adjacent foe wounds you, counter for 18 blunt damage. Once every 6 seconds. |
 | 14 | **Intimidating Presence** · When you enter Rage, visible foes within 6 cells must make a Wisdom save or flee from you for 3 seconds. |
 
-### Wild Heart
+### Path of the Wild Heart
 
 | Rank | Features and effects |
 |---:|---|
@@ -339,7 +339,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 10 | **Nature Speaker** · When you enter Rage, each allied animal within 12 cells recovers up to 15 points of injury damage. |
 | 14 | **Power of the Wilds** · choose one<br>• Lion · While raging, adjacent foes deal 35% less melee damage to your allies.<br>• Falcon · While raging, move 45% faster and cut melee and ranged cooldowns by 25%.<br>• Ram · While raging, your melee hits stun foes for 2 seconds on a failed Strength save. Once every 6 seconds. |
 
-### World Tree
+### Path of the World Tree
 
 | Rank | Features and effects |
 |---:|---|
@@ -348,7 +348,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 10 | **Battering Roots** · While raging, your melee hit can knock a foe prone for 2 seconds. Strength negates. Recharges in 6 seconds. |
 | 14 | **Travel Along the Tree** · While raging, teleport to an open space you can see within 12 cells. Recharges in 6 seconds. |
 
-### Zealot
+### Path of the Zealot
 
 | Rank | Features and effects |
 |---:|---|
@@ -365,7 +365,7 @@ When loading an older save, duplicate training changes to an available proficien
 |---:|---|
 | 1 | **Bardic Inspiration** (active). Inspire another humanlike colonist in sight within 12 cells. Improve work speed and melee and shooting accuracy by 11–30%.<br>Duration   ·   32–70 seconds   ·   Each use returns after 24 hours, or 6 hours from Bard level 5. |
 | 2 | **Expertise** · Double one known proficiency that lacks expertise, if available.<br>**Jack of All Trades** · Work faster across tasks. Work Speed Global +5% |
-| 3 | **Choose a subclass** · Dance, Glamour, Lore, Valor, College of the Moon, College of Spirits |
+| 3 | **Choose a subclass** · College of Dance, College of Glamour, College of Lore, College of Valor, College of the Moon, College of Spirits |
 | 4 | [Feat or two ability points](#feats-and-epic-boons) |
 | 5 | **Font of Inspiration** · Each use of Bardic Inspiration returns after 6 hours instead of 24. |
 | 6 | No new base feature. Check your subclass below. |
@@ -384,7 +384,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 19 | [Choose an epic boon](#feats-and-epic-boons) |
 | 20 | **Words of Creation** · Heal each visible friendly colonist within 5 cells for up to 40 injury points once per 24 hours. |
 
-### Dance
+### College of Dance
 
 | Rank | Features and effects |
 |---:|---|
@@ -392,7 +392,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 6 | **Inspiring Movement** · On entering combat after a quiet minute, grant allies within 10 cells 40% extra movement speed for 6 seconds.<br>**Tandem Footwork** · When you grant Bardic Inspiration, you and your partner take 12% less time to aim for its duration. |
 | 14 | **Leading Evasion** · You and allies in sight within 2 cells gain Evasion while able to act. On a Dexterity save for half damage, take none on success or half on failure. Move Speed +12% |
 
-### Glamour
+### College of Glamour
 
 | Rank | Features and effects |
 |---:|---|
@@ -400,7 +400,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 6 | **Mantle of Majesty** · Charm a hostile humanlike into standing still for 2 seconds every 6 seconds for 20 seconds. Wisdom negates. |
 | 14 | **Unbreakable Majesty** · React to a direct hit of at least 12 damage from a visible foe within 12 cells. If it fails a Charisma save, the hit does no damage. Mental Break Threshold -20% |
 
-### Lore
+### College of Lore
 
 | Rank | Features and effects |
 |---:|---|
@@ -408,7 +408,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 6 | **Magical Discoveries** · Add Shield and Spirit Guardians to your Bard spell list. |
 | 14 | **Peerless Skill** · Spend a reaction and a Bardic Inspiration die to improve your own failed save if the die could cover the difference. |
 
-### Valor
+### College of Valor
 
 | Rank | Features and effects |
 |---:|---|
@@ -440,7 +440,7 @@ When loading an older save, duplicate training changes to an available proficien
 |---:|---|
 | 1 | **Divine Order** · choose one<br>• Thaumaturge · Medical Tend Quality +12%, Social Impact +10%<br>• Protector · While wearing torso armor, block physical attack damage equal to your proficiency bonus. Does not stack with Warden.  |
 | 2 | **Channel Divinity** (active). You and each ally you can see within 5 cells heal up to 4–13 points of injury damage.<br>Shares Channel Divinity with Guided Strike.<br>**Divine Spark** · Spend Channel Divinity to mend an ally or sear a foe within 12 cells. The effect grows at levels 7, 13 and 18.<br>**Turn Undead** · Spend Channel Divinity to stun hostile shamblers, ghouls and bound dead within 8 cells for 6 seconds. Wisdom negates. |
-| 3 | **Choose a subclass** · Life, Light, Trickery, War, Knowledge, Grave, Arcana<br>[Hold Person](Guides/Casting.md#saving-throws) |
+| 3 | **Choose a subclass** · Life Domain, Light Domain, Trickery Domain, War Domain, Knowledge Domain, Grave Domain, Arcana Domain<br>[Hold Person](Guides/Casting.md#saving-throws) |
 | 4 | [Feat or two ability points](#feats-and-epic-boons) |
 | 5 | **Sear Undead** · Turn Undead also deals 10 plus your Cleric level in radiant damage on a failed save. |
 | 6 | No new base feature. Check your subclass below. |
@@ -459,7 +459,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 19 | [Choose an epic boon](#feats-and-epic-boons) |
 | 20 | **Greater Divine Intervention** · Divine Intervention now covers every Cleric spell through rank 9. |
 
-### Life
+### Life Domain
 
 | Rank | Features and effects |
 |---:|---|
@@ -467,7 +467,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 6 | **Blessed Healer** · When a ranked healing spell closes another creature’s wounds, heal your own injuries by 2 plus the spell’s base rank, once per cast. |
 | 17 | **Supreme Healing** · Direct healing spells restore 2 additional injury points per base spell rank to each target. |
 
-### Light
+### Light Domain
 
 | Rank | Features and effects |
 |---:|---|
@@ -475,7 +475,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 6 | **Improved Warding Flare** · Warding Flare also shields the target for 6 seconds. The ward absorbs 9 + your Wisdom modifier damage, minimum 1. |
 | 17 | **Corona of Light** · Foes within 8 cells have disadvantage on saves against your fire and radiant spells. |
 
-### Trickery
+### Trickery Domain
 
 | Rank | Features and effects |
 |---:|---|
@@ -483,7 +483,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 6 | **Trickster's Transposition** · Trade places with your illusory double. |
 | 17 | **Perfected Duplicity** · Your double deals twice as much damage and grants 40% accuracy. |
 
-### War
+### War Domain
 
 | Rank | Features and effects |
 |---:|---|
@@ -491,7 +491,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 6 | **War God's Blessing** · Use Channel Divinity in place of a spell slot for Bless or Spiritual Weapon at its base rank. |
 | 17 | **Avatar of Battle** · Halve physical damage and raise pain tolerance. Pain Shock Threshold +15% |
 
-### Knowledge
+### Knowledge Domain
 
 | Rank | Features and effects |
 |---:|---|
@@ -499,7 +499,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 6 | **Shared Insight** · Knowledge of the Ages also grants Bless for 30s. |
 | 17 | **Visions of the Past** · Knowledge of the Ages reaches 16 cells and its Guidance lasts 4 game hours. |
 
-### Grave
+### Grave Domain
 
 | Rank | Features and effects |
 |---:|---|
@@ -507,7 +507,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 6 | **Sentinel at Death’s Door** · Once every 12s, halve a direct hostile hit of at least 16 damage against you. |
 | 17 | **Keeper of Souls** · Path to the Grave also heals up to 17 injury points on the most severely wounded visible ally within 12 cells. |
 
-### Arcana
+### Arcana Domain
 
 | Rank | Features and effects |
 |---:|---|
@@ -523,7 +523,7 @@ When loading an older save, duplicate training changes to an available proficien
 |---:|---|
 | 1 | **Primal Order** · choose one<br>• Magician · Plant Work Speed +15%, Train Animal Chance +15%<br>• Warden · While wearing torso armor, block physical attack damage equal to your proficiency bonus. Does not stack with Protector. Carrying Capacity +15%<br>**Druidic** · Improve taming and the chance of bonding with animals. Tame Animal Chance +12%, Bond Animal Chance Factor +20% |
 | 2 | **Wild Shape** (active). Choose a beast. Gain its body, natural attacks and vitality for up to one colony hour. Keep your mental scores. Beast Spells allows casting from Druid 18. Auto uses your last choice.<br>**Wild Companion** · Spend 1 Wild Shape to summon a spirit cat. Gain 10% Sight within 5 cells. |
-| 3 | **Choose a subclass** · Land, Moon, Sea, Stars |
+| 3 | **Choose a subclass** · Circle of the Land, Circle of the Moon, Circle of the Sea, Circle of the Stars |
 | 4 | [Feat or two ability points](#feats-and-epic-boons) |
 | 5 | **Wild Resurgence** · When out of Wild Shape, spend a rank 1 slot to regain a use. Once per day, convert a use into a spent rank 1 slot. |
 | 6 | No new base feature. Check your subclass below. |
@@ -542,7 +542,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 19 | [Choose an epic boon](#feats-and-epic-boons) |
 | 20 | **Archdruid** · When combat starts after 60 seconds out of combat, regain 1 Wild Shape if empty. |
 
-### Land
+### Circle of the Land
 
 | Rank | Features and effects |
 |---:|---|
@@ -551,7 +551,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 10 | **Nature's Ward** · Ignore poison and Cloudkill. Resist cold on ice, tundra and boreal maps, fire in deserts and arid regions, acid in swamps and tropical regions, or lightning elsewhere. Improve immunity gain. Immunity Gain Speed +25% |
 | 14 | **Nature's Sanctuary** · Spend 1 Wild Shape to shelter a visible area within 12 cells for 30s. Allies within 4 cells of its center take half piercing damage and share Nature's Ward biome resistance. Autocast centers on you. |
 
-### Moon
+### Circle of the Moon
 
 | Rank | Features and effects |
 |---:|---|
@@ -560,7 +560,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 10 | **Moonlight Step** · In Wild Shape, move 14% faster and spring traps 20% less often. |
 | 14 | **Lunar Form** · In Wild Shape, your melee damage bonus rises to 37% and your melee cooldown falls by 16%. |
 
-### Sea
+### Circle of the Sea
 
 | Rank | Features and effects |
 |---:|---|
@@ -569,7 +569,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 10 | **Stormborn** · During Wrath of the Sea, take half cold, lightning and thunder damage. |
 | 14 | **Oceanic Gift** · Wrath of the Sea now lashes two foes at once. |
 
-### Stars
+### Circle of the Stars
 
 | Rank | Features and effects |
 |---:|---|
@@ -982,7 +982,7 @@ When loading an older save, duplicate training changes to an available proficien
 |---:|---|
 | 1 | [Fire Bolt, Mage Armor and Shield](#spellcasting)<br>**Innate Sorcery** · For 30 seconds, raise spell save DCs by 2 and fire projectile damage by 4. Two uses per day. |
 | 2 | **Metamagic** · choose one<br>• Quickened + Heightened · Shorten casting time or make a spell harder to resist. Learn Twinned at Sorcerer 10.<br>• Quickened + Twinned · Shorten casting time or affect a second target. Learn Heightened at Sorcerer 10.<br>• Heightened + Twinned · Raise your save DC or affect a second target. Learn Quickened at Sorcerer 10.<br>**Font of Magic** · Gain one sorcery point per Sorcerer level. Spend rank + 1 points to recover the highest affordable spent slot up to rank 5. |
-| 3 | **Choose a subclass** · Aberrant, Clockwork, Draconic, Wild Magic, Spellfire, Shadow<br>[Scorching Ray](#spellcasting) |
+| 3 | **Choose a subclass** · Aberrant Sorcery, Clockwork Sorcery, Draconic Sorcery, Wild Magic Sorcery, Spellfire Sorcery, Shadow Magic<br>[Scorching Ray](#spellcasting) |
 | 4 | [Feat or two ability points](#feats-and-epic-boons) |
 | 5 | [Haste](#spellcasting)<br>**Sorcerous Restoration** · Each used sorcery point now returns after six hours. |
 | 6 | No new base feature. Check your subclass below. |
@@ -1001,7 +1001,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 19 | [Choose an epic boon](#feats-and-epic-boons) |
 | 20 | **Arcane Apotheosis** · During Innate Sorcery, both Metamagic abilities cost no points. |
 
-### Aberrant
+### Aberrant Sorcery
 
 | Rank | Features and effects |
 |---:|---|
@@ -1010,7 +1010,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 14 | **Revelation in Flesh** · Spend one sorcery point to double movement speed and halve stagger duration for 30 seconds. |
 | 18 | **Warping Implosion** · Blast visible enemies within seven cells for 45 blunt damage once per day. A Strength save halves damage. |
 
-### Clockwork
+### Clockwork Sorcery
 
 | Rank | Features and effects |
 |---:|---|
@@ -1019,7 +1019,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 14 | **Trance of Order** · Once per day, treat saving throw rolls below 10 as 10 for 30 seconds. |
 | 18 | **Clockwork Cavalcade** · Once per day, mend up to 40 injury points on each visible friendly colonist within five cells or repair 100 HP on nearby equipment and buildings. |
 
-### Draconic
+### Draconic Sorcery
 
 | Rank | Features and effects |
 |---:|---|
@@ -1028,7 +1028,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 14 | **Dragon Wings** · While drafted, fly up to 18 cells across open ground. Roofs and walls block flight. Shares a 6-second cooldown with other leaps. |
 | 18 | **Dragon Companion** · Summon Elemental also grants a draconic ward that absorbs 70 damage from direct hits. |
 
-### Wild Magic
+### Wild Magic Sorcery
 
 | Rank | Features and effects |
 |---:|---|
@@ -1037,7 +1037,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 14 | **Controlled Chaos** · When you have spent sorcery points, a surge always restores one. |
 | 18 | **Tamed Surge** · Wild Magic now surges on half your ranked nonritual casts. |
 
-### Spellfire
+### Spellfire Sorcery
 
 | Rank | Features and effects |
 |---:|---|
@@ -1046,7 +1046,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 14 | **Overflowing Fire** · You can hold up to 8 sparks. |
 | 18 | **Crown of Spellfire** · A flare also grants you 4 temporary HP per spark for 30 seconds. |
 
-### Shadow
+### Shadow Magic
 
 | Rank | Features and effects |
 |---:|---|
@@ -1063,7 +1063,7 @@ When loading an older save, duplicate training changes to an available proficien
 |---:|---|
 | 1 | **Pact Boon** · choose one<br>• Pact of the Tome · Choose a rank 1 ritual in the Martial tray while undrafted. It stays prepared without counting against your limit. Use the spell tray to cast it.<br>• Pact of the Blade · Bind your equipped weapon. If dropped on this map, recall it beside you. Held, reserved or burning weapons cannot return.<br>• Pact of the Chain · Find Familiar is always prepared. Cast the ritual to call a spirit cat that improves your sight while nearby.<br>**Pact Magic** · Cast Warlock spells with separate Pact slots. Each slot returns after six colony hours once rested. |
 | 2 | **Field Invocations** · choose one<br>• Devil's Sight · Hunting Stealth +15%, Pawn Trap Spring Chance -10%<br>• Eldritch Mind · Mental Break Threshold -10%, Global Learning Factor +8%<br>• Fiendish Vigor · Pain Shock Threshold +8%, Injury Healing Factor +15%<br>**Magical Cunning** · Restore half your Pact capacity, rounded up, once per 24 colony hours. |
-| 3 | **Choose a subclass** · Archfey, Celestial, Fiend, Great Old One, Undead, Vestige |
+| 3 | **Choose a subclass** · Archfey Patron, Celestial Patron, Fiend Patron, Great Old One Patron, Undead Patron, Vestige |
 | 4 | [Feat or two ability points](#feats-and-epic-boons) |
 | 5 | **Further Invocations** · choose one<br>• Eldritch Might · Carrying Capacity +15%<br>• Otherworldly Leap · While drafted, leap up to 8 cells across open ground. Roofs and walls block the jump. Shares a 6-second cooldown with other leaps.<br>• Gaze of Two Minds · Link to an ally in sight within 10 cells. For 30 seconds, reveal hidden creatures within 16 cells of the ally every 6 seconds, even if the ally moves out of your sight. |
 | 6 | No new base feature. Check your subclass below. |
@@ -1082,7 +1082,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 19 | [Choose an epic boon](#feats-and-epic-boons) |
 | 20 | **Eldritch Master** · Magical Cunning restores every spent Pact slot. |
 
-### Archfey
+### Archfey Patron
 
 | Rank | Features and effects |
 |---:|---|
@@ -1091,7 +1091,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 10 | **Beguiling Defenses** · Once a day, halve a heavy hostile blow, reflect the prevented damage as psychic harm and blink up to 8 cells away. |
 | 14 | **Bewitching Magic** · Hold Person or Mirror Image grants one free Misty Step within 10 seconds. |
 
-### Celestial
+### Celestial Patron
 
 | Rank | Features and effects |
 |---:|---|
@@ -1100,7 +1100,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 10 | **Celestial Resilience** · When you cast a ranked Warlock spell, gain temporary HP equal to your Warlock level plus your Charisma modifier (minimum 1) for 30 seconds. Heal faster and withstand more pain. Injury Healing Factor +30%, Pain Shock Threshold +12% |
 | 14 | **Searing Vengeance** · Once per day, heal up to 40 injury points when you or an ally within 12 cells falls in battle. |
 
-### Fiend
+### Fiend Patron
 
 | Rank | Features and effects |
 |---:|---|
@@ -1109,7 +1109,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 10 | **Fiendish Resilience** · Halve piercing damage, including bullets. |
 | 14 | **Hurl Through Hell** · Once daily, deal 30 psychic damage and stun a foe for 3 seconds. |
 
-### Great Old One
+### Great Old One Patron
 
 | Rank | Features and effects |
 |---:|---|
@@ -1118,7 +1118,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 10 | **Thought Shield** · Halve psychic damage, lower the break threshold and tolerate more pain. Mental Break Threshold -22%, Pain Shock Threshold +10%<br>**Eldritch Hex** · Increase the initial save DC against your spells by 2 for the linked foe. |
 | 14 | **Create Thrall** · When your summoned Aberration is on the map, Awakened Mind heals it for 20 injury points and deals 24 psychic damage instead of 10. |
 
-### Undead
+### Undead Patron
 
 | Rank | Features and effects |
 |---:|---|
@@ -1144,7 +1144,7 @@ When loading an older save, duplicate training changes to an available proficien
 |---:|---|
 | 1 | [Chill Touch and False Life](Guides/Healing.md#wizard-necromancy)<br>[Mage Hand, Find Familiar, Unseen Servant, Fog Cloud and Grease](Guides/Travel.md#wizard-conjuration)<br>[Fire Bolt, Mage Armor and Shield](#spellcasting)<br>**Ritual Adept** · Unseen Servant hauls and cleans indefinitely. Cast rituals without a spell slot. |
 | 2 | **Arcane Recovery** (active). Once every 24 colony hours restore one spent slot, highest eligible first. Maximum slot rank is half Wizard rank rounded up, capped at 5.<br>**Scholar** · Extract more research from each session. Research Speed +15% |
-| 3 | **Choose a subclass** · Abjuration, Divination, Evocation, Illusion, Conjurer, Enchanter, Necromancer, Transmuter, Bladesinger<br>[Hold Person](Guides/Casting.md#saving-throws)<br>[Ray of Enfeeblement and Gentle Repose](Guides/Healing.md#wizard-necromancy)<br>[Misty Step, Web and Cloud of Daggers](Guides/Travel.md#wizard-conjuration)<br>[Scorching Ray](#spellcasting) |
+| 3 | **Choose a subclass** · Abjurer, Diviner, Evoker, Illusionist, Conjurer, Enchanter, Necromancer, Transmuter, Bladesinger<br>[Hold Person](Guides/Casting.md#saving-throws)<br>[Ray of Enfeeblement and Gentle Repose](Guides/Healing.md#wizard-necromancy)<br>[Misty Step, Web and Cloud of Daggers](Guides/Travel.md#wizard-conjuration)<br>[Scorching Ray](#spellcasting) |
 | 4 | [Feat or two ability points](#feats-and-epic-boons) |
 | 5 | [Animate Dead and Vampiric Touch](Guides/Healing.md#wizard-necromancy)<br>[Summon Fey](Guides/Travel.md#wizard-conjuration)<br>[Haste](#spellcasting)<br>**Memorize Spell** · While undrafted, learn every new spell shown by the current filters. Preparing them still uses your class allowance. |
 | 6 | No new base feature. Check your subclass below. |
@@ -1163,7 +1163,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 19 | [Choose an epic boon](#feats-and-epic-boons) |
 | 20 | **Signature Spells** · Choose two rank 3 Wizard spells. Both are always prepared. Each has one free casting that returns after six hours. |
 
-### Abjuration
+### Abjurer
 
 | Rank | Features and effects |
 |---:|---|
@@ -1172,7 +1172,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 10 | **Spell Breaker** · You can cast Shield while silenced. It clears personal silence but leaves silence spheres intact. |
 | 14 | **Spell Resistance** · Halve spell damage. Roll twice on saving throws against spells and use the higher die. |
 
-### Divination
+### Diviner
 
 | Rank | Features and effects |
 |---:|---|
@@ -1181,7 +1181,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 10 | **Third Eye** · For 60 seconds, see through disguises and reveal hidden creatures in sight within 16 cells every 6 seconds. Once per day. |
 | 14 | **Greater Portent** · Gain a third use of Portent. |
 
-### Evocation
+### Evoker
 
 | Rank | Features and effects |
 |---:|---|
@@ -1190,7 +1190,7 @@ When loading an older save, duplicate training changes to an available proficien
 | 10 | **Empowered Evocation** · Fire Bolt and each beam of Scorching Ray gain your Intelligence modifier as bonus damage (minimum +2). This replaces Potent Cantrip’s +2. Fire Bolt keeps its usual casting modifier. |
 | 14 | **Overchannel** · For 12 seconds, your fire projectiles deal 12 extra damage each. The first use each day is safe. Further uses inflict 8 more injury points each time. Enable risky uses to continue. |
 
-### Illusion
+### Illusionist
 
 | Rank | Features and effects |
 |---:|---|

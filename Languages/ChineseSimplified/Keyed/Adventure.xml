@@ -144,7 +144,7 @@
   <RR_DpsSwing>命中 {0}   ·   每击 {1} 秒</RR_DpsSwing>
   <RR_DpsMath>平均伤害 {0} × 命中 {1} / {2} 秒 = 秒伤 {3}</RR_DpsMath>
   <RR_HitMath>{0}   ({1} {2}) × {3} = {4}  ·  {5} 秒</RR_HitMath>
-  <RR_DpsScope>按招式选取权重估算。每击先加固定伤害，再乘倍率。不含目标闪避、护甲、暴击和条件触发效果。</RR_DpsScope>
+  <RR_DpsScope>按招式选取权重估算。每击先加固定伤害，再乘倍率。不含目标闪避、护甲、重击和条件触发效果。</RR_DpsScope>
   <RR_RangedMath>（基础 {0}  属性与训练 {1}  符文 {2}）× {3} = 每枚弹丸 {4}</RR_RangedMath>
   <RR_RangedCycle>每轮 {0} 发 × 每发 {1} 枚弹丸  ·  周期 {2} 秒</RR_RangedCycle>
   <RR_RangedScope>假设弹丸全部命中，计入瞄准、连射间隔和冷却。不含换弹、护甲和触发效果。</RR_RangedScope>

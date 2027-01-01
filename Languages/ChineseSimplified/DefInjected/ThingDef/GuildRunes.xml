@@ -11,13 +11,13 @@
   <RR_RuneDisruption.label>破敌符文</RR_RuneDisruption.label>
   <RR_RuneDisruption.description>武器。对亡灵或邪魔追加光耀伤害（近战为 10 点）。若目标生命值不超过 20%，光耀伤害有 25% 的概率将其直接消灭，每个目标每秒最多判定一次。远程追加伤害按实际伤害计算，连发武器为 30%，单发武器为 60%，每枚弹丸最多追加 20 点。</RR_RuneDisruption.description>
   <RR_RuneLifeStealing.label>窃命符文</RR_RuneLifeStealing.label>
-  <RR_RuneLifeStealing.description>武器。对活着的敌人暴击时追加黯蚀伤害（近战为 10 点）。持有者获得等于实际黯蚀伤害的临时生命值，持续 60 秒。远程追加伤害按实际伤害计算，连发武器为 40%，单发武器为 80%，每枚弹丸最多追加 20 点。</RR_RuneLifeStealing.description>
+  <RR_RuneLifeStealing.description>武器。对活着的敌人重击时追加暗蚀伤害（近战为 10 点）。持有者获得等于实际暗蚀伤害的临时生命值，持续 60 秒。远程追加伤害按实际伤害计算，连发武器为 40%，单发武器为 80%，每枚弹丸最多追加 20 点。</RR_RuneLifeStealing.description>
   <RR_RuneWounding.label>致伤符文</RR_RuneWounding.label>
   <RR_RuneWounding.description>武器。额外造成一道创伤（近战为 3 点）。这道创伤的出血速度为同等严重程度普通割伤的两倍，包扎后可止血。远程追加伤害按实际伤害计算，连发武器为 10%，单发武器为 20%，每枚弹丸最多追加 8 点。</RR_RuneWounding.description>
   <RR_RuneOathbow.label>誓仇符文</RR_RuneOathbow.label>
   <RR_RuneOathbow.description>远程武器。首次命中的敌人将被标记 30 秒。命中该敌人时追加力场伤害。目标死亡或离开地图后标记消失。远程追加伤害按实际伤害计算，连发武器为 30%，单发武器为 60%，每枚弹丸最多追加 18 点。</RR_RuneOathbow.description>
   <RR_RuneAdamantine.label>精金符文</RR_RuneAdamantine.label>
-  <RR_RuneAdamantine.description>服装。保护覆盖部位免受武器暴击。若攻击未指定目标部位，则保护穿戴者。</RR_RuneAdamantine.description>
+  <RR_RuneAdamantine.description>服装。保护覆盖部位免受武器重击。若攻击未指定目标部位，则保护穿戴者。</RR_RuneAdamantine.description>
   <RR_RuneResistance.label>火焰抗性符文</RR_RuneResistance.label>
   <RR_RuneResistance.description>服装。所受火焰伤害减半。同类抗性无法叠加。</RR_RuneResistance.description>
   <RR_RuneResistanceCold.label>寒冷抗性符文</RR_RuneResistanceCold.label>

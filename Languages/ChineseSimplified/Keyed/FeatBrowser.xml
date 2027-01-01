@@ -3,7 +3,8 @@
   <RR_FB_Title>选择专长</RR_FB_Title>
   <RR_FB_Boon>选择史诗恩惠</RR_FB_Boon>
   <RR_FB_Origin>选择起源专长</RR_FB_Origin>
-  <RR_FB_Improve>属性提升  +2</RR_FB_Improve>
+  <RR_FB_ASI>属性值提升</RR_FB_ASI>
+  <RR_FB_Improve>属性值提升  +2</RR_FB_Improve>
   <RR_FB_ImproveTip>放弃本次专长，获得两点可分配的属性点。</RR_FB_ImproveTip>
   <RR_FB_Only>仅显示可选项</RR_FB_Only>
   <RR_FB_All>全部</RR_FB_All>

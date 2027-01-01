@@ -214,7 +214,7 @@ internal sealed partial class BuildPlanWindow : Window
                 if(i==1 || rank==3 && Goal.ClassAt(1)!=c)list.Add(DisplayText.Get(Goal.Training(c)));
                 if(Goal.Pick(i)!="")list.Add(DisplayText.Get(Goal.Pick(i)));
                 if(Goal.FeatAt(i)!="")list.Add(DisplayText.Get(Goal.FeatAt(i)));
-                else if(Goal.IsImprovement(i))list.Add(DisplayText.Get(ClassCatalog.Improvement));
+                else if(Goal.IsImprovement(i))list.Add("RR_FB_ASI".Translate().ToString());
                 foreach(var f in ClassCatalog.For(c,Goal.Subclass(c)).Where(f=>f.Rank==rank))list.Add(DisplayText.Get(f.Name));
                 string line=string.Join("  ·  ",list.Where(v=>!string.IsNullOrEmpty(v)).Distinct());
                 if(line=="")line="RR_PlanNoChoice".Translate();

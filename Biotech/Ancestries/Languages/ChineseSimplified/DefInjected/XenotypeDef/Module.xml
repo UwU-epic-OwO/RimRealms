@@ -4,7 +4,7 @@
   <RR_Dragonborn.description>龙裔是巨龙的后代。鳞片沿着脸颊排列，大笑时偶尔会从嘴里蹦出几点火星。\n\n龙裔体格健壮，擅长格斗，免疫力强，吐息与抗性随血脉变化，睡眠需求较高。</RR_Dragonborn.description>
   <RR_Dragonborn.descriptionShort>龙裔体格健壮，擅长格斗，免疫力强，吐息与抗性随血脉变化，睡眠需求较高。</RR_Dragonborn.descriptionShort>
   <RR_Tiefling.label>提夫林（RimRealms）</RR_Tiefling.label>
-  <RR_Tiefling.description>弯角、绯红的皮肤和一刻也闲不住的尾巴，都是炼狱血统的印记。哪怕家里几代人都没见过，这些特征也可能突然出现。\n\n提夫林能在黑暗中视物。血脉赋予他们法术，并使鳞片抵抗火焰、毒素或黯蚀伤害。灵活的尾巴还能帮他们完成精细工作。他们精于社交，对心灵影响敏感。</RR_Tiefling.description>
+  <RR_Tiefling.description>弯角、绯红的皮肤和一刻也闲不住的尾巴，都是炼狱血统的印记。哪怕家里几代人都没见过，这些特征也可能突然出现。\n\n提夫林能在黑暗中视物。血脉赋予他们法术，并使鳞片抵抗火焰、毒素或暗蚀伤害。灵活的尾巴还能帮他们完成精细工作。他们精于社交，对心灵影响敏感。</RR_Tiefling.description>
   <RR_Tiefling.descriptionShort>提夫林精于社交，对心灵影响敏感，拥有夜视能力与血脉魔法。</RR_Tiefling.descriptionShort>
   <RR_Elf.label>精灵（RimRealms）</RR_Elf.label>
   <RR_Elf.description>一家人都睡下后，精灵还能长久地守夜。尖耳和经年不褪的发色透露出他们的妖精血统。\n\n精灵精于射击，视听敏锐，善于夜视，睡眠需求低，但搬运量较小。</RR_Elf.description>
@@ -22,9 +22,9 @@
   <RR_Orc.description>兽人有绿色的皮肤、强壮的下颌和宽阔的肩膀。全力奔跑的兽人顶着枪林弹雨也能步履不停。\n\n兽人善于夜视。受到打击不会使其踉跄，但腿部受伤依然能使其倒下。兽人格斗出众，力大耐痛，伤口愈合快，但食量大且好斗。</RR_Orc.description>
   <RR_Orc.descriptionShort>兽人格斗出众，力大耐痛，伤口愈合快，但食量大且好斗。</RR_Orc.descriptionShort>
   <RR_Aasimar.label>阿斯莫（RimRealms）</RR_Aasimar.label>
-  <RR_Aasimar.description>阿斯莫头顶悬着一圈微光，浅色的眼睛在夜里也会映出最微弱的光亮。有些人直到被路人问起靠什么照路，才意识到自己有天界血统。\n\n阿斯莫能在黑暗中视物，受到的光耀和黯蚀伤害减半。阿斯莫精于医疗和社交，伤口愈合快，但食量较大，对心灵影响敏感。</RR_Aasimar.description>
+  <RR_Aasimar.description>阿斯莫头顶悬着一圈微光，浅色的眼睛在夜里也会映出最微弱的光亮。有些人直到被路人问起靠什么照路，才意识到自己有天界血统。\n\n阿斯莫能在黑暗中视物，受到的光耀和暗蚀伤害减半。阿斯莫精于医疗和社交，伤口愈合快，但食量较大，对心灵影响敏感。</RR_Aasimar.description>
   <RR_Aasimar.descriptionShort>阿斯莫精于医疗和社交，伤口愈合快，但食量较大，对心灵影响敏感。</RR_Aasimar.descriptionShort>
   <RR_Goliath.label>歌利亚（RimRealms）</RR_Goliath.label>
-  <RR_Goliath.description>歌利亚是巨人的后裔。宽阔的肩膀和岩灰色的皮肤让他们看上去像从山体中凿出来的石像。\n\n歌利亚体格健壮，擅长格斗，重击有力，耐痛耐严寒，但食量很大且怕热。</RR_Goliath.description>
-  <RR_Goliath.descriptionShort>歌利亚擅长格斗，重击有力，耐痛耐严寒，但食量很大且怕热。</RR_Goliath.descriptionShort>
+  <RR_Goliath.description>歌利亚是巨人的后裔。宽阔的肩膀和岩灰色的皮肤让他们看上去像从山体中凿出来的石像。\n\n歌利亚体格健壮，擅长格斗，出拳有力，耐痛耐严寒，但食量很大且怕热。</RR_Goliath.description>
+  <RR_Goliath.descriptionShort>歌利亚擅长格斗，出拳有力，耐痛耐严寒，但食量很大且怕热。</RR_Goliath.descriptionShort>
 </LanguageData>

@@ -17,6 +17,7 @@ public sealed partial class ClassWindow
         internal PathRow(string title,int ranks){ name=title; earned=ranks; }
         internal void Add(int n,int icon,string title,string description,string state,Color color)
             => cells[n].Add(new Unlock{icon=icon,title=title,description=description,state=state,color=color});
+        internal string Tooltip(int level,Unlock item)=>DisplayText.Get(name+" "+level+"   /   "+item.title+"\n"+item.state+"\n"+item.description);
         internal float Height=>Math.Max(46,6+cells.Max(c=>c.Count)*38);
     }
     internal sealed class Unlock
@@ -27,7 +28,7 @@ public sealed partial class ClassWindow
         internal bool reserved;
     }
     PathRow[] paths;
-    Vector2 pathScroll;
+    Vector2 pathScroll,descriptionScroll;
     int firstRank=1,selectedRow,selectedRank,selectedIndex;
     internal bool Comparing=>paths!=null;
     internal void ViewPaths(PathRow[] rows=null,int requestedRank=0)
@@ -47,6 +48,7 @@ public sealed partial class ClassWindow
     internal void Highlight(int row,int n,int index)
     {
         selectedRow=row;selectedRank=n;selectedIndex=index;
+        descriptionScroll=Vector2.zero;
         revealSelection=true;
     }
     bool revealSelection;
@@ -266,7 +268,15 @@ public sealed partial class ClassWindow
         TextAt(19,86,left-22,33,"Class rank",Gold);
         for(int n=firstRank;n<firstRank+count;n++)
             TextAt(left+(n-firstRank)*step,86,step-2,33,"Level "+n,n==selectedRank?Gold:Light,Mid);
-        float viewport=Math.Max(46,h-top-143);
+        var current=paths[selectedRow];
+        var info=current.cells[selectedRank][selectedIndex];
+        string description=DisplayText.Get(info.description);
+        Text.Font=GameFont.Small;Text.WordWrap=true;
+        float bodyWidth=w-114;
+        float needed=Text.CalcHeight(description,bodyWidth)+4;
+        float bodyHeight=Math.Clamp(needed,58,Math.Max(58,h-top-85-110));
+        Text.WordWrap=false;
+        float viewport=Math.Max(46,h-top-85-bodyHeight);
         float surplus=Math.Max(0,viewport-paths.Sum(p=>p.Height))/paths.Length;
         float total=paths.Sum(p=>p.Height)+surplus*paths.Length;
         pathScroll.y=Math.Clamp(pathScroll.y,0,Math.Max(0,total-viewport));
@@ -313,7 +323,7 @@ public sealed partial class ClassWindow
                             GUI.color=item.reserved?Dim:major?accent:selected?Gold:future?new Color(.78f,.81f,.84f):item.color;
                             Widgets.Label(new Rect(b.x+47,b.y,b.width-48,b.height),DisplayText.Get(item.title));
                             Text.WordWrap=false;GUI.color=Color.white;
-                            TooltipHandler.TipRegion(b,DisplayText.Get(row.name+" "+n+"   /   "+item.title+"\n"+item.state+"\n"+item.description));
+                            TooltipHandler.TipRegion(b,row.Tooltip(n,item));
                             if(Widgets.ButtonInvisible(b)) Highlight(r,n,k);
                         }
                     }
@@ -322,7 +332,7 @@ public sealed partial class ClassWindow
             }
         }
         finally { Widgets.EndScrollView(); }
-        float bottom=h-141;
+        float bottom=h-83-bodyHeight;
         void Key(float x,int icon,string label)
         {
             FeatureArt.Draw(icon,x,bottom+3,24);
@@ -332,14 +342,20 @@ public sealed partial class ClassWindow
         Key(151,FeatureArt.Attack,"Extra Attack");
         Key(298,FeatureArt.Slot,"Spell slots");
         TextAt(436,bottom,w-458,30,"Select a feature to inspect it.",Theme.Muted,Right);
-        var current=paths[selectedRow];
-        var info=current.cells[selectedRank][selectedIndex];
         Rule(10,bottom+33,w-20);
         FeatureArt.Draw(info.icon,21,bottom+57,54);
         TextAt(88,bottom+39,w-398,34,current.name+" "+selectedRank+"    /    "+info.title,Gold,TextAnchor.MiddleLeft,true);
         TextAt(w-304,bottom+40,278,32,info.state,Light,Right);
         Text.WordWrap=true;Text.Anchor=TextAnchor.UpperLeft;Text.Font=GameFont.Small;
-        Widgets.Label(new Rect(88,bottom+76,w-114,58),DisplayText.Get(info.description));
+        var panel=new Rect(88,bottom+76,bodyWidth,bodyHeight);
+        if(needed<=bodyHeight)Widgets.Label(panel,description);
+        else{
+            float inner=bodyWidth-18;
+            var content=new Rect(0,0,inner,Text.CalcHeight(description,inner)+4);
+            Widgets.BeginScrollView(panel,ref descriptionScroll,content);
+            try{ Widgets.Label(content,description); }
+            finally{ Widgets.EndScrollView(); }
+        }
         Text.WordWrap=false;
     }
 }

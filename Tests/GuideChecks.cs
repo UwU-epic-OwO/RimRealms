@@ -27,12 +27,12 @@ public sealed class GuideChecks : GameComponent
         void Expect(string actual,string expected){
             if(actual!=expected)throw new Exception("Expected "+expected+" got "+actual);
         }
-        foreach(var (id,school,cn) in new[]{
-            ("Abjuration","Abjuration","防护"),("Conjurer","Conjuration","咒法"),
-            ("Divination","Divination","预言"),("Enchanter","Enchantment","惑控"),
-            ("Evocation","Evocation","塑能"),("Illusion","Illusion","幻术"),
-            ("Necromancer","Necromancy","死灵"),("Transmuter","Transmutation","变化")}){
-            Expect(DisplayText.Specialization(PathClass.Wizard,id),zh?cn+"系":id);
+        foreach(var (id,school,cn,title) in new[]{
+            ("Abjuration","Abjuration","防护","Abjurer"),("Conjurer","Conjuration","咒法","Conjurer"),
+            ("Divination","Divination","预言","Diviner"),("Enchanter","Enchantment","惑控","Enchanter"),
+            ("Evocation","Evocation","塑能","Evoker"),("Illusion","Illusion","幻术","Illusionist"),
+            ("Necromancer","Necromancy","死灵","Necromancer"),("Transmuter","Transmutation","变化","Transmuter")}){
+            Expect(DisplayText.Specialization(PathClass.Wizard,id),zh?cn+(id=="Necromancer"?"法师":"师"):title);
             Expect(DisplayText.School(school),zh?cn+"系":school);
             Expect(DisplayText.Get(school+" Savant"),zh?cn+"学者":school+" Savant");
             var page=new ClassWindow.SubclassPreview.Page(PathClass.Wizard,id);
@@ -41,7 +41,7 @@ public sealed class GuideChecks : GameComponent
         }
         Expect(DisplayText.Get("Divination"),zh?"预言术":"Divination");
         Expect(DisplayText.Get("Light"),zh?"光亮术":"Light");
-        Expect(DisplayText.Specialization(PathClass.Cleric,"Light"),zh?"光明领域":"Light");
+        Expect(DisplayText.Specialization(PathClass.Cleric,"Light"),zh?"光明领域":"Light Domain");
         Expect(DisplayText.Get("Necromancer"),zh?"死灵法师":"Necromancer");
         Expect(DisplayText.Get(Effects.All["MentalBreakThreshold"].Format(-.05)),zh?"-5 百分点":"-5 pp");
         Expect(DisplayText.Get(Effects.All["CarryingCapacity"].Format(1.25)),"+25%");
