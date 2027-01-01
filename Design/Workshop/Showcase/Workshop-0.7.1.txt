@@ -1,0 +1,23 @@
+[h1]RimRealms 0.7.1 · Class spells / 职业赠法[/h1]
+
+[h2]升级时有了更多选择[/h2]
+[list]
+[*]补齐 37 个子职中已有独立法术页的 303 项固定赠法。升级界面分别显示何时可选、何时始终准备。始终准备不占名额，施放通常仍消耗法术位。
+[*]大地结社可选四种地貌。解除征召后，可在武技栏每 24 小时更换一次。神祇残响可选生命、光明、诡术或战争领域。
+[*]逸闻学院、奥秘领域、明月学院和书之契约可以自选法术。八个法师学派可免费抄录本学派法术，抄录后仍需准备。
+[*]敌人会使用已有战斗逻辑的赠法，仍遵守环阶上限和禁法。修复同时掌握疗伤术和治愈真言时漏掉远处伤员的问题。
+[*]统一中英文学派名称、职业、专长与血统说明，修正百分号、单位和升环提示，包括契约法术位。
+[/list]
+旧角色请查看待选项目，并复查相关成长规划。只需更新核心模组。
+
+[h2]More choices at level-up[/h2]
+[list]
+[*]Updated 303 fixed spell entries across 37 subclasses. The timeline shows when spells become available and when they stop taking preparation space. Casting still normally costs a slot.
+[*]Land Druids choose one of four terrains. Undraft and open Martial to switch once every 24 hours. Vestige Warlocks choose Life, Light, Trickery or War.
+[*]Lore and Moon Bards, Arcana Clerics and Pact of the Tome Warlocks now choose spells. Eight Wizard schools offer free spell copies that still need preparation.
+[*]Enemies can use supported combat spells from their own grants while respecting rank limits and bans. Healers with Cure Wounds can still use Healing Word at range.
+[*]Revised bilingual class, feat and ancestry text. Corrected school names, percentages, units and upcast previews, including Pact Magic.
+[/list]
+Check pending choices and affected build plans on existing characters. Only Core needs updating.
+
+[url=https://github.com/UwU-epic-OwO/RimRealms/releases/tag/v0.7.1]Full notes / 完整更新说明[/url]

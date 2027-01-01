@@ -1,4 +1,5 @@
 using System;
+using C=RimDND.PathClass;
 using System.Linq;
 using System.IO;
 using System.Collections.Generic;
@@ -32,13 +33,70 @@ public sealed partial class OriginComp
                     foreach(int i in ready){
                         string id=Pages[i].id;
                         rows.Add($"{path}\t{branch}\t{level}\t{id}\t{Prepared(id)}\t{AlwaysReady(i)}");
+                        if(!AvailablePage(i))throw new Exception("Missing source "+branch+" "+id);
                         seen.Add(i);
                     }
                 }
                 foreach(int i in gifts.Except(seen))rows.Add($"{path}\t{branch}\t0\t{Pages[i].id}\tFalse\tFalse");
             }
         File.WriteAllLines(Path.Combine(dir,"grants.tsv"),rows);
-        if(rows.Any(row=>row.Contains("\tFalse")))throw new Exception("Unavailable class grant");
+        if(rows.Count!=306 || rows.Any(row=>row.Contains("\tFalse")))throw new Exception("Unavailable class grant "+rows.Count);
+        CheckGiftChoices(dir);
+    }
+    internal static Progression GiftDraft(C path,string branch,int level,bool ranged=false)=>
+        AdventurerDraft(path,level,ranged,Enumerable.Repeat(16,6).ToArray(),branch);
+    void CheckGiftChoices(string dir){
+        void Check(bool ok,string label){
+            if(!ok)throw new Exception(label);
+            File.AppendAllText(Path.Combine(dir,"choices.txt"),label+" OK\n");
+        }
+        void Load(C path,string sub,int level,bool ranged=false){
+            build=GiftDraft(path,sub,level,ranged);
+            Check(build!=null && Progression.Unpack(build.Pack()).Pack()==build.Pack(),sub+" round trip");
+            unprepared=new(Pages.Select(p=>p.id));toLearn=new(unprepared);
+            ResetPreparation();Invalidate();
+        }
+        bool Free(string id)=>AvailablePage(SpellLists.Index(id)) && AlwaysReady(SpellLists.Index(id)) && Prepared(id);
+        foreach(bool land in new[]{true,false}){
+            var path=land?C.Druid:C.Warlock;
+            string key=land?Progression.LandKey:Progression.VestigeKey;
+            Load(path,land?"Land":"Vestige",9);
+            if(land)Check(CasterFinishActions().Any(a=>a.Id=="landChange") && ChangeTerrain("Polar") &&
+                Free("frostRay") && !Free("fireball") && !ChangeTerrain("Arid"),"Terrain action and cooldown");
+            foreach(string value in build.GrantOptions(key)){
+                bool set=build.SetGrant(key,value);
+                build=Progression.Unpack(build.Pack());
+                var expected=SpellLists.Gifts(land?path:C.Cleric,value).Select(p=>p.Key).ToArray();
+                Check(set && expected.Length==(land?6:10) && expected.All(Free) &&
+                    Pages.Count(p=>SpellLists.Always(path,build.Subclass(path),9,p.id,build))==expected.Length,value);
+                if(land)Check((GiftCast("fireball",3,false)=="Natural Recovery")==(value=="Arid"),value+" recovery");
+            }
+        }
+        Load(C.Bard,"Lore",6);
+        Check(Free("fireball") && Free("guiding") && ActiveRaidKit.Contains("fireball") &&
+            !build.SetGrant("Magical Discoveries II","fireball") && !build.SetGrant("Magical Discoveries II","meteorSwarm"),"Lore");
+        Load(C.Bard,"Lore",17);
+        Check(build.SetGrant("Magical Discoveries I","meteorSwarm") && Progression.Unpack(build.Pack()).Pack()==build.Pack(),"Late Lore replacement");
+        Load(C.Cleric,"Arcana",3);
+        Check(Free("bolt") && Free("frostRay") && ActiveRaidKit.Contains("magicMissile"),"Arcana");
+        Load(C.Bard,"College of the Moon",3);
+        Check(Free(build.Grant("Primal Lore")),"Primal Lore");
+        Load(C.Warlock,"Fiend",5,true);
+        Check(Free("fireball") && ActiveRaidKit.Contains("fireball") && build.GrantKeys().Count(k=>k.StartsWith("Tome ") && Free(build.Grant(k)))==5,"Tome");
+        Load(C.Cleric,"Light",5);
+        Check(Free("fireball") && ActiveRaidKit.Contains("fireball"),"Light");
+        Load(C.Druid,"Stars",3);
+        Check(GiftCast("guiding",1,false)=="Star Map","Stars");
+        Load(C.Bard,"College of Spirits",6);
+        Check(GiftCast("spirits",3,true)=="Guiding Whispers" && GiftCast("spirits",3,false)==null,"Spirits");
+        Load(C.Paladin,"Oath of Devotion",5);
+        Check(Free("findSteed"),"Steed");
+        foreach(var sub in ClassCatalog.Options(C.Wizard).Where(s=>Progression.SchoolOf(s)!=null)){
+            Load(C.Wizard,sub,17);
+            var picks=build.GrantKeys().Where(k=>k.StartsWith("School study ")).Select(build.Grant).Where(x=>x!="").ToArray();
+            Check(picks.Length==9 && picks.Any(id=>!Prepared(id)) && picks.Distinct().Count()==picks.Length && picks.All(id=>Learned(SpellLists.Index(id)) &&
+                Pages[SpellLists.Index(id)].school==Progression.SchoolOf(sub)),sub+" studies "+picks.Length);
+        }
     }
     internal void CheckInnate(List<string> rows){
         string family=HeritageName??throw new Exception("No native family");

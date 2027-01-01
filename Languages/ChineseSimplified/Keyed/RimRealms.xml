@@ -124,7 +124,7 @@
   <RRText_A_globe_of_ice_5eb134afc>一个冰球在敌人周围爆开。6格内所有生物受到87点寒冷伤害。豁免检定失败者被定身3秒。</RRText_A_globe_of_ice_5eb134afc>
   <RRText_A_golden_lantern_lights_23231675c>一团悬浮的火焰照亮周围12格，持续一个殖民地年。它燃烧时不产生热量或烟雾，也无需燃料。</RRText_A_golden_lantern_lights_23231675c>
   <RRText_A_great_hand_of_9a542684d>一只巨大的力场之手每 2 秒猛击最近的敌人，造成 40 点力场伤害。豁免检定失败时，巨手会推开或束缚该敌人。使用“引导巨手”可移动它，或在不造成伤害的情况下阻挡附近敌人。</RRText_A_great_hand_of_9a542684d>
-  <RRText_A_group_prayer_for_c84a5e88b>为受伤盟友进行集体祈祷。可在法术书中学习。</RRText_A_group_prayer_for_c84a5e88b>
+  <RRText_A_group_prayer_for_c84a5e88b>随职业等级提升，分批获得 10 个始终准备的法术，包括援助术、祝福术、疗伤术。各法术的解锁等级见职业进度。</RRText_A_group_prayer_for_c84a5e88b>
   <RRText_A_guide_and_ten_9c39e78b0>一名向导及其6格内的十名同伴找到安全路线。他们避开陷阱，在可通行地面上行走速度提高40%。</RRText_A_guide_and_ten_9c39e78b0>
   <RRText_A_healing_aura_follows_457df2f54>治疗灵光跟随所选生物。每3秒，为5格内伤势最重的可见盟友（包括受术者本人）治疗至多6点新伤。</RRText_A_healing_aura_follows_457df2f54>
   <RRText_A_hellhound_steps_through_636786c2b>一只地狱犬穿过余烬帷幕而来。它的尾巴从家园区域引火，并在战斗中点燃双爪。它用嘴衔运补给。</RRText_A_hellhound_steps_through_636786c2b>
@@ -163,7 +163,7 @@
   <RRText_A_spectral_guardian_strikes_51ccf8a19>灵体守卫每2秒打击最近的敌人，造成50点光耀伤害。攻击三次后它会消失。</RRText_A_spectral_guardian_strikes_51ccf8a19>
   <RRText_A_spectral_hand_brings_8ffe86415>一只幽灵之手将一件可见的散落物品带给你。它最多从一叠物品中搬运 5 千克，其余物品留在原处。你不能拿取尸体、违禁品、燃烧中的物品或为工作预留的补给。也可远程释放定身棒。</RRText_A_spectral_hand_brings_8ffe86415>
   <RRText_A_spectral_pack_lashes_de0dbbfec>一群灵体每2秒猛击敌人，造成26点挥砍伤害。这些精魂不会留下尸体。</RRText_A_spectral_pack_lashes_de0dbbfec>
-  <RRText_A_spectral_weapon_fights_2f607b96c>一把灵体武器与你并肩作战。可在法术书中学习。</RRText_A_spectral_weapon_fights_2f607b96c>
+  <RRText_A_spectral_weapon_fights_2f607b96c>随职业等级提升，分批获得 10 个始终准备的法术，包括曳光弹、魔化武器、虔诚护盾。各法术的解锁等级见职业进度。</RRText_A_spectral_weapon_fights_2f607b96c>
   <RRText_A_sphere_of_caustic_9b852bc77>一个腐蚀性液体球在敌人周围爆开。目标及4格内每个其他生物受到72点强酸伤害。</RRText_A_sphere_of_caustic_9b852bc77>
   <RRText_A_sphere_of_stillness_95ad8d134>静止法球阻止其内部施法。每 2 秒，它会打断正在进行的施法并终止球内其他施法者的专注。已有的非专注魔法仍然持续。</RRText_A_sphere_of_stillness_95ad8d134>
   <RRText_A_spike_of_pain_7b7afd66c>一道痛苦尖刺造成55点心灵伤害，并剥除敌人身上的魔法隐蔽。</RRText_A_spike_of_pain_7b7afd66c>
@@ -207,7 +207,7 @@
   <RRText_Abjuration_5437e640e>防护系</RRText_Abjuration_5437e640e>
   <RRText_Abjuration_Savant_d390ca47d>防护学者</RRText_Abjuration_Savant_d390ca47d>
   <RRText_Abjuration_spells_build_a_f7a8f2932>施放防护系法术时，每环为奥术护盾补充 12 点防护，抵御直接命中。护盾上限为法师等级的 4 倍加上智力调整值的 2 倍（调整值最低按 +1 计算）。</RRText_Abjuration_spells_build_a_f7a8f2932>
-  <RRText_Abjuration_spells_take_25_5986d45e4>防护系法术的施法时间缩短 25%。</RRText_Abjuration_spells_take_25_5986d45e4>
+  <RRText_Abjuration_spells_take_25_5986d45e4>防护系法术的施法时间缩短 25%。法师 3 级时免费抄录两个本学派的一至二环法术。5 至 17 级每逢奇数级再抄录一个。仍需正常准备。</RRText_Abjuration_spells_take_25_5986d45e4>
   <RRText_Abjure_Foes_b7eba68c1>斥退敌人</RRText_Abjure_Foes_b7eba68c1>
   <RRText_Absorb_new_knowledge_at_608fd0320>以非凡速度吸收新知识。</RRText_Absorb_new_knowledge_at_608fd0320>
   <RRText_Absorb_punishment_with_less_ceb3f9caa>承受打击时受到的伤害更低，踉跄时间更短。</RRText_Absorb_punishment_with_less_ceb3f9caa>
@@ -228,15 +228,15 @@
   <RRText_Active_Locate_1fcd30c47>激活 · 定位</RRText_Active_Locate_1fcd30c47>
   <RRText_Actor_cbd19b5c3>演员</RRText_Actor_cbd19b5c3>
   <RRText_Add_12_damage_to_85d88e35b>在12秒内，每发火焰箭和灼热射线弹体额外造成12点伤害。自动使用绝不会带来受伤风险。</RRText_Add_12_damage_to_85d88e35b>
-  <RRText_Add_Guiding_Bolt_and_3ff5f57f9>将光导箭与召唤元素加入你的法术列表。</RRText_Add_Guiding_Bolt_and_3ff5f57f9>
-  <RRText_Add_Guiding_Bolt_to_7bd77f3b1>将引导箭加入你的德鲁伊法术列表。</RRText_Add_Guiding_Bolt_to_7bd77f3b1>
+  <RRText_Add_Guiding_Bolt_and_3ff5f57f9>随职业等级提升，分批获得 10 个始终准备的法术，包括变身术、繁彩球、命令术。各法术的解锁等级见职业进度。</RRText_Add_Guiding_Bolt_and_3ff5f57f9>
+  <RRText_Add_Guiding_Bolt_to_7bd77f3b1>始终准备神导术和曳光弹。一环曳光弹可免法术位施放，次数等于感知调整值（至少 1 次），每次使用后 24 小时恢复。</RRText_Add_Guiding_Bolt_to_7bd77f3b1>
   <RRText_Add_Knock_Out_to_bed25e4eb>将击昏加入你的狡诈打击选项。牺牲 6 点伤害换取 6 秒眩晕。体质豁免可抵消。</RRText_Add_Knock_Out_to_bed25e4eb>
-  <RRText_Add_Protection_from_Poison_09e3fe2c2>将防护毒素、次级复原术与高等复原术加入你的法术列表。</RRText_Add_Protection_from_Poison_09e3fe2c2>
-  <RRText_Add_Sacred_Flame_and_5b4b796c1>将圣火术和迷踪步加入你的德鲁伊法术列表。</RRText_Add_Sacred_Flame_and_5b4b796c1>
-  <RRText_Add_Scorching_Ray_and_cf813d214>将灼热射线和迷踪步加入你的德鲁伊法术列表。</RRText_Add_Scorching_Ray_and_cf813d214>
-  <RRText_Add_Scorching_Ray_Web_a585b0d13>当对应环位解锁时，将灼热射线、蛛网术、加速术和死云术加入你的德鲁伊法术列表。</RRText_Add_Scorching_Ray_Web_a585b0d13>
-  <RRText_Add_Shield_and_Spirit_7719a1580>将护盾术和灵体卫士加入你的吟游诗人法术列表。</RRText_Add_Shield_and_Spirit_7719a1580>
-  <RRText_Add_Unseen_Servant_and_d692826c3>将隐形仆役和黑触手加入你的法术列表。</RRText_Add_Unseen_Servant_and_d692826c3>
+  <RRText_Add_Protection_from_Poison_09e3fe2c2>随职业等级提升，分批获得 10 个始终准备的法术，包括援助术、警报术、次级复原术。各法术的解锁等级见职业进度。</RRText_Add_Protection_from_Poison_09e3fe2c2>
+  <RRText_Add_Sacred_Flame_and_5b4b796c1>随职业等级提升，分批获得 5 个始终准备的法术，包括疗伤术、月华之光、星光微芒。各法术的解锁等级见职业进度。</RRText_Add_Sacred_Flame_and_5b4b796c1>
+  <RRText_Add_Scorching_Ray_and_cf813d214>随职业等级提升，分批获得 11 个始终准备的法术，包括云雾术、造风术、冷冻射线。各法术的解锁等级见职业进度。</RRText_Add_Scorching_Ray_and_cf813d214>
+  <RRText_Add_Scorching_Ray_Web_a585b0d13>选择干旱、极地、温带或热带。该地貌的六个法术在德鲁伊 3、5、7、9 级分批解锁，始终准备。解除征召后可在武技栏更换地貌，每 24 小时一次。</RRText_Add_Scorching_Ray_Web_a585b0d13>
+  <RRText_Add_Shield_and_Spirit_7719a1580>从牧师、德鲁伊或法师列表中选择两个不同的法术，可选戏法，最高不超过吟游诗人的可用环阶。两者均作为吟游诗人法术始终准备。</RRText_Add_Shield_and_Spirit_7719a1580>
+  <RRText_Add_Unseen_Servant_and_d692826c3>随职业等级提升，分批获得 9 个始终准备的法术，包括安定心神、侦测思想、不谐低语。各法术的解锁等级见职业进度。</RRText_Add_Unseen_Servant_and_d692826c3>
   <RRText_Add_custom_XP_a387ac1a0>添加自定义经验</RRText_Add_custom_XP_a387ac1a0>
   <RRText_Add_force_to_each_50aebf27c>为每次近战打击附加力场伤害。</RRText_Add_force_to_each_50aebf27c>
   <RRText_Adhesive_tongue_8a8fddcaf>黏性舌头</RRText_Adhesive_tongue_8a8fddcaf>
@@ -1401,7 +1401,7 @@
   <RRText_Every_two_points_eb968ea42>每2点生效</RRText_Every_two_points_eb968ea42>
   <RRText_Evocation_2ec3a93d1>塑能系</RRText_Evocation_2ec3a93d1>
   <RRText_Evocation_Savant_13bac4ae9>塑能学者</RRText_Evocation_Savant_13bac4ae9>
-  <RRText_Evocation_spells_take_25_7d765f50f>塑能系法术的施法时间缩短 25%。</RRText_Evocation_spells_take_25_7d765f50f>
+  <RRText_Evocation_spells_take_25_7d765f50f>塑能系法术的施法时间缩短 25%。法师 3 级时免费抄录两个本学派的一至二环法术。5 至 17 级每逢奇数级再抄录一个。仍需正常准备。</RRText_Evocation_spells_take_25_7d765f50f>
   <RRText_Exceptional_Training_ffc7a39f0>卓越训练</RRText_Exceptional_Training_ffc7a39f0>
   <RRText_Excluded_9804952bb>未计入</RRText_Excluded_9804952bb>
   <RRText_Excluded_from_Bestiary_encounters_dd2c10153>被排除在怪物图鉴遭遇之外。</RRText_Excluded_from_Bestiary_encounters_dd2c10153>
@@ -1851,7 +1851,7 @@
   <RRText_Iguana_7c57b6b46>鬣蜥</RRText_Iguana_7c57b6b46>
   <RRText_Illusion_e79f72b65>幻术系</RRText_Illusion_e79f72b65>
   <RRText_Illusion_Savant_033997468>幻术学者</RRText_Illusion_Savant_033997468>
-  <RRText_Illusion_spells_take_25_3c4c5fc2f>幻术系法术的施法时间缩短 25%。</RRText_Illusion_spells_take_25_3c4c5fc2f>
+  <RRText_Illusion_spells_take_25_3c4c5fc2f>幻术系法术的施法时间缩短 25%。法师 3 级时免费抄录两个本学派的一至二环法术。5 至 17 级每逢奇数级再抄录一个。仍需正常准备。</RRText_Illusion_spells_take_25_3c4c5fc2f>
   <RRText_Illusory_Double_48c41ab9e>幻影替身</RRText_Illusory_Double_48c41ab9e>
   <RRText_Illusory_Reality_bc04ab953>虚幻现实</RRText_Illusory_Reality_bc04ab953>
   <RRText_Illusory_Script_ddf8e0f12>迷幻手稿</RRText_Illusory_Script_ddf8e0f12>
@@ -2028,8 +2028,8 @@
   <RRText_Leap_over_open_terrain_0bf2bb14e>跃过开阔地形至多</RRText_Leap_over_open_terrain_0bf2bb14e>
   <RRText_Learn_b048378ee>学习</RRText_Learn_b048378ee>
   <RRText_Learn_prepare_2d77773ae>学习并准备</RRText_Learn_prepare_2d77773ae>
-  <RRText_Learn_Mirror_Image_at_8bcbb6a4f>5级学习镜影术，9级学习加速术。</RRText_Learn_Mirror_Image_at_8bcbb6a4f>
-  <RRText_Learn_Misty_Step_at_71c244515>5级学习迷踪步，9级学习召唤精类，13级学习任意门。</RRText_Learn_Misty_Step_at_71c244515>
+  <RRText_Learn_Mirror_Image_at_8bcbb6a4f>随职业等级提升，分批获得 5 个始终准备的法术，包括易容术、魔绳术、恐惧术。各法术的解锁等级见职业进度。</RRText_Learn_Mirror_Image_at_8bcbb6a4f>
+  <RRText_Learn_Misty_Step_at_71c244515>随职业等级提升，分批获得 5 个始终准备的法术，包括魅惑人类、迷踪步、召唤精类。各法术的解锁等级见职业进度。</RRText_Learn_Misty_Step_at_71c244515>
   <RRText_Learn_and_prepare_in_37e8de38d>请在法术书中学习并准备</RRText_Learn_and_prepare_in_37e8de38d>
   <RRText_Learn_and_prepare_in_406b0cdf2>可在法术书中学习和准备。</RRText_Learn_and_prepare_in_406b0cdf2>
   <RRText_Learn_and_prepare_shown_065b0c4eb>学习并准备所列法术（{0}）</RRText_Learn_and_prepare_shown_065b0c4eb>
@@ -2463,7 +2463,7 @@
   <RRText_Once_every_6_seconds_9d4c32368>每6秒一次，可使用反应将可见敌人一次伤害至少10点的物理命中减半。</RRText_Once_every_6_seconds_9d4c32368>
   <RRText_Once_every_6s_an_f61a078fc>装备的近战武器每6秒额外造成4–12点伤害，数值随等级提升。在近战中击倒或击杀敌人可刷新该打击。</RRText_Once_every_6s_an_f61a078fc>
   <RRText_Once_per_Rage_automatically_146314a71>每次狂暴自动重掷一次失败的豁免检定。</RRText_Once_per_Rage_automatically_146314a71>
-  <RRText_Once_per_colony_day_13234f4fa>每个游戏日可免费召唤一次灵体坐骑。启用Giddy-Up时，召唤你的寻获坐骑伙伴，直至被遣散或丢失。否则获得35%移动速度和50%负重能力，持续24小时。</RRText_Once_per_colony_day_13234f4fa>
+  <RRText_Once_per_colony_day_13234f4fa>始终准备寻获坐骑。每个游戏日可免费召唤一次灵体坐骑。启用Giddy-Up时，召唤你的寻获坐骑伙伴，直至被遣散或丢失。否则获得35%移动速度和50%负重能力，持续24小时。</RRText_Once_per_colony_day_13234f4fa>
   <RRText_Once_per_colony_day_0546cd321>每个游戏日一次，无需消耗法术位即可召唤一匹精魂马。使用上马功能骑乘它。该马会一直存在，直到被遣散或失去，并视为你的寻获坐骑同伴。</RRText_Once_per_colony_day_0546cd321>
   <RRText_Once_per_day_for_fe15f2972>每日一次，持续60秒，豁免检定获得+5，近战伤害提高60%，攻击恢复时间缩短40%。</RRText_Once_per_day_for_fe15f2972>
   <RRText_Once_per_day_for_406e2335f>每日一次，持续 60 秒，每秒治疗 4 点伤势，并使近战恢复时间缩短 40%。</RRText_Once_per_day_for_406e2335f>
@@ -3082,7 +3082,7 @@
   <RRText_Seal_a_creature_s_98eed3e91>封闭一个生物的思绪以抵御侵入。其免疫心灵伤害、恐惧和魅惑。</RRText_Seal_a_creature_s_98eed3e91>
   <RRText_Seal_doors_within_5_9babb584b>封锁5格内的门以阻挡外来者。选择符文可减缓入侵者，或每6秒令其进行感知豁免检定，失败则使其停滞3秒。</RRText_Seal_doors_within_5_9babb584b>
   <RRText_Sear_Undead_9d1c15c8b>灼烧亡灵</RRText_Sear_Undead_9d1c15c8b>
-  <RRText_Sear_a_tightly_packed_7407cbc32>灼烧密集的来袭敌人。可在法术书中习得。</RRText_Sear_a_tightly_packed_7407cbc32>
+  <RRText_Sear_a_tightly_packed_7407cbc32>随职业等级提升，分批获得 10 个始终准备的法术，包括燃烧之手、妖火、灼热射线。各法术的解锁等级见职业进度。</RRText_Sear_a_tightly_packed_7407cbc32>
   <RRText_Search_by_animal_name_e49b90d30>按动物名称或物种搜索。</RRText_Search_by_animal_name_e49b90d30>
   <RRText_Searing_Smite_d4341fc6d>炽焰斩</RRText_Searing_Smite_d4341fc6d>
   <RRText_Searing_Vengeance_039dd393f>灼热复仇</RRText_Searing_Vengeance_039dd393f>
@@ -3273,7 +3273,7 @@
   <RRText_Spellcasting_7a00a5ebf>施法</RRText_Spellcasting_7a00a5ebf>
   <RRText_Spells_6b99d4032>法术</RRText_Spells_6b99d4032>
   <RRText_Spells_97c85f9f1>法术 +</RRText_Spells_97c85f9f1>
-  <RRText_Spells_that_require_a_f74cd948f>预言系法术和需要豁免检定的法术施法时间缩短 25%。同时满足两项条件时只缩短一次。</RRText_Spells_that_require_a_f74cd948f>
+  <RRText_Spells_that_require_a_f74cd948f>预言系法术和需要豁免检定的法术施法时间缩短 25%。同时满足两项条件时只缩短一次。法师 3 级时免费抄录两个本学派的一至二环法术。5 至 17 级每逢奇数级再抄录一个。仍需正常准备。</RRText_Spells_that_require_a_f74cd948f>
   <RRText_Spelopede_4ddbc7952>洞穴甲虫</RRText_Spelopede_4ddbc7952>
   <RRText_Spend_1_Bardic_Inspiration_c1e8dcc40>消耗 1 次吟游诗人激励。5 格内可见的拥有职业的友方殖民者获得 {0} 点临时生命值，并在 6 秒内移动速度提高 40%。</RRText_Spend_1_Bardic_Inspiration_c1e8dcc40>
   <RRText_Spend_1_Focus_to_ea34f2ec0>消耗1点专注，治疗你自己或一名相邻盟友的8 + 你的感知调整值点新伤。每6秒充能一次。</RRText_Spend_1_Focus_to_ea34f2ec0>
@@ -3410,7 +3410,7 @@
   <RRText_Summon_Construct_1fe1713ab>召唤构装体</RRText_Summon_Construct_1fe1713ab>
   <RRText_Summon_Dragon_ad15b4980>召唤龙类</RRText_Summon_Dragon_ad15b4980>
   <RRText_Summon_Elemental_fe5df614c>召唤元素</RRText_Summon_Elemental_fe5df614c>
-  <RRText_Summon_Elemental_also_grants_c5e204817>召唤元素还会提供龙之守护，可吸收 70 点直接命中伤害。</RRText_Summon_Elemental_also_grants_c5e204817>
+  <RRText_Summon_Elemental_also_grants_c5e204817>施放召唤龙类时还会获得龙族守护，可吸收 70 点直接伤害。</RRText_Summon_Elemental_also_grants_c5e204817>
   <RRText_Summon_Fey_d09d3c932>召唤精类</RRText_Summon_Fey_d09d3c932>
   <RRText_Summon_Fiend_ec69482bd>召唤邪魔</RRText_Summon_Fiend_ec69482bd>
   <RRText_Summon_armed_owner_Rank_8615db2b4>召唤武装主人 · 9环</RRText_Summon_armed_owner_Rank_8615db2b4>
@@ -3542,7 +3542,7 @@
   <RRText_Thrall_fbae93cd8>奴役</RRText_Thrall_fbae93cd8>
   <RRText_Three_darts_unerringly_strike_7e2cfcfe1>三枚飞镖准确命中一个敌人，各造成20点力场伤害。生效中的护盾术会挡开飞镖。</RRText_Three_darts_unerringly_strike_7e2cfcfe1>
   <RRText_Three_illusory_doubles_appear_2550d21ee>三个幻影分身出现在你身旁。每个分身可拦截一次直接命中，随后消失。</RRText_Three_illusory_doubles_appear_2550d21ee>
-  <RRText_Three_illusory_doubles_intercept_752acc46a>三个幻影分身会拦截来袭攻击。可在法术书中学习。</RRText_Three_illusory_doubles_intercept_752acc46a>
+  <RRText_Three_illusory_doubles_intercept_752acc46a>随职业等级提升，分批获得 10 个始终准备的法术，包括魅惑人类、易容术、隐形术。各法术的解锁等级见职业进度。</RRText_Three_illusory_doubles_intercept_752acc46a>
   <RRText_Three_successful_saves_before_027ba06fd>在第3次失败前通过3次豁免即可痊愈。毒素抗性和毒性抵抗力可以缩短病程。此热病不会传染。</RRText_Three_successful_saves_before_027ba06fd>
   <RRText_Throw_5319f3b89>投掷</RRText_Throw_5319f3b89>
   <RRText_Throw_a_pilum_up_1ab14b98a>投掷一支重标枪，最远 8 格。投射物由技法提供。不消耗物品栏弹药。需要畅通路径。移动中的盟友可能拦截。冷却 6 秒。</RRText_Throw_a_pilum_up_1ab14b98a>
@@ -3679,10 +3679,10 @@
   <RRText_Unload_371aa0490>卸载</RRText_Unload_371aa0490>
   <RRText_Unload_dead_or_magically_a52d3bd1e>卸下死亡或受魔法束缚的乘客。</RRText_Unload_dead_or_magically_a52d3bd1e>
   <RRText_Unload_everything_and_erase_31004f4c4>卸下全部物品并抹除这道封印。</RRText_Unload_everything_and_erase_31004f4c4>
-  <RRText_Unlock_the_Archfey_spell_a25c600f5>解锁妖精领主法术列表。</RRText_Unlock_the_Archfey_spell_a25c600f5>
-  <RRText_Unlock_the_Celestial_spell_334ee2afa>解锁天界法术列表。</RRText_Unlock_the_Celestial_spell_334ee2afa>
-  <RRText_Unlock_the_Fiend_spell_23994b260>解锁邪魔法术列表。</RRText_Unlock_the_Fiend_spell_23994b260>
-  <RRText_Unlock_the_Great_Old_dfda8fb6a>解锁旧日支配者法术列表。</RRText_Unlock_the_Great_Old_dfda8fb6a>
+  <RRText_Unlock_the_Archfey_spell_a25c600f5>随职业等级提升，分批获得 11 个始终准备的法术，包括安定心神、妖火、迷踪步。各法术的解锁等级见职业进度。</RRText_Unlock_the_Archfey_spell_a25c600f5>
+  <RRText_Unlock_the_Celestial_spell_334ee2afa>随职业等级提升，分批获得 12 个始终准备的法术，包括援助术、疗伤术、曳光弹。各法术的解锁等级见职业进度。</RRText_Unlock_the_Celestial_spell_334ee2afa>
+  <RRText_Unlock_the_Fiend_spell_23994b260>随职业等级提升，分批获得 10 个始终准备的法术，包括燃烧之手、命令术、灼热射线。各法术的解锁等级见职业进度。</RRText_Unlock_the_Fiend_spell_23994b260>
+  <RRText_Unlock_the_Great_Old_dfda8fb6a>随职业等级提升，分批获得 9 个始终准备的法术，包括侦测思想、不谐低语、魅影之力。各法术的解锁等级见职业进度。</RRText_Unlock_the_Great_Old_dfda8fb6a>
   <RRText_Unmapped_species_be44c662f>未映射物种</RRText_Unmapped_species_be44c662f>
   <RRText_Unprepare_ac46b6391>取消准备</RRText_Unprepare_ac46b6391>
   <RRText_Unrestricted_5c30ad5fb>无限制</RRText_Unrestricted_5c30ad5fb>
@@ -3823,7 +3823,7 @@
   <RRText_When_off_a_wild_ef5b9e2de>关闭时，受支持模组中的野生龙会暂停其地图上新的天穹龙来访。驯服的龙始终可以共享地图。</RRText_When_off_a_wild_ef5b9e2de>
   <RRText_When_out_of_Wild_d475a9bcb>荒野形态次数用尽时，消耗 1 个 1 环法术位恢复一次使用。</RRText_When_out_of_Wild_d475a9bcb>
   <RRText_When_out_of_Wild_62efe12b4>荒野形态用尽时，消耗一个1环法术位以恢复一次使用次数。每天一次，可将一次使用次数转化为一个已消耗的1环法术位。</RRText_When_out_of_Wild_62efe12b4>
-  <RRText_When_out_of_slots_ffd043cc0>法术位耗尽时，每环消耗1点术法点施放人类定身术或黑触手。</RRText_When_out_of_slots_ffd043cc0>
+  <RRText_When_out_of_slots_ffd043cc0>对应环阶的法术位耗尽时，可按基础环阶施放异怪心智赠予的非戏法法术，每环消耗 1 点术法点。</RRText_When_out_of_slots_ffd043cc0>
   <RRText_When_vitality_runs_out_2e0cd4b5f>活力耗尽时，溢出的伤害会转移到本体。</RRText_When_vitality_runs_out_2e0cd4b5f>
   <RRText_When_you_defeat_a_bb6f5ae32>当你击败一名敌人，或 12 格内有一名敌人倒下时，获得数值等于你的邪术师等级加魅力调整值（最低 +1）的临时生命值，持续 30 秒。</RRText_When_you_defeat_a_bb6f5ae32>
   <RRText_When_you_enter_Rage_df28f2525>进入狂暴时，12格内的每只友方动物最多恢复15点伤势。</RRText_When_you_enter_Rage_df28f2525>
@@ -4085,7 +4085,7 @@
   <RRText_Your_next_psychic_blade_2884e2195>你的下一把心灵之刃可使一名敌人震慑3秒。智力豁免可抵消。恢复时间12秒。</RRText_Your_next_psychic_blade_2884e2195>
   <RRText_Your_next_weapon_strike_405756b31>你的下一次武器攻击造成14点寒冷伤害，并使目标减速4秒。</RRText_Your_next_weapon_strike_405756b31>
   <RRText_Your_next_weapon_strike_d52a4a9e6>你的下一次武器攻击使目标踉跄并震慑2秒。</RRText_Your_next_weapon_strike_d52a4a9e6>
-  <RRText_Your_oath_adds_spells_46fe786bc>随着圣武士等级提升，你的誓言会将法术加入法术书。</RRText_Your_oath_adds_spells_46fe786bc>
+  <RRText_Your_oath_adds_spells_46fe786bc>誓言法术在职业进度中标明的圣武士等级解锁，始终准备且不占准备名额。</RRText_Your_oath_adds_spells_46fe786bc>
   <RRText_Your_opportunity_attacks_ignore_7ff1b6e44>你的借机攻击无视撤退与风之步。造成伤害的命中使目标停止移动2秒。</RRText_Your_opportunity_attacks_ignore_7ff1b6e44>
   <RRText_Your_party_will_arrive_bdca19bb0>你的队伍将抵达所选目的地。</RRText_Your_party_will_arrive_bdca19bb0>
   <RRText_Your_pending_choices_are_66e14e102>你待定的选择会被保留。</RRText_Your_pending_choices_are_66e14e102>
@@ -4406,15 +4406,15 @@
   <RRText_Arcane_Mastery_b9cc3fc8e>奥术精通</RRText_Arcane_Mastery_b9cc3fc8e>
   <RRText_Choose_one_Wizard_spell__eb67f63ae>从六至九环各选一个法师法术。这些法术作为牧师法术始终处于准备状态。奥术驱逐额外造成24点光耀伤害，豁免成功则伤害减半。</RRText_Choose_one_Wizard_spell__eb67f63ae>
   <RRText_Lunar_Repertoire_5b5fd0184>月之曲目</RRText_Lunar_Repertoire_5b5fd0184>
-  <RRText_Guiding_Bolt_Fog_Cloud_a_b233cac98>吟游诗人法术书可学习曳光弹、云雾术和迷踪步。</RRText_Guiding_Bolt_Fog_Cloud_a_b233cac98>
+  <RRText_Guiding_Bolt_Fog_Cloud_a_b233cac98>选择一个德鲁伊戏法。吟游诗人 6 级时还会获得月华之光。两者均始终准备。</RRText_Guiding_Bolt_Fog_Cloud_a_b233cac98>
   <RRText_Guiding_Whispers_47330a072>指引低语</RRText_Guiding_Whispers_47330a072>
-  <RRText_Guidance_Spare_the_Dying_a06c5ad52>吟游诗人法术书随环阶解锁神导术、维生术和灵体卫士。</RRText_Guidance_Spare_the_Dying_a06c5ad52>
+  <RRText_Guidance_Spare_the_Dying_a06c5ad52>始终准备神导术。吟游诗人 6 级起始终准备灵体卫士，每 24 小时可免法术位施放一次三环灵体卫士。</RRText_Guidance_Spare_the_Dying_a06c5ad52>
   <RRText_Knowledge_Domain_Spells_3c3a49d6f>知识领域法术</RRText_Knowledge_Domain_Spells_3c3a49d6f>
-  <RRText_Your_Cleric_spellbook_ad_d73586225>牧师法术书随环阶解锁鉴定术、秘法眼和异界探知。</RRText_Your_Cleric_spellbook_ad_d73586225>
+  <RRText_Your_Cleric_spellbook_ad_d73586225>随职业等级提升，分批获得 15 个始终准备的法术，包括命令术、通晓语言、侦测魔法。各法术的解锁等级见职业进度。</RRText_Your_Cleric_spellbook_ad_d73586225>
   <RRText_Grave_Domain_Spells_b96ef54d8>坟墓领域法术</RRText_Grave_Domain_Spells_b96ef54d8>
-  <RRText_Your_Cleric_spellbook_ad_59005b1a2>牧师法术书随环阶解锁虚假生命、衰弱射线、吸血鬼之触和枯萎术。</RRText_Your_Cleric_spellbook_ad_59005b1a2>
+  <RRText_Your_Cleric_spellbook_ad_59005b1a2>随职业等级提升，分批获得 11 个始终准备的法术，包括侦测善恶、虚假生命、遗体防腐。各法术的解锁等级见职业进度。</RRText_Your_Cleric_spellbook_ad_59005b1a2>
   <RRText_Arcana_Domain_Spells_e0470c9dc>奥秘领域法术</RRText_Arcana_Domain_Spells_e0470c9dc>
-  <RRText_Your_Cleric_spellbook_ad_b0f6ce0e1>牧师法术书随环阶解锁法师之手、护盾术、镜影术、加速术、任意门和钢风斩。</RRText_Your_Cleric_spellbook_ad_b0f6ce0e1>
+  <RRText_Your_Cleric_spellbook_ad_b0f6ce0e1>随职业等级提升，分批获得 10 个始终准备的法术，包括侦测魔法、魔法飞弹、魔化武器。各法术的解锁等级见职业进度。另选两个法师戏法，始终准备。</RRText_Your_Cleric_spellbook_ad_b0f6ce0e1>
   <RRText_Arcane_Mastery_VI_1990ecabb>奥术精通 VI</RRText_Arcane_Mastery_VI_1990ecabb>
   <RRText_Arcane_Mastery_VII_6dec31f6f>奥术精通 VII</RRText_Arcane_Mastery_VII_6dec31f6f>
   <RRText_Arcane_Mastery_VIII_671c86c1b>奥术精通 VIII</RRText_Arcane_Mastery_VIII_671c86c1b>
@@ -4452,7 +4452,7 @@
   <RRText_Mystic_Flurry_deals_16_f_fc46f48f6>秘法连击对每个目标造成16点力场伤害，魔网护身提供20点临时生命值。</RRText_Mystic_Flurry_deals_16_f_fc46f48f6>
   <RRText_Oath_of_the_Noble_Genies_ace4d4745>高贵巨灵之誓</RRText_Oath_of_the_Noble_Genies_ace4d4745>
   <RRText_Genie_Spells_b58ff685a>巨灵法术</RRText_Genie_Spells_b58ff685a>
-  <RRText_Prepare_Thunderwave_Mist_857bb76a6>圣武士达到3、5、9、13级时分别准备雷鸣波、迷踪步、火球术和冰风暴。</RRText_Prepare_Thunderwave_Mist_857bb76a6>
+  <RRText_Prepare_Thunderwave_Mist_857bb76a6>随圣武士等级提升，分批获得九个始终准备的巨灵法术，包括繁彩球、元素伎俩和镜影术。</RRText_Prepare_Thunderwave_Mist_857bb76a6>
   <RRText_Efreeti_s_Gift_c337beadc>火巨灵的馈赠</RRText_Efreeti_s_Gift_c337beadc>
   <RRText_Spend_Channel_Divinity_t_be54b0d2f>消耗引导神力，在30秒内使武器命中附加8点火焰伤害，每3秒至多一次。</RRText_Spend_Channel_Divinity_t_be54b0d2f>
   <RRText_Aura_of_the_Djinni_14b996889>风巨灵灵光</RRText_Aura_of_the_Djinni_14b996889>
@@ -4463,7 +4463,7 @@
   <RRText_Once_per_day_for_60_seco_a7f67d026>每日一次，移动速度提高50%，每秒治疗3点伤势，持续60秒。</RRText_Once_per_day_for_60_seco_a7f67d026>
   <RRText_Winter_Walker_822d8ca46>凛冬行者</RRText_Winter_Walker_822d8ca46>
   <RRText_Winter_Spells_5b137753f>寒冬法术</RRText_Winter_Spells_5b137753f>
-  <RRText_Prepare_Mage_Armor_Hold__1bb26902e>游侠达到3、5、13级时分别准备法师护甲、人类定身术和冰风暴。</RRText_Prepare_Mage_Armor_Hold__1bb26902e>
+  <RRText_Prepare_Mage_Armor_Hold__1bb26902e>随职业等级提升，分批获得 5 个始终准备的法术，包括冰刃术、人类定身术、移除诅咒。各法术的解锁等级见职业进度。</RRText_Prepare_Mage_Armor_Hold__1bb26902e>
   <RRText_Rime_Strike_60bedc7b9>霜冻打击</RRText_Rime_Strike_60bedc7b9>
   <RRText_Every_6_seconds_a_weapon_fecd25fb3>每6秒，武器命中附加6点寒冷伤害并使目标停止移动2秒。体质豁免成功可免除定身。</RRText_Every_6_seconds_a_weapon_fecd25fb3>
   <RRText_Winter_Mantle_e60a79732>寒冬披风</RRText_Winter_Mantle_e60a79732>
@@ -4474,7 +4474,7 @@
   <RRText_Rime_Strike_grants_you_1_e3a3dc8ba>霜冻打击使你获得10点临时生命值，持续6秒。</RRText_Rime_Strike_grants_you_1_e3a3dc8ba>
   <RRText_Hollow_Warden_6af635867>空壳守望者</RRText_Hollow_Warden_6af635867>
   <RRText_Hollow_Spells_8fcd72cbc>空壳法术</RRText_Hollow_Spells_8fcd72cbc>
-  <RRText_Prepare_False_Life_Web_a_88a49ce9a>游侠达到3、5、13级时分别准备虚假生命、蛛网术和枯萎术。</RRText_Prepare_False_Life_Web_a_88a49ce9a>
+  <RRText_Prepare_False_Life_Web_a_88a49ce9a>随职业等级提升，分批获得 4 个始终准备的法术，包括变身术、魅影驹、支配野兽。各法术的解锁等级见职业进度。</RRText_Prepare_False_Life_Web_a_88a49ce9a>
   <RRText_Hollow_Hunger_56b956062>空壳饥渴</RRText_Hollow_Hunger_56b956062>
   <RRText_Every_6_seconds_a_weapon_cde36b99d>每6秒，武器命中附加6点暗蚀伤害，并使你获得5点临时生命值，持续12秒。</RRText_Every_6_seconds_a_weapon_cde36b99d>
   <RRText_Deathless_Bark_f17bd01b3>不死树皮</RRText_Deathless_Bark_f17bd01b3>
@@ -4517,7 +4517,7 @@
   <RRText_Sneak_Attack_adds_10_dam_fc6195d15>偷袭对主目标额外造成10点伤害，即使附近没有其他敌人也会生效。</RRText_Sneak_Attack_adds_10_dam_fc6195d15>
   <RRText_Spellfire_be968996c>法焰</RRText_Spellfire_be968996c>
   <RRText_Spellfire_Spells_c9724852d>法焰法术</RRText_Spellfire_Spells_c9724852d>
-  <RRText_Always_prepare_Guiding_B_6df152602>解锁相应环阶后始终准备曳光弹、疗伤术和焰击术。</RRText_Always_prepare_Guiding_B_6df152602>
+  <RRText_Always_prepare_Guiding_B_6df152602>随职业等级提升，分批获得 10 个始终准备的法术，包括疗伤术、曳光弹、次级复原术。各法术的解锁等级见职业进度。</RRText_Always_prepare_Guiding_B_6df152602>
   <RRText_Spellfire_Flare_59497a381>法焰迸发</RRText_Spellfire_Flare_59497a381>
   <RRText_Store_one_spark_per_rank_2f6b723ad>每施放一环非仪式术士法术积累1点火花，上限5点。消耗全部火花，对18格内一名可见敌人造成每点6点的光耀伤害。</RRText_Store_one_spark_per_rank_2f6b723ad>
   <RRText_Restoring_Flame_ce02a35c5>复苏之火</RRText_Restoring_Flame_ce02a35c5>
@@ -4528,7 +4528,7 @@
   <RRText_A_flare_also_grants_you__8e6031ae8>法焰迸发还按每点火花赋予自身4点临时生命值，持续30秒。</RRText_A_flare_also_grants_you__8e6031ae8>
   <RRText_Shadow_4c764cb62>暗影</RRText_Shadow_4c764cb62>
   <RRText_Eyes_of_the_Dark_c1b86fe2d>黑暗之眼</RRText_Eyes_of_the_Dark_c1b86fe2d>
-  <RRText_Ignore_personal_darkness_1de4a0259>无视自身所受的黑暗惩罚。解锁相应环阶后始终准备召唤野兽、吸血鬼之触和黑触手术。</RRText_Ignore_personal_darkness_1de4a0259>
+  <RRText_Ignore_personal_darkness_1de4a0259>无视自身受到的黑暗惩罚。随职业等级提升，分批获得 9 个始终准备的法术，包括灾祸术、黑暗术、致伤术。各法术的解锁等级见职业进度。</RRText_Ignore_personal_darkness_1de4a0259>
   <RRText_Hound_of_Ill_Omen_2250ddf35>凶兆猎犬</RRText_Hound_of_Ill_Omen_2250ddf35>
   <RRText_Twice_a_day_mark_a_visib_e583bafcd>每天两次，标记18格内一名可见敌人，持续12秒。每3秒造成5点暗蚀伤害，召唤的狼在目标6格内时伤害翻倍。</RRText_Twice_a_day_mark_a_visib_e583bafcd>
   <RRText_Cloak_of_Dusk_432f0c3ed>暮色斗篷</RRText_Cloak_of_Dusk_432f0c3ed>
@@ -4537,7 +4537,7 @@
   <RRText_Each_pulse_of_the_mark_h_93e1c96e8>标记每次脉冲时，自身最多恢复4点伤势。</RRText_Each_pulse_of_the_mark_h_93e1c96e8>
   <RRText_Undead_a5bb60663>亡灵</RRText_Undead_a5bb60663>
   <RRText_Undead_Spells_d7dd6c836>亡灵法术</RRText_Undead_Spells_d7dd6c836>
-  <RRText_Always_prepare_Inflict_W_1d8504a18>解锁相应环阶后始终准备致伤术、操纵死尸和防死结界。</RRText_Always_prepare_Inflict_W_1d8504a18>
+  <RRText_Always_prepare_Inflict_W_1d8504a18>随职业等级提升，分批获得 9 个始终准备的法术，包括灾祸术、目盲术／耳聋术、魅影之力。各法术的解锁等级见职业进度。</RRText_Always_prepare_Inflict_W_1d8504a18>
   <RRText_Form_of_Dread_04b5d5ece>恐惧形态</RRText_Form_of_Dread_04b5d5ece>
   <RRText_Twice_a_day_gain_10_temp_b13e078ba>每天两次，获得10点临时生命值，持续30秒。期间18格内的攻击者直接命中你时须通过感知豁免，否则眩晕2秒。每6秒最多触发一次。</RRText_Twice_a_day_gain_10_temp_b13e078ba>
   <RRText_Grave_Touched_e0a8f6bf8>坟墓之触</RRText_Grave_Touched_e0a8f6bf8>
@@ -4548,7 +4548,7 @@
   <RRText_While_in_Form_of_Dread_e_dcd65c480>恐惧形态期间，每施放一次一环及以上非仪式邪术师法术，自身最多恢复10点伤势。</RRText_While_in_Form_of_Dread_e_dcd65c480>
   <RRText_Vestige_12938ce59>神祇残响</RRText_Vestige_12938ce59>
   <RRText_Vestige_Spells_0c8ec2d1e>残响法术</RRText_Vestige_Spells_0c8ec2d1e>
-  <RRText_Always_prepare_Guiding_B_f1210fc93>解锁相应环阶后始终准备曳光弹、祝福术、次级复原术和灵体卫士。</RRText_Always_prepare_Guiding_B_f1210fc93>
+  <RRText_Always_prepare_Guiding_B_f1210fc93>从生命、光明、诡术、战争中选择一个领域。随邪术师等级提升，分批始终准备该领域的十个法术，使用魅力施法。</RRText_Always_prepare_Guiding_B_f1210fc93>
   <RRText_Relic_Bearer_100c68e63>圣遗物持有者</RRText_Relic_Bearer_100c68e63>
   <RRText_Twice_a_day_grant_a_visi_e5410e97c>每天两次，赋予18格内一名可见友军8加邪术师等级的临时生命值，持续30秒。可选择自己。</RRText_Twice_a_day_grant_a_visi_e5410e97c>
   <RRText_Echo_of_Divinity_629cb63a4>神性回声</RRText_Echo_of_Divinity_629cb63a4>
@@ -4563,7 +4563,7 @@
   <RRText_Power_already_active_6d37ea01a>能力已生效</RRText_Power_already_active_6d37ea01a>
   <RRText_Conjurer_e32fa0435>咒法师</RRText_Conjurer_e32fa0435>
   <RRText_Conjuration_Savant_9a06efcce>咒法学者</RRText_Conjuration_Savant_9a06efcce>
-  <RRText_Conjuration_spells_take__1eb74b525>咒法系法术的施法时间缩短 25%。</RRText_Conjuration_spells_take__1eb74b525>
+  <RRText_Conjuration_spells_take__1eb74b525>咒法系法术的施法时间缩短 25%。法师 3 级时免费抄录两个本学派的一至二环法术。5 至 17 级每逢奇数级再抄录一个。仍需正常准备。</RRText_Conjuration_spells_take__1eb74b525>
   <RRText_Benign_Transposition_78fc30574>良性换位</RRText_Benign_Transposition_78fc30574>
   <RRText_Teleport_to_a_clear_cell_839861602>传送到视野内12格以内的空地，或与自愿的友方单位交换位置。每天两次。</RRText_Teleport_to_a_clear_cell_839861602>
   <RRText_Distant_Transposition_c4b3a7d3f>远距换位</RRText_Distant_Transposition_c4b3a7d3f>
@@ -4574,7 +4574,7 @@
   <RRText_Once_per_day_call_a_seco_2809ce5f2>每天一次，召唤野兽、构装体、天界生物、邪魔或异怪时额外召来一个灵体。分身持续一小时，不占用法术位。</RRText_Once_per_day_call_a_seco_2809ce5f2>
   <RRText_Enchanter_f1f660216>惑控师</RRText_Enchanter_f1f660216>
   <RRText_Enchantment_Savant_3a1367a95>惑控学者</RRText_Enchantment_Savant_3a1367a95>
-  <RRText_Enchantment_spells_take__e216ec3aa>惑控系法术的施法时间缩短 25%。</RRText_Enchantment_spells_take__e216ec3aa>
+  <RRText_Enchantment_spells_take__e216ec3aa>惑控系法术的施法时间缩短 25%。法师 3 级时免费抄录两个本学派的一至二环法术。5 至 17 级每逢奇数级再抄录一个。仍需正常准备。</RRText_Enchantment_spells_take__e216ec3aa>
   <RRText_Hypnotic_Gaze_0be6d1823>催眠凝视</RRText_Hypnotic_Gaze_0be6d1823>
   <RRText_Charm_a_hostile_creature_b07023337>魅惑5格内一名感知豁免失败的敌人，持续6秒。每天两次。</RRText_Charm_a_hostile_creature_b07023337>
   <RRText_Split_Enchantment_d80004fbd>分裂惑控</RRText_Split_Enchantment_d80004fbd>
@@ -4585,7 +4585,7 @@
   <RRText_Hypnotic_Gaze_lasts_12_s_a7a192b8b>催眠凝视持续12秒。惑控系控制法术持续时间延长50%。两者均不改变派系或招募状态。</RRText_Hypnotic_Gaze_lasts_12_s_a7a192b8b>
   <RRText_Necromancer_896ae426e>死灵法师</RRText_Necromancer_896ae426e>
   <RRText_Necromancy_Savant_a706baa3e>死灵学者</RRText_Necromancy_Savant_a706baa3e>
-  <RRText_Necromancy_spells_take_2_0ef13b87f>死灵系法术的施法时间缩短 25%。</RRText_Necromancy_spells_take_2_0ef13b87f>
+  <RRText_Necromancy_spells_take_2_0ef13b87f>死灵系法术的施法时间缩短 25%。法师 3 级时免费抄录两个本学派的一至二环法术。5 至 17 级每逢奇数级再抄录一个。仍需正常准备。</RRText_Necromancy_spells_take_2_0ef13b87f>
   <RRText_Necromantic_Tether_b5d62c944>死灵纽带</RRText_Necromantic_Tether_b5d62c944>
   <RRText_Resist_necrotic_damage_C_cec409ffa>获得暗蚀伤害抗性。施放一环及以上的死灵系法术时，为12格内的友方亡灵治疗每环5点伤势。</RRText_Resist_necrotic_damage_C_cec409ffa>
   <RRText_Undead_Thralls_6d2f496c7>亡灵仆从</RRText_Undead_Thralls_6d2f496c7>
@@ -4596,13 +4596,13 @@
   <RRText_Your_newly_raised_dead_g_da8117a44>新唤起的亡灵改为获得45点临时生命值。被杀时，对4格内敌人造成24点暗蚀伤害。解散不会触发爆发。</RRText_Your_newly_raised_dead_g_da8117a44>
   <RRText_Transmuter_a9f66a413>变化师</RRText_Transmuter_a9f66a413>
   <RRText_Transmutation_Savant_476572dcc>变化学者</RRText_Transmutation_Savant_476572dcc>
-  <RRText_Transmutation_spells_tak_aaa9caa44>变化系法术的施法时间缩短 25%。</RRText_Transmutation_spells_tak_aaa9caa44>
+  <RRText_Transmutation_spells_tak_aaa9caa44>变化系法术的施法时间缩短 25%。法师 3 级时免费抄录两个本学派的一至二环法术。5 至 17 级每逢奇数级再抄录一个。仍需正常准备。始终准备变身术，每天可免法术位施放一次。</RRText_Transmutation_spells_tak_aaa9caa44>
   <RRText_Transmuter_s_Stone_bcd2078c8>变化师之石</RRText_Transmuter_s_Stone_bcd2078c8>
   <RRText_Gain_Constitution_save_p_5eedae2e3>获得体质豁免熟练。选择移动速度提高30%或一种伤害抗性。6秒后可重新调谐。</RRText_Gain_Constitution_save_p_5eedae2e3>
   <RRText_Mutable_Form_4f7cd59b4>可塑之躯</RRText_Mutable_Form_4f7cd59b4>
-  <RRText_Always_prepare_Alter_Sel_ea54b9e98>始终准备变身术和变形术。每天可免法术位施放一次变身术。施放一环及以上的变化系法术时获得12点临时生命值，持续30秒。</RRText_Always_prepare_Alter_Sel_ea54b9e98>
+  <RRText_Always_prepare_Alter_Sel_ea54b9e98>施放一环及以上的变化系法术时，获得 12 点临时生命值，持续 30 秒。</RRText_Always_prepare_Alter_Sel_ea54b9e98>
   <RRText_Shapechanger_297da0d4c>变形者</RRText_Shapechanger_297da0d4c>
-  <RRText_Cast_Polymorph_without_a_d59395215>每天可免法术位施放一次变形术。变化师之石可立即重新调谐。</RRText_Cast_Polymorph_without_a_d59395215>
+  <RRText_Cast_Polymorph_without_a_d59395215>始终准备变形术，每天可免法术位施放一次。现在可瞬间调整咒石。</RRText_Cast_Polymorph_without_a_d59395215>
   <RRText_Master_Transmuter_85de4ba08>变化大师</RRText_Master_Transmuter_85de4ba08>
   <RRText_Once_per_day_restore_up__b7e11f88d>每天一次，为6格内有生命的友方单位治疗最多80点新伤。不影响植入物和缺失的部位。</RRText_Once_per_day_restore_up__b7e11f88d>
   <RRText_Bladesinger_c1a4d6911>剑咏者</RRText_Bladesinger_c1a4d6911>

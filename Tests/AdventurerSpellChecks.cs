@@ -30,7 +30,8 @@ public sealed partial class OriginComp
                 var cell=c+IntVec3.East*i;
                 return cell.InBounds(map) && cell.Standable(map) && !cell.Fogged(map) &&
                     cell.GetEdifice(map)==null && cell.GetFirstPawn(map)==null && cell.GetCover(map)==null && !cell.Roofed(map);
-            }) && !map.mapPawns.AllPawnsSpawned.Any(p=>p.Position.InHorDistOf(c,7)));
+            }) && !map.mapPawns.AllPawnsSpawned.Any(p=>p.Position.InHorDistOf(c,7)) &&
+            GenRadial.RadialCellsAround(c,FieldRadius("fireball")+1,true).All(cell=>cell.InBounds(map) && SafeFireCell(cell)));
         Pawn Spawn(int offset,bool hostile=true){
             var p=PawnGenerator.GeneratePawn(new PawnGenerationRequest(hostile?PawnKindDefOf.Pirate:PawnKindDefOf.Colonist,
                 hostile?Faction.OfPirates:Faction.OfPlayer,tile:map.Tile,forceGenerateNewPawn:true,canGeneratePawnRelations:false,
@@ -123,19 +124,20 @@ public sealed partial class OriginComp
                 }finally{RimDndMod.Settings.enemySpellCap=cap;enemy.Caster.Destroy();}
             }
             foreach(var path in new[]{C.Bard,C.Sorcerer,C.Druid,C.Warlock,C.Wizard,C.Cleric}){
-                var c=Raider(path,9);
+                // Use a cleric without the Life domain's opening Death Ward.
+                var c=Raider(path,9,path==C.Cleric?"Light":path==C.Druid?"Stars":null);
                 check(c.RaidTargets().Count(p=>p.Position.InHorDistOf(c.Caster.Position,reach) && c.AdventurerFoe(p))==1,
                     "One visible foe in blast range · "+path);
                 c.TryRaidSpell(victim);
                 log($"{path} chooses {c.spells?.cast}");
                 check(c.CastingSpell && c.spells.adventurerCast && c.spells.target==victim && !Blast(c.spells.cast) &&
-                    RaidKit(path).Contains(c.spells.cast),"Single isolated opponent warrants a targeted spell · "+path);
+                    c.ActiveRaidKit.Contains(c.spells.cast),"Single isolated opponent warrants a targeted spell · "+path);
                 c.CancelCast();
                 c.Caster.Destroy();
             }
             foreach(var (path,branch,id) in new[]{
                 (C.Rogue,"Arcane Trickster","mirror"), (C.Wizard,"Illusion","mirror"),
-                (C.Cleric,"Trickery","mirror"), (C.Wizard,"Abjuration","falseLife"),
+                (C.Cleric,"Life","deathWard"), (C.Cleric,"Arcana","magicMissile"), (C.Wizard,"Abjuration","falseLife"),
                 (C.Fighter,"Eldritch Knight","magicMissile"), (C.Druid,"Stars","guiding")}){
                 var c=Spawn(10).GetComp<OriginComp>();
                 check(c.MakeAdventurer(path,9,branch),"Hostile spellcasting · "+branch);
@@ -206,6 +208,20 @@ public sealed partial class OriginComp
                 protector.CancelCast();
             }finally{controller.held=null;restrained.Destroy();protector.Caster.Destroy();}
             var other=Spawn(1,false);
+            foreach(var (path,branch) in new[]{(C.Cleric,"Light"),(C.Warlock,"Fiend"),(C.Bard,"Lore")}){
+                var gifted=Raider(path,6,branch);
+                check(gifted.SafeRaidBlast("fireball",center) && gifted.Prepared("fireball") && (gifted.SlotsLeft(3)>0 || gifted.PactAvailable("fireball",3)),
+                    "Clear fireball site and available slot · "+branch);
+                gifted.TryRaidSpell(victim);
+                log(branch+" chooses "+gifted.spells?.cast);
+                check(gifted.spells?.cast=="fireball" && gifted.spells.adventurerCast && gifted.AlwaysReady(SpellLists.Index("fireball")),
+                    "Gifted blast against a cluster · "+branch);
+                var priorBans=settings.bannedSpells;
+                try{
+                    settings.bannedSpells=new(priorBans??new()){"fireball"};
+                    check(!gifted.ReleaseSpell(),"Ban cancels a gifted spell · "+branch);
+                }finally{settings.bannedSpells=priorBans;gifted.Caster.Destroy();}
+            }
             // A random illusionist may legitimately open with Mirror Image.
             var mage=Raider(C.Wizard,9,"Evocation");
             int before=mage.SlotsLeft(3);
@@ -244,7 +260,7 @@ public sealed partial class OriginComp
         try{
             rules.showVisitorBuilds=false;
             var foe=visitor.Caster;
-            string branch=DisplayText.Get(visitor.Build.Subclass(C.Wizard));
+            string branch=DisplayText.Specialization(C.Wizard,visitor.Build.Subclass(C.Wizard));
             string summary=foe.GetInspectString();
             check(visitor.Visitor && !visitor.RevealBuild && !visitor.ScoutedSpells().Any() &&
                 summary.Contains(visitor.VisitorClass) && !summary.Contains(branch),

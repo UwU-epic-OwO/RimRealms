@@ -145,7 +145,7 @@ Write-GuideLine 'Wizard 1 can call one persistent **Unseen Servant** to fight fi
 Write-GuideLine
 Write-GuideLine 'Choose class cantrips separately from leveled spells. A level 1 Cleric can prepare four leveled spells. Higher prayers unlock at odd Cleric levels through 17, including Gentle Repose at 3 and Greater Restoration at 9. See [Cleric magic](Guides/Healing.md#cleric-magic) for the full progression, ranges and healing rules.'
 Write-GuideLine ''
-Write-GuideLine 'Wizard and Sorcerer unlock the first group at rank 1, Scorching Ray at 3 and Haste at 5. Eldritch Knight and Arcane Trickster unlock them at 3, 7 and 13. Other classes can contribute slots without granting spells. Select a source for Fire Bolt when both INT and CHA are available. Open Spellbook from Attributes or Spells to learn newly unlocked Scorching Ray and Haste. Existing casters keep their previously unlocked spells.'
+Write-GuideLine 'Each class unlocks its own spells. Check the class timeline for always-prepared spells and choose requested spells or groups during advancement. A free Wizard school copy still needs preparation. While undrafted, use Martial to switch Land terrain once every 24 hours or replace the first Pact of the Tome ritual.'
 Write-GuideLine
 Write-GuideLine '| Action | Cost | Cast time | Effect |'
 Write-GuideLine '|---|---|---|---|'

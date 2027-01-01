@@ -36,11 +36,31 @@ public sealed partial class OriginComp
         int i=SpellLists.Index("fireball");
         return i>=0 && level>=2*Pages[i].rank-1 && RaidSpellAllowed(i);
     }
-    internal static bool InRaidKit(string id)=>AdventurerParty.Paths.Any(path=>RaidKit(path).Contains(id));
+    // Reuse only actions with an existing hostile targeting and release handler.
+    static class RaidActions{
+        internal static readonly string[] Supported=AdventurerParty.Paths.SelectMany(RaidKit).Distinct().ToArray();
+    }
+    internal static bool InRaidKit(string id)=>RaidActions.Supported.Contains(id);
+    int[] kitSources;
+    string[] raidActions;
+    string[] ActiveRaidKit{
+        get{
+            var mask=SpellSources;
+            if(kitSources==mask)return raidActions;
+            kitSources=mask;
+            C path=build.ClassAt(1);
+            var usual=RaidKit(path);
+            var extra=RaidActions.Supported.Where(id=>!usual.Contains(id) &&
+                SpellLists.Always(path,build.Subclass(path),build.Rank(path),id,build)).ToArray();
+            // Same tactical tier and safe targets: give the subclass opener a turn
+            // before the class fallback (e.g. a Lore Fireball before Shatter).
+            return raidActions=extra.Length==0?usual:extra.Where(Blast).Concat(usual).Concat(extra.Where(id=>!Blast(id))).ToArray();
+        }
+    }
     internal void PrepareAdventurer(C path){
         preparedRaidCap=RaidKitCap;
         preparedBans=RaidBans;
-        var kit=RaidKit(path);
+        var kit=ActiveRaidKit;
         if(kit.Length==0 || kit==thirdKit && ArcaneFighter+ArcaneRogue==0)return;
         UnlockPages(new int[Pages.Length]);
         // Prepare in priority order at generation and when the raid kit revision changes.
@@ -87,7 +107,7 @@ public sealed partial class OriginComp
     // Revalidate allegiance, spell access, and safety at the end of warmup.
     bool AdventurerCastValid(string id,Pawn target){
         if(!HostileAdventurer || !EnemySpellAllowed(id) ||
-            !RaidKit(build.ClassAt(1)).Contains(id) || !Prepared(id) || !AvailablePage(SpellLists.Index(id)) ||
+            !ActiveRaidKit.Contains(id) || !Prepared(id) || !AvailablePage(SpellLists.Index(id)) ||
             Caster.CurJobDef==JobDefOf.Flee || Controlled(Condition.Fleeing))return false;
         if(id=="revivify")return RaidBody(spells?.body);
         if(id=="armor")return target==Caster && ValidBuffRecipient(id,target,false);
@@ -135,9 +155,9 @@ public sealed partial class OriginComp
     }
 
     bool RaidTriage(string[] kit){
-        bool touch=kit.Contains("cure");
+        bool touch=!kit.Contains("word") || !Prepared("word");
         string basic=touch?"cure":"word";
-        if(!kit.Contains(basic) || !AvailablePage(SpellLists.Index(basic)))return false;
+        if(!kit.Contains(basic) || !Prepared(basic) || !AvailablePage(SpellLists.Index(basic)))return false;
         var allies=Caster.Map.mapPawns.SpawnedPawnsInFaction(Caster.Faction);
         Pawn patient=null;
         int highest=0;
@@ -156,7 +176,7 @@ public sealed partial class OriginComp
         if(kit.Contains("massWord") && AvailablePage(SpellLists.Index("massWord")) &&
             SecondPatient(patient,false) && RaidCast("massWord",patient))return true;
         if(kit.Contains("heal") && (patient.Downed || WorstWound(patient).Severity>=16) && RaidCast("heal",patient))return true;
-        return RaidCast(basic,patient);
+        return RaidCast(basic,patient) || !touch && kit.Contains("cure") && RaidCast("cure",patient);
     }
 
     bool FinisherTarget(Pawn p)=>p.GetComp<OriginComp>() is {CurrentVitality:<=100} &&
@@ -313,14 +333,14 @@ public sealed partial class OriginComp
     void TryRaidSpell(Pawn closest){
         if(!SpellReady || Caster.stances.FullBodyBusy && !WeaponRecovery ||
             spells?.nextRaidCast>PowerTick)return;
-        var kit=RaidKit(build.ClassAt(1));
+        var kit=ActiveRaidKit;
         if(kit.Length==0 || kit==thirdKit && ArcaneFighter+ArcaneRogue==0 || ChallengeHold(kit))return;
         string branch=Build.Subclass(Build.ClassAt(1));
         int distance=closest.Position.DistanceToSquared(Caster.Position);
         bool threatened=distance<=36 || recentCombat>=0 && PowerTick-recentCombat<=300;
         bool hurt=Caster.health.summaryHealth.SummaryHealthPercent<.8f;
         bool partyWard=branch is "Glamour" or "Life" or "Stars" or "Fey Wanderer";
-        if(!ShelteredByMagic && (branch is "Illusion" or "Trickery" or "Arcane Trickster" || threatened && branch is "Archfey" or "Dance" or "Gloom Stalker") &&
+        if(!ShelteredByMagic && (branch is "Illusion" or "Arcane Trickster" || threatened && branch is "Archfey" or "Dance" or "Gloom Stalker") &&
             RaidCast("mirror",Caster))return;
         if(TempHP==0 && (branch=="Abjuration" || hurt) && kit.Contains("falseLife") && RaidCast("falseLife",Caster))return;
         if(distance<=64 && kit.Contains("weapon") && RaidCast("weapon",Caster))return;

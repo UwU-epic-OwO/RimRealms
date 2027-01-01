@@ -256,7 +256,7 @@ internal sealed partial class BuildPlanWindow : Window
         for(int i=0;i<OriginComp.Pages.Length;i++){
             var p=OriginComp.Pages[i];
             foreach(var c in Goal.Classes){
-                int need=SpellLists.Required(c,Goal.Subclass(c),i);
+                int need=SpellLists.Required(c,Goal.Subclass(c),i,Goal);
                 if(need<=0 || need>Goal.Rank(c) || c==PathClass.Warlock && !Goal.ArcanumAllows(p.rank,p.id))continue;
                 available.Add(p.id);break;
             }

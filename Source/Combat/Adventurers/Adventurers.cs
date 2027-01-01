@@ -29,7 +29,7 @@ public sealed partial class OriginComp
             !Caster.RaceProps.Humanlike || !GuildCompany.Member(Caster.Faction) && Caster.Faction?.HostileTo(Faction.OfPlayer)!=true)return false;
         bool ranged=Caster.equipment?.Primary?.def.IsRangedWeapon==true;
         var scores=RimDndMod.Settings.mode==WorldMode.Neutral?null:GeneratedScores();
-        var draft=AdventurerDraft(path,level,ranged,scores?.Scores,subclass);
+        var draft=AdventurerDraft(path,level,ranged,scores?.Scores,subclass,Caster.thingIDNumber);
         if(draft==null)return false;
         if(keepBody)ancestryRollTick=-1;
         else AncestryGeneration.Specialize(this,Caster,raidArrival);
@@ -51,7 +51,7 @@ public sealed partial class OriginComp
     }
 
     // Build through normal advancement so a captured specialist can retrain every choice.
-    static Progression AdventurerDraft(C path,int level,bool ranged,int[] scores,string subclass=null){
+    static Progression AdventurerDraft(C path,int level,bool ranged,int[] scores,string subclass=null,int seed=0){
         string sub=subclass??(path switch{
             C.Barbarian=>"Berserker",C.Fighter=>"Champion",C.Cleric=>"Life",C.Wizard=>"Evocation",
             C.Bard=>"Valor",C.Druid=>"Land",C.Monk=>"Warrior of the Open Hand",
@@ -106,7 +106,7 @@ public sealed partial class OriginComp
         }
         if(path==C.Warlock && level>=17 && EnemyTuning.SpellCap==9)
             draft.SetGrant(Progression.Arcana[3],"pwk");
-        draft.FillSpellChoices();
+        draft.FillSpellChoices(seed);
         if(draft.HasPending || draft.UnclaimedBoon!=0)return null;
         if(draft.Points>0 && RimDndMod.Settings.mode!=WorldMode.Neutral){
             scores??=Enumerable.Repeat(10,6).ToArray();

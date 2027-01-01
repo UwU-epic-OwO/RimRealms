@@ -158,7 +158,10 @@ public sealed partial class ClassWindow
     }
     string Summary=>AtCap?"Class history":$"{path}   ·   Level {Rank}";
     bool ArcanaGrant=>path==PathClass.Cleric && Rank==17 && Branch(path)=="Arcana";
-    bool SpellGrant=>ArcanaGrant || path==PathClass.Wizard && Rank is 18 or 20 ||
+    bool SpellGrant=>ArcanaGrant || pick=="Pact of the Tome" ||
+        Rank==3 && Branch(path) is "Land" or "Vestige" or "College of the Moon" or "Arcana" ||
+        path==PathClass.Bard && Rank==6 && Branch(path)=="Lore" ||
+        path==PathClass.Wizard && (Rank is 18 or 20 || Rank>=3 && Rank<=17 && Rank%2==1 && Progression.SchoolOf(Branch(path))!=null) ||
         path==PathClass.Warlock && Rank is 11 or 13 or 15 or 17;
     void DrawSteps(float w,float h)
     {

@@ -15,7 +15,7 @@ public sealed partial class OriginComp
         bool close=target.Position.AdjacentTo8WayOrInside(Caster.Position);
         bool ranged=target.equipment?.Primary?.def.IsRangedWeapon==true;
         bool casting=foe?.CastingSpell==true;
-        bool missile=ArcaneFighter+ArcaneRogue>0 || Build.Level<=2 && Build.ClassAt(1)==C.Wizard;
+        bool missile=Build.Subclass(C.Cleric)=="Arcana" || ArcaneFighter+ArcaneRogue>0 || Build.Level<=2 && Build.ClassAt(1)==C.Wizard;
         bool stars=Build.Subclass(C.Druid)=="Stars";
         AttackTier Tier(string id,int rank)=>id switch{
             "magicMissile" when foe?.Shielded==true=>AttackTier.Skip,

@@ -44,7 +44,7 @@ public sealed partial class OriginComp
         // A raiding priest carries a reusable holy symbol in their loadout.
         // This never supplies consumables or survives as a free focus on recruitment.
         if(HostileAdventurer && id is ("holyAura" or "bless") && ReusableFocus(id) &&
-            Array.IndexOf(RaidKit(Build.ClassAt(1)),id)>=0)return null;
+            Array.IndexOf(ActiveRaidKit,id)>=0)return null;
         if(id=="revivify" && HostileAdventurer && RaidSilver(cost,false))return null;
         if(cost==0 || FindMaterials(cost,null))return null;
         string purpose=ReusableFocus(id) ? "a reusable focus worth" : "components worth";

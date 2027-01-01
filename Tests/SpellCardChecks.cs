@@ -8,6 +8,14 @@ using RimWorld;
 
 namespace RimDND;
 
+public sealed partial class ClassWindow
+{
+    internal static ClassWindow GrantSample(OriginComp owner,PathClass path,string branch,int level,string key){
+        var draft=OriginComp.GiftDraft(path,branch,level);
+        return new ClassWindow(owner,OriginComp.GiftDraft(path,branch,level-1),_=>{}){choiceDraft=draft,selectedKey=key};
+    }
+}
+
 public sealed partial class OriginComp
 {
     internal void AuditSpells(string dir,ClassWindow.TipSamples samples){
@@ -77,6 +85,7 @@ public sealed class SpellCardChecks : GameComponent
     int frame;
     ClassWindow.TipSamples tips;
     Window book;
+    OriginComp owner;
     readonly List<Pawn> branches=new();
     sealed class BranchPreview : Window {
         readonly AttributeTab sheet=new();
@@ -104,7 +113,7 @@ public sealed class SpellCardChecks : GameComponent
             if(++frame==6){
                 var map=Find.CurrentMap;
                 var first=map.mapPawns.FreeColonistsSpawned.First();
-                var owner=first.GetComp<OriginComp>();
+                owner=first.GetComp<OriginComp>();
                 tips=new ClassWindow.TipSamples();
                 owner.AuditSpells(dir,tips);
                 var powers=new List<string>();
@@ -131,7 +140,15 @@ public sealed class SpellCardChecks : GameComponent
                 if(frame%10==2)ScreenCapture.CaptureScreenshot(Path.Combine(dir,"Branch"+i+".png"));
                 if(frame%10==4)book.Close();
             }
-            if(frame==80){
+            if(frame==76 || frame==88 || frame==100){
+                book=frame==76?ClassWindow.GrantSample(owner,PathClass.Druid,"Land",3,Progression.LandKey):
+                    frame==88?ClassWindow.GrantSample(owner,PathClass.Bard,"Lore",6,"Magical Discoveries I"):
+                    new ClassWindow.SubclassPreview(owner,PathClass.Cleric,"Life",null);
+                Find.WindowStack.Add(book);
+            }
+            if(frame is 84 or 96 or 108)ScreenCapture.CaptureScreenshot(Path.Combine(dir,frame==84?"Land.png":frame==96?"Lore.png":"Life.png"));
+            if(frame is 86 or 98 or 110)book.Close();
+            if(frame==112){
                 foreach(string file in new[]{"spells","ranks","powers","origin"}){
                     foreach(string row in File.ReadLines(Path.Combine(dir,file+".tsv"))){
                         string value=string.Join(" ",row.Split('\t').Skip(2));

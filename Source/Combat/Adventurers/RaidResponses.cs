@@ -10,7 +10,7 @@ public sealed partial class OriginComp
     bool raidArmorPending;
     IntVec3 raidGunCell=IntVec3.Invalid;
     int raidGunUntil,raidRecoverUntil,nextRaidGuard;
-    bool PreparedForArrival(C path)=>Array.IndexOf(RaidKit(path),"armor")>=0 &&
+    bool PreparedForArrival(C path)=>Array.IndexOf(ActiveRaidKit,"armor")>=0 &&
         EnemySpellAllowed("armor") && AvailablePage(SpellLists.Index("armor")) && Prepared("armor");
 
     // Simulate a spell cast during the approach. Incident generation can precede
@@ -109,7 +109,7 @@ public sealed partial class OriginComp
 
     bool RaidDisrupt(Pawn closest,int distance){
         if(!FocusFree || StillTime.MovingInTime(Caster) || RaidEscalated && FinisherTarget(closest) && RaidReady("pwk"))return false;
-        var kit=RaidKit(Build.ClassAt(1));
+        var kit=ActiveRaidKit;
         bool CanUse(string id)=>Array.IndexOf(kit,id)>=0 && RaidReady(id);
         var foes=RaidTargets();
         if(foes.Count>=2){

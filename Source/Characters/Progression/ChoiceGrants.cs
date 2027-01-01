@@ -221,7 +221,9 @@ public sealed partial class Progression
         }
         foreach(string key in GrantKeys().OrderBy(k=>k=="Expertise").ToArray()){
             if(!pending.TryGetValue(key,out string value))continue;
-            if(!SetGrant(key,value))return false;
+            // A later retraining choice can require a higher rank than the original unlock.
+            // Unpack rejects every entry still unresolved after the final level.
+            if(!SetGrant(key,value))continue;
             pending.Remove(key);
         }
         return true;

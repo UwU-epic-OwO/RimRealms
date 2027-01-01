@@ -124,7 +124,7 @@
   <RRText_A_globe_of_ice_5eb134afc>A globe of ice bursts around your foe. All creatures within 6 cells take 87 cold damage. Those that fail their saves are rooted for 3 seconds.</RRText_A_globe_of_ice_5eb134afc>
   <RRText_A_golden_lantern_lights_23231675c>A floating flame lights the surrounding 12 cells for a colony year. It burns without heat, smoke or fuel.</RRText_A_golden_lantern_lights_23231675c>
   <RRText_A_great_hand_of_9a542684d>A great hand of force pounds the nearest enemy for 40 force damage every 2 seconds. On a failed save the hand pushes or restrains the foe. Use Direct hand to move it or block nearby foes without dealing damage.</RRText_A_great_hand_of_9a542684d>
-  <RRText_A_group_prayer_for_c84a5e88b>A group prayer for wounded allies. Learn in Spellbook.</RRText_A_group_prayer_for_c84a5e88b>
+  <RRText_A_group_prayer_for_c84a5e88b>Always prepare 10 spells as you advance, including Aid, Bless, Cure Wounds. See the class timeline for each unlock.</RRText_A_group_prayer_for_c84a5e88b>
   <RRText_A_guide_and_ten_9c39e78b0>A guide and ten companions within 6 cells find safe routes. They avoid traps and walk 40% faster over passable ground.</RRText_A_guide_and_ten_9c39e78b0>
   <RRText_A_healing_aura_follows_457df2f54>A healing aura follows the chosen creature. Every 3 seconds it mends up to 6 points of fresh injuries on the most wounded visible ally within 5 cells, including the bearer.</RRText_A_healing_aura_follows_457df2f54>
   <RRText_A_hellhound_steps_through_636786c2b>A hellhound steps through a veil of embers. Its tail draws fire from the home area and kindles its claws in battle. It carries supplies in its jaws.</RRText_A_hellhound_steps_through_636786c2b>
@@ -163,7 +163,7 @@
   <RRText_A_spectral_guardian_strikes_51ccf8a19>A spectral guardian strikes the nearest enemy for 50 radiant damage every 2 seconds. It vanishes after three attacks.</RRText_A_spectral_guardian_strikes_51ccf8a19>
   <RRText_A_spectral_hand_brings_8ffe86415>A spectral hand brings you a loose item you can see. It carries up to 5 kg from a stack and leaves the rest in place. You cannot take corpses, forbidden goods, burning items or supplies reserved for a job. You can also release an immovable rod remotely.</RRText_A_spectral_hand_brings_8ffe86415>
   <RRText_A_spectral_pack_lashes_de0dbbfec>A spectral pack lashes out at enemies for 26 slashing damage every 2 seconds. These spirits leave no bodies.</RRText_A_spectral_pack_lashes_de0dbbfec>
-  <RRText_A_spectral_weapon_fights_2f607b96c>A spectral weapon fights alongside you. Learn in Spellbook.</RRText_A_spectral_weapon_fights_2f607b96c>
+  <RRText_A_spectral_weapon_fights_2f607b96c>Always prepare 10 spells as you advance, including Guiding Bolt, Magic Weapon, Shield of Faith. See the class timeline for each unlock.</RRText_A_spectral_weapon_fights_2f607b96c>
   <RRText_A_sphere_of_caustic_9b852bc77>A sphere of caustic fluid bursts around your foe. The target and each other creature within 4 cells take 72 acid damage.</RRText_A_sphere_of_caustic_9b852bc77>
   <RRText_A_sphere_of_stillness_95ad8d134>A sphere of stillness prevents spellcasting inside it. Every 2 seconds it interrupts ongoing casts and ends the concentration of other casters inside the sphere. Existing non-concentration magic persists.</RRText_A_sphere_of_stillness_95ad8d134>
   <RRText_A_spike_of_pain_7b7afd66c>A spike of pain deals 55 psychic damage and strips magical concealment from your foe.</RRText_A_spike_of_pain_7b7afd66c>
@@ -207,7 +207,7 @@
   <RRText_Abjuration_5437e640e>Abjuration</RRText_Abjuration_5437e640e>
   <RRText_Abjuration_Savant_d390ca47d>Abjuration Savant</RRText_Abjuration_Savant_d390ca47d>
   <RRText_Abjuration_spells_build_a_f7a8f2932>Each rank of an Abjuration spell adds 12 points to your ward against direct hits. The ward holds up to four times your Wizard level plus twice your Intelligence modifier (minimum modifier +1).</RRText_Abjuration_spells_build_a_f7a8f2932>
-  <RRText_Abjuration_spells_take_25_5986d45e4>Abjuration spells take 25% less time to cast.</RRText_Abjuration_spells_take_25_5986d45e4>
+  <RRText_Abjuration_spells_take_25_5986d45e4>Abjuration spells take 25% less time to cast. At level 3, copy two rank 1–2 spells of this school for free. Copy one more at each odd Wizard level from 5 to 17. Prepare them normally.</RRText_Abjuration_spells_take_25_5986d45e4>
   <RRText_Abjure_Foes_b7eba68c1>Abjure Foes</RRText_Abjure_Foes_b7eba68c1>
   <RRText_Absorb_new_knowledge_at_608fd0320>Absorb new knowledge at an extraordinary pace.</RRText_Absorb_new_knowledge_at_608fd0320>
   <RRText_Absorb_punishment_with_less_ceb3f9caa>Absorb punishment with less damage and shorter staggers.</RRText_Absorb_punishment_with_less_ceb3f9caa>
@@ -228,15 +228,15 @@
   <RRText_Active_Locate_1fcd30c47>Active · Locate</RRText_Active_Locate_1fcd30c47>
   <RRText_Actor_cbd19b5c3>Actor</RRText_Actor_cbd19b5c3>
   <RRText_Add_12_damage_to_85d88e35b>Add 12 damage to each Fire Bolt and Scorching Ray projectile for 12 seconds. Automatic use never risks injury.</RRText_Add_12_damage_to_85d88e35b>
-  <RRText_Add_Guiding_Bolt_and_3ff5f57f9>Add Guiding Bolt and Summon Elemental to your spell list.</RRText_Add_Guiding_Bolt_and_3ff5f57f9>
-  <RRText_Add_Guiding_Bolt_to_7bd77f3b1>Add Guiding Bolt to your Druid spell list.</RRText_Add_Guiding_Bolt_to_7bd77f3b1>
+  <RRText_Add_Guiding_Bolt_and_3ff5f57f9>Always prepare 10 spells as you advance, including Alter Self, Chromatic Orb, Command. See the class timeline for each unlock.</RRText_Add_Guiding_Bolt_and_3ff5f57f9>
+  <RRText_Add_Guiding_Bolt_to_7bd77f3b1>Always prepare Guidance and Guiding Bolt. Cast rank 1 Guiding Bolt without a slot a number of times equal to your Wisdom modifier (minimum 1). Each use returns after 24 hours.</RRText_Add_Guiding_Bolt_to_7bd77f3b1>
   <RRText_Add_Knock_Out_to_bed25e4eb>Add Knock Out to your Cunning Strike options. Trade 6 damage for a 6-second stun. Constitution negates.</RRText_Add_Knock_Out_to_bed25e4eb>
-  <RRText_Add_Protection_from_Poison_09e3fe2c2>Add Protection from Poison, Lesser Restoration and Greater Restoration to your spell list.</RRText_Add_Protection_from_Poison_09e3fe2c2>
-  <RRText_Add_Sacred_Flame_and_5b4b796c1>Add Sacred Flame and Misty Step to your Druid spell list.</RRText_Add_Sacred_Flame_and_5b4b796c1>
-  <RRText_Add_Scorching_Ray_and_cf813d214>Add Scorching Ray and Misty Step to your Druid spell list.</RRText_Add_Scorching_Ray_and_cf813d214>
-  <RRText_Add_Scorching_Ray_Web_a585b0d13>Add Scorching Ray, Web, Haste and Cloudkill to your Druid list as their ranks unlock.</RRText_Add_Scorching_Ray_Web_a585b0d13>
-  <RRText_Add_Shield_and_Spirit_7719a1580>Add Shield and Spirit Guardians to your Bard spell list.</RRText_Add_Shield_and_Spirit_7719a1580>
-  <RRText_Add_Unseen_Servant_and_d692826c3>Add Unseen Servant and Black Tentacles to your spell list.</RRText_Add_Unseen_Servant_and_d692826c3>
+  <RRText_Add_Protection_from_Poison_09e3fe2c2>Always prepare 10 spells as you advance, including Aid, Alarm, Lesser Restoration. See the class timeline for each unlock.</RRText_Add_Protection_from_Poison_09e3fe2c2>
+  <RRText_Add_Sacred_Flame_and_5b4b796c1>Always prepare 5 spells as you advance, including Cure Wounds, Moonbeam, Starry Wisp. See the class timeline for each unlock.</RRText_Add_Sacred_Flame_and_5b4b796c1>
+  <RRText_Add_Scorching_Ray_and_cf813d214>Always prepare 11 spells as you advance, including Fog Cloud, Gust of Wind, Ray of Frost. See the class timeline for each unlock.</RRText_Add_Scorching_Ray_and_cf813d214>
+  <RRText_Add_Scorching_Ray_Web_a585b0d13>Choose Arid, Polar, Temperate or Tropical. Its six spells become always prepared at Druid levels 3, 5, 7 and 9. Change terrain in Martial once every 24 hours while undrafted.</RRText_Add_Scorching_Ray_Web_a585b0d13>
+  <RRText_Add_Shield_and_Spirit_7719a1580>Choose two different Cleric, Druid or Wizard spells up to your Bard spell rank, including cantrips. Both are always prepared as Bard spells.</RRText_Add_Shield_and_Spirit_7719a1580>
+  <RRText_Add_Unseen_Servant_and_d692826c3>Always prepare 9 spells as you advance, including Calm Emotions, Detect Thoughts, Dissonant Whispers. See the class timeline for each unlock.</RRText_Add_Unseen_Servant_and_d692826c3>
   <RRText_Add_custom_XP_a387ac1a0>Add custom XP</RRText_Add_custom_XP_a387ac1a0>
   <RRText_Add_force_to_each_50aebf27c>Add force to each melee strike.</RRText_Add_force_to_each_50aebf27c>
   <RRText_Adhesive_tongue_8a8fddcaf>Adhesive tongue</RRText_Adhesive_tongue_8a8fddcaf>
@@ -1402,7 +1402,7 @@
   <RRText_Every_two_points_eb968ea42>Every two points</RRText_Every_two_points_eb968ea42>
   <RRText_Evocation_2ec3a93d1>Evocation</RRText_Evocation_2ec3a93d1>
   <RRText_Evocation_Savant_13bac4ae9>Evocation Savant</RRText_Evocation_Savant_13bac4ae9>
-  <RRText_Evocation_spells_take_25_7d765f50f>Evocation spells take 25% less time to cast.</RRText_Evocation_spells_take_25_7d765f50f>
+  <RRText_Evocation_spells_take_25_7d765f50f>Evocation spells take 25% less time to cast. At level 3, copy two rank 1–2 spells of this school for free. Copy one more at each odd Wizard level from 5 to 17. Prepare them normally.</RRText_Evocation_spells_take_25_7d765f50f>
   <RRText_Exceptional_Training_ffc7a39f0>Exceptional Training</RRText_Exceptional_Training_ffc7a39f0>
   <RRText_Excluded_9804952bb>Excluded</RRText_Excluded_9804952bb>
   <RRText_Excluded_from_Bestiary_encounters_dd2c10153>Excluded from Bestiary encounters.</RRText_Excluded_from_Bestiary_encounters_dd2c10153>
@@ -1852,7 +1852,7 @@
   <RRText_Iguana_7c57b6b46>Iguana</RRText_Iguana_7c57b6b46>
   <RRText_Illusion_e79f72b65>Illusion</RRText_Illusion_e79f72b65>
   <RRText_Illusion_Savant_033997468>Illusion Savant</RRText_Illusion_Savant_033997468>
-  <RRText_Illusion_spells_take_25_3c4c5fc2f>Illusion spells take 25% less time to cast.</RRText_Illusion_spells_take_25_3c4c5fc2f>
+  <RRText_Illusion_spells_take_25_3c4c5fc2f>Illusion spells take 25% less time to cast. At level 3, copy two rank 1–2 spells of this school for free. Copy one more at each odd Wizard level from 5 to 17. Prepare them normally.</RRText_Illusion_spells_take_25_3c4c5fc2f>
   <RRText_Illusory_Double_48c41ab9e>Illusory Double</RRText_Illusory_Double_48c41ab9e>
   <RRText_Illusory_Reality_bc04ab953>Illusory Reality</RRText_Illusory_Reality_bc04ab953>
   <RRText_Illusory_Script_ddf8e0f12>Illusory Script</RRText_Illusory_Script_ddf8e0f12>
@@ -2029,8 +2029,8 @@
   <RRText_Leap_over_open_terrain_0bf2bb14e>Leap over open terrain up to</RRText_Leap_over_open_terrain_0bf2bb14e>
   <RRText_Learn_b048378ee>Learn</RRText_Learn_b048378ee>
   <RRText_Learn_prepare_2d77773ae>Learn &amp; prepare</RRText_Learn_prepare_2d77773ae>
-  <RRText_Learn_Mirror_Image_at_8bcbb6a4f>Learn Mirror Image at level 5 and Haste at 9.</RRText_Learn_Mirror_Image_at_8bcbb6a4f>
-  <RRText_Learn_Misty_Step_at_71c244515>Learn Misty Step at level 5, Summon Fey at 9 and Dimension Door at 13.</RRText_Learn_Misty_Step_at_71c244515>
+  <RRText_Learn_Mirror_Image_at_8bcbb6a4f>Always prepare 5 spells as you advance, including Disguise Self, Rope Trick, Fear. See the class timeline for each unlock.</RRText_Learn_Mirror_Image_at_8bcbb6a4f>
+  <RRText_Learn_Misty_Step_at_71c244515>Always prepare 5 spells as you advance, including Charm Person, Misty Step, Summon Fey. See the class timeline for each unlock.</RRText_Learn_Misty_Step_at_71c244515>
   <RRText_Learn_and_prepare_in_37e8de38d>Learn and prepare in Spellbook</RRText_Learn_and_prepare_in_37e8de38d>
   <RRText_Learn_and_prepare_in_406b0cdf2>Learn and prepare in Spellbook.</RRText_Learn_and_prepare_in_406b0cdf2>
   <RRText_Learn_and_prepare_shown_065b0c4eb>Learn and prepare shown spells ({0})</RRText_Learn_and_prepare_shown_065b0c4eb>
@@ -2464,7 +2464,7 @@
   <RRText_Once_every_6_seconds_9d4c32368>Once every 6 seconds, use your reaction to halve a visible foe’s physical hit of 10 or more damage.</RRText_Once_every_6_seconds_9d4c32368>
   <RRText_Once_every_6s_an_f61a078fc>Once every 6s an equipped melee weapon adds 4–12 damage with level. Down or kill a foe in melee to refresh the strike.</RRText_Once_every_6s_an_f61a078fc>
   <RRText_Once_per_Rage_automatically_146314a71>Once per Rage, automatically reroll a failed saving throw.</RRText_Once_per_Rage_automatically_146314a71>
-  <RRText_Once_per_colony_day_13234f4fa>Once per colony day, call a spirit mount for free. With Giddy-Up, summon your Find Steed companion until dismissed or lost. Otherwise gain 35% movement speed and 50% carrying capacity for 24 hours.</RRText_Once_per_colony_day_13234f4fa>
+  <RRText_Once_per_colony_day_13234f4fa>Always prepare Find Steed. Once per colony day, call a spirit mount for free. With Giddy-Up, summon your Find Steed companion until dismissed or lost. Otherwise gain 35% movement speed and 50% carrying capacity for 24 hours.</RRText_Once_per_colony_day_13234f4fa>
   <RRText_Once_per_colony_day_0546cd321>Once per colony day, summon a spirit horse without spending a spell slot. Use Giddy-Up to mount it. The horse stays until dismissed or lost and counts as your Find Steed companion.</RRText_Once_per_colony_day_0546cd321>
   <RRText_Once_per_day_for_fe15f2972>Once per day for 60 seconds, gain +5 on saves, deal 60% more melee damage and reduce attack recovery time by 40%.</RRText_Once_per_day_for_fe15f2972>
   <RRText_Once_per_day_for_406e2335f>Once per day for 60 seconds, heal 4 injury points each second and reduce melee recovery time by 40%.</RRText_Once_per_day_for_406e2335f>
@@ -3083,7 +3083,7 @@
   <RRText_Seal_a_creature_s_98eed3e91>Seal a creature’s thoughts against intrusion. It is immune to psychic damage, fear and charm.</RRText_Seal_a_creature_s_98eed3e91>
   <RRText_Seal_doors_within_5_9babb584b>Seal doors within 5 cells against outsiders. Select the rune to slow intruders or test their Wisdom every 6 seconds, halting them for 3 seconds on a failure.</RRText_Seal_doors_within_5_9babb584b>
   <RRText_Sear_Undead_9d1c15c8b>Sear Undead</RRText_Sear_Undead_9d1c15c8b>
-  <RRText_Sear_a_tightly_packed_7407cbc32>Sear a tightly packed group of attackers. Learn in Spellbook.</RRText_Sear_a_tightly_packed_7407cbc32>
+  <RRText_Sear_a_tightly_packed_7407cbc32>Always prepare 10 spells as you advance, including Burning Hands, Faerie Fire, Scorching Ray. See the class timeline for each unlock.</RRText_Sear_a_tightly_packed_7407cbc32>
   <RRText_Search_by_animal_name_e49b90d30>Search by animal name or species.</RRText_Search_by_animal_name_e49b90d30>
   <RRText_Searing_Smite_d4341fc6d>Searing Smite</RRText_Searing_Smite_d4341fc6d>
   <RRText_Searing_Vengeance_039dd393f>Searing Vengeance</RRText_Searing_Vengeance_039dd393f>
@@ -3274,7 +3274,7 @@
   <RRText_Spellcasting_7a00a5ebf>Spellcasting</RRText_Spellcasting_7a00a5ebf>
   <RRText_Spells_6b99d4032>Spells</RRText_Spells_6b99d4032>
   <RRText_Spells_97c85f9f1>Spells +</RRText_Spells_97c85f9f1>
-  <RRText_Spells_that_require_a_f74cd948f>Divination spells and spells that require a saving throw take 25% less time to cast. This reduction applies only once.</RRText_Spells_that_require_a_f74cd948f>
+  <RRText_Spells_that_require_a_f74cd948f>Divination spells and spells that require a saving throw take 25% less time to cast. This reduction applies only once. At level 3, copy two rank 1–2 spells of this school for free. Copy one more at each odd Wizard level from 5 to 17. Prepare them normally.</RRText_Spells_that_require_a_f74cd948f>
   <RRText_Spelopede_4ddbc7952>Spelopede</RRText_Spelopede_4ddbc7952>
   <RRText_Spend_1_Bardic_Inspiration_c1e8dcc40>Spend 1 Bardic Inspiration. Classed friendly colonists in sight within 5 cells gain {0} temporary HP and move 40% faster for 6s.</RRText_Spend_1_Bardic_Inspiration_c1e8dcc40>
   <RRText_Spend_1_Focus_to_ea34f2ec0>Spend 1 Focus to heal yourself or an adjacent ally for 8 + your Wisdom modifier in fresh injuries. Recharges in 6 seconds.</RRText_Spend_1_Focus_to_ea34f2ec0>
@@ -3411,7 +3411,7 @@
   <RRText_Summon_Construct_1fe1713ab>Summon Construct</RRText_Summon_Construct_1fe1713ab>
   <RRText_Summon_Dragon_ad15b4980>Summon Dragon</RRText_Summon_Dragon_ad15b4980>
   <RRText_Summon_Elemental_fe5df614c>Summon Elemental</RRText_Summon_Elemental_fe5df614c>
-  <RRText_Summon_Elemental_also_grants_c5e204817>Summon Elemental also grants a draconic ward that absorbs 70 damage from direct hits.</RRText_Summon_Elemental_also_grants_c5e204817>
+  <RRText_Summon_Elemental_also_grants_c5e204817>Summon Dragon also grants a draconic ward that absorbs 70 damage from direct hits.</RRText_Summon_Elemental_also_grants_c5e204817>
   <RRText_Summon_Fey_d09d3c932>Summon Fey</RRText_Summon_Fey_d09d3c932>
   <RRText_Summon_Fiend_ec69482bd>Summon Fiend</RRText_Summon_Fiend_ec69482bd>
   <RRText_Summon_armed_owner_Rank_8615db2b4>Summon armed owner · Rank 9</RRText_Summon_armed_owner_Rank_8615db2b4>
@@ -3543,7 +3543,7 @@
   <RRText_Thrall_fbae93cd8>Thrall</RRText_Thrall_fbae93cd8>
   <RRText_Three_darts_unerringly_strike_7e2cfcfe1>Three darts unerringly strike one foe for 20 force damage each. An active Shield spell turns the darts aside.</RRText_Three_darts_unerringly_strike_7e2cfcfe1>
   <RRText_Three_illusory_doubles_appear_2550d21ee>Three illusory doubles appear beside you. Each intercepts one direct hit before it vanishes.</RRText_Three_illusory_doubles_appear_2550d21ee>
-  <RRText_Three_illusory_doubles_intercept_752acc46a>Three illusory doubles intercept incoming attacks. Learn in Spellbook.</RRText_Three_illusory_doubles_intercept_752acc46a>
+  <RRText_Three_illusory_doubles_intercept_752acc46a>Always prepare 10 spells as you advance, including Charm Person, Disguise Self, Invisibility. See the class timeline for each unlock.</RRText_Three_illusory_doubles_intercept_752acc46a>
   <RRText_Three_successful_saves_before_027ba06fd>Three successful saves before the third failure end the illness. Poison and toxic resistance shorten its duration. The fever cannot spread.</RRText_Three_successful_saves_before_027ba06fd>
   <RRText_Throw_5319f3b89>Throw</RRText_Throw_5319f3b89>
   <RRText_Throw_a_pilum_up_1ab14b98a>Throw a pilum up to 8 cells. Technique supplies the projectile. No inventory ammo consumed. Clear lane required. Moving allies risk interception. 6s cooldown.</RRText_Throw_a_pilum_up_1ab14b98a>
@@ -3680,10 +3680,10 @@
   <RRText_Unload_371aa0490>Unload</RRText_Unload_371aa0490>
   <RRText_Unload_dead_or_magically_a52d3bd1e>Unload dead or magically bound passengers.</RRText_Unload_dead_or_magically_a52d3bd1e>
   <RRText_Unload_everything_and_erase_31004f4c4>Unload everything and erase this seal.</RRText_Unload_everything_and_erase_31004f4c4>
-  <RRText_Unlock_the_Archfey_spell_a25c600f5>Unlock the Archfey spell list.</RRText_Unlock_the_Archfey_spell_a25c600f5>
-  <RRText_Unlock_the_Celestial_spell_334ee2afa>Unlock the Celestial spell list.</RRText_Unlock_the_Celestial_spell_334ee2afa>
-  <RRText_Unlock_the_Fiend_spell_23994b260>Unlock the Fiend spell list.</RRText_Unlock_the_Fiend_spell_23994b260>
-  <RRText_Unlock_the_Great_Old_dfda8fb6a>Unlock the Great Old One spell list.</RRText_Unlock_the_Great_Old_dfda8fb6a>
+  <RRText_Unlock_the_Archfey_spell_a25c600f5>Always prepare 11 spells as you advance, including Calm Emotions, Faerie Fire, Misty Step. See the class timeline for each unlock.</RRText_Unlock_the_Archfey_spell_a25c600f5>
+  <RRText_Unlock_the_Celestial_spell_334ee2afa>Always prepare 12 spells as you advance, including Aid, Cure Wounds, Guiding Bolt. See the class timeline for each unlock.</RRText_Unlock_the_Celestial_spell_334ee2afa>
+  <RRText_Unlock_the_Fiend_spell_23994b260>Always prepare 10 spells as you advance, including Burning Hands, Command, Scorching Ray. See the class timeline for each unlock.</RRText_Unlock_the_Fiend_spell_23994b260>
+  <RRText_Unlock_the_Great_Old_dfda8fb6a>Always prepare 9 spells as you advance, including Detect Thoughts, Dissonant Whispers, Phantasmal Force. See the class timeline for each unlock.</RRText_Unlock_the_Great_Old_dfda8fb6a>
   <RRText_Unmapped_species_be44c662f>Unmapped species</RRText_Unmapped_species_be44c662f>
   <RRText_Unprepare_ac46b6391>Unprepare</RRText_Unprepare_ac46b6391>
   <RRText_Unrestricted_5c30ad5fb>Unrestricted</RRText_Unrestricted_5c30ad5fb>
@@ -3824,7 +3824,7 @@
   <RRText_When_off_a_wild_ef5b9e2de>When off, a wild dragon from a supported mod pauses new skywyrm visits on its map. Tamed dragons can always share the map.</RRText_When_off_a_wild_ef5b9e2de>
   <RRText_When_out_of_Wild_d475a9bcb>When out of Wild Shape, spend 1 rank 1 slot to restore one use.</RRText_When_out_of_Wild_d475a9bcb>
   <RRText_When_out_of_Wild_62efe12b4>When out of Wild Shape, spend a rank 1 slot to regain a use. Once per day, convert a use into a spent rank 1 slot.</RRText_When_out_of_Wild_62efe12b4>
-  <RRText_When_out_of_slots_ffd043cc0>When out of slots, cast Hold Person or Black Tentacles for one sorcery point per spell rank.</RRText_When_out_of_slots_ffd043cc0>
+  <RRText_When_out_of_slots_ffd043cc0>When out of slots of the required rank, cast a ranked Aberrant gift at base rank for one sorcery point per spell rank.</RRText_When_out_of_slots_ffd043cc0>
   <RRText_When_vitality_runs_out_2e0cd4b5f>When vitality runs out, excess damage carries over to the original body.</RRText_When_vitality_runs_out_2e0cd4b5f>
   <RRText_When_you_defeat_a_bb6f5ae32>When you defeat a foe or an enemy falls within 12 cells, gain temporary HP equal to your Warlock level plus your Charisma modifier (minimum +1) for 30 seconds.</RRText_When_you_defeat_a_bb6f5ae32>
   <RRText_When_you_enter_Rage_df28f2525>When you enter Rage, each allied animal within 12 cells recovers up to 15 points of injury damage.</RRText_When_you_enter_Rage_df28f2525>
@@ -4086,7 +4086,7 @@
   <RRText_Your_next_psychic_blade_2884e2195>Your next psychic blade can stun a foe for 3s. Intelligence save negates. Recovery 12s.</RRText_Your_next_psychic_blade_2884e2195>
   <RRText_Your_next_weapon_strike_405756b31>Your next weapon strike deals 14 cold damage and slows the target for 4 seconds.</RRText_Your_next_weapon_strike_405756b31>
   <RRText_Your_next_weapon_strike_d52a4a9e6>Your next weapon strike staggers and stuns its target for 2 seconds.</RRText_Your_next_weapon_strike_d52a4a9e6>
-  <RRText_Your_oath_adds_spells_46fe786bc>Your oath adds spells to the spellbook as your Paladin level rises.</RRText_Your_oath_adds_spells_46fe786bc>
+  <RRText_Your_oath_adds_spells_46fe786bc>Your oath spells are always prepared at the Paladin levels shown in the class timeline. They do not count against your preparation limit.</RRText_Your_oath_adds_spells_46fe786bc>
   <RRText_Your_opportunity_attacks_ignore_7ff1b6e44>Your opportunity attacks ignore Withdraw and Step of the Wind. A damaging hit stops movement for 2 seconds.</RRText_Your_opportunity_attacks_ignore_7ff1b6e44>
   <RRText_Your_party_will_arrive_bdca19bb0>Your party will arrive at the selected destination.</RRText_Your_party_will_arrive_bdca19bb0>
   <RRText_Your_pending_choices_are_66e14e102>Your pending choices are preserved.</RRText_Your_pending_choices_are_66e14e102>
@@ -4407,15 +4407,15 @@
   <RRText_Arcane_Mastery_b9cc3fc8e>Arcane Mastery</RRText_Arcane_Mastery_b9cc3fc8e>
   <RRText_Choose_one_Wizard_spell__eb67f63ae>Choose one Wizard spell of each rank from 6 through 9. They are always prepared as Cleric spells. Arcane Abjuration also deals 24 radiant damage, halved on a successful save.</RRText_Choose_one_Wizard_spell__eb67f63ae>
   <RRText_Lunar_Repertoire_5b5fd0184>Lunar Repertoire</RRText_Lunar_Repertoire_5b5fd0184>
-  <RRText_Guiding_Bolt_Fog_Cloud_a_b233cac98>Guiding Bolt, Fog Cloud and Misty Step are available in your Bard spellbook.</RRText_Guiding_Bolt_Fog_Cloud_a_b233cac98>
+  <RRText_Guiding_Bolt_Fog_Cloud_a_b233cac98>Choose one Druid cantrip. At Bard level 6, also gain Moonbeam. Both are always prepared.</RRText_Guiding_Bolt_Fog_Cloud_a_b233cac98>
   <RRText_Guiding_Whispers_47330a072>Guiding Whispers</RRText_Guiding_Whispers_47330a072>
-  <RRText_Guidance_Spare_the_Dying_a06c5ad52>Guidance, Spare the Dying and Spirit Guardians are available in your Bard spellbook as their ranks unlock.</RRText_Guidance_Spare_the_Dying_a06c5ad52>
+  <RRText_Guidance_Spare_the_Dying_a06c5ad52>Always prepare Guidance. At Bard level 6, always prepare Spirit Guardians and cast it at rank 3 without a slot once every 24 hours.</RRText_Guidance_Spare_the_Dying_a06c5ad52>
   <RRText_Knowledge_Domain_Spells_3c3a49d6f>Knowledge Domain Spells</RRText_Knowledge_Domain_Spells_3c3a49d6f>
-  <RRText_Your_Cleric_spellbook_ad_d73586225>Your Cleric spellbook adds Identify, Arcane Eye and Contact Other Plane as their ranks unlock.</RRText_Your_Cleric_spellbook_ad_d73586225>
+  <RRText_Your_Cleric_spellbook_ad_d73586225>Always prepare 15 spells as you advance, including Command, Comprehend Languages, Detect Magic. See the class timeline for each unlock.</RRText_Your_Cleric_spellbook_ad_d73586225>
   <RRText_Grave_Domain_Spells_b96ef54d8>Grave Domain Spells</RRText_Grave_Domain_Spells_b96ef54d8>
-  <RRText_Your_Cleric_spellbook_ad_59005b1a2>Your Cleric spellbook adds False Life, Ray of Enfeeblement, Vampiric Touch and Blight as their ranks unlock.</RRText_Your_Cleric_spellbook_ad_59005b1a2>
+  <RRText_Your_Cleric_spellbook_ad_59005b1a2>Always prepare 11 spells as you advance, including Detect Evil and Good, False Life, Gentle Repose. See the class timeline for each unlock.</RRText_Your_Cleric_spellbook_ad_59005b1a2>
   <RRText_Arcana_Domain_Spells_e0470c9dc>Arcana Domain Spells</RRText_Arcana_Domain_Spells_e0470c9dc>
-  <RRText_Your_Cleric_spellbook_ad_b0f6ce0e1>Your Cleric spellbook adds Mage Hand, Shield, Mirror Image, Haste, Dimension Door and Steel Wind Strike as their ranks unlock.</RRText_Your_Cleric_spellbook_ad_b0f6ce0e1>
+  <RRText_Your_Cleric_spellbook_ad_b0f6ce0e1>Always prepare 10 spells as you advance, including Detect Magic, Magic Missile, Magic Weapon. See the class timeline for each unlock. Also choose two Wizard cantrips to keep prepared.</RRText_Your_Cleric_spellbook_ad_b0f6ce0e1>
   <RRText_Arcane_Mastery_VI_1990ecabb>Arcane Mastery VI</RRText_Arcane_Mastery_VI_1990ecabb>
   <RRText_Arcane_Mastery_VII_6dec31f6f>Arcane Mastery VII</RRText_Arcane_Mastery_VII_6dec31f6f>
   <RRText_Arcane_Mastery_VIII_671c86c1b>Arcane Mastery VIII</RRText_Arcane_Mastery_VIII_671c86c1b>
@@ -4453,7 +4453,7 @@
   <RRText_Mystic_Flurry_deals_16_f_fc46f48f6>Mystic Flurry deals 16 force damage per target and Weave Guard grants 20 temporary HP.</RRText_Mystic_Flurry_deals_16_f_fc46f48f6>
   <RRText_Oath_of_the_Noble_Genies_ace4d4745>Oath of the Noble Genies</RRText_Oath_of_the_Noble_Genies_ace4d4745>
   <RRText_Genie_Spells_b58ff685a>Genie Spells</RRText_Genie_Spells_b58ff685a>
-  <RRText_Prepare_Thunderwave_Mist_857bb76a6>Prepare Thunderwave, Misty Step, Fireball and Ice Storm at Paladin levels 3, 5, 9 and 13.</RRText_Prepare_Thunderwave_Mist_857bb76a6>
+  <RRText_Prepare_Thunderwave_Mist_857bb76a6>Always prepare nine genie spells as you advance, including Chromatic Orb, Elementalism and Mirror Image.</RRText_Prepare_Thunderwave_Mist_857bb76a6>
   <RRText_Efreeti_s_Gift_c337beadc>Efreeti's Gift</RRText_Efreeti_s_Gift_c337beadc>
   <RRText_Spend_Channel_Divinity_t_be54b0d2f>Spend Channel Divinity to add 8 fire damage to weapon hits for 30 seconds, at most once every 3 seconds.</RRText_Spend_Channel_Divinity_t_be54b0d2f>
   <RRText_Aura_of_the_Djinni_14b996889>Aura of the Djinni</RRText_Aura_of_the_Djinni_14b996889>
@@ -4464,7 +4464,7 @@
   <RRText_Once_per_day_for_60_seco_a7f67d026>Once per day for 60 seconds, move 50% faster and heal 3 injury points each second.</RRText_Once_per_day_for_60_seco_a7f67d026>
   <RRText_Winter_Walker_822d8ca46>Winter Walker</RRText_Winter_Walker_822d8ca46>
   <RRText_Winter_Spells_5b137753f>Winter Spells</RRText_Winter_Spells_5b137753f>
-  <RRText_Prepare_Mage_Armor_Hold__1bb26902e>Prepare Mage Armor, Hold Person and Ice Storm at Ranger levels 3, 5 and 13.</RRText_Prepare_Mage_Armor_Hold__1bb26902e>
+  <RRText_Prepare_Mage_Armor_Hold__1bb26902e>Always prepare 5 spells as you advance, including Ice Knife, Hold Person, Remove Curse. See the class timeline for each unlock.</RRText_Prepare_Mage_Armor_Hold__1bb26902e>
   <RRText_Rime_Strike_60bedc7b9>Rime Strike</RRText_Rime_Strike_60bedc7b9>
   <RRText_Every_6_seconds_a_weapon_fecd25fb3>Every 6 seconds, a weapon hit adds 6 cold damage and stops movement for 2 seconds. A Constitution save prevents the stop.</RRText_Every_6_seconds_a_weapon_fecd25fb3>
   <RRText_Winter_Mantle_e60a79732>Winter Mantle</RRText_Winter_Mantle_e60a79732>
@@ -4475,7 +4475,7 @@
   <RRText_Rime_Strike_grants_you_1_e3a3dc8ba>Rime Strike grants you 10 temporary HP for 6 seconds.</RRText_Rime_Strike_grants_you_1_e3a3dc8ba>
   <RRText_Hollow_Warden_6af635867>Hollow Warden</RRText_Hollow_Warden_6af635867>
   <RRText_Hollow_Spells_8fcd72cbc>Hollow Spells</RRText_Hollow_Spells_8fcd72cbc>
-  <RRText_Prepare_False_Life_Web_a_88a49ce9a>Prepare False Life, Web and Blight at Ranger levels 3, 5 and 13.</RRText_Prepare_False_Life_Web_a_88a49ce9a>
+  <RRText_Prepare_False_Life_Web_a_88a49ce9a>Always prepare 4 spells as you advance, including Alter Self, Phantom Steed, Dominate Beast. See the class timeline for each unlock.</RRText_Prepare_False_Life_Web_a_88a49ce9a>
   <RRText_Hollow_Hunger_56b956062>Hollow Hunger</RRText_Hollow_Hunger_56b956062>
   <RRText_Every_6_seconds_a_weapon_cde36b99d>Every 6 seconds, a weapon hit adds 6 necrotic damage and grants you 5 temporary HP for 12 seconds.</RRText_Every_6_seconds_a_weapon_cde36b99d>
   <RRText_Deathless_Bark_f17bd01b3>Deathless Bark</RRText_Deathless_Bark_f17bd01b3>
@@ -4518,7 +4518,7 @@
   <RRText_Sneak_Attack_adds_10_dam_fc6195d15>Sneak Attack adds 10 damage to the primary target even without another foe nearby.</RRText_Sneak_Attack_adds_10_dam_fc6195d15>
   <RRText_Spellfire_be968996c>Spellfire</RRText_Spellfire_be968996c>
   <RRText_Spellfire_Spells_c9724852d>Spellfire Spells</RRText_Spellfire_Spells_c9724852d>
-  <RRText_Always_prepare_Guiding_B_6df152602>Always prepare Guiding Bolt, Cure Wounds and Flame Strike as their ranks unlock.</RRText_Always_prepare_Guiding_B_6df152602>
+  <RRText_Always_prepare_Guiding_B_6df152602>Always prepare 10 spells as you advance, including Cure Wounds, Guiding Bolt, Lesser Restoration. See the class timeline for each unlock.</RRText_Always_prepare_Guiding_B_6df152602>
   <RRText_Spellfire_Flare_59497a381>Spellfire Flare</RRText_Spellfire_Flare_59497a381>
   <RRText_Store_one_spark_per_rank_2f6b723ad>Store one spark per rank of a nonritual Sorcerer spell, up to 5. Spend all sparks to deal 6 radiant damage each to a visible foe within 18 cells.</RRText_Store_one_spark_per_rank_2f6b723ad>
   <RRText_Restoring_Flame_ce02a35c5>Restoring Flame</RRText_Restoring_Flame_ce02a35c5>
@@ -4529,7 +4529,7 @@
   <RRText_A_flare_also_grants_you__8e6031ae8>A flare also grants you 4 temporary HP per spark for 30 seconds.</RRText_A_flare_also_grants_you__8e6031ae8>
   <RRText_Shadow_4c764cb62>Shadow</RRText_Shadow_4c764cb62>
   <RRText_Eyes_of_the_Dark_c1b86fe2d>Eyes of the Dark</RRText_Eyes_of_the_Dark_c1b86fe2d>
-  <RRText_Ignore_personal_darkness_1de4a0259>Ignore personal darkness penalties. Always prepare Summon Beast, Vampiric Touch and Black Tentacles as their ranks unlock.</RRText_Ignore_personal_darkness_1de4a0259>
+  <RRText_Ignore_personal_darkness_1de4a0259>Ignore personal darkness penalties. Always prepare 9 spells as you advance, including Bane, Darkness, Inflict Wounds. See the class timeline for each unlock.</RRText_Ignore_personal_darkness_1de4a0259>
   <RRText_Hound_of_Ill_Omen_2250ddf35>Hound of Ill Omen</RRText_Hound_of_Ill_Omen_2250ddf35>
   <RRText_Twice_a_day_mark_a_visib_e583bafcd>Twice a day, mark a visible foe within 18 cells for 12 seconds. Every 3 seconds it takes 5 necrotic damage, doubled while your summoned wolf is within 6 cells.</RRText_Twice_a_day_mark_a_visib_e583bafcd>
   <RRText_Cloak_of_Dusk_432f0c3ed>Cloak of Dusk</RRText_Cloak_of_Dusk_432f0c3ed>
@@ -4538,7 +4538,7 @@
   <RRText_Each_pulse_of_the_mark_h_93e1c96e8>Each pulse of the mark heals up to 4 of your injury points.</RRText_Each_pulse_of_the_mark_h_93e1c96e8>
   <RRText_Undead_a5bb60663>Undead</RRText_Undead_a5bb60663>
   <RRText_Undead_Spells_d7dd6c836>Undead Spells</RRText_Undead_Spells_d7dd6c836>
-  <RRText_Always_prepare_Inflict_W_1d8504a18>Always prepare Inflict Wounds, Animate Dead and Death Ward as their ranks unlock.</RRText_Always_prepare_Inflict_W_1d8504a18>
+  <RRText_Always_prepare_Inflict_W_1d8504a18>Always prepare 9 spells as you advance, including Bane, Blindness/Deafness, Phantasmal Force. See the class timeline for each unlock.</RRText_Always_prepare_Inflict_W_1d8504a18>
   <RRText_Form_of_Dread_04b5d5ece>Form of Dread</RRText_Form_of_Dread_04b5d5ece>
   <RRText_Twice_a_day_gain_10_temp_b13e078ba>Twice a day, gain 10 temporary HP for 30 seconds. During that time an attacker within 18 cells must pass a Wisdom save or be stunned for 2 seconds on a direct hit. Triggers every 6 seconds at most.</RRText_Twice_a_day_gain_10_temp_b13e078ba>
   <RRText_Grave_Touched_e0a8f6bf8>Grave Touched</RRText_Grave_Touched_e0a8f6bf8>
@@ -4549,7 +4549,7 @@
   <RRText_While_in_Form_of_Dread_e_dcd65c480>While in Form of Dread, each nonritual Warlock spell of rank 1 or higher heals up to 10 of your injury points.</RRText_While_in_Form_of_Dread_e_dcd65c480>
   <RRText_Vestige_12938ce59>Vestige</RRText_Vestige_12938ce59>
   <RRText_Vestige_Spells_0c8ec2d1e>Vestige Spells</RRText_Vestige_Spells_0c8ec2d1e>
-  <RRText_Always_prepare_Guiding_B_f1210fc93>Always prepare Guiding Bolt, Bless, Lesser Restoration and Spirit Guardians as their ranks unlock.</RRText_Always_prepare_Guiding_B_f1210fc93>
+  <RRText_Always_prepare_Guiding_B_f1210fc93>Choose Life, Light, Trickery or War. Always prepare its ten domain spells as your Warlock level rises. They use Charisma.</RRText_Always_prepare_Guiding_B_f1210fc93>
   <RRText_Relic_Bearer_100c68e63>Relic Bearer</RRText_Relic_Bearer_100c68e63>
   <RRText_Twice_a_day_grant_a_visi_e5410e97c>Twice a day, grant a visible ally within 18 cells 8 temporary HP plus your Warlock level for 30 seconds. You may choose yourself.</RRText_Twice_a_day_grant_a_visi_e5410e97c>
   <RRText_Echo_of_Divinity_629cb63a4>Echo of Divinity</RRText_Echo_of_Divinity_629cb63a4>
@@ -4564,7 +4564,7 @@
   <RRText_Power_already_active_6d37ea01a>Power already active</RRText_Power_already_active_6d37ea01a>
   <RRText_Conjurer_e32fa0435>Conjurer</RRText_Conjurer_e32fa0435>
   <RRText_Conjuration_Savant_9a06efcce>Conjuration Savant</RRText_Conjuration_Savant_9a06efcce>
-  <RRText_Conjuration_spells_take__1eb74b525>Conjuration spells take 25% less time to cast.</RRText_Conjuration_spells_take__1eb74b525>
+  <RRText_Conjuration_spells_take__1eb74b525>Conjuration spells take 25% less time to cast. At level 3, copy two rank 1–2 spells of this school for free. Copy one more at each odd Wizard level from 5 to 17. Prepare them normally.</RRText_Conjuration_spells_take__1eb74b525>
   <RRText_Benign_Transposition_78fc30574>Benign Transposition</RRText_Benign_Transposition_78fc30574>
   <RRText_Teleport_to_a_clear_cell_839861602>Teleport to a clear cell or trade places with a willing ally in sight within 12 cells. Two uses per day.</RRText_Teleport_to_a_clear_cell_839861602>
   <RRText_Distant_Transposition_c4b3a7d3f>Distant Transposition</RRText_Distant_Transposition_c4b3a7d3f>
@@ -4575,7 +4575,7 @@
   <RRText_Once_per_day_call_a_seco_2809ce5f2>Once per day, call a second spirit alongside a new beast, construct, celestial, fiend or aberration. The echo lasts one hour and holds no slot.</RRText_Once_per_day_call_a_seco_2809ce5f2>
   <RRText_Enchanter_f1f660216>Enchanter</RRText_Enchanter_f1f660216>
   <RRText_Enchantment_Savant_3a1367a95>Enchantment Savant</RRText_Enchantment_Savant_3a1367a95>
-  <RRText_Enchantment_spells_take__e216ec3aa>Enchantment spells take 25% less time to cast.</RRText_Enchantment_spells_take__e216ec3aa>
+  <RRText_Enchantment_spells_take__e216ec3aa>Enchantment spells take 25% less time to cast. At level 3, copy two rank 1–2 spells of this school for free. Copy one more at each odd Wizard level from 5 to 17. Prepare them normally.</RRText_Enchantment_spells_take__e216ec3aa>
   <RRText_Hypnotic_Gaze_0be6d1823>Hypnotic Gaze</RRText_Hypnotic_Gaze_0be6d1823>
   <RRText_Charm_a_hostile_creature_b07023337>Charm a hostile creature within 5 cells for 6 seconds on a failed Wisdom save. Two uses per day.</RRText_Charm_a_hostile_creature_b07023337>
   <RRText_Split_Enchantment_d80004fbd>Split Enchantment</RRText_Split_Enchantment_d80004fbd>
@@ -4586,7 +4586,7 @@
   <RRText_Hypnotic_Gaze_lasts_12_s_a7a192b8b>Hypnotic Gaze lasts 12 seconds. Enchantment control spells last 50% longer. Neither changes faction or recruitment status.</RRText_Hypnotic_Gaze_lasts_12_s_a7a192b8b>
   <RRText_Necromancer_896ae426e>Necromancer</RRText_Necromancer_896ae426e>
   <RRText_Necromancy_Savant_a706baa3e>Necromancy Savant</RRText_Necromancy_Savant_a706baa3e>
-  <RRText_Necromancy_spells_take_2_0ef13b87f>Necromancy spells take 25% less time to cast.</RRText_Necromancy_spells_take_2_0ef13b87f>
+  <RRText_Necromancy_spells_take_2_0ef13b87f>Necromancy spells take 25% less time to cast. At level 3, copy two rank 1–2 spells of this school for free. Copy one more at each odd Wizard level from 5 to 17. Prepare them normally.</RRText_Necromancy_spells_take_2_0ef13b87f>
   <RRText_Necromantic_Tether_b5d62c944>Necromantic Tether</RRText_Necromantic_Tether_b5d62c944>
   <RRText_Resist_necrotic_damage_C_cec409ffa>Resist necrotic damage. Casting a ranked Necromancy spell mends 5 injury points per rank on allied undead within 12 cells.</RRText_Resist_necrotic_damage_C_cec409ffa>
   <RRText_Undead_Thralls_6d2f496c7>Undead Thralls</RRText_Undead_Thralls_6d2f496c7>
@@ -4597,13 +4597,13 @@
   <RRText_Your_newly_raised_dead_g_da8117a44>Your newly raised dead gain 45 temporary HP instead. When slain, they deal 24 necrotic damage to enemies within 4 cells. Dismissal never triggers this burst.</RRText_Your_newly_raised_dead_g_da8117a44>
   <RRText_Transmuter_a9f66a413>Transmuter</RRText_Transmuter_a9f66a413>
   <RRText_Transmutation_Savant_476572dcc>Transmutation Savant</RRText_Transmutation_Savant_476572dcc>
-  <RRText_Transmutation_spells_tak_aaa9caa44>Transmutation spells take 25% less time to cast.</RRText_Transmutation_spells_tak_aaa9caa44>
+  <RRText_Transmutation_spells_tak_aaa9caa44>Transmutation spells take 25% less time to cast. At level 3, copy two rank 1–2 spells of this school for free. Copy one more at each odd Wizard level from 5 to 17. Prepare them normally. Always prepare Alter Self and cast it without a slot once per day.</RRText_Transmutation_spells_tak_aaa9caa44>
   <RRText_Transmuter_s_Stone_bcd2078c8>Transmuter’s Stone</RRText_Transmuter_s_Stone_bcd2078c8>
   <RRText_Gain_Constitution_save_p_5eedae2e3>Gain Constitution save proficiency. Choose 30% faster movement or one damage resistance. Retune the stone after 6 seconds.</RRText_Gain_Constitution_save_p_5eedae2e3>
   <RRText_Mutable_Form_4f7cd59b4>Mutable Form</RRText_Mutable_Form_4f7cd59b4>
-  <RRText_Always_prepare_Alter_Sel_ea54b9e98>Always prepare Alter Self and Polymorph. Cast Alter Self without a slot once per day. Ranked Transmutation spells grant you 12 temporary HP for 30 seconds.</RRText_Always_prepare_Alter_Sel_ea54b9e98>
+  <RRText_Always_prepare_Alter_Sel_ea54b9e98>Ranked Transmutation spells grant you 12 temporary HP for 30 seconds.</RRText_Always_prepare_Alter_Sel_ea54b9e98>
   <RRText_Shapechanger_297da0d4c>Shapechanger</RRText_Shapechanger_297da0d4c>
-  <RRText_Cast_Polymorph_without_a_d59395215>Cast Polymorph without a spell slot once per day. Retuning your stone is now instant.</RRText_Cast_Polymorph_without_a_d59395215>
+  <RRText_Cast_Polymorph_without_a_d59395215>Always prepare Polymorph and cast it without a slot once per day. Retuning your stone is now instant.</RRText_Cast_Polymorph_without_a_d59395215>
   <RRText_Master_Transmuter_85de4ba08>Master Transmuter</RRText_Master_Transmuter_85de4ba08>
   <RRText_Once_per_day_restore_up__b7e11f88d>Once per day, restore up to 80 points of fresh injuries to a living ally within 6 cells. Implants and missing parts are untouched.</RRText_Once_per_day_restore_up__b7e11f88d>
   <RRText_Bladesinger_c1a4d6911>Bladesinger</RRText_Bladesinger_c1a4d6911>

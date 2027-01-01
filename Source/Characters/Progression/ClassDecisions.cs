@@ -81,7 +81,7 @@ public static partial class ClassCatalog
         Option("Storm Strike","Your weapon strikes deal extra lightning damage once every 6 seconds.");
         Decision(Druid,7,"","Elemental Fury","Elemental Fury","Flame Strike","Winter Strike","Storm Strike");
 
-        Option("Pact of the Tome", "Choose a rank 1 ritual in the Martial tray while undrafted. It stays prepared without counting against your limit. Use the spell tray to cast it.");
+        Option("Pact of the Tome", "Choose three cantrips and two rank 1 rituals. All five stay prepared for free. While undrafted, use Martial to replace the first ritual.");
         Option("Pact of the Blade", "Bind your equipped weapon. If dropped on this map, recall it beside you. Held, reserved or burning weapons cannot return.");
         Option("Pact of the Chain", "Find Familiar is always prepared. Cast the ritual to call a spirit cat that improves your sight while nearby.");
         Decision(Warlock, 1, "", "Eldritch Invocations", "Pact Boon", "Pact of the Tome", "Pact of the Blade", "Pact of the Chain");
@@ -102,7 +102,7 @@ public static partial class ClassCatalog
 
         Option("Patron's Counsel", "Research faster and negotiate more effectively.", "ResearchSpeed", 18, "NegotiationAbility", 15);
         Option("Witch Sight", "Reveal hidden foes every 6 seconds. Avoid traps and acquire targets sooner.", "PawnTrapSpringChance", -30, "AimingDelayFactor", -15);
-        Option("Ancient Secrets", "Choose a second ritual up to rank 3 while undrafted. Both rituals remain prepared without counting against your limit.");
+        Option("Ancient Secrets", "While undrafted, choose an additional ritual of rank 1–3 in Martial. It stays prepared for free.");
         Decision(Warlock, 9, "", "Invocations of Insight", "Invocations of Insight", "Patron's Counsel", "Witch Sight", "Ancient Secrets");
 
         Option("Unceasing Assault", "Shorten melee and ranged cooldowns.", "MeleeCooldownFactor", -10, "RangedCooldownFactor", -10);

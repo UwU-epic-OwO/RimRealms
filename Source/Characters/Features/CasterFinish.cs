@@ -69,28 +69,52 @@ public sealed partial class OriginComp
         return victim.Dead || victim.Downed || !victim.Spawned;
     }
 
+    string TomePrimary=>build?.Grant(Progression.TomeOne) is {Length:>0} chosen?chosen:tomeFirst;
     bool PactPage(string id)=>id=="familiar" && Invocation("Pact of the Chain") ||
-        (id==tomeFirst || id==tomeSecond && Invocation("Ancient Secrets")) &&
+        (id==TomePrimary || id==tomeSecond && Invocation("Ancient Secrets")) &&
         Invocation("Pact of the Tome") && OptionalRitual(id);
     bool TomeCandidate(int i,bool second){
         if((uint)i>=Pages.Length)return false;
         var p=Pages[i];
         return p.rank>0 && p.rank<=(second?3:1) && OptionalRitual(p.id) &&
-            (second?p.id!=tomeFirst:!Invocation("Ancient Secrets") || p.id!=tomeSecond);
+            p.id!=build.Grant(Progression.TomeTwo) && (second?p.id!=TomePrimary:!Invocation("Ancient Secrets") || p.id!=tomeSecond);
     }
     bool WriteTome(int i,bool second){
         if(!CanAdvance || PreparationLock!=null || !Invocation("Pact of the Tome") ||
            second && !Invocation("Ancient Secrets") || !TomeCandidate(i,second))return false;
         if(second)tomeSecond=Pages[i].id;
-        else tomeFirst=Pages[i].id;
+        else{
+            if(build.Grant(Progression.TomeOne)!="" && !build.SetGrant(Progression.TomeOne,Pages[i].id))return false;
+            tomeFirst=Pages[i].id;
+        }
         spellBuild=null;
         ResetPreparation();
         Invalidate();
         return true;
     }
+    bool ChangeTerrain(string value){
+        if(!CanAdvance || PreparationLock!=null || !PathIs(C.Druid,3,"Land") ||
+            build.Grant(Progression.LandKey)==value || Charges("landChange",1)<1 ||
+            !build.SetGrant(Progression.LandKey,value))return false;
+        SpendCharge("landChange",1);
+        spellBuild=null;
+        ResetPreparation();
+        Invalidate();
+        return true;
+    }
+    CombatAction TerrainAction()=>new CombatAction{
+        Id="landChange",Name=Progression.LandKey,Kind=TrayKind.Martial,Icon=FeatureArt.Book,
+        Count=DisplayText.Get(build.Grant(Progression.LandKey)),CanAuto=false,
+        Disabled=PreparationLock??(Charges("landChange",1)<1?ChargeForecast("landChange"):null),
+        Description="Change your Land spells while undrafted, once every 24 hours. This does not refresh Natural Recovery.",
+        Use=()=>Find.WindowStack.Add(ChoiceMenu.Create(build.GrantOptions(Progression.LandKey)
+            .Select(value=>new FloatMenuOption(DisplayText.Get(value),value==build.Grant(Progression.LandKey) || Charges("landChange",1)<1?
+                null:()=>ChangeTerrain(value)){tooltip=new TipSignal(Progression.GroupDetail(Progression.LandKey,value))}).ToList(),
+            DisplayText.Get(Progression.LandKey)))
+    };
     CombatAction TomeAction(bool second){
         string title=second?"Ancient Secrets":"Pact of the Tome";
-        int current=SpellLists.Index(second?tomeSecond:tomeFirst);
+        int current=SpellLists.Index(second?tomeSecond:TomePrimary);
         return new CombatAction{
             Id=second?"tomeSecond":"tomeFirst",Name=title,Kind=TrayKind.Martial,Icon=FeatureArt.Book,
             Count=current<0?"Choose":Pages[current].name,Disabled=PreparationLock,CanAuto=false,
@@ -192,6 +216,7 @@ public sealed partial class OriginComp
                 trickTarget?.GetComp<OriginComp>() is OriginComp b && b.trickAuthor==Caster && b.trickEnd>PowerTick?trickTarget.LabelShort:"Ready",busy,()=>Aim(false));
         if(PathIs(C.Sorcerer,14,"Draconic"))
             yield return Jump("dragonWings","Dragon Wings",Detail(C.Sorcerer,"Dragon Wings"),18);
+        if(PathIs(C.Druid,3,"Land"))yield return TerrainAction();
         if(build.Rank(C.Warlock)==0)yield break;
         if(Invocation("Pact of the Tome")){
             yield return TomeAction(false);

@@ -12,7 +12,7 @@ public sealed partial class OriginComp
     // A newly generated field medic carries one real material payment. It can be
     // looted, lost or consumed. Loading a save or changing the cap never refills it.
     void PackRaidMedicine(){
-        if(!HostileAdventurer || Caster.inventory==null || !RaidKit(build.ClassAt(1)).Contains("revivify") ||
+        if(!HostileAdventurer || Caster.inventory==null || !ActiveRaidKit.Contains("revivify") ||
             !Prepared("revivify") || !AvailablePage(SpellLists.Index("revivify")) || !EnemySpellAllowed("revivify"))return;
         var supply=ThingMaker.MakeThing(ThingDefOf.Silver);
         supply.stackCount=SilverCost("revivify");
@@ -45,7 +45,7 @@ public sealed partial class OriginComp
     bool RaidMedicine(){
         if(PowerTick<nextRaidTriage || !SpellReady || Caster.stances.FullBodyBusy ||
             spells?.nextRaidCast>PowerTick)return false;
-        var kit=RaidKit(build.ClassAt(1));
+        var kit=ActiveRaidKit;
         if(!kit.Contains("word") && !kit.Contains("cure"))return false;
         nextRaidTriage=PowerTick+45;
         if(RaidTriage(kit))return true;

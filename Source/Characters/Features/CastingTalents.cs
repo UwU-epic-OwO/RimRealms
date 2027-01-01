@@ -94,12 +94,23 @@ public sealed partial class OriginComp
             if(spend){SpendCharge("intervention",1);invoke=false;}
             return "Divine Intervention";
         }
-        if(PathIs(C.Druid,6,"Land") && id is "ray" or "web" or "haste" or "cloudkill" &&
+        if(rank==Pages[i].rank && id=="guiding" && PathIs(C.Druid,3,"Stars")){
+            int uses=Math.Max(1,SaveMod(Ability.WIS));
+            if(Charges("starMap",uses)>0){
+                if(spend)SpendCharge("starMap",uses);
+                return "Star Map";
+            }
+        }
+        if(id=="spirits" && rank==Pages[i].rank && PathIs(C.Bard,6,"College of Spirits") && Charges("spiritGift",1)>0){
+            if(spend)SpendCharge("spiritGift",1);
+            return "Guiding Whispers";
+        }
+        if(PathIs(C.Druid,6,"Land") && SpellLists.Always(C.Druid,"Land",build.Rank(C.Druid),id,build) &&
             From(C.Druid) && rank==Pages[i].rank && Charges("landGift",1)>0){
             if(spend)SpendCharge("landGift",1);
             return "Natural Recovery";
         }
-        if(PathIs(C.Sorcerer,6,"Aberrant") && id is "hold" or "tentacles" && From(C.Sorcerer) &&
+        if(PathIs(C.Sorcerer,6,"Aberrant") && SpellLists.Always(C.Sorcerer,"Aberrant",Sorcerer,id,build) && From(C.Sorcerer) &&
             rank==Pages[i].rank && Charges("sorcery",Sorcerer)>=rank && SharedUnavailable(rank)>=Capacity(rank)){
             if(spend)SpendCharge("sorcery",Sorcerer,rank);
             points=rank;
@@ -152,7 +163,7 @@ public sealed partial class OriginComp
             images=Math.Max(images,2);
             imagesEnd=Math.Max(imagesEnd,PowerTick+1200);
         }
-        if(id=="earth" && PathIs(C.Sorcerer,18,"Draconic") && dragonWard<70){
+        if(id=="summonDragon" && PathIs(C.Sorcerer,18,"Draconic") && dragonWard<70){
             dragonWard=70;
             RaiseProtection(GuardLayer.Ward);
         }

@@ -125,32 +125,22 @@ public sealed partial class OriginComp
             for(int i=0;i<Pages.Length;i++){
                 if(mask[i]==0)continue;
                 var p=Pages[i];
-                // Temporary pact access must not permanently teach a multiclass Wizard
-                // a page, or erase the player's existing storage choice on swap.
-                if(PactPage(p.id)){next.Free.Add(i);continue;}
-                bool free=LineageSpell(p.id) || GrantedPage(i) ||
-                    p.id=="hand" && (build.Subclass(C.Rogue)=="Arcane Trickster" ||
-                        build.Subclass(C.Fighter)=="Psi Warrior" && build.Rank(C.Fighter)>=18);
-                if(!free)foreach(C path in next.Paths){
+                // Preserve the underlying storage/transcription choice when a temporary grant ends.
+                bool free=PactPage(p.id) || LineageSpell(p.id) || GrantedPage(i);
+                if(!free)foreach(C path in build.Classes){
                     if((mask[i]&(1<<(int)path))!=0 &&
-                        SpellLists.Always(path,build.Subclass(path),build.Rank(path),p.id)){free=true;break;}
+                        SpellLists.Always(path,build.Subclass(path),build.Rank(path),p.id,build)){free=true;break;}
                 }
+                if(free){next.Free.Add(i);continue;}
                 if(p.rank==0){
                     // Chosen tricks share the existing saved spell IDs. Legacy characters
                     // keep a legal selection and can exchange it on the Spells tab.
                     toLearn?.Remove(p.id);
-                    if(free){next.Free.Add(i);continue;}
                     if(unprepared?.Contains(p.id)!=true)(choices??=new()).Add(i);
                     continue;
                 }
-                if(free){
-                    next.Free.Add(i);
-                    toLearn?.Remove(p.id);
-                    unprepared?.Remove(p.id);
-                    continue;
-                }
                 // Only spells exclusive to a Wizard's book need transcription.
-                if(mask[i]!=(1<<(int)C.Wizard))toLearn?.Remove(p.id);
+                if(mask[i]!=(1<<(int)C.Wizard) || build.Studied(p.id))toLearn?.Remove(p.id);
                 if(toLearn?.Contains(p.id)==true || unprepared?.Contains(p.id)==true)continue;
                 if(!next.Fit(i,true))(unprepared??=new()).Add(p.id);
             }

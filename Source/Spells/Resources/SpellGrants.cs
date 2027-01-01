@@ -30,6 +30,7 @@ public sealed partial class Progression
         internal static readonly string[] Shadow=Filter((_,school)=>school is "Illusion" or "Necromancy");
     }
     partial void SpellKeys(List<string> keys){
+        ClassSpellKeys(keys);
         int n=GrantedFeats.Count(x=>x=="Magic Initiate");
         foreach(string p in paths.Take(n)){
             keys.Add(p+ListKey);keys.Add(p+StatKey);
@@ -43,9 +44,9 @@ public sealed partial class Progression
         if(Rank(C.Cleric)>=17 && Subclass(C.Cleric)=="Arcana")keys.AddRange(DomainMastery);
         for(int i=0;i<4;i++)if(Rank(C.Warlock)>=11+2*i)keys.Add(Arcana[i]);
     }
-    internal static bool IsSpellChoice(string key)=>key is Master1 or Master2 or Sig1 or Sig2 || RitualKeys.Contains(key) ||
+    internal static bool IsSpellChoice(string key)=>GroupOf(key)!=null || key is Master1 or Master2 or Sig1 or Sig2 || RitualKeys.Contains(key) ||
         Arcana.Contains(key) || DomainMastery.Contains(key) || key.EndsWith(First)||key.EndsWith(Second)||key.EndsWith(LevelOne);
-    internal static string SpellLabel(string key,string id)=>IsSpellChoice(key) && SpellLists.Index(id) is int i && i>=0?OriginComp.Pages[i].name:id;
+    internal static string SpellLabel(string key,string id)=>key is LandKey or VestigeKey?GroupLabel(key,id):IsSpellChoice(key) && SpellLists.Index(id) is int i && i>=0?OriginComp.Pages[i].name:id;
     partial void ChangingSpellGrant(string key,string value){
         if(!key.EndsWith(ListKey)||Grant(key)==value)return;
         string p=key.Substring(0,key.Length-ListKey.Length);
@@ -54,6 +55,9 @@ public sealed partial class Progression
     // Options are read every UI frame. Cache the stable catalogue by source and rank.
     static readonly Dictionary<(C,int,bool),string[]> catalog=new();
     partial void SpellOptions(string key,ref string[] choices){
+        if(key==LandKey){choices=terrains;return;}
+        if(key==VestigeKey){choices=domains;return;}
+        if(GroupOf(key) is {} group){choices=ClassSpellOptions(key,group);return;}
         if(key==FeySpell){choices=FeatPages.Fey;return;}
         if(key==ShadowSpell){choices=FeatPages.Shadow;return;}
         if(RitualKeys.Contains(key)){
@@ -105,7 +109,7 @@ public sealed partial class Progression
     internal bool ArcanumAllows(int rank,string id)=>rank<6 || Grant(Arcana[rank-6]) is not {Length:>0} chosen || chosen==id;
     internal bool ArcanumReady(int rank,string id)=>rank>=6 && Rank(C.Warlock)>=2*rank-1 &&
         (Grant(Arcana[rank-6]) is {Length:>0} chosen?chosen:prior[rank-6])==id;
-    internal void FillSpellChoices(){
+    internal void FillSpellChoices(int seed=0){
         if(HasFeat("Boon of Energy Resistance") && Grant(EnergyA)=="" && Grant(EnergyB)==""){
             SetGrant(EnergyA,"Fire");
             SetGrant(EnergyB,"Cold");
@@ -117,7 +121,16 @@ public sealed partial class Progression
             int i=Array.IndexOf(Arcana,key);
             if(!SetGrant(key,i>=0?prior[i]:WizardPick(key))){
                 var options=GrantOptions(key);
-                if(options.Length>0)SetGrant(key,options[0]);
+                if(options.Length==0)continue;
+                string preferred=key switch{
+                    LandKey or VestigeKey=>options[(seed&int.MaxValue)%options.Length],
+                    "Magical Discoveries I"=>"fireball","Magical Discoveries II"=>"guiding",
+                    "Student of Arcana I"=>"bolt","Student of Arcana II"=>"frostRay",
+                    "Primal Lore"=>"starryWisp",TomeOne=>"detectMagic",TomeTwo=>"identify",
+                    "Tome cantrip I"=>"sacred","Tome cantrip II"=>"shockGrasp","Tome cantrip III"=>"frostRay",
+                    _=>null
+                };
+                SetGrant(key,options.Contains(preferred)?preferred:options[0]);
             }
         }
     }

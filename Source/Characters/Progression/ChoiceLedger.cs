@@ -253,6 +253,10 @@ public sealed partial class ClassWindow
                     if(spell){
                         var page=OriginComp.Pages[SpellLists.Index(v)];
                         title=page.name;description=page.detail;icon=page.icon;
+                    }else if(row.id is Progression.LandKey or Progression.VestigeKey){
+                        title=Progression.GroupLabel(row.id,v);
+                        description=Progression.GroupDetail(row.id,v);
+                        icon=FeatureArt.Book;
                     }else if(row.id is Progression.AdeptKey or Progression.EnergyA or Progression.EnergyB){
                         bool adept=row.id==Progression.AdeptKey;
                         icon=FeatureArt.FeatIcon(adept?"Elemental Adept":"Boon of Energy Resistance");

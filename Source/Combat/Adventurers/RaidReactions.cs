@@ -10,7 +10,7 @@ public sealed partial class OriginComp
     // Re-evaluate the hostile policy at the trigger. A captive or recruit
     // must never inherit NPC settings in their saved player automation.
     bool RaidReactionAvailable(string id)=>HostileAdventurer && reactionUntil<=PowerTick &&
-        Array.IndexOf(RaidKit(build.ClassAt(1)),id)>=0 && EnemySpellAllowed(id) &&
+        Array.IndexOf(ActiveRaidKit,id)>=0 && EnemySpellAllowed(id) &&
         SpellReady && Caster.CurJobDef!=JobDefOf.Flee && !Controlled(Condition.Fleeing);
 
     bool RaidShieldTrigger(DamageInfo hit){

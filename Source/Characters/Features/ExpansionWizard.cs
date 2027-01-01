@@ -11,10 +11,7 @@ namespace RimDND;
 public sealed partial class OriginComp
 {
     bool School(string sub,int level=3)=>PathIs(C.Wizard,level,sub);
-    string SavantSchool=>build?.Subclass(C.Wizard) switch{
-        "Conjurer"=>"Conjuration","Enchanter"=>"Enchantment","Necromancer"=>"Necromancy",
-        "Transmuter"=>"Transmutation",var sub=>sub
-    };
+    string SavantSchool=>Progression.SchoolOf(build?.Subclass(C.Wizard));
 
     int songUntil,weaveUntil,stoneReady;
     bool splitSpirit=true,instinct=true,songDefense;
@@ -149,7 +146,7 @@ public sealed partial class OriginComp
     string WizardSchoolGift(string id,int rank,bool spend){
         string gift=id switch{
             "animate" when rank==3 && School("Necromancer",6)=>"Undead Thralls",
-            "alterSelf" when rank==2 && School("Transmuter",6)=>"Mutable Form",
+            "alterSelf" when rank==2 && School("Transmuter",3)=>"Transmutation Savant",
             "poly" when rank==4 && School("Transmuter",10)=>"Shapechanger",
             _=>null};
         if(gift==null || Charges("xw"+id,1)==0)return null;

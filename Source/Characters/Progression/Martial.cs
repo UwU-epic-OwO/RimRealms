@@ -185,14 +185,14 @@ public static partial class ClassCatalog
         TypedSub(Ranger, "Beast Master", 11, "Bestial Fury", "Your companion recovers from melee attacks in half the usual time.");
         TypedSub(Ranger, "Beast Master", 15, "Share Spells", "Self-cast Cure Wounds, Healing Word, Heal and Death Ward also reach your companion in sight within 12 cells.");
 
-        TypedSub(Ranger, "Fey Wanderer", 3, "Fey Wanderer Spells", "Learn Misty Step at level 5, Summon Fey at 9 and Dimension Door at 13.");
+        TypedSub(Ranger, "Fey Wanderer", 3, "Fey Wanderer Spells", "Always prepare 5 spells as you advance, including Charm Person, Misty Step, Summon Fey. See the class timeline for each unlock.");
         TypedSub(Ranger, "Fey Wanderer", 3, "Dreadful Strikes", "Every 6 seconds, add 6 psychic damage to a weapon hit. This rises to 10 at Ranger 11.");
         Sub(Ranger, "Fey Wanderer", 3, "Otherworldly Glamour", "Make a stronger social impression.", "SocialImpact", 20);
         TypedSub(Ranger, "Fey Wanderer", 7, "Beguiling Twist", "When a visible creature within 12 cells saves against fear or charm, spend your reaction to frighten a different foe for 3 seconds. Wisdom negates. Toggle in Martial.");
         TypedSub(Ranger, "Fey Wanderer", 11, "Fey Reinforcements", "Cast a prepared Summon Fey once every 24 colony hours without spending a slot.");
         TypedSub(Ranger, "Fey Wanderer", 15, "Misty Wanderer", "Misty Step can bring one adjacent ally, including a downed ally.");
 
-        TypedSub(Ranger, "Gloom Stalker", 3, "Gloom Stalker Spells", "Learn Mirror Image at level 5 and Haste at 9.");
+        TypedSub(Ranger, "Gloom Stalker", 3, "Gloom Stalker Spells", "Always prepare 5 spells as you advance, including Disguise Self, Rope Trick, Fear. See the class timeline for each unlock.");
         TypedSub(Ranger, "Gloom Stalker", 3, "Dread Ambusher", "On your first weapon hit after a minute without striking, deal 10 extra damage if you are in darkness. The bonus rises to 20 at Ranger 11.");
         TypedSub(Ranger, "Gloom Stalker", 3, "Umbral Sight", "Ignore penalties from poor lighting.");
         TypedSub(Ranger, "Gloom Stalker", 7, "Iron Mind", "Gain proficiency in Wisdom saving throws. An existing proficiency applies only once.");
@@ -208,11 +208,11 @@ public static partial class ClassCatalog
 
         Subclasses(Paladin, "Oath of Devotion", "Oath of Glory", "Oath of the Ancients", "Oath of Vengeance", "Oath of the Noble Genies");
         foreach (string oath in new[] { "Oath of Devotion", "Oath of Glory", "Oath of the Ancients", "Oath of Vengeance" })
-            TypedSub(Paladin, oath, 3, "Oath Spells", "Your oath adds spells to the spellbook as your Paladin level rises.");
+            TypedSub(Paladin, oath, 3, "Oath Spells", "Your oath spells are always prepared at the Paladin levels shown in the class timeline. They do not count against your preparation limit.");
         MartialFeature(Paladin, 1, "Weapon Mastery", "Choose Slow, Topple, Push or Vex in the Martial tray. Any weapon can trigger your chosen effect once every 6 seconds. All classes share this mastery.");
         TypedSub(Paladin, "", 2, "Paladin's Smite", "Arm Smite for 30 seconds. Your next damaging melee weapon hit on a foe spends one rank 1 slot to deal 18 extra radiant damage, or 27 against Fiends and Undead.");
         MartialFeature(Paladin, 3, "Channel Divinity", "Spend a use to invoke your oath. Two uses, rising to three at level 11. Each returns after 6 colony hours.");
-        TypedSub(Paladin, "", 5, "Faithful Steed", "Once per colony day, call a spirit mount for free. With Giddy-Up, summon your Find Steed companion until dismissed or lost. Otherwise gain 35% movement speed and 50% carrying capacity for 24 hours.");
+        TypedSub(Paladin, "", 5, "Faithful Steed", "Always prepare Find Steed. Once per colony day, call a spirit mount for free. With Giddy-Up, summon your Find Steed companion until dismissed or lost. Otherwise gain 35% movement speed and 50% carrying capacity for 24 hours.");
         TypedSub(Paladin, "", 6, "Aura of Protection", "While awake and ready, you and allies within 6 cells gain your Charisma modifier on saves (at least +1) and take 10% less attack damage. Only the strongest copy applies.");
         MartialFeature(Paladin, 9, "Abjure Foes", "Spend Channel Divinity to frighten visible foes within 8 cells for 5 seconds. Affect up to your Charisma modifier, minimum one. Wisdom negates.");
         TypedSub(Paladin, "", 10, "Aura of Courage", "You and allies in your aura resist fear automatically and gain 15% pain shock tolerance.");

@@ -211,8 +211,10 @@ public sealed partial class ClassWindow
                 _=>"Aura of Protection"},reaction);
             if(c==PathClass.Fighter && n==2)Choice(Gift.Surge);
             int tier=SpellTier(c,sub,n);
-            var spells=OriginComp.Pages.Where((page,index)=>SpellLists.Required(c,sub,index)==n && (c!=PathClass.Warlock || page.rank<=5)).ToArray();
-            foreach(var group in spells.GroupBy(p=>p.rank==0 || SpellLists.Always(c,sub,n,p.id)))
+            var grants=Build.Subclass(c)==sub?Build:null;
+            var spells=OriginComp.Pages.Where((page,index)=>(c!=PathClass.Warlock || page.rank<=5) &&
+                (SpellLists.GiftLevel(c,sub,page.id,grants)==n || SpellLists.Required(c,sub,index,grants)==n)).ToArray();
+            foreach(var group in spells.GroupBy(p=>SpellLists.Always(c,sub,n,p.id,grants)))
                 Add(group.First().icon,group.Key?"Always ready":"Spellbook",string.Join(", ",group.Select(p=>DisplayText.Get(p.name)))+
                     "\n"+DisplayText.Get(group.Key?"No preparation cost.":"Choose your prepared spells in the spellbook."));
             if(c==PathClass.Wizard && n==2)Choice(Gift.Recovery);

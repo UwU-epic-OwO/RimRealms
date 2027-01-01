@@ -262,3 +262,8 @@ Draw map targeting previews from onUpdateAction. A breath uses the mouse directi
 - Put a tame muffalo between a mounted dragon and a pirate. Automatic breath must hold without spending recovery. Aim manually through both, check the red warning, both injuries, rider safety and cooldown. Move the next positive control to a clear lane. A previous rider or a wandering animal can block the next attack.
 - Inspect resolved tool labels after Chinese loading, including inherited tools on elemental skywyrms and the spirit wolf. Identical relative paths in two load folders let the later file hide the first. Run Modules.ps1 and the animal practice probe.
 - Load a ledger with no travel choice, then save a deliberate caravan choice and reload. Missing false on a 0.6.2 active caravan must preserve its route. Read the quest stage before choosing the fallback and write explicit false even while idle.
+
+### Class spell access and preparation
+
+- Compare a Cleric’s Bless at levels 1 and 3 with Life selected. Check the ordinary and always-ready events separately. Run -rrimpacts, swap Land terrain, reload the saved choices and check that a Wizard school copy still needs preparation. Retrain Lore at level 17 with Meteor Swarm and replay the whole build.
+- Run -rimdndclass -rrraids. A Life healer with both Cure Wounds and Healing Word must still reach a wounded ally two cells away. Check a gifted area spell against a cluster, then ban it during warmup. In -rrspellcards inspect the actual Land and Lore panels in both languages. A recruitment window closes immediately on a pawn without rebuild permission, so use the planning editor for these screenshots.

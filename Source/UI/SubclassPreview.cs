@@ -48,15 +48,20 @@ public sealed partial class ClassWindow
                 var groups=new SortedDictionary<int,List<string>>();
                 for(int i=0;i<OriginComp.Pages.Length;i++){
                     var spell=OriginComp.Pages[i];
-                    int rank=SpellLists.Required(c,sub,i);
+                    int gift=SpellLists.GiftLevel(c,sub,spell.id);
+                    int rank=gift>0?gift:SpellLists.Required(c,sub,i);
                     if(rank<=0 || c==PathClass.Warlock && spell.rank>5)continue;
-                    bool free=spell.rank==0 || SpellLists.Always(c,sub,rank,spell.id);
+                    bool free=gift>0;
                     int normal=SpellLists.Required(c,"",i);
-                    if(normal==rank && (!free || spell.rank==0 || SpellLists.Always(c,"",rank,spell.id)))continue;
+                    if(normal==rank && (!free || SpellLists.Always(c,"",rank,spell.id)))continue;
                     int key=rank*2+(free?0:1);
                     if(!groups.TryGetValue(key,out var names))groups[key]=names=new();
                     names.Add(DisplayText.Get(spell.name));
                 }
+                string choiceKey=c==PathClass.Druid && sub=="Land"?Progression.LandKey:
+                    c==PathClass.Warlock && sub=="Vestige"?Progression.VestigeKey:null;
+                if(choiceKey!=null)foreach(string value in new Progression().GrantOptions(choiceKey))
+                    Add(3,FeatureArt.Book,Progression.GroupLabel(choiceKey,value),Progression.GroupDetail(choiceKey,value));
                 foreach(var group in groups)
                     Add(group.Key/2,FeatureArt.Book,group.Key%2==0?"Always ready":"Spellbook",string.Join(" · ",group.Value));
             }

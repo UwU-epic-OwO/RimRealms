@@ -4,12 +4,12 @@
   <RRText_CasterFinish2>When you grant Bardic Inspiration, you and your partner take 12% less time to aim for its duration.</RRText_CasterFinish2>
   <RRText_CasterFinish3>Spend a reaction and a Bardic Inspiration die to improve your own failed save if the die could cover the difference.</RRText_CasterFinish3>
   <RRText_CasterFinish4>Bless yourself or one ally in sight within 10 cells for one colony hour. The blessing grants 20% more hunting stealth and 20% less chance to spring traps. Choosing a new target ends the previous blessing.</RRText_CasterFinish4>
-  <RRText_CasterFinish5>Choose a rank 1 ritual in the Martial tray while undrafted. It stays prepared without counting against your limit. Use the spell tray to cast it.</RRText_CasterFinish5>
+  <RRText_CasterFinish5>Choose three cantrips and two rank 1 rituals. All five stay prepared for free. While undrafted, use Martial to replace the first ritual.</RRText_CasterFinish5>
   <RRText_CasterFinish6>Find Familiar is always prepared. Cast the ritual to call a spirit cat that improves your sight while nearby.</RRText_CasterFinish6>
   <RRText_CasterFinish7>Bind your equipped weapon. If dropped on this map, recall it beside you. Held, reserved or burning weapons cannot return.</RRText_CasterFinish7>
   <RRText_CasterFinish8>While drafted, leap up to 8 cells across open ground. Roofs and walls block the jump. Shares a 6-second cooldown with other leaps.</RRText_CasterFinish8>
   <RRText_CasterFinish9>Link to an ally in sight within 10 cells. For 30 seconds, reveal hidden creatures within 16 cells of the ally every 6 seconds, even if the ally moves out of your sight.</RRText_CasterFinish9>
-  <RRText_CasterFinish10>Choose a second ritual up to rank 3 while undrafted. Both rituals remain prepared without counting against your limit.</RRText_CasterFinish10>
+  <RRText_CasterFinish10>While undrafted, choose an additional ritual of rank 1–3 in Martial. It stays prepared for free.</RRText_CasterFinish10>
   <RRText_CasterFinish11>Every 6 seconds, a damaging melee hit with your bound weapon deals 6 extra necrotic damage and heals fresh injuries equal to your Charisma modifier, at least 1.</RRText_CasterFinish11>
   <RRText_CasterDraft>Draft first</RRText_CasterDraft>
 </LanguageData>
