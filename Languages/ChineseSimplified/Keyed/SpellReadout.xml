@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_CastOutput>{0}环   ·   {1}</RR_CastOutput>
+  <RR_CastBase>基础效果（{0}环）</RR_CastBase>
+  <RR_CastHits>{0}次 × {1}点伤害</RR_CastHits>
+  <RR_CastFork>每个目标{0}点伤害，至多波及{1}个次要目标</RR_CastFork>
+  <RR_CastToxin>毒素累积{0}%</RR_CastToxin>
+  <RR_CastStructure>对建筑造成{0}点伤害</RR_CastStructure>
+  <RR_CastReach>敌人在{0} / {1} / {2}格内。</RR_CastReach>
+  <RR_StormReturn>对12格内的攻击者造成{0}点雷鸣伤害。</RR_StormReturn>
+  <RR_BranchCommit>选择{0}   ·   永久生效</RR_BranchCommit>
+  <RR_InnateLevel>{0}级   ·   {1}</RR_InnateLevel>
+  <RR_InnateFree>每个有环法术每24个游戏小时可免费施放一次。</RR_InnateFree>
+  <RR_InnateForest>每天可免费施放「动物交谈」的次数等于熟练加值。</RR_InnateForest>
+  <RR_BranchCloud>云巨人血统</RR_BranchCloud>
+  <RR_BranchFire>火巨人血统</RR_BranchFire>
+  <RR_BranchFrost>霜巨人血统</RR_BranchFrost>
+  <RR_BranchHill>丘陵巨人血统</RR_BranchHill>
+  <RR_BranchStone>石巨人血统</RR_BranchStone>
+  <RR_BranchStorm>风暴巨人血统</RR_BranchStorm>
+  <RR_BranchRed>红龙血脉</RR_BranchRed>
+  <RR_BranchBlue>蓝龙血脉</RR_BranchBlue>
+  <RR_BranchWhite>白龙血脉</RR_BranchWhite>
+  <RR_BranchGreen>绿龙血脉</RR_BranchGreen>
+  <RR_BranchBlack>黑龙血脉</RR_BranchBlack>
+  <RR_BranchGold>金龙血脉</RR_BranchGold>
+  <RR_BranchSilver>银龙血脉</RR_BranchSilver>
+  <RR_BranchBronze>青铜龙血脉</RR_BranchBronze>
+  <RR_BranchCopper>赤铜龙血脉</RR_BranchCopper>
+  <RR_BranchBrass>黄铜龙血脉</RR_BranchBrass>
+  <RR_BranchHigh>高等精灵</RR_BranchHigh>
+  <RR_BranchWood>木精灵</RR_BranchWood>
+  <RR_BranchDrow>卓尔精灵</RR_BranchDrow>
+  <RR_BranchForest>森林侏儒</RR_BranchForest>
+  <RR_BranchRock>岩侏儒</RR_BranchRock>
+  <RR_BranchInfernal>炼狱血脉</RR_BranchInfernal>
+  <RR_BranchAbyssal>深渊血脉</RR_BranchAbyssal>
+  <RR_BranchChthonic>冥府血脉</RR_BranchChthonic>
+  <RR_CastSplash>次要目标{0}点伤害</RR_CastSplash>
+  <RR_CastRider>瞬间生效 · 附加效果持续{0}秒</RR_CastRider>
+  <RR_CastRadius>{0}   ·   半径{1}格</RR_CastRadius>
+  <RR_InnateStatus>天生 {0}/{1} · 始终准备</RR_InnateStatus>
+  <RR_InnateCost>天生 {0}/{1}</RR_InnateCost>
+  <RR_RevelationName>天界启示 · {0}</RR_RevelationName>
+  <RR_CastPulse>每次生效造成{0}点伤害</RR_CastPulse>
+  <RR_CastNow>当前施放</RR_CastNow>
+  <RR_GiantAuto>目标生命值至少为80% / 至少为50% / 任意生命值时触发。</RR_GiantAuto>
+  <RR_HandsAuto>自身或相邻盟友的生命值不高于40% / 60% / 80%时治疗。</RR_HandsAuto>
+</LanguageData>

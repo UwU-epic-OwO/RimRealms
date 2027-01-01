@@ -63,6 +63,9 @@ public sealed partial class OriginComp
     }
     int SacredPower=>Math.Max(1,12*(Build.Level>=17?4:Build.Level>=11?3:Build.Level>=5?2:1)
         +SpellCastingMod("sacred"));
+    static int TargetRadius(string id)=>id switch{
+        _ when AreaPrayer(id)=>PrayerRadius(id),"lifePrayer"=>6,
+        _ when ControlSpell(id)=>ControlRadius(id),_ when BoonSpell(id)=>BoonRadius(id),_=>0};
     static int Radius(string id)=>id switch{"bless"=>5,"massWord" or "massCure"=>6,"holyAura"=>9,"massHeal"=>16,_=>0};
     static int Limit(string id)=>id switch{"bless"=>3,"massWord" or "massCure"=>6,_=>int.MaxValue};
     static DamageDef RadiantDamage=>DefDatabase<DamageDef>.GetNamed("Beam");
@@ -148,8 +151,7 @@ public sealed partial class OriginComp
                 GenDraw.DrawFieldEdges(SpellGeometry.Disc(Caster.Map,t.Cell,rule.Radius,
                     policy:CellPolicy.VisibleField,buffer:preview.Cells),UnityEngine.Color.yellow);
             }else if(t.IsValid){
-                int radius=id switch{_ when AreaPrayer(id)=>PrayerRadius(id),"lifePrayer"=>6,
-                    _ when ControlSpell(id)=>ControlRadius(id),_ when BoonSpell(id)=>BoonRadius(id),_=>0};
+                int radius=TargetRadius(id);
                 if(radius>0)GenDraw.DrawRadiusRing(t.Cell,radius,UnityEngine.Color.yellow,c=>FieldReaches(t.Cell,c,Caster.Map));
             }});
     }

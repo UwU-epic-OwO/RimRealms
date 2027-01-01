@@ -61,6 +61,7 @@ public sealed partial class OriginComp
     }
     bool RebukeReady=>rebukeTarget?.Spawned==true && rebukeTarget.Map==Caster.Map && rebukeEnd>PowerTick &&
         reactionUntil<=PowerTick && !rebukeTarget.Downed && rebukeTarget.HostileTo(Caster) && InSight(Caster,rebukeTarget,18);
+    static int RebukePower(int rank)=>22+(rank-1)*8;
     void HighMagic(string id,Pawn p,int rank){
         switch(id){
             case "wish":GrantWish();break;
@@ -69,7 +70,7 @@ public sealed partial class OriginComp
                 break;
             case "rebuke":
                 rebukeTarget=null;
-                int harm=22+(rank-1)*8;
+                int harm=RebukePower(rank);
                 int dealt=SaveDamage(p,Ability.DEX,harm,SpellSaved(id,p));
                 if(dealt>0)PrayerHit(p,id,DamageDefOf.Burn,dealt);
                 break;

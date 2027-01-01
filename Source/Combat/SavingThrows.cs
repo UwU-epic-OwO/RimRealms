@@ -219,9 +219,10 @@ public sealed partial class OriginComp
         Scribe_Values.Look(ref weakenSource,"rrWeakSource");
         Scribe_Values.Look(ref weakenName,"rrWeakName");
     }
+    int HoldTicks=>School("Enchanter",14)?2160:1440;
     void StartHold(Pawn p){
         EndConcentration();
-        holdEnd=PowerTick+(School("Enchanter",14)?2160:1440);
+        holdEnd=PowerTick+HoldTicks;
         holdDC=SpellDC("hold");
         void Attempt(Pawn target,ref Pawn bound,ref int next){
             if(target==null || SpellSaved("hold",target))return;

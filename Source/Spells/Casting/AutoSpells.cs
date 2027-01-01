@@ -35,18 +35,12 @@ public sealed partial class OriginComp
     string OffensePolicy(string id)
     {
         if(AutoArea(id))return AreaPolicy(id);
-        if(id=="sacred")return SpellPolicy;
-        if(ControlSpell(id)){
-            float reach=Math.Min(ManualRange(id),24f);
-            return (id=="blindness"?"RR_AutoBlind":"RR_AutoControl").Translate(
-                Math.Min(8f,reach),Math.Min(16f,reach),ManualRange(id)).ToString();
-        }
-        string range=ManualRange(id) switch {
-            1.5f=>"Adjacent hostile only.",
-            18f=>"Hostile within 8 / 16 / 18 cells.",
-            36f=>"Hostile within 8 / 16 / 36 cells.",
-            _=>"Hostile within 8 / 16 / 24 cells."
-        };
+        if(id=="sacred")return BasicPolicy(ManualRange(id));
+        float reach=ManualRange(id);
+        string key=!ControlSpell(id)?"RR_CastReach":id=="blindness"?"RR_AutoBlind":"RR_AutoControl";
+        string range=key.Translate(Math.Min(8f,reach),Math.Min(16f,reach),reach);
+        if(ControlSpell(id))return range;
+        if(reach<=1.5f)range="Adjacent hostile only.";
         return range+" "+(id switch {
             "hold"=>"Unstunned humanoid. Keeps existing concentration.",
             "silence"=>"Only against verbal casting while free to concentrate and outside the sphere.",

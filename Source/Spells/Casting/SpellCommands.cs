@@ -155,7 +155,7 @@ public sealed partial class OriginComp
         if(spellOrder!=null)OrderedCantrip(enemy);
     }
 
-    string SpellPolicy=>FeatOn("Spell Sniper")?"Hostile or ordered wildlife within 8 / 16 / 36 cells. Stand still.":"Hostile or ordered wildlife within 8 / 16 / 24 cells. Stand still.";
+    static string BasicPolicy(float reach)=>reach>24?"Hostile or ordered wildlife within 8 / 16 / 36 cells. Stand still.":"Hostile or ordered wildlife within 8 / 16 / 24 cells. Stand still.";
     CombatAction SpellCommand(string id,string name,int icon,int rank,string detail)
     {
         bool buff = id is "haste" or "armor";
@@ -167,7 +167,7 @@ public sealed partial class OriginComp
             Disabled=CastProblem(id,rank),
             Description=DisplayText.Get(detail)+" "+RepeatText(id,rank)+" "+range,
             Policy=buff?WardPolicy(id):
-                SpellPolicy+" Can cast during weapon recovery. Avoids nearby allies.",
+                BasicPolicy(ManualRange(id))+" Can cast during weapon recovery. Avoids nearby allies.",
             Use=()=>AimSpell(id,rank)
         };
     }

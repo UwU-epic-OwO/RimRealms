@@ -16,7 +16,7 @@ public sealed partial class OriginComp
             int rank=i;
             if(!OfferRank(id,rank))continue;
             string reason=CastProblem(id,rank);
-            choices.Add(new FloatMenuOption(DisplayText.Get($"Rank {rank}   ·   "+(reason??CastCost(id,rank))),reason==null?()=>AimPrayer(id,rank):null));
+            choices.Add(new FloatMenuOption(DisplayText.Get(RankLabel(id,rank)+"   ·   "+(reason??CastCost(id,rank))),reason==null?()=>AimPrayer(id,rank):null));
         }
         if(choices.Count>0)Find.WindowStack.Add(ChoiceMenu.Create(choices,Pages[DivineIndex(id)].name));
     }

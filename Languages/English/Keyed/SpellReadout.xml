@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RR_CastOutput>Rank {0}   ·   {1}</RR_CastOutput>
+  <RR_CastBase>Base effect (rank {0})</RR_CastBase>
+  <RR_CastHits>{0} hits × {1} damage</RR_CastHits>
+  <RR_CastFork>{0} damage each, up to {1} secondary targets</RR_CastFork>
+  <RR_CastToxin>{0}% toxic buildup</RR_CastToxin>
+  <RR_CastStructure>{0} damage to structures</RR_CastStructure>
+  <RR_CastReach>Hostile within {0} / {1} / {2} cells.</RR_CastReach>
+  <RR_StormReturn>Strike an attacker within 12 cells for {0} thunder damage.</RR_StormReturn>
+  <RR_BranchCommit>Commit to {0}   ·   Permanent</RR_BranchCommit>
+  <RR_InnateLevel>Level {0}   ·   {1}</RR_InnateLevel>
+  <RR_InnateFree>One free cast of each ranked spell every 24 colony hours.</RR_InnateFree>
+  <RR_InnateForest>Free casts of Speak with Animals per day equal your proficiency bonus.</RR_InnateForest>
+  <RR_BranchCloud>Cloud Giant Ancestry</RR_BranchCloud>
+  <RR_BranchFire>Fire Giant Ancestry</RR_BranchFire>
+  <RR_BranchFrost>Frost Giant Ancestry</RR_BranchFrost>
+  <RR_BranchHill>Hill Giant Ancestry</RR_BranchHill>
+  <RR_BranchStone>Stone Giant Ancestry</RR_BranchStone>
+  <RR_BranchStorm>Storm Giant Ancestry</RR_BranchStorm>
+  <RR_BranchRed>Red Dragon Ancestry</RR_BranchRed>
+  <RR_BranchBlue>Blue Dragon Ancestry</RR_BranchBlue>
+  <RR_BranchWhite>White Dragon Ancestry</RR_BranchWhite>
+  <RR_BranchGreen>Green Dragon Ancestry</RR_BranchGreen>
+  <RR_BranchBlack>Black Dragon Ancestry</RR_BranchBlack>
+  <RR_BranchGold>Gold Dragon Ancestry</RR_BranchGold>
+  <RR_BranchSilver>Silver Dragon Ancestry</RR_BranchSilver>
+  <RR_BranchBronze>Bronze Dragon Ancestry</RR_BranchBronze>
+  <RR_BranchCopper>Copper Dragon Ancestry</RR_BranchCopper>
+  <RR_BranchBrass>Brass Dragon Ancestry</RR_BranchBrass>
+  <RR_BranchHigh>High Elf</RR_BranchHigh>
+  <RR_BranchWood>Wood Elf</RR_BranchWood>
+  <RR_BranchDrow>Drow</RR_BranchDrow>
+  <RR_BranchForest>Forest Gnome</RR_BranchForest>
+  <RR_BranchRock>Rock Gnome</RR_BranchRock>
+  <RR_BranchInfernal>Infernal Legacy</RR_BranchInfernal>
+  <RR_BranchAbyssal>Abyssal Legacy</RR_BranchAbyssal>
+  <RR_BranchChthonic>Chthonic Legacy</RR_BranchChthonic>
+  <RR_CastSplash>{0} secondary damage</RR_CastSplash>
+  <RR_CastRider>Instantaneous · secondary effect {0} seconds</RR_CastRider>
+  <RR_CastRadius>{0}   ·   {1}-cell radius</RR_CastRadius>
+  <RR_InnateStatus>Innate {0}/{1} · Always prepared</RR_InnateStatus>
+  <RR_InnateCost>Innate {0}/{1}</RR_InnateCost>
+  <RR_RevelationName>Celestial Revelation · {0}</RR_RevelationName>
+  <RR_CastPulse>{0} damage per pulse</RR_CastPulse>
+  <RR_CastNow>Current cast</RR_CastNow>
+  <RR_GiantAuto>Strike foes at 80% health or higher / 50% or higher / any health.</RR_GiantAuto>
+  <RR_HandsAuto>Heal yourself or an adjacent ally at or below 40% / 60% / 80% health.</RR_HandsAuto>
+</LanguageData>

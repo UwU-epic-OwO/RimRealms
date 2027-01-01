@@ -9,11 +9,30 @@ public sealed partial class OriginComp
 {
     // Convert each native-rank hit after applying slot growth. Rounding makes a
     // single fixed increment inaccurate for spells such as Cloud of Daggers.
+    int RankedPower(string id,int rank)=>id=="rebuke"?RebukePower(rank):id=="daggers"?DaggerDamage(rank):Blast(id)?BlastDamage(id,rank):StrikeAmount(id,rank);
+    string RankEffect(string id,int rank){
+        int raw=RankedPower(id,rank);
+        if(id=="sicknessRay")return "RR_CastToxin".Translate(raw);
+        int damage=SpellBalance.Damage(id,raw);
+        if(id=="chainLightning")return "RR_CastFork".Translate(damage,ChainTargets(rank));
+        int hits=StrikeCount(id,rank);
+        if(hits>1)return "RR_CastHits".Translate(hits,damage);
+        string result=(id=="daggers" || StrikeConcentration(id)?"RR_CastPulse":"RR_SpellDamage").Translate(damage);
+        if(id is "chromaticOrb" or "lightningArrow")result+="   ·   "+"RR_CastSplash".Translate(SpellBalance.Damage(id,SplashPower(raw)));
+        if(id is "shatter" or "disintegrate")result+="   ·   "+"RR_CastStructure".Translate(raw*(id=="shatter"?2:10));
+        return result;
+    }
+    bool Promoted(string id,int rank)=>(Blast(id) || id is "daggers" or "rebuke" || StrikeUpcast(id)) &&
+        PreviewSpellRank(id,rank)>Pages[DivineIndex(id)].rank;
+    string RankLabel(string id,int rank){
+        int actual=PreviewSpellRank(id,rank);
+        return "RR_CastOutput".Translate(actual,RankEffect(id,actual));
+    }
     string DamageByRank(string id){
         int first=Pages[DivineIndex(id)].rank;
         var values=new List<string>();
         for(int rank=first;rank<=9;rank++){
-            int raw=id=="daggers"?DaggerDamage(rank):Blast(id)?BlastDamage(id,rank):StrikeAmount(id,rank);
+            int raw=RankedPower(id,rank);
             values.Add(rank+" → "+SpellBalance.Damage(id,raw));
         }
         return "RR_SpellDamageRanks".Translate().ToString()+"\n"+string.Join("   ·   ",values);
@@ -37,7 +56,7 @@ public sealed partial class OriginComp
         "pws"=>"Up to 24 seconds",
         "meteorSwarm"=>$"{MeteorPattern.Sites[MeteorPattern.Sites.Length-1].Delay/60f:0.##} seconds",
         "truePoly"=>"24 colony hours", "shapechange" or "poly" or "alterSelf" or "mistForm"=>"1 colony hour",
-        "circle"=>"Until used or dismissed", "gate"=>"60 seconds", "hold"=>"24 seconds",
+        "circle"=>"Until used or dismissed", "gate"=>"60 seconds", "hold"=>$"{HoldTicks/60} seconds",
         "armor" or "deathWard"=>"6 colony hours",
         _ when IsSpirit(id)=> "24 colony hours",
         "earth" or "fey"=>"24 colony hours",
@@ -60,7 +79,7 @@ public sealed partial class OriginComp
         if(id=="scrying")return "RR_ScryMaps".Translate();
         if(id=="prismWall")return "RR_PrismRange".Translate();
         if(id=="conjureMinor")return "Self · 4-cell radius";
-        if(WeaponStrike(id))return "Self · next weapon hit";
+        if(WeaponStrike(id))return WithRadius("Self · next weapon hit",StrikeData.Info[id].radius);
         if(UtilitySelf(id))return UtilityData.Book[id].radius>0?$"Self · {UtilityData.Book[id].radius}-cell radius":"Self";
         if(IsSpirit(id) || id is "alterSelf" or "shapechange" or "shield" or "unseen" or "familiar" or "earth" or "fey" or "falseLife" or
             "mirror" or "food" or "spirits" or "blade" or "weapon")return "Self";
@@ -74,7 +93,11 @@ public sealed partial class OriginComp
         float reach=GroundSpell(id)?GroundRange(id):ManualRange(id);
         string range=reach>=600?"Local map":reach<2?"Touch":$"{reach} cells";
         var radius=AreaRule.For(id)?.Radius??FieldRadius(id);
-        return radius>0?range+$"   ·   {radius}-cell radius":range;
+        if(radius<=0)radius=StrikeSpell(id)?StrikeData.Info[id].radius:Math.Max(TargetRadius(id),Radius(id));
+        return WithRadius(range,radius);
+    }
+    static string WithRadius(string range,float radius){
+        return radius>0?"RR_CastRadius".Translate(DisplayText.Get(range),radius.ToString("0.##")).ToString():range;
     }
     internal string SpellProse(int index){
         var page=Pages[index];
@@ -105,7 +128,10 @@ public sealed partial class OriginComp
         string save=SaveAbility(id) is Ability a?$"\n{a} save   ·   DC {SpellDC(id)}   ·   {SaveRule(id)}":"";
         if(Blast(id))save+="\n"+(SculptsFire?"Sculpt Spells protects your faction from direct damage.":"Friendly fire · Check the highlighted area before casting.");
         if(id=="meteorSwarm")save+="\n"+"RR_MeteorPattern".Translate();
-        return SpellRange(id)+timing+(Ritual(id,rank)?"   ·   No slot":"")+"   ·   "+RepeatText(id,rank)+"\n"+SpellProse(i)+save;
+        string prose=SpellProse(i);
+        if(Promoted(id,rank))
+            prose=RankLabel(id,rank)+"\n"+"RR_CastBase".Translate(Pages[i].rank)+"\n"+prose;
+        return DisplayText.Get(SpellRange(id))+timing+(Ritual(id,rank)?"   ·   No slot":"")+"   ·   "+RepeatText(id,rank)+"\n"+prose+save;
     }
     internal IEnumerable<(string label,string value)> SpellFacts(int i){
         var page=Pages[i];
@@ -135,6 +161,7 @@ public sealed partial class OriginComp
             if(gift=="mastery")yield return ("Spell Mastery","Mastery · free");
             else yield return ("Signature Spells",Charges(gift,1)+"/1\n"+ChargeForecast(gift));
         }
+        if(Promoted(id,page.rank))yield return ("RR_CastNow".Translate().ToString(),RankLabel(id,page.rank));
         yield return ("Casting time",time);
         yield return ("Range",SpellRange(id));
         yield return ("Components",MentalCast(id)?"Mental · no voice or gesture":Components(id)+"   ·   "+(!NeedsVoice(id)?"25% Manipulation":NeedsHands(id)?"25% Talking and Manipulation":"25% Talking"));

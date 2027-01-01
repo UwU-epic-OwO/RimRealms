@@ -1,4 +1,6 @@
 using System;
+using System.Linq;
+using Verse;
 
 namespace RimDND;
 
@@ -15,59 +17,43 @@ public sealed partial class OriginComp
             if(CharmSpell(page.id) && (effect==page.name || effect==page.id || effect.StartsWith(page.name+" · ",StringComparison.Ordinal)))return true;
         return false;
     }
+    // One unlock list for both the branch preview and live spell eligibility.
+    static readonly (string family,string path,string id,int level)[] innate={
+        ("Aasimar",null,"light",1),
+        ("Elf","Wood","druidcraft",1),("Elf","Wood","longstrider",3),("Elf","Wood","passTrace",5),
+        ("Elf","Drow","dancingLights",1),("Elf","Drow","faerieFire",3),("Elf","Drow","darkness",5),
+        ("Elf","High","prestidigitation",1),("Elf","High","detectMagic",3),("Elf","High","misty",5),
+        ("Gnome","Rock","mending",1),("Gnome","Rock","prestidigitation",1),
+        ("Gnome","Forest","minorIllusion",1),("Gnome","Forest","animals",1),
+        ("Tiefling",null,"thaumaturgy",1),
+        ("Tiefling","Abyssal","poisonSpray",1),("Tiefling","Abyssal","sicknessRay",3),("Tiefling","Abyssal","hold",5),
+        ("Tiefling","Chthonic","chill",1),("Tiefling","Chthonic","falseLife",3),("Tiefling","Chthonic","enfeeble",5),
+        ("Tiefling","Infernal","bolt",1),("Tiefling","Infernal","rebuke",3),("Tiefling","Infernal","darkness",5)
+    };
+    static readonly System.Collections.Generic.Dictionary<string,(string family,string path,string id,int level)[]> innateBySpell=
+        innate.GroupBy(g=>g.id).ToDictionary(g=>g.Key,g=>g.ToArray());
     internal static string LineageMagicDescription(string name,string lineage){
-        string words=(name,lineage) switch{
-            ("Elf","Wood")=>"Druidcraft · 3 Longstrider · 5 Pass without Trace",
-            ("Elf","Drow")=>"Dancing Lights · 3 Faerie Fire · 5 Darkness",
-            ("Elf",_)=>"Prestidigitation · 3 Detect Magic · 5 Misty Step",
-            ("Gnome","Rock")=>"Mending and Prestidigitation",
-            ("Gnome",_)=>"Minor Illusion and Speak with Animals",
-            ("Tiefling","Abyssal")=>"Poison Spray · 3 Ray of Sickness · 5 Hold Person",
-            ("Tiefling","Chthonic")=>"Chill Touch · 3 False Life · 5 Ray of Enfeeblement",
-            ("Tiefling",_)=>"Fire Bolt · 3 Hellish Rebuke · 5 Darkness",
-            _=>null
-        };
-        if(words==null)return "";
         string passive=name switch{
             "Elf"=>"Advantage against charms. Magical sleep cannot affect you.",
             "Gnome"=>"Advantage on Intelligence, Wisdom and Charisma saves.",
-            _=>"You also know Thaumaturgy."
+            _=>""
         };
-        return passive+"\n"+words+".\n"+(name=="Gnome"?
-            lineage=="Rock"?"Both cantrips are always prepared.":"Speak with Animals has one free cast per proficiency point each day.":
-            "Numbers mark character levels. Each ranked spell grants one free cast every 24 hours.");
+        var grants=innate.Where(g=>g.family==name && (g.path==null || g.path==lineage))
+            .GroupBy(g=>g.level).Select(group=>"RR_InnateLevel".Translate(group.Key,
+                string.Join(" · ",group.Select(g=>DisplayText.Get(Pages[SpellLists.Index(g.id)].name)))).ToString());
+        string uses=name!="Gnome"?"RR_InnateFree".Translate().ToString():lineage=="Rock"?
+            DisplayText.Get("Both cantrips are always prepared."):"RR_InnateForest".Translate().ToString();
+        return (passive==""?"":DisplayText.Get(passive)+"\n")+string.Join("\n",grants)+"\n"+uses;
     }
-
-    // Per-ID dispatch keeps repeated spellbook and tray scans cheap.
     string LineageSource(string id,out int level){
         level=1;
-        string name,choice;
-        switch(id){
-            case "light":return HasHeritage("Aasimar")?"Aasimar":null;
-            case "dancingLights": case "faerieFire":name="Elf";choice="Drow";break;
-            case "druidcraft":case "longstrider":case "passTrace":name="Elf";choice="Wood";break;
-            case "detectMagic":case "misty":name="Elf";choice="High";break;
-            case "prestidigitation":
-                if(HasHeritage("Gnome") && Lineage("Gnome")=="Rock")return "Gnome";
-                name="Elf";choice="High";break;
-            case "mending":name="Gnome";choice="Rock";break;
-            case "minorIllusion":case "animals":name="Gnome";choice="Forest";break;
-            case "thaumaturgy":return HasHeritage("Tiefling")?"Tiefling":null;
-            case "darkness":
-                if(HasHeritage("Elf") && Lineage("Elf")=="Drow"){level=5;return "Elf";}
-                goto case "bolt";
-            case "bolt":case "rebuke":name="Tiefling";choice="Infernal";break;
-            case "poisonSpray":case "sicknessRay":case "hold":name="Tiefling";choice="Abyssal";break;
-            case "chill":case "falseLife":case "enfeeble":name="Tiefling";choice="Chthonic";break;
-            default:return null;
-        }
-        if(!HasHeritage(name) || Lineage(name)!=choice)return null;
-        level=id switch{
-            "detectMagic" or "longstrider" or "faerieFire" or "rebuke" or "sicknessRay" or "falseLife"=>3,
-            "misty" or "passTrace" or "darkness" or "enfeeble" or "hold"=>5,
-            _=>1
-        };
-        return name;
+        if(id!=null && innateBySpell.TryGetValue(id,out var sources))
+            foreach(var g in sources)
+                if(HasHeritage(g.family) && (g.path==null || Lineage(g.family)==g.path)){
+                    level=g.level;
+                    return g.family;
+                }
+        return null;
     }
     internal bool LineageSpell(string id)=>LineageSource(id,out int need)!=null && Math.Max(1,build?.Level??0)>=need;
     int HeritageCastingMod=>Math.Max(SaveMod(Ability.INT),Math.Max(SaveMod(Ability.WIS),SaveMod(Ability.CHA)));
@@ -77,12 +63,12 @@ public sealed partial class OriginComp
         string key="ancestry."+id;
         int max=LineageLimit(id),left=Charges(key,max);
         if(left<=0 || spend && !SpendCharge(key,max))return null;
-        return "Innate "+left+"/"+max;
+        return "RR_InnateCost".Translate(left,max);
     }
     internal string LineageStatus(string id,int rank){
         if(rank==0)return "Innate · Always prepared";
         string key="ancestry."+id;
         int max=LineageLimit(id);
-        return "Innate "+Charges(key,max)+"/"+max+" · Always prepared";
+        return "RR_InnateStatus".Translate(Charges(key,max),max);
     }
 }

@@ -386,7 +386,7 @@ internal sealed class CombatTray : Window
                 }
                 else Label(new(x,y+38,w,21),action.Disabled??policy,ready?Style.Muted:Warning);
                 if(hover){
-                    string tip=action.Name+"   ·   "+action.Count+"\n"+action.Description+
+                    string tip=DisplayText.Get(action.Name)+"   ·   "+DisplayText.Get(action.Count)+"\n"+DisplayText.Get(action.Description)+
                         (ready?"":"\n\n"+action.Disabled)+"\n\n"+DisplayText.Get("Automation   ·")+" "+policy+
                         (action.CanAuto?"\nRight-click to configure.":"");
                     if(meta){
@@ -396,7 +396,7 @@ internal sealed class CombatTray : Window
                     }
                     if(summon)tip+="\n"+owner.BondHint(action.Id);
                     if(action.Description?.Contains("h per use")==true)tip+="\n"+OriginComp.RecoveryText;
-                    if(action.Toggle)tip=action.Name+"   ·   "+action.Count+"\n"+action.Description+"\nClick to toggle."+(action.Kind==TrayKind.Reactions || action.Id=="xwSplit"?" Pauses with personal Auto outside Delegate.":" Independent of Auto pause.");
+                    if(action.Toggle)tip=DisplayText.Get(action.Name)+"   ·   "+DisplayText.Get(action.Count)+"\n"+DisplayText.Get(action.Description)+"\nClick to toggle."+(action.Kind==TrayKind.Reactions || action.Id=="xwSplit"?" Pauses with personal Auto outside Delegate.":" Independent of Auto pause.");
                     if(owner.AutoHint(action) is string reason)tip+="\n"+reason;
                     TooltipHandler.TipRegion(r,DisplayText.Get(tip));
                 }
@@ -522,7 +522,7 @@ internal sealed class CombatTray : Window
             Label(area,reason,Gold);
             TooltipHandler.TipRegion(area,DisplayText.Get(reason));
         }
-        TooltipHandler.TipRegion(hint,policy);
+        if(Mouse.IsOver(hint))TooltipHandler.TipRegion(hint,DisplayText.Get(a.Description)+"\n\n"+policy);
     }
 }
 

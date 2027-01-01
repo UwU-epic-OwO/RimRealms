@@ -1739,7 +1739,6 @@
   <RRText_Hauling_10d6d9363>Hauling</RRText_Hauling_10d6d9363>
   <RRText_Heal_c16601519>Heal</RRText_Heal_c16601519>
   <RRText_Heal_4_injury_points_b9ebfe89b>Heal 4 injury points every second and reduce melee recovery time by 40%.</RRText_Heal_4_injury_points_b9ebfe89b>
-  <RRText_Heal_a_nearby_ally_082276cd7>Heal a nearby ally or yourself below 40 / 60 / 80% health.</RRText_Heal_a_nearby_ally_082276cd7>
   <RRText_Heal_an_eligible_injury_17065b631>Heal an eligible injury of at least 10 / 6 / 3 severity. Prioritize the worst wound.</RRText_Heal_an_eligible_injury_17065b631>
   <RRText_Heal_at_or_below_0d2b51a63>Heal at or below 45 / 65 / 85% health.</RRText_Heal_at_or_below_0d2b51a63>
   <RRText_Heal_below_45_65_e2040d041>Heal below 45 / 65 / 85% health.</RRText_Heal_below_45_65_e2040d041>
@@ -2408,7 +2407,6 @@
   <RRText_Nothing_hidden_fd1cdd382>Nothing hidden</RRText_Nothing_hidden_fd1cdd382>
   <RRText_Nothing_to_repair_5db375ff0>Nothing to repair</RRText_Nothing_to_repair_5db375ff0>
   <RRText_Noxious_vapors_test_living_63feaddba>Noxious vapors test living creatures every 2 seconds. Those that fail lose 1 second to retching. Creatures immune to poison are unaffected.</RRText_Noxious_vapors_test_living_63feaddba>
-  <RRText_Numbers_mark_character_levels_e5e1ed0ed>Numbers mark character levels. Each ranked spell grants one free cast every 24 hours.</RRText_Numbers_mark_character_levels_e5e1ed0ed>
   <RRText_Nurturing_a31e961fc>Nurturing</RRText_Nurturing_a31e961fc>
   <RRText_Oath_Spells_ede674633>Oath Spells</RRText_Oath_Spells_ede674633>
   <RRText_Oath_of_Devotion_0347553b0>Oath of Devotion</RRText_Oath_of_Devotion_0347553b0>
@@ -3256,7 +3254,6 @@
   <RRText_Spare_the_Dying_38fa322e2>Spare the Dying</RRText_Spare_the_Dying_38fa322e2>
   <RRText_Speak_a_word_of_6b770d330>Speak a word of authority to a humanlike foe. Halt stuns for 3 seconds. Drop also makes the foe release an eligible weapon. Kneel forces the foe prone instead.</RRText_Speak_a_word_of_6b770d330>
   <RRText_Speak_with_Animals_dc89d952b>Speak with Animals</RRText_Speak_with_Animals_dc89d952b>
-  <RRText_Speak_with_Animals_has_4022eef08>Speak with Animals has one free cast per proficiency point each day.</RRText_Speak_with_Animals_has_4022eef08>
   <RRText_Speak_with_Dead_8e5d873b0>Speak with Dead</RRText_Speak_with_Dead_8e5d873b0>
   <RRText_Speak_with_Plants_838edfece>Speak with Plants</RRText_Speak_with_Plants_838edfece>
   <RRText_Species_83a723882>Species</RRText_Species_83a723882>
@@ -3389,9 +3386,7 @@
   <RRText_Strengthen_suppression_0_1_75a750b03>Strengthen suppression · {0} → {1}</RRText_Strengthen_suppression_0_1_75a750b03>
   <RRText_Stretch_provisions_on_caravans_15c0d8646>Stretch provisions on caravans and reduce the risk of food poisoning in the kitchen.</RRText_Stretch_provisions_on_caravans_15c0d8646>
   <RRText_Stride_of_the_Elements_331354e3a>Stride of the Elements</RRText_Stride_of_the_Elements_331354e3a>
-  <RRText_Strike_an_attacker_within_11dbd717e>Strike an attacker within 12 cells for 20 thunder damage.</RRText_Strike_an_attacker_within_11dbd717e>
   <RRText_Strike_an_engaged_foe_b166eec81>Strike an engaged foe when the burst catches at least 3 / 2 / 1 enemies.</RRText_Strike_an_engaged_foe_b166eec81>
-  <RRText_Strike_enemies_above_80_ac1575c2d>Strike enemies above 80% health / above 50% / at any health.</RRText_Strike_enemies_above_80_ac1575c2d>
   <RRText_Strike_faster_and_harder_9b36de984>Strike faster and harder with any melee weapon.</RRText_Strike_faster_and_harder_9b36de984>
   <RRText_Strike_harder_and_fire_a5b429d4c>Strike harder and fire successive bursts sooner.</RRText_Strike_harder_and_fire_a5b429d4c>
   <RRText_Strike_harder_and_recover_871968f29>Strike harder and recover from injuries sooner.</RRText_Strike_harder_and_recover_871968f29>

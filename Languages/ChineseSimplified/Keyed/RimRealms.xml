@@ -1200,7 +1200,7 @@
   <RRText_Downed_c31c1796d>倒地</RRText_Downed_c31c1796d>
   <RRText_Downed_or_critical_also_3db3f4f9b>倒地或危重 / 还包括流血或低于70% / 任意符合条件的伤势。已征召的盟友与平民符合条件。</RRText_Downed_or_critical_also_3db3f4f9b>
   <RRText_Draconic_20c0322dd>龙族血脉</RRText_Draconic_20c0322dd>
-  <RRText_Draconic_Flight_bfa8a10a3>龙族飞行</RRText_Draconic_Flight_bfa8a10a3>
+  <RRText_Draconic_Flight_bfa8a10a3>龙翼飞行</RRText_Draconic_Flight_bfa8a10a3>
   <RRText_Draconic_Resilience_afe344c52>龙族韧性</RRText_Draconic_Resilience_afe344c52>
   <RRText_Draconic_Spells_82d362fc2>龙族法术</RRText_Draconic_Spells_82d362fc2>
   <RRText_Draconic_scales_reduce_damage_288269949>龙鳞提供相当于护甲皮肤腺体70%的防护。魅力调整值每高于0一点，额外提高10个百分点，最高140%。与其他护甲取较高值。</RRText_Draconic_scales_reduce_damage_288269949>
@@ -1738,7 +1738,6 @@
   <RRText_Hauling_10d6d9363>搬运</RRText_Hauling_10d6d9363>
   <RRText_Heal_c16601519>医疗术</RRText_Heal_c16601519>
   <RRText_Heal_4_injury_points_b9ebfe89b>每秒治疗4点伤势，近战恢复时间缩短40%。</RRText_Heal_4_injury_points_b9ebfe89b>
-  <RRText_Heal_a_nearby_ally_082276cd7>治疗生命值低于40 / 60 / 80%的附近盟友或你自己。</RRText_Heal_a_nearby_ally_082276cd7>
   <RRText_Heal_an_eligible_injury_17065b631>治疗严重度至少为10 / 6 / 3的符合条件的伤势。优先处理最严重的伤口。</RRText_Heal_an_eligible_injury_17065b631>
   <RRText_Heal_at_or_below_0d2b51a63>生命值等于或低于 45 / 65 / 85% 时治疗。</RRText_Heal_at_or_below_0d2b51a63>
   <RRText_Heal_below_45_65_e2040d041>生命值低于45 / 65 / 85%时治疗。</RRText_Heal_below_45_65_e2040d041>
@@ -2407,7 +2406,6 @@
   <RRText_Nothing_hidden_fd1cdd382>没有隐藏事物</RRText_Nothing_hidden_fd1cdd382>
   <RRText_Nothing_to_repair_5db375ff0>无需修复</RRText_Nothing_to_repair_5db375ff0>
   <RRText_Noxious_vapors_test_living_63feaddba>有毒蒸气每2秒考验活体生物。失败者因干呕损失1秒。免疫毒素的生物不受影响。</RRText_Noxious_vapors_test_living_63feaddba>
-  <RRText_Numbers_mark_character_levels_e5e1ed0ed>数字表示角色等级。每个有环阶的法术每 24 小时可免费施放一次。</RRText_Numbers_mark_character_levels_e5e1ed0ed>
   <RRText_Nurturing_a31e961fc>慈爱</RRText_Nurturing_a31e961fc>
   <RRText_Oath_Spells_ede674633>誓言法术</RRText_Oath_Spells_ede674633>
   <RRText_Oath_of_Devotion_0347553b0>奉献之誓</RRText_Oath_of_Devotion_0347553b0>
@@ -3157,7 +3155,7 @@
   <RRText_Shared_6s_cooldown_with_179133244>与其他祈唤共享6秒冷却。</RRText_Shared_6s_cooldown_with_179133244>
   <RRText_Shared_joy_515b965cd>共享喜悦</RRText_Shared_joy_515b965cd>
   <RRText_Shared_slots_and_Arcana_713df218b>共享法术位与奥术在 24 个游戏小时后恢复。</RRText_Shared_slots_and_Arcana_713df218b>
-  <RRText_Shared_spells_count_once_83b06e48a>不同职业共有的法术只占用一个名额。戏法、天赋法术和始终准备的法术不占名额。</RRText_Shared_spells_count_once_83b06e48a>
+  <RRText_Shared_spells_count_once_83b06e48a>不同职业共有的法术只占用一个名额。戏法、天生法术和始终准备的法术不占名额。</RRText_Shared_spells_count_once_83b06e48a>
   <RRText_Shares_Channel_Divinity_with_7c0aa999a>与引导打击共享引导神力。</RRText_Shares_Channel_Divinity_with_7c0aa999a>
   <RRText_Sharp_cf3e9a41d>利器</RRText_Sharp_cf3e9a41d>
   <RRText_Sharpshooter_70ffefd6c>神射手</RRText_Sharpshooter_70ffefd6c>
@@ -3255,7 +3253,6 @@
   <RRText_Spare_the_Dying_38fa322e2>维生术</RRText_Spare_the_Dying_38fa322e2>
   <RRText_Speak_a_word_of_6b770d330>向一名类人敌人说出命令之词。喝止使其震慑3秒。丢弃还会迫使敌人放下符合条件的武器。下跪则改为迫使敌人倒地。</RRText_Speak_a_word_of_6b770d330>
   <RRText_Speak_with_Animals_dc89d952b>动物交谈</RRText_Speak_with_Animals_dc89d952b>
-  <RRText_Speak_with_Animals_has_4022eef08>动物交谈每天每点熟练项可免费施放一次。</RRText_Speak_with_Animals_has_4022eef08>
   <RRText_Speak_with_Dead_8e5d873b0>死者交谈</RRText_Speak_with_Dead_8e5d873b0>
   <RRText_Speak_with_Plants_838edfece>植物交谈</RRText_Speak_with_Plants_838edfece>
   <RRText_Species_83a723882>物种</RRText_Species_83a723882>
@@ -3388,9 +3385,7 @@
   <RRText_Strengthen_suppression_0_1_75a750b03>强化压制 · {0} → {1}</RRText_Strengthen_suppression_0_1_75a750b03>
   <RRText_Stretch_provisions_on_caravans_15c0d8646>延长商队口粮的维持时间，并降低厨房食物中毒的风险。</RRText_Stretch_provisions_on_caravans_15c0d8646>
   <RRText_Stride_of_the_Elements_331354e3a>元素疾步</RRText_Stride_of_the_Elements_331354e3a>
-  <RRText_Strike_an_attacker_within_11dbd717e>打击12格内的攻击者，造成20点雷鸣伤害。</RRText_Strike_an_attacker_within_11dbd717e>
   <RRText_Strike_an_engaged_foe_b166eec81>当爆发波及至少3 / 2 / 1名敌人时，打击一名交战中的敌人。</RRText_Strike_an_engaged_foe_b166eec81>
-  <RRText_Strike_enemies_above_80_ac1575c2d>打击生命值高于80% / 高于50% / 任意生命值的敌人。</RRText_Strike_enemies_above_80_ac1575c2d>
   <RRText_Strike_faster_and_harder_9b36de984>使用任何近战武器时，攻击更快、打击更重。</RRText_Strike_faster_and_harder_9b36de984>
   <RRText_Strike_harder_and_fire_a5b429d4c>打击更有力，连射衔接更快。</RRText_Strike_harder_and_fire_a5b429d4c>
   <RRText_Strike_harder_and_recover_871968f29>攻击更有力，伤势恢复更快。</RRText_Strike_harder_and_recover_871968f29>

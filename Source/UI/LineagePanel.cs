@@ -48,7 +48,10 @@ public sealed partial class AttributeTab
         "Tiefling"=>path=="Infernal"?FeatureArt.Fireball:path=="Abyssal"?FeatureArt.Ray:FeatureArt.Evocation,
         _=>path=="Forest"?FeatureArt.Recovery:FeatureArt.Style
     };
-    static string Milestones(string family,string path)=>family switch{
+    internal static string BranchName(string family,string path)=>
+        family is "Goliath" or "Dragonborn" or "Elf" or "Gnome" or "Tiefling"
+            ? ("RR_Branch"+path).Translate().ToString():DisplayText.Get(path);
+    internal static string Milestones(string family,string path)=>family switch{
         "Goliath"=>"<b>Giant ancestry</b>   ·   "+(path switch{
             "Cloud"=>"Martial    /    Aim at a clear cell",
             "Stone" or "Storm"=>"Reactions    /    Enable while drafted",
@@ -97,7 +100,7 @@ public sealed partial class AttributeTab
                 bool current=family==c.HeritageName && path==c.Lineage(family);
                 if(selected || Mouse.IsOver(r))OverviewWash(r,selected?Selected:Panel);
                 if(current)Widgets.DrawBoxSolid(new Rect(0,r.y+4,3,32),Gold);
-                string title=VanillaLineages.For(family)?.Label??(families.Length>1 && path!=family?family+" · "+path:path);
+                string title=VanillaLineages.For(family)?.Label??(families.Length>1 && path!=family?DisplayText.Get(family)+" · "+BranchName(family,path):BranchName(family,path));
                 FeatureArt.Draw(Mark(family,path),7,r.y+4,32);
                 Label(44,r.y,width-47,40,title,selected?Gold:locked&&!current?Muted:Light);
                 TooltipHandler.TipRegion(r,DisplayText.Get(title+(current?" · Active":"")));
@@ -108,7 +111,7 @@ public sealed partial class AttributeTab
         bool live=c.HeritageName==previewFamily && previewPath==c.Lineage(previewFamily);
         FeatureArt.Draw(Mark(previewFamily,previewPath),x,y+2,53);
         var vanilla=VanillaLineages.For(previewFamily);
-        Label(x+63,y,w-63,34,vanilla?.Label??previewPath,Gold,TextAnchor.MiddleLeft,Large);
+        Label(x+63,y,w-63,34,vanilla?.Label??BranchName(previewFamily,previewPath),Gold,TextAnchor.MiddleLeft,Large);
         Label(x+64,y+33,w-64,22,live?locked?"Active lineage":"Current default":"Preview",live?Good:Muted);
         OverviewRule(x,y+61,w);
         string detail=OriginComp.HeritageText(previewFamily,previewPath);
@@ -139,7 +142,7 @@ public sealed partial class AttributeTab
             bool ready=c.CanChoosePath;
             var apply=new Rect(x,bottom,w,38);
             OverviewWash(apply,ready && Mouse.IsOver(apply)?Selected:Panel);
-            Label(x,bottom,w,38,ready?"Commit to "+previewPath+"   ·   Permanent":"Undraft and leave combat to choose",ready?Gold:Muted,Center);
+            Label(x,bottom,w,38,ready?"RR_BranchCommit".Translate(BranchName(previewFamily,previewPath)).ToString():"Undraft and leave combat to choose",ready?Gold:Muted,Center);
             if(ready && Widgets.ButtonInvisible(apply))c.ChoosePath(previewFamily,previewPath);
         }else if(live && c.HasPalette){
             var colors=new Rect(x,bottom,w,38);

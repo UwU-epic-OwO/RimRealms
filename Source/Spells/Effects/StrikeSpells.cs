@@ -146,7 +146,15 @@ public sealed partial class OriginComp
     }
     static bool StrikeCone(string id)=>id is "gustWind" or "burningHands" or "dragonBreath" or "coneCold" or "prismSpray";
     static bool StrikeConcentration(string id)=>id is "flameBlade" or "sunbeam" or "heatMetal" or "moonbeam" or "callLightning" or "tsunami" or "weird" or "stormVengeance";
-    static string StrikeDuration(string id)=>id=="dragonBreath"?"30 seconds":id=="contagion"?"Up to 1 minute":WeaponStrike(id)?"Up to 30 seconds":StrikeConcentration(id)?"12 seconds":null;
+    const int StrikeSlowTicks=180,StrikeFocusTicks=720,StrikeGrantTicks=1800;
+    static string StrikeDuration(string id)=>id switch{
+        "frostRay" or "sicknessRay" or "gustWind"=>"RR_CastRider".Translate(StrikeSlowTicks/60).ToString(),
+        "dragonBreath"=>$"{StrikeGrantTicks/60} seconds",
+        "contagion"=>"Up to 1 minute",
+        _ when WeaponStrike(id)=>$"Up to {StrikeGrantTicks/60} seconds",
+        _ when StrikeConcentration(id)=>$"{StrikeFocusTicks/60} seconds",
+        _=>null
+    };
     // Areas persist at the chosen point. Heat Metal and Flame Blade stay bound to their victim.
     static bool StationaryStrike(string id)=>id is "callLightning" or "moonbeam" or "tsunami" or "stormVengeance" or "weird" or "sunbeam";
     IntVec3 strikePoint=IntVec3.Invalid;
@@ -199,13 +207,13 @@ public sealed partial class OriginComp
         if(id=="dragonBreath"){
             var t=p.GetComp<OriginComp>();
             t.breathType=breathPick;t.breathDC=SpellDC(id);t.breathRank=rank;
-            t.breathReady=0;t.breathUntil=PowerTick+1800;
+            t.breathReady=0;t.breathUntil=PowerTick+StrikeGrantTicks;
             CombatFeedback.Play(BattleCue.Grace,p.DrawPos,p.Map);
             return;
         }
         int dc=SpellDC(id);
         if(WeaponStrike(id)){
-            primedStrike=id;primeDC=dc;primeRank=rank;primeUntil=PowerTick+1800;
+            primedStrike=id;primeDC=dc;primeRank=rank;primeUntil=PowerTick+StrikeGrantTicks;
             MoteMaker.ThrowText(Caster.DrawPos,Caster.Map,DisplayText.Get(Pages[DivineIndex(id)].name+" · armed"));
             return;
         }
@@ -221,7 +229,7 @@ public sealed partial class OriginComp
             strikeAnchor=StationaryStrike(id)?null:p;
             if(strikeAnchor==null){strikePoint=p?.Position??groundAim??IntVec3.Invalid;strikeMap=Caster.Map;}
             strikeNext=PowerTick+180;
-            strikeEnd=PowerTick+720;
+            strikeEnd=PowerTick+StrikeFocusTicks;
             strikeRank=rank;
             strikeDC=dc;
         }
@@ -236,13 +244,15 @@ public sealed partial class OriginComp
         D.Fire or D.Lightning=>DamageDefOf.Burn,D.Radiant or D.Psychic=>RadiantDamage,D.Necrotic=>NecroticDamage,
         D.Piercing=>DamageDefOf.Stab,_=>DamageDefOf.Blunt};
     static bool StrikeNegated(string id)=>id is "tollDead" or "disintegrate" or "acidSplash" or "poisonSpray" or "sicknessRay" or "contagion";
+    static int ChainTargets(int rank)=>3+Math.Max(0,rank-6);
     int StrikeCount(string id,int rank)=>id switch{"acidArrow"=>2,"magicMissile"=>rank+2,"eldritch"=>StrikeTier,_=>1};
     static float StrikePenetration(string id)=>id=="disintegrate"?.95f:.35f;
+    static int SplashPower(int amount)=>amount/2;
     int StrikeImpactAmount(string id,int rank,bool saved,Pawn victim,bool secondary,int craft=0){
         if(saved && StrikeNegated(id))return 0;
         int amount=id=="tollDead" && victim!=null && victim.health.summaryHealth.SummaryHealthPercent<1f?16*StrikeTier:StrikeAmount(id,rank);
         amount+=craft;
-        if(secondary && id is "chromaticOrb" or "lightningArrow")amount/=2;
+        if(secondary && id is "chromaticOrb" or "lightningArrow")amount=SplashPower(amount);
         if(id=="sorcerousBurst" && Rand.Chance(.125f))amount*=2;
         return StrikeNegated(id)?amount:SaveDamage(victim,StrikeSave(id),amount,saved);
     }
@@ -268,7 +278,7 @@ public sealed partial class OriginComp
             var nearby=map.mapPawns.AllPawnsSpawned.Where(q=>affected.Contains(q.Position) && Exposed(q));
             if(directional)targets.AddRange(nearby.Where(q=>q!=Caster));
             else{
-                int cap=id=="chromaticOrb"?1:id=="chainLightning"?3+Math.Max(0,rank-6):int.MaxValue;
+                int cap=id=="chromaticOrb"?1:id=="chainLightning"?ChainTargets(rank):int.MaxValue;
                 targets.AddRange(nearby.Where(q=>hazardous || q!=Caster && !q.Downed && q.HostileTo(Caster))
                     .OrderBy(q=>q.Position.DistanceToSquared(center)).ThenBy(q=>q.thingIDNumber).Take(cap));
             }
@@ -335,7 +345,7 @@ public sealed partial class OriginComp
             if(id is "gustWind" or "elementalism"){
                 if(!saved){
                     if(c!=null)ApplyBlow(c,"Push");
-                    if(id=="gustWind")q.stances?.stagger.StaggerFor(180,.5f);
+                    if(id=="gustWind")q.stances?.stagger.StaggerFor(StrikeSlowTicks,.5f);
                 }
                 continue;
             }
@@ -344,7 +354,7 @@ public sealed partial class OriginComp
                 float toxin=.01f*StrikeAmount(id,rank)*Mathf.Clamp01(1-q.GetStatValue(StatDefOf.ToxicResistance))*(c?.CloudkillFactor??1f);
                 if(toxin>0){
                     HealthUtility.AdjustSeverity(q,HediffDefOf.ToxicBuildup,toxin);
-                    if(id=="sicknessRay" && q.Spawned && !q.Dead)q.stances?.stagger.StaggerFor(180,.5f);
+                    if(id=="sicknessRay" && q.Spawned && !q.Dead)q.stances?.stagger.StaggerFor(StrikeSlowTicks,.5f);
                 }
                 continue;
             }
@@ -366,7 +376,7 @@ public sealed partial class OriginComp
                 case "sunbeam":case "weird":c?.ApplyControl(Condition.Stunned,90,Caster);break;
                 case "divineWord":if(weak)c?.ApplyControl(Condition.Stunned,240,Caster);break;
                 case "thornWhip":PullThorn(q);break;
-                case "frostRay":q.stances?.stagger.StaggerFor(180,.5f);break;
+                case "frostRay":q.stances?.stagger.StaggerFor(StrikeSlowTicks,.5f);break;
                 case "tidalWave":case "tsunami":if(c!=null)ApplyBlow(c,"Push");break;
                 case "eruptEarth":c?.ApplyControl(Condition.Prone,120,Caster);break;
                 case "moonbeam":case "mindSpike":case "shiningSmite":case "starryWisp":

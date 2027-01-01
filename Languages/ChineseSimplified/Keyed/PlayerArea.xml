@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <RR_AutoCluster>以基础环阶瞄准指定的法术目标，未指定时瞄准当前交战目标。范围内至少需有 {0} / {1} / {2} 名可见敌人。施法结束前再次检查，若有无关人员进入则取消。</RR_AutoCluster>
+  <RR_AutoCluster>瞄准指定的法术目标，未指定时瞄准当前交战目标。范围内至少需有 {0} / {1} / {2} 名可见敌人。施法结束前再次检查，若有无关人员进入则取消。</RR_AutoCluster>
   <RR_SetSpellTarget>对{0}自动施法</RR_SetSpellTarget>
   <RR_ClearSpellTarget>停止对{0}自动施法</RR_ClearSpellTarget>
   <RR_StopSpellTarget>清除法术目标</RR_StopSpellTarget>

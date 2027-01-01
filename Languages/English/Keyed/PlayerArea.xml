@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <RR_AutoCluster>Aim at the designated spell target or current enemy at base rank. Require {0} / {1} / {2} visible threats. Recheck before release and cancel if bystanders enter.</RR_AutoCluster>
+  <RR_AutoCluster>Aim at the designated spell target or current enemy. Require {0} / {1} / {2} visible threats. Recheck before release and cancel if bystanders enter.</RR_AutoCluster>
   <RR_SetSpellTarget>Target {0} with spells</RR_SetSpellTarget>
   <RR_ClearSpellTarget>Stop targeting {0} with spells</RR_ClearSpellTarget>
   <RR_StopSpellTarget>Clear spell target</RR_StopSpellTarget>

@@ -43,6 +43,7 @@ public sealed partial class OriginComp
         "Cloud"=>"Cloud’s Jaunt","Stone"=>"Stone’s Endurance","Hill"=>"Hill’s Tumble",
         "Fire"=>"Fire’s Burn","Frost"=>"Frost’s Chill",_=>"Storm’s Thunder"
     };
+    const int StormPower=20;
     internal static string GiantDescription(string name,string lineage)=>name switch{
         "Goliath"=>GiantName(lineage)+" · "+(lineage switch{
             "Cloud"=>"Teleport up to 12 cells in sight.",
@@ -50,7 +51,7 @@ public sealed partial class OriginComp
             "Frost"=>"Your next weapon strike deals 14 cold damage and slows the target for 4 seconds.",
             "Hill"=>"Your next weapon strike staggers and stuns its target for 2 seconds."+(ForceSaves?" Strength negates.":""),
             "Stone"=>"Reduce an incoming attack by 24 plus twice your Constitution modifier.",
-            _=>"Strike an attacker within 12 cells for 20 thunder damage."
+            _=>"RR_StormReturn".Translate(SpellBalance.Damage("shatter",StormPower)).ToString()
         }),
         "Aasimar"=>"Light illuminates an area. Healing Hands mends wounds by touch. At level 3, Celestial Revelation grants a bonus strike every 6 seconds and "+
             (lineage switch{"Heavenly Wings"=>"short outdoor flights.","Inner Radiance"=>"a burst of radiant damage.","Necrotic Shroud"=>"a wave of fear.",_=>"a celestial transformation."}),
@@ -70,8 +71,8 @@ public sealed partial class OriginComp
     CombatAction RacialAction(string id,string name,string text,int icon,int max,string problem,Action cast,string policy=null, bool reaction=false)
         =>new CombatAction{
             Id=id,Name=name,Kind=reaction?TrayKind.Reactions:TrayKind.Martial,Icon=icon,
-            Count=$"{Charges(id,max)}/{max}",Description=text+"\n"+ChargeForecast(id),Use=cast,
-            Disabled=problem,CanAuto=policy!=null,Policy=policy,CanReserve=policy!=null && max>1
+            Count=$"{Charges(id,max)}/{max}",Description=DisplayText.Get(text)+"\n"+ChargeForecast(id),Use=cast,
+            Disabled=problem,CanAuto=policy!=null,Policy=DisplayText.Get(policy),CanReserve=policy!=null && max>1
         };
     bool EnlargeGiant(){
         if(!HasHeritage("Goliath") || HeritageLevel<5 || GiantProblem(GiantSize,1)!=null || !SpendCharge(GiantSize,1))return false;
@@ -174,7 +175,7 @@ public sealed partial class OriginComp
             SpellBursts.AccentAt(Signature.Stone,Caster);
         }else{
             SpellBursts.AccentAt(Signature.Thunder,enemy);
-            PrayerHit(enemy,"shatter",DamageDefOf.Blunt,20);
+            PrayerHit(enemy,"shatter",DamageDefOf.Blunt,StormPower);
         }
     }
     void GiantStrike(Pawn victim){
@@ -215,7 +216,7 @@ public sealed partial class OriginComp
         if(HasHeritage("Aasimar")){
             yield return RacialAction(AngelicTouch,"Healing Hands",$"Touch yourself or an adjacent ally to heal up to {6*HeritageBonus} wound severity.",
                 46,1,GiantProblem(AngelicTouch,1),()=>HeritageTarget(HealingHandsTarget,p=>GiveHealingHands(p),1),
-                "Heal a nearby ally or yourself below 40 / 60 / 80% health.");
+                "RR_HandsAuto".Translate().ToString());
             if(HeritageLevel>=3){
                 string form=Lineage("Aasimar");
                 string extra=form switch{
@@ -224,7 +225,7 @@ public sealed partial class OriginComp
                     _=>"Enemies within 4 cells must make a Wisdom save or flee for 6 seconds."
                 };
                 var damage=form=="Necrotic Shroud"?D.Necrotic:D.Radiant;
-                yield return RacialAction(Revelation,"Celestial Revelation · "+form,
+                yield return RacialAction(Revelation,"RR_RevelationName".Translate(DisplayText.Get(form)),
                     DisplayText.Get(extra)+" "+"RR_RevelationStrikes".Translate(3*HeritageBonus,
                         DisplayText.Get(damage.ToString()).ToLowerInvariant()),
                     FeatureArt.Boon,1,GiantProblem(Revelation,1,angelEnd,true),()=>RevealAngel(),
@@ -261,7 +262,7 @@ public sealed partial class OriginComp
                 "\nClick to enable or disable automatic use while drafted. Recharges in 6 seconds.",
                 reaction?FeatureArt.Armor:FeatureArt.Attack,HeritageBonus,null,
                 ()=>SetMode(GiantGift,Mode(GiantGift)==AutoMode.Off?AutoMode.Balanced:AutoMode.Off),
-                reaction?"React to attacks of 20 / 12 / 5 damage or more.":"Strike enemies above 80% health / above 50% / at any health.",reaction);
+                reaction?"React to attacks of 20 / 12 / 5 damage or more.":"RR_GiantAuto".Translate().ToString(),reaction);
             if(giantReady>PowerTick)action.Count=Remaining(giantReady);
             yield return action;
         }
