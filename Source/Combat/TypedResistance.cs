@@ -124,12 +124,14 @@ public sealed partial class OriginComp
 
     string SpellDamageTag(string id)=>Patron("Great Old One") && id is "chill" or "drain" or "blight"?"pactPsychic":id;
 
+    static partial void ObserveSpellImpact(Pawn target,string effect,float amount);
     static DamageWorker.DamageResult ApplySpellDamage(Pawn source,Pawn target,string id,DamageInfo hit,string sourcePage){
         // Damage type aliases (e.g. Meteor's physical half) do not set spell rank.
         string effect=sourcePage??id;
         int page=SpellLists.Index(effect);
         if(page>=0 && hit.Amount>0)hit.SetAmount(SpellBalance.Convert(Pages[page].rank,hit.Amount));
         DamageWorker.DamageResult result;
+        ObserveSpellImpact(target,effect,hit.Amount);
         using(TypedResistance.Spell(target,hit.Instigator,hit.Def,id))
             result=target.TakeDamage(hit);
         bool ignites=effect switch{
