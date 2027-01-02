@@ -5,7 +5,7 @@ Development roadmap. The milestone order is agreed. The detailed 1.5 rules are u
 ## Milestones
 
 - **I · Frontier** brings Ancestries and Bestiary into Core, builds the faction and expedition framework and addresses feedback from 0.6.2. New-world planning now groups multiple ancestries into political organizations. Preserve the eleven earlier faction types for existing worlds. See [world creation and saves](#world-creation-and-saves).
-- **1.5 · Stabilization for 0.7.0** resolves inherited maintenance work from both expansions and aligns the systems that now share one NPC. See the [accepted generation rules](FrontierStabilization.md). Complete integration and balance checks before opening Milestone II.
+- **1.5 · Stabilization for 0.7.0** resolves inherited maintenance work from both expansions and aligns the systems that now share one NPC. See the [accepted generation rules](https://github.com/UwU-epic-OwO/RimRealms/blob/v0.7.1/Design/FrontierStabilization.md). Complete integration and balance checks before opening Milestone II.
 - **II · Faction conflicts and the dead** combines diplomacy, rival contracts and the necropolis. Test an intelligence network, mercenary company and undead hunters against a recurring lich whose phylactery can survive the expedition.
 - **III · Deep expeditions** combines underground societies, illithid colonies, legendary encounters and branching campaigns. An investigation can lead from a familiar frontier site to a colony with psychic relays, captives and an elder brain.
 
@@ -46,7 +46,7 @@ Reuse Core Orc. Add Kobold alongside Goblin using the existing provider and line
 
 ## World creation and saves
 
-- For 0.7.0 offer a small roster of mixed organizations. See [Phase A](FrontierStabilization.md#a2-organizations-and-population) for the Silver Chorus, Verdant Compact, Iron Tusk Warband and Black Ledger. Keep the Guild independent. Ancestry affects personal class preferences across organizations. Technology follows the actual equipment supplier. Support saves from 0.6.2. Discard unpublished single-ancestry definitions. Never replace vanilla factions or populate existing worlds on load.
+- For 0.7.0 offer a small roster of mixed organizations. See [Phase A](https://github.com/UwU-epic-OwO/RimRealms/blob/v0.7.1/Design/FrontierStabilization.md#a2-organizations-and-population) for the Silver Chorus, Verdant Compact, Iron Tusk Warband and Black Ledger. Keep the Guild independent. Ancestry affects personal class preferences across organizations. Technology follows the actual equipment supplier. Support saves from 0.6.2. Discard unpublished single-ancestry definitions. Never replace vanilla factions or populate existing worlds on load.
 - A player who omits a faction can still encounter a local band through an enabled expedition. Such a band cannot found settlements, send caravans or trigger independent raids. Contracts that require a diplomatic partner need an actual world faction. Respect disabled content and peaceful storytellers. Provide nonviolent contracts.
 - Test zero, one and multiple instances, generated names in both languages, no duplicated faction on reload, and older saves with active Guild quests. Separate class share and class cost from level targets. Offer rank 0–9 and individual enemy spell exclusions.
 - Update English and Simplified Chinese in-game guidance, inspect both guide runs and flag public documentation changes for its maintainer.

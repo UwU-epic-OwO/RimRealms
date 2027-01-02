@@ -6,19 +6,19 @@ Run `./Design/ArtReview/InstallPortraits.ps1` to rebuild the 380 Folk and 37 Dra
 
 [Xenotype and gene icons](Icons/README.md) includes the Biotech reference comparison and checks for the shipped texture paths.
 
-**Creature redraw complete for review.** See the [new field captures and remaining checks](Redraw/README.md). The [winter wolf study](WinterWolf/README.md) established the rendering direction. The original audit and proposed tests below preserve the starting point. Ancestry work remains separate. Keep sketches, assets and captures local to the project. No external AI sharing.
+**Creature redraw complete for review.** See the [new field captures and remaining checks](https://github.com/UwU-epic-OwO/RimRealms/blob/v0.7.1/Design/ArtReview/Redraw/README.md). The [winter wolf study](WinterWolf/README.md) established the rendering direction. The original audit and proposed tests below preserve the starting point. Ancestry work remains separate. Keep sketches, assets and captures local to the project. No external AI sharing.
 
 The sheets below document the old build. The original rankings are visual judgments from two specialist reviews and a coordinator pass. No blind scores exist. The new direction below takes precedence over the old ratings.
 
 ## First ask what it is. Then ask where it belongs.
 
-![Current skywyrm between vanilla pig and iguana, plus an earlier mounted capture](Skywyrm.png)
+![Current skywyrm between vanilla pig and iguana, plus an earlier mounted capture](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Design/ArtReview/Skywyrm.png)
 
 The pig comparison holds most strongly **from the front**. The pigment and wing membranes say fantasy. The low eye dots, paired nostrils inside a curved gold rim and horns enclosed by a smooth oval say snout. Mounted, the rider hides most of the body. In profile the long head is more reptilian, but follows the back almost horizontally. The raised tail, belly and jaw describe a single curved boat. Take away the wings and it could be aquatic. From behind the horns become two patches of gold.
 
 **First silhouette brief.** Draw the grounded side first. Raise the skull above the shoulder on a visible S neck. Cut daylight under the jaw. Use a wedge muzzle, swept horn tips outside the skull, a load-bearing chest and a separately tapering tail. Fold a wing over the ribs with its elbow above the back. Face-on, narrow the jaw toward the tip, move nostrils to the lateral planes, leave space between horns and neck. Hold the rider over the shoulders, clear of the brow. Keep quiet blue-gray planes, warm underside and dot eyes. Enlarging the current sprite would enlarge the snout. Extra scales cannot repair the contour.
 
-![Same camera, in engine](Field.png)
+![Same camera, in engine](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Design/ArtReview/Field.png)
 
 Read each of the first two panels left to right. The bottom panel is a wider, darker view after one part loss per summon. Compare within a panel, since zoom and lighting change between panels. The dense spacing deliberately exposes overlap. Some bodies touch, especially the hydra. The generated animals can have different ages.
 
@@ -52,13 +52,13 @@ The style column records the earlier audit. Every creature still needs the heavi
 | 3 Adjust earth elemental | Close / low | Fists and moss work. Keep a visible face and empty core socket after losing both fists. Test against stone. |
 | 0 Redraw winter wolf | Reassess / low | First style proof against timber wolf. Check adult size, white coat, weight and taper before carrying the treatment to other species. |
 
-![Source sheet ordered south, east, north within each group. Canvas normalized, not world size.](Families.png)
+![Source sheet ordered south, east, north within each group. Canvas normalized, not world size.](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Design/ArtReview/Families.png)
 
 ## Ancestries in context
 
 Prioritize beauty and faithfulness to D&D over strict vanilla resemblance. Judge appeal, expression and recognizable ancestry separately. Dragonborn is the highest identity risk. Prototype the head without horns first. Give it a short wedge snout with side nostrils, a distinct lower jaw and swept cheek planes framing expressive eyes. Add the crest last. A human face with gold horns still fails.
 
-![South, east, north and west on the map](Equipped.png)
+![South, east, north and west on the map](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Design/ArtReview/Equipped.png)
 
 Upper line in each panel — Baseliner, Dragonborn, Orc, Tiefling, Elf, Goliath, Aasimar, Pigskin. Lower — Dwarf, Halfling, Gnome, Hussar, then helmeted Dragonborn, Orc, Goliath and Aasimar. These are separate generated adults. Hair, build and tint vary. For a controlled fit test change equipment on the same pawn.
 
@@ -75,7 +75,7 @@ Upper line in each panel — Baseliner, Dragonborn, Orc, Tiefling, Elf, Goliath,
 
 **Rendering first.** The same crest roots sit on top of hair and the back of a steel helmet facing north. The owned crest uses layer 81 and matching front and rear shapes. Vanilla mini-horns move from layer 80 to 10 north. Test rear occlusion and helmet coverage before revising the horn drawing. A new head mesh is a separate compatibility decision. Do not bake stature or hair into an attachment.
 
-![Existing merged portrait comparisons with hair](Portraits.png)
+![Existing merged portrait comparisons with hair](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Design/ArtReview/Portraits.png)
 
 From left — Goliath, Orc, Dragonborn, Tiefling and Aasimar. In the full 1280×800 lineup, near-black cores across the human hairstyle were about 7 px on a 93 px hairstyle, pointed ear and mini-horn edges about 5 px. Crest and tusk borders were roughly 1–2 px brown. Thicken exposed silhouette edges selectively. A hair-width outline around every tiny tusk would swallow the ivory.
 
@@ -103,7 +103,7 @@ From left — Goliath, Orc, Dragonborn, Tiefling and Aasimar. In the full 1280×
 6. **Register and export.** Maintain one origin, canvas, body center and ground contact per family across all facings and injuries. Rotate features around the body, never swap anatomical left and right. Preserve existing named paths, transparent RGBA PNGs and 256-square generator outputs. Keep alpha edges clean. Do not auto-trim. Check mirrored west for three-view sets and explicit west for damaged spirits. Keep tintable planes readable with a neutral base and test actual shader, tint and existing masks before adding new masks. Check empty rear overlays remain transparent.
 7. **Isolate rendering faults.** Compare source sheet, neutral pawn, tinted pawn, portrait, then dressed pawn. If only the dressed view breaks, inspect layer, head offset and occlusion. If only the portrait crops, adjust framing. If every facing is oversized, check draw size and transparent padding. If the shape fails everywhere, redraw. Keep VFX in a separate pass.
 
-![All 24 native states, south, east, north, west](States.png)
+![All 24 native states, south, east, north, west](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Design/ArtReview/States.png)
 
 ## Asset ownership and reproduction
 
@@ -114,7 +114,7 @@ Paths relative to project root. These 154 PNGs cover the owned directional famil
 - [Bestiary](../../Bestiary/Textures/Things/RimRealms/Bestiary) — [BestiarySprites](../../Tools/BestiarySprites.ps1) generates eight three-view sets and [closed lure](../../Bestiary/Textures/Things/RimRealms/Bestiary/Chest.png). Keep its lock, band and silhouette aligned with the mimic. [PawnKind definitions](../../Bestiary/Defs) reuse each set at three sizes. Owlbear and cube 1.15/1.72/2.30, wolf and mimic 0.90/1.35/1.80, basilisk 1.13/1.69/2.25, displacer 1.05/1.58/2.10, troll 1.20/1.80/2.40, hydra 1.80/2.70/3.60. Hydra has five damageable heads and one intact sheet. [Regrowth](../../Source/Creatures/BestiaryRegrowth.cs) tracks losses. Changing displayed head count would require renderer work.
 - [Ancestry overlays](../../Biotech/Ancestries/Textures/RimRealms/Ancestries) — 12 images from [AncestrySprites](../../Tools/AncestrySprites.ps1) on 128 design units. Crest, Tusks, Marks and Halo attach through [Stature](../../Biotech/Ancestries/Defs/RimRealms_Stature.xml). Ancestors, Folk and Heirs in that folder combine native heads, bodies and genes. Keep skin, hair, stature and apparel independent. Check small, stocky, burly and tall scale at runtime. Leave optional Biotech and external providers independent.
 
-![Dawn, tree cover, roof shadow, losses and movement attempt](Lighting.png)
+![Dawn, tree cover, roof shadow, losses and movement attempt](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Design/ArtReview/Lighting.png)
 
 ## Pilot sign-off
 

@@ -44,9 +44,9 @@ Open **Attributes → Ancestry** to inspect your tradition. Use the **Martial** 
 
 With Biotech enabled, Core supplies eleven inheritable xenotypes. Select one marked **(RimRealms)** when choosing starting colonists. Humans use **Baseliner**. Keep Biotech enabled for colonies using these genes. Disable the old standalone gameplay pack before loading.
 
-![RimRealms ancestry portraits](../Screenshots/Ancestries.png)
+![RimRealms ancestry portraits](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/Ancestries.png)
 
-[View the same ten pawns from the side](../Screenshots/AncestriesEast.png)
+[View the same ten pawns from the side](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/AncestriesEast.png)
 
 - **Aasimar** bear golden halos, see in darkness and resist radiant and necrotic attacks.
 - **Dwarves** have broad frames, heavy brows, dark vision and partial toxin resistance.
@@ -81,7 +81,7 @@ Committing a native Elf, Tiefling or Dragonborn changes its colors. Drow have du
 
 Adult aging slows from biological age 18. One adult biological year takes 6 normal years for an Elf, 4 for a Gnome, 3.5 for a Dwarf, 1.75 for a Halfling or Aasimar and 1.25 for a Tiefling. Hybrid children average the two genetic parents. The native roster has neutral metabolism except for Orcs and Goliaths at −1. Hybrid metabolism depends on the inherited genes.
 
-![Goliath lineage selection](../Screenshots/LineageChoices.png)
+![Goliath lineage selection](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/LineageChoices.png)
 
 | Ancestry | Choices and powers |
 | --- | --- |

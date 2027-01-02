@@ -31,7 +31,7 @@ No Bestiary, Ancestries or DLC required. In game, open **RimRealms guide** and s
 
 Open **Magic items** to browse the catalogue. A named contract normally offers three choices. The catalogue also includes finds from other adventures.
 
-![Guild tools including pigments, a roof support and an alchemy jug](../Design/Workshop/Gallery/05c-Tools.jpg)
+![Guild tools including pigments, a roof support and an alchemy jug](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Design/Workshop/Gallery/05c-Tools.jpg)
 
 - **Enchant gear.** Select a rune → **Enchant** → target loose gear or its wearer. Allow both items. A piece can hold one special effect and one +1 to +3 enhancement. With CE, load the gun before checking damage.
 - **Recover a rune.** Use a disenchantment scroll on the gear or wearer, then pick a slot. The scroll is spent and the other slot stays intact. Unique relics cannot be disenchanted.

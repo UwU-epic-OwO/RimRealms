@@ -10,7 +10,7 @@ Choose a Ranger companion, call a spirit, or commit a slot to keep a summon with
 
 At Ranger level 3, choose **Beast Master** and open **Attributes → Companion** while undrafted. Search by species or name, then select **Bond**. Any eligible player animal on the map can be chosen, including animals supplied by other mods. The list puts the Ranger’s existing social bonds first. Releasing the Ranger bond preserves the animal, equipment, native training, job settings and social relationships.
 
-[Companion sheet](../Screenshots/PrimalCompanion.png) · [Choosing an animal](../Screenshots/ChooseCompanion.png)
+[Companion sheet](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/PrimalCompanion.png) · [Choosing an animal](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/ChooseCompanion.png)
 
 Alternatively, **Call spirit wolf** grants a permanent companion. The first call is free. The spirit uses the wolf body, hauls and can be drafted separately. It vanishes when downed or dismissed. Subsequent calls spend the lowest available shared spell slot once. No slot is held. A timed Summon Beast is separate. One Ranger can have one active companion, and two Rangers cannot claim the same companion.
 
@@ -40,7 +40,7 @@ Each caster can call one of each spirit. The focus must be in reachable storage 
 
 ## Long-term summons
 
-In the [spellbook](../Screenshots/LongTerm.png), select any of the five spells above, **Summon Fey**, **Summon Elemental** or **Animate Dead**. Click **Timed · 24 hours** and choose **Long-term**. You can also right-click the spell in the tray. Each caster remembers the setting separately for each spell. Changing it affects future casts.
+In the [spellbook](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/LongTerm.png), select any of the five spells above, **Summon Fey**, **Summon Elemental** or **Animate Dead**. Click **Timed · 24 hours** and choose **Long-term**. You can also right-click the spell in the tray. Each caster remembers the setting separately for each spell. Changing it affects future casts.
 
 Timed summons use normal recovery. A long-term summon keeps one actual slot occupied, even while the spell is unprepared. Hover over the slot summary to see which creature holds each slot. Dismissal or loss starts a full recovery period of 24 colony hours for a shared slot or Mystic Arcanum, or 6 for a Pact slot. Rest and consciousness checks still apply. Arcane Recovery and similar abilities cannot reclaim an occupied slot.
 
@@ -48,9 +48,9 @@ There is no daily recast or repeated material cost. Free class casts are availab
 
 ## Spirit powers
 
-![Briar fox, hellhound, celestial lion, brass sentinel, earth elemental and skywyrm](../Screenshots/SpiritBodies.png)
+![Briar fox, hellhound, celestial lion, brass sentinel, earth elemental and skywyrm](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/SpiritBodies.png)
 
-[All four directions](../Screenshots/SpiritDirections.png) · [The same summons after part loss](../Screenshots/SpiritLoss.png)
+[All four directions](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/SpiritDirections.png) · [The same summons after part loss](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/SpiritLoss.png)
 
 Select a spirit to toggle its automatic power. Its inspection panel shows the remaining cooldown. Healing Light recovers in 12 seconds. The other powers recover in 6 seconds.
 

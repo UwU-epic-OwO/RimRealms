@@ -14,7 +14,7 @@ Open **Attributes** for a pawn's abilities and theme. Classed colonists get a la
 
 ## Starting scores and world rules
 
-[Character selection](../Screenshots/StartingScores.png) · [World rules](../Screenshots/CreationRules.png) · [Reroll and swap](../Screenshots/RollScores.png) · [Point buy](../Screenshots/BuyScores.png) · [Point buy after landing](../Screenshots/JoinScores.png) · [Reroll after landing](../Screenshots/LandedRoll.png)
+[Character selection](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/StartingScores.png) · [World rules](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/CreationRules.png) · [Reroll and swap](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/RollScores.png) · [Point buy](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/BuyScores.png) · [Point buy after landing](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/JoinScores.png) · [Reroll after landing](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/LandedRoll.png)
 
 On **Create characters**, select a pawn. The six icons show their scores with backstory bonuses. Click an icon or **Ability scores** to edit. Choose two rows to swap their base values. **Roll new scores** generates another set, and **Roll again** repeats it when unlimited changes are allowed. The tabs keep separate drafts. **Apply scores** commits only the visible tab. Backstory bonuses, classes and earned improvements stay on their original abilities.
 
@@ -59,15 +59,15 @@ Select an eligible humanlike colonist or colony slave on a map and use **Choose 
 - All classes share a 20-level limit. Choose a subclass at class level 3. See the [weapon comparisons and feedback guide](../Design/CombatFeedback.md) for damage values and how abilities signal a hit. See the [class guide](../CLASS_GUIDE.md) for individual benefits and decisions. Native skills, passions and origins stay intact.
 - Click a named feature to inspect its effects. **Compare classes** shows independent ranks. Click future classes on the timeline to test a different route. Predictions do not spend XP.
 - All learned proficiency bonuses grow together at character levels 5, 9, 13 and 17. Extra Attack divides melee and ranged cooldowns by the best unlocked multiplier. Multiple classes granting Extra Attack do not multiply it again.
-- Choose a [free origin feat](../Screenshots/OriginFeat.png) with your first class. Existing characters can claim it in **Class features**. A character receives only one across all classes.
-- At ranks 4, 8, 12 and 16, plus Fighter 6 and 14 and Rogue 10, choose a feat or take two free ability points. Find feats by name, effect or score. If a feat grants a [restricted point](../Screenshots/RestrictedFeat.png), choose an eligible score before committing. A fixed increase applies directly. At class rank 19 choose an epic boon.
-- Open **Class features → [Feats, styles & retraining](../Screenshots/Retraining.png)** to change training, styles, individual feature choices, feats and boons for free while undrafted and out of combat for 60 seconds. You can refund ordinary ASI points and reallocate them on the attribute sheet. Class ranks and subclasses stay fixed.
+- Choose a [free origin feat](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/OriginFeat.png) with your first class. Existing characters can claim it in **Class features**. A character receives only one across all classes.
+- At ranks 4, 8, 12 and 16, plus Fighter 6 and 14 and Rogue 10, choose a feat or take two free ability points. Find feats by name, effect or score. If a feat grants a [restricted point](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/RestrictedFeat.png), choose an eligible score before committing. A fixed increase applies directly. At class rank 19 choose an epic boon.
+- Open **Class features → [Feats, styles & retraining](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/Retraining.png)** to change training, styles, individual feature choices, feats and boons for free while undrafted and out of combat for 60 seconds. You can refund ordinary ASI points and reallocate them on the attribute sheet. Class ranks and subclasses stay fixed.
 - Battle Medic tends one fresh injury using one carried dose allowed by the patient's care policy. Durable improves natural healing. Neither uses Hit Dice. No furniture or special rest job is required.
 - See [all feat effects](../CLASS_GUIDE.md#feats-and-epic-boons) and the [revisit list](../Design/FeatReview.md) for adaptations awaiting further work.
 - Qualifying work pays every 250 ticks. Each check earns 2 XP at level 1, 20 at level 11 and 36 at level 19. The daily limit equals 100 checks at your current level. Recent hostile combat grants 50 XP instead, without a daily limit. Defeat XP is also uncapped. Hover the level crest for daily totals and the latest split. The [advancement table](../CLASS_GUIDE.md#experience) reaches level 20 at 355,000 XP. In developer mode use **DEV +level XP** for accelerated testing.
 - Active powers appear as pawn commands. Wild Shape replaces the visible body, portrait, physical scores and attacks. [Transformation rules and available bodies](../Design/Transformations.md). Most passive features translate directly into vanilla stat modifiers. [Hostile adventurers](Combat.md#hostile-adventurers) can use class powers in eligible raids.
 
-[First class](../Screenshots/ChooseClass.png) · [Subclass](../Screenshots/Subclass.png) · [Maneuver](../Screenshots/Maneuver.png) · [Spend points](../Screenshots/SpendPoints.png) · [Overview](../Screenshots/ClassOverview.png) · [Level 20](../Screenshots/Level20.png) · [Compare classes](../Screenshots/ClassPaths.png)
+[First class](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/ChooseClass.png) · [Subclass](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/Subclass.png) · [Maneuver](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/Maneuver.png) · [Spend points](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/SpendPoints.png) · [Overview](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/ClassOverview.png) · [Level 20](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/Level20.png) · [Compare classes](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/ClassPaths.png)
 
 ## Proficiencies and expertise
 
@@ -75,7 +75,7 @@ Open **Attributes → Proficiencies** to review all eleven proficiencies, live b
 
 Older saves retain levels, banked full levels and fractional progress to the next level. Legacy duplicate training is replaced by the first unused option for that class where possible. Old expertise picks convert to the first eligible learned proficiency. Keep a backup before migrating.
 
-[Proficiencies](../Screenshots/Proficiencies.png) · [Expertise](../Screenshots/Expertise.png) · [Current XP thresholds](../CLASS_GUIDE.md#experience)
+[Proficiencies](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/Proficiencies.png) · [Expertise](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/Expertise.png) · [Current XP thresholds](../CLASS_GUIDE.md#experience)
 
 ## Base damage resistance
 
@@ -102,10 +102,10 @@ Each level adds 5% of the pawn’s original market value. Level 10 gives ×1.5 a
 
 ## Character progression
 
-[Feat selection](../Screenshots/FeatChoice.png) · [Epic boon](../Screenshots/EpicBoon.png) · [Sorcerer powers](../Screenshots/SorcererPowers.png)
+[Feat selection](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/FeatChoice.png) · [Epic boon](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/EpicBoon.png) · [Sorcerer powers](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/SorcererPowers.png)
 
 ## In-game screenshots
 
-![Strength and combined effects](../Screenshots/Strength.png)
+![Strength and combined effects](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/Strength.png)
 
-[Ember](../Screenshots/Dexterity.png) · [Classic](../Screenshots/Classic.png) · [Origins](../Screenshots/Origins.png) · [All effects](../Screenshots/AllEffects.png) · [Animal origins](../Screenshots/Animal.png) · [Animal curve](../Screenshots/AnimalCurve.png) · [Background and earned points](../Screenshots/HeroOrigins.png)
+[Ember](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/Dexterity.png) · [Classic](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/Classic.png) · [Origins](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/Origins.png) · [All effects](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/AllEffects.png) · [Animal origins](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/Animal.png) · [Animal curve](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/AnimalCurve.png) · [Background and earned points](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/HeroOrigins.png)

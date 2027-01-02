@@ -1,8 +1,8 @@
 # Xenotypes and genes
 
-The current gallery checks 37 definitions using 31 images. The extra page covers Keen Senses, Light Frame, Burrower and seven higher metabolism levels sharing AncestralReserve. See [English](ExtraEnglish.png) and [Simplified Chinese](ExtraChinese.png). Pass the English profile first and the Chinese profile second to Check.ps1. Set the latter's langFolderName to `ChineseSimplified (简体中文)` on RimWorld 1.7.
+The current gallery checks 37 definitions using 31 images. The extra page covers Keen Senses, Light Frame, Burrower and seven higher metabolism levels sharing AncestralReserve. See [English](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Design/ArtReview/Icons/ExtraEnglish.png) and [Simplified Chinese](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Design/ArtReview/Icons/ExtraChinese.png). Pass the English profile first and the Chinese profile second to Check.ps1. Set the latter's langFolderName to `ChineseSimplified (简体中文)` on RimWorld 1.7.
 
-[Biotech reference](Vanilla.png) · [RimRealms in Chinese](Chinese.png) · [RimRealms in English](English.png)
+[Biotech reference](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Design/ArtReview/Icons/Vanilla.png) · [RimRealms in Chinese](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Design/ArtReview/Icons/Chinese.png) · [RimRealms in English](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Design/ArtReview/Icons/English.png)
 
 The reference is a local game capture. Only original drawings go in the player texture folders. Keep xenotypes monochrome at 64 px. Check the silhouette at 26 UI units with the game's tint. Use 128 px transparent images for genes. The game draws the category frame and label. Compare the icon both on its own and in GeneUIUtility.DrawGeneDef. Stature uses the game's plain white body convention. Scales, resistances and metabolism use a small palette. Read the four levels by counting the blocks below the stomach.
 

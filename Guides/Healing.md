@@ -8,7 +8,7 @@ Compare the treatment options for injuries, illness and death. The final section
 
 ## Cleric magic
 
-[Cleric spellbook and resurrection tiers](../Screenshots/ClericReturns.png) · [Inline ability points](../Screenshots/SpendPoints.png)
+[Cleric spellbook and resurrection tiers](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/ClericReturns.png) · [Inline ability points](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/SpendPoints.png)
 
 At Cleric 1, select a pawn and open **Spells**. Use **Spare the Dying** to tend a bleeding wound without erasing the injury. **Healing Word** takes a quarter second from up to 18 cells away. **Cure Wounds** takes 1.5 seconds at touch range and heals four more damage. All three can target wounded enemies, neutrals and allies. The caster needs line of sight. Moving out of range or finishing treatment before release returns the reserved slot.
 
@@ -84,7 +84,7 @@ The book groups spells under **All**, **Support**, **Combat** and **Death**. Eac
 
 ## Wizard necromancy
 
-[Death spellbook](../Screenshots/Necromancy.png) · [Summoned worker](../Screenshots/Servant.png)
+[Death spellbook](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/Necromancy.png) · [Summoned worker](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/Servant.png)
 
 Learn advanced spells in **Spellbook** and cast manually from **Spells**. Wizard and Cleric levels can both unlock the same Gentle Repose page.
 

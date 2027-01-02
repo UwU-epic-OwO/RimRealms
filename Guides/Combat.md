@@ -90,7 +90,7 @@ Select a classed colonist and open **Martial**, **Spells** or **Reactions** besi
 - Automatic fire considers engaged hostiles and wild animals under a direct player attack order. Casters stand still to cast and can begin a projectile during weapon recovery. Aiming and firing bursts take priority. Cautious, Balanced and Eager reach 8, 16 and 24 cells. Bystanders and structures can block automatic fire. Grass is allowed and can ignite.
 - Arcane options include Fire Bolt, Mage Armor, Shield, Scorching Ray and self-targeted Haste. The spell tray shows shared slots by rank. Fire can hit allies and start fires. Automated attacks check the lane and target area again at release. Moving targets and spreading fire remain dangerous. Mage Armor protects the same body parts as normal steel plate for six colony hours. It has no damage limit or movement penalty. For each hit, compare the relevant armor rating with the best garment covering that part. If magic wins, only the spell rolls and apparel takes no wear. Otherwise the worn layers work normally. Helmets, shields and natural armor keep their usual roles.
 
-[Quick spells](../Screenshots/QuickSpells.png) · [Martial](../Screenshots/MartialTray.png) · [Spell details](../Screenshots/SpellTray.png) · [Shield settings](../Screenshots/ReactionTray.png)
+[Quick spells](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/QuickSpells.png) · [Martial](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/MartialTray.png) · [Spell details](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/SpellTray.png) · [Shield settings](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/ReactionTray.png)
 
 See the [weapon comparisons and feedback guide](../Design/CombatFeedback.md) for damage values and how abilities signal a hit. See the [class guide](../CLASS_GUIDE.md) for current mechanics.
 
@@ -113,7 +113,7 @@ Draft a classed colonist and open **Reactions**. Opportunity Attack uses the paw
 
 ## Temporary HP and wards
 
-A [green bubble](../Screenshots/TemporaryHP.png) shows temporary HP. The eight gold lights show how much remains. Select the pawn for the exact amount, source and duration. Depletion breaks the bubble with a sound and a short message.
+A [green bubble](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/TemporaryHP.png) shows temporary HP. The eight gold lights show how much remains. Select the pawn for the exact amount, source and duration. Depletion breaks the bubble with a sound and a short message.
 
 Each pawn has one pool. A larger grant replaces the **remaining** amount and its duration. A smaller or equal grant leaves both unchanged. For example, if 6 of 16 points remain, a new grant of 8 leaves 8. When it breaks, the old 6 never return.
 
@@ -131,7 +131,7 @@ Bastion of Law, the draconic ward, Arcane Ward and an active Shield spell absorb
 
 ## Combat conditions
 
-[See the combat markers in game](../Screenshots/Conditions.png). Select a pawn to see remaining time on the inspection panel. These effects work on ordinary raiders and wildlife as well as classed pawns.
+[See the combat markers in game](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/Conditions.png). Select a pawn to see remaining time on the inspection panel. These effects work on ordinary raiders and wildlife as well as classed pawns.
 
 | Condition | What happens in combat |
 | --- | --- |

@@ -2,3 +2,6 @@ Tests/Profile/
 Tests/Probe/
 *.zip
 /LocalData/Feedback/
+__pycache__/
+/debug.log
+/AbilityMarks.dll

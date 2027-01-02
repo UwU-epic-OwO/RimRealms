@@ -8,7 +8,7 @@ Optional content pack for wild monsters, encounters and expeditions. For mounts,
 
 ## RimRealms – Bestiary
 
-![Owlbear, winter wolf and basilisk](../Screenshots/Bestiary.png)
+![Owlbear, winter wolf and basilisk](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/Bestiary.png)
 
 The Bestiary is included in Core 0.7.0 without DLC. Disable older standalone packs before loading a colony.
 
@@ -28,7 +28,7 @@ Passing monsters usually leave in a day or two. All three RimRealms species can 
 
 ## Beyond the forest
 
-![Troll, mimic, gelatinous cube, displacer beast and hydra](../Screenshots/Dungeons.png)
+![Troll, mimic, gelatinous cube, displacer beast and hydra](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/Dungeons.png)
 
 | Creature | Where to look | How to fight it |
 | --- | --- | --- |
@@ -52,7 +52,7 @@ Under **World rules**, toggle wildlife, visitors, quest sites and caravan encoun
 
 For colonies started without Bestiary encounters, enable them under **Mod settings → RimRealms → World & creatures**. Existing creatures and field notes are preserved.
 
-![Adult skywyrms from left to right — sapphire, frost, storm and venom. The lower row shows storm skywyrms at three ages.](../Screenshots/ElementalSkywyrms.png)
+![Adult skywyrms from left to right — sapphire, frost, storm and venom. The lower row shows storm skywyrms at three ages.](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/ElementalSkywyrms.png)
 
 From day 15, a lone adult can visit a surface colony when local conditions suit it and no active threats are present. Visits are at least 30 days apart. The skywyrm hunts for food and usually moves on after a day or two. Protect livestock and send a skilled handler. Each failed taming attempt carries a 15% chance of retaliation.
 

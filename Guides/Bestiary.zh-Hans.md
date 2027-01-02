@@ -6,7 +6,7 @@
 
 打开「野生动物」旁的「怪物图鉴」。未发现的条目会提示栖息地。让清醒且有视力的小人在 24 格内看清目标，或靠近到尸体两格内，即可记录。殖民地驯养的生物会自动登记。即使动物离开地图，记录也会保留。
 
-![图鉴界面与发现条件](../Design/Workshop/Modules/Bestiary/Gallery-ZH/02.png)
+![图鉴界面与发现条件](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Design/Workshop/Modules/Bestiary/Gallery-ZH/02.png)
 
 ## 遇到怪物怎么办？
 
@@ -31,7 +31,7 @@
 
 ## 野生天穹龙
 
-![四种天穹龙及成长阶段](../Design/Workshop/Modules/Bestiary/Gallery-ZH/05.png)
+![四种天穹龙及成长阶段](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Design/Workshop/Modules/Bestiary/Gallery-ZH/05.png)
 
 第 15 天起，环境适合且没有活跃威胁时，成年天穹龙可能单独造访地表殖民地。四种龙共用来访计时，间隔至少 30 天。它通常停留一两天。先收好牲畜，再派驯兽师接近。每次驯服失败有 15% 的概率遭到反击。
 

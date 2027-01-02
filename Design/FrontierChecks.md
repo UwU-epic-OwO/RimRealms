@@ -22,7 +22,7 @@ The small-raid sweep returned 52 groups and four matched native rejections in bo
 ## Combat automation
 
 - Guide maintainer handoff for C1–C2. To stop a delegated pawn use Delegate → Off. The personal Auto pause button and per-action settings edit the saved profile and take effect outside delegation. In Quick Start, enemy level scales the maximum automatic draw. In advanced raid settings, a fixed rank bypasses the draw.
-- Run `-rrdelegate -rrtactics -rrstep` with the class probe, then reload its save with `-rrdelegate -rrdelegateload -rrstep`. Check that personal pause survives switching delegation on and off, including during movement. See [round five](RaidTrials.md) for paired opening and rank checks.
+- Run `-rrdelegate -rrtactics -rrstep` with the class probe, then reload its save with `-rrdelegate -rrdelegateload -rrstep`. Check that personal pause survives switching delegation on and off, including during movement. See [round five](https://github.com/UwU-epic-OwO/RimRealms/blob/v0.7.1/Design/RaidTrials.md) for paired opening and rank checks.
 
 - Run `-rrfrontier -rrbrains` with Biotech and again with all DLC. Verify 10 or 11 official non-baseliners respectively on both sides. Compare passive factors, tray names, charge use, double activation, rationing, pause, healing and berries. The subclass inventory counts policies for Auto-capable actions. It excludes Beast Master, manual commands and higher-rank rays. It does not demonstrate every cast.
 - Run the class probes `-rrraids`, `-rrraidmagic` and `-rrcooldowns` separately. Inspect Delegate and Ancestry with `-rrguide` in both languages and with Biotech disabled. Public guide maintainer should cover the Martial button, daily uses and Delegate item budgets. New hostile specialists with gear enabled can carry one healing potion from level 5 (one in three by pawn ID).
@@ -38,9 +38,9 @@ The Stronghold truce probe caught a defender still owned by a map Lord after wit
 ## Colony rules and ordinary raids
 
 - Guide maintainer handoff for C3. Only combat improvements consume the reserved equipment points. Small gains cost half, clear gains cost the full band. No new player steps. Verify the English and Chinese Raid chapter and gear setting.
-- Run the standard Frontier gear probe before and after recruitment. Compare early fits, first spawn fits, disabled equipment, locked clothing, CE weapon retention and the saved inventory on reload. Use the [incident matrix](RaidC3.md#follow-up) to catch late class assignment.
+- Run the standard Frontier gear probe before and after recruitment. Compare early fits, first spawn fits, disabled equipment, locked clothing, CE weapon retention and the saved inventory on reload. Use the [incident matrix](https://github.com/UwU-epic-OwO/RimRealms/blob/v0.7.1/Design/RaidC3.md#follow-up) to catch late class assignment.
 
-See [Phase C combat trials](RaidTrials.md) for the isolated battle runner, sample findings and limits.
+See [Phase C combat trials](https://github.com/UwU-epic-OwO/RimRealms/blob/v0.7.1/Design/RaidTrials.md) for the isolated battle runner, sample findings and limits.
 
 - Load disposable copies of the 0.6.2 Core and both-pack ColonyRoundTrip fixtures with their original test-only ColonyLab component. Run `-rrfrontier -rrbaseline`, then run against Updated with `-rimdndreload`. Verify legacy pack flags, no added factions, new costs, weights, rank and exclusions.
 - Run `-rrlanding -rrsetupOnly` in each language. Inspect FirstRules. Check Quick, Team and Bans with `-rrfrontier -rrfolk`. Public guide handoff covers the new opening choices, four organizations, separate camp switch, advanced weight controls and enemy bans.

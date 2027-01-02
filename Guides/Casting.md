@@ -24,7 +24,7 @@ Warlocks have separate Pact slots and Mystic Arcana. Sorcerers can spend points 
 
 Ordinary shared slots return **24 colony hours after casting**. Pact slots take six hours. For [long-term summons](Companions.md#long-term-summons), the timer starts when the creature leaves. A slot spent at 9 AM comes back the next morning at 9 AM, even if another slot was spent at noon. A due slot waits for the caster to be awake, not downed, at least 50% conscious and in RimWorld’s Rested category. Pawns without a Rest need skip the fatigue check. Eligibility is checked about every six game minutes, including in caravans. Hover over the slot counts in the spellbook or tray for individual timers. Arcane Recovery restores the most recently spent slot of the highest eligible rank and has its own 24-hour timer. Old saves retain their existing refill deadline for previously spent slots.
 
-[Character controls](../Screenshots/CharacterHub.png) · [Spellbook](../Screenshots/LiveSpellbook.png) · [Mage Armor, Shield and Haste](../Screenshots/Magic.png)
+[Character controls](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/CharacterHub.png) · [Spellbook](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/LiveSpellbook.png) · [Mage Armor, Shield and Haste](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/Magic.png)
 
 ## Casting and rituals
 
@@ -47,7 +47,7 @@ Open **Spells** on a drafted or undrafted caster. For a manual pawn or corpse or
 
 ## Saving throws
 
-Open **Attributes → Saving throws** on a classed pawn to see its six bonuses and retry interval. **This pawn** includes rolls it made and rolls against its spells. **All** includes other creatures. The [roll history](../Screenshots/SavingThrows.png) retains the latest 200 results in the colony save. RimRealms settings let you turn off floating results and recording independently. Pausing recording hides the existing history and leaves gameplay unchanged.
+Open **Attributes → Saving throws** on a classed pawn to see its six bonuses and retry interval. **This pawn** includes rolls it made and rolls against its spells. **All** includes other creatures. The [roll history](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/SavingThrows.png) retains the latest 200 results in the colony save. RimRealms settings let you turn off floating results and recording independently. Pausing recording hides the existing history and leaves gameplay unchanged.
 
 A save succeeds when the d20 plus the ability modifier and any trained bonus reaches the difficulty class (DC). The first class grants two save proficiencies. The trained bonus increases from +2 to +6 at total levels 5, 9, 13 and 17. Monks gain all six at Monk 14. Rogues gain Wisdom and Charisma at Rogue 15. Pawns without a class use their ability modifier alone. A missing attribute counts as 10.
 
@@ -64,7 +64,7 @@ Spell DC is 8 plus the caster’s proficiency bonus and casting modifier. Wizard
 | Constitution | Inflict Wounds, Blight, Sunburst, Cloudkill | Take half damage or toxic buildup and avoid Sunburst’s stun |
 | Wisdom | Spirit Guardians | Take half damage |
 
-[**Hold Person**](../Screenshots/HoldPerson.png) is a rank 2 enchantment available at Wizard or Cleric level 3. A humanlike foe that fails the save cannot move or act for up to 24 seconds while the caster concentrates. The caster can release it from the Spells tray.
+[**Hold Person**](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/HoldPerson.png) is a rank 2 enchantment available at Wizard or Cleric level 3. A humanlike foe that fails the save cannot move or act for up to 24 seconds while the caster concentrates. The caster can release it from the Spells tray.
 
 Hold Person, Ray of Enfeeblement, Web, Grease and Black Tentacles allow repeat saves after a failure. The base interval is 6 seconds. Each positive Constitution or Wisdom modifier point shortens it by 0.25 seconds, down to 3 seconds. A pawn with Constitution 16 and Wisdom 14 retries after 4.75 seconds. Persistent areas check on their next pulse and keep successful results for that casting. Repeated damage alone never triggers another area save. Physical weapon accuracy and armor still use RimWorld’s rules.
 
@@ -72,7 +72,7 @@ Hold Person, Ray of Enfeeblement, Web, Grease and Black Tentacles allow repeat s
 
 Choose two techniques at Sorcerer 2. At level 7 you can combine both on a suitable spell. At level 10 you learn the remaining technique. Changing your selection outside combat preserves standing orders, but only known techniques can trigger.
 
-[Right-click a spell in the Spells tray](../Screenshots/Metamagic.png) from Sorcerer level 2. Pick **Next cast** for a manual order or **Always** for both manual and automatic casts of that spell. You can cast from the panel. To change automatic targeting, use its **Auto** button. Unavailable effects are skipped. Canceling a cast keeps the points and the one-shot request.
+[Right-click a spell in the Spells tray](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/Metamagic.png) from Sorcerer level 2. Pick **Next cast** for a manual order or **Always** for both manual and automatic casts of that spell. You can cast from the panel. To change automatic targeting, use its **Auto** button. Unavailable effects are skipped. Canceling a cast keeps the points and the one-shot request.
 
 Each effect costs two sorcery points on release. Select one effect, or two from Sorcerer level 7. When short of points, the caster tries Twinned, Heightened and Quickened in that order. At level 20, Innate Sorcery waives the cost.
 
@@ -98,7 +98,7 @@ Wizards and Sorcerers learn all five. Bards learn Thunderwave and Shatter. Druid
 
 ## Transformations
 
-From Druid 2, choose **Martial → Wild Shape**. The [body picker](../Screenshots/WildShape.png) shows each beast’s physical scores, base speed and vitality. [The character sheet](../Screenshots/BearSheet.png) follows the current body. Origins keeps the original scores. **Revert** ends a voluntary transformation.
+From Druid 2, choose **Martial → Wild Shape**. The [body picker](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/WildShape.png) shows each beast’s physical scores, base speed and vitality. [The character sheet](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Screenshots/BearSheet.png) follows the current body. Origins keeps the original scores. **Revert** ends a voluntary transformation.
 
 The spellbook includes Alter Self, Gaseous Form, Polymorph, Shapechange, True Polymorph and Power Word Kill. A form absorbs injuries until its vitality runs out. Excess damage carries over. The killing word checks the current body and can kill the original creature outright. [Full rules, limitations and adding creature profiles](../Design/Transformations.md).
 

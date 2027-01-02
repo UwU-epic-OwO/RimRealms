@@ -2,7 +2,9 @@
 
 Keep gallery files, preview tools and author uploads outside the player packages. The [Core English](Showcase/Workshop-English.txt) and [Simplified Chinese](Showcase/Workshop-ChineseSimplified.txt) descriptions are source material for the publishing owner. Check version, class counts, screenshots and gameplay claims against the intended build before reuse.
 
-The [English patch notes](Showcase/PatchNotes-English.txt) and [Simplified Chinese patch notes](Showcase/PatchNotes-ChineseSimplified.txt) go in the Steam change notes field for the same release.
+The latest [0.7.1 release notes](Showcase/Release-0.7.1.md) and [Steam changelog](Showcase/Workshop-0.7.1.txt) are bilingual. The gallery kit still reproduces the 0.7.0 launch presentation.
+
+The 0.7.0 [English patch notes](Showcase/PatchNotes-English.txt) and [Simplified Chinese patch notes](Showcase/PatchNotes-ChineseSimplified.txt) go in the Steam change notes field for the same release.
 
 Run `python Design/Workshop/Showcase/preview.py` at the repository root. Open the printed HTML path, select a description or patch notes in either language and use **Copy BBCode** to copy just that field. Append `?notes&zh` to open the Chinese patch notes directly. **Mobile** switches to a narrow layout. The preview approximates Steam. The script checks UTF-8 size with Windows newlines, BBCode nesting, local assets and matching image order.
 
@@ -15,7 +17,7 @@ Edit the Markdown notes in [English](Showcase/PatchNotes-English.md) and [Simpli
 ## Artwork
 
 - [Cover](Preview.png), [animated cover](RimRealms.gif) and [author preview helper](../../Tools/WorkshopPreview/README.md).
-- [Extras](Extras/) contains master artwork, [banner brief](Extras/Artwork-brief.md), original stills and [trailer credits](Extras/Trailer-credits.md).
+- [Extras](Extras/) contains master artwork, [banner brief](Extras/Artwork-brief.md), [archived stills](https://github.com/UwU-epic-OwO/RimRealms/tree/v0.7.1/Design/Workshop/Extras/Stills) and [trailer credits](https://github.com/UwU-epic-OwO/RimRealms/blob/v0.7.1/Design/Workshop/Extras/Trailer-credits.md).
 - [Compatibility](Compatibility/) contains the optional integration footage. [Showcase](Showcase/) contains the gameplay captures and [credits](Showcase/Credits.md).
 - [Media](Media/) contains banners and the following clips.
 

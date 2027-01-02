@@ -4,7 +4,7 @@
 
 ## 1. Hostile adventurer builds
 
-Use [AdventurerParty.cs](../Source/Combat/Adventurers/AdventurerParty.cs) for rank and budget calculations. The highest eligible adult colonist sets the automatic raid ceiling after scaling (1–20). Each specialist draws a [rank](RaidLevelProposal.md). Budget can reduce party size or automatic ranks. Fixed ranks override the ceiling. Guild and site party levels still use the average of up to three highest eligible levels. Both calculations start at one if nobody qualifies.
+Use [AdventurerParty.cs](../Source/Combat/Adventurers/AdventurerParty.cs) for rank and budget calculations. The highest eligible adult colonist sets the automatic raid ceiling after scaling (1–20). Each specialist draws a [rank](https://github.com/UwU-epic-OwO/RimRealms/blob/v0.7.1/Design/RaidLevelProposal.md). Budget can reduce party size or automatic ranks. Fixed ranks override the ceiling. Guild and site party levels still use the average of up to three highest eligible levels. Both calculations start at one if nobody qualifies.
 
 Exercise the actual advancement path, including abilities at cap, Neutral mode and a recruited specialist. Keep equipment and faction from the pawn generator. Check the granted spells against the allowed rank and available resources.
 

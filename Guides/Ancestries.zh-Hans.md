@@ -6,7 +6,7 @@
 
 开局选名字带「RimRealms」的异种。人类选原版基准人。打开「属性 → 血统」预览能力。单一族裔有默认路线，解除征召并脱离战斗后可确认或改选一次。**确认后不能更改。** 初始能力无需职业，后续解锁看所有职业的总等级。
 
-![九种异种与人类的游戏内造型](../Design/Workshop/Modules/Ancestries/Media/roster-zh.gif)
+![九种异种与人类的游戏内造型](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Design/Workshop/Modules/Ancestries/Media/roster-zh.gif)
 
 ## 怎么选族裔
 
@@ -29,7 +29,7 @@
 
 ## 孩子会继承什么？
 
-![遗传与家族传承示例](../Design/Workshop/Modules/Ancestries/Gallery-ZH/03.png)
+![遗传与家族传承示例](https://raw.githubusercontent.com/UwU-epic-OwO/RimRealms/v0.7.1/Design/Workshop/Modules/Ancestries/Gallery-ZH/03.png)
 
 生物科技决定实际遗传的基因。家族记录跟随遗传学父母，代孕和生长舱也一样。孩子可以有多个家族来源，但只能选一条传承。没遗传到鳞片，选传承也长不出来。
 
